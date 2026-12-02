@@ -2937,42 +2937,21 @@ class BridgeGenerator {
       }).toList();
     }
 
-    // Filter out explicitly excluded classes
-    if (excludeClasses != null && excludeClasses.isNotEmpty) {
-      final excludeSet = excludeClasses.toSet();
-      filteredClasses = filteredClasses.where((c) {
-        if (excludeSet.contains(c.name)) {
-          _recordSkip('class', c.name, 'excluded by configuration');
-          return false;
-        }
-        return true;
-      }).toList();
-    }
-
-    // Filter out classes matching source URI patterns
-    if (excludeSourcePatterns != null && excludeSourcePatterns.isNotEmpty) {
-      filteredClasses = filteredClasses.where((c) {
-        final sourceUri = _getPackageUri(c.sourceFile);
-        if (_matchesSourceExclusion(sourceUri, c.name, excludeSourcePatterns)) {
-          _recordSkip(
-            'class',
-            c.name,
-            'source URI excluded by pattern: $sourceUri',
-          );
-          return false;
-        }
-        return true;
-      }).toList();
-    }
-
-    // Filter out classes that extend D4UserBridge (they are helper classes, not to be bridged)
-    filteredClasses = filteredClasses.where((c) {
-      if (_userBridgeScanner.shouldExcludeClass(c.name)) {
-        _recordSkip('class', c.name, 'extends D4UserBridge (helper class)');
-        return false;
-      }
-      return true;
-    }).toList();
+    // The module's class exclusions, the D4UserBridge helpers and the
+    // interpreter's own runtime types (GEN-136): one rule, which the GEN-055
+    // API surface additions below apply too (vsbrunner3).
+    final classExclusionSet = {...?excludeClasses};
+    filteredClasses = filteredClasses
+        .where(
+          (c) => _keepClass(
+            c,
+            classExclusionSet,
+            excludeSourcePatterns,
+            warnings,
+            referencedBy: "it is among the module's sources",
+          ),
+        )
+        .toList();
 
     // Check for external types and add warnings
     externalTypeWarnings.clear();
@@ -3381,6 +3360,21 @@ class BridgeGenerator {
             }
           }
 
+          if (matchingClass != null &&
+              !_keepClass(
+                matchingClass,
+                classExclusionSet,
+                excludeSourcePatterns,
+                warnings,
+                referencedBy: _apiSurfaceReferrers(
+                  typeName,
+                  fixedFunctions,
+                  filteredVariables,
+                ),
+              )) {
+            continue;
+          }
+
           if (matchingClass != null) {
             // Add to filteredClasses and bridgeableClasses
             filteredClasses.add(matchingClass);
@@ -3526,42 +3520,21 @@ class BridgeGenerator {
       }).toList();
     }
 
-    // Filter out explicitly excluded classes
-    if (excludeClasses != null && excludeClasses.isNotEmpty) {
-      final excludeSet = excludeClasses.toSet();
-      filteredClasses = filteredClasses.where((c) {
-        if (excludeSet.contains(c.name)) {
-          _recordSkip('class', c.name, 'excluded by configuration');
-          return false;
-        }
-        return true;
-      }).toList();
-    }
-
-    // Filter out classes matching source URI patterns
-    if (excludeSourcePatterns != null && excludeSourcePatterns.isNotEmpty) {
-      filteredClasses = filteredClasses.where((c) {
-        final sourceUri = _getPackageUri(c.sourceFile);
-        if (_matchesSourceExclusion(sourceUri, c.name, excludeSourcePatterns)) {
-          _recordSkip(
-            'class',
-            c.name,
-            'source URI excluded by pattern: $sourceUri',
-          );
-          return false;
-        }
-        return true;
-      }).toList();
-    }
-
-    // Filter out classes that extend D4UserBridge (they are helper classes, not to be bridged)
-    filteredClasses = filteredClasses.where((c) {
-      if (_userBridgeScanner.shouldExcludeClass(c.name)) {
-        _recordSkip('class', c.name, 'extends D4UserBridge (helper class)');
-        return false;
-      }
-      return true;
-    }).toList();
+    // The module's class exclusions, the D4UserBridge helpers and the
+    // interpreter's own runtime types (GEN-136): one rule, which the GEN-055
+    // API surface additions below apply too (vsbrunner3).
+    final classExclusionSet = {...?excludeClasses};
+    filteredClasses = filteredClasses
+        .where(
+          (c) => _keepClass(
+            c,
+            classExclusionSet,
+            excludeSourcePatterns,
+            warnings,
+            referencedBy: "it is among the module's sources",
+          ),
+        )
+        .toList();
 
     // Check for external types and add warnings
     externalTypeWarnings.clear();
@@ -3906,7 +3879,18 @@ class BridgeGenerator {
             orElse: () => null,
           );
           if (originalClass != null &&
-              !seenClassNames.contains(originalClass.name)) {
+              !seenClassNames.contains(originalClass.name) &&
+              _keepClass(
+                originalClass,
+                classExclusionSet,
+                excludeSourcePatterns,
+                warnings,
+                referencedBy: _apiSurfaceReferrers(
+                  typeName,
+                  fixedFunctions,
+                  filteredVariables,
+                ),
+              )) {
             filteredClasses.add(originalClass);
             bridgeableClasses.add(originalClass);
             seenClassNames.add(originalClass.name);
@@ -5260,6 +5244,97 @@ class BridgeGenerator {
         print('WARNING: $warning');
       }
     }
+  }
+
+  /// The interpreter's own value representations: a class reference
+  /// evaluates to a `RuntimeType`, an object to a `RuntimeValue`.
+  static const _interpreterRuntimeRoots = {'RuntimeType', 'RuntimeValue'};
+
+  /// GEN-136: whether [cls] is one of the interpreter's own runtime types — a
+  /// class of tom_d4rt or tom_d4rt_ast that is, or implements, `RuntimeType`
+  /// or `RuntimeValue` (`BridgedClass`, `BridgedInstance`, `InterpretedClass`
+  /// ...). A script never holds one as data: a class reference evaluates to
+  /// such an object, and a bridge for its type made dispatch take class
+  /// values for instances (vsbrunner2). Other tom_d4rt classes, `D4rt`
+  /// itself among them, are ordinary native objects and stay bridgeable.
+  bool _isInterpreterRuntimeClass(ClassInfo cls) {
+    final uri = _getPackageUri(cls.sourceFile);
+    if (!uri.startsWith('package:tom_d4rt/') &&
+        !uri.startsWith('package:tom_d4rt_ast/')) {
+      return false;
+    }
+    return _interpreterRuntimeRoots.contains(cls.name) ||
+        cls.allSupertypeNames.any(_interpreterRuntimeRoots.contains);
+  }
+
+  /// Whether [cls] is bridged under the module's exclusions, recording the
+  /// skip when it is not. One rule for the classes the barrel brings and for
+  /// those GEN-055 adds as API surface dependencies (vsbrunner3: the latter
+  /// ran after the exclusions and re-added what they had removed).
+  ///
+  /// [referencedBy] names what brought the class in; a GEN-136 warning quotes
+  /// it, so the package author sees which API exposes the runtime type.
+  bool _keepClass(
+    ClassInfo cls,
+    Set<String> excludeClasses,
+    List<String>? excludeSourcePatterns,
+    List<String> warnings, {
+    required String referencedBy,
+  }) {
+    if (excludeClasses.contains(cls.name)) {
+      _recordSkip('class', cls.name, 'excluded by configuration');
+      return false;
+    }
+    if (excludeSourcePatterns != null && excludeSourcePatterns.isNotEmpty) {
+      final sourceUri = _getPackageUri(cls.sourceFile);
+      if (_matchesSourceExclusion(sourceUri, cls.name, excludeSourcePatterns)) {
+        _recordSkip(
+          'class',
+          cls.name,
+          'source URI excluded by pattern: $sourceUri',
+        );
+        return false;
+      }
+    }
+    if (_userBridgeScanner.shouldExcludeClass(cls.name)) {
+      _recordSkip('class', cls.name, 'extends D4UserBridge (helper class)');
+      return false;
+    }
+    if (_isInterpreterRuntimeClass(cls)) {
+      _recordSkip('class', cls.name, "the interpreter's own runtime type");
+      // Once per class: the main filter and GEN-055 may both meet it.
+      final head = 'GEN-136: ${cls.name} (${_getPackageUri(cls.sourceFile)})';
+      if (!warnings.any((w) => w.startsWith(head))) {
+        warnings.add(
+          "$head is one of the interpreter's own runtime types and is never "
+          'bridged; $referencedBy. Hide it from the barrel if scripts are '
+          'not meant to see it.',
+        );
+      }
+      return false;
+    }
+    return true;
+  }
+
+  /// GEN-136: the kept functions and variables whose signature names
+  /// [typeName], for the warning that says why a type was looked at.
+  String _apiSurfaceReferrers(
+    String typeName,
+    List<GlobalFunctionInfo> functions,
+    List<GlobalVariableInfo> variables,
+  ) {
+    final word = RegExp('\\b${RegExp.escape(typeName)}\\b');
+    final names = <String>[
+      for (final f in functions)
+        if (word.hasMatch(f.returnType) ||
+            f.parameters.any((param) => word.hasMatch(param.type)))
+          '${f.name}()',
+      for (final v in variables)
+        if (word.hasMatch(v.type)) v.name,
+    ];
+    return names.isEmpty
+        ? 'it is an API surface dependency'
+        : 'referenced by ${names.join(', ')}';
   }
 
   /// Records a skip report for an element that was not bridged.

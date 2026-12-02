@@ -1,3 +1,22 @@
+## 1.69.0
+
+### Fixed — class exclusions reach API surface dependencies; the interpreter's runtime types are never bridged (vsbrunner3)
+
+A class named in the signature of a kept top-level function or variable is
+added to the bridges as an API surface dependency (GEN-055 / GEN-057). That
+step ran after the module's `excludeClasses` and `excludeSourcePatterns`, so
+it re-added what they had removed: tom_vscode_bridge's exported
+`final BridgedClass vsCodeBridgeDefinition` got tom_d4rt's `BridgedClass`
+bridged, whatever the module excluded.
+
+- One exclusion rule now serves the classes the barrel brings and the API
+  surface dependencies, in both generation entries (`generateBridges`, used by
+  `d4rtgen`, and `generateBridgesWithWriter`, used by build_runner);
+- the interpreter's own runtime types — classes of tom_d4rt or tom_d4rt_ast
+  that are, or implement, `RuntimeType` or `RuntimeValue` — are never bridged,
+  with a GEN-136 warning naming the API that exposed them; `d4rtgen` prints
+  it. Other tom_d4rt classes, `D4rt` among them, stay bridgeable.
+
 ## 1.68.0
 
 ### Fixed — the generated test runner registers the sub-package barrels

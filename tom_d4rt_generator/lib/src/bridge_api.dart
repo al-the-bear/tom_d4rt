@@ -450,9 +450,12 @@ Future<GenerationResult> generateBridges({
       // The module result was dropped here, so on the path that regenerates
       // the Flutter corpus a collision was silent. The other per-module
       // warnings are skip reports — thousands per Flutter run — and are
-      // counted rather than forwarded.
+      // counted rather than forwarded. GEN-136 (an interpreter runtime type
+      // left out, vsbrunner3) names the API that exposed it, so it is
+      // forwarded too: the author decides whether to hide that API.
       for (final warning in result.warnings) {
-        if (warning.contains('NAME COLLISION')) {
+        if (warning.contains('NAME COLLISION') ||
+            warning.startsWith('GEN-136:')) {
           warnings.add(warning);
           print(warning);
         } else if (warning.contains('(cross-module dedup)')) {

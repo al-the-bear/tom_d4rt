@@ -1533,10 +1533,10 @@ When `followAllReExports: false`, only packages listed in `followReExports` are 
 
 #### GFEAT05: Element exclusion
 
-Per-module `excludeClasses`, `excludeEnums`, `excludeFunctions`, and `excludeVariables` lists allow specific symbols to be excluded from bridging. Config parsing is tested, but generation-time filtering is not.
+Per-module `excludeClasses`, `excludeEnums`, `excludeFunctions`, and `excludeVariables` lists allow specific symbols to be excluded from bridging. Config parsing is tested. Generation-time filtering is tested for classes (`excludeClasses`, `excludeSourcePatterns`), for the classes the barrel brings and for API surface dependencies, in both generation entries, and so is the GEN-136 default that leaves out the interpreter's runtime types; enums, functions and variables are not.
 
-**Test:** —
-**Status:** ❌ Not yet tested
+**Test:** `issue_sample_test.dart` (GEN excludeClasses sample), `vsbrunner3_api_surface_exclusions_test.dart` (VSB3-0..7)
+**Status:** ⚠️ Partially tested (classes only)
 
 ---
 

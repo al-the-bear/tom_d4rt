@@ -148,12 +148,12 @@ Mirrors `ModuleConfig` in `lib/src/bridge_config.dart`.
 | `barrelImport` | `String` | first of `barrelFiles` | The import scripts use for the module, under which the bridges are registered: a `package:` URI or a path relative to `lib/`. Paths become `package:<name>/...`. |
 | `outputPath` | `String` | **required** | Output `*.b.dart` file path. |
 | `excludePatterns` | `List<String>` | `[]` | Class-name glob patterns to skip. |
-| `excludeClasses` | `List<String>` | `[]` | Exact class names to skip. |
+| `excludeClasses` | `List<String>` | `[]` | Exact class names to skip, also when a kept function or variable names the class in its signature (an API surface dependency). |
 | `excludeEnums` | `List<String>` | `[]` | Enum names to skip. |
 | `excludeFunctions` | `List<String>` | `[]` | Top-level function names to skip. |
 | `excludeConstructors` | `List<String>` | `[]` | Constructor names to skip (`Class.named`). |
 | `excludeVariables` | `List<String>` | `[]` | Top-level variable names to skip. |
-| `excludeSourcePatterns` | `List<String>` | `[]` | Source-URI glob patterns to skip; supports `#symbol` selectors for symbol-level exclusion. Matched against the **whole** source URI, so a bare file name matches nothing — write `package:pkg/src/thing.dart` or a glob such as `**/thing.dart`. An extension declared in a `part of` file is excluded by either the part's URI or its parent library's. |
+| `excludeSourcePatterns` | `List<String>` | `[]` | Source-URI glob patterns to skip; supports `#symbol` selectors for symbol-level exclusion. Matched against the **whole** source URI, so a bare file name matches nothing — write `package:pkg/src/thing.dart` or a glob such as `**/thing.dart`. An extension declared in a `part of` file is excluded by either the part's URI or its parent library's. Applies to API surface dependencies too. |
 | `followAllReExports` | `bool` | `true` | Follow all external re-exports by default. |
 | `skipReExports` | `List<String>` | `[]` | Package names to skip when following re-exports. |
 | `followReExports` | `List<String>` | `[]` | Package names to follow when `followAllReExports: false`. |
@@ -161,6 +161,14 @@ Mirrors `ModuleConfig` in `lib/src/bridge_config.dart`.
 | `importHideClause` | `List<String>` | `[]` | Symbols to include in generated `import … hide`. |
 | `generateDeprecatedElements` | `bool` | `false` | Include `@deprecated` elements in output. |
 | `deprecatedAllowlist` | `List<String>` | `[]` | Per-symbol opt-in for deprecated elements even when `generateDeprecatedElements: false`. See [deprecated_allowlist.md](deprecated_allowlist.md). |
+
+**The interpreter's own runtime types are never bridged (GEN-136).** A class of
+`tom_d4rt` or `tom_d4rt_ast` that is, or implements, `RuntimeType` or
+`RuntimeValue` (`BridgedClass`, `BridgedInstance`, `InterpretedClass`, ...) is
+left out without configuration, whether the barrel exports it or a kept API
+names it, and the generator prints a GEN-136 warning naming that API. A class
+reference in a script evaluates to such an object, so a script has no use for
+it as data. Other `tom_d4rt` classes, `D4rt` among them, are bridged as usual.
 
 ## Advanced entry shapes
 
