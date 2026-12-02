@@ -1,3 +1,22 @@
+## 0.3.5
+
+### Fixed — the scope resolver models an if-case's scope (ghissues85, GitHub #27)
+
+An if-case statement or element binds its pattern variables in an
+`Environment` of its own, holding the guard and the then branch.
+`StaticResolver` did not model it, so a read of a pattern variable that shadows
+a local (`var c = 1; if (2 case final c) return c;`, or
+`[if (x case final c) c]`) was given the local's depth-0 slot, and the
+interpreter read a slot of the case environment that does not exist.
+
+- `opensLexicalFrame` names an if-case statement and an if-case element;
+- `StaticResolver` visits the scrutinee and the else branch outside, the case
+  clause and the then branch inside an opaque frame, so such a read is left to
+  the name lookup.
+
+Bundles written before this carry the wrong coordinate for such a read;
+re-bundle a program that has one.
+
 ## 0.3.4
 
 ### Added — `SIfElement.caseClause` (ghissues85, GitHub #27)
