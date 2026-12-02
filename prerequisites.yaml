@@ -1,0 +1,39 @@
+# What the D4rt packages need beyond Dart: Flutter for the Flutter bridges and their test apps, Xcode for the
+# iOS / iPad simulator runs, and OpenSSL for the TLS fixtures of the io tests. No secrets.
+# Format: _agent_guidelines/prerequisites_yaml.md (root guidelines); schema: the Tom AI extension's
+# prerequisites.schema.json.
+formatVersion: 1
+sections:
+  - id: flutter_bridges
+    title: The Flutter bridges and their test apps
+    description: >-
+      tom_d4rt_flutter, tom_d4rt_flutter_ast, their test apps (tom_d4rt_flutter_test, tom_d4rt_flutter_ast_test)
+      and d4rt_flutter_sample are Flutter packages; their test scripts (test/run_guard_tests.sh, run_macos.sh,
+      run_wasm.sh, run_simulator.sh, run_ios.sh, …) run the apps with `flutter`.
+    secrets: []
+    tools:
+      - id: flutter
+        title: Flutter
+        command: flutter
+        description: Builds, runs and tests the Flutter bridges and their apps.
+        obtain: Install Flutter (https://docs.flutter.dev/get-started/install) and put its bin folder on the PATH.
+      - id: xcode
+        title: Xcode with the iOS Simulator
+        command: xcrun
+        required: false
+        description: >-
+          run_simulator.sh and d4rt_flutter_sample's run_ios.sh / run_ipad.sh start a simulator with
+          `xcrun simctl` (macOS only).
+        obtain: Xcode from the App Store, then `xcodebuild -runFirstLaunch` and an iOS simulator runtime.
+        check: xcrun simctl help
+  - id: tls_tests
+    title: The TLS fixtures of tom_d4rt, tom_d4rt_ast and tom_d4rt_exec
+    description: test/tls_fixture.dart makes a throwaway certificate with openssl for the io bridges' TLS tests.
+    secrets: []
+    tools:
+      - id: openssl
+        title: OpenSSL
+        command: openssl
+        required: false
+        description: Without it the TLS tests cannot make their certificate.
+        obtain: Installed on macOS (LibreSSL); elsewhere the distribution's openssl package.
