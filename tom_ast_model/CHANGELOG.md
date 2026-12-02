@@ -1,3 +1,15 @@
+## 0.3.4
+
+### Added — `SIfElement.caseClause` (ghissues85, GitHub #27)
+
+A collection `if` element can be an if-case (`[if (x case final c) c]`). The
+analyzer's `IfElement` carries the case clause, as its `IfStatement` does; the
+mirror's `SIfStatement` held it, `SIfElement` did not, so a bundle could not
+represent an if-case element. `SIfElement.caseClause` is that field: optional,
+written to JSON only when set, and visited last by `visitChildren` (as on
+`SIfStatement`). A bundle without it reads as before; the bundle format version
+is unchanged.
+
 ## 0.3.3
 
 ### Changed — `SAnnotation.name` is an `SIdentifier` (ghissues78, GitHub #22)

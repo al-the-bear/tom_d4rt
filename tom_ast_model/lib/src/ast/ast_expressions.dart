@@ -1460,9 +1460,16 @@ class SIfElement extends SCollectionElement {
   @override
   final int length;
 
+  /// The condition, or for an if-case element the scrutinee.
   final SExpression? condition;
   final SCollectionElement? thenElement;
   final SCollectionElement? elseElement;
+
+  /// `case <pattern> [when <guard>]` of an if-case element
+  /// (`[if (x case final c) c]`), as on [SIfStatement]; null for a plain
+  /// condition. ghissues85 (GitHub #27): a bundle written without it reads as
+  /// before.
+  final SCaseClause? caseClause;
 
   SIfElement({
     required this.offset,
@@ -1470,6 +1477,7 @@ class SIfElement extends SCollectionElement {
     this.condition,
     this.thenElement,
     this.elseElement,
+    this.caseClause,
   });
 
   @override
@@ -1483,6 +1491,7 @@ class SIfElement extends SCollectionElement {
     if (condition != null) 'condition': condition!.toJson(),
     if (thenElement != null) 'thenElement': thenElement!.toJson(),
     if (elseElement != null) 'elseElement': elseElement!.toJson(),
+    if (caseClause != null) 'caseClause': caseClause!.toJson(),
   };
 
   factory SIfElement.fromJson(Map<String, dynamic> json) {
@@ -1498,6 +1507,9 @@ class SIfElement extends SCollectionElement {
       elseElement:
           SAstNodeFactory.fromJson(json['elseElement'] as Map<String, dynamic>?)
               as SCollectionElement?,
+      caseClause:
+          SAstNodeFactory.fromJson(json['caseClause'] as Map<String, dynamic>?)
+              as SCaseClause?,
     );
   }
 
@@ -1509,6 +1521,8 @@ class SIfElement extends SCollectionElement {
     condition?.accept(visitor);
     thenElement?.accept(visitor);
     elseElement?.accept(visitor);
+    // Last, as [SIfStatement] visits its case clause.
+    caseClause?.accept(visitor);
   }
 }
 
