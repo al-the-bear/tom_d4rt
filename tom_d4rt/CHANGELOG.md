@@ -1,3 +1,27 @@
+## 1.280.0
+
+### Fixed — statics of a class resolve while a bridge for the interpreter's own `BridgedClass` type is registered (vsbrunner2)
+
+A package whose public API holds a `BridgedClass` value gets a generated
+bridge whose native type is the interpreter's own `BridgedClass`. A class
+reference in a script evaluates to that same kind of object, so
+`toBridgedInstance` wrapped it as an instance of the bridge before the static
+branch was reached: `Wire.fromMap(m)` threw `Bridged class 'BridgedClass' has
+no instance method named 'fromMap'`, and named constructors failed the same
+way.
+
+- member dispatch (the visitor's `toBridgedInstance`) never wraps a
+  `RuntimeType` (a class, enum or extension type reference) as a bridged
+  instance, so every caller falls through to its static branch;
+  `Environment.toBridgedInstance`, asked directly, still honours an exact
+  registration (F-SCE179-2);
+- a native `BridgedClass` value a script reads (an exported
+  `final BridgedClass x`) is therefore taken as the class it describes, not
+  as data with members.
+
+Name resolution: no — which declaration a name resolves to is unchanged; a
+class value is no longer wrapped as a bridged instance.
+
 ## 1.279.0
 
 ### Fixed — a type argument equals a type literal with type arguments (ghissues80, GitHub #24)

@@ -594,9 +594,32 @@ const _partialTwinBudget = 0;
 /// exec's own front end; gh20, gh21, ghissues66, 67, 70, 75, 79 and 80 also
 /// run their cases on the bundle path through AstBundler
 /// (`<name>_bundle_test.dart`).
-const _copierGapBudget = 41;
+///
+/// 41 -> 42: VSBRUNNER2 added
+/// `vsbrunner2_static_call_with_runtime_type_bridge_test.dart`, which runs
+/// source to check that statics, constructors and static getters / setters of
+/// a bridged class still resolve while a bridge for the interpreter's own
+/// `BridgedClass` type is registered. Exec resolves tom_d4rt_ast 0.260.0 from
+/// pub.dev, where those calls go down the instance path, so a port would fail.
+/// Its ast twin holds the mechanism, from hand-built bundles. The release that
+/// publishes tom_d4rt_ast 0.261.0 ports it. The copier surface a port would
+/// have added is static calls and prefixed identifiers on a bridged class,
+/// which the corpus copies on every run.
+const _copierGapBudget = 42;
 
 const Map<String, _Coverage> _coveredElsewhere = {
+  'vsbrunner2_static_call_with_runtime_type_bridge_test.dart': _Coverage(
+    'ast:runtime/vsbrunner2_static_call_with_runtime_type_bridge_test.dart',
+    _astTwin,
+    layer: _Layer.script,
+    refCases: 6,
+    twinCases: 4,
+    whyPartial:
+        'the reference runs the cases as source, the twin as hand-built '
+        'bundles; the twin leaves out the reference\'s class-reference '
+        'equality and interpreted-class / bridged-enum controls, which do not '
+        'touch the guard (neither is wrapped with or without it).',
+  ),
   'sce208_bind_forwarding_source_errors_test.dart': _Coverage(
     'ast:runtime/sce208_bind_forwarding_source_errors_test.dart',
     _astTwin,

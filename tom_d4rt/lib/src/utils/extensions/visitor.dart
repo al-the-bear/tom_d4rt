@@ -21,6 +21,17 @@ extension InterpreterVisitorExtension on InterpreterVisitor {
     if (nativeObject is BridgedInstance) {
       return (nativeObject, true);
     }
+    // vsbrunner2: a class, enum or extension type reference evaluates to the
+    // interpreter's own [RuntimeType] object, and a member access on it is a
+    // static access. Even when a bridge for that Dart type is registered (a
+    // package exporting a `BridgedClass` gets one generated), dispatch must
+    // not wrap it as an instance: `Wire.fromMap(m)` would go down the
+    // instance path. The environment still honours such a registration when
+    // asked directly (F-SCE179-2); only dispatch, which comes through here,
+    // refuses it.
+    if (nativeObject is RuntimeType) {
+      return (null, false);
+    }
     try {
       return (globalEnvironment.toBridgedInstance(nativeObject), true);
     } catch (e) {
