@@ -1,6 +1,6 @@
 // D4rt Bridge - Generated file, do not edit
 // Test runner for d4rt_generator_example
-// Generated: 2026-11-19T11:18:17.159826 by tom_d4rt_generator 1.67.0
+// Generated: 2026-12-02T11:12:53.722457 by tom_d4rt_generator 1.68.0
 
 // ignore_for_file: avoid_print
 
@@ -34,6 +34,10 @@ void _registerBridges(D4rt d4rt) {
     d4rt,
     'package:d4rt_generator_example/test_classes.dart',
   );
+  // Register under sub-package barrels for direct imports
+  for (final barrel in all_bridges.AllBridge.subPackageBarrels()) {
+    all_bridges.AllBridge.registerBridges(d4rt, barrel, onlyOwnPackage: true);
+  }
 }
 
 Future<void> main(List<String> args) async {

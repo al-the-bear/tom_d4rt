@@ -1,6 +1,6 @@
 // D4rt Bridge - Generated file, do not edit
 // Test runner for tom_dcli_exec
-// Generated: 2026-11-26T13:09:27.003219 by tom_d4rt_generator 1.67.0
+// Generated: 2026-12-02T11:12:09.125901 by tom_d4rt_generator 1.68.0
 
 // ignore_for_file: avoid_print
 
@@ -41,12 +41,39 @@ void _registerBridges(D4rt d4rt) {
     d4rt,
     'package:tom_dcli_exec/tom_d4rt_cli_api.dart',
   );
+  // Register under sub-package barrels for direct imports
+  for (final barrel in cli_api_bridges.CliApiBridge.subPackageBarrels()) {
+    cli_api_bridges.CliApiBridge.registerBridges(
+      d4rt,
+      barrel,
+      onlyOwnPackage: true,
+    );
+  }
   tom_vscode_scripting_api_bridges.TomVscodeScriptingApiBridge.registerBridges(
     d4rt,
     'package:tom_vscode_scripting_api/script_globals.dart',
   );
+  // Register under sub-package barrels for direct imports
+  for (final barrel
+      in tom_vscode_scripting_api_bridges
+          .TomVscodeScriptingApiBridge.subPackageBarrels()) {
+    tom_vscode_scripting_api_bridges
+        .TomVscodeScriptingApiBridge.registerBridges(
+      d4rt,
+      barrel,
+      onlyOwnPackage: true,
+    );
+  }
   dcli_bridges.DcliBridge.registerBridges(d4rt, 'package:tom_dcli/dcli.dart');
+  // Register under sub-package barrels for direct imports
+  for (final barrel in dcli_bridges.DcliBridge.subPackageBarrels()) {
+    dcli_bridges.DcliBridge.registerBridges(d4rt, barrel, onlyOwnPackage: true);
+  }
   path_bridges.PathBridge.registerBridges(d4rt, 'package:path/path.dart');
+  // Register under sub-package barrels for direct imports
+  for (final barrel in path_bridges.PathBridge.subPackageBarrels()) {
+    path_bridges.PathBridge.registerBridges(d4rt, barrel, onlyOwnPackage: true);
+  }
 }
 
 Future<void> main(List<String> args) async {
