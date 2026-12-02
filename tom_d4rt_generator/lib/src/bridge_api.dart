@@ -16,6 +16,7 @@ import 'build_config_loader.dart';
 import 'd4rtgen_logging.dart';
 import 'file_generators.dart';
 import 'imported_names.dart';
+import 'package_config_locator.dart';
 import 'proxy_generator.dart';
 import 'relaxer_generator.dart';
 import 'generated_code_formatter.dart';
@@ -203,10 +204,9 @@ Future<GenerationResult> generateBridges({
   // must not spawn a subprocess that writes to the package it is only
   // inspecting, and `checkBridgeFreshness` refuses an unresolved package for
   // the same reason rather than resolving it behind the caller's back.
-  final packageConfig = File(
-    p.join(projectDir, '.dart_tool', 'package_config.json'),
-  );
-  if (runPubGet && !packageConfig.existsSync()) {
+  // ghissues84: a pub workspace member has no config of its own; it resolves
+  // through the workspace root's (effectivePackageConfig).
+  if (runPubGet && effectivePackageConfig(projectDir) == null) {
     final pubGetResult = await Process.run('dart', [
       'pub',
       'get',
@@ -234,7 +234,10 @@ Future<GenerationResult> generateBridges({
   //
   // Checked after the resolve above, so a package this call just resolved is
   // measured in its resolved state.
-  final cacheReport = PubCacheIntegrity.preflight(projectPath: projectDir);
+  // The resolution's root: a pub workspace member's lock and package config
+  // are the workspace root's (ghissues84).
+  final resolutionDir = resolutionRoot(projectDir);
+  final cacheReport = PubCacheIntegrity.preflight(projectPath: resolutionDir);
   if (cacheReport != null) {
     return GenerationResult(
       totalClasses: 0,
@@ -284,7 +287,9 @@ Future<GenerationResult> generateBridges({
   List<String>? summaryPaths;
   String? sdkSummaryPath;
   try {
-    final cacheResult = await runSummaryCacheStage(projectDir);
+    // ghissues84: the stage reads `pubspec.lock` and the package config of
+    // the directory it is given, so a workspace member hands it the root.
+    final cacheResult = await runSummaryCacheStage(resolutionDir);
     summaryPaths = cacheResult?.summaryPaths;
     sdkSummaryPath = cacheResult?.sdkSummaryPath;
   } catch (e) {

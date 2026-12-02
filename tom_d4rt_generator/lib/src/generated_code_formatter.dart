@@ -23,6 +23,8 @@ import 'dart:io';
 
 import 'package:dart_style/dart_style.dart';
 import 'package:path/path.dart' as p;
+
+import 'package_config_locator.dart';
 import 'package:pub_semver/pub_semver.dart';
 
 /// Language versions already resolved, by package root.
@@ -63,8 +65,10 @@ String? _packageRootOf(String path) {
 
 Version _readLanguageVersion(String root) {
   final name = _pubspecName(root);
-  final config = File(p.join(root, '.dart_tool', 'package_config.json'));
-  if (name != null && config.existsSync()) {
+  // ghissues84: a pub workspace member's languageVersion is in the root's
+  // config.
+  final config = effectivePackageConfig(root);
+  if (name != null && config != null) {
     try {
       final json =
           jsonDecode(config.readAsStringSync()) as Map<String, Object?>;

@@ -34,6 +34,7 @@ import 'generated_stamp.dart';
 import 'source_package.dart';
 import 'generated_code_formatter.dart';
 import 'imported_names.dart';
+import 'package_config_locator.dart';
 import 'public_import_targets.dart';
 
 // =============================================================================
@@ -1176,6 +1177,12 @@ class GenericExtractionSite {
 }
 
 /// Generates D4rt BridgedClass implementations from Dart source files.
+/// The error a module reports when its barrel files resolve to no exports: a
+/// `package:` barrel the package config does not resolve, or a barrel that
+/// exports nothing. ghissues84: d4rtgen fails the run on it rather than
+/// generating an empty bridge file and exiting 0.
+const noExportsFoundError = 'No exports found in barrel files';
+
 class BridgeGenerator {
   /// Workspace root path.
   final String workspacePath;
@@ -1636,16 +1643,11 @@ class BridgeGenerator {
       // transitive dependencies including sky_engine, making dart:ui types like
       // Color, Offset, and Size resolve correctly to dart:ui instead of being
       // reported as InvalidType.
-      final wsPackageConfig = File(
-        p.join(
-          analysisIncludedPath(workspacePath),
-          '.dart_tool',
-          'package_config.json',
-        ),
-      );
-      final packageConfigFile = wsPackageConfig.existsSync()
-          ? wsPackageConfig.path
-          : null;
+      // ghissues84: a pub workspace member resolves through the workspace
+      // root's config (effectivePackageConfig), not a file of its own.
+      final packageConfigFile = effectivePackageConfig(
+        analysisIncludedPath(workspacePath),
+      )?.path;
       // Forward any shared summaries to the per-package context so
       // dart:core / dart:ui (via sdkSummaryPath) and hosted-package
       // types resolve from .sum bundles instead of being re-scanned.
@@ -1681,45 +1683,16 @@ class BridgeGenerator {
   /// cached. Unlike the hardcoded sub-workspace search this covers every
   /// package the resolution graph knows about (including `distributed/`).
   String? _packageRootSync(String packageName) {
-    var roots = _packageConfigRoots;
-    if (roots == null) {
-      roots = <String, String>{};
-      final packageConfigFile = File(
-        '$workspacePath/.dart_tool/package_config.json',
-      );
-      if (packageConfigFile.existsSync()) {
-        try {
-          final json =
-              jsonDecode(packageConfigFile.readAsStringSync())
-                  as Map<String, dynamic>;
-          final packages = json['packages'] as List<dynamic>?;
-          if (packages != null) {
-            for (final pkg in packages) {
-              final name = pkg['name'] as String?;
-              var rootUri = pkg['rootUri'] as String?;
-              if (name == null || rootUri == null) continue;
-              if (rootUri.startsWith('file://')) {
-                rootUri = Uri.parse(rootUri).toFilePath();
-              } else {
-                // rootUri is relative to the .dart_tool directory.
-                rootUri = p.join(workspacePath, '.dart_tool', rootUri);
-              }
-              // GEN-119: the root MUST be absolute. d4rtgen is invoked as
-              // `d4rtgen -s .`, so `workspacePath` is routinely relative and
-              // the own package's `rootUri` (`../`) collapses to `.`. Every
-              // path derived from such a root starts with `lib/` rather than
-              // containing `/lib/`, which `_getPackageUri` cannot map back to
-              // a package URI — it falls through to its pass-the-path-along
-              // branch and a bare path leaks into the generated imports.
-              roots[name] = p.normalize(p.absolute(rootUri));
-            }
-          }
-        } catch (e) {
-          if (verbose) print('Error reading package_config.json: $e');
-        }
-      }
-      _packageConfigRoots = roots;
-    }
+    // ghissues84: the effective config - the workspace root's for a pub
+    // workspace member - with relative rootUris resolved against the config's
+    // own directory. GEN-119: the roots are absolute (packageRootsFromConfig
+    // normalizes them), as `_getPackageUri` needs.
+    final roots = _packageConfigRoots ??= switch (effectivePackageConfig(
+      workspacePath,
+    )) {
+      final config? => packageRootsFromConfig(config),
+      null => <String, String>{},
+    };
     return roots[packageName];
   }
 
@@ -1735,38 +1708,9 @@ class BridgeGenerator {
       return _packagePathCache[packageName];
     }
 
-    String? result;
-
-    // Try to read from .dart_tool/package_config.json (most reliable)
-    final packageConfigFile = File(
-      '$workspacePath/.dart_tool/package_config.json',
-    );
-    if (packageConfigFile.existsSync()) {
-      try {
-        final content = await packageConfigFile.readAsString();
-        final json = jsonDecode(content) as Map<String, dynamic>;
-        final packages = json['packages'] as List<dynamic>?;
-        if (packages != null) {
-          for (final pkg in packages) {
-            if (pkg['name'] == packageName) {
-              var rootUri = pkg['rootUri'] as String;
-              // rootUri is relative to .dart_tool directory
-              if (rootUri.startsWith('../')) {
-                rootUri = p.normalize(
-                  p.join(workspacePath, '.dart_tool', rootUri),
-                );
-              } else if (rootUri.startsWith('file://')) {
-                rootUri = Uri.parse(rootUri).toFilePath();
-              }
-              result = rootUri;
-              break;
-            }
-          }
-        }
-      } catch (e) {
-        if (verbose) print('Error reading package_config.json: $e');
-      }
-    }
+    // The package config (most reliable): the effective one, the workspace
+    // root's for a pub workspace member (ghissues84).
+    String? result = _packageRootSync(packageName);
 
     // Fallback: Check sibling directories (common in monorepo)
     if (result == null) {
@@ -1845,11 +1789,12 @@ class BridgeGenerator {
   /// as the implementation of `dart:ui`. Returns null if the package is
   /// not present or the file can't be read.
   String? _resolveDartUiViaSkyEngine() {
-    final absoluteWorkspacePath = analysisIncludedPath(workspacePath);
-    final configFile = File(
-      p.join(absoluteWorkspacePath, '.dart_tool', 'package_config.json'),
+    // ghissues84: the effective config (a workspace member's is the root's);
+    // its relative rootUris resolve against its own directory.
+    final configFile = effectivePackageConfig(
+      analysisIncludedPath(workspacePath),
     );
-    if (!configFile.existsSync()) return null;
+    if (configFile == null) return null;
     try {
       final doc =
           jsonDecode(configFile.readAsStringSync()) as Map<String, dynamic>;
@@ -1863,9 +1808,7 @@ class BridgeGenerator {
         if (rootUri.startsWith('file://')) {
           rootPath = Uri.parse(rootUri).toFilePath();
         } else {
-          rootPath = p.normalize(
-            p.join(absoluteWorkspacePath, '.dart_tool', rootUri),
-          );
+          rootPath = p.normalize(p.join(configFile.parent.path, rootUri));
         }
         final libDir = p.normalize(p.join(rootPath, packageUri));
         return p.normalize(p.join(libDir, 'ui', 'ui.dart'));
@@ -2703,7 +2646,7 @@ class BridgeGenerator {
       return BridgeGeneratorResult(
         classesGenerated: 0,
         outputFiles: [],
-        errors: ['No exports found in barrel files: ${barrelFiles.join(', ')}'],
+        errors: ['$noExportsFoundError: ${barrelFiles.join(', ')}'],
         warnings: [],
       );
     }
@@ -2818,7 +2761,7 @@ class BridgeGenerator {
       return BridgeGeneratorResult(
         classesGenerated: 0,
         outputFiles: [],
-        errors: ['No exports found in barrel files: ${barrelFiles.join(', ')}'],
+        errors: ['$noExportsFoundError: ${barrelFiles.join(', ')}'],
         warnings: [],
       );
     }
@@ -4190,8 +4133,14 @@ class BridgeGenerator {
     final packageName = withoutPrefix.substring(0, slashIndex);
     final relativePath = withoutPrefix.substring(slashIndex + 1);
 
-    // Try to find the package in the workspace
-    // First check sibling directories (common in monorepo)
+    // ghissues84: the package config first, as [_resolvePackagePath] does;
+    // a pub workspace member resolves through the root's.
+    final configRoot = _packageRootSync(packageName);
+    if (configRoot != null) {
+      return p.normalize(p.join(configRoot, 'lib', relativePath));
+    }
+
+    // Then sibling directories (common in monorepo)
     final workspaceParent = p.dirname(workspacePath);
     final siblingPackage = Directory('$workspaceParent/$packageName');
     if (siblingPackage.existsSync()) {
@@ -5483,29 +5432,8 @@ class BridgeGenerator {
     final packageName = withoutScheme.substring(0, slashIndex);
     final relativePath = withoutScheme.substring(slashIndex + 1);
 
-    final configFile = File('$workspacePath/.dart_tool/package_config.json');
-    if (!configFile.existsSync()) return null;
-    try {
-      final content = configFile.readAsStringSync();
-      final json = jsonDecode(content) as Map<String, dynamic>;
-      final packages = json['packages'] as List<dynamic>?;
-      if (packages != null) {
-        for (final pkg in packages) {
-          if (pkg['name'] == packageName) {
-            var rootUri = pkg['rootUri'] as String;
-            if (rootUri.startsWith('../')) {
-              rootUri = p.normalize(
-                p.join(workspacePath, '.dart_tool', rootUri),
-              );
-            } else if (rootUri.startsWith('file://')) {
-              rootUri = Uri.parse(rootUri).toFilePath();
-            }
-            return p.join(rootUri, 'lib', relativePath);
-          }
-        }
-      }
-    } catch (_) {}
-    return null;
+    final root = _packageRootSync(packageName);
+    return root == null ? null : p.join(root, 'lib', relativePath);
   }
 
   /// Checks if a barrel file defines or exports a given type name.

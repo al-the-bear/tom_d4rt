@@ -34,6 +34,7 @@ import 'generated_stamp.dart';
 import 'sdk_utils.dart' show getSdkPath;
 import 'type_rendering.dart' show renderDartType, renderDartTypeExpanded;
 import 'generated_code_formatter.dart';
+import 'package_config_locator.dart';
 
 /// Information about a method that needs proxying.
 class _AbstractMethodInfo {
@@ -736,10 +737,9 @@ bool interpreterAtLeast(
   final package = match?.group(1);
   final floor = floors[package];
   if (package == null || floor == null) return false;
-  final configFile = File(
-    p.join(projectPath, '.dart_tool', 'package_config.json'),
-  );
-  if (!configFile.existsSync()) return false;
+  // ghissues84: a pub workspace member resolves through the root's config.
+  final configFile = effectivePackageConfig(projectPath);
+  if (configFile == null) return false;
   try {
     final json = jsonDecode(configFile.readAsStringSync());
     final packages = (json as Map)['packages'] as List;

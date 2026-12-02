@@ -1,3 +1,27 @@
+## 1.71.0
+
+### Fixed — d4rtgen in a member of a Dart pub workspace (ghissues84, GitHub #26)
+
+A pub workspace keeps the only `.dart_tool/package_config.json` and
+`pubspec.lock` at its root; a member holds just
+`.dart_tool/pub/workspace_ref.json`. The generator read the member's own
+config only, so every `package:` barrel failed to resolve:
+`GEN-076: Module b generated 0 classes`, an `ERROR: No exports found` that
+still exited 0, and a `pubspec.lock not found` warning from the summary stage.
+
+- The effective package config is found once (`effectivePackageConfig`): the
+  workspace root's for a member (through `workspace_ref.json`, or a
+  `resolution: workspace` pubspec), else the project's own. Relative
+  `rootUri`s resolve against the config's own directory. Every reader goes
+  through it: package roots, `package:` URI resolution, the GEN-069 analysis
+  context, the `sky_engine` lookup, the formatter's language version, the
+  emitted-floor check, `dart pub get`'s need, the freshness check and the
+  fixture diagnostics.
+- The summary-cache stage and the pub-cache preflight are given the
+  resolution's root, so they read the workspace's `pubspec.lock`.
+- A module whose barrels resolve to no exports fails the `d4rtgen` run
+  (non-zero exit) instead of writing an empty bridge file.
+
 ## 1.70.0
 
 ### Fixed — a `$` in a bridged name breaks the generated file (ghissues83, GitHub #25)

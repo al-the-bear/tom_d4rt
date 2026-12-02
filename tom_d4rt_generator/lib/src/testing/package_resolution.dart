@@ -28,6 +28,7 @@ import 'dart:io';
 import 'package:path/path.dart' as p;
 
 import 'project_discovery.dart';
+import '../package_config_locator.dart';
 
 /// Directories under [root] that contain a `pubspec.yaml`, relative to [root]
 /// and sorted. `.dart_tool` and `build` trees are skipped.
@@ -43,10 +44,9 @@ List<String> findDartProjects(String root) =>
 /// directory that exists without a `pubspec.yaml` — the one damage `dart pub
 /// get` does not repair.
 List<String> resolutionProblems(String projectPath) {
-  final configFile = File(
-    p.join(projectPath, '.dart_tool', 'package_config.json'),
-  );
-  if (!configFile.existsSync()) {
+  // ghissues84: a pub workspace member is resolved through the root's config.
+  final configFile = effectivePackageConfig(projectPath);
+  if (configFile == null) {
     return ['no .dart_tool/package_config.json — never resolved here'];
   }
   final Object? decoded;

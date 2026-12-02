@@ -33,6 +33,7 @@ import 'package:path/path.dart' as p;
 import 'bridge_api.dart';
 import 'build_config_loader.dart';
 import 'generation_preview.dart';
+import 'package_config_locator.dart';
 
 /// One generated file whose committed copy does not match a fresh generation.
 class StaleBridge {
@@ -176,10 +177,8 @@ Future<BridgeFreshness> checkBridgeFreshness(String projectPath) async {
   // `generateBridges` runs `dart pub get` for a package without a package
   // config. That is a subprocess, which no `dart:io` overlay can redirect, and
   // it would rewrite `pubspec.lock` in place. An unresolved package is refused.
-  final packageConfig = File(
-    p.join(packageRoot, '.dart_tool', 'package_config.json'),
-  );
-  if (!packageConfig.existsSync()) {
+  // ghissues84: a pub workspace member is resolved through the root's config.
+  if (effectivePackageConfig(packageRoot) == null) {
     return BridgeFreshness(
       checked: const [],
       stale: const [],

@@ -250,6 +250,15 @@ Future<List<String>> _processProjectDirect(
     for (final error in result.errors) {
       print('  ERROR: $error');
     }
+    // ghissues84: a module whose barrels resolve to nothing is not a run that
+    // generated 0 classes, it is a run that could not see its sources (an
+    // unresolved package: barrel). Fail it, so the exit code says so.
+    final unresolved = result.errors.where(
+      (e) => e.startsWith(noExportsFoundError),
+    );
+    if (unresolved.isNotEmpty) {
+      throw Exception(unresolved.join('; '));
+    }
     if (verbose) {
       print('  Complete');
       print('');
