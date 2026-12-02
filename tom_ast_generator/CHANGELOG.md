@@ -1,3 +1,12 @@
+## 0.2.12
+
+### Fixed — a collection `if` element keeps its case clause (ghissues85, GitHub #27)
+
+The converter copied the case clause of an if-case statement but not of an
+if-case element (`[if (x case final c) c]`), so a bundle lost the pattern and
+the guard. It now sets `SIfElement.caseClause` (tom_ast_model 0.3.4; the floor
+is 0.3.5, whose scope resolver models the if-case's scope).
+
 ## 0.2.11
 
 ### Changed — the bundle carries its static facts in `AstBundle.facts`

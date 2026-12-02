@@ -103,6 +103,12 @@ const Map<String, String> _deferred = {
   // the post-publish full corpus recorded under `Verification runs` at that
   // pair (ghissues1002, 2026-11-19). An empty map is the normal state; each
   // entry is a debt with its reason, deleted when the run is made.
+  '1.281.0':
+      'ghissues85: if-case element bindings; unpublished, released by the '
+      'batch release ghissues9990, which runs the post-publish corpus',
+  '0.262.0':
+      'ghissues85: if-case element bindings; unpublished, released by the '
+      'batch release ghissues9990, which runs the post-publish corpus',
 };
 
 List<int> _key(String v) => v.split('.').map(int.parse).toList();

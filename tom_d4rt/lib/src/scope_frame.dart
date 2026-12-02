@@ -36,6 +36,10 @@ class StaticCoord {
 /// the interpreter *does* push) is the unsafe direction and is what this list
 /// guards against by erring generous.
 bool opensLexicalFrame(AstNode node) {
+  // ghissues85: an if-case statement or element matches its pattern into an
+  // Environment of its own (`matchCaseClause`'s case environment).
+  if (node is IfStatement && node.caseClause != null) return true;
+  if (node is IfElement && node.caseClause != null) return true;
   return node is Block ||
       node is ForStatement ||
       node is ForElement ||
@@ -202,6 +206,45 @@ class StaticResolver extends GeneralizingAstVisitor<void> {
   @override
   void visitForElement(ForElement node) =>
       _pushAndDescend(node, slottable: false);
+
+  /// ghissues85: an if-case binds its pattern variables in an Environment of
+  /// its own, which holds the guard and the then branch; the scrutinee and the
+  /// else branch run outside it. Modelled as an opaque frame over exactly
+  /// that part, so a read of a pattern variable that shadows a local never
+  /// gets the local's depth-0 slot (`var c = 1; if (2 case final c) return c;`
+  /// read the outer slot through the case environment and crashed).
+  void _visitCase(
+    Expression scrutinee,
+    CaseClause caseClause,
+    AstNode thenPart,
+    AstNode? elsePart,
+  ) {
+    scrutinee.accept(this);
+    _stack.add(_Frame(false));
+    caseClause.accept(this);
+    thenPart.accept(this);
+    _stack.removeLast();
+    elsePart?.accept(this);
+  }
+
+  @override
+  void visitIfStatement(IfStatement node) {
+    final caseClause = node.caseClause;
+    if (caseClause == null) return super.visitIfStatement(node);
+    _visitCase(
+      node.expression,
+      caseClause,
+      node.thenStatement,
+      node.elseStatement,
+    );
+  }
+
+  @override
+  void visitIfElement(IfElement node) {
+    final caseClause = node.caseClause;
+    if (caseClause == null) return super.visitIfElement(node);
+    _visitCase(node.expression, caseClause, node.thenElement, node.elseElement);
+  }
 
   @override
   void visitWhileStatement(WhileStatement node) =>

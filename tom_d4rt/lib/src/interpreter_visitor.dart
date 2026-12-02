@@ -9771,6 +9771,43 @@ class InterpreterVisitor extends GeneralizingAstVisitor<Object?> {
     } else if (element is IfElement) {
       final conditionValue = element.expression.accept<Object?>(this);
       if (conditionValue is AsyncSuspensionRequest) return conditionValue;
+      // ghissues85 (GitHub #27): `[if (text case final c) c]` - the element's
+      // pattern is matched into a scope of its own, as an if-case statement's
+      // is, and the then element is built there. The scrutinee is no
+      // condition, so it is never tested as a boolean.
+      final caseClause = element.caseClause;
+      if (caseClause != null) {
+        final caseEnvironment = Environment(enclosing: environment);
+        final matched = matchCaseClause(
+          caseClause,
+          conditionValue,
+          caseEnvironment,
+        );
+        // Propagated: the literal is rebuilt from its first element on
+        // resumption, so the match runs again then.
+        if (matched is AsyncSuspensionRequest) return matched;
+        if (matched == true) {
+          final previousEnvironment = environment;
+          try {
+            environment = caseEnvironment;
+            return _processCollectionElement(
+              element.thenElement,
+              collection,
+              isMap: isMap,
+            );
+          } finally {
+            environment = previousEnvironment;
+          }
+        }
+        if (element.elseElement != null) {
+          return _processCollectionElement(
+            element.elseElement!,
+            collection,
+            isMap: isMap,
+          );
+        }
+        return null;
+      }
       bool conditionResult;
       final bridgedInstance = toBridgedInstance(conditionValue);
       if (conditionValue is bool) {

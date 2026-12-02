@@ -361,7 +361,10 @@ const _divergentBodies = <String, Map<String, String>>{
     'InterpreterVisitor._castTypeDescription': '81b8f29e',
     'InterpreterVisitor._tryCast': 'c54f1a19',
     'InterpreterVisitor._matchAndBind': 'bcdd64fd',
-    'InterpreterVisitor._processCollectionElement': '14f71e24',
+    // ghissues85: the if-case element branch landed in both trees in the same
+    // change (the mirror's `condition` / `thenElement!` are the analyzer's
+    // `expression` / `thenElement`), so the signature moved with it.
+    'InterpreterVisitor._processCollectionElement': 'c323c444',
     // GHISSUES7: the prefix's accessor — the analyzer's import prefix names a
     // token (`importPrefix?.name.lexeme`), the mirror's an identifier
     // (`importPrefix?.name`).

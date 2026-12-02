@@ -605,10 +605,10 @@ packages:
     dependency: "direct main"
     description:
       name: tom_ast_model
-      sha256: d695eeca45e9551f5d434d67a1a53c3d5147244e6c1a3a650c289ae5e371e38f
+      sha256: "4ebd604b1e019c0770c9460759bd597fa17343dc2fb7149c0c8436185c5d735a"
       url: "https://pub.dev"
     source: hosted
-    version: "0.3.3"
+    version: "0.3.5"
   tom_build_base:
     dependency: "direct main"
     description:

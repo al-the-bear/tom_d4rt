@@ -1181,6 +1181,8 @@ class AstConverter {
       condition: _as<SExpression>(node.expression),
       thenElement: _as<SCollectionElement>(node.thenElement),
       elseElement: _as<SCollectionElement>(node.elseElement),
+      // ghissues85 (GitHub #27): `[if (x case final c) c]`.
+      caseClause: _as<SCaseClause>(node.caseClause),
     );
   }
 

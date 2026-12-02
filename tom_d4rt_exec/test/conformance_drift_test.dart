@@ -605,9 +605,28 @@ const _partialTwinBudget = 0;
 /// publishes tom_d4rt_ast 0.261.0 ports it. The copier surface a port would
 /// have added is static calls and prefixed identifiers on a bridged class,
 /// which the corpus copies on every run.
-const _copierGapBudget = 42;
+///
+/// 42 -> 43: GHISSUES85 added `ghissues85_collection_if_case_test.dart`, which
+/// runs source to check that a collection `if` element with a case clause
+/// binds its pattern (guards, else elements, sets, maps, for elements, awaits)
+/// and that an if-case statement's binding shadowing a local reads its own
+/// value, against native Dart. Exec resolves tom_d4rt_ast 0.260.0 and
+/// tom_ast_generator 0.2.11 from pub.dev, where the element loses its case
+/// clause, so a port would fail. Its ast twin holds the mechanism, from the
+/// same file bundled parse-only and resolved. The release that publishes
+/// tom_d4rt_ast 0.262.0 and tom_ast_generator 0.2.12 ports it. The copier
+/// surface a port would add is if-case elements, which the corpus does not
+/// use yet.
+const _copierGapBudget = 43;
 
 const Map<String, _Coverage> _coveredElsewhere = {
+  'ghissues85_collection_if_case_test.dart': _Coverage(
+    'ast:runtime/ghissues85_collection_if_case_test.dart',
+    _astTwin,
+    layer: _Layer.script,
+    refCases: 3,
+    twinCases: 3,
+  ),
   'vsbrunner2_static_call_with_runtime_type_bridge_test.dart': _Coverage(
     'ast:runtime/vsbrunner2_static_call_with_runtime_type_bridge_test.dart',
     _astTwin,

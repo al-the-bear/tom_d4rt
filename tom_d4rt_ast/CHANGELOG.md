@@ -1,3 +1,24 @@
+## 0.262.0
+
+### Fixed — collection `if` elements with a case clause (ghissues85, GitHub #27)
+
+`[if (text case final c) c]` failed with `Undefined variable: c`, and
+`[if (text case _) 'matched']` with `Condition in collection 'if' must be a
+boolean, but got String`: the collection-element path tested the scrutinee as
+a boolean and ignored the case clause.
+
+- The element matches its pattern into a scope of its own (`matchCaseClause`,
+  shared with if-case statements), builds the then element there, else the
+  else element; a guard, an else element, set and map literals, for elements
+  and an `await` in the scrutinee, the guard or the element work as in Dart.
+- Needs tom_ast_model 0.3.5: `SIfElement.caseClause` carries the clause
+  (tom_ast_generator 0.2.12 copies it), and its scope resolver models an
+  if-case's scope, so a read of a pattern variable that shadows a local gets
+  no stale slot.
+
+Name resolution: yes — a name read inside an if-case element's then element
+(or guard) resolves to the pattern's binding.
+
 ## 0.261.0
 
 ### Fixed — statics of a class resolve while a bridge for the interpreter's own `BridgedClass` type is registered (vsbrunner2)

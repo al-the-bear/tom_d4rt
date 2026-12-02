@@ -1,3 +1,26 @@
+## 1.281.0
+
+### Fixed — collection `if` elements with a case clause (ghissues85, GitHub #27)
+
+`[if (text case final c) c]` failed with `Undefined variable: c`, and
+`[if (text case _) 'matched']` with `Condition in collection 'if' must be a
+boolean, but got String`: the collection-element path tested the scrutinee as
+a boolean and ignored the case clause.
+
+- The element matches its pattern into a scope of its own (`matchCaseClause`,
+  shared with if-case statements), builds the then element there, else the
+  else element; a guard, an else element, set and map literals, for elements
+  and an `await` in the scrutinee, the guard or the element work as in Dart.
+- The static name report knows the binding (`visitIfElement`), so reading it
+  is no longer reported as undefined before the program runs.
+- The slot resolver (`scope_frame.dart`) models an if-case's scope: a read of a
+  pattern variable that shadows a local (`var c = 1; if (2 case final c)
+  return c;`, an if-case statement without a block, as well as an element)
+  read the local's slot through the case environment and crashed.
+
+Name resolution: yes — a name read inside an if-case element's then element
+(or guard) resolves to the pattern's binding.
+
 ## 1.280.0
 
 ### Fixed — statics of a class resolve while a bridge for the interpreter's own `BridgedClass` type is registered (vsbrunner2)

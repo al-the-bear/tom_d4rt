@@ -468,6 +468,25 @@ class _NameReportVisitor extends GeneralizingAstVisitor<void> {
     _pop();
   }
 
+  /// ghissues85 (GitHub #27): `[if (text case final c) c]` binds `c` for the
+  /// guard and the then element, as an if-case statement does. Without this
+  /// visitor the binding was reported as undefined before the program ran.
+  /// The scrutinee and the else element see only the enclosing names.
+  @override
+  void visitIfElement(IfElement node) {
+    final caseClause = node.caseClause;
+    if (caseClause == null) {
+      node.visitChildren(this);
+      return;
+    }
+    node.expression.accept(this);
+    _push(_patternNames(caseClause.guardedPattern.pattern));
+    caseClause.accept(this);
+    node.thenElement.accept(this);
+    _pop();
+    node.elseElement?.accept(this);
+  }
+
   @override
   void visitVariableDeclarationStatement(VariableDeclarationStatement node) {
     for (final v in node.variables.variables) {
