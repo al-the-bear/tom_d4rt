@@ -1,3 +1,17 @@
+## 1.68.0
+
+### Fixed — the generated test runner registers the sub-package barrels
+
+`d4rtrun.b.dart` registered each module's bridges under the module's own
+barrels only. A script importing a sub-package the module re-exports (for
+example `package:tom_todo_model/tom_todo_model.dart` through
+tom_vscode_bridge) found nothing in it under the runner - `Undefined variable:
+TomTodo` - although the same script ran under a host registering the generated
+`dartscript.b.dart`. The runner's `_registerBridges` now also registers each
+module under its `subPackageBarrels()` with `onlyOwnPackage: true`, as the
+dartscript registration does (GEN-030). Regenerate to pick it up; only the
+runner changes.
+
 ## 1.67.0
 
 ### Fixed — getters whose type nests a class type parameter read through `dynamic`

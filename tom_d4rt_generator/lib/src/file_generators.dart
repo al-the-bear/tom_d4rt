@@ -412,6 +412,21 @@ String generateTestRunnerContent(
         buffer.writeln('  );');
       }
     }
+
+    // GEN-030, as the dartscript registration: a script may import a
+    // sub-package the module re-exports, and finds there what that package
+    // itself declares (vsbrunner1: the runner registered the module's own
+    // barrels only, so such a script failed under it).
+    final prefix = '${module.name}_bridges';
+    final bridgeClass = '${capitalizedModuleName}Bridge';
+    buffer.writeln('  // Register under sub-package barrels for direct imports');
+    buffer.writeln(
+      '  for (final barrel in $prefix.$bridgeClass.subPackageBarrels()) {',
+    );
+    buffer.writeln(
+      '    $prefix.$bridgeClass.registerBridges(d4rt, barrel, onlyOwnPackage: true);',
+    );
+    buffer.writeln('  }');
   }
 
   buffer.writeln('}');

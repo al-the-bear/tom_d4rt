@@ -199,6 +199,44 @@ void main() {
       );
     });
 
+    test('GHF2-5: the generated test runner registers sub-package barrels '
+        'with onlyOwnPackage, after the module\'s own barrel [2026-12-02]', () {
+      // vsbrunner1: d4rtrun.b.dart registered the module's barrels only, so
+      // a script importing a re-exported sub-package found nothing in it
+      // under the runner while it ran under a host registering
+      // dartscript.b.dart.
+      final content = generateTestRunnerContent(
+        BridgeConfig(
+          name: _main,
+          modules: [
+            ModuleConfig(
+              name: 'all',
+              barrelFiles: ['lib/$_main.dart'],
+              outputPath: 'lib/src/bridges/all_bridges.b.dart',
+            ),
+          ],
+        ),
+        testRunnerPath: 'bin/d4rtrun.b.dart',
+        packageName: _main,
+      );
+      final body = content.substring(
+        content.indexOf('void _registerBridges(D4rt d4rt) {'),
+      );
+      final own = body.indexOf("'package:$_main/$_main.dart'");
+      final loop = body.indexOf(
+        'for (final barrel in all_bridges.AllBridge.subPackageBarrels()) {',
+      );
+      expect(own, isNonNegative);
+      expect(loop, greaterThan(own));
+      expect(
+        body,
+        contains(
+          'all_bridges.AllBridge.registerBridges(d4rt, barrel, '
+          'onlyOwnPackage: true);',
+        ),
+      );
+    });
+
     Future<String> run(String script, {required bool onlyOwn}) async {
       final bin = Directory(p.join(root.path, 'bin'))
         ..createSync(recursive: true);
