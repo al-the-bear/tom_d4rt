@@ -6831,7 +6831,11 @@ class BridgeGenerator {
     buffer.writeln('    return {');
     for (final cls in classes) {
       if (cls.allSupertypeNames.isEmpty) continue;
-      final supers = cls.allSupertypeNames.map((s) => "'$s'").join(', ');
+      // ghissues83: a Freezed union's private `_$X` mixin stays in the table
+      // (assignability sees it), escaped so `$` is not an interpolation.
+      final supers = cls.allSupertypeNames
+          .map((s) => "'${_escapeString(s)}'")
+          .join(', ');
       buffer.writeln("      '${_escapeString(cls.name)}': [$supers],");
     }
     buffer.writeln('    };');
@@ -6853,7 +6857,7 @@ class BridgeGenerator {
     buffer.writeln('  static Map<String, String> classAliases() {');
     buffer.writeln('    return {');
     for (final entry in _typeAliases.entries) {
-      buffer.writeln("      '${entry.key}': '${entry.value}',");
+      buffer.writeln("      '${_escapeString(entry.key)}': '${_escapeString(entry.value)}',");
     }
     buffer.writeln('    };');
     buffer.writeln('  }');
@@ -6873,7 +6877,7 @@ class BridgeGenerator {
     buffer.writeln('  static List<String> functionTypedefs() {');
     buffer.writeln('    return [');
     for (final name in _typedefExpansions.keys) {
-      buffer.writeln("      '$name',");
+      buffer.writeln("      '${_escapeString(name)}',");
     }
     buffer.writeln('    ];');
     buffer.writeln('  }');
@@ -6893,7 +6897,7 @@ class BridgeGenerator {
       final arity = _typedefArity[name];
       if (arity == null) continue;
       buffer.writeln(
-        "      '$name': (required: ${arity.required}, max: ${arity.max}),",
+        "      '${_escapeString(name)}': (required: ${arity.required}, max: ${arity.max}),",
       );
     }
     buffer.writeln('    };');
@@ -6912,7 +6916,7 @@ class BridgeGenerator {
         enumInfo.sourceFile,
       );
       buffer.writeln('      BridgedEnumDefinition<$prefixedEnumName>(');
-      buffer.writeln("        name: '${enumInfo.name}',");
+      buffer.writeln("        name: '${_escapeString(enumInfo.name)}',");
       buffer.writeln('        values: $prefixedEnumName.values,');
 
       // GEN-041: Emit getter adapters for enhanced enum fields
@@ -6920,7 +6924,7 @@ class BridgeGenerator {
         buffer.writeln('        getters: {');
         for (final getter in enumInfo.getterNames) {
           buffer.writeln(
-            "          '$getter': (visitor, target) => (target as $prefixedEnumName).$getter,",
+            "          '${_escapeString(getter)}': (visitor, target) => (target as $prefixedEnumName).$getter,",
           );
         }
         buffer.writeln('        },');
@@ -6934,7 +6938,7 @@ class BridgeGenerator {
         for (final methodDetail in enumInfo.methodDetails) {
           final method = methodDetail.name;
           buffer.writeln(
-            "          '$method': (visitor, target, positional, named, typeArgs) {",
+            "          '${_escapeString(method)}': (visitor, target, positional, named, typeArgs) {",
           );
           buffer.writeln('            final t = target as $prefixedEnumName;');
 
@@ -6966,7 +6970,7 @@ class BridgeGenerator {
         buffer.writeln('        staticGetters: {');
         for (final getter in enumInfo.staticGetterNames) {
           buffer.writeln(
-            "          '$getter': () => $prefixedEnumName.$getter,",
+            "          '${_escapeString(getter)}': () => $prefixedEnumName.$getter,",
           );
         }
         buffer.writeln('        },');
@@ -6981,7 +6985,7 @@ class BridgeGenerator {
         for (final methodDetail in enumInfo.staticMethodDetails) {
           final method = methodDetail.name;
           buffer.writeln(
-            "          '$method': (visitor, positional, named, typeArgs) {",
+            "          '${_escapeString(method)}': (visitor, positional, named, typeArgs) {",
           );
           if (methodDetail.hasCollectionParams) {
             _emitEnumMethodWithCoercion(
@@ -7023,7 +7027,7 @@ class BridgeGenerator {
     buffer.writeln('    return {');
     for (final enumInfo in enums) {
       final sourceUri = _getPackageUri(enumInfo.sourceFile);
-      buffer.writeln("      '${enumInfo.name}': '$sourceUri',");
+      buffer.writeln("      '${_escapeString(enumInfo.name)}': '$sourceUri',");
     }
     buffer.writeln('    };');
     buffer.writeln('  }');
@@ -7069,17 +7073,18 @@ class BridgeGenerator {
       // GEN-063: Use full generic type for cast (e.g., List<CommandResult> not just List)
       final onTypeCast = _resolveExtensionCastType(ext, onTypePrefixed);
       buffer.writeln('      BridgedExtensionDefinition(');
-      if (ext.name != null) {
-        buffer.writeln("        name: '${ext.name}',");
+      final extName = ext.name;
+      if (extName != null) {
+        buffer.writeln("        name: '${_escapeString(extName)}',");
       }
-      buffer.writeln("        onTypeName: '${ext.onTypeName}',");
+      buffer.writeln("        onTypeName: '${_escapeString(ext.onTypeName)}',");
 
       // Getter adapters
       if (ext.getterNames.isNotEmpty) {
         buffer.writeln('        getters: {');
         for (final getter in ext.getterNames) {
           buffer.writeln(
-            "          '$getter': (visitor, target) => (target as $onTypeCast).$getter,",
+            "          '${_escapeString(getter)}': (visitor, target) => (target as $onTypeCast).$getter,",
           );
         }
         buffer.writeln('        },');
@@ -7090,7 +7095,7 @@ class BridgeGenerator {
         buffer.writeln('        setters: {');
         for (final setter in ext.setterNames) {
           buffer.writeln(
-            "          '$setter': (visitor, target, value) => (target as $onTypeCast).$setter = value,",
+            "          '${_escapeString(setter)}': (visitor, target, value) => (target as $onTypeCast).$setter = value,",
           );
         }
         buffer.writeln('        },');
@@ -7110,7 +7115,7 @@ class BridgeGenerator {
 
         for (final methodName in ext.methodNames) {
           buffer.writeln(
-            "          '$methodName': (visitor, target, positional, named, typeArgs) {",
+            "          '${_escapeString(methodName)}': (visitor, target, positional, named, typeArgs) {",
           );
           buffer.writeln('            final t = target as $onTypeCast;');
 
@@ -7184,7 +7189,7 @@ class BridgeGenerator {
         continue;
       }
       emittedExtensionUris[key] = sourceUri;
-      buffer.writeln("      '$key': '$sourceUri',");
+      buffer.writeln("      '${_escapeString(key)}': '$sourceUri',");
     }
     buffer.writeln('    };');
     buffer.writeln('  }');
@@ -7476,16 +7481,16 @@ class BridgeGenerator {
         buffer.writeln('    try {');
         if (override != null) {
           buffer.writeln(
-            "      interpreter.registerGlobalVariable('${variable.name}', $prefixedGlobalsBridge.$override(), importPath, sourceUri: '$sourceUri');",
+            "      interpreter.registerGlobalVariable('${_escapeString(variable.name)}', $prefixedGlobalsBridge.$override(), importPath, sourceUri: '$sourceUri');",
           );
         } else {
           buffer.writeln(
-            "      interpreter.registerGlobalVariable('${variable.name}', $prefixedVarName, importPath, sourceUri: '$sourceUri');",
+            "      interpreter.registerGlobalVariable('${_escapeString(variable.name)}', $prefixedVarName, importPath, sourceUri: '$sourceUri');",
           );
         }
         buffer.writeln('    } catch (e) {');
         buffer.writeln(
-          "      errors.add('Failed to register variable \"${variable.name}\": \$e');",
+          "      errors.add('Failed to register variable \"${_escapeString(variable.name)}\": \$e');",
         );
         buffer.writeln('    }');
         buffer.writeln('    }');
@@ -7516,11 +7521,11 @@ class BridgeGenerator {
         buffer.writeln("    if (include == null || include('$sourceUri')) {");
         if (override != null) {
           buffer.writeln(
-            "    interpreter.registerGlobalGetter('${variable.name}', $prefixedGlobalsBridge.$override(), importPath, sourceUri: '$sourceUri');",
+            "    interpreter.registerGlobalGetter('${_escapeString(variable.name)}', $prefixedGlobalsBridge.$override(), importPath, sourceUri: '$sourceUri');",
           );
         } else {
           buffer.writeln(
-            "    interpreter.registerGlobalGetter('${variable.name}', () => $prefixedGetterName, importPath, sourceUri: '$sourceUri');",
+            "    interpreter.registerGlobalGetter('${_escapeString(variable.name)}', () => $prefixedGetterName, importPath, sourceUri: '$sourceUri');",
           );
         }
 
@@ -7534,7 +7539,7 @@ class BridgeGenerator {
             sourceFilePath: variable.sourceFile,
           );
           buffer.writeln(
-            "    interpreter.registerGlobalSetter('${variable.name}', (v) => $prefixedGetterName = v as $resolvedSetterType, importPath, sourceUri: '$sourceUri');",
+            "    interpreter.registerGlobalSetter('${_escapeString(variable.name)}', (v) => $prefixedGetterName = v as $resolvedSetterType, importPath, sourceUri: '$sourceUri');",
           );
         }
         buffer.writeln('    }');
@@ -7578,7 +7583,7 @@ class BridgeGenerator {
             globalsUserBridge.sourceFile,
           );
           buffer.writeln(
-            "      '${func.name}': $prefixedGlobalsBridge.$override,",
+            "      '${_escapeString(func.name)}': $prefixedGlobalsBridge.$override,",
           );
           continue;
         }
@@ -7595,7 +7600,7 @@ class BridgeGenerator {
         );
 
         buffer.writeln(
-          "      '${func.name}': (visitor, positional, named, typeArgs) {",
+          "      '${_escapeString(func.name)}': (visitor, positional, named, typeArgs) {",
         );
 
         // Count required positional parameters
@@ -7604,7 +7609,7 @@ class BridgeGenerator {
             .length;
         if (requiredPositionalCount > 0) {
           buffer.writeln(
-            "        D4.requireMinArgs(positional, $requiredPositionalCount, '${func.name}');",
+            "        D4.requireMinArgs(positional, $requiredPositionalCount, '${_escapeString(func.name)}');",
           );
         }
 
@@ -7689,16 +7694,16 @@ class BridgeGenerator {
               final rawVarName = '${localName}Raw';
               if (param.isRequired) {
                 argDeclarations.add(
-                  "        final $rawVarName = named['${param.name}'];",
+                  "        final $rawVarName = named['${_escapeString(param.name)}'];",
                 );
                 argDeclarations.add("        if ($rawVarName == null) {");
                 argDeclarations.add(
-                  "          throw ArgumentError('${func.name}: Missing required named argument \"${param.name}\"');",
+                  "          throw ArgumentError('${_escapeString(func.name)}: Missing required named argument \"${_escapeString(param.name)}\"');",
                 );
                 argDeclarations.add("        }");
               } else {
                 argDeclarations.add(
-                  "        final $rawVarName = named['${param.name}'];",
+                  "        final $rawVarName = named['${_escapeString(param.name)}'];",
                 );
               }
 
@@ -7744,7 +7749,7 @@ class BridgeGenerator {
                   argDeclarations.addAll(
                     _generateInlineFunctionListConversion(
                       localName: localName,
-                      rawListExpr: "named['${param.name}']",
+                      rawListExpr: "named['${_escapeString(param.name)}']",
                       elementType: _functionListElementType(
                         elementType,
                         rawElementType,
@@ -7770,15 +7775,15 @@ class BridgeGenerator {
               if (param.isRequired) {
                 // GEN-071: Required nullable params only check containsKey, non-nullable also check null
                 final requiredCheck = isNullable
-                    ? "!named.containsKey('${param.name}')"
-                    : "!named.containsKey('${param.name}') || named['${param.name}'] == null";
+                    ? "!named.containsKey('${_escapeString(param.name)}')"
+                    : "!named.containsKey('${_escapeString(param.name)}') || named['${_escapeString(param.name)}'] == null";
                 argDeclarations.add("        if ($requiredCheck) {");
                 argDeclarations.add(
-                  "          throw ArgumentError('${func.name}: Missing required named argument \"${param.name}\"');",
+                  "          throw ArgumentError('${_escapeString(func.name)}: Missing required named argument \"${_escapeString(param.name)}\"');",
                 );
                 argDeclarations.add("        }");
                 argDeclarations.add(
-                  "        final $localName = $coerceMethod<$elementType>(named['${param.name}'], '${param.name}');",
+                  "        final $localName = $coerceMethod<$elementType>(named['${_escapeString(param.name)}'], '${_escapeString(param.name)}');",
                 );
               } else if (param.defaultValue != null) {
                 final prefixedDefault = _prefixDefaultValue(
@@ -7789,10 +7794,10 @@ class BridgeGenerator {
                 );
                 if (prefixedDefault != null) {
                   argDeclarations.add(
-                    "        final $localName = named.containsKey('${param.name}') && named['${param.name}'] != null",
+                    "        final $localName = named.containsKey('${_escapeString(param.name)}') && named['${_escapeString(param.name)}'] != null",
                   );
                   argDeclarations.add(
-                    "            ? $coerceMethod<$elementType>(named['${param.name}'], '${param.name}')",
+                    "            ? $coerceMethod<$elementType>(named['${_escapeString(param.name)}'], '${_escapeString(param.name)}')",
                   );
                   argDeclarations.add("            : $prefixedDefault;");
                 } else {
@@ -7800,12 +7805,12 @@ class BridgeGenerator {
                     "        // TODO: Non-wrappable default: ${param.defaultValue}",
                   );
                   argDeclarations.add(
-                    "        final $localName = $coerceMethod<$elementType>(named['${param.name}'], '${param.name}');",
+                    "        final $localName = $coerceMethod<$elementType>(named['${_escapeString(param.name)}'], '${_escapeString(param.name)}');",
                   );
                 }
               } else {
                 argDeclarations.add(
-                  "        final $localName = D4.coerceListOrNull<$elementType>(named['${param.name}'], '${param.name}');",
+                  "        final $localName = D4.coerceListOrNull<$elementType>(named['${_escapeString(param.name)}'], '${_escapeString(param.name)}');",
                 );
               }
               callArgs.add('${param.name}: $localName');
@@ -7814,7 +7819,7 @@ class BridgeGenerator {
 
             if (param.isRequired) {
               argDeclarations.add(
-                "        final $localName = D4.getRequiredNamedArg<$resolvedType>(named, '${param.name}', '${func.name}');",
+                "        final $localName = D4.getRequiredNamedArg<$resolvedType>(named, '${_escapeString(param.name)}', '${_escapeString(func.name)}');",
               );
             } else if (param.defaultValue != null) {
               // Optional with default - try to use the default value
@@ -7826,7 +7831,7 @@ class BridgeGenerator {
               );
               if (prefixedDefault != null) {
                 argDeclarations.add(
-                  "        final $localName = D4.getNamedArgWithDefault<$resolvedType>(named, '${param.name}', $prefixedDefault);",
+                  "        final $localName = D4.getNamedArgWithDefault<$resolvedType>(named, '${_escapeString(param.name)}', $prefixedDefault);",
                 );
               } else {
                 // Non-wrappable default - use TODO helper and record warning
@@ -7839,7 +7844,7 @@ class BridgeGenerator {
                   "        // TODO: Non-wrappable default: ${param.defaultValue}",
                 );
                 argDeclarations.add(
-                  "        final $localName = D4.getRequiredNamedArgTodoDefault<$resolvedType>(named, '${param.name}', '${func.name}', '${_escapeString(param.defaultValue!)}');",
+                  "        final $localName = D4.getRequiredNamedArgTodoDefault<$resolvedType>(named, '${_escapeString(param.name)}', '${_escapeString(func.name)}', '${_escapeString(param.defaultValue!)}');",
                 );
               }
             } else {
@@ -7847,14 +7852,14 @@ class BridgeGenerator {
                 // Truly optional nullable parameter with no default
                 final nullableType = _makeNullable(resolvedType);
                 argDeclarations.add(
-                  "        final $localName = D4.getOptionalNamedArg<$nullableType>(named, '${param.name}');",
+                  "        final $localName = D4.getOptionalNamedArg<$nullableType>(named, '${_escapeString(param.name)}');",
                 );
               } else {
                 // Non-nullable optional named parameter with unavailable default.
                 // This pattern appears in some external APIs where analyzer
                 // summaries don't expose default value code.
                 argDeclarations.add(
-                  "        final $localName = D4.getRequiredNamedArgTodoDefault<$resolvedType>(named, '${param.name}', '${func.name}', '<default unavailable>');",
+                  "        final $localName = D4.getRequiredNamedArgTodoDefault<$resolvedType>(named, '${_escapeString(param.name)}', '${_escapeString(func.name)}', '<default unavailable>');",
                 );
               }
             }
@@ -7873,7 +7878,7 @@ class BridgeGenerator {
                   "        if (${_lengthCheckLessThanOrEqual('positional', positionalIndex)}) {",
                 );
                 argDeclarations.add(
-                  "          throw ArgumentError('${func.name}: Missing required argument \"${param.name}\" at position $positionalIndex');",
+                  "          throw ArgumentError('${_escapeString(func.name)}: Missing required argument \"${_escapeString(param.name)}\" at position $positionalIndex');",
                 );
                 argDeclarations.add("        }");
                 argDeclarations.add(
@@ -7922,7 +7927,7 @@ class BridgeGenerator {
                 }
               } else {
                 argDeclarations.add(
-                  "        final $localName = D4.getRequiredArg<$resolvedType>(positional, $positionalIndex, '${param.name}', '${func.name}');",
+                  "        final $localName = D4.getRequiredArg<$resolvedType>(positional, $positionalIndex, '${_escapeString(param.name)}', '${_escapeString(func.name)}');",
                 );
               }
               callArgs.add(localName);
@@ -7936,7 +7941,7 @@ class BridgeGenerator {
               );
               if (prefixedDefault != null) {
                 argDeclarations.add(
-                  "        final $localName = D4.getOptionalArgWithDefault<$resolvedType>(positional, $positionalIndex, '${param.name}', $prefixedDefault);",
+                  "        final $localName = D4.getOptionalArgWithDefault<$resolvedType>(positional, $positionalIndex, '${_escapeString(param.name)}', $prefixedDefault);",
                 );
               } else {
                 // Non-wrappable default - use TODO helper and record warning
@@ -7949,7 +7954,7 @@ class BridgeGenerator {
                   "        // TODO: Non-wrappable default: ${param.defaultValue}",
                 );
                 argDeclarations.add(
-                  "        final $localName = D4.getRequiredArgTodoDefault<$resolvedType>(positional, $positionalIndex, '${param.name}', '${func.name}', '${_escapeString(param.defaultValue!)}');",
+                  "        final $localName = D4.getRequiredArgTodoDefault<$resolvedType>(positional, $positionalIndex, '${_escapeString(param.name)}', '${_escapeString(func.name)}', '${_escapeString(param.defaultValue!)}');",
                 );
               }
               callArgs.add(localName);
@@ -8049,7 +8054,7 @@ class BridgeGenerator {
       buffer.writeln('    return {');
       for (final func in globalFunctions) {
         final sourceUri = _getPackageUri(func.sourceFile);
-        buffer.writeln("      '${func.name}': '$sourceUri',");
+        buffer.writeln("      '${_escapeString(func.name)}': '$sourceUri',");
       }
       buffer.writeln('    };');
       buffer.writeln('  }');
@@ -8065,7 +8070,7 @@ class BridgeGenerator {
       buffer.writeln('    return {');
       for (final func in globalFunctions) {
         final signature = _escapeString(_getGlobalFunctionSignature(func));
-        buffer.writeln("      '${func.name}': '$signature',");
+        buffer.writeln("      '${_escapeString(func.name)}': '$signature',");
       }
       buffer.writeln('    };');
       buffer.writeln('  }');
@@ -8362,7 +8367,7 @@ class BridgeGenerator {
         buffer.writeln('  /// Returns a list of bridged enum names.');
         buffer.writeln('  static List<String> get enumNames => [');
         for (final enumInfo in enums) {
-          buffer.writeln("    '${enumInfo.name}',");
+          buffer.writeln("    '${_escapeString(enumInfo.name)}',");
         }
         buffer.writeln('  ];');
         buffer.writeln();
@@ -8790,13 +8795,13 @@ class BridgeGenerator {
       // Check for constructor override
       final ctorOverride = userBridge?.getConstructorOverride(ctorName);
       if (ctorOverride != null) {
-        buffer.writeln("      '$ctorName': $prefixedUserBridge.$ctorOverride,");
+        buffer.writeln("      '${_escapeString(ctorName)}': $prefixedUserBridge.$ctorOverride,");
         continue;
       }
 
       // Try generating into temp buffer first
       final tempBuffer = StringBuffer();
-      tempBuffer.writeln("      '$ctorName': (visitor, positional, named) {");
+      tempBuffer.writeln("      '${_escapeString(ctorName)}': (visitor, positional, named) {");
       if (_generateConstructorBody(
         tempBuffer,
         cls,
@@ -9504,7 +9509,7 @@ class BridgeGenerator {
         // We use getRequiredArg because we know it exists at this index
         final sanitizedName = _sanitizeLocalVarName(param.name);
         buffer.writeln(
-          "          final $sanitizedName = D4.getRequiredArg<$resolvedType>(positional, $i, '${param.name}', '${_escapeString(contextName)}');",
+          "          final $sanitizedName = D4.getRequiredArg<$resolvedType>(positional, $i, '${_escapeString(param.name)}', '${_escapeString(contextName)}');",
         );
         callArgs.add(sanitizedName);
       }
@@ -9548,9 +9553,9 @@ class BridgeGenerator {
       for (var j = 0; j < count; j++) {
         final param = unwrappableParams[j];
         if ((i & (1 << j)) != 0) {
-          conditions.add("named.containsKey('${param.name}')");
+          conditions.add("named.containsKey('${_escapeString(param.name)}')");
         } else {
-          conditions.add("!named.containsKey('${param.name}')");
+          conditions.add("!named.containsKey('${_escapeString(param.name)}')");
         }
       }
 
@@ -9568,7 +9573,7 @@ class BridgeGenerator {
             // For function-typed parameters, extract raw value and wrap it
             final rawVarName = '${localName}Raw';
             buffer.writeln(
-              "          final $rawVarName = named['${param.name}'];",
+              "          final $rawVarName = named['${_escapeString(param.name)}'];",
             );
             // Generate wrapper - param is present so not nullable
             final wrapperExpr = _generateFunctionWrapper(
@@ -9592,7 +9597,7 @@ class BridgeGenerator {
               );
               final coerceMethod = 'D4.coerceList';
               buffer.writeln(
-                "          final $localName = $coerceMethod<$elementType>(named['${param.name}'], '${param.name}');",
+                "          final $localName = $coerceMethod<$elementType>(named['${_escapeString(param.name)}'], '${_escapeString(param.name)}');",
               );
             } else if (_isMapType(param.type)) {
               // GEN-079: Map types need coercion to unwrap BridgedEnumValue keys
@@ -9604,7 +9609,7 @@ class BridgeGenerator {
                 sourceFilePath: sourceFilePath,
               );
               buffer.writeln(
-                "          final $localName = D4.coerceMap<$keyType, $valueType>(named['${param.name}'], '${param.name}');",
+                "          final $localName = D4.coerceMap<$keyType, $valueType>(named['${_escapeString(param.name)}'], '${_escapeString(param.name)}');",
               );
             } else if (_isSetType(param.type)) {
               // GEN-079: Set types need coercion similar to lists.
@@ -9615,7 +9620,7 @@ class BridgeGenerator {
                 sourceFilePath: sourceFilePath,
               );
               buffer.writeln(
-                "          final $localName = D4.coerceSet<$elementType>(named['${param.name}'], '${param.name}');",
+                "          final $localName = D4.coerceSet<$elementType>(named['${_escapeString(param.name)}'], '${_escapeString(param.name)}');",
               );
             } else {
               final resolvedType = _getTypeArgument(
@@ -9625,7 +9630,7 @@ class BridgeGenerator {
                 resolvedTypeKinds: param.resolvedTypeKinds,
               );
               buffer.writeln(
-                "          final $localName = D4.getRequiredNamedArg<$resolvedType>(named, '${param.name}', '${_escapeString(contextName)}');",
+                "          final $localName = D4.getRequiredNamedArg<$resolvedType>(named, '${_escapeString(param.name)}', '${_escapeString(contextName)}');",
               );
             }
           }
@@ -10050,7 +10055,7 @@ class BridgeGenerator {
     final requiredCount = positionalParams.where((p) => p.isRequired).length;
     if (requiredCount > 0) {
       buffer.writeln(
-        "            D4.requireMinArgs(positional, $requiredCount, '${method.name}');",
+        "            D4.requireMinArgs(positional, $requiredCount, '${_escapeString(method.name)}');",
       );
     }
 
@@ -10131,7 +10136,7 @@ class BridgeGenerator {
         if (param.isRequired) {
           buffer.writeln("            if (positional.length <= $i) {");
           buffer.writeln(
-            "              throw ArgumentError('${method.name}: Missing required argument \"${param.name}\" at position $i');",
+            "              throw ArgumentError('${_escapeString(method.name)}: Missing required argument \"${_escapeString(param.name)}\" at position $i');",
           );
           buffer.writeln("            }");
           buffer.writeln("            final $rawVarName = positional[$i];");
@@ -10171,7 +10176,7 @@ class BridgeGenerator {
         );
         if (param.isRequired) {
           buffer.writeln(
-            "            final $localName = D4.getRequiredArg<$typeArg>(positional, $i, '${param.name}', '${method.name}');",
+            "            final $localName = D4.getRequiredArg<$typeArg>(positional, $i, '${_escapeString(param.name)}', '${_escapeString(method.name)}');",
           );
         } else {
           buffer.writeln(
@@ -10205,7 +10210,7 @@ class BridgeGenerator {
         // Function type - conditionally include wrapped callback
         final rawVarName = '${localName}Raw';
         buffer.writeln(
-          "            final $rawVarName = named['${param.name}'];",
+          "            final $rawVarName = named['${_escapeString(param.name)}'];",
         );
         buffer.writeln("            if ($rawVarName != null) {");
 
@@ -10218,9 +10223,9 @@ class BridgeGenerator {
         buffer.writeln("            }");
       } else {
         // Non-function type - include if provided
-        buffer.writeln("            if (named.containsKey('${param.name}')) {");
+        buffer.writeln("            if (named.containsKey('${_escapeString(param.name)}')) {");
         buffer.writeln(
-          "              wrappedNamed[#${param.name}] = named['${param.name}'];",
+          "              wrappedNamed[#${param.name}] = named['${_escapeString(param.name)}'];",
         );
         buffer.writeln("            }");
       }
@@ -10365,7 +10370,7 @@ class BridgeGenerator {
       );
       if (param.isRequired) {
         buffer.writeln(
-          "            final $localName = D4.getRequiredArg<$typeArg>(positional, $index, '${param.name}', '${_escapeString(contextName)}');",
+          "            final $localName = D4.getRequiredArg<$typeArg>(positional, $index, '${_escapeString(param.name)}', '${_escapeString(contextName)}');",
         );
       } else if (param.defaultValue != null) {
         if (_isWrappableDefault(
@@ -10385,7 +10390,7 @@ class BridgeGenerator {
         } else {
           // Non-wrappable default - require explicit value
           buffer.writeln(
-            "            final $localName = D4.getRequiredArg<$typeArg>(positional, $index, '${param.name}', '${_escapeString(contextName)}');",
+            "            final $localName = D4.getRequiredArg<$typeArg>(positional, $index, '${_escapeString(param.name)}', '${_escapeString(contextName)}');",
           );
         }
       } else {
@@ -10426,7 +10431,7 @@ class BridgeGenerator {
     if (funcInfo != null) {
       // Function type - generate wrapper
       final rawVarName = '${localName}Raw';
-      buffer.writeln("            final $rawVarName = named['${param.name}'];");
+      buffer.writeln("            final $rawVarName = named['${_escapeString(param.name)}'];");
 
       // GEN-069: Nullability is based on the DECLARED TYPE, not optionality.
       final wrapperExpr = _generateFunctionWrapper(
@@ -10450,7 +10455,7 @@ class BridgeGenerator {
       );
       if (param.isRequired) {
         buffer.writeln(
-          "            final $localName = D4.getRequiredNamedArg<$typeArg>(named, '${param.name}', '${_escapeString(contextName)}');",
+          "            final $localName = D4.getRequiredNamedArg<$typeArg>(named, '${_escapeString(param.name)}', '${_escapeString(contextName)}');",
         );
       } else if (param.defaultValue != null) {
         if (_isWrappableDefault(
@@ -10465,7 +10470,7 @@ class BridgeGenerator {
             sourceFilePath: sourceFilePath,
           );
           buffer.writeln(
-            "            final $localName = D4.getNamedArgWithDefault<$typeArg>(named, '${param.name}', $typedDefault);",
+            "            final $localName = D4.getNamedArgWithDefault<$typeArg>(named, '${_escapeString(param.name)}', $typedDefault);",
           );
         } else {
           // GEN-064 fix: Non-wrappable default - use TODO helper with non-nullable type
@@ -10480,17 +10485,17 @@ class BridgeGenerator {
             "            // TODO: Non-wrappable default: ${param.defaultValue}",
           );
           buffer.writeln(
-            "            final $localName = D4.getRequiredNamedArgTodoDefault<$typeArg>(named, '${param.name}', '${_escapeString(contextName)}', '${_escapeString(param.defaultValue!)}');",
+            "            final $localName = D4.getRequiredNamedArgTodoDefault<$typeArg>(named, '${_escapeString(param.name)}', '${_escapeString(contextName)}', '${_escapeString(param.defaultValue!)}');",
           );
         }
       } else {
         if (param.type.endsWith('?')) {
           buffer.writeln(
-            "            final $localName = D4.getOptionalNamedArg<$typeArg?>(named, '${param.name}');",
+            "            final $localName = D4.getOptionalNamedArg<$typeArg?>(named, '${_escapeString(param.name)}');",
           );
         } else {
           buffer.writeln(
-            "            final $localName = D4.getRequiredNamedArgTodoDefault<$typeArg>(named, '${param.name}', '${_escapeString(contextName)}', '<default unavailable>');",
+            "            final $localName = D4.getRequiredNamedArgTodoDefault<$typeArg>(named, '${_escapeString(param.name)}', '${_escapeString(contextName)}', '<default unavailable>');",
           );
         }
       }
@@ -10553,7 +10558,7 @@ class BridgeGenerator {
     final interceptOwner = _bridgedMethodInterceptHooks[method.name];
     if (interceptOwner != null) {
       buffer.writeln(
-        "        final _interceptor = D4.findBridgedMethodInterceptor('$interceptOwner', '${method.name}');",
+        "        final _interceptor = D4.findBridgedMethodInterceptor('$interceptOwner', '${_escapeString(method.name)}');",
       );
       buffer.writeln("        if (_interceptor != null) {");
       buffer.writeln(
@@ -10575,7 +10580,7 @@ class BridgeGenerator {
     final requiredCount = positionalParams.where((p) => p.isRequired).length;
     if (requiredCount > 0) {
       buffer.writeln(
-        "        D4.requireMinArgs(positional, $requiredCount, '${method.name}');",
+        "        D4.requireMinArgs(positional, $requiredCount, '${_escapeString(method.name)}');",
       );
     }
 
@@ -10956,7 +10961,7 @@ class BridgeGenerator {
         _bridgedStaticMethodInterceptHooks['${cls.name}.${method.name}'];
     if (staticInterceptOwner != null) {
       buffer.writeln(
-        "        final _staticInterceptor = D4.findBridgedStaticMethodInterceptor('$staticInterceptOwner', '${method.name}');",
+        "        final _staticInterceptor = D4.findBridgedStaticMethodInterceptor('$staticInterceptOwner', '${_escapeString(method.name)}');",
       );
       buffer.writeln("        if (_staticInterceptor != null) {");
       buffer.writeln(
@@ -10969,7 +10974,7 @@ class BridgeGenerator {
     final requiredCount = positionalParams.where((p) => p.isRequired).length;
     if (requiredCount > 0) {
       buffer.writeln(
-        "        D4.requireMinArgs(positional, $requiredCount, '${method.name}');",
+        "        D4.requireMinArgs(positional, $requiredCount, '${_escapeString(method.name)}');",
       );
     }
 
@@ -11200,7 +11205,7 @@ class BridgeGenerator {
         );
         buffer.writeln("        }");
         buffer.writeln(
-          "        final $localName = $coerceMethod<$elementType>(positional[$index], '${param.name}');",
+          "        final $localName = $coerceMethod<$elementType>(positional[$index], '${_escapeString(param.name)}');",
         );
       } else if (param.defaultValue != null) {
         // Check if default is wrappable
@@ -11219,7 +11224,7 @@ class BridgeGenerator {
             "        final $localName = ${_lengthCheckGreaterThan('positional', index)} && positional[$index] != null",
           );
           buffer.writeln(
-            "            ? $coerceMethod<$elementType>(positional[$index], '${param.name}')",
+            "            ? $coerceMethod<$elementType>(positional[$index], '${_escapeString(param.name)}')",
           );
           buffer.writeln("            : $typedDefault;");
         } else {
@@ -11240,7 +11245,7 @@ class BridgeGenerator {
           );
           buffer.writeln("        }");
           buffer.writeln(
-            "        final $localName = $coerceMethod<$elementType>(positional[$index], '${param.name}');",
+            "        final $localName = $coerceMethod<$elementType>(positional[$index], '${_escapeString(param.name)}');",
           );
         }
       } else {
@@ -11250,7 +11255,7 @@ class BridgeGenerator {
             "        final $localName = ${_lengthCheckGreaterThan('positional', index)}",
           );
           buffer.writeln(
-            "            ? D4.coerceListOrNull<$elementType>(positional[$index], '${param.name}')",
+            "            ? D4.coerceListOrNull<$elementType>(positional[$index], '${_escapeString(param.name)}')",
           );
           buffer.writeln("            : null;");
         } else {
@@ -11259,7 +11264,7 @@ class BridgeGenerator {
             "        final $localName = ${_lengthCheckGreaterThan('positional', index)}",
           );
           buffer.writeln(
-            "            ? D4.coerceList<$elementType>(positional[$index], '${param.name}')",
+            "            ? D4.coerceList<$elementType>(positional[$index], '${_escapeString(param.name)}')",
           );
           buffer.writeln("            : <$elementType>[];");
         }
@@ -11286,7 +11291,7 @@ class BridgeGenerator {
         );
         buffer.writeln("        }");
         buffer.writeln(
-          "        final $localName = $coerceMethod<$elementType>(positional[$index], '${param.name}');",
+          "        final $localName = $coerceMethod<$elementType>(positional[$index], '${_escapeString(param.name)}');",
         );
       } else if (param.defaultValue != null) {
         if (_isWrappableDefault(
@@ -11305,7 +11310,7 @@ class BridgeGenerator {
             "        final $localName = ${_lengthCheckGreaterThan('positional', index)} && positional[$index] != null",
           );
           buffer.writeln(
-            "            ? $coerceMethod<$elementType>(positional[$index], '${param.name}')",
+            "            ? $coerceMethod<$elementType>(positional[$index], '${_escapeString(param.name)}')",
           );
           buffer.writeln("            : $typedDefault;");
         } else {
@@ -11325,7 +11330,7 @@ class BridgeGenerator {
           );
           buffer.writeln("        }");
           buffer.writeln(
-            "        final $localName = $coerceMethod<$elementType>(positional[$index], '${param.name}');",
+            "        final $localName = $coerceMethod<$elementType>(positional[$index], '${_escapeString(param.name)}');",
           );
         }
       } else {
@@ -11334,7 +11339,7 @@ class BridgeGenerator {
             "        final $localName = ${_lengthCheckGreaterThan('positional', index)}",
           );
           buffer.writeln(
-            "            ? D4.coerceSetOrNull<$elementType>(positional[$index], '${param.name}')",
+            "            ? D4.coerceSetOrNull<$elementType>(positional[$index], '${_escapeString(param.name)}')",
           );
           buffer.writeln("            : null;");
         } else {
@@ -11342,7 +11347,7 @@ class BridgeGenerator {
             "        final $localName = ${_lengthCheckGreaterThan('positional', index)}",
           );
           buffer.writeln(
-            "            ? D4.coerceSet<$elementType>(positional[$index], '${param.name}')",
+            "            ? D4.coerceSet<$elementType>(positional[$index], '${_escapeString(param.name)}')",
           );
           buffer.writeln("            : <$elementType>{};");
         }
@@ -11527,7 +11532,7 @@ class BridgeGenerator {
         );
         buffer.writeln("        }");
         buffer.writeln(
-          "        final $localName = $coerceMethod<$keyType, $valueType>(positional[$index], '${param.name}');",
+          "        final $localName = $coerceMethod<$keyType, $valueType>(positional[$index], '${_escapeString(param.name)}');",
         );
       } else if (param.defaultValue != null) {
         // Check if default is wrappable
@@ -11547,7 +11552,7 @@ class BridgeGenerator {
             "        final $localName = ${_lengthCheckGreaterThan('positional', index)} && positional[$index] != null",
           );
           buffer.writeln(
-            "            ? $coerceMethod<$keyType, $valueType>(positional[$index], '${param.name}')",
+            "            ? $coerceMethod<$keyType, $valueType>(positional[$index], '${_escapeString(param.name)}')",
           );
           buffer.writeln("            : $typedDefault;");
         } else {
@@ -11568,7 +11573,7 @@ class BridgeGenerator {
           );
           buffer.writeln("        }");
           buffer.writeln(
-            "        final $localName = $coerceMethod<$keyType, $valueType>(positional[$index], '${param.name}');",
+            "        final $localName = $coerceMethod<$keyType, $valueType>(positional[$index], '${_escapeString(param.name)}');",
           );
         }
       } else {
@@ -11578,7 +11583,7 @@ class BridgeGenerator {
             "        final $localName = ${_lengthCheckGreaterThan('positional', index)}",
           );
           buffer.writeln(
-            "            ? D4.coerceMapOrNull<$keyType, $valueType>(positional[$index], '${param.name}')",
+            "            ? D4.coerceMapOrNull<$keyType, $valueType>(positional[$index], '${_escapeString(param.name)}')",
           );
           buffer.writeln("            : null;");
         } else {
@@ -11587,7 +11592,7 @@ class BridgeGenerator {
             "        final $localName = ${_lengthCheckGreaterThan('positional', index)}",
           );
           buffer.writeln(
-            "            ? D4.coerceMap<$keyType, $valueType>(positional[$index], '${param.name}')",
+            "            ? D4.coerceMap<$keyType, $valueType>(positional[$index], '${_escapeString(param.name)}')",
           );
           buffer.writeln("            : <$keyType, $valueType>{};");
         }
@@ -11676,7 +11681,7 @@ class BridgeGenerator {
     if (param.isRequired) {
       buffer.writeln(
         "        final $localName = D4.getRequiredArg<$typeArg>"
-        "(positional, $index, '${param.name}', '${_escapeString(contextName)}');",
+        "(positional, $index, '${_escapeString(param.name)}', '${_escapeString(contextName)}');",
       );
     } else if (param.defaultValue != null) {
       final prefixedDefault = _prefixDefaultValue(
@@ -11689,7 +11694,7 @@ class BridgeGenerator {
         // Wrappable default - use normal optional arg with default
         buffer.writeln(
           "        final $localName = D4.getOptionalArgWithDefault<$typeArg>"
-          "(positional, $index, '${param.name}', $prefixedDefault);",
+          "(positional, $index, '${_escapeString(param.name)}', $prefixedDefault);",
         );
       } else {
         // Non-wrappable default - use TODO helper and record warning
@@ -11703,13 +11708,13 @@ class BridgeGenerator {
         );
         buffer.writeln(
           "        final $localName = D4.getRequiredArgTodoDefault<$typeArg>"
-          "(positional, $index, '${param.name}', '${_escapeString(contextName)}', '${_escapeString(param.defaultValue!)}');",
+          "(positional, $index, '${_escapeString(param.name)}', '${_escapeString(contextName)}', '${_escapeString(param.defaultValue!)}');",
         );
       }
     } else {
       buffer.writeln(
         "        final $localName = D4.getOptionalArg<$typeArg>"
-        "(positional, $index, '${param.name}');",
+        "(positional, $index, '${_escapeString(param.name)}');",
       );
     }
     return true;
@@ -11906,7 +11911,7 @@ class BridgeGenerator {
         if (elementFuncInfo != null) {
           for (final line in _generateInlineFunctionListConversion(
             localName: localName,
-            rawListExpr: "named['${param.name}']",
+            rawListExpr: "named['${_escapeString(param.name)}']",
             elementType: _functionListElementType(
               elementType,
               rawElementType,
@@ -11943,15 +11948,15 @@ class BridgeGenerator {
       if (param.isRequired) {
         // GEN-071: Required nullable params only check containsKey, non-nullable also check null
         final requiredCheck = isNullable
-            ? "!named.containsKey('${param.name}')"
-            : "!named.containsKey('${param.name}') || named['${param.name}'] == null";
+            ? "!named.containsKey('${_escapeString(param.name)}')"
+            : "!named.containsKey('${_escapeString(param.name)}') || named['${_escapeString(param.name)}'] == null";
         buffer.writeln("        if ($requiredCheck) {");
         buffer.writeln(
           "          throw ArgumentError('${_escapeString(contextName)}: Missing required named argument \"${param.name}\"');",
         );
         buffer.writeln("        }");
         buffer.writeln(
-          "        final $localName = $coerceMethod<$coerceGeneric>(named['${param.name}'], '${param.name}');",
+          "        final $localName = $coerceMethod<$coerceGeneric>(named['${_escapeString(param.name)}'], '${_escapeString(param.name)}');",
         );
       } else if (param.defaultValue != null) {
         // Check if default is wrappable
@@ -11968,10 +11973,10 @@ class BridgeGenerator {
             sourceFilePath: sourceFilePath,
           );
           buffer.writeln(
-            "        final $localName = named.containsKey('${param.name}') && named['${param.name}'] != null",
+            "        final $localName = named.containsKey('${_escapeString(param.name)}') && named['${_escapeString(param.name)}'] != null",
           );
           buffer.writeln(
-            "            ? $coerceMethod<$coerceGeneric>(named['${param.name}'], '${param.name}')",
+            "            ? $coerceMethod<$coerceGeneric>(named['${_escapeString(param.name)}'], '${_escapeString(param.name)}')",
           );
           buffer.writeln("            : $typedDefault;");
         } else {
@@ -11986,22 +11991,22 @@ class BridgeGenerator {
           );
           // GEN-071: Required nullable params only check containsKey, non-nullable also check null
           final requiredCheck = isNullable
-              ? "!named.containsKey('${param.name}')"
-              : "!named.containsKey('${param.name}') || named['${param.name}'] == null";
+              ? "!named.containsKey('${_escapeString(param.name)}')"
+              : "!named.containsKey('${_escapeString(param.name)}') || named['${_escapeString(param.name)}'] == null";
           buffer.writeln("        if ($requiredCheck) {");
           buffer.writeln(
             "          throw ArgumentError('${_escapeString(contextName)}: Parameter \"${param.name}\" has non-wrappable default (${_escapeString(param.defaultValue!)}). Value must be specified but was null.');",
           );
           buffer.writeln("        }");
           buffer.writeln(
-            "        final $localName = $coerceMethod<$coerceGeneric>(named['${param.name}'], '${param.name}');",
+            "        final $localName = $coerceMethod<$coerceGeneric>(named['${_escapeString(param.name)}'], '${_escapeString(param.name)}');",
           );
         }
       } else {
         // GEN-096 (D8g): always-nullable variant for optional named lists.
         final nullablePicked = _pickListCoerce(elementType, true);
         buffer.writeln(
-          "        final $localName = ${nullablePicked.method}<${nullablePicked.generic}>(named['${param.name}'], '${param.name}');",
+          "        final $localName = ${nullablePicked.method}<${nullablePicked.generic}>(named['${_escapeString(param.name)}'], '${_escapeString(param.name)}');",
         );
       }
       return true;
@@ -12018,15 +12023,15 @@ class BridgeGenerator {
       final coerceMethod = isNullable ? 'D4.coerceSetOrNull' : 'D4.coerceSet';
       if (param.isRequired) {
         final requiredCheck = isNullable
-            ? "!named.containsKey('${param.name}')"
-            : "!named.containsKey('${param.name}') || named['${param.name}'] == null";
+            ? "!named.containsKey('${_escapeString(param.name)}')"
+            : "!named.containsKey('${_escapeString(param.name)}') || named['${_escapeString(param.name)}'] == null";
         buffer.writeln("        if ($requiredCheck) {");
         buffer.writeln(
           "          throw ArgumentError('${_escapeString(contextName)}: Missing required named argument \"${param.name}\"');",
         );
         buffer.writeln("        }");
         buffer.writeln(
-          "        final $localName = $coerceMethod<$elementType>(named['${param.name}'], '${param.name}');",
+          "        final $localName = $coerceMethod<$elementType>(named['${_escapeString(param.name)}'], '${_escapeString(param.name)}');",
         );
       } else if (param.defaultValue != null) {
         if (_isWrappableDefault(
@@ -12042,10 +12047,10 @@ class BridgeGenerator {
             sourceFilePath: sourceFilePath,
           );
           buffer.writeln(
-            "        final $localName = named.containsKey('${param.name}') && named['${param.name}'] != null",
+            "        final $localName = named.containsKey('${_escapeString(param.name)}') && named['${_escapeString(param.name)}'] != null",
           );
           buffer.writeln(
-            "            ? $coerceMethod<$elementType>(named['${param.name}'], '${param.name}')",
+            "            ? $coerceMethod<$elementType>(named['${_escapeString(param.name)}'], '${_escapeString(param.name)}')",
           );
           buffer.writeln("            : $typedDefault;");
         } else {
@@ -12058,20 +12063,20 @@ class BridgeGenerator {
             "        // TODO: Non-wrappable default: ${param.defaultValue}",
           );
           final requiredCheck = isNullable
-              ? "!named.containsKey('${param.name}')"
-              : "!named.containsKey('${param.name}') || named['${param.name}'] == null";
+              ? "!named.containsKey('${_escapeString(param.name)}')"
+              : "!named.containsKey('${_escapeString(param.name)}') || named['${_escapeString(param.name)}'] == null";
           buffer.writeln("        if ($requiredCheck) {");
           buffer.writeln(
             "          throw ArgumentError('${_escapeString(contextName)}: Parameter \"${param.name}\" has non-wrappable default (${_escapeString(param.defaultValue!)}). Value must be specified but was null.');",
           );
           buffer.writeln("        }");
           buffer.writeln(
-            "        final $localName = $coerceMethod<$elementType>(named['${param.name}'], '${param.name}');",
+            "        final $localName = $coerceMethod<$elementType>(named['${_escapeString(param.name)}'], '${_escapeString(param.name)}');",
           );
         }
       } else {
         buffer.writeln(
-          "        final $localName = D4.coerceSetOrNull<$elementType>(named['${param.name}'], '${param.name}');",
+          "        final $localName = D4.coerceSetOrNull<$elementType>(named['${_escapeString(param.name)}'], '${_escapeString(param.name)}');",
         );
       }
       return true;
@@ -12103,16 +12108,16 @@ class BridgeGenerator {
       if (param.isRequired) {
         // GEN-071: Required nullable params only check containsKey, non-nullable also check null
         final requiredCheck = isNullable
-            ? "!named.containsKey('${param.name}')"
-            : "!named.containsKey('${param.name}') || named['${param.name}'] == null";
+            ? "!named.containsKey('${_escapeString(param.name)}')"
+            : "!named.containsKey('${_escapeString(param.name)}') || named['${_escapeString(param.name)}'] == null";
         buffer.writeln("        if ($requiredCheck) {");
         buffer.writeln(
           "          throw ArgumentError('${_escapeString(contextName)}: Missing required named argument \"${param.name}\"');",
         );
         buffer.writeln("        }");
-        buffer.writeln("        final $rawVarName = named['${param.name}'];");
+        buffer.writeln("        final $rawVarName = named['${_escapeString(param.name)}'];");
       } else {
-        buffer.writeln("        final $rawVarName = named['${param.name}'];");
+        buffer.writeln("        final $rawVarName = named['${_escapeString(param.name)}'];");
       }
 
       // GEN-069: Nullability is based on the DECLARED TYPE, not optionality.
@@ -12162,8 +12167,8 @@ class BridgeGenerator {
           if (param.isRequired) {
             // GEN-071: Required nullable params only check containsKey, non-nullable also check null
             final requiredCheck = isNullable
-                ? "!named.containsKey('${param.name}')"
-                : "!named.containsKey('${param.name}') || named['${param.name}'] == null";
+                ? "!named.containsKey('${_escapeString(param.name)}')"
+                : "!named.containsKey('${_escapeString(param.name)}') || named['${_escapeString(param.name)}'] == null";
             buffer.writeln("        if ($requiredCheck) {");
             buffer.writeln(
               "          throw ArgumentError('${_escapeString(contextName)}: Missing required named argument \"${param.name}\"');",
@@ -12171,7 +12176,7 @@ class BridgeGenerator {
             buffer.writeln("        }");
             final lines = _generateInlineFunctionMapConversion(
               localName: localName,
-              rawMapExpr: "named['${param.name}']",
+              rawMapExpr: "named['${_escapeString(param.name)}']",
               keyType: keyType,
               valueType: valueType,
               funcInfo: valueFuncInfo,
@@ -12207,11 +12212,11 @@ class BridgeGenerator {
                 );
               }
               buffer.writeln(
-                "        if (named.containsKey('${param.name}') && named['${param.name}'] != null) {",
+                "        if (named.containsKey('${_escapeString(param.name)}') && named['${_escapeString(param.name)}'] != null) {",
               );
               final lines = _generateInlineFunctionMapConversion(
                 localName: localName,
-                rawMapExpr: "named['${param.name}']",
+                rawMapExpr: "named['${_escapeString(param.name)}']",
                 keyType: keyType,
                 valueType: valueType,
                 funcInfo: valueFuncInfo,
@@ -12240,8 +12245,8 @@ class BridgeGenerator {
               );
               // GEN-071: Required nullable params only check containsKey, non-nullable also check null
               final requiredCheck = isNullable
-                  ? "!named.containsKey('${param.name}')"
-                  : "!named.containsKey('${param.name}') || named['${param.name}'] == null";
+                  ? "!named.containsKey('${_escapeString(param.name)}')"
+                  : "!named.containsKey('${_escapeString(param.name)}') || named['${_escapeString(param.name)}'] == null";
               buffer.writeln("        if ($requiredCheck) {");
               buffer.writeln(
                 "          throw ArgumentError('${_escapeString(contextName)}: Parameter \"${param.name}\" has non-wrappable default. Value must be specified.');",
@@ -12249,7 +12254,7 @@ class BridgeGenerator {
               buffer.writeln("        }");
               final lines = _generateInlineFunctionMapConversion(
                 localName: localName,
-                rawMapExpr: "named['${param.name}']",
+                rawMapExpr: "named['${_escapeString(param.name)}']",
                 keyType: keyType,
                 valueType: valueType,
                 funcInfo: valueFuncInfo,
@@ -12274,11 +12279,11 @@ class BridgeGenerator {
               );
             }
             buffer.writeln(
-              "        if (named.containsKey('${param.name}') && named['${param.name}'] != null) {",
+              "        if (named.containsKey('${_escapeString(param.name)}') && named['${_escapeString(param.name)}'] != null) {",
             );
             final lines = _generateInlineFunctionMapConversion(
               localName: localName,
-              rawMapExpr: "named['${param.name}']",
+              rawMapExpr: "named['${_escapeString(param.name)}']",
               keyType: keyType,
               valueType: valueType,
               funcInfo: valueFuncInfo,
@@ -12309,15 +12314,15 @@ class BridgeGenerator {
       if (param.isRequired) {
         // GEN-071: Required nullable params only check containsKey, non-nullable also check null
         final requiredCheck = isNullable
-            ? "!named.containsKey('${param.name}')"
-            : "!named.containsKey('${param.name}') || named['${param.name}'] == null";
+            ? "!named.containsKey('${_escapeString(param.name)}')"
+            : "!named.containsKey('${_escapeString(param.name)}') || named['${_escapeString(param.name)}'] == null";
         buffer.writeln("        if ($requiredCheck) {");
         buffer.writeln(
           "          throw ArgumentError('${_escapeString(contextName)}: Missing required named argument \"${param.name}\"');",
         );
         buffer.writeln("        }");
         buffer.writeln(
-          "        final $localName = $coerceMethod<$keyType, $valueType>(named['${param.name}'], '${param.name}');",
+          "        final $localName = $coerceMethod<$keyType, $valueType>(named['${_escapeString(param.name)}'], '${_escapeString(param.name)}');",
         );
       } else if (param.defaultValue != null) {
         // Check if default is wrappable
@@ -12334,10 +12339,10 @@ class BridgeGenerator {
             sourceFilePath: sourceFilePath,
           );
           buffer.writeln(
-            "        final $localName = named.containsKey('${param.name}') && named['${param.name}'] != null",
+            "        final $localName = named.containsKey('${_escapeString(param.name)}') && named['${_escapeString(param.name)}'] != null",
           );
           buffer.writeln(
-            "            ? $coerceMethod<$keyType, $valueType>(named['${param.name}'], '${param.name}')",
+            "            ? $coerceMethod<$keyType, $valueType>(named['${_escapeString(param.name)}'], '${_escapeString(param.name)}')",
           );
           buffer.writeln("            : $typedDefault;");
         } else {
@@ -12352,20 +12357,20 @@ class BridgeGenerator {
           );
           // GEN-071: Required nullable params only check containsKey, non-nullable also check null
           final requiredCheck = isNullable
-              ? "!named.containsKey('${param.name}')"
-              : "!named.containsKey('${param.name}') || named['${param.name}'] == null";
+              ? "!named.containsKey('${_escapeString(param.name)}')"
+              : "!named.containsKey('${_escapeString(param.name)}') || named['${_escapeString(param.name)}'] == null";
           buffer.writeln("        if ($requiredCheck) {");
           buffer.writeln(
             "          throw ArgumentError('${_escapeString(contextName)}: Parameter \"${param.name}\" has non-wrappable default (${_escapeString(param.defaultValue!)}). Value must be specified but was null.');",
           );
           buffer.writeln("        }");
           buffer.writeln(
-            "        final $localName = $coerceMethod<$keyType, $valueType>(named['${param.name}'], '${param.name}');",
+            "        final $localName = $coerceMethod<$keyType, $valueType>(named['${_escapeString(param.name)}'], '${_escapeString(param.name)}');",
           );
         }
       } else {
         buffer.writeln(
-          "        final $localName = D4.coerceMapOrNull<$keyType, $valueType>(named['${param.name}'], '${param.name}');",
+          "        final $localName = D4.coerceMapOrNull<$keyType, $valueType>(named['${_escapeString(param.name)}'], '${_escapeString(param.name)}');",
         );
       }
       return true;
@@ -12400,20 +12405,20 @@ class BridgeGenerator {
           parts.add(
             "D4.extractBridgedArg<${parsed.positionalTypes[i]}>("
             "${localName}Raw.positionalFields[$i], "
-            "'${param.name}.field$i')",
+            "'${_escapeString(param.name)}.field$i')",
           );
         }
         for (final entry in parsed.namedFields.entries) {
           parts.add(
             "${entry.key}: D4.extractBridgedArg<${entry.value}>("
-            "${localName}Raw.namedFields['${entry.key}'], "
-            "'${param.name}.${entry.key}')",
+            "${localName}Raw.namedFields['${_escapeString(entry.key)}'], "
+            "'${_escapeString(param.name)}.${_escapeString(entry.key)}')",
           );
         }
         final recordLiteral = '(${parts.join(', ')})';
 
         buffer.writeln(
-          "        final ${localName}Raw = named['${param.name}'];",
+          "        final ${localName}Raw = named['${_escapeString(param.name)}'];",
         );
         if (param.isRequired && !isNullable) {
           buffer.writeln("        if (${localName}Raw == null) {");
@@ -12518,7 +12523,7 @@ class BridgeGenerator {
             : '';
         buffer.writeln(
           "        final $localName = $helperMethod<$typeArg>"
-          "(named, '${param.name}', $prefixedDefault)$skewSuffix;",
+          "(named, '${_escapeString(param.name)}', $prefixedDefault)$skewSuffix;",
         );
       } else {
         // Non-wrappable default - use TODO helper and record warning
@@ -12532,19 +12537,19 @@ class BridgeGenerator {
         );
         buffer.writeln(
           "        final $localName = D4.getRequiredNamedArgTodoDefault<$typeArg>"
-          "(named, '${param.name}', '${_escapeString(contextName)}', '${_escapeString(param.defaultValue!)}');",
+          "(named, '${_escapeString(param.name)}', '${_escapeString(contextName)}', '${_escapeString(param.defaultValue!)}');",
         );
       }
     } else {
       if (!param.isRequired && !param.type.endsWith('?')) {
         buffer.writeln(
           "        final $localName = D4.getRequiredNamedArgTodoDefault<$typeArg>"
-          "(named, '${param.name}', '${_escapeString(contextName)}', '<default unavailable>');",
+          "(named, '${_escapeString(param.name)}', '${_escapeString(contextName)}', '<default unavailable>');",
         );
       } else {
         buffer.writeln(
           "        final $localName = $helperMethod<$typeArg>"
-          "(named, '${param.name}'${param.isRequired ? ", '${_escapeString(contextName)}'" : ''});",
+          "(named, '${_escapeString(param.name)}'${param.isRequired ? ", '${_escapeString(contextName)}'" : ''});",
         );
       }
     }
@@ -12785,9 +12790,9 @@ class BridgeGenerator {
       // enum-typed setter receives BridgedEnumValue elements. coerceList
       // unwraps each element before the cast.
       if (isNullable) {
-        return "value == null ? null : D4.coerceList<$prefixedElementType>(value, '$paramName')";
+        return "value == null ? null : D4.coerceList<$prefixedElementType>(value, '${_escapeString(paramName)}')";
       } else {
-        return "D4.coerceList<$prefixedElementType>(value, '$paramName')";
+        return "D4.coerceList<$prefixedElementType>(value, '${_escapeString(paramName)}')";
       }
     }
 
@@ -12804,9 +12809,9 @@ class BridgeGenerator {
       // Cluster C27 FIX: Use D4.coerceSet instead of a CastSet view.
       // See List<T> handling above for the same root cause.
       if (isNullable) {
-        return "value == null ? null : D4.coerceSet<$prefixedElementType>(value, '$paramName')";
+        return "value == null ? null : D4.coerceSet<$prefixedElementType>(value, '${_escapeString(paramName)}')";
       } else {
-        return "D4.coerceSet<$prefixedElementType>(value, '$paramName')";
+        return "D4.coerceSet<$prefixedElementType>(value, '${_escapeString(paramName)}')";
       }
     }
 
@@ -12849,9 +12854,9 @@ class BridgeGenerator {
         // CastMap views type-check on key/value access; this fails when
         // D4rt elements are wrapped in BridgedInstance/BridgedEnumValue.
         if (isNullable) {
-          return "value == null ? null : D4.coerceMap<$prefixedKeyType, $prefixedValueType>(value, '$paramName', visitor)";
+          return "value == null ? null : D4.coerceMap<$prefixedKeyType, $prefixedValueType>(value, '${_escapeString(paramName)}', visitor)";
         } else {
-          return "D4.coerceMap<$prefixedKeyType, $prefixedValueType>(value, '$paramName', visitor)";
+          return "D4.coerceMap<$prefixedKeyType, $prefixedValueType>(value, '${_escapeString(paramName)}', visitor)";
         }
       }
     }
@@ -12872,13 +12877,13 @@ class BridgeGenerator {
         classTypeParams: classTypeParams,
         sourceFilePath: sourceFilePath,
       );
-      return "D4.extractBridgedArgOrNull<$nonNullablePrefixedType>(value, '$paramName')";
+      return "D4.extractBridgedArgOrNull<$nonNullablePrefixedType>(value, '${_escapeString(paramName)}')";
     }
     // For dynamic type, no extraction needed
     if (prefixedType == 'dynamic') {
       return 'value as $prefixedType';
     }
-    return "D4.extractBridgedArg<$prefixedType>(value, '$paramName')";
+    return "D4.extractBridgedArg<$prefixedType>(value, '${_escapeString(paramName)}')";
   }
 
   /// Internal implementation of type argument resolution.
@@ -13843,7 +13848,7 @@ class BridgeGenerator {
       parts.add(
         "D4.extractBridgedArg<${parsed.positionalTypes[i]}>("
         "$rawName.positionalFields[$i], "
-        "'$paramName.field$i')",
+        "'${_escapeString(paramName)}.field$i')",
       );
     }
 
@@ -13851,8 +13856,8 @@ class BridgeGenerator {
     for (final entry in parsed.namedFields.entries) {
       parts.add(
         "${entry.key}: D4.extractBridgedArg<${entry.value}>("
-        "$rawName.namedFields['${entry.key}'], "
-        "'$paramName.${entry.key}')",
+        "$rawName.namedFields['${_escapeString(entry.key)}'], "
+        "'${_escapeString(paramName)}.${_escapeString(entry.key)}')",
       );
     }
 
@@ -13889,7 +13894,7 @@ class BridgeGenerator {
 
     final namedArgs = <String>[];
     for (final name in parsed.namedFields.keys) {
-      namedArgs.add("'$name': \$result.$name");
+      namedArgs.add("'${_escapeString(name)}': \$result.$name");
     }
 
     final positionalStr = '[${positionalArgs.join(', ')}]';
@@ -14367,11 +14372,11 @@ class BridgeGenerator {
         final coerceMethod = isNullable ? 'D4.coerceSetOrNull' : 'D4.coerceSet';
         if (param.isRequired) {
           buffer.writeln(
-            "            final $localName = $coerceMethod<$elementType>(positional[$i], '${param.name}');",
+            "            final $localName = $coerceMethod<$elementType>(positional[$i], '${_escapeString(param.name)}');",
           );
         } else {
           buffer.writeln(
-            "            final $localName = positional.length > $i ? $coerceMethod<$elementType>(positional[$i], '${param.name}') : ${isNullable ? 'null' : '<$elementType>{}'};",
+            "            final $localName = positional.length > $i ? $coerceMethod<$elementType>(positional[$i], '${_escapeString(param.name)}') : ${isNullable ? 'null' : '<$elementType>{}'};",
           );
         }
       } else if (_isListType(param.type)) {
@@ -14385,11 +14390,11 @@ class BridgeGenerator {
             : 'D4.coerceList';
         if (param.isRequired) {
           buffer.writeln(
-            "            final $localName = $coerceMethod<$elementType>(positional[$i], '${param.name}');",
+            "            final $localName = $coerceMethod<$elementType>(positional[$i], '${_escapeString(param.name)}');",
           );
         } else {
           buffer.writeln(
-            "            final $localName = positional.length > $i ? $coerceMethod<$elementType>(positional[$i], '${param.name}') : ${isNullable ? 'null' : '<$elementType>[]'};",
+            "            final $localName = positional.length > $i ? $coerceMethod<$elementType>(positional[$i], '${_escapeString(param.name)}') : ${isNullable ? 'null' : '<$elementType>[]'};",
           );
         }
       } else {
@@ -14419,7 +14424,7 @@ class BridgeGenerator {
         );
         final coerceMethod = isNullable ? 'D4.coerceSetOrNull' : 'D4.coerceSet';
         buffer.writeln(
-          "            final $localName = named.containsKey('${param.name}') ? $coerceMethod<$elementType>(named['${param.name}'], '${param.name}') : ${isNullable || !param.isRequired ? 'null' : '<$elementType>{}'};",
+          "            final $localName = named.containsKey('${_escapeString(param.name)}') ? $coerceMethod<$elementType>(named['${_escapeString(param.name)}'], '${_escapeString(param.name)}') : ${isNullable || !param.isRequired ? 'null' : '<$elementType>{}'};",
         );
       } else if (_isListType(param.type)) {
         final elementType = _getListElementType(
@@ -14431,12 +14436,12 @@ class BridgeGenerator {
             ? 'D4.coerceListOrNull'
             : 'D4.coerceList';
         buffer.writeln(
-          "            final $localName = named.containsKey('${param.name}') ? $coerceMethod<$elementType>(named['${param.name}'], '${param.name}') : ${isNullable || !param.isRequired ? 'null' : '<$elementType>[]'};",
+          "            final $localName = named.containsKey('${_escapeString(param.name)}') ? $coerceMethod<$elementType>(named['${_escapeString(param.name)}'], '${_escapeString(param.name)}') : ${isNullable || !param.isRequired ? 'null' : '<$elementType>[]'};",
         );
       } else {
         // Non-collection named parameter — pass through
         buffer.writeln(
-          "            final $localName = named['${param.name}'];",
+          "            final $localName = named['${_escapeString(param.name)}'];",
         );
       }
       namedArgExprs.add('$localName: $localName');

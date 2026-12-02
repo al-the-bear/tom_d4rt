@@ -1,3 +1,26 @@
+## 1.70.0
+
+### Fixed — a `$` in a bridged name breaks the generated file (ghissues83, GitHub #25)
+
+The generator writes bridged names into single-quoted string literals, which
+interpolate. Several tables wrote them unescaped, so a name holding a `$` was
+read as an interpolation and the generated file did not analyze
+(`Undefined name 'Base'`). A Freezed v3 union's private `_$X` mixin in
+`classSupertypes()` made `d4rtgen --verify-output` fail for every package with
+a Freezed union.
+
+Every name the generator quotes now goes through `_escapeString`:
+- supertype names (private `_$X` mixins stay in the table, escaped);
+- both sides of `classAliases()`;
+- global function, variable, enum, extension and typedef names and their
+  source-URI and signature tables;
+- constructor names, enum and extension member keys, parameter names in
+  argument lookups and error messages, record field names.
+
+A name without `$`, `'` or `\` is written exactly as before: the committed
+bridges of dcli, dclie, the exec and astgen examples and the samples
+regenerate byte-identical.
+
 ## 1.69.0
 
 ### Fixed — class exclusions reach API surface dependencies; the interpreter's runtime types are never bridged (vsbrunner3)
