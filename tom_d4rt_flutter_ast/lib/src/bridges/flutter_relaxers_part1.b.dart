@@ -1,4 +1,4 @@
-// Generated: 2026-11-19T08:46:48.334767 by tom_d4rt_generator 1.67.0
+// Generated: 2026-12-03T20:11:32.552121 by tom_d4rt_generator 1.71.0
 /// D4rt RC-2 generic constructor factories for flutter_material_bridges, part 1 of 3 of `flutter_relaxers.b.dart`.
 ///
 /// The relaxer output is split into part files when it is too large for one file.
