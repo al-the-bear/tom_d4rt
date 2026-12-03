@@ -621,10 +621,10 @@ packages:
     dependency: "direct main"
     description:
       name: tom_d4rt_dcli
-      sha256: "10abd67cd373a8d574e39a0436c84a57cb24e85d3bbc16c9a029effcd95ffe41"
+      sha256: e26aced68c18f3c1c4f9e1cc40a7292bc872d4248529859400946c8680f5ad02
       url: "https://pub.dev"
     source: hosted
-    version: "2.8.0"
+    version: "2.8.1"
   tom_d4rt_generator:
     dependency: "direct dev"
     description:
@@ -645,18 +645,18 @@ packages:
     dependency: transitive
     description:
       name: tom_todo_model
-      sha256: bb03976524b270b6d47257b6581f10268310d76f972e2409810db82f51d517d6
+      sha256: "7c4f72631e1f915c4dd3f1baac970cb440d24a92b18575e0bc7cc4820c4eaa7c"
       url: "https://pub.dev"
     source: hosted
-    version: "4.2.0"
+    version: "6.1.0"
   tom_vscode_scripting_api:
     dependency: transitive
     description:
       name: tom_vscode_scripting_api
-      sha256: "3e4ef8473a76a13177b2babf1cc48c4c2881829839e4e4e7d43bb8b6d47e13ae"
+      sha256: cc5294cfd299452c606fe08ee2dc8c9b103b752cb11422d8f907673df3060709
       url: "https://pub.dev"
     source: hosted
-    version: "9.0.0"
+    version: "9.0.1"
   typed_data:
     dependency: transitive
     description:
