@@ -1,4 +1,4 @@
-// Generated: 2026-12-03T20:08:12.727989 by tom_d4rt_generator 1.71.0
+// Generated: 2026-12-03T20:07:21.099093 by tom_d4rt_generator 1.71.0
 /// D4rt Bridges for flutter_material_bridges
 library;
 
