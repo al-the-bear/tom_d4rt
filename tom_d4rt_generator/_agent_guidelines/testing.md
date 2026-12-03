@@ -626,7 +626,7 @@ It runs the unmodified `generateBridges` through `previewGeneration`
 where the run wrote one, and the result is every file written, classed as
 `created` / `changed` / `unchanged` against the package. `d4rtgen --dry-run`
 is the other caller — it runs the CLI's own generation path the same way and
-prints that list (D4G-DRY-1..3 in `test/v2/d4rtgen_dry_run_test.dart`) — so a
+prints that list (D4GEN-DRY-1..3 in `test/v2/d4rtgen_dry_run_test.dart`) — so a
 dry run and the freshness gate classify a change the same way. They do not yet
 generate the same way: the gate drives `bridge_api.dart`'s `generateBridges`,
 the CLI drives the v2 executor's own orchestration, and the two can drift

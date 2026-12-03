@@ -26,7 +26,7 @@ import 'package:tom_d4rt_dcli/src/version.versioner.dart';
 
 void main() {
   test(
-    'DCLI-STAMP-01: the version stamp matches pubspec.yaml [2026-09-11] (PASS)',
+    'D4SDCLI-STAMP-01: the version stamp matches pubspec.yaml [2026-09-11] (PASS)',
     () {
       final declared = RegExp(
         r'^version:\s*(\S+)',

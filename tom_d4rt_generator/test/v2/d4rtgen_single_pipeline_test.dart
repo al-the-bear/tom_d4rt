@@ -10,7 +10,7 @@
 // d4rtgen just produced, or pass on bridges it would never produce.
 //
 // They had already drifted once (DGUB2: buildkit `recursiveBoundTypes:`
-// reached the API but not the executor). The divergence D4G-PIPE-3 pins is the
+// reached the API but not the executor). The divergence D4GEN-PIPE-3 pins is the
 // one that survived: the two computed `sourceImport` / `sourceImports`
 // differently, so a module whose `barrelImport` names a different URI than its
 // barrel got a different `getImportBlock()` from each.
@@ -116,7 +116,7 @@ void main() {
   });
 
   group('one pipeline', () {
-    test('D4G-PIPE-1: the executor builds no BridgeGenerator of its own '
+    test('D4GEN-PIPE-1: the executor builds no BridgeGenerator of its own '
         '[2026-09-18]', () {
       final executor = File('lib/src/v2/d4rtgen_executor.dart');
       expect(
@@ -144,7 +144,7 @@ void main() {
       );
     });
 
-    test('D4G-PIPE-2: the executor keeps no private copy of the file-writing '
+    test('D4GEN-PIPE-2: the executor keeps no private copy of the file-writing '
         'stages [2026-09-18]', () {
       final source = File(
         'lib/src/v2/d4rtgen_executor.dart',
@@ -163,7 +163,7 @@ void main() {
     });
 
     test(
-      'D4G-PIPE-3: the CLI and the API generate identical bridges when '
+      'D4GEN-PIPE-3: the CLI and the API generate identical bridges when '
       'barrelImport names a different URI than the barrel [2026-09-18]',
       () async {
         Future<Map<String, String>> generatedBy(
@@ -207,7 +207,7 @@ void main() {
       timeout: const Timeout(Duration(minutes: 4)),
     );
 
-    test('D4G-PIPE-4: generateBridges only runs `dart pub get` when asked '
+    test('D4GEN-PIPE-4: generateBridges only runs `dart pub get` when asked '
         '[2026-09-18]', () async {
       // An unresolved package: no .dart_tool/package_config.json.
       final dir = Directory(p.join(work.path, 'unresolved'))

@@ -17,7 +17,7 @@ import 'package:tom_d4rt/src/stdlib/core.dart';
 void main() {
   group('D4.extractBridgedArg - Int to Double Promotion', () {
     test(
-      'D4-PROM-01: extractBridgedArg<double> accepts int. [2026-02-28] (PASS)',
+      'D4SRC-PROM-01: extractBridgedArg<double> accepts int. [2026-02-28] (PASS)',
       () {
         // Non-nullable double should accept int
         final result = D4.extractBridgedArg<double>(42, 'value');
@@ -27,7 +27,7 @@ void main() {
     );
 
     test(
-      'D4-PROM-02: extractBridgedArg<double> accepts double. [2026-02-28] (PASS)',
+      'D4SRC-PROM-02: extractBridgedArg<double> accepts double. [2026-02-28] (PASS)',
       () {
         final result = D4.extractBridgedArg<double>(3.14, 'value');
         expect(result, equals(3.14));
@@ -35,7 +35,7 @@ void main() {
     );
 
     test(
-      'D4-PROM-03: extractBridgedArg<double?> accepts int. [2026-02-28] (PASS)',
+      'D4SRC-PROM-03: extractBridgedArg<double?> accepts int. [2026-02-28] (PASS)',
       () {
         // BUG: This currently throws "expected double?, got int"
         // The fix should handle nullable types in int→double promotion
@@ -46,7 +46,7 @@ void main() {
     );
 
     test(
-      'D4-PROM-04: extractBridgedArg<double?> accepts double. [2026-02-28] (PASS)',
+      'D4SRC-PROM-04: extractBridgedArg<double?> accepts double. [2026-02-28] (PASS)',
       () {
         final result = D4.extractBridgedArg<double?>(3.14, 'value');
         expect(result, equals(3.14));
@@ -54,7 +54,7 @@ void main() {
     );
 
     test(
-      'D4-PROM-05: extractBridgedArg<double?> with null returns null. [2026-02-28] (PASS)',
+      'D4SRC-PROM-05: extractBridgedArg<double?> with null returns null. [2026-02-28] (PASS)',
       () {
         // extractBridgedArg with nullable type and null value
         // actually returns null, which is valid for nullable types
@@ -64,7 +64,7 @@ void main() {
     );
 
     test(
-      'D4-PROM-06: extractBridgedArgOrNull<double> accepts int. [2026-02-28] (PASS)',
+      'D4SRC-PROM-06: extractBridgedArgOrNull<double> accepts int. [2026-02-28] (PASS)',
       () {
         // extractBridgedArgOrNull calls extractBridgedArg<T> which has T=double
         // So this should work because T == double
@@ -75,7 +75,7 @@ void main() {
     );
 
     test(
-      'D4-PROM-07: extractBridgedArgOrNull<double> returns null for null. [2026-02-28] (PASS)',
+      'D4SRC-PROM-07: extractBridgedArgOrNull<double> returns null for null. [2026-02-28] (PASS)',
       () {
         final result = D4.extractBridgedArgOrNull<double>(null, 'value');
         expect(result, isNull);
@@ -85,7 +85,7 @@ void main() {
 
   group('D4.extractBridgedArg - Num Type Handling', () {
     test(
-      'D4-NUM-01: extractBridgedArg<num> accepts int. [2026-02-28] (PASS)',
+      'D4SRC-NUM-01: extractBridgedArg<num> accepts int. [2026-02-28] (PASS)',
       () {
         final result = D4.extractBridgedArg<num>(42, 'value');
         expect(result, equals(42));
@@ -94,7 +94,7 @@ void main() {
     );
 
     test(
-      'D4-NUM-02: extractBridgedArg<num> accepts double. [2026-02-28] (PASS)',
+      'D4SRC-NUM-02: extractBridgedArg<num> accepts double. [2026-02-28] (PASS)',
       () {
         final result = D4.extractBridgedArg<num>(3.14, 'value');
         expect(result, equals(3.14));
@@ -103,7 +103,7 @@ void main() {
     );
 
     test(
-      'D4-NUM-03: extractBridgedArg<num?> accepts int. [2026-02-28] (PASS)',
+      'D4SRC-NUM-03: extractBridgedArg<num?> accepts int. [2026-02-28] (PASS)',
       () {
         // Similar bug to double? - nullable num may not work
         final result = D4.extractBridgedArg<num?>(42, 'value');
@@ -114,7 +114,7 @@ void main() {
 
   group('D4.getOptionalNamedArg - Nullable Double', () {
     test(
-      'D4-OPT-01: getOptionalNamedArg<double?> with int value. [2026-02-28] (PASS)',
+      'D4SRC-OPT-01: getOptionalNamedArg<double?> with int value. [2026-02-28] (PASS)',
       () {
         // This is the actual pattern used in generated bridge code:
         // final elevation = D4.getOptionalNamedArg<double?>(named, 'elevation');
@@ -129,7 +129,7 @@ void main() {
     );
 
     test(
-      'D4-OPT-02: getOptionalNamedArg<double?> with double value. [2026-02-28] (PASS)',
+      'D4SRC-OPT-02: getOptionalNamedArg<double?> with double value. [2026-02-28] (PASS)',
       () {
         final named = <String, Object?>{'elevation': 4.0};
         final result = D4.getOptionalNamedArg<double?>(named, 'elevation');
@@ -138,7 +138,7 @@ void main() {
     );
 
     test(
-      'D4-OPT-03: getOptionalNamedArg<double?> with null. [2026-02-28] (PASS)',
+      'D4SRC-OPT-03: getOptionalNamedArg<double?> with null. [2026-02-28] (PASS)',
       () {
         final named = <String, Object?>{'elevation': null};
         final result = D4.getOptionalNamedArg<double?>(named, 'elevation');
@@ -147,7 +147,7 @@ void main() {
     );
 
     test(
-      'D4-OPT-04: getOptionalNamedArg<double?> missing key. [2026-02-28] (PASS)',
+      'D4SRC-OPT-04: getOptionalNamedArg<double?> missing key. [2026-02-28] (PASS)',
       () {
         final named = <String, Object?>{};
         final result = D4.getOptionalNamedArg<double?>(named, 'elevation');
@@ -158,7 +158,7 @@ void main() {
 
   group('D4.getRequiredArg - Positional Double', () {
     test(
-      'D4-REQ-01: getRequiredArg<double> with int value. [2026-02-28] (PASS)',
+      'D4SRC-REQ-01: getRequiredArg<double> with int value. [2026-02-28] (PASS)',
       () {
         // Required positional double should accept int
         final positional = <Object?>[4];
@@ -174,7 +174,7 @@ void main() {
     );
 
     test(
-      'D4-REQ-02: getRequiredArg<double> with double value. [2026-02-28] (PASS)',
+      'D4SRC-REQ-02: getRequiredArg<double> with double value. [2026-02-28] (PASS)',
       () {
         final positional = <Object?>[4.0];
         final result = D4.getRequiredArg<double>(
@@ -190,7 +190,7 @@ void main() {
 
   group('D4.getRequiredNamedArg - Named Double', () {
     test(
-      'D4-REQN-01: getRequiredNamedArg<double> with int value. [2026-02-28] (PASS)',
+      'D4SRC-REQN-01: getRequiredNamedArg<double> with int value. [2026-02-28] (PASS)',
       () {
         final named = <String, Object?>{'size': 100};
         final result = D4.getRequiredNamedArg<double>(
@@ -206,7 +206,7 @@ void main() {
 
   group('D4.coerceList - Double Lists', () {
     test(
-      'D4-LIST-01: coerceList<double> with int list. [2026-02-28] (PASS)',
+      'D4SRC-LIST-01: coerceList<double> with int list. [2026-02-28] (PASS)',
       () {
         // List<int> should be coercible to List<double>
         final list = <Object?>[1, 2, 3];
@@ -217,7 +217,7 @@ void main() {
     );
 
     test(
-      'D4-LIST-02: coerceList<double> with double list. [2026-02-28] (PASS)',
+      'D4SRC-LIST-02: coerceList<double> with double list. [2026-02-28] (PASS)',
       () {
         final list = <double>[1.0, 2.0, 3.0];
         final result = D4.coerceList<double>(list, 'values');
@@ -226,7 +226,7 @@ void main() {
     );
 
     test(
-      'D4-LIST-03: coerceList<double> with mixed int/double list. [2026-02-28] (PASS)',
+      'D4SRC-LIST-03: coerceList<double> with mixed int/double list. [2026-02-28] (PASS)',
       () {
         // Common case: list literals may have mixed int/double
         final list = <Object?>[1, 2.5, 3];
@@ -242,7 +242,7 @@ void main() {
     // `extractBridgedArg` takes `nativeObject` off the wrapper first and only
     // then asks whether the result is a `T`. Either half alone passes its own
     // test and the pair still fails, which is why this case is separate from
-    // D4-PROM-01 above.
+    // D4SRC-PROM-01 above.
     //
     // Skipped from 2026-02-28 to 2026-09-12 as "needs a mock BridgedInstance".
     // No mock is needed and none was then: `Environment.toBridgedInstance`
@@ -250,14 +250,14 @@ void main() {
     // The placeholder body left behind asserted `expect(true, isTrue)`, so
     // un-skipping it would have reported a pass having tested nothing.
     test(
-      'D4-WRAP-01: extractBridgedArg unwraps BridgedInstance<int> to double. '
+      'D4SRC-WRAP-01: extractBridgedArg unwraps BridgedInstance<int> to double. '
       '[2026-02-28] (PASS)',
       () {
         final env = Environment();
         CoreStdlib.register(env);
         final wrapped = env.toBridgedInstance(10);
         // Guards the premise: if this stopped being a wrapper the test below
-        // would be D4-PROM-01 again, passing for the wrong reason.
+        // would be D4SRC-PROM-01 again, passing for the wrong reason.
         expect(wrapped, isA<BridgedInstance>());
 
         final result = D4.extractBridgedArg<double>(wrapped, 'value');

@@ -180,7 +180,7 @@ void main() {
     setUp(D4rtRunner.debugResetPool);
     tearDown(D4rtRunner.debugResetPool);
 
-    test('AST-ENUM-STATIC-1: call static method on bridged enum', () {
+    test('D4AST-ENUM-STATIC-1: call static method on bridged enum', () {
       final runner = D4rtRunner();
       runner.registerBridgedEnum(
         sizeDefinition(),
@@ -194,7 +194,7 @@ void main() {
       expect(result, equals(SizeEnum.medium));
     });
 
-    test('AST-ENUM-STATIC-2: static method falls back via orElse', () {
+    test('D4AST-ENUM-STATIC-2: static method falls back via orElse', () {
       final runner = D4rtRunner();
       runner.registerBridgedEnum(
         sizeDefinition(),
@@ -209,7 +209,7 @@ void main() {
     });
 
     test(
-      'AST-ENUM-STATIC-3: toString() on enum TYPE via runtimeType (RCJ12)',
+      'D4AST-ENUM-STATIC-3: toString() on enum TYPE via runtimeType (RCJ12)',
       () {
         final runner = D4rtRunner();
         runner.registerBridgedEnum(

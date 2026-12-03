@@ -130,8 +130,8 @@ void main() {
 
   tearDown(() => scanRoot.deleteSync(recursive: true));
 
-  group('D4G-DRY: d4rtgen --dry-run writes nothing', () {
-    test('D4G-DRY-1: -n on a package with no bridges creates none, and lists '
+  group('D4GEN-DRY: d4rtgen --dry-run writes nothing', () {
+    test('D4GEN-DRY-1: -n on a package with no bridges creates none, and lists '
         'every file it would create [2026-09-11] (PASS)', () async {
       final before = _snapshot(package);
 
@@ -153,7 +153,7 @@ void main() {
     }, timeout: const Timeout(Duration(minutes: 5)));
 
     test(
-      'D4G-DRY-2: --dry-run on a generated package leaves the committed '
+      'D4GEN-DRY-2: --dry-run on a generated package leaves the committed '
       'bridges untouched and says which would change [2026-09-11] (PASS)',
       () async {
         // `--no-verify-output` (sce51 made verification the default): this
@@ -198,7 +198,7 @@ void main() {
     );
 
     test(
-      'D4G-DRY-3: d4rtgen advertises --dry-run [2026-09-11] (PASS)',
+      'D4GEN-DRY-3: d4rtgen advertises --dry-run [2026-09-11] (PASS)',
       () async {
         expect(d4rtgenTool.features.dryRun, isTrue);
         final help = StringBuffer();

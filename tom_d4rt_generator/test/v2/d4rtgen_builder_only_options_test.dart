@@ -75,7 +75,7 @@ void main() {
     if (package.existsSync()) package.deleteSync(recursive: true);
   });
 
-  test('D4G-OPT-1: a config setting libraryPath is warned about, naming the '
+  test('D4GEN-OPT-1: a config setting libraryPath is warned about, naming the '
       'option and what reads it [2026-09-18]', () async {
     package = _fixture('opt_set');
     _writePackage(package, libraryPath: 'lib/src/d4rt_library_bridges');
@@ -104,9 +104,9 @@ void main() {
     );
   }, timeout: const Timeout(Duration(minutes: 4)));
 
-  test('D4G-OPT-2: a config that does not set it is not warned about '
+  test('D4GEN-OPT-2: a config that does not set it is not warned about '
       '[2026-09-18]', () async {
-    // Anti-vacuity for D4G-OPT-1: a check that warned unconditionally would
+    // Anti-vacuity for D4GEN-OPT-1: a check that warned unconditionally would
     // satisfy it just as well.
     package = _fixture('opt_unset');
     _writePackage(package);
@@ -124,7 +124,7 @@ void main() {
   }, timeout: const Timeout(Duration(minutes: 4)));
 
   test(
-    'D4G-OPT-3: the CLI surfaces the same warning [2026-09-18]',
+    'D4GEN-OPT-3: the CLI surfaces the same warning [2026-09-18]',
     () async {
       // The CLI delegates to generateBridges, so one check covers both paths.
       // This pins that it still does: if the executor ever orchestrates its own
@@ -150,7 +150,7 @@ void main() {
     timeout: const Timeout(Duration(minutes: 4)),
   );
 
-  test('D4G-OPT-4: the table names what reads each option [2026-09-18]', () {
+  test('D4GEN-OPT-4: the table names what reads each option [2026-09-18]', () {
     expect(builderOnlyOptions, isNotEmpty);
     for (final entry in builderOnlyOptions.entries) {
       expect(

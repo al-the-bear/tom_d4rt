@@ -137,7 +137,7 @@ void main() {
         isEmpty,
         reason:
             'GenerationResult.warnings is for configuration notes and is empty '
-            'for a clean config (D4G-OPT-2); the dedup counts are on '
+            'for a clean config (D4GEN-OPT-2); the dedup counts are on '
             'GenerationResult.dedup',
       );
     });

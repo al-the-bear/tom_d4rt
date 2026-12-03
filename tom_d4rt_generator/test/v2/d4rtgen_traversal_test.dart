@@ -69,24 +69,24 @@ void main() {
   // D4rtgen Tool Definition
   // ===========================================================================
 
-  group('D4G-TOOL: D4rtgen ToolDefinition', () {
-    test('D4G-TOOL-1: has correct name and mode', () {
+  group('D4GEN-TOOL: D4rtgen ToolDefinition', () {
+    test('D4GEN-TOOL-1: has correct name and mode', () {
       expect(d4rtgenTool.name, equals('d4rtgen'));
       expect(d4rtgenTool.mode, equals(ToolMode.singleCommand));
     });
 
-    test('D4G-TOOL-2: has project traversal enabled', () {
+    test('D4GEN-TOOL-2: has project traversal enabled', () {
       expect(d4rtgenTool.features.projectTraversal, isTrue);
       expect(d4rtgenTool.features.recursiveScan, isTrue);
     });
 
-    test('D4G-TOOL-3: has expected global options', () {
+    test('D4GEN-TOOL-3: has expected global options', () {
       final optionNames = d4rtgenTool.globalOptions.map((o) => o.name).toList();
       expect(optionNames, contains('show'));
       expect(optionNames, contains('dump-config'));
     });
 
-    test('D4G-TOOL-4: show and dump-config are flags', () {
+    test('D4GEN-TOOL-4: show and dump-config are flags', () {
       final showOpt = d4rtgenTool.globalOptions.firstWhere(
         (o) => o.name == 'show',
       );
@@ -97,7 +97,7 @@ void main() {
       expect(dumpOpt.type, equals(OptionType.flag));
     });
 
-    test('D4G-TOOL-5: has version info', () {
+    test('D4GEN-TOOL-5: has version info', () {
       expect(d4rtgenTool.version, isNotNull);
       expect(d4rtgenTool.version, isNotEmpty);
     });
@@ -107,14 +107,14 @@ void main() {
   // D4rtgen Executor Construction
   // ===========================================================================
 
-  group('D4G-EXE: D4rtgen Executor', () {
-    test('D4G-EXE-1: createD4rtgenExecutors returns default executor', () {
+  group('D4GEN-EXE: D4rtgen Executor', () {
+    test('D4GEN-EXE-1: createD4rtgenExecutors returns default executor', () {
       final executors = createD4rtgenExecutors();
       expect(executors, contains('default'));
       expect(executors['default'], isA<D4rtgenExecutor>());
     });
 
-    test('D4G-EXE-2: skips project without buildkit.yaml config', () async {
+    test('D4GEN-EXE-2: skips project without buildkit.yaml config', () async {
       final tempDir = await createTempProject(); // No buildkit.yaml
       try {
         final executor = D4rtgenExecutor();
@@ -132,7 +132,7 @@ void main() {
       }
     });
 
-    test('D4G-EXE-3: skips project without d4rtgen section', () async {
+    test('D4GEN-EXE-3: skips project without d4rtgen section', () async {
       final tempDir = await createTempProject(
         d4rtgenConfig: 'other_tool:\n  key: value',
       );
@@ -152,7 +152,7 @@ void main() {
       }
     });
 
-    test('D4G-EXE-4: lists project in listOnly mode', () async {
+    test('D4GEN-EXE-4: lists project in listOnly mode', () async {
       final tempDir = await createTempProject(
         d4rtgenConfig: '''
 d4rtgen:
@@ -183,7 +183,7 @@ d4rtgen:
     });
 
     test(
-      'D4G-EXE-5: test runner imports use pubspec package name, not d4rtgen name. [2026-02-27] (PASS)',
+      'D4GEN-EXE-5: test runner imports use pubspec package name, not d4rtgen name. [2026-02-27] (PASS)',
       () async {
         final tempDir = await createTempProject(
           packageName: 'actual_pkg_name',
@@ -241,8 +241,8 @@ class CoreType {
   // ToolRunner Integration
   // ===========================================================================
 
-  group('D4G-RUN: D4rtgen ToolRunner integration', () {
-    test('D4G-RUN-1: --help exits successfully', () async {
+  group('D4GEN-RUN: D4rtgen ToolRunner integration', () {
+    test('D4GEN-RUN-1: --help exits successfully', () async {
       final output = StringBuffer();
       final runner = ToolRunner(
         tool: d4rtgenTool,
@@ -256,7 +256,7 @@ class CoreType {
       expect(output.toString(), contains('--help'));
     });
 
-    test('D4G-RUN-2: --version exits successfully', () async {
+    test('D4GEN-RUN-2: --version exits successfully', () async {
       final output = StringBuffer();
       final runner = ToolRunner(
         tool: d4rtgenTool,
@@ -268,7 +268,7 @@ class CoreType {
       expect(result.success, isTrue);
     });
 
-    test('D4G-RUN-3: --list scans empty dir without error', () async {
+    test('D4GEN-RUN-3: --list scans empty dir without error', () async {
       final output = StringBuffer();
       final runner = ToolRunner(
         tool: d4rtgenTool,
@@ -290,7 +290,7 @@ class CoreType {
       }
     });
 
-    test('D4G-RUN-4: --dump-config flag is accepted', () async {
+    test('D4GEN-RUN-4: --dump-config flag is accepted', () async {
       final output = StringBuffer();
       final runner = ToolRunner(
         tool: d4rtgenTool,

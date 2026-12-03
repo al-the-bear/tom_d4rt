@@ -43,7 +43,8 @@ class PortImport {
   final String exec;
 }
 
-/// Every interpreter import a port legitimately rewrites.
+/// Every interpreter import a port legitimately rewrites, and the test-id
+/// prefix (the last entry).
 ///
 /// Order is irrelevant: no reference string is a substring of another, and
 /// `package:tom_d4rt_ast/` does not start with `package:tom_d4rt/`, so the
@@ -192,6 +193,18 @@ const List<PortImport> portImports = <PortImport>[
     '@STDIO_CAPTURE_STUB@',
     'package:tom_d4rt/src/stdio_capture_stub.dart',
     'package:tom_d4rt_ast/src/runtime/stdio_capture_stub.dart',
+  ),
+  // IKTESTIDS1 (build_tom): a test id names the project it lives in,
+  // `<project_id>-<category>-<n>`, and the two packages have their own
+  // project ids, `D4SRC` and `D4AEXC`. A port therefore rewrites the id prefix
+  // as it rewrites an import: with the pair in place the two copies of
+  // `bridge/d4_helpers_test.dart` are byte-identical again, and no
+  // `_divergentBaseline` entry has to exempt the file. It is the one pair that
+  // is not an import; no reference string above contains it.
+  PortImport(
+    '@TEST_ID_PREFIX@',
+    'D4SRC-',
+    'D4AEXC-',
   ),
 ];
 
