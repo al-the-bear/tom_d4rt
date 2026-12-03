@@ -1,0 +1,4 @@
+# yaml-language-server: $schema=../../../../../../../../.tom/json-schema/buildkit/buildkit.schema.json
+# buildkit configuration of d4rt_introduction_sample
+
+project_id: D4INTSMP

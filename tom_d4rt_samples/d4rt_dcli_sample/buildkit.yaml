@@ -8,6 +8,7 @@
 # The dcli bridges come ready-made from the tom_d4rt_dcli package
 # (TomD4rtDcliBridge.register) and are not generated here.
 
+project_id: D4DCLSMP
 d4rtgen:
   name: d4rt_dcli_sample
   helpersImport: package:tom_d4rt/tom_d4rt.dart

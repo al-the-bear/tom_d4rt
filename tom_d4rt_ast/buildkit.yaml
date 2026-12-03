@@ -1,8 +1,8 @@
 # yaml-language-server: $schema=../../../../../../../.tom/json-schema/buildkit/buildkit.schema.json
 # buildkit configuration of tom_d4rt_ast
 
-project_id: AST
-name: ast
+project_id: D4AST
+natures: [tom-framework]
 description: >-
   D4rt AST definitions.
 license: MIT

@@ -10,6 +10,7 @@
 # folding those hand-written overrides into the output. The combined surface is
 # wired into a single registration class (`UserBridgesSampleBridges`).
 
+project_id: D4USESMP
 d4rtgen:
   name: d4rt_userbridges_sample
   helpersImport: package:tom_d4rt/tom_d4rt.dart

@@ -1,8 +1,8 @@
 # yaml-language-server: $schema=../../../../../../../.tom/json-schema/buildkit/buildkit.schema.json
 # Tom Build Configuration for tom_d4rt_exec
 
-project_id: D4X
-name: d4_exec
+project_id: D4AEXC
+natures: [tom-framework]
 description: >-
   D4rt Exec - Analyzer-free D4rt interpreter (migration target).
 license: MIT

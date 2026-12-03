@@ -9,6 +9,8 @@
 #     via an HTTP-based test runner, so the test-runner stub is not
 #     needed.
 
+project_id: D4SFLU
+natures: [tom-framework, tom-flutter]
 d4rtgen:
   name: flutter_material_bridges
   d4rtImport: package:tom_d4rt/d4rt.dart

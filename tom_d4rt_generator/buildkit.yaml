@@ -1,8 +1,8 @@
 # yaml-language-server: $schema=../../../../../../../.tom/json-schema/buildkit/buildkit.schema.json
 # Tom Build Configuration for tom_d4rt_generator
 
-project_id: D4G
-name: d4rtgen
+project_id: D4GEN
+natures: [tom-framework]
 description: >-
   D4rt bridge generator.
 license: BSD-3-Clause

@@ -1,8 +1,8 @@
 # yaml-language-server: $schema=../../../../../../../.tom/json-schema/buildkit/buildkit.schema.json
 # buildkit configuration of tom_d4rt
 
-project_id: D4
-name: d4
+project_id: D4SRC
+natures: [tom-framework]
 description: >-
   D4rt interpreter.
 license: MIT

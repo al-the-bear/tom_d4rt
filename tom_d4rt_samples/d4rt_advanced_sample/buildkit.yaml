@@ -8,6 +8,7 @@
 # registration for every exported type, and wires them into a single
 # registration class (`AdvancedSampleBridges`) via dartscript.b.dart.
 
+project_id: D4ADVSMP
 d4rtgen:
   name: d4rt_advanced_sample
   helpersImport: package:tom_d4rt/tom_d4rt.dart

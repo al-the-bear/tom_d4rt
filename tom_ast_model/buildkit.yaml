@@ -1,0 +1,5 @@
+# yaml-language-server: $schema=../../../../../../../.tom/json-schema/buildkit/buildkit.schema.json
+# buildkit configuration of tom_ast_model
+
+project_id: D4ASTMDL
+natures: [tom-framework]
