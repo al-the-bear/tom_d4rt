@@ -1,3 +1,14 @@
+## 2.8.1
+
+### Changed — on tom_todo_model 6.1.0
+
+`tom_todo_model` ^6.1.0, up from ^4.1.0, and `tom_vscode_scripting_api`
+^9.0.1 (on the same model). The scripting-API bridges are regenerated against
+it; they name `TomItemWorkflow` and `TomTodoOnDone` as types of `TomItem`'s
+fields, so their bridged surface is unchanged. A todo with several guideline
+choices per aspect, a `profile` or `chat_variables` is read instead of
+refused as malformed.
+
 ## 2.8.0
 
 ### Changed — on tom_vscode_scripting_api 9.0.0 (the trail is the quest's host trail)
