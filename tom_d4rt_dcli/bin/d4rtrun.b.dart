@@ -1,6 +1,6 @@
 // D4rt Bridge - Generated file, do not edit
 // Test runner for tom_d4rt_dcli
-// Generated: 2026-12-03T22:12:35.682393 by tom_d4rt_generator 1.68.0
+// Generated: 2026-12-05T04:20:24.568840 by tom_d4rt_generator 1.71.0
 
 // ignore_for_file: avoid_print
 
