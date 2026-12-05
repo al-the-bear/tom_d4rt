@@ -1,6 +1,6 @@
 // D4rt Bridge - Generated file, do not edit
 // Dartscript registration for d4rt_advanced_sample
-// Generated: 2026-12-05T01:09:44.481672 by tom_d4rt_generator 1.71.0
+// Generated: 2026-12-05T01:09:05.717408 by tom_d4rt_generator 1.71.0
 
 /// D4rt Bridge Registration for d4rt_advanced_sample
 library;

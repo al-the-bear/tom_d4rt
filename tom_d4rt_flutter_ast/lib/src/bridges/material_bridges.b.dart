@@ -1,6 +1,6 @@
 // D4rt Bridge - Generated file, do not edit
 // Dartscript registration for flutter_material_bridges
-// Generated: 2026-12-05T01:13:51.869814 by tom_d4rt_generator 1.71.0
+// Generated: 2026-12-05T01:16:04.766657 by tom_d4rt_generator 1.71.0
 
 /// D4rt Bridge Registration for flutter_material_bridges
 library;
