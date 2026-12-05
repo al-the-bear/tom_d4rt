@@ -1,4 +1,4 @@
-// Generated: 2026-12-03T20:07:21.135920 by tom_d4rt_generator 1.71.0
+// Generated: 2026-12-05T01:10:25.555980 by tom_d4rt_generator 1.71.0
 /// D4rt Proxy Classes for flutter_material_bridges
 ///
 /// Generated proxy/adapter subclasses that delegate abstract methods
