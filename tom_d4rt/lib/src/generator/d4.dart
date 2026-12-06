@@ -2521,8 +2521,8 @@ class D4 {
   /// do is pick one subtype and be sure it has covered the surface — worth
   /// knowing before writing `on ArgumentD4rtException` in a script.
   ///
-  /// Throws [ArgumentD4rtException] when the argument is missing or has the
-  /// wrong type. (The previous wording here said `ArgumentError`, which is a
+  /// Throws [ArgumentD4rtException] when the argument is missing, is null for
+  /// a non-nullable `T`, or has the wrong type. (The previous wording here said `ArgumentError`, which is a
   /// different class this method never throws.)
   static T getRequiredArg<T>(
     List<Object?> positional,
@@ -2536,7 +2536,17 @@ class D4 {
         'Expected at least ${index + 1} arguments, got ${positional.length}',
       );
     }
-    return extractBridgedArg<T>(positional[index], paramName);
+    final value = positional[index];
+    // Why: without this a null for a non-nullable T reaches
+    // extractBridgedArg's last resort, which reports a missing bridge
+    // resolution (relaxer advice) and not the member.
+    if (value == null && null is! T) {
+      throw ArgumentD4rtException(
+        '$methodName: Required argument "$paramName" at position $index '
+        'was null',
+      );
+    }
+    return extractBridgedArg<T>(value, paramName);
   }
 
   /// Get an optional positional argument with type checking.
@@ -2574,7 +2584,9 @@ class D4 {
 
   /// Get a required named argument with type checking.
   ///
-  /// Throws [ArgumentD4rtException] if the argument is missing.
+  /// Throws [ArgumentD4rtException] if the argument is missing, or if it is
+  /// null and `T` is non-nullable (GitHub #28: an unchecked `null as T` threw
+  /// a bare `TypeError` naming neither the parameter nor the method).
   /// For nullable required parameters (e.g., `required bool? value`),
   /// null is a valid value — only absence is an error.
   static T getRequiredNamedArg<T>(
@@ -2588,7 +2600,12 @@ class D4 {
       );
     }
     final value = named[paramName];
-    if (value == null) return null as T;
+    if (value == null) {
+      if (null is T) return null as T;
+      throw ArgumentD4rtException(
+        '$methodName: Required named argument "$paramName" was null',
+      );
+    }
     return extractBridgedArg<T>(value, paramName);
   }
 

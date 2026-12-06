@@ -620,6 +620,16 @@ const _partialTwinBudget = 0;
 const _copierGapBudget = 43;
 
 const Map<String, _Coverage> _coveredElsewhere = {
+  // GHISSUES86 (GitHub #28). The reference calls the D4 argument helpers
+  // directly — no script runs — so the ast twin is the test closest to the
+  // code; exec's front end adds nothing to a helper's null check.
+  'ghissues86_required_named_arg_null_test.dart': _Coverage(
+    'ast:runtime/ghissues86_required_named_arg_null_test.dart',
+    _astTwin,
+    layer: _Layer.registration,
+    refCases: 7,
+    twinCases: 7,
+  ),
   'ghissues85_collection_if_case_test.dart': _Coverage(
     'ast:runtime/ghissues85_collection_if_case_test.dart',
     _astTwin,
@@ -3581,8 +3591,12 @@ const Map<String, String> _astDriftFingerprints = <String, String>{
 // The type is the contract — `null` is how "nothing blocks the publish" is
 // expressed, and that is the state this constant returns to. The lint reasons
 // from today's value alone.
+//
+// GHISSUES86 pinned it to ghissues9990, the batch release that publishes
+// tom_d4rt_ast 0.261.0 .. 0.263.0 (vsbrunner2, ghissues85, ghissues86) and
+// sets this back to null.
 // ignore: unnecessary_nullable_for_final_variable_declarations
-const String? _astPublishBlock = null;
+const String? _astPublishBlock = 'ghissues9990';
 
 /// One baseline entry and the comment block written directly above it.
 typedef _BaselineEntry = ({String path, String comment});

@@ -1,3 +1,25 @@
+## 1.282.0
+
+### Fixed — an explicit null for a non-nullable required argument names the member and the parameter (ghissues86, GitHub #28)
+
+`D4.getRequiredNamedArg<T>` returned `null as T` for a named argument that was
+present but null, so `Widget(name: null)` against a bridge reading
+`getRequiredNamedArg<String>(named, 'name', 'Widget')` threw a bare
+`_TypeError: type 'Null' is not a subtype of type 'String' in type cast`.
+
+- `getRequiredNamedArg<T>` throws `ArgumentD4rtException('Widget: Required
+  named argument "name" was null')` for a non-nullable `T`; a nullable `T`
+  still returns null, and a missing argument keeps its message.
+- `getRequiredArg<T>`, its positional sibling, reported the same null as a
+  missing bridge resolution (`Invalid parameter "name": expected String, got
+  Null` with relaxer advice) and without the member; it now throws
+  `ArgumentD4rtException('Widget: Required argument "name" at position 0 was
+  null')`. The exception type is unchanged.
+- `getNamedArgWithDefault<T>` is unchanged: an explicit null for a
+  non-nullable `T` still takes the default.
+
+Name resolution: no.
+
 ## 1.281.0
 
 ### Fixed — collection `if` elements with a case clause (ghissues85, GitHub #27)
