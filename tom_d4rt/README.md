@@ -26,7 +26,7 @@ D4rt ships in two execution families that share one bridge API:
 - **Source-based (analyzer)** — *this package*, plus [`tom_d4rt_dcli`](../tom_d4rt_dcli/) (REPL) and [`tom_d4rt_flutter`](../tom_d4rt_flutter/) (Flutter Material bridges). The host parses Dart source with the `analyzer` package and interprets it directly.
 - **Analyzer-free (mirror AST)** — [`tom_ast_model`](../tom_ast_model/), [`tom_d4rt_ast`](../tom_d4rt_ast/), [`tom_ast_generator`](../tom_ast_generator/), [`tom_d4rt_exec`](../tom_d4rt_exec/), [`tom_dcli_exec`](../tom_dcli_exec/). These run from pre-compiled `SAstNode` trees with **no analyzer dependency**:
 
-```
+```text
 tom_ast_model  ←  tom_d4rt_ast  ←  tom_ast_generator  ←  tom_d4rt_exec  ←  tom_dcli_exec
 ```
 
@@ -54,7 +54,7 @@ Requires Dart SDK `^3.5.0`. The only runtime dependencies are `analyzer: ^8.0.0`
 `tom_d4rt` passes all 20 areas of the Dart language overview test suite (1,680+ tests). Covered language constructs include:
 
 | Area | Details |
-|------|---------|
+| --- | --- |
 | Classes | Declarations, constructors (factory, named, redirecting, `const`), inheritance, `super`, abstract/final/sealed/interface/base class modifiers |
 | Mixins | `with`, mixin abstract method satisfaction, enum-with-mixin |
 | Generics | Generic classes and functions, type bounds, variance, F-bounded polymorphism, `is` checks with parameterized types |
@@ -81,7 +81,7 @@ Requires Dart SDK `^3.5.0`. The only runtime dependencies are `analyzer: ^8.0.0`
 The following `dart:` libraries are bridged out of the box:
 
 | Library | Key types |
-|---------|-----------|
+| --- | --- |
 | `dart:core` | `int`, `double`, `num`, `bool`, `String`, `StringBuffer`, `List`, `Map`, `Set`, `Iterable`, `Iterator`, `DateTime`, `Duration`, `RegExp`, `Uri`, `BigInt`, `Symbol`, `Runes`, `Enum`, `Function`, `Type`, `StackTrace`, `Error`, and all standard exceptions |
 | `dart:async` | `Future`, `Stream`, `StreamController`, `StreamSubscription`, `StreamTransformer`, `Completer`, `Timer` |
 | `dart:collection` | `HashMap`, `HashSet`, `LinkedHashMap`, `LinkedList`, `ListQueue`, `Queue`, `SplayTreeMap`, `UnmodifiableListView` |
@@ -137,7 +137,7 @@ void main() {
 Runnable, self-contained samples live in [`tom_d4rt_samples/`](../tom_d4rt_samples/). They are ordered as a learning path — each one introduces exactly one new capability on top of the last:
 
 | Sample | What it teaches | Interpreter |
-|--------|-----------------|-------------|
+| --- | --- | --- |
 | [d4rt_introduction_sample](../tom_d4rt_samples/d4rt_introduction_sample/) | Run multi-file D4rt programs with **nothing but the interpreter** — no bridges, no host wiring. Includes shebang launchers (`#!/usr/bin/env run_example`). Start here. | `tom_d4rt` |
 | [d4rt_advanced_sample](../tom_d4rt_samples/d4rt_advanced_sample/) | Cross the first boundary: bridge a **native Dart library** into scripts using [`tom_d4rt_generator`](../tom_d4rt_generator/). | `tom_d4rt` |
 | [d4rt_userbridges_sample](../tom_d4rt_samples/d4rt_userbridges_sample/) | Hand-write `D4UserBridge` overrides for what the generator can't bridge automatically. | `tom_d4rt` |
@@ -317,9 +317,9 @@ void main() {
 Additional registration methods on `D4rt`:
 
 | Method | Purpose |
-|--------|---------|
+| --- | --- |
 | `registerBridgedEnum(def, library)` | Expose a native `enum` to scripts |
-| `registerBridgedExtension(def, library)` | Expose a Dart extension to scripts |
+| `registerBridgedExtension(def, library)` | Expose a Dart extension to the scripts that import `library` or a library exporting it; `show` / `hide` apply to a named one as to any name |
 | `registertopLevelFunction(name, fn, library)` | Expose a top-level function |
 | `registerGlobalVariable(name, value, library)` | Expose a top-level variable (eager) |
 | `registerGlobalGetter(name, getter, library)` | Expose a top-level variable (lazy, evaluated on access) |
@@ -381,7 +381,7 @@ Permissions can be revoked at any time with `d4rt.revoke(permission)`. Check the
 The full permission class hierarchy:
 
 | Class | Static constants | Factory constructors |
-|-------|-----------------|---------------------|
+| --- | --- | --- |
 | `FilesystemPermission` | `.read`, `.write`, `.execute`, `.any` | `.readPath(p)`, `.writePath(p)`, `.executePath(p)`, `.path(p)` |
 | `NetworkPermission` | `.connect`, `.listen`, `.bind`, `.any` | `.connectTo(host)`, `.connectToPort(host, port)`, `.listenOn(port)` |
 | `ProcessRunPermission` | `.any` | `.command(cmd)`, `.commandWithArgs(cmd, args)` |
@@ -410,7 +410,7 @@ The `D4` class provides static utilities used in generated and hand-written brid
 
 ### Two-pass execution
 
-```
+```text
 Source string
     │
     ▼
@@ -452,7 +452,7 @@ A `BridgedClass` wraps a native Dart type. When the interpreter encounters `new 
 ### Key types exposed from `package:tom_d4rt/tom_d4rt.dart`
 
 | Type | Role |
-|------|------|
+| --- | --- |
 | `D4rt` | Main interpreter class — entry point for all execution |
 | `InterpreterVisitor` | AST visitor that drives interpretation; accessible via `d4rt.visitor` |
 | `DeclarationVisitor` | Pass-1 AST visitor that seeds class placeholders |
@@ -472,7 +472,7 @@ A `BridgedClass` wraps a native Dart type. When the interpreter encounters `new 
 
 ## Ecosystem
 
-```
+```text
 tom_d4rt  (this package)
    │
    ├─ tom_d4rt_generator
@@ -504,7 +504,7 @@ Related packages (don't duplicate — follow the link):
 
 - [tom_d4rt_generator](../tom_d4rt_generator/) — automated `BridgedClass` / `BridgedEnumDefinition` generation from annotated source ([user guide](../tom_d4rt_generator/doc/bridgegenerator_user_guide.md))
 - [tom_d4rt_dcli](../tom_d4rt_dcli/) — DCli REPL and `*.dcli.dart` script runner built on this interpreter
-- [tom_d4rt_exec](../tom_d4rt_exec/) — **see also:** the analyzer-free counterpart of this package, for web / OTA embeddings (see [Source-based vs analyzer-free](#source-based-vs-analyzer-free-which-line-to-use))
+- [tom_d4rt_exec](../tom_d4rt_exec/) — **see also:** the analyzer-free counterpart of this package, for web / OTA embeddings (see [Source-based vs analyzer-free](#source-based-vs-analyzer-free--which-line-to-use))
 
 ## Status
 

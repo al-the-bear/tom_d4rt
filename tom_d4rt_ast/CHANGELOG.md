@@ -1,3 +1,31 @@
+## 0.268.0
+
+### Fixed — extensions applied where Dart has them out of scope (ghissues91, GitHub #32)
+
+An implicit extension call now finds only the extensions Dart has in scope
+in the calling library. Four calls Dart rejects answered before:
+
+- a named bridged extension hidden by an import combinator
+  (`import 'ext.dart' as p hide Count;`, also unprefixed, and a `show`
+  list naming another extension). A bridged library registers its named
+  extensions in the unnamed list as well, and `show` / `hide` filtered only
+  the name; such an entry now follows its name;
+- a named bridged extension imported by a library that never exports it (an
+  import-only barrel), and one an `export ... hide Count` leaves out;
+- a private member (`_countValue`) of a public extension of another library:
+  a `_` member now applies only inside its declaring library, its parts
+  included (`InterpretedExtension.declarationEnvironment` records it);
+- a member of an unnamed extension of another library: a library's exported
+  surface no longer carries unnamed extensions, its own or imported ones.
+
+A script that relied on one of these leaks now gets a missing-method error,
+as Dart rejects it at compile time. Bridged unnamed extensions keep applying
+wherever their library is imported.
+
+Name resolution: yes — which extension an implicit call reaches: hidden,
+non-exported, unnamed and private-member extensions of another library are
+no longer visible.
+
 ## 0.267.0
 
 ### Fixed — `await f(await g())` skipped the outer call `f` (ghissues90, GitHub #33)

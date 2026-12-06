@@ -1201,7 +1201,13 @@ class AstModuleLoader implements ModuleContext {
     // re-exported every import: with main -> a -> b, main could call a name
     // only b declares, which Dart rejects. What a module re-exports is what
     // its `export` directives name, merged below.
-    exportedEnv.importEnvironment(moduleEnv, show: _exportableNames(ast));
+    // ghissues91 (GitHub #32): without the module's unnamed extensions - an
+    // unnamed extension is visible only in its own library.
+    exportedEnv.importEnvironment(
+      moduleEnv,
+      show: _exportableNames(ast),
+      unnamedExtensions: false,
+    );
 
     // Process export directives
     _processExports(uri, ast, exportedEnv);

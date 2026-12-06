@@ -81,17 +81,25 @@ void main() {
       );
     });
 
-    test('GHI11-3: an unnamed extension, used inside the library and by the '
-        'importer [2026-11-09]', () {
+    // ghissues91 (GitHub #32) corrected this test's premise: it expected the
+    // importer to apply the UNNAMED extension too, which Dart rejects - an
+    // unnamed extension is visible only in its own library.
+    test('GHI11-3: an unnamed extension applies inside its library, not in '
+        'the importer [2026-12-07]', () {
+      const user =
+          "extension on Base { String u() => 'u:' + b(); }\n"
+          'String viaUser(Base base) => base.u();';
       expect(
         _run(
-          _viaBarrel(
-            "extension on Base { String u() => 'u:' + b(); }\n"
-                'String viaUser(Base base) => base.u();',
-            'class W extends Base {}\nmain() => [W().u(), viaUser(W())];',
-          ),
+          _viaBarrel(user, 'class W extends Base {}\nmain() => viaUser(W());'),
         ),
-        ['u:base', 'u:base'],
+        'u:base',
+      );
+      expect(
+        () => _run(
+          _viaBarrel(user, 'class W extends Base {}\nmain() => W().u();'),
+        ),
+        _refusedWith("'u'"),
       );
     });
 

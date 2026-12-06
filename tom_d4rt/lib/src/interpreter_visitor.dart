@@ -18251,6 +18251,7 @@ class InterpreterVisitor extends GeneralizingAstVisitor<Object?> {
     // 3. Create and store the InterpretedExtension
     final interpretedExtension = InterpretedExtension(
       name: extensionName,
+      declarationEnvironment: environment,
       onType: onRuntimeType,
       isOnNullableType: isOnNullableType, // G-DOV-10/11: Pass nullable flag
       members: members,

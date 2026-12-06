@@ -2366,7 +2366,7 @@ class Environment {
     bool setter = false,
   }) {
     Callable? lookup(InterpretedExtension extension) =>
-        setter ? extension.findSetter(name) : extension.findMember(name);
+        _visibleExtensionMember(extension, name, setter: setter);
     // G-DOV-10/11 FIX: Handle null targets by searching extensions on nullable types
     if (target == null) {
       return _findNullableExtensionMember(name, setter: setter);
@@ -2450,11 +2450,40 @@ class Environment {
     }
   }
 
+  /// The member [name] of [extension] (its setter when [setter]), when code
+  /// running in this scope may apply it.
+  ///
+  /// ghissues91 (GitHub #32): a `_` member is private to the extension's
+  /// declaring library (its parts included, which share its environment), so
+  /// it applies only where that library's environment encloses this scope. A
+  /// bridged extension has no declaring environment and no private members.
+  Callable? _visibleExtensionMember(
+    InterpretedExtension extension,
+    String name, {
+    required bool setter,
+  }) {
+    final declaration = extension.declarationEnvironment;
+    if (declaration != null &&
+        name.startsWith('_') &&
+        !_isEnclosedBy(declaration)) {
+      return null;
+    }
+    return setter ? extension.findSetter(name) : extension.findMember(name);
+  }
+
+  /// Whether [scope] is this environment or one enclosing it.
+  bool _isEnclosedBy(Environment scope) {
+    for (Environment? env = this; env != null; env = env._enclosing) {
+      if (identical(env, scope)) return true;
+    }
+    return false;
+  }
+
   /// G-DOV-10/11 FIX: Find extension members for null targets by checking
   /// extensions declared with nullable on-types (e.g., `extension on String?`).
   Callable? _findNullableExtensionMember(String name, {bool setter = false}) {
     Callable? lookup(InterpretedExtension extension) =>
-        setter ? extension.findSetter(name) : extension.findMember(name);
+        _visibleExtensionMember(extension, name, setter: setter);
     // ghissues47: the extensions of a prefixed import apply too.
     for (final current in _extensionScopes()) {
       // Check unnamed extensions with nullable on-type
@@ -2815,7 +2844,8 @@ class Environment {
   /// whose names are in [hideNames].
   ///
   /// It is an error to provide both [showNames] and [hideNames].
-  /// Unnamed extensions are always copied.
+  /// Unnamed extensions are always copied; a named extension in the unnamed
+  /// list follows its name.
   ///
   /// The copy has no enclosing scope: it holds the names it was given and
   /// nothing behind them. An exported environment encloses the script's
@@ -2903,8 +2933,19 @@ class Environment {
       }
     });
 
-    // Copy unnamed extensions (cannot be filtered by name)
-    newEnv._unnamedExtensionsOrNew.addAll(_unnamedExtensions);
+    // Unnamed extensions cannot be filtered by name. A named one in the list
+    // (a bridged module registers its named extensions there too, for the
+    // lookup walk) follows its name, as its value binding does: `hide Count`
+    // hid the binding but left the extension applying (ghissues91, GitHub
+    // #32).
+    for (final extension in _unnamedExtensions) {
+      final name = extension.name;
+      final include = name == null ||
+          (showNames != null
+              ? showNames.contains(name)
+              : !(hideNames?.contains(name) ?? false));
+      if (include) newEnv._unnamedExtensionsOrNew.add(extension);
+    }
 
     if (Logger.isDebug) {
       Logger.debug(
@@ -2925,11 +2966,17 @@ class Environment {
   /// `RuntimeD4rtException('Name conflict in environment: ...')` instead of
   /// silently overwriting. The default `false` preserves the import-wins
   /// semantics expected of regular `import` directives.
+  ///
+  /// [unnamedExtensions] false leaves [other]'s unnamed extensions out: a
+  /// library's exported environment is built that way, because an unnamed
+  /// extension is never exported - neither the library's own nor one it
+  /// imports (ghissues91, GitHub #32).
   void importEnvironment(
     Environment other, {
     Set<String>? show,
     Set<String>? hide,
     bool errorOnConflict = false,
+    bool unnamedExtensions = true,
   }) {
     if (show != null && hide != null) {
       throw ArgumentD4rtException(
@@ -3195,10 +3242,11 @@ class Environment {
     // When they alias, `addAll(sameList)` iterates the list while mutating it
     // and throws `ConcurrentModificationError`. Skipping the merge is
     // correct: the destination already contains every element of the source.
-    if (!identical(
-      _unnamedExtensions,
-      sourceEnvToImportFrom._unnamedExtensions,
-    )) {
+    if (unnamedExtensions &&
+        !identical(
+          _unnamedExtensions,
+          sourceEnvToImportFrom._unnamedExtensions,
+        )) {
       _unnamedExtensionsOrNew.addAll(sourceEnvToImportFrom._unnamedExtensions);
     }
 

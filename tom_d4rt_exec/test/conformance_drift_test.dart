@@ -638,9 +638,32 @@ const _partialTwinBudget = 0;
 /// that publishes tom_d4rt_ast 0.267.0 ports it. The copier surface a port
 /// would add is nested awaits in arguments and a callable class, which the
 /// corpus copies on every run.
-const _copierGapBudget = 45;
+///
+/// 45 -> 46: GHISSUES91 added `ghissues91_extension_visibility_test.dart`,
+/// which runs source to check which extension a library may apply implicitly
+/// (hidden and non-exported bridged extensions, private members and unnamed
+/// extensions of another library), against the analyzer's verdict. Exec
+/// resolves tom_d4rt_ast 0.260.0 from pub.dev, which still applies four of
+/// them, so a port would fail. Its ast twin holds the mechanism, from the same
+/// cases bundled parse-only. The release that publishes tom_d4rt_ast 0.268.0
+/// ports it. The copier surface a port would add is extension declarations,
+/// import / export combinators and part files, which the corpus copies on
+/// every run.
+const _copierGapBudget = 46;
 
 const Map<String, _Coverage> _coveredElsewhere = {
+  // GHISSUES91 (GitHub #32). The reference runs source; exec resolves
+  // tom_d4rt_ast 0.260.0, which applies hidden / non-exported bridged
+  // extensions, private members and unnamed extensions of another library, so
+  // the ast twin (the same cases bundled parse-only) holds it until the
+  // release that publishes 0.268.0 ports it (see _copierGapBudget).
+  'ghissues91_extension_visibility_test.dart': _Coverage(
+    'ast:runtime/ghissues91_extension_visibility_test.dart',
+    _astTwin,
+    layer: _Layer.script,
+    refCases: 2,
+    twinCases: 2,
+  ),
   // GHISSUES90 (GitHub #33). The reference runs source; exec resolves
   // tom_d4rt_ast 0.260.0, which skips the outer call of `await f(await g())`,
   // so the ast twin (the same cases bundled parse-only and resolved) holds it
@@ -2472,6 +2495,18 @@ const Map<String, _Convergence> _convergenceLog = {
 /// re-measure the whole register when the floor moves, not the entry you
 /// happened to be reading.
 const Map<String, _Divergence> _divergentBaseline = {
+  // GHISSUES91 (GitHub #32) corrected the reference's GHI47-3: it asserted
+  // that the UNNAMED extension of a prefixed library applies in the importing
+  // library, which Dart rejects. Exec's copy keeps the old assertion, because
+  // the tom_d4rt_ast 0.260.0 it resolves still applies it (DGUC6).
+  // Re-port when a publish raises exec's floor past 0.268.0.
+  'ghissues47_prefixed_import_extensions_test.dart': _Divergence.deliberate,
+  // GHISSUES91 (GitHub #32) corrected the reference's GHI11-3: it asserted
+  // that the importer applies an UNNAMED extension of the library it imports,
+  // which Dart rejects. Exec's copy keeps the old assertion, because the
+  // tom_d4rt_ast 0.260.0 it resolves still applies it (DGUC6).
+  // Re-port when a publish raises exec's floor past 0.268.0.
+  'ghissues11_extension_on_loading_type_test.dart': _Divergence.deliberate,
   // SCH2: the three repo-wide guards below are ported WITHOUT their source
   // scans. Each scan reads both interpreter trees off disk, so a second copy
   // here would re-read the identical files and produce a duplicate failure,
@@ -2593,6 +2628,8 @@ const Map<String, String> _divergenceFingerprints = <String, String>{
   'scc31_undefined_name_uncatchable_test.dart': '5168561b17d50b1b',
   'scc32_bridged_value_key_test.dart': '0a2b0b334d6eedaf',
   'scc33_unhandled_node_test.dart': '1be2b48d0784ff46',
+  'ghissues47_prefixed_import_extensions_test.dart': '9c4a6d4a8c718f0f',
+  'ghissues11_extension_on_loading_type_test.dart': 'b27d4842dc8fc926',
 };
 
 /// The direct interpreter-package imports the port recipe legitimately rewrites,
@@ -2772,7 +2809,20 @@ typedef _Pin = ({String floor, String measured});
 /// 8-of-10 to 13-of-20 — still wholly failing, so still justified, but their
 /// recorded evidence was seven and ten cases out of date. Both are re-stamped
 /// above their entries in `_uncoveredBaseline`.
-const Map<String, _Pin> _pinnedInterpreterFloors = <String, _Pin>{};
+const Map<String, _Pin> _pinnedInterpreterFloors = <String, _Pin>{
+  // GHISSUES91: the reference's GHI47-3 asserts that an unnamed extension of
+  // another library does not apply; 0.260.0 applies it (measured 2026-12-07).
+  'ghissues47_prefixed_import_extensions_test.dart': (
+    floor: '0.268.0',
+    measured: '0.260.0',
+  ),
+  // GHISSUES91: the reference's GHI11-3 asserts that the importer does not
+  // apply an unnamed extension; 0.260.0 applies it (measured 2026-12-07).
+  'ghissues11_extension_on_loading_type_test.dart': (
+    floor: '0.268.0',
+    measured: '0.260.0',
+  ),
+};
 
 /// The `tom_d4rt_ast` floor exec's own `pubspec.yaml` currently declares.
 ///
@@ -3657,8 +3707,9 @@ const Map<String, String> _astDriftFingerprints = <String, String>{
 // from today's value alone.
 //
 // GHISSUES86 pinned it to ghissues9990, the batch release that publishes
-// tom_d4rt_ast 0.261.0 .. 0.267.0 (vsbrunner2, ghissues85, ghissues86,
-// ghissues87, ghissues88, ghissues89, ghissues90) and sets this back to null.
+// tom_d4rt_ast 0.261.0 .. 0.268.0 (vsbrunner2, ghissues85, ghissues86,
+// ghissues87, ghissues88, ghissues89, ghissues90, ghissues91) and sets this
+// back to null.
 // ignore: unnecessary_nullable_for_final_variable_declarations
 const String? _astPublishBlock = 'ghissues9990';
 

@@ -109,6 +109,16 @@ const Map<String, String> _deferred = {
   '0.262.0':
       'ghissues85: if-case element bindings; unpublished, released by the '
       'batch release ghissues9990, which runs the post-publish corpus',
+  '1.287.0':
+      'ghissues91: implicit extension visibility (hidden, non-exported, '
+      'unnamed and private-member extensions of another library); '
+      'unpublished, released by the batch release ghissues9990, which runs '
+      'the post-publish corpus',
+  '0.268.0':
+      'ghissues91: implicit extension visibility (hidden, non-exported, '
+      'unnamed and private-member extensions of another library); '
+      'unpublished, released by the batch release ghissues9990, which runs '
+      'the post-publish corpus',
 };
 
 List<int> _key(String v) => v.split('.').map(int.parse).toList();

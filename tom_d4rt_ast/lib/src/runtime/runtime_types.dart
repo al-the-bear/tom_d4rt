@@ -3326,8 +3326,14 @@ class InterpretedExtension {
   final Map<String, Callable> staticSetters;
   final Map<String, Object?> staticFields;
 
+  /// The environment of the library that declares the extension; null for a
+  /// bridged one. A `_` member applies only where it encloses the lookup's
+  /// scope (ghissues91, GitHub #32).
+  final Environment? declarationEnvironment;
+
   InterpretedExtension({
     this.name,
+    this.declarationEnvironment,
     required RuntimeType? onType,
     this.isOnNullableType = false,
     required this.members,

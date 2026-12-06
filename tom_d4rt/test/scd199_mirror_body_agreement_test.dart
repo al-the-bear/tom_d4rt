@@ -436,7 +436,8 @@ const _divergentBodies = <String, Map<String, String>>{
     // parameters and on-type to its methods alike.
     // GHISSUES56: 10cc3007 -> 13f71145, both trees keep a getter and a setter of one name apart alike.
     // GHISSUES77: 13f71145 -> 436ca0b5, both trees changed alike (collection bases, statics through an instance, async extension methods, field Set literals).
-    'InterpreterVisitor.visitExtensionDeclaration': '436ca0b5',
+    // GHISSUES91: 436ca0b5 -> 48e164f1, both trees record the declaring library's environment on the extension alike.
+    'InterpreterVisitor.visitExtensionDeclaration': '48e164f1',
     // GHISSUES49: the receiver-type helpers; the analyzer's non-nullable
     // names (`name.lexeme`, `fields.variables`) against the mirror model's
     // nullable ones (`name?.name`, `fields?.variables`).

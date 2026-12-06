@@ -90,14 +90,24 @@ void main() {
       );
     });
 
-    test('GHI47-3: unnamed and named extensions declared by the prefixed '
-        'library itself, a method and a getter [2026-11-14]', () {
+    // ghissues91 (GitHub #32) corrected this test's premise: it expected the
+    // UNNAMED extension of direct.dart to apply as well, which Dart rejects -
+    // an unnamed extension is visible only in its own library.
+    test('GHI47-3: a named extension declared by the prefixed library itself '
+        'applies (a getter); its unnamed one does not [2026-12-07]', () {
       expect(
         _run(
           "import 'package:r/direct.dart' as d;\n"
-          "Object main() => ['ab'.twice(), 21.doubled];",
+          'Object main() => 21.doubled;',
         ),
-        ['abab', 42],
+        42,
+      );
+      expect(
+        () => _run(
+          "import 'package:r/direct.dart' as d;\n"
+          "Object main() => 'ab'.twice();",
+        ),
+        _noMember('twice'),
       );
     });
 
