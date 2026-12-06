@@ -814,6 +814,14 @@ the bridge did not.
 
 ### [X] Fixed — `Column.children` rejects nullable list elements
 
+**Superseded (ghissues87, GitHub #29, tom_d4rt 1.283.0 / tom_d4rt_ast
+0.264.0):** the dropping is gone. A collection `if` without a match adds no
+element in either interpreter now (ghissues85's fixture cases 3, 4 and 14),
+so the nulls it hid were only data a script really passed; `coerceList`,
+`coerceSet` and `coerceMap` now refuse a null element, key or value of a
+non-nullable type with an `ArgumentD4rtException` naming the parameter and
+the index, element or key, as Dart refuses `<int>[1, null]`.
+
 **Resolution:** GEN-080 — `D4.coerceList<T>` now drops null elements
 when `T` is non-nullable (gated on `null is T`), mirroring Dart's
 collection-`if` semantics. Applied identically in
