@@ -1,3 +1,18 @@
+## 0.265.0
+
+### Added — `D4.rejectUnknownNamedArgs` (ghissues88, GitHub #30)
+
+`D4.rejectUnknownNamedArgs(named, known, methodName)` throws an
+`ArgumentD4rtException` for every key of `named` that `known` does not hold:
+`Entry.create: unknown named argument "typo" (known: key, title, tags)`,
+with every unknown key in call order. The bridge generator emits it at the
+top of each adapter that takes named arguments when its opt-in
+`strictNamedArgs` option is on (`tom_d4rt_generator` 1.72.0), so a
+misspelled or forward-added named argument fails instead of being ignored.
+Nothing calls it unless that option is on.
+
+Name resolution: no.
+
 ## 0.264.0
 
 ### Changed — a null element of a non-nullable list, set or map is refused by name (ghissues87, GitHub #29)

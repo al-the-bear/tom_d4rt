@@ -186,12 +186,12 @@ Future<GenerationResult> generateBridges({
   // configPath names the YAML file itself, so a file named other than
   // buildkit.yaml is read as given (GitHub #16); a directory still means
   // that directory's buildkit.yaml.
-  final bridgeConfig =
+  final loadedConfig =
       config ??
       (FileSystemEntity.isDirectorySync(configPath!)
           ? BuildConfigLoader.loadFromTomBuildYaml(configPath)
           : BuildConfigLoader.loadFromYamlFile(configPath));
-  if (bridgeConfig == null) {
+  if (loadedConfig == null) {
     throw ArgumentError(
       'No d4rtgen configuration found in ${configPath ?? projectDir}',
     );
@@ -216,9 +216,9 @@ Future<GenerationResult> generateBridges({
         totalClasses: 0,
         totalModules: 0,
         outputFiles: [],
-        config: bridgeConfig,
+        config: loadedConfig,
         errors: ['dart pub get failed in $projectDir: ${pubGetResult.stderr}'],
-        warnings: builderOnlyOptionWarnings(bridgeConfig),
+        warnings: builderOnlyOptionWarnings(loadedConfig),
       );
     }
   }
@@ -243,16 +243,22 @@ Future<GenerationResult> generateBridges({
       totalClasses: 0,
       totalModules: 0,
       outputFiles: [],
-      config: bridgeConfig,
+      config: loadedConfig,
       errors: [cacheReport],
-      warnings: builderOnlyOptionWarnings(bridgeConfig),
+      warnings: builderOnlyOptionWarnings(loadedConfig),
     );
   }
 
   // Options only the build_runner builder reads. Always reported, not gated on
   // `verbose`: the whole defect is that setting one looks like configuring
   // something, and a warning nobody sees by default would not fix that.
-  final warnings = builderOnlyOptionWarnings(bridgeConfig);
+  final warnings = builderOnlyOptionWarnings(loadedConfig);
+  // ghissues88: strictNamedArgs only where the interpreter has the helper.
+  final bridgeConfig = gateStrictNamedArgs(
+    loadedConfig,
+    projectDir,
+    warnings.add,
+  );
   for (final warning in warnings) {
     print('  Warning: $warning');
   }
@@ -402,6 +408,8 @@ Future<GenerationResult> generateBridges({
         typeMappings: bridgeConfig.typeMappings,
         additionalImports: bridgeConfig.additionalImports,
       );
+      // ghissues88: the module's own setting, else the global one.
+      generator.strictNamedArgs = bridgeConfig.strictNamedArgsFor(module);
       lastGenerator = generator;
 
       // Resolve barrel files - if they're package: or dart: URIs, pass as-is; otherwise join with projectDir

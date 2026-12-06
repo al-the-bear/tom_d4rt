@@ -620,6 +620,17 @@ const _partialTwinBudget = 0;
 const _copierGapBudget = 43;
 
 const Map<String, _Coverage> _coveredElsewhere = {
+  // GHISSUES88 (GitHub #30). The reference calls the new
+  // D4.rejectUnknownNamedArgs helper directly - no script runs - so the ast
+  // twin is the test closest to the code. The generated adapters that call it
+  // (strictNamedArgs) are exercised end to end by the generator's own test.
+  'ghissues88_reject_unknown_named_args_test.dart': _Coverage(
+    'ast:runtime/ghissues88_reject_unknown_named_args_test.dart',
+    _astTwin,
+    layer: _Layer.registration,
+    refCases: 5,
+    twinCases: 5,
+  ),
   // GHISSUES87 (GitHub #29). The reference calls the D4 coercion helpers
   // directly — no script runs — so the ast twin is the test closest to the
   // code; exec's front end adds nothing to a helper's null check.
@@ -3603,8 +3614,8 @@ const Map<String, String> _astDriftFingerprints = <String, String>{
 // from today's value alone.
 //
 // GHISSUES86 pinned it to ghissues9990, the batch release that publishes
-// tom_d4rt_ast 0.261.0 .. 0.264.0 (vsbrunner2, ghissues85, ghissues86,
-// ghissues87) and sets this back to null.
+// tom_d4rt_ast 0.261.0 .. 0.265.0 (vsbrunner2, ghissues85, ghissues86,
+// ghissues87, ghissues88) and sets this back to null.
 // ignore: unnecessary_nullable_for_final_variable_declarations
 const String? _astPublishBlock = 'ghissues9990';
 

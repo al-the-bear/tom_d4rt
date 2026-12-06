@@ -1025,6 +1025,27 @@ class AuxiliaryImport {
   int get hashCode => uri.hashCode;
 }
 
+/// ghissues88 (GitHub #30): the statement that refuses every named argument
+/// [params] does not declare, or null when [params] has no named parameter.
+///
+/// Every named parameter counts as known, bridgeable or not, so no valid Dart
+/// call is refused. [memberName] (`Entry.create`) names the adapter in the
+/// error. Emitted only under the `strictNamedArgs` option.
+String? rejectUnknownNamedArgsStatement(
+  List<ParameterInfo> params,
+  String memberName,
+) {
+  String literal(String s) =>
+      "'${s.replaceAll(r'\', r'\\').replaceAll(r'$', r'\$').replaceAll("'", r"\'")}'";
+  final known = [
+    for (final p in params)
+      if (p.isNamed) literal(p.name),
+  ];
+  if (known.isEmpty) return null;
+  return 'D4.rejectUnknownNamedArgs(named, const {${known.join(', ')}}, '
+      '${literal(memberName)});';
+}
+
 /// Converts a snake_case or lowercase string to PascalCase.
 ///
 /// Examples:
@@ -1466,6 +1487,25 @@ class BridgeGenerator {
   /// flip it on for the `tom_d4rt_flutter*` configs only — CLI/build scripting
   /// keeps its sync throughput.
   bool yieldVoidCallbacks = false;
+
+  /// ghissues88 (GitHub #30): whether every adapter that takes named
+  /// arguments refuses the ones its declaration does not have
+  /// (`BridgeConfig.strictNamedArgs`). Off by default ⇒ byte-identical
+  /// output.
+  bool strictNamedArgs = false;
+
+  /// Writes the strict named-argument check for [params] at [indent] when
+  /// [strictNamedArgs] is on and [params] has a named parameter.
+  void _writeStrictNamedArgsCheck(
+    StringBuffer buffer,
+    List<ParameterInfo> params,
+    String memberName,
+    String indent,
+  ) {
+    if (!strictNamedArgs) return;
+    final statement = rejectUnknownNamedArgsStatement(params, memberName);
+    if (statement != null) buffer.writeln('$indent$statement');
+  }
 
   /// Counter for skipped deprecated elements (for reporting).
   int skippedDeprecatedCount = 0;
@@ -7061,6 +7101,14 @@ class BridgeGenerator {
           } else {
             // GEN-052: Check if method has function-typed parameters that need wrapping
             final methodInfo = methodInfoMap[methodName];
+            if (methodInfo != null) {
+              _writeStrictNamedArgsCheck(
+                buffer,
+                methodInfo.parameters,
+                ext.name == null ? methodName : '${ext.name}.$methodName',
+                '            ',
+              );
+            }
             if (methodInfo != null && _hasCallbackParameter(methodInfo)) {
               // Generate proper callback wrapping (handles both simple and default-value cases)
               _generateExtensionMethodBody(
@@ -7540,6 +7588,12 @@ class BridgeGenerator {
             "        D4.requireMinArgs(positional, $requiredPositionalCount, '${_escapeString(func.name)}');",
           );
         }
+        _writeStrictNamedArgsCheck(
+          buffer,
+          func.parameters,
+          func.name,
+          '        ',
+        );
 
         // If function has recursive type bounds, use special dispatch
         if (recursiveTypeParams.isNotEmpty) {
@@ -9609,6 +9663,14 @@ class BridgeGenerator {
         "        D4.requireMinArgs(positional, $requiredCount, '${_escapeString(cls.name)}');",
       );
     }
+    _writeStrictNamedArgsCheck(
+      buffer,
+      params,
+      ctor.name == null || ctor.name!.isEmpty
+          ? cls.name
+          : '${cls.name}.${ctor.name}',
+      '        ',
+    );
 
     // Map to store custom call expressions for function-type parameters
     final callExpressions = <String, String>{};
@@ -10480,6 +10542,13 @@ class BridgeGenerator {
   }) {
     final prefixedName = _getPrefixedClassName(cls.name, cls.sourceFile);
 
+    _writeStrictNamedArgsCheck(
+      buffer,
+      method.parameters,
+      '${cls.name}.${method.name}',
+      '        ',
+    );
+
     // Plan E: emit interceptor hook for selected methods so script-supplied
     // generic type arguments survive the bridge boundary. See
     // `_bridgedMethodInterceptHooks` for the hook list.
@@ -10879,6 +10948,13 @@ class BridgeGenerator {
         .where((p) => !p.isNamed)
         .toList();
     final namedParams = method.parameters.where((p) => p.isNamed).toList();
+
+    _writeStrictNamedArgsCheck(
+      buffer,
+      method.parameters,
+      '${cls.name}.${method.name}',
+      '        ',
+    );
 
     // Plan E (static): emit interceptor hook for selected static methods so
     // script-supplied generic type arguments survive the bridge boundary. See

@@ -722,6 +722,39 @@ const Map<String, String> entryInterpreterFloors = {
   'tom_d4rt_ast': '0.244.0',
 };
 
+/// ghissues88 (GitHub #30): the first interpreter versions with
+/// `D4.rejectUnknownNamedArgs`, which `strictNamedArgs` emits.
+const Map<String, String> strictNamedArgsInterpreterFloors = {
+  'tom_d4rt': '1.284.0',
+  'tom_d4rt_ast': '0.265.0',
+};
+
+/// ghissues88: [config] as it can be generated for [projectPath]. When
+/// `strictNamedArgs` is on for any module but the project's interpreter is
+/// older than [strictNamedArgsInterpreterFloors] (or not one of the two), the
+/// option is turned off everywhere and [onWarning] says so, so the generated
+/// file never calls a helper its interpreter lacks.
+BridgeConfig gateStrictNamedArgs(
+  BridgeConfig config,
+  String projectPath,
+  void Function(String) onWarning,
+) {
+  if (!config.strictNamedArgsInAnyModule) return config;
+  if (interpreterAtLeast(
+    projectPath,
+    config.d4rtImport,
+    strictNamedArgsInterpreterFloors,
+  )) {
+    return config;
+  }
+  onWarning(
+    'strictNamedArgs is on, but the project does not resolve an interpreter '
+    'with D4.rejectUnknownNamedArgs (tom_d4rt >= 1.284.0 or tom_d4rt_ast >= '
+    '0.265.0): the unknown named argument check is not emitted.',
+  );
+  return config.withoutStrictNamedArgs();
+}
+
 /// Whether the interpreter [d4rtImport] names, as [projectPath] resolves it,
 /// is at least the version [floors] gives for its package (see
 /// [interpreterSupportsReceivers]); an unreadable resolution or a package

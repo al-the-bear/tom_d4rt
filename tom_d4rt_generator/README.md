@@ -458,6 +458,7 @@ registration-facade / annotation-directive surfaces — is in
 | `genericInterceptors` | `List` | `[]` | Type-arg-keyed re-dispatch interceptors (e.g. `RadioGroup.maybeOf<T>`); dormant when empty |
 | `genericConstructors` | `List` | `[]` | Templated RC-2 generic constructor factories (e.g. `GlobalKey<NavigatorState>()`); dormant when empty |
 | `yieldVoidCallbacks` | `bool` | `false` | Wrap void bridged callbacks in an `async` closure that yields to the event loop (`tom_d4rt_flutter*` only) |
+| `strictNamedArgs` | `bool` | `false` | Generated adapters that take named arguments refuse the ones their declaration does not have (`D4.rejectUnknownNamedArgs`; needs tom_d4rt >= 1.284.0 / tom_d4rt_ast >= 0.265.0, otherwise not emitted, with a warning). A module's own `strictNamedArgs` overrides it |
 | `receiverProxies` | `bool` | `true` | Make generated proxies the receivers of their script instances, so inherited members of an abstract bridged class run natively (needs tom_d4rt >= 1.251.0 / tom_d4rt_ast >= 0.231.0; otherwise not emitted, with a warning) |
 | `receiverProxyExclude` | `List<String>` | `[]` | Proxy classes not made receivers |
 
@@ -487,6 +488,7 @@ for the per-entry YAML shapes of `proxyClasses`, `genericConstructors`,
 | `importHideClause` | `List<String>` | `[]` | Symbols to include in generated `import … hide` |
 | `generateDeprecatedElements` | `bool` | `false` | Include `@deprecated` elements in output |
 | `deprecatedAllowlist` | `List<String>` | `[]` | Per-symbol opt-in for deprecated elements even when `generateDeprecatedElements: false` |
+| `strictNamedArgs` | `bool` | inherits | This module's `strictNamedArgs`, overriding the top-level one |
 
 ---
 

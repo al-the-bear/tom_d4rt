@@ -111,10 +111,64 @@ that package meant to use it.
 | `yieldVoidCallbacks` | `bool` | `false` | Wrap every *void* bridged callback in an `async` closure that yields ~1 ms after invoking the interpreted callback, handing a slice of the event loop back. For `tom_d4rt_flutter*` configs only — keep `false` for CLI/build scripting. Non-void callbacks are left untouched. |
 | `receiverProxies` | `bool` | `true` | Make every generated proxy the receiver of its script instance (`D4.markProxyIsReceiver`): a member a script class inherits from the abstract bridged class runs on the proxy natively instead of answering null, and a script's `super.m()` runs the native member (`D4ReceiverProxy`). Emitted only for a project resolving tom_d4rt >= 1.251.0 / tom_d4rt_ast >= 0.231.0; otherwise the proxy is generated as before, with a warning. |
 | `receiverProxyExclude` | `List<String>` | `[]` | Proxy classes (by class name) not made receivers even with `receiverProxies` on. |
+| `strictNamedArgs` | `bool` | `false` | Generated adapters that take named arguments refuse the ones their declaration does not have; see [Strict named arguments](#strict-named-arguments). A module's own `strictNamedArgs` overrides it. |
 
 When all four dormant lists (`recreatorClasses`, `genericInterceptors`,
 `genericConstructors`) are empty and `generateAllRelaxers` keeps its default,
 generated `*.b.dart` output is byte-identical to the historical behaviour.
+
+### Strict named arguments
+
+A generated adapter reads the named arguments it knows and ignores every other
+key, so a script's `Entry.create(key: 'k', typo: 1)` runs as
+`Entry.create(key: 'k')`, where Dart refuses the call. With
+`strictNamedArgs: true` every generated constructor, method, static method,
+extension method and top-level function adapter that takes named arguments
+starts with
+
+```dart
+D4.rejectUnknownNamedArgs(named, const {'key', 'title', 'tags'}, 'Entry.create');
+```
+
+which throws `ArgumentD4rtException: Entry.create: unknown named argument
+"typo" (known: key, title, tags)`, naming every unknown key in call order.
+
+- **Known names** are every named parameter of the declaration, bridgeable
+  or not, so no valid Dart call is refused.
+- **Not checked:** adapters without named parameters, user bridges (they are
+  hand-written) and the templated `genericConstructors` reifiers (their
+  arguments are configured by hand). The RC-2 generic-constructor factories
+  of the relaxer file (`Box<int>(value: 1)`) are checked when the option is
+  on for any module, since the relaxer file serves them all.
+- **Per module:** a module's own `strictNamedArgs` (true or false) overrides
+  the top-level setting.
+- **Interpreter floor:** the helper is in tom_d4rt 1.284.0 and tom_d4rt_ast
+  0.265.0. A project resolving an older interpreter (or another one) gets a
+  warning and no check, so its bridges still compile.
+- **Off by default:** the generated output is then byte-identical to the
+  output of a generator without the option.
+
+**What it costs.** Measured on the AST Flutter twin (`tom_d4rt_flutter_ast`,
+21 generated files) in a scratch copy, 2026-12-06:
+
+- 8 040 checks emitted; the generated files grow by 1 437 770 bytes, from
+  125.2 MB to 126.7 MB (+1.15 %). The module bridge files grow by 1.4 % to
+  5.4 % each (`widgets_bridges.b.dart` +5.05 %), the relaxer parts by 0.03 %.
+- Apart from the check lines the output is byte-identical to the committed
+  one.
+- The base corpus gate (`flutter_base_01` .. `17`) gave the same pass / skip /
+  fail counts as the run without the option, and no script was refused: no
+  corpus script passes an unknown named argument.
+- At run time each checked call walks the keys of its `named` map once
+  (nothing when the call has no named arguments).
+
+```yaml
+d4rtgen:
+  strictNamedArgs: true
+  modules:
+    - name: legacy
+      strictNamedArgs: false   # this module keeps the lenient adapters
+```
 
 ### Type-mapping escape hatch
 
@@ -161,6 +215,7 @@ Mirrors `ModuleConfig` in `lib/src/bridge_config.dart`.
 | `importHideClause` | `List<String>` | `[]` | Symbols to include in generated `import … hide`. |
 | `generateDeprecatedElements` | `bool` | `false` | Include `@deprecated` elements in output. |
 | `deprecatedAllowlist` | `List<String>` | `[]` | Per-symbol opt-in for deprecated elements even when `generateDeprecatedElements: false`. See [deprecated_allowlist.md](deprecated_allowlist.md). |
+| `strictNamedArgs` | `bool` | inherits | This module's `strictNamedArgs` setting, overriding the top-level one ([Strict named arguments](#strict-named-arguments)). |
 
 **The interpreter's own runtime types are never bridged (GEN-136).** A class of
 `tom_d4rt` or `tom_d4rt_ast` that is, or implements, `RuntimeType` or

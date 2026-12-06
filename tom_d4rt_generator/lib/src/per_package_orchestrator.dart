@@ -48,6 +48,11 @@ class PackageInfo {
   /// contributing module's `deprecatedAllowlist`.
   final Set<String> deprecatedAllowlist;
 
+  /// ghissues88: whether the package's adapters refuse unknown named
+  /// arguments. True when `strictNamedArgs` applies to any contributing
+  /// module (`BridgeConfig.strictNamedArgsFor`).
+  bool strictNamedArgs;
+
   PackageInfo({
     required this.packageName,
     required this.sourceFiles,
@@ -55,6 +60,7 @@ class PackageInfo {
     Map<String, String>? sourceFileToBarrel,
     this.generateDeprecatedElements = false,
     Set<String>? deprecatedAllowlist,
+    this.strictNamedArgs = false,
   }) : sourceFileToBarrel = sourceFileToBarrel ?? {},
        deprecatedAllowlist = deprecatedAllowlist ?? {};
 
@@ -415,6 +421,11 @@ class PerPackageBridgeOrchestrator {
           _packageInfoMap[pkgName]!.generateDeprecatedElements = true;
         }
 
+        // ghissues88: strict when any contributing module is strict.
+        if (config.strictNamedArgsFor(module)) {
+          _packageInfoMap[pkgName]!.strictNamedArgs = true;
+        }
+
         // A.5: union the per-symbol deprecated allowlists across modules.
         if (module.deprecatedAllowlist.isNotEmpty) {
           _packageInfoMap[pkgName]!.deprecatedAllowlist.addAll(
@@ -597,6 +608,8 @@ class PerPackageBridgeOrchestrator {
       // B.14: cooperative-yield switch for void bridged callbacks (global,
       // off by default — only the tom_d4rt_flutter* configs turn it on).
       generator.yieldVoidCallbacks = config.yieldVoidCallbacks;
+      // ghissues88: strict named arguments (off by default).
+      generator.strictNamedArgs = pkgInfo.strictNamedArgs;
 
       // Pass global class lookup for cross-package inheritance resolution
       generator.externalClassLookup = Map.of(_globalClassLookup);

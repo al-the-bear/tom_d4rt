@@ -29,10 +29,15 @@ Future<List<Diagnostic>> analyzeDirectory(String directory) async {
 }
 
 /// Writes a `package_config.json` that resolves both `tom_d4rt` and the fixture.
+///
+/// [packageRoots] replaces the borrowed root of a package by an absolute
+/// directory: a test whose emitted code needs an interpreter release not yet
+/// published points `tom_d4rt` at the working tree (ghissues88).
 void writeSynthesisedPackageConfig({
   required Directory root,
   required String generatorRoot,
   String packageName = 'zom_analyzegate',
+  Map<String, String> packageRoots = const {},
 }) {
   final ownConfigFile = File(
     p.join(generatorRoot, '.dart_tool', 'package_config.json'),
@@ -60,7 +65,9 @@ void writeSynthesisedPackageConfig({
         in (ownConfig['packages'] as List).cast<Map<String, dynamic>>())
       {
         ...entry,
-        'rootUri': ownConfigDir.resolve(entry['rootUri'] as String).toString(),
+        'rootUri': packageRoots.containsKey(entry['name'])
+            ? Directory(packageRoots[entry['name']]!).uri.toString()
+            : ownConfigDir.resolve(entry['rootUri'] as String).toString(),
       },
     {
       'name': packageName,

@@ -2751,6 +2751,32 @@ class D4 {
     }
   }
 
+  /// Refuse every named argument [known] does not hold (GitHub #30).
+  ///
+  /// Emitted at the top of an adapter that takes named arguments when the
+  /// bridge generator's `strictNamedArgs` option is on; [known] is every
+  /// named parameter the declaration has, bridgeable or not. Throws an
+  /// [ArgumentD4rtException] naming [methodName], each unknown key in call
+  /// order and the known names, so a misspelled argument fails as Dart
+  /// refuses it instead of disappearing.
+  static void rejectUnknownNamedArgs(
+    Map<String, Object?> named,
+    Set<String> known,
+    String methodName,
+  ) {
+    if (named.isEmpty) return;
+    final unknown = [
+      for (final key in named.keys)
+        if (!known.contains(key)) key,
+    ];
+    if (unknown.isEmpty) return;
+    final names = unknown.map((key) => '"$key"').join(', ');
+    final noun = unknown.length == 1 ? 'argument' : 'arguments';
+    throw ArgumentD4rtException(
+      '$methodName: unknown named $noun $names (known: ${known.join(', ')})',
+    );
+  }
+
   // ==========================================================================
   // Target Validation
   // ==========================================================================

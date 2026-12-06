@@ -1,3 +1,29 @@
+## 1.72.0
+
+### Added — opt-in `strictNamedArgs`: adapters refuse unknown named arguments (ghissues88, GitHub #30)
+
+Generated adapters read the named arguments they know and ignore every other
+key, so `Entry.create(key: 'k', typo: 1)` ran as if `typo` had never been
+written. With `strictNamedArgs: true` in the `d4rtgen` config (globally, or
+per module, a module's own setting winning), every generated constructor,
+method, static method, extension method and top-level function adapter that
+takes named arguments starts with
+
+```dart
+D4.rejectUnknownNamedArgs(named, const {'key', 'title', 'tags'}, 'Entry.create');
+```
+
+and so do the RC-2 generic-constructor factories of the relaxer file (when
+the option is on for any module). The set holds every named parameter of the
+declaration, bridgeable or not, so no valid Dart call is refused. User bridges
+and the templated `genericConstructors` reifiers are not checked.
+
+- **Off by default**: the generated output is byte-identical to 1.71.0's.
+- The helper is in `tom_d4rt` 1.284.0 and `tom_d4rt_ast` 0.265.0. A project
+  resolving an older interpreter gets a warning and no check
+  (`strictNamedArgsInterpreterFloors`), so its bridges still compile.
+- The `buildkit.yaml` schema knows the option at both levels.
+
 ## 1.71.0
 
 ### Fixed — d4rtgen in a member of a Dart pub workspace (ghissues84, GitHub #26)

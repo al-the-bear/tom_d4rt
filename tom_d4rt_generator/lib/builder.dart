@@ -16,6 +16,7 @@ import 'src/build_runner_file_writer.dart';
 import 'src/file_generators.dart';
 import 'src/file_writer.dart';
 import 'src/per_package_orchestrator.dart';
+import 'src/proxy_generator.dart' show gateStrictNamedArgs;
 import 'src/relaxer_generator.dart';
 
 /// Default library path for per-package bridge files.
@@ -92,10 +93,17 @@ class D4rtBridgeBuilder implements Builder {
       final libraryPath =
           config!.libraryPath ?? _getDefaultLibraryPath(projectRoot);
 
+      // ghissues88: strictNamedArgs only where the interpreter has the helper.
+      final gatedConfig = gateStrictNamedArgs(
+        config!,
+        projectRoot,
+        (msg) => log.warning('  $msg'),
+      );
+
       // Create config with resolved libraryPath
-      final effectiveConfig = config!.libraryPath != null
-          ? config!
-          : config!.copyWith(libraryPath: libraryPath);
+      final effectiveConfig = gatedConfig.libraryPath != null
+          ? gatedConfig
+          : gatedConfig.copyWith(libraryPath: libraryPath);
 
       // Use orchestrator for per-package deduplication
       final orchestrator = PerPackageBridgeOrchestrator(
@@ -137,7 +145,7 @@ class D4rtBridgeBuilder implements Builder {
       // relaxers are reachable, so the import always resolves and compiles.
       if (config!.modules.isNotEmpty) {
         await generateRelaxers(
-          config: config!,
+          config: gatedConfig,
           projectPath: projectRoot,
           globalClassLookup: orchestrator.relaxerClassLookup,
           genericExtractionSites: orchestrator.genericExtractionSites,

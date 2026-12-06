@@ -147,6 +147,11 @@ class ModuleConfig {
   /// Empty by default ⇒ no symbols opted in (fully back-compatible).
   final List<String> deprecatedAllowlist;
 
+  /// ghissues88 (GitHub #30): this module's `strictNamedArgs` setting,
+  /// overriding [BridgeConfig.strictNamedArgs]; null inherits it. Resolve it
+  /// with [BridgeConfig.strictNamedArgsFor].
+  final bool? strictNamedArgs;
+
   const ModuleConfig({
     required this.name,
     required this.barrelFiles,
@@ -166,6 +171,7 @@ class ModuleConfig {
     this.importHideClause = const [],
     this.generateDeprecatedElements = false,
     this.deprecatedAllowlist = const [],
+    this.strictNamedArgs,
   });
 
   factory ModuleConfig.fromJson(Map<String, dynamic> json) {
@@ -203,8 +209,33 @@ class ModuleConfig {
           json['generateDeprecatedElements'] as bool? ?? false,
       deprecatedAllowlist:
           (json['deprecatedAllowlist'] as List?)?.cast<String>() ?? [],
+      strictNamedArgs: json['strictNamedArgs'] as bool?,
     );
   }
+
+  /// This module with its own `strictNamedArgs` setting replaced by [value]
+  /// (null inherits the global one).
+  ModuleConfig withStrictNamedArgs(bool? value) => ModuleConfig(
+    name: name,
+    barrelFiles: barrelFiles,
+    outputPath: outputPath,
+    barrelImport: barrelImport,
+    excludePatterns: excludePatterns,
+    excludeClasses: excludeClasses,
+    excludeEnums: excludeEnums,
+    excludeFunctions: excludeFunctions,
+    excludeConstructors: excludeConstructors,
+    excludeVariables: excludeVariables,
+    excludeSourcePatterns: excludeSourcePatterns,
+    followAllReExports: followAllReExports,
+    skipReExports: skipReExports,
+    followReExports: followReExports,
+    importShowClause: importShowClause,
+    importHideClause: importHideClause,
+    generateDeprecatedElements: generateDeprecatedElements,
+    deprecatedAllowlist: deprecatedAllowlist,
+    strictNamedArgs: value,
+  );
 
   /// The import a D4rt script uses for this module, as a `package:` URI:
   /// [barrelImport], else the first of [barrelFiles], through
@@ -243,6 +274,7 @@ class ModuleConfig {
         'generateDeprecatedElements': generateDeprecatedElements,
       if (deprecatedAllowlist.isNotEmpty)
         'deprecatedAllowlist': deprecatedAllowlist,
+      if (strictNamedArgs != null) 'strictNamedArgs': strictNamedArgs,
     };
   }
 }
@@ -1177,6 +1209,52 @@ class BridgeConfig {
   /// ```
   final bool yieldVoidCallbacks;
 
+  /// ghissues88 (GitHub #30): whether generated adapters refuse named
+  /// arguments their declaration does not have.
+  ///
+  /// Generated adapters read the named arguments they know and ignore every
+  /// other key, so a misspelled or forward-added argument disappears. When
+  /// this is on, every generated constructor, method, static method,
+  /// extension method and top-level function adapter that takes named
+  /// arguments - and every RC-2 generic-constructor factory in the relaxer
+  /// file - starts with `D4.rejectUnknownNamedArgs(named, const {...},
+  /// 'Class.member')`, listing every named parameter of the declaration,
+  /// bridgeable or not, so no valid Dart call is refused. User bridges and
+  /// the templated `genericConstructors` reifiers are hand-written or
+  /// hand-configured and are not checked.
+  ///
+  /// A module's own `strictNamedArgs` overrides this ([strictNamedArgsFor]).
+  /// The relaxer file serves every module; its factories check when the
+  /// option is on for any module ([strictNamedArgsInAnyModule]).
+  ///
+  /// Default `false` ⇒ generated output is byte-identical to the output
+  /// without the option. The emitted check needs `tom_d4rt` 1.284.0 /
+  /// `tom_d4rt_ast` 0.265.0 or later.
+  ///
+  /// Example in buildkit.yaml:
+  /// ```yaml
+  /// d4rtgen:
+  ///   strictNamedArgs: true
+  /// ```
+  final bool strictNamedArgs;
+
+  /// This config with `strictNamedArgs` off globally and in every module.
+  BridgeConfig withoutStrictNamedArgs() => copyWith(
+    strictNamedArgs: false,
+    modules: [for (final m in modules) m.withStrictNamedArgs(null)],
+  );
+
+  /// The `strictNamedArgs` setting that applies to [module]: its own, else
+  /// the global [strictNamedArgs].
+  bool strictNamedArgsFor(ModuleConfig module) =>
+      module.strictNamedArgs ?? strictNamedArgs;
+
+  /// Whether `strictNamedArgs` is on for at least one module (the global
+  /// setting when there are none): the setting of the relaxer file.
+  bool get strictNamedArgsInAnyModule => modules.isEmpty
+      ? strictNamedArgs
+      : modules.any(strictNamedArgsFor);
+
   /// ghissues29: whether each generated proxy is also the RECEIVER of the
   /// script instance it stands for (`D4.markProxyIsReceiver`). A script class
   /// extending an abstract bridged class has no native super-object; a member
@@ -1269,6 +1347,7 @@ class BridgeConfig {
     this.genericInterceptors = const [],
     this.genericConstructors = const [],
     this.yieldVoidCallbacks = false,
+    this.strictNamedArgs = false,
     this.receiverProxies = true,
     this.receiverProxyExclude = const [],
     this.typeMappings = const {},
@@ -1337,6 +1416,7 @@ class BridgeConfig {
               .toList() ??
           const [],
       yieldVoidCallbacks: json['yieldVoidCallbacks'] as bool? ?? false,
+      strictNamedArgs: json['strictNamedArgs'] as bool? ?? false,
       receiverProxies: json['receiverProxies'] as bool? ?? true,
       receiverProxyExclude:
           (json['receiverProxyExclude'] as List?)
@@ -1444,6 +1524,7 @@ class BridgeConfig {
             .map((g) => g.toJson())
             .toList(),
       if (yieldVoidCallbacks) 'yieldVoidCallbacks': yieldVoidCallbacks,
+      if (strictNamedArgs) 'strictNamedArgs': strictNamedArgs,
       if (!receiverProxies) 'receiverProxies': receiverProxies,
       if (receiverProxyExclude.isNotEmpty)
         'receiverProxyExclude': receiverProxyExclude,
@@ -1480,6 +1561,7 @@ class BridgeConfig {
     List<GenericInterceptorConfig>? genericInterceptors,
     List<GenericConstructorConfig>? genericConstructors,
     bool? yieldVoidCallbacks,
+    bool? strictNamedArgs,
     bool? receiverProxies,
     List<String>? receiverProxyExclude,
     Map<String, String>? typeMappings,
@@ -1513,6 +1595,7 @@ class BridgeConfig {
       genericInterceptors: genericInterceptors ?? this.genericInterceptors,
       genericConstructors: genericConstructors ?? this.genericConstructors,
       yieldVoidCallbacks: yieldVoidCallbacks ?? this.yieldVoidCallbacks,
+      strictNamedArgs: strictNamedArgs ?? this.strictNamedArgs,
       receiverProxies: receiverProxies ?? this.receiverProxies,
       receiverProxyExclude: receiverProxyExclude ?? this.receiverProxyExclude,
       typeMappings: typeMappings ?? this.typeMappings,

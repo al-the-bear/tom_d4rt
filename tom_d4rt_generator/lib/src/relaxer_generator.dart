@@ -31,7 +31,8 @@ import 'bridge_generator.dart'
         FunctionTypeInfo,
         GenericExtractionSite,
         MemberInfo,
-        ParameterInfo;
+        ParameterInfo,
+        rejectUnknownNamedArgsStatement;
 import 'file_generators.dart' show ensureBDartExtension;
 import 'generated_stamp.dart';
 import 'imported_names.dart';
@@ -544,6 +545,7 @@ Future<RelaxerGenerationResult> generateRelaxers({
     warn,
     reducedTypeArgAllowlist,
     yieldVoidCallbacks: config.yieldVoidCallbacks,
+    strictNamedArgs: config.strictNamedArgsInAnyModule,
     genericConstructors: config.genericConstructors,
     bridgedClassNames: bridgedClassNames,
     importedNames: importedNames,
@@ -2488,6 +2490,7 @@ int _writeGenericConstructorSection(
   void Function(String) warn,
   Set<String>? reducedTypeArgAllowlist, {
   bool yieldVoidCallbacks = false,
+  bool strictNamedArgs = false,
   List<GenericConstructorConfig> genericConstructors = const [],
   Set<String>? bridgedClassNames,
   ImportedNames? importedNames,
@@ -2604,6 +2607,7 @@ int _writeGenericConstructorSection(
         allBridgedTypes,
         globalClassLookup,
         yieldVoidCallbacks: yieldVoidCallbacks,
+        strictNamedArgs: strictNamedArgs,
       );
       factories.add(factory.toString());
       registrations.add((
@@ -2657,6 +2661,7 @@ void _writeGenericConstructorFactory(
   List<String> allBridgedTypes,
   Map<String, ClassInfo> globalClassLookup, {
   bool yieldVoidCallbacks = false,
+  bool strictNamedArgs = false,
 }) {
   final typeParamName = cls.typeParameters.keys.first;
   final typeParamBound = cls.typeParameters.values.first;
@@ -2702,6 +2707,15 @@ void _writeGenericConstructorFactory(
     "? typeArgs!.first.name as String? : null;",
   );
   buffer.writeln('  if (rawTypeName == null) return null;');
+  // ghissues88: a call with a type argument lands here instead of the bridge
+  // constructor, so it refuses unknown named arguments as that one does.
+  if (strictNamedArgs) {
+    final check = rejectUnknownNamedArgsStatement(
+      ctor.parameters,
+      '$className$ctorSuffix',
+    );
+    if (check != null) buffer.writeln('  $check');
+  }
   buffer.writeln(
     '  final typeName = ${typeArgNameWithoutTypeArgs('rawTypeName')};',
   );
