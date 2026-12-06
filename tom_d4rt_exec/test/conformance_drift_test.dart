@@ -617,9 +617,31 @@ const _partialTwinBudget = 0;
 /// tom_d4rt_ast 0.262.0 and tom_ast_generator 0.2.12 ports it. The copier
 /// surface a port would add is if-case elements, which the corpus does not
 /// use yet.
-const _copierGapBudget = 43;
+///
+/// 43 -> 44: GHISSUES89 added `ghissues89_track_detached_future_test.dart`,
+/// which runs source to check what drain counts of a detached Future (an
+/// ignored one, a returned one, one registered with
+/// `D4rtExecutionContext.track`) and the capability standing of its
+/// continuations during and after a revoke grace. Exec resolves tom_d4rt_ast
+/// 0.260.0 from pub.dev, which has no `track`, so a port would not compile.
+/// Its ast twin holds the mechanism, from a hand-built bundle. The release
+/// that publishes tom_d4rt_ast 0.266.0 ports it. The copier surface a port
+/// would add is async functions with try / finally and a throw expression,
+/// which the corpus copies on every run.
+const _copierGapBudget = 44;
 
 const Map<String, _Coverage> _coveredElsewhere = {
+  // GHISSUES89 (GitHub #31). The reference runs source; exec resolves
+  // tom_d4rt_ast 0.260.0, which has no D4rtExecutionContext.track, so the ast
+  // twin (a hand-built bundle) holds it until the release that publishes
+  // 0.266.0 ports it (see _copierGapBudget).
+  'ghissues89_track_detached_future_test.dart': _Coverage(
+    'ast:runtime/ghissues89_track_detached_future_test.dart',
+    _astTwin,
+    layer: _Layer.script,
+    refCases: 6,
+    twinCases: 6,
+  ),
   // GHISSUES88 (GitHub #30). The reference calls the new
   // D4.rejectUnknownNamedArgs helper directly - no script runs - so the ast
   // twin is the test closest to the code. The generated adapters that call it
@@ -3614,8 +3636,8 @@ const Map<String, String> _astDriftFingerprints = <String, String>{
 // from today's value alone.
 //
 // GHISSUES86 pinned it to ghissues9990, the batch release that publishes
-// tom_d4rt_ast 0.261.0 .. 0.265.0 (vsbrunner2, ghissues85, ghissues86,
-// ghissues87, ghissues88) and sets this back to null.
+// tom_d4rt_ast 0.261.0 .. 0.266.0 (vsbrunner2, ghissues85, ghissues86,
+// ghissues87, ghissues88, ghissues89) and sets this back to null.
 // ignore: unnecessary_nullable_for_final_variable_declarations
 const String? _astPublishBlock = 'ghissues9990';
 

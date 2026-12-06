@@ -411,6 +411,17 @@ abstract interface class D4rtExecutionContext {
   /// false. For capability bridges.
   void checkCapabilityUse([String? capability]);
 
+  /// Counts [future] as a pending task of the run until it settles, whatever
+  /// the tracking policy: for detached work (a Future an entry started and
+  /// did not return) that drain should wait for.
+  ///
+  /// Answers a Future that completes as [future] does, once it is counted
+  /// out; an error reaches whoever listens to it, or is an uncaught error of
+  /// the run when nobody does (`.ignore()` it as you would [future]). Revoke
+  /// and an elapsed grace do not cancel it. After the run's final drain it
+  /// is not counted and [future] is answered as it is.
+  Future<T> track<T>(Future<T> future);
+
   /// The run a bridge call belongs to: the run of the visitor it was given.
   static D4rtExecutionContext? of(InterpreterVisitor visitor) =>
       visitor.executionContext;

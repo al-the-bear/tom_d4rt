@@ -223,7 +223,7 @@ does not kill code (see below).
 What "drained" waits for, and what `revoke()` does with scheduled work:
 
 | Preset | Counts |
-|--------|--------|
+| ------ | ------ |
 | `D4rtTracking.entriesOnly` (default) | accepted entries until they (and their Futures) finish |
 | `D4rtTracking.entriesAndTimers` | and one-shot and periodic `Timer`s the run scheduled |
 | `D4rtTracking.everything` | and microtasks |
@@ -234,6 +234,30 @@ onRevoke: D4rtRevokeAction.keep | cancelNotStarted)`. A periodic timer keeps a
 run undrained until it is cancelled. `onTask(context, task)` sees each tracked
 timer or microtask as it is scheduled (`D4rtTask.kind`, `duration`).
 `context.pendingEntries` / `pendingTasks` / `isDrained` answer the state now.
+
+**Detached Futures.** Drain waits only for the Futures the entries return:
+an accepted entry is pending until its callable returns, or, when it returns
+a Future, until that Future settles. A Future the callable starts and
+discards (`() { work().ignore(); }`) is not counted, so `drained` can
+complete while that work still runs. Timer and microtask tracking does not
+cover it either: a Future suspended at an `await` is no scheduled task.
+Its capability standing follows the Zone, not the count: its continuations
+inherit the entry's Zone, so during a grace `mayUseCapabilities` stays true
+for them as for the entry itself, and once the grace has elapsed it is false
+for everything of the run. When shutdown must wait for detached work's
+cleanup:
+
+- return the Future from the callable (`() => work()`), so the entry counts
+  until it settles;
+- or register it: `context.track(future)` counts it as a pending task until
+  it settles, whatever the tracking policy; neither `cancelNotStarted` nor an
+  elapsed grace cancels it. It answers a Future that completes as the tracked
+  one does — an error nobody listens to there is an uncaught error of the run
+  (`onError`), so `.ignore()` it where you would have ignored the original. A
+  script reaches it through a bridge of yours (`track(work()).ignore();`);
+  after the final drain nothing more is counted;
+- or keep the work alive host-side: a bridge that awaits it, or a host
+  completer the script signals from `finally`.
 
 Helpers:
 
@@ -319,6 +343,8 @@ recent run's.
 - **Which bridge is a capability.** The runtime offers
   `mayUseCapabilities` / `checkCapabilityUse`; the bridges that lend host
   resources call them.
+- **Detached work.** Drain cannot see a Future a callable starts and
+  discards; return it or `track` it (see [Tracking and drain](#tracking-and-drain)).
 - **Native objects the script handed out.** A widget, a stream subscription
   or a listener a native framework holds stays held; revocation only refuses
   the interpreted code it would call.

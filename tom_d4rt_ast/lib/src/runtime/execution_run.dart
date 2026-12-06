@@ -188,6 +188,21 @@ class ExecutionRun implements D4rtExecutionContext {
     }
   }
 
+  @override
+  Future<T> track<T>(Future<T> future) {
+    // Why: after the final drain `drained` has completed for good; counting
+    // the Future then would leave `isDrained` false with nothing to wait on.
+    if (_final) return future;
+    _pendingTasks++;
+    // whenComplete passes the outcome on unchanged (a Future<T>, the error
+    // unhandled until somebody listens), so tracking neither types nor hides
+    // the work's result.
+    return future.whenComplete(() {
+      _pendingTasks--;
+      if (isDrained) _signalDrained();
+    });
+  }
+
   // ---------------------------------------------------------------------------
   // Zones
   // ---------------------------------------------------------------------------

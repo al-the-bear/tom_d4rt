@@ -1,3 +1,24 @@
+## 0.266.0
+
+### Added — `D4rtExecutionContext.track(future)`; drain and detached Futures documented (ghissues89, GitHub #31)
+
+Drain waits only for the Futures the entries return. A Future a callable
+starts and discards (`work().ignore()`) is not counted, and its
+continuations keep the entry's capability standing until a revoke grace
+elapses (they run in the entry's Zone). `doc/execution_hooks.md`
+("Tracking and drain") now states this contract and how to make shutdown
+wait for such work.
+
+`context.track(future)` is the way to register it: the Future counts as a
+pending task until it settles, whatever the tracking policy, and neither
+`cancelNotStarted` nor an elapsed grace cancels it. It answers a
+`Future<T>` that completes as the tracked one does; an error nobody listens
+to there is an uncaught error of the run. After the final drain nothing more
+is counted. `D4rtExecutionContext` gains the member, so a class implementing
+the interface outside the package must add it.
+
+Name resolution: no.
+
 ## 0.265.0
 
 ### Added — `D4.rejectUnknownNamedArgs` (ghissues88, GitHub #30)
