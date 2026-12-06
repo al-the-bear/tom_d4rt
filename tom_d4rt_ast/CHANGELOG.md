@@ -1,3 +1,32 @@
+## 0.264.0
+
+### Changed — a null element of a non-nullable list, set or map is refused by name (ghissues87, GitHub #29)
+
+`D4.coerceList<T>` dropped null elements when `T` was non-nullable (GEN-080:
+`[1, null, 3]` reached a `List<int>` parameter as `[1, 3]`), while
+`D4.coerceMap<K, V>` threw on a null value with a cast message naming no key,
+and `D4.coerceSet<T>` failed with a bare cast message. Dart refuses
+`<int>[1, null]`; the coercions now refuse it the same way, with
+`ArgumentD4rtException`:
+
+- `coerceList<T>` (and `coerceListOrNull`, `coerceNestedList`):
+  `Invalid parameter "items": element at index 1 is null, but List<int> does
+  not allow null`.
+- `coerceSet<T>`: `Invalid parameter "tags": an element is null, but Set<int>
+  does not allow null`.
+- `coerceMap<K, V>`: `Invalid parameter "counts": the value of key "b" is
+  null, but Map<String, int> does not allow null`, and `a key is null` for a
+  null key of a non-nullable `K`.
+- A nullable element, key or value type keeps its nulls, as before.
+
+**Behaviour change.** A script that passed a null element to a bridged
+`List<T>` of a non-nullable `T` (a `children:` list with a helper returning
+null, say) ran with the element dropped; it now fails, naming the parameter
+and the index. GEN-080 dropped those nulls for the ones a collection `if`
+once produced; a collection `if` without a match adds no element now.
+
+Name resolution: no.
+
 ## 0.263.0
 
 ### Fixed — an explicit null for a non-nullable required argument names the member and the parameter (ghissues86, GitHub #28)

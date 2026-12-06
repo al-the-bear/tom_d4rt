@@ -964,17 +964,24 @@ class D4 {
       return value;
     }
 
-    // GEN-080: when T is non-nullable, drop null elements before coercion.
-    // This matches Dart's collection-if semantics (`if (false) widget` adds
-    // nothing to the resulting list) and prevents the interpreter — which
-    // is more lenient than the analyzer about null leaking into typed
-    // lists — from blowing up with `type 'Null' is not a subtype of type X`
-    // on bridge constructors that take `List<T>` for non-nullable T.
-    final iterable = (null is T) ? value : value.where((e) => e != null);
+    // GHISSUES87 (GitHub #29): a null element of a non-nullable element type
+    // is refused by name, as Dart refuses `<int>[1, null]`. GEN-080 dropped
+    // such elements, for the nulls a collection `if` once produced; a
+    // collection `if` without a match adds no element now, so dropping only
+    // lost data a script really passed, while [coerceMap] threw.
+    if (null is! T) {
+      final index = value.indexOf(null);
+      if (index >= 0) {
+        throw ArgumentD4rtException(
+          'Invalid parameter "$paramName": element at index $index is null, '
+          'but List<$T> does not allow null',
+        );
+      }
+    }
 
     // Coerce each element to the expected type
     try {
-      return iterable.map<T>((e) {
+      return value.map<T>((e) {
         if (e is BridgedInstance) {
           final native = e.nativeObject;
           if (native is T) return native as T;
@@ -1536,6 +1543,14 @@ class D4 {
       );
     }
 
+    // GHISSUES87: refused by name, as [coerceList] refuses it.
+    if (null is! T && elements.contains(null)) {
+      throw ArgumentD4rtException(
+        'Invalid parameter "$paramName": an element is null, '
+        'but Set<$T> does not allow null',
+      );
+    }
+
     // Coerce each element to the expected type
     try {
       return elements.map<T>((e) {
@@ -1616,6 +1631,27 @@ class D4 {
     // If already the correct type, return as-is
     if (value is Map<K, V>) {
       return value;
+    }
+
+    // GHISSUES87: a null key or value of a non-nullable type is refused by
+    // name, in the form [coerceList] and [coerceSet] use, rather than as the
+    // cast error naming no key.
+    if (null is! K && value.containsKey(null)) {
+      throw ArgumentD4rtException(
+        'Invalid parameter "$paramName": a key is null, '
+        'but Map<$K, $V> does not allow null',
+      );
+    }
+    if (null is! V) {
+      for (final entry in value.entries) {
+        if (entry.value != null) continue;
+        final key = entry.key;
+        final keyText = key is String ? '"$key"' : '$key';
+        throw ArgumentD4rtException(
+          'Invalid parameter "$paramName": the value of key $keyText is null, '
+          'but Map<$K, $V> does not allow null',
+        );
+      }
     }
 
     // Coerce each key-value pair to the expected types

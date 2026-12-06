@@ -620,6 +620,16 @@ const _partialTwinBudget = 0;
 const _copierGapBudget = 43;
 
 const Map<String, _Coverage> _coveredElsewhere = {
+  // GHISSUES87 (GitHub #29). The reference calls the D4 coercion helpers
+  // directly — no script runs — so the ast twin is the test closest to the
+  // code; exec's front end adds nothing to a helper's null check.
+  'ghissues87_coerce_null_elements_test.dart': _Coverage(
+    'ast:runtime/ghissues87_coerce_null_elements_test.dart',
+    _astTwin,
+    layer: _Layer.registration,
+    refCases: 8,
+    twinCases: 8,
+  ),
   // GHISSUES86 (GitHub #28). The reference calls the D4 argument helpers
   // directly — no script runs — so the ast twin is the test closest to the
   // code; exec's front end adds nothing to a helper's null check.
@@ -3593,8 +3603,8 @@ const Map<String, String> _astDriftFingerprints = <String, String>{
 // from today's value alone.
 //
 // GHISSUES86 pinned it to ghissues9990, the batch release that publishes
-// tom_d4rt_ast 0.261.0 .. 0.263.0 (vsbrunner2, ghissues85, ghissues86) and
-// sets this back to null.
+// tom_d4rt_ast 0.261.0 .. 0.264.0 (vsbrunner2, ghissues85, ghissues86,
+// ghissues87) and sets this back to null.
 // ignore: unnecessary_nullable_for_final_variable_declarations
 const String? _astPublishBlock = 'ghissues9990';
 
