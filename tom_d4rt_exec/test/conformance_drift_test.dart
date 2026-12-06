@@ -628,9 +628,30 @@ const _partialTwinBudget = 0;
 /// that publishes tom_d4rt_ast 0.266.0 ports it. The copier surface a port
 /// would add is async functions with try / finally and a throw expression,
 /// which the corpus copies on every run.
-const _copierGapBudget = 44;
+///
+/// 44 -> 45: GHISSUES90 added `ghissues90_nested_await_outer_call_test.dart`,
+/// which runs source to check that an awaited call with an await in its
+/// arguments (`await f(await g())`) calls `f` in every statement position,
+/// against native Dart. Exec resolves tom_d4rt_ast 0.260.0 from pub.dev,
+/// which skips the outer call, so a port would fail. Its ast twin holds the
+/// mechanism, from the same file bundled parse-only and resolved. The release
+/// that publishes tom_d4rt_ast 0.267.0 ports it. The copier surface a port
+/// would add is nested awaits in arguments and a callable class, which the
+/// corpus copies on every run.
+const _copierGapBudget = 45;
 
 const Map<String, _Coverage> _coveredElsewhere = {
+  // GHISSUES90 (GitHub #33). The reference runs source; exec resolves
+  // tom_d4rt_ast 0.260.0, which skips the outer call of `await f(await g())`,
+  // so the ast twin (the same cases bundled parse-only and resolved) holds it
+  // until the release that publishes 0.267.0 ports it (see _copierGapBudget).
+  'ghissues90_nested_await_outer_call_test.dart': _Coverage(
+    'ast:runtime/ghissues90_nested_await_outer_call_test.dart',
+    _astTwin,
+    layer: _Layer.script,
+    refCases: 2,
+    twinCases: 2,
+  ),
   // GHISSUES89 (GitHub #31). The reference runs source; exec resolves
   // tom_d4rt_ast 0.260.0, which has no D4rtExecutionContext.track, so the ast
   // twin (a hand-built bundle) holds it until the release that publishes
@@ -3636,8 +3657,8 @@ const Map<String, String> _astDriftFingerprints = <String, String>{
 // from today's value alone.
 //
 // GHISSUES86 pinned it to ghissues9990, the batch release that publishes
-// tom_d4rt_ast 0.261.0 .. 0.266.0 (vsbrunner2, ghissues85, ghissues86,
-// ghissues87, ghissues88, ghissues89) and sets this back to null.
+// tom_d4rt_ast 0.261.0 .. 0.267.0 (vsbrunner2, ghissues85, ghissues86,
+// ghissues87, ghissues88, ghissues89, ghissues90) and sets this back to null.
 // ignore: unnecessary_nullable_for_final_variable_declarations
 const String? _astPublishBlock = 'ghissues9990';
 

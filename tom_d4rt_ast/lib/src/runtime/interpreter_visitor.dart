@@ -4928,9 +4928,14 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
         // ghissues37: `null.toString()`, `null.noSuchMethod(...)`.
         final objectMember = _objectMemberOfNull(methodName);
         if (objectMember is Callable) {
-          final (positionalArgs, namedArgs) = _evaluateArguments(
-            node.argumentList,
-          );
+          // ghissues90: an argument may hold an `await`; its suspension
+          // propagates instead of failing the record cast.
+          final argumentsResult = _evaluateArgumentsAsync(node.argumentList);
+          if (argumentsResult is AsyncSuspensionRequest) {
+            return argumentsResult;
+          }
+          final (positionalArgs, namedArgs) =
+              argumentsResult as (List<Object?>, Map<String, Object?>);
           return objectMember.call(this, positionalArgs, namedArgs);
         }
         throw RuntimeD4rtException(
@@ -6467,9 +6472,14 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
               "[MethodInvoke] Found 'call' method on extension type ${calleeValue.extensionType.name}. Invoking...",
             );
           }
-          final (positionalArgs, namedArgs) = _evaluateArguments(
-            node.argumentList,
-          );
+          // ghissues90: an argument may hold an `await`; its suspension
+          // propagates instead of failing the record cast.
+          final argumentsResult = _evaluateArgumentsAsync(node.argumentList);
+          if (argumentsResult is AsyncSuspensionRequest) {
+            return argumentsResult;
+          }
+          final (positionalArgs, namedArgs) =
+              argumentsResult as (List<Object?>, Map<String, Object?>);
           List<RuntimeType>? evaluatedTypeArguments = _staticTypeArgumentsOf(
             node,
           );
@@ -6506,9 +6516,14 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
               "[MethodInvoke] Found 'call' method on BridgedInstance (${bridgedInstance.bridgedClass.name}). Invoking...",
             );
           }
-          final (positionalArgs, namedArgs) = _evaluateArguments(
-            node.argumentList,
-          );
+          // ghissues90: an argument may hold an `await`; its suspension
+          // propagates instead of failing the record cast.
+          final argumentsResult = _evaluateArgumentsAsync(node.argumentList);
+          if (argumentsResult is AsyncSuspensionRequest) {
+            return argumentsResult;
+          }
+          final (positionalArgs, namedArgs) =
+              argumentsResult as (List<Object?>, Map<String, Object?>);
           List<RuntimeType>? evaluatedTypeArguments = _staticTypeArgumentsOf(
             node,
           );
@@ -6554,9 +6569,14 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
 
           // Need to re-evaluate args here as they weren't necessarily evaluated
           // if calleeValue wasn't Callable earlier.
-          final (positionalArgs, namedArgs) = _evaluateArguments(
-            node.argumentList,
-          );
+          // ghissues90: an argument may hold an `await`; its suspension
+          // propagates instead of failing the record cast.
+          final argumentsResult = _evaluateArgumentsAsync(node.argumentList);
+          if (argumentsResult is AsyncSuspensionRequest) {
+            return argumentsResult;
+          }
+          final (positionalArgs, namedArgs) =
+              argumentsResult as (List<Object?>, Map<String, Object?>);
           List<RuntimeType>? evaluatedTypeArguments = _staticTypeArgumentsOf(
             node,
           );
@@ -16050,7 +16070,14 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
         );
       }
 
-      final (positionalArgs, namedArgs) = _evaluateArguments(node.argumentList);
+      // ghissues90: an argument may hold an `await`; its suspension
+      // propagates instead of failing the record cast.
+      final argumentsResult = _evaluateArgumentsAsync(node.argumentList);
+      if (argumentsResult is AsyncSuspensionRequest) {
+        return argumentsResult;
+      }
+      final (positionalArgs, namedArgs) =
+          argumentsResult as (List<Object?>, Map<String, Object?>);
 
       // RC-2: Evaluate type arguments for BridgedClass constructors
       List<RuntimeType>? evaluatedTypeArguments = _staticTypeArgumentsOf(
@@ -16261,55 +16288,15 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
     }
   }
 
+  /// The arguments of a call where no `await` can stand: an enum constant's
+  /// constructor call and a `super(...)` initializer. Every call site that
+  /// may hold an `await` uses [_evaluateArgumentsAsync] and propagates its
+  /// suspension (ghissues90).
   (List<Object?>, Map<String, Object?>) _evaluateArguments(
     SArgumentList? argumentList,
-  ) {
-    if (argumentList == null) return (<Object?>[], <String, Object?>{});
-    List<Object?> positionalArgs = [];
-    Map<String, Object?> namedArgs = {};
-
-    // Note: Dart allows named arguments to appear anywhere in the argument
-    // list (Dart 3 relaxed the old "named must come last" rule). Positional
-    // arguments are appended in source order; named arguments are keyed by
-    // name, so interleaving them produces well-defined results.
-    for (final arg in argumentList.arguments) {
-      if (arg is SNamedArgument) {
-        final name = arg.name.name;
-        final value = arg.argumentExpression.accept<Object?>(this);
-
-        // Check for async suspension in named arguments
-        if (value is AsyncSuspensionRequest) {
-          return value as dynamic; // Propagate suspension request
-        }
-
-        if (namedArgs.containsKey(name)) {
-          throw RuntimeD4rtException(
-            "Named argument '$name' provided more than once.",
-          );
-        }
-        final bridgedInstance = toBridgedInstance(value);
-        namedArgs[name] = _bridgeInterpreterValueToNative(
-          bridgedInstance.$2 ? bridgedInstance.$1!.nativeObject : value,
-        );
-      } else {
-        final a = arg.accept<Object?>(this);
-
-        // Check for async suspension in positional arguments
-        if (a is AsyncSuspensionRequest) {
-          return a as dynamic; // Propagate suspension request
-        }
-
-        final bridgedInstance = toBridgedInstance(a);
-        positionalArgs.add(
-          _bridgeInterpreterValueToNative(
-            bridgedInstance.$2 ? bridgedInstance.$1!.nativeObject : a,
-          ),
-        );
-      }
-    }
-
-    return (positionalArgs, namedArgs);
-  }
+  ) =>
+      _evaluateArgumentsAsync(argumentList)
+          as (List<Object?>, Map<String, Object?>);
 
   Object? _bridgeInterpreterValueToNative(Object? interpreterValue) {
     // Step 4 of the d4rt consolidation plan: delegate the leaf-level
@@ -16472,7 +16459,14 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
     final calleeValue = interpretedCallMethod(evaluated) ?? evaluated;
 
     // 2. Evaluate arguments (shared logic).
-    final (positionalArgs, namedArgs) = _evaluateArguments(node.argumentList);
+    // ghissues90: an argument may hold an `await`; its suspension
+    // propagates instead of failing the record cast.
+    final argumentsResult = _evaluateArgumentsAsync(node.argumentList);
+    if (argumentsResult is AsyncSuspensionRequest) {
+      return argumentsResult;
+    }
+    final (positionalArgs, namedArgs) =
+        argumentsResult as (List<Object?>, Map<String, Object?>);
 
     // 3. Evaluate type arguments (shared logic).
     List<RuntimeType>? evaluatedTypeArguments = _staticTypeArgumentsOf(

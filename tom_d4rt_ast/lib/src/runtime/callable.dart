@@ -3650,8 +3650,9 @@ class InterpretedFunction implements Callable {
                     nextNodeAfterAwait = _determineNextNodeAfterAwait(
                       visitor,
                       currentState,
-                      currentNode!,
-                    ); // The node that caused the suspension
+                      currentNode!, // The node that caused the suspension
+                      resolvedAwaitNode: resolvedAwaitNode,
+                    );
                     // SCC40: the per-site cache is scoped to ONE evaluation of
                     // the suspended statement. Once that evaluation is done the
                     // entries must go, because a loop body re-enters the
@@ -4960,11 +4961,26 @@ class InterpretedFunction implements Callable {
     }
   }
 
+  /// Whether [awaitNode] sits inside the operand of another `await` of the
+  /// same statement — the inner await of `await f(await g())` (ghissues90).
+  ///
+  /// The walk stops at the enclosing statement or function body: an await in
+  /// a closure belongs to the closure's own state machine, never to this one.
+  static bool _isInsideAwaitOperand(SAstNode awaitNode) {
+    SAstNode? node = _parentOf(awaitNode);
+    while (node != null && node is! SStatement && node is! SFunctionBody) {
+      if (node is SAwaitExpression) return true;
+      node = _parentOf(node);
+    }
+    return false;
+  }
+
   static SAstNode? _determineNextNodeAfterAwait(
     InterpreterVisitor visitor,
     AsyncExecutionState state,
-    SAstNode nodeThatCausedSuspension,
-  ) {
+    SAstNode nodeThatCausedSuspension, {
+    SAstNode? resolvedAwaitNode,
+  }) {
     Object? futureResult = state.lastAwaitResult;
     // ghissues63: the scope the suspended node runs in, block scopes included.
     final currentExecutionEnvironment = _scopeFor(
@@ -4981,6 +4997,46 @@ class InterpretedFunction implements Callable {
       Logger.debug(
         "[_determineNextNodeAfterAwait] Resuming after await. Node causing suspension: ${nodeThatCausedSuspension.runtimeType}, Result: $futureResult",
       );
+    }
+
+    // ghissues90: the await that resolved sits inside the operand of another
+    // await, so that outer await has not been evaluated yet. Every shortcut
+    // below that reads `lastAwaitResult` as the value of the statement's own
+    // await — an expression statement `await f(...)`, a `while` / `do` / `for`
+    // condition that IS an await — would take the INNER value for the outer
+    // await and never call `f`: `await apply(await confirm(e), e);` ran
+    // `confirm` and skipped `apply`. Re-run the statement instead: the inner
+    // site replays from `resolvedAwaitResults`, the outer call runs, and its
+    // await suspends for real, which is the suspension those shortcuts expect.
+    //
+    // A suspended `for` condition is re-entered as a resumption whichever of
+    // its awaits resolved (ghissues62): the condition is evaluated again with
+    // the resolved sites replayed. Taken first, because a condition such as
+    // `await lessThan(i, await count())` holds an invocation with an await in
+    // its arguments, which the invocation branch below would otherwise claim
+    // and leave the loop after it.
+    if (nodeThatCausedSuspension is SForStatement &&
+        state.forConditionsSuspended.remove(nodeThatCausedSuspension)) {
+      state.resumedFromInitializer = true;
+      state.resumingStatementHasMoreAwaits = true;
+      return nodeThatCausedSuspension;
+    }
+    if (resolvedAwaitNode != null && _isInsideAwaitOperand(resolvedAwaitNode)) {
+      final SAstNode? resumableNode = _resumableNodeFor(resolvedAwaitNode);
+      if (resumableNode != null) {
+        if (Logger.isDebug) {
+          Logger.debug(
+            "[_determineNextNodeAfterAwait] An await inside another await's "
+            "operand resolved; re-running ${resumableNode.runtimeType} so the "
+            "outer await is evaluated.",
+          );
+        }
+        state.resumingStatementHasMoreAwaits = true;
+        if (visitor.environment != currentExecutionEnvironment) {
+          visitor.environment = currentExecutionEnvironment;
+        }
+        return resumableNode;
+      }
     }
 
     // The node that caused the suspension is either the SAwaitExpression itself,

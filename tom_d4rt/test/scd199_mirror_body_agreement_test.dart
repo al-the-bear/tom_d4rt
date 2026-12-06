@@ -301,6 +301,10 @@ const _divergentBodies = <String, Map<String, String>>{
     // divergent for the same architectural reason as its neighbours — the
     // mirror AST has no `parent` getter, so the twin walks with `_parentOf`.
     'InterpretedFunction._resumableNodeFor': 'ca3c88e4',
+    // GHISSUES90: whether a resolved await sits inside another await's
+    // operand, the same walk in both trees except that the mirror AST has no
+    // `parent` getter, so the twin walks with `_parentOf`.
+    'InterpretedFunction._isInsideAwaitOperand': '275c6285',
     // SCE102 moved this signature without changing what diverges. The
     // empty-loop-body fallback landed symmetrically in both trees — the
     // added lines are identical modulo the `S` prefix — and a symmetric
@@ -311,7 +315,7 @@ const _divergentBodies = <String, Map<String, String>>{
     // DASY1: the state machine's body moved to `_runStateMachineSegment`;
     // `_runStateMachine` is now the frame wrapper both trees agree on. The
     // divergence (`parent` against `_parentOf`) moved with the body.
-    'InterpretedFunction._runStateMachineSegment': 'ba97c92d',
+    'InterpretedFunction._runStateMachineSegment': 'b109fef9',
     'InterpretedFunction._tryOwningCatchClauseOf': 'f1617e03',
     'InterpretedFunction._tryOwningFinallyBlockOf': '34fd9762',
     'InterpretedFunction.bind': '78b56933',
@@ -342,7 +346,6 @@ const _divergentBodies = <String, Map<String, String>>{
     'InterpreterVisitor.get callStack': 'e8f05235',
     'InterpreterVisitor._chainHasNullAwareSelector': 'c135924e',
     'InterpreterVisitor._checkAppliedGenericReturn': '308278d8',
-    'InterpreterVisitor._evaluateArguments': '0df79830',
     'InterpreterVisitor._evaluateArgumentsAsync': '0df79830',
     // GHISSUES73: 6ba592d9 -> a65e7fb1, both trees check a cascade's index
     // write against a written collection's type arguments alike.
@@ -459,7 +462,7 @@ const _divergentBodies = <String, Map<String, String>>{
     // records a constructed collection's written type arguments, alike.
     // GHISSUES70: 0ff5eaa8 -> 434e1e5c, both trees start a creation's type
     // arguments from the static-facts hook alike.
-    'InterpreterVisitor._instanceCreation': '434e1e5c',
+    'InterpreterVisitor._instanceCreation': 'e35155ec',
     // SCE109 moved this signature without changing what diverges: the
     // arity-heuristic throw sites inside it now raise `RangeError`
     // rather than `RuntimeD4rtException`, symmetrically in both trees.
@@ -477,7 +480,7 @@ const _divergentBodies = <String, Map<String, String>>{
     // its receiver and start a call's type arguments from the static-facts
     // hook alike.
     // GHISSUES71: 88671abb -> 5cf0c6b5, both trees let a deferred library's not-loaded error through alike.
-    'InterpreterVisitor.visitMethodInvocation': '5cf0c6b5',
+    'InterpreterVisitor.visitMethodInvocation': 'b366ae13',
     // GHISSUES70 (GitHub #18, option B2): the static-facts hooks. tom_d4rt_ast
     // reads a resolved bundle's facts attached to the node; tom_d4rt runs
     // source, has no facts, and returns null. Every caller is shared.

@@ -1,3 +1,30 @@
+## 0.267.0
+
+### Fixed — `await f(await g())` skipped the outer call `f` (ghissues90, GitHub #33)
+
+In an async function, an `await` whose operand is a call with an `await` in
+its arguments ran the inner call and then took its value for the outer
+await: `await apply(await confirm(events), events); events.add('after');`
+answered `confirm,after` instead of `confirm,apply/receipt,after`. When the
+await that resolves sits inside another await's operand, the resumption now
+evaluates the statement again (the resolved site replays its value), so the
+outer call runs and its await suspends. This holds for an expression
+statement, a return, an `=>` body, a variable initializer, an assignment and
+an `if`, `while`, `do` or `for` condition, at any nesting depth.
+
+Two neighbours fixed on the way:
+
+- A bridged constructor (`Future<String>.value(await g())`), a function
+  expression (`((r) async {...})(await g())`) and a callable object
+  (`poster(await g())`) with an await in their arguments threw a record-cast
+  `TypeError`; their arguments now hand the suspension up as every other
+  call does.
+- A `for` condition holding a call with an await in its arguments
+  (`below(i, await count())`) left the loop after its first pass; the
+  condition is now re-entered whichever of its awaits resolved.
+
+Name resolution: no.
+
 ## 0.266.0
 
 ### Added — `D4rtExecutionContext.track(future)`; drain and detached Futures documented (ghissues89, GitHub #31)
