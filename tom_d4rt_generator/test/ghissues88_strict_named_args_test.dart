@@ -385,10 +385,18 @@ void main() {
   group('ghissues88: an interpreter without the helper', () {
     late Directory root;
 
+    String? preHelperRoot;
+
     setUpAll(() {
-      // The generator's own resolution: the published tom_d4rt it depends
-      // on. Skipped once that release has the helper.
-      root = _createFixture('gh88gate_');
+      // A tom_d4rt release before 1.284.0 (the first with the helper) from
+      // the pub cache beside the generator's own resolution: since the
+      // generator resolves a release with the helper (1.289.0, ghissues9990)
+      // its own resolution can no longer show this path.
+      preHelperRoot = _cachedInterpreterBefore(1, 284);
+      root = _createFixture(
+        'gh88gate_',
+        roots: {if (preHelperRoot != null) 'tom_d4rt': preHelperRoot!},
+      );
     });
 
     tearDownAll(() {
@@ -399,6 +407,14 @@ void main() {
 
     test('GH88G-07: strictNamedArgs is not emitted, with a warning '
         '[2026-12-06]', () async {
+      if (preHelperRoot == null) {
+        markTestSkipped(
+          'no tom_d4rt release before 1.284.0 in the pub cache: the '
+          'interpreter without D4.rejectUnknownNamedArgs is unobservable '
+          'here (run `dart pub cache add tom_d4rt --version 1.279.0`)',
+        );
+        return;
+      }
       final result = await api.generateBridges(
         projectPath: root.path,
         config: _config(global: true),
@@ -428,6 +444,36 @@ void main() {
       );
     });
   });
+}
+
+/// The newest tom_d4rt release older than [major].[minor].0 in the pub cache
+/// the generator resolves tom_d4rt from, or null when it holds none.
+String? _cachedInterpreterBefore(int major, int minor) {
+  final own = _resolvedInterpreterRoot(Directory.current);
+  final hosted = Directory(own).parent;
+  final releases = <(int, int, int), String>{};
+  for (final dir in hosted.listSync().whereType<Directory>()) {
+    final match = RegExp(
+      r'^tom_d4rt-(\d+)\.(\d+)\.(\d+)$',
+    ).firstMatch(p.basename(dir.path));
+    if (match == null) continue;
+    final v = (
+      int.parse(match.group(1)!),
+      int.parse(match.group(2)!),
+      int.parse(match.group(3)!),
+    );
+    if (v.$1 < major || (v.$1 == major && v.$2 < minor)) {
+      releases[v] = dir.path;
+    }
+  }
+  if (releases.isEmpty) return null;
+  int compare((int, int, int) a, (int, int, int) b) => a.$1 != b.$1
+      ? a.$1 - b.$1
+      : a.$2 != b.$2
+      ? a.$2 - b.$2
+      : a.$3 - b.$3;
+  final newest = releases.keys.reduce((a, b) => compare(a, b) > 0 ? a : b);
+  return releases[newest];
 }
 
 /// The root of the tom_d4rt the fixture at [root] resolves.

@@ -260,18 +260,18 @@ packages:
     dependency: transitive
     description:
       name: tom_d4rt
-      sha256: "58bec3bcb8a6b6ee5c8e5b472bf72f3122479bb8f5b04c4b04412da4ee7831cc"
+      sha256: a0fdee35288c3853302de7360aebefde0686752540acafe7728d9a6d0bad7864
       url: "https://pub.dev"
     source: hosted
-    version: "1.279.0"
+    version: "1.289.0"
   tom_d4rt_flutter:
     dependency: "direct main"
     description:
       name: tom_d4rt_flutter
-      sha256: "3464ec186c54236766bf437e4f2745ec036e0a78b26a7c5b9cb7cdf3d9e3fbd0"
+      sha256: "5f667b4c0e888b0fc27dcb670eb9cd68a49dd73f26e234f0b0b66b1f92591572"
       url: "https://pub.dev"
     source: hosted
-    version: "1.12.0"
+    version: "1.13.0"
   typed_data:
     dependency: transitive
     description:
