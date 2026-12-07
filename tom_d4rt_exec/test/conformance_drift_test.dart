@@ -649,9 +649,33 @@ const _partialTwinBudget = 0;
 /// ports it. The copier surface a port would add is extension declarations,
 /// import / export combinators and part files, which the corpus copies on
 /// every run.
-const _copierGapBudget = 46;
+///
+/// 46 -> 47: GHISSUES92 added
+/// `ghissues92_nosuchmethod_setter_forwarder_test.dart`, which runs source to
+/// check that an interface or abstract setter a class does not implement
+/// reaches the noSuchMethod it declares or inherits from a bridged superclass
+/// (and that an abstract mixin member keeps the superclass's concrete one),
+/// against native Dart. Exec resolves tom_d4rt_ast 0.260.0 from pub.dev,
+/// which stores the setter as a field, so a port would fail. Its ast twin
+/// holds the mechanism, from the same file bundled parse-only and resolved.
+/// The release that publishes tom_d4rt_ast 0.269.0 ports it. The copier
+/// surface a port would add is noSuchMethod overrides and abstract members,
+/// which the corpus copies on every run.
+const _copierGapBudget = 47;
 
 const Map<String, _Coverage> _coveredElsewhere = {
+  // GHISSUES92 (GitHub #13, setter follow-up). The reference runs source;
+  // exec resolves tom_d4rt_ast 0.260.0, which stores an interface setter as a
+  // field instead of calling noSuchMethod, so the ast twin (the same file
+  // bundled parse-only and resolved) holds it until the release that
+  // publishes 0.269.0 ports it (see _copierGapBudget).
+  'ghissues92_nosuchmethod_setter_forwarder_test.dart': _Coverage(
+    'ast:runtime/ghissues92_nosuchmethod_setter_forwarder_test.dart',
+    _astTwin,
+    layer: _Layer.script,
+    refCases: 3,
+    twinCases: 3,
+  ),
   // GHISSUES91 (GitHub #32). The reference runs source; exec resolves
   // tom_d4rt_ast 0.260.0, which applies hidden / non-exported bridged
   // extensions, private members and unnamed extensions of another library, so
@@ -3707,9 +3731,9 @@ const Map<String, String> _astDriftFingerprints = <String, String>{
 // from today's value alone.
 //
 // GHISSUES86 pinned it to ghissues9990, the batch release that publishes
-// tom_d4rt_ast 0.261.0 .. 0.268.0 (vsbrunner2, ghissues85, ghissues86,
-// ghissues87, ghissues88, ghissues89, ghissues90, ghissues91) and sets this
-// back to null.
+// tom_d4rt_ast 0.261.0 .. 0.269.0 (vsbrunner2, ghissues85, ghissues86,
+// ghissues87, ghissues88, ghissues89, ghissues90, ghissues91, ghissues92) and
+// sets this back to null.
 // ignore: unnecessary_nullable_for_final_variable_declarations
 const String? _astPublishBlock = 'ghissues9990';
 

@@ -63,7 +63,7 @@ nothing to link to. Every other row's link resolves, and a test enforces that
 | Bug-23 | [Static const referencing sibling const fails](#bug-23-static-const-referencing-sibling-const-fails) | Medium | ✅ Fixed |
 | Bug-24 | [mixin class declaration not supported](#bug-24-mixin-class-declaration-not-supported) | Medium | ✅ Fixed |
 | Bug-26 | [Assert in constructor initializer not supported](#bug-26-assert-in-constructor-initializer-not-supported) | Medium | ✅ Fixed |
-| Bug-27 | [Short-circuit && with null check fails](#bug-27-short-circuit-with-null-check-fails) | Medium | ✅ Fixed |
+| Bug-27 | [Short-circuit && with null check fails](#bug-27-short-circuit--with-null-check-fails) | Medium | ✅ Fixed |
 | Bug-28 | GenericFunctionTypeImpl not implemented | Medium | ✅ Fixed |
 | Bug-29 | Future.value() returns wrong type | Medium | ✅ Fixed |
 | Bug-44 | Async generators completion detection issues | Medium | ✅ Fixed |

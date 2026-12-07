@@ -34,6 +34,51 @@ abstract class Callable {
   ]);
 }
 
+/// ghissues92 (GitHub #13): Dart's implicit noSuchMethod forwarder - an
+/// abstract [member] (method, getter or setter) bound to [instance], whose
+/// class has a noSuchMethod other than Object's. A call hands noSuchMethod
+/// the Invocation the member's kind makes: `Invocation.getter(#name)`,
+/// `Invocation.setter(#name=, value)` or `Invocation.method` with the
+/// arguments. A setter's call answers what noSuchMethod answers; the
+/// assignment expression's value is its right-hand side either way.
+class NoSuchMethodForwarder implements Callable {
+  NoSuchMethodForwarder(this.instance, this.member);
+
+  /// The receiver.
+  final InterpretedInstance instance;
+
+  /// The abstract member it stands in for.
+  final InterpretedFunction member;
+
+  @override
+  int get arity => member.arity;
+
+  @override
+  Object? call(
+    InterpreterVisitor visitor,
+    List<Object?> positionalArguments, [
+    Map<String, Object?> namedArguments = const {},
+    List<RuntimeType>? typeArguments,
+  ]) {
+    final name = member._name ?? '';
+    final Invocation invocation;
+    if (member.isGetter) {
+      invocation = Invocation.getter(Symbol(name));
+    } else if (member.isSetter) {
+      invocation = Invocation.setter(
+        Symbol('$name='),
+        positionalArguments.single,
+      );
+    } else {
+      invocation = Invocation.method(Symbol(name), positionalArguments, {
+        for (final MapEntry(:key, :value) in namedArguments.entries)
+          Symbol(key): value,
+      });
+    }
+    return instance.invokeNoSuchMethod(visitor, invocation);
+  }
+}
+
 /// ghissues48 (GitHub #15): a generic function, method or bridged function
 /// referenced with explicit type arguments - `typeOf<List<int?>>`,
 /// `obj.m<int>` - without being called. A call runs [target] with
@@ -895,6 +940,13 @@ class InterpretedFunction implements Callable {
       throw RuntimeD4rtException(
         "Cannot bind 'this' to a non-method function.",
       );
+    }
+    // ghissues92: in a class with a noSuchMethod other than Object's, Dart
+    // implements an abstract member by a forwarder to that noSuchMethod.
+    if (isAbstract &&
+        instance is InterpretedInstance &&
+        instance.klass.hasNonTrivialNoSuchMethod) {
+      return NoSuchMethodForwarder(instance, this);
     }
     // Create a new environment that encloses the original function closure,
     // but defines 'this' locally.

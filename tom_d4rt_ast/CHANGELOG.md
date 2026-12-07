@@ -1,3 +1,31 @@
+## 0.269.0
+
+### Fixed — an interface setter skipped noSuchMethod (ghissues92, GitHub #13)
+
+A class whose interface members are answered by a noSuchMethod it declares
+or inherits (from an interpreted or a bridged superclass, ghissues46) now
+reaches it for a setter too, as Dart's implicit noSuchMethod forwarder does.
+`value.amount = 1` on `class Sentinel extends NativeSentinel implements
+Contract {}` stored `amount` as a field of the instance; it now calls
+noSuchMethod with `Invocation.setter(#amount=, 1)`. The same holds for
+a setter of an implemented interface (transitively), a field of an
+implemented class, an abstract setter of a superclass or mixin, a cascade
+(`..amount = 1`), `??=` and a compound assignment, whose read now also
+reaches noSuchMethod.
+
+- An abstract member bound to an instance whose class has a noSuchMethod
+  other than Object's is a `NoSuchMethodForwarder`, which hands noSuchMethod
+  the getter, setter or method Invocation of the member.
+- An abstract declaration no longer hides a concrete one found further along
+  the class: `mixin M on Base { set width(int v); }` keeps Base's setter,
+  getter and method (it answered "Cannot call abstract method" before).
+
+A declared field or setter is still used, and a class relying on Object's
+noSuchMethod is still refused at construction. An assignment to a name no
+interface declares (only reachable through `dynamic`) still stores a field.
+
+Name resolution: no.
+
 ## 0.268.0
 
 ### Fixed — extensions applied where Dart has them out of scope (ghissues91, GitHub #32)

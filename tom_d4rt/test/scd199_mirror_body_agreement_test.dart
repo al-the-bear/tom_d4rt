@@ -588,6 +588,9 @@ const _divergentBodies = <String, Map<String, String>>{
     // `fields` and `name` are nullable (`?.`, `?? const []`).
     'InterpretedClass.get doubleFieldNames': 'd9435592',
     'InterpretedClass.getInstanceFieldNames': 'de802187',
+    // GHISSUES92: whether a field of an implemented class has a setter; the
+    // mirror model's `fields` and a variable's `name` are nullable.
+    'InterpretedClass._declaresAssignableField': 'cfd42f46',
     // SCE130. New in both trees, and divergent for the oldest architectural
     // reason in this table: a type parameter's name is a `Token` with
     // `.lexeme` on the reference and a nullable `SSimpleIdentifier` on the

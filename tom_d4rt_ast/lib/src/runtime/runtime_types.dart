@@ -327,6 +327,57 @@ class InterpretedClass implements Callable, RuntimeType {
       findInstanceMethod('noSuchMethod') != null ||
       bridgedNoSuchMethodSource() != null;
 
+  /// ghissues92: whether [name] is a setter of this class's interface that
+  /// Dart implements by a noSuchMethod forwarder. The class has a
+  /// noSuchMethod other than Object's, no field of its own chain is named
+  /// [name], and the class, a superclass, a mixin or an implemented interface
+  /// (transitively) declares the setter - abstract or not, or as a field that
+  /// can be assigned - or a bridged interface has it. A concrete setter of the
+  /// class's chain is found before this is asked.
+  bool hasSetterForwarder(String name, InterpreterVisitor? visitor) {
+    if (!hasNonTrivialNoSuchMethod ||
+        getInstanceFieldNames().contains(name) ||
+        !bindsInterfaceMember(name)) {
+      return false;
+    }
+    final visited = <InterpretedClass>{};
+    final queue = <InterpretedClass>[this];
+    while (queue.isNotEmpty) {
+      final current = queue.removeLast();
+      if (!visited.add(current)) continue;
+      if (current.setters.containsKey(name) ||
+          current._declaresAssignableField(name)) {
+        return true;
+      }
+      for (final bridged in current.bridgedInterfaces) {
+        if (bridged.findReachableSetterAdapter(name, visitor) != null) {
+          return true;
+        }
+      }
+      queue
+        ..addAll(current.mixins)
+        ..addAll(current.interfaces);
+      if (current.superclass case final superclass?) queue.add(superclass);
+    }
+    return false;
+  }
+
+  /// ghissues92: whether this class declares an instance field [name] that
+  /// has a setter: neither final nor const, or `late final` without an
+  /// initializer.
+  bool _declaresAssignableField(String name) {
+    for (final declaration in fieldDeclarations) {
+      final fields = declaration.fields;
+      if (declaration.isStatic || fields == null) continue;
+      for (final variable in fields.variables) {
+        if (variable.name?.name != name) continue;
+        return (!fields.isFinal && !fields.isConst) ||
+            (fields.isLate && variable.initializer == null);
+      }
+    }
+    return false;
+  }
+
   /// ghissues46: the bridged class (a superclass or a mixin on the chain)
   /// whose `noSuchMethod` an instance of this class answers a missing member
   /// with when no interpreted class on the chain declares one.
@@ -345,114 +396,70 @@ class InterpretedClass implements Callable, RuntimeType {
   }
 
   // Finders for different member types
-  InterpretedFunction? findInstanceMethod(String name) {
-    final cached = _methodResolutionCache[name];
+  InterpretedFunction? findInstanceMethod(String name) => _findInstanceMember(
+    name,
+    _methodResolutionCache,
+    methods,
+    (c) => c.findInstanceMethod(name),
+    (b) => b.findInstanceMethodAdapter(name) != null,
+  );
+
+  InterpretedFunction? findInstanceGetter(String name) => _findInstanceMember(
+    name,
+    _getterResolutionCache,
+    getters,
+    (c) => c.findInstanceGetter(name),
+    (b) => b.findInstanceGetterAdapter(name) != null,
+  );
+
+  InterpretedFunction? findInstanceSetter(String name) => _findInstanceMember(
+    name,
+    _setterResolutionCache,
+    setters,
+    (c) => c.findInstanceSetter(name),
+    (b) => b.findInstanceSetterAdapter(name) != null,
+  );
+
+  /// The member [name] an instance of this class runs: the class's own
+  /// declaration, then the applied mixins (last first), then the superclass
+  /// chain. ghissues92: an abstract declaration never hides a concrete one
+  /// found further along (`mixin M on Base { set width(int v); }` keeps
+  /// Base's setter); an abstract member is answered only when nothing
+  /// implements it, and then binds as a noSuchMethod forwarder when the
+  /// class has one. Null when a bridged superclass implements it - the
+  /// property paths call its adapter - or nothing declares it.
+  InterpretedFunction? _findInstanceMember(
+    String name,
+    Map<String, InterpretedFunction> cache,
+    Map<String, InterpretedFunction> declared,
+    InterpretedFunction? Function(InterpretedClass) inherited,
+    bool Function(BridgedClass) bridgedImplements,
+  ) {
+    final cached = cache[name];
     if (cached != null) return cached;
 
-    // Single-probe local hit (map value type is non-nullable, so a null read
-    // means absent).
-    final local = methods[name];
-    if (local != null) return _methodResolutionCache[name] = local;
-
-    // Check applied mixins in reverse order
-    for (int i = mixins.length - 1; i >= 0; i--) {
-      // Recursive call on mixin. Mixins don't change the 'this' binding
-      // context; the method returned here will be bound later if needed.
-      final mixinMethod = mixins[i].findInstanceMethod(name);
-      if (mixinMethod != null) {
-        return _methodResolutionCache[name] = mixinMethod;
-      }
+    var abstractMember = declared[name];
+    if (abstractMember != null && !abstractMember.isAbstract) {
+      return cache[name] = abstractMember;
     }
-
-    if (superclass != null) {
-      final superMethod = superclass!.findInstanceMethod(name);
-      if (superMethod != null) {
-        return _methodResolutionCache[name] = superMethod;
+    for (var i = mixins.length - 1; i >= 0; i--) {
+      final mixinMember = inherited(mixins[i]);
+      if (mixinMember == null) continue;
+      if (!mixinMember.isAbstract) return cache[name] = mixinMember;
+      abstractMember ??= mixinMember;
+    }
+    if (superclass case final superclass?) {
+      final superMember = inherited(superclass);
+      if (superMember != null && !superMember.isAbstract) {
+        return cache[name] = superMember;
       }
+      abstractMember ??= superMember;
+    } else if (bridgedSuperclass case final bridged?
+        when bridgedImplements(bridged)) {
       return null;
     }
-
-    // If not found in Dart hierarchy, check bridged superclass
-    if (bridgedSuperclass != null) {
-      final methodAdapter = bridgedSuperclass!.findInstanceMethodAdapter(name);
-      if (methodAdapter != null) {
-        // We need to return something callable. Create a synthetic InterpretedFunction
-        // that wraps the call to the bridge adapter.
-        // This is complex because the adapter expects the native target directly.
-        // For now, return null, SPropertyAccess visitor will handle it.
-        return null; // Placeholder - Requires more complex handling
-      }
-    }
-
-    return null;
-  }
-
-  InterpretedFunction? findInstanceGetter(String name) {
-    final cached = _getterResolutionCache[name];
-    if (cached != null) return cached;
-
-    final local = getters[name];
-    if (local != null) return _getterResolutionCache[name] = local;
-
-    // Check applied mixins in reverse order
-    for (int i = mixins.length - 1; i >= 0; i--) {
-      final mixinGetter = mixins[i].findInstanceGetter(name);
-      if (mixinGetter != null) {
-        return _getterResolutionCache[name] = mixinGetter;
-      }
-    }
-
-    if (superclass != null) {
-      final superGetter = superclass!.findInstanceGetter(name);
-      if (superGetter != null) {
-        return _getterResolutionCache[name] = superGetter;
-      }
-      return null;
-    }
-
-    // If not found in Dart hierarchy, check bridged superclass
-    if (bridgedSuperclass != null) {
-      final getterAdapter = bridgedSuperclass!.findInstanceGetterAdapter(name);
-      if (getterAdapter != null) {
-        return null;
-      }
-    }
-
-    return null;
-  }
-
-  InterpretedFunction? findInstanceSetter(String name) {
-    final cached = _setterResolutionCache[name];
-    if (cached != null) return cached;
-
-    final local = setters[name];
-    if (local != null) return _setterResolutionCache[name] = local;
-
-    // Check applied mixins in reverse order
-    for (int i = mixins.length - 1; i >= 0; i--) {
-      final mixinSetter = mixins[i].findInstanceSetter(name);
-      if (mixinSetter != null) {
-        return _setterResolutionCache[name] = mixinSetter;
-      }
-    }
-
-    if (superclass != null) {
-      final superSetter = superclass!.findInstanceSetter(name);
-      if (superSetter != null) {
-        return _setterResolutionCache[name] = superSetter;
-      }
-      return null;
-    }
-
-    // If not found in Dart hierarchy, check bridged superclass
-    if (bridgedSuperclass != null) {
-      final setterAdapter = bridgedSuperclass!.findInstanceSetterAdapter(name);
-      if (setterAdapter != null) {
-        return null;
-      }
-    }
-
-    return null;
+    if (abstractMember == null) return null;
+    return cache[name] = abstractMember;
   }
 
   InterpretedFunction? findStaticMethod(String name) => staticMethods[name];
@@ -2445,9 +2452,15 @@ class InterpretedInstance implements RuntimeValue {
     }
 
     // Check for noSuchMethod before throwing an error. ghissues46: a
-    // bridged superclass's or mixin's noSuchMethod answers too.
-    if (answerMissWithNoSuchMethod && visitor != null) {
-      final answer = invokeNoSuchMethod(visitor, Invocation.getter(Symbol(name)));
+    // bridged superclass's or mixin's noSuchMethod answers too. ghissues92:
+    // also for a read made without a visitor (a compound assignment's).
+    final noSuchMethodVisitor =
+        visitor ?? klass.declaringVisitor ?? D4.activeVisitor;
+    if (answerMissWithNoSuchMethod && noSuchMethodVisitor != null) {
+      final answer = invokeNoSuchMethod(
+        noSuchMethodVisitor,
+        Invocation.getter(Symbol(name)),
+      );
       if (!identical(answer, noNoSuchMethod)) return answer;
     }
 
@@ -2657,6 +2670,17 @@ class InterpretedInstance implements RuntimeValue {
 
       // Move up to the superclass
       currentClass = currentClass.superclass;
+    }
+
+    // ghissues92: a setter the class has only from its interface goes to
+    // its noSuchMethod, as Dart's implicit forwarder does - it is not
+    // stored as a field.
+    if (!_fields.containsKey(name) && klass.hasSetterForwarder(name, visitor)) {
+      final effective = visitor ?? klass.declaringVisitor ?? D4.activeVisitor;
+      if (effective != null) {
+        invokeNoSuchMethod(effective, Invocation.setter(Symbol('$name='), value));
+        return;
+      }
     }
 
     // No setter found in the hierarchy or bridge, assign directly to the field

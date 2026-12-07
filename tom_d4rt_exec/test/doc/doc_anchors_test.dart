@@ -19,7 +19,9 @@ import 'package:test/test.dart';
 ///
 /// SLUGIFICATION follows GitHub's rule, which is what these files are read
 /// with: lowercase, drop everything that is not a word character, whitespace or
-/// hyphen, then spaces to hyphens. Backticks are stripped BEFORE punctuation so
+/// hyphen, then each space to a hyphen - one per space, so a dropped em dash
+/// between two spaces leaves `--` (`a — b` is `#a--b`, as on GitHub and in
+/// markdownlint's MD051). Backticks are stripped BEFORE punctuation so
 /// `` `Foo` `` and `Foo` produce the same slug.
 ///
 /// REPEATED HEADINGS ARE NORMAL HERE and the suffix rule is not optional. Each
@@ -34,7 +36,7 @@ String slugify(String heading) {
     RegExp(r'[^\w\s-]'),
     '',
   );
-  return stripped.trim().replaceAll(RegExp(r'\s+'), '-');
+  return stripped.trim().replaceAll(RegExp(r'\s'), '-');
 }
 
 /// Headings, skipping fenced code blocks — a `# comment` inside a shell block
@@ -173,6 +175,14 @@ void main() {
             'does not exist, UNLINK the text and say so where the reader will '
             'look (see the note above the Issue Tracker table in '
             'd4rt_limitations.md).\n${broken.join('\n')}',
+      );
+    });
+
+    test('F-SCC88-6: a dropped em dash between spaces leaves two hyphens, '
+        'as on GitHub [2026-12-07]', () {
+      expect(
+        slugify('Source-based vs analyzer-free — which line to use'),
+        'source-based-vs-analyzer-free--which-line-to-use',
       );
     });
 
