@@ -1,3 +1,15 @@
+## 1.63.0
+
+### Fixed — the static name pass binds an if-case element's pattern (GitHub #27)
+
+Exec's static name pass (`lib/src/static_name_report.dart`, a byte-for-byte
+copy of tom_d4rt's) had not taken tom_d4rt 1.281.0's `visitIfElement`, so
+`[if (text case final c) c]` reported `c` as undefined. It is the reference
+file again (F-SCD10-7).
+
+Name resolution: yes — a name bound by a collection `if` element's case
+clause resolves in its guard and then element.
+
 ## 1.62.0
 
 ### Changed — takes the GitHub #18, #20-#24 batch: tom_d4rt_ast ^0.260.0, tom_ast_generator ^0.2.11
