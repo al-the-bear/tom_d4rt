@@ -1,3 +1,20 @@
+## 2.9.0
+
+### Changed — on tom_d4rt_exec 1.63.0 (the GitHub #13, #18, #25-#33 batch)
+
+`tom_d4rt_exec` ^1.63.0, `tom_d4rt_ast` ^0.270.0 and `tom_ast_generator`
+^0.2.12, up from ^1.62.0 / ^0.260.0 / ^0.2.11, so `dclie` scripts get the
+batch's interpreter fixes: collection if-case elements (#27), explicit null
+for a required named argument (#28), null elements in coerced lists and sets
+(#29), `D4rtExecutionContext.track` (#31), `await f(await g())` calls `f`
+(#33), implicit extension visibility (#32), interface setters through
+noSuchMethod (#13) and `bindExtensionTypeParametersWithSource` (#18). The
+bridges are regenerated with tom_d4rt_generator 1.72.0 (dev, ^1.72.0); their
+content is unchanged.
+
+Name resolution: yes — through tom_d4rt_ast 0.262.0 (if-case element
+bindings) and 0.268.0 (implicit extension visibility).
+
 ## 2.8.1
 
 ### Changed — on tom_todo_model 6.1.0
