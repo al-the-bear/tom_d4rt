@@ -9,7 +9,7 @@ This document provides a comprehensive reference of all known D4rt interpreter l
 > interpreter, so each of those projects ships only a **delta** limitations file
 > that documents its own project-specific limits and links back here. Do not
 > duplicate the entries below into downstream docs.
-
+>
 > **Looking for a class the interpreter says is undefined?** Interpreter bugs
 > and limitations are tracked below by `Lim-N` / `Bug-N`. SDK classes that are
 > absent *on purpose* — `Zone`, `Expando`, `WeakReference`, `Finalizer`, and the
@@ -32,7 +32,7 @@ nothing to link to. Every other row's link resolves, and a test enforces that
 (`test/doc/doc_anchors_test.dart`).
 
 | ID | Description | Complexity | Status |
-|----|-------------|------------|--------|
+| --- | --- | --- | --- |
 | Lim-1 | [Extension types (Dart 3.3+ inline classes)](#lim-1-extension-types-dart-33) | High | ✅ Fixed |
 | Lim-2 | [Extensions on bridged types don't work](#lim-2-extensions-on-bridged-types-dont-work) | Medium | ✅ Fixed |
 | Lim-4, Bug-43 | [Infinite sync* generators hang (eager evaluation)](#lim-4-bug-43-infinite-sync-generators-hang) | High | ✅ Fixed |
@@ -110,7 +110,7 @@ nothing to link to. Every other row's link resolves, and a test enforces that
 | Bug-89 | [Enum.values.byName (List.byName) not bridged](#bug-89-enumvaluesbyname-listbyname-not-bridged) — `dart_overview_bugs_test: Bug-89` | Low | ✅ Fixed |
 | Bug-90 | [Mixin on constraint abstract getter false positive](#bug-90-mixin-on-constraint-abstract-getter-false-positive) — `dart_overview_bugs_test: Bug-90` | Medium | ✅ Fixed |
 | Bug-91 | [Imported extensions on bridged types fail](#bug-91-imported-extensions-on-bridged-types-fail) — `dart_overview_bugs_test: Bug-91` | Medium | ✅ Fixed |
-| Bug-92 | [Future factory constructor returns BridgedInstance&lt;Object&gt;](#bug-92-future-factory-constructor-returns-bridgedinstanceltobjectgt) — `dart_overview_bugs_test: Bug-92` | Medium | ✅ Fixed |
+| Bug-92 | [Future factory constructor returns `BridgedInstance<Object>`](#bug-92-future-factory-constructor-returns-bridgedinstanceobject) — `dart_overview_bugs_test: Bug-92` | Medium | ✅ Fixed |
 | Bug-93 | [Int not implicitly promoted to double return type](#bug-93-int-not-implicitly-promoted-to-double-return-type) — `dart_overview_bugs_test: Bug-93` | Low | ✅ Fixed |
 | Bug-94 | [Cascade index assignment on property fails](#bug-94-cascade-index-assignment-on-property-fails) — `dart_overview_bugs_test: Bug-94` | Medium | ✅ Fixed |
 | Bug-95 | [List.forEach with native function tear-off fails](#bug-95-listforeach-with-native-function-tear-off-fails) — `dart_overview_bugs_test: Bug-95` | Medium | ✅ Fixed |
@@ -1304,7 +1304,7 @@ void main() {
 
 #### Problem Description
 
-Using `Future.doWhile` fails with a type cast error when the callback returns a Future<bool>.
+Using `Future.doWhile` fails with a type cast error when the callback returns a `Future<bool>`.
 
 ```dart
 void main() async {
@@ -2644,7 +2644,7 @@ Extend the extension lookup mechanism to search imported modules, not just the c
 
 ---
 
-### Bug-92: Future Factory Constructor Returns BridgedInstance&lt;Object&gt;
+### Bug-92: Future Factory Constructor Returns `BridgedInstance<Object>`
 
 **Status:** ✅ Fixed  
 **Fixable:** ✅ Yes  
@@ -3068,7 +3068,7 @@ reference.
 ### Lim-13: Extension Type Parameters Without Static Types
 
 **Status:** ⚠️ Limited
-**Recorded:** 2026-11-14 (ghissues49, GitHub #18); collections a script creates: 2026-11-17 (ghissues67); resolved bundles: 2026-11-17 (ghissues70), their operators, index operators and setters: 2026-11-18 (ghissues75)
+**Recorded:** 2026-11-14 (ghissues49, GitHub #18); collections a script creates: 2026-11-17 (ghissues67); resolved bundles: 2026-11-17 (ghissues70), their operators, index operators and setters: 2026-11-18 (ghissues75); the binding's source for adapters: 2026-12-07 (ghissues93)
 **Complexity:** Fundamental
 
 Dart infers an extension's own type parameters (`K`, `V` of
@@ -3150,6 +3150,33 @@ agrees with the host (`tom_d4rt_ast/doc/resolved_bundles.md`):
 Without facts (a parse-only bundle, or a stamp that does not agree), and in
 tom_d4rt, which runs source and has none, the order above applies.
 
+#### Detecting the fallback in a bridged adapter
+
+A bridged extension adapter binds the type parameters with
+`visitor.bindExtensionTypeParameters(names, onType, target)`, which answers
+`dynamic` both for a written `Map<dynamic, dynamic>` and for the fallback
+(step 3 above). `visitor.bindExtensionTypeParametersWithSource` returns the
+same types with the source of each (ghissues93): an `ExtensionTypeBinding`
+whose `sources` name `explicit` (an override), `staticFact` (a resolved
+bundle), `writtenType` (step 1), `runtimeTypeArguments` (step 2) or
+`fallback` (step 3), and whose `isExact` is false when any is `fallback`.
+An adapter that must not act on a guessed type refuses when it reads
+`fallback`:
+
+- `final inferred = {'a': null}; inferred.kind()` - `fallback`;
+- `Map<dynamic, dynamic> explicitWide = inferred; explicitWide.kind()` -
+  `writtenType`, `dynamic` on purpose;
+- `<String, int>{}.kind()` - `runtimeTypeArguments`.
+
+The fallback is conservative: a native object's `dynamic` or `Object?` type
+argument (a bridge's `Map<dynamic, dynamic>` included, which cannot be told
+from a script collection's erased one), the `dynamic` of a script class
+constructed without type arguments (`Box()`, not `Box<dynamic>()`;
+`isUnwrittenTypeArgument`), and a parameter the `on` type leaves unmatched
+all read as `fallback`. The bridging guide's
+[Bridging Extensions](BRIDGING_GUIDE.md#telling-the-fallback-from-a-written-type)
+shows an adapter.
+
 #### Workaround
 
 Give the receiver a written type (`final Map<String, int> m = {'x': 7};`), or
@@ -3219,7 +3246,7 @@ construction. The same holds for the runners layered on top
 ### Cannot be honoured meaningfully
 
 | Class | Reported as | Library | Why it stays out |
-|-------|-------------|---------|------------------|
+| --- | --- | --- | --- |
 | `Zone` | `Zone`, `runZoned`, `runZonedGuarded` | `dart:async` | Zones are cross-cutting control-flow interception — error handling, scheduling, and `print` all route through the ambient zone. The interpreter owns its own execution and scheduling, so a bridged `Zone` would either be a no-op shell or would have to re-implement the interpreter's control flow. Sandbox isolation is provided by the permission system instead. The one capability a script genuinely loses is observing an error thrown from a callback the *platform* invoked (a `Stream.listen` body, a `handleError` handler, a `Timer`); the **embedder** gets that back through [`D4rt.onUncaughtError`](d4rt_user_guide.md#observing-errors-that-escape-a-callback). |
 | `Expando` | `Expando` | `dart:core` | An identity side-table keyed on object identity. Interpreted values do not have a stable one-to-one native identity — a value can cross the bridge more than once — so `Expando` would silently lose entries. |
 | `WeakReference` | `WeakReference` | `dart:core` | Weakness is a property of the *native* heap. An interpreted value is reachable from interpreter structures the script cannot see, so a `WeakReference` to it would never clear; the API would be technically present and semantically a lie. |
@@ -3231,7 +3258,7 @@ construction. The same holds for the runners layered on top
 ### Not a class, so there is nothing to bridge
 
 | Name | Reported as | Library | Why it stays out |
-|------|-------------|---------|------------------|
+| --- | --- | --- | --- |
 | `BadCertificateCallback` | `BadCertificateCallback` | `dart:io` | A `typedef`, not a class — an alias for `bool Function(X509Certificate, String, int)`. Everything a script does with it already works without the name: `HttpClient.badCertificateCallback` accepts a plain function value, and the interpreter does not resolve type annotations at all, so `BadCertificateCallback cb = …` is accepted whether or not anything defines the alias. Bridging it as a `BridgedClass` would add exactly one thing — `x is BadCertificateCallback` — and that is a question about a function's shape and arity, which `BridgedClass` models by native type and therefore cannot answer honestly. The SDK's own `badCertificateCallback` setter is declared with the inline function type rather than the alias, so even the platform treats the name as documentation. |
 
 ### Deferred pending a concrete consumer
@@ -3241,7 +3268,7 @@ when a real script or bridged signature needs them. Adding one is a routine
 stdlib change (see the [Bridging Guide](BRIDGING_GUIDE.md)), not a redesign.
 
 | Class | Reported as | Library | Why it is deferred |
-|-------|-------------|---------|--------------------|
+| --- | --- | --- | --- |
 | `Link` | `Link` | `dart:io` | Symlink manipulation. Would need to sit behind `FilesystemPermission` with the same path-level granularity as `File`/`Directory`; no consumer has asked. |
 | `GZipCodec` / `ZLibCodec` | `gzip`, `zlib`, `GZipCodec`, `ZLibCodec`, `ZLibEncoder`, `ZLibDecoder` | `dart:io` | Compression codecs, reached in practice through the `gzip` / `zlib` top-level globals. Add on concrete demand. **Not** to be confused with the gzip the toolchain already uses: `AstBundle` compresses `.ast` bundles with gzip and pins codec interop in `tom_d4rt_ast/test/runtime/dfub12_gzip_interop_test.dart`, but that is interpreter infrastructure below the bridge boundary — it gives a script no way to compress anything. |
 | `MutableRectangle` | `MutableRectangle` | `dart:math` | The immutable `Rectangle` is bridged and covers the common case; the mutable variant is rarely written as an explicit type. |

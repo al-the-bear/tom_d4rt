@@ -14919,7 +14919,25 @@ class InterpreterVisitor extends GeneralizingAstVisitor<Object?> {
   /// determines is `dynamic`. An expression with no written type (a call
   /// result, an index) falls back to the runtime type - the interpreter has
   /// no static types (limitations doc, Lim-13).
+  ///
+  /// [bindExtensionTypeParametersWithSource] also says where each binding
+  /// came from.
   Map<String, RuntimeType> bindExtensionTypeParameters(
+    List<String> names,
+    TypeAnnotation? onType,
+    Object? target,
+  ) => bindExtensionTypeParametersWithSource(names, onType, target).types;
+
+  /// ghissues93 (GitHub #18): [bindExtensionTypeParameters] with the source
+  /// of each binding ([ExtensionTypeSource]) - an extension override's type
+  /// arguments, a resolved bundle's static fact, the receiver's written type,
+  /// its runtime type arguments, or the `dynamic` fallback. A bridged
+  /// extension adapter that must not act on a guessed type checks
+  /// [ExtensionTypeBinding.isExact]: `Map<dynamic, dynamic> wide` binds
+  /// `dynamic` from the written type, an untyped `{'a': null}` binds it as
+  /// the fallback. Like [bindExtensionTypeParameters] it reads the receiver
+  /// noted for this access once, so call one of the two once per call.
+  ExtensionTypeBinding bindExtensionTypeParametersWithSource(
     List<String> names,
     TypeAnnotation? onType,
     Object? target,
@@ -14937,7 +14955,9 @@ class InterpreterVisitor extends GeneralizingAstVisitor<Object?> {
       _extensionReceiver = null;
       _extensionReceiverExpression = null;
       _extensionReceiverAccess = null;
-      return {for (var i = 0; i < names.length; i++) names[i]: explicit.$2[i]};
+      return ExtensionTypeBinding.uniform({
+        for (var i = 0; i < names.length; i++) names[i]: explicit.$2[i],
+      }, ExtensionTypeSource.explicit);
     }
     final noted = identical(held(_extensionReceiver), held(target));
     final expression = noted ? _extensionReceiverExpression : null;
@@ -14951,24 +14971,50 @@ class InterpreterVisitor extends GeneralizingAstVisitor<Object?> {
         ? null
         : _staticExtensionTypeArgumentsOf(access);
     if (known != null && known.length == names.length) {
-      return {for (var i = 0; i < names.length; i++) names[i]: known[i]};
+      return ExtensionTypeBinding.uniform({
+        for (var i = 0; i < names.length; i++) names[i]: known[i],
+      }, ExtensionTypeSource.staticFact);
     }
-    final source =
-        (expression == null ? null : _writtenTypeOfReceiver(expression)) ??
-        _reifiedTypeOf(target);
+    final written = expression == null
+        ? null
+        : _writtenTypeOfReceiver(expression);
+    final source = written ?? _reifiedTypeOf(target);
     final bound = <String, RuntimeType>{};
     if (onType != null && source != null) {
       _matchExtensionTypeParameters(onType, source, names.toSet(), bound);
     }
+    // ghissues93: a native object's `dynamic` / `Object?` argument may be a
+    // script collection's erased one, so it counts as the fallback.
+    final readsNativeArguments =
+        written == null && _readsNativeTypeArguments(target);
+    final sources = <String, ExtensionTypeSource>{};
     for (final name in names) {
       final type = bound[name];
+      sources[name] =
+          type == null ||
+              isUnwrittenTypeArgument(type) ||
+              (readsNativeArguments && type.name == 'dynamic')
+          ? ExtensionTypeSource.fallback
+          : written != null
+          ? ExtensionTypeSource.writtenType
+          : ExtensionTypeSource.runtimeTypeArguments;
       // `dynamic` resolves to the interpreter's placeholder for it; bind the
       // type every other unbound parameter gets, which reads as `dynamic`.
       bound[name] = type == null || type.name == 'dynamic'
           ? const NamedRuntimeType('dynamic')
           : type;
     }
-    return bound;
+    return ExtensionTypeBinding(bound, sources);
+  }
+
+  /// ghissues93: whether [_reifiedTypeOf] reads [value]'s type arguments from
+  /// its native runtime type - a native collection with no written type
+  /// arguments recorded, whose `Object?` may be a script's erasure.
+  static bool _readsNativeTypeArguments(Object? value) {
+    if (value is InterpretedInstance) return false;
+    final native = value is BridgedInstance ? value.nativeObject : value;
+    return (native is Map || native is Iterable) &&
+        writtenCollectionTypeArgumentsOf(native) == null;
   }
 
   // ghissues70: tom_d4rt runs source, not a resolved bundle, so it has no

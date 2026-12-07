@@ -430,6 +430,71 @@ abstract class D4ReceiverProxy {
 // arguments has no record and is answered as before.
 // ---------------------------------------------------------------------------
 
+// ---------------------------------------------------------------------------
+// ghissues93 (GitHub #18): where an extension's type arguments came from.
+// ---------------------------------------------------------------------------
+
+/// Where [InterpreterVisitor.bindExtensionTypeParametersWithSource] took one
+/// extension type parameter's binding from, in the order it tries them.
+enum ExtensionTypeSource {
+  /// Written in an extension override: `Kind<String, int>(m).kind()`.
+  explicit,
+
+  /// The type Dart inferred for this access, from a resolved bundle's static
+  /// facts (tom_d4rt_ast only; `AstBundlerConfig(resolve: true)`).
+  staticFact,
+
+  /// The receiver's written type: a typed local, parameter or field
+  /// (`Map<dynamic, dynamic> wide = m; wide.kind()` binds `dynamic` on
+  /// purpose).
+  writtenType,
+
+  /// The receiver's runtime type arguments: a collection the script wrote
+  /// type arguments for (`<String, int>{}`), an interpreted generic instance
+  /// constructed with written ones (`Box<int>()`), or a native generic object
+  /// whose type argument is not `dynamic` / `Object?`.
+  runtimeTypeArguments,
+
+  /// Nothing above determined it: the binding is the interpreter's guess
+  /// (limitations doc, Lim-13), where Dart might infer another type. An
+  /// untyped literal (`{'a': null}`), a call result, a generic instance
+  /// constructed without type arguments, a parameter the `on` type leaves
+  /// unmatched, and - conservatively - a `dynamic` or `Object?` type argument
+  /// of a native object (a bridge's `Map<dynamic, dynamic>` reads as this
+  /// too, since it cannot be told from a script collection's erased one).
+  fallback,
+}
+
+/// An extension's type parameters as bound for one call, with the source of
+/// each binding: [InterpreterVisitor.bindExtensionTypeParametersWithSource].
+class ExtensionTypeBinding {
+  /// [types] with the source of each in [sources] (the same names).
+  ExtensionTypeBinding(this.types, Map<String, ExtensionTypeSource> sources)
+    : sources = Map.unmodifiable(sources);
+
+  /// [types], every one taken from [source].
+  ExtensionTypeBinding.uniform(
+    Map<String, RuntimeType> types,
+    ExtensionTypeSource source,
+  ) : this(types, {for (final name in types.keys) name: source});
+
+  /// Each type parameter's binding, as
+  /// [InterpreterVisitor.bindExtensionTypeParameters] returns it.
+  final Map<String, RuntimeType> types;
+
+  /// Where each type parameter's binding came from.
+  final Map<String, ExtensionTypeSource> sources;
+
+  /// Whether no binding is the [ExtensionTypeSource.fallback] guess.
+  bool get isExact => !sources.containsValue(ExtensionTypeSource.fallback);
+
+  @override
+  String toString() => [
+    for (final MapEntry(key: name, value: type) in types.entries)
+      '$name=${type.name} (${sources[name]?.name})',
+  ].join(', ');
+}
+
 final Expando<List<RuntimeType>> _writtenCollectionTypeArguments = Expando(
   'd4rt.writtenCollectionTypeArguments',
 );

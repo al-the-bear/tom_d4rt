@@ -31,6 +31,10 @@ This guide provides a comprehensive overview of how to *manually* bridge your na
     - [Passing Bridged Instances as Arguments](#passing-bridged-instances-as-arguments)
     - [Returning Bridged Instances from Methods](#returning-bridged-instances-from-methods)
     - [State Management and Native Errors](#state-management-and-native-errors)
+- [Bridging Extensions](#bridging-extensions)
+  - [Registering a Bridged Extension](#registering-a-bridged-extension)
+  - [Binding the Extension's Type Parameters](#binding-the-extensions-type-parameters)
+  - [Telling the Fallback from a Written Type](#telling-the-fallback-from-a-written-type)
 - [Interactions with Interpreted Code](#interactions-with-interpreted-code)
   - [Extending Bridged Classes](#extending-bridged-classes)
   - [Accessing the Native Object](#accessing-the-native-object)
@@ -58,9 +62,9 @@ This guide provides a comprehensive overview of how to *manually* bridge your na
 Bridging in d4rt is the mechanism that exposes your application's native Dart code (classes, enums, functions) to the d4rt interpreter. This allows scripts running within the interpreter to create instances of your classes, call their methods, access their properties, and use your enums as if they were defined directly in the script.
 
 This is essential for:
--   Providing a controlled API to scripted parts of your application.
--   Allowing scripts to manipulate native application state.
--   Building powerful plugin systems or dynamic logic execution.
+- Providing a controlled API to scripted parts of your application.
+- Allowing scripts to manipulate native application state.
+- Building powerful plugin systems or dynamic logic execution.
 
 ---
 
@@ -73,12 +77,14 @@ Enums are a common way to represent a fixed number of constant values. d4rt allo
 To bridge a simple Dart enum, you use `BridgedEnumDefinition`.
 
 **Native Dart Enum:**
+
 ```dart
 // Native Dart code
 enum NativeColor { red, green, blue }
 ```
 
 **Bridge Definition and Registration:**
+
 ```dart
 // Bridge setup code
 import 'package:tom_d4rt/d4rt.dart';
@@ -96,6 +102,7 @@ interpreter.registerBridgedEnum(colorDefinition, 'package:myapp/custom_types.dar
 ```
 
 **Usage in d4rt Script:**
+
 ```dart
 // d4rt script
 import 'package:myapp/custom_types.dart'; // Import the library where BridgedColor was registered
@@ -112,6 +119,7 @@ main() {
   return myColor.name;
 }
 ```
+
 Running this script would output "green".
 
 ### Advanced Enum Bridging (with Getters and Methods)
@@ -119,6 +127,7 @@ Running this script would output "green".
 Dart enums can have fields, getters, and methods. You can expose these to the interpreter by providing adapters in the `BridgedEnumDefinition`.
 
 **Native Dart Enum with Members:**
+
 ```dart
 // Native Dart code
 enum ComplexEnum {
@@ -139,6 +148,7 @@ enum ComplexEnum {
 ```
 
 **Bridge Definition and Registration:**
+
 ```dart
 // Bridge setup code
 final complexEnumDefinition = BridgedEnumDefinition<ComplexEnum>(
@@ -176,6 +186,7 @@ interpreter.registerBridgedEnum(complexEnumDefinition, 'package:myapp/complex_ty
 ```
 
 **Usage in d4rt Script:**
+
 ```dart
 // d4rt script
 import 'package:myapp/complex_types.dart';
@@ -203,11 +214,11 @@ Bridging classes allows your interpreted scripts to instantiate and interact wit
 The `BridgedClass` is the cornerstone for bridging classes. It describes how a native Dart class should be exposed to the interpreter, including its constructors, static members, and instance members.
 
 Key properties of `BridgedClass`:
--   `nativeType`: The `Type` object of the native Dart class (e.g., `MyNativeClass`).
--   `name`: The name by which the class will be known in the d4rt script (e.g., `'MyBridgedClass'`).
--   `constructors`: A map of constructor adapters.
--   `staticGetters`, `staticSetters`, `staticMethods`: Maps for static member adapters.
--   `getters`, `setters`, `methods`: Maps for instance member adapters.
+- `nativeType`: The `Type` object of the native Dart class (e.g., `MyNativeClass`).
+- `name`: The name by which the class will be known in the d4rt script (e.g., `'MyBridgedClass'`).
+- `constructors`: A map of constructor adapters.
+- `staticGetters`, `staticSetters`, `staticMethods`: Maps for static member adapters.
+- `getters`, `setters`, `methods`: Maps for instance member adapters.
 
 ### Registering Bridged Classes
 
@@ -226,6 +237,7 @@ interpreter.registerBridgedClass(counterDefinition, 'package:myapp/native_utils.
 ```
 
 **Usage in d4rt Script:**
+
 ```dart
 // d4rt script
 import 'package:myapp/native_utils.dart';
@@ -302,6 +314,7 @@ final loggerDefinition = BridgedClass(
 ```
 
 **Script Usage:**
+
 ```dart
 var logger = Logger('MyScript'); // Calls the bridged default constructor
 ```
@@ -336,15 +349,16 @@ final userDefinition = BridgedClass(
 ```
 
 **Script Usage:**
+
 ```dart
 var guestUser = User.guest();
 ```
 
 #### Argument Handling and Validation
 Constructor adapters receive:
--   `InterpreterVisitor visitor`: Provides context if needed for complex argument evaluation (rarely used directly in simple adapters).
--   `List<Object?> positionalArgs`: A list of evaluated positional arguments from the script.
--   `Map<String, Object?> namedArgs`: A map of evaluated named arguments from the script.
+- `InterpreterVisitor visitor`: Provides context if needed for complex argument evaluation (rarely used directly in simple adapters).
+- `List<Object?> positionalArgs`: A list of evaluated positional arguments from the script.
+- `Map<String, Object?> namedArgs`: A map of evaluated named arguments from the script.
 
 It's crucial to validate the number and types of arguments within your adapter and throw `ArgumentError` or similar if they don't match expectations.
 
@@ -373,6 +387,7 @@ It's crucial to validate the number and types of arguments within your adapter a
 Static members belong to the class itself, not instances.
 
 #### Static Getters
+
 ```dart
 // Native: static int NativeCounter.staticValue;
 staticGetters: {
@@ -382,6 +397,7 @@ staticGetters: {
 ```
 
 #### Static Setters
+
 ```dart
 // Native: static set NativeCounter.staticValue(int v);
 staticSetters: {
@@ -394,6 +410,7 @@ staticSetters: {
 ```
 
 #### Static Methods
+
 ```dart
 // Native: static String NativeCounter.staticMethod(String prefix);
 staticMethods: {
@@ -413,6 +430,7 @@ Instance members operate on an instance of the class. Adapters for instance memb
 
 #### Instance Getters
 The `visitor` argument in instance getter/setter adapters is often optional (`InterpreterVisitor? visitor`) if not directly used.
+
 ```dart
 // Native: int NativeCounter.value; (getter)
 getters: {
@@ -425,6 +443,7 @@ getters: {
 ```
 
 #### Instance Setters
+
 ```dart
 // Native: set NativeCounter.value(int v);
 setters: {
@@ -440,6 +459,7 @@ setters: {
 ```
 
 #### Instance Methods
+
 ```dart
 // Native: void NativeCounter.increment([int amount = 1]);
 methods: {
@@ -462,7 +482,8 @@ methods: {
 
 **Special Method Names for Operators:**
 Index operators `[]` and `[]=` are bridged as instance methods with special names:
--   `operator[]`: Bridge as a method named `'[]'`.
+- `operator[]`: Bridge as a method named `'[]'`.
+
     ```dart
     // For Uint8List[]
     '[]': (visitor, target, positionalArgs, namedArgs, typeArgs) {
@@ -472,7 +493,9 @@ Index operators `[]` and `[]=` are bridged as instance methods with special name
       throw ArgumentError("Invalid arguments for Uint8List[index]");
     }
     ```
--   `operator[] =`: Bridge as a method named `'[]='`.
+
+- `operator[] =`: Bridge as a method named `'[]='`.
+
     ```dart
     // For Uint8List[]=
     '[]=': (visitor, target, positionalArgs, namedArgs, typeArgs) {
@@ -644,6 +667,108 @@ If your native class methods can throw exceptions (e.g., `StateError` if an obje
 
 ---
 
+## Bridging Extensions
+
+A native extension (`extension Kind<K, V> on Map<K, V> { ... }`) is bridged
+as a `BridgedExtensionDefinition`: its name, the name of the type it is on,
+and an adapter per getter, setter and method. Each adapter receives the
+receiver as `target`.
+
+### Registering a Bridged Extension
+
+```dart
+interpreter.registerBridgedExtension(
+  BridgedExtensionDefinition(
+    name: 'Kind',
+    onTypeName: 'Map',
+    methods: {
+      'kind': (visitor, target, positional, named, typeArgs) =>
+          (target as Map).length,
+    },
+  ),
+  'package:my_app/kind.dart',
+);
+```
+
+The extension applies implicitly (`m.kind()`) where a script imports its
+library, as Dart's scope rules have it (`show` / `hide` and exports
+included), and by name as an override (`Kind(m).kind()`).
+
+### Binding the Extension's Type Parameters
+
+The interpreter does not know an extension's own type parameters for a
+bridged member: the adapter binds them when it needs them, from the `on`
+type it bridges:
+
+```dart
+// tom_d4rt: an analyzer TypeAnnotation of `Map<K, V>`, parsed once.
+final onMap = (parseString(content: 'Map<K, V> x;').unit.declarations.single
+        as TopLevelVariableDeclaration)
+    .variables
+    .type!;
+
+'kind': (visitor, target, positional, named, typeArgs) {
+  final types = visitor.bindExtensionTypeParameters(['K', 'V'], onMap, target);
+  return types['K']!.name; // 'String' for a Map<String, int> receiver
+},
+```
+
+In tom_d4rt_ast the `on` type is the mirror AST's `STypeAnnotation`
+(`SNamedType(name: SSimpleIdentifier(name: 'Map'), typeArguments: ...)`).
+The types come from, in this order: an extension override's type arguments
+(`Kind<String, int>(m)`), a resolved bundle's static facts (tom_d4rt_ast),
+the receiver's written type (a typed local, parameter or field), the
+receiver's runtime type arguments, and otherwise `dynamic`
+([Lim-13](d4rt_limitations.md#lim-13-extension-type-parameters-without-static-types)).
+Read the binding once per call: it consumes the receiver the interpreter
+noted for the access.
+
+### Telling the Fallback from a Written Type
+
+A written `Map<dynamic, dynamic>` and an untyped `{'a': null}` both bind
+`K = dynamic`. An adapter that must not act on a guessed type asks where
+each binding came from with `bindExtensionTypeParametersWithSource`, which
+returns an `ExtensionTypeBinding`: the same `types`, the
+`ExtensionTypeSource` of each in `sources`, and `isExact`:
+
+```dart
+'encode': (visitor, target, positional, named, typeArgs) {
+  final binding = visitor.bindExtensionTypeParametersWithSource(
+    ['K', 'V'],
+    onMap,
+    target,
+  );
+  if (binding.sources['K'] == ExtensionTypeSource.fallback) {
+    throw StateError('The key type of this map is not known: $binding');
+  }
+  return encodeWithKeyType(target as Map, binding.types['K']!);
+},
+```
+
+| Source | Where the type came from | Example receiver |
+| --- | --- | --- |
+| `explicit` | an extension override's type arguments | `Kind<String, int>(m)` |
+| `staticFact` | a resolved bundle's static fact for this access (tom_d4rt_ast) | any receiver, `AstBundlerConfig(resolve: true)` |
+| `writtenType` | the receiver's written type | `Map<dynamic, dynamic> wide = m;` then `wide.kind()` |
+| `runtimeTypeArguments` | the receiver's runtime type arguments | `<String, int>{}`, `Box<int>()`, a native `Map<String, int>` |
+| `fallback` | nothing above: the interpreter's `dynamic` guess | `{'a': null}`, a call result, `Box()` |
+
+The fallback is conservative:
+
+- A `dynamic` or `Object?` type argument of a native object counts as the
+  fallback, so a bridge's own `Map<dynamic, dynamic>` reads as one too: it
+  cannot be told from the erased `Map<Object?, Object?>` a script's untyped
+  literal is.
+- The `dynamic` a script class's type parameter gets when its construction
+  writes no type argument (`Box()`) is the fallback; a written
+  `Box<dynamic>()` is not. `isUnwrittenTypeArgument(type)` tells the two
+  apart.
+- A parameter the `on` type leaves unmatched is the fallback.
+
+`bindExtensionTypeParameters` returns the same types without the sources.
+
+---
+
 ## Interactions with Interpreted Code
 
 ### Extending Bridged Classes
@@ -687,8 +812,9 @@ main() {
   return sc.value;
 }
 ```
--   Constructors in the script class can call `super(...)` to invoke bridged constructors of the native superclass.
--   Overridden methods can use `super.methodName(...)` to call the original bridged method or access bridged getters/setters via `super.propertyName`.
+
+- Constructors in the script class can call `super(...)` to invoke bridged constructors of the native superclass.
+- Overridden methods can use `super.methodName(...)` to call the original bridged method or access bridged getters/setters via `super.propertyName`.
 
 ### Accessing the Native Object
 For an interpreted instance that extends a bridged class, you might sometimes need to access the underlying native object. d4rt provides mechanisms for this, though it's a more advanced use case.
@@ -699,14 +825,15 @@ The `bridgedSuperObject` property on an `InterpretedInstance` (if it extends a b
 // NativeCounter nativeCounter = interpretedInstance.bridgedSuperObject as NativeCounter;
 // nativeCounter.increment(2); // Calls the *actual* native method, bypassing overrides
 ```
+
 This is useful for scenarios where you specifically need to interact with the non-overridden native behavior.
 
 ### Using `interpreter.invoke()`
 The `interpreter.invoke(String methodName, List<Object?> positionalArgs, [Map<String, Object?> namedArgs = const {}])` method allows you to call methods or getters on the *last successfully evaluated expression or returned instance* from an `interpreter.execute()` call that resulted in an instance.
 
 This is particularly useful for:
--   Testing or interacting with an instance when you don't want to write a full script just to call one method.
--   Invoking methods that might be overridden in an interpreted class.
+- Testing or interacting with an instance when you don't want to write a full script just to call one method.
+- Invoking methods that might be overridden in an interpreted class.
 
 ```dart
 // Setup
@@ -747,7 +874,7 @@ If `interpreter.execute()` returns an instance of an interpreted class that over
 
 When working with complex Dart libraries, you may encounter a situation where the interpreter fails to recognize certain native objects with errors like:
 
-```
+```text
 RuntimeError: No registered bridged class found for native type _MultiStream
 ```
 
@@ -822,6 +949,7 @@ You should consider using `nativeNames` when:
 ### Real-World Examples
 
 #### Stream Example
+
 ```dart
 // Without nativeNames: 
 // RuntimeError: No registered bridged class found for native type _MultiStream
@@ -1008,7 +1136,7 @@ print(_counter);   // 7
 ### When to Use Getters vs Variables
 
 | Scenario | Use | Reason |
-|----------|-----|--------|
+| ---------- | ----- | -------- |
 | Constant values (`'1.0.0'`, `42`) | `registerGlobalVariable` | Value never changes |
 | Already initialized objects | `registerGlobalVariable` | Object exists at registration time |
 | Singletons accessed via getter | `registerGlobalGetter` | Instance may not exist at registration |
@@ -1063,15 +1191,15 @@ first, execute second.
 
 ## Best Practices
 
--   **Clear Naming:** Use distinct and clear names for your bridged types in the `name` property of definitions to avoid confusion in scripts.
--   **Robust Adapters:**
-    -   Thoroughly validate argument counts and types in your adapter functions. Throw `ArgumentError` for mismatches.
-    -   Handle potential `null` values for arguments carefully.
-    -   Ensure your adapters correctly map script types to native types and vice-versa.
--   **Error Handling:** Native methods called by adapters might throw exceptions. While d4rt often wraps these in `RuntimeError`, consider if specific error handling or type conversion is needed within the adapter itself for clarity in the script.
--   **Keep Adapters Lean:** Adapters should primarily focus on the "bridging" aspect (type conversion, argument forwarding). Avoid putting complex business logic directly into adapter functions; keep that in your native classes.
--   **Documentation:** Document your bridged APIs (available methods, properties, constructor arguments) for script writers.
--   **Testing:** Thoroughly test your bridges with various valid and invalid inputs from the script side to ensure they behave as expected.
+- **Clear Naming:** Use distinct and clear names for your bridged types in the `name` property of definitions to avoid confusion in scripts.
+- **Robust Adapters:**
+  - Thoroughly validate argument counts and types in your adapter functions. Throw `ArgumentError` for mismatches.
+  - Handle potential `null` values for arguments carefully.
+  - Ensure your adapters correctly map script types to native types and vice-versa.
+- **Error Handling:** Native methods called by adapters might throw exceptions. While d4rt often wraps these in `RuntimeError`, consider if specific error handling or type conversion is needed within the adapter itself for clarity in the script.
+- **Keep Adapters Lean:** Adapters should primarily focus on the "bridging" aspect (type conversion, argument forwarding). Avoid putting complex business logic directly into adapter functions; keep that in your native classes.
+- **Documentation:** Document your bridged APIs (available methods, properties, constructor arguments) for script writers.
+- **Testing:** Thoroughly test your bridges with various valid and invalid inputs from the script side to ensure they behave as expected.
 
 ---
 
@@ -1080,9 +1208,9 @@ first, execute second.
 When using the `tom_d4rt_generator`, you may sometimes need to provide custom implementations for specific methods while keeping the rest auto-generated. This is done via **User Bridges**.
 
 To create a user bridge:
-1.  Create a class that extends `D4UserBridge`.
-2.  Implement static methods to handle specific native calls.
-3.  The generator will detect this class (if placed naming conventions are followed) and delegate to it.
+1. Create a class that extends `D4UserBridge`.
+2. Implement static methods to handle specific native calls.
+3. The generator will detect this class (if placed naming conventions are followed) and delegate to it.
 
 ```dart
 import 'package:tom_d4rt/d4rt.dart';
@@ -1095,6 +1223,5 @@ class MyClassUserBridge extends D4UserBridge {
 ```
 
 See the [Generator User Bridge Design](../../tom_d4rt_generator/doc/userbridge_override_design.md) for full architectural details.
-
 
 This guide covers the main aspects of bridging in d4rt. Refer to the example files in the d4rt repository (especially under `test/bridge/`) for more detailed and specific examples of these concepts in action. 

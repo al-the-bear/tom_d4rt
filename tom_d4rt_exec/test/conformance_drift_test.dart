@@ -661,9 +661,32 @@ const _partialTwinBudget = 0;
 /// The release that publishes tom_d4rt_ast 0.269.0 ports it. The copier
 /// surface a port would add is noSuchMethod overrides and abstract members,
 /// which the corpus copies on every run.
-const _copierGapBudget = 47;
+///
+/// 47 -> 48: GHISSUES93 added `ghissues93_extension_binding_source_test.dart`,
+/// which runs source to check that a bridged extension adapter's
+/// `bindExtensionTypeParametersWithSource` names where each type argument
+/// came from (an override, the written type, the runtime type arguments or
+/// the fallback). Exec resolves tom_d4rt_ast 0.260.0 from pub.dev, which has
+/// no such method, so a port would not compile. Its ast twin holds the
+/// mechanism, from the same file bundled parse-only and resolved. The release
+/// that publishes tom_d4rt_ast 0.270.0 ports it. The copier surface a port
+/// would add is extension overrides and typed locals, which the corpus copies
+/// on every run.
+const _copierGapBudget = 48;
 
 const Map<String, _Coverage> _coveredElsewhere = {
+  // GHISSUES93 (GitHub #18 follow-up). The reference runs source; exec
+  // resolves tom_d4rt_ast 0.260.0, which has no
+  // `bindExtensionTypeParametersWithSource`, so the ast twin (the same file
+  // bundled parse-only and resolved) holds it until the release that
+  // publishes 0.270.0 ports it (see _copierGapBudget).
+  'ghissues93_extension_binding_source_test.dart': _Coverage(
+    'ast:runtime/ghissues93_extension_binding_source_test.dart',
+    _astTwin,
+    layer: _Layer.script,
+    refCases: 3,
+    twinCases: 3,
+  ),
   // GHISSUES92 (GitHub #13, setter follow-up). The reference runs source;
   // exec resolves tom_d4rt_ast 0.260.0, which stores an interface setter as a
   // field instead of calling noSuchMethod, so the ast twin (the same file
@@ -3731,9 +3754,9 @@ const Map<String, String> _astDriftFingerprints = <String, String>{
 // from today's value alone.
 //
 // GHISSUES86 pinned it to ghissues9990, the batch release that publishes
-// tom_d4rt_ast 0.261.0 .. 0.269.0 (vsbrunner2, ghissues85, ghissues86,
-// ghissues87, ghissues88, ghissues89, ghissues90, ghissues91, ghissues92) and
-// sets this back to null.
+// tom_d4rt_ast 0.261.0 .. 0.270.0 (vsbrunner2, ghissues85, ghissues86,
+// ghissues87, ghissues88, ghissues89, ghissues90, ghissues91, ghissues92,
+// ghissues93) and sets this back to null.
 // ignore: unnecessary_nullable_for_final_variable_declarations
 const String? _astPublishBlock = 'ghissues9990';
 

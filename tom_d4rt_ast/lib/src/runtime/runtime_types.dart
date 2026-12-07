@@ -640,7 +640,7 @@ class InterpretedClass implements Callable, RuntimeType {
       // there is not checked either.
       return List.generate(
         typeParameterNames.length,
-        (_) => BridgedClass(nativeType: Object, name: 'dynamic'),
+        (_) => _markUnwritten(BridgedClass(nativeType: Object, name: 'dynamic')),
       );
     } else if (providedTypeArguments.length != typeParameterNames.length) {
       throw RuntimeD4rtException(
@@ -3826,3 +3826,22 @@ class InterpretedGenericType implements Type {
   @override
   int get hashCode => Object.hash(klass, toString());
 }
+
+// ghissues93 (GitHub #18): the `dynamic` a generic class's type parameter
+// gets when its construction writes no type argument (SCF27), marked so that
+// an extension adapter can tell it from a written `Box<dynamic>`
+// (ExtensionTypeSource.fallback).
+final Expando<bool> _unwrittenTypeArguments = Expando(
+  'd4rt.unwrittenTypeArgument',
+);
+
+RuntimeType _markUnwritten(RuntimeType type) {
+  _unwrittenTypeArguments[type] = true;
+  return type;
+}
+
+/// Whether [type] is the `dynamic` the interpreter gave a generic class's
+/// type parameter because its construction wrote no type argument (`Box(3)`,
+/// where Dart infers one) - not a written `Box<dynamic>()`.
+bool isUnwrittenTypeArgument(RuntimeType type) =>
+    _unwrittenTypeArguments[type] ?? false;
