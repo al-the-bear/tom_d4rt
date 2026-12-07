@@ -7,8 +7,34 @@ copy of tom_d4rt's) had not taken tom_d4rt 1.281.0's `visitIfElement`, so
 `[if (text case final c) c]` reported `c` as undefined. It is the reference
 file again (F-SCD10-7).
 
+### Fixed — an unnamed extension stays in its own library (GitHub #32)
+
+Exec's module loader (its own copy of the module loader) exported a
+module's unnamed extensions to every importer. It now leaves them out, as
+tom_d4rt 1.287.0 / tom_d4rt_ast 0.268.0 do: Dart makes an unnamed extension
+visible only in the library that declares it.
+
+### Changed — the GitHub #13, #18, #25-#33 batch
+
+- **Floors:** tom_d4rt_ast ^0.270.0, tom_ast_generator ^0.2.12, tom_d4rt
+  (dev) ^1.289.0. Exec scripts now get every fix of the batch: collection
+  if-case elements (#27), explicit null for a required named argument (#28),
+  null elements in coerced lists and sets (#29), unknown named arguments
+  refused (#30), `D4rtExecutionContext.track` (#31), `await f(await g())`
+  calls `f` (#33), implicit extension visibility (#32), interface setters
+  through noSuchMethod (#13) and `bindExtensionTypeParametersWithSource`
+  (#18).
+- **Conformance:** the ten suites the batch had paired with their ast twins
+  are ported (vsbrunner2, ghissues85-93), with the fixtures they read; the
+  collection if-case and nested-await cases also run on the bundle path
+  (`ghissues85_collection_if_case_bundle_test.dart`,
+  `ghissues90_nested_await_outer_call_bundle_test.dart`). ghissues47 and
+  ghissues11 take the reference's unnamed-extension verdicts. The copier gap
+  budget is 41 again, and no publish block is declared.
+
 Name resolution: yes — a name bound by a collection `if` element's case
-clause resolves in its guard and then element.
+clause resolves in its guard and then element; an unnamed extension of an
+imported library no longer applies.
 
 ## 1.62.0
 

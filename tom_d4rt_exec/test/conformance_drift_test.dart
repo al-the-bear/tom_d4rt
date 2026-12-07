@@ -595,194 +595,17 @@ const _partialTwinBudget = 0;
 /// run their cases on the bundle path through AstBundler
 /// (`<name>_bundle_test.dart`).
 ///
-/// 41 -> 42: VSBRUNNER2 added
-/// `vsbrunner2_static_call_with_runtime_type_bridge_test.dart`, which runs
-/// source to check that statics, constructors and static getters / setters of
-/// a bridged class still resolve while a bridge for the interpreter's own
-/// `BridgedClass` type is registered. Exec resolves tom_d4rt_ast 0.260.0 from
-/// pub.dev, where those calls go down the instance path, so a port would fail.
-/// Its ast twin holds the mechanism, from hand-built bundles. The release that
-/// publishes tom_d4rt_ast 0.261.0 ports it. The copier surface a port would
-/// have added is static calls and prefixed identifiers on a bridged class,
-/// which the corpus copies on every run.
-///
-/// 42 -> 43: GHISSUES85 added `ghissues85_collection_if_case_test.dart`, which
-/// runs source to check that a collection `if` element with a case clause
-/// binds its pattern (guards, else elements, sets, maps, for elements, awaits)
-/// and that an if-case statement's binding shadowing a local reads its own
-/// value, against native Dart. Exec resolves tom_d4rt_ast 0.260.0 and
-/// tom_ast_generator 0.2.11 from pub.dev, where the element loses its case
-/// clause, so a port would fail. Its ast twin holds the mechanism, from the
-/// same file bundled parse-only and resolved. The release that publishes
-/// tom_d4rt_ast 0.262.0 and tom_ast_generator 0.2.12 ports it. The copier
-/// surface a port would add is if-case elements, which the corpus does not
-/// use yet.
-///
-/// 43 -> 44: GHISSUES89 added `ghissues89_track_detached_future_test.dart`,
-/// which runs source to check what drain counts of a detached Future (an
-/// ignored one, a returned one, one registered with
-/// `D4rtExecutionContext.track`) and the capability standing of its
-/// continuations during and after a revoke grace. Exec resolves tom_d4rt_ast
-/// 0.260.0 from pub.dev, which has no `track`, so a port would not compile.
-/// Its ast twin holds the mechanism, from a hand-built bundle. The release
-/// that publishes tom_d4rt_ast 0.266.0 ports it. The copier surface a port
-/// would add is async functions with try / finally and a throw expression,
-/// which the corpus copies on every run.
-///
-/// 44 -> 45: GHISSUES90 added `ghissues90_nested_await_outer_call_test.dart`,
-/// which runs source to check that an awaited call with an await in its
-/// arguments (`await f(await g())`) calls `f` in every statement position,
-/// against native Dart. Exec resolves tom_d4rt_ast 0.260.0 from pub.dev,
-/// which skips the outer call, so a port would fail. Its ast twin holds the
-/// mechanism, from the same file bundled parse-only and resolved. The release
-/// that publishes tom_d4rt_ast 0.267.0 ports it. The copier surface a port
-/// would add is nested awaits in arguments and a callable class, which the
-/// corpus copies on every run.
-///
-/// 45 -> 46: GHISSUES91 added `ghissues91_extension_visibility_test.dart`,
-/// which runs source to check which extension a library may apply implicitly
-/// (hidden and non-exported bridged extensions, private members and unnamed
-/// extensions of another library), against the analyzer's verdict. Exec
-/// resolves tom_d4rt_ast 0.260.0 from pub.dev, which still applies four of
-/// them, so a port would fail. Its ast twin holds the mechanism, from the same
-/// cases bundled parse-only. The release that publishes tom_d4rt_ast 0.268.0
-/// ports it. The copier surface a port would add is extension declarations,
-/// import / export combinators and part files, which the corpus copies on
-/// every run.
-///
-/// 46 -> 47: GHISSUES92 added
-/// `ghissues92_nosuchmethod_setter_forwarder_test.dart`, which runs source to
-/// check that an interface or abstract setter a class does not implement
-/// reaches the noSuchMethod it declares or inherits from a bridged superclass
-/// (and that an abstract mixin member keeps the superclass's concrete one),
-/// against native Dart. Exec resolves tom_d4rt_ast 0.260.0 from pub.dev,
-/// which stores the setter as a field, so a port would fail. Its ast twin
-/// holds the mechanism, from the same file bundled parse-only and resolved.
-/// The release that publishes tom_d4rt_ast 0.269.0 ports it. The copier
-/// surface a port would add is noSuchMethod overrides and abstract members,
-/// which the corpus copies on every run.
-///
-/// 47 -> 48: GHISSUES93 added `ghissues93_extension_binding_source_test.dart`,
-/// which runs source to check that a bridged extension adapter's
-/// `bindExtensionTypeParametersWithSource` names where each type argument
-/// came from (an override, the written type, the runtime type arguments or
-/// the fallback). Exec resolves tom_d4rt_ast 0.260.0 from pub.dev, which has
-/// no such method, so a port would not compile. Its ast twin holds the
-/// mechanism, from the same file bundled parse-only and resolved. The release
-/// that publishes tom_d4rt_ast 0.270.0 ports it. The copier surface a port
-/// would add is extension overrides and typed locals, which the corpus copies
-/// on every run.
-const _copierGapBudget = 48;
+/// 48 -> 41: GHISSUES9990 ported the ten suites the GitHub #13, #18,
+/// #25-#33 batch had paired here with their ast twins while exec resolved
+/// tom_d4rt_ast 0.260.0 without the fixes (VSBRUNNER2, GHISSUES85-93; the
+/// registration-layer GHISSUES86-88 never counted). Since the batch release
+/// exec resolves tom_d4rt_ast 0.270.0 and tom_ast_generator 0.2.12, so each
+/// is a verbatim port (ghissues93 converts its adapter's `on` annotation to
+/// the mirror AST, a necessary divergence) and runs through exec's own front
+/// end, with the fixtures it reads copied under `test/fixtures/`.
+const _copierGapBudget = 41;
 
 const Map<String, _Coverage> _coveredElsewhere = {
-  // GHISSUES93 (GitHub #18 follow-up). The reference runs source; exec
-  // resolves tom_d4rt_ast 0.260.0, which has no
-  // `bindExtensionTypeParametersWithSource`, so the ast twin (the same file
-  // bundled parse-only and resolved) holds it until the release that
-  // publishes 0.270.0 ports it (see _copierGapBudget).
-  'ghissues93_extension_binding_source_test.dart': _Coverage(
-    'ast:runtime/ghissues93_extension_binding_source_test.dart',
-    _astTwin,
-    layer: _Layer.script,
-    refCases: 3,
-    twinCases: 3,
-  ),
-  // GHISSUES92 (GitHub #13, setter follow-up). The reference runs source;
-  // exec resolves tom_d4rt_ast 0.260.0, which stores an interface setter as a
-  // field instead of calling noSuchMethod, so the ast twin (the same file
-  // bundled parse-only and resolved) holds it until the release that
-  // publishes 0.269.0 ports it (see _copierGapBudget).
-  'ghissues92_nosuchmethod_setter_forwarder_test.dart': _Coverage(
-    'ast:runtime/ghissues92_nosuchmethod_setter_forwarder_test.dart',
-    _astTwin,
-    layer: _Layer.script,
-    refCases: 3,
-    twinCases: 3,
-  ),
-  // GHISSUES91 (GitHub #32). The reference runs source; exec resolves
-  // tom_d4rt_ast 0.260.0, which applies hidden / non-exported bridged
-  // extensions, private members and unnamed extensions of another library, so
-  // the ast twin (the same cases bundled parse-only) holds it until the
-  // release that publishes 0.268.0 ports it (see _copierGapBudget).
-  'ghissues91_extension_visibility_test.dart': _Coverage(
-    'ast:runtime/ghissues91_extension_visibility_test.dart',
-    _astTwin,
-    layer: _Layer.script,
-    refCases: 2,
-    twinCases: 2,
-  ),
-  // GHISSUES90 (GitHub #33). The reference runs source; exec resolves
-  // tom_d4rt_ast 0.260.0, which skips the outer call of `await f(await g())`,
-  // so the ast twin (the same cases bundled parse-only and resolved) holds it
-  // until the release that publishes 0.267.0 ports it (see _copierGapBudget).
-  'ghissues90_nested_await_outer_call_test.dart': _Coverage(
-    'ast:runtime/ghissues90_nested_await_outer_call_test.dart',
-    _astTwin,
-    layer: _Layer.script,
-    refCases: 2,
-    twinCases: 2,
-  ),
-  // GHISSUES89 (GitHub #31). The reference runs source; exec resolves
-  // tom_d4rt_ast 0.260.0, which has no D4rtExecutionContext.track, so the ast
-  // twin (a hand-built bundle) holds it until the release that publishes
-  // 0.266.0 ports it (see _copierGapBudget).
-  'ghissues89_track_detached_future_test.dart': _Coverage(
-    'ast:runtime/ghissues89_track_detached_future_test.dart',
-    _astTwin,
-    layer: _Layer.script,
-    refCases: 6,
-    twinCases: 6,
-  ),
-  // GHISSUES88 (GitHub #30). The reference calls the new
-  // D4.rejectUnknownNamedArgs helper directly - no script runs - so the ast
-  // twin is the test closest to the code. The generated adapters that call it
-  // (strictNamedArgs) are exercised end to end by the generator's own test.
-  'ghissues88_reject_unknown_named_args_test.dart': _Coverage(
-    'ast:runtime/ghissues88_reject_unknown_named_args_test.dart',
-    _astTwin,
-    layer: _Layer.registration,
-    refCases: 5,
-    twinCases: 5,
-  ),
-  // GHISSUES87 (GitHub #29). The reference calls the D4 coercion helpers
-  // directly — no script runs — so the ast twin is the test closest to the
-  // code; exec's front end adds nothing to a helper's null check.
-  'ghissues87_coerce_null_elements_test.dart': _Coverage(
-    'ast:runtime/ghissues87_coerce_null_elements_test.dart',
-    _astTwin,
-    layer: _Layer.registration,
-    refCases: 8,
-    twinCases: 8,
-  ),
-  // GHISSUES86 (GitHub #28). The reference calls the D4 argument helpers
-  // directly — no script runs — so the ast twin is the test closest to the
-  // code; exec's front end adds nothing to a helper's null check.
-  'ghissues86_required_named_arg_null_test.dart': _Coverage(
-    'ast:runtime/ghissues86_required_named_arg_null_test.dart',
-    _astTwin,
-    layer: _Layer.registration,
-    refCases: 7,
-    twinCases: 7,
-  ),
-  'ghissues85_collection_if_case_test.dart': _Coverage(
-    'ast:runtime/ghissues85_collection_if_case_test.dart',
-    _astTwin,
-    layer: _Layer.script,
-    refCases: 3,
-    twinCases: 3,
-  ),
-  'vsbrunner2_static_call_with_runtime_type_bridge_test.dart': _Coverage(
-    'ast:runtime/vsbrunner2_static_call_with_runtime_type_bridge_test.dart',
-    _astTwin,
-    layer: _Layer.script,
-    refCases: 6,
-    twinCases: 4,
-    whyPartial:
-        'the reference runs the cases as source, the twin as hand-built '
-        'bundles; the twin leaves out the reference\'s class-reference '
-        'equality and interpreted-class / bridged-enum controls, which do not '
-        'touch the guard (neither is wrapped with or without it).',
-  ),
   'sce208_bind_forwarding_source_errors_test.dart': _Coverage(
     'ast:runtime/sce208_bind_forwarding_source_errors_test.dart',
     _astTwin,
@@ -2334,6 +2157,21 @@ double? _reasonOverlap(String reason, File file) {
 /// detectable but localisable. F-SCE142-2 pins that with the two reasons
 /// verbatim, so the control can never become vacuous.
 const Map<String, _Convergence> _convergenceLog = {
+  // GHISSUES9990: the two _divergentBaseline entries GHISSUES91 opened (an
+  // unnamed extension is visible only in its own library, tom_d4rt 1.287.0 /
+  // tom_d4rt_ast 0.268.0) closed once exec resolved the published
+  // tom_d4rt_ast 0.270.0 and its own module loader exported no unnamed
+  // extension: the reference copies, ported, replaced exec's.
+  'ghissues47_prefixed_import_extensions_test.dart': _Convergence(
+    _Direction.downstream,
+    'GHISSUES9990: GHI47-3 takes the reference\'s verdict that the unnamed '
+    'extension of a prefixed library does not apply in the importer.',
+  ),
+  'ghissues11_extension_on_loading_type_test.dart': _Convergence(
+    _Direction.downstream,
+    'GHISSUES9990: GHI11-3 takes the reference\'s verdict that the importer '
+    'does not apply an unnamed extension of the library it imports.',
+  ),
   // GHISSUES1002: the two _divergentBaseline entries GHISSUES67 opened
   // (a collection keeps its written type arguments, tom_d4rt 1.270.0 /
   // tom_d4rt_ast 0.250.0) closed once exec resolved the published
@@ -2542,18 +2380,13 @@ const Map<String, _Convergence> _convergenceLog = {
 /// re-measure the whole register when the floor moves, not the entry you
 /// happened to be reading.
 const Map<String, _Divergence> _divergentBaseline = {
-  // GHISSUES91 (GitHub #32) corrected the reference's GHI47-3: it asserted
-  // that the UNNAMED extension of a prefixed library applies in the importing
-  // library, which Dart rejects. Exec's copy keeps the old assertion, because
-  // the tom_d4rt_ast 0.260.0 it resolves still applies it (DGUC6).
-  // Re-port when a publish raises exec's floor past 0.268.0.
-  'ghissues47_prefixed_import_extensions_test.dart': _Divergence.deliberate,
-  // GHISSUES91 (GitHub #32) corrected the reference's GHI11-3: it asserted
-  // that the importer applies an UNNAMED extension of the library it imports,
-  // which Dart rejects. Exec's copy keeps the old assertion, because the
-  // tom_d4rt_ast 0.260.0 it resolves still applies it (DGUC6).
-  // Re-port when a publish raises exec's floor past 0.268.0.
-  'ghissues11_extension_on_loading_type_test.dart': _Divergence.deliberate,
+  // GHISSUES9990: the reference's `_annotation` hands the adapter an
+  // analyzer `TypeAnnotation`; this line's visitor takes the mirror AST, so
+  // the copy converts the parsed annotation with tom_ast_generator's
+  // `AstConverter`, as exec's front end converts a script. No import rewrite
+  // turns one into the other, and no publish changes that. The fourteen
+  // cases are verbatim.
+  'ghissues93_extension_binding_source_test.dart': _Divergence.necessary,
   // SCH2: the three repo-wide guards below are ported WITHOUT their source
   // scans. Each scan reads both interpreter trees off disk, so a second copy
   // here would re-read the identical files and produce a duplicate failure,
@@ -2675,8 +2508,7 @@ const Map<String, String> _divergenceFingerprints = <String, String>{
   'scc31_undefined_name_uncatchable_test.dart': '5168561b17d50b1b',
   'scc32_bridged_value_key_test.dart': '0a2b0b334d6eedaf',
   'scc33_unhandled_node_test.dart': '1be2b48d0784ff46',
-  'ghissues47_prefixed_import_extensions_test.dart': '9c4a6d4a8c718f0f',
-  'ghissues11_extension_on_loading_type_test.dart': 'b27d4842dc8fc926',
+  'ghissues93_extension_binding_source_test.dart': '2f4bbd5afa77604f',
 };
 
 /// The direct interpreter-package imports the port recipe legitimately rewrites,
@@ -2857,18 +2689,6 @@ typedef _Pin = ({String floor, String measured});
 /// recorded evidence was seven and ten cases out of date. Both are re-stamped
 /// above their entries in `_uncoveredBaseline`.
 const Map<String, _Pin> _pinnedInterpreterFloors = <String, _Pin>{
-  // GHISSUES91: the reference's GHI47-3 asserts that an unnamed extension of
-  // another library does not apply; 0.260.0 applies it (measured 2026-12-07).
-  'ghissues47_prefixed_import_extensions_test.dart': (
-    floor: '0.268.0',
-    measured: '0.260.0',
-  ),
-  // GHISSUES91: the reference's GHI11-3 asserts that the importer does not
-  // apply an unnamed extension; 0.260.0 applies it (measured 2026-12-07).
-  'ghissues11_extension_on_loading_type_test.dart': (
-    floor: '0.268.0',
-    measured: '0.260.0',
-  ),
 };
 
 /// The `tom_d4rt_ast` floor exec's own `pubspec.yaml` currently declares.
@@ -3753,12 +3573,10 @@ const Map<String, String> _astDriftFingerprints = <String, String>{
 // expressed, and that is the state this constant returns to. The lint reasons
 // from today's value alone.
 //
-// GHISSUES86 pinned it to ghissues9990, the batch release that publishes
-// tom_d4rt_ast 0.261.0 .. 0.270.0 (vsbrunner2, ghissues85, ghissues86,
-// ghissues87, ghissues88, ghissues89, ghissues90, ghissues91, ghissues92,
-// ghissues93) and sets this back to null.
+// GHISSUES9990 published tom_d4rt_ast 0.270.0 (the batch GHISSUES86 had
+// pinned it for) and set it back to null.
 // ignore: unnecessary_nullable_for_final_variable_declarations
-const String? _astPublishBlock = 'ghissues9990';
+const String? _astPublishBlock = null;
 
 /// One baseline entry and the comment block written directly above it.
 typedef _BaselineEntry = ({String path, String comment});
