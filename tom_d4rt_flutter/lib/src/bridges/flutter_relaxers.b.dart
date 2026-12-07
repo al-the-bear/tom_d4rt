@@ -1,4 +1,4 @@
-// Generated: 2026-12-05T01:10:25.633020 by tom_d4rt_generator 1.71.0
+// Generated: 2026-12-07T04:33:33.948014 by tom_d4rt_generator 1.72.0
 /// D4rt GEN-079 Relaxer Wrappers for flutter_material_bridges
 ///
 /// Auto-generated wrapper classes and factory functions for generic
