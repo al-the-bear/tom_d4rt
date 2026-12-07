@@ -99,26 +99,10 @@ const Map<String, String> _referenceOnly = {
 /// blocker lifts — the guard then holds the release to the same standard as
 /// every other.
 const Map<String, String> _deferred = {
-  // Every release up to tom_d4rt 1.279.0 / tom_d4rt_ast 0.260.0 is covered by
+  // Every release up to tom_d4rt 1.289.0 / tom_d4rt_ast 0.270.0 is covered by
   // the post-publish full corpus recorded under `Verification runs` at that
-  // pair (ghissues1002, 2026-11-19). An empty map is the normal state; each
+  // pair (ghissues9990, 2026-12-07). An empty map is the normal state; each
   // entry is a debt with its reason, deleted when the run is made.
-  '1.281.0':
-      'ghissues85: if-case element bindings; unpublished, released by the '
-      'batch release ghissues9990, which runs the post-publish corpus',
-  '0.262.0':
-      'ghissues85: if-case element bindings; unpublished, released by the '
-      'batch release ghissues9990, which runs the post-publish corpus',
-  '1.287.0':
-      'ghissues91: implicit extension visibility (hidden, non-exported, '
-      'unnamed and private-member extensions of another library); '
-      'unpublished, released by the batch release ghissues9990, which runs '
-      'the post-publish corpus',
-  '0.268.0':
-      'ghissues91: implicit extension visibility (hidden, non-exported, '
-      'unnamed and private-member extensions of another library); '
-      'unpublished, released by the batch release ghissues9990, which runs '
-      'the post-publish corpus',
 };
 
 List<int> _key(String v) => v.split('.').map(int.parse).toList();
