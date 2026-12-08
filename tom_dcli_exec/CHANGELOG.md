@@ -1,3 +1,12 @@
+## 2.10.0
+
+### Changed — on tom_todo_model 7.0.0
+
+`tom_todo_model` ^7.0.0 and `tom_vscode_scripting_api` ^9.1.0, up from ^6.1.0
+and ^9.0.1, so `dclie` scripts read the release model's todos (the new keys,
+reference entries, the issue item and the status `failed`). The bridges are
+regenerated: `TomTodoStatus.failed` is bridged.
+
 ## 2.9.0
 
 ### Changed — on tom_d4rt_exec 1.63.0 (the GitHub #13, #18, #25-#33 batch)

@@ -1,6 +1,6 @@
 // D4rt Bridge - Generated file, do not edit
 // Sources: 32 files
-// Generated: 2026-12-07T04:24:20.961419 by tom_d4rt_generator 1.72.0
+// Generated: 2026-12-08T06:45:09.727876 by tom_d4rt_generator 1.72.0
 
 // ignore_for_file: unused_import, deprecated_member_use, prefer_function_declarations_over_variables, implementation_imports, sort_child_properties_last, non_constant_identifier_names, avoid_function_literals_in_foreach_calls, invalid_use_of_protected_member, unnecessary_non_null_assertion, invalid_use_of_visible_for_testing_member, unnecessary_cast, unused_local_variable, no_leading_underscores_for_local_identifiers, prefer_is_empty, unnecessary_question_mark, unreachable_switch_case, unintended_html_in_doc_comment, empty_constructor_bodies, prefer_const_constructors_in_immutables, prefer_final_fields, unused_field, must_call_super, no_logic_in_create_state, use_key_in_widget_constructors, annotate_overrides, non_const_argument_for_const_parameter, unnecessary_import
 
@@ -11,6 +11,7 @@ import 'dart:async';
 import 'package:tom_todo_model/tom_todo_model.dart' as $tom_todo_model_1;
 import 'package:tom_todo_model/tom_todo_model.dart' as $tom_todo_model_2;
 import 'package:tom_todo_model/tom_todo_model.dart' as $tom_todo_model_3;
+import 'package:tom_todo_model/tom_todo_model.dart' as $tom_todo_model_4;
 import 'package:tom_vscode_scripting_api/script_globals.dart'
     as $tom_vscode_scripting_api_1;
 import 'package:tom_vscode_scripting_api/script_globals.dart'
@@ -518,10 +519,10 @@ class TomVscodeScriptingApiBridge {
           $tom_vscode_scripting_api_10.BridgeRequestDispatcher,
       'AgentSdkToolRegistry': $tom_vscode_scripting_api_8.AgentSdkToolRegistry,
       'TomItem': $tom_todo_model_1.TomItem,
-      'TomTodoDecision': $tom_todo_model_2.TomTodoDecision,
-      'TomTodoScope': $tom_todo_model_2.TomTodoScope,
-      'TomTodoReference': $tom_todo_model_2.TomTodoReference,
-      'TomTodoRepeat': $tom_todo_model_3.TomTodoRepeat,
+      'TomTodoDecision': $tom_todo_model_3.TomTodoDecision,
+      'TomTodoScope': $tom_todo_model_3.TomTodoScope,
+      'TomTodoReference': $tom_todo_model_3.TomTodoReference,
+      'TomTodoRepeat': $tom_todo_model_4.TomTodoRepeat,
       'TodoEntry': $tom_vscode_scripting_api_15.TodoEntry,
       'InvalidTodo': $tom_vscode_scripting_api_15.InvalidTodo,
       'TodoWire': $tom_vscode_scripting_api_15.TodoWire,
@@ -1060,51 +1061,57 @@ class TomVscodeScriptingApiBridge {
           },
         },
       ),
-      BridgedEnumDefinition<$tom_todo_model_2.TomTodoStatus>(
+      BridgedEnumDefinition<$tom_todo_model_3.TomTodoStatus>(
         name: 'TomTodoStatus',
-        values: $tom_todo_model_2.TomTodoStatus.values,
+        values: $tom_todo_model_3.TomTodoStatus.values,
         getters: {
           'wire': (visitor, target) =>
-              (target as $tom_todo_model_2.TomTodoStatus).wire,
+              (target as $tom_todo_model_3.TomTodoStatus).wire,
+          'isOpen': (visitor, target) =>
+              (target as $tom_todo_model_3.TomTodoStatus).isOpen,
+          'needsAttention': (visitor, target) =>
+              (target as $tom_todo_model_3.TomTodoStatus).needsAttention,
+          'isTerminal': (visitor, target) =>
+              (target as $tom_todo_model_3.TomTodoStatus).isTerminal,
         },
         staticMethods: {
           'fromWire': (visitor, positional, named, typeArgs) {
             return Function.apply(
-              $tom_todo_model_2.TomTodoStatus.fromWire,
+              $tom_todo_model_3.TomTodoStatus.fromWire,
               positional,
               named.map((k, v) => MapEntry(Symbol(k), v)),
             );
           },
         },
       ),
-      BridgedEnumDefinition<$tom_todo_model_2.TomTodoPriority>(
+      BridgedEnumDefinition<$tom_todo_model_3.TomTodoPriority>(
         name: 'TomTodoPriority',
-        values: $tom_todo_model_2.TomTodoPriority.values,
+        values: $tom_todo_model_3.TomTodoPriority.values,
         getters: {
           'wire': (visitor, target) =>
-              (target as $tom_todo_model_2.TomTodoPriority).wire,
+              (target as $tom_todo_model_3.TomTodoPriority).wire,
         },
         staticMethods: {
           'fromWire': (visitor, positional, named, typeArgs) {
             return Function.apply(
-              $tom_todo_model_2.TomTodoPriority.fromWire,
+              $tom_todo_model_3.TomTodoPriority.fromWire,
               positional,
               named.map((k, v) => MapEntry(Symbol(k), v)),
             );
           },
         },
       ),
-      BridgedEnumDefinition<$tom_todo_model_3.TomTodoRepeatRule>(
+      BridgedEnumDefinition<$tom_todo_model_4.TomTodoRepeatRule>(
         name: 'TomTodoRepeatRule',
-        values: $tom_todo_model_3.TomTodoRepeatRule.values,
+        values: $tom_todo_model_4.TomTodoRepeatRule.values,
         getters: {
           'wire': (visitor, target) =>
-              (target as $tom_todo_model_3.TomTodoRepeatRule).wire,
+              (target as $tom_todo_model_4.TomTodoRepeatRule).wire,
         },
         staticMethods: {
           'fromWire': (visitor, positional, named, typeArgs) {
             return Function.apply(
-              $tom_todo_model_3.TomTodoRepeatRule.fromWire,
+              $tom_todo_model_4.TomTodoRepeatRule.fromWire,
               positional,
               named.map((k, v) => MapEntry(Symbol(k), v)),
             );
@@ -1307,6 +1314,12 @@ class TomVscodeScriptingApiBridge {
       ),
       (
         source: 'package:tom_todo_model/tom_todo_model.dart',
+        target: 'package:tom_todo_model/src/item_issue.dart',
+        show: null,
+        hide: null,
+      ),
+      (
+        source: 'package:tom_todo_model/tom_todo_model.dart',
         target: 'package:tom_todo_model/src/item_store.dart',
         show: null,
         hide: null,
@@ -1349,6 +1362,12 @@ class TomVscodeScriptingApiBridge {
       ),
       (
         source: 'package:tom_todo_model/tom_todo_model.dart',
+        target: 'package:tom_todo_model/src/todo_release.dart',
+        show: null,
+        hide: null,
+      ),
+      (
+        source: 'package:tom_todo_model/tom_todo_model.dart',
         target: 'package:tom_todo_model/src/todo_relocation.dart',
         show: null,
         hide: null,
@@ -1356,6 +1375,18 @@ class TomVscodeScriptingApiBridge {
       (
         source: 'package:tom_todo_model/tom_todo_model.dart',
         target: 'package:tom_todo_model/src/todo_repeat.dart',
+        show: null,
+        hide: null,
+      ),
+      (
+        source: 'package:tom_todo_model/tom_todo_model.dart',
+        target: 'package:tom_todo_model/src/todo_resolver.dart',
+        show: null,
+        hide: null,
+      ),
+      (
+        source: 'package:tom_todo_model/tom_todo_model.dart',
+        target: 'package:tom_todo_model/src/todo_resource.dart',
         show: null,
         hide: null,
       ),
@@ -16784,6 +16815,7 @@ BridgedClass _createTomItemBridge() {
     constructors: {
       '': (visitor, positional, named) {
         final id = D4.getRequiredNamedArg<String>(named, 'id', 'TomItem');
+        final ref = D4.getOptionalNamedArg<String?>(named, 'ref');
         final headline = D4.getOptionalNamedArg<String?>(named, 'headline');
         final title = D4.getOptionalNamedArg<String?>(named, 'title');
         final summary = D4.getOptionalNamedArg<String?>(named, 'summary');
@@ -16799,13 +16831,13 @@ BridgedClass _createTomItemBridge() {
             ? D4.coerceList<String>(named['tags'], 'tags')
             : const <String>[];
         final status = D4
-            .getNamedArgWithDefault<$tom_todo_model_2.TomTodoStatus>(
+            .getNamedArgWithDefault<$tom_todo_model_3.TomTodoStatus>(
               named,
               'status',
-              $tom_todo_model_2.TomTodoStatus.notStarted,
+              $tom_todo_model_3.TomTodoStatus.notStarted,
             );
         final priority = D4
-            .getOptionalNamedArg<$tom_todo_model_2.TomTodoPriority?>(
+            .getOptionalNamedArg<$tom_todo_model_3.TomTodoPriority?>(
               named,
               'priority',
             );
@@ -16820,13 +16852,13 @@ BridgedClass _createTomItemBridge() {
                 'reminders',
               )
             : const <$tom_todo_model_1.TomItemReminder>[];
-        final repeat = D4.getOptionalNamedArg<$tom_todo_model_3.TomTodoRepeat?>(
+        final repeat = D4.getOptionalNamedArg<$tom_todo_model_4.TomTodoRepeat?>(
           named,
           'repeat',
         );
         final nextRepeat = D4.getOptionalNamedArg<String?>(named, 'nextRepeat');
         final repeatCount = D4.getOptionalNamedArg<int?>(named, 'repeatCount');
-        final remind = D4.getOptionalNamedArg<$tom_todo_model_3.TomTodoRepeat?>(
+        final remind = D4.getOptionalNamedArg<$tom_todo_model_4.TomTodoRepeat?>(
           named,
           'remind',
         );
@@ -16879,7 +16911,7 @@ BridgedClass _createTomItemBridge() {
           'links',
         );
         final references = D4
-            .coerceListOrNull<$tom_todo_model_2.TomTodoReference>(
+            .coerceListOrNull<$tom_todo_model_3.TomTodoReference>(
               named['references'],
               'references',
             );
@@ -16913,18 +16945,22 @@ BridgedClass _createTomItemBridge() {
           named,
           'mail',
         );
+        final issue = D4.getOptionalNamedArg<$tom_todo_model_2.TomItemIssue?>(
+          named,
+          'issue',
+        );
         final workflow = D4
             .getOptionalNamedArg<$tom_todo_model_1.TomItemWorkflow?>(
               named,
               'workflow',
             );
         final decisions = D4
-            .coerceListOrNull<$tom_todo_model_2.TomTodoDecision>(
+            .coerceListOrNull<$tom_todo_model_3.TomTodoDecision>(
               named['decisions'],
               'decisions',
             );
         final userAction = D4.getOptionalNamedArg<bool?>(named, 'userAction');
-        final scope = D4.getOptionalNamedArg<$tom_todo_model_2.TomTodoScope?>(
+        final scope = D4.getOptionalNamedArg<$tom_todo_model_3.TomTodoScope?>(
           named,
           'scope',
         );
@@ -16947,11 +16983,11 @@ BridgedClass _createTomItemBridge() {
           'feedbackSource',
         );
         final filedBy = D4
-            .getOptionalNamedArg<$tom_todo_model_2.TomTodoFiledBy?>(
+            .getOptionalNamedArg<$tom_todo_model_3.TomTodoFiledBy?>(
               named,
               'filedBy',
             );
-        final onDone = D4.getOptionalNamedArg<$tom_todo_model_2.TomTodoOnDone?>(
+        final onDone = D4.getOptionalNamedArg<$tom_todo_model_3.TomTodoOnDone?>(
           named,
           'onDone',
         );
@@ -16971,6 +17007,7 @@ BridgedClass _createTomItemBridge() {
         if (!named.containsKey('itemTypes')) {
           return $tom_todo_model_1.TomItem(
             id: id,
+            ref: ref,
             headline: headline,
             title: title,
             summary: summary,
@@ -17014,6 +17051,7 @@ BridgedClass _createTomItemBridge() {
             container: container,
             people: people,
             mail: mail,
+            issue: issue,
             workflow: workflow,
             decisions: decisions,
             userAction: userAction,
@@ -17042,6 +17080,7 @@ BridgedClass _createTomItemBridge() {
           );
           return $tom_todo_model_1.TomItem(
             id: id,
+            ref: ref,
             headline: headline,
             title: title,
             summary: summary,
@@ -17085,6 +17124,7 @@ BridgedClass _createTomItemBridge() {
             container: container,
             people: people,
             mail: mail,
+            issue: issue,
             workflow: workflow,
             decisions: decisions,
             userAction: userAction,
@@ -17115,6 +17155,8 @@ BridgedClass _createTomItemBridge() {
     getters: {
       'id': (visitor, target) =>
           D4.validateTarget<$tom_todo_model_1.TomItem>(target, 'TomItem').id,
+      'ref': (visitor, target) =>
+          D4.validateTarget<$tom_todo_model_1.TomItem>(target, 'TomItem').ref,
       'itemTypes': (visitor, target) => D4
           .validateTarget<$tom_todo_model_1.TomItem>(target, 'TomItem')
           .itemTypes,
@@ -17226,9 +17268,14 @@ BridgedClass _createTomItemBridge() {
           .people,
       'mail': (visitor, target) =>
           D4.validateTarget<$tom_todo_model_1.TomItem>(target, 'TomItem').mail,
+      'issue': (visitor, target) =>
+          D4.validateTarget<$tom_todo_model_1.TomItem>(target, 'TomItem').issue,
       'workflow': (visitor, target) => D4
           .validateTarget<$tom_todo_model_1.TomItem>(target, 'TomItem')
           .workflow,
+      'isPointer': (visitor, target) => D4
+          .validateTarget<$tom_todo_model_1.TomItem>(target, 'TomItem')
+          .isPointer,
       'title': (visitor, target) =>
           D4.validateTarget<$tom_todo_model_1.TomItem>(target, 'TomItem').title,
       'start': (visitor, target) =>
@@ -17303,6 +17350,9 @@ BridgedClass _createTomItemBridge() {
       'isGroup': (visitor, target) => D4
           .validateTarget<$tom_todo_model_1.TomItem>(target, 'TomItem')
           .isGroup,
+      'hasMembers': (visitor, target) => D4
+          .validateTarget<$tom_todo_model_1.TomItem>(target, 'TomItem')
+          .hasMembers,
       'hasOpenDecision': (visitor, target) => D4
           .validateTarget<$tom_todo_model_1.TomItem>(target, 'TomItem')
           .hasOpenDecision,
@@ -17314,6 +17364,9 @@ BridgedClass _createTomItemBridge() {
           .hashCode,
     },
     setters: {
+      'ref': (visitor, target, value) =>
+          D4.validateTarget<$tom_todo_model_1.TomItem>(target, 'TomItem').ref =
+              D4.extractBridgedArgOrNull<String>(value, 'ref'),
       'itemTypes': (visitor, target, value) =>
           D4
               .validateTarget<$tom_todo_model_1.TomItem>(target, 'TomItem')
@@ -17355,7 +17408,7 @@ BridgedClass _createTomItemBridge() {
       'status': (visitor, target, value) =>
           D4
               .validateTarget<$tom_todo_model_1.TomItem>(target, 'TomItem')
-              .status = D4.extractBridgedArg<$tom_todo_model_2.TomTodoStatus>(
+              .status = D4.extractBridgedArg<$tom_todo_model_3.TomTodoStatus>(
             value,
             'status',
           ),
@@ -17363,7 +17416,7 @@ BridgedClass _createTomItemBridge() {
           D4
               .validateTarget<$tom_todo_model_1.TomItem>(target, 'TomItem')
               .priority = D4
-              .extractBridgedArgOrNull<$tom_todo_model_2.TomTodoPriority>(
+              .extractBridgedArgOrNull<$tom_todo_model_3.TomTodoPriority>(
                 value,
                 'priority',
               ),
@@ -17388,7 +17441,7 @@ BridgedClass _createTomItemBridge() {
           D4
               .validateTarget<$tom_todo_model_1.TomItem>(target, 'TomItem')
               .repeat = D4
-              .extractBridgedArgOrNull<$tom_todo_model_3.TomTodoRepeat>(
+              .extractBridgedArgOrNull<$tom_todo_model_4.TomTodoRepeat>(
                 value,
                 'repeat',
               ),
@@ -17410,7 +17463,7 @@ BridgedClass _createTomItemBridge() {
           D4
               .validateTarget<$tom_todo_model_1.TomItem>(target, 'TomItem')
               .remind = D4
-              .extractBridgedArgOrNull<$tom_todo_model_3.TomTodoRepeat>(
+              .extractBridgedArgOrNull<$tom_todo_model_4.TomTodoRepeat>(
                 value,
                 'remind',
               ),
@@ -17573,6 +17626,14 @@ BridgedClass _createTomItemBridge() {
             value,
             'mail',
           ),
+      'issue': (visitor, target, value) =>
+          D4
+              .validateTarget<$tom_todo_model_1.TomItem>(target, 'TomItem')
+              .issue = D4
+              .extractBridgedArgOrNull<$tom_todo_model_2.TomItemIssue>(
+                value,
+                'issue',
+              ),
       'workflow': (visitor, target, value) =>
           D4
               .validateTarget<$tom_todo_model_1.TomItem>(target, 'TomItem')
@@ -17608,14 +17669,14 @@ BridgedClass _createTomItemBridge() {
       'references': (visitor, target, value) =>
           D4
               .validateTarget<$tom_todo_model_1.TomItem>(target, 'TomItem')
-              .references = D4.coerceList<$tom_todo_model_2.TomTodoReference>(
+              .references = D4.coerceList<$tom_todo_model_3.TomTodoReference>(
             value,
             'references',
           ),
       'decisions': (visitor, target, value) =>
           D4
               .validateTarget<$tom_todo_model_1.TomItem>(target, 'TomItem')
-              .decisions = D4.coerceList<$tom_todo_model_2.TomTodoDecision>(
+              .decisions = D4.coerceList<$tom_todo_model_3.TomTodoDecision>(
             value,
             'decisions',
           ),
@@ -17630,7 +17691,7 @@ BridgedClass _createTomItemBridge() {
           D4
               .validateTarget<$tom_todo_model_1.TomItem>(target, 'TomItem')
               .scope = D4
-              .extractBridgedArgOrNull<$tom_todo_model_2.TomTodoScope>(
+              .extractBridgedArgOrNull<$tom_todo_model_3.TomTodoScope>(
                 value,
                 'scope',
               ),
@@ -17680,7 +17741,7 @@ BridgedClass _createTomItemBridge() {
           D4
               .validateTarget<$tom_todo_model_1.TomItem>(target, 'TomItem')
               .filedBy = D4
-              .extractBridgedArgOrNull<$tom_todo_model_2.TomTodoFiledBy>(
+              .extractBridgedArgOrNull<$tom_todo_model_3.TomTodoFiledBy>(
                 value,
                 'filedBy',
               ),
@@ -17688,7 +17749,7 @@ BridgedClass _createTomItemBridge() {
           D4
               .validateTarget<$tom_todo_model_1.TomItem>(target, 'TomItem')
               .onDone = D4
-              .extractBridgedArgOrNull<$tom_todo_model_2.TomTodoOnDone>(
+              .extractBridgedArgOrNull<$tom_todo_model_3.TomTodoOnDone>(
                 value,
                 'onDone',
               ),
@@ -17820,7 +17881,7 @@ BridgedClass _createTomItemBridge() {
           'TomItem',
         );
         D4.requireMinArgs(positional, 1, 'changeStatus');
-        final next = D4.getRequiredArg<$tom_todo_model_2.TomTodoStatus>(
+        final next = D4.getRequiredArg<$tom_todo_model_3.TomTodoStatus>(
           positional,
           0,
           'next',
@@ -17870,12 +17931,12 @@ BridgedClass _createTomItemBridge() {
           'categories',
         );
         final tags = D4.coerceListOrNull<String>(named['tags'], 'tags');
-        final status = D4.getOptionalNamedArg<$tom_todo_model_2.TomTodoStatus?>(
+        final status = D4.getOptionalNamedArg<$tom_todo_model_3.TomTodoStatus?>(
           named,
           'status',
         );
         final priority = D4
-            .getOptionalNamedArg<$tom_todo_model_2.TomTodoPriority?>(
+            .getOptionalNamedArg<$tom_todo_model_3.TomTodoPriority?>(
               named,
               'priority',
             );
@@ -17888,13 +17949,13 @@ BridgedClass _createTomItemBridge() {
               named['reminders'],
               'reminders',
             );
-        final repeat = D4.getOptionalNamedArg<$tom_todo_model_3.TomTodoRepeat?>(
+        final repeat = D4.getOptionalNamedArg<$tom_todo_model_4.TomTodoRepeat?>(
           named,
           'repeat',
         );
         final nextRepeat = D4.getOptionalNamedArg<String?>(named, 'nextRepeat');
         final repeatCount = D4.getOptionalNamedArg<int?>(named, 'repeatCount');
-        final remind = D4.getOptionalNamedArg<$tom_todo_model_3.TomTodoRepeat?>(
+        final remind = D4.getOptionalNamedArg<$tom_todo_model_4.TomTodoRepeat?>(
           named,
           'remind',
         );
@@ -17967,6 +18028,10 @@ BridgedClass _createTomItemBridge() {
           named,
           'mail',
         );
+        final issue = D4.getOptionalNamedArg<$tom_todo_model_2.TomItemIssue?>(
+          named,
+          'issue',
+        );
         final workflow = D4
             .getOptionalNamedArg<$tom_todo_model_1.TomItemWorkflow?>(
               named,
@@ -18015,6 +18080,7 @@ BridgedClass _createTomItemBridge() {
           container: container,
           people: people,
           mail: mail,
+          issue: issue,
           workflow: workflow,
         );
       },
@@ -18120,7 +18186,7 @@ BridgedClass _createTomItemBridge() {
       },
     },
     constructorSignatures: {
-      '': 'TomItem({required String id, String? headline, String? title, List<String> itemTypes = const [TomTodoItemTypes.todo], String? summary, String? description, List<String> categories = const [], List<String> tags = const [], TomTodoStatus status = TomTodoStatus.notStarted, TomTodoPriority? priority, bool flag = false, DateTime? start, DateTime? due, String? estimate, List<TomItemReminder> reminders = const [], TomTodoRepeat? repeat, String? nextRepeat, int? repeatCount, TomTodoRepeat? remind, String? nextRemind, int? remindCount, DateTime? completedDate, String? completedBy, List<String> dependencies = const [], List<String> blockedBy = const [], List<String> blocking = const [], List<String> blockedUntil = const [], List<String> comprisedOf = const [], List<TomItemAddress> assignees = const [], List<TomItemMembership> memberships = const [], TomItemLinks? links, List<TomTodoReference>? references, String? source, String? notes, DateTime? created, DateTime? updated, String? author, String? editedBy, String? bodyType, Object? body, Map<String, Object?>? presentation, bool template = false, TomItemContainer? container, TomItemPeople? people, TomItemMail? mail, TomItemWorkflow? workflow, List<TomTodoDecision>? decisions, bool? userAction, TomTodoScope? scope, String? executionRole, String? qaRole, String? orchestrationRole, String? bundleId, String? derivedFrom, String? feedbackSource, TomTodoFiledBy? filedBy, TomTodoOnDone? onDone, String? lastAnswer, List<String>? resources, bool? claimHold, bool? claimFree, String? dueReminded, DateTime? archived, DateTime? deleted})',
+      '': 'TomItem({required String id, String? ref, String? headline, String? title, List<String> itemTypes = const [TomTodoItemTypes.todo], String? summary, String? description, List<String> categories = const [], List<String> tags = const [], TomTodoStatus status = TomTodoStatus.notStarted, TomTodoPriority? priority, bool flag = false, DateTime? start, DateTime? due, String? estimate, List<TomItemReminder> reminders = const [], TomTodoRepeat? repeat, String? nextRepeat, int? repeatCount, TomTodoRepeat? remind, String? nextRemind, int? remindCount, DateTime? completedDate, String? completedBy, List<String> dependencies = const [], List<String> blockedBy = const [], List<String> blocking = const [], List<String> blockedUntil = const [], List<String> comprisedOf = const [], List<TomItemAddress> assignees = const [], List<TomItemMembership> memberships = const [], TomItemLinks? links, List<TomTodoReference>? references, String? source, String? notes, DateTime? created, DateTime? updated, String? author, String? editedBy, String? bodyType, Object? body, Map<String, Object?>? presentation, bool template = false, TomItemContainer? container, TomItemPeople? people, TomItemMail? mail, TomItemIssue? issue, TomItemWorkflow? workflow, List<TomTodoDecision>? decisions, bool? userAction, TomTodoScope? scope, String? executionRole, String? qaRole, String? orchestrationRole, String? bundleId, String? derivedFrom, String? feedbackSource, TomTodoFiledBy? filedBy, TomTodoOnDone? onDone, String? lastAnswer, List<String>? resources, bool? claimHold, bool? claimFree, String? dueReminded, DateTime? archived, DateTime? deleted})',
     },
     methodSignatures: {
       'hasStoredType': 'bool hasStoredType(TomItemType type)',
@@ -18135,12 +18201,13 @@ BridgedClass _createTomItemBridge() {
       'check': 'void check()',
       'copy': 'TomItem copy()',
       'copyWith':
-          'TomItem copyWith({String? headline, List<String>? itemTypes, String? summary, String? description, List<String>? categories, List<String>? tags, TomTodoStatus? status, TomTodoPriority? priority, bool? flag, DateTime? start, DateTime? due, String? estimate, List<TomItemReminder>? reminders, TomTodoRepeat? repeat, String? nextRepeat, int? repeatCount, TomTodoRepeat? remind, String? nextRemind, int? remindCount, DateTime? completedDate, String? completedBy, List<String>? dependencies, List<String>? blockedBy, List<String>? blocking, List<String>? blockedUntil, List<String>? comprisedOf, List<TomItemAddress>? assignees, List<TomItemMembership>? memberships, TomItemLinks? links, String? source, String? notes, DateTime? created, DateTime? updated, String? author, String? editedBy, String? bodyType, Object? body, Map<String, Object?>? presentation, bool? template, TomItemContainer? container, TomItemPeople? people, TomItemMail? mail, TomItemWorkflow? workflow})',
+          'TomItem copyWith({String? headline, List<String>? itemTypes, String? summary, String? description, List<String>? categories, List<String>? tags, TomTodoStatus? status, TomTodoPriority? priority, bool? flag, DateTime? start, DateTime? due, String? estimate, List<TomItemReminder>? reminders, TomTodoRepeat? repeat, String? nextRepeat, int? repeatCount, TomTodoRepeat? remind, String? nextRemind, int? remindCount, DateTime? completedDate, String? completedBy, List<String>? dependencies, List<String>? blockedBy, List<String>? blocking, List<String>? blockedUntil, List<String>? comprisedOf, List<TomItemAddress>? assignees, List<TomItemMembership>? memberships, TomItemLinks? links, String? source, String? notes, DateTime? created, DateTime? updated, String? author, String? editedBy, String? bodyType, Object? body, Map<String, Object?>? presentation, bool? template, TomItemContainer? container, TomItemPeople? people, TomItemMail? mail, TomItemIssue? issue, TomItemWorkflow? workflow})',
       'toMap': 'Map<String, Object?> toMap()',
       'toString': 'String toString()',
     },
     getterSignatures: {
       'id': 'String get id',
+      'ref': 'String? get ref',
       'itemTypes': 'List<String> get itemTypes',
       'headline': 'String get headline',
       'summary': 'String? get summary',
@@ -18180,7 +18247,9 @@ BridgedClass _createTomItemBridge() {
       'container': 'TomItemContainer? get container',
       'people': 'TomItemPeople? get people',
       'mail': 'TomItemMail? get mail',
+      'issue': 'TomItemIssue? get issue',
       'workflow': 'TomItemWorkflow? get workflow',
+      'isPointer': 'bool get isPointer',
       'title': 'String get title',
       'start': 'DateTime? get start',
       'due': 'DateTime? get due',
@@ -18207,11 +18276,13 @@ BridgedClass _createTomItemBridge() {
       'isRepeated': 'bool get isRepeated',
       'isDone': 'bool get isDone',
       'isGroup': 'bool get isGroup',
+      'hasMembers': 'bool get hasMembers',
       'hasOpenDecision': 'bool get hasOpenDecision',
       'hasBlocker': 'bool get hasBlocker',
       'hashCode': 'int get hashCode',
     },
     setterSignatures: {
+      'ref': 'set ref(dynamic value)',
       'itemTypes': 'set itemTypes(dynamic value)',
       'headline': 'set headline(dynamic value)',
       'summary': 'set summary(dynamic value)',
@@ -18251,6 +18322,7 @@ BridgedClass _createTomItemBridge() {
       'container': 'set container(dynamic value)',
       'people': 'set people(dynamic value)',
       'mail': 'set mail(dynamic value)',
+      'issue': 'set issue(dynamic value)',
       'workflow': 'set workflow(dynamic value)',
       'title': 'set title(String value)',
       'start': 'set start(DateTime? value)',
@@ -18302,9 +18374,9 @@ BridgedClass _createTomItemBridge() {
 
 BridgedClass _createTomTodoDecisionBridge() {
   return BridgedClass(
-    nativeType: $tom_todo_model_2.TomTodoDecision,
+    nativeType: $tom_todo_model_3.TomTodoDecision,
     name: 'TomTodoDecision',
-    isAssignable: (v) => v is $tom_todo_model_2.TomTodoDecision,
+    isAssignable: (v) => v is $tom_todo_model_3.TomTodoDecision,
     constructors: {
       '': (visitor, positional, named) {
         final summary = D4.getRequiredNamedArg<String>(
@@ -18318,7 +18390,7 @@ BridgedClass _createTomTodoDecisionBridge() {
           'TomTodoDecision',
         );
         final decision = D4.getOptionalNamedArg<String?>(named, 'decision');
-        return $tom_todo_model_2.TomTodoDecision(
+        return $tom_todo_model_3.TomTodoDecision(
           summary: summary,
           decisionNeeded: decisionNeeded,
           decision: decision,
@@ -18327,25 +18399,25 @@ BridgedClass _createTomTodoDecisionBridge() {
     },
     getters: {
       'summary': (visitor, target) => D4
-          .validateTarget<$tom_todo_model_2.TomTodoDecision>(
+          .validateTarget<$tom_todo_model_3.TomTodoDecision>(
             target,
             'TomTodoDecision',
           )
           .summary,
       'decisionNeeded': (visitor, target) => D4
-          .validateTarget<$tom_todo_model_2.TomTodoDecision>(
+          .validateTarget<$tom_todo_model_3.TomTodoDecision>(
             target,
             'TomTodoDecision',
           )
           .decisionNeeded,
       'decision': (visitor, target) => D4
-          .validateTarget<$tom_todo_model_2.TomTodoDecision>(
+          .validateTarget<$tom_todo_model_3.TomTodoDecision>(
             target,
             'TomTodoDecision',
           )
           .decision,
       'isOpen': (visitor, target) => D4
-          .validateTarget<$tom_todo_model_2.TomTodoDecision>(
+          .validateTarget<$tom_todo_model_3.TomTodoDecision>(
             target,
             'TomTodoDecision',
           )
@@ -18354,7 +18426,7 @@ BridgedClass _createTomTodoDecisionBridge() {
     setters: {
       'summary': (visitor, target, value) =>
           D4
-              .validateTarget<$tom_todo_model_2.TomTodoDecision>(
+              .validateTarget<$tom_todo_model_3.TomTodoDecision>(
                 target,
                 'TomTodoDecision',
               )
@@ -18364,7 +18436,7 @@ BridgedClass _createTomTodoDecisionBridge() {
           ),
       'decisionNeeded': (visitor, target, value) =>
           D4
-              .validateTarget<$tom_todo_model_2.TomTodoDecision>(
+              .validateTarget<$tom_todo_model_3.TomTodoDecision>(
                 target,
                 'TomTodoDecision',
               )
@@ -18374,7 +18446,7 @@ BridgedClass _createTomTodoDecisionBridge() {
           ),
       'decision': (visitor, target, value) =>
           D4
-              .validateTarget<$tom_todo_model_2.TomTodoDecision>(
+              .validateTarget<$tom_todo_model_3.TomTodoDecision>(
                 target,
                 'TomTodoDecision',
               )
@@ -18385,14 +18457,14 @@ BridgedClass _createTomTodoDecisionBridge() {
     },
     methods: {
       'copy': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$tom_todo_model_2.TomTodoDecision>(
+        final t = D4.validateTarget<$tom_todo_model_3.TomTodoDecision>(
           target,
           'TomTodoDecision',
         );
         return t.copy();
       },
       'toMap': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$tom_todo_model_2.TomTodoDecision>(
+        final t = D4.validateTarget<$tom_todo_model_3.TomTodoDecision>(
           target,
           'TomTodoDecision',
         );
@@ -18403,7 +18475,7 @@ BridgedClass _createTomTodoDecisionBridge() {
       'fromMap': (visitor, positional, named, typeArgs) {
         D4.requireMinArgs(positional, 1, 'fromMap');
         final map = D4.getRequiredArg<Map>(positional, 0, 'map', 'fromMap');
-        return $tom_todo_model_2.TomTodoDecision.fromMap(map);
+        return $tom_todo_model_3.TomTodoDecision.fromMap(map);
       },
     },
     constructorSignatures: {
@@ -18434,9 +18506,9 @@ BridgedClass _createTomTodoDecisionBridge() {
 
 BridgedClass _createTomTodoScopeBridge() {
   return BridgedClass(
-    nativeType: $tom_todo_model_2.TomTodoScope,
+    nativeType: $tom_todo_model_3.TomTodoScope,
     name: 'TomTodoScope',
-    isAssignable: (v) => v is $tom_todo_model_2.TomTodoScope,
+    isAssignable: (v) => v is $tom_todo_model_3.TomTodoScope,
     constructors: {
       '': (visitor, positional, named) {
         final project = D4.getOptionalNamedArg<String?>(named, 'project');
@@ -18450,7 +18522,7 @@ BridgedClass _createTomTodoScopeBridge() {
             ? D4.coerceList<String>(named['files'], 'files')
             : const <String>[];
         final path = D4.getOptionalNamedArg<String?>(named, 'path');
-        return $tom_todo_model_2.TomTodoScope(
+        return $tom_todo_model_3.TomTodoScope(
           project: project,
           projects: projects,
           module: module,
@@ -18462,43 +18534,43 @@ BridgedClass _createTomTodoScopeBridge() {
     },
     getters: {
       'project': (visitor, target) => D4
-          .validateTarget<$tom_todo_model_2.TomTodoScope>(
+          .validateTarget<$tom_todo_model_3.TomTodoScope>(
             target,
             'TomTodoScope',
           )
           .project,
       'projects': (visitor, target) => D4
-          .validateTarget<$tom_todo_model_2.TomTodoScope>(
+          .validateTarget<$tom_todo_model_3.TomTodoScope>(
             target,
             'TomTodoScope',
           )
           .projects,
       'module': (visitor, target) => D4
-          .validateTarget<$tom_todo_model_2.TomTodoScope>(
+          .validateTarget<$tom_todo_model_3.TomTodoScope>(
             target,
             'TomTodoScope',
           )
           .module,
       'area': (visitor, target) => D4
-          .validateTarget<$tom_todo_model_2.TomTodoScope>(
+          .validateTarget<$tom_todo_model_3.TomTodoScope>(
             target,
             'TomTodoScope',
           )
           .area,
       'files': (visitor, target) => D4
-          .validateTarget<$tom_todo_model_2.TomTodoScope>(
+          .validateTarget<$tom_todo_model_3.TomTodoScope>(
             target,
             'TomTodoScope',
           )
           .files,
       'path': (visitor, target) => D4
-          .validateTarget<$tom_todo_model_2.TomTodoScope>(
+          .validateTarget<$tom_todo_model_3.TomTodoScope>(
             target,
             'TomTodoScope',
           )
           .path,
       'isEmpty': (visitor, target) => D4
-          .validateTarget<$tom_todo_model_2.TomTodoScope>(
+          .validateTarget<$tom_todo_model_3.TomTodoScope>(
             target,
             'TomTodoScope',
           )
@@ -18507,7 +18579,7 @@ BridgedClass _createTomTodoScopeBridge() {
     setters: {
       'project': (visitor, target, value) =>
           D4
-              .validateTarget<$tom_todo_model_2.TomTodoScope>(
+              .validateTarget<$tom_todo_model_3.TomTodoScope>(
                 target,
                 'TomTodoScope',
               )
@@ -18517,7 +18589,7 @@ BridgedClass _createTomTodoScopeBridge() {
           ),
       'projects': (visitor, target, value) =>
           D4
-              .validateTarget<$tom_todo_model_2.TomTodoScope>(
+              .validateTarget<$tom_todo_model_3.TomTodoScope>(
                 target,
                 'TomTodoScope',
               )
@@ -18527,7 +18599,7 @@ BridgedClass _createTomTodoScopeBridge() {
           ),
       'module': (visitor, target, value) =>
           D4
-              .validateTarget<$tom_todo_model_2.TomTodoScope>(
+              .validateTarget<$tom_todo_model_3.TomTodoScope>(
                 target,
                 'TomTodoScope',
               )
@@ -18537,7 +18609,7 @@ BridgedClass _createTomTodoScopeBridge() {
           ),
       'area': (visitor, target, value) =>
           D4
-              .validateTarget<$tom_todo_model_2.TomTodoScope>(
+              .validateTarget<$tom_todo_model_3.TomTodoScope>(
                 target,
                 'TomTodoScope',
               )
@@ -18547,7 +18619,7 @@ BridgedClass _createTomTodoScopeBridge() {
           ),
       'files': (visitor, target, value) =>
           D4
-              .validateTarget<$tom_todo_model_2.TomTodoScope>(
+              .validateTarget<$tom_todo_model_3.TomTodoScope>(
                 target,
                 'TomTodoScope',
               )
@@ -18557,7 +18629,7 @@ BridgedClass _createTomTodoScopeBridge() {
           ),
       'path': (visitor, target, value) =>
           D4
-              .validateTarget<$tom_todo_model_2.TomTodoScope>(
+              .validateTarget<$tom_todo_model_3.TomTodoScope>(
                 target,
                 'TomTodoScope',
               )
@@ -18568,14 +18640,14 @@ BridgedClass _createTomTodoScopeBridge() {
     },
     methods: {
       'copy': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$tom_todo_model_2.TomTodoScope>(
+        final t = D4.validateTarget<$tom_todo_model_3.TomTodoScope>(
           target,
           'TomTodoScope',
         );
         return t.copy();
       },
       'toMap': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$tom_todo_model_2.TomTodoScope>(
+        final t = D4.validateTarget<$tom_todo_model_3.TomTodoScope>(
           target,
           'TomTodoScope',
         );
@@ -18586,7 +18658,7 @@ BridgedClass _createTomTodoScopeBridge() {
       'fromMap': (visitor, positional, named, typeArgs) {
         D4.requireMinArgs(positional, 1, 'fromMap');
         final map = D4.getRequiredArg<Map>(positional, 0, 'map', 'fromMap');
-        return $tom_todo_model_2.TomTodoScope.fromMap(map);
+        return $tom_todo_model_3.TomTodoScope.fromMap(map);
       },
     },
     constructorSignatures: {
@@ -18623,9 +18695,9 @@ BridgedClass _createTomTodoScopeBridge() {
 
 BridgedClass _createTomTodoReferenceBridge() {
   return BridgedClass(
-    nativeType: $tom_todo_model_2.TomTodoReference,
+    nativeType: $tom_todo_model_3.TomTodoReference,
     name: 'TomTodoReference',
-    isAssignable: (v) => v is $tom_todo_model_2.TomTodoReference,
+    isAssignable: (v) => v is $tom_todo_model_3.TomTodoReference,
     constructors: {
       '': (visitor, positional, named) {
         final type = D4.getOptionalNamedArg<String?>(named, 'type');
@@ -18636,7 +18708,7 @@ BridgedClass _createTomTodoReferenceBridge() {
           'description',
         );
         final lines = D4.getOptionalNamedArg<String?>(named, 'lines');
-        return $tom_todo_model_2.TomTodoReference(
+        return $tom_todo_model_3.TomTodoReference(
           type: type,
           path: path,
           url: url,
@@ -18647,37 +18719,37 @@ BridgedClass _createTomTodoReferenceBridge() {
     },
     getters: {
       'type': (visitor, target) => D4
-          .validateTarget<$tom_todo_model_2.TomTodoReference>(
+          .validateTarget<$tom_todo_model_3.TomTodoReference>(
             target,
             'TomTodoReference',
           )
           .type,
       'path': (visitor, target) => D4
-          .validateTarget<$tom_todo_model_2.TomTodoReference>(
+          .validateTarget<$tom_todo_model_3.TomTodoReference>(
             target,
             'TomTodoReference',
           )
           .path,
       'url': (visitor, target) => D4
-          .validateTarget<$tom_todo_model_2.TomTodoReference>(
+          .validateTarget<$tom_todo_model_3.TomTodoReference>(
             target,
             'TomTodoReference',
           )
           .url,
       'description': (visitor, target) => D4
-          .validateTarget<$tom_todo_model_2.TomTodoReference>(
+          .validateTarget<$tom_todo_model_3.TomTodoReference>(
             target,
             'TomTodoReference',
           )
           .description,
       'lines': (visitor, target) => D4
-          .validateTarget<$tom_todo_model_2.TomTodoReference>(
+          .validateTarget<$tom_todo_model_3.TomTodoReference>(
             target,
             'TomTodoReference',
           )
           .lines,
       'hashCode': (visitor, target) => D4
-          .validateTarget<$tom_todo_model_2.TomTodoReference>(
+          .validateTarget<$tom_todo_model_3.TomTodoReference>(
             target,
             'TomTodoReference',
           )
@@ -18685,14 +18757,14 @@ BridgedClass _createTomTodoReferenceBridge() {
     },
     methods: {
       'toMap': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$tom_todo_model_2.TomTodoReference>(
+        final t = D4.validateTarget<$tom_todo_model_3.TomTodoReference>(
           target,
           'TomTodoReference',
         );
         return t.toMap();
       },
       '==': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$tom_todo_model_2.TomTodoReference>(
+        final t = D4.validateTarget<$tom_todo_model_3.TomTodoReference>(
           target,
           'TomTodoReference',
         );
@@ -18711,7 +18783,7 @@ BridgedClass _createTomTodoReferenceBridge() {
       'fromMap': (visitor, positional, named, typeArgs) {
         D4.requireMinArgs(positional, 1, 'fromMap');
         final map = D4.getRequiredArg<Map>(positional, 0, 'map', 'fromMap');
-        return $tom_todo_model_2.TomTodoReference.fromMap(map);
+        return $tom_todo_model_3.TomTodoReference.fromMap(map);
       },
     },
     constructorSignatures: {
@@ -18736,13 +18808,13 @@ BridgedClass _createTomTodoReferenceBridge() {
 
 BridgedClass _createTomTodoRepeatBridge() {
   return BridgedClass(
-    nativeType: $tom_todo_model_3.TomTodoRepeat,
+    nativeType: $tom_todo_model_4.TomTodoRepeat,
     name: 'TomTodoRepeat',
-    isAssignable: (v) => v is $tom_todo_model_3.TomTodoRepeat,
+    isAssignable: (v) => v is $tom_todo_model_4.TomTodoRepeat,
     constructors: {
       '': (visitor, positional, named) {
         final rule = D4
-            .getRequiredNamedArg<$tom_todo_model_3.TomTodoRepeatRule>(
+            .getRequiredNamedArg<$tom_todo_model_4.TomTodoRepeatRule>(
               named,
               'rule',
               'TomTodoRepeat',
@@ -18766,7 +18838,7 @@ BridgedClass _createTomTodoRepeatBridge() {
         final time = D4.getOptionalNamedArg<String?>(named, 'time');
         final until = D4.getOptionalNamedArg<String?>(named, 'until');
         final count = D4.getOptionalNamedArg<int?>(named, 'count');
-        return $tom_todo_model_3.TomTodoRepeat(
+        return $tom_todo_model_4.TomTodoRepeat(
           rule: rule,
           every: every,
           unit: unit,
@@ -18785,79 +18857,79 @@ BridgedClass _createTomTodoRepeatBridge() {
     },
     getters: {
       'rule': (visitor, target) => D4
-          .validateTarget<$tom_todo_model_3.TomTodoRepeat>(
+          .validateTarget<$tom_todo_model_4.TomTodoRepeat>(
             target,
             'TomTodoRepeat',
           )
           .rule,
       'every': (visitor, target) => D4
-          .validateTarget<$tom_todo_model_3.TomTodoRepeat>(
+          .validateTarget<$tom_todo_model_4.TomTodoRepeat>(
             target,
             'TomTodoRepeat',
           )
           .every,
       'unit': (visitor, target) => D4
-          .validateTarget<$tom_todo_model_3.TomTodoRepeat>(
+          .validateTarget<$tom_todo_model_4.TomTodoRepeat>(
             target,
             'TomTodoRepeat',
           )
           .unit,
       'weekdays': (visitor, target) => D4
-          .validateTarget<$tom_todo_model_3.TomTodoRepeat>(
+          .validateTarget<$tom_todo_model_4.TomTodoRepeat>(
             target,
             'TomTodoRepeat',
           )
           .weekdays,
       'day': (visitor, target) => D4
-          .validateTarget<$tom_todo_model_3.TomTodoRepeat>(
+          .validateTarget<$tom_todo_model_4.TomTodoRepeat>(
             target,
             'TomTodoRepeat',
           )
           .day,
       'lastDay': (visitor, target) => D4
-          .validateTarget<$tom_todo_model_3.TomTodoRepeat>(
+          .validateTarget<$tom_todo_model_4.TomTodoRepeat>(
             target,
             'TomTodoRepeat',
           )
           .lastDay,
       'nth': (visitor, target) => D4
-          .validateTarget<$tom_todo_model_3.TomTodoRepeat>(
+          .validateTarget<$tom_todo_model_4.TomTodoRepeat>(
             target,
             'TomTodoRepeat',
           )
           .nth,
       'weekday': (visitor, target) => D4
-          .validateTarget<$tom_todo_model_3.TomTodoRepeat>(
+          .validateTarget<$tom_todo_model_4.TomTodoRepeat>(
             target,
             'TomTodoRepeat',
           )
           .weekday,
       'workingDay': (visitor, target) => D4
-          .validateTarget<$tom_todo_model_3.TomTodoRepeat>(
+          .validateTarget<$tom_todo_model_4.TomTodoRepeat>(
             target,
             'TomTodoRepeat',
           )
           .workingDay,
       'month': (visitor, target) => D4
-          .validateTarget<$tom_todo_model_3.TomTodoRepeat>(
+          .validateTarget<$tom_todo_model_4.TomTodoRepeat>(
             target,
             'TomTodoRepeat',
           )
           .month,
       'time': (visitor, target) => D4
-          .validateTarget<$tom_todo_model_3.TomTodoRepeat>(
+          .validateTarget<$tom_todo_model_4.TomTodoRepeat>(
             target,
             'TomTodoRepeat',
           )
           .time,
       'until': (visitor, target) => D4
-          .validateTarget<$tom_todo_model_3.TomTodoRepeat>(
+          .validateTarget<$tom_todo_model_4.TomTodoRepeat>(
             target,
             'TomTodoRepeat',
           )
           .until,
       'count': (visitor, target) => D4
-          .validateTarget<$tom_todo_model_3.TomTodoRepeat>(
+          .validateTarget<$tom_todo_model_4.TomTodoRepeat>(
             target,
             'TomTodoRepeat',
           )
@@ -18866,17 +18938,17 @@ BridgedClass _createTomTodoRepeatBridge() {
     setters: {
       'rule': (visitor, target, value) =>
           D4
-              .validateTarget<$tom_todo_model_3.TomTodoRepeat>(
+              .validateTarget<$tom_todo_model_4.TomTodoRepeat>(
                 target,
                 'TomTodoRepeat',
               )
-              .rule = D4.extractBridgedArg<$tom_todo_model_3.TomTodoRepeatRule>(
+              .rule = D4.extractBridgedArg<$tom_todo_model_4.TomTodoRepeatRule>(
             value,
             'rule',
           ),
       'every': (visitor, target, value) =>
           D4
-              .validateTarget<$tom_todo_model_3.TomTodoRepeat>(
+              .validateTarget<$tom_todo_model_4.TomTodoRepeat>(
                 target,
                 'TomTodoRepeat',
               )
@@ -18886,7 +18958,7 @@ BridgedClass _createTomTodoRepeatBridge() {
           ),
       'unit': (visitor, target, value) =>
           D4
-              .validateTarget<$tom_todo_model_3.TomTodoRepeat>(
+              .validateTarget<$tom_todo_model_4.TomTodoRepeat>(
                 target,
                 'TomTodoRepeat',
               )
@@ -18896,7 +18968,7 @@ BridgedClass _createTomTodoRepeatBridge() {
           ),
       'weekdays': (visitor, target, value) =>
           D4
-              .validateTarget<$tom_todo_model_3.TomTodoRepeat>(
+              .validateTarget<$tom_todo_model_4.TomTodoRepeat>(
                 target,
                 'TomTodoRepeat',
               )
@@ -18906,7 +18978,7 @@ BridgedClass _createTomTodoRepeatBridge() {
           ),
       'day': (visitor, target, value) =>
           D4
-              .validateTarget<$tom_todo_model_3.TomTodoRepeat>(
+              .validateTarget<$tom_todo_model_4.TomTodoRepeat>(
                 target,
                 'TomTodoRepeat',
               )
@@ -18916,7 +18988,7 @@ BridgedClass _createTomTodoRepeatBridge() {
           ),
       'lastDay': (visitor, target, value) =>
           D4
-              .validateTarget<$tom_todo_model_3.TomTodoRepeat>(
+              .validateTarget<$tom_todo_model_4.TomTodoRepeat>(
                 target,
                 'TomTodoRepeat',
               )
@@ -18926,7 +18998,7 @@ BridgedClass _createTomTodoRepeatBridge() {
           ),
       'nth': (visitor, target, value) =>
           D4
-              .validateTarget<$tom_todo_model_3.TomTodoRepeat>(
+              .validateTarget<$tom_todo_model_4.TomTodoRepeat>(
                 target,
                 'TomTodoRepeat',
               )
@@ -18936,7 +19008,7 @@ BridgedClass _createTomTodoRepeatBridge() {
           ),
       'weekday': (visitor, target, value) =>
           D4
-              .validateTarget<$tom_todo_model_3.TomTodoRepeat>(
+              .validateTarget<$tom_todo_model_4.TomTodoRepeat>(
                 target,
                 'TomTodoRepeat',
               )
@@ -18946,7 +19018,7 @@ BridgedClass _createTomTodoRepeatBridge() {
           ),
       'workingDay': (visitor, target, value) =>
           D4
-              .validateTarget<$tom_todo_model_3.TomTodoRepeat>(
+              .validateTarget<$tom_todo_model_4.TomTodoRepeat>(
                 target,
                 'TomTodoRepeat',
               )
@@ -18956,7 +19028,7 @@ BridgedClass _createTomTodoRepeatBridge() {
           ),
       'month': (visitor, target, value) =>
           D4
-              .validateTarget<$tom_todo_model_3.TomTodoRepeat>(
+              .validateTarget<$tom_todo_model_4.TomTodoRepeat>(
                 target,
                 'TomTodoRepeat',
               )
@@ -18966,7 +19038,7 @@ BridgedClass _createTomTodoRepeatBridge() {
           ),
       'time': (visitor, target, value) =>
           D4
-              .validateTarget<$tom_todo_model_3.TomTodoRepeat>(
+              .validateTarget<$tom_todo_model_4.TomTodoRepeat>(
                 target,
                 'TomTodoRepeat',
               )
@@ -18976,7 +19048,7 @@ BridgedClass _createTomTodoRepeatBridge() {
           ),
       'until': (visitor, target, value) =>
           D4
-              .validateTarget<$tom_todo_model_3.TomTodoRepeat>(
+              .validateTarget<$tom_todo_model_4.TomTodoRepeat>(
                 target,
                 'TomTodoRepeat',
               )
@@ -18986,7 +19058,7 @@ BridgedClass _createTomTodoRepeatBridge() {
           ),
       'count': (visitor, target, value) =>
           D4
-              .validateTarget<$tom_todo_model_3.TomTodoRepeat>(
+              .validateTarget<$tom_todo_model_4.TomTodoRepeat>(
                 target,
                 'TomTodoRepeat',
               )
@@ -18997,7 +19069,7 @@ BridgedClass _createTomTodoRepeatBridge() {
     },
     methods: {
       'check': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$tom_todo_model_3.TomTodoRepeat>(
+        final t = D4.validateTarget<$tom_todo_model_4.TomTodoRepeat>(
           target,
           'TomTodoRepeat',
         );
@@ -19005,14 +19077,14 @@ BridgedClass _createTomTodoRepeatBridge() {
         return null;
       },
       'toMap': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$tom_todo_model_3.TomTodoRepeat>(
+        final t = D4.validateTarget<$tom_todo_model_4.TomTodoRepeat>(
           target,
           'TomTodoRepeat',
         );
         return t.toMap();
       },
       'copy': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$tom_todo_model_3.TomTodoRepeat>(
+        final t = D4.validateTarget<$tom_todo_model_4.TomTodoRepeat>(
           target,
           'TomTodoRepeat',
         );
@@ -19020,16 +19092,16 @@ BridgedClass _createTomTodoRepeatBridge() {
       },
     },
     staticGetters: {
-      'weekdayNames': (visitor) => $tom_todo_model_3.TomTodoRepeat.weekdayNames,
-      'units': (visitor) => $tom_todo_model_3.TomTodoRepeat.units,
-      'fields': (visitor) => $tom_todo_model_3.TomTodoRepeat.fields,
-      'nextRepeatRe': (visitor) => $tom_todo_model_3.TomTodoRepeat.nextRepeatRe,
+      'weekdayNames': (visitor) => $tom_todo_model_4.TomTodoRepeat.weekdayNames,
+      'units': (visitor) => $tom_todo_model_4.TomTodoRepeat.units,
+      'fields': (visitor) => $tom_todo_model_4.TomTodoRepeat.fields,
+      'nextRepeatRe': (visitor) => $tom_todo_model_4.TomTodoRepeat.nextRepeatRe,
     },
     staticMethods: {
       'fromMap': (visitor, positional, named, typeArgs) {
         D4.requireMinArgs(positional, 1, 'fromMap');
         final map = D4.getRequiredArg<Map>(positional, 0, 'map', 'fromMap');
-        return $tom_todo_model_3.TomTodoRepeat.fromMap(map);
+        return $tom_todo_model_4.TomTodoRepeat.fromMap(map);
       },
     },
     constructorSignatures: {

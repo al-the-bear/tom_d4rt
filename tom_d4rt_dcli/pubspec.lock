@@ -637,18 +637,18 @@ packages:
     dependency: "direct main"
     description:
       name: tom_todo_model
-      sha256: "7c4f72631e1f915c4dd3f1baac970cb440d24a92b18575e0bc7cc4820c4eaa7c"
+      sha256: f13c583e619e7ce40e55fdcd5446b6615241c379197e5785f1ababc8f29dc0f9
       url: "https://pub.dev"
     source: hosted
-    version: "6.1.0"
+    version: "7.0.0"
   tom_vscode_scripting_api:
     dependency: "direct main"
     description:
       name: tom_vscode_scripting_api
-      sha256: cc5294cfd299452c606fe08ee2dc8c9b103b752cb11422d8f907673df3060709
+      sha256: d727dccffa8addb6932b44c05b39da57aa889acdb49d34ab4531899a4a89867e
       url: "https://pub.dev"
     source: hosted
-    version: "9.0.1"
+    version: "9.1.0"
   typed_data:
     dependency: transitive
     description:

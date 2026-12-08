@@ -1,4 +1,4 @@
-// Generated: 2026-12-07T04:24:23.657925 by tom_d4rt_generator 1.72.0
+// Generated: 2026-12-08T06:45:12.094552 by tom_d4rt_generator 1.72.0
 /// D4rt Bridges for tom_dcli_exec
 library;
 
