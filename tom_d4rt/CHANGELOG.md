@@ -1,3 +1,5 @@
+# Changelog
+
 ## 1.289.0
 
 ### Added — where an extension's type arguments came from (ghissues93, GitHub #18)
@@ -486,7 +488,7 @@ was a native `_Map<Object?, Object?>`, so its `runtimeType` said so, an empty
 `<String>[]` passed `is List<int>` (an empty collection passed every element
 check), `<String>[] as List<int>` succeeded, and an extension's `K` bound
 `dynamic` on `<String, int>{}.keyKind()` where Dart binds `String` (GitHub
-#18's `MapJsonExtension.toJson()` answered `[]` for an empty
+\#18's `MapJsonExtension.toJson()` answered `[]` for an empty
 `<String, int>{}`; Dart answers `{}`).
 
 The collection stays the native object it was - bridged code receives what
@@ -2421,9 +2423,11 @@ and that name sat on the **Stream** bridge's `nativeNames`, where it had been
 since the repository's first commit. The analyzer-free line resolves a bare
 native by its runtime name alone, so
 
-    final t = StreamTransformer<num, num>.fromHandlers(handleData: ...);
-    t.cast<int, int>();   // type '_StreamHandlerTransformer<...>' is not a
-                          // subtype of type 'Stream<dynamic>' in type cast
+```dart
+final t = StreamTransformer<num, num>.fromHandlers(handleData: ...);
+t.cast<int, int>();   // type '_StreamHandlerTransformer<...>' is not a
+                      // subtype of type 'Stream<dynamic>' in type cast
+```
 
 The reference line escaped through static types. It surfaced once scd98 made a
 bridged constructor return the bare native, and the pre-publish pass found it.
@@ -2444,8 +2448,10 @@ Name resolution: yes — it changes which bridge four native StreamTransformer t
 A call through a variable fell through to `return calleeValue` whenever the
 value was non-null and not a function, so
 
-    var n = 3;
-    n();        // returned 3
+```dart
+var n = 3;
+n();        // returned 3
+```
 
 and the same for any object. Dart rejects the call; the interpreter now throws
 `'n' (type: int) is not callable ...`. The fallthrough had already hidden two
@@ -2467,8 +2473,10 @@ claims say so. Indexing, a binary operator, both assignment forms (through a
 prefixed identifier and through a property access) and a call now append the
 same clause, e.g.
 
-    Unsupported target for indexing: Zqwx. No bridge claims this type: no
-    bridged class is registered for the native type Zqwx, ...
+```text
+Unsupported target for indexing: Zqwx. No bridge claims this type: no
+bridged class is registered for the native type Zqwx, ...
+```
 
 Message only, on paths that were already throwing, with the exception types
 unchanged. `toString()` on such an object still does not throw: every Dart
@@ -2488,9 +2496,11 @@ meant proximity beat precision.
 Under the lazy-bridge substrate the Flutter bridges sit in the child frame and
 the stdlib bridges in the warm parent, so:
 
-    const <String>{'shiftLeft'}   // an UnmodifiableSetView at runtime
-    Widget keyRow(String label, Set<String> mods, String hint) { ... }
-    // type 'View<String>' is not a subtype of type 'Set<String>' of 'mods'
+```dart
+const <String>{'shiftLeft'}   // an UnmodifiableSetView at runtime
+Widget keyRow(String label, Set<String> mods, String hint) { ... }
+// type 'View<String>' is not a subtype of type 'Set<String>' of 'mods'
+```
 
 `UnmodifiableSetView` is named outright in the stdlib `Set` bridge's
 `nativeNames`. It resolved to Flutter's `View` WIDGET because `View` is the
@@ -2526,7 +2536,9 @@ the script's own class was rejected. That repair reads ONE value.
 A COLLECTION of them was still refused, and this is where the corpus actually
 is — a script that builds widgets builds LISTS of them:
 
-    type 'List<StatelessWidget>' is not a subtype of type 'List<_A11yNote>'
+```text
+type 'List<StatelessWidget>' is not a subtype of type 'List<_A11yNote>'
+```
 
 with every element individually bindable. The rejection came from the applied
 type-argument check (SCD92), which derives the collection's arguments from
@@ -2651,7 +2663,9 @@ measurement. The narrowing itself shipped in 1.108.0 / 0.95.0.
 
 ### Fixed — a `return` or an invocation with several awaits evaluated each of them twice (sce139)
 
-    Future<int> f() async => (await next()) + (await next());   // was: 4, not 3
+```dart
+Future<int> f() async => (await next()) + (await next());   // was: 4, not 3
+```
 
 `next()` increments a counter, so the wrong answer and the wrong call count are
 the same defect seen twice. The resumption branches for a return statement and
@@ -2678,7 +2692,9 @@ inside `_determineNextNodeAfterAwait` — set `lastAwaitResult`, return null —
 bypasses the state machine's `ReturnException` handler, and with it the jump
 into an enclosing `finally`:
 
-    try { return "${await f()}"; } finally { cleanup(); }   // cleanup never ran
+```dart
+try { return "${await f()}"; } finally { cleanup(); }   // cleanup never ran
+```
 
 One await is enough for that one, so it was never a counting problem. Re-running
 the statement makes `visitReturnStatement` throw for real, and the handler
@@ -2692,14 +2708,15 @@ loop would restart the construct, so those keep the local re-evaluation.
 Name resolution: no — which names bind to what is untouched; the change is
 which party evaluates an already-parsed statement, and how many times.
 
-
 ## 1.174.0
 
 ### Fixed — a generic bound written through a type alias threw (sce130)
 
-    typedef N = num;
-    T pick<T extends N>(T v) => v;
-    main() => pick(3);          // was: Undefined variable: N
+```dart
+typedef N = num;
+T pick<T extends N>(T v) => v;
+main() => pick(3);          // was: Undefined variable: N
+```
 
 A legal program that did not run. The direct form, `T pick<T extends num>`,
 always worked, so the fault was alias-specific: type-parameter bounds are
@@ -2721,10 +2738,10 @@ So pass 1 is lenient now and pass 2 is not. Nothing is lost by that, because
 pass 2 REBUILDS the function from its declaration after the alias fixpoint has
 run, and that build is authoritative:
 
-  - an alias bound resolves and IS ENFORCED — `pick<String>('a')` still reports
-    `does not satisfy bound 'num'` (F-SCD100-12);
-  - a genuinely undefined bound still stops the program before `main` runs
-    (F-SCD100-15).
+- an alias bound resolves and IS ENFORCED — `pick<String>('a')` still reports
+  `does not satisfy bound 'num'` (F-SCD100-12);
+- a genuinely undefined bound still stops the program before `main` runs
+  (F-SCD100-15).
 
 That second point is why leniency alone would have been a retreat rather than a
 fix, and it is checked rather than asserted.
@@ -2732,12 +2749,12 @@ fix, and it is checked rather than asserted.
 A CLASS NEEDED TWO MORE TOUCHES, because a class is populated in place and its
 bounds are never re-extracted:
 
-  - the alias fixpoint now runs BEFORE the class pass as well as before the
-    function pass — in `d4rt_base.dart` AND in `module_loader.dart`, which are
-    separate entry points into the same ordering, a trap that file already
-    warned about and that the test suite caught;
-  - `InterpretedClass.resolveDeferredTypeParameterBounds` repairs a bound pass
-    1 had to skip, and throws there if it still does not resolve.
+- the alias fixpoint now runs BEFORE the class pass as well as before the
+  function pass — in `d4rt_base.dart` AND in `module_loader.dart`, which are
+  separate entry points into the same ordering, a trap that file already
+  warned about and that the test suite caught;
+- `InterpretedClass.resolveDeferredTypeParameterBounds` repairs a bound pass
+  1 had to skip, and throws there if it still does not resolve.
 
 AND A THIRD ENTRY POINT HAD NO ALIAS PHASE AT ALL. `AstModuleLoader` — the
 analyzer-free line's module loader — was never given one when SCD100 added the
@@ -2776,9 +2793,11 @@ inhabits every nullable type, so a collection of nothing but nulls constrains
 its element type exactly as little as a collection of nothing does — but it
 derives `Null` rather than nothing, and `Null` was then compared literally:
 
-    int f(List<String?> xs) => xs.length;
-    f(List<String?>.filled(3, null));
-    // was: type 'List<Null>' is not a subtype of type 'List<String>' of 'xs'
+```dart
+int f(List<String?> xs) => xs.length;
+f(List<String?>.filled(3, null));
+// was: type 'List<Null>' is not a subtype of type 'List<String>' of 'xs'
+```
 
 The annotation that produced the value refused it. Six sites: a parameter bind
 and a local variable declaration, over a list, a set, and either half of a map.
@@ -2823,11 +2842,11 @@ what that run found.
 
 TWO FALSE-POSITIVE CLASSES, both structural:
 
-* A LABEL REFERENCE. The declaration is a `Label` node and was excluded; the
+- A LABEL REFERENCE. The declaration is a `Label` node and was excluded; the
   `outer` in `break outer;` is a bare `SimpleIdentifier` under a
   `BreakStatement`, so it read as an undefined name. The most frequent false
   positive by a wide margin.
-* AN EXTENSION TYPE'S REPRESENTATION. Its members read the representation bare
+- AN EXTENSION TYPE'S REPRESENTATION. Its members read the representation bare
   — `int get doubled => value * 2` — and nothing recorded it as declared, so
   every such read was reported, twelve distinct members across the suite
   including the operator ones.
@@ -3274,7 +3293,9 @@ the SDK's Error. `RuntimeD4rtException` is not an `Error` at all, so the
 idiomatic handler was skipped and the script fell through to a bare `catch`, or
 to nothing:
 
-    try { [1].elementAt(5); } on RangeError { … }   // did not catch
+```dart
+try { [1].elementAt(5); } on RangeError { … }   // did not catch
+```
 
 THE TWO HAD DIFFERENT CAUSES, and only one was the hand-written guard the
 defect looked like from outside.
@@ -3364,12 +3385,12 @@ Name resolution: no.
 The fourth and last site that asks "does this value fit this written type", and
 the widest: every typed local in every script passes through it.
 
-| site                    | closed by |
-| ----------------------- | --------- |
-| parameter binding       | SCC29     |
-| typed patterns          | SCC18     |
-| for-each loop variable  | SCD63     |
-| **typed local**         | **SCE103** |
+| site                   | closed by  |
+| ---------------------- | ---------- |
+| parameter binding      | SCC29      |
+| typed patterns         | SCC18      |
+| for-each loop variable | SCD63      |
+| **typed local**        | **SCE103** |
 
 `int x = 'two';` bound the String. So did every later `x = 'two';`, and so did
 `for (x in ['two'])` — the for-each IDENTIFIER form, which SCD63 pinned as a
@@ -3410,9 +3431,11 @@ Name resolution: no.
 The async state machine enters a loop body by taking the body's first
 statement:
 
-    currentNode = (node.body as Block).statements.firstOrNull;
-    currentState.nextStateIdentifier = currentNode;
-    continue;
+```dart
+currentNode = (node.body as Block).statements.firstOrNull;
+currentState.nextStateIdentifier = currentNode;
+continue;
+```
 
 For `{}` that is null, and the machine's own loop is `while (currentNode !=
 null)` — so the FUNCTION ended there. Not the loop. Every statement after it
@@ -3508,22 +3531,24 @@ against.
 No behaviour change. The five `dart:io` permission gates reach the permission
 table through a nullable handle and return when it is absent:
 
-    final d4rt = visitor.moduleLoader.d4rt;
-    if (d4rt == null) return;            // no D4rt, no check
+```dart
+final d4rt = visitor.moduleLoader.d4rt;
+if (d4rt == null) return;            // no D4rt, no check
+```
 
 An early return from a gate GRANTS, in the capabilities the sandbox exists for,
 and the analyzer-free twin — which has no nullable handle and always calls
 `checkPermission` — reads as the corrected version. Measured, it is neither a
 hole nor a correction:
 
-* the branch is UNREACHABLE FROM A SCRIPT. `d4rt_base.dart` constructs exactly
+- the branch is UNREACHABLE FROM A SCRIPT. `d4rt_base.dart` constructs exactly
   one `ModuleLoader` and passes `d4rt: this`; the only `lib/` code that builds
   a d4rt-less loader is the bridged-enum `toString` fallback, which calls a
   `toString` adapter inside a `try/catch` and reaches no gate;
-* the gate is LIVE on the path a script takes — granting `FilesystemPermission`
+- the gate is LIVE on the path a script takes — granting `FilesystemPermission`
   (which `dart:io` needs to import at all) and withholding
   `DangerousPermission` refuses `Platform.version`;
-* the twin is PERMISSIVE IN THE SAME STATE. `NoOpModuleContext.checkPermission`
+- the twin is PERMISSIVE IN THE SAME STATE. `NoOpModuleContext.checkPermission`
   returns `true` when no checker is wired, under its own comment "be permissive
   (allow all)".
 
@@ -3546,11 +3571,13 @@ declares it `abstract base mixin class LinkedListEntry<E extends
 LinkedListEntry<E>>`, so there is no other way in. Interpreted code could not
 write one:
 
-    class E extends LinkedListEntry<E> { final int v; E(this.v); }
-    final l = LinkedList<E>(); l.add(E(1));
+```dart
+class E extends LinkedListEntry<E> { final int v; E(this.v); }
+final l = LinkedList<E>(); l.add(E(1));
 
-    -> Error during implicit bridged super constructor:
-       Constructor LinkedListEntry(value) expects one positional argument.
+-> Error during implicit bridged super constructor:
+   Constructor LinkedListEntry(value) expects one positional argument.
+```
 
 The bridge wrapped d4rt's own concrete stand-in, whose constructor carried the
 entry's value, so the implicit `super()` every subclass makes could never
@@ -3581,8 +3608,10 @@ promoted from a private helper in the binding checker.
 
 ### Fixed — `stream.transform(utf8.decoder)` failed for every stream a script made (sce83)
 
-    final s = Stream<List<int>>.fromIterable([[104, 105]]);
-    await s.transform(utf8.decoder).join();
+```dart
+final s = Stream<List<int>>.fromIterable([[104, 105]]);
+await s.transform(utf8.decoder).join();
+```
 
 raised `type '_MultiStream<dynamic>' is not a subtype of type
 'Stream<List<int>>' of 'stream'` — a host `TypeError` naming an interpreter
@@ -3650,7 +3679,9 @@ members that are unreachable BY DECISION, each with its reason recorded.
 
 ### Fixed — a cascade section could not take an awaited argument (sce81)
 
-    sb..write(await Future.value('a'))..write('b');
+```dart
+sb..write(await Future.value('a'))..write('b');
+```
 
 failed with `type 'AsyncSuspensionRequest' is not a subtype of type
 '(List<Object?>, Map<String, Object?>)'` — an interpreter internal, surfaced to
@@ -3687,7 +3718,9 @@ replay fix that silently doubles work passes everything else.
 
 ### Fixed — `await` in a collection literal stored the suspension sentinel (sce80)
 
-    [await Future.value(1)]        // was: [Instance of 'AsyncSuspensionRequest']
+```dart
+[await Future.value(1)]        // was: [Instance of 'AsyncSuspensionRequest']
+```
 
 Every collection-literal position had this, silently: list elements, map keys,
 map values, set elements, `if` elements, null-aware elements. Only the spread
@@ -3710,7 +3743,9 @@ value. A list of duplicates is the same class of silent defect this change
 exists to remove, so the construct is diagnosed and the message names the
 statement form that does work:
 
-    var out = []; for (var x in xs) { out.add(await f(x)); }
+```dart
+var out = []; for (var x in xs) { out.add(await f(x)); }
+```
 
 The `for` element's ITERABLE is evaluated once and propagates normally; only
 the body is refused, and only when it actually suspends.
@@ -3723,11 +3758,13 @@ as an element perfectly well, so a first probe of the map and set shapes checked
 
 ### Fixed — the async catch variable leaked out of its block (sce79)
 
-    Future<dynamic> f() async {
-      var e = 'outer';
-      try { throw StateError('x'); } catch (e) { }
-      return e;                       // returned the exception, not 'outer'
-    }
+```dart
+Future<dynamic> f() async {
+  var e = 'outer';
+  try { throw StateError('x'); } catch (e) { }
+  return e;                       // returned the exception, not 'outer'
+}
+```
 
 `_handleAsyncError` defined the exception variable in the FUNCTION's
 environment — its own comment said "can cause collisions" — while
@@ -3763,9 +3800,11 @@ green.
 
 ### Fixed — a `return` inside an async `finally` hung the interpreter (sce78)
 
-    Future<int> f() async {
-      try { throw StateError('x'); } finally { return 5; }
-    }
+```dart
+Future<int> f() async {
+  try { throw StateError('x'); } finally { return 5; }
+}
+```
 
 Real Dart returns 5, and d4rt's synchronous path already did. The async state
 machine never completed the function's Future.
@@ -3860,7 +3899,9 @@ the path forms leaves the shorter route to the same end wide open.
 
 A script that loads certificates needs one more grant:
 
-    d4rt.grant(CertificatePermission.load);
+```dart
+d4rt.grant(CertificatePermission.load);
+```
 
 The gate lives in `stdlib/io/certificate_permission_helper.dart` rather than
 inline, following scd170's precedent: the permission idiom differs between the
@@ -3877,7 +3918,9 @@ implements RangeError`, so that one clause swallowed every SDK RANGE failure
 raised by any bridged method and reissued it as an uncatchable
 `RuntimeD4rtException`. A script written the idiomatic way —
 
-    try { q.elementAt(0); } on RangeError { ... }
+```dart
+try { q.elementAt(0); } on RangeError { ... }
+```
 
 did not catch, and the recovery path its author wrote never ran. Measured on
 empty `Queue`, `ListQueue` and `DoubleLinkedQueue`, `elementAt(0)` answered
@@ -3994,7 +4037,7 @@ deliberately uncatchable and which carries no payload to forward.
 Asking a receiver for something it does not have reported two ways, decided by
 the member KIND rather than by anything a script can see:
 
-```
+```text
 InternetAddressType.IPv4.host     -> UndefinedMemberD4rtException
 InternetAddressType.IPv4.lookup() -> D4rtNoSuchMethodError
 ```
@@ -4126,9 +4169,11 @@ through, which is what makes the rule reachable rather than theoretical.
 
 ### Fixed — a braceless `then` branch with an `else` no longer ends an async function
 
-    var x = 0; var c = true;
-    if (c) x = 1; else x = 2;
-    return x + 10;                // answered 1, not 11
+```dart
+var x = 0; var c = true;
+if (c) x = 1; else x = 2;
+return x + 10;                // answered 1, not 11
+```
 
 `_findNextSequentialNode` returned null for the end of a single-statement
 `then` branch whenever an `else` was present, on the reasoning that *"there is
@@ -4255,11 +4300,11 @@ defect — see scf5.
 `await for` suspended ONCE on `stream.toList()` and then walked the resulting
 list. Three consequences, one of them total:
 
-* a loop over an **infinite** stream never ran its body at all — `toList()`
+- a loop over an **infinite** stream never ran its body at all — `toList()`
   never completes, and a `break` cannot help because the break is in the body;
-* every element was produced before the body ran once, so a producer's side
+- every element was produced before the body ran once, so a producer's side
   effects all landed up front;
-* `break` meant nothing to the producer: nothing was ever cancelled.
+- `break` meant nothing to the producer: nothing was ever cancelled.
 
 The loop is now driven by a `StreamIterator` — one suspension per element on
 `moveNext()`, `current` bound on resumption — and every loop-exit path cancels
