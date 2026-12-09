@@ -1,6 +1,6 @@
 // D4rt Bridge - Generated file, do not edit
 // Sources: 7 files
-// Generated: 2026-11-19T11:17:58.632363 by tom_d4rt_generator 1.67.0
+// Generated: 2026-12-09T23:23:53.233539 by tom_d4rt_generator 1.76.0
 
 // ignore_for_file: unused_import, deprecated_member_use, prefer_function_declarations_over_variables, implementation_imports, sort_child_properties_last, non_constant_identifier_names, avoid_function_literals_in_foreach_calls, invalid_use_of_protected_member, unnecessary_non_null_assertion, invalid_use_of_visible_for_testing_member, unnecessary_cast, unused_local_variable, no_leading_underscores_for_local_identifiers, prefer_is_empty, unnecessary_question_mark, unreachable_switch_case, unintended_html_in_doc_comment, empty_constructor_bodies, prefer_const_constructors_in_immutables, prefer_final_fields, unused_field, must_call_super, no_logic_in_create_state, use_key_in_widget_constructors, annotate_overrides, non_const_argument_for_const_parameter, unnecessary_import
 
@@ -737,22 +737,22 @@ class AllBridge {
       },
       'firstOrNull': (visitor, positional, named, typeArgs) {
         D4.requireMinArgs(positional, 1, 'firstOrNull');
-        final items = D4.getRequiredArg<List<dynamic>>(
-          positional,
-          0,
-          'items',
-          'firstOrNull',
-        );
+        if (positional.isEmpty) {
+          throw ArgumentError(
+            'firstOrNull: Missing required argument "items" at position 0',
+          );
+        }
+        final items = D4.coerceList<dynamic>(positional[0], 'items');
         return $d4rt_generator_example_5.firstOrNull<dynamic>(items);
       },
       'findWhere': (visitor, positional, named, typeArgs) {
         D4.requireMinArgs(positional, 2, 'findWhere');
-        final items = D4.getRequiredArg<List<dynamic>>(
-          positional,
-          0,
-          'items',
-          'findWhere',
-        );
+        if (positional.isEmpty) {
+          throw ArgumentError(
+            'findWhere: Missing required argument "items" at position 0',
+          );
+        }
+        final items = D4.coerceList<dynamic>(positional[0], 'items');
         if (positional.length <= 1) {
           throw ArgumentError(
             'findWhere: Missing required argument "predicate" at position 1',
@@ -771,12 +771,12 @@ class AllBridge {
       },
       'mapList': (visitor, positional, named, typeArgs) {
         D4.requireMinArgs(positional, 2, 'mapList');
-        final items = D4.getRequiredArg<List<dynamic>>(
-          positional,
-          0,
-          'items',
-          'mapList',
-        );
+        if (positional.isEmpty) {
+          throw ArgumentError(
+            'mapList: Missing required argument "items" at position 0',
+          );
+        }
+        final items = D4.coerceList<dynamic>(positional[0], 'items');
         if (positional.length <= 1) {
           throw ArgumentError(
             'mapList: Missing required argument "mapper" at position 1',
@@ -795,12 +795,12 @@ class AllBridge {
       },
       'filterList': (visitor, positional, named, typeArgs) {
         D4.requireMinArgs(positional, 2, 'filterList');
-        final items = D4.getRequiredArg<List<dynamic>>(
-          positional,
-          0,
-          'items',
-          'filterList',
-        );
+        if (positional.isEmpty) {
+          throw ArgumentError(
+            'filterList: Missing required argument "items" at position 0',
+          );
+        }
+        final items = D4.coerceList<dynamic>(positional[0], 'items');
         if (positional.length <= 1) {
           throw ArgumentError(
             'filterList: Missing required argument "predicate" at position 1',
@@ -819,12 +819,12 @@ class AllBridge {
       },
       'reduceList': (visitor, positional, named, typeArgs) {
         D4.requireMinArgs(positional, 2, 'reduceList');
-        final items = D4.getRequiredArg<List<dynamic>>(
-          positional,
-          0,
-          'items',
-          'reduceList',
-        );
+        if (positional.isEmpty) {
+          throw ArgumentError(
+            'reduceList: Missing required argument "items" at position 0',
+          );
+        }
+        final items = D4.coerceList<dynamic>(positional[0], 'items');
         if (positional.length <= 1) {
           throw ArgumentError(
             'reduceList: Missing required argument "combiner" at position 1',
@@ -969,12 +969,12 @@ class AllBridge {
       },
       'processAsync': (visitor, positional, named, typeArgs) {
         D4.requireMinArgs(positional, 2, 'processAsync');
-        final items = D4.getRequiredArg<List<dynamic>>(
-          positional,
-          0,
-          'items',
-          'processAsync',
-        );
+        if (positional.isEmpty) {
+          throw ArgumentError(
+            'processAsync: Missing required argument "items" at position 0',
+          );
+        }
+        final items = D4.coerceList<dynamic>(positional[0], 'items');
         if (positional.length <= 1) {
           throw ArgumentError(
             'processAsync: Missing required argument "processor" at position 1',
