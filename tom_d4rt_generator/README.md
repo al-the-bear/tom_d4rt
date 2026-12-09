@@ -444,6 +444,7 @@ registration-facade / annotation-directive surfaces — is in
 | `libraryPath` | `String` | auto-derived | Directory for per-package bridge files |
 | `generateTestRunner` | `bool` | `false` | Emit an executable `d4rtrun.b.dart` test runner |
 | `testRunnerPath` | `String` | — | Output path for the test runner |
+| `formatMaxBytes` | `int` | `10000000` | The longest emitted file, in bytes, that is formatted; a longer one is written as emitted, its first line saying so. Zero or less formats every file |
 | `importedBridges` | `List` | `[]` | External bridge packages to import and chain |
 | `recursiveBoundTypes` | `List<String>` | `[]` | Additional types for recursive-bound dispatch |
 | `generateProxies` | `bool` | `false` | Emit proxy subclasses for abstract delegates |

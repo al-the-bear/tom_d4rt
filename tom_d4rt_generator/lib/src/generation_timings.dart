@@ -82,6 +82,10 @@ abstract final class TimingPass {
   /// An element extraction served from the run's [ElementExtractionCache]
   /// instead of walking the library again.
   static const extractionCacheHit = 'element extraction from the run cache';
+
+  /// A generated file written unformatted: its emitted code is longer than
+  /// the run's `formatMaxBytes`.
+  static const formattingSkipped = 'written unformatted (above formatMaxBytes)';
 }
 
 /// Accumulated time of one phase.
@@ -249,6 +253,7 @@ class GenerationTimings {
         TimingPass.globals,
         TimingPass.libraryResolution,
         TimingPass.extractionCacheHit,
+        TimingPass.formattingSkipped,
       ];
       for (final name in [
         ...known,

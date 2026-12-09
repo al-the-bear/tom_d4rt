@@ -79,6 +79,10 @@ registration files, proxies, relaxers, formatting, writing and, with
 `--verify-output`, the verification. The per-file passes count how often a
 source file is resolved and walked: each file is extracted once per run, and
 every later pass over it is served from the run's cache.
+A file written unformatted because its emitted code is longer than
+`formatMaxBytes` (see the configuration guide, *Output files*) is counted
+under `written unformatted (above formatMaxBytes)` and takes no formatting
+time.
 
 `--timings` only measures: the generated files are byte-identical with and
 without it. From the API, wrap the call:

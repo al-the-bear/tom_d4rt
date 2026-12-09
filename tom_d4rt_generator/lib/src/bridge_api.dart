@@ -205,7 +205,28 @@ Future<GenerationResult> generateBridges({
       'No d4rtgen configuration found in ${configPath ?? projectDir}',
     );
   }
+  // d4genspeed2: every file this run writes is formatted under the config's
+  // size limit, whichever write path writes it.
+  return withFormatMaxBytes(
+    loadedConfig.formatMaxBytes,
+    () => _generateBridges(
+      loadedConfig: loadedConfig,
+      projectDir: projectDir,
+      verbose: verbose,
+      runPubGet: runPubGet,
+      cachePathDependencies: cachePathDependencies,
+    ),
+  );
+}
 
+/// [generateBridges] for its resolved configuration and project directory.
+Future<GenerationResult> _generateBridges({
+  required BridgeConfig loadedConfig,
+  required String projectDir,
+  required bool verbose,
+  required bool runPubGet,
+  required bool cachePathDependencies,
+}) async {
   // Ensure package_config.json exists — required for resolving package: URIs
   // in barrel files. Run `dart pub get` if missing, when the caller allows it.
   //

@@ -62,6 +62,7 @@ Mirrors `BridgeConfig` in `lib/src/bridge_config.dart`.
 | `libraryPath` | `String` | auto-derived | **build_runner only** — directory for per-package bridge files. Ignored by `d4rtgen` and `generateBridges`, which warn when it is set. See [Builder-only options](#builder-only-options). |
 | `generateTestRunner` | `bool` | `false` | Emit an executable `d4rtrun.b.dart` test runner. |
 | `testRunnerPath` | `String` | — | Output path for the test runner. |
+| `formatMaxBytes` | `int` | `10000000` | The longest emitted file, in bytes, that is formatted; see [Output files](#output-files). Zero or less formats every file. |
 | `importedBridges` | `List` | `[]` | External bridge packages to import and chain (entry: `{import, class}`). |
 
 ### Builder-only options
@@ -355,6 +356,14 @@ The generator emits, per project: per-module `<outputPath>` bridges, a
 an optional `proxies.b.dart`, a barrel, a `dartscript.b.dart` entry-point, and
 an optional `d4rtrun.b.dart` test runner. See the README "Generated file
 conventions" table for the full list and the `*.b.dart` header/extension rules.
+
+Every file is formatted with `dart format`'s rules for the receiving
+package's language version, except a file whose emitted code is longer than
+`formatMaxBytes` (10 MB by default): it is written as emitted, its first line
+`// Not formatted: longer than d4rtgen's formatMaxBytes (...)`. Formatting is
+most of a large run's time (`d4rtgen --timings` shows it); a file of that size
+is read through the generator rather than in a diff. Set `formatMaxBytes: 0`
+to format every file.
 
 ## See also
 

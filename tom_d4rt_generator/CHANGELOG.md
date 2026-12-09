@@ -1,3 +1,22 @@
+## 1.74.0
+
+### Changed — files above `formatMaxBytes` are written unformatted (d4genspeed2)
+
+Formatting the generated Dart was 74-97 % of a large run (`--timings`: about
+170 s of the Flutter bridges' 200-250 s, about 500 s of tom_spec_engine's
+525-745 s, nearly all of it one 41 MB file). A generated file whose emitted
+code is longer than `formatMaxBytes` (new `d4rtgen:` key, default 10 MB; zero
+or less formats every file) is now written as emitted, its first line
+`// Not formatted: longer than d4rtgen's formatMaxBytes (...)`. Every other
+file is formatted as before and byte-identical.
+
+Measured with `--timings`: the Flutter bridges 201 s → 79 s (formatting
+166 s → 52 s; the three relaxer parts are written unformatted), tom_spec_engine
+526 s → 24 s (its 41 MB `som_v0_bridges.b.dart` unformatted). The unformatted
+relaxer parts format back to exactly the files they replace. Consumers with a
+file above the limit regenerate once; `--timings` counts those files under
+`written unformatted (above formatMaxBytes)`.
+
 ## 1.73.0
 
 ### Added — `d4rtgen --timings`, the run's time per phase (d4genspeed1)
