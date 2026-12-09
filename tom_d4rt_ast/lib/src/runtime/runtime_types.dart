@@ -52,6 +52,27 @@ class InterpretedClass implements Callable, RuntimeType {
   };
   Set<String>? _doubleFieldNames;
 
+  /// nsmset1: [getInstanceFieldNames], computed once - every instance field
+  /// this class, its superclasses and their mixins declare.
+  Set<String> get instanceFieldNames =>
+      _instanceFieldNames ??= getInstanceFieldNames();
+  Set<String>? _instanceFieldNames;
+
+  /// nsmset1: whether a bridged superclass or bridged mixin of this class or
+  /// one of its superclasses has a setter [name]. With no native object to
+  /// run it on, such a write is kept on the instance (as a read of the
+  /// bridged getter answers the RC-9 fallback); it is not an undeclared name.
+  bool bridgedSetterDeclared(String name, InterpreterVisitor? visitor) {
+    for (InterpretedClass? c = this; c != null; c = c.superclass) {
+      for (final bridged in [?c.bridgedSuperclass, ...c.bridgedMixins]) {
+        if (bridged.findReachableSetterAdapter(name, visitor) != null) {
+          return true;
+        }
+      }
+    }
+    return false;
+  }
+
   // Support for bridged mixins
   List<BridgedClass> bridgedMixins;
 
@@ -2611,7 +2632,26 @@ class InterpretedInstance implements RuntimeValue {
 
   // Set: Setter -> Field (now includes inheritance for finding setters)
   @override
-  void set(String name, Object? value, [InterpreterVisitor? visitor]) {
+  void set(String name, Object? value, [InterpreterVisitor? visitor]) =>
+      _assign(name, value, visitor, undeclaredCallsNoSuchMethod: true);
+
+  /// Bug-96b / nsmset1: keeps a `super.name` constructor parameter's value on
+  /// the instance, read back when no native super-object holds it (a script
+  /// subclass of a bridged widget: `super.key`). Assigns as [set] does, but a
+  /// name nothing declares is stored rather than sent to noSuchMethod: this is
+  /// the interpreter's bookkeeping, not an assignment the script wrote.
+  void keepSuperParameter(
+    String name,
+    Object? value, [
+    InterpreterVisitor? visitor,
+  ]) => _assign(name, value, visitor, undeclaredCallsNoSuchMethod: false);
+
+  void _assign(
+    String name,
+    Object? value,
+    InterpreterVisitor? visitor, {
+    required bool undeclaredCallsNoSuchMethod,
+  }) {
     if (Logger.isDebug) {
       Logger.debug(
         "[Instance.set] called for '${klass.name}.$name' with value: $value on instance $hashCode",
@@ -2681,6 +2721,29 @@ class InterpretedInstance implements RuntimeValue {
         invokeNoSuchMethod(effective, Invocation.setter(Symbol('$name='), value));
         return;
       }
+    }
+
+    // nsmset1: no setter and no field of that name in the class, its
+    // superclasses or their mixins - only possible through `dynamic`. Dart
+    // calls noSuchMethod with the setter Invocation: a declared or inherited
+    // one answers, Object's throws NoSuchMethodError. The name is not stored.
+    if (undeclaredCallsNoSuchMethod &&
+        !_fields.containsKey(name) &&
+        !klass.instanceFieldNames.contains(name) &&
+        !klass.bridgedSetterDeclared(name, visitor)) {
+      final effective = visitor ?? klass.declaringVisitor ?? D4.activeVisitor;
+      if (effective != null) {
+        final answer = invokeNoSuchMethod(
+          effective,
+          Invocation.setter(Symbol('$name='), value),
+        );
+        if (!identical(answer, noNoSuchMethod)) return;
+      }
+      throw UndefinedMemberD4rtException(
+        "Undefined setter '$name' on ${klass.name}.",
+        memberName: name,
+        receiver: this,
+      );
     }
 
     // No setter found in the hierarchy or bridge, assign directly to the field

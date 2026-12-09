@@ -581,17 +581,29 @@ void main() {
     );
 
     test(
-      'I-MISC-232: Instance field access and assignment. [2026-02-10 06:37] (PASS)',
+      'I-MISC-232: an assignment to a field the class does not declare is a '
+      'NoSuchMethodError, as in Dart (nsmset1). [2026-12-09]',
       () {
+        // Before nsmset1 the interpreter created the field and this read 123;
+        // native Dart refuses the write (Object's noSuchMethod).
         final code = '''
         class Box {}
         main() {
-          var box = Box();
+          dynamic box = Box();
           box.value = 123;
           return box.value;
         }
       ''';
-        expect(execute(code), equals(123));
+        expect(
+          () => execute(code),
+          throwsA(
+            isA<NoSuchMethodError>().having(
+              (e) => e.toString(),
+              'message',
+              contains("Undefined setter 'value' on Box"),
+            ),
+          ),
+        );
       },
     );
 

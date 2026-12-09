@@ -1269,7 +1269,10 @@ class InterpretedFunction implements Callable {
           // tom_d4rt_ast/lib/src/runtime/callable.dart.
           try {
             final thisValue = _closure.get('this');
-            if (thisValue is RuntimeValue) {
+            if (thisValue is InterpretedInstance) {
+              // nsmset1: no noSuchMethod for the interpreter's own store.
+              thisValue.keepSuperParameter(paramName, valueToDefine);
+            } else if (thisValue is RuntimeValue) {
               thisValue.set(paramName, valueToDefine);
             }
           } catch (_) {

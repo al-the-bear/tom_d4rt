@@ -1,5 +1,31 @@
 # Changelog
 
+## 1.290.0
+
+### Changed — a dynamic assignment to an undeclared name calls noSuchMethod (nsmset1)
+
+An assignment through `dynamic` to a name no class, superclass, mixin or
+interface declares stored the name as a new field on the instance:
+`(Plain() as dynamic).other = 1` completed, and `other` then read 1. Native
+Dart calls noSuchMethod with the setter Invocation (`other=`, the value as its
+one positional argument). The interpreter now does the same. A declared or
+inherited noSuchMethod (interpreted, from a mixin, or a bridged superclass's)
+answers; Object's throws a NoSuchMethodError
+(`Undefined setter 'other' on Plain.`). Cascades, compound assignments and
+`?.` assignments follow. Declared fields (own, inherited, from a mixin, late,
+field formals), declared setters and a bridged superclass's or mixin's setter
+are assigned as before. The interpreter's own store of a `super.x`
+constructor parameter on an instance with no native super-object (a script
+subclass of a bridged widget keeping `super.key`, Bug-96b) relied on the old
+fallback. It now writes through `InterpretedInstance.keepSuperParameter`,
+which stores such a name without consulting noSuchMethod.
+
+The interpreter test that asserted the old behaviour (I-MISC-232, an
+assignment to an undeclared field read back) now asserts the
+NoSuchMethodError.
+
+Name resolution: no.
+
 ## 1.289.0
 
 ### Added — where an extension's type arguments came from (ghissues93, GitHub #18)
