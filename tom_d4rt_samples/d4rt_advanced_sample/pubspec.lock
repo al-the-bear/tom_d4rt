@@ -613,10 +613,10 @@ packages:
     dependency: "direct dev"
     description:
       name: tom_d4rt_generator
-      sha256: "73aea7bd7c004d3cbc567df4e3833932153ccb171dd1f739623a86a1783b7b9b"
+      sha256: "3415a94db29c6e937077b21259f8c3e100699afd65b2ce1ee6e4023719510b01"
       url: "https://pub.dev"
     source: hosted
-    version: "1.74.1"
+    version: "1.74.2"
   tom_dcli:
     dependency: transitive
     description:
