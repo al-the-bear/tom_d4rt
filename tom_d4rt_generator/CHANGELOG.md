@@ -1,3 +1,17 @@
+## 1.76.0
+
+### Fixed — `d4rtgen` honours `yieldVoidCallbacks`, `generateDeprecatedElements` and `deprecatedAllowlist` (genopts1)
+
+`generateBridges`, the path of the `d4rtgen` CLI and of the Flutter twins'
+`tool/regenerate_bridges.dart`, built each module's generator without the
+three options. Only the build_runner path and the relaxer file honoured them.
+Both twins set `yieldVoidCallbacks: true`, yet their module bridges held no
+yield wrapper. A module's `generateDeprecatedElements` / `deprecatedAllowlist`
+and the global `yieldVoidCallbacks` are now forwarded, as the build_runner
+path forwards them. Packages that set none of them generate the same bridges;
+the twins' module bridges now give every void callback the cooperative yield
+their configuration asks for.
+
 ## 1.75.0
 
 ### Fixed — empty collection defaults are typed; a global function's collection parameters are converted (gendeflist1)

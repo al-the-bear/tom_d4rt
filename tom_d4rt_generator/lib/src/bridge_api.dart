@@ -461,6 +461,12 @@ Future<GenerationResult> _generateBridges({
       );
       // ghissues88: the module's own setting, else the global one.
       generator.strictNamedArgs = bridgeConfig.strictNamedArgsFor(module);
+      // genopts1: the module's deprecated-element settings and the global
+      // cooperative yield for void callbacks, as the build_runner path
+      // (PerPackageBridgeOrchestrator) and the relaxer file honour them.
+      generator.generateDeprecatedElements = module.generateDeprecatedElements;
+      generator.deprecatedAllowlist = module.deprecatedAllowlist.toSet();
+      generator.yieldVoidCallbacks = bridgeConfig.yieldVoidCallbacks;
       lastGenerator = generator;
 
       // Resolve barrel files - if they're package: or dart: URIs, pass as-is; otherwise join with projectDir
