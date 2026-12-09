@@ -341,10 +341,10 @@ packages:
     dependency: "direct main"
     description:
       name: tom_d4rt
-      sha256: a0fdee35288c3853302de7360aebefde0686752540acafe7728d9a6d0bad7864
+      sha256: "5273a2b47e295acac3a30a3447631f2fab54e2393a55734c03fa1e39a4d3d077"
       url: "https://pub.dev"
     source: hosted
-    version: "1.289.0"
+    version: "1.290.0"
   typed_data:
     dependency: transitive
     description:
