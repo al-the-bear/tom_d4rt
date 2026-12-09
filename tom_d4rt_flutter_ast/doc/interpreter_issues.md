@@ -4976,10 +4976,59 @@ the newest covering the base corpus with `**Current base-corpus baseline.**`
 marker in the same edit; SCE255 in `test/interpreter_issues_doc_test.dart`
 fails when a marker is left on an older entry.
 
-### 2026-12-09 — base corpus, both twins, at tom_d4rt 1.289.0 / tom_d4rt_ast 0.270.0 / tom_d4rt_generator 1.75.0: global functions take a script's collections
+### 2026-12-09 — BOTH corpora (full run), both twins, at tom_d4rt 1.289.0 / tom_d4rt_ast 0.270.0 / tom_d4rt_generator 1.76.0: the module bridges' void callbacks yield
+
+**Current full-corpus baseline.** The newest run of the full corpus; a new full
+run is compared against this one, and moves the marker.
 
 **Current base-corpus baseline.** The newest run of the base corpus; a new base
 run is compared against this one, and moves the marker.
+
+**Why this run exists.** genopts1 published `tom_d4rt_generator` 1.76.0:
+`generateBridges` (the `d4rtgen` CLI and the twins'
+`tool/regenerate_bridges.dart`) now forwards `yieldVoidCallbacks`,
+`generateDeprecatedElements` and `deprecatedAllowlist`. Before, only the
+build_runner path and the relaxer file honoured them. Both twins set
+`yieldVoidCallbacks: true`, so their regenerated module bridges give every
+void bridged callback the cooperative yield (`await Future.delayed(const
+Duration(milliseconds: 1))` after the interpreted callback). That is 2464
+wrappers in the AST twin's module bridges and 2467 in the source twin's; the
+three extra are the source twin's own wider surface (`onBytesReceived`, two
+`handleError`). Before, there were 0; the relaxer callbacks already yielded.
+The twins set neither deprecated option, and the interpreters are unchanged.
+The risk the decision named was timing-sensitive scripts.
+
+| Package | `tom_d4rt` | `tom_d4rt_ast` | `tom_d4rt_generator` |
+| ------- | ---------- | -------------- | -------------------- |
+| `tom_d4rt_flutter` | **1.289.0** | — | **1.76.0** |
+| `tom_d4rt_flutter/test/tom_d4rt_flutter_test_app` | **1.289.0** | — | — |
+| `tom_d4rt_flutter_ast` | **1.289.0** | **0.270.0** | **1.76.0** |
+| `tom_d4rt_flutter_ast/test/tom_d4rt_flutter_ast_app` | — | **0.270.0** | — |
+
+**Result.** `run_issue_analysis_tests.sh 20261209-2150-genopts1-post` in each
+twin, hosted, one twin at a time, with the regenerated bridges in the tree:
+
+| Twin | Run | files | base (17) | extended 01–24 | extended 25 | extended 26–27 | full |
+| ---- | --- | ----- | --------- | -------------- | ----------- | -------------- | ---- |
+| `tom_d4rt_flutter_ast` | `testlog_20261209-2150-genopts1-post` | 44 | 927 / 1 / 0 | 1239 / 2 / 0 | 12 / 0 / 0 | 17 / 0 / 0 | **2195 / 3 / 0** |
+| `tom_d4rt_flutter` | `testlog_20261209-2150-genopts1-post` | 44 | 927 / 1 / 0 | 1239 / 2 / 0 | 12 / 0 / 0 | 17 / 0 / 0 | **2195 / 3 / 0** |
+
+**Against the baselines.** Full corpus as in the 2026-12-07 run below, file
+for file on its 44 files in both twins (every file's exit code and counts
+equal). The base corpus is as in the 2026-12-09 base run below. The three
+skips are the platform skips of `flutter_base_15`, `flutter_extended_22` and
+`flutter_extended_23`, unchanged: no rising skip. Every file exits 0. The
+cooperative yield moves no script.
+
+**Framework errors** (SCE247 trailer):
+
+- `tom_d4rt_flutter_ast`: 0 framework error(s) in 0 of 2151 script(s); 0 refused callback(s)
+- `tom_d4rt_flutter`: 0 framework error(s) in 0 of 2151 script(s); 0 refused callback(s)
+
+### 2026-12-09 — base corpus, both twins, at tom_d4rt 1.289.0 / tom_d4rt_ast 0.270.0 / tom_d4rt_generator 1.75.0: global functions take a script's collections
+
+**Superseded as the base-corpus baseline** by the 2026-12-09 full run above
+(generator 1.76.0, the module bridges' void callbacks yield).
 
 **Why this run exists.** gendeflist1 published `tom_d4rt_generator` 1.75.0. A
 bridged global function's `List` / `Set` / `Map` parameters are converted
@@ -5018,11 +5067,10 @@ exits 0.
 
 ### 2026-12-07 — BOTH corpora (full run), both twins, at tom_d4rt 1.289.0 / tom_d4rt_ast 0.270.0 / tom_d4rt_generator 1.72.0: the GitHub #13, #18, #25-#33 batch release
 
-**Current full-corpus baseline.** The newest run of the full corpus; a new full
-run is compared against this one, and moves the marker.
-
-**Superseded as the base-corpus baseline** by the 2026-12-09 run above
-(generator 1.75.0, global functions take a script's collections).
+**Superseded as the full-corpus baseline** by the 2026-12-09 full run above
+(generator 1.76.0, the module bridges' void callbacks yield), and as the
+base-corpus baseline by the 2026-12-09 base run above (generator 1.75.0,
+global functions take a script's collections).
 
 **Why this run exists.** ghissues9990 published the fourth GitHub-issue batch
 (#13 setter follow-up, #18 follow-up, #25-#33, with vsbrunner2 / vsbrunner3):

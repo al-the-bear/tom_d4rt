@@ -1,6 +1,6 @@
 // D4rt Bridge - Generated file, do not edit
 // Source: dart:ui
-// Generated: 2026-12-07T04:30:58.086636 by tom_d4rt_generator 1.72.0
+// Generated: 2026-12-09T21:43:21.169217 by tom_d4rt_generator 1.76.0
 
 // ignore_for_file: unused_import, deprecated_member_use, prefer_function_declarations_over_variables, implementation_imports, sort_child_properties_last, non_constant_identifier_names, avoid_function_literals_in_foreach_calls, invalid_use_of_protected_member, unnecessary_non_null_assertion, invalid_use_of_visible_for_testing_member, unnecessary_cast, unused_local_variable, no_leading_underscores_for_local_identifiers, prefer_is_empty, unnecessary_question_mark, unreachable_switch_case, unintended_html_in_doc_comment, empty_constructor_bodies, prefer_const_constructors_in_immutables, prefer_final_fields, unused_field, must_call_super, no_logic_in_create_state, use_key_in_widget_constructors, annotate_overrides, non_const_argument_for_const_parameter, unnecessary_import
 
@@ -1234,8 +1234,9 @@ class DartUiBridge {
           );
         }
         final callbackRaw = positional[1];
-        final callback = ($dart_ui.Image p0) {
+        final callback = ($dart_ui.Image p0) async {
           D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         };
         return $dart_ui.decodeImageFromList(list, callback);
       },
@@ -1271,8 +1272,9 @@ class DartUiBridge {
           );
         }
         final callbackRaw = positional[4];
-        final callback = ($dart_ui.Image p0) {
+        final callback = ($dart_ui.Image p0) async {
           D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         };
         final rowBytes = D4.getOptionalNamedArg<int?>(named, 'rowBytes');
         final targetWidth = D4.getOptionalNamedArg<int?>(named, 'targetWidth');
@@ -1525,8 +1527,9 @@ BridgedClass _createChannelBuffersBridge() {
           );
         }
         final callbackRaw = positional[2];
-        t.push(name, data, (ByteData? p0) {
+        t.push(name, data, (ByteData? p0) async {
           D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -1548,8 +1551,9 @@ BridgedClass _createChannelBuffersBridge() {
           );
         }
         final callbackRaw = positional[1];
-        t.setListener(name, (ByteData? p0, void Function(ByteData?) p1) {
+        t.setListener(name, (ByteData? p0, void Function(ByteData?) p1) async {
           D4.callInterpreterCallback(visitor!, callbackRaw, [p0, p1]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -5377,8 +5381,9 @@ BridgedClass _createImageBridge() {
         );
         $dart_ui.Image.onCreate = onCreateRaw == null
             ? null
-            : ($dart_ui.Image p0) {
+            : ($dart_ui.Image p0) async {
                 D4.callInterpreterCallback(visitor!, onCreateRaw, [p0]);
+                await Future.delayed(const Duration(milliseconds: 1));
               };
       },
       'onDispose': (visitor, value) {
@@ -5388,8 +5393,9 @@ BridgedClass _createImageBridge() {
         );
         $dart_ui.Image.onDispose = onDisposeRaw == null
             ? null
-            : ($dart_ui.Image p0) {
+            : ($dart_ui.Image p0) async {
                 D4.callInterpreterCallback(visitor!, onDisposeRaw, [p0]);
+                await Future.delayed(const Duration(milliseconds: 1));
               };
       },
     },
@@ -6380,8 +6386,9 @@ BridgedClass _createPathMetricsBridge() {
           );
         }
         final actionRaw = positional[0];
-        t.forEach(($dart_ui.PathMetric p0) {
+        t.forEach(($dart_ui.PathMetric p0) async {
           D4.callInterpreterCallback(visitor!, actionRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -9151,8 +9158,9 @@ BridgedClass _createPictureBridge() {
         );
         $dart_ui.Picture.onCreate = onCreateRaw == null
             ? null
-            : ($dart_ui.Picture p0) {
+            : ($dart_ui.Picture p0) async {
                 D4.callInterpreterCallback(visitor!, onCreateRaw, [p0]);
+                await Future.delayed(const Duration(milliseconds: 1));
               };
       },
       'onDispose': (visitor, value) {
@@ -9162,8 +9170,9 @@ BridgedClass _createPictureBridge() {
         );
         $dart_ui.Picture.onDispose = onDisposeRaw == null
             ? null
-            : ($dart_ui.Picture p0) {
+            : ($dart_ui.Picture p0) async {
                 D4.callInterpreterCallback(visitor!, onDisposeRaw, [p0]);
+                await Future.delayed(const Duration(milliseconds: 1));
               };
       },
     },
@@ -9904,12 +9913,13 @@ BridgedClass _createPlatformDispatcherBridge() {
                 .onPlatformConfigurationChanged =
             onPlatformConfigurationChangedRaw == null
             ? null
-            : () {
+            : () async {
                 D4.callInterpreterCallback(
                   visitor!,
                   onPlatformConfigurationChangedRaw,
                   [],
                 );
+                await Future.delayed(const Duration(milliseconds: 1));
               };
       },
       'onMetricsChanged': (visitor, target, value) {
@@ -9924,8 +9934,9 @@ BridgedClass _createPlatformDispatcherBridge() {
             )
             .onMetricsChanged = onMetricsChangedRaw == null
             ? null
-            : () {
+            : () async {
                 D4.callInterpreterCallback(visitor!, onMetricsChangedRaw, []);
+                await Future.delayed(const Duration(milliseconds: 1));
               };
       },
       'onViewFocusChange': (visitor, target, value) {
@@ -9940,10 +9951,11 @@ BridgedClass _createPlatformDispatcherBridge() {
             )
             .onViewFocusChange = onViewFocusChangeRaw == null
             ? null
-            : ($dart_ui.ViewFocusEvent p0) {
+            : ($dart_ui.ViewFocusEvent p0) async {
                 D4.callInterpreterCallback(visitor!, onViewFocusChangeRaw, [
                   p0,
                 ]);
+                await Future.delayed(const Duration(milliseconds: 1));
               };
       },
       'onBeginFrame': (visitor, target, value) {
@@ -9958,8 +9970,9 @@ BridgedClass _createPlatformDispatcherBridge() {
             )
             .onBeginFrame = onBeginFrameRaw == null
             ? null
-            : (Duration p0) {
+            : (Duration p0) async {
                 D4.callInterpreterCallback(visitor!, onBeginFrameRaw, [p0]);
+                await Future.delayed(const Duration(milliseconds: 1));
               };
       },
       'onDrawFrame': (visitor, target, value) {
@@ -9974,8 +9987,9 @@ BridgedClass _createPlatformDispatcherBridge() {
             )
             .onDrawFrame = onDrawFrameRaw == null
             ? null
-            : () {
+            : () async {
                 D4.callInterpreterCallback(visitor!, onDrawFrameRaw, []);
+                await Future.delayed(const Duration(milliseconds: 1));
               };
       },
       'onPointerDataPacket': (visitor, target, value) {
@@ -9990,10 +10004,11 @@ BridgedClass _createPlatformDispatcherBridge() {
             )
             .onPointerDataPacket = onPointerDataPacketRaw == null
             ? null
-            : ($dart_ui.PointerDataPacket p0) {
+            : ($dart_ui.PointerDataPacket p0) async {
                 D4.callInterpreterCallback(visitor!, onPointerDataPacketRaw, [
                   p0,
                 ]);
+                await Future.delayed(const Duration(milliseconds: 1));
               };
       },
       'onKeyData': (visitor, target, value) {
@@ -10028,8 +10043,9 @@ BridgedClass _createPlatformDispatcherBridge() {
             )
             .onReportTimings = onReportTimingsRaw == null
             ? null
-            : (List<$dart_ui.FrameTiming> p0) {
+            : (List<$dart_ui.FrameTiming> p0) async {
                 D4.callInterpreterCallback(visitor!, onReportTimingsRaw, [p0]);
+                await Future.delayed(const Duration(milliseconds: 1));
               };
       },
       'onPlatformMessage': (visitor, target, value) {
@@ -10044,12 +10060,13 @@ BridgedClass _createPlatformDispatcherBridge() {
             )
             .onPlatformMessage = onPlatformMessageRaw == null
             ? null
-            : (String p0, ByteData? p1, void Function(ByteData?)? p2) {
+            : (String p0, ByteData? p1, void Function(ByteData?)? p2) async {
                 D4.callInterpreterCallback(visitor!, onPlatformMessageRaw, [
                   p0,
                   p1,
                   p2,
                 ]);
+                await Future.delayed(const Duration(milliseconds: 1));
               };
       },
       'onAccessibilityFeaturesChanged': (visitor, target, value) {
@@ -10066,12 +10083,13 @@ BridgedClass _createPlatformDispatcherBridge() {
                 .onAccessibilityFeaturesChanged =
             onAccessibilityFeaturesChangedRaw == null
             ? null
-            : () {
+            : () async {
                 D4.callInterpreterCallback(
                   visitor!,
                   onAccessibilityFeaturesChangedRaw,
                   [],
                 );
+                await Future.delayed(const Duration(milliseconds: 1));
               };
       },
       'onLocaleChanged': (visitor, target, value) {
@@ -10086,8 +10104,9 @@ BridgedClass _createPlatformDispatcherBridge() {
             )
             .onLocaleChanged = onLocaleChangedRaw == null
             ? null
-            : () {
+            : () async {
                 D4.callInterpreterCallback(visitor!, onLocaleChangedRaw, []);
+                await Future.delayed(const Duration(milliseconds: 1));
               };
       },
       'onTextScaleFactorChanged': (visitor, target, value) {
@@ -10102,12 +10121,13 @@ BridgedClass _createPlatformDispatcherBridge() {
             )
             .onTextScaleFactorChanged = onTextScaleFactorChangedRaw == null
             ? null
-            : () {
+            : () async {
                 D4.callInterpreterCallback(
                   visitor!,
                   onTextScaleFactorChangedRaw,
                   [],
                 );
+                await Future.delayed(const Duration(milliseconds: 1));
               };
       },
       'onPlatformBrightnessChanged': (visitor, target, value) {
@@ -10124,12 +10144,13 @@ BridgedClass _createPlatformDispatcherBridge() {
                 .onPlatformBrightnessChanged =
             onPlatformBrightnessChangedRaw == null
             ? null
-            : () {
+            : () async {
                 D4.callInterpreterCallback(
                   visitor!,
                   onPlatformBrightnessChangedRaw,
                   [],
                 );
+                await Future.delayed(const Duration(milliseconds: 1));
               };
       },
       'onSystemFontFamilyChanged': (visitor, target, value) {
@@ -10145,12 +10166,13 @@ BridgedClass _createPlatformDispatcherBridge() {
             )
             .onSystemFontFamilyChanged = onSystemFontFamilyChangedRaw == null
             ? null
-            : () {
+            : () async {
                 D4.callInterpreterCallback(
                   visitor!,
                   onSystemFontFamilyChangedRaw,
                   [],
                 );
+                await Future.delayed(const Duration(milliseconds: 1));
               };
       },
       'onSemanticsEnabledChanged': (visitor, target, value) {
@@ -10166,12 +10188,13 @@ BridgedClass _createPlatformDispatcherBridge() {
             )
             .onSemanticsEnabledChanged = onSemanticsEnabledChangedRaw == null
             ? null
-            : () {
+            : () async {
                 D4.callInterpreterCallback(
                   visitor!,
                   onSemanticsEnabledChangedRaw,
                   [],
                 );
+                await Future.delayed(const Duration(milliseconds: 1));
               };
       },
       'onSemanticsActionEvent': (visitor, target, value) {
@@ -10186,12 +10209,13 @@ BridgedClass _createPlatformDispatcherBridge() {
             )
             .onSemanticsActionEvent = onSemanticsActionEventRaw == null
             ? null
-            : ($dart_ui.SemanticsActionEvent p0) {
+            : ($dart_ui.SemanticsActionEvent p0) async {
                 D4.callInterpreterCallback(
                   visitor!,
                   onSemanticsActionEventRaw,
                   [p0],
                 );
+                await Future.delayed(const Duration(milliseconds: 1));
               };
       },
       'onHitTest': (visitor, target, value) {
@@ -10230,8 +10254,9 @@ BridgedClass _createPlatformDispatcherBridge() {
             )
             .onFrameDataChanged = onFrameDataChangedRaw == null
             ? null
-            : () {
+            : () async {
                 D4.callInterpreterCallback(visitor!, onFrameDataChangedRaw, []);
+                await Future.delayed(const Duration(milliseconds: 1));
               };
       },
       'onError': (visitor, target, value) {
@@ -10321,8 +10346,9 @@ BridgedClass _createPlatformDispatcherBridge() {
           data,
           callbackRaw == null
               ? null
-              : (ByteData? p0) {
+              : (ByteData? p0) async {
                   D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
         );
         return null;
@@ -10458,11 +10484,13 @@ BridgedClass _createPlatformDispatcherBridge() {
         }
         final drawFrameRaw = named['drawFrame'];
         t.scheduleWarmUpFrame(
-          beginFrame: () {
+          beginFrame: () async {
             D4.callInterpreterCallback(visitor!, beginFrameRaw, []);
+            await Future.delayed(const Duration(milliseconds: 1));
           },
-          drawFrame: () {
+          drawFrame: () async {
             D4.callInterpreterCallback(visitor!, drawFrameRaw, []);
+            await Future.delayed(const Duration(milliseconds: 1));
           },
         );
         return null;
@@ -12032,10 +12060,11 @@ BridgedClass _createPointerDataBridge() {
           rotation: rotation,
           onRespond: onRespondRaw == null
               ? null
-              : ({bool allowPlatformDefault = false}) {
+              : ({bool allowPlatformDefault = false}) async {
                   D4.callInterpreterCallback(visitor!, onRespondRaw, [], {
                     'allowPlatformDefault': allowPlatformDefault,
                   });
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
         );
       },

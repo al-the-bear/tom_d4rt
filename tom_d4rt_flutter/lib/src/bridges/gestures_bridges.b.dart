@@ -1,6 +1,6 @@
 // D4rt Bridge - Generated file, do not edit
 // Sources: 27 files
-// Generated: 2026-12-07T04:32:51.379494 by tom_d4rt_generator 1.72.0
+// Generated: 2026-12-09T21:45:39.341539 by tom_d4rt_generator 1.76.0
 
 // ignore_for_file: unused_import, deprecated_member_use, prefer_function_declarations_over_variables, implementation_imports, sort_child_properties_last, non_constant_identifier_names, avoid_function_literals_in_foreach_calls, invalid_use_of_protected_member, unnecessary_non_null_assertion, invalid_use_of_visible_for_testing_member, unnecessary_cast, unused_local_variable, no_leading_underscores_for_local_identifiers, prefer_is_empty, unnecessary_question_mark, unreachable_switch_case, unintended_html_in_doc_comment, empty_constructor_bodies, prefer_const_constructors_in_immutables, prefer_final_fields, unused_field, must_call_super, no_logic_in_create_state, use_key_in_widget_constructors, annotate_overrides, non_const_argument_for_const_parameter, unnecessary_import
 
@@ -7083,10 +7083,11 @@ BridgedClass _createPointerScrollEventBridge() {
           embedderId: embedderId,
           onRespond: onRespondRaw == null
               ? null
-              : ({required bool allowPlatformDefault}) {
+              : ({required bool allowPlatformDefault}) async {
                   D4.callInterpreterCallback(visitor!, onRespondRaw, [], {
                     'allowPlatformDefault': allowPlatformDefault,
                   });
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
         );
       },
@@ -7367,10 +7368,11 @@ BridgedClass _createPointerScrollEventBridge() {
           embedderId: embedderId,
           onRespond: onRespondRaw == null
               ? null
-              : ({required bool allowPlatformDefault}) {
+              : ({required bool allowPlatformDefault}) async {
                   D4.callInterpreterCallback(visitor!, onRespondRaw, [], {
                     'allowPlatformDefault': allowPlatformDefault,
                   });
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
         );
       },
@@ -10569,8 +10571,9 @@ BridgedClass _createPointerRouterBridge() {
           2,
           'transform',
         );
-        t.addRoute(pointer, ($flutter_13.PointerEvent p0) {
+        t.addRoute(pointer, ($flutter_13.PointerEvent p0) async {
           D4.callInterpreterCallback(visitor!, routeRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         }, transform);
         return null;
       },
@@ -10592,8 +10595,9 @@ BridgedClass _createPointerRouterBridge() {
           );
         }
         final routeRaw = positional[1];
-        t.removeRoute(pointer, ($flutter_13.PointerEvent p0) {
+        t.removeRoute(pointer, ($flutter_13.PointerEvent p0) async {
           D4.callInterpreterCallback(visitor!, routeRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -10614,8 +10618,9 @@ BridgedClass _createPointerRouterBridge() {
           1,
           'transform',
         );
-        t.addGlobalRoute(($flutter_13.PointerEvent p0) {
+        t.addGlobalRoute(($flutter_13.PointerEvent p0) async {
           D4.callInterpreterCallback(visitor!, routeRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         }, transform);
         return null;
       },
@@ -10631,8 +10636,9 @@ BridgedClass _createPointerRouterBridge() {
           );
         }
         final routeRaw = positional[0];
-        t.removeGlobalRoute(($flutter_13.PointerEvent p0) {
+        t.removeGlobalRoute(($flutter_13.PointerEvent p0) async {
           D4.callInterpreterCallback(visitor!, routeRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -10701,8 +10707,9 @@ BridgedClass _createPointerSignalResolverBridge() {
           );
         }
         final callbackRaw = positional[1];
-        t.register(event, ($flutter_13.PointerSignalEvent p0) {
+        t.register(event, ($flutter_13.PointerSignalEvent p0) async {
           D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -13602,8 +13609,9 @@ BridgedClass _createForcePressGestureRecognizerBridge() {
             )
             .onStart = onStartRaw == null
             ? null
-            : ($flutter_14.ForcePressDetails p0) {
+            : ($flutter_14.ForcePressDetails p0) async {
                 D4.callInterpreterCallback(visitor!, onStartRaw, [p0]);
+                await Future.delayed(const Duration(milliseconds: 1));
               };
       },
       'onUpdate': (visitor, target, value) {
@@ -13618,8 +13626,9 @@ BridgedClass _createForcePressGestureRecognizerBridge() {
             )
             .onUpdate = onUpdateRaw == null
             ? null
-            : ($flutter_14.ForcePressDetails p0) {
+            : ($flutter_14.ForcePressDetails p0) async {
                 D4.callInterpreterCallback(visitor!, onUpdateRaw, [p0]);
+                await Future.delayed(const Duration(milliseconds: 1));
               };
       },
       'onPeak': (visitor, target, value) {
@@ -13631,8 +13640,9 @@ BridgedClass _createForcePressGestureRecognizerBridge() {
             )
             .onPeak = onPeakRaw == null
             ? null
-            : ($flutter_14.ForcePressDetails p0) {
+            : ($flutter_14.ForcePressDetails p0) async {
                 D4.callInterpreterCallback(visitor!, onPeakRaw, [p0]);
+                await Future.delayed(const Duration(milliseconds: 1));
               };
       },
       'onEnd': (visitor, target, value) {
@@ -13644,8 +13654,9 @@ BridgedClass _createForcePressGestureRecognizerBridge() {
             )
             .onEnd = onEndRaw == null
             ? null
-            : ($flutter_14.ForcePressDetails p0) {
+            : ($flutter_14.ForcePressDetails p0) async {
                 D4.callInterpreterCallback(visitor!, onEndRaw, [p0]);
+                await Future.delayed(const Duration(milliseconds: 1));
               };
       },
     },
@@ -14983,8 +14994,9 @@ BridgedClass _createLongPressGestureRecognizerBridge() {
             )
             .onLongPressDown = onLongPressDownRaw == null
             ? null
-            : ($flutter_18.LongPressDownDetails p0) {
+            : ($flutter_18.LongPressDownDetails p0) async {
                 D4.callInterpreterCallback(visitor!, onLongPressDownRaw, [p0]);
+                await Future.delayed(const Duration(milliseconds: 1));
               };
       },
       'onLongPressCancel': (visitor, target, value) {
@@ -14999,8 +15011,9 @@ BridgedClass _createLongPressGestureRecognizerBridge() {
             )
             .onLongPressCancel = onLongPressCancelRaw == null
             ? null
-            : () {
+            : () async {
                 D4.callInterpreterCallback(visitor!, onLongPressCancelRaw, []);
+                await Future.delayed(const Duration(milliseconds: 1));
               };
       },
       'onLongPress': (visitor, target, value) {
@@ -15015,8 +15028,9 @@ BridgedClass _createLongPressGestureRecognizerBridge() {
             )
             .onLongPress = onLongPressRaw == null
             ? null
-            : () {
+            : () async {
                 D4.callInterpreterCallback(visitor!, onLongPressRaw, []);
+                await Future.delayed(const Duration(milliseconds: 1));
               };
       },
       'onLongPressStart': (visitor, target, value) {
@@ -15031,8 +15045,9 @@ BridgedClass _createLongPressGestureRecognizerBridge() {
             )
             .onLongPressStart = onLongPressStartRaw == null
             ? null
-            : ($flutter_18.LongPressStartDetails p0) {
+            : ($flutter_18.LongPressStartDetails p0) async {
                 D4.callInterpreterCallback(visitor!, onLongPressStartRaw, [p0]);
+                await Future.delayed(const Duration(milliseconds: 1));
               };
       },
       'onLongPressMoveUpdate': (visitor, target, value) {
@@ -15047,10 +15062,11 @@ BridgedClass _createLongPressGestureRecognizerBridge() {
             )
             .onLongPressMoveUpdate = onLongPressMoveUpdateRaw == null
             ? null
-            : ($flutter_18.LongPressMoveUpdateDetails p0) {
+            : ($flutter_18.LongPressMoveUpdateDetails p0) async {
                 D4.callInterpreterCallback(visitor!, onLongPressMoveUpdateRaw, [
                   p0,
                 ]);
+                await Future.delayed(const Duration(milliseconds: 1));
               };
       },
       'onLongPressUp': (visitor, target, value) {
@@ -15065,8 +15081,9 @@ BridgedClass _createLongPressGestureRecognizerBridge() {
             )
             .onLongPressUp = onLongPressUpRaw == null
             ? null
-            : () {
+            : () async {
                 D4.callInterpreterCallback(visitor!, onLongPressUpRaw, []);
+                await Future.delayed(const Duration(milliseconds: 1));
               };
       },
       'onLongPressEnd': (visitor, target, value) {
@@ -15081,8 +15098,9 @@ BridgedClass _createLongPressGestureRecognizerBridge() {
             )
             .onLongPressEnd = onLongPressEndRaw == null
             ? null
-            : ($flutter_18.LongPressEndDetails p0) {
+            : ($flutter_18.LongPressEndDetails p0) async {
                 D4.callInterpreterCallback(visitor!, onLongPressEndRaw, [p0]);
+                await Future.delayed(const Duration(milliseconds: 1));
               };
       },
       'onSecondaryLongPressDown': (visitor, target, value) {
@@ -15097,12 +15115,13 @@ BridgedClass _createLongPressGestureRecognizerBridge() {
             )
             .onSecondaryLongPressDown = onSecondaryLongPressDownRaw == null
             ? null
-            : ($flutter_18.LongPressDownDetails p0) {
+            : ($flutter_18.LongPressDownDetails p0) async {
                 D4.callInterpreterCallback(
                   visitor!,
                   onSecondaryLongPressDownRaw,
                   [p0],
                 );
+                await Future.delayed(const Duration(milliseconds: 1));
               };
       },
       'onSecondaryLongPressCancel': (visitor, target, value) {
@@ -15118,12 +15137,13 @@ BridgedClass _createLongPressGestureRecognizerBridge() {
             )
             .onSecondaryLongPressCancel = onSecondaryLongPressCancelRaw == null
             ? null
-            : () {
+            : () async {
                 D4.callInterpreterCallback(
                   visitor!,
                   onSecondaryLongPressCancelRaw,
                   [],
                 );
+                await Future.delayed(const Duration(milliseconds: 1));
               };
       },
       'onSecondaryLongPress': (visitor, target, value) {
@@ -15138,12 +15158,13 @@ BridgedClass _createLongPressGestureRecognizerBridge() {
             )
             .onSecondaryLongPress = onSecondaryLongPressRaw == null
             ? null
-            : () {
+            : () async {
                 D4.callInterpreterCallback(
                   visitor!,
                   onSecondaryLongPressRaw,
                   [],
                 );
+                await Future.delayed(const Duration(milliseconds: 1));
               };
       },
       'onSecondaryLongPressStart': (visitor, target, value) {
@@ -15159,12 +15180,13 @@ BridgedClass _createLongPressGestureRecognizerBridge() {
             )
             .onSecondaryLongPressStart = onSecondaryLongPressStartRaw == null
             ? null
-            : ($flutter_18.LongPressStartDetails p0) {
+            : ($flutter_18.LongPressStartDetails p0) async {
                 D4.callInterpreterCallback(
                   visitor!,
                   onSecondaryLongPressStartRaw,
                   [p0],
                 );
+                await Future.delayed(const Duration(milliseconds: 1));
               };
       },
       'onSecondaryLongPressMoveUpdate': (visitor, target, value) {
@@ -15181,12 +15203,13 @@ BridgedClass _createLongPressGestureRecognizerBridge() {
                 .onSecondaryLongPressMoveUpdate =
             onSecondaryLongPressMoveUpdateRaw == null
             ? null
-            : ($flutter_18.LongPressMoveUpdateDetails p0) {
+            : ($flutter_18.LongPressMoveUpdateDetails p0) async {
                 D4.callInterpreterCallback(
                   visitor!,
                   onSecondaryLongPressMoveUpdateRaw,
                   [p0],
                 );
+                await Future.delayed(const Duration(milliseconds: 1));
               };
       },
       'onSecondaryLongPressUp': (visitor, target, value) {
@@ -15201,12 +15224,13 @@ BridgedClass _createLongPressGestureRecognizerBridge() {
             )
             .onSecondaryLongPressUp = onSecondaryLongPressUpRaw == null
             ? null
-            : () {
+            : () async {
                 D4.callInterpreterCallback(
                   visitor!,
                   onSecondaryLongPressUpRaw,
                   [],
                 );
+                await Future.delayed(const Duration(milliseconds: 1));
               };
       },
       'onSecondaryLongPressEnd': (visitor, target, value) {
@@ -15221,12 +15245,13 @@ BridgedClass _createLongPressGestureRecognizerBridge() {
             )
             .onSecondaryLongPressEnd = onSecondaryLongPressEndRaw == null
             ? null
-            : ($flutter_18.LongPressEndDetails p0) {
+            : ($flutter_18.LongPressEndDetails p0) async {
                 D4.callInterpreterCallback(
                   visitor!,
                   onSecondaryLongPressEndRaw,
                   [p0],
                 );
+                await Future.delayed(const Duration(milliseconds: 1));
               };
       },
       'onTertiaryLongPressDown': (visitor, target, value) {
@@ -15241,12 +15266,13 @@ BridgedClass _createLongPressGestureRecognizerBridge() {
             )
             .onTertiaryLongPressDown = onTertiaryLongPressDownRaw == null
             ? null
-            : ($flutter_18.LongPressDownDetails p0) {
+            : ($flutter_18.LongPressDownDetails p0) async {
                 D4.callInterpreterCallback(
                   visitor!,
                   onTertiaryLongPressDownRaw,
                   [p0],
                 );
+                await Future.delayed(const Duration(milliseconds: 1));
               };
       },
       'onTertiaryLongPressCancel': (visitor, target, value) {
@@ -15262,12 +15288,13 @@ BridgedClass _createLongPressGestureRecognizerBridge() {
             )
             .onTertiaryLongPressCancel = onTertiaryLongPressCancelRaw == null
             ? null
-            : () {
+            : () async {
                 D4.callInterpreterCallback(
                   visitor!,
                   onTertiaryLongPressCancelRaw,
                   [],
                 );
+                await Future.delayed(const Duration(milliseconds: 1));
               };
       },
       'onTertiaryLongPress': (visitor, target, value) {
@@ -15282,12 +15309,13 @@ BridgedClass _createLongPressGestureRecognizerBridge() {
             )
             .onTertiaryLongPress = onTertiaryLongPressRaw == null
             ? null
-            : () {
+            : () async {
                 D4.callInterpreterCallback(
                   visitor!,
                   onTertiaryLongPressRaw,
                   [],
                 );
+                await Future.delayed(const Duration(milliseconds: 1));
               };
       },
       'onTertiaryLongPressStart': (visitor, target, value) {
@@ -15302,12 +15330,13 @@ BridgedClass _createLongPressGestureRecognizerBridge() {
             )
             .onTertiaryLongPressStart = onTertiaryLongPressStartRaw == null
             ? null
-            : ($flutter_18.LongPressStartDetails p0) {
+            : ($flutter_18.LongPressStartDetails p0) async {
                 D4.callInterpreterCallback(
                   visitor!,
                   onTertiaryLongPressStartRaw,
                   [p0],
                 );
+                await Future.delayed(const Duration(milliseconds: 1));
               };
       },
       'onTertiaryLongPressMoveUpdate': (visitor, target, value) {
@@ -15324,12 +15353,13 @@ BridgedClass _createLongPressGestureRecognizerBridge() {
                 .onTertiaryLongPressMoveUpdate =
             onTertiaryLongPressMoveUpdateRaw == null
             ? null
-            : ($flutter_18.LongPressMoveUpdateDetails p0) {
+            : ($flutter_18.LongPressMoveUpdateDetails p0) async {
                 D4.callInterpreterCallback(
                   visitor!,
                   onTertiaryLongPressMoveUpdateRaw,
                   [p0],
                 );
+                await Future.delayed(const Duration(milliseconds: 1));
               };
       },
       'onTertiaryLongPressUp': (visitor, target, value) {
@@ -15344,12 +15374,13 @@ BridgedClass _createLongPressGestureRecognizerBridge() {
             )
             .onTertiaryLongPressUp = onTertiaryLongPressUpRaw == null
             ? null
-            : () {
+            : () async {
                 D4.callInterpreterCallback(
                   visitor!,
                   onTertiaryLongPressUpRaw,
                   [],
                 );
+                await Future.delayed(const Duration(milliseconds: 1));
               };
       },
       'onTertiaryLongPressEnd': (visitor, target, value) {
@@ -15364,12 +15395,13 @@ BridgedClass _createLongPressGestureRecognizerBridge() {
             )
             .onTertiaryLongPressEnd = onTertiaryLongPressEndRaw == null
             ? null
-            : ($flutter_18.LongPressEndDetails p0) {
+            : ($flutter_18.LongPressEndDetails p0) async {
                 D4.callInterpreterCallback(
                   visitor!,
                   onTertiaryLongPressEndRaw,
                   [p0],
                 );
+                await Future.delayed(const Duration(milliseconds: 1));
               };
       },
     },
@@ -18256,8 +18288,9 @@ BridgedClass _createDragGestureRecognizerBridge() {
             )
             .onDown = onDownRaw == null
             ? null
-            : ($flutter_11.DragDownDetails p0) {
+            : ($flutter_11.DragDownDetails p0) async {
                 D4.callInterpreterCallback(visitor!, onDownRaw, [p0]);
+                await Future.delayed(const Duration(milliseconds: 1));
               };
       },
       'onStart': (visitor, target, value) {
@@ -18272,8 +18305,9 @@ BridgedClass _createDragGestureRecognizerBridge() {
             )
             .onStart = onStartRaw == null
             ? null
-            : ($flutter_11.DragStartDetails p0) {
+            : ($flutter_11.DragStartDetails p0) async {
                 D4.callInterpreterCallback(visitor!, onStartRaw, [p0]);
+                await Future.delayed(const Duration(milliseconds: 1));
               };
       },
       'onUpdate': (visitor, target, value) {
@@ -18288,8 +18322,9 @@ BridgedClass _createDragGestureRecognizerBridge() {
             )
             .onUpdate = onUpdateRaw == null
             ? null
-            : ($flutter_11.DragUpdateDetails p0) {
+            : ($flutter_11.DragUpdateDetails p0) async {
                 D4.callInterpreterCallback(visitor!, onUpdateRaw, [p0]);
+                await Future.delayed(const Duration(milliseconds: 1));
               };
       },
       'onEnd': (visitor, target, value) {
@@ -18301,8 +18336,9 @@ BridgedClass _createDragGestureRecognizerBridge() {
             )
             .onEnd = onEndRaw == null
             ? null
-            : ($flutter_11.DragEndDetails p0) {
+            : ($flutter_11.DragEndDetails p0) async {
                 D4.callInterpreterCallback(visitor!, onEndRaw, [p0]);
+                await Future.delayed(const Duration(milliseconds: 1));
               };
       },
       'onCancel': (visitor, target, value) {
@@ -18317,8 +18353,9 @@ BridgedClass _createDragGestureRecognizerBridge() {
             )
             .onCancel = onCancelRaw == null
             ? null
-            : () {
+            : () async {
                 D4.callInterpreterCallback(visitor!, onCancelRaw, []);
+                await Future.delayed(const Duration(milliseconds: 1));
               };
       },
       'minFlingDistance': (visitor, target, value) =>
@@ -19243,8 +19280,9 @@ BridgedClass _createVerticalDragGestureRecognizerBridge() {
             )
             .onDown = onDownRaw == null
             ? null
-            : ($flutter_11.DragDownDetails p0) {
+            : ($flutter_11.DragDownDetails p0) async {
                 D4.callInterpreterCallback(visitor!, onDownRaw, [p0]);
+                await Future.delayed(const Duration(milliseconds: 1));
               };
       },
       'onStart': (visitor, target, value) {
@@ -19259,8 +19297,9 @@ BridgedClass _createVerticalDragGestureRecognizerBridge() {
             )
             .onStart = onStartRaw == null
             ? null
-            : ($flutter_11.DragStartDetails p0) {
+            : ($flutter_11.DragStartDetails p0) async {
                 D4.callInterpreterCallback(visitor!, onStartRaw, [p0]);
+                await Future.delayed(const Duration(milliseconds: 1));
               };
       },
       'onUpdate': (visitor, target, value) {
@@ -19275,8 +19314,9 @@ BridgedClass _createVerticalDragGestureRecognizerBridge() {
             )
             .onUpdate = onUpdateRaw == null
             ? null
-            : ($flutter_11.DragUpdateDetails p0) {
+            : ($flutter_11.DragUpdateDetails p0) async {
                 D4.callInterpreterCallback(visitor!, onUpdateRaw, [p0]);
+                await Future.delayed(const Duration(milliseconds: 1));
               };
       },
       'onEnd': (visitor, target, value) {
@@ -19288,8 +19328,9 @@ BridgedClass _createVerticalDragGestureRecognizerBridge() {
             )
             .onEnd = onEndRaw == null
             ? null
-            : ($flutter_11.DragEndDetails p0) {
+            : ($flutter_11.DragEndDetails p0) async {
                 D4.callInterpreterCallback(visitor!, onEndRaw, [p0]);
+                await Future.delayed(const Duration(milliseconds: 1));
               };
       },
       'onCancel': (visitor, target, value) {
@@ -19304,8 +19345,9 @@ BridgedClass _createVerticalDragGestureRecognizerBridge() {
             )
             .onCancel = onCancelRaw == null
             ? null
-            : () {
+            : () async {
                 D4.callInterpreterCallback(visitor!, onCancelRaw, []);
+                await Future.delayed(const Duration(milliseconds: 1));
               };
       },
       'minFlingDistance': (visitor, target, value) =>
@@ -20241,8 +20283,9 @@ BridgedClass _createHorizontalDragGestureRecognizerBridge() {
             )
             .onDown = onDownRaw == null
             ? null
-            : ($flutter_11.DragDownDetails p0) {
+            : ($flutter_11.DragDownDetails p0) async {
                 D4.callInterpreterCallback(visitor!, onDownRaw, [p0]);
+                await Future.delayed(const Duration(milliseconds: 1));
               };
       },
       'onStart': (visitor, target, value) {
@@ -20257,8 +20300,9 @@ BridgedClass _createHorizontalDragGestureRecognizerBridge() {
             )
             .onStart = onStartRaw == null
             ? null
-            : ($flutter_11.DragStartDetails p0) {
+            : ($flutter_11.DragStartDetails p0) async {
                 D4.callInterpreterCallback(visitor!, onStartRaw, [p0]);
+                await Future.delayed(const Duration(milliseconds: 1));
               };
       },
       'onUpdate': (visitor, target, value) {
@@ -20273,8 +20317,9 @@ BridgedClass _createHorizontalDragGestureRecognizerBridge() {
             )
             .onUpdate = onUpdateRaw == null
             ? null
-            : ($flutter_11.DragUpdateDetails p0) {
+            : ($flutter_11.DragUpdateDetails p0) async {
                 D4.callInterpreterCallback(visitor!, onUpdateRaw, [p0]);
+                await Future.delayed(const Duration(milliseconds: 1));
               };
       },
       'onEnd': (visitor, target, value) {
@@ -20286,8 +20331,9 @@ BridgedClass _createHorizontalDragGestureRecognizerBridge() {
             )
             .onEnd = onEndRaw == null
             ? null
-            : ($flutter_11.DragEndDetails p0) {
+            : ($flutter_11.DragEndDetails p0) async {
                 D4.callInterpreterCallback(visitor!, onEndRaw, [p0]);
+                await Future.delayed(const Duration(milliseconds: 1));
               };
       },
       'onCancel': (visitor, target, value) {
@@ -20302,8 +20348,9 @@ BridgedClass _createHorizontalDragGestureRecognizerBridge() {
             )
             .onCancel = onCancelRaw == null
             ? null
-            : () {
+            : () async {
                 D4.callInterpreterCallback(visitor!, onCancelRaw, []);
+                await Future.delayed(const Duration(milliseconds: 1));
               };
       },
       'minFlingDistance': (visitor, target, value) =>
@@ -21263,8 +21310,9 @@ BridgedClass _createPanGestureRecognizerBridge() {
             )
             .onDown = onDownRaw == null
             ? null
-            : ($flutter_11.DragDownDetails p0) {
+            : ($flutter_11.DragDownDetails p0) async {
                 D4.callInterpreterCallback(visitor!, onDownRaw, [p0]);
+                await Future.delayed(const Duration(milliseconds: 1));
               };
       },
       'onStart': (visitor, target, value) {
@@ -21279,8 +21327,9 @@ BridgedClass _createPanGestureRecognizerBridge() {
             )
             .onStart = onStartRaw == null
             ? null
-            : ($flutter_11.DragStartDetails p0) {
+            : ($flutter_11.DragStartDetails p0) async {
                 D4.callInterpreterCallback(visitor!, onStartRaw, [p0]);
+                await Future.delayed(const Duration(milliseconds: 1));
               };
       },
       'onUpdate': (visitor, target, value) {
@@ -21295,8 +21344,9 @@ BridgedClass _createPanGestureRecognizerBridge() {
             )
             .onUpdate = onUpdateRaw == null
             ? null
-            : ($flutter_11.DragUpdateDetails p0) {
+            : ($flutter_11.DragUpdateDetails p0) async {
                 D4.callInterpreterCallback(visitor!, onUpdateRaw, [p0]);
+                await Future.delayed(const Duration(milliseconds: 1));
               };
       },
       'onEnd': (visitor, target, value) {
@@ -21308,8 +21358,9 @@ BridgedClass _createPanGestureRecognizerBridge() {
             )
             .onEnd = onEndRaw == null
             ? null
-            : ($flutter_11.DragEndDetails p0) {
+            : ($flutter_11.DragEndDetails p0) async {
                 D4.callInterpreterCallback(visitor!, onEndRaw, [p0]);
+                await Future.delayed(const Duration(milliseconds: 1));
               };
       },
       'onCancel': (visitor, target, value) {
@@ -21324,8 +21375,9 @@ BridgedClass _createPanGestureRecognizerBridge() {
             )
             .onCancel = onCancelRaw == null
             ? null
-            : () {
+            : () async {
                 D4.callInterpreterCallback(visitor!, onCancelRaw, []);
+                await Future.delayed(const Duration(milliseconds: 1));
               };
       },
       'minFlingDistance': (visitor, target, value) =>
@@ -26226,8 +26278,9 @@ BridgedClass _createTapGestureRecognizerBridge() {
             )
             .onTapDown = onTapDownRaw == null
             ? null
-            : ($flutter_28.TapDownDetails p0) {
+            : ($flutter_28.TapDownDetails p0) async {
                 D4.callInterpreterCallback(visitor!, onTapDownRaw, [p0]);
+                await Future.delayed(const Duration(milliseconds: 1));
               };
       },
       'onTapUp': (visitor, target, value) {
@@ -26242,8 +26295,9 @@ BridgedClass _createTapGestureRecognizerBridge() {
             )
             .onTapUp = onTapUpRaw == null
             ? null
-            : ($flutter_28.TapUpDetails p0) {
+            : ($flutter_28.TapUpDetails p0) async {
                 D4.callInterpreterCallback(visitor!, onTapUpRaw, [p0]);
+                await Future.delayed(const Duration(milliseconds: 1));
               };
       },
       'onTap': (visitor, target, value) {
@@ -26255,8 +26309,9 @@ BridgedClass _createTapGestureRecognizerBridge() {
             )
             .onTap = onTapRaw == null
             ? null
-            : () {
+            : () async {
                 D4.callInterpreterCallback(visitor!, onTapRaw, []);
+                await Future.delayed(const Duration(milliseconds: 1));
               };
       },
       'onTapMove': (visitor, target, value) {
@@ -26271,8 +26326,9 @@ BridgedClass _createTapGestureRecognizerBridge() {
             )
             .onTapMove = onTapMoveRaw == null
             ? null
-            : ($flutter_28.TapMoveDetails p0) {
+            : ($flutter_28.TapMoveDetails p0) async {
                 D4.callInterpreterCallback(visitor!, onTapMoveRaw, [p0]);
+                await Future.delayed(const Duration(milliseconds: 1));
               };
       },
       'onTapCancel': (visitor, target, value) {
@@ -26287,8 +26343,9 @@ BridgedClass _createTapGestureRecognizerBridge() {
             )
             .onTapCancel = onTapCancelRaw == null
             ? null
-            : () {
+            : () async {
                 D4.callInterpreterCallback(visitor!, onTapCancelRaw, []);
+                await Future.delayed(const Duration(milliseconds: 1));
               };
       },
       'onSecondaryTap': (visitor, target, value) {
@@ -26303,8 +26360,9 @@ BridgedClass _createTapGestureRecognizerBridge() {
             )
             .onSecondaryTap = onSecondaryTapRaw == null
             ? null
-            : () {
+            : () async {
                 D4.callInterpreterCallback(visitor!, onSecondaryTapRaw, []);
+                await Future.delayed(const Duration(milliseconds: 1));
               };
       },
       'onSecondaryTapDown': (visitor, target, value) {
@@ -26319,10 +26377,11 @@ BridgedClass _createTapGestureRecognizerBridge() {
             )
             .onSecondaryTapDown = onSecondaryTapDownRaw == null
             ? null
-            : ($flutter_28.TapDownDetails p0) {
+            : ($flutter_28.TapDownDetails p0) async {
                 D4.callInterpreterCallback(visitor!, onSecondaryTapDownRaw, [
                   p0,
                 ]);
+                await Future.delayed(const Duration(milliseconds: 1));
               };
       },
       'onSecondaryTapUp': (visitor, target, value) {
@@ -26337,8 +26396,9 @@ BridgedClass _createTapGestureRecognizerBridge() {
             )
             .onSecondaryTapUp = onSecondaryTapUpRaw == null
             ? null
-            : ($flutter_28.TapUpDetails p0) {
+            : ($flutter_28.TapUpDetails p0) async {
                 D4.callInterpreterCallback(visitor!, onSecondaryTapUpRaw, [p0]);
+                await Future.delayed(const Duration(milliseconds: 1));
               };
       },
       'onSecondaryTapCancel': (visitor, target, value) {
@@ -26353,12 +26413,13 @@ BridgedClass _createTapGestureRecognizerBridge() {
             )
             .onSecondaryTapCancel = onSecondaryTapCancelRaw == null
             ? null
-            : () {
+            : () async {
                 D4.callInterpreterCallback(
                   visitor!,
                   onSecondaryTapCancelRaw,
                   [],
                 );
+                await Future.delayed(const Duration(milliseconds: 1));
               };
       },
       'onTertiaryTapDown': (visitor, target, value) {
@@ -26373,10 +26434,11 @@ BridgedClass _createTapGestureRecognizerBridge() {
             )
             .onTertiaryTapDown = onTertiaryTapDownRaw == null
             ? null
-            : ($flutter_28.TapDownDetails p0) {
+            : ($flutter_28.TapDownDetails p0) async {
                 D4.callInterpreterCallback(visitor!, onTertiaryTapDownRaw, [
                   p0,
                 ]);
+                await Future.delayed(const Duration(milliseconds: 1));
               };
       },
       'onTertiaryTapUp': (visitor, target, value) {
@@ -26391,8 +26453,9 @@ BridgedClass _createTapGestureRecognizerBridge() {
             )
             .onTertiaryTapUp = onTertiaryTapUpRaw == null
             ? null
-            : ($flutter_28.TapUpDetails p0) {
+            : ($flutter_28.TapUpDetails p0) async {
                 D4.callInterpreterCallback(visitor!, onTertiaryTapUpRaw, [p0]);
+                await Future.delayed(const Duration(milliseconds: 1));
               };
       },
       'onTertiaryTapCancel': (visitor, target, value) {
@@ -26407,12 +26470,13 @@ BridgedClass _createTapGestureRecognizerBridge() {
             )
             .onTertiaryTapCancel = onTertiaryTapCancelRaw == null
             ? null
-            : () {
+            : () async {
                 D4.callInterpreterCallback(
                   visitor!,
                   onTertiaryTapCancelRaw,
                   [],
                 );
+                await Future.delayed(const Duration(milliseconds: 1));
               };
       },
     },
@@ -27208,8 +27272,9 @@ BridgedClass _createDoubleTapGestureRecognizerBridge() {
             )
             .onDoubleTapDown = onDoubleTapDownRaw == null
             ? null
-            : ($flutter_28.TapDownDetails p0) {
+            : ($flutter_28.TapDownDetails p0) async {
                 D4.callInterpreterCallback(visitor!, onDoubleTapDownRaw, [p0]);
+                await Future.delayed(const Duration(milliseconds: 1));
               };
       },
       'onDoubleTap': (visitor, target, value) {
@@ -27224,8 +27289,9 @@ BridgedClass _createDoubleTapGestureRecognizerBridge() {
             )
             .onDoubleTap = onDoubleTapRaw == null
             ? null
-            : () {
+            : () async {
                 D4.callInterpreterCallback(visitor!, onDoubleTapRaw, []);
+                await Future.delayed(const Duration(milliseconds: 1));
               };
       },
       'onDoubleTapCancel': (visitor, target, value) {
@@ -27240,8 +27306,9 @@ BridgedClass _createDoubleTapGestureRecognizerBridge() {
             )
             .onDoubleTapCancel = onDoubleTapCancelRaw == null
             ? null
-            : () {
+            : () async {
                 D4.callInterpreterCallback(visitor!, onDoubleTapCancelRaw, []);
+                await Future.delayed(const Duration(milliseconds: 1));
               };
       },
     },
@@ -27786,8 +27853,9 @@ BridgedClass _createMultiTapGestureRecognizerBridge() {
             )
             .onTapDown = onTapDownRaw == null
             ? null
-            : (int p0, $flutter_28.TapDownDetails p1) {
+            : (int p0, $flutter_28.TapDownDetails p1) async {
                 D4.callInterpreterCallback(visitor!, onTapDownRaw, [p0, p1]);
+                await Future.delayed(const Duration(milliseconds: 1));
               };
       },
       'onTapUp': (visitor, target, value) {
@@ -27802,8 +27870,9 @@ BridgedClass _createMultiTapGestureRecognizerBridge() {
             )
             .onTapUp = onTapUpRaw == null
             ? null
-            : (int p0, $flutter_28.TapUpDetails p1) {
+            : (int p0, $flutter_28.TapUpDetails p1) async {
                 D4.callInterpreterCallback(visitor!, onTapUpRaw, [p0, p1]);
+                await Future.delayed(const Duration(milliseconds: 1));
               };
       },
       'onTap': (visitor, target, value) {
@@ -27815,8 +27884,9 @@ BridgedClass _createMultiTapGestureRecognizerBridge() {
             )
             .onTap = onTapRaw == null
             ? null
-            : (int p0) {
+            : (int p0) async {
                 D4.callInterpreterCallback(visitor!, onTapRaw, [p0]);
+                await Future.delayed(const Duration(milliseconds: 1));
               };
       },
       'onTapCancel': (visitor, target, value) {
@@ -27831,8 +27901,9 @@ BridgedClass _createMultiTapGestureRecognizerBridge() {
             )
             .onTapCancel = onTapCancelRaw == null
             ? null
-            : (int p0) {
+            : (int p0) async {
                 D4.callInterpreterCallback(visitor!, onTapCancelRaw, [p0]);
+                await Future.delayed(const Duration(milliseconds: 1));
               };
       },
       'longTapDelay': (visitor, target, value) =>
@@ -27857,11 +27928,12 @@ BridgedClass _createMultiTapGestureRecognizerBridge() {
             )
             .onLongTapDown = onLongTapDownRaw == null
             ? null
-            : (int p0, $flutter_28.TapDownDetails p1) {
+            : (int p0, $flutter_28.TapDownDetails p1) async {
                 D4.callInterpreterCallback(visitor!, onLongTapDownRaw, [
                   p0,
                   p1,
                 ]);
+                await Future.delayed(const Duration(milliseconds: 1));
               };
       },
     },
@@ -28747,8 +28819,9 @@ BridgedClass _createSerialTapGestureRecognizerBridge() {
             )
             .onSerialTapDown = onSerialTapDownRaw == null
             ? null
-            : ($flutter_22.SerialTapDownDetails p0) {
+            : ($flutter_22.SerialTapDownDetails p0) async {
                 D4.callInterpreterCallback(visitor!, onSerialTapDownRaw, [p0]);
+                await Future.delayed(const Duration(milliseconds: 1));
               };
       },
       'onSerialTapCancel': (visitor, target, value) {
@@ -28763,10 +28836,11 @@ BridgedClass _createSerialTapGestureRecognizerBridge() {
             )
             .onSerialTapCancel = onSerialTapCancelRaw == null
             ? null
-            : ($flutter_22.SerialTapCancelDetails p0) {
+            : ($flutter_22.SerialTapCancelDetails p0) async {
                 D4.callInterpreterCallback(visitor!, onSerialTapCancelRaw, [
                   p0,
                 ]);
+                await Future.delayed(const Duration(milliseconds: 1));
               };
       },
       'onSerialTapUp': (visitor, target, value) {
@@ -28781,8 +28855,9 @@ BridgedClass _createSerialTapGestureRecognizerBridge() {
             )
             .onSerialTapUp = onSerialTapUpRaw == null
             ? null
-            : ($flutter_22.SerialTapUpDetails p0) {
+            : ($flutter_22.SerialTapUpDetails p0) async {
                 D4.callInterpreterCallback(visitor!, onSerialTapUpRaw, [p0]);
+                await Future.delayed(const Duration(milliseconds: 1));
               };
       },
     },
@@ -29249,8 +29324,11 @@ BridgedClass _createPointerEventResamplerBridge() {
           );
         }
         final callbackRaw = positional[2];
-        t.sample(sampleTime, nextSampleTime, ($flutter_13.PointerEvent p0) {
+        t.sample(sampleTime, nextSampleTime, (
+          $flutter_13.PointerEvent p0,
+        ) async {
           D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -29266,8 +29344,9 @@ BridgedClass _createPointerEventResamplerBridge() {
           );
         }
         final callbackRaw = positional[0];
-        t.stop(($flutter_13.PointerEvent p0) {
+        t.stop(($flutter_13.PointerEvent p0) async {
           D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -29987,8 +30066,9 @@ BridgedClass _createScaleGestureRecognizerBridge() {
             )
             .onStart = onStartRaw == null
             ? null
-            : ($flutter_27.ScaleStartDetails p0) {
+            : ($flutter_27.ScaleStartDetails p0) async {
                 D4.callInterpreterCallback(visitor!, onStartRaw, [p0]);
+                await Future.delayed(const Duration(milliseconds: 1));
               };
       },
       'onUpdate': (visitor, target, value) {
@@ -30003,8 +30083,9 @@ BridgedClass _createScaleGestureRecognizerBridge() {
             )
             .onUpdate = onUpdateRaw == null
             ? null
-            : ($flutter_27.ScaleUpdateDetails p0) {
+            : ($flutter_27.ScaleUpdateDetails p0) async {
                 D4.callInterpreterCallback(visitor!, onUpdateRaw, [p0]);
+                await Future.delayed(const Duration(milliseconds: 1));
               };
       },
       'onEnd': (visitor, target, value) {
@@ -30016,8 +30097,9 @@ BridgedClass _createScaleGestureRecognizerBridge() {
             )
             .onEnd = onEndRaw == null
             ? null
-            : ($flutter_27.ScaleEndDetails p0) {
+            : ($flutter_27.ScaleEndDetails p0) async {
                 D4.callInterpreterCallback(visitor!, onEndRaw, [p0]);
+                await Future.delayed(const Duration(milliseconds: 1));
               };
       },
       'trackpadScrollCausesScale': (visitor, target, value) =>
@@ -31550,8 +31632,9 @@ BridgedClass _createBaseTapAndDragGestureRecognizerBridge() {
             )
             .onTapDown = onTapDownRaw == null
             ? null
-            : ($flutter_29.TapDragDownDetails p0) {
+            : ($flutter_29.TapDragDownDetails p0) async {
                 D4.callInterpreterCallback(visitor!, onTapDownRaw, [p0]);
+                await Future.delayed(const Duration(milliseconds: 1));
               };
       },
       'onTapUp': (visitor, target, value) {
@@ -31566,8 +31649,9 @@ BridgedClass _createBaseTapAndDragGestureRecognizerBridge() {
             )
             .onTapUp = onTapUpRaw == null
             ? null
-            : ($flutter_29.TapDragUpDetails p0) {
+            : ($flutter_29.TapDragUpDetails p0) async {
                 D4.callInterpreterCallback(visitor!, onTapUpRaw, [p0]);
+                await Future.delayed(const Duration(milliseconds: 1));
               };
       },
       'onDragStart': (visitor, target, value) {
@@ -31582,8 +31666,9 @@ BridgedClass _createBaseTapAndDragGestureRecognizerBridge() {
             )
             .onDragStart = onDragStartRaw == null
             ? null
-            : ($flutter_29.TapDragStartDetails p0) {
+            : ($flutter_29.TapDragStartDetails p0) async {
                 D4.callInterpreterCallback(visitor!, onDragStartRaw, [p0]);
+                await Future.delayed(const Duration(milliseconds: 1));
               };
       },
       'onDragUpdate': (visitor, target, value) {
@@ -31598,8 +31683,9 @@ BridgedClass _createBaseTapAndDragGestureRecognizerBridge() {
             )
             .onDragUpdate = onDragUpdateRaw == null
             ? null
-            : ($flutter_29.TapDragUpdateDetails p0) {
+            : ($flutter_29.TapDragUpdateDetails p0) async {
                 D4.callInterpreterCallback(visitor!, onDragUpdateRaw, [p0]);
+                await Future.delayed(const Duration(milliseconds: 1));
               };
       },
       'onDragEnd': (visitor, target, value) {
@@ -31614,8 +31700,9 @@ BridgedClass _createBaseTapAndDragGestureRecognizerBridge() {
             )
             .onDragEnd = onDragEndRaw == null
             ? null
-            : ($flutter_29.TapDragEndDetails p0) {
+            : ($flutter_29.TapDragEndDetails p0) async {
                 D4.callInterpreterCallback(visitor!, onDragEndRaw, [p0]);
+                await Future.delayed(const Duration(milliseconds: 1));
               };
       },
       'onCancel': (visitor, target, value) {
@@ -31630,8 +31717,9 @@ BridgedClass _createBaseTapAndDragGestureRecognizerBridge() {
             )
             .onCancel = onCancelRaw == null
             ? null
-            : () {
+            : () async {
                 D4.callInterpreterCallback(visitor!, onCancelRaw, []);
+                await Future.delayed(const Duration(milliseconds: 1));
               };
       },
       'onTapTrackStart': (visitor, target, value) {
@@ -31646,8 +31734,9 @@ BridgedClass _createBaseTapAndDragGestureRecognizerBridge() {
             )
             .onTapTrackStart = onTapTrackStartRaw == null
             ? null
-            : () {
+            : () async {
                 D4.callInterpreterCallback(visitor!, onTapTrackStartRaw, []);
+                await Future.delayed(const Duration(milliseconds: 1));
               };
       },
       'onTapTrackReset': (visitor, target, value) {
@@ -31662,8 +31751,9 @@ BridgedClass _createBaseTapAndDragGestureRecognizerBridge() {
             )
             .onTapTrackReset = onTapTrackResetRaw == null
             ? null
-            : () {
+            : () async {
                 D4.callInterpreterCallback(visitor!, onTapTrackResetRaw, []);
+                await Future.delayed(const Duration(milliseconds: 1));
               };
       },
     },
@@ -32466,8 +32556,9 @@ BridgedClass _createTapAndHorizontalDragGestureRecognizerBridge() {
             )
             .onTapDown = onTapDownRaw == null
             ? null
-            : ($flutter_29.TapDragDownDetails p0) {
+            : ($flutter_29.TapDragDownDetails p0) async {
                 D4.callInterpreterCallback(visitor!, onTapDownRaw, [p0]);
+                await Future.delayed(const Duration(milliseconds: 1));
               };
       },
       'onTapUp': (visitor, target, value) {
@@ -32482,8 +32573,9 @@ BridgedClass _createTapAndHorizontalDragGestureRecognizerBridge() {
             )
             .onTapUp = onTapUpRaw == null
             ? null
-            : ($flutter_29.TapDragUpDetails p0) {
+            : ($flutter_29.TapDragUpDetails p0) async {
                 D4.callInterpreterCallback(visitor!, onTapUpRaw, [p0]);
+                await Future.delayed(const Duration(milliseconds: 1));
               };
       },
       'onDragStart': (visitor, target, value) {
@@ -32498,8 +32590,9 @@ BridgedClass _createTapAndHorizontalDragGestureRecognizerBridge() {
             )
             .onDragStart = onDragStartRaw == null
             ? null
-            : ($flutter_29.TapDragStartDetails p0) {
+            : ($flutter_29.TapDragStartDetails p0) async {
                 D4.callInterpreterCallback(visitor!, onDragStartRaw, [p0]);
+                await Future.delayed(const Duration(milliseconds: 1));
               };
       },
       'onDragUpdate': (visitor, target, value) {
@@ -32514,8 +32607,9 @@ BridgedClass _createTapAndHorizontalDragGestureRecognizerBridge() {
             )
             .onDragUpdate = onDragUpdateRaw == null
             ? null
-            : ($flutter_29.TapDragUpdateDetails p0) {
+            : ($flutter_29.TapDragUpdateDetails p0) async {
                 D4.callInterpreterCallback(visitor!, onDragUpdateRaw, [p0]);
+                await Future.delayed(const Duration(milliseconds: 1));
               };
       },
       'onDragEnd': (visitor, target, value) {
@@ -32530,8 +32624,9 @@ BridgedClass _createTapAndHorizontalDragGestureRecognizerBridge() {
             )
             .onDragEnd = onDragEndRaw == null
             ? null
-            : ($flutter_29.TapDragEndDetails p0) {
+            : ($flutter_29.TapDragEndDetails p0) async {
                 D4.callInterpreterCallback(visitor!, onDragEndRaw, [p0]);
+                await Future.delayed(const Duration(milliseconds: 1));
               };
       },
       'onCancel': (visitor, target, value) {
@@ -32546,8 +32641,9 @@ BridgedClass _createTapAndHorizontalDragGestureRecognizerBridge() {
             )
             .onCancel = onCancelRaw == null
             ? null
-            : () {
+            : () async {
                 D4.callInterpreterCallback(visitor!, onCancelRaw, []);
+                await Future.delayed(const Duration(milliseconds: 1));
               };
       },
       'onTapTrackStart': (visitor, target, value) {
@@ -32562,8 +32658,9 @@ BridgedClass _createTapAndHorizontalDragGestureRecognizerBridge() {
             )
             .onTapTrackStart = onTapTrackStartRaw == null
             ? null
-            : () {
+            : () async {
                 D4.callInterpreterCallback(visitor!, onTapTrackStartRaw, []);
+                await Future.delayed(const Duration(milliseconds: 1));
               };
       },
       'onTapTrackReset': (visitor, target, value) {
@@ -32578,8 +32675,9 @@ BridgedClass _createTapAndHorizontalDragGestureRecognizerBridge() {
             )
             .onTapTrackReset = onTapTrackResetRaw == null
             ? null
-            : () {
+            : () async {
                 D4.callInterpreterCallback(visitor!, onTapTrackResetRaw, []);
+                await Future.delayed(const Duration(milliseconds: 1));
               };
       },
     },
@@ -33386,8 +33484,9 @@ BridgedClass _createTapAndPanGestureRecognizerBridge() {
             )
             .onTapDown = onTapDownRaw == null
             ? null
-            : ($flutter_29.TapDragDownDetails p0) {
+            : ($flutter_29.TapDragDownDetails p0) async {
                 D4.callInterpreterCallback(visitor!, onTapDownRaw, [p0]);
+                await Future.delayed(const Duration(milliseconds: 1));
               };
       },
       'onTapUp': (visitor, target, value) {
@@ -33402,8 +33501,9 @@ BridgedClass _createTapAndPanGestureRecognizerBridge() {
             )
             .onTapUp = onTapUpRaw == null
             ? null
-            : ($flutter_29.TapDragUpDetails p0) {
+            : ($flutter_29.TapDragUpDetails p0) async {
                 D4.callInterpreterCallback(visitor!, onTapUpRaw, [p0]);
+                await Future.delayed(const Duration(milliseconds: 1));
               };
       },
       'onDragStart': (visitor, target, value) {
@@ -33418,8 +33518,9 @@ BridgedClass _createTapAndPanGestureRecognizerBridge() {
             )
             .onDragStart = onDragStartRaw == null
             ? null
-            : ($flutter_29.TapDragStartDetails p0) {
+            : ($flutter_29.TapDragStartDetails p0) async {
                 D4.callInterpreterCallback(visitor!, onDragStartRaw, [p0]);
+                await Future.delayed(const Duration(milliseconds: 1));
               };
       },
       'onDragUpdate': (visitor, target, value) {
@@ -33434,8 +33535,9 @@ BridgedClass _createTapAndPanGestureRecognizerBridge() {
             )
             .onDragUpdate = onDragUpdateRaw == null
             ? null
-            : ($flutter_29.TapDragUpdateDetails p0) {
+            : ($flutter_29.TapDragUpdateDetails p0) async {
                 D4.callInterpreterCallback(visitor!, onDragUpdateRaw, [p0]);
+                await Future.delayed(const Duration(milliseconds: 1));
               };
       },
       'onDragEnd': (visitor, target, value) {
@@ -33450,8 +33552,9 @@ BridgedClass _createTapAndPanGestureRecognizerBridge() {
             )
             .onDragEnd = onDragEndRaw == null
             ? null
-            : ($flutter_29.TapDragEndDetails p0) {
+            : ($flutter_29.TapDragEndDetails p0) async {
                 D4.callInterpreterCallback(visitor!, onDragEndRaw, [p0]);
+                await Future.delayed(const Duration(milliseconds: 1));
               };
       },
       'onCancel': (visitor, target, value) {
@@ -33466,8 +33569,9 @@ BridgedClass _createTapAndPanGestureRecognizerBridge() {
             )
             .onCancel = onCancelRaw == null
             ? null
-            : () {
+            : () async {
                 D4.callInterpreterCallback(visitor!, onCancelRaw, []);
+                await Future.delayed(const Duration(milliseconds: 1));
               };
       },
       'onTapTrackStart': (visitor, target, value) {
@@ -33482,8 +33586,9 @@ BridgedClass _createTapAndPanGestureRecognizerBridge() {
             )
             .onTapTrackStart = onTapTrackStartRaw == null
             ? null
-            : () {
+            : () async {
                 D4.callInterpreterCallback(visitor!, onTapTrackStartRaw, []);
+                await Future.delayed(const Duration(milliseconds: 1));
               };
       },
       'onTapTrackReset': (visitor, target, value) {
@@ -33498,8 +33603,9 @@ BridgedClass _createTapAndPanGestureRecognizerBridge() {
             )
             .onTapTrackReset = onTapTrackResetRaw == null
             ? null
-            : () {
+            : () async {
                 D4.callInterpreterCallback(visitor!, onTapTrackResetRaw, []);
+                await Future.delayed(const Duration(milliseconds: 1));
               };
       },
     },

@@ -1,6 +1,6 @@
 // D4rt Bridge - Generated file, do not edit
 // Sources: 27 files
-// Generated: 2026-12-09T20:38:21.575655 by tom_d4rt_generator 1.75.0
+// Generated: 2026-12-09T21:43:26.825660 by tom_d4rt_generator 1.76.0
 
 // ignore_for_file: unused_import, deprecated_member_use, prefer_function_declarations_over_variables, implementation_imports, sort_child_properties_last, non_constant_identifier_names, avoid_function_literals_in_foreach_calls, invalid_use_of_protected_member, unnecessary_non_null_assertion, invalid_use_of_visible_for_testing_member, unnecessary_cast, unused_local_variable, no_leading_underscores_for_local_identifiers, prefer_is_empty, unnecessary_question_mark, unreachable_switch_case, unintended_html_in_doc_comment, empty_constructor_bodies, prefer_const_constructors_in_immutables, prefer_final_fields, unused_field, must_call_super, no_logic_in_create_state, use_key_in_widget_constructors, annotate_overrides, non_const_argument_for_const_parameter, unnecessary_import
 
@@ -1717,13 +1717,14 @@ class FlutterFoundationBridge {
             }
             if (named.containsKey('debugPrintOverride')) {
               final debugPrintOverrideRaw = named['debugPrintOverride'];
-              final debugPrintOverride = (String? p0, {int? wrapWidth}) {
+              final debugPrintOverride = (String? p0, {int? wrapWidth}) async {
                 D4.callInterpreterCallback(
                   visitor!,
                   debugPrintOverrideRaw,
                   [p0],
                   {'wrapWidth': wrapWidth},
                 );
+                await Future.delayed(const Duration(milliseconds: 1));
               };
               return $flutter_10.debugAssertAllFoundationVarsUnset(
                 reason,
@@ -2326,8 +2327,9 @@ BridgedClass _createCachingIterableBridge() {
           );
         }
         final actionRaw = positional[0];
-        (t as dynamic).forEach((dynamic p0) {
+        (t as dynamic).forEach((dynamic p0) async {
           D4.callInterpreterCallback(visitor!, actionRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -12263,8 +12265,9 @@ BridgedClass _createFlutterErrorBridge() {
         );
         $flutter_2.FlutterError.onError = onErrorRaw == null
             ? null
-            : ($flutter_2.FlutterErrorDetails p0) {
+            : ($flutter_2.FlutterErrorDetails p0) async {
                 D4.callInterpreterCallback(visitor!, onErrorRaw, [p0]);
+                await Future.delayed(const Duration(milliseconds: 1));
               };
       },
       'demangleStackTrace': (visitor, value) {
@@ -12293,8 +12296,9 @@ BridgedClass _createFlutterErrorBridge() {
           'presentError',
         );
         $flutter_2.FlutterError.presentError =
-            ($flutter_2.FlutterErrorDetails p0) {
+            ($flutter_2.FlutterErrorDetails p0) async {
               D4.callInterpreterCallback(visitor!, presentErrorRaw, [p0]);
+              await Future.delayed(const Duration(milliseconds: 1));
             };
       },
     },
@@ -13167,8 +13171,9 @@ BridgedClass _createListenableBridge() {
           );
         }
         final listenerRaw = positional[0];
-        t.addListener(() {
+        t.addListener(() async {
           D4.callInterpreterCallback(visitor!, listenerRaw, []);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -13184,8 +13189,9 @@ BridgedClass _createListenableBridge() {
           );
         }
         final listenerRaw = positional[0];
-        t.removeListener(() {
+        t.removeListener(() async {
           D4.callInterpreterCallback(visitor!, listenerRaw, []);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -13230,8 +13236,9 @@ BridgedClass _createValueListenableBridge() {
           );
         }
         final listenerRaw = positional[0];
-        t.addListener(() {
+        t.addListener(() async {
           D4.callInterpreterCallback(visitor!, listenerRaw, []);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -13247,8 +13254,9 @@ BridgedClass _createValueListenableBridge() {
           );
         }
         final listenerRaw = positional[0];
-        t.removeListener(() {
+        t.removeListener(() async {
           D4.callInterpreterCallback(visitor!, listenerRaw, []);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -13295,8 +13303,9 @@ BridgedClass _createChangeNotifierBridge() {
           );
         }
         final listenerRaw = positional[0];
-        t.addListener(() {
+        t.addListener(() async {
           D4.callInterpreterCallback(visitor!, listenerRaw, []);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -13312,8 +13321,9 @@ BridgedClass _createChangeNotifierBridge() {
           );
         }
         final listenerRaw = positional[0];
-        t.removeListener(() {
+        t.removeListener(() async {
           D4.callInterpreterCallback(visitor!, listenerRaw, []);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -13622,8 +13632,9 @@ BridgedClass _createValueNotifierBridge() {
           );
         }
         final listenerRaw = positional[0];
-        t.addListener(() {
+        t.addListener(() async {
           D4.callInterpreterCallback(visitor!, listenerRaw, []);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -13639,8 +13650,9 @@ BridgedClass _createValueNotifierBridge() {
           );
         }
         final listenerRaw = positional[0];
-        t.removeListener(() {
+        t.removeListener(() async {
           D4.callInterpreterCallback(visitor!, listenerRaw, []);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -14316,8 +14328,9 @@ BridgedClass _createFlutterMemoryAllocationsBridge() {
           );
         }
         final listenerRaw = positional[0];
-        t.addListener(($flutter_15.ObjectEvent p0) {
+        t.addListener(($flutter_15.ObjectEvent p0) async {
           D4.callInterpreterCallback(visitor!, listenerRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -14333,8 +14346,9 @@ BridgedClass _createFlutterMemoryAllocationsBridge() {
           );
         }
         final listenerRaw = positional[0];
-        t.removeListener(($flutter_15.ObjectEvent p0) {
+        t.removeListener(($flutter_15.ObjectEvent p0) async {
           D4.callInterpreterCallback(visitor!, listenerRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -14613,8 +14627,9 @@ BridgedClass _createObserverListBridge() {
           );
         }
         final actionRaw = positional[0];
-        (t as dynamic).forEach((dynamic p0) {
+        (t as dynamic).forEach((dynamic p0) async {
           D4.callInterpreterCallback(visitor!, actionRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -15152,8 +15167,9 @@ BridgedClass _createHashedObserverListBridge() {
           );
         }
         final actionRaw = positional[0];
-        (t as dynamic).forEach((dynamic p0) {
+        (t as dynamic).forEach((dynamic p0) async {
           D4.callInterpreterCallback(visitor!, actionRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },

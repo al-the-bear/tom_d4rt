@@ -1,6 +1,6 @@
 // D4rt Bridge - Generated file, do not edit
 // Sources: 11 files
-// Generated: 2026-12-07T04:31:03.127377 by tom_d4rt_generator 1.72.0
+// Generated: 2026-12-09T21:43:27.976838 by tom_d4rt_generator 1.76.0
 
 // ignore_for_file: unused_import, deprecated_member_use, prefer_function_declarations_over_variables, implementation_imports, sort_child_properties_last, non_constant_identifier_names, avoid_function_literals_in_foreach_calls, invalid_use_of_protected_member, unnecessary_non_null_assertion, invalid_use_of_visible_for_testing_member, unnecessary_cast, unused_local_variable, no_leading_underscores_for_local_identifiers, prefer_is_empty, unnecessary_question_mark, unreachable_switch_case, unintended_html_in_doc_comment, empty_constructor_bodies, prefer_const_constructors_in_immutables, prefer_final_fields, unused_field, must_call_super, no_logic_in_create_state, use_key_in_widget_constructors, annotate_overrides, non_const_argument_for_const_parameter, unnecessary_import
 
@@ -1000,8 +1000,9 @@ BridgedClass _createTickerProviderBridge() {
           );
         }
         final onTickRaw = positional[0];
-        return t.createTicker((Duration p0) {
+        return t.createTicker((Duration p0) async {
           D4.callInterpreterCallback(visitor!, onTickRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
       },
     },
@@ -1044,8 +1045,9 @@ BridgedClass _createTickerFutureBridge() {
           );
         }
         final callbackRaw = positional[0];
-        t.whenCompleteOrCancel(() {
+        t.whenCompleteOrCancel(() async {
           D4.callInterpreterCallback(visitor!, callbackRaw, []);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -1281,8 +1283,9 @@ BridgedClass _createAnimationBridge() {
           );
         }
         final listenerRaw = positional[0];
-        t.addListener(() {
+        t.addListener(() async {
           D4.callInterpreterCallback(visitor!, listenerRaw, []);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -1295,8 +1298,9 @@ BridgedClass _createAnimationBridge() {
           );
         }
         final listenerRaw = positional[0];
-        t.removeListener(() {
+        t.removeListener(() async {
           D4.callInterpreterCallback(visitor!, listenerRaw, []);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -1309,8 +1313,9 @@ BridgedClass _createAnimationBridge() {
           );
         }
         final listenerRaw = positional[0];
-        t.addStatusListener(($flutter_1.AnimationStatus p0) {
+        t.addStatusListener(($flutter_1.AnimationStatus p0) async {
           D4.callInterpreterCallback(visitor!, listenerRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -1323,8 +1328,9 @@ BridgedClass _createAnimationBridge() {
           );
         }
         final listenerRaw = positional[0];
-        t.removeStatusListener(($flutter_1.AnimationStatus p0) {
+        t.removeStatusListener(($flutter_1.AnimationStatus p0) async {
           D4.callInterpreterCallback(visitor!, listenerRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -4410,8 +4416,9 @@ BridgedClass _createAnimationControllerBridge() {
           );
         }
         final listenerRaw = positional[0];
-        t.addListener(() {
+        t.addListener(() async {
           D4.callInterpreterCallback(visitor!, listenerRaw, []);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -4427,8 +4434,9 @@ BridgedClass _createAnimationControllerBridge() {
           );
         }
         final listenerRaw = positional[0];
-        t.removeListener(() {
+        t.removeListener(() async {
           D4.callInterpreterCallback(visitor!, listenerRaw, []);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -4444,8 +4452,9 @@ BridgedClass _createAnimationControllerBridge() {
           );
         }
         final listenerRaw = positional[0];
-        t.addStatusListener(($flutter_1.AnimationStatus p0) {
+        t.addStatusListener(($flutter_1.AnimationStatus p0) async {
           D4.callInterpreterCallback(visitor!, listenerRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -4461,8 +4470,9 @@ BridgedClass _createAnimationControllerBridge() {
           );
         }
         final listenerRaw = positional[0];
-        t.removeStatusListener(($flutter_1.AnimationStatus p0) {
+        t.removeStatusListener(($flutter_1.AnimationStatus p0) async {
           D4.callInterpreterCallback(visitor!, listenerRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -5275,8 +5285,9 @@ BridgedClass _createAlwaysStoppedAnimationBridge() {
           );
         }
         final listenerRaw = positional[0];
-        t.addListener(() {
+        t.addListener(() async {
           D4.callInterpreterCallback(visitor!, listenerRaw, []);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -5292,8 +5303,9 @@ BridgedClass _createAlwaysStoppedAnimationBridge() {
           );
         }
         final listenerRaw = positional[0];
-        t.removeListener(() {
+        t.removeListener(() async {
           D4.callInterpreterCallback(visitor!, listenerRaw, []);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -5309,8 +5321,9 @@ BridgedClass _createAlwaysStoppedAnimationBridge() {
           );
         }
         final listenerRaw = positional[0];
-        t.addStatusListener(($flutter_1.AnimationStatus p0) {
+        t.addStatusListener(($flutter_1.AnimationStatus p0) async {
           D4.callInterpreterCallback(visitor!, listenerRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -5326,8 +5339,9 @@ BridgedClass _createAlwaysStoppedAnimationBridge() {
           );
         }
         final listenerRaw = positional[0];
-        t.removeStatusListener(($flutter_1.AnimationStatus p0) {
+        t.removeStatusListener(($flutter_1.AnimationStatus p0) async {
           D4.callInterpreterCallback(visitor!, listenerRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -5455,8 +5469,9 @@ BridgedClass _createProxyAnimationBridge() {
           );
         }
         final listenerRaw = positional[0];
-        t.addListener(() {
+        t.addListener(() async {
           D4.callInterpreterCallback(visitor!, listenerRaw, []);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -5472,8 +5487,9 @@ BridgedClass _createProxyAnimationBridge() {
           );
         }
         final listenerRaw = positional[0];
-        t.removeListener(() {
+        t.removeListener(() async {
           D4.callInterpreterCallback(visitor!, listenerRaw, []);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -5489,8 +5505,9 @@ BridgedClass _createProxyAnimationBridge() {
           );
         }
         final listenerRaw = positional[0];
-        t.addStatusListener(($flutter_1.AnimationStatus p0) {
+        t.addStatusListener(($flutter_1.AnimationStatus p0) async {
           D4.callInterpreterCallback(visitor!, listenerRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -5506,8 +5523,9 @@ BridgedClass _createProxyAnimationBridge() {
           );
         }
         final listenerRaw = positional[0];
-        t.removeStatusListener(($flutter_1.AnimationStatus p0) {
+        t.removeStatusListener(($flutter_1.AnimationStatus p0) async {
           D4.callInterpreterCallback(visitor!, listenerRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -5733,8 +5751,9 @@ BridgedClass _createReverseAnimationBridge() {
           );
         }
         final listenerRaw = positional[0];
-        t.addListener(() {
+        t.addListener(() async {
           D4.callInterpreterCallback(visitor!, listenerRaw, []);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -5750,8 +5769,9 @@ BridgedClass _createReverseAnimationBridge() {
           );
         }
         final listenerRaw = positional[0];
-        t.removeListener(() {
+        t.removeListener(() async {
           D4.callInterpreterCallback(visitor!, listenerRaw, []);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -5767,8 +5787,9 @@ BridgedClass _createReverseAnimationBridge() {
           );
         }
         final listenerRaw = positional[0];
-        t.addStatusListener(($flutter_1.AnimationStatus p0) {
+        t.addStatusListener(($flutter_1.AnimationStatus p0) async {
           D4.callInterpreterCallback(visitor!, listenerRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -5784,8 +5805,9 @@ BridgedClass _createReverseAnimationBridge() {
           );
         }
         final listenerRaw = positional[0];
-        t.removeStatusListener(($flutter_1.AnimationStatus p0) {
+        t.removeStatusListener(($flutter_1.AnimationStatus p0) async {
           D4.callInterpreterCallback(visitor!, listenerRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -6015,8 +6037,9 @@ BridgedClass _createCurvedAnimationBridge() {
           );
         }
         final listenerRaw = positional[0];
-        t.addListener(() {
+        t.addListener(() async {
           D4.callInterpreterCallback(visitor!, listenerRaw, []);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -6032,8 +6055,9 @@ BridgedClass _createCurvedAnimationBridge() {
           );
         }
         final listenerRaw = positional[0];
-        t.removeListener(() {
+        t.removeListener(() async {
           D4.callInterpreterCallback(visitor!, listenerRaw, []);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -6049,8 +6073,9 @@ BridgedClass _createCurvedAnimationBridge() {
           );
         }
         final listenerRaw = positional[0];
-        t.addStatusListener(($flutter_1.AnimationStatus p0) {
+        t.addStatusListener(($flutter_1.AnimationStatus p0) async {
           D4.callInterpreterCallback(visitor!, listenerRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -6066,8 +6091,9 @@ BridgedClass _createCurvedAnimationBridge() {
           );
         }
         final listenerRaw = positional[0];
-        t.removeStatusListener(($flutter_1.AnimationStatus p0) {
+        t.removeStatusListener(($flutter_1.AnimationStatus p0) async {
           D4.callInterpreterCallback(visitor!, listenerRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -6174,8 +6200,9 @@ BridgedClass _createTrainHoppingAnimationBridge() {
           nextTrain,
           onSwitchedTrain: onSwitchedTrainRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(visitor!, onSwitchedTrainRaw, []);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
         );
       },
@@ -6243,8 +6270,9 @@ BridgedClass _createTrainHoppingAnimationBridge() {
             )
             .onSwitchedTrain = onSwitchedTrainRaw == null
             ? null
-            : () {
+            : () async {
                 D4.callInterpreterCallback(visitor!, onSwitchedTrainRaw, []);
+                await Future.delayed(const Duration(milliseconds: 1));
               };
       },
     },
@@ -6261,8 +6289,9 @@ BridgedClass _createTrainHoppingAnimationBridge() {
           );
         }
         final listenerRaw = positional[0];
-        t.addListener(() {
+        t.addListener(() async {
           D4.callInterpreterCallback(visitor!, listenerRaw, []);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -6278,8 +6307,9 @@ BridgedClass _createTrainHoppingAnimationBridge() {
           );
         }
         final listenerRaw = positional[0];
-        t.removeListener(() {
+        t.removeListener(() async {
           D4.callInterpreterCallback(visitor!, listenerRaw, []);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -6295,8 +6325,9 @@ BridgedClass _createTrainHoppingAnimationBridge() {
           );
         }
         final listenerRaw = positional[0];
-        t.addStatusListener(($flutter_1.AnimationStatus p0) {
+        t.addStatusListener(($flutter_1.AnimationStatus p0) async {
           D4.callInterpreterCallback(visitor!, listenerRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -6312,8 +6343,9 @@ BridgedClass _createTrainHoppingAnimationBridge() {
           );
         }
         final listenerRaw = positional[0];
-        t.removeStatusListener(($flutter_1.AnimationStatus p0) {
+        t.removeStatusListener(($flutter_1.AnimationStatus p0) async {
           D4.callInterpreterCallback(visitor!, listenerRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -6528,8 +6560,9 @@ BridgedClass _createCompoundAnimationBridge() {
           );
         }
         final listenerRaw = positional[0];
-        t.addListener(() {
+        t.addListener(() async {
           D4.callInterpreterCallback(visitor!, listenerRaw, []);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -6545,8 +6578,9 @@ BridgedClass _createCompoundAnimationBridge() {
           );
         }
         final listenerRaw = positional[0];
-        t.removeListener(() {
+        t.removeListener(() async {
           D4.callInterpreterCallback(visitor!, listenerRaw, []);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -6562,8 +6596,9 @@ BridgedClass _createCompoundAnimationBridge() {
           );
         }
         final listenerRaw = positional[0];
-        t.addStatusListener(($flutter_1.AnimationStatus p0) {
+        t.addStatusListener(($flutter_1.AnimationStatus p0) async {
           D4.callInterpreterCallback(visitor!, listenerRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -6579,8 +6614,9 @@ BridgedClass _createCompoundAnimationBridge() {
           );
         }
         final listenerRaw = positional[0];
-        t.removeStatusListener(($flutter_1.AnimationStatus p0) {
+        t.removeStatusListener(($flutter_1.AnimationStatus p0) async {
           D4.callInterpreterCallback(visitor!, listenerRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -6785,8 +6821,9 @@ BridgedClass _createAnimationMeanBridge() {
           );
         }
         final listenerRaw = positional[0];
-        t.addListener(() {
+        t.addListener(() async {
           D4.callInterpreterCallback(visitor!, listenerRaw, []);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -6802,8 +6839,9 @@ BridgedClass _createAnimationMeanBridge() {
           );
         }
         final listenerRaw = positional[0];
-        t.removeListener(() {
+        t.removeListener(() async {
           D4.callInterpreterCallback(visitor!, listenerRaw, []);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -6819,8 +6857,9 @@ BridgedClass _createAnimationMeanBridge() {
           );
         }
         final listenerRaw = positional[0];
-        t.addStatusListener(($flutter_1.AnimationStatus p0) {
+        t.addStatusListener(($flutter_1.AnimationStatus p0) async {
           D4.callInterpreterCallback(visitor!, listenerRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -6836,8 +6875,9 @@ BridgedClass _createAnimationMeanBridge() {
           );
         }
         final listenerRaw = positional[0];
-        t.removeStatusListener(($flutter_1.AnimationStatus p0) {
+        t.removeStatusListener(($flutter_1.AnimationStatus p0) async {
           D4.callInterpreterCallback(visitor!, listenerRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -7050,8 +7090,9 @@ BridgedClass _createAnimationMaxBridge() {
           );
         }
         final listenerRaw = positional[0];
-        t.addListener(() {
+        t.addListener(() async {
           D4.callInterpreterCallback(visitor!, listenerRaw, []);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -7067,8 +7108,9 @@ BridgedClass _createAnimationMaxBridge() {
           );
         }
         final listenerRaw = positional[0];
-        t.removeListener(() {
+        t.removeListener(() async {
           D4.callInterpreterCallback(visitor!, listenerRaw, []);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -7084,8 +7126,9 @@ BridgedClass _createAnimationMaxBridge() {
           );
         }
         final listenerRaw = positional[0];
-        t.addStatusListener(($flutter_1.AnimationStatus p0) {
+        t.addStatusListener(($flutter_1.AnimationStatus p0) async {
           D4.callInterpreterCallback(visitor!, listenerRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -7101,8 +7144,9 @@ BridgedClass _createAnimationMaxBridge() {
           );
         }
         final listenerRaw = positional[0];
-        t.removeStatusListener(($flutter_1.AnimationStatus p0) {
+        t.removeStatusListener(($flutter_1.AnimationStatus p0) async {
           D4.callInterpreterCallback(visitor!, listenerRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -7315,8 +7359,9 @@ BridgedClass _createAnimationMinBridge() {
           );
         }
         final listenerRaw = positional[0];
-        t.addListener(() {
+        t.addListener(() async {
           D4.callInterpreterCallback(visitor!, listenerRaw, []);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -7332,8 +7377,9 @@ BridgedClass _createAnimationMinBridge() {
           );
         }
         final listenerRaw = positional[0];
-        t.removeListener(() {
+        t.removeListener(() async {
           D4.callInterpreterCallback(visitor!, listenerRaw, []);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -7349,8 +7395,9 @@ BridgedClass _createAnimationMinBridge() {
           );
         }
         final listenerRaw = positional[0];
-        t.addStatusListener(($flutter_1.AnimationStatus p0) {
+        t.addStatusListener(($flutter_1.AnimationStatus p0) async {
           D4.callInterpreterCallback(visitor!, listenerRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -7366,8 +7413,9 @@ BridgedClass _createAnimationMinBridge() {
           );
         }
         final listenerRaw = positional[0];
-        t.removeStatusListener(($flutter_1.AnimationStatus p0) {
+        t.removeStatusListener(($flutter_1.AnimationStatus p0) async {
           D4.callInterpreterCallback(visitor!, listenerRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -7548,8 +7596,9 @@ BridgedClass _createAnimationWithParentMixinBridge() {
           );
         }
         final listenerRaw = positional[0];
-        t.addListener(() {
+        t.addListener(() async {
           D4.callInterpreterCallback(visitor!, listenerRaw, []);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -7565,8 +7614,9 @@ BridgedClass _createAnimationWithParentMixinBridge() {
           );
         }
         final listenerRaw = positional[0];
-        t.removeListener(() {
+        t.removeListener(() async {
           D4.callInterpreterCallback(visitor!, listenerRaw, []);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -7582,8 +7632,9 @@ BridgedClass _createAnimationWithParentMixinBridge() {
           );
         }
         final listenerRaw = positional[0];
-        t.addStatusListener(($flutter_1.AnimationStatus p0) {
+        t.addStatusListener(($flutter_1.AnimationStatus p0) async {
           D4.callInterpreterCallback(visitor!, listenerRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -7599,8 +7650,9 @@ BridgedClass _createAnimationWithParentMixinBridge() {
           );
         }
         final listenerRaw = positional[0];
-        t.removeStatusListener(($flutter_1.AnimationStatus p0) {
+        t.removeStatusListener(($flutter_1.AnimationStatus p0) async {
           D4.callInterpreterCallback(visitor!, listenerRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -7771,8 +7823,9 @@ BridgedClass _createAnimationLocalListenersMixinBridge() {
           );
         }
         final listenerRaw = positional[0];
-        t.addListener(() {
+        t.addListener(() async {
           D4.callInterpreterCallback(visitor!, listenerRaw, []);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -7788,8 +7841,9 @@ BridgedClass _createAnimationLocalListenersMixinBridge() {
           );
         }
         final listenerRaw = positional[0];
-        t.removeListener(() {
+        t.removeListener(() async {
           D4.callInterpreterCallback(visitor!, listenerRaw, []);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -7865,8 +7919,9 @@ BridgedClass _createAnimationLocalStatusListenersMixinBridge() {
           );
         }
         final listenerRaw = positional[0];
-        t.addStatusListener(($flutter_1.AnimationStatus p0) {
+        t.addStatusListener(($flutter_1.AnimationStatus p0) async {
           D4.callInterpreterCallback(visitor!, listenerRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -7883,8 +7938,9 @@ BridgedClass _createAnimationLocalStatusListenersMixinBridge() {
           );
         }
         final listenerRaw = positional[0];
-        t.removeStatusListener(($flutter_1.AnimationStatus p0) {
+        t.removeStatusListener(($flutter_1.AnimationStatus p0) async {
           D4.callInterpreterCallback(visitor!, listenerRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },

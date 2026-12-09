@@ -1,6 +1,6 @@
 // D4rt Bridge - Generated file, do not edit
 // Sources: 46 files
-// Generated: 2026-12-09T20:38:19.888185 by tom_d4rt_generator 1.75.0
+// Generated: 2026-12-09T21:43:24.605005 by tom_d4rt_generator 1.76.0
 
 // ignore_for_file: unused_import, deprecated_member_use, prefer_function_declarations_over_variables, implementation_imports, sort_child_properties_last, non_constant_identifier_names, avoid_function_literals_in_foreach_calls, invalid_use_of_protected_member, unnecessary_non_null_assertion, invalid_use_of_visible_for_testing_member, unnecessary_cast, unused_local_variable, no_leading_underscores_for_local_identifiers, prefer_is_empty, unnecessary_question_mark, unreachable_switch_case, unintended_html_in_doc_comment, empty_constructor_bodies, prefer_const_constructors_in_immutables, prefer_final_fields, unused_field, must_call_super, no_logic_in_create_state, use_key_in_widget_constructors, annotate_overrides, non_const_argument_for_const_parameter, unnecessary_import
 
@@ -5323,8 +5323,9 @@ BridgedClass _createPaintingBindingBridge() {
           );
         }
         final callbackRaw = positional[0];
-        t.addTimingsCallback((List<FrameTiming> p0) {
+        t.addTimingsCallback((List<FrameTiming> p0) async {
           D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -5340,8 +5341,9 @@ BridgedClass _createPaintingBindingBridge() {
           );
         }
         final callbackRaw = positional[0];
-        t.removeTimingsCallback((List<FrameTiming> p0) {
+        t.removeTimingsCallback((List<FrameTiming> p0) async {
           D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -5432,8 +5434,9 @@ BridgedClass _createPaintingBindingBridge() {
           true,
         );
         return t.scheduleFrameCallback(
-          (Duration p0) {
+          (Duration p0) async {
             D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+            await Future.delayed(const Duration(milliseconds: 1));
           },
           rescheduling: rescheduling,
           scheduleNewFrame: scheduleNewFrame,
@@ -5516,8 +5519,9 @@ BridgedClass _createPaintingBindingBridge() {
           );
         }
         final callbackRaw = positional[0];
-        t.addPersistentFrameCallback((Duration p0) {
+        t.addPersistentFrameCallback((Duration p0) async {
           D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -5538,8 +5542,9 @@ BridgedClass _createPaintingBindingBridge() {
           'debugLabel',
           'callback',
         );
-        t.addPostFrameCallback((Duration p0) {
+        t.addPostFrameCallback((Duration p0) async {
           D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         }, debugLabel: debugLabel);
         return null;
       },
@@ -9637,8 +9642,9 @@ BridgedClass _createBoxDecorationBridge() {
         return t.createBoxPainter(
           onChangedRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(visitor!, onChangedRaw, []);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
         );
       },
@@ -10404,8 +10410,9 @@ BridgedClass _createClipContextBridge() {
           );
         }
         final painterRaw = positional[3];
-        t.clipPathAndPaint(path, clipBehavior, bounds, () {
+        t.clipPathAndPaint(path, clipBehavior, bounds, () async {
           D4.callInterpreterCallback(visitor!, painterRaw, []);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -10439,8 +10446,9 @@ BridgedClass _createClipContextBridge() {
           );
         }
         final painterRaw = positional[3];
-        t.clipRRectAndPaint(rrect, clipBehavior, bounds, () {
+        t.clipRRectAndPaint(rrect, clipBehavior, bounds, () async {
           D4.callInterpreterCallback(visitor!, painterRaw, []);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -10474,8 +10482,9 @@ BridgedClass _createClipContextBridge() {
           );
         }
         final painterRaw = positional[3];
-        t.clipRSuperellipseAndPaint(rse, clipBehavior, bounds, () {
+        t.clipRSuperellipseAndPaint(rse, clipBehavior, bounds, () async {
           D4.callInterpreterCallback(visitor!, painterRaw, []);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -10509,8 +10518,9 @@ BridgedClass _createClipContextBridge() {
           );
         }
         final painterRaw = positional[3];
-        t.clipRectAndPaint(rect, clipBehavior, bounds, () {
+        t.clipRectAndPaint(rect, clipBehavior, bounds, () async {
           D4.callInterpreterCallback(visitor!, painterRaw, []);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -11909,8 +11919,9 @@ BridgedClass _createDecorationBridge() {
         return (t as dynamic).createBoxPainter(
           onChangedRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(visitor!, onChangedRaw, []);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
         );
       },
@@ -12147,8 +12158,9 @@ BridgedClass _createDecorationImageBridge() {
           image: image,
           onError: onErrorRaw == null
               ? null
-              : (Object p0, StackTrace? p1) {
+              : (Object p0, StackTrace? p1) async {
                   D4.callInterpreterCallback(visitor!, onErrorRaw, [p0, p1]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           colorFilter: colorFilter,
           fit: fit,
@@ -12263,8 +12275,9 @@ BridgedClass _createDecorationImageBridge() {
           );
         }
         final onChangedRaw = positional[0];
-        return t.createPainter(() {
+        return t.createPainter(() async {
           D4.callInterpreterCallback(visitor!, onChangedRaw, []);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
       },
       'toString': (visitor, target, positional, named, typeArgs) {
@@ -14519,8 +14532,9 @@ BridgedClass _createFlutterLogoDecorationBridge() {
         return t.createBoxPainter(
           onChangedRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(visitor!, onChangedRaw, []);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
         );
       },
@@ -16098,8 +16112,9 @@ BridgedClass _createImageCacheBridge() {
               as $flutter_36.ImageStreamCompleter Function(),
           onError: onErrorRaw == null
               ? null
-              : (Object p0, StackTrace? p1) {
+              : (Object p0, StackTrace? p1) async {
                   D4.callInterpreterCallback(visitor!, onErrorRaw, [p0, p1]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
         );
       },
@@ -16466,11 +16481,12 @@ BridgedClass _createImageProviderBridge() {
           configuration: configuration,
           handleError: handleErrorRaw == null
               ? null
-              : (Object p0, StackTrace? p1) {
+              : (Object p0, StackTrace? p1) async {
                   D4.callInterpreterCallback(visitor!, handleErrorRaw, [
                     p0,
                     p1,
                   ]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
         );
       },
@@ -16507,8 +16523,9 @@ BridgedClass _createImageProviderBridge() {
         (t as dynamic).resolveStreamForKey(configuration, stream, key, (
           Object p0,
           StackTrace? p1,
-        ) {
+        ) async {
           D4.callInterpreterCallback(visitor!, handleErrorRaw, [p0, p1]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -16794,11 +16811,12 @@ BridgedClass _createAssetBundleImageProviderBridge() {
           configuration: configuration,
           handleError: handleErrorRaw == null
               ? null
-              : (Object p0, StackTrace? p1) {
+              : (Object p0, StackTrace? p1) async {
                   D4.callInterpreterCallback(visitor!, handleErrorRaw, [
                     p0,
                     p1,
                   ]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
         );
       },
@@ -16835,8 +16853,9 @@ BridgedClass _createAssetBundleImageProviderBridge() {
         t.resolveStreamForKey(configuration, stream, key, (
           Object p0,
           StackTrace? p1,
-        ) {
+        ) async {
           D4.callInterpreterCallback(visitor!, handleErrorRaw, [p0, p1]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -17112,11 +17131,12 @@ BridgedClass _createResizeImageBridge() {
           configuration: configuration,
           handleError: handleErrorRaw == null
               ? null
-              : (Object p0, StackTrace? p1) {
+              : (Object p0, StackTrace? p1) async {
                   D4.callInterpreterCallback(visitor!, handleErrorRaw, [
                     p0,
                     p1,
                   ]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
         );
       },
@@ -17153,8 +17173,9 @@ BridgedClass _createResizeImageBridge() {
         t.resolveStreamForKey(configuration, stream, key, (
           Object p0,
           StackTrace? p1,
-        ) {
+        ) async {
           D4.callInterpreterCallback(visitor!, handleErrorRaw, [p0, p1]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -17481,11 +17502,12 @@ BridgedClass _createNetworkImageBridge() {
           configuration: configuration,
           handleError: handleErrorRaw == null
               ? null
-              : (Object p0, StackTrace? p1) {
+              : (Object p0, StackTrace? p1) async {
                   D4.callInterpreterCallback(visitor!, handleErrorRaw, [
                     p0,
                     p1,
                   ]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
         );
       },
@@ -17522,8 +17544,9 @@ BridgedClass _createNetworkImageBridge() {
         t.resolveStreamForKey(configuration, stream, key, (
           Object p0,
           StackTrace? p1,
-        ) {
+        ) async {
           D4.callInterpreterCallback(visitor!, handleErrorRaw, [p0, p1]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -17746,11 +17769,12 @@ BridgedClass _createMemoryImageBridge() {
           configuration: configuration,
           handleError: handleErrorRaw == null
               ? null
-              : (Object p0, StackTrace? p1) {
+              : (Object p0, StackTrace? p1) async {
                   D4.callInterpreterCallback(visitor!, handleErrorRaw, [
                     p0,
                     p1,
                   ]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
         );
       },
@@ -17787,8 +17811,9 @@ BridgedClass _createMemoryImageBridge() {
         t.resolveStreamForKey(configuration, stream, key, (
           Object p0,
           StackTrace? p1,
-        ) {
+        ) async {
           D4.callInterpreterCallback(visitor!, handleErrorRaw, [p0, p1]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -18061,11 +18086,12 @@ BridgedClass _createExactAssetImageBridge() {
           configuration: configuration,
           handleError: handleErrorRaw == null
               ? null
-              : (Object p0, StackTrace? p1) {
+              : (Object p0, StackTrace? p1) async {
                   D4.callInterpreterCallback(visitor!, handleErrorRaw, [
                     p0,
                     p1,
                   ]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
         );
       },
@@ -18102,8 +18128,9 @@ BridgedClass _createExactAssetImageBridge() {
         t.resolveStreamForKey(configuration, stream, key, (
           Object p0,
           StackTrace? p1,
-        ) {
+        ) async {
           D4.callInterpreterCallback(visitor!, handleErrorRaw, [p0, p1]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -18418,11 +18445,12 @@ BridgedClass _createAssetImageBridge() {
           configuration: configuration,
           handleError: handleErrorRaw == null
               ? null
-              : (Object p0, StackTrace? p1) {
+              : (Object p0, StackTrace? p1) async {
                   D4.callInterpreterCallback(visitor!, handleErrorRaw, [
                     p0,
                     p1,
                   ]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
         );
       },
@@ -18459,8 +18487,9 @@ BridgedClass _createAssetImageBridge() {
         t.resolveStreamForKey(configuration, stream, key, (
           Object p0,
           StackTrace? p1,
-        ) {
+        ) async {
           D4.callInterpreterCallback(visitor!, handleErrorRaw, [p0, p1]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -18742,18 +18771,21 @@ BridgedClass _createImageStreamListenerBridge() {
           true,
         );
         return $flutter_36.ImageStreamListener(
-          ($flutter_36.ImageInfo p0, bool p1) {
+          ($flutter_36.ImageInfo p0, bool p1) async {
             D4.callInterpreterCallback(visitor!, onImageRaw, [p0, p1]);
+            await Future.delayed(const Duration(milliseconds: 1));
           },
           onChunk: onChunkRaw == null
               ? null
-              : ($flutter_36.ImageChunkEvent p0) {
+              : ($flutter_36.ImageChunkEvent p0) async {
                   D4.callInterpreterCallback(visitor!, onChunkRaw, [p0]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onError: onErrorRaw == null
               ? null
-              : (Object p0, StackTrace? p1) {
+              : (Object p0, StackTrace? p1) async {
                   D4.callInterpreterCallback(visitor!, onErrorRaw, [p0, p1]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           reportErrors: reportErrors,
         );
@@ -19157,8 +19189,9 @@ BridgedClass _createImageStreamCompleterBridge() {
           );
         }
         final listenerRaw = positional[0];
-        t.addEphemeralErrorListener((Object p0, StackTrace? p1) {
+        t.addEphemeralErrorListener((Object p0, StackTrace? p1) async {
           D4.callInterpreterCallback(visitor!, listenerRaw, [p0, p1]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -19217,8 +19250,9 @@ BridgedClass _createImageStreamCompleterBridge() {
               );
             }
             final callbackRaw = positional[0];
-            t.addOnLastListenerRemovedCallback(() {
+            t.addOnLastListenerRemovedCallback(() async {
               D4.callInterpreterCallback(visitor!, callbackRaw, []);
+              await Future.delayed(const Duration(milliseconds: 1));
             });
             return null;
           },
@@ -19239,8 +19273,9 @@ BridgedClass _createImageStreamCompleterBridge() {
               );
             }
             final callbackRaw = positional[0];
-            t.removeOnLastListenerRemovedCallback(() {
+            t.removeOnLastListenerRemovedCallback(() async {
               D4.callInterpreterCallback(visitor!, callbackRaw, []);
+              await Future.delayed(const Duration(milliseconds: 1));
             });
             return null;
           },
@@ -19493,8 +19528,9 @@ BridgedClass _createOneFrameImageStreamCompleterBridge() {
           );
         }
         final listenerRaw = positional[0];
-        t.addEphemeralErrorListener((Object p0, StackTrace? p1) {
+        t.addEphemeralErrorListener((Object p0, StackTrace? p1) async {
           D4.callInterpreterCallback(visitor!, listenerRaw, [p0, p1]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -19554,8 +19590,9 @@ BridgedClass _createOneFrameImageStreamCompleterBridge() {
               );
             }
             final callbackRaw = positional[0];
-            t.addOnLastListenerRemovedCallback(() {
+            t.addOnLastListenerRemovedCallback(() async {
               D4.callInterpreterCallback(visitor!, callbackRaw, []);
+              await Future.delayed(const Duration(milliseconds: 1));
             });
             return null;
           },
@@ -19577,8 +19614,9 @@ BridgedClass _createOneFrameImageStreamCompleterBridge() {
               );
             }
             final callbackRaw = positional[0];
-            t.removeOnLastListenerRemovedCallback(() {
+            t.removeOnLastListenerRemovedCallback(() async {
               D4.callInterpreterCallback(visitor!, callbackRaw, []);
+              await Future.delayed(const Duration(milliseconds: 1));
             });
             return null;
           },
@@ -19846,8 +19884,9 @@ BridgedClass _createMultiFrameImageStreamCompleterBridge() {
           );
         }
         final listenerRaw = positional[0];
-        t.addEphemeralErrorListener((Object p0, StackTrace? p1) {
+        t.addEphemeralErrorListener((Object p0, StackTrace? p1) async {
           D4.callInterpreterCallback(visitor!, listenerRaw, [p0, p1]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -19907,8 +19946,9 @@ BridgedClass _createMultiFrameImageStreamCompleterBridge() {
               );
             }
             final callbackRaw = positional[0];
-            t.addOnLastListenerRemovedCallback(() {
+            t.addOnLastListenerRemovedCallback(() async {
               D4.callInterpreterCallback(visitor!, callbackRaw, []);
+              await Future.delayed(const Duration(milliseconds: 1));
             });
             return null;
           },
@@ -19930,8 +19970,9 @@ BridgedClass _createMultiFrameImageStreamCompleterBridge() {
               );
             }
             final callbackRaw = positional[0];
-            t.removeOnLastListenerRemovedCallback(() {
+            t.removeOnLastListenerRemovedCallback(() async {
               D4.callInterpreterCallback(visitor!, callbackRaw, []);
+              await Future.delayed(const Duration(milliseconds: 1));
             });
             return null;
           },
@@ -23447,8 +23488,9 @@ BridgedClass _createShapeDecorationBridge() {
         return t.createBoxPainter(
           onChangedRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(visitor!, onChangedRaw, []);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
         );
       },
@@ -25826,13 +25868,15 @@ BridgedClass _createTextSpanBridge() {
           mouseCursor: mouseCursor,
           onEnter: onEnterRaw == null
               ? null
-              : ($flutter_7.PointerEnterEvent p0) {
+              : ($flutter_7.PointerEnterEvent p0) async {
                   D4.callInterpreterCallback(visitor!, onEnterRaw, [p0]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onExit: onExitRaw == null
               ? null
-              : ($flutter_7.PointerExitEvent p0) {
+              : ($flutter_7.PointerExitEvent p0) async {
                   D4.callInterpreterCallback(visitor!, onExitRaw, [p0]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           semanticsLabel: semanticsLabel,
           semanticsIdentifier: semanticsIdentifier,

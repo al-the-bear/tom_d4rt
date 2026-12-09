@@ -1,6 +1,6 @@
 // D4rt Bridge - Generated file, do not edit
 // Sources: 5 files
-// Generated: 2026-12-07T04:32:49.011561 by tom_d4rt_generator 1.72.0
+// Generated: 2026-12-09T21:45:36.180530 by tom_d4rt_generator 1.76.0
 
 // ignore_for_file: unused_import, deprecated_member_use, prefer_function_declarations_over_variables, implementation_imports, sort_child_properties_last, non_constant_identifier_names, avoid_function_literals_in_foreach_calls, invalid_use_of_protected_member, unnecessary_non_null_assertion, invalid_use_of_visible_for_testing_member, unnecessary_cast, unused_local_variable, no_leading_underscores_for_local_identifiers, prefer_is_empty, unnecessary_question_mark, unreachable_switch_case, unintended_html_in_doc_comment, empty_constructor_bodies, prefer_const_constructors_in_immutables, prefer_final_fields, unused_field, must_call_super, no_logic_in_create_state, use_key_in_widget_constructors, annotate_overrides, non_const_argument_for_const_parameter, unnecessary_import
 
@@ -2128,8 +2128,9 @@ BridgedClass _createSemanticsBindingBridge() {
               );
             }
             final listenerRaw = positional[0];
-            t.addSemanticsEnabledListener(() {
+            t.addSemanticsEnabledListener(() async {
               D4.callInterpreterCallback(visitor!, listenerRaw, []);
+              await Future.delayed(const Duration(milliseconds: 1));
             });
             return null;
           },
@@ -2146,8 +2147,9 @@ BridgedClass _createSemanticsBindingBridge() {
               );
             }
             final listenerRaw = positional[0];
-            t.removeSemanticsEnabledListener(() {
+            t.removeSemanticsEnabledListener(() async {
               D4.callInterpreterCallback(visitor!, listenerRaw, []);
+              await Future.delayed(const Duration(milliseconds: 1));
             });
             return null;
           },
@@ -2163,8 +2165,9 @@ BridgedClass _createSemanticsBindingBridge() {
           );
         }
         final listenerRaw = positional[0];
-        t.addSemanticsActionListener((SemanticsActionEvent p0) {
+        t.addSemanticsActionListener((SemanticsActionEvent p0) async {
           D4.callInterpreterCallback(visitor!, listenerRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -2181,8 +2184,9 @@ BridgedClass _createSemanticsBindingBridge() {
               );
             }
             final listenerRaw = positional[0];
-            t.removeSemanticsActionListener((SemanticsActionEvent p0) {
+            t.removeSemanticsActionListener((SemanticsActionEvent p0) async {
               D4.callInterpreterCallback(visitor!, listenerRaw, [p0]);
+              await Future.delayed(const Duration(milliseconds: 1));
             });
             return null;
           },
@@ -4762,8 +4766,9 @@ BridgedClass _createSemanticsPropertiesBridge() {
               } else if (v is Callable) {
                 customSemanticsActions ??=
                     <$flutter_7.CustomSemanticsAction, void Function()>{};
-                customSemanticsActions![k] = () {
+                customSemanticsActions![k] = () async {
                   D4.callInterpreterCallback(visitor, v, []);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 };
               } else {
                 customSemanticsActions ??=
@@ -4832,144 +4837,167 @@ BridgedClass _createSemanticsPropertiesBridge() {
           hitTestBehavior: hitTestBehavior,
           onTap: onTapRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(visitor!, onTapRaw, []);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onLongPress: onLongPressRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(visitor!, onLongPressRaw, []);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onScrollLeft: onScrollLeftRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(visitor!, onScrollLeftRaw, []);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onScrollRight: onScrollRightRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(visitor!, onScrollRightRaw, []);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onScrollUp: onScrollUpRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(visitor!, onScrollUpRaw, []);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onScrollDown: onScrollDownRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(visitor!, onScrollDownRaw, []);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onIncrease: onIncreaseRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(visitor!, onIncreaseRaw, []);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onDecrease: onDecreaseRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(visitor!, onDecreaseRaw, []);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onCopy: onCopyRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(visitor!, onCopyRaw, []);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onCut: onCutRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(visitor!, onCutRaw, []);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onPaste: onPasteRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(visitor!, onPasteRaw, []);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onMoveCursorForwardByCharacter:
               onMoveCursorForwardByCharacterRaw == null
               ? null
-              : (bool p0) {
+              : (bool p0) async {
                   D4.callInterpreterCallback(
                     visitor!,
                     onMoveCursorForwardByCharacterRaw,
                     [p0],
                   );
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onMoveCursorBackwardByCharacter:
               onMoveCursorBackwardByCharacterRaw == null
               ? null
-              : (bool p0) {
+              : (bool p0) async {
                   D4.callInterpreterCallback(
                     visitor!,
                     onMoveCursorBackwardByCharacterRaw,
                     [p0],
                   );
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onMoveCursorForwardByWord: onMoveCursorForwardByWordRaw == null
               ? null
-              : (bool p0) {
+              : (bool p0) async {
                   D4.callInterpreterCallback(
                     visitor!,
                     onMoveCursorForwardByWordRaw,
                     [p0],
                   );
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onMoveCursorBackwardByWord: onMoveCursorBackwardByWordRaw == null
               ? null
-              : (bool p0) {
+              : (bool p0) async {
                   D4.callInterpreterCallback(
                     visitor!,
                     onMoveCursorBackwardByWordRaw,
                     [p0],
                   );
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onSetSelection: onSetSelectionRaw == null
               ? null
-              : ($flutter_10.TextSelection p0) {
+              : ($flutter_10.TextSelection p0) async {
                   D4.callInterpreterCallback(visitor!, onSetSelectionRaw, [p0]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onSetText: onSetTextRaw == null
               ? null
-              : (String p0) {
+              : (String p0) async {
                   D4.callInterpreterCallback(visitor!, onSetTextRaw, [p0]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onDidGainAccessibilityFocus: onDidGainAccessibilityFocusRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(
                     visitor!,
                     onDidGainAccessibilityFocusRaw,
                     [],
                   );
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onDidLoseAccessibilityFocus: onDidLoseAccessibilityFocusRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(
                     visitor!,
                     onDidLoseAccessibilityFocusRaw,
                     [],
                   );
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onFocus: onFocusRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(visitor!, onFocusRaw, []);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onDismiss: onDismissRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(visitor!, onDismissRaw, []);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onExpand: onExpandRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(visitor!, onExpandRaw, []);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onCollapse: onCollapseRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(visitor!, onCollapseRaw, []);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           customSemanticsActions: customSemanticsActions,
           minValue: minValue,
@@ -5675,8 +5703,9 @@ BridgedClass _createSemanticsNodeBridge() {
           key: key,
           showOnScreen: showOnScreenRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(visitor!, showOnScreenRaw, []);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
         );
       },
@@ -5692,8 +5721,9 @@ BridgedClass _createSemanticsNodeBridge() {
           key: key,
           showOnScreen: showOnScreenRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(visitor!, showOnScreenRaw, []);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           owner: owner,
         );
@@ -6329,8 +6359,9 @@ BridgedClass _createSemanticsOwnerBridge() {
         }
         final onSemanticsUpdateRaw = named['onSemanticsUpdate'];
         return $flutter_7.SemanticsOwner(
-          onSemanticsUpdate: (SemanticsUpdate p0) {
+          onSemanticsUpdate: (SemanticsUpdate p0) async {
             D4.callInterpreterCallback(visitor!, onSemanticsUpdateRaw, [p0]);
+            await Future.delayed(const Duration(milliseconds: 1));
           },
         );
       },
@@ -6435,8 +6466,9 @@ BridgedClass _createSemanticsOwnerBridge() {
           );
         }
         final listenerRaw = positional[0];
-        t.addListener(() {
+        t.addListener(() async {
           D4.callInterpreterCallback(visitor!, listenerRaw, []);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -6452,8 +6484,9 @@ BridgedClass _createSemanticsOwnerBridge() {
           );
         }
         final listenerRaw = positional[0];
-        t.removeListener(() {
+        t.removeListener(() async {
           D4.callInterpreterCallback(visitor!, listenerRaw, []);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -7165,8 +7198,9 @@ BridgedClass _createSemanticsConfigurationBridge() {
             )
             .onTap = onTapRaw == null
             ? null
-            : () {
+            : () async {
                 D4.callInterpreterCallback(visitor!, onTapRaw, []);
+                await Future.delayed(const Duration(milliseconds: 1));
               };
       },
       'onLongPress': (visitor, target, value) {
@@ -7181,8 +7215,9 @@ BridgedClass _createSemanticsConfigurationBridge() {
             )
             .onLongPress = onLongPressRaw == null
             ? null
-            : () {
+            : () async {
                 D4.callInterpreterCallback(visitor!, onLongPressRaw, []);
+                await Future.delayed(const Duration(milliseconds: 1));
               };
       },
       'onScrollLeft': (visitor, target, value) {
@@ -7197,8 +7232,9 @@ BridgedClass _createSemanticsConfigurationBridge() {
             )
             .onScrollLeft = onScrollLeftRaw == null
             ? null
-            : () {
+            : () async {
                 D4.callInterpreterCallback(visitor!, onScrollLeftRaw, []);
+                await Future.delayed(const Duration(milliseconds: 1));
               };
       },
       'onDismiss': (visitor, target, value) {
@@ -7213,8 +7249,9 @@ BridgedClass _createSemanticsConfigurationBridge() {
             )
             .onDismiss = onDismissRaw == null
             ? null
-            : () {
+            : () async {
                 D4.callInterpreterCallback(visitor!, onDismissRaw, []);
+                await Future.delayed(const Duration(milliseconds: 1));
               };
       },
       'onScrollRight': (visitor, target, value) {
@@ -7229,8 +7266,9 @@ BridgedClass _createSemanticsConfigurationBridge() {
             )
             .onScrollRight = onScrollRightRaw == null
             ? null
-            : () {
+            : () async {
                 D4.callInterpreterCallback(visitor!, onScrollRightRaw, []);
+                await Future.delayed(const Duration(milliseconds: 1));
               };
       },
       'onScrollUp': (visitor, target, value) {
@@ -7245,8 +7283,9 @@ BridgedClass _createSemanticsConfigurationBridge() {
             )
             .onScrollUp = onScrollUpRaw == null
             ? null
-            : () {
+            : () async {
                 D4.callInterpreterCallback(visitor!, onScrollUpRaw, []);
+                await Future.delayed(const Duration(milliseconds: 1));
               };
       },
       'onScrollDown': (visitor, target, value) {
@@ -7261,8 +7300,9 @@ BridgedClass _createSemanticsConfigurationBridge() {
             )
             .onScrollDown = onScrollDownRaw == null
             ? null
-            : () {
+            : () async {
                 D4.callInterpreterCallback(visitor!, onScrollDownRaw, []);
+                await Future.delayed(const Duration(milliseconds: 1));
               };
       },
       'onScrollToOffset': (visitor, target, value) {
@@ -7277,8 +7317,9 @@ BridgedClass _createSemanticsConfigurationBridge() {
             )
             .onScrollToOffset = onScrollToOffsetRaw == null
             ? null
-            : (Offset p0) {
+            : (Offset p0) async {
                 D4.callInterpreterCallback(visitor!, onScrollToOffsetRaw, [p0]);
+                await Future.delayed(const Duration(milliseconds: 1));
               };
       },
       'onIncrease': (visitor, target, value) {
@@ -7293,8 +7334,9 @@ BridgedClass _createSemanticsConfigurationBridge() {
             )
             .onIncrease = onIncreaseRaw == null
             ? null
-            : () {
+            : () async {
                 D4.callInterpreterCallback(visitor!, onIncreaseRaw, []);
+                await Future.delayed(const Duration(milliseconds: 1));
               };
       },
       'onDecrease': (visitor, target, value) {
@@ -7309,8 +7351,9 @@ BridgedClass _createSemanticsConfigurationBridge() {
             )
             .onDecrease = onDecreaseRaw == null
             ? null
-            : () {
+            : () async {
                 D4.callInterpreterCallback(visitor!, onDecreaseRaw, []);
+                await Future.delayed(const Duration(milliseconds: 1));
               };
       },
       'onCopy': (visitor, target, value) {
@@ -7322,8 +7365,9 @@ BridgedClass _createSemanticsConfigurationBridge() {
             )
             .onCopy = onCopyRaw == null
             ? null
-            : () {
+            : () async {
                 D4.callInterpreterCallback(visitor!, onCopyRaw, []);
+                await Future.delayed(const Duration(milliseconds: 1));
               };
       },
       'onCut': (visitor, target, value) {
@@ -7335,8 +7379,9 @@ BridgedClass _createSemanticsConfigurationBridge() {
             )
             .onCut = onCutRaw == null
             ? null
-            : () {
+            : () async {
                 D4.callInterpreterCallback(visitor!, onCutRaw, []);
+                await Future.delayed(const Duration(milliseconds: 1));
               };
       },
       'onPaste': (visitor, target, value) {
@@ -7351,8 +7396,9 @@ BridgedClass _createSemanticsConfigurationBridge() {
             )
             .onPaste = onPasteRaw == null
             ? null
-            : () {
+            : () async {
                 D4.callInterpreterCallback(visitor!, onPasteRaw, []);
+                await Future.delayed(const Duration(milliseconds: 1));
               };
       },
       'onShowOnScreen': (visitor, target, value) {
@@ -7367,8 +7413,9 @@ BridgedClass _createSemanticsConfigurationBridge() {
             )
             .onShowOnScreen = onShowOnScreenRaw == null
             ? null
-            : () {
+            : () async {
                 D4.callInterpreterCallback(visitor!, onShowOnScreenRaw, []);
+                await Future.delayed(const Duration(milliseconds: 1));
               };
       },
       'onMoveCursorForwardByCharacter': (visitor, target, value) {
@@ -7385,12 +7432,13 @@ BridgedClass _createSemanticsConfigurationBridge() {
                 .onMoveCursorForwardByCharacter =
             onMoveCursorForwardByCharacterRaw == null
             ? null
-            : (bool p0) {
+            : (bool p0) async {
                 D4.callInterpreterCallback(
                   visitor!,
                   onMoveCursorForwardByCharacterRaw,
                   [p0],
                 );
+                await Future.delayed(const Duration(milliseconds: 1));
               };
       },
       'onMoveCursorBackwardByCharacter': (visitor, target, value) {
@@ -7407,12 +7455,13 @@ BridgedClass _createSemanticsConfigurationBridge() {
                 .onMoveCursorBackwardByCharacter =
             onMoveCursorBackwardByCharacterRaw == null
             ? null
-            : (bool p0) {
+            : (bool p0) async {
                 D4.callInterpreterCallback(
                   visitor!,
                   onMoveCursorBackwardByCharacterRaw,
                   [p0],
                 );
+                await Future.delayed(const Duration(milliseconds: 1));
               };
       },
       'onMoveCursorForwardByWord': (visitor, target, value) {
@@ -7428,12 +7477,13 @@ BridgedClass _createSemanticsConfigurationBridge() {
             )
             .onMoveCursorForwardByWord = onMoveCursorForwardByWordRaw == null
             ? null
-            : (bool p0) {
+            : (bool p0) async {
                 D4.callInterpreterCallback(
                   visitor!,
                   onMoveCursorForwardByWordRaw,
                   [p0],
                 );
+                await Future.delayed(const Duration(milliseconds: 1));
               };
       },
       'onMoveCursorBackwardByWord': (visitor, target, value) {
@@ -7449,12 +7499,13 @@ BridgedClass _createSemanticsConfigurationBridge() {
             )
             .onMoveCursorBackwardByWord = onMoveCursorBackwardByWordRaw == null
             ? null
-            : (bool p0) {
+            : (bool p0) async {
                 D4.callInterpreterCallback(
                   visitor!,
                   onMoveCursorBackwardByWordRaw,
                   [p0],
                 );
+                await Future.delayed(const Duration(milliseconds: 1));
               };
       },
       'onSetSelection': (visitor, target, value) {
@@ -7469,8 +7520,9 @@ BridgedClass _createSemanticsConfigurationBridge() {
             )
             .onSetSelection = onSetSelectionRaw == null
             ? null
-            : ($flutter_10.TextSelection p0) {
+            : ($flutter_10.TextSelection p0) async {
                 D4.callInterpreterCallback(visitor!, onSetSelectionRaw, [p0]);
+                await Future.delayed(const Duration(milliseconds: 1));
               };
       },
       'onSetText': (visitor, target, value) {
@@ -7485,8 +7537,9 @@ BridgedClass _createSemanticsConfigurationBridge() {
             )
             .onSetText = onSetTextRaw == null
             ? null
-            : (String p0) {
+            : (String p0) async {
                 D4.callInterpreterCallback(visitor!, onSetTextRaw, [p0]);
+                await Future.delayed(const Duration(milliseconds: 1));
               };
       },
       'onDidGainAccessibilityFocus': (visitor, target, value) {
@@ -7503,12 +7556,13 @@ BridgedClass _createSemanticsConfigurationBridge() {
                 .onDidGainAccessibilityFocus =
             onDidGainAccessibilityFocusRaw == null
             ? null
-            : () {
+            : () async {
                 D4.callInterpreterCallback(
                   visitor!,
                   onDidGainAccessibilityFocusRaw,
                   [],
                 );
+                await Future.delayed(const Duration(milliseconds: 1));
               };
       },
       'onDidLoseAccessibilityFocus': (visitor, target, value) {
@@ -7525,12 +7579,13 @@ BridgedClass _createSemanticsConfigurationBridge() {
                 .onDidLoseAccessibilityFocus =
             onDidLoseAccessibilityFocusRaw == null
             ? null
-            : () {
+            : () async {
                 D4.callInterpreterCallback(
                   visitor!,
                   onDidLoseAccessibilityFocusRaw,
                   [],
                 );
+                await Future.delayed(const Duration(milliseconds: 1));
               };
       },
       'onFocus': (visitor, target, value) {
@@ -7545,8 +7600,9 @@ BridgedClass _createSemanticsConfigurationBridge() {
             )
             .onFocus = onFocusRaw == null
             ? null
-            : () {
+            : () async {
                 D4.callInterpreterCallback(visitor!, onFocusRaw, []);
+                await Future.delayed(const Duration(milliseconds: 1));
               };
       },
       'onExpand': (visitor, target, value) {
@@ -7561,8 +7617,9 @@ BridgedClass _createSemanticsConfigurationBridge() {
             )
             .onExpand = onExpandRaw == null
             ? null
-            : () {
+            : () async {
                 D4.callInterpreterCallback(visitor!, onExpandRaw, []);
+                await Future.delayed(const Duration(milliseconds: 1));
               };
       },
       'onCollapse': (visitor, target, value) {
@@ -7577,8 +7634,9 @@ BridgedClass _createSemanticsConfigurationBridge() {
             )
             .onCollapse = onCollapseRaw == null
             ? null
-            : () {
+            : () async {
                 D4.callInterpreterCallback(visitor!, onCollapseRaw, []);
+                await Future.delayed(const Duration(milliseconds: 1));
               };
       },
       'childConfigurationsDelegate': (visitor, target, value) {
@@ -7714,8 +7772,9 @@ BridgedClass _createSemanticsConfigurationBridge() {
             if (v == null) {
               // Skip null values for non-nullable function type
             } else if (v is Callable) {
-              customSemanticsActionsMap[k] = () {
+              customSemanticsActionsMap[k] = () async {
                 D4.callInterpreterCallback(visitor!, v, []);
+                await Future.delayed(const Duration(milliseconds: 1));
               };
             } else {
               customSemanticsActionsMap[k] = v as void Function();

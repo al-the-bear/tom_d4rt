@@ -1,6 +1,6 @@
 // D4rt Bridge - Generated file, do not edit
 // Sources: 111 files
-// Generated: 2026-12-09T20:39:15.989827 by tom_d4rt_generator 1.75.0
+// Generated: 2026-12-09T21:44:46.804562 by tom_d4rt_generator 1.76.0
 
 // ignore_for_file: unused_import, deprecated_member_use, prefer_function_declarations_over_variables, implementation_imports, sort_child_properties_last, non_constant_identifier_names, avoid_function_literals_in_foreach_calls, invalid_use_of_protected_member, unnecessary_non_null_assertion, invalid_use_of_visible_for_testing_member, unnecessary_cast, unused_local_variable, no_leading_underscores_for_local_identifiers, prefer_is_empty, unnecessary_question_mark, unreachable_switch_case, unintended_html_in_doc_comment, empty_constructor_bodies, prefer_const_constructors_in_immutables, prefer_final_fields, unused_field, must_call_super, no_logic_in_create_state, use_key_in_widget_constructors, annotate_overrides, non_const_argument_for_const_parameter, unnecessary_import
 
@@ -5744,8 +5744,9 @@ class FlutterCupertinoBridge {
         final onErrorRaw = named['onError'];
         final onError = onErrorRaw == null
             ? null
-            : (Object p0, StackTrace? p1) {
+            : (Object p0, StackTrace? p1) async {
                 D4.callInterpreterCallback(visitor!, onErrorRaw, [p0, p1]);
+                await Future.delayed(const Duration(milliseconds: 1));
               };
         return $flutter_128.precacheImage(
           provider,
@@ -6932,43 +6933,51 @@ BridgedClass _createCupertinoAdaptiveTextSelectionToolbarBridge() {
           clipboardStatus: clipboardStatus,
           onCopy: onCopyRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(visitor!, onCopyRaw, []);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onCut: onCutRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(visitor!, onCutRaw, []);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onPaste: onPasteRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(visitor!, onPasteRaw, []);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onSelectAll: onSelectAllRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(visitor!, onSelectAllRaw, []);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onLookUp: onLookUpRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(visitor!, onLookUpRaw, []);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onSearchWeb: onSearchWebRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(visitor!, onSearchWebRaw, []);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onShare: onShareRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(visitor!, onShareRaw, []);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onLiveTextInput: onLiveTextInputRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(visitor!, onLiveTextInputRaw, []);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           anchors: anchors,
         );
@@ -7014,11 +7023,13 @@ BridgedClass _createCupertinoAdaptiveTextSelectionToolbarBridge() {
             );
         return $flutter_5.CupertinoAdaptiveTextSelectionToolbar.selectable(
           key: key,
-          onCopy: () {
+          onCopy: () async {
             D4.callInterpreterCallback(visitor!, onCopyRaw, []);
+            await Future.delayed(const Duration(milliseconds: 1));
           },
-          onSelectAll: () {
+          onSelectAll: () async {
             D4.callInterpreterCallback(visitor!, onSelectAllRaw, []);
+            await Future.delayed(const Duration(milliseconds: 1));
           },
           selectionGeometry: selectionGeometry,
           anchors: anchors,
@@ -8627,8 +8638,9 @@ BridgedClass _createCupertinoTabBarBridge() {
             items: items,
             onTap: onTapRaw == null
                 ? null
-                : (int p0) {
+                : (int p0) async {
                     D4.callInterpreterCallback(visitor!, onTapRaw, [p0]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             currentIndex: currentIndex,
             backgroundColor: backgroundColor,
@@ -8649,8 +8661,9 @@ BridgedClass _createCupertinoTabBarBridge() {
             items: items,
             onTap: onTapRaw == null
                 ? null
-                : (int p0) {
+                : (int p0) async {
                     D4.callInterpreterCallback(visitor!, onTapRaw, [p0]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             currentIndex: currentIndex,
             backgroundColor: backgroundColor,
@@ -8672,8 +8685,9 @@ BridgedClass _createCupertinoTabBarBridge() {
             items: items,
             onTap: onTapRaw == null
                 ? null
-                : (int p0) {
+                : (int p0) async {
                     D4.callInterpreterCallback(visitor!, onTapRaw, [p0]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             currentIndex: currentIndex,
             backgroundColor: backgroundColor,
@@ -8700,8 +8714,9 @@ BridgedClass _createCupertinoTabBarBridge() {
             items: items,
             onTap: onTapRaw == null
                 ? null
-                : (int p0) {
+                : (int p0) async {
                     D4.callInterpreterCallback(visitor!, onTapRaw, [p0]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             currentIndex: currentIndex,
             backgroundColor: backgroundColor,
@@ -8724,8 +8739,9 @@ BridgedClass _createCupertinoTabBarBridge() {
             items: items,
             onTap: onTapRaw == null
                 ? null
-                : (int p0) {
+                : (int p0) async {
                     D4.callInterpreterCallback(visitor!, onTapRaw, [p0]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             currentIndex: currentIndex,
             backgroundColor: backgroundColor,
@@ -8752,8 +8768,9 @@ BridgedClass _createCupertinoTabBarBridge() {
             items: items,
             onTap: onTapRaw == null
                 ? null
-                : (int p0) {
+                : (int p0) async {
                     D4.callInterpreterCallback(visitor!, onTapRaw, [p0]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             currentIndex: currentIndex,
             backgroundColor: backgroundColor,
@@ -8781,8 +8798,9 @@ BridgedClass _createCupertinoTabBarBridge() {
             items: items,
             onTap: onTapRaw == null
                 ? null
-                : (int p0) {
+                : (int p0) async {
                     D4.callInterpreterCallback(visitor!, onTapRaw, [p0]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             currentIndex: currentIndex,
             backgroundColor: backgroundColor,
@@ -8815,8 +8833,9 @@ BridgedClass _createCupertinoTabBarBridge() {
             items: items,
             onTap: onTapRaw == null
                 ? null
-                : (int p0) {
+                : (int p0) async {
                     D4.callInterpreterCallback(visitor!, onTapRaw, [p0]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             currentIndex: currentIndex,
             backgroundColor: backgroundColor,
@@ -9049,8 +9068,9 @@ BridgedClass _createCupertinoTabBarBridge() {
           currentIndex: currentIndex,
           onTap: onTapRaw == null
               ? null
-              : (int p0) {
+              : (int p0) async {
                   D4.callInterpreterCallback(visitor!, onTapRaw, [p0]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
         );
       },
@@ -9203,20 +9223,23 @@ BridgedClass _createCupertinoButtonBridge() {
           focusNode: focusNode,
           onFocusChange: onFocusChangeRaw == null
               ? null
-              : (bool p0) {
+              : (bool p0) async {
                   D4.callInterpreterCallback(visitor!, onFocusChangeRaw, [p0]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           autofocus: autofocus,
           mouseCursor: mouseCursor,
           onLongPress: onLongPressRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(visitor!, onLongPressRaw, []);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onPressed: onPressedRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(visitor!, onPressedRaw, []);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
         );
       },
@@ -9303,20 +9326,23 @@ BridgedClass _createCupertinoButtonBridge() {
           focusNode: focusNode,
           onFocusChange: onFocusChangeRaw == null
               ? null
-              : (bool p0) {
+              : (bool p0) async {
                   D4.callInterpreterCallback(visitor!, onFocusChangeRaw, [p0]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           autofocus: autofocus,
           mouseCursor: mouseCursor,
           onLongPress: onLongPressRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(visitor!, onLongPressRaw, []);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onPressed: onPressedRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(visitor!, onPressedRaw, []);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
         );
       },
@@ -9403,20 +9429,23 @@ BridgedClass _createCupertinoButtonBridge() {
           focusNode: focusNode,
           onFocusChange: onFocusChangeRaw == null
               ? null
-              : (bool p0) {
+              : (bool p0) async {
                   D4.callInterpreterCallback(visitor!, onFocusChangeRaw, [p0]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           autofocus: autofocus,
           mouseCursor: mouseCursor,
           onLongPress: onLongPressRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(visitor!, onLongPressRaw, []);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onPressed: onPressedRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(visitor!, onPressedRaw, []);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
         );
       },
@@ -9749,8 +9778,9 @@ BridgedClass _createCupertinoCheckboxBridge() {
           tristate: tristate,
           onChanged: onChangedRaw == null
               ? null
-              : (bool? p0) {
+              : (bool? p0) async {
                   D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           mouseCursor: mouseCursor,
           activeColor: activeColor,
@@ -11007,8 +11037,9 @@ BridgedClass _createCupertinoContextMenuActionBridge() {
           isDestructiveAction: isDestructiveAction,
           onPressed: onPressedRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(visitor!, onPressedRaw, []);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           trailingIcon: trailingIcon,
         );
@@ -11543,8 +11574,9 @@ BridgedClass _createCupertinoDatePickerBridge() {
           return $flutter_15.CupertinoDatePicker(
             key: key,
             mode: mode,
-            onDateTimeChanged: (DateTime p0) {
+            onDateTimeChanged: (DateTime p0) async {
               D4.callInterpreterCallback(visitor!, onDateTimeChangedRaw, [p0]);
+              await Future.delayed(const Duration(milliseconds: 1));
             },
             initialDateTime: initialDateTime,
             minimumDate: minimumDate,
@@ -11602,8 +11634,9 @@ BridgedClass _createCupertinoDatePickerBridge() {
           return $flutter_15.CupertinoDatePicker(
             key: key,
             mode: mode,
-            onDateTimeChanged: (DateTime p0) {
+            onDateTimeChanged: (DateTime p0) async {
               D4.callInterpreterCallback(visitor!, onDateTimeChangedRaw, [p0]);
+              await Future.delayed(const Duration(milliseconds: 1));
             },
             initialDateTime: initialDateTime,
             minimumDate: minimumDate,
@@ -12044,10 +12077,11 @@ BridgedClass _createCupertinoTimerPickerBridge() {
             secondInterval: secondInterval,
             alignment: alignment,
             backgroundColor: backgroundColor,
-            onTimerDurationChanged: (Duration p0) {
+            onTimerDurationChanged: (Duration p0) async {
               D4.callInterpreterCallback(visitor!, onTimerDurationChangedRaw, [
                 p0,
               ]);
+              await Future.delayed(const Duration(milliseconds: 1));
             },
             changeReportingBehavior: changeReportingBehavior,
             selectionOverlayBuilder: selectionOverlayBuilderRaw == null
@@ -12088,10 +12122,11 @@ BridgedClass _createCupertinoTimerPickerBridge() {
             secondInterval: secondInterval,
             alignment: alignment,
             backgroundColor: backgroundColor,
-            onTimerDurationChanged: (Duration p0) {
+            onTimerDurationChanged: (Duration p0) async {
               D4.callInterpreterCallback(visitor!, onTimerDurationChangedRaw, [
                 p0,
               ]);
+              await Future.delayed(const Duration(milliseconds: 1));
             },
             changeReportingBehavior: changeReportingBehavior,
             selectionOverlayBuilder: selectionOverlayBuilderRaw == null
@@ -12414,8 +12449,9 @@ BridgedClass _createCupertinoDesktopTextSelectionControlsBridge() {
           textLineHeight,
           onTapRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(visitor!, onTapRaw, []);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
         );
       },
@@ -12930,8 +12966,9 @@ BridgedClass _createCupertinoDesktopTextSelectionToolbarButtonBridge() {
           key: key,
           onPressed: onPressedRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(visitor!, onPressedRaw, []);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           child: child,
         );
@@ -12953,8 +12990,9 @@ BridgedClass _createCupertinoDesktopTextSelectionToolbarButtonBridge() {
           key: key,
           onPressed: onPressedRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(visitor!, onPressedRaw, []);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           text: text,
         );
@@ -14014,8 +14052,9 @@ BridgedClass _createCupertinoActionSheetActionBridge() {
         );
         return $flutter_20.CupertinoActionSheetAction(
           key: key,
-          onPressed: () {
+          onPressed: () async {
             D4.callInterpreterCallback(visitor!, onPressedRaw, []);
+            await Future.delayed(const Duration(milliseconds: 1));
           },
           isDefaultAction: isDefaultAction,
           isDestructiveAction: isDestructiveAction,
@@ -14285,8 +14324,9 @@ BridgedClass _createCupertinoDialogActionBridge() {
           key: key,
           onPressed: onPressedRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(visitor!, onPressedRaw, []);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           isDefaultAction: isDefaultAction,
           isDestructiveAction: isDestructiveAction,
@@ -22464,22 +22504,25 @@ BridgedClass _createCupertinoMenuAnchorBridge() {
           controller: controller,
           onOpen: onOpenRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(visitor!, onOpenRaw, []);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onClose: onCloseRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(visitor!, onCloseRaw, []);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onAnimationStatusChanged: onAnimationStatusChangedRaw == null
               ? null
-              : ($flutter_1.AnimationStatus p0) {
+              : ($flutter_1.AnimationStatus p0) async {
                   D4.callInterpreterCallback(
                     visitor!,
                     onAnimationStatusChangedRaw,
                     [p0],
                   );
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           constraints: constraints,
           constrainCrossAxis: constrainCrossAxis,
@@ -23161,18 +23204,21 @@ BridgedClass _createCupertinoMenuItemBridge() {
           focusNode: focusNode,
           onFocusChange: onFocusChangeRaw == null
               ? null
-              : (bool p0) {
+              : (bool p0) async {
                   D4.callInterpreterCallback(visitor!, onFocusChangeRaw, [p0]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onHover: onHoverRaw == null
               ? null
-              : (bool p0) {
+              : (bool p0) async {
                   D4.callInterpreterCallback(visitor!, onHoverRaw, [p0]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onPressed: onPressedRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(visitor!, onPressedRaw, []);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           decoration: decoration,
           mouseCursor: mouseCursor,
@@ -24488,12 +24534,13 @@ BridgedClass _createCupertinoSliverNavigationBarBridge() {
             bottomMode: bottomMode,
             onSearchableBottomTap: onSearchableBottomTapRaw == null
                 ? null
-                : (bool p0) {
+                : (bool p0) async {
                     D4.callInterpreterCallback(
                       visitor!,
                       onSearchableBottomTapRaw,
                       [p0],
                     );
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
           );
         }
@@ -24524,12 +24571,13 @@ BridgedClass _createCupertinoSliverNavigationBarBridge() {
             bottomMode: bottomMode,
             onSearchableBottomTap: onSearchableBottomTapRaw == null
                 ? null
-                : (bool p0) {
+                : (bool p0) async {
                     D4.callInterpreterCallback(
                       visitor!,
                       onSearchableBottomTapRaw,
                       [p0],
                     );
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             border: border,
           );
@@ -24561,12 +24609,13 @@ BridgedClass _createCupertinoSliverNavigationBarBridge() {
             bottomMode: bottomMode,
             onSearchableBottomTap: onSearchableBottomTapRaw == null
                 ? null
-                : (bool p0) {
+                : (bool p0) async {
                     D4.callInterpreterCallback(
                       visitor!,
                       onSearchableBottomTapRaw,
                       [p0],
                     );
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             heroTag: heroTag,
           );
@@ -24603,12 +24652,13 @@ BridgedClass _createCupertinoSliverNavigationBarBridge() {
             bottomMode: bottomMode,
             onSearchableBottomTap: onSearchableBottomTapRaw == null
                 ? null
-                : (bool p0) {
+                : (bool p0) async {
                     D4.callInterpreterCallback(
                       visitor!,
                       onSearchableBottomTapRaw,
                       [p0],
                     );
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             border: border,
             heroTag: heroTag,
@@ -24969,8 +25019,9 @@ BridgedClass _createCupertinoNavigationBarBackButtonBridge() {
           previousPageTitle: previousPageTitle,
           onPressed: onPressedRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(visitor!, onPressedRaw, []);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
         );
       },
@@ -25941,12 +25992,13 @@ BridgedClass _createCupertinoPickerBridge() {
             itemExtent: itemExtent,
             onSelectedItemChanged: onSelectedItemChangedRaw == null
                 ? null
-                : (int p0) {
+                : (int p0) async {
                     D4.callInterpreterCallback(
                       visitor!,
                       onSelectedItemChangedRaw,
                       [p0],
                     );
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             children: children,
             looping: looping,
@@ -25971,12 +26023,13 @@ BridgedClass _createCupertinoPickerBridge() {
             itemExtent: itemExtent,
             onSelectedItemChanged: onSelectedItemChangedRaw == null
                 ? null
-                : (int p0) {
+                : (int p0) async {
                     D4.callInterpreterCallback(
                       visitor!,
                       onSelectedItemChangedRaw,
                       [p0],
                     );
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             children: children,
             looping: looping,
@@ -26002,12 +26055,13 @@ BridgedClass _createCupertinoPickerBridge() {
             itemExtent: itemExtent,
             onSelectedItemChanged: onSelectedItemChangedRaw == null
                 ? null
-                : (int p0) {
+                : (int p0) async {
                     D4.callInterpreterCallback(
                       visitor!,
                       onSelectedItemChangedRaw,
                       [p0],
                     );
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             children: children,
             looping: looping,
@@ -26038,12 +26092,13 @@ BridgedClass _createCupertinoPickerBridge() {
             itemExtent: itemExtent,
             onSelectedItemChanged: onSelectedItemChangedRaw == null
                 ? null
-                : (int p0) {
+                : (int p0) async {
                     D4.callInterpreterCallback(
                       visitor!,
                       onSelectedItemChangedRaw,
                       [p0],
                     );
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             children: children,
             looping: looping,
@@ -26070,12 +26125,13 @@ BridgedClass _createCupertinoPickerBridge() {
             itemExtent: itemExtent,
             onSelectedItemChanged: onSelectedItemChangedRaw == null
                 ? null
-                : (int p0) {
+                : (int p0) async {
                     D4.callInterpreterCallback(
                       visitor!,
                       onSelectedItemChangedRaw,
                       [p0],
                     );
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             children: children,
             looping: looping,
@@ -26106,12 +26162,13 @@ BridgedClass _createCupertinoPickerBridge() {
             itemExtent: itemExtent,
             onSelectedItemChanged: onSelectedItemChangedRaw == null
                 ? null
-                : (int p0) {
+                : (int p0) async {
                     D4.callInterpreterCallback(
                       visitor!,
                       onSelectedItemChangedRaw,
                       [p0],
                     );
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             children: children,
             looping: looping,
@@ -26143,12 +26200,13 @@ BridgedClass _createCupertinoPickerBridge() {
             itemExtent: itemExtent,
             onSelectedItemChanged: onSelectedItemChangedRaw == null
                 ? null
-                : (int p0) {
+                : (int p0) async {
                     D4.callInterpreterCallback(
                       visitor!,
                       onSelectedItemChangedRaw,
                       [p0],
                     );
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             children: children,
             looping: looping,
@@ -26185,12 +26243,13 @@ BridgedClass _createCupertinoPickerBridge() {
             itemExtent: itemExtent,
             onSelectedItemChanged: onSelectedItemChangedRaw == null
                 ? null
-                : (int p0) {
+                : (int p0) async {
                     D4.callInterpreterCallback(
                       visitor!,
                       onSelectedItemChangedRaw,
                       [p0],
                     );
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             children: children,
             looping: looping,
@@ -26267,12 +26326,13 @@ BridgedClass _createCupertinoPickerBridge() {
             itemExtent: itemExtent,
             onSelectedItemChanged: onSelectedItemChangedRaw == null
                 ? null
-                : (int p0) {
+                : (int p0) async {
                     D4.callInterpreterCallback(
                       visitor!,
                       onSelectedItemChangedRaw,
                       [p0],
                     );
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             itemBuilder:
                 (($flutter_123.BuildContext p0, int p1) {
@@ -26313,12 +26373,13 @@ BridgedClass _createCupertinoPickerBridge() {
             itemExtent: itemExtent,
             onSelectedItemChanged: onSelectedItemChangedRaw == null
                 ? null
-                : (int p0) {
+                : (int p0) async {
                     D4.callInterpreterCallback(
                       visitor!,
                       onSelectedItemChangedRaw,
                       [p0],
                     );
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             itemBuilder:
                 (($flutter_123.BuildContext p0, int p1) {
@@ -26360,12 +26421,13 @@ BridgedClass _createCupertinoPickerBridge() {
             itemExtent: itemExtent,
             onSelectedItemChanged: onSelectedItemChangedRaw == null
                 ? null
-                : (int p0) {
+                : (int p0) async {
                     D4.callInterpreterCallback(
                       visitor!,
                       onSelectedItemChangedRaw,
                       [p0],
                     );
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             itemBuilder:
                 (($flutter_123.BuildContext p0, int p1) {
@@ -26412,12 +26474,13 @@ BridgedClass _createCupertinoPickerBridge() {
             itemExtent: itemExtent,
             onSelectedItemChanged: onSelectedItemChangedRaw == null
                 ? null
-                : (int p0) {
+                : (int p0) async {
                     D4.callInterpreterCallback(
                       visitor!,
                       onSelectedItemChangedRaw,
                       [p0],
                     );
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             itemBuilder:
                 (($flutter_123.BuildContext p0, int p1) {
@@ -26460,12 +26523,13 @@ BridgedClass _createCupertinoPickerBridge() {
             itemExtent: itemExtent,
             onSelectedItemChanged: onSelectedItemChangedRaw == null
                 ? null
-                : (int p0) {
+                : (int p0) async {
                     D4.callInterpreterCallback(
                       visitor!,
                       onSelectedItemChangedRaw,
                       [p0],
                     );
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             itemBuilder:
                 (($flutter_123.BuildContext p0, int p1) {
@@ -26512,12 +26576,13 @@ BridgedClass _createCupertinoPickerBridge() {
             itemExtent: itemExtent,
             onSelectedItemChanged: onSelectedItemChangedRaw == null
                 ? null
-                : (int p0) {
+                : (int p0) async {
                     D4.callInterpreterCallback(
                       visitor!,
                       onSelectedItemChangedRaw,
                       [p0],
                     );
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             itemBuilder:
                 (($flutter_123.BuildContext p0, int p1) {
@@ -26565,12 +26630,13 @@ BridgedClass _createCupertinoPickerBridge() {
             itemExtent: itemExtent,
             onSelectedItemChanged: onSelectedItemChangedRaw == null
                 ? null
-                : (int p0) {
+                : (int p0) async {
                     D4.callInterpreterCallback(
                       visitor!,
                       onSelectedItemChangedRaw,
                       [p0],
                     );
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             itemBuilder:
                 (($flutter_123.BuildContext p0, int p1) {
@@ -26623,12 +26689,13 @@ BridgedClass _createCupertinoPickerBridge() {
             itemExtent: itemExtent,
             onSelectedItemChanged: onSelectedItemChangedRaw == null
                 ? null
-                : (int p0) {
+                : (int p0) async {
                     D4.callInterpreterCallback(
                       visitor!,
                       onSelectedItemChangedRaw,
                       [p0],
                     );
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             itemBuilder:
                 (($flutter_123.BuildContext p0, int p1) {
@@ -27223,8 +27290,9 @@ BridgedClass _createCupertinoRadioBridge() {
           groupValue: groupValue,
           onChanged: onChangedRaw == null
               ? null
-              : (dynamic p0) {
+              : (dynamic p0) async {
                   D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           mouseCursor: mouseCursor,
           toggleable: toggleable,
@@ -28757,8 +28825,9 @@ BridgedClass _createCupertinoPageRouteBridge() {
           );
         }
         final fnRaw = positional[0];
-        t.setState(() {
+        t.setState(() async {
           D4.callInterpreterCallback(visitor!, fnRaw, []);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -29131,8 +29200,9 @@ BridgedClass _createCupertinoPageBridge() {
         }
         if (named.containsKey('onPopInvoked')) {
           final onPopInvokedRaw = named['onPopInvoked'];
-          final onPopInvoked = (bool p0, dynamic p1) {
+          final onPopInvoked = (bool p0, dynamic p1) async {
             D4.callInterpreterCallback(visitor!, onPopInvokedRaw, [p0, p1]);
+            await Future.delayed(const Duration(milliseconds: 1));
           };
           return $flutter_37.CupertinoPage(
             child: child,
@@ -30514,8 +30584,9 @@ BridgedClass _createCupertinoModalPopupRouteBridge() {
           );
         }
         final fnRaw = positional[0];
-        t.setState(() {
+        t.setState(() async {
           D4.callInterpreterCallback(visitor!, fnRaw, []);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -31574,8 +31645,9 @@ BridgedClass _createCupertinoDialogRouteBridge() {
           );
         }
         final fnRaw = positional[0];
-        t.setState(() {
+        t.setState(() async {
           D4.callInterpreterCallback(visitor!, fnRaw, []);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -32611,8 +32683,9 @@ BridgedClass _createCupertinoRouteTransitionMixinBridge() {
           );
         }
         final fnRaw = positional[0];
-        t.setState(() {
+        t.setState(() async {
           D4.callInterpreterCallback(visitor!, fnRaw, []);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -34780,13 +34853,15 @@ BridgedClass _createCupertinoSearchTextFieldBridge() {
           controller: controller,
           onChanged: onChangedRaw == null
               ? null
-              : (String p0) {
+              : (String p0) async {
                   D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onSubmitted: onSubmittedRaw == null
               ? null
-              : (String p0) {
+              : (String p0) async {
                   D4.callInterpreterCallback(visitor!, onSubmittedRaw, [p0]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           style: style,
           placeholder: placeholder,
@@ -34805,8 +34880,9 @@ BridgedClass _createCupertinoSearchTextFieldBridge() {
           suffixMode: suffixMode,
           onSuffixTap: onSuffixTapRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(visitor!, onSuffixTapRaw, []);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           restorationId: restorationId,
           focusNode: focusNode,
@@ -34816,8 +34892,9 @@ BridgedClass _createCupertinoSearchTextFieldBridge() {
           autofocus: autofocus,
           onTap: onTapRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(visitor!, onTapRaw, []);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           autocorrect: autocorrect,
           enabled: enabled,
@@ -35299,8 +35376,9 @@ BridgedClass _createCupertinoSegmentedControlBridge() {
         return $flutter_40.CupertinoSegmentedControl(
           key: key,
           children: children,
-          onValueChanged: (Object p0) {
+          onValueChanged: (Object p0) async {
             D4.callInterpreterCallback(visitor!, onValueChangedRaw, [p0]);
+            await Future.delayed(const Duration(milliseconds: 1));
           },
           groupValue: groupValue,
           unselectedColor: unselectedColor,
@@ -36588,8 +36666,9 @@ BridgedClass _createCupertinoSheetRouteBridge() {
           );
         }
         final fnRaw = positional[0];
-        t.setState(() {
+        t.setState(() async {
           D4.callInterpreterCallback(visitor!, fnRaw, []);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -36976,18 +37055,21 @@ BridgedClass _createCupertinoSliderBridge() {
           value: value,
           onChanged: onChangedRaw == null
               ? null
-              : (double p0) {
+              : (double p0) async {
                   D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onChangeStart: onChangeStartRaw == null
               ? null
-              : (double p0) {
+              : (double p0) async {
                   D4.callInterpreterCallback(visitor!, onChangeStartRaw, [p0]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onChangeEnd: onChangeEndRaw == null
               ? null
-              : (double p0) {
+              : (double p0) async {
                   D4.callInterpreterCallback(visitor!, onChangeEndRaw, [p0]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           min: min,
           max: max,
@@ -37286,8 +37368,9 @@ BridgedClass _createCupertinoSlidingSegmentedControlBridge() {
           return $flutter_43.CupertinoSlidingSegmentedControl(
             key: key,
             children: children,
-            onValueChanged: (Object? p0) {
+            onValueChanged: (Object? p0) async {
               D4.callInterpreterCallback(visitor!, onValueChangedRaw, [p0]);
+              await Future.delayed(const Duration(milliseconds: 1));
             },
             disabledChildren: disabledChildren,
             groupValue: groupValue,
@@ -37305,8 +37388,9 @@ BridgedClass _createCupertinoSlidingSegmentedControlBridge() {
           return $flutter_43.CupertinoSlidingSegmentedControl(
             key: key,
             children: children,
-            onValueChanged: (Object? p0) {
+            onValueChanged: (Object? p0) async {
               D4.callInterpreterCallback(visitor!, onValueChangedRaw, [p0]);
+              await Future.delayed(const Duration(milliseconds: 1));
             },
             disabledChildren: disabledChildren,
             groupValue: groupValue,
@@ -37326,8 +37410,9 @@ BridgedClass _createCupertinoSlidingSegmentedControlBridge() {
           return $flutter_43.CupertinoSlidingSegmentedControl(
             key: key,
             children: children,
-            onValueChanged: (Object? p0) {
+            onValueChanged: (Object? p0) async {
               D4.callInterpreterCallback(visitor!, onValueChangedRaw, [p0]);
+              await Future.delayed(const Duration(milliseconds: 1));
             },
             disabledChildren: disabledChildren,
             groupValue: groupValue,
@@ -37352,8 +37437,9 @@ BridgedClass _createCupertinoSlidingSegmentedControlBridge() {
           return $flutter_43.CupertinoSlidingSegmentedControl(
             key: key,
             children: children,
-            onValueChanged: (Object? p0) {
+            onValueChanged: (Object? p0) async {
               D4.callInterpreterCallback(visitor!, onValueChangedRaw, [p0]);
+              await Future.delayed(const Duration(milliseconds: 1));
             },
             disabledChildren: disabledChildren,
             groupValue: groupValue,
@@ -37987,8 +38073,9 @@ BridgedClass _createCupertinoSwitchBridge() {
           value: value,
           onChanged: onChangedRaw == null
               ? null
-              : (bool p0) {
+              : (bool p0) async {
                   D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           activeColor: activeColor,
           trackColor: trackColor,
@@ -38003,22 +38090,24 @@ BridgedClass _createCupertinoSwitchBridge() {
           activeThumbImage: activeThumbImage,
           onActiveThumbImageError: onActiveThumbImageErrorRaw == null
               ? null
-              : (Object p0, StackTrace? p1) {
+              : (Object p0, StackTrace? p1) async {
                   D4.callInterpreterCallback(
                     visitor!,
                     onActiveThumbImageErrorRaw,
                     [p0, p1],
                   );
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           inactiveThumbImage: inactiveThumbImage,
           onInactiveThumbImageError: onInactiveThumbImageErrorRaw == null
               ? null
-              : (Object p0, StackTrace? p1) {
+              : (Object p0, StackTrace? p1) async {
                   D4.callInterpreterCallback(
                     visitor!,
                     onInactiveThumbImageErrorRaw,
                     [p0, p1],
                   );
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           trackOutlineColor: trackOutlineColor,
           trackOutlineWidth: trackOutlineWidth,
@@ -38027,8 +38116,9 @@ BridgedClass _createCupertinoSwitchBridge() {
           focusNode: focusNode,
           onFocusChange: onFocusChangeRaw == null
               ? null
-              : (bool p0) {
+              : (bool p0) async {
                   D4.callInterpreterCallback(visitor!, onFocusChangeRaw, [p0]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           autofocus: autofocus,
           dragStartBehavior: dragStartBehavior,
@@ -38442,8 +38532,9 @@ BridgedClass _createCupertinoTabControllerBridge() {
           );
         }
         final listenerRaw = positional[0];
-        t.addListener(() {
+        t.addListener(() async {
           D4.callInterpreterCallback(visitor!, listenerRaw, []);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -38459,8 +38550,9 @@ BridgedClass _createCupertinoTabControllerBridge() {
           );
         }
         final listenerRaw = positional[0];
-        t.removeListener(() {
+        t.removeListener(() async {
           D4.callInterpreterCallback(visitor!, listenerRaw, []);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -38894,8 +38986,9 @@ BridgedClass _createRestorableCupertinoTabControllerBridge() {
           );
         }
         final listenerRaw = positional[0];
-        t.addListener(() {
+        t.addListener(() async {
           D4.callInterpreterCallback(visitor!, listenerRaw, []);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -38912,8 +39005,9 @@ BridgedClass _createRestorableCupertinoTabControllerBridge() {
           );
         }
         final listenerRaw = positional[0];
-        t.removeListener(() {
+        t.removeListener(() async {
           D4.callInterpreterCallback(visitor!, listenerRaw, []);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -39666,34 +39760,39 @@ BridgedClass _createCupertinoTextFieldBridge() {
             maxLengthEnforcement: maxLengthEnforcement,
             onChanged: onChangedRaw == null
                 ? null
-                : (String p0) {
+                : (String p0) async {
                     D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onEditingComplete: onEditingCompleteRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(
                       visitor!,
                       onEditingCompleteRaw,
                       [],
                     );
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onSubmitted: onSubmittedRaw == null
                 ? null
-                : (String p0) {
+                : (String p0) async {
                     D4.callInterpreterCallback(visitor!, onSubmittedRaw, [p0]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onTapOutside: onTapOutsideRaw == null
                 ? null
-                : ($flutter_61.PointerDownEvent p0) {
+                : ($flutter_61.PointerDownEvent p0) async {
                     D4.callInterpreterCallback(visitor!, onTapOutsideRaw, [p0]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onTapUpOutside: onTapUpOutsideRaw == null
                 ? null
-                : ($flutter_61.PointerDownEvent p0) {
+                : ($flutter_61.PointerDownEvent p0) async {
                     D4.callInterpreterCallback(visitor!, onTapUpOutsideRaw, [
                       p0,
                     ]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             inputFormatters: inputFormatters,
             enabled: enabled,
@@ -39712,8 +39811,9 @@ BridgedClass _createCupertinoTextFieldBridge() {
             selectionControls: selectionControls,
             onTap: onTapRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(visitor!, onTapRaw, []);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             scrollController: scrollController,
             scrollPhysics: scrollPhysics,
@@ -39777,34 +39877,39 @@ BridgedClass _createCupertinoTextFieldBridge() {
             maxLengthEnforcement: maxLengthEnforcement,
             onChanged: onChangedRaw == null
                 ? null
-                : (String p0) {
+                : (String p0) async {
                     D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onEditingComplete: onEditingCompleteRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(
                       visitor!,
                       onEditingCompleteRaw,
                       [],
                     );
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onSubmitted: onSubmittedRaw == null
                 ? null
-                : (String p0) {
+                : (String p0) async {
                     D4.callInterpreterCallback(visitor!, onSubmittedRaw, [p0]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onTapOutside: onTapOutsideRaw == null
                 ? null
-                : ($flutter_61.PointerDownEvent p0) {
+                : ($flutter_61.PointerDownEvent p0) async {
                     D4.callInterpreterCallback(visitor!, onTapOutsideRaw, [p0]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onTapUpOutside: onTapUpOutsideRaw == null
                 ? null
-                : ($flutter_61.PointerDownEvent p0) {
+                : ($flutter_61.PointerDownEvent p0) async {
                     D4.callInterpreterCallback(visitor!, onTapUpOutsideRaw, [
                       p0,
                     ]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             inputFormatters: inputFormatters,
             enabled: enabled,
@@ -39823,8 +39928,9 @@ BridgedClass _createCupertinoTextFieldBridge() {
             selectionControls: selectionControls,
             onTap: onTapRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(visitor!, onTapRaw, []);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             scrollController: scrollController,
             scrollPhysics: scrollPhysics,
@@ -39889,34 +39995,39 @@ BridgedClass _createCupertinoTextFieldBridge() {
             maxLengthEnforcement: maxLengthEnforcement,
             onChanged: onChangedRaw == null
                 ? null
-                : (String p0) {
+                : (String p0) async {
                     D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onEditingComplete: onEditingCompleteRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(
                       visitor!,
                       onEditingCompleteRaw,
                       [],
                     );
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onSubmitted: onSubmittedRaw == null
                 ? null
-                : (String p0) {
+                : (String p0) async {
                     D4.callInterpreterCallback(visitor!, onSubmittedRaw, [p0]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onTapOutside: onTapOutsideRaw == null
                 ? null
-                : ($flutter_61.PointerDownEvent p0) {
+                : ($flutter_61.PointerDownEvent p0) async {
                     D4.callInterpreterCallback(visitor!, onTapOutsideRaw, [p0]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onTapUpOutside: onTapUpOutsideRaw == null
                 ? null
-                : ($flutter_61.PointerDownEvent p0) {
+                : ($flutter_61.PointerDownEvent p0) async {
                     D4.callInterpreterCallback(visitor!, onTapUpOutsideRaw, [
                       p0,
                     ]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             inputFormatters: inputFormatters,
             enabled: enabled,
@@ -39935,8 +40046,9 @@ BridgedClass _createCupertinoTextFieldBridge() {
             selectionControls: selectionControls,
             onTap: onTapRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(visitor!, onTapRaw, []);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             scrollController: scrollController,
             scrollPhysics: scrollPhysics,
@@ -40006,34 +40118,39 @@ BridgedClass _createCupertinoTextFieldBridge() {
             maxLengthEnforcement: maxLengthEnforcement,
             onChanged: onChangedRaw == null
                 ? null
-                : (String p0) {
+                : (String p0) async {
                     D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onEditingComplete: onEditingCompleteRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(
                       visitor!,
                       onEditingCompleteRaw,
                       [],
                     );
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onSubmitted: onSubmittedRaw == null
                 ? null
-                : (String p0) {
+                : (String p0) async {
                     D4.callInterpreterCallback(visitor!, onSubmittedRaw, [p0]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onTapOutside: onTapOutsideRaw == null
                 ? null
-                : ($flutter_61.PointerDownEvent p0) {
+                : ($flutter_61.PointerDownEvent p0) async {
                     D4.callInterpreterCallback(visitor!, onTapOutsideRaw, [p0]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onTapUpOutside: onTapUpOutsideRaw == null
                 ? null
-                : ($flutter_61.PointerDownEvent p0) {
+                : ($flutter_61.PointerDownEvent p0) async {
                     D4.callInterpreterCallback(visitor!, onTapUpOutsideRaw, [
                       p0,
                     ]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             inputFormatters: inputFormatters,
             enabled: enabled,
@@ -40052,8 +40169,9 @@ BridgedClass _createCupertinoTextFieldBridge() {
             selectionControls: selectionControls,
             onTap: onTapRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(visitor!, onTapRaw, []);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             scrollController: scrollController,
             scrollPhysics: scrollPhysics,
@@ -40135,34 +40253,39 @@ BridgedClass _createCupertinoTextFieldBridge() {
             maxLengthEnforcement: maxLengthEnforcement,
             onChanged: onChangedRaw == null
                 ? null
-                : (String p0) {
+                : (String p0) async {
                     D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onEditingComplete: onEditingCompleteRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(
                       visitor!,
                       onEditingCompleteRaw,
                       [],
                     );
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onSubmitted: onSubmittedRaw == null
                 ? null
-                : (String p0) {
+                : (String p0) async {
                     D4.callInterpreterCallback(visitor!, onSubmittedRaw, [p0]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onTapOutside: onTapOutsideRaw == null
                 ? null
-                : ($flutter_61.PointerDownEvent p0) {
+                : ($flutter_61.PointerDownEvent p0) async {
                     D4.callInterpreterCallback(visitor!, onTapOutsideRaw, [p0]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onTapUpOutside: onTapUpOutsideRaw == null
                 ? null
-                : ($flutter_61.PointerDownEvent p0) {
+                : ($flutter_61.PointerDownEvent p0) async {
                     D4.callInterpreterCallback(visitor!, onTapUpOutsideRaw, [
                       p0,
                     ]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             inputFormatters: inputFormatters,
             enabled: enabled,
@@ -40181,8 +40304,9 @@ BridgedClass _createCupertinoTextFieldBridge() {
             selectionControls: selectionControls,
             onTap: onTapRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(visitor!, onTapRaw, []);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             scrollController: scrollController,
             scrollPhysics: scrollPhysics,
@@ -40268,34 +40392,39 @@ BridgedClass _createCupertinoTextFieldBridge() {
             maxLengthEnforcement: maxLengthEnforcement,
             onChanged: onChangedRaw == null
                 ? null
-                : (String p0) {
+                : (String p0) async {
                     D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onEditingComplete: onEditingCompleteRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(
                       visitor!,
                       onEditingCompleteRaw,
                       [],
                     );
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onSubmitted: onSubmittedRaw == null
                 ? null
-                : (String p0) {
+                : (String p0) async {
                     D4.callInterpreterCallback(visitor!, onSubmittedRaw, [p0]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onTapOutside: onTapOutsideRaw == null
                 ? null
-                : ($flutter_61.PointerDownEvent p0) {
+                : ($flutter_61.PointerDownEvent p0) async {
                     D4.callInterpreterCallback(visitor!, onTapOutsideRaw, [p0]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onTapUpOutside: onTapUpOutsideRaw == null
                 ? null
-                : ($flutter_61.PointerDownEvent p0) {
+                : ($flutter_61.PointerDownEvent p0) async {
                     D4.callInterpreterCallback(visitor!, onTapUpOutsideRaw, [
                       p0,
                     ]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             inputFormatters: inputFormatters,
             enabled: enabled,
@@ -40314,8 +40443,9 @@ BridgedClass _createCupertinoTextFieldBridge() {
             selectionControls: selectionControls,
             onTap: onTapRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(visitor!, onTapRaw, []);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             scrollController: scrollController,
             scrollPhysics: scrollPhysics,
@@ -40402,34 +40532,39 @@ BridgedClass _createCupertinoTextFieldBridge() {
             maxLengthEnforcement: maxLengthEnforcement,
             onChanged: onChangedRaw == null
                 ? null
-                : (String p0) {
+                : (String p0) async {
                     D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onEditingComplete: onEditingCompleteRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(
                       visitor!,
                       onEditingCompleteRaw,
                       [],
                     );
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onSubmitted: onSubmittedRaw == null
                 ? null
-                : (String p0) {
+                : (String p0) async {
                     D4.callInterpreterCallback(visitor!, onSubmittedRaw, [p0]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onTapOutside: onTapOutsideRaw == null
                 ? null
-                : ($flutter_61.PointerDownEvent p0) {
+                : ($flutter_61.PointerDownEvent p0) async {
                     D4.callInterpreterCallback(visitor!, onTapOutsideRaw, [p0]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onTapUpOutside: onTapUpOutsideRaw == null
                 ? null
-                : ($flutter_61.PointerDownEvent p0) {
+                : ($flutter_61.PointerDownEvent p0) async {
                     D4.callInterpreterCallback(visitor!, onTapUpOutsideRaw, [
                       p0,
                     ]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             inputFormatters: inputFormatters,
             enabled: enabled,
@@ -40448,8 +40583,9 @@ BridgedClass _createCupertinoTextFieldBridge() {
             selectionControls: selectionControls,
             onTap: onTapRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(visitor!, onTapRaw, []);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             scrollController: scrollController,
             scrollPhysics: scrollPhysics,
@@ -40541,34 +40677,39 @@ BridgedClass _createCupertinoTextFieldBridge() {
             maxLengthEnforcement: maxLengthEnforcement,
             onChanged: onChangedRaw == null
                 ? null
-                : (String p0) {
+                : (String p0) async {
                     D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onEditingComplete: onEditingCompleteRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(
                       visitor!,
                       onEditingCompleteRaw,
                       [],
                     );
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onSubmitted: onSubmittedRaw == null
                 ? null
-                : (String p0) {
+                : (String p0) async {
                     D4.callInterpreterCallback(visitor!, onSubmittedRaw, [p0]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onTapOutside: onTapOutsideRaw == null
                 ? null
-                : ($flutter_61.PointerDownEvent p0) {
+                : ($flutter_61.PointerDownEvent p0) async {
                     D4.callInterpreterCallback(visitor!, onTapOutsideRaw, [p0]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onTapUpOutside: onTapUpOutsideRaw == null
                 ? null
-                : ($flutter_61.PointerDownEvent p0) {
+                : ($flutter_61.PointerDownEvent p0) async {
                     D4.callInterpreterCallback(visitor!, onTapUpOutsideRaw, [
                       p0,
                     ]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             inputFormatters: inputFormatters,
             enabled: enabled,
@@ -40587,8 +40728,9 @@ BridgedClass _createCupertinoTextFieldBridge() {
             selectionControls: selectionControls,
             onTap: onTapRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(visitor!, onTapRaw, []);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             scrollController: scrollController,
             scrollPhysics: scrollPhysics,
@@ -40943,34 +41085,39 @@ BridgedClass _createCupertinoTextFieldBridge() {
             maxLengthEnforcement: maxLengthEnforcement,
             onChanged: onChangedRaw == null
                 ? null
-                : (String p0) {
+                : (String p0) async {
                     D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onEditingComplete: onEditingCompleteRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(
                       visitor!,
                       onEditingCompleteRaw,
                       [],
                     );
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onSubmitted: onSubmittedRaw == null
                 ? null
-                : (String p0) {
+                : (String p0) async {
                     D4.callInterpreterCallback(visitor!, onSubmittedRaw, [p0]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onTapOutside: onTapOutsideRaw == null
                 ? null
-                : ($flutter_61.PointerDownEvent p0) {
+                : ($flutter_61.PointerDownEvent p0) async {
                     D4.callInterpreterCallback(visitor!, onTapOutsideRaw, [p0]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onTapUpOutside: onTapUpOutsideRaw == null
                 ? null
-                : ($flutter_61.PointerDownEvent p0) {
+                : ($flutter_61.PointerDownEvent p0) async {
                     D4.callInterpreterCallback(visitor!, onTapUpOutsideRaw, [
                       p0,
                     ]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             inputFormatters: inputFormatters,
             enabled: enabled,
@@ -40989,8 +41136,9 @@ BridgedClass _createCupertinoTextFieldBridge() {
             selectionControls: selectionControls,
             onTap: onTapRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(visitor!, onTapRaw, []);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             scrollController: scrollController,
             scrollPhysics: scrollPhysics,
@@ -41054,34 +41202,39 @@ BridgedClass _createCupertinoTextFieldBridge() {
             maxLengthEnforcement: maxLengthEnforcement,
             onChanged: onChangedRaw == null
                 ? null
-                : (String p0) {
+                : (String p0) async {
                     D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onEditingComplete: onEditingCompleteRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(
                       visitor!,
                       onEditingCompleteRaw,
                       [],
                     );
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onSubmitted: onSubmittedRaw == null
                 ? null
-                : (String p0) {
+                : (String p0) async {
                     D4.callInterpreterCallback(visitor!, onSubmittedRaw, [p0]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onTapOutside: onTapOutsideRaw == null
                 ? null
-                : ($flutter_61.PointerDownEvent p0) {
+                : ($flutter_61.PointerDownEvent p0) async {
                     D4.callInterpreterCallback(visitor!, onTapOutsideRaw, [p0]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onTapUpOutside: onTapUpOutsideRaw == null
                 ? null
-                : ($flutter_61.PointerDownEvent p0) {
+                : ($flutter_61.PointerDownEvent p0) async {
                     D4.callInterpreterCallback(visitor!, onTapUpOutsideRaw, [
                       p0,
                     ]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             inputFormatters: inputFormatters,
             enabled: enabled,
@@ -41100,8 +41253,9 @@ BridgedClass _createCupertinoTextFieldBridge() {
             selectionControls: selectionControls,
             onTap: onTapRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(visitor!, onTapRaw, []);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             scrollController: scrollController,
             scrollPhysics: scrollPhysics,
@@ -41167,34 +41321,39 @@ BridgedClass _createCupertinoTextFieldBridge() {
             maxLengthEnforcement: maxLengthEnforcement,
             onChanged: onChangedRaw == null
                 ? null
-                : (String p0) {
+                : (String p0) async {
                     D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onEditingComplete: onEditingCompleteRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(
                       visitor!,
                       onEditingCompleteRaw,
                       [],
                     );
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onSubmitted: onSubmittedRaw == null
                 ? null
-                : (String p0) {
+                : (String p0) async {
                     D4.callInterpreterCallback(visitor!, onSubmittedRaw, [p0]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onTapOutside: onTapOutsideRaw == null
                 ? null
-                : ($flutter_61.PointerDownEvent p0) {
+                : ($flutter_61.PointerDownEvent p0) async {
                     D4.callInterpreterCallback(visitor!, onTapOutsideRaw, [p0]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onTapUpOutside: onTapUpOutsideRaw == null
                 ? null
-                : ($flutter_61.PointerDownEvent p0) {
+                : ($flutter_61.PointerDownEvent p0) async {
                     D4.callInterpreterCallback(visitor!, onTapUpOutsideRaw, [
                       p0,
                     ]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             inputFormatters: inputFormatters,
             enabled: enabled,
@@ -41213,8 +41372,9 @@ BridgedClass _createCupertinoTextFieldBridge() {
             selectionControls: selectionControls,
             onTap: onTapRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(visitor!, onTapRaw, []);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             scrollController: scrollController,
             scrollPhysics: scrollPhysics,
@@ -41285,34 +41445,39 @@ BridgedClass _createCupertinoTextFieldBridge() {
             maxLengthEnforcement: maxLengthEnforcement,
             onChanged: onChangedRaw == null
                 ? null
-                : (String p0) {
+                : (String p0) async {
                     D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onEditingComplete: onEditingCompleteRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(
                       visitor!,
                       onEditingCompleteRaw,
                       [],
                     );
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onSubmitted: onSubmittedRaw == null
                 ? null
-                : (String p0) {
+                : (String p0) async {
                     D4.callInterpreterCallback(visitor!, onSubmittedRaw, [p0]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onTapOutside: onTapOutsideRaw == null
                 ? null
-                : ($flutter_61.PointerDownEvent p0) {
+                : ($flutter_61.PointerDownEvent p0) async {
                     D4.callInterpreterCallback(visitor!, onTapOutsideRaw, [p0]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onTapUpOutside: onTapUpOutsideRaw == null
                 ? null
-                : ($flutter_61.PointerDownEvent p0) {
+                : ($flutter_61.PointerDownEvent p0) async {
                     D4.callInterpreterCallback(visitor!, onTapUpOutsideRaw, [
                       p0,
                     ]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             inputFormatters: inputFormatters,
             enabled: enabled,
@@ -41331,8 +41496,9 @@ BridgedClass _createCupertinoTextFieldBridge() {
             selectionControls: selectionControls,
             onTap: onTapRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(visitor!, onTapRaw, []);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             scrollController: scrollController,
             scrollPhysics: scrollPhysics,
@@ -41414,34 +41580,39 @@ BridgedClass _createCupertinoTextFieldBridge() {
             maxLengthEnforcement: maxLengthEnforcement,
             onChanged: onChangedRaw == null
                 ? null
-                : (String p0) {
+                : (String p0) async {
                     D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onEditingComplete: onEditingCompleteRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(
                       visitor!,
                       onEditingCompleteRaw,
                       [],
                     );
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onSubmitted: onSubmittedRaw == null
                 ? null
-                : (String p0) {
+                : (String p0) async {
                     D4.callInterpreterCallback(visitor!, onSubmittedRaw, [p0]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onTapOutside: onTapOutsideRaw == null
                 ? null
-                : ($flutter_61.PointerDownEvent p0) {
+                : ($flutter_61.PointerDownEvent p0) async {
                     D4.callInterpreterCallback(visitor!, onTapOutsideRaw, [p0]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onTapUpOutside: onTapUpOutsideRaw == null
                 ? null
-                : ($flutter_61.PointerDownEvent p0) {
+                : ($flutter_61.PointerDownEvent p0) async {
                     D4.callInterpreterCallback(visitor!, onTapUpOutsideRaw, [
                       p0,
                     ]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             inputFormatters: inputFormatters,
             enabled: enabled,
@@ -41460,8 +41631,9 @@ BridgedClass _createCupertinoTextFieldBridge() {
             selectionControls: selectionControls,
             onTap: onTapRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(visitor!, onTapRaw, []);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             scrollController: scrollController,
             scrollPhysics: scrollPhysics,
@@ -41547,34 +41719,39 @@ BridgedClass _createCupertinoTextFieldBridge() {
             maxLengthEnforcement: maxLengthEnforcement,
             onChanged: onChangedRaw == null
                 ? null
-                : (String p0) {
+                : (String p0) async {
                     D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onEditingComplete: onEditingCompleteRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(
                       visitor!,
                       onEditingCompleteRaw,
                       [],
                     );
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onSubmitted: onSubmittedRaw == null
                 ? null
-                : (String p0) {
+                : (String p0) async {
                     D4.callInterpreterCallback(visitor!, onSubmittedRaw, [p0]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onTapOutside: onTapOutsideRaw == null
                 ? null
-                : ($flutter_61.PointerDownEvent p0) {
+                : ($flutter_61.PointerDownEvent p0) async {
                     D4.callInterpreterCallback(visitor!, onTapOutsideRaw, [p0]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onTapUpOutside: onTapUpOutsideRaw == null
                 ? null
-                : ($flutter_61.PointerDownEvent p0) {
+                : ($flutter_61.PointerDownEvent p0) async {
                     D4.callInterpreterCallback(visitor!, onTapUpOutsideRaw, [
                       p0,
                     ]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             inputFormatters: inputFormatters,
             enabled: enabled,
@@ -41593,8 +41770,9 @@ BridgedClass _createCupertinoTextFieldBridge() {
             selectionControls: selectionControls,
             onTap: onTapRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(visitor!, onTapRaw, []);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             scrollController: scrollController,
             scrollPhysics: scrollPhysics,
@@ -41682,34 +41860,39 @@ BridgedClass _createCupertinoTextFieldBridge() {
             maxLengthEnforcement: maxLengthEnforcement,
             onChanged: onChangedRaw == null
                 ? null
-                : (String p0) {
+                : (String p0) async {
                     D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onEditingComplete: onEditingCompleteRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(
                       visitor!,
                       onEditingCompleteRaw,
                       [],
                     );
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onSubmitted: onSubmittedRaw == null
                 ? null
-                : (String p0) {
+                : (String p0) async {
                     D4.callInterpreterCallback(visitor!, onSubmittedRaw, [p0]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onTapOutside: onTapOutsideRaw == null
                 ? null
-                : ($flutter_61.PointerDownEvent p0) {
+                : ($flutter_61.PointerDownEvent p0) async {
                     D4.callInterpreterCallback(visitor!, onTapOutsideRaw, [p0]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onTapUpOutside: onTapUpOutsideRaw == null
                 ? null
-                : ($flutter_61.PointerDownEvent p0) {
+                : ($flutter_61.PointerDownEvent p0) async {
                     D4.callInterpreterCallback(visitor!, onTapUpOutsideRaw, [
                       p0,
                     ]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             inputFormatters: inputFormatters,
             enabled: enabled,
@@ -41728,8 +41911,9 @@ BridgedClass _createCupertinoTextFieldBridge() {
             selectionControls: selectionControls,
             onTap: onTapRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(visitor!, onTapRaw, []);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             scrollController: scrollController,
             scrollPhysics: scrollPhysics,
@@ -41822,34 +42006,39 @@ BridgedClass _createCupertinoTextFieldBridge() {
             maxLengthEnforcement: maxLengthEnforcement,
             onChanged: onChangedRaw == null
                 ? null
-                : (String p0) {
+                : (String p0) async {
                     D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onEditingComplete: onEditingCompleteRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(
                       visitor!,
                       onEditingCompleteRaw,
                       [],
                     );
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onSubmitted: onSubmittedRaw == null
                 ? null
-                : (String p0) {
+                : (String p0) async {
                     D4.callInterpreterCallback(visitor!, onSubmittedRaw, [p0]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onTapOutside: onTapOutsideRaw == null
                 ? null
-                : ($flutter_61.PointerDownEvent p0) {
+                : ($flutter_61.PointerDownEvent p0) async {
                     D4.callInterpreterCallback(visitor!, onTapOutsideRaw, [p0]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onTapUpOutside: onTapUpOutsideRaw == null
                 ? null
-                : ($flutter_61.PointerDownEvent p0) {
+                : ($flutter_61.PointerDownEvent p0) async {
                     D4.callInterpreterCallback(visitor!, onTapUpOutsideRaw, [
                       p0,
                     ]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             inputFormatters: inputFormatters,
             enabled: enabled,
@@ -41868,8 +42057,9 @@ BridgedClass _createCupertinoTextFieldBridge() {
             selectionControls: selectionControls,
             onTap: onTapRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(visitor!, onTapRaw, []);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             scrollController: scrollController,
             scrollPhysics: scrollPhysics,
@@ -42891,34 +43081,39 @@ BridgedClass _createCupertinoTextFormFieldRowBridge() {
             maxLength: maxLength,
             onChanged: onChangedRaw == null
                 ? null
-                : (String p0) {
+                : (String p0) async {
                     D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onTap: onTapRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(visitor!, onTapRaw, []);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onEditingComplete: onEditingCompleteRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(
                       visitor!,
                       onEditingCompleteRaw,
                       [],
                     );
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onFieldSubmitted: onFieldSubmittedRaw == null
                 ? null
-                : (String p0) {
+                : (String p0) async {
                     D4.callInterpreterCallback(visitor!, onFieldSubmittedRaw, [
                       p0,
                     ]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onSaved: onSavedRaw == null
                 ? null
-                : (String? p0) {
+                : (String? p0) async {
                     D4.callInterpreterCallback(visitor!, onSavedRaw, [p0]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             validator: validatorRaw == null
                 ? null
@@ -43005,34 +43200,39 @@ BridgedClass _createCupertinoTextFormFieldRowBridge() {
             maxLength: maxLength,
             onChanged: onChangedRaw == null
                 ? null
-                : (String p0) {
+                : (String p0) async {
                     D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onTap: onTapRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(visitor!, onTapRaw, []);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onEditingComplete: onEditingCompleteRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(
                       visitor!,
                       onEditingCompleteRaw,
                       [],
                     );
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onFieldSubmitted: onFieldSubmittedRaw == null
                 ? null
-                : (String p0) {
+                : (String p0) async {
                     D4.callInterpreterCallback(visitor!, onFieldSubmittedRaw, [
                       p0,
                     ]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onSaved: onSavedRaw == null
                 ? null
-                : (String? p0) {
+                : (String? p0) async {
                     D4.callInterpreterCallback(visitor!, onSavedRaw, [p0]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             validator: validatorRaw == null
                 ? null
@@ -43387,8 +43587,9 @@ BridgedClass _createCupertinoTextSelectionControlsBridge() {
           textLineHeight,
           onTapRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(visitor!, onTapRaw, []);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
         );
       },
@@ -43942,8 +44143,9 @@ BridgedClass _createCupertinoTextSelectionToolbarButtonBridge() {
           key: key,
           onPressed: onPressedRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(visitor!, onPressedRaw, []);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           child: child,
         );
@@ -43960,8 +44162,9 @@ BridgedClass _createCupertinoTextSelectionToolbarButtonBridge() {
           key: key,
           onPressed: onPressedRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(visitor!, onPressedRaw, []);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           text: text,
         );
@@ -46465,11 +46668,12 @@ BridgedClass _createImageProviderBridge() {
           configuration: configuration,
           handleError: handleErrorRaw == null
               ? null
-              : (Object p0, StackTrace? p1) {
+              : (Object p0, StackTrace? p1) async {
                   D4.callInterpreterCallback(visitor!, handleErrorRaw, [
                     p0,
                     p1,
                   ]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
         );
       },
@@ -46506,8 +46710,9 @@ BridgedClass _createImageProviderBridge() {
         (t as dynamic).resolveStreamForKey(configuration, stream, key, (
           Object p0,
           StackTrace? p1,
-        ) {
+        ) async {
           D4.callInterpreterCallback(visitor!, handleErrorRaw, [p0, p1]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -46690,13 +46895,15 @@ BridgedClass _createTextSpanBridge() {
           mouseCursor: mouseCursor,
           onEnter: onEnterRaw == null
               ? null
-              : ($flutter_61.PointerEnterEvent p0) {
+              : ($flutter_61.PointerEnterEvent p0) async {
                   D4.callInterpreterCallback(visitor!, onEnterRaw, [p0]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onExit: onExitRaw == null
               ? null
-              : ($flutter_61.PointerExitEvent p0) {
+              : ($flutter_61.PointerExitEvent p0) async {
                   D4.callInterpreterCallback(visitor!, onExitRaw, [p0]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           semanticsLabel: semanticsLabel,
           semanticsIdentifier: semanticsIdentifier,

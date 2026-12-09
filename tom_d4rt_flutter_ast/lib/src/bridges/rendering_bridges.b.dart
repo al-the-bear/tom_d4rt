@@ -1,6 +1,6 @@
 // D4rt Bridge - Generated file, do not edit
 // Sources: 49 files
-// Generated: 2026-12-07T04:31:09.306986 by tom_d4rt_generator 1.72.0
+// Generated: 2026-12-09T21:43:41.362383 by tom_d4rt_generator 1.76.0
 
 // ignore_for_file: unused_import, deprecated_member_use, prefer_function_declarations_over_variables, implementation_imports, sort_child_properties_last, non_constant_identifier_names, avoid_function_literals_in_foreach_calls, invalid_use_of_protected_member, unnecessary_non_null_assertion, invalid_use_of_visible_for_testing_member, unnecessary_cast, unused_local_variable, no_leading_underscores_for_local_identifiers, prefer_is_empty, unnecessary_question_mark, unreachable_switch_case, unintended_html_in_doc_comment, empty_constructor_bodies, prefer_const_constructors_in_immutables, prefer_final_fields, unused_field, must_call_super, no_logic_in_create_state, use_key_in_widget_constructors, annotate_overrides, non_const_argument_for_const_parameter, unnecessary_import
 
@@ -4316,8 +4316,9 @@ BridgedClass _createRenderAnimatedSizeBridge() {
           clipBehavior: clipBehavior,
           onEnd: onEndRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(visitor!, onEndRaw, []);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
         );
       },
@@ -4711,8 +4712,9 @@ BridgedClass _createRenderAnimatedSizeBridge() {
             )
             .onEnd = onEndRaw == null
             ? null
-            : () {
+            : () async {
                 D4.callInterpreterCallback(visitor!, onEndRaw, []);
+                await Future.delayed(const Duration(milliseconds: 1));
               };
       },
     },
@@ -4813,8 +4815,9 @@ BridgedClass _createRenderAnimatedSizeBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_59.RenderObject p0) {
+        t.visitChildren(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -4941,8 +4944,9 @@ BridgedClass _createRenderAnimatedSizeBridge() {
         final callbackRaw = positional[0];
         t.invokeLayoutCallback<$flutter_59.Constraints>((
           $flutter_59.Constraints p0,
-        ) {
+        ) async {
           D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -5226,8 +5230,9 @@ BridgedClass _createRenderAnimatedSizeBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) {
+        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -6776,8 +6781,9 @@ BridgedClass _createRenderingFlutterBindingBridge() {
           );
         }
         final callbackRaw = positional[0];
-        t.addTimingsCallback((List<FrameTiming> p0) {
+        t.addTimingsCallback((List<FrameTiming> p0) async {
           D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -6793,8 +6799,9 @@ BridgedClass _createRenderingFlutterBindingBridge() {
           );
         }
         final callbackRaw = positional[0];
-        t.removeTimingsCallback((List<FrameTiming> p0) {
+        t.removeTimingsCallback((List<FrameTiming> p0) async {
           D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -6885,8 +6892,9 @@ BridgedClass _createRenderingFlutterBindingBridge() {
           true,
         );
         return t.scheduleFrameCallback(
-          (Duration p0) {
+          (Duration p0) async {
             D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+            await Future.delayed(const Duration(milliseconds: 1));
           },
           rescheduling: rescheduling,
           scheduleNewFrame: scheduleNewFrame,
@@ -6969,8 +6977,9 @@ BridgedClass _createRenderingFlutterBindingBridge() {
           );
         }
         final callbackRaw = positional[0];
-        t.addPersistentFrameCallback((Duration p0) {
+        t.addPersistentFrameCallback((Duration p0) async {
           D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -6991,8 +7000,9 @@ BridgedClass _createRenderingFlutterBindingBridge() {
           'debugLabel',
           'callback',
         );
-        t.addPostFrameCallback((Duration p0) {
+        t.addPostFrameCallback((Duration p0) async {
           D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         }, debugLabel: debugLabel);
         return null;
       },
@@ -7245,8 +7255,9 @@ BridgedClass _createRenderingFlutterBindingBridge() {
               );
             }
             final listenerRaw = positional[0];
-            t.addSemanticsEnabledListener(() {
+            t.addSemanticsEnabledListener(() async {
               D4.callInterpreterCallback(visitor!, listenerRaw, []);
+              await Future.delayed(const Duration(milliseconds: 1));
             });
             return null;
           },
@@ -7263,8 +7274,9 @@ BridgedClass _createRenderingFlutterBindingBridge() {
               );
             }
             final listenerRaw = positional[0];
-            t.removeSemanticsEnabledListener(() {
+            t.removeSemanticsEnabledListener(() async {
               D4.callInterpreterCallback(visitor!, listenerRaw, []);
+              await Future.delayed(const Duration(milliseconds: 1));
             });
             return null;
           },
@@ -7280,8 +7292,9 @@ BridgedClass _createRenderingFlutterBindingBridge() {
           );
         }
         final listenerRaw = positional[0];
-        t.addSemanticsActionListener((SemanticsActionEvent p0) {
+        t.addSemanticsActionListener((SemanticsActionEvent p0) async {
           D4.callInterpreterCallback(visitor!, listenerRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -7298,8 +7311,9 @@ BridgedClass _createRenderingFlutterBindingBridge() {
               );
             }
             final listenerRaw = positional[0];
-            t.removeSemanticsActionListener((SemanticsActionEvent p0) {
+            t.removeSemanticsActionListener((SemanticsActionEvent p0) async {
               D4.callInterpreterCallback(visitor!, listenerRaw, [p0]);
+              await Future.delayed(const Duration(milliseconds: 1));
             });
             return null;
           },
@@ -8726,8 +8740,9 @@ BridgedClass _createRendererBindingBridge() {
           );
         }
         final callbackRaw = positional[0];
-        t.addTimingsCallback((List<FrameTiming> p0) {
+        t.addTimingsCallback((List<FrameTiming> p0) async {
           D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -8743,8 +8758,9 @@ BridgedClass _createRendererBindingBridge() {
           );
         }
         final callbackRaw = positional[0];
-        t.removeTimingsCallback((List<FrameTiming> p0) {
+        t.removeTimingsCallback((List<FrameTiming> p0) async {
           D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -8835,8 +8851,9 @@ BridgedClass _createRendererBindingBridge() {
           true,
         );
         return t.scheduleFrameCallback(
-          (Duration p0) {
+          (Duration p0) async {
             D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+            await Future.delayed(const Duration(milliseconds: 1));
           },
           rescheduling: rescheduling,
           scheduleNewFrame: scheduleNewFrame,
@@ -8919,8 +8936,9 @@ BridgedClass _createRendererBindingBridge() {
           );
         }
         final callbackRaw = positional[0];
-        t.addPersistentFrameCallback((Duration p0) {
+        t.addPersistentFrameCallback((Duration p0) async {
           D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -8941,8 +8959,9 @@ BridgedClass _createRendererBindingBridge() {
           'debugLabel',
           'callback',
         );
-        t.addPostFrameCallback((Duration p0) {
+        t.addPostFrameCallback((Duration p0) async {
           D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         }, debugLabel: debugLabel);
         return null;
       },
@@ -9131,8 +9150,9 @@ BridgedClass _createRendererBindingBridge() {
               );
             }
             final listenerRaw = positional[0];
-            t.addSemanticsEnabledListener(() {
+            t.addSemanticsEnabledListener(() async {
               D4.callInterpreterCallback(visitor!, listenerRaw, []);
+              await Future.delayed(const Duration(milliseconds: 1));
             });
             return null;
           },
@@ -9149,8 +9169,9 @@ BridgedClass _createRendererBindingBridge() {
               );
             }
             final listenerRaw = positional[0];
-            t.removeSemanticsEnabledListener(() {
+            t.removeSemanticsEnabledListener(() async {
               D4.callInterpreterCallback(visitor!, listenerRaw, []);
+              await Future.delayed(const Duration(milliseconds: 1));
             });
             return null;
           },
@@ -9166,8 +9187,9 @@ BridgedClass _createRendererBindingBridge() {
           );
         }
         final listenerRaw = positional[0];
-        t.addSemanticsActionListener((SemanticsActionEvent p0) {
+        t.addSemanticsActionListener((SemanticsActionEvent p0) async {
           D4.callInterpreterCallback(visitor!, listenerRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -9184,8 +9206,9 @@ BridgedClass _createRendererBindingBridge() {
               );
             }
             final listenerRaw = positional[0];
-            t.removeSemanticsActionListener((SemanticsActionEvent p0) {
+            t.removeSemanticsActionListener((SemanticsActionEvent p0) async {
               D4.callInterpreterCallback(visitor!, listenerRaw, [p0]);
+              await Future.delayed(const Duration(milliseconds: 1));
             });
             return null;
           },
@@ -10574,8 +10597,9 @@ BridgedClass _createRenderBoxBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_59.RenderObject p0) {
+        t.visitChildren(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -10672,8 +10696,9 @@ BridgedClass _createRenderBoxBridge() {
         final callbackRaw = positional[0];
         t.invokeLayoutCallback<$flutter_59.Constraints>((
           $flutter_59.Constraints p0,
-        ) {
+        ) async {
           D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -10918,8 +10943,9 @@ BridgedClass _createRenderBoxBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) {
+        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -12014,8 +12040,9 @@ BridgedClass _createRenderBoxContainerDefaultsMixinBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_59.RenderObject p0) {
+        t.visitChildren(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -12249,8 +12276,9 @@ BridgedClass _createRenderBoxContainerDefaultsMixinBridge() {
         final callbackRaw = positional[0];
         t.invokeLayoutCallback<$flutter_59.Constraints>((
           $flutter_59.Constraints p0,
-        ) {
+        ) async {
           D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -12554,8 +12582,9 @@ BridgedClass _createRenderBoxContainerDefaultsMixinBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) {
+        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -13544,8 +13573,9 @@ BridgedClass _createRenderCustomMultiChildLayoutBoxBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_59.RenderObject p0) {
+        t.visitChildren(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -13684,8 +13714,9 @@ BridgedClass _createRenderCustomMultiChildLayoutBoxBridge() {
         final callbackRaw = positional[0];
         t.invokeLayoutCallback<$flutter_59.Constraints>((
           $flutter_59.Constraints p0,
-        ) {
+        ) async {
           D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -13989,8 +14020,9 @@ BridgedClass _createRenderCustomMultiChildLayoutBoxBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) {
+        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -15080,8 +15112,9 @@ BridgedClass _createCustomPainterBridge() {
           );
         }
         final listenerRaw = positional[0];
-        t.addListener(() {
+        t.addListener(() async {
           D4.callInterpreterCallback(visitor!, listenerRaw, []);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -15097,8 +15130,9 @@ BridgedClass _createCustomPainterBridge() {
           );
         }
         final listenerRaw = positional[0];
-        t.removeListener(() {
+        t.removeListener(() async {
           D4.callInterpreterCallback(visitor!, listenerRaw, []);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -15730,8 +15764,9 @@ BridgedClass _createRenderCustomPaintBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_59.RenderObject p0) {
+        t.visitChildren(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -15858,8 +15893,9 @@ BridgedClass _createRenderCustomPaintBridge() {
         final callbackRaw = positional[0];
         t.invokeLayoutCallback<$flutter_59.Constraints>((
           $flutter_59.Constraints p0,
-        ) {
+        ) async {
           D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -16143,8 +16179,9 @@ BridgedClass _createRenderCustomPaintBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) {
+        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -17298,8 +17335,9 @@ BridgedClass _createDebugOverflowIndicatorMixinBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_59.RenderObject p0) {
+        t.visitChildren(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -17428,8 +17466,9 @@ BridgedClass _createDebugOverflowIndicatorMixinBridge() {
         final callbackRaw = positional[0];
         t.invokeLayoutCallback<$flutter_59.Constraints>((
           $flutter_59.Constraints p0,
-        ) {
+        ) async {
           D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -17720,8 +17759,9 @@ BridgedClass _createDebugOverflowIndicatorMixinBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) {
+        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -18515,8 +18555,9 @@ BridgedClass _createRenderDecoratedSliverBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_59.RenderObject p0) {
+        t.visitChildren(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -18643,8 +18684,9 @@ BridgedClass _createRenderDecoratedSliverBridge() {
         final callbackRaw = positional[0];
         t.invokeLayoutCallback<$flutter_59.Constraints>((
           $flutter_59.Constraints p0,
-        ) {
+        ) async {
           D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -18928,8 +18970,9 @@ BridgedClass _createRenderDecoratedSliverBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) {
+        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -20857,8 +20900,9 @@ BridgedClass _createRenderEditableBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_59.RenderObject p0) {
+        t.visitChildren(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -20985,8 +21029,9 @@ BridgedClass _createRenderEditableBridge() {
         final callbackRaw = positional[0];
         t.invokeLayoutCallback<$flutter_59.Constraints>((
           $flutter_59.Constraints p0,
-        ) {
+        ) async {
           D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -21270,8 +21315,9 @@ BridgedClass _createRenderEditableBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) {
+        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -22961,8 +23007,9 @@ BridgedClass _createRenderEditablePainterBridge() {
           );
         }
         final listenerRaw = positional[0];
-        t.addListener(() {
+        t.addListener(() async {
           D4.callInterpreterCallback(visitor!, listenerRaw, []);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -22978,8 +23025,9 @@ BridgedClass _createRenderEditablePainterBridge() {
           );
         }
         final listenerRaw = positional[0];
-        t.removeListener(() {
+        t.removeListener(() async {
           D4.callInterpreterCallback(visitor!, listenerRaw, []);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -23267,8 +23315,9 @@ BridgedClass _createRenderErrorBoxBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_59.RenderObject p0) {
+        t.visitChildren(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -23395,8 +23444,9 @@ BridgedClass _createRenderErrorBoxBridge() {
         final callbackRaw = positional[0];
         t.invokeLayoutCallback<$flutter_59.Constraints>((
           $flutter_59.Constraints p0,
-        ) {
+        ) async {
           D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -23680,8 +23730,9 @@ BridgedClass _createRenderErrorBoxBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) {
+        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -24978,8 +25029,9 @@ BridgedClass _createRenderFlexBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_59.RenderObject p0) {
+        t.visitChildren(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -25106,8 +25158,9 @@ BridgedClass _createRenderFlexBridge() {
         final callbackRaw = positional[0];
         t.invokeLayoutCallback<$flutter_59.Constraints>((
           $flutter_59.Constraints p0,
-        ) {
+        ) async {
           D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -25391,8 +25444,9 @@ BridgedClass _createRenderFlexBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) {
+        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -27051,8 +27105,9 @@ BridgedClass _createRenderFlowBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_59.RenderObject p0) {
+        t.visitChildren(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -27179,8 +27234,9 @@ BridgedClass _createRenderFlowBridge() {
         final callbackRaw = positional[0];
         t.invokeLayoutCallback<$flutter_59.Constraints>((
           $flutter_59.Constraints p0,
-        ) {
+        ) async {
           D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -27464,8 +27520,9 @@ BridgedClass _createRenderFlowBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) {
+        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -28981,8 +29038,9 @@ BridgedClass _createRenderImageBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_59.RenderObject p0) {
+        t.visitChildren(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -29109,8 +29167,9 @@ BridgedClass _createRenderImageBridge() {
         final callbackRaw = positional[0];
         t.invokeLayoutCallback<$flutter_59.Constraints>((
           $flutter_59.Constraints p0,
-        ) {
+        ) async {
           D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -29394,8 +29453,9 @@ BridgedClass _createRenderImageBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) {
+        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -30801,8 +30861,9 @@ BridgedClass _createLayerBridge() {
           );
         }
         final callbackRaw = positional[0];
-        return t.addCompositionCallback(($flutter_54.Layer p0) {
+        return t.addCompositionCallback(($flutter_54.Layer p0) async {
           D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
       },
       'dispose': (visitor, target, positional, named, typeArgs) {
@@ -31229,8 +31290,9 @@ BridgedClass _createPictureLayerBridge() {
           );
         }
         final callbackRaw = positional[0];
-        return t.addCompositionCallback(($flutter_54.Layer p0) {
+        return t.addCompositionCallback(($flutter_54.Layer p0) async {
           D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
       },
       'dispose': (visitor, target, positional, named, typeArgs) {
@@ -31678,8 +31740,9 @@ BridgedClass _createTextureLayerBridge() {
           );
         }
         final callbackRaw = positional[0];
-        return t.addCompositionCallback(($flutter_54.Layer p0) {
+        return t.addCompositionCallback(($flutter_54.Layer p0) async {
           D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
       },
       'dispose': (visitor, target, positional, named, typeArgs) {
@@ -32148,8 +32211,9 @@ BridgedClass _createPlatformViewLayerBridge() {
           );
         }
         final callbackRaw = positional[0];
-        return t.addCompositionCallback(($flutter_54.Layer p0) {
+        return t.addCompositionCallback(($flutter_54.Layer p0) async {
           D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
       },
       'dispose': (visitor, target, positional, named, typeArgs) {
@@ -32629,8 +32693,9 @@ BridgedClass _createPerformanceOverlayLayerBridge() {
           );
         }
         final callbackRaw = positional[0];
-        return t.addCompositionCallback(($flutter_54.Layer p0) {
+        return t.addCompositionCallback(($flutter_54.Layer p0) async {
           D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
       },
       'dispose': (visitor, target, positional, named, typeArgs) {
@@ -33049,8 +33114,9 @@ BridgedClass _createContainerLayerBridge() {
           );
         }
         final callbackRaw = positional[0];
-        return t.addCompositionCallback(($flutter_54.Layer p0) {
+        return t.addCompositionCallback(($flutter_54.Layer p0) async {
           D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
       },
       'dispose': (visitor, target, positional, named, typeArgs) {
@@ -33576,8 +33642,9 @@ BridgedClass _createOffsetLayerBridge() {
           );
         }
         final callbackRaw = positional[0];
-        return t.addCompositionCallback(($flutter_54.Layer p0) {
+        return t.addCompositionCallback(($flutter_54.Layer p0) async {
           D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
       },
       'dispose': (visitor, target, positional, named, typeArgs) {
@@ -34170,8 +34237,9 @@ BridgedClass _createClipRectLayerBridge() {
           );
         }
         final callbackRaw = positional[0];
-        return t.addCompositionCallback(($flutter_54.Layer p0) {
+        return t.addCompositionCallback(($flutter_54.Layer p0) async {
           D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
       },
       'dispose': (visitor, target, positional, named, typeArgs) {
@@ -34732,8 +34800,9 @@ BridgedClass _createClipRRectLayerBridge() {
           );
         }
         final callbackRaw = positional[0];
-        return t.addCompositionCallback(($flutter_54.Layer p0) {
+        return t.addCompositionCallback(($flutter_54.Layer p0) async {
           D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
       },
       'dispose': (visitor, target, positional, named, typeArgs) {
@@ -35348,8 +35417,9 @@ BridgedClass _createClipRSuperellipseLayerBridge() {
           );
         }
         final callbackRaw = positional[0];
-        return t.addCompositionCallback(($flutter_54.Layer p0) {
+        return t.addCompositionCallback(($flutter_54.Layer p0) async {
           D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
       },
       'dispose': (visitor, target, positional, named, typeArgs) {
@@ -35904,8 +35974,9 @@ BridgedClass _createClipPathLayerBridge() {
           );
         }
         final callbackRaw = positional[0];
-        return t.addCompositionCallback(($flutter_54.Layer p0) {
+        return t.addCompositionCallback(($flutter_54.Layer p0) async {
           D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
       },
       'dispose': (visitor, target, positional, named, typeArgs) {
@@ -36496,8 +36567,9 @@ BridgedClass _createColorFilterLayerBridge() {
           );
         }
         final callbackRaw = positional[0];
-        return t.addCompositionCallback(($flutter_54.Layer p0) {
+        return t.addCompositionCallback(($flutter_54.Layer p0) async {
           D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
       },
       'dispose': (visitor, target, positional, named, typeArgs) {
@@ -37108,8 +37180,9 @@ BridgedClass _createImageFilterLayerBridge() {
           );
         }
         final callbackRaw = positional[0];
-        return t.addCompositionCallback(($flutter_54.Layer p0) {
+        return t.addCompositionCallback(($flutter_54.Layer p0) async {
           D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
       },
       'dispose': (visitor, target, positional, named, typeArgs) {
@@ -37712,8 +37785,9 @@ BridgedClass _createTransformLayerBridge() {
           );
         }
         final callbackRaw = positional[0];
-        return t.addCompositionCallback(($flutter_54.Layer p0) {
+        return t.addCompositionCallback(($flutter_54.Layer p0) async {
           D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
       },
       'dispose': (visitor, target, positional, named, typeArgs) {
@@ -38298,8 +38372,9 @@ BridgedClass _createOpacityLayerBridge() {
           );
         }
         final callbackRaw = positional[0];
-        return t.addCompositionCallback(($flutter_54.Layer p0) {
+        return t.addCompositionCallback(($flutter_54.Layer p0) async {
           D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
       },
       'dispose': (visitor, target, positional, named, typeArgs) {
@@ -38970,8 +39045,9 @@ BridgedClass _createShaderMaskLayerBridge() {
           );
         }
         final callbackRaw = positional[0];
-        return t.addCompositionCallback(($flutter_54.Layer p0) {
+        return t.addCompositionCallback(($flutter_54.Layer p0) async {
           D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
       },
       'dispose': (visitor, target, positional, named, typeArgs) {
@@ -39620,8 +39696,9 @@ BridgedClass _createBackdropFilterLayerBridge() {
           );
         }
         final callbackRaw = positional[0];
-        return t.addCompositionCallback(($flutter_54.Layer p0) {
+        return t.addCompositionCallback(($flutter_54.Layer p0) async {
           D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
       },
       'dispose': (visitor, target, positional, named, typeArgs) {
@@ -40224,8 +40301,9 @@ BridgedClass _createLeaderLayerBridge() {
           );
         }
         final callbackRaw = positional[0];
-        return t.addCompositionCallback(($flutter_54.Layer p0) {
+        return t.addCompositionCallback(($flutter_54.Layer p0) async {
           D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
       },
       'dispose': (visitor, target, positional, named, typeArgs) {
@@ -40822,8 +40900,9 @@ BridgedClass _createFollowerLayerBridge() {
           );
         }
         final callbackRaw = positional[0];
-        return t.addCompositionCallback(($flutter_54.Layer p0) {
+        return t.addCompositionCallback(($flutter_54.Layer p0) async {
           D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
       },
       'dispose': (visitor, target, positional, named, typeArgs) {
@@ -41445,8 +41524,9 @@ BridgedClass _createAnnotatedRegionLayerBridge() {
           );
         }
         final callbackRaw = positional[0];
-        return t.addCompositionCallback(($flutter_54.Layer p0) {
+        return t.addCompositionCallback(($flutter_54.Layer p0) async {
           D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
       },
       'dispose': (visitor, target, positional, named, typeArgs) {
@@ -42351,8 +42431,9 @@ BridgedClass _createRenderListBodyBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_59.RenderObject p0) {
+        t.visitChildren(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -42479,8 +42560,9 @@ BridgedClass _createRenderListBodyBridge() {
         final callbackRaw = positional[0];
         t.invokeLayoutCallback<$flutter_59.Constraints>((
           $flutter_59.Constraints p0,
-        ) {
+        ) async {
           D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -42764,8 +42846,9 @@ BridgedClass _createRenderListBodyBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) {
+        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -44703,8 +44786,9 @@ BridgedClass _createRenderListWheelViewportBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_59.RenderObject p0) {
+        t.visitChildren(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -44831,8 +44915,9 @@ BridgedClass _createRenderListWheelViewportBridge() {
         final callbackRaw = positional[0];
         t.invokeLayoutCallback<$flutter_59.Constraints>((
           $flutter_59.Constraints p0,
-        ) {
+        ) async {
           D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -45116,8 +45201,9 @@ BridgedClass _createRenderListWheelViewportBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) {
+        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -46240,8 +46326,9 @@ BridgedClass _createMouseTrackerBridge() {
           );
         }
         final listenerRaw = positional[0];
-        t.addListener(() {
+        t.addListener(() async {
           D4.callInterpreterCallback(visitor!, listenerRaw, []);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -46257,8 +46344,9 @@ BridgedClass _createMouseTrackerBridge() {
           );
         }
         final listenerRaw = positional[0];
-        t.removeListener(() {
+        t.removeListener(() async {
           D4.callInterpreterCallback(visitor!, listenerRaw, []);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -46436,8 +46524,9 @@ BridgedClass _createPaintingContextBridge() {
           );
         }
         final callbackRaw = positional[0];
-        return t.addCompositionCallback(($flutter_54.Layer p0) {
+        return t.addCompositionCallback(($flutter_54.Layer p0) async {
           D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
       },
       'stopRecordingIfNeeded': (visitor, target, positional, named, typeArgs) {
@@ -46509,8 +46598,9 @@ BridgedClass _createPaintingContextBridge() {
         );
         t.pushLayer(
           childLayer,
-          ($flutter_59.PaintingContext p0, Offset p1) {
+          ($flutter_59.PaintingContext p0, Offset p1) async {
             D4.callInterpreterCallback(visitor!, painterRaw, [p0, p1]);
+            await Future.delayed(const Duration(milliseconds: 1));
           },
           offset,
           childPaintBounds: childPaintBounds,
@@ -46580,8 +46670,9 @@ BridgedClass _createPaintingContextBridge() {
           needsCompositing,
           offset,
           clipRect,
-          ($flutter_59.PaintingContext p0, Offset p1) {
+          ($flutter_59.PaintingContext p0, Offset p1) async {
             D4.callInterpreterCallback(visitor!, painterRaw, [p0, p1]);
+            await Future.delayed(const Duration(milliseconds: 1));
           },
           clipBehavior: clipBehavior,
           oldLayer: oldLayer,
@@ -46637,8 +46728,9 @@ BridgedClass _createPaintingContextBridge() {
           offset,
           bounds,
           clipRRect,
-          ($flutter_59.PaintingContext p0, Offset p1) {
+          ($flutter_59.PaintingContext p0, Offset p1) async {
             D4.callInterpreterCallback(visitor!, painterRaw, [p0, p1]);
+            await Future.delayed(const Duration(milliseconds: 1));
           },
           clipBehavior: clipBehavior,
           oldLayer: oldLayer,
@@ -46695,8 +46787,9 @@ BridgedClass _createPaintingContextBridge() {
           offset,
           bounds,
           clipRSuperellipse,
-          ($flutter_59.PaintingContext p0, Offset p1) {
+          ($flutter_59.PaintingContext p0, Offset p1) async {
             D4.callInterpreterCallback(visitor!, painterRaw, [p0, p1]);
+            await Future.delayed(const Duration(milliseconds: 1));
           },
           clipBehavior: clipBehavior,
           oldLayer: oldLayer,
@@ -46752,8 +46845,9 @@ BridgedClass _createPaintingContextBridge() {
           offset,
           bounds,
           clipPath,
-          ($flutter_59.PaintingContext p0, Offset p1) {
+          ($flutter_59.PaintingContext p0, Offset p1) async {
             D4.callInterpreterCallback(visitor!, painterRaw, [p0, p1]);
+            await Future.delayed(const Duration(milliseconds: 1));
           },
           clipBehavior: clipBehavior,
           oldLayer: oldLayer,
@@ -46790,8 +46884,9 @@ BridgedClass _createPaintingContextBridge() {
         return t.pushColorFilter(offset, colorFilter, (
           $flutter_59.PaintingContext p0,
           Offset p1,
-        ) {
+        ) async {
           D4.callInterpreterCallback(visitor!, painterRaw, [p0, p1]);
+          await Future.delayed(const Duration(milliseconds: 1));
         }, oldLayer: oldLayer);
       },
       'pushTransform': (visitor, target, positional, named, typeArgs) {
@@ -46831,8 +46926,9 @@ BridgedClass _createPaintingContextBridge() {
         return t.pushTransform(needsCompositing, offset, transform, (
           $flutter_59.PaintingContext p0,
           Offset p1,
-        ) {
+        ) async {
           D4.callInterpreterCallback(visitor!, painterRaw, [p0, p1]);
+          await Future.delayed(const Duration(milliseconds: 1));
         }, oldLayer: oldLayer);
       },
       'pushOpacity': (visitor, target, positional, named, typeArgs) {
@@ -46866,8 +46962,9 @@ BridgedClass _createPaintingContextBridge() {
         return t.pushOpacity(offset, alpha, (
           $flutter_59.PaintingContext p0,
           Offset p1,
-        ) {
+        ) async {
           D4.callInterpreterCallback(visitor!, painterRaw, [p0, p1]);
+          await Future.delayed(const Duration(milliseconds: 1));
         }, oldLayer: oldLayer);
       },
       'toString': (visitor, target, positional, named, typeArgs) {
@@ -46907,8 +47004,9 @@ BridgedClass _createPaintingContextBridge() {
           );
         }
         final painterRaw = positional[3];
-        t.clipPathAndPaint(path, clipBehavior, bounds, () {
+        t.clipPathAndPaint(path, clipBehavior, bounds, () async {
           D4.callInterpreterCallback(visitor!, painterRaw, []);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -46942,8 +47040,9 @@ BridgedClass _createPaintingContextBridge() {
           );
         }
         final painterRaw = positional[3];
-        t.clipRRectAndPaint(rrect, clipBehavior, bounds, () {
+        t.clipRRectAndPaint(rrect, clipBehavior, bounds, () async {
           D4.callInterpreterCallback(visitor!, painterRaw, []);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -46977,8 +47076,9 @@ BridgedClass _createPaintingContextBridge() {
           );
         }
         final painterRaw = positional[3];
-        t.clipRSuperellipseAndPaint(rse, clipBehavior, bounds, () {
+        t.clipRSuperellipseAndPaint(rse, clipBehavior, bounds, () async {
           D4.callInterpreterCallback(visitor!, painterRaw, []);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -47012,8 +47112,9 @@ BridgedClass _createPaintingContextBridge() {
           );
         }
         final painterRaw = positional[3];
-        t.clipRectAndPaint(rect, clipBehavior, bounds, () {
+        t.clipRectAndPaint(rect, clipBehavior, bounds, () async {
           D4.callInterpreterCallback(visitor!, painterRaw, []);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -47217,37 +47318,41 @@ BridgedClass _createPipelineOwnerBridge() {
         return $flutter_59.PipelineOwner(
           onNeedVisualUpdate: onNeedVisualUpdateRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(
                     visitor!,
                     onNeedVisualUpdateRaw,
                     [],
                   );
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onSemanticsOwnerCreated: onSemanticsOwnerCreatedRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(
                     visitor!,
                     onSemanticsOwnerCreatedRaw,
                     [],
                   );
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onSemanticsUpdate: onSemanticsUpdateRaw == null
               ? null
-              : (SemanticsUpdate p0) {
+              : (SemanticsUpdate p0) async {
                   D4.callInterpreterCallback(visitor!, onSemanticsUpdateRaw, [
                     p0,
                   ]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onSemanticsOwnerDisposed: onSemanticsOwnerDisposedRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(
                     visitor!,
                     onSemanticsOwnerDisposedRaw,
                     [],
                   );
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
         );
       },
@@ -47341,8 +47446,9 @@ BridgedClass _createPipelineOwnerBridge() {
         return t.ensureSemantics(
           listener: listenerRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(visitor!, listenerRaw, []);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
         );
       },
@@ -47442,8 +47548,9 @@ BridgedClass _createPipelineOwnerBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_59.PipelineOwner p0) {
+        t.visitChildren(($flutter_59.PipelineOwner p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -47620,8 +47727,9 @@ BridgedClass _createPipelineManifoldBridge() {
           );
         }
         final listenerRaw = positional[0];
-        t.addListener(() {
+        t.addListener(() async {
           D4.callInterpreterCallback(visitor!, listenerRaw, []);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -47637,8 +47745,9 @@ BridgedClass _createPipelineManifoldBridge() {
           );
         }
         final listenerRaw = positional[0];
-        t.removeListener(() {
+        t.removeListener(() async {
           D4.callInterpreterCallback(visitor!, listenerRaw, []);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -47866,8 +47975,9 @@ BridgedClass _createRenderObjectBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_59.RenderObject p0) {
+        t.visitChildren(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -47994,8 +48104,9 @@ BridgedClass _createRenderObjectBridge() {
         final callbackRaw = positional[0];
         t.invokeLayoutCallback<$flutter_59.Constraints>((
           $flutter_59.Constraints p0,
-        ) {
+        ) async {
           D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -48279,8 +48390,9 @@ BridgedClass _createRenderObjectBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) {
+        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -49280,8 +49392,9 @@ BridgedClass _createRenderObjectWithChildMixinBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_59.RenderObject p0) {
+        t.visitChildren(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -49408,8 +49521,9 @@ BridgedClass _createRenderObjectWithChildMixinBridge() {
         final callbackRaw = positional[0];
         t.invokeLayoutCallback<$flutter_59.Constraints>((
           $flutter_59.Constraints p0,
-        ) {
+        ) async {
           D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -49693,8 +49807,9 @@ BridgedClass _createRenderObjectWithChildMixinBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) {
+        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -50338,8 +50453,9 @@ BridgedClass _createRenderObjectWithLayoutCallbackMixinBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_59.RenderObject p0) {
+        t.visitChildren(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -50476,8 +50592,9 @@ BridgedClass _createRenderObjectWithLayoutCallbackMixinBridge() {
         final callbackRaw = positional[0];
         t.invokeLayoutCallback<$flutter_59.Constraints>((
           $flutter_59.Constraints p0,
-        ) {
+        ) async {
           D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -50774,8 +50891,9 @@ BridgedClass _createRenderObjectWithLayoutCallbackMixinBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) {
+        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -51526,8 +51644,9 @@ BridgedClass _createContainerRenderObjectMixinBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_59.RenderObject p0) {
+        t.visitChildren(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -51654,8 +51773,9 @@ BridgedClass _createContainerRenderObjectMixinBridge() {
         final callbackRaw = positional[0];
         t.invokeLayoutCallback<$flutter_59.Constraints>((
           $flutter_59.Constraints p0,
-        ) {
+        ) async {
           D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -51939,8 +52059,9 @@ BridgedClass _createContainerRenderObjectMixinBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) {
+        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -52715,8 +52836,9 @@ BridgedClass _createRelayoutWhenSystemFontsChangeMixinBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_59.RenderObject p0) {
+        t.visitChildren(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -52855,8 +52977,9 @@ BridgedClass _createRelayoutWhenSystemFontsChangeMixinBridge() {
         final callbackRaw = positional[0];
         t.invokeLayoutCallback<$flutter_59.Constraints>((
           $flutter_59.Constraints p0,
-        ) {
+        ) async {
           D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -53160,8 +53283,9 @@ BridgedClass _createRelayoutWhenSystemFontsChangeMixinBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) {
+        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -53914,8 +54038,9 @@ BridgedClass _createSemanticsAnnotationsMixinBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_59.RenderObject p0) {
+        t.visitChildren(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -54042,8 +54167,9 @@ BridgedClass _createSemanticsAnnotationsMixinBridge() {
         final callbackRaw = positional[0];
         t.invokeLayoutCallback<$flutter_59.Constraints>((
           $flutter_59.Constraints p0,
-        ) {
+        ) async {
           D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -54327,8 +54453,9 @@ BridgedClass _createSemanticsAnnotationsMixinBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) {
+        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -55620,8 +55747,9 @@ BridgedClass _createRenderParagraphBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_59.RenderObject p0) {
+        t.visitChildren(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -55748,8 +55876,9 @@ BridgedClass _createRenderParagraphBridge() {
         final callbackRaw = positional[0];
         t.invokeLayoutCallback<$flutter_59.Constraints>((
           $flutter_59.Constraints p0,
-        ) {
+        ) async {
           D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -56033,8 +56162,9 @@ BridgedClass _createRenderParagraphBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) {
+        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -57680,8 +57810,9 @@ BridgedClass _createRenderInlineChildrenContainerDefaultsBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_59.RenderObject p0) {
+        t.visitChildren(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -57818,8 +57949,9 @@ BridgedClass _createRenderInlineChildrenContainerDefaultsBridge() {
         final callbackRaw = positional[0];
         t.invokeLayoutCallback<$flutter_59.Constraints>((
           $flutter_59.Constraints p0,
-        ) {
+        ) async {
           D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -58116,8 +58248,9 @@ BridgedClass _createRenderInlineChildrenContainerDefaultsBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) {
+        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -59502,8 +59635,9 @@ BridgedClass _createRenderPerformanceOverlayBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_59.RenderObject p0) {
+        t.visitChildren(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -59630,8 +59764,9 @@ BridgedClass _createRenderPerformanceOverlayBridge() {
         final callbackRaw = positional[0];
         t.invokeLayoutCallback<$flutter_59.Constraints>((
           $flutter_59.Constraints p0,
-        ) {
+        ) async {
           D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -59915,8 +60050,9 @@ BridgedClass _createRenderPerformanceOverlayBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) {
+        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -61115,8 +61251,9 @@ BridgedClass _createRenderAndroidViewBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_59.RenderObject p0) {
+        t.visitChildren(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -61243,8 +61380,9 @@ BridgedClass _createRenderAndroidViewBridge() {
         final callbackRaw = positional[0];
         t.invokeLayoutCallback<$flutter_59.Constraints>((
           $flutter_59.Constraints p0,
-        ) {
+        ) async {
           D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -61528,8 +61666,9 @@ BridgedClass _createRenderAndroidViewBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) {
+        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -62635,8 +62774,9 @@ BridgedClass _createRenderDarwinPlatformViewBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_59.RenderObject p0) {
+        t.visitChildren(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -62761,8 +62901,9 @@ BridgedClass _createRenderDarwinPlatformViewBridge() {
           );
         }
         final callbackRaw = positional[0];
-        (t as dynamic).invokeLayoutCallback(($flutter_59.Constraints p0) {
+        (t as dynamic).invokeLayoutCallback(($flutter_59.Constraints p0) async {
           D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -63046,8 +63187,9 @@ BridgedClass _createRenderDarwinPlatformViewBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) {
+        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -64170,8 +64312,9 @@ BridgedClass _createRenderUiKitViewBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_59.RenderObject p0) {
+        t.visitChildren(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -64298,8 +64441,9 @@ BridgedClass _createRenderUiKitViewBridge() {
         final callbackRaw = positional[0];
         t.invokeLayoutCallback<$flutter_59.Constraints>((
           $flutter_59.Constraints p0,
-        ) {
+        ) async {
           D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -64583,8 +64727,9 @@ BridgedClass _createRenderUiKitViewBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) {
+        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -65709,8 +65854,9 @@ BridgedClass _createRenderAppKitViewBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_59.RenderObject p0) {
+        t.visitChildren(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -65837,8 +65983,9 @@ BridgedClass _createRenderAppKitViewBridge() {
         final callbackRaw = positional[0];
         t.invokeLayoutCallback<$flutter_59.Constraints>((
           $flutter_59.Constraints p0,
-        ) {
+        ) async {
           D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -66122,8 +66269,9 @@ BridgedClass _createRenderAppKitViewBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) {
+        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -67267,8 +67415,9 @@ BridgedClass _createPlatformViewRenderBoxBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_59.RenderObject p0) {
+        t.visitChildren(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -67395,8 +67544,9 @@ BridgedClass _createPlatformViewRenderBoxBridge() {
         final callbackRaw = positional[0];
         t.invokeLayoutCallback<$flutter_59.Constraints>((
           $flutter_59.Constraints p0,
-        ) {
+        ) async {
           D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -67680,8 +67830,9 @@ BridgedClass _createPlatformViewRenderBoxBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) {
+        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -68688,8 +68839,9 @@ BridgedClass _createRenderProxyBoxBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_59.RenderObject p0) {
+        t.visitChildren(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -68816,8 +68968,9 @@ BridgedClass _createRenderProxyBoxBridge() {
         final callbackRaw = positional[0];
         t.invokeLayoutCallback<$flutter_59.Constraints>((
           $flutter_59.Constraints p0,
-        ) {
+        ) async {
           D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -69101,8 +69254,9 @@ BridgedClass _createRenderProxyBoxBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) {
+        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -70292,8 +70446,9 @@ BridgedClass _createRenderProxyBoxWithHitTestBehaviorBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_59.RenderObject p0) {
+        t.visitChildren(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -70432,8 +70587,9 @@ BridgedClass _createRenderProxyBoxWithHitTestBehaviorBridge() {
         final callbackRaw = positional[0];
         t.invokeLayoutCallback<$flutter_59.Constraints>((
           $flutter_59.Constraints p0,
-        ) {
+        ) async {
           D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -70737,8 +70893,9 @@ BridgedClass _createRenderProxyBoxWithHitTestBehaviorBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) {
+        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -71977,8 +72134,9 @@ BridgedClass _createRenderConstrainedBoxBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_59.RenderObject p0) {
+        t.visitChildren(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -72105,8 +72263,9 @@ BridgedClass _createRenderConstrainedBoxBridge() {
         final callbackRaw = positional[0];
         t.invokeLayoutCallback<$flutter_59.Constraints>((
           $flutter_59.Constraints p0,
-        ) {
+        ) async {
           D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -72390,8 +72549,9 @@ BridgedClass _createRenderConstrainedBoxBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) {
+        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -73615,8 +73775,9 @@ BridgedClass _createRenderLimitedBoxBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_59.RenderObject p0) {
+        t.visitChildren(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -73743,8 +73904,9 @@ BridgedClass _createRenderLimitedBoxBridge() {
         final callbackRaw = positional[0];
         t.invokeLayoutCallback<$flutter_59.Constraints>((
           $flutter_59.Constraints p0,
-        ) {
+        ) async {
           D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -74028,8 +74190,9 @@ BridgedClass _createRenderLimitedBoxBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) {
+        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -75232,8 +75395,9 @@ BridgedClass _createRenderAspectRatioBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_59.RenderObject p0) {
+        t.visitChildren(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -75360,8 +75524,9 @@ BridgedClass _createRenderAspectRatioBridge() {
         final callbackRaw = positional[0];
         t.invokeLayoutCallback<$flutter_59.Constraints>((
           $flutter_59.Constraints p0,
-        ) {
+        ) async {
           D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -75645,8 +75810,9 @@ BridgedClass _createRenderAspectRatioBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) {
+        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -76861,8 +77027,9 @@ BridgedClass _createRenderIntrinsicWidthBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_59.RenderObject p0) {
+        t.visitChildren(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -76989,8 +77156,9 @@ BridgedClass _createRenderIntrinsicWidthBridge() {
         final callbackRaw = positional[0];
         t.invokeLayoutCallback<$flutter_59.Constraints>((
           $flutter_59.Constraints p0,
-        ) {
+        ) async {
           D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -77274,8 +77442,9 @@ BridgedClass _createRenderIntrinsicWidthBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) {
+        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -78454,8 +78623,9 @@ BridgedClass _createRenderIntrinsicHeightBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_59.RenderObject p0) {
+        t.visitChildren(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -78582,8 +78752,9 @@ BridgedClass _createRenderIntrinsicHeightBridge() {
         final callbackRaw = positional[0];
         t.invokeLayoutCallback<$flutter_59.Constraints>((
           $flutter_59.Constraints p0,
-        ) {
+        ) async {
           D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -78867,8 +79038,9 @@ BridgedClass _createRenderIntrinsicHeightBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) {
+        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -80041,8 +80213,9 @@ BridgedClass _createRenderIgnoreBaselineBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_59.RenderObject p0) {
+        t.visitChildren(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -80169,8 +80342,9 @@ BridgedClass _createRenderIgnoreBaselineBridge() {
         final callbackRaw = positional[0];
         t.invokeLayoutCallback<$flutter_59.Constraints>((
           $flutter_59.Constraints p0,
-        ) {
+        ) async {
           D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -80454,8 +80628,9 @@ BridgedClass _createRenderIgnoreBaselineBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) {
+        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -81575,8 +81750,9 @@ BridgedClass _createRenderOpacityBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_59.RenderObject p0) {
+        t.visitChildren(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -81703,8 +81879,9 @@ BridgedClass _createRenderOpacityBridge() {
         final callbackRaw = positional[0];
         t.invokeLayoutCallback<$flutter_59.Constraints>((
           $flutter_59.Constraints p0,
-        ) {
+        ) async {
           D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -81988,8 +82165,9 @@ BridgedClass _createRenderOpacityBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) {
+        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -83214,8 +83392,9 @@ BridgedClass _createRenderAnimatedOpacityBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_59.RenderObject p0) {
+        t.visitChildren(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -83342,8 +83521,9 @@ BridgedClass _createRenderAnimatedOpacityBridge() {
         final callbackRaw = positional[0];
         t.invokeLayoutCallback<$flutter_59.Constraints>((
           $flutter_59.Constraints p0,
-        ) {
+        ) async {
           D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -83627,8 +83807,9 @@ BridgedClass _createRenderAnimatedOpacityBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) {
+        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -84883,8 +85064,9 @@ BridgedClass _createRenderShaderMaskBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_59.RenderObject p0) {
+        t.visitChildren(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -85011,8 +85193,9 @@ BridgedClass _createRenderShaderMaskBridge() {
         final callbackRaw = positional[0];
         t.invokeLayoutCallback<$flutter_59.Constraints>((
           $flutter_59.Constraints p0,
-        ) {
+        ) async {
           D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -85296,8 +85479,9 @@ BridgedClass _createRenderShaderMaskBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) {
+        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -86581,8 +86765,9 @@ BridgedClass _createRenderBackdropFilterBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_59.RenderObject p0) {
+        t.visitChildren(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -86709,8 +86894,9 @@ BridgedClass _createRenderBackdropFilterBridge() {
         final callbackRaw = positional[0];
         t.invokeLayoutCallback<$flutter_59.Constraints>((
           $flutter_59.Constraints p0,
-        ) {
+        ) async {
           D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -86994,8 +87180,9 @@ BridgedClass _createRenderBackdropFilterBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) {
+        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -87856,8 +88043,9 @@ BridgedClass _createCustomClipperBridge() {
           );
         }
         final listenerRaw = positional[0];
-        t.addListener(() {
+        t.addListener(() async {
           D4.callInterpreterCallback(visitor!, listenerRaw, []);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -87873,8 +88061,9 @@ BridgedClass _createCustomClipperBridge() {
           );
         }
         final listenerRaw = positional[0];
-        t.removeListener(() {
+        t.removeListener(() async {
           D4.callInterpreterCallback(visitor!, listenerRaw, []);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -87989,8 +88178,9 @@ BridgedClass _createShapeBorderClipperBridge() {
           );
         }
         final listenerRaw = positional[0];
-        t.addListener(() {
+        t.addListener(() async {
           D4.callInterpreterCallback(visitor!, listenerRaw, []);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -88006,8 +88196,9 @@ BridgedClass _createShapeBorderClipperBridge() {
           );
         }
         final listenerRaw = positional[0];
-        t.removeListener(() {
+        t.removeListener(() async {
           D4.callInterpreterCallback(visitor!, listenerRaw, []);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -88889,8 +89080,9 @@ BridgedClass _createRenderClipRectBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_59.RenderObject p0) {
+        t.visitChildren(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -88953,8 +89145,9 @@ BridgedClass _createRenderClipRectBridge() {
         final callbackRaw = positional[0];
         t.invokeLayoutCallback<$flutter_59.Constraints>((
           $flutter_59.Constraints p0,
-        ) {
+        ) async {
           D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -89160,8 +89353,9 @@ BridgedClass _createRenderClipRectBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) {
+        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -90574,8 +90768,9 @@ BridgedClass _createRenderClipRRectBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_59.RenderObject p0) {
+        t.visitChildren(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -90638,8 +90833,9 @@ BridgedClass _createRenderClipRRectBridge() {
         final callbackRaw = positional[0];
         t.invokeLayoutCallback<$flutter_59.Constraints>((
           $flutter_59.Constraints p0,
-        ) {
+        ) async {
           D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -90845,8 +91041,9 @@ BridgedClass _createRenderClipRRectBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) {
+        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -92262,8 +92459,9 @@ BridgedClass _createRenderClipRSuperellipseBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_59.RenderObject p0) {
+        t.visitChildren(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -92326,8 +92524,9 @@ BridgedClass _createRenderClipRSuperellipseBridge() {
         final callbackRaw = positional[0];
         t.invokeLayoutCallback<$flutter_59.Constraints>((
           $flutter_59.Constraints p0,
-        ) {
+        ) async {
           D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -92533,8 +92732,9 @@ BridgedClass _createRenderClipRSuperellipseBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) {
+        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -93813,8 +94013,9 @@ BridgedClass _createRenderClipOvalBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_59.RenderObject p0) {
+        t.visitChildren(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -93877,8 +94078,9 @@ BridgedClass _createRenderClipOvalBridge() {
         final callbackRaw = positional[0];
         t.invokeLayoutCallback<$flutter_59.Constraints>((
           $flutter_59.Constraints p0,
-        ) {
+        ) async {
           D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -94084,8 +94286,9 @@ BridgedClass _createRenderClipOvalBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) {
+        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -95359,8 +95562,9 @@ BridgedClass _createRenderClipPathBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_59.RenderObject p0) {
+        t.visitChildren(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -95423,8 +95627,9 @@ BridgedClass _createRenderClipPathBridge() {
         final callbackRaw = positional[0];
         t.invokeLayoutCallback<$flutter_59.Constraints>((
           $flutter_59.Constraints p0,
-        ) {
+        ) async {
           D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -95630,8 +95835,9 @@ BridgedClass _createRenderClipPathBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) {
+        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -97103,8 +97309,9 @@ BridgedClass _createRenderPhysicalModelBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_59.RenderObject p0) {
+        t.visitChildren(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -97167,8 +97374,9 @@ BridgedClass _createRenderPhysicalModelBridge() {
         final callbackRaw = positional[0];
         t.invokeLayoutCallback<$flutter_59.Constraints>((
           $flutter_59.Constraints p0,
-        ) {
+        ) async {
           D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -97374,8 +97582,9 @@ BridgedClass _createRenderPhysicalModelBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) {
+        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -98818,8 +99027,9 @@ BridgedClass _createRenderPhysicalShapeBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_59.RenderObject p0) {
+        t.visitChildren(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -98882,8 +99092,9 @@ BridgedClass _createRenderPhysicalShapeBridge() {
         final callbackRaw = positional[0];
         t.invokeLayoutCallback<$flutter_59.Constraints>((
           $flutter_59.Constraints p0,
-        ) {
+        ) async {
           D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -99089,8 +99300,9 @@ BridgedClass _createRenderPhysicalShapeBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) {
+        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -99976,8 +100188,9 @@ BridgedClass _createRenderDecoratedBoxBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_59.RenderObject p0) {
+        t.visitChildren(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -100104,8 +100317,9 @@ BridgedClass _createRenderDecoratedBoxBridge() {
         final callbackRaw = positional[0];
         t.invokeLayoutCallback<$flutter_59.Constraints>((
           $flutter_59.Constraints p0,
-        ) {
+        ) async {
           D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -100389,8 +100603,9 @@ BridgedClass _createRenderDecoratedBoxBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) {
+        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -101694,8 +101909,9 @@ BridgedClass _createRenderTransformBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_59.RenderObject p0) {
+        t.visitChildren(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -101822,8 +102038,9 @@ BridgedClass _createRenderTransformBridge() {
         final callbackRaw = positional[0];
         t.invokeLayoutCallback<$flutter_59.Constraints>((
           $flutter_59.Constraints p0,
-        ) {
+        ) async {
           D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -102107,8 +102324,9 @@ BridgedClass _createRenderTransformBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) {
+        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -103467,8 +103685,9 @@ BridgedClass _createRenderFittedBoxBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_59.RenderObject p0) {
+        t.visitChildren(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -103595,8 +103814,9 @@ BridgedClass _createRenderFittedBoxBridge() {
         final callbackRaw = positional[0];
         t.invokeLayoutCallback<$flutter_59.Constraints>((
           $flutter_59.Constraints p0,
-        ) {
+        ) async {
           D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -103880,8 +104100,9 @@ BridgedClass _createRenderFittedBoxBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) {
+        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -105110,8 +105331,9 @@ BridgedClass _createRenderFractionalTranslationBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_59.RenderObject p0) {
+        t.visitChildren(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -105240,8 +105462,9 @@ BridgedClass _createRenderFractionalTranslationBridge() {
         final callbackRaw = positional[0];
         t.invokeLayoutCallback<$flutter_59.Constraints>((
           $flutter_59.Constraints p0,
-        ) {
+        ) async {
           D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -105532,8 +105755,9 @@ BridgedClass _createRenderFractionalTranslationBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) {
+        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -106403,62 +106627,71 @@ BridgedClass _createRenderPointerListenerBridge() {
         return $flutter_63.RenderPointerListener(
           onPointerDown: onPointerDownRaw == null
               ? null
-              : ($flutter_15.PointerDownEvent p0) {
+              : ($flutter_15.PointerDownEvent p0) async {
                   D4.callInterpreterCallback(visitor!, onPointerDownRaw, [p0]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onPointerMove: onPointerMoveRaw == null
               ? null
-              : ($flutter_15.PointerMoveEvent p0) {
+              : ($flutter_15.PointerMoveEvent p0) async {
                   D4.callInterpreterCallback(visitor!, onPointerMoveRaw, [p0]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onPointerUp: onPointerUpRaw == null
               ? null
-              : ($flutter_15.PointerUpEvent p0) {
+              : ($flutter_15.PointerUpEvent p0) async {
                   D4.callInterpreterCallback(visitor!, onPointerUpRaw, [p0]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onPointerHover: onPointerHoverRaw == null
               ? null
-              : ($flutter_15.PointerHoverEvent p0) {
+              : ($flutter_15.PointerHoverEvent p0) async {
                   D4.callInterpreterCallback(visitor!, onPointerHoverRaw, [p0]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onPointerCancel: onPointerCancelRaw == null
               ? null
-              : ($flutter_15.PointerCancelEvent p0) {
+              : ($flutter_15.PointerCancelEvent p0) async {
                   D4.callInterpreterCallback(visitor!, onPointerCancelRaw, [
                     p0,
                   ]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onPointerPanZoomStart: onPointerPanZoomStartRaw == null
               ? null
-              : ($flutter_15.PointerPanZoomStartEvent p0) {
+              : ($flutter_15.PointerPanZoomStartEvent p0) async {
                   D4.callInterpreterCallback(
                     visitor!,
                     onPointerPanZoomStartRaw,
                     [p0],
                   );
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onPointerPanZoomUpdate: onPointerPanZoomUpdateRaw == null
               ? null
-              : ($flutter_15.PointerPanZoomUpdateEvent p0) {
+              : ($flutter_15.PointerPanZoomUpdateEvent p0) async {
                   D4.callInterpreterCallback(
                     visitor!,
                     onPointerPanZoomUpdateRaw,
                     [p0],
                   );
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onPointerPanZoomEnd: onPointerPanZoomEndRaw == null
               ? null
-              : ($flutter_15.PointerPanZoomEndEvent p0) {
+              : ($flutter_15.PointerPanZoomEndEvent p0) async {
                   D4.callInterpreterCallback(visitor!, onPointerPanZoomEndRaw, [
                     p0,
                   ]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onPointerSignal: onPointerSignalRaw == null
               ? null
-              : ($flutter_15.PointerSignalEvent p0) {
+              : ($flutter_15.PointerSignalEvent p0) async {
                   D4.callInterpreterCallback(visitor!, onPointerSignalRaw, [
                     p0,
                   ]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           behavior: behavior,
           child: child,
@@ -106779,8 +107012,9 @@ BridgedClass _createRenderPointerListenerBridge() {
             )
             .onPointerDown = onPointerDownRaw == null
             ? null
-            : ($flutter_15.PointerDownEvent p0) {
+            : ($flutter_15.PointerDownEvent p0) async {
                 D4.callInterpreterCallback(visitor!, onPointerDownRaw, [p0]);
+                await Future.delayed(const Duration(milliseconds: 1));
               };
       },
       'onPointerMove': (visitor, target, value) {
@@ -106795,8 +107029,9 @@ BridgedClass _createRenderPointerListenerBridge() {
             )
             .onPointerMove = onPointerMoveRaw == null
             ? null
-            : ($flutter_15.PointerMoveEvent p0) {
+            : ($flutter_15.PointerMoveEvent p0) async {
                 D4.callInterpreterCallback(visitor!, onPointerMoveRaw, [p0]);
+                await Future.delayed(const Duration(milliseconds: 1));
               };
       },
       'onPointerUp': (visitor, target, value) {
@@ -106811,8 +107046,9 @@ BridgedClass _createRenderPointerListenerBridge() {
             )
             .onPointerUp = onPointerUpRaw == null
             ? null
-            : ($flutter_15.PointerUpEvent p0) {
+            : ($flutter_15.PointerUpEvent p0) async {
                 D4.callInterpreterCallback(visitor!, onPointerUpRaw, [p0]);
+                await Future.delayed(const Duration(milliseconds: 1));
               };
       },
       'onPointerHover': (visitor, target, value) {
@@ -106827,8 +107063,9 @@ BridgedClass _createRenderPointerListenerBridge() {
             )
             .onPointerHover = onPointerHoverRaw == null
             ? null
-            : ($flutter_15.PointerHoverEvent p0) {
+            : ($flutter_15.PointerHoverEvent p0) async {
                 D4.callInterpreterCallback(visitor!, onPointerHoverRaw, [p0]);
+                await Future.delayed(const Duration(milliseconds: 1));
               };
       },
       'onPointerCancel': (visitor, target, value) {
@@ -106843,8 +107080,9 @@ BridgedClass _createRenderPointerListenerBridge() {
             )
             .onPointerCancel = onPointerCancelRaw == null
             ? null
-            : ($flutter_15.PointerCancelEvent p0) {
+            : ($flutter_15.PointerCancelEvent p0) async {
                 D4.callInterpreterCallback(visitor!, onPointerCancelRaw, [p0]);
+                await Future.delayed(const Duration(milliseconds: 1));
               };
       },
       'onPointerPanZoomStart': (visitor, target, value) {
@@ -106859,10 +107097,11 @@ BridgedClass _createRenderPointerListenerBridge() {
             )
             .onPointerPanZoomStart = onPointerPanZoomStartRaw == null
             ? null
-            : ($flutter_15.PointerPanZoomStartEvent p0) {
+            : ($flutter_15.PointerPanZoomStartEvent p0) async {
                 D4.callInterpreterCallback(visitor!, onPointerPanZoomStartRaw, [
                   p0,
                 ]);
+                await Future.delayed(const Duration(milliseconds: 1));
               };
       },
       'onPointerPanZoomUpdate': (visitor, target, value) {
@@ -106877,12 +107116,13 @@ BridgedClass _createRenderPointerListenerBridge() {
             )
             .onPointerPanZoomUpdate = onPointerPanZoomUpdateRaw == null
             ? null
-            : ($flutter_15.PointerPanZoomUpdateEvent p0) {
+            : ($flutter_15.PointerPanZoomUpdateEvent p0) async {
                 D4.callInterpreterCallback(
                   visitor!,
                   onPointerPanZoomUpdateRaw,
                   [p0],
                 );
+                await Future.delayed(const Duration(milliseconds: 1));
               };
       },
       'onPointerPanZoomEnd': (visitor, target, value) {
@@ -106897,10 +107137,11 @@ BridgedClass _createRenderPointerListenerBridge() {
             )
             .onPointerPanZoomEnd = onPointerPanZoomEndRaw == null
             ? null
-            : ($flutter_15.PointerPanZoomEndEvent p0) {
+            : ($flutter_15.PointerPanZoomEndEvent p0) async {
                 D4.callInterpreterCallback(visitor!, onPointerPanZoomEndRaw, [
                   p0,
                 ]);
+                await Future.delayed(const Duration(milliseconds: 1));
               };
       },
       'onPointerSignal': (visitor, target, value) {
@@ -106915,8 +107156,9 @@ BridgedClass _createRenderPointerListenerBridge() {
             )
             .onPointerSignal = onPointerSignalRaw == null
             ? null
-            : ($flutter_15.PointerSignalEvent p0) {
+            : ($flutter_15.PointerSignalEvent p0) async {
                 D4.callInterpreterCallback(visitor!, onPointerSignalRaw, [p0]);
+                await Future.delayed(const Duration(milliseconds: 1));
               };
       },
     },
@@ -107017,8 +107259,9 @@ BridgedClass _createRenderPointerListenerBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_59.RenderObject p0) {
+        t.visitChildren(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -107145,8 +107388,9 @@ BridgedClass _createRenderPointerListenerBridge() {
         final callbackRaw = positional[0];
         t.invokeLayoutCallback<$flutter_59.Constraints>((
           $flutter_59.Constraints p0,
-        ) {
+        ) async {
           D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -107430,8 +107674,9 @@ BridgedClass _createRenderPointerListenerBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) {
+        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -108319,18 +108564,21 @@ BridgedClass _createRenderMouseRegionBridge() {
         return $flutter_63.RenderMouseRegion(
           onEnter: onEnterRaw == null
               ? null
-              : ($flutter_15.PointerEnterEvent p0) {
+              : ($flutter_15.PointerEnterEvent p0) async {
                   D4.callInterpreterCallback(visitor!, onEnterRaw, [p0]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onHover: onHoverRaw == null
               ? null
-              : ($flutter_15.PointerHoverEvent p0) {
+              : ($flutter_15.PointerHoverEvent p0) async {
                   D4.callInterpreterCallback(visitor!, onHoverRaw, [p0]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onExit: onExitRaw == null
               ? null
-              : ($flutter_15.PointerExitEvent p0) {
+              : ($flutter_15.PointerExitEvent p0) async {
                   D4.callInterpreterCallback(visitor!, onExitRaw, [p0]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           cursor: cursor,
           validForMouseTracker: validForMouseTracker,
@@ -108643,8 +108891,9 @@ BridgedClass _createRenderMouseRegionBridge() {
             )
             .onEnter = onEnterRaw == null
             ? null
-            : ($flutter_15.PointerEnterEvent p0) {
+            : ($flutter_15.PointerEnterEvent p0) async {
                 D4.callInterpreterCallback(visitor!, onEnterRaw, [p0]);
+                await Future.delayed(const Duration(milliseconds: 1));
               };
       },
       'onHover': (visitor, target, value) {
@@ -108659,8 +108908,9 @@ BridgedClass _createRenderMouseRegionBridge() {
             )
             .onHover = onHoverRaw == null
             ? null
-            : ($flutter_15.PointerHoverEvent p0) {
+            : ($flutter_15.PointerHoverEvent p0) async {
                 D4.callInterpreterCallback(visitor!, onHoverRaw, [p0]);
+                await Future.delayed(const Duration(milliseconds: 1));
               };
       },
       'onExit': (visitor, target, value) {
@@ -108672,8 +108922,9 @@ BridgedClass _createRenderMouseRegionBridge() {
             )
             .onExit = onExitRaw == null
             ? null
-            : ($flutter_15.PointerExitEvent p0) {
+            : ($flutter_15.PointerExitEvent p0) async {
                 D4.callInterpreterCallback(visitor!, onExitRaw, [p0]);
+                await Future.delayed(const Duration(milliseconds: 1));
               };
       },
       'opaque': (visitor, target, value) =>
@@ -108803,8 +109054,9 @@ BridgedClass _createRenderMouseRegionBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_59.RenderObject p0) {
+        t.visitChildren(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -108931,8 +109183,9 @@ BridgedClass _createRenderMouseRegionBridge() {
         final callbackRaw = positional[0];
         t.invokeLayoutCallback<$flutter_59.Constraints>((
           $flutter_59.Constraints p0,
-        ) {
+        ) async {
           D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -109216,8 +109469,9 @@ BridgedClass _createRenderMouseRegionBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) {
+        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -110419,8 +110673,9 @@ BridgedClass _createRenderRepaintBoundaryBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_59.RenderObject p0) {
+        t.visitChildren(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -110547,8 +110802,9 @@ BridgedClass _createRenderRepaintBoundaryBridge() {
         final callbackRaw = positional[0];
         t.invokeLayoutCallback<$flutter_59.Constraints>((
           $flutter_59.Constraints p0,
-        ) {
+        ) async {
           D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -110832,8 +111088,9 @@ BridgedClass _createRenderRepaintBoundaryBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) {
+        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -112088,8 +112345,9 @@ BridgedClass _createRenderIgnorePointerBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_59.RenderObject p0) {
+        t.visitChildren(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -112216,8 +112474,9 @@ BridgedClass _createRenderIgnorePointerBridge() {
         final callbackRaw = positional[0];
         t.invokeLayoutCallback<$flutter_59.Constraints>((
           $flutter_59.Constraints p0,
-        ) {
+        ) async {
           D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -112501,8 +112760,9 @@ BridgedClass _createRenderIgnorePointerBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) {
+        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -113612,8 +113872,9 @@ BridgedClass _createRenderOffstageBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_59.RenderObject p0) {
+        t.visitChildren(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -113740,8 +114001,9 @@ BridgedClass _createRenderOffstageBridge() {
         final callbackRaw = positional[0];
         t.invokeLayoutCallback<$flutter_59.Constraints>((
           $flutter_59.Constraints p0,
-        ) {
+        ) async {
           D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -114025,8 +114287,9 @@ BridgedClass _createRenderOffstageBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) {
+        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -115248,8 +115511,9 @@ BridgedClass _createRenderAbsorbPointerBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_59.RenderObject p0) {
+        t.visitChildren(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -115376,8 +115640,9 @@ BridgedClass _createRenderAbsorbPointerBridge() {
         final callbackRaw = positional[0];
         t.invokeLayoutCallback<$flutter_59.Constraints>((
           $flutter_59.Constraints p0,
-        ) {
+        ) async {
           D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -115661,8 +115926,9 @@ BridgedClass _createRenderAbsorbPointerBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) {
+        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -116800,8 +117066,9 @@ BridgedClass _createRenderMetaDataBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_59.RenderObject p0) {
+        t.visitChildren(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -116928,8 +117195,9 @@ BridgedClass _createRenderMetaDataBridge() {
         final callbackRaw = positional[0];
         t.invokeLayoutCallback<$flutter_59.Constraints>((
           $flutter_59.Constraints p0,
-        ) {
+        ) async {
           D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -117213,8 +117481,9 @@ BridgedClass _createRenderMetaDataBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) {
+        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -118078,31 +118347,35 @@ BridgedClass _createRenderSemanticsGestureHandlerBridge() {
           child: child,
           onTap: onTapRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(visitor!, onTapRaw, []);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onLongPress: onLongPressRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(visitor!, onLongPressRaw, []);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onHorizontalDragUpdate: onHorizontalDragUpdateRaw == null
               ? null
-              : ($flutter_14.DragUpdateDetails p0) {
+              : ($flutter_14.DragUpdateDetails p0) async {
                   D4.callInterpreterCallback(
                     visitor!,
                     onHorizontalDragUpdateRaw,
                     [p0],
                   );
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onVerticalDragUpdate: onVerticalDragUpdateRaw == null
               ? null
-              : ($flutter_14.DragUpdateDetails p0) {
+              : ($flutter_14.DragUpdateDetails p0) async {
                   D4.callInterpreterCallback(
                     visitor!,
                     onVerticalDragUpdateRaw,
                     [p0],
                   );
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           scrollFactor: scrollFactor,
           behavior: behavior,
@@ -118421,8 +118694,9 @@ BridgedClass _createRenderSemanticsGestureHandlerBridge() {
             )
             .onTap = onTapRaw == null
             ? null
-            : () {
+            : () async {
                 D4.callInterpreterCallback(visitor!, onTapRaw, []);
+                await Future.delayed(const Duration(milliseconds: 1));
               };
       },
       'onLongPress': (visitor, target, value) {
@@ -118437,8 +118711,9 @@ BridgedClass _createRenderSemanticsGestureHandlerBridge() {
             )
             .onLongPress = onLongPressRaw == null
             ? null
-            : () {
+            : () async {
                 D4.callInterpreterCallback(visitor!, onLongPressRaw, []);
+                await Future.delayed(const Duration(milliseconds: 1));
               };
       },
       'onHorizontalDragUpdate': (visitor, target, value) {
@@ -118453,12 +118728,13 @@ BridgedClass _createRenderSemanticsGestureHandlerBridge() {
             )
             .onHorizontalDragUpdate = onHorizontalDragUpdateRaw == null
             ? null
-            : ($flutter_14.DragUpdateDetails p0) {
+            : ($flutter_14.DragUpdateDetails p0) async {
                 D4.callInterpreterCallback(
                   visitor!,
                   onHorizontalDragUpdateRaw,
                   [p0],
                 );
+                await Future.delayed(const Duration(milliseconds: 1));
               };
       },
       'onVerticalDragUpdate': (visitor, target, value) {
@@ -118473,10 +118749,11 @@ BridgedClass _createRenderSemanticsGestureHandlerBridge() {
             )
             .onVerticalDragUpdate = onVerticalDragUpdateRaw == null
             ? null
-            : ($flutter_14.DragUpdateDetails p0) {
+            : ($flutter_14.DragUpdateDetails p0) async {
                 D4.callInterpreterCallback(visitor!, onVerticalDragUpdateRaw, [
                   p0,
                 ]);
+                await Future.delayed(const Duration(milliseconds: 1));
               };
       },
     },
@@ -118577,8 +118854,9 @@ BridgedClass _createRenderSemanticsGestureHandlerBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_59.RenderObject p0) {
+        t.visitChildren(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -118707,8 +118985,9 @@ BridgedClass _createRenderSemanticsGestureHandlerBridge() {
         final callbackRaw = positional[0];
         t.invokeLayoutCallback<$flutter_59.Constraints>((
           $flutter_59.Constraints p0,
-        ) {
+        ) async {
           D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -118999,8 +119278,9 @@ BridgedClass _createRenderSemanticsGestureHandlerBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) {
+        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -120356,8 +120636,9 @@ BridgedClass _createRenderSemanticsAnnotationsBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_59.RenderObject p0) {
+        t.visitChildren(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -120484,8 +120765,9 @@ BridgedClass _createRenderSemanticsAnnotationsBridge() {
         final callbackRaw = positional[0];
         t.invokeLayoutCallback<$flutter_59.Constraints>((
           $flutter_59.Constraints p0,
-        ) {
+        ) async {
           D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -120769,8 +121051,9 @@ BridgedClass _createRenderSemanticsAnnotationsBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) {
+        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -122038,8 +122321,9 @@ BridgedClass _createRenderBlockSemanticsBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_59.RenderObject p0) {
+        t.visitChildren(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -122166,8 +122450,9 @@ BridgedClass _createRenderBlockSemanticsBridge() {
         final callbackRaw = positional[0];
         t.invokeLayoutCallback<$flutter_59.Constraints>((
           $flutter_59.Constraints p0,
-        ) {
+        ) async {
           D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -122451,8 +122736,9 @@ BridgedClass _createRenderBlockSemanticsBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) {
+        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -123629,8 +123915,9 @@ BridgedClass _createRenderMergeSemanticsBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_59.RenderObject p0) {
+        t.visitChildren(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -123757,8 +124044,9 @@ BridgedClass _createRenderMergeSemanticsBridge() {
         final callbackRaw = positional[0];
         t.invokeLayoutCallback<$flutter_59.Constraints>((
           $flutter_59.Constraints p0,
-        ) {
+        ) async {
           D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -124042,8 +124330,9 @@ BridgedClass _createRenderMergeSemanticsBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) {
+        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -125240,8 +125529,9 @@ BridgedClass _createRenderExcludeSemanticsBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_59.RenderObject p0) {
+        t.visitChildren(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -125368,8 +125658,9 @@ BridgedClass _createRenderExcludeSemanticsBridge() {
         final callbackRaw = positional[0];
         t.invokeLayoutCallback<$flutter_59.Constraints>((
           $flutter_59.Constraints p0,
-        ) {
+        ) async {
           D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -125653,8 +125944,9 @@ BridgedClass _createRenderExcludeSemanticsBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) {
+        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -126852,8 +127144,9 @@ BridgedClass _createRenderIndexedSemanticsBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_59.RenderObject p0) {
+        t.visitChildren(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -126980,8 +127273,9 @@ BridgedClass _createRenderIndexedSemanticsBridge() {
         final callbackRaw = positional[0];
         t.invokeLayoutCallback<$flutter_59.Constraints>((
           $flutter_59.Constraints p0,
-        ) {
+        ) async {
           D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -127265,8 +127559,9 @@ BridgedClass _createRenderIndexedSemanticsBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) {
+        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -128464,8 +128759,9 @@ BridgedClass _createRenderLeaderLayerBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_59.RenderObject p0) {
+        t.visitChildren(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -128592,8 +128888,9 @@ BridgedClass _createRenderLeaderLayerBridge() {
         final callbackRaw = positional[0];
         t.invokeLayoutCallback<$flutter_59.Constraints>((
           $flutter_59.Constraints p0,
-        ) {
+        ) async {
           D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -128877,8 +129174,9 @@ BridgedClass _createRenderLeaderLayerBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) {
+        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -130167,8 +130465,9 @@ BridgedClass _createRenderFollowerLayerBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_59.RenderObject p0) {
+        t.visitChildren(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -130295,8 +130594,9 @@ BridgedClass _createRenderFollowerLayerBridge() {
         final callbackRaw = positional[0];
         t.invokeLayoutCallback<$flutter_59.Constraints>((
           $flutter_59.Constraints p0,
-        ) {
+        ) async {
           D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -130580,8 +130880,9 @@ BridgedClass _createRenderFollowerLayerBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) {
+        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -131820,8 +132121,9 @@ BridgedClass _createRenderAnnotatedRegionBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_59.RenderObject p0) {
+        t.visitChildren(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -131946,8 +132248,9 @@ BridgedClass _createRenderAnnotatedRegionBridge() {
           );
         }
         final callbackRaw = positional[0];
-        (t as dynamic).invokeLayoutCallback(($flutter_59.Constraints p0) {
+        (t as dynamic).invokeLayoutCallback(($flutter_59.Constraints p0) async {
           D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -132231,8 +132534,9 @@ BridgedClass _createRenderAnnotatedRegionBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) {
+        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -133405,8 +133709,9 @@ BridgedClass _createRenderProxyBoxMixinBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_59.RenderObject p0) {
+        t.visitChildren(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -133531,8 +133836,9 @@ BridgedClass _createRenderProxyBoxMixinBridge() {
           );
         }
         final callbackRaw = positional[0];
-        (t as dynamic).invokeLayoutCallback(($flutter_59.Constraints p0) {
+        (t as dynamic).invokeLayoutCallback(($flutter_59.Constraints p0) async {
           D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -133816,8 +134122,9 @@ BridgedClass _createRenderProxyBoxMixinBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) {
+        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -134993,8 +135300,9 @@ BridgedClass _createRenderAnimatedOpacityMixinBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_59.RenderObject p0) {
+        t.visitChildren(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -135119,8 +135427,9 @@ BridgedClass _createRenderAnimatedOpacityMixinBridge() {
           );
         }
         final callbackRaw = positional[0];
-        (t as dynamic).invokeLayoutCallback(($flutter_59.Constraints p0) {
+        (t as dynamic).invokeLayoutCallback(($flutter_59.Constraints p0) async {
           D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -135404,8 +135713,9 @@ BridgedClass _createRenderAnimatedOpacityMixinBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) {
+        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -136089,8 +136399,9 @@ BridgedClass _createRenderProxySliverBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_59.RenderObject p0) {
+        t.visitChildren(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -136217,8 +136528,9 @@ BridgedClass _createRenderProxySliverBridge() {
         final callbackRaw = positional[0];
         t.invokeLayoutCallback<$flutter_59.Constraints>((
           $flutter_59.Constraints p0,
-        ) {
+        ) async {
           D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -136502,8 +136814,9 @@ BridgedClass _createRenderProxySliverBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) {
+        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -137447,8 +137760,9 @@ BridgedClass _createRenderSliverOpacityBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_59.RenderObject p0) {
+        t.visitChildren(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -137575,8 +137889,9 @@ BridgedClass _createRenderSliverOpacityBridge() {
         final callbackRaw = positional[0];
         t.invokeLayoutCallback<$flutter_59.Constraints>((
           $flutter_59.Constraints p0,
-        ) {
+        ) async {
           D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -137860,8 +138175,9 @@ BridgedClass _createRenderSliverOpacityBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) {
+        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -138811,8 +139127,9 @@ BridgedClass _createRenderSliverIgnorePointerBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_59.RenderObject p0) {
+        t.visitChildren(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -138939,8 +139256,9 @@ BridgedClass _createRenderSliverIgnorePointerBridge() {
         final callbackRaw = positional[0];
         t.invokeLayoutCallback<$flutter_59.Constraints>((
           $flutter_59.Constraints p0,
-        ) {
+        ) async {
           D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -139224,8 +139542,9 @@ BridgedClass _createRenderSliverIgnorePointerBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) {
+        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -140154,8 +140473,9 @@ BridgedClass _createRenderSliverOffstageBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_59.RenderObject p0) {
+        t.visitChildren(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -140282,8 +140602,9 @@ BridgedClass _createRenderSliverOffstageBridge() {
         final callbackRaw = positional[0];
         t.invokeLayoutCallback<$flutter_59.Constraints>((
           $flutter_59.Constraints p0,
-        ) {
+        ) async {
           D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -140567,8 +140888,9 @@ BridgedClass _createRenderSliverOffstageBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) {
+        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -141517,8 +141839,9 @@ BridgedClass _createRenderSliverAnimatedOpacityBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_59.RenderObject p0) {
+        t.visitChildren(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -141647,8 +141970,9 @@ BridgedClass _createRenderSliverAnimatedOpacityBridge() {
         final callbackRaw = positional[0];
         t.invokeLayoutCallback<$flutter_59.Constraints>((
           $flutter_59.Constraints p0,
-        ) {
+        ) async {
           D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -141939,8 +142263,9 @@ BridgedClass _createRenderSliverAnimatedOpacityBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) {
+        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -142873,8 +143198,9 @@ BridgedClass _createRenderSliverConstrainedCrossAxisBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_59.RenderObject p0) {
+        t.visitChildren(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -143013,8 +143339,9 @@ BridgedClass _createRenderSliverConstrainedCrossAxisBridge() {
         final callbackRaw = positional[0];
         t.invokeLayoutCallback<$flutter_59.Constraints>((
           $flutter_59.Constraints p0,
-        ) {
+        ) async {
           D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -143318,8 +143645,9 @@ BridgedClass _createRenderSliverConstrainedCrossAxisBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) {
+        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -144409,8 +144737,9 @@ BridgedClass _createRenderSliverSemanticsAnnotationsBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_59.RenderObject p0) {
+        t.visitChildren(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -144549,8 +144878,9 @@ BridgedClass _createRenderSliverSemanticsAnnotationsBridge() {
         final callbackRaw = positional[0];
         t.invokeLayoutCallback<$flutter_59.Constraints>((
           $flutter_59.Constraints p0,
-        ) {
+        ) async {
           D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -144854,8 +145184,9 @@ BridgedClass _createRenderSliverSemanticsAnnotationsBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) {
+        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -145866,8 +146197,9 @@ BridgedClass _createRenderRotatedBoxBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_59.RenderObject p0) {
+        t.visitChildren(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -145994,8 +146326,9 @@ BridgedClass _createRenderRotatedBoxBridge() {
         final callbackRaw = positional[0];
         t.invokeLayoutCallback<$flutter_59.Constraints>((
           $flutter_59.Constraints p0,
-        ) {
+        ) async {
           D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -146279,8 +146612,9 @@ BridgedClass _createRenderRotatedBoxBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) {
+        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -147154,8 +147488,9 @@ BridgedClass _createSelectionHandlerBridge() {
           );
         }
         final listenerRaw = positional[0];
-        t.addListener(() {
+        t.addListener(() async {
           D4.callInterpreterCallback(visitor!, listenerRaw, []);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -147171,8 +147506,9 @@ BridgedClass _createSelectionHandlerBridge() {
           );
         }
         final listenerRaw = positional[0];
-        t.removeListener(() {
+        t.removeListener(() async {
           D4.callInterpreterCallback(visitor!, listenerRaw, []);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -148411,8 +148747,9 @@ BridgedClass _createSelectableBridge() {
           );
         }
         final listenerRaw = positional[0];
-        t.addListener(() {
+        t.addListener(() async {
           D4.callInterpreterCallback(visitor!, listenerRaw, []);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -148428,8 +148765,9 @@ BridgedClass _createSelectableBridge() {
           );
         }
         final listenerRaw = positional[0];
-        t.removeListener(() {
+        t.removeListener(() async {
           D4.callInterpreterCallback(visitor!, listenerRaw, []);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -148597,8 +148935,9 @@ BridgedClass _createSelectionRegistrantBridge() {
           );
         }
         final listenerRaw = positional[0];
-        t.addListener(() {
+        t.addListener(() async {
           D4.callInterpreterCallback(visitor!, listenerRaw, []);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -148614,8 +148953,9 @@ BridgedClass _createSelectionRegistrantBridge() {
           );
         }
         final listenerRaw = positional[0];
-        t.removeListener(() {
+        t.removeListener(() async {
           D4.callInterpreterCallback(visitor!, listenerRaw, []);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -148985,8 +149325,9 @@ BridgedClass _createRenderShiftedBoxBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_59.RenderObject p0) {
+        t.visitChildren(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -149113,8 +149454,9 @@ BridgedClass _createRenderShiftedBoxBridge() {
         final callbackRaw = positional[0];
         t.invokeLayoutCallback<$flutter_59.Constraints>((
           $flutter_59.Constraints p0,
-        ) {
+        ) async {
           D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -149398,8 +149740,9 @@ BridgedClass _createRenderShiftedBoxBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) {
+        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -150499,8 +150842,9 @@ BridgedClass _createRenderPaddingBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_59.RenderObject p0) {
+        t.visitChildren(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -150627,8 +150971,9 @@ BridgedClass _createRenderPaddingBridge() {
         final callbackRaw = positional[0];
         t.invokeLayoutCallback<$flutter_59.Constraints>((
           $flutter_59.Constraints p0,
-        ) {
+        ) async {
           D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -150912,8 +151257,9 @@ BridgedClass _createRenderPaddingBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) {
+        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -152120,8 +152466,9 @@ BridgedClass _createRenderAligningShiftedBoxBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_59.RenderObject p0) {
+        t.visitChildren(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -152248,8 +152595,9 @@ BridgedClass _createRenderAligningShiftedBoxBridge() {
         final callbackRaw = positional[0];
         t.invokeLayoutCallback<$flutter_59.Constraints>((
           $flutter_59.Constraints p0,
-        ) {
+        ) async {
           D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -152533,8 +152881,9 @@ BridgedClass _createRenderAligningShiftedBoxBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) {
+        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -153796,8 +154145,9 @@ BridgedClass _createRenderPositionedBoxBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_59.RenderObject p0) {
+        t.visitChildren(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -153924,8 +154274,9 @@ BridgedClass _createRenderPositionedBoxBridge() {
         final callbackRaw = positional[0];
         t.invokeLayoutCallback<$flutter_59.Constraints>((
           $flutter_59.Constraints p0,
-        ) {
+        ) async {
           D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -154209,8 +154560,9 @@ BridgedClass _createRenderPositionedBoxBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) {
+        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -155546,8 +155898,9 @@ BridgedClass _createRenderConstrainedOverflowBoxBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_59.RenderObject p0) {
+        t.visitChildren(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -155676,8 +156029,9 @@ BridgedClass _createRenderConstrainedOverflowBoxBridge() {
         final callbackRaw = positional[0];
         t.invokeLayoutCallback<$flutter_59.Constraints>((
           $flutter_59.Constraints p0,
-        ) {
+        ) async {
           D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -155968,8 +156322,9 @@ BridgedClass _createRenderConstrainedOverflowBoxBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) {
+        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -157302,8 +157657,9 @@ BridgedClass _createRenderConstraintsTransformBoxBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_59.RenderObject p0) {
+        t.visitChildren(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -157432,8 +157788,9 @@ BridgedClass _createRenderConstraintsTransformBoxBridge() {
         final callbackRaw = positional[0];
         t.invokeLayoutCallback<$flutter_59.Constraints>((
           $flutter_59.Constraints p0,
-        ) {
+        ) async {
           D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -157724,8 +158081,9 @@ BridgedClass _createRenderConstraintsTransformBoxBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) {
+        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -159043,8 +159401,9 @@ BridgedClass _createRenderSizedOverflowBoxBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_59.RenderObject p0) {
+        t.visitChildren(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -159171,8 +159530,9 @@ BridgedClass _createRenderSizedOverflowBoxBridge() {
         final callbackRaw = positional[0];
         t.invokeLayoutCallback<$flutter_59.Constraints>((
           $flutter_59.Constraints p0,
-        ) {
+        ) async {
           D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -159456,8 +159816,9 @@ BridgedClass _createRenderSizedOverflowBoxBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) {
+        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -160747,8 +161108,9 @@ BridgedClass _createRenderFractionallySizedOverflowBoxBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_59.RenderObject p0) {
+        t.visitChildren(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -160887,8 +161249,9 @@ BridgedClass _createRenderFractionallySizedOverflowBoxBridge() {
         final callbackRaw = positional[0];
         t.invokeLayoutCallback<$flutter_59.Constraints>((
           $flutter_59.Constraints p0,
-        ) {
+        ) async {
           D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -161192,8 +161555,9 @@ BridgedClass _createRenderFractionallySizedOverflowBoxBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) {
+        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -162544,8 +162908,9 @@ BridgedClass _createRenderCustomSingleChildLayoutBoxBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_59.RenderObject p0) {
+        t.visitChildren(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -162684,8 +163049,9 @@ BridgedClass _createRenderCustomSingleChildLayoutBoxBridge() {
         final callbackRaw = positional[0];
         t.invokeLayoutCallback<$flutter_59.Constraints>((
           $flutter_59.Constraints p0,
-        ) {
+        ) async {
           D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -162989,8 +163355,9 @@ BridgedClass _createRenderCustomSingleChildLayoutBoxBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) {
+        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -164155,8 +164522,9 @@ BridgedClass _createRenderBaselineBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_59.RenderObject p0) {
+        t.visitChildren(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -164283,8 +164651,9 @@ BridgedClass _createRenderBaselineBridge() {
         final callbackRaw = positional[0];
         t.invokeLayoutCallback<$flutter_59.Constraints>((
           $flutter_59.Constraints p0,
-        ) {
+        ) async {
           D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -164568,8 +164937,9 @@ BridgedClass _createRenderBaselineBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) {
+        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -167065,8 +167435,9 @@ BridgedClass _createRenderSliverBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_59.RenderObject p0) {
+        t.visitChildren(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -167193,8 +167564,9 @@ BridgedClass _createRenderSliverBridge() {
         final callbackRaw = positional[0];
         t.invokeLayoutCallback<$flutter_59.Constraints>((
           $flutter_59.Constraints p0,
-        ) {
+        ) async {
           D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -167478,8 +167850,9 @@ BridgedClass _createRenderSliverBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) {
+        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -168368,8 +168741,9 @@ BridgedClass _createRenderSliverSingleBoxAdapterBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_59.RenderObject p0) {
+        t.visitChildren(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -168498,8 +168872,9 @@ BridgedClass _createRenderSliverSingleBoxAdapterBridge() {
         final callbackRaw = positional[0];
         t.invokeLayoutCallback<$flutter_59.Constraints>((
           $flutter_59.Constraints p0,
-        ) {
+        ) async {
           D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -168790,8 +169165,9 @@ BridgedClass _createRenderSliverSingleBoxAdapterBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) {
+        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -169793,8 +170169,9 @@ BridgedClass _createRenderSliverToBoxAdapterBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_59.RenderObject p0) {
+        t.visitChildren(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -169921,8 +170298,9 @@ BridgedClass _createRenderSliverToBoxAdapterBridge() {
         final callbackRaw = positional[0];
         t.invokeLayoutCallback<$flutter_59.Constraints>((
           $flutter_59.Constraints p0,
-        ) {
+        ) async {
           D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -170206,8 +170584,9 @@ BridgedClass _createRenderSliverToBoxAdapterBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) {
+        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -171535,8 +171914,9 @@ BridgedClass _createRenderSliverHelpersBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_59.RenderObject p0) {
+        t.visitChildren(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -171638,8 +172018,9 @@ BridgedClass _createRenderSliverHelpersBridge() {
         final callbackRaw = positional[0];
         t.invokeLayoutCallback<$flutter_59.Constraints>((
           $flutter_59.Constraints p0,
-        ) {
+        ) async {
           D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -171881,8 +172262,9 @@ BridgedClass _createRenderSliverHelpersBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) {
+        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -172647,8 +173029,9 @@ BridgedClass _createRenderSliverFillViewportBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_59.RenderObject p0) {
+        t.visitChildren(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -172775,8 +173158,9 @@ BridgedClass _createRenderSliverFillViewportBridge() {
         final callbackRaw = positional[0];
         t.invokeLayoutCallback<$flutter_59.Constraints>((
           $flutter_59.Constraints p0,
-        ) {
+        ) async {
           D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -173060,8 +173444,9 @@ BridgedClass _createRenderSliverFillViewportBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) {
+        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -174465,8 +174850,9 @@ BridgedClass _createRenderSliverFillRemainingWithScrollableBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_59.RenderObject p0) {
+        t.visitChildren(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -174593,8 +174979,9 @@ BridgedClass _createRenderSliverFillRemainingWithScrollableBridge() {
         final callbackRaw = positional[0];
         t.invokeLayoutCallback<$flutter_59.Constraints>((
           $flutter_59.Constraints p0,
-        ) {
+        ) async {
           D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -174878,8 +175265,9 @@ BridgedClass _createRenderSliverFillRemainingWithScrollableBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) {
+        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -175882,8 +176270,9 @@ BridgedClass _createRenderSliverFillRemainingBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_59.RenderObject p0) {
+        t.visitChildren(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -176010,8 +176399,9 @@ BridgedClass _createRenderSliverFillRemainingBridge() {
         final callbackRaw = positional[0];
         t.invokeLayoutCallback<$flutter_59.Constraints>((
           $flutter_59.Constraints p0,
-        ) {
+        ) async {
           D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -176295,8 +176685,9 @@ BridgedClass _createRenderSliverFillRemainingBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) {
+        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -177302,8 +177693,9 @@ BridgedClass _createRenderSliverFillRemainingAndOverscrollBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_59.RenderObject p0) {
+        t.visitChildren(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -177440,8 +177832,9 @@ BridgedClass _createRenderSliverFillRemainingAndOverscrollBridge() {
         final callbackRaw = positional[0];
         t.invokeLayoutCallback<$flutter_59.Constraints>((
           $flutter_59.Constraints p0,
-        ) {
+        ) async {
           D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -177738,8 +178131,9 @@ BridgedClass _createRenderSliverFillRemainingAndOverscrollBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) {
+        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -178809,8 +179203,9 @@ BridgedClass _createRenderSliverFixedExtentBoxAdaptorBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_59.RenderObject p0) {
+        t.visitChildren(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -178949,8 +179344,9 @@ BridgedClass _createRenderSliverFixedExtentBoxAdaptorBridge() {
         final callbackRaw = positional[0];
         t.invokeLayoutCallback<$flutter_59.Constraints>((
           $flutter_59.Constraints p0,
-        ) {
+        ) async {
           D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -179254,8 +179650,9 @@ BridgedClass _createRenderSliverFixedExtentBoxAdaptorBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) {
+        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -180764,8 +181161,9 @@ BridgedClass _createRenderSliverFixedExtentListBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_59.RenderObject p0) {
+        t.visitChildren(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -180894,8 +181292,9 @@ BridgedClass _createRenderSliverFixedExtentListBridge() {
         final callbackRaw = positional[0];
         t.invokeLayoutCallback<$flutter_59.Constraints>((
           $flutter_59.Constraints p0,
-        ) {
+        ) async {
           D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -181186,8 +181585,9 @@ BridgedClass _createRenderSliverFixedExtentListBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) {
+        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -182684,8 +183084,9 @@ BridgedClass _createRenderSliverVariedExtentListBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_59.RenderObject p0) {
+        t.visitChildren(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -182814,8 +183215,9 @@ BridgedClass _createRenderSliverVariedExtentListBridge() {
         final callbackRaw = positional[0];
         t.invokeLayoutCallback<$flutter_59.Constraints>((
           $flutter_59.Constraints p0,
-        ) {
+        ) async {
           D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -183106,8 +183508,9 @@ BridgedClass _createRenderSliverVariedExtentListBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) {
+        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -185399,8 +185802,9 @@ BridgedClass _createRenderSliverGridBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_59.RenderObject p0) {
+        t.visitChildren(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -185527,8 +185931,9 @@ BridgedClass _createRenderSliverGridBridge() {
         final callbackRaw = positional[0];
         t.invokeLayoutCallback<$flutter_59.Constraints>((
           $flutter_59.Constraints p0,
-        ) {
+        ) async {
           D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -185812,8 +186217,9 @@ BridgedClass _createRenderSliverGridBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) {
+        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -187086,8 +187492,9 @@ BridgedClass _createRenderSliverCrossAxisGroupBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_59.RenderObject p0) {
+        t.visitChildren(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -187214,8 +187621,9 @@ BridgedClass _createRenderSliverCrossAxisGroupBridge() {
         final callbackRaw = positional[0];
         t.invokeLayoutCallback<$flutter_59.Constraints>((
           $flutter_59.Constraints p0,
-        ) {
+        ) async {
           D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -187499,8 +187907,9 @@ BridgedClass _createRenderSliverCrossAxisGroupBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) {
+        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -188541,8 +188950,9 @@ BridgedClass _createRenderSliverMainAxisGroupBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_59.RenderObject p0) {
+        t.visitChildren(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -188669,8 +189079,9 @@ BridgedClass _createRenderSliverMainAxisGroupBridge() {
         final callbackRaw = positional[0];
         t.invokeLayoutCallback<$flutter_59.Constraints>((
           $flutter_59.Constraints p0,
-        ) {
+        ) async {
           D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -188954,8 +189365,9 @@ BridgedClass _createRenderSliverMainAxisGroupBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) {
+        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -190024,8 +190436,9 @@ BridgedClass _createRenderSliverListBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_59.RenderObject p0) {
+        t.visitChildren(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -190152,8 +190565,9 @@ BridgedClass _createRenderSliverListBridge() {
         final callbackRaw = positional[0];
         t.invokeLayoutCallback<$flutter_59.Constraints>((
           $flutter_59.Constraints p0,
-        ) {
+        ) async {
           D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -190437,8 +190851,9 @@ BridgedClass _createRenderSliverListBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) {
+        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -192046,8 +192461,9 @@ BridgedClass _createRenderSliverMultiBoxAdaptorBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_59.RenderObject p0) {
+        t.visitChildren(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -192176,8 +192592,9 @@ BridgedClass _createRenderSliverMultiBoxAdaptorBridge() {
         final callbackRaw = positional[0];
         t.invokeLayoutCallback<$flutter_59.Constraints>((
           $flutter_59.Constraints p0,
-        ) {
+        ) async {
           D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -192468,8 +192885,9 @@ BridgedClass _createRenderSliverMultiBoxAdaptorBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) {
+        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -194085,8 +194503,9 @@ BridgedClass _createRenderSliverWithKeepAliveMixinBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_59.RenderObject p0) {
+        t.visitChildren(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -194189,8 +194608,9 @@ BridgedClass _createRenderSliverWithKeepAliveMixinBridge() {
         final callbackRaw = positional[0];
         t.invokeLayoutCallback<$flutter_59.Constraints>((
           $flutter_59.Constraints p0,
-        ) {
+        ) async {
           D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -194439,8 +194859,9 @@ BridgedClass _createRenderSliverWithKeepAliveMixinBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) {
+        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -195134,8 +195555,9 @@ BridgedClass _createRenderSliverEdgeInsetsPaddingBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_59.RenderObject p0) {
+        t.visitChildren(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -195264,8 +195686,9 @@ BridgedClass _createRenderSliverEdgeInsetsPaddingBridge() {
         final callbackRaw = positional[0];
         t.invokeLayoutCallback<$flutter_59.Constraints>((
           $flutter_59.Constraints p0,
-        ) {
+        ) async {
           D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -195556,8 +195979,9 @@ BridgedClass _createRenderSliverEdgeInsetsPaddingBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) {
+        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -196549,8 +196973,9 @@ BridgedClass _createRenderSliverPaddingBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_59.RenderObject p0) {
+        t.visitChildren(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -196677,8 +197102,9 @@ BridgedClass _createRenderSliverPaddingBridge() {
         final callbackRaw = positional[0];
         t.invokeLayoutCallback<$flutter_59.Constraints>((
           $flutter_59.Constraints p0,
-        ) {
+        ) async {
           D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -196962,8 +197388,9 @@ BridgedClass _createRenderSliverPaddingBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) {
+        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -198033,8 +198460,9 @@ BridgedClass _createRenderSliverPersistentHeaderBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_59.RenderObject p0) {
+        t.visitChildren(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -198163,8 +198591,9 @@ BridgedClass _createRenderSliverPersistentHeaderBridge() {
         final callbackRaw = positional[0];
         t.invokeLayoutCallback<$flutter_59.Constraints>((
           $flutter_59.Constraints p0,
-        ) {
+        ) async {
           D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -198455,8 +198884,9 @@ BridgedClass _createRenderSliverPersistentHeaderBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) {
+        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -199522,8 +199952,9 @@ BridgedClass _createRenderSliverScrollingPersistentHeaderBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_59.RenderObject p0) {
+        t.visitChildren(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -199660,8 +200091,9 @@ BridgedClass _createRenderSliverScrollingPersistentHeaderBridge() {
         final callbackRaw = positional[0];
         t.invokeLayoutCallback<$flutter_59.Constraints>((
           $flutter_59.Constraints p0,
-        ) {
+        ) async {
           D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -199958,8 +200390,9 @@ BridgedClass _createRenderSliverScrollingPersistentHeaderBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) {
+        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -201078,8 +201511,9 @@ BridgedClass _createRenderSliverPinnedPersistentHeaderBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_59.RenderObject p0) {
+        t.visitChildren(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -201218,8 +201652,9 @@ BridgedClass _createRenderSliverPinnedPersistentHeaderBridge() {
         final callbackRaw = positional[0];
         t.invokeLayoutCallback<$flutter_59.Constraints>((
           $flutter_59.Constraints p0,
-        ) {
+        ) async {
           D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -201523,8 +201958,9 @@ BridgedClass _createRenderSliverPinnedPersistentHeaderBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) {
+        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -202723,8 +203159,9 @@ BridgedClass _createRenderSliverFloatingPersistentHeaderBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_59.RenderObject p0) {
+        t.visitChildren(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -202861,8 +203298,9 @@ BridgedClass _createRenderSliverFloatingPersistentHeaderBridge() {
         final callbackRaw = positional[0];
         t.invokeLayoutCallback<$flutter_59.Constraints>((
           $flutter_59.Constraints p0,
-        ) {
+        ) async {
           D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -203159,8 +203597,9 @@ BridgedClass _createRenderSliverFloatingPersistentHeaderBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) {
+        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -204318,8 +204757,9 @@ BridgedClass _createRenderSliverFloatingPinnedPersistentHeaderBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_59.RenderObject p0) {
+        t.visitChildren(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -204446,8 +204886,9 @@ BridgedClass _createRenderSliverFloatingPinnedPersistentHeaderBridge() {
         final callbackRaw = positional[0];
         t.invokeLayoutCallback<$flutter_59.Constraints>((
           $flutter_59.Constraints p0,
-        ) {
+        ) async {
           D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -204731,8 +205172,9 @@ BridgedClass _createRenderSliverFloatingPinnedPersistentHeaderBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) {
+        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -206157,8 +206599,9 @@ BridgedClass _createRenderTreeSliverBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_59.RenderObject p0) {
+        t.visitChildren(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -206285,8 +206728,9 @@ BridgedClass _createRenderTreeSliverBridge() {
         final callbackRaw = positional[0];
         t.invokeLayoutCallback<$flutter_59.Constraints>((
           $flutter_59.Constraints p0,
-        ) {
+        ) async {
           D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -206570,8 +207014,9 @@ BridgedClass _createRenderTreeSliverBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) {
+        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -208470,8 +208915,9 @@ BridgedClass _createRenderStackBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_59.RenderObject p0) {
+        t.visitChildren(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -208598,8 +209044,9 @@ BridgedClass _createRenderStackBridge() {
         final callbackRaw = positional[0];
         t.invokeLayoutCallback<$flutter_59.Constraints>((
           $flutter_59.Constraints p0,
-        ) {
+        ) async {
           D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -208883,8 +209330,9 @@ BridgedClass _createRenderStackBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) {
+        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -210491,8 +210939,9 @@ BridgedClass _createRenderIndexedStackBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_59.RenderObject p0) {
+        t.visitChildren(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -210619,8 +211068,9 @@ BridgedClass _createRenderIndexedStackBridge() {
         final callbackRaw = positional[0];
         t.invokeLayoutCallback<$flutter_59.Constraints>((
           $flutter_59.Constraints p0,
-        ) {
+        ) async {
           D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -210904,8 +211354,9 @@ BridgedClass _createRenderIndexedStackBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) {
+        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -213298,8 +213749,9 @@ BridgedClass _createRenderTableBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_59.RenderObject p0) {
+        t.visitChildren(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -213426,8 +213878,9 @@ BridgedClass _createRenderTableBridge() {
         final callbackRaw = positional[0];
         t.invokeLayoutCallback<$flutter_59.Constraints>((
           $flutter_59.Constraints p0,
-        ) {
+        ) async {
           D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -213711,8 +214164,9 @@ BridgedClass _createRenderTableBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) {
+        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -215192,8 +215646,9 @@ BridgedClass _createTextureBoxBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_59.RenderObject p0) {
+        t.visitChildren(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -215320,8 +215775,9 @@ BridgedClass _createTextureBoxBridge() {
         final callbackRaw = positional[0];
         t.invokeLayoutCallback<$flutter_59.Constraints>((
           $flutter_59.Constraints p0,
-        ) {
+        ) async {
           D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -215605,8 +216061,9 @@ BridgedClass _createTextureBoxBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) {
+        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -217199,8 +217656,9 @@ BridgedClass _createRenderViewBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_59.RenderObject p0) {
+        t.visitChildren(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -217327,8 +217785,9 @@ BridgedClass _createRenderViewBridge() {
         final callbackRaw = positional[0];
         t.invokeLayoutCallback<$flutter_59.Constraints>((
           $flutter_59.Constraints p0,
-        ) {
+        ) async {
           D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -217612,8 +218071,9 @@ BridgedClass _createRenderViewBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) {
+        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -217905,8 +218365,9 @@ BridgedClass _createRenderViewBridge() {
               $flutter_59.PaintingContext p0,
               Offset p1,
               $flutter_84.RenderView p2,
-            ) {
+            ) async {
               D4.callInterpreterCallback(visitor!, callbackRaw, [p0, p1, p2]);
+              await Future.delayed(const Duration(milliseconds: 1));
             };
         return $flutter_84.RenderView.debugAddPaintCallback(callback);
       },
@@ -217923,8 +218384,9 @@ BridgedClass _createRenderViewBridge() {
               $flutter_59.PaintingContext p0,
               Offset p1,
               $flutter_84.RenderView p2,
-            ) {
+            ) async {
               D4.callInterpreterCallback(visitor!, callbackRaw, [p0, p1, p2]);
+              await Future.delayed(const Duration(milliseconds: 1));
             };
         return $flutter_84.RenderView.debugRemovePaintCallback(callback);
       },
@@ -218427,8 +218889,9 @@ BridgedClass _createRenderAbstractViewportBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_59.RenderObject p0) {
+        t.visitChildren(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -218555,8 +219018,9 @@ BridgedClass _createRenderAbstractViewportBridge() {
         final callbackRaw = positional[0];
         t.invokeLayoutCallback<$flutter_59.Constraints>((
           $flutter_59.Constraints p0,
-        ) {
+        ) async {
           D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -218840,8 +219304,9 @@ BridgedClass _createRenderAbstractViewportBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) {
+        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -219801,8 +220266,9 @@ BridgedClass _createRenderViewportBaseBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_59.RenderObject p0) {
+        t.visitChildren(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -219929,8 +220395,9 @@ BridgedClass _createRenderViewportBaseBridge() {
         final callbackRaw = positional[0];
         t.invokeLayoutCallback<$flutter_59.Constraints>((
           $flutter_59.Constraints p0,
-        ) {
+        ) async {
           D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -220214,8 +220681,9 @@ BridgedClass _createRenderViewportBaseBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) {
+        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -221947,8 +222415,9 @@ BridgedClass _createRenderViewportBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_59.RenderObject p0) {
+        t.visitChildren(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -222075,8 +222544,9 @@ BridgedClass _createRenderViewportBridge() {
         final callbackRaw = positional[0];
         t.invokeLayoutCallback<$flutter_59.Constraints>((
           $flutter_59.Constraints p0,
-        ) {
+        ) async {
           D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -222360,8 +222830,9 @@ BridgedClass _createRenderViewportBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) {
+        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -224170,8 +224641,9 @@ BridgedClass _createRenderShrinkWrappingViewportBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_59.RenderObject p0) {
+        t.visitChildren(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -224300,8 +224772,9 @@ BridgedClass _createRenderShrinkWrappingViewportBridge() {
         final callbackRaw = positional[0];
         t.invokeLayoutCallback<$flutter_59.Constraints>((
           $flutter_59.Constraints p0,
-        ) {
+        ) async {
           D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -224592,8 +225065,9 @@ BridgedClass _createRenderShrinkWrappingViewportBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) {
+        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -226004,8 +226478,9 @@ BridgedClass _createViewportOffsetBridge() {
           );
         }
         final listenerRaw = positional[0];
-        t.addListener(() {
+        t.addListener(() async {
           D4.callInterpreterCallback(visitor!, listenerRaw, []);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -226021,8 +226496,9 @@ BridgedClass _createViewportOffsetBridge() {
           );
         }
         final listenerRaw = positional[0];
-        t.removeListener(() {
+        t.removeListener(() async {
           D4.callInterpreterCallback(visitor!, listenerRaw, []);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -226554,8 +227030,9 @@ BridgedClass _createRenderWrapBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_59.RenderObject p0) {
+        t.visitChildren(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -226682,8 +227159,9 @@ BridgedClass _createRenderWrapBridge() {
         final callbackRaw = positional[0];
         t.invokeLayoutCallback<$flutter_59.Constraints>((
           $flutter_59.Constraints p0,
-        ) {
+        ) async {
           D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -226967,8 +227445,9 @@ BridgedClass _createRenderWrapBridge() {
           );
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) {
+        t.visitChildrenForSemantics(($flutter_59.RenderObject p0) async {
           D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },

@@ -1,6 +1,6 @@
 // D4rt Bridge - Generated file, do not edit
 // Sources: 5 files
-// Generated: 2026-12-07T04:32:48.284635 by tom_d4rt_generator 1.72.0
+// Generated: 2026-12-09T21:45:35.252375 by tom_d4rt_generator 1.76.0
 
 // ignore_for_file: unused_import, deprecated_member_use, prefer_function_declarations_over_variables, implementation_imports, sort_child_properties_last, non_constant_identifier_names, avoid_function_literals_in_foreach_calls, invalid_use_of_protected_member, unnecessary_non_null_assertion, invalid_use_of_visible_for_testing_member, unnecessary_cast, unused_local_variable, no_leading_underscores_for_local_identifiers, prefer_is_empty, unnecessary_question_mark, unreachable_switch_case, unintended_html_in_doc_comment, empty_constructor_bodies, prefer_const_constructors_in_immutables, prefer_final_fields, unused_field, must_call_super, no_logic_in_create_state, use_key_in_widget_constructors, annotate_overrides, non_const_argument_for_const_parameter, unnecessary_import
 
@@ -745,8 +745,9 @@ BridgedClass _createSchedulerBindingBridge() {
           );
         }
         final callbackRaw = positional[0];
-        t.addTimingsCallback((List<FrameTiming> p0) {
+        t.addTimingsCallback((List<FrameTiming> p0) async {
           D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -762,8 +763,9 @@ BridgedClass _createSchedulerBindingBridge() {
           );
         }
         final callbackRaw = positional[0];
-        t.removeTimingsCallback((List<FrameTiming> p0) {
+        t.removeTimingsCallback((List<FrameTiming> p0) async {
           D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -870,8 +872,9 @@ BridgedClass _createSchedulerBindingBridge() {
           true,
         );
         return t.scheduleFrameCallback(
-          (Duration p0) {
+          (Duration p0) async {
             D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+            await Future.delayed(const Duration(milliseconds: 1));
           },
           rescheduling: rescheduling,
           scheduleNewFrame: scheduleNewFrame,
@@ -954,8 +957,9 @@ BridgedClass _createSchedulerBindingBridge() {
           );
         }
         final callbackRaw = positional[0];
-        t.addPersistentFrameCallback((Duration p0) {
+        t.addPersistentFrameCallback((Duration p0) async {
           D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -976,8 +980,9 @@ BridgedClass _createSchedulerBindingBridge() {
           'debugLabel',
           'callback',
         );
-        t.addPostFrameCallback((Duration p0) {
+        t.addPostFrameCallback((Duration p0) async {
           D4.callInterpreterCallback(visitor!, callbackRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         }, debugLabel: debugLabel);
         return null;
       },
@@ -1447,8 +1452,9 @@ BridgedClass _createTickerBridge() {
         }
         final onTickRaw = positional[0];
         final debugLabel = D4.getOptionalNamedArg<String?>(named, 'debugLabel');
-        return $flutter_8.Ticker((Duration p0) {
+        return $flutter_8.Ticker((Duration p0) async {
           D4.callInterpreterCallback(visitor!, onTickRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         }, debugLabel: debugLabel);
       },
     },

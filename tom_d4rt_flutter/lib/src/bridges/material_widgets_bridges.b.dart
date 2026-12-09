@@ -1,6 +1,6 @@
 // D4rt Bridge - Generated file, do not edit
 // Sources: 243 files
-// Generated: 2026-12-09T20:42:03.116134 by tom_d4rt_generator 1.75.0
+// Generated: 2026-12-09T21:46:29.577098 by tom_d4rt_generator 1.76.0
 
 // ignore_for_file: unused_import, deprecated_member_use, prefer_function_declarations_over_variables, implementation_imports, sort_child_properties_last, non_constant_identifier_names, avoid_function_literals_in_foreach_calls, invalid_use_of_protected_member, unnecessary_non_null_assertion, invalid_use_of_visible_for_testing_member, unnecessary_cast, unused_local_variable, no_leading_underscores_for_local_identifiers, prefer_is_empty, unnecessary_question_mark, unreachable_switch_case, unintended_html_in_doc_comment, empty_constructor_bodies, prefer_const_constructors_in_immutables, prefer_final_fields, unused_field, must_call_super, no_logic_in_create_state, use_key_in_widget_constructors, annotate_overrides, non_const_argument_for_const_parameter, unnecessary_import
 
@@ -9376,12 +9376,13 @@ class FlutterMaterialBridge {
         final onDatePickerModeChangeRaw = named['onDatePickerModeChange'];
         final onDatePickerModeChange = onDatePickerModeChangeRaw == null
             ? null
-            : ($flutter_66.DatePickerEntryMode p0) {
+            : ($flutter_66.DatePickerEntryMode p0) async {
                 D4.callInterpreterCallback(
                   visitor!,
                   onDatePickerModeChangeRaw,
                   [p0],
                 );
+                await Future.delayed(const Duration(milliseconds: 1));
               };
         final switchToInputEntryModeIcon = D4
             .getOptionalNamedArg<$flutter_277.Icon?>(
@@ -10064,10 +10065,11 @@ class FlutterMaterialBridge {
         final onEntryModeChangedRaw = named['onEntryModeChanged'];
         final onEntryModeChanged = onEntryModeChangedRaw == null
             ? null
-            : ($flutter_192.TimePickerEntryMode p0) {
+            : ($flutter_192.TimePickerEntryMode p0) async {
                 D4.callInterpreterCallback(visitor!, onEntryModeChangedRaw, [
                   p0,
                 ]);
+                await Future.delayed(const Duration(milliseconds: 1));
               };
         final anchorPoint = D4.getOptionalNamedArg<Offset?>(
           named,
@@ -10503,8 +10505,9 @@ class FlutterMaterialBridge {
         final onErrorRaw = named['onError'];
         final onError = onErrorRaw == null
             ? null
-            : (Object p0, StackTrace? p1) {
+            : (Object p0, StackTrace? p1) async {
                 D4.callInterpreterCallback(visitor!, onErrorRaw, [p0, p1]);
+                await Future.delayed(const Duration(milliseconds: 1));
               };
         return $flutter_280.precacheImage(
           provider,
@@ -12196,8 +12199,9 @@ BridgedClass _createBackButtonBridge() {
           style: style,
           onPressed: onPressedRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(visitor!, onPressedRaw, []);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
         );
       },
@@ -12683,8 +12687,9 @@ BridgedClass _createCloseButtonBridge() {
           color: color,
           onPressed: onPressedRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(visitor!, onPressedRaw, []);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           style: style,
         );
@@ -13175,8 +13180,9 @@ BridgedClass _createDrawerButtonBridge() {
           style: style,
           onPressed: onPressedRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(visitor!, onPressedRaw, []);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
         );
       },
@@ -13667,8 +13673,9 @@ BridgedClass _createEndDrawerButtonBridge() {
           style: style,
           onPressed: onPressedRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(visitor!, onPressedRaw, []);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
         );
       },
@@ -14153,8 +14160,9 @@ BridgedClass _createActionChipBridge() {
           labelPadding: labelPadding,
           onPressed: onPressedRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(visitor!, onPressedRaw, []);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           pressElevation: pressElevation,
           tooltip: tooltip,
@@ -14289,8 +14297,9 @@ BridgedClass _createActionChipBridge() {
           labelPadding: labelPadding,
           onPressed: onPressedRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(visitor!, onPressedRaw, []);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           pressElevation: pressElevation,
           tooltip: tooltip,
@@ -15263,43 +15272,51 @@ BridgedClass _createAdaptiveTextSelectionToolbarBridge() {
           clipboardStatus: clipboardStatus,
           onCopy: onCopyRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(visitor!, onCopyRaw, []);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onCut: onCutRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(visitor!, onCutRaw, []);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onPaste: onPasteRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(visitor!, onPasteRaw, []);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onSelectAll: onSelectAllRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(visitor!, onSelectAllRaw, []);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onLookUp: onLookUpRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(visitor!, onLookUpRaw, []);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onSearchWeb: onSearchWebRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(visitor!, onSearchWebRaw, []);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onShare: onShareRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(visitor!, onShareRaw, []);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onLiveTextInput: onLiveTextInputRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(visitor!, onLiveTextInputRaw, []);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           anchors: anchors,
         );
@@ -15351,16 +15368,19 @@ BridgedClass _createAdaptiveTextSelectionToolbarBridge() {
             );
         return $flutter_26.AdaptiveTextSelectionToolbar.selectable(
           key: key,
-          onCopy: () {
+          onCopy: () async {
             D4.callInterpreterCallback(visitor!, onCopyRaw, []);
+            await Future.delayed(const Duration(milliseconds: 1));
           },
-          onSelectAll: () {
+          onSelectAll: () async {
             D4.callInterpreterCallback(visitor!, onSelectAllRaw, []);
+            await Future.delayed(const Duration(milliseconds: 1));
           },
           onShare: onShareRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(visitor!, onShareRaw, []);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           selectionGeometry: selectionGeometry,
           anchors: anchors,
@@ -21064,8 +21084,9 @@ BridgedClass _createAutocompleteBridge() {
             focusNode: focusNode,
             onSelected: onSelectedRaw == null
                 ? null
-                : (Object p0) {
+                : (Object p0) async {
                     D4.callInterpreterCallback(visitor!, onSelectedRaw, [p0]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             optionsMaxHeight: optionsMaxHeight,
             optionsViewBuilder: optionsViewBuilderRaw == null
@@ -21130,8 +21151,9 @@ BridgedClass _createAutocompleteBridge() {
             focusNode: focusNode,
             onSelected: onSelectedRaw == null
                 ? null
-                : (Object p0) {
+                : (Object p0) async {
                     D4.callInterpreterCallback(visitor!, onSelectedRaw, [p0]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             optionsMaxHeight: optionsMaxHeight,
             optionsViewBuilder: optionsViewBuilderRaw == null
@@ -21211,8 +21233,9 @@ BridgedClass _createAutocompleteBridge() {
             focusNode: focusNode,
             onSelected: onSelectedRaw == null
                 ? null
-                : (Object p0) {
+                : (Object p0) async {
                     D4.callInterpreterCallback(visitor!, onSelectedRaw, [p0]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             optionsMaxHeight: optionsMaxHeight,
             optionsViewBuilder: optionsViewBuilderRaw == null
@@ -21303,8 +21326,9 @@ BridgedClass _createAutocompleteBridge() {
             focusNode: focusNode,
             onSelected: onSelectedRaw == null
                 ? null
-                : (Object p0) {
+                : (Object p0) async {
                     D4.callInterpreterCallback(visitor!, onSelectedRaw, [p0]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             optionsMaxHeight: optionsMaxHeight,
             optionsViewBuilder: optionsViewBuilderRaw == null
@@ -22418,8 +22442,9 @@ BridgedClass _createMaterialBannerBridge() {
           animation: animation,
           onVisible: onVisibleRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(visitor!, onVisibleRaw, []);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           minActionBarHeight: minActionBarHeight,
         );
@@ -24230,8 +24255,9 @@ BridgedClass _createBottomNavigationBarBridge() {
           items: items,
           onTap: onTapRaw == null
               ? null
-              : (int p0) {
+              : (int p0) async {
                   D4.callInterpreterCallback(visitor!, onTapRaw, [p0]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           currentIndex: currentIndex,
           elevation: elevation,
@@ -25280,18 +25306,23 @@ BridgedClass _createBottomSheetBridge() {
           dragHandleSize: dragHandleSize,
           onDragStart: onDragStartRaw == null
               ? null
-              : ($flutter_14.DragStartDetails p0) {
+              : ($flutter_14.DragStartDetails p0) async {
                   D4.callInterpreterCallback(visitor!, onDragStartRaw, [p0]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onDragEnd: onDragEndRaw == null
               ? null
-              : ($flutter_14.DragEndDetails p0, {required bool isClosing}) {
+              : (
+                  $flutter_14.DragEndDetails p0, {
+                  required bool isClosing,
+                }) async {
                   D4.callInterpreterCallback(
                     visitor!,
                     onDragEndRaw,
                     [p0],
                     {'isClosing': isClosing},
                   );
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           backgroundColor: backgroundColor,
           shadowColor: shadowColor,
@@ -25299,8 +25330,9 @@ BridgedClass _createBottomSheetBridge() {
           shape: shape,
           clipBehavior: clipBehavior,
           constraints: constraints,
-          onClosing: () {
+          onClosing: () async {
             D4.callInterpreterCallback(visitor!, onClosingRaw, []);
+            await Future.delayed(const Duration(milliseconds: 1));
           },
           builder:
               (($flutter_275.BuildContext p0) {
@@ -26461,8 +26493,9 @@ BridgedClass _createModalBottomSheetRouteBridge() {
           );
         }
         final fnRaw = positional[0];
-        t.setState(() {
+        t.setState(() async {
           D4.callInterpreterCallback(visitor!, fnRaw, []);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -27260,22 +27293,25 @@ BridgedClass _createRawMaterialButtonBridge() {
             key: key,
             onPressed: onPressedRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(visitor!, onPressedRaw, []);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onLongPress: onLongPressRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(visitor!, onLongPressRaw, []);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onHighlightChanged: onHighlightChangedRaw == null
                 ? null
-                : (bool p0) {
+                : (bool p0) async {
                     D4.callInterpreterCallback(
                       visitor!,
                       onHighlightChangedRaw,
                       [p0],
                     );
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             mouseCursor: mouseCursor,
             textStyle: textStyle,
@@ -27311,22 +27347,25 @@ BridgedClass _createRawMaterialButtonBridge() {
             key: key,
             onPressed: onPressedRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(visitor!, onPressedRaw, []);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onLongPress: onLongPressRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(visitor!, onLongPressRaw, []);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onHighlightChanged: onHighlightChangedRaw == null
                 ? null
-                : (bool p0) {
+                : (bool p0) async {
                     D4.callInterpreterCallback(
                       visitor!,
                       onHighlightChangedRaw,
                       [p0],
                     );
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             mouseCursor: mouseCursor,
             textStyle: textStyle,
@@ -29932,17 +29971,19 @@ BridgedClass _createCalendarDatePickerBridge() {
           firstDate: firstDate,
           lastDate: lastDate,
           currentDate: currentDate,
-          onDateChanged: (DateTime p0) {
+          onDateChanged: (DateTime p0) async {
             D4.callInterpreterCallback(visitor!, onDateChangedRaw, [p0]);
+            await Future.delayed(const Duration(milliseconds: 1));
           },
           onDisplayedMonthChanged: onDisplayedMonthChangedRaw == null
               ? null
-              : (DateTime p0) {
+              : (DateTime p0) async {
                   D4.callInterpreterCallback(
                     visitor!,
                     onDisplayedMonthChangedRaw,
                     [p0],
                   );
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           initialCalendarMode: initialCalendarMode,
           selectableDayPredicate: selectableDayPredicateRaw == null
@@ -30255,8 +30296,9 @@ BridgedClass _createYearPickerBridge() {
           lastDate: lastDate,
           initialDate: initialDate,
           selectedDate: selectedDate,
-          onChanged: (DateTime p0) {
+          onChanged: (DateTime p0) async {
             D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]);
+            await Future.delayed(const Duration(milliseconds: 1));
           },
           dragStartBehavior: dragStartBehavior,
           calendarDelegate: calendarDelegate,
@@ -31413,8 +31455,9 @@ BridgedClass _createCarouselViewBridge() {
           reverse: reverse,
           onTap: onTapRaw == null
               ? null
-              : (int p0) {
+              : (int p0) async {
                   D4.callInterpreterCallback(visitor!, onTapRaw, [p0]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           enableSplash: enableSplash,
           infinite: infinite,
@@ -31422,8 +31465,9 @@ BridgedClass _createCarouselViewBridge() {
           children: children,
           onIndexChanged: onIndexChangedRaw == null
               ? null
-              : (int p0) {
+              : (int p0) async {
                   D4.callInterpreterCallback(visitor!, onIndexChangedRaw, [p0]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
         );
       },
@@ -31527,8 +31571,9 @@ BridgedClass _createCarouselViewBridge() {
           consumeMaxWeight: consumeMaxWeight,
           onTap: onTapRaw == null
               ? null
-              : (int p0) {
+              : (int p0) async {
                   D4.callInterpreterCallback(visitor!, onTapRaw, [p0]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           enableSplash: enableSplash,
           infinite: infinite,
@@ -31536,8 +31581,9 @@ BridgedClass _createCarouselViewBridge() {
           children: children,
           onIndexChanged: onIndexChangedRaw == null
               ? null
-              : (int p0) {
+              : (int p0) async {
                   D4.callInterpreterCallback(visitor!, onIndexChangedRaw, [p0]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
         );
       },
@@ -31629,8 +31675,9 @@ BridgedClass _createCarouselViewBridge() {
           reverse: reverse,
           onTap: onTapRaw == null
               ? null
-              : (int p0) {
+              : (int p0) async {
                   D4.callInterpreterCallback(visitor!, onTapRaw, [p0]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           enableSplash: enableSplash,
           itemExtent: itemExtent,
@@ -31655,8 +31702,9 @@ BridgedClass _createCarouselViewBridge() {
           itemCount: itemCount,
           onIndexChanged: onIndexChangedRaw == null
               ? null
-              : (int p0) {
+              : (int p0) async {
                   D4.callInterpreterCallback(visitor!, onIndexChangedRaw, [p0]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           infinite: infinite,
         );
@@ -31759,8 +31807,9 @@ BridgedClass _createCarouselViewBridge() {
           consumeMaxWeight: consumeMaxWeight,
           onTap: onTapRaw == null
               ? null
-              : (int p0) {
+              : (int p0) async {
                   D4.callInterpreterCallback(visitor!, onTapRaw, [p0]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           enableSplash: enableSplash,
           flexWeights: flexWeights,
@@ -31785,8 +31834,9 @@ BridgedClass _createCarouselViewBridge() {
           itemCount: itemCount,
           onIndexChanged: onIndexChangedRaw == null
               ? null
-              : (int p0) {
+              : (int p0) async {
                   D4.callInterpreterCallback(visitor!, onIndexChangedRaw, [p0]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           infinite: infinite,
         );
@@ -32594,8 +32644,9 @@ BridgedClass _createCarouselControllerBridge() {
           );
         }
         final listenerRaw = positional[0];
-        t.addListener(() {
+        t.addListener(() async {
           D4.callInterpreterCallback(visitor!, listenerRaw, []);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -32611,8 +32662,9 @@ BridgedClass _createCarouselControllerBridge() {
           );
         }
         final listenerRaw = positional[0];
-        t.removeListener(() {
+        t.removeListener(() async {
           D4.callInterpreterCallback(visitor!, listenerRaw, []);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -33271,8 +33323,9 @@ BridgedClass _createCheckboxBridge() {
           tristate: tristate,
           onChanged: onChangedRaw == null
               ? null
-              : (bool? p0) {
+              : (bool? p0) async {
                   D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           mouseCursor: mouseCursor,
           activeColor: activeColor,
@@ -33373,8 +33426,9 @@ BridgedClass _createCheckboxBridge() {
           tristate: tristate,
           onChanged: onChangedRaw == null
               ? null
-              : (bool? p0) {
+              : (bool? p0) async {
                   D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           mouseCursor: mouseCursor,
           activeColor: activeColor,
@@ -33773,8 +33827,9 @@ BridgedClass _createCheckboxListTileBridge() {
           value: value,
           onChanged: onChangedRaw == null
               ? null
-              : (bool? p0) {
+              : (bool? p0) async {
                   D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           mouseCursor: mouseCursor,
           activeColor: activeColor,
@@ -33806,8 +33861,9 @@ BridgedClass _createCheckboxListTileBridge() {
           selectedTileColor: selectedTileColor,
           onFocusChange: onFocusChangeRaw == null
               ? null
-              : (bool p0) {
+              : (bool p0) async {
                   D4.callInterpreterCallback(visitor!, onFocusChangeRaw, [p0]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           enableFeedback: enableFeedback,
           horizontalTitleGap: horizontalTitleGap,
@@ -33984,8 +34040,9 @@ BridgedClass _createCheckboxListTileBridge() {
           value: value,
           onChanged: onChangedRaw == null
               ? null
-              : (bool? p0) {
+              : (bool? p0) async {
                   D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           mouseCursor: mouseCursor,
           activeColor: activeColor,
@@ -34017,8 +34074,9 @@ BridgedClass _createCheckboxListTileBridge() {
           selectedTileColor: selectedTileColor,
           onFocusChange: onFocusChangeRaw == null
               ? null
-              : (bool p0) {
+              : (bool p0) async {
                   D4.callInterpreterCallback(visitor!, onFocusChangeRaw, [p0]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           enableFeedback: enableFeedback,
           horizontalTitleGap: horizontalTitleGap,
@@ -35548,8 +35606,9 @@ BridgedClass _createChipBridge() {
           deleteIcon: deleteIcon,
           onDeleted: onDeletedRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(visitor!, onDeletedRaw, []);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           deleteIconColor: deleteIconColor,
           deleteButtonTooltipMessage: deleteButtonTooltipMessage,
@@ -35984,20 +36043,23 @@ BridgedClass _createRawChipBridge() {
           deleteIcon: deleteIcon,
           onDeleted: onDeletedRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(visitor!, onDeletedRaw, []);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           deleteIconColor: deleteIconColor,
           deleteButtonTooltipMessage: deleteButtonTooltipMessage,
           onPressed: onPressedRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(visitor!, onPressedRaw, []);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onSelected: onSelectedRaw == null
               ? null
-              : (bool p0) {
+              : (bool p0) async {
                   D4.callInterpreterCallback(visitor!, onSelectedRaw, [p0]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           pressElevation: pressElevation,
           tapEnabled: tapEnabled,
@@ -37145,8 +37207,9 @@ BridgedClass _createChoiceChipBridge() {
           labelPadding: labelPadding,
           onSelected: onSelectedRaw == null
               ? null
-              : (bool p0) {
+              : (bool p0) async {
                   D4.callInterpreterCallback(visitor!, onSelectedRaw, [p0]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           pressElevation: pressElevation,
           selected: selected,
@@ -37314,8 +37377,9 @@ BridgedClass _createChoiceChipBridge() {
           labelPadding: labelPadding,
           onSelected: onSelectedRaw == null
               ? null
-              : (bool p0) {
+              : (bool p0) async {
                   D4.callInterpreterCallback(visitor!, onSelectedRaw, [p0]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           pressElevation: pressElevation,
           selected: selected,
@@ -37690,21 +37754,23 @@ BridgedClass _createCircleAvatarBridge() {
           foregroundImage: foregroundImage,
           onBackgroundImageError: onBackgroundImageErrorRaw == null
               ? null
-              : (Object p0, StackTrace? p1) {
+              : (Object p0, StackTrace? p1) async {
                   D4.callInterpreterCallback(
                     visitor!,
                     onBackgroundImageErrorRaw,
                     [p0, p1],
                   );
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onForegroundImageError: onForegroundImageErrorRaw == null
               ? null
-              : (Object p0, StackTrace? p1) {
+              : (Object p0, StackTrace? p1) async {
                   D4.callInterpreterCallback(
                     visitor!,
                     onForegroundImageErrorRaw,
                     [p0, p1],
                   );
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           foregroundColor: foregroundColor,
           radius: radius,
@@ -40940,8 +41006,9 @@ BridgedClass _createDataColumnBridge() {
           numeric: numeric,
           onSort: onSortRaw == null
               ? null
-              : (int p0, bool p1) {
+              : (int p0, bool p1) async {
                   D4.callInterpreterCallback(visitor!, onSortRaw, [p0, p1]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           mouseCursor: mouseCursor,
           headingRowAlignment: headingRowAlignment,
@@ -41028,20 +41095,23 @@ BridgedClass _createDataRowBridge() {
           selected: selected,
           onSelectChanged: onSelectChangedRaw == null
               ? null
-              : (bool? p0) {
+              : (bool? p0) async {
                   D4.callInterpreterCallback(visitor!, onSelectChangedRaw, [
                     p0,
                   ]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onLongPress: onLongPressRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(visitor!, onLongPressRaw, []);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onHover: onHoverRaw == null
               ? null
-              : (bool p0) {
+              : (bool p0) async {
                   D4.callInterpreterCallback(visitor!, onHoverRaw, [p0]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           color: color,
           mouseCursor: mouseCursor,
@@ -41081,20 +41151,23 @@ BridgedClass _createDataRowBridge() {
           selected: selected,
           onSelectChanged: onSelectChangedRaw == null
               ? null
-              : (bool? p0) {
+              : (bool? p0) async {
                   D4.callInterpreterCallback(visitor!, onSelectChangedRaw, [
                     p0,
                   ]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onLongPress: onLongPressRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(visitor!, onLongPressRaw, []);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onHover: onHoverRaw == null
               ? null
-              : (bool p0) {
+              : (bool p0) async {
                   D4.callInterpreterCallback(visitor!, onHoverRaw, [p0]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           color: color,
           mouseCursor: mouseCursor,
@@ -41178,28 +41251,33 @@ BridgedClass _createDataCellBridge() {
           showEditIcon: showEditIcon,
           onTap: onTapRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(visitor!, onTapRaw, []);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onLongPress: onLongPressRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(visitor!, onLongPressRaw, []);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onTapDown: onTapDownRaw == null
               ? null
-              : ($flutter_20.TapDownDetails p0) {
+              : ($flutter_20.TapDownDetails p0) async {
                   D4.callInterpreterCallback(visitor!, onTapDownRaw, [p0]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onDoubleTap: onDoubleTapRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(visitor!, onDoubleTapRaw, []);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onTapCancel: onTapCancelRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(visitor!, onTapCancelRaw, []);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
         );
       },
@@ -41364,8 +41442,9 @@ BridgedClass _createDataTableBridge() {
           sortAscending: sortAscending,
           onSelectAll: onSelectAllRaw == null
               ? null
-              : (bool? p0) {
+              : (bool? p0) async {
                   D4.callInterpreterCallback(visitor!, onSelectAllRaw, [p0]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           decoration: decoration,
           dataRowColor: dataRowColor,
@@ -41650,42 +41729,49 @@ BridgedClass _createTableRowInkWellBridge() {
           child: child,
           onTap: onTapRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(visitor!, onTapRaw, []);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onDoubleTap: onDoubleTapRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(visitor!, onDoubleTapRaw, []);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onLongPress: onLongPressRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(visitor!, onLongPressRaw, []);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onHighlightChanged: onHighlightChangedRaw == null
               ? null
-              : (bool p0) {
+              : (bool p0) async {
                   D4.callInterpreterCallback(visitor!, onHighlightChangedRaw, [
                     p0,
                   ]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onHover: onHoverRaw == null
               ? null
-              : (bool p0) {
+              : (bool p0) async {
                   D4.callInterpreterCallback(visitor!, onHoverRaw, [p0]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onSecondaryTap: onSecondaryTapRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(visitor!, onSecondaryTapRaw, []);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onSecondaryTapDown: onSecondaryTapDownRaw == null
               ? null
-              : ($flutter_20.TapDownDetails p0) {
+              : ($flutter_20.TapDownDetails p0) async {
                   D4.callInterpreterCallback(visitor!, onSecondaryTapDownRaw, [
                     p0,
                   ]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           overlayColor: overlayColor,
           mouseCursor: mouseCursor,
@@ -42196,8 +42282,9 @@ BridgedClass _createDataTableSourceBridge() {
           );
         }
         final listenerRaw = positional[0];
-        t.addListener(() {
+        t.addListener(() async {
           D4.callInterpreterCallback(visitor!, listenerRaw, []);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -42213,8 +42300,9 @@ BridgedClass _createDataTableSourceBridge() {
           );
         }
         final listenerRaw = positional[0];
-        t.removeListener(() {
+        t.removeListener(() async {
           D4.callInterpreterCallback(visitor!, listenerRaw, []);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -44155,12 +44243,13 @@ BridgedClass _createDatePickerDialogBridge() {
           restorationId: restorationId,
           onDatePickerModeChange: onDatePickerModeChangeRaw == null
               ? null
-              : ($flutter_66.DatePickerEntryMode p0) {
+              : ($flutter_66.DatePickerEntryMode p0) async {
                   D4.callInterpreterCallback(
                     visitor!,
                     onDatePickerModeChangeRaw,
                     [p0],
                   );
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           switchToInputEntryModeIcon: switchToInputEntryModeIcon,
           switchToCalendarEntryModeIcon: switchToCalendarEntryModeIcon,
@@ -46141,8 +46230,9 @@ BridgedClass _createDesktopTextSelectionControlsBridge() {
           textLineHeight,
           onTapRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(visitor!, onTapRaw, []);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
         );
       },
@@ -46635,8 +46725,9 @@ BridgedClass _createDesktopTextSelectionToolbarButtonBridge() {
           key: key,
           onPressed: onPressedRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(visitor!, onPressedRaw, []);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           child: child,
         );
@@ -46664,8 +46755,9 @@ BridgedClass _createDesktopTextSelectionToolbarButtonBridge() {
           context: context,
           onPressed: onPressedRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(visitor!, onPressedRaw, []);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           text: text,
         );
@@ -48515,8 +48607,9 @@ BridgedClass _createSimpleDialogOptionBridge() {
           key: key,
           onPressed: onPressedRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(visitor!, onPressedRaw, []);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           padding: padding,
           child: child,
@@ -49630,8 +49723,9 @@ BridgedClass _createDialogRouteBridge() {
           );
         }
         final fnRaw = positional[0];
-        t.setState(() {
+        t.setState(() async {
           D4.callInterpreterCallback(visitor!, fnRaw, []);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -51949,8 +52043,9 @@ BridgedClass _createDrawerControllerBridge() {
           isDrawerOpen: isDrawerOpen,
           drawerCallback: drawerCallbackRaw == null
               ? null
-              : (bool p0) {
+              : (bool p0) async {
                   D4.callInterpreterCallback(visitor!, drawerCallbackRaw, [p0]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           dragStartBehavior: dragStartBehavior,
           scrimColor: scrimColor,
@@ -52297,8 +52392,9 @@ BridgedClass _createDrawerControllerStateBridge() {
           );
         }
         final fnRaw = positional[0];
-        t.setState(() {
+        t.setState(() async {
           D4.callInterpreterCallback(visitor!, fnRaw, []);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -52423,8 +52519,9 @@ BridgedClass _createDrawerControllerStateBridge() {
           );
         }
         final onTickRaw = positional[0];
-        return t.createTicker((Duration p0) {
+        return t.createTicker((Duration p0) async {
           D4.callInterpreterCallback(visitor!, onTickRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
       },
     },
@@ -53249,8 +53346,9 @@ BridgedClass _createDropdownMenuItemBridge() {
           key: key,
           onTap: onTapRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(visitor!, onTapRaw, []);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           value: value,
           enabled: enabled,
@@ -53841,13 +53939,15 @@ BridgedClass _createDropdownButtonBridge() {
             disabledHint: disabledHint,
             onChanged: onChangedRaw == null
                 ? null
-                : (dynamic p0) {
+                : (dynamic p0) async {
                     D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onTap: onTapRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(visitor!, onTapRaw, []);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             elevation: elevation,
             style: style,
@@ -53902,13 +54002,15 @@ BridgedClass _createDropdownButtonBridge() {
             disabledHint: disabledHint,
             onChanged: onChangedRaw == null
                 ? null
-                : (dynamic p0) {
+                : (dynamic p0) async {
                     D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onTap: onTapRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(visitor!, onTapRaw, []);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             elevation: elevation,
             style: style,
@@ -54397,13 +54499,15 @@ BridgedClass _createDropdownButtonFormFieldBridge() {
           disabledHint: disabledHint,
           onChanged: onChangedRaw == null
               ? null
-              : (dynamic p0) {
+              : (dynamic p0) async {
                   D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onTap: onTapRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(visitor!, onTapRaw, []);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           elevation: elevation,
           style: style,
@@ -54421,8 +54525,9 @@ BridgedClass _createDropdownButtonFormFieldBridge() {
           decoration: decoration,
           onSaved: onSavedRaw == null
               ? null
-              : (dynamic p0) {
+              : (dynamic p0) async {
                   D4.callInterpreterCallback(visitor!, onSavedRaw, [p0]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           validator: validatorRaw == null
               ? null
@@ -55060,8 +55165,9 @@ BridgedClass _createDropdownMenuBridge() {
           initialSelection: initialSelection,
           onSelected: onSelectedRaw == null
               ? null
-              : (dynamic p0) {
+              : (dynamic p0) async {
                   D4.callInterpreterCallback(visitor!, onSelectedRaw, [p0]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           focusNode: focusNode,
           requestFocusOnTap: requestFocusOnTap,
@@ -55649,8 +55755,9 @@ BridgedClass _createDropdownMenuFormFieldBridge() {
           initialSelection: initialSelection,
           onSelected: onSelectedRaw == null
               ? null
-              : (dynamic p0) {
+              : (dynamic p0) async {
                   D4.callInterpreterCallback(visitor!, onSelectedRaw, [p0]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           focusNode: focusNode,
           requestFocusOnTap: requestFocusOnTap,
@@ -55698,8 +55805,9 @@ BridgedClass _createDropdownMenuFormFieldBridge() {
           restorationId: restorationId,
           onSaved: onSavedRaw == null
               ? null
-              : (dynamic p0) {
+              : (dynamic p0) async {
                   D4.callInterpreterCallback(visitor!, onSavedRaw, [p0]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           autovalidateMode: autovalidateMode,
           validator: validatorRaw == null
@@ -56532,23 +56640,27 @@ BridgedClass _createElevatedButtonBridge() {
           key: key,
           onPressed: onPressedRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(visitor!, onPressedRaw, []);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onLongPress: onLongPressRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(visitor!, onLongPressRaw, []);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onHover: onHoverRaw == null
               ? null
-              : (bool p0) {
+              : (bool p0) async {
                   D4.callInterpreterCallback(visitor!, onHoverRaw, [p0]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onFocusChange: onFocusChangeRaw == null
               ? null
-              : (bool p0) {
+              : (bool p0) async {
                   D4.callInterpreterCallback(visitor!, onFocusChangeRaw, [p0]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           style: style,
           focusNode: focusNode,
@@ -56610,23 +56722,27 @@ BridgedClass _createElevatedButtonBridge() {
           key: key,
           onPressed: onPressedRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(visitor!, onPressedRaw, []);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onLongPress: onLongPressRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(visitor!, onLongPressRaw, []);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onHover: onHoverRaw == null
               ? null
-              : (bool p0) {
+              : (bool p0) async {
                   D4.callInterpreterCallback(visitor!, onHoverRaw, [p0]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onFocusChange: onFocusChangeRaw == null
               ? null
-              : (bool p0) {
+              : (bool p0) async {
                   D4.callInterpreterCallback(visitor!, onFocusChangeRaw, [p0]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           style: style,
           focusNode: focusNode,
@@ -57646,8 +57762,9 @@ BridgedClass _createExpandIconBridge() {
           size: size,
           onPressed: onPressedRaw == null
               ? null
-              : (bool p0) {
+              : (bool p0) async {
                   D4.callInterpreterCallback(visitor!, onPressedRaw, [p0]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           padding: padding,
           color: color,
@@ -58149,11 +58266,12 @@ BridgedClass _createExpansionPanelListBridge() {
             children: children,
             expansionCallback: expansionCallbackRaw == null
                 ? null
-                : (int p0, bool p1) {
+                : (int p0, bool p1) async {
                     D4.callInterpreterCallback(visitor!, expansionCallbackRaw, [
                       p0,
                       p1,
                     ]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             dividerColor: dividerColor,
             elevation: elevation,
@@ -58173,11 +58291,12 @@ BridgedClass _createExpansionPanelListBridge() {
             children: children,
             expansionCallback: expansionCallbackRaw == null
                 ? null
-                : (int p0, bool p1) {
+                : (int p0, bool p1) async {
                     D4.callInterpreterCallback(visitor!, expansionCallbackRaw, [
                       p0,
                       p1,
                     ]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             dividerColor: dividerColor,
             elevation: elevation,
@@ -58199,11 +58318,12 @@ BridgedClass _createExpansionPanelListBridge() {
             children: children,
             expansionCallback: expansionCallbackRaw == null
                 ? null
-                : (int p0, bool p1) {
+                : (int p0, bool p1) async {
                     D4.callInterpreterCallback(visitor!, expansionCallbackRaw, [
                       p0,
                       p1,
                     ]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             dividerColor: dividerColor,
             elevation: elevation,
@@ -58230,11 +58350,12 @@ BridgedClass _createExpansionPanelListBridge() {
             children: children,
             expansionCallback: expansionCallbackRaw == null
                 ? null
-                : (int p0, bool p1) {
+                : (int p0, bool p1) async {
                     D4.callInterpreterCallback(visitor!, expansionCallbackRaw, [
                       p0,
                       p1,
                     ]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             dividerColor: dividerColor,
             elevation: elevation,
@@ -58287,11 +58408,12 @@ BridgedClass _createExpansionPanelListBridge() {
             children: children,
             expansionCallback: expansionCallbackRaw == null
                 ? null
-                : (int p0, bool p1) {
+                : (int p0, bool p1) async {
                     D4.callInterpreterCallback(visitor!, expansionCallbackRaw, [
                       p0,
                       p1,
                     ]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             initialOpenPanelValue: initialOpenPanelValue,
             dividerColor: dividerColor,
@@ -58312,11 +58434,12 @@ BridgedClass _createExpansionPanelListBridge() {
             children: children,
             expansionCallback: expansionCallbackRaw == null
                 ? null
-                : (int p0, bool p1) {
+                : (int p0, bool p1) async {
                     D4.callInterpreterCallback(visitor!, expansionCallbackRaw, [
                       p0,
                       p1,
                     ]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             initialOpenPanelValue: initialOpenPanelValue,
             dividerColor: dividerColor,
@@ -58339,11 +58462,12 @@ BridgedClass _createExpansionPanelListBridge() {
             children: children,
             expansionCallback: expansionCallbackRaw == null
                 ? null
-                : (int p0, bool p1) {
+                : (int p0, bool p1) async {
                     D4.callInterpreterCallback(visitor!, expansionCallbackRaw, [
                       p0,
                       p1,
                     ]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             initialOpenPanelValue: initialOpenPanelValue,
             dividerColor: dividerColor,
@@ -58371,11 +58495,12 @@ BridgedClass _createExpansionPanelListBridge() {
             children: children,
             expansionCallback: expansionCallbackRaw == null
                 ? null
-                : (int p0, bool p1) {
+                : (int p0, bool p1) async {
                     D4.callInterpreterCallback(visitor!, expansionCallbackRaw, [
                       p0,
                       p1,
                     ]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             initialOpenPanelValue: initialOpenPanelValue,
             dividerColor: dividerColor,
@@ -58778,10 +58903,11 @@ BridgedClass _createExpansionTileBridge() {
           subtitle: subtitle,
           onExpansionChanged: onExpansionChangedRaw == null
               ? null
-              : (bool p0) {
+              : (bool p0) async {
                   D4.callInterpreterCallback(visitor!, onExpansionChangedRaw, [
                     p0,
                   ]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           children: children,
           trailing: trailing,
@@ -59781,23 +59907,27 @@ BridgedClass _createFilledButtonBridge() {
           key: key,
           onPressed: onPressedRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(visitor!, onPressedRaw, []);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onLongPress: onLongPressRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(visitor!, onLongPressRaw, []);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onHover: onHoverRaw == null
               ? null
-              : (bool p0) {
+              : (bool p0) async {
                   D4.callInterpreterCallback(visitor!, onHoverRaw, [p0]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onFocusChange: onFocusChangeRaw == null
               ? null
-              : (bool p0) {
+              : (bool p0) async {
                   D4.callInterpreterCallback(visitor!, onFocusChangeRaw, [p0]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           style: style,
           focusNode: focusNode,
@@ -59859,23 +59989,27 @@ BridgedClass _createFilledButtonBridge() {
           key: key,
           onPressed: onPressedRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(visitor!, onPressedRaw, []);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onLongPress: onLongPressRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(visitor!, onLongPressRaw, []);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onHover: onHoverRaw == null
               ? null
-              : (bool p0) {
+              : (bool p0) async {
                   D4.callInterpreterCallback(visitor!, onHoverRaw, [p0]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onFocusChange: onFocusChangeRaw == null
               ? null
-              : (bool p0) {
+              : (bool p0) async {
                   D4.callInterpreterCallback(visitor!, onFocusChangeRaw, [p0]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           style: style,
           focusNode: focusNode,
@@ -59930,23 +60064,27 @@ BridgedClass _createFilledButtonBridge() {
           key: key,
           onPressed: onPressedRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(visitor!, onPressedRaw, []);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onLongPress: onLongPressRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(visitor!, onLongPressRaw, []);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onHover: onHoverRaw == null
               ? null
-              : (bool p0) {
+              : (bool p0) async {
                   D4.callInterpreterCallback(visitor!, onHoverRaw, [p0]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onFocusChange: onFocusChangeRaw == null
               ? null
-              : (bool p0) {
+              : (bool p0) async {
                   D4.callInterpreterCallback(visitor!, onFocusChangeRaw, [p0]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           style: style,
           focusNode: focusNode,
@@ -60008,23 +60146,27 @@ BridgedClass _createFilledButtonBridge() {
           key: key,
           onPressed: onPressedRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(visitor!, onPressedRaw, []);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onLongPress: onLongPressRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(visitor!, onLongPressRaw, []);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onHover: onHoverRaw == null
               ? null
-              : (bool p0) {
+              : (bool p0) async {
                   D4.callInterpreterCallback(visitor!, onHoverRaw, [p0]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onFocusChange: onFocusChangeRaw == null
               ? null
-              : (bool p0) {
+              : (bool p0) async {
                   D4.callInterpreterCallback(visitor!, onFocusChangeRaw, [p0]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           style: style,
           focusNode: focusNode,
@@ -61046,14 +61188,16 @@ BridgedClass _createFilterChipBridge() {
           selected: selected,
           onSelected: onSelectedRaw == null
               ? null
-              : (bool p0) {
+              : (bool p0) async {
                   D4.callInterpreterCallback(visitor!, onSelectedRaw, [p0]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           deleteIcon: deleteIcon,
           onDeleted: onDeletedRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(visitor!, onDeletedRaw, []);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           deleteIconColor: deleteIconColor,
           deleteButtonTooltipMessage: deleteButtonTooltipMessage,
@@ -61247,14 +61391,16 @@ BridgedClass _createFilterChipBridge() {
           selected: selected,
           onSelected: onSelectedRaw == null
               ? null
-              : (bool p0) {
+              : (bool p0) async {
                   D4.callInterpreterCallback(visitor!, onSelectedRaw, [p0]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           deleteIcon: deleteIcon,
           onDeleted: onDeletedRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(visitor!, onDeletedRaw, []);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           deleteIconColor: deleteIconColor,
           deleteButtonTooltipMessage: deleteButtonTooltipMessage,
@@ -62321,8 +62467,9 @@ BridgedClass _createFloatingActionButtonBridge() {
             disabledElevation: disabledElevation,
             onPressed: onPressedRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(visitor!, onPressedRaw, []);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             mouseCursor: mouseCursor,
             mini: mini,
@@ -62357,8 +62504,9 @@ BridgedClass _createFloatingActionButtonBridge() {
             disabledElevation: disabledElevation,
             onPressed: onPressedRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(visitor!, onPressedRaw, []);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             mouseCursor: mouseCursor,
             mini: mini,
@@ -62468,8 +62616,9 @@ BridgedClass _createFloatingActionButtonBridge() {
             disabledElevation: disabledElevation,
             onPressed: onPressedRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(visitor!, onPressedRaw, []);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             mouseCursor: mouseCursor,
             shape: shape,
@@ -62502,8 +62651,9 @@ BridgedClass _createFloatingActionButtonBridge() {
             disabledElevation: disabledElevation,
             onPressed: onPressedRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(visitor!, onPressedRaw, []);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             mouseCursor: mouseCursor,
             shape: shape,
@@ -62611,8 +62761,9 @@ BridgedClass _createFloatingActionButtonBridge() {
             disabledElevation: disabledElevation,
             onPressed: onPressedRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(visitor!, onPressedRaw, []);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             mouseCursor: mouseCursor,
             shape: shape,
@@ -62645,8 +62796,9 @@ BridgedClass _createFloatingActionButtonBridge() {
             disabledElevation: disabledElevation,
             onPressed: onPressedRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(visitor!, onPressedRaw, []);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             mouseCursor: mouseCursor,
             shape: shape,
@@ -62777,8 +62929,9 @@ BridgedClass _createFloatingActionButtonBridge() {
             disabledElevation: disabledElevation,
             onPressed: onPressedRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(visitor!, onPressedRaw, []);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             mouseCursor: mouseCursor,
             shape: shape,
@@ -62816,8 +62969,9 @@ BridgedClass _createFloatingActionButtonBridge() {
             disabledElevation: disabledElevation,
             onPressed: onPressedRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(visitor!, onPressedRaw, []);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             mouseCursor: mouseCursor,
             shape: shape,
@@ -65565,18 +65719,21 @@ BridgedClass _createIconButtonBridge() {
           disabledColor: disabledColor,
           onPressed: onPressedRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(visitor!, onPressedRaw, []);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onHover: onHoverRaw == null
               ? null
-              : (bool p0) {
+              : (bool p0) async {
                   D4.callInterpreterCallback(visitor!, onHoverRaw, [p0]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onLongPress: onLongPressRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(visitor!, onLongPressRaw, []);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           mouseCursor: mouseCursor,
           focusNode: focusNode,
@@ -65693,18 +65850,21 @@ BridgedClass _createIconButtonBridge() {
           disabledColor: disabledColor,
           onPressed: onPressedRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(visitor!, onPressedRaw, []);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onHover: onHoverRaw == null
               ? null
-              : (bool p0) {
+              : (bool p0) async {
                   D4.callInterpreterCallback(visitor!, onHoverRaw, [p0]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onLongPress: onLongPressRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(visitor!, onLongPressRaw, []);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           mouseCursor: mouseCursor,
           focusNode: focusNode,
@@ -65821,18 +65981,21 @@ BridgedClass _createIconButtonBridge() {
           disabledColor: disabledColor,
           onPressed: onPressedRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(visitor!, onPressedRaw, []);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onHover: onHoverRaw == null
               ? null
-              : (bool p0) {
+              : (bool p0) async {
                   D4.callInterpreterCallback(visitor!, onHoverRaw, [p0]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onLongPress: onLongPressRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(visitor!, onLongPressRaw, []);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           mouseCursor: mouseCursor,
           focusNode: focusNode,
@@ -65949,18 +66112,21 @@ BridgedClass _createIconButtonBridge() {
           disabledColor: disabledColor,
           onPressed: onPressedRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(visitor!, onPressedRaw, []);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onHover: onHoverRaw == null
               ? null
-              : (bool p0) {
+              : (bool p0) async {
                   D4.callInterpreterCallback(visitor!, onHoverRaw, [p0]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onLongPress: onLongPressRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(visitor!, onLongPressRaw, []);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           mouseCursor: mouseCursor,
           focusNode: focusNode,
@@ -88974,11 +89140,12 @@ BridgedClass _createInkBridge() {
           image: image,
           onImageError: onImageErrorRaw == null
               ? null
-              : (Object p0, StackTrace? p1) {
+              : (Object p0, StackTrace? p1) async {
                   D4.callInterpreterCallback(visitor!, onImageErrorRaw, [
                     p0,
                     p1,
                   ]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           colorFilter: colorFilter,
           fit: fit,
@@ -89188,8 +89355,9 @@ BridgedClass _createInkDecorationBridge() {
           referenceBox: referenceBox,
           onRemoved: onRemovedRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(visitor!, onRemovedRaw, []);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
         );
       },
@@ -89389,8 +89557,9 @@ BridgedClass _createInkHighlightBridge() {
                       as Rect Function(),
             onRemoved: onRemovedRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(visitor!, onRemovedRaw, []);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
           );
         }
@@ -89426,8 +89595,9 @@ BridgedClass _createInkHighlightBridge() {
                       as Rect Function(),
             onRemoved: onRemovedRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(visitor!, onRemovedRaw, []);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             fadeDuration: fadeDuration,
           );
@@ -89727,8 +89897,9 @@ BridgedClass _createInkRippleBridge() {
           radius: radius,
           onRemoved: onRemovedRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(visitor!, onRemovedRaw, []);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
         );
       },
@@ -90006,8 +90177,9 @@ BridgedClass _createInkSparkleBridge() {
           radius: radius,
           onRemoved: onRemovedRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(visitor!, onRemovedRaw, []);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           turbulenceSeed: turbulenceSeed,
         );
@@ -90287,8 +90459,9 @@ BridgedClass _createInkSplashBridge() {
           radius: radius,
           onRemoved: onRemovedRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(visitor!, onRemovedRaw, []);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
         );
       },
@@ -90780,8 +90953,9 @@ BridgedClass _createInteractiveInkFeatureFactoryBridge() {
           radius: radius,
           onRemoved: onRemovedRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(visitor!, onRemovedRaw, []);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
         );
       },
@@ -90905,78 +91079,91 @@ BridgedClass _createInkResponseBridge() {
           child: child,
           onTap: onTapRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(visitor!, onTapRaw, []);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onTapDown: onTapDownRaw == null
               ? null
-              : ($flutter_20.TapDownDetails p0) {
+              : ($flutter_20.TapDownDetails p0) async {
                   D4.callInterpreterCallback(visitor!, onTapDownRaw, [p0]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onTapUp: onTapUpRaw == null
               ? null
-              : ($flutter_20.TapUpDetails p0) {
+              : ($flutter_20.TapUpDetails p0) async {
                   D4.callInterpreterCallback(visitor!, onTapUpRaw, [p0]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onTapCancel: onTapCancelRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(visitor!, onTapCancelRaw, []);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onDoubleTap: onDoubleTapRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(visitor!, onDoubleTapRaw, []);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onLongPress: onLongPressRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(visitor!, onLongPressRaw, []);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onLongPressUp: onLongPressUpRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(visitor!, onLongPressUpRaw, []);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onSecondaryTap: onSecondaryTapRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(visitor!, onSecondaryTapRaw, []);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onSecondaryTapUp: onSecondaryTapUpRaw == null
               ? null
-              : ($flutter_20.TapUpDetails p0) {
+              : ($flutter_20.TapUpDetails p0) async {
                   D4.callInterpreterCallback(visitor!, onSecondaryTapUpRaw, [
                     p0,
                   ]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onSecondaryTapDown: onSecondaryTapDownRaw == null
               ? null
-              : ($flutter_20.TapDownDetails p0) {
+              : ($flutter_20.TapDownDetails p0) async {
                   D4.callInterpreterCallback(visitor!, onSecondaryTapDownRaw, [
                     p0,
                   ]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onSecondaryTapCancel: onSecondaryTapCancelRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(
                     visitor!,
                     onSecondaryTapCancelRaw,
                     [],
                   );
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onHighlightChanged: onHighlightChangedRaw == null
               ? null
-              : (bool p0) {
+              : (bool p0) async {
                   D4.callInterpreterCallback(visitor!, onHighlightChangedRaw, [
                     p0,
                   ]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onHover: onHoverRaw == null
               ? null
-              : (bool p0) {
+              : (bool p0) async {
                   D4.callInterpreterCallback(visitor!, onHoverRaw, [p0]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           mouseCursor: mouseCursor,
           containedInkWell: containedInkWell,
@@ -90996,8 +91183,9 @@ BridgedClass _createInkResponseBridge() {
           canRequestFocus: canRequestFocus,
           onFocusChange: onFocusChangeRaw == null
               ? null
-              : (bool p0) {
+              : (bool p0) async {
                   D4.callInterpreterCallback(visitor!, onFocusChangeRaw, [p0]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           autofocus: autofocus,
           statesController: statesController,
@@ -91444,78 +91632,91 @@ BridgedClass _createInkWellBridge() {
           child: child,
           onTap: onTapRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(visitor!, onTapRaw, []);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onDoubleTap: onDoubleTapRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(visitor!, onDoubleTapRaw, []);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onLongPress: onLongPressRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(visitor!, onLongPressRaw, []);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onLongPressUp: onLongPressUpRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(visitor!, onLongPressUpRaw, []);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onTapDown: onTapDownRaw == null
               ? null
-              : ($flutter_20.TapDownDetails p0) {
+              : ($flutter_20.TapDownDetails p0) async {
                   D4.callInterpreterCallback(visitor!, onTapDownRaw, [p0]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onTapUp: onTapUpRaw == null
               ? null
-              : ($flutter_20.TapUpDetails p0) {
+              : ($flutter_20.TapUpDetails p0) async {
                   D4.callInterpreterCallback(visitor!, onTapUpRaw, [p0]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onTapCancel: onTapCancelRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(visitor!, onTapCancelRaw, []);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onSecondaryTap: onSecondaryTapRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(visitor!, onSecondaryTapRaw, []);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onSecondaryTapUp: onSecondaryTapUpRaw == null
               ? null
-              : ($flutter_20.TapUpDetails p0) {
+              : ($flutter_20.TapUpDetails p0) async {
                   D4.callInterpreterCallback(visitor!, onSecondaryTapUpRaw, [
                     p0,
                   ]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onSecondaryTapDown: onSecondaryTapDownRaw == null
               ? null
-              : ($flutter_20.TapDownDetails p0) {
+              : ($flutter_20.TapDownDetails p0) async {
                   D4.callInterpreterCallback(visitor!, onSecondaryTapDownRaw, [
                     p0,
                   ]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onSecondaryTapCancel: onSecondaryTapCancelRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(
                     visitor!,
                     onSecondaryTapCancelRaw,
                     [],
                   );
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onHighlightChanged: onHighlightChangedRaw == null
               ? null
-              : (bool p0) {
+              : (bool p0) async {
                   D4.callInterpreterCallback(visitor!, onHighlightChangedRaw, [
                     p0,
                   ]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onHover: onHoverRaw == null
               ? null
-              : (bool p0) {
+              : (bool p0) async {
                   D4.callInterpreterCallback(visitor!, onHoverRaw, [p0]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           mouseCursor: mouseCursor,
           focusColor: focusColor,
@@ -91533,8 +91734,9 @@ BridgedClass _createInkWellBridge() {
           canRequestFocus: canRequestFocus,
           onFocusChange: onFocusChangeRaw == null
               ? null
-              : (bool p0) {
+              : (bool p0) async {
                   D4.callInterpreterCallback(visitor!, onFocusChangeRaw, [p0]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           autofocus: autofocus,
           statesController: statesController,
@@ -93234,21 +93436,24 @@ BridgedClass _createInputChipBridge() {
           isEnabled: isEnabled,
           onSelected: onSelectedRaw == null
               ? null
-              : (bool p0) {
+              : (bool p0) async {
                   D4.callInterpreterCallback(visitor!, onSelectedRaw, [p0]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           deleteIcon: deleteIcon,
           onDeleted: onDeletedRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(visitor!, onDeletedRaw, []);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           deleteIconColor: deleteIconColor,
           deleteButtonTooltipMessage: deleteButtonTooltipMessage,
           onPressed: onPressedRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(visitor!, onPressedRaw, []);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           pressElevation: pressElevation,
           disabledColor: disabledColor,
@@ -93675,15 +93880,17 @@ BridgedClass _createInputDatePickerFormFieldBridge() {
           lastDate: lastDate,
           onDateSubmitted: onDateSubmittedRaw == null
               ? null
-              : (DateTime p0) {
+              : (DateTime p0) async {
                   D4.callInterpreterCallback(visitor!, onDateSubmittedRaw, [
                     p0,
                   ]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onDateSaved: onDateSavedRaw == null
               ? null
-              : (DateTime p0) {
+              : (DateTime p0) async {
                   D4.callInterpreterCallback(visitor!, onDateSavedRaw, [p0]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           selectableDayPredicate: selectableDayPredicateRaw == null
               ? null
@@ -97232,18 +97439,21 @@ BridgedClass _createListTileBridge() {
           enabled: enabled,
           onTap: onTapRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(visitor!, onTapRaw, []);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onLongPress: onLongPressRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(visitor!, onLongPressRaw, []);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onFocusChange: onFocusChangeRaw == null
               ? null
-              : (bool p0) {
+              : (bool p0) async {
                   D4.callInterpreterCallback(visitor!, onFocusChangeRaw, [p0]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           mouseCursor: mouseCursor,
           selected: selected,
@@ -99858,20 +100068,23 @@ BridgedClass _createMaterialButtonBridge() {
           key: key,
           onPressed: onPressedRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(visitor!, onPressedRaw, []);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onLongPress: onLongPressRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(visitor!, onLongPressRaw, []);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onHighlightChanged: onHighlightChangedRaw == null
               ? null
-              : (bool p0) {
+              : (bool p0) async {
                   D4.callInterpreterCallback(visitor!, onHighlightChangedRaw, [
                     p0,
                   ]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           mouseCursor: mouseCursor,
           textTheme: textTheme,
@@ -103430,8 +103643,9 @@ BridgedClass _createMaterialStateMixinBridge() {
           );
         }
         final fnRaw = positional[0];
-        t.setState(() {
+        t.setState(() async {
           D4.callInterpreterCallback(visitor!, fnRaw, []);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -103545,8 +103759,9 @@ BridgedClass _createMaterialStateMixinBridge() {
           key,
           onChanged: onChangedRaw == null
               ? null
-              : (bool p0) {
+              : (bool p0) async {
                   D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
         );
       },
@@ -103744,25 +103959,28 @@ BridgedClass _createMenuAnchorBridge() {
           consumeOutsideTap: consumeOutsideTap,
           onOpen: onOpenRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(visitor!, onOpenRaw, []);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onClose: onCloseRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(visitor!, onCloseRaw, []);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           crossAxisUnconstrained: crossAxisUnconstrained,
           useRootOverlay: useRootOverlay,
           animated: animated,
           onAnimationStatusChanged: onAnimationStatusChangedRaw == null
               ? null
-              : ($flutter_1.AnimationStatus p0) {
+              : ($flutter_1.AnimationStatus p0) async {
                   D4.callInterpreterCallback(
                     visitor!,
                     onAnimationStatusChangedRaw,
                     [p0],
                   );
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           menuChildren: menuChildren,
           builder: builderRaw == null
@@ -104304,19 +104522,22 @@ BridgedClass _createMenuItemButtonBridge() {
           key: key,
           onPressed: onPressedRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(visitor!, onPressedRaw, []);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onHover: onHoverRaw == null
               ? null
-              : (bool p0) {
+              : (bool p0) async {
                   D4.callInterpreterCallback(visitor!, onHoverRaw, [p0]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           requestFocusOnHover: requestFocusOnHover,
           onFocusChange: onFocusChangeRaw == null
               ? null
-              : (bool p0) {
+              : (bool p0) async {
                   D4.callInterpreterCallback(visitor!, onFocusChangeRaw, [p0]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           focusNode: focusNode,
           autofocus: autofocus,
@@ -104803,18 +105024,21 @@ BridgedClass _createCheckboxMenuButtonBridge() {
           isError: isError,
           onChanged: onChangedRaw == null
               ? null
-              : (bool? p0) {
+              : (bool? p0) async {
                   D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onHover: onHoverRaw == null
               ? null
-              : (bool p0) {
+              : (bool p0) async {
                   D4.callInterpreterCallback(visitor!, onHoverRaw, [p0]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onFocusChange: onFocusChangeRaw == null
               ? null
-              : (bool p0) {
+              : (bool p0) async {
                   D4.callInterpreterCallback(visitor!, onFocusChangeRaw, [p0]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           focusNode: focusNode,
           shortcut: shortcut,
@@ -105187,19 +105411,22 @@ BridgedClass _createRadioMenuButtonBridge() {
           groupValue: groupValue,
           onChanged: onChangedRaw == null
               ? null
-              : (dynamic p0) {
+              : (dynamic p0) async {
                   D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           toggleable: toggleable,
           onHover: onHoverRaw == null
               ? null
-              : (bool p0) {
+              : (bool p0) async {
                   D4.callInterpreterCallback(visitor!, onHoverRaw, [p0]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onFocusChange: onFocusChangeRaw == null
               ? null
-              : (bool p0) {
+              : (bool p0) async {
                   D4.callInterpreterCallback(visitor!, onFocusChangeRaw, [p0]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           focusNode: focusNode,
           shortcut: shortcut,
@@ -105588,23 +105815,27 @@ BridgedClass _createSubmenuButtonBridge() {
           key: key,
           onHover: onHoverRaw == null
               ? null
-              : (bool p0) {
+              : (bool p0) async {
                   D4.callInterpreterCallback(visitor!, onHoverRaw, [p0]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onFocusChange: onFocusChangeRaw == null
               ? null
-              : (bool p0) {
+              : (bool p0) async {
                   D4.callInterpreterCallback(visitor!, onFocusChangeRaw, [p0]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onOpen: onOpenRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(visitor!, onOpenRaw, []);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onClose: onCloseRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(visitor!, onCloseRaw, []);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           controller: controller,
           style: style,
@@ -105621,12 +105852,13 @@ BridgedClass _createSubmenuButtonBridge() {
           animated: animated,
           onAnimationStatusChanged: onAnimationStatusChangedRaw == null
               ? null
-              : ($flutter_1.AnimationStatus p0) {
+              : ($flutter_1.AnimationStatus p0) async {
                   D4.callInterpreterCallback(
                     visitor!,
                     onAnimationStatusChangedRaw,
                     [p0],
                   );
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           menuChildren: menuChildren,
           child: child,
@@ -106068,8 +106300,9 @@ BridgedClass _createMenuAcceleratorCallbackBindingBridge() {
           key: key,
           onInvoke: onInvokeRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(visitor!, onInvokeRaw, []);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           hasSubmenu: hasSubmenu,
           child: child,
@@ -106571,8 +106804,9 @@ BridgedClass _createMenuAcceleratorLabelBridge() {
         final setIndexRaw = named['setIndex'];
         final setIndex = setIndexRaw == null
             ? null
-            : (int p0) {
+            : (int p0) async {
                 D4.callInterpreterCallback(visitor!, setIndexRaw, [p0]);
+                await Future.delayed(const Duration(milliseconds: 1));
               };
         return $flutter_121.MenuAcceleratorLabel.stripAcceleratorMarkers(
           label,
@@ -108671,12 +108905,13 @@ BridgedClass _createNavigationBarBridge() {
           destinations: destinations,
           onDestinationSelected: onDestinationSelectedRaw == null
               ? null
-              : (int p0) {
+              : (int p0) async {
                   D4.callInterpreterCallback(
                     visitor!,
                     onDestinationSelectedRaw,
                     [p0],
                   );
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           backgroundColor: backgroundColor,
           elevation: elevation,
@@ -110163,12 +110398,13 @@ BridgedClass _createNavigationDrawerBridge() {
           indicatorShape: indicatorShape,
           onDestinationSelected: onDestinationSelectedRaw == null
               ? null
-              : (int p0) {
+              : (int p0) async {
                   D4.callInterpreterCallback(
                     visitor!,
                     onDestinationSelectedRaw,
                     [p0],
                   );
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           selectedIndex: selectedIndex,
           tilePadding: tilePadding,
@@ -111370,12 +111606,13 @@ BridgedClass _createNavigationRailBridge() {
           selectedIndex: selectedIndex,
           onDestinationSelected: onDestinationSelectedRaw == null
               ? null
-              : (int p0) {
+              : (int p0) async {
                   D4.callInterpreterCallback(
                     visitor!,
                     onDestinationSelectedRaw,
                     [p0],
                   );
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           elevation: elevation,
           groupAlignment: groupAlignment,
@@ -112430,8 +112667,9 @@ BridgedClass _createNoSplashBridge() {
           color: color,
           onRemoved: onRemovedRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(visitor!, onRemovedRaw, []);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
         );
       },
@@ -112659,23 +112897,27 @@ BridgedClass _createOutlinedButtonBridge() {
           key: key,
           onPressed: onPressedRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(visitor!, onPressedRaw, []);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onLongPress: onLongPressRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(visitor!, onLongPressRaw, []);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onHover: onHoverRaw == null
               ? null
-              : (bool p0) {
+              : (bool p0) async {
                   D4.callInterpreterCallback(visitor!, onHoverRaw, [p0]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onFocusChange: onFocusChangeRaw == null
               ? null
-              : (bool p0) {
+              : (bool p0) async {
                   D4.callInterpreterCallback(visitor!, onFocusChangeRaw, [p0]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           style: style,
           focusNode: focusNode,
@@ -112736,23 +112978,27 @@ BridgedClass _createOutlinedButtonBridge() {
           key: key,
           onPressed: onPressedRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(visitor!, onPressedRaw, []);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onLongPress: onLongPressRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(visitor!, onLongPressRaw, []);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onHover: onHoverRaw == null
               ? null
-              : (bool p0) {
+              : (bool p0) async {
                   D4.callInterpreterCallback(visitor!, onHoverRaw, [p0]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onFocusChange: onFocusChangeRaw == null
               ? null
-              : (bool p0) {
+              : (bool p0) async {
                   D4.callInterpreterCallback(visitor!, onFocusChangeRaw, [p0]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           style: style,
           focusNode: focusNode,
@@ -114292,8 +114538,9 @@ BridgedClass _createMaterialPageRouteBridge() {
           );
         }
         final fnRaw = positional[0];
-        t.setState(() {
+        t.setState(() async {
           D4.callInterpreterCallback(visitor!, fnRaw, []);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -114662,8 +114909,9 @@ BridgedClass _createMaterialPageBridge() {
         }
         if (named.containsKey('onPopInvoked')) {
           final onPopInvokedRaw = named['onPopInvoked'];
-          final onPopInvoked = (bool p0, dynamic p1) {
+          final onPopInvoked = (bool p0, dynamic p1) async {
             D4.callInterpreterCallback(visitor!, onPopInvokedRaw, [p0, p1]);
+            await Future.delayed(const Duration(milliseconds: 1));
           };
           return $flutter_137.MaterialPage(
             child: child,
@@ -115402,8 +115650,9 @@ BridgedClass _createMaterialRouteTransitionMixinBridge() {
           );
         }
         final fnRaw = positional[0];
-        t.setState(() {
+        t.setState(() async {
           D4.callInterpreterCallback(visitor!, fnRaw, []);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -116294,8 +116543,9 @@ BridgedClass _createPaginatedDataTableBridge() {
             sortAscending: sortAscending,
             onSelectAll: onSelectAllRaw == null
                 ? null
-                : (bool? p0) {
+                : (bool? p0) async {
                     D4.callInterpreterCallback(visitor!, onSelectAllRaw, [p0]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             dataRowHeight: dataRowHeight,
             dataRowMinHeight: dataRowMinHeight,
@@ -116308,19 +116558,21 @@ BridgedClass _createPaginatedDataTableBridge() {
             initialFirstRowIndex: initialFirstRowIndex,
             onPageChanged: onPageChangedRaw == null
                 ? null
-                : (int p0) {
+                : (int p0) async {
                     D4.callInterpreterCallback(visitor!, onPageChangedRaw, [
                       p0,
                     ]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onRowsPerPageChanged: onRowsPerPageChangedRaw == null
                 ? null
-                : (int? p0) {
+                : (int? p0) async {
                     D4.callInterpreterCallback(
                       visitor!,
                       onRowsPerPageChangedRaw,
                       [p0],
                     );
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             dragStartBehavior: dragStartBehavior,
             arrowHeadColor: arrowHeadColor,
@@ -116349,8 +116601,9 @@ BridgedClass _createPaginatedDataTableBridge() {
             sortAscending: sortAscending,
             onSelectAll: onSelectAllRaw == null
                 ? null
-                : (bool? p0) {
+                : (bool? p0) async {
                     D4.callInterpreterCallback(visitor!, onSelectAllRaw, [p0]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             dataRowHeight: dataRowHeight,
             dataRowMinHeight: dataRowMinHeight,
@@ -116363,19 +116616,21 @@ BridgedClass _createPaginatedDataTableBridge() {
             initialFirstRowIndex: initialFirstRowIndex,
             onPageChanged: onPageChangedRaw == null
                 ? null
-                : (int p0) {
+                : (int p0) async {
                     D4.callInterpreterCallback(visitor!, onPageChangedRaw, [
                       p0,
                     ]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onRowsPerPageChanged: onRowsPerPageChangedRaw == null
                 ? null
-                : (int? p0) {
+                : (int? p0) async {
                     D4.callInterpreterCallback(
                       visitor!,
                       onRowsPerPageChangedRaw,
                       [p0],
                     );
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             dragStartBehavior: dragStartBehavior,
             arrowHeadColor: arrowHeadColor,
@@ -116404,8 +116659,9 @@ BridgedClass _createPaginatedDataTableBridge() {
             sortAscending: sortAscending,
             onSelectAll: onSelectAllRaw == null
                 ? null
-                : (bool? p0) {
+                : (bool? p0) async {
                     D4.callInterpreterCallback(visitor!, onSelectAllRaw, [p0]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             dataRowHeight: dataRowHeight,
             dataRowMinHeight: dataRowMinHeight,
@@ -116418,19 +116674,21 @@ BridgedClass _createPaginatedDataTableBridge() {
             initialFirstRowIndex: initialFirstRowIndex,
             onPageChanged: onPageChangedRaw == null
                 ? null
-                : (int p0) {
+                : (int p0) async {
                     D4.callInterpreterCallback(visitor!, onPageChangedRaw, [
                       p0,
                     ]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onRowsPerPageChanged: onRowsPerPageChangedRaw == null
                 ? null
-                : (int? p0) {
+                : (int? p0) async {
                     D4.callInterpreterCallback(
                       visitor!,
                       onRowsPerPageChangedRaw,
                       [p0],
                     );
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             dragStartBehavior: dragStartBehavior,
             arrowHeadColor: arrowHeadColor,
@@ -116464,8 +116722,9 @@ BridgedClass _createPaginatedDataTableBridge() {
             sortAscending: sortAscending,
             onSelectAll: onSelectAllRaw == null
                 ? null
-                : (bool? p0) {
+                : (bool? p0) async {
                     D4.callInterpreterCallback(visitor!, onSelectAllRaw, [p0]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             dataRowHeight: dataRowHeight,
             dataRowMinHeight: dataRowMinHeight,
@@ -116478,19 +116737,21 @@ BridgedClass _createPaginatedDataTableBridge() {
             initialFirstRowIndex: initialFirstRowIndex,
             onPageChanged: onPageChangedRaw == null
                 ? null
-                : (int p0) {
+                : (int p0) async {
                     D4.callInterpreterCallback(visitor!, onPageChangedRaw, [
                       p0,
                     ]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onRowsPerPageChanged: onRowsPerPageChangedRaw == null
                 ? null
-                : (int? p0) {
+                : (int? p0) async {
                     D4.callInterpreterCallback(
                       visitor!,
                       onRowsPerPageChangedRaw,
                       [p0],
                     );
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             dragStartBehavior: dragStartBehavior,
             arrowHeadColor: arrowHeadColor,
@@ -116962,8 +117223,9 @@ BridgedClass _createPaginatedDataTableStateBridge() {
           );
         }
         final fnRaw = positional[0];
-        t.setState(() {
+        t.setState(() async {
           D4.callInterpreterCallback(visitor!, fnRaw, []);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -117617,8 +117879,9 @@ BridgedClass _createPopupMenuItemBridge() {
             value: value,
             onTap: onTapRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(visitor!, onTapRaw, []);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             enabled: enabled,
             padding: padding,
@@ -117639,8 +117902,9 @@ BridgedClass _createPopupMenuItemBridge() {
             value: value,
             onTap: onTapRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(visitor!, onTapRaw, []);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             enabled: enabled,
             padding: padding,
@@ -117950,8 +118214,9 @@ BridgedClass _createPopupMenuItemStateBridge() {
           );
         }
         final fnRaw = positional[0];
-        t.setState(() {
+        t.setState(() async {
           D4.callInterpreterCallback(visitor!, fnRaw, []);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -118155,8 +118420,9 @@ BridgedClass _createCheckedPopupMenuItemBridge() {
             child: child,
             onTap: onTapRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(visitor!, onTapRaw, []);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
           );
         }
@@ -118177,8 +118443,9 @@ BridgedClass _createCheckedPopupMenuItemBridge() {
             child: child,
             onTap: onTapRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(visitor!, onTapRaw, []);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             height: height,
           );
@@ -118578,18 +118845,21 @@ BridgedClass _createPopupMenuButtonBridge() {
           initialValue: initialValue,
           onOpened: onOpenedRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(visitor!, onOpenedRaw, []);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onSelected: onSelectedRaw == null
               ? null
-              : (dynamic p0) {
+              : (dynamic p0) async {
                   D4.callInterpreterCallback(visitor!, onSelectedRaw, [p0]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onCanceled: onCanceledRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(visitor!, onCanceledRaw, []);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           tooltip: tooltip,
           elevation: elevation,
@@ -119081,8 +119351,9 @@ BridgedClass _createPopupMenuButtonStateBridge() {
           );
         }
         final fnRaw = positional[0];
-        t.setState(() {
+        t.setState(() async {
           D4.callInterpreterCallback(visitor!, fnRaw, []);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -122154,8 +122425,9 @@ BridgedClass _createRadioBridge() {
           groupValue: groupValue,
           onChanged: onChangedRaw == null
               ? null
-              : (dynamic p0) {
+              : (dynamic p0) async {
                   D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           mouseCursor: mouseCursor,
           toggleable: toggleable,
@@ -122260,8 +122532,9 @@ BridgedClass _createRadioBridge() {
           groupValue: groupValue,
           onChanged: onChangedRaw == null
               ? null
-              : (dynamic p0) {
+              : (dynamic p0) async {
                   D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           mouseCursor: mouseCursor,
           toggleable: toggleable,
@@ -122653,8 +122926,9 @@ BridgedClass _createRadioListTileBridge() {
           groupValue: groupValue,
           onChanged: onChangedRaw == null
               ? null
-              : (dynamic p0) {
+              : (dynamic p0) async {
                   D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           mouseCursor: mouseCursor,
           toggleable: toggleable,
@@ -122681,8 +122955,9 @@ BridgedClass _createRadioListTileBridge() {
           statesController: statesController,
           onFocusChange: onFocusChangeRaw == null
               ? null
-              : (bool p0) {
+              : (bool p0) async {
                   D4.callInterpreterCallback(visitor!, onFocusChangeRaw, [p0]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           enableFeedback: enableFeedback,
           horizontalTitleGap: horizontalTitleGap,
@@ -122859,8 +123134,9 @@ BridgedClass _createRadioListTileBridge() {
           groupValue: groupValue,
           onChanged: onChangedRaw == null
               ? null
-              : (dynamic p0) {
+              : (dynamic p0) async {
                   D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           mouseCursor: mouseCursor,
           toggleable: toggleable,
@@ -122887,8 +123163,9 @@ BridgedClass _createRadioListTileBridge() {
           statesController: statesController,
           onFocusChange: onFocusChangeRaw == null
               ? null
-              : (bool p0) {
+              : (bool p0) async {
                   D4.callInterpreterCallback(visitor!, onFocusChangeRaw, [p0]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           enableFeedback: enableFeedback,
           horizontalTitleGap: horizontalTitleGap,
@@ -123793,18 +124070,21 @@ BridgedClass _createRangeSliderBridge() {
           values: values,
           onChanged: onChangedRaw == null
               ? null
-              : ($flutter_149.RangeValues p0) {
+              : ($flutter_149.RangeValues p0) async {
                   D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onChangeStart: onChangeStartRaw == null
               ? null
-              : ($flutter_149.RangeValues p0) {
+              : ($flutter_149.RangeValues p0) async {
                   D4.callInterpreterCallback(visitor!, onChangeStartRaw, [p0]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onChangeEnd: onChangeEndRaw == null
               ? null
-              : ($flutter_149.RangeValues p0) {
+              : ($flutter_149.RangeValues p0) async {
                   D4.callInterpreterCallback(visitor!, onChangeEndRaw, [p0]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           min: min,
           max: max,
@@ -128516,10 +128796,11 @@ BridgedClass _createRefreshIndicatorBridge() {
                     as Future<void> Function(),
             onStatusChange: onStatusChangeRaw == null
                 ? null
-                : ($flutter_150.RefreshIndicatorStatus? p0) {
+                : ($flutter_150.RefreshIndicatorStatus? p0) async {
                     D4.callInterpreterCallback(visitor!, onStatusChangeRaw, [
                       p0,
                     ]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             semanticsLabel: semanticsLabel,
             semanticsValue: semanticsValue,
@@ -128551,10 +128832,11 @@ BridgedClass _createRefreshIndicatorBridge() {
                     as Future<void> Function(),
             onStatusChange: onStatusChangeRaw == null
                 ? null
-                : ($flutter_150.RefreshIndicatorStatus? p0) {
+                : ($flutter_150.RefreshIndicatorStatus? p0) async {
                     D4.callInterpreterCallback(visitor!, onStatusChangeRaw, [
                       p0,
                     ]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             semanticsLabel: semanticsLabel,
             semanticsValue: semanticsValue,
@@ -128914,8 +129196,9 @@ BridgedClass _createRefreshIndicatorStateBridge() {
           );
         }
         final fnRaw = positional[0];
-        t.setState(() {
+        t.setState(() async {
           D4.callInterpreterCallback(visitor!, fnRaw, []);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -129032,8 +129315,9 @@ BridgedClass _createRefreshIndicatorStateBridge() {
           );
         }
         final onTickRaw = positional[0];
-        return t.createTicker((Duration p0) {
+        return t.createTicker((Duration p0) async {
           D4.callInterpreterCallback(visitor!, onTickRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
       },
     },
@@ -129184,26 +129468,30 @@ BridgedClass _createReorderableListViewBridge() {
           children: children,
           onReorder: onReorderRaw == null
               ? null
-              : (int p0, int p1) {
+              : (int p0, int p1) async {
                   D4.callInterpreterCallback(visitor!, onReorderRaw, [p0, p1]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onReorderItem: onReorderItemRaw == null
               ? null
-              : (int p0, int p1) {
+              : (int p0, int p1) async {
                   D4.callInterpreterCallback(visitor!, onReorderItemRaw, [
                     p0,
                     p1,
                   ]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onReorderStart: onReorderStartRaw == null
               ? null
-              : (int p0) {
+              : (int p0) async {
                   D4.callInterpreterCallback(visitor!, onReorderStartRaw, [p0]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onReorderEnd: onReorderEndRaw == null
               ? null
-              : (int p0) {
+              : (int p0) async {
                   D4.callInterpreterCallback(visitor!, onReorderEndRaw, [p0]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           itemExtent: itemExtent,
           itemExtentBuilder: itemExtentBuilderRaw == null
@@ -129409,26 +129697,30 @@ BridgedClass _createReorderableListViewBridge() {
           itemCount: itemCount,
           onReorder: onReorderRaw == null
               ? null
-              : (int p0, int p1) {
+              : (int p0, int p1) async {
                   D4.callInterpreterCallback(visitor!, onReorderRaw, [p0, p1]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onReorderItem: onReorderItemRaw == null
               ? null
-              : (int p0, int p1) {
+              : (int p0, int p1) async {
                   D4.callInterpreterCallback(visitor!, onReorderItemRaw, [
                     p0,
                     p1,
                   ]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onReorderStart: onReorderStartRaw == null
               ? null
-              : (int p0) {
+              : (int p0) async {
                   D4.callInterpreterCallback(visitor!, onReorderStartRaw, [p0]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onReorderEnd: onReorderEndRaw == null
               ? null
-              : (int p0) {
+              : (int p0) async {
                   D4.callInterpreterCallback(visitor!, onReorderEndRaw, [p0]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           itemExtent: itemExtent,
           itemExtentBuilder: itemExtentBuilderRaw == null
@@ -130195,8 +130487,9 @@ BridgedClass _createScaffoldMessengerStateBridge() {
           );
         }
         final fnRaw = positional[0];
-        t.setState(() {
+        t.setState(() async {
           D4.callInterpreterCallback(visitor!, fnRaw, []);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -130415,8 +130708,9 @@ BridgedClass _createScaffoldMessengerStateBridge() {
           );
         }
         final onTickRaw = positional[0];
-        return t.createTicker((Duration p0) {
+        return t.createTicker((Duration p0) async {
           D4.callInterpreterCallback(visitor!, onTickRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
       },
     },
@@ -130828,20 +131122,22 @@ BridgedClass _createScaffoldBridge() {
             drawer: drawer,
             onDrawerChanged: onDrawerChangedRaw == null
                 ? null
-                : (bool p0) {
+                : (bool p0) async {
                     D4.callInterpreterCallback(visitor!, onDrawerChangedRaw, [
                       p0,
                     ]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             endDrawer: endDrawer,
             onEndDrawerChanged: onEndDrawerChangedRaw == null
                 ? null
-                : (bool p0) {
+                : (bool p0) async {
                     D4.callInterpreterCallback(
                       visitor!,
                       onEndDrawerChangedRaw,
                       [p0],
                     );
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             bottomNavigationBar: bottomNavigationBar,
             bottomSheet: bottomSheet,
@@ -130891,20 +131187,22 @@ BridgedClass _createScaffoldBridge() {
             drawer: drawer,
             onDrawerChanged: onDrawerChangedRaw == null
                 ? null
-                : (bool p0) {
+                : (bool p0) async {
                     D4.callInterpreterCallback(visitor!, onDrawerChangedRaw, [
                       p0,
                     ]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             endDrawer: endDrawer,
             onEndDrawerChanged: onEndDrawerChangedRaw == null
                 ? null
-                : (bool p0) {
+                : (bool p0) async {
                     D4.callInterpreterCallback(
                       visitor!,
                       onEndDrawerChangedRaw,
                       [p0],
                     );
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             bottomNavigationBar: bottomNavigationBar,
             bottomSheet: bottomSheet,
@@ -131331,8 +131629,9 @@ BridgedClass _createScaffoldStateBridge() {
           );
         }
         final fnRaw = positional[0];
-        t.setState(() {
+        t.setState(() async {
           D4.callInterpreterCallback(visitor!, fnRaw, []);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -131589,8 +131888,9 @@ BridgedClass _createScaffoldStateBridge() {
           );
         }
         final onTickRaw = positional[0];
-        return t.createTicker((Duration p0) {
+        return t.createTicker((Duration p0) async {
           D4.callInterpreterCallback(visitor!, onTickRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
       },
       'didToggleBucket': (visitor, target, positional, named, typeArgs) {
@@ -133269,25 +133569,29 @@ BridgedClass _createSearchAnchorBridge() {
           textCapitalization: textCapitalization,
           viewOnChanged: viewOnChangedRaw == null
               ? null
-              : (String p0) {
+              : (String p0) async {
                   D4.callInterpreterCallback(visitor!, viewOnChangedRaw, [p0]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           viewOnSubmitted: viewOnSubmittedRaw == null
               ? null
-              : (String p0) {
+              : (String p0) async {
                   D4.callInterpreterCallback(visitor!, viewOnSubmittedRaw, [
                     p0,
                   ]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           viewOnClose: viewOnCloseRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(visitor!, viewOnCloseRaw, []);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           viewOnOpen: viewOnOpenRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(visitor!, viewOnOpenRaw, []);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           builder:
               ((
@@ -133500,28 +133804,33 @@ BridgedClass _createSearchAnchorBridge() {
             barHintText: barHintText,
             onTap: onTapRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(visitor!, onTapRaw, []);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onSubmitted: onSubmittedRaw == null
                 ? null
-                : (String p0) {
+                : (String p0) async {
                     D4.callInterpreterCallback(visitor!, onSubmittedRaw, [p0]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onChanged: onChangedRaw == null
                 ? null
-                : (String p0) {
+                : (String p0) async {
                     D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onClose: onCloseRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(visitor!, onCloseRaw, []);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onOpen: onOpenRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(visitor!, onOpenRaw, []);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             barElevation: barElevation,
             barBackgroundColor: barBackgroundColor,
@@ -133610,28 +133919,33 @@ BridgedClass _createSearchAnchorBridge() {
             barHintText: barHintText,
             onTap: onTapRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(visitor!, onTapRaw, []);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onSubmitted: onSubmittedRaw == null
                 ? null
-                : (String p0) {
+                : (String p0) async {
                     D4.callInterpreterCallback(visitor!, onSubmittedRaw, [p0]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onChanged: onChangedRaw == null
                 ? null
-                : (String p0) {
+                : (String p0) async {
                     D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onClose: onCloseRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(visitor!, onCloseRaw, []);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onOpen: onOpenRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(visitor!, onOpenRaw, []);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             barElevation: barElevation,
             barBackgroundColor: barBackgroundColor,
@@ -133721,28 +134035,33 @@ BridgedClass _createSearchAnchorBridge() {
             barHintText: barHintText,
             onTap: onTapRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(visitor!, onTapRaw, []);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onSubmitted: onSubmittedRaw == null
                 ? null
-                : (String p0) {
+                : (String p0) async {
                     D4.callInterpreterCallback(visitor!, onSubmittedRaw, [p0]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onChanged: onChangedRaw == null
                 ? null
-                : (String p0) {
+                : (String p0) async {
                     D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onClose: onCloseRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(visitor!, onCloseRaw, []);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onOpen: onOpenRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(visitor!, onOpenRaw, []);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             barElevation: barElevation,
             barBackgroundColor: barBackgroundColor,
@@ -133838,28 +134157,33 @@ BridgedClass _createSearchAnchorBridge() {
             barHintText: barHintText,
             onTap: onTapRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(visitor!, onTapRaw, []);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onSubmitted: onSubmittedRaw == null
                 ? null
-                : (String p0) {
+                : (String p0) async {
                     D4.callInterpreterCallback(visitor!, onSubmittedRaw, [p0]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onChanged: onChangedRaw == null
                 ? null
-                : (String p0) {
+                : (String p0) async {
                     D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onClose: onCloseRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(visitor!, onCloseRaw, []);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onOpen: onOpenRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(visitor!, onOpenRaw, []);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             barElevation: barElevation,
             barBackgroundColor: barBackgroundColor,
@@ -133949,28 +134273,33 @@ BridgedClass _createSearchAnchorBridge() {
             barHintText: barHintText,
             onTap: onTapRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(visitor!, onTapRaw, []);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onSubmitted: onSubmittedRaw == null
                 ? null
-                : (String p0) {
+                : (String p0) async {
                     D4.callInterpreterCallback(visitor!, onSubmittedRaw, [p0]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onChanged: onChangedRaw == null
                 ? null
-                : (String p0) {
+                : (String p0) async {
                     D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onClose: onCloseRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(visitor!, onCloseRaw, []);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onOpen: onOpenRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(visitor!, onOpenRaw, []);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             barElevation: barElevation,
             barBackgroundColor: barBackgroundColor,
@@ -134065,28 +134394,33 @@ BridgedClass _createSearchAnchorBridge() {
             barHintText: barHintText,
             onTap: onTapRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(visitor!, onTapRaw, []);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onSubmitted: onSubmittedRaw == null
                 ? null
-                : (String p0) {
+                : (String p0) async {
                     D4.callInterpreterCallback(visitor!, onSubmittedRaw, [p0]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onChanged: onChangedRaw == null
                 ? null
-                : (String p0) {
+                : (String p0) async {
                     D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onClose: onCloseRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(visitor!, onCloseRaw, []);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onOpen: onOpenRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(visitor!, onOpenRaw, []);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             barElevation: barElevation,
             barBackgroundColor: barBackgroundColor,
@@ -134182,28 +134516,33 @@ BridgedClass _createSearchAnchorBridge() {
             barHintText: barHintText,
             onTap: onTapRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(visitor!, onTapRaw, []);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onSubmitted: onSubmittedRaw == null
                 ? null
-                : (String p0) {
+                : (String p0) async {
                     D4.callInterpreterCallback(visitor!, onSubmittedRaw, [p0]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onChanged: onChangedRaw == null
                 ? null
-                : (String p0) {
+                : (String p0) async {
                     D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onClose: onCloseRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(visitor!, onCloseRaw, []);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onOpen: onOpenRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(visitor!, onOpenRaw, []);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             barElevation: barElevation,
             barBackgroundColor: barBackgroundColor,
@@ -134305,28 +134644,33 @@ BridgedClass _createSearchAnchorBridge() {
             barHintText: barHintText,
             onTap: onTapRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(visitor!, onTapRaw, []);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onSubmitted: onSubmittedRaw == null
                 ? null
-                : (String p0) {
+                : (String p0) async {
                     D4.callInterpreterCallback(visitor!, onSubmittedRaw, [p0]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onChanged: onChangedRaw == null
                 ? null
-                : (String p0) {
+                : (String p0) async {
                     D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onClose: onCloseRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(visitor!, onCloseRaw, []);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onOpen: onOpenRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(visitor!, onOpenRaw, []);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             barElevation: barElevation,
             barBackgroundColor: barBackgroundColor,
@@ -134433,28 +134777,33 @@ BridgedClass _createSearchAnchorBridge() {
             barHintText: barHintText,
             onTap: onTapRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(visitor!, onTapRaw, []);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onSubmitted: onSubmittedRaw == null
                 ? null
-                : (String p0) {
+                : (String p0) async {
                     D4.callInterpreterCallback(visitor!, onSubmittedRaw, [p0]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onChanged: onChangedRaw == null
                 ? null
-                : (String p0) {
+                : (String p0) async {
                     D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onClose: onCloseRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(visitor!, onCloseRaw, []);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onOpen: onOpenRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(visitor!, onOpenRaw, []);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             barElevation: barElevation,
             barBackgroundColor: barBackgroundColor,
@@ -134565,28 +134914,33 @@ BridgedClass _createSearchAnchorBridge() {
             barHintText: barHintText,
             onTap: onTapRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(visitor!, onTapRaw, []);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onSubmitted: onSubmittedRaw == null
                 ? null
-                : (String p0) {
+                : (String p0) async {
                     D4.callInterpreterCallback(visitor!, onSubmittedRaw, [p0]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onChanged: onChangedRaw == null
                 ? null
-                : (String p0) {
+                : (String p0) async {
                     D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onClose: onCloseRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(visitor!, onCloseRaw, []);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onOpen: onOpenRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(visitor!, onOpenRaw, []);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             barElevation: barElevation,
             barBackgroundColor: barBackgroundColor,
@@ -134698,28 +135052,33 @@ BridgedClass _createSearchAnchorBridge() {
             barHintText: barHintText,
             onTap: onTapRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(visitor!, onTapRaw, []);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onSubmitted: onSubmittedRaw == null
                 ? null
-                : (String p0) {
+                : (String p0) async {
                     D4.callInterpreterCallback(visitor!, onSubmittedRaw, [p0]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onChanged: onChangedRaw == null
                 ? null
-                : (String p0) {
+                : (String p0) async {
                     D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onClose: onCloseRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(visitor!, onCloseRaw, []);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onOpen: onOpenRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(visitor!, onOpenRaw, []);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             barElevation: barElevation,
             barBackgroundColor: barBackgroundColor,
@@ -134837,28 +135196,33 @@ BridgedClass _createSearchAnchorBridge() {
             barHintText: barHintText,
             onTap: onTapRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(visitor!, onTapRaw, []);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onSubmitted: onSubmittedRaw == null
                 ? null
-                : (String p0) {
+                : (String p0) async {
                     D4.callInterpreterCallback(visitor!, onSubmittedRaw, [p0]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onChanged: onChangedRaw == null
                 ? null
-                : (String p0) {
+                : (String p0) async {
                     D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onClose: onCloseRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(visitor!, onCloseRaw, []);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onOpen: onOpenRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(visitor!, onOpenRaw, []);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             barElevation: barElevation,
             barBackgroundColor: barBackgroundColor,
@@ -134970,28 +135334,33 @@ BridgedClass _createSearchAnchorBridge() {
             barHintText: barHintText,
             onTap: onTapRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(visitor!, onTapRaw, []);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onSubmitted: onSubmittedRaw == null
                 ? null
-                : (String p0) {
+                : (String p0) async {
                     D4.callInterpreterCallback(visitor!, onSubmittedRaw, [p0]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onChanged: onChangedRaw == null
                 ? null
-                : (String p0) {
+                : (String p0) async {
                     D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onClose: onCloseRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(visitor!, onCloseRaw, []);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onOpen: onOpenRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(visitor!, onOpenRaw, []);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             barElevation: barElevation,
             barBackgroundColor: barBackgroundColor,
@@ -135108,28 +135477,33 @@ BridgedClass _createSearchAnchorBridge() {
             barHintText: barHintText,
             onTap: onTapRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(visitor!, onTapRaw, []);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onSubmitted: onSubmittedRaw == null
                 ? null
-                : (String p0) {
+                : (String p0) async {
                     D4.callInterpreterCallback(visitor!, onSubmittedRaw, [p0]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onChanged: onChangedRaw == null
                 ? null
-                : (String p0) {
+                : (String p0) async {
                     D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onClose: onCloseRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(visitor!, onCloseRaw, []);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onOpen: onOpenRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(visitor!, onOpenRaw, []);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             barElevation: barElevation,
             barBackgroundColor: barBackgroundColor,
@@ -135247,28 +135621,33 @@ BridgedClass _createSearchAnchorBridge() {
             barHintText: barHintText,
             onTap: onTapRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(visitor!, onTapRaw, []);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onSubmitted: onSubmittedRaw == null
                 ? null
-                : (String p0) {
+                : (String p0) async {
                     D4.callInterpreterCallback(visitor!, onSubmittedRaw, [p0]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onChanged: onChangedRaw == null
                 ? null
-                : (String p0) {
+                : (String p0) async {
                     D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onClose: onCloseRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(visitor!, onCloseRaw, []);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onOpen: onOpenRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(visitor!, onOpenRaw, []);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             barElevation: barElevation,
             barBackgroundColor: barBackgroundColor,
@@ -135392,28 +135771,33 @@ BridgedClass _createSearchAnchorBridge() {
             barHintText: barHintText,
             onTap: onTapRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(visitor!, onTapRaw, []);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onSubmitted: onSubmittedRaw == null
                 ? null
-                : (String p0) {
+                : (String p0) async {
                     D4.callInterpreterCallback(visitor!, onSubmittedRaw, [p0]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onChanged: onChangedRaw == null
                 ? null
-                : (String p0) {
+                : (String p0) async {
                     D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onClose: onCloseRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(visitor!, onCloseRaw, []);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onOpen: onOpenRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(visitor!, onOpenRaw, []);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             barElevation: barElevation,
             barBackgroundColor: barBackgroundColor,
@@ -135505,28 +135889,33 @@ BridgedClass _createSearchAnchorBridge() {
             barHintText: barHintText,
             onTap: onTapRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(visitor!, onTapRaw, []);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onSubmitted: onSubmittedRaw == null
                 ? null
-                : (String p0) {
+                : (String p0) async {
                     D4.callInterpreterCallback(visitor!, onSubmittedRaw, [p0]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onChanged: onChangedRaw == null
                 ? null
-                : (String p0) {
+                : (String p0) async {
                     D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onClose: onCloseRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(visitor!, onCloseRaw, []);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onOpen: onOpenRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(visitor!, onOpenRaw, []);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             barElevation: barElevation,
             barBackgroundColor: barBackgroundColor,
@@ -135621,28 +136010,33 @@ BridgedClass _createSearchAnchorBridge() {
             barHintText: barHintText,
             onTap: onTapRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(visitor!, onTapRaw, []);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onSubmitted: onSubmittedRaw == null
                 ? null
-                : (String p0) {
+                : (String p0) async {
                     D4.callInterpreterCallback(visitor!, onSubmittedRaw, [p0]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onChanged: onChangedRaw == null
                 ? null
-                : (String p0) {
+                : (String p0) async {
                     D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onClose: onCloseRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(visitor!, onCloseRaw, []);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onOpen: onOpenRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(visitor!, onOpenRaw, []);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             barElevation: barElevation,
             barBackgroundColor: barBackgroundColor,
@@ -135738,28 +136132,33 @@ BridgedClass _createSearchAnchorBridge() {
             barHintText: barHintText,
             onTap: onTapRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(visitor!, onTapRaw, []);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onSubmitted: onSubmittedRaw == null
                 ? null
-                : (String p0) {
+                : (String p0) async {
                     D4.callInterpreterCallback(visitor!, onSubmittedRaw, [p0]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onChanged: onChangedRaw == null
                 ? null
-                : (String p0) {
+                : (String p0) async {
                     D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onClose: onCloseRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(visitor!, onCloseRaw, []);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onOpen: onOpenRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(visitor!, onOpenRaw, []);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             barElevation: barElevation,
             barBackgroundColor: barBackgroundColor,
@@ -135861,28 +136260,33 @@ BridgedClass _createSearchAnchorBridge() {
             barHintText: barHintText,
             onTap: onTapRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(visitor!, onTapRaw, []);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onSubmitted: onSubmittedRaw == null
                 ? null
-                : (String p0) {
+                : (String p0) async {
                     D4.callInterpreterCallback(visitor!, onSubmittedRaw, [p0]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onChanged: onChangedRaw == null
                 ? null
-                : (String p0) {
+                : (String p0) async {
                     D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onClose: onCloseRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(visitor!, onCloseRaw, []);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onOpen: onOpenRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(visitor!, onOpenRaw, []);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             barElevation: barElevation,
             barBackgroundColor: barBackgroundColor,
@@ -135978,28 +136382,33 @@ BridgedClass _createSearchAnchorBridge() {
             barHintText: barHintText,
             onTap: onTapRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(visitor!, onTapRaw, []);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onSubmitted: onSubmittedRaw == null
                 ? null
-                : (String p0) {
+                : (String p0) async {
                     D4.callInterpreterCallback(visitor!, onSubmittedRaw, [p0]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onChanged: onChangedRaw == null
                 ? null
-                : (String p0) {
+                : (String p0) async {
                     D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onClose: onCloseRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(visitor!, onCloseRaw, []);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onOpen: onOpenRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(visitor!, onOpenRaw, []);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             barElevation: barElevation,
             barBackgroundColor: barBackgroundColor,
@@ -136100,28 +136509,33 @@ BridgedClass _createSearchAnchorBridge() {
             barHintText: barHintText,
             onTap: onTapRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(visitor!, onTapRaw, []);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onSubmitted: onSubmittedRaw == null
                 ? null
-                : (String p0) {
+                : (String p0) async {
                     D4.callInterpreterCallback(visitor!, onSubmittedRaw, [p0]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onChanged: onChangedRaw == null
                 ? null
-                : (String p0) {
+                : (String p0) async {
                     D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onClose: onCloseRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(visitor!, onCloseRaw, []);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onOpen: onOpenRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(visitor!, onOpenRaw, []);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             barElevation: barElevation,
             barBackgroundColor: barBackgroundColor,
@@ -136223,28 +136637,33 @@ BridgedClass _createSearchAnchorBridge() {
             barHintText: barHintText,
             onTap: onTapRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(visitor!, onTapRaw, []);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onSubmitted: onSubmittedRaw == null
                 ? null
-                : (String p0) {
+                : (String p0) async {
                     D4.callInterpreterCallback(visitor!, onSubmittedRaw, [p0]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onChanged: onChangedRaw == null
                 ? null
-                : (String p0) {
+                : (String p0) async {
                     D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onClose: onCloseRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(visitor!, onCloseRaw, []);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onOpen: onOpenRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(visitor!, onOpenRaw, []);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             barElevation: barElevation,
             barBackgroundColor: barBackgroundColor,
@@ -136352,28 +136771,33 @@ BridgedClass _createSearchAnchorBridge() {
             barHintText: barHintText,
             onTap: onTapRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(visitor!, onTapRaw, []);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onSubmitted: onSubmittedRaw == null
                 ? null
-                : (String p0) {
+                : (String p0) async {
                     D4.callInterpreterCallback(visitor!, onSubmittedRaw, [p0]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onChanged: onChangedRaw == null
                 ? null
-                : (String p0) {
+                : (String p0) async {
                     D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onClose: onCloseRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(visitor!, onCloseRaw, []);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onOpen: onOpenRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(visitor!, onOpenRaw, []);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             barElevation: barElevation,
             barBackgroundColor: barBackgroundColor,
@@ -136486,28 +136910,33 @@ BridgedClass _createSearchAnchorBridge() {
             barHintText: barHintText,
             onTap: onTapRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(visitor!, onTapRaw, []);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onSubmitted: onSubmittedRaw == null
                 ? null
-                : (String p0) {
+                : (String p0) async {
                     D4.callInterpreterCallback(visitor!, onSubmittedRaw, [p0]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onChanged: onChangedRaw == null
                 ? null
-                : (String p0) {
+                : (String p0) async {
                     D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onClose: onCloseRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(visitor!, onCloseRaw, []);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onOpen: onOpenRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(visitor!, onOpenRaw, []);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             barElevation: barElevation,
             barBackgroundColor: barBackgroundColor,
@@ -136624,28 +137053,33 @@ BridgedClass _createSearchAnchorBridge() {
             barHintText: barHintText,
             onTap: onTapRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(visitor!, onTapRaw, []);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onSubmitted: onSubmittedRaw == null
                 ? null
-                : (String p0) {
+                : (String p0) async {
                     D4.callInterpreterCallback(visitor!, onSubmittedRaw, [p0]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onChanged: onChangedRaw == null
                 ? null
-                : (String p0) {
+                : (String p0) async {
                     D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onClose: onCloseRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(visitor!, onCloseRaw, []);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onOpen: onOpenRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(visitor!, onOpenRaw, []);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             barElevation: barElevation,
             barBackgroundColor: barBackgroundColor,
@@ -136763,28 +137197,33 @@ BridgedClass _createSearchAnchorBridge() {
             barHintText: barHintText,
             onTap: onTapRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(visitor!, onTapRaw, []);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onSubmitted: onSubmittedRaw == null
                 ? null
-                : (String p0) {
+                : (String p0) async {
                     D4.callInterpreterCallback(visitor!, onSubmittedRaw, [p0]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onChanged: onChangedRaw == null
                 ? null
-                : (String p0) {
+                : (String p0) async {
                     D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onClose: onCloseRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(visitor!, onCloseRaw, []);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onOpen: onOpenRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(visitor!, onOpenRaw, []);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             barElevation: barElevation,
             barBackgroundColor: barBackgroundColor,
@@ -136908,28 +137347,33 @@ BridgedClass _createSearchAnchorBridge() {
             barHintText: barHintText,
             onTap: onTapRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(visitor!, onTapRaw, []);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onSubmitted: onSubmittedRaw == null
                 ? null
-                : (String p0) {
+                : (String p0) async {
                     D4.callInterpreterCallback(visitor!, onSubmittedRaw, [p0]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onChanged: onChangedRaw == null
                 ? null
-                : (String p0) {
+                : (String p0) async {
                     D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onClose: onCloseRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(visitor!, onCloseRaw, []);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onOpen: onOpenRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(visitor!, onOpenRaw, []);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             barElevation: barElevation,
             barBackgroundColor: barBackgroundColor,
@@ -137047,28 +137491,33 @@ BridgedClass _createSearchAnchorBridge() {
             barHintText: barHintText,
             onTap: onTapRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(visitor!, onTapRaw, []);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onSubmitted: onSubmittedRaw == null
                 ? null
-                : (String p0) {
+                : (String p0) async {
                     D4.callInterpreterCallback(visitor!, onSubmittedRaw, [p0]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onChanged: onChangedRaw == null
                 ? null
-                : (String p0) {
+                : (String p0) async {
                     D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onClose: onCloseRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(visitor!, onCloseRaw, []);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onOpen: onOpenRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(visitor!, onOpenRaw, []);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             barElevation: barElevation,
             barBackgroundColor: barBackgroundColor,
@@ -137191,28 +137640,33 @@ BridgedClass _createSearchAnchorBridge() {
             barHintText: barHintText,
             onTap: onTapRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(visitor!, onTapRaw, []);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onSubmitted: onSubmittedRaw == null
                 ? null
-                : (String p0) {
+                : (String p0) async {
                     D4.callInterpreterCallback(visitor!, onSubmittedRaw, [p0]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onChanged: onChangedRaw == null
                 ? null
-                : (String p0) {
+                : (String p0) async {
                     D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onClose: onCloseRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(visitor!, onCloseRaw, []);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onOpen: onOpenRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(visitor!, onOpenRaw, []);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             barElevation: barElevation,
             barBackgroundColor: barBackgroundColor,
@@ -137336,28 +137790,33 @@ BridgedClass _createSearchAnchorBridge() {
             barHintText: barHintText,
             onTap: onTapRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(visitor!, onTapRaw, []);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onSubmitted: onSubmittedRaw == null
                 ? null
-                : (String p0) {
+                : (String p0) async {
                     D4.callInterpreterCallback(visitor!, onSubmittedRaw, [p0]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onChanged: onChangedRaw == null
                 ? null
-                : (String p0) {
+                : (String p0) async {
                     D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onClose: onCloseRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(visitor!, onCloseRaw, []);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onOpen: onOpenRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(visitor!, onOpenRaw, []);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             barElevation: barElevation,
             barBackgroundColor: barBackgroundColor,
@@ -137487,28 +137946,33 @@ BridgedClass _createSearchAnchorBridge() {
             barHintText: barHintText,
             onTap: onTapRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(visitor!, onTapRaw, []);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onSubmitted: onSubmittedRaw == null
                 ? null
-                : (String p0) {
+                : (String p0) async {
                     D4.callInterpreterCallback(visitor!, onSubmittedRaw, [p0]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onChanged: onChangedRaw == null
                 ? null
-                : (String p0) {
+                : (String p0) async {
                     D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onClose: onCloseRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(visitor!, onCloseRaw, []);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onOpen: onOpenRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(visitor!, onOpenRaw, []);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             barElevation: barElevation,
             barBackgroundColor: barBackgroundColor,
@@ -138025,8 +138489,9 @@ BridgedClass _createSearchControllerBridge() {
           );
         }
         final listenerRaw = positional[0];
-        t.addListener(() {
+        t.addListener(() async {
           D4.callInterpreterCallback(visitor!, listenerRaw, []);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -138042,8 +138507,9 @@ BridgedClass _createSearchControllerBridge() {
           );
         }
         final listenerRaw = positional[0];
-        t.removeListener(() {
+        t.removeListener(() async {
           D4.callInterpreterCallback(visitor!, listenerRaw, []);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -138254,23 +138720,27 @@ BridgedClass _createSearchBarBridge() {
             trailing: trailing,
             onTap: onTapRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(visitor!, onTapRaw, []);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onTapOutside: onTapOutsideRaw == null
                 ? null
-                : ($flutter_15.PointerDownEvent p0) {
+                : ($flutter_15.PointerDownEvent p0) async {
                     D4.callInterpreterCallback(visitor!, onTapOutsideRaw, [p0]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onChanged: onChangedRaw == null
                 ? null
-                : (String p0) {
+                : (String p0) async {
                     D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onSubmitted: onSubmittedRaw == null
                 ? null
-                : (String p0) {
+                : (String p0) async {
                     D4.callInterpreterCallback(visitor!, onSubmittedRaw, [p0]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             constraints: constraints,
             elevation: elevation,
@@ -138325,23 +138795,27 @@ BridgedClass _createSearchBarBridge() {
             trailing: trailing,
             onTap: onTapRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(visitor!, onTapRaw, []);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onTapOutside: onTapOutsideRaw == null
                 ? null
-                : ($flutter_15.PointerDownEvent p0) {
+                : ($flutter_15.PointerDownEvent p0) async {
                     D4.callInterpreterCallback(visitor!, onTapOutsideRaw, [p0]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onChanged: onChangedRaw == null
                 ? null
-                : (String p0) {
+                : (String p0) async {
                     D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onSubmitted: onSubmittedRaw == null
                 ? null
-                : (String p0) {
+                : (String p0) async {
                     D4.callInterpreterCallback(visitor!, onSubmittedRaw, [p0]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             constraints: constraints,
             elevation: elevation,
@@ -139967,10 +140441,11 @@ BridgedClass _createSegmentedButtonBridge() {
           selected: selected,
           onSelectionChanged: onSelectionChangedRaw == null
               ? null
-              : (Set<dynamic> p0) {
+              : (Set<dynamic> p0) async {
                   D4.callInterpreterCallback(visitor!, onSelectionChangedRaw, [
                     p0,
                   ]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           multiSelectionEnabled: multiSelectionEnabled,
           emptySelectionAllowed: emptySelectionAllowed,
@@ -140451,8 +140926,9 @@ BridgedClass _createSegmentedButtonStateBridge() {
           );
         }
         final fnRaw = positional[0];
-        t.setState(() {
+        t.setState(() async {
           D4.callInterpreterCallback(visitor!, fnRaw, []);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -141186,8 +141662,9 @@ BridgedClass _createSelectableTextBridge() {
             selectionControls: selectionControls,
             onTap: onTapRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(visitor!, onTapRaw, []);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             scrollPhysics: scrollPhysics,
             scrollBehavior: scrollBehavior,
@@ -141199,12 +141676,13 @@ BridgedClass _createSelectableTextBridge() {
                 : (
                     $flutter_248.TextSelection p0,
                     $flutter_250.SelectionChangedCause? p1,
-                  ) {
+                  ) async {
                     D4.callInterpreterCallback(
                       visitor!,
                       onSelectionChangedRaw,
                       [p0, p1],
                     );
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             magnifierConfiguration: magnifierConfiguration,
           );
@@ -141258,8 +141736,9 @@ BridgedClass _createSelectableTextBridge() {
             selectionControls: selectionControls,
             onTap: onTapRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(visitor!, onTapRaw, []);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             scrollPhysics: scrollPhysics,
             scrollBehavior: scrollBehavior,
@@ -141271,12 +141750,13 @@ BridgedClass _createSelectableTextBridge() {
                 : (
                     $flutter_248.TextSelection p0,
                     $flutter_250.SelectionChangedCause? p1,
-                  ) {
+                  ) async {
                     D4.callInterpreterCallback(
                       visitor!,
                       onSelectionChangedRaw,
                       [p0, p1],
                     );
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             magnifierConfiguration: magnifierConfiguration,
             contextMenuBuilder: contextMenuBuilder,
@@ -141443,8 +141923,9 @@ BridgedClass _createSelectableTextBridge() {
             selectionControls: selectionControls,
             onTap: onTapRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(visitor!, onTapRaw, []);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             scrollPhysics: scrollPhysics,
             scrollBehavior: scrollBehavior,
@@ -141456,12 +141937,13 @@ BridgedClass _createSelectableTextBridge() {
                 : (
                     $flutter_248.TextSelection p0,
                     $flutter_250.SelectionChangedCause? p1,
-                  ) {
+                  ) async {
                     D4.callInterpreterCallback(
                       visitor!,
                       onSelectionChangedRaw,
                       [p0, p1],
                     );
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             magnifierConfiguration: magnifierConfiguration,
           );
@@ -141515,8 +141997,9 @@ BridgedClass _createSelectableTextBridge() {
             selectionControls: selectionControls,
             onTap: onTapRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(visitor!, onTapRaw, []);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             scrollPhysics: scrollPhysics,
             scrollBehavior: scrollBehavior,
@@ -141528,12 +142011,13 @@ BridgedClass _createSelectableTextBridge() {
                 : (
                     $flutter_248.TextSelection p0,
                     $flutter_250.SelectionChangedCause? p1,
-                  ) {
+                  ) async {
                     D4.callInterpreterCallback(
                       visitor!,
                       onSelectionChangedRaw,
                       [p0, p1],
                     );
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             magnifierConfiguration: magnifierConfiguration,
             contextMenuBuilder: contextMenuBuilder,
@@ -141888,12 +142372,13 @@ BridgedClass _createSelectionAreaBridge() {
             magnifierConfiguration: magnifierConfiguration,
             onSelectionChanged: onSelectionChangedRaw == null
                 ? null
-                : ($flutter_232.SelectedContent? p0) {
+                : ($flutter_232.SelectedContent? p0) async {
                     D4.callInterpreterCallback(
                       visitor!,
                       onSelectionChangedRaw,
                       [p0],
                     );
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             child: child,
           );
@@ -141927,12 +142412,13 @@ BridgedClass _createSelectionAreaBridge() {
             magnifierConfiguration: magnifierConfiguration,
             onSelectionChanged: onSelectionChangedRaw == null
                 ? null
-                : ($flutter_232.SelectedContent? p0) {
+                : ($flutter_232.SelectedContent? p0) async {
                     D4.callInterpreterCallback(
                       visitor!,
                       onSelectionChangedRaw,
                       [p0],
                     );
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             child: child,
             contextMenuBuilder: contextMenuBuilder,
@@ -142218,8 +142704,9 @@ BridgedClass _createSelectionAreaStateBridge() {
           );
         }
         final fnRaw = positional[0];
-        t.setState(() {
+        t.setState(() async {
           D4.callInterpreterCallback(visitor!, fnRaw, []);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -142429,18 +142916,21 @@ BridgedClass _createSliderBridge() {
           secondaryTrackValue: secondaryTrackValue,
           onChanged: onChangedRaw == null
               ? null
-              : (double p0) {
+              : (double p0) async {
                   D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onChangeStart: onChangeStartRaw == null
               ? null
-              : (double p0) {
+              : (double p0) async {
                   D4.callInterpreterCallback(visitor!, onChangeStartRaw, [p0]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onChangeEnd: onChangeEndRaw == null
               ? null
-              : (double p0) {
+              : (double p0) async {
                   D4.callInterpreterCallback(visitor!, onChangeEndRaw, [p0]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           min: min,
           max: max,
@@ -142539,18 +143029,21 @@ BridgedClass _createSliderBridge() {
           secondaryTrackValue: secondaryTrackValue,
           onChanged: onChangedRaw == null
               ? null
-              : (double p0) {
+              : (double p0) async {
                   D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onChangeStart: onChangeStartRaw == null
               ? null
-              : (double p0) {
+              : (double p0) async {
                   D4.callInterpreterCallback(visitor!, onChangeStartRaw, [p0]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onChangeEnd: onChangeEndRaw == null
               ? null
-              : (double p0) {
+              : (double p0) async {
                   D4.callInterpreterCallback(visitor!, onChangeEndRaw, [p0]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           min: min,
           max: max,
@@ -146471,8 +146964,9 @@ BridgedClass _createSnackBarActionBridge() {
           backgroundColor: backgroundColor,
           disabledBackgroundColor: disabledBackgroundColor,
           label: label,
-          onPressed: () {
+          onPressed: () async {
             D4.callInterpreterCallback(visitor!, onPressedRaw, []);
+            await Future.delayed(const Duration(milliseconds: 1));
           },
         );
       },
@@ -146762,8 +147256,9 @@ BridgedClass _createSnackBarBridge() {
             animation: animation,
             onVisible: onVisibleRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(visitor!, onVisibleRaw, []);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             dismissDirection: dismissDirection,
             clipBehavior: clipBehavior,
@@ -146794,8 +147289,9 @@ BridgedClass _createSnackBarBridge() {
             animation: animation,
             onVisible: onVisibleRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(visitor!, onVisibleRaw, []);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             dismissDirection: dismissDirection,
             clipBehavior: clipBehavior,
@@ -148081,13 +148577,15 @@ BridgedClass _createControlsDetailsBridge() {
           stepIndex: stepIndex,
           onStepCancel: onStepCancelRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(visitor!, onStepCancelRaw, []);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onStepContinue: onStepContinueRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(visitor!, onStepContinueRaw, []);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
         );
       },
@@ -148315,18 +148813,21 @@ BridgedClass _createStepperBridge() {
           currentStep: currentStep,
           onStepTapped: onStepTappedRaw == null
               ? null
-              : (int p0) {
+              : (int p0) async {
                   D4.callInterpreterCallback(visitor!, onStepTappedRaw, [p0]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onStepContinue: onStepContinueRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(visitor!, onStepContinueRaw, []);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onStepCancel: onStepCancelRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(visitor!, onStepCancelRaw, []);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           controlsBuilder: controlsBuilderRaw == null
               ? null
@@ -148935,8 +149436,9 @@ BridgedClass _createSwitchBridge() {
           value: value,
           onChanged: onChangedRaw == null
               ? null
-              : (bool p0) {
+              : (bool p0) async {
                   D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           activeColor: activeColor,
           activeThumbColor: activeThumbColor,
@@ -148946,22 +149448,24 @@ BridgedClass _createSwitchBridge() {
           activeThumbImage: activeThumbImage,
           onActiveThumbImageError: onActiveThumbImageErrorRaw == null
               ? null
-              : (Object p0, StackTrace? p1) {
+              : (Object p0, StackTrace? p1) async {
                   D4.callInterpreterCallback(
                     visitor!,
                     onActiveThumbImageErrorRaw,
                     [p0, p1],
                   );
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           inactiveThumbImage: inactiveThumbImage,
           onInactiveThumbImageError: onInactiveThumbImageErrorRaw == null
               ? null
-              : (Object p0, StackTrace? p1) {
+              : (Object p0, StackTrace? p1) async {
                   D4.callInterpreterCallback(
                     visitor!,
                     onInactiveThumbImageErrorRaw,
                     [p0, p1],
                   );
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           thumbColor: thumbColor,
           trackColor: trackColor,
@@ -148978,8 +149482,9 @@ BridgedClass _createSwitchBridge() {
           focusNode: focusNode,
           onFocusChange: onFocusChangeRaw == null
               ? null
-              : (bool p0) {
+              : (bool p0) async {
                   D4.callInterpreterCallback(visitor!, onFocusChangeRaw, [p0]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           autofocus: autofocus,
           padding: padding,
@@ -149100,8 +149605,9 @@ BridgedClass _createSwitchBridge() {
           value: value,
           onChanged: onChangedRaw == null
               ? null
-              : (bool p0) {
+              : (bool p0) async {
                   D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           activeColor: activeColor,
           activeThumbColor: activeThumbColor,
@@ -149111,22 +149617,24 @@ BridgedClass _createSwitchBridge() {
           activeThumbImage: activeThumbImage,
           onActiveThumbImageError: onActiveThumbImageErrorRaw == null
               ? null
-              : (Object p0, StackTrace? p1) {
+              : (Object p0, StackTrace? p1) async {
                   D4.callInterpreterCallback(
                     visitor!,
                     onActiveThumbImageErrorRaw,
                     [p0, p1],
                   );
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           inactiveThumbImage: inactiveThumbImage,
           onInactiveThumbImageError: onInactiveThumbImageErrorRaw == null
               ? null
-              : (Object p0, StackTrace? p1) {
+              : (Object p0, StackTrace? p1) async {
                   D4.callInterpreterCallback(
                     visitor!,
                     onInactiveThumbImageErrorRaw,
                     [p0, p1],
                   );
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           materialTapTargetSize: materialTapTargetSize,
           thumbColor: thumbColor,
@@ -149143,8 +149651,9 @@ BridgedClass _createSwitchBridge() {
           focusNode: focusNode,
           onFocusChange: onFocusChangeRaw == null
               ? null
-              : (bool p0) {
+              : (bool p0) async {
                   D4.callInterpreterCallback(visitor!, onFocusChangeRaw, [p0]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           autofocus: autofocus,
           padding: padding,
@@ -149582,8 +150091,9 @@ BridgedClass _createSwitchListTileBridge() {
           value: value,
           onChanged: onChangedRaw == null
               ? null
-              : (bool p0) {
+              : (bool p0) async {
                   D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           activeColor: activeColor,
           activeThumbColor: activeThumbColor,
@@ -149593,22 +150103,24 @@ BridgedClass _createSwitchListTileBridge() {
           activeThumbImage: activeThumbImage,
           onActiveThumbImageError: onActiveThumbImageErrorRaw == null
               ? null
-              : (Object p0, StackTrace? p1) {
+              : (Object p0, StackTrace? p1) async {
                   D4.callInterpreterCallback(
                     visitor!,
                     onActiveThumbImageErrorRaw,
                     [p0, p1],
                   );
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           inactiveThumbImage: inactiveThumbImage,
           onInactiveThumbImageError: onInactiveThumbImageErrorRaw == null
               ? null
-              : (Object p0, StackTrace? p1) {
+              : (Object p0, StackTrace? p1) async {
                   D4.callInterpreterCallback(
                     visitor!,
                     onInactiveThumbImageErrorRaw,
                     [p0, p1],
                   );
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           thumbColor: thumbColor,
           trackColor: trackColor,
@@ -149623,8 +150135,9 @@ BridgedClass _createSwitchListTileBridge() {
           statesController: statesController,
           onFocusChange: onFocusChangeRaw == null
               ? null
-              : (bool p0) {
+              : (bool p0) async {
                   D4.callInterpreterCallback(visitor!, onFocusChangeRaw, [p0]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           autofocus: autofocus,
           tileColor: tileColor,
@@ -149829,8 +150342,9 @@ BridgedClass _createSwitchListTileBridge() {
           value: value,
           onChanged: onChangedRaw == null
               ? null
-              : (bool p0) {
+              : (bool p0) async {
                   D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           activeColor: activeColor,
           activeThumbColor: activeThumbColor,
@@ -149840,22 +150354,24 @@ BridgedClass _createSwitchListTileBridge() {
           activeThumbImage: activeThumbImage,
           onActiveThumbImageError: onActiveThumbImageErrorRaw == null
               ? null
-              : (Object p0, StackTrace? p1) {
+              : (Object p0, StackTrace? p1) async {
                   D4.callInterpreterCallback(
                     visitor!,
                     onActiveThumbImageErrorRaw,
                     [p0, p1],
                   );
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           inactiveThumbImage: inactiveThumbImage,
           onInactiveThumbImageError: onInactiveThumbImageErrorRaw == null
               ? null
-              : (Object p0, StackTrace? p1) {
+              : (Object p0, StackTrace? p1) async {
                   D4.callInterpreterCallback(
                     visitor!,
                     onInactiveThumbImageErrorRaw,
                     [p0, p1],
                   );
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           thumbColor: thumbColor,
           trackColor: trackColor,
@@ -149870,8 +150386,9 @@ BridgedClass _createSwitchListTileBridge() {
           statesController: statesController,
           onFocusChange: onFocusChangeRaw == null
               ? null
-              : (bool p0) {
+              : (bool p0) async {
                   D4.callInterpreterCallback(visitor!, onFocusChangeRaw, [p0]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           autofocus: autofocus,
           applyCupertinoTheme: applyCupertinoTheme,
@@ -151855,8 +152372,9 @@ BridgedClass _createTabControllerBridge() {
           );
         }
         final listenerRaw = positional[0];
-        t.addListener(() {
+        t.addListener(() async {
           D4.callInterpreterCallback(visitor!, listenerRaw, []);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -151872,8 +152390,9 @@ BridgedClass _createTabControllerBridge() {
           );
         }
         final listenerRaw = positional[0];
-        t.removeListener(() {
+        t.removeListener(() async {
           D4.callInterpreterCallback(visitor!, listenerRaw, []);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -152287,8 +152806,9 @@ BridgedClass _createUnderlineTabIndicatorBridge() {
         return t.createBoxPainter(
           onChangedRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(visitor!, onChangedRaw, []);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
         );
       },
@@ -152825,8 +153345,9 @@ BridgedClass _createTabBarScrollControllerBridge() {
           );
         }
         final listenerRaw = positional[0];
-        t.addListener(() {
+        t.addListener(() async {
           D4.callInterpreterCallback(visitor!, listenerRaw, []);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -152842,8 +153363,9 @@ BridgedClass _createTabBarScrollControllerBridge() {
           );
         }
         final listenerRaw = positional[0];
-        t.removeListener(() {
+        t.removeListener(() async {
           D4.callInterpreterCallback(visitor!, listenerRaw, []);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -153065,21 +153587,24 @@ BridgedClass _createTabBarBridge() {
           enableFeedback: enableFeedback,
           onTap: onTapRaw == null
               ? null
-              : (int p0) {
+              : (int p0) async {
                   D4.callInterpreterCallback(visitor!, onTapRaw, [p0]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onHover: onHoverRaw == null
               ? null
-              : (bool p0, int p1) {
+              : (bool p0, int p1) async {
                   D4.callInterpreterCallback(visitor!, onHoverRaw, [p0, p1]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onFocusChange: onFocusChangeRaw == null
               ? null
-              : (bool p0, int p1) {
+              : (bool p0, int p1) async {
                   D4.callInterpreterCallback(visitor!, onFocusChangeRaw, [
                     p0,
                     p1,
                   ]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           physics: physics,
           splashFactory: splashFactory,
@@ -153246,21 +153771,24 @@ BridgedClass _createTabBarBridge() {
           enableFeedback: enableFeedback,
           onTap: onTapRaw == null
               ? null
-              : (int p0) {
+              : (int p0) async {
                   D4.callInterpreterCallback(visitor!, onTapRaw, [p0]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onHover: onHoverRaw == null
               ? null
-              : (bool p0, int p1) {
+              : (bool p0, int p1) async {
                   D4.callInterpreterCallback(visitor!, onHoverRaw, [p0, p1]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onFocusChange: onFocusChangeRaw == null
               ? null
-              : (bool p0, int p1) {
+              : (bool p0, int p1) async {
                   D4.callInterpreterCallback(visitor!, onFocusChangeRaw, [
                     p0,
                     p1,
                   ]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           physics: physics,
           splashFactory: splashFactory,
@@ -154316,23 +154844,27 @@ BridgedClass _createTextButtonBridge() {
           key: key,
           onPressed: onPressedRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(visitor!, onPressedRaw, []);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onLongPress: onLongPressRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(visitor!, onLongPressRaw, []);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onHover: onHoverRaw == null
               ? null
-              : (bool p0) {
+              : (bool p0) async {
                   D4.callInterpreterCallback(visitor!, onHoverRaw, [p0]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onFocusChange: onFocusChangeRaw == null
               ? null
-              : (bool p0) {
+              : (bool p0) async {
                   D4.callInterpreterCallback(visitor!, onFocusChangeRaw, [p0]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           style: style,
           focusNode: focusNode,
@@ -154395,23 +154927,27 @@ BridgedClass _createTextButtonBridge() {
           key: key,
           onPressed: onPressedRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(visitor!, onPressedRaw, []);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onLongPress: onLongPressRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(visitor!, onLongPressRaw, []);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onHover: onHoverRaw == null
               ? null
-              : (bool p0) {
+              : (bool p0) async {
                   D4.callInterpreterCallback(visitor!, onHoverRaw, [p0]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onFocusChange: onFocusChangeRaw == null
               ? null
-              : (bool p0) {
+              : (bool p0) async {
                   D4.callInterpreterCallback(visitor!, onFocusChangeRaw, [p0]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           style: style,
           focusNode: focusNode,
@@ -155574,31 +156110,35 @@ BridgedClass _createTextFieldBridge() {
             maxLengthEnforcement: maxLengthEnforcement,
             onChanged: onChangedRaw == null
                 ? null
-                : (String p0) {
+                : (String p0) async {
                     D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onEditingComplete: onEditingCompleteRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(
                       visitor!,
                       onEditingCompleteRaw,
                       [],
                     );
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onSubmitted: onSubmittedRaw == null
                 ? null
-                : (String p0) {
+                : (String p0) async {
                     D4.callInterpreterCallback(visitor!, onSubmittedRaw, [p0]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onAppPrivateCommand: onAppPrivateCommandRaw == null
                 ? null
-                : (String p0, Map<String, dynamic> p1) {
+                : (String p0, Map<String, dynamic> p1) async {
                     D4.callInterpreterCallback(
                       visitor!,
                       onAppPrivateCommandRaw,
                       [p0, p1],
                     );
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             inputFormatters: inputFormatters,
             enabled: enabled,
@@ -155619,21 +156159,24 @@ BridgedClass _createTextFieldBridge() {
             selectionControls: selectionControls,
             onTap: onTapRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(visitor!, onTapRaw, []);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onTapAlwaysCalled: onTapAlwaysCalled,
             onTapOutside: onTapOutsideRaw == null
                 ? null
-                : ($flutter_15.PointerDownEvent p0) {
+                : ($flutter_15.PointerDownEvent p0) async {
                     D4.callInterpreterCallback(visitor!, onTapOutsideRaw, [p0]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onTapUpOutside: onTapUpOutsideRaw == null
                 ? null
-                : ($flutter_15.PointerUpEvent p0) {
+                : ($flutter_15.PointerUpEvent p0) async {
                     D4.callInterpreterCallback(visitor!, onTapUpOutsideRaw, [
                       p0,
                     ]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             mouseCursor: mouseCursor,
             buildCounter: buildCounterRaw == null
@@ -155715,31 +156258,35 @@ BridgedClass _createTextFieldBridge() {
             maxLengthEnforcement: maxLengthEnforcement,
             onChanged: onChangedRaw == null
                 ? null
-                : (String p0) {
+                : (String p0) async {
                     D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onEditingComplete: onEditingCompleteRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(
                       visitor!,
                       onEditingCompleteRaw,
                       [],
                     );
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onSubmitted: onSubmittedRaw == null
                 ? null
-                : (String p0) {
+                : (String p0) async {
                     D4.callInterpreterCallback(visitor!, onSubmittedRaw, [p0]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onAppPrivateCommand: onAppPrivateCommandRaw == null
                 ? null
-                : (String p0, Map<String, dynamic> p1) {
+                : (String p0, Map<String, dynamic> p1) async {
                     D4.callInterpreterCallback(
                       visitor!,
                       onAppPrivateCommandRaw,
                       [p0, p1],
                     );
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             inputFormatters: inputFormatters,
             enabled: enabled,
@@ -155760,21 +156307,24 @@ BridgedClass _createTextFieldBridge() {
             selectionControls: selectionControls,
             onTap: onTapRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(visitor!, onTapRaw, []);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onTapAlwaysCalled: onTapAlwaysCalled,
             onTapOutside: onTapOutsideRaw == null
                 ? null
-                : ($flutter_15.PointerDownEvent p0) {
+                : ($flutter_15.PointerDownEvent p0) async {
                     D4.callInterpreterCallback(visitor!, onTapOutsideRaw, [p0]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onTapUpOutside: onTapUpOutsideRaw == null
                 ? null
-                : ($flutter_15.PointerUpEvent p0) {
+                : ($flutter_15.PointerUpEvent p0) async {
                     D4.callInterpreterCallback(visitor!, onTapUpOutsideRaw, [
                       p0,
                     ]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             mouseCursor: mouseCursor,
             buildCounter: buildCounterRaw == null
@@ -155873,31 +156423,35 @@ BridgedClass _createTextFieldBridge() {
             maxLengthEnforcement: maxLengthEnforcement,
             onChanged: onChangedRaw == null
                 ? null
-                : (String p0) {
+                : (String p0) async {
                     D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onEditingComplete: onEditingCompleteRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(
                       visitor!,
                       onEditingCompleteRaw,
                       [],
                     );
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onSubmitted: onSubmittedRaw == null
                 ? null
-                : (String p0) {
+                : (String p0) async {
                     D4.callInterpreterCallback(visitor!, onSubmittedRaw, [p0]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onAppPrivateCommand: onAppPrivateCommandRaw == null
                 ? null
-                : (String p0, Map<String, dynamic> p1) {
+                : (String p0, Map<String, dynamic> p1) async {
                     D4.callInterpreterCallback(
                       visitor!,
                       onAppPrivateCommandRaw,
                       [p0, p1],
                     );
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             inputFormatters: inputFormatters,
             enabled: enabled,
@@ -155918,21 +156472,24 @@ BridgedClass _createTextFieldBridge() {
             selectionControls: selectionControls,
             onTap: onTapRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(visitor!, onTapRaw, []);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onTapAlwaysCalled: onTapAlwaysCalled,
             onTapOutside: onTapOutsideRaw == null
                 ? null
-                : ($flutter_15.PointerDownEvent p0) {
+                : ($flutter_15.PointerDownEvent p0) async {
                     D4.callInterpreterCallback(visitor!, onTapOutsideRaw, [p0]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onTapUpOutside: onTapUpOutsideRaw == null
                 ? null
-                : ($flutter_15.PointerUpEvent p0) {
+                : ($flutter_15.PointerUpEvent p0) async {
                     D4.callInterpreterCallback(visitor!, onTapUpOutsideRaw, [
                       p0,
                     ]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             mouseCursor: mouseCursor,
             buildCounter: buildCounterRaw == null
@@ -156036,31 +156593,35 @@ BridgedClass _createTextFieldBridge() {
             maxLengthEnforcement: maxLengthEnforcement,
             onChanged: onChangedRaw == null
                 ? null
-                : (String p0) {
+                : (String p0) async {
                     D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onEditingComplete: onEditingCompleteRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(
                       visitor!,
                       onEditingCompleteRaw,
                       [],
                     );
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onSubmitted: onSubmittedRaw == null
                 ? null
-                : (String p0) {
+                : (String p0) async {
                     D4.callInterpreterCallback(visitor!, onSubmittedRaw, [p0]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onAppPrivateCommand: onAppPrivateCommandRaw == null
                 ? null
-                : (String p0, Map<String, dynamic> p1) {
+                : (String p0, Map<String, dynamic> p1) async {
                     D4.callInterpreterCallback(
                       visitor!,
                       onAppPrivateCommandRaw,
                       [p0, p1],
                     );
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             inputFormatters: inputFormatters,
             enabled: enabled,
@@ -156081,21 +156642,24 @@ BridgedClass _createTextFieldBridge() {
             selectionControls: selectionControls,
             onTap: onTapRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(visitor!, onTapRaw, []);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onTapAlwaysCalled: onTapAlwaysCalled,
             onTapOutside: onTapOutsideRaw == null
                 ? null
-                : ($flutter_15.PointerDownEvent p0) {
+                : ($flutter_15.PointerDownEvent p0) async {
                     D4.callInterpreterCallback(visitor!, onTapOutsideRaw, [p0]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onTapUpOutside: onTapUpOutsideRaw == null
                 ? null
-                : ($flutter_15.PointerUpEvent p0) {
+                : ($flutter_15.PointerUpEvent p0) async {
                     D4.callInterpreterCallback(visitor!, onTapUpOutsideRaw, [
                       p0,
                     ]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             mouseCursor: mouseCursor,
             buildCounter: buildCounterRaw == null
@@ -156997,47 +157561,54 @@ BridgedClass _createTextFormFieldBridge() {
             maxLength: maxLength,
             onChanged: onChangedRaw == null
                 ? null
-                : (String p0) {
+                : (String p0) async {
                     D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onTap: onTapRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(visitor!, onTapRaw, []);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onTapAlwaysCalled: onTapAlwaysCalled,
             onTapOutside: onTapOutsideRaw == null
                 ? null
-                : ($flutter_15.PointerDownEvent p0) {
+                : ($flutter_15.PointerDownEvent p0) async {
                     D4.callInterpreterCallback(visitor!, onTapOutsideRaw, [p0]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onTapUpOutside: onTapUpOutsideRaw == null
                 ? null
-                : ($flutter_15.PointerUpEvent p0) {
+                : ($flutter_15.PointerUpEvent p0) async {
                     D4.callInterpreterCallback(visitor!, onTapUpOutsideRaw, [
                       p0,
                     ]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onEditingComplete: onEditingCompleteRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(
                       visitor!,
                       onEditingCompleteRaw,
                       [],
                     );
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onFieldSubmitted: onFieldSubmittedRaw == null
                 ? null
-                : (String p0) {
+                : (String p0) async {
                     D4.callInterpreterCallback(visitor!, onFieldSubmittedRaw, [
                       p0,
                     ]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onSaved: onSavedRaw == null
                 ? null
-                : (String? p0) {
+                : (String? p0) async {
                     D4.callInterpreterCallback(visitor!, onSavedRaw, [p0]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             validator: validatorRaw == null
                 ? null
@@ -157117,12 +157688,13 @@ BridgedClass _createTextFormFieldBridge() {
             undoController: undoController,
             onAppPrivateCommand: onAppPrivateCommandRaw == null
                 ? null
-                : (String p0, Map<String, dynamic> p1) {
+                : (String p0, Map<String, dynamic> p1) async {
                     D4.callInterpreterCallback(
                       visitor!,
                       onAppPrivateCommandRaw,
                       [p0, p1],
                     );
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             cursorOpacityAnimates: cursorOpacityAnimates,
             selectionHeightStyle: selectionHeightStyle,
@@ -157176,47 +157748,54 @@ BridgedClass _createTextFormFieldBridge() {
             maxLength: maxLength,
             onChanged: onChangedRaw == null
                 ? null
-                : (String p0) {
+                : (String p0) async {
                     D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onTap: onTapRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(visitor!, onTapRaw, []);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onTapAlwaysCalled: onTapAlwaysCalled,
             onTapOutside: onTapOutsideRaw == null
                 ? null
-                : ($flutter_15.PointerDownEvent p0) {
+                : ($flutter_15.PointerDownEvent p0) async {
                     D4.callInterpreterCallback(visitor!, onTapOutsideRaw, [p0]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onTapUpOutside: onTapUpOutsideRaw == null
                 ? null
-                : ($flutter_15.PointerUpEvent p0) {
+                : ($flutter_15.PointerUpEvent p0) async {
                     D4.callInterpreterCallback(visitor!, onTapUpOutsideRaw, [
                       p0,
                     ]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onEditingComplete: onEditingCompleteRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(
                       visitor!,
                       onEditingCompleteRaw,
                       [],
                     );
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onFieldSubmitted: onFieldSubmittedRaw == null
                 ? null
-                : (String p0) {
+                : (String p0) async {
                     D4.callInterpreterCallback(visitor!, onFieldSubmittedRaw, [
                       p0,
                     ]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onSaved: onSavedRaw == null
                 ? null
-                : (String? p0) {
+                : (String? p0) async {
                     D4.callInterpreterCallback(visitor!, onSavedRaw, [p0]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             validator: validatorRaw == null
                 ? null
@@ -157296,12 +157875,13 @@ BridgedClass _createTextFormFieldBridge() {
             undoController: undoController,
             onAppPrivateCommand: onAppPrivateCommandRaw == null
                 ? null
-                : (String p0, Map<String, dynamic> p1) {
+                : (String p0, Map<String, dynamic> p1) async {
                     D4.callInterpreterCallback(
                       visitor!,
                       onAppPrivateCommandRaw,
                       [p0, p1],
                     );
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             cursorOpacityAnimates: cursorOpacityAnimates,
             selectionHeightStyle: selectionHeightStyle,
@@ -157372,47 +157952,54 @@ BridgedClass _createTextFormFieldBridge() {
             maxLength: maxLength,
             onChanged: onChangedRaw == null
                 ? null
-                : (String p0) {
+                : (String p0) async {
                     D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onTap: onTapRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(visitor!, onTapRaw, []);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onTapAlwaysCalled: onTapAlwaysCalled,
             onTapOutside: onTapOutsideRaw == null
                 ? null
-                : ($flutter_15.PointerDownEvent p0) {
+                : ($flutter_15.PointerDownEvent p0) async {
                     D4.callInterpreterCallback(visitor!, onTapOutsideRaw, [p0]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onTapUpOutside: onTapUpOutsideRaw == null
                 ? null
-                : ($flutter_15.PointerUpEvent p0) {
+                : ($flutter_15.PointerUpEvent p0) async {
                     D4.callInterpreterCallback(visitor!, onTapUpOutsideRaw, [
                       p0,
                     ]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onEditingComplete: onEditingCompleteRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(
                       visitor!,
                       onEditingCompleteRaw,
                       [],
                     );
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onFieldSubmitted: onFieldSubmittedRaw == null
                 ? null
-                : (String p0) {
+                : (String p0) async {
                     D4.callInterpreterCallback(visitor!, onFieldSubmittedRaw, [
                       p0,
                     ]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onSaved: onSavedRaw == null
                 ? null
-                : (String? p0) {
+                : (String? p0) async {
                     D4.callInterpreterCallback(visitor!, onSavedRaw, [p0]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             validator: validatorRaw == null
                 ? null
@@ -157492,12 +158079,13 @@ BridgedClass _createTextFormFieldBridge() {
             undoController: undoController,
             onAppPrivateCommand: onAppPrivateCommandRaw == null
                 ? null
-                : (String p0, Map<String, dynamic> p1) {
+                : (String p0, Map<String, dynamic> p1) async {
                     D4.callInterpreterCallback(
                       visitor!,
                       onAppPrivateCommandRaw,
                       [p0, p1],
                     );
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             cursorOpacityAnimates: cursorOpacityAnimates,
             selectionHeightStyle: selectionHeightStyle,
@@ -157573,47 +158161,54 @@ BridgedClass _createTextFormFieldBridge() {
             maxLength: maxLength,
             onChanged: onChangedRaw == null
                 ? null
-                : (String p0) {
+                : (String p0) async {
                     D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onTap: onTapRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(visitor!, onTapRaw, []);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onTapAlwaysCalled: onTapAlwaysCalled,
             onTapOutside: onTapOutsideRaw == null
                 ? null
-                : ($flutter_15.PointerDownEvent p0) {
+                : ($flutter_15.PointerDownEvent p0) async {
                     D4.callInterpreterCallback(visitor!, onTapOutsideRaw, [p0]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onTapUpOutside: onTapUpOutsideRaw == null
                 ? null
-                : ($flutter_15.PointerUpEvent p0) {
+                : ($flutter_15.PointerUpEvent p0) async {
                     D4.callInterpreterCallback(visitor!, onTapUpOutsideRaw, [
                       p0,
                     ]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onEditingComplete: onEditingCompleteRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(
                       visitor!,
                       onEditingCompleteRaw,
                       [],
                     );
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onFieldSubmitted: onFieldSubmittedRaw == null
                 ? null
-                : (String p0) {
+                : (String p0) async {
                     D4.callInterpreterCallback(visitor!, onFieldSubmittedRaw, [
                       p0,
                     ]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             onSaved: onSavedRaw == null
                 ? null
-                : (String? p0) {
+                : (String? p0) async {
                     D4.callInterpreterCallback(visitor!, onSavedRaw, [p0]);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             validator: validatorRaw == null
                 ? null
@@ -157693,12 +158288,13 @@ BridgedClass _createTextFormFieldBridge() {
             undoController: undoController,
             onAppPrivateCommand: onAppPrivateCommandRaw == null
                 ? null
-                : (String p0, Map<String, dynamic> p1) {
+                : (String p0, Map<String, dynamic> p1) async {
                     D4.callInterpreterCallback(
                       visitor!,
                       onAppPrivateCommandRaw,
                       [p0, p1],
                     );
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             cursorOpacityAnimates: cursorOpacityAnimates,
             selectionHeightStyle: selectionHeightStyle,
@@ -157987,8 +158583,9 @@ BridgedClass _createMaterialTextSelectionControlsBridge() {
           textHeight,
           onTapRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(visitor!, onTapRaw, []);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
         );
       },
@@ -158997,8 +159594,9 @@ BridgedClass _createTextSelectionToolbarTextButtonBridge() {
           padding: padding,
           onPressed: onPressedRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(visitor!, onPressedRaw, []);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           alignment: alignment,
         );
@@ -159196,8 +159794,9 @@ BridgedClass _createTextSelectionToolbarTextButtonBridge() {
           child: child,
           onPressed: onPressedRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(visitor!, onPressedRaw, []);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           padding: padding,
           alignment: alignment,
@@ -162796,8 +163395,9 @@ BridgedClass _createAnimatedThemeBridge() {
             curve: curve,
             onEnd: onEndRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(visitor!, onEndRaw, []);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             child: child,
           );
@@ -162814,8 +163414,9 @@ BridgedClass _createAnimatedThemeBridge() {
             curve: curve,
             onEnd: onEndRaw == null
                 ? null
-                : () {
+                : () async {
                     D4.callInterpreterCallback(visitor!, onEndRaw, []);
+                    await Future.delayed(const Duration(milliseconds: 1));
                   },
             child: child,
             duration: duration,
@@ -163328,8 +163929,9 @@ BridgedClass _createRestorableTimeOfDayBridge() {
           );
         }
         final listenerRaw = positional[0];
-        t.addListener(() {
+        t.addListener(() async {
           D4.callInterpreterCallback(visitor!, listenerRaw, []);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -163345,8 +163947,9 @@ BridgedClass _createRestorableTimeOfDayBridge() {
           );
         }
         final listenerRaw = positional[0];
-        t.removeListener(() {
+        t.removeListener(() async {
           D4.callInterpreterCallback(visitor!, listenerRaw, []);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -163477,10 +164080,11 @@ BridgedClass _createTimePickerDialogBridge() {
           orientation: orientation,
           onEntryModeChanged: onEntryModeChangedRaw == null
               ? null
-              : ($flutter_192.TimePickerEntryMode p0) {
+              : ($flutter_192.TimePickerEntryMode p0) async {
                   D4.callInterpreterCallback(visitor!, onEntryModeChangedRaw, [
                     p0,
                   ]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           switchToInputEntryModeIcon: switchToInputEntryModeIcon,
           switchToTimerEntryModeIcon: switchToTimerEntryModeIcon,
@@ -164693,8 +165297,9 @@ BridgedClass _createToggleButtonsBridge() {
           isSelected: isSelected,
           onPressed: onPressedRaw == null
               ? null
-              : (int p0) {
+              : (int p0) async {
                   D4.callInterpreterCallback(visitor!, onPressedRaw, [p0]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           mouseCursor: mouseCursor,
           tapTargetSize: tapTargetSize,
@@ -165732,8 +166337,9 @@ BridgedClass _createTooltipBridge() {
           enableFeedback: enableFeedback,
           onTriggered: onTriggeredRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(visitor!, onTriggeredRaw, []);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           mouseCursor: mouseCursor,
           ignorePointer: ignorePointer,
@@ -166047,8 +166653,9 @@ BridgedClass _createTooltipStateBridge() {
           );
         }
         final fnRaw = positional[0];
-        t.setState(() {
+        t.setState(() async {
           D4.callInterpreterCallback(visitor!, fnRaw, []);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -166164,8 +166771,9 @@ BridgedClass _createTooltipStateBridge() {
           );
         }
         final onTickRaw = positional[0];
-        return t.createTicker((Duration p0) {
+        return t.createTicker((Duration p0) async {
           D4.callInterpreterCallback(visitor!, onTickRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
       },
     },
@@ -167512,8 +168120,9 @@ BridgedClass _createUserAccountsDrawerHeaderBridge() {
           accountEmail: accountEmail,
           onDetailsPressed: onDetailsPressedRaw == null
               ? null
-              : () {
+              : () async {
                   D4.callInterpreterCallback(visitor!, onDetailsPressedRaw, []);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           arrowColor: arrowColor,
         );
@@ -168907,8 +169516,9 @@ BridgedClass _createAnimationControllerBridge() {
           );
         }
         final listenerRaw = positional[0];
-        t.addListener(() {
+        t.addListener(() async {
           D4.callInterpreterCallback(visitor!, listenerRaw, []);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -168924,8 +169534,9 @@ BridgedClass _createAnimationControllerBridge() {
           );
         }
         final listenerRaw = positional[0];
-        t.removeListener(() {
+        t.removeListener(() async {
           D4.callInterpreterCallback(visitor!, listenerRaw, []);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -168941,8 +169552,9 @@ BridgedClass _createAnimationControllerBridge() {
           );
         }
         final listenerRaw = positional[0];
-        t.addStatusListener(($flutter_1.AnimationStatus p0) {
+        t.addStatusListener(($flutter_1.AnimationStatus p0) async {
           D4.callInterpreterCallback(visitor!, listenerRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -168958,8 +169570,9 @@ BridgedClass _createAnimationControllerBridge() {
           );
         }
         final listenerRaw = positional[0];
-        t.removeStatusListener(($flutter_1.AnimationStatus p0) {
+        t.removeStatusListener(($flutter_1.AnimationStatus p0) async {
           D4.callInterpreterCallback(visitor!, listenerRaw, [p0]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -170959,11 +171572,12 @@ BridgedClass _createImageProviderBridge() {
           configuration: configuration,
           handleError: handleErrorRaw == null
               ? null
-              : (Object p0, StackTrace? p1) {
+              : (Object p0, StackTrace? p1) async {
                   D4.callInterpreterCallback(visitor!, handleErrorRaw, [
                     p0,
                     p1,
                   ]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
         );
       },
@@ -171001,8 +171615,9 @@ BridgedClass _createImageProviderBridge() {
         (t as dynamic).resolveStreamForKey(configuration, stream, key, (
           Object p0,
           StackTrace? p1,
-        ) {
+        ) async {
           D4.callInterpreterCallback(visitor!, handleErrorRaw, [p0, p1]);
+          await Future.delayed(const Duration(milliseconds: 1));
         });
         return null;
       },
@@ -171186,13 +171801,15 @@ BridgedClass _createTextSpanBridge() {
           mouseCursor: mouseCursor,
           onEnter: onEnterRaw == null
               ? null
-              : ($flutter_15.PointerEnterEvent p0) {
+              : ($flutter_15.PointerEnterEvent p0) async {
                   D4.callInterpreterCallback(visitor!, onEnterRaw, [p0]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           onExit: onExitRaw == null
               ? null
-              : ($flutter_15.PointerExitEvent p0) {
+              : ($flutter_15.PointerExitEvent p0) async {
                   D4.callInterpreterCallback(visitor!, onExitRaw, [p0]);
+                  await Future.delayed(const Duration(milliseconds: 1));
                 },
           semanticsLabel: semanticsLabel,
           semanticsIdentifier: semanticsIdentifier,
