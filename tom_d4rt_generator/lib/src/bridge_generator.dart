@@ -600,6 +600,16 @@ class ExtensionInfo {
   /// Instance setter names defined in this extension.
   final List<String> setterNames;
 
+  /// extsetter1: the setters of [setterNames] with their parameter types
+  /// (`returnType`) and those types' URIs, so the adapter converts the
+  /// script's value as a class setter's does. A setter without an entry here
+  /// is assigned `value as dynamic`.
+  final List<MemberInfo> setters;
+
+  /// The extension's type parameters with their bounds (null: unbounded): a
+  /// setter typed by one is converted to its bound, or `dynamic`.
+  final Map<String, String?> typeParameters;
+
   /// Instance method names defined in this extension.
   /// @deprecated Use [methods] instead for full parameter info.
   final List<String> methodNames;
@@ -617,6 +627,8 @@ class ExtensionInfo {
     required this.sourceFile,
     this.getterNames = const [],
     this.setterNames = const [],
+    this.setters = const [],
+    this.typeParameters = const {},
     this.methodNames = const [],
     this.methods = const [],
   });
@@ -636,6 +648,8 @@ class ExtensionInfo {
     sourceFile: sourceFile,
     getterNames: getterNames,
     setterNames: setterNames,
+    setters: setters,
+    typeParameters: typeParameters,
     methodNames: methodNames,
     methods: methods,
   );
@@ -1208,6 +1222,11 @@ const noExportsFoundError = 'No exports found in barrel files';
 class BridgeGenerator {
   /// Workspace root path.
   final String workspacePath;
+
+  /// Records extension setters' parameter types and extension type
+  /// parameters for the extensions discovered through imports (GEN-049), the
+  /// way [ElementModeExtractor] records them for the bridged libraries'.
+  final ElementModeExtractor _typeRecorder = ElementModeExtractor();
 
   /// Package name for imports (e.g., 'my_package').
   final String? packageName;
@@ -4633,6 +4652,7 @@ class BridgeGenerator {
 
           final getterNames = <String>[];
           final setterNames = <String>[];
+          final setters = <MemberInfo>[];
           final methodNames = <String>[];
 
           for (final getter in extElement.getters) {
@@ -4651,6 +4671,7 @@ class BridgeGenerator {
                 ? setterName.substring(0, setterName.length - 1)
                 : setterName;
             setterNames.add(cleanName);
+            setters.add(_typeRecorder.setterMember(setter, cleanName));
           }
 
           for (final method in extElement.methods) {
@@ -4679,6 +4700,8 @@ class BridgeGenerator {
               sourceFile: extUri.toString(),
               getterNames: getterNames,
               setterNames: setterNames,
+              setters: setters,
+              typeParameters: _typeRecorder.extensionTypeParameters(extElement),
               methodNames: methodNames,
             ),
           );
@@ -7107,9 +7130,22 @@ class BridgeGenerator {
       // Setter adapters
       if (ext.setterNames.isNotEmpty) {
         buffer.writeln('        setters: {');
+        final setterInfo = {for (final s in ext.setters) s.name: s};
         for (final setter in ext.setterNames) {
+          // extsetter1: the value converted to the setter's parameter type,
+          // as a class setter's adapter converts it.
+          final info = setterInfo[setter];
+          final value = info == null
+              ? 'value as dynamic'
+              : _generateSetterCast(
+                  info.returnType,
+                  paramName: setter,
+                  typeToUri: info.returnTypeToUri,
+                  classTypeParams: ext.typeParameters,
+                  sourceFilePath: ext.sourceFile,
+                );
           buffer.writeln(
-            "          '${_escapeString(setter)}': (visitor, target, value) => (target as $onTypeCast).$setter = value,",
+            "          '${_escapeString(setter)}': (visitor, target, value) => (target as $onTypeCast).$setter = $value,",
           );
         }
         buffer.writeln('        },');

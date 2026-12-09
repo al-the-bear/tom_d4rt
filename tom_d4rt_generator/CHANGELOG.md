@@ -1,3 +1,21 @@
+## 1.74.2
+
+### Fixed — a bridged extension setter converts the script's value (extsetter1)
+
+The adapter of an extension setter assigned the raw `value` (`Object?`):
+`(target as Widget).count = value`. For any setter typed other than
+`dynamic` / `Object?` the generated file did not analyze (`A value of type
+'Object?' can't be assigned to a variable of type 'int'`), so
+`d4rtgen --verify-output` failed for every package with a typed extension
+setter. `ExtensionInfo` now records each setter's parameter type with its
+type URIs (`setters`) and the extension's type parameters
+(`typeParameters`). The adapter converts the value as a class setter's
+does: `D4.extractBridgedArg<int>`, `D4.extractBridgedArgOrNull<String>`,
+`D4.coerceList<int>`, and so on, with the prefixed type. A setter typed by
+a type parameter of the extension, or `dynamic`, takes `value as dynamic`.
+No committed consumer bridges an extension setter, so every consumer's
+output is unchanged.
+
 ## 1.74.1
 
 ### Fixed — the freshness check compares the relaxer part files

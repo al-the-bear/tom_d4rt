@@ -663,6 +663,43 @@ class ElementModeExtractor {
     return EnumMethodDetail(name: method.name ?? '', parameters: params);
   }
 
+  /// [setter] named [name] as a [MemberInfo]: `isSetter`, its parameter's
+  /// type as `returnType` with that type's URIs, `dynamic` without one. The
+  /// class and the extension setter adapters convert the script's value to it.
+  MemberInfo setterMember(SetterElement setter, String name) {
+    final params = setter.formalParameters;
+    final paramType = params.isNotEmpty ? params.first.type : null;
+    final typeInfo = _collectTypeInfo(paramType);
+    return MemberInfo(
+      name: name,
+      returnType: paramType != null ? _renderDartType(paramType) : 'dynamic',
+      returnTypeImportUris: typeInfo.uris,
+      returnTypeToUri: typeInfo.typeToUri,
+      isSetter: true,
+      isStatic: setter.isStatic,
+      functionTypeInfo: typeInfo.functionTypeInfo,
+      parameters: params
+          .map(
+            (p) => ParameterInfo(
+              name: p.name ?? 'value',
+              type: _renderDartType(p.type),
+              isRequired: p.isRequired,
+              isNamed: p.isNamed,
+              resolvedTypeKinds: BridgeGenerator.resolveTypeKinds(p.type),
+            ),
+          )
+          .toList(),
+    );
+  }
+
+  /// The type parameters of [ext] with their bounds (null: unbounded), as a
+  /// class records its own.
+  Map<String, String?> extensionTypeParameters(ExtensionElement ext) => {
+    for (final tp in ext.typeParameters)
+      if (tp.name != null)
+        tp.name!: tp.bound != null ? _renderDartType(tp.bound!) : null,
+  };
+
   // ---------------------------------------------------------------------------
   // Extensions
   // ---------------------------------------------------------------------------
@@ -707,6 +744,7 @@ class ElementModeExtractor {
 
     final getterNames = <String>[];
     final setterNames = <String>[];
+    final setters = <MemberInfo>[];
     final methodNames = <String>[];
     final methods = <MemberInfo>[];
 
@@ -725,6 +763,7 @@ class ElementModeExtractor {
       if (sname == null) continue;
       if (skipPrivate && sname.startsWith('_')) continue;
       setterNames.add(sname);
+      setters.add(setterMember(setter, sname));
     }
     for (final method in ext.methods) {
       if (method.isStatic) continue;
@@ -750,6 +789,8 @@ class ElementModeExtractor {
         sourceFile: _currentSourceFile ?? '',
         getterNames: getterNames,
         setterNames: setterNames,
+        setters: setters,
+        typeParameters: extensionTypeParameters(ext),
         methodNames: methodNames,
         methods: methods,
       ),
@@ -987,34 +1028,7 @@ class ElementModeExtractor {
       if (sname == null) continue;
       if (skipPrivate && sname.startsWith('_')) continue;
       if (_isInternalOrSkippable(setter)) continue;
-      final params = setter.formalParameters;
-      final paramType = params.isNotEmpty ? params.first.type : null;
-      final typeInfo = _collectTypeInfo(paramType);
-      declaredPairs.add((
-        member: MemberInfo(
-          name: sname,
-          returnType: paramType != null
-              ? _renderDartType(paramType)
-              : 'dynamic',
-          returnTypeImportUris: typeInfo.uris,
-          returnTypeToUri: typeInfo.typeToUri,
-          isSetter: true,
-          isStatic: setter.isStatic,
-          functionTypeInfo: typeInfo.functionTypeInfo,
-          parameters: params
-              .map(
-                (p) => ParameterInfo(
-                  name: p.name ?? 'value',
-                  type: _renderDartType(p.type),
-                  isRequired: p.isRequired,
-                  isNamed: p.isNamed,
-                  resolvedTypeKinds: BridgeGenerator.resolveTypeKinds(p.type),
-                ),
-              )
-              .toList(),
-        ),
-        element: setter,
-      ));
+      declaredPairs.add((member: setterMember(setter, sname), element: setter));
     }
 
     for (final method in classElement.methods) {
