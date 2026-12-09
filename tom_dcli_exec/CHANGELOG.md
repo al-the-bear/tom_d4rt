@@ -1,3 +1,13 @@
+## 2.10.2
+
+### Changed — on tom_d4rt_ast 0.271.0 (nsmset1)
+
+`tom_d4rt_ast` ^0.271.0, `tom_d4rt_exec` ^1.63.1 and `tom_ast_generator`
+^0.2.13. In a `dclie` script, an assignment through `dynamic` to a name no
+class, superclass, mixin or interface declares calls noSuchMethod as in Dart:
+a declared or inherited one answers, Object's throws NoSuchMethodError. It no
+longer stores a new field.
+
 ## 2.10.1
 
 ### Fixed — global functions take a script's collections (tom_d4rt_generator 1.75.0)
