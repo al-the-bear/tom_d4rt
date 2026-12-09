@@ -1,3 +1,14 @@
+## 1.13.1
+
+### Changed — the relaxer parts are committed unformatted (tom_d4rt_generator 1.74.1)
+
+The three `flutter_relaxers_part<N>.b.dart` files are above the generator's
+`formatMaxBytes` (10 MB) and are now written as emitted, behind a
+`// Not formatted:` first line: formatting them took most of a regeneration
+(201 s → 79 s). Their code is the same; formatted, they are the previous
+files. The dev dependency on the generator is `^1.74.1`, the first release
+that writes them so and whose freshness check compares the part files.
+
 ## 1.13.0
 
 ### Changed — on the interpreter release for GitHub #13, #18, #25-#33, bridges by tom_d4rt_generator 1.72.0
