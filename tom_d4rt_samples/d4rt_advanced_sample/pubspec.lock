@@ -597,10 +597,10 @@ packages:
     dependency: transitive
     description:
       name: tom_analyzer_shared
-      sha256: "396ac4b98b382a1b73101b92644fcf09e0320b227672bfbfb2a08d6706c1fe18"
+      sha256: "1b92b121dbf2d78552d805b8b82156d7d0b11431085edae04fa3f4813b752f5b"
       url: "https://pub.dev"
     source: hosted
-    version: "0.13.1"
+    version: "0.15.0"
   tom_build_base:
     dependency: transitive
     description:
@@ -621,10 +621,10 @@ packages:
     dependency: "direct dev"
     description:
       name: tom_d4rt_generator
-      sha256: "6b88a5e2a79ea219cc4b38ba4af9a24ae898806ba64c33be9141f625672b68eb"
+      sha256: f4bb2017067a1f492fd581ef41672d6e7249474fc6734b47c149c04a7442b75b
       url: "https://pub.dev"
     source: hosted
-    version: "1.72.0"
+    version: "1.72.1"
   tom_dcli:
     dependency: transitive
     description:
@@ -653,10 +653,10 @@ packages:
     dependency: transitive
     description:
       name: uuid
-      sha256: "9b129329f58692f6e6578329498a8fe9fbe98f090beb764ffbb8ee2eadd01dcd"
+      sha256: "83dbef912bd344d484f1fabbde8e38e83c81b1a78d77f15d22017325e12ba013"
       url: "https://pub.dev"
     source: hosted
-    version: "4.6.0"
+    version: "4.7.0"
   validators2:
     dependency: transitive
     description:
