@@ -474,6 +474,41 @@ void main() {
             'without one belongs to somebody else',
       );
     });
+
+    test('G-FRESH-12: a file written unformatted is fresh, and as an orphan '
+        'is found by the header below its note [2026-12-09]', () async {
+      // d4genspeed2: every file of this run is above formatMaxBytes.
+      final buildkit = File(p.join(package.path, 'buildkit.yaml'));
+      buildkit.writeAsStringSync(
+        buildkit.readAsStringSync().replaceFirst(
+          '  name: zom_orphan\n',
+          '  name: zom_orphan\n  formatMaxBytes: 10\n',
+        ),
+      );
+      final generated = await generateBridges(configPath: buildkit.path);
+      expect(generated.errors, isEmpty);
+      final bridge = File(
+        p.join(package.path, 'lib/src/d4rt_bridges/zom_orphan_bridges.b.dart'),
+      );
+      expect(bridge.readAsStringSync(), startsWith(unformattedNote(10)));
+      await gitAddAll(package);
+      final clean = await checkBridgeFreshness(package.path);
+      expect(clean.errors, isEmpty);
+      expect(clean.isFresh, isTrue, reason: '${clean.stale}');
+      expect(clean.orphaned, isEmpty);
+
+      File(p.join(package.path, 'lib', 'src', 'old', 'retired_bridges.b.dart'))
+        ..createSync(recursive: true)
+        ..writeAsStringSync(
+          '${unformattedNote(10)}\n'
+          '// D4rt Bridge - Generated file, do not edit\n\nclass Retired {}\n',
+        );
+      await gitAddAll(package);
+      final result = await checkBridgeFreshness(package.path);
+      expect(result.orphaned.map((o) => o.path), [
+        'lib/src/old/retired_bridges.b.dart',
+      ]);
+    });
   });
 
   test('G-FRESH-07: an unresolved package is refused rather than resolved in '

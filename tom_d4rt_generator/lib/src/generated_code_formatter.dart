@@ -62,10 +62,13 @@ Future<T> withFormatMaxBytes<T>(int maxBytes, Future<T> Function() body) =>
 int get currentFormatMaxBytes =>
     Zone.current[_formatMaxBytesKey] as int? ?? defaultFormatMaxBytes;
 
+/// What [unformattedNote] starts with.
+const String unformattedNotePrefix = '// Not formatted:';
+
 /// The first line of a file written unformatted under [maxBytes].
 String unformattedNote(int maxBytes) =>
-    '// Not formatted: longer than d4rtgen\'s formatMaxBytes ($maxBytes); '
-    'formatting it would take most of the generation run.';
+    '$unformattedNotePrefix longer than d4rtgen\'s formatMaxBytes '
+    '($maxBytes); formatting it would take most of the generation run.';
 
 /// [code] formatted for the package containing [outputPath].
 ///

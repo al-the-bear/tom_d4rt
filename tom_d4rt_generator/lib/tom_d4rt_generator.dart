@@ -32,7 +32,11 @@ export 'src/generation_preview.dart';
 export 'src/element_mode_extractor.dart' show ElementExtractionCache;
 export 'src/generated_stamp.dart';
 export 'src/generated_code_formatter.dart'
-    show defaultFormatMaxBytes, unformattedNote, withFormatMaxBytes;
+    show
+        defaultFormatMaxBytes,
+        unformattedNote,
+        unformattedNotePrefix,
+        withFormatMaxBytes;
 export 'src/generation_timings.dart'
     show GenerationTimings, TimingPhase, TimingPass, PhaseStats, PassStats;
 export 'src/bridge_generator.dart';

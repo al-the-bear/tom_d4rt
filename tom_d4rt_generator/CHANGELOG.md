@@ -1,3 +1,19 @@
+## 1.74.1
+
+### Fixed — the freshness check compares the relaxer part files
+
+`generateBridges` reported the relaxer file but not its part files
+(relaxsize1), so `checkBridgeFreshness`, `d4rtgen --dry-run` and the
+consumers' freshness gates never compared them: a stale part passed as fresh.
+`outputFiles` now lists the parts (`RelaxerGenerationResult.writtenFiles`).
+
+### Fixed — the orphan scan reads the header below the unformatted note
+
+A generated file written unformatted (1.74.0) starts with its
+`// Not formatted:` note, so the orphan scan, which recognises generated files
+by their first line, no longer recognised one no run writes any more. It now
+reads the header below the note.
+
 ## 1.74.0
 
 ### Changed — files above `formatMaxBytes` are written unformatted (d4genspeed2)

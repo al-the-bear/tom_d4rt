@@ -67,6 +67,9 @@ class RelaxerGenerationResult {
   /// too large for one file (relaxsize1); empty when it fits in one.
   final List<String> partFiles;
 
+  /// Every file written: [outputFile] and its [partFiles].
+  List<String> get writtenFiles => [?outputFile, ...partFiles];
+
   const RelaxerGenerationResult({
     this.outputFile,
     this.wrapperClassesGenerated = 0,

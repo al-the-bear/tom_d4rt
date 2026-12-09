@@ -723,9 +723,8 @@ Future<GenerationResult> _generateBridges({
           importedNames: importedNames,
         ),
       );
-      if (relaxerResult.outputFile != null) {
-        outputFiles.add(relaxerResult.outputFile!);
-      }
+      // Its part files too: the freshness check compares what is reported.
+      outputFiles.addAll(relaxerResult.writtenFiles);
       errors.addAll(relaxerResult.errors);
       if (relaxerResult.wrapperClassesGenerated > 0) {
         print(

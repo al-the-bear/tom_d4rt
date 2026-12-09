@@ -32,6 +32,7 @@ import 'package:path/path.dart' as p;
 
 import 'bridge_api.dart';
 import 'build_config_loader.dart';
+import 'generated_code_formatter.dart' show unformattedNotePrefix;
 import 'generation_preview.dart';
 import 'package_config_locator.dart';
 
@@ -271,7 +272,7 @@ Future<BridgeFreshness> checkBridgeFreshness(String projectPath) async {
     if (written.contains(p.normalize(relative))) continue;
     final file = File(p.join(packageRoot, relative));
     if (!file.existsSync()) continue;
-    final first = _firstLine(file);
+    final first = _headerLine(file);
     if (first == null) continue;
     final header = _generatedHeaders.firstWhere(
       (h) => first.trim() == h,
@@ -283,12 +284,22 @@ Future<BridgeFreshness> checkBridgeFreshness(String projectPath) async {
   return (orphaned: orphaned, skipped: null);
 }
 
-/// The first line of [file], or null when it cannot be read as text.
-String? _firstLine(File file) {
+/// The header line of [file]: its first line, or the one below a leading
+/// [unformattedNote] (d4genspeed2); null when it cannot be read as text.
+String? _headerLine(File file) {
   try {
     final content = file.readAsStringSync();
-    final end = content.indexOf('\n');
-    return end < 0 ? content : content.substring(0, end);
+    String lineAt(int start) {
+      final end = content.indexOf('\n', start);
+      return end < 0 ? content.substring(start) : content.substring(start, end);
+    }
+
+    final first = lineAt(0);
+    if (first.startsWith(unformattedNotePrefix) &&
+        first.length < content.length) {
+      return lineAt(first.length + 1);
+    }
+    return first;
   } on FileSystemException {
     return null;
   }

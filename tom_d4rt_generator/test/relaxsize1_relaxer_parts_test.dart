@@ -135,6 +135,9 @@ void main() {
       'relaxers_part1.b.dart',
       'relaxers_part2.b.dart',
     ]);
+    // d4genspeed2: generateBridges reports writtenFiles, so the freshness
+    // check compares the parts too.
+    expect(result.writtenFiles, [result.outputFile, ...result.partFiles]);
     expect(main, contains("part 'relaxers_part1.b.dart';"));
     expect(main, contains("part 'relaxers_part2.b.dart';"));
     expect(
