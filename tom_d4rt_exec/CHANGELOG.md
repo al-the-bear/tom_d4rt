@@ -1,3 +1,15 @@
+## 1.63.1
+
+### Changed — tom_d4rt_ast ^0.271.0 (nsmset1)
+
+The interpreter floor moves to tom_d4rt_ast 0.271.0 (with tom_ast_generator
+^0.2.13): an assignment through `dynamic` to a name no class, superclass, mixin
+or interface declares calls noSuchMethod as in Dart. A declared or inherited
+noSuchMethod answers; Object's throws NoSuchMethodError. It no longer stores a
+new field. `test/nsmset1_dynamic_setter_miss_test.dart` is the port of
+tom_d4rt's test, and I-MISC-232 asserts the NoSuchMethodError, as its
+reference does.
+
 ## 1.63.0
 
 ### Fixed — the static name pass binds an if-case element's pattern (GitHub #27)
