@@ -1,6 +1,6 @@
 // D4rt Bridge - Generated file, do not edit
 // Sources: 76 files
-// Generated: 2026-12-08T06:44:43.027696 by tom_d4rt_generator 1.72.0
+// Generated: 2026-12-09T20:36:26.813820 by tom_d4rt_generator 1.75.0
 
 // ignore_for_file: unused_import, deprecated_member_use, prefer_function_declarations_over_variables, implementation_imports, sort_child_properties_last, non_constant_identifier_names, avoid_function_literals_in_foreach_calls, invalid_use_of_protected_member, unnecessary_non_null_assertion, invalid_use_of_visible_for_testing_member, unnecessary_cast, unused_local_variable, no_leading_underscores_for_local_identifiers, prefer_is_empty, unnecessary_question_mark, unreachable_switch_case, unintended_html_in_doc_comment, empty_constructor_bodies, prefer_const_constructors_in_immutables, prefer_final_fields, unused_field, must_call_super, no_logic_in_create_state, use_key_in_widget_constructors, annotate_overrides, non_const_argument_for_const_parameter, unnecessary_import
 
@@ -1774,10 +1774,14 @@ class DcliBridge {
                   ).then((v) => v as dynamic);
                 })
                 as Future<dynamic> Function();
-        final environment = D4.getRequiredNamedArg<Map<String, String>>(
-          named,
+        if (!named.containsKey('environment') || named['environment'] == null) {
+          throw ArgumentError(
+            'withEnvironmentAsync: Missing required named argument "environment"',
+          );
+        }
+        final environment = D4.coerceMap<String, String>(
+          named['environment'],
           'environment',
-          'withEnvironmentAsync',
         );
         return $dcli_core_9.withEnvironmentAsync<dynamic>(
           callback,
@@ -2238,12 +2242,12 @@ class DcliBridge {
       },
       'withFileProtectionAsync': (visitor, positional, named, typeArgs) {
         D4.requireMinArgs(positional, 2, 'withFileProtectionAsync');
-        final protected = D4.getRequiredArg<List<String>>(
-          positional,
-          0,
-          'protected',
-          'withFileProtectionAsync',
-        );
+        if (positional.isEmpty) {
+          throw ArgumentError(
+            'withFileProtectionAsync: Missing required argument "protected" at position 0',
+          );
+        }
+        final protected = D4.coerceList<String>(positional[0], 'protected');
         if (positional.length <= 1) {
           throw ArgumentError(
             'withFileProtectionAsync: Missing required argument "action" at position 1',
@@ -2332,8 +2336,8 @@ class DcliBridge {
           'method',
           $tom_dcli_6.FetchMethod.get,
         );
-        final headers = D4.getOptionalNamedArg<Map<String, String>?>(
-          named,
+        final headers = D4.coerceMapOrNull<String, String>(
+          named['headers'],
           'headers',
         );
         final data = D4.getOptionalNamedArg<$tom_dcli_6.FetchData?>(
@@ -2653,12 +2657,12 @@ class DcliBridge {
           'command',
           'startFromArgs',
         );
-        final args = D4.getRequiredArg<List<String>>(
-          positional,
-          1,
-          'args',
-          'startFromArgs',
-        );
+        if (positional.length <= 1) {
+          throw ArgumentError(
+            'startFromArgs: Missing required argument "args" at position 1',
+          );
+        }
+        final args = D4.coerceList<String>(positional[1], 'args');
         final progress = D4.getOptionalNamedArg<$tom_dcli_19.Progress?>(
           named,
           'progress',
