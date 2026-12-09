@@ -1,6 +1,6 @@
 // D4rt Bridge - Generated file, do not edit
 // Sources: 46 files
-// Generated: 2026-12-07T04:32:45.054668 by tom_d4rt_generator 1.72.0
+// Generated: 2026-12-09T20:41:14.809602 by tom_d4rt_generator 1.75.0
 
 // ignore_for_file: unused_import, deprecated_member_use, prefer_function_declarations_over_variables, implementation_imports, sort_child_properties_last, non_constant_identifier_names, avoid_function_literals_in_foreach_calls, invalid_use_of_protected_member, unnecessary_non_null_assertion, invalid_use_of_visible_for_testing_member, unnecessary_cast, unused_local_variable, no_leading_underscores_for_local_identifiers, prefer_is_empty, unnecessary_question_mark, unreachable_switch_case, unintended_html_in_doc_comment, empty_constructor_bodies, prefer_const_constructors_in_immutables, prefer_final_fields, unused_field, must_call_super, no_logic_in_create_state, use_key_in_widget_constructors, annotate_overrides, non_const_argument_for_const_parameter, unnecessary_import
 
@@ -3343,12 +3343,15 @@ class FlutterPaintingBridge {
       },
       'combineSemanticsInfo': (visitor, positional, named, typeArgs) {
         D4.requireMinArgs(positional, 1, 'combineSemanticsInfo');
+        if (positional.isEmpty) {
+          throw ArgumentError(
+            'combineSemanticsInfo: Missing required argument "infoList" at position 0',
+          );
+        }
         final infoList = D4
-            .getRequiredArg<List<$flutter_37.InlineSpanSemanticsInformation>>(
-              positional,
-              0,
+            .coerceList<$flutter_37.InlineSpanSemanticsInformation>(
+              positional[0],
               'infoList',
-              'combineSemanticsInfo',
             );
         return $flutter_37.combineSemanticsInfo(infoList);
       },
@@ -3404,18 +3407,18 @@ class FlutterPaintingBridge {
       },
       'lerpFontVariations': (visitor, positional, named, typeArgs) {
         D4.requireMinArgs(positional, 3, 'lerpFontVariations');
-        final a = D4.getRequiredArg<List<FontVariation>?>(
-          positional,
-          0,
-          'a',
-          'lerpFontVariations',
-        );
-        final b = D4.getRequiredArg<List<FontVariation>?>(
-          positional,
-          1,
-          'b',
-          'lerpFontVariations',
-        );
+        if (positional.isEmpty) {
+          throw ArgumentError(
+            'lerpFontVariations: Missing required argument "a" at position 0',
+          );
+        }
+        final a = D4.coerceListOrNull<FontVariation>(positional[0], 'a');
+        if (positional.length <= 1) {
+          throw ArgumentError(
+            'lerpFontVariations: Missing required argument "b" at position 1',
+          );
+        }
+        final b = D4.coerceListOrNull<FontVariation>(positional[1], 'b');
         final t = D4.getRequiredArg<double>(
           positional,
           2,

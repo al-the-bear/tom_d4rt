@@ -4976,13 +4976,53 @@ the newest covering the base corpus with `**Current base-corpus baseline.**`
 marker in the same edit; SCE255 in `test/interpreter_issues_doc_test.dart`
 fails when a marker is left on an older entry.
 
+### 2026-12-09 — base corpus, both twins, at tom_d4rt 1.289.0 / tom_d4rt_ast 0.270.0 / tom_d4rt_generator 1.75.0: global functions take a script's collections
+
+**Current base-corpus baseline.** The newest run of the base corpus; a new base
+run is compared against this one, and moves the marker.
+
+**Why this run exists.** gendeflist1 published `tom_d4rt_generator` 1.75.0. A
+bridged global function's `List` / `Set` / `Map` parameters are converted
+from the script's collection (`D4.coerceList` / `coerceSet` / `coerceMap`)
+instead of being read with `getRequiredArg<List<T>>`, which refuses a
+script's `List<Object?>`. An untyped empty collection default is written with
+its element types. The regeneration changed five bridge files in each twin
+(`foundation`, `painting`, `widgets`, `material_widgets`, `cupertino`: global
+helpers such as `listEquals`, `setEquals`, `mapEquals` and `compute`). Every
+other file changed only its generator stamp. The interpreters are unchanged.
+
+| Package | `tom_d4rt` | `tom_d4rt_ast` | `tom_d4rt_generator` |
+| ------- | ---------- | -------------- | -------------------- |
+| `tom_d4rt_flutter` | **1.289.0** | — | **1.75.0** |
+| `tom_d4rt_flutter/test/tom_d4rt_flutter_test_app` | **1.289.0** | — | — |
+| `tom_d4rt_flutter_ast` | **1.289.0** | **0.270.0** | **1.75.0** |
+| `tom_d4rt_flutter_ast/test/tom_d4rt_flutter_ast_app` | — | **0.270.0** | — |
+
+**Result.** `run_base_tests.sh` in each twin, hosted, one twin at a time, with
+the regenerated bridges in the tree:
+
+| Twin | Run | files | base (17) |
+| ---- | --- | ----- | --------- |
+| `tom_d4rt_flutter_ast` | `basetestlog_20261209-2050-gendeflist1-base` | 17 | **927 / 1 / 0** |
+| `tom_d4rt_flutter` | `basetestlog_20261209-2130-gendeflist1-base` | 17 | **927 / 1 / 0** |
+
+**Against the baselines.** The base files of the 2026-12-07 run below, file
+for file in both twins (every file's exit code and counts equal). The one skip
+is `flutter_base_15`'s platform skip, unchanged: no rising skip. Every file
+exits 0.
+
+**Framework errors** (SCE247 trailer):
+
+- `tom_d4rt_flutter_ast`: 0 framework error(s) in 0 of 910 script(s); 0 refused callback(s)
+- `tom_d4rt_flutter`: 0 framework error(s) in 0 of 910 script(s); 0 refused callback(s)
+
 ### 2026-12-07 — BOTH corpora (full run), both twins, at tom_d4rt 1.289.0 / tom_d4rt_ast 0.270.0 / tom_d4rt_generator 1.72.0: the GitHub #13, #18, #25-#33 batch release
 
 **Current full-corpus baseline.** The newest run of the full corpus; a new full
 run is compared against this one, and moves the marker.
 
-**Current base-corpus baseline.** The newest run of the base corpus; a new base
-run is compared against this one, and moves the marker.
+**Superseded as the base-corpus baseline** by the 2026-12-09 run above
+(generator 1.75.0, global functions take a script's collections).
 
 **Why this run exists.** ghissues9990 published the fourth GitHub-issue batch
 (#13 setter follow-up, #18 follow-up, #25-#33, with vsbrunner2 / vsbrunner3):

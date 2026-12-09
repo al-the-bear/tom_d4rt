@@ -1,6 +1,6 @@
 // D4rt Bridge - Generated file, do not edit
 // Sources: 27 files
-// Generated: 2026-12-07T04:31:02.293118 by tom_d4rt_generator 1.72.0
+// Generated: 2026-12-09T20:38:21.575655 by tom_d4rt_generator 1.75.0
 
 // ignore_for_file: unused_import, deprecated_member_use, prefer_function_declarations_over_variables, implementation_imports, sort_child_properties_last, non_constant_identifier_names, avoid_function_literals_in_foreach_calls, invalid_use_of_protected_member, unnecessary_non_null_assertion, invalid_use_of_visible_for_testing_member, unnecessary_cast, unused_local_variable, no_leading_underscores_for_local_identifiers, prefer_is_empty, unnecessary_question_mark, unreachable_switch_case, unintended_html_in_doc_comment, empty_constructor_bodies, prefer_const_constructors_in_immutables, prefer_final_fields, unused_field, must_call_super, no_logic_in_create_state, use_key_in_widget_constructors, annotate_overrides, non_const_argument_for_const_parameter, unnecessary_import
 
@@ -1556,59 +1556,62 @@ class FlutterFoundationBridge {
       },
       'setEquals': (visitor, positional, named, typeArgs) {
         D4.requireMinArgs(positional, 2, 'setEquals');
-        final a = D4.getRequiredArg<Set<dynamic>?>(
-          positional,
-          0,
-          'a',
-          'setEquals',
-        );
-        final b = D4.getRequiredArg<Set<dynamic>?>(
-          positional,
-          1,
-          'b',
-          'setEquals',
-        );
+        if (positional.isEmpty) {
+          throw ArgumentError(
+            'setEquals: Missing required argument "a" at position 0',
+          );
+        }
+        final a = D4.coerceSetOrNull<dynamic>(positional[0], 'a');
+        if (positional.length <= 1) {
+          throw ArgumentError(
+            'setEquals: Missing required argument "b" at position 1',
+          );
+        }
+        final b = D4.coerceSetOrNull<dynamic>(positional[1], 'b');
         return $flutter_8.setEquals<dynamic>(a, b);
       },
       'listEquals': (visitor, positional, named, typeArgs) {
         D4.requireMinArgs(positional, 2, 'listEquals');
-        final a = D4.getRequiredArg<List<dynamic>?>(
-          positional,
-          0,
-          'a',
-          'listEquals',
-        );
-        final b = D4.getRequiredArg<List<dynamic>?>(
-          positional,
-          1,
-          'b',
-          'listEquals',
-        );
+        if (positional.isEmpty) {
+          throw ArgumentError(
+            'listEquals: Missing required argument "a" at position 0',
+          );
+        }
+        final a = D4.coerceListOrNull<dynamic>(positional[0], 'a');
+        if (positional.length <= 1) {
+          throw ArgumentError(
+            'listEquals: Missing required argument "b" at position 1',
+          );
+        }
+        final b = D4.coerceListOrNull<dynamic>(positional[1], 'b');
         return $flutter_8.listEquals<dynamic>(a, b);
       },
       'mapEquals': (visitor, positional, named, typeArgs) {
         D4.requireMinArgs(positional, 2, 'mapEquals');
-        final a = D4.getRequiredArg<Map<dynamic, dynamic>?>(
-          positional,
-          0,
-          'a',
-          'mapEquals',
-        );
-        final b = D4.getRequiredArg<Map<dynamic, dynamic>?>(
-          positional,
-          1,
-          'b',
-          'mapEquals',
-        );
+        if (positional.isEmpty) {
+          throw ArgumentError(
+            'mapEquals: Missing required argument "a" at position 0',
+          );
+        }
+        final a = D4.coerceMapOrNull<dynamic, dynamic>(positional[0], 'a');
+        if (positional.length <= 1) {
+          throw ArgumentError(
+            'mapEquals: Missing required argument "b" at position 1',
+          );
+        }
+        final b = D4.coerceMapOrNull<dynamic, dynamic>(positional[1], 'b');
         return $flutter_8.mapEquals<dynamic, dynamic>(a, b);
       },
       'binarySearch': (visitor, positional, named, typeArgs) {
         D4.requireMinArgs(positional, 2, 'binarySearch');
-        final sortedList = D4.getRequiredArg<List<Comparable<Object>>>(
-          positional,
-          0,
+        if (positional.isEmpty) {
+          throw ArgumentError(
+            'binarySearch: Missing required argument "sortedList" at position 0',
+          );
+        }
+        final sortedList = D4.coerceList<Comparable<Object>>(
+          positional[0],
           'sortedList',
-          'binarySearch',
         );
         final value = D4.getRequiredArg<Comparable<Object>>(
           positional,
@@ -1620,12 +1623,12 @@ class FlutterFoundationBridge {
       },
       'mergeSort': (visitor, positional, named, typeArgs) {
         D4.requireMinArgs(positional, 1, 'mergeSort');
-        final list = D4.getRequiredArg<List<dynamic>>(
-          positional,
-          0,
-          'list',
-          'mergeSort',
-        );
+        if (positional.isEmpty) {
+          throw ArgumentError(
+            'mergeSort: Missing required argument "list" at position 0',
+          );
+        }
+        final list = D4.coerceList<dynamic>(positional[0], 'list');
         final start = D4.getNamedArgWithDefault<int>(named, 'start', 0);
         final end = D4.getOptionalNamedArg<int?>(named, 'end');
         final compareRaw = named['compare'];

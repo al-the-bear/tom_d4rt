@@ -1,6 +1,6 @@
 // D4rt Bridge - Generated file, do not edit
 // Sources: 174 files
-// Generated: 2026-12-07T04:33:08.056869 by tom_d4rt_generator 1.72.0
+// Generated: 2026-12-09T20:41:47.791445 by tom_d4rt_generator 1.75.0
 
 // ignore_for_file: unused_import, deprecated_member_use, prefer_function_declarations_over_variables, implementation_imports, sort_child_properties_last, non_constant_identifier_names, avoid_function_literals_in_foreach_calls, invalid_use_of_protected_member, unnecessary_non_null_assertion, invalid_use_of_visible_for_testing_member, unnecessary_cast, unused_local_variable, no_leading_underscores_for_local_identifiers, prefer_is_empty, unnecessary_question_mark, unreachable_switch_case, unintended_html_in_doc_comment, empty_constructor_bodies, prefer_const_constructors_in_immutables, prefer_final_fields, unused_field, must_call_super, no_logic_in_create_state, use_key_in_widget_constructors, annotate_overrides, non_const_argument_for_const_parameter, unnecessary_import
 
@@ -10131,17 +10131,23 @@ class FlutterWidgetsBridge {
     return {
       'basicLocaleListResolution': (visitor, positional, named, typeArgs) {
         D4.requireMinArgs(positional, 2, 'basicLocaleListResolution');
-        final preferredLocales = D4.getRequiredArg<List<Locale>?>(
-          positional,
-          0,
+        if (positional.isEmpty) {
+          throw ArgumentError(
+            'basicLocaleListResolution: Missing required argument "preferredLocales" at position 0',
+          );
+        }
+        final preferredLocales = D4.coerceListOrNull<Locale>(
+          positional[0],
           'preferredLocales',
-          'basicLocaleListResolution',
         );
-        final supportedLocales = D4.getRequiredArg<Iterable<Locale>>(
-          positional,
-          1,
+        if (positional.length <= 1) {
+          throw ArgumentError(
+            'basicLocaleListResolution: Missing required argument "supportedLocales" at position 1',
+          );
+        }
+        final supportedLocales = D4.coerceList<Locale>(
+          positional[1],
           'supportedLocales',
-          'basicLocaleListResolution',
         );
         return $flutter_129.basicLocaleListResolution(
           preferredLocales,
@@ -10211,11 +10217,14 @@ class FlutterWidgetsBridge {
           'parent',
           'debugChildrenHaveDuplicateKeys',
         );
-        final children = D4.getRequiredArg<Iterable<$flutter_165.Widget>>(
-          positional,
-          1,
+        if (positional.length <= 1) {
+          throw ArgumentError(
+            'debugChildrenHaveDuplicateKeys: Missing required argument "children" at position 1',
+          );
+        }
+        final children = D4.coerceList<$flutter_165.Widget>(
+          positional[1],
           'children',
-          'debugChildrenHaveDuplicateKeys',
         );
         final message = D4.getOptionalNamedArg<String?>(named, 'message');
         return $flutter_143.debugChildrenHaveDuplicateKeys(
@@ -10226,11 +10235,14 @@ class FlutterWidgetsBridge {
       },
       'debugItemsHaveDuplicateKeys': (visitor, positional, named, typeArgs) {
         D4.requireMinArgs(positional, 1, 'debugItemsHaveDuplicateKeys');
-        final items = D4.getRequiredArg<Iterable<$flutter_165.Widget>>(
-          positional,
-          0,
+        if (positional.isEmpty) {
+          throw ArgumentError(
+            'debugItemsHaveDuplicateKeys: Missing required argument "items" at position 0',
+          );
+        }
+        final items = D4.coerceList<$flutter_165.Widget>(
+          positional[0],
           'items',
-          'debugItemsHaveDuplicateKeys',
         );
         return $flutter_143.debugItemsHaveDuplicateKeys(items);
       },
@@ -10458,13 +10470,15 @@ class FlutterWidgetsBridge {
       },
       'combineKeyEventResults': (visitor, positional, named, typeArgs) {
         D4.requireMinArgs(positional, 1, 'combineKeyEventResults');
-        final results = D4
-            .getRequiredArg<Iterable<$flutter_161.KeyEventResult>>(
-              positional,
-              0,
-              'results',
-              'combineKeyEventResults',
-            );
+        if (positional.isEmpty) {
+          throw ArgumentError(
+            'combineKeyEventResults: Missing required argument "results" at position 0',
+          );
+        }
+        final results = D4.coerceList<$flutter_161.KeyEventResult>(
+          positional[0],
+          'results',
+        );
         return $flutter_161.combineKeyEventResults(results);
       },
       'debugDescribeFocusTree': (visitor, positional, named, typeArgs) {
@@ -10696,13 +10710,15 @@ class FlutterWidgetsBridge {
           },
       'debugTransformDebugCreator': (visitor, positional, named, typeArgs) {
         D4.requireMinArgs(positional, 1, 'debugTransformDebugCreator');
-        final properties = D4
-            .getRequiredArg<Iterable<$flutter_11.DiagnosticsNode>>(
-              positional,
-              0,
-              'properties',
-              'debugTransformDebugCreator',
-            );
+        if (positional.isEmpty) {
+          throw ArgumentError(
+            'debugTransformDebugCreator: Missing required argument "properties" at position 0',
+          );
+        }
+        final properties = D4.coerceList<$flutter_11.DiagnosticsNode>(
+          positional[0],
+          'properties',
+        );
         return $flutter_284.debugTransformDebugCreator(properties);
       },
       'debugIsLocalCreationLocation': (visitor, positional, named, typeArgs) {
