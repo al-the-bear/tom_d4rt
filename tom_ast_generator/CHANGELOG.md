@@ -1,3 +1,13 @@
+## 0.2.13
+
+### Changed — tom_d4rt_ast ^0.271.0 (nsmset1)
+
+The interpreter floor moves to tom_d4rt_ast 0.271.0, where an assignment
+through `dynamic` to a name nothing declares calls noSuchMethod as in Dart,
+so a project bundling with this version runs its bundles on it. The bundler
+is unchanged. `tool/write_nsmset1_fixtures.dart` writes the AST twin's
+bundles for that change.
+
 ## 0.2.12
 
 ### Fixed — a collection `if` element keeps its case clause (ghissues85, GitHub #27)
@@ -443,7 +453,6 @@ the test by name, instead of disappearing the way `configurations` did.
 The tree's stamp has read 0.1.6 for some time; published 0.1.5 still ships one
 saying 0.1.4, so `astgen --version` from pub.dev names the wrong release. This
 release carries the corrected stamp.
-
 
 ### Changed — formatted the tree once (scd82)
 
