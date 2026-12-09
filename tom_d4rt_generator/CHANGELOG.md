@@ -1,3 +1,26 @@
+## 1.75.0
+
+### Fixed — empty collection defaults are typed; a global function's collection parameters are converted (gendeflist1)
+
+- A named `List<T>` parameter of a global function with a bare `const []`
+  default was bridged as `coerced ? D4.coerceList<T>(...) : const []`. The
+  conditional's type is `List<dynamic>`, so the generated call did not
+  compile (`argument_type_not_assignable`); seen in tom_spec_engine for
+  `createReleaseFolder(model, {List<SpecRelease> releases = const []})`. An
+  untyped empty default (`const []`, `[]`, `const {}`, `{}`) is now written
+  with the parameter's element types, as methods already write it:
+  `const <SpecRelease>[]`.
+- A global function's named `Set` / `Map` parameters, and its positional
+  `List` / `Set` / `Map` parameters, were read with `getNamedArgWithDefault` /
+  `getRequiredArg` / `getOptionalArgWithDefault`. These refuse a script's
+  collection literal (`expected List<Foo>, got List<Object?>`). They are now
+  converted as a method's are (`D4.coerceList` / `coerceSet` / `coerceMap`,
+  typed empty defaults).
+
+The bridges of packages with such global functions change: dcli, dclie,
+tom_vscode_bridge and tom_spec_engine among the consumers, and the
+`dart_overview` and `example_project` examples.
+
 ## 1.74.2
 
 ### Fixed — a bridged extension setter converts the script's value (extsetter1)

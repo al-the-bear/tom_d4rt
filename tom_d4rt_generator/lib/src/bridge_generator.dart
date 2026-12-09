@@ -7850,12 +7850,24 @@ class BridgeGenerator {
                   "        final $localName = $coerceMethod<$elementType>(named['${_escapeString(param.name)}'], '${_escapeString(param.name)}');",
                 );
               } else if (param.defaultValue != null) {
-                final prefixedDefault = _prefixDefaultValue(
-                  param.defaultValue!,
-                  _getPackageUri(func.sourceFile),
-                  typeToUri: param.typeToUri,
-                  sourceFilePath: func.sourceFile,
-                );
+                // gendeflist1: the default is the other branch of a
+                // conditional with `coerceList<T>`, so a bare `const []` would
+                // make it `List<dynamic>`: give an empty literal its type.
+                final prefixedDefault =
+                    _isEmptyCollectionLiteral(param.defaultValue!)
+                    ? _getTypedDefaultValue(
+                        param.defaultValue!,
+                        param.type,
+                        typeToUri: param.typeToUri,
+                        classTypeParams: funcTypeParams,
+                        sourceFilePath: func.sourceFile,
+                      )
+                    : _prefixDefaultValue(
+                        param.defaultValue!,
+                        _getPackageUri(func.sourceFile),
+                        typeToUri: param.typeToUri,
+                        sourceFilePath: func.sourceFile,
+                      );
                 if (prefixedDefault != null) {
                   argDeclarations.add(
                     "        final $localName = named.containsKey('${_escapeString(param.name)}') && named['${_escapeString(param.name)}'] != null",
@@ -7879,6 +7891,28 @@ class BridgeGenerator {
               }
               callArgs.add('${param.name}: $localName');
               continue;
+            }
+
+            // gendeflist1: named Set and Map parameters are converted as a
+            // method's are (coerceSet / coerceMap, typed empty defaults); read
+            // with getNamedArgWithDefault, a script's `{Foo(1)}` arrived as a
+            // `Set<Object?>` and was refused.
+            if (_isSetType(param.type) || _isMapType(param.type)) {
+              final extraction = StringBuffer();
+              if (_generateNamedParamExtraction(
+                extraction,
+                param,
+                func.name,
+                sourceUri: _getPackageUri(func.sourceFile),
+                sourceFilePath: func.sourceFile,
+                classTypeParams: funcTypeParams,
+              )) {
+                argDeclarations.addAll(
+                  extraction.toString().trimRight().split('\n'),
+                );
+                callArgs.add('${param.name}: ${_getSafeLocalName(param.name)}');
+                continue;
+              }
             }
 
             if (param.isRequired) {
@@ -7972,6 +8006,33 @@ class BridgeGenerator {
               callArgs.add(localName);
               positionalIndex++;
               continue;
+            }
+
+            // gendeflist1: List, Set and Map parameters are converted as a
+            // method's are (coerceList / coerceSet / coerceMap, typed empty
+            // defaults); read with getRequiredArg / getOptionalArgWithDefault,
+            // a script's `[Foo(1)]` arrived as a `List<Object?>` and was
+            // refused.
+            if (_isListType(param.type) ||
+                _isSetType(param.type) ||
+                _isMapType(param.type)) {
+              final extraction = StringBuffer();
+              if (_generatePositionalParamExtraction(
+                extraction,
+                param,
+                positionalIndex,
+                func.name,
+                sourceUri: _getPackageUri(func.sourceFile),
+                sourceFilePath: func.sourceFile,
+                classTypeParams: funcTypeParams,
+              )) {
+                argDeclarations.addAll(
+                  extraction.toString().trimRight().split('\n'),
+                );
+                callArgs.add(_getSafeLocalName(param.name));
+                positionalIndex++;
+                continue;
+              }
             }
 
             if (param.isRequired) {
@@ -11805,6 +11866,11 @@ class BridgeGenerator {
     }
     return true;
   }
+
+  /// Whether [defaultValue] is an empty collection literal without type
+  /// arguments: `const []`, `[]`, `const {}`, `{}`.
+  static bool _isEmptyCollectionLiteral(String defaultValue) =>
+      const {'const []', '[]', 'const {}', '{}'}.contains(defaultValue.trim());
 
   /// Gets a typed default value for List/Map types.
   /// Transforms `const []` to `const <Type>[]` and `const {}` to `const <K, V>{}`.

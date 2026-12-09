@@ -1,6 +1,6 @@
 // D4rt Bridge - Generated file, do not edit
 // Sources: 16 files
-// Generated: 2026-11-18T19:05:25.778170 by tom_d4rt_generator 1.67.0
+// Generated: 2026-12-09T20:34:47.567572 by tom_d4rt_generator 1.75.0
 
 // ignore_for_file: unused_import, deprecated_member_use, prefer_function_declarations_over_variables, implementation_imports, sort_child_properties_last, non_constant_identifier_names, avoid_function_literals_in_foreach_calls, invalid_use_of_protected_member, unnecessary_non_null_assertion, invalid_use_of_visible_for_testing_member, unnecessary_cast, unused_local_variable, no_leading_underscores_for_local_identifiers, prefer_is_empty, unnecessary_question_mark, unreachable_switch_case, unintended_html_in_doc_comment, empty_constructor_bodies, prefer_const_constructors_in_immutables, prefer_final_fields, unused_field, must_call_super, no_logic_in_create_state, use_key_in_widget_constructors, annotate_overrides, non_const_argument_for_const_parameter, unnecessary_import
 
@@ -1429,8 +1429,8 @@ class AllBridge {
           'GET',
         );
         final timeout = D4.getNamedArgWithDefault<int>(named, 'timeout', 30);
-        final headers = D4.getOptionalNamedArg<Map<String, String>?>(
-          named,
+        final headers = D4.coerceMapOrNull<String, String>(
+          named['headers'],
           'headers',
         );
         return $dart_overview_10.makeRequest(
@@ -1473,12 +1473,12 @@ class AllBridge {
       },
       'transform': (visitor, positional, named, typeArgs) {
         D4.requireMinArgs(positional, 2, 'transform');
-        final numbers = D4.getRequiredArg<List<int>>(
-          positional,
-          0,
-          'numbers',
-          'transform',
-        );
+        if (positional.isEmpty) {
+          throw ArgumentError(
+            'transform: Missing required argument "numbers" at position 0',
+          );
+        }
+        final numbers = D4.coerceList<int>(positional[0], 'numbers');
         if (positional.length <= 1) {
           throw ArgumentError(
             'transform: Missing required argument "transformer" at position 1',
@@ -1533,12 +1533,12 @@ class AllBridge {
       },
       'firstOrNull': (visitor, positional, named, typeArgs) {
         D4.requireMinArgs(positional, 1, 'firstOrNull');
-        final items = D4.getRequiredArg<List<dynamic>>(
-          positional,
-          0,
-          'items',
-          'firstOrNull',
-        );
+        if (positional.isEmpty) {
+          throw ArgumentError(
+            'firstOrNull: Missing required argument "items" at position 0',
+          );
+        }
+        final items = D4.coerceList<dynamic>(positional[0], 'items');
         return $dart_overview_13.firstOrNull<dynamic>(items);
       },
       'fetchGreeting': (visitor, positional, named, typeArgs) {
@@ -1553,22 +1553,22 @@ class AllBridge {
       },
       'computeSum': (visitor, positional, named, typeArgs) {
         D4.requireMinArgs(positional, 1, 'computeSum');
-        final numbers = D4.getRequiredArg<List<int>>(
-          positional,
-          0,
-          'numbers',
-          'computeSum',
-        );
+        if (positional.isEmpty) {
+          throw ArgumentError(
+            'computeSum: Missing required argument "numbers" at position 0',
+          );
+        }
+        final numbers = D4.coerceList<int>(positional[0], 'numbers');
         return $dart_overview_6.computeSum(numbers);
       },
       'findMinMax': (visitor, positional, named, typeArgs) {
         D4.requireMinArgs(positional, 1, 'findMinMax');
-        final numbers = D4.getRequiredArg<List<int>>(
-          positional,
-          0,
-          'numbers',
-          'findMinMax',
-        );
+        if (positional.isEmpty) {
+          throw ArgumentError(
+            'findMinMax: Missing required argument "numbers" at position 0',
+          );
+        }
+        final numbers = D4.coerceList<int>(positional[0], 'numbers');
         final $result = $dart_overview_15.findMinMax(numbers);
         return InterpretedRecord([], {'max': $result.max, 'min': $result.min});
       },
