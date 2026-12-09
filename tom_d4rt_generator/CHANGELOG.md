@@ -1,3 +1,14 @@
+## 1.72.1
+
+### Changed — tom_analyzer_shared ^0.15.0; the summary-cache stage maps a workspace member itself (ghissues94)
+
+tom_analyzer_shared 0.15.0's `runSummaryCacheStage` resolves a member of a
+pub workspace through the workspace root's `pubspec.lock` and package
+config, so `generateBridges` hands it the project directory instead of
+mapping the root first (`resolutionRoot` stays for the pub-cache preflight).
+The floor also lets the consumers that take the generator resolve
+tom_analyzer_shared 0.15.0.
+
 ## 1.72.0
 
 ### Added — opt-in `strictNamedArgs`: adapters refuse unknown named arguments (ghissues88, GitHub #30)

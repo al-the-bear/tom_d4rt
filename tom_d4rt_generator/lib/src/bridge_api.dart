@@ -293,9 +293,9 @@ Future<GenerationResult> generateBridges({
   List<String>? summaryPaths;
   String? sdkSummaryPath;
   try {
-    // ghissues84: the stage reads `pubspec.lock` and the package config of
-    // the directory it is given, so a workspace member hands it the root.
-    final cacheResult = await runSummaryCacheStage(resolutionDir);
+    // A pub workspace member is resolved through its workspace root by the
+    // stage itself (tom_analyzer_shared 0.15.0, pubResolutionRoot).
+    final cacheResult = await runSummaryCacheStage(projectDir);
     summaryPaths = cacheResult?.summaryPaths;
     sdkSummaryPath = cacheResult?.sdkSummaryPath;
   } catch (e) {
