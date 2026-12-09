@@ -105,6 +105,14 @@ echo "== output: ${OUT} =="
 # (test/companion_app_resolution.dart); resolving once here keeps that refusal
 # for machines that skipped the runner.
 APP_DIR="test/tom_d4rt_flutter_test_app"
+# corpusenv1: a UTF-8 locale and `pod` on PATH for the app's CocoaPods, and a
+# stop before the first file when its Pods are out of date and nothing can
+# install them (from a non-login shell every file used to fail instead).
+# shellcheck source=companion_app_env.sh
+. "$SCRIPT_DIR/companion_app_env.sh"
+companion_app_env_setup
+companion_app_pods_check "$APP_DIR" | tee -a "$OUT/metrics.txt" || exit 1
+
 echo "== resolving ${APP_DIR} =="
 if ! pub_out="$(cd "$APP_DIR" && flutter pub get 2>&1)"; then
   echo "$pub_out"

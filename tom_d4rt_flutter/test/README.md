@@ -399,6 +399,35 @@ scripts therefore:
 Do **not** add `-j`/concurrency flags, and do **not** background (`&`) multiple
 invocations.
 
+## ⚠️ Running from a shell without a login profile
+
+An agent's shell, or `ssh host cmd`, has a minimal `PATH` and no `LANG`. The
+runners that build the companion app (`run_base_tests.sh`,
+`run_issue_analysis_tests.sh`, `run_harness_tests.sh`,
+`start_test_profiler.sh`) therefore source `companion_app_env.sh` before the
+first file:
+
+- `companion_app_env_setup` exports `LANG=en_US.UTF-8` (and `LC_ALL` /
+  `LC_CTYPE`) when no UTF-8 locale is set, and puts `pod` on `PATH` from
+  `/opt/homebrew/bin` or `/usr/local/bin` when it is not found. CocoaPods
+  refuses an ASCII locale (`Unicode Normalization not appropriate for
+  ASCII-8BIT`).
+- `companion_app_pods_check` stops the run at once, naming the remedy, when the
+  app's macOS project uses CocoaPods (`macos/Podfile`), its `Pods` are not in
+  sync with `Podfile.lock`, and no `pod` can install them:
+
+  ```text
+  remedy: cd test/tom_d4rt_flutter_test_app/macos && LANG=en_US.UTF-8 pod install
+  ```
+
+  Without it every file failed after about two minutes with `The sandbox is not
+  in sync with the Podfile.lock`.
+
+Neither companion app uses CocoaPods today: they have no plugins, and Flutter
+runs `pod install` only for an app with plugins. So the check passes at once.
+It matters again only when a plugin brings a `Podfile` back.
+The `.ps1` runners are for Windows, where neither applies.
+
 ## ⚠️ Why the per-test timeout is 60 s
 
 Every `flutter test` command in the scripts passes `--timeout 60s`. The corpus

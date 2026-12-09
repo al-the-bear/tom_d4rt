@@ -78,6 +78,13 @@ echo ""
 # resolution.dart, and it checks in attach mode too since SCD193). Resolving
 # here means the refusal is something you never see rather than something you
 # hit after a three-minute AOT build.
+# corpusenv1: a UTF-8 locale and `pod` on PATH for the app's CocoaPods, and a
+# stop when its Pods are out of date and nothing can install them.
+# shellcheck source=companion_app_env.sh
+. test/companion_app_env.sh
+companion_app_env_setup
+companion_app_pods_check "$APP_DIR" || exit 1
+
 echo "== resolving ${APP_DIR} =="
 if ! pub_out="$(cd "$APP_DIR" && flutter pub get 2>&1)"; then
   echo "$pub_out"
