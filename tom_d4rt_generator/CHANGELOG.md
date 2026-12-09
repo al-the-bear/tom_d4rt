@@ -1,3 +1,34 @@
+## 1.73.0
+
+### Added — `d4rtgen --timings`, the run's time per phase (d4genspeed1)
+
+`--timings` prints, after the run, the self and inclusive time of each phase
+(pub-cache preflight, summary cache stage, user-bridge pre-scan, module
+generation, export walk, analysis-context creation, library resolution,
+element extraction, registration files, proxies, relaxers, formatting,
+writing, verification) and how often each source file was resolved and
+walked. Off by default; it only measures, and the generated files are
+byte-identical with and without it. `GenerationTimings` gives the same from the
+API.
+
+### Changed — each source file is extracted once per run
+
+Every pass over a file (its classes, its globals, every module re-exporting
+it) ran a full element extraction of the same library: measured on the
+Flutter bridges, 3029 extractions of 644 files. A run-scoped
+`ElementExtractionCache`, shared by every module's generator, now extracts
+each file once (644); the generated files are byte-identical.
+
+### Changed — path dependencies are read from summaries
+
+The summary-cache stage now gives every `path` dependency a summary keyed by
+the content of its sources (tom_analyzer_shared's `cachePathDependencies`), so
+a path package is analysed from source only on the first run after it
+changes. Measured on tom_spec_engine (15 path dependencies): library
+resolution 13.6 s -> 0.2 s on a warm run, after one cold run that builds the
+summaries. `generateBridges(cachePathDependencies: false)` keeps the old
+behaviour; the generated files are the same either way.
+
 ## 1.72.1
 
 ### Changed — tom_analyzer_shared ^0.15.0; the summary-cache stage maps a workspace member itself (ghissues94)

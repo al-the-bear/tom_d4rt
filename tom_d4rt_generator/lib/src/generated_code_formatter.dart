@@ -25,6 +25,7 @@ import 'package:dart_style/dart_style.dart';
 import 'package:path/path.dart' as p;
 
 import 'package_config_locator.dart';
+import 'generation_timings.dart';
 import 'package:pub_semver/pub_semver.dart';
 
 /// Language versions already resolved, by package root.
@@ -35,7 +36,13 @@ final Map<String, Version> _languageVersions = {};
 /// Code the formatter cannot parse is returned unchanged: generated output that
 /// does not parse is a defect the consumer's analyzer reports with a location,
 /// and failing the whole generation here would hide which file was bad.
-String formatGeneratedDart(String code, {required String outputPath}) {
+String formatGeneratedDart(String code, {required String outputPath}) =>
+    timedPhaseSync(
+      TimingPhase.formatting,
+      () => _formatGeneratedDart(code, outputPath: outputPath),
+    );
+
+String _formatGeneratedDart(String code, {required String outputPath}) {
   final formatter = DartFormatter(
     languageVersion: _languageVersionFor(outputPath),
   );

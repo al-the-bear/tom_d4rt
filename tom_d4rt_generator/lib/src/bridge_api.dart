@@ -20,6 +20,8 @@ import 'package_config_locator.dart';
 import 'proxy_generator.dart';
 import 'relaxer_generator.dart';
 import 'generated_code_formatter.dart';
+import 'element_mode_extractor.dart' show ElementExtractionCache;
+import 'generation_timings.dart';
 import 'user_variant_sites.dart'
     show proxyClassesWithDirectives, userVariantExtractionSites;
 import 'user_bridge_prescan.dart'
@@ -144,6 +146,12 @@ List<String> builderOnlyOptionWarnings(BridgeConfig config) {
 /// When using [config], specify [projectPath] to set the project root directory
 /// for resolving relative paths in the config. Defaults to [Directory.current].
 ///
+/// [cachePathDependencies] (default on): the summary-cache stage also gives
+/// every `path` dependency a summary, keyed by its content (tom_analyzer_shared
+/// 0.14.0), so a path package is analysed from source only when it changed
+/// since a summary was made. Off, every path package is analysed from source on
+/// every run, as before; the generated files are the same either way.
+///
 /// Example using config object:
 /// ```dart
 /// final config = BridgeConfig.fromJson({...});
@@ -165,6 +173,7 @@ Future<GenerationResult> generateBridges({
   String? projectPath,
   bool verbose = false,
   bool runPubGet = true,
+  bool cachePathDependencies = true,
 }) async {
   if (config == null && configPath == null) {
     throw ArgumentError('Either config or configPath must be provided');
@@ -237,7 +246,10 @@ Future<GenerationResult> generateBridges({
   // The resolution's root: a pub workspace member's lock and package config
   // are the workspace root's (ghissues84).
   final resolutionDir = resolutionRoot(projectDir);
-  final cacheReport = PubCacheIntegrity.preflight(projectPath: resolutionDir);
+  final cacheReport = timedPhaseSync(
+    TimingPhase.pubCachePreflight,
+    () => PubCacheIntegrity.preflight(projectPath: resolutionDir),
+  );
   if (cacheReport != null) {
     return GenerationResult(
       totalClasses: 0,
@@ -295,7 +307,13 @@ Future<GenerationResult> generateBridges({
   try {
     // A pub workspace member is resolved through its workspace root by the
     // stage itself (tom_analyzer_shared 0.15.0, pubResolutionRoot).
-    final cacheResult = await runSummaryCacheStage(projectDir);
+    final cacheResult = await timedPhase(
+      TimingPhase.summaryCacheStage,
+      () => runSummaryCacheStage(
+        projectDir,
+        cachePathDependencies: cachePathDependencies,
+      ),
+    );
     summaryPaths = cacheResult?.summaryPaths;
     sdkSummaryPath = cacheResult?.sdkSummaryPath;
   } catch (e) {
@@ -318,13 +336,16 @@ Future<GenerationResult> generateBridges({
     // this path (generateBridges) previously only populated the
     // scanner from Flutter source files, which meant user bridges
     // living in the build project were invisible.
-    final sharedUserBridgeScanner = await preScanUserBridges(
-      projectDir,
-      summaryPaths: summaryPaths,
-      sdkSummaryPath: sdkSummaryPath,
-      // DFIN10: a missing annotation, or two user bridges for one target, is
-      // reported rather than dropped in silence.
-      onWarning: warnings.add,
+    final sharedUserBridgeScanner = await timedPhase(
+      TimingPhase.userBridgePrescan,
+      () => preScanUserBridges(
+        projectDir,
+        summaryPaths: summaryPaths,
+        sdkSummaryPath: sdkSummaryPath,
+        // DFIN10: a missing annotation, or two user bridges for one target, is
+        // reported rather than dropped in silence.
+        onWarning: warnings.add,
+      ),
     );
 
     // sce47: the annotation-driven directive scan, beside the user-bridge one.
@@ -333,15 +354,18 @@ Future<GenerationResult> generateBridges({
     // `@D4rtUserRelaxer` had no effect on any generated output. The decision
     // on this todo was to wire it up rather than delete it, keeping the
     // `user_relaxers/` file convention as the fallback it already is.
-    final userVariantScanner = await preScanUserVariantDirectives(
-      projectDir,
-      summaryPaths: summaryPaths,
-      sdkSummaryPath: sdkSummaryPath,
-      // Surfaced, not swallowed: a directive that extends the marker but
-      // carries no annotation, or declares variants of inconsistent arity, is
-      // a mistake the author wants told about — and this scanner's whole
-      // history is of producing nothing while looking like it worked.
-      onWarning: warnings.add,
+    final userVariantScanner = await timedPhase(
+      TimingPhase.userBridgePrescan,
+      () => preScanUserVariantDirectives(
+        projectDir,
+        summaryPaths: summaryPaths,
+        sdkSummaryPath: sdkSummaryPath,
+        // Surfaced, not swallowed: a directive that extends the marker but
+        // carries no annotation, or declares variants of inconsistent arity, is
+        // a mistake the author wants told about — and this scanner's whole
+        // history is of producing nothing while looking like it worked.
+        onWarning: warnings.add,
+      ),
     );
 
     // GEN-076: Track class names and source files across modules to prevent
@@ -373,6 +397,10 @@ Future<GenerationResult> generateBridges({
     // analysis context (summary bundles) instead of constructing a second
     // [AnalysisContextCollectionImpl] over the same workspace.
     BridgeGenerator? lastGenerator;
+
+    // d4genspeed1: the element extractions of this run, shared by every
+    // module (modules re-export the same files) and dropped with the run.
+    final extractionCache = ElementExtractionCache();
 
     // Generate bridges for each module
     for (final module in bridgeConfig.modules) {
@@ -407,6 +435,8 @@ Future<GenerationResult> generateBridges({
         // without patching the generator.
         typeMappings: bridgeConfig.typeMappings,
         additionalImports: bridgeConfig.additionalImports,
+        // d4genspeed1: one extraction per source file for the whole run.
+        extractionCache: extractionCache,
       );
       // ghissues88: the module's own setting, else the global one.
       generator.strictNamedArgs = bridgeConfig.strictNamedArgsFor(module);
@@ -421,31 +451,34 @@ Future<GenerationResult> generateBridges({
       }).toList();
 
       final normalizedOutputPath = ensureBDartExtension(module.outputPath);
-      final result = await generator.generateBridgesFromExports(
-        barrelFiles: barrelFiles,
-        outputPath: p.join(projectDir, normalizedOutputPath),
-        moduleName: module.name,
-        excludePatterns: module.excludePatterns,
-        excludeClasses: module.excludeClasses,
-        excludeEnums: module.excludeEnums,
-        excludeFunctions: module.excludeFunctions,
-        excludeConstructors: module.excludeConstructors,
-        excludeVariables: module.excludeVariables,
-        excludeSourcePatterns: module.excludeSourcePatterns,
-        // GEN-080: Forward re-export filtering params from config (matching executor)
-        followAllReExports: module.followAllReExports,
-        skipReExports: module.skipReExports.isNotEmpty
-            ? module.skipReExports
-            : null,
-        followReExports: module.followReExports.isNotEmpty
-            ? module.followReExports
-            : null,
-        importShowClause: module.importShowClause,
-        importHideClause: module.importHideClause,
-        // GEN-076: Pass already-generated class sources for cross-module dedup
-        skipClassSources: globallyGeneratedClasses.isNotEmpty
-            ? globallyGeneratedClasses
-            : null,
+      final result = await timedPhase(
+        TimingPhase.moduleGeneration,
+        () => generator.generateBridgesFromExports(
+          barrelFiles: barrelFiles,
+          outputPath: p.join(projectDir, normalizedOutputPath),
+          moduleName: module.name,
+          excludePatterns: module.excludePatterns,
+          excludeClasses: module.excludeClasses,
+          excludeEnums: module.excludeEnums,
+          excludeFunctions: module.excludeFunctions,
+          excludeConstructors: module.excludeConstructors,
+          excludeVariables: module.excludeVariables,
+          excludeSourcePatterns: module.excludeSourcePatterns,
+          // GEN-080: Forward re-export filtering params from config (matching executor)
+          followAllReExports: module.followAllReExports,
+          skipReExports: module.skipReExports.isNotEmpty
+              ? module.skipReExports
+              : null,
+          followReExports: module.followReExports.isNotEmpty
+              ? module.followReExports
+              : null,
+          importShowClause: module.importShowClause,
+          importHideClause: module.importHideClause,
+          // GEN-076: Pass already-generated class sources for cross-module dedup
+          skipClassSources: globallyGeneratedClasses.isNotEmpty
+              ? globallyGeneratedClasses
+              : null,
+        ),
       );
 
       totalClasses += result.classesGenerated;
@@ -517,7 +550,10 @@ Future<GenerationResult> generateBridges({
         projectDir,
         ensureBDartExtension(bridgeConfig.barrelPath!),
       );
-      await _generateBarrelFile(barrelPath, bridgeConfig, verbose: verbose);
+      await timedPhase(
+        TimingPhase.registrationFiles,
+        () => _generateBarrelFile(barrelPath, bridgeConfig, verbose: verbose),
+      );
       outputFiles.add(barrelPath);
     }
 
@@ -528,11 +564,14 @@ Future<GenerationResult> generateBridges({
         projectDir,
         ensureBDartExtension(bridgeConfig.dartscriptPath!),
       );
-      await _generateDartscriptFile(
-        verbose: verbose,
-        dartscriptPath,
-        bridgeConfig,
-        packageName: effectivePackageName,
+      await timedPhase(
+        TimingPhase.registrationFiles,
+        () => _generateDartscriptFile(
+          verbose: verbose,
+          dartscriptPath,
+          bridgeConfig,
+          packageName: effectivePackageName,
+        ),
       );
       outputFiles.add(dartscriptPath);
     }
@@ -544,11 +583,14 @@ Future<GenerationResult> generateBridges({
         projectDir,
         ensureBDartExtension(bridgeConfig.testRunnerPath!),
       );
-      await _generateTestRunnerFile(
-        verbose: verbose,
-        testRunnerPath,
-        bridgeConfig,
-        packageName: effectivePackageName,
+      await timedPhase(
+        TimingPhase.registrationFiles,
+        () => _generateTestRunnerFile(
+          verbose: verbose,
+          testRunnerPath,
+          bridgeConfig,
+          packageName: effectivePackageName,
+        ),
       );
       outputFiles.add(testRunnerPath);
     }
@@ -583,12 +625,15 @@ Future<GenerationResult> generateBridges({
       // processed (e.g., a proxy-only run), `lastGenerator` is null and
       // `generateProxies` will build its own summary-backed context from
       // [summaryPaths] / [sdkSummaryPath] as before.
-      final proxyResult = await generateProxies(
-        config: proxyConfig,
-        projectPath: projectDir,
-        librarySummaryPaths: summaryPaths,
-        sdkSummaryPath: sdkSummaryPath,
-        analysisContext: lastGenerator?.getOrCreateAnalysisContext(),
+      final proxyResult = await timedPhase(
+        TimingPhase.proxies,
+        () => generateProxies(
+          config: proxyConfig,
+          projectPath: projectDir,
+          librarySummaryPaths: summaryPaths,
+          sdkSummaryPath: sdkSummaryPath,
+          analysisContext: lastGenerator?.getOrCreateAnalysisContext(),
+        ),
       );
       if (proxyResult.outputFile != null) {
         outputFiles.add(proxyResult.outputFile!);
@@ -645,14 +690,17 @@ Future<GenerationResult> generateBridges({
           print('  $message');
         }
       }
-      final relaxerResult = await generateRelaxers(
-        config: bridgeConfig,
-        projectPath: projectDir,
-        globalClassLookup: globalClassLookup,
-        genericExtractionSites: allExtractionSites,
-        gen075Classes: allGen075Classes,
-        bridgedClassNames: barrelExportedClasses,
-        importedNames: importedNames,
+      final relaxerResult = await timedPhase(
+        TimingPhase.relaxers,
+        () => generateRelaxers(
+          config: bridgeConfig,
+          projectPath: projectDir,
+          globalClassLookup: globalClassLookup,
+          genericExtractionSites: allExtractionSites,
+          gen075Classes: allGen075Classes,
+          bridgedClassNames: barrelExportedClasses,
+          importedNames: importedNames,
+        ),
       );
       if (relaxerResult.outputFile != null) {
         outputFiles.add(relaxerResult.outputFile!);

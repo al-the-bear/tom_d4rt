@@ -33,6 +33,7 @@ import 'user_bridge_scanner.dart';
 import 'generated_stamp.dart';
 import 'source_package.dart';
 import 'generated_code_formatter.dart';
+import 'generation_timings.dart';
 import 'imported_names.dart';
 import 'package_config_locator.dart';
 import 'public_import_targets.dart';
@@ -1613,19 +1614,20 @@ class BridgeGenerator {
     final hasSummaries =
         (librarySummaryPaths != null && librarySummaryPaths!.isNotEmpty) ||
         sdkSummaryPath != null;
-    if (hasSummaries) {
-      _analysisContext = AnalysisContextCollectionImpl(
-        includedPaths: [absoluteWorkspacePath],
-        sdkPath: sdkSummaryPath == null ? getSdkPath() : null,
-        sdkSummaryPath: sdkSummaryPath,
-        librarySummaryPaths: librarySummaryPaths ?? const [],
-      );
-    } else {
-      _analysisContext = AnalysisContextCollection(
-        includedPaths: [absoluteWorkspacePath],
-        sdkPath: getSdkPath(),
-      );
-    }
+    _analysisContext = timedPhaseSync(
+      TimingPhase.analysisContextCreation,
+      () => hasSummaries
+          ? AnalysisContextCollectionImpl(
+              includedPaths: [absoluteWorkspacePath],
+              sdkPath: sdkSummaryPath == null ? getSdkPath() : null,
+              sdkSummaryPath: sdkSummaryPath,
+              librarySummaryPaths: librarySummaryPaths ?? const [],
+            )
+          : AnalysisContextCollection(
+              includedPaths: [absoluteWorkspacePath],
+              sdkPath: getSdkPath(),
+            ),
+    );
     return _analysisContext!;
   }
 
@@ -1656,22 +1658,20 @@ class BridgeGenerator {
     // Find the package root for this file
     // Walk up until we find a pubspec.yaml
     var dir = p.dirname(filePath);
-    String? packageRoot;
+    String? pubspecDir;
     while (dir.isNotEmpty && dir != p.dirname(dir)) {
       if (File(p.join(dir, 'pubspec.yaml')).existsSync()) {
-        packageRoot = dir;
+        pubspecDir = dir;
         break;
       }
       dir = p.dirname(dir);
     }
 
-    // Fallback to the file's parent directory if no package root found
-    packageRoot ??= p.dirname(filePath);
-
     // GEN-123: derived by walking up from [filePath], so it inherits that
     // path's shape — relative in, relative out. Absolutising here also gives
-    // the context cache a single key per package (cf. GEN-122).
-    packageRoot = analysisIncludedPath(packageRoot);
+    // the context cache a single key per package (cf. GEN-122). Falls back to
+    // the file's parent directory if no package root was found.
+    final packageRoot = analysisIncludedPath(pubspecDir ?? p.dirname(filePath));
 
     // Get or create a context for this package root
     if (!_packageAnalysisContexts.containsKey(packageRoot)) {
@@ -1694,14 +1694,19 @@ class BridgeGenerator {
       final hasSummaries =
           (librarySummaryPaths != null && librarySummaryPaths!.isNotEmpty) ||
           sdkSummaryPath != null;
-      _packageAnalysisContexts[packageRoot] = AnalysisContextCollectionImpl(
-        includedPaths: [packageRoot],
-        sdkPath: hasSummaries && sdkSummaryPath != null ? null : getSdkPath(),
-        sdkSummaryPath: sdkSummaryPath,
-        librarySummaryPaths: hasSummaries
-            ? (librarySummaryPaths ?? const [])
-            : const [],
-        packageConfigFile: packageConfigFile,
+      _packageAnalysisContexts[packageRoot] = timedPhaseSync(
+        TimingPhase.analysisContextCreation,
+        () => AnalysisContextCollectionImpl(
+          includedPaths: [packageRoot],
+          sdkPath: hasSummaries && sdkSummaryPath != null
+              ? null
+              : getSdkPath(),
+          sdkSummaryPath: sdkSummaryPath,
+          librarySummaryPaths: hasSummaries
+              ? (librarySummaryPaths ?? const [])
+              : const [],
+          packageConfigFile: packageConfigFile,
+        ),
       );
     }
 
@@ -2152,9 +2157,16 @@ class BridgeGenerator {
     this.additionalImports = const [],
     List<RecursiveBoundType>? recursiveBoundTypes,
     UserBridgeScanner? userBridgeScanner,
-  }) : recursiveBoundTypes = _mergeRecursiveBoundTypes(recursiveBoundTypes) {
+    ElementExtractionCache? extractionCache,
+  }) : recursiveBoundTypes = _mergeRecursiveBoundTypes(recursiveBoundTypes),
+       _extractionCache = extractionCache ?? ElementExtractionCache() {
     _userBridgeScanner = userBridgeScanner ?? UserBridgeScanner();
   }
+
+  /// The element extractions of this run (d4genspeed1): shared by every
+  /// module's generator when [generateBridges] passes one, else this
+  /// generator's own.
+  final ElementExtractionCache _extractionCache;
 
   /// Merges configured recursive bound types with defaults.
   ///
@@ -2675,11 +2687,14 @@ class BridgeGenerator {
     }
 
     // Parse export files to get source files and their export info
-    final exports = await parseExportFiles(
-      resolvedBarrelFiles,
-      followAllReExports: followAllReExports,
-      skipReExports: skipReExports,
-      followReExports: followReExports,
+    final exports = await timedPhase(
+      TimingPhase.exportParsing,
+      () => parseExportFiles(
+        resolvedBarrelFiles,
+        followAllReExports: followAllReExports,
+        skipReExports: skipReExports,
+        followReExports: followReExports,
+      ),
     );
 
     if (exports.isEmpty) {
@@ -2790,11 +2805,14 @@ class BridgeGenerator {
     }
 
     // Parse export files to get source files and their export info
-    final exports = await parseExportFiles(
-      resolvedBarrelFiles,
-      followAllReExports: followAllReExports,
-      skipReExports: skipReExports,
-      followReExports: followReExports,
+    final exports = await timedPhase(
+      TimingPhase.exportParsing,
+      () => parseExportFiles(
+        resolvedBarrelFiles,
+        followAllReExports: followAllReExports,
+        skipReExports: skipReExports,
+        followReExports: followReExports,
+      ),
     );
 
     if (exports.isEmpty) {
@@ -3185,9 +3203,11 @@ class BridgeGenerator {
           // file, so look up re-exports for that single file only.
           reExportSourceFiles: [sourceFile],
         );
-        await File(
-          outFile,
-        ).writeAsString(formatGeneratedDart(code, outputPath: outFile));
+        final formatted = formatGeneratedDart(code, outputPath: outFile);
+        await timedPhase(
+          TimingPhase.outputWrite,
+          () => File(outFile).writeAsString(formatted),
+        );
         outputFiles.add(outFile);
       }
     } else {
@@ -3412,9 +3432,11 @@ class BridgeGenerator {
       final outFile = outputPath.endsWith('.dart')
           ? outputPath
           : '$outputPath.dart';
-      await File(
-        outFile,
-      ).writeAsString(formatGeneratedDart(code, outputPath: outFile));
+      final formatted = formatGeneratedDart(code, outputPath: outFile);
+      await timedPhase(
+        TimingPhase.outputWrite,
+        () => File(outFile).writeAsString(formatted),
+      );
       outputFiles.add(outFile);
     }
 
@@ -3932,12 +3954,13 @@ class BridgeGenerator {
     );
 
     // Write using the FileWriter
-    await fileWriter.writeFile(
-      outputFileId,
-      formatGeneratedDart(
-        code,
-        outputPath: fileWriter.absolutePath(outputFileId),
-      ),
+    final formatted = formatGeneratedDart(
+      code,
+      outputPath: fileWriter.absolutePath(outputFileId),
+    );
+    await timedPhase(
+      TimingPhase.outputWrite,
+      () => fileWriter.writeFile(outputFileId, formatted),
     );
     outputFiles.add(fileWriter.absolutePath(outputFileId));
 
@@ -4227,6 +4250,7 @@ class BridgeGenerator {
         ? filePath
         : p.join(Directory.current.path, filePath);
     final normalizedPath = p.normalize(absolutePath);
+    countFilePass(TimingPass.parseFile, normalizedPath);
 
     try {
       final contextCollection = _getAnalysisContextFor(normalizedPath);
@@ -4277,6 +4301,7 @@ class BridgeGenerator {
           ? filePath
           : p.join(Directory.current.path, filePath);
       final normalizedPath = p.normalize(absolutePath);
+      countFilePass(TimingPass.globals, normalizedPath);
 
       try {
         // Use _getAnalysisContextFor to support cross-package file analysis
@@ -4332,6 +4357,17 @@ class BridgeGenerator {
   Future<LibraryElement?> _resolveLibraryElement(
     dynamic context,
     String normalizedPath,
+  ) {
+    countFilePass(TimingPass.libraryResolution, normalizedPath);
+    return timedPhase(
+      TimingPhase.libraryResolution,
+      () => _resolveLibraryElementUntimed(context, normalizedPath),
+    );
+  }
+
+  Future<LibraryElement?> _resolveLibraryElementUntimed(
+    dynamic context,
+    String normalizedPath,
   ) async {
     final uriString = _packageUriForFilePath(normalizedPath);
     if (uriString != null) {
@@ -4364,12 +4400,17 @@ class BridgeGenerator {
     );
     if (libraryElement == null) return null;
 
-    final extractor = ElementModeExtractor(
+    final extractor = _extractionCache.extract(
+      libraryElement,
+      normalizedPath,
       skipPrivate: skipPrivate,
       generateDeprecatedElements: generateDeprecatedElements,
       deprecatedAllowlist: deprecatedAllowlist,
+      run: (extractor, library) => timedPhaseSync(
+        TimingPhase.elementExtraction,
+        () => extractor.extract(library, normalizedPath),
+      ),
     );
-    extractor.extract(libraryElement, normalizedPath);
 
     // Phase 5 (summary-refactoring-plan): scan the same resolved library
     // element for user bridges. User bridges living in regular bridged
@@ -4441,12 +4482,17 @@ class BridgeGenerator {
     );
     if (libraryElement == null) return null;
 
-    final extractor = ElementModeExtractor(
+    final extractor = _extractionCache.extract(
+      libraryElement,
+      normalizedPath,
       skipPrivate: skipPrivate,
       generateDeprecatedElements: generateDeprecatedElements,
       deprecatedAllowlist: deprecatedAllowlist,
+      run: (extractor, library) => timedPhaseSync(
+        TimingPhase.globalsExtraction,
+        () => extractor.extract(library, normalizedPath),
+      ),
     );
-    extractor.extract(libraryElement, normalizedPath);
 
     // Populate _sourceFileImports so that _resolveDefaultTypePrefix can
     // resolve identifiers referenced from default-value expressions in

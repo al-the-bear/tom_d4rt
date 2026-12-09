@@ -34,6 +34,7 @@ import 'generated_stamp.dart';
 import 'sdk_utils.dart' show getSdkPath;
 import 'type_rendering.dart' show renderDartType, renderDartTypeExpanded;
 import 'generated_code_formatter.dart';
+import 'generation_timings.dart';
 import 'package_config_locator.dart';
 
 /// Information about a method that needs proxying.
@@ -673,8 +674,13 @@ Future<ProxyGenerationResult> generateProxies({
   if (!outputDir.existsSync()) {
     outputDir.createSync(recursive: true);
   }
-  await File(outputPath).writeAsString(
-    formatGeneratedDart(buffer.toString(), outputPath: outputPath),
+  final formatted = formatGeneratedDart(
+    buffer.toString(),
+    outputPath: outputPath,
+  );
+  await timedPhase(
+    TimingPhase.outputWrite,
+    () => File(outputPath).writeAsString(formatted),
   );
 
   if (!receiversSupported &&

@@ -40,6 +40,7 @@ import 'type_arg_selector.dart';
 import 'generic_constructor_generator.dart' show generateGenericConstructor;
 import 'generic_interceptor_generator.dart' show generateGenericInterceptor;
 import 'generated_code_formatter.dart';
+import 'generation_timings.dart';
 
 // =============================================================================
 // Result types
@@ -201,7 +202,10 @@ Future<RelaxerGenerationResult> generateRelaxers({
       outputPath: p.join(projectPath, target),
     );
     if (writeFile != null) {
-      await writeFile(target, content);
+      await timedPhase(
+        TimingPhase.outputWrite,
+        () => writeFile(target, content),
+      );
       return target;
     }
     final outputFilePath = p.join(projectPath, target);
@@ -209,7 +213,10 @@ Future<RelaxerGenerationResult> generateRelaxers({
     if (!outputDir.existsSync()) {
       outputDir.createSync(recursive: true);
     }
-    await File(outputFilePath).writeAsString(content);
+    await timedPhase(
+      TimingPhase.outputWrite,
+      () => File(outputFilePath).writeAsString(content),
+    );
     return outputFilePath;
   }
 

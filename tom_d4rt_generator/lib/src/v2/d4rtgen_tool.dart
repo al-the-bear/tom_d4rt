@@ -44,6 +44,15 @@ const d4rtgenOptions = <OptionDefinition>[
     defaultValue: 'true',
     negatable: true,
   ),
+  // d4genspeed1: where a run's time goes. Measures only; the generated files
+  // are byte-identical with and without it.
+  OptionDefinition.flag(
+    name: 'timings',
+    description:
+        'Print a timing breakdown after the run: time per phase (summary '
+        'cache, library resolution, element extraction, emission, formatting, '
+        'writing, verification) and how often each source file was resolved',
+  ),
 ];
 
 // =============================================================================

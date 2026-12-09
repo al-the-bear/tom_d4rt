@@ -44,7 +44,56 @@ dart run tom_d4rt_generator:d4rtgen
 | `--list` | `-l` | List projects that would be processed (no action) |
 | `--dry-run` | `-n` | Report the files a run would write and how each differs from the project's copy; write nothing |
 | `--show` | | With `--list`, show buildkit.yaml d4rtgen configuration for each project |
+| `--timings` | | Print a timing breakdown after the run: time per phase and how often each source file was resolved |
 | `--help` | `-h` | Show usage help |
+
+### Timing Breakdown (`--timings`)
+
+`d4rtgen --timings` prints, after the run, where its time went. Each phase
+shows how often it ran, its *self* time (without the phases nested in it) and
+its *inclusive* time. The self times add up to the total; what no phase
+covers is listed as `unattributed`.
+
+```text
+d4rtgen timings (--timings), total 200.80 s
+
+Phase                                    Calls  Self s  Self %  Inclusive s
+---------------------------------------  -----  ------  ------  -----------
+summary cache stage                          1    0.68   0.3 %         0.68
+module generation (emission, the rest)      14   15.30   7.6 %       104.73
+library resolution (getLibraryByUri)      3029    1.09   0.5 %         1.09
+element extraction (classes)               644    2.80   1.4 %         2.80
+formatting (DartFormatter)                  21  166.26  82.8 %       166.26
+...
+
+Per-file passes
+  parseFile (classes): 1558 call(s), 644 distinct file(s)
+  library resolution: 3029 call(s), 644 distinct file(s)
+  element extraction from the run cache: 2385 call(s), 644 distinct file(s)
+```
+
+The phases are the summary-cache stage, the user-bridge pre-scan, each
+module's generation (its self time is the code emission), the export walk,
+analysis-context creation, library resolution, element extraction, the
+registration files, proxies, relaxers, formatting, writing and, with
+`--verify-output`, the verification. The per-file passes count how often a
+source file is resolved and walked: each file is extracted once per run, and
+every later pass over it is served from the run's cache.
+
+`--timings` only measures: the generated files are byte-identical with and
+without it. From the API, wrap the call:
+
+```dart
+final timings = GenerationTimings();
+await timings.run(() => generateBridges(config: config, projectPath: dir));
+print(timings.report());
+```
+
+**Path dependencies are read from summaries.** The summary-cache stage gives
+every `path` dependency a summary keyed by the content of its `pubspec.yaml`
+and `lib/` files, so a path package is analysed from source only on the first
+run after it changes. `generateBridges(cachePathDependencies: false)` turns
+this off; the generated files are the same either way.
 
 ### Dry Run (`-n, --dry-run`)
 

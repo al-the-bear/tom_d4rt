@@ -40,6 +40,7 @@ import 'bridge_generator.dart'
         ParameterInfo,
         mapPrivateSdkLibrary,
         normalizeLibraryIdentifier;
+import 'generation_timings.dart';
 import 'source_package.dart';
 import 'type_rendering.dart' as shared_type_rendering;
 
@@ -1647,4 +1648,57 @@ String? annotationArgumentsSource(ElementAnnotation annotation) {
     // ignore — annotation may not have an AST in summary-backed libs.
   }
   return null;
+}
+
+/// The element extractions of one generation run, by source file (d4genspeed1).
+///
+/// Every pass over a source file — its classes ([BridgeGenerator.parseFile]),
+/// its globals, the export walk, every module that re-exports it — ran a full
+/// [ElementModeExtractor.extract] of the same library: measured on the
+/// Flutter bridges, 3029 extractions of 644 files. The extraction is a pure
+/// function of the library and the extractor's options, and nothing changes a
+/// source file during a run, so one extraction per file and option set serves
+/// them all.
+///
+/// One cache lives for one run ([generateBridges] creates it and hands it to
+/// every module's generator), so a changed source is never served stale by a
+/// later run. The callers keep their own per-call bookkeeping (the deprecated
+/// count, the typedef and import maps), exactly as without the cache.
+class ElementExtractionCache {
+  final Map<String, ElementModeExtractor> _extractions = {};
+
+  /// Extractions served from the cache.
+  int hits = 0;
+
+  /// The extraction of [library] (at [sourceFilePath]) with these options:
+  /// computed on the first call, the same extractor on every later one.
+  ElementModeExtractor extract(
+    LibraryElement library,
+    String sourceFilePath, {
+    required bool skipPrivate,
+    required bool generateDeprecatedElements,
+    required Set<String> deprecatedAllowlist,
+    required void Function(ElementModeExtractor extractor, LibraryElement library)
+    run,
+  }) {
+    final key = [
+      sourceFilePath,
+      skipPrivate,
+      generateDeprecatedElements,
+      (deprecatedAllowlist.toList()..sort()).join(','),
+    ].join('\u0000');
+    final cached = _extractions[key];
+    if (cached != null) {
+      hits++;
+      countFilePass(TimingPass.extractionCacheHit, sourceFilePath);
+      return cached;
+    }
+    final extractor = ElementModeExtractor(
+      skipPrivate: skipPrivate,
+      generateDeprecatedElements: generateDeprecatedElements,
+      deprecatedAllowlist: deprecatedAllowlist,
+    );
+    run(extractor, library);
+    return _extractions[key] = extractor;
+  }
 }

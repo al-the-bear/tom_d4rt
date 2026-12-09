@@ -14,6 +14,7 @@ import 'package:tom_build_base/tom_build_base.dart'
     show TomBuildConfig, hasTomBuildConfig, findWorkspaceRootOrNull;
 import 'package:tom_build_base/tom_build_base_v2.dart';
 import 'package:tom_d4rt_generator/src/build_config_loader.dart';
+import 'package:tom_d4rt_generator/src/generation_timings.dart';
 import 'package:tom_d4rt_generator/tom_d4rt_generator.dart';
 import 'package:yaml/yaml.dart';
 
@@ -59,15 +60,32 @@ class D4rtgenExecutor extends CommandExecutor {
     if (args.dryRun) return _dryRun(context, args);
 
     try {
-      final written = await _processProjectDirect(
-        context.path,
-        verbose: args.verbose,
-      );
-
-      if (verifyRequested(args)) {
-        final failure = await _verifyOutput(context, written);
-        if (failure != null) return failure;
+      Future<ItemResult?> generateAndVerify() async {
+        final written = await _processProjectDirect(
+          context.path,
+          verbose: args.verbose,
+        );
+        if (verifyRequested(args)) {
+          return timedPhase(
+            TimingPhase.verifyOutput,
+            () => _verifyOutput(context, written),
+          );
+        }
+        return null;
       }
+
+      final ItemResult? failure;
+      if (timingsRequested(args)) {
+        final timings = GenerationTimings();
+        try {
+          failure = await timings.run(generateAndVerify);
+        } finally {
+          print(timings.report());
+        }
+      } else {
+        failure = await generateAndVerify();
+      }
+      if (failure != null) return failure;
 
       return ItemResult.success(path: context.path, name: context.name);
     } catch (e, st) {
@@ -102,6 +120,9 @@ class D4rtgenExecutor extends CommandExecutor {
 /// without going through a generation run.
 bool verifyRequested(CliArgs args) =>
     args.extraOptions['verify-output'] == true;
+
+/// Whether this run prints a timing breakdown (`--timings`, off by default).
+bool timingsRequested(CliArgs args) => args.extraOptions['timings'] == true;
 
 /// `d4rtgen --verify-output`: analyse what was just written, and fail on it.
 ///
