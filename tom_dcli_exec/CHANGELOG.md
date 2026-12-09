@@ -1,3 +1,5 @@
+# Changelog
+
 ## 2.10.2
 
 ### Changed — on tom_d4rt_ast 0.271.0 (nsmset1)
@@ -390,8 +392,10 @@ made `execute()` REJECT source that does not parse, where before it ran
 whatever fragment the parser salvaged. A test asserting the old leniency was
 never updated — and it sat eight lines above one asserting the new strictness:
 
-    should exit 0 on unclosed string (parser is lenient)   <- red since 1.16.0
-    should exit 2 on syntax error (incomplete expression)  <- green
+```text
+should exit 0 on unclosed string (parser is lenient)   <- red since 1.16.0
+should exit 2 on syntax error (incomplete expression)  <- green
+```
 
 One said the parser was lenient, the next said it was strict, and a reader of
 either could not tell which was the contract. `test/stdin/test_stdin.sh`
@@ -513,7 +517,6 @@ deleted test, and both failures are the pre-existing
 regenerated and `version_stamp_test` passes; published so the correction
 reaches the package people install rather than only this tree.
 
-
 ### Changed — eight stale bridge files regenerated at generator 1.26.2 (sce1)
 
 This package was recorded FRESH in the 2026-09-11 bridge survey and was not.
@@ -575,7 +578,7 @@ regeneration; no hand edits to any `*.b.dart`.
 the top-level `main`. A `.start-execute` block was handed straight to it, so a
 block of bare statements
 
-```
+```text
 .start-execute
 var testVar = 100;
 verify(testVar == 100, '.start-execute variable works');

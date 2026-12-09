@@ -1,3 +1,5 @@
+# Changelog
+
 ## 0.2.13
 
 ### Changed — tom_d4rt_ast ^0.271.0 (nsmset1)
@@ -163,7 +165,7 @@ Name resolution: no.
 ### Changed — takes tom_d4rt_ast 0.243.0
 
 `tom_d4rt_ast ^0.243.0` (from `^0.237.0`): the interpreter release for GitHub
-#13-#18 - a bridged `noSuchMethod` satisfies an interface, the extensions of a
+\#13-#18 - a bridged `noSuchMethod` satisfies an interface, the extensions of a
 prefixed import apply, generic function references keep their type
 arguments, an extension's own type parameters are bound, explicit extension
 overrides `E(x).member`, and an extension's getter and setter of one name.
@@ -363,7 +365,7 @@ directive fix — without saying so. Dev dependencies follow: `tom_d4rt_exec`
 `LibraryIdentifier` that holds it had no dispatch arm in `convert()`. So it
 became the `_SUnknownNode` placeholder and the cast failed:
 
-```
+```text
 type '_SUnknownNode' is not a subtype of type 'SIdentifier?' in type cast
 ```
 
@@ -383,9 +385,9 @@ than left to be rediscovered.
 An unhandled node type reaches `_SUnknownNode`, and the two paths that consume
 converted nodes both failed badly:
 
-* `_as<T>` cast, producing `type '_SUnknownNode' is not a subtype of type
+- `_as<T>` cast, producing `type '_SUnknownNode' is not a subtype of type
   'SIdentifier?' in type cast` — naming neither the construct nor its position.
-* `_nodesAs<T>` filtered on a type pattern, so an unhandled node in a
+- `_nodesAs<T>` filtered on a type pattern, so an unhandled node in a
   statement, member or collection list was **silently dropped** and the script
   ran without it.
 
