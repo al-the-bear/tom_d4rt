@@ -168,7 +168,7 @@ You can use try-catch in the tests to capture errors to report the test result b
 
 A test name starts with its id. Two kinds:
 
-- **An issue's tests** carry the issue id: `GEN-076` in `gen076_required_nullable_test.dart`, `G-ISS-<n>` for the cases of `issue_sample_test.dart`. When one issue's file has several groups or tests, the first carries the issue id and the others a letter after it (`GEN-076b`, `GEN-121c`), never the same id.
+- **An issue's tests** carry the issue id: `GEN-076` in `gen076_required_nullable_test.dart`, `G-ISS-<n>` for the cases of `issue_sample_test.dart`. When one issue's file has several groups or tests, the first carries the issue id and the others a letter segment after it (`GEN-076-B`, `GEN-121-C`; issuekit reads no lower-case letter in an id), never the same id.
 - **Every other test** carries its file's prefix and a number (`G-STAMP-<n>`, `F-SCE144-<n>`); a new test takes the next number of the prefix in the package (`grep -rhoE "G-ISS-[0-9]+" test | sort -t- -k3 -n | tail -1`).
 
 Every id is unique in the package (the workspace rule: `dart/test_tracking.md` § ID Conventions): `issuekit :validate` reports a second use as `Duplicate <id>`. `tom_d4rt_exec` and `tom_ast_generator` hold copies of some of these tests (`generator_tests/`): a rename is made in every copy alike.

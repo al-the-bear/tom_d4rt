@@ -513,7 +513,7 @@ void main() {
 
   // scd12: the orchestration path — proxies, relaxers, barrel, dartscript —
   // which the gate above never reached.
-  group('GEN-121b: the orchestrated output analyses clean too', () {
+  group('GEN-121-B: the orchestrated output analyses clean too', () {
     late Directory orchRoot;
     late String relaxerSource;
 
@@ -666,7 +666,7 @@ void main() {
   // the gate DETECTS, by feeding it output that is known-bad. Without them a
   // silently-neutered gate — a package config that stopped resolving, a parse
   // change in the machine format — would keep reporting green forever.
-  group('GEN-121c: the gate detects the defects it exists to catch', () {
+  group('GEN-121-C: the gate detects the defects it exists to catch', () {
     test('G-GEN121-03: a bare-path import is reported as an error [2026-08-03] '
         '(PASS)', () async {
       final broken = pristineSource.replaceFirst(

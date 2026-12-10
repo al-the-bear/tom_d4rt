@@ -111,7 +111,7 @@ void main() {
     );
   });
 
-  group('GEN-076b: Non-wrappable defaults', () {
+  group('GEN-076-B: Non-wrappable defaults', () {
     test(
       'G-ISS-34: static const default generates containsKey conditional [2025-06-27] (PASS)',
       () {

@@ -197,7 +197,7 @@ void main() {
   // so the gate asserts the property that actually separates good output from
   // bad: every emitted import URI must be absolute (`package:` / `dart:`),
   // because the generated file's own directory is never the resolution base.
-  group('GEN-119b: regen smoke gate over the fixture corpus', () {
+  group('GEN-119-B: regen smoke gate over the fixture corpus', () {
     late String outputDir;
 
     setUpAll(() {

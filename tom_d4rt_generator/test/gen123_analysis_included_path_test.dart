@@ -148,7 +148,7 @@ void main() {
     });
   });
 
-  group('GEN-123b: a relative project dir finds the same user bridges', () {
+  group('GEN-123-B: a relative project dir finds the same user bridges', () {
     // The half that the first fix missed. Absolutising `includedPaths` alone
     // stopped the crash but moved the failure downstream: `contextFor` and
     // `getResolvedLibrary` were still handed relative paths, threw, and the
@@ -208,7 +208,7 @@ void main() {
     }, timeout: const Timeout(Duration(minutes: 4)));
   });
 
-  group('GEN-123c: no call site re-derives the path by hand', () {
+  group('GEN-123-C: no call site re-derives the path by hand', () {
     late Map<String, String> sources;
 
     setUpAll(() {
