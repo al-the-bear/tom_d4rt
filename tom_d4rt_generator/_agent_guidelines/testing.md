@@ -35,7 +35,7 @@ When evaluating whether something is a bug or a missing feature, ask:
 ### Examples
 
 | Scenario | Compiled Dart | Bridge Requirement |
-|----------|---------------|--------------------|
+| ---------- | --------------- | -------------------- |
 | `await obj.fetchData()` | Works — async method returns Future | Bridge must return the Future from the host method |
 | `for (var x in obj.items())` | Works — sync* method returns Iterable | Bridge must return the Iterable from the host generator method |
 | `await for (var e in obj.events())` | Works — async* method returns Stream | Bridge must return the Stream from the host generator method |
@@ -61,7 +61,7 @@ Tests should verify that the **script-visible behavior** matches compiled Dart, 
 
 ## Architecture
 
-```
+```text
 D4rtTester (test process)              Subprocess (generated test runner)
 ───────────────────────                ──────────────────────────────────
 1. generateBridges(config)
@@ -90,7 +90,7 @@ D4rtTester (test process)              Subprocess (generated test runner)
 ### Components
 
 | Component | Location | Purpose |
-|-----------|----------|---------|
+| ----------- | ---------- | --------- |
 | `D4rtTester` | `lib/src/testing/d4rt_tester.dart` | Generates bridges in-memory, spawns subprocess, enforces timeout |
 | `D4rtTestResult` | `lib/src/testing/d4rt_test_result.dart` | Parses `###D4RT_TEST_RESULT###` JSON marker from subprocess stdout |
 | `BuildConfigLoader` | `lib/src/build_config_loader.dart` | Loads `BridgeConfig` from a project's `buildkit.yaml` |
@@ -108,7 +108,7 @@ Each example project in `example/` is a standalone Dart project with:
 - `test/` — D4rt test scripts (not `package:test` tests — plain Dart scripts run by the interpreter)
 
 | Project | What It Tests |
-|---------|---------------|
+| --------- | --------------- |
 | `example_project` | Classes, constructors, enums, enum fields |
 | `user_guide` | Calculator/Greeter classes (basic bridging) |
 | `user_reference` | User, Product, Order models (complex types) |
@@ -163,6 +163,15 @@ You can use try-catch in the tests to capture errors to report the test result b
 6. **File location** — Place in `<project>/test/d4rt_test_<name>.dart`
 
 ---
+
+## Test Ids
+
+A test name starts with its id. Two kinds:
+
+- **An issue's tests** carry the issue id: `GEN-076` in `gen076_required_nullable_test.dart`, `G-ISS-<n>` for the cases of `issue_sample_test.dart`. When one issue's file has several groups or tests, the first carries the issue id and the others a letter after it (`GEN-076b`, `GEN-121c`), never the same id.
+- **Every other test** carries its file's prefix and a number (`G-STAMP-<n>`, `F-SCE144-<n>`); a new test takes the next number of the prefix in the package (`grep -rhoE "G-ISS-[0-9]+" test | sort -t- -k3 -n | tail -1`).
+
+Every id is unique in the package (the workspace rule: `dart/test_tracking.md` § ID Conventions): `issuekit :validate` reports a second use as `Duplicate <id>`. `tom_d4rt_exec` and `tom_ast_generator` hold copies of some of these tests (`generator_tests/`): a rename is made in every copy alike.
 
 ## Test File Structure (package:test)
 
@@ -417,7 +426,7 @@ test('G-XX-1: inline calculator test [2026-02-10 06:37] (PASS)', () async {
 ### When to Use Each Approach
 
 | Approach | Use When |
-|----------|----------|
+| ---------- | ---------- |
 | **External script files** | Large scripts, shared across tests, complex multi-file scenarios |
 | **Inline scripts** | Simple verification, self-documenting tests, quick feature checks |
 
@@ -457,7 +466,7 @@ User bridges override specific methods/operators in generated bridge code with c
 
 ### Print Marker Convention
 
-```
+```text
 [<UserBridgeClassName>] <operation> called
 ```
 
@@ -481,7 +490,7 @@ User bridge classes **must** have:
 Override methods must match the bridge system's adapter typedefs:
 
 | Override Type | Signature |
-|---------------|-----------|
+| --------------- | ----------- |
 | Method/Operator | `BridgedMethodAdapter`: `(InterpreterVisitor, Object, List<Object?>, Map<String, Object?>, List<RuntimeType>?)` |
 | Instance Getter | `BridgedInstanceGetterAdapter`: `(InterpreterVisitor?, Object)` |
 | Constructor | `BridgedConstructorCallable`: `(InterpreterVisitor, List<Object?>, Map<String, Object?>)` |
@@ -491,7 +500,7 @@ Override methods must match the bridge system's adapter typedefs:
 **Per-class overrides** (in `FooUserBridge extends D4UserBridge`):
 
 | Dart Member | Override Property Name |
-|-------------|----------------------|
+| ------------- | ---------------------- |
 | `Foo()` (default ctor) | `overrideConstructor` |
 | `Foo.named()` | `overrideConstructorNamed` |
 | `myMethod()` | `overrideMethodMyMethod` |
@@ -512,7 +521,7 @@ Override methods must match the bridge system's adapter typedefs:
 **Global overrides** (in `GlobalsUserBridge extends D4UserBridge`):
 
 | Global Member | Override Property Name |
-|---------------|----------------------|
+| --------------- | ---------------------- |
 | Global variable `appName` | `overrideGlobalVariableAppName` |
 | Global getter `vscode` | `overrideGlobalGetterVscode` |
 | Top-level function `greet()` | `overrideGlobalFunctionGreet` |
@@ -522,7 +531,7 @@ Override methods must match the bridge system's adapter typedefs:
 The following features are **not yet covered** by the user bridge override design (`userbridge_override_design.md`):
 
 | Gap | Description | Affected Features |
-|-----|-------------|-------------------|
+| ----- | ------------- | ------------------- |
 | Global setter override | No `overrideGlobalSetter{Name}` pattern for top-level setters | TOP28 |
 | Enhanced enum overrides | Not explicitly documented, but should work via standard `overrideMethod{Name}` on enum bridges | TOP09–TOP12 |
 
@@ -558,7 +567,7 @@ User bridge tests verify that the **override mechanism works** — that user-wri
 ### Which Features Need Which Tests
 
 | Feature Category | Coverage Test | User Bridge Test | Rationale |
-|-----------------|---------------|------------------|-----------|
+| ----------------- | --------------- | ------------------ | ----------- |
 | Concrete class | ✅ Yes | ✅ Yes | Methods, getters, constructors can all be overridden |
 | Abstract class | ✅ Yes | ✅ Yes | Subclass methods/getters can be overridden on the abstract bridge |
 | Sealed/base/interface/final class | ✅ Yes | ✅ Yes | Same as concrete — subtypes have overridable members |
@@ -589,7 +598,7 @@ User bridge tests verify that the **override mechanism works** — that user-wri
 The "UB Test" column in `doc/test_coverage.md` uses these values:
 
 | Value | Meaning |
-|-------|---------|
+| ------- | --------- |
 | `e2e: <project>` | Covered by an existing e2e test in the named example project |
 | `ub_<name>` | Covered by a dedicated user bridge test script |
 | `not needed` | Feature has no user-overridable behavior |
@@ -710,7 +719,7 @@ When a test reveals a generator bug:
 
 ### Issue ID Format
 
-```
+```text
 GEN-NNN
 ```
 
@@ -747,6 +756,7 @@ Tests for known bugs (GEN-041, GEN-042) are expected to fail. The passing baseli
    - `buildkit.yaml` with `d4rtgen:` section
 
 2. **Generate bridges**:
+
    ```bash
    cd example/<name>
    dart run tom_d4rt_generator:d4rtgen
@@ -791,7 +801,7 @@ dart test --reporter compact
 The baseline file has these columns:
 
 | Column | Description |
-|--------|-------------|
+| -------- | ------------- |
 | **ID** | Test ID (e.g., `G-TE-1`) extracted from the test name |
 | **Groups** | Test group hierarchy from the test file |
 | **Description** | Test description extracted from the test name |
@@ -815,7 +825,7 @@ Format: `<current>/<baseline>` where `-` = SKIP, `X` = FAIL, `OK` = PASSED
 ### Testkit Commands
 
 | Command | Purpose |
-|---------|---------|
+| --------- | --------- |
 | `testkit :test` | Run tests, add a new result column to the most recent baseline |
 | `testkit :baseline` | Create a fresh baseline file with current test results |
 
@@ -858,7 +868,7 @@ test('G-TE-1: T.runtimeType bypasses type erasure [2026-02-10 08:00] (FAIL)', ()
 #### ID Categories
 
 | Prefix | Category | Example |
-|--------|----------|---------|
+| -------- | ---------- | --------- |
 | `G-TE-n` | Type erasure | G-TE-1 |
 | `G-CB-n` | Callback wrapping | G-CB-1 |
 | `G-GB-n` | Global bridge | G-GB-1 |
@@ -906,16 +916,19 @@ If the generator produces valid bridges for `tom_d4rt_dcli`, it is likely to wor
 ### Integration Test Procedure
 
 1. **Navigate to tom_d4rt_dcli**:
+
    ```bash
    cd tom_ai/d4rt/tom_d4rt_dcli
    ```
 
 2. **Ensure dependencies are current**:
+
    ```bash
    dart pub get
    ```
 
 3. **Run the generator**:
+
    ```bash
    dart run tom_d4rt_generator:d4rtgen --verbose
    ```
@@ -923,6 +936,7 @@ If the generator produces valid bridges for `tom_d4rt_dcli`, it is likely to wor
    Expected output: `✓ Complete` with no errors.
 
 4. **Verify generated code compiles**:
+
    ```bash
    dart analyze lib/
    dart analyze bin/

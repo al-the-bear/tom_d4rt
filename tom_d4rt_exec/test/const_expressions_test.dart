@@ -212,7 +212,7 @@ main() {
     );
 
     test(
-      'I-EXPR-31: Const Set literal canonicalizes to one instance (T3). [2026-06-09 00:00] (PASS)',
+      'I-EXPR-39: Const Set literal canonicalizes to one instance (T3). [2026-06-09 00:00] (PASS)',
       () {
         // A const set literal is a compile-time constant; evaluating the same
         // literal node twice must return the identical canonical instance
@@ -233,7 +233,7 @@ main() {
     );
 
     test(
-      'I-EXPR-32: Const Map literal canonicalizes to one instance (T3). [2026-06-09 00:00] (PASS)',
+      'I-EXPR-40: Const Map literal canonicalizes to one instance (T3). [2026-06-09 00:00] (PASS)',
       () {
         const code = '''
 Map<String, int> makeMap() => const {'a': 1, 'b': 2};
@@ -249,7 +249,7 @@ main() {
     );
 
     test(
-      'I-EXPR-33: Non-const set literal still allocates fresh instances (T3). [2026-06-09 00:00] (PASS)',
+      'I-EXPR-41: Non-const set literal still allocates fresh instances (T3). [2026-06-09 00:00] (PASS)',
       () {
         // The cache must apply ONLY to const literals — a plain set literal is
         // mutable and identity-distinct on each evaluation.
@@ -267,7 +267,7 @@ main() {
     );
 
     test(
-      'I-EXPR-34: Cached const set remains unmodifiable (T3). [2026-06-09 00:00] (PASS)',
+      'I-EXPR-42: Cached const set remains unmodifiable (T3). [2026-06-09 00:00] (PASS)',
       () {
         // Sharing one instance across hits is safe because const collections are
         // unmodifiable; attempting to mutate the cached view must still throw.

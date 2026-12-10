@@ -503,7 +503,7 @@ void _sce144CountGuard() {
     // in the FILE and this group is withheld with the corpus. Its job
     // is therefore to keep the constant honest on every green run, so
     // that the number is right on the run where it is finally read.
-    test('F-SCE144-1: _corpusCaseCount matches the cases above it '
+    test('F-SCE144-9: _corpusCaseCount matches the cases above it '
         '[2026-09-22]', () {
       final source = File('test/d4rt_tester_test.dart').readAsStringSync();
       final corpus = source.substring(0, source.indexOf('// SCE144 GUARD'));

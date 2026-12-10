@@ -257,7 +257,7 @@ void main() {
     );
 
     test(
-      'I-LATE-10: Late variable with null value. [2026-02-10 06:37] (PASS)',
+      'I-LATE-34: Late variable with null value. [2026-02-10 06:37] (PASS)',
       () {
         final code = '''
         main() {
@@ -271,7 +271,7 @@ void main() {
     );
 
     test(
-      'I-LATE-11: Late variable in function scope. [2026-02-10 06:37] (PASS)',
+      'I-LATE-35: Late variable in function scope. [2026-02-10 06:37] (PASS)',
       () {
         final code = '''
         String processInFunction() {
@@ -289,7 +289,7 @@ void main() {
     );
 
     test(
-      'I-LATE-12: Late variable with conditional assignment. [2026-02-10 06:37] (PASS)',
+      'I-LATE-36: Late variable with conditional assignment. [2026-02-10 06:37] (PASS)',
       () {
         final code = '''
         main() {

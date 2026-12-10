@@ -38,7 +38,7 @@ void main() {
     });
   });
 
-  group('GEN-134: generated getters', () {
+  group('GEN-134b: generated getters', () {
     late String generatedCode;
     late String tempOutputDir;
 

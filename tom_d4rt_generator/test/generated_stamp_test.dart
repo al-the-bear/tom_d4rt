@@ -5,7 +5,7 @@ import 'package:tom_d4rt_generator/src/version.versioner.dart';
 import 'package:tom_d4rt_generator/tom_d4rt_generator.dart';
 
 void main() {
-  test('G-STAMP-01: the line carries the time and this generator\'s version, '
+  test('G-STAMP-05: the line carries the time and this generator\'s version, '
       'and reads back [2026-09-11] (PASS)', () {
     final at = DateTime.utc(2026, 9, 11, 14, 30);
     final line = generatedStampLine(at: at);

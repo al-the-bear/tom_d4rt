@@ -187,7 +187,7 @@ void main() {
     });
   });
 
-  group('GHI30-L: legitimate casts keep working', () {
+  group('GHI30-G1: legitimate casts keep working', () {
     // Each answers the element count; a TypeError here is a false error.
     const legitimate = <String>[
       '[1, 2].cast<int>()',

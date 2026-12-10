@@ -210,7 +210,7 @@ void main() {
       },
     );
 
-    test('I-ENUM-19: toString() on a bridged enum TYPE via runtimeType. (RCJ12)', () {
+    test('I-ENUM-48: toString() on a bridged enum TYPE via runtimeType. (RCJ12)', () {
       // Reproduces flutter_extended_23 (dropdown_menu_close_behavior): a script
       // does `v.runtimeType.toString()` where `v` is a bridged enum value.
       // `v.runtimeType` yields the enum TYPE (a BridgedEnum), and calling

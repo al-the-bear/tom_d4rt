@@ -5,7 +5,7 @@ import 'package:test/test.dart';
 enum _Color { red, green, blue }
 
 void main() {
-  group('INTER-005: BridgedEnumValue comparison operators', () {
+  group('I-ENUM-G1: BridgedEnumValue comparison operators', () {
     late D4rt d4rt;
 
     setUp(() {
@@ -19,7 +19,7 @@ void main() {
     });
 
     test(
-      'I-ENUM-1: == between two identical enum constants returns true. [2026-02-10] (PASS)',
+      'I-ENUM-49: == between two identical enum constants returns true. [2026-02-10] (PASS)',
       () {
         final result = d4rt.execute(
           library: 'package:main/main.dart',
@@ -39,7 +39,7 @@ void main() {
     );
 
     test(
-      'I-ENUM-2: != between two different enum constants returns true. [2026-02-10] (PASS)',
+      'I-ENUM-50: != between two different enum constants returns true. [2026-02-10] (PASS)',
       () {
         final result = d4rt.execute(
           library: 'package:main/main.dart',
@@ -59,7 +59,7 @@ void main() {
     );
 
     test(
-      'I-ENUM-3: != between two identical enum constants returns false. [2026-02-10] (PASS)',
+      'I-ENUM-51: != between two identical enum constants returns false. [2026-02-10] (PASS)',
       () {
         final result = d4rt.execute(
           library: 'package:main/main.dart',
@@ -79,7 +79,7 @@ void main() {
     );
 
     test(
-      'I-ENUM-4: == between different enum constants returns false. [2026-02-10] (PASS)',
+      'I-ENUM-52: == between different enum constants returns false. [2026-02-10] (PASS)',
       () {
         final result = d4rt.execute(
           library: 'package:main/main.dart',
@@ -97,7 +97,7 @@ void main() {
     );
 
     test(
-      'I-ENUM-5: Enum comparison in if-statement works. [2026-02-10] (PASS)',
+      'I-ENUM-53: Enum comparison in if-statement works. [2026-02-10] (PASS)',
       () {
         final result = d4rt.execute(
           library: 'package:main/main.dart',
@@ -118,7 +118,7 @@ void main() {
       },
     );
 
-    test('I-ENUM-6: Enum != in if-statement works. [2026-02-10] (PASS)', () {
+    test('I-ENUM-54: Enum != in if-statement works. [2026-02-10] (PASS)', () {
       final result = d4rt.execute(
         library: 'package:main/main.dart',
         sources: {

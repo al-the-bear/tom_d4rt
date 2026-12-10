@@ -517,7 +517,7 @@ T findMax<T extends Comparable<T>>(List<T> items) {
     // -----------------------------------------------------------------------
     group('GEN-005: function types in collections', () {
       test(
-        'G-ISS-10: List<Function> parameter triggers UnimplementedError. [2026-02-10 06:37] (PASS)',
+        'G-ISS-40: List<Function> parameter triggers UnimplementedError. [2026-02-10 06:37] (PASS)',
         () async {
           final result = await runGenerationTest(
             issueId: 'GEN-005',
@@ -576,7 +576,7 @@ class EventBus {
     // -----------------------------------------------------------------------
     group('GEN-011: global counts always 0', () {
       test(
-        'G-ISS-11: Global functions are generated despite count being 0. [2026-02-10 06:37] (PASS)',
+        'G-ISS-41: Global functions are generated despite count being 0. [2026-02-10 06:37] (PASS)',
         () async {
           final result = await runGenerationTest(
             issueId: 'GEN-011',
@@ -610,7 +610,7 @@ const String appVersion = '1.0.0';
     // -----------------------------------------------------------------------
     group('GEN-017: missing barrel export downgrade', () {
       test(
-        'G-ISS-12: Type not in barrel may fall back to dynamic. [2026-02-10 06:37] (PASS)',
+        'G-ISS-42: Type not in barrel may fall back to dynamic. [2026-02-10 06:37] (PASS)',
         () async {
           final result = await runGenerationTest(
             issueId: 'GEN-017',

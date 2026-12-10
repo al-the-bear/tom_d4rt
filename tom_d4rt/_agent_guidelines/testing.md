@@ -21,7 +21,7 @@ Tests verify that the D4rt interpreter correctly executes Dart code. They cover:
 All tests are in `tom_d4rt/test/`:
 
 | Test File | Purpose |
-|-----------|---------|
+| ----------- | --------- |
 | `interpreter_test.dart` | Core interpreter functionality |
 | `limitations_and_bugs_test.dart` | Pinned gaps, documented limitations, fixed-bug regressions |
 | `global_setter_test.dart` | INTER-002: Global setter API |
@@ -63,14 +63,14 @@ test('I-LIM-3: Isolate.run interpreted closure [2026-02-10 08:00]', () {
 #### Issue Tracking Categories
 
 | Prefix | Category | Example | Description |
-|--------|----------|---------|-------------|
+| -------- | ---------- | --------- | ------------- |
 | `I-LIM-n` | Known limitations | I-LIM-3 | Fundamental constraints or unsupported features |
 | `I-BUG-n` | Bugs | I-BUG-14a | Known issues that should be fixed |
 
 #### Feature Categories
 
 | Prefix | Category | Example | Description |
-|--------|----------|---------|-------------|
+| -------- | ---------- | --------- | ------------- |
 | `I-EXPR-n` | Expressions | I-EXPR-1 | Arithmetic, logical, bitwise operators |
 | `I-STMT-n` | Statements | I-STMT-1 | Control flow, loops, switches |
 | `I-ASYNC-n` | Async/await | I-ASYNC-1 | Futures, async/await, Streams |
@@ -90,6 +90,10 @@ test('I-LIM-3: Isolate.run interpreted closure [2026-02-10 08:00]', () {
 | `I-ISO-n` | Isolates | I-ISO-1 | Isolate spawning and communication |
 | `I-NET-n` | Network | I-NET-1 | HTTP, sockets, URIs |
 | `I-BRIDGE-n` | Bridged classes | I-BRIDGE-1 | Host-interpreter interop |
+
+### Unique ids
+
+Every id is unique in the package (the workspace rule: `dart/test_tracking.md` § ID Conventions): `issuekit :validate` reports a second use as `Duplicate <id>`, and an issue linked to the id would match every test that carries it. A category's numbers run on across files: a new test takes the next number of its category in the package (`grep -rhoE "I-ENUM-[0-9]+" test | sort -t- -k3 -n | tail -1`), not the next in its file. A group that carries an id takes `<CATEGORY>-G<n>` (`I-ENUM-G1`), never the id of a test inside it or an issue id (`INTER-005` is the issue's own test). `tom_d4rt_exec` holds copies of these tests: a rename is made in both packages alike.
 
 ### Benefits
 
@@ -127,7 +131,7 @@ Test results are tracked using **testkit baselines** in `testlog/baseline_MMDD_H
 The baseline file has these columns:
 
 | Column | Description |
-|--------|-------------|
+| -------- | ------------- |
 | **ID** | Test ID (e.g., `I-LIM-3`) extracted from the test name |
 | **Groups** | Test group hierarchy from the test file |
 | **Description** | Test description extracted from the test name |
@@ -151,7 +155,7 @@ Format: `<current>/<baseline>` where `-` = SKIP, `X` = FAIL, `OK` = PASSED
 ### Testkit Commands
 
 | Command | Purpose |
-|---------|---------|
+| --------- | --------- |
 | `testkit :test` | Run tests, add a new result column to the most recent baseline |
 | `testkit :baseline` | Create a fresh baseline file with current test results |
 
@@ -243,8 +247,6 @@ If a case really does pin broken behaviour, say so where it cannot rot: a
 `KNOWN-GAP(<todo-id>)` or `WONT-FIX` marker in the comment above it, which
 `F-SCC6-5` then holds to both trees. A label in the name says the opposite of
 what such a case does — it passes.
-
-
 
 ---
 
@@ -379,4 +381,3 @@ internet and needs no tolerance either.
 
 - `testlog/baseline_*.csv` — Test result baselines (most recent is current)
 - `doc/issues.md` — Bug and issue documentation
-
