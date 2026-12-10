@@ -24,6 +24,7 @@ import 'dart:io';
 import 'package:path/path.dart' as p;
 
 import 'scratch_overlay.dart';
+import 'generated_stamp.dart';
 
 /// How a previewed write relates to the file already in the package.
 enum PreviewedChange {
@@ -71,14 +72,6 @@ class GenerationPreview<T> {
   final List<PreviewedWrite> writes;
 }
 
-/// Drop the `// Generated:` line, the one line that legitimately differs
-/// between two generations of identical input — it carries the time, and the
-/// generator version.
-String normaliseGeneratedContent(String content) => content
-    .split('\n')
-    .where((line) => !line.trimLeft().startsWith('// Generated:'))
-    .join('\n');
-
 /// Run [generate] against the package at [packageRoot] with its `*.b.dart`
 /// writes redirected into a scratch tree, and report every file it wrote,
 /// compared with the package's own copy.
@@ -107,7 +100,10 @@ Future<GenerationPreview<T>> previewGeneration<T>({
     final result = await runWithScratchOverlay(
       packageRoot: root,
       scratchRoot: scratch.path,
-      body: generate,
+      // Every file the generation produces is written into the scratch tree,
+      // also one whose code is unchanged (writeGeneratedFile would otherwise
+      // leave it out): the preview reports it as unchanged.
+      body: () => runForcingGeneratedWrites(generate),
     );
 
     final writes = <PreviewedWrite>[];

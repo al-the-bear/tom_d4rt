@@ -95,6 +95,10 @@ Configuration File (buildkit.yaml):
             - package:my_project/my_module.dart
           outputPath: lib/src/bridges/my_module_bridges.b.dart
 
+Unchanged Files:
+  A generated file whose code comes out the same is left as it is, its
+  // Generated: line included. --force rewrites every file.
+
 Project Detection:
   A D4rt project is a directory with:
     - pubspec.yaml, AND

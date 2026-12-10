@@ -3225,7 +3225,7 @@ class BridgeGenerator {
         final formatted = formatGeneratedDart(code, outputPath: outFile);
         await timedPhase(
           TimingPhase.outputWrite,
-          () => File(outFile).writeAsString(formatted),
+          () => writeGeneratedFile(outFile, formatted),
         );
         outputFiles.add(outFile);
       }
@@ -3454,7 +3454,7 @@ class BridgeGenerator {
       final formatted = formatGeneratedDart(code, outputPath: outFile);
       await timedPhase(
         TimingPhase.outputWrite,
-        () => File(outFile).writeAsString(formatted),
+        () => writeGeneratedFile(outFile, formatted),
       );
       outputFiles.add(outFile);
     }

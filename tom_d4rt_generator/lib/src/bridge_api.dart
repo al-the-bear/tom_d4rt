@@ -26,6 +26,7 @@ import 'user_variant_sites.dart'
     show proxyClassesWithDirectives, userVariantExtractionSites;
 import 'user_bridge_prescan.dart'
     show preScanUserBridges, preScanUserVariantDirectives;
+import 'generated_stamp.dart';
 
 /// Result of a bridge generation operation.
 class GenerationResult {
@@ -765,7 +766,8 @@ Future<void> _generateBarrelFile(
   bool verbose = false,
 }) async {
   if (verbose) print('  Generating barrel: $barrelPath');
-  await File(barrelPath).writeAsString(
+  await writeGeneratedFile(
+    barrelPath,
     formatGeneratedDart(
       generateBarrelFileContent(config),
       outputPath: barrelPath,
@@ -784,7 +786,8 @@ Future<void> _generateDartscriptFile(
   final normalizedDartscriptPath = config.dartscriptPath != null
       ? ensureBDartExtension(config.dartscriptPath!)
       : null;
-  await File(dartscriptPath).writeAsString(
+  await writeGeneratedFile(
+    dartscriptPath,
     formatGeneratedDart(
       generateDartscriptFileContent(
         config,
@@ -811,7 +814,8 @@ Future<void> _generateTestRunnerFile(
   final normalizedTestRunnerPath = config.testRunnerPath != null
       ? ensureBDartExtension(config.testRunnerPath!)
       : null;
-  await File(testRunnerPath).writeAsString(
+  await writeGeneratedFile(
+    testRunnerPath,
     formatGeneratedDart(
       generateTestRunnerContent(
         config,

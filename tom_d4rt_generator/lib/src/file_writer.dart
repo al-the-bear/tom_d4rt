@@ -13,6 +13,8 @@ import 'dart:io';
 
 import 'package:path/path.dart' as p;
 
+import 'generated_stamp.dart';
+
 /// Represents a file identifier with package name and path.
 ///
 /// This is an abstraction over build_runner's AssetId that can work
@@ -76,16 +78,7 @@ class StandaloneFileWriter implements FileWriter {
 
   @override
   Future<void> writeFile(FileId fileId, String content) async {
-    final path = absolutePath(fileId);
-    final file = File(path);
-
-    // Ensure parent directory exists
-    final parentDir = file.parent;
-    if (!parentDir.existsSync()) {
-      await parentDir.create(recursive: true);
-    }
-
-    await file.writeAsString(content);
+    await writeGeneratedFile(absolutePath(fileId), content);
   }
 
   @override

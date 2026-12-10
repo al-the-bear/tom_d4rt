@@ -14,6 +14,7 @@ import 'package:build/build.dart';
 import 'package:path/path.dart' as p;
 
 import 'file_writer.dart';
+import 'generated_stamp.dart';
 
 /// Writes files directly to the source tree for build_runner.
 ///
@@ -31,9 +32,7 @@ class BuildRunnerFileWriter implements FileWriter {
   @override
   Future<void> writeFile(FileId fileId, String content) async {
     // Write directly to the source tree
-    final file = File(fileId.path);
-    await ensureDirectory(p.dirname(fileId.path));
-    await file.writeAsString(content);
+    await writeGeneratedFile(fileId.path, content);
     log.fine('Wrote ${fileId.path}');
   }
 

@@ -15,7 +15,15 @@
 /// version on the same line keeps it out of those comparisons: a new
 /// generator release that produces the same code does not make every
 /// consumer's bridges read as stale.
+///
+/// WHICH RUN IT NAMES. A run whose code comes out the same leaves the file as
+/// it is ([writeGeneratedFile]), so the stamp names the run, and the
+/// generator, that last changed the file's code; `d4rtgen --force` rewrites
+/// it with a stamp of now.
 library;
+
+import 'dart:async';
+import 'dart:io';
 
 import 'version.versioner.dart';
 
@@ -61,4 +69,48 @@ GeneratedStamp? parseGeneratedStamp(String content) {
     );
   }
   return null;
+}
+
+/// Drop the `// Generated:` line, the one line that legitimately differs
+/// between two generations of identical input — it carries the time, and the
+/// generator version.
+String normaliseGeneratedContent(String content) => content
+    .split('\n')
+    .where((line) => !line.trimLeft().startsWith(generatedStampPrefix))
+    .join('\n');
+
+/// The zone key [runForcingGeneratedWrites] sets.
+const Symbol _forceGeneratedWrites = #tomD4rtGeneratorForceWrites;
+
+/// Runs [body] so that every [writeGeneratedFile] in it writes, also over a
+/// file that already holds the same code: what `d4rtgen --force` does.
+R runForcingGeneratedWrites<R>(R Function() body) =>
+    runZoned(body, zoneValues: {_forceGeneratedWrites: true});
+
+/// Writes generated [content] to [path], creating its folder, unless the file
+/// there already holds the same code and differs only in its provenance line
+/// ([normaliseGeneratedContent]); answers whether it wrote.
+///
+/// WHY. A run whose code comes out the same (a new generator release, a
+/// build that regenerates every consumer) would otherwise rewrite every file
+/// with nothing but a new timestamp: a working tree full of changes nobody
+/// made, which release checks read as library changes. Such a file is fresh;
+/// it keeps the stamp of the run that last changed it. [force] (or a body of
+/// [runForcingGeneratedWrites]) writes it anyway.
+Future<bool> writeGeneratedFile(
+  String path,
+  String content, {
+  bool force = false,
+}) async {
+  final file = File(path);
+  if (!force &&
+      Zone.current[_forceGeneratedWrites] != true &&
+      file.existsSync() &&
+      normaliseGeneratedContent(await file.readAsString()) ==
+          normaliseGeneratedContent(content)) {
+    return false;
+  }
+  await file.parent.create(recursive: true);
+  await file.writeAsString(content);
+  return true;
 }

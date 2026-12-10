@@ -218,7 +218,7 @@ Future<RelaxerGenerationResult> generateRelaxers({
     }
     await timedPhase(
       TimingPhase.outputWrite,
-      () => File(outputFilePath).writeAsString(content),
+      () => writeGeneratedFile(outputFilePath, content),
     );
     return outputFilePath;
   }

@@ -680,7 +680,7 @@ Future<ProxyGenerationResult> generateProxies({
   );
   await timedPhase(
     TimingPhase.outputWrite,
-    () => File(outputPath).writeAsString(formatted),
+    () => writeGeneratedFile(outputPath, formatted),
   );
 
   if (!receiversSupported &&

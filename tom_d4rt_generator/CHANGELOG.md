@@ -1,3 +1,20 @@
+## 1.77.0
+
+### Changed — a generated file whose code is unchanged is not rewritten (binstamps1)
+
+A run whose code comes out the same no longer rewrites the file with a new
+`// Generated:` line. This happens for a new generator release that emits the
+same code, or a build that regenerates every consumer, such as
+`buildkit :skill-build-binaries` when the generator's version changed.
+Before, every consumer was left with a working tree of stamp-only changes nobody made,
+which tom_d4rt's release-hygiene guard read as library changes. Every write of a generated
+file goes through `writeGeneratedFile`, which leaves a file alone when it differs
+only in that line; the stamp then names the run that last changed the code.
+`d4rtgen --force` (also `buildkit --force :d4rtgen`, from tom_build_base 2.58.0)
+rewrites every file, stamps of now. `--dry-run` still lists every file a run
+produces, unchanged ones included. `normaliseGeneratedContent` moved to
+`generated_stamp.dart`, still exported from the package.
+
 ## 1.76.0
 
 ### Fixed — `d4rtgen` honours `yieldVoidCallbacks`, `generateDeprecatedElements` and `deprecatedAllowlist` (genopts1)

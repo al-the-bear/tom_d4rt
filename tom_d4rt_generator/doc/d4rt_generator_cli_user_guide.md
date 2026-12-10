@@ -37,15 +37,25 @@ dart run tom_d4rt_generator:d4rtgen
 ### Tool-Specific Options
 
 | Option | Short | Description |
-|--------|-------|-------------|
+| -------- | ------- | ------------- |
 | `--version` | | Display the version of the D4rt Bridge Generator |
 | `--config=<file>` | `-c` | Path to specific `d4rt_bridging.json` file |
 | `--verbose` | `-v` | Show detailed output during generation |
 | `--list` | `-l` | List projects that would be processed (no action) |
 | `--dry-run` | `-n` | Report the files a run would write and how each differs from the project's copy; write nothing |
+| `--force` | `-f` | Rewrite every generated file, also one whose code is unchanged (its `// Generated:` line then carries this run) |
 | `--show` | | With `--list`, show buildkit.yaml d4rtgen configuration for each project |
 | `--timings` | | Print a timing breakdown after the run: time per phase and how often each source file was resolved |
 | `--help` | `-h` | Show usage help |
+
+### Unchanged Files and `--force`
+
+A run leaves a generated file as it is when the code it produces is the same
+and only the `// Generated:` line would change: a new generator release that
+emits the same code, or a build that regenerates every package, leaves no
+working-tree changes behind. The stamp then names the run that last changed
+the file's code. `d4rtgen --force` rewrites every file, with a stamp of now;
+`buildkit --force :d4rtgen` passes it on.
 
 ### Timing Breakdown (`--timings`)
 
@@ -131,7 +141,7 @@ project.
 These options provide consistent workspace traversal behavior across all Tom build tools (d4rtgen, astgen, versioner, compiler, etc.).
 
 | Option | Short | Description |
-|--------|-------|-------------|
+| -------- | ------- | ------------- |
 | `--scan=<dir>` | `-s` | Scan directory for all D4rt projects |
 | `--recursive` | `-r` | Recursively process subprojects within each project |
 | `--build-order` | `-b` | Sort projects in dependency build order |
@@ -169,6 +179,7 @@ When no explicit navigation options are provided, the tool applies these default
 - `--build-order` (enabled)
 
 This means running `d4rtgen` without arguments is equivalent to:
+
 ```bash
 d4rtgen --scan=. --recursive --build-order
 ```
@@ -189,7 +200,7 @@ workspace-relative path — never against the filesystem as a shell would. So
 `./*` and `./**/*` select nothing: the leading `./` is part of the pattern and
 no project id starts with it. Use `--scan` to widen *where* the tool looks and
 leave `--project` to say *which* of the projects found there to process; see
-[Selecting projects](#selecting-projects-project-vs-scan).
+[Selecting projects](#selecting-projects---project-vs---scan).
 
 A selector that matches no project fails the run (exit non-zero) rather than
 generating nothing and reporting success — pass `--allow-empty` if matching
@@ -207,7 +218,7 @@ d4rtgen version
 
 Output example:
 
-```
+```text
 D4rt Bridge Generator 1.0.0+0
 ```
 
@@ -328,7 +339,7 @@ d4rtgen
 ### Generate for Specific Project
 
 `--project` selects by project **name** or workspace-relative **id**, not by
-filesystem path — see [Selecting projects](#selecting-projects-project-vs-scan)
+filesystem path — see [Selecting projects](#selecting-projects---project-vs---scan)
 below.
 
 ```bash
@@ -452,7 +463,7 @@ dartgen:
 
 ### Normal Output
 
-```
+```text
 Processing project: example/user_reference
   Using configuration from d4rt_bridging.json
 
@@ -464,7 +475,7 @@ Bridge generation complete:
 
 ### Verbose Output (`--verbose`)
 
-```
+```text
 Found 3 D4rt project(s):
   - example/user_reference
   - example/user_guide
@@ -492,14 +503,14 @@ Bridge generation complete:
 ## Exit Codes
 
 | Code | Meaning |
-|------|---------|
+| ------ | --------- |
 | 0 | Success |
 | 1 | Error (config not found, generation failed, etc.) |
 
 ## CLI vs build_runner
 
 | Feature | d4rtgen CLI | build_runner |
-|---------|-------------|--------------|
+| --------- | ------------- | -------------- |
 | **Speed** | Faster (no watcher overhead) | Slower startup |
 | **Configuration** | `buildkit.yaml`, `build.yaml`, or JSON | `build.yaml` only |
 | **Batch Processing** | Yes (`--project='pattern'`, `--scan --recursive`) | Per-project only |

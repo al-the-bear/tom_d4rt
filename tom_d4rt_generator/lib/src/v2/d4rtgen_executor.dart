@@ -74,16 +74,22 @@ class D4rtgenExecutor extends CommandExecutor {
         return null;
       }
 
+      // A generated file whose code comes out the same is left as it is
+      // (`writeGeneratedFile`); `--force` rewrites it, fresh stamp and all.
+      Future<ItemResult?> generate() => args.force
+          ? runForcingGeneratedWrites(generateAndVerify)
+          : generateAndVerify();
+
       final ItemResult? failure;
       if (timingsRequested(args)) {
         final timings = GenerationTimings();
         try {
-          failure = await timings.run(generateAndVerify);
+          failure = await timings.run(generate);
         } finally {
           print(timings.report());
         }
       } else {
-        failure = await generateAndVerify();
+        failure = await generate();
       }
       if (failure != null) return failure;
 
