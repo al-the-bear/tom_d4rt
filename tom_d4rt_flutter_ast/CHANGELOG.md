@@ -1,3 +1,17 @@
+# Changelog
+
+## 0.18.4
+
+### Changed — on tom_d4rt_ast 0.271.0 (nsmset1)
+
+`tom_d4rt_ast` ^0.271.0, with `tom_d4rt_exec` ^1.63.1 and `tom_ast_generator`
+^0.2.13. An assignment through `dynamic` to a name no class, superclass, mixin
+or interface declares calls noSuchMethod as in Dart: a declared or inherited
+one answers, Object's throws NoSuchMethodError. It no longer stores a new
+field. A script subclass of a bridged widget still keeps its `super.key`. The
+full corpus is unchanged in both twins (see `doc/interpreter_issues.md`,
+Verification runs, 2026-12-10).
+
 ## 0.18.3
 
 ### Changed — the module bridges' void callbacks yield (tom_d4rt_generator 1.76.0)
@@ -375,14 +389,14 @@ declared-parameter check refuses it. The obvious repair is a proxy registration.
 Both were written, registered, measured and reverted; the analysis is recorded
 in `d4rt_runtime_registrations.dart` where the registrations would go.
 
-* A registration alone does nothing for these two. The proxy registry is
+- A registration alone does nothing for these two. The proxy registry is
   consulted only when the bridged super class has NO constructor adapter — the
   ABSTRACT bases. Both of these are concrete, so the native base is built
   directly and handed across and the proxy is never constructed.
-* Flipping that preference fixes the binding and WEDGES the app:
+- Flipping that preference fixes the binding and WEDGES the app:
   `rendering/render_shrink_wrapping_viewport_test.dart` times out and
   `flutter_base_13` goes `+54` → `+52 -2`. Reverting restores `+54` exactly.
-* The delegate proxy removes three type errors and produces 408 framework
+- The delegate proxy removes three type errors and produces 408 framework
   errors, because it makes the script's `build` override run for the first time
   and that override calls setState during build.
 
@@ -421,7 +435,7 @@ A script declaring `class _A11yNote extends StatelessWidget` and handing
 instances to Flutter got the bridged BASE back when the value returned to a
 parameter declared as its own class:
 
-```
+```text
 type 'StatelessWidget' is not a subtype of type '_A11yNote'
 ```
 

@@ -4976,13 +4976,59 @@ the newest covering the base corpus with `**Current base-corpus baseline.**`
 marker in the same edit; SCE255 in `test/interpreter_issues_doc_test.dart`
 fails when a marker is left on an older entry.
 
-### 2026-12-09 — BOTH corpora (full run), both twins, at tom_d4rt 1.289.0 / tom_d4rt_ast 0.270.0 / tom_d4rt_generator 1.76.0: the module bridges' void callbacks yield
+### 2026-12-10 — BOTH corpora (full run), both twins, at tom_d4rt 1.290.0 / tom_d4rt_ast 0.271.0 / tom_d4rt_generator 1.76.0: a dynamic assignment to an undeclared name calls noSuchMethod
 
 **Current full-corpus baseline.** The newest run of the full corpus; a new full
 run is compared against this one, and moves the marker.
 
 **Current base-corpus baseline.** The newest run of the base corpus; a new base
 run is compared against this one, and moves the marker.
+
+**Why this run exists.** nsmset1 (decision (b)) published `tom_d4rt` 1.290.0
+and `tom_d4rt_ast` 0.271.0. An assignment through `dynamic` to a name no
+class, superclass, mixin or interface declares now calls noSuchMethod, as in
+Dart: a declared or inherited noSuchMethod answers, Object's throws
+NoSuchMethodError. Before, the name was stored as a new field. The decision
+named the risk: an interpreter path or a corpus script that relied on the
+created field. The pre-publish base gate found one, `widgets/page_storage_test`:
+Bug-96b's store of `super.key` on a script `StatelessWidget` subclass with no
+native super-object went through the same fallback. It now writes through
+`keepSuperParameter`, and that pre-publish gate was identical to the base
+baseline (not recorded, as the rule says). The AST twin moved to
+`tom_d4rt_ast ^0.271.0` with `tom_d4rt_exec` 1.63.1 and `tom_ast_generator`
+0.2.13. This is the post-publish run that certifies the release (Name
+resolution: no).
+
+| Package | `tom_d4rt` | `tom_d4rt_ast` | `tom_d4rt_generator` |
+| ------- | ---------- | -------------- | -------------------- |
+| `tom_d4rt_flutter` | **1.290.0** | — | **1.76.0** |
+| `tom_d4rt_flutter/test/tom_d4rt_flutter_test_app` | **1.290.0** | — | — |
+| `tom_d4rt_flutter_ast` | **1.290.0** | **0.271.0** | **1.76.0** |
+| `tom_d4rt_flutter_ast/test/tom_d4rt_flutter_ast_app` | — | **0.271.0** | — |
+
+**Result.** `run_issue_analysis_tests.sh 20261210-nsmset1-post` in each twin,
+hosted, one twin at a time:
+
+| Twin | Run | files | base (17) | extended 01–24 | extended 25 | extended 26–27 | full |
+| ---- | --- | ----- | --------- | -------------- | ----------- | -------------- | ---- |
+| `tom_d4rt_flutter_ast` | `testlog_20261210-nsmset1-post` | 44 | 927 / 1 / 0 | 1239 / 2 / 0 | 12 / 0 / 0 | 17 / 0 / 0 | **2195 / 3 / 0** |
+| `tom_d4rt_flutter` | `testlog_20261210-nsmset1-post` | 44 | 927 / 1 / 0 | 1239 / 2 / 0 | 12 / 0 / 0 | 17 / 0 / 0 | **2195 / 3 / 0** |
+
+**Against the baselines.** Full and base corpus as in the 2026-12-09 full run
+below, file for file on its 44 files in both twins (every file's exit code and
+counts equal). The three skips are the platform skips of `flutter_base_15`,
+`flutter_extended_22` and `flutter_extended_23`, unchanged: no rising skip.
+Every file exits 0. No corpus script relies on an undeclared field.
+
+**Framework errors** (SCE247 trailer):
+
+- `tom_d4rt_flutter_ast`: 0 framework error(s) in 0 of 2151 script(s); 0 refused callback(s)
+- `tom_d4rt_flutter`: 0 framework error(s) in 0 of 2151 script(s); 0 refused callback(s)
+
+### 2026-12-09 — BOTH corpora (full run), both twins, at tom_d4rt 1.289.0 / tom_d4rt_ast 0.270.0 / tom_d4rt_generator 1.76.0: the module bridges' void callbacks yield
+
+**Superseded as the full-corpus and base-corpus baseline** by the 2026-12-10
+run above (tom_d4rt 1.290.0 / tom_d4rt_ast 0.271.0, nsmset1).
 
 **Why this run exists.** genopts1 published `tom_d4rt_generator` 1.76.0:
 `generateBridges` (the `d4rtgen` CLI and the twins'
