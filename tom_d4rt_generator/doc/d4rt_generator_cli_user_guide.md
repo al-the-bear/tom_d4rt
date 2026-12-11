@@ -65,15 +65,17 @@ its *inclusive* time. The self times add up to the total; what no phase
 covers is listed as `unattributed`.
 
 ```text
-d4rtgen timings (--timings), total 200.80 s
+d4rtgen timings (--timings), total 24.85 s
 
-Phase                                    Calls  Self s  Self %  Inclusive s
----------------------------------------  -----  ------  ------  -----------
-summary cache stage                          1    0.68   0.3 %         0.68
-module generation (emission, the rest)      14   15.30   7.6 %       104.73
-library resolution (getLibraryByUri)      3029    1.09   0.5 %         1.09
-element extraction (classes)               644    2.80   1.4 %         2.80
-formatting (DartFormatter)                  21  166.26  82.8 %       166.26
+Phase                                                 Calls  Self s  Self %  Inclusive s
+----------------------------------------------------  -----  ------  ------  -----------
+summary cache stage                                       1    0.72   2.9 %         0.72
+module generation (emission, the rest)                   14    9.51  38.3 %        18.50
+export parsing                                           14    3.01  12.1 %         3.01
+library resolution (getLibraryByUri)                   3029    0.80   3.2 %         0.80
+element extraction (classes)                            644    2.03   8.2 %         2.03
+relaxers                                                  1    1.83   7.4 %         2.03
+output write                                             19    0.33   1.3 %         0.33
 ...
 
 Per-file passes
