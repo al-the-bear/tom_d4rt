@@ -115,14 +115,14 @@ void main() {
         code,
         contains(
           'D4.enterInterpreted(visitor,method.bind(instance),[],{},'
-          "D4rtEntryKind.proxyMethod,'FileSystemEntity.exists',)",
+          "D4rtEntryKind.proxyMethod,'FileSystemEntity.exists')",
         ),
       );
       expect(
         code,
         contains(
           'D4.enterInterpreted(visitor,getter.bind(instance),[],{},'
-          "D4rtEntryKind.proxyMethod,'FileSystemEntity.path',)",
+          "D4rtEntryKind.proxyMethod,'FileSystemEntity.path')",
         ),
       );
       expect(code, isNot(contains('.bind(instance).call(visitor,')));

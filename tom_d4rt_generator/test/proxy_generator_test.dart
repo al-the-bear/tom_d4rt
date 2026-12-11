@@ -30,7 +30,7 @@ import 'package:tom_d4rt_generator/tom_d4rt_generator.dart';
 /// `method.bind(instance).call(visitor, ...)`.
 final String _scriptCall =
     interpreterAtLeast(Directory.current.path, null, entryInterpreterFloors)
-    ? 'D4.enterInterpreted(\n            visitor,\n            method.bind(instance),'
+    ? 'D4.enterInterpreted(visitor, method.bind(instance),'
     : '.bind(instance).call(visitor,';
 
 void main() {

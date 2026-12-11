@@ -284,7 +284,7 @@ output file defaults to `relaxers.b.dart` alongside the first module's bridge
 file and can be overridden via `relaxerOutputPath`. Upstream relaxer modules
 can be imported and re-used rather than re-generated via `priorRelaxerModules`.
 
-A relaxer output above 25 MB before formatting (`defaultRelaxerMaxFileBytes`)
+A relaxer output above 25 MB (`defaultRelaxerMaxFileBytes`)
 is split: its RC-2 generic constructor factories move, in order, into part files
 `<name>_part1.b.dart`, `<name>_part2.b.dart`, … beside the relaxer file, each
 under the same budget, and the relaxer file names them with `part` directives.
@@ -444,7 +444,6 @@ registration-facade / annotation-directive surfaces — is in
 | `libraryPath` | `String` | auto-derived | Directory for per-package bridge files |
 | `generateTestRunner` | `bool` | `false` | Emit an executable `d4rtrun.b.dart` test runner |
 | `testRunnerPath` | `String` | — | Output path for the test runner |
-| `formatMaxBytes` | `int` | `10000000` | The longest emitted file, in bytes, that is formatted; a longer one is written as emitted, its first line saying so. Zero or less formats every file |
 | `importedBridges` | `List` | `[]` | External bridge packages to import and chain |
 | `recursiveBoundTypes` | `List<String>` | `[]` | Additional types for recursive-bound dispatch |
 | `generateProxies` | `bool` | `false` | Emit proxy subclasses for abstract delegates |

@@ -23,7 +23,6 @@ import 'generated_stamp.dart';
 import 'sdk_utils.dart' show getSdkPath;
 import 'source_package.dart';
 import 'user_bridge_scanner.dart';
-import 'generated_code_formatter.dart';
 
 /// Information about a source package and its elements.
 class PackageInfo {
@@ -669,13 +668,7 @@ class PerPackageBridgeOrchestrator {
     for (final mapping in _barrelMappings.values) {
       final content = _generateDelegatingBarrelContent(mapping, packageFiles);
       final fileId = FileId(buildPackageName, mapping.outputPath);
-      await fileWriter.writeFile(
-        fileId,
-        formatGeneratedDart(
-          content,
-          outputPath: fileWriter.absolutePath(fileId),
-        ),
-      );
+      await fileWriter.writeFile(fileId, content);
     }
   }
 

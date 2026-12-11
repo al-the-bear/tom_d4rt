@@ -19,7 +19,6 @@ import 'imported_names.dart';
 import 'package_config_locator.dart';
 import 'proxy_generator.dart';
 import 'relaxer_generator.dart';
-import 'generated_code_formatter.dart';
 import 'element_mode_extractor.dart' show ElementExtractionCache;
 import 'generation_timings.dart';
 import 'user_variant_sites.dart'
@@ -206,17 +205,12 @@ Future<GenerationResult> generateBridges({
       'No d4rtgen configuration found in ${configPath ?? projectDir}',
     );
   }
-  // d4genspeed2: every file this run writes is formatted under the config's
-  // size limit, whichever write path writes it.
-  return withFormatMaxBytes(
-    loadedConfig.formatMaxBytes,
-    () => _generateBridges(
-      loadedConfig: loadedConfig,
-      projectDir: projectDir,
-      verbose: verbose,
-      runPubGet: runPubGet,
-      cachePathDependencies: cachePathDependencies,
-    ),
+  return _generateBridges(
+    loadedConfig: loadedConfig,
+    projectDir: projectDir,
+    verbose: verbose,
+    runPubGet: runPubGet,
+    cachePathDependencies: cachePathDependencies,
   );
 }
 
@@ -766,13 +760,7 @@ Future<void> _generateBarrelFile(
   bool verbose = false,
 }) async {
   if (verbose) print('  Generating barrel: $barrelPath');
-  await writeGeneratedFile(
-    barrelPath,
-    formatGeneratedDart(
-      generateBarrelFileContent(config),
-      outputPath: barrelPath,
-    ),
-  );
+  await writeGeneratedFile(barrelPath, generateBarrelFileContent(config));
 }
 
 /// Generate dartscript file with combined bridge registration.
@@ -788,13 +776,10 @@ Future<void> _generateDartscriptFile(
       : null;
   await writeGeneratedFile(
     dartscriptPath,
-    formatGeneratedDart(
-      generateDartscriptFileContent(
-        config,
-        dartscriptPath: normalizedDartscriptPath,
-        packageName: packageName,
-      ),
-      outputPath: dartscriptPath,
+    generateDartscriptFileContent(
+      config,
+      dartscriptPath: normalizedDartscriptPath,
+      packageName: packageName,
     ),
   );
 }
@@ -816,13 +801,10 @@ Future<void> _generateTestRunnerFile(
       : null;
   await writeGeneratedFile(
     testRunnerPath,
-    formatGeneratedDart(
-      generateTestRunnerContent(
-        config,
-        testRunnerPath: normalizedTestRunnerPath,
-        packageName: packageName,
-      ),
-      outputPath: testRunnerPath,
+    generateTestRunnerContent(
+      config,
+      testRunnerPath: normalizedTestRunnerPath,
+      packageName: packageName,
     ),
   );
 }

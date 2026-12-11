@@ -33,7 +33,6 @@ import 'file_generators.dart' show ensureBDartExtension;
 import 'generated_stamp.dart';
 import 'sdk_utils.dart' show getSdkPath;
 import 'type_rendering.dart' show renderDartType, renderDartTypeExpanded;
-import 'generated_code_formatter.dart';
 import 'generation_timings.dart';
 import 'package_config_locator.dart';
 
@@ -674,13 +673,10 @@ Future<ProxyGenerationResult> generateProxies({
   if (!outputDir.existsSync()) {
     outputDir.createSync(recursive: true);
   }
-  final formatted = formatGeneratedDart(
-    buffer.toString(),
-    outputPath: outputPath,
-  );
+  final content = buffer.toString();
   await timedPhase(
     TimingPhase.outputWrite,
-    () => writeGeneratedFile(outputPath, formatted),
+    () => writeGeneratedFile(outputPath, content),
   );
 
   if (!receiversSupported &&

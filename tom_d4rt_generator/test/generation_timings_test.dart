@@ -170,7 +170,6 @@ void main() {
             TimingPhase.exportParsing,
             TimingPhase.libraryResolution,
             TimingPhase.elementExtraction,
-            TimingPhase.formatting,
             TimingPhase.outputWrite,
           ]) {
             expect(timings.phases, contains(phase), reason: phase);

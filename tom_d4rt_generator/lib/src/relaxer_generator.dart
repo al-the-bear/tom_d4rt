@@ -39,7 +39,6 @@ import 'imported_names.dart';
 import 'type_arg_selector.dart';
 import 'generic_constructor_generator.dart' show generateGenericConstructor;
 import 'generic_interceptor_generator.dart' show generateGenericInterceptor;
-import 'generated_code_formatter.dart';
 import 'generation_timings.dart';
 
 // =============================================================================
@@ -111,8 +110,8 @@ class _RelaxerTarget {
 // Main entry point
 // =============================================================================
 
-/// The largest relaxer output, in bytes before formatting, that is written as
-/// one file (relaxsize1).
+/// The largest relaxer output, in bytes, that is written as one file
+/// (relaxsize1).
 ///
 /// Above it the RC-2 generic constructor factories - one per constructor,
 /// each a dispatch function with its bounded leaves - move into `part` files
@@ -122,9 +121,9 @@ class _RelaxerTarget {
 ///
 /// Why: the Flutter twins' relaxer file reached 93 MB at generator 1.63.0,
 /// and GitHub refuses a push with a file above 100 MB (and warns above
-/// 50 MB). The formatter adds about a quarter (measured on the twins, 2026-11-13:
-/// 30 MB of factories became a 38 MB part), so 25 MB gives parts of about
-/// 32 MB, leaving half again of growth below the twins' 50 MB guard.
+/// 50 MB). The files are written as emitted (genfmt1 removed
+/// the formatter, which had added about a quarter), so a part is at most
+/// 25 MB, half the twins' 50 MB guard.
 const int defaultRelaxerMaxFileBytes = 25 * 1000 * 1000;
 
 /// The file name of part [index] (1-based) of the relaxer file
@@ -198,12 +197,8 @@ Future<RelaxerGenerationResult> generateRelaxers({
   // Writes [content] to the relaxer output (or to [relPath], a part file
   // beside it), honouring the [writeFile] sink when provided (build_runner)
   // and falling back to direct `dart:io` writes.
-  Future<String> emit(String unformatted, {String? relPath}) async {
+  Future<String> emit(String content, {String? relPath}) async {
     final target = relPath ?? relaxerRelPath;
-    final content = formatGeneratedDart(
-      unformatted,
-      outputPath: p.join(projectPath, target),
-    );
     if (writeFile != null) {
       await timedPhase(
         TimingPhase.outputWrite,
@@ -591,7 +586,7 @@ Future<RelaxerGenerationResult> generateRelaxers({
   final split = writeFile == null && totalBytes > maxFileBytes;
   if (writeFile != null && totalBytes > maxFileBytes) {
     warn(
-      'relaxer output is $totalBytes bytes before formatting, above '
+      'relaxer output is $totalBytes bytes, above '
       '$maxFileBytes; a build_runner sink writes it as one file '
       '(run d4rtgen to split it into part files)',
     );

@@ -15,7 +15,6 @@ import 'src/bridge_config.dart';
 import 'src/build_runner_file_writer.dart';
 import 'src/file_generators.dart';
 import 'src/file_writer.dart';
-import 'src/generated_code_formatter.dart';
 import 'src/per_package_orchestrator.dart';
 import 'src/proxy_generator.dart' show gateStrictNamedArgs;
 import 'src/relaxer_generator.dart';
@@ -73,14 +72,7 @@ class D4rtBridgeBuilder implements Builder {
   }
 
   @override
-  Future<void> build(BuildStep buildStep) =>
-      // d4genspeed2: the configured size limit of formatting, as in the CLI.
-      withFormatMaxBytes(
-        config?.formatMaxBytes ?? defaultFormatMaxBytes,
-        () => _build(buildStep),
-      );
-
-  Future<void> _build(BuildStep buildStep) async {
+  Future<void> build(BuildStep buildStep) async {
     if (config == null) {
       log.warning('D4rt bridge builder: no configuration found in build.yaml');
       return;

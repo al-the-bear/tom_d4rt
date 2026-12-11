@@ -1,17 +1,16 @@
 /// Reading generated code for assertions, independent of its layout (SCG5).
 ///
-/// The generator runs `DartFormatter` over everything it writes, so a
-/// call that fits on one line in the emitter can arrive split across several,
-/// with a trailing comma the formatter adds. Assertions in this suite are
-/// about CONTENT — which call is emitted, with which arguments — and pinning
-/// them to one formatter version's line breaks would make every formatter
-/// upgrade a suite-wide rewrite. So tests read generated files through
-/// [readGeneratedCode], which flattens layout the formatter owns:
+/// Assertions in this suite are about CONTENT - which call is emitted, with
+/// which arguments - not about line breaks. The generator writes its output
+/// as emitted (genfmt1; it ran `DartFormatter` over it before), and an
+/// emitter is free to change where it breaks a line, so pinning tests to one
+/// layout would make every such change a suite-wide rewrite. Tests read
+/// generated files through [readGeneratedCode], which flattens layout:
 ///
 ///   * every run of whitespace, newlines included, becomes one space;
 ///   * no space just inside `(`, `[`, or before `)`, `]`, and no trailing comma
 ///     before them; the same for a type-argument list's `<` and `>`;
-///   * no space before a `.` or `?.` the formatter broke a member chain at;
+///   * no space before a `.` or `?.` a member chain was broken at;
 ///   * braces are left alone: the emitter already writes `{ x; }` and a
 ///     trailing comma before `}`.
 ///

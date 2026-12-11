@@ -1,3 +1,21 @@
+## 1.78.0
+
+### Changed — generated files are written as emitted; no formatter (genfmt1)
+
+The generator ran `dart format` (`DartFormatter`) over every file it wrote,
+which was most of a large run's time: about 52 s of the Flutter bridges' 79 s
+after 1.74.0 had already skipped files above 10 MB. It now writes the code as
+the emitters produce it: one declaration, table entry or case per line,
+indented by nesting, so a change still shows as a line diff. Long expressions
+stay on one line.
+
+- `formatMaxBytes` (1.74.0) and the `// Not formatted:` note are gone; the
+  key is no longer read.
+- The `dart_style` dependency is gone, and so is the `--timings` formatting
+  phase.
+- Every consumer's committed bridges change once, in layout only: formatted
+  with `dart format`, each new file equals the previous one.
+
 ## 1.77.0
 
 ### Changed — a generated file whose code is unchanged is not rewritten (binstamps1)

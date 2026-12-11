@@ -218,7 +218,7 @@ packages:
     source: hosted
     version: "5.1.2"
   dart_style:
-    dependency: "direct main"
+    dependency: transitive
     description:
       name: dart_style
       sha256: a0e4f65339b31eb6a9e6a12e14b4682a48d46fbc54a82f4a702396fbdbac63a7

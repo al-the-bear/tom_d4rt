@@ -1,6 +1,6 @@
 // D4rt Bridge - Generated file, do not edit
 // Test runner for user_reference_example
-// Generated: 2026-12-02T10:34:50.949181 by tom_d4rt_generator 1.67.0
+// Generated: 2026-12-11T17:42:06.256889 by tom_d4rt_generator 1.78.0
 
 // ignore_for_file: avoid_print
 
@@ -18,8 +18,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:tom_d4rt/d4rt.dart';
-import 'package:user_reference_example/src/d4rt_bridges/user_reference_bridges.b.dart'
-    as all_bridges;
+import 'package:user_reference_example/src/d4rt_bridges/user_reference_bridges.b.dart' as all_bridges;
 
 /// Init script source that imports all bridged modules.
 const String _initSource = '''
@@ -43,18 +42,12 @@ void _registerBridges(D4rt d4rt) {
 Future<void> main(List<String> args) async {
   if (args.isEmpty) {
     stderr.writeln('Usage:');
-    stderr.writeln(
-        '  dart run bin/d4rtrun.b.dart <script.dart|.d4rt>  Run a D4rt script file');
-    stderr.writeln(
-        '  dart run bin/d4rtrun.b.dart "<expression>"      Evaluate an expression');
-    stderr.writeln(
-        '  dart run bin/d4rtrun.b.dart --eval-file <file>  Evaluate file content with eval()');
-    stderr.writeln(
-        '  dart run bin/d4rtrun.b.dart --init-eval         Validate bridge registrations');
-    stderr.writeln(
-        '  dart run bin/d4rtrun.b.dart --test <file>       Test script (structured JSON output)');
-    stderr.writeln(
-        '  dart run bin/d4rtrun.b.dart --test-eval <init> <expr>  Test eval (structured JSON)');
+    stderr.writeln('  dart run bin/d4rtrun.b.dart <script.dart|.d4rt>  Run a D4rt script file');
+    stderr.writeln('  dart run bin/d4rtrun.b.dart "<expression>"      Evaluate an expression');
+    stderr.writeln('  dart run bin/d4rtrun.b.dart --eval-file <file>  Evaluate file content with eval()');
+    stderr.writeln('  dart run bin/d4rtrun.b.dart --init-eval         Validate bridge registrations');
+    stderr.writeln('  dart run bin/d4rtrun.b.dart --test <file>       Test script (structured JSON output)');
+    stderr.writeln('  dart run bin/d4rtrun.b.dart --test-eval <init> <expr>  Test eval (structured JSON)');
     exit(1);
   }
 
@@ -69,8 +62,7 @@ Future<void> main(List<String> args) async {
 
   if (args.first == '--test-eval') {
     if (args.length < 3) {
-      stderr.writeln(
-          'Error: --test-eval requires <init-file> and <expression-file> arguments.');
+      stderr.writeln('Error: --test-eval requires <init-file> and <expression-file> arguments.');
       exit(1);
     }
     await _runTestEval(args[1], args[2]);
@@ -92,9 +84,7 @@ Future<void> main(List<String> args) async {
   }
 
   final input = args.first;
-  if (input.endsWith('.dart') ||
-      input.endsWith('.d4rt') ||
-      File(input).existsSync()) {
+  if (input.endsWith('.dart') || input.endsWith('.d4rt') || File(input).existsSync()) {
     _runFile(input);
   } else {
     _runExpression(input);
@@ -218,8 +208,7 @@ void _runInitEval() {
       stderr.writeln('  ${i + 1}. ${errors[i]}');
     }
     stderr.writeln('');
-    stderr
-        .writeln('Fix these issues by using import show/hide clauses in your');
+    stderr.writeln('Fix these issues by using import show/hide clauses in your');
     stderr.writeln('module configuration or by removing duplicate exports.');
     exit(2);
   }

@@ -50,7 +50,7 @@ const d4rtgenOptions = <OptionDefinition>[
     name: 'timings',
     description:
         'Print a timing breakdown after the run: time per phase (summary '
-        'cache, library resolution, element extraction, emission, formatting, '
+        'cache, library resolution, element extraction, emission, '
         'writing, verification) and how often each source file was resolved',
   ),
 ];

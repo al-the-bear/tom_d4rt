@@ -32,7 +32,6 @@ import 'sdk_utils.dart' show getSdkPath;
 import 'user_bridge_scanner.dart';
 import 'generated_stamp.dart';
 import 'source_package.dart';
-import 'generated_code_formatter.dart';
 import 'generation_timings.dart';
 import 'imported_names.dart';
 import 'package_config_locator.dart';
@@ -3222,10 +3221,9 @@ class BridgeGenerator {
           // file, so look up re-exports for that single file only.
           reExportSourceFiles: [sourceFile],
         );
-        final formatted = formatGeneratedDart(code, outputPath: outFile);
         await timedPhase(
           TimingPhase.outputWrite,
-          () => writeGeneratedFile(outFile, formatted),
+          () => writeGeneratedFile(outFile, code),
         );
         outputFiles.add(outFile);
       }
@@ -3451,10 +3449,9 @@ class BridgeGenerator {
       final outFile = outputPath.endsWith('.dart')
           ? outputPath
           : '$outputPath.dart';
-      final formatted = formatGeneratedDart(code, outputPath: outFile);
       await timedPhase(
         TimingPhase.outputWrite,
-        () => writeGeneratedFile(outFile, formatted),
+        () => writeGeneratedFile(outFile, code),
       );
       outputFiles.add(outFile);
     }
@@ -3973,13 +3970,9 @@ class BridgeGenerator {
     );
 
     // Write using the FileWriter
-    final formatted = formatGeneratedDart(
-      code,
-      outputPath: fileWriter.absolutePath(outputFileId),
-    );
     await timedPhase(
       TimingPhase.outputWrite,
-      () => fileWriter.writeFile(outputFileId, formatted),
+      () => fileWriter.writeFile(outputFileId, code),
     );
     outputFiles.add(fileWriter.absolutePath(outputFileId));
 

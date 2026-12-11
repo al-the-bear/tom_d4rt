@@ -6,8 +6,6 @@ library;
 import 'dart:convert';
 import 'dart:io';
 
-import 'generated_code_formatter.dart' show defaultFormatMaxBytes;
-
 /// The `package:` URI a D4rt script imports for the barrel [path] of
 /// [packageName].
 ///
@@ -993,19 +991,6 @@ class BridgeConfig {
   /// eliminating duplicate code when the same package is re-exported by multiple barrels.
   final String? libraryPath;
 
-  /// The longest emitted file, in bytes, that is formatted (d4genspeed2).
-  ///
-  /// A generated file whose emitted code is longer is written as emitted, its
-  /// first line saying so: formatting is most of a large run's time. Zero or
-  /// less formats every file. Defaults to [defaultFormatMaxBytes] (10 MB).
-  ///
-  /// Example in buildkit.yaml:
-  /// ```yaml
-  /// d4rtgen:
-  ///   formatMaxBytes: 0   # format every file, whatever its size
-  /// ```
-  final int formatMaxBytes;
-
   /// Whether to generate a test runner script (d4rtrun.b.dart).
   ///
   /// When true, generates an executable Dart script that can run D4rt scripts
@@ -1347,7 +1332,6 @@ class BridgeConfig {
     this.registrationClass,
     this.libraryPath,
     this.generateTestRunner = false,
-    this.formatMaxBytes = defaultFormatMaxBytes,
     this.testRunnerPath,
     this.importedBridges = const [],
     this.recursiveBoundTypes = const [],
@@ -1386,8 +1370,6 @@ class BridgeConfig {
       registrationClass: json['registrationClass'] as String?,
       libraryPath: json['libraryPath'] as String?,
       generateTestRunner: json['generateTestRunner'] as bool? ?? false,
-      formatMaxBytes:
-          (json['formatMaxBytes'] as num?)?.toInt() ?? defaultFormatMaxBytes,
       testRunnerPath: json['testRunnerPath'] as String?,
       importedBridges:
           (json['importedBridges'] as List?)
@@ -1514,8 +1496,6 @@ class BridgeConfig {
       if (registrationClass != null) 'registrationClass': registrationClass,
       if (libraryPath != null) 'libraryPath': libraryPath,
       'generateTestRunner': generateTestRunner,
-      if (formatMaxBytes != defaultFormatMaxBytes)
-        'formatMaxBytes': formatMaxBytes,
       if (testRunnerPath != null) 'testRunnerPath': testRunnerPath,
       if (importedBridges.isNotEmpty)
         'importedBridges': importedBridges.map((b) => b.toJson()).toList(),
@@ -1566,7 +1546,6 @@ class BridgeConfig {
     String? registrationClass,
     String? libraryPath,
     bool? generateTestRunner,
-    int? formatMaxBytes,
     String? testRunnerPath,
     List<ImportedBridgeConfig>? importedBridges,
     List<String>? recursiveBoundTypes,
@@ -1600,7 +1579,6 @@ class BridgeConfig {
       registrationClass: registrationClass ?? this.registrationClass,
       libraryPath: libraryPath ?? this.libraryPath,
       generateTestRunner: generateTestRunner ?? this.generateTestRunner,
-      formatMaxBytes: formatMaxBytes ?? this.formatMaxBytes,
       testRunnerPath: testRunnerPath ?? this.testRunnerPath,
       importedBridges: importedBridges ?? this.importedBridges,
       recursiveBoundTypes: recursiveBoundTypes ?? this.recursiveBoundTypes,
