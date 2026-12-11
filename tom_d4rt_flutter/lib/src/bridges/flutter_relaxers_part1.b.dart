@@ -1,5 +1,4 @@
-// Not formatted: longer than d4rtgen's formatMaxBytes (10000000); formatting it would take most of the generation run.
-// Generated: 2026-12-09T18:27:12.725256 by tom_d4rt_generator 1.74.0
+// Generated: 2026-12-11T18:10:11.245303 by tom_d4rt_generator 1.78.0
 /// D4rt RC-2 generic constructor factories for flutter_material_bridges, part 1 of 3 of `flutter_relaxers.b.dart`.
 ///
 /// The relaxer output is split into part files when it is too large for one file.

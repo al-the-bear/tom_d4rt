@@ -1,6 +1,6 @@
 // D4rt Bridge - Generated file, do not edit
 // Dartscript registration for flutter_material_bridges
-// Generated: 2026-12-07T04:33:33.738361 by tom_d4rt_generator 1.72.0
+// Generated: 2026-12-11T18:10:08.965165 by tom_d4rt_generator 1.78.0
 
 /// D4rt Bridge Registration for flutter_material_bridges
 library;
@@ -29,189 +29,117 @@ class FlutterMaterialBridges {
   static void register([D4rt? interpreter]) {
     final d4rt = interpreter ?? D4rt();
 
-    dart_ui_bridges.DartUiBridge.registerBridges(d4rt, 'dart:ui');
+    dart_ui_bridges.DartUiBridge.registerBridges(
+      d4rt,
+      'dart:ui',
+    );
     // Register under sub-package barrels for direct imports
     for (final barrel in dart_ui_bridges.DartUiBridge.subPackageBarrels()) {
-      dart_ui_bridges.DartUiBridge.registerBridges(
-        d4rt,
-        barrel,
-        onlyOwnPackage: true,
-      );
+      dart_ui_bridges.DartUiBridge.registerBridges(d4rt, barrel, onlyOwnPackage: true);
     }
     flutter_painting_bridges.FlutterPaintingBridge.registerBridges(
       d4rt,
       'package:flutter/painting.dart',
     );
     // Register under sub-package barrels for direct imports
-    for (final barrel
-        in flutter_painting_bridges.FlutterPaintingBridge.subPackageBarrels()) {
-      flutter_painting_bridges.FlutterPaintingBridge.registerBridges(
-        d4rt,
-        barrel,
-        onlyOwnPackage: true,
-      );
+    for (final barrel in flutter_painting_bridges.FlutterPaintingBridge.subPackageBarrels()) {
+      flutter_painting_bridges.FlutterPaintingBridge.registerBridges(d4rt, barrel, onlyOwnPackage: true);
     }
     flutter_foundation_bridges.FlutterFoundationBridge.registerBridges(
       d4rt,
       'package:flutter/foundation.dart',
     );
     // Register under sub-package barrels for direct imports
-    for (final barrel
-        in flutter_foundation_bridges
-            .FlutterFoundationBridge.subPackageBarrels()) {
-      flutter_foundation_bridges.FlutterFoundationBridge.registerBridges(
-        d4rt,
-        barrel,
-        onlyOwnPackage: true,
-      );
+    for (final barrel in flutter_foundation_bridges.FlutterFoundationBridge.subPackageBarrels()) {
+      flutter_foundation_bridges.FlutterFoundationBridge.registerBridges(d4rt, barrel, onlyOwnPackage: true);
     }
     flutter_animation_bridges.FlutterAnimationBridge.registerBridges(
       d4rt,
       'package:flutter/animation.dart',
     );
     // Register under sub-package barrels for direct imports
-    for (final barrel
-        in flutter_animation_bridges
-            .FlutterAnimationBridge.subPackageBarrels()) {
-      flutter_animation_bridges.FlutterAnimationBridge.registerBridges(
-        d4rt,
-        barrel,
-        onlyOwnPackage: true,
-      );
+    for (final barrel in flutter_animation_bridges.FlutterAnimationBridge.subPackageBarrels()) {
+      flutter_animation_bridges.FlutterAnimationBridge.registerBridges(d4rt, barrel, onlyOwnPackage: true);
     }
     flutter_physics_bridges.FlutterPhysicsBridge.registerBridges(
       d4rt,
       'package:flutter/physics.dart',
     );
     // Register under sub-package barrels for direct imports
-    for (final barrel
-        in flutter_physics_bridges.FlutterPhysicsBridge.subPackageBarrels()) {
-      flutter_physics_bridges.FlutterPhysicsBridge.registerBridges(
-        d4rt,
-        barrel,
-        onlyOwnPackage: true,
-      );
+    for (final barrel in flutter_physics_bridges.FlutterPhysicsBridge.subPackageBarrels()) {
+      flutter_physics_bridges.FlutterPhysicsBridge.registerBridges(d4rt, barrel, onlyOwnPackage: true);
     }
     flutter_scheduler_bridges.FlutterSchedulerBridge.registerBridges(
       d4rt,
       'package:flutter/scheduler.dart',
     );
     // Register under sub-package barrels for direct imports
-    for (final barrel
-        in flutter_scheduler_bridges
-            .FlutterSchedulerBridge.subPackageBarrels()) {
-      flutter_scheduler_bridges.FlutterSchedulerBridge.registerBridges(
-        d4rt,
-        barrel,
-        onlyOwnPackage: true,
-      );
+    for (final barrel in flutter_scheduler_bridges.FlutterSchedulerBridge.subPackageBarrels()) {
+      flutter_scheduler_bridges.FlutterSchedulerBridge.registerBridges(d4rt, barrel, onlyOwnPackage: true);
     }
     flutter_semantics_bridges.FlutterSemanticsBridge.registerBridges(
       d4rt,
       'package:flutter/semantics.dart',
     );
     // Register under sub-package barrels for direct imports
-    for (final barrel
-        in flutter_semantics_bridges
-            .FlutterSemanticsBridge.subPackageBarrels()) {
-      flutter_semantics_bridges.FlutterSemanticsBridge.registerBridges(
-        d4rt,
-        barrel,
-        onlyOwnPackage: true,
-      );
+    for (final barrel in flutter_semantics_bridges.FlutterSemanticsBridge.subPackageBarrels()) {
+      flutter_semantics_bridges.FlutterSemanticsBridge.registerBridges(d4rt, barrel, onlyOwnPackage: true);
     }
     flutter_services_bridges.FlutterServicesBridge.registerBridges(
       d4rt,
       'package:flutter/services.dart',
     );
     // Register under sub-package barrels for direct imports
-    for (final barrel
-        in flutter_services_bridges.FlutterServicesBridge.subPackageBarrels()) {
-      flutter_services_bridges.FlutterServicesBridge.registerBridges(
-        d4rt,
-        barrel,
-        onlyOwnPackage: true,
-      );
+    for (final barrel in flutter_services_bridges.FlutterServicesBridge.subPackageBarrels()) {
+      flutter_services_bridges.FlutterServicesBridge.registerBridges(d4rt, barrel, onlyOwnPackage: true);
     }
     flutter_gestures_bridges.FlutterGesturesBridge.registerBridges(
       d4rt,
       'package:flutter/gestures.dart',
     );
     // Register under sub-package barrels for direct imports
-    for (final barrel
-        in flutter_gestures_bridges.FlutterGesturesBridge.subPackageBarrels()) {
-      flutter_gestures_bridges.FlutterGesturesBridge.registerBridges(
-        d4rt,
-        barrel,
-        onlyOwnPackage: true,
-      );
+    for (final barrel in flutter_gestures_bridges.FlutterGesturesBridge.subPackageBarrels()) {
+      flutter_gestures_bridges.FlutterGesturesBridge.registerBridges(d4rt, barrel, onlyOwnPackage: true);
     }
     flutter_rendering_bridges.FlutterRenderingBridge.registerBridges(
       d4rt,
       'package:flutter/rendering.dart',
     );
     // Register under sub-package barrels for direct imports
-    for (final barrel
-        in flutter_rendering_bridges
-            .FlutterRenderingBridge.subPackageBarrels()) {
-      flutter_rendering_bridges.FlutterRenderingBridge.registerBridges(
-        d4rt,
-        barrel,
-        onlyOwnPackage: true,
-      );
+    for (final barrel in flutter_rendering_bridges.FlutterRenderingBridge.subPackageBarrels()) {
+      flutter_rendering_bridges.FlutterRenderingBridge.registerBridges(d4rt, barrel, onlyOwnPackage: true);
     }
     flutter_widgets_bridges.FlutterWidgetsBridge.registerBridges(
       d4rt,
       'package:flutter/widgets.dart',
     );
     // Register under sub-package barrels for direct imports
-    for (final barrel
-        in flutter_widgets_bridges.FlutterWidgetsBridge.subPackageBarrels()) {
-      flutter_widgets_bridges.FlutterWidgetsBridge.registerBridges(
-        d4rt,
-        barrel,
-        onlyOwnPackage: true,
-      );
+    for (final barrel in flutter_widgets_bridges.FlutterWidgetsBridge.subPackageBarrels()) {
+      flutter_widgets_bridges.FlutterWidgetsBridge.registerBridges(d4rt, barrel, onlyOwnPackage: true);
     }
     flutter_material_bridges.FlutterMaterialBridge.registerBridges(
       d4rt,
       'package:flutter/material.dart',
     );
     // Register under sub-package barrels for direct imports
-    for (final barrel
-        in flutter_material_bridges.FlutterMaterialBridge.subPackageBarrels()) {
-      flutter_material_bridges.FlutterMaterialBridge.registerBridges(
-        d4rt,
-        barrel,
-        onlyOwnPackage: true,
-      );
+    for (final barrel in flutter_material_bridges.FlutterMaterialBridge.subPackageBarrels()) {
+      flutter_material_bridges.FlutterMaterialBridge.registerBridges(d4rt, barrel, onlyOwnPackage: true);
     }
     flutter_cupertino_bridges.FlutterCupertinoBridge.registerBridges(
       d4rt,
       'package:flutter/cupertino.dart',
     );
     // Register under sub-package barrels for direct imports
-    for (final barrel
-        in flutter_cupertino_bridges
-            .FlutterCupertinoBridge.subPackageBarrels()) {
-      flutter_cupertino_bridges.FlutterCupertinoBridge.registerBridges(
-        d4rt,
-        barrel,
-        onlyOwnPackage: true,
-      );
+    for (final barrel in flutter_cupertino_bridges.FlutterCupertinoBridge.subPackageBarrels()) {
+      flutter_cupertino_bridges.FlutterCupertinoBridge.registerBridges(d4rt, barrel, onlyOwnPackage: true);
     }
     vector_math_64_bridges.VectorMath64Bridge.registerBridges(
       d4rt,
       'package:vector_math/vector_math_64.dart',
     );
     // Register under sub-package barrels for direct imports
-    for (final barrel
-        in vector_math_64_bridges.VectorMath64Bridge.subPackageBarrels()) {
-      vector_math_64_bridges.VectorMath64Bridge.registerBridges(
-        d4rt,
-        barrel,
-        onlyOwnPackage: true,
-      );
+    for (final barrel in vector_math_64_bridges.VectorMath64Bridge.subPackageBarrels()) {
+      vector_math_64_bridges.VectorMath64Bridge.registerBridges(d4rt, barrel, onlyOwnPackage: true);
     }
 
     // GEN-092: Register proxy factories for interface proxies
@@ -227,42 +155,18 @@ class FlutterMaterialBridges {
   static String getImportBlock() {
     final buffer = StringBuffer();
     buffer.writeln(dart_ui_bridges.DartUiBridge.getImportBlock());
-    buffer.writeln(
-      flutter_painting_bridges.FlutterPaintingBridge.getImportBlock(),
-    );
-    buffer.writeln(
-      flutter_foundation_bridges.FlutterFoundationBridge.getImportBlock(),
-    );
-    buffer.writeln(
-      flutter_animation_bridges.FlutterAnimationBridge.getImportBlock(),
-    );
-    buffer.writeln(
-      flutter_physics_bridges.FlutterPhysicsBridge.getImportBlock(),
-    );
-    buffer.writeln(
-      flutter_scheduler_bridges.FlutterSchedulerBridge.getImportBlock(),
-    );
-    buffer.writeln(
-      flutter_semantics_bridges.FlutterSemanticsBridge.getImportBlock(),
-    );
-    buffer.writeln(
-      flutter_services_bridges.FlutterServicesBridge.getImportBlock(),
-    );
-    buffer.writeln(
-      flutter_gestures_bridges.FlutterGesturesBridge.getImportBlock(),
-    );
-    buffer.writeln(
-      flutter_rendering_bridges.FlutterRenderingBridge.getImportBlock(),
-    );
-    buffer.writeln(
-      flutter_widgets_bridges.FlutterWidgetsBridge.getImportBlock(),
-    );
-    buffer.writeln(
-      flutter_material_bridges.FlutterMaterialBridge.getImportBlock(),
-    );
-    buffer.writeln(
-      flutter_cupertino_bridges.FlutterCupertinoBridge.getImportBlock(),
-    );
+    buffer.writeln(flutter_painting_bridges.FlutterPaintingBridge.getImportBlock());
+    buffer.writeln(flutter_foundation_bridges.FlutterFoundationBridge.getImportBlock());
+    buffer.writeln(flutter_animation_bridges.FlutterAnimationBridge.getImportBlock());
+    buffer.writeln(flutter_physics_bridges.FlutterPhysicsBridge.getImportBlock());
+    buffer.writeln(flutter_scheduler_bridges.FlutterSchedulerBridge.getImportBlock());
+    buffer.writeln(flutter_semantics_bridges.FlutterSemanticsBridge.getImportBlock());
+    buffer.writeln(flutter_services_bridges.FlutterServicesBridge.getImportBlock());
+    buffer.writeln(flutter_gestures_bridges.FlutterGesturesBridge.getImportBlock());
+    buffer.writeln(flutter_rendering_bridges.FlutterRenderingBridge.getImportBlock());
+    buffer.writeln(flutter_widgets_bridges.FlutterWidgetsBridge.getImportBlock());
+    buffer.writeln(flutter_material_bridges.FlutterMaterialBridge.getImportBlock());
+    buffer.writeln(flutter_cupertino_bridges.FlutterCupertinoBridge.getImportBlock());
     buffer.writeln(vector_math_64_bridges.VectorMath64Bridge.getImportBlock());
     return buffer.toString();
   }

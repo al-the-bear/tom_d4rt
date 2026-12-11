@@ -1,6 +1,6 @@
 // D4rt Bridge - Generated file, do not edit
 // Test runner for tom_dcli_exec
-// Generated: 2026-12-08T06:45:12.100149 by tom_d4rt_generator 1.72.0
+// Generated: 2026-12-11T18:02:57.314170 by tom_d4rt_generator 1.78.0
 
 // ignore_for_file: avoid_print
 
@@ -18,10 +18,8 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:tom_d4rt_exec/d4rt.dart';
-import 'package:tom_dcli_exec/src/bridges/cli_api_bridges.b.dart'
-    as cli_api_bridges;
-import 'package:tom_dcli_exec/src/bridges/tom_vscode_scripting_api_bridges.b.dart'
-    as tom_vscode_scripting_api_bridges;
+import 'package:tom_dcli_exec/src/bridges/cli_api_bridges.b.dart' as cli_api_bridges;
+import 'package:tom_dcli_exec/src/bridges/tom_vscode_scripting_api_bridges.b.dart' as tom_vscode_scripting_api_bridges;
 import 'package:tom_dcli_exec/src/bridges/dcli_bridges.b.dart' as dcli_bridges;
 import 'package:tom_dcli_exec/src/bridges/path_bridges.b.dart' as path_bridges;
 
@@ -43,33 +41,28 @@ void _registerBridges(D4rt d4rt) {
   );
   // Register under sub-package barrels for direct imports
   for (final barrel in cli_api_bridges.CliApiBridge.subPackageBarrels()) {
-    cli_api_bridges.CliApiBridge.registerBridges(
-      d4rt,
-      barrel,
-      onlyOwnPackage: true,
-    );
+    cli_api_bridges.CliApiBridge.registerBridges(d4rt, barrel, onlyOwnPackage: true);
   }
   tom_vscode_scripting_api_bridges.TomVscodeScriptingApiBridge.registerBridges(
     d4rt,
     'package:tom_vscode_scripting_api/script_globals.dart',
   );
   // Register under sub-package barrels for direct imports
-  for (final barrel
-      in tom_vscode_scripting_api_bridges
-          .TomVscodeScriptingApiBridge.subPackageBarrels()) {
-    tom_vscode_scripting_api_bridges
-        .TomVscodeScriptingApiBridge.registerBridges(
-      d4rt,
-      barrel,
-      onlyOwnPackage: true,
-    );
+  for (final barrel in tom_vscode_scripting_api_bridges.TomVscodeScriptingApiBridge.subPackageBarrels()) {
+    tom_vscode_scripting_api_bridges.TomVscodeScriptingApiBridge.registerBridges(d4rt, barrel, onlyOwnPackage: true);
   }
-  dcli_bridges.DcliBridge.registerBridges(d4rt, 'package:tom_dcli/dcli.dart');
+  dcli_bridges.DcliBridge.registerBridges(
+    d4rt,
+    'package:tom_dcli/dcli.dart',
+  );
   // Register under sub-package barrels for direct imports
   for (final barrel in dcli_bridges.DcliBridge.subPackageBarrels()) {
     dcli_bridges.DcliBridge.registerBridges(d4rt, barrel, onlyOwnPackage: true);
   }
-  path_bridges.PathBridge.registerBridges(d4rt, 'package:path/path.dart');
+  path_bridges.PathBridge.registerBridges(
+    d4rt,
+    'package:path/path.dart',
+  );
   // Register under sub-package barrels for direct imports
   for (final barrel in path_bridges.PathBridge.subPackageBarrels()) {
     path_bridges.PathBridge.registerBridges(d4rt, barrel, onlyOwnPackage: true);
@@ -79,24 +72,12 @@ void _registerBridges(D4rt d4rt) {
 Future<void> main(List<String> args) async {
   if (args.isEmpty) {
     stderr.writeln('Usage:');
-    stderr.writeln(
-      '  dart run bin/d4rtrun.b.dart <script.dart|.d4rt>  Run a D4rt script file',
-    );
-    stderr.writeln(
-      '  dart run bin/d4rtrun.b.dart "<expression>"      Evaluate an expression',
-    );
-    stderr.writeln(
-      '  dart run bin/d4rtrun.b.dart --eval-file <file>  Evaluate file content with eval()',
-    );
-    stderr.writeln(
-      '  dart run bin/d4rtrun.b.dart --init-eval         Validate bridge registrations',
-    );
-    stderr.writeln(
-      '  dart run bin/d4rtrun.b.dart --test <file>       Test script (structured JSON output)',
-    );
-    stderr.writeln(
-      '  dart run bin/d4rtrun.b.dart --test-eval <init> <expr>  Test eval (structured JSON)',
-    );
+    stderr.writeln('  dart run bin/d4rtrun.b.dart <script.dart|.d4rt>  Run a D4rt script file');
+    stderr.writeln('  dart run bin/d4rtrun.b.dart "<expression>"      Evaluate an expression');
+    stderr.writeln('  dart run bin/d4rtrun.b.dart --eval-file <file>  Evaluate file content with eval()');
+    stderr.writeln('  dart run bin/d4rtrun.b.dart --init-eval         Validate bridge registrations');
+    stderr.writeln('  dart run bin/d4rtrun.b.dart --test <file>       Test script (structured JSON output)');
+    stderr.writeln('  dart run bin/d4rtrun.b.dart --test-eval <init> <expr>  Test eval (structured JSON)');
     exit(1);
   }
 
@@ -111,9 +92,7 @@ Future<void> main(List<String> args) async {
 
   if (args.first == '--test-eval') {
     if (args.length < 3) {
-      stderr.writeln(
-        'Error: --test-eval requires <init-file> and <expression-file> arguments.',
-      );
+      stderr.writeln('Error: --test-eval requires <init-file> and <expression-file> arguments.');
       exit(1);
     }
     await _runTestEval(args[1], args[2]);
@@ -135,9 +114,7 @@ Future<void> main(List<String> args) async {
   }
 
   final input = args.first;
-  if (input.endsWith('.dart') ||
-      input.endsWith('.d4rt') ||
-      File(input).existsSync()) {
+  if (input.endsWith('.dart') || input.endsWith('.d4rt') || File(input).existsSync()) {
     _runFile(input);
   } else {
     _runExpression(input);
@@ -261,9 +238,7 @@ void _runInitEval() {
       stderr.writeln('  ${i + 1}. ${errors[i]}');
     }
     stderr.writeln('');
-    stderr.writeln(
-      'Fix these issues by using import show/hide clauses in your',
-    );
+    stderr.writeln('Fix these issues by using import show/hide clauses in your');
     stderr.writeln('module configuration or by removing duplicate exports.');
     exit(2);
   }
@@ -396,6 +371,9 @@ Future<void> _runTestEval(String initFilePath, String evalFilePath) async {
 /// Emit structured test result as JSON for D4rtTester to parse.
 /// Uses stdout.writeln directly to bypass any zone print overrides.
 void _emitTestResult(String output, List<String> exceptions) {
-  final result = jsonEncode({'output': output, 'exceptions': exceptions});
+  final result = jsonEncode({
+    'output': output,
+    'exceptions': exceptions,
+  });
   stdout.writeln('###D4RT_TEST_RESULT###$result');
 }

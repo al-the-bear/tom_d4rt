@@ -1,4 +1,4 @@
-// Generated: 2026-12-07T04:33:33.812751 by tom_d4rt_generator 1.72.0
+// Generated: 2026-12-11T18:10:09.015080 by tom_d4rt_generator 1.78.0
 /// D4rt Proxy Classes for flutter_material_bridges
 ///
 /// Generated proxy/adapter subclasses that delegate abstract methods
@@ -68,10 +68,12 @@ class D4rtCustomPainter extends CustomPainter implements D4ReceiverProxy {
   }
 
   @override
-  void paint(Canvas canvas, Size size) => onPaint(canvas, size);
+  void paint(Canvas canvas, Size size) =>
+      onPaint(canvas, size);
 
   @override
-  bool shouldRepaint(CustomPainter oldDelegate) => onShouldRepaint(oldDelegate);
+  bool shouldRepaint(CustomPainter oldDelegate) =>
+      onShouldRepaint(oldDelegate);
 
   @override
   void addListener(VoidCallback listener) {
@@ -104,8 +106,7 @@ class D4rtCustomPainter extends CustomPainter implements D4ReceiverProxy {
   @override
   bool shouldRebuildSemantics(CustomPainter oldDelegate) {
     final d4rtForward = onShouldRebuildSemantics;
-    if (d4rtForward == null ||
-        _d4rtForwarding.contains('shouldRebuildSemantics')) {
+    if (d4rtForward == null || _d4rtForwarding.contains('shouldRebuildSemantics')) {
       return super.shouldRebuildSemantics(oldDelegate);
     }
     _d4rtForwarding.add('shouldRebuildSemantics');
@@ -133,8 +134,7 @@ class D4rtCustomPainter extends CustomPainter implements D4ReceiverProxy {
   @override
   SemanticsBuilderCallback? get semanticsBuilder {
     final d4rtForward = onSemanticsBuilder;
-    if (d4rtForward == null ||
-        _d4rtForwarding.contains('get semanticsBuilder')) {
+    if (d4rtForward == null || _d4rtForwarding.contains('get semanticsBuilder')) {
       return super.semanticsBuilder;
     }
     _d4rtForwarding.add('get semanticsBuilder');
@@ -144,6 +144,7 @@ class D4rtCustomPainter extends CustomPainter implements D4ReceiverProxy {
       _d4rtForwarding.remove('get semanticsBuilder');
     }
   }
+
 }
 
 /// D4rt proxy for [CustomClipper].
@@ -189,10 +190,12 @@ class D4rtCustomClipper<T> extends CustomClipper<T> implements D4ReceiverProxy {
   }
 
   @override
-  T getClip(Size size) => onGetClip(size);
+  T getClip(Size size) =>
+      onGetClip(size);
 
   @override
-  bool shouldReclip(CustomClipper<T> oldClipper) => onShouldReclip(oldClipper);
+  bool shouldReclip(CustomClipper<T> oldClipper) =>
+      onShouldReclip(oldClipper);
 
   @override
   void addListener(VoidCallback listener) {
@@ -225,8 +228,7 @@ class D4rtCustomClipper<T> extends CustomClipper<T> implements D4ReceiverProxy {
   @override
   Rect getApproximateClipRect(Size size) {
     final d4rtForward = onGetApproximateClipRect;
-    if (d4rtForward == null ||
-        _d4rtForwarding.contains('getApproximateClipRect')) {
+    if (d4rtForward == null || _d4rtForwarding.contains('getApproximateClipRect')) {
       return super.getApproximateClipRect(size);
     }
     _d4rtForwarding.add('getApproximateClipRect');
@@ -236,6 +238,7 @@ class D4rtCustomClipper<T> extends CustomClipper<T> implements D4ReceiverProxy {
       _d4rtForwarding.remove('getApproximateClipRect');
     }
   }
+
 }
 
 /// D4rt proxy for [FlowDelegate].
@@ -281,10 +284,12 @@ class D4rtFlowDelegate extends FlowDelegate implements D4ReceiverProxy {
   }
 
   @override
-  void paintChildren(FlowPaintingContext context) => onPaintChildren(context);
+  void paintChildren(FlowPaintingContext context) =>
+      onPaintChildren(context);
 
   @override
-  bool shouldRepaint(FlowDelegate oldDelegate) => onShouldRepaint(oldDelegate);
+  bool shouldRepaint(FlowDelegate oldDelegate) =>
+      onShouldRepaint(oldDelegate);
 
   @override
   Size getSize(BoxConstraints constraints) {
@@ -303,8 +308,7 @@ class D4rtFlowDelegate extends FlowDelegate implements D4ReceiverProxy {
   @override
   BoxConstraints getConstraintsForChild(int i, BoxConstraints constraints) {
     final d4rtForward = onGetConstraintsForChild;
-    if (d4rtForward == null ||
-        _d4rtForwarding.contains('getConstraintsForChild')) {
+    if (d4rtForward == null || _d4rtForwarding.contains('getConstraintsForChild')) {
       return super.getConstraintsForChild(i, constraints);
     }
     _d4rtForwarding.add('getConstraintsForChild');
@@ -328,6 +332,7 @@ class D4rtFlowDelegate extends FlowDelegate implements D4ReceiverProxy {
       _d4rtForwarding.remove('shouldRelayout');
     }
   }
+
 }
 
 /// D4rt proxy for [MultiChildLayoutDelegate].
@@ -335,8 +340,7 @@ class D4rtFlowDelegate extends FlowDelegate implements D4ReceiverProxy {
 /// Delegates abstract methods to callback functions, enabling
 /// D4rt scripts to implement [MultiChildLayoutDelegate] via named
 /// function parameters.
-class D4rtMultiChildLayoutDelegate extends MultiChildLayoutDelegate
-    implements D4ReceiverProxy {
+class D4rtMultiChildLayoutDelegate extends MultiChildLayoutDelegate implements D4ReceiverProxy {
   /// Callback for [MultiChildLayoutDelegate.performLayout].
   final void Function(Size) onPerformLayout;
 
@@ -378,7 +382,8 @@ class D4rtMultiChildLayoutDelegate extends MultiChildLayoutDelegate
   }
 
   @override
-  void performLayout(Size size) => onPerformLayout(size);
+  void performLayout(Size size) =>
+      onPerformLayout(size);
 
   @override
   bool shouldRelayout(MultiChildLayoutDelegate oldDelegate) =>
@@ -439,6 +444,7 @@ class D4rtMultiChildLayoutDelegate extends MultiChildLayoutDelegate
       _d4rtForwarding.remove('getSize');
     }
   }
+
 }
 
 /// D4rt proxy for [SingleChildLayoutDelegate].
@@ -446,8 +452,7 @@ class D4rtMultiChildLayoutDelegate extends MultiChildLayoutDelegate
 /// Delegates abstract methods to callback functions, enabling
 /// D4rt scripts to implement [SingleChildLayoutDelegate] via named
 /// function parameters.
-class D4rtSingleChildLayoutDelegate extends SingleChildLayoutDelegate
-    implements D4ReceiverProxy {
+class D4rtSingleChildLayoutDelegate extends SingleChildLayoutDelegate implements D4ReceiverProxy {
   /// Callback for [SingleChildLayoutDelegate.shouldRelayout].
   final bool Function(SingleChildLayoutDelegate) onShouldRelayout;
 
@@ -501,8 +506,7 @@ class D4rtSingleChildLayoutDelegate extends SingleChildLayoutDelegate
   @override
   BoxConstraints getConstraintsForChild(BoxConstraints constraints) {
     final d4rtForward = onGetConstraintsForChild;
-    if (d4rtForward == null ||
-        _d4rtForwarding.contains('getConstraintsForChild')) {
+    if (d4rtForward == null || _d4rtForwarding.contains('getConstraintsForChild')) {
       return super.getConstraintsForChild(constraints);
     }
     _d4rtForwarding.add('getConstraintsForChild');
@@ -516,8 +520,7 @@ class D4rtSingleChildLayoutDelegate extends SingleChildLayoutDelegate
   @override
   Offset getPositionForChild(Size size, Size childSize) {
     final d4rtForward = onGetPositionForChild;
-    if (d4rtForward == null ||
-        _d4rtForwarding.contains('getPositionForChild')) {
+    if (d4rtForward == null || _d4rtForwarding.contains('getPositionForChild')) {
       return super.getPositionForChild(size, childSize);
     }
     _d4rtForwarding.add('getPositionForChild');
@@ -527,6 +530,7 @@ class D4rtSingleChildLayoutDelegate extends SingleChildLayoutDelegate
       _d4rtForwarding.remove('getPositionForChild');
     }
   }
+
 }
 
 /// D4rt proxy for [SliverPersistentHeaderDelegate].
@@ -534,8 +538,7 @@ class D4rtSingleChildLayoutDelegate extends SingleChildLayoutDelegate
 /// Delegates abstract methods to callback functions, enabling
 /// D4rt scripts to implement [SliverPersistentHeaderDelegate] via named
 /// function parameters.
-class D4rtSliverPersistentHeaderDelegate extends SliverPersistentHeaderDelegate
-    implements D4ReceiverProxy {
+class D4rtSliverPersistentHeaderDelegate extends SliverPersistentHeaderDelegate implements D4ReceiverProxy {
   /// Callback for [SliverPersistentHeaderDelegate.build].
   final Widget Function(BuildContext, double, bool) onBuild;
 
@@ -555,12 +558,10 @@ class D4rtSliverPersistentHeaderDelegate extends SliverPersistentHeaderDelegate
   final FloatingHeaderSnapConfiguration? Function()? onSnapConfiguration;
 
   /// Callback for [SliverPersistentHeaderDelegate.stretchConfiguration].
-  final OverScrollHeaderStretchConfiguration? Function()?
-  onStretchConfiguration;
+  final OverScrollHeaderStretchConfiguration? Function()? onStretchConfiguration;
 
   /// Callback for [SliverPersistentHeaderDelegate.showOnScreenConfiguration].
-  final PersistentHeaderShowOnScreenConfiguration? Function()?
-  onShowOnScreenConfiguration;
+  final PersistentHeaderShowOnScreenConfiguration? Function()? onShowOnScreenConfiguration;
 
   /// Creates a [D4rtSliverPersistentHeaderDelegate] with callback implementations.
   D4rtSliverPersistentHeaderDelegate({
@@ -587,11 +588,8 @@ class D4rtSliverPersistentHeaderDelegate extends SliverPersistentHeaderDelegate
   }
 
   @override
-  Widget build(
-    BuildContext context,
-    double shrinkOffset,
-    bool overlapsContent,
-  ) => onBuild(context, shrinkOffset, overlapsContent);
+  Widget build(BuildContext context, double shrinkOffset, bool overlapsContent) =>
+      onBuild(context, shrinkOffset, overlapsContent);
 
   @override
   bool shouldRebuild(SliverPersistentHeaderDelegate oldDelegate) =>
@@ -620,8 +618,7 @@ class D4rtSliverPersistentHeaderDelegate extends SliverPersistentHeaderDelegate
   @override
   FloatingHeaderSnapConfiguration? get snapConfiguration {
     final d4rtForward = onSnapConfiguration;
-    if (d4rtForward == null ||
-        _d4rtForwarding.contains('get snapConfiguration')) {
+    if (d4rtForward == null || _d4rtForwarding.contains('get snapConfiguration')) {
       return super.snapConfiguration;
     }
     _d4rtForwarding.add('get snapConfiguration');
@@ -635,8 +632,7 @@ class D4rtSliverPersistentHeaderDelegate extends SliverPersistentHeaderDelegate
   @override
   OverScrollHeaderStretchConfiguration? get stretchConfiguration {
     final d4rtForward = onStretchConfiguration;
-    if (d4rtForward == null ||
-        _d4rtForwarding.contains('get stretchConfiguration')) {
+    if (d4rtForward == null || _d4rtForwarding.contains('get stretchConfiguration')) {
       return super.stretchConfiguration;
     }
     _d4rtForwarding.add('get stretchConfiguration');
@@ -650,8 +646,7 @@ class D4rtSliverPersistentHeaderDelegate extends SliverPersistentHeaderDelegate
   @override
   PersistentHeaderShowOnScreenConfiguration? get showOnScreenConfiguration {
     final d4rtForward = onShowOnScreenConfiguration;
-    if (d4rtForward == null ||
-        _d4rtForwarding.contains('get showOnScreenConfiguration')) {
+    if (d4rtForward == null || _d4rtForwarding.contains('get showOnScreenConfiguration')) {
       return super.showOnScreenConfiguration;
     }
     _d4rtForwarding.add('get showOnScreenConfiguration');
@@ -661,6 +656,7 @@ class D4rtSliverPersistentHeaderDelegate extends SliverPersistentHeaderDelegate
       _d4rtForwarding.remove('get showOnScreenConfiguration');
     }
   }
+
 }
 
 /// D4rt proxy for [DataTableSource].
@@ -722,7 +718,8 @@ class D4rtDataTableSource extends DataTableSource implements D4ReceiverProxy {
   }
 
   @override
-  DataRow? getRow(int index) => onGetRow(index);
+  DataRow? getRow(int index) =>
+      onGetRow(index);
 
   @override
   int get rowCount => onRowCount();
@@ -802,6 +799,7 @@ class D4rtDataTableSource extends DataTableSource implements D4ReceiverProxy {
       _d4rtForwarding.remove('get hasListeners');
     }
   }
+
 }
 
 /// D4rt proxy for [TransitionDelegate].
@@ -809,20 +807,14 @@ class D4rtDataTableSource extends DataTableSource implements D4ReceiverProxy {
 /// Delegates abstract methods to callback functions, enabling
 /// D4rt scripts to implement [TransitionDelegate] via named
 /// function parameters.
-class D4rtTransitionDelegate<T> extends TransitionDelegate<T>
-    implements D4ReceiverProxy {
+class D4rtTransitionDelegate<T> extends TransitionDelegate<T> implements D4ReceiverProxy {
   /// Callback for [TransitionDelegate.resolve].
-  final Iterable<RouteTransitionRecord> Function({
-    required List<RouteTransitionRecord> newPageRouteHistory,
-    required Map<RouteTransitionRecord?, RouteTransitionRecord>
-    locationToExitingPageRoute,
-    required Map<RouteTransitionRecord?, List<RouteTransitionRecord>>
-    pageRouteToPagelessRoutes,
-  })
-  onResolve;
+  final Iterable<RouteTransitionRecord> Function({required List<RouteTransitionRecord> newPageRouteHistory, required Map<RouteTransitionRecord?, RouteTransitionRecord> locationToExitingPageRoute, required Map<RouteTransitionRecord?, List<RouteTransitionRecord>> pageRouteToPagelessRoutes}) onResolve;
 
   /// Creates a [D4rtTransitionDelegate] with callback implementations.
-  D4rtTransitionDelegate({required this.onResolve});
+  D4rtTransitionDelegate({
+    required this.onResolve,
+  });
 
   final Set<String> _d4rtForwarding = <String>{};
 
@@ -837,17 +829,9 @@ class D4rtTransitionDelegate<T> extends TransitionDelegate<T>
   }
 
   @override
-  Iterable<RouteTransitionRecord> resolve({
-    required List<RouteTransitionRecord> newPageRouteHistory,
-    required Map<RouteTransitionRecord?, RouteTransitionRecord>
-    locationToExitingPageRoute,
-    required Map<RouteTransitionRecord?, List<RouteTransitionRecord>>
-    pageRouteToPagelessRoutes,
-  }) => onResolve(
-    newPageRouteHistory: newPageRouteHistory,
-    locationToExitingPageRoute: locationToExitingPageRoute,
-    pageRouteToPagelessRoutes: pageRouteToPagelessRoutes,
-  );
+  Iterable<RouteTransitionRecord> resolve({required List<RouteTransitionRecord> newPageRouteHistory, required Map<RouteTransitionRecord?, RouteTransitionRecord> locationToExitingPageRoute, required Map<RouteTransitionRecord?, List<RouteTransitionRecord>> pageRouteToPagelessRoutes}) =>
+      onResolve(newPageRouteHistory: newPageRouteHistory, locationToExitingPageRoute: locationToExitingPageRoute, pageRouteToPagelessRoutes: pageRouteToPagelessRoutes);
+
 }
 
 /// D4rt proxy for [GradientTransform].
@@ -855,13 +839,14 @@ class D4rtTransitionDelegate<T> extends TransitionDelegate<T>
 /// Delegates abstract methods to callback functions, enabling
 /// D4rt scripts to implement [GradientTransform] via named
 /// function parameters.
-class D4rtGradientTransform extends GradientTransform
-    implements D4ReceiverProxy {
+class D4rtGradientTransform extends GradientTransform implements D4ReceiverProxy {
   /// Callback for [GradientTransform.transform].
   final Matrix4? Function(Rect, {TextDirection? textDirection}) onTransform;
 
   /// Creates a [D4rtGradientTransform] with callback implementations.
-  D4rtGradientTransform({required this.onTransform});
+  D4rtGradientTransform({
+    required this.onTransform,
+  });
 
   final Set<String> _d4rtForwarding = <String>{};
 
@@ -878,6 +863,7 @@ class D4rtGradientTransform extends GradientTransform
   @override
   Matrix4? transform(Rect bounds, {TextDirection? textDirection}) =>
       onTransform(bounds, textDirection: textDirection);
+
 }
 
 /// D4rt proxy for [SliderComponentShape].
@@ -885,27 +871,12 @@ class D4rtGradientTransform extends GradientTransform
 /// Delegates abstract methods to callback functions, enabling
 /// D4rt scripts to implement [SliderComponentShape] via named
 /// function parameters.
-class D4rtSliderComponentShape extends SliderComponentShape
-    implements D4ReceiverProxy {
+class D4rtSliderComponentShape extends SliderComponentShape implements D4ReceiverProxy {
   /// Callback for [SliderComponentShape.getPreferredSize].
   final Size Function(bool, bool) onGetPreferredSize;
 
   /// Callback for [SliderComponentShape.paint].
-  final void Function(
-    PaintingContext,
-    Offset, {
-    required Animation<double> activationAnimation,
-    required Animation<double> enableAnimation,
-    required bool isDiscrete,
-    required TextPainter labelPainter,
-    required RenderBox parentBox,
-    required SliderThemeData sliderTheme,
-    required TextDirection textDirection,
-    required double value,
-    required double textScaleFactor,
-    required Size sizeWithOverflow,
-  })
-  onPaint;
+  final void Function(PaintingContext, Offset, {required Animation<double> activationAnimation, required Animation<double> enableAnimation, required bool isDiscrete, required TextPainter labelPainter, required RenderBox parentBox, required SliderThemeData sliderTheme, required TextDirection textDirection, required double value, required double textScaleFactor, required Size sizeWithOverflow}) onPaint;
 
   /// Creates a [D4rtSliderComponentShape] with callback implementations.
   D4rtSliderComponentShape({
@@ -930,33 +901,9 @@ class D4rtSliderComponentShape extends SliderComponentShape
       onGetPreferredSize(isEnabled, isDiscrete);
 
   @override
-  void paint(
-    PaintingContext context,
-    Offset center, {
-    required Animation<double> activationAnimation,
-    required Animation<double> enableAnimation,
-    required bool isDiscrete,
-    required TextPainter labelPainter,
-    required RenderBox parentBox,
-    required SliderThemeData sliderTheme,
-    required TextDirection textDirection,
-    required double value,
-    required double textScaleFactor,
-    required Size sizeWithOverflow,
-  }) => onPaint(
-    context,
-    center,
-    activationAnimation: activationAnimation,
-    enableAnimation: enableAnimation,
-    isDiscrete: isDiscrete,
-    labelPainter: labelPainter,
-    parentBox: parentBox,
-    sliderTheme: sliderTheme,
-    textDirection: textDirection,
-    value: value,
-    textScaleFactor: textScaleFactor,
-    sizeWithOverflow: sizeWithOverflow,
-  );
+  void paint(PaintingContext context, Offset center, {required Animation<double> activationAnimation, required Animation<double> enableAnimation, required bool isDiscrete, required TextPainter labelPainter, required RenderBox parentBox, required SliderThemeData sliderTheme, required TextDirection textDirection, required double value, required double textScaleFactor, required Size sizeWithOverflow}) =>
+      onPaint(context, center, activationAnimation: activationAnimation, enableAnimation: enableAnimation, isDiscrete: isDiscrete, labelPainter: labelPainter, parentBox: parentBox, sliderTheme: sliderTheme, textDirection: textDirection, value: value, textScaleFactor: textScaleFactor, sizeWithOverflow: sizeWithOverflow);
+
 }
 
 /// D4rt proxy for [SpellCheckService].
@@ -964,14 +911,14 @@ class D4rtSliderComponentShape extends SliderComponentShape
 /// Delegates abstract methods to callback functions, enabling
 /// D4rt scripts to implement [SpellCheckService] via named
 /// function parameters.
-class D4rtSpellCheckService extends SpellCheckService
-    implements D4ReceiverProxy {
+class D4rtSpellCheckService extends SpellCheckService implements D4ReceiverProxy {
   /// Callback for [SpellCheckService.fetchSpellCheckSuggestions].
-  final Future<List<SuggestionSpan>?> Function(Locale, String)
-  onFetchSpellCheckSuggestions;
+  final Future<List<SuggestionSpan>?> Function(Locale, String) onFetchSpellCheckSuggestions;
 
   /// Creates a [D4rtSpellCheckService] with callback implementations.
-  D4rtSpellCheckService({required this.onFetchSpellCheckSuggestions});
+  D4rtSpellCheckService({
+    required this.onFetchSpellCheckSuggestions,
+  });
 
   final Set<String> _d4rtForwarding = <String>{};
 
@@ -986,10 +933,9 @@ class D4rtSpellCheckService extends SpellCheckService
   }
 
   @override
-  Future<List<SuggestionSpan>?> fetchSpellCheckSuggestions(
-    Locale locale,
-    String text,
-  ) => onFetchSpellCheckSuggestions(locale, text);
+  Future<List<SuggestionSpan>?> fetchSpellCheckSuggestions(Locale locale, String text) =>
+      onFetchSpellCheckSuggestions(locale, text);
+
 }
 
 /// D4rt proxy for [Decoration].
@@ -1165,6 +1111,7 @@ class D4rtDecoration extends Decoration implements D4ReceiverProxy {
       _d4rtForwarding.remove('get isComplex');
     }
   }
+
 }
 
 /// D4rt proxy for [BoxPainter].
@@ -1180,7 +1127,10 @@ class D4rtBoxPainter extends BoxPainter implements D4ReceiverProxy {
   final void Function()? onDispose;
 
   /// Creates a [D4rtBoxPainter] with callback implementations.
-  D4rtBoxPainter({required this.onPaint, this.onDispose});
+  D4rtBoxPainter({
+    required this.onPaint,
+    this.onDispose,
+  });
 
   final Set<String> _d4rtForwarding = <String>{};
 
@@ -1211,6 +1161,7 @@ class D4rtBoxPainter extends BoxPainter implements D4ReceiverProxy {
       _d4rtForwarding.remove('dispose');
     }
   }
+
 }
 
 /// D4rt proxy for [RouteInformationParser].
@@ -1218,14 +1169,12 @@ class D4rtBoxPainter extends BoxPainter implements D4ReceiverProxy {
 /// Delegates abstract methods to callback functions, enabling
 /// D4rt scripts to implement [RouteInformationParser] via named
 /// function parameters.
-class D4rtRouteInformationParser<T> extends RouteInformationParser<T>
-    implements D4ReceiverProxy {
+class D4rtRouteInformationParser<T> extends RouteInformationParser<T> implements D4ReceiverProxy {
   /// Callback for [RouteInformationParser.parseRouteInformation].
   final Future<T> Function(RouteInformation)? onParseRouteInformation;
 
   /// Callback for [RouteInformationParser.parseRouteInformationWithDependencies].
-  final Future<T> Function(RouteInformation, BuildContext)?
-  onParseRouteInformationWithDependencies;
+  final Future<T> Function(RouteInformation, BuildContext)? onParseRouteInformationWithDependencies;
 
   /// Callback for [RouteInformationParser.restoreRouteInformation].
   final RouteInformation? Function(T)? onRestoreRouteInformation;
@@ -1252,8 +1201,7 @@ class D4rtRouteInformationParser<T> extends RouteInformationParser<T>
   @override
   Future<T> parseRouteInformation(RouteInformation routeInformation) {
     final d4rtForward = onParseRouteInformation;
-    if (d4rtForward == null ||
-        _d4rtForwarding.contains('parseRouteInformation')) {
+    if (d4rtForward == null || _d4rtForwarding.contains('parseRouteInformation')) {
       return super.parseRouteInformation(routeInformation);
     }
     _d4rtForwarding.add('parseRouteInformation');
@@ -1265,17 +1213,10 @@ class D4rtRouteInformationParser<T> extends RouteInformationParser<T>
   }
 
   @override
-  Future<T> parseRouteInformationWithDependencies(
-    RouteInformation routeInformation,
-    BuildContext context,
-  ) {
+  Future<T> parseRouteInformationWithDependencies(RouteInformation routeInformation, BuildContext context) {
     final d4rtForward = onParseRouteInformationWithDependencies;
-    if (d4rtForward == null ||
-        _d4rtForwarding.contains('parseRouteInformationWithDependencies')) {
-      return super.parseRouteInformationWithDependencies(
-        routeInformation,
-        context,
-      );
+    if (d4rtForward == null || _d4rtForwarding.contains('parseRouteInformationWithDependencies')) {
+      return super.parseRouteInformationWithDependencies(routeInformation, context);
     }
     _d4rtForwarding.add('parseRouteInformationWithDependencies');
     try {
@@ -1288,8 +1229,7 @@ class D4rtRouteInformationParser<T> extends RouteInformationParser<T>
   @override
   RouteInformation? restoreRouteInformation(T configuration) {
     final d4rtForward = onRestoreRouteInformation;
-    if (d4rtForward == null ||
-        _d4rtForwarding.contains('restoreRouteInformation')) {
+    if (d4rtForward == null || _d4rtForwarding.contains('restoreRouteInformation')) {
       return super.restoreRouteInformation(configuration);
     }
     _d4rtForwarding.add('restoreRouteInformation');
@@ -1299,6 +1239,7 @@ class D4rtRouteInformationParser<T> extends RouteInformationParser<T>
       _d4rtForwarding.remove('restoreRouteInformation');
     }
   }
+
 }
 
 /// D4rt proxy for [RouterDelegate].
@@ -1306,8 +1247,7 @@ class D4rtRouteInformationParser<T> extends RouteInformationParser<T>
 /// Delegates abstract methods to callback functions, enabling
 /// D4rt scripts to implement [RouterDelegate] via named
 /// function parameters.
-class D4rtRouterDelegate<T> extends RouterDelegate<T>
-    implements D4ReceiverProxy {
+class D4rtRouterDelegate<T> extends RouterDelegate<T> implements D4ReceiverProxy {
   /// Callback for [RouterDelegate.setNewRoutePath].
   final Future<void> Function(T) onSetNewRoutePath;
 
@@ -1361,22 +1301,25 @@ class D4rtRouterDelegate<T> extends RouterDelegate<T>
       onSetNewRoutePath(configuration);
 
   @override
-  Future<bool> popRoute() => onPopRoute();
+  Future<bool> popRoute() =>
+      onPopRoute();
 
   @override
-  Widget build(BuildContext context) => onBuild(context);
+  Widget build(BuildContext context) =>
+      onBuild(context);
 
   @override
-  void addListener(VoidCallback listener) => onAddListener(listener);
+  void addListener(VoidCallback listener) =>
+      onAddListener(listener);
 
   @override
-  void removeListener(VoidCallback listener) => onRemoveListener(listener);
+  void removeListener(VoidCallback listener) =>
+      onRemoveListener(listener);
 
   @override
   Future<void> setInitialRoutePath(T configuration) {
     final d4rtForward = onSetInitialRoutePath;
-    if (d4rtForward == null ||
-        _d4rtForwarding.contains('setInitialRoutePath')) {
+    if (d4rtForward == null || _d4rtForwarding.contains('setInitialRoutePath')) {
       return super.setInitialRoutePath(configuration);
     }
     _d4rtForwarding.add('setInitialRoutePath');
@@ -1390,8 +1333,7 @@ class D4rtRouterDelegate<T> extends RouterDelegate<T>
   @override
   Future<void> setRestoredRoutePath(T configuration) {
     final d4rtForward = onSetRestoredRoutePath;
-    if (d4rtForward == null ||
-        _d4rtForwarding.contains('setRestoredRoutePath')) {
+    if (d4rtForward == null || _d4rtForwarding.contains('setRestoredRoutePath')) {
       return super.setRestoredRoutePath(configuration);
     }
     _d4rtForwarding.add('setRestoredRoutePath');
@@ -1405,8 +1347,7 @@ class D4rtRouterDelegate<T> extends RouterDelegate<T>
   @override
   T? get currentConfiguration {
     final d4rtForward = onCurrentConfiguration;
-    if (d4rtForward == null ||
-        _d4rtForwarding.contains('get currentConfiguration')) {
+    if (d4rtForward == null || _d4rtForwarding.contains('get currentConfiguration')) {
       return super.currentConfiguration;
     }
     _d4rtForwarding.add('get currentConfiguration');
@@ -1416,6 +1357,7 @@ class D4rtRouterDelegate<T> extends RouterDelegate<T>
       _d4rtForwarding.remove('get currentConfiguration');
     }
   }
+
 }
 
 // =========================================================================
@@ -1435,212 +1377,94 @@ void registerProxyFactories() {
       onPaint: (Canvas canvas, Size size) {
         final method = instance.klass.findInstanceMethod('paint');
         if (method != null) {
-          final result = D4.enterInterpreted(
-            visitor,
-            method.bind(instance),
-            [canvas, size],
-            {},
-            D4rtEntryKind.proxyMethod,
-            'CustomPainter.paint',
-          );
+          final result = D4.enterInterpreted(visitor, method.bind(instance), [canvas, size], {}, D4rtEntryKind.proxyMethod, 'CustomPainter.paint');
           return;
         }
-        throw StateError(
-          'Interpreted class ${instance.klass.name} does not implement paint',
-        );
+        throw StateError('Interpreted class ${instance.klass.name} does not implement paint');
       },
       onShouldRepaint: (CustomPainter oldDelegate) {
         final method = instance.klass.findInstanceMethod('shouldRepaint');
         if (method != null) {
-          final result = D4.enterInterpreted(
-            visitor,
-            method.bind(instance),
-            [oldDelegate],
-            {},
-            D4rtEntryKind.proxyMethod,
-            'CustomPainter.shouldRepaint',
-          );
-          return D4.extractBridgedArg<bool>(result, 'shouldRepaint', visitor);
+          final result = D4.enterInterpreted(visitor, method.bind(instance), [oldDelegate], {}, D4rtEntryKind.proxyMethod, 'CustomPainter.shouldRepaint');
+           return D4.extractBridgedArg<bool>(result, 'shouldRepaint', visitor);
         }
-        throw StateError(
-          'Interpreted class ${instance.klass.name} does not implement shouldRepaint',
-        );
+        throw StateError('Interpreted class ${instance.klass.name} does not implement shouldRepaint');
       },
       onAddListener: instance.klass.findInstanceMethod('addListener') != null
           ? (VoidCallback listener) {
-              final method = instance.klass.findInstanceMethod('addListener');
-              if (method != null) {
-                final result = D4.enterInterpreted(
-                  visitor,
-                  method.bind(instance),
-                  [listener],
-                  {},
-                  D4rtEntryKind.proxyMethod,
-                  'CustomPainter.addListener',
-                );
-                return;
-              }
-              throw StateError(
-                'Interpreted class ${instance.klass.name} does not implement addListener',
-              );
-            }
+        final method = instance.klass.findInstanceMethod('addListener');
+        if (method != null) {
+          final result = D4.enterInterpreted(visitor, method.bind(instance), [listener], {}, D4rtEntryKind.proxyMethod, 'CustomPainter.addListener');
+          return;
+        }
+        throw StateError('Interpreted class ${instance.klass.name} does not implement addListener');
+          }
           : null,
-      onRemoveListener:
-          instance.klass.findInstanceMethod('removeListener') != null
+      onRemoveListener: instance.klass.findInstanceMethod('removeListener') != null
           ? (VoidCallback listener) {
-              final method = instance.klass.findInstanceMethod(
-                'removeListener',
-              );
-              if (method != null) {
-                final result = D4.enterInterpreted(
-                  visitor,
-                  method.bind(instance),
-                  [listener],
-                  {},
-                  D4rtEntryKind.proxyMethod,
-                  'CustomPainter.removeListener',
-                );
-                return;
-              }
-              throw StateError(
-                'Interpreted class ${instance.klass.name} does not implement removeListener',
-              );
-            }
+        final method = instance.klass.findInstanceMethod('removeListener');
+        if (method != null) {
+          final result = D4.enterInterpreted(visitor, method.bind(instance), [listener], {}, D4rtEntryKind.proxyMethod, 'CustomPainter.removeListener');
+          return;
+        }
+        throw StateError('Interpreted class ${instance.klass.name} does not implement removeListener');
+          }
           : null,
-      onShouldRebuildSemantics:
-          instance.klass.findInstanceMethod('shouldRebuildSemantics') != null
+      onShouldRebuildSemantics: instance.klass.findInstanceMethod('shouldRebuildSemantics') != null
           ? (CustomPainter oldDelegate) {
-              final method = instance.klass.findInstanceMethod(
-                'shouldRebuildSemantics',
-              );
-              if (method != null) {
-                final result = D4.enterInterpreted(
-                  visitor,
-                  method.bind(instance),
-                  [oldDelegate],
-                  {},
-                  D4rtEntryKind.proxyMethod,
-                  'CustomPainter.shouldRebuildSemantics',
-                );
-                return D4.extractBridgedArg<bool>(
-                  result,
-                  'shouldRebuildSemantics',
-                  visitor,
-                );
-              }
-              throw StateError(
-                'Interpreted class ${instance.klass.name} does not implement shouldRebuildSemantics',
-              );
-            }
+        final method = instance.klass.findInstanceMethod('shouldRebuildSemantics');
+        if (method != null) {
+          final result = D4.enterInterpreted(visitor, method.bind(instance), [oldDelegate], {}, D4rtEntryKind.proxyMethod, 'CustomPainter.shouldRebuildSemantics');
+           return D4.extractBridgedArg<bool>(result, 'shouldRebuildSemantics', visitor);
+        }
+        throw StateError('Interpreted class ${instance.klass.name} does not implement shouldRebuildSemantics');
+          }
           : null,
       onHitTest: instance.klass.findInstanceMethod('hitTest') != null
           ? (Offset position) {
-              final method = instance.klass.findInstanceMethod('hitTest');
-              if (method != null) {
-                final result = D4.enterInterpreted(
-                  visitor,
-                  method.bind(instance),
-                  [position],
-                  {},
-                  D4rtEntryKind.proxyMethod,
-                  'CustomPainter.hitTest',
-                );
-                return D4.extractBridgedArg<bool?>(result, 'hitTest', visitor);
-              }
-              throw StateError(
-                'Interpreted class ${instance.klass.name} does not implement hitTest',
-              );
-            }
+        final method = instance.klass.findInstanceMethod('hitTest');
+        if (method != null) {
+          final result = D4.enterInterpreted(visitor, method.bind(instance), [position], {}, D4rtEntryKind.proxyMethod, 'CustomPainter.hitTest');
+           return D4.extractBridgedArg<bool?>(result, 'hitTest', visitor);
+        }
+        throw StateError('Interpreted class ${instance.klass.name} does not implement hitTest');
+          }
           : null,
-      onSemanticsBuilder:
-          instance.klass.findInstanceGetter('semanticsBuilder') != null
+      onSemanticsBuilder: instance.klass.findInstanceGetter('semanticsBuilder') != null
           ? () {
-              final getter = instance.klass.findInstanceGetter(
-                'semanticsBuilder',
-              );
-              if (getter != null) {
-                final result = D4.enterInterpreted(
-                  visitor,
-                  getter.bind(instance),
-                  [],
-                  {},
-                  D4rtEntryKind.proxyMethod,
-                  'CustomPainter.semanticsBuilder',
-                );
-                if (result == null) return null;
-                if (result is Callable) {
-                  final _callable = result;
-                  return (Size p0) {
-                    final _out = D4.enterInterpreted(
-                      visitor,
-                      _callable,
-                      [p0],
-                      {},
-                      D4rtEntryKind.callback,
-                      'CustomPainter.semanticsBuilder',
-                    );
-                    if (_out is List) {
-                      return _out
-                          .map(
-                            (e) => D4.extractBridgedArg<CustomPainterSemantics>(
-                              e,
-                              'semanticsBuilder',
-                              visitor,
-                            ),
-                          )
-                          .toList();
-                    }
-                    return D4.extractBridgedArg<List<CustomPainterSemantics>>(
-                      _out,
-                      'semanticsBuilder',
-                      visitor,
-                    );
-                  };
-                }
-                return D4.extractBridgedArg<
-                  List<CustomPainterSemantics> Function(Size size)?
-                >(result, 'semanticsBuilder', visitor);
-              }
-              try {
-                final field = instance.getField('semanticsBuilder');
-                if (field == null) return null;
-                if (field is Callable) {
-                  final _callable = field;
-                  return (Size p0) {
-                    final _out = D4.enterInterpreted(
-                      visitor,
-                      _callable,
-                      [p0],
-                      {},
-                      D4rtEntryKind.callback,
-                      'CustomPainter.semanticsBuilder',
-                    );
-                    if (_out is List) {
-                      return _out
-                          .map(
-                            (e) => D4.extractBridgedArg<CustomPainterSemantics>(
-                              e,
-                              'semanticsBuilder',
-                              visitor,
-                            ),
-                          )
-                          .toList();
-                    }
-                    return D4.extractBridgedArg<List<CustomPainterSemantics>>(
-                      _out,
-                      'semanticsBuilder',
-                      visitor,
-                    );
-                  };
-                }
-                return D4.extractBridgedArg<
-                  List<CustomPainterSemantics> Function(Size size)?
-                >(field, 'semanticsBuilder', visitor);
-              } catch (_) {}
-              throw StateError(
-                'Interpreted class ${instance.klass.name} does not implement semanticsBuilder',
-              );
-            }
+        final getter = instance.klass.findInstanceGetter('semanticsBuilder');
+        if (getter != null) {
+          final result = D4.enterInterpreted(visitor, getter.bind(instance), [], {}, D4rtEntryKind.proxyMethod, 'CustomPainter.semanticsBuilder');
+           if (result == null) return null;
+           if (result is Callable) {
+             final _callable = result;
+             return (Size p0) {
+               final _out = D4.enterInterpreted(visitor, _callable, [p0], {}, D4rtEntryKind.callback, 'CustomPainter.semanticsBuilder');
+               if (_out is List) {
+                 return _out.map((e) => D4.extractBridgedArg<CustomPainterSemantics>(e, 'semanticsBuilder', visitor)).toList();
+               }
+               return D4.extractBridgedArg<List<CustomPainterSemantics>>(_out, 'semanticsBuilder', visitor);
+             };
+           }
+           return D4.extractBridgedArg<List<CustomPainterSemantics> Function(Size size)?>(result, 'semanticsBuilder', visitor);
+        }
+        try {
+          final field = instance.getField('semanticsBuilder');
+           if (field == null) return null;
+           if (field is Callable) {
+             final _callable = field;
+             return (Size p0) {
+               final _out = D4.enterInterpreted(visitor, _callable, [p0], {}, D4rtEntryKind.callback, 'CustomPainter.semanticsBuilder');
+               if (_out is List) {
+                 return _out.map((e) => D4.extractBridgedArg<CustomPainterSemantics>(e, 'semanticsBuilder', visitor)).toList();
+               }
+               return D4.extractBridgedArg<List<CustomPainterSemantics>>(_out, 'semanticsBuilder', visitor);
+             };
+           }
+           return D4.extractBridgedArg<List<CustomPainterSemantics> Function(Size size)?>(field, 'semanticsBuilder', visitor);
+        } catch (_) {}
+        throw StateError('Interpreted class ${instance.klass.name} does not implement semanticsBuilder');
+          }
           : null,
     );
   });
@@ -1652,103 +1476,48 @@ void registerProxyFactories() {
       onGetClip: (Size size) {
         final method = instance.klass.findInstanceMethod('getClip');
         if (method != null) {
-          final result = D4.enterInterpreted(
-            visitor,
-            method.bind(instance),
-            [size],
-            {},
-            D4rtEntryKind.proxyMethod,
-            'CustomClipper.getClip',
-          );
-          return D4.extractBridgedArg<Object>(result, 'getClip', visitor);
+          final result = D4.enterInterpreted(visitor, method.bind(instance), [size], {}, D4rtEntryKind.proxyMethod, 'CustomClipper.getClip');
+           return D4.extractBridgedArg<Object>(result, 'getClip', visitor);
         }
-        throw StateError(
-          'Interpreted class ${instance.klass.name} does not implement getClip',
-        );
+        throw StateError('Interpreted class ${instance.klass.name} does not implement getClip');
       },
       onShouldReclip: (CustomClipper<Object> oldClipper) {
         final method = instance.klass.findInstanceMethod('shouldReclip');
         if (method != null) {
-          final result = D4.enterInterpreted(
-            visitor,
-            method.bind(instance),
-            [oldClipper],
-            {},
-            D4rtEntryKind.proxyMethod,
-            'CustomClipper.shouldReclip',
-          );
-          return D4.extractBridgedArg<bool>(result, 'shouldReclip', visitor);
+          final result = D4.enterInterpreted(visitor, method.bind(instance), [oldClipper], {}, D4rtEntryKind.proxyMethod, 'CustomClipper.shouldReclip');
+           return D4.extractBridgedArg<bool>(result, 'shouldReclip', visitor);
         }
-        throw StateError(
-          'Interpreted class ${instance.klass.name} does not implement shouldReclip',
-        );
+        throw StateError('Interpreted class ${instance.klass.name} does not implement shouldReclip');
       },
       onAddListener: instance.klass.findInstanceMethod('addListener') != null
           ? (VoidCallback listener) {
-              final method = instance.klass.findInstanceMethod('addListener');
-              if (method != null) {
-                final result = D4.enterInterpreted(
-                  visitor,
-                  method.bind(instance),
-                  [listener],
-                  {},
-                  D4rtEntryKind.proxyMethod,
-                  'CustomClipper.addListener',
-                );
-                return;
-              }
-              throw StateError(
-                'Interpreted class ${instance.klass.name} does not implement addListener',
-              );
-            }
+        final method = instance.klass.findInstanceMethod('addListener');
+        if (method != null) {
+          final result = D4.enterInterpreted(visitor, method.bind(instance), [listener], {}, D4rtEntryKind.proxyMethod, 'CustomClipper.addListener');
+          return;
+        }
+        throw StateError('Interpreted class ${instance.klass.name} does not implement addListener');
+          }
           : null,
-      onRemoveListener:
-          instance.klass.findInstanceMethod('removeListener') != null
+      onRemoveListener: instance.klass.findInstanceMethod('removeListener') != null
           ? (VoidCallback listener) {
-              final method = instance.klass.findInstanceMethod(
-                'removeListener',
-              );
-              if (method != null) {
-                final result = D4.enterInterpreted(
-                  visitor,
-                  method.bind(instance),
-                  [listener],
-                  {},
-                  D4rtEntryKind.proxyMethod,
-                  'CustomClipper.removeListener',
-                );
-                return;
-              }
-              throw StateError(
-                'Interpreted class ${instance.klass.name} does not implement removeListener',
-              );
-            }
+        final method = instance.klass.findInstanceMethod('removeListener');
+        if (method != null) {
+          final result = D4.enterInterpreted(visitor, method.bind(instance), [listener], {}, D4rtEntryKind.proxyMethod, 'CustomClipper.removeListener');
+          return;
+        }
+        throw StateError('Interpreted class ${instance.klass.name} does not implement removeListener');
+          }
           : null,
-      onGetApproximateClipRect:
-          instance.klass.findInstanceMethod('getApproximateClipRect') != null
+      onGetApproximateClipRect: instance.klass.findInstanceMethod('getApproximateClipRect') != null
           ? (Size size) {
-              final method = instance.klass.findInstanceMethod(
-                'getApproximateClipRect',
-              );
-              if (method != null) {
-                final result = D4.enterInterpreted(
-                  visitor,
-                  method.bind(instance),
-                  [size],
-                  {},
-                  D4rtEntryKind.proxyMethod,
-                  'CustomClipper.getApproximateClipRect',
-                );
-                return D4.extractBridgedArg<Rect>(
-                  result,
-                  'getApproximateClipRect',
-                  visitor,
-                );
-              }
-              throw StateError(
-                'Interpreted class ${instance.klass.name} does not implement getApproximateClipRect',
-              );
-            }
+        final method = instance.klass.findInstanceMethod('getApproximateClipRect');
+        if (method != null) {
+          final result = D4.enterInterpreted(visitor, method.bind(instance), [size], {}, D4rtEntryKind.proxyMethod, 'CustomClipper.getApproximateClipRect');
+           return D4.extractBridgedArg<Rect>(result, 'getApproximateClipRect', visitor);
+        }
+        throw StateError('Interpreted class ${instance.klass.name} does not implement getApproximateClipRect');
+          }
           : null,
     );
   });
@@ -1760,107 +1529,48 @@ void registerProxyFactories() {
       onPaintChildren: (FlowPaintingContext context) {
         final method = instance.klass.findInstanceMethod('paintChildren');
         if (method != null) {
-          final result = D4.enterInterpreted(
-            visitor,
-            method.bind(instance),
-            [context],
-            {},
-            D4rtEntryKind.proxyMethod,
-            'FlowDelegate.paintChildren',
-          );
+          final result = D4.enterInterpreted(visitor, method.bind(instance), [context], {}, D4rtEntryKind.proxyMethod, 'FlowDelegate.paintChildren');
           return;
         }
-        throw StateError(
-          'Interpreted class ${instance.klass.name} does not implement paintChildren',
-        );
+        throw StateError('Interpreted class ${instance.klass.name} does not implement paintChildren');
       },
       onShouldRepaint: (FlowDelegate oldDelegate) {
         final method = instance.klass.findInstanceMethod('shouldRepaint');
         if (method != null) {
-          final result = D4.enterInterpreted(
-            visitor,
-            method.bind(instance),
-            [oldDelegate],
-            {},
-            D4rtEntryKind.proxyMethod,
-            'FlowDelegate.shouldRepaint',
-          );
-          return D4.extractBridgedArg<bool>(result, 'shouldRepaint', visitor);
+          final result = D4.enterInterpreted(visitor, method.bind(instance), [oldDelegate], {}, D4rtEntryKind.proxyMethod, 'FlowDelegate.shouldRepaint');
+           return D4.extractBridgedArg<bool>(result, 'shouldRepaint', visitor);
         }
-        throw StateError(
-          'Interpreted class ${instance.klass.name} does not implement shouldRepaint',
-        );
+        throw StateError('Interpreted class ${instance.klass.name} does not implement shouldRepaint');
       },
       onGetSize: instance.klass.findInstanceMethod('getSize') != null
           ? (BoxConstraints constraints) {
-              final method = instance.klass.findInstanceMethod('getSize');
-              if (method != null) {
-                final result = D4.enterInterpreted(
-                  visitor,
-                  method.bind(instance),
-                  [constraints],
-                  {},
-                  D4rtEntryKind.proxyMethod,
-                  'FlowDelegate.getSize',
-                );
-                return D4.extractBridgedArg<Size>(result, 'getSize', visitor);
-              }
-              throw StateError(
-                'Interpreted class ${instance.klass.name} does not implement getSize',
-              );
-            }
+        final method = instance.klass.findInstanceMethod('getSize');
+        if (method != null) {
+          final result = D4.enterInterpreted(visitor, method.bind(instance), [constraints], {}, D4rtEntryKind.proxyMethod, 'FlowDelegate.getSize');
+           return D4.extractBridgedArg<Size>(result, 'getSize', visitor);
+        }
+        throw StateError('Interpreted class ${instance.klass.name} does not implement getSize');
+          }
           : null,
-      onGetConstraintsForChild:
-          instance.klass.findInstanceMethod('getConstraintsForChild') != null
+      onGetConstraintsForChild: instance.klass.findInstanceMethod('getConstraintsForChild') != null
           ? (int i, BoxConstraints constraints) {
-              final method = instance.klass.findInstanceMethod(
-                'getConstraintsForChild',
-              );
-              if (method != null) {
-                final result = D4.enterInterpreted(
-                  visitor,
-                  method.bind(instance),
-                  [i, constraints],
-                  {},
-                  D4rtEntryKind.proxyMethod,
-                  'FlowDelegate.getConstraintsForChild',
-                );
-                return D4.extractBridgedArg<BoxConstraints>(
-                  result,
-                  'getConstraintsForChild',
-                  visitor,
-                );
-              }
-              throw StateError(
-                'Interpreted class ${instance.klass.name} does not implement getConstraintsForChild',
-              );
-            }
+        final method = instance.klass.findInstanceMethod('getConstraintsForChild');
+        if (method != null) {
+          final result = D4.enterInterpreted(visitor, method.bind(instance), [i, constraints], {}, D4rtEntryKind.proxyMethod, 'FlowDelegate.getConstraintsForChild');
+           return D4.extractBridgedArg<BoxConstraints>(result, 'getConstraintsForChild', visitor);
+        }
+        throw StateError('Interpreted class ${instance.klass.name} does not implement getConstraintsForChild');
+          }
           : null,
-      onShouldRelayout:
-          instance.klass.findInstanceMethod('shouldRelayout') != null
+      onShouldRelayout: instance.klass.findInstanceMethod('shouldRelayout') != null
           ? (FlowDelegate oldDelegate) {
-              final method = instance.klass.findInstanceMethod(
-                'shouldRelayout',
-              );
-              if (method != null) {
-                final result = D4.enterInterpreted(
-                  visitor,
-                  method.bind(instance),
-                  [oldDelegate],
-                  {},
-                  D4rtEntryKind.proxyMethod,
-                  'FlowDelegate.shouldRelayout',
-                );
-                return D4.extractBridgedArg<bool>(
-                  result,
-                  'shouldRelayout',
-                  visitor,
-                );
-              }
-              throw StateError(
-                'Interpreted class ${instance.klass.name} does not implement shouldRelayout',
-              );
-            }
+        final method = instance.klass.findInstanceMethod('shouldRelayout');
+        if (method != null) {
+          final result = D4.enterInterpreted(visitor, method.bind(instance), [oldDelegate], {}, D4rtEntryKind.proxyMethod, 'FlowDelegate.shouldRelayout');
+           return D4.extractBridgedArg<bool>(result, 'shouldRelayout', visitor);
+        }
+        throw StateError('Interpreted class ${instance.klass.name} does not implement shouldRelayout');
+          }
           : null,
     );
   });
@@ -1872,117 +1582,58 @@ void registerProxyFactories() {
       onPerformLayout: (Size size) {
         final method = instance.klass.findInstanceMethod('performLayout');
         if (method != null) {
-          final result = D4.enterInterpreted(
-            visitor,
-            method.bind(instance),
-            [size],
-            {},
-            D4rtEntryKind.proxyMethod,
-            'MultiChildLayoutDelegate.performLayout',
-          );
+          final result = D4.enterInterpreted(visitor, method.bind(instance), [size], {}, D4rtEntryKind.proxyMethod, 'MultiChildLayoutDelegate.performLayout');
           return;
         }
-        throw StateError(
-          'Interpreted class ${instance.klass.name} does not implement performLayout',
-        );
+        throw StateError('Interpreted class ${instance.klass.name} does not implement performLayout');
       },
       onShouldRelayout: (MultiChildLayoutDelegate oldDelegate) {
         final method = instance.klass.findInstanceMethod('shouldRelayout');
         if (method != null) {
-          final result = D4.enterInterpreted(
-            visitor,
-            method.bind(instance),
-            [oldDelegate],
-            {},
-            D4rtEntryKind.proxyMethod,
-            'MultiChildLayoutDelegate.shouldRelayout',
-          );
-          return D4.extractBridgedArg<bool>(result, 'shouldRelayout', visitor);
+          final result = D4.enterInterpreted(visitor, method.bind(instance), [oldDelegate], {}, D4rtEntryKind.proxyMethod, 'MultiChildLayoutDelegate.shouldRelayout');
+           return D4.extractBridgedArg<bool>(result, 'shouldRelayout', visitor);
         }
-        throw StateError(
-          'Interpreted class ${instance.klass.name} does not implement shouldRelayout',
-        );
+        throw StateError('Interpreted class ${instance.klass.name} does not implement shouldRelayout');
       },
       onHasChild: instance.klass.findInstanceMethod('hasChild') != null
           ? (Object childId) {
-              final method = instance.klass.findInstanceMethod('hasChild');
-              if (method != null) {
-                final result = D4.enterInterpreted(
-                  visitor,
-                  method.bind(instance),
-                  [childId],
-                  {},
-                  D4rtEntryKind.proxyMethod,
-                  'MultiChildLayoutDelegate.hasChild',
-                );
-                return D4.extractBridgedArg<bool>(result, 'hasChild', visitor);
-              }
-              throw StateError(
-                'Interpreted class ${instance.klass.name} does not implement hasChild',
-              );
-            }
+        final method = instance.klass.findInstanceMethod('hasChild');
+        if (method != null) {
+          final result = D4.enterInterpreted(visitor, method.bind(instance), [childId], {}, D4rtEntryKind.proxyMethod, 'MultiChildLayoutDelegate.hasChild');
+           return D4.extractBridgedArg<bool>(result, 'hasChild', visitor);
+        }
+        throw StateError('Interpreted class ${instance.klass.name} does not implement hasChild');
+          }
           : null,
       onLayoutChild: instance.klass.findInstanceMethod('layoutChild') != null
           ? (Object childId, BoxConstraints constraints) {
-              final method = instance.klass.findInstanceMethod('layoutChild');
-              if (method != null) {
-                final result = D4.enterInterpreted(
-                  visitor,
-                  method.bind(instance),
-                  [childId, constraints],
-                  {},
-                  D4rtEntryKind.proxyMethod,
-                  'MultiChildLayoutDelegate.layoutChild',
-                );
-                return D4.extractBridgedArg<Size>(
-                  result,
-                  'layoutChild',
-                  visitor,
-                );
-              }
-              throw StateError(
-                'Interpreted class ${instance.klass.name} does not implement layoutChild',
-              );
-            }
+        final method = instance.klass.findInstanceMethod('layoutChild');
+        if (method != null) {
+          final result = D4.enterInterpreted(visitor, method.bind(instance), [childId, constraints], {}, D4rtEntryKind.proxyMethod, 'MultiChildLayoutDelegate.layoutChild');
+           return D4.extractBridgedArg<Size>(result, 'layoutChild', visitor);
+        }
+        throw StateError('Interpreted class ${instance.klass.name} does not implement layoutChild');
+          }
           : null,
-      onPositionChild:
-          instance.klass.findInstanceMethod('positionChild') != null
+      onPositionChild: instance.klass.findInstanceMethod('positionChild') != null
           ? (Object childId, Offset offset) {
-              final method = instance.klass.findInstanceMethod('positionChild');
-              if (method != null) {
-                final result = D4.enterInterpreted(
-                  visitor,
-                  method.bind(instance),
-                  [childId, offset],
-                  {},
-                  D4rtEntryKind.proxyMethod,
-                  'MultiChildLayoutDelegate.positionChild',
-                );
-                return;
-              }
-              throw StateError(
-                'Interpreted class ${instance.klass.name} does not implement positionChild',
-              );
-            }
+        final method = instance.klass.findInstanceMethod('positionChild');
+        if (method != null) {
+          final result = D4.enterInterpreted(visitor, method.bind(instance), [childId, offset], {}, D4rtEntryKind.proxyMethod, 'MultiChildLayoutDelegate.positionChild');
+          return;
+        }
+        throw StateError('Interpreted class ${instance.klass.name} does not implement positionChild');
+          }
           : null,
       onGetSize: instance.klass.findInstanceMethod('getSize') != null
           ? (BoxConstraints constraints) {
-              final method = instance.klass.findInstanceMethod('getSize');
-              if (method != null) {
-                final result = D4.enterInterpreted(
-                  visitor,
-                  method.bind(instance),
-                  [constraints],
-                  {},
-                  D4rtEntryKind.proxyMethod,
-                  'MultiChildLayoutDelegate.getSize',
-                );
-                return D4.extractBridgedArg<Size>(result, 'getSize', visitor);
-              }
-              throw StateError(
-                'Interpreted class ${instance.klass.name} does not implement getSize',
-              );
-            }
+        final method = instance.klass.findInstanceMethod('getSize');
+        if (method != null) {
+          final result = D4.enterInterpreted(visitor, method.bind(instance), [constraints], {}, D4rtEntryKind.proxyMethod, 'MultiChildLayoutDelegate.getSize');
+           return D4.extractBridgedArg<Size>(result, 'getSize', visitor);
+        }
+        throw StateError('Interpreted class ${instance.klass.name} does not implement getSize');
+          }
           : null,
     );
   });
@@ -1994,307 +1645,143 @@ void registerProxyFactories() {
       onShouldRelayout: (SingleChildLayoutDelegate oldDelegate) {
         final method = instance.klass.findInstanceMethod('shouldRelayout');
         if (method != null) {
-          final result = D4.enterInterpreted(
-            visitor,
-            method.bind(instance),
-            [oldDelegate],
-            {},
-            D4rtEntryKind.proxyMethod,
-            'SingleChildLayoutDelegate.shouldRelayout',
-          );
-          return D4.extractBridgedArg<bool>(result, 'shouldRelayout', visitor);
+          final result = D4.enterInterpreted(visitor, method.bind(instance), [oldDelegate], {}, D4rtEntryKind.proxyMethod, 'SingleChildLayoutDelegate.shouldRelayout');
+           return D4.extractBridgedArg<bool>(result, 'shouldRelayout', visitor);
         }
-        throw StateError(
-          'Interpreted class ${instance.klass.name} does not implement shouldRelayout',
-        );
+        throw StateError('Interpreted class ${instance.klass.name} does not implement shouldRelayout');
       },
       onGetSize: instance.klass.findInstanceMethod('getSize') != null
           ? (BoxConstraints constraints) {
-              final method = instance.klass.findInstanceMethod('getSize');
-              if (method != null) {
-                final result = D4.enterInterpreted(
-                  visitor,
-                  method.bind(instance),
-                  [constraints],
-                  {},
-                  D4rtEntryKind.proxyMethod,
-                  'SingleChildLayoutDelegate.getSize',
-                );
-                return D4.extractBridgedArg<Size>(result, 'getSize', visitor);
-              }
-              throw StateError(
-                'Interpreted class ${instance.klass.name} does not implement getSize',
-              );
-            }
+        final method = instance.klass.findInstanceMethod('getSize');
+        if (method != null) {
+          final result = D4.enterInterpreted(visitor, method.bind(instance), [constraints], {}, D4rtEntryKind.proxyMethod, 'SingleChildLayoutDelegate.getSize');
+           return D4.extractBridgedArg<Size>(result, 'getSize', visitor);
+        }
+        throw StateError('Interpreted class ${instance.klass.name} does not implement getSize');
+          }
           : null,
-      onGetConstraintsForChild:
-          instance.klass.findInstanceMethod('getConstraintsForChild') != null
+      onGetConstraintsForChild: instance.klass.findInstanceMethod('getConstraintsForChild') != null
           ? (BoxConstraints constraints) {
-              final method = instance.klass.findInstanceMethod(
-                'getConstraintsForChild',
-              );
-              if (method != null) {
-                final result = D4.enterInterpreted(
-                  visitor,
-                  method.bind(instance),
-                  [constraints],
-                  {},
-                  D4rtEntryKind.proxyMethod,
-                  'SingleChildLayoutDelegate.getConstraintsForChild',
-                );
-                return D4.extractBridgedArg<BoxConstraints>(
-                  result,
-                  'getConstraintsForChild',
-                  visitor,
-                );
-              }
-              throw StateError(
-                'Interpreted class ${instance.klass.name} does not implement getConstraintsForChild',
-              );
-            }
+        final method = instance.klass.findInstanceMethod('getConstraintsForChild');
+        if (method != null) {
+          final result = D4.enterInterpreted(visitor, method.bind(instance), [constraints], {}, D4rtEntryKind.proxyMethod, 'SingleChildLayoutDelegate.getConstraintsForChild');
+           return D4.extractBridgedArg<BoxConstraints>(result, 'getConstraintsForChild', visitor);
+        }
+        throw StateError('Interpreted class ${instance.klass.name} does not implement getConstraintsForChild');
+          }
           : null,
-      onGetPositionForChild:
-          instance.klass.findInstanceMethod('getPositionForChild') != null
+      onGetPositionForChild: instance.klass.findInstanceMethod('getPositionForChild') != null
           ? (Size size, Size childSize) {
-              final method = instance.klass.findInstanceMethod(
-                'getPositionForChild',
-              );
-              if (method != null) {
-                final result = D4.enterInterpreted(
-                  visitor,
-                  method.bind(instance),
-                  [size, childSize],
-                  {},
-                  D4rtEntryKind.proxyMethod,
-                  'SingleChildLayoutDelegate.getPositionForChild',
-                );
-                return D4.extractBridgedArg<Offset>(
-                  result,
-                  'getPositionForChild',
-                  visitor,
-                );
-              }
-              throw StateError(
-                'Interpreted class ${instance.klass.name} does not implement getPositionForChild',
-              );
-            }
+        final method = instance.klass.findInstanceMethod('getPositionForChild');
+        if (method != null) {
+          final result = D4.enterInterpreted(visitor, method.bind(instance), [size, childSize], {}, D4rtEntryKind.proxyMethod, 'SingleChildLayoutDelegate.getPositionForChild');
+           return D4.extractBridgedArg<Offset>(result, 'getPositionForChild', visitor);
+        }
+        throw StateError('Interpreted class ${instance.klass.name} does not implement getPositionForChild');
+          }
           : null,
     );
   });
   D4.markProxyIsReceiver('SingleChildLayoutDelegate');
 
   // Register factory for SliverPersistentHeaderDelegate
-  D4.registerInterfaceProxy('SliverPersistentHeaderDelegate', (
-    visitor,
-    instance,
-  ) {
+  D4.registerInterfaceProxy('SliverPersistentHeaderDelegate', (visitor, instance) {
     return D4rtSliverPersistentHeaderDelegate(
       onBuild: (BuildContext context, double shrinkOffset, bool overlapsContent) {
         final method = instance.klass.findInstanceMethod('build');
         if (method != null) {
-          final result = D4.enterInterpreted(
-            visitor,
-            method.bind(instance),
-            [context, shrinkOffset, overlapsContent],
-            {},
-            D4rtEntryKind.proxyMethod,
-            'SliverPersistentHeaderDelegate.build',
-          );
-          return D4.extractBridgedArg<Widget>(result, 'build', visitor);
+          final result = D4.enterInterpreted(visitor, method.bind(instance), [context, shrinkOffset, overlapsContent], {}, D4rtEntryKind.proxyMethod, 'SliverPersistentHeaderDelegate.build');
+           return D4.extractBridgedArg<Widget>(result, 'build', visitor);
         }
-        throw StateError(
-          'Interpreted class ${instance.klass.name} does not implement build',
-        );
+        throw StateError('Interpreted class ${instance.klass.name} does not implement build');
       },
       onShouldRebuild: (SliverPersistentHeaderDelegate oldDelegate) {
         final method = instance.klass.findInstanceMethod('shouldRebuild');
         if (method != null) {
-          final result = D4.enterInterpreted(
-            visitor,
-            method.bind(instance),
-            [oldDelegate],
-            {},
-            D4rtEntryKind.proxyMethod,
-            'SliverPersistentHeaderDelegate.shouldRebuild',
-          );
-          return D4.extractBridgedArg<bool>(result, 'shouldRebuild', visitor);
+          final result = D4.enterInterpreted(visitor, method.bind(instance), [oldDelegate], {}, D4rtEntryKind.proxyMethod, 'SliverPersistentHeaderDelegate.shouldRebuild');
+           return D4.extractBridgedArg<bool>(result, 'shouldRebuild', visitor);
         }
-        throw StateError(
-          'Interpreted class ${instance.klass.name} does not implement shouldRebuild',
-        );
+        throw StateError('Interpreted class ${instance.klass.name} does not implement shouldRebuild');
       },
       onMinExtent: () {
         final getter = instance.klass.findInstanceGetter('minExtent');
         if (getter != null) {
-          final result = D4.enterInterpreted(
-            visitor,
-            getter.bind(instance),
-            [],
-            {},
-            D4rtEntryKind.proxyMethod,
-            'SliverPersistentHeaderDelegate.minExtent',
-          );
-          return D4.extractBridgedArg<double>(result, 'minExtent', visitor);
+          final result = D4.enterInterpreted(visitor, getter.bind(instance), [], {}, D4rtEntryKind.proxyMethod, 'SliverPersistentHeaderDelegate.minExtent');
+           return D4.extractBridgedArg<double>(result, 'minExtent', visitor);
         }
         try {
           final field = instance.getField('minExtent');
-          return D4.extractBridgedArg<double>(field, 'minExtent', visitor);
+           return D4.extractBridgedArg<double>(field, 'minExtent', visitor);
         } catch (_) {}
-        throw StateError(
-          'Interpreted class ${instance.klass.name} does not implement minExtent',
-        );
+        throw StateError('Interpreted class ${instance.klass.name} does not implement minExtent');
       },
       onMaxExtent: () {
         final getter = instance.klass.findInstanceGetter('maxExtent');
         if (getter != null) {
-          final result = D4.enterInterpreted(
-            visitor,
-            getter.bind(instance),
-            [],
-            {},
-            D4rtEntryKind.proxyMethod,
-            'SliverPersistentHeaderDelegate.maxExtent',
-          );
-          return D4.extractBridgedArg<double>(result, 'maxExtent', visitor);
+          final result = D4.enterInterpreted(visitor, getter.bind(instance), [], {}, D4rtEntryKind.proxyMethod, 'SliverPersistentHeaderDelegate.maxExtent');
+           return D4.extractBridgedArg<double>(result, 'maxExtent', visitor);
         }
         try {
           final field = instance.getField('maxExtent');
-          return D4.extractBridgedArg<double>(field, 'maxExtent', visitor);
+           return D4.extractBridgedArg<double>(field, 'maxExtent', visitor);
         } catch (_) {}
-        throw StateError(
-          'Interpreted class ${instance.klass.name} does not implement maxExtent',
-        );
+        throw StateError('Interpreted class ${instance.klass.name} does not implement maxExtent');
       },
       onVsync: instance.klass.findInstanceGetter('vsync') != null
           ? () {
-              final getter = instance.klass.findInstanceGetter('vsync');
-              if (getter != null) {
-                final result = D4.enterInterpreted(
-                  visitor,
-                  getter.bind(instance),
-                  [],
-                  {},
-                  D4rtEntryKind.proxyMethod,
-                  'SliverPersistentHeaderDelegate.vsync',
-                );
-                return D4.extractBridgedArg<TickerProvider?>(
-                  result,
-                  'vsync',
-                  visitor,
-                );
-              }
-              try {
-                final field = instance.getField('vsync');
-                return D4.extractBridgedArg<TickerProvider?>(
-                  field,
-                  'vsync',
-                  visitor,
-                );
-              } catch (_) {}
-              throw StateError(
-                'Interpreted class ${instance.klass.name} does not implement vsync',
-              );
-            }
+        final getter = instance.klass.findInstanceGetter('vsync');
+        if (getter != null) {
+          final result = D4.enterInterpreted(visitor, getter.bind(instance), [], {}, D4rtEntryKind.proxyMethod, 'SliverPersistentHeaderDelegate.vsync');
+           return D4.extractBridgedArg<TickerProvider?>(result, 'vsync', visitor);
+        }
+        try {
+          final field = instance.getField('vsync');
+           return D4.extractBridgedArg<TickerProvider?>(field, 'vsync', visitor);
+        } catch (_) {}
+        throw StateError('Interpreted class ${instance.klass.name} does not implement vsync');
+          }
           : null,
-      onSnapConfiguration:
-          instance.klass.findInstanceGetter('snapConfiguration') != null
+      onSnapConfiguration: instance.klass.findInstanceGetter('snapConfiguration') != null
           ? () {
-              final getter = instance.klass.findInstanceGetter(
-                'snapConfiguration',
-              );
-              if (getter != null) {
-                final result = D4.enterInterpreted(
-                  visitor,
-                  getter.bind(instance),
-                  [],
-                  {},
-                  D4rtEntryKind.proxyMethod,
-                  'SliverPersistentHeaderDelegate.snapConfiguration',
-                );
-                return D4.extractBridgedArg<FloatingHeaderSnapConfiguration?>(
-                  result,
-                  'snapConfiguration',
-                  visitor,
-                );
-              }
-              try {
-                final field = instance.getField('snapConfiguration');
-                return D4.extractBridgedArg<FloatingHeaderSnapConfiguration?>(
-                  field,
-                  'snapConfiguration',
-                  visitor,
-                );
-              } catch (_) {}
-              throw StateError(
-                'Interpreted class ${instance.klass.name} does not implement snapConfiguration',
-              );
-            }
+        final getter = instance.klass.findInstanceGetter('snapConfiguration');
+        if (getter != null) {
+          final result = D4.enterInterpreted(visitor, getter.bind(instance), [], {}, D4rtEntryKind.proxyMethod, 'SliverPersistentHeaderDelegate.snapConfiguration');
+           return D4.extractBridgedArg<FloatingHeaderSnapConfiguration?>(result, 'snapConfiguration', visitor);
+        }
+        try {
+          final field = instance.getField('snapConfiguration');
+           return D4.extractBridgedArg<FloatingHeaderSnapConfiguration?>(field, 'snapConfiguration', visitor);
+        } catch (_) {}
+        throw StateError('Interpreted class ${instance.klass.name} does not implement snapConfiguration');
+          }
           : null,
-      onStretchConfiguration:
-          instance.klass.findInstanceGetter('stretchConfiguration') != null
+      onStretchConfiguration: instance.klass.findInstanceGetter('stretchConfiguration') != null
           ? () {
-              final getter = instance.klass.findInstanceGetter(
-                'stretchConfiguration',
-              );
-              if (getter != null) {
-                final result = D4.enterInterpreted(
-                  visitor,
-                  getter.bind(instance),
-                  [],
-                  {},
-                  D4rtEntryKind.proxyMethod,
-                  'SliverPersistentHeaderDelegate.stretchConfiguration',
-                );
-                return D4
-                    .extractBridgedArg<OverScrollHeaderStretchConfiguration?>(
-                      result,
-                      'stretchConfiguration',
-                      visitor,
-                    );
-              }
-              try {
-                final field = instance.getField('stretchConfiguration');
-                return D4
-                    .extractBridgedArg<OverScrollHeaderStretchConfiguration?>(
-                      field,
-                      'stretchConfiguration',
-                      visitor,
-                    );
-              } catch (_) {}
-              throw StateError(
-                'Interpreted class ${instance.klass.name} does not implement stretchConfiguration',
-              );
-            }
+        final getter = instance.klass.findInstanceGetter('stretchConfiguration');
+        if (getter != null) {
+          final result = D4.enterInterpreted(visitor, getter.bind(instance), [], {}, D4rtEntryKind.proxyMethod, 'SliverPersistentHeaderDelegate.stretchConfiguration');
+           return D4.extractBridgedArg<OverScrollHeaderStretchConfiguration?>(result, 'stretchConfiguration', visitor);
+        }
+        try {
+          final field = instance.getField('stretchConfiguration');
+           return D4.extractBridgedArg<OverScrollHeaderStretchConfiguration?>(field, 'stretchConfiguration', visitor);
+        } catch (_) {}
+        throw StateError('Interpreted class ${instance.klass.name} does not implement stretchConfiguration');
+          }
           : null,
-      onShowOnScreenConfiguration:
-          instance.klass.findInstanceGetter('showOnScreenConfiguration') != null
+      onShowOnScreenConfiguration: instance.klass.findInstanceGetter('showOnScreenConfiguration') != null
           ? () {
-              final getter = instance.klass.findInstanceGetter(
-                'showOnScreenConfiguration',
-              );
-              if (getter != null) {
-                final result = D4.enterInterpreted(
-                  visitor,
-                  getter.bind(instance),
-                  [],
-                  {},
-                  D4rtEntryKind.proxyMethod,
-                  'SliverPersistentHeaderDelegate.showOnScreenConfiguration',
-                );
-                return D4.extractBridgedArg<
-                  PersistentHeaderShowOnScreenConfiguration?
-                >(result, 'showOnScreenConfiguration', visitor);
-              }
-              try {
-                final field = instance.getField('showOnScreenConfiguration');
-                return D4.extractBridgedArg<
-                  PersistentHeaderShowOnScreenConfiguration?
-                >(field, 'showOnScreenConfiguration', visitor);
-              } catch (_) {}
-              throw StateError(
-                'Interpreted class ${instance.klass.name} does not implement showOnScreenConfiguration',
-              );
-            }
+        final getter = instance.klass.findInstanceGetter('showOnScreenConfiguration');
+        if (getter != null) {
+          final result = D4.enterInterpreted(visitor, getter.bind(instance), [], {}, D4rtEntryKind.proxyMethod, 'SliverPersistentHeaderDelegate.showOnScreenConfiguration');
+           return D4.extractBridgedArg<PersistentHeaderShowOnScreenConfiguration?>(result, 'showOnScreenConfiguration', visitor);
+        }
+        try {
+          final field = instance.getField('showOnScreenConfiguration');
+           return D4.extractBridgedArg<PersistentHeaderShowOnScreenConfiguration?>(field, 'showOnScreenConfiguration', visitor);
+        } catch (_) {}
+        throw StateError('Interpreted class ${instance.klass.name} does not implement showOnScreenConfiguration');
+          }
           : null,
     );
   });
@@ -2306,205 +1793,100 @@ void registerProxyFactories() {
       onGetRow: (int index) {
         final method = instance.klass.findInstanceMethod('getRow');
         if (method != null) {
-          final result = D4.enterInterpreted(
-            visitor,
-            method.bind(instance),
-            [index],
-            {},
-            D4rtEntryKind.proxyMethod,
-            'DataTableSource.getRow',
-          );
-          return D4.extractBridgedArg<DataRow?>(result, 'getRow', visitor);
+          final result = D4.enterInterpreted(visitor, method.bind(instance), [index], {}, D4rtEntryKind.proxyMethod, 'DataTableSource.getRow');
+           return D4.extractBridgedArg<DataRow?>(result, 'getRow', visitor);
         }
-        throw StateError(
-          'Interpreted class ${instance.klass.name} does not implement getRow',
-        );
+        throw StateError('Interpreted class ${instance.klass.name} does not implement getRow');
       },
       onRowCount: () {
         final getter = instance.klass.findInstanceGetter('rowCount');
         if (getter != null) {
-          final result = D4.enterInterpreted(
-            visitor,
-            getter.bind(instance),
-            [],
-            {},
-            D4rtEntryKind.proxyMethod,
-            'DataTableSource.rowCount',
-          );
-          return D4.extractBridgedArg<int>(result, 'rowCount', visitor);
+          final result = D4.enterInterpreted(visitor, getter.bind(instance), [], {}, D4rtEntryKind.proxyMethod, 'DataTableSource.rowCount');
+           return D4.extractBridgedArg<int>(result, 'rowCount', visitor);
         }
         try {
           final field = instance.getField('rowCount');
-          return D4.extractBridgedArg<int>(field, 'rowCount', visitor);
+           return D4.extractBridgedArg<int>(field, 'rowCount', visitor);
         } catch (_) {}
-        throw StateError(
-          'Interpreted class ${instance.klass.name} does not implement rowCount',
-        );
+        throw StateError('Interpreted class ${instance.klass.name} does not implement rowCount');
       },
       onIsRowCountApproximate: () {
-        final getter = instance.klass.findInstanceGetter(
-          'isRowCountApproximate',
-        );
+        final getter = instance.klass.findInstanceGetter('isRowCountApproximate');
         if (getter != null) {
-          final result = D4.enterInterpreted(
-            visitor,
-            getter.bind(instance),
-            [],
-            {},
-            D4rtEntryKind.proxyMethod,
-            'DataTableSource.isRowCountApproximate',
-          );
-          return D4.extractBridgedArg<bool>(
-            result,
-            'isRowCountApproximate',
-            visitor,
-          );
+          final result = D4.enterInterpreted(visitor, getter.bind(instance), [], {}, D4rtEntryKind.proxyMethod, 'DataTableSource.isRowCountApproximate');
+           return D4.extractBridgedArg<bool>(result, 'isRowCountApproximate', visitor);
         }
         try {
           final field = instance.getField('isRowCountApproximate');
-          return D4.extractBridgedArg<bool>(
-            field,
-            'isRowCountApproximate',
-            visitor,
-          );
+           return D4.extractBridgedArg<bool>(field, 'isRowCountApproximate', visitor);
         } catch (_) {}
-        throw StateError(
-          'Interpreted class ${instance.klass.name} does not implement isRowCountApproximate',
-        );
+        throw StateError('Interpreted class ${instance.klass.name} does not implement isRowCountApproximate');
       },
       onSelectedRowCount: () {
         final getter = instance.klass.findInstanceGetter('selectedRowCount');
         if (getter != null) {
-          final result = D4.enterInterpreted(
-            visitor,
-            getter.bind(instance),
-            [],
-            {},
-            D4rtEntryKind.proxyMethod,
-            'DataTableSource.selectedRowCount',
-          );
-          return D4.extractBridgedArg<int>(result, 'selectedRowCount', visitor);
+          final result = D4.enterInterpreted(visitor, getter.bind(instance), [], {}, D4rtEntryKind.proxyMethod, 'DataTableSource.selectedRowCount');
+           return D4.extractBridgedArg<int>(result, 'selectedRowCount', visitor);
         }
         try {
           final field = instance.getField('selectedRowCount');
-          return D4.extractBridgedArg<int>(field, 'selectedRowCount', visitor);
+           return D4.extractBridgedArg<int>(field, 'selectedRowCount', visitor);
         } catch (_) {}
-        throw StateError(
-          'Interpreted class ${instance.klass.name} does not implement selectedRowCount',
-        );
+        throw StateError('Interpreted class ${instance.klass.name} does not implement selectedRowCount');
       },
       onAddListener: instance.klass.findInstanceMethod('addListener') != null
           ? (VoidCallback listener) {
-              final method = instance.klass.findInstanceMethod('addListener');
-              if (method != null) {
-                final result = D4.enterInterpreted(
-                  visitor,
-                  method.bind(instance),
-                  [listener],
-                  {},
-                  D4rtEntryKind.proxyMethod,
-                  'DataTableSource.addListener',
-                );
-                return;
-              }
-              throw StateError(
-                'Interpreted class ${instance.klass.name} does not implement addListener',
-              );
-            }
+        final method = instance.klass.findInstanceMethod('addListener');
+        if (method != null) {
+          final result = D4.enterInterpreted(visitor, method.bind(instance), [listener], {}, D4rtEntryKind.proxyMethod, 'DataTableSource.addListener');
+          return;
+        }
+        throw StateError('Interpreted class ${instance.klass.name} does not implement addListener');
+          }
           : null,
-      onRemoveListener:
-          instance.klass.findInstanceMethod('removeListener') != null
+      onRemoveListener: instance.klass.findInstanceMethod('removeListener') != null
           ? (VoidCallback listener) {
-              final method = instance.klass.findInstanceMethod(
-                'removeListener',
-              );
-              if (method != null) {
-                final result = D4.enterInterpreted(
-                  visitor,
-                  method.bind(instance),
-                  [listener],
-                  {},
-                  D4rtEntryKind.proxyMethod,
-                  'DataTableSource.removeListener',
-                );
-                return;
-              }
-              throw StateError(
-                'Interpreted class ${instance.klass.name} does not implement removeListener',
-              );
-            }
+        final method = instance.klass.findInstanceMethod('removeListener');
+        if (method != null) {
+          final result = D4.enterInterpreted(visitor, method.bind(instance), [listener], {}, D4rtEntryKind.proxyMethod, 'DataTableSource.removeListener');
+          return;
+        }
+        throw StateError('Interpreted class ${instance.klass.name} does not implement removeListener');
+          }
           : null,
       onDispose: instance.klass.findInstanceMethod('dispose') != null
           ? () {
-              final method = instance.klass.findInstanceMethod('dispose');
-              if (method != null) {
-                final result = D4.enterInterpreted(
-                  visitor,
-                  method.bind(instance),
-                  [],
-                  {},
-                  D4rtEntryKind.proxyMethod,
-                  'DataTableSource.dispose',
-                );
-                return;
-              }
-              throw StateError(
-                'Interpreted class ${instance.klass.name} does not implement dispose',
-              );
-            }
+        final method = instance.klass.findInstanceMethod('dispose');
+        if (method != null) {
+          final result = D4.enterInterpreted(visitor, method.bind(instance), [], {}, D4rtEntryKind.proxyMethod, 'DataTableSource.dispose');
+          return;
+        }
+        throw StateError('Interpreted class ${instance.klass.name} does not implement dispose');
+          }
           : null,
-      onNotifyListeners:
-          instance.klass.findInstanceMethod('notifyListeners') != null
+      onNotifyListeners: instance.klass.findInstanceMethod('notifyListeners') != null
           ? () {
-              final method = instance.klass.findInstanceMethod(
-                'notifyListeners',
-              );
-              if (method != null) {
-                final result = D4.enterInterpreted(
-                  visitor,
-                  method.bind(instance),
-                  [],
-                  {},
-                  D4rtEntryKind.proxyMethod,
-                  'DataTableSource.notifyListeners',
-                );
-                return;
-              }
-              throw StateError(
-                'Interpreted class ${instance.klass.name} does not implement notifyListeners',
-              );
-            }
+        final method = instance.klass.findInstanceMethod('notifyListeners');
+        if (method != null) {
+          final result = D4.enterInterpreted(visitor, method.bind(instance), [], {}, D4rtEntryKind.proxyMethod, 'DataTableSource.notifyListeners');
+          return;
+        }
+        throw StateError('Interpreted class ${instance.klass.name} does not implement notifyListeners');
+          }
           : null,
       onHasListeners: instance.klass.findInstanceGetter('hasListeners') != null
           ? () {
-              final getter = instance.klass.findInstanceGetter('hasListeners');
-              if (getter != null) {
-                final result = D4.enterInterpreted(
-                  visitor,
-                  getter.bind(instance),
-                  [],
-                  {},
-                  D4rtEntryKind.proxyMethod,
-                  'DataTableSource.hasListeners',
-                );
-                return D4.extractBridgedArg<bool>(
-                  result,
-                  'hasListeners',
-                  visitor,
-                );
-              }
-              try {
-                final field = instance.getField('hasListeners');
-                return D4.extractBridgedArg<bool>(
-                  field,
-                  'hasListeners',
-                  visitor,
-                );
-              } catch (_) {}
-              throw StateError(
-                'Interpreted class ${instance.klass.name} does not implement hasListeners',
-              );
-            }
+        final getter = instance.klass.findInstanceGetter('hasListeners');
+        if (getter != null) {
+          final result = D4.enterInterpreted(visitor, getter.bind(instance), [], {}, D4rtEntryKind.proxyMethod, 'DataTableSource.hasListeners');
+           return D4.extractBridgedArg<bool>(result, 'hasListeners', visitor);
+        }
+        try {
+          final field = instance.getField('hasListeners');
+           return D4.extractBridgedArg<bool>(field, 'hasListeners', visitor);
+        } catch (_) {}
+        throw StateError('Interpreted class ${instance.klass.name} does not implement hasListeners');
+          }
           : null,
     );
   });
@@ -2513,41 +1895,17 @@ void registerProxyFactories() {
   // Register factory for TransitionDelegate
   D4.registerInterfaceProxy('TransitionDelegate', (visitor, instance) {
     return D4rtTransitionDelegate<Object>(
-      onResolve:
-          ({
-            required List<RouteTransitionRecord> newPageRouteHistory,
-            required Map<RouteTransitionRecord?, RouteTransitionRecord>
-            locationToExitingPageRoute,
-            required Map<RouteTransitionRecord?, List<RouteTransitionRecord>>
-            pageRouteToPagelessRoutes,
-          }) {
-            final method = instance.klass.findInstanceMethod('resolve');
-            if (method != null) {
-              final result = D4.enterInterpreted(
-                visitor,
-                method.bind(instance),
-                [],
-                {
-                  'newPageRouteHistory': newPageRouteHistory,
-                  'locationToExitingPageRoute': locationToExitingPageRoute,
-                  'pageRouteToPagelessRoutes': pageRouteToPagelessRoutes,
-                },
-                D4rtEntryKind.proxyMethod,
-                'TransitionDelegate.resolve',
-              );
-              if (result is List && result is! List<RouteTransitionRecord>) {
-                return D4.coerceList<RouteTransitionRecord>(result, 'resolve');
-              }
-              return D4.extractBridgedArg<Iterable<RouteTransitionRecord>>(
-                result,
-                'resolve',
-                visitor,
-              );
-            }
-            throw StateError(
-              'Interpreted class ${instance.klass.name} does not implement resolve',
-            );
-          },
+      onResolve: ({required List<RouteTransitionRecord> newPageRouteHistory, required Map<RouteTransitionRecord?, RouteTransitionRecord> locationToExitingPageRoute, required Map<RouteTransitionRecord?, List<RouteTransitionRecord>> pageRouteToPagelessRoutes}) {
+        final method = instance.klass.findInstanceMethod('resolve');
+        if (method != null) {
+          final result = D4.enterInterpreted(visitor, method.bind(instance), [], {'newPageRouteHistory': newPageRouteHistory, 'locationToExitingPageRoute': locationToExitingPageRoute, 'pageRouteToPagelessRoutes': pageRouteToPagelessRoutes}, D4rtEntryKind.proxyMethod, 'TransitionDelegate.resolve');
+           if (result is List && result is! List<RouteTransitionRecord>) {
+             return D4.coerceList<RouteTransitionRecord>(result, 'resolve');
+           }
+           return D4.extractBridgedArg<Iterable<RouteTransitionRecord>>(result, 'resolve', visitor);
+        }
+        throw StateError('Interpreted class ${instance.klass.name} does not implement resolve');
+      },
     );
   });
   D4.markProxyIsReceiver('TransitionDelegate');
@@ -2558,19 +1916,10 @@ void registerProxyFactories() {
       onTransform: (Rect bounds, {TextDirection? textDirection}) {
         final method = instance.klass.findInstanceMethod('transform');
         if (method != null) {
-          final result = D4.enterInterpreted(
-            visitor,
-            method.bind(instance),
-            [bounds],
-            {'textDirection': textDirection},
-            D4rtEntryKind.proxyMethod,
-            'GradientTransform.transform',
-          );
-          return D4.extractBridgedArg<Matrix4?>(result, 'transform', visitor);
+          final result = D4.enterInterpreted(visitor, method.bind(instance), [bounds], {'textDirection': textDirection}, D4rtEntryKind.proxyMethod, 'GradientTransform.transform');
+           return D4.extractBridgedArg<Matrix4?>(result, 'transform', visitor);
         }
-        throw StateError(
-          'Interpreted class ${instance.klass.name} does not implement transform',
-        );
+        throw StateError('Interpreted class ${instance.klass.name} does not implement transform');
       },
     );
   });
@@ -2582,66 +1931,19 @@ void registerProxyFactories() {
       onGetPreferredSize: (bool isEnabled, bool isDiscrete) {
         final method = instance.klass.findInstanceMethod('getPreferredSize');
         if (method != null) {
-          final result = D4.enterInterpreted(
-            visitor,
-            method.bind(instance),
-            [isEnabled, isDiscrete],
-            {},
-            D4rtEntryKind.proxyMethod,
-            'SliderComponentShape.getPreferredSize',
-          );
-          return D4.extractBridgedArg<Size>(
-            result,
-            'getPreferredSize',
-            visitor,
-          );
+          final result = D4.enterInterpreted(visitor, method.bind(instance), [isEnabled, isDiscrete], {}, D4rtEntryKind.proxyMethod, 'SliderComponentShape.getPreferredSize');
+           return D4.extractBridgedArg<Size>(result, 'getPreferredSize', visitor);
         }
-        throw StateError(
-          'Interpreted class ${instance.klass.name} does not implement getPreferredSize',
-        );
+        throw StateError('Interpreted class ${instance.klass.name} does not implement getPreferredSize');
       },
-      onPaint:
-          (
-            PaintingContext context,
-            Offset center, {
-            required Animation<double> activationAnimation,
-            required Animation<double> enableAnimation,
-            required bool isDiscrete,
-            required TextPainter labelPainter,
-            required RenderBox parentBox,
-            required SliderThemeData sliderTheme,
-            required TextDirection textDirection,
-            required double value,
-            required double textScaleFactor,
-            required Size sizeWithOverflow,
-          }) {
-            final method = instance.klass.findInstanceMethod('paint');
-            if (method != null) {
-              final result = D4.enterInterpreted(
-                visitor,
-                method.bind(instance),
-                [context, center],
-                {
-                  'activationAnimation': activationAnimation,
-                  'enableAnimation': enableAnimation,
-                  'isDiscrete': isDiscrete,
-                  'labelPainter': labelPainter,
-                  'parentBox': parentBox,
-                  'sliderTheme': sliderTheme,
-                  'textDirection': textDirection,
-                  'value': value,
-                  'textScaleFactor': textScaleFactor,
-                  'sizeWithOverflow': sizeWithOverflow,
-                },
-                D4rtEntryKind.proxyMethod,
-                'SliderComponentShape.paint',
-              );
-              return;
-            }
-            throw StateError(
-              'Interpreted class ${instance.klass.name} does not implement paint',
-            );
-          },
+      onPaint: (PaintingContext context, Offset center, {required Animation<double> activationAnimation, required Animation<double> enableAnimation, required bool isDiscrete, required TextPainter labelPainter, required RenderBox parentBox, required SliderThemeData sliderTheme, required TextDirection textDirection, required double value, required double textScaleFactor, required Size sizeWithOverflow}) {
+        final method = instance.klass.findInstanceMethod('paint');
+        if (method != null) {
+          final result = D4.enterInterpreted(visitor, method.bind(instance), [context, center], {'activationAnimation': activationAnimation, 'enableAnimation': enableAnimation, 'isDiscrete': isDiscrete, 'labelPainter': labelPainter, 'parentBox': parentBox, 'sliderTheme': sliderTheme, 'textDirection': textDirection, 'value': value, 'textScaleFactor': textScaleFactor, 'sizeWithOverflow': sizeWithOverflow}, D4rtEntryKind.proxyMethod, 'SliderComponentShape.paint');
+          return;
+        }
+        throw StateError('Interpreted class ${instance.klass.name} does not implement paint');
+      },
     );
   });
   D4.markProxyIsReceiver('SliderComponentShape');
@@ -2650,41 +1952,15 @@ void registerProxyFactories() {
   D4.registerInterfaceProxy('SpellCheckService', (visitor, instance) {
     return D4rtSpellCheckService(
       onFetchSpellCheckSuggestions: (Locale locale, String text) {
-        final method = instance.klass.findInstanceMethod(
-          'fetchSpellCheckSuggestions',
-        );
+        final method = instance.klass.findInstanceMethod('fetchSpellCheckSuggestions');
         if (method != null) {
-          final result = D4.enterInterpreted(
-            visitor,
-            method.bind(instance),
-            [locale, text],
-            {},
-            D4rtEntryKind.proxyMethod,
-            'SpellCheckService.fetchSpellCheckSuggestions',
-          );
-          if (result is Future && result is! Future<List<SuggestionSpan>?>) {
-            return result.then(
-              (v) => v is List && v is! List<SuggestionSpan>
-                  ? D4.coerceList<SuggestionSpan>(
-                      v,
-                      'fetchSpellCheckSuggestions',
-                    )
-                  : D4.extractBridgedArg<List<SuggestionSpan>?>(
-                      v,
-                      'fetchSpellCheckSuggestions',
-                      visitor,
-                    ),
-            );
-          }
-          return D4.extractBridgedArg<Future<List<SuggestionSpan>?>>(
-            result,
-            'fetchSpellCheckSuggestions',
-            visitor,
-          );
+          final result = D4.enterInterpreted(visitor, method.bind(instance), [locale, text], {}, D4rtEntryKind.proxyMethod, 'SpellCheckService.fetchSpellCheckSuggestions');
+           if (result is Future && result is! Future<List<SuggestionSpan>?>) {
+             return result.then((v) => v is List && v is! List<SuggestionSpan> ? D4.coerceList<SuggestionSpan>(v, 'fetchSpellCheckSuggestions') : D4.extractBridgedArg<List<SuggestionSpan>?>(v, 'fetchSpellCheckSuggestions', visitor));
+           }
+           return D4.extractBridgedArg<Future<List<SuggestionSpan>?>>(result, 'fetchSpellCheckSuggestions', visitor);
         }
-        throw StateError(
-          'Interpreted class ${instance.klass.name} does not implement fetchSpellCheckSuggestions',
-        );
+        throw StateError('Interpreted class ${instance.klass.name} does not implement fetchSpellCheckSuggestions');
       },
     );
   });
@@ -2696,215 +1972,98 @@ void registerProxyFactories() {
       onCreateBoxPainter: ([VoidCallback? onChanged]) {
         final method = instance.klass.findInstanceMethod('createBoxPainter');
         if (method != null) {
-          final result = D4.enterInterpreted(
-            visitor,
-            method.bind(instance),
-            [onChanged],
-            {},
-            D4rtEntryKind.proxyMethod,
-            'Decoration.createBoxPainter',
-          );
-          return D4.extractBridgedArg<BoxPainter>(
-            result,
-            'createBoxPainter',
-            visitor,
-          );
+          final result = D4.enterInterpreted(visitor, method.bind(instance), [onChanged], {}, D4rtEntryKind.proxyMethod, 'Decoration.createBoxPainter');
+           return D4.extractBridgedArg<BoxPainter>(result, 'createBoxPainter', visitor);
         }
-        throw StateError(
-          'Interpreted class ${instance.klass.name} does not implement createBoxPainter',
-        );
+        throw StateError('Interpreted class ${instance.klass.name} does not implement createBoxPainter');
       },
-      onToStringShort:
-          instance.klass.findInstanceMethod('toStringShort') != null
+      onToStringShort: instance.klass.findInstanceMethod('toStringShort') != null
           ? () {
-              final method = instance.klass.findInstanceMethod('toStringShort');
-              if (method != null) {
-                final result = D4.enterInterpreted(
-                  visitor,
-                  method.bind(instance),
-                  [],
-                  {},
-                  D4rtEntryKind.proxyMethod,
-                  'Decoration.toStringShort',
-                );
-                return D4.extractBridgedArg<String>(
-                  result,
-                  'toStringShort',
-                  visitor,
-                );
-              }
-              throw StateError(
-                'Interpreted class ${instance.klass.name} does not implement toStringShort',
-              );
-            }
+        final method = instance.klass.findInstanceMethod('toStringShort');
+        if (method != null) {
+          final result = D4.enterInterpreted(visitor, method.bind(instance), [], {}, D4rtEntryKind.proxyMethod, 'Decoration.toStringShort');
+           return D4.extractBridgedArg<String>(result, 'toStringShort', visitor);
+        }
+        throw StateError('Interpreted class ${instance.klass.name} does not implement toStringShort');
+          }
           : null,
-      onDebugAssertIsValid:
-          instance.klass.findInstanceMethod('debugAssertIsValid') != null
+      onDebugAssertIsValid: instance.klass.findInstanceMethod('debugAssertIsValid') != null
           ? () {
-              final method = instance.klass.findInstanceMethod(
-                'debugAssertIsValid',
-              );
-              if (method != null) {
-                final result = D4.enterInterpreted(
-                  visitor,
-                  method.bind(instance),
-                  [],
-                  {},
-                  D4rtEntryKind.proxyMethod,
-                  'Decoration.debugAssertIsValid',
-                );
-                return D4.extractBridgedArg<bool>(
-                  result,
-                  'debugAssertIsValid',
-                  visitor,
-                );
-              }
-              throw StateError(
-                'Interpreted class ${instance.klass.name} does not implement debugAssertIsValid',
-              );
-            }
+        final method = instance.klass.findInstanceMethod('debugAssertIsValid');
+        if (method != null) {
+          final result = D4.enterInterpreted(visitor, method.bind(instance), [], {}, D4rtEntryKind.proxyMethod, 'Decoration.debugAssertIsValid');
+           return D4.extractBridgedArg<bool>(result, 'debugAssertIsValid', visitor);
+        }
+        throw StateError('Interpreted class ${instance.klass.name} does not implement debugAssertIsValid');
+          }
           : null,
       onLerpFrom: instance.klass.findInstanceMethod('lerpFrom') != null
           ? (Decoration? a, double t) {
-              final method = instance.klass.findInstanceMethod('lerpFrom');
-              if (method != null) {
-                final result = D4.enterInterpreted(
-                  visitor,
-                  method.bind(instance),
-                  [a, t],
-                  {},
-                  D4rtEntryKind.proxyMethod,
-                  'Decoration.lerpFrom',
-                );
-                return D4.extractBridgedArg<Decoration?>(
-                  result,
-                  'lerpFrom',
-                  visitor,
-                );
-              }
-              throw StateError(
-                'Interpreted class ${instance.klass.name} does not implement lerpFrom',
-              );
-            }
+        final method = instance.klass.findInstanceMethod('lerpFrom');
+        if (method != null) {
+          final result = D4.enterInterpreted(visitor, method.bind(instance), [a, t], {}, D4rtEntryKind.proxyMethod, 'Decoration.lerpFrom');
+           return D4.extractBridgedArg<Decoration?>(result, 'lerpFrom', visitor);
+        }
+        throw StateError('Interpreted class ${instance.klass.name} does not implement lerpFrom');
+          }
           : null,
       onLerpTo: instance.klass.findInstanceMethod('lerpTo') != null
           ? (Decoration? b, double t) {
-              final method = instance.klass.findInstanceMethod('lerpTo');
-              if (method != null) {
-                final result = D4.enterInterpreted(
-                  visitor,
-                  method.bind(instance),
-                  [b, t],
-                  {},
-                  D4rtEntryKind.proxyMethod,
-                  'Decoration.lerpTo',
-                );
-                return D4.extractBridgedArg<Decoration?>(
-                  result,
-                  'lerpTo',
-                  visitor,
-                );
-              }
-              throw StateError(
-                'Interpreted class ${instance.klass.name} does not implement lerpTo',
-              );
-            }
+        final method = instance.klass.findInstanceMethod('lerpTo');
+        if (method != null) {
+          final result = D4.enterInterpreted(visitor, method.bind(instance), [b, t], {}, D4rtEntryKind.proxyMethod, 'Decoration.lerpTo');
+           return D4.extractBridgedArg<Decoration?>(result, 'lerpTo', visitor);
+        }
+        throw StateError('Interpreted class ${instance.klass.name} does not implement lerpTo');
+          }
           : null,
       onHitTest: instance.klass.findInstanceMethod('hitTest') != null
           ? (Size size, Offset position, {TextDirection? textDirection}) {
-              final method = instance.klass.findInstanceMethod('hitTest');
-              if (method != null) {
-                final result = D4.enterInterpreted(
-                  visitor,
-                  method.bind(instance),
-                  [size, position],
-                  {'textDirection': textDirection},
-                  D4rtEntryKind.proxyMethod,
-                  'Decoration.hitTest',
-                );
-                return D4.extractBridgedArg<bool>(result, 'hitTest', visitor);
-              }
-              throw StateError(
-                'Interpreted class ${instance.klass.name} does not implement hitTest',
-              );
-            }
+        final method = instance.klass.findInstanceMethod('hitTest');
+        if (method != null) {
+          final result = D4.enterInterpreted(visitor, method.bind(instance), [size, position], {'textDirection': textDirection}, D4rtEntryKind.proxyMethod, 'Decoration.hitTest');
+           return D4.extractBridgedArg<bool>(result, 'hitTest', visitor);
+        }
+        throw StateError('Interpreted class ${instance.klass.name} does not implement hitTest');
+          }
           : null,
       onGetClipPath: instance.klass.findInstanceMethod('getClipPath') != null
           ? (Rect rect, TextDirection textDirection) {
-              final method = instance.klass.findInstanceMethod('getClipPath');
-              if (method != null) {
-                final result = D4.enterInterpreted(
-                  visitor,
-                  method.bind(instance),
-                  [rect, textDirection],
-                  {},
-                  D4rtEntryKind.proxyMethod,
-                  'Decoration.getClipPath',
-                );
-                return D4.extractBridgedArg<Path>(
-                  result,
-                  'getClipPath',
-                  visitor,
-                );
-              }
-              throw StateError(
-                'Interpreted class ${instance.klass.name} does not implement getClipPath',
-              );
-            }
+        final method = instance.klass.findInstanceMethod('getClipPath');
+        if (method != null) {
+          final result = D4.enterInterpreted(visitor, method.bind(instance), [rect, textDirection], {}, D4rtEntryKind.proxyMethod, 'Decoration.getClipPath');
+           return D4.extractBridgedArg<Path>(result, 'getClipPath', visitor);
+        }
+        throw StateError('Interpreted class ${instance.klass.name} does not implement getClipPath');
+          }
           : null,
       onPadding: instance.klass.findInstanceGetter('padding') != null
           ? () {
-              final getter = instance.klass.findInstanceGetter('padding');
-              if (getter != null) {
-                final result = D4.enterInterpreted(
-                  visitor,
-                  getter.bind(instance),
-                  [],
-                  {},
-                  D4rtEntryKind.proxyMethod,
-                  'Decoration.padding',
-                );
-                return D4.extractBridgedArg<EdgeInsetsGeometry>(
-                  result,
-                  'padding',
-                  visitor,
-                );
-              }
-              try {
-                final field = instance.getField('padding');
-                return D4.extractBridgedArg<EdgeInsetsGeometry>(
-                  field,
-                  'padding',
-                  visitor,
-                );
-              } catch (_) {}
-              throw StateError(
-                'Interpreted class ${instance.klass.name} does not implement padding',
-              );
-            }
+        final getter = instance.klass.findInstanceGetter('padding');
+        if (getter != null) {
+          final result = D4.enterInterpreted(visitor, getter.bind(instance), [], {}, D4rtEntryKind.proxyMethod, 'Decoration.padding');
+           return D4.extractBridgedArg<EdgeInsetsGeometry>(result, 'padding', visitor);
+        }
+        try {
+          final field = instance.getField('padding');
+           return D4.extractBridgedArg<EdgeInsetsGeometry>(field, 'padding', visitor);
+        } catch (_) {}
+        throw StateError('Interpreted class ${instance.klass.name} does not implement padding');
+          }
           : null,
       onIsComplex: instance.klass.findInstanceGetter('isComplex') != null
           ? () {
-              final getter = instance.klass.findInstanceGetter('isComplex');
-              if (getter != null) {
-                final result = D4.enterInterpreted(
-                  visitor,
-                  getter.bind(instance),
-                  [],
-                  {},
-                  D4rtEntryKind.proxyMethod,
-                  'Decoration.isComplex',
-                );
-                return D4.extractBridgedArg<bool>(result, 'isComplex', visitor);
-              }
-              try {
-                final field = instance.getField('isComplex');
-                return D4.extractBridgedArg<bool>(field, 'isComplex', visitor);
-              } catch (_) {}
-              throw StateError(
-                'Interpreted class ${instance.klass.name} does not implement isComplex',
-              );
-            }
+        final getter = instance.klass.findInstanceGetter('isComplex');
+        if (getter != null) {
+          final result = D4.enterInterpreted(visitor, getter.bind(instance), [], {}, D4rtEntryKind.proxyMethod, 'Decoration.isComplex');
+           return D4.extractBridgedArg<bool>(result, 'isComplex', visitor);
+        }
+        try {
+          final field = instance.getField('isComplex');
+           return D4.extractBridgedArg<bool>(field, 'isComplex', visitor);
+        } catch (_) {}
+        throw StateError('Interpreted class ${instance.klass.name} does not implement isComplex');
+          }
           : null,
     );
   });
@@ -2916,38 +2075,20 @@ void registerProxyFactories() {
       onPaint: (Canvas canvas, Offset offset, ImageConfiguration configuration) {
         final method = instance.klass.findInstanceMethod('paint');
         if (method != null) {
-          final result = D4.enterInterpreted(
-            visitor,
-            method.bind(instance),
-            [canvas, offset, configuration],
-            {},
-            D4rtEntryKind.proxyMethod,
-            'BoxPainter.paint',
-          );
+          final result = D4.enterInterpreted(visitor, method.bind(instance), [canvas, offset, configuration], {}, D4rtEntryKind.proxyMethod, 'BoxPainter.paint');
           return;
         }
-        throw StateError(
-          'Interpreted class ${instance.klass.name} does not implement paint',
-        );
+        throw StateError('Interpreted class ${instance.klass.name} does not implement paint');
       },
       onDispose: instance.klass.findInstanceMethod('dispose') != null
           ? () {
-              final method = instance.klass.findInstanceMethod('dispose');
-              if (method != null) {
-                final result = D4.enterInterpreted(
-                  visitor,
-                  method.bind(instance),
-                  [],
-                  {},
-                  D4rtEntryKind.proxyMethod,
-                  'BoxPainter.dispose',
-                );
-                return;
-              }
-              throw StateError(
-                'Interpreted class ${instance.klass.name} does not implement dispose',
-              );
-            }
+        final method = instance.klass.findInstanceMethod('dispose');
+        if (method != null) {
+          final result = D4.enterInterpreted(visitor, method.bind(instance), [], {}, D4rtEntryKind.proxyMethod, 'BoxPainter.dispose');
+          return;
+        }
+        throw StateError('Interpreted class ${instance.klass.name} does not implement dispose');
+          }
           : null,
     );
   });
@@ -2956,104 +2097,41 @@ void registerProxyFactories() {
   // Register factory for RouteInformationParser
   D4.registerInterfaceProxy('RouteInformationParser', (visitor, instance) {
     return D4rtRouteInformationParser<Object>(
-      onParseRouteInformation:
-          instance.klass.findInstanceMethod('parseRouteInformation') != null
+      onParseRouteInformation: instance.klass.findInstanceMethod('parseRouteInformation') != null
           ? (RouteInformation routeInformation) {
-              final method = instance.klass.findInstanceMethod(
-                'parseRouteInformation',
-              );
-              if (method != null) {
-                final result = D4.enterInterpreted(
-                  visitor,
-                  method.bind(instance),
-                  [routeInformation],
-                  {},
-                  D4rtEntryKind.proxyMethod,
-                  'RouteInformationParser.parseRouteInformation',
-                );
-                if (result is Future && result is! Future<Object>) {
-                  return result.then(
-                    (v) => D4.extractBridgedArg<Object>(
-                      v,
-                      'parseRouteInformation',
-                      visitor,
-                    ),
-                  );
-                }
-                return D4.extractBridgedArg<Future<Object>>(
-                  result,
-                  'parseRouteInformation',
-                  visitor,
-                );
-              }
-              throw StateError(
-                'Interpreted class ${instance.klass.name} does not implement parseRouteInformation',
-              );
-            }
+        final method = instance.klass.findInstanceMethod('parseRouteInformation');
+        if (method != null) {
+          final result = D4.enterInterpreted(visitor, method.bind(instance), [routeInformation], {}, D4rtEntryKind.proxyMethod, 'RouteInformationParser.parseRouteInformation');
+           if (result is Future && result is! Future<Object>) {
+             return result.then((v) => D4.extractBridgedArg<Object>(v, 'parseRouteInformation', visitor));
+           }
+           return D4.extractBridgedArg<Future<Object>>(result, 'parseRouteInformation', visitor);
+        }
+        throw StateError('Interpreted class ${instance.klass.name} does not implement parseRouteInformation');
+          }
           : null,
-      onParseRouteInformationWithDependencies:
-          instance.klass.findInstanceMethod(
-                'parseRouteInformationWithDependencies',
-              ) !=
-              null
+      onParseRouteInformationWithDependencies: instance.klass.findInstanceMethod('parseRouteInformationWithDependencies') != null
           ? (RouteInformation routeInformation, BuildContext context) {
-              final method = instance.klass.findInstanceMethod(
-                'parseRouteInformationWithDependencies',
-              );
-              if (method != null) {
-                final result = D4.enterInterpreted(
-                  visitor,
-                  method.bind(instance),
-                  [routeInformation, context],
-                  {},
-                  D4rtEntryKind.proxyMethod,
-                  'RouteInformationParser.parseRouteInformationWithDependencies',
-                );
-                if (result is Future && result is! Future<Object>) {
-                  return result.then(
-                    (v) => D4.extractBridgedArg<Object>(
-                      v,
-                      'parseRouteInformationWithDependencies',
-                      visitor,
-                    ),
-                  );
-                }
-                return D4.extractBridgedArg<Future<Object>>(
-                  result,
-                  'parseRouteInformationWithDependencies',
-                  visitor,
-                );
-              }
-              throw StateError(
-                'Interpreted class ${instance.klass.name} does not implement parseRouteInformationWithDependencies',
-              );
-            }
+        final method = instance.klass.findInstanceMethod('parseRouteInformationWithDependencies');
+        if (method != null) {
+          final result = D4.enterInterpreted(visitor, method.bind(instance), [routeInformation, context], {}, D4rtEntryKind.proxyMethod, 'RouteInformationParser.parseRouteInformationWithDependencies');
+           if (result is Future && result is! Future<Object>) {
+             return result.then((v) => D4.extractBridgedArg<Object>(v, 'parseRouteInformationWithDependencies', visitor));
+           }
+           return D4.extractBridgedArg<Future<Object>>(result, 'parseRouteInformationWithDependencies', visitor);
+        }
+        throw StateError('Interpreted class ${instance.klass.name} does not implement parseRouteInformationWithDependencies');
+          }
           : null,
-      onRestoreRouteInformation:
-          instance.klass.findInstanceMethod('restoreRouteInformation') != null
+      onRestoreRouteInformation: instance.klass.findInstanceMethod('restoreRouteInformation') != null
           ? (Object configuration) {
-              final method = instance.klass.findInstanceMethod(
-                'restoreRouteInformation',
-              );
-              if (method != null) {
-                final result = D4.enterInterpreted(
-                  visitor,
-                  method.bind(instance),
-                  [configuration],
-                  {},
-                  D4rtEntryKind.proxyMethod,
-                  'RouteInformationParser.restoreRouteInformation',
-                );
-                return D4.extractBridgedArg<RouteInformation?>(
-                  result,
-                  'restoreRouteInformation',
-                  visitor,
-                );
-              }
-              throw StateError(
-                'Interpreted class ${instance.klass.name} does not implement restoreRouteInformation',
-              );
-            }
+        final method = instance.klass.findInstanceMethod('restoreRouteInformation');
+        if (method != null) {
+          final result = D4.enterInterpreted(visitor, method.bind(instance), [configuration], {}, D4rtEntryKind.proxyMethod, 'RouteInformationParser.restoreRouteInformation');
+           return D4.extractBridgedArg<RouteInformation?>(result, 'restoreRouteInformation', visitor);
+        }
+        throw StateError('Interpreted class ${instance.klass.name} does not implement restoreRouteInformation');
+          }
           : null,
     );
   });
@@ -3065,188 +2143,83 @@ void registerProxyFactories() {
       onSetNewRoutePath: (Object configuration) {
         final method = instance.klass.findInstanceMethod('setNewRoutePath');
         if (method != null) {
-          final result = D4.enterInterpreted(
-            visitor,
-            method.bind(instance),
-            [configuration],
-            {},
-            D4rtEntryKind.proxyMethod,
-            'RouterDelegate.setNewRoutePath',
-          );
-          return D4.extractBridgedArg<Future<void>>(
-            result,
-            'setNewRoutePath',
-            visitor,
-          );
+          final result = D4.enterInterpreted(visitor, method.bind(instance), [configuration], {}, D4rtEntryKind.proxyMethod, 'RouterDelegate.setNewRoutePath');
+           return D4.extractBridgedArg<Future<void>>(result, 'setNewRoutePath', visitor);
         }
-        throw StateError(
-          'Interpreted class ${instance.klass.name} does not implement setNewRoutePath',
-        );
+        throw StateError('Interpreted class ${instance.klass.name} does not implement setNewRoutePath');
       },
       onPopRoute: () {
         final method = instance.klass.findInstanceMethod('popRoute');
         if (method != null) {
-          final result = D4.enterInterpreted(
-            visitor,
-            method.bind(instance),
-            [],
-            {},
-            D4rtEntryKind.proxyMethod,
-            'RouterDelegate.popRoute',
-          );
-          if (result is Future && result is! Future<bool>) {
-            return result.then(
-              (v) => D4.extractBridgedArg<bool>(v, 'popRoute', visitor),
-            );
-          }
-          return D4.extractBridgedArg<Future<bool>>(
-            result,
-            'popRoute',
-            visitor,
-          );
+          final result = D4.enterInterpreted(visitor, method.bind(instance), [], {}, D4rtEntryKind.proxyMethod, 'RouterDelegate.popRoute');
+           if (result is Future && result is! Future<bool>) {
+             return result.then((v) => D4.extractBridgedArg<bool>(v, 'popRoute', visitor));
+           }
+           return D4.extractBridgedArg<Future<bool>>(result, 'popRoute', visitor);
         }
-        throw StateError(
-          'Interpreted class ${instance.klass.name} does not implement popRoute',
-        );
+        throw StateError('Interpreted class ${instance.klass.name} does not implement popRoute');
       },
       onBuild: (BuildContext context) {
         final method = instance.klass.findInstanceMethod('build');
         if (method != null) {
-          final result = D4.enterInterpreted(
-            visitor,
-            method.bind(instance),
-            [context],
-            {},
-            D4rtEntryKind.proxyMethod,
-            'RouterDelegate.build',
-          );
-          return D4.extractBridgedArg<Widget>(result, 'build', visitor);
+          final result = D4.enterInterpreted(visitor, method.bind(instance), [context], {}, D4rtEntryKind.proxyMethod, 'RouterDelegate.build');
+           return D4.extractBridgedArg<Widget>(result, 'build', visitor);
         }
-        throw StateError(
-          'Interpreted class ${instance.klass.name} does not implement build',
-        );
+        throw StateError('Interpreted class ${instance.klass.name} does not implement build');
       },
       onAddListener: (VoidCallback listener) {
         final method = instance.klass.findInstanceMethod('addListener');
         if (method != null) {
-          final result = D4.enterInterpreted(
-            visitor,
-            method.bind(instance),
-            [listener],
-            {},
-            D4rtEntryKind.proxyMethod,
-            'RouterDelegate.addListener',
-          );
+          final result = D4.enterInterpreted(visitor, method.bind(instance), [listener], {}, D4rtEntryKind.proxyMethod, 'RouterDelegate.addListener');
           return;
         }
-        throw StateError(
-          'Interpreted class ${instance.klass.name} does not implement addListener',
-        );
+        throw StateError('Interpreted class ${instance.klass.name} does not implement addListener');
       },
       onRemoveListener: (VoidCallback listener) {
         final method = instance.klass.findInstanceMethod('removeListener');
         if (method != null) {
-          final result = D4.enterInterpreted(
-            visitor,
-            method.bind(instance),
-            [listener],
-            {},
-            D4rtEntryKind.proxyMethod,
-            'RouterDelegate.removeListener',
-          );
+          final result = D4.enterInterpreted(visitor, method.bind(instance), [listener], {}, D4rtEntryKind.proxyMethod, 'RouterDelegate.removeListener');
           return;
         }
-        throw StateError(
-          'Interpreted class ${instance.klass.name} does not implement removeListener',
-        );
+        throw StateError('Interpreted class ${instance.klass.name} does not implement removeListener');
       },
-      onSetInitialRoutePath:
-          instance.klass.findInstanceMethod('setInitialRoutePath') != null
+      onSetInitialRoutePath: instance.klass.findInstanceMethod('setInitialRoutePath') != null
           ? (Object configuration) {
-              final method = instance.klass.findInstanceMethod(
-                'setInitialRoutePath',
-              );
-              if (method != null) {
-                final result = D4.enterInterpreted(
-                  visitor,
-                  method.bind(instance),
-                  [configuration],
-                  {},
-                  D4rtEntryKind.proxyMethod,
-                  'RouterDelegate.setInitialRoutePath',
-                );
-                return D4.extractBridgedArg<Future<void>>(
-                  result,
-                  'setInitialRoutePath',
-                  visitor,
-                );
-              }
-              throw StateError(
-                'Interpreted class ${instance.klass.name} does not implement setInitialRoutePath',
-              );
-            }
+        final method = instance.klass.findInstanceMethod('setInitialRoutePath');
+        if (method != null) {
+          final result = D4.enterInterpreted(visitor, method.bind(instance), [configuration], {}, D4rtEntryKind.proxyMethod, 'RouterDelegate.setInitialRoutePath');
+           return D4.extractBridgedArg<Future<void>>(result, 'setInitialRoutePath', visitor);
+        }
+        throw StateError('Interpreted class ${instance.klass.name} does not implement setInitialRoutePath');
+          }
           : null,
-      onSetRestoredRoutePath:
-          instance.klass.findInstanceMethod('setRestoredRoutePath') != null
+      onSetRestoredRoutePath: instance.klass.findInstanceMethod('setRestoredRoutePath') != null
           ? (Object configuration) {
-              final method = instance.klass.findInstanceMethod(
-                'setRestoredRoutePath',
-              );
-              if (method != null) {
-                final result = D4.enterInterpreted(
-                  visitor,
-                  method.bind(instance),
-                  [configuration],
-                  {},
-                  D4rtEntryKind.proxyMethod,
-                  'RouterDelegate.setRestoredRoutePath',
-                );
-                return D4.extractBridgedArg<Future<void>>(
-                  result,
-                  'setRestoredRoutePath',
-                  visitor,
-                );
-              }
-              throw StateError(
-                'Interpreted class ${instance.klass.name} does not implement setRestoredRoutePath',
-              );
-            }
+        final method = instance.klass.findInstanceMethod('setRestoredRoutePath');
+        if (method != null) {
+          final result = D4.enterInterpreted(visitor, method.bind(instance), [configuration], {}, D4rtEntryKind.proxyMethod, 'RouterDelegate.setRestoredRoutePath');
+           return D4.extractBridgedArg<Future<void>>(result, 'setRestoredRoutePath', visitor);
+        }
+        throw StateError('Interpreted class ${instance.klass.name} does not implement setRestoredRoutePath');
+          }
           : null,
-      onCurrentConfiguration:
-          instance.klass.findInstanceGetter('currentConfiguration') != null
+      onCurrentConfiguration: instance.klass.findInstanceGetter('currentConfiguration') != null
           ? () {
-              final getter = instance.klass.findInstanceGetter(
-                'currentConfiguration',
-              );
-              if (getter != null) {
-                final result = D4.enterInterpreted(
-                  visitor,
-                  getter.bind(instance),
-                  [],
-                  {},
-                  D4rtEntryKind.proxyMethod,
-                  'RouterDelegate.currentConfiguration',
-                );
-                return D4.extractBridgedArg<Object?>(
-                  result,
-                  'currentConfiguration',
-                  visitor,
-                );
-              }
-              try {
-                final field = instance.getField('currentConfiguration');
-                return D4.extractBridgedArg<Object?>(
-                  field,
-                  'currentConfiguration',
-                  visitor,
-                );
-              } catch (_) {}
-              throw StateError(
-                'Interpreted class ${instance.klass.name} does not implement currentConfiguration',
-              );
-            }
+        final getter = instance.klass.findInstanceGetter('currentConfiguration');
+        if (getter != null) {
+          final result = D4.enterInterpreted(visitor, getter.bind(instance), [], {}, D4rtEntryKind.proxyMethod, 'RouterDelegate.currentConfiguration');
+           return D4.extractBridgedArg<Object?>(result, 'currentConfiguration', visitor);
+        }
+        try {
+          final field = instance.getField('currentConfiguration');
+           return D4.extractBridgedArg<Object?>(field, 'currentConfiguration', visitor);
+        } catch (_) {}
+        throw StateError('Interpreted class ${instance.klass.name} does not implement currentConfiguration');
+          }
           : null,
     );
   });
   D4.markProxyIsReceiver('RouterDelegate');
+
 }
+

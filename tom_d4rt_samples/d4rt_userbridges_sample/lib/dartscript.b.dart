@@ -1,6 +1,6 @@
 // D4rt Bridge - Generated file, do not edit
 // Dartscript registration for d4rt_userbridges_sample
-// Generated: 2026-12-05T01:09:16.958377 by tom_d4rt_generator 1.71.0
+// Generated: 2026-12-11T18:04:18.483191 by tom_d4rt_generator 1.78.0
 
 /// D4rt Bridge Registration for d4rt_userbridges_sample
 library;
@@ -21,8 +21,7 @@ class UserBridgesSampleBridges {
     );
     // Register under sub-package barrels for direct imports
     for (final barrel in ledger_bridges.LedgerBridge.subPackageBarrels()) {
-      ledger_bridges.LedgerBridge.registerBridges(d4rt, barrel,
-          onlyOwnPackage: true);
+      ledger_bridges.LedgerBridge.registerBridges(d4rt, barrel, onlyOwnPackage: true);
     }
 
     // RC-2: Register generic constructor factories
