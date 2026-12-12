@@ -796,14 +796,14 @@ After fix: 6/6 cluster scripts pass; +51 unrelated passes in
 `secondary_classes_test` from the same regen; essential and important
 unchanged at 108/0/0 and 166/0/3.
 
-**Symptom (was)**
+#### Symptom (was)
 
-```
+```text
 Runtime Error: Error in generic constructor factory for 'ValueNotifier':
 type 'int' is not a subtype of type 'double' in type cast
 ```
 
-**Root cause (was)**
+#### Root cause (was)
 
 Generic constructor factory in the relaxer (or the bridge generator)
 did a strict `as T` cast. `ValueNotifier<double>(0)` arrived at the
@@ -839,15 +839,15 @@ After fix:
   `generator_interpreter_issues_test`.
 - essential / important / secondary: 108/0/0, 166/0/3, 647/0/7 (unchanged).
 
-**Symptom (was)**
+#### Symptom (was)
 
-```
+```text
 Runtime Error: Native error during default bridged constructor for 'Column':
 Argument Error: Invalid parameter "children": cannot convert List to
 List<Widget> - type 'Null' is not a subtype of type 'Widget' in type cast
 ```
 
-**Root cause (was)**
+#### Root cause (was)
 
 Scripts assemble `children: [..., if (cond) widget, ...]` and similar
 patterns where an entry evaluates to `null` (the interpreter is more
@@ -879,14 +879,14 @@ After fix:
 - generator_interpreter_issues_test: 30/0/53 → **36/0/47** (+6 pass).
 - essential / important / secondary: 108/0/0, 166/0/3, 647/0/7 (unchanged).
 
-**Symptom (was)**
+#### Symptom (was)
 
-```
+```text
 Runtime Error: Internal error: Cannot call super method 'build' on bridged
 superclass 'State' because the native super object is missing.
 ```
 
-**Root cause (was)**
+#### Root cause (was)
 
 Scripts that mix in `AutomaticKeepAliveClientMixin` (or similar) call
 `super.build(context)` from `build()`. The narrowed-#82 fix
@@ -922,15 +922,15 @@ After (cluster-3) fix, re-checked individually:
   bridged-method call on a native StatelessElement, not a script-side
   late field). Tracked separately if it reproduces.
 
-**Symptom (was)**
+#### Symptom (was)
 
-```
+```text
 Runtime Error: Undefined variable: _controller (Original error:
 LateInitializationError: Late variable '_controller' without initializer
 is accessed before being assigned.)
 ```
 
-**Root cause (was)**
+#### Root cause (was)
 
 A misleading symptom: the script's `initState()` (or constructor body)
 DID assign the late field, but the `super.initState()` invocation that
@@ -980,14 +980,14 @@ doesn't drop in cleanly, and the test app routes through
 tom_d4rt_ast. Follow-up item for when the analyzer-based path is
 exercised directly.
 
-**Symptom (was)**
+#### Symptom (was)
 
-```
+```text
 Runtime Error: Native error during default bridged constructor for 'Slider':
 Argument Error: Invalid parameter "min": expected double, got NativeFunction
 ```
 
-**Root cause (was — INCORRECT hypothesis)**
+#### Root cause (was — INCORRECT hypothesis)
 
 Initially suspected the script passed a zero-arg function where a
 double was expected and `extractBridgedArg<double>` failed to unwrap
@@ -1025,9 +1025,9 @@ After fix:
 - secondary_classes_test: 647/0/7 → **651/0/3** (+4 pass, -4 fail).
 - essential / important: 108/0/0, 166/0/3 (unchanged).
 
-**Symptom (was)**
+#### Symptom (was)
 
-```
+```text
 Expected Widget but got InterpretedInstance
 ```
 
@@ -1036,7 +1036,7 @@ Expected Widget but got InterpretedInstance
 InterpretedInstance(...)` when the unwrapped value was passed back
 into a bridged constructor.)
 
-**Root cause (was — INCORRECT hypothesis)**
+#### Root cause (was — INCORRECT hypothesis)
 
 Initial diagnosis assumed an InheritedWidget proxy was missing.
 Actual cause was different: the registered interface-proxy factories
@@ -1067,9 +1067,9 @@ The other "missing bridge entry" sub-issues that were originally
 lumped here (`setState`, `key`, `layoutChild`, `ByteData`) are split
 out into cluster 8 below — each is its own targeted fix.
 
-**Symptom (was)**
+#### Symptom (was)
 
-```
+```text
 Runtime Error: Undefined variable: Enum
 ```
 
@@ -1110,14 +1110,14 @@ After fix:
   errors remaining.
 - essential / important / secondary: 108/0/0, 166/0/3, 651/0/3 (unchanged).
 
-**Symptom (was)**
+#### Symptom (was)
 
-```
+```text
 Runtime Error: Undefined variable: setState (Original error: Undefined property 'setState' on _InteractivePageState.)
 Runtime Error: Undefined variable: key (Original error: Undefined property 'key' on _PaneList.)
 ```
 
-**Root cause (was)**
+#### Root cause (was)
 
 Two related script-side accesses that fall through the bridged-super
 lookup with no native target:
@@ -1188,7 +1188,7 @@ proxy's own `_lifecycleInProgress` re-entrancy guard.
    `_registerBridgedSupertypes`.
 
 After fix:
-- `render_physical_shape_test` (CustomClipper<Path>) — PASS.
+- `render_physical_shape_test` (`CustomClipper<Path>`) — PASS.
 - `render_custom_single_child_layout_box_test` — PASS.
 - `layout_builder_adv_test`, `parent_data_widget_test`,
   `render_custom_multi_child_layout_box_test` — past the
@@ -1214,9 +1214,9 @@ After fix:
 - essential / important / secondary: 108/0/0, 166/0/3, 651/0/3
   unchanged.
 
-**Symptom (was)**
+#### Symptom (was)
 
-```
+```text
 Argument Error: Invalid parameter "delegate": expected MultiChildLayoutDelegate, got InterpretedInstance(_DashboardLayout)
 Argument Error: Invalid parameter "delegate": expected SingleChildLayoutDelegate, got InterpretedInstance(_AnchorPositioner)
 Argument Error: Invalid parameter "clipper": expected CustomClipper<Path>, got InterpretedInstance(_BevelClipper)
@@ -1232,7 +1232,7 @@ Still open (separate scope, tracked elsewhere):
 - Per-script-class inherited-widget proxying for scripts that use
   `MyInheritedWidget.of(context)` patterns.
 
-**Root cause**
+#### Root cause
 
 Script subclasses of abstract delegate / base classes are not auto-
 wrapped into a native proxy when passed across an *intermediate*
@@ -1269,7 +1269,7 @@ commonly subclass.
 - `widgets/inherited_widget_test.dart` (InheritedWidget)
 - `rendering/render_box_container_defaults_mixin_test.dart`
 
-**Where to look**
+#### Where to look
 
 Pattern is the same as the cluster `f6c7db8f` fix that added
 `_InterpretedLeafRenderObjectWidget` etc. — define a small proxy
@@ -1347,16 +1347,16 @@ side of bridge generation, similar to the `_emitTypedReturn` work in
 - `semantics/semantics_config_test.dart`
 - `services/channels_test.dart`
 
-**Symptom (was)**
+#### Symptom (was)
 
-```
+```text
 type 'InterpretedFunction' is not a subtype of type '(() => void)?'
 type 'InterpretedInstance' is not a subtype of type 'Widget?' in type cast
 type 'InterpretedInstance' is not a subtype of type 'Widget' in type cast
 Runtime Error: Native error during bridged method call 'setMessageHandler' on BasicMessageChannel: type '(dynamic) => Future<dynamic>' is not assignable to '(ByteData?) => Future<ByteData?>'
 ```
 
-**Root cause**
+#### Root cause
 
 The #74 typed-wrapper fix
 ([33d121c2](https://github.com/al-the-bear/tom_d4rt/commit/33d121c2))
@@ -1377,7 +1377,7 @@ where the native API wants `(ByteData?) => Future<ByteData?>`.
 - `widgets/image_filtered_test.dart` (InterpretedInstance to Widget?)
 - `services/channels_test.dart` (BasicMessageChannel typed callback)
 
-**Where to look**
+#### Where to look
 
 `D4.extractBridgedArg<T>` in `generator/d4.dart` for the function-
 type branch (look at `_wrapCallableForMap<T>` / `_isFunctionType` —
@@ -1396,14 +1396,14 @@ the generic-class method-arg path (BasicMessageChannel.setMessageHandler)
 was closed in GEN-083b via a `D4UserBridge` that bypasses the
 typed `setMessageHandler` with a binary-messenger-level adapter.
 
-**Symptom**
+#### Symptom
 
-```
+```text
 type 'InterpretedFunction' is not a subtype of type '(() => void)?'
 Runtime Error: Native error during bridged method call 'setMessageHandler' on BasicMessageChannel: type '(dynamic) => Future<dynamic>' is not a subtype of type '((String?) => Future<String>)?' of 'handler'
 ```
 
-**Root cause**
+#### Root cause
 
 A script passes its own function (an `InterpretedFunction` or similar
 `Callable`) to a bridged method or setter whose parameter is a
@@ -1421,7 +1421,7 @@ GEN-075 already does the equivalent for Map-valued parameters via
 variant (`void Function()`, `(String?) => Future<String>`, …) at
 method-invocation argument positions.
 
-**Fix (GEN-083, setter half)**
+#### Fix (GEN-083, setter half)
 
 - `tom_d4rt_generator/lib/src/bridge_generator.dart` — instance and
   static setter emission now consult `_knownFunctionTypeAliasInfo`
@@ -1438,7 +1438,7 @@ After this fix `semantics/semantics_config_test.dart` passes. The
 `sliver_child_builder_delegate_test.dart` script also flipped to
 green as a side-effect of the same setter wrapping.
 
-**Fix (GEN-083b, generic-class method-arg half)**
+#### Fix (GEN-083b, generic-class method-arg half)
 
 - `tom_d4rt_flutter_ast/lib/src/d4rt_user_bridges/basic_message_channel_user_bridge.dart` —
   new `BasicMessageChannelUserBridge` extending `D4UserBridge`.
@@ -1474,7 +1474,7 @@ checks, or an explicit adapter class.
 
 **Symptom** (now resolved; original diagnostic messages)
 
-```
+```text
 Runtime Error: Error in generic constructor factory for 'TweenSequenceItem': Null check operator used on a null value
 NoSuchMethodError: Class '$RelaxedAnimation<Offset>' has no instance method 'addListener' with matching arguments.
 Runtime Error: Cast failed with 'as' : the value does not match the target type (Instance of 'SNamedType')
@@ -1522,7 +1522,7 @@ A fifth, smaller edge fell out of the same diagnostic session:
 `as double` on an `int` value (from script-side `<double>[0, 25, 50,
 ...]` literals that stay int in D4rt) threw instead of promoting.
 
-**Fix (GEN-094)**
+#### Fix (GEN-094)
 
 - `tom_d4rt_generator/lib/src/relaxer_generator.dart`
   - Step 2c now iterates every RC-2-eligible class (single-param,
@@ -1585,7 +1585,7 @@ A fifth, smaller edge fell out of the same diagnostic session:
 
 **Symptom** (8 scripts in the 20260424-1838 run)
 
-```
+```text
 Runtime Error: Error in generic constructor factory for 'ValueNotifier':
   type 'Null' is not a subtype of type 'int' in type cast
 ```
@@ -1594,7 +1594,7 @@ Runtime Error: Error in generic constructor factory for 'ValueNotifier':
 `ChildVicinity`}. Every failure was triggered by script-side
 `ValueNotifier<T?>(null)` top-level declarations.
 
-**Root cause**
+#### Root cause
 
 The interpreter's `_resolveTypeAnnotation` strips the nullable `?`
 marker when it resolves a type argument to a `RuntimeType`. The
@@ -1617,7 +1617,7 @@ values to the `default:` branch, which produces
 bridge-method boundaries then adapts the untyped notifier to any
 typed contract a consumer expects.
 
-**Fix (GEN-102)**
+#### Fix (GEN-102)
 
 Generator-only change in
 `tom_d4rt_generator/lib/src/relaxer_generator.dart`
@@ -1666,7 +1666,7 @@ bucket-1 scope from the 20260424-1838 issue-analysis run.
 
 **Symptom** (5 scripts in the 20260426-1838 run)
 
-```
+```text
 Runtime Error: Native error during bridged operator '==' on X:
   Argument Error: Invalid parameter "other": expected Object, got Null
 ```
@@ -1676,7 +1676,7 @@ whenever interpreted code evaluated `bridgedInstance == null` (or
 compared a bridged instance with a nullable that happened to be
 null).
 
-**Root cause**
+#### Root cause
 
 The Dart spec defines `bool operator ==(Object other)` but at
 runtime `other` is implicitly nullable — the compiler rewrites
@@ -1701,7 +1701,7 @@ short-circuit:
 `bridgedInstance == null` comparison, so the adapter threw before
 the native operator could run.
 
-**Fix (GEN-103)**
+#### Fix (GEN-103)
 
 Generator-only change in
 `tom_d4rt_generator/lib/src/bridge_generator.dart`, in both
@@ -1748,7 +1748,7 @@ All 5 target scripts pass individually via
 **Symptom** (1 script in the 20260426-1838 run, present in both
 `gii` and `hardly_relevant_5` suites)
 
-```
+```text
 Argument Error: Invalid parameter "transitionDelegate":
   expected TransitionDelegate<dynamic>, got
   InterpretedInstance(_InstantTransitionDelegate)
@@ -1763,7 +1763,7 @@ unwrap it — there was no native-proxy factory registered for
 `TransitionDelegate`, so the `extractBridgedArg` chain fell
 through to the generic wrapper which the native side rejected.
 
-**Root cause**
+#### Root cause
 
 `TransitionDelegate` is an abstract base used as a strategy
 object by the Flutter `Navigator` machinery. Like the other
@@ -1790,7 +1790,7 @@ because `Object?` doesn't satisfy the recursive bound. The
 generator should always emit `<dynamic, …>` at factory call
 sites.
 
-**Fix (GEN-104)**
+#### Fix (GEN-104)
 
 Two scoped, generator-only changes:
 
@@ -1827,7 +1827,7 @@ Two scoped, generator-only changes:
 Both edits are pure generator changes; the `tom_d4rt` ↔
 `tom_d4rt_ast` interpreter mirror is unaffected.
 
-**Representative script**
+#### Representative script
 
 - `widgets/transition_delegate_test.dart` (gii idx 19, also
   present in `hardly_relevant_5`)
@@ -1845,7 +1845,7 @@ Both edits are pure generator changes; the `tom_d4rt` ↔
 `transition_delegate_test` passes individually via
 `flutter test --plain-name`. No regressions in any suite.
 
-**Deferred follow-ups (still in bucket #3)**
+#### Deferred follow-ups (still in bucket #3)
 
 - `ParentDataWidget` — auto-proxy template needs a
   super-constructor pass-through for the required `child`
@@ -1867,7 +1867,7 @@ Both edits are pure generator changes; the `tom_d4rt` ↔
 **Symptom** (3 scripts in the 20260424-1838 run, bucket #5 /
 Cluster A in `doc/issue_analysis_20260424.md`)
 
-```
+```text
 Runtime Error: Bridged class 'WidgetsBindingObserver' cannot be used as a mixin.
 Set canBeUsedAsMixin=true when registering the bridge.
 ```
@@ -1878,7 +1878,7 @@ Set canBeUsedAsMixin=true when registering the bridge.
 - `widgets/widgets_binding_test.dart` (secondary_classes)
 - `widgets/root_element_mixin_test.dart` (hardly_relevant_classes_5)
 
-**Root cause**
+#### Root cause
 
 Dart 3 supports `mixin class Foo` and `abstract mixin class Foo`
 declarations — classes that double as mixins, usable in both
@@ -1908,7 +1908,7 @@ never wired to set the flag for `mixin class` declarations:
    the legacy emitter — without the field, the value was
    silently dropped between extractor and emitter.
 
-**Fix (GEN-105)**
+#### Fix (GEN-105)
 
 Generator-only change in two files; no runtime mirror needed
 because the runtime flag was already there.
@@ -1966,7 +1966,7 @@ assertions) are downstream issues that belong to existing buckets.
 **Symptom** (2 script slots in the 20260424-1838 run, bucket #6 /
 Cluster D in `doc/issue_analysis_20260424.md`)
 
-```
+```text
 Runtime Error: Undefined variable: ByteData
 ```
 
@@ -1975,7 +1975,7 @@ Runtime Error: Undefined variable: ByteData
 - `services/codecs_test.dart` (important_classes,
   generator_interpreter_issues — counted twice)
 
-**Root cause**
+#### Root cause
 
 The `dart:typed_data` stdlib bridge (`ByteData`, `Uint8List`,
 `ByteBuffer`, `Endian`, the integer / float view lists) is fully
@@ -2009,7 +2009,7 @@ content". But "transitive reach" only worked for already-loaded
 stdlibs; for typed_data the loader was waiting on an import that
 never came.
 
-**Fix (GEN-106)**
+#### Fix (GEN-106)
 
 Two-line change, mirrored in both runtimes:
 
@@ -2029,7 +2029,7 @@ bridged class" warning but doesn't fail) — the small cost of
 not threading `_registeredStdlibs` between the eager
 `Stdlib.register` and the lazy `AstModuleLoader` paths.
 
-**Representative script**
+#### Representative script
 
 - `widgets/.../services/codecs_test.dart` (uses
   `ByteData(5)` + `setUint8(...)` to feed `BinaryCodec`)
@@ -2055,7 +2055,7 @@ The interpreter mirror is exact — both `tom_d4rt` and
 **Symptom** (1 script slot in the 20260424-1838 run, bucket #7 /
 Cluster G in `doc/issue_analysis_20260424.md`)
 
-```
+```text
 Runtime Error: Undefined variable: context
 (Original error: Native error in bridged mixin getter 'context':
 Argument Error: Invalid target: expected RestorationMixin,
@@ -2066,7 +2066,7 @@ got InterpretedInstance)
 
 - `widgets/restorable_value_test.dart`
 
-**Original diagnosis (from issue-analysis)**
+#### Original diagnosis (from issue-analysis)
 
 > The getter adapter for a mixin property is invoked with an
 > `InterpretedInstance` whose mixin attachment is not unwrapping
@@ -2074,19 +2074,19 @@ got InterpretedInstance)
 > `callable.dart` (both variants) plus the generator's
 > `BridgedInstanceGetterAdapter` emission for mixin getters.
 
-**Status — already closed**
+#### Status — already closed
 
 When bucket #7 came up for fixing, the failing script
 (`widgets/restorable_value_test.dart`) no longer reproduces the
 error. Verified across 3 consecutive isolated runs:
 
-```
+```text
 [METRIC] script=widgets/restorable_value_test.dart … frameworkErrors=0
 [METRIC] script=widgets/restorable_value_test.dart … frameworkErrors=0
 [METRIC] script=widgets/restorable_value_test.dart … frameworkErrors=0
 ```
 
-**Why it works now**
+#### Why it works now
 
 The closure was incidental — no targeted change was made to the
 mixin-getter dispatch path. The most plausible carriers, ordered
@@ -2118,7 +2118,7 @@ by likelihood:
    `mixin RestorationMixin` declaration, not a `mixin class`).
    Listed here only to rule out.
 
-**Decision**
+#### Decision
 
 No new code change. Bucket #7 closed by the GEN-104 regeneration
 sweep + the existing State supplementary-method dispatch route.
@@ -2137,7 +2137,7 @@ would be:
   satisfies `is MixinType` whenever the user class declares
   `with MixinType`.
 
-**Representative script**
+#### Representative script
 
 - `widgets/restorable_value_test.dart` (1503-line `_StopwatchPointerDemoState`
   using `Theme.of(context).textTheme.titleLarge`, `MediaQuery.of(context)`,
@@ -2151,8 +2151,8 @@ would be:
   flake observed in wider run, clean when run individually — unrelated to
   bucket #7)
 - No interpreter or generator code changed for this bucket — the
-  full regression battery (gii + essential + important + secondary
-  + hr5) is unchanged from cluster 16 (GEN-106) post-fix counts.
+  full regression battery (gii + essential + important + secondary +
+  hr5) is unchanged from cluster 16 (GEN-106) post-fix counts.
 
 Net: **+1 pass, -1 fail, 0 regressions.** Bucket-#7 closed
 without code changes; documenting the closure here for trail
@@ -2166,7 +2166,7 @@ completeness.
 Cluster H — "Late-init template defects" in
 `doc/issue_analysis_20260424.md`)
 
-```
+```text
 Runtime Error: Undefined variable: _animController (Original error:
 LateInitializationError: Late variable '_animController' without
 initializer is accessed before being assigned.)
@@ -2185,7 +2185,7 @@ the bucket was opened — they had been incidentally closed by
 GEN-104/GEN-105 regen. Only `shader_mask_test.dart` still surfaced
 the error.
 
-**Original diagnosis (from issue-analysis)**
+#### Original diagnosis (from issue-analysis)
 
 > For `_animController`, the demo author placed the `late final`
 > field outside `State.initState` — the interpreter walks the class
@@ -2260,7 +2260,7 @@ factory was registered with `D4.registerInterfaceProxy('GradientTransform',
 …)`. Without that, an interpreted subclass of `GradientTransform`
 could not satisfy `LinearGradient(transform: …)`.
 
-**Fixes**
+#### Fixes
 
 1. `tom_d4rt_ast/lib/src/runtime/interpreter_visitor.dart`
    `visitMixinDeclaration`: process `node.implementsClause`,
@@ -2283,7 +2283,7 @@ could not satisfy `LinearGradient(transform: …)`.
 
 4. Regenerated all bridges via `dart run tool/regenerate_bridges.dart`.
 
-**After fix**
+#### After fix
 
 - `widgets/shader_mask_test.dart`: `frameworkErrors=0`, all sections
   render including the animated shimmer using
@@ -2303,7 +2303,7 @@ Net: **+2 pass, -6 fail in gii; no regressions across the
 battery**, multiple incidental closures in hr5 / secondary from the
 proxy walker now reaching previously-shadowed bridged interfaces.
 
-**Representative script**
+#### Representative script
 
 - `widgets/shader_mask_test.dart` — uses an interpreted mixin
   `implements TickerProvider` plus a script-defined
@@ -2328,7 +2328,7 @@ below; each commit verifies isolated 0-framework-error and runs
 regression on gii/essential/important/secondary.
 
 | Script | Before | After | Fix | Commit |
-|--------|--------|-------|-----|--------|
+| --- | --- | --- | --- | --- |
 | `widgets/navigation_toolbar_test.dart` | 70 | 0 | Wrap each `NavigationToolbar` in `SizedBox(height: kToolbarHeight)` (CustomMultiChildLayout requires bounded height). One central wrap in `_ToolbarCard.build` covers 3 sites; 3 direct sites edited individually. | `354216e4` |
 | `services/codecs_test.dart` | 1 | 0 | Add explicit `import 'dart:typed_data';` (the d4rt bridge generator did not model the `flutter/services.dart` → `dart:typed_data` re-export at the time — fixed end-to-end by GEN-107 Phases 2/3; the explicit import is no longer needed but harmless). | `354216e4` |
 | `widgets/shortcut_registry_entry_test.dart` | 1 | 0 | The script's own comment described the workaround ("use null-aware `?.withValues(...)` with explicit fallbacks"); apply it to `phaseColor.withValues(...)` calls inside the `List.generate` closure. | `354216e4` |
@@ -2345,12 +2345,12 @@ regression on gii/essential/important/secondary.
 | `rendering/custom_painter_semantics_test.dart` | 2 | 1* | Region 4 "Label" SemanticRegion height 35 → 42 to fit Icon(18) + SizedBox(2) + bold Text without ~3-px RenderFlex bottom overflow. The remaining error is interpreter-level (`semanticsBuilder` returning `InterpretedFunction`). | `39baf0f7` |
 | `widgets/list_wheel_scroll_view_test.dart` | 2 | 0 | Two `_InfoRow`s read `_controller.selectedItem` directly during build before the `ListWheelScrollView` had attached the controller. Guarded with `controller.hasClients ? '$controller.selectedItem' : '$_selected'`. | `39baf0f7` |
 | `widgets/list_wheel_viewport_test.dart` | 9 | 0 | Script uses raw `Scrollable + ListWheelViewport`, which only accepts a plain `ScrollController` and non-`FixedExtent` physics (`FixedExtentScrollController` only works with `ListWheelScrollView`). Default physics changed to `BouncingScrollPhysics()` and the pipeline scene's `_PipelinePhysics.{fixed,bouncing,clamping}` switch maps to `Clamping/Bouncing/Clamping` (no `FixedExtent*` parents). | `39baf0f7` |
-| `widgets/layout_builder_adv_test.dart` | 6 | 0 | The final `SingleChildScrollView` Column placed `singleChildLayout`, `overflowBox`, and `sizedOverflowBox` directly into the unbounded vertical extent of the Column, so `RenderCustomSingleChildLayoutBox` and `RenderConstrainedOverflowBox` got infinite size. Wrapped each in a `SizedBox(height: …)` matching the existing 200-px pattern of the bounded children. | _this commit_ |
+| `widgets/layout_builder_adv_test.dart` | 6 | 0 | The final `SingleChildScrollView` Column placed `singleChildLayout`, `overflowBox`, and `sizedOverflowBox` directly into the unbounded vertical extent of the Column, so `RenderCustomSingleChildLayoutBox` and `RenderConstrainedOverflowBox` got infinite size. Wrapped each in a `SizedBox(height: …)` matching the existing 200-px pattern of the bounded children. | *this commit* |
 | `widgets/magnifier_decoration_test.dart` | 4 | 0 | (a) The `_ControlDeck` 4-up `Row` of `SwitchListTile`s couldn't keep "Instruction notes" inside its share at narrow widths — converted to a `LayoutBuilder + Wrap` of fixed-width tiles with `TextOverflow.ellipsis` so they reflow at 800-px viewports. (b) `_PatternCanvas`'s header `Row(label, Spacer, rev N)` overflowed when the lens stage was narrow — wrapped the `label` in `Flexible(Text(…, overflow: ellipsis))` and replaced `Spacer` with a small gap. (c) `_DataTableCard`'s rows used a hard `SizedBox(width: 130)` for the label cell that didn't fit narrow flex-6 panels — replaced with a 2:3 `Expanded` split. | `4653c8b2` |
 | `widgets/html_element_view_test.dart` | 6 | 0 | The `_VisibilityStrategyScene` lane cards bound the HTML embed slot to `SizedBox(height: 74)`, but on non-web runs the fallback `_NonWebHtmlMock` renders a Column with icon + 4 text rows + padding/margin (~140 px), producing six identical 71-px bottom RenderFlex overflows (one per lane card). Wrapped the mock's inner card in a `FittedBox(fit: BoxFit.scaleDown)` so it shrinks to whatever vertical extent the caller provides, eliminating all six overflows without changing the card's logical content. | `bb74fd23` |
 | `widgets/tree_sliver_state_mixin_test.dart` | 4 | 0 | Four Card → Padding → Column blocks were placed in flex slots that gave them less vertical space than their stacked content needed: (a) `_TsmNavPreambleCard`'s inner `Expanded(Column)` (~7 stacked rows in a 1-of-6 flex slot, 432-px overflow); (b) `_TsmNavBreadcrumbCard` (breadcrumb wrap + stat panel in a 2-flex slot, 124-px overflow); (c) `_TsmNavEpilogueCard` (3 rich text rows in a 2-flex slot, 62-px overflow); (d) `_TsmNavControlPanel` (~20 stacked sidebar controls in a 360-px column, 141-px overflow). Wrapped each Card body Column in a `SingleChildScrollView` so the card scrolls its own contents instead of overflowing the parent RenderFlex. | `31cd9443` |
-| `widgets/spell_check_configuration_test.dart` | 4 | 0 | The four side-by-side specimen cards each construct a `TextField` with an enabled `SpellCheckConfiguration`. Flutter's `EditableText` looks up a default `SpellCheckService` for the active platform when an enabled config is supplied; only iOS and Android currently ship one, so on the d4rt test app's Linux desktop target the lookup throws "Spell check was enabled with spellCheckConfiguration, but the current platform does not have a supported spell check service" once per render. Demo's purpose is exposition (configs are still labeled in annotation/readout cards); replaced the two `TextField.spellCheckConfiguration:` arguments with a `_platformSafeSpellcCfg(...)` helper that returns `null` (the param is nullable). The original guard tried to keep the original config on iOS/Android via `defaultTargetPlatform`, but `TargetPlatform` enum equality through the d4rt bridge wasn't reliable — the helper now unconditionally returns `null`, which is correct for every platform the d4rt test app actually runs on. | _this commit_ |
-| `widgets/display_feature_sub_screen_test.dart` | 1 | 0 | `_FeatureComparisonScene._ComparisonCard.build` synthesised a `MediaQuery(size: Size(360, 220))` inside a parent `SizedBox(width: 300)` and inner `SizedBox(width: 300, height: 180)`. `DisplayFeatureSubScreen.build` (flutter/lib/src/widgets/display_feature_sub_screen.dart:111-118) wraps `child` in a `Padding` whose insets are computed from `mediaQuery.size − closestSubScreen` — when `MQ.size > parent box`, the insets eat into the available space and `_MiniPaneCard`'s intrinsic Column overflows by 40 px on the bottom for the `horizontalFold` mode (closest sub-screen = bottom half, `Padding.top = 118`, parent = 180 → 62 px for a ~91 px Column). Aligned `MQ.size = canvas = Size(300, 220)` with the inner SizedBox, bumped the outer SizedBox to 324 (canvas.width + Container padding 12×2) so the inner 300 px is not clamped. Sub-screen height becomes `220/2 − 8 = 102 px`, giving ~11 px headroom over `_MiniPaneCard`. See `interpreter_unfixable.md` "Small-overflow pocket — DFSS MediaQuery / SizedBox mismatch 2026-04-29". Test-script-only change → regression rule (a), single-test retest verified FE → 0. | _this commit_ |
+| `widgets/spell_check_configuration_test.dart` | 4 | 0 | The four side-by-side specimen cards each construct a `TextField` with an enabled `SpellCheckConfiguration`. Flutter's `EditableText` looks up a default `SpellCheckService` for the active platform when an enabled config is supplied; only iOS and Android currently ship one, so on the d4rt test app's Linux desktop target the lookup throws "Spell check was enabled with spellCheckConfiguration, but the current platform does not have a supported spell check service" once per render. Demo's purpose is exposition (configs are still labeled in annotation/readout cards); replaced the two `TextField.spellCheckConfiguration:` arguments with a `_platformSafeSpellcCfg(...)` helper that returns `null` (the param is nullable). The original guard tried to keep the original config on iOS/Android via `defaultTargetPlatform`, but `TargetPlatform` enum equality through the d4rt bridge wasn't reliable — the helper now unconditionally returns `null`, which is correct for every platform the d4rt test app actually runs on. | *this commit* |
+| `widgets/display_feature_sub_screen_test.dart` | 1 | 0 | `_FeatureComparisonScene._ComparisonCard.build` synthesised a `MediaQuery(size: Size(360, 220))` inside a parent `SizedBox(width: 300)` and inner `SizedBox(width: 300, height: 180)`. `DisplayFeatureSubScreen.build` (flutter/lib/src/widgets/display_feature_sub_screen.dart:111-118) wraps `child` in a `Padding` whose insets are computed from `mediaQuery.size − closestSubScreen` — when `MQ.size > parent box`, the insets eat into the available space and `_MiniPaneCard`'s intrinsic Column overflows by 40 px on the bottom for the `horizontalFold` mode (closest sub-screen = bottom half, `Padding.top = 118`, parent = 180 → 62 px for a ~91 px Column). Aligned `MQ.size = canvas = Size(300, 220)` with the inner SizedBox, bumped the outer SizedBox to 324 (canvas.width + Container padding 12×2) so the inner 300 px is not clamped. Sub-screen height becomes `220/2 − 8 = 102 px`, giving ~11 px headroom over `_MiniPaneCard`. See `interpreter_unfixable.md` "Small-overflow pocket — DFSS MediaQuery / SizedBox mismatch 2026-04-29". Test-script-only change → regression rule (a), single-test retest verified FE → 0. | *this commit* |
 
 | `rendering/render_app_kit_view_test.dart` | 1 | 0 | GEN-132: mount the `AppKitView` only when the host registers `tom.demo.appkit.visual` (`_kHostRegistersAppKitViews`, false for the companion apps; `_isMacOS` became `_canMountAppKit`) - unregistered, it threw `PlatformException(unregistered_view_type)` on the macOS desktop host, in compiled Flutter too. | ghissues39 |
 | `retest/widgets/app_kit_view_test.dart` | 1 | 0 | GEN-132: the same flag in `_supportsAppKit` (`tom.demo.appkit.hostdock`); the fallback sentence now names the missing factory instead of claiming the host is not macOS, and stays no longer than the old one - a longer draft wrapped and overflowed its card by 5 px. | ghissues39 |
@@ -2471,12 +2471,12 @@ What's still open — items below not yet swept:
   called without AppStateScope in context`. Same pattern.
 - `widgets/window_scope_test.dart` (1) — `No _DemoWindowScope
   found in context`. Same pattern.
-- `widgets/html_element_view_test.dart` — _Fixed in this batch_
+- `widgets/html_element_view_test.dart` — *Fixed in this batch*
   (see table above). Six identical 71-px bottom overflows from
   the non-web mock exceeding `SizedBox(height: 74)`; resolved
   with a `FittedBox(scaleDown)` wrapper.
-- `widgets/tree_sliver_state_mixin_test.dart` — _Fixed in this
-  batch_ (see table above). Four Card body Columns wrapped in
+- `widgets/tree_sliver_state_mixin_test.dart` — *Fixed in this
+  batch* (see table above). Four Card body Columns wrapped in
   `SingleChildScrollView` to handle flex slots whose vertical
   extent was smaller than the stacked content height.
 - `widgets/text_magnifier_configuration_test.dart` (9 errors) —
@@ -2486,8 +2486,8 @@ What's still open — items below not yet swept:
   `_RenderEditableCustomPaint` on the TextField+magnifier path
   regardless of grid/Row/SizedBox structure. Belongs in a
   separate cluster.
-- `widgets/spell_check_configuration_test.dart` — _Fixed in this
-  batch_ (see table above). Four "Spell check was enabled with
+- `widgets/spell_check_configuration_test.dart` — *Fixed in this
+  batch* (see table above). Four "Spell check was enabled with
   spellCheckConfiguration, but the current platform does not
   have a supported spell check service" errors from the four
   specimen TextFields running on Linux desktop, which has no
@@ -2543,7 +2543,7 @@ reclassified as cluster-9 ("interpreted RenderObject subclasses"
 / "interpreted callback returned where Flutter expected a native
 typedef value").
 
-**Symptom (original)**
+#### Symptom (original)
 
 A grab-bag of failures rooted in the demo *script's own*
 constraint violations or in Flutter framework expectations the
@@ -2601,7 +2601,7 @@ interpreter cannot easily replicate:
   framework late-init)
 - `widgets/shortcut_registry_entry_test.dart` (`'withValues' on null`)
 
-**Where to look**
+#### Where to look
 
 These are largely *script-side* fixes (rewrite the demo to use
 bounded layout, add missing imports, avoid `setState` in build, etc.)
@@ -2671,11 +2671,11 @@ What landed:
 Verification (`tom_d4rt_flutter_ast`, `D4RT_SKIP_BRIDGE_REGEN=1`,
 serial runs):
 
-| Suite     | Phase 0 baseline | After Phase 3 | Delta |
-|-----------|------------------|---------------|-------|
-| essential | 108 / 0 / 0      | 108 / 0 / 0   | OK    |
-| important | 163 / 1 / 5      | 164 / 0 / 5   | `services/codecs_test.dart` now passes |
-| secondary | 612 / 2 / 40     | 615 / 0 / 39  | `widgets/gesture_detector_adv_test.dart` and one paired secondary now pass |
+| Suite | Phase 0 baseline | After Phase 3 | Delta |
+| --- | --- | --- | --- |
+| essential | 108 / 0 / 0 | 108 / 0 / 0 | OK |
+| important | 163 / 1 / 5 | 164 / 0 / 5 | `services/codecs_test.dart` now passes |
+| secondary | 612 / 2 / 40 | 615 / 0 / 39 | `widgets/gesture_detector_adv_test.dart` and one paired secondary now pass |
 
 No new failures. The two pre-existing flutterm-bucket failures
 that GEN-107 was scoped to fix
@@ -2695,13 +2695,13 @@ emits `package:` exports.
 **Symptom** (bucket #9 / Cluster I — "Bridged field access on child
 instance" in `doc/issue_analysis_20260424.md`)
 
-```
+```text
 Runtime Error: Native error during bridged method call 'visitAncestorElements'
   on StatelessElement: LateInitializationError: Field '_children@28042623'
   has not been initialized.
 ```
 
-**Affected scripts**
+#### Affected scripts
 
 - `widgets/render_tree_root_element_test.dart`
 - `widgets/root_element_test.dart`
@@ -2711,7 +2711,7 @@ from inside a `Builder.builder` callback, then declare a local
 variable holding the ancestor (`Element? rootCandidate; …
 rootCandidate = ancestor;`).
 
-**Root cause**
+#### Root cause
 
 `tom_d4rt_ast` (and the mirrored `tom_d4rt`) sprinkle
 `Logger.debug("...$value...")` calls through the interpreter for
@@ -2754,7 +2754,7 @@ function-local declarations. Reading
 `ancestor.widget.runtimeType` and storing the resulting String,
 or assigning a non-Element value, both work fine.
 
-**Fix**
+#### Fix
 
 Add lazy variants (`Logger.debugLazy`, `infoLazy`, `warnLazy`,
 `errorLazy`) that take a `String Function() builder` and only
@@ -2810,12 +2810,12 @@ diagnosis.
 **Symptom** (bucket #11 / Section K — "Iterable.toList wrapping
 sub-errors" in `doc/issue_analysis_20260424.md`)
 
-```
+```text
 Runtime Error: Native error during bridged method call 'toList' on Iterable:
 Runtime Error: Undefined property or method 'first' on bridged instance of 'String'.
 ```
 
-**Affected scripts**
+#### Affected scripts
 
 - `rendering/render_proxy_sliver_test.dart` — `.first` on String
 - `widgets/glowing_overscroll_indicator_test.dart` — `.first` on Color list
@@ -2830,7 +2830,7 @@ bridge — every subsequent `Characters`-method dispatch then
 failed with "Undefined property or method 'X' on bridged instance
 of 'String'".
 
-**Root cause**
+#### Root cause
 
 `Environment.toBridgedInstance` was delegating directly to
 `Environment.toBridgedClass`, which performs three resolution
@@ -2843,7 +2843,7 @@ type whose name starts with another bridge's name matches. So
 walker stopped before ever consulting the `Characters` bridge's
 `isAssignable: (v) => v is Characters` callback.
 
-**Fix**
+#### Fix
 
 Restructure `toBridgedInstance` so the resolution order is:
 
@@ -2899,7 +2899,7 @@ wrapped as `List`, etc.
 validation — `ImageFilter.matrix`" in
 `doc/issue_analysis_20260424.md`)
 
-```
+```text
 Runtime Error: Native error during bridged constructor 'matrix' for class
 'ImageFilter': Invalid argument(s): "matrix4" must have 16 entries.
 ```
@@ -2907,11 +2907,11 @@ Runtime Error: Native error during bridged constructor 'matrix' for class
 Manifests as `frameworkErrors=1` in the secondary suite — silent
 in pass/skip/fail counts, visible only in the per-script log.
 
-**Affected scripts**
+#### Affected scripts
 
 - `widgets/backdrop_filter_test.dart`
 
-**Root cause**
+#### Root cause
 
 Demo bug, not an interpreter bug. Section 3 of the demo ("Color
 Matrix Filters") declared 20-element 5×4 color matrices and
@@ -2939,7 +2939,7 @@ section 3 stopped throwing the framework now hit
 `type 'int' is not a subtype of type 'double?' in type cast`
 instead.
 
-**Fix**
+#### Fix
 
 Demo-side changes only — no interpreter or bridge code touched.
 File:
@@ -2982,7 +2982,7 @@ fix lands them too.
 **Symptom** (bucket #13 / Section M — "Inactive-element `findRenderObject`" in
 `doc/issue_analysis_20260424.md`)
 
-```
+```text
 Runtime Error: Native error during bridged method call 'findRenderObject' on
 X: Cannot get renderObject of inactive element.
 ```
@@ -2991,12 +2991,12 @@ Manifests as a **hard test failure** in the gii suite for
 `render_absorb_pointer_test.dart` and as `frameworkErrors=1` in the
 secondary suite for `render_aligning_shifted_box_test.dart`.
 
-**Affected scripts**
+#### Affected scripts
 
 - `rendering/render_aligning_shifted_box_test.dart`
 - `rendering/render_absorb_pointer_test.dart`
 
-**Root cause**
+#### Root cause
 
 Demo bug, not an interpreter bug. Both demos call
 `GlobalKey.currentContext?.findRenderObject()` after a
@@ -3012,7 +3012,7 @@ even when the element is in `_ElementLifecycle.failed` /
 deactivated state. The proper guard is `BuildContext.mounted`
 (Flutter 3.7+).
 
-**Fix**
+#### Fix
 
 Demo-side changes only — no interpreter, bridge, or generator
 code touched.
@@ -3051,12 +3051,12 @@ No bridge regeneration required.
 
 **Symptom** (now resolved; original diagnostic messages)
 
-```
+```text
 Runtime Error: Unsupported binary operator "&" (in Map literal)
 Runtime Error: Unsupported binary operator "|" (in Map literal)
 ```
 
-**Affected scripts**
+#### Affected scripts
 
 - `widgets/widget_state_mapper_test.dart` — `WidgetState.pressed & WidgetState.selected: ...` and `WidgetState.hovered & ~WidgetState.disabled: ...` map keys.
 - `widgets/widget_state_test.dart` — `WidgetState.hovered | WidgetState.focused: ...` map key.
@@ -3064,7 +3064,7 @@ Runtime Error: Unsupported binary operator "|" (in Map literal)
 Both target `WidgetStateOperators on WidgetStatesConstraint`, the
 extension that defines `&`, `|`, and `~` for the `WidgetState` enum.
 
-**Root cause (two interacting bugs)**
+#### Root cause (two interacting bugs)
 
 1. **Generator** — `_generateOperatorCall` in
    `tom_d4rt_generator/lib/src/bridge_generator.dart` emitted
@@ -3085,7 +3085,7 @@ extension that defines `&`, `|`, and `~` for the `WidgetState` enum.
    saw the generic `Unsupported binary operator` message instead
    of the underlying `NoSuchMethodError`.
 
-**Fix**
+#### Fix
 
 - `tom_d4rt_generator/lib/src/bridge_generator.dart`
   - `_generateOperatorCall` accepts an optional `extensionOnType`
@@ -3106,7 +3106,7 @@ extension that defines `&`, `|`, and `~` for the `WidgetState` enum.
     re-thrown call-site errors propagate to the user instead of
     being swallowed.
 
-**Verification**
+#### Verification
 
 - `widgets/widget_state_mapper_test.dart` and `widgets/widget_state_test.dart` no longer raise `Unsupported binary operator`. Both run to completion under `D4RT_SKIP_BRIDGE_REGEN=1 flutter test test/hardly_relevant_classes_5_test.dart --plain-name widget_state_`.
 - After regenerating bridges (`tool/regenerate_bridges.dart`), the only `(t as dynamic) [&|^]` patterns in the generated `lib/src/bridges/*.b.dart` belong to enum/instance-method emission; the `WidgetStateOperators` adapter now contains `t & (positional[0] as $flutter_285.WidgetStatesConstraint)` (statically dispatched).
@@ -3127,17 +3127,17 @@ Bridge regeneration is required (the generated `WidgetStateOperators` / `_Outlin
 
 **Symptom** (now resolved; original diagnostic message)
 
-```
+```text
 Runtime Error: Error during bridged constructor 'generate' for class 'List':
 Cannot invoke method 'withValues' on null. Use '?.' for null-aware method
 invocation.
 ```
 
-**Affected scripts**
+#### Affected scripts
 
 - `widgets/shortcut_registry_entry_test.dart` — single occurrence.
 
-**Root cause**
+#### Root cause
 
 The demo declared
 
@@ -3156,7 +3156,7 @@ where `_kHighlight` etc. are top-level `const Color _kHighlight = Color(0xFF42A5
 
 The cluster is classified as a demo bug per the issue-analysis doc (Section O): the interpreter emits an actionable message; the demo just happens to depend on an evaluation-order quirk in d4rt's class-static-field initializer pass. Switching to `static final` alone is **insufficient** — even the lazy initializer was observed to capture `null` for the top-level const colors in this script.
 
-**Fix**
+#### Fix
 
 - `tom_d4rt_flutter_ast/test/tom_d4rt_flutter_ast_app/test/send_ast_via_http_scripts/widgets/shortcut_registry_entry_test.dart`
   - Inlined the four `Color(0x…)` literals directly into the `_phases` constructor calls instead of referencing the top-level `_kHighlight` / `_kGreen` / `_kAmber` / `_kWarning` consts. This removes the top-level-const indirection that the interpreter was dropping.
@@ -3165,7 +3165,7 @@ The cluster is classified as a demo bug per the issue-analysis doc (Section O): 
 
 No interpreter or generator changes — `tom_d4rt`, `tom_d4rt_ast`, and `tom_d4rt_generator` are untouched. No bridge regeneration is required.
 
-**Verification**
+#### Verification
 
 - `widgets/shortcut_registry_entry_test.dart` reports `frameworkErrors=0` under `D4RT_SKIP_BRIDGE_REGEN=1 flutter test test/hardly_relevant_classes_5_test.dart --plain-name shortcut_registry_entry_test.dart` (was `frameworkErrors=1` before the fix).
 
@@ -3229,31 +3229,37 @@ No interpreter or generator changes — `tom_d4rt`, `tom_d4rt_ast`, and `tom_d4r
 Three independent failure modes all fed by Section P "Transition / type-generic coercion" in `doc/issue_analysis_20260424.md`:
 
 1. `retest/widgets/default_text_editing_shortcuts_test.dart` —
-   ```
+
+   ```text
    InterpretedInstance is not a subtype of type 'Intent'
    ```
+
    Script subclasses of `Intent` (`Intent` is an abstract bridged class) could not pose as `Intent` when passed to native widgets that accept an `Intent` parameter.
 
 2. `retest/material/theme_extension_test.dart` —
-   ```
+
+   ```text
    InterpretedInstance is not a subtype of type 'ThemeExtension<ThemeExtension<dynamic>>'
    ```
+
    from inside the auto-generated `ThemeData.copyWith(extensions: ...)` adapter. The bridge emits `D4.coerceListOrNull<ThemeExtension>(named['extensions'], 'extensions')`; raw-type expansion makes the target element type `ThemeExtension<ThemeExtension<dynamic>>`, and the script's `BrandTokens extends ThemeExtension<BrandTokens>` instances arrive as `InterpretedInstance` with no proxy to bridge them.
 
    Followed (after the proxy was registered) by:
-   ```
+
+   ```text
    Null check operator used on a null value at Instance of 'SPostfixExpression'
    ```
+
    from `theme.extension<BrandTokens>()!`. The generated `ThemeData.extension` adapter is `(visitor, target, …, typeArgs) => t.extension();` — it ignores `typeArgs` and calls the native extension with no `T`, so the lookup `extensions[ThemeExtension<dynamic>]` returns null for every script class.
 
 3. `widgets/transition_delegate_test.dart` was listed in Section P but already passed under the current main; left as a stale doc entry (no action required for this cluster).
 
-**Affected scripts**
+#### Affected scripts
 
 - `retest/widgets/default_text_editing_shortcuts_test.dart`
 - `retest/material/theme_extension_test.dart`
 
-**Root cause**
+#### Root cause
 
 Three layered defects:
 
@@ -3263,7 +3269,7 @@ Three layered defects:
 
 3. **`ThemeData.extension<T>()` adapter dropped its type argument.** The generator emits no-typeArg-aware code for generic instance methods that use `T` as a runtime key. The site-specific bridge for `ThemeData.extension` becomes `t.extension()` (no `T`), which returns null because Flutter's `extension<T>()` reads `extensions[T]` and the call-site `T = ThemeExtension<dynamic>` is never an actual key. Even with the proxy fix above, `theme.extension<BrandTokens>()!` therefore null-checks on null.
 
-**Fix**
+#### Fix
 
 - `tom_d4rt_flutter_ast/lib/src/d4rt_runtime_registrations.dart`
   - Added `_InterpretedIntent extends Intent` user-bridge proxy and registered it via `D4.registerInterfaceProxy('Intent', …)` so script `Intent` subclasses are bridged to a real native `Intent`.
@@ -3281,7 +3287,7 @@ Three layered defects:
 
 No bridge regeneration is required — the generator is unchanged. The fix is a runtime-level patch in `d4rt_runtime_registrations.dart` plus a small interpreter wiring change.
 
-**Verification**
+#### Verification
 
 - `retest/widgets/default_text_editing_shortcuts_test.dart` — `frameworkErrors=0` (was `InterpretedInstance is not a subtype of type 'Intent'` before).
 - `retest/material/theme_extension_test.dart` — `frameworkErrors=0` (was the `ThemeExtension<ThemeExtension<dynamic>>` cast error first, then the null-bang error after the proxy fix).
@@ -3576,11 +3582,11 @@ as Plan D's `_InterpretedRenderBox`.
 **Verification (2026-04-26):**
 
 | Suite | Before | After |
-| ----- | ------ | ----- |
+| --- | --- | --- |
 | `generator_interpreter_issues` | 69 / 1 / 13 | **70 / 1 / 11** (+1 pass, -2 fail) |
-| `essential_classes`            | 108 / 0 / 0 | **108 / 0 / 0** (no regression) |
-| `important_classes`            | 164 / 5 / 0 | **164 / 5 / 0** (no regression) |
-| `secondary_classes`            | 649 / 5 / 0 | **649 / 5 / 0** (no regression) |
+| `essential_classes` | 108 / 0 / 0 | **108 / 0 / 0** (no regression) |
+| `important_classes` | 164 / 5 / 0 | **164 / 5 / 0** (no regression) |
+| `secondary_classes` | 649 / 5 / 0 | **649 / 5 / 0** (no regression) |
 
 Net: **+1 gii pass, -2 gii failures; no regressions across essential /
 important / secondary.** Committed as `403e18ee`.
@@ -3676,11 +3682,11 @@ context`.
 `D4RT_SKIP_BRIDGE_REGEN=1`):**
 
 | Suite | Baseline (post-G/F/27) | Post-Plan-E |
-|-------|------------------------|-------------|
-| `generator_interpreter_issues_test`  | 68 / 14 / 1 | **71 / 11 / 1** (+3 pass, -3 fail) |
-| `essential_classes_test`             | 108 / 0 / 0 | **108 / 0 / 0** (match) |
-| `important_classes_test`             | 164 / 5 / 0 | **164 / 5 / 0** (match) |
-| `secondary_classes_test`             | 649 / 5 / 0 | **649 / 5 / 0** (match) |
+| --- | --- | --- |
+| `generator_interpreter_issues_test` | 68 / 14 / 1 | **71 / 11 / 1** (+3 pass, -3 fail) |
+| `essential_classes_test` | 108 / 0 / 0 | **108 / 0 / 0** (match) |
+| `important_classes_test` | 164 / 5 / 0 | **164 / 5 / 0** (match) |
+| `secondary_classes_test` | 649 / 5 / 0 | **649 / 5 / 0** (match) |
 
 Test-run artefacts were produced by the `plane_verify` run; like every
 run folder they are not versioned.
@@ -3688,9 +3694,9 @@ run folder they are not versioned.
 **Per-script outcome:**
 
 | Script | Pre | Post |
-|--------|-----|------|
-| `window_scope_test`     | 1 framework error | **0 framework errors, passes** |
-| `inherited_theme_test`  | 6 framework errors | **1 framework error** (null-context, since resolved) |
+| --- | --- | --- |
+| `window_scope_test` | 1 framework error | **0 framework errors, passes** |
+| `inherited_theme_test` | 6 framework errors | **1 framework error** (null-context, since resolved) |
 | `inherited_widget_test` | 5 framework errors | **1 framework error** (null-context, since resolved) |
 
 **Plan E2 (resolved):** The two residual gii failures
@@ -3829,7 +3835,7 @@ plus auto-wrapping interpreted `Callable` args via the new
 literal satisfies the native typed function parameter
 (`VoidCallback`, `ValueChanged<T>`, etc.).
 
-**Symptom (was)**
+#### Symptom (was)
 
 A script that declares its own `StatefulWidget` + `State<T>`
 subclass and mutates fields inside `setState` saw no UI updates.
@@ -3871,7 +3877,7 @@ class _CounterState extends State<Counter> {
 }
 ```
 
-**Root cause (was) — intentional Bug-45 narrowing**
+#### Root cause (was) — intentional Bug-45 narrowing
 
 `tom_d4rt/lib/src/d4rt_runtime_registrations.dart` (and the
 mirror in `tom_d4rt_ast`) creates a native `_InterpretedState`
@@ -3907,7 +3913,6 @@ restored it.
 
 ---
 
-
 ### [X] Fixed (GEN-111) — classic `for (var i = ...; ...; ...)` loop variable shared across iterations; closures created in the body capture one slot
 
 **Resolution:** `_executeClassicFor` and the collection-`for`
@@ -3933,7 +3938,7 @@ interpreter (`tom_d4rt`) and its AST-driven mirror (`tom_d4rt_ast`),
 so it affects every Flutter demo / test script that builds a widget
 list with classic-for and per-element callbacks.
 
-**Symptom**
+#### Symptom
 
 A widget tree built with a collection-`for` that creates per-element
 callbacks captures the *same* loop variable across every iteration.
@@ -3959,7 +3964,7 @@ Column(
 
 The Sudoku sample symptom presented as:
 
-```
+```text
 Runtime Error: Index out of range: 9
   at _enter → _given[r][c]   (r = c = 9 after the cell-tap loop ran)
 ```
@@ -3970,7 +3975,7 @@ eagerly while `r`/`c` still hold the per-iteration value. Only the
 `onTap` closure misbehaved — it reads `r`/`c` later, by which point
 they have been incremented past the loop bound.
 
-**Root cause**
+#### Root cause
 
 Standard Dart specifies that `for (var i = ...; ...; ...)` allocates a
 *fresh* binding for `i` per iteration: every closure created in the
@@ -3979,7 +3984,7 @@ single hoisted slot in the enclosing scope and just mutates it via
 `i++`, so all closures alias the same variable. Once the loop exits,
 `i` holds its post-condition value and every closure reads it.
 
-**Likely site to patch**
+#### Likely site to patch
 
 - `tom_d4rt/lib/src/interpreter_visitor.dart`: the `ForStatement` /
   `ForPartsWithDeclarations` (classic three-clause form) and the
@@ -4004,7 +4009,7 @@ existing test scripts use eager bodies in for-each, which masks it,
 so this may already be correct in some paths — worth verifying as
 part of the fix.
 
-**Scope check (what's affected vs. not)**
+#### Scope check (what's affected vs. not)
 
 - **Affected:** loop bodies that *create a closure* — `onTap`,
   `onPressed`, `onChanged`, `builder:` callbacks, anonymous
@@ -4016,7 +4021,7 @@ part of the fix.
   variable is read with its current value and produces the right
   result.
 
-**Workaround (until fixed)**
+#### Workaround (until fixed)
 
 Replace closure-creating `for` loops in scripts with
 `List.generate(n, (i) { … return Widget(onTap: () => f(i)); })`.
@@ -4028,7 +4033,7 @@ as parameters. Applied to
 `keypad.dart` (1..9 digit buttons) — both files comment the reason
 inline.
 
-**Verification plan after fix**
+#### Verification plan after fix
 
 1. Add a regression test under `tom_d4rt_flutter_ast/test/.../send_ast_via_http_scripts/`:
    build three `ElevatedButton`s with
@@ -4088,9 +4093,9 @@ the tester case advances the FakeTimer via repeated
 accumulates. Before the fix, the Stop tap threw
 `Undefined property or method 'cancel' on FakeTimer`.
 
-**Symptom (was)**
+#### Symptom (was)
 
-```
+```text
 ══╡ EXCEPTION CAUGHT BY GESTURE ╞════════════════════════════════
 The following RuntimeD4rtException was thrown while handling a gesture:
 Runtime Error: Undefined property or method 'cancel' on FakeTimer.
@@ -4102,7 +4107,7 @@ Same shape would have appeared for any other `Timer` method
 (`isActive`, `tick`, …) called from a script when the underlying
 instance came out of `flutter_test`'s fake-async machinery.
 
-**Lesson — bridge audit needed**
+#### Lesson — bridge audit needed
 
 A bridge without `isAssignable` only matches when the value's
 `runtimeType` *exactly* equals `nativeType`. Any time the runtime
@@ -4146,7 +4151,7 @@ produce the same runtimeType (`ValueKey<String>`) and compare
 finding the in-tree InkWell whose key the script set as
 `ValueKey('cell-$id')`.
 
-**Symptom (was)**
+#### Symptom (was)
 
 A script call like `ValueKey('cell-$id')` produced
 `ValueKey<dynamic>` (printed as `ValueKey<Object?>`), so
@@ -4177,7 +4182,7 @@ the `tic_tac_toe` sample app. The same-shape symptom recurs for any
 where Dart-the-language would infer T from the static type of the
 argument.
 
-**Symptom**
+#### Symptom
 
 A script call like
 
@@ -4205,7 +4210,7 @@ instead. Two observable consequences:
    sample renders headlines as a plain `Text` instead of via
    AnimatedSwitcher.
 
-**Root cause (hypothesis)**
+#### Root cause (hypothesis)
 
 `tom_d4rt/lib/src/bridges/flutter_relaxers.b.dart:_rc2ValueKey`
 dispatches on `typeArgs!.first.name`:
@@ -4239,7 +4244,7 @@ infers `ValueKey<String>` and exposes that type on the
 Either way, the analyzer's inferred argument-type isn't reaching
 the constructor factory. Investigation TBD.
 
-**Approach**
+#### Approach
 
 When `visitInstanceCreationExpression` builds its `typeArgs` list,
 fall back to the argument's static type (from the analyzer's
@@ -4247,7 +4252,7 @@ fall back to the argument's static type (from the analyzer's
 when the script supplied no explicit type arguments. Mirror in
 `tom_d4rt_ast`.
 
-**Workaround (until fixed)**
+#### Workaround (until fixed)
 
 Write the type argument explicitly: `ValueKey<String>('foo')`,
 `Set<int>{}`, `Map<String, int>{}`. The interpreter's relaxers
@@ -4262,13 +4267,13 @@ in **both** twins simultaneously.
 **Fixed:** 2026-09-06 in `tom_d4rt` 1.53.0 / `tom_d4rt_ast` 0.42.0, under
 scc46. Resolution and the escalation story are at the end of this entry.
 
-**Symptom**
+#### Symptom
 
 `widgets/widget_inspector_service_extensions_test.dart` raises 8 identical
 runtime errors per run (captured as framework errors — the test still
 *passes*, so this never surfaced as a failure):
 
-```
+```text
 Runtime Error: A value of type 'List<Widget>' can't be returned from the
 function '_membersOf' because it has a return type of
 'List<WidgetInspectorServiceExtensions>'.
@@ -4277,7 +4282,7 @@ function '_membersOf' because it has a return type of
 The declared return type resolves correctly; the *value's* applied type is
 computed wrongly as `List<Widget>`.
 
-**Root cause**
+#### Root cause
 
 `Environment.getRuntimeType` has a branch for `BridgedEnumValue` but **none
 for a still-native `Enum` value**, so a native bridged-enum value falls
@@ -4304,7 +4309,7 @@ cluster is a concrete, reproducible instance of it.
 registered bridge name is mistyped wherever `getRuntimeType` is consulted —
 applied-generic return checks are simply where it became visible.
 
-**Fix**
+#### Fix
 
 Resolve a native enum to its bridged enum *before* the `toBridgedClass`
 fallback, using the lookup that already exists:
@@ -4322,7 +4327,7 @@ with no longest-prefix preference — unlike PASS A, which uses
 `_longestNativeNamePrefixMatch` for exactly this reason. PASS B should
 prefer the longest match too.
 
-**Mirror sites (fix must land in both)**
+#### Mirror sites (fix must land in both)
 
 | Symbol | `tom_d4rt` (`lib/src/`) | `tom_d4rt_ast` (`lib/src/runtime/`) |
 | ------ | ----------------------- | ----------------------------------- |
@@ -4335,7 +4340,7 @@ prefer the longest match too.
 | `_appliedValueType` | `interpreter_visitor.dart:10619` | `interpreter_visitor.dart:8216` |
 | `_homogeneousElementType` | `interpreter_visitor.dart:10652` | `interpreter_visitor.dart:8249` |
 
-**Representative script**
+#### Representative script
 
 `test/tom_d4rt_flutter_ast_app/test/send_ast_via_http_scripts/widgets/widget_inspector_service_extensions_test.dart`
 
@@ -4468,12 +4473,12 @@ still unmeasured is the FULL corpus, which holds the 4 failing files the
 verification below names, so the cluster stays open until a full run at a
 published fix (sce160) says otherwise.
 
-**Symptom**
+#### Symptom
 
 Passing a script-declared closure to a parameter whose type is a Flutter
 function typedef throws:
 
-```
+```text
 type 'dynamic Function()'        is not a subtype of type 'VoidCallback?' of 'onPressed'
 type 'dynamic Function(dynamic)' is not a subtype of type 'ValueChanged'  of 'onChanged'
 type 'dynamic Function(double)'  is not a subtype of type 'ValueChanged'  of 'onChanged'
@@ -4495,7 +4500,7 @@ failing them — the widget under test still builds, so the corpus reports
 | `dynamic Function()` vs `VoidCallback` of `onPressed` | 11 |
 | remainder (`onCycle`, `onEvent`, `onSelected`, nullable variants, …) | ~41 |
 
-**Root cause**
+#### Root cause
 
 A function typedef has no bridgeable class, so the module loader registers it
 as a `BridgedClass` carrying `Function` as its native type and the *typedef's*
@@ -4525,7 +4530,7 @@ of callbacks: it skips structural annotations (`int Function(String)`) and
 exempts a declared `Function` by name at line 421. A bridged typedef defeats
 both — it is a structural type wearing a nominal name.
 
-**Fix**
+#### Fix
 
 Identify the bridge by its native type rather than by its spelling, at the
 end of `FunctionRuntimeType.isSubtypeOf`:
@@ -4552,7 +4557,7 @@ one; filed separately as **scd137** rather than smuggled in here. Until then
 the posture stays the documented one at `callable.dart:381-384`: be permissive
 rather than reject working callbacks.
 
-**Mirror sites (fix must land in both)**
+#### Mirror sites (fix must land in both)
 
 | Symbol | `tom_d4rt` (`lib/src/`) | `tom_d4rt_ast` (`lib/src/runtime/`) |
 | ------ | ----------------------- | ----------------------------------- |
@@ -4560,7 +4565,7 @@ rather than reject working callbacks.
 | typedef → `BridgedClass` registration | `module_loader.dart:541` | `ast_module_loader.dart:497` |
 | `_checkArgumentType` | `callable.dart` | `callable.dart:437` |
 
-**Representative script**
+#### Representative script
 
 `test/tom_d4rt_flutter_ast_app/test/send_ast_via_http_scripts/material/end_drawer_button_test.dart:674`
 — `required VoidCallback? onPressed,` on a script-declared widget.
@@ -4599,13 +4604,13 @@ dropped.** The affected scripts pass; the corpus does not gate on
 `frameworkErrors`, so the count that would have rated this cluster is the one
 that says nothing about it.
 
-**Symptom**
+#### Symptom
 
 A script declares a subclass of a bridged Flutter class and passes it into
 framework machinery that hands it back through native code. On the way back
 the interpreted identity is gone and only the bridged base remains:
 
-```
+```text
 type 'Intent'                             is not a subtype of type '_GreetIntent' of 'intent'
 type 'TwoDimensionalChildBuilderDelegate' is not a subtype of type '_TwoDMgrCountingDelegate' of 'delegate'
 type 'RenderTwoDimensionalViewport'       is not a subtype of type '_TwoDSSRenderViewport' of 'renderObject'
@@ -4617,7 +4622,7 @@ Nine of the fourteen are `Intent` subclasses, across seven distinct classes
 `ThemeReadIntent`, `TreeClimbIntent`, `ShowInfoIntent`); the remaining five
 are the `TwoDimensional*` and `ThemeExtension` cases above.
 
-**Root cause — MEASURED 2026-09-14, and not what the hypothesis said**
+#### Root cause — MEASURED 2026-09-14, and not what the hypothesis said
 
 The canonical shape is `widgets/actions_test.dart:37-43`:
 
@@ -4787,7 +4792,7 @@ precisely, by producing this entry's signature.
 rely on.** A fifth shape exists — a script's own `StatelessWidget` subclass,
 which is about as general a bridged base as Flutter has:
 
-```
+```text
 type 'StatelessWidget' is not a subtype of type '_A11yNote'
 type 'StatelessWidget' is not a subtype of type '_MatrixRow'
 ```
@@ -4822,7 +4827,7 @@ assertion.
 At the working tree the scalar shapes above all bind — scd119 and scd138
 work — and the COLLECTION form does not:
 
-```
+```text
 type 'List<StatelessWidget>' is not a subtype of type 'List<_A11yNote>' of 'notes'
 ```
 
@@ -4845,9 +4850,9 @@ controls green either way.
 **Measured in the corpus, at the tree, with an ablation control:**
 
 | `flutter_extended_20` | wall | result | `List<StatelessWidget> → List<_VemBullet>` |
-| --------------------- | ---- | ------ | ----------------------------------------: |
-| tree, retry ABLATED   | 3:27 | `+69 -1` | **1** |
-| tree, retry present   | 3:03 | `+69 -1` | **0** |
+| --- | --- | --- | ---: |
+| tree, retry ABLATED | 3:27 | `+69 -1` | **1** |
+| tree, retry present | 3:03 | `+69 -1` | **0** |
 
 The single failure is the same `TimeoutException` in both and is transport, not
 type. `flutter_extended_23` — the file sce161 was filed from — goes to `+45 ~1`
@@ -4948,7 +4953,9 @@ The resolved-version table is DERIVED, not typed. Every run's `metrics.txt`
 opens with an attribution header naming what the twin and its companion app
 resolved, and
 
-    dart run tool/verification_row.dart testlog/<ast run> ../tom_d4rt_flutter/testlog/<source run>
+```bash
+dart run tool/verification_row.dart testlog/<ast run> ../tom_d4rt_flutter/testlog/<source run>
+```
 
 prints the table ready to paste, in this document's row order. It refuses a
 folder with no header or a failed one rather than printing an empty row, and
@@ -5589,7 +5596,7 @@ regenerated against 3.47's file layout.
 **Before publishing**, the same trees ran path-resolved on Flutter 3.47.9 (not
 recordable). The first pass gave 927/1/0 in the AST twin and 926/1/1 in the
 source twin: `services/spell_check_service_test.dart` raised a framework error
-("expected Future<List<SuggestionSpan>?>, got Future<Object?>"). Bisected, it
+("expected `Future<List<SuggestionSpan>?>`, got `Future<Object?>`"). Bisected, it
 reproduces with the published analyzer-10 `tom_d4rt` 1.229.0 on the same
 bridges - Flutter 3.47 now calls the script's `SpellCheckService` from the text
 field it configures, and a proxy could not hand back an interpreted async
@@ -5886,10 +5893,12 @@ for, and it is owed for this change specifically.
 `tom_d4rt_flutter_ast` received at generator 1.26.0 in the 2026-09-14 run and
 the source twin never did:
 
-    'StringCharacters'      -> 'StringCharacters@String'
-    'HtmlElementViewImpl'   -> 'HtmlElementViewImpl@HtmlElementView'
-    extDef.name ?? '<unnamed>@${extDef.onTypeName}'
-      -> '${extDef.name ?? '<unnamed>'}@${extDef.onTypeName}'
+```text
+'StringCharacters'      -> 'StringCharacters@String'
+'HtmlElementViewImpl'   -> 'HtmlElementViewImpl@HtmlElementView'
+extDef.name ?? '<unnamed>@${extDef.onTypeName}'
+  -> '${extDef.name ?? '<unnamed>'}@${extDef.onTypeName}'
+```
 
 A named extension was keyed by its bare name, so two extensions of the same
 name on different target types collided. Sixteen changed lines across the
@@ -5929,9 +5938,11 @@ one skip is `flutter_base_15`'s, unchanged.
 **One file had to be re-run, and it was infrastructure, not a result.**
 `flutter_base_01` reported `exit=1 +0 -1` inside the sweep with
 
-    error: accessing build database … XCBuildData/build.db: database is
-    locked  Possibly there are two concurrent builds running in the same
-    filesystem location
+```text
+error: accessing build database … XCBuildData/build.db: database is
+locked  Possibly there are two concurrent builds running in the same
+filesystem location
+```
 
 — the companion app never came up, so no script executed. Re-run alone on a
 quiet host it gives `+71`, the baseline figure, which is what the 927 above
@@ -6009,7 +6020,7 @@ the bad one.
 failures, in both twins, carries the GEN-125 signature — a script closure
 refused against a bridged function typedef:
 
-```
+```text
 type 'dynamic Function()'        is not a subtype of type 'VoidCallback?' of 'onPressed'
 type 'dynamic Function(dynamic)' is not a subtype of type 'ValueChanged'  of 'onChanged'
 type 'dynamic Function(double)'  is not a subtype of type 'ValueChanged'  of 'onChanged'

@@ -1133,7 +1133,10 @@ void main() {
       var withFix = 0;
       for (final cluster in parseOpenClusterBodies(lines)) {
         final hasFix = cluster.body.any(
-          (l) => RegExp(r'^\*\*Fix(\*\*|:)').hasMatch(l.trimLeft()),
+          // A `#### Fix` heading, or a `**Fix:**` field.
+          (l) => RegExp(
+            r'^(#{4,6} Fix\b|\*\*Fix(\*\*|:))',
+          ).hasMatch(l.trimLeft()),
         );
         if (!hasFix) continue;
         withFix++;
@@ -1157,7 +1160,7 @@ void main() {
         withFix,
         greaterThanOrEqualTo(1),
         reason:
-            'No open cluster carries a `**Fix**` section, so this test '
+            'No open cluster carries a `#### Fix` section, so this test '
             'asserted nothing. That may be legitimate — a cluster still '
             'under investigation has no fix to write down — but say so '
             'here rather than leaving a guard that cannot fail.',
