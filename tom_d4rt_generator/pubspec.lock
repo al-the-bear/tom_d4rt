@@ -677,18 +677,18 @@ packages:
     dependency: "direct main"
     description:
       name: tom_analyzer_shared
-      sha256: "1b92b121dbf2d78552d805b8b82156d7d0b11431085edae04fa3f4813b752f5b"
+      sha256: "5b32a558c635f1e43413e5c722a9df8cd39a2d9ac0ec6268d52b32f81429484a"
       url: "https://pub.dev"
     source: hosted
-    version: "0.15.0"
+    version: "0.15.1"
   tom_build_base:
     dependency: "direct main"
     description:
       name: tom_build_base
-      sha256: "811fde357543147f9efe88f8a1f3c9e982e518ab920db65fe7e7d7b6c071fce1"
+      sha256: "3079c898e98095a6e94543a7fe6e9d7b96abc6f43956feb74945251bc535ab59"
       url: "https://pub.dev"
     source: hosted
-    version: "2.60.1"
+    version: "2.61.0"
   tom_d4rt:
     dependency: "direct main"
     description:
