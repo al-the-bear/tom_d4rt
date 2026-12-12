@@ -99,18 +99,10 @@ const Map<String, String> _referenceOnly = {
 /// blocker lifts — the guard then holds the release to the same standard as
 /// every other.
 const Map<String, String> _deferred = {
-  // Every release up to tom_d4rt 1.292.0 / tom_d4rt_ast 0.273.0 is covered by
+  // Every release up to tom_d4rt 1.294.0 / tom_d4rt_ast 0.275.0 is covered by
   // the post-publish full corpus recorded under `Verification runs` at that
-  // pair (cascextset1, objext1, 2026-12-12). An empty map is the normal
+  // pair (setbrace1, nullbrext1, 2026-12-12). An empty map is the normal
   // state; each entry is a debt with its reason, deleted when the run is made.
-  '0.275.0':
-      'nullbrext1: a member on a null receiver resolves to a bridged '
-      'extension on a nullable on-type. Certified by the post-publish full '
-      'corpus run in both twins that dofull1 (group d4rt_do) makes; this '
-      'entry goes with that run.',
-  '1.294.0':
-      'nullbrext1: the tom_d4rt twin of 0.275.0, deferred for the same '
-      'post-publish corpus run.',
 };
 
 List<int> _key(String v) => v.split('.').map(int.parse).toList();

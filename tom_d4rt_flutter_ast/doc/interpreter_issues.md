@@ -4983,13 +4983,68 @@ the newest covering the base corpus with `**Current base-corpus baseline.**`
 marker in the same edit; SCE255 in `test/interpreter_issues_doc_test.dart`
 fails when a marker is left on an older entry.
 
-### 2026-12-12 — BOTH corpora (full run), both twins, at tom_d4rt 1.292.0 / tom_d4rt_ast 0.273.0 / tom_d4rt_generator 1.78.0: cascade extension setters, extensions on Object, the most specific extension
+### 2026-12-12 — BOTH corpora (full run), both twins, at tom_d4rt 1.294.0 / tom_d4rt_ast 0.275.0 / tom_d4rt_generator 1.79.0: a Set from braces, bridged extensions on nullable on-types
 
 **Current full-corpus baseline.** The newest run of the full corpus; a new full
 run is compared against this one, and moves the marker.
 
 **Current base-corpus baseline.** The newest run of the base corpus; a new base
 run is compared against this one, and moves the marker.
+
+**Why this run exists.** Two changes were published together in `tom_d4rt`
+1.294.0 and `tom_d4rt_ast` 0.275.0 (1.293.0 / 0.274.0 were never published on
+their own), with `tom_d4rt_generator` 1.79.0, `tom_d4rt_flutter_ast` 0.18.7 and
+`tom_dcli_exec` 2.10.5 after them (group d4rt_do).
+
+- **setbrace1:** a `Set` declared from `{}` — a top-level, a static field, a
+  late variable or a parameter default — is a set. Before, the braces made an
+  empty map there.
+- **nullbrext1:** a bridged extension on a nullable on-type (`on Object?`,
+  `on String?`) applies to null, as an interpreted one does; its adapters take
+  an `Object?` target, and the generator writes `onTypeNullable: true` for such
+  an extension when the consumer resolves the new interpreters.
+
+The risk was a script relying on the old map, or on a null receiver missing a
+bridged extension. Four corpus scripts declare a `Set` from `{}` in code; one
+of them, `rendering/selection_edge_update_event_test.dart`, as a parameter
+default. No script declares an extension on a nullable type, `Object` or
+`dynamic`, and no bridge of either twin is an extension on a nullable on-type,
+so generator 1.79.0 leaves both twins' bridges byte-identical (checked before
+publishing: the AST twin's freshness gate, the source twin's regeneration).
+
+| Package | `tom_d4rt` | `tom_d4rt_ast` | `tom_d4rt_generator` |
+| ------- | ---------- | -------------- | -------------------- |
+| `tom_d4rt_flutter` | **1.294.0** | — | **1.79.0** |
+| `tom_d4rt_flutter/test/tom_d4rt_flutter_test_app` | **1.294.0** | — | — |
+| `tom_d4rt_flutter_ast` | **1.294.0** | **0.275.0** | **1.79.0** |
+| `tom_d4rt_flutter_ast/test/tom_d4rt_flutter_ast_app` | — | **0.275.0** | — |
+
+**Result.** `run_issue_analysis_tests.sh 20261212-2110-dofull1-post` in each
+twin, hosted, one twin at a time:
+
+| Twin | Run | files | base (17) | extended 01–24 | extended 25 | extended 26–27 | full |
+| ---- | --- | ----- | --------- | -------------- | ----------- | -------------- | ---- |
+| `tom_d4rt_flutter_ast` | `testlog_20261212-2110-dofull1-post` | 44 | 927 / 1 / 0 | 1239 / 2 / 0 | 12 / 0 / 0 | 17 / 0 / 0 | **2195 / 3 / 0** |
+| `tom_d4rt_flutter` | `testlog_20261212-2110-dofull1-post` | 44 | 927 / 1 / 0 | 1239 / 2 / 0 | 12 / 0 / 0 | 17 / 0 / 0 | **2195 / 3 / 0** |
+
+**Against the baselines.** Full and base corpus as in the 2026-12-12 full run
+below, file for file on its 44 files in both twins (every file's exit code and
+counts equal). The three skips are the platform skips of `flutter_base_15`,
+`flutter_extended_22` and `flutter_extended_23`, unchanged: no rising skip.
+Every file exits 0.
+
+**Framework errors** (SCE247 trailer):
+
+- `tom_d4rt_flutter_ast`: 0 framework error(s) in 0 of 2151 script(s); 0 refused callback(s)
+- `tom_d4rt_flutter`: 0 framework error(s) in 0 of 2151 script(s); 0 refused callback(s)
+
+**Shared-cause counts:** not a shared-cause claim; no failure is attributed to
+anything.
+
+### 2026-12-12 — BOTH corpora (full run), both twins, at tom_d4rt 1.292.0 / tom_d4rt_ast 0.273.0 / tom_d4rt_generator 1.78.0: cascade extension setters, extensions on Object, the most specific extension
+
+**Superseded as the full-corpus and base-corpus baseline** by the 2026-12-12
+run above (tom_d4rt 1.294.0 / tom_d4rt_ast 0.275.0, setbrace1 and nullbrext1).
 
 **Why this run exists.** Two name-resolution changes were published together
 in `tom_d4rt` 1.292.0 and `tom_d4rt_ast` 0.273.0; 1.291.0 / 0.272.0 were never
