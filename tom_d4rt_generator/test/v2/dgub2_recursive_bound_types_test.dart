@@ -16,6 +16,7 @@
 // `bool` — which is present ONLY when the config value reaches the generator.
 // Without the fix the assertion fails (defaults only, no `bool`).
 
+@Tags(['generation'])
 @TestOn('vm')
 library;
 

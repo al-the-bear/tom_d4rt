@@ -2,6 +2,7 @@
 ///
 /// Tests tool definition, executor construction, and command execution
 /// via the v2 ToolRunner/CommandExecutor framework.
+@Tags(['generation'])
 @TestOn('vm')
 library;
 

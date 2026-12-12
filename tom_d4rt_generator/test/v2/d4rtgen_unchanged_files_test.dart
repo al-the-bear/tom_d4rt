@@ -6,6 +6,9 @@
 // with a new timestamp, a working tree full of changes nobody made, which
 // tom_d4rt's release-hygiene guard read as library changes.
 
+@Tags(['generation'])
+library;
+
 import 'dart:io';
 
 import 'package:path/path.dart' as p;

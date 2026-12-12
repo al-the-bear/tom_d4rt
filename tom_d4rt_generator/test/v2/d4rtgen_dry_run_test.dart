@@ -10,6 +10,9 @@
 // this package's directory (the scanner refuses scan roots outside the
 // workspace), and assert on the tree itself: its snapshot before and after.
 
+@Tags(['generation'])
+library;
+
 import 'dart:io';
 
 import 'package:path/path.dart' as p;

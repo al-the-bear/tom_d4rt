@@ -34,6 +34,30 @@ final String _scriptCall =
     : '.bind(instance).call(visitor,';
 
 void main() {
+  test(
+    'PROXY-A2-11: this package resolves an interpreter with the entry hooks, '
+    'so PROXY-A2-05 / -09 assert the D4.enterInterpreted call shape '
+    '[2026-12-12]',
+    () {
+      // genproxygolden1 (user decision 2026-11-18): a proxy entering the run
+      // goes through D4.enterInterpreted. `_scriptCall` keeps the older form
+      // for interpreters below [entryInterpreterFloors]; this guard makes sure
+      // the goldens never fall back to it silently.
+      expect(
+        interpreterAtLeast(
+          Directory.current.path,
+          null,
+          entryInterpreterFloors,
+        ),
+        isTrue,
+      );
+      expect(
+        _scriptCall,
+        'D4.enterInterpreted(visitor, method.bind(instance),',
+      );
+    },
+  );
+
   group('A2 forwarding-proxy template (generateProxies)', () {
     late String generatedCode;
     late ProxyGenerationResult result;

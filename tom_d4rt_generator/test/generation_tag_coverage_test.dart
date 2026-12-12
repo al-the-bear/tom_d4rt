@@ -30,6 +30,10 @@ const _generatorEntryPoints = <String>[
   'checkBridgeFreshness',
   'previewGeneration',
   'D4rtTester(',
+  // genproxygolden1: the v2 `d4rtgen` tool runs the generator too.
+  'runD4rtgen(',
+  'createD4rtgenExecutors(',
+  'D4rtgenExecutor(',
 ];
 
 /// Every `*_test.dart` under `test/`, recursively.
