@@ -14,10 +14,9 @@ extension Kind<K, V> on Map<K, V> {
 }
 
 /// Binds `T` from `Box<T>` (the cases' script class) for [box]: an
-/// interpreted generic instance's type arguments. (A bridged extension on
-/// `Object` would be the natural form, but it does not apply to an
-/// interpreted instance yet: the todo
-/// objext1_algb-extension-on-object-interpreted-instances.)
+/// interpreted generic instance's type arguments. A function, so the binding
+/// is asked for exactly the argument given; a bridged extension on `Object`
+/// would hand its adapter the same receiver.
 String boxKind(Object box) => '${box.runtimeType}';
 
 /// A native `Map<dynamic, dynamic>`, as a bridge may return one.

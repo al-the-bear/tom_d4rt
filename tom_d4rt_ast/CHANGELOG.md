@@ -1,5 +1,38 @@
 # Changelog
 
+## 0.273.0
+
+### Fixed — an extension on Object applies to every value (objext1)
+
+`class Box {}  extension X on Object { String x() => 'x'; }` answered
+`Box().x()` with `Undefined property or method 'x'`: a script class's
+supertypes never name the bridged core Object, so an extension on `Object`,
+on `Object?` or on `dynamic` (interpreted, or bridged with
+`onTypeName: 'Object'`) never applied to a script instance. An extension on
+`Object` now applies to every non-null value, one on `Object?` or `dynamic` to
+every value.
+
+Measured with it and fixed in the same change:
+
+- **The first applying extension won.** With `extension on Object` declared
+  before `extension on int`, `3.x()` called the one on Object. Now the most
+  specific applying extension wins, as in Dart: one whose on-type is a subtype
+  of the other's, any other before one on Object. Of two where neither is more
+  specific (Dart reports an ambiguity) the first is kept.
+- **An extension method on null threw** `Cannot invoke method 'y' on null` for
+  every nullable on-type (`Object?`, `String?`); it is now called. An
+  extension on `dynamic` counts as nullable.
+- **A record's getter never reached an extension:** `(a: 1).g` threw
+  `Record has no field named 'g'`; an extension getter or method of that name
+  applies now.
+
+A bridged extension on a nullable on-type still does not apply to null: the
+generator writes the on-type's name without its `?`.
+
+Name resolution: yes — an extension on Object, Object? or dynamic resolves on
+script instances, enum values, records and null, and the most specific
+applying extension wins over the first declared.
+
 ## 0.272.0
 
 ### Fixed — a cascade assigns through an extension setter (cascextset1)

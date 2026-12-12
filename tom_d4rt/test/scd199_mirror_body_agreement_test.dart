@@ -439,7 +439,8 @@ const _divergentBodies = <String, Map<String, String>>{
     // GHISSUES56: 10cc3007 -> 13f71145, both trees keep a getter and a setter of one name apart alike.
     // GHISSUES77: 13f71145 -> 436ca0b5, both trees changed alike (collection bases, statics through an instance, async extension methods, field Set literals).
     // GHISSUES91: 436ca0b5 -> 48e164f1, both trees record the declaring library's environment on the extension alike.
-    'InterpreterVisitor.visitExtensionDeclaration': '48e164f1',
+    // OBJEXT1: 48e164f1 -> 1e9a1177, both trees resolve `on dynamic` to the core Object and mark it nullable alike.
+    'InterpreterVisitor.visitExtensionDeclaration': '1e9a1177',
     // GHISSUES49: the receiver-type helpers; the analyzer's non-nullable
     // names (`name.lexeme`, `fields.variables`) against the mirror model's
     // nullable ones (`name?.name`, `fields?.variables`).
@@ -483,7 +484,8 @@ const _divergentBodies = <String, Map<String, String>>{
     // its receiver and start a call's type arguments from the static-facts
     // hook alike.
     // GHISSUES71: 88671abb -> 5cf0c6b5, both trees let a deferred library's not-loaded error through alike.
-    'InterpreterVisitor.visitMethodInvocation': 'b366ae13',
+    // OBJEXT1: b366ae13 -> 6a373d1d, both trees reach a nullable extension method on a null receiver alike.
+    'InterpreterVisitor.visitMethodInvocation': '6a373d1d',
     // GHISSUES70 (GitHub #18, option B2): the static-facts hooks. tom_d4rt_ast
     // reads a resolved bundle's facts attached to the node; tom_d4rt runs
     // source, has no facts, and returns null. Every caller is shared.

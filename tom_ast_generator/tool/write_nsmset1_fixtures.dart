@@ -15,7 +15,6 @@ import 'dart:io';
 
 import 'package:path/path.dart' as p;
 import 'package:tom_ast_generator/tom_ast_generator.dart';
-import 'package:tom_d4rt_ast/runtime.dart' show AstBundle;
 
 const _entry = 'package:p/cases.dart';
 const _sentinel = 'package:p/sentinel.dart';

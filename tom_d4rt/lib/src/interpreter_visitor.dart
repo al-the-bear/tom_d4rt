@@ -1932,6 +1932,9 @@ class InterpreterVisitor extends GeneralizingAstVisitor<Object?> {
         if (record.namedFields.containsKey(memberName)) {
           return record.namedFields[memberName];
         } else {
+          // objext1: an extension getter or method applying to the record.
+          final viaExtension = _extensionPropertyGet(record, memberName);
+          if (!identical(viaExtension, _noOverride)) return viaExtension;
           throw RuntimeD4rtException.resolutionFailure(
             "Record has no field named '$memberName'. Available fields: ${record.namedFields.keys.join(', ')}",
           );
@@ -2032,7 +2035,7 @@ class InterpreterVisitor extends GeneralizingAstVisitor<Object?> {
       }
       // ghissues77: an extension on a function type (package collection's
       // `extension ComparatorExtension<T> on Comparator<T>`).
-      final viaExtension = _extensionGetOnFunction(prefixValue, memberName);
+      final viaExtension = _extensionPropertyGet(prefixValue, memberName);
       if (!identical(viaExtension, _noOverride)) return viaExtension;
       throw RuntimeD4rtException.resolutionFailure(
         "Cannot access property '$memberName' on function. Functions only support 'hashCode', 'runtimeType', and 'toString'.",
@@ -4895,6 +4898,10 @@ class InterpreterVisitor extends GeneralizingAstVisitor<Object?> {
               argumentsResult as (List<Object?>, Map<String, Object?>);
           return objectMember.call(this, positionalArgs, namedArgs);
         }
+        // objext1: an extension method on a nullable type (`Object?`,
+        // `String?`, `dynamic`) applies to null.
+        final viaExtension = _invokeExtensionMethodOnNull(node, methodName);
+        if (!identical(viaExtension, _noOverride)) return viaExtension;
         throw RuntimeD4rtException(
           "Cannot invoke method '$methodName' on null. Use '?.' for null-aware method invocation.",
         );
@@ -7300,6 +7307,9 @@ class InterpreterVisitor extends GeneralizingAstVisitor<Object?> {
         if (record.namedFields.containsKey(propertyName)) {
           return record.namedFields[propertyName];
         } else {
+          // objext1: an extension getter or method applying to the record.
+          final viaExtension = _extensionPropertyGet(record, propertyName);
+          if (!identical(viaExtension, _noOverride)) return viaExtension;
           throw RuntimeD4rtException.resolutionFailure(
             "Record has no field named '$propertyName'. Available fields: ${record.namedFields.keys.join(', ')}",
           );
@@ -15380,8 +15390,8 @@ class InterpreterVisitor extends GeneralizingAstVisitor<Object?> {
 
   /// ghissues77: `f.name` for a function [target] through an extension's
   /// getter (called) or method (its tear-off); [_noOverride] when no
-  /// extension declares [name] for it.
-  Object? _extensionGetOnFunction(Callable target, String name) {
+  /// extension declares [name] for it. objext1: a record [target] too.
+  Object? _extensionPropertyGet(Object target, String name) {
     final Callable? member;
     try {
       member = environment.findExtensionMember(target, name);
@@ -15473,6 +15483,37 @@ class InterpreterVisitor extends GeneralizingAstVisitor<Object?> {
   Object? _callExtensionMember(Callable member, List<Object?> arguments) {
     try {
       return member.call(this, arguments, {});
+    } on ReturnException catch (e) {
+      return e.value;
+    }
+  }
+
+  /// objext1: `receiver.name(args)` on a null receiver through the extension
+  /// method [name] of a nullable on-type; [_noOverride] when none applies.
+  Object? _invokeExtensionMethodOnNull(MethodInvocation node, String name) {
+    _noteOperatorReceiver(null, node.target, node);
+    final method = environment.findExtensionMember(null, name, visitor: this);
+    if (method is! ExtensionMemberCallable ||
+        method.isOperator ||
+        method.isGetter ||
+        method.isSetter) {
+      return _noOverride;
+    }
+    final evaluated = _evaluateArgumentsAsync(node.argumentList);
+    if (evaluated is AsyncSuspensionRequest) return evaluated;
+    final (positionalArgs, namedArgs) =
+        evaluated as (List<Object?>, Map<String, Object?>);
+    final typeArgsNode = node.typeArguments;
+    final typeArguments = typeArgsNode != null
+        ? typeArgsNode.arguments.map(_resolveTypeArgument).toList()
+        : _staticTypeArgumentsOf(node);
+    try {
+      return method.call(
+        this,
+        [null, ...positionalArgs],
+        namedArgs,
+        typeArguments,
+      );
     } on ReturnException catch (e) {
       return e.value;
     }
@@ -18132,7 +18173,8 @@ class InterpreterVisitor extends GeneralizingAstVisitor<Object?> {
     bool isOnNullableType = false; // G-DOV-10/11: Track nullable on-type
     if (onTypeNode is NamedType) {
       onTypeName = onTypeNode.name.lexeme;
-      isOnNullableType = onTypeNode.question != null; // Check for 'T?' syntax
+      // Check for 'T?' syntax. objext1: `dynamic` holds null too.
+      isOnNullableType = onTypeNode.question != null || onTypeName == 'dynamic';
     } else {
       Logger.warn(
         "[visitExtensionDeclaration] Unsupported 'on' type node for resolution: ${onTypeNode.runtimeType}. Skipping extension.",
@@ -18149,7 +18191,12 @@ class InterpreterVisitor extends GeneralizingAstVisitor<Object?> {
         final typeValue = environment.get(onTypeLookupName);
 
         // Handle Resolution of Native/Bridged Types
-        if (typeValue is RuntimeType) {
+        if (typeValue is NativeFunction && typeValue.name == 'dynamic') {
+          // objext1: `on dynamic` is on the core Object (and nullable), so it
+          // applies to every value; the `dynamic` marker function is a
+          // RuntimeType no value is a subtype of.
+          onRuntimeType = _getBridgedClassForNativeType('dynamic') ?? typeValue;
+        } else if (typeValue is RuntimeType) {
           // Standard case: Found an InterpretedClass/Mixin or existing BridgedClass
           onRuntimeType = typeValue;
           if (Logger.isDebug) {

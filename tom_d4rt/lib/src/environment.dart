@@ -2377,60 +2377,45 @@ class Environment {
     if (preferred != null) return preferred;
     final targetType = getRuntimeType(target); // Helper to get RuntimeType
     if (targetType == null) return null;
-    // Search current environment and enclosing ones
+    // objext1: every applying extension is a candidate and the most specific
+    // one wins, as in Dart (`extension on Object` declared before `extension
+    // on int` no longer answers `3.x()`). The member is looked up first: most
+    // extensions do not declare [name], and that miss is the cheap test.
     // ghissues47: the extensions of a prefixed import apply too.
+    final best = _MostSpecificExtension();
     for (final current in _extensionScopes()) {
-      // Check unnamed extensions. One whose `on` type is not resolved yet
-      // (declared in a library still loading, GitHub #9) applies to nothing.
+      // Unnamed extensions. One whose `on` type is not resolved yet (declared
+      // in a library still loading, GitHub #9) applies to nothing.
       for (final ext in current._unnamedExtensions) {
         if (!ext.hasOnType) continue;
+        final member = lookup(ext);
+        if (member == null) continue;
         if (_matchesExtensionType(targetType, ext.onType, value: target)) {
-          final member = lookup(ext);
-          if (member != null) {
-            if (Logger.isDebug) {
-              Logger.debug(
-                " [Environment] Found extension member '$name' in unnamed ext on ${ext.onType.name}",
-              );
-            }
-            // Need to bind 'target' to the call somehow.
-            // This will likely require returning a bound callable or modifying the call site.
-            return member; // Return the raw callable for now
-          }
+          best.offer(ext, member);
         }
       }
-      // Check named extensions (stored as values)
+      // Named extensions (stored as values).
       for (final value in current._values.values) {
-        if (value is InterpretedExtension && value.hasOnType) {
-          if (_matchesExtensionType(targetType, value.onType, value: target)) {
-            final member = lookup(value);
-            if (member != null) {
-              if (Logger.isDebug) {
-                Logger.debug(
-                  "[Environment] Found extension member '$name' in named ext '${value.name}' on ${value.onType.name}",
-                );
-              }
-              return member; // Return the raw callable
-            }
-          } else if (targetType is NativeFunction &&
-              visitor != null &&
-              value.onType is NativeFunction) {
-            final valueType = value.onType as NativeFunction;
-            if (valueType.name == targetType.name) {
-              final member = lookup(value);
-              if (member != null) {
-                if (Logger.isDebug) {
-                  Logger.debug(
-                    "[Environment] Found extension member '$name' in named ext '${value.name}' on ${value.onType.name}",
-                  );
-                }
-                return member; // Return the raw callable
-              }
-            }
-          }
+        if (value is! InterpretedExtension || !value.hasOnType) continue;
+        final member = lookup(value);
+        if (member == null) continue;
+        if (_matchesExtensionType(targetType, value.onType, value: target)) {
+          best.offer(value, member);
+        } else if (targetType is NativeFunction &&
+            visitor != null &&
+            value.onType is NativeFunction &&
+            (value.onType as NativeFunction).name == targetType.name) {
+          best.offer(value, member);
         }
       }
     }
-    return null; // Not found
+    if (Logger.isDebug && best.extension != null) {
+      Logger.debug(
+        "[Environment] Found extension member '$name' in ext "
+        "'${best.extension!.name ?? '<unnamed>'}' on ${best.extension!.onType.name}",
+      );
+    }
+    return best.member;
   }
 
   /// The scopes whose extensions apply here, nearest first: this environment
@@ -2484,40 +2469,26 @@ class Environment {
   Callable? _findNullableExtensionMember(String name, {bool setter = false}) {
     Callable? lookup(InterpretedExtension extension) =>
         _visibleExtensionMember(extension, name, setter: setter);
+    // objext1: the most specific applying extension wins, as for a value.
     // ghissues47: the extensions of a prefixed import apply too.
+    final best = _MostSpecificExtension();
     for (final current in _extensionScopes()) {
-      // Check unnamed extensions with nullable on-type
       for (final ext in current._unnamedExtensions) {
-        if (ext.isOnNullableType && ext.hasOnType) {
-          final member = lookup(ext);
-          if (member != null) {
-            if (Logger.isDebug) {
-              Logger.debug(
-                "[Environment] Found nullable extension member '$name' in unnamed ext on ${ext.onType.name}?",
-              );
-            }
-            return member;
-          }
-        }
+        if (!ext.isOnNullableType || !ext.hasOnType) continue;
+        final member = lookup(ext);
+        if (member != null) best.offer(ext, member);
       }
-      // Check named extensions with nullable on-type
       for (final value in current._values.values) {
-        if (value is InterpretedExtension &&
-            value.isOnNullableType &&
-            value.hasOnType) {
-          final member = lookup(value);
-          if (member != null) {
-            if (Logger.isDebug) {
-              Logger.debug(
-                "[Environment] Found nullable extension member '$name' in named ext '${value.name}' on ${value.onType.name}?",
-              );
-            }
-            return member;
-          }
+        if (value is! InterpretedExtension ||
+            !value.isOnNullableType ||
+            !value.hasOnType) {
+          continue;
         }
+        final member = lookup(value);
+        if (member != null) best.offer(value, member);
       }
     }
-    return null;
+    return best.member;
   }
 
   /// Checks if a target type matches an extension's `on` type.
@@ -2530,6 +2501,12 @@ class Environment {
     RuntimeType extensionOnType, {
     Object? value,
   }) {
+    // objext1: an extension on Object (or on `dynamic`, which resolves to
+    // the core Object) applies to every non-null value - a script class's
+    // supertypes never name the bridged Object, so the subtype check below
+    // refused every script instance.
+    if (isCoreObjectType(extensionOnType)) return true;
+
     // First try the normal subtype check. Pass the value through so types
     // that need a runtime hierarchy probe (e.g. BridgedEnum.isSubtypeOf
     // checking the underlying native enum against an interface like
@@ -2554,6 +2531,15 @@ class Environment {
     }
 
     return false;
+  }
+
+  /// objext1: whether [type] is the core Object - an extension's on-type
+  /// `Object`, `Object?` or `dynamic` - which every value is a subtype of.
+  static bool isCoreObjectType(RuntimeType type) {
+    while (type is AppliedRuntimeType) {
+      type = type.baseType;
+    }
+    return type is BridgedClass && type.nativeType == Object;
   }
 
   /// Whether [a] and [b] are the same declaration once type arguments are
@@ -3327,5 +3313,30 @@ class _UnprefixedImport {
       _qualifiersFrom = size;
     }
     return qualifiers.contains(qualifier);
+  }
+}
+
+/// objext1: the most specific of the extensions that apply to a receiver and
+/// declare the member looked up, as Dart picks it: one whose on-type is a
+/// subtype of the other's wins, an extension on the core Object loses to any
+/// other. Of two where neither is more specific (Dart reports an ambiguity)
+/// the first offered is kept.
+class _MostSpecificExtension {
+  InterpretedExtension? extension;
+  Callable? member;
+
+  void offer(InterpretedExtension candidate, Callable candidateMember) {
+    final current = extension;
+    if (current == null || _isMoreSpecific(candidate.onType, current.onType)) {
+      extension = candidate;
+      member = candidateMember;
+    }
+  }
+
+  static bool _isMoreSpecific(RuntimeType a, RuntimeType b) {
+    final aTop = Environment.isCoreObjectType(a);
+    final bTop = Environment.isCoreObjectType(b);
+    if (aTop || bTop) return bTop && !aTop;
+    return a.isSubtypeOf(b) && !b.isSubtypeOf(a);
   }
 }
