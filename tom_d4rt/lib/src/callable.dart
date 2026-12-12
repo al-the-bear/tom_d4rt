@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:collection';
 import 'package:analyzer/dart/ast/ast.dart' hide TypeParameter;
 import 'package:analyzer/dart/ast/token.dart';
 import 'package:tom_d4rt/d4rt.dart';
@@ -1207,7 +1208,12 @@ class InterpretedFunction implements Callable {
             try {
               // Default values evaluated in the *calling* scope (closure of the function)
               visitor.environment = _closure;
-              valueToDefine = defaultValueExpr.accept<Object?>(visitor);
+              // setbrace1: a default binds like a field initializer - an
+              // int to a `double` widens, an empty `{}` to a `Set` is a set.
+              valueToDefine = ResolvedBinding.fieldValue(
+                actualParam.type,
+                defaultValueExpr.accept<Object?>(visitor),
+              );
             } finally {
               visitor.environment = previousVisitorEnv;
             }
@@ -7483,17 +7489,25 @@ class ResolvedBinding {
   /// `final Set<E> translationsLoading = {};` was a map).
   static Object? fieldValue(TypeAnnotation? type, Object? value) {
     if (declaresDouble(type)) return widen('double', value);
-    if (type is NamedType &&
-        type.name.lexeme == 'Set' &&
-        value is Map &&
-        value.isEmpty) {
-      return <Object?>{};
-    }
+    if (declaresSet(type)) return emptyBraceAsSet(value);
     return value;
   }
 
   static bool declaresDouble(TypeAnnotation? type) =>
       type is NamedType && type.name.lexeme == 'double';
+
+  /// setbrace1: whether [type] is written `Set` / `Set<E>` / `Set?` - a
+  /// binding whose empty `{}` is a set ([emptyBraceAsSet]).
+  static bool declaresSet(TypeAnnotation? type) =>
+      type is NamedType && type.name.lexeme == 'Set';
+
+  /// SCE103: `{}` evaluates to an empty Map (the interpreter has no context
+  /// type); bound to a declared `Set` it is an empty set, unmodifiable when
+  /// the literal was `const {}` (setbrace1). Any other value is unchanged.
+  static Object? emptyBraceAsSet(Object? value) {
+    if (value is! Map || value.isNotEmpty) return value;
+    return value is UnmodifiableMapView ? const <Object?>{} : <Object?>{};
+  }
 
   /// The value to bind — [value] unchanged, or its `double` widening — or
   /// throws [D4rtTypeError] when [value] cannot inhabit the declared type.
@@ -7542,7 +7556,7 @@ class ResolvedBinding {
     // fails, which is what keeps this a disambiguation rather than a coercion
     // that hides mistakes.
     if (_declaredName == 'Set' && value is Map && value.isEmpty) {
-      return <Object?>{};
+      return emptyBraceAsSet(value);
     }
 
     final RuntimeType? valueType;
@@ -8221,7 +8235,12 @@ class InterpretedExtensionMethod implements ExtensionMemberCallable {
             try {
               visitor.environment =
                   closure; // Defaults evaluated in declaration scope
-              valueToDefine = defaultValueExpr.accept<Object?>(visitor);
+              // setbrace1: a default binds like a field initializer - an
+              // int to a `double` widens, an empty `{}` to a `Set` is a set.
+              valueToDefine = ResolvedBinding.fieldValue(
+                actualParam.type,
+                defaultValueExpr.accept<Object?>(visitor),
+              );
             } finally {
               visitor.environment = previousVisitorEnv;
             }

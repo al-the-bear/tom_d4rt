@@ -15,16 +15,26 @@ class LateVariable {
   /// it is initialized or assigned with widens ([ResolvedBinding.widen]).
   final bool _declaredDouble;
 
+  /// setbrace1: the variable is declared `Set` / `Set<E>` / `Set?`, so an
+  /// empty `{}` it is initialized or assigned with is a set
+  /// ([ResolvedBinding.emptyBraceAsSet]).
+  final bool _declaredSet;
+
   LateVariable(
     this._name,
     this._initializer, {
     bool isFinal = false,
     bool declaredDouble = false,
+    bool declaredSet = false,
   }) : _isFinal = isFinal,
-       _declaredDouble = declaredDouble;
+       _declaredDouble = declaredDouble,
+       _declaredSet = declaredSet;
 
-  Object? _widened(Object? value) =>
-      _declaredDouble ? ResolvedBinding.widen('double', value) : value;
+  Object? _widened(Object? value) {
+    if (_declaredDouble) return ResolvedBinding.widen('double', value);
+    if (_declaredSet) return ResolvedBinding.emptyBraceAsSet(value);
+    return value;
+  }
 
   /// Gets the value of the late variable, initializing it if necessary
   Object? get value {

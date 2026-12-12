@@ -496,18 +496,28 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
     // ghissues32: an `int` bound to a `double` variable widens; such a
     // variable always gets a holder, so a later assignment widens too.
     final declaredDouble = ResolvedBinding.declaresDouble(node.variables!.type);
+    // setbrace1: and an empty `{}` bound to a `Set` variable is a set.
+    final declaredSet = ResolvedBinding.declaresSet(node.variables!.type);
     for (final variable in node.variables!.variables) {
       final name = variable.name!.name;
       final initializer = variable.initializer;
       if (name == '_') {
         // Evaluate initializer for potential side effects, but don't define
         initializer?.accept<Object?>(this);
-      } else if (initializer == null && !isLate && !declaredDouble) {
+      } else if (initializer == null &&
+          !isLate &&
+          !declaredDouble &&
+          !declaredSet) {
         environment.define(name, null);
       } else if (initializer == null && !isLate) {
         environment.define(
           name,
-          LateVariable(name, () => null, declaredDouble: true),
+          LateVariable(
+            name,
+            () => null,
+            declaredDouble: declaredDouble,
+            declaredSet: declaredSet,
+          ),
         );
       } else {
         environment.define(
@@ -527,6 +537,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
                   },
             isFinal: isFinal,
             declaredDouble: declaredDouble,
+            declaredSet: declaredSet,
           ),
         );
       }
@@ -8597,8 +8608,10 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
               },
               isFinal: isFinal,
               // ghissues32: a late local is outside the binding check, so
-              // its `double` widening travels with the holder.
+              // its `double` widening travels with the holder (setbrace1:
+              // and its `Set` rule).
               declaredDouble: ResolvedBinding.declaresDouble(node.type),
+              declaredSet: ResolvedBinding.declaresSet(node.type),
             );
             def(lateVar);
             if (Logger.isDebug) {
@@ -8613,6 +8626,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
               null,
               isFinal: isFinal,
               declaredDouble: ResolvedBinding.declaresDouble(node.type),
+              declaredSet: ResolvedBinding.declaresSet(node.type),
             );
             def(lateVar);
             if (Logger.isDebug) {
@@ -12392,6 +12406,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
             bool isFinal,
             SAstNode? initializer,
             bool declaredDouble,
+            bool declaredSet,
           )
         >{};
     for (final member in node.body.members) {
@@ -12402,6 +12417,8 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
         final declaredDouble = ResolvedBinding.declaresDouble(
           member.fields!.type,
         );
+        // setbrace1: and an empty `{}` bound to a `Set` field is a set.
+        final declaredSet = ResolvedBinding.declaresSet(member.fields!.type);
         for (final variable in member.fields!.variables) {
           final fieldName = variable.name!.name;
           staticFieldDecls.add(variable);
@@ -12410,6 +12427,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
             isFinal,
             variable.initializer,
             declaredDouble,
+            declaredSet,
           );
           klass.staticFields[fieldName] = null;
         }
@@ -12423,11 +12441,11 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
     void evaluateStaticFields() {
       for (final variable in staticFieldDecls) {
         final fieldName = variable.name!.name;
-        final (isLate, isFinal, initializer, declaredDouble) =
+        final (isLate, isFinal, initializer, declaredDouble, declaredSet) =
             staticFieldMeta[fieldName]!;
-        // A `double` field without an initializer still gets a holder, so a
-        // later assignment widens (ghissues32).
-        if (initializer == null && !isLate && !declaredDouble) {
+        // A `double` (or `Set`) field without an initializer still gets a
+        // holder, so a later assignment widens (ghissues32, setbrace1).
+        if (initializer == null && !isLate && !declaredDouble && !declaredSet) {
           // `static int? n;` - null until assigned, nothing to run.
           klass.staticFields[fieldName] = null;
           staticFieldEvalEnv.define(fieldName, null);
@@ -12450,6 +12468,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
           // is assignable unless it is final or const.
           isFinal: isFinal,
           declaredDouble: declaredDouble,
+          declaredSet: declaredSet,
         );
         klass.staticFields[fieldName] = holder;
         staticFieldEvalEnv.define(fieldName, holder);

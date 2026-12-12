@@ -1,5 +1,23 @@
 # Changelog
 
+## 1.293.0
+
+### Fixed — `{}` for a declared Set is a set everywhere (setbrace1)
+
+An empty `{}` evaluates to an empty Map (the interpreter has no context
+type) and the written type turns it into a set where it is bound. Locals,
+parameters given an argument, and instance fields did that; top-level
+variables, static fields, late variables and parameter defaults did not:
+`Set<int> s = {};` at top level, then `s.add(1)`, threw `Bridged class 'Map'
+has no instance method named 'add'`, and
+`Object f([Set<int> s = const {}]) => s is Set<int>;` answered false. Now each
+of them makes it a set, on initialization and on a later assignment. An
+explicit `const {}` becomes an unmodifiable set. A parameter default also
+widens an int bound to `double` (`[double d = 1]` gave the int 1), as a field
+initializer does.
+
+Name resolution: no.
+
 ## 1.292.0
 
 ### Fixed — an extension on Object applies to every value (objext1)

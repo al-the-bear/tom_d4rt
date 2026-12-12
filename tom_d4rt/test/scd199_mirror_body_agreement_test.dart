@@ -240,9 +240,10 @@ const _divergentBodies = <String, Map<String, String>>{
     // GHISSUES32: `type.name.lexeme` against the mirror model's nullable
     // `type.name?.name`; the same test otherwise.
     'ResolvedBinding.declaresDouble': 'b1de00ae',
-    // GHISSUES77: a field's initial value; the analyzer's NamedType.name is
-    // a Token, the mirror model's a nullable SSimpleIdentifier.
-    'ResolvedBinding.fieldValue': 'b1de00ae',
+    // SETBRACE1: `type.name.lexeme` against the mirror model's nullable
+    // `type.name?.name`, as declaresDouble. (fieldValue, recorded here for
+    // GHISSUES77, now calls it and agrees in both trees.)
+    'ResolvedBinding.declaresSet': 'b1de00ae',
     // GHISSUES77: an extension method's async / generator body; the mirror
     // AST has no `.parent`, so the AST twin builds the parent map first.
     'InterpretedFunction.runAsBoundBody': 'c0f390c5',
