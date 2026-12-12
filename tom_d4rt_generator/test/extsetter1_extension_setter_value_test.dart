@@ -67,8 +67,14 @@ main() {
   w.numbersValue = [1, 2];
   w.anythingValue = 'any';
   w.extraValue = 7;
+  // cascextset1: the same setters in a cascade.
+  final cascaded = Widgetish()
+    ..countValue = 4
+    ..labelValue = null
+    ..numbersValue = [3];
   return '${w.count}|${w.label}|${cleared.label}|${w.gadget!.name}|'
-      '${w.numbers}|${w.numbers is List<int>}|${w.anything}|${w.extra}';
+      '${w.numbers}|${w.numbers is List<int>}|${w.anything}|${w.extra}|'
+      '${cascaded.count}|${cascaded.label}|${cascaded.numbers}';
 }
 ''';
 
@@ -151,22 +157,22 @@ void main() {
       expect(fatal, isEmpty, reason: fatal.join('\n'));
     }, timeout: const Timeout(Duration(minutes: 3)));
 
-    test(
-      'EXTS-3: a script assigns through every setter [2026-12-09]',
-      () async {
-        final bin = Directory(p.join(root.path, 'bin'))..createSync();
-        File(p.join(bin.path, 'run.dart')).writeAsStringSync(_runner);
-        // Not `dart run`: it re-resolves the package, whose pubspec names no
-        // dependency, and drops the borrowed tom_d4rt from the config.
-        final run = await Process.run(Platform.resolvedExecutable, [
-          '--packages=${p.join('.dart_tool', 'package_config.json')}',
-          p.join('bin', 'run.dart'),
-          _script,
-        ], workingDirectory: root.path);
-        expect(run.exitCode, 0, reason: '${run.stdout}\n${run.stderr}');
-        expect((run.stdout as String).trim(), '3|x|null|g|[1, 2]|true|any|7');
-      },
-      timeout: const Timeout(Duration(minutes: 3)),
-    );
+    test('EXTS-3: a script assigns through every setter, plainly and in a '
+        'cascade [2026-12-12]', () async {
+      final bin = Directory(p.join(root.path, 'bin'))..createSync();
+      File(p.join(bin.path, 'run.dart')).writeAsStringSync(_runner);
+      // Not `dart run`: it re-resolves the package, whose pubspec names no
+      // dependency, and drops the borrowed tom_d4rt from the config.
+      final run = await Process.run(Platform.resolvedExecutable, [
+        '--packages=${p.join('.dart_tool', 'package_config.json')}',
+        p.join('bin', 'run.dart'),
+        _script,
+      ], workingDirectory: root.path);
+      expect(run.exitCode, 0, reason: '${run.stdout}\n${run.stderr}');
+      expect(
+        (run.stdout as String).trim(),
+        '3|x|null|g|[1, 2]|true|any|7|4|null|[3]',
+      );
+    }, timeout: const Timeout(Duration(minutes: 3)));
   });
 }
