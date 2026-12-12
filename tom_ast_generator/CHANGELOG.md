@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.2.14
+
+### Changed — tom_d4rt_ast ^0.273.0 (cascextset1, objext1)
+
+The interpreter floor moves to tom_d4rt_ast 0.273.0, so a project bundling
+with this version runs its bundles on it. There:
+
+- a cascade section assigns through an extension setter;
+- an extension on Object applies to every non-null value, one on Object? or
+  dynamic to every value;
+- the most specific applying extension wins.
+
+The bundler is unchanged. `tool/write_cascextset1_fixtures.dart` and
+`tool/write_objext1_fixtures.dart` write the AST twin's bundles for those
+changes.
+
 ## 0.2.13
 
 ### Changed — tom_d4rt_ast ^0.271.0 (nsmset1)
