@@ -1,5 +1,15 @@
 # Changelog
 
+## 2.10.4
+
+### Changed — tom_d4rt_ast ^0.273.0 (cascextset1, objext1)
+
+The interpreter floor moves to tom_d4rt_ast 0.273.0 (with tom_d4rt_exec
+^1.63.2 and tom_ast_generator ^0.2.15). There a cascade section assigns
+through an extension setter, an extension on Object applies to every
+non-null value (one on Object? or dynamic to every value), and the most
+specific applying extension wins.
+
 ## 2.10.3
 
 ### Changed — bridges written as emitted, without dart format (tom_d4rt_generator 1.78.0)
