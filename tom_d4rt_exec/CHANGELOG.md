@@ -1,3 +1,21 @@
+## 1.63.2
+
+### Changed — tom_d4rt_ast ^0.273.0 (cascextset1, objext1)
+
+The interpreter floor moves to tom_d4rt_ast 0.273.0 (with tom_ast_generator
+^0.2.14; the conformance reference tom_d4rt to ^1.292.0):
+
+- a cascade section assigns through an extension setter, as a plain
+  assignment does;
+- an extension on Object applies to every non-null value, one on Object? or
+  dynamic to every value, and the most specific applying extension wins;
+- an extension method on null reaches the nullable extensions, and a record
+  getter falls back to an extension.
+
+`test/cascextset1_cascade_extension_setter_test.dart` and
+`test/objext1_extension_on_object_test.dart` are the ports of tom_d4rt's
+tests.
+
 ## 1.63.1
 
 ### Changed — tom_d4rt_ast ^0.271.0 (nsmset1)
