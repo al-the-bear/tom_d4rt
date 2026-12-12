@@ -170,7 +170,7 @@ because an exemption mechanism is one more thing that rots.
 The second half of the same lesson: **where a cluster already carries an exact,
 written-out fix, deferring it buys nothing** — the analysis is the expensive
 part and it is already paid for. What deferral must never mean is *forgotten*,
-so a cluster with a `**Fix**` section names the todo that will apply it
+so a cluster with a `#### Fix` section names the todo that will apply it
 (`scd…` / `sce…`, or `todo <id>`). `ISSUES-6` fails when one does not.
 
 That is deliberately a tracking requirement rather than a prohibition on
