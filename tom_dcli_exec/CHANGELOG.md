@@ -1,5 +1,18 @@
 # Changelog
 
+## 2.10.5
+
+### Changed — tom_d4rt_ast ^0.275.0 (setbrace1, nullbrext1)
+
+The interpreter floor moves to tom_d4rt_ast 0.275.0 (with tom_d4rt_exec
+^1.63.3, tom_ast_generator ^0.2.16 and tom_d4rt_generator ^1.79.0). There a
+bridged extension on a nullable on-type (`on Object?`, `on String?`) applies to
+null, its adapters taking an `Object?` target, and a `Set` declared from `{}`
+(a top-level, a static field or a parameter default) is a set.
+
+Name resolution: yes — through tom_d4rt_ast 0.275.0 (a bridged extension on a
+nullable on-type applies to a null receiver).
+
 ## 2.10.4
 
 ### Changed — tom_d4rt_ast ^0.273.0 (cascextset1, objext1)
