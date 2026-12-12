@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.2.16
+
+### Changed — tom_d4rt_ast ^0.275.0 (setbrace1, nullbrext1)
+
+The interpreter floor moves to tom_d4rt_ast 0.275.0, so a project bundling
+with this version runs its bundles on it. There `{}` bound to a declared
+`Set` is a set at top level, in static fields, late variables and parameter
+defaults, and a bridged extension on a nullable type applies to null. The
+bundler is unchanged. `tool/write_setbrace1_fixtures.dart` and
+`tool/write_nullbrext1_fixtures.dart` write the AST twin's bundles for those
+changes.
+
 ## 0.2.15
 
 ### Fixed — the version banner names this version
