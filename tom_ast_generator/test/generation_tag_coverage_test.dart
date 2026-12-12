@@ -41,6 +41,8 @@ const _generatorEntryPoints = <String>[
   'checkBridgeFreshness',
   'previewGeneration',
   'D4rtTester(',
+  'runGenerationTest(',
+  'generateProxies(',
 ];
 
 /// Every `*_test.dart` under `test/`, recursively.

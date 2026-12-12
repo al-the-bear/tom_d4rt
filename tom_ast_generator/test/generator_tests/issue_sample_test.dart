@@ -23,6 +23,7 @@
 ///
 /// See [IssueTestHelper] for the full API.
 @TestOn('vm')
+@Tags(['generation'])
 library;
 
 import 'package:test/test.dart';
