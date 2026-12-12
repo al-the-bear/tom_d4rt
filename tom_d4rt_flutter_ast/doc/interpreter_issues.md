@@ -4976,13 +4976,73 @@ the newest covering the base corpus with `**Current base-corpus baseline.**`
 marker in the same edit; SCE255 in `test/interpreter_issues_doc_test.dart`
 fails when a marker is left on an older entry.
 
-### 2026-12-10 — BOTH corpora (full run), both twins, at tom_d4rt 1.290.0 / tom_d4rt_ast 0.271.0 / tom_d4rt_generator 1.76.0: a dynamic assignment to an undeclared name calls noSuchMethod
+### 2026-12-12 — BOTH corpora (full run), both twins, at tom_d4rt 1.292.0 / tom_d4rt_ast 0.273.0 / tom_d4rt_generator 1.78.0: cascade extension setters, extensions on Object, the most specific extension
 
 **Current full-corpus baseline.** The newest run of the full corpus; a new full
 run is compared against this one, and moves the marker.
 
 **Current base-corpus baseline.** The newest run of the base corpus; a new base
 run is compared against this one, and moves the marker.
+
+**Why this run exists.** Two name-resolution changes were published together
+in `tom_d4rt` 1.292.0 and `tom_d4rt_ast` 0.273.0; 1.291.0 / 0.272.0 were never
+published on their own.
+
+- **cascextset1:** a cascade section (`..name = v`, `..name op= v`) goes
+  through the extension setter applying to the target when the target
+  declares no such property. Before, it threw "No setter for assignment in
+  cascade" on a bridged target and stored a field on a script instance.
+  An extension body's implicit assignment to its bridged receiver's property
+  hands the setter adapter the native object.
+- **objext1:** an extension on `Object` applies to every non-null value, one
+  on `Object?` or `dynamic` to every value. Before, a script class's
+  supertypes never named the bridged core Object. Among the applying
+  extensions the most specific wins, not the first declared. An extension
+  method on null reaches the nullable extensions, and a record getter falls
+  back to an extension.
+
+The risk was a script relying on the first-declared extension or on a
+cascade's stored field. No bridge of either twin is an extension on
+`Object` (8 bridged extensions: 6 on `String`, 2 on `HtmlElementView`), and
+no corpus script declares one on `Object` or `dynamic`. About 20 scripts
+declare extensions on other types; none declares two of one member name
+that apply to one receiver. The pre-publish base gate with both interpreters
+path-resolved was identical to the base baseline in both twins (not
+recorded, as the rule says).
+
+| Package | `tom_d4rt` | `tom_d4rt_ast` | `tom_d4rt_generator` |
+| ------- | ---------- | -------------- | -------------------- |
+| `tom_d4rt_flutter` | **1.292.0** | — | **1.78.0** |
+| `tom_d4rt_flutter/test/tom_d4rt_flutter_test_app` | **1.292.0** | — | — |
+| `tom_d4rt_flutter_ast` | **1.292.0** | **0.273.0** | **1.78.0** |
+| `tom_d4rt_flutter_ast/test/tom_d4rt_flutter_ast_app` | — | **0.273.0** | — |
+
+**Result.** `run_issue_analysis_tests.sh 20261212-0338-objext1-post` in each
+twin, hosted, one twin at a time:
+
+| Twin | Run | files | base (17) | extended 01–24 | extended 25 | extended 26–27 | full |
+| ---- | --- | ----- | --------- | -------------- | ----------- | -------------- | ---- |
+| `tom_d4rt_flutter_ast` | `testlog_20261212-0338-objext1-post` | 44 | 927 / 1 / 0 | 1239 / 2 / 0 | 12 / 0 / 0 | 17 / 0 / 0 | **2195 / 3 / 0** |
+| `tom_d4rt_flutter` | `testlog_20261212-0338-objext1-post` | 44 | 927 / 1 / 0 | 1239 / 2 / 0 | 12 / 0 / 0 | 17 / 0 / 0 | **2195 / 3 / 0** |
+
+**Against the baselines.** Full and base corpus as in the 2026-12-10 full run
+below, file for file on its 44 files in both twins (every file's exit code and
+counts equal). The three skips are the platform skips of `flutter_base_15`,
+`flutter_extended_22` and `flutter_extended_23`, unchanged: no rising skip.
+Every file exits 0.
+
+**Framework errors** (SCE247 trailer):
+
+- `tom_d4rt_flutter_ast`: 0 framework error(s) in 0 of 2151 script(s); 0 refused callback(s)
+- `tom_d4rt_flutter`: 0 framework error(s) in 0 of 2151 script(s); 0 refused callback(s)
+
+**Shared-cause counts:** not a shared-cause claim. "Cascade" in this entry is
+Dart's cascade operator (`..`), and no failure is attributed to anything.
+
+### 2026-12-10 — BOTH corpora (full run), both twins, at tom_d4rt 1.290.0 / tom_d4rt_ast 0.271.0 / tom_d4rt_generator 1.76.0: a dynamic assignment to an undeclared name calls noSuchMethod
+
+**Superseded as the full-corpus and base-corpus baseline** by the 2026-12-12
+run above (tom_d4rt 1.292.0 / tom_d4rt_ast 0.273.0, cascextset1 and objext1).
 
 **Why this run exists.** nsmset1 (decision (b)) published `tom_d4rt` 1.290.0
 and `tom_d4rt_ast` 0.271.0. An assignment through `dynamic` to a name no
@@ -6800,7 +6860,7 @@ cluster.
 For the per-batch (batch 0–10) resolved-issue narratives that previously
 lived in this file, see git history:
 
-```
+```bash
 git log -p tom_d4rt_flutter_ast/doc/interpreter_issues.md
 ```
 

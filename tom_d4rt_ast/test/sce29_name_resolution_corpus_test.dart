@@ -99,25 +99,10 @@ const Map<String, String> _referenceOnly = {
 /// blocker lifts — the guard then holds the release to the same standard as
 /// every other.
 const Map<String, String> _deferred = {
-  // Every release up to tom_d4rt 1.289.0 / tom_d4rt_ast 0.270.0 is covered by
+  // Every release up to tom_d4rt 1.292.0 / tom_d4rt_ast 0.273.0 is covered by
   // the post-publish full corpus recorded under `Verification runs` at that
-  // pair (ghissues9990, 2026-12-07). An empty map is the normal state; each
-  // entry is a debt with its reason, deleted when the run is made.
-  '0.272.0':
-      'cascextset1: a cascade section reaches an extension setter. The '
-      'twins certify only a published interpreter; 0.272.0 is published '
-      'with 0.273.0, and the full corpus runs in both twins after that '
-      'publish. This entry goes with that run.',
-  '1.291.0':
-      'cascextset1: the tom_d4rt twin of 0.272.0, deferred for the same '
-      'post-publish corpus run.',
-  '0.273.0':
-      'objext1: an extension on Object / Object? / dynamic applies to every '
-      'value and the most specific extension wins. Certified by the same '
-      'post-publish full corpus run in both twins as 0.272.0.',
-  '1.292.0':
-      'objext1: the tom_d4rt twin of 0.273.0, deferred for the same '
-      'post-publish corpus run.',
+  // pair (cascextset1, objext1, 2026-12-12). An empty map is the normal
+  // state; each entry is a debt with its reason, deleted when the run is made.
 };
 
 List<int> _key(String v) => v.split('.').map(int.parse).toList();
