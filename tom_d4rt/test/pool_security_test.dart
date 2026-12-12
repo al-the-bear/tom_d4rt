@@ -60,7 +60,7 @@ void main() {
     setUp(D4rt.debugResetPool);
     tearDown(D4rt.debugResetPool);
 
-    test('IMP-OPT-12a: providePackage returns false then true across two '
+    test('IMP-OPT-12-A: providePackage returns false then true across two '
         'interpreters', () {
       final first = D4rt();
       expect(
@@ -83,7 +83,7 @@ void main() {
       expect(second.allowedPackages, contains('pkg_a'));
     });
 
-    test('IMP-OPT-12b: a package provided by interpreter 1 is NOT exposed in '
+    test('IMP-OPT-12-B: a package provided by interpreter 1 is NOT exposed in '
         'interpreter 2 that did not provide it', () {
       // Interpreter 1 provides pkg_a and pools AClass (native `_AClassNative`)
       // under it.
@@ -143,7 +143,7 @@ void main() {
       );
     });
 
-    test('IMP-OPT-12c: two executes reuse one warm parent', () {
+    test('IMP-OPT-12-C: two executes reuse one warm parent', () {
       final first = D4rt();
       expect(first.providePackage('pkg_c'), isFalse);
       first.registerBridgedClass(
@@ -170,7 +170,7 @@ void main() {
     });
 
     test(
-      'IMP-OPT-12d: no script-decl leak between executes or interpreters',
+      'IMP-OPT-12-D: no script-decl leak between executes or interpreters',
       () {
         final first = D4rt();
         first.execute(source: 'void d1() {}\nint main() => 1;');

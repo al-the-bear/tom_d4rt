@@ -12,6 +12,9 @@
 // The Dart SDK is found without a flag: `DART_SDK`, the `dart` or `flutter`
 // on PATH, the running VM.
 
+@Tags(['generation'])
+library;
+
 import 'dart:io';
 
 import 'package:path/path.dart' as p;

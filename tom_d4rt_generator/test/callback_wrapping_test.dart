@@ -63,7 +63,7 @@ void main() {
 
     group('Simple Void Callbacks', () {
       test(
-        'G-CB-1a: VoidCallback parameter generates wrapper. [2026-02-10 06:37] (PASS)',
+        'G-CB-1-A: VoidCallback parameter generates wrapper. [2026-02-10 06:37] (PASS)',
         () {
           // Should use D4.callInterpreterCallback pattern
           expect(generatedCode, contains('D4.callInterpreterCallback'));
@@ -72,7 +72,7 @@ void main() {
       );
 
       test(
-        'G-CB-2a: Void Function() callback correct wrapper. [2026-02-10 06:37] (PASS)',
+        'G-CB-2-A: Void Function() callback correct wrapper. [2026-02-10 06:37] (PASS)',
         () {
           // For VoidCallback: () { D4.callInterpreterCallback(visitor!, onCompleteRaw, []); }
           expect(generatedCode, contains("'onComplete':"));
@@ -139,7 +139,7 @@ void main() {
 
     group('Nullable Callbacks', () {
       test(
-        'G-CB-1b: Nullable callback generates null check wrapper. [2026-02-10 06:37] (PASS)',
+        'G-CB-1-B: Nullable callback generates null check wrapper. [2026-02-10 06:37] (PASS)',
         () {
           // Should have: callback_raw == null ? null : (...)
           expect(generatedCode, contains('== null ? null :'));
@@ -149,7 +149,7 @@ void main() {
 
     group('Named Function Parameters', () {
       test(
-        'G-CB-2b: Named callback parameter generates wrapper. [2026-02-10 06:37] (PASS)',
+        'G-CB-2-B: Named callback parameter generates wrapper. [2026-02-10 06:37] (PASS)',
         () {
           expect(generatedCode, contains("'doWorkWithCallback':"));
         },
@@ -158,7 +158,7 @@ void main() {
 
     group('Multiple Callbacks', () {
       test(
-        'G-CB-3a: Multiple callbacks generates all wrappers. [2026-02-10 06:37] (PASS)',
+        'G-CB-3-A: Multiple callbacks generates all wrappers. [2026-02-10 06:37] (PASS)',
         () {
           expect(generatedCode, contains("'processWithCallbacks':"));
           // Should have multiple Raw-suffixed variables (camelCase)
@@ -171,7 +171,7 @@ void main() {
     });
 
     test(
-      'G-CB-3b: Generated code compiles without errors. [2026-02-10 06:37] (PASS)',
+      'G-CB-3-B: Generated code compiles without errors. [2026-02-10 06:37] (PASS)',
       () async {
         // Run dart analyze on the generated code
         // ignore: unused_local_variable

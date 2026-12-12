@@ -83,7 +83,7 @@ void main() {
       );
     });
 
-    test('F-DFUB13-2b: a bare script gets NO synthetic owner in the message '
+    test('F-DFUB13-2-B: a bare script gets NO synthetic owner in the message '
         '[2026-07-27]', () {
       // Deliberate divergence from the DFUB13 todo, which specified
       // `ownerUri = currentLibrary ?? Uri.parse('d4rt:direct-source')`.

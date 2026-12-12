@@ -32,7 +32,7 @@ void main() {
     setUp(D4rt.debugResetPool);
     tearDown(D4rt.debugResetPool);
 
-    test('PERF-3a: N sequential executes share the bridge surface — no per-run '
+    test('PERF-3-A: N sequential executes share the bridge surface — no per-run '
         'rebuild, constant pooled class count', () {
       final interpreter = D4rt();
       expect(interpreter.providePackage('pkg_w'), isFalse);
@@ -76,7 +76,7 @@ void main() {
       }
     });
 
-    test('PERF-3b: parsed-module retention stays bounded across N executes '
+    test('PERF-3-B: parsed-module retention stays bounded across N executes '
         '(prior runs’ ASTs are not accumulated)', () {
       final interpreter = D4rt();
       expect(interpreter.providePackage('pkg_w'), isFalse);
@@ -107,7 +107,7 @@ void main() {
       }
     });
 
-    test('PERF-3c: dispose() releases the finished run’s artifacts and stays '
+    test('PERF-3-C: dispose() releases the finished run’s artifacts and stays '
         'reusable', () {
       final interpreter = D4rt();
       expect(interpreter.providePackage('pkg_w'), isFalse);

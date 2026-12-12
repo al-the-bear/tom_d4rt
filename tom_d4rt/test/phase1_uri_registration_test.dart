@@ -52,7 +52,7 @@ void main() {
 
   group('IMP-OPT-6: Phase-1 registration is O(matched)', () {
     test(
-      'IMP-OPT-6a: registries are URI-keyed with isolated per-URI buckets',
+      'IMP-OPT-6-A: registries are URI-keyed with isolated per-URI buckets',
       () {
         final uris = List.generate(5, (i) => 'package:lib$i/lib$i.dart');
         final classes = classBuckets({
@@ -86,7 +86,7 @@ void main() {
     );
 
     test(
-      'IMP-OPT-6b: loading one URI does not register unrelated URIs\' bridges',
+      'IMP-OPT-6-B: loading one URI does not register unrelated URIs\' bridges',
       () {
         final classes = classBuckets({
           'AClass': 'package:a/a.dart',
@@ -118,7 +118,7 @@ void main() {
       },
     );
 
-    test('IMP-OPT-6c: buildBridgedEnum is memoized (step #4 cross-check)', () {
+    test('IMP-OPT-6-C: buildBridgedEnum is memoized (step #4 cross-check)', () {
       final def = BridgedEnumDefinition<_Phase>(
         name: 'Phase',
         values: _Phase.values,
@@ -132,7 +132,7 @@ void main() {
       );
     });
 
-    test('IMP-OPT-6d: name + type resolution work through the thunk/memo path '
+    test('IMP-OPT-6-D: name + type resolution work through the thunk/memo path '
         '(step #3 cross-check)', () {
       final env = Environment();
       var builds = 0;

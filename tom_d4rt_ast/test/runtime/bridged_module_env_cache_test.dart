@@ -84,7 +84,7 @@ void main() {
     setUp(D4rtRunner.debugResetPool);
     tearDown(D4rtRunner.debugResetPool);
 
-    test('PERF-2a: re-importing the same bridged URI reuses the cached module '
+    test('PERF-2-A: re-importing the same bridged URI reuses the cached module '
         'env across executes', () {
       final runner = D4rtRunner();
       expect(runner.providePackage('pkg_w'), isFalse);
@@ -114,7 +114,7 @@ void main() {
       );
     });
 
-    test('PERF-2b: a second runner with the same allowed-set reuses it', () {
+    test('PERF-2-B: a second runner with the same allowed-set reuses it', () {
       final first = D4rtRunner();
       expect(first.providePackage('pkg_w'), isFalse);
       first.registerBridgedClass(
@@ -154,7 +154,7 @@ void main() {
       );
     });
 
-    test('PERF-2c: a different allowed-set rebuilds the module env', () {
+    test('PERF-2-C: a different allowed-set rebuilds the module env', () {
       final first = D4rtRunner();
       expect(first.providePackage('pkg_w'), isFalse);
       first.registerBridgedClass(

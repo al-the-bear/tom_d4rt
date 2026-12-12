@@ -85,7 +85,7 @@ void main() {
     setUp(D4rtRunner.debugResetPool);
     tearDown(D4rtRunner.debugResetPool);
 
-    test('IMP-OPT-5a: building the warm parent registers the class thunk '
+    test('IMP-OPT-5-A: building the warm parent registers the class thunk '
         'without invoking it; resolution builds it exactly once', () {
       var builds = 0;
       BridgedClass buildProbe() {

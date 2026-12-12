@@ -196,7 +196,7 @@ void main() {
     });
 
     test(
-      'F-SCE69-1b: the ASYNC File byte sinks accept one too [2026-09-21]',
+      'F-SCE69-1-B: the ASYNC File byte sinks accept one too [2026-09-21]',
       () async {
         // Added because ablating `readInto` (line 76) left F-SCE69-1 green: it
         // covered only the Sync variants, and each async member is a SEPARATE
@@ -224,7 +224,7 @@ void main() {
     );
 
     test(
-      'F-SCE69-1c: RandomAccessFile.writeFrom accepts one [2026-09-21]',
+      'F-SCE69-1-C: RandomAccessFile.writeFrom accepts one [2026-09-21]',
       () async {
         // The IN direction, which SCD70 routes through `coerceList` rather than
         // `.cast` — a different mechanism at the same kind of site, so it needs

@@ -33,7 +33,7 @@ void main() {
     tearDown(D4rtRunner.debugResetPool);
 
     test(
-      'IMP-OPT-7a: providePackage returns false then true across instances',
+      'IMP-OPT-7-A: providePackage returns false then true across instances',
       () {
         final first = D4rtRunner();
         // First instance in the process: package not pooled yet.
@@ -63,7 +63,7 @@ void main() {
       },
     );
 
-    test('IMP-OPT-7b: providePackage is idempotent on one instance', () {
+    test('IMP-OPT-7-B: providePackage is idempotent on one instance', () {
       final runner = D4rtRunner();
       expect(runner.providePackage('pkg_b'), isFalse);
       runner.registerBridgedClass(
@@ -82,7 +82,7 @@ void main() {
     });
 
     test(
-      'IMP-OPT-7c: freshly-provided defs land in the pool under the name',
+      'IMP-OPT-7-C: freshly-provided defs land in the pool under the name',
       () {
         final runner = D4rtRunner();
         expect(runner.providePackage('pkg_c'), isFalse);
@@ -108,7 +108,7 @@ void main() {
       },
     );
 
-    test('IMP-OPT-7d: unmigrated callers route to the <default> package', () {
+    test('IMP-OPT-7-D: unmigrated callers route to the <default> package', () {
       final runner = D4rtRunner();
       // No providePackage call — legacy registration path.
       runner.registerBridgedClass(
@@ -126,7 +126,7 @@ void main() {
       );
     });
 
-    test('IMP-OPT-7e: providePackage(true) closes the registration context so '
+    test('IMP-OPT-7-E: providePackage(true) closes the registration context so '
         'later legacy register* fall back to <default>', () {
       final first = D4rtRunner();
       expect(first.providePackage('pkg_e'), isFalse);

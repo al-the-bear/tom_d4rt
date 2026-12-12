@@ -189,7 +189,7 @@ void main() {
         },
       );
 
-      test('G-CLS-6a: Generates setters map. [2026-02-10 06:37] (PASS)', () {
+      test('G-CLS-6-A: Generates setters map. [2026-02-10 06:37] (PASS)', () {
         expect(generatedCode, contains('setters: {'));
       });
 
@@ -205,7 +205,7 @@ void main() {
       );
 
       test(
-        'G-CLS-7a: Escapes `\$`-prefixed getter map key. [2026-07-07 00:00] (PASS)',
+        'G-CLS-7-A: Escapes `\$`-prefixed getter map key. [2026-07-07 00:00] (PASS)',
         () {
           // A member named `$sectionId` (see SomNode) must be emitted as an
           // escaped key `'\$sectionId'` inside the single-quoted map-key literal;
@@ -223,7 +223,7 @@ void main() {
       );
 
       test(
-        'G-CLS-7b: Keeps raw identifier for `\$`-prefixed getter access. [2026-07-07 00:00] (PASS)',
+        'G-CLS-7-B: Keeps raw identifier for `\$`-prefixed getter access. [2026-07-07 00:00] (PASS)',
         () {
           // The member *access* must stay the raw Dart identifier `.$sectionId`.
           expect(generatedCode, contains(r'.$sectionId,'));
@@ -231,7 +231,7 @@ void main() {
       );
 
       test(
-        'G-CLS-7c: Escapes `\$`-prefixed setter map key. [2026-07-07 00:00] (PASS)',
+        'G-CLS-7-C: Escapes `\$`-prefixed setter map key. [2026-07-07 00:00] (PASS)',
         () {
           expect(
             generatedCode,
@@ -241,7 +241,7 @@ void main() {
       );
 
       test(
-        'G-CLS-7d: Escapes `\$`-prefixed keys in getter/setter signature maps. [2026-07-07 00:00] (PASS)',
+        'G-CLS-7-D: Escapes `\$`-prefixed keys in getter/setter signature maps. [2026-07-07 00:00] (PASS)',
         () {
           // The signature *value* was already escaped; the regression was the map
           // *key* in getterSignatures / setterSignatures being emitted raw.
@@ -257,7 +257,7 @@ void main() {
       );
 
       test(
-        'G-CLS-7e: Escapes `\$`-prefixed method map + signature keys. [2026-07-07 00:00] (PASS)',
+        'G-CLS-7-E: Escapes `\$`-prefixed method map + signature keys. [2026-07-07 00:00] (PASS)',
         () {
           expect(
             generatedCode,

@@ -116,7 +116,7 @@ void main() {
     tearDown(D4rt.debugResetPool);
 
     test(
-      'IMP-OPT-10a: two consecutive executes reuse one warm parent (legacy)',
+      'IMP-OPT-10-A: two consecutive executes reuse one warm parent (legacy)',
       () {
         final interpreter = D4rt();
 
@@ -148,7 +148,7 @@ void main() {
     );
 
     test(
-      'IMP-OPT-10b: script state does not leak between executes (legacy)',
+      'IMP-OPT-10-B: script state does not leak between executes (legacy)',
       () {
         final interpreter = D4rt();
 
@@ -185,7 +185,7 @@ void main() {
     );
 
     test(
-      'IMP-OPT-10c: migrated instances share one warm parent by signature',
+      'IMP-OPT-10-C: migrated instances share one warm parent by signature',
       () {
         final first = D4rt();
         expect(
@@ -231,7 +231,7 @@ void main() {
       },
     );
 
-    test('IMP-OPT-10d: legacy instances do NOT share a warm parent across '
+    test('IMP-OPT-10-D: legacy instances do NOT share a warm parent across '
         'wrappers', () {
       final first = D4rt();
       final second = D4rt();
@@ -250,7 +250,7 @@ void main() {
       expect(D4rt.debugWarmParentCacheSize, 0);
     });
 
-    test('IMP-OPT-10e: providePackage pools definitions for reuse', () {
+    test('IMP-OPT-10-E: providePackage pools definitions for reuse', () {
       final first = D4rt();
       expect(first.providePackage('pkg_p'), isFalse);
       first.registerBridgedClass(

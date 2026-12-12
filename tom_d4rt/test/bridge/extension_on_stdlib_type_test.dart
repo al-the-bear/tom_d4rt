@@ -15,7 +15,7 @@ import 'package:tom_d4rt/d4rt.dart';
 void main() {
   group('GEN-056: Extension on stdlib types', () {
     test(
-      'GEN-056a: Extension on dart:io Platform resolves without explicit dart:io import. [2026-02-14] (PASS)',
+      'GEN-056-A: Extension on dart:io Platform resolves without explicit dart:io import. [2026-02-14] (PASS)',
       () {
         final d4rt = D4rt()..setDebug(false);
         d4rt.grant(FilesystemPermission.any);
@@ -49,7 +49,7 @@ void main() {
     );
 
     test(
-      'GEN-056b: Extension on dart:io Platform resolves with explicit dart:io import. [2026-02-14] (PASS)',
+      'GEN-056-B: Extension on dart:io Platform resolves with explicit dart:io import. [2026-02-14] (PASS)',
       () {
         final d4rt = D4rt()..setDebug(false);
         d4rt.grant(FilesystemPermission.any);
@@ -84,7 +84,7 @@ void main() {
     );
 
     test(
-      'GEN-056c: Extension on bridge class from another package resolves. [2026-02-14] (PASS)',
+      'GEN-056-C: Extension on bridge class from another package resolves. [2026-02-14] (PASS)',
       () {
         final d4rt = D4rt()..setDebug(false);
 
@@ -127,7 +127,7 @@ void main() {
     );
 
     test(
-      'GEN-056d: Extension on unknown type reports error. [2026-02-14] (PASS)',
+      'GEN-056-D: Extension on unknown type reports error. [2026-02-14] (PASS)',
       () {
         final d4rt = D4rt()..setDebug(false);
 
@@ -158,7 +158,7 @@ void main() {
     );
 
     test(
-      'GEN-056e: Multiple extensions on different stdlib types resolve. [2026-02-14] (PASS)',
+      'GEN-056-E: Multiple extensions on different stdlib types resolve. [2026-02-14] (PASS)',
       () {
         final d4rt = D4rt()..setDebug(false);
         d4rt.grant(FilesystemPermission.any);
@@ -204,9 +204,9 @@ void main() {
     );
 
     test(
-      'GEN-056f: an on-type resolved by the fallback reports no error. [2026-08-04] (PASS)',
+      'GEN-056-F: an on-type resolved by the fallback reports no error. [2026-08-04] (PASS)',
       () {
-        // GEN-056a proves the fallback *resolves* Platform. This asserts the
+        // GEN-056-A proves the fallback *resolves* Platform. This asserts the
         // probe that precedes it stays quiet: the environment lookup misses by
         // design (the script never imports dart:io), and a miss that the loader
         // then handles must not be left behind in the ErrorReporter.
@@ -252,16 +252,16 @@ void main() {
     );
 
     test(
-      'GEN-056g: probing the stdlib modules for an on-type reports nothing. [2026-08-04] (PASS)',
+      'GEN-056-G: probing the stdlib modules for an on-type reports nothing. [2026-08-04] (PASS)',
       () {
         // The stdlib fallback loads one module at a time and asks whether the
         // on-type has appeared. Every module that does not carry it is a miss by
         // construction, and an on-type that resolves nowhere misses in all of
         // them — which is not a runtime error: the loader's contract for that
         // case is to warn, skip the extension, and (under validation) return the
-        // one collected message GEN-056d asserts.
+        // one collected message GEN-056-D asserts.
         //
-        // GEN-056f covers the probe *before* the fallback; this covers the probe
+        // GEN-056-F covers the probe *before* the fallback; this covers the probe
         // *inside* it, a separate call site that was still throwing. Its misses
         // left one `Undefined variable` per stdlib module behind, so a host
         // reading the ErrorReporter — the dcli/d4rt REPL in `-test` mode — failed

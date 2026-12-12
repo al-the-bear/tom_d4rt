@@ -34,7 +34,7 @@ void main() {
     setUp(D4rt.debugResetPool);
     tearDown(D4rt.debugResetPool);
 
-    test('PERF-2a: re-importing the same bridged URI reuses the cached module '
+    test('PERF-2-A: re-importing the same bridged URI reuses the cached module '
         'env across executes', () {
       final interpreter = D4rt();
       expect(interpreter.providePackage('pkg_w'), isFalse);
@@ -63,7 +63,7 @@ void main() {
     });
 
     test(
-      'PERF-2b: a second interpreter with the same allowed-set reuses it',
+      'PERF-2-B: a second interpreter with the same allowed-set reuses it',
       () {
         final first = D4rt();
         expect(first.providePackage('pkg_w'), isFalse);
@@ -94,7 +94,7 @@ void main() {
       },
     );
 
-    test('PERF-2c: a different allowed-set rebuilds the module env', () {
+    test('PERF-2-C: a different allowed-set rebuilds the module env', () {
       final first = D4rt();
       expect(first.providePackage('pkg_w'), isFalse);
       first.registerBridgedClass(

@@ -11,6 +11,9 @@
 // runs the bundle as before. `ResolvedAstBundle`, the type the bundler
 // returned before tom_ast_generator 0.2.11, is a deprecated alias.
 
+@Tags(['generation'])
+library;
+
 import 'dart:io';
 
 import 'package:path/path.dart' as p;
@@ -250,7 +253,7 @@ void main() {
       expect(AstBundle.fromZip(plain.toZip()).facts, isNull);
     });
 
-    test('GH69-6b: ResolvedAstBundle, the deprecated alias, is an AstBundle '
+    test('GH69-6-B: ResolvedAstBundle, the deprecated alias, is an AstBundle '
         'with facts; readFacts / factsOf read AstBundle.facts '
         '[2026-11-19]', () async {
       final b = await bundle(_inferred);

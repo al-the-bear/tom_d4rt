@@ -43,6 +43,8 @@ const _generatorEntryPoints = <String>[
   'D4rtTester(',
   'runGenerationTest(',
   'generateProxies(',
+  'AstResolver(',
+  'resolve: true',
 ];
 
 /// Every `*_test.dart` under `test/`, recursively.

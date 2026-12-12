@@ -1850,7 +1850,7 @@ void main() {
       );
     });
 
-    test('F-SCE80-12b: iterations await different values, in every loop form '
+    test('F-SCE80-12-B: iterations await different values, in every loop form '
         'and collection kind [2026-09-30] (PASS)', () async {
       expect(
         await run('''
@@ -1875,7 +1875,7 @@ void main() {
       );
     });
 
-    test('F-SCE80-12c: two awaits per iteration, a nested `for`, and an await '
+    test('F-SCE80-12-C: two awaits per iteration, a nested `for`, and an await '
         'after the literal [2026-09-30] (PASS)', () async {
       expect(
         await run('''
@@ -1898,7 +1898,7 @@ void main() {
       );
     });
 
-    test('F-SCE80-12d: a completed iteration is not re-run on replay '
+    test('F-SCE80-12-D: a completed iteration is not re-run on replay '
         '[2026-09-30] (PASS)', () async {
       // The body's side effect counts how often it ran. A replay that re-ran
       // earlier iterations would count more than two.
@@ -1920,7 +1920,7 @@ void main() {
     });
 
     test(
-      'F-SCE80-12e: the same `for` node evaluated twice in one suspending '
+      'F-SCE80-12-E: the same `for` node evaluated twice in one suspending '
       'statement keeps each evaluation its own [2026-09-30] (PASS)',
       () async {
         // The replay record is written only by a suspending body, so a sync

@@ -143,7 +143,7 @@ class WidgetWithDefaults {
 }
 
 // =============================================================================
-// RC-1b: Many non-wrappable defaults (exceeds combinatorial threshold of 4)
+// RC-1-B: Many non-wrappable defaults (exceeds combinatorial threshold of 4)
 // =============================================================================
 
 /// Simulates a Flutter widget with many const constructor defaults.
@@ -483,7 +483,7 @@ class GenericRouteHostLike {
 }
 
 // =============================================================================
-// RC-9b: Generic bounds from imported types (cross-file)
+// RC-9-B: Generic bounds from imported types (cross-file)
 // =============================================================================
 
 /// Tests that imported type bounds are preserved for generic parameters.
@@ -511,7 +511,7 @@ class VoidValueCallbackHostLike {
 }
 
 // =============================================================================
-// RC-1c: Optional non-nullable bool parameters should not become bool?
+// RC-1-C: Optional non-nullable bool parameters should not become bool?
 // =============================================================================
 
 class OptionalBoolHostLike {
@@ -525,7 +525,7 @@ class OptionalBoolHostLike {
 }
 
 // =============================================================================
-// RC-7b: Imported function typedef in Map values should not degrade to dynamic
+// RC-7-B: Imported function typedef in Map values should not degrade to dynamic
 // =============================================================================
 
 class ImportedRoutesHostLike {
@@ -550,7 +550,7 @@ class NavigatorLike {
 }
 
 // =============================================================================
-// RC-6b: Generic callback return type with nested generic argument
+// RC-6-B: Generic callback return type with nested generic argument
 // =============================================================================
 
 class PageRouteLike<T> {
@@ -591,7 +591,7 @@ class GestureMatcherLike {
 }
 
 // =============================================================================
-// RC-1c: External-style defaults unavailable in analyzer metadata
+// RC-1-C: External-style defaults unavailable in analyzer metadata
 // =============================================================================
 
 class ExternalDefaultGapLike {

@@ -114,7 +114,7 @@ void main() {
     tearDown(D4rtRunner.debugResetPool);
 
     test(
-      'IMP-OPT-8a: two consecutive executes reuse one warm parent (legacy)',
+      'IMP-OPT-8-A: two consecutive executes reuse one warm parent (legacy)',
       () {
         final runner = D4rtRunner();
 
@@ -137,7 +137,7 @@ void main() {
       },
     );
 
-    test('IMP-OPT-8b: script state does not leak between executes (legacy)', () {
+    test('IMP-OPT-8-B: script state does not leak between executes (legacy)', () {
       final runner = D4rtRunner();
 
       // First bundle declares top-level `a1`; it lands in that execute's child.
@@ -175,7 +175,7 @@ void main() {
     });
 
     test(
-      'IMP-OPT-8c: migrated instances share one warm parent by signature',
+      'IMP-OPT-8-C: migrated instances share one warm parent by signature',
       () {
         final first = D4rtRunner();
         expect(first.providePackage('pkg_w'), isFalse);
@@ -219,7 +219,7 @@ void main() {
       },
     );
 
-    test('IMP-OPT-8d: legacy instances do NOT share a warm parent across '
+    test('IMP-OPT-8-D: legacy instances do NOT share a warm parent across '
         'runners', () {
       final first = D4rtRunner();
       final second = D4rtRunner();

@@ -77,7 +77,7 @@ void main() {
       );
 
       test(
-        'G-TE-1a: Bounded type param uses bound type. [2026-02-10 06:37] (PASS)',
+        'G-TE-1-A: Bounded type param uses bound type. [2026-02-10 06:37] (PASS)',
         () {
           // findFirst<E extends BaseEntity> should use BaseEntity
           // The generator correctly uses coerceList for List-typed parameters (not getRequiredArg)
@@ -124,7 +124,7 @@ void main() {
       );
 
       test(
-        'G-TE-2a: Static castFrom uses constrained types. [2026-02-10 06:37] (PASS)',
+        'G-TE-2-A: Static castFrom uses constrained types. [2026-02-10 06:37] (PASS)',
         () {
           // castFrom<S extends Observable, E extends Observable>(ObservableList<S>)
           expect(
@@ -146,7 +146,7 @@ void main() {
 
     group('Global Functions with Type Parameters', () {
       test(
-        'G-TE-1b: Global function with unbounded param uses dynamic. [2026-02-10 06:37] (PASS)',
+        'G-TE-1-B: Global function with unbounded param uses dynamic. [2026-02-10 06:37] (PASS)',
         () {
           // globalIdentity<T>(T value)
           expect(
@@ -158,7 +158,7 @@ void main() {
       );
 
       test(
-        'G-TE-2b: Global function with bounded param uses bound. [2026-02-10 06:37] (PASS)',
+        'G-TE-2-B: Global function with bounded param uses bound. [2026-02-10 06:37] (PASS)',
         () {
           // findEntity<E extends BaseEntity>(List<E> entities, ...)
           expect(

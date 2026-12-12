@@ -131,7 +131,7 @@ void main() {
     );
 
     test(
-      'G-UB-1a: Detects static operator override. [2026-02-10 06:37] (PASS)',
+      'G-UB-1-A: Detects static operator override. [2026-02-10 06:37] (PASS)',
       () {
         final userBridge = generator.userBridgeScanner.getUserBridgeFor(
           testLibraryPath,
@@ -146,7 +146,7 @@ void main() {
     );
 
     test(
-      'G-UB-2a: Detects static getter override. [2026-02-10 06:37] (PASS)',
+      'G-UB-2-A: Detects static getter override. [2026-02-10 06:37] (PASS)',
       () {
         final userBridge = generator.userBridgeScanner.getUserBridgeFor(
           testLibraryPath,
@@ -161,7 +161,7 @@ void main() {
     );
 
     test(
-      'G-UB-3b: Detects static method override. [2026-02-10 06:37] (PASS)',
+      'G-UB-3-B: Detects static method override. [2026-02-10 06:37] (PASS)',
       () {
         final userBridge = generator.userBridgeScanner.getUserBridgeFor(
           testLibraryPath,
@@ -176,7 +176,7 @@ void main() {
     );
 
     test(
-      'G-UB-4b: Detects static getter override for static member. [2026-02-10 06:37] (PASS)',
+      'G-UB-4-B: Detects static getter override for static member. [2026-02-10 06:37] (PASS)',
       () {
         final userBridge = generator.userBridgeScanner.getUserBridgeFor(
           testLibraryPath,
@@ -196,7 +196,7 @@ void main() {
     );
 
     test(
-      'G-UB-5b: Class without UserBridge is not excluded. [2026-02-10 06:37] (PASS)',
+      'G-UB-5-B: Class without UserBridge is not excluded. [2026-02-10 06:37] (PASS)',
       () {
         // SimpleClass has no UserBridge and should not be excluded
         expect(
@@ -216,7 +216,7 @@ void main() {
     );
 
     test(
-      'G-UB-6a: Excludes UserBridge class from generated code. [2026-02-10 06:37] (PASS)',
+      'G-UB-6-A: Excludes UserBridge class from generated code. [2026-02-10 06:37] (PASS)',
       () {
         // MyCollectionUserBridge should NOT appear in generated bridges
         expect(
@@ -461,7 +461,7 @@ void main() {
 
     group('Code Generation with Overrides', () {
       test(
-        'G-UB-1b: Override for global variable appName. [2026-02-10 06:37] (PASS)',
+        'G-UB-1-B: Override for global variable appName. [2026-02-10 06:37] (PASS)',
         () {
           // The generated code includes importPath and sourceUri parameters
           // GlobalsUserBridge is from globals_user_bridge.dart → 3rd import → $test_package_3
@@ -481,7 +481,7 @@ void main() {
       );
 
       test(
-        'G-UB-2b: Override for global variable maxRetries. [2026-02-10 06:37] (PASS)',
+        'G-UB-2-B: Override for global variable maxRetries. [2026-02-10 06:37] (PASS)',
         () {
           expect(
             generatedCode,
@@ -499,7 +499,7 @@ void main() {
       );
 
       test(
-        'G-UB-3a: Override for global getter currentTime. [2026-02-10 06:37] (PASS)',
+        'G-UB-3-A: Override for global getter currentTime. [2026-02-10 06:37] (PASS)',
         () {
           expect(
             generatedCode,
@@ -517,7 +517,7 @@ void main() {
       );
 
       test(
-        'G-UB-4a: Override for global getter globalService. [2026-02-10 06:37] (PASS)',
+        'G-UB-4-A: Override for global getter globalService. [2026-02-10 06:37] (PASS)',
         () {
           expect(
             generatedCode,
@@ -535,7 +535,7 @@ void main() {
       );
 
       test(
-        'G-UB-5a: Override for global function greet. [2026-02-10 06:37] (PASS)',
+        'G-UB-5-A: Override for global function greet. [2026-02-10 06:37] (PASS)',
         () {
           expect(
             generatedCode,
@@ -547,7 +547,7 @@ void main() {
       );
 
       test(
-        'G-UB-6b: Override for global function add. [2026-02-10 06:37] (PASS)',
+        'G-UB-6-B: Override for global function add. [2026-02-10 06:37] (PASS)',
         () {
           expect(
             generatedCode,

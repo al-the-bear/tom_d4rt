@@ -271,9 +271,9 @@ void main() {
     });
 
     // =========================================================================
-    // RC-1b: Many non-wrappable defaults (exceeds combinatorial threshold)
+    // RC-1-B: Many non-wrappable defaults (exceeds combinatorial threshold)
     // =========================================================================
-    group('RC-1b: Non-wrappable defaults exceeding threshold', () {
+    group('RC-1-B: Non-wrappable defaults exceeding threshold', () {
       test(
         'G-FLP-08: ManyDefaultsWidget with 5 non-wrappable defaults uses non-nullable types. [2026-02-26] (PASS)',
         () {
@@ -932,9 +932,9 @@ void main() {
     });
 
     // =========================================================================
-    // RC-9b: Imported generic type bounds preserved (cross-file)
+    // RC-9-B: Imported generic type bounds preserved (cross-file)
     // =========================================================================
-    group('RC-9b: Imported generic bounds', () {
+    group('RC-9-B: Imported generic bounds', () {
       test(
         'G-FLP-19: Imported bound type is preserved (not erased to dynamic). [2026-02-26] (PASS)',
         () {
@@ -1004,9 +1004,9 @@ void main() {
     });
 
     // =========================================================================
-    // RC-7b: Imported function typedef map values
+    // RC-7-B: Imported function typedef map values
     // =========================================================================
-    group('RC-7b: Imported typedef in Map values', () {
+    group('RC-7-B: Imported typedef in Map values', () {
       test(
         'G-FLP-21: Imported function typedef map values are not erased to dynamic. [2026-02-26] (PASS)',
         () {
@@ -1103,9 +1103,9 @@ void main() {
     });
 
     // =========================================================================
-    // RC-9e: Generic upper bound num should not degrade to dynamic
+    // RC-9-E: Generic upper bound num should not degrade to dynamic
     // =========================================================================
-    group('RC-9e: Generic num bound preservation', () {
+    group('RC-9-E: Generic num bound preservation', () {
       test(
         'G-FLP-29: LayoutBuilderLike<T extends num> does not extract T as dynamic. [2026-02-27] (PASS)',
         () {
@@ -1370,9 +1370,9 @@ void main() {
     });
 
     // =========================================================================
-    // RC-6b: Generic callback with nested generic return type
+    // RC-6-B: Generic callback with nested generic return type
     // =========================================================================
-    group('RC-6b: Generic callback return type preservation', () {
+    group('RC-6-B: Generic callback return type preservation', () {
       test(
         'G-FLP-23: Nullable generic callback keeps <T> and return cast PageRouteLike<T>. [2026-02-26] (PASS)',
         () {
@@ -1412,9 +1412,9 @@ void main() {
     });
 
     // =========================================================================
-    // RC-9c: Generic upper bounds should not degrade to dynamic
+    // RC-9-C: Generic upper bounds should not degrade to dynamic
     // =========================================================================
-    group('RC-9c: Generic upper bound preservation', () {
+    group('RC-9-C: Generic upper bound preservation', () {
       test(
         'G-FLP-24: SlottedWidgetLike preserves R extends Object in constructor extraction. [2026-02-27] (PASS)',
         () {
@@ -1486,9 +1486,9 @@ void main() {
     });
 
     // =========================================================================
-    // RC-4b: SDK type names should be explicitly namespaced to avoid clashes
+    // RC-4-B: SDK type names should be explicitly namespaced to avoid clashes
     // =========================================================================
-    group('RC-4b: SDK type prefixing for clash-prone names', () {
+    group('RC-4-B: SDK type prefixing for clash-prone names', () {
       test(
         'G-FLP-25: WidgetWithSdkType uses prefixed dart:math types instead of bare Point/Random. [2026-02-27] (PASS)',
         () {
@@ -1593,9 +1593,9 @@ void main() {
     });
 
     // =========================================================================
-    // RC-1c: External-style optional non-nullable params without visible defaults
+    // RC-1-C: External-style optional non-nullable params without visible defaults
     // =========================================================================
-    group('RC-1c: External default gaps', () {
+    group('RC-1-C: External default gaps', () {
       test(
         'G-FLP-39: External non-nullable named params do not degrade to nullable extraction. [2026-02-27] (PASS)',
         () {

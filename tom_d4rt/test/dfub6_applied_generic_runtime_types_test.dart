@@ -51,7 +51,7 @@ List main() {
       },
     );
 
-    test('F-DFUB6-6b: generic return validation throws on mismatch '
+    test('F-DFUB6-6-B: generic return validation throws on mismatch '
         '[2026-07-23] (RED)', () {
       const code = '''
 class Box<T> {
@@ -81,7 +81,7 @@ int main() {
     });
 
     test(
-      'F-DFUB6-6c: matching generic return is allowed [2026-07-23] (RED)',
+      'F-DFUB6-6-C: matching generic return is allowed [2026-07-23] (RED)',
       () {
         const code = '''
 class Box<T> {
@@ -102,7 +102,7 @@ int main() {
       },
     );
 
-    test('F-DFUB6-7b: typed native collection return throws on mismatch '
+    test('F-DFUB6-7-B: typed native collection return throws on mismatch '
         '[2026-07-23] (RED)', () {
       const code = '''
 List<String> numbers() {
@@ -126,7 +126,7 @@ int main() {
       );
     });
 
-    test('F-DFUB6-7c: matching typed native collection return is allowed '
+    test('F-DFUB6-7-C: matching typed native collection return is allowed '
         '[2026-07-23] (RED)', () {
       const code = '''
 List<int> numbers() {

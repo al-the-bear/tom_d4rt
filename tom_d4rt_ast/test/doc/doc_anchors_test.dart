@@ -139,7 +139,7 @@ void main() {
       );
     });
 
-    test('F-SCC88-1b: link extraction still works where links exist '
+    test('F-SCC88-1-B: link extraction still works where links exist '
         '[2026-09-07]', () {
       // The other half, and the reason it is a separate case: it can only be
       // asserted for a corpus that HAS links. Skipped rather than weakened for

@@ -12,7 +12,7 @@ enum _Color { red, green, blue }
 
 void main() {
   group('IMP-OPT-4: memoized buildBridgedEnum', () {
-    test('IMP-OPT-4a: second build returns the cached instance', () {
+    test('IMP-OPT-4-A: second build returns the cached instance', () {
       final def = BridgedEnumDefinition<_Color>(
         name: 'Color',
         values: _Color.values,
@@ -34,7 +34,7 @@ void main() {
       );
     });
 
-    test('IMP-OPT-4b: cached enum preserves its values and adapters', () {
+    test('IMP-OPT-4-B: cached enum preserves its values and adapters', () {
       var getterCalls = 0;
       final def = BridgedEnumDefinition<_Color>(
         name: 'Color',
@@ -60,7 +60,7 @@ void main() {
       expect(getterCalls, 1);
     });
 
-    test('IMP-OPT-4c: separate definitions build independent enums', () {
+    test('IMP-OPT-4-C: separate definitions build independent enums', () {
       final defA = BridgedEnumDefinition<_Color>(
         name: 'Color',
         values: _Color.values,

@@ -72,7 +72,7 @@ final _plainPattern = RegExp(
 void main() {
   group('B5/R6: VM↔web signature-skew coercion', () {
     test(
-      'G-ISS-38a: skew gate ON emits ?? default coercion for SceneBuilder.pushOpacity.offset [2026-06-07] (PASS)',
+      'G-ISS-38-A: skew gate ON emits ?? default coercion for SceneBuilder.pushOpacity.offset [2026-06-07] (PASS)',
       () async {
         final code = await _generate(enableSkew: true);
         expect(
@@ -86,7 +86,7 @@ void main() {
     );
 
     test(
-      'G-ISS-38b: skew gate OFF leaves offset extraction uncoerced [2026-06-07] (PASS)',
+      'G-ISS-38-B: skew gate OFF leaves offset extraction uncoerced [2026-06-07] (PASS)',
       () async {
         final code = await _generate(enableSkew: false);
         expect(

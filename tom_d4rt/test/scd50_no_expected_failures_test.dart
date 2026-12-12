@@ -37,7 +37,7 @@
 // mean removing the coverage:
 //
 //   * assert the CURRENT behaviour and say in a comment that a change is the
-//     interesting event. `I-BUG-14a` does this — it asserts the record is NOT
+//     interesting event. `I-BUG-14-A` does this — it asserts the record is NOT
 //     native, so it passes while the gap is open and goes red when it closes.
 //     This is the preferred form: the test stays load-bearing.
 //   * `skip:` with a stated reason, tagged `(SKIP)`. `F-SCD4-10` does this,
@@ -185,7 +185,7 @@ void main() {
           'sync_generator_test.dart, tagged (FAIL) while passing since '
           '2026-02-10. Retag to (PASS).\n'
           'If it genuinely fails, assert the current behaviour and comment '
-          'that a change is the interesting event (see I-BUG-14a), or skip it '
+          'that a change is the interesting event (see I-BUG-14-A), or skip it '
           'with a stated reason and tag it (SKIP) (see F-SCD4-10). Prefer the '
           'first: it keeps the test load-bearing.',
     );

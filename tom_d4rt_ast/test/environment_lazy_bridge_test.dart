@@ -25,7 +25,7 @@ class _OtherWidget {
 void main() {
   group('IMP-OPT-3: thunk-capable bridge registry', () {
     test(
-      'IMP-OPT-3a: defineBridgeLazy defers construction until first lookup',
+      'IMP-OPT-3-A: defineBridgeLazy defers construction until first lookup',
       () {
         final env = Environment();
         var builds = 0;
@@ -44,7 +44,7 @@ void main() {
       },
     );
 
-    test('IMP-OPT-3b: lookup memoizes — the thunk runs at most once', () {
+    test('IMP-OPT-3-B: lookup memoizes — the thunk runs at most once', () {
       final env = Environment();
       var builds = 0;
       env.defineBridgeLazy('Widget', _Widget, () {
@@ -61,7 +61,7 @@ void main() {
       expect(identical(second, third), isTrue);
     });
 
-    test('IMP-OPT-3c: thunk resolves across the enclosing scope chain', () {
+    test('IMP-OPT-3-C: thunk resolves across the enclosing scope chain', () {
       final parent = Environment();
       final child = Environment(enclosing: parent);
       var builds = 0;
@@ -77,7 +77,7 @@ void main() {
     });
 
     test(
-      'IMP-OPT-3d: defineBridge (eager API) routes through the thunk + memo',
+      'IMP-OPT-3-D: defineBridge (eager API) routes through the thunk + memo',
       () {
         final env = Environment();
         final built = BridgedClass(nativeType: _Widget, name: 'Widget');
@@ -94,7 +94,7 @@ void main() {
       },
     );
 
-    test('IMP-OPT-3e: same-name collision preserves the displaced bridge', () {
+    test('IMP-OPT-3-E: same-name collision preserves the displaced bridge', () {
       final env = Environment();
       final first = BridgedClass(nativeType: _Widget, name: 'Widget');
       final second = BridgedClass(nativeType: _OtherWidget, name: 'Widget');
@@ -479,7 +479,7 @@ void main() {
   });
 
   group('IMP-OPT-17: N-of-M lazy materialization (build counter)', () {
-    test('IMP-OPT-17a: resolving N of M registered thunks builds exactly N', () {
+    test('IMP-OPT-17-A: resolving N of M registered thunks builds exactly N', () {
       // Models the generator's lazy emission: M classes registered as deferred
       // factory thunks, each incrementing a shared build counter when built.
       const total = 2064; // mirrors the flutter-material corpus size

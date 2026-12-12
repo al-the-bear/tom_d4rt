@@ -124,7 +124,7 @@ void main() {
     setUp(D4rtRunner.debugResetPool);
     tearDown(D4rtRunner.debugResetPool);
 
-    test('IMP-OPT-12a: providePackage returns false then true across two '
+    test('IMP-OPT-12-A: providePackage returns false then true across two '
         'instances', () {
       final first = D4rtRunner();
       expect(
@@ -147,7 +147,7 @@ void main() {
       expect(second.allowedPackages, contains('pkg_a'));
     });
 
-    test('IMP-OPT-12b: a package provided by instance 1 is NOT exposed in '
+    test('IMP-OPT-12-B: a package provided by instance 1 is NOT exposed in '
         'instance 2 that did not provide it', () {
       // Instance 1 provides pkg_a and pools AClass under it.
       final first = D4rtRunner();
@@ -204,7 +204,7 @@ void main() {
       );
     });
 
-    test('IMP-OPT-12c: two executes reuse one warm parent', () {
+    test('IMP-OPT-12-C: two executes reuse one warm parent', () {
       final first = D4rtRunner();
       expect(first.providePackage('pkg_c'), isFalse);
       first.registerBridgedClass(
@@ -230,7 +230,7 @@ void main() {
       );
     });
 
-    test('IMP-OPT-12d: no script-decl leak between executes or instances', () {
+    test('IMP-OPT-12-D: no script-decl leak between executes or instances', () {
       final first = D4rtRunner();
       first.executeBundleAs<int>(bundleWith(1, extraName: 'd1'));
       final firstChild = first.visitor!.globalEnvironment;

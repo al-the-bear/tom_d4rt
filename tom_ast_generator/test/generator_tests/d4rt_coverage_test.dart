@@ -555,7 +555,7 @@ void main() {
         },
       );
 
-      test('G-CLS-6b: Late field. [2026-02-10 06:37] (PASS)', () async {
+      test('G-CLS-6-B: Late field. [2026-02-10 06:37] (PASS)', () async {
         final result = await tester.runScriptOnly(
           config,
           '../d4_test_scripts/bin/dart_overview/cls06_late_field.dart',

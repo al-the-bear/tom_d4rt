@@ -76,16 +76,16 @@ void main() {
       generatedCode = await File(result.outputFiles.first).readAsString();
     });
 
-    test('GEN-055a: Detects BridgeRegistry class. [2026-02-14] (PASS)', () {
+    test('GEN-055-A: Detects BridgeRegistry class. [2026-02-14] (PASS)', () {
       expect(generatedCode, contains("name: 'BridgeRegistry'"));
     });
 
-    test('GEN-055b: Detects Worker class. [2026-02-14] (PASS)', () {
+    test('GEN-055-B: Detects Worker class. [2026-02-14] (PASS)', () {
       expect(generatedCode, contains("name: 'Worker'"));
     });
 
     test(
-      'GEN-055c: BridgeRegistry.register uses correct prefix for Interpreter. [2026-02-14] (PASS)',
+      'GEN-055-C: BridgeRegistry.register uses correct prefix for Interpreter. [2026-02-14] (PASS)',
       () {
         // The Interpreter type is defined in cross_file_type.dart, not in
         // cross_file_reference_source.dart. The generated code must NOT use
@@ -136,7 +136,7 @@ void main() {
     );
 
     test(
-      'GEN-055d: Worker.initialize uses correct prefix for cross-file params. [2026-02-14] (PASS)',
+      'GEN-055-D: Worker.initialize uses correct prefix for cross-file params. [2026-02-14] (PASS)',
       () {
         // Worker.initialize(Interpreter interpreter, {RuntimeConfig? config})
         // Both Interpreter and RuntimeConfig are from cross_file_type.dart

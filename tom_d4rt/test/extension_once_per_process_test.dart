@@ -32,7 +32,7 @@ void main() {
       tearDown(D4rt.debugResetPool);
 
       test(
-        'IMP-OPT-11a: two interpreters registering the same package fire the '
+        'IMP-OPT-11-A: two interpreters registering the same package fire the '
         'callback exactly once',
         () {
           var fireCount = 0;
@@ -57,7 +57,7 @@ void main() {
       );
 
       test(
-        'IMP-OPT-11b: canonical providePackage idiom fires extensions once',
+        'IMP-OPT-11-B: canonical providePackage idiom fires extensions once',
         () {
           var fireCount = 0;
 
@@ -90,7 +90,7 @@ void main() {
       );
 
       test(
-        'IMP-OPT-11c: distinct packages each fire once in registration order',
+        'IMP-OPT-11-C: distinct packages each fire once in registration order',
         () {
           final order = <String>[];
 

@@ -195,7 +195,7 @@ void main() {
         },
       );
 
-      test('G-CLS-6a: Generates setters map. [2026-02-10 06:37] (PASS)', () {
+      test('G-CLS-6-A: Generates setters map. [2026-02-10 06:37] (PASS)', () {
         expect(generatedCode, contains('setters: {'));
       });
 

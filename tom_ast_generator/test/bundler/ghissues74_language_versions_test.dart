@@ -12,6 +12,9 @@
 // moved into the virtual workspace under the project's language version;
 // before, the analyzer had no context for it (`Unable to find the context`).
 
+@Tags(['generation'])
+library;
+
 import 'dart:convert';
 import 'dart:io';
 

@@ -52,7 +52,7 @@ void main() {
     tearDown(D4rt.debugResetPool);
 
     test(
-      'IMP-OPT-9a: two consecutive executes reuse one warm parent (legacy)',
+      'IMP-OPT-9-A: two consecutive executes reuse one warm parent (legacy)',
       () {
         final interpreter = D4rt();
 
@@ -77,7 +77,7 @@ void main() {
       },
     );
 
-    test('IMP-OPT-9b: script state does not leak between executes (legacy)', () {
+    test('IMP-OPT-9-B: script state does not leak between executes (legacy)', () {
       final interpreter = D4rt();
 
       // First script declares top-level `a1`; it lands in that execute's child.
@@ -114,7 +114,7 @@ void main() {
       expect(parent.values.containsKey('a2'), isFalse);
     });
 
-    test('IMP-OPT-9c: migrated instances share one warm parent by signature', () {
+    test('IMP-OPT-9-C: migrated instances share one warm parent by signature', () {
       final first = D4rt();
       expect(
         first.providePackage('pkg_w'),
@@ -160,7 +160,7 @@ void main() {
       );
     });
 
-    test('IMP-OPT-9d: legacy instances do NOT share a warm parent across '
+    test('IMP-OPT-9-D: legacy instances do NOT share a warm parent across '
         'interpreters', () {
       final first = D4rt();
       final second = D4rt();
@@ -180,7 +180,7 @@ void main() {
       expect(D4rt.debugWarmParentCacheSize, 0);
     });
 
-    test('IMP-OPT-9e: providePackage pools definitions for reuse', () {
+    test('IMP-OPT-9-E: providePackage pools definitions for reuse', () {
       final first = D4rt();
       expect(first.providePackage('pkg_p'), isFalse);
       first.registerBridgedClass(

@@ -2436,8 +2436,10 @@ const Map<String, _Divergence> _divergentBaseline = {
   // global environment; the difference is the same in kind. GHISSUES35
   // (2026-11-11) mirrored that move into this copy, which still stepped one
   // `enclosing` - it passed against the published 0.212.1 only; the tree
-  // interpreter's extra script scope made IMP-OPT-10a/10c fail in the
-  // pre-publish pass.
+  // interpreter's extra script scope made IMP-OPT-10-A/10-C fail in the
+  // pre-publish pass. NEARIDS1 (2026-12-12) gave both copies' case names the
+  // variant segment (IMP-OPT-9-A, IMP-OPT-10-A), which moved the fingerprint
+  // without changing the difference.
   'warm_parent_package_pool_test.dart': _Divergence.necessary,
   // SCD171 changed the reference copy's F-SCC65-23: bridging `X509Certificate`
   // made a parameter annotation naming it start being CHECKED, so the case's
@@ -2503,7 +2505,7 @@ const Map<String, String> _divergenceFingerprints = <String, String>{
   'scd35_bridged_tearoff_as_callback_test.dart': '2af9f62cc4643311',
   'scc28_typed_undefined_member_test.dart': '607adb1f1f551b29',
   'stdlib/io/scd188_stdin_audit_reason_expiry_test.dart': '46be47f827711c3a',
-  'warm_parent_package_pool_test.dart': '3505d9a231e60e96',
+  'warm_parent_package_pool_test.dart': 'def55e66129c90ae',
   'stdlib/intentionally_unbridged_test.dart': '36e279706ad10b4f',
   'scc31_undefined_name_uncatchable_test.dart': '5168561b17d50b1b',
   'scc32_bridged_value_key_test.dart': '0a2b0b334d6eedaf',

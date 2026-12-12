@@ -213,7 +213,7 @@ void main() {
       expect(execute(source), equals([104, 101, 108, 108, 111]));
     });
 
-    test('I-STRING-16a: CodeUnits.length. [2026-05-04 09:00] (PASS)', () {
+    test('I-STRING-16-A: CodeUnits.length. [2026-05-04 09:00] (PASS)', () {
       // GEN-C3d: regression — `String.codeUnits` returns the private
       // `CodeUnits` type, which used to fail List dispatch because the
       // List bridge had no `isAssignable`. With `isAssignable: (v) => v
@@ -227,7 +227,7 @@ void main() {
       expect(execute(source), equals(5));
     });
 
-    test('I-STRING-16b: CodeUnits.first/.last/.isEmpty. '
+    test('I-STRING-16-B: CodeUnits.first/.last/.isEmpty. '
         '[2026-05-04 09:00] (PASS)', () {
       const source = '''
       main() {

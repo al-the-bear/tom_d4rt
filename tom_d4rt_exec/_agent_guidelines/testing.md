@@ -65,7 +65,7 @@ test('I-LIM-3: Isolate.run interpreted closure [2026-02-10 08:00]', () {
 | Prefix | Category | Example | Description |
 | -------- | ---------- | --------- | ------------- |
 | `I-LIM-n` | Known limitations | I-LIM-3 | Fundamental constraints or unsupported features |
-| `I-BUG-n` | Bugs | I-BUG-14a | Known issues that should be fixed |
+| `I-BUG-n` | Bugs | I-BUG-14-A | Known issues that should be fixed |
 
 #### Feature Categories
 

@@ -6,7 +6,7 @@ analyzer summaries, so its standard extraction emits a nullable local
 (`getNamedArgWithDefault<T?>(…)`) and forwards it directly to the call. That
 compiles on the VM but fails dart2js with:
 
-```
+```text
 The argument type 'Offset?' can't be assigned to the parameter type 'Offset'.
 ```
 
@@ -164,9 +164,9 @@ counterpart.
 `test/fixtures/vm_web_skew_source.dart` fixture:
 
 | Test | Asserts |
-|------|---------|
-| `G-ISS-38a` | gate **ON** → the skewed `offset` extraction is coerced (`getNamedArgWithDefault<…Offset?>(…) ?? …`). |
-| `G-ISS-38b` | gate **OFF** (default) → no coercion is emitted (committed bridges stay byte-identical); the plain nullable extraction is still present. |
+| --- | --- |
+| `G-ISS-38-A` | gate **ON** → the skewed `offset` extraction is coerced (`getNamedArgWithDefault<…Offset?>(…) ?? …`). |
+| `G-ISS-38-B` | gate **OFF** (default) → no coercion is emitted (committed bridges stay byte-identical); the plain nullable extraction is still present. |
 
 Both pass under `dart test test/vm_web_skew_test.dart`.
 
@@ -175,7 +175,7 @@ Both pass under `dart test test/vm_web_skew_test.dart`.
 ## Status — shipped core vs. deferred regeneration tail
 
 | Part | State |
-|------|-------|
+| --- | --- |
 | Registry + flag + integration site in `bridge_generator.dart` | **Shipped** (gate off → byte-identical). |
 | Unit tests (gate ON/OFF) | **Shipped, green.** |
 | This documentation | **Shipped.** |

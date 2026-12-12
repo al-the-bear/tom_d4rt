@@ -103,7 +103,7 @@ void main() {
     // a shape gap and not a correctness one. Pinned rather than left failing:
     // this file is a regression gate, and one sanctioned red made every other
     // red in it unreadable.
-    test('I-BUG-14a: Records with named fields stay interpreted. '
+    test('I-BUG-14-A: Records with named fields stay interpreted. '
         '[2026-02-10 06:37] (PASS)', () {
       const source = '''
 ({int x, int y}) main() {
@@ -167,11 +167,11 @@ Future<int> main() async {
   // ============================================================
 
   group('Fixed Bugs (SHOULD PASS)', () {
-    // Bug-14: >9 positional fields. Filed alongside I-BUG-14a as a won't-fix and
+    // Bug-14: >9 positional fields. Filed alongside I-BUG-14-A as a won't-fix and
     // grouped with it for months; it converts correctly and has done for as long
     // as anyone measured. Only the named-field half is still a gap.
     test(
-      'I-BUG-14b: Records with >9 positional fields. [2026-02-10 06:37] (PASS)',
+      'I-BUG-14-B: Records with >9 positional fields. [2026-02-10 06:37] (PASS)',
       () {
         const source = '''
 (int, int, int, int, int, int, int, int, int, int) main() {
