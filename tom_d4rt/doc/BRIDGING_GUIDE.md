@@ -694,6 +694,28 @@ The extension applies implicitly (`m.kind()`) where a script imports its
 library, as Dart's scope rules have it (`show` / `hide` and exports
 included), and by name as an override (`Kind(m).kind()`).
 
+An adapter's `target` is typed `Object?` (`BridgedExtensionGetterAdapter`,
+`BridgedExtensionSetterAdapter`, `BridgedExtensionMethodAdapter`): cast it
+before using it, as the generated adapters do. It is null only for an
+extension on a nullable type, which says so with `onTypeNullable: true`
+(`onTypeName` names the type without the `?`); such an extension also applies
+to a null receiver, as in Dart:
+
+```dart
+interpreter.registerBridgedExtension(
+  BridgedExtensionDefinition(
+    name: 'OrEmpty',
+    onTypeName: 'String',
+    onTypeNullable: true, // extension OrEmpty on String? { ... }
+    methods: {
+      'orEmpty': (visitor, target, positional, named, typeArgs) =>
+          (target as String?).orEmpty(),
+    },
+  ),
+  'package:my_app/or_empty.dart',
+);
+```
+
 ### Binding the Extension's Type Parameters
 
 The interpreter does not know an extension's own type parameters for a

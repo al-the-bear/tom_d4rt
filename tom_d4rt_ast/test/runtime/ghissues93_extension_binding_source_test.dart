@@ -54,7 +54,7 @@ AstBundle _bundle(String mode) => AstBundle.fromBytes(
   ).toBytes(),
 );
 
-D4rtRunner _runner({BridgedMethodAdapter? kind}) => D4rtRunner()
+D4rtRunner _runner({BridgedExtensionMethodAdapter? kind}) => D4rtRunner()
   ..registerBridgedExtension(
     BridgedExtensionDefinition(
       name: 'Kind',

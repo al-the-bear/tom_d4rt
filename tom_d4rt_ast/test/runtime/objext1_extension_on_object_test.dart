@@ -48,7 +48,7 @@ D4rtRunner _runner() => D4rtRunner()
       onTypeName: 'Object',
       methods: {
         'bridgedTag': (visitor, target, positional, named, typeArgs) =>
-            target.bridgedTag(),
+            (target as Object).bridgedTag(),
       },
     ),
     _tagging,

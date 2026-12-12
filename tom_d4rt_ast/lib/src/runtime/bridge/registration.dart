@@ -70,6 +70,28 @@ typedef BridgedInstanceGetterAdapter =
 typedef BridgedInstanceSetterAdapter =
     void Function(InterpreterVisitor? visitor, Object target, Object? value);
 
+/// Adapter for a bridged extension's instance getter. nullbrext1: [target]
+/// is `null` when the extension is on a nullable type
+/// ([BridgedExtensionDefinition.onTypeNullable]) and the receiver is null.
+typedef BridgedExtensionGetterAdapter =
+    Object? Function(InterpreterVisitor? visitor, Object? target);
+
+/// Adapter for a bridged extension's instance setter; [target] as for
+/// [BridgedExtensionGetterAdapter].
+typedef BridgedExtensionSetterAdapter =
+    void Function(InterpreterVisitor? visitor, Object? target, Object? value);
+
+/// Adapter for a bridged extension's instance method (and operator);
+/// [target] as for [BridgedExtensionGetterAdapter].
+typedef BridgedExtensionMethodAdapter =
+    Object? Function(
+      InterpreterVisitor visitor,
+      Object? target,
+      List<Object?> positionalArguments,
+      Map<String, Object?> namedArguments,
+      List<RuntimeType>? typeArguments,
+    );
+
 class BridgedEnumDefinition<T extends Enum> {
   /// The name under which the enum will be known in the interpreter.
   final String name;
@@ -217,18 +239,24 @@ class BridgedExtensionDefinition {
   /// Resolved to a [RuntimeType] at registration time.
   final String onTypeName;
 
+  /// nullbrext1: the on-type is nullable (`extension E on Object?`), so the
+  /// extension applies to null too and its adapters may receive a null
+  /// target. [onTypeName] names the type without the `?`.
+  final bool onTypeNullable;
+
   /// Adapters for instance getters.
-  final Map<String, BridgedInstanceGetterAdapter> getters;
+  final Map<String, BridgedExtensionGetterAdapter> getters;
 
   /// Adapters for instance setters.
-  final Map<String, BridgedInstanceSetterAdapter> setters;
+  final Map<String, BridgedExtensionSetterAdapter> setters;
 
   /// Adapters for instance methods.
-  final Map<String, BridgedMethodAdapter> methods;
+  final Map<String, BridgedExtensionMethodAdapter> methods;
 
   const BridgedExtensionDefinition({
     this.name,
     required this.onTypeName,
+    this.onTypeNullable = false,
     this.getters = const {},
     this.setters = const {},
     this.methods = const {},
@@ -254,7 +282,7 @@ class BridgedExtensionDefinition {
               List<RuntimeType>? typeArgs,
             ) {
               final target = _unwrapBridgedEnum(positionalArgs[0]);
-              return entry.value(visitor, target!);
+              return entry.value(visitor, target);
             },
         isGetter: true,
         arity: 1,
@@ -278,7 +306,7 @@ class BridgedExtensionDefinition {
               final value = positionalArgs.length > 1
                   ? _unwrapBridgedEnum(positionalArgs[1])
                   : null;
-              entry.value(visitor, target!, value);
+              entry.value(visitor, target, value);
               return null;
             },
         isSetter: true,
@@ -312,7 +340,7 @@ class BridgedExtensionDefinition {
               );
               return entry.value(
                 visitor,
-                target!,
+                target,
                 methodArgs,
                 unwrappedNamed,
                 typeArgs,
@@ -331,6 +359,7 @@ class BridgedExtensionDefinition {
       onType: onType,
       members: members,
       setters: setterMembers,
+      isOnNullableType: onTypeNullable,
     );
   }
 }

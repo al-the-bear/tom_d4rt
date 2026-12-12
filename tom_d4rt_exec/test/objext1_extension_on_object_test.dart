@@ -45,7 +45,7 @@ D4rt _interpreter() => D4rt()
       onTypeName: 'Object',
       methods: {
         'bridgedTag': (visitor, target, positional, named, typeArgs) =>
-            target.bridgedTag(),
+            (target as Object).bridgedTag(),
       },
     ),
     _tagging,

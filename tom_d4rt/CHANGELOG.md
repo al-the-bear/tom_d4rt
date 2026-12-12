@@ -1,5 +1,34 @@
 # Changelog
 
+## 1.294.0
+
+### Fixed — a bridged extension on a nullable type applies to null (nullbrext1)
+
+An extension on a nullable type (`extension E on Object?`, `on String?`)
+applies to a null receiver in Dart. An interpreted one did since 1.292.0
+(objext1); a bridged one never did: `BridgedExtensionDefinition` named its
+on-type without the `?`, and every adapter was called with `target!`. Now:
+
+- `BridgedExtensionDefinition.onTypeNullable` (default false) marks a
+  nullable on-type (`onTypeName` still names the type without the `?`); the
+  registration makes the extension's `isOnNullableType` true, so its members
+  are found for null.
+- An extension's adapters take `Object? target`: the new typedefs
+  `BridgedExtensionGetterAdapter`, `BridgedExtensionSetterAdapter` and
+  `BridgedExtensionMethodAdapter` type the definition's `getters`, `setters`
+  and `methods`. The target is null only for an extension with
+  `onTypeNullable: true`. The typedefs of bridged classes are unchanged.
+
+**Hand-written extension adapters:** an adapter that uses `target` without a
+cast (`target.length`) or declares `Object target` / is typed as
+`BridgedMethodAdapter` no longer compiles: cast the target
+(`(target as String).length`) or use the extension typedefs. Generated
+adapters cast already. tom_d4rt_generator writes `onTypeNullable` for a
+nullable on-type from its next release on.
+
+Name resolution: yes — a member on a null receiver resolves to a bridged
+extension on a nullable on-type.
+
 ## 1.293.0
 
 ### Fixed — `{}` for a declared Set is a set everywhere (setbrace1)
