@@ -41,6 +41,10 @@ const _generatorEntryPoints = <String>[
   'checkBridgeFreshness',
   'previewGeneration',
   'D4rtTester(',
+  // nullbrext1: the generator's testing helper, and a resolving bundle (the
+  // analyzer resolves the script), cost analyzer time too.
+  'runGenerationTest(',
+  'AstResolver(',
 ];
 
 /// Every `*_test.dart` under `test/`, recursively.

@@ -9,6 +9,7 @@
 /// the analyzer-based suite and runs the same file through `execute(sources:)`.
 /// This file is its bundle half, which has no counterpart in `tom_d4rt` and
 /// so can only be pinned here. Expected values are native Dart's.
+@Tags(['generation'])
 library;
 
 import 'dart:io';

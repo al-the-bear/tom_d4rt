@@ -1,3 +1,22 @@
+## 1.63.3
+
+### Changed — tom_d4rt_ast ^0.275.0 (setbrace1, nullbrext1)
+
+The interpreter floor moves to tom_d4rt_ast 0.275.0 (with tom_ast_generator
+^0.2.16; the conformance reference tom_d4rt to ^1.294.0):
+
+- `{}` bound to a declared `Set` is a set at top level, in static fields,
+  late variables and parameter defaults, and an int default bound to
+  `double` widens;
+- a bridged extension on a nullable type (`BridgedExtensionDefinition`
+  with `onTypeNullable: true`) applies to null. An extension's adapters
+  take `Object? target`: a hand-written adapter using `target` uncast
+  needs a cast.
+
+`test/setbrace1_set_from_braces_test.dart` and
+`test/nullbrext1_bridged_nullable_extension_test.dart` are the ports of
+tom_d4rt's tests.
+
 ## 1.63.2
 
 ### Changed — tom_d4rt_ast ^0.273.0 (cascextset1, objext1)

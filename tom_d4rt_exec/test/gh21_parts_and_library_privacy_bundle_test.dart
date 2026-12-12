@@ -8,6 +8,7 @@
 /// here; splitting them keeps the shared-name file a verbatim port (see
 /// `_plan_e2_static_in_closure_bundle_test.dart`). Expected values are native
 /// Dart's, as in the port.
+@Tags(['generation'])
 library;
 
 import 'package:test/test.dart';

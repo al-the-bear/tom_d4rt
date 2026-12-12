@@ -22,6 +22,7 @@
 /// 5. Optionally use [runIssueTest] with a D4rt script for runtime verification
 ///
 /// See [IssueTestHelper] for the full API.
+@Tags(['generation'])
 @TestOn('vm')
 library;
 
