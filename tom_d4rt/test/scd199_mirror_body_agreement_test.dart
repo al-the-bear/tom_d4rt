@@ -350,7 +350,8 @@ const _divergentBodies = <String, Map<String, String>>{
     // GHISSUES73: 6ba592d9 -> a65e7fb1, both trees check a cascade's index
     // write against a written collection's type arguments alike.
     // GHISSUES77: a65e7fb1 -> 36d77fc1, both trees changed alike (collection bases, statics through an instance, async extension methods, field Set literals).
-    'InterpreterVisitor._executeCascadeAssignment': '36d77fc1',
+    // CASCEXTSET1: 36d77fc1 -> 8e5b7b73, both trees try an extension setter in a cascade property section alike.
+    'InterpreterVisitor._executeCascadeAssignment': '8e5b7b73',
     'InterpreterVisitor._executeClassicFor': 'd58610fd',
     'InterpreterVisitor._mapCompoundToOperatorName': 'd728ed84',
     // SCE104 extracted both from `visitAsExpression`, whose divergence they
@@ -396,7 +397,8 @@ const _divergentBodies = <String, Map<String, String>>{
     // override alike.
     // GHISSUES56: 3aae082b -> eeaf74ed, both trees update an extension-only property through the extension alike.
     // GHISSUES75: eeaf74ed -> 913ac1f1, both trees note the receiver of an extension setter and index setter, and call an extension `[]=` on a bridged receiver, alike.
-    'InterpreterVisitor.visitAssignmentExpression': '913ac1f1',
+    // CASCEXTSET1: 913ac1f1 -> af139c1b, both trees pass the bridged native of an implicit `this` (an extension body's receiver) to its setter adapter alike.
+    'InterpreterVisitor.visitAssignmentExpression': 'af139c1b',
     // GHISSUES53: de77a7f3 -> 722454d8, both trees dispatch an explicit extension
     // override alike.
     // GHISSUES75: 722454d8 -> d4e21070, both trees note the receiver of an extension operator alike.

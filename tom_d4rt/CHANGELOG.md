@@ -1,5 +1,32 @@
 # Changelog
 
+## 1.291.0
+
+### Fixed — a cascade assigns through an extension setter (cascextset1)
+
+A cascade's property section looked only at the target's own setters. A
+bridged extension setter worked when assigned plainly (`w.labelValue = 'x'`),
+but `Widgetish()..labelValue = null` threw `No setter 'labelValue' for
+assignment in cascade.`; a script extension's setter on a script class was
+skipped too, and the value stored as a field of the instance. A cascade
+section (`..name = v`, `..name op= v`) now goes through the extension setter
+applying to the target when the target declares no such property, as the
+plain assignment does: the bridged target's extension receives the native
+object, a compound section reads the extension getter of the same name. A
+property the class declares itself still wins, as in Dart.
+
+### Fixed — an extension body assigns its bridged receiver's property
+
+Inside a script extension on a bridged class, an implicit assignment to the
+receiver's property (`label = v` in `extension E on Gadget { set tag(String
+v) => label = v; }`) failed with `NoSuchMethodError: ... has no instance
+getter 'nativeObject'`: the receiver there is the native object itself, not
+its wrapper. The setter adapter now gets the native object in both cases.
+
+Name resolution: yes — a cascade section's `..name = v` resolves to an
+extension setter where the target declares no member of that name (before: a
+"No setter" error on a bridged target, a new field on a script instance).
+
 ## 1.290.0
 
 ### Changed — a dynamic assignment to an undeclared name calls noSuchMethod (nsmset1)

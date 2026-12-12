@@ -103,6 +103,14 @@ const Map<String, String> _deferred = {
   // the post-publish full corpus recorded under `Verification runs` at that
   // pair (ghissues9990, 2026-12-07). An empty map is the normal state; each
   // entry is a debt with its reason, deleted when the run is made.
+  '0.272.0':
+      'cascextset1: a cascade section reaches an extension setter. The '
+      'twins certify only a published interpreter, so the full corpus runs '
+      'in both twins after tom_d4rt 1.291.0 / tom_d4rt_ast 0.272.0 are '
+      'published; this entry goes with that run.',
+  '1.291.0':
+      'cascextset1: the tom_d4rt twin of 0.272.0, deferred for the same '
+      'post-publish corpus run.',
 };
 
 List<int> _key(String v) => v.split('.').map(int.parse).toList();

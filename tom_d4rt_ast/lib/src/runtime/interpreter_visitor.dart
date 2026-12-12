@@ -3472,8 +3472,11 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
                 }
                 D4.withActiveVisitor<void>(
                   this,
-                  () =>
-                      setterAdapter(this, thisInstance.nativeObject, rhsValue),
+                  () => setterAdapter(
+                    this,
+                    bridgedInstance.nativeObject,
+                    rhsValue,
+                  ),
                 );
                 return rhsValue; // Simple assignment returns RHS value
               } else {
@@ -3489,7 +3492,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
                 }
                 final currentValue = getterAdapter(
                   this,
-                  thisInstance.nativeObject,
+                  bridgedInstance.nativeObject,
                 );
                 // 2. Calculate new value
                 Object? newValue = computeCompoundValue(
@@ -3505,8 +3508,11 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
                 }
                 D4.withActiveVisitor<void>(
                   this,
-                  () =>
-                      setterAdapter(this, thisInstance.nativeObject, newValue),
+                  () => setterAdapter(
+                    this,
+                    bridgedInstance.nativeObject,
+                    newValue,
+                  ),
                 );
                 return newValue; // Compound assignment returns new value
               }
@@ -9247,6 +9253,40 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
     return null;
   }
 
+  /// cascextset1: `target..name = v` / `target..name op= v` through the
+  /// extension setter [name] when the target itself declares no such
+  /// property, as the plain assignment does (`target.name = v`): a script
+  /// class without the member, a bridged class without the setter adapter
+  /// (the extension then receives the native object). [_noOverride] when
+  /// the target declares it or no extension setter applies.
+  Object? _cascadeExtensionAssign(
+    Object? targetValue,
+    InterpretedInstance? interpreted,
+    String name,
+    String operatorType,
+    Object? rhs,
+    SAstNode access,
+  ) {
+    if (interpreted != null && _instanceDeclaresProperty(interpreted, name)) {
+      return _noOverride;
+    }
+    final (bridged, isBridged) = toBridgedInstance(targetValue);
+    if (isBridged &&
+        bridged!.bridgedClass.findInstanceSetterAdapter(name) != null) {
+      return _noOverride;
+    }
+    final receiver = isBridged
+        ? bridged!.nativeObject
+        : (interpreted ?? targetValue);
+    return _extensionPropertyUpdate(
+      receiver,
+      name,
+      operatorType,
+      rhs,
+      access: access,
+    );
+  }
+
   Object? _executeCascadeIndexAccess(
     Object? targetValue,
     SIndexExpression node,
@@ -9298,6 +9338,15 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
     if (lhs is SSimpleIdentifier) {
       // Property assignment: targetValue.propertyName op= rhsValue
       final propertyName = lhs.name;
+      final viaExtension = _cascadeExtensionAssign(
+        targetValue,
+        interpreted,
+        propertyName,
+        operatorType,
+        rhsValue,
+        lhs,
+      );
+      if (!identical(viaExtension, _noOverride)) return null;
       Object? newValue;
       if (operatorType == '=') {
         newValue = rhsValue;
@@ -9500,6 +9549,15 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
       final isProxyTargetP =
           interpretedP != null && !identical(interpretedP, targetValue);
       final propertyName = lhs.propertyName!.name;
+      final viaExtension = _cascadeExtensionAssign(
+        targetValue,
+        interpretedP,
+        propertyName,
+        operatorType,
+        rhsValue,
+        lhs,
+      );
+      if (!identical(viaExtension, _noOverride)) return null;
       Object? newValue;
 
       if (operatorType == '=') {
