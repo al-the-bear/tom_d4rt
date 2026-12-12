@@ -35,6 +35,8 @@ import 'source_package.dart';
 import 'generation_timings.dart';
 import 'imported_names.dart';
 import 'package_config_locator.dart';
+import 'proxy_generator.dart'
+    show interpreterAtLeast, nullableExtensionInterpreterFloors;
 import 'public_import_targets.dart';
 
 // =============================================================================
@@ -590,6 +592,12 @@ class ExtensionInfo {
   /// Used to create auxiliary imports when the on-type isn't exported from the barrel.
   final String? onTypeUri;
 
+  /// nullbrext1: the on-type is nullable (`extension E on Object?`):
+  /// [onTypeName] names it without the `?`, the definition is written with
+  /// `onTypeNullable: true`, and the adapters cast the target to the nullable
+  /// type.
+  final bool onTypeNullable;
+
   /// The source file containing this extension.
   final String sourceFile;
 
@@ -623,6 +631,7 @@ class ExtensionInfo {
     this.onTypeFullName,
     this.onTypeArgUris = const {},
     this.onTypeUri,
+    this.onTypeNullable = false,
     required this.sourceFile,
     this.getterNames = const [],
     this.setterNames = const [],
@@ -644,6 +653,7 @@ class ExtensionInfo {
     onTypeFullName: onTypeFullName,
     onTypeArgUris: onTypeArgUris,
     onTypeUri: onTypeUri,
+    onTypeNullable: onTypeNullable,
     sourceFile: sourceFile,
     getterNames: getterNames,
     setterNames: setterNames,
@@ -1221,6 +1231,14 @@ const noExportsFoundError = 'No exports found in barrel files';
 class BridgeGenerator {
   /// Workspace root path.
   final String workspacePath;
+
+  /// nullbrext1: whether the project's interpreter registers an extension on
+  /// a nullable on-type ([nullableExtensionInterpreterFloors]).
+  late final bool _nullableExtensionsSupported = interpreterAtLeast(
+    workspacePath,
+    d4rtImport,
+    nullableExtensionInterpreterFloors,
+  );
 
   /// Records extension setters' parameter types and extension type
   /// parameters for the extensions discovered through imports (GEN-049), the
@@ -4690,6 +4708,8 @@ class BridgeGenerator {
               onTypeFullName: onTypeFullName,
               onTypeArgUris: onTypeArgUris,
               onTypeUri: onTypeUri,
+              onTypeNullable:
+                  extendedType.nullabilitySuffix == NullabilitySuffix.question,
               sourceFile: extUri.toString(),
               getterNames: getterNames,
               setterNames: setterNames,
@@ -7101,13 +7121,23 @@ class BridgeGenerator {
           ? ext.onTypeName
           : _resolveExtensionOnType(ext);
       // GEN-063: Use full generic type for cast (e.g., List<CommandResult> not just List)
-      final onTypeCast = _resolveExtensionCastType(ext, onTypePrefixed);
+      // nullbrext1: a nullable on-type casts to the nullable type, so a null
+      // receiver reaches the native extension - when the project's
+      // interpreter can register it ([nullableExtensionInterpreterFloors]).
+      final onTypeNullable =
+          ext.onTypeNullable && _nullableExtensionsSupported;
+      final onTypeCast =
+          '${_resolveExtensionCastType(ext, onTypePrefixed)}'
+          '${onTypeNullable ? '?' : ''}';
       buffer.writeln('      BridgedExtensionDefinition(');
       final extName = ext.name;
       if (extName != null) {
         buffer.writeln("        name: '${_escapeString(extName)}',");
       }
       buffer.writeln("        onTypeName: '${_escapeString(ext.onTypeName)}',");
+      if (onTypeNullable) {
+        buffer.writeln('        onTypeNullable: true,');
+      }
 
       // Getter adapters
       if (ext.getterNames.isNotEmpty) {

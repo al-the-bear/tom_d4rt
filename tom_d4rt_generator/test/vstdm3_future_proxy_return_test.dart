@@ -9,6 +9,7 @@
 // ("expected Future<List<SuggestionSpan>?>, got Future<Object?>"). The proxy
 // now maps the value through `then`, extracting each completion as the element
 // type, which yields a genuine `Future<T>`.
+@Tags(['generation'])
 library;
 
 import 'dart:io';

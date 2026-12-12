@@ -1,3 +1,21 @@
+# Changelog
+
+## 1.79.0
+
+### Added — extensions on nullable on-types apply to null (nullbrext1)
+
+An extension on a nullable type (`extension E on Object?`, `on String?`) is
+written with `onTypeNullable: true` and adapters that cast the target to the
+nullable type (`target as Object?`), so the bridged extension applies to a
+null receiver, as in Dart. The on-type is still named without the `?`.
+Before, the `?` was dropped: the extension was registered as one on the
+non-nullable type and its adapters cast the target non-null.
+
+The flag needs tom_d4rt 1.294.0 / tom_d4rt_ast 0.275.0
+(`BridgedExtensionDefinition.onTypeNullable`); for a project resolving an
+older interpreter the extension is written as before. Extensions on
+non-nullable types are written unchanged.
+
 ## 1.78.0
 
 ### Changed — generated files are written as emitted; no formatter (genfmt1)
@@ -492,7 +510,7 @@ type. When native code called a proxied override declared to return `List<E>`,
 `Iterable<E>` or a `Future` of one - Flutter 3.47's text field calls a script's
 `SpellCheckService.fetchSpellCheckSuggestions` itself - the proxy passed the
 script list to `extractBridgedArg<List<E>>`, which refused it ("expected
-List<SuggestionSpan>?, got List<Object?>"). The proxy now rebuilds such a list
+`List<SuggestionSpan>?`, got `List<Object?>`"). The proxy now rebuilds such a list
 with `D4.coerceList<E>`, which unwraps each element, directly and inside the
 future's `then`. Function-typed elements keep the earlier path.
 
@@ -673,8 +691,8 @@ regenerated bridges keep their full surface.
 
 An interpreted `async` method returns `Future<Object?>` whatever it declares,
 so when native code called such an override through a generated proxy,
-`extractBridgedArg<Future<T>>` threw ("expected Future<T>, got
-Future<Object?>"). Flutter 3.47 calls a script's
+`extractBridgedArg<Future<T>>` threw ("expected `Future<T>`, got
+`Future<Object?>`"). Flutter 3.47 calls a script's
 `SpellCheckService.fetchSpellCheckSuggestions` from the text field it
 configures, which is how it surfaced. For a `Future<T>` return with a non-top
 `T`, the proxy now maps an untyped future through `then`, extracting each
@@ -893,8 +911,10 @@ FREEZE — `example/d4` did, at `tom_d4rt_ast` 0.19.0, whose exports lacked four
 symbols HEAD referenced. The compile failed, `prepareBridges` returned false,
 and the suite reported
 
-    418 passing, 2 failing — d4rt_coverage_test.dart (setUpAll),
-                             d4rt_tester_test.dart (setUpAll)
+```text
+418 passing, 2 failing — d4rt_coverage_test.dart (setUpAll),
+                         d4rt_tester_test.dart (setUpAll)
+```
 
 with those two failures standing in for 122 withheld tests and nothing naming
 the versions. Twenty minutes of bisection for one line of data the method had
@@ -942,9 +962,9 @@ place the write set was computed twice.
 taking what `generateBridgesFromExports` reported having written. The two agree
 today only by luck, and they part in two knowable cases:
 
-* **Directory mode** writes one `*.b.dart` per source file and reports them
+- **Directory mode** writes one `*.b.dart` per source file and reports them
   all; the re-derived path named a single file.
-* **A module with nothing bridgeable** returns early having written NOTHING,
+- **A module with nothing bridgeable** returns early having written NOTHING,
   and the re-derived path named a file that does not exist — which
   `--verify-output` would then try to analyse.
 
@@ -1034,7 +1054,9 @@ default they cannot see.
 That property is the Dart runtime only under `dart run`; the compiled `d4rtgen`
 is its own `resolvedExecutable`, so the command it actually ran was
 
-    d4rtgen analyze --format=machine <paths>
+```text
+d4rtgen analyze --format=machine <paths>
+```
 
 The child parsed `analyze` as a positional, generated bridges in the working
 directory, printed nothing this parser recognised as a diagnostic, and exited
@@ -1122,8 +1144,10 @@ subclass with no annotation, inconsistent variant arity) are forwarded too.
 `generateRelaxers` returned an empty stub at two points BEFORE it ever scanned
 for user relaxers:
 
-    Step 1  genericExtractionSites.isEmpty  → "No generic extraction sites collected"
-    Step 2  targets.isEmpty                 → "No relaxer targets after filtering"
+```text
+Step 1  genericExtractionSites.isEmpty  → "No generic extraction sites collected"
+Step 2  targets.isEmpty                 → "No relaxer targets after filtering"
+```
 
 `scanUserRelaxers` did not run until Step 3. So a package whose only relaxer
 content is hand-written — `<relaxer output dir>/user_relaxers/*_user_relaxer.dart`
@@ -1187,8 +1211,10 @@ absolute one, so the same project generated the two ways produced two different
 files — and `checkBridgeFreshness` normalises away the `// Generated:` line and
 nothing else, so they could never compare equal:
 
-    CLI      // Source: example/d4/lib/test_extensions.dart
-    library  // Source: /Users/<user>/…/example/d4/lib/test_extensions.dart
+```text
+CLI      // Source: example/d4/lib/test_extensions.dart
+library  // Source: /Users/<user>/…/example/d4/lib/test_extensions.dart
+```
 
 Following the regeneration command that every `example_bridges_fresh_test.dart`
 PRINTS therefore turned a fresh example stale, and told the reader to commit the
@@ -1204,7 +1230,9 @@ The header now uses `_getPackageUri` — the same mapping the generator already
 applies to imports — so sky_engine becomes `dart:ui`, a pub-cache path becomes
 `package:<name>/…`, and every spelling of one file maps to one URI:
 
-    both     // Source: package:d4_example/test_extensions.dart
+```text
+both     // Source: package:d4_example/test_extensions.dart
+```
 
 `test/sce42_source_header_test.dart` pins the emitted header, not just the URI
 mapping: the mapping was already correct before this change, so a test that
@@ -1850,8 +1878,10 @@ declarations as well. Dart does not treat them as peers — it applies
 non-platform one with no ambiguity. So under 1.27.0 any script naming a type
 that a `dart:*` library also declares failed:
 
-    Ambiguous Name Error: The name 'TextStyle' is declared by more than one
-    library in scope, so it cannot be used unqualified.
+```text
+Ambiguous Name Error: The name 'TextStyle' is declared by more than one
+library in scope, so it cannot be used unqualified.
+```
 
 `dart:ui` declares `TextStyle`, which is most Flutter scripts. 1.30.1 restores
 precedence. All three affected versions are published, so a floor below 1.30.1
@@ -1885,17 +1915,21 @@ GEN-123 let `d4rtgen -s .` reach the analyzer; this fixes what it then wrote.
 `_getPackageUri` maps a source file to the URI embedded in the generated
 bridge, and every probe it uses looks for a **leading-separator** segment:
 
-    normalizedPath.indexOf('/lib/')
-    normalizedPath.indexOf('/test/')
-    normalizedPath.contains('/sky_engine/lib/')
+```text
+normalizedPath.indexOf('/lib/')
+normalizedPath.indexOf('/test/')
+normalizedPath.contains('/sky_engine/lib/')
+```
 
 A relative path can never contain one, so `lib/tom_d4rt_cli_api.dart` matched
 nothing and fell through to the raw-path fallback. The visible damage was in
 `bridgeReExports()`, whose `source` is the key `registerLibraryReExport` looks
 up when a script imports the barrel:
 
-    - (source: 'package:tom_d4rt_dcli/tom_d4rt_cli_api.dart', …)
-    + (source: 'lib/tom_d4rt_cli_api.dart', …)
+```text
+- (source: 'package:tom_d4rt_dcli/tom_d4rt_cli_api.dart', …)
++ (source: 'lib/tom_d4rt_cli_api.dart', …)
+```
 
 No importer can ever match `lib/…`, so every re-export declared by a barrel
 regenerated from a relative scan root was silently dead.
@@ -1938,8 +1972,10 @@ CHANGELOG entry at all — not renamed away, simply omitted — which is the cas
 
 `d4rtgen -s .` aborted on the one corpus project that carries user bridges:
 
-    Error processing ./d4rt_userbridges_sample: Invalid argument(s):
-      Only absolute normalized paths are supported: d4rt_userbridges_sample
+```text
+Error processing ./d4rt_userbridges_sample: Invalid argument(s):
+  Only absolute normalized paths are supported: d4rt_userbridges_sample
+```
 
 The same command with `-s "$(pwd)"` succeeded, so the defect was never in the
 project — it was that a relative project directory reached the analyzer.
@@ -1948,7 +1984,9 @@ The analyzer requires every path it is given to be **absolute and normalized**.
 That is one rule with two independent halves, and it was written out by hand at
 five call sites. Three of them satisfied only the second half:
 
-    final normalizedProjectDir = p.normalize(projectDir);   // WRONG
+```text
+final normalizedProjectDir = p.normalize(projectDir);   // WRONG
+```
 
 `p.normalize` collapses `.` and `..`; it does not make a path absolute. The two
 correct sites additionally joined against `Directory.current.path`. Only a
@@ -2379,7 +2417,7 @@ reading the log could not tell the bug had been fixed.*
   unchanged. Dart parses bare `const {}` as an empty **Map** (static type
   `Object`), so the generated constructor call failed with
   `argument_type_not_assignable` ("The argument type 'Object' can't be
-  assigned to the parameter type 'Set<String>'") — visible at
+  assigned to the parameter type `'Set<String>'`") — visible at
   `dart compile exe` and `dart analyze`, and the cause of broken
   `tom_build_cli` bridge calls after regeneration. `_getTypedDefaultValue`
   now has a `Set` branch (checked before `Map`) that renders both bare and
@@ -2891,7 +2929,7 @@ pub.dev is a different build; this repository's 1.8.7 content shipped as
 
 ### Changes
 - **Repository reorganization**: Moved to tom_module_d4rt repository as part of modular workspace structure
-- Updated repository URL to https://github.com/al-the-bear/tom_module_d4rt
+- Updated repository URL to <https://github.com/al-the-bear/tom_module_d4rt>
 - Package now published to pub.dev (removed `publish_to: none`)
 - **followReExports feature**: Bridge generator can now follow re-exports from external packages
 

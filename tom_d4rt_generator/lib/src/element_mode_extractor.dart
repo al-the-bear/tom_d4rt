@@ -23,6 +23,7 @@ import 'package:analyzer/src/dart/element/element.dart'
 import 'package:analyzer/src/dart/element/inheritance_manager3.dart'
     show InheritanceManager3, Name;
 import 'package:analyzer/dart/element/element.dart';
+import 'package:analyzer/dart/element/nullability_suffix.dart';
 import 'package:analyzer/dart/element/type.dart';
 
 import 'bridge_generator.dart'
@@ -786,6 +787,8 @@ class ElementModeExtractor {
         name: name,
         onTypeName: onTypeName,
         onTypeUri: onTypeUri,
+        onTypeNullable:
+            extendedType.nullabilitySuffix == NullabilitySuffix.question,
         sourceFile: _currentSourceFile ?? '',
         getterNames: getterNames,
         setterNames: setterNames,

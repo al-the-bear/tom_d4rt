@@ -693,10 +693,10 @@ packages:
     dependency: "direct main"
     description:
       name: tom_d4rt
-      sha256: f10d64c23801fc1bf141ed0d70739fd50751bd35dcf0e078c6bdd566232d76f6
+      sha256: f270f1f72397fb615736539656ff757b937c48e1045633fd974497f779978d53
       url: "https://pub.dev"
     source: hosted
-    version: "1.292.0"
+    version: "1.294.0"
   tom_dcli:
     dependency: transitive
     description:

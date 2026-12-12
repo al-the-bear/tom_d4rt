@@ -18,6 +18,9 @@
 ///      interface proxy and forwards an `InterpretedInstance.compareTo` back
 ///      through `findInstanceMethod/bind` and a call (`D4.enterInterpreted` on an
 ///      interpreter with the entry hooks) + `D4.extractBridgedArg<int>`.
+@Tags(['generation'])
+library;
+
 import 'dart:io';
 
 import 'package:path/path.dart' as p;

@@ -14,6 +14,9 @@
 // runtime side is tested in tom_d4rt (ghfeatures1_execution_hooks_test.dart,
 // EH-10) and tom_d4rt_ast.
 
+@Tags(['generation'])
+library;
+
 import 'dart:convert';
 import 'dart:io';
 

@@ -34,6 +34,10 @@ const _generatorEntryPoints = <String>[
   'runD4rtgen(',
   'createD4rtgenExecutors(',
   'D4rtgenExecutor(',
+  // nullbrext1: the proxy generator and the testing helper run the
+  // analyzer too.
+  'generateProxies(',
+  'runGenerationTest(',
 ];
 
 /// Every `*_test.dart` under `test/`, recursively.

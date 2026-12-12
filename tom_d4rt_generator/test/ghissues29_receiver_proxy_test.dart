@@ -16,6 +16,9 @@
 // emits receivers only when the project resolves an interpreter that has the
 // mark and the interface.
 
+@Tags(['generation'])
+library;
+
 import 'dart:convert';
 import 'dart:io';
 

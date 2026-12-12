@@ -8,6 +8,7 @@
 // `extractBridgedArg<List<E>>`, which refused it ("expected
 // List<SuggestionSpan>?, got List<Object?>"). The proxy now rebuilds such a
 // list with `D4.coerceList<E>`, directly and inside the future's `then`.
+@Tags(['generation'])
 library;
 
 import 'dart:io';

@@ -731,6 +731,15 @@ const Map<String, String> strictNamedArgsInterpreterFloors = {
   'tom_d4rt_ast': '0.265.0',
 };
 
+/// nullbrext1: the first interpreter versions with
+/// `BridgedExtensionDefinition.onTypeNullable` and `Object? target` extension
+/// adapters. Below them an extension on a nullable on-type is written as
+/// before (no flag, a non-null cast), so it never applies to null.
+const Map<String, String> nullableExtensionInterpreterFloors = {
+  'tom_d4rt': '1.294.0',
+  'tom_d4rt_ast': '0.275.0',
+};
+
 /// ghissues88: [config] as it can be generated for [projectPath]. When
 /// `strictNamedArgs` is on for any module but the project's interpreter is
 /// older than [strictNamedArgsInterpreterFloors] (or not one of the two), the
