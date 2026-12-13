@@ -1282,6 +1282,7 @@ class AstConverter {
       offset: node.offset,
       length: node.length,
       isConst: node.constKeyword != null,
+      inConstantContext: node.inConstantContext,
       typeArguments: convert(node.typeArguments) as STypeArgumentList?,
       elements: _nodesAs<SCollectionElement>(node.elements),
     );
@@ -1292,6 +1293,7 @@ class AstConverter {
       offset: node.offset,
       length: node.length,
       isConst: node.constKeyword != null,
+      inConstantContext: node.inConstantContext,
       isMap: node.isMap,
       isSet: node.isSet,
       typeArguments: convert(node.typeArguments) as STypeArgumentList?,

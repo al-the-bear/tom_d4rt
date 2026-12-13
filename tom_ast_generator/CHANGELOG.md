@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.2.17
+
+### Changed — a literal records its constant context (constdecl1)
+
+The converter records the analyzer's `inConstantContext` on every list and
+set/map literal (`SListLiteral` / `SSetOrMapLiteral.inConstantContext`,
+tom_ast_model 0.3.6). tom_d4rt_ast 0.276.0 makes a literal const when it is
+written `const` or in a constant context, so in a bundle written by this
+version `const List<int> l = []; l.add(1)` throws UnsupportedError, as in
+Dart; a bundle written earlier keeps only the written `const`. Floors:
+tom_ast_model ^0.3.6, tom_d4rt_ast ^0.276.0.
+`tool/write_constdecl1_fixtures.dart` writes the AST twin's bundles for the
+change.
+
 ## 0.2.16
 
 ### Changed — tom_d4rt_ast ^0.275.0 (setbrace1, nullbrext1)
