@@ -867,16 +867,17 @@ _PairVerdict _verdict(String subOutcome, String supOutcome) {
 Future<String> _outcome(
   FutureOr<Object?> Function() f, [
   Object? receiver,
+  Duration settle = _settle,
 ]) async {
   String result;
   try {
-    result = await _describe(f());
+    result = await _describe(f(), settle);
   } catch (e) {
     result = 'THROW ${e.runtimeType}';
   }
   if (receiver is Iterable || receiver is Map || receiver is StringBuffer) {
     try {
-      result += ' | after: ${await _describe(receiver)}';
+      result += ' | after: ${await _describe(receiver, settle)}';
     } catch (e) {
       result += ' | after: THROW ${e.runtimeType}';
     }
@@ -886,12 +887,45 @@ Future<String> _outcome(
 
 /// How long an io result may take to arrive. A result still outstanding is
 /// recorded as `pending` / `open` — a state, compared like any other.
+///
+/// Some results never arrive by design: `close` and `addStream` on a sink
+/// nobody listens to, a `watch` stream, the stream a WebSocket's `addStream`
+/// delivers. They are outstanding on BOTH sides, cost [_settle] each, and are
+/// compared as agreeing. A result that does arrive takes a few milliseconds on
+/// an idle machine, but under load a file sink's `close` can take longer than
+/// [_settle] on one side only; [_comparePair] waits for such a pair again.
 const _settle = Duration(milliseconds: 500);
 
-Future<String> _describe(Object? v) async {
+/// How long [_comparePair] waits when only one side of a pair was outstanding
+/// after [_settle]: long enough for io under heavy load, and spent only on a
+/// pair that would otherwise be reported as divergent.
+const _settleCeiling = Duration(seconds: 30);
+
+/// Whether an outcome holds a result that had not arrived within its settle.
+bool _outstanding(String outcome) =>
+    outcome.contains('Future(pending)') || outcome.contains('Stream(open)');
+
+/// Runs one side of a pair, then the other, each within [_settle]. When the
+/// two differ and exactly one of them is outstanding, the pair is run again —
+/// fresh receivers, both sides — waiting up to [ceiling], so a slow io result
+/// is compared by what it delivers. A pair outstanding on both sides is not
+/// re-run, and a side that never delivers is still outstanding after
+/// [ceiling], so a real difference is reported all the same.
+Future<(String, String)> _comparePair(
+  Future<String> Function(Duration settle) sub,
+  Future<String> Function(Duration settle) sup, {
+  Duration ceiling = _settleCeiling,
+}) async {
+  final a = await sub(_settle);
+  final b = await sup(_settle);
+  if (a == b || _outstanding(a) == _outstanding(b)) return (a, b);
+  return (await sub(ceiling), await sup(ceiling));
+}
+
+Future<String> _describe(Object? v, [Duration settle = _settle]) async {
   if (v is Future) {
     try {
-      return 'Future(${await _describe(await v.timeout(_settle))})';
+      return 'Future(${await _describe(await v.timeout(settle), settle)})';
     } on TimeoutException {
       return 'Future(pending)';
     } catch (e) {
@@ -900,7 +934,7 @@ Future<String> _describe(Object? v) async {
   }
   if (v is Stream) {
     try {
-      return 'Stream(${await _describe(await v.toList().timeout(_settle))})';
+      return 'Stream(${await _describe(await v.toList().timeout(settle), settle)})';
     } on TimeoutException {
       return 'Stream(open)';
     } catch (e) {
@@ -1104,6 +1138,60 @@ void main() {
     // rejecting the same bad arguments produce DIFFERENT messages, so they are
     // reported as a divergence before the vacuous branch is consulted.
     // Asserted directly for that reason.
+    // SCC51SETTLE: a result that arrives after [_settle] on one side only is a
+    // slow machine, not a difference. Each case names the side it builds, so
+    // the three behaviours of [_comparePair] are asserted without real io.
+    test('SCC51SETTLE-1: a result one side delivers late is waited for, not '
+        'reported [2026-12-13] (PASS)', () async {
+      var subCalls = 0;
+      final (a, b) = await _comparePair(
+        (settle) {
+          subCalls++;
+          // Late on the first run only, as a file close under load is.
+          final late = subCalls == 1;
+          return _outcome(
+            () => Future<int>.delayed(
+              late ? _settle * 2 : Duration.zero,
+              () => 1,
+            ),
+            null,
+            settle,
+          );
+        },
+        (settle) => _outcome(() => Future<int>.value(1), null, settle),
+        ceiling: const Duration(seconds: 5),
+      );
+      expect(subCalls, 2, reason: 'the pair is run again once');
+      expect(a, 'Future(int(1))');
+      expect(b, a);
+    });
+
+    test('SCC51SETTLE-2: a side that never delivers is still a difference '
+        '[2026-12-13] (PASS)', () async {
+      final (a, b) = await _comparePair(
+        (settle) => _outcome(() => Completer<int>().future, null, settle),
+        (settle) => _outcome(() => Future<int>.value(1), null, settle),
+        ceiling: const Duration(seconds: 1),
+      );
+      expect(a, 'Future(pending)');
+      expect(b, 'Future(int(1))');
+      expect(_verdict(a, b), _PairVerdict.divergent);
+    });
+
+    test('SCC51SETTLE-3: a pair outstanding on both sides is not run again '
+        '[2026-12-13] (PASS)', () async {
+      var calls = 0;
+      Future<String> never(Duration settle) {
+        calls++;
+        return _outcome(() => Completer<int>().future, null, settle);
+      }
+
+      final (a, b) = await _comparePair(never, never);
+      expect(calls, 2, reason: 'one run per side, no retry');
+      expect(a, 'Future(pending)');
+      expect(_verdict(a, b), _PairVerdict.compared);
+    });
+
     test('F-SCD152-1: identical rejections are not counted as agreement '
         '[2026-09-15]', () {
       expect(
@@ -1190,27 +1278,35 @@ void main() {
                 noRecipe.add('$name.$m');
                 continue;
               }
-              final subTarget = await _fixtures[name]!();
-              final a = await _outcome(
-                () => sub.methods[m]!(
-                  visitor,
-                  subTarget,
-                  recipe(name, m)!,
-                  {},
-                  [],
-                ),
-                subTarget,
-              );
-              final supTarget = await _fixtures[name]!();
-              final b = await _outcome(
-                () => sup.methods[m]!(
-                  visitor,
-                  supTarget,
-                  recipe(name, m)!,
-                  {},
-                  [],
-                ),
-                supTarget,
+              final (a, b) = await _comparePair(
+                (settle) async {
+                  final subTarget = await _fixtures[name]!();
+                  return _outcome(
+                    () => sub.methods[m]!(
+                      visitor,
+                      subTarget,
+                      recipe(name, m)!,
+                      {},
+                      [],
+                    ),
+                    subTarget,
+                    settle,
+                  );
+                },
+                (settle) async {
+                  final supTarget = await _fixtures[name]!();
+                  return _outcome(
+                    () => sup.methods[m]!(
+                      visitor,
+                      supTarget,
+                      recipe(name, m)!,
+                      {},
+                      [],
+                    ),
+                    supTarget,
+                    settle,
+                  );
+                },
               );
               switch (_verdict(a, b)) {
                 case _PairVerdict.divergent:
@@ -1233,13 +1329,23 @@ void main() {
               // because a Stream getter (`first`, `length`) consumes a
               // single-subscription receiver.
               final shared = g == 'hashCode' ? await _fixtures[name]!() : null;
-              final subTarget = shared ?? await _fixtures[name]!();
-              final a = await _outcome(
-                () => sub.getters[g]!(visitor, subTarget),
-              );
-              final supTarget = shared ?? await _fixtures[name]!();
-              final b = await _outcome(
-                () => sup.getters[g]!(visitor, supTarget),
+              final (a, b) = await _comparePair(
+                (settle) async {
+                  final subTarget = shared ?? await _fixtures[name]!();
+                  return _outcome(
+                    () => sub.getters[g]!(visitor, subTarget),
+                    null,
+                    settle,
+                  );
+                },
+                (settle) async {
+                  final supTarget = shared ?? await _fixtures[name]!();
+                  return _outcome(
+                    () => sup.getters[g]!(visitor, supTarget),
+                    null,
+                    settle,
+                  );
+                },
               );
               compared++;
               if (a != b) {
