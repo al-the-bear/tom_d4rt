@@ -1333,8 +1333,8 @@ const Map<String, _Coverage> _coveredElsewhere = {
     'ast:scc51_shadowed_adapter_test.dart',
     _astTwin,
     layer: _Layer.script,
-    refCases: 17,
-    twinCases: 17,
+    refCases: 20,
+    twinCases: 20,
   ),
   'warm_parent_lazy_class_test.dart': _Coverage(
     'ast:runtime/warm_parent_lazy_class_test.dart',
