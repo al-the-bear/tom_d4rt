@@ -67,7 +67,7 @@ The directory is created when it does not exist.
 The output name is the source name with its **last** extension replaced by
 `.ast.yaml`:
 
-```
+```text
 lib/hello.dart          → hello.ast.yaml
 lib/hello.runner.dart   → hello.runner.ast.yaml
 ```
@@ -83,7 +83,7 @@ astgen:
       preserve_structure: true
 ```
 
-```
+```text
 lib/tools/my_tool.runner.dart   → <tom_runtime>/assets/tools/my_tool.runner.ast.yaml
 lib/main.runner.dart            → <tom_runtime>/assets/main.runner.ast.yaml
 ```
@@ -172,8 +172,9 @@ shared ones described in
 | `-s, --scan=<path>` | Start the scan at `<path>` instead of the current directory. |
 | `-r, --recursive` / `--not-recursive` | Descend into subdirectories, or not. |
 | `-x, --exclude=<pattern>`, `--exclude-projects=<name>` | Leave projects out by path or by name. |
-| `-R, --execution-root[=<path>]` | Run from the workspace root; a bare `-R` finds it. |
-| `--test` | Include the `zom_*` test projects. |
+| `-R, --root[=<path>]` | Run from the workspace root; a bare `-R` finds it. |
+| `--include-test-projects` | Include the `zom_*` test projects. |
+| `--test-projects-only` | Process only the `zom_*` test projects. |
 | `-n, --dry-run` | Print `source -> output` for every file, write nothing. |
 | `-v, --verbose` | Print each conversion's settings, the resolved paths and a summary. |
 | `-l, --list` | List the projects that have an `astgen:` section, and do nothing else. |
@@ -181,6 +182,7 @@ shared ones described in
 | `--resolve` | Resolve each entrypoint with the analyzer first (the resolving check); a file with an analyzer error is not written and the run fails. |
 | `--dart-sdk=<path>` | With `--resolve`, the Dart SDK to analyze against (default: `DART_SDK`, else the `dart` or `flutter` on `PATH`). |
 | `--stubs=<folder>` | With `--resolve`, declaration stubs for libraries that exist only at run time: `<folder>/<package>/<path>` declares `package:<package>/<path>`. |
+| `--package-config=<file>` | With `--resolve`, a `package_config.json` whose `languageVersion` entries give the language version of the packages the check places virtually (the stubs' packages); `rootUri` is ignored. |
 | `--runtime-library=<uri>` | With `--resolve`, a library that exists only at run time; its missing import and the names it would supply are counted, not reported (repeatable). |
 
 ```bash
