@@ -1,3 +1,15 @@
+## 1.63.4
+
+### Changed — tom_d4rt_ast ^0.276.0 (constdecl1)
+
+The interpreter floor moves to tom_d4rt_ast 0.276.0 with tom_ast_generator
+^0.2.17 (the conformance reference tom_d4rt to ^1.295.0): a list, set or map
+literal in a constant context is const, written `const` or not
+(`const List<int> l = []; l.add(1)` throws UnsupportedError, as in Dart), and
+a const list is canonical per literal. The front end records the context and
+the interpreter reads it. `test/constdecl1_const_context_literals_test.dart`
+ports tom_d4rt's test.
+
 ## 1.63.3
 
 ### Changed — tom_d4rt_ast ^0.275.0 (setbrace1, nullbrext1)
