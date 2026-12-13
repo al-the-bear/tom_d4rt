@@ -1,5 +1,17 @@
 # Changelog
 
+## 2.10.6
+
+### Changed — tom_d4rt_ast ^0.276.0 (constdecl1)
+
+The interpreter floor moves to tom_d4rt_ast 0.276.0 (with tom_d4rt_exec
+^1.63.4 and tom_ast_generator ^0.2.17). There a list, set or map literal in a
+constant context is const, written `const` or not: `const List<int> l = [];
+l.add(1)` throws UnsupportedError, as in Dart, and so does growing a literal
+passed to a const constructor or held by an enum constant.
+
+Name resolution: no.
+
 ## 2.10.5
 
 ### Changed — tom_d4rt_ast ^0.275.0 (setbrace1, nullbrext1)
