@@ -198,8 +198,9 @@ class InterpreterVisitor extends GeneralizingAstVisitor<Object?> {
   /// multi-class declaration pass and then drains the queue.
   bool deferStaticFieldInits = false;
 
-  /// T3 (perf, plan_2 §6 / F4): canonicalization cache for `const` set/map
-  /// literals. A const collection literal is a compile-time constant whose
+  /// T3 (perf, plan_2 §6 / F4): canonicalization cache for `const` list,
+  /// set and map literals ([_isConstLiteral]: written `const` or in a
+  /// constant context, constdecl1). A const collection literal is a compile-time constant whose
   /// value is environment-independent and immutable, so re-visiting the same
   /// node must yield the identical canonical instance (matching real Dart's
   /// const canonicalization). Without this, every evaluation re-ran the full
@@ -213,8 +214,16 @@ class InterpreterVisitor extends GeneralizingAstVisitor<Object?> {
   /// reached, innermost last (SCF43). See [_CollectionForReplay].
   final List<Set<Object>> _collectionForAwaitScopes = [];
 
-  final Map<SetOrMapLiteral, Object> _constCollectionCache =
-      <SetOrMapLiteral, Object>{};
+  final Map<TypedLiteral, Object> _constCollectionCache =
+      <TypedLiteral, Object>{};
+
+  /// constdecl1: whether a list, set or map literal is const - written
+  /// `const`, or in a constant context (a const declaration, a const literal,
+  /// a const constructor call, a const record, an enum constant's arguments,
+  /// ...). The analyzer decides the context from the syntax alone. Such a
+  /// literal evaluates to an unmodifiable, canonical collection.
+  bool _isConstLiteral(TypedLiteral node) =>
+      node.constKeyword != null || node.inConstantContext;
 
   /// S1/S3c (plan_3 §9.1 / §9.3): per-identifier-use static lexical coordinates
   /// produced by [StaticResolver]. A coordinate is emitted only for an eligible
@@ -8819,6 +8828,11 @@ class InterpreterVisitor extends GeneralizingAstVisitor<Object?> {
 
   @override
   Object? visitListLiteral(ListLiteral node) {
+    final isConst = _isConstLiteral(node);
+    if (isConst) {
+      final cached = _constCollectionCache[node];
+      if (cached != null) return cached;
+    }
     final List<Object?> list = [];
     for (final element in node.elements) {
       // SCE80: an element that suspended abandons the whole literal. The state
@@ -8829,13 +8843,12 @@ class InterpreterVisitor extends GeneralizingAstVisitor<Object?> {
       if (suspension != null) return suspension;
     }
 
-    // If this is a const list, return an unmodifiable version
-    if (node.constKeyword != null) {
-      return _recordWrittenTypeArguments(
-        List.unmodifiable(list),
-        node.typeArguments,
-        node,
-      );
+    // A const list is unmodifiable and canonical: the same literal node
+    // evaluates to one instance (T3, as for sets and maps).
+    if (isConst) {
+      final Object canonical = List<Object?>.unmodifiable(list);
+      _constCollectionCache[node] = canonical;
+      return _recordWrittenTypeArguments(canonical, node.typeArguments, node);
     }
 
     return _recordWrittenTypeArguments(list, node.typeArguments, node);
@@ -14819,7 +14832,8 @@ class InterpreterVisitor extends GeneralizingAstVisitor<Object?> {
     // T3 (perf, F4): a const set/map literal is canonical — return the cached
     // instance instead of re-inferring the type, re-evaluating elements and
     // re-allocating an unmodifiable view on every visit.
-    if (node.constKeyword != null) {
+    final isConst = _isConstLiteral(node);
+    if (isConst) {
       final cached = _constCollectionCache[node];
       if (cached != null) return cached;
     }
@@ -14942,7 +14956,7 @@ class InterpreterVisitor extends GeneralizingAstVisitor<Object?> {
 
     // If this is a const collection, return an unmodifiable version and cache
     // it (T3): the same literal node must canonicalize to one instance.
-    if (node.constKeyword != null) {
+    if (isConst) {
       final Object canonical = isMap
           ? Map.unmodifiable(collection as Map<Object?, Object?>)
           : Set.unmodifiable(collection as Set<Object?>);

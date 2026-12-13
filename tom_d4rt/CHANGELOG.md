@@ -1,5 +1,27 @@
 # Changelog
 
+## 1.295.0
+
+### Fixed — a collection literal in a const context is const (constdecl1)
+
+In Dart a list, set or map literal is const when it is written `const` or
+sits in a constant context: a const declaration (top-level, static, local), a
+const literal, a const constructor call, a const record, an enum constant's
+arguments, an annotation, a const pattern. `const List<int> l = []; l.add(1)`
+throws UnsupportedError. The interpreter made a literal unmodifiable only when
+it carried the `const` keyword, so `l.add(1)` grew the list, and so did a
+literal passed to `const Box([])` or held by an enum constant.
+
+Now such a literal evaluates to an unmodifiable collection, and a const list
+is canonical per literal like a const set or map: the same literal evaluates
+to the identical instance (`identical(f(), f())` for `List<int> f() { const
+l = <int>[]; return l; }`).
+
+The constant context is the analyzer's (`Expression.inConstantContext`),
+decided from the syntax alone.
+
+Name resolution: no.
+
 ## 1.294.0
 
 ### Fixed — a bridged extension on a nullable type applies to null (nullbrext1)
