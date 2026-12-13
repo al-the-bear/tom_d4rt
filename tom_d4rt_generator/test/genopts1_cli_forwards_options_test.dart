@@ -154,6 +154,6 @@ void main() {
         '[2026-12-09]', () async {
       final fatal = fatalDiagnostics(await analyzeDirectory(roots[1].path));
       expect(fatal, isEmpty, reason: fatal.join('\n'));
-    }, timeout: const Timeout(Duration(minutes: 3)));
+    }, timeout: const Timeout.factor(6));
   });
 }

@@ -178,7 +178,7 @@ void main() {
           );
         }
       },
-      timeout: const Timeout(Duration(minutes: 2)),
+      timeout: const Timeout.factor(4),
     );
 
     test(
@@ -201,7 +201,7 @@ void main() {
           reason: 'the exclusion must be a filter, not a blanket drop',
         );
       },
-      timeout: const Timeout(Duration(minutes: 2)),
+      timeout: const Timeout.factor(4),
     );
 
     test('G-SCE44-3: an excluded source contributes no FUNCTION '
@@ -212,7 +212,7 @@ void main() {
 
       expect(all, isNot(contains('zomExcludedFunction')));
       expect(all, contains('zomKeptFunction'));
-    }, timeout: const Timeout(Duration(minutes: 2)));
+    }, timeout: const Timeout.factor(4));
 
     test('G-SCE44-4: an excluded source contributes no VARIABLE '
         '[2026-09-18] (PASS)', () async {
@@ -222,7 +222,7 @@ void main() {
 
       expect(all, isNot(contains('zomExcludedVariable')));
       expect(all, contains('zomKeptVariable'));
-    }, timeout: const Timeout(Duration(minutes: 2)));
+    }, timeout: const Timeout.factor(4));
 
     test('G-SCE44-5: single-file mode is unchanged by the lift '
         '[2026-09-18] (PASS)', () async {
@@ -248,6 +248,6 @@ void main() {
       expect(filtered, contains('ZomKeptEnum'));
       expect(filtered, contains('zomKeptFunction'));
       expect(filtered, contains('zomKeptVariable'));
-    }, timeout: const Timeout(Duration(minutes: 2)));
+    }, timeout: const Timeout.factor(4));
   });
 }

@@ -55,7 +55,7 @@ void main() {
       }
       expect(run.printed, contains('would create'));
       expect(run.printed, contains('nothing was written'));
-    }, timeout: const Timeout(Duration(minutes: 5)));
+    }, timeout: const Timeout.factor(10));
 
     test(
       'D4GEN-DRY-2: --dry-run on a generated package leaves the committed '
@@ -103,7 +103,7 @@ void main() {
           matches(RegExp(r'unchanged\s+lib/d4rt_bridges\.b\.dart')),
         );
       },
-      timeout: const Timeout(Duration(minutes: 5)),
+      timeout: const Timeout.factor(10),
     );
 
     test(

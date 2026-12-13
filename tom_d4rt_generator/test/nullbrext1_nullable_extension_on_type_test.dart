@@ -145,7 +145,7 @@ void main() {
     test('NBXG-2: the generated bridges analyze clean [2026-12-12]', () async {
       final fatal = fatalDiagnostics(await analyzeDirectory(root.path));
       expect(fatal, isEmpty, reason: fatal.join('\n'));
-    }, timeout: const Timeout(Duration(minutes: 3)));
+    }, timeout: const Timeout.factor(6));
 
     test('NBXG-3: a script calls each on null and on a value, as native Dart '
         'answers [2026-12-12]', () async {
@@ -161,6 +161,6 @@ void main() {
         (run.stdout as String).trim(),
         'null,null-get,value,[],0,abc,3,strict,threw',
       );
-    }, timeout: const Timeout(Duration(minutes: 3)));
+    }, timeout: const Timeout.factor(6));
   });
 }

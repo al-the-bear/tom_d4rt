@@ -160,7 +160,7 @@ Object main() => NumberFormat.compact(locale: 'en').parse('1.2K');
         b.modules.keys,
         contains('package:intl/src/intl/compact_number_format.dart'),
       );
-    }, timeout: const Timeout(Duration(minutes: 5)));
+    }, timeout: const Timeout.factor(10));
   });
 
   group('ghissues74: a project with a package outside its root', () {

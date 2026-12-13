@@ -49,6 +49,21 @@ List<File> testFiles(String testRoot) =>
         .toList()
       ..sort((a, b) => a.path.compareTo(b.path));
 
+/// gentimeout1: the `timeout:` arguments in [source] that give a test or group
+/// an absolute `Timeout(Duration(...))`, as `line N`. The `generation` tag's
+/// factor in `dart_test.yaml` scales the default, a file's `@Timeout(...)`
+/// annotation and a `Timeout.factor(...)`, but not this form: a test declaring
+/// it keeps the deadline as written however loaded the machine is.
+List<String> absoluteTimeouts(String source) => [
+  for (final m in RegExp(
+    r'timeout:\s*(?:const\s+)?Timeout\s*\(\s*(?:const\s+)?Duration\s*\(',
+  ).allMatches(source))
+    'line ${source.substring(0, m.start).split('\n').length}',
+];
+
+/// A file carrying the `generation` tag: the annotation at the start of a line.
+final _taggedLine = RegExp(r"^@Tags\(\['generation'\]\)", multiLine: true);
+
 void main() {
   final testRoot = p.join(Directory.current.path, 'test');
 
@@ -101,6 +116,57 @@ void main() {
             'measured: at 1x the suite fails on a cold summary cache under '
             'load, at 10x it passes — see the header of dart_test.yaml for '
             'the harness',
+      );
+    });
+
+    test('G-GENTAG-3: no generation-tagged test declares an absolute '
+        'timeout the tag cannot scale [2026-12-13] (PASS)', () {
+      final absolute = <String>[];
+      for (final file in testFiles(testRoot)) {
+        final source = file.readAsStringSync();
+        // The annotation, not a mention of it in a message.
+        if (!_taggedLine.hasMatch(source)) continue;
+        // This file holds the detector's examples (GENTAG-4).
+        if (p.basename(file.path) == 'generation_tag_coverage_test.dart') {
+          continue;
+        }
+        for (final at in absoluteTimeouts(source)) {
+          absolute.add('${p.relative(file.path, from: testRoot)} $at');
+        }
+      }
+      expect(
+        absolute,
+        isEmpty,
+        reason:
+            'These tagged tests pass `timeout: Timeout(Duration(...))`, an '
+            "absolute deadline the 'generation' tag does not multiply, so "
+            'they still time out under load. Write it as a factor of the '
+            '30 s default, which the tag then multiplies: '
+            '`Timeout(Duration(minutes: 3))` is `Timeout.factor(6)`.\n  '
+            '${absolute.join('\n  ')}',
+      );
+    });
+
+    test('G-GENTAG-4: the detector finds the absolute forms and passes '
+        'the scaled ones [2026-12-13] (PASS)', () {
+      // Anti-vacuity for G-GENTAG-3: a detector that matched nothing
+      // would pass it on any suite.
+      expect(
+        absoluteTimeouts(
+          'test("a", () {}, timeout: const Timeout(Duration(minutes: 3)));\n'
+          'group("b", () {}, timeout: Timeout(\n  Duration(seconds: 90),\n));',
+        ),
+        ['line 1', 'line 2'],
+      );
+      expect(
+        absoluteTimeouts(
+          '@Timeout(Duration(minutes: 2))\n'
+          'test("c", () {}, timeout: const Timeout.factor(6));',
+        ),
+        isEmpty,
+        reason:
+            'a file-level @Timeout and Timeout.factor are both scaled by the '
+            'tag (measured 2026-12-13)',
       );
     });
   });

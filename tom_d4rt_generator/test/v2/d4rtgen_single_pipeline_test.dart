@@ -204,7 +204,7 @@ void main() {
           );
         }
       },
-      timeout: const Timeout(Duration(minutes: 4)),
+      timeout: const Timeout.factor(8),
     );
 
     test('D4GEN-PIPE-4: generateBridges only runs `dart pub get` when asked '
@@ -231,6 +231,6 @@ void main() {
         reason: 'runPubGet: false must not spawn pub get',
       );
       expect(result, isNotNull);
-    }, timeout: const Timeout(Duration(minutes: 4)));
+    }, timeout: const Timeout.factor(8));
   });
 }

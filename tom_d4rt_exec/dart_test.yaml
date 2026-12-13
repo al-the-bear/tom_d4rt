@@ -32,7 +32,13 @@
 # that cache is shared with every other session on the machine.
 tags:
   # Tests that run the generator, so their cost is the analyzer's, not the
-  # test's. The factor multiplies whatever the test or file already declares,
-  # so a file with `@Timeout(Duration(minutes: 2))` keeps its own proportion.
+  # test's. The factor multiplies the 30 s default, a file's `@Timeout(...)`
+  # annotation and a `Timeout.factor(...)`, so a file with
+  # `@Timeout(Duration(minutes: 2))` keeps its own proportion. It does NOT
+  # multiply an absolute `timeout: Timeout(Duration(...))` passed to a test or
+  # group: that deadline stays as written, however loaded the machine
+  # (measured 2026-12-13, gentimeout1). A tagged test that needs more than
+  # the default declares `timeout: const Timeout.factor(n)` - n x 30 s, then
+  # x10 here - and generation_tag_coverage_test.dart refuses the absolute form.
   generation:
     timeout: 10x

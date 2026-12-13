@@ -40,7 +40,7 @@ void main() {
 
       expect(second.success, isTrue, reason: second.printed);
       expect(treeSnapshot(package), before);
-    }, timeout: const Timeout(Duration(minutes: 5)));
+    }, timeout: const Timeout.factor(10));
 
     test('D4GEN-KEEP-2: --force rewrites every generated file with a new '
         'stamp, and the code stays the same [2026-12-10] (PASS)', () async {
@@ -67,6 +67,6 @@ void main() {
             .join('\n');
         expect(code(read(rel)), code(before[rel]!), reason: rel);
       }
-    }, timeout: const Timeout(Duration(minutes: 5)));
+    }, timeout: const Timeout.factor(10));
   });
 }

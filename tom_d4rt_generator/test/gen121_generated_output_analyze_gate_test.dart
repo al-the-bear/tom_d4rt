@@ -447,7 +447,7 @@ void main() {
             'directly, with no analysis_options.yaml able to exclude it. '
             'Offenders:\n${fatal.join('\n')}',
       );
-    }, timeout: const Timeout(Duration(minutes: 5)));
+    }, timeout: const Timeout.factor(10));
 
     test('G-GEN121-02: the fixture exercises the emission paths that have '
         'shipped defects [2026-08-03] (PASS)', () {
@@ -541,7 +541,7 @@ void main() {
             'no test analysed before this one. Offenders:\n'
             '${fatal.join('\n')}',
       );
-    }, timeout: const Timeout(Duration(minutes: 5)));
+    }, timeout: const Timeout.factor(10));
 
     test('G-GEN121-06: the relaxer writer actually emitted the directive\'s '
         'instantiation [2026-09-12] (PASS)', () {
@@ -659,7 +659,7 @@ void main() {
       // that compiles".
       final fatal = fatalDiagnostics(await analyzeDirectory(withRelaxer.path));
       expect(fatal, isEmpty, reason: 'Offenders:\n${fatal.join('\n')}');
-    }, timeout: const Timeout(Duration(minutes: 5)));
+    }, timeout: const Timeout.factor(10));
   });
 
   // These two tests are the reason the gate is worth its runtime. They assert
@@ -692,7 +692,7 @@ void main() {
             'import-URI property assertions in the GEN-119 suite catch it '
             'too — this pins that the analyze gate independently does.',
       );
-    }, timeout: const Timeout(Duration(minutes: 5)));
+    }, timeout: const Timeout.factor(10));
 
     test('G-GEN121-04: a duplicate map key is reported, proving warnings are '
         'fatal by default [2026-08-03] (PASS)', () async {
@@ -721,6 +721,6 @@ void main() {
             'on unallowlisted warnings it goes blind to the exact defect '
             'class that motivated it. All diagnostics:\n${all.join('\n')}',
       );
-    }, timeout: const Timeout(Duration(minutes: 5)));
+    }, timeout: const Timeout.factor(10));
   });
 }

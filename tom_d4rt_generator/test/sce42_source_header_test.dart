@@ -287,7 +287,7 @@ Future<void> main(List<String> args) async {
             'the generator was given an absolute path; emitting it verbatim '
             'is what put a home directory into four committed files',
       );
-    }, timeout: const Timeout(Duration(minutes: 2)));
+    }, timeout: const Timeout.factor(4));
 
     test('G-SCE42-6: the emitted header does not depend on how the caller '
         'spelled the path [2026-09-18] (PASS)', () async {
@@ -299,7 +299,7 @@ Future<void> main(List<String> args) async {
 
       expect(fromRelative, fromAbsolute);
       expect(fromAbsolute, isNot(contains(Directory.systemTemp.path)));
-    }, timeout: const Timeout(Duration(minutes: 2)));
+    }, timeout: const Timeout.factor(4));
 
     test('G-SCE42-4: no committed `*.b.dart` header records an absolute path '
         '[2026-09-18] (PASS)', () {

@@ -154,7 +154,7 @@ void main() {
     test('GDL-2: the generated bridges analyze clean [2026-12-09]', () async {
       final fatal = fatalDiagnostics(await analyzeDirectory(root.path));
       expect(fatal, isEmpty, reason: fatal.join('\n'));
-    }, timeout: const Timeout(Duration(minutes: 3)));
+    }, timeout: const Timeout.factor(6));
 
     test('GDL-3: a script calls each with and without the argument '
         '[2026-12-09]', () async {
@@ -169,6 +169,6 @@ void main() {
       ], workingDirectory: root.path);
       expect(run.exitCode, 0, reason: '${run.stdout}\n${run.stderr}');
       expect((run.stdout as String).trim(), '0,2,0,4,0,1,0,1,0,0,2,0,2');
-    }, timeout: const Timeout(Duration(minutes: 3)));
+    }, timeout: const Timeout.factor(6));
   });
 }

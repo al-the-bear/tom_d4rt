@@ -155,7 +155,7 @@ void main() {
     test('EXTS-2: the generated bridges analyze clean [2026-12-09]', () async {
       final fatal = fatalDiagnostics(await analyzeDirectory(root.path));
       expect(fatal, isEmpty, reason: fatal.join('\n'));
-    }, timeout: const Timeout(Duration(minutes: 3)));
+    }, timeout: const Timeout.factor(6));
 
     test('EXTS-3: a script assigns through every setter, plainly and in a '
         'cascade [2026-12-12]', () async {
@@ -173,6 +173,6 @@ void main() {
         (run.stdout as String).trim(),
         '3|x|null|g|[1, 2]|true|any|7|4|null|[3]',
       );
-    }, timeout: const Timeout(Duration(minutes: 3)));
+    }, timeout: const Timeout.factor(6));
   });
 }

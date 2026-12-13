@@ -328,7 +328,7 @@ void main() {
     test('GH88G-05: the strict bridges compile [2026-12-06]', () async {
       final fatal = fatalDiagnostics(await analyzeDirectory(strictRoot.path));
       expect(fatal, isEmpty, reason: fatal.join('\n'));
-    }, timeout: const Timeout(Duration(minutes: 3)));
+    }, timeout: const Timeout.factor(6));
 
     test('GH88G-06: a script\'s unknown named arguments are refused by name; '
         'valid calls pass [2026-12-06]', () async {
@@ -379,7 +379,7 @@ void main() {
       );
       expect(line('generic'), contains('Box: unknown named argument "labell"'));
       expect(line('genericOk'), 'genericOk=OK:2');
-    }, timeout: const Timeout(Duration(minutes: 3)));
+    }, timeout: const Timeout.factor(6));
   });
 
   group('ghissues88: an interpreter without the helper', () {

@@ -268,7 +268,7 @@ void main() {
           'RESULT=sub,hello from sub,sub constant',
         );
       },
-      timeout: const Timeout(Duration(minutes: 3)),
+      timeout: const Timeout.factor(6),
     );
 
     test(
@@ -290,7 +290,7 @@ void main() {
           'RESULT=main',
         );
       },
-      timeout: const Timeout(Duration(minutes: 3)),
+      timeout: const Timeout.factor(6),
     );
   });
 }

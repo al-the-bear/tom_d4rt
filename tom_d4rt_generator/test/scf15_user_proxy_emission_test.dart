@@ -271,7 +271,7 @@ void main() {
       }
       final fatal = fatalDiagnostics(diagnostics);
       expect(fatal, isEmpty, reason: 'Offenders:\n${fatal.join('\n')}');
-    }, timeout: const Timeout(Duration(minutes: 5)));
+    }, timeout: const Timeout.factor(10));
 
     test('G-SCF15-7: the same package without the directive emits no proxy '
         '[2026-09-29] (PASS)', () {

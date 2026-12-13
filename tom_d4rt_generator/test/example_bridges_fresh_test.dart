@@ -79,6 +79,6 @@ void main() {
         knownStale: onList,
       );
       expect(violation, isNull, reason: violation);
-    }, timeout: const Timeout(Duration(minutes: 5)));
+    }, timeout: const Timeout.factor(10));
   }
 }

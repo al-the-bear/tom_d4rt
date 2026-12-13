@@ -102,7 +102,7 @@ void main() {
       isEmpty,
       reason: 'a builder-only option is a warning, not a failure',
     );
-  }, timeout: const Timeout(Duration(minutes: 4)));
+  }, timeout: const Timeout.factor(8));
 
   test('D4GEN-OPT-2: a config that does not set it is not warned about '
       '[2026-09-18]', () async {
@@ -121,7 +121,7 @@ void main() {
       isNotEmpty,
       reason: 'a run that generated nothing proves nothing',
     );
-  }, timeout: const Timeout(Duration(minutes: 4)));
+  }, timeout: const Timeout.factor(8));
 
   test(
     'D4GEN-OPT-3: the CLI surfaces the same warning [2026-09-18]',
@@ -147,7 +147,7 @@ void main() {
       expect(printed.toString(), contains('libraryPath'));
       expect(printed.toString(), contains('no effect here'));
     },
-    timeout: const Timeout(Duration(minutes: 4)),
+    timeout: const Timeout.factor(8),
   );
 
   test('D4GEN-OPT-4: the table names what reads each option [2026-09-18]', () {

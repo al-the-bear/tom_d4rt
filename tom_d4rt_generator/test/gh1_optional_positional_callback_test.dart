@@ -174,7 +174,7 @@ void main() {
         final fatal = fatalDiagnostics(await analyzeDirectory(root.path));
         expect(fatal, isEmpty, reason: fatal.join('\n'));
       },
-      timeout: const Timeout(Duration(minutes: 3)),
+      timeout: const Timeout.factor(6),
     );
 
     test('GH1S-5: a script passes a two-parameter closure (called with and '
@@ -191,6 +191,6 @@ void main() {
       ], workingDirectory: root.path);
       expect(run.exitCode, 0, reason: '${run.stdout}\n${run.stderr}');
       expect(run.stdout as String, contains('RESULT=a:null|b:x;k=v'));
-    }, timeout: const Timeout(Duration(minutes: 3)));
+    }, timeout: const Timeout.factor(6));
   });
 }
