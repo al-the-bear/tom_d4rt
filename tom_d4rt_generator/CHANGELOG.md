@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.80.0
+
+### Fixed — d4rtgen declares `--force` (`-f`)
+
+`d4rtgen --force` rewrites every generated file, also one whose code is
+unchanged; the executor read the flag but the tool's definition did not
+declare it. tom_build_base 2.61.0 refuses an option a tool does not list,
+and a host forwards its own `--force` only to a nested tool that declares
+it. So with tom_build_base 2.61.0 `d4rtgen --force` was an argument error
+and `buildkit --force :d4rtgen` ran without forcing. The floor moves to
+`tom_build_base: ^2.61.0`.
+
 ## 1.79.0
 
 ### Added — extensions on nullable on-types apply to null (nullbrext1)

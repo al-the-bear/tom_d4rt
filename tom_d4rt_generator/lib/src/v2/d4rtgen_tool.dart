@@ -20,6 +20,15 @@ const d4rtgenOptions = <OptionDefinition>[
     name: 'dump-config',
     description: 'Print effective merged configuration as JSON (no action)',
   ),
+  // Read as `args.force` by the executor (`runForcingGeneratedWrites`).
+  // Declared because tom_build_base refuses an option a tool does not list,
+  // and a host forwards its own `--force` only to a tool that declares it.
+  OptionDefinition.flag(
+    name: 'force',
+    abbr: 'f',
+    description:
+        'Rewrite every generated file, also one whose code is unchanged',
+  ),
   // SCE51: on by default. scd13_ahcm shipped it opt-in and said not to choose
   // the default before the semantics had been exercised on real consumers.
   // That sweep ran every d4rtgen consumer in the workspace — all 13 verify
