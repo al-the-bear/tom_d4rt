@@ -532,10 +532,10 @@ packages:
     dependency: transitive
     description:
       name: tom_build_base
-      sha256: c597461d7cd34920fa51d96ad2e7be916949701d0470bb39d0c79c340a43f05d
+      sha256: "865ee665c1c232a8ebb5ed717fa17fe2522d710a04f73e1d40117dc29edbb6e7"
       url: "https://pub.dev"
     source: hosted
-    version: "2.63.1"
+    version: "2.64.0"
   tom_d4rt_ast:
     dependency: "direct main"
     description:
