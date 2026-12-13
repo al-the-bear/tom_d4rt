@@ -443,6 +443,8 @@ class SListLiteral extends STypedLiteral {
   final List<SCollectionElement> elements;
   @override
   final bool isConst;
+  @override
+  final bool inConstantContext;
 
   SListLiteral({
     required this.offset,
@@ -450,6 +452,7 @@ class SListLiteral extends STypedLiteral {
     this.typeArguments,
     this.elements = const [],
     this.isConst = false,
+    this.inConstantContext = false,
   });
 
   @override
@@ -463,6 +466,7 @@ class SListLiteral extends STypedLiteral {
     if (typeArguments != null) 'typeArguments': typeArguments!.toJson(),
     'elements': elements.map((e) => e.toJson()).toList(),
     'isConst': isConst,
+    if (inConstantContext) 'inConstantContext': true,
   };
 
   factory SListLiteral.fromJson(Map<String, dynamic> json) {
@@ -478,6 +482,7 @@ class SListLiteral extends STypedLiteral {
         json['elements'] as List?,
       ),
       isConst: json['isConst'] as bool? ?? false,
+      inConstantContext: json['inConstantContext'] as bool? ?? false,
     );
   }
 
@@ -504,6 +509,8 @@ class SSetOrMapLiteral extends STypedLiteral {
   final List<SCollectionElement> elements;
   @override
   final bool isConst;
+  @override
+  final bool inConstantContext;
   final bool isMap;
   final bool isSet;
 
@@ -513,6 +520,7 @@ class SSetOrMapLiteral extends STypedLiteral {
     this.typeArguments,
     this.elements = const [],
     this.isConst = false,
+    this.inConstantContext = false,
     this.isMap = false,
     this.isSet = false,
   });
@@ -528,6 +536,7 @@ class SSetOrMapLiteral extends STypedLiteral {
     if (typeArguments != null) 'typeArguments': typeArguments!.toJson(),
     'elements': elements.map((e) => e.toJson()).toList(),
     'isConst': isConst,
+    if (inConstantContext) 'inConstantContext': true,
     'isMap': isMap,
     'isSet': isSet,
   };
@@ -545,6 +554,7 @@ class SSetOrMapLiteral extends STypedLiteral {
         json['elements'] as List?,
       ),
       isConst: json['isConst'] as bool? ?? false,
+      inConstantContext: json['inConstantContext'] as bool? ?? false,
       isMap: json['isMap'] as bool? ?? false,
       isSet: json['isSet'] as bool? ?? false,
     );

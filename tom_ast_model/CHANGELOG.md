@@ -1,3 +1,16 @@
+## 0.3.6
+
+### Added — `STypedLiteral.inConstantContext` (constdecl1)
+
+`SListLiteral` and `SSetOrMapLiteral` carry `inConstantContext`, mirroring the
+analyzer's `Expression.inConstantContext`: whether the literal sits in a
+constant context (a const declaration, a const literal, a const constructor
+call, a const record, an annotation, a const pattern, a switch case, an enum
+constant's arguments). `isConst` stays the `const` keyword. A literal is const
+when it `isConst` or is in a constant context, so `const List<int> l = [];`
+makes its `[]` const. The JSON key is written only when true; JSON without it
+reads as false.
+
 ## 0.3.5
 
 ### Fixed — the scope resolver models an if-case's scope (ghissues85, GitHub #27)

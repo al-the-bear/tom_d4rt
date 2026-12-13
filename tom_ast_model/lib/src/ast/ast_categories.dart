@@ -292,6 +292,13 @@ abstract class STypedLiteral extends SLiteral {
   /// Whether this literal has a const keyword.
   bool get isConst;
 
+  /// Whether this literal sits in a constant context: a const declaration, a
+  /// const literal, a const constructor invocation, a const record, an
+  /// annotation, a const pattern, a switch case or an enum constant's
+  /// arguments. Mirrors analyzer's `Expression.inConstantContext`; a literal
+  /// is const when it [isConst] or is in a constant context.
+  bool get inConstantContext;
+
   /// The type arguments, if any.
   STypeArgumentList? get typeArguments;
 }
