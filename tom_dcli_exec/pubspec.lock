@@ -653,10 +653,10 @@ packages:
     dependency: "direct main"
     description:
       name: tom_todo_model
-      sha256: "737a5eba72d587554ddf34689c8e8f6cf15ac3659d05c5abdf890d815c2482a3"
+      sha256: a58194c3b3de8acd278d6844f5bb5908a369ad9c88acb847e5f2c2d7c196f638
       url: "https://pub.dev"
     source: hosted
-    version: "7.1.0"
+    version: "7.2.0"
   tom_vscode_scripting_api:
     dependency: "direct main"
     description:
