@@ -625,14 +625,22 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "10.4.7+tom.1"
+  tom_query:
+    dependency: transitive
+    description:
+      name: tom_query
+      sha256: "0b4a1f8123922076f80899b63b3f8e6655d79a5556bbc86730d92aa3556cb0cb"
+      url: "https://pub.dev"
+    source: hosted
+    version: "0.2.0"
   tom_todo_model:
     dependency: transitive
     description:
       name: tom_todo_model
-      sha256: a58194c3b3de8acd278d6844f5bb5908a369ad9c88acb847e5f2c2d7c196f638
+      sha256: c0d3c3f872c35ffcd6fcc4e9b70ede2e5aa8ae5c2ccc9ff104787298654bf5e6
       url: "https://pub.dev"
     source: hosted
-    version: "7.2.0"
+    version: "7.4.0"
   tom_vscode_scripting_api:
     dependency: transitive
     description:
