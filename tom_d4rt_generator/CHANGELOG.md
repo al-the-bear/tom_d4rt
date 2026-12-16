@@ -1,5 +1,17 @@
 # Changelog
 
+## Unreleased
+
+### Changed — `--timings` on tom_analyzer_shared's `PhaseTimings`
+
+- The phase mechanics of `d4rtgen --timings` (nested phases with self and
+  inclusive time, counted passes, the phase table) are tom_analyzer_shared
+  0.16.0's `PhaseTimings`, shared with tom_reflection_generator; this
+  generator keeps its phases (`TimingPhase`), its passes (`TimingPass`) and
+  its report section. The report and the generated output are unchanged.
+  `PassStats` is now `CountStats` (a typedef keeps the name): its distinct
+  files are `keys`. The tom_analyzer_shared floor moves to 0.16.0.
+
 ## 1.80.0
 
 ### Fixed — d4rtgen declares `--force` (`-f`)

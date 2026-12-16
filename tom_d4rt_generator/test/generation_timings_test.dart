@@ -123,7 +123,7 @@ void main() {
       );
       final pass = timings.passes[TimingPass.parseFile]!;
       expect(pass.calls, 3);
-      expect(pass.files, hasLength(2));
+      expect(pass.keys, hasLength(2));
       final report = timings.report();
       expect(report, contains('outer'));
       expect(report, contains('unattributed'));
@@ -175,17 +175,17 @@ void main() {
             expect(timings.phases, contains(phase), reason: phase);
           }
           expect(timings.passes[TimingPass.parseFile]!.calls, greaterThan(0));
-          expect(timings.passes[TimingPass.globals]!.files, isNotEmpty);
+          expect(timings.passes[TimingPass.globals]!.keys, isNotEmpty);
           // The globals pass walks the files the class pass walked: the run's
           // extraction cache serves them (one extraction per file).
           final hits = timings.passes[TimingPass.extractionCacheHit]!;
           expect(
-            hits.files,
-            containsAll(timings.passes[TimingPass.globals]!.files),
+            hits.keys,
+            containsAll(timings.passes[TimingPass.globals]!.keys),
           );
           expect(
             timings.phases[TimingPhase.elementExtraction]!.calls,
-            timings.passes[TimingPass.parseFile]!.files.length,
+            timings.passes[TimingPass.parseFile]!.keys.length,
             reason: 'one extraction per distinct file',
           );
           final selfSum = timings.phases.values.fold(
