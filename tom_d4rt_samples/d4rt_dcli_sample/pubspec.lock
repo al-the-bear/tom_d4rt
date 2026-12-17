@@ -637,10 +637,10 @@ packages:
     dependency: transitive
     description:
       name: tom_todo_model
-      sha256: "487759f949de50a70b4829f171373ce2dd0594be16b30a36c51424af406369ab"
+      sha256: "1596b3e131cc7e26499c7286b32f79b41a9183743191e10416ef14efd8cdac99"
       url: "https://pub.dev"
     source: hosted
-    version: "7.8.0"
+    version: "7.9.0"
   tom_vscode_scripting_api:
     dependency: transitive
     description:
