@@ -11,6 +11,9 @@ versioner:
   variable-prefix: d4rtGen
 
 compiler:
+  # The release executables (tom_binaries/tom/<platform>/; buildkit :skill-build-binaries --list).
+  executables:
+    d4rtgen: {release: true}
   compiles:
     # macOS ARM64 - compile for self; with --all-platforms also linux-x64 (bigbeast builds it natively)
     - pipeline:
