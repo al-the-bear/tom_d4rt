@@ -233,7 +233,7 @@ void main() {
       });
     }
 
-    test('GHI30-L-map: a legitimate Map cast reads every entry '
+    test('GHI30-L-MAP: a legitimate Map cast reads every entry '
         '[2026-11-10]', () {
       expect(
         _run(

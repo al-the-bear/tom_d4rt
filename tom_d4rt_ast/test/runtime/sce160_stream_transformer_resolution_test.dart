@@ -49,7 +49,7 @@ void main() {
         });
       }
 
-      test('F-SCE160-control: a real stream still resolves to Stream '
+      test('F-SCE160-CONTROL: a real stream still resolves to Stream '
           '[2026-09-25]', () {
         final stream = Stream<int>.fromIterable(const [1]);
         expect(env.toBridgedClass(stream.runtimeType).name, 'Stream');
