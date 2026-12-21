@@ -277,10 +277,10 @@ packages:
     dependency: transitive
     description:
       name: http_parser
-      sha256: "178d74305e7866013777bab2c3d8726205dc5a4dd935297175b19a23a2e66571"
+      sha256: "4cd9cbf928bc9317e66a752acb5a2bc04b35a69d3297526d6e754eca29b672be"
       url: "https://pub.dev"
     source: hosted
-    version: "4.1.2"
+    version: "4.1.3"
   intl:
     dependency: transitive
     description:
@@ -597,10 +597,10 @@ packages:
     dependency: "direct main"
     description:
       name: tom_build_base
-      sha256: "72531a021f3d193dcd4f3aec290d82a7ed0dafd65cf8a651a51882e95f25f05a"
+      sha256: "8ba4bee7747357cfa1ace47fa0d5c0dba17fbda327d5f931b197084717f176f2"
       url: "https://pub.dev"
     source: hosted
-    version: "2.67.1"
+    version: "2.68.0"
   tom_d4rt:
     dependency: transitive
     description:
