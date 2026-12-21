@@ -2,28 +2,31 @@
 
 ## Building dcli
 
-The dcli CLI requires code generation before compilation. The build script handles this automatically.
+The `dcli` CLI requires code generation before compilation; buildkit runs both.
 
 ### Quick Build (Recommended)
 
-Run the compile script from the project directory:
+Run buildkit from the project directory:
 
 ```bash
 cd tom_ai/d4rt/tom_d4rt_dcli
-./compile.sh
+buildkit :pubget :d4rtgen :compiler
 ```
 
-The script automatically:
-1. Gets dependencies (`dart pub get`)
-2. Runs `d4rtgen` to regenerate bridges
-3. Compiles the executable into the binaries layer, `$TOM_BINARY_PATH/{platform}/dcli`
-   (it stops when `TOM_BINARY_PATH` is not set; nothing is installed under `~/.tom/bin`)
+This:
+
+1. Gets dependencies (`:pubget`)
+2. Regenerates the bridges from the `d4rtgen:` section of `buildkit.yaml` (`:d4rtgen`)
+3. Compiles the executable into the binaries layer, `$TOM_BINARY_PATH/{platform}/dcli` (`:compiler`, the
+   `compiler:` section; nothing is installed under `~/.tom/bin`)
 
 ### Manual Build Steps
 
 If you need to build manually:
+
 1. **Regenerate bridges** with `d4rtgen`, which reads the `d4rtgen:` block of
    `buildkit.yaml` (the generator is a dev dependency for this command):
+
    ```bash
    cd tom_ai/d4rt/tom_d4rt_dcli
    dart pub get
@@ -34,6 +37,7 @@ If you need to build manually:
    committed `*.b.dart` differ from what the generator writes.
 
 3. **Compile the executable**:
+
    ```bash
    dart compile exe bin/dcli.dart -o "$TOM_BINARY_PATH/darwin-arm64/dcli"
    ```
@@ -67,7 +71,7 @@ To update the version, manually edit the `dcliVersion` constant.
 ### Architecture-Specific Binaries
 
 | Platform | Binary Location |
-|----------|-----------------|
+| --- | --- |
 | macOS ARM64 | `$TOM_BINARY_PATH/darwin-arm64/dcli` |
 | macOS x64 | `$TOM_BINARY_PATH/darwin-x64/dcli` |
 | Linux x64 | `$TOM_BINARY_PATH/linux-x64/dcli` |
