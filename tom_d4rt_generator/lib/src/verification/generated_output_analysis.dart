@@ -11,22 +11,61 @@
 /// spelling), so `dart analyze` reports the project clean while the generated
 /// file imports a URI that resolves nowhere. GEN-119 and GEN-120 both shipped
 /// that way and were found by hand afterwards.
+///
+/// What counts as broken is the GENERATOR's policy, not the consumer's: the
+/// written files are analysed in the consumer's package resolution but under
+/// [verificationAnalysisOptions], never under the consumer's
+/// `analysis_options.yaml`. A consumer's settings would otherwise decide the
+/// verdict both ways: a strict mode or a lint raised to `warning` failed a
+/// regeneration, and an error code set to `ignore` (`uri_does_not_exist:
+/// ignore`) made the verification blind to the very defects it exists for.
+///
+/// The policy is the analyzer's defaults: output that compiles and resolves.
+/// Strict modes are not part of it; the generated header ignores the codes
+/// only they report (`strict_raw_type`, `inference_failure_on_*`), so a
+/// consumer that enables them sees nothing in its bridges either.
 library;
 
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:analyzer/dart/analysis/results.dart';
+// ignore: implementation_imports
+import 'package:analyzer/src/dart/analysis/analysis_context_collection.dart'
+    show AnalysisContextCollectionImpl;
 import 'package:tom_build_base/tom_build_base_v2.dart';
 
 import 'package:path/path.dart' as p;
 
+import '../sdk_utils.dart' show getSdkPath;
+
+/// The analysis options generated output is verified under: the analyzer's
+/// defaults, written out so no consumer setting applies.
+///
+/// No strict modes and no lints. A lint is a style rule, and the generated
+/// files silence them for the consumer's own analysis
+/// (`// ignore_for_file: type=lint`).
+const verificationAnalysisOptions = '''
+# Written by tom_d4rt_generator: the options its output verification uses.
+# The analyzer's defaults - no strict modes, no lints - so that no consumer
+# setting can fail the verification or hide a defect from it.
+analyzer:
+  language:
+    strict-casts: false
+    strict-inference: false
+    strict-raw-types: false
+''';
+
 /// Diagnostic severities that do not count as a bad emission.
 ///
-/// `INFO` covers lints, which depend on the ambient SDK's default rule set and
-/// on the consumer's `analysis_options.yaml`. Gating on them would fail a
-/// generation because the SDK moved or because the consumer enabled a lint,
-/// neither of which is a generator defect.
+/// `INFO` covers hints and lints, which depend on the ambient SDK's default
+/// rule set. Gating on them would fail a generation because the SDK moved,
+/// which is not a generator defect.
 const nonFatalSeverities = {'INFO'};
+
+/// Diagnostic types that never count as a bad emission, whatever their
+/// severity: a lint stays a style rule when an options file raises it.
+const nonFatalTypes = {'LINT'};
 
 /// Analyzer warning codes that are known, reviewed, and accepted.
 ///
@@ -50,10 +89,15 @@ class Diagnostic {
     required this.file,
     required this.line,
     required this.message,
+    this.type = '',
   });
 
   /// `ERROR`, `WARNING` or `INFO`.
   final String severity;
+
+  /// Where the diagnostic comes from, e.g. `COMPILE_TIME_ERROR`,
+  /// `STATIC_WARNING` or `LINT`; empty when unknown.
+  final String type;
 
   /// The analyzer's code for the rule or error, e.g. `uri_does_not_exist`.
   final String code;
@@ -73,6 +117,7 @@ class Diagnostic {
     if (parts.length < 8) return null;
     return Diagnostic(
       severity: parts[0],
+      type: parts[1],
       code: parts[2],
       file: parts[3],
       line: parts[4],
@@ -137,11 +182,80 @@ Future<List<Diagnostic>> analyzePaths(List<String> paths) async {
       .toList();
 }
 
+/// The package root holding [path]: the nearest folder above it with a
+/// `pubspec.yaml`, or the file's own folder when there is none.
+String _packageRootOf(String path) {
+  var dir = p.dirname(path);
+  while (true) {
+    if (File(p.join(dir, 'pubspec.yaml')).existsSync()) return dir;
+    final parent = p.dirname(dir);
+    if (parent == dir) return p.dirname(path);
+    dir = parent;
+  }
+}
+
+/// Analyses [paths] in-process under [verificationAnalysisOptions], in the
+/// package resolution of the package that holds them.
+///
+/// The consumer's `analysis_options.yaml` is not read: the options file is
+/// written to the package's `.dart_tool/tom_d4rt_generator/` and handed to the
+/// analyzer as the one options file. `// ignore` comments in the files still
+/// apply, as in any analysis.
+Future<List<Diagnostic>> analyzeUnderGeneratorPolicy(
+  List<String> paths,
+) async {
+  if (paths.isEmpty) return const [];
+  final absolute = [for (final f in paths) p.normalize(p.absolute(f))];
+  final optionsDir = Directory(
+    p.join(_packageRootOf(absolute.first), '.dart_tool', 'tom_d4rt_generator'),
+  )..createSync(recursive: true);
+  final optionsFile = File(
+    p.join(optionsDir.path, 'verify_analysis_options.yaml'),
+  )..writeAsStringSync(verificationAnalysisOptions);
+
+  final collection = AnalysisContextCollectionImpl(
+    includedPaths: absolute,
+    optionsFile: optionsFile.path,
+    sdkPath: getSdkPath(),
+  );
+  try {
+    final diagnostics = <Diagnostic>[];
+    for (final path in absolute) {
+      final session = collection.contextFor(path).currentSession;
+      final result = await session.getErrors(path);
+      if (result is! ErrorsResult) {
+        throw AnalyzeInvocationException(
+          '',
+          'the analyzer gave no errors result for $path '
+              '(${result.runtimeType})',
+        );
+      }
+      for (final d in result.diagnostics) {
+        final location = result.lineInfo.getLocation(d.offset);
+        diagnostics.add(
+          Diagnostic(
+            severity: d.diagnosticCode.severity.name.toUpperCase(),
+            type: d.diagnosticCode.type.name.toUpperCase(),
+            code: d.diagnosticCode.name.toUpperCase(),
+            file: path,
+            line: '${location.lineNumber}',
+            message: d.message,
+          ),
+        );
+      }
+    }
+    return diagnostics;
+  } finally {
+    await collection.dispose();
+  }
+}
+
 /// The diagnostics from [all] that count as a bad emission.
 List<Diagnostic> fatalDiagnostics(Iterable<Diagnostic> all) {
   final allowed = allowedWarningCodes.map((c) => c.toUpperCase()).toSet();
   return all
       .where((d) => !nonFatalSeverities.contains(d.severity.toUpperCase()))
+      .where((d) => !nonFatalTypes.contains(d.type.toUpperCase()))
       .where(
         (d) =>
             !(d.severity.toUpperCase() == 'WARNING' &&
@@ -237,7 +351,7 @@ Future<OutputVerification> verifyGeneratedOutput({
           .toList()
         ..sort();
 
-  final all = await analyzePaths(existing);
+  final all = await analyzeUnderGeneratorPolicy(existing);
 
   // The analyzer reports against every file it had to resolve, not only the
   // ones named on the command line, so restrict to the generated set.

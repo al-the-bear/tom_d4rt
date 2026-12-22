@@ -82,6 +82,116 @@ void main() {
   setUp(() => scratch = Scratch.create('case'));
   tearDown(() => scratch.dispose());
 
+  group('gen_strict: the generator\'s policy decides, not the consumer\'s', () {
+    // The written files are analysed under the generator's own options
+    // (`verificationAnalysisOptions`: strict-casts, strict-inference,
+    // strict-raw-types, no lints), never under the consumer's
+    // analysis_options.yaml, which measured 2026-12-22 could fail a
+    // regeneration (a strict mode, a lint raised to warning) and could blind
+    // the verification (`uri_does_not_exist: ignore`).
+    test('G-GENSTRICT-1: a consumer that ignores uri_does_not_exist does not '
+        'blind the verification [2026-12-22] (PASS)', () async {
+      scratch.write(
+        'analysis_options.yaml',
+        'analyzer:\n  errors:\n    uri_does_not_exist: ignore\n',
+      );
+      final generated = scratch.write(
+        p.join('lib', 'broken.b.dart'),
+        "import 'lib/src/nowhere.dart' as \$aux_aux;\n"
+        '\n'
+        'class ZomBroken {}\n',
+      );
+
+      final result = await verifyGeneratedOutput(generatedFiles: [generated]);
+
+      expect(result.ok, isFalse);
+      expect(
+        result.fatal.map((d) => d.code),
+        contains('URI_DOES_NOT_EXIST'),
+        reason: 'reported: ${result.fatal}',
+      );
+    });
+
+    test('G-GENSTRICT-2: a consumer that enables strict modes does not fail '
+        'it: the policy is the analyzer\'s defaults [2026-12-22] (PASS)',
+        () async {
+      scratch.write(
+        'analysis_options.yaml',
+        'analyzer:\n  language:\n    strict-casts: true\n'
+            '    strict-inference: true\n    strict-raw-types: true\n',
+      );
+      final generated = scratch.write(
+        p.join('lib', 'raw.b.dart'),
+        'class ZomBox<T> {\n'
+        '  ZomBox();\n'
+        '}\n'
+        '\n'
+        'Object? zomMake() => ZomBox();\n'
+        '\n'
+        'List<ZomBox> zomBoxes() => <ZomBox>[];\n'
+        '\n'
+        'int zomCast(dynamic d) => d;\n',
+      );
+
+      final result = await verifyGeneratedOutput(generatedFiles: [generated]);
+
+      expect(result.ok, isTrue, reason: 'reported: ${result.fatal}');
+    });
+
+    test('G-GENSTRICT-3: the options file the analysis used is the '
+        'generator\'s, with every strict mode off [2026-12-22] (PASS)', () {
+      for (final mode in ['strict-casts', 'strict-inference', 'strict-raw-types']) {
+        expect(verificationAnalysisOptions, contains('$mode: false'));
+      }
+      expect(verificationAnalysisOptions, isNot(contains('linter')));
+    });
+
+    test('G-GENSTRICT-4: a lint the consumer raises to error does not fail '
+        'it [2026-12-22] (PASS)', () async {
+      scratch.write(
+        'analysis_options.yaml',
+        'analyzer:\n  errors:\n    prefer_single_quotes: error\n'
+            'linter:\n  rules:\n    - prefer_single_quotes\n',
+      );
+      final generated = scratch.write(
+        p.join('lib', 'quotes.b.dart'),
+        'const zomText = "double";\n',
+      );
+
+      final result = await verifyGeneratedOutput(generatedFiles: [generated]);
+
+      expect(result.ok, isTrue, reason: 'reported: ${result.fatal}');
+    });
+
+    test('G-GENSTRICT-5: an ignore comment in the generated file still '
+        'applies [2026-12-22] (PASS)', () async {
+      final generated = scratch.write(
+        p.join('lib', 'ignored.b.dart'),
+        '// ignore_for_file: unused_import\n'
+        "import 'dart:async';\n"
+        '\n'
+        'class ZomQuiet {}\n',
+      );
+
+      final result = await verifyGeneratedOutput(generatedFiles: [generated]);
+
+      expect(result.ok, isTrue, reason: 'reported: ${result.fatal}');
+    });
+
+    test('G-GENSTRICT-6: a promoted lint is not fatal by its type '
+        '[2026-12-22] (PASS)', () {
+      final lint = Diagnostic(
+        severity: 'ERROR',
+        type: 'LINT',
+        code: 'PREFER_SINGLE_QUOTES',
+        file: 'x.dart',
+        line: '1',
+        message: 'm',
+      );
+      expect(fatalDiagnostics([lint]), isEmpty);
+    });
+  });
+
   group('SCD13: verify-output decides what a bad emission is', () {
     test('G-SCD13-1: a generated file that analyses clean passes [2026-09-12] '
         '(PASS)', () async {

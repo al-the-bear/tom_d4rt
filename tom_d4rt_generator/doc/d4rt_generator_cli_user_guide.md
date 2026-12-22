@@ -46,6 +46,7 @@ dart run tom_d4rt_generator:d4rtgen
 | `--force` | `-f` | Rewrite every generated file, also one whose code is unchanged (its `// Generated:` line then carries this run) |
 | `--show` | | With `--list`, show buildkit.yaml d4rtgen configuration for each project |
 | `--timings` | | Print a timing breakdown after the run: time per phase and how often each source file was resolved |
+| `--verify-output` / `--no-verify-output` | | Analyse the files the run wrote and fail on any error or warning in them (default: on) |
 | `--help` | `-h` | Show usage help |
 
 ### Unchanged Files and `--force`
@@ -56,6 +57,32 @@ emits the same code, or a build that regenerates every package, leaves no
 working-tree changes behind. The stamp then names the run that last changed
 the file's code. `d4rtgen --force` rewrites every file, with a stamp of now;
 `buildkit --force :d4rtgen` passes it on.
+
+### Output Verification (`--verify-output`)
+
+After writing, d4rtgen analyses the files it wrote and fails the run on any
+error or warning inside them; problems elsewhere in the package do not count.
+A lint never fails it, whatever its severity.
+
+The files are analysed in the package's own resolution, but under the
+generator's options, not the package's `analysis_options.yaml`: the
+analyzer's defaults, with no strict modes and no lints. A package's settings
+can therefore neither fail the verification (a strict mode, a lint raised to
+`warning`) nor hide a defect from it (an error code set to `ignore`). The
+options file the analysis uses is written to
+`.dart_tool/tom_d4rt_generator/verify_analysis_options.yaml`.
+
+`--no-verify-output` skips the verification. It takes about as long as a
+`dart analyze` of the written files: about a minute for the 21 files of a
+Flutter bridge package, a few seconds for a small one.
+
+What a package's own `dart analyze` sees in the generated files is governed
+by their header: besides the generator's known, reviewed codes, every file
+carries `// ignore_for_file: type=lint, strict_raw_type,
+inference_failure_on_instance_creation, inference_failure_on_function_invocation`.
+Lints, also raised ones, and the findings only the strict modes
+`strict-inference` and `strict-raw-types` report are therefore not reported in
+generated code. `strict-casts` is not silenced.
 
 ### Timing Breakdown (`--timings`)
 
@@ -571,7 +598,7 @@ The CLI couldn't find `build.yaml` or `d4rt_bridging.json` in the project direct
 
 When using `--project` with patterns, no directories matching the pattern are D4rt projects.
 
-**Solution:** 
+**Solution:**
 - Check your pattern syntax
 - Ensure matching directories have `pubspec.yaml` and D4rt config
 
@@ -579,7 +606,7 @@ When using `--project` with patterns, no directories matching the pattern are D4
 
 When using `--scan`, no D4rt projects were found in the directory.
 
-**Solution:** 
+**Solution:**
 - Use `--recursive` to search subdirectories
 - Verify your projects have `d4rt_bridging.json` or `build.yaml` with D4rt config
 
@@ -587,7 +614,7 @@ When using `--scan`, no D4rt projects were found in the directory.
 
 Glob patterns may need adjustment based on relative paths.
 
-**Solution:** 
+**Solution:**
 - Use `**` for recursive matching
 - Test with `--verbose` to see which projects are found
 
