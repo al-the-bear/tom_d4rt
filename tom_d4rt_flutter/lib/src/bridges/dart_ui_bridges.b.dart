@@ -1,8 +1,9 @@
 // D4rt Bridge - Generated file, do not edit
 // Source: dart:ui
-// Generated: 2026-12-11T18:09:47.577317 by tom_d4rt_generator 1.78.0
+// Generated: 2026-12-22T20:47:13.630742 by tom_d4rt_generator 1.81.0
 
 // ignore_for_file: unused_import, deprecated_member_use, prefer_function_declarations_over_variables, implementation_imports, sort_child_properties_last, non_constant_identifier_names, avoid_function_literals_in_foreach_calls, invalid_use_of_protected_member, unnecessary_non_null_assertion, invalid_use_of_visible_for_testing_member, unnecessary_cast, unused_local_variable, no_leading_underscores_for_local_identifiers, prefer_is_empty, unnecessary_question_mark, unreachable_switch_case, unintended_html_in_doc_comment, empty_constructor_bodies, prefer_const_constructors_in_immutables, prefer_final_fields, unused_field, must_call_super, no_logic_in_create_state, use_key_in_widget_constructors, annotate_overrides, non_const_argument_for_const_parameter, unnecessary_import
+// ignore_for_file: type=lint, strict_raw_type, inference_failure_on_instance_creation, inference_failure_on_function_invocation
 
 import 'package:tom_d4rt/d4rt.dart';
 import 'dart:async';
@@ -4210,7 +4211,7 @@ BridgedClass _createPathMetricsBridge() {
       },
       'join': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$dart_ui.PathMetrics>(target, 'PathMetrics');
-        final separator = D4.getOptionalArgWithDefault<String>(positional, 0, 'separator', "");
+        final separator = D4.getOptionalArgWithDefault<String>(positional, 0, 'separator', '');
         return t.join(separator);
       },
       'any': (visitor, target, positional, named, typeArgs) {
@@ -4314,7 +4315,7 @@ BridgedClass _createPathMetricsBridge() {
       'reduce': 'PathMetric reduce(PathMetric Function(PathMetric value, PathMetric element) combine)',
       'fold': 'T fold(T initialValue, T Function(T previousValue, PathMetric element) combine)',
       'every': 'bool every(bool Function(PathMetric element) test)',
-      'join': 'String join([String separator = ""])',
+      'join': 'String join([String separator = \'\'])',
       'any': 'bool any(bool Function(PathMetric element) test)',
       'toList': 'List<PathMetric> toList({bool growable = true})',
       'toSet': 'Set<PathMetric> toSet()',
