@@ -1,6 +1,6 @@
 // D4rt Bridge - Generated file, do not edit
 // Sources: 5 files
-// Generated: 2026-12-23T07:34:35.268126 by tom_d4rt_generator 1.81.0
+// Generated: 2026-12-22T20:47:19.365589 by tom_d4rt_generator 1.81.0
 
 // ignore_for_file: unused_import, deprecated_member_use, prefer_function_declarations_over_variables, implementation_imports, sort_child_properties_last, non_constant_identifier_names, avoid_function_literals_in_foreach_calls, invalid_use_of_protected_member, unnecessary_non_null_assertion, invalid_use_of_visible_for_testing_member, unnecessary_cast, unused_local_variable, no_leading_underscores_for_local_identifiers, prefer_is_empty, unnecessary_question_mark, unreachable_switch_case, unintended_html_in_doc_comment, empty_constructor_bodies, prefer_const_constructors_in_immutables, prefer_final_fields, unused_field, must_call_super, no_logic_in_create_state, use_key_in_widget_constructors, annotate_overrides, non_const_argument_for_const_parameter, unnecessary_import
 // ignore_for_file: type=lint, strict_raw_type, inference_failure_on_instance_creation, inference_failure_on_function_invocation
@@ -19,7 +19,7 @@ import 'package:flutter/semantics.dart' as $flutter_6;
 import 'package:flutter/semantics.dart' as $flutter_7;
 import 'package:flutter/semantics.dart' as $flutter_8;
 import 'package:flutter/semantics.dart' as $flutter_9;
-import 'package:flutter/semantics.dart' as $flutter_10;
+import 'package:flutter/painting.dart' as $flutter_10;
 import 'package:tom_d4rt_flutter/src/d4rt_user_bridges/basic_message_channel_user_bridge.dart' as $tom_d4rt_flutter_1;
 import 'package:tom_d4rt_flutter/src/d4rt_user_bridges/state_user_bridge.dart' as $tom_d4rt_flutter_2;
 import 'package:tom_d4rt_flutter/src/d4rt_user_bridges/strut_style_user_bridge.dart' as $tom_d4rt_flutter_3;
@@ -203,15 +203,18 @@ class FlutterSemanticsBridge {
   /// registered so that they can be used as type arguments in D4rt scripts.
   static List<String> functionTypedefs() {
     return [
+      'VoidCallback',
       'ValueSetter',
       'AsyncCallback',
       'AsyncValueGetter',
       'AsyncValueSetter',
       'ServiceExtensionCallback',
       'MessageHandler',
+      'PlatformMessageResponseCallback',
       'KeyEventCallback',
       'SystemUiChangeCallback',
       'SchedulingStrategy',
+      'TimingsCallback',
       'TaskCallback',
       'FrameCallback',
       'RespondPointerEventCallback',
@@ -285,15 +288,18 @@ class FlutterSemanticsBridge {
   /// Positional arity of each function typedef in [functionTypedefs].
   static Map<String, ({int required, int max})> functionTypedefArity() {
     return {
+      'VoidCallback': (required: 0, max: 0),
       'ValueSetter': (required: 1, max: 1),
       'AsyncCallback': (required: 0, max: 0),
       'AsyncValueGetter': (required: 0, max: 0),
       'AsyncValueSetter': (required: 1, max: 1),
       'ServiceExtensionCallback': (required: 1, max: 1),
       'MessageHandler': (required: 1, max: 1),
+      'PlatformMessageResponseCallback': (required: 1, max: 1),
       'KeyEventCallback': (required: 1, max: 1),
       'SystemUiChangeCallback': (required: 1, max: 1),
       'SchedulingStrategy': (required: 0, max: 0),
+      'TimingsCallback': (required: 1, max: 1),
       'TaskCallback': (required: 0, max: 0),
       'FrameCallback': (required: 1, max: 1),
       'RespondPointerEventCallback': (required: 0, max: 0),
@@ -413,23 +419,32 @@ class FlutterSemanticsBridge {
   static List<({String source, String target, Set<String>? show, Set<String>? hide})>
   bridgeReExports() {
     return [
+      (source: 'package:flutter/semantics.dart', target: 'dart:ui', show: {'LocaleStringAttribute', 'SpellOutStringAttribute'}, hide: null),
       (source: 'package:flutter/semantics.dart', target: 'package:flutter/src/semantics/binding.dart', show: null, hide: null),
       (source: 'package:flutter/semantics.dart', target: 'package:flutter/src/semantics/debug.dart', show: null, hide: null),
       (source: 'package:flutter/semantics.dart', target: 'package:flutter/src/semantics/semantics.dart', show: null, hide: null),
       (source: 'package:flutter/semantics.dart', target: 'package:flutter/src/semantics/semantics_event.dart', show: null, hide: null),
       (source: 'package:flutter/semantics.dart', target: 'package:flutter/src/semantics/semantics_service.dart', show: null, hide: null),
+      (source: 'package:flutter/src/semantics/binding.dart', target: 'dart:ui', show: {'AccessibilityFeatures', 'SemanticsActionEvent', 'SemanticsUpdateBuilder'}, hide: null),
       (source: 'package:flutter/src/services/asset_bundle.dart', target: 'dart:typed_data', show: {'ByteData'}, hide: null),
+      (source: 'package:flutter/src/services/asset_bundle.dart', target: 'dart:ui', show: {'ImmutableBuffer'}, hide: null),
       (source: 'package:flutter/src/services/autofill.dart', target: 'package:flutter/src/services/text_input.dart', show: {'TextEditingValue', 'TextInputClient', 'TextInputConfiguration', 'TextInputConnection'}, hide: null),
+      (source: 'package:flutter/src/services/text_editing.dart', target: 'dart:ui', show: {'TextAffinity', 'TextPosition'}, hide: null),
+      (source: 'package:flutter/src/services/text_input.dart', target: 'dart:ui', show: {'Brightness', 'FontWeight', 'Offset', 'Rect', 'Size', 'TextAlign', 'TextDirection', 'TextPosition', 'TextRange'}, hide: null),
       (source: 'package:flutter/src/services/text_input.dart', target: 'package:vector_math/vector_math_64.dart', show: {'Matrix4'}, hide: null),
       (source: 'package:flutter/src/services/text_input.dart', target: 'package:flutter/src/services/autofill.dart', show: {'AutofillConfiguration', 'AutofillScope'}, hide: null),
       (source: 'package:flutter/src/services/text_input.dart', target: 'package:flutter/src/services/text_editing.dart', show: {'TextSelection'}, hide: null),
+      (source: 'package:flutter/src/services/text_editing_delta.dart', target: 'dart:ui', show: {'TextRange'}, hide: null),
       (source: 'package:flutter/src/services/text_editing_delta.dart', target: 'package:flutter/src/services/text_editing.dart', show: {'TextSelection'}, hide: null),
       (source: 'package:flutter/src/services/text_editing_delta.dart', target: 'package:flutter/src/services/text_input.dart', show: {'TextEditingValue'}, hide: null),
       (source: 'package:flutter/src/services/binary_messenger.dart', target: 'dart:typed_data', show: {'ByteData'}, hide: null),
+      (source: 'package:flutter/src/services/binary_messenger.dart', target: 'dart:ui', show: {'PlatformMessageResponseCallback'}, hide: null),
       (source: 'package:flutter/src/services/keyboard_key.g.dart', target: 'package:flutter/foundation.dart', show: {'DiagnosticPropertiesBuilder'}, hide: null),
+      (source: 'package:flutter/src/services/hardware_keyboard.dart', target: 'dart:ui', show: {'KeyData'}, hide: null),
       (source: 'package:flutter/src/services/hardware_keyboard.dart', target: 'package:flutter/foundation.dart', show: {'DiagnosticPropertiesBuilder'}, hide: null),
       (source: 'package:flutter/src/services/hardware_keyboard.dart', target: 'package:flutter/src/services/keyboard_key.g.dart', show: {'LogicalKeyboardKey', 'PhysicalKeyboardKey'}, hide: null),
       (source: 'package:flutter/src/services/restoration.dart', target: 'dart:typed_data', show: {'Uint8List'}, hide: null),
+      (source: 'package:flutter/src/services/binding.dart', target: 'dart:ui', show: {'ChannelBuffers', 'RootIsolateToken'}, hide: null),
       (source: 'package:flutter/src/services/binding.dart', target: 'package:flutter/src/services/binary_messenger.dart', show: {'BinaryMessenger'}, hide: null),
       (source: 'package:flutter/src/services/binding.dart', target: 'package:flutter/src/services/hardware_keyboard.dart', show: {'HardwareKeyboard', 'KeyEventManager'}, hide: null),
       (source: 'package:flutter/src/services/binding.dart', target: 'package:flutter/src/services/restoration.dart', show: {'RestorationManager'}, hide: null),
@@ -440,52 +455,68 @@ class FlutterSemanticsBridge {
       (source: 'package:flutter/src/services/message_codecs.dart', target: 'dart:typed_data', show: {'ByteData'}, hide: null),
       (source: 'package:flutter/src/services/message_codecs.dart', target: 'package:flutter/foundation.dart', show: {'ReadBuffer', 'WriteBuffer'}, hide: null),
       (source: 'package:flutter/src/services/message_codecs.dart', target: 'package:flutter/src/services/message_codec.dart', show: {'MethodCall'}, hide: null),
+      (source: 'package:flutter/src/gestures/gesture_settings.dart', target: 'dart:ui', show: {'FlutterView'}, hide: null),
+      (source: 'package:flutter/src/gestures/events.dart', target: 'dart:ui', show: {'Offset', 'PointerDeviceKind'}, hide: null),
       (source: 'package:flutter/src/gestures/events.dart', target: 'package:flutter/foundation.dart', show: {'DiagnosticPropertiesBuilder'}, hide: null),
       (source: 'package:flutter/src/gestures/events.dart', target: 'package:vector_math/vector_math_64.dart', show: {'Matrix4'}, hide: null),
       (source: 'package:flutter/src/gestures/events.dart', target: 'package:flutter/src/gestures/gesture_settings.dart', show: {'DeviceGestureSettings'}, hide: null),
+      (source: 'package:flutter/src/gestures/hit_test.dart', target: 'dart:ui', show: {'Offset'}, hide: null),
       (source: 'package:flutter/src/gestures/hit_test.dart', target: 'package:vector_math/vector_math_64.dart', show: {'Matrix4'}, hide: null),
       (source: 'package:flutter/src/gestures/hit_test.dart', target: 'package:flutter/src/gestures/events.dart', show: {'PointerEvent'}, hide: null),
       (source: 'package:flutter/src/gestures/pointer_router.dart', target: 'package:vector_math/vector_math_64.dart', show: {'Matrix4'}, hide: null),
       (source: 'package:flutter/src/gestures/pointer_router.dart', target: 'package:flutter/src/gestures/events.dart', show: {'PointerEvent'}, hide: null),
       (source: 'package:flutter/src/gestures/pointer_signal_resolver.dart', target: 'package:flutter/src/gestures/events.dart', show: {'PointerSignalEvent'}, hide: null),
+      (source: 'package:flutter/src/gestures/binding.dart', target: 'dart:ui', show: {'Offset'}, hide: null),
       (source: 'package:flutter/src/gestures/binding.dart', target: 'package:flutter/foundation.dart', show: {'DiagnosticsNode', 'InformationCollector'}, hide: null),
       (source: 'package:flutter/src/gestures/binding.dart', target: 'package:flutter/src/gestures/arena.dart', show: {'GestureArenaManager'}, hide: null),
       (source: 'package:flutter/src/gestures/binding.dart', target: 'package:flutter/src/gestures/events.dart', show: {'PointerEvent'}, hide: null),
       (source: 'package:flutter/src/gestures/binding.dart', target: 'package:flutter/src/gestures/hit_test.dart', show: {'HitTestEntry', 'HitTestResult', 'HitTestTarget'}, hide: null),
       (source: 'package:flutter/src/gestures/binding.dart', target: 'package:flutter/src/gestures/pointer_router.dart', show: {'PointerRouter'}, hide: null),
       (source: 'package:flutter/src/gestures/binding.dart', target: 'package:flutter/src/gestures/pointer_signal_resolver.dart', show: {'PointerSignalResolver'}, hide: null),
+      (source: 'package:flutter/src/gestures/converter.dart', target: 'dart:ui', show: {'PointerData'}, hide: null),
       (source: 'package:flutter/src/gestures/converter.dart', target: 'package:flutter/src/gestures/events.dart', show: {'PointerEvent'}, hide: null),
+      (source: 'package:flutter/src/gestures/velocity_tracker.dart', target: 'dart:ui', show: {'Offset', 'PointerDeviceKind'}, hide: null),
+      (source: 'package:flutter/src/gestures/drag_details.dart', target: 'dart:ui', show: {'Offset', 'PointerDeviceKind'}, hide: null),
       (source: 'package:flutter/src/gestures/drag_details.dart', target: 'package:flutter/src/gestures/velocity_tracker.dart', show: {'Velocity'}, hide: null),
       (source: 'package:flutter/src/gestures/drag.dart', target: 'package:flutter/src/gestures/drag_details.dart', show: {'DragEndDetails', 'DragUpdateDetails'}, hide: null),
+      (source: 'package:flutter/src/gestures/eager.dart', target: 'dart:ui', show: {'PointerDeviceKind'}, hide: null),
       (source: 'package:flutter/src/gestures/eager.dart', target: 'package:flutter/src/gestures/events.dart', show: {'PointerDownEvent', 'PointerEvent'}, hide: null),
+      (source: 'package:flutter/src/gestures/force_press.dart', target: 'dart:ui', show: {'Offset', 'PointerDeviceKind'}, hide: null),
       (source: 'package:flutter/src/gestures/force_press.dart', target: 'package:flutter/src/gestures/events.dart', show: {'PointerDownEvent', 'PointerEvent'}, hide: null),
+      (source: 'package:flutter/src/gestures/long_press.dart', target: 'dart:ui', show: {'Offset', 'PointerDeviceKind'}, hide: null),
       (source: 'package:flutter/src/gestures/long_press.dart', target: 'package:flutter/src/gestures/arena.dart', show: {'GestureDisposition'}, hide: null),
       (source: 'package:flutter/src/gestures/long_press.dart', target: 'package:flutter/src/gestures/events.dart', show: {'PointerDownEvent', 'PointerEvent'}, hide: null),
       (source: 'package:flutter/src/gestures/long_press.dart', target: 'package:flutter/src/gestures/velocity_tracker.dart', show: {'Velocity'}, hide: null),
       (source: 'package:flutter/src/gestures/team.dart', target: 'package:flutter/src/gestures/arena.dart', show: {'GestureArenaEntry', 'GestureArenaMember'}, hide: null),
+      (source: 'package:flutter/src/gestures/recognizer.dart', target: 'dart:ui', show: {'Offset', 'PointerDeviceKind'}, hide: null),
       (source: 'package:flutter/src/gestures/recognizer.dart', target: 'package:flutter/foundation.dart', show: {'DiagnosticPropertiesBuilder'}, hide: null),
       (source: 'package:flutter/src/gestures/recognizer.dart', target: 'package:vector_math/vector_math_64.dart', show: {'Matrix4'}, hide: null),
       (source: 'package:flutter/src/gestures/recognizer.dart', target: 'package:flutter/src/gestures/arena.dart', show: {'GestureDisposition'}, hide: null),
       (source: 'package:flutter/src/gestures/recognizer.dart', target: 'package:flutter/src/gestures/events.dart', show: {'PointerDownEvent', 'PointerEvent', 'PointerPanZoomStartEvent'}, hide: null),
       (source: 'package:flutter/src/gestures/recognizer.dart', target: 'package:flutter/src/gestures/gesture_settings.dart', show: {'DeviceGestureSettings'}, hide: null),
       (source: 'package:flutter/src/gestures/recognizer.dart', target: 'package:flutter/src/gestures/team.dart', show: {'GestureArenaTeam'}, hide: null),
+      (source: 'package:flutter/src/gestures/monodrag.dart', target: 'dart:ui', show: {'PointerDeviceKind'}, hide: null),
       (source: 'package:flutter/src/gestures/monodrag.dart', target: 'package:flutter/foundation.dart', show: {'DiagnosticPropertiesBuilder'}, hide: null),
       (source: 'package:flutter/src/gestures/monodrag.dart', target: 'package:flutter/src/gestures/drag.dart', show: {'DragEndDetails', 'DragUpdateDetails'}, hide: null),
       (source: 'package:flutter/src/gestures/monodrag.dart', target: 'package:flutter/src/gestures/drag_details.dart', show: {'DragDownDetails', 'DragStartDetails', 'DragUpdateDetails', 'GestureDragDownCallback', 'GestureDragStartCallback', 'GestureDragUpdateCallback'}, hide: null),
       (source: 'package:flutter/src/gestures/monodrag.dart', target: 'package:flutter/src/gestures/events.dart', show: {'PointerDownEvent', 'PointerEvent', 'PointerPanZoomStartEvent'}, hide: null),
       (source: 'package:flutter/src/gestures/monodrag.dart', target: 'package:flutter/src/gestures/recognizer.dart', show: {'DragStartBehavior'}, hide: null),
       (source: 'package:flutter/src/gestures/monodrag.dart', target: 'package:flutter/src/gestures/velocity_tracker.dart', show: {'VelocityEstimate', 'VelocityTracker'}, hide: null),
+      (source: 'package:flutter/src/gestures/multidrag.dart', target: 'dart:ui', show: {'Offset', 'PointerDeviceKind'}, hide: null),
       (source: 'package:flutter/src/gestures/multidrag.dart', target: 'package:flutter/src/gestures/arena.dart', show: {'GestureDisposition'}, hide: null),
       (source: 'package:flutter/src/gestures/multidrag.dart', target: 'package:flutter/src/gestures/drag.dart', show: {'Drag'}, hide: null),
       (source: 'package:flutter/src/gestures/multidrag.dart', target: 'package:flutter/src/gestures/events.dart', show: {'PointerDownEvent'}, hide: null),
       (source: 'package:flutter/src/gestures/multidrag.dart', target: 'package:flutter/src/gestures/gesture_settings.dart', show: {'DeviceGestureSettings'}, hide: null),
+      (source: 'package:flutter/src/gestures/tap.dart', target: 'dart:ui', show: {'Offset', 'PointerDeviceKind'}, hide: null),
       (source: 'package:flutter/src/gestures/tap.dart', target: 'package:flutter/foundation.dart', show: {'DiagnosticPropertiesBuilder'}, hide: null),
       (source: 'package:flutter/src/gestures/tap.dart', target: 'package:vector_math/vector_math_64.dart', show: {'Matrix4'}, hide: null),
       (source: 'package:flutter/src/gestures/tap.dart', target: 'package:flutter/src/gestures/arena.dart', show: {'GestureDisposition'}, hide: null),
       (source: 'package:flutter/src/gestures/tap.dart', target: 'package:flutter/src/gestures/events.dart', show: {'PointerCancelEvent', 'PointerDownEvent', 'PointerEvent', 'PointerUpEvent'}, hide: null),
+      (source: 'package:flutter/src/gestures/multitap.dart', target: 'dart:ui', show: {'Offset', 'PointerDeviceKind'}, hide: null),
       (source: 'package:flutter/src/gestures/multitap.dart', target: 'package:flutter/src/gestures/events.dart', show: {'PointerDownEvent'}, hide: null),
       (source: 'package:flutter/src/gestures/multitap.dart', target: 'package:flutter/src/gestures/tap.dart', show: {'GestureTapCancelCallback', 'GestureTapDownCallback', 'TapDownDetails', 'TapUpDetails'}, hide: null),
       (source: 'package:flutter/src/gestures/resampler.dart', target: 'package:flutter/src/gestures/events.dart', show: {'PointerEvent'}, hide: null),
+      (source: 'package:flutter/src/gestures/scale.dart', target: 'dart:ui', show: {'Offset', 'PointerDeviceKind'}, hide: null),
       (source: 'package:flutter/src/gestures/scale.dart', target: 'package:flutter/src/gestures/events.dart', show: {'PointerDownEvent', 'PointerEvent', 'PointerPanZoomStartEvent'}, hide: null),
       (source: 'package:flutter/src/gestures/scale.dart', target: 'package:flutter/src/gestures/recognizer.dart', show: {'DragStartBehavior'}, hide: null),
       (source: 'package:flutter/src/gestures/scale.dart', target: 'package:flutter/src/gestures/velocity_tracker.dart', show: {'Velocity'}, hide: null),
@@ -525,6 +556,7 @@ class FlutterSemanticsBridge {
       (source: 'package:flutter/src/services/platform_channel.dart', target: 'package:flutter/src/services/binary_messenger.dart', show: {'BinaryMessenger'}, hide: null),
       (source: 'package:flutter/src/services/platform_channel.dart', target: 'package:flutter/src/services/binding.dart', show: {'RootIsolateToken'}, hide: null),
       (source: 'package:flutter/src/services/platform_channel.dart', target: 'package:flutter/src/services/message_codec.dart', show: {'MessageCodec', 'MethodCall', 'MethodCodec'}, hide: null),
+      (source: 'package:flutter/src/services/platform_views.dart', target: 'dart:ui', show: {'Offset', 'Size', 'TextDirection', 'VoidCallback'}, hide: null),
       (source: 'package:flutter/src/services/platform_views.dart', target: 'package:flutter/gestures.dart', show: {'PointerEvent'}, hide: null),
       (source: 'package:flutter/src/services/platform_views.dart', target: 'package:flutter/src/services/message_codec.dart', show: {'MessageCodec'}, hide: null),
       (source: 'package:flutter/src/services/raw_keyboard.dart', target: 'package:flutter/foundation.dart', show: {'DiagnosticPropertiesBuilder', 'ValueChanged'}, hide: null),
@@ -544,9 +576,11 @@ class FlutterSemanticsBridge {
       (source: 'package:flutter/src/services/raw_keyboard_windows.dart', target: 'package:flutter/foundation.dart', show: {'DiagnosticPropertiesBuilder'}, hide: null),
       (source: 'package:flutter/src/services/raw_keyboard_windows.dart', target: 'package:flutter/src/services/keyboard_key.g.dart', show: {'LogicalKeyboardKey', 'PhysicalKeyboardKey'}, hide: null),
       (source: 'package:flutter/src/services/system_channels.dart', target: 'package:flutter/src/services/platform_channel.dart', show: {'BasicMessageChannel', 'MethodChannel'}, hide: null),
+      (source: 'package:flutter/src/services/system_chrome.dart', target: 'dart:ui', show: {'Brightness', 'Color'}, hide: null),
       (source: 'package:flutter/src/services/system_chrome.dart', target: 'package:flutter/src/services/binding.dart', show: {'SystemUiChangeCallback'}, hide: null),
       (source: 'package:flutter/src/services/text_formatter.dart', target: 'package:flutter/foundation.dart', show: {'TargetPlatform'}, hide: null),
       (source: 'package:flutter/src/services/text_formatter.dart', target: 'package:flutter/src/services/text_input.dart', show: {'TextEditingValue'}, hide: null),
+      (source: 'package:flutter/src/services/text_layout_metrics.dart', target: 'dart:ui', show: {'TextPosition', 'TextRange'}, hide: null),
       (source: 'package:flutter/src/services/text_layout_metrics.dart', target: 'package:flutter/src/services/text_editing.dart', show: {'TextSelection'}, hide: null),
       (source: 'package:flutter/services.dart', target: 'package:flutter/src/services/app_version.dart', show: null, hide: null),
       (source: 'package:flutter/services.dart', target: 'package:flutter/src/services/asset_bundle.dart', show: null, hide: null),
@@ -599,10 +633,13 @@ class FlutterSemanticsBridge {
       (source: 'package:flutter/services.dart', target: 'package:flutter/src/services/text_input.dart', show: null, hide: null),
       (source: 'package:flutter/services.dart', target: 'package:flutter/src/services/text_layout_metrics.dart', show: null, hide: null),
       (source: 'package:flutter/services.dart', target: 'package:flutter/src/services/undo_manager.dart', show: null, hide: null),
+      (source: 'package:flutter/src/semantics/semantics_event.dart', target: 'dart:ui', show: {'TextDirection'}, hide: null),
+      (source: 'package:flutter/src/semantics/semantics.dart', target: 'dart:ui', show: {'Offset', 'Rect', 'SemanticsAction', 'SemanticsFlag', 'SemanticsFlags', 'SemanticsRole', 'SemanticsValidationResult', 'StringAttribute', 'TextDirection', 'VoidCallback'}, hide: null),
       (source: 'package:flutter/src/semantics/semantics.dart', target: 'package:flutter/foundation.dart', show: {'DiagnosticLevel', 'DiagnosticPropertiesBuilder', 'DiagnosticsNode', 'DiagnosticsTreeStyle', 'Key', 'TextTreeConfiguration'}, hide: null),
       (source: 'package:flutter/src/semantics/semantics.dart', target: 'package:flutter/services.dart', show: {'TextSelection'}, hide: null),
       (source: 'package:flutter/src/semantics/semantics.dart', target: 'package:vector_math/vector_math_64.dart', show: {'Matrix4'}, hide: null),
       (source: 'package:flutter/src/semantics/semantics.dart', target: 'package:flutter/src/semantics/semantics_event.dart', show: {'SemanticsEvent'}, hide: null),
+      (source: 'package:flutter/src/semantics/semantics_service.dart', target: 'dart:ui', show: {'TextDirection'}, hide: null),
     ];
   }
 
@@ -828,15 +865,21 @@ BridgedClass _createSemanticsBindingBridge() {
       'addSemanticsEnabledListener': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_5.SemanticsBinding>(target, 'SemanticsBinding');
         D4.requireMinArgs(positional, 1, 'addSemanticsEnabledListener');
-        final listener = D4.getRequiredArg<dynamic>(positional, 0, 'listener', 'addSemanticsEnabledListener');
-        t.addSemanticsEnabledListener(listener);
+        if (positional.isEmpty) {
+          throw ArgumentError('addSemanticsEnabledListener: Missing required argument "listener" at position 0');
+        }
+        final listenerRaw = positional[0];
+        t.addSemanticsEnabledListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
         return null;
       },
       'removeSemanticsEnabledListener': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_5.SemanticsBinding>(target, 'SemanticsBinding');
         D4.requireMinArgs(positional, 1, 'removeSemanticsEnabledListener');
-        final listener = D4.getRequiredArg<dynamic>(positional, 0, 'listener', 'removeSemanticsEnabledListener');
-        t.removeSemanticsEnabledListener(listener);
+        if (positional.isEmpty) {
+          throw ArgumentError('removeSemanticsEnabledListener: Missing required argument "listener" at position 0');
+        }
+        final listenerRaw = positional[0];
+        t.removeSemanticsEnabledListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
         return null;
       },
       'addSemanticsActionListener': (visitor, target, positional, named, typeArgs) {
@@ -846,7 +889,7 @@ BridgedClass _createSemanticsBindingBridge() {
           throw ArgumentError('addSemanticsActionListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.addSemanticsActionListener((dynamic p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.addSemanticsActionListener((SemanticsActionEvent p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
         return null;
       },
       'removeSemanticsActionListener': (visitor, target, positional, named, typeArgs) {
@@ -856,7 +899,7 @@ BridgedClass _createSemanticsBindingBridge() {
           throw ArgumentError('removeSemanticsActionListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.removeSemanticsActionListener((dynamic p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.removeSemanticsActionListener((SemanticsActionEvent p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
         return null;
       },
       'getRectOfSemanticsNodeInViewCoordinates': (visitor, target, positional, named, typeArgs) {
@@ -873,7 +916,7 @@ BridgedClass _createSemanticsBindingBridge() {
       'performSemanticsAction': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_5.SemanticsBinding>(target, 'SemanticsBinding');
         D4.requireMinArgs(positional, 1, 'performSemanticsAction');
-        final action = D4.getRequiredArg<dynamic>(positional, 0, 'action', 'performSemanticsAction');
+        final action = D4.getRequiredArg<SemanticsActionEvent>(positional, 0, 'action', 'performSemanticsAction');
         t.performSemanticsAction(action);
         return null;
       },
@@ -1002,15 +1045,15 @@ BridgedClass _createSemanticsBindingBridge() {
     },
     methodSignatures: {
       'initInstances': 'void initInstances()',
-      'addSemanticsEnabledListener': 'void addSemanticsEnabledListener(InvalidType listener)',
-      'removeSemanticsEnabledListener': 'void removeSemanticsEnabledListener(InvalidType listener)',
-      'addSemanticsActionListener': 'void addSemanticsActionListener(ValueSetter<InvalidType> listener)',
-      'removeSemanticsActionListener': 'void removeSemanticsActionListener(ValueSetter<InvalidType> listener)',
-      'getRectOfSemanticsNodeInViewCoordinates': 'InvalidType getRectOfSemanticsNodeInViewCoordinates(int viewId, int nodeId)',
+      'addSemanticsEnabledListener': 'void addSemanticsEnabledListener(VoidCallback listener)',
+      'removeSemanticsEnabledListener': 'void removeSemanticsEnabledListener(VoidCallback listener)',
+      'addSemanticsActionListener': 'void addSemanticsActionListener(ValueSetter<SemanticsActionEvent> listener)',
+      'removeSemanticsActionListener': 'void removeSemanticsActionListener(ValueSetter<SemanticsActionEvent> listener)',
+      'getRectOfSemanticsNodeInViewCoordinates': 'Rect? getRectOfSemanticsNodeInViewCoordinates(int viewId, int nodeId)',
       'ensureSemantics': 'SemanticsHandle ensureSemantics()',
-      'performSemanticsAction': 'void performSemanticsAction(InvalidType action)',
+      'performSemanticsAction': 'void performSemanticsAction(SemanticsActionEvent action)',
       'handleAccessibilityFeaturesChanged': 'void handleAccessibilityFeaturesChanged()',
-      'createSemanticsUpdateBuilder': 'InvalidType createSemanticsUpdateBuilder()',
+      'createSemanticsUpdateBuilder': 'SemanticsUpdateBuilder createSemanticsUpdateBuilder()',
       'debugCheckZone': 'bool debugCheckZone(String entryPoint)',
       'initServiceExtensions': 'void initServiceExtensions()',
       'lockEvents': 'Future<void> lockEvents(Future<void> Function() callback)',
@@ -1028,10 +1071,10 @@ BridgedClass _createSemanticsBindingBridge() {
     getterSignatures: {
       'semanticsEnabled': 'bool get semanticsEnabled',
       'debugOutstandingSemanticsHandles': 'int get debugOutstandingSemanticsHandles',
-      'accessibilityFeatures': 'InvalidType get accessibilityFeatures',
+      'accessibilityFeatures': 'AccessibilityFeatures get accessibilityFeatures',
       'disableAnimations': 'bool get disableAnimations',
-      'window': 'InvalidType get window',
-      'platformDispatcher': 'InvalidType get platformDispatcher',
+      'window': 'SingletonFlutterWindow get window',
+      'platformDispatcher': 'PlatformDispatcher get platformDispatcher',
       'locked': 'bool get locked',
     },
     staticGetterSignatures: {
@@ -1095,7 +1138,7 @@ BridgedClass _createAnnounceSemanticsEventBridge() {
       '': (visitor, positional, named) {
         D4.requireMinArgs(positional, 3, 'AnnounceSemanticsEvent');
         final message = D4.getRequiredArg<String>(positional, 0, 'message', 'AnnounceSemanticsEvent');
-        final textDirection = D4.getRequiredArg<dynamic>(positional, 1, 'textDirection', 'AnnounceSemanticsEvent');
+        final textDirection = D4.getRequiredArg<TextDirection>(positional, 1, 'textDirection', 'AnnounceSemanticsEvent');
         final viewId = D4.getRequiredArg<int>(positional, 2, 'viewId', 'AnnounceSemanticsEvent');
         final assertiveness = D4.getNamedArgWithDefault<$flutter_8.Assertiveness>(named, 'assertiveness', $flutter_8.Assertiveness.polite);
         return $flutter_8.AnnounceSemanticsEvent(message, textDirection, viewId, assertiveness: assertiveness);
@@ -1124,7 +1167,7 @@ BridgedClass _createAnnounceSemanticsEventBridge() {
       },
     },
     constructorSignatures: {
-      '': 'const AnnounceSemanticsEvent(String message, InvalidType textDirection, int viewId, {Assertiveness assertiveness = Assertiveness.polite})',
+      '': 'const AnnounceSemanticsEvent(String message, TextDirection textDirection, int viewId, {Assertiveness assertiveness = Assertiveness.polite})',
     },
     methodSignatures: {
       'toMap': 'Map<String, dynamic> toMap({int? nodeId})',
@@ -1135,7 +1178,7 @@ BridgedClass _createAnnounceSemanticsEventBridge() {
       'type': 'String get type',
       'viewId': 'int get viewId',
       'message': 'String get message',
-      'textDirection': 'InvalidType get textDirection',
+      'textDirection': 'TextDirection get textDirection',
       'assertiveness': 'Assertiveness get assertiveness',
     },
   );
@@ -1456,7 +1499,7 @@ BridgedClass _createCustomSemanticsActionBridge() {
       },
       'overridingAction': (visitor, positional, named) {
         final hint = D4.getRequiredNamedArg<String>(named, 'hint', 'CustomSemanticsAction');
-        final action = D4.getRequiredNamedArg<dynamic>(named, 'action', 'CustomSemanticsAction');
+        final action = D4.getRequiredNamedArg<SemanticsAction>(named, 'action', 'CustomSemanticsAction');
         return $flutter_7.CustomSemanticsAction.overridingAction(hint: hint, action: action);
       },
     },
@@ -1496,7 +1539,7 @@ BridgedClass _createCustomSemanticsActionBridge() {
     },
     constructorSignatures: {
       '': 'const CustomSemanticsAction({required String label})',
-      'overridingAction': 'const CustomSemanticsAction.overridingAction({required String hint, required InvalidType action})',
+      'overridingAction': 'const CustomSemanticsAction.overridingAction({required String hint, required SemanticsAction action})',
     },
     methodSignatures: {
       'toString': 'String toString()',
@@ -1504,7 +1547,7 @@ BridgedClass _createCustomSemanticsActionBridge() {
     getterSignatures: {
       'label': 'String? get label',
       'hint': 'String? get hint',
-      'action': 'InvalidType get action',
+      'action': 'SemanticsAction? get action',
       'hashCode': 'int get hashCode',
     },
     staticMethodSignatures: {
@@ -1529,8 +1572,8 @@ BridgedClass _createAttributedStringBridge() {
         D4.requireMinArgs(positional, 1, 'AttributedString');
         final string = D4.getRequiredArg<String>(positional, 0, 'string', 'AttributedString');
         final attributes = named.containsKey('attributes') && named['attributes'] != null
-            ? D4.coerceList<dynamic>(named['attributes'], 'attributes')
-            : const <dynamic>[];
+            ? D4.coerceList<StringAttribute>(named['attributes'], 'attributes')
+            : const <StringAttribute>[];
         return $flutter_7.AttributedString(string, attributes: attributes);
       },
     },
@@ -1558,14 +1601,14 @@ BridgedClass _createAttributedStringBridge() {
       },
     },
     constructorSignatures: {
-      '': 'AttributedString(String string, {List<InvalidType> attributes = const <StringAttribute>[]})',
+      '': 'AttributedString(String string, {List<StringAttribute> attributes = const <StringAttribute>[]})',
     },
     methodSignatures: {
       'toString': 'String toString()',
     },
     getterSignatures: {
       'string': 'String get string',
-      'attributes': 'List<InvalidType> get attributes',
+      'attributes': 'List<StringAttribute> get attributes',
       'hashCode': 'int get hashCode',
     },
   );
@@ -1735,14 +1778,8 @@ BridgedClass _createSemanticsLabelBuilderBridge() {
     constructors: {
       '': (visitor, positional, named) {
         final separator = D4.getNamedArgWithDefault<String>(named, 'separator', ' ');
-        if (!named.containsKey('textDirection')) {
-          return $flutter_7.SemanticsLabelBuilder(separator: separator);
-        }
-        if (named.containsKey('textDirection')) {
-          final textDirection = D4.getRequiredNamedArg<dynamic>(named, 'textDirection', 'SemanticsLabelBuilder');
-          return $flutter_7.SemanticsLabelBuilder(separator: separator, textDirection: textDirection);
-        }
-        throw StateError('Unreachable: all named parameter combinations should be covered');
+        final textDirection = D4.getOptionalNamedArg<TextDirection?>(named, 'textDirection');
+        return $flutter_7.SemanticsLabelBuilder(separator: separator, textDirection: textDirection);
       },
     },
     getters: {
@@ -1756,16 +1793,9 @@ BridgedClass _createSemanticsLabelBuilderBridge() {
         final t = D4.validateTarget<$flutter_7.SemanticsLabelBuilder>(target, 'SemanticsLabelBuilder');
         D4.requireMinArgs(positional, 1, 'addPart');
         final label = D4.getRequiredArg<String>(positional, 0, 'label', 'addPart');
-        if (!named.containsKey('textDirection')) {
-          t.addPart(label);
-          return null;
-        }
-        if (named.containsKey('textDirection')) {
-          final textDirection = D4.getRequiredNamedArg<dynamic>(named, 'textDirection', 'addPart');
-          t.addPart(label, textDirection: textDirection);
-          return null;
-        }
-        throw StateError('Unreachable: all named parameter combinations should be covered');
+        final textDirection = D4.getOptionalNamedArg<TextDirection?>(named, 'textDirection');
+        t.addPart(label, textDirection: textDirection);
+        return null;
       },
       'build': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_7.SemanticsLabelBuilder>(target, 'SemanticsLabelBuilder');
@@ -1778,16 +1808,16 @@ BridgedClass _createSemanticsLabelBuilderBridge() {
       },
     },
     constructorSignatures: {
-      '': 'SemanticsLabelBuilder({String separator = \' \', InvalidType textDirection})',
+      '': 'SemanticsLabelBuilder({String separator = \' \', TextDirection? textDirection})',
     },
     methodSignatures: {
-      'addPart': 'void addPart(String label, {InvalidType textDirection})',
+      'addPart': 'void addPart(String label, {TextDirection? textDirection})',
       'build': 'String build()',
       'clear': 'void clear()',
     },
     getterSignatures: {
       'separator': 'String get separator',
-      'textDirection': 'InvalidType get textDirection',
+      'textDirection': 'TextDirection? get textDirection',
       'isEmpty': 'bool get isEmpty',
       'length': 'int get length',
     },
@@ -1806,7 +1836,7 @@ BridgedClass _createSemanticsDataBridge() {
     hierarchyDepth: 1,
     constructors: {
       '': (visitor, positional, named) {
-        final flagsCollection = D4.getRequiredNamedArg<dynamic>(named, 'flagsCollection', 'SemanticsData');
+        final flagsCollection = D4.getRequiredNamedArg<SemanticsFlags>(named, 'flagsCollection', 'SemanticsData');
         final actions = D4.getRequiredNamedArg<int>(named, 'actions', 'SemanticsData');
         final identifier = D4.getRequiredNamedArg<String>(named, 'identifier', 'SemanticsData');
         final traversalParentIdentifier = D4.getRequiredNamedArg<Object?>(named, 'traversalParentIdentifier', 'SemanticsData');
@@ -1817,8 +1847,8 @@ BridgedClass _createSemanticsDataBridge() {
         final attributedDecreasedValue = D4.getRequiredNamedArg<$flutter_7.AttributedString>(named, 'attributedDecreasedValue', 'SemanticsData');
         final attributedHint = D4.getRequiredNamedArg<$flutter_7.AttributedString>(named, 'attributedHint', 'SemanticsData');
         final tooltip = D4.getRequiredNamedArg<String>(named, 'tooltip', 'SemanticsData');
-        final textDirection = D4.getRequiredNamedArg<dynamic>(named, 'textDirection', 'SemanticsData');
-        final rect = D4.getRequiredNamedArg<dynamic>(named, 'rect', 'SemanticsData');
+        final textDirection = D4.getRequiredNamedArg<TextDirection?>(named, 'textDirection', 'SemanticsData');
+        final rect = D4.getRequiredNamedArg<Rect>(named, 'rect', 'SemanticsData');
         final textSelection = D4.getRequiredNamedArg<$flutter_10.TextSelection?>(named, 'textSelection', 'SemanticsData');
         final scrollIndex = D4.getRequiredNamedArg<int?>(named, 'scrollIndex', 'SemanticsData');
         final scrollChildCount = D4.getRequiredNamedArg<int?>(named, 'scrollChildCount', 'SemanticsData');
@@ -1830,15 +1860,15 @@ BridgedClass _createSemanticsDataBridge() {
         final currentValueLength = D4.getRequiredNamedArg<int?>(named, 'currentValueLength', 'SemanticsData');
         final headingLevel = D4.getRequiredNamedArg<int>(named, 'headingLevel', 'SemanticsData');
         final linkUrl = D4.getRequiredNamedArg<Uri?>(named, 'linkUrl', 'SemanticsData');
-        final role = D4.getRequiredNamedArg<dynamic>(named, 'role', 'SemanticsData');
+        final role = D4.getRequiredNamedArg<SemanticsRole>(named, 'role', 'SemanticsData');
         if (!named.containsKey('controlsNodes')) {
           throw ArgumentError('SemanticsData: Missing required named argument "controlsNodes"');
         }
         final controlsNodes = D4.coerceSetOrNull<String>(named['controlsNodes'], 'controlsNodes');
-        final validationResult = D4.getRequiredNamedArg<dynamic>(named, 'validationResult', 'SemanticsData');
-        final hitTestBehavior = D4.getRequiredNamedArg<dynamic>(named, 'hitTestBehavior', 'SemanticsData');
-        final inputType = D4.getRequiredNamedArg<dynamic>(named, 'inputType', 'SemanticsData');
-        final locale = D4.getRequiredNamedArg<dynamic>(named, 'locale', 'SemanticsData');
+        final validationResult = D4.getRequiredNamedArg<SemanticsValidationResult>(named, 'validationResult', 'SemanticsData');
+        final hitTestBehavior = D4.getRequiredNamedArg<SemanticsHitTestBehavior>(named, 'hitTestBehavior', 'SemanticsData');
+        final inputType = D4.getRequiredNamedArg<SemanticsInputType>(named, 'inputType', 'SemanticsData');
+        final locale = D4.getRequiredNamedArg<Locale?>(named, 'locale', 'SemanticsData');
         final minValue = D4.getRequiredNamedArg<String?>(named, 'minValue', 'SemanticsData');
         final maxValue = D4.getRequiredNamedArg<String?>(named, 'maxValue', 'SemanticsData');
         final tags = D4.coerceSetOrNull<$flutter_7.SemanticsTag>(named['tags'], 'tags');
@@ -1895,13 +1925,13 @@ BridgedClass _createSemanticsDataBridge() {
       'hasFlag': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_7.SemanticsData>(target, 'SemanticsData');
         D4.requireMinArgs(positional, 1, 'hasFlag');
-        final flag = D4.getRequiredArg<dynamic>(positional, 0, 'flag', 'hasFlag');
+        final flag = D4.getRequiredArg<SemanticsFlag>(positional, 0, 'flag', 'hasFlag');
         return t.hasFlag(flag);
       },
       'hasAction': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_7.SemanticsData>(target, 'SemanticsData');
         D4.requireMinArgs(positional, 1, 'hasAction');
-        final action = D4.getRequiredArg<dynamic>(positional, 0, 'action', 'hasAction');
+        final action = D4.getRequiredArg<SemanticsAction>(positional, 0, 'action', 'hasAction');
         return t.hasAction(action);
       },
       'toStringShort': (visitor, target, positional, named, typeArgs) {
@@ -1935,18 +1965,18 @@ BridgedClass _createSemanticsDataBridge() {
       },
     },
     constructorSignatures: {
-      '': 'SemanticsData({required InvalidType flagsCollection, required int actions, required String identifier, required Object? traversalParentIdentifier, required Object? traversalChildIdentifier, required AttributedString attributedLabel, required AttributedString attributedValue, required AttributedString attributedIncreasedValue, required AttributedString attributedDecreasedValue, required AttributedString attributedHint, required String tooltip, required InvalidType textDirection, required InvalidType rect, required TextSelection? textSelection, required int? scrollIndex, required int? scrollChildCount, required double? scrollPosition, required double? scrollExtentMax, required double? scrollExtentMin, required int? platformViewId, required int? maxValueLength, required int? currentValueLength, required int headingLevel, required Uri? linkUrl, required InvalidType role, required Set<String>? controlsNodes, required InvalidType validationResult, required InvalidType hitTestBehavior, required InvalidType inputType, required InvalidType locale, required String? minValue, required String? maxValue, Set<SemanticsTag>? tags, Matrix4? transform, List<int>? customSemanticsActionIds})',
+      '': 'SemanticsData({required SemanticsFlags flagsCollection, required int actions, required String identifier, required Object? traversalParentIdentifier, required Object? traversalChildIdentifier, required AttributedString attributedLabel, required AttributedString attributedValue, required AttributedString attributedIncreasedValue, required AttributedString attributedDecreasedValue, required AttributedString attributedHint, required String tooltip, required TextDirection? textDirection, required Rect rect, required TextSelection? textSelection, required int? scrollIndex, required int? scrollChildCount, required double? scrollPosition, required double? scrollExtentMax, required double? scrollExtentMin, required int? platformViewId, required int? maxValueLength, required int? currentValueLength, required int headingLevel, required Uri? linkUrl, required SemanticsRole role, required Set<String>? controlsNodes, required SemanticsValidationResult validationResult, required SemanticsHitTestBehavior hitTestBehavior, required SemanticsInputType inputType, required Locale? locale, required String? minValue, required String? maxValue, Set<SemanticsTag>? tags, Matrix4? transform, List<int>? customSemanticsActionIds})',
     },
     methodSignatures: {
-      'hasFlag': 'bool hasFlag(InvalidType flag)',
-      'hasAction': 'bool hasAction(InvalidType action)',
+      'hasFlag': 'bool hasFlag(SemanticsFlag flag)',
+      'hasAction': 'bool hasAction(SemanticsAction action)',
       'toStringShort': 'String toStringShort()',
       'debugFillProperties': 'void debugFillProperties(DiagnosticPropertiesBuilder properties)',
       'toString': 'String toString({DiagnosticLevel minLevel = DiagnosticLevel.info})',
       'toDiagnosticsNode': 'DiagnosticsNode toDiagnosticsNode({String? name, DiagnosticsTreeStyle? style})',
     },
     getterSignatures: {
-      'flagsCollection': 'InvalidType get flagsCollection',
+      'flagsCollection': 'SemanticsFlags get flagsCollection',
       'actions': 'int get actions',
       'identifier': 'String get identifier',
       'traversalParentIdentifier': 'Object? get traversalParentIdentifier',
@@ -1958,7 +1988,7 @@ BridgedClass _createSemanticsDataBridge() {
       'attributedHint': 'AttributedString get attributedHint',
       'tooltip': 'String get tooltip',
       'headingLevel': 'int get headingLevel',
-      'textDirection': 'InvalidType get textDirection',
+      'textDirection': 'TextDirection? get textDirection',
       'textSelection': 'TextSelection? get textSelection',
       'scrollChildCount': 'int? get scrollChildCount',
       'scrollIndex': 'int? get scrollIndex',
@@ -1969,16 +1999,16 @@ BridgedClass _createSemanticsDataBridge() {
       'maxValueLength': 'int? get maxValueLength',
       'currentValueLength': 'int? get currentValueLength',
       'linkUrl': 'Uri? get linkUrl',
-      'rect': 'InvalidType get rect',
+      'rect': 'Rect get rect',
       'tags': 'Set<SemanticsTag>? get tags',
       'transform': 'Matrix4? get transform',
       'customSemanticsActionIds': 'List<int>? get customSemanticsActionIds',
-      'role': 'InvalidType get role',
+      'role': 'SemanticsRole get role',
       'controlsNodes': 'Set<String>? get controlsNodes',
-      'validationResult': 'InvalidType get validationResult',
-      'hitTestBehavior': 'InvalidType get hitTestBehavior',
-      'inputType': 'InvalidType get inputType',
-      'locale': 'InvalidType get locale',
+      'validationResult': 'SemanticsValidationResult get validationResult',
+      'hitTestBehavior': 'SemanticsHitTestBehavior get hitTestBehavior',
+      'inputType': 'SemanticsInputType get inputType',
+      'locale': 'Locale? get locale',
       'maxValue': 'String? get maxValue',
       'minValue': 'String? get minValue',
       'flags': 'int get flags',
@@ -2141,41 +2171,62 @@ BridgedClass _createSemanticsPropertiesBridge() {
         final tooltip = D4.getOptionalNamedArg<String?>(named, 'tooltip');
         final attributedHint = D4.getOptionalNamedArg<$flutter_7.AttributedString?>(named, 'attributedHint');
         final hintOverrides = D4.getOptionalNamedArg<$flutter_7.SemanticsHintOverrides?>(named, 'hintOverrides');
-        final textDirection = D4.getRequiredNamedArgTodoDefault<dynamic>(named, 'textDirection', 'SemanticsProperties', '<default unavailable>');
+        final textDirection = D4.getOptionalNamedArg<TextDirection?>(named, 'textDirection');
         final sortKey = D4.getOptionalNamedArg<$flutter_7.SemanticsSortKey?>(named, 'sortKey');
         final tagForChildren = D4.getOptionalNamedArg<$flutter_7.SemanticsTag?>(named, 'tagForChildren');
-        final role = D4.getRequiredNamedArgTodoDefault<dynamic>(named, 'role', 'SemanticsProperties', '<default unavailable>');
+        final role = D4.getOptionalNamedArg<SemanticsRole?>(named, 'role');
         final controlsNodes = D4.coerceSetOrNull<String>(named['controlsNodes'], 'controlsNodes');
-        final inputType = D4.getRequiredNamedArgTodoDefault<dynamic>(named, 'inputType', 'SemanticsProperties', '<default unavailable>');
-        final validationResult = D4.getNamedArgWithDefault<dynamic>(named, 'validationResult', $flutter_7.SemanticsValidationResult.none);
-        final hitTestBehavior = D4.getRequiredNamedArgTodoDefault<dynamic>(named, 'hitTestBehavior', 'SemanticsProperties', '<default unavailable>');
-        final onTap = D4.getRequiredNamedArgTodoDefault<dynamic>(named, 'onTap', 'SemanticsProperties', '<default unavailable>');
-        final onLongPress = D4.getRequiredNamedArgTodoDefault<dynamic>(named, 'onLongPress', 'SemanticsProperties', '<default unavailable>');
-        final onScrollLeft = D4.getRequiredNamedArgTodoDefault<dynamic>(named, 'onScrollLeft', 'SemanticsProperties', '<default unavailable>');
-        final onScrollRight = D4.getRequiredNamedArgTodoDefault<dynamic>(named, 'onScrollRight', 'SemanticsProperties', '<default unavailable>');
-        final onScrollUp = D4.getRequiredNamedArgTodoDefault<dynamic>(named, 'onScrollUp', 'SemanticsProperties', '<default unavailable>');
-        final onScrollDown = D4.getRequiredNamedArgTodoDefault<dynamic>(named, 'onScrollDown', 'SemanticsProperties', '<default unavailable>');
-        final onIncrease = D4.getRequiredNamedArgTodoDefault<dynamic>(named, 'onIncrease', 'SemanticsProperties', '<default unavailable>');
-        final onDecrease = D4.getRequiredNamedArgTodoDefault<dynamic>(named, 'onDecrease', 'SemanticsProperties', '<default unavailable>');
-        final onCopy = D4.getRequiredNamedArgTodoDefault<dynamic>(named, 'onCopy', 'SemanticsProperties', '<default unavailable>');
-        final onCut = D4.getRequiredNamedArgTodoDefault<dynamic>(named, 'onCut', 'SemanticsProperties', '<default unavailable>');
-        final onPaste = D4.getRequiredNamedArgTodoDefault<dynamic>(named, 'onPaste', 'SemanticsProperties', '<default unavailable>');
+        final inputType = D4.getOptionalNamedArg<SemanticsInputType?>(named, 'inputType');
+        final validationResult = D4.getNamedArgWithDefault<SemanticsValidationResult>(named, 'validationResult', $dart_ui.SemanticsValidationResult.none);
+        final hitTestBehavior = D4.getOptionalNamedArg<SemanticsHitTestBehavior?>(named, 'hitTestBehavior');
+        final onTapRaw = named['onTap'];
+        final onLongPressRaw = named['onLongPress'];
+        final onScrollLeftRaw = named['onScrollLeft'];
+        final onScrollRightRaw = named['onScrollRight'];
+        final onScrollUpRaw = named['onScrollUp'];
+        final onScrollDownRaw = named['onScrollDown'];
+        final onIncreaseRaw = named['onIncrease'];
+        final onDecreaseRaw = named['onDecrease'];
+        final onCopyRaw = named['onCopy'];
+        final onCutRaw = named['onCut'];
+        final onPasteRaw = named['onPaste'];
         final onMoveCursorForwardByCharacterRaw = named['onMoveCursorForwardByCharacter'];
         final onMoveCursorBackwardByCharacterRaw = named['onMoveCursorBackwardByCharacter'];
         final onMoveCursorForwardByWordRaw = named['onMoveCursorForwardByWord'];
         final onMoveCursorBackwardByWordRaw = named['onMoveCursorBackwardByWord'];
         final onSetSelectionRaw = named['onSetSelection'];
         final onSetTextRaw = named['onSetText'];
-        final onDidGainAccessibilityFocus = D4.getRequiredNamedArgTodoDefault<dynamic>(named, 'onDidGainAccessibilityFocus', 'SemanticsProperties', '<default unavailable>');
-        final onDidLoseAccessibilityFocus = D4.getRequiredNamedArgTodoDefault<dynamic>(named, 'onDidLoseAccessibilityFocus', 'SemanticsProperties', '<default unavailable>');
-        final onFocus = D4.getRequiredNamedArgTodoDefault<dynamic>(named, 'onFocus', 'SemanticsProperties', '<default unavailable>');
-        final onDismiss = D4.getRequiredNamedArgTodoDefault<dynamic>(named, 'onDismiss', 'SemanticsProperties', '<default unavailable>');
-        final onExpand = D4.getRequiredNamedArgTodoDefault<dynamic>(named, 'onExpand', 'SemanticsProperties', '<default unavailable>');
-        final onCollapse = D4.getRequiredNamedArgTodoDefault<dynamic>(named, 'onCollapse', 'SemanticsProperties', '<default unavailable>');
-        final customSemanticsActions = D4.coerceMapOrNull<$flutter_7.CustomSemanticsAction, dynamic>(named['customSemanticsActions'], 'customSemanticsActions');
+        final onDidGainAccessibilityFocusRaw = named['onDidGainAccessibilityFocus'];
+        final onDidLoseAccessibilityFocusRaw = named['onDidLoseAccessibilityFocus'];
+        final onFocusRaw = named['onFocus'];
+        final onDismissRaw = named['onDismiss'];
+        final onExpandRaw = named['onExpand'];
+        final onCollapseRaw = named['onCollapse'];
+        Map<$flutter_7.CustomSemanticsAction, void Function()>? customSemanticsActions;
+        if (named.containsKey('customSemanticsActions') && named['customSemanticsActions'] != null) {
+          // Convert map with function values inline
+          final customSemanticsActionsRaw = named['customSemanticsActions'] as Map?;
+          if (customSemanticsActionsRaw != null) {
+            for (final entry in customSemanticsActionsRaw.entries) {
+              final k = D4.extractBridgedArg<$flutter_7.CustomSemanticsAction>(entry.key, 'customSemanticsActions[key]');
+              final v = entry.value;
+              if (v == null) {
+                // Skip null values for non-nullable function type
+              } else if (v is Callable) {
+                customSemanticsActions ??= <$flutter_7.CustomSemanticsAction, void Function()>{};
+                customSemanticsActions![k] = () async { D4.callInterpreterCallback(visitor, v, []); await Future.delayed(const Duration(milliseconds: 1)); };
+              } else {
+                customSemanticsActions ??= <$flutter_7.CustomSemanticsAction, void Function()>{};
+                customSemanticsActions![k] = v as void Function();
+              }
+            }
+          }
+        } else {
+          customSemanticsActions = null;
+        }
         final minValue = D4.getOptionalNamedArg<String?>(named, 'minValue');
         final maxValue = D4.getOptionalNamedArg<String?>(named, 'maxValue');
-        return $flutter_7.SemanticsProperties(enabled: enabled, checked: checked, mixed: mixed, expanded: expanded, selected: selected, toggled: toggled, button: button, link: link, linkUrl: linkUrl, header: header, headingLevel: headingLevel, textField: textField, slider: slider, keyboardKey: keyboardKey, readOnly: readOnly, focusable: focusable, focused: focused, accessibilityFocusBlockType: accessibilityFocusBlockType, inMutuallyExclusiveGroup: inMutuallyExclusiveGroup, hidden: hidden, obscured: obscured, multiline: multiline, scopesRoute: scopesRoute, namesRoute: namesRoute, image: image, liveRegion: liveRegion, isRequired: isRequired, maxValueLength: maxValueLength, currentValueLength: currentValueLength, identifier: identifier, traversalParentIdentifier: traversalParentIdentifier, traversalChildIdentifier: traversalChildIdentifier, label: label, attributedLabel: attributedLabel, value: value, attributedValue: attributedValue, increasedValue: increasedValue, attributedIncreasedValue: attributedIncreasedValue, decreasedValue: decreasedValue, attributedDecreasedValue: attributedDecreasedValue, hint: hint, tooltip: tooltip, attributedHint: attributedHint, hintOverrides: hintOverrides, textDirection: textDirection, sortKey: sortKey, tagForChildren: tagForChildren, role: role, controlsNodes: controlsNodes, inputType: inputType, validationResult: validationResult, hitTestBehavior: hitTestBehavior, onTap: onTap, onLongPress: onLongPress, onScrollLeft: onScrollLeft, onScrollRight: onScrollRight, onScrollUp: onScrollUp, onScrollDown: onScrollDown, onIncrease: onIncrease, onDecrease: onDecrease, onCopy: onCopy, onCut: onCut, onPaste: onPaste, onMoveCursorForwardByCharacter: onMoveCursorForwardByCharacterRaw == null ? null : (bool p0) async { D4.callInterpreterCallback(visitor!, onMoveCursorForwardByCharacterRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onMoveCursorBackwardByCharacter: onMoveCursorBackwardByCharacterRaw == null ? null : (bool p0) async { D4.callInterpreterCallback(visitor!, onMoveCursorBackwardByCharacterRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onMoveCursorForwardByWord: onMoveCursorForwardByWordRaw == null ? null : (bool p0) async { D4.callInterpreterCallback(visitor!, onMoveCursorForwardByWordRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onMoveCursorBackwardByWord: onMoveCursorBackwardByWordRaw == null ? null : (bool p0) async { D4.callInterpreterCallback(visitor!, onMoveCursorBackwardByWordRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onSetSelection: onSetSelectionRaw == null ? null : ($flutter_10.TextSelection p0) async { D4.callInterpreterCallback(visitor!, onSetSelectionRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onSetText: onSetTextRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onSetTextRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onDidGainAccessibilityFocus: onDidGainAccessibilityFocus, onDidLoseAccessibilityFocus: onDidLoseAccessibilityFocus, onFocus: onFocus, onDismiss: onDismiss, onExpand: onExpand, onCollapse: onCollapse, customSemanticsActions: customSemanticsActions, minValue: minValue, maxValue: maxValue);
+        return $flutter_7.SemanticsProperties(enabled: enabled, checked: checked, mixed: mixed, expanded: expanded, selected: selected, toggled: toggled, button: button, link: link, linkUrl: linkUrl, header: header, headingLevel: headingLevel, textField: textField, slider: slider, keyboardKey: keyboardKey, readOnly: readOnly, focusable: focusable, focused: focused, accessibilityFocusBlockType: accessibilityFocusBlockType, inMutuallyExclusiveGroup: inMutuallyExclusiveGroup, hidden: hidden, obscured: obscured, multiline: multiline, scopesRoute: scopesRoute, namesRoute: namesRoute, image: image, liveRegion: liveRegion, isRequired: isRequired, maxValueLength: maxValueLength, currentValueLength: currentValueLength, identifier: identifier, traversalParentIdentifier: traversalParentIdentifier, traversalChildIdentifier: traversalChildIdentifier, label: label, attributedLabel: attributedLabel, value: value, attributedValue: attributedValue, increasedValue: increasedValue, attributedIncreasedValue: attributedIncreasedValue, decreasedValue: decreasedValue, attributedDecreasedValue: attributedDecreasedValue, hint: hint, tooltip: tooltip, attributedHint: attributedHint, hintOverrides: hintOverrides, textDirection: textDirection, sortKey: sortKey, tagForChildren: tagForChildren, role: role, controlsNodes: controlsNodes, inputType: inputType, validationResult: validationResult, hitTestBehavior: hitTestBehavior, onTap: onTapRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onTapRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onLongPress: onLongPressRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onLongPressRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onScrollLeft: onScrollLeftRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onScrollLeftRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onScrollRight: onScrollRightRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onScrollRightRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onScrollUp: onScrollUpRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onScrollUpRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onScrollDown: onScrollDownRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onScrollDownRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onIncrease: onIncreaseRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onIncreaseRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onDecrease: onDecreaseRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onDecreaseRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onCopy: onCopyRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onCopyRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onCut: onCutRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onCutRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onPaste: onPasteRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onPasteRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onMoveCursorForwardByCharacter: onMoveCursorForwardByCharacterRaw == null ? null : (bool p0) async { D4.callInterpreterCallback(visitor!, onMoveCursorForwardByCharacterRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onMoveCursorBackwardByCharacter: onMoveCursorBackwardByCharacterRaw == null ? null : (bool p0) async { D4.callInterpreterCallback(visitor!, onMoveCursorBackwardByCharacterRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onMoveCursorForwardByWord: onMoveCursorForwardByWordRaw == null ? null : (bool p0) async { D4.callInterpreterCallback(visitor!, onMoveCursorForwardByWordRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onMoveCursorBackwardByWord: onMoveCursorBackwardByWordRaw == null ? null : (bool p0) async { D4.callInterpreterCallback(visitor!, onMoveCursorBackwardByWordRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onSetSelection: onSetSelectionRaw == null ? null : ($flutter_10.TextSelection p0) async { D4.callInterpreterCallback(visitor!, onSetSelectionRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onSetText: onSetTextRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onSetTextRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onDidGainAccessibilityFocus: onDidGainAccessibilityFocusRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onDidGainAccessibilityFocusRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onDidLoseAccessibilityFocus: onDidLoseAccessibilityFocusRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onDidLoseAccessibilityFocusRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onFocus: onFocusRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onFocusRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onDismiss: onDismissRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onDismissRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onExpand: onExpandRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onExpandRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onCollapse: onCollapseRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onCollapseRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, customSemanticsActions: customSemanticsActions, minValue: minValue, maxValue: maxValue);
       },
     },
     getters: {
@@ -2301,7 +2352,7 @@ BridgedClass _createSemanticsPropertiesBridge() {
       },
     },
     constructorSignatures: {
-      '': 'const SemanticsProperties({bool? enabled, bool? checked, bool? mixed, bool? expanded, bool? selected, bool? toggled, bool? button, bool? link, Uri? linkUrl, bool? header, int? headingLevel, bool? textField, bool? slider, bool? keyboardKey, bool? readOnly, bool? focusable, bool? focused, AccessibilityFocusBlockType? accessibilityFocusBlockType, bool? inMutuallyExclusiveGroup, bool? hidden, bool? obscured, bool? multiline, bool? scopesRoute, bool? namesRoute, bool? image, bool? liveRegion, bool? isRequired, int? maxValueLength, int? currentValueLength, String? identifier, Object? traversalParentIdentifier, Object? traversalChildIdentifier, String? label, AttributedString? attributedLabel, String? value, AttributedString? attributedValue, String? increasedValue, AttributedString? attributedIncreasedValue, String? decreasedValue, AttributedString? attributedDecreasedValue, String? hint, String? tooltip, AttributedString? attributedHint, SemanticsHintOverrides? hintOverrides, InvalidType textDirection, SemanticsSortKey? sortKey, SemanticsTag? tagForChildren, InvalidType role, Set<String>? controlsNodes, InvalidType inputType, InvalidType validationResult = SemanticsValidationResult.none, InvalidType hitTestBehavior, InvalidType onTap, InvalidType onLongPress, InvalidType onScrollLeft, InvalidType onScrollRight, InvalidType onScrollUp, InvalidType onScrollDown, InvalidType onIncrease, InvalidType onDecrease, InvalidType onCopy, InvalidType onCut, InvalidType onPaste, MoveCursorHandler? onMoveCursorForwardByCharacter, MoveCursorHandler? onMoveCursorBackwardByCharacter, MoveCursorHandler? onMoveCursorForwardByWord, MoveCursorHandler? onMoveCursorBackwardByWord, SetSelectionHandler? onSetSelection, SetTextHandler? onSetText, InvalidType onDidGainAccessibilityFocus, InvalidType onDidLoseAccessibilityFocus, InvalidType onFocus, InvalidType onDismiss, InvalidType onExpand, InvalidType onCollapse, Map<CustomSemanticsAction, InvalidType>? customSemanticsActions, String? minValue, String? maxValue})',
+      '': 'const SemanticsProperties({bool? enabled, bool? checked, bool? mixed, bool? expanded, bool? selected, bool? toggled, bool? button, bool? link, Uri? linkUrl, bool? header, int? headingLevel, bool? textField, bool? slider, bool? keyboardKey, bool? readOnly, bool? focusable, bool? focused, AccessibilityFocusBlockType? accessibilityFocusBlockType, bool? inMutuallyExclusiveGroup, bool? hidden, bool? obscured, bool? multiline, bool? scopesRoute, bool? namesRoute, bool? image, bool? liveRegion, bool? isRequired, int? maxValueLength, int? currentValueLength, String? identifier, Object? traversalParentIdentifier, Object? traversalChildIdentifier, String? label, AttributedString? attributedLabel, String? value, AttributedString? attributedValue, String? increasedValue, AttributedString? attributedIncreasedValue, String? decreasedValue, AttributedString? attributedDecreasedValue, String? hint, String? tooltip, AttributedString? attributedHint, SemanticsHintOverrides? hintOverrides, TextDirection? textDirection, SemanticsSortKey? sortKey, SemanticsTag? tagForChildren, SemanticsRole? role, Set<String>? controlsNodes, SemanticsInputType? inputType, SemanticsValidationResult validationResult = SemanticsValidationResult.none, SemanticsHitTestBehavior? hitTestBehavior, VoidCallback? onTap, VoidCallback? onLongPress, VoidCallback? onScrollLeft, VoidCallback? onScrollRight, VoidCallback? onScrollUp, VoidCallback? onScrollDown, VoidCallback? onIncrease, VoidCallback? onDecrease, VoidCallback? onCopy, VoidCallback? onCut, VoidCallback? onPaste, MoveCursorHandler? onMoveCursorForwardByCharacter, MoveCursorHandler? onMoveCursorBackwardByCharacter, MoveCursorHandler? onMoveCursorForwardByWord, MoveCursorHandler? onMoveCursorBackwardByWord, SetSelectionHandler? onSetSelection, SetTextHandler? onSetText, VoidCallback? onDidGainAccessibilityFocus, VoidCallback? onDidLoseAccessibilityFocus, VoidCallback? onFocus, VoidCallback? onDismiss, VoidCallback? onExpand, VoidCallback? onCollapse, Map<CustomSemanticsAction, VoidCallback>? customSemanticsActions, String? minValue, String? maxValue})',
     },
     methodSignatures: {
       'debugFillProperties': 'void debugFillProperties(DiagnosticPropertiesBuilder properties)',
@@ -2356,39 +2407,39 @@ BridgedClass _createSemanticsPropertiesBridge() {
       'tooltip': 'String? get tooltip',
       'headingLevel': 'int? get headingLevel',
       'hintOverrides': 'SemanticsHintOverrides? get hintOverrides',
-      'textDirection': 'InvalidType get textDirection',
+      'textDirection': 'TextDirection? get textDirection',
       'sortKey': 'SemanticsSortKey? get sortKey',
       'tagForChildren': 'SemanticsTag? get tagForChildren',
       'linkUrl': 'Uri? get linkUrl',
-      'onTap': 'InvalidType get onTap',
-      'onLongPress': 'InvalidType get onLongPress',
-      'onScrollLeft': 'InvalidType get onScrollLeft',
-      'onScrollRight': 'InvalidType get onScrollRight',
-      'onScrollUp': 'InvalidType get onScrollUp',
-      'onScrollDown': 'InvalidType get onScrollDown',
-      'onIncrease': 'InvalidType get onIncrease',
-      'onDecrease': 'InvalidType get onDecrease',
-      'onCopy': 'InvalidType get onCopy',
-      'onCut': 'InvalidType get onCut',
-      'onPaste': 'InvalidType get onPaste',
+      'onTap': 'VoidCallback? get onTap',
+      'onLongPress': 'VoidCallback? get onLongPress',
+      'onScrollLeft': 'VoidCallback? get onScrollLeft',
+      'onScrollRight': 'VoidCallback? get onScrollRight',
+      'onScrollUp': 'VoidCallback? get onScrollUp',
+      'onScrollDown': 'VoidCallback? get onScrollDown',
+      'onIncrease': 'VoidCallback? get onIncrease',
+      'onDecrease': 'VoidCallback? get onDecrease',
+      'onCopy': 'VoidCallback? get onCopy',
+      'onCut': 'VoidCallback? get onCut',
+      'onPaste': 'VoidCallback? get onPaste',
       'onMoveCursorForwardByCharacter': 'MoveCursorHandler? get onMoveCursorForwardByCharacter',
       'onMoveCursorBackwardByCharacter': 'MoveCursorHandler? get onMoveCursorBackwardByCharacter',
       'onMoveCursorForwardByWord': 'MoveCursorHandler? get onMoveCursorForwardByWord',
       'onMoveCursorBackwardByWord': 'MoveCursorHandler? get onMoveCursorBackwardByWord',
       'onSetSelection': 'SetSelectionHandler? get onSetSelection',
       'onSetText': 'SetTextHandler? get onSetText',
-      'onDidGainAccessibilityFocus': 'InvalidType get onDidGainAccessibilityFocus',
-      'onDidLoseAccessibilityFocus': 'InvalidType get onDidLoseAccessibilityFocus',
-      'onFocus': 'InvalidType get onFocus',
-      'onDismiss': 'InvalidType get onDismiss',
-      'onExpand': 'InvalidType get onExpand',
-      'onCollapse': 'InvalidType get onCollapse',
-      'customSemanticsActions': 'Map<CustomSemanticsAction, InvalidType>? get customSemanticsActions',
-      'role': 'InvalidType get role',
+      'onDidGainAccessibilityFocus': 'VoidCallback? get onDidGainAccessibilityFocus',
+      'onDidLoseAccessibilityFocus': 'VoidCallback? get onDidLoseAccessibilityFocus',
+      'onFocus': 'VoidCallback? get onFocus',
+      'onDismiss': 'VoidCallback? get onDismiss',
+      'onExpand': 'VoidCallback? get onExpand',
+      'onCollapse': 'VoidCallback? get onCollapse',
+      'customSemanticsActions': 'Map<CustomSemanticsAction, VoidCallback>? get customSemanticsActions',
+      'role': 'SemanticsRole? get role',
       'controlsNodes': 'Set<String>? get controlsNodes',
-      'validationResult': 'InvalidType get validationResult',
-      'hitTestBehavior': 'InvalidType get hitTestBehavior',
-      'inputType': 'InvalidType get inputType',
+      'validationResult': 'SemanticsValidationResult get validationResult',
+      'hitTestBehavior': 'SemanticsHitTestBehavior? get hitTestBehavior',
+      'inputType': 'SemanticsInputType? get inputType',
       'maxValue': 'String? get maxValue',
       'minValue': 'String? get minValue',
     },
@@ -2408,26 +2459,14 @@ BridgedClass _createSemanticsNodeBridge() {
     constructors: {
       '': (visitor, positional, named) {
         final key = D4.getOptionalNamedArg<$flutter_4.Key?>(named, 'key');
-        if (!named.containsKey('showOnScreen')) {
-          return $flutter_7.SemanticsNode(key: key);
-        }
-        if (named.containsKey('showOnScreen')) {
-          final showOnScreen = D4.getRequiredNamedArg<dynamic>(named, 'showOnScreen', 'SemanticsNode');
-          return $flutter_7.SemanticsNode(key: key, showOnScreen: showOnScreen);
-        }
-        throw StateError('Unreachable: all named parameter combinations should be covered');
+        final showOnScreenRaw = named['showOnScreen'];
+        return $flutter_7.SemanticsNode(key: key, showOnScreen: showOnScreenRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, showOnScreenRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
       },
       'root': (visitor, positional, named) {
         final key = D4.getOptionalNamedArg<$flutter_4.Key?>(named, 'key');
+        final showOnScreenRaw = named['showOnScreen'];
         final owner = D4.getRequiredNamedArg<$flutter_7.SemanticsOwner>(named, 'owner', 'SemanticsNode');
-        if (!named.containsKey('showOnScreen')) {
-          return $flutter_7.SemanticsNode.root(key: key, owner: owner);
-        }
-        if (named.containsKey('showOnScreen')) {
-          final showOnScreen = D4.getRequiredNamedArg<dynamic>(named, 'showOnScreen', 'SemanticsNode');
-          return $flutter_7.SemanticsNode.root(key: key, owner: owner, showOnScreen: showOnScreen);
-        }
-        throw StateError('Unreachable: all named parameter combinations should be covered');
+        return $flutter_7.SemanticsNode.root(key: key, showOnScreen: showOnScreenRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, showOnScreenRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, owner: owner);
       },
     },
     getters: {
@@ -2493,9 +2532,9 @@ BridgedClass _createSemanticsNodeBridge() {
     },
     setters: {
       'parentSemanticsClipRect': (visitor, target, value) => 
-        D4.validateTarget<$flutter_7.SemanticsNode>(target, 'SemanticsNode').parentSemanticsClipRect = value as dynamic,
+        D4.validateTarget<$flutter_7.SemanticsNode>(target, 'SemanticsNode').parentSemanticsClipRect = D4.extractBridgedArgOrNull<Rect>(value, 'parentSemanticsClipRect'),
       'parentPaintClipRect': (visitor, target, value) => 
-        D4.validateTarget<$flutter_7.SemanticsNode>(target, 'SemanticsNode').parentPaintClipRect = value as dynamic,
+        D4.validateTarget<$flutter_7.SemanticsNode>(target, 'SemanticsNode').parentPaintClipRect = D4.extractBridgedArgOrNull<Rect>(value, 'parentPaintClipRect'),
       'indexInParent': (visitor, target, value) => 
         D4.validateTarget<$flutter_7.SemanticsNode>(target, 'SemanticsNode').indexInParent = D4.extractBridgedArgOrNull<int>(value, 'indexInParent'),
       'tags': (visitor, target, value) => 
@@ -2503,7 +2542,7 @@ BridgedClass _createSemanticsNodeBridge() {
       'transform': (visitor, target, value) => 
         D4.validateTarget<$flutter_7.SemanticsNode>(target, 'SemanticsNode').transform = D4.extractBridgedArgOrNull<$vector_math_1.Matrix4>(value, 'transform'),
       'rect': (visitor, target, value) => 
-        D4.validateTarget<$flutter_7.SemanticsNode>(target, 'SemanticsNode').rect = value as dynamic,
+        D4.validateTarget<$flutter_7.SemanticsNode>(target, 'SemanticsNode').rect = D4.extractBridgedArg<Rect>(value, 'rect'),
       'isMergedIntoParent': (visitor, target, value) => 
         D4.validateTarget<$flutter_7.SemanticsNode>(target, 'SemanticsNode').isMergedIntoParent = D4.extractBridgedArg<bool>(value, 'isMergedIntoParent'),
       'areUserActionsBlocked': (visitor, target, value) => 
@@ -2543,7 +2582,7 @@ BridgedClass _createSemanticsNodeBridge() {
       'hasFlag': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_7.SemanticsNode>(target, 'SemanticsNode');
         D4.requireMinArgs(positional, 1, 'hasFlag');
-        final flag = D4.getRequiredArg<dynamic>(positional, 0, 'flag', 'hasFlag');
+        final flag = D4.getRequiredArg<SemanticsFlag>(positional, 0, 'flag', 'hasFlag');
         return t.hasFlag(flag);
       },
       'updateWith': (visitor, target, positional, named, typeArgs) {
@@ -2615,15 +2654,15 @@ BridgedClass _createSemanticsNodeBridge() {
       },
     },
     constructorSignatures: {
-      '': 'SemanticsNode({Key? key, InvalidType showOnScreen})',
-      'root': 'SemanticsNode.root({Key? key, InvalidType showOnScreen, required SemanticsOwner owner})',
+      '': 'SemanticsNode({Key? key, VoidCallback? showOnScreen})',
+      'root': 'SemanticsNode.root({Key? key, VoidCallback? showOnScreen, required SemanticsOwner owner})',
     },
     methodSignatures: {
       'visitChildren': 'void visitChildren(SemanticsNodeVisitor visitor)',
       'attach': 'void attach(SemanticsOwner owner)',
       'detach': 'void detach()',
       'isTagged': 'bool isTagged(SemanticsTag tag)',
-      'hasFlag': 'bool hasFlag(InvalidType flag)',
+      'hasFlag': 'bool hasFlag(SemanticsFlag flag)',
       'updateWith': 'void updateWith({required SemanticsConfiguration? config, List<SemanticsNode>? childrenInInversePaintOrder})',
       'getSemanticsData': 'SemanticsData getSemanticsData()',
       'sendEvent': 'void sendEvent(SemanticsEvent event)',
@@ -2638,13 +2677,13 @@ BridgedClass _createSemanticsNodeBridge() {
     },
     getterSignatures: {
       'key': 'Key? get key',
-      'parentSemanticsClipRect': 'InvalidType get parentSemanticsClipRect',
-      'parentPaintClipRect': 'InvalidType get parentPaintClipRect',
+      'parentSemanticsClipRect': 'Rect? get parentSemanticsClipRect',
+      'parentPaintClipRect': 'Rect? get parentPaintClipRect',
       'indexInParent': 'int? get indexInParent',
       'tags': 'Set<SemanticsTag>? get tags',
       'id': 'int get id',
       'transform': 'Matrix4? get transform',
-      'rect': 'InvalidType get rect',
+      'rect': 'Rect get rect',
       'isInvisible': 'bool get isInvisible',
       'isMergedIntoParent': 'bool get isMergedIntoParent',
       'areUserActionsBlocked': 'bool get areUserActionsBlocked',
@@ -2659,7 +2698,7 @@ BridgedClass _createSemanticsNodeBridge() {
       'traversalParent': 'SemanticsNode? get traversalParent',
       'depth': 'int get depth',
       'debugIsDirty': 'bool? get debugIsDirty',
-      'flagsCollection': 'InvalidType get flagsCollection',
+      'flagsCollection': 'SemanticsFlags get flagsCollection',
       'identifier': 'String get identifier',
       'traversalParentIdentifier': 'Object? get traversalParentIdentifier',
       'traversalChildIdentifier': 'Object? get traversalChildIdentifier',
@@ -2675,7 +2714,7 @@ BridgedClass _createSemanticsNodeBridge() {
       'attributedHint': 'AttributedString get attributedHint',
       'tooltip': 'String get tooltip',
       'hintOverrides': 'SemanticsHintOverrides? get hintOverrides',
-      'textDirection': 'InvalidType get textDirection',
+      'textDirection': 'TextDirection? get textDirection',
       'sortKey': 'SemanticsSortKey? get sortKey',
       'textSelection': 'TextSelection? get textSelection',
       'isMultiline': 'bool? get isMultiline',
@@ -2689,13 +2728,13 @@ BridgedClass _createSemanticsNodeBridge() {
       'currentValueLength': 'int? get currentValueLength',
       'headingLevel': 'int get headingLevel',
       'linkUrl': 'Uri? get linkUrl',
-      'role': 'InvalidType get role',
+      'role': 'SemanticsRole get role',
       'controlsNodes': 'Set<String>? get controlsNodes',
       'minValue': 'String? get minValue',
       'maxValue': 'String? get maxValue',
-      'validationResult': 'InvalidType get validationResult',
-      'hitTestBehavior': 'InvalidType get hitTestBehavior',
-      'inputType': 'InvalidType get inputType',
+      'validationResult': 'SemanticsValidationResult get validationResult',
+      'hitTestBehavior': 'SemanticsHitTestBehavior get hitTestBehavior',
+      'inputType': 'SemanticsInputType get inputType',
     },
     setterSignatures: {
       'parentSemanticsClipRect': 'set parentSemanticsClipRect(dynamic value)',
@@ -2703,7 +2742,7 @@ BridgedClass _createSemanticsNodeBridge() {
       'indexInParent': 'set indexInParent(dynamic value)',
       'tags': 'set tags(dynamic value)',
       'transform': 'set transform(Matrix4? value)',
-      'rect': 'set rect(InvalidType value)',
+      'rect': 'set rect(Rect value)',
       'isMergedIntoParent': 'set isMergedIntoParent(bool value)',
       'areUserActionsBlocked': 'set areUserActionsBlocked(bool value)',
       'traversalParent': 'set traversalParent(SemanticsNode? value)',
@@ -2727,7 +2766,7 @@ BridgedClass _createSemanticsOwnerBridge() {
           throw ArgumentError('SemanticsOwner: Missing required named argument "onSemanticsUpdate"');
         }
         final onSemanticsUpdateRaw = named['onSemanticsUpdate'];
-        return $flutter_7.SemanticsOwner(onSemanticsUpdate: (dynamic p0) async { D4.callInterpreterCallback(visitor!, onSemanticsUpdateRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        return $flutter_7.SemanticsOwner(onSemanticsUpdate: (SemanticsUpdate p0) async { D4.callInterpreterCallback(visitor!, onSemanticsUpdateRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
       },
     },
     getters: {
@@ -2756,7 +2795,7 @@ BridgedClass _createSemanticsOwnerBridge() {
         final t = D4.validateTarget<$flutter_7.SemanticsOwner>(target, 'SemanticsOwner');
         D4.requireMinArgs(positional, 2, 'performAction');
         final id = D4.getRequiredArg<int>(positional, 0, 'id', 'performAction');
-        final action = D4.getRequiredArg<dynamic>(positional, 1, 'action', 'performAction');
+        final action = D4.getRequiredArg<SemanticsAction>(positional, 1, 'action', 'performAction');
         final args = D4.getOptionalArg<Object?>(positional, 2, 'args');
         t.performAction(id, action, args);
         return null;
@@ -2764,8 +2803,8 @@ BridgedClass _createSemanticsOwnerBridge() {
       'performActionAt': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_7.SemanticsOwner>(target, 'SemanticsOwner');
         D4.requireMinArgs(positional, 2, 'performActionAt');
-        final position = D4.getRequiredArg<dynamic>(positional, 0, 'position', 'performActionAt');
-        final action = D4.getRequiredArg<dynamic>(positional, 1, 'action', 'performActionAt');
+        final position = D4.getRequiredArg<Offset>(positional, 0, 'position', 'performActionAt');
+        final action = D4.getRequiredArg<SemanticsAction>(positional, 1, 'action', 'performActionAt');
         final args = D4.getOptionalArg<Object?>(positional, 2, 'args');
         t.performActionAt(position, action, args);
         return null;
@@ -2777,15 +2816,21 @@ BridgedClass _createSemanticsOwnerBridge() {
       'addListener': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_7.SemanticsOwner>(target, 'SemanticsOwner');
         D4.requireMinArgs(positional, 1, 'addListener');
-        final listener = D4.getRequiredArg<dynamic>(positional, 0, 'listener', 'addListener');
-        t.addListener(listener);
+        if (positional.isEmpty) {
+          throw ArgumentError('addListener: Missing required argument "listener" at position 0');
+        }
+        final listenerRaw = positional[0];
+        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
         return null;
       },
       'removeListener': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_7.SemanticsOwner>(target, 'SemanticsOwner');
         D4.requireMinArgs(positional, 1, 'removeListener');
-        final listener = D4.getRequiredArg<dynamic>(positional, 0, 'listener', 'removeListener');
-        t.removeListener(listener);
+        if (positional.isEmpty) {
+          throw ArgumentError('removeListener: Missing required argument "listener" at position 0');
+        }
+        final listenerRaw = positional[0];
+        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
         return null;
       },
       'notifyListeners': (visitor, target, positional, named, typeArgs) {
@@ -2801,11 +2846,11 @@ BridgedClass _createSemanticsOwnerBridge() {
       'getSemanticsNode': 'SemanticsNode? getSemanticsNode(int id)',
       'dispose': 'void dispose()',
       'sendSemanticsUpdate': 'void sendSemanticsUpdate()',
-      'performAction': 'void performAction(int id, InvalidType action, [Object? args])',
-      'performActionAt': 'void performActionAt(InvalidType position, InvalidType action, [Object? args])',
+      'performAction': 'void performAction(int id, SemanticsAction action, [Object? args])',
+      'performActionAt': 'void performActionAt(Offset position, SemanticsAction action, [Object? args])',
       'toString': 'String toString()',
-      'addListener': 'void addListener(InvalidType listener)',
-      'removeListener': 'void removeListener(InvalidType listener)',
+      'addListener': 'void addListener(VoidCallback listener)',
+      'removeListener': 'void removeListener(VoidCallback listener)',
       'notifyListeners': 'void notifyListeners()',
     },
     getterSignatures: {
@@ -2932,7 +2977,7 @@ BridgedClass _createSemanticsConfigurationBridge() {
     },
     setters: {
       'locale': (visitor, target, value) => 
-        D4.validateTarget<$flutter_7.SemanticsConfiguration>(target, 'SemanticsConfiguration').locale = value as dynamic,
+        D4.validateTarget<$flutter_7.SemanticsConfiguration>(target, 'SemanticsConfiguration').locale = D4.extractBridgedArgOrNull<Locale>(value, 'locale'),
       'isBlockingUserActions': (visitor, target, value) => 
         D4.validateTarget<$flutter_7.SemanticsConfiguration>(target, 'SemanticsConfiguration').isBlockingUserActions = D4.extractBridgedArg<bool>(value, 'isBlockingUserActions'),
       'explicitChildNodes': (visitor, target, value) => 
@@ -2942,37 +2987,63 @@ BridgedClass _createSemanticsConfigurationBridge() {
       'isSemanticBoundary': (visitor, target, value) => 
         D4.validateTarget<$flutter_7.SemanticsConfiguration>(target, 'SemanticsConfiguration').isSemanticBoundary = D4.extractBridgedArg<bool>(value, 'isSemanticBoundary'),
       'localeForSubtree': (visitor, target, value) => 
-        D4.validateTarget<$flutter_7.SemanticsConfiguration>(target, 'SemanticsConfiguration').localeForSubtree = value as dynamic,
-      'onTap': (visitor, target, value) => 
-        D4.validateTarget<$flutter_7.SemanticsConfiguration>(target, 'SemanticsConfiguration').onTap = value as dynamic,
-      'onLongPress': (visitor, target, value) => 
-        D4.validateTarget<$flutter_7.SemanticsConfiguration>(target, 'SemanticsConfiguration').onLongPress = value as dynamic,
-      'onScrollLeft': (visitor, target, value) => 
-        D4.validateTarget<$flutter_7.SemanticsConfiguration>(target, 'SemanticsConfiguration').onScrollLeft = value as dynamic,
-      'onDismiss': (visitor, target, value) => 
-        D4.validateTarget<$flutter_7.SemanticsConfiguration>(target, 'SemanticsConfiguration').onDismiss = value as dynamic,
-      'onScrollRight': (visitor, target, value) => 
-        D4.validateTarget<$flutter_7.SemanticsConfiguration>(target, 'SemanticsConfiguration').onScrollRight = value as dynamic,
-      'onScrollUp': (visitor, target, value) => 
-        D4.validateTarget<$flutter_7.SemanticsConfiguration>(target, 'SemanticsConfiguration').onScrollUp = value as dynamic,
-      'onScrollDown': (visitor, target, value) => 
-        D4.validateTarget<$flutter_7.SemanticsConfiguration>(target, 'SemanticsConfiguration').onScrollDown = value as dynamic,
+        D4.validateTarget<$flutter_7.SemanticsConfiguration>(target, 'SemanticsConfiguration').localeForSubtree = D4.extractBridgedArgOrNull<Locale>(value, 'localeForSubtree'),
+      'onTap': (visitor, target, value) {
+        final onTapRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onTap');
+        D4.validateTarget<$flutter_7.SemanticsConfiguration>(target, 'SemanticsConfiguration').onTap = onTapRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onTapRaw, []); await Future.delayed(const Duration(milliseconds: 1)); };
+      },
+      'onLongPress': (visitor, target, value) {
+        final onLongPressRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onLongPress');
+        D4.validateTarget<$flutter_7.SemanticsConfiguration>(target, 'SemanticsConfiguration').onLongPress = onLongPressRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onLongPressRaw, []); await Future.delayed(const Duration(milliseconds: 1)); };
+      },
+      'onScrollLeft': (visitor, target, value) {
+        final onScrollLeftRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onScrollLeft');
+        D4.validateTarget<$flutter_7.SemanticsConfiguration>(target, 'SemanticsConfiguration').onScrollLeft = onScrollLeftRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onScrollLeftRaw, []); await Future.delayed(const Duration(milliseconds: 1)); };
+      },
+      'onDismiss': (visitor, target, value) {
+        final onDismissRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onDismiss');
+        D4.validateTarget<$flutter_7.SemanticsConfiguration>(target, 'SemanticsConfiguration').onDismiss = onDismissRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onDismissRaw, []); await Future.delayed(const Duration(milliseconds: 1)); };
+      },
+      'onScrollRight': (visitor, target, value) {
+        final onScrollRightRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onScrollRight');
+        D4.validateTarget<$flutter_7.SemanticsConfiguration>(target, 'SemanticsConfiguration').onScrollRight = onScrollRightRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onScrollRightRaw, []); await Future.delayed(const Duration(milliseconds: 1)); };
+      },
+      'onScrollUp': (visitor, target, value) {
+        final onScrollUpRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onScrollUp');
+        D4.validateTarget<$flutter_7.SemanticsConfiguration>(target, 'SemanticsConfiguration').onScrollUp = onScrollUpRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onScrollUpRaw, []); await Future.delayed(const Duration(milliseconds: 1)); };
+      },
+      'onScrollDown': (visitor, target, value) {
+        final onScrollDownRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onScrollDown');
+        D4.validateTarget<$flutter_7.SemanticsConfiguration>(target, 'SemanticsConfiguration').onScrollDown = onScrollDownRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onScrollDownRaw, []); await Future.delayed(const Duration(milliseconds: 1)); };
+      },
       'onScrollToOffset': (visitor, target, value) {
         final onScrollToOffsetRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onScrollToOffset');
-        D4.validateTarget<$flutter_7.SemanticsConfiguration>(target, 'SemanticsConfiguration').onScrollToOffset = onScrollToOffsetRaw == null ? null : (dynamic p0) async { D4.callInterpreterCallback(visitor!, onScrollToOffsetRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); };
+        D4.validateTarget<$flutter_7.SemanticsConfiguration>(target, 'SemanticsConfiguration').onScrollToOffset = onScrollToOffsetRaw == null ? null : (Offset p0) async { D4.callInterpreterCallback(visitor!, onScrollToOffsetRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); };
       },
-      'onIncrease': (visitor, target, value) => 
-        D4.validateTarget<$flutter_7.SemanticsConfiguration>(target, 'SemanticsConfiguration').onIncrease = value as dynamic,
-      'onDecrease': (visitor, target, value) => 
-        D4.validateTarget<$flutter_7.SemanticsConfiguration>(target, 'SemanticsConfiguration').onDecrease = value as dynamic,
-      'onCopy': (visitor, target, value) => 
-        D4.validateTarget<$flutter_7.SemanticsConfiguration>(target, 'SemanticsConfiguration').onCopy = value as dynamic,
-      'onCut': (visitor, target, value) => 
-        D4.validateTarget<$flutter_7.SemanticsConfiguration>(target, 'SemanticsConfiguration').onCut = value as dynamic,
-      'onPaste': (visitor, target, value) => 
-        D4.validateTarget<$flutter_7.SemanticsConfiguration>(target, 'SemanticsConfiguration').onPaste = value as dynamic,
-      'onShowOnScreen': (visitor, target, value) => 
-        D4.validateTarget<$flutter_7.SemanticsConfiguration>(target, 'SemanticsConfiguration').onShowOnScreen = value as dynamic,
+      'onIncrease': (visitor, target, value) {
+        final onIncreaseRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onIncrease');
+        D4.validateTarget<$flutter_7.SemanticsConfiguration>(target, 'SemanticsConfiguration').onIncrease = onIncreaseRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onIncreaseRaw, []); await Future.delayed(const Duration(milliseconds: 1)); };
+      },
+      'onDecrease': (visitor, target, value) {
+        final onDecreaseRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onDecrease');
+        D4.validateTarget<$flutter_7.SemanticsConfiguration>(target, 'SemanticsConfiguration').onDecrease = onDecreaseRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onDecreaseRaw, []); await Future.delayed(const Duration(milliseconds: 1)); };
+      },
+      'onCopy': (visitor, target, value) {
+        final onCopyRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onCopy');
+        D4.validateTarget<$flutter_7.SemanticsConfiguration>(target, 'SemanticsConfiguration').onCopy = onCopyRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onCopyRaw, []); await Future.delayed(const Duration(milliseconds: 1)); };
+      },
+      'onCut': (visitor, target, value) {
+        final onCutRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onCut');
+        D4.validateTarget<$flutter_7.SemanticsConfiguration>(target, 'SemanticsConfiguration').onCut = onCutRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onCutRaw, []); await Future.delayed(const Duration(milliseconds: 1)); };
+      },
+      'onPaste': (visitor, target, value) {
+        final onPasteRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onPaste');
+        D4.validateTarget<$flutter_7.SemanticsConfiguration>(target, 'SemanticsConfiguration').onPaste = onPasteRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onPasteRaw, []); await Future.delayed(const Duration(milliseconds: 1)); };
+      },
+      'onShowOnScreen': (visitor, target, value) {
+        final onShowOnScreenRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onShowOnScreen');
+        D4.validateTarget<$flutter_7.SemanticsConfiguration>(target, 'SemanticsConfiguration').onShowOnScreen = onShowOnScreenRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onShowOnScreenRaw, []); await Future.delayed(const Duration(milliseconds: 1)); };
+      },
       'onMoveCursorForwardByCharacter': (visitor, target, value) {
         final onMoveCursorForwardByCharacterRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onMoveCursorForwardByCharacter');
         D4.validateTarget<$flutter_7.SemanticsConfiguration>(target, 'SemanticsConfiguration').onMoveCursorForwardByCharacter = onMoveCursorForwardByCharacterRaw == null ? null : (bool p0) async { D4.callInterpreterCallback(visitor!, onMoveCursorForwardByCharacterRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); };
@@ -2997,16 +3068,26 @@ BridgedClass _createSemanticsConfigurationBridge() {
         final onSetTextRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onSetText');
         D4.validateTarget<$flutter_7.SemanticsConfiguration>(target, 'SemanticsConfiguration').onSetText = onSetTextRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onSetTextRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); };
       },
-      'onDidGainAccessibilityFocus': (visitor, target, value) => 
-        D4.validateTarget<$flutter_7.SemanticsConfiguration>(target, 'SemanticsConfiguration').onDidGainAccessibilityFocus = value as dynamic,
-      'onDidLoseAccessibilityFocus': (visitor, target, value) => 
-        D4.validateTarget<$flutter_7.SemanticsConfiguration>(target, 'SemanticsConfiguration').onDidLoseAccessibilityFocus = value as dynamic,
-      'onFocus': (visitor, target, value) => 
-        D4.validateTarget<$flutter_7.SemanticsConfiguration>(target, 'SemanticsConfiguration').onFocus = value as dynamic,
-      'onExpand': (visitor, target, value) => 
-        D4.validateTarget<$flutter_7.SemanticsConfiguration>(target, 'SemanticsConfiguration').onExpand = value as dynamic,
-      'onCollapse': (visitor, target, value) => 
-        D4.validateTarget<$flutter_7.SemanticsConfiguration>(target, 'SemanticsConfiguration').onCollapse = value as dynamic,
+      'onDidGainAccessibilityFocus': (visitor, target, value) {
+        final onDidGainAccessibilityFocusRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onDidGainAccessibilityFocus');
+        D4.validateTarget<$flutter_7.SemanticsConfiguration>(target, 'SemanticsConfiguration').onDidGainAccessibilityFocus = onDidGainAccessibilityFocusRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onDidGainAccessibilityFocusRaw, []); await Future.delayed(const Duration(milliseconds: 1)); };
+      },
+      'onDidLoseAccessibilityFocus': (visitor, target, value) {
+        final onDidLoseAccessibilityFocusRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onDidLoseAccessibilityFocus');
+        D4.validateTarget<$flutter_7.SemanticsConfiguration>(target, 'SemanticsConfiguration').onDidLoseAccessibilityFocus = onDidLoseAccessibilityFocusRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onDidLoseAccessibilityFocusRaw, []); await Future.delayed(const Duration(milliseconds: 1)); };
+      },
+      'onFocus': (visitor, target, value) {
+        final onFocusRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onFocus');
+        D4.validateTarget<$flutter_7.SemanticsConfiguration>(target, 'SemanticsConfiguration').onFocus = onFocusRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onFocusRaw, []); await Future.delayed(const Duration(milliseconds: 1)); };
+      },
+      'onExpand': (visitor, target, value) {
+        final onExpandRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onExpand');
+        D4.validateTarget<$flutter_7.SemanticsConfiguration>(target, 'SemanticsConfiguration').onExpand = onExpandRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onExpandRaw, []); await Future.delayed(const Duration(milliseconds: 1)); };
+      },
+      'onCollapse': (visitor, target, value) {
+        final onCollapseRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onCollapse');
+        D4.validateTarget<$flutter_7.SemanticsConfiguration>(target, 'SemanticsConfiguration').onCollapse = onCollapseRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onCollapseRaw, []); await Future.delayed(const Duration(milliseconds: 1)); };
+      },
       'childConfigurationsDelegate': (visitor, target, value) {
         final childConfigurationsDelegateRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'childConfigurationsDelegate');
         D4.validateTarget<$flutter_7.SemanticsConfiguration>(target, 'SemanticsConfiguration').childConfigurationsDelegate = childConfigurationsDelegateRaw == null ? null : ((List<$flutter_7.SemanticsConfiguration> p0) { return D4.extractBridgedArg<$flutter_7.ChildSemanticsConfigurationsResult>(D4.callInterpreterCallback(visitor!, childConfigurationsDelegateRaw, [p0]), 'callback', visitor) as $flutter_7.ChildSemanticsConfigurationsResult; }) as $flutter_7.ChildSemanticsConfigurationsResult Function(List<$flutter_7.SemanticsConfiguration>);
@@ -3027,6 +3108,28 @@ BridgedClass _createSemanticsConfigurationBridge() {
         D4.validateTarget<$flutter_7.SemanticsConfiguration>(target, 'SemanticsConfiguration').currentValueLength = D4.extractBridgedArgOrNull<int>(value, 'currentValueLength'),
       'isMergingSemanticsOfDescendants': (visitor, target, value) => 
         D4.validateTarget<$flutter_7.SemanticsConfiguration>(target, 'SemanticsConfiguration').isMergingSemanticsOfDescendants = D4.extractBridgedArg<bool>(value, 'isMergingSemanticsOfDescendants'),
+      'customSemanticsActions': (visitor, target, value) {
+        if (value == null) {
+          throw ArgumentError('SemanticsConfiguration.customSemanticsActions: non-nullable map value cannot be null');
+        }
+        // Convert map with function values inline
+        final customSemanticsActionsMapRaw = value as Map?;
+        final customSemanticsActionsMap = <$flutter_7.CustomSemanticsAction, void Function()>{};
+        if (customSemanticsActionsMapRaw != null) {
+          for (final entry in customSemanticsActionsMapRaw.entries) {
+            final k = D4.extractBridgedArg<$flutter_7.CustomSemanticsAction>(entry.key, 'customSemanticsActionsMap[key]');
+            final v = entry.value;
+            if (v == null) {
+              // Skip null values for non-nullable function type
+            } else if (v is Callable) {
+              customSemanticsActionsMap[k] = () async { D4.callInterpreterCallback(visitor!, v, []); await Future.delayed(const Duration(milliseconds: 1)); };
+            } else {
+              customSemanticsActionsMap[k] = v as void Function();
+            }
+          }
+        }
+        D4.validateTarget<$flutter_7.SemanticsConfiguration>(target, 'SemanticsConfiguration').customSemanticsActions = customSemanticsActionsMap;
+      },
       'identifier': (visitor, target, value) => 
         D4.validateTarget<$flutter_7.SemanticsConfiguration>(target, 'SemanticsConfiguration').identifier = D4.extractBridgedArg<String>(value, 'identifier'),
       'traversalParentIdentifier': (visitor, target, value) => 
@@ -3034,7 +3137,7 @@ BridgedClass _createSemanticsConfigurationBridge() {
       'traversalChildIdentifier': (visitor, target, value) => 
         D4.validateTarget<$flutter_7.SemanticsConfiguration>(target, 'SemanticsConfiguration').traversalChildIdentifier = D4.extractBridgedArgOrNull<Object>(value, 'traversalChildIdentifier'),
       'role': (visitor, target, value) => 
-        D4.validateTarget<$flutter_7.SemanticsConfiguration>(target, 'SemanticsConfiguration').role = value as dynamic,
+        D4.validateTarget<$flutter_7.SemanticsConfiguration>(target, 'SemanticsConfiguration').role = D4.extractBridgedArg<SemanticsRole>(value, 'role'),
       'label': (visitor, target, value) => 
         D4.validateTarget<$flutter_7.SemanticsConfiguration>(target, 'SemanticsConfiguration').label = D4.extractBridgedArg<String>(value, 'label'),
       'attributedLabel': (visitor, target, value) => 
@@ -3068,7 +3171,7 @@ BridgedClass _createSemanticsConfigurationBridge() {
       'liveRegion': (visitor, target, value) => 
         D4.validateTarget<$flutter_7.SemanticsConfiguration>(target, 'SemanticsConfiguration').liveRegion = D4.extractBridgedArg<bool>(value, 'liveRegion'),
       'textDirection': (visitor, target, value) => 
-        D4.validateTarget<$flutter_7.SemanticsConfiguration>(target, 'SemanticsConfiguration').textDirection = value as dynamic,
+        D4.validateTarget<$flutter_7.SemanticsConfiguration>(target, 'SemanticsConfiguration').textDirection = D4.extractBridgedArgOrNull<TextDirection>(value, 'textDirection'),
       'isSelected': (visitor, target, value) => 
         D4.validateTarget<$flutter_7.SemanticsConfiguration>(target, 'SemanticsConfiguration').isSelected = D4.extractBridgedArg<bool>(value, 'isSelected'),
       'isExpanded': (visitor, target, value) => 
@@ -3128,11 +3231,11 @@ BridgedClass _createSemanticsConfigurationBridge() {
       'controlsNodes': (visitor, target, value) => 
         D4.validateTarget<$flutter_7.SemanticsConfiguration>(target, 'SemanticsConfiguration').controlsNodes = value == null ? null : D4.coerceSet<String>(value, 'controlsNodes'),
       'validationResult': (visitor, target, value) => 
-        D4.validateTarget<$flutter_7.SemanticsConfiguration>(target, 'SemanticsConfiguration').validationResult = value as dynamic,
+        D4.validateTarget<$flutter_7.SemanticsConfiguration>(target, 'SemanticsConfiguration').validationResult = D4.extractBridgedArg<SemanticsValidationResult>(value, 'validationResult'),
       'hitTestBehavior': (visitor, target, value) => 
-        D4.validateTarget<$flutter_7.SemanticsConfiguration>(target, 'SemanticsConfiguration').hitTestBehavior = value as dynamic,
+        D4.validateTarget<$flutter_7.SemanticsConfiguration>(target, 'SemanticsConfiguration').hitTestBehavior = D4.extractBridgedArg<SemanticsHitTestBehavior>(value, 'hitTestBehavior'),
       'inputType': (visitor, target, value) => 
-        D4.validateTarget<$flutter_7.SemanticsConfiguration>(target, 'SemanticsConfiguration').inputType = value as dynamic,
+        D4.validateTarget<$flutter_7.SemanticsConfiguration>(target, 'SemanticsConfiguration').inputType = D4.extractBridgedArg<SemanticsInputType>(value, 'inputType'),
       'maxValue': (visitor, target, value) => 
         D4.validateTarget<$flutter_7.SemanticsConfiguration>(target, 'SemanticsConfiguration').maxValue = D4.extractBridgedArgOrNull<String>(value, 'maxValue'),
       'minValue': (visitor, target, value) => 
@@ -3142,7 +3245,7 @@ BridgedClass _createSemanticsConfigurationBridge() {
       'getActionHandler': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_7.SemanticsConfiguration>(target, 'SemanticsConfiguration');
         D4.requireMinArgs(positional, 1, 'getActionHandler');
-        final action = D4.getRequiredArg<dynamic>(positional, 0, 'action', 'getActionHandler');
+        final action = D4.getRequiredArg<SemanticsAction>(positional, 0, 'action', 'getActionHandler');
         return t.getActionHandler(action);
       },
       'tagsChildrenWith': (visitor, target, positional, named, typeArgs) {
@@ -3180,7 +3283,7 @@ BridgedClass _createSemanticsConfigurationBridge() {
       '': 'SemanticsConfiguration()',
     },
     methodSignatures: {
-      'getActionHandler': 'SemanticsActionHandler? getActionHandler(InvalidType action)',
+      'getActionHandler': 'SemanticsActionHandler? getActionHandler(SemanticsAction action)',
       'tagsChildrenWith': 'bool tagsChildrenWith(SemanticsTag tag)',
       'addTagForChildren': 'void addTagForChildren(SemanticsTag tag)',
       'isCompatibleWith': 'bool isCompatibleWith(SemanticsConfiguration? other)',
@@ -3188,38 +3291,38 @@ BridgedClass _createSemanticsConfigurationBridge() {
       'copy': 'SemanticsConfiguration copy()',
     },
     getterSignatures: {
-      'locale': 'InvalidType get locale',
+      'locale': 'Locale? get locale',
       'isBlockingUserActions': 'bool get isBlockingUserActions',
       'explicitChildNodes': 'bool get explicitChildNodes',
       'isBlockingSemanticsOfPreviouslyPaintedNodes': 'bool get isBlockingSemanticsOfPreviouslyPaintedNodes',
       'isSemanticBoundary': 'bool get isSemanticBoundary',
-      'localeForSubtree': 'InvalidType get localeForSubtree',
+      'localeForSubtree': 'Locale? get localeForSubtree',
       'hasBeenAnnotated': 'bool get hasBeenAnnotated',
-      'onTap': 'InvalidType get onTap',
-      'onLongPress': 'InvalidType get onLongPress',
-      'onScrollLeft': 'InvalidType get onScrollLeft',
-      'onDismiss': 'InvalidType get onDismiss',
-      'onScrollRight': 'InvalidType get onScrollRight',
-      'onScrollUp': 'InvalidType get onScrollUp',
-      'onScrollDown': 'InvalidType get onScrollDown',
+      'onTap': 'VoidCallback? get onTap',
+      'onLongPress': 'VoidCallback? get onLongPress',
+      'onScrollLeft': 'VoidCallback? get onScrollLeft',
+      'onDismiss': 'VoidCallback? get onDismiss',
+      'onScrollRight': 'VoidCallback? get onScrollRight',
+      'onScrollUp': 'VoidCallback? get onScrollUp',
+      'onScrollDown': 'VoidCallback? get onScrollDown',
       'onScrollToOffset': 'ScrollToOffsetHandler? get onScrollToOffset',
-      'onIncrease': 'InvalidType get onIncrease',
-      'onDecrease': 'InvalidType get onDecrease',
-      'onCopy': 'InvalidType get onCopy',
-      'onCut': 'InvalidType get onCut',
-      'onPaste': 'InvalidType get onPaste',
-      'onShowOnScreen': 'InvalidType get onShowOnScreen',
+      'onIncrease': 'VoidCallback? get onIncrease',
+      'onDecrease': 'VoidCallback? get onDecrease',
+      'onCopy': 'VoidCallback? get onCopy',
+      'onCut': 'VoidCallback? get onCut',
+      'onPaste': 'VoidCallback? get onPaste',
+      'onShowOnScreen': 'VoidCallback? get onShowOnScreen',
       'onMoveCursorForwardByCharacter': 'MoveCursorHandler? get onMoveCursorForwardByCharacter',
       'onMoveCursorBackwardByCharacter': 'MoveCursorHandler? get onMoveCursorBackwardByCharacter',
       'onMoveCursorForwardByWord': 'MoveCursorHandler? get onMoveCursorForwardByWord',
       'onMoveCursorBackwardByWord': 'MoveCursorHandler? get onMoveCursorBackwardByWord',
       'onSetSelection': 'SetSelectionHandler? get onSetSelection',
       'onSetText': 'SetTextHandler? get onSetText',
-      'onDidGainAccessibilityFocus': 'InvalidType get onDidGainAccessibilityFocus',
-      'onDidLoseAccessibilityFocus': 'InvalidType get onDidLoseAccessibilityFocus',
-      'onFocus': 'InvalidType get onFocus',
-      'onExpand': 'InvalidType get onExpand',
-      'onCollapse': 'InvalidType get onCollapse',
+      'onDidGainAccessibilityFocus': 'VoidCallback? get onDidGainAccessibilityFocus',
+      'onDidLoseAccessibilityFocus': 'VoidCallback? get onDidLoseAccessibilityFocus',
+      'onFocus': 'VoidCallback? get onFocus',
+      'onExpand': 'VoidCallback? get onExpand',
+      'onCollapse': 'VoidCallback? get onCollapse',
       'childConfigurationsDelegate': 'ChildSemanticsConfigurationsDelegate? get childConfigurationsDelegate',
       'sortKey': 'SemanticsSortKey? get sortKey',
       'indexInParent': 'int? get indexInParent',
@@ -3229,11 +3332,11 @@ BridgedClass _createSemanticsConfigurationBridge() {
       'maxValueLength': 'int? get maxValueLength',
       'currentValueLength': 'int? get currentValueLength',
       'isMergingSemanticsOfDescendants': 'bool get isMergingSemanticsOfDescendants',
-      'customSemanticsActions': 'Map<CustomSemanticsAction, InvalidType> get customSemanticsActions',
+      'customSemanticsActions': 'Map<CustomSemanticsAction, VoidCallback> get customSemanticsActions',
       'identifier': 'String get identifier',
       'traversalParentIdentifier': 'Object? get traversalParentIdentifier',
       'traversalChildIdentifier': 'Object? get traversalChildIdentifier',
-      'role': 'InvalidType get role',
+      'role': 'SemanticsRole get role',
       'label': 'String get label',
       'attributedLabel': 'AttributedString get attributedLabel',
       'value': 'String get value',
@@ -3250,7 +3353,7 @@ BridgedClass _createSemanticsConfigurationBridge() {
       'namesRoute': 'bool get namesRoute',
       'isImage': 'bool get isImage',
       'liveRegion': 'bool get liveRegion',
-      'textDirection': 'InvalidType get textDirection',
+      'textDirection': 'TextDirection? get textDirection',
       'isSelected': 'bool get isSelected',
       'isExpanded': 'bool? get isExpanded',
       'isEnabled': 'bool? get isEnabled',
@@ -3280,9 +3383,9 @@ BridgedClass _createSemanticsConfigurationBridge() {
       'scrollExtentMax': 'double? get scrollExtentMax',
       'scrollExtentMin': 'double? get scrollExtentMin',
       'controlsNodes': 'Set<String>? get controlsNodes',
-      'validationResult': 'InvalidType get validationResult',
-      'hitTestBehavior': 'InvalidType get hitTestBehavior',
-      'inputType': 'InvalidType get inputType',
+      'validationResult': 'SemanticsValidationResult get validationResult',
+      'hitTestBehavior': 'SemanticsHitTestBehavior get hitTestBehavior',
+      'inputType': 'SemanticsInputType get inputType',
       'maxValue': 'String? get maxValue',
       'minValue': 'String? get minValue',
       'tagsForChildren': 'Iterable<SemanticsTag>? get tagsForChildren',
@@ -3293,32 +3396,32 @@ BridgedClass _createSemanticsConfigurationBridge() {
       'explicitChildNodes': 'set explicitChildNodes(dynamic value)',
       'isBlockingSemanticsOfPreviouslyPaintedNodes': 'set isBlockingSemanticsOfPreviouslyPaintedNodes(dynamic value)',
       'isSemanticBoundary': 'set isSemanticBoundary(bool value)',
-      'localeForSubtree': 'set localeForSubtree(InvalidType value)',
-      'onTap': 'set onTap(InvalidType value)',
-      'onLongPress': 'set onLongPress(InvalidType value)',
-      'onScrollLeft': 'set onScrollLeft(InvalidType value)',
-      'onDismiss': 'set onDismiss(InvalidType value)',
-      'onScrollRight': 'set onScrollRight(InvalidType value)',
-      'onScrollUp': 'set onScrollUp(InvalidType value)',
-      'onScrollDown': 'set onScrollDown(InvalidType value)',
+      'localeForSubtree': 'set localeForSubtree(Locale? value)',
+      'onTap': 'set onTap(VoidCallback? value)',
+      'onLongPress': 'set onLongPress(VoidCallback? value)',
+      'onScrollLeft': 'set onScrollLeft(VoidCallback? value)',
+      'onDismiss': 'set onDismiss(VoidCallback? value)',
+      'onScrollRight': 'set onScrollRight(VoidCallback? value)',
+      'onScrollUp': 'set onScrollUp(VoidCallback? value)',
+      'onScrollDown': 'set onScrollDown(VoidCallback? value)',
       'onScrollToOffset': 'set onScrollToOffset(ScrollToOffsetHandler? value)',
-      'onIncrease': 'set onIncrease(InvalidType value)',
-      'onDecrease': 'set onDecrease(InvalidType value)',
-      'onCopy': 'set onCopy(InvalidType value)',
-      'onCut': 'set onCut(InvalidType value)',
-      'onPaste': 'set onPaste(InvalidType value)',
-      'onShowOnScreen': 'set onShowOnScreen(InvalidType value)',
+      'onIncrease': 'set onIncrease(VoidCallback? value)',
+      'onDecrease': 'set onDecrease(VoidCallback? value)',
+      'onCopy': 'set onCopy(VoidCallback? value)',
+      'onCut': 'set onCut(VoidCallback? value)',
+      'onPaste': 'set onPaste(VoidCallback? value)',
+      'onShowOnScreen': 'set onShowOnScreen(VoidCallback? value)',
       'onMoveCursorForwardByCharacter': 'set onMoveCursorForwardByCharacter(MoveCursorHandler? value)',
       'onMoveCursorBackwardByCharacter': 'set onMoveCursorBackwardByCharacter(MoveCursorHandler? value)',
       'onMoveCursorForwardByWord': 'set onMoveCursorForwardByWord(MoveCursorHandler? value)',
       'onMoveCursorBackwardByWord': 'set onMoveCursorBackwardByWord(MoveCursorHandler? value)',
       'onSetSelection': 'set onSetSelection(SetSelectionHandler? value)',
       'onSetText': 'set onSetText(SetTextHandler? value)',
-      'onDidGainAccessibilityFocus': 'set onDidGainAccessibilityFocus(InvalidType value)',
-      'onDidLoseAccessibilityFocus': 'set onDidLoseAccessibilityFocus(InvalidType value)',
-      'onFocus': 'set onFocus(InvalidType value)',
-      'onExpand': 'set onExpand(InvalidType value)',
-      'onCollapse': 'set onCollapse(InvalidType value)',
+      'onDidGainAccessibilityFocus': 'set onDidGainAccessibilityFocus(VoidCallback? value)',
+      'onDidLoseAccessibilityFocus': 'set onDidLoseAccessibilityFocus(VoidCallback? value)',
+      'onFocus': 'set onFocus(VoidCallback? value)',
+      'onExpand': 'set onExpand(VoidCallback? value)',
+      'onCollapse': 'set onCollapse(VoidCallback? value)',
       'childConfigurationsDelegate': 'set childConfigurationsDelegate(ChildSemanticsConfigurationsDelegate? value)',
       'sortKey': 'set sortKey(SemanticsSortKey? value)',
       'indexInParent': 'set indexInParent(int? value)',
@@ -3328,11 +3431,11 @@ BridgedClass _createSemanticsConfigurationBridge() {
       'maxValueLength': 'set maxValueLength(int? value)',
       'currentValueLength': 'set currentValueLength(int? value)',
       'isMergingSemanticsOfDescendants': 'set isMergingSemanticsOfDescendants(bool value)',
-      'customSemanticsActions': 'set customSemanticsActions(Map<CustomSemanticsAction, InvalidType> value)',
+      'customSemanticsActions': 'set customSemanticsActions(Map<CustomSemanticsAction, VoidCallback> value)',
       'identifier': 'set identifier(String value)',
       'traversalParentIdentifier': 'set traversalParentIdentifier(Object? value)',
       'traversalChildIdentifier': 'set traversalChildIdentifier(Object? value)',
-      'role': 'set role(InvalidType value)',
+      'role': 'set role(SemanticsRole value)',
       'label': 'set label(String value)',
       'attributedLabel': 'set attributedLabel(AttributedString value)',
       'value': 'set value(String value)',
@@ -3349,7 +3452,7 @@ BridgedClass _createSemanticsConfigurationBridge() {
       'namesRoute': 'set namesRoute(bool value)',
       'isImage': 'set isImage(bool value)',
       'liveRegion': 'set liveRegion(bool value)',
-      'textDirection': 'set textDirection(InvalidType value)',
+      'textDirection': 'set textDirection(TextDirection? value)',
       'isSelected': 'set isSelected(bool value)',
       'isExpanded': 'set isExpanded(bool? value)',
       'isEnabled': 'set isEnabled(bool? value)',
@@ -3379,9 +3482,9 @@ BridgedClass _createSemanticsConfigurationBridge() {
       'scrollExtentMax': 'set scrollExtentMax(double? value)',
       'scrollExtentMin': 'set scrollExtentMin(double? value)',
       'controlsNodes': 'set controlsNodes(Set<String>? value)',
-      'validationResult': 'set validationResult(InvalidType value)',
-      'hitTestBehavior': 'set hitTestBehavior(InvalidType value)',
-      'inputType': 'set inputType(InvalidType value)',
+      'validationResult': 'set validationResult(SemanticsValidationResult value)',
+      'hitTestBehavior': 'set hitTestBehavior(SemanticsHitTestBehavior value)',
+      'inputType': 'set inputType(SemanticsInputType value)',
       'maxValue': 'set maxValue(String? value)',
       'minValue': 'set minValue(String? value)',
     },
@@ -3546,15 +3649,15 @@ BridgedClass _createSemanticsServiceBridge() {
       'announce': (visitor, positional, named, typeArgs) {
         D4.requireMinArgs(positional, 2, 'announce');
         final message = D4.getRequiredArg<String>(positional, 0, 'message', 'announce');
-        final textDirection = D4.getRequiredArg<dynamic>(positional, 1, 'textDirection', 'announce');
+        final textDirection = D4.getRequiredArg<TextDirection>(positional, 1, 'textDirection', 'announce');
         final assertiveness = D4.getNamedArgWithDefault<$flutter_8.Assertiveness>(named, 'assertiveness', $flutter_8.Assertiveness.polite);
         return $flutter_9.SemanticsService.announce(message, textDirection, assertiveness: assertiveness);
       },
       'sendAnnouncement': (visitor, positional, named, typeArgs) {
         D4.requireMinArgs(positional, 3, 'sendAnnouncement');
-        final view = D4.getRequiredArg<dynamic>(positional, 0, 'view', 'sendAnnouncement');
+        final view = D4.getRequiredArg<FlutterView>(positional, 0, 'view', 'sendAnnouncement');
         final message = D4.getRequiredArg<String>(positional, 1, 'message', 'sendAnnouncement');
-        final textDirection = D4.getRequiredArg<dynamic>(positional, 2, 'textDirection', 'sendAnnouncement');
+        final textDirection = D4.getRequiredArg<TextDirection>(positional, 2, 'textDirection', 'sendAnnouncement');
         final assertiveness = D4.getNamedArgWithDefault<$flutter_8.Assertiveness>(named, 'assertiveness', $flutter_8.Assertiveness.polite);
         return $flutter_9.SemanticsService.sendAnnouncement(view, message, textDirection, assertiveness: assertiveness);
       },
@@ -3565,8 +3668,8 @@ BridgedClass _createSemanticsServiceBridge() {
       },
     },
     staticMethodSignatures: {
-      'announce': 'Future<void> announce(String message, InvalidType textDirection, {Assertiveness assertiveness = Assertiveness.polite})',
-      'sendAnnouncement': 'Future<void> sendAnnouncement(InvalidType view, String message, InvalidType textDirection, {Assertiveness assertiveness = Assertiveness.polite})',
+      'announce': 'Future<void> announce(String message, TextDirection textDirection, {Assertiveness assertiveness = Assertiveness.polite})',
+      'sendAnnouncement': 'Future<void> sendAnnouncement(FlutterView view, String message, TextDirection textDirection, {Assertiveness assertiveness = Assertiveness.polite})',
       'tooltip': 'Future<void> tooltip(String message)',
     },
   );

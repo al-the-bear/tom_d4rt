@@ -1,6 +1,6 @@
 // D4rt Bridge - Generated file, do not edit
 // Sources: 27 files
-// Generated: 2026-12-23T07:39:01.559759 by tom_d4rt_generator 1.81.0
+// Generated: 2026-12-22T20:46:37.701818 by tom_d4rt_generator 1.81.0
 
 // ignore_for_file: unused_import, deprecated_member_use, prefer_function_declarations_over_variables, implementation_imports, sort_child_properties_last, non_constant_identifier_names, avoid_function_literals_in_foreach_calls, invalid_use_of_protected_member, unnecessary_non_null_assertion, invalid_use_of_visible_for_testing_member, unnecessary_cast, unused_local_variable, no_leading_underscores_for_local_identifiers, prefer_is_empty, unnecessary_question_mark, unreachable_switch_case, unintended_html_in_doc_comment, empty_constructor_bodies, prefer_const_constructors_in_immutables, prefer_final_fields, unused_field, must_call_super, no_logic_in_create_state, use_key_in_widget_constructors, annotate_overrides, non_const_argument_for_const_parameter, unnecessary_import
 // ignore_for_file: type=lint, strict_raw_type, inference_failure_on_instance_creation, inference_failure_on_function_invocation
@@ -435,6 +435,7 @@ class FlutterFoundationBridge {
       'InformationCollector',
       'StackTraceDemangler',
       'ServiceExtensionCallback',
+      'VoidCallback',
       'BytesReceivedCallback',
       'DebugPrintCallback',
       'ComputeCallback',
@@ -461,6 +462,7 @@ class FlutterFoundationBridge {
       'InformationCollector': (required: 0, max: 0),
       'StackTraceDemangler': (required: 1, max: 1),
       'ServiceExtensionCallback': (required: 1, max: 1),
+      'VoidCallback': (required: 0, max: 0),
       'BytesReceivedCallback': (required: 2, max: 2),
       'DebugPrintCallback': (required: 1, max: 1),
       'ComputeCallback': (required: 1, max: 1),
@@ -558,9 +560,12 @@ class FlutterFoundationBridge {
       (source: 'package:flutter/src/foundation/assertions.dart', target: 'package:flutter/src/foundation/basic_types.dart', show: {'IterableFilter'}, hide: null),
       (source: 'package:flutter/src/foundation/assertions.dart', target: 'package:flutter/src/foundation/diagnostics.dart', show: {'DiagnosticLevel', 'DiagnosticPropertiesBuilder', 'DiagnosticsNode', 'DiagnosticsTreeStyle'}, hide: null),
       (source: 'package:flutter/src/foundation/assertions.dart', target: 'package:flutter/src/foundation/stack_frame.dart', show: {'StackFrame'}, hide: null),
+      (source: 'package:flutter/src/foundation/binding.dart', target: 'dart:ui', show: {'PlatformDispatcher', 'SingletonFlutterWindow', 'clampDouble'}, hide: null),
       (source: 'package:flutter/src/foundation/binding.dart', target: 'package:flutter/src/foundation/basic_types.dart', show: {'AsyncCallback', 'AsyncValueGetter', 'AsyncValueSetter'}, hide: null),
+      (source: 'package:flutter/src/foundation/change_notifier.dart', target: 'dart:ui', show: {'VoidCallback'}, hide: null),
       (source: 'package:flutter/src/foundation/consolidate_response.dart', target: 'dart:io', show: {'HttpClientResponse'}, hide: null),
       (source: 'package:flutter/src/foundation/consolidate_response.dart', target: 'dart:typed_data', show: {'Uint8List'}, hide: null),
+      (source: 'package:flutter/src/foundation/debug.dart', target: 'dart:ui', show: {'Brightness'}, hide: null),
       (source: 'package:flutter/src/foundation/debug.dart', target: 'package:flutter/src/foundation/print.dart', show: {'DebugPrintCallback'}, hide: null),
       (source: 'package:flutter/src/foundation/error_dumper.dart', target: 'package:flutter/src/foundation/_error_dumper_io.dart', show: null, hide: null),
       (source: 'package:flutter/src/foundation/serialization.dart', target: 'dart:typed_data', show: {'ByteData', 'Endian', 'Float32List', 'Float64List', 'Int32List', 'Int64List', 'Uint8List'}, hide: null),
@@ -5804,8 +5809,8 @@ BridgedClass _createBindingBaseBridge() {
       'toString': 'String toString()',
     },
     getterSignatures: {
-      'window': 'InvalidType get window',
-      'platformDispatcher': 'InvalidType get platformDispatcher',
+      'window': 'SingletonFlutterWindow get window',
+      'platformDispatcher': 'PlatformDispatcher get platformDispatcher',
       'locked': 'bool get locked',
     },
     staticMethodSignatures: {
@@ -5898,15 +5903,21 @@ BridgedClass _createListenableBridge() {
       'addListener': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_7.Listenable>(target, 'Listenable');
         D4.requireMinArgs(positional, 1, 'addListener');
-        final listener = D4.getRequiredArg<dynamic>(positional, 0, 'listener', 'addListener');
-        t.addListener(listener);
+        if (positional.isEmpty) {
+          throw ArgumentError('addListener: Missing required argument "listener" at position 0');
+        }
+        final listenerRaw = positional[0];
+        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
         return null;
       },
       'removeListener': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_7.Listenable>(target, 'Listenable');
         D4.requireMinArgs(positional, 1, 'removeListener');
-        final listener = D4.getRequiredArg<dynamic>(positional, 0, 'listener', 'removeListener');
-        t.removeListener(listener);
+        if (positional.isEmpty) {
+          throw ArgumentError('removeListener: Missing required argument "listener" at position 0');
+        }
+        final listenerRaw = positional[0];
+        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
         return null;
       },
     },
@@ -5914,8 +5925,8 @@ BridgedClass _createListenableBridge() {
       'merge': 'factory Listenable.merge(Iterable<Listenable?> listenables)',
     },
     methodSignatures: {
-      'addListener': 'void addListener(InvalidType listener)',
-      'removeListener': 'void removeListener(InvalidType listener)',
+      'addListener': 'void addListener(VoidCallback listener)',
+      'removeListener': 'void removeListener(VoidCallback listener)',
     },
   );
 }
@@ -5940,21 +5951,27 @@ BridgedClass _createValueListenableBridge() {
       'addListener': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_7.ValueListenable>(target, 'ValueListenable');
         D4.requireMinArgs(positional, 1, 'addListener');
-        final listener = D4.getRequiredArg<dynamic>(positional, 0, 'listener', 'addListener');
-        t.addListener(listener);
+        if (positional.isEmpty) {
+          throw ArgumentError('addListener: Missing required argument "listener" at position 0');
+        }
+        final listenerRaw = positional[0];
+        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
         return null;
       },
       'removeListener': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_7.ValueListenable>(target, 'ValueListenable');
         D4.requireMinArgs(positional, 1, 'removeListener');
-        final listener = D4.getRequiredArg<dynamic>(positional, 0, 'listener', 'removeListener');
-        t.removeListener(listener);
+        if (positional.isEmpty) {
+          throw ArgumentError('removeListener: Missing required argument "listener" at position 0');
+        }
+        final listenerRaw = positional[0];
+        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
         return null;
       },
     },
     methodSignatures: {
-      'addListener': 'void addListener(InvalidType listener)',
-      'removeListener': 'void removeListener(InvalidType listener)',
+      'addListener': 'void addListener(VoidCallback listener)',
+      'removeListener': 'void removeListener(VoidCallback listener)',
     },
     getterSignatures: {
       'value': 'T get value',
@@ -5985,15 +6002,21 @@ BridgedClass _createChangeNotifierBridge() {
       'addListener': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_7.ChangeNotifier>(target, 'ChangeNotifier');
         D4.requireMinArgs(positional, 1, 'addListener');
-        final listener = D4.getRequiredArg<dynamic>(positional, 0, 'listener', 'addListener');
-        t.addListener(listener);
+        if (positional.isEmpty) {
+          throw ArgumentError('addListener: Missing required argument "listener" at position 0');
+        }
+        final listenerRaw = positional[0];
+        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
         return null;
       },
       'removeListener': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_7.ChangeNotifier>(target, 'ChangeNotifier');
         D4.requireMinArgs(positional, 1, 'removeListener');
-        final listener = D4.getRequiredArg<dynamic>(positional, 0, 'listener', 'removeListener');
-        t.removeListener(listener);
+        if (positional.isEmpty) {
+          throw ArgumentError('removeListener: Missing required argument "listener" at position 0');
+        }
+        final listenerRaw = positional[0];
+        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
         return null;
       },
       'dispose': (visitor, target, positional, named, typeArgs) {
@@ -6023,8 +6046,8 @@ BridgedClass _createChangeNotifierBridge() {
       '': 'ChangeNotifier()',
     },
     methodSignatures: {
-      'addListener': 'void addListener(InvalidType listener)',
-      'removeListener': 'void removeListener(InvalidType listener)',
+      'addListener': 'void addListener(VoidCallback listener)',
+      'removeListener': 'void removeListener(VoidCallback listener)',
       'dispose': 'void dispose()',
       'notifyListeners': 'void notifyListeners()',
     },
@@ -6141,15 +6164,21 @@ BridgedClass _createValueNotifierBridge() {
       'addListener': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_7.ValueNotifier>(target, 'ValueNotifier');
         D4.requireMinArgs(positional, 1, 'addListener');
-        final listener = D4.getRequiredArg<dynamic>(positional, 0, 'listener', 'addListener');
-        t.addListener(listener);
+        if (positional.isEmpty) {
+          throw ArgumentError('addListener: Missing required argument "listener" at position 0');
+        }
+        final listenerRaw = positional[0];
+        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
         return null;
       },
       'removeListener': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_7.ValueNotifier>(target, 'ValueNotifier');
         D4.requireMinArgs(positional, 1, 'removeListener');
-        final listener = D4.getRequiredArg<dynamic>(positional, 0, 'listener', 'removeListener');
-        t.removeListener(listener);
+        if (positional.isEmpty) {
+          throw ArgumentError('removeListener: Missing required argument "listener" at position 0');
+        }
+        final listenerRaw = positional[0];
+        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
         return null;
       },
       'dispose': (visitor, target, positional, named, typeArgs) {
@@ -6171,8 +6200,8 @@ BridgedClass _createValueNotifierBridge() {
       '': 'ValueNotifier(T _value)',
     },
     methodSignatures: {
-      'addListener': 'void addListener(InvalidType listener)',
-      'removeListener': 'void removeListener(InvalidType listener)',
+      'addListener': 'void addListener(VoidCallback listener)',
+      'removeListener': 'void removeListener(VoidCallback listener)',
       'dispose': 'void dispose()',
       'notifyListeners': 'void notifyListeners()',
       'toString': 'String toString()',

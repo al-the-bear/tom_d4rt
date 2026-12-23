@@ -1,6 +1,6 @@
 // D4rt Bridge - Generated file, do not edit
 // Sources: 46 files
-// Generated: 2026-12-23T07:34:31.666230 by tom_d4rt_generator 1.81.0
+// Generated: 2026-12-22T20:47:16.556762 by tom_d4rt_generator 1.81.0
 
 // ignore_for_file: unused_import, deprecated_member_use, prefer_function_declarations_over_variables, implementation_imports, sort_child_properties_last, non_constant_identifier_names, avoid_function_literals_in_foreach_calls, invalid_use_of_protected_member, unnecessary_non_null_assertion, invalid_use_of_visible_for_testing_member, unnecessary_cast, unused_local_variable, no_leading_underscores_for_local_identifiers, prefer_is_empty, unnecessary_question_mark, unreachable_switch_case, unintended_html_in_doc_comment, empty_constructor_bodies, prefer_const_constructors_in_immutables, prefer_final_fields, unused_field, must_call_super, no_logic_in_create_state, use_key_in_widget_constructors, annotate_overrides, non_const_argument_for_const_parameter, unnecessary_import
 // ignore_for_file: type=lint, strict_raw_type, inference_failure_on_instance_creation, inference_failure_on_function_invocation
@@ -76,7 +76,7 @@ import 'package:flutter/services.dart' as $flutter_60;
 import 'package:flutter/services.dart' as $flutter_61;
 import 'package:flutter/services.dart' as $flutter_62;
 import 'package:flutter/services.dart' as $flutter_63;
-import 'package:flutter/semantics.dart' as $flutter_64;
+import 'package:flutter/painting.dart' as $flutter_64;
 import 'package:tom_d4rt_flutter/src/d4rt_user_bridges/basic_message_channel_user_bridge.dart' as $tom_d4rt_flutter_1;
 import 'package:tom_d4rt_flutter/src/d4rt_user_bridges/state_user_bridge.dart' as $tom_d4rt_flutter_2;
 import 'package:tom_d4rt_flutter/src/d4rt_user_bridges/strut_style_user_bridge.dart' as $tom_d4rt_flutter_3;
@@ -502,7 +502,9 @@ class FlutterPaintingBridge {
       'Border': ['BoxBorder', 'ShapeBorder'],
       'BorderDirectional': ['BoxBorder', 'ShapeBorder'],
       'BoxDecoration': ['Decoration', 'Diagnosticable'],
+      'BoxShadow': ['Shadow'],
       'CircleBorder': ['OutlinedBorder', 'ShapeBorder'],
+      'ColorSwatch': ['Color'],
       'ColorProperty': ['DiagnosticsProperty', 'DiagnosticsNode'],
       'ContinuousRectangleBorder': ['OutlinedBorder', 'ShapeBorder'],
       'Decoration': ['Diagnosticable'],
@@ -540,6 +542,7 @@ class FlutterPaintingBridge {
       'StadiumBorder': ['OutlinedBorder', 'ShapeBorder'],
       'StarBorder': ['OutlinedBorder', 'ShapeBorder'],
       'StrutStyle': ['Diagnosticable'],
+      'TextSelection': ['TextRange'],
       'WordBoundary': ['TextBoundary'],
       'TextSpan': ['InlineSpan', 'DiagnosticableTree', 'Diagnosticable', 'HitTestTarget', 'MouseTrackerAnnotation'],
       'TextStyle': ['Diagnosticable'],
@@ -576,6 +579,7 @@ class FlutterPaintingBridge {
       'InformationCollector',
       'StackTraceDemangler',
       'ServiceExtensionCallback',
+      'VoidCallback',
       'BytesReceivedCallback',
       'DebugPrintCallback',
       'ComputeCallback',
@@ -583,8 +587,10 @@ class FlutterPaintingBridge {
       'LicenseEntryCollector',
       'ObjectEventListener',
       'TimelineSyncFunction',
+      'TargetImageSizeCallback',
       'SystemUiChangeCallback',
       'SchedulingStrategy',
+      'TimingsCallback',
       'TaskCallback',
       'FrameCallback',
       'HttpClientProvider',
@@ -598,6 +604,7 @@ class FlutterPaintingBridge {
       'ImageChunkListener',
       'InlineSpanVisitor',
       'MessageHandler',
+      'PlatformMessageResponseCallback',
       'KeyEventCallback',
       'RespondPointerEventCallback',
       'PointerRoute',
@@ -673,6 +680,7 @@ class FlutterPaintingBridge {
       'InformationCollector': (required: 0, max: 0),
       'StackTraceDemangler': (required: 1, max: 1),
       'ServiceExtensionCallback': (required: 1, max: 1),
+      'VoidCallback': (required: 0, max: 0),
       'BytesReceivedCallback': (required: 2, max: 2),
       'DebugPrintCallback': (required: 1, max: 1),
       'ComputeCallback': (required: 1, max: 1),
@@ -680,8 +688,10 @@ class FlutterPaintingBridge {
       'LicenseEntryCollector': (required: 0, max: 0),
       'ObjectEventListener': (required: 1, max: 1),
       'TimelineSyncFunction': (required: 0, max: 0),
+      'TargetImageSizeCallback': (required: 2, max: 2),
       'SystemUiChangeCallback': (required: 1, max: 1),
       'SchedulingStrategy': (required: 0, max: 0),
+      'TimingsCallback': (required: 1, max: 1),
       'TaskCallback': (required: 0, max: 0),
       'FrameCallback': (required: 1, max: 1),
       'HttpClientProvider': (required: 0, max: 0),
@@ -695,6 +705,7 @@ class FlutterPaintingBridge {
       'ImageChunkListener': (required: 1, max: 1),
       'InlineSpanVisitor': (required: 1, max: 1),
       'MessageHandler': (required: 1, max: 1),
+      'PlatformMessageResponseCallback': (required: 1, max: 1),
       'KeyEventCallback': (required: 1, max: 1),
       'RespondPointerEventCallback': (required: 0, max: 0),
       'PointerRoute': (required: 1, max: 1),
@@ -853,6 +864,7 @@ class FlutterPaintingBridge {
   static List<({String source, String target, Set<String>? show, Set<String>? hide})>
   bridgeReExports() {
     return [
+      (source: 'package:flutter/painting.dart', target: 'dart:ui', show: {'PlaceholderAlignment', 'Shadow', 'TextHeightBehavior', 'TextLeadingDistribution', 'kTextHeightNone'}, hide: null),
       (source: 'package:flutter/painting.dart', target: 'package:flutter/src/painting/alignment.dart', show: null, hide: null),
       (source: 'package:flutter/painting.dart', target: 'package:flutter/src/painting/basic_types.dart', show: null, hide: null),
       (source: 'package:flutter/painting.dart', target: 'package:flutter/src/painting/beveled_rectangle_border.dart', show: null, hide: null),
@@ -900,9 +912,12 @@ class FlutterPaintingBridge {
       (source: 'package:flutter/src/foundation/assertions.dart', target: 'package:flutter/src/foundation/basic_types.dart', show: {'IterableFilter'}, hide: null),
       (source: 'package:flutter/src/foundation/assertions.dart', target: 'package:flutter/src/foundation/diagnostics.dart', show: {'DiagnosticLevel', 'DiagnosticPropertiesBuilder', 'DiagnosticsNode', 'DiagnosticsTreeStyle'}, hide: null),
       (source: 'package:flutter/src/foundation/assertions.dart', target: 'package:flutter/src/foundation/stack_frame.dart', show: {'StackFrame'}, hide: null),
+      (source: 'package:flutter/src/foundation/binding.dart', target: 'dart:ui', show: {'PlatformDispatcher', 'SingletonFlutterWindow', 'clampDouble'}, hide: null),
       (source: 'package:flutter/src/foundation/binding.dart', target: 'package:flutter/src/foundation/basic_types.dart', show: {'AsyncCallback', 'AsyncValueGetter', 'AsyncValueSetter'}, hide: null),
+      (source: 'package:flutter/src/foundation/change_notifier.dart', target: 'dart:ui', show: {'VoidCallback'}, hide: null),
       (source: 'package:flutter/src/foundation/consolidate_response.dart', target: 'dart:io', show: {'HttpClientResponse'}, hide: null),
       (source: 'package:flutter/src/foundation/consolidate_response.dart', target: 'dart:typed_data', show: {'Uint8List'}, hide: null),
+      (source: 'package:flutter/src/foundation/debug.dart', target: 'dart:ui', show: {'Brightness'}, hide: null),
       (source: 'package:flutter/src/foundation/debug.dart', target: 'package:flutter/src/foundation/print.dart', show: {'DebugPrintCallback'}, hide: null),
       (source: 'package:flutter/src/foundation/error_dumper.dart', target: 'package:flutter/src/foundation/_error_dumper_io.dart', show: null, hide: null),
       (source: 'package:flutter/src/foundation/serialization.dart', target: 'dart:typed_data', show: {'ByteData', 'Endian', 'Float32List', 'Float64List', 'Int32List', 'Int64List', 'Uint8List'}, hide: null),
@@ -936,19 +951,27 @@ class FlutterPaintingBridge {
       (source: 'package:flutter/foundation.dart', target: 'package:flutter/src/foundation/synchronous_future.dart', show: null, hide: null),
       (source: 'package:flutter/foundation.dart', target: 'package:flutter/src/foundation/timeline.dart', show: null, hide: null),
       (source: 'package:flutter/foundation.dart', target: 'package:flutter/src/foundation/unicode.dart', show: null, hide: null),
+      (source: 'package:flutter/src/painting/basic_types.dart', target: 'dart:ui', show: {'BlendMode', 'BlurStyle', 'Canvas', 'Clip', 'Color', 'ColorFilter', 'FilterQuality', 'FontFeature', 'FontStyle', 'FontVariation', 'FontWeight', 'GlyphInfo', 'ImageShader', 'Locale', 'MaskFilter', 'Offset', 'Paint', 'PaintingStyle', 'Path', 'PathFillType', 'PathOperation', 'RRect', 'RSTransform', 'RSuperellipse', 'Radius', 'Rect', 'Shader', 'Shadow', 'Size', 'StrokeCap', 'StrokeJoin', 'TextAffinity', 'TextAlign', 'TextBaseline', 'TextBox', 'TextDecoration', 'TextDecorationStyle', 'TextDirection', 'TextHeightBehavior', 'TextLeadingDistribution', 'TextPosition', 'TileMode', 'VertexMode'}, hide: null),
       (source: 'package:flutter/src/painting/basic_types.dart', target: 'package:flutter/foundation.dart', show: {'VoidCallback'}, hide: null),
       (source: 'package:flutter/src/services/asset_bundle.dart', target: 'dart:typed_data', show: {'ByteData'}, hide: null),
+      (source: 'package:flutter/src/services/asset_bundle.dart', target: 'dart:ui', show: {'ImmutableBuffer'}, hide: null),
       (source: 'package:flutter/src/services/autofill.dart', target: 'package:flutter/src/services/text_input.dart', show: {'TextEditingValue', 'TextInputClient', 'TextInputConfiguration', 'TextInputConnection'}, hide: null),
+      (source: 'package:flutter/src/services/text_editing.dart', target: 'dart:ui', show: {'TextAffinity', 'TextPosition'}, hide: null),
+      (source: 'package:flutter/src/services/text_input.dart', target: 'dart:ui', show: {'Brightness', 'FontWeight', 'Offset', 'Rect', 'Size', 'TextAlign', 'TextDirection', 'TextPosition', 'TextRange'}, hide: null),
       (source: 'package:flutter/src/services/text_input.dart', target: 'package:vector_math/vector_math_64.dart', show: {'Matrix4'}, hide: null),
       (source: 'package:flutter/src/services/text_input.dart', target: 'package:flutter/src/services/autofill.dart', show: {'AutofillConfiguration', 'AutofillScope'}, hide: null),
       (source: 'package:flutter/src/services/text_input.dart', target: 'package:flutter/src/services/text_editing.dart', show: {'TextSelection'}, hide: null),
+      (source: 'package:flutter/src/services/text_editing_delta.dart', target: 'dart:ui', show: {'TextRange'}, hide: null),
       (source: 'package:flutter/src/services/text_editing_delta.dart', target: 'package:flutter/src/services/text_editing.dart', show: {'TextSelection'}, hide: null),
       (source: 'package:flutter/src/services/text_editing_delta.dart', target: 'package:flutter/src/services/text_input.dart', show: {'TextEditingValue'}, hide: null),
       (source: 'package:flutter/src/services/binary_messenger.dart', target: 'dart:typed_data', show: {'ByteData'}, hide: null),
+      (source: 'package:flutter/src/services/binary_messenger.dart', target: 'dart:ui', show: {'PlatformMessageResponseCallback'}, hide: null),
       (source: 'package:flutter/src/services/keyboard_key.g.dart', target: 'package:flutter/foundation.dart', show: {'DiagnosticPropertiesBuilder'}, hide: null),
+      (source: 'package:flutter/src/services/hardware_keyboard.dart', target: 'dart:ui', show: {'KeyData'}, hide: null),
       (source: 'package:flutter/src/services/hardware_keyboard.dart', target: 'package:flutter/foundation.dart', show: {'DiagnosticPropertiesBuilder'}, hide: null),
       (source: 'package:flutter/src/services/hardware_keyboard.dart', target: 'package:flutter/src/services/keyboard_key.g.dart', show: {'LogicalKeyboardKey', 'PhysicalKeyboardKey'}, hide: null),
       (source: 'package:flutter/src/services/restoration.dart', target: 'dart:typed_data', show: {'Uint8List'}, hide: null),
+      (source: 'package:flutter/src/services/binding.dart', target: 'dart:ui', show: {'ChannelBuffers', 'RootIsolateToken'}, hide: null),
       (source: 'package:flutter/src/services/binding.dart', target: 'package:flutter/src/services/binary_messenger.dart', show: {'BinaryMessenger'}, hide: null),
       (source: 'package:flutter/src/services/binding.dart', target: 'package:flutter/src/services/hardware_keyboard.dart', show: {'HardwareKeyboard', 'KeyEventManager'}, hide: null),
       (source: 'package:flutter/src/services/binding.dart', target: 'package:flutter/src/services/restoration.dart', show: {'RestorationManager'}, hide: null),
@@ -959,52 +982,68 @@ class FlutterPaintingBridge {
       (source: 'package:flutter/src/services/message_codecs.dart', target: 'dart:typed_data', show: {'ByteData'}, hide: null),
       (source: 'package:flutter/src/services/message_codecs.dart', target: 'package:flutter/foundation.dart', show: {'ReadBuffer', 'WriteBuffer'}, hide: null),
       (source: 'package:flutter/src/services/message_codecs.dart', target: 'package:flutter/src/services/message_codec.dart', show: {'MethodCall'}, hide: null),
+      (source: 'package:flutter/src/gestures/gesture_settings.dart', target: 'dart:ui', show: {'FlutterView'}, hide: null),
+      (source: 'package:flutter/src/gestures/events.dart', target: 'dart:ui', show: {'Offset', 'PointerDeviceKind'}, hide: null),
       (source: 'package:flutter/src/gestures/events.dart', target: 'package:flutter/foundation.dart', show: {'DiagnosticPropertiesBuilder'}, hide: null),
       (source: 'package:flutter/src/gestures/events.dart', target: 'package:vector_math/vector_math_64.dart', show: {'Matrix4'}, hide: null),
       (source: 'package:flutter/src/gestures/events.dart', target: 'package:flutter/src/gestures/gesture_settings.dart', show: {'DeviceGestureSettings'}, hide: null),
+      (source: 'package:flutter/src/gestures/hit_test.dart', target: 'dart:ui', show: {'Offset'}, hide: null),
       (source: 'package:flutter/src/gestures/hit_test.dart', target: 'package:vector_math/vector_math_64.dart', show: {'Matrix4'}, hide: null),
       (source: 'package:flutter/src/gestures/hit_test.dart', target: 'package:flutter/src/gestures/events.dart', show: {'PointerEvent'}, hide: null),
       (source: 'package:flutter/src/gestures/pointer_router.dart', target: 'package:vector_math/vector_math_64.dart', show: {'Matrix4'}, hide: null),
       (source: 'package:flutter/src/gestures/pointer_router.dart', target: 'package:flutter/src/gestures/events.dart', show: {'PointerEvent'}, hide: null),
       (source: 'package:flutter/src/gestures/pointer_signal_resolver.dart', target: 'package:flutter/src/gestures/events.dart', show: {'PointerSignalEvent'}, hide: null),
+      (source: 'package:flutter/src/gestures/binding.dart', target: 'dart:ui', show: {'Offset'}, hide: null),
       (source: 'package:flutter/src/gestures/binding.dart', target: 'package:flutter/foundation.dart', show: {'DiagnosticsNode', 'InformationCollector'}, hide: null),
       (source: 'package:flutter/src/gestures/binding.dart', target: 'package:flutter/src/gestures/arena.dart', show: {'GestureArenaManager'}, hide: null),
       (source: 'package:flutter/src/gestures/binding.dart', target: 'package:flutter/src/gestures/events.dart', show: {'PointerEvent'}, hide: null),
       (source: 'package:flutter/src/gestures/binding.dart', target: 'package:flutter/src/gestures/hit_test.dart', show: {'HitTestEntry', 'HitTestResult', 'HitTestTarget'}, hide: null),
       (source: 'package:flutter/src/gestures/binding.dart', target: 'package:flutter/src/gestures/pointer_router.dart', show: {'PointerRouter'}, hide: null),
       (source: 'package:flutter/src/gestures/binding.dart', target: 'package:flutter/src/gestures/pointer_signal_resolver.dart', show: {'PointerSignalResolver'}, hide: null),
+      (source: 'package:flutter/src/gestures/converter.dart', target: 'dart:ui', show: {'PointerData'}, hide: null),
       (source: 'package:flutter/src/gestures/converter.dart', target: 'package:flutter/src/gestures/events.dart', show: {'PointerEvent'}, hide: null),
+      (source: 'package:flutter/src/gestures/velocity_tracker.dart', target: 'dart:ui', show: {'Offset', 'PointerDeviceKind'}, hide: null),
+      (source: 'package:flutter/src/gestures/drag_details.dart', target: 'dart:ui', show: {'Offset', 'PointerDeviceKind'}, hide: null),
       (source: 'package:flutter/src/gestures/drag_details.dart', target: 'package:flutter/src/gestures/velocity_tracker.dart', show: {'Velocity'}, hide: null),
       (source: 'package:flutter/src/gestures/drag.dart', target: 'package:flutter/src/gestures/drag_details.dart', show: {'DragEndDetails', 'DragUpdateDetails'}, hide: null),
+      (source: 'package:flutter/src/gestures/eager.dart', target: 'dart:ui', show: {'PointerDeviceKind'}, hide: null),
       (source: 'package:flutter/src/gestures/eager.dart', target: 'package:flutter/src/gestures/events.dart', show: {'PointerDownEvent', 'PointerEvent'}, hide: null),
+      (source: 'package:flutter/src/gestures/force_press.dart', target: 'dart:ui', show: {'Offset', 'PointerDeviceKind'}, hide: null),
       (source: 'package:flutter/src/gestures/force_press.dart', target: 'package:flutter/src/gestures/events.dart', show: {'PointerDownEvent', 'PointerEvent'}, hide: null),
+      (source: 'package:flutter/src/gestures/long_press.dart', target: 'dart:ui', show: {'Offset', 'PointerDeviceKind'}, hide: null),
       (source: 'package:flutter/src/gestures/long_press.dart', target: 'package:flutter/src/gestures/arena.dart', show: {'GestureDisposition'}, hide: null),
       (source: 'package:flutter/src/gestures/long_press.dart', target: 'package:flutter/src/gestures/events.dart', show: {'PointerDownEvent', 'PointerEvent'}, hide: null),
       (source: 'package:flutter/src/gestures/long_press.dart', target: 'package:flutter/src/gestures/velocity_tracker.dart', show: {'Velocity'}, hide: null),
       (source: 'package:flutter/src/gestures/team.dart', target: 'package:flutter/src/gestures/arena.dart', show: {'GestureArenaEntry', 'GestureArenaMember'}, hide: null),
+      (source: 'package:flutter/src/gestures/recognizer.dart', target: 'dart:ui', show: {'Offset', 'PointerDeviceKind'}, hide: null),
       (source: 'package:flutter/src/gestures/recognizer.dart', target: 'package:flutter/foundation.dart', show: {'DiagnosticPropertiesBuilder'}, hide: null),
       (source: 'package:flutter/src/gestures/recognizer.dart', target: 'package:vector_math/vector_math_64.dart', show: {'Matrix4'}, hide: null),
       (source: 'package:flutter/src/gestures/recognizer.dart', target: 'package:flutter/src/gestures/arena.dart', show: {'GestureDisposition'}, hide: null),
       (source: 'package:flutter/src/gestures/recognizer.dart', target: 'package:flutter/src/gestures/events.dart', show: {'PointerDownEvent', 'PointerEvent', 'PointerPanZoomStartEvent'}, hide: null),
       (source: 'package:flutter/src/gestures/recognizer.dart', target: 'package:flutter/src/gestures/gesture_settings.dart', show: {'DeviceGestureSettings'}, hide: null),
       (source: 'package:flutter/src/gestures/recognizer.dart', target: 'package:flutter/src/gestures/team.dart', show: {'GestureArenaTeam'}, hide: null),
+      (source: 'package:flutter/src/gestures/monodrag.dart', target: 'dart:ui', show: {'PointerDeviceKind'}, hide: null),
       (source: 'package:flutter/src/gestures/monodrag.dart', target: 'package:flutter/foundation.dart', show: {'DiagnosticPropertiesBuilder'}, hide: null),
       (source: 'package:flutter/src/gestures/monodrag.dart', target: 'package:flutter/src/gestures/drag.dart', show: {'DragEndDetails', 'DragUpdateDetails'}, hide: null),
       (source: 'package:flutter/src/gestures/monodrag.dart', target: 'package:flutter/src/gestures/drag_details.dart', show: {'DragDownDetails', 'DragStartDetails', 'DragUpdateDetails', 'GestureDragDownCallback', 'GestureDragStartCallback', 'GestureDragUpdateCallback'}, hide: null),
       (source: 'package:flutter/src/gestures/monodrag.dart', target: 'package:flutter/src/gestures/events.dart', show: {'PointerDownEvent', 'PointerEvent', 'PointerPanZoomStartEvent'}, hide: null),
       (source: 'package:flutter/src/gestures/monodrag.dart', target: 'package:flutter/src/gestures/recognizer.dart', show: {'DragStartBehavior'}, hide: null),
       (source: 'package:flutter/src/gestures/monodrag.dart', target: 'package:flutter/src/gestures/velocity_tracker.dart', show: {'VelocityEstimate', 'VelocityTracker'}, hide: null),
+      (source: 'package:flutter/src/gestures/multidrag.dart', target: 'dart:ui', show: {'Offset', 'PointerDeviceKind'}, hide: null),
       (source: 'package:flutter/src/gestures/multidrag.dart', target: 'package:flutter/src/gestures/arena.dart', show: {'GestureDisposition'}, hide: null),
       (source: 'package:flutter/src/gestures/multidrag.dart', target: 'package:flutter/src/gestures/drag.dart', show: {'Drag'}, hide: null),
       (source: 'package:flutter/src/gestures/multidrag.dart', target: 'package:flutter/src/gestures/events.dart', show: {'PointerDownEvent'}, hide: null),
       (source: 'package:flutter/src/gestures/multidrag.dart', target: 'package:flutter/src/gestures/gesture_settings.dart', show: {'DeviceGestureSettings'}, hide: null),
+      (source: 'package:flutter/src/gestures/tap.dart', target: 'dart:ui', show: {'Offset', 'PointerDeviceKind'}, hide: null),
       (source: 'package:flutter/src/gestures/tap.dart', target: 'package:flutter/foundation.dart', show: {'DiagnosticPropertiesBuilder'}, hide: null),
       (source: 'package:flutter/src/gestures/tap.dart', target: 'package:vector_math/vector_math_64.dart', show: {'Matrix4'}, hide: null),
       (source: 'package:flutter/src/gestures/tap.dart', target: 'package:flutter/src/gestures/arena.dart', show: {'GestureDisposition'}, hide: null),
       (source: 'package:flutter/src/gestures/tap.dart', target: 'package:flutter/src/gestures/events.dart', show: {'PointerCancelEvent', 'PointerDownEvent', 'PointerEvent', 'PointerUpEvent'}, hide: null),
+      (source: 'package:flutter/src/gestures/multitap.dart', target: 'dart:ui', show: {'Offset', 'PointerDeviceKind'}, hide: null),
       (source: 'package:flutter/src/gestures/multitap.dart', target: 'package:flutter/src/gestures/events.dart', show: {'PointerDownEvent'}, hide: null),
       (source: 'package:flutter/src/gestures/multitap.dart', target: 'package:flutter/src/gestures/tap.dart', show: {'GestureTapCancelCallback', 'GestureTapDownCallback', 'TapDownDetails', 'TapUpDetails'}, hide: null),
       (source: 'package:flutter/src/gestures/resampler.dart', target: 'package:flutter/src/gestures/events.dart', show: {'PointerEvent'}, hide: null),
+      (source: 'package:flutter/src/gestures/scale.dart', target: 'dart:ui', show: {'Offset', 'PointerDeviceKind'}, hide: null),
       (source: 'package:flutter/src/gestures/scale.dart', target: 'package:flutter/src/gestures/events.dart', show: {'PointerDownEvent', 'PointerEvent', 'PointerPanZoomStartEvent'}, hide: null),
       (source: 'package:flutter/src/gestures/scale.dart', target: 'package:flutter/src/gestures/recognizer.dart', show: {'DragStartBehavior'}, hide: null),
       (source: 'package:flutter/src/gestures/scale.dart', target: 'package:flutter/src/gestures/velocity_tracker.dart', show: {'Velocity'}, hide: null),
@@ -1044,6 +1083,7 @@ class FlutterPaintingBridge {
       (source: 'package:flutter/src/services/platform_channel.dart', target: 'package:flutter/src/services/binary_messenger.dart', show: {'BinaryMessenger'}, hide: null),
       (source: 'package:flutter/src/services/platform_channel.dart', target: 'package:flutter/src/services/binding.dart', show: {'RootIsolateToken'}, hide: null),
       (source: 'package:flutter/src/services/platform_channel.dart', target: 'package:flutter/src/services/message_codec.dart', show: {'MessageCodec', 'MethodCall', 'MethodCodec'}, hide: null),
+      (source: 'package:flutter/src/services/platform_views.dart', target: 'dart:ui', show: {'Offset', 'Size', 'TextDirection', 'VoidCallback'}, hide: null),
       (source: 'package:flutter/src/services/platform_views.dart', target: 'package:flutter/gestures.dart', show: {'PointerEvent'}, hide: null),
       (source: 'package:flutter/src/services/platform_views.dart', target: 'package:flutter/src/services/message_codec.dart', show: {'MessageCodec'}, hide: null),
       (source: 'package:flutter/src/services/raw_keyboard.dart', target: 'package:flutter/foundation.dart', show: {'DiagnosticPropertiesBuilder', 'ValueChanged'}, hide: null),
@@ -1063,9 +1103,11 @@ class FlutterPaintingBridge {
       (source: 'package:flutter/src/services/raw_keyboard_windows.dart', target: 'package:flutter/foundation.dart', show: {'DiagnosticPropertiesBuilder'}, hide: null),
       (source: 'package:flutter/src/services/raw_keyboard_windows.dart', target: 'package:flutter/src/services/keyboard_key.g.dart', show: {'LogicalKeyboardKey', 'PhysicalKeyboardKey'}, hide: null),
       (source: 'package:flutter/src/services/system_channels.dart', target: 'package:flutter/src/services/platform_channel.dart', show: {'BasicMessageChannel', 'MethodChannel'}, hide: null),
+      (source: 'package:flutter/src/services/system_chrome.dart', target: 'dart:ui', show: {'Brightness', 'Color'}, hide: null),
       (source: 'package:flutter/src/services/system_chrome.dart', target: 'package:flutter/src/services/binding.dart', show: {'SystemUiChangeCallback'}, hide: null),
       (source: 'package:flutter/src/services/text_formatter.dart', target: 'package:flutter/foundation.dart', show: {'TargetPlatform'}, hide: null),
       (source: 'package:flutter/src/services/text_formatter.dart', target: 'package:flutter/src/services/text_input.dart', show: {'TextEditingValue'}, hide: null),
+      (source: 'package:flutter/src/services/text_layout_metrics.dart', target: 'dart:ui', show: {'TextPosition', 'TextRange'}, hide: null),
       (source: 'package:flutter/src/services/text_layout_metrics.dart', target: 'package:flutter/src/services/text_editing.dart', show: {'TextSelection'}, hide: null),
       (source: 'package:flutter/services.dart', target: 'package:flutter/src/services/app_version.dart', show: null, hide: null),
       (source: 'package:flutter/services.dart', target: 'package:flutter/src/services/asset_bundle.dart', show: null, hide: null),
@@ -1118,6 +1160,7 @@ class FlutterPaintingBridge {
       (source: 'package:flutter/services.dart', target: 'package:flutter/src/services/text_input.dart', show: null, hide: null),
       (source: 'package:flutter/services.dart', target: 'package:flutter/src/services/text_layout_metrics.dart', show: null, hide: null),
       (source: 'package:flutter/services.dart', target: 'package:flutter/src/services/undo_manager.dart', show: null, hide: null),
+      (source: 'package:flutter/src/painting/text_painter.dart', target: 'dart:ui', show: {'LineMetrics'}, hide: null),
       (source: 'package:flutter/src/painting/text_painter.dart', target: 'package:flutter/services.dart', show: {'TextRange', 'TextSelection'}, hide: null),
     ];
   }
@@ -1295,7 +1338,7 @@ class FlutterPaintingBridge {
       },
       'textDirectionToAxisDirection': (visitor, positional, named, typeArgs) {
         D4.requireMinArgs(positional, 1, 'textDirectionToAxisDirection');
-        final textDirection = D4.getRequiredArg<dynamic>(positional, 0, 'textDirection', 'textDirectionToAxisDirection');
+        final textDirection = D4.getRequiredArg<TextDirection>(positional, 0, 'textDirection', 'textDirectionToAxisDirection');
         return $flutter_11.textDirectionToAxisDirection(textDirection);
       },
       'flipAxisDirection': (visitor, positional, named, typeArgs) {
@@ -1310,8 +1353,8 @@ class FlutterPaintingBridge {
       },
       'paintBorder': (visitor, positional, named, typeArgs) {
         D4.requireMinArgs(positional, 2, 'paintBorder');
-        final canvas = D4.getRequiredArg<dynamic>(positional, 0, 'canvas', 'paintBorder');
-        final rect = D4.getRequiredArg<dynamic>(positional, 1, 'rect', 'paintBorder');
+        final canvas = D4.getRequiredArg<Canvas>(positional, 0, 'canvas', 'paintBorder');
+        final rect = D4.getRequiredArg<Rect>(positional, 1, 'rect', 'paintBorder');
         final top = D4.getNamedArgWithDefault<$flutter_15.BorderSide>(named, 'top', $flutter_15.BorderSide.none);
         final right = D4.getNamedArgWithDefault<$flutter_15.BorderSide>(named, 'right', $flutter_15.BorderSide.none);
         final bottom = D4.getNamedArgWithDefault<$flutter_15.BorderSide>(named, 'bottom', $flutter_15.BorderSide.none);
@@ -1321,8 +1364,8 @@ class FlutterPaintingBridge {
       'applyBoxFit': (visitor, positional, named, typeArgs) {
         D4.requireMinArgs(positional, 3, 'applyBoxFit');
         final fit = D4.getRequiredArg<$flutter_18.BoxFit>(positional, 0, 'fit', 'applyBoxFit');
-        final inputSize = D4.getRequiredArg<dynamic>(positional, 1, 'inputSize', 'applyBoxFit');
-        final outputSize = D4.getRequiredArg<dynamic>(positional, 2, 'outputSize', 'applyBoxFit');
+        final inputSize = D4.getRequiredArg<Size>(positional, 1, 'inputSize', 'applyBoxFit');
+        final outputSize = D4.getRequiredArg<Size>(positional, 2, 'outputSize', 'applyBoxFit');
         return $flutter_18.applyBoxFit(fit, inputSize, outputSize);
       },
       'debugAssertAllPaintingVarsUnset': (visitor, positional, named, typeArgs) {
@@ -1333,7 +1376,7 @@ class FlutterPaintingBridge {
       },
       'debugCheckCanResolveTextDirection': (visitor, positional, named, typeArgs) {
         D4.requireMinArgs(positional, 2, 'debugCheckCanResolveTextDirection');
-        final direction = D4.getRequiredArg<dynamic>(positional, 0, 'direction', 'debugCheckCanResolveTextDirection');
+        final direction = D4.getRequiredArg<TextDirection?>(positional, 0, 'direction', 'debugCheckCanResolveTextDirection');
         final target = D4.getRequiredArg<String>(positional, 1, 'target', 'debugCheckCanResolveTextDirection');
         return $flutter_24.debugCheckCanResolveTextDirection(direction, target);
       },
@@ -1341,120 +1384,28 @@ class FlutterPaintingBridge {
         return $flutter_26.debugFlushLastFrameImageSizeInfo();
       },
       'paintImage': (visitor, positional, named, typeArgs) {
-        final canvas = D4.getRequiredNamedArg<dynamic>(named, 'canvas', 'paintImage');
-        final rect = D4.getRequiredNamedArg<dynamic>(named, 'rect', 'paintImage');
-        final image = D4.getRequiredNamedArg<dynamic>(named, 'image', 'paintImage');
+        final canvas = D4.getRequiredNamedArg<Canvas>(named, 'canvas', 'paintImage');
+        final rect = D4.getRequiredNamedArg<Rect>(named, 'rect', 'paintImage');
+        final image = D4.getRequiredNamedArg<Image>(named, 'image', 'paintImage');
         final debugImageLabel = D4.getOptionalNamedArg<String?>(named, 'debugImageLabel');
         final scale = D4.getNamedArgWithDefault<double>(named, 'scale', 1.0);
         final opacity = D4.getNamedArgWithDefault<double>(named, 'opacity', 1.0);
+        final colorFilter = D4.getOptionalNamedArg<ColorFilter?>(named, 'colorFilter');
         final fit = D4.getOptionalNamedArg<$flutter_18.BoxFit?>(named, 'fit');
         final alignment = D4.getNamedArgWithDefault<$flutter_10.Alignment>(named, 'alignment', $flutter_10.Alignment.center);
+        final centerSlice = D4.getOptionalNamedArg<Rect?>(named, 'centerSlice');
         final repeat = D4.getNamedArgWithDefault<$flutter_26.ImageRepeat>(named, 'repeat', $flutter_26.ImageRepeat.noRepeat);
         final flipHorizontally = D4.getNamedArgWithDefault<bool>(named, 'flipHorizontally', false);
         final invertColors = D4.getNamedArgWithDefault<bool>(named, 'invertColors', false);
+        final filterQuality = D4.getNamedArgWithDefault<FilterQuality>(named, 'filterQuality', $dart_ui.FilterQuality.medium);
         final isAntiAlias = D4.getNamedArgWithDefault<bool>(named, 'isAntiAlias', false);
-        if (!named.containsKey('colorFilter') && !named.containsKey('centerSlice') && !named.containsKey('filterQuality') && !named.containsKey('blendMode')) {
-          $flutter_26.paintImage(canvas: canvas, rect: rect, image: image, debugImageLabel: debugImageLabel, scale: scale, opacity: opacity, fit: fit, alignment: alignment, repeat: repeat, flipHorizontally: flipHorizontally, invertColors: invertColors, isAntiAlias: isAntiAlias);
-          return null;
-        }
-        if (named.containsKey('colorFilter') && !named.containsKey('centerSlice') && !named.containsKey('filterQuality') && !named.containsKey('blendMode')) {
-          final colorFilter = D4.getRequiredNamedArg<dynamic>(named, 'colorFilter', 'paintImage');
-          $flutter_26.paintImage(canvas: canvas, rect: rect, image: image, debugImageLabel: debugImageLabel, scale: scale, opacity: opacity, fit: fit, alignment: alignment, repeat: repeat, flipHorizontally: flipHorizontally, invertColors: invertColors, isAntiAlias: isAntiAlias, colorFilter: colorFilter);
-          return null;
-        }
-        if (!named.containsKey('colorFilter') && named.containsKey('centerSlice') && !named.containsKey('filterQuality') && !named.containsKey('blendMode')) {
-          final centerSlice = D4.getRequiredNamedArg<dynamic>(named, 'centerSlice', 'paintImage');
-          $flutter_26.paintImage(canvas: canvas, rect: rect, image: image, debugImageLabel: debugImageLabel, scale: scale, opacity: opacity, fit: fit, alignment: alignment, repeat: repeat, flipHorizontally: flipHorizontally, invertColors: invertColors, isAntiAlias: isAntiAlias, centerSlice: centerSlice);
-          return null;
-        }
-        if (named.containsKey('colorFilter') && named.containsKey('centerSlice') && !named.containsKey('filterQuality') && !named.containsKey('blendMode')) {
-          final colorFilter = D4.getRequiredNamedArg<dynamic>(named, 'colorFilter', 'paintImage');
-          final centerSlice = D4.getRequiredNamedArg<dynamic>(named, 'centerSlice', 'paintImage');
-          $flutter_26.paintImage(canvas: canvas, rect: rect, image: image, debugImageLabel: debugImageLabel, scale: scale, opacity: opacity, fit: fit, alignment: alignment, repeat: repeat, flipHorizontally: flipHorizontally, invertColors: invertColors, isAntiAlias: isAntiAlias, colorFilter: colorFilter, centerSlice: centerSlice);
-          return null;
-        }
-        if (!named.containsKey('colorFilter') && !named.containsKey('centerSlice') && named.containsKey('filterQuality') && !named.containsKey('blendMode')) {
-          final filterQuality = D4.getRequiredNamedArg<dynamic>(named, 'filterQuality', 'paintImage');
-          $flutter_26.paintImage(canvas: canvas, rect: rect, image: image, debugImageLabel: debugImageLabel, scale: scale, opacity: opacity, fit: fit, alignment: alignment, repeat: repeat, flipHorizontally: flipHorizontally, invertColors: invertColors, isAntiAlias: isAntiAlias, filterQuality: filterQuality);
-          return null;
-        }
-        if (named.containsKey('colorFilter') && !named.containsKey('centerSlice') && named.containsKey('filterQuality') && !named.containsKey('blendMode')) {
-          final colorFilter = D4.getRequiredNamedArg<dynamic>(named, 'colorFilter', 'paintImage');
-          final filterQuality = D4.getRequiredNamedArg<dynamic>(named, 'filterQuality', 'paintImage');
-          $flutter_26.paintImage(canvas: canvas, rect: rect, image: image, debugImageLabel: debugImageLabel, scale: scale, opacity: opacity, fit: fit, alignment: alignment, repeat: repeat, flipHorizontally: flipHorizontally, invertColors: invertColors, isAntiAlias: isAntiAlias, colorFilter: colorFilter, filterQuality: filterQuality);
-          return null;
-        }
-        if (!named.containsKey('colorFilter') && named.containsKey('centerSlice') && named.containsKey('filterQuality') && !named.containsKey('blendMode')) {
-          final centerSlice = D4.getRequiredNamedArg<dynamic>(named, 'centerSlice', 'paintImage');
-          final filterQuality = D4.getRequiredNamedArg<dynamic>(named, 'filterQuality', 'paintImage');
-          $flutter_26.paintImage(canvas: canvas, rect: rect, image: image, debugImageLabel: debugImageLabel, scale: scale, opacity: opacity, fit: fit, alignment: alignment, repeat: repeat, flipHorizontally: flipHorizontally, invertColors: invertColors, isAntiAlias: isAntiAlias, centerSlice: centerSlice, filterQuality: filterQuality);
-          return null;
-        }
-        if (named.containsKey('colorFilter') && named.containsKey('centerSlice') && named.containsKey('filterQuality') && !named.containsKey('blendMode')) {
-          final colorFilter = D4.getRequiredNamedArg<dynamic>(named, 'colorFilter', 'paintImage');
-          final centerSlice = D4.getRequiredNamedArg<dynamic>(named, 'centerSlice', 'paintImage');
-          final filterQuality = D4.getRequiredNamedArg<dynamic>(named, 'filterQuality', 'paintImage');
-          $flutter_26.paintImage(canvas: canvas, rect: rect, image: image, debugImageLabel: debugImageLabel, scale: scale, opacity: opacity, fit: fit, alignment: alignment, repeat: repeat, flipHorizontally: flipHorizontally, invertColors: invertColors, isAntiAlias: isAntiAlias, colorFilter: colorFilter, centerSlice: centerSlice, filterQuality: filterQuality);
-          return null;
-        }
-        if (!named.containsKey('colorFilter') && !named.containsKey('centerSlice') && !named.containsKey('filterQuality') && named.containsKey('blendMode')) {
-          final blendMode = D4.getRequiredNamedArg<dynamic>(named, 'blendMode', 'paintImage');
-          $flutter_26.paintImage(canvas: canvas, rect: rect, image: image, debugImageLabel: debugImageLabel, scale: scale, opacity: opacity, fit: fit, alignment: alignment, repeat: repeat, flipHorizontally: flipHorizontally, invertColors: invertColors, isAntiAlias: isAntiAlias, blendMode: blendMode);
-          return null;
-        }
-        if (named.containsKey('colorFilter') && !named.containsKey('centerSlice') && !named.containsKey('filterQuality') && named.containsKey('blendMode')) {
-          final colorFilter = D4.getRequiredNamedArg<dynamic>(named, 'colorFilter', 'paintImage');
-          final blendMode = D4.getRequiredNamedArg<dynamic>(named, 'blendMode', 'paintImage');
-          $flutter_26.paintImage(canvas: canvas, rect: rect, image: image, debugImageLabel: debugImageLabel, scale: scale, opacity: opacity, fit: fit, alignment: alignment, repeat: repeat, flipHorizontally: flipHorizontally, invertColors: invertColors, isAntiAlias: isAntiAlias, colorFilter: colorFilter, blendMode: blendMode);
-          return null;
-        }
-        if (!named.containsKey('colorFilter') && named.containsKey('centerSlice') && !named.containsKey('filterQuality') && named.containsKey('blendMode')) {
-          final centerSlice = D4.getRequiredNamedArg<dynamic>(named, 'centerSlice', 'paintImage');
-          final blendMode = D4.getRequiredNamedArg<dynamic>(named, 'blendMode', 'paintImage');
-          $flutter_26.paintImage(canvas: canvas, rect: rect, image: image, debugImageLabel: debugImageLabel, scale: scale, opacity: opacity, fit: fit, alignment: alignment, repeat: repeat, flipHorizontally: flipHorizontally, invertColors: invertColors, isAntiAlias: isAntiAlias, centerSlice: centerSlice, blendMode: blendMode);
-          return null;
-        }
-        if (named.containsKey('colorFilter') && named.containsKey('centerSlice') && !named.containsKey('filterQuality') && named.containsKey('blendMode')) {
-          final colorFilter = D4.getRequiredNamedArg<dynamic>(named, 'colorFilter', 'paintImage');
-          final centerSlice = D4.getRequiredNamedArg<dynamic>(named, 'centerSlice', 'paintImage');
-          final blendMode = D4.getRequiredNamedArg<dynamic>(named, 'blendMode', 'paintImage');
-          $flutter_26.paintImage(canvas: canvas, rect: rect, image: image, debugImageLabel: debugImageLabel, scale: scale, opacity: opacity, fit: fit, alignment: alignment, repeat: repeat, flipHorizontally: flipHorizontally, invertColors: invertColors, isAntiAlias: isAntiAlias, colorFilter: colorFilter, centerSlice: centerSlice, blendMode: blendMode);
-          return null;
-        }
-        if (!named.containsKey('colorFilter') && !named.containsKey('centerSlice') && named.containsKey('filterQuality') && named.containsKey('blendMode')) {
-          final filterQuality = D4.getRequiredNamedArg<dynamic>(named, 'filterQuality', 'paintImage');
-          final blendMode = D4.getRequiredNamedArg<dynamic>(named, 'blendMode', 'paintImage');
-          $flutter_26.paintImage(canvas: canvas, rect: rect, image: image, debugImageLabel: debugImageLabel, scale: scale, opacity: opacity, fit: fit, alignment: alignment, repeat: repeat, flipHorizontally: flipHorizontally, invertColors: invertColors, isAntiAlias: isAntiAlias, filterQuality: filterQuality, blendMode: blendMode);
-          return null;
-        }
-        if (named.containsKey('colorFilter') && !named.containsKey('centerSlice') && named.containsKey('filterQuality') && named.containsKey('blendMode')) {
-          final colorFilter = D4.getRequiredNamedArg<dynamic>(named, 'colorFilter', 'paintImage');
-          final filterQuality = D4.getRequiredNamedArg<dynamic>(named, 'filterQuality', 'paintImage');
-          final blendMode = D4.getRequiredNamedArg<dynamic>(named, 'blendMode', 'paintImage');
-          $flutter_26.paintImage(canvas: canvas, rect: rect, image: image, debugImageLabel: debugImageLabel, scale: scale, opacity: opacity, fit: fit, alignment: alignment, repeat: repeat, flipHorizontally: flipHorizontally, invertColors: invertColors, isAntiAlias: isAntiAlias, colorFilter: colorFilter, filterQuality: filterQuality, blendMode: blendMode);
-          return null;
-        }
-        if (!named.containsKey('colorFilter') && named.containsKey('centerSlice') && named.containsKey('filterQuality') && named.containsKey('blendMode')) {
-          final centerSlice = D4.getRequiredNamedArg<dynamic>(named, 'centerSlice', 'paintImage');
-          final filterQuality = D4.getRequiredNamedArg<dynamic>(named, 'filterQuality', 'paintImage');
-          final blendMode = D4.getRequiredNamedArg<dynamic>(named, 'blendMode', 'paintImage');
-          $flutter_26.paintImage(canvas: canvas, rect: rect, image: image, debugImageLabel: debugImageLabel, scale: scale, opacity: opacity, fit: fit, alignment: alignment, repeat: repeat, flipHorizontally: flipHorizontally, invertColors: invertColors, isAntiAlias: isAntiAlias, centerSlice: centerSlice, filterQuality: filterQuality, blendMode: blendMode);
-          return null;
-        }
-        if (named.containsKey('colorFilter') && named.containsKey('centerSlice') && named.containsKey('filterQuality') && named.containsKey('blendMode')) {
-          final colorFilter = D4.getRequiredNamedArg<dynamic>(named, 'colorFilter', 'paintImage');
-          final centerSlice = D4.getRequiredNamedArg<dynamic>(named, 'centerSlice', 'paintImage');
-          final filterQuality = D4.getRequiredNamedArg<dynamic>(named, 'filterQuality', 'paintImage');
-          final blendMode = D4.getRequiredNamedArg<dynamic>(named, 'blendMode', 'paintImage');
-          $flutter_26.paintImage(canvas: canvas, rect: rect, image: image, debugImageLabel: debugImageLabel, scale: scale, opacity: opacity, fit: fit, alignment: alignment, repeat: repeat, flipHorizontally: flipHorizontally, invertColors: invertColors, isAntiAlias: isAntiAlias, colorFilter: colorFilter, centerSlice: centerSlice, filterQuality: filterQuality, blendMode: blendMode);
-          return null;
-        }
-        throw StateError('Unreachable: all named parameter combinations should be covered');
+        final blendMode = D4.getNamedArgWithDefault<BlendMode>(named, 'blendMode', $dart_ui.BlendMode.srcOver);
+        return $flutter_26.paintImage(canvas: canvas, rect: rect, image: image, debugImageLabel: debugImageLabel, scale: scale, opacity: opacity, colorFilter: colorFilter, fit: fit, alignment: alignment, centerSlice: centerSlice, repeat: repeat, flipHorizontally: flipHorizontally, invertColors: invertColors, filterQuality: filterQuality, isAntiAlias: isAntiAlias, blendMode: blendMode);
       },
       'positionDependentBox': (visitor, positional, named, typeArgs) {
-        final size = D4.getRequiredNamedArg<dynamic>(named, 'size', 'positionDependentBox');
-        final childSize = D4.getRequiredNamedArg<dynamic>(named, 'childSize', 'positionDependentBox');
-        final target = D4.getRequiredNamedArg<dynamic>(named, 'target', 'positionDependentBox');
+        final size = D4.getRequiredNamedArg<Size>(named, 'size', 'positionDependentBox');
+        final childSize = D4.getRequiredNamedArg<Size>(named, 'childSize', 'positionDependentBox');
+        final target = D4.getRequiredNamedArg<Offset>(named, 'target', 'positionDependentBox');
         final preferBelow = D4.getRequiredNamedArg<bool>(named, 'preferBelow', 'positionDependentBox');
         final verticalOffset = D4.getNamedArgWithDefault<double>(named, 'verticalOffset', 0.0);
         final margin = D4.getNamedArgWithDefault<double>(named, 'margin', 10.0);
@@ -1480,10 +1431,10 @@ class FlutterPaintingBridge {
       },
       'paintZigZag': (visitor, positional, named, typeArgs) {
         D4.requireMinArgs(positional, 6, 'paintZigZag');
-        final canvas = D4.getRequiredArg<dynamic>(positional, 0, 'canvas', 'paintZigZag');
-        final paint = D4.getRequiredArg<dynamic>(positional, 1, 'paint', 'paintZigZag');
-        final start = D4.getRequiredArg<dynamic>(positional, 2, 'start', 'paintZigZag');
-        final end = D4.getRequiredArg<dynamic>(positional, 3, 'end', 'paintZigZag');
+        final canvas = D4.getRequiredArg<Canvas>(positional, 0, 'canvas', 'paintZigZag');
+        final paint = D4.getRequiredArg<Paint>(positional, 1, 'paint', 'paintZigZag');
+        final start = D4.getRequiredArg<Offset>(positional, 2, 'start', 'paintZigZag');
+        final end = D4.getRequiredArg<Offset>(positional, 3, 'end', 'paintZigZag');
         final zigs = D4.getRequiredArg<int>(positional, 4, 'zigs', 'paintZigZag');
         final width = D4.getRequiredArg<double>(positional, 5, 'width', 'paintZigZag');
         return $flutter_42.paintZigZag(canvas, paint, start, end, zigs, width);
@@ -1493,11 +1444,11 @@ class FlutterPaintingBridge {
         if (positional.isEmpty) {
           throw ArgumentError('lerpFontVariations: Missing required argument "a" at position 0');
         }
-        final a = D4.coerceListOrNull<dynamic>(positional[0], 'a');
+        final a = D4.coerceListOrNull<FontVariation>(positional[0], 'a');
         if (positional.length <= 1) {
           throw ArgumentError('lerpFontVariations: Missing required argument "b" at position 1');
         }
-        final b = D4.coerceListOrNull<dynamic>(positional[1], 'b');
+        final b = D4.coerceListOrNull<FontVariation>(positional[1], 'b');
         final t = D4.getRequiredArg<double>(positional, 2, 't', 'lerpFontVariations');
         return $flutter_53.lerpFontVariations(a, b, t);
       },
@@ -1535,21 +1486,21 @@ class FlutterPaintingBridge {
     return {
       'flipAxis': 'Axis flipAxis(Axis direction)',
       'axisDirectionToAxis': 'Axis axisDirectionToAxis(AxisDirection axisDirection)',
-      'textDirectionToAxisDirection': 'AxisDirection textDirectionToAxisDirection(InvalidType textDirection)',
+      'textDirectionToAxisDirection': 'AxisDirection textDirectionToAxisDirection(TextDirection textDirection)',
       'flipAxisDirection': 'AxisDirection flipAxisDirection(AxisDirection axisDirection)',
       'axisDirectionIsReversed': 'bool axisDirectionIsReversed(AxisDirection axisDirection)',
-      'paintBorder': 'void paintBorder(InvalidType canvas, InvalidType rect, {BorderSide top = BorderSide.none, BorderSide right = BorderSide.none, BorderSide bottom = BorderSide.none, BorderSide left = BorderSide.none})',
-      'applyBoxFit': 'FittedSizes applyBoxFit(BoxFit fit, InvalidType inputSize, InvalidType outputSize)',
+      'paintBorder': 'void paintBorder(Canvas canvas, Rect rect, {BorderSide top = BorderSide.none, BorderSide right = BorderSide.none, BorderSide bottom = BorderSide.none, BorderSide left = BorderSide.none})',
+      'applyBoxFit': 'FittedSizes applyBoxFit(BoxFit fit, Size inputSize, Size outputSize)',
       'debugAssertAllPaintingVarsUnset': 'bool debugAssertAllPaintingVarsUnset(String reason, {bool debugDisableShadowsOverride = false})',
-      'debugCheckCanResolveTextDirection': 'bool debugCheckCanResolveTextDirection(InvalidType direction, String target)',
+      'debugCheckCanResolveTextDirection': 'bool debugCheckCanResolveTextDirection(TextDirection? direction, String target)',
       'debugFlushLastFrameImageSizeInfo': 'void debugFlushLastFrameImageSizeInfo()',
-      'paintImage': 'void paintImage({required InvalidType canvas, required InvalidType rect, required InvalidType image, String? debugImageLabel, double scale = 1.0, double opacity = 1.0, InvalidType colorFilter, BoxFit? fit, Alignment alignment = Alignment.center, InvalidType centerSlice, ImageRepeat repeat = ImageRepeat.noRepeat, bool flipHorizontally = false, bool invertColors = false, InvalidType filterQuality = FilterQuality.medium, bool isAntiAlias = false, InvalidType blendMode = BlendMode.srcOver})',
-      'positionDependentBox': 'InvalidType positionDependentBox({required InvalidType size, required InvalidType childSize, required InvalidType target, required bool preferBelow, double verticalOffset = 0.0, double margin = 10.0})',
-      'decodeImageFromList': 'Future<InvalidType> decodeImageFromList(Uint8List bytes)',
+      'paintImage': 'void paintImage({required Canvas canvas, required Rect rect, required Image image, String? debugImageLabel, double scale = 1.0, double opacity = 1.0, ColorFilter? colorFilter, BoxFit? fit, Alignment alignment = Alignment.center, Rect? centerSlice, ImageRepeat repeat = ImageRepeat.noRepeat, bool flipHorizontally = false, bool invertColors = false, FilterQuality filterQuality = FilterQuality.medium, bool isAntiAlias = false, BlendMode blendMode = BlendMode.srcOver})',
+      'positionDependentBox': 'Offset positionDependentBox({required Size size, required Size childSize, required Offset target, required bool preferBelow, double verticalOffset = 0.0, double margin = 10.0})',
+      'decodeImageFromList': 'Future<Image> decodeImageFromList(Uint8List bytes)',
       'combineSemanticsInfo': 'List<InlineSpanSemanticsInformation> combineSemanticsInfo(List<InlineSpanSemanticsInformation> infoList)',
       'debugDescribeTransform': 'List<String> debugDescribeTransform(Matrix4? transform)',
-      'paintZigZag': 'void paintZigZag(InvalidType canvas, InvalidType paint, InvalidType start, InvalidType end, int zigs, double width)',
-      'lerpFontVariations': 'List<InvalidType>? lerpFontVariations(List<InvalidType>? a, List<InvalidType>? b, double t)',
+      'paintZigZag': 'void paintZigZag(Canvas canvas, Paint paint, Offset start, Offset end, int zigs, double width)',
+      'lerpFontVariations': 'List<FontVariation>? lerpFontVariations(List<FontVariation>? a, List<FontVariation>? b, double t)',
     };
   }
 
@@ -1688,7 +1639,7 @@ BridgedClass _createAlignmentGeometryBridge() {
       'resolve': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_10.AlignmentGeometry>(target, 'AlignmentGeometry');
         D4.requireMinArgs(positional, 1, 'resolve');
-        final direction = D4.getRequiredArg<dynamic>(positional, 0, 'direction', 'resolve');
+        final direction = D4.getRequiredArg<TextDirection?>(positional, 0, 'direction', 'resolve');
         return t.resolve(direction);
       },
       'toString': (visitor, target, positional, named, typeArgs) {
@@ -1759,7 +1710,7 @@ BridgedClass _createAlignmentGeometryBridge() {
     },
     methodSignatures: {
       'add': 'AlignmentGeometry add(AlignmentGeometry other)',
-      'resolve': 'Alignment resolve(InvalidType direction)',
+      'resolve': 'Alignment resolve(TextDirection? direction)',
       'toString': 'String toString()',
     },
     getterSignatures: {
@@ -1821,7 +1772,7 @@ BridgedClass _createAlignmentBridge() {
       'resolve': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_10.Alignment>(target, 'Alignment');
         D4.requireMinArgs(positional, 1, 'resolve');
-        final direction = D4.getRequiredArg<dynamic>(positional, 0, 'direction', 'resolve');
+        final direction = D4.getRequiredArg<TextDirection?>(positional, 0, 'direction', 'resolve');
         return t.resolve(direction);
       },
       'toString': (visitor, target, positional, named, typeArgs) {
@@ -1831,26 +1782,26 @@ BridgedClass _createAlignmentBridge() {
       'alongOffset': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_10.Alignment>(target, 'Alignment');
         D4.requireMinArgs(positional, 1, 'alongOffset');
-        final other = D4.getRequiredArg<dynamic>(positional, 0, 'other', 'alongOffset');
+        final other = D4.getRequiredArg<Offset>(positional, 0, 'other', 'alongOffset');
         return t.alongOffset(other);
       },
       'alongSize': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_10.Alignment>(target, 'Alignment');
         D4.requireMinArgs(positional, 1, 'alongSize');
-        final other = D4.getRequiredArg<dynamic>(positional, 0, 'other', 'alongSize');
+        final other = D4.getRequiredArg<Size>(positional, 0, 'other', 'alongSize');
         return t.alongSize(other);
       },
       'withinRect': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_10.Alignment>(target, 'Alignment');
         D4.requireMinArgs(positional, 1, 'withinRect');
-        final rect = D4.getRequiredArg<dynamic>(positional, 0, 'rect', 'withinRect');
+        final rect = D4.getRequiredArg<Rect>(positional, 0, 'rect', 'withinRect');
         return t.withinRect(rect);
       },
       'inscribe': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_10.Alignment>(target, 'Alignment');
         D4.requireMinArgs(positional, 2, 'inscribe');
-        final size = D4.getRequiredArg<dynamic>(positional, 0, 'size', 'inscribe');
-        final rect = D4.getRequiredArg<dynamic>(positional, 1, 'rect', 'inscribe');
+        final size = D4.getRequiredArg<Size>(positional, 0, 'size', 'inscribe');
+        final rect = D4.getRequiredArg<Rect>(positional, 1, 'rect', 'inscribe');
         return t.inscribe(size, rect);
       },
       '-': (visitor, target, positional, named, typeArgs) {
@@ -1922,12 +1873,12 @@ BridgedClass _createAlignmentBridge() {
     },
     methodSignatures: {
       'add': 'AlignmentGeometry add(AlignmentGeometry other)',
-      'resolve': 'Alignment resolve(InvalidType direction)',
+      'resolve': 'Alignment resolve(TextDirection? direction)',
       'toString': 'String toString()',
-      'alongOffset': 'InvalidType alongOffset(InvalidType other)',
-      'alongSize': 'InvalidType alongSize(InvalidType other)',
-      'withinRect': 'InvalidType withinRect(InvalidType rect)',
-      'inscribe': 'InvalidType inscribe(InvalidType size, InvalidType rect)',
+      'alongOffset': 'Offset alongOffset(Offset other)',
+      'alongSize': 'Offset alongSize(Size other)',
+      'withinRect': 'Offset withinRect(Rect rect)',
+      'inscribe': 'Rect inscribe(Size size, Rect rect)',
     },
     getterSignatures: {
       'hashCode': 'int get hashCode',
@@ -1984,7 +1935,7 @@ BridgedClass _createAlignmentDirectionalBridge() {
       'resolve': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_10.AlignmentDirectional>(target, 'AlignmentDirectional');
         D4.requireMinArgs(positional, 1, 'resolve');
-        final direction = D4.getRequiredArg<dynamic>(positional, 0, 'direction', 'resolve');
+        final direction = D4.getRequiredArg<TextDirection?>(positional, 0, 'direction', 'resolve');
         return t.resolve(direction);
       },
       'toString': (visitor, target, positional, named, typeArgs) {
@@ -2060,7 +2011,7 @@ BridgedClass _createAlignmentDirectionalBridge() {
     },
     methodSignatures: {
       'add': 'AlignmentGeometry add(AlignmentGeometry other)',
-      'resolve': 'Alignment resolve(InvalidType direction)',
+      'resolve': 'Alignment resolve(TextDirection? direction)',
       'toString': 'String toString()',
     },
     getterSignatures: {
@@ -2186,61 +2137,35 @@ BridgedClass _createBeveledRectangleBorderBridge() {
       'getOuterPath': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_12.BeveledRectangleBorder>(target, 'BeveledRectangleBorder');
         D4.requireMinArgs(positional, 1, 'getOuterPath');
-        final rect = D4.getRequiredArg<dynamic>(positional, 0, 'rect', 'getOuterPath');
-        if (!named.containsKey('textDirection')) {
-          return t.getOuterPath(rect);
-        }
-        if (named.containsKey('textDirection')) {
-          final textDirection = D4.getRequiredNamedArg<dynamic>(named, 'textDirection', 'getOuterPath');
-          return t.getOuterPath(rect, textDirection: textDirection);
-        }
-        throw StateError('Unreachable: all named parameter combinations should be covered');
+        final rect = D4.getRequiredArg<Rect>(positional, 0, 'rect', 'getOuterPath');
+        final textDirection = D4.getOptionalNamedArg<TextDirection?>(named, 'textDirection');
+        return t.getOuterPath(rect, textDirection: textDirection);
       },
       'getInnerPath': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_12.BeveledRectangleBorder>(target, 'BeveledRectangleBorder');
         D4.requireMinArgs(positional, 1, 'getInnerPath');
-        final rect = D4.getRequiredArg<dynamic>(positional, 0, 'rect', 'getInnerPath');
-        if (!named.containsKey('textDirection')) {
-          return t.getInnerPath(rect);
-        }
-        if (named.containsKey('textDirection')) {
-          final textDirection = D4.getRequiredNamedArg<dynamic>(named, 'textDirection', 'getInnerPath');
-          return t.getInnerPath(rect, textDirection: textDirection);
-        }
-        throw StateError('Unreachable: all named parameter combinations should be covered');
+        final rect = D4.getRequiredArg<Rect>(positional, 0, 'rect', 'getInnerPath');
+        final textDirection = D4.getOptionalNamedArg<TextDirection?>(named, 'textDirection');
+        return t.getInnerPath(rect, textDirection: textDirection);
       },
       'paintInterior': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_12.BeveledRectangleBorder>(target, 'BeveledRectangleBorder');
         D4.requireMinArgs(positional, 3, 'paintInterior');
-        final canvas = D4.getRequiredArg<dynamic>(positional, 0, 'canvas', 'paintInterior');
-        final rect = D4.getRequiredArg<dynamic>(positional, 1, 'rect', 'paintInterior');
-        final paint = D4.getRequiredArg<dynamic>(positional, 2, 'paint', 'paintInterior');
-        if (!named.containsKey('textDirection')) {
-          t.paintInterior(canvas, rect, paint);
-          return null;
-        }
-        if (named.containsKey('textDirection')) {
-          final textDirection = D4.getRequiredNamedArg<dynamic>(named, 'textDirection', 'paintInterior');
-          t.paintInterior(canvas, rect, paint, textDirection: textDirection);
-          return null;
-        }
-        throw StateError('Unreachable: all named parameter combinations should be covered');
+        final canvas = D4.getRequiredArg<Canvas>(positional, 0, 'canvas', 'paintInterior');
+        final rect = D4.getRequiredArg<Rect>(positional, 1, 'rect', 'paintInterior');
+        final paint = D4.getRequiredArg<Paint>(positional, 2, 'paint', 'paintInterior');
+        final textDirection = D4.getOptionalNamedArg<TextDirection?>(named, 'textDirection');
+        t.paintInterior(canvas, rect, paint, textDirection: textDirection);
+        return null;
       },
       'paint': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_12.BeveledRectangleBorder>(target, 'BeveledRectangleBorder');
         D4.requireMinArgs(positional, 2, 'paint');
-        final canvas = D4.getRequiredArg<dynamic>(positional, 0, 'canvas', 'paint');
-        final rect = D4.getRequiredArg<dynamic>(positional, 1, 'rect', 'paint');
-        if (!named.containsKey('textDirection')) {
-          t.paint(canvas, rect);
-          return null;
-        }
-        if (named.containsKey('textDirection')) {
-          final textDirection = D4.getRequiredNamedArg<dynamic>(named, 'textDirection', 'paint');
-          t.paint(canvas, rect, textDirection: textDirection);
-          return null;
-        }
-        throw StateError('Unreachable: all named parameter combinations should be covered');
+        final canvas = D4.getRequiredArg<Canvas>(positional, 0, 'canvas', 'paint');
+        final rect = D4.getRequiredArg<Rect>(positional, 1, 'rect', 'paint');
+        final textDirection = D4.getOptionalNamedArg<TextDirection?>(named, 'textDirection');
+        t.paint(canvas, rect, textDirection: textDirection);
+        return null;
       },
       'toString': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_12.BeveledRectangleBorder>(target, 'BeveledRectangleBorder');
@@ -2273,10 +2198,10 @@ BridgedClass _createBeveledRectangleBorderBridge() {
       'scale': 'ShapeBorder scale(double t)',
       'lerpFrom': 'ShapeBorder? lerpFrom(ShapeBorder? a, double t)',
       'lerpTo': 'ShapeBorder? lerpTo(ShapeBorder? b, double t)',
-      'getOuterPath': 'InvalidType getOuterPath(InvalidType rect, {InvalidType textDirection})',
-      'getInnerPath': 'InvalidType getInnerPath(InvalidType rect, {InvalidType textDirection})',
-      'paintInterior': 'void paintInterior(InvalidType canvas, InvalidType rect, InvalidType paint, {InvalidType textDirection})',
-      'paint': 'void paint(InvalidType canvas, InvalidType rect, {InvalidType textDirection})',
+      'getOuterPath': 'Path getOuterPath(Rect rect, {TextDirection? textDirection})',
+      'getInnerPath': 'Path getInnerPath(Rect rect, {TextDirection? textDirection})',
+      'paintInterior': 'void paintInterior(Canvas canvas, Rect rect, Paint paint, {TextDirection? textDirection})',
+      'paint': 'void paint(Canvas canvas, Rect rect, {TextDirection? textDirection})',
       'toString': 'String toString()',
       'copyWith': 'BeveledRectangleBorder copyWith({BorderSide? side, BorderRadiusGeometry? borderRadius})',
     },
@@ -2345,7 +2270,7 @@ BridgedClass _createPaintingBindingBridge() {
       'instantiateImageCodecFromBuffer': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_13.PaintingBinding>(target, 'PaintingBinding');
         D4.requireMinArgs(positional, 1, 'instantiateImageCodecFromBuffer');
-        final buffer = D4.getRequiredArg<dynamic>(positional, 0, 'buffer', 'instantiateImageCodecFromBuffer');
+        final buffer = D4.getRequiredArg<ImmutableBuffer>(positional, 0, 'buffer', 'instantiateImageCodecFromBuffer');
         final cacheWidth = D4.getOptionalNamedArg<int?>(named, 'cacheWidth');
         final cacheHeight = D4.getOptionalNamedArg<int?>(named, 'cacheHeight');
         final allowUpscaling = D4.getNamedArgWithDefault<bool>(named, 'allowUpscaling', false);
@@ -2354,15 +2279,9 @@ BridgedClass _createPaintingBindingBridge() {
       'instantiateImageCodecWithSize': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_13.PaintingBinding>(target, 'PaintingBinding');
         D4.requireMinArgs(positional, 1, 'instantiateImageCodecWithSize');
-        final buffer = D4.getRequiredArg<dynamic>(positional, 0, 'buffer', 'instantiateImageCodecWithSize');
-        if (!named.containsKey('getTargetSize')) {
-          return t.instantiateImageCodecWithSize(buffer);
-        }
-        if (named.containsKey('getTargetSize')) {
-          final getTargetSize = D4.getRequiredNamedArg<dynamic>(named, 'getTargetSize', 'instantiateImageCodecWithSize');
-          return t.instantiateImageCodecWithSize(buffer, getTargetSize: getTargetSize);
-        }
-        throw StateError('Unreachable: all named parameter combinations should be covered');
+        final buffer = D4.getRequiredArg<ImmutableBuffer>(positional, 0, 'buffer', 'instantiateImageCodecWithSize');
+        final getTargetSizeRaw = named['getTargetSize'];
+        return t.instantiateImageCodecWithSize(buffer, getTargetSize: getTargetSizeRaw == null ? null : ((int p0, int p1) { return D4.extractBridgedArg<TargetImageSize>(D4.callInterpreterCallback(visitor!, getTargetSizeRaw, [p0, p1]), 'callback', visitor) as TargetImageSize; }) as TargetImageSize Function(int, int));
       },
       'evict': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_13.PaintingBinding>(target, 'PaintingBinding');
@@ -2509,7 +2428,7 @@ BridgedClass _createPaintingBindingBridge() {
       'handleViewFocusChanged': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_13.PaintingBinding>(target, 'PaintingBinding');
         D4.requireMinArgs(positional, 1, 'handleViewFocusChanged');
-        final event = D4.getRequiredArg<dynamic>(positional, 0, 'event', 'handleViewFocusChanged');
+        final event = D4.getRequiredArg<ViewFocusEvent>(positional, 0, 'event', 'handleViewFocusChanged');
         t.handleViewFocusChanged(event);
         return null;
       },
@@ -2520,7 +2439,7 @@ BridgedClass _createPaintingBindingBridge() {
       'exitApplication': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_13.PaintingBinding>(target, 'PaintingBinding');
         D4.requireMinArgs(positional, 1, 'exitApplication');
-        final exitType = D4.getRequiredArg<dynamic>(positional, 0, 'exitType', 'exitApplication');
+        final exitType = D4.getRequiredArg<AppExitType>(positional, 0, 'exitType', 'exitApplication');
         final exitCode = D4.getOptionalArgWithDefault<int>(positional, 1, 'exitCode', 0);
         return t.exitApplication(exitType, exitCode);
       },
@@ -2545,15 +2464,21 @@ BridgedClass _createPaintingBindingBridge() {
       'addTimingsCallback': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_13.PaintingBinding>(target, 'PaintingBinding');
         D4.requireMinArgs(positional, 1, 'addTimingsCallback');
-        final callback = D4.getRequiredArg<dynamic>(positional, 0, 'callback', 'addTimingsCallback');
-        t.addTimingsCallback(callback);
+        if (positional.isEmpty) {
+          throw ArgumentError('addTimingsCallback: Missing required argument "callback" at position 0');
+        }
+        final callbackRaw = positional[0];
+        t.addTimingsCallback((List<FrameTiming> p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
         return null;
       },
       'removeTimingsCallback': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_13.PaintingBinding>(target, 'PaintingBinding');
         D4.requireMinArgs(positional, 1, 'removeTimingsCallback');
-        final callback = D4.getRequiredArg<dynamic>(positional, 0, 'callback', 'removeTimingsCallback');
-        t.removeTimingsCallback(callback);
+        if (positional.isEmpty) {
+          throw ArgumentError('removeTimingsCallback: Missing required argument "callback" at position 0');
+        }
+        final callbackRaw = positional[0];
+        t.removeTimingsCallback((List<FrameTiming> p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
         return null;
       },
       'resetInternalState': (visitor, target, positional, named, typeArgs) {
@@ -2564,7 +2489,7 @@ BridgedClass _createPaintingBindingBridge() {
       'handleAppLifecycleStateChanged': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_13.PaintingBinding>(target, 'PaintingBinding');
         D4.requireMinArgs(positional, 1, 'handleAppLifecycleStateChanged');
-        final state = D4.getRequiredArg<dynamic>(positional, 0, 'state', 'handleAppLifecycleStateChanged');
+        final state = D4.getRequiredArg<AppLifecycleState>(positional, 0, 'state', 'handleAppLifecycleStateChanged');
         t.handleAppLifecycleStateChanged(state);
         return null;
       },
@@ -2681,7 +2606,7 @@ BridgedClass _createPaintingBindingBridge() {
       'requestPerformanceMode': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_13.PaintingBinding>(target, 'PaintingBinding');
         D4.requireMinArgs(positional, 1, 'requestPerformanceMode');
-        final mode = D4.getRequiredArg<dynamic>(positional, 0, 'mode', 'requestPerformanceMode');
+        final mode = D4.getRequiredArg<DartPerformanceMode>(positional, 0, 'mode', 'requestPerformanceMode');
         return t.requestPerformanceMode(mode);
       },
       'debugGetRequestedPerformanceMode': (visitor, target, positional, named, typeArgs) {
@@ -2705,8 +2630,8 @@ BridgedClass _createPaintingBindingBridge() {
     methodSignatures: {
       'initInstances': 'void initInstances()',
       'createImageCache': 'ImageCache createImageCache()',
-      'instantiateImageCodecFromBuffer': 'Future<InvalidType> instantiateImageCodecFromBuffer(InvalidType buffer, {int? cacheWidth, int? cacheHeight, bool allowUpscaling = false})',
-      'instantiateImageCodecWithSize': 'Future<InvalidType> instantiateImageCodecWithSize(InvalidType buffer, {InvalidType getTargetSize})',
+      'instantiateImageCodecFromBuffer': 'Future<Codec> instantiateImageCodecFromBuffer(ImmutableBuffer buffer, {int? cacheWidth, int? cacheHeight, bool allowUpscaling = false})',
+      'instantiateImageCodecWithSize': 'Future<Codec> instantiateImageCodecWithSize(ImmutableBuffer buffer, {TargetImageSizeCallback? getTargetSize})',
       'evict': 'void evict(String asset)',
       'handleMemoryPressure': 'void handleMemoryPressure()',
       'handleSystemMessage': 'Future<void> handleSystemMessage(Object systemMessage)',
@@ -2726,16 +2651,16 @@ BridgedClass _createPaintingBindingBridge() {
       'createBinaryMessenger': 'BinaryMessenger createBinaryMessenger()',
       'initLicenses': 'void initLicenses()',
       'readInitialLifecycleStateFromNativeWindow': 'void readInitialLifecycleStateFromNativeWindow()',
-      'handleViewFocusChanged': 'void handleViewFocusChanged(InvalidType event)',
-      'handleRequestAppExit': 'Future<InvalidType> handleRequestAppExit()',
-      'exitApplication': 'Future<InvalidType> exitApplication(InvalidType exitType, [int exitCode = 0])',
+      'handleViewFocusChanged': 'void handleViewFocusChanged(ViewFocusEvent event)',
+      'handleRequestAppExit': 'Future<AppExitResponse> handleRequestAppExit()',
+      'exitApplication': 'Future<AppExitResponse> exitApplication(AppExitType exitType, [int exitCode = 0])',
       'createRestorationManager': 'RestorationManager createRestorationManager()',
       'setSystemUiChangeCallback': 'void setSystemUiChangeCallback(SystemUiChangeCallback? callback)',
       'initializationComplete': 'Future<void> initializationComplete()',
-      'addTimingsCallback': 'void addTimingsCallback(InvalidType callback)',
-      'removeTimingsCallback': 'void removeTimingsCallback(InvalidType callback)',
+      'addTimingsCallback': 'void addTimingsCallback(TimingsCallback callback)',
+      'removeTimingsCallback': 'void removeTimingsCallback(TimingsCallback callback)',
       'resetInternalState': 'void resetInternalState()',
-      'handleAppLifecycleStateChanged': 'void handleAppLifecycleStateChanged(InvalidType state)',
+      'handleAppLifecycleStateChanged': 'void handleAppLifecycleStateChanged(AppLifecycleState state)',
       'scheduleTask': 'Future<T> scheduleTask(TaskCallback<T> task, Priority priority, {String? debugLabel, Flow? flow})',
       'handleEventLoopCallback': 'bool handleEventLoopCallback()',
       'scheduleFrameCallback': 'int scheduleFrameCallback(FrameCallback callback, {bool rescheduling = false, bool scheduleNewFrame = true})',
@@ -2752,23 +2677,23 @@ BridgedClass _createPaintingBindingBridge() {
       'scheduleWarmUpFrame': 'void scheduleWarmUpFrame()',
       'resetEpoch': 'void resetEpoch()',
       'handleBeginFrame': 'void handleBeginFrame(Duration? rawTimeStamp)',
-      'requestPerformanceMode': 'PerformanceModeRequestHandle? requestPerformanceMode(InvalidType mode)',
-      'debugGetRequestedPerformanceMode': 'InvalidType debugGetRequestedPerformanceMode()',
+      'requestPerformanceMode': 'PerformanceModeRequestHandle? requestPerformanceMode(DartPerformanceMode mode)',
+      'debugGetRequestedPerformanceMode': 'DartPerformanceMode? debugGetRequestedPerformanceMode()',
       'handleDrawFrame': 'void handleDrawFrame()',
     },
     getterSignatures: {
       'imageCache': 'ImageCache get imageCache',
       'systemFonts': 'Listenable get systemFonts',
-      'window': 'InvalidType get window',
-      'platformDispatcher': 'InvalidType get platformDispatcher',
+      'window': 'SingletonFlutterWindow get window',
+      'platformDispatcher': 'PlatformDispatcher get platformDispatcher',
       'locked': 'bool get locked',
       'keyboard': 'HardwareKeyboard get keyboard',
       'keyEventManager': 'KeyEventManager get keyEventManager',
       'defaultBinaryMessenger': 'BinaryMessenger get defaultBinaryMessenger',
-      'channelBuffers': 'InvalidType get channelBuffers',
+      'channelBuffers': 'ChannelBuffers get channelBuffers',
       'accessibilityFocus': 'ValueNotifier<int?> get accessibilityFocus',
       'restorationManager': 'RestorationManager get restorationManager',
-      'lifecycleState': 'InvalidType get lifecycleState',
+      'lifecycleState': 'AppLifecycleState? get lifecycleState',
       'schedulingStrategy': 'SchedulingStrategy get schedulingStrategy',
       'transientCallbackCount': 'int get transientCallbackCount',
       'endOfFrame': 'Future<void> get endOfFrame',
@@ -2804,7 +2729,7 @@ BridgedClass _createBorderRadiusGeometryBridge() {
     constructors: {
       'all': (visitor, positional, named) {
         D4.requireMinArgs(positional, 1, 'BorderRadiusGeometry');
-        final radius = D4.getRequiredArg<dynamic>(positional, 0, 'radius', 'BorderRadiusGeometry');
+        final radius = D4.getRequiredArg<Radius>(positional, 0, 'radius', 'BorderRadiusGeometry');
         return $flutter_14.BorderRadiusGeometry.all(radius);
       },
       'circular': (visitor, positional, named) {
@@ -2813,167 +2738,91 @@ BridgedClass _createBorderRadiusGeometryBridge() {
         return $flutter_14.BorderRadiusGeometry.circular(radius);
       },
       'horizontal': (visitor, positional, named) {
-        if (!named.containsKey('left') && !named.containsKey('right') && !named.containsKey('start') && !named.containsKey('end')) {
-          return $flutter_14.BorderRadiusGeometry.horizontal();
-        }
-        if (named.containsKey('left') && !named.containsKey('right') && !named.containsKey('start') && !named.containsKey('end')) {
-          final left = D4.getRequiredNamedArg<dynamic>(named, 'left', 'BorderRadiusGeometry');
-          return $flutter_14.BorderRadiusGeometry.horizontal(left: left);
-        }
-        if (!named.containsKey('left') && named.containsKey('right') && !named.containsKey('start') && !named.containsKey('end')) {
-          final right = D4.getRequiredNamedArg<dynamic>(named, 'right', 'BorderRadiusGeometry');
-          return $flutter_14.BorderRadiusGeometry.horizontal(right: right);
-        }
-        if (named.containsKey('left') && named.containsKey('right') && !named.containsKey('start') && !named.containsKey('end')) {
-          final left = D4.getRequiredNamedArg<dynamic>(named, 'left', 'BorderRadiusGeometry');
-          final right = D4.getRequiredNamedArg<dynamic>(named, 'right', 'BorderRadiusGeometry');
-          return $flutter_14.BorderRadiusGeometry.horizontal(left: left, right: right);
-        }
-        if (!named.containsKey('left') && !named.containsKey('right') && named.containsKey('start') && !named.containsKey('end')) {
-          final start = D4.getRequiredNamedArg<dynamic>(named, 'start', 'BorderRadiusGeometry');
-          return $flutter_14.BorderRadiusGeometry.horizontal(start: start);
-        }
-        if (named.containsKey('left') && !named.containsKey('right') && named.containsKey('start') && !named.containsKey('end')) {
-          final left = D4.getRequiredNamedArg<dynamic>(named, 'left', 'BorderRadiusGeometry');
-          final start = D4.getRequiredNamedArg<dynamic>(named, 'start', 'BorderRadiusGeometry');
-          return $flutter_14.BorderRadiusGeometry.horizontal(left: left, start: start);
-        }
-        if (!named.containsKey('left') && named.containsKey('right') && named.containsKey('start') && !named.containsKey('end')) {
-          final right = D4.getRequiredNamedArg<dynamic>(named, 'right', 'BorderRadiusGeometry');
-          final start = D4.getRequiredNamedArg<dynamic>(named, 'start', 'BorderRadiusGeometry');
-          return $flutter_14.BorderRadiusGeometry.horizontal(right: right, start: start);
-        }
-        if (named.containsKey('left') && named.containsKey('right') && named.containsKey('start') && !named.containsKey('end')) {
-          final left = D4.getRequiredNamedArg<dynamic>(named, 'left', 'BorderRadiusGeometry');
-          final right = D4.getRequiredNamedArg<dynamic>(named, 'right', 'BorderRadiusGeometry');
-          final start = D4.getRequiredNamedArg<dynamic>(named, 'start', 'BorderRadiusGeometry');
-          return $flutter_14.BorderRadiusGeometry.horizontal(left: left, right: right, start: start);
-        }
-        if (!named.containsKey('left') && !named.containsKey('right') && !named.containsKey('start') && named.containsKey('end')) {
-          final end = D4.getRequiredNamedArg<dynamic>(named, 'end', 'BorderRadiusGeometry');
-          return $flutter_14.BorderRadiusGeometry.horizontal(end: end);
-        }
-        if (named.containsKey('left') && !named.containsKey('right') && !named.containsKey('start') && named.containsKey('end')) {
-          final left = D4.getRequiredNamedArg<dynamic>(named, 'left', 'BorderRadiusGeometry');
-          final end = D4.getRequiredNamedArg<dynamic>(named, 'end', 'BorderRadiusGeometry');
-          return $flutter_14.BorderRadiusGeometry.horizontal(left: left, end: end);
-        }
-        if (!named.containsKey('left') && named.containsKey('right') && !named.containsKey('start') && named.containsKey('end')) {
-          final right = D4.getRequiredNamedArg<dynamic>(named, 'right', 'BorderRadiusGeometry');
-          final end = D4.getRequiredNamedArg<dynamic>(named, 'end', 'BorderRadiusGeometry');
-          return $flutter_14.BorderRadiusGeometry.horizontal(right: right, end: end);
-        }
-        if (named.containsKey('left') && named.containsKey('right') && !named.containsKey('start') && named.containsKey('end')) {
-          final left = D4.getRequiredNamedArg<dynamic>(named, 'left', 'BorderRadiusGeometry');
-          final right = D4.getRequiredNamedArg<dynamic>(named, 'right', 'BorderRadiusGeometry');
-          final end = D4.getRequiredNamedArg<dynamic>(named, 'end', 'BorderRadiusGeometry');
-          return $flutter_14.BorderRadiusGeometry.horizontal(left: left, right: right, end: end);
-        }
-        if (!named.containsKey('left') && !named.containsKey('right') && named.containsKey('start') && named.containsKey('end')) {
-          final start = D4.getRequiredNamedArg<dynamic>(named, 'start', 'BorderRadiusGeometry');
-          final end = D4.getRequiredNamedArg<dynamic>(named, 'end', 'BorderRadiusGeometry');
-          return $flutter_14.BorderRadiusGeometry.horizontal(start: start, end: end);
-        }
-        if (named.containsKey('left') && !named.containsKey('right') && named.containsKey('start') && named.containsKey('end')) {
-          final left = D4.getRequiredNamedArg<dynamic>(named, 'left', 'BorderRadiusGeometry');
-          final start = D4.getRequiredNamedArg<dynamic>(named, 'start', 'BorderRadiusGeometry');
-          final end = D4.getRequiredNamedArg<dynamic>(named, 'end', 'BorderRadiusGeometry');
-          return $flutter_14.BorderRadiusGeometry.horizontal(left: left, start: start, end: end);
-        }
-        if (!named.containsKey('left') && named.containsKey('right') && named.containsKey('start') && named.containsKey('end')) {
-          final right = D4.getRequiredNamedArg<dynamic>(named, 'right', 'BorderRadiusGeometry');
-          final start = D4.getRequiredNamedArg<dynamic>(named, 'start', 'BorderRadiusGeometry');
-          final end = D4.getRequiredNamedArg<dynamic>(named, 'end', 'BorderRadiusGeometry');
-          return $flutter_14.BorderRadiusGeometry.horizontal(right: right, start: start, end: end);
-        }
-        if (named.containsKey('left') && named.containsKey('right') && named.containsKey('start') && named.containsKey('end')) {
-          final left = D4.getRequiredNamedArg<dynamic>(named, 'left', 'BorderRadiusGeometry');
-          final right = D4.getRequiredNamedArg<dynamic>(named, 'right', 'BorderRadiusGeometry');
-          final start = D4.getRequiredNamedArg<dynamic>(named, 'start', 'BorderRadiusGeometry');
-          final end = D4.getRequiredNamedArg<dynamic>(named, 'end', 'BorderRadiusGeometry');
-          return $flutter_14.BorderRadiusGeometry.horizontal(left: left, right: right, start: start, end: end);
-        }
-        throw StateError('Unreachable: all named parameter combinations should be covered');
+        final left = D4.getOptionalNamedArg<Radius?>(named, 'left');
+        final right = D4.getOptionalNamedArg<Radius?>(named, 'right');
+        final start = D4.getOptionalNamedArg<Radius?>(named, 'start');
+        final end = D4.getOptionalNamedArg<Radius?>(named, 'end');
+        return $flutter_14.BorderRadiusGeometry.horizontal(left: left, right: right, start: start, end: end);
       },
       'only': (visitor, positional, named) {
         if (!named.containsKey('topLeft') && !named.containsKey('topRight') && !named.containsKey('bottomLeft') && !named.containsKey('bottomRight')) {
           return $flutter_14.BorderRadiusGeometry.only();
         }
         if (named.containsKey('topLeft') && !named.containsKey('topRight') && !named.containsKey('bottomLeft') && !named.containsKey('bottomRight')) {
-          final topLeft = D4.getRequiredNamedArg<dynamic>(named, 'topLeft', 'BorderRadiusGeometry');
+          final topLeft = D4.getRequiredNamedArg<Radius>(named, 'topLeft', 'BorderRadiusGeometry');
           return $flutter_14.BorderRadiusGeometry.only(topLeft: topLeft);
         }
         if (!named.containsKey('topLeft') && named.containsKey('topRight') && !named.containsKey('bottomLeft') && !named.containsKey('bottomRight')) {
-          final topRight = D4.getRequiredNamedArg<dynamic>(named, 'topRight', 'BorderRadiusGeometry');
+          final topRight = D4.getRequiredNamedArg<Radius>(named, 'topRight', 'BorderRadiusGeometry');
           return $flutter_14.BorderRadiusGeometry.only(topRight: topRight);
         }
         if (named.containsKey('topLeft') && named.containsKey('topRight') && !named.containsKey('bottomLeft') && !named.containsKey('bottomRight')) {
-          final topLeft = D4.getRequiredNamedArg<dynamic>(named, 'topLeft', 'BorderRadiusGeometry');
-          final topRight = D4.getRequiredNamedArg<dynamic>(named, 'topRight', 'BorderRadiusGeometry');
+          final topLeft = D4.getRequiredNamedArg<Radius>(named, 'topLeft', 'BorderRadiusGeometry');
+          final topRight = D4.getRequiredNamedArg<Radius>(named, 'topRight', 'BorderRadiusGeometry');
           return $flutter_14.BorderRadiusGeometry.only(topLeft: topLeft, topRight: topRight);
         }
         if (!named.containsKey('topLeft') && !named.containsKey('topRight') && named.containsKey('bottomLeft') && !named.containsKey('bottomRight')) {
-          final bottomLeft = D4.getRequiredNamedArg<dynamic>(named, 'bottomLeft', 'BorderRadiusGeometry');
+          final bottomLeft = D4.getRequiredNamedArg<Radius>(named, 'bottomLeft', 'BorderRadiusGeometry');
           return $flutter_14.BorderRadiusGeometry.only(bottomLeft: bottomLeft);
         }
         if (named.containsKey('topLeft') && !named.containsKey('topRight') && named.containsKey('bottomLeft') && !named.containsKey('bottomRight')) {
-          final topLeft = D4.getRequiredNamedArg<dynamic>(named, 'topLeft', 'BorderRadiusGeometry');
-          final bottomLeft = D4.getRequiredNamedArg<dynamic>(named, 'bottomLeft', 'BorderRadiusGeometry');
+          final topLeft = D4.getRequiredNamedArg<Radius>(named, 'topLeft', 'BorderRadiusGeometry');
+          final bottomLeft = D4.getRequiredNamedArg<Radius>(named, 'bottomLeft', 'BorderRadiusGeometry');
           return $flutter_14.BorderRadiusGeometry.only(topLeft: topLeft, bottomLeft: bottomLeft);
         }
         if (!named.containsKey('topLeft') && named.containsKey('topRight') && named.containsKey('bottomLeft') && !named.containsKey('bottomRight')) {
-          final topRight = D4.getRequiredNamedArg<dynamic>(named, 'topRight', 'BorderRadiusGeometry');
-          final bottomLeft = D4.getRequiredNamedArg<dynamic>(named, 'bottomLeft', 'BorderRadiusGeometry');
+          final topRight = D4.getRequiredNamedArg<Radius>(named, 'topRight', 'BorderRadiusGeometry');
+          final bottomLeft = D4.getRequiredNamedArg<Radius>(named, 'bottomLeft', 'BorderRadiusGeometry');
           return $flutter_14.BorderRadiusGeometry.only(topRight: topRight, bottomLeft: bottomLeft);
         }
         if (named.containsKey('topLeft') && named.containsKey('topRight') && named.containsKey('bottomLeft') && !named.containsKey('bottomRight')) {
-          final topLeft = D4.getRequiredNamedArg<dynamic>(named, 'topLeft', 'BorderRadiusGeometry');
-          final topRight = D4.getRequiredNamedArg<dynamic>(named, 'topRight', 'BorderRadiusGeometry');
-          final bottomLeft = D4.getRequiredNamedArg<dynamic>(named, 'bottomLeft', 'BorderRadiusGeometry');
+          final topLeft = D4.getRequiredNamedArg<Radius>(named, 'topLeft', 'BorderRadiusGeometry');
+          final topRight = D4.getRequiredNamedArg<Radius>(named, 'topRight', 'BorderRadiusGeometry');
+          final bottomLeft = D4.getRequiredNamedArg<Radius>(named, 'bottomLeft', 'BorderRadiusGeometry');
           return $flutter_14.BorderRadiusGeometry.only(topLeft: topLeft, topRight: topRight, bottomLeft: bottomLeft);
         }
         if (!named.containsKey('topLeft') && !named.containsKey('topRight') && !named.containsKey('bottomLeft') && named.containsKey('bottomRight')) {
-          final bottomRight = D4.getRequiredNamedArg<dynamic>(named, 'bottomRight', 'BorderRadiusGeometry');
+          final bottomRight = D4.getRequiredNamedArg<Radius>(named, 'bottomRight', 'BorderRadiusGeometry');
           return $flutter_14.BorderRadiusGeometry.only(bottomRight: bottomRight);
         }
         if (named.containsKey('topLeft') && !named.containsKey('topRight') && !named.containsKey('bottomLeft') && named.containsKey('bottomRight')) {
-          final topLeft = D4.getRequiredNamedArg<dynamic>(named, 'topLeft', 'BorderRadiusGeometry');
-          final bottomRight = D4.getRequiredNamedArg<dynamic>(named, 'bottomRight', 'BorderRadiusGeometry');
+          final topLeft = D4.getRequiredNamedArg<Radius>(named, 'topLeft', 'BorderRadiusGeometry');
+          final bottomRight = D4.getRequiredNamedArg<Radius>(named, 'bottomRight', 'BorderRadiusGeometry');
           return $flutter_14.BorderRadiusGeometry.only(topLeft: topLeft, bottomRight: bottomRight);
         }
         if (!named.containsKey('topLeft') && named.containsKey('topRight') && !named.containsKey('bottomLeft') && named.containsKey('bottomRight')) {
-          final topRight = D4.getRequiredNamedArg<dynamic>(named, 'topRight', 'BorderRadiusGeometry');
-          final bottomRight = D4.getRequiredNamedArg<dynamic>(named, 'bottomRight', 'BorderRadiusGeometry');
+          final topRight = D4.getRequiredNamedArg<Radius>(named, 'topRight', 'BorderRadiusGeometry');
+          final bottomRight = D4.getRequiredNamedArg<Radius>(named, 'bottomRight', 'BorderRadiusGeometry');
           return $flutter_14.BorderRadiusGeometry.only(topRight: topRight, bottomRight: bottomRight);
         }
         if (named.containsKey('topLeft') && named.containsKey('topRight') && !named.containsKey('bottomLeft') && named.containsKey('bottomRight')) {
-          final topLeft = D4.getRequiredNamedArg<dynamic>(named, 'topLeft', 'BorderRadiusGeometry');
-          final topRight = D4.getRequiredNamedArg<dynamic>(named, 'topRight', 'BorderRadiusGeometry');
-          final bottomRight = D4.getRequiredNamedArg<dynamic>(named, 'bottomRight', 'BorderRadiusGeometry');
+          final topLeft = D4.getRequiredNamedArg<Radius>(named, 'topLeft', 'BorderRadiusGeometry');
+          final topRight = D4.getRequiredNamedArg<Radius>(named, 'topRight', 'BorderRadiusGeometry');
+          final bottomRight = D4.getRequiredNamedArg<Radius>(named, 'bottomRight', 'BorderRadiusGeometry');
           return $flutter_14.BorderRadiusGeometry.only(topLeft: topLeft, topRight: topRight, bottomRight: bottomRight);
         }
         if (!named.containsKey('topLeft') && !named.containsKey('topRight') && named.containsKey('bottomLeft') && named.containsKey('bottomRight')) {
-          final bottomLeft = D4.getRequiredNamedArg<dynamic>(named, 'bottomLeft', 'BorderRadiusGeometry');
-          final bottomRight = D4.getRequiredNamedArg<dynamic>(named, 'bottomRight', 'BorderRadiusGeometry');
+          final bottomLeft = D4.getRequiredNamedArg<Radius>(named, 'bottomLeft', 'BorderRadiusGeometry');
+          final bottomRight = D4.getRequiredNamedArg<Radius>(named, 'bottomRight', 'BorderRadiusGeometry');
           return $flutter_14.BorderRadiusGeometry.only(bottomLeft: bottomLeft, bottomRight: bottomRight);
         }
         if (named.containsKey('topLeft') && !named.containsKey('topRight') && named.containsKey('bottomLeft') && named.containsKey('bottomRight')) {
-          final topLeft = D4.getRequiredNamedArg<dynamic>(named, 'topLeft', 'BorderRadiusGeometry');
-          final bottomLeft = D4.getRequiredNamedArg<dynamic>(named, 'bottomLeft', 'BorderRadiusGeometry');
-          final bottomRight = D4.getRequiredNamedArg<dynamic>(named, 'bottomRight', 'BorderRadiusGeometry');
+          final topLeft = D4.getRequiredNamedArg<Radius>(named, 'topLeft', 'BorderRadiusGeometry');
+          final bottomLeft = D4.getRequiredNamedArg<Radius>(named, 'bottomLeft', 'BorderRadiusGeometry');
+          final bottomRight = D4.getRequiredNamedArg<Radius>(named, 'bottomRight', 'BorderRadiusGeometry');
           return $flutter_14.BorderRadiusGeometry.only(topLeft: topLeft, bottomLeft: bottomLeft, bottomRight: bottomRight);
         }
         if (!named.containsKey('topLeft') && named.containsKey('topRight') && named.containsKey('bottomLeft') && named.containsKey('bottomRight')) {
-          final topRight = D4.getRequiredNamedArg<dynamic>(named, 'topRight', 'BorderRadiusGeometry');
-          final bottomLeft = D4.getRequiredNamedArg<dynamic>(named, 'bottomLeft', 'BorderRadiusGeometry');
-          final bottomRight = D4.getRequiredNamedArg<dynamic>(named, 'bottomRight', 'BorderRadiusGeometry');
+          final topRight = D4.getRequiredNamedArg<Radius>(named, 'topRight', 'BorderRadiusGeometry');
+          final bottomLeft = D4.getRequiredNamedArg<Radius>(named, 'bottomLeft', 'BorderRadiusGeometry');
+          final bottomRight = D4.getRequiredNamedArg<Radius>(named, 'bottomRight', 'BorderRadiusGeometry');
           return $flutter_14.BorderRadiusGeometry.only(topRight: topRight, bottomLeft: bottomLeft, bottomRight: bottomRight);
         }
         if (named.containsKey('topLeft') && named.containsKey('topRight') && named.containsKey('bottomLeft') && named.containsKey('bottomRight')) {
-          final topLeft = D4.getRequiredNamedArg<dynamic>(named, 'topLeft', 'BorderRadiusGeometry');
-          final topRight = D4.getRequiredNamedArg<dynamic>(named, 'topRight', 'BorderRadiusGeometry');
-          final bottomLeft = D4.getRequiredNamedArg<dynamic>(named, 'bottomLeft', 'BorderRadiusGeometry');
-          final bottomRight = D4.getRequiredNamedArg<dynamic>(named, 'bottomRight', 'BorderRadiusGeometry');
+          final topLeft = D4.getRequiredNamedArg<Radius>(named, 'topLeft', 'BorderRadiusGeometry');
+          final topRight = D4.getRequiredNamedArg<Radius>(named, 'topRight', 'BorderRadiusGeometry');
+          final bottomLeft = D4.getRequiredNamedArg<Radius>(named, 'bottomLeft', 'BorderRadiusGeometry');
+          final bottomRight = D4.getRequiredNamedArg<Radius>(named, 'bottomRight', 'BorderRadiusGeometry');
           return $flutter_14.BorderRadiusGeometry.only(topLeft: topLeft, topRight: topRight, bottomLeft: bottomLeft, bottomRight: bottomRight);
         }
         throw StateError('Unreachable: all named parameter combinations should be covered');
@@ -2983,80 +2832,80 @@ BridgedClass _createBorderRadiusGeometryBridge() {
           return $flutter_14.BorderRadiusGeometry.directional();
         }
         if (named.containsKey('topStart') && !named.containsKey('topEnd') && !named.containsKey('bottomStart') && !named.containsKey('bottomEnd')) {
-          final topStart = D4.getRequiredNamedArg<dynamic>(named, 'topStart', 'BorderRadiusGeometry');
+          final topStart = D4.getRequiredNamedArg<Radius>(named, 'topStart', 'BorderRadiusGeometry');
           return $flutter_14.BorderRadiusGeometry.directional(topStart: topStart);
         }
         if (!named.containsKey('topStart') && named.containsKey('topEnd') && !named.containsKey('bottomStart') && !named.containsKey('bottomEnd')) {
-          final topEnd = D4.getRequiredNamedArg<dynamic>(named, 'topEnd', 'BorderRadiusGeometry');
+          final topEnd = D4.getRequiredNamedArg<Radius>(named, 'topEnd', 'BorderRadiusGeometry');
           return $flutter_14.BorderRadiusGeometry.directional(topEnd: topEnd);
         }
         if (named.containsKey('topStart') && named.containsKey('topEnd') && !named.containsKey('bottomStart') && !named.containsKey('bottomEnd')) {
-          final topStart = D4.getRequiredNamedArg<dynamic>(named, 'topStart', 'BorderRadiusGeometry');
-          final topEnd = D4.getRequiredNamedArg<dynamic>(named, 'topEnd', 'BorderRadiusGeometry');
+          final topStart = D4.getRequiredNamedArg<Radius>(named, 'topStart', 'BorderRadiusGeometry');
+          final topEnd = D4.getRequiredNamedArg<Radius>(named, 'topEnd', 'BorderRadiusGeometry');
           return $flutter_14.BorderRadiusGeometry.directional(topStart: topStart, topEnd: topEnd);
         }
         if (!named.containsKey('topStart') && !named.containsKey('topEnd') && named.containsKey('bottomStart') && !named.containsKey('bottomEnd')) {
-          final bottomStart = D4.getRequiredNamedArg<dynamic>(named, 'bottomStart', 'BorderRadiusGeometry');
+          final bottomStart = D4.getRequiredNamedArg<Radius>(named, 'bottomStart', 'BorderRadiusGeometry');
           return $flutter_14.BorderRadiusGeometry.directional(bottomStart: bottomStart);
         }
         if (named.containsKey('topStart') && !named.containsKey('topEnd') && named.containsKey('bottomStart') && !named.containsKey('bottomEnd')) {
-          final topStart = D4.getRequiredNamedArg<dynamic>(named, 'topStart', 'BorderRadiusGeometry');
-          final bottomStart = D4.getRequiredNamedArg<dynamic>(named, 'bottomStart', 'BorderRadiusGeometry');
+          final topStart = D4.getRequiredNamedArg<Radius>(named, 'topStart', 'BorderRadiusGeometry');
+          final bottomStart = D4.getRequiredNamedArg<Radius>(named, 'bottomStart', 'BorderRadiusGeometry');
           return $flutter_14.BorderRadiusGeometry.directional(topStart: topStart, bottomStart: bottomStart);
         }
         if (!named.containsKey('topStart') && named.containsKey('topEnd') && named.containsKey('bottomStart') && !named.containsKey('bottomEnd')) {
-          final topEnd = D4.getRequiredNamedArg<dynamic>(named, 'topEnd', 'BorderRadiusGeometry');
-          final bottomStart = D4.getRequiredNamedArg<dynamic>(named, 'bottomStart', 'BorderRadiusGeometry');
+          final topEnd = D4.getRequiredNamedArg<Radius>(named, 'topEnd', 'BorderRadiusGeometry');
+          final bottomStart = D4.getRequiredNamedArg<Radius>(named, 'bottomStart', 'BorderRadiusGeometry');
           return $flutter_14.BorderRadiusGeometry.directional(topEnd: topEnd, bottomStart: bottomStart);
         }
         if (named.containsKey('topStart') && named.containsKey('topEnd') && named.containsKey('bottomStart') && !named.containsKey('bottomEnd')) {
-          final topStart = D4.getRequiredNamedArg<dynamic>(named, 'topStart', 'BorderRadiusGeometry');
-          final topEnd = D4.getRequiredNamedArg<dynamic>(named, 'topEnd', 'BorderRadiusGeometry');
-          final bottomStart = D4.getRequiredNamedArg<dynamic>(named, 'bottomStart', 'BorderRadiusGeometry');
+          final topStart = D4.getRequiredNamedArg<Radius>(named, 'topStart', 'BorderRadiusGeometry');
+          final topEnd = D4.getRequiredNamedArg<Radius>(named, 'topEnd', 'BorderRadiusGeometry');
+          final bottomStart = D4.getRequiredNamedArg<Radius>(named, 'bottomStart', 'BorderRadiusGeometry');
           return $flutter_14.BorderRadiusGeometry.directional(topStart: topStart, topEnd: topEnd, bottomStart: bottomStart);
         }
         if (!named.containsKey('topStart') && !named.containsKey('topEnd') && !named.containsKey('bottomStart') && named.containsKey('bottomEnd')) {
-          final bottomEnd = D4.getRequiredNamedArg<dynamic>(named, 'bottomEnd', 'BorderRadiusGeometry');
+          final bottomEnd = D4.getRequiredNamedArg<Radius>(named, 'bottomEnd', 'BorderRadiusGeometry');
           return $flutter_14.BorderRadiusGeometry.directional(bottomEnd: bottomEnd);
         }
         if (named.containsKey('topStart') && !named.containsKey('topEnd') && !named.containsKey('bottomStart') && named.containsKey('bottomEnd')) {
-          final topStart = D4.getRequiredNamedArg<dynamic>(named, 'topStart', 'BorderRadiusGeometry');
-          final bottomEnd = D4.getRequiredNamedArg<dynamic>(named, 'bottomEnd', 'BorderRadiusGeometry');
+          final topStart = D4.getRequiredNamedArg<Radius>(named, 'topStart', 'BorderRadiusGeometry');
+          final bottomEnd = D4.getRequiredNamedArg<Radius>(named, 'bottomEnd', 'BorderRadiusGeometry');
           return $flutter_14.BorderRadiusGeometry.directional(topStart: topStart, bottomEnd: bottomEnd);
         }
         if (!named.containsKey('topStart') && named.containsKey('topEnd') && !named.containsKey('bottomStart') && named.containsKey('bottomEnd')) {
-          final topEnd = D4.getRequiredNamedArg<dynamic>(named, 'topEnd', 'BorderRadiusGeometry');
-          final bottomEnd = D4.getRequiredNamedArg<dynamic>(named, 'bottomEnd', 'BorderRadiusGeometry');
+          final topEnd = D4.getRequiredNamedArg<Radius>(named, 'topEnd', 'BorderRadiusGeometry');
+          final bottomEnd = D4.getRequiredNamedArg<Radius>(named, 'bottomEnd', 'BorderRadiusGeometry');
           return $flutter_14.BorderRadiusGeometry.directional(topEnd: topEnd, bottomEnd: bottomEnd);
         }
         if (named.containsKey('topStart') && named.containsKey('topEnd') && !named.containsKey('bottomStart') && named.containsKey('bottomEnd')) {
-          final topStart = D4.getRequiredNamedArg<dynamic>(named, 'topStart', 'BorderRadiusGeometry');
-          final topEnd = D4.getRequiredNamedArg<dynamic>(named, 'topEnd', 'BorderRadiusGeometry');
-          final bottomEnd = D4.getRequiredNamedArg<dynamic>(named, 'bottomEnd', 'BorderRadiusGeometry');
+          final topStart = D4.getRequiredNamedArg<Radius>(named, 'topStart', 'BorderRadiusGeometry');
+          final topEnd = D4.getRequiredNamedArg<Radius>(named, 'topEnd', 'BorderRadiusGeometry');
+          final bottomEnd = D4.getRequiredNamedArg<Radius>(named, 'bottomEnd', 'BorderRadiusGeometry');
           return $flutter_14.BorderRadiusGeometry.directional(topStart: topStart, topEnd: topEnd, bottomEnd: bottomEnd);
         }
         if (!named.containsKey('topStart') && !named.containsKey('topEnd') && named.containsKey('bottomStart') && named.containsKey('bottomEnd')) {
-          final bottomStart = D4.getRequiredNamedArg<dynamic>(named, 'bottomStart', 'BorderRadiusGeometry');
-          final bottomEnd = D4.getRequiredNamedArg<dynamic>(named, 'bottomEnd', 'BorderRadiusGeometry');
+          final bottomStart = D4.getRequiredNamedArg<Radius>(named, 'bottomStart', 'BorderRadiusGeometry');
+          final bottomEnd = D4.getRequiredNamedArg<Radius>(named, 'bottomEnd', 'BorderRadiusGeometry');
           return $flutter_14.BorderRadiusGeometry.directional(bottomStart: bottomStart, bottomEnd: bottomEnd);
         }
         if (named.containsKey('topStart') && !named.containsKey('topEnd') && named.containsKey('bottomStart') && named.containsKey('bottomEnd')) {
-          final topStart = D4.getRequiredNamedArg<dynamic>(named, 'topStart', 'BorderRadiusGeometry');
-          final bottomStart = D4.getRequiredNamedArg<dynamic>(named, 'bottomStart', 'BorderRadiusGeometry');
-          final bottomEnd = D4.getRequiredNamedArg<dynamic>(named, 'bottomEnd', 'BorderRadiusGeometry');
+          final topStart = D4.getRequiredNamedArg<Radius>(named, 'topStart', 'BorderRadiusGeometry');
+          final bottomStart = D4.getRequiredNamedArg<Radius>(named, 'bottomStart', 'BorderRadiusGeometry');
+          final bottomEnd = D4.getRequiredNamedArg<Radius>(named, 'bottomEnd', 'BorderRadiusGeometry');
           return $flutter_14.BorderRadiusGeometry.directional(topStart: topStart, bottomStart: bottomStart, bottomEnd: bottomEnd);
         }
         if (!named.containsKey('topStart') && named.containsKey('topEnd') && named.containsKey('bottomStart') && named.containsKey('bottomEnd')) {
-          final topEnd = D4.getRequiredNamedArg<dynamic>(named, 'topEnd', 'BorderRadiusGeometry');
-          final bottomStart = D4.getRequiredNamedArg<dynamic>(named, 'bottomStart', 'BorderRadiusGeometry');
-          final bottomEnd = D4.getRequiredNamedArg<dynamic>(named, 'bottomEnd', 'BorderRadiusGeometry');
+          final topEnd = D4.getRequiredNamedArg<Radius>(named, 'topEnd', 'BorderRadiusGeometry');
+          final bottomStart = D4.getRequiredNamedArg<Radius>(named, 'bottomStart', 'BorderRadiusGeometry');
+          final bottomEnd = D4.getRequiredNamedArg<Radius>(named, 'bottomEnd', 'BorderRadiusGeometry');
           return $flutter_14.BorderRadiusGeometry.directional(topEnd: topEnd, bottomStart: bottomStart, bottomEnd: bottomEnd);
         }
         if (named.containsKey('topStart') && named.containsKey('topEnd') && named.containsKey('bottomStart') && named.containsKey('bottomEnd')) {
-          final topStart = D4.getRequiredNamedArg<dynamic>(named, 'topStart', 'BorderRadiusGeometry');
-          final topEnd = D4.getRequiredNamedArg<dynamic>(named, 'topEnd', 'BorderRadiusGeometry');
-          final bottomStart = D4.getRequiredNamedArg<dynamic>(named, 'bottomStart', 'BorderRadiusGeometry');
-          final bottomEnd = D4.getRequiredNamedArg<dynamic>(named, 'bottomEnd', 'BorderRadiusGeometry');
+          final topStart = D4.getRequiredNamedArg<Radius>(named, 'topStart', 'BorderRadiusGeometry');
+          final topEnd = D4.getRequiredNamedArg<Radius>(named, 'topEnd', 'BorderRadiusGeometry');
+          final bottomStart = D4.getRequiredNamedArg<Radius>(named, 'bottomStart', 'BorderRadiusGeometry');
+          final bottomEnd = D4.getRequiredNamedArg<Radius>(named, 'bottomEnd', 'BorderRadiusGeometry');
           return $flutter_14.BorderRadiusGeometry.directional(topStart: topStart, topEnd: topEnd, bottomStart: bottomStart, bottomEnd: bottomEnd);
         }
         throw StateError('Unreachable: all named parameter combinations should be covered');
@@ -3066,16 +2915,16 @@ BridgedClass _createBorderRadiusGeometryBridge() {
           return $flutter_14.BorderRadiusGeometry.vertical();
         }
         if (named.containsKey('top') && !named.containsKey('bottom')) {
-          final top = D4.getRequiredNamedArg<dynamic>(named, 'top', 'BorderRadiusGeometry');
+          final top = D4.getRequiredNamedArg<Radius>(named, 'top', 'BorderRadiusGeometry');
           return $flutter_14.BorderRadiusGeometry.vertical(top: top);
         }
         if (!named.containsKey('top') && named.containsKey('bottom')) {
-          final bottom = D4.getRequiredNamedArg<dynamic>(named, 'bottom', 'BorderRadiusGeometry');
+          final bottom = D4.getRequiredNamedArg<Radius>(named, 'bottom', 'BorderRadiusGeometry');
           return $flutter_14.BorderRadiusGeometry.vertical(bottom: bottom);
         }
         if (named.containsKey('top') && named.containsKey('bottom')) {
-          final top = D4.getRequiredNamedArg<dynamic>(named, 'top', 'BorderRadiusGeometry');
-          final bottom = D4.getRequiredNamedArg<dynamic>(named, 'bottom', 'BorderRadiusGeometry');
+          final top = D4.getRequiredNamedArg<Radius>(named, 'top', 'BorderRadiusGeometry');
+          final bottom = D4.getRequiredNamedArg<Radius>(named, 'bottom', 'BorderRadiusGeometry');
           return $flutter_14.BorderRadiusGeometry.vertical(top: top, bottom: bottom);
         }
         throw StateError('Unreachable: all named parameter combinations should be covered');
@@ -3100,7 +2949,7 @@ BridgedClass _createBorderRadiusGeometryBridge() {
       'resolve': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_14.BorderRadiusGeometry>(target, 'BorderRadiusGeometry');
         D4.requireMinArgs(positional, 1, 'resolve');
-        final direction = D4.getRequiredArg<dynamic>(positional, 0, 'direction', 'resolve');
+        final direction = D4.getRequiredArg<TextDirection?>(positional, 0, 'direction', 'resolve');
         return t.resolve(direction);
       },
       'toString': (visitor, target, positional, named, typeArgs) {
@@ -3152,17 +3001,17 @@ BridgedClass _createBorderRadiusGeometryBridge() {
       },
     },
     constructorSignatures: {
-      'all': 'const factory BorderRadiusGeometry.all(InvalidType radius)',
+      'all': 'const factory BorderRadiusGeometry.all(Radius radius)',
       'circular': 'factory BorderRadiusGeometry.circular(double radius)',
-      'horizontal': 'factory BorderRadiusGeometry.horizontal({InvalidType left, InvalidType right, InvalidType start, InvalidType end})',
-      'only': 'const factory BorderRadiusGeometry.only({InvalidType topLeft, InvalidType topRight, InvalidType bottomLeft, InvalidType bottomRight})',
-      'directional': 'const factory BorderRadiusGeometry.directional({InvalidType topStart, InvalidType topEnd, InvalidType bottomStart, InvalidType bottomEnd})',
-      'vertical': 'const factory BorderRadiusGeometry.vertical({InvalidType top, InvalidType bottom})',
+      'horizontal': 'factory BorderRadiusGeometry.horizontal({Radius? left, Radius? right, Radius? start, Radius? end})',
+      'only': 'const factory BorderRadiusGeometry.only({Radius topLeft, Radius topRight, Radius bottomLeft, Radius bottomRight})',
+      'directional': 'const factory BorderRadiusGeometry.directional({Radius topStart, Radius topEnd, Radius bottomStart, Radius bottomEnd})',
+      'vertical': 'const factory BorderRadiusGeometry.vertical({Radius top, Radius bottom})',
     },
     methodSignatures: {
       'subtract': 'BorderRadiusGeometry subtract(BorderRadiusGeometry other)',
       'add': 'BorderRadiusGeometry add(BorderRadiusGeometry other)',
-      'resolve': 'BorderRadius resolve(InvalidType direction)',
+      'resolve': 'BorderRadius resolve(TextDirection? direction)',
       'toString': 'String toString()',
     },
     getterSignatures: {
@@ -3190,7 +3039,7 @@ BridgedClass _createBorderRadiusBridge() {
     constructors: {
       'all': (visitor, positional, named) {
         D4.requireMinArgs(positional, 1, 'BorderRadius');
-        final radius = D4.getRequiredArg<dynamic>(positional, 0, 'radius', 'BorderRadius');
+        final radius = D4.getRequiredArg<Radius>(positional, 0, 'radius', 'BorderRadius');
         return $flutter_14.BorderRadius.all(radius);
       },
       'circular': (visitor, positional, named) {
@@ -3199,125 +3048,21 @@ BridgedClass _createBorderRadiusBridge() {
         return $flutter_14.BorderRadius.circular(radius);
       },
       'vertical': (visitor, positional, named) {
-        if (!named.containsKey('top') && !named.containsKey('bottom')) {
-          return $flutter_14.BorderRadius.vertical();
-        }
-        if (named.containsKey('top') && !named.containsKey('bottom')) {
-          final top = D4.getRequiredNamedArg<dynamic>(named, 'top', 'BorderRadius');
-          return $flutter_14.BorderRadius.vertical(top: top);
-        }
-        if (!named.containsKey('top') && named.containsKey('bottom')) {
-          final bottom = D4.getRequiredNamedArg<dynamic>(named, 'bottom', 'BorderRadius');
-          return $flutter_14.BorderRadius.vertical(bottom: bottom);
-        }
-        if (named.containsKey('top') && named.containsKey('bottom')) {
-          final top = D4.getRequiredNamedArg<dynamic>(named, 'top', 'BorderRadius');
-          final bottom = D4.getRequiredNamedArg<dynamic>(named, 'bottom', 'BorderRadius');
-          return $flutter_14.BorderRadius.vertical(top: top, bottom: bottom);
-        }
-        throw StateError('Unreachable: all named parameter combinations should be covered');
+        final top = D4.getNamedArgWithDefault<Radius>(named, 'top', $dart_ui.Radius.zero);
+        final bottom = D4.getNamedArgWithDefault<Radius>(named, 'bottom', $dart_ui.Radius.zero);
+        return $flutter_14.BorderRadius.vertical(top: top, bottom: bottom);
       },
       'horizontal': (visitor, positional, named) {
-        if (!named.containsKey('left') && !named.containsKey('right')) {
-          return $flutter_14.BorderRadius.horizontal();
-        }
-        if (named.containsKey('left') && !named.containsKey('right')) {
-          final left = D4.getRequiredNamedArg<dynamic>(named, 'left', 'BorderRadius');
-          return $flutter_14.BorderRadius.horizontal(left: left);
-        }
-        if (!named.containsKey('left') && named.containsKey('right')) {
-          final right = D4.getRequiredNamedArg<dynamic>(named, 'right', 'BorderRadius');
-          return $flutter_14.BorderRadius.horizontal(right: right);
-        }
-        if (named.containsKey('left') && named.containsKey('right')) {
-          final left = D4.getRequiredNamedArg<dynamic>(named, 'left', 'BorderRadius');
-          final right = D4.getRequiredNamedArg<dynamic>(named, 'right', 'BorderRadius');
-          return $flutter_14.BorderRadius.horizontal(left: left, right: right);
-        }
-        throw StateError('Unreachable: all named parameter combinations should be covered');
+        final left = D4.getNamedArgWithDefault<Radius>(named, 'left', $dart_ui.Radius.zero);
+        final right = D4.getNamedArgWithDefault<Radius>(named, 'right', $dart_ui.Radius.zero);
+        return $flutter_14.BorderRadius.horizontal(left: left, right: right);
       },
       'only': (visitor, positional, named) {
-        if (!named.containsKey('topLeft') && !named.containsKey('topRight') && !named.containsKey('bottomLeft') && !named.containsKey('bottomRight')) {
-          return $flutter_14.BorderRadius.only();
-        }
-        if (named.containsKey('topLeft') && !named.containsKey('topRight') && !named.containsKey('bottomLeft') && !named.containsKey('bottomRight')) {
-          final topLeft = D4.getRequiredNamedArg<dynamic>(named, 'topLeft', 'BorderRadius');
-          return $flutter_14.BorderRadius.only(topLeft: topLeft);
-        }
-        if (!named.containsKey('topLeft') && named.containsKey('topRight') && !named.containsKey('bottomLeft') && !named.containsKey('bottomRight')) {
-          final topRight = D4.getRequiredNamedArg<dynamic>(named, 'topRight', 'BorderRadius');
-          return $flutter_14.BorderRadius.only(topRight: topRight);
-        }
-        if (named.containsKey('topLeft') && named.containsKey('topRight') && !named.containsKey('bottomLeft') && !named.containsKey('bottomRight')) {
-          final topLeft = D4.getRequiredNamedArg<dynamic>(named, 'topLeft', 'BorderRadius');
-          final topRight = D4.getRequiredNamedArg<dynamic>(named, 'topRight', 'BorderRadius');
-          return $flutter_14.BorderRadius.only(topLeft: topLeft, topRight: topRight);
-        }
-        if (!named.containsKey('topLeft') && !named.containsKey('topRight') && named.containsKey('bottomLeft') && !named.containsKey('bottomRight')) {
-          final bottomLeft = D4.getRequiredNamedArg<dynamic>(named, 'bottomLeft', 'BorderRadius');
-          return $flutter_14.BorderRadius.only(bottomLeft: bottomLeft);
-        }
-        if (named.containsKey('topLeft') && !named.containsKey('topRight') && named.containsKey('bottomLeft') && !named.containsKey('bottomRight')) {
-          final topLeft = D4.getRequiredNamedArg<dynamic>(named, 'topLeft', 'BorderRadius');
-          final bottomLeft = D4.getRequiredNamedArg<dynamic>(named, 'bottomLeft', 'BorderRadius');
-          return $flutter_14.BorderRadius.only(topLeft: topLeft, bottomLeft: bottomLeft);
-        }
-        if (!named.containsKey('topLeft') && named.containsKey('topRight') && named.containsKey('bottomLeft') && !named.containsKey('bottomRight')) {
-          final topRight = D4.getRequiredNamedArg<dynamic>(named, 'topRight', 'BorderRadius');
-          final bottomLeft = D4.getRequiredNamedArg<dynamic>(named, 'bottomLeft', 'BorderRadius');
-          return $flutter_14.BorderRadius.only(topRight: topRight, bottomLeft: bottomLeft);
-        }
-        if (named.containsKey('topLeft') && named.containsKey('topRight') && named.containsKey('bottomLeft') && !named.containsKey('bottomRight')) {
-          final topLeft = D4.getRequiredNamedArg<dynamic>(named, 'topLeft', 'BorderRadius');
-          final topRight = D4.getRequiredNamedArg<dynamic>(named, 'topRight', 'BorderRadius');
-          final bottomLeft = D4.getRequiredNamedArg<dynamic>(named, 'bottomLeft', 'BorderRadius');
-          return $flutter_14.BorderRadius.only(topLeft: topLeft, topRight: topRight, bottomLeft: bottomLeft);
-        }
-        if (!named.containsKey('topLeft') && !named.containsKey('topRight') && !named.containsKey('bottomLeft') && named.containsKey('bottomRight')) {
-          final bottomRight = D4.getRequiredNamedArg<dynamic>(named, 'bottomRight', 'BorderRadius');
-          return $flutter_14.BorderRadius.only(bottomRight: bottomRight);
-        }
-        if (named.containsKey('topLeft') && !named.containsKey('topRight') && !named.containsKey('bottomLeft') && named.containsKey('bottomRight')) {
-          final topLeft = D4.getRequiredNamedArg<dynamic>(named, 'topLeft', 'BorderRadius');
-          final bottomRight = D4.getRequiredNamedArg<dynamic>(named, 'bottomRight', 'BorderRadius');
-          return $flutter_14.BorderRadius.only(topLeft: topLeft, bottomRight: bottomRight);
-        }
-        if (!named.containsKey('topLeft') && named.containsKey('topRight') && !named.containsKey('bottomLeft') && named.containsKey('bottomRight')) {
-          final topRight = D4.getRequiredNamedArg<dynamic>(named, 'topRight', 'BorderRadius');
-          final bottomRight = D4.getRequiredNamedArg<dynamic>(named, 'bottomRight', 'BorderRadius');
-          return $flutter_14.BorderRadius.only(topRight: topRight, bottomRight: bottomRight);
-        }
-        if (named.containsKey('topLeft') && named.containsKey('topRight') && !named.containsKey('bottomLeft') && named.containsKey('bottomRight')) {
-          final topLeft = D4.getRequiredNamedArg<dynamic>(named, 'topLeft', 'BorderRadius');
-          final topRight = D4.getRequiredNamedArg<dynamic>(named, 'topRight', 'BorderRadius');
-          final bottomRight = D4.getRequiredNamedArg<dynamic>(named, 'bottomRight', 'BorderRadius');
-          return $flutter_14.BorderRadius.only(topLeft: topLeft, topRight: topRight, bottomRight: bottomRight);
-        }
-        if (!named.containsKey('topLeft') && !named.containsKey('topRight') && named.containsKey('bottomLeft') && named.containsKey('bottomRight')) {
-          final bottomLeft = D4.getRequiredNamedArg<dynamic>(named, 'bottomLeft', 'BorderRadius');
-          final bottomRight = D4.getRequiredNamedArg<dynamic>(named, 'bottomRight', 'BorderRadius');
-          return $flutter_14.BorderRadius.only(bottomLeft: bottomLeft, bottomRight: bottomRight);
-        }
-        if (named.containsKey('topLeft') && !named.containsKey('topRight') && named.containsKey('bottomLeft') && named.containsKey('bottomRight')) {
-          final topLeft = D4.getRequiredNamedArg<dynamic>(named, 'topLeft', 'BorderRadius');
-          final bottomLeft = D4.getRequiredNamedArg<dynamic>(named, 'bottomLeft', 'BorderRadius');
-          final bottomRight = D4.getRequiredNamedArg<dynamic>(named, 'bottomRight', 'BorderRadius');
-          return $flutter_14.BorderRadius.only(topLeft: topLeft, bottomLeft: bottomLeft, bottomRight: bottomRight);
-        }
-        if (!named.containsKey('topLeft') && named.containsKey('topRight') && named.containsKey('bottomLeft') && named.containsKey('bottomRight')) {
-          final topRight = D4.getRequiredNamedArg<dynamic>(named, 'topRight', 'BorderRadius');
-          final bottomLeft = D4.getRequiredNamedArg<dynamic>(named, 'bottomLeft', 'BorderRadius');
-          final bottomRight = D4.getRequiredNamedArg<dynamic>(named, 'bottomRight', 'BorderRadius');
-          return $flutter_14.BorderRadius.only(topRight: topRight, bottomLeft: bottomLeft, bottomRight: bottomRight);
-        }
-        if (named.containsKey('topLeft') && named.containsKey('topRight') && named.containsKey('bottomLeft') && named.containsKey('bottomRight')) {
-          final topLeft = D4.getRequiredNamedArg<dynamic>(named, 'topLeft', 'BorderRadius');
-          final topRight = D4.getRequiredNamedArg<dynamic>(named, 'topRight', 'BorderRadius');
-          final bottomLeft = D4.getRequiredNamedArg<dynamic>(named, 'bottomLeft', 'BorderRadius');
-          final bottomRight = D4.getRequiredNamedArg<dynamic>(named, 'bottomRight', 'BorderRadius');
-          return $flutter_14.BorderRadius.only(topLeft: topLeft, topRight: topRight, bottomLeft: bottomLeft, bottomRight: bottomRight);
-        }
-        throw StateError('Unreachable: all named parameter combinations should be covered');
+        final topLeft = D4.getNamedArgWithDefault<Radius>(named, 'topLeft', $dart_ui.Radius.zero);
+        final topRight = D4.getNamedArgWithDefault<Radius>(named, 'topRight', $dart_ui.Radius.zero);
+        final bottomLeft = D4.getNamedArgWithDefault<Radius>(named, 'bottomLeft', $dart_ui.Radius.zero);
+        final bottomRight = D4.getNamedArgWithDefault<Radius>(named, 'bottomRight', $dart_ui.Radius.zero);
+        return $flutter_14.BorderRadius.only(topLeft: topLeft, topRight: topRight, bottomLeft: bottomLeft, bottomRight: bottomRight);
       },
     },
     getters: {
@@ -3343,7 +3088,7 @@ BridgedClass _createBorderRadiusBridge() {
       'resolve': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_14.BorderRadius>(target, 'BorderRadius');
         D4.requireMinArgs(positional, 1, 'resolve');
-        final direction = D4.getRequiredArg<dynamic>(positional, 0, 'direction', 'resolve');
+        final direction = D4.getRequiredArg<TextDirection?>(positional, 0, 'direction', 'resolve');
         return t.resolve(direction);
       },
       'toString': (visitor, target, positional, named, typeArgs) {
@@ -3352,98 +3097,22 @@ BridgedClass _createBorderRadiusBridge() {
       },
       'copyWith': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_14.BorderRadius>(target, 'BorderRadius');
-        if (!named.containsKey('topLeft') && !named.containsKey('topRight') && !named.containsKey('bottomLeft') && !named.containsKey('bottomRight')) {
-          return t.copyWith();
-        }
-        if (named.containsKey('topLeft') && !named.containsKey('topRight') && !named.containsKey('bottomLeft') && !named.containsKey('bottomRight')) {
-          final topLeft = D4.getRequiredNamedArg<dynamic>(named, 'topLeft', 'copyWith');
-          return t.copyWith(topLeft: topLeft);
-        }
-        if (!named.containsKey('topLeft') && named.containsKey('topRight') && !named.containsKey('bottomLeft') && !named.containsKey('bottomRight')) {
-          final topRight = D4.getRequiredNamedArg<dynamic>(named, 'topRight', 'copyWith');
-          return t.copyWith(topRight: topRight);
-        }
-        if (named.containsKey('topLeft') && named.containsKey('topRight') && !named.containsKey('bottomLeft') && !named.containsKey('bottomRight')) {
-          final topLeft = D4.getRequiredNamedArg<dynamic>(named, 'topLeft', 'copyWith');
-          final topRight = D4.getRequiredNamedArg<dynamic>(named, 'topRight', 'copyWith');
-          return t.copyWith(topLeft: topLeft, topRight: topRight);
-        }
-        if (!named.containsKey('topLeft') && !named.containsKey('topRight') && named.containsKey('bottomLeft') && !named.containsKey('bottomRight')) {
-          final bottomLeft = D4.getRequiredNamedArg<dynamic>(named, 'bottomLeft', 'copyWith');
-          return t.copyWith(bottomLeft: bottomLeft);
-        }
-        if (named.containsKey('topLeft') && !named.containsKey('topRight') && named.containsKey('bottomLeft') && !named.containsKey('bottomRight')) {
-          final topLeft = D4.getRequiredNamedArg<dynamic>(named, 'topLeft', 'copyWith');
-          final bottomLeft = D4.getRequiredNamedArg<dynamic>(named, 'bottomLeft', 'copyWith');
-          return t.copyWith(topLeft: topLeft, bottomLeft: bottomLeft);
-        }
-        if (!named.containsKey('topLeft') && named.containsKey('topRight') && named.containsKey('bottomLeft') && !named.containsKey('bottomRight')) {
-          final topRight = D4.getRequiredNamedArg<dynamic>(named, 'topRight', 'copyWith');
-          final bottomLeft = D4.getRequiredNamedArg<dynamic>(named, 'bottomLeft', 'copyWith');
-          return t.copyWith(topRight: topRight, bottomLeft: bottomLeft);
-        }
-        if (named.containsKey('topLeft') && named.containsKey('topRight') && named.containsKey('bottomLeft') && !named.containsKey('bottomRight')) {
-          final topLeft = D4.getRequiredNamedArg<dynamic>(named, 'topLeft', 'copyWith');
-          final topRight = D4.getRequiredNamedArg<dynamic>(named, 'topRight', 'copyWith');
-          final bottomLeft = D4.getRequiredNamedArg<dynamic>(named, 'bottomLeft', 'copyWith');
-          return t.copyWith(topLeft: topLeft, topRight: topRight, bottomLeft: bottomLeft);
-        }
-        if (!named.containsKey('topLeft') && !named.containsKey('topRight') && !named.containsKey('bottomLeft') && named.containsKey('bottomRight')) {
-          final bottomRight = D4.getRequiredNamedArg<dynamic>(named, 'bottomRight', 'copyWith');
-          return t.copyWith(bottomRight: bottomRight);
-        }
-        if (named.containsKey('topLeft') && !named.containsKey('topRight') && !named.containsKey('bottomLeft') && named.containsKey('bottomRight')) {
-          final topLeft = D4.getRequiredNamedArg<dynamic>(named, 'topLeft', 'copyWith');
-          final bottomRight = D4.getRequiredNamedArg<dynamic>(named, 'bottomRight', 'copyWith');
-          return t.copyWith(topLeft: topLeft, bottomRight: bottomRight);
-        }
-        if (!named.containsKey('topLeft') && named.containsKey('topRight') && !named.containsKey('bottomLeft') && named.containsKey('bottomRight')) {
-          final topRight = D4.getRequiredNamedArg<dynamic>(named, 'topRight', 'copyWith');
-          final bottomRight = D4.getRequiredNamedArg<dynamic>(named, 'bottomRight', 'copyWith');
-          return t.copyWith(topRight: topRight, bottomRight: bottomRight);
-        }
-        if (named.containsKey('topLeft') && named.containsKey('topRight') && !named.containsKey('bottomLeft') && named.containsKey('bottomRight')) {
-          final topLeft = D4.getRequiredNamedArg<dynamic>(named, 'topLeft', 'copyWith');
-          final topRight = D4.getRequiredNamedArg<dynamic>(named, 'topRight', 'copyWith');
-          final bottomRight = D4.getRequiredNamedArg<dynamic>(named, 'bottomRight', 'copyWith');
-          return t.copyWith(topLeft: topLeft, topRight: topRight, bottomRight: bottomRight);
-        }
-        if (!named.containsKey('topLeft') && !named.containsKey('topRight') && named.containsKey('bottomLeft') && named.containsKey('bottomRight')) {
-          final bottomLeft = D4.getRequiredNamedArg<dynamic>(named, 'bottomLeft', 'copyWith');
-          final bottomRight = D4.getRequiredNamedArg<dynamic>(named, 'bottomRight', 'copyWith');
-          return t.copyWith(bottomLeft: bottomLeft, bottomRight: bottomRight);
-        }
-        if (named.containsKey('topLeft') && !named.containsKey('topRight') && named.containsKey('bottomLeft') && named.containsKey('bottomRight')) {
-          final topLeft = D4.getRequiredNamedArg<dynamic>(named, 'topLeft', 'copyWith');
-          final bottomLeft = D4.getRequiredNamedArg<dynamic>(named, 'bottomLeft', 'copyWith');
-          final bottomRight = D4.getRequiredNamedArg<dynamic>(named, 'bottomRight', 'copyWith');
-          return t.copyWith(topLeft: topLeft, bottomLeft: bottomLeft, bottomRight: bottomRight);
-        }
-        if (!named.containsKey('topLeft') && named.containsKey('topRight') && named.containsKey('bottomLeft') && named.containsKey('bottomRight')) {
-          final topRight = D4.getRequiredNamedArg<dynamic>(named, 'topRight', 'copyWith');
-          final bottomLeft = D4.getRequiredNamedArg<dynamic>(named, 'bottomLeft', 'copyWith');
-          final bottomRight = D4.getRequiredNamedArg<dynamic>(named, 'bottomRight', 'copyWith');
-          return t.copyWith(topRight: topRight, bottomLeft: bottomLeft, bottomRight: bottomRight);
-        }
-        if (named.containsKey('topLeft') && named.containsKey('topRight') && named.containsKey('bottomLeft') && named.containsKey('bottomRight')) {
-          final topLeft = D4.getRequiredNamedArg<dynamic>(named, 'topLeft', 'copyWith');
-          final topRight = D4.getRequiredNamedArg<dynamic>(named, 'topRight', 'copyWith');
-          final bottomLeft = D4.getRequiredNamedArg<dynamic>(named, 'bottomLeft', 'copyWith');
-          final bottomRight = D4.getRequiredNamedArg<dynamic>(named, 'bottomRight', 'copyWith');
-          return t.copyWith(topLeft: topLeft, topRight: topRight, bottomLeft: bottomLeft, bottomRight: bottomRight);
-        }
-        throw StateError('Unreachable: all named parameter combinations should be covered');
+        final topLeft = D4.getOptionalNamedArg<Radius?>(named, 'topLeft');
+        final topRight = D4.getOptionalNamedArg<Radius?>(named, 'topRight');
+        final bottomLeft = D4.getOptionalNamedArg<Radius?>(named, 'bottomLeft');
+        final bottomRight = D4.getOptionalNamedArg<Radius?>(named, 'bottomRight');
+        return t.copyWith(topLeft: topLeft, topRight: topRight, bottomLeft: bottomLeft, bottomRight: bottomRight);
       },
       'toRRect': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_14.BorderRadius>(target, 'BorderRadius');
         D4.requireMinArgs(positional, 1, 'toRRect');
-        final rect = D4.getRequiredArg<dynamic>(positional, 0, 'rect', 'toRRect');
+        final rect = D4.getRequiredArg<Rect>(positional, 0, 'rect', 'toRRect');
         return t.toRRect(rect);
       },
       'toRSuperellipse': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_14.BorderRadius>(target, 'BorderRadius');
         D4.requireMinArgs(positional, 1, 'toRSuperellipse');
-        final rect = D4.getRequiredArg<dynamic>(positional, 0, 'rect', 'toRSuperellipse');
+        final rect = D4.getRequiredArg<Rect>(positional, 0, 'rect', 'toRSuperellipse');
         return t.toRSuperellipse(rect);
       },
       '-': (visitor, target, positional, named, typeArgs) {
@@ -3503,27 +3172,27 @@ BridgedClass _createBorderRadiusBridge() {
       },
     },
     constructorSignatures: {
-      'all': 'const BorderRadius.all(InvalidType radius)',
+      'all': 'const BorderRadius.all(Radius radius)',
       'circular': 'BorderRadius.circular(double radius)',
-      'vertical': 'const BorderRadius.vertical({InvalidType top = Radius.zero, InvalidType bottom = Radius.zero})',
-      'horizontal': 'const BorderRadius.horizontal({InvalidType left = Radius.zero, InvalidType right = Radius.zero})',
-      'only': 'const BorderRadius.only({InvalidType topLeft = Radius.zero, InvalidType topRight = Radius.zero, InvalidType bottomLeft = Radius.zero, InvalidType bottomRight = Radius.zero})',
+      'vertical': 'const BorderRadius.vertical({Radius top = Radius.zero, Radius bottom = Radius.zero})',
+      'horizontal': 'const BorderRadius.horizontal({Radius left = Radius.zero, Radius right = Radius.zero})',
+      'only': 'const BorderRadius.only({Radius topLeft = Radius.zero, Radius topRight = Radius.zero, Radius bottomLeft = Radius.zero, Radius bottomRight = Radius.zero})',
     },
     methodSignatures: {
       'subtract': 'BorderRadiusGeometry subtract(BorderRadiusGeometry other)',
       'add': 'BorderRadiusGeometry add(BorderRadiusGeometry other)',
-      'resolve': 'BorderRadius resolve(InvalidType direction)',
+      'resolve': 'BorderRadius resolve(TextDirection? direction)',
       'toString': 'String toString()',
-      'copyWith': 'BorderRadius copyWith({InvalidType topLeft, InvalidType topRight, InvalidType bottomLeft, InvalidType bottomRight})',
-      'toRRect': 'InvalidType toRRect(InvalidType rect)',
-      'toRSuperellipse': 'InvalidType toRSuperellipse(InvalidType rect)',
+      'copyWith': 'BorderRadius copyWith({Radius? topLeft, Radius? topRight, Radius? bottomLeft, Radius? bottomRight})',
+      'toRRect': 'RRect toRRect(Rect rect)',
+      'toRSuperellipse': 'RSuperellipse toRSuperellipse(Rect rect)',
     },
     getterSignatures: {
       'hashCode': 'int get hashCode',
-      'topLeft': 'InvalidType get topLeft',
-      'topRight': 'InvalidType get topRight',
-      'bottomLeft': 'InvalidType get bottomLeft',
-      'bottomRight': 'InvalidType get bottomRight',
+      'topLeft': 'Radius get topLeft',
+      'topRight': 'Radius get topRight',
+      'bottomLeft': 'Radius get bottomLeft',
+      'bottomRight': 'Radius get bottomRight',
     },
     staticMethodSignatures: {
       'lerp': 'BorderRadius? lerp(BorderRadius? a, BorderRadius? b, double t)',
@@ -3547,7 +3216,7 @@ BridgedClass _createBorderRadiusDirectionalBridge() {
     constructors: {
       'all': (visitor, positional, named) {
         D4.requireMinArgs(positional, 1, 'BorderRadiusDirectional');
-        final radius = D4.getRequiredArg<dynamic>(positional, 0, 'radius', 'BorderRadiusDirectional');
+        final radius = D4.getRequiredArg<Radius>(positional, 0, 'radius', 'BorderRadiusDirectional');
         return $flutter_14.BorderRadiusDirectional.all(radius);
       },
       'circular': (visitor, positional, named) {
@@ -3556,125 +3225,21 @@ BridgedClass _createBorderRadiusDirectionalBridge() {
         return $flutter_14.BorderRadiusDirectional.circular(radius);
       },
       'vertical': (visitor, positional, named) {
-        if (!named.containsKey('top') && !named.containsKey('bottom')) {
-          return $flutter_14.BorderRadiusDirectional.vertical();
-        }
-        if (named.containsKey('top') && !named.containsKey('bottom')) {
-          final top = D4.getRequiredNamedArg<dynamic>(named, 'top', 'BorderRadiusDirectional');
-          return $flutter_14.BorderRadiusDirectional.vertical(top: top);
-        }
-        if (!named.containsKey('top') && named.containsKey('bottom')) {
-          final bottom = D4.getRequiredNamedArg<dynamic>(named, 'bottom', 'BorderRadiusDirectional');
-          return $flutter_14.BorderRadiusDirectional.vertical(bottom: bottom);
-        }
-        if (named.containsKey('top') && named.containsKey('bottom')) {
-          final top = D4.getRequiredNamedArg<dynamic>(named, 'top', 'BorderRadiusDirectional');
-          final bottom = D4.getRequiredNamedArg<dynamic>(named, 'bottom', 'BorderRadiusDirectional');
-          return $flutter_14.BorderRadiusDirectional.vertical(top: top, bottom: bottom);
-        }
-        throw StateError('Unreachable: all named parameter combinations should be covered');
+        final top = D4.getNamedArgWithDefault<Radius>(named, 'top', $dart_ui.Radius.zero);
+        final bottom = D4.getNamedArgWithDefault<Radius>(named, 'bottom', $dart_ui.Radius.zero);
+        return $flutter_14.BorderRadiusDirectional.vertical(top: top, bottom: bottom);
       },
       'horizontal': (visitor, positional, named) {
-        if (!named.containsKey('start') && !named.containsKey('end')) {
-          return $flutter_14.BorderRadiusDirectional.horizontal();
-        }
-        if (named.containsKey('start') && !named.containsKey('end')) {
-          final start = D4.getRequiredNamedArg<dynamic>(named, 'start', 'BorderRadiusDirectional');
-          return $flutter_14.BorderRadiusDirectional.horizontal(start: start);
-        }
-        if (!named.containsKey('start') && named.containsKey('end')) {
-          final end = D4.getRequiredNamedArg<dynamic>(named, 'end', 'BorderRadiusDirectional');
-          return $flutter_14.BorderRadiusDirectional.horizontal(end: end);
-        }
-        if (named.containsKey('start') && named.containsKey('end')) {
-          final start = D4.getRequiredNamedArg<dynamic>(named, 'start', 'BorderRadiusDirectional');
-          final end = D4.getRequiredNamedArg<dynamic>(named, 'end', 'BorderRadiusDirectional');
-          return $flutter_14.BorderRadiusDirectional.horizontal(start: start, end: end);
-        }
-        throw StateError('Unreachable: all named parameter combinations should be covered');
+        final start = D4.getNamedArgWithDefault<Radius>(named, 'start', $dart_ui.Radius.zero);
+        final end = D4.getNamedArgWithDefault<Radius>(named, 'end', $dart_ui.Radius.zero);
+        return $flutter_14.BorderRadiusDirectional.horizontal(start: start, end: end);
       },
       'only': (visitor, positional, named) {
-        if (!named.containsKey('topStart') && !named.containsKey('topEnd') && !named.containsKey('bottomStart') && !named.containsKey('bottomEnd')) {
-          return $flutter_14.BorderRadiusDirectional.only();
-        }
-        if (named.containsKey('topStart') && !named.containsKey('topEnd') && !named.containsKey('bottomStart') && !named.containsKey('bottomEnd')) {
-          final topStart = D4.getRequiredNamedArg<dynamic>(named, 'topStart', 'BorderRadiusDirectional');
-          return $flutter_14.BorderRadiusDirectional.only(topStart: topStart);
-        }
-        if (!named.containsKey('topStart') && named.containsKey('topEnd') && !named.containsKey('bottomStart') && !named.containsKey('bottomEnd')) {
-          final topEnd = D4.getRequiredNamedArg<dynamic>(named, 'topEnd', 'BorderRadiusDirectional');
-          return $flutter_14.BorderRadiusDirectional.only(topEnd: topEnd);
-        }
-        if (named.containsKey('topStart') && named.containsKey('topEnd') && !named.containsKey('bottomStart') && !named.containsKey('bottomEnd')) {
-          final topStart = D4.getRequiredNamedArg<dynamic>(named, 'topStart', 'BorderRadiusDirectional');
-          final topEnd = D4.getRequiredNamedArg<dynamic>(named, 'topEnd', 'BorderRadiusDirectional');
-          return $flutter_14.BorderRadiusDirectional.only(topStart: topStart, topEnd: topEnd);
-        }
-        if (!named.containsKey('topStart') && !named.containsKey('topEnd') && named.containsKey('bottomStart') && !named.containsKey('bottomEnd')) {
-          final bottomStart = D4.getRequiredNamedArg<dynamic>(named, 'bottomStart', 'BorderRadiusDirectional');
-          return $flutter_14.BorderRadiusDirectional.only(bottomStart: bottomStart);
-        }
-        if (named.containsKey('topStart') && !named.containsKey('topEnd') && named.containsKey('bottomStart') && !named.containsKey('bottomEnd')) {
-          final topStart = D4.getRequiredNamedArg<dynamic>(named, 'topStart', 'BorderRadiusDirectional');
-          final bottomStart = D4.getRequiredNamedArg<dynamic>(named, 'bottomStart', 'BorderRadiusDirectional');
-          return $flutter_14.BorderRadiusDirectional.only(topStart: topStart, bottomStart: bottomStart);
-        }
-        if (!named.containsKey('topStart') && named.containsKey('topEnd') && named.containsKey('bottomStart') && !named.containsKey('bottomEnd')) {
-          final topEnd = D4.getRequiredNamedArg<dynamic>(named, 'topEnd', 'BorderRadiusDirectional');
-          final bottomStart = D4.getRequiredNamedArg<dynamic>(named, 'bottomStart', 'BorderRadiusDirectional');
-          return $flutter_14.BorderRadiusDirectional.only(topEnd: topEnd, bottomStart: bottomStart);
-        }
-        if (named.containsKey('topStart') && named.containsKey('topEnd') && named.containsKey('bottomStart') && !named.containsKey('bottomEnd')) {
-          final topStart = D4.getRequiredNamedArg<dynamic>(named, 'topStart', 'BorderRadiusDirectional');
-          final topEnd = D4.getRequiredNamedArg<dynamic>(named, 'topEnd', 'BorderRadiusDirectional');
-          final bottomStart = D4.getRequiredNamedArg<dynamic>(named, 'bottomStart', 'BorderRadiusDirectional');
-          return $flutter_14.BorderRadiusDirectional.only(topStart: topStart, topEnd: topEnd, bottomStart: bottomStart);
-        }
-        if (!named.containsKey('topStart') && !named.containsKey('topEnd') && !named.containsKey('bottomStart') && named.containsKey('bottomEnd')) {
-          final bottomEnd = D4.getRequiredNamedArg<dynamic>(named, 'bottomEnd', 'BorderRadiusDirectional');
-          return $flutter_14.BorderRadiusDirectional.only(bottomEnd: bottomEnd);
-        }
-        if (named.containsKey('topStart') && !named.containsKey('topEnd') && !named.containsKey('bottomStart') && named.containsKey('bottomEnd')) {
-          final topStart = D4.getRequiredNamedArg<dynamic>(named, 'topStart', 'BorderRadiusDirectional');
-          final bottomEnd = D4.getRequiredNamedArg<dynamic>(named, 'bottomEnd', 'BorderRadiusDirectional');
-          return $flutter_14.BorderRadiusDirectional.only(topStart: topStart, bottomEnd: bottomEnd);
-        }
-        if (!named.containsKey('topStart') && named.containsKey('topEnd') && !named.containsKey('bottomStart') && named.containsKey('bottomEnd')) {
-          final topEnd = D4.getRequiredNamedArg<dynamic>(named, 'topEnd', 'BorderRadiusDirectional');
-          final bottomEnd = D4.getRequiredNamedArg<dynamic>(named, 'bottomEnd', 'BorderRadiusDirectional');
-          return $flutter_14.BorderRadiusDirectional.only(topEnd: topEnd, bottomEnd: bottomEnd);
-        }
-        if (named.containsKey('topStart') && named.containsKey('topEnd') && !named.containsKey('bottomStart') && named.containsKey('bottomEnd')) {
-          final topStart = D4.getRequiredNamedArg<dynamic>(named, 'topStart', 'BorderRadiusDirectional');
-          final topEnd = D4.getRequiredNamedArg<dynamic>(named, 'topEnd', 'BorderRadiusDirectional');
-          final bottomEnd = D4.getRequiredNamedArg<dynamic>(named, 'bottomEnd', 'BorderRadiusDirectional');
-          return $flutter_14.BorderRadiusDirectional.only(topStart: topStart, topEnd: topEnd, bottomEnd: bottomEnd);
-        }
-        if (!named.containsKey('topStart') && !named.containsKey('topEnd') && named.containsKey('bottomStart') && named.containsKey('bottomEnd')) {
-          final bottomStart = D4.getRequiredNamedArg<dynamic>(named, 'bottomStart', 'BorderRadiusDirectional');
-          final bottomEnd = D4.getRequiredNamedArg<dynamic>(named, 'bottomEnd', 'BorderRadiusDirectional');
-          return $flutter_14.BorderRadiusDirectional.only(bottomStart: bottomStart, bottomEnd: bottomEnd);
-        }
-        if (named.containsKey('topStart') && !named.containsKey('topEnd') && named.containsKey('bottomStart') && named.containsKey('bottomEnd')) {
-          final topStart = D4.getRequiredNamedArg<dynamic>(named, 'topStart', 'BorderRadiusDirectional');
-          final bottomStart = D4.getRequiredNamedArg<dynamic>(named, 'bottomStart', 'BorderRadiusDirectional');
-          final bottomEnd = D4.getRequiredNamedArg<dynamic>(named, 'bottomEnd', 'BorderRadiusDirectional');
-          return $flutter_14.BorderRadiusDirectional.only(topStart: topStart, bottomStart: bottomStart, bottomEnd: bottomEnd);
-        }
-        if (!named.containsKey('topStart') && named.containsKey('topEnd') && named.containsKey('bottomStart') && named.containsKey('bottomEnd')) {
-          final topEnd = D4.getRequiredNamedArg<dynamic>(named, 'topEnd', 'BorderRadiusDirectional');
-          final bottomStart = D4.getRequiredNamedArg<dynamic>(named, 'bottomStart', 'BorderRadiusDirectional');
-          final bottomEnd = D4.getRequiredNamedArg<dynamic>(named, 'bottomEnd', 'BorderRadiusDirectional');
-          return $flutter_14.BorderRadiusDirectional.only(topEnd: topEnd, bottomStart: bottomStart, bottomEnd: bottomEnd);
-        }
-        if (named.containsKey('topStart') && named.containsKey('topEnd') && named.containsKey('bottomStart') && named.containsKey('bottomEnd')) {
-          final topStart = D4.getRequiredNamedArg<dynamic>(named, 'topStart', 'BorderRadiusDirectional');
-          final topEnd = D4.getRequiredNamedArg<dynamic>(named, 'topEnd', 'BorderRadiusDirectional');
-          final bottomStart = D4.getRequiredNamedArg<dynamic>(named, 'bottomStart', 'BorderRadiusDirectional');
-          final bottomEnd = D4.getRequiredNamedArg<dynamic>(named, 'bottomEnd', 'BorderRadiusDirectional');
-          return $flutter_14.BorderRadiusDirectional.only(topStart: topStart, topEnd: topEnd, bottomStart: bottomStart, bottomEnd: bottomEnd);
-        }
-        throw StateError('Unreachable: all named parameter combinations should be covered');
+        final topStart = D4.getNamedArgWithDefault<Radius>(named, 'topStart', $dart_ui.Radius.zero);
+        final topEnd = D4.getNamedArgWithDefault<Radius>(named, 'topEnd', $dart_ui.Radius.zero);
+        final bottomStart = D4.getNamedArgWithDefault<Radius>(named, 'bottomStart', $dart_ui.Radius.zero);
+        final bottomEnd = D4.getNamedArgWithDefault<Radius>(named, 'bottomEnd', $dart_ui.Radius.zero);
+        return $flutter_14.BorderRadiusDirectional.only(topStart: topStart, topEnd: topEnd, bottomStart: bottomStart, bottomEnd: bottomEnd);
       },
     },
     getters: {
@@ -3700,7 +3265,7 @@ BridgedClass _createBorderRadiusDirectionalBridge() {
       'resolve': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_14.BorderRadiusDirectional>(target, 'BorderRadiusDirectional');
         D4.requireMinArgs(positional, 1, 'resolve');
-        final direction = D4.getRequiredArg<dynamic>(positional, 0, 'direction', 'resolve');
+        final direction = D4.getRequiredArg<TextDirection?>(positional, 0, 'direction', 'resolve');
         return t.resolve(direction);
       },
       'toString': (visitor, target, positional, named, typeArgs) {
@@ -3764,24 +3329,24 @@ BridgedClass _createBorderRadiusDirectionalBridge() {
       },
     },
     constructorSignatures: {
-      'all': 'const BorderRadiusDirectional.all(InvalidType radius)',
+      'all': 'const BorderRadiusDirectional.all(Radius radius)',
       'circular': 'BorderRadiusDirectional.circular(double radius)',
-      'vertical': 'const BorderRadiusDirectional.vertical({InvalidType top = Radius.zero, InvalidType bottom = Radius.zero})',
-      'horizontal': 'const BorderRadiusDirectional.horizontal({InvalidType start = Radius.zero, InvalidType end = Radius.zero})',
-      'only': 'const BorderRadiusDirectional.only({InvalidType topStart = Radius.zero, InvalidType topEnd = Radius.zero, InvalidType bottomStart = Radius.zero, InvalidType bottomEnd = Radius.zero})',
+      'vertical': 'const BorderRadiusDirectional.vertical({Radius top = Radius.zero, Radius bottom = Radius.zero})',
+      'horizontal': 'const BorderRadiusDirectional.horizontal({Radius start = Radius.zero, Radius end = Radius.zero})',
+      'only': 'const BorderRadiusDirectional.only({Radius topStart = Radius.zero, Radius topEnd = Radius.zero, Radius bottomStart = Radius.zero, Radius bottomEnd = Radius.zero})',
     },
     methodSignatures: {
       'subtract': 'BorderRadiusGeometry subtract(BorderRadiusGeometry other)',
       'add': 'BorderRadiusGeometry add(BorderRadiusGeometry other)',
-      'resolve': 'BorderRadius resolve(InvalidType direction)',
+      'resolve': 'BorderRadius resolve(TextDirection? direction)',
       'toString': 'String toString()',
     },
     getterSignatures: {
       'hashCode': 'int get hashCode',
-      'topStart': 'InvalidType get topStart',
-      'topEnd': 'InvalidType get topEnd',
-      'bottomStart': 'InvalidType get bottomStart',
-      'bottomEnd': 'InvalidType get bottomEnd',
+      'topStart': 'Radius get topStart',
+      'topEnd': 'Radius get topEnd',
+      'bottomStart': 'Radius get bottomStart',
+      'bottomEnd': 'Radius get bottomEnd',
     },
     staticMethodSignatures: {
       'lerp': 'BorderRadiusDirectional? lerp(BorderRadiusDirectional? a, BorderRadiusDirectional? b, double t)',
@@ -3804,23 +3369,15 @@ BridgedClass _createBorderSideBridge() {
     hierarchyDepth: 1,
     constructors: {
       '': (visitor, positional, named) {
+        final color = D4.getNamedArgWithDefault<Color>(named, 'color', const $dart_ui.Color(0xFF000000));
         final width = D4.getNamedArgWithDefault<double>(named, 'width', 1.0);
         final style = D4.getNamedArgWithDefault<$flutter_15.BorderStyle>(named, 'style', $flutter_15.BorderStyle.solid);
-        if (!named.containsKey('color') && !named.containsKey('strokeAlign')) {
-          return $flutter_15.BorderSide(width: width, style: style);
+        if (!named.containsKey('strokeAlign')) {
+          return $flutter_15.BorderSide(color: color, width: width, style: style);
         }
-        if (named.containsKey('color') && !named.containsKey('strokeAlign')) {
-          final color = D4.getRequiredNamedArg<dynamic>(named, 'color', 'BorderSide');
-          return $flutter_15.BorderSide(width: width, style: style, color: color);
-        }
-        if (!named.containsKey('color') && named.containsKey('strokeAlign')) {
+        if (named.containsKey('strokeAlign')) {
           final strokeAlign = D4.getRequiredNamedArg<double>(named, 'strokeAlign', 'BorderSide');
-          return $flutter_15.BorderSide(width: width, style: style, strokeAlign: strokeAlign);
-        }
-        if (named.containsKey('color') && named.containsKey('strokeAlign')) {
-          final color = D4.getRequiredNamedArg<dynamic>(named, 'color', 'BorderSide');
-          final strokeAlign = D4.getRequiredNamedArg<double>(named, 'strokeAlign', 'BorderSide');
-          return $flutter_15.BorderSide(width: width, style: style, color: color, strokeAlign: strokeAlign);
+          return $flutter_15.BorderSide(color: color, width: width, style: style, strokeAlign: strokeAlign);
         }
         throw StateError('Unreachable: all named parameter combinations should be covered');
       },
@@ -3838,17 +3395,11 @@ BridgedClass _createBorderSideBridge() {
     methods: {
       'copyWith': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_15.BorderSide>(target, 'BorderSide');
+        final color = D4.getOptionalNamedArg<Color?>(named, 'color');
         final width = D4.getOptionalNamedArg<double?>(named, 'width');
         final style = D4.getOptionalNamedArg<$flutter_15.BorderStyle?>(named, 'style');
         final strokeAlign = D4.getOptionalNamedArg<double?>(named, 'strokeAlign');
-        if (!named.containsKey('color')) {
-          return t.copyWith(width: width, style: style, strokeAlign: strokeAlign);
-        }
-        if (named.containsKey('color')) {
-          final color = D4.getRequiredNamedArg<dynamic>(named, 'color', 'copyWith');
-          return t.copyWith(width: width, style: style, strokeAlign: strokeAlign, color: color);
-        }
-        throw StateError('Unreachable: all named parameter combinations should be covered');
+        return t.copyWith(color: color, width: width, style: style, strokeAlign: strokeAlign);
       },
       'scale': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_15.BorderSide>(target, 'BorderSide');
@@ -3918,19 +3469,19 @@ BridgedClass _createBorderSideBridge() {
       },
     },
     constructorSignatures: {
-      '': 'const BorderSide({InvalidType color = const Color(0xFF000000), double width = 1.0, BorderStyle style = BorderStyle.solid, double strokeAlign = strokeAlignInside})',
+      '': 'const BorderSide({Color color = const Color(0xFF000000), double width = 1.0, BorderStyle style = BorderStyle.solid, double strokeAlign = strokeAlignInside})',
     },
     methodSignatures: {
-      'copyWith': 'BorderSide copyWith({InvalidType color, double? width, BorderStyle? style, double? strokeAlign})',
+      'copyWith': 'BorderSide copyWith({Color? color, double? width, BorderStyle? style, double? strokeAlign})',
       'scale': 'BorderSide scale(double t)',
-      'toPaint': 'InvalidType toPaint()',
+      'toPaint': 'Paint toPaint()',
       'toStringShort': 'String toStringShort()',
       'debugFillProperties': 'void debugFillProperties(DiagnosticPropertiesBuilder properties)',
       'toString': 'String toString({DiagnosticLevel minLevel = DiagnosticLevel.info})',
       'toDiagnosticsNode': 'DiagnosticsNode toDiagnosticsNode({String? name, DiagnosticsTreeStyle? style})',
     },
     getterSignatures: {
-      'color': 'InvalidType get color',
+      'color': 'Color get color',
       'width': 'double get width',
       'style': 'BorderStyle get style',
       'strokeAlign': 'double get strokeAlign',
@@ -4000,61 +3551,35 @@ BridgedClass _createShapeBorderBridge() {
       'getOuterPath': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_15.ShapeBorder>(target, 'ShapeBorder');
         D4.requireMinArgs(positional, 1, 'getOuterPath');
-        final rect = D4.getRequiredArg<dynamic>(positional, 0, 'rect', 'getOuterPath');
-        if (!named.containsKey('textDirection')) {
-          return t.getOuterPath(rect);
-        }
-        if (named.containsKey('textDirection')) {
-          final textDirection = D4.getRequiredNamedArg<dynamic>(named, 'textDirection', 'getOuterPath');
-          return t.getOuterPath(rect, textDirection: textDirection);
-        }
-        throw StateError('Unreachable: all named parameter combinations should be covered');
+        final rect = D4.getRequiredArg<Rect>(positional, 0, 'rect', 'getOuterPath');
+        final textDirection = D4.getOptionalNamedArg<TextDirection?>(named, 'textDirection');
+        return t.getOuterPath(rect, textDirection: textDirection);
       },
       'getInnerPath': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_15.ShapeBorder>(target, 'ShapeBorder');
         D4.requireMinArgs(positional, 1, 'getInnerPath');
-        final rect = D4.getRequiredArg<dynamic>(positional, 0, 'rect', 'getInnerPath');
-        if (!named.containsKey('textDirection')) {
-          return t.getInnerPath(rect);
-        }
-        if (named.containsKey('textDirection')) {
-          final textDirection = D4.getRequiredNamedArg<dynamic>(named, 'textDirection', 'getInnerPath');
-          return t.getInnerPath(rect, textDirection: textDirection);
-        }
-        throw StateError('Unreachable: all named parameter combinations should be covered');
+        final rect = D4.getRequiredArg<Rect>(positional, 0, 'rect', 'getInnerPath');
+        final textDirection = D4.getOptionalNamedArg<TextDirection?>(named, 'textDirection');
+        return t.getInnerPath(rect, textDirection: textDirection);
       },
       'paintInterior': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_15.ShapeBorder>(target, 'ShapeBorder');
         D4.requireMinArgs(positional, 3, 'paintInterior');
-        final canvas = D4.getRequiredArg<dynamic>(positional, 0, 'canvas', 'paintInterior');
-        final rect = D4.getRequiredArg<dynamic>(positional, 1, 'rect', 'paintInterior');
-        final paint = D4.getRequiredArg<dynamic>(positional, 2, 'paint', 'paintInterior');
-        if (!named.containsKey('textDirection')) {
-          t.paintInterior(canvas, rect, paint);
-          return null;
-        }
-        if (named.containsKey('textDirection')) {
-          final textDirection = D4.getRequiredNamedArg<dynamic>(named, 'textDirection', 'paintInterior');
-          t.paintInterior(canvas, rect, paint, textDirection: textDirection);
-          return null;
-        }
-        throw StateError('Unreachable: all named parameter combinations should be covered');
+        final canvas = D4.getRequiredArg<Canvas>(positional, 0, 'canvas', 'paintInterior');
+        final rect = D4.getRequiredArg<Rect>(positional, 1, 'rect', 'paintInterior');
+        final paint = D4.getRequiredArg<Paint>(positional, 2, 'paint', 'paintInterior');
+        final textDirection = D4.getOptionalNamedArg<TextDirection?>(named, 'textDirection');
+        t.paintInterior(canvas, rect, paint, textDirection: textDirection);
+        return null;
       },
       'paint': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_15.ShapeBorder>(target, 'ShapeBorder');
         D4.requireMinArgs(positional, 2, 'paint');
-        final canvas = D4.getRequiredArg<dynamic>(positional, 0, 'canvas', 'paint');
-        final rect = D4.getRequiredArg<dynamic>(positional, 1, 'rect', 'paint');
-        if (!named.containsKey('textDirection')) {
-          t.paint(canvas, rect);
-          return null;
-        }
-        if (named.containsKey('textDirection')) {
-          final textDirection = D4.getRequiredNamedArg<dynamic>(named, 'textDirection', 'paint');
-          t.paint(canvas, rect, textDirection: textDirection);
-          return null;
-        }
-        throw StateError('Unreachable: all named parameter combinations should be covered');
+        final canvas = D4.getRequiredArg<Canvas>(positional, 0, 'canvas', 'paint');
+        final rect = D4.getRequiredArg<Rect>(positional, 1, 'rect', 'paint');
+        final textDirection = D4.getOptionalNamedArg<TextDirection?>(named, 'textDirection');
+        t.paint(canvas, rect, textDirection: textDirection);
+        return null;
       },
       'toString': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_15.ShapeBorder>(target, 'ShapeBorder');
@@ -4080,10 +3605,10 @@ BridgedClass _createShapeBorderBridge() {
       'scale': 'ShapeBorder scale(double t)',
       'lerpFrom': 'ShapeBorder? lerpFrom(ShapeBorder? a, double t)',
       'lerpTo': 'ShapeBorder? lerpTo(ShapeBorder? b, double t)',
-      'getOuterPath': 'InvalidType getOuterPath(InvalidType rect, {InvalidType textDirection})',
-      'getInnerPath': 'InvalidType getInnerPath(InvalidType rect, {InvalidType textDirection})',
-      'paintInterior': 'void paintInterior(InvalidType canvas, InvalidType rect, InvalidType paint, {InvalidType textDirection})',
-      'paint': 'void paint(InvalidType canvas, InvalidType rect, {InvalidType textDirection})',
+      'getOuterPath': 'Path getOuterPath(Rect rect, {TextDirection? textDirection})',
+      'getInnerPath': 'Path getInnerPath(Rect rect, {TextDirection? textDirection})',
+      'paintInterior': 'void paintInterior(Canvas canvas, Rect rect, Paint paint, {TextDirection? textDirection})',
+      'paint': 'void paint(Canvas canvas, Rect rect, {TextDirection? textDirection})',
       'toString': 'String toString()',
     },
     getterSignatures: {
@@ -4145,61 +3670,35 @@ BridgedClass _createOutlinedBorderBridge() {
       'getOuterPath': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_15.OutlinedBorder>(target, 'OutlinedBorder');
         D4.requireMinArgs(positional, 1, 'getOuterPath');
-        final rect = D4.getRequiredArg<dynamic>(positional, 0, 'rect', 'getOuterPath');
-        if (!named.containsKey('textDirection')) {
-          return t.getOuterPath(rect);
-        }
-        if (named.containsKey('textDirection')) {
-          final textDirection = D4.getRequiredNamedArg<dynamic>(named, 'textDirection', 'getOuterPath');
-          return t.getOuterPath(rect, textDirection: textDirection);
-        }
-        throw StateError('Unreachable: all named parameter combinations should be covered');
+        final rect = D4.getRequiredArg<Rect>(positional, 0, 'rect', 'getOuterPath');
+        final textDirection = D4.getOptionalNamedArg<TextDirection?>(named, 'textDirection');
+        return t.getOuterPath(rect, textDirection: textDirection);
       },
       'getInnerPath': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_15.OutlinedBorder>(target, 'OutlinedBorder');
         D4.requireMinArgs(positional, 1, 'getInnerPath');
-        final rect = D4.getRequiredArg<dynamic>(positional, 0, 'rect', 'getInnerPath');
-        if (!named.containsKey('textDirection')) {
-          return t.getInnerPath(rect);
-        }
-        if (named.containsKey('textDirection')) {
-          final textDirection = D4.getRequiredNamedArg<dynamic>(named, 'textDirection', 'getInnerPath');
-          return t.getInnerPath(rect, textDirection: textDirection);
-        }
-        throw StateError('Unreachable: all named parameter combinations should be covered');
+        final rect = D4.getRequiredArg<Rect>(positional, 0, 'rect', 'getInnerPath');
+        final textDirection = D4.getOptionalNamedArg<TextDirection?>(named, 'textDirection');
+        return t.getInnerPath(rect, textDirection: textDirection);
       },
       'paintInterior': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_15.OutlinedBorder>(target, 'OutlinedBorder');
         D4.requireMinArgs(positional, 3, 'paintInterior');
-        final canvas = D4.getRequiredArg<dynamic>(positional, 0, 'canvas', 'paintInterior');
-        final rect = D4.getRequiredArg<dynamic>(positional, 1, 'rect', 'paintInterior');
-        final paint = D4.getRequiredArg<dynamic>(positional, 2, 'paint', 'paintInterior');
-        if (!named.containsKey('textDirection')) {
-          t.paintInterior(canvas, rect, paint);
-          return null;
-        }
-        if (named.containsKey('textDirection')) {
-          final textDirection = D4.getRequiredNamedArg<dynamic>(named, 'textDirection', 'paintInterior');
-          t.paintInterior(canvas, rect, paint, textDirection: textDirection);
-          return null;
-        }
-        throw StateError('Unreachable: all named parameter combinations should be covered');
+        final canvas = D4.getRequiredArg<Canvas>(positional, 0, 'canvas', 'paintInterior');
+        final rect = D4.getRequiredArg<Rect>(positional, 1, 'rect', 'paintInterior');
+        final paint = D4.getRequiredArg<Paint>(positional, 2, 'paint', 'paintInterior');
+        final textDirection = D4.getOptionalNamedArg<TextDirection?>(named, 'textDirection');
+        t.paintInterior(canvas, rect, paint, textDirection: textDirection);
+        return null;
       },
       'paint': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_15.OutlinedBorder>(target, 'OutlinedBorder');
         D4.requireMinArgs(positional, 2, 'paint');
-        final canvas = D4.getRequiredArg<dynamic>(positional, 0, 'canvas', 'paint');
-        final rect = D4.getRequiredArg<dynamic>(positional, 1, 'rect', 'paint');
-        if (!named.containsKey('textDirection')) {
-          t.paint(canvas, rect);
-          return null;
-        }
-        if (named.containsKey('textDirection')) {
-          final textDirection = D4.getRequiredNamedArg<dynamic>(named, 'textDirection', 'paint');
-          t.paint(canvas, rect, textDirection: textDirection);
-          return null;
-        }
-        throw StateError('Unreachable: all named parameter combinations should be covered');
+        final canvas = D4.getRequiredArg<Canvas>(positional, 0, 'canvas', 'paint');
+        final rect = D4.getRequiredArg<Rect>(positional, 1, 'rect', 'paint');
+        final textDirection = D4.getOptionalNamedArg<TextDirection?>(named, 'textDirection');
+        t.paint(canvas, rect, textDirection: textDirection);
+        return null;
       },
       'toString': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_15.OutlinedBorder>(target, 'OutlinedBorder');
@@ -4230,10 +3729,10 @@ BridgedClass _createOutlinedBorderBridge() {
       'scale': 'ShapeBorder scale(double t)',
       'lerpFrom': 'ShapeBorder? lerpFrom(ShapeBorder? a, double t)',
       'lerpTo': 'ShapeBorder? lerpTo(ShapeBorder? b, double t)',
-      'getOuterPath': 'InvalidType getOuterPath(InvalidType rect, {InvalidType textDirection})',
-      'getInnerPath': 'InvalidType getInnerPath(InvalidType rect, {InvalidType textDirection})',
-      'paintInterior': 'void paintInterior(InvalidType canvas, InvalidType rect, InvalidType paint, {InvalidType textDirection})',
-      'paint': 'void paint(InvalidType canvas, InvalidType rect, {InvalidType textDirection})',
+      'getOuterPath': 'Path getOuterPath(Rect rect, {TextDirection? textDirection})',
+      'getInnerPath': 'Path getInnerPath(Rect rect, {TextDirection? textDirection})',
+      'paintInterior': 'void paintInterior(Canvas canvas, Rect rect, Paint paint, {TextDirection? textDirection})',
+      'paint': 'void paint(Canvas canvas, Rect rect, {TextDirection? textDirection})',
       'toString': 'String toString()',
       'copyWith': 'OutlinedBorder copyWith({BorderSide? side})',
     },
@@ -4272,7 +3771,7 @@ BridgedClass _createBoxBorderBridge() {
           return $flutter_16.BoxBorder.all();
         }
         if (named.containsKey('color') && !named.containsKey('width') && !named.containsKey('style') && !named.containsKey('strokeAlign')) {
-          final color = D4.getRequiredNamedArg<dynamic>(named, 'color', 'BoxBorder');
+          final color = D4.getRequiredNamedArg<Color>(named, 'color', 'BoxBorder');
           return $flutter_16.BoxBorder.all(color: color);
         }
         if (!named.containsKey('color') && named.containsKey('width') && !named.containsKey('style') && !named.containsKey('strokeAlign')) {
@@ -4280,7 +3779,7 @@ BridgedClass _createBoxBorderBridge() {
           return $flutter_16.BoxBorder.all(width: width);
         }
         if (named.containsKey('color') && named.containsKey('width') && !named.containsKey('style') && !named.containsKey('strokeAlign')) {
-          final color = D4.getRequiredNamedArg<dynamic>(named, 'color', 'BoxBorder');
+          final color = D4.getRequiredNamedArg<Color>(named, 'color', 'BoxBorder');
           final width = D4.getRequiredNamedArg<double>(named, 'width', 'BoxBorder');
           return $flutter_16.BoxBorder.all(color: color, width: width);
         }
@@ -4289,7 +3788,7 @@ BridgedClass _createBoxBorderBridge() {
           return $flutter_16.BoxBorder.all(style: style);
         }
         if (named.containsKey('color') && !named.containsKey('width') && named.containsKey('style') && !named.containsKey('strokeAlign')) {
-          final color = D4.getRequiredNamedArg<dynamic>(named, 'color', 'BoxBorder');
+          final color = D4.getRequiredNamedArg<Color>(named, 'color', 'BoxBorder');
           final style = D4.getRequiredNamedArg<$flutter_15.BorderStyle>(named, 'style', 'BoxBorder');
           return $flutter_16.BoxBorder.all(color: color, style: style);
         }
@@ -4299,7 +3798,7 @@ BridgedClass _createBoxBorderBridge() {
           return $flutter_16.BoxBorder.all(width: width, style: style);
         }
         if (named.containsKey('color') && named.containsKey('width') && named.containsKey('style') && !named.containsKey('strokeAlign')) {
-          final color = D4.getRequiredNamedArg<dynamic>(named, 'color', 'BoxBorder');
+          final color = D4.getRequiredNamedArg<Color>(named, 'color', 'BoxBorder');
           final width = D4.getRequiredNamedArg<double>(named, 'width', 'BoxBorder');
           final style = D4.getRequiredNamedArg<$flutter_15.BorderStyle>(named, 'style', 'BoxBorder');
           return $flutter_16.BoxBorder.all(color: color, width: width, style: style);
@@ -4309,7 +3808,7 @@ BridgedClass _createBoxBorderBridge() {
           return $flutter_16.BoxBorder.all(strokeAlign: strokeAlign);
         }
         if (named.containsKey('color') && !named.containsKey('width') && !named.containsKey('style') && named.containsKey('strokeAlign')) {
-          final color = D4.getRequiredNamedArg<dynamic>(named, 'color', 'BoxBorder');
+          final color = D4.getRequiredNamedArg<Color>(named, 'color', 'BoxBorder');
           final strokeAlign = D4.getRequiredNamedArg<double>(named, 'strokeAlign', 'BoxBorder');
           return $flutter_16.BoxBorder.all(color: color, strokeAlign: strokeAlign);
         }
@@ -4319,7 +3818,7 @@ BridgedClass _createBoxBorderBridge() {
           return $flutter_16.BoxBorder.all(width: width, strokeAlign: strokeAlign);
         }
         if (named.containsKey('color') && named.containsKey('width') && !named.containsKey('style') && named.containsKey('strokeAlign')) {
-          final color = D4.getRequiredNamedArg<dynamic>(named, 'color', 'BoxBorder');
+          final color = D4.getRequiredNamedArg<Color>(named, 'color', 'BoxBorder');
           final width = D4.getRequiredNamedArg<double>(named, 'width', 'BoxBorder');
           final strokeAlign = D4.getRequiredNamedArg<double>(named, 'strokeAlign', 'BoxBorder');
           return $flutter_16.BoxBorder.all(color: color, width: width, strokeAlign: strokeAlign);
@@ -4330,7 +3829,7 @@ BridgedClass _createBoxBorderBridge() {
           return $flutter_16.BoxBorder.all(style: style, strokeAlign: strokeAlign);
         }
         if (named.containsKey('color') && !named.containsKey('width') && named.containsKey('style') && named.containsKey('strokeAlign')) {
-          final color = D4.getRequiredNamedArg<dynamic>(named, 'color', 'BoxBorder');
+          final color = D4.getRequiredNamedArg<Color>(named, 'color', 'BoxBorder');
           final style = D4.getRequiredNamedArg<$flutter_15.BorderStyle>(named, 'style', 'BoxBorder');
           final strokeAlign = D4.getRequiredNamedArg<double>(named, 'strokeAlign', 'BoxBorder');
           return $flutter_16.BoxBorder.all(color: color, style: style, strokeAlign: strokeAlign);
@@ -4342,7 +3841,7 @@ BridgedClass _createBoxBorderBridge() {
           return $flutter_16.BoxBorder.all(width: width, style: style, strokeAlign: strokeAlign);
         }
         if (named.containsKey('color') && named.containsKey('width') && named.containsKey('style') && named.containsKey('strokeAlign')) {
-          final color = D4.getRequiredNamedArg<dynamic>(named, 'color', 'BoxBorder');
+          final color = D4.getRequiredNamedArg<Color>(named, 'color', 'BoxBorder');
           final width = D4.getRequiredNamedArg<double>(named, 'width', 'BoxBorder');
           final style = D4.getRequiredNamedArg<$flutter_15.BorderStyle>(named, 'style', 'BoxBorder');
           final strokeAlign = D4.getRequiredNamedArg<double>(named, 'strokeAlign', 'BoxBorder');
@@ -4420,63 +3919,37 @@ BridgedClass _createBoxBorderBridge() {
       'getOuterPath': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_16.BoxBorder>(target, 'BoxBorder');
         D4.requireMinArgs(positional, 1, 'getOuterPath');
-        final rect = D4.getRequiredArg<dynamic>(positional, 0, 'rect', 'getOuterPath');
-        if (!named.containsKey('textDirection')) {
-          return t.getOuterPath(rect);
-        }
-        if (named.containsKey('textDirection')) {
-          final textDirection = D4.getRequiredNamedArg<dynamic>(named, 'textDirection', 'getOuterPath');
-          return t.getOuterPath(rect, textDirection: textDirection);
-        }
-        throw StateError('Unreachable: all named parameter combinations should be covered');
+        final rect = D4.getRequiredArg<Rect>(positional, 0, 'rect', 'getOuterPath');
+        final textDirection = D4.getOptionalNamedArg<TextDirection?>(named, 'textDirection');
+        return t.getOuterPath(rect, textDirection: textDirection);
       },
       'getInnerPath': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_16.BoxBorder>(target, 'BoxBorder');
         D4.requireMinArgs(positional, 1, 'getInnerPath');
-        final rect = D4.getRequiredArg<dynamic>(positional, 0, 'rect', 'getInnerPath');
-        if (!named.containsKey('textDirection')) {
-          return t.getInnerPath(rect);
-        }
-        if (named.containsKey('textDirection')) {
-          final textDirection = D4.getRequiredNamedArg<dynamic>(named, 'textDirection', 'getInnerPath');
-          return t.getInnerPath(rect, textDirection: textDirection);
-        }
-        throw StateError('Unreachable: all named parameter combinations should be covered');
+        final rect = D4.getRequiredArg<Rect>(positional, 0, 'rect', 'getInnerPath');
+        final textDirection = D4.getOptionalNamedArg<TextDirection?>(named, 'textDirection');
+        return t.getInnerPath(rect, textDirection: textDirection);
       },
       'paintInterior': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_16.BoxBorder>(target, 'BoxBorder');
         D4.requireMinArgs(positional, 3, 'paintInterior');
-        final canvas = D4.getRequiredArg<dynamic>(positional, 0, 'canvas', 'paintInterior');
-        final rect = D4.getRequiredArg<dynamic>(positional, 1, 'rect', 'paintInterior');
-        final paint = D4.getRequiredArg<dynamic>(positional, 2, 'paint', 'paintInterior');
-        if (!named.containsKey('textDirection')) {
-          t.paintInterior(canvas, rect, paint);
-          return null;
-        }
-        if (named.containsKey('textDirection')) {
-          final textDirection = D4.getRequiredNamedArg<dynamic>(named, 'textDirection', 'paintInterior');
-          t.paintInterior(canvas, rect, paint, textDirection: textDirection);
-          return null;
-        }
-        throw StateError('Unreachable: all named parameter combinations should be covered');
+        final canvas = D4.getRequiredArg<Canvas>(positional, 0, 'canvas', 'paintInterior');
+        final rect = D4.getRequiredArg<Rect>(positional, 1, 'rect', 'paintInterior');
+        final paint = D4.getRequiredArg<Paint>(positional, 2, 'paint', 'paintInterior');
+        final textDirection = D4.getOptionalNamedArg<TextDirection?>(named, 'textDirection');
+        t.paintInterior(canvas, rect, paint, textDirection: textDirection);
+        return null;
       },
       'paint': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_16.BoxBorder>(target, 'BoxBorder');
         D4.requireMinArgs(positional, 2, 'paint');
-        final canvas = D4.getRequiredArg<dynamic>(positional, 0, 'canvas', 'paint');
-        final rect = D4.getRequiredArg<dynamic>(positional, 1, 'rect', 'paint');
+        final canvas = D4.getRequiredArg<Canvas>(positional, 0, 'canvas', 'paint');
+        final rect = D4.getRequiredArg<Rect>(positional, 1, 'rect', 'paint');
+        final textDirection = D4.getOptionalNamedArg<TextDirection?>(named, 'textDirection');
         final shape = D4.getNamedArgWithDefault<$flutter_16.BoxShape>(named, 'shape', $flutter_16.BoxShape.rectangle);
         final borderRadius = D4.getOptionalNamedArg<$flutter_14.BorderRadius?>(named, 'borderRadius');
-        if (!named.containsKey('textDirection')) {
-          t.paint(canvas, rect, shape: shape, borderRadius: borderRadius);
-          return null;
-        }
-        if (named.containsKey('textDirection')) {
-          final textDirection = D4.getRequiredNamedArg<dynamic>(named, 'textDirection', 'paint');
-          t.paint(canvas, rect, shape: shape, borderRadius: borderRadius, textDirection: textDirection);
-          return null;
-        }
-        throw StateError('Unreachable: all named parameter combinations should be covered');
+        t.paint(canvas, rect, textDirection: textDirection, shape: shape, borderRadius: borderRadius);
+        return null;
       },
       'toString': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_16.BoxBorder>(target, 'BoxBorder');
@@ -4498,22 +3971,22 @@ BridgedClass _createBoxBorderBridge() {
       },
       'paintNonUniformBorder': (visitor, positional, named, typeArgs) {
         D4.requireMinArgs(positional, 2, 'paintNonUniformBorder');
-        final canvas = D4.getRequiredArg<dynamic>(positional, 0, 'canvas', 'paintNonUniformBorder');
-        final rect = D4.getRequiredArg<dynamic>(positional, 1, 'rect', 'paintNonUniformBorder');
+        final canvas = D4.getRequiredArg<Canvas>(positional, 0, 'canvas', 'paintNonUniformBorder');
+        final rect = D4.getRequiredArg<Rect>(positional, 1, 'rect', 'paintNonUniformBorder');
         final borderRadius = D4.getRequiredNamedArg<$flutter_14.BorderRadius?>(named, 'borderRadius', 'paintNonUniformBorder');
-        final textDirection = D4.getRequiredNamedArg<dynamic>(named, 'textDirection', 'paintNonUniformBorder');
+        final textDirection = D4.getRequiredNamedArg<TextDirection?>(named, 'textDirection', 'paintNonUniformBorder');
         final shape = D4.getNamedArgWithDefault<$flutter_16.BoxShape>(named, 'shape', $flutter_16.BoxShape.rectangle);
         final top = D4.getNamedArgWithDefault<$flutter_15.BorderSide>(named, 'top', $flutter_15.BorderSide.none);
         final right = D4.getNamedArgWithDefault<$flutter_15.BorderSide>(named, 'right', $flutter_15.BorderSide.none);
         final bottom = D4.getNamedArgWithDefault<$flutter_15.BorderSide>(named, 'bottom', $flutter_15.BorderSide.none);
         final left = D4.getNamedArgWithDefault<$flutter_15.BorderSide>(named, 'left', $flutter_15.BorderSide.none);
-        final color = D4.getRequiredNamedArg<dynamic>(named, 'color', 'paintNonUniformBorder');
+        final color = D4.getRequiredNamedArg<Color>(named, 'color', 'paintNonUniformBorder');
         return $flutter_16.BoxBorder.paintNonUniformBorder(canvas, rect, borderRadius: borderRadius, textDirection: textDirection, shape: shape, top: top, right: right, bottom: bottom, left: left, color: color);
       },
     },
     constructorSignatures: {
       'fromLTRB': 'factory BoxBorder.fromLTRB({BorderSide top = BorderSide.none, BorderSide right = BorderSide.none, BorderSide bottom = BorderSide.none, BorderSide left = BorderSide.none})',
-      'all': 'factory BoxBorder.all({InvalidType color, double width, BorderStyle style, double strokeAlign})',
+      'all': 'factory BoxBorder.all({Color color, double width, BorderStyle style, double strokeAlign})',
       'fromBorderSide': 'const factory BoxBorder.fromBorderSide(BorderSide side)',
       'symmetric': 'const factory BoxBorder.symmetric({BorderSide vertical, BorderSide horizontal})',
       'fromSTEB': 'factory BoxBorder.fromSTEB({BorderSide top = BorderSide.none, BorderSide start = BorderSide.none, BorderSide end = BorderSide.none, BorderSide bottom = BorderSide.none})',
@@ -4523,10 +3996,10 @@ BridgedClass _createBoxBorderBridge() {
       'scale': 'ShapeBorder scale(double t)',
       'lerpFrom': 'ShapeBorder? lerpFrom(ShapeBorder? a, double t)',
       'lerpTo': 'ShapeBorder? lerpTo(ShapeBorder? b, double t)',
-      'getOuterPath': 'InvalidType getOuterPath(InvalidType rect, {InvalidType textDirection})',
-      'getInnerPath': 'InvalidType getInnerPath(InvalidType rect, {InvalidType textDirection})',
-      'paintInterior': 'void paintInterior(InvalidType canvas, InvalidType rect, InvalidType paint, {InvalidType textDirection})',
-      'paint': 'void paint(InvalidType canvas, InvalidType rect, {InvalidType textDirection, BoxShape shape = BoxShape.rectangle, BorderRadius? borderRadius})',
+      'getOuterPath': 'Path getOuterPath(Rect rect, {TextDirection? textDirection})',
+      'getInnerPath': 'Path getInnerPath(Rect rect, {TextDirection? textDirection})',
+      'paintInterior': 'void paintInterior(Canvas canvas, Rect rect, Paint paint, {TextDirection? textDirection})',
+      'paint': 'void paint(Canvas canvas, Rect rect, {TextDirection? textDirection, BoxShape shape = BoxShape.rectangle, BorderRadius? borderRadius})',
       'toString': 'String toString()',
     },
     getterSignatures: {
@@ -4538,7 +4011,7 @@ BridgedClass _createBoxBorderBridge() {
     },
     staticMethodSignatures: {
       'lerp': 'BoxBorder? lerp(BoxBorder? a, BoxBorder? b, double t)',
-      'paintNonUniformBorder': 'void paintNonUniformBorder(InvalidType canvas, InvalidType rect, {required BorderRadius? borderRadius, required InvalidType textDirection, BoxShape shape = BoxShape.rectangle, BorderSide top = BorderSide.none, BorderSide right = BorderSide.none, BorderSide bottom = BorderSide.none, BorderSide left = BorderSide.none, required InvalidType color})',
+      'paintNonUniformBorder': 'void paintNonUniformBorder(Canvas canvas, Rect rect, {required BorderRadius? borderRadius, required TextDirection? textDirection, BoxShape shape = BoxShape.rectangle, BorderSide top = BorderSide.none, BorderSide right = BorderSide.none, BorderSide bottom = BorderSide.none, BorderSide left = BorderSide.none, required Color color})',
     },
   );
 }
@@ -4572,17 +4045,11 @@ BridgedClass _createBorderBridge() {
         return $flutter_16.Border.symmetric(vertical: vertical, horizontal: horizontal);
       },
       'all': (visitor, positional, named) {
+        final color = D4.getNamedArgWithDefault<Color>(named, 'color', const $dart_ui.Color(0xFF000000));
         final width = D4.getNamedArgWithDefault<double>(named, 'width', 1.0);
         final style = D4.getNamedArgWithDefault<$flutter_15.BorderStyle>(named, 'style', $flutter_15.BorderStyle.solid);
         final strokeAlign = D4.getNamedArgWithDefault<double>(named, 'strokeAlign', $flutter_15.BorderSide.strokeAlignInside);
-        if (!named.containsKey('color')) {
-          return $flutter_16.Border.all(width: width, style: style, strokeAlign: strokeAlign);
-        }
-        if (named.containsKey('color')) {
-          final color = D4.getRequiredNamedArg<dynamic>(named, 'color', 'Border');
-          return $flutter_16.Border.all(width: width, style: style, strokeAlign: strokeAlign, color: color);
-        }
-        throw StateError('Unreachable: all named parameter combinations should be covered');
+        return $flutter_16.Border.all(color: color, width: width, style: style, strokeAlign: strokeAlign);
       },
     },
     getters: {
@@ -4626,63 +4093,37 @@ BridgedClass _createBorderBridge() {
       'getOuterPath': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_16.Border>(target, 'Border');
         D4.requireMinArgs(positional, 1, 'getOuterPath');
-        final rect = D4.getRequiredArg<dynamic>(positional, 0, 'rect', 'getOuterPath');
-        if (!named.containsKey('textDirection')) {
-          return t.getOuterPath(rect);
-        }
-        if (named.containsKey('textDirection')) {
-          final textDirection = D4.getRequiredNamedArg<dynamic>(named, 'textDirection', 'getOuterPath');
-          return t.getOuterPath(rect, textDirection: textDirection);
-        }
-        throw StateError('Unreachable: all named parameter combinations should be covered');
+        final rect = D4.getRequiredArg<Rect>(positional, 0, 'rect', 'getOuterPath');
+        final textDirection = D4.getOptionalNamedArg<TextDirection?>(named, 'textDirection');
+        return t.getOuterPath(rect, textDirection: textDirection);
       },
       'getInnerPath': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_16.Border>(target, 'Border');
         D4.requireMinArgs(positional, 1, 'getInnerPath');
-        final rect = D4.getRequiredArg<dynamic>(positional, 0, 'rect', 'getInnerPath');
-        if (!named.containsKey('textDirection')) {
-          return t.getInnerPath(rect);
-        }
-        if (named.containsKey('textDirection')) {
-          final textDirection = D4.getRequiredNamedArg<dynamic>(named, 'textDirection', 'getInnerPath');
-          return t.getInnerPath(rect, textDirection: textDirection);
-        }
-        throw StateError('Unreachable: all named parameter combinations should be covered');
+        final rect = D4.getRequiredArg<Rect>(positional, 0, 'rect', 'getInnerPath');
+        final textDirection = D4.getOptionalNamedArg<TextDirection?>(named, 'textDirection');
+        return t.getInnerPath(rect, textDirection: textDirection);
       },
       'paintInterior': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_16.Border>(target, 'Border');
         D4.requireMinArgs(positional, 3, 'paintInterior');
-        final canvas = D4.getRequiredArg<dynamic>(positional, 0, 'canvas', 'paintInterior');
-        final rect = D4.getRequiredArg<dynamic>(positional, 1, 'rect', 'paintInterior');
-        final paint = D4.getRequiredArg<dynamic>(positional, 2, 'paint', 'paintInterior');
-        if (!named.containsKey('textDirection')) {
-          t.paintInterior(canvas, rect, paint);
-          return null;
-        }
-        if (named.containsKey('textDirection')) {
-          final textDirection = D4.getRequiredNamedArg<dynamic>(named, 'textDirection', 'paintInterior');
-          t.paintInterior(canvas, rect, paint, textDirection: textDirection);
-          return null;
-        }
-        throw StateError('Unreachable: all named parameter combinations should be covered');
+        final canvas = D4.getRequiredArg<Canvas>(positional, 0, 'canvas', 'paintInterior');
+        final rect = D4.getRequiredArg<Rect>(positional, 1, 'rect', 'paintInterior');
+        final paint = D4.getRequiredArg<Paint>(positional, 2, 'paint', 'paintInterior');
+        final textDirection = D4.getOptionalNamedArg<TextDirection?>(named, 'textDirection');
+        t.paintInterior(canvas, rect, paint, textDirection: textDirection);
+        return null;
       },
       'paint': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_16.Border>(target, 'Border');
         D4.requireMinArgs(positional, 2, 'paint');
-        final canvas = D4.getRequiredArg<dynamic>(positional, 0, 'canvas', 'paint');
-        final rect = D4.getRequiredArg<dynamic>(positional, 1, 'rect', 'paint');
+        final canvas = D4.getRequiredArg<Canvas>(positional, 0, 'canvas', 'paint');
+        final rect = D4.getRequiredArg<Rect>(positional, 1, 'rect', 'paint');
+        final textDirection = D4.getOptionalNamedArg<TextDirection?>(named, 'textDirection');
         final shape = D4.getNamedArgWithDefault<$flutter_16.BoxShape>(named, 'shape', $flutter_16.BoxShape.rectangle);
         final borderRadius = D4.getOptionalNamedArg<$flutter_14.BorderRadius?>(named, 'borderRadius');
-        if (!named.containsKey('textDirection')) {
-          t.paint(canvas, rect, shape: shape, borderRadius: borderRadius);
-          return null;
-        }
-        if (named.containsKey('textDirection')) {
-          final textDirection = D4.getRequiredNamedArg<dynamic>(named, 'textDirection', 'paint');
-          t.paint(canvas, rect, shape: shape, borderRadius: borderRadius, textDirection: textDirection);
-          return null;
-        }
-        throw StateError('Unreachable: all named parameter combinations should be covered');
+        t.paint(canvas, rect, textDirection: textDirection, shape: shape, borderRadius: borderRadius);
+        return null;
       },
       'toString': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_16.Border>(target, 'Border');
@@ -4720,17 +4161,17 @@ BridgedClass _createBorderBridge() {
       '': 'const Border({BorderSide top = BorderSide.none, BorderSide right = BorderSide.none, BorderSide bottom = BorderSide.none, BorderSide left = BorderSide.none})',
       'fromBorderSide': 'const Border.fromBorderSide(BorderSide side)',
       'symmetric': 'const Border.symmetric({BorderSide vertical = BorderSide.none, BorderSide horizontal = BorderSide.none})',
-      'all': 'factory Border.all({InvalidType color = const Color(0xFF000000), double width = 1.0, BorderStyle style = BorderStyle.solid, double strokeAlign = BorderSide.strokeAlignInside})',
+      'all': 'factory Border.all({Color color = const Color(0xFF000000), double width = 1.0, BorderStyle style = BorderStyle.solid, double strokeAlign = BorderSide.strokeAlignInside})',
     },
     methodSignatures: {
       'add': 'Border? add(ShapeBorder other, {bool reversed = false})',
       'scale': 'Border scale(double t)',
       'lerpFrom': 'ShapeBorder? lerpFrom(ShapeBorder? a, double t)',
       'lerpTo': 'ShapeBorder? lerpTo(ShapeBorder? b, double t)',
-      'getOuterPath': 'InvalidType getOuterPath(InvalidType rect, {InvalidType textDirection})',
-      'getInnerPath': 'InvalidType getInnerPath(InvalidType rect, {InvalidType textDirection})',
-      'paintInterior': 'void paintInterior(InvalidType canvas, InvalidType rect, InvalidType paint, {InvalidType textDirection})',
-      'paint': 'void paint(InvalidType canvas, InvalidType rect, {InvalidType textDirection, BoxShape shape = BoxShape.rectangle, BorderRadius? borderRadius})',
+      'getOuterPath': 'Path getOuterPath(Rect rect, {TextDirection? textDirection})',
+      'getInnerPath': 'Path getInnerPath(Rect rect, {TextDirection? textDirection})',
+      'paintInterior': 'void paintInterior(Canvas canvas, Rect rect, Paint paint, {TextDirection? textDirection})',
+      'paint': 'void paint(Canvas canvas, Rect rect, {TextDirection? textDirection, BoxShape shape = BoxShape.rectangle, BorderRadius? borderRadius})',
       'toString': 'String toString()',
     },
     getterSignatures: {
@@ -4810,63 +4251,37 @@ BridgedClass _createBorderDirectionalBridge() {
       'getOuterPath': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_16.BorderDirectional>(target, 'BorderDirectional');
         D4.requireMinArgs(positional, 1, 'getOuterPath');
-        final rect = D4.getRequiredArg<dynamic>(positional, 0, 'rect', 'getOuterPath');
-        if (!named.containsKey('textDirection')) {
-          return t.getOuterPath(rect);
-        }
-        if (named.containsKey('textDirection')) {
-          final textDirection = D4.getRequiredNamedArg<dynamic>(named, 'textDirection', 'getOuterPath');
-          return t.getOuterPath(rect, textDirection: textDirection);
-        }
-        throw StateError('Unreachable: all named parameter combinations should be covered');
+        final rect = D4.getRequiredArg<Rect>(positional, 0, 'rect', 'getOuterPath');
+        final textDirection = D4.getOptionalNamedArg<TextDirection?>(named, 'textDirection');
+        return t.getOuterPath(rect, textDirection: textDirection);
       },
       'getInnerPath': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_16.BorderDirectional>(target, 'BorderDirectional');
         D4.requireMinArgs(positional, 1, 'getInnerPath');
-        final rect = D4.getRequiredArg<dynamic>(positional, 0, 'rect', 'getInnerPath');
-        if (!named.containsKey('textDirection')) {
-          return t.getInnerPath(rect);
-        }
-        if (named.containsKey('textDirection')) {
-          final textDirection = D4.getRequiredNamedArg<dynamic>(named, 'textDirection', 'getInnerPath');
-          return t.getInnerPath(rect, textDirection: textDirection);
-        }
-        throw StateError('Unreachable: all named parameter combinations should be covered');
+        final rect = D4.getRequiredArg<Rect>(positional, 0, 'rect', 'getInnerPath');
+        final textDirection = D4.getOptionalNamedArg<TextDirection?>(named, 'textDirection');
+        return t.getInnerPath(rect, textDirection: textDirection);
       },
       'paintInterior': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_16.BorderDirectional>(target, 'BorderDirectional');
         D4.requireMinArgs(positional, 3, 'paintInterior');
-        final canvas = D4.getRequiredArg<dynamic>(positional, 0, 'canvas', 'paintInterior');
-        final rect = D4.getRequiredArg<dynamic>(positional, 1, 'rect', 'paintInterior');
-        final paint = D4.getRequiredArg<dynamic>(positional, 2, 'paint', 'paintInterior');
-        if (!named.containsKey('textDirection')) {
-          t.paintInterior(canvas, rect, paint);
-          return null;
-        }
-        if (named.containsKey('textDirection')) {
-          final textDirection = D4.getRequiredNamedArg<dynamic>(named, 'textDirection', 'paintInterior');
-          t.paintInterior(canvas, rect, paint, textDirection: textDirection);
-          return null;
-        }
-        throw StateError('Unreachable: all named parameter combinations should be covered');
+        final canvas = D4.getRequiredArg<Canvas>(positional, 0, 'canvas', 'paintInterior');
+        final rect = D4.getRequiredArg<Rect>(positional, 1, 'rect', 'paintInterior');
+        final paint = D4.getRequiredArg<Paint>(positional, 2, 'paint', 'paintInterior');
+        final textDirection = D4.getOptionalNamedArg<TextDirection?>(named, 'textDirection');
+        t.paintInterior(canvas, rect, paint, textDirection: textDirection);
+        return null;
       },
       'paint': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_16.BorderDirectional>(target, 'BorderDirectional');
         D4.requireMinArgs(positional, 2, 'paint');
-        final canvas = D4.getRequiredArg<dynamic>(positional, 0, 'canvas', 'paint');
-        final rect = D4.getRequiredArg<dynamic>(positional, 1, 'rect', 'paint');
+        final canvas = D4.getRequiredArg<Canvas>(positional, 0, 'canvas', 'paint');
+        final rect = D4.getRequiredArg<Rect>(positional, 1, 'rect', 'paint');
+        final textDirection = D4.getOptionalNamedArg<TextDirection?>(named, 'textDirection');
         final shape = D4.getNamedArgWithDefault<$flutter_16.BoxShape>(named, 'shape', $flutter_16.BoxShape.rectangle);
         final borderRadius = D4.getOptionalNamedArg<$flutter_14.BorderRadius?>(named, 'borderRadius');
-        if (!named.containsKey('textDirection')) {
-          t.paint(canvas, rect, shape: shape, borderRadius: borderRadius);
-          return null;
-        }
-        if (named.containsKey('textDirection')) {
-          final textDirection = D4.getRequiredNamedArg<dynamic>(named, 'textDirection', 'paint');
-          t.paint(canvas, rect, shape: shape, borderRadius: borderRadius, textDirection: textDirection);
-          return null;
-        }
-        throw StateError('Unreachable: all named parameter combinations should be covered');
+        t.paint(canvas, rect, textDirection: textDirection, shape: shape, borderRadius: borderRadius);
+        return null;
       },
       'toString': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_16.BorderDirectional>(target, 'BorderDirectional');
@@ -4908,10 +4323,10 @@ BridgedClass _createBorderDirectionalBridge() {
       'scale': 'BorderDirectional scale(double t)',
       'lerpFrom': 'ShapeBorder? lerpFrom(ShapeBorder? a, double t)',
       'lerpTo': 'ShapeBorder? lerpTo(ShapeBorder? b, double t)',
-      'getOuterPath': 'InvalidType getOuterPath(InvalidType rect, {InvalidType textDirection})',
-      'getInnerPath': 'InvalidType getInnerPath(InvalidType rect, {InvalidType textDirection})',
-      'paintInterior': 'void paintInterior(InvalidType canvas, InvalidType rect, InvalidType paint, {InvalidType textDirection})',
-      'paint': 'void paint(InvalidType canvas, InvalidType rect, {InvalidType textDirection, BoxShape shape = BoxShape.rectangle, BorderRadius? borderRadius})',
+      'getOuterPath': 'Path getOuterPath(Rect rect, {TextDirection? textDirection})',
+      'getInnerPath': 'Path getInnerPath(Rect rect, {TextDirection? textDirection})',
+      'paintInterior': 'void paintInterior(Canvas canvas, Rect rect, Paint paint, {TextDirection? textDirection})',
+      'paint': 'void paint(Canvas canvas, Rect rect, {TextDirection? textDirection, BoxShape shape = BoxShape.rectangle, BorderRadius? borderRadius})',
       'toString': 'String toString()',
     },
     getterSignatures: {
@@ -4943,29 +4358,15 @@ BridgedClass _createBoxDecorationBridge() {
     hierarchyDepth: 2,
     constructors: {
       '': (visitor, positional, named) {
+        final color = D4.getOptionalNamedArg<Color?>(named, 'color');
         final image = D4.getOptionalNamedArg<$flutter_26.DecorationImage?>(named, 'image');
         final border = D4.getOptionalNamedArg<$flutter_16.BoxBorder?>(named, 'border');
         final borderRadius = D4.getOptionalNamedArg<$flutter_14.BorderRadiusGeometry?>(named, 'borderRadius');
         final boxShadow = D4.coerceListOrNull<$flutter_19.BoxShadow>(named['boxShadow'], 'boxShadow');
         final gradient = D4.getOptionalNamedArg<$flutter_31.Gradient?>(named, 'gradient');
+        final backgroundBlendMode = D4.getOptionalNamedArg<BlendMode?>(named, 'backgroundBlendMode');
         final shape = D4.getNamedArgWithDefault<$flutter_16.BoxShape>(named, 'shape', $flutter_16.BoxShape.rectangle);
-        if (!named.containsKey('color') && !named.containsKey('backgroundBlendMode')) {
-          return $flutter_17.BoxDecoration(image: image, border: border, borderRadius: borderRadius, boxShadow: boxShadow, gradient: gradient, shape: shape);
-        }
-        if (named.containsKey('color') && !named.containsKey('backgroundBlendMode')) {
-          final color = D4.getRequiredNamedArg<dynamic>(named, 'color', 'BoxDecoration');
-          return $flutter_17.BoxDecoration(image: image, border: border, borderRadius: borderRadius, boxShadow: boxShadow, gradient: gradient, shape: shape, color: color);
-        }
-        if (!named.containsKey('color') && named.containsKey('backgroundBlendMode')) {
-          final backgroundBlendMode = D4.getRequiredNamedArg<dynamic>(named, 'backgroundBlendMode', 'BoxDecoration');
-          return $flutter_17.BoxDecoration(image: image, border: border, borderRadius: borderRadius, boxShadow: boxShadow, gradient: gradient, shape: shape, backgroundBlendMode: backgroundBlendMode);
-        }
-        if (named.containsKey('color') && named.containsKey('backgroundBlendMode')) {
-          final color = D4.getRequiredNamedArg<dynamic>(named, 'color', 'BoxDecoration');
-          final backgroundBlendMode = D4.getRequiredNamedArg<dynamic>(named, 'backgroundBlendMode', 'BoxDecoration');
-          return $flutter_17.BoxDecoration(image: image, border: border, borderRadius: borderRadius, boxShadow: boxShadow, gradient: gradient, shape: shape, color: color, backgroundBlendMode: backgroundBlendMode);
-        }
-        throw StateError('Unreachable: all named parameter combinations should be covered');
+        return $flutter_17.BoxDecoration(color: color, image: image, border: border, borderRadius: borderRadius, boxShadow: boxShadow, gradient: gradient, backgroundBlendMode: backgroundBlendMode, shape: shape);
       },
     },
     getters: {
@@ -5007,27 +4408,21 @@ BridgedClass _createBoxDecorationBridge() {
       'hitTest': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_17.BoxDecoration>(target, 'BoxDecoration');
         D4.requireMinArgs(positional, 2, 'hitTest');
-        final size = D4.getRequiredArg<dynamic>(positional, 0, 'size', 'hitTest');
-        final position = D4.getRequiredArg<dynamic>(positional, 1, 'position', 'hitTest');
-        if (!named.containsKey('textDirection')) {
-          return t.hitTest(size, position);
-        }
-        if (named.containsKey('textDirection')) {
-          final textDirection = D4.getRequiredNamedArg<dynamic>(named, 'textDirection', 'hitTest');
-          return t.hitTest(size, position, textDirection: textDirection);
-        }
-        throw StateError('Unreachable: all named parameter combinations should be covered');
+        final size = D4.getRequiredArg<Size>(positional, 0, 'size', 'hitTest');
+        final position = D4.getRequiredArg<Offset>(positional, 1, 'position', 'hitTest');
+        final textDirection = D4.getOptionalNamedArg<TextDirection?>(named, 'textDirection');
+        return t.hitTest(size, position, textDirection: textDirection);
       },
       'createBoxPainter': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_17.BoxDecoration>(target, 'BoxDecoration');
-        final onChanged = D4.getOptionalArg<dynamic>(positional, 0, 'onChanged');
-        return t.createBoxPainter(onChanged);
+        final onChangedRaw = positional.isNotEmpty ? positional[0] : null;
+        return t.createBoxPainter(onChangedRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onChangedRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
       },
       'getClipPath': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_17.BoxDecoration>(target, 'BoxDecoration');
         D4.requireMinArgs(positional, 2, 'getClipPath');
-        final rect = D4.getRequiredArg<dynamic>(positional, 0, 'rect', 'getClipPath');
-        final textDirection = D4.getRequiredArg<dynamic>(positional, 1, 'textDirection', 'getClipPath');
+        final rect = D4.getRequiredArg<Rect>(positional, 0, 'rect', 'getClipPath');
+        final textDirection = D4.getRequiredArg<TextDirection>(positional, 1, 'textDirection', 'getClipPath');
         return t.getClipPath(rect, textDirection);
       },
       'toString': (visitor, target, positional, named, typeArgs) {
@@ -5050,29 +4445,15 @@ BridgedClass _createBoxDecorationBridge() {
       },
       'copyWith': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_17.BoxDecoration>(target, 'BoxDecoration');
+        final color = D4.getOptionalNamedArg<Color?>(named, 'color');
         final image = D4.getOptionalNamedArg<$flutter_26.DecorationImage?>(named, 'image');
         final border = D4.getOptionalNamedArg<$flutter_16.BoxBorder?>(named, 'border');
         final borderRadius = D4.getOptionalNamedArg<$flutter_14.BorderRadiusGeometry?>(named, 'borderRadius');
         final boxShadow = D4.coerceListOrNull<$flutter_19.BoxShadow>(named['boxShadow'], 'boxShadow');
         final gradient = D4.getOptionalNamedArg<$flutter_31.Gradient?>(named, 'gradient');
+        final backgroundBlendMode = D4.getOptionalNamedArg<BlendMode?>(named, 'backgroundBlendMode');
         final shape = D4.getOptionalNamedArg<$flutter_16.BoxShape?>(named, 'shape');
-        if (!named.containsKey('color') && !named.containsKey('backgroundBlendMode')) {
-          return t.copyWith(image: image, border: border, borderRadius: borderRadius, boxShadow: boxShadow, gradient: gradient, shape: shape);
-        }
-        if (named.containsKey('color') && !named.containsKey('backgroundBlendMode')) {
-          final color = D4.getRequiredNamedArg<dynamic>(named, 'color', 'copyWith');
-          return t.copyWith(image: image, border: border, borderRadius: borderRadius, boxShadow: boxShadow, gradient: gradient, shape: shape, color: color);
-        }
-        if (!named.containsKey('color') && named.containsKey('backgroundBlendMode')) {
-          final backgroundBlendMode = D4.getRequiredNamedArg<dynamic>(named, 'backgroundBlendMode', 'copyWith');
-          return t.copyWith(image: image, border: border, borderRadius: borderRadius, boxShadow: boxShadow, gradient: gradient, shape: shape, backgroundBlendMode: backgroundBlendMode);
-        }
-        if (named.containsKey('color') && named.containsKey('backgroundBlendMode')) {
-          final color = D4.getRequiredNamedArg<dynamic>(named, 'color', 'copyWith');
-          final backgroundBlendMode = D4.getRequiredNamedArg<dynamic>(named, 'backgroundBlendMode', 'copyWith');
-          return t.copyWith(image: image, border: border, borderRadius: borderRadius, boxShadow: boxShadow, gradient: gradient, shape: shape, color: color, backgroundBlendMode: backgroundBlendMode);
-        }
-        throw StateError('Unreachable: all named parameter combinations should be covered');
+        return t.copyWith(color: color, image: image, border: border, borderRadius: borderRadius, boxShadow: boxShadow, gradient: gradient, backgroundBlendMode: backgroundBlendMode, shape: shape);
       },
       'scale': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_17.BoxDecoration>(target, 'BoxDecoration');
@@ -5098,32 +4479,32 @@ BridgedClass _createBoxDecorationBridge() {
       },
     },
     constructorSignatures: {
-      '': 'const BoxDecoration({InvalidType color, DecorationImage? image, BoxBorder? border, BorderRadiusGeometry? borderRadius, List<BoxShadow>? boxShadow, Gradient? gradient, InvalidType backgroundBlendMode, BoxShape shape = BoxShape.rectangle})',
+      '': 'const BoxDecoration({Color? color, DecorationImage? image, BoxBorder? border, BorderRadiusGeometry? borderRadius, List<BoxShadow>? boxShadow, Gradient? gradient, BlendMode? backgroundBlendMode, BoxShape shape = BoxShape.rectangle})',
     },
     methodSignatures: {
       'toStringShort': 'String toStringShort()',
       'debugAssertIsValid': 'bool debugAssertIsValid()',
       'lerpFrom': 'BoxDecoration? lerpFrom(Decoration? a, double t)',
       'lerpTo': 'BoxDecoration? lerpTo(Decoration? b, double t)',
-      'hitTest': 'bool hitTest(InvalidType size, InvalidType position, {InvalidType textDirection})',
-      'createBoxPainter': 'BoxPainter createBoxPainter([InvalidType onChanged])',
-      'getClipPath': 'InvalidType getClipPath(InvalidType rect, InvalidType textDirection)',
+      'hitTest': 'bool hitTest(Size size, Offset position, {TextDirection? textDirection})',
+      'createBoxPainter': 'BoxPainter createBoxPainter([VoidCallback? onChanged])',
+      'getClipPath': 'Path getClipPath(Rect rect, TextDirection textDirection)',
       'toString': 'String toString({DiagnosticLevel minLevel = DiagnosticLevel.info})',
       'toDiagnosticsNode': 'DiagnosticsNode toDiagnosticsNode({String? name, DiagnosticsTreeStyle? style})',
       'debugFillProperties': 'void debugFillProperties(DiagnosticPropertiesBuilder properties)',
-      'copyWith': 'BoxDecoration copyWith({InvalidType color, DecorationImage? image, BoxBorder? border, BorderRadiusGeometry? borderRadius, List<BoxShadow>? boxShadow, Gradient? gradient, InvalidType backgroundBlendMode, BoxShape? shape})',
+      'copyWith': 'BoxDecoration copyWith({Color? color, DecorationImage? image, BoxBorder? border, BorderRadiusGeometry? borderRadius, List<BoxShadow>? boxShadow, Gradient? gradient, BlendMode? backgroundBlendMode, BoxShape? shape})',
       'scale': 'BoxDecoration scale(double factor)',
     },
     getterSignatures: {
       'padding': 'EdgeInsetsGeometry get padding',
       'isComplex': 'bool get isComplex',
-      'color': 'InvalidType get color',
+      'color': 'Color? get color',
       'image': 'DecorationImage? get image',
       'border': 'BoxBorder? get border',
       'borderRadius': 'BorderRadiusGeometry? get borderRadius',
       'boxShadow': 'List<BoxShadow>? get boxShadow',
       'gradient': 'Gradient? get gradient',
-      'backgroundBlendMode': 'InvalidType get backgroundBlendMode',
+      'backgroundBlendMode': 'BlendMode? get backgroundBlendMode',
       'shape': 'BoxShape get shape',
       'hashCode': 'int get hashCode',
     },
@@ -5145,8 +4526,8 @@ BridgedClass _createFittedSizesBridge() {
     constructors: {
       '': (visitor, positional, named) {
         D4.requireMinArgs(positional, 2, 'FittedSizes');
-        final source = D4.getRequiredArg<dynamic>(positional, 0, 'source', 'FittedSizes');
-        final destination = D4.getRequiredArg<dynamic>(positional, 1, 'destination', 'FittedSizes');
+        final source = D4.getRequiredArg<Size>(positional, 0, 'source', 'FittedSizes');
+        final destination = D4.getRequiredArg<Size>(positional, 1, 'destination', 'FittedSizes');
         return $flutter_18.FittedSizes(source, destination);
       },
     },
@@ -5155,11 +4536,11 @@ BridgedClass _createFittedSizesBridge() {
       'destination': (visitor, target) => D4.validateTarget<$flutter_18.FittedSizes>(target, 'FittedSizes').destination,
     },
     constructorSignatures: {
-      '': 'const FittedSizes(InvalidType source, InvalidType destination)',
+      '': 'const FittedSizes(Size source, Size destination)',
     },
     getterSignatures: {
-      'source': 'InvalidType get source',
-      'destination': 'InvalidType get destination',
+      'source': 'Size get source',
+      'destination': 'Size get destination',
     },
   );
 }
@@ -5173,88 +4554,19 @@ BridgedClass _createBoxShadowBridge() {
     nativeType: $flutter_19.BoxShadow,
     name: 'BoxShadow',
     isAssignable: (v) => v is $flutter_19.BoxShadow,
+    hierarchyDepth: 1,
     constructors: {
       '': (visitor, positional, named) {
+        final offset = D4.getNamedArgWithDefault<Offset>(named, 'offset', $dart_ui.Offset.zero);
+        final blurRadius = D4.getNamedArgWithDefault<double>(named, 'blurRadius', 0.0);
         final spreadRadius = D4.getNamedArgWithDefault<double>(named, 'spreadRadius', 0.0);
-        if (!named.containsKey('color') && !named.containsKey('offset') && !named.containsKey('blurRadius') && !named.containsKey('blurStyle')) {
-          return $flutter_19.BoxShadow(spreadRadius: spreadRadius);
+        final blurStyle = D4.getNamedArgWithDefault<BlurStyle>(named, 'blurStyle', $dart_ui.BlurStyle.normal);
+        if (!named.containsKey('color')) {
+          return $flutter_19.BoxShadow(offset: offset, blurRadius: blurRadius, spreadRadius: spreadRadius, blurStyle: blurStyle);
         }
-        if (named.containsKey('color') && !named.containsKey('offset') && !named.containsKey('blurRadius') && !named.containsKey('blurStyle')) {
-          final color = D4.getRequiredNamedArg<dynamic>(named, 'color', 'BoxShadow');
-          return $flutter_19.BoxShadow(spreadRadius: spreadRadius, color: color);
-        }
-        if (!named.containsKey('color') && named.containsKey('offset') && !named.containsKey('blurRadius') && !named.containsKey('blurStyle')) {
-          final offset = D4.getRequiredNamedArg<dynamic>(named, 'offset', 'BoxShadow');
-          return $flutter_19.BoxShadow(spreadRadius: spreadRadius, offset: offset);
-        }
-        if (named.containsKey('color') && named.containsKey('offset') && !named.containsKey('blurRadius') && !named.containsKey('blurStyle')) {
-          final color = D4.getRequiredNamedArg<dynamic>(named, 'color', 'BoxShadow');
-          final offset = D4.getRequiredNamedArg<dynamic>(named, 'offset', 'BoxShadow');
-          return $flutter_19.BoxShadow(spreadRadius: spreadRadius, color: color, offset: offset);
-        }
-        if (!named.containsKey('color') && !named.containsKey('offset') && named.containsKey('blurRadius') && !named.containsKey('blurStyle')) {
-          final blurRadius = D4.getRequiredNamedArg<dynamic>(named, 'blurRadius', 'BoxShadow');
-          return $flutter_19.BoxShadow(spreadRadius: spreadRadius, blurRadius: blurRadius);
-        }
-        if (named.containsKey('color') && !named.containsKey('offset') && named.containsKey('blurRadius') && !named.containsKey('blurStyle')) {
-          final color = D4.getRequiredNamedArg<dynamic>(named, 'color', 'BoxShadow');
-          final blurRadius = D4.getRequiredNamedArg<dynamic>(named, 'blurRadius', 'BoxShadow');
-          return $flutter_19.BoxShadow(spreadRadius: spreadRadius, color: color, blurRadius: blurRadius);
-        }
-        if (!named.containsKey('color') && named.containsKey('offset') && named.containsKey('blurRadius') && !named.containsKey('blurStyle')) {
-          final offset = D4.getRequiredNamedArg<dynamic>(named, 'offset', 'BoxShadow');
-          final blurRadius = D4.getRequiredNamedArg<dynamic>(named, 'blurRadius', 'BoxShadow');
-          return $flutter_19.BoxShadow(spreadRadius: spreadRadius, offset: offset, blurRadius: blurRadius);
-        }
-        if (named.containsKey('color') && named.containsKey('offset') && named.containsKey('blurRadius') && !named.containsKey('blurStyle')) {
-          final color = D4.getRequiredNamedArg<dynamic>(named, 'color', 'BoxShadow');
-          final offset = D4.getRequiredNamedArg<dynamic>(named, 'offset', 'BoxShadow');
-          final blurRadius = D4.getRequiredNamedArg<dynamic>(named, 'blurRadius', 'BoxShadow');
-          return $flutter_19.BoxShadow(spreadRadius: spreadRadius, color: color, offset: offset, blurRadius: blurRadius);
-        }
-        if (!named.containsKey('color') && !named.containsKey('offset') && !named.containsKey('blurRadius') && named.containsKey('blurStyle')) {
-          final blurStyle = D4.getRequiredNamedArg<dynamic>(named, 'blurStyle', 'BoxShadow');
-          return $flutter_19.BoxShadow(spreadRadius: spreadRadius, blurStyle: blurStyle);
-        }
-        if (named.containsKey('color') && !named.containsKey('offset') && !named.containsKey('blurRadius') && named.containsKey('blurStyle')) {
-          final color = D4.getRequiredNamedArg<dynamic>(named, 'color', 'BoxShadow');
-          final blurStyle = D4.getRequiredNamedArg<dynamic>(named, 'blurStyle', 'BoxShadow');
-          return $flutter_19.BoxShadow(spreadRadius: spreadRadius, color: color, blurStyle: blurStyle);
-        }
-        if (!named.containsKey('color') && named.containsKey('offset') && !named.containsKey('blurRadius') && named.containsKey('blurStyle')) {
-          final offset = D4.getRequiredNamedArg<dynamic>(named, 'offset', 'BoxShadow');
-          final blurStyle = D4.getRequiredNamedArg<dynamic>(named, 'blurStyle', 'BoxShadow');
-          return $flutter_19.BoxShadow(spreadRadius: spreadRadius, offset: offset, blurStyle: blurStyle);
-        }
-        if (named.containsKey('color') && named.containsKey('offset') && !named.containsKey('blurRadius') && named.containsKey('blurStyle')) {
-          final color = D4.getRequiredNamedArg<dynamic>(named, 'color', 'BoxShadow');
-          final offset = D4.getRequiredNamedArg<dynamic>(named, 'offset', 'BoxShadow');
-          final blurStyle = D4.getRequiredNamedArg<dynamic>(named, 'blurStyle', 'BoxShadow');
-          return $flutter_19.BoxShadow(spreadRadius: spreadRadius, color: color, offset: offset, blurStyle: blurStyle);
-        }
-        if (!named.containsKey('color') && !named.containsKey('offset') && named.containsKey('blurRadius') && named.containsKey('blurStyle')) {
-          final blurRadius = D4.getRequiredNamedArg<dynamic>(named, 'blurRadius', 'BoxShadow');
-          final blurStyle = D4.getRequiredNamedArg<dynamic>(named, 'blurStyle', 'BoxShadow');
-          return $flutter_19.BoxShadow(spreadRadius: spreadRadius, blurRadius: blurRadius, blurStyle: blurStyle);
-        }
-        if (named.containsKey('color') && !named.containsKey('offset') && named.containsKey('blurRadius') && named.containsKey('blurStyle')) {
-          final color = D4.getRequiredNamedArg<dynamic>(named, 'color', 'BoxShadow');
-          final blurRadius = D4.getRequiredNamedArg<dynamic>(named, 'blurRadius', 'BoxShadow');
-          final blurStyle = D4.getRequiredNamedArg<dynamic>(named, 'blurStyle', 'BoxShadow');
-          return $flutter_19.BoxShadow(spreadRadius: spreadRadius, color: color, blurRadius: blurRadius, blurStyle: blurStyle);
-        }
-        if (!named.containsKey('color') && named.containsKey('offset') && named.containsKey('blurRadius') && named.containsKey('blurStyle')) {
-          final offset = D4.getRequiredNamedArg<dynamic>(named, 'offset', 'BoxShadow');
-          final blurRadius = D4.getRequiredNamedArg<dynamic>(named, 'blurRadius', 'BoxShadow');
-          final blurStyle = D4.getRequiredNamedArg<dynamic>(named, 'blurStyle', 'BoxShadow');
-          return $flutter_19.BoxShadow(spreadRadius: spreadRadius, offset: offset, blurRadius: blurRadius, blurStyle: blurStyle);
-        }
-        if (named.containsKey('color') && named.containsKey('offset') && named.containsKey('blurRadius') && named.containsKey('blurStyle')) {
-          final color = D4.getRequiredNamedArg<dynamic>(named, 'color', 'BoxShadow');
-          final offset = D4.getRequiredNamedArg<dynamic>(named, 'offset', 'BoxShadow');
-          final blurRadius = D4.getRequiredNamedArg<dynamic>(named, 'blurRadius', 'BoxShadow');
-          final blurStyle = D4.getRequiredNamedArg<dynamic>(named, 'blurStyle', 'BoxShadow');
-          return $flutter_19.BoxShadow(spreadRadius: spreadRadius, color: color, offset: offset, blurRadius: blurRadius, blurStyle: blurStyle);
+        if (named.containsKey('color')) {
+          final color = D4.getRequiredNamedArg<Color>(named, 'color', 'BoxShadow');
+          return $flutter_19.BoxShadow(offset: offset, blurRadius: blurRadius, spreadRadius: spreadRadius, blurStyle: blurStyle, color: color);
         }
         throw StateError('Unreachable: all named parameter combinations should be covered');
       },
@@ -5263,6 +4575,10 @@ BridgedClass _createBoxShadowBridge() {
       'spreadRadius': (visitor, target) => D4.validateTarget<$flutter_19.BoxShadow>(target, 'BoxShadow').spreadRadius,
       'blurStyle': (visitor, target) => D4.validateTarget<$flutter_19.BoxShadow>(target, 'BoxShadow').blurStyle,
       'hashCode': (visitor, target) => D4.validateTarget<$flutter_19.BoxShadow>(target, 'BoxShadow').hashCode,
+      'color': (visitor, target) => D4.validateTarget<$flutter_19.BoxShadow>(target, 'BoxShadow').color,
+      'offset': (visitor, target) => D4.validateTarget<$flutter_19.BoxShadow>(target, 'BoxShadow').offset,
+      'blurRadius': (visitor, target) => D4.validateTarget<$flutter_19.BoxShadow>(target, 'BoxShadow').blurRadius,
+      'blurSigma': (visitor, target) => D4.validateTarget<$flutter_19.BoxShadow>(target, 'BoxShadow').blurSigma,
     },
     methods: {
       'toPaint': (visitor, target, positional, named, typeArgs) {
@@ -5277,45 +4593,12 @@ BridgedClass _createBoxShadowBridge() {
       },
       'copyWith': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_19.BoxShadow>(target, 'BoxShadow');
+        final color = D4.getOptionalNamedArg<Color?>(named, 'color');
+        final offset = D4.getOptionalNamedArg<Offset?>(named, 'offset');
         final blurRadius = D4.getOptionalNamedArg<double?>(named, 'blurRadius');
         final spreadRadius = D4.getOptionalNamedArg<double?>(named, 'spreadRadius');
-        if (!named.containsKey('color') && !named.containsKey('offset') && !named.containsKey('blurStyle')) {
-          return t.copyWith(blurRadius: blurRadius, spreadRadius: spreadRadius);
-        }
-        if (named.containsKey('color') && !named.containsKey('offset') && !named.containsKey('blurStyle')) {
-          final color = D4.getRequiredNamedArg<dynamic>(named, 'color', 'copyWith');
-          return t.copyWith(blurRadius: blurRadius, spreadRadius: spreadRadius, color: color);
-        }
-        if (!named.containsKey('color') && named.containsKey('offset') && !named.containsKey('blurStyle')) {
-          final offset = D4.getRequiredNamedArg<dynamic>(named, 'offset', 'copyWith');
-          return t.copyWith(blurRadius: blurRadius, spreadRadius: spreadRadius, offset: offset);
-        }
-        if (named.containsKey('color') && named.containsKey('offset') && !named.containsKey('blurStyle')) {
-          final color = D4.getRequiredNamedArg<dynamic>(named, 'color', 'copyWith');
-          final offset = D4.getRequiredNamedArg<dynamic>(named, 'offset', 'copyWith');
-          return t.copyWith(blurRadius: blurRadius, spreadRadius: spreadRadius, color: color, offset: offset);
-        }
-        if (!named.containsKey('color') && !named.containsKey('offset') && named.containsKey('blurStyle')) {
-          final blurStyle = D4.getRequiredNamedArg<dynamic>(named, 'blurStyle', 'copyWith');
-          return t.copyWith(blurRadius: blurRadius, spreadRadius: spreadRadius, blurStyle: blurStyle);
-        }
-        if (named.containsKey('color') && !named.containsKey('offset') && named.containsKey('blurStyle')) {
-          final color = D4.getRequiredNamedArg<dynamic>(named, 'color', 'copyWith');
-          final blurStyle = D4.getRequiredNamedArg<dynamic>(named, 'blurStyle', 'copyWith');
-          return t.copyWith(blurRadius: blurRadius, spreadRadius: spreadRadius, color: color, blurStyle: blurStyle);
-        }
-        if (!named.containsKey('color') && named.containsKey('offset') && named.containsKey('blurStyle')) {
-          final offset = D4.getRequiredNamedArg<dynamic>(named, 'offset', 'copyWith');
-          final blurStyle = D4.getRequiredNamedArg<dynamic>(named, 'blurStyle', 'copyWith');
-          return t.copyWith(blurRadius: blurRadius, spreadRadius: spreadRadius, offset: offset, blurStyle: blurStyle);
-        }
-        if (named.containsKey('color') && named.containsKey('offset') && named.containsKey('blurStyle')) {
-          final color = D4.getRequiredNamedArg<dynamic>(named, 'color', 'copyWith');
-          final offset = D4.getRequiredNamedArg<dynamic>(named, 'offset', 'copyWith');
-          final blurStyle = D4.getRequiredNamedArg<dynamic>(named, 'blurStyle', 'copyWith');
-          return t.copyWith(blurRadius: blurRadius, spreadRadius: spreadRadius, color: color, offset: offset, blurStyle: blurStyle);
-        }
-        throw StateError('Unreachable: all named parameter combinations should be covered');
+        final blurStyle = D4.getOptionalNamedArg<BlurStyle?>(named, 'blurStyle');
+        return t.copyWith(color: color, offset: offset, blurRadius: blurRadius, spreadRadius: spreadRadius, blurStyle: blurStyle);
       },
       'toString': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_19.BoxShadow>(target, 'BoxShadow');
@@ -5352,18 +4635,22 @@ BridgedClass _createBoxShadowBridge() {
       },
     },
     constructorSignatures: {
-      '': 'const BoxShadow({dynamic color, dynamic offset, dynamic blurRadius, double spreadRadius = 0.0, InvalidType blurStyle = BlurStyle.normal})',
+      '': 'const BoxShadow({Color color = const Color(_kColorDefault), Offset offset = Offset.zero, double blurRadius = 0.0, double spreadRadius = 0.0, BlurStyle blurStyle = BlurStyle.normal})',
     },
     methodSignatures: {
-      'toPaint': 'InvalidType toPaint()',
+      'toPaint': 'Paint toPaint()',
       'scale': 'BoxShadow scale(double factor)',
-      'copyWith': 'BoxShadow copyWith({InvalidType color, InvalidType offset, double? blurRadius, double? spreadRadius, InvalidType blurStyle})',
+      'copyWith': 'BoxShadow copyWith({Color? color, Offset? offset, double? blurRadius, double? spreadRadius, BlurStyle? blurStyle})',
       'toString': 'String toString()',
     },
     getterSignatures: {
       'spreadRadius': 'double get spreadRadius',
-      'blurStyle': 'InvalidType get blurStyle',
+      'blurStyle': 'BlurStyle get blurStyle',
       'hashCode': 'int get hashCode',
+      'color': 'Color get color',
+      'offset': 'Offset get offset',
+      'blurRadius': 'double get blurRadius',
+      'blurSigma': 'double get blurSigma',
     },
     staticMethodSignatures: {
       'lerp': 'BoxShadow? lerp(BoxShadow? a, BoxShadow? b, double t)',
@@ -5427,61 +4714,35 @@ BridgedClass _createCircleBorderBridge() {
       'getOuterPath': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_20.CircleBorder>(target, 'CircleBorder');
         D4.requireMinArgs(positional, 1, 'getOuterPath');
-        final rect = D4.getRequiredArg<dynamic>(positional, 0, 'rect', 'getOuterPath');
-        if (!named.containsKey('textDirection')) {
-          return t.getOuterPath(rect);
-        }
-        if (named.containsKey('textDirection')) {
-          final textDirection = D4.getRequiredNamedArg<dynamic>(named, 'textDirection', 'getOuterPath');
-          return t.getOuterPath(rect, textDirection: textDirection);
-        }
-        throw StateError('Unreachable: all named parameter combinations should be covered');
+        final rect = D4.getRequiredArg<Rect>(positional, 0, 'rect', 'getOuterPath');
+        final textDirection = D4.getOptionalNamedArg<TextDirection?>(named, 'textDirection');
+        return t.getOuterPath(rect, textDirection: textDirection);
       },
       'getInnerPath': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_20.CircleBorder>(target, 'CircleBorder');
         D4.requireMinArgs(positional, 1, 'getInnerPath');
-        final rect = D4.getRequiredArg<dynamic>(positional, 0, 'rect', 'getInnerPath');
-        if (!named.containsKey('textDirection')) {
-          return t.getInnerPath(rect);
-        }
-        if (named.containsKey('textDirection')) {
-          final textDirection = D4.getRequiredNamedArg<dynamic>(named, 'textDirection', 'getInnerPath');
-          return t.getInnerPath(rect, textDirection: textDirection);
-        }
-        throw StateError('Unreachable: all named parameter combinations should be covered');
+        final rect = D4.getRequiredArg<Rect>(positional, 0, 'rect', 'getInnerPath');
+        final textDirection = D4.getOptionalNamedArg<TextDirection?>(named, 'textDirection');
+        return t.getInnerPath(rect, textDirection: textDirection);
       },
       'paintInterior': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_20.CircleBorder>(target, 'CircleBorder');
         D4.requireMinArgs(positional, 3, 'paintInterior');
-        final canvas = D4.getRequiredArg<dynamic>(positional, 0, 'canvas', 'paintInterior');
-        final rect = D4.getRequiredArg<dynamic>(positional, 1, 'rect', 'paintInterior');
-        final paint = D4.getRequiredArg<dynamic>(positional, 2, 'paint', 'paintInterior');
-        if (!named.containsKey('textDirection')) {
-          t.paintInterior(canvas, rect, paint);
-          return null;
-        }
-        if (named.containsKey('textDirection')) {
-          final textDirection = D4.getRequiredNamedArg<dynamic>(named, 'textDirection', 'paintInterior');
-          t.paintInterior(canvas, rect, paint, textDirection: textDirection);
-          return null;
-        }
-        throw StateError('Unreachable: all named parameter combinations should be covered');
+        final canvas = D4.getRequiredArg<Canvas>(positional, 0, 'canvas', 'paintInterior');
+        final rect = D4.getRequiredArg<Rect>(positional, 1, 'rect', 'paintInterior');
+        final paint = D4.getRequiredArg<Paint>(positional, 2, 'paint', 'paintInterior');
+        final textDirection = D4.getOptionalNamedArg<TextDirection?>(named, 'textDirection');
+        t.paintInterior(canvas, rect, paint, textDirection: textDirection);
+        return null;
       },
       'paint': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_20.CircleBorder>(target, 'CircleBorder');
         D4.requireMinArgs(positional, 2, 'paint');
-        final canvas = D4.getRequiredArg<dynamic>(positional, 0, 'canvas', 'paint');
-        final rect = D4.getRequiredArg<dynamic>(positional, 1, 'rect', 'paint');
-        if (!named.containsKey('textDirection')) {
-          t.paint(canvas, rect);
-          return null;
-        }
-        if (named.containsKey('textDirection')) {
-          final textDirection = D4.getRequiredNamedArg<dynamic>(named, 'textDirection', 'paint');
-          t.paint(canvas, rect, textDirection: textDirection);
-          return null;
-        }
-        throw StateError('Unreachable: all named parameter combinations should be covered');
+        final canvas = D4.getRequiredArg<Canvas>(positional, 0, 'canvas', 'paint');
+        final rect = D4.getRequiredArg<Rect>(positional, 1, 'rect', 'paint');
+        final textDirection = D4.getOptionalNamedArg<TextDirection?>(named, 'textDirection');
+        t.paint(canvas, rect, textDirection: textDirection);
+        return null;
       },
       'toString': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_20.CircleBorder>(target, 'CircleBorder');
@@ -5514,10 +4775,10 @@ BridgedClass _createCircleBorderBridge() {
       'scale': 'ShapeBorder scale(double t)',
       'lerpFrom': 'ShapeBorder? lerpFrom(ShapeBorder? a, double t)',
       'lerpTo': 'ShapeBorder? lerpTo(ShapeBorder? b, double t)',
-      'getOuterPath': 'InvalidType getOuterPath(InvalidType rect, {InvalidType textDirection})',
-      'getInnerPath': 'InvalidType getInnerPath(InvalidType rect, {InvalidType textDirection})',
-      'paintInterior': 'void paintInterior(InvalidType canvas, InvalidType rect, InvalidType paint, {InvalidType textDirection})',
-      'paint': 'void paint(InvalidType canvas, InvalidType rect, {InvalidType textDirection})',
+      'getOuterPath': 'Path getOuterPath(Rect rect, {TextDirection? textDirection})',
+      'getInnerPath': 'Path getInnerPath(Rect rect, {TextDirection? textDirection})',
+      'paintInterior': 'void paintInterior(Canvas canvas, Rect rect, Paint paint, {TextDirection? textDirection})',
+      'paint': 'void paint(Canvas canvas, Rect rect, {TextDirection? textDirection})',
       'toString': 'String toString()',
       'copyWith': 'CircleBorder copyWith({BorderSide? side, double? eccentricity})',
     },
@@ -5550,52 +4811,64 @@ BridgedClass _createClipContextBridge() {
       'clipPathAndPaint': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_21.ClipContext>(target, 'ClipContext');
         D4.requireMinArgs(positional, 4, 'clipPathAndPaint');
-        final path = D4.getRequiredArg<dynamic>(positional, 0, 'path', 'clipPathAndPaint');
-        final clipBehavior = D4.getRequiredArg<dynamic>(positional, 1, 'clipBehavior', 'clipPathAndPaint');
-        final bounds = D4.getRequiredArg<dynamic>(positional, 2, 'bounds', 'clipPathAndPaint');
-        final painter = D4.getRequiredArg<dynamic>(positional, 3, 'painter', 'clipPathAndPaint');
-        t.clipPathAndPaint(path, clipBehavior, bounds, painter);
+        final path = D4.getRequiredArg<Path>(positional, 0, 'path', 'clipPathAndPaint');
+        final clipBehavior = D4.getRequiredArg<Clip>(positional, 1, 'clipBehavior', 'clipPathAndPaint');
+        final bounds = D4.getRequiredArg<Rect>(positional, 2, 'bounds', 'clipPathAndPaint');
+        if (positional.length <= 3) {
+          throw ArgumentError('clipPathAndPaint: Missing required argument "painter" at position 3');
+        }
+        final painterRaw = positional[3];
+        t.clipPathAndPaint(path, clipBehavior, bounds, () async { D4.callInterpreterCallback(visitor!, painterRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
         return null;
       },
       'clipRRectAndPaint': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_21.ClipContext>(target, 'ClipContext');
         D4.requireMinArgs(positional, 4, 'clipRRectAndPaint');
-        final rrect = D4.getRequiredArg<dynamic>(positional, 0, 'rrect', 'clipRRectAndPaint');
-        final clipBehavior = D4.getRequiredArg<dynamic>(positional, 1, 'clipBehavior', 'clipRRectAndPaint');
-        final bounds = D4.getRequiredArg<dynamic>(positional, 2, 'bounds', 'clipRRectAndPaint');
-        final painter = D4.getRequiredArg<dynamic>(positional, 3, 'painter', 'clipRRectAndPaint');
-        t.clipRRectAndPaint(rrect, clipBehavior, bounds, painter);
+        final rrect = D4.getRequiredArg<RRect>(positional, 0, 'rrect', 'clipRRectAndPaint');
+        final clipBehavior = D4.getRequiredArg<Clip>(positional, 1, 'clipBehavior', 'clipRRectAndPaint');
+        final bounds = D4.getRequiredArg<Rect>(positional, 2, 'bounds', 'clipRRectAndPaint');
+        if (positional.length <= 3) {
+          throw ArgumentError('clipRRectAndPaint: Missing required argument "painter" at position 3');
+        }
+        final painterRaw = positional[3];
+        t.clipRRectAndPaint(rrect, clipBehavior, bounds, () async { D4.callInterpreterCallback(visitor!, painterRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
         return null;
       },
       'clipRSuperellipseAndPaint': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_21.ClipContext>(target, 'ClipContext');
         D4.requireMinArgs(positional, 4, 'clipRSuperellipseAndPaint');
-        final rse = D4.getRequiredArg<dynamic>(positional, 0, 'rse', 'clipRSuperellipseAndPaint');
-        final clipBehavior = D4.getRequiredArg<dynamic>(positional, 1, 'clipBehavior', 'clipRSuperellipseAndPaint');
-        final bounds = D4.getRequiredArg<dynamic>(positional, 2, 'bounds', 'clipRSuperellipseAndPaint');
-        final painter = D4.getRequiredArg<dynamic>(positional, 3, 'painter', 'clipRSuperellipseAndPaint');
-        t.clipRSuperellipseAndPaint(rse, clipBehavior, bounds, painter);
+        final rse = D4.getRequiredArg<RSuperellipse>(positional, 0, 'rse', 'clipRSuperellipseAndPaint');
+        final clipBehavior = D4.getRequiredArg<Clip>(positional, 1, 'clipBehavior', 'clipRSuperellipseAndPaint');
+        final bounds = D4.getRequiredArg<Rect>(positional, 2, 'bounds', 'clipRSuperellipseAndPaint');
+        if (positional.length <= 3) {
+          throw ArgumentError('clipRSuperellipseAndPaint: Missing required argument "painter" at position 3');
+        }
+        final painterRaw = positional[3];
+        t.clipRSuperellipseAndPaint(rse, clipBehavior, bounds, () async { D4.callInterpreterCallback(visitor!, painterRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
         return null;
       },
       'clipRectAndPaint': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_21.ClipContext>(target, 'ClipContext');
         D4.requireMinArgs(positional, 4, 'clipRectAndPaint');
-        final rect = D4.getRequiredArg<dynamic>(positional, 0, 'rect', 'clipRectAndPaint');
-        final clipBehavior = D4.getRequiredArg<dynamic>(positional, 1, 'clipBehavior', 'clipRectAndPaint');
-        final bounds = D4.getRequiredArg<dynamic>(positional, 2, 'bounds', 'clipRectAndPaint');
-        final painter = D4.getRequiredArg<dynamic>(positional, 3, 'painter', 'clipRectAndPaint');
-        t.clipRectAndPaint(rect, clipBehavior, bounds, painter);
+        final rect = D4.getRequiredArg<Rect>(positional, 0, 'rect', 'clipRectAndPaint');
+        final clipBehavior = D4.getRequiredArg<Clip>(positional, 1, 'clipBehavior', 'clipRectAndPaint');
+        final bounds = D4.getRequiredArg<Rect>(positional, 2, 'bounds', 'clipRectAndPaint');
+        if (positional.length <= 3) {
+          throw ArgumentError('clipRectAndPaint: Missing required argument "painter" at position 3');
+        }
+        final painterRaw = positional[3];
+        t.clipRectAndPaint(rect, clipBehavior, bounds, () async { D4.callInterpreterCallback(visitor!, painterRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
         return null;
       },
     },
     methodSignatures: {
-      'clipPathAndPaint': 'void clipPathAndPaint(InvalidType path, InvalidType clipBehavior, InvalidType bounds, InvalidType painter)',
-      'clipRRectAndPaint': 'void clipRRectAndPaint(InvalidType rrect, InvalidType clipBehavior, InvalidType bounds, InvalidType painter)',
-      'clipRSuperellipseAndPaint': 'void clipRSuperellipseAndPaint(InvalidType rse, InvalidType clipBehavior, InvalidType bounds, InvalidType painter)',
-      'clipRectAndPaint': 'void clipRectAndPaint(InvalidType rect, InvalidType clipBehavior, InvalidType bounds, InvalidType painter)',
+      'clipPathAndPaint': 'void clipPathAndPaint(Path path, Clip clipBehavior, Rect bounds, VoidCallback painter)',
+      'clipRRectAndPaint': 'void clipRRectAndPaint(RRect rrect, Clip clipBehavior, Rect bounds, VoidCallback painter)',
+      'clipRSuperellipseAndPaint': 'void clipRSuperellipseAndPaint(RSuperellipse rse, Clip clipBehavior, Rect bounds, VoidCallback painter)',
+      'clipRectAndPaint': 'void clipRectAndPaint(Rect rect, Clip clipBehavior, Rect bounds, VoidCallback painter)',
     },
     getterSignatures: {
-      'canvas': 'InvalidType get canvas',
+      'canvas': 'Canvas get canvas',
     },
   );
 }
@@ -5620,7 +4893,7 @@ BridgedClass _createHSVColorBridge() {
       },
       'fromColor': (visitor, positional, named) {
         D4.requireMinArgs(positional, 1, 'HSVColor');
-        final color = D4.getRequiredArg<dynamic>(positional, 0, 'color', 'HSVColor');
+        final color = D4.getRequiredArg<Color>(positional, 0, 'color', 'HSVColor');
         return $flutter_22.HSVColor.fromColor(color);
       },
     },
@@ -5683,14 +4956,14 @@ BridgedClass _createHSVColorBridge() {
     },
     constructorSignatures: {
       'fromAHSV': 'const HSVColor.fromAHSV(double alpha, double hue, double saturation, double value)',
-      'fromColor': 'factory HSVColor.fromColor(InvalidType color)',
+      'fromColor': 'factory HSVColor.fromColor(Color color)',
     },
     methodSignatures: {
       'withAlpha': 'HSVColor withAlpha(double alpha)',
       'withHue': 'HSVColor withHue(double hue)',
       'withSaturation': 'HSVColor withSaturation(double saturation)',
       'withValue': 'HSVColor withValue(double value)',
-      'toColor': 'InvalidType toColor()',
+      'toColor': 'Color toColor()',
       'toString': 'String toString()',
     },
     getterSignatures: {
@@ -5726,7 +4999,7 @@ BridgedClass _createHSLColorBridge() {
       },
       'fromColor': (visitor, positional, named) {
         D4.requireMinArgs(positional, 1, 'HSLColor');
-        final color = D4.getRequiredArg<dynamic>(positional, 0, 'color', 'HSLColor');
+        final color = D4.getRequiredArg<Color>(positional, 0, 'color', 'HSLColor');
         return $flutter_22.HSLColor.fromColor(color);
       },
     },
@@ -5789,14 +5062,14 @@ BridgedClass _createHSLColorBridge() {
     },
     constructorSignatures: {
       'fromAHSL': 'const HSLColor.fromAHSL(double alpha, double hue, double saturation, double lightness)',
-      'fromColor': 'factory HSLColor.fromColor(InvalidType color)',
+      'fromColor': 'factory HSLColor.fromColor(Color color)',
     },
     methodSignatures: {
       'withAlpha': 'HSLColor withAlpha(double alpha)',
       'withHue': 'HSLColor withHue(double hue)',
       'withSaturation': 'HSLColor withSaturation(double saturation)',
       'withLightness': 'HSLColor withLightness(double lightness)',
-      'toColor': 'InvalidType toColor()',
+      'toColor': 'Color toColor()',
       'toString': 'String toString()',
     },
     getterSignatures: {
@@ -5821,25 +5094,84 @@ BridgedClass _createColorSwatchBridge() {
     nativeType: $flutter_22.ColorSwatch,
     name: 'ColorSwatch',
     isAssignable: (v) => v is $flutter_22.ColorSwatch,
+    hierarchyDepth: 1,
     constructors: {
       '': (visitor, positional, named) {
         D4.requireMinArgs(positional, 2, 'ColorSwatch');
-        final primary = D4.getRequiredArg<dynamic>(positional, 0, 'primary', 'ColorSwatch');
+        final primary = D4.getRequiredArg<int>(positional, 0, 'primary', 'ColorSwatch');
         if (positional.length <= 1) {
           throw ArgumentError('ColorSwatch: Missing required argument "_swatch" at position 1');
         }
-        final swatch = D4.coerceMap<dynamic, dynamic>(positional[1], '_swatch');
+        final swatch = D4.coerceMap<dynamic, Color>(positional[1], '_swatch');
         return $flutter_22.ColorSwatch(primary, swatch);
       },
     },
     getters: {
       'keys': (visitor, target) => (D4.validateTarget<$flutter_22.ColorSwatch>(target, 'ColorSwatch') as dynamic).keys,
       'hashCode': (visitor, target) => D4.validateTarget<$flutter_22.ColorSwatch>(target, 'ColorSwatch').hashCode,
+      'a': (visitor, target) => D4.validateTarget<$flutter_22.ColorSwatch>(target, 'ColorSwatch').a,
+      'r': (visitor, target) => D4.validateTarget<$flutter_22.ColorSwatch>(target, 'ColorSwatch').r,
+      'g': (visitor, target) => D4.validateTarget<$flutter_22.ColorSwatch>(target, 'ColorSwatch').g,
+      'b': (visitor, target) => D4.validateTarget<$flutter_22.ColorSwatch>(target, 'ColorSwatch').b,
+      'colorSpace': (visitor, target) => D4.validateTarget<$flutter_22.ColorSwatch>(target, 'ColorSwatch').colorSpace,
+      'value': (visitor, target) => D4.validateTarget<$flutter_22.ColorSwatch>(target, 'ColorSwatch').value,
+      'alpha': (visitor, target) => D4.validateTarget<$flutter_22.ColorSwatch>(target, 'ColorSwatch').alpha,
+      'opacity': (visitor, target) => D4.validateTarget<$flutter_22.ColorSwatch>(target, 'ColorSwatch').opacity,
+      'red': (visitor, target) => D4.validateTarget<$flutter_22.ColorSwatch>(target, 'ColorSwatch').red,
+      'green': (visitor, target) => D4.validateTarget<$flutter_22.ColorSwatch>(target, 'ColorSwatch').green,
+      'blue': (visitor, target) => D4.validateTarget<$flutter_22.ColorSwatch>(target, 'ColorSwatch').blue,
     },
     methods: {
       'toString': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_22.ColorSwatch>(target, 'ColorSwatch');
         return t.toString();
+      },
+      'toARGB32': (visitor, target, positional, named, typeArgs) {
+        final t = D4.validateTarget<$flutter_22.ColorSwatch>(target, 'ColorSwatch');
+        return t.toARGB32();
+      },
+      'withValues': (visitor, target, positional, named, typeArgs) {
+        final t = D4.validateTarget<$flutter_22.ColorSwatch>(target, 'ColorSwatch');
+        final alpha = D4.getOptionalNamedArg<double?>(named, 'alpha');
+        final red = D4.getOptionalNamedArg<double?>(named, 'red');
+        final green = D4.getOptionalNamedArg<double?>(named, 'green');
+        final blue = D4.getOptionalNamedArg<double?>(named, 'blue');
+        final colorSpace = D4.getOptionalNamedArg<ColorSpace?>(named, 'colorSpace');
+        return t.withValues(alpha: alpha, red: red, green: green, blue: blue, colorSpace: colorSpace);
+      },
+      'withAlpha': (visitor, target, positional, named, typeArgs) {
+        final t = D4.validateTarget<$flutter_22.ColorSwatch>(target, 'ColorSwatch');
+        D4.requireMinArgs(positional, 1, 'withAlpha');
+        final a = D4.getRequiredArg<int>(positional, 0, 'a', 'withAlpha');
+        return t.withAlpha(a);
+      },
+      'withOpacity': (visitor, target, positional, named, typeArgs) {
+        final t = D4.validateTarget<$flutter_22.ColorSwatch>(target, 'ColorSwatch');
+        D4.requireMinArgs(positional, 1, 'withOpacity');
+        final opacity = D4.getRequiredArg<double>(positional, 0, 'opacity', 'withOpacity');
+        return t.withOpacity(opacity);
+      },
+      'withRed': (visitor, target, positional, named, typeArgs) {
+        final t = D4.validateTarget<$flutter_22.ColorSwatch>(target, 'ColorSwatch');
+        D4.requireMinArgs(positional, 1, 'withRed');
+        final r = D4.getRequiredArg<int>(positional, 0, 'r', 'withRed');
+        return t.withRed(r);
+      },
+      'withGreen': (visitor, target, positional, named, typeArgs) {
+        final t = D4.validateTarget<$flutter_22.ColorSwatch>(target, 'ColorSwatch');
+        D4.requireMinArgs(positional, 1, 'withGreen');
+        final g = D4.getRequiredArg<int>(positional, 0, 'g', 'withGreen');
+        return t.withGreen(g);
+      },
+      'withBlue': (visitor, target, positional, named, typeArgs) {
+        final t = D4.validateTarget<$flutter_22.ColorSwatch>(target, 'ColorSwatch');
+        D4.requireMinArgs(positional, 1, 'withBlue');
+        final b = D4.getRequiredArg<int>(positional, 0, 'b', 'withBlue');
+        return t.withBlue(b);
+      },
+      'computeLuminance': (visitor, target, positional, named, typeArgs) {
+        final t = D4.validateTarget<$flutter_22.ColorSwatch>(target, 'ColorSwatch');
+        return t.computeLuminance();
       },
       '[]': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_22.ColorSwatch>(target, 'ColorSwatch');
@@ -5864,14 +5196,33 @@ BridgedClass _createColorSwatchBridge() {
       },
     },
     constructorSignatures: {
-      '': 'const ColorSwatch(dynamic primary, Map<T, InvalidType> _swatch)',
+      '': 'const ColorSwatch(int primary, Map<T, Color> _swatch)',
     },
     methodSignatures: {
       'toString': 'String toString()',
+      'toARGB32': 'int toARGB32()',
+      'withValues': 'Color withValues({double? alpha, double? red, double? green, double? blue, ColorSpace? colorSpace})',
+      'withAlpha': 'Color withAlpha(int a)',
+      'withOpacity': 'Color withOpacity(double opacity)',
+      'withRed': 'Color withRed(int r)',
+      'withGreen': 'Color withGreen(int g)',
+      'withBlue': 'Color withBlue(int b)',
+      'computeLuminance': 'double computeLuminance()',
     },
     getterSignatures: {
       'keys': 'Iterable<T> get keys',
       'hashCode': 'int get hashCode',
+      'a': 'double get a',
+      'r': 'double get r',
+      'g': 'double get g',
+      'b': 'double get b',
+      'colorSpace': 'ColorSpace get colorSpace',
+      'value': 'int get value',
+      'alpha': 'int get alpha',
+      'opacity': 'double get opacity',
+      'red': 'int get red',
+      'green': 'int get green',
+      'blue': 'int get blue',
     },
     staticMethodSignatures: {
       'lerp': 'ColorSwatch<T>? lerp(ColorSwatch<T>? a, ColorSwatch<T>? b, double t)',
@@ -5893,7 +5244,7 @@ BridgedClass _createColorPropertyBridge() {
       '': (visitor, positional, named) {
         D4.requireMinArgs(positional, 2, 'ColorProperty');
         final name = D4.getRequiredArg<String>(positional, 0, 'name', 'ColorProperty');
-        final value = D4.getRequiredArg<dynamic>(positional, 1, 'value', 'ColorProperty');
+        final value = D4.getRequiredArg<Color?>(positional, 1, 'value', 'ColorProperty');
         final showName = D4.getNamedArgWithDefault<bool>(named, 'showName', true);
         final style = D4.getNamedArgWithDefault<$flutter_5.DiagnosticsTreeStyle>(named, 'style', $flutter_5.DiagnosticsTreeStyle.singleLine);
         final level = D4.getNamedArgWithDefault<$flutter_5.DiagnosticLevel>(named, 'level', $flutter_5.DiagnosticLevel.info);
@@ -5988,7 +5339,7 @@ BridgedClass _createColorPropertyBridge() {
       },
     },
     constructorSignatures: {
-      '': 'ColorProperty(String name, InvalidType value, {bool showName = true, Object? defaultValue = kNoDefaultValue, DiagnosticsTreeStyle style = DiagnosticsTreeStyle.singleLine, DiagnosticLevel level = DiagnosticLevel.info})',
+      '': 'ColorProperty(String name, Color? value, {bool showName = true, Object? defaultValue = kNoDefaultValue, DiagnosticsTreeStyle style = DiagnosticsTreeStyle.singleLine, DiagnosticLevel level = DiagnosticLevel.info})',
     },
     methodSignatures: {
       'toJsonMap': 'Map<String, Object?> toJsonMap(DiagnosticsSerializationDelegate delegate)',
@@ -6011,7 +5362,7 @@ BridgedClass _createColorPropertyBridge() {
       'tooltip': 'String? get tooltip',
       'missingIfNull': 'bool get missingIfNull',
       'propertyType': 'Type get propertyType',
-      'value': 'InvalidType get value',
+      'value': 'Color get value',
       'exception': 'Object? get exception',
       'defaultValue': 'Object? get defaultValue',
       'isInteresting': 'bool get isInteresting',
@@ -6083,61 +5434,35 @@ BridgedClass _createContinuousRectangleBorderBridge() {
       'getOuterPath': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_23.ContinuousRectangleBorder>(target, 'ContinuousRectangleBorder');
         D4.requireMinArgs(positional, 1, 'getOuterPath');
-        final rect = D4.getRequiredArg<dynamic>(positional, 0, 'rect', 'getOuterPath');
-        if (!named.containsKey('textDirection')) {
-          return t.getOuterPath(rect);
-        }
-        if (named.containsKey('textDirection')) {
-          final textDirection = D4.getRequiredNamedArg<dynamic>(named, 'textDirection', 'getOuterPath');
-          return t.getOuterPath(rect, textDirection: textDirection);
-        }
-        throw StateError('Unreachable: all named parameter combinations should be covered');
+        final rect = D4.getRequiredArg<Rect>(positional, 0, 'rect', 'getOuterPath');
+        final textDirection = D4.getOptionalNamedArg<TextDirection?>(named, 'textDirection');
+        return t.getOuterPath(rect, textDirection: textDirection);
       },
       'getInnerPath': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_23.ContinuousRectangleBorder>(target, 'ContinuousRectangleBorder');
         D4.requireMinArgs(positional, 1, 'getInnerPath');
-        final rect = D4.getRequiredArg<dynamic>(positional, 0, 'rect', 'getInnerPath');
-        if (!named.containsKey('textDirection')) {
-          return t.getInnerPath(rect);
-        }
-        if (named.containsKey('textDirection')) {
-          final textDirection = D4.getRequiredNamedArg<dynamic>(named, 'textDirection', 'getInnerPath');
-          return t.getInnerPath(rect, textDirection: textDirection);
-        }
-        throw StateError('Unreachable: all named parameter combinations should be covered');
+        final rect = D4.getRequiredArg<Rect>(positional, 0, 'rect', 'getInnerPath');
+        final textDirection = D4.getOptionalNamedArg<TextDirection?>(named, 'textDirection');
+        return t.getInnerPath(rect, textDirection: textDirection);
       },
       'paintInterior': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_23.ContinuousRectangleBorder>(target, 'ContinuousRectangleBorder');
         D4.requireMinArgs(positional, 3, 'paintInterior');
-        final canvas = D4.getRequiredArg<dynamic>(positional, 0, 'canvas', 'paintInterior');
-        final rect = D4.getRequiredArg<dynamic>(positional, 1, 'rect', 'paintInterior');
-        final paint = D4.getRequiredArg<dynamic>(positional, 2, 'paint', 'paintInterior');
-        if (!named.containsKey('textDirection')) {
-          t.paintInterior(canvas, rect, paint);
-          return null;
-        }
-        if (named.containsKey('textDirection')) {
-          final textDirection = D4.getRequiredNamedArg<dynamic>(named, 'textDirection', 'paintInterior');
-          t.paintInterior(canvas, rect, paint, textDirection: textDirection);
-          return null;
-        }
-        throw StateError('Unreachable: all named parameter combinations should be covered');
+        final canvas = D4.getRequiredArg<Canvas>(positional, 0, 'canvas', 'paintInterior');
+        final rect = D4.getRequiredArg<Rect>(positional, 1, 'rect', 'paintInterior');
+        final paint = D4.getRequiredArg<Paint>(positional, 2, 'paint', 'paintInterior');
+        final textDirection = D4.getOptionalNamedArg<TextDirection?>(named, 'textDirection');
+        t.paintInterior(canvas, rect, paint, textDirection: textDirection);
+        return null;
       },
       'paint': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_23.ContinuousRectangleBorder>(target, 'ContinuousRectangleBorder');
         D4.requireMinArgs(positional, 2, 'paint');
-        final canvas = D4.getRequiredArg<dynamic>(positional, 0, 'canvas', 'paint');
-        final rect = D4.getRequiredArg<dynamic>(positional, 1, 'rect', 'paint');
-        if (!named.containsKey('textDirection')) {
-          t.paint(canvas, rect);
-          return null;
-        }
-        if (named.containsKey('textDirection')) {
-          final textDirection = D4.getRequiredNamedArg<dynamic>(named, 'textDirection', 'paint');
-          t.paint(canvas, rect, textDirection: textDirection);
-          return null;
-        }
-        throw StateError('Unreachable: all named parameter combinations should be covered');
+        final canvas = D4.getRequiredArg<Canvas>(positional, 0, 'canvas', 'paint');
+        final rect = D4.getRequiredArg<Rect>(positional, 1, 'rect', 'paint');
+        final textDirection = D4.getOptionalNamedArg<TextDirection?>(named, 'textDirection');
+        t.paint(canvas, rect, textDirection: textDirection);
+        return null;
       },
       'toString': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_23.ContinuousRectangleBorder>(target, 'ContinuousRectangleBorder');
@@ -6170,10 +5495,10 @@ BridgedClass _createContinuousRectangleBorderBridge() {
       'scale': 'ShapeBorder scale(double t)',
       'lerpFrom': 'ShapeBorder? lerpFrom(ShapeBorder? a, double t)',
       'lerpTo': 'ShapeBorder? lerpTo(ShapeBorder? b, double t)',
-      'getOuterPath': 'InvalidType getOuterPath(InvalidType rect, {InvalidType textDirection})',
-      'getInnerPath': 'InvalidType getInnerPath(InvalidType rect, {InvalidType textDirection})',
-      'paintInterior': 'void paintInterior(InvalidType canvas, InvalidType rect, InvalidType paint, {InvalidType textDirection})',
-      'paint': 'void paint(InvalidType canvas, InvalidType rect, {InvalidType textDirection})',
+      'getOuterPath': 'Path getOuterPath(Rect rect, {TextDirection? textDirection})',
+      'getInnerPath': 'Path getInnerPath(Rect rect, {TextDirection? textDirection})',
+      'paintInterior': 'void paintInterior(Canvas canvas, Rect rect, Paint paint, {TextDirection? textDirection})',
+      'paint': 'void paint(Canvas canvas, Rect rect, {TextDirection? textDirection})',
       'toString': 'String toString()',
       'copyWith': 'ContinuousRectangleBorder copyWith({BorderSide? side, BorderRadiusGeometry? borderRadius})',
     },
@@ -6199,8 +5524,8 @@ BridgedClass _createImageSizeInfoBridge() {
     constructors: {
       '': (visitor, positional, named) {
         final source = D4.getOptionalNamedArg<String?>(named, 'source');
-        final displaySize = D4.getRequiredNamedArg<dynamic>(named, 'displaySize', 'ImageSizeInfo');
-        final imageSize = D4.getRequiredNamedArg<dynamic>(named, 'imageSize', 'ImageSizeInfo');
+        final displaySize = D4.getRequiredNamedArg<Size>(named, 'displaySize', 'ImageSizeInfo');
+        final imageSize = D4.getRequiredNamedArg<Size>(named, 'imageSize', 'ImageSizeInfo');
         return $flutter_24.ImageSizeInfo(source: source, displaySize: displaySize, imageSize: imageSize);
       },
     },
@@ -6230,7 +5555,7 @@ BridgedClass _createImageSizeInfoBridge() {
       },
     },
     constructorSignatures: {
-      '': 'const ImageSizeInfo({String? source, required InvalidType displaySize, required InvalidType imageSize})',
+      '': 'const ImageSizeInfo({String? source, required Size displaySize, required Size imageSize})',
     },
     methodSignatures: {
       'toJson': 'Map<String, Object?> toJson()',
@@ -6238,8 +5563,8 @@ BridgedClass _createImageSizeInfoBridge() {
     },
     getterSignatures: {
       'source': 'String? get source',
-      'displaySize': 'InvalidType get displaySize',
-      'imageSize': 'InvalidType get imageSize',
+      'displaySize': 'Size get displaySize',
+      'imageSize': 'Size get imageSize',
       'displaySizeInBytes': 'int get displaySizeInBytes',
       'decodedSizeInBytes': 'int get decodedSizeInBytes',
       'hashCode': 'int get hashCode',
@@ -6290,27 +5615,21 @@ BridgedClass _createDecorationBridge() {
       'hitTest': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_25.Decoration>(target, 'Decoration');
         D4.requireMinArgs(positional, 2, 'hitTest');
-        final size = D4.getRequiredArg<dynamic>(positional, 0, 'size', 'hitTest');
-        final position = D4.getRequiredArg<dynamic>(positional, 1, 'position', 'hitTest');
-        if (!named.containsKey('textDirection')) {
-          return t.hitTest(size, position);
-        }
-        if (named.containsKey('textDirection')) {
-          final textDirection = D4.getRequiredNamedArg<dynamic>(named, 'textDirection', 'hitTest');
-          return t.hitTest(size, position, textDirection: textDirection);
-        }
-        throw StateError('Unreachable: all named parameter combinations should be covered');
+        final size = D4.getRequiredArg<Size>(positional, 0, 'size', 'hitTest');
+        final position = D4.getRequiredArg<Offset>(positional, 1, 'position', 'hitTest');
+        final textDirection = D4.getOptionalNamedArg<TextDirection?>(named, 'textDirection');
+        return t.hitTest(size, position, textDirection: textDirection);
       },
       'createBoxPainter': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_25.Decoration>(target, 'Decoration');
-        final onChanged = D4.getOptionalArg<dynamic>(positional, 0, 'onChanged');
-        return t.createBoxPainter(onChanged);
+        final onChangedRaw = positional.isNotEmpty ? positional[0] : null;
+        return (t as dynamic).createBoxPainter(onChangedRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onChangedRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
       },
       'getClipPath': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_25.Decoration>(target, 'Decoration');
         D4.requireMinArgs(positional, 2, 'getClipPath');
-        final rect = D4.getRequiredArg<dynamic>(positional, 0, 'rect', 'getClipPath');
-        final textDirection = D4.getRequiredArg<dynamic>(positional, 1, 'textDirection', 'getClipPath');
+        final rect = D4.getRequiredArg<Rect>(positional, 0, 'rect', 'getClipPath');
+        final textDirection = D4.getRequiredArg<TextDirection>(positional, 1, 'textDirection', 'getClipPath');
         return t.getClipPath(rect, textDirection);
       },
       'toString': (visitor, target, positional, named, typeArgs) {
@@ -6346,9 +5665,9 @@ BridgedClass _createDecorationBridge() {
       'debugAssertIsValid': 'bool debugAssertIsValid()',
       'lerpFrom': 'Decoration? lerpFrom(Decoration? a, double t)',
       'lerpTo': 'Decoration? lerpTo(Decoration? b, double t)',
-      'hitTest': 'bool hitTest(InvalidType size, InvalidType position, {InvalidType textDirection})',
-      'createBoxPainter': 'BoxPainter createBoxPainter([InvalidType onChanged])',
-      'getClipPath': 'InvalidType getClipPath(InvalidType rect, InvalidType textDirection)',
+      'hitTest': 'bool hitTest(Size size, Offset position, {TextDirection? textDirection})',
+      'createBoxPainter': 'BoxPainter createBoxPainter([VoidCallback onChanged])',
+      'getClipPath': 'Path getClipPath(Rect rect, TextDirection textDirection)',
       'toString': 'String toString({DiagnosticLevel minLevel = DiagnosticLevel.info})',
       'toDiagnosticsNode': 'DiagnosticsNode toDiagnosticsNode({String? name, DiagnosticsTreeStyle? style})',
       'debugFillProperties': 'void debugFillProperties(DiagnosticPropertiesBuilder properties)',
@@ -6382,8 +5701,8 @@ BridgedClass _createBoxPainterBridge() {
       'paint': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_25.BoxPainter>(target, 'BoxPainter');
         D4.requireMinArgs(positional, 3, 'paint');
-        final canvas = D4.getRequiredArg<dynamic>(positional, 0, 'canvas', 'paint');
-        final offset = D4.getRequiredArg<dynamic>(positional, 1, 'offset', 'paint');
+        final canvas = D4.getRequiredArg<Canvas>(positional, 0, 'canvas', 'paint');
+        final offset = D4.getRequiredArg<Offset>(positional, 1, 'offset', 'paint');
         final configuration = D4.getRequiredArg<$flutter_34.ImageConfiguration>(positional, 2, 'configuration', 'paint');
         t.paint(canvas, offset, configuration);
         return null;
@@ -6395,11 +5714,11 @@ BridgedClass _createBoxPainterBridge() {
       },
     },
     methodSignatures: {
-      'paint': 'void paint(InvalidType canvas, InvalidType offset, ImageConfiguration configuration)',
+      'paint': 'void paint(Canvas canvas, Offset offset, ImageConfiguration configuration)',
       'dispose': 'void dispose()',
     },
     getterSignatures: {
-      'onChanged': 'InvalidType get onChanged',
+      'onChanged': 'VoidCallback? get onChanged',
     },
   );
 }
@@ -6417,51 +5736,18 @@ BridgedClass _createDecorationImageBridge() {
       '': (visitor, positional, named) {
         final image = D4.getRequiredNamedArg<$flutter_34.ImageProvider<Object>>(named, 'image', 'DecorationImage');
         final onErrorRaw = named['onError'];
+        final colorFilter = D4.getOptionalNamedArg<ColorFilter?>(named, 'colorFilter');
         final fit = D4.getOptionalNamedArg<$flutter_18.BoxFit?>(named, 'fit');
         final alignment = D4.getNamedArgWithDefault<$flutter_10.AlignmentGeometry>(named, 'alignment', $flutter_10.Alignment.center);
+        final centerSlice = D4.getOptionalNamedArg<Rect?>(named, 'centerSlice');
         final repeat = D4.getNamedArgWithDefault<$flutter_26.ImageRepeat>(named, 'repeat', $flutter_26.ImageRepeat.noRepeat);
         final matchTextDirection = D4.getNamedArgWithDefault<bool>(named, 'matchTextDirection', false);
         final scale = D4.getNamedArgWithDefault<double>(named, 'scale', 1.0);
         final opacity = D4.getNamedArgWithDefault<double>(named, 'opacity', 1.0);
+        final filterQuality = D4.getNamedArgWithDefault<FilterQuality>(named, 'filterQuality', $dart_ui.FilterQuality.medium);
         final invertColors = D4.getNamedArgWithDefault<bool>(named, 'invertColors', false);
         final isAntiAlias = D4.getNamedArgWithDefault<bool>(named, 'isAntiAlias', false);
-        if (!named.containsKey('colorFilter') && !named.containsKey('centerSlice') && !named.containsKey('filterQuality')) {
-          return $flutter_26.DecorationImage(image: image, onError: onErrorRaw == null ? null : (Object p0, StackTrace? p1) async { D4.callInterpreterCallback(visitor!, onErrorRaw, [p0, p1]); await Future.delayed(const Duration(milliseconds: 1)); }, fit: fit, alignment: alignment, repeat: repeat, matchTextDirection: matchTextDirection, scale: scale, opacity: opacity, invertColors: invertColors, isAntiAlias: isAntiAlias);
-        }
-        if (named.containsKey('colorFilter') && !named.containsKey('centerSlice') && !named.containsKey('filterQuality')) {
-          final colorFilter = D4.getRequiredNamedArg<dynamic>(named, 'colorFilter', 'DecorationImage');
-          return $flutter_26.DecorationImage(image: image, onError: onErrorRaw == null ? null : (Object p0, StackTrace? p1) async { D4.callInterpreterCallback(visitor!, onErrorRaw, [p0, p1]); await Future.delayed(const Duration(milliseconds: 1)); }, fit: fit, alignment: alignment, repeat: repeat, matchTextDirection: matchTextDirection, scale: scale, opacity: opacity, invertColors: invertColors, isAntiAlias: isAntiAlias, colorFilter: colorFilter);
-        }
-        if (!named.containsKey('colorFilter') && named.containsKey('centerSlice') && !named.containsKey('filterQuality')) {
-          final centerSlice = D4.getRequiredNamedArg<dynamic>(named, 'centerSlice', 'DecorationImage');
-          return $flutter_26.DecorationImage(image: image, onError: onErrorRaw == null ? null : (Object p0, StackTrace? p1) async { D4.callInterpreterCallback(visitor!, onErrorRaw, [p0, p1]); await Future.delayed(const Duration(milliseconds: 1)); }, fit: fit, alignment: alignment, repeat: repeat, matchTextDirection: matchTextDirection, scale: scale, opacity: opacity, invertColors: invertColors, isAntiAlias: isAntiAlias, centerSlice: centerSlice);
-        }
-        if (named.containsKey('colorFilter') && named.containsKey('centerSlice') && !named.containsKey('filterQuality')) {
-          final colorFilter = D4.getRequiredNamedArg<dynamic>(named, 'colorFilter', 'DecorationImage');
-          final centerSlice = D4.getRequiredNamedArg<dynamic>(named, 'centerSlice', 'DecorationImage');
-          return $flutter_26.DecorationImage(image: image, onError: onErrorRaw == null ? null : (Object p0, StackTrace? p1) async { D4.callInterpreterCallback(visitor!, onErrorRaw, [p0, p1]); await Future.delayed(const Duration(milliseconds: 1)); }, fit: fit, alignment: alignment, repeat: repeat, matchTextDirection: matchTextDirection, scale: scale, opacity: opacity, invertColors: invertColors, isAntiAlias: isAntiAlias, colorFilter: colorFilter, centerSlice: centerSlice);
-        }
-        if (!named.containsKey('colorFilter') && !named.containsKey('centerSlice') && named.containsKey('filterQuality')) {
-          final filterQuality = D4.getRequiredNamedArg<dynamic>(named, 'filterQuality', 'DecorationImage');
-          return $flutter_26.DecorationImage(image: image, onError: onErrorRaw == null ? null : (Object p0, StackTrace? p1) async { D4.callInterpreterCallback(visitor!, onErrorRaw, [p0, p1]); await Future.delayed(const Duration(milliseconds: 1)); }, fit: fit, alignment: alignment, repeat: repeat, matchTextDirection: matchTextDirection, scale: scale, opacity: opacity, invertColors: invertColors, isAntiAlias: isAntiAlias, filterQuality: filterQuality);
-        }
-        if (named.containsKey('colorFilter') && !named.containsKey('centerSlice') && named.containsKey('filterQuality')) {
-          final colorFilter = D4.getRequiredNamedArg<dynamic>(named, 'colorFilter', 'DecorationImage');
-          final filterQuality = D4.getRequiredNamedArg<dynamic>(named, 'filterQuality', 'DecorationImage');
-          return $flutter_26.DecorationImage(image: image, onError: onErrorRaw == null ? null : (Object p0, StackTrace? p1) async { D4.callInterpreterCallback(visitor!, onErrorRaw, [p0, p1]); await Future.delayed(const Duration(milliseconds: 1)); }, fit: fit, alignment: alignment, repeat: repeat, matchTextDirection: matchTextDirection, scale: scale, opacity: opacity, invertColors: invertColors, isAntiAlias: isAntiAlias, colorFilter: colorFilter, filterQuality: filterQuality);
-        }
-        if (!named.containsKey('colorFilter') && named.containsKey('centerSlice') && named.containsKey('filterQuality')) {
-          final centerSlice = D4.getRequiredNamedArg<dynamic>(named, 'centerSlice', 'DecorationImage');
-          final filterQuality = D4.getRequiredNamedArg<dynamic>(named, 'filterQuality', 'DecorationImage');
-          return $flutter_26.DecorationImage(image: image, onError: onErrorRaw == null ? null : (Object p0, StackTrace? p1) async { D4.callInterpreterCallback(visitor!, onErrorRaw, [p0, p1]); await Future.delayed(const Duration(milliseconds: 1)); }, fit: fit, alignment: alignment, repeat: repeat, matchTextDirection: matchTextDirection, scale: scale, opacity: opacity, invertColors: invertColors, isAntiAlias: isAntiAlias, centerSlice: centerSlice, filterQuality: filterQuality);
-        }
-        if (named.containsKey('colorFilter') && named.containsKey('centerSlice') && named.containsKey('filterQuality')) {
-          final colorFilter = D4.getRequiredNamedArg<dynamic>(named, 'colorFilter', 'DecorationImage');
-          final centerSlice = D4.getRequiredNamedArg<dynamic>(named, 'centerSlice', 'DecorationImage');
-          final filterQuality = D4.getRequiredNamedArg<dynamic>(named, 'filterQuality', 'DecorationImage');
-          return $flutter_26.DecorationImage(image: image, onError: onErrorRaw == null ? null : (Object p0, StackTrace? p1) async { D4.callInterpreterCallback(visitor!, onErrorRaw, [p0, p1]); await Future.delayed(const Duration(milliseconds: 1)); }, fit: fit, alignment: alignment, repeat: repeat, matchTextDirection: matchTextDirection, scale: scale, opacity: opacity, invertColors: invertColors, isAntiAlias: isAntiAlias, colorFilter: colorFilter, centerSlice: centerSlice, filterQuality: filterQuality);
-        }
-        throw StateError('Unreachable: all named parameter combinations should be covered');
+        return $flutter_26.DecorationImage(image: image, onError: onErrorRaw == null ? null : (Object p0, StackTrace? p1) async { D4.callInterpreterCallback(visitor!, onErrorRaw, [p0, p1]); await Future.delayed(const Duration(milliseconds: 1)); }, colorFilter: colorFilter, fit: fit, alignment: alignment, centerSlice: centerSlice, repeat: repeat, matchTextDirection: matchTextDirection, scale: scale, opacity: opacity, filterQuality: filterQuality, invertColors: invertColors, isAntiAlias: isAntiAlias);
       },
     },
     getters: {
@@ -6484,8 +5770,11 @@ BridgedClass _createDecorationImageBridge() {
       'createPainter': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_26.DecorationImage>(target, 'DecorationImage');
         D4.requireMinArgs(positional, 1, 'createPainter');
-        final onChanged = D4.getRequiredArg<dynamic>(positional, 0, 'onChanged', 'createPainter');
-        return t.createPainter(onChanged);
+        if (positional.isEmpty) {
+          throw ArgumentError('createPainter: Missing required argument "onChanged" at position 0');
+        }
+        final onChangedRaw = positional[0];
+        return t.createPainter(() async { D4.callInterpreterCallback(visitor!, onChangedRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
       },
       'toString': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_26.DecorationImage>(target, 'DecorationImage');
@@ -6509,24 +5798,24 @@ BridgedClass _createDecorationImageBridge() {
       },
     },
     constructorSignatures: {
-      '': 'const DecorationImage({required ImageProvider<Object> image, ImageErrorListener? onError, InvalidType colorFilter, BoxFit? fit, AlignmentGeometry alignment = Alignment.center, InvalidType centerSlice, ImageRepeat repeat = ImageRepeat.noRepeat, bool matchTextDirection = false, double scale = 1.0, double opacity = 1.0, InvalidType filterQuality = FilterQuality.medium, bool invertColors = false, bool isAntiAlias = false})',
+      '': 'const DecorationImage({required ImageProvider<Object> image, ImageErrorListener? onError, ColorFilter? colorFilter, BoxFit? fit, AlignmentGeometry alignment = Alignment.center, Rect? centerSlice, ImageRepeat repeat = ImageRepeat.noRepeat, bool matchTextDirection = false, double scale = 1.0, double opacity = 1.0, FilterQuality filterQuality = FilterQuality.medium, bool invertColors = false, bool isAntiAlias = false})',
     },
     methodSignatures: {
-      'createPainter': 'DecorationImagePainter createPainter(InvalidType onChanged)',
+      'createPainter': 'DecorationImagePainter createPainter(VoidCallback onChanged)',
       'toString': 'String toString()',
     },
     getterSignatures: {
       'image': 'ImageProvider<Object> get image',
       'onError': 'ImageErrorListener? get onError',
-      'colorFilter': 'InvalidType get colorFilter',
+      'colorFilter': 'ColorFilter? get colorFilter',
       'fit': 'BoxFit? get fit',
       'alignment': 'AlignmentGeometry get alignment',
-      'centerSlice': 'InvalidType get centerSlice',
+      'centerSlice': 'Rect? get centerSlice',
       'repeat': 'ImageRepeat get repeat',
       'matchTextDirection': 'bool get matchTextDirection',
       'scale': 'double get scale',
       'opacity': 'double get opacity',
-      'filterQuality': 'InvalidType get filterQuality',
+      'filterQuality': 'FilterQuality get filterQuality',
       'invertColors': 'bool get invertColors',
       'isAntiAlias': 'bool get isAntiAlias',
       'hashCode': 'int get hashCode',
@@ -6553,21 +5842,14 @@ BridgedClass _createDecorationImagePainterBridge() {
       'paint': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_26.DecorationImagePainter>(target, 'DecorationImagePainter');
         D4.requireMinArgs(positional, 4, 'paint');
-        final canvas = D4.getRequiredArg<dynamic>(positional, 0, 'canvas', 'paint');
-        final rect = D4.getRequiredArg<dynamic>(positional, 1, 'rect', 'paint');
-        final clipPath = D4.getRequiredArg<dynamic>(positional, 2, 'clipPath', 'paint');
+        final canvas = D4.getRequiredArg<Canvas>(positional, 0, 'canvas', 'paint');
+        final rect = D4.getRequiredArg<Rect>(positional, 1, 'rect', 'paint');
+        final clipPath = D4.getRequiredArg<Path?>(positional, 2, 'clipPath', 'paint');
         final configuration = D4.getRequiredArg<$flutter_34.ImageConfiguration>(positional, 3, 'configuration', 'paint');
         final blend = D4.getNamedArgWithDefault<double>(named, 'blend', 1.0);
-        if (!named.containsKey('blendMode')) {
-          t.paint(canvas, rect, clipPath, configuration, blend: blend);
-          return null;
-        }
-        if (named.containsKey('blendMode')) {
-          final blendMode = D4.getRequiredNamedArg<dynamic>(named, 'blendMode', 'paint');
-          t.paint(canvas, rect, clipPath, configuration, blend: blend, blendMode: blendMode);
-          return null;
-        }
-        throw StateError('Unreachable: all named parameter combinations should be covered');
+        final blendMode = D4.getNamedArgWithDefault<BlendMode>(named, 'blendMode', $dart_ui.BlendMode.srcOver);
+        t.paint(canvas, rect, clipPath, configuration, blend: blend, blendMode: blendMode);
+        return null;
       },
       'dispose': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_26.DecorationImagePainter>(target, 'DecorationImagePainter');
@@ -6576,7 +5858,7 @@ BridgedClass _createDecorationImagePainterBridge() {
       },
     },
     methodSignatures: {
-      'paint': 'void paint(InvalidType canvas, InvalidType rect, InvalidType clipPath, ImageConfiguration configuration, {double blend = 1.0, InvalidType blendMode = BlendMode.srcOver})',
+      'paint': 'void paint(Canvas canvas, Rect rect, Path? clipPath, ImageConfiguration configuration, {double blend = 1.0, BlendMode blendMode = BlendMode.srcOver})',
       'dispose': 'void dispose()',
     },
   );
@@ -6793,7 +6075,7 @@ BridgedClass _createEdgeInsetsGeometryBridge() {
       },
       'fromViewPadding': (visitor, positional, named) {
         D4.requireMinArgs(positional, 2, 'EdgeInsetsGeometry');
-        final padding = D4.getRequiredArg<dynamic>(positional, 0, 'padding', 'EdgeInsetsGeometry');
+        final padding = D4.getRequiredArg<ViewPadding>(positional, 0, 'padding', 'EdgeInsetsGeometry');
         final devicePixelRatio = D4.getRequiredArg<double>(positional, 1, 'devicePixelRatio', 'EdgeInsetsGeometry');
         return $flutter_27.EdgeInsetsGeometry.fromViewPadding(padding, devicePixelRatio);
       },
@@ -6824,13 +6106,13 @@ BridgedClass _createEdgeInsetsGeometryBridge() {
       'inflateSize': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_27.EdgeInsetsGeometry>(target, 'EdgeInsetsGeometry');
         D4.requireMinArgs(positional, 1, 'inflateSize');
-        final size = D4.getRequiredArg<dynamic>(positional, 0, 'size', 'inflateSize');
+        final size = D4.getRequiredArg<Size>(positional, 0, 'size', 'inflateSize');
         return t.inflateSize(size);
       },
       'deflateSize': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_27.EdgeInsetsGeometry>(target, 'EdgeInsetsGeometry');
         D4.requireMinArgs(positional, 1, 'deflateSize');
-        final size = D4.getRequiredArg<dynamic>(positional, 0, 'size', 'deflateSize');
+        final size = D4.getRequiredArg<Size>(positional, 0, 'size', 'deflateSize');
         return t.deflateSize(size);
       },
       'subtract': (visitor, target, positional, named, typeArgs) {
@@ -6855,7 +6137,7 @@ BridgedClass _createEdgeInsetsGeometryBridge() {
       'resolve': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_27.EdgeInsetsGeometry>(target, 'EdgeInsetsGeometry');
         D4.requireMinArgs(positional, 1, 'resolve');
-        final direction = D4.getRequiredArg<dynamic>(positional, 0, 'direction', 'resolve');
+        final direction = D4.getRequiredArg<TextDirection?>(positional, 0, 'direction', 'resolve');
         return t.resolve(direction);
       },
       'toString': (visitor, target, positional, named, typeArgs) {
@@ -6913,24 +6195,24 @@ BridgedClass _createEdgeInsetsGeometryBridge() {
       'directional': 'const factory EdgeInsetsGeometry.directional({double start, double end, double top, double bottom})',
       'symmetric': 'const factory EdgeInsetsGeometry.symmetric({double vertical, double horizontal})',
       'fromLTRB': 'const factory EdgeInsetsGeometry.fromLTRB(double left, double top, double right, double bottom)',
-      'fromViewPadding': 'factory EdgeInsetsGeometry.fromViewPadding(InvalidType padding, double devicePixelRatio)',
+      'fromViewPadding': 'factory EdgeInsetsGeometry.fromViewPadding(ViewPadding padding, double devicePixelRatio)',
       'fromSTEB': 'const factory EdgeInsetsGeometry.fromSTEB(double start, double top, double end, double bottom)',
     },
     methodSignatures: {
       'along': 'double along(Axis axis)',
-      'inflateSize': 'InvalidType inflateSize(InvalidType size)',
-      'deflateSize': 'InvalidType deflateSize(InvalidType size)',
+      'inflateSize': 'Size inflateSize(Size size)',
+      'deflateSize': 'Size deflateSize(Size size)',
       'subtract': 'EdgeInsetsGeometry subtract(EdgeInsetsGeometry other)',
       'add': 'EdgeInsetsGeometry add(EdgeInsetsGeometry other)',
       'clamp': 'EdgeInsetsGeometry clamp(EdgeInsetsGeometry min, EdgeInsetsGeometry max)',
-      'resolve': 'EdgeInsets resolve(InvalidType direction)',
+      'resolve': 'EdgeInsets resolve(TextDirection? direction)',
       'toString': 'String toString()',
     },
     getterSignatures: {
       'isNonNegative': 'bool get isNonNegative',
       'horizontal': 'double get horizontal',
       'vertical': 'double get vertical',
-      'collapsedSize': 'InvalidType get collapsedSize',
+      'collapsedSize': 'Size get collapsedSize',
       'flipped': 'EdgeInsetsGeometry get flipped',
       'hashCode': 'int get hashCode',
     },
@@ -6982,13 +6264,13 @@ BridgedClass _createEdgeInsetsBridge() {
       },
       'fromViewPadding': (visitor, positional, named) {
         D4.requireMinArgs(positional, 2, 'EdgeInsets');
-        final padding = D4.getRequiredArg<dynamic>(positional, 0, 'padding', 'EdgeInsets');
+        final padding = D4.getRequiredArg<ViewPadding>(positional, 0, 'padding', 'EdgeInsets');
         final devicePixelRatio = D4.getRequiredArg<double>(positional, 1, 'devicePixelRatio', 'EdgeInsets');
         return $flutter_27.EdgeInsets.fromViewPadding(padding, devicePixelRatio);
       },
       'fromWindowPadding': (visitor, positional, named) {
         D4.requireMinArgs(positional, 2, 'EdgeInsets');
-        final padding = D4.getRequiredArg<dynamic>(positional, 0, 'padding', 'EdgeInsets');
+        final padding = D4.getRequiredArg<ViewPadding>(positional, 0, 'padding', 'EdgeInsets');
         final devicePixelRatio = D4.getRequiredArg<double>(positional, 1, 'devicePixelRatio', 'EdgeInsets');
         return $flutter_27.EdgeInsets.fromWindowPadding(padding, devicePixelRatio);
       },
@@ -7019,13 +6301,13 @@ BridgedClass _createEdgeInsetsBridge() {
       'inflateSize': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_27.EdgeInsets>(target, 'EdgeInsets');
         D4.requireMinArgs(positional, 1, 'inflateSize');
-        final size = D4.getRequiredArg<dynamic>(positional, 0, 'size', 'inflateSize');
+        final size = D4.getRequiredArg<Size>(positional, 0, 'size', 'inflateSize');
         return t.inflateSize(size);
       },
       'deflateSize': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_27.EdgeInsets>(target, 'EdgeInsets');
         D4.requireMinArgs(positional, 1, 'deflateSize');
-        final size = D4.getRequiredArg<dynamic>(positional, 0, 'size', 'deflateSize');
+        final size = D4.getRequiredArg<Size>(positional, 0, 'size', 'deflateSize');
         return t.deflateSize(size);
       },
       'subtract': (visitor, target, positional, named, typeArgs) {
@@ -7050,7 +6332,7 @@ BridgedClass _createEdgeInsetsBridge() {
       'resolve': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_27.EdgeInsets>(target, 'EdgeInsets');
         D4.requireMinArgs(positional, 1, 'resolve');
-        final direction = D4.getRequiredArg<dynamic>(positional, 0, 'direction', 'resolve');
+        final direction = D4.getRequiredArg<TextDirection?>(positional, 0, 'direction', 'resolve');
         return t.resolve(direction);
       },
       'toString': (visitor, target, positional, named, typeArgs) {
@@ -7060,25 +6342,25 @@ BridgedClass _createEdgeInsetsBridge() {
       'inflateRect': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_27.EdgeInsets>(target, 'EdgeInsets');
         D4.requireMinArgs(positional, 1, 'inflateRect');
-        final rect = D4.getRequiredArg<dynamic>(positional, 0, 'rect', 'inflateRect');
+        final rect = D4.getRequiredArg<Rect>(positional, 0, 'rect', 'inflateRect');
         return t.inflateRect(rect);
       },
       'deflateRect': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_27.EdgeInsets>(target, 'EdgeInsets');
         D4.requireMinArgs(positional, 1, 'deflateRect');
-        final rect = D4.getRequiredArg<dynamic>(positional, 0, 'rect', 'deflateRect');
+        final rect = D4.getRequiredArg<Rect>(positional, 0, 'rect', 'deflateRect');
         return t.deflateRect(rect);
       },
       'inflateRRect': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_27.EdgeInsets>(target, 'EdgeInsets');
         D4.requireMinArgs(positional, 1, 'inflateRRect');
-        final rect = D4.getRequiredArg<dynamic>(positional, 0, 'rect', 'inflateRRect');
+        final rect = D4.getRequiredArg<RRect>(positional, 0, 'rect', 'inflateRRect');
         return t.inflateRRect(rect);
       },
       'deflateRRect': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_27.EdgeInsets>(target, 'EdgeInsets');
         D4.requireMinArgs(positional, 1, 'deflateRRect');
-        final rect = D4.getRequiredArg<dynamic>(positional, 0, 'rect', 'deflateRRect');
+        final rect = D4.getRequiredArg<RRect>(positional, 0, 'rect', 'deflateRRect');
         return t.deflateRRect(rect);
       },
       'copyWith': (visitor, target, positional, named, typeArgs) {
@@ -7150,39 +6432,39 @@ BridgedClass _createEdgeInsetsBridge() {
       'all': 'const EdgeInsets.all(double value)',
       'only': 'const EdgeInsets.only({double left = 0.0, double top = 0.0, double right = 0.0, double bottom = 0.0})',
       'symmetric': 'const EdgeInsets.symmetric({double vertical = 0.0, double horizontal = 0.0})',
-      'fromViewPadding': 'EdgeInsets.fromViewPadding(InvalidType padding, double devicePixelRatio)',
-      'fromWindowPadding': 'factory EdgeInsets.fromWindowPadding(InvalidType padding, double devicePixelRatio)',
+      'fromViewPadding': 'EdgeInsets.fromViewPadding(ViewPadding padding, double devicePixelRatio)',
+      'fromWindowPadding': 'factory EdgeInsets.fromWindowPadding(ViewPadding padding, double devicePixelRatio)',
     },
     methodSignatures: {
       'along': 'double along(Axis axis)',
-      'inflateSize': 'InvalidType inflateSize(InvalidType size)',
-      'deflateSize': 'InvalidType deflateSize(InvalidType size)',
+      'inflateSize': 'Size inflateSize(Size size)',
+      'deflateSize': 'Size deflateSize(Size size)',
       'subtract': 'EdgeInsetsGeometry subtract(EdgeInsetsGeometry other)',
       'add': 'EdgeInsetsGeometry add(EdgeInsetsGeometry other)',
       'clamp': 'EdgeInsetsGeometry clamp(EdgeInsetsGeometry min, EdgeInsetsGeometry max)',
-      'resolve': 'EdgeInsets resolve(InvalidType direction)',
+      'resolve': 'EdgeInsets resolve(TextDirection? direction)',
       'toString': 'String toString()',
-      'inflateRect': 'InvalidType inflateRect(InvalidType rect)',
-      'deflateRect': 'InvalidType deflateRect(InvalidType rect)',
-      'inflateRRect': 'InvalidType inflateRRect(InvalidType rect)',
-      'deflateRRect': 'InvalidType deflateRRect(InvalidType rect)',
+      'inflateRect': 'Rect inflateRect(Rect rect)',
+      'deflateRect': 'Rect deflateRect(Rect rect)',
+      'inflateRRect': 'RRect inflateRRect(RRect rect)',
+      'deflateRRect': 'RRect deflateRRect(RRect rect)',
       'copyWith': 'EdgeInsets copyWith({double? left, double? top, double? right, double? bottom})',
     },
     getterSignatures: {
       'isNonNegative': 'bool get isNonNegative',
       'horizontal': 'double get horizontal',
       'vertical': 'double get vertical',
-      'collapsedSize': 'InvalidType get collapsedSize',
+      'collapsedSize': 'Size get collapsedSize',
       'flipped': 'EdgeInsets get flipped',
       'hashCode': 'int get hashCode',
       'left': 'double get left',
       'top': 'double get top',
       'right': 'double get right',
       'bottom': 'double get bottom',
-      'topLeft': 'InvalidType get topLeft',
-      'topRight': 'InvalidType get topRight',
-      'bottomLeft': 'InvalidType get bottomLeft',
-      'bottomRight': 'InvalidType get bottomRight',
+      'topLeft': 'Offset get topLeft',
+      'topRight': 'Offset get topRight',
+      'bottomLeft': 'Offset get bottomLeft',
+      'bottomRight': 'Offset get bottomRight',
     },
     staticMethodSignatures: {
       'lerp': 'EdgeInsets? lerp(EdgeInsets? a, EdgeInsets? b, double t)',
@@ -7252,13 +6534,13 @@ BridgedClass _createEdgeInsetsDirectionalBridge() {
       'inflateSize': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_27.EdgeInsetsDirectional>(target, 'EdgeInsetsDirectional');
         D4.requireMinArgs(positional, 1, 'inflateSize');
-        final size = D4.getRequiredArg<dynamic>(positional, 0, 'size', 'inflateSize');
+        final size = D4.getRequiredArg<Size>(positional, 0, 'size', 'inflateSize');
         return t.inflateSize(size);
       },
       'deflateSize': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_27.EdgeInsetsDirectional>(target, 'EdgeInsetsDirectional');
         D4.requireMinArgs(positional, 1, 'deflateSize');
-        final size = D4.getRequiredArg<dynamic>(positional, 0, 'size', 'deflateSize');
+        final size = D4.getRequiredArg<Size>(positional, 0, 'size', 'deflateSize');
         return t.deflateSize(size);
       },
       'subtract': (visitor, target, positional, named, typeArgs) {
@@ -7283,7 +6565,7 @@ BridgedClass _createEdgeInsetsDirectionalBridge() {
       'resolve': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_27.EdgeInsetsDirectional>(target, 'EdgeInsetsDirectional');
         D4.requireMinArgs(positional, 1, 'resolve');
-        final direction = D4.getRequiredArg<dynamic>(positional, 0, 'direction', 'resolve');
+        final direction = D4.getRequiredArg<TextDirection?>(positional, 0, 'direction', 'resolve');
         return t.resolve(direction);
       },
       'toString': (visitor, target, positional, named, typeArgs) {
@@ -7362,12 +6644,12 @@ BridgedClass _createEdgeInsetsDirectionalBridge() {
     },
     methodSignatures: {
       'along': 'double along(Axis axis)',
-      'inflateSize': 'InvalidType inflateSize(InvalidType size)',
-      'deflateSize': 'InvalidType deflateSize(InvalidType size)',
+      'inflateSize': 'Size inflateSize(Size size)',
+      'deflateSize': 'Size deflateSize(Size size)',
       'subtract': 'EdgeInsetsGeometry subtract(EdgeInsetsGeometry other)',
       'add': 'EdgeInsetsGeometry add(EdgeInsetsGeometry other)',
       'clamp': 'EdgeInsetsGeometry clamp(EdgeInsetsGeometry min, EdgeInsetsGeometry max)',
-      'resolve': 'EdgeInsets resolve(InvalidType direction)',
+      'resolve': 'EdgeInsets resolve(TextDirection? direction)',
       'toString': 'String toString()',
       'copyWith': 'EdgeInsetsDirectional copyWith({double? start, double? top, double? end, double? bottom})',
     },
@@ -7375,7 +6657,7 @@ BridgedClass _createEdgeInsetsDirectionalBridge() {
       'isNonNegative': 'bool get isNonNegative',
       'horizontal': 'double get horizontal',
       'vertical': 'double get vertical',
-      'collapsedSize': 'InvalidType get collapsedSize',
+      'collapsedSize': 'Size get collapsedSize',
       'flipped': 'EdgeInsetsDirectional get flipped',
       'hashCode': 'int get hashCode',
       'start': 'double get start',
@@ -7404,16 +6686,10 @@ BridgedClass _createFlutterLogoDecorationBridge() {
     hierarchyDepth: 2,
     constructors: {
       '': (visitor, positional, named) {
+        final textColor = D4.getNamedArgWithDefault<Color>(named, 'textColor', const $dart_ui.Color(0xFF757575));
         final style = D4.getNamedArgWithDefault<$flutter_28.FlutterLogoStyle>(named, 'style', $flutter_28.FlutterLogoStyle.markOnly);
         final margin = D4.getNamedArgWithDefault<$flutter_27.EdgeInsets>(named, 'margin', $flutter_27.EdgeInsets.zero);
-        if (!named.containsKey('textColor')) {
-          return $flutter_28.FlutterLogoDecoration(style: style, margin: margin);
-        }
-        if (named.containsKey('textColor')) {
-          final textColor = D4.getRequiredNamedArg<dynamic>(named, 'textColor', 'FlutterLogoDecoration');
-          return $flutter_28.FlutterLogoDecoration(style: style, margin: margin, textColor: textColor);
-        }
-        throw StateError('Unreachable: all named parameter combinations should be covered');
+        return $flutter_28.FlutterLogoDecoration(textColor: textColor, style: style, margin: margin);
       },
     },
     getters: {
@@ -7450,27 +6726,21 @@ BridgedClass _createFlutterLogoDecorationBridge() {
       'hitTest': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_28.FlutterLogoDecoration>(target, 'FlutterLogoDecoration');
         D4.requireMinArgs(positional, 2, 'hitTest');
-        final size = D4.getRequiredArg<dynamic>(positional, 0, 'size', 'hitTest');
-        final position = D4.getRequiredArg<dynamic>(positional, 1, 'position', 'hitTest');
-        if (!named.containsKey('textDirection')) {
-          return t.hitTest(size, position);
-        }
-        if (named.containsKey('textDirection')) {
-          final textDirection = D4.getRequiredNamedArg<dynamic>(named, 'textDirection', 'hitTest');
-          return t.hitTest(size, position, textDirection: textDirection);
-        }
-        throw StateError('Unreachable: all named parameter combinations should be covered');
+        final size = D4.getRequiredArg<Size>(positional, 0, 'size', 'hitTest');
+        final position = D4.getRequiredArg<Offset>(positional, 1, 'position', 'hitTest');
+        final textDirection = D4.getOptionalNamedArg<TextDirection?>(named, 'textDirection');
+        return t.hitTest(size, position, textDirection: textDirection);
       },
       'createBoxPainter': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_28.FlutterLogoDecoration>(target, 'FlutterLogoDecoration');
-        final onChanged = D4.getOptionalArg<dynamic>(positional, 0, 'onChanged');
-        return t.createBoxPainter(onChanged);
+        final onChangedRaw = positional.isNotEmpty ? positional[0] : null;
+        return t.createBoxPainter(onChangedRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onChangedRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
       },
       'getClipPath': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_28.FlutterLogoDecoration>(target, 'FlutterLogoDecoration');
         D4.requireMinArgs(positional, 2, 'getClipPath');
-        final rect = D4.getRequiredArg<dynamic>(positional, 0, 'rect', 'getClipPath');
-        final textDirection = D4.getRequiredArg<dynamic>(positional, 1, 'textDirection', 'getClipPath');
+        final rect = D4.getRequiredArg<Rect>(positional, 0, 'rect', 'getClipPath');
+        final textDirection = D4.getRequiredArg<TextDirection>(positional, 1, 'textDirection', 'getClipPath');
         return t.getClipPath(rect, textDirection);
       },
       'toString': (visitor, target, positional, named, typeArgs) {
@@ -7509,16 +6779,16 @@ BridgedClass _createFlutterLogoDecorationBridge() {
       },
     },
     constructorSignatures: {
-      '': 'const FlutterLogoDecoration({InvalidType textColor = const Color(0xFF757575), FlutterLogoStyle style = FlutterLogoStyle.markOnly, EdgeInsets margin = EdgeInsets.zero})',
+      '': 'const FlutterLogoDecoration({Color textColor = const Color(0xFF757575), FlutterLogoStyle style = FlutterLogoStyle.markOnly, EdgeInsets margin = EdgeInsets.zero})',
     },
     methodSignatures: {
       'toStringShort': 'String toStringShort()',
       'debugAssertIsValid': 'bool debugAssertIsValid()',
       'lerpFrom': 'FlutterLogoDecoration? lerpFrom(Decoration? a, double t)',
       'lerpTo': 'FlutterLogoDecoration? lerpTo(Decoration? b, double t)',
-      'hitTest': 'bool hitTest(InvalidType size, InvalidType position, {InvalidType textDirection})',
-      'createBoxPainter': 'BoxPainter createBoxPainter([InvalidType onChanged])',
-      'getClipPath': 'InvalidType getClipPath(InvalidType rect, InvalidType textDirection)',
+      'hitTest': 'bool hitTest(Size size, Offset position, {TextDirection? textDirection})',
+      'createBoxPainter': 'BoxPainter createBoxPainter([VoidCallback? onChanged])',
+      'getClipPath': 'Path getClipPath(Rect rect, TextDirection textDirection)',
       'toString': 'String toString({DiagnosticLevel minLevel = DiagnosticLevel.info})',
       'toDiagnosticsNode': 'DiagnosticsNode toDiagnosticsNode({String? name, DiagnosticsTreeStyle? style})',
       'debugFillProperties': 'void debugFillProperties(DiagnosticPropertiesBuilder properties)',
@@ -7526,7 +6796,7 @@ BridgedClass _createFlutterLogoDecorationBridge() {
     getterSignatures: {
       'padding': 'EdgeInsetsGeometry get padding',
       'isComplex': 'bool get isComplex',
-      'textColor': 'InvalidType get textColor',
+      'textColor': 'Color get textColor',
       'style': 'FlutterLogoStyle get style',
       'margin': 'EdgeInsets get margin',
       'hashCode': 'int get hashCode',
@@ -7556,14 +6826,14 @@ BridgedClass _createFractionalOffsetBridge() {
       },
       'fromOffsetAndSize': (visitor, positional, named) {
         D4.requireMinArgs(positional, 2, 'FractionalOffset');
-        final offset = D4.getRequiredArg<dynamic>(positional, 0, 'offset', 'FractionalOffset');
-        final size = D4.getRequiredArg<dynamic>(positional, 1, 'size', 'FractionalOffset');
+        final offset = D4.getRequiredArg<Offset>(positional, 0, 'offset', 'FractionalOffset');
+        final size = D4.getRequiredArg<Size>(positional, 1, 'size', 'FractionalOffset');
         return $flutter_29.FractionalOffset.fromOffsetAndSize(offset, size);
       },
       'fromOffsetAndRect': (visitor, positional, named) {
         D4.requireMinArgs(positional, 2, 'FractionalOffset');
-        final offset = D4.getRequiredArg<dynamic>(positional, 0, 'offset', 'FractionalOffset');
-        final rect = D4.getRequiredArg<dynamic>(positional, 1, 'rect', 'FractionalOffset');
+        final offset = D4.getRequiredArg<Offset>(positional, 0, 'offset', 'FractionalOffset');
+        final rect = D4.getRequiredArg<Rect>(positional, 1, 'rect', 'FractionalOffset');
         return $flutter_29.FractionalOffset.fromOffsetAndRect(offset, rect);
       },
     },
@@ -7584,7 +6854,7 @@ BridgedClass _createFractionalOffsetBridge() {
       'resolve': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_29.FractionalOffset>(target, 'FractionalOffset');
         D4.requireMinArgs(positional, 1, 'resolve');
-        final direction = D4.getRequiredArg<dynamic>(positional, 0, 'direction', 'resolve');
+        final direction = D4.getRequiredArg<TextDirection?>(positional, 0, 'direction', 'resolve');
         return t.resolve(direction);
       },
       'toString': (visitor, target, positional, named, typeArgs) {
@@ -7594,26 +6864,26 @@ BridgedClass _createFractionalOffsetBridge() {
       'alongOffset': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_29.FractionalOffset>(target, 'FractionalOffset');
         D4.requireMinArgs(positional, 1, 'alongOffset');
-        final other = D4.getRequiredArg<dynamic>(positional, 0, 'other', 'alongOffset');
+        final other = D4.getRequiredArg<Offset>(positional, 0, 'other', 'alongOffset');
         return t.alongOffset(other);
       },
       'alongSize': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_29.FractionalOffset>(target, 'FractionalOffset');
         D4.requireMinArgs(positional, 1, 'alongSize');
-        final other = D4.getRequiredArg<dynamic>(positional, 0, 'other', 'alongSize');
+        final other = D4.getRequiredArg<Size>(positional, 0, 'other', 'alongSize');
         return t.alongSize(other);
       },
       'withinRect': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_29.FractionalOffset>(target, 'FractionalOffset');
         D4.requireMinArgs(positional, 1, 'withinRect');
-        final rect = D4.getRequiredArg<dynamic>(positional, 0, 'rect', 'withinRect');
+        final rect = D4.getRequiredArg<Rect>(positional, 0, 'rect', 'withinRect');
         return t.withinRect(rect);
       },
       'inscribe': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_29.FractionalOffset>(target, 'FractionalOffset');
         D4.requireMinArgs(positional, 2, 'inscribe');
-        final size = D4.getRequiredArg<dynamic>(positional, 0, 'size', 'inscribe');
-        final rect = D4.getRequiredArg<dynamic>(positional, 1, 'rect', 'inscribe');
+        final size = D4.getRequiredArg<Size>(positional, 0, 'size', 'inscribe');
+        final rect = D4.getRequiredArg<Rect>(positional, 1, 'rect', 'inscribe');
         return t.inscribe(size, rect);
       },
       '-': (visitor, target, positional, named, typeArgs) {
@@ -7682,17 +6952,17 @@ BridgedClass _createFractionalOffsetBridge() {
     },
     constructorSignatures: {
       '': 'const FractionalOffset(double dx, double dy)',
-      'fromOffsetAndSize': 'factory FractionalOffset.fromOffsetAndSize(InvalidType offset, InvalidType size)',
-      'fromOffsetAndRect': 'factory FractionalOffset.fromOffsetAndRect(InvalidType offset, InvalidType rect)',
+      'fromOffsetAndSize': 'factory FractionalOffset.fromOffsetAndSize(Offset offset, Size size)',
+      'fromOffsetAndRect': 'factory FractionalOffset.fromOffsetAndRect(Offset offset, Rect rect)',
     },
     methodSignatures: {
       'add': 'AlignmentGeometry add(AlignmentGeometry other)',
-      'resolve': 'Alignment resolve(InvalidType direction)',
+      'resolve': 'Alignment resolve(TextDirection? direction)',
       'toString': 'String toString()',
-      'alongOffset': 'InvalidType alongOffset(InvalidType other)',
-      'alongSize': 'InvalidType alongSize(InvalidType other)',
-      'withinRect': 'InvalidType withinRect(InvalidType rect)',
-      'inscribe': 'InvalidType inscribe(InvalidType size, InvalidType rect)',
+      'alongOffset': 'Offset alongOffset(Offset other)',
+      'alongSize': 'Offset alongSize(Size other)',
+      'withinRect': 'Offset withinRect(Rect rect)',
+      'inscribe': 'Rect inscribe(Size size, Rect rect)',
     },
     getterSignatures: {
       'hashCode': 'int get hashCode',
@@ -7734,19 +7004,13 @@ BridgedClass _createGradientTransformBridge() {
       'transform': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_31.GradientTransform>(target, 'GradientTransform');
         D4.requireMinArgs(positional, 1, 'transform');
-        final bounds = D4.getRequiredArg<dynamic>(positional, 0, 'bounds', 'transform');
-        if (!named.containsKey('textDirection')) {
-          return t.transform(bounds);
-        }
-        if (named.containsKey('textDirection')) {
-          final textDirection = D4.getRequiredNamedArg<dynamic>(named, 'textDirection', 'transform');
-          return t.transform(bounds, textDirection: textDirection);
-        }
-        throw StateError('Unreachable: all named parameter combinations should be covered');
+        final bounds = D4.getRequiredArg<Rect>(positional, 0, 'bounds', 'transform');
+        final textDirection = D4.getOptionalNamedArg<TextDirection?>(named, 'textDirection');
+        return t.transform(bounds, textDirection: textDirection);
       },
     },
     methodSignatures: {
-      'transform': 'Matrix4? transform(InvalidType bounds, {InvalidType textDirection})',
+      'transform': 'Matrix4? transform(Rect bounds, {TextDirection? textDirection})',
     },
   );
 }
@@ -7776,15 +7040,9 @@ BridgedClass _createGradientRotationBridge() {
       'transform': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_31.GradientRotation>(target, 'GradientRotation');
         D4.requireMinArgs(positional, 1, 'transform');
-        final bounds = D4.getRequiredArg<dynamic>(positional, 0, 'bounds', 'transform');
-        if (!named.containsKey('textDirection')) {
-          return t.transform(bounds);
-        }
-        if (named.containsKey('textDirection')) {
-          final textDirection = D4.getRequiredNamedArg<dynamic>(named, 'textDirection', 'transform');
-          return t.transform(bounds, textDirection: textDirection);
-        }
-        throw StateError('Unreachable: all named parameter combinations should be covered');
+        final bounds = D4.getRequiredArg<Rect>(positional, 0, 'bounds', 'transform');
+        final textDirection = D4.getOptionalNamedArg<TextDirection?>(named, 'textDirection');
+        return t.transform(bounds, textDirection: textDirection);
       },
       'toString': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_31.GradientRotation>(target, 'GradientRotation');
@@ -7802,7 +7060,7 @@ BridgedClass _createGradientRotationBridge() {
       '': 'const GradientRotation(double radians)',
     },
     methodSignatures: {
-      'transform': 'Matrix4 transform(InvalidType bounds, {InvalidType textDirection})',
+      'transform': 'Matrix4 transform(Rect bounds, {TextDirection? textDirection})',
       'toString': 'String toString()',
     },
     getterSignatures: {
@@ -7833,15 +7091,9 @@ BridgedClass _createGradientBridge() {
       'createShader': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_31.Gradient>(target, 'Gradient');
         D4.requireMinArgs(positional, 1, 'createShader');
-        final rect = D4.getRequiredArg<dynamic>(positional, 0, 'rect', 'createShader');
-        if (!named.containsKey('textDirection')) {
-          return t.createShader(rect);
-        }
-        if (named.containsKey('textDirection')) {
-          final textDirection = D4.getRequiredNamedArg<dynamic>(named, 'textDirection', 'createShader');
-          return t.createShader(rect, textDirection: textDirection);
-        }
-        throw StateError('Unreachable: all named parameter combinations should be covered');
+        final rect = D4.getRequiredArg<Rect>(positional, 0, 'rect', 'createShader');
+        final textDirection = D4.getOptionalNamedArg<TextDirection?>(named, 'textDirection');
+        return t.createShader(rect, textDirection: textDirection);
       },
       'scale': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_31.Gradient>(target, 'Gradient');
@@ -7858,7 +7110,7 @@ BridgedClass _createGradientBridge() {
       'fromColor': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_31.Gradient>(target, 'Gradient');
         D4.requireMinArgs(positional, 1, 'fromColor');
-        final color = D4.getRequiredArg<dynamic>(positional, 0, 'color', 'fromColor');
+        final color = D4.getRequiredArg<Color>(positional, 0, 'color', 'fromColor');
         return t.fromColor(color);
       },
       'lerpFrom': (visitor, target, positional, named, typeArgs) {
@@ -7886,15 +7138,15 @@ BridgedClass _createGradientBridge() {
       },
     },
     methodSignatures: {
-      'createShader': 'InvalidType createShader(InvalidType rect, {InvalidType textDirection})',
+      'createShader': 'Shader createShader(Rect rect, {TextDirection? textDirection})',
       'scale': 'Gradient scale(double factor)',
       'withOpacity': 'Gradient withOpacity(double opacity)',
-      'fromColor': 'Gradient fromColor(InvalidType color)',
+      'fromColor': 'Gradient fromColor(Color color)',
       'lerpFrom': 'Gradient? lerpFrom(Gradient? a, double t)',
       'lerpTo': 'Gradient? lerpTo(Gradient? b, double t)',
     },
     getterSignatures: {
-      'colors': 'List<InvalidType> get colors',
+      'colors': 'List<Color> get colors',
       'stops': 'List<double>? get stops',
       'transform': 'GradientTransform? get transform',
     },
@@ -7921,17 +7173,11 @@ BridgedClass _createLinearGradientBridge() {
         if (!named.containsKey('colors') || named['colors'] == null) {
           throw ArgumentError('LinearGradient: Missing required named argument "colors"');
         }
-        final colors = D4.coerceList<dynamic>(named['colors'], 'colors');
+        final colors = D4.coerceList<Color>(named['colors'], 'colors');
         final stops = D4.coerceListOrNull<double>(named['stops'], 'stops');
+        final tileMode = D4.getNamedArgWithDefault<TileMode>(named, 'tileMode', $dart_ui.TileMode.clamp);
         final transform = D4.getOptionalNamedArg<$flutter_31.GradientTransform?>(named, 'transform');
-        if (!named.containsKey('tileMode')) {
-          return $flutter_31.LinearGradient(begin: begin, end: end, colors: colors, stops: stops, transform: transform);
-        }
-        if (named.containsKey('tileMode')) {
-          final tileMode = D4.getRequiredNamedArg<dynamic>(named, 'tileMode', 'LinearGradient');
-          return $flutter_31.LinearGradient(begin: begin, end: end, colors: colors, stops: stops, transform: transform, tileMode: tileMode);
-        }
-        throw StateError('Unreachable: all named parameter combinations should be covered');
+        return $flutter_31.LinearGradient(begin: begin, end: end, colors: colors, stops: stops, tileMode: tileMode, transform: transform);
       },
     },
     getters: {
@@ -7947,15 +7193,9 @@ BridgedClass _createLinearGradientBridge() {
       'createShader': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_31.LinearGradient>(target, 'LinearGradient');
         D4.requireMinArgs(positional, 1, 'createShader');
-        final rect = D4.getRequiredArg<dynamic>(positional, 0, 'rect', 'createShader');
-        if (!named.containsKey('textDirection')) {
-          return t.createShader(rect);
-        }
-        if (named.containsKey('textDirection')) {
-          final textDirection = D4.getRequiredNamedArg<dynamic>(named, 'textDirection', 'createShader');
-          return t.createShader(rect, textDirection: textDirection);
-        }
-        throw StateError('Unreachable: all named parameter combinations should be covered');
+        final rect = D4.getRequiredArg<Rect>(positional, 0, 'rect', 'createShader');
+        final textDirection = D4.getOptionalNamedArg<TextDirection?>(named, 'textDirection');
+        return t.createShader(rect, textDirection: textDirection);
       },
       'scale': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_31.LinearGradient>(target, 'LinearGradient');
@@ -7972,7 +7212,7 @@ BridgedClass _createLinearGradientBridge() {
       'fromColor': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_31.LinearGradient>(target, 'LinearGradient');
         D4.requireMinArgs(positional, 1, 'fromColor');
-        final color = D4.getRequiredArg<dynamic>(positional, 0, 'color', 'fromColor');
+        final color = D4.getRequiredArg<Color>(positional, 0, 'color', 'fromColor');
         return t.fromColor(color);
       },
       'lerpFrom': (visitor, target, positional, named, typeArgs) {
@@ -8011,24 +7251,24 @@ BridgedClass _createLinearGradientBridge() {
       },
     },
     constructorSignatures: {
-      '': 'const LinearGradient({AlignmentGeometry begin = Alignment.centerLeft, AlignmentGeometry end = Alignment.centerRight, required List<InvalidType> colors, List<double>? stops, InvalidType tileMode = TileMode.clamp, GradientTransform? transform})',
+      '': 'const LinearGradient({AlignmentGeometry begin = Alignment.centerLeft, AlignmentGeometry end = Alignment.centerRight, required List<Color> colors, List<double>? stops, TileMode tileMode = TileMode.clamp, GradientTransform? transform})',
     },
     methodSignatures: {
-      'createShader': 'InvalidType createShader(InvalidType rect, {InvalidType textDirection})',
+      'createShader': 'Shader createShader(Rect rect, {TextDirection? textDirection})',
       'scale': 'LinearGradient scale(double factor)',
       'withOpacity': 'LinearGradient withOpacity(double opacity)',
-      'fromColor': 'LinearGradient fromColor(InvalidType color)',
+      'fromColor': 'LinearGradient fromColor(Color color)',
       'lerpFrom': 'Gradient? lerpFrom(Gradient? a, double t)',
       'lerpTo': 'Gradient? lerpTo(Gradient? b, double t)',
       'toString': 'String toString()',
     },
     getterSignatures: {
-      'colors': 'List<InvalidType> get colors',
+      'colors': 'List<Color> get colors',
       'stops': 'List<double>? get stops',
       'transform': 'GradientTransform? get transform',
       'begin': 'AlignmentGeometry get begin',
       'end': 'AlignmentGeometry get end',
-      'tileMode': 'InvalidType get tileMode',
+      'tileMode': 'TileMode get tileMode',
       'hashCode': 'int get hashCode',
     },
     staticMethodSignatures: {
@@ -8054,19 +7294,13 @@ BridgedClass _createRadialGradientBridge() {
         if (!named.containsKey('colors') || named['colors'] == null) {
           throw ArgumentError('RadialGradient: Missing required named argument "colors"');
         }
-        final colors = D4.coerceList<dynamic>(named['colors'], 'colors');
+        final colors = D4.coerceList<Color>(named['colors'], 'colors');
         final stops = D4.coerceListOrNull<double>(named['stops'], 'stops');
+        final tileMode = D4.getNamedArgWithDefault<TileMode>(named, 'tileMode', $dart_ui.TileMode.clamp);
         final focal = D4.getOptionalNamedArg<$flutter_10.AlignmentGeometry?>(named, 'focal');
         final focalRadius = D4.getNamedArgWithDefault<double>(named, 'focalRadius', 0.0);
         final transform = D4.getOptionalNamedArg<$flutter_31.GradientTransform?>(named, 'transform');
-        if (!named.containsKey('tileMode')) {
-          return $flutter_31.RadialGradient(center: center, radius: radius, colors: colors, stops: stops, focal: focal, focalRadius: focalRadius, transform: transform);
-        }
-        if (named.containsKey('tileMode')) {
-          final tileMode = D4.getRequiredNamedArg<dynamic>(named, 'tileMode', 'RadialGradient');
-          return $flutter_31.RadialGradient(center: center, radius: radius, colors: colors, stops: stops, focal: focal, focalRadius: focalRadius, transform: transform, tileMode: tileMode);
-        }
-        throw StateError('Unreachable: all named parameter combinations should be covered');
+        return $flutter_31.RadialGradient(center: center, radius: radius, colors: colors, stops: stops, tileMode: tileMode, focal: focal, focalRadius: focalRadius, transform: transform);
       },
     },
     getters: {
@@ -8084,15 +7318,9 @@ BridgedClass _createRadialGradientBridge() {
       'createShader': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_31.RadialGradient>(target, 'RadialGradient');
         D4.requireMinArgs(positional, 1, 'createShader');
-        final rect = D4.getRequiredArg<dynamic>(positional, 0, 'rect', 'createShader');
-        if (!named.containsKey('textDirection')) {
-          return t.createShader(rect);
-        }
-        if (named.containsKey('textDirection')) {
-          final textDirection = D4.getRequiredNamedArg<dynamic>(named, 'textDirection', 'createShader');
-          return t.createShader(rect, textDirection: textDirection);
-        }
-        throw StateError('Unreachable: all named parameter combinations should be covered');
+        final rect = D4.getRequiredArg<Rect>(positional, 0, 'rect', 'createShader');
+        final textDirection = D4.getOptionalNamedArg<TextDirection?>(named, 'textDirection');
+        return t.createShader(rect, textDirection: textDirection);
       },
       'scale': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_31.RadialGradient>(target, 'RadialGradient');
@@ -8109,7 +7337,7 @@ BridgedClass _createRadialGradientBridge() {
       'fromColor': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_31.RadialGradient>(target, 'RadialGradient');
         D4.requireMinArgs(positional, 1, 'fromColor');
-        final color = D4.getRequiredArg<dynamic>(positional, 0, 'color', 'fromColor');
+        final color = D4.getRequiredArg<Color>(positional, 0, 'color', 'fromColor');
         return t.fromColor(color);
       },
       'lerpFrom': (visitor, target, positional, named, typeArgs) {
@@ -8148,24 +7376,24 @@ BridgedClass _createRadialGradientBridge() {
       },
     },
     constructorSignatures: {
-      '': 'const RadialGradient({AlignmentGeometry center = Alignment.center, double radius = 0.5, required List<InvalidType> colors, List<double>? stops, InvalidType tileMode = TileMode.clamp, AlignmentGeometry? focal, double focalRadius = 0.0, GradientTransform? transform})',
+      '': 'const RadialGradient({AlignmentGeometry center = Alignment.center, double radius = 0.5, required List<Color> colors, List<double>? stops, TileMode tileMode = TileMode.clamp, AlignmentGeometry? focal, double focalRadius = 0.0, GradientTransform? transform})',
     },
     methodSignatures: {
-      'createShader': 'InvalidType createShader(InvalidType rect, {InvalidType textDirection})',
+      'createShader': 'Shader createShader(Rect rect, {TextDirection? textDirection})',
       'scale': 'RadialGradient scale(double factor)',
       'withOpacity': 'RadialGradient withOpacity(double opacity)',
-      'fromColor': 'RadialGradient fromColor(InvalidType color)',
+      'fromColor': 'RadialGradient fromColor(Color color)',
       'lerpFrom': 'Gradient? lerpFrom(Gradient? a, double t)',
       'lerpTo': 'Gradient? lerpTo(Gradient? b, double t)',
       'toString': 'String toString()',
     },
     getterSignatures: {
-      'colors': 'List<InvalidType> get colors',
+      'colors': 'List<Color> get colors',
       'stops': 'List<double>? get stops',
       'transform': 'GradientTransform? get transform',
       'center': 'AlignmentGeometry get center',
       'radius': 'double get radius',
-      'tileMode': 'InvalidType get tileMode',
+      'tileMode': 'TileMode get tileMode',
       'focal': 'AlignmentGeometry? get focal',
       'focalRadius': 'double get focalRadius',
       'hashCode': 'int get hashCode',
@@ -8194,17 +7422,11 @@ BridgedClass _createSweepGradientBridge() {
         if (!named.containsKey('colors') || named['colors'] == null) {
           throw ArgumentError('SweepGradient: Missing required named argument "colors"');
         }
-        final colors = D4.coerceList<dynamic>(named['colors'], 'colors');
+        final colors = D4.coerceList<Color>(named['colors'], 'colors');
         final stops = D4.coerceListOrNull<double>(named['stops'], 'stops');
+        final tileMode = D4.getNamedArgWithDefault<TileMode>(named, 'tileMode', $dart_ui.TileMode.clamp);
         final transform = D4.getOptionalNamedArg<$flutter_31.GradientTransform?>(named, 'transform');
-        if (!named.containsKey('tileMode')) {
-          return $flutter_31.SweepGradient(center: center, startAngle: startAngle, endAngle: endAngle, colors: colors, stops: stops, transform: transform);
-        }
-        if (named.containsKey('tileMode')) {
-          final tileMode = D4.getRequiredNamedArg<dynamic>(named, 'tileMode', 'SweepGradient');
-          return $flutter_31.SweepGradient(center: center, startAngle: startAngle, endAngle: endAngle, colors: colors, stops: stops, transform: transform, tileMode: tileMode);
-        }
-        throw StateError('Unreachable: all named parameter combinations should be covered');
+        return $flutter_31.SweepGradient(center: center, startAngle: startAngle, endAngle: endAngle, colors: colors, stops: stops, tileMode: tileMode, transform: transform);
       },
     },
     getters: {
@@ -8221,15 +7443,9 @@ BridgedClass _createSweepGradientBridge() {
       'createShader': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_31.SweepGradient>(target, 'SweepGradient');
         D4.requireMinArgs(positional, 1, 'createShader');
-        final rect = D4.getRequiredArg<dynamic>(positional, 0, 'rect', 'createShader');
-        if (!named.containsKey('textDirection')) {
-          return t.createShader(rect);
-        }
-        if (named.containsKey('textDirection')) {
-          final textDirection = D4.getRequiredNamedArg<dynamic>(named, 'textDirection', 'createShader');
-          return t.createShader(rect, textDirection: textDirection);
-        }
-        throw StateError('Unreachable: all named parameter combinations should be covered');
+        final rect = D4.getRequiredArg<Rect>(positional, 0, 'rect', 'createShader');
+        final textDirection = D4.getOptionalNamedArg<TextDirection?>(named, 'textDirection');
+        return t.createShader(rect, textDirection: textDirection);
       },
       'scale': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_31.SweepGradient>(target, 'SweepGradient');
@@ -8246,7 +7462,7 @@ BridgedClass _createSweepGradientBridge() {
       'fromColor': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_31.SweepGradient>(target, 'SweepGradient');
         D4.requireMinArgs(positional, 1, 'fromColor');
-        final color = D4.getRequiredArg<dynamic>(positional, 0, 'color', 'fromColor');
+        final color = D4.getRequiredArg<Color>(positional, 0, 'color', 'fromColor');
         return t.fromColor(color);
       },
       'lerpFrom': (visitor, target, positional, named, typeArgs) {
@@ -8285,25 +7501,25 @@ BridgedClass _createSweepGradientBridge() {
       },
     },
     constructorSignatures: {
-      '': 'const SweepGradient({AlignmentGeometry center = Alignment.center, double startAngle = 0.0, double endAngle = math.pi * 2, required List<InvalidType> colors, List<double>? stops, InvalidType tileMode = TileMode.clamp, GradientTransform? transform})',
+      '': 'const SweepGradient({AlignmentGeometry center = Alignment.center, double startAngle = 0.0, double endAngle = math.pi * 2, required List<Color> colors, List<double>? stops, TileMode tileMode = TileMode.clamp, GradientTransform? transform})',
     },
     methodSignatures: {
-      'createShader': 'InvalidType createShader(InvalidType rect, {InvalidType textDirection})',
+      'createShader': 'Shader createShader(Rect rect, {TextDirection? textDirection})',
       'scale': 'SweepGradient scale(double factor)',
       'withOpacity': 'SweepGradient withOpacity(double opacity)',
-      'fromColor': 'SweepGradient fromColor(InvalidType color)',
+      'fromColor': 'SweepGradient fromColor(Color color)',
       'lerpFrom': 'Gradient? lerpFrom(Gradient? a, double t)',
       'lerpTo': 'Gradient? lerpTo(Gradient? b, double t)',
       'toString': 'String toString()',
     },
     getterSignatures: {
-      'colors': 'List<InvalidType> get colors',
+      'colors': 'List<Color> get colors',
       'stops': 'List<double>? get stops',
       'transform': 'GradientTransform? get transform',
       'center': 'AlignmentGeometry get center',
       'startAngle': 'double get startAngle',
       'endAngle': 'double get endAngle',
-      'tileMode': 'InvalidType get tileMode',
+      'tileMode': 'TileMode get tileMode',
       'hashCode': 'int get hashCode',
     },
     staticMethodSignatures: {
@@ -8467,44 +7683,11 @@ BridgedClass _createImageConfigurationBridge() {
       '': (visitor, positional, named) {
         final bundle = D4.getOptionalNamedArg<$flutter_56.AssetBundle?>(named, 'bundle');
         final devicePixelRatio = D4.getOptionalNamedArg<double?>(named, 'devicePixelRatio');
+        final locale = D4.getOptionalNamedArg<Locale?>(named, 'locale');
+        final textDirection = D4.getOptionalNamedArg<TextDirection?>(named, 'textDirection');
+        final size = D4.getOptionalNamedArg<Size?>(named, 'size');
         final platform = D4.getOptionalNamedArg<$flutter_6.TargetPlatform?>(named, 'platform');
-        if (!named.containsKey('locale') && !named.containsKey('textDirection') && !named.containsKey('size')) {
-          return $flutter_34.ImageConfiguration(bundle: bundle, devicePixelRatio: devicePixelRatio, platform: platform);
-        }
-        if (named.containsKey('locale') && !named.containsKey('textDirection') && !named.containsKey('size')) {
-          final locale = D4.getRequiredNamedArg<dynamic>(named, 'locale', 'ImageConfiguration');
-          return $flutter_34.ImageConfiguration(bundle: bundle, devicePixelRatio: devicePixelRatio, platform: platform, locale: locale);
-        }
-        if (!named.containsKey('locale') && named.containsKey('textDirection') && !named.containsKey('size')) {
-          final textDirection = D4.getRequiredNamedArg<dynamic>(named, 'textDirection', 'ImageConfiguration');
-          return $flutter_34.ImageConfiguration(bundle: bundle, devicePixelRatio: devicePixelRatio, platform: platform, textDirection: textDirection);
-        }
-        if (named.containsKey('locale') && named.containsKey('textDirection') && !named.containsKey('size')) {
-          final locale = D4.getRequiredNamedArg<dynamic>(named, 'locale', 'ImageConfiguration');
-          final textDirection = D4.getRequiredNamedArg<dynamic>(named, 'textDirection', 'ImageConfiguration');
-          return $flutter_34.ImageConfiguration(bundle: bundle, devicePixelRatio: devicePixelRatio, platform: platform, locale: locale, textDirection: textDirection);
-        }
-        if (!named.containsKey('locale') && !named.containsKey('textDirection') && named.containsKey('size')) {
-          final size = D4.getRequiredNamedArg<dynamic>(named, 'size', 'ImageConfiguration');
-          return $flutter_34.ImageConfiguration(bundle: bundle, devicePixelRatio: devicePixelRatio, platform: platform, size: size);
-        }
-        if (named.containsKey('locale') && !named.containsKey('textDirection') && named.containsKey('size')) {
-          final locale = D4.getRequiredNamedArg<dynamic>(named, 'locale', 'ImageConfiguration');
-          final size = D4.getRequiredNamedArg<dynamic>(named, 'size', 'ImageConfiguration');
-          return $flutter_34.ImageConfiguration(bundle: bundle, devicePixelRatio: devicePixelRatio, platform: platform, locale: locale, size: size);
-        }
-        if (!named.containsKey('locale') && named.containsKey('textDirection') && named.containsKey('size')) {
-          final textDirection = D4.getRequiredNamedArg<dynamic>(named, 'textDirection', 'ImageConfiguration');
-          final size = D4.getRequiredNamedArg<dynamic>(named, 'size', 'ImageConfiguration');
-          return $flutter_34.ImageConfiguration(bundle: bundle, devicePixelRatio: devicePixelRatio, platform: platform, textDirection: textDirection, size: size);
-        }
-        if (named.containsKey('locale') && named.containsKey('textDirection') && named.containsKey('size')) {
-          final locale = D4.getRequiredNamedArg<dynamic>(named, 'locale', 'ImageConfiguration');
-          final textDirection = D4.getRequiredNamedArg<dynamic>(named, 'textDirection', 'ImageConfiguration');
-          final size = D4.getRequiredNamedArg<dynamic>(named, 'size', 'ImageConfiguration');
-          return $flutter_34.ImageConfiguration(bundle: bundle, devicePixelRatio: devicePixelRatio, platform: platform, locale: locale, textDirection: textDirection, size: size);
-        }
-        throw StateError('Unreachable: all named parameter combinations should be covered');
+        return $flutter_34.ImageConfiguration(bundle: bundle, devicePixelRatio: devicePixelRatio, locale: locale, textDirection: textDirection, size: size, platform: platform);
       },
     },
     getters: {
@@ -8521,44 +7704,11 @@ BridgedClass _createImageConfigurationBridge() {
         final t = D4.validateTarget<$flutter_34.ImageConfiguration>(target, 'ImageConfiguration');
         final bundle = D4.getOptionalNamedArg<$flutter_56.AssetBundle?>(named, 'bundle');
         final devicePixelRatio = D4.getOptionalNamedArg<double?>(named, 'devicePixelRatio');
+        final locale = D4.getOptionalNamedArg<Locale?>(named, 'locale');
+        final textDirection = D4.getOptionalNamedArg<TextDirection?>(named, 'textDirection');
+        final size = D4.getOptionalNamedArg<Size?>(named, 'size');
         final platform = D4.getOptionalNamedArg<$flutter_6.TargetPlatform?>(named, 'platform');
-        if (!named.containsKey('locale') && !named.containsKey('textDirection') && !named.containsKey('size')) {
-          return t.copyWith(bundle: bundle, devicePixelRatio: devicePixelRatio, platform: platform);
-        }
-        if (named.containsKey('locale') && !named.containsKey('textDirection') && !named.containsKey('size')) {
-          final locale = D4.getRequiredNamedArg<dynamic>(named, 'locale', 'copyWith');
-          return t.copyWith(bundle: bundle, devicePixelRatio: devicePixelRatio, platform: platform, locale: locale);
-        }
-        if (!named.containsKey('locale') && named.containsKey('textDirection') && !named.containsKey('size')) {
-          final textDirection = D4.getRequiredNamedArg<dynamic>(named, 'textDirection', 'copyWith');
-          return t.copyWith(bundle: bundle, devicePixelRatio: devicePixelRatio, platform: platform, textDirection: textDirection);
-        }
-        if (named.containsKey('locale') && named.containsKey('textDirection') && !named.containsKey('size')) {
-          final locale = D4.getRequiredNamedArg<dynamic>(named, 'locale', 'copyWith');
-          final textDirection = D4.getRequiredNamedArg<dynamic>(named, 'textDirection', 'copyWith');
-          return t.copyWith(bundle: bundle, devicePixelRatio: devicePixelRatio, platform: platform, locale: locale, textDirection: textDirection);
-        }
-        if (!named.containsKey('locale') && !named.containsKey('textDirection') && named.containsKey('size')) {
-          final size = D4.getRequiredNamedArg<dynamic>(named, 'size', 'copyWith');
-          return t.copyWith(bundle: bundle, devicePixelRatio: devicePixelRatio, platform: platform, size: size);
-        }
-        if (named.containsKey('locale') && !named.containsKey('textDirection') && named.containsKey('size')) {
-          final locale = D4.getRequiredNamedArg<dynamic>(named, 'locale', 'copyWith');
-          final size = D4.getRequiredNamedArg<dynamic>(named, 'size', 'copyWith');
-          return t.copyWith(bundle: bundle, devicePixelRatio: devicePixelRatio, platform: platform, locale: locale, size: size);
-        }
-        if (!named.containsKey('locale') && named.containsKey('textDirection') && named.containsKey('size')) {
-          final textDirection = D4.getRequiredNamedArg<dynamic>(named, 'textDirection', 'copyWith');
-          final size = D4.getRequiredNamedArg<dynamic>(named, 'size', 'copyWith');
-          return t.copyWith(bundle: bundle, devicePixelRatio: devicePixelRatio, platform: platform, textDirection: textDirection, size: size);
-        }
-        if (named.containsKey('locale') && named.containsKey('textDirection') && named.containsKey('size')) {
-          final locale = D4.getRequiredNamedArg<dynamic>(named, 'locale', 'copyWith');
-          final textDirection = D4.getRequiredNamedArg<dynamic>(named, 'textDirection', 'copyWith');
-          final size = D4.getRequiredNamedArg<dynamic>(named, 'size', 'copyWith');
-          return t.copyWith(bundle: bundle, devicePixelRatio: devicePixelRatio, platform: platform, locale: locale, textDirection: textDirection, size: size);
-        }
-        throw StateError('Unreachable: all named parameter combinations should be covered');
+        return t.copyWith(bundle: bundle, devicePixelRatio: devicePixelRatio, locale: locale, textDirection: textDirection, size: size, platform: platform);
       },
       'toString': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_34.ImageConfiguration>(target, 'ImageConfiguration');
@@ -8576,18 +7726,18 @@ BridgedClass _createImageConfigurationBridge() {
       'empty': (visitor) => $flutter_34.ImageConfiguration.empty,
     },
     constructorSignatures: {
-      '': 'const ImageConfiguration({AssetBundle? bundle, double? devicePixelRatio, InvalidType locale, InvalidType textDirection, InvalidType size, TargetPlatform? platform})',
+      '': 'const ImageConfiguration({AssetBundle? bundle, double? devicePixelRatio, Locale? locale, TextDirection? textDirection, Size? size, TargetPlatform? platform})',
     },
     methodSignatures: {
-      'copyWith': 'ImageConfiguration copyWith({AssetBundle? bundle, double? devicePixelRatio, InvalidType locale, InvalidType textDirection, InvalidType size, TargetPlatform? platform})',
+      'copyWith': 'ImageConfiguration copyWith({AssetBundle? bundle, double? devicePixelRatio, Locale? locale, TextDirection? textDirection, Size? size, TargetPlatform? platform})',
       'toString': 'String toString()',
     },
     getterSignatures: {
       'bundle': 'AssetBundle? get bundle',
       'devicePixelRatio': 'double? get devicePixelRatio',
-      'locale': 'InvalidType get locale',
-      'textDirection': 'InvalidType get textDirection',
-      'size': 'InvalidType get size',
+      'locale': 'Locale? get locale',
+      'textDirection': 'TextDirection? get textDirection',
+      'size': 'Size? get size',
       'platform': 'TargetPlatform? get platform',
       'hashCode': 'int get hashCode',
     },
@@ -8661,7 +7811,7 @@ BridgedClass _createImageProviderBridge() {
           throw ArgumentError('loadBuffer: Missing required argument "decode" at position 1');
         }
         final decodeRaw = positional[1];
-        return (t as dynamic).loadBuffer(key, (dynamic p0, {bool allowUpscaling = false, int? cacheHeight, int? cacheWidth}) { return D4.castCallbackResult<dynamic>(D4.callInterpreterCallback(visitor!, decodeRaw, [p0], {'allowUpscaling': allowUpscaling, 'cacheHeight': cacheHeight, 'cacheWidth': cacheWidth})); });
+        return t.loadBuffer(key, (ImmutableBuffer p0, {bool allowUpscaling = false, int? cacheHeight, int? cacheWidth}) { return Future.value(D4.callInterpreterCallback(visitor!, decodeRaw, [p0], {'allowUpscaling': allowUpscaling, 'cacheHeight': cacheHeight, 'cacheWidth': cacheWidth})).then((v) => v as Codec); });
       },
       'loadImage': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_34.ImageProvider>(target, 'ImageProvider');
@@ -8671,7 +7821,7 @@ BridgedClass _createImageProviderBridge() {
           throw ArgumentError('loadImage: Missing required argument "decode" at position 1');
         }
         final decodeRaw = positional[1];
-        return (t as dynamic).loadImage(key, (dynamic p0, {required dynamic getTargetSize}) { return D4.castCallbackResult<dynamic>(D4.callInterpreterCallback(visitor!, decodeRaw, [p0], {'getTargetSize': getTargetSize})); });
+        return (t as dynamic).loadImage(key, (ImmutableBuffer p0, {TargetImageSize Function(int, int)? getTargetSize}) { return Future.value(D4.callInterpreterCallback(visitor!, decodeRaw, [p0], {'getTargetSize': getTargetSize})).then((v) => v as Codec); });
       },
       'toString': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_34.ImageProvider>(target, 'ImageProvider');
@@ -8808,7 +7958,7 @@ BridgedClass _createAssetBundleImageProviderBridge() {
           throw ArgumentError('loadBuffer: Missing required argument "decode" at position 1');
         }
         final decodeRaw = positional[1];
-        return t.loadBuffer(key, (dynamic p0, {bool allowUpscaling = false, int? cacheHeight, int? cacheWidth}) { return D4.castCallbackResult<dynamic>(D4.callInterpreterCallback(visitor!, decodeRaw, [p0], {'allowUpscaling': allowUpscaling, 'cacheHeight': cacheHeight, 'cacheWidth': cacheWidth})); });
+        return t.loadBuffer(key, (ImmutableBuffer p0, {bool allowUpscaling = false, int? cacheHeight, int? cacheWidth}) { return Future.value(D4.callInterpreterCallback(visitor!, decodeRaw, [p0], {'allowUpscaling': allowUpscaling, 'cacheHeight': cacheHeight, 'cacheWidth': cacheWidth})).then((v) => v as Codec); });
       },
       'loadImage': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_34.AssetBundleImageProvider>(target, 'AssetBundleImageProvider');
@@ -8818,7 +7968,7 @@ BridgedClass _createAssetBundleImageProviderBridge() {
           throw ArgumentError('loadImage: Missing required argument "decode" at position 1');
         }
         final decodeRaw = positional[1];
-        return t.loadImage(key, (dynamic p0, {required dynamic getTargetSize}) { return D4.castCallbackResult<dynamic>(D4.callInterpreterCallback(visitor!, decodeRaw, [p0], {'getTargetSize': getTargetSize})); });
+        return t.loadImage(key, (ImmutableBuffer p0, {TargetImageSize Function(int, int)? getTargetSize}) { return Future.value(D4.callInterpreterCallback(visitor!, decodeRaw, [p0], {'getTargetSize': getTargetSize})).then((v) => v as Codec); });
       },
       'toString': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_34.AssetBundleImageProvider>(target, 'AssetBundleImageProvider');
@@ -8949,7 +8099,7 @@ BridgedClass _createResizeImageBridge() {
           throw ArgumentError('loadBuffer: Missing required argument "decode" at position 1');
         }
         final decodeRaw = positional[1];
-        return t.loadBuffer(key, (dynamic p0, {bool allowUpscaling = false, int? cacheHeight, int? cacheWidth}) { return D4.castCallbackResult<dynamic>(D4.callInterpreterCallback(visitor!, decodeRaw, [p0], {'allowUpscaling': allowUpscaling, 'cacheHeight': cacheHeight, 'cacheWidth': cacheWidth})); });
+        return t.loadBuffer(key, (ImmutableBuffer p0, {bool allowUpscaling = false, int? cacheHeight, int? cacheWidth}) { return Future.value(D4.callInterpreterCallback(visitor!, decodeRaw, [p0], {'allowUpscaling': allowUpscaling, 'cacheHeight': cacheHeight, 'cacheWidth': cacheWidth})).then((v) => v as Codec); });
       },
       'loadImage': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_34.ResizeImage>(target, 'ResizeImage');
@@ -8959,7 +8109,7 @@ BridgedClass _createResizeImageBridge() {
           throw ArgumentError('loadImage: Missing required argument "decode" at position 1');
         }
         final decodeRaw = positional[1];
-        return t.loadImage(key, (dynamic p0, {required dynamic getTargetSize}) { return D4.castCallbackResult<dynamic>(D4.callInterpreterCallback(visitor!, decodeRaw, [p0], {'getTargetSize': getTargetSize})); });
+        return t.loadImage(key, (ImmutableBuffer p0, {TargetImageSize Function(int, int)? getTargetSize}) { return Future.value(D4.callInterpreterCallback(visitor!, decodeRaw, [p0], {'getTargetSize': getTargetSize})).then((v) => v as Codec); });
       },
       'toString': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_34.ResizeImage>(target, 'ResizeImage');
@@ -9103,7 +8253,7 @@ BridgedClass _createNetworkImageBridge() {
           throw ArgumentError('loadBuffer: Missing required argument "decode" at position 1');
         }
         final decodeRaw = positional[1];
-        return t.loadBuffer(key, (dynamic p0, {bool allowUpscaling = false, int? cacheHeight, int? cacheWidth}) { return D4.castCallbackResult<dynamic>(D4.callInterpreterCallback(visitor!, decodeRaw, [p0], {'allowUpscaling': allowUpscaling, 'cacheHeight': cacheHeight, 'cacheWidth': cacheWidth})); });
+        return t.loadBuffer(key, (ImmutableBuffer p0, {bool allowUpscaling = false, int? cacheHeight, int? cacheWidth}) { return Future.value(D4.callInterpreterCallback(visitor!, decodeRaw, [p0], {'allowUpscaling': allowUpscaling, 'cacheHeight': cacheHeight, 'cacheWidth': cacheWidth})).then((v) => v as Codec); });
       },
       'loadImage': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_34.NetworkImage>(target, 'NetworkImage');
@@ -9113,7 +8263,7 @@ BridgedClass _createNetworkImageBridge() {
           throw ArgumentError('loadImage: Missing required argument "decode" at position 1');
         }
         final decodeRaw = positional[1];
-        return t.loadImage(key, (dynamic p0, {required dynamic getTargetSize}) { return D4.castCallbackResult<dynamic>(D4.callInterpreterCallback(visitor!, decodeRaw, [p0], {'getTargetSize': getTargetSize})); });
+        return t.loadImage(key, (ImmutableBuffer p0, {TargetImageSize Function(int, int)? getTargetSize}) { return Future.value(D4.callInterpreterCallback(visitor!, decodeRaw, [p0], {'getTargetSize': getTargetSize})).then((v) => v as Codec); });
       },
       'toString': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_34.NetworkImage>(target, 'NetworkImage');
@@ -9218,7 +8368,7 @@ BridgedClass _createFileImageBridge() {
           throw ArgumentError('loadBuffer: Missing required argument "decode" at position 1');
         }
         final decodeRaw = positional[1];
-        return t.loadBuffer(key, (dynamic p0, {bool allowUpscaling = false, int? cacheHeight, int? cacheWidth}) { return D4.castCallbackResult<dynamic>(D4.callInterpreterCallback(visitor!, decodeRaw, [p0], {'allowUpscaling': allowUpscaling, 'cacheHeight': cacheHeight, 'cacheWidth': cacheWidth})); });
+        return t.loadBuffer(key, (ImmutableBuffer p0, {bool allowUpscaling = false, int? cacheHeight, int? cacheWidth}) { return Future.value(D4.callInterpreterCallback(visitor!, decodeRaw, [p0], {'allowUpscaling': allowUpscaling, 'cacheHeight': cacheHeight, 'cacheWidth': cacheWidth})).then((v) => v as Codec); });
       },
       'loadImage': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_34.FileImage>(target, 'FileImage');
@@ -9228,7 +8378,7 @@ BridgedClass _createFileImageBridge() {
           throw ArgumentError('loadImage: Missing required argument "decode" at position 1');
         }
         final decodeRaw = positional[1];
-        return t.loadImage(key, (dynamic p0, {required dynamic getTargetSize}) { return D4.castCallbackResult<dynamic>(D4.callInterpreterCallback(visitor!, decodeRaw, [p0], {'getTargetSize': getTargetSize})); });
+        return t.loadImage(key, (ImmutableBuffer p0, {TargetImageSize Function(int, int)? getTargetSize}) { return Future.value(D4.callInterpreterCallback(visitor!, decodeRaw, [p0], {'getTargetSize': getTargetSize})).then((v) => v as Codec); });
       },
       'toString': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_34.FileImage>(target, 'FileImage');
@@ -9339,7 +8489,7 @@ BridgedClass _createMemoryImageBridge() {
           throw ArgumentError('loadBuffer: Missing required argument "decode" at position 1');
         }
         final decodeRaw = positional[1];
-        return t.loadBuffer(key, (dynamic p0, {bool allowUpscaling = false, int? cacheHeight, int? cacheWidth}) { return D4.castCallbackResult<dynamic>(D4.callInterpreterCallback(visitor!, decodeRaw, [p0], {'allowUpscaling': allowUpscaling, 'cacheHeight': cacheHeight, 'cacheWidth': cacheWidth})); });
+        return t.loadBuffer(key, (ImmutableBuffer p0, {bool allowUpscaling = false, int? cacheHeight, int? cacheWidth}) { return Future.value(D4.callInterpreterCallback(visitor!, decodeRaw, [p0], {'allowUpscaling': allowUpscaling, 'cacheHeight': cacheHeight, 'cacheWidth': cacheWidth})).then((v) => v as Codec); });
       },
       'loadImage': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_34.MemoryImage>(target, 'MemoryImage');
@@ -9349,7 +8499,7 @@ BridgedClass _createMemoryImageBridge() {
           throw ArgumentError('loadImage: Missing required argument "decode" at position 1');
         }
         final decodeRaw = positional[1];
-        return t.loadImage(key, (dynamic p0, {required dynamic getTargetSize}) { return D4.castCallbackResult<dynamic>(D4.callInterpreterCallback(visitor!, decodeRaw, [p0], {'getTargetSize': getTargetSize})); });
+        return t.loadImage(key, (ImmutableBuffer p0, {TargetImageSize Function(int, int)? getTargetSize}) { return Future.value(D4.callInterpreterCallback(visitor!, decodeRaw, [p0], {'getTargetSize': getTargetSize})).then((v) => v as Codec); });
       },
       'toString': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_34.MemoryImage>(target, 'MemoryImage');
@@ -9465,7 +8615,7 @@ BridgedClass _createExactAssetImageBridge() {
           throw ArgumentError('loadBuffer: Missing required argument "decode" at position 1');
         }
         final decodeRaw = positional[1];
-        return t.loadBuffer(key, (dynamic p0, {bool allowUpscaling = false, int? cacheHeight, int? cacheWidth}) { return D4.castCallbackResult<dynamic>(D4.callInterpreterCallback(visitor!, decodeRaw, [p0], {'allowUpscaling': allowUpscaling, 'cacheHeight': cacheHeight, 'cacheWidth': cacheWidth})); });
+        return t.loadBuffer(key, (ImmutableBuffer p0, {bool allowUpscaling = false, int? cacheHeight, int? cacheWidth}) { return Future.value(D4.callInterpreterCallback(visitor!, decodeRaw, [p0], {'allowUpscaling': allowUpscaling, 'cacheHeight': cacheHeight, 'cacheWidth': cacheWidth})).then((v) => v as Codec); });
       },
       'loadImage': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_34.ExactAssetImage>(target, 'ExactAssetImage');
@@ -9475,7 +8625,7 @@ BridgedClass _createExactAssetImageBridge() {
           throw ArgumentError('loadImage: Missing required argument "decode" at position 1');
         }
         final decodeRaw = positional[1];
-        return t.loadImage(key, (dynamic p0, {required dynamic getTargetSize}) { return D4.castCallbackResult<dynamic>(D4.callInterpreterCallback(visitor!, decodeRaw, [p0], {'getTargetSize': getTargetSize})); });
+        return t.loadImage(key, (ImmutableBuffer p0, {TargetImageSize Function(int, int)? getTargetSize}) { return Future.value(D4.callInterpreterCallback(visitor!, decodeRaw, [p0], {'getTargetSize': getTargetSize})).then((v) => v as Codec); });
       },
       'toString': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_34.ExactAssetImage>(target, 'ExactAssetImage');
@@ -9632,7 +8782,7 @@ BridgedClass _createAssetImageBridge() {
           throw ArgumentError('loadBuffer: Missing required argument "decode" at position 1');
         }
         final decodeRaw = positional[1];
-        return t.loadBuffer(key, (dynamic p0, {bool allowUpscaling = false, int? cacheHeight, int? cacheWidth}) { return D4.castCallbackResult<dynamic>(D4.callInterpreterCallback(visitor!, decodeRaw, [p0], {'allowUpscaling': allowUpscaling, 'cacheHeight': cacheHeight, 'cacheWidth': cacheWidth})); });
+        return t.loadBuffer(key, (ImmutableBuffer p0, {bool allowUpscaling = false, int? cacheHeight, int? cacheWidth}) { return Future.value(D4.callInterpreterCallback(visitor!, decodeRaw, [p0], {'allowUpscaling': allowUpscaling, 'cacheHeight': cacheHeight, 'cacheWidth': cacheWidth})).then((v) => v as Codec); });
       },
       'loadImage': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_35.AssetImage>(target, 'AssetImage');
@@ -9642,7 +8792,7 @@ BridgedClass _createAssetImageBridge() {
           throw ArgumentError('loadImage: Missing required argument "decode" at position 1');
         }
         final decodeRaw = positional[1];
-        return t.loadImage(key, (dynamic p0, {required dynamic getTargetSize}) { return D4.castCallbackResult<dynamic>(D4.callInterpreterCallback(visitor!, decodeRaw, [p0], {'getTargetSize': getTargetSize})); });
+        return t.loadImage(key, (ImmutableBuffer p0, {TargetImageSize Function(int, int)? getTargetSize}) { return Future.value(D4.callInterpreterCallback(visitor!, decodeRaw, [p0], {'getTargetSize': getTargetSize})).then((v) => v as Codec); });
       },
       'toString': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_35.AssetImage>(target, 'AssetImage');
@@ -9691,7 +8841,7 @@ BridgedClass _createImageInfoBridge() {
     isAssignable: (v) => v is $flutter_36.ImageInfo,
     constructors: {
       '': (visitor, positional, named) {
-        final image = D4.getRequiredNamedArg<dynamic>(named, 'image', 'ImageInfo');
+        final image = D4.getRequiredNamedArg<Image>(named, 'image', 'ImageInfo');
         final scale = D4.getNamedArgWithDefault<double>(named, 'scale', 1.0);
         final debugLabel = D4.getOptionalNamedArg<String?>(named, 'debugLabel');
         return $flutter_36.ImageInfo(image: image, scale: scale, debugLabel: debugLabel);
@@ -9733,7 +8883,7 @@ BridgedClass _createImageInfoBridge() {
       },
     },
     constructorSignatures: {
-      '': 'ImageInfo({required InvalidType image, double scale = 1.0, String? debugLabel})',
+      '': 'ImageInfo({required Image image, double scale = 1.0, String? debugLabel})',
     },
     methodSignatures: {
       'clone': 'ImageInfo clone()',
@@ -9742,7 +8892,7 @@ BridgedClass _createImageInfoBridge() {
       'toString': 'String toString()',
     },
     getterSignatures: {
-      'image': 'InvalidType get image',
+      'image': 'Image get image',
       'scale': 'double get scale',
       'debugLabel': 'String? get debugLabel',
       'sizeBytes': 'int get sizeBytes',
@@ -10033,15 +9183,21 @@ BridgedClass _createImageStreamCompleterBridge() {
       'addOnLastListenerRemovedCallback': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_36.ImageStreamCompleter>(target, 'ImageStreamCompleter');
         D4.requireMinArgs(positional, 1, 'addOnLastListenerRemovedCallback');
-        final callback = D4.getRequiredArg<dynamic>(positional, 0, 'callback', 'addOnLastListenerRemovedCallback');
-        t.addOnLastListenerRemovedCallback(callback);
+        if (positional.isEmpty) {
+          throw ArgumentError('addOnLastListenerRemovedCallback: Missing required argument "callback" at position 0');
+        }
+        final callbackRaw = positional[0];
+        t.addOnLastListenerRemovedCallback(() async { D4.callInterpreterCallback(visitor!, callbackRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
         return null;
       },
       'removeOnLastListenerRemovedCallback': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_36.ImageStreamCompleter>(target, 'ImageStreamCompleter');
         D4.requireMinArgs(positional, 1, 'removeOnLastListenerRemovedCallback');
-        final callback = D4.getRequiredArg<dynamic>(positional, 0, 'callback', 'removeOnLastListenerRemovedCallback');
-        t.removeOnLastListenerRemovedCallback(callback);
+        if (positional.isEmpty) {
+          throw ArgumentError('removeOnLastListenerRemovedCallback: Missing required argument "callback" at position 0');
+        }
+        final callbackRaw = positional[0];
+        t.removeOnLastListenerRemovedCallback(() async { D4.callInterpreterCallback(visitor!, callbackRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
         return null;
       },
       'setImage': (visitor, target, positional, named, typeArgs) {
@@ -10098,8 +9254,8 @@ BridgedClass _createImageStreamCompleterBridge() {
       'removeListener': 'void removeListener(ImageStreamListener listener)',
       'onDisposed': 'void onDisposed()',
       'maybeDispose': 'void maybeDispose()',
-      'addOnLastListenerRemovedCallback': 'void addOnLastListenerRemovedCallback(InvalidType callback)',
-      'removeOnLastListenerRemovedCallback': 'void removeOnLastListenerRemovedCallback(InvalidType callback)',
+      'addOnLastListenerRemovedCallback': 'void addOnLastListenerRemovedCallback(VoidCallback callback)',
+      'removeOnLastListenerRemovedCallback': 'void removeOnLastListenerRemovedCallback(VoidCallback callback)',
       'setImage': 'void setImage(ImageInfo image)',
       'reportError': 'void reportError({DiagnosticsNode? context, required Object exception, StackTrace? stack, InformationCollector? informationCollector, bool silent = false})',
       'reportImageChunkEvent': 'void reportImageChunkEvent(ImageChunkEvent event)',
@@ -10186,15 +9342,21 @@ BridgedClass _createOneFrameImageStreamCompleterBridge() {
       'addOnLastListenerRemovedCallback': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_36.OneFrameImageStreamCompleter>(target, 'OneFrameImageStreamCompleter');
         D4.requireMinArgs(positional, 1, 'addOnLastListenerRemovedCallback');
-        final callback = D4.getRequiredArg<dynamic>(positional, 0, 'callback', 'addOnLastListenerRemovedCallback');
-        t.addOnLastListenerRemovedCallback(callback);
+        if (positional.isEmpty) {
+          throw ArgumentError('addOnLastListenerRemovedCallback: Missing required argument "callback" at position 0');
+        }
+        final callbackRaw = positional[0];
+        t.addOnLastListenerRemovedCallback(() async { D4.callInterpreterCallback(visitor!, callbackRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
         return null;
       },
       'removeOnLastListenerRemovedCallback': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_36.OneFrameImageStreamCompleter>(target, 'OneFrameImageStreamCompleter');
         D4.requireMinArgs(positional, 1, 'removeOnLastListenerRemovedCallback');
-        final callback = D4.getRequiredArg<dynamic>(positional, 0, 'callback', 'removeOnLastListenerRemovedCallback');
-        t.removeOnLastListenerRemovedCallback(callback);
+        if (positional.isEmpty) {
+          throw ArgumentError('removeOnLastListenerRemovedCallback: Missing required argument "callback" at position 0');
+        }
+        final callbackRaw = positional[0];
+        t.removeOnLastListenerRemovedCallback(() async { D4.callInterpreterCallback(visitor!, callbackRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
         return null;
       },
       'setImage': (visitor, target, positional, named, typeArgs) {
@@ -10254,8 +9416,8 @@ BridgedClass _createOneFrameImageStreamCompleterBridge() {
       'removeListener': 'void removeListener(ImageStreamListener listener)',
       'onDisposed': 'void onDisposed()',
       'maybeDispose': 'void maybeDispose()',
-      'addOnLastListenerRemovedCallback': 'void addOnLastListenerRemovedCallback(InvalidType callback)',
-      'removeOnLastListenerRemovedCallback': 'void removeOnLastListenerRemovedCallback(InvalidType callback)',
+      'addOnLastListenerRemovedCallback': 'void addOnLastListenerRemovedCallback(VoidCallback callback)',
+      'removeOnLastListenerRemovedCallback': 'void removeOnLastListenerRemovedCallback(VoidCallback callback)',
       'setImage': 'void setImage(ImageInfo image)',
       'reportError': 'void reportError({DiagnosticsNode? context, required Object exception, StackTrace? stack, InformationCollector? informationCollector, bool silent = false})',
       'reportImageChunkEvent': 'void reportImageChunkEvent(ImageChunkEvent event)',
@@ -10286,7 +9448,7 @@ BridgedClass _createMultiFrameImageStreamCompleterBridge() {
     hierarchyDepth: 2,
     constructors: {
       '': (visitor, positional, named) {
-        final codec = D4.getRequiredNamedArg<dynamic>(named, 'codec', 'MultiFrameImageStreamCompleter');
+        final codec = D4.getRequiredNamedArg<Future<Codec>>(named, 'codec', 'MultiFrameImageStreamCompleter');
         final scale = D4.getRequiredNamedArg<double>(named, 'scale', 'MultiFrameImageStreamCompleter');
         final debugLabel = D4.getOptionalNamedArg<String?>(named, 'debugLabel');
         final chunkEvents = D4.getOptionalNamedArg<Stream<$flutter_36.ImageChunkEvent>?>(named, 'chunkEvents');
@@ -10344,15 +9506,21 @@ BridgedClass _createMultiFrameImageStreamCompleterBridge() {
       'addOnLastListenerRemovedCallback': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_36.MultiFrameImageStreamCompleter>(target, 'MultiFrameImageStreamCompleter');
         D4.requireMinArgs(positional, 1, 'addOnLastListenerRemovedCallback');
-        final callback = D4.getRequiredArg<dynamic>(positional, 0, 'callback', 'addOnLastListenerRemovedCallback');
-        t.addOnLastListenerRemovedCallback(callback);
+        if (positional.isEmpty) {
+          throw ArgumentError('addOnLastListenerRemovedCallback: Missing required argument "callback" at position 0');
+        }
+        final callbackRaw = positional[0];
+        t.addOnLastListenerRemovedCallback(() async { D4.callInterpreterCallback(visitor!, callbackRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
         return null;
       },
       'removeOnLastListenerRemovedCallback': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_36.MultiFrameImageStreamCompleter>(target, 'MultiFrameImageStreamCompleter');
         D4.requireMinArgs(positional, 1, 'removeOnLastListenerRemovedCallback');
-        final callback = D4.getRequiredArg<dynamic>(positional, 0, 'callback', 'removeOnLastListenerRemovedCallback');
-        t.removeOnLastListenerRemovedCallback(callback);
+        if (positional.isEmpty) {
+          throw ArgumentError('removeOnLastListenerRemovedCallback: Missing required argument "callback" at position 0');
+        }
+        final callbackRaw = positional[0];
+        t.removeOnLastListenerRemovedCallback(() async { D4.callInterpreterCallback(visitor!, callbackRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
         return null;
       },
       'setImage': (visitor, target, positional, named, typeArgs) {
@@ -10403,7 +9571,7 @@ BridgedClass _createMultiFrameImageStreamCompleterBridge() {
       },
     },
     constructorSignatures: {
-      '': 'MultiFrameImageStreamCompleter({required Future<InvalidType> codec, required double scale, String? debugLabel, Stream<ImageChunkEvent>? chunkEvents, InformationCollector? informationCollector})',
+      '': 'MultiFrameImageStreamCompleter({required Future<Codec> codec, required double scale, String? debugLabel, Stream<ImageChunkEvent>? chunkEvents, InformationCollector? informationCollector})',
     },
     methodSignatures: {
       'addListener': 'void addListener(ImageStreamListener listener)',
@@ -10412,8 +9580,8 @@ BridgedClass _createMultiFrameImageStreamCompleterBridge() {
       'removeListener': 'void removeListener(ImageStreamListener listener)',
       'onDisposed': 'void onDisposed()',
       'maybeDispose': 'void maybeDispose()',
-      'addOnLastListenerRemovedCallback': 'void addOnLastListenerRemovedCallback(InvalidType callback)',
-      'removeOnLastListenerRemovedCallback': 'void removeOnLastListenerRemovedCallback(InvalidType callback)',
+      'addOnLastListenerRemovedCallback': 'void addOnLastListenerRemovedCallback(VoidCallback callback)',
+      'removeOnLastListenerRemovedCallback': 'void removeOnLastListenerRemovedCallback(VoidCallback callback)',
       'setImage': 'void setImage(ImageInfo image)',
       'reportError': 'void reportError({DiagnosticsNode? context, required Object exception, StackTrace? stack, InformationCollector? informationCollector, bool silent = false})',
       'reportImageChunkEvent': 'void reportImageChunkEvent(ImageChunkEvent event)',
@@ -10488,8 +9656,8 @@ BridgedClass _createInlineSpanSemanticsInformationBridge() {
         final semanticsLabel = D4.getOptionalNamedArg<String?>(named, 'semanticsLabel');
         final semanticsIdentifier = D4.getOptionalNamedArg<String?>(named, 'semanticsIdentifier');
         final stringAttributes = named.containsKey('stringAttributes') && named['stringAttributes'] != null
-            ? D4.coerceList<dynamic>(named['stringAttributes'], 'stringAttributes')
-            : const <dynamic>[];
+            ? D4.coerceList<StringAttribute>(named['stringAttributes'], 'stringAttributes')
+            : const <StringAttribute>[];
         final recognizer = D4.getOptionalNamedArg<$flutter_9.GestureRecognizer?>(named, 'recognizer');
         return $flutter_37.InlineSpanSemanticsInformation(text, isPlaceholder: isPlaceholder, semanticsLabel: semanticsLabel, semanticsIdentifier: semanticsIdentifier, stringAttributes: stringAttributes, recognizer: recognizer);
       },
@@ -10521,7 +9689,7 @@ BridgedClass _createInlineSpanSemanticsInformationBridge() {
       'placeholder': (visitor) => $flutter_37.InlineSpanSemanticsInformation.placeholder,
     },
     constructorSignatures: {
-      '': 'const InlineSpanSemanticsInformation(String text, {bool isPlaceholder = false, String? semanticsLabel, String? semanticsIdentifier, List<InvalidType> stringAttributes = const <ui.StringAttribute>[], GestureRecognizer? recognizer})',
+      '': 'const InlineSpanSemanticsInformation(String text, {bool isPlaceholder = false, String? semanticsLabel, String? semanticsIdentifier, List<StringAttribute> stringAttributes = const <ui.StringAttribute>[], GestureRecognizer? recognizer})',
     },
     methodSignatures: {
       'toString': 'String toString()',
@@ -10533,7 +9701,7 @@ BridgedClass _createInlineSpanSemanticsInformationBridge() {
       'recognizer': 'GestureRecognizer? get recognizer',
       'isPlaceholder': 'bool get isPlaceholder',
       'requiresOwnNode': 'bool get requiresOwnNode',
-      'stringAttributes': 'List<InvalidType> get stringAttributes',
+      'stringAttributes': 'List<StringAttribute> get stringAttributes',
       'hashCode': 'int get hashCode',
     },
     staticGetterSignatures: {
@@ -10563,7 +9731,7 @@ BridgedClass _createInlineSpanBridge() {
       'build': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_37.InlineSpan>(target, 'InlineSpan');
         D4.requireMinArgs(positional, 1, 'build');
-        final builder = D4.getRequiredArg<dynamic>(positional, 0, 'builder', 'build');
+        final builder = D4.getRequiredArg<ParagraphBuilder>(positional, 0, 'builder', 'build');
         final textScaler = D4.getNamedArgWithDefault<$flutter_51.TextScaler>(named, 'textScaler', $flutter_51.TextScaler.noScaling);
         final dimensions = D4.coerceListOrNull<$flutter_50.PlaceholderDimensions>(named['dimensions'], 'dimensions');
         (t as dynamic).build(builder, textScaler: textScaler, dimensions: dimensions);
@@ -10590,13 +9758,13 @@ BridgedClass _createInlineSpanBridge() {
       'getSpanForPosition': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_37.InlineSpan>(target, 'InlineSpan');
         D4.requireMinArgs(positional, 1, 'getSpanForPosition');
-        final position = D4.getRequiredArg<dynamic>(positional, 0, 'position', 'getSpanForPosition');
+        final position = D4.getRequiredArg<TextPosition>(positional, 0, 'position', 'getSpanForPosition');
         return t.getSpanForPosition(position);
       },
       'getSpanForPositionVisitor': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_37.InlineSpan>(target, 'InlineSpan');
         D4.requireMinArgs(positional, 2, 'getSpanForPositionVisitor');
-        final position = D4.getRequiredArg<dynamic>(positional, 0, 'position', 'getSpanForPositionVisitor');
+        final position = D4.getRequiredArg<TextPosition>(positional, 0, 'position', 'getSpanForPositionVisitor');
         final offset = D4.getRequiredArg<$flutter_37.Accumulator>(positional, 1, 'offset', 'getSpanForPositionVisitor');
         return t.getSpanForPositionVisitor(position, offset);
       },
@@ -10701,11 +9869,11 @@ BridgedClass _createInlineSpanBridge() {
       },
     },
     methodSignatures: {
-      'build': 'void build(InvalidType builder, {TextScaler textScaler = TextScaler.noScaling, List<PlaceholderDimensions>? dimensions})',
+      'build': 'void build(ParagraphBuilder builder, {TextScaler textScaler = TextScaler.noScaling, List<PlaceholderDimensions>? dimensions})',
       'visitChildren': 'bool visitChildren(InlineSpanVisitor visitor)',
       'visitDirectChildren': 'bool visitDirectChildren(InlineSpanVisitor visitor)',
-      'getSpanForPosition': 'InlineSpan? getSpanForPosition(InvalidType position)',
-      'getSpanForPositionVisitor': 'InlineSpan? getSpanForPositionVisitor(InvalidType position, Accumulator offset)',
+      'getSpanForPosition': 'InlineSpan? getSpanForPosition(TextPosition position)',
+      'getSpanForPositionVisitor': 'InlineSpan? getSpanForPositionVisitor(TextPosition position, Accumulator offset)',
       'toPlainText': 'String toPlainText({bool includeSemanticsLabels = true, bool includePlaceholders = true})',
       'getSemanticsInformation': 'List<InlineSpanSemanticsInformation> getSemanticsInformation()',
       'computeSemanticsInformation': 'void computeSemanticsInformation(List<InlineSpanSemanticsInformation> collector)',
@@ -10874,61 +10042,35 @@ BridgedClass _createLinearBorderBridge() {
       'getOuterPath': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_38.LinearBorder>(target, 'LinearBorder');
         D4.requireMinArgs(positional, 1, 'getOuterPath');
-        final rect = D4.getRequiredArg<dynamic>(positional, 0, 'rect', 'getOuterPath');
-        if (!named.containsKey('textDirection')) {
-          return t.getOuterPath(rect);
-        }
-        if (named.containsKey('textDirection')) {
-          final textDirection = D4.getRequiredNamedArg<dynamic>(named, 'textDirection', 'getOuterPath');
-          return t.getOuterPath(rect, textDirection: textDirection);
-        }
-        throw StateError('Unreachable: all named parameter combinations should be covered');
+        final rect = D4.getRequiredArg<Rect>(positional, 0, 'rect', 'getOuterPath');
+        final textDirection = D4.getOptionalNamedArg<TextDirection?>(named, 'textDirection');
+        return t.getOuterPath(rect, textDirection: textDirection);
       },
       'getInnerPath': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_38.LinearBorder>(target, 'LinearBorder');
         D4.requireMinArgs(positional, 1, 'getInnerPath');
-        final rect = D4.getRequiredArg<dynamic>(positional, 0, 'rect', 'getInnerPath');
-        if (!named.containsKey('textDirection')) {
-          return t.getInnerPath(rect);
-        }
-        if (named.containsKey('textDirection')) {
-          final textDirection = D4.getRequiredNamedArg<dynamic>(named, 'textDirection', 'getInnerPath');
-          return t.getInnerPath(rect, textDirection: textDirection);
-        }
-        throw StateError('Unreachable: all named parameter combinations should be covered');
+        final rect = D4.getRequiredArg<Rect>(positional, 0, 'rect', 'getInnerPath');
+        final textDirection = D4.getOptionalNamedArg<TextDirection?>(named, 'textDirection');
+        return t.getInnerPath(rect, textDirection: textDirection);
       },
       'paintInterior': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_38.LinearBorder>(target, 'LinearBorder');
         D4.requireMinArgs(positional, 3, 'paintInterior');
-        final canvas = D4.getRequiredArg<dynamic>(positional, 0, 'canvas', 'paintInterior');
-        final rect = D4.getRequiredArg<dynamic>(positional, 1, 'rect', 'paintInterior');
-        final paint = D4.getRequiredArg<dynamic>(positional, 2, 'paint', 'paintInterior');
-        if (!named.containsKey('textDirection')) {
-          t.paintInterior(canvas, rect, paint);
-          return null;
-        }
-        if (named.containsKey('textDirection')) {
-          final textDirection = D4.getRequiredNamedArg<dynamic>(named, 'textDirection', 'paintInterior');
-          t.paintInterior(canvas, rect, paint, textDirection: textDirection);
-          return null;
-        }
-        throw StateError('Unreachable: all named parameter combinations should be covered');
+        final canvas = D4.getRequiredArg<Canvas>(positional, 0, 'canvas', 'paintInterior');
+        final rect = D4.getRequiredArg<Rect>(positional, 1, 'rect', 'paintInterior');
+        final paint = D4.getRequiredArg<Paint>(positional, 2, 'paint', 'paintInterior');
+        final textDirection = D4.getOptionalNamedArg<TextDirection?>(named, 'textDirection');
+        t.paintInterior(canvas, rect, paint, textDirection: textDirection);
+        return null;
       },
       'paint': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_38.LinearBorder>(target, 'LinearBorder');
         D4.requireMinArgs(positional, 2, 'paint');
-        final canvas = D4.getRequiredArg<dynamic>(positional, 0, 'canvas', 'paint');
-        final rect = D4.getRequiredArg<dynamic>(positional, 1, 'rect', 'paint');
-        if (!named.containsKey('textDirection')) {
-          t.paint(canvas, rect);
-          return null;
-        }
-        if (named.containsKey('textDirection')) {
-          final textDirection = D4.getRequiredNamedArg<dynamic>(named, 'textDirection', 'paint');
-          t.paint(canvas, rect, textDirection: textDirection);
-          return null;
-        }
-        throw StateError('Unreachable: all named parameter combinations should be covered');
+        final canvas = D4.getRequiredArg<Canvas>(positional, 0, 'canvas', 'paint');
+        final rect = D4.getRequiredArg<Rect>(positional, 1, 'rect', 'paint');
+        final textDirection = D4.getOptionalNamedArg<TextDirection?>(named, 'textDirection');
+        t.paint(canvas, rect, textDirection: textDirection);
+        return null;
       },
       'toString': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_38.LinearBorder>(target, 'LinearBorder');
@@ -10971,10 +10113,10 @@ BridgedClass _createLinearBorderBridge() {
       'scale': 'LinearBorder scale(double t)',
       'lerpFrom': 'ShapeBorder? lerpFrom(ShapeBorder? a, double t)',
       'lerpTo': 'ShapeBorder? lerpTo(ShapeBorder? b, double t)',
-      'getOuterPath': 'InvalidType getOuterPath(InvalidType rect, {InvalidType textDirection})',
-      'getInnerPath': 'InvalidType getInnerPath(InvalidType rect, {InvalidType textDirection})',
-      'paintInterior': 'void paintInterior(InvalidType canvas, InvalidType rect, InvalidType paint, {InvalidType textDirection})',
-      'paint': 'void paint(InvalidType canvas, InvalidType rect, {InvalidType textDirection})',
+      'getOuterPath': 'Path getOuterPath(Rect rect, {TextDirection? textDirection})',
+      'getInnerPath': 'Path getInnerPath(Rect rect, {TextDirection? textDirection})',
+      'paintInterior': 'void paintInterior(Canvas canvas, Rect rect, Paint paint, {TextDirection? textDirection})',
+      'paint': 'void paint(Canvas canvas, Rect rect, {TextDirection? textDirection})',
       'toString': 'String toString()',
       'copyWith': 'LinearBorder copyWith({BorderSide? side, LinearBorderEdge? start, LinearBorderEdge? end, LinearBorderEdge? top, LinearBorderEdge? bottom})',
     },
@@ -11037,19 +10179,19 @@ BridgedClass _createMatrixUtilsBridge() {
       'transformPoint': (visitor, positional, named, typeArgs) {
         D4.requireMinArgs(positional, 2, 'transformPoint');
         final transform = D4.getRequiredArg<$vector_math_1.Matrix4>(positional, 0, 'transform', 'transformPoint');
-        final point = D4.getRequiredArg<dynamic>(positional, 1, 'point', 'transformPoint');
+        final point = D4.getRequiredArg<Offset>(positional, 1, 'point', 'transformPoint');
         return $flutter_39.MatrixUtils.transformPoint(transform, point);
       },
       'transformRect': (visitor, positional, named, typeArgs) {
         D4.requireMinArgs(positional, 2, 'transformRect');
         final transform = D4.getRequiredArg<$vector_math_1.Matrix4>(positional, 0, 'transform', 'transformRect');
-        final rect = D4.getRequiredArg<dynamic>(positional, 1, 'rect', 'transformRect');
+        final rect = D4.getRequiredArg<Rect>(positional, 1, 'rect', 'transformRect');
         return $flutter_39.MatrixUtils.transformRect(transform, rect);
       },
       'inverseTransformRect': (visitor, positional, named, typeArgs) {
         D4.requireMinArgs(positional, 2, 'inverseTransformRect');
         final transform = D4.getRequiredArg<$vector_math_1.Matrix4>(positional, 0, 'transform', 'inverseTransformRect');
-        final rect = D4.getRequiredArg<dynamic>(positional, 1, 'rect', 'inverseTransformRect');
+        final rect = D4.getRequiredArg<Rect>(positional, 1, 'rect', 'inverseTransformRect');
         return $flutter_39.MatrixUtils.inverseTransformRect(transform, rect);
       },
       'createCylindricalProjectionTransform': (visitor, positional, named, typeArgs) {
@@ -11061,21 +10203,21 @@ BridgedClass _createMatrixUtilsBridge() {
       },
       'forceToPoint': (visitor, positional, named, typeArgs) {
         D4.requireMinArgs(positional, 1, 'forceToPoint');
-        final offset = D4.getRequiredArg<dynamic>(positional, 0, 'offset', 'forceToPoint');
+        final offset = D4.getRequiredArg<Offset>(positional, 0, 'offset', 'forceToPoint');
         return $flutter_39.MatrixUtils.forceToPoint(offset);
       },
     },
     staticMethodSignatures: {
-      'getAsTranslation': 'InvalidType getAsTranslation(Matrix4 transform)',
+      'getAsTranslation': 'Offset? getAsTranslation(Matrix4 transform)',
       'getAsScale': 'double? getAsScale(Matrix4 transform)',
       'multiplyInPlace': 'void multiplyInPlace(Matrix4 a, Matrix4 b)',
       'matrixEquals': 'bool matrixEquals(Matrix4? a, Matrix4? b)',
       'isIdentity': 'bool isIdentity(Matrix4 a)',
-      'transformPoint': 'InvalidType transformPoint(Matrix4 transform, InvalidType point)',
-      'transformRect': 'InvalidType transformRect(Matrix4 transform, InvalidType rect)',
-      'inverseTransformRect': 'InvalidType inverseTransformRect(Matrix4 transform, InvalidType rect)',
+      'transformPoint': 'Offset transformPoint(Matrix4 transform, Offset point)',
+      'transformRect': 'Rect transformRect(Matrix4 transform, Rect rect)',
+      'inverseTransformRect': 'Rect inverseTransformRect(Matrix4 transform, Rect rect)',
       'createCylindricalProjectionTransform': 'Matrix4 createCylindricalProjectionTransform({required double radius, required double angle, double perspective = 0.001, Axis orientation = Axis.vertical})',
-      'forceToPoint': 'Matrix4 forceToPoint(InvalidType offset)',
+      'forceToPoint': 'Matrix4 forceToPoint(Offset offset)',
     },
   );
 }
@@ -11244,13 +10386,13 @@ BridgedClass _createNotchedShapeBridge() {
       'getOuterPath': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_40.NotchedShape>(target, 'NotchedShape');
         D4.requireMinArgs(positional, 2, 'getOuterPath');
-        final host = D4.getRequiredArg<dynamic>(positional, 0, 'host', 'getOuterPath');
-        final guest = D4.getRequiredArg<dynamic>(positional, 1, 'guest', 'getOuterPath');
+        final host = D4.getRequiredArg<Rect>(positional, 0, 'host', 'getOuterPath');
+        final guest = D4.getRequiredArg<Rect?>(positional, 1, 'guest', 'getOuterPath');
         return t.getOuterPath(host, guest);
       },
     },
     methodSignatures: {
-      'getOuterPath': 'InvalidType getOuterPath(InvalidType host, InvalidType guest)',
+      'getOuterPath': 'Path getOuterPath(Rect host, Rect? guest)',
     },
   );
 }
@@ -11278,8 +10420,8 @@ BridgedClass _createCircularNotchedRectangleBridge() {
       'getOuterPath': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_40.CircularNotchedRectangle>(target, 'CircularNotchedRectangle');
         D4.requireMinArgs(positional, 2, 'getOuterPath');
-        final host = D4.getRequiredArg<dynamic>(positional, 0, 'host', 'getOuterPath');
-        final guest = D4.getRequiredArg<dynamic>(positional, 1, 'guest', 'getOuterPath');
+        final host = D4.getRequiredArg<Rect>(positional, 0, 'host', 'getOuterPath');
+        final guest = D4.getRequiredArg<Rect?>(positional, 1, 'guest', 'getOuterPath');
         return t.getOuterPath(host, guest);
       },
     },
@@ -11287,7 +10429,7 @@ BridgedClass _createCircularNotchedRectangleBridge() {
       '': 'const CircularNotchedRectangle({bool inverted = false})',
     },
     methodSignatures: {
-      'getOuterPath': 'InvalidType getOuterPath(InvalidType host, InvalidType guest)',
+      'getOuterPath': 'Path getOuterPath(Rect host, Rect? guest)',
     },
     getterSignatures: {
       'inverted': 'bool get inverted',
@@ -11321,8 +10463,8 @@ BridgedClass _createAutomaticNotchedShapeBridge() {
       'getOuterPath': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_40.AutomaticNotchedShape>(target, 'AutomaticNotchedShape');
         D4.requireMinArgs(positional, 2, 'getOuterPath');
-        final hostRect = D4.getRequiredArg<dynamic>(positional, 0, 'hostRect', 'getOuterPath');
-        final guestRect = D4.getRequiredArg<dynamic>(positional, 1, 'guestRect', 'getOuterPath');
+        final hostRect = D4.getRequiredArg<Rect>(positional, 0, 'hostRect', 'getOuterPath');
+        final guestRect = D4.getRequiredArg<Rect?>(positional, 1, 'guestRect', 'getOuterPath');
         return t.getOuterPath(hostRect, guestRect);
       },
     },
@@ -11330,7 +10472,7 @@ BridgedClass _createAutomaticNotchedShapeBridge() {
       '': 'const AutomaticNotchedShape(ShapeBorder host, [ShapeBorder? guest])',
     },
     methodSignatures: {
-      'getOuterPath': 'InvalidType getOuterPath(InvalidType hostRect, InvalidType guestRect)',
+      'getOuterPath': 'Path getOuterPath(Rect hostRect, Rect? guestRect)',
     },
     getterSignatures: {
       'host': 'ShapeBorder get host',
@@ -11394,61 +10536,35 @@ BridgedClass _createOvalBorderBridge() {
       'getOuterPath': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_41.OvalBorder>(target, 'OvalBorder');
         D4.requireMinArgs(positional, 1, 'getOuterPath');
-        final rect = D4.getRequiredArg<dynamic>(positional, 0, 'rect', 'getOuterPath');
-        if (!named.containsKey('textDirection')) {
-          return t.getOuterPath(rect);
-        }
-        if (named.containsKey('textDirection')) {
-          final textDirection = D4.getRequiredNamedArg<dynamic>(named, 'textDirection', 'getOuterPath');
-          return t.getOuterPath(rect, textDirection: textDirection);
-        }
-        throw StateError('Unreachable: all named parameter combinations should be covered');
+        final rect = D4.getRequiredArg<Rect>(positional, 0, 'rect', 'getOuterPath');
+        final textDirection = D4.getOptionalNamedArg<TextDirection?>(named, 'textDirection');
+        return t.getOuterPath(rect, textDirection: textDirection);
       },
       'getInnerPath': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_41.OvalBorder>(target, 'OvalBorder');
         D4.requireMinArgs(positional, 1, 'getInnerPath');
-        final rect = D4.getRequiredArg<dynamic>(positional, 0, 'rect', 'getInnerPath');
-        if (!named.containsKey('textDirection')) {
-          return t.getInnerPath(rect);
-        }
-        if (named.containsKey('textDirection')) {
-          final textDirection = D4.getRequiredNamedArg<dynamic>(named, 'textDirection', 'getInnerPath');
-          return t.getInnerPath(rect, textDirection: textDirection);
-        }
-        throw StateError('Unreachable: all named parameter combinations should be covered');
+        final rect = D4.getRequiredArg<Rect>(positional, 0, 'rect', 'getInnerPath');
+        final textDirection = D4.getOptionalNamedArg<TextDirection?>(named, 'textDirection');
+        return t.getInnerPath(rect, textDirection: textDirection);
       },
       'paintInterior': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_41.OvalBorder>(target, 'OvalBorder');
         D4.requireMinArgs(positional, 3, 'paintInterior');
-        final canvas = D4.getRequiredArg<dynamic>(positional, 0, 'canvas', 'paintInterior');
-        final rect = D4.getRequiredArg<dynamic>(positional, 1, 'rect', 'paintInterior');
-        final paint = D4.getRequiredArg<dynamic>(positional, 2, 'paint', 'paintInterior');
-        if (!named.containsKey('textDirection')) {
-          t.paintInterior(canvas, rect, paint);
-          return null;
-        }
-        if (named.containsKey('textDirection')) {
-          final textDirection = D4.getRequiredNamedArg<dynamic>(named, 'textDirection', 'paintInterior');
-          t.paintInterior(canvas, rect, paint, textDirection: textDirection);
-          return null;
-        }
-        throw StateError('Unreachable: all named parameter combinations should be covered');
+        final canvas = D4.getRequiredArg<Canvas>(positional, 0, 'canvas', 'paintInterior');
+        final rect = D4.getRequiredArg<Rect>(positional, 1, 'rect', 'paintInterior');
+        final paint = D4.getRequiredArg<Paint>(positional, 2, 'paint', 'paintInterior');
+        final textDirection = D4.getOptionalNamedArg<TextDirection?>(named, 'textDirection');
+        t.paintInterior(canvas, rect, paint, textDirection: textDirection);
+        return null;
       },
       'paint': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_41.OvalBorder>(target, 'OvalBorder');
         D4.requireMinArgs(positional, 2, 'paint');
-        final canvas = D4.getRequiredArg<dynamic>(positional, 0, 'canvas', 'paint');
-        final rect = D4.getRequiredArg<dynamic>(positional, 1, 'rect', 'paint');
-        if (!named.containsKey('textDirection')) {
-          t.paint(canvas, rect);
-          return null;
-        }
-        if (named.containsKey('textDirection')) {
-          final textDirection = D4.getRequiredNamedArg<dynamic>(named, 'textDirection', 'paint');
-          t.paint(canvas, rect, textDirection: textDirection);
-          return null;
-        }
-        throw StateError('Unreachable: all named parameter combinations should be covered');
+        final canvas = D4.getRequiredArg<Canvas>(positional, 0, 'canvas', 'paint');
+        final rect = D4.getRequiredArg<Rect>(positional, 1, 'rect', 'paint');
+        final textDirection = D4.getOptionalNamedArg<TextDirection?>(named, 'textDirection');
+        t.paint(canvas, rect, textDirection: textDirection);
+        return null;
       },
       'toString': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_41.OvalBorder>(target, 'OvalBorder');
@@ -11481,10 +10597,10 @@ BridgedClass _createOvalBorderBridge() {
       'scale': 'ShapeBorder scale(double t)',
       'lerpFrom': 'ShapeBorder? lerpFrom(ShapeBorder? a, double t)',
       'lerpTo': 'ShapeBorder? lerpTo(ShapeBorder? b, double t)',
-      'getOuterPath': 'InvalidType getOuterPath(InvalidType rect, {InvalidType textDirection})',
-      'getInnerPath': 'InvalidType getInnerPath(InvalidType rect, {InvalidType textDirection})',
-      'paintInterior': 'void paintInterior(InvalidType canvas, InvalidType rect, InvalidType paint, {InvalidType textDirection})',
-      'paint': 'void paint(InvalidType canvas, InvalidType rect, {InvalidType textDirection})',
+      'getOuterPath': 'Path getOuterPath(Rect rect, {TextDirection? textDirection})',
+      'getInnerPath': 'Path getInnerPath(Rect rect, {TextDirection? textDirection})',
+      'paintInterior': 'void paintInterior(Canvas canvas, Rect rect, Paint paint, {TextDirection? textDirection})',
+      'paint': 'void paint(Canvas canvas, Rect rect, {TextDirection? textDirection})',
       'toString': 'String toString()',
       'copyWith': 'OvalBorder copyWith({BorderSide? side, double? eccentricity})',
     },
@@ -11521,7 +10637,7 @@ BridgedClass _createPlaceholderSpanBridge() {
       'build': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_43.PlaceholderSpan>(target, 'PlaceholderSpan');
         D4.requireMinArgs(positional, 1, 'build');
-        final builder = D4.getRequiredArg<dynamic>(positional, 0, 'builder', 'build');
+        final builder = D4.getRequiredArg<ParagraphBuilder>(positional, 0, 'builder', 'build');
         final textScaler = D4.getNamedArgWithDefault<$flutter_51.TextScaler>(named, 'textScaler', $flutter_51.TextScaler.noScaling);
         final dimensions = D4.coerceListOrNull<$flutter_50.PlaceholderDimensions>(named['dimensions'], 'dimensions');
         (t as dynamic).build(builder, textScaler: textScaler, dimensions: dimensions);
@@ -11548,13 +10664,13 @@ BridgedClass _createPlaceholderSpanBridge() {
       'getSpanForPosition': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_43.PlaceholderSpan>(target, 'PlaceholderSpan');
         D4.requireMinArgs(positional, 1, 'getSpanForPosition');
-        final position = D4.getRequiredArg<dynamic>(positional, 0, 'position', 'getSpanForPosition');
+        final position = D4.getRequiredArg<TextPosition>(positional, 0, 'position', 'getSpanForPosition');
         return t.getSpanForPosition(position);
       },
       'getSpanForPositionVisitor': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_43.PlaceholderSpan>(target, 'PlaceholderSpan');
         D4.requireMinArgs(positional, 2, 'getSpanForPositionVisitor');
-        final position = D4.getRequiredArg<dynamic>(positional, 0, 'position', 'getSpanForPositionVisitor');
+        final position = D4.getRequiredArg<TextPosition>(positional, 0, 'position', 'getSpanForPositionVisitor');
         final offset = D4.getRequiredArg<$flutter_37.Accumulator>(positional, 1, 'offset', 'getSpanForPositionVisitor');
         return t.getSpanForPositionVisitor(position, offset);
       },
@@ -11662,11 +10778,11 @@ BridgedClass _createPlaceholderSpanBridge() {
       'placeholderCodeUnit': (visitor) => $flutter_43.PlaceholderSpan.placeholderCodeUnit,
     },
     methodSignatures: {
-      'build': 'void build(InvalidType builder, {TextScaler textScaler = TextScaler.noScaling, List<PlaceholderDimensions>? dimensions})',
+      'build': 'void build(ParagraphBuilder builder, {TextScaler textScaler = TextScaler.noScaling, List<PlaceholderDimensions>? dimensions})',
       'visitChildren': 'bool visitChildren(InlineSpanVisitor visitor)',
       'visitDirectChildren': 'bool visitDirectChildren(InlineSpanVisitor visitor)',
-      'getSpanForPosition': 'InlineSpan? getSpanForPosition(InvalidType position)',
-      'getSpanForPositionVisitor': 'InlineSpan? getSpanForPositionVisitor(InvalidType position, Accumulator offset)',
+      'getSpanForPosition': 'InlineSpan? getSpanForPosition(TextPosition position)',
+      'getSpanForPositionVisitor': 'InlineSpan? getSpanForPositionVisitor(TextPosition position, Accumulator offset)',
       'toPlainText': 'String toPlainText({bool includeSemanticsLabels = true, bool includePlaceholders = true})',
       'getSemanticsInformation': 'List<InlineSpanSemanticsInformation> getSemanticsInformation()',
       'computeSemanticsInformation': 'void computeSemanticsInformation(List<InlineSpanSemanticsInformation> collector)',
@@ -11686,8 +10802,8 @@ BridgedClass _createPlaceholderSpanBridge() {
     getterSignatures: {
       'style': 'TextStyle? get style',
       'hashCode': 'int get hashCode',
-      'alignment': 'InvalidType get alignment',
-      'baseline': 'InvalidType get baseline',
+      'alignment': 'PlaceholderAlignment get alignment',
+      'baseline': 'TextBaseline? get baseline',
     },
     staticGetterSignatures: {
       'placeholderCodeUnit': 'int get placeholderCodeUnit',
@@ -11750,61 +10866,35 @@ BridgedClass _createRoundedRectangleBorderBridge() {
       'getOuterPath': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_44.RoundedRectangleBorder>(target, 'RoundedRectangleBorder');
         D4.requireMinArgs(positional, 1, 'getOuterPath');
-        final rect = D4.getRequiredArg<dynamic>(positional, 0, 'rect', 'getOuterPath');
-        if (!named.containsKey('textDirection')) {
-          return t.getOuterPath(rect);
-        }
-        if (named.containsKey('textDirection')) {
-          final textDirection = D4.getRequiredNamedArg<dynamic>(named, 'textDirection', 'getOuterPath');
-          return t.getOuterPath(rect, textDirection: textDirection);
-        }
-        throw StateError('Unreachable: all named parameter combinations should be covered');
+        final rect = D4.getRequiredArg<Rect>(positional, 0, 'rect', 'getOuterPath');
+        final textDirection = D4.getOptionalNamedArg<TextDirection?>(named, 'textDirection');
+        return t.getOuterPath(rect, textDirection: textDirection);
       },
       'getInnerPath': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_44.RoundedRectangleBorder>(target, 'RoundedRectangleBorder');
         D4.requireMinArgs(positional, 1, 'getInnerPath');
-        final rect = D4.getRequiredArg<dynamic>(positional, 0, 'rect', 'getInnerPath');
-        if (!named.containsKey('textDirection')) {
-          return t.getInnerPath(rect);
-        }
-        if (named.containsKey('textDirection')) {
-          final textDirection = D4.getRequiredNamedArg<dynamic>(named, 'textDirection', 'getInnerPath');
-          return t.getInnerPath(rect, textDirection: textDirection);
-        }
-        throw StateError('Unreachable: all named parameter combinations should be covered');
+        final rect = D4.getRequiredArg<Rect>(positional, 0, 'rect', 'getInnerPath');
+        final textDirection = D4.getOptionalNamedArg<TextDirection?>(named, 'textDirection');
+        return t.getInnerPath(rect, textDirection: textDirection);
       },
       'paintInterior': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_44.RoundedRectangleBorder>(target, 'RoundedRectangleBorder');
         D4.requireMinArgs(positional, 3, 'paintInterior');
-        final canvas = D4.getRequiredArg<dynamic>(positional, 0, 'canvas', 'paintInterior');
-        final rect = D4.getRequiredArg<dynamic>(positional, 1, 'rect', 'paintInterior');
-        final paint = D4.getRequiredArg<dynamic>(positional, 2, 'paint', 'paintInterior');
-        if (!named.containsKey('textDirection')) {
-          t.paintInterior(canvas, rect, paint);
-          return null;
-        }
-        if (named.containsKey('textDirection')) {
-          final textDirection = D4.getRequiredNamedArg<dynamic>(named, 'textDirection', 'paintInterior');
-          t.paintInterior(canvas, rect, paint, textDirection: textDirection);
-          return null;
-        }
-        throw StateError('Unreachable: all named parameter combinations should be covered');
+        final canvas = D4.getRequiredArg<Canvas>(positional, 0, 'canvas', 'paintInterior');
+        final rect = D4.getRequiredArg<Rect>(positional, 1, 'rect', 'paintInterior');
+        final paint = D4.getRequiredArg<Paint>(positional, 2, 'paint', 'paintInterior');
+        final textDirection = D4.getOptionalNamedArg<TextDirection?>(named, 'textDirection');
+        t.paintInterior(canvas, rect, paint, textDirection: textDirection);
+        return null;
       },
       'paint': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_44.RoundedRectangleBorder>(target, 'RoundedRectangleBorder');
         D4.requireMinArgs(positional, 2, 'paint');
-        final canvas = D4.getRequiredArg<dynamic>(positional, 0, 'canvas', 'paint');
-        final rect = D4.getRequiredArg<dynamic>(positional, 1, 'rect', 'paint');
-        if (!named.containsKey('textDirection')) {
-          t.paint(canvas, rect);
-          return null;
-        }
-        if (named.containsKey('textDirection')) {
-          final textDirection = D4.getRequiredNamedArg<dynamic>(named, 'textDirection', 'paint');
-          t.paint(canvas, rect, textDirection: textDirection);
-          return null;
-        }
-        throw StateError('Unreachable: all named parameter combinations should be covered');
+        final canvas = D4.getRequiredArg<Canvas>(positional, 0, 'canvas', 'paint');
+        final rect = D4.getRequiredArg<Rect>(positional, 1, 'rect', 'paint');
+        final textDirection = D4.getOptionalNamedArg<TextDirection?>(named, 'textDirection');
+        t.paint(canvas, rect, textDirection: textDirection);
+        return null;
       },
       'toString': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_44.RoundedRectangleBorder>(target, 'RoundedRectangleBorder');
@@ -11837,10 +10927,10 @@ BridgedClass _createRoundedRectangleBorderBridge() {
       'scale': 'ShapeBorder scale(double t)',
       'lerpFrom': 'ShapeBorder? lerpFrom(ShapeBorder? a, double t)',
       'lerpTo': 'ShapeBorder? lerpTo(ShapeBorder? b, double t)',
-      'getOuterPath': 'InvalidType getOuterPath(InvalidType rect, {InvalidType textDirection})',
-      'getInnerPath': 'InvalidType getInnerPath(InvalidType rect, {InvalidType textDirection})',
-      'paintInterior': 'void paintInterior(InvalidType canvas, InvalidType rect, InvalidType paint, {InvalidType textDirection})',
-      'paint': 'void paint(InvalidType canvas, InvalidType rect, {InvalidType textDirection})',
+      'getOuterPath': 'Path getOuterPath(Rect rect, {TextDirection? textDirection})',
+      'getInnerPath': 'Path getInnerPath(Rect rect, {TextDirection? textDirection})',
+      'paintInterior': 'void paintInterior(Canvas canvas, Rect rect, Paint paint, {TextDirection? textDirection})',
+      'paint': 'void paint(Canvas canvas, Rect rect, {TextDirection? textDirection})',
       'toString': 'String toString()',
       'copyWith': 'RoundedRectangleBorder copyWith({BorderSide? side, BorderRadiusGeometry? borderRadius})',
     },
@@ -11909,61 +10999,35 @@ BridgedClass _createRoundedSuperellipseBorderBridge() {
       'getOuterPath': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_44.RoundedSuperellipseBorder>(target, 'RoundedSuperellipseBorder');
         D4.requireMinArgs(positional, 1, 'getOuterPath');
-        final rect = D4.getRequiredArg<dynamic>(positional, 0, 'rect', 'getOuterPath');
-        if (!named.containsKey('textDirection')) {
-          return t.getOuterPath(rect);
-        }
-        if (named.containsKey('textDirection')) {
-          final textDirection = D4.getRequiredNamedArg<dynamic>(named, 'textDirection', 'getOuterPath');
-          return t.getOuterPath(rect, textDirection: textDirection);
-        }
-        throw StateError('Unreachable: all named parameter combinations should be covered');
+        final rect = D4.getRequiredArg<Rect>(positional, 0, 'rect', 'getOuterPath');
+        final textDirection = D4.getOptionalNamedArg<TextDirection?>(named, 'textDirection');
+        return t.getOuterPath(rect, textDirection: textDirection);
       },
       'getInnerPath': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_44.RoundedSuperellipseBorder>(target, 'RoundedSuperellipseBorder');
         D4.requireMinArgs(positional, 1, 'getInnerPath');
-        final rect = D4.getRequiredArg<dynamic>(positional, 0, 'rect', 'getInnerPath');
-        if (!named.containsKey('textDirection')) {
-          return t.getInnerPath(rect);
-        }
-        if (named.containsKey('textDirection')) {
-          final textDirection = D4.getRequiredNamedArg<dynamic>(named, 'textDirection', 'getInnerPath');
-          return t.getInnerPath(rect, textDirection: textDirection);
-        }
-        throw StateError('Unreachable: all named parameter combinations should be covered');
+        final rect = D4.getRequiredArg<Rect>(positional, 0, 'rect', 'getInnerPath');
+        final textDirection = D4.getOptionalNamedArg<TextDirection?>(named, 'textDirection');
+        return t.getInnerPath(rect, textDirection: textDirection);
       },
       'paintInterior': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_44.RoundedSuperellipseBorder>(target, 'RoundedSuperellipseBorder');
         D4.requireMinArgs(positional, 3, 'paintInterior');
-        final canvas = D4.getRequiredArg<dynamic>(positional, 0, 'canvas', 'paintInterior');
-        final rect = D4.getRequiredArg<dynamic>(positional, 1, 'rect', 'paintInterior');
-        final paint = D4.getRequiredArg<dynamic>(positional, 2, 'paint', 'paintInterior');
-        if (!named.containsKey('textDirection')) {
-          t.paintInterior(canvas, rect, paint);
-          return null;
-        }
-        if (named.containsKey('textDirection')) {
-          final textDirection = D4.getRequiredNamedArg<dynamic>(named, 'textDirection', 'paintInterior');
-          t.paintInterior(canvas, rect, paint, textDirection: textDirection);
-          return null;
-        }
-        throw StateError('Unreachable: all named parameter combinations should be covered');
+        final canvas = D4.getRequiredArg<Canvas>(positional, 0, 'canvas', 'paintInterior');
+        final rect = D4.getRequiredArg<Rect>(positional, 1, 'rect', 'paintInterior');
+        final paint = D4.getRequiredArg<Paint>(positional, 2, 'paint', 'paintInterior');
+        final textDirection = D4.getOptionalNamedArg<TextDirection?>(named, 'textDirection');
+        t.paintInterior(canvas, rect, paint, textDirection: textDirection);
+        return null;
       },
       'paint': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_44.RoundedSuperellipseBorder>(target, 'RoundedSuperellipseBorder');
         D4.requireMinArgs(positional, 2, 'paint');
-        final canvas = D4.getRequiredArg<dynamic>(positional, 0, 'canvas', 'paint');
-        final rect = D4.getRequiredArg<dynamic>(positional, 1, 'rect', 'paint');
-        if (!named.containsKey('textDirection')) {
-          t.paint(canvas, rect);
-          return null;
-        }
-        if (named.containsKey('textDirection')) {
-          final textDirection = D4.getRequiredNamedArg<dynamic>(named, 'textDirection', 'paint');
-          t.paint(canvas, rect, textDirection: textDirection);
-          return null;
-        }
-        throw StateError('Unreachable: all named parameter combinations should be covered');
+        final canvas = D4.getRequiredArg<Canvas>(positional, 0, 'canvas', 'paint');
+        final rect = D4.getRequiredArg<Rect>(positional, 1, 'rect', 'paint');
+        final textDirection = D4.getOptionalNamedArg<TextDirection?>(named, 'textDirection');
+        t.paint(canvas, rect, textDirection: textDirection);
+        return null;
       },
       'toString': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_44.RoundedSuperellipseBorder>(target, 'RoundedSuperellipseBorder');
@@ -11996,10 +11060,10 @@ BridgedClass _createRoundedSuperellipseBorderBridge() {
       'scale': 'ShapeBorder scale(double t)',
       'lerpFrom': 'ShapeBorder? lerpFrom(ShapeBorder? a, double t)',
       'lerpTo': 'ShapeBorder? lerpTo(ShapeBorder? b, double t)',
-      'getOuterPath': 'InvalidType getOuterPath(InvalidType rect, {InvalidType textDirection})',
-      'getInnerPath': 'InvalidType getInnerPath(InvalidType rect, {InvalidType textDirection})',
-      'paintInterior': 'void paintInterior(InvalidType canvas, InvalidType rect, InvalidType paint, {InvalidType textDirection})',
-      'paint': 'void paint(InvalidType canvas, InvalidType rect, {InvalidType textDirection})',
+      'getOuterPath': 'Path getOuterPath(Rect rect, {TextDirection? textDirection})',
+      'getInnerPath': 'Path getInnerPath(Rect rect, {TextDirection? textDirection})',
+      'paintInterior': 'void paintInterior(Canvas canvas, Rect rect, Paint paint, {TextDirection? textDirection})',
+      'paint': 'void paint(Canvas canvas, Rect rect, {TextDirection? textDirection})',
       'toString': 'String toString()',
       'copyWith': 'RoundedSuperellipseBorder copyWith({BorderSide? side, BorderRadiusGeometry? borderRadius})',
     },
@@ -12032,7 +11096,7 @@ BridgedClass _createShaderWarmUpBridge() {
       'warmUpOnCanvas': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_45.ShaderWarmUp>(target, 'ShaderWarmUp');
         D4.requireMinArgs(positional, 1, 'warmUpOnCanvas');
-        final canvas = D4.getRequiredArg<dynamic>(positional, 0, 'canvas', 'warmUpOnCanvas');
+        final canvas = D4.getRequiredArg<Canvas>(positional, 0, 'canvas', 'warmUpOnCanvas');
         return t.warmUpOnCanvas(canvas);
       },
       'execute': (visitor, target, positional, named, typeArgs) {
@@ -12041,11 +11105,11 @@ BridgedClass _createShaderWarmUpBridge() {
       },
     },
     methodSignatures: {
-      'warmUpOnCanvas': 'Future<void> warmUpOnCanvas(InvalidType canvas)',
+      'warmUpOnCanvas': 'Future<void> warmUpOnCanvas(Canvas canvas)',
       'execute': 'Future<void> execute()',
     },
     getterSignatures: {
-      'size': 'InvalidType get size',
+      'size': 'Size get size',
     },
   );
 }
@@ -12062,18 +11126,12 @@ BridgedClass _createShapeDecorationBridge() {
     hierarchyDepth: 2,
     constructors: {
       '': (visitor, positional, named) {
+        final color = D4.getOptionalNamedArg<Color?>(named, 'color');
         final image = D4.getOptionalNamedArg<$flutter_26.DecorationImage?>(named, 'image');
         final gradient = D4.getOptionalNamedArg<$flutter_31.Gradient?>(named, 'gradient');
         final shadows = D4.coerceListOrNull<$flutter_19.BoxShadow>(named['shadows'], 'shadows');
         final shape = D4.getRequiredNamedArg<$flutter_15.ShapeBorder>(named, 'shape', 'ShapeDecoration');
-        if (!named.containsKey('color')) {
-          return $flutter_46.ShapeDecoration(image: image, gradient: gradient, shadows: shadows, shape: shape);
-        }
-        if (named.containsKey('color')) {
-          final color = D4.getRequiredNamedArg<dynamic>(named, 'color', 'ShapeDecoration');
-          return $flutter_46.ShapeDecoration(image: image, gradient: gradient, shadows: shadows, shape: shape, color: color);
-        }
-        throw StateError('Unreachable: all named parameter combinations should be covered');
+        return $flutter_46.ShapeDecoration(color: color, image: image, gradient: gradient, shadows: shadows, shape: shape);
       },
       'fromBoxDecoration': (visitor, positional, named) {
         D4.requireMinArgs(positional, 1, 'ShapeDecoration');
@@ -12117,27 +11175,21 @@ BridgedClass _createShapeDecorationBridge() {
       'hitTest': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_46.ShapeDecoration>(target, 'ShapeDecoration');
         D4.requireMinArgs(positional, 2, 'hitTest');
-        final size = D4.getRequiredArg<dynamic>(positional, 0, 'size', 'hitTest');
-        final position = D4.getRequiredArg<dynamic>(positional, 1, 'position', 'hitTest');
-        if (!named.containsKey('textDirection')) {
-          return t.hitTest(size, position);
-        }
-        if (named.containsKey('textDirection')) {
-          final textDirection = D4.getRequiredNamedArg<dynamic>(named, 'textDirection', 'hitTest');
-          return t.hitTest(size, position, textDirection: textDirection);
-        }
-        throw StateError('Unreachable: all named parameter combinations should be covered');
+        final size = D4.getRequiredArg<Size>(positional, 0, 'size', 'hitTest');
+        final position = D4.getRequiredArg<Offset>(positional, 1, 'position', 'hitTest');
+        final textDirection = D4.getOptionalNamedArg<TextDirection?>(named, 'textDirection');
+        return t.hitTest(size, position, textDirection: textDirection);
       },
       'createBoxPainter': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_46.ShapeDecoration>(target, 'ShapeDecoration');
-        final onChanged = D4.getOptionalArg<dynamic>(positional, 0, 'onChanged');
-        return t.createBoxPainter(onChanged);
+        final onChangedRaw = positional.isNotEmpty ? positional[0] : null;
+        return t.createBoxPainter(onChangedRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onChangedRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
       },
       'getClipPath': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_46.ShapeDecoration>(target, 'ShapeDecoration');
         D4.requireMinArgs(positional, 2, 'getClipPath');
-        final rect = D4.getRequiredArg<dynamic>(positional, 0, 'rect', 'getClipPath');
-        final textDirection = D4.getRequiredArg<dynamic>(positional, 1, 'textDirection', 'getClipPath');
+        final rect = D4.getRequiredArg<Rect>(positional, 0, 'rect', 'getClipPath');
+        final textDirection = D4.getRequiredArg<TextDirection>(positional, 1, 'textDirection', 'getClipPath');
         return t.getClipPath(rect, textDirection);
       },
       'toString': (visitor, target, positional, named, typeArgs) {
@@ -12176,7 +11228,7 @@ BridgedClass _createShapeDecorationBridge() {
       },
     },
     constructorSignatures: {
-      '': 'const ShapeDecoration({InvalidType color, DecorationImage? image, Gradient? gradient, List<BoxShadow>? shadows, required ShapeBorder shape})',
+      '': 'const ShapeDecoration({Color? color, DecorationImage? image, Gradient? gradient, List<BoxShadow>? shadows, required ShapeBorder shape})',
       'fromBoxDecoration': 'factory ShapeDecoration.fromBoxDecoration(BoxDecoration source)',
     },
     methodSignatures: {
@@ -12184,9 +11236,9 @@ BridgedClass _createShapeDecorationBridge() {
       'debugAssertIsValid': 'bool debugAssertIsValid()',
       'lerpFrom': 'ShapeDecoration? lerpFrom(Decoration? a, double t)',
       'lerpTo': 'ShapeDecoration? lerpTo(Decoration? b, double t)',
-      'hitTest': 'bool hitTest(InvalidType size, InvalidType position, {InvalidType textDirection})',
-      'createBoxPainter': 'BoxPainter createBoxPainter([InvalidType onChanged])',
-      'getClipPath': 'InvalidType getClipPath(InvalidType rect, InvalidType textDirection)',
+      'hitTest': 'bool hitTest(Size size, Offset position, {TextDirection? textDirection})',
+      'createBoxPainter': 'BoxPainter createBoxPainter([VoidCallback? onChanged])',
+      'getClipPath': 'Path getClipPath(Rect rect, TextDirection textDirection)',
       'toString': 'String toString({DiagnosticLevel minLevel = DiagnosticLevel.info})',
       'toDiagnosticsNode': 'DiagnosticsNode toDiagnosticsNode({String? name, DiagnosticsTreeStyle? style})',
       'debugFillProperties': 'void debugFillProperties(DiagnosticPropertiesBuilder properties)',
@@ -12194,7 +11246,7 @@ BridgedClass _createShapeDecorationBridge() {
     getterSignatures: {
       'padding': 'EdgeInsetsGeometry get padding',
       'isComplex': 'bool get isComplex',
-      'color': 'InvalidType get color',
+      'color': 'Color? get color',
       'gradient': 'Gradient? get gradient',
       'image': 'DecorationImage? get image',
       'shadows': 'List<BoxShadow>? get shadows',
@@ -12260,61 +11312,35 @@ BridgedClass _createStadiumBorderBridge() {
       'getOuterPath': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_47.StadiumBorder>(target, 'StadiumBorder');
         D4.requireMinArgs(positional, 1, 'getOuterPath');
-        final rect = D4.getRequiredArg<dynamic>(positional, 0, 'rect', 'getOuterPath');
-        if (!named.containsKey('textDirection')) {
-          return t.getOuterPath(rect);
-        }
-        if (named.containsKey('textDirection')) {
-          final textDirection = D4.getRequiredNamedArg<dynamic>(named, 'textDirection', 'getOuterPath');
-          return t.getOuterPath(rect, textDirection: textDirection);
-        }
-        throw StateError('Unreachable: all named parameter combinations should be covered');
+        final rect = D4.getRequiredArg<Rect>(positional, 0, 'rect', 'getOuterPath');
+        final textDirection = D4.getOptionalNamedArg<TextDirection?>(named, 'textDirection');
+        return t.getOuterPath(rect, textDirection: textDirection);
       },
       'getInnerPath': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_47.StadiumBorder>(target, 'StadiumBorder');
         D4.requireMinArgs(positional, 1, 'getInnerPath');
-        final rect = D4.getRequiredArg<dynamic>(positional, 0, 'rect', 'getInnerPath');
-        if (!named.containsKey('textDirection')) {
-          return t.getInnerPath(rect);
-        }
-        if (named.containsKey('textDirection')) {
-          final textDirection = D4.getRequiredNamedArg<dynamic>(named, 'textDirection', 'getInnerPath');
-          return t.getInnerPath(rect, textDirection: textDirection);
-        }
-        throw StateError('Unreachable: all named parameter combinations should be covered');
+        final rect = D4.getRequiredArg<Rect>(positional, 0, 'rect', 'getInnerPath');
+        final textDirection = D4.getOptionalNamedArg<TextDirection?>(named, 'textDirection');
+        return t.getInnerPath(rect, textDirection: textDirection);
       },
       'paintInterior': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_47.StadiumBorder>(target, 'StadiumBorder');
         D4.requireMinArgs(positional, 3, 'paintInterior');
-        final canvas = D4.getRequiredArg<dynamic>(positional, 0, 'canvas', 'paintInterior');
-        final rect = D4.getRequiredArg<dynamic>(positional, 1, 'rect', 'paintInterior');
-        final paint = D4.getRequiredArg<dynamic>(positional, 2, 'paint', 'paintInterior');
-        if (!named.containsKey('textDirection')) {
-          t.paintInterior(canvas, rect, paint);
-          return null;
-        }
-        if (named.containsKey('textDirection')) {
-          final textDirection = D4.getRequiredNamedArg<dynamic>(named, 'textDirection', 'paintInterior');
-          t.paintInterior(canvas, rect, paint, textDirection: textDirection);
-          return null;
-        }
-        throw StateError('Unreachable: all named parameter combinations should be covered');
+        final canvas = D4.getRequiredArg<Canvas>(positional, 0, 'canvas', 'paintInterior');
+        final rect = D4.getRequiredArg<Rect>(positional, 1, 'rect', 'paintInterior');
+        final paint = D4.getRequiredArg<Paint>(positional, 2, 'paint', 'paintInterior');
+        final textDirection = D4.getOptionalNamedArg<TextDirection?>(named, 'textDirection');
+        t.paintInterior(canvas, rect, paint, textDirection: textDirection);
+        return null;
       },
       'paint': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_47.StadiumBorder>(target, 'StadiumBorder');
         D4.requireMinArgs(positional, 2, 'paint');
-        final canvas = D4.getRequiredArg<dynamic>(positional, 0, 'canvas', 'paint');
-        final rect = D4.getRequiredArg<dynamic>(positional, 1, 'rect', 'paint');
-        if (!named.containsKey('textDirection')) {
-          t.paint(canvas, rect);
-          return null;
-        }
-        if (named.containsKey('textDirection')) {
-          final textDirection = D4.getRequiredNamedArg<dynamic>(named, 'textDirection', 'paint');
-          t.paint(canvas, rect, textDirection: textDirection);
-          return null;
-        }
-        throw StateError('Unreachable: all named parameter combinations should be covered');
+        final canvas = D4.getRequiredArg<Canvas>(positional, 0, 'canvas', 'paint');
+        final rect = D4.getRequiredArg<Rect>(positional, 1, 'rect', 'paint');
+        final textDirection = D4.getOptionalNamedArg<TextDirection?>(named, 'textDirection');
+        t.paint(canvas, rect, textDirection: textDirection);
+        return null;
       },
       'toString': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_47.StadiumBorder>(target, 'StadiumBorder');
@@ -12346,10 +11372,10 @@ BridgedClass _createStadiumBorderBridge() {
       'scale': 'ShapeBorder scale(double t)',
       'lerpFrom': 'ShapeBorder? lerpFrom(ShapeBorder? a, double t)',
       'lerpTo': 'ShapeBorder? lerpTo(ShapeBorder? b, double t)',
-      'getOuterPath': 'InvalidType getOuterPath(InvalidType rect, {InvalidType textDirection})',
-      'getInnerPath': 'InvalidType getInnerPath(InvalidType rect, {InvalidType textDirection})',
-      'paintInterior': 'void paintInterior(InvalidType canvas, InvalidType rect, InvalidType paint, {InvalidType textDirection})',
-      'paint': 'void paint(InvalidType canvas, InvalidType rect, {InvalidType textDirection})',
+      'getOuterPath': 'Path getOuterPath(Rect rect, {TextDirection? textDirection})',
+      'getInnerPath': 'Path getInnerPath(Rect rect, {TextDirection? textDirection})',
+      'paintInterior': 'void paintInterior(Canvas canvas, Rect rect, Paint paint, {TextDirection? textDirection})',
+      'paint': 'void paint(Canvas canvas, Rect rect, {TextDirection? textDirection})',
       'toString': 'String toString()',
       'copyWith': 'StadiumBorder copyWith({BorderSide? side})',
     },
@@ -12435,61 +11461,35 @@ BridgedClass _createStarBorderBridge() {
       'getOuterPath': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_48.StarBorder>(target, 'StarBorder');
         D4.requireMinArgs(positional, 1, 'getOuterPath');
-        final rect = D4.getRequiredArg<dynamic>(positional, 0, 'rect', 'getOuterPath');
-        if (!named.containsKey('textDirection')) {
-          return t.getOuterPath(rect);
-        }
-        if (named.containsKey('textDirection')) {
-          final textDirection = D4.getRequiredNamedArg<dynamic>(named, 'textDirection', 'getOuterPath');
-          return t.getOuterPath(rect, textDirection: textDirection);
-        }
-        throw StateError('Unreachable: all named parameter combinations should be covered');
+        final rect = D4.getRequiredArg<Rect>(positional, 0, 'rect', 'getOuterPath');
+        final textDirection = D4.getOptionalNamedArg<TextDirection?>(named, 'textDirection');
+        return t.getOuterPath(rect, textDirection: textDirection);
       },
       'getInnerPath': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_48.StarBorder>(target, 'StarBorder');
         D4.requireMinArgs(positional, 1, 'getInnerPath');
-        final rect = D4.getRequiredArg<dynamic>(positional, 0, 'rect', 'getInnerPath');
-        if (!named.containsKey('textDirection')) {
-          return t.getInnerPath(rect);
-        }
-        if (named.containsKey('textDirection')) {
-          final textDirection = D4.getRequiredNamedArg<dynamic>(named, 'textDirection', 'getInnerPath');
-          return t.getInnerPath(rect, textDirection: textDirection);
-        }
-        throw StateError('Unreachable: all named parameter combinations should be covered');
+        final rect = D4.getRequiredArg<Rect>(positional, 0, 'rect', 'getInnerPath');
+        final textDirection = D4.getOptionalNamedArg<TextDirection?>(named, 'textDirection');
+        return t.getInnerPath(rect, textDirection: textDirection);
       },
       'paintInterior': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_48.StarBorder>(target, 'StarBorder');
         D4.requireMinArgs(positional, 3, 'paintInterior');
-        final canvas = D4.getRequiredArg<dynamic>(positional, 0, 'canvas', 'paintInterior');
-        final rect = D4.getRequiredArg<dynamic>(positional, 1, 'rect', 'paintInterior');
-        final paint = D4.getRequiredArg<dynamic>(positional, 2, 'paint', 'paintInterior');
-        if (!named.containsKey('textDirection')) {
-          t.paintInterior(canvas, rect, paint);
-          return null;
-        }
-        if (named.containsKey('textDirection')) {
-          final textDirection = D4.getRequiredNamedArg<dynamic>(named, 'textDirection', 'paintInterior');
-          t.paintInterior(canvas, rect, paint, textDirection: textDirection);
-          return null;
-        }
-        throw StateError('Unreachable: all named parameter combinations should be covered');
+        final canvas = D4.getRequiredArg<Canvas>(positional, 0, 'canvas', 'paintInterior');
+        final rect = D4.getRequiredArg<Rect>(positional, 1, 'rect', 'paintInterior');
+        final paint = D4.getRequiredArg<Paint>(positional, 2, 'paint', 'paintInterior');
+        final textDirection = D4.getOptionalNamedArg<TextDirection?>(named, 'textDirection');
+        t.paintInterior(canvas, rect, paint, textDirection: textDirection);
+        return null;
       },
       'paint': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_48.StarBorder>(target, 'StarBorder');
         D4.requireMinArgs(positional, 2, 'paint');
-        final canvas = D4.getRequiredArg<dynamic>(positional, 0, 'canvas', 'paint');
-        final rect = D4.getRequiredArg<dynamic>(positional, 1, 'rect', 'paint');
-        if (!named.containsKey('textDirection')) {
-          t.paint(canvas, rect);
-          return null;
-        }
-        if (named.containsKey('textDirection')) {
-          final textDirection = D4.getRequiredNamedArg<dynamic>(named, 'textDirection', 'paint');
-          t.paint(canvas, rect, textDirection: textDirection);
-          return null;
-        }
-        throw StateError('Unreachable: all named parameter combinations should be covered');
+        final canvas = D4.getRequiredArg<Canvas>(positional, 0, 'canvas', 'paint');
+        final rect = D4.getRequiredArg<Rect>(positional, 1, 'rect', 'paint');
+        final textDirection = D4.getOptionalNamedArg<TextDirection?>(named, 'textDirection');
+        t.paint(canvas, rect, textDirection: textDirection);
+        return null;
       },
       'toString': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_48.StarBorder>(target, 'StarBorder');
@@ -12528,10 +11528,10 @@ BridgedClass _createStarBorderBridge() {
       'scale': 'ShapeBorder scale(double t)',
       'lerpFrom': 'ShapeBorder? lerpFrom(ShapeBorder? a, double t)',
       'lerpTo': 'ShapeBorder? lerpTo(ShapeBorder? b, double t)',
-      'getOuterPath': 'InvalidType getOuterPath(InvalidType rect, {InvalidType textDirection})',
-      'getInnerPath': 'InvalidType getInnerPath(InvalidType rect, {InvalidType textDirection})',
-      'paintInterior': 'void paintInterior(InvalidType canvas, InvalidType rect, InvalidType paint, {InvalidType textDirection})',
-      'paint': 'void paint(InvalidType canvas, InvalidType rect, {InvalidType textDirection})',
+      'getOuterPath': 'Path getOuterPath(Rect rect, {TextDirection? textDirection})',
+      'getInnerPath': 'Path getInnerPath(Rect rect, {TextDirection? textDirection})',
+      'paintInterior': 'void paintInterior(Canvas canvas, Rect rect, Paint paint, {TextDirection? textDirection})',
+      'paint': 'void paint(Canvas canvas, Rect rect, {TextDirection? textDirection})',
       'toString': 'String toString()',
       'copyWith': 'StarBorder copyWith({BorderSide? side, double? points, double? innerRadiusRatio, double? pointRounding, double? valleyRounding, double? rotation, double? squash})',
     },
@@ -12566,47 +11566,14 @@ BridgedClass _createStrutStyleBridge() {
         final fontFamilyFallback = D4.coerceListOrNull<String>(named['fontFamilyFallback'], 'fontFamilyFallback');
         final fontSize = D4.getOptionalNamedArg<double?>(named, 'fontSize');
         final height = D4.getOptionalNamedArg<double?>(named, 'height');
+        final leadingDistribution = D4.getOptionalNamedArg<TextLeadingDistribution?>(named, 'leadingDistribution');
         final leading = D4.getOptionalNamedArg<double?>(named, 'leading');
+        final fontWeight = D4.getOptionalNamedArg<FontWeight?>(named, 'fontWeight');
+        final fontStyle = D4.getOptionalNamedArg<FontStyle?>(named, 'fontStyle');
         final forceStrutHeight = D4.getOptionalNamedArg<bool?>(named, 'forceStrutHeight');
         final debugLabel = D4.getOptionalNamedArg<String?>(named, 'debugLabel');
         final package = D4.getOptionalNamedArg<String?>(named, 'package');
-        if (!named.containsKey('leadingDistribution') && !named.containsKey('fontWeight') && !named.containsKey('fontStyle')) {
-          return $flutter_49.StrutStyle(fontFamily: fontFamily, fontFamilyFallback: fontFamilyFallback, fontSize: fontSize, height: height, leading: leading, forceStrutHeight: forceStrutHeight, debugLabel: debugLabel, package: package);
-        }
-        if (named.containsKey('leadingDistribution') && !named.containsKey('fontWeight') && !named.containsKey('fontStyle')) {
-          final leadingDistribution = D4.getRequiredNamedArg<dynamic>(named, 'leadingDistribution', 'StrutStyle');
-          return $flutter_49.StrutStyle(fontFamily: fontFamily, fontFamilyFallback: fontFamilyFallback, fontSize: fontSize, height: height, leading: leading, forceStrutHeight: forceStrutHeight, debugLabel: debugLabel, package: package, leadingDistribution: leadingDistribution);
-        }
-        if (!named.containsKey('leadingDistribution') && named.containsKey('fontWeight') && !named.containsKey('fontStyle')) {
-          final fontWeight = D4.getRequiredNamedArg<dynamic>(named, 'fontWeight', 'StrutStyle');
-          return $flutter_49.StrutStyle(fontFamily: fontFamily, fontFamilyFallback: fontFamilyFallback, fontSize: fontSize, height: height, leading: leading, forceStrutHeight: forceStrutHeight, debugLabel: debugLabel, package: package, fontWeight: fontWeight);
-        }
-        if (named.containsKey('leadingDistribution') && named.containsKey('fontWeight') && !named.containsKey('fontStyle')) {
-          final leadingDistribution = D4.getRequiredNamedArg<dynamic>(named, 'leadingDistribution', 'StrutStyle');
-          final fontWeight = D4.getRequiredNamedArg<dynamic>(named, 'fontWeight', 'StrutStyle');
-          return $flutter_49.StrutStyle(fontFamily: fontFamily, fontFamilyFallback: fontFamilyFallback, fontSize: fontSize, height: height, leading: leading, forceStrutHeight: forceStrutHeight, debugLabel: debugLabel, package: package, leadingDistribution: leadingDistribution, fontWeight: fontWeight);
-        }
-        if (!named.containsKey('leadingDistribution') && !named.containsKey('fontWeight') && named.containsKey('fontStyle')) {
-          final fontStyle = D4.getRequiredNamedArg<dynamic>(named, 'fontStyle', 'StrutStyle');
-          return $flutter_49.StrutStyle(fontFamily: fontFamily, fontFamilyFallback: fontFamilyFallback, fontSize: fontSize, height: height, leading: leading, forceStrutHeight: forceStrutHeight, debugLabel: debugLabel, package: package, fontStyle: fontStyle);
-        }
-        if (named.containsKey('leadingDistribution') && !named.containsKey('fontWeight') && named.containsKey('fontStyle')) {
-          final leadingDistribution = D4.getRequiredNamedArg<dynamic>(named, 'leadingDistribution', 'StrutStyle');
-          final fontStyle = D4.getRequiredNamedArg<dynamic>(named, 'fontStyle', 'StrutStyle');
-          return $flutter_49.StrutStyle(fontFamily: fontFamily, fontFamilyFallback: fontFamilyFallback, fontSize: fontSize, height: height, leading: leading, forceStrutHeight: forceStrutHeight, debugLabel: debugLabel, package: package, leadingDistribution: leadingDistribution, fontStyle: fontStyle);
-        }
-        if (!named.containsKey('leadingDistribution') && named.containsKey('fontWeight') && named.containsKey('fontStyle')) {
-          final fontWeight = D4.getRequiredNamedArg<dynamic>(named, 'fontWeight', 'StrutStyle');
-          final fontStyle = D4.getRequiredNamedArg<dynamic>(named, 'fontStyle', 'StrutStyle');
-          return $flutter_49.StrutStyle(fontFamily: fontFamily, fontFamilyFallback: fontFamilyFallback, fontSize: fontSize, height: height, leading: leading, forceStrutHeight: forceStrutHeight, debugLabel: debugLabel, package: package, fontWeight: fontWeight, fontStyle: fontStyle);
-        }
-        if (named.containsKey('leadingDistribution') && named.containsKey('fontWeight') && named.containsKey('fontStyle')) {
-          final leadingDistribution = D4.getRequiredNamedArg<dynamic>(named, 'leadingDistribution', 'StrutStyle');
-          final fontWeight = D4.getRequiredNamedArg<dynamic>(named, 'fontWeight', 'StrutStyle');
-          final fontStyle = D4.getRequiredNamedArg<dynamic>(named, 'fontStyle', 'StrutStyle');
-          return $flutter_49.StrutStyle(fontFamily: fontFamily, fontFamilyFallback: fontFamilyFallback, fontSize: fontSize, height: height, leading: leading, forceStrutHeight: forceStrutHeight, debugLabel: debugLabel, package: package, leadingDistribution: leadingDistribution, fontWeight: fontWeight, fontStyle: fontStyle);
-        }
-        throw StateError('Unreachable: all named parameter combinations should be covered');
+        return $flutter_49.StrutStyle(fontFamily: fontFamily, fontFamilyFallback: fontFamilyFallback, fontSize: fontSize, height: height, leadingDistribution: leadingDistribution, leading: leading, fontWeight: fontWeight, fontStyle: fontStyle, forceStrutHeight: forceStrutHeight, debugLabel: debugLabel, package: package);
       },
       'fromTextStyle': (visitor, positional, named) {
         D4.requireMinArgs(positional, 1, 'StrutStyle');
@@ -12615,47 +11582,14 @@ BridgedClass _createStrutStyleBridge() {
         final fontFamilyFallback = D4.coerceListOrNull<String>(named['fontFamilyFallback'], 'fontFamilyFallback');
         final fontSize = D4.getOptionalNamedArg<double?>(named, 'fontSize');
         final height = D4.getOptionalNamedArg<double?>(named, 'height');
+        final leadingDistribution = D4.getOptionalNamedArg<TextLeadingDistribution?>(named, 'leadingDistribution');
         final leading = D4.getOptionalNamedArg<double?>(named, 'leading');
+        final fontWeight = D4.getOptionalNamedArg<FontWeight?>(named, 'fontWeight');
+        final fontStyle = D4.getOptionalNamedArg<FontStyle?>(named, 'fontStyle');
         final forceStrutHeight = D4.getOptionalNamedArg<bool?>(named, 'forceStrutHeight');
         final debugLabel = D4.getOptionalNamedArg<String?>(named, 'debugLabel');
         final package = D4.getOptionalNamedArg<String?>(named, 'package');
-        if (!named.containsKey('leadingDistribution') && !named.containsKey('fontWeight') && !named.containsKey('fontStyle')) {
-          return $flutter_49.StrutStyle.fromTextStyle(textStyle, fontFamily: fontFamily, fontFamilyFallback: fontFamilyFallback, fontSize: fontSize, height: height, leading: leading, forceStrutHeight: forceStrutHeight, debugLabel: debugLabel, package: package);
-        }
-        if (named.containsKey('leadingDistribution') && !named.containsKey('fontWeight') && !named.containsKey('fontStyle')) {
-          final leadingDistribution = D4.getRequiredNamedArg<dynamic>(named, 'leadingDistribution', 'StrutStyle');
-          return $flutter_49.StrutStyle.fromTextStyle(textStyle, fontFamily: fontFamily, fontFamilyFallback: fontFamilyFallback, fontSize: fontSize, height: height, leading: leading, forceStrutHeight: forceStrutHeight, debugLabel: debugLabel, package: package, leadingDistribution: leadingDistribution);
-        }
-        if (!named.containsKey('leadingDistribution') && named.containsKey('fontWeight') && !named.containsKey('fontStyle')) {
-          final fontWeight = D4.getRequiredNamedArg<dynamic>(named, 'fontWeight', 'StrutStyle');
-          return $flutter_49.StrutStyle.fromTextStyle(textStyle, fontFamily: fontFamily, fontFamilyFallback: fontFamilyFallback, fontSize: fontSize, height: height, leading: leading, forceStrutHeight: forceStrutHeight, debugLabel: debugLabel, package: package, fontWeight: fontWeight);
-        }
-        if (named.containsKey('leadingDistribution') && named.containsKey('fontWeight') && !named.containsKey('fontStyle')) {
-          final leadingDistribution = D4.getRequiredNamedArg<dynamic>(named, 'leadingDistribution', 'StrutStyle');
-          final fontWeight = D4.getRequiredNamedArg<dynamic>(named, 'fontWeight', 'StrutStyle');
-          return $flutter_49.StrutStyle.fromTextStyle(textStyle, fontFamily: fontFamily, fontFamilyFallback: fontFamilyFallback, fontSize: fontSize, height: height, leading: leading, forceStrutHeight: forceStrutHeight, debugLabel: debugLabel, package: package, leadingDistribution: leadingDistribution, fontWeight: fontWeight);
-        }
-        if (!named.containsKey('leadingDistribution') && !named.containsKey('fontWeight') && named.containsKey('fontStyle')) {
-          final fontStyle = D4.getRequiredNamedArg<dynamic>(named, 'fontStyle', 'StrutStyle');
-          return $flutter_49.StrutStyle.fromTextStyle(textStyle, fontFamily: fontFamily, fontFamilyFallback: fontFamilyFallback, fontSize: fontSize, height: height, leading: leading, forceStrutHeight: forceStrutHeight, debugLabel: debugLabel, package: package, fontStyle: fontStyle);
-        }
-        if (named.containsKey('leadingDistribution') && !named.containsKey('fontWeight') && named.containsKey('fontStyle')) {
-          final leadingDistribution = D4.getRequiredNamedArg<dynamic>(named, 'leadingDistribution', 'StrutStyle');
-          final fontStyle = D4.getRequiredNamedArg<dynamic>(named, 'fontStyle', 'StrutStyle');
-          return $flutter_49.StrutStyle.fromTextStyle(textStyle, fontFamily: fontFamily, fontFamilyFallback: fontFamilyFallback, fontSize: fontSize, height: height, leading: leading, forceStrutHeight: forceStrutHeight, debugLabel: debugLabel, package: package, leadingDistribution: leadingDistribution, fontStyle: fontStyle);
-        }
-        if (!named.containsKey('leadingDistribution') && named.containsKey('fontWeight') && named.containsKey('fontStyle')) {
-          final fontWeight = D4.getRequiredNamedArg<dynamic>(named, 'fontWeight', 'StrutStyle');
-          final fontStyle = D4.getRequiredNamedArg<dynamic>(named, 'fontStyle', 'StrutStyle');
-          return $flutter_49.StrutStyle.fromTextStyle(textStyle, fontFamily: fontFamily, fontFamilyFallback: fontFamilyFallback, fontSize: fontSize, height: height, leading: leading, forceStrutHeight: forceStrutHeight, debugLabel: debugLabel, package: package, fontWeight: fontWeight, fontStyle: fontStyle);
-        }
-        if (named.containsKey('leadingDistribution') && named.containsKey('fontWeight') && named.containsKey('fontStyle')) {
-          final leadingDistribution = D4.getRequiredNamedArg<dynamic>(named, 'leadingDistribution', 'StrutStyle');
-          final fontWeight = D4.getRequiredNamedArg<dynamic>(named, 'fontWeight', 'StrutStyle');
-          final fontStyle = D4.getRequiredNamedArg<dynamic>(named, 'fontStyle', 'StrutStyle');
-          return $flutter_49.StrutStyle.fromTextStyle(textStyle, fontFamily: fontFamily, fontFamilyFallback: fontFamilyFallback, fontSize: fontSize, height: height, leading: leading, forceStrutHeight: forceStrutHeight, debugLabel: debugLabel, package: package, leadingDistribution: leadingDistribution, fontWeight: fontWeight, fontStyle: fontStyle);
-        }
-        throw StateError('Unreachable: all named parameter combinations should be covered');
+        return $flutter_49.StrutStyle.fromTextStyle(textStyle, fontFamily: fontFamily, fontFamilyFallback: fontFamilyFallback, fontSize: fontSize, height: height, leadingDistribution: leadingDistribution, leading: leading, fontWeight: fontWeight, fontStyle: fontStyle, forceStrutHeight: forceStrutHeight, debugLabel: debugLabel, package: package);
       },
     },
     getters: {
@@ -12725,8 +11659,8 @@ BridgedClass _createStrutStyleBridge() {
       'disabled': (visitor) => $flutter_49.StrutStyle.disabled,
     },
     constructorSignatures: {
-      '': 'const StrutStyle({String? fontFamily, List<String>? fontFamilyFallback, double? fontSize, double? height, InvalidType leadingDistribution, double? leading, InvalidType fontWeight, InvalidType fontStyle, bool? forceStrutHeight, String? debugLabel, String? package})',
-      'fromTextStyle': 'StrutStyle.fromTextStyle(TextStyle textStyle, {String? fontFamily, List<String>? fontFamilyFallback, double? fontSize, double? height, InvalidType leadingDistribution, double? leading, InvalidType fontWeight, InvalidType fontStyle, bool? forceStrutHeight, String? debugLabel, String? package})',
+      '': 'const StrutStyle({String? fontFamily, List<String>? fontFamilyFallback, double? fontSize, double? height, TextLeadingDistribution? leadingDistribution, double? leading, FontWeight? fontWeight, FontStyle? fontStyle, bool? forceStrutHeight, String? debugLabel, String? package})',
+      'fromTextStyle': 'StrutStyle.fromTextStyle(TextStyle textStyle, {String? fontFamily, List<String>? fontFamilyFallback, double? fontSize, double? height, TextLeadingDistribution? leadingDistribution, double? leading, FontWeight? fontWeight, FontStyle? fontStyle, bool? forceStrutHeight, String? debugLabel, String? package})',
     },
     methodSignatures: {
       'compareTo': 'RenderComparison compareTo(StrutStyle other)',
@@ -12741,9 +11675,9 @@ BridgedClass _createStrutStyleBridge() {
       'fontFamily': 'String? get fontFamily',
       'fontSize': 'double? get fontSize',
       'height': 'double? get height',
-      'leadingDistribution': 'InvalidType get leadingDistribution',
-      'fontWeight': 'InvalidType get fontWeight',
-      'fontStyle': 'InvalidType get fontStyle',
+      'leadingDistribution': 'TextLeadingDistribution? get leadingDistribution',
+      'fontWeight': 'FontWeight? get fontWeight',
+      'fontStyle': 'FontStyle? get fontStyle',
       'leading': 'double? get leading',
       'forceStrutHeight': 'bool? get forceStrutHeight',
       'debugLabel': 'String? get debugLabel',
@@ -12765,34 +11699,23 @@ BridgedClass _createTextSelectionBridge() {
     nativeType: $flutter_64.TextSelection,
     name: 'TextSelection',
     isAssignable: (v) => v is $flutter_64.TextSelection,
+    hierarchyDepth: 1,
     constructors: {
       '': (visitor, positional, named) {
         final baseOffset = D4.getRequiredNamedArg<int>(named, 'baseOffset', 'TextSelection');
         final extentOffset = D4.getRequiredNamedArg<int>(named, 'extentOffset', 'TextSelection');
+        final affinity = D4.getNamedArgWithDefault<TextAffinity>(named, 'affinity', $dart_ui.TextAffinity.downstream);
         final isDirectional = D4.getNamedArgWithDefault<bool>(named, 'isDirectional', false);
-        if (!named.containsKey('affinity')) {
-          return $flutter_64.TextSelection(baseOffset: baseOffset, extentOffset: extentOffset, isDirectional: isDirectional);
-        }
-        if (named.containsKey('affinity')) {
-          final affinity = D4.getRequiredNamedArg<dynamic>(named, 'affinity', 'TextSelection');
-          return $flutter_64.TextSelection(baseOffset: baseOffset, extentOffset: extentOffset, isDirectional: isDirectional, affinity: affinity);
-        }
-        throw StateError('Unreachable: all named parameter combinations should be covered');
+        return $flutter_64.TextSelection(baseOffset: baseOffset, extentOffset: extentOffset, affinity: affinity, isDirectional: isDirectional);
       },
       'collapsed': (visitor, positional, named) {
         final offset = D4.getRequiredNamedArg<int>(named, 'offset', 'TextSelection');
-        if (!named.containsKey('affinity')) {
-          return $flutter_64.TextSelection.collapsed(offset: offset);
-        }
-        if (named.containsKey('affinity')) {
-          final affinity = D4.getRequiredNamedArg<dynamic>(named, 'affinity', 'TextSelection');
-          return $flutter_64.TextSelection.collapsed(offset: offset, affinity: affinity);
-        }
-        throw StateError('Unreachable: all named parameter combinations should be covered');
+        final affinity = D4.getNamedArgWithDefault<TextAffinity>(named, 'affinity', $dart_ui.TextAffinity.downstream);
+        return $flutter_64.TextSelection.collapsed(offset: offset, affinity: affinity);
       },
       'fromPosition': (visitor, positional, named) {
         D4.requireMinArgs(positional, 1, 'TextSelection');
-        final position = D4.getRequiredArg<dynamic>(positional, 0, 'position', 'TextSelection');
+        final position = D4.getRequiredArg<TextPosition>(positional, 0, 'position', 'TextSelection');
         return $flutter_64.TextSelection.fromPosition(position);
       },
     },
@@ -12804,6 +11727,11 @@ BridgedClass _createTextSelectionBridge() {
       'base': (visitor, target) => D4.validateTarget<$flutter_64.TextSelection>(target, 'TextSelection').base,
       'extent': (visitor, target) => D4.validateTarget<$flutter_64.TextSelection>(target, 'TextSelection').extent,
       'hashCode': (visitor, target) => D4.validateTarget<$flutter_64.TextSelection>(target, 'TextSelection').hashCode,
+      'start': (visitor, target) => D4.validateTarget<$flutter_64.TextSelection>(target, 'TextSelection').start,
+      'end': (visitor, target) => D4.validateTarget<$flutter_64.TextSelection>(target, 'TextSelection').end,
+      'isValid': (visitor, target) => D4.validateTarget<$flutter_64.TextSelection>(target, 'TextSelection').isValid,
+      'isCollapsed': (visitor, target) => D4.validateTarget<$flutter_64.TextSelection>(target, 'TextSelection').isCollapsed,
+      'isNormalized': (visitor, target) => D4.validateTarget<$flutter_64.TextSelection>(target, 'TextSelection').isNormalized,
     },
     methods: {
       'toString': (visitor, target, positional, named, typeArgs) {
@@ -12814,28 +11742,40 @@ BridgedClass _createTextSelectionBridge() {
         final t = D4.validateTarget<$flutter_64.TextSelection>(target, 'TextSelection');
         final baseOffset = D4.getOptionalNamedArg<int?>(named, 'baseOffset');
         final extentOffset = D4.getOptionalNamedArg<int?>(named, 'extentOffset');
+        final affinity = D4.getOptionalNamedArg<TextAffinity?>(named, 'affinity');
         final isDirectional = D4.getOptionalNamedArg<bool?>(named, 'isDirectional');
-        if (!named.containsKey('affinity')) {
-          return t.copyWith(baseOffset: baseOffset, extentOffset: extentOffset, isDirectional: isDirectional);
-        }
-        if (named.containsKey('affinity')) {
-          final affinity = D4.getRequiredNamedArg<dynamic>(named, 'affinity', 'copyWith');
-          return t.copyWith(baseOffset: baseOffset, extentOffset: extentOffset, isDirectional: isDirectional, affinity: affinity);
-        }
-        throw StateError('Unreachable: all named parameter combinations should be covered');
+        return t.copyWith(baseOffset: baseOffset, extentOffset: extentOffset, affinity: affinity, isDirectional: isDirectional);
       },
       'expandTo': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_64.TextSelection>(target, 'TextSelection');
         D4.requireMinArgs(positional, 1, 'expandTo');
-        final position = D4.getRequiredArg<dynamic>(positional, 0, 'position', 'expandTo');
+        final position = D4.getRequiredArg<TextPosition>(positional, 0, 'position', 'expandTo');
         final extentAtIndex = D4.getOptionalArgWithDefault<bool>(positional, 1, 'extentAtIndex', false);
         return t.expandTo(position, extentAtIndex);
       },
       'extendTo': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_64.TextSelection>(target, 'TextSelection');
         D4.requireMinArgs(positional, 1, 'extendTo');
-        final position = D4.getRequiredArg<dynamic>(positional, 0, 'position', 'extendTo');
+        final position = D4.getRequiredArg<TextPosition>(positional, 0, 'position', 'extendTo');
         return t.extendTo(position);
+      },
+      'textBefore': (visitor, target, positional, named, typeArgs) {
+        final t = D4.validateTarget<$flutter_64.TextSelection>(target, 'TextSelection');
+        D4.requireMinArgs(positional, 1, 'textBefore');
+        final text = D4.getRequiredArg<String>(positional, 0, 'text', 'textBefore');
+        return t.textBefore(text);
+      },
+      'textAfter': (visitor, target, positional, named, typeArgs) {
+        final t = D4.validateTarget<$flutter_64.TextSelection>(target, 'TextSelection');
+        D4.requireMinArgs(positional, 1, 'textAfter');
+        final text = D4.getRequiredArg<String>(positional, 0, 'text', 'textAfter');
+        return t.textAfter(text);
+      },
+      'textInside': (visitor, target, positional, named, typeArgs) {
+        final t = D4.validateTarget<$flutter_64.TextSelection>(target, 'TextSelection');
+        D4.requireMinArgs(positional, 1, 'textInside');
+        final text = D4.getRequiredArg<String>(positional, 0, 'text', 'textInside');
+        return t.textInside(text);
       },
       '==': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_64.TextSelection>(target, 'TextSelection');
@@ -12846,24 +11786,32 @@ BridgedClass _createTextSelectionBridge() {
       },
     },
     constructorSignatures: {
-      '': 'const TextSelection({required int baseOffset, required int extentOffset, InvalidType affinity = TextAffinity.downstream, bool isDirectional = false})',
-      'collapsed': 'const TextSelection.collapsed({required int offset, InvalidType affinity = TextAffinity.downstream})',
-      'fromPosition': 'TextSelection.fromPosition(InvalidType position)',
+      '': 'const TextSelection({required int baseOffset, required int extentOffset, TextAffinity affinity = TextAffinity.downstream, bool isDirectional = false})',
+      'collapsed': 'const TextSelection.collapsed({required int offset, TextAffinity affinity = TextAffinity.downstream})',
+      'fromPosition': 'TextSelection.fromPosition(TextPosition position)',
     },
     methodSignatures: {
       'toString': 'String toString()',
-      'copyWith': 'TextSelection copyWith({int? baseOffset, int? extentOffset, InvalidType affinity, bool? isDirectional})',
-      'expandTo': 'TextSelection expandTo(InvalidType position, [bool extentAtIndex = false])',
-      'extendTo': 'TextSelection extendTo(InvalidType position)',
+      'copyWith': 'TextSelection copyWith({int? baseOffset, int? extentOffset, TextAffinity? affinity, bool? isDirectional})',
+      'expandTo': 'TextSelection expandTo(TextPosition position, [bool extentAtIndex = false])',
+      'extendTo': 'TextSelection extendTo(TextPosition position)',
+      'textBefore': 'String textBefore(String text)',
+      'textAfter': 'String textAfter(String text)',
+      'textInside': 'String textInside(String text)',
     },
     getterSignatures: {
       'baseOffset': 'int get baseOffset',
       'extentOffset': 'int get extentOffset',
-      'affinity': 'InvalidType get affinity',
+      'affinity': 'TextAffinity get affinity',
       'isDirectional': 'bool get isDirectional',
-      'base': 'InvalidType get base',
-      'extent': 'InvalidType get extent',
+      'base': 'TextPosition get base',
+      'extent': 'TextPosition get extent',
       'hashCode': 'int get hashCode',
+      'start': 'int get start',
+      'end': 'int get end',
+      'isValid': 'bool get isValid',
+      'isCollapsed': 'bool get isCollapsed',
+      'isNormalized': 'bool get isNormalized',
     },
   );
 }
@@ -12879,17 +11827,11 @@ BridgedClass _createPlaceholderDimensionsBridge() {
     isAssignable: (v) => v is $flutter_50.PlaceholderDimensions,
     constructors: {
       '': (visitor, positional, named) {
-        final size = D4.getRequiredNamedArg<dynamic>(named, 'size', 'PlaceholderDimensions');
-        final alignment = D4.getRequiredNamedArg<dynamic>(named, 'alignment', 'PlaceholderDimensions');
+        final size = D4.getRequiredNamedArg<Size>(named, 'size', 'PlaceholderDimensions');
+        final alignment = D4.getRequiredNamedArg<PlaceholderAlignment>(named, 'alignment', 'PlaceholderDimensions');
+        final baseline = D4.getOptionalNamedArg<TextBaseline?>(named, 'baseline');
         final baselineOffset = D4.getOptionalNamedArg<double?>(named, 'baselineOffset');
-        if (!named.containsKey('baseline')) {
-          return $flutter_50.PlaceholderDimensions(size: size, alignment: alignment, baselineOffset: baselineOffset);
-        }
-        if (named.containsKey('baseline')) {
-          final baseline = D4.getRequiredNamedArg<dynamic>(named, 'baseline', 'PlaceholderDimensions');
-          return $flutter_50.PlaceholderDimensions(size: size, alignment: alignment, baselineOffset: baselineOffset, baseline: baseline);
-        }
-        throw StateError('Unreachable: all named parameter combinations should be covered');
+        return $flutter_50.PlaceholderDimensions(size: size, alignment: alignment, baseline: baseline, baselineOffset: baselineOffset);
       },
     },
     getters: {
@@ -12916,16 +11858,16 @@ BridgedClass _createPlaceholderDimensionsBridge() {
       'empty': (visitor) => $flutter_50.PlaceholderDimensions.empty,
     },
     constructorSignatures: {
-      '': 'const PlaceholderDimensions({required InvalidType size, required InvalidType alignment, InvalidType baseline, double? baselineOffset})',
+      '': 'const PlaceholderDimensions({required Size size, required PlaceholderAlignment alignment, TextBaseline? baseline, double? baselineOffset})',
     },
     methodSignatures: {
       'toString': 'String toString()',
     },
     getterSignatures: {
-      'size': 'InvalidType get size',
-      'alignment': 'InvalidType get alignment',
+      'size': 'Size get size',
+      'alignment': 'PlaceholderAlignment get alignment',
       'baselineOffset': 'double? get baselineOffset',
-      'baseline': 'InvalidType get baseline',
+      'baseline': 'TextBaseline? get baseline',
       'hashCode': 'int get hashCode',
     },
     staticGetterSignatures: {
@@ -12970,7 +11912,7 @@ BridgedClass _createWordBoundaryBridge() {
       },
     },
     methodSignatures: {
-      'getTextBoundaryAt': 'InvalidType getTextBoundaryAt(int position)',
+      'getTextBoundaryAt': 'TextRange getTextBoundaryAt(int position)',
       'getLeadingTextBoundaryAt': 'int? getLeadingTextBoundaryAt(int position)',
       'getTrailingTextBoundaryAt': 'int? getTrailingTextBoundaryAt(int position)',
     },
@@ -12992,186 +11934,21 @@ BridgedClass _createTextPainterBridge() {
     constructors: {
       '': (visitor, positional, named) {
         final text = D4.getOptionalNamedArg<$flutter_37.InlineSpan?>(named, 'text');
+        final textAlign = D4.getNamedArgWithDefault<TextAlign>(named, 'textAlign', $dart_ui.TextAlign.start);
+        final textDirection = D4.getOptionalNamedArg<TextDirection?>(named, 'textDirection');
         final textScaleFactor = D4.getNamedArgWithDefault<double>(named, 'textScaleFactor', 1.0);
         final maxLines = D4.getOptionalNamedArg<int?>(named, 'maxLines');
         final ellipsis = D4.getOptionalNamedArg<String?>(named, 'ellipsis');
+        final locale = D4.getOptionalNamedArg<Locale?>(named, 'locale');
         final strutStyle = D4.getOptionalNamedArg<$flutter_49.StrutStyle?>(named, 'strutStyle');
         final textWidthBasis = D4.getNamedArgWithDefault<$flutter_50.TextWidthBasis>(named, 'textWidthBasis', $flutter_50.TextWidthBasis.parent);
-        if (!named.containsKey('textAlign') && !named.containsKey('textDirection') && !named.containsKey('textScaler') && !named.containsKey('locale') && !named.containsKey('textHeightBehavior')) {
-          return $flutter_50.TextPainter(text: text, textScaleFactor: textScaleFactor, maxLines: maxLines, ellipsis: ellipsis, strutStyle: strutStyle, textWidthBasis: textWidthBasis);
+        final textHeightBehavior = D4.getOptionalNamedArg<TextHeightBehavior?>(named, 'textHeightBehavior');
+        if (!named.containsKey('textScaler')) {
+          return $flutter_50.TextPainter(text: text, textAlign: textAlign, textDirection: textDirection, textScaleFactor: textScaleFactor, maxLines: maxLines, ellipsis: ellipsis, locale: locale, strutStyle: strutStyle, textWidthBasis: textWidthBasis, textHeightBehavior: textHeightBehavior);
         }
-        if (named.containsKey('textAlign') && !named.containsKey('textDirection') && !named.containsKey('textScaler') && !named.containsKey('locale') && !named.containsKey('textHeightBehavior')) {
-          final textAlign = D4.getRequiredNamedArg<dynamic>(named, 'textAlign', 'TextPainter');
-          return $flutter_50.TextPainter(text: text, textScaleFactor: textScaleFactor, maxLines: maxLines, ellipsis: ellipsis, strutStyle: strutStyle, textWidthBasis: textWidthBasis, textAlign: textAlign);
-        }
-        if (!named.containsKey('textAlign') && named.containsKey('textDirection') && !named.containsKey('textScaler') && !named.containsKey('locale') && !named.containsKey('textHeightBehavior')) {
-          final textDirection = D4.getRequiredNamedArg<dynamic>(named, 'textDirection', 'TextPainter');
-          return $flutter_50.TextPainter(text: text, textScaleFactor: textScaleFactor, maxLines: maxLines, ellipsis: ellipsis, strutStyle: strutStyle, textWidthBasis: textWidthBasis, textDirection: textDirection);
-        }
-        if (named.containsKey('textAlign') && named.containsKey('textDirection') && !named.containsKey('textScaler') && !named.containsKey('locale') && !named.containsKey('textHeightBehavior')) {
-          final textAlign = D4.getRequiredNamedArg<dynamic>(named, 'textAlign', 'TextPainter');
-          final textDirection = D4.getRequiredNamedArg<dynamic>(named, 'textDirection', 'TextPainter');
-          return $flutter_50.TextPainter(text: text, textScaleFactor: textScaleFactor, maxLines: maxLines, ellipsis: ellipsis, strutStyle: strutStyle, textWidthBasis: textWidthBasis, textAlign: textAlign, textDirection: textDirection);
-        }
-        if (!named.containsKey('textAlign') && !named.containsKey('textDirection') && named.containsKey('textScaler') && !named.containsKey('locale') && !named.containsKey('textHeightBehavior')) {
+        if (named.containsKey('textScaler')) {
           final textScaler = D4.getRequiredNamedArg<$flutter_51.TextScaler>(named, 'textScaler', 'TextPainter');
-          return $flutter_50.TextPainter(text: text, textScaleFactor: textScaleFactor, maxLines: maxLines, ellipsis: ellipsis, strutStyle: strutStyle, textWidthBasis: textWidthBasis, textScaler: textScaler);
-        }
-        if (named.containsKey('textAlign') && !named.containsKey('textDirection') && named.containsKey('textScaler') && !named.containsKey('locale') && !named.containsKey('textHeightBehavior')) {
-          final textAlign = D4.getRequiredNamedArg<dynamic>(named, 'textAlign', 'TextPainter');
-          final textScaler = D4.getRequiredNamedArg<$flutter_51.TextScaler>(named, 'textScaler', 'TextPainter');
-          return $flutter_50.TextPainter(text: text, textScaleFactor: textScaleFactor, maxLines: maxLines, ellipsis: ellipsis, strutStyle: strutStyle, textWidthBasis: textWidthBasis, textAlign: textAlign, textScaler: textScaler);
-        }
-        if (!named.containsKey('textAlign') && named.containsKey('textDirection') && named.containsKey('textScaler') && !named.containsKey('locale') && !named.containsKey('textHeightBehavior')) {
-          final textDirection = D4.getRequiredNamedArg<dynamic>(named, 'textDirection', 'TextPainter');
-          final textScaler = D4.getRequiredNamedArg<$flutter_51.TextScaler>(named, 'textScaler', 'TextPainter');
-          return $flutter_50.TextPainter(text: text, textScaleFactor: textScaleFactor, maxLines: maxLines, ellipsis: ellipsis, strutStyle: strutStyle, textWidthBasis: textWidthBasis, textDirection: textDirection, textScaler: textScaler);
-        }
-        if (named.containsKey('textAlign') && named.containsKey('textDirection') && named.containsKey('textScaler') && !named.containsKey('locale') && !named.containsKey('textHeightBehavior')) {
-          final textAlign = D4.getRequiredNamedArg<dynamic>(named, 'textAlign', 'TextPainter');
-          final textDirection = D4.getRequiredNamedArg<dynamic>(named, 'textDirection', 'TextPainter');
-          final textScaler = D4.getRequiredNamedArg<$flutter_51.TextScaler>(named, 'textScaler', 'TextPainter');
-          return $flutter_50.TextPainter(text: text, textScaleFactor: textScaleFactor, maxLines: maxLines, ellipsis: ellipsis, strutStyle: strutStyle, textWidthBasis: textWidthBasis, textAlign: textAlign, textDirection: textDirection, textScaler: textScaler);
-        }
-        if (!named.containsKey('textAlign') && !named.containsKey('textDirection') && !named.containsKey('textScaler') && named.containsKey('locale') && !named.containsKey('textHeightBehavior')) {
-          final locale = D4.getRequiredNamedArg<dynamic>(named, 'locale', 'TextPainter');
-          return $flutter_50.TextPainter(text: text, textScaleFactor: textScaleFactor, maxLines: maxLines, ellipsis: ellipsis, strutStyle: strutStyle, textWidthBasis: textWidthBasis, locale: locale);
-        }
-        if (named.containsKey('textAlign') && !named.containsKey('textDirection') && !named.containsKey('textScaler') && named.containsKey('locale') && !named.containsKey('textHeightBehavior')) {
-          final textAlign = D4.getRequiredNamedArg<dynamic>(named, 'textAlign', 'TextPainter');
-          final locale = D4.getRequiredNamedArg<dynamic>(named, 'locale', 'TextPainter');
-          return $flutter_50.TextPainter(text: text, textScaleFactor: textScaleFactor, maxLines: maxLines, ellipsis: ellipsis, strutStyle: strutStyle, textWidthBasis: textWidthBasis, textAlign: textAlign, locale: locale);
-        }
-        if (!named.containsKey('textAlign') && named.containsKey('textDirection') && !named.containsKey('textScaler') && named.containsKey('locale') && !named.containsKey('textHeightBehavior')) {
-          final textDirection = D4.getRequiredNamedArg<dynamic>(named, 'textDirection', 'TextPainter');
-          final locale = D4.getRequiredNamedArg<dynamic>(named, 'locale', 'TextPainter');
-          return $flutter_50.TextPainter(text: text, textScaleFactor: textScaleFactor, maxLines: maxLines, ellipsis: ellipsis, strutStyle: strutStyle, textWidthBasis: textWidthBasis, textDirection: textDirection, locale: locale);
-        }
-        if (named.containsKey('textAlign') && named.containsKey('textDirection') && !named.containsKey('textScaler') && named.containsKey('locale') && !named.containsKey('textHeightBehavior')) {
-          final textAlign = D4.getRequiredNamedArg<dynamic>(named, 'textAlign', 'TextPainter');
-          final textDirection = D4.getRequiredNamedArg<dynamic>(named, 'textDirection', 'TextPainter');
-          final locale = D4.getRequiredNamedArg<dynamic>(named, 'locale', 'TextPainter');
-          return $flutter_50.TextPainter(text: text, textScaleFactor: textScaleFactor, maxLines: maxLines, ellipsis: ellipsis, strutStyle: strutStyle, textWidthBasis: textWidthBasis, textAlign: textAlign, textDirection: textDirection, locale: locale);
-        }
-        if (!named.containsKey('textAlign') && !named.containsKey('textDirection') && named.containsKey('textScaler') && named.containsKey('locale') && !named.containsKey('textHeightBehavior')) {
-          final textScaler = D4.getRequiredNamedArg<$flutter_51.TextScaler>(named, 'textScaler', 'TextPainter');
-          final locale = D4.getRequiredNamedArg<dynamic>(named, 'locale', 'TextPainter');
-          return $flutter_50.TextPainter(text: text, textScaleFactor: textScaleFactor, maxLines: maxLines, ellipsis: ellipsis, strutStyle: strutStyle, textWidthBasis: textWidthBasis, textScaler: textScaler, locale: locale);
-        }
-        if (named.containsKey('textAlign') && !named.containsKey('textDirection') && named.containsKey('textScaler') && named.containsKey('locale') && !named.containsKey('textHeightBehavior')) {
-          final textAlign = D4.getRequiredNamedArg<dynamic>(named, 'textAlign', 'TextPainter');
-          final textScaler = D4.getRequiredNamedArg<$flutter_51.TextScaler>(named, 'textScaler', 'TextPainter');
-          final locale = D4.getRequiredNamedArg<dynamic>(named, 'locale', 'TextPainter');
-          return $flutter_50.TextPainter(text: text, textScaleFactor: textScaleFactor, maxLines: maxLines, ellipsis: ellipsis, strutStyle: strutStyle, textWidthBasis: textWidthBasis, textAlign: textAlign, textScaler: textScaler, locale: locale);
-        }
-        if (!named.containsKey('textAlign') && named.containsKey('textDirection') && named.containsKey('textScaler') && named.containsKey('locale') && !named.containsKey('textHeightBehavior')) {
-          final textDirection = D4.getRequiredNamedArg<dynamic>(named, 'textDirection', 'TextPainter');
-          final textScaler = D4.getRequiredNamedArg<$flutter_51.TextScaler>(named, 'textScaler', 'TextPainter');
-          final locale = D4.getRequiredNamedArg<dynamic>(named, 'locale', 'TextPainter');
-          return $flutter_50.TextPainter(text: text, textScaleFactor: textScaleFactor, maxLines: maxLines, ellipsis: ellipsis, strutStyle: strutStyle, textWidthBasis: textWidthBasis, textDirection: textDirection, textScaler: textScaler, locale: locale);
-        }
-        if (named.containsKey('textAlign') && named.containsKey('textDirection') && named.containsKey('textScaler') && named.containsKey('locale') && !named.containsKey('textHeightBehavior')) {
-          final textAlign = D4.getRequiredNamedArg<dynamic>(named, 'textAlign', 'TextPainter');
-          final textDirection = D4.getRequiredNamedArg<dynamic>(named, 'textDirection', 'TextPainter');
-          final textScaler = D4.getRequiredNamedArg<$flutter_51.TextScaler>(named, 'textScaler', 'TextPainter');
-          final locale = D4.getRequiredNamedArg<dynamic>(named, 'locale', 'TextPainter');
-          return $flutter_50.TextPainter(text: text, textScaleFactor: textScaleFactor, maxLines: maxLines, ellipsis: ellipsis, strutStyle: strutStyle, textWidthBasis: textWidthBasis, textAlign: textAlign, textDirection: textDirection, textScaler: textScaler, locale: locale);
-        }
-        if (!named.containsKey('textAlign') && !named.containsKey('textDirection') && !named.containsKey('textScaler') && !named.containsKey('locale') && named.containsKey('textHeightBehavior')) {
-          final textHeightBehavior = D4.getRequiredNamedArg<dynamic>(named, 'textHeightBehavior', 'TextPainter');
-          return $flutter_50.TextPainter(text: text, textScaleFactor: textScaleFactor, maxLines: maxLines, ellipsis: ellipsis, strutStyle: strutStyle, textWidthBasis: textWidthBasis, textHeightBehavior: textHeightBehavior);
-        }
-        if (named.containsKey('textAlign') && !named.containsKey('textDirection') && !named.containsKey('textScaler') && !named.containsKey('locale') && named.containsKey('textHeightBehavior')) {
-          final textAlign = D4.getRequiredNamedArg<dynamic>(named, 'textAlign', 'TextPainter');
-          final textHeightBehavior = D4.getRequiredNamedArg<dynamic>(named, 'textHeightBehavior', 'TextPainter');
-          return $flutter_50.TextPainter(text: text, textScaleFactor: textScaleFactor, maxLines: maxLines, ellipsis: ellipsis, strutStyle: strutStyle, textWidthBasis: textWidthBasis, textAlign: textAlign, textHeightBehavior: textHeightBehavior);
-        }
-        if (!named.containsKey('textAlign') && named.containsKey('textDirection') && !named.containsKey('textScaler') && !named.containsKey('locale') && named.containsKey('textHeightBehavior')) {
-          final textDirection = D4.getRequiredNamedArg<dynamic>(named, 'textDirection', 'TextPainter');
-          final textHeightBehavior = D4.getRequiredNamedArg<dynamic>(named, 'textHeightBehavior', 'TextPainter');
-          return $flutter_50.TextPainter(text: text, textScaleFactor: textScaleFactor, maxLines: maxLines, ellipsis: ellipsis, strutStyle: strutStyle, textWidthBasis: textWidthBasis, textDirection: textDirection, textHeightBehavior: textHeightBehavior);
-        }
-        if (named.containsKey('textAlign') && named.containsKey('textDirection') && !named.containsKey('textScaler') && !named.containsKey('locale') && named.containsKey('textHeightBehavior')) {
-          final textAlign = D4.getRequiredNamedArg<dynamic>(named, 'textAlign', 'TextPainter');
-          final textDirection = D4.getRequiredNamedArg<dynamic>(named, 'textDirection', 'TextPainter');
-          final textHeightBehavior = D4.getRequiredNamedArg<dynamic>(named, 'textHeightBehavior', 'TextPainter');
-          return $flutter_50.TextPainter(text: text, textScaleFactor: textScaleFactor, maxLines: maxLines, ellipsis: ellipsis, strutStyle: strutStyle, textWidthBasis: textWidthBasis, textAlign: textAlign, textDirection: textDirection, textHeightBehavior: textHeightBehavior);
-        }
-        if (!named.containsKey('textAlign') && !named.containsKey('textDirection') && named.containsKey('textScaler') && !named.containsKey('locale') && named.containsKey('textHeightBehavior')) {
-          final textScaler = D4.getRequiredNamedArg<$flutter_51.TextScaler>(named, 'textScaler', 'TextPainter');
-          final textHeightBehavior = D4.getRequiredNamedArg<dynamic>(named, 'textHeightBehavior', 'TextPainter');
-          return $flutter_50.TextPainter(text: text, textScaleFactor: textScaleFactor, maxLines: maxLines, ellipsis: ellipsis, strutStyle: strutStyle, textWidthBasis: textWidthBasis, textScaler: textScaler, textHeightBehavior: textHeightBehavior);
-        }
-        if (named.containsKey('textAlign') && !named.containsKey('textDirection') && named.containsKey('textScaler') && !named.containsKey('locale') && named.containsKey('textHeightBehavior')) {
-          final textAlign = D4.getRequiredNamedArg<dynamic>(named, 'textAlign', 'TextPainter');
-          final textScaler = D4.getRequiredNamedArg<$flutter_51.TextScaler>(named, 'textScaler', 'TextPainter');
-          final textHeightBehavior = D4.getRequiredNamedArg<dynamic>(named, 'textHeightBehavior', 'TextPainter');
-          return $flutter_50.TextPainter(text: text, textScaleFactor: textScaleFactor, maxLines: maxLines, ellipsis: ellipsis, strutStyle: strutStyle, textWidthBasis: textWidthBasis, textAlign: textAlign, textScaler: textScaler, textHeightBehavior: textHeightBehavior);
-        }
-        if (!named.containsKey('textAlign') && named.containsKey('textDirection') && named.containsKey('textScaler') && !named.containsKey('locale') && named.containsKey('textHeightBehavior')) {
-          final textDirection = D4.getRequiredNamedArg<dynamic>(named, 'textDirection', 'TextPainter');
-          final textScaler = D4.getRequiredNamedArg<$flutter_51.TextScaler>(named, 'textScaler', 'TextPainter');
-          final textHeightBehavior = D4.getRequiredNamedArg<dynamic>(named, 'textHeightBehavior', 'TextPainter');
-          return $flutter_50.TextPainter(text: text, textScaleFactor: textScaleFactor, maxLines: maxLines, ellipsis: ellipsis, strutStyle: strutStyle, textWidthBasis: textWidthBasis, textDirection: textDirection, textScaler: textScaler, textHeightBehavior: textHeightBehavior);
-        }
-        if (named.containsKey('textAlign') && named.containsKey('textDirection') && named.containsKey('textScaler') && !named.containsKey('locale') && named.containsKey('textHeightBehavior')) {
-          final textAlign = D4.getRequiredNamedArg<dynamic>(named, 'textAlign', 'TextPainter');
-          final textDirection = D4.getRequiredNamedArg<dynamic>(named, 'textDirection', 'TextPainter');
-          final textScaler = D4.getRequiredNamedArg<$flutter_51.TextScaler>(named, 'textScaler', 'TextPainter');
-          final textHeightBehavior = D4.getRequiredNamedArg<dynamic>(named, 'textHeightBehavior', 'TextPainter');
-          return $flutter_50.TextPainter(text: text, textScaleFactor: textScaleFactor, maxLines: maxLines, ellipsis: ellipsis, strutStyle: strutStyle, textWidthBasis: textWidthBasis, textAlign: textAlign, textDirection: textDirection, textScaler: textScaler, textHeightBehavior: textHeightBehavior);
-        }
-        if (!named.containsKey('textAlign') && !named.containsKey('textDirection') && !named.containsKey('textScaler') && named.containsKey('locale') && named.containsKey('textHeightBehavior')) {
-          final locale = D4.getRequiredNamedArg<dynamic>(named, 'locale', 'TextPainter');
-          final textHeightBehavior = D4.getRequiredNamedArg<dynamic>(named, 'textHeightBehavior', 'TextPainter');
-          return $flutter_50.TextPainter(text: text, textScaleFactor: textScaleFactor, maxLines: maxLines, ellipsis: ellipsis, strutStyle: strutStyle, textWidthBasis: textWidthBasis, locale: locale, textHeightBehavior: textHeightBehavior);
-        }
-        if (named.containsKey('textAlign') && !named.containsKey('textDirection') && !named.containsKey('textScaler') && named.containsKey('locale') && named.containsKey('textHeightBehavior')) {
-          final textAlign = D4.getRequiredNamedArg<dynamic>(named, 'textAlign', 'TextPainter');
-          final locale = D4.getRequiredNamedArg<dynamic>(named, 'locale', 'TextPainter');
-          final textHeightBehavior = D4.getRequiredNamedArg<dynamic>(named, 'textHeightBehavior', 'TextPainter');
-          return $flutter_50.TextPainter(text: text, textScaleFactor: textScaleFactor, maxLines: maxLines, ellipsis: ellipsis, strutStyle: strutStyle, textWidthBasis: textWidthBasis, textAlign: textAlign, locale: locale, textHeightBehavior: textHeightBehavior);
-        }
-        if (!named.containsKey('textAlign') && named.containsKey('textDirection') && !named.containsKey('textScaler') && named.containsKey('locale') && named.containsKey('textHeightBehavior')) {
-          final textDirection = D4.getRequiredNamedArg<dynamic>(named, 'textDirection', 'TextPainter');
-          final locale = D4.getRequiredNamedArg<dynamic>(named, 'locale', 'TextPainter');
-          final textHeightBehavior = D4.getRequiredNamedArg<dynamic>(named, 'textHeightBehavior', 'TextPainter');
-          return $flutter_50.TextPainter(text: text, textScaleFactor: textScaleFactor, maxLines: maxLines, ellipsis: ellipsis, strutStyle: strutStyle, textWidthBasis: textWidthBasis, textDirection: textDirection, locale: locale, textHeightBehavior: textHeightBehavior);
-        }
-        if (named.containsKey('textAlign') && named.containsKey('textDirection') && !named.containsKey('textScaler') && named.containsKey('locale') && named.containsKey('textHeightBehavior')) {
-          final textAlign = D4.getRequiredNamedArg<dynamic>(named, 'textAlign', 'TextPainter');
-          final textDirection = D4.getRequiredNamedArg<dynamic>(named, 'textDirection', 'TextPainter');
-          final locale = D4.getRequiredNamedArg<dynamic>(named, 'locale', 'TextPainter');
-          final textHeightBehavior = D4.getRequiredNamedArg<dynamic>(named, 'textHeightBehavior', 'TextPainter');
-          return $flutter_50.TextPainter(text: text, textScaleFactor: textScaleFactor, maxLines: maxLines, ellipsis: ellipsis, strutStyle: strutStyle, textWidthBasis: textWidthBasis, textAlign: textAlign, textDirection: textDirection, locale: locale, textHeightBehavior: textHeightBehavior);
-        }
-        if (!named.containsKey('textAlign') && !named.containsKey('textDirection') && named.containsKey('textScaler') && named.containsKey('locale') && named.containsKey('textHeightBehavior')) {
-          final textScaler = D4.getRequiredNamedArg<$flutter_51.TextScaler>(named, 'textScaler', 'TextPainter');
-          final locale = D4.getRequiredNamedArg<dynamic>(named, 'locale', 'TextPainter');
-          final textHeightBehavior = D4.getRequiredNamedArg<dynamic>(named, 'textHeightBehavior', 'TextPainter');
-          return $flutter_50.TextPainter(text: text, textScaleFactor: textScaleFactor, maxLines: maxLines, ellipsis: ellipsis, strutStyle: strutStyle, textWidthBasis: textWidthBasis, textScaler: textScaler, locale: locale, textHeightBehavior: textHeightBehavior);
-        }
-        if (named.containsKey('textAlign') && !named.containsKey('textDirection') && named.containsKey('textScaler') && named.containsKey('locale') && named.containsKey('textHeightBehavior')) {
-          final textAlign = D4.getRequiredNamedArg<dynamic>(named, 'textAlign', 'TextPainter');
-          final textScaler = D4.getRequiredNamedArg<$flutter_51.TextScaler>(named, 'textScaler', 'TextPainter');
-          final locale = D4.getRequiredNamedArg<dynamic>(named, 'locale', 'TextPainter');
-          final textHeightBehavior = D4.getRequiredNamedArg<dynamic>(named, 'textHeightBehavior', 'TextPainter');
-          return $flutter_50.TextPainter(text: text, textScaleFactor: textScaleFactor, maxLines: maxLines, ellipsis: ellipsis, strutStyle: strutStyle, textWidthBasis: textWidthBasis, textAlign: textAlign, textScaler: textScaler, locale: locale, textHeightBehavior: textHeightBehavior);
-        }
-        if (!named.containsKey('textAlign') && named.containsKey('textDirection') && named.containsKey('textScaler') && named.containsKey('locale') && named.containsKey('textHeightBehavior')) {
-          final textDirection = D4.getRequiredNamedArg<dynamic>(named, 'textDirection', 'TextPainter');
-          final textScaler = D4.getRequiredNamedArg<$flutter_51.TextScaler>(named, 'textScaler', 'TextPainter');
-          final locale = D4.getRequiredNamedArg<dynamic>(named, 'locale', 'TextPainter');
-          final textHeightBehavior = D4.getRequiredNamedArg<dynamic>(named, 'textHeightBehavior', 'TextPainter');
-          return $flutter_50.TextPainter(text: text, textScaleFactor: textScaleFactor, maxLines: maxLines, ellipsis: ellipsis, strutStyle: strutStyle, textWidthBasis: textWidthBasis, textDirection: textDirection, textScaler: textScaler, locale: locale, textHeightBehavior: textHeightBehavior);
-        }
-        if (named.containsKey('textAlign') && named.containsKey('textDirection') && named.containsKey('textScaler') && named.containsKey('locale') && named.containsKey('textHeightBehavior')) {
-          final textAlign = D4.getRequiredNamedArg<dynamic>(named, 'textAlign', 'TextPainter');
-          final textDirection = D4.getRequiredNamedArg<dynamic>(named, 'textDirection', 'TextPainter');
-          final textScaler = D4.getRequiredNamedArg<$flutter_51.TextScaler>(named, 'textScaler', 'TextPainter');
-          final locale = D4.getRequiredNamedArg<dynamic>(named, 'locale', 'TextPainter');
-          final textHeightBehavior = D4.getRequiredNamedArg<dynamic>(named, 'textHeightBehavior', 'TextPainter');
-          return $flutter_50.TextPainter(text: text, textScaleFactor: textScaleFactor, maxLines: maxLines, ellipsis: ellipsis, strutStyle: strutStyle, textWidthBasis: textWidthBasis, textAlign: textAlign, textDirection: textDirection, textScaler: textScaler, locale: locale, textHeightBehavior: textHeightBehavior);
+          return $flutter_50.TextPainter(text: text, textAlign: textAlign, textDirection: textDirection, textScaleFactor: textScaleFactor, maxLines: maxLines, ellipsis: ellipsis, locale: locale, strutStyle: strutStyle, textWidthBasis: textWidthBasis, textHeightBehavior: textHeightBehavior, textScaler: textScaler);
         }
         throw StateError('Unreachable: all named parameter combinations should be covered');
       },
@@ -13207,9 +11984,9 @@ BridgedClass _createTextPainterBridge() {
       'text': (visitor, target, value) => 
         D4.validateTarget<$flutter_50.TextPainter>(target, 'TextPainter').text = D4.extractBridgedArgOrNull<$flutter_37.InlineSpan>(value, 'text'),
       'textAlign': (visitor, target, value) => 
-        D4.validateTarget<$flutter_50.TextPainter>(target, 'TextPainter').textAlign = value as dynamic,
+        D4.validateTarget<$flutter_50.TextPainter>(target, 'TextPainter').textAlign = D4.extractBridgedArg<TextAlign>(value, 'textAlign'),
       'textDirection': (visitor, target, value) => 
-        D4.validateTarget<$flutter_50.TextPainter>(target, 'TextPainter').textDirection = value as dynamic,
+        D4.validateTarget<$flutter_50.TextPainter>(target, 'TextPainter').textDirection = D4.extractBridgedArgOrNull<TextDirection>(value, 'textDirection'),
       'textScaleFactor': (visitor, target, value) => 
         D4.validateTarget<$flutter_50.TextPainter>(target, 'TextPainter').textScaleFactor = D4.extractBridgedArg<double>(value, 'textScaleFactor'),
       'textScaler': (visitor, target, value) => 
@@ -13217,7 +11994,7 @@ BridgedClass _createTextPainterBridge() {
       'ellipsis': (visitor, target, value) => 
         D4.validateTarget<$flutter_50.TextPainter>(target, 'TextPainter').ellipsis = D4.extractBridgedArgOrNull<String>(value, 'ellipsis'),
       'locale': (visitor, target, value) => 
-        D4.validateTarget<$flutter_50.TextPainter>(target, 'TextPainter').locale = value as dynamic,
+        D4.validateTarget<$flutter_50.TextPainter>(target, 'TextPainter').locale = D4.extractBridgedArgOrNull<Locale>(value, 'locale'),
       'maxLines': (visitor, target, value) => 
         D4.validateTarget<$flutter_50.TextPainter>(target, 'TextPainter').maxLines = D4.extractBridgedArgOrNull<int>(value, 'maxLines'),
       'strutStyle': (visitor, target, value) => 
@@ -13225,7 +12002,7 @@ BridgedClass _createTextPainterBridge() {
       'textWidthBasis': (visitor, target, value) => 
         D4.validateTarget<$flutter_50.TextPainter>(target, 'TextPainter').textWidthBasis = D4.extractBridgedArg<$flutter_50.TextWidthBasis>(value, 'textWidthBasis'),
       'textHeightBehavior': (visitor, target, value) => 
-        D4.validateTarget<$flutter_50.TextPainter>(target, 'TextPainter').textHeightBehavior = value as dynamic,
+        D4.validateTarget<$flutter_50.TextPainter>(target, 'TextPainter').textHeightBehavior = D4.extractBridgedArgOrNull<TextHeightBehavior>(value, 'textHeightBehavior'),
     },
     methods: {
       'markNeedsLayout': (visitor, target, positional, named, typeArgs) {
@@ -13246,7 +12023,7 @@ BridgedClass _createTextPainterBridge() {
       'computeDistanceToActualBaseline': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_50.TextPainter>(target, 'TextPainter');
         D4.requireMinArgs(positional, 1, 'computeDistanceToActualBaseline');
-        final baseline = D4.getRequiredArg<dynamic>(positional, 0, 'baseline', 'computeDistanceToActualBaseline');
+        final baseline = D4.getRequiredArg<TextBaseline>(positional, 0, 'baseline', 'computeDistanceToActualBaseline');
         return t.computeDistanceToActualBaseline(baseline);
       },
       'layout': (visitor, target, positional, named, typeArgs) {
@@ -13259,8 +12036,8 @@ BridgedClass _createTextPainterBridge() {
       'paint': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_50.TextPainter>(target, 'TextPainter');
         D4.requireMinArgs(positional, 2, 'paint');
-        final canvas = D4.getRequiredArg<dynamic>(positional, 0, 'canvas', 'paint');
-        final offset = D4.getRequiredArg<dynamic>(positional, 1, 'offset', 'paint');
+        final canvas = D4.getRequiredArg<Canvas>(positional, 0, 'canvas', 'paint');
+        final offset = D4.getRequiredArg<Offset>(positional, 1, 'offset', 'paint');
         t.paint(canvas, offset);
         return null;
       },
@@ -13279,15 +12056,15 @@ BridgedClass _createTextPainterBridge() {
       'getOffsetForCaret': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_50.TextPainter>(target, 'TextPainter');
         D4.requireMinArgs(positional, 2, 'getOffsetForCaret');
-        final position = D4.getRequiredArg<dynamic>(positional, 0, 'position', 'getOffsetForCaret');
-        final caretPrototype = D4.getRequiredArg<dynamic>(positional, 1, 'caretPrototype', 'getOffsetForCaret');
+        final position = D4.getRequiredArg<TextPosition>(positional, 0, 'position', 'getOffsetForCaret');
+        final caretPrototype = D4.getRequiredArg<Rect>(positional, 1, 'caretPrototype', 'getOffsetForCaret');
         return t.getOffsetForCaret(position, caretPrototype);
       },
       'getFullHeightForCaret': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_50.TextPainter>(target, 'TextPainter');
         D4.requireMinArgs(positional, 2, 'getFullHeightForCaret');
-        final position = D4.getRequiredArg<dynamic>(positional, 0, 'position', 'getFullHeightForCaret');
-        final caretPrototype = D4.getRequiredArg<dynamic>(positional, 1, 'caretPrototype', 'getFullHeightForCaret');
+        final position = D4.getRequiredArg<TextPosition>(positional, 0, 'position', 'getFullHeightForCaret');
+        final caretPrototype = D4.getRequiredArg<Rect>(positional, 1, 'caretPrototype', 'getFullHeightForCaret');
         return t.getFullHeightForCaret(position, caretPrototype);
       },
       'getBoxesForSelection': (visitor, target, positional, named, typeArgs) {
@@ -13298,16 +12075,16 @@ BridgedClass _createTextPainterBridge() {
           return t.getBoxesForSelection(selection);
         }
         if (named.containsKey('boxHeightStyle') && !named.containsKey('boxWidthStyle')) {
-          final boxHeightStyle = D4.getRequiredNamedArg<dynamic>(named, 'boxHeightStyle', 'getBoxesForSelection');
+          final boxHeightStyle = D4.getRequiredNamedArg<BoxHeightStyle>(named, 'boxHeightStyle', 'getBoxesForSelection');
           return t.getBoxesForSelection(selection, boxHeightStyle: boxHeightStyle);
         }
         if (!named.containsKey('boxHeightStyle') && named.containsKey('boxWidthStyle')) {
-          final boxWidthStyle = D4.getRequiredNamedArg<dynamic>(named, 'boxWidthStyle', 'getBoxesForSelection');
+          final boxWidthStyle = D4.getRequiredNamedArg<BoxWidthStyle>(named, 'boxWidthStyle', 'getBoxesForSelection');
           return t.getBoxesForSelection(selection, boxWidthStyle: boxWidthStyle);
         }
         if (named.containsKey('boxHeightStyle') && named.containsKey('boxWidthStyle')) {
-          final boxHeightStyle = D4.getRequiredNamedArg<dynamic>(named, 'boxHeightStyle', 'getBoxesForSelection');
-          final boxWidthStyle = D4.getRequiredNamedArg<dynamic>(named, 'boxWidthStyle', 'getBoxesForSelection');
+          final boxHeightStyle = D4.getRequiredNamedArg<BoxHeightStyle>(named, 'boxHeightStyle', 'getBoxesForSelection');
+          final boxWidthStyle = D4.getRequiredNamedArg<BoxWidthStyle>(named, 'boxWidthStyle', 'getBoxesForSelection');
           return t.getBoxesForSelection(selection, boxHeightStyle: boxHeightStyle, boxWidthStyle: boxWidthStyle);
         }
         throw StateError('Unreachable: all named parameter combinations should be covered');
@@ -13315,25 +12092,25 @@ BridgedClass _createTextPainterBridge() {
       'getClosestGlyphForOffset': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_50.TextPainter>(target, 'TextPainter');
         D4.requireMinArgs(positional, 1, 'getClosestGlyphForOffset');
-        final offset = D4.getRequiredArg<dynamic>(positional, 0, 'offset', 'getClosestGlyphForOffset');
+        final offset = D4.getRequiredArg<Offset>(positional, 0, 'offset', 'getClosestGlyphForOffset');
         return t.getClosestGlyphForOffset(offset);
       },
       'getPositionForOffset': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_50.TextPainter>(target, 'TextPainter');
         D4.requireMinArgs(positional, 1, 'getPositionForOffset');
-        final offset = D4.getRequiredArg<dynamic>(positional, 0, 'offset', 'getPositionForOffset');
+        final offset = D4.getRequiredArg<Offset>(positional, 0, 'offset', 'getPositionForOffset');
         return t.getPositionForOffset(offset);
       },
       'getWordBoundary': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_50.TextPainter>(target, 'TextPainter');
         D4.requireMinArgs(positional, 1, 'getWordBoundary');
-        final position = D4.getRequiredArg<dynamic>(positional, 0, 'position', 'getWordBoundary');
+        final position = D4.getRequiredArg<TextPosition>(positional, 0, 'position', 'getWordBoundary');
         return t.getWordBoundary(position);
       },
       'getLineBoundary': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_50.TextPainter>(target, 'TextPainter');
         D4.requireMinArgs(positional, 1, 'getLineBoundary');
-        final position = D4.getRequiredArg<dynamic>(positional, 0, 'position', 'getLineBoundary');
+        final position = D4.getRequiredArg<TextPosition>(positional, 0, 'position', 'getLineBoundary');
         return t.getLineBoundary(position);
       },
       'computeLineMetrics': (visitor, target, positional, named, typeArgs) {
@@ -13349,47 +12126,35 @@ BridgedClass _createTextPainterBridge() {
     staticMethods: {
       'computeWidth': (visitor, positional, named, typeArgs) {
         final text = D4.getRequiredNamedArg<$flutter_37.InlineSpan>(named, 'text', 'computeWidth');
-        final textDirection = D4.getRequiredNamedArg<dynamic>(named, 'textDirection', 'computeWidth');
+        final textDirection = D4.getRequiredNamedArg<TextDirection>(named, 'textDirection', 'computeWidth');
+        final textAlign = D4.getNamedArgWithDefault<TextAlign>(named, 'textAlign', $dart_ui.TextAlign.start);
         final textScaleFactor = D4.getNamedArgWithDefault<double>(named, 'textScaleFactor', 1.0);
         final textScaler = D4.getNamedArgWithDefault<$flutter_51.TextScaler>(named, 'textScaler', $flutter_51.TextScaler.noScaling);
         final maxLines = D4.getOptionalNamedArg<int?>(named, 'maxLines');
         final ellipsis = D4.getOptionalNamedArg<String?>(named, 'ellipsis');
-        final locale = D4.getRequiredNamedArgTodoDefault<dynamic>(named, 'locale', 'computeWidth', '<default unavailable>');
+        final locale = D4.getOptionalNamedArg<Locale?>(named, 'locale');
         final strutStyle = D4.getOptionalNamedArg<$flutter_49.StrutStyle?>(named, 'strutStyle');
         final textWidthBasis = D4.getNamedArgWithDefault<$flutter_50.TextWidthBasis>(named, 'textWidthBasis', $flutter_50.TextWidthBasis.parent);
-        final textHeightBehavior = D4.getRequiredNamedArgTodoDefault<dynamic>(named, 'textHeightBehavior', 'computeWidth', '<default unavailable>');
+        final textHeightBehavior = D4.getOptionalNamedArg<TextHeightBehavior?>(named, 'textHeightBehavior');
         final minWidth = D4.getNamedArgWithDefault<double>(named, 'minWidth', 0.0);
         final maxWidth = D4.getNamedArgWithDefault<double>(named, 'maxWidth', double.infinity);
-        if (!named.containsKey('textAlign')) {
-          return $flutter_50.TextPainter.computeWidth(text: text, textDirection: textDirection, textScaleFactor: textScaleFactor, textScaler: textScaler, maxLines: maxLines, ellipsis: ellipsis, locale: locale, strutStyle: strutStyle, textWidthBasis: textWidthBasis, textHeightBehavior: textHeightBehavior, minWidth: minWidth, maxWidth: maxWidth);
-        }
-        if (named.containsKey('textAlign')) {
-          final textAlign = D4.getRequiredNamedArg<dynamic>(named, 'textAlign', 'computeWidth');
-          return $flutter_50.TextPainter.computeWidth(text: text, textDirection: textDirection, textScaleFactor: textScaleFactor, textScaler: textScaler, maxLines: maxLines, ellipsis: ellipsis, locale: locale, strutStyle: strutStyle, textWidthBasis: textWidthBasis, textHeightBehavior: textHeightBehavior, minWidth: minWidth, maxWidth: maxWidth, textAlign: textAlign);
-        }
-        throw StateError('Unreachable: all named parameter combinations should be covered');
+        return $flutter_50.TextPainter.computeWidth(text: text, textDirection: textDirection, textAlign: textAlign, textScaleFactor: textScaleFactor, textScaler: textScaler, maxLines: maxLines, ellipsis: ellipsis, locale: locale, strutStyle: strutStyle, textWidthBasis: textWidthBasis, textHeightBehavior: textHeightBehavior, minWidth: minWidth, maxWidth: maxWidth);
       },
       'computeMaxIntrinsicWidth': (visitor, positional, named, typeArgs) {
         final text = D4.getRequiredNamedArg<$flutter_37.InlineSpan>(named, 'text', 'computeMaxIntrinsicWidth');
-        final textDirection = D4.getRequiredNamedArg<dynamic>(named, 'textDirection', 'computeMaxIntrinsicWidth');
+        final textDirection = D4.getRequiredNamedArg<TextDirection>(named, 'textDirection', 'computeMaxIntrinsicWidth');
+        final textAlign = D4.getNamedArgWithDefault<TextAlign>(named, 'textAlign', $dart_ui.TextAlign.start);
         final textScaleFactor = D4.getNamedArgWithDefault<double>(named, 'textScaleFactor', 1.0);
         final textScaler = D4.getNamedArgWithDefault<$flutter_51.TextScaler>(named, 'textScaler', $flutter_51.TextScaler.noScaling);
         final maxLines = D4.getOptionalNamedArg<int?>(named, 'maxLines');
         final ellipsis = D4.getOptionalNamedArg<String?>(named, 'ellipsis');
-        final locale = D4.getRequiredNamedArgTodoDefault<dynamic>(named, 'locale', 'computeMaxIntrinsicWidth', '<default unavailable>');
+        final locale = D4.getOptionalNamedArg<Locale?>(named, 'locale');
         final strutStyle = D4.getOptionalNamedArg<$flutter_49.StrutStyle?>(named, 'strutStyle');
         final textWidthBasis = D4.getNamedArgWithDefault<$flutter_50.TextWidthBasis>(named, 'textWidthBasis', $flutter_50.TextWidthBasis.parent);
-        final textHeightBehavior = D4.getRequiredNamedArgTodoDefault<dynamic>(named, 'textHeightBehavior', 'computeMaxIntrinsicWidth', '<default unavailable>');
+        final textHeightBehavior = D4.getOptionalNamedArg<TextHeightBehavior?>(named, 'textHeightBehavior');
         final minWidth = D4.getNamedArgWithDefault<double>(named, 'minWidth', 0.0);
         final maxWidth = D4.getNamedArgWithDefault<double>(named, 'maxWidth', double.infinity);
-        if (!named.containsKey('textAlign')) {
-          return $flutter_50.TextPainter.computeMaxIntrinsicWidth(text: text, textDirection: textDirection, textScaleFactor: textScaleFactor, textScaler: textScaler, maxLines: maxLines, ellipsis: ellipsis, locale: locale, strutStyle: strutStyle, textWidthBasis: textWidthBasis, textHeightBehavior: textHeightBehavior, minWidth: minWidth, maxWidth: maxWidth);
-        }
-        if (named.containsKey('textAlign')) {
-          final textAlign = D4.getRequiredNamedArg<dynamic>(named, 'textAlign', 'computeMaxIntrinsicWidth');
-          return $flutter_50.TextPainter.computeMaxIntrinsicWidth(text: text, textDirection: textDirection, textScaleFactor: textScaleFactor, textScaler: textScaler, maxLines: maxLines, ellipsis: ellipsis, locale: locale, strutStyle: strutStyle, textWidthBasis: textWidthBasis, textHeightBehavior: textHeightBehavior, minWidth: minWidth, maxWidth: maxWidth, textAlign: textAlign);
-        }
-        throw StateError('Unreachable: all named parameter combinations should be covered');
+        return $flutter_50.TextPainter.computeMaxIntrinsicWidth(text: text, textDirection: textDirection, textAlign: textAlign, textScaleFactor: textScaleFactor, textScaler: textScaler, maxLines: maxLines, ellipsis: ellipsis, locale: locale, strutStyle: strutStyle, textWidthBasis: textWidthBasis, textHeightBehavior: textHeightBehavior, minWidth: minWidth, maxWidth: maxWidth);
       },
       'isHighSurrogate': (visitor, positional, named, typeArgs) {
         D4.requireMinArgs(positional, 1, 'isHighSurrogate');
@@ -13403,47 +12168,47 @@ BridgedClass _createTextPainterBridge() {
       },
     },
     constructorSignatures: {
-      '': 'TextPainter({InlineSpan? text, InvalidType textAlign = TextAlign.start, InvalidType textDirection, double textScaleFactor = 1.0, TextScaler textScaler = const _UnspecifiedTextScaler(), int? maxLines, String? ellipsis, InvalidType locale, StrutStyle? strutStyle, TextWidthBasis textWidthBasis = TextWidthBasis.parent, InvalidType textHeightBehavior})',
+      '': 'TextPainter({InlineSpan? text, TextAlign textAlign = TextAlign.start, TextDirection? textDirection, double textScaleFactor = 1.0, TextScaler textScaler = const _UnspecifiedTextScaler(), int? maxLines, String? ellipsis, Locale? locale, StrutStyle? strutStyle, TextWidthBasis textWidthBasis = TextWidthBasis.parent, TextHeightBehavior? textHeightBehavior})',
     },
     methodSignatures: {
       'markNeedsLayout': 'void markNeedsLayout()',
       'setPlaceholderDimensions': 'void setPlaceholderDimensions(List<PlaceholderDimensions>? value)',
-      'computeDistanceToActualBaseline': 'double computeDistanceToActualBaseline(InvalidType baseline)',
+      'computeDistanceToActualBaseline': 'double computeDistanceToActualBaseline(TextBaseline baseline)',
       'layout': 'void layout({double minWidth = 0.0, double maxWidth = double.infinity})',
-      'paint': 'void paint(InvalidType canvas, InvalidType offset)',
+      'paint': 'void paint(Canvas canvas, Offset offset)',
       'getOffsetAfter': 'int? getOffsetAfter(int offset)',
       'getOffsetBefore': 'int? getOffsetBefore(int offset)',
-      'getOffsetForCaret': 'InvalidType getOffsetForCaret(InvalidType position, InvalidType caretPrototype)',
-      'getFullHeightForCaret': 'double getFullHeightForCaret(InvalidType position, InvalidType caretPrototype)',
-      'getBoxesForSelection': 'List<InvalidType> getBoxesForSelection(TextSelection selection, {InvalidType boxHeightStyle = ui.BoxHeightStyle.tight, InvalidType boxWidthStyle = ui.BoxWidthStyle.tight})',
-      'getClosestGlyphForOffset': 'InvalidType getClosestGlyphForOffset(InvalidType offset)',
-      'getPositionForOffset': 'InvalidType getPositionForOffset(InvalidType offset)',
-      'getWordBoundary': 'InvalidType getWordBoundary(InvalidType position)',
-      'getLineBoundary': 'InvalidType getLineBoundary(InvalidType position)',
-      'computeLineMetrics': 'List<InvalidType> computeLineMetrics()',
+      'getOffsetForCaret': 'Offset getOffsetForCaret(TextPosition position, Rect caretPrototype)',
+      'getFullHeightForCaret': 'double getFullHeightForCaret(TextPosition position, Rect caretPrototype)',
+      'getBoxesForSelection': 'List<TextBox> getBoxesForSelection(TextSelection selection, {BoxHeightStyle boxHeightStyle = ui.BoxHeightStyle.tight, BoxWidthStyle boxWidthStyle = ui.BoxWidthStyle.tight})',
+      'getClosestGlyphForOffset': 'GlyphInfo? getClosestGlyphForOffset(Offset offset)',
+      'getPositionForOffset': 'TextPosition getPositionForOffset(Offset offset)',
+      'getWordBoundary': 'TextRange getWordBoundary(TextPosition position)',
+      'getLineBoundary': 'TextRange getLineBoundary(TextPosition position)',
+      'computeLineMetrics': 'List<LineMetrics> computeLineMetrics()',
       'dispose': 'void dispose()',
     },
     getterSignatures: {
       'debugPaintTextLayoutBoxes': 'bool get debugPaintTextLayoutBoxes',
       'text': 'InlineSpan? get text',
       'plainText': 'String get plainText',
-      'textAlign': 'InvalidType get textAlign',
-      'textDirection': 'InvalidType get textDirection',
+      'textAlign': 'TextAlign get textAlign',
+      'textDirection': 'TextDirection? get textDirection',
       'textScaleFactor': 'double get textScaleFactor',
       'textScaler': 'TextScaler get textScaler',
       'ellipsis': 'String? get ellipsis',
-      'locale': 'InvalidType get locale',
+      'locale': 'Locale? get locale',
       'maxLines': 'int? get maxLines',
       'strutStyle': 'StrutStyle? get strutStyle',
       'textWidthBasis': 'TextWidthBasis get textWidthBasis',
-      'textHeightBehavior': 'InvalidType get textHeightBehavior',
-      'inlinePlaceholderBoxes': 'List<InvalidType>? get inlinePlaceholderBoxes',
+      'textHeightBehavior': 'TextHeightBehavior? get textHeightBehavior',
+      'inlinePlaceholderBoxes': 'List<TextBox>? get inlinePlaceholderBoxes',
       'preferredLineHeight': 'double get preferredLineHeight',
       'minIntrinsicWidth': 'double get minIntrinsicWidth',
       'maxIntrinsicWidth': 'double get maxIntrinsicWidth',
       'width': 'double get width',
       'height': 'double get height',
-      'size': 'InvalidType get size',
+      'size': 'Size get size',
       'didExceedMaxLines': 'bool get didExceedMaxLines',
       'wordBoundaries': 'WordBoundary get wordBoundaries',
       'debugDisposed': 'bool get debugDisposed',
@@ -13451,20 +12216,20 @@ BridgedClass _createTextPainterBridge() {
     setterSignatures: {
       'debugPaintTextLayoutBoxes': 'set debugPaintTextLayoutBoxes(dynamic value)',
       'text': 'set text(InlineSpan? value)',
-      'textAlign': 'set textAlign(InvalidType value)',
-      'textDirection': 'set textDirection(InvalidType value)',
+      'textAlign': 'set textAlign(TextAlign value)',
+      'textDirection': 'set textDirection(TextDirection? value)',
       'textScaleFactor': 'set textScaleFactor(double value)',
       'textScaler': 'set textScaler(TextScaler value)',
       'ellipsis': 'set ellipsis(String? value)',
-      'locale': 'set locale(InvalidType value)',
+      'locale': 'set locale(Locale? value)',
       'maxLines': 'set maxLines(int? value)',
       'strutStyle': 'set strutStyle(StrutStyle? value)',
       'textWidthBasis': 'set textWidthBasis(TextWidthBasis value)',
-      'textHeightBehavior': 'set textHeightBehavior(InvalidType value)',
+      'textHeightBehavior': 'set textHeightBehavior(TextHeightBehavior? value)',
     },
     staticMethodSignatures: {
-      'computeWidth': 'double computeWidth({required InlineSpan text, required InvalidType textDirection, InvalidType textAlign = TextAlign.start, double textScaleFactor = 1.0, TextScaler textScaler = TextScaler.noScaling, int? maxLines, String? ellipsis, InvalidType locale, StrutStyle? strutStyle, TextWidthBasis textWidthBasis = TextWidthBasis.parent, InvalidType textHeightBehavior, double minWidth = 0.0, double maxWidth = double.infinity})',
-      'computeMaxIntrinsicWidth': 'double computeMaxIntrinsicWidth({required InlineSpan text, required InvalidType textDirection, InvalidType textAlign = TextAlign.start, double textScaleFactor = 1.0, TextScaler textScaler = TextScaler.noScaling, int? maxLines, String? ellipsis, InvalidType locale, StrutStyle? strutStyle, TextWidthBasis textWidthBasis = TextWidthBasis.parent, InvalidType textHeightBehavior, double minWidth = 0.0, double maxWidth = double.infinity})',
+      'computeWidth': 'double computeWidth({required InlineSpan text, required TextDirection textDirection, TextAlign textAlign = TextAlign.start, double textScaleFactor = 1.0, TextScaler textScaler = TextScaler.noScaling, int? maxLines, String? ellipsis, Locale? locale, StrutStyle? strutStyle, TextWidthBasis textWidthBasis = TextWidthBasis.parent, TextHeightBehavior? textHeightBehavior, double minWidth = 0.0, double maxWidth = double.infinity})',
+      'computeMaxIntrinsicWidth': 'double computeMaxIntrinsicWidth({required InlineSpan text, required TextDirection textDirection, TextAlign textAlign = TextAlign.start, double textScaleFactor = 1.0, TextScaler textScaler = TextScaler.noScaling, int? maxLines, String? ellipsis, Locale? locale, StrutStyle? strutStyle, TextWidthBasis textWidthBasis = TextWidthBasis.parent, TextHeightBehavior? textHeightBehavior, double minWidth = 0.0, double maxWidth = double.infinity})',
       'isHighSurrogate': 'bool isHighSurrogate(int value)',
       'isLowSurrogate': 'bool isLowSurrogate(int value)',
     },
@@ -13545,15 +12310,9 @@ BridgedClass _createTextSpanBridge() {
         final onExitRaw = named['onExit'];
         final semanticsLabel = D4.getOptionalNamedArg<String?>(named, 'semanticsLabel');
         final semanticsIdentifier = D4.getOptionalNamedArg<String?>(named, 'semanticsIdentifier');
+        final locale = D4.getOptionalNamedArg<Locale?>(named, 'locale');
         final spellOut = D4.getOptionalNamedArg<bool?>(named, 'spellOut');
-        if (!named.containsKey('locale')) {
-          return $flutter_52.TextSpan(text: text, children: children, style: style, recognizer: recognizer, mouseCursor: mouseCursor, onEnter: onEnterRaw == null ? null : ($flutter_7.PointerEnterEvent p0) async { D4.callInterpreterCallback(visitor!, onEnterRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onExit: onExitRaw == null ? null : ($flutter_7.PointerExitEvent p0) async { D4.callInterpreterCallback(visitor!, onExitRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, semanticsLabel: semanticsLabel, semanticsIdentifier: semanticsIdentifier, spellOut: spellOut);
-        }
-        if (named.containsKey('locale')) {
-          final locale = D4.getRequiredNamedArg<dynamic>(named, 'locale', 'TextSpan');
-          return $flutter_52.TextSpan(text: text, children: children, style: style, recognizer: recognizer, mouseCursor: mouseCursor, onEnter: onEnterRaw == null ? null : ($flutter_7.PointerEnterEvent p0) async { D4.callInterpreterCallback(visitor!, onEnterRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onExit: onExitRaw == null ? null : ($flutter_7.PointerExitEvent p0) async { D4.callInterpreterCallback(visitor!, onExitRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, semanticsLabel: semanticsLabel, semanticsIdentifier: semanticsIdentifier, spellOut: spellOut, locale: locale);
-        }
-        throw StateError('Unreachable: all named parameter combinations should be covered');
+        return $flutter_52.TextSpan(text: text, children: children, style: style, recognizer: recognizer, mouseCursor: mouseCursor, onEnter: onEnterRaw == null ? null : ($flutter_7.PointerEnterEvent p0) async { D4.callInterpreterCallback(visitor!, onEnterRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onExit: onExitRaw == null ? null : ($flutter_7.PointerExitEvent p0) async { D4.callInterpreterCallback(visitor!, onExitRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, semanticsLabel: semanticsLabel, semanticsIdentifier: semanticsIdentifier, locale: locale, spellOut: spellOut);
       },
     },
     getters: {
@@ -13576,7 +12335,7 @@ BridgedClass _createTextSpanBridge() {
       'build': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_52.TextSpan>(target, 'TextSpan');
         D4.requireMinArgs(positional, 1, 'build');
-        final builder = D4.getRequiredArg<dynamic>(positional, 0, 'builder', 'build');
+        final builder = D4.getRequiredArg<ParagraphBuilder>(positional, 0, 'builder', 'build');
         final textScaler = D4.getNamedArgWithDefault<$flutter_51.TextScaler>(named, 'textScaler', $flutter_51.TextScaler.noScaling);
         final dimensions = D4.coerceListOrNull<$flutter_50.PlaceholderDimensions>(named['dimensions'], 'dimensions');
         (t as dynamic).build(builder, textScaler: textScaler, dimensions: dimensions);
@@ -13603,13 +12362,13 @@ BridgedClass _createTextSpanBridge() {
       'getSpanForPosition': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_52.TextSpan>(target, 'TextSpan');
         D4.requireMinArgs(positional, 1, 'getSpanForPosition');
-        final position = D4.getRequiredArg<dynamic>(positional, 0, 'position', 'getSpanForPosition');
+        final position = D4.getRequiredArg<TextPosition>(positional, 0, 'position', 'getSpanForPosition');
         return t.getSpanForPosition(position);
       },
       'getSpanForPositionVisitor': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_52.TextSpan>(target, 'TextSpan');
         D4.requireMinArgs(positional, 2, 'getSpanForPositionVisitor');
-        final position = D4.getRequiredArg<dynamic>(positional, 0, 'position', 'getSpanForPositionVisitor');
+        final position = D4.getRequiredArg<TextPosition>(positional, 0, 'position', 'getSpanForPositionVisitor');
         final offset = D4.getRequiredArg<$flutter_37.Accumulator>(positional, 1, 'offset', 'getSpanForPositionVisitor');
         return t.getSpanForPositionVisitor(position, offset);
       },
@@ -13630,17 +12389,10 @@ BridgedClass _createTextSpanBridge() {
           throw ArgumentError('computeSemanticsInformation: Missing required argument "collector" at position 0');
         }
         final collector = D4.coerceList<$flutter_37.InlineSpanSemanticsInformation>(positional[0], 'collector');
+        final inheritedLocale = D4.getOptionalNamedArg<Locale?>(named, 'inheritedLocale');
         final inheritedSpellOut = D4.getNamedArgWithDefault<bool>(named, 'inheritedSpellOut', false);
-        if (!named.containsKey('inheritedLocale')) {
-          t.computeSemanticsInformation(collector, inheritedSpellOut: inheritedSpellOut);
-          return null;
-        }
-        if (named.containsKey('inheritedLocale')) {
-          final inheritedLocale = D4.getRequiredNamedArg<dynamic>(named, 'inheritedLocale', 'computeSemanticsInformation');
-          t.computeSemanticsInformation(collector, inheritedSpellOut: inheritedSpellOut, inheritedLocale: inheritedLocale);
-          return null;
-        }
-        throw StateError('Unreachable: all named parameter combinations should be covered');
+        t.computeSemanticsInformation(collector, inheritedLocale: inheritedLocale, inheritedSpellOut: inheritedSpellOut);
+        return null;
       },
       'computeToPlainText': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_52.TextSpan>(target, 'TextSpan');
@@ -13731,17 +12483,17 @@ BridgedClass _createTextSpanBridge() {
       },
     },
     constructorSignatures: {
-      '': 'const TextSpan({String? text, List<InlineSpan>? children, TextStyle? style, GestureRecognizer? recognizer, MouseCursor? mouseCursor, PointerEnterEventListener? onEnter, PointerExitEventListener? onExit, String? semanticsLabel, String? semanticsIdentifier, InvalidType locale, bool? spellOut})',
+      '': 'const TextSpan({String? text, List<InlineSpan>? children, TextStyle? style, GestureRecognizer? recognizer, MouseCursor? mouseCursor, PointerEnterEventListener? onEnter, PointerExitEventListener? onExit, String? semanticsLabel, String? semanticsIdentifier, Locale? locale, bool? spellOut})',
     },
     methodSignatures: {
-      'build': 'void build(InvalidType builder, {TextScaler textScaler = TextScaler.noScaling, List<PlaceholderDimensions>? dimensions})',
+      'build': 'void build(ParagraphBuilder builder, {TextScaler textScaler = TextScaler.noScaling, List<PlaceholderDimensions>? dimensions})',
       'visitChildren': 'bool visitChildren(InlineSpanVisitor visitor)',
       'visitDirectChildren': 'bool visitDirectChildren(InlineSpanVisitor visitor)',
-      'getSpanForPosition': 'InlineSpan? getSpanForPosition(InvalidType position)',
-      'getSpanForPositionVisitor': 'InlineSpan? getSpanForPositionVisitor(InvalidType position, Accumulator offset)',
+      'getSpanForPosition': 'InlineSpan? getSpanForPosition(TextPosition position)',
+      'getSpanForPositionVisitor': 'InlineSpan? getSpanForPositionVisitor(TextPosition position, Accumulator offset)',
       'toPlainText': 'String toPlainText({bool includeSemanticsLabels = true, bool includePlaceholders = true})',
       'getSemanticsInformation': 'List<InlineSpanSemanticsInformation> getSemanticsInformation()',
-      'computeSemanticsInformation': 'void computeSemanticsInformation(List<InlineSpanSemanticsInformation> collector, {InvalidType inheritedLocale, bool inheritedSpellOut = false})',
+      'computeSemanticsInformation': 'void computeSemanticsInformation(List<InlineSpanSemanticsInformation> collector, {Locale? inheritedLocale, bool inheritedSpellOut = false})',
       'computeToPlainText': 'void computeToPlainText(StringBuffer buffer, {bool includeSemanticsLabels = true, bool includePlaceholders = true})',
       'codeUnitAt': 'int? codeUnitAt(int index)',
       'codeUnitAtVisitor': 'int? codeUnitAtVisitor(int index, Accumulator offset)',
@@ -13767,7 +12519,7 @@ BridgedClass _createTextSpanBridge() {
       'onExit': 'PointerExitEventListener? get onExit',
       'semanticsLabel': 'String? get semanticsLabel',
       'semanticsIdentifier': 'String? get semanticsIdentifier',
-      'locale': 'InvalidType get locale',
+      'locale': 'Locale? get locale',
       'spellOut': 'bool? get spellOut',
       'cursor': 'MouseCursor get cursor',
       'validForMouseTracker': 'bool get validForMouseTracker',
@@ -13788,25 +12540,25 @@ BridgedClass _createTextStyleBridge() {
     constructors: {
       '': (visitor, positional, named) {
         final inherit = D4.getNamedArgWithDefault<bool>(named, 'inherit', true);
-        final color = D4.getRequiredNamedArgTodoDefault<dynamic>(named, 'color', 'TextStyle', '<default unavailable>');
-        final backgroundColor = D4.getRequiredNamedArgTodoDefault<dynamic>(named, 'backgroundColor', 'TextStyle', '<default unavailable>');
+        final color = D4.getOptionalNamedArg<Color?>(named, 'color');
+        final backgroundColor = D4.getOptionalNamedArg<Color?>(named, 'backgroundColor');
         final fontSize = D4.getOptionalNamedArg<double?>(named, 'fontSize');
-        final fontWeight = D4.getRequiredNamedArgTodoDefault<dynamic>(named, 'fontWeight', 'TextStyle', '<default unavailable>');
-        final fontStyle = D4.getRequiredNamedArgTodoDefault<dynamic>(named, 'fontStyle', 'TextStyle', '<default unavailable>');
+        final fontWeight = D4.getOptionalNamedArg<FontWeight?>(named, 'fontWeight');
+        final fontStyle = D4.getOptionalNamedArg<FontStyle?>(named, 'fontStyle');
         final letterSpacing = D4.getOptionalNamedArg<double?>(named, 'letterSpacing');
         final wordSpacing = D4.getOptionalNamedArg<double?>(named, 'wordSpacing');
-        final textBaseline = D4.getRequiredNamedArgTodoDefault<dynamic>(named, 'textBaseline', 'TextStyle', '<default unavailable>');
+        final textBaseline = D4.getOptionalNamedArg<TextBaseline?>(named, 'textBaseline');
         final height = D4.getOptionalNamedArg<double?>(named, 'height');
-        final leadingDistribution = D4.getRequiredNamedArgTodoDefault<dynamic>(named, 'leadingDistribution', 'TextStyle', '<default unavailable>');
-        final locale = D4.getRequiredNamedArgTodoDefault<dynamic>(named, 'locale', 'TextStyle', '<default unavailable>');
-        final foreground = D4.getRequiredNamedArgTodoDefault<dynamic>(named, 'foreground', 'TextStyle', '<default unavailable>');
-        final background = D4.getRequiredNamedArgTodoDefault<dynamic>(named, 'background', 'TextStyle', '<default unavailable>');
-        final shadows = D4.coerceListOrNull<dynamic>(named['shadows'], 'shadows');
-        final fontFeatures = D4.coerceListOrNull<dynamic>(named['fontFeatures'], 'fontFeatures');
-        final fontVariations = D4.coerceListOrNull<dynamic>(named['fontVariations'], 'fontVariations');
-        final decoration = D4.getRequiredNamedArgTodoDefault<dynamic>(named, 'decoration', 'TextStyle', '<default unavailable>');
-        final decorationColor = D4.getRequiredNamedArgTodoDefault<dynamic>(named, 'decorationColor', 'TextStyle', '<default unavailable>');
-        final decorationStyle = D4.getRequiredNamedArgTodoDefault<dynamic>(named, 'decorationStyle', 'TextStyle', '<default unavailable>');
+        final leadingDistribution = D4.getOptionalNamedArg<TextLeadingDistribution?>(named, 'leadingDistribution');
+        final locale = D4.getOptionalNamedArg<Locale?>(named, 'locale');
+        final foreground = D4.getOptionalNamedArg<Paint?>(named, 'foreground');
+        final background = D4.getOptionalNamedArg<Paint?>(named, 'background');
+        final shadows = D4.coerceListOrNull<Shadow>(named['shadows'], 'shadows');
+        final fontFeatures = D4.coerceListOrNull<FontFeature>(named['fontFeatures'], 'fontFeatures');
+        final fontVariations = D4.coerceListOrNull<FontVariation>(named['fontVariations'], 'fontVariations');
+        final decoration = D4.getOptionalNamedArg<TextDecoration?>(named, 'decoration');
+        final decorationColor = D4.getOptionalNamedArg<Color?>(named, 'decorationColor');
+        final decorationStyle = D4.getOptionalNamedArg<TextDecorationStyle?>(named, 'decorationStyle');
         final decorationThickness = D4.getOptionalNamedArg<double?>(named, 'decorationThickness');
         final debugLabel = D4.getOptionalNamedArg<String?>(named, 'debugLabel');
         final fontFamily = D4.getOptionalNamedArg<String?>(named, 'fontFamily');
@@ -13848,25 +12600,25 @@ BridgedClass _createTextStyleBridge() {
       'copyWith': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_53.TextStyle>(target, 'TextStyle');
         final inherit = D4.getOptionalNamedArg<bool?>(named, 'inherit');
-        final color = D4.getRequiredNamedArgTodoDefault<dynamic>(named, 'color', 'copyWith', '<default unavailable>');
-        final backgroundColor = D4.getRequiredNamedArgTodoDefault<dynamic>(named, 'backgroundColor', 'copyWith', '<default unavailable>');
+        final color = D4.getOptionalNamedArg<Color?>(named, 'color');
+        final backgroundColor = D4.getOptionalNamedArg<Color?>(named, 'backgroundColor');
         final fontSize = D4.getOptionalNamedArg<double?>(named, 'fontSize');
-        final fontWeight = D4.getRequiredNamedArgTodoDefault<dynamic>(named, 'fontWeight', 'copyWith', '<default unavailable>');
-        final fontStyle = D4.getRequiredNamedArgTodoDefault<dynamic>(named, 'fontStyle', 'copyWith', '<default unavailable>');
+        final fontWeight = D4.getOptionalNamedArg<FontWeight?>(named, 'fontWeight');
+        final fontStyle = D4.getOptionalNamedArg<FontStyle?>(named, 'fontStyle');
         final letterSpacing = D4.getOptionalNamedArg<double?>(named, 'letterSpacing');
         final wordSpacing = D4.getOptionalNamedArg<double?>(named, 'wordSpacing');
-        final textBaseline = D4.getRequiredNamedArgTodoDefault<dynamic>(named, 'textBaseline', 'copyWith', '<default unavailable>');
+        final textBaseline = D4.getOptionalNamedArg<TextBaseline?>(named, 'textBaseline');
         final height = D4.getOptionalNamedArg<double?>(named, 'height');
-        final leadingDistribution = D4.getRequiredNamedArgTodoDefault<dynamic>(named, 'leadingDistribution', 'copyWith', '<default unavailable>');
-        final locale = D4.getRequiredNamedArgTodoDefault<dynamic>(named, 'locale', 'copyWith', '<default unavailable>');
-        final foreground = D4.getRequiredNamedArgTodoDefault<dynamic>(named, 'foreground', 'copyWith', '<default unavailable>');
-        final background = D4.getRequiredNamedArgTodoDefault<dynamic>(named, 'background', 'copyWith', '<default unavailable>');
-        final shadows = D4.coerceListOrNull<dynamic>(named['shadows'], 'shadows');
-        final fontFeatures = D4.coerceListOrNull<dynamic>(named['fontFeatures'], 'fontFeatures');
-        final fontVariations = D4.coerceListOrNull<dynamic>(named['fontVariations'], 'fontVariations');
-        final decoration = D4.getRequiredNamedArgTodoDefault<dynamic>(named, 'decoration', 'copyWith', '<default unavailable>');
-        final decorationColor = D4.getRequiredNamedArgTodoDefault<dynamic>(named, 'decorationColor', 'copyWith', '<default unavailable>');
-        final decorationStyle = D4.getRequiredNamedArgTodoDefault<dynamic>(named, 'decorationStyle', 'copyWith', '<default unavailable>');
+        final leadingDistribution = D4.getOptionalNamedArg<TextLeadingDistribution?>(named, 'leadingDistribution');
+        final locale = D4.getOptionalNamedArg<Locale?>(named, 'locale');
+        final foreground = D4.getOptionalNamedArg<Paint?>(named, 'foreground');
+        final background = D4.getOptionalNamedArg<Paint?>(named, 'background');
+        final shadows = D4.coerceListOrNull<Shadow>(named['shadows'], 'shadows');
+        final fontFeatures = D4.coerceListOrNull<FontFeature>(named['fontFeatures'], 'fontFeatures');
+        final fontVariations = D4.coerceListOrNull<FontVariation>(named['fontVariations'], 'fontVariations');
+        final decoration = D4.getOptionalNamedArg<TextDecoration?>(named, 'decoration');
+        final decorationColor = D4.getOptionalNamedArg<Color?>(named, 'decorationColor');
+        final decorationStyle = D4.getOptionalNamedArg<TextDecorationStyle?>(named, 'decorationStyle');
         final decorationThickness = D4.getOptionalNamedArg<double?>(named, 'decorationThickness');
         final debugLabel = D4.getOptionalNamedArg<String?>(named, 'debugLabel');
         final fontFamily = D4.getOptionalNamedArg<String?>(named, 'fontFamily');
@@ -13877,11 +12629,11 @@ BridgedClass _createTextStyleBridge() {
       },
       'apply': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_53.TextStyle>(target, 'TextStyle');
-        final color = D4.getRequiredNamedArgTodoDefault<dynamic>(named, 'color', 'apply', '<default unavailable>');
-        final backgroundColor = D4.getRequiredNamedArgTodoDefault<dynamic>(named, 'backgroundColor', 'apply', '<default unavailable>');
-        final decoration = D4.getRequiredNamedArgTodoDefault<dynamic>(named, 'decoration', 'apply', '<default unavailable>');
-        final decorationColor = D4.getRequiredNamedArgTodoDefault<dynamic>(named, 'decorationColor', 'apply', '<default unavailable>');
-        final decorationStyle = D4.getRequiredNamedArgTodoDefault<dynamic>(named, 'decorationStyle', 'apply', '<default unavailable>');
+        final color = D4.getOptionalNamedArg<Color?>(named, 'color');
+        final backgroundColor = D4.getOptionalNamedArg<Color?>(named, 'backgroundColor');
+        final decoration = D4.getOptionalNamedArg<TextDecoration?>(named, 'decoration');
+        final decorationColor = D4.getOptionalNamedArg<Color?>(named, 'decorationColor');
+        final decorationStyle = D4.getOptionalNamedArg<TextDecorationStyle?>(named, 'decorationStyle');
         final decorationThicknessFactor = D4.getNamedArgWithDefault<double>(named, 'decorationThicknessFactor', 1.0);
         final decorationThicknessDelta = D4.getNamedArgWithDefault<double>(named, 'decorationThicknessDelta', 0.0);
         final fontFamily = D4.getOptionalNamedArg<String?>(named, 'fontFamily');
@@ -13889,19 +12641,19 @@ BridgedClass _createTextStyleBridge() {
         final fontSizeFactor = D4.getNamedArgWithDefault<double>(named, 'fontSizeFactor', 1.0);
         final fontSizeDelta = D4.getNamedArgWithDefault<double>(named, 'fontSizeDelta', 0.0);
         final fontWeightDelta = D4.getNamedArgWithDefault<int>(named, 'fontWeightDelta', 0);
-        final fontStyle = D4.getRequiredNamedArgTodoDefault<dynamic>(named, 'fontStyle', 'apply', '<default unavailable>');
+        final fontStyle = D4.getOptionalNamedArg<FontStyle?>(named, 'fontStyle');
         final letterSpacingFactor = D4.getNamedArgWithDefault<double>(named, 'letterSpacingFactor', 1.0);
         final letterSpacingDelta = D4.getNamedArgWithDefault<double>(named, 'letterSpacingDelta', 0.0);
         final wordSpacingFactor = D4.getNamedArgWithDefault<double>(named, 'wordSpacingFactor', 1.0);
         final wordSpacingDelta = D4.getNamedArgWithDefault<double>(named, 'wordSpacingDelta', 0.0);
         final heightFactor = D4.getNamedArgWithDefault<double>(named, 'heightFactor', 1.0);
         final heightDelta = D4.getNamedArgWithDefault<double>(named, 'heightDelta', 0.0);
-        final textBaseline = D4.getRequiredNamedArgTodoDefault<dynamic>(named, 'textBaseline', 'apply', '<default unavailable>');
-        final leadingDistribution = D4.getRequiredNamedArgTodoDefault<dynamic>(named, 'leadingDistribution', 'apply', '<default unavailable>');
-        final locale = D4.getRequiredNamedArgTodoDefault<dynamic>(named, 'locale', 'apply', '<default unavailable>');
-        final shadows = D4.coerceListOrNull<dynamic>(named['shadows'], 'shadows');
-        final fontFeatures = D4.coerceListOrNull<dynamic>(named['fontFeatures'], 'fontFeatures');
-        final fontVariations = D4.coerceListOrNull<dynamic>(named['fontVariations'], 'fontVariations');
+        final textBaseline = D4.getOptionalNamedArg<TextBaseline?>(named, 'textBaseline');
+        final leadingDistribution = D4.getOptionalNamedArg<TextLeadingDistribution?>(named, 'leadingDistribution');
+        final locale = D4.getOptionalNamedArg<Locale?>(named, 'locale');
+        final shadows = D4.coerceListOrNull<Shadow>(named['shadows'], 'shadows');
+        final fontFeatures = D4.coerceListOrNull<FontFeature>(named['fontFeatures'], 'fontFeatures');
+        final fontVariations = D4.coerceListOrNull<FontVariation>(named['fontVariations'], 'fontVariations');
         final package = D4.getOptionalNamedArg<String?>(named, 'package');
         final overflow = D4.getOptionalNamedArg<$flutter_50.TextOverflow?>(named, 'overflow');
         return t.apply(color: color, backgroundColor: backgroundColor, decoration: decoration, decorationColor: decorationColor, decorationStyle: decorationStyle, decorationThicknessFactor: decorationThicknessFactor, decorationThicknessDelta: decorationThicknessDelta, fontFamily: fontFamily, fontFamilyFallback: fontFamilyFallback, fontSizeFactor: fontSizeFactor, fontSizeDelta: fontSizeDelta, fontWeightDelta: fontWeightDelta, fontStyle: fontStyle, letterSpacingFactor: letterSpacingFactor, letterSpacingDelta: letterSpacingDelta, wordSpacingFactor: wordSpacingFactor, wordSpacingDelta: wordSpacingDelta, heightFactor: heightFactor, heightDelta: heightDelta, textBaseline: textBaseline, leadingDistribution: leadingDistribution, locale: locale, shadows: shadows, fontFeatures: fontFeatures, fontVariations: fontVariations, package: package, overflow: overflow);
@@ -13920,398 +12672,20 @@ BridgedClass _createTextStyleBridge() {
       },
       'getParagraphStyle': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_53.TextStyle>(target, 'TextStyle');
+        final textAlign = D4.getOptionalNamedArg<TextAlign?>(named, 'textAlign');
+        final textDirection = D4.getOptionalNamedArg<TextDirection?>(named, 'textDirection');
         final textScaler = D4.getNamedArgWithDefault<$flutter_51.TextScaler>(named, 'textScaler', $flutter_51.TextScaler.noScaling);
         final ellipsis = D4.getOptionalNamedArg<String?>(named, 'ellipsis');
         final maxLines = D4.getOptionalNamedArg<int?>(named, 'maxLines');
+        final textHeightBehavior = D4.getOptionalNamedArg<TextHeightBehavior?>(named, 'textHeightBehavior');
+        final locale = D4.getOptionalNamedArg<Locale?>(named, 'locale');
         final fontFamily = D4.getOptionalNamedArg<String?>(named, 'fontFamily');
         final fontSize = D4.getOptionalNamedArg<double?>(named, 'fontSize');
+        final fontWeight = D4.getOptionalNamedArg<FontWeight?>(named, 'fontWeight');
+        final fontStyle = D4.getOptionalNamedArg<FontStyle?>(named, 'fontStyle');
         final height = D4.getOptionalNamedArg<double?>(named, 'height');
         final strutStyle = D4.getOptionalNamedArg<$flutter_49.StrutStyle?>(named, 'strutStyle');
-        if (!named.containsKey('textAlign') && !named.containsKey('textDirection') && !named.containsKey('textHeightBehavior') && !named.containsKey('locale') && !named.containsKey('fontWeight') && !named.containsKey('fontStyle')) {
-          return t.getParagraphStyle(textScaler: textScaler, ellipsis: ellipsis, maxLines: maxLines, fontFamily: fontFamily, fontSize: fontSize, height: height, strutStyle: strutStyle);
-        }
-        if (named.containsKey('textAlign') && !named.containsKey('textDirection') && !named.containsKey('textHeightBehavior') && !named.containsKey('locale') && !named.containsKey('fontWeight') && !named.containsKey('fontStyle')) {
-          final textAlign = D4.getRequiredNamedArg<dynamic>(named, 'textAlign', 'getParagraphStyle');
-          return t.getParagraphStyle(textScaler: textScaler, ellipsis: ellipsis, maxLines: maxLines, fontFamily: fontFamily, fontSize: fontSize, height: height, strutStyle: strutStyle, textAlign: textAlign);
-        }
-        if (!named.containsKey('textAlign') && named.containsKey('textDirection') && !named.containsKey('textHeightBehavior') && !named.containsKey('locale') && !named.containsKey('fontWeight') && !named.containsKey('fontStyle')) {
-          final textDirection = D4.getRequiredNamedArg<dynamic>(named, 'textDirection', 'getParagraphStyle');
-          return t.getParagraphStyle(textScaler: textScaler, ellipsis: ellipsis, maxLines: maxLines, fontFamily: fontFamily, fontSize: fontSize, height: height, strutStyle: strutStyle, textDirection: textDirection);
-        }
-        if (named.containsKey('textAlign') && named.containsKey('textDirection') && !named.containsKey('textHeightBehavior') && !named.containsKey('locale') && !named.containsKey('fontWeight') && !named.containsKey('fontStyle')) {
-          final textAlign = D4.getRequiredNamedArg<dynamic>(named, 'textAlign', 'getParagraphStyle');
-          final textDirection = D4.getRequiredNamedArg<dynamic>(named, 'textDirection', 'getParagraphStyle');
-          return t.getParagraphStyle(textScaler: textScaler, ellipsis: ellipsis, maxLines: maxLines, fontFamily: fontFamily, fontSize: fontSize, height: height, strutStyle: strutStyle, textAlign: textAlign, textDirection: textDirection);
-        }
-        if (!named.containsKey('textAlign') && !named.containsKey('textDirection') && named.containsKey('textHeightBehavior') && !named.containsKey('locale') && !named.containsKey('fontWeight') && !named.containsKey('fontStyle')) {
-          final textHeightBehavior = D4.getRequiredNamedArg<dynamic>(named, 'textHeightBehavior', 'getParagraphStyle');
-          return t.getParagraphStyle(textScaler: textScaler, ellipsis: ellipsis, maxLines: maxLines, fontFamily: fontFamily, fontSize: fontSize, height: height, strutStyle: strutStyle, textHeightBehavior: textHeightBehavior);
-        }
-        if (named.containsKey('textAlign') && !named.containsKey('textDirection') && named.containsKey('textHeightBehavior') && !named.containsKey('locale') && !named.containsKey('fontWeight') && !named.containsKey('fontStyle')) {
-          final textAlign = D4.getRequiredNamedArg<dynamic>(named, 'textAlign', 'getParagraphStyle');
-          final textHeightBehavior = D4.getRequiredNamedArg<dynamic>(named, 'textHeightBehavior', 'getParagraphStyle');
-          return t.getParagraphStyle(textScaler: textScaler, ellipsis: ellipsis, maxLines: maxLines, fontFamily: fontFamily, fontSize: fontSize, height: height, strutStyle: strutStyle, textAlign: textAlign, textHeightBehavior: textHeightBehavior);
-        }
-        if (!named.containsKey('textAlign') && named.containsKey('textDirection') && named.containsKey('textHeightBehavior') && !named.containsKey('locale') && !named.containsKey('fontWeight') && !named.containsKey('fontStyle')) {
-          final textDirection = D4.getRequiredNamedArg<dynamic>(named, 'textDirection', 'getParagraphStyle');
-          final textHeightBehavior = D4.getRequiredNamedArg<dynamic>(named, 'textHeightBehavior', 'getParagraphStyle');
-          return t.getParagraphStyle(textScaler: textScaler, ellipsis: ellipsis, maxLines: maxLines, fontFamily: fontFamily, fontSize: fontSize, height: height, strutStyle: strutStyle, textDirection: textDirection, textHeightBehavior: textHeightBehavior);
-        }
-        if (named.containsKey('textAlign') && named.containsKey('textDirection') && named.containsKey('textHeightBehavior') && !named.containsKey('locale') && !named.containsKey('fontWeight') && !named.containsKey('fontStyle')) {
-          final textAlign = D4.getRequiredNamedArg<dynamic>(named, 'textAlign', 'getParagraphStyle');
-          final textDirection = D4.getRequiredNamedArg<dynamic>(named, 'textDirection', 'getParagraphStyle');
-          final textHeightBehavior = D4.getRequiredNamedArg<dynamic>(named, 'textHeightBehavior', 'getParagraphStyle');
-          return t.getParagraphStyle(textScaler: textScaler, ellipsis: ellipsis, maxLines: maxLines, fontFamily: fontFamily, fontSize: fontSize, height: height, strutStyle: strutStyle, textAlign: textAlign, textDirection: textDirection, textHeightBehavior: textHeightBehavior);
-        }
-        if (!named.containsKey('textAlign') && !named.containsKey('textDirection') && !named.containsKey('textHeightBehavior') && named.containsKey('locale') && !named.containsKey('fontWeight') && !named.containsKey('fontStyle')) {
-          final locale = D4.getRequiredNamedArg<dynamic>(named, 'locale', 'getParagraphStyle');
-          return t.getParagraphStyle(textScaler: textScaler, ellipsis: ellipsis, maxLines: maxLines, fontFamily: fontFamily, fontSize: fontSize, height: height, strutStyle: strutStyle, locale: locale);
-        }
-        if (named.containsKey('textAlign') && !named.containsKey('textDirection') && !named.containsKey('textHeightBehavior') && named.containsKey('locale') && !named.containsKey('fontWeight') && !named.containsKey('fontStyle')) {
-          final textAlign = D4.getRequiredNamedArg<dynamic>(named, 'textAlign', 'getParagraphStyle');
-          final locale = D4.getRequiredNamedArg<dynamic>(named, 'locale', 'getParagraphStyle');
-          return t.getParagraphStyle(textScaler: textScaler, ellipsis: ellipsis, maxLines: maxLines, fontFamily: fontFamily, fontSize: fontSize, height: height, strutStyle: strutStyle, textAlign: textAlign, locale: locale);
-        }
-        if (!named.containsKey('textAlign') && named.containsKey('textDirection') && !named.containsKey('textHeightBehavior') && named.containsKey('locale') && !named.containsKey('fontWeight') && !named.containsKey('fontStyle')) {
-          final textDirection = D4.getRequiredNamedArg<dynamic>(named, 'textDirection', 'getParagraphStyle');
-          final locale = D4.getRequiredNamedArg<dynamic>(named, 'locale', 'getParagraphStyle');
-          return t.getParagraphStyle(textScaler: textScaler, ellipsis: ellipsis, maxLines: maxLines, fontFamily: fontFamily, fontSize: fontSize, height: height, strutStyle: strutStyle, textDirection: textDirection, locale: locale);
-        }
-        if (named.containsKey('textAlign') && named.containsKey('textDirection') && !named.containsKey('textHeightBehavior') && named.containsKey('locale') && !named.containsKey('fontWeight') && !named.containsKey('fontStyle')) {
-          final textAlign = D4.getRequiredNamedArg<dynamic>(named, 'textAlign', 'getParagraphStyle');
-          final textDirection = D4.getRequiredNamedArg<dynamic>(named, 'textDirection', 'getParagraphStyle');
-          final locale = D4.getRequiredNamedArg<dynamic>(named, 'locale', 'getParagraphStyle');
-          return t.getParagraphStyle(textScaler: textScaler, ellipsis: ellipsis, maxLines: maxLines, fontFamily: fontFamily, fontSize: fontSize, height: height, strutStyle: strutStyle, textAlign: textAlign, textDirection: textDirection, locale: locale);
-        }
-        if (!named.containsKey('textAlign') && !named.containsKey('textDirection') && named.containsKey('textHeightBehavior') && named.containsKey('locale') && !named.containsKey('fontWeight') && !named.containsKey('fontStyle')) {
-          final textHeightBehavior = D4.getRequiredNamedArg<dynamic>(named, 'textHeightBehavior', 'getParagraphStyle');
-          final locale = D4.getRequiredNamedArg<dynamic>(named, 'locale', 'getParagraphStyle');
-          return t.getParagraphStyle(textScaler: textScaler, ellipsis: ellipsis, maxLines: maxLines, fontFamily: fontFamily, fontSize: fontSize, height: height, strutStyle: strutStyle, textHeightBehavior: textHeightBehavior, locale: locale);
-        }
-        if (named.containsKey('textAlign') && !named.containsKey('textDirection') && named.containsKey('textHeightBehavior') && named.containsKey('locale') && !named.containsKey('fontWeight') && !named.containsKey('fontStyle')) {
-          final textAlign = D4.getRequiredNamedArg<dynamic>(named, 'textAlign', 'getParagraphStyle');
-          final textHeightBehavior = D4.getRequiredNamedArg<dynamic>(named, 'textHeightBehavior', 'getParagraphStyle');
-          final locale = D4.getRequiredNamedArg<dynamic>(named, 'locale', 'getParagraphStyle');
-          return t.getParagraphStyle(textScaler: textScaler, ellipsis: ellipsis, maxLines: maxLines, fontFamily: fontFamily, fontSize: fontSize, height: height, strutStyle: strutStyle, textAlign: textAlign, textHeightBehavior: textHeightBehavior, locale: locale);
-        }
-        if (!named.containsKey('textAlign') && named.containsKey('textDirection') && named.containsKey('textHeightBehavior') && named.containsKey('locale') && !named.containsKey('fontWeight') && !named.containsKey('fontStyle')) {
-          final textDirection = D4.getRequiredNamedArg<dynamic>(named, 'textDirection', 'getParagraphStyle');
-          final textHeightBehavior = D4.getRequiredNamedArg<dynamic>(named, 'textHeightBehavior', 'getParagraphStyle');
-          final locale = D4.getRequiredNamedArg<dynamic>(named, 'locale', 'getParagraphStyle');
-          return t.getParagraphStyle(textScaler: textScaler, ellipsis: ellipsis, maxLines: maxLines, fontFamily: fontFamily, fontSize: fontSize, height: height, strutStyle: strutStyle, textDirection: textDirection, textHeightBehavior: textHeightBehavior, locale: locale);
-        }
-        if (named.containsKey('textAlign') && named.containsKey('textDirection') && named.containsKey('textHeightBehavior') && named.containsKey('locale') && !named.containsKey('fontWeight') && !named.containsKey('fontStyle')) {
-          final textAlign = D4.getRequiredNamedArg<dynamic>(named, 'textAlign', 'getParagraphStyle');
-          final textDirection = D4.getRequiredNamedArg<dynamic>(named, 'textDirection', 'getParagraphStyle');
-          final textHeightBehavior = D4.getRequiredNamedArg<dynamic>(named, 'textHeightBehavior', 'getParagraphStyle');
-          final locale = D4.getRequiredNamedArg<dynamic>(named, 'locale', 'getParagraphStyle');
-          return t.getParagraphStyle(textScaler: textScaler, ellipsis: ellipsis, maxLines: maxLines, fontFamily: fontFamily, fontSize: fontSize, height: height, strutStyle: strutStyle, textAlign: textAlign, textDirection: textDirection, textHeightBehavior: textHeightBehavior, locale: locale);
-        }
-        if (!named.containsKey('textAlign') && !named.containsKey('textDirection') && !named.containsKey('textHeightBehavior') && !named.containsKey('locale') && named.containsKey('fontWeight') && !named.containsKey('fontStyle')) {
-          final fontWeight = D4.getRequiredNamedArg<dynamic>(named, 'fontWeight', 'getParagraphStyle');
-          return t.getParagraphStyle(textScaler: textScaler, ellipsis: ellipsis, maxLines: maxLines, fontFamily: fontFamily, fontSize: fontSize, height: height, strutStyle: strutStyle, fontWeight: fontWeight);
-        }
-        if (named.containsKey('textAlign') && !named.containsKey('textDirection') && !named.containsKey('textHeightBehavior') && !named.containsKey('locale') && named.containsKey('fontWeight') && !named.containsKey('fontStyle')) {
-          final textAlign = D4.getRequiredNamedArg<dynamic>(named, 'textAlign', 'getParagraphStyle');
-          final fontWeight = D4.getRequiredNamedArg<dynamic>(named, 'fontWeight', 'getParagraphStyle');
-          return t.getParagraphStyle(textScaler: textScaler, ellipsis: ellipsis, maxLines: maxLines, fontFamily: fontFamily, fontSize: fontSize, height: height, strutStyle: strutStyle, textAlign: textAlign, fontWeight: fontWeight);
-        }
-        if (!named.containsKey('textAlign') && named.containsKey('textDirection') && !named.containsKey('textHeightBehavior') && !named.containsKey('locale') && named.containsKey('fontWeight') && !named.containsKey('fontStyle')) {
-          final textDirection = D4.getRequiredNamedArg<dynamic>(named, 'textDirection', 'getParagraphStyle');
-          final fontWeight = D4.getRequiredNamedArg<dynamic>(named, 'fontWeight', 'getParagraphStyle');
-          return t.getParagraphStyle(textScaler: textScaler, ellipsis: ellipsis, maxLines: maxLines, fontFamily: fontFamily, fontSize: fontSize, height: height, strutStyle: strutStyle, textDirection: textDirection, fontWeight: fontWeight);
-        }
-        if (named.containsKey('textAlign') && named.containsKey('textDirection') && !named.containsKey('textHeightBehavior') && !named.containsKey('locale') && named.containsKey('fontWeight') && !named.containsKey('fontStyle')) {
-          final textAlign = D4.getRequiredNamedArg<dynamic>(named, 'textAlign', 'getParagraphStyle');
-          final textDirection = D4.getRequiredNamedArg<dynamic>(named, 'textDirection', 'getParagraphStyle');
-          final fontWeight = D4.getRequiredNamedArg<dynamic>(named, 'fontWeight', 'getParagraphStyle');
-          return t.getParagraphStyle(textScaler: textScaler, ellipsis: ellipsis, maxLines: maxLines, fontFamily: fontFamily, fontSize: fontSize, height: height, strutStyle: strutStyle, textAlign: textAlign, textDirection: textDirection, fontWeight: fontWeight);
-        }
-        if (!named.containsKey('textAlign') && !named.containsKey('textDirection') && named.containsKey('textHeightBehavior') && !named.containsKey('locale') && named.containsKey('fontWeight') && !named.containsKey('fontStyle')) {
-          final textHeightBehavior = D4.getRequiredNamedArg<dynamic>(named, 'textHeightBehavior', 'getParagraphStyle');
-          final fontWeight = D4.getRequiredNamedArg<dynamic>(named, 'fontWeight', 'getParagraphStyle');
-          return t.getParagraphStyle(textScaler: textScaler, ellipsis: ellipsis, maxLines: maxLines, fontFamily: fontFamily, fontSize: fontSize, height: height, strutStyle: strutStyle, textHeightBehavior: textHeightBehavior, fontWeight: fontWeight);
-        }
-        if (named.containsKey('textAlign') && !named.containsKey('textDirection') && named.containsKey('textHeightBehavior') && !named.containsKey('locale') && named.containsKey('fontWeight') && !named.containsKey('fontStyle')) {
-          final textAlign = D4.getRequiredNamedArg<dynamic>(named, 'textAlign', 'getParagraphStyle');
-          final textHeightBehavior = D4.getRequiredNamedArg<dynamic>(named, 'textHeightBehavior', 'getParagraphStyle');
-          final fontWeight = D4.getRequiredNamedArg<dynamic>(named, 'fontWeight', 'getParagraphStyle');
-          return t.getParagraphStyle(textScaler: textScaler, ellipsis: ellipsis, maxLines: maxLines, fontFamily: fontFamily, fontSize: fontSize, height: height, strutStyle: strutStyle, textAlign: textAlign, textHeightBehavior: textHeightBehavior, fontWeight: fontWeight);
-        }
-        if (!named.containsKey('textAlign') && named.containsKey('textDirection') && named.containsKey('textHeightBehavior') && !named.containsKey('locale') && named.containsKey('fontWeight') && !named.containsKey('fontStyle')) {
-          final textDirection = D4.getRequiredNamedArg<dynamic>(named, 'textDirection', 'getParagraphStyle');
-          final textHeightBehavior = D4.getRequiredNamedArg<dynamic>(named, 'textHeightBehavior', 'getParagraphStyle');
-          final fontWeight = D4.getRequiredNamedArg<dynamic>(named, 'fontWeight', 'getParagraphStyle');
-          return t.getParagraphStyle(textScaler: textScaler, ellipsis: ellipsis, maxLines: maxLines, fontFamily: fontFamily, fontSize: fontSize, height: height, strutStyle: strutStyle, textDirection: textDirection, textHeightBehavior: textHeightBehavior, fontWeight: fontWeight);
-        }
-        if (named.containsKey('textAlign') && named.containsKey('textDirection') && named.containsKey('textHeightBehavior') && !named.containsKey('locale') && named.containsKey('fontWeight') && !named.containsKey('fontStyle')) {
-          final textAlign = D4.getRequiredNamedArg<dynamic>(named, 'textAlign', 'getParagraphStyle');
-          final textDirection = D4.getRequiredNamedArg<dynamic>(named, 'textDirection', 'getParagraphStyle');
-          final textHeightBehavior = D4.getRequiredNamedArg<dynamic>(named, 'textHeightBehavior', 'getParagraphStyle');
-          final fontWeight = D4.getRequiredNamedArg<dynamic>(named, 'fontWeight', 'getParagraphStyle');
-          return t.getParagraphStyle(textScaler: textScaler, ellipsis: ellipsis, maxLines: maxLines, fontFamily: fontFamily, fontSize: fontSize, height: height, strutStyle: strutStyle, textAlign: textAlign, textDirection: textDirection, textHeightBehavior: textHeightBehavior, fontWeight: fontWeight);
-        }
-        if (!named.containsKey('textAlign') && !named.containsKey('textDirection') && !named.containsKey('textHeightBehavior') && named.containsKey('locale') && named.containsKey('fontWeight') && !named.containsKey('fontStyle')) {
-          final locale = D4.getRequiredNamedArg<dynamic>(named, 'locale', 'getParagraphStyle');
-          final fontWeight = D4.getRequiredNamedArg<dynamic>(named, 'fontWeight', 'getParagraphStyle');
-          return t.getParagraphStyle(textScaler: textScaler, ellipsis: ellipsis, maxLines: maxLines, fontFamily: fontFamily, fontSize: fontSize, height: height, strutStyle: strutStyle, locale: locale, fontWeight: fontWeight);
-        }
-        if (named.containsKey('textAlign') && !named.containsKey('textDirection') && !named.containsKey('textHeightBehavior') && named.containsKey('locale') && named.containsKey('fontWeight') && !named.containsKey('fontStyle')) {
-          final textAlign = D4.getRequiredNamedArg<dynamic>(named, 'textAlign', 'getParagraphStyle');
-          final locale = D4.getRequiredNamedArg<dynamic>(named, 'locale', 'getParagraphStyle');
-          final fontWeight = D4.getRequiredNamedArg<dynamic>(named, 'fontWeight', 'getParagraphStyle');
-          return t.getParagraphStyle(textScaler: textScaler, ellipsis: ellipsis, maxLines: maxLines, fontFamily: fontFamily, fontSize: fontSize, height: height, strutStyle: strutStyle, textAlign: textAlign, locale: locale, fontWeight: fontWeight);
-        }
-        if (!named.containsKey('textAlign') && named.containsKey('textDirection') && !named.containsKey('textHeightBehavior') && named.containsKey('locale') && named.containsKey('fontWeight') && !named.containsKey('fontStyle')) {
-          final textDirection = D4.getRequiredNamedArg<dynamic>(named, 'textDirection', 'getParagraphStyle');
-          final locale = D4.getRequiredNamedArg<dynamic>(named, 'locale', 'getParagraphStyle');
-          final fontWeight = D4.getRequiredNamedArg<dynamic>(named, 'fontWeight', 'getParagraphStyle');
-          return t.getParagraphStyle(textScaler: textScaler, ellipsis: ellipsis, maxLines: maxLines, fontFamily: fontFamily, fontSize: fontSize, height: height, strutStyle: strutStyle, textDirection: textDirection, locale: locale, fontWeight: fontWeight);
-        }
-        if (named.containsKey('textAlign') && named.containsKey('textDirection') && !named.containsKey('textHeightBehavior') && named.containsKey('locale') && named.containsKey('fontWeight') && !named.containsKey('fontStyle')) {
-          final textAlign = D4.getRequiredNamedArg<dynamic>(named, 'textAlign', 'getParagraphStyle');
-          final textDirection = D4.getRequiredNamedArg<dynamic>(named, 'textDirection', 'getParagraphStyle');
-          final locale = D4.getRequiredNamedArg<dynamic>(named, 'locale', 'getParagraphStyle');
-          final fontWeight = D4.getRequiredNamedArg<dynamic>(named, 'fontWeight', 'getParagraphStyle');
-          return t.getParagraphStyle(textScaler: textScaler, ellipsis: ellipsis, maxLines: maxLines, fontFamily: fontFamily, fontSize: fontSize, height: height, strutStyle: strutStyle, textAlign: textAlign, textDirection: textDirection, locale: locale, fontWeight: fontWeight);
-        }
-        if (!named.containsKey('textAlign') && !named.containsKey('textDirection') && named.containsKey('textHeightBehavior') && named.containsKey('locale') && named.containsKey('fontWeight') && !named.containsKey('fontStyle')) {
-          final textHeightBehavior = D4.getRequiredNamedArg<dynamic>(named, 'textHeightBehavior', 'getParagraphStyle');
-          final locale = D4.getRequiredNamedArg<dynamic>(named, 'locale', 'getParagraphStyle');
-          final fontWeight = D4.getRequiredNamedArg<dynamic>(named, 'fontWeight', 'getParagraphStyle');
-          return t.getParagraphStyle(textScaler: textScaler, ellipsis: ellipsis, maxLines: maxLines, fontFamily: fontFamily, fontSize: fontSize, height: height, strutStyle: strutStyle, textHeightBehavior: textHeightBehavior, locale: locale, fontWeight: fontWeight);
-        }
-        if (named.containsKey('textAlign') && !named.containsKey('textDirection') && named.containsKey('textHeightBehavior') && named.containsKey('locale') && named.containsKey('fontWeight') && !named.containsKey('fontStyle')) {
-          final textAlign = D4.getRequiredNamedArg<dynamic>(named, 'textAlign', 'getParagraphStyle');
-          final textHeightBehavior = D4.getRequiredNamedArg<dynamic>(named, 'textHeightBehavior', 'getParagraphStyle');
-          final locale = D4.getRequiredNamedArg<dynamic>(named, 'locale', 'getParagraphStyle');
-          final fontWeight = D4.getRequiredNamedArg<dynamic>(named, 'fontWeight', 'getParagraphStyle');
-          return t.getParagraphStyle(textScaler: textScaler, ellipsis: ellipsis, maxLines: maxLines, fontFamily: fontFamily, fontSize: fontSize, height: height, strutStyle: strutStyle, textAlign: textAlign, textHeightBehavior: textHeightBehavior, locale: locale, fontWeight: fontWeight);
-        }
-        if (!named.containsKey('textAlign') && named.containsKey('textDirection') && named.containsKey('textHeightBehavior') && named.containsKey('locale') && named.containsKey('fontWeight') && !named.containsKey('fontStyle')) {
-          final textDirection = D4.getRequiredNamedArg<dynamic>(named, 'textDirection', 'getParagraphStyle');
-          final textHeightBehavior = D4.getRequiredNamedArg<dynamic>(named, 'textHeightBehavior', 'getParagraphStyle');
-          final locale = D4.getRequiredNamedArg<dynamic>(named, 'locale', 'getParagraphStyle');
-          final fontWeight = D4.getRequiredNamedArg<dynamic>(named, 'fontWeight', 'getParagraphStyle');
-          return t.getParagraphStyle(textScaler: textScaler, ellipsis: ellipsis, maxLines: maxLines, fontFamily: fontFamily, fontSize: fontSize, height: height, strutStyle: strutStyle, textDirection: textDirection, textHeightBehavior: textHeightBehavior, locale: locale, fontWeight: fontWeight);
-        }
-        if (named.containsKey('textAlign') && named.containsKey('textDirection') && named.containsKey('textHeightBehavior') && named.containsKey('locale') && named.containsKey('fontWeight') && !named.containsKey('fontStyle')) {
-          final textAlign = D4.getRequiredNamedArg<dynamic>(named, 'textAlign', 'getParagraphStyle');
-          final textDirection = D4.getRequiredNamedArg<dynamic>(named, 'textDirection', 'getParagraphStyle');
-          final textHeightBehavior = D4.getRequiredNamedArg<dynamic>(named, 'textHeightBehavior', 'getParagraphStyle');
-          final locale = D4.getRequiredNamedArg<dynamic>(named, 'locale', 'getParagraphStyle');
-          final fontWeight = D4.getRequiredNamedArg<dynamic>(named, 'fontWeight', 'getParagraphStyle');
-          return t.getParagraphStyle(textScaler: textScaler, ellipsis: ellipsis, maxLines: maxLines, fontFamily: fontFamily, fontSize: fontSize, height: height, strutStyle: strutStyle, textAlign: textAlign, textDirection: textDirection, textHeightBehavior: textHeightBehavior, locale: locale, fontWeight: fontWeight);
-        }
-        if (!named.containsKey('textAlign') && !named.containsKey('textDirection') && !named.containsKey('textHeightBehavior') && !named.containsKey('locale') && !named.containsKey('fontWeight') && named.containsKey('fontStyle')) {
-          final fontStyle = D4.getRequiredNamedArg<dynamic>(named, 'fontStyle', 'getParagraphStyle');
-          return t.getParagraphStyle(textScaler: textScaler, ellipsis: ellipsis, maxLines: maxLines, fontFamily: fontFamily, fontSize: fontSize, height: height, strutStyle: strutStyle, fontStyle: fontStyle);
-        }
-        if (named.containsKey('textAlign') && !named.containsKey('textDirection') && !named.containsKey('textHeightBehavior') && !named.containsKey('locale') && !named.containsKey('fontWeight') && named.containsKey('fontStyle')) {
-          final textAlign = D4.getRequiredNamedArg<dynamic>(named, 'textAlign', 'getParagraphStyle');
-          final fontStyle = D4.getRequiredNamedArg<dynamic>(named, 'fontStyle', 'getParagraphStyle');
-          return t.getParagraphStyle(textScaler: textScaler, ellipsis: ellipsis, maxLines: maxLines, fontFamily: fontFamily, fontSize: fontSize, height: height, strutStyle: strutStyle, textAlign: textAlign, fontStyle: fontStyle);
-        }
-        if (!named.containsKey('textAlign') && named.containsKey('textDirection') && !named.containsKey('textHeightBehavior') && !named.containsKey('locale') && !named.containsKey('fontWeight') && named.containsKey('fontStyle')) {
-          final textDirection = D4.getRequiredNamedArg<dynamic>(named, 'textDirection', 'getParagraphStyle');
-          final fontStyle = D4.getRequiredNamedArg<dynamic>(named, 'fontStyle', 'getParagraphStyle');
-          return t.getParagraphStyle(textScaler: textScaler, ellipsis: ellipsis, maxLines: maxLines, fontFamily: fontFamily, fontSize: fontSize, height: height, strutStyle: strutStyle, textDirection: textDirection, fontStyle: fontStyle);
-        }
-        if (named.containsKey('textAlign') && named.containsKey('textDirection') && !named.containsKey('textHeightBehavior') && !named.containsKey('locale') && !named.containsKey('fontWeight') && named.containsKey('fontStyle')) {
-          final textAlign = D4.getRequiredNamedArg<dynamic>(named, 'textAlign', 'getParagraphStyle');
-          final textDirection = D4.getRequiredNamedArg<dynamic>(named, 'textDirection', 'getParagraphStyle');
-          final fontStyle = D4.getRequiredNamedArg<dynamic>(named, 'fontStyle', 'getParagraphStyle');
-          return t.getParagraphStyle(textScaler: textScaler, ellipsis: ellipsis, maxLines: maxLines, fontFamily: fontFamily, fontSize: fontSize, height: height, strutStyle: strutStyle, textAlign: textAlign, textDirection: textDirection, fontStyle: fontStyle);
-        }
-        if (!named.containsKey('textAlign') && !named.containsKey('textDirection') && named.containsKey('textHeightBehavior') && !named.containsKey('locale') && !named.containsKey('fontWeight') && named.containsKey('fontStyle')) {
-          final textHeightBehavior = D4.getRequiredNamedArg<dynamic>(named, 'textHeightBehavior', 'getParagraphStyle');
-          final fontStyle = D4.getRequiredNamedArg<dynamic>(named, 'fontStyle', 'getParagraphStyle');
-          return t.getParagraphStyle(textScaler: textScaler, ellipsis: ellipsis, maxLines: maxLines, fontFamily: fontFamily, fontSize: fontSize, height: height, strutStyle: strutStyle, textHeightBehavior: textHeightBehavior, fontStyle: fontStyle);
-        }
-        if (named.containsKey('textAlign') && !named.containsKey('textDirection') && named.containsKey('textHeightBehavior') && !named.containsKey('locale') && !named.containsKey('fontWeight') && named.containsKey('fontStyle')) {
-          final textAlign = D4.getRequiredNamedArg<dynamic>(named, 'textAlign', 'getParagraphStyle');
-          final textHeightBehavior = D4.getRequiredNamedArg<dynamic>(named, 'textHeightBehavior', 'getParagraphStyle');
-          final fontStyle = D4.getRequiredNamedArg<dynamic>(named, 'fontStyle', 'getParagraphStyle');
-          return t.getParagraphStyle(textScaler: textScaler, ellipsis: ellipsis, maxLines: maxLines, fontFamily: fontFamily, fontSize: fontSize, height: height, strutStyle: strutStyle, textAlign: textAlign, textHeightBehavior: textHeightBehavior, fontStyle: fontStyle);
-        }
-        if (!named.containsKey('textAlign') && named.containsKey('textDirection') && named.containsKey('textHeightBehavior') && !named.containsKey('locale') && !named.containsKey('fontWeight') && named.containsKey('fontStyle')) {
-          final textDirection = D4.getRequiredNamedArg<dynamic>(named, 'textDirection', 'getParagraphStyle');
-          final textHeightBehavior = D4.getRequiredNamedArg<dynamic>(named, 'textHeightBehavior', 'getParagraphStyle');
-          final fontStyle = D4.getRequiredNamedArg<dynamic>(named, 'fontStyle', 'getParagraphStyle');
-          return t.getParagraphStyle(textScaler: textScaler, ellipsis: ellipsis, maxLines: maxLines, fontFamily: fontFamily, fontSize: fontSize, height: height, strutStyle: strutStyle, textDirection: textDirection, textHeightBehavior: textHeightBehavior, fontStyle: fontStyle);
-        }
-        if (named.containsKey('textAlign') && named.containsKey('textDirection') && named.containsKey('textHeightBehavior') && !named.containsKey('locale') && !named.containsKey('fontWeight') && named.containsKey('fontStyle')) {
-          final textAlign = D4.getRequiredNamedArg<dynamic>(named, 'textAlign', 'getParagraphStyle');
-          final textDirection = D4.getRequiredNamedArg<dynamic>(named, 'textDirection', 'getParagraphStyle');
-          final textHeightBehavior = D4.getRequiredNamedArg<dynamic>(named, 'textHeightBehavior', 'getParagraphStyle');
-          final fontStyle = D4.getRequiredNamedArg<dynamic>(named, 'fontStyle', 'getParagraphStyle');
-          return t.getParagraphStyle(textScaler: textScaler, ellipsis: ellipsis, maxLines: maxLines, fontFamily: fontFamily, fontSize: fontSize, height: height, strutStyle: strutStyle, textAlign: textAlign, textDirection: textDirection, textHeightBehavior: textHeightBehavior, fontStyle: fontStyle);
-        }
-        if (!named.containsKey('textAlign') && !named.containsKey('textDirection') && !named.containsKey('textHeightBehavior') && named.containsKey('locale') && !named.containsKey('fontWeight') && named.containsKey('fontStyle')) {
-          final locale = D4.getRequiredNamedArg<dynamic>(named, 'locale', 'getParagraphStyle');
-          final fontStyle = D4.getRequiredNamedArg<dynamic>(named, 'fontStyle', 'getParagraphStyle');
-          return t.getParagraphStyle(textScaler: textScaler, ellipsis: ellipsis, maxLines: maxLines, fontFamily: fontFamily, fontSize: fontSize, height: height, strutStyle: strutStyle, locale: locale, fontStyle: fontStyle);
-        }
-        if (named.containsKey('textAlign') && !named.containsKey('textDirection') && !named.containsKey('textHeightBehavior') && named.containsKey('locale') && !named.containsKey('fontWeight') && named.containsKey('fontStyle')) {
-          final textAlign = D4.getRequiredNamedArg<dynamic>(named, 'textAlign', 'getParagraphStyle');
-          final locale = D4.getRequiredNamedArg<dynamic>(named, 'locale', 'getParagraphStyle');
-          final fontStyle = D4.getRequiredNamedArg<dynamic>(named, 'fontStyle', 'getParagraphStyle');
-          return t.getParagraphStyle(textScaler: textScaler, ellipsis: ellipsis, maxLines: maxLines, fontFamily: fontFamily, fontSize: fontSize, height: height, strutStyle: strutStyle, textAlign: textAlign, locale: locale, fontStyle: fontStyle);
-        }
-        if (!named.containsKey('textAlign') && named.containsKey('textDirection') && !named.containsKey('textHeightBehavior') && named.containsKey('locale') && !named.containsKey('fontWeight') && named.containsKey('fontStyle')) {
-          final textDirection = D4.getRequiredNamedArg<dynamic>(named, 'textDirection', 'getParagraphStyle');
-          final locale = D4.getRequiredNamedArg<dynamic>(named, 'locale', 'getParagraphStyle');
-          final fontStyle = D4.getRequiredNamedArg<dynamic>(named, 'fontStyle', 'getParagraphStyle');
-          return t.getParagraphStyle(textScaler: textScaler, ellipsis: ellipsis, maxLines: maxLines, fontFamily: fontFamily, fontSize: fontSize, height: height, strutStyle: strutStyle, textDirection: textDirection, locale: locale, fontStyle: fontStyle);
-        }
-        if (named.containsKey('textAlign') && named.containsKey('textDirection') && !named.containsKey('textHeightBehavior') && named.containsKey('locale') && !named.containsKey('fontWeight') && named.containsKey('fontStyle')) {
-          final textAlign = D4.getRequiredNamedArg<dynamic>(named, 'textAlign', 'getParagraphStyle');
-          final textDirection = D4.getRequiredNamedArg<dynamic>(named, 'textDirection', 'getParagraphStyle');
-          final locale = D4.getRequiredNamedArg<dynamic>(named, 'locale', 'getParagraphStyle');
-          final fontStyle = D4.getRequiredNamedArg<dynamic>(named, 'fontStyle', 'getParagraphStyle');
-          return t.getParagraphStyle(textScaler: textScaler, ellipsis: ellipsis, maxLines: maxLines, fontFamily: fontFamily, fontSize: fontSize, height: height, strutStyle: strutStyle, textAlign: textAlign, textDirection: textDirection, locale: locale, fontStyle: fontStyle);
-        }
-        if (!named.containsKey('textAlign') && !named.containsKey('textDirection') && named.containsKey('textHeightBehavior') && named.containsKey('locale') && !named.containsKey('fontWeight') && named.containsKey('fontStyle')) {
-          final textHeightBehavior = D4.getRequiredNamedArg<dynamic>(named, 'textHeightBehavior', 'getParagraphStyle');
-          final locale = D4.getRequiredNamedArg<dynamic>(named, 'locale', 'getParagraphStyle');
-          final fontStyle = D4.getRequiredNamedArg<dynamic>(named, 'fontStyle', 'getParagraphStyle');
-          return t.getParagraphStyle(textScaler: textScaler, ellipsis: ellipsis, maxLines: maxLines, fontFamily: fontFamily, fontSize: fontSize, height: height, strutStyle: strutStyle, textHeightBehavior: textHeightBehavior, locale: locale, fontStyle: fontStyle);
-        }
-        if (named.containsKey('textAlign') && !named.containsKey('textDirection') && named.containsKey('textHeightBehavior') && named.containsKey('locale') && !named.containsKey('fontWeight') && named.containsKey('fontStyle')) {
-          final textAlign = D4.getRequiredNamedArg<dynamic>(named, 'textAlign', 'getParagraphStyle');
-          final textHeightBehavior = D4.getRequiredNamedArg<dynamic>(named, 'textHeightBehavior', 'getParagraphStyle');
-          final locale = D4.getRequiredNamedArg<dynamic>(named, 'locale', 'getParagraphStyle');
-          final fontStyle = D4.getRequiredNamedArg<dynamic>(named, 'fontStyle', 'getParagraphStyle');
-          return t.getParagraphStyle(textScaler: textScaler, ellipsis: ellipsis, maxLines: maxLines, fontFamily: fontFamily, fontSize: fontSize, height: height, strutStyle: strutStyle, textAlign: textAlign, textHeightBehavior: textHeightBehavior, locale: locale, fontStyle: fontStyle);
-        }
-        if (!named.containsKey('textAlign') && named.containsKey('textDirection') && named.containsKey('textHeightBehavior') && named.containsKey('locale') && !named.containsKey('fontWeight') && named.containsKey('fontStyle')) {
-          final textDirection = D4.getRequiredNamedArg<dynamic>(named, 'textDirection', 'getParagraphStyle');
-          final textHeightBehavior = D4.getRequiredNamedArg<dynamic>(named, 'textHeightBehavior', 'getParagraphStyle');
-          final locale = D4.getRequiredNamedArg<dynamic>(named, 'locale', 'getParagraphStyle');
-          final fontStyle = D4.getRequiredNamedArg<dynamic>(named, 'fontStyle', 'getParagraphStyle');
-          return t.getParagraphStyle(textScaler: textScaler, ellipsis: ellipsis, maxLines: maxLines, fontFamily: fontFamily, fontSize: fontSize, height: height, strutStyle: strutStyle, textDirection: textDirection, textHeightBehavior: textHeightBehavior, locale: locale, fontStyle: fontStyle);
-        }
-        if (named.containsKey('textAlign') && named.containsKey('textDirection') && named.containsKey('textHeightBehavior') && named.containsKey('locale') && !named.containsKey('fontWeight') && named.containsKey('fontStyle')) {
-          final textAlign = D4.getRequiredNamedArg<dynamic>(named, 'textAlign', 'getParagraphStyle');
-          final textDirection = D4.getRequiredNamedArg<dynamic>(named, 'textDirection', 'getParagraphStyle');
-          final textHeightBehavior = D4.getRequiredNamedArg<dynamic>(named, 'textHeightBehavior', 'getParagraphStyle');
-          final locale = D4.getRequiredNamedArg<dynamic>(named, 'locale', 'getParagraphStyle');
-          final fontStyle = D4.getRequiredNamedArg<dynamic>(named, 'fontStyle', 'getParagraphStyle');
-          return t.getParagraphStyle(textScaler: textScaler, ellipsis: ellipsis, maxLines: maxLines, fontFamily: fontFamily, fontSize: fontSize, height: height, strutStyle: strutStyle, textAlign: textAlign, textDirection: textDirection, textHeightBehavior: textHeightBehavior, locale: locale, fontStyle: fontStyle);
-        }
-        if (!named.containsKey('textAlign') && !named.containsKey('textDirection') && !named.containsKey('textHeightBehavior') && !named.containsKey('locale') && named.containsKey('fontWeight') && named.containsKey('fontStyle')) {
-          final fontWeight = D4.getRequiredNamedArg<dynamic>(named, 'fontWeight', 'getParagraphStyle');
-          final fontStyle = D4.getRequiredNamedArg<dynamic>(named, 'fontStyle', 'getParagraphStyle');
-          return t.getParagraphStyle(textScaler: textScaler, ellipsis: ellipsis, maxLines: maxLines, fontFamily: fontFamily, fontSize: fontSize, height: height, strutStyle: strutStyle, fontWeight: fontWeight, fontStyle: fontStyle);
-        }
-        if (named.containsKey('textAlign') && !named.containsKey('textDirection') && !named.containsKey('textHeightBehavior') && !named.containsKey('locale') && named.containsKey('fontWeight') && named.containsKey('fontStyle')) {
-          final textAlign = D4.getRequiredNamedArg<dynamic>(named, 'textAlign', 'getParagraphStyle');
-          final fontWeight = D4.getRequiredNamedArg<dynamic>(named, 'fontWeight', 'getParagraphStyle');
-          final fontStyle = D4.getRequiredNamedArg<dynamic>(named, 'fontStyle', 'getParagraphStyle');
-          return t.getParagraphStyle(textScaler: textScaler, ellipsis: ellipsis, maxLines: maxLines, fontFamily: fontFamily, fontSize: fontSize, height: height, strutStyle: strutStyle, textAlign: textAlign, fontWeight: fontWeight, fontStyle: fontStyle);
-        }
-        if (!named.containsKey('textAlign') && named.containsKey('textDirection') && !named.containsKey('textHeightBehavior') && !named.containsKey('locale') && named.containsKey('fontWeight') && named.containsKey('fontStyle')) {
-          final textDirection = D4.getRequiredNamedArg<dynamic>(named, 'textDirection', 'getParagraphStyle');
-          final fontWeight = D4.getRequiredNamedArg<dynamic>(named, 'fontWeight', 'getParagraphStyle');
-          final fontStyle = D4.getRequiredNamedArg<dynamic>(named, 'fontStyle', 'getParagraphStyle');
-          return t.getParagraphStyle(textScaler: textScaler, ellipsis: ellipsis, maxLines: maxLines, fontFamily: fontFamily, fontSize: fontSize, height: height, strutStyle: strutStyle, textDirection: textDirection, fontWeight: fontWeight, fontStyle: fontStyle);
-        }
-        if (named.containsKey('textAlign') && named.containsKey('textDirection') && !named.containsKey('textHeightBehavior') && !named.containsKey('locale') && named.containsKey('fontWeight') && named.containsKey('fontStyle')) {
-          final textAlign = D4.getRequiredNamedArg<dynamic>(named, 'textAlign', 'getParagraphStyle');
-          final textDirection = D4.getRequiredNamedArg<dynamic>(named, 'textDirection', 'getParagraphStyle');
-          final fontWeight = D4.getRequiredNamedArg<dynamic>(named, 'fontWeight', 'getParagraphStyle');
-          final fontStyle = D4.getRequiredNamedArg<dynamic>(named, 'fontStyle', 'getParagraphStyle');
-          return t.getParagraphStyle(textScaler: textScaler, ellipsis: ellipsis, maxLines: maxLines, fontFamily: fontFamily, fontSize: fontSize, height: height, strutStyle: strutStyle, textAlign: textAlign, textDirection: textDirection, fontWeight: fontWeight, fontStyle: fontStyle);
-        }
-        if (!named.containsKey('textAlign') && !named.containsKey('textDirection') && named.containsKey('textHeightBehavior') && !named.containsKey('locale') && named.containsKey('fontWeight') && named.containsKey('fontStyle')) {
-          final textHeightBehavior = D4.getRequiredNamedArg<dynamic>(named, 'textHeightBehavior', 'getParagraphStyle');
-          final fontWeight = D4.getRequiredNamedArg<dynamic>(named, 'fontWeight', 'getParagraphStyle');
-          final fontStyle = D4.getRequiredNamedArg<dynamic>(named, 'fontStyle', 'getParagraphStyle');
-          return t.getParagraphStyle(textScaler: textScaler, ellipsis: ellipsis, maxLines: maxLines, fontFamily: fontFamily, fontSize: fontSize, height: height, strutStyle: strutStyle, textHeightBehavior: textHeightBehavior, fontWeight: fontWeight, fontStyle: fontStyle);
-        }
-        if (named.containsKey('textAlign') && !named.containsKey('textDirection') && named.containsKey('textHeightBehavior') && !named.containsKey('locale') && named.containsKey('fontWeight') && named.containsKey('fontStyle')) {
-          final textAlign = D4.getRequiredNamedArg<dynamic>(named, 'textAlign', 'getParagraphStyle');
-          final textHeightBehavior = D4.getRequiredNamedArg<dynamic>(named, 'textHeightBehavior', 'getParagraphStyle');
-          final fontWeight = D4.getRequiredNamedArg<dynamic>(named, 'fontWeight', 'getParagraphStyle');
-          final fontStyle = D4.getRequiredNamedArg<dynamic>(named, 'fontStyle', 'getParagraphStyle');
-          return t.getParagraphStyle(textScaler: textScaler, ellipsis: ellipsis, maxLines: maxLines, fontFamily: fontFamily, fontSize: fontSize, height: height, strutStyle: strutStyle, textAlign: textAlign, textHeightBehavior: textHeightBehavior, fontWeight: fontWeight, fontStyle: fontStyle);
-        }
-        if (!named.containsKey('textAlign') && named.containsKey('textDirection') && named.containsKey('textHeightBehavior') && !named.containsKey('locale') && named.containsKey('fontWeight') && named.containsKey('fontStyle')) {
-          final textDirection = D4.getRequiredNamedArg<dynamic>(named, 'textDirection', 'getParagraphStyle');
-          final textHeightBehavior = D4.getRequiredNamedArg<dynamic>(named, 'textHeightBehavior', 'getParagraphStyle');
-          final fontWeight = D4.getRequiredNamedArg<dynamic>(named, 'fontWeight', 'getParagraphStyle');
-          final fontStyle = D4.getRequiredNamedArg<dynamic>(named, 'fontStyle', 'getParagraphStyle');
-          return t.getParagraphStyle(textScaler: textScaler, ellipsis: ellipsis, maxLines: maxLines, fontFamily: fontFamily, fontSize: fontSize, height: height, strutStyle: strutStyle, textDirection: textDirection, textHeightBehavior: textHeightBehavior, fontWeight: fontWeight, fontStyle: fontStyle);
-        }
-        if (named.containsKey('textAlign') && named.containsKey('textDirection') && named.containsKey('textHeightBehavior') && !named.containsKey('locale') && named.containsKey('fontWeight') && named.containsKey('fontStyle')) {
-          final textAlign = D4.getRequiredNamedArg<dynamic>(named, 'textAlign', 'getParagraphStyle');
-          final textDirection = D4.getRequiredNamedArg<dynamic>(named, 'textDirection', 'getParagraphStyle');
-          final textHeightBehavior = D4.getRequiredNamedArg<dynamic>(named, 'textHeightBehavior', 'getParagraphStyle');
-          final fontWeight = D4.getRequiredNamedArg<dynamic>(named, 'fontWeight', 'getParagraphStyle');
-          final fontStyle = D4.getRequiredNamedArg<dynamic>(named, 'fontStyle', 'getParagraphStyle');
-          return t.getParagraphStyle(textScaler: textScaler, ellipsis: ellipsis, maxLines: maxLines, fontFamily: fontFamily, fontSize: fontSize, height: height, strutStyle: strutStyle, textAlign: textAlign, textDirection: textDirection, textHeightBehavior: textHeightBehavior, fontWeight: fontWeight, fontStyle: fontStyle);
-        }
-        if (!named.containsKey('textAlign') && !named.containsKey('textDirection') && !named.containsKey('textHeightBehavior') && named.containsKey('locale') && named.containsKey('fontWeight') && named.containsKey('fontStyle')) {
-          final locale = D4.getRequiredNamedArg<dynamic>(named, 'locale', 'getParagraphStyle');
-          final fontWeight = D4.getRequiredNamedArg<dynamic>(named, 'fontWeight', 'getParagraphStyle');
-          final fontStyle = D4.getRequiredNamedArg<dynamic>(named, 'fontStyle', 'getParagraphStyle');
-          return t.getParagraphStyle(textScaler: textScaler, ellipsis: ellipsis, maxLines: maxLines, fontFamily: fontFamily, fontSize: fontSize, height: height, strutStyle: strutStyle, locale: locale, fontWeight: fontWeight, fontStyle: fontStyle);
-        }
-        if (named.containsKey('textAlign') && !named.containsKey('textDirection') && !named.containsKey('textHeightBehavior') && named.containsKey('locale') && named.containsKey('fontWeight') && named.containsKey('fontStyle')) {
-          final textAlign = D4.getRequiredNamedArg<dynamic>(named, 'textAlign', 'getParagraphStyle');
-          final locale = D4.getRequiredNamedArg<dynamic>(named, 'locale', 'getParagraphStyle');
-          final fontWeight = D4.getRequiredNamedArg<dynamic>(named, 'fontWeight', 'getParagraphStyle');
-          final fontStyle = D4.getRequiredNamedArg<dynamic>(named, 'fontStyle', 'getParagraphStyle');
-          return t.getParagraphStyle(textScaler: textScaler, ellipsis: ellipsis, maxLines: maxLines, fontFamily: fontFamily, fontSize: fontSize, height: height, strutStyle: strutStyle, textAlign: textAlign, locale: locale, fontWeight: fontWeight, fontStyle: fontStyle);
-        }
-        if (!named.containsKey('textAlign') && named.containsKey('textDirection') && !named.containsKey('textHeightBehavior') && named.containsKey('locale') && named.containsKey('fontWeight') && named.containsKey('fontStyle')) {
-          final textDirection = D4.getRequiredNamedArg<dynamic>(named, 'textDirection', 'getParagraphStyle');
-          final locale = D4.getRequiredNamedArg<dynamic>(named, 'locale', 'getParagraphStyle');
-          final fontWeight = D4.getRequiredNamedArg<dynamic>(named, 'fontWeight', 'getParagraphStyle');
-          final fontStyle = D4.getRequiredNamedArg<dynamic>(named, 'fontStyle', 'getParagraphStyle');
-          return t.getParagraphStyle(textScaler: textScaler, ellipsis: ellipsis, maxLines: maxLines, fontFamily: fontFamily, fontSize: fontSize, height: height, strutStyle: strutStyle, textDirection: textDirection, locale: locale, fontWeight: fontWeight, fontStyle: fontStyle);
-        }
-        if (named.containsKey('textAlign') && named.containsKey('textDirection') && !named.containsKey('textHeightBehavior') && named.containsKey('locale') && named.containsKey('fontWeight') && named.containsKey('fontStyle')) {
-          final textAlign = D4.getRequiredNamedArg<dynamic>(named, 'textAlign', 'getParagraphStyle');
-          final textDirection = D4.getRequiredNamedArg<dynamic>(named, 'textDirection', 'getParagraphStyle');
-          final locale = D4.getRequiredNamedArg<dynamic>(named, 'locale', 'getParagraphStyle');
-          final fontWeight = D4.getRequiredNamedArg<dynamic>(named, 'fontWeight', 'getParagraphStyle');
-          final fontStyle = D4.getRequiredNamedArg<dynamic>(named, 'fontStyle', 'getParagraphStyle');
-          return t.getParagraphStyle(textScaler: textScaler, ellipsis: ellipsis, maxLines: maxLines, fontFamily: fontFamily, fontSize: fontSize, height: height, strutStyle: strutStyle, textAlign: textAlign, textDirection: textDirection, locale: locale, fontWeight: fontWeight, fontStyle: fontStyle);
-        }
-        if (!named.containsKey('textAlign') && !named.containsKey('textDirection') && named.containsKey('textHeightBehavior') && named.containsKey('locale') && named.containsKey('fontWeight') && named.containsKey('fontStyle')) {
-          final textHeightBehavior = D4.getRequiredNamedArg<dynamic>(named, 'textHeightBehavior', 'getParagraphStyle');
-          final locale = D4.getRequiredNamedArg<dynamic>(named, 'locale', 'getParagraphStyle');
-          final fontWeight = D4.getRequiredNamedArg<dynamic>(named, 'fontWeight', 'getParagraphStyle');
-          final fontStyle = D4.getRequiredNamedArg<dynamic>(named, 'fontStyle', 'getParagraphStyle');
-          return t.getParagraphStyle(textScaler: textScaler, ellipsis: ellipsis, maxLines: maxLines, fontFamily: fontFamily, fontSize: fontSize, height: height, strutStyle: strutStyle, textHeightBehavior: textHeightBehavior, locale: locale, fontWeight: fontWeight, fontStyle: fontStyle);
-        }
-        if (named.containsKey('textAlign') && !named.containsKey('textDirection') && named.containsKey('textHeightBehavior') && named.containsKey('locale') && named.containsKey('fontWeight') && named.containsKey('fontStyle')) {
-          final textAlign = D4.getRequiredNamedArg<dynamic>(named, 'textAlign', 'getParagraphStyle');
-          final textHeightBehavior = D4.getRequiredNamedArg<dynamic>(named, 'textHeightBehavior', 'getParagraphStyle');
-          final locale = D4.getRequiredNamedArg<dynamic>(named, 'locale', 'getParagraphStyle');
-          final fontWeight = D4.getRequiredNamedArg<dynamic>(named, 'fontWeight', 'getParagraphStyle');
-          final fontStyle = D4.getRequiredNamedArg<dynamic>(named, 'fontStyle', 'getParagraphStyle');
-          return t.getParagraphStyle(textScaler: textScaler, ellipsis: ellipsis, maxLines: maxLines, fontFamily: fontFamily, fontSize: fontSize, height: height, strutStyle: strutStyle, textAlign: textAlign, textHeightBehavior: textHeightBehavior, locale: locale, fontWeight: fontWeight, fontStyle: fontStyle);
-        }
-        if (!named.containsKey('textAlign') && named.containsKey('textDirection') && named.containsKey('textHeightBehavior') && named.containsKey('locale') && named.containsKey('fontWeight') && named.containsKey('fontStyle')) {
-          final textDirection = D4.getRequiredNamedArg<dynamic>(named, 'textDirection', 'getParagraphStyle');
-          final textHeightBehavior = D4.getRequiredNamedArg<dynamic>(named, 'textHeightBehavior', 'getParagraphStyle');
-          final locale = D4.getRequiredNamedArg<dynamic>(named, 'locale', 'getParagraphStyle');
-          final fontWeight = D4.getRequiredNamedArg<dynamic>(named, 'fontWeight', 'getParagraphStyle');
-          final fontStyle = D4.getRequiredNamedArg<dynamic>(named, 'fontStyle', 'getParagraphStyle');
-          return t.getParagraphStyle(textScaler: textScaler, ellipsis: ellipsis, maxLines: maxLines, fontFamily: fontFamily, fontSize: fontSize, height: height, strutStyle: strutStyle, textDirection: textDirection, textHeightBehavior: textHeightBehavior, locale: locale, fontWeight: fontWeight, fontStyle: fontStyle);
-        }
-        if (named.containsKey('textAlign') && named.containsKey('textDirection') && named.containsKey('textHeightBehavior') && named.containsKey('locale') && named.containsKey('fontWeight') && named.containsKey('fontStyle')) {
-          final textAlign = D4.getRequiredNamedArg<dynamic>(named, 'textAlign', 'getParagraphStyle');
-          final textDirection = D4.getRequiredNamedArg<dynamic>(named, 'textDirection', 'getParagraphStyle');
-          final textHeightBehavior = D4.getRequiredNamedArg<dynamic>(named, 'textHeightBehavior', 'getParagraphStyle');
-          final locale = D4.getRequiredNamedArg<dynamic>(named, 'locale', 'getParagraphStyle');
-          final fontWeight = D4.getRequiredNamedArg<dynamic>(named, 'fontWeight', 'getParagraphStyle');
-          final fontStyle = D4.getRequiredNamedArg<dynamic>(named, 'fontStyle', 'getParagraphStyle');
-          return t.getParagraphStyle(textScaler: textScaler, ellipsis: ellipsis, maxLines: maxLines, fontFamily: fontFamily, fontSize: fontSize, height: height, strutStyle: strutStyle, textAlign: textAlign, textDirection: textDirection, textHeightBehavior: textHeightBehavior, locale: locale, fontWeight: fontWeight, fontStyle: fontStyle);
-        }
-        throw StateError('Unreachable: all named parameter combinations should be covered');
+        return t.getParagraphStyle(textAlign: textAlign, textDirection: textDirection, textScaler: textScaler, ellipsis: ellipsis, maxLines: maxLines, textHeightBehavior: textHeightBehavior, locale: locale, fontFamily: fontFamily, fontSize: fontSize, fontWeight: fontWeight, fontStyle: fontStyle, height: height, strutStyle: strutStyle);
       },
       'compareTo': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_53.TextStyle>(target, 'TextStyle');
@@ -14360,14 +12734,14 @@ BridgedClass _createTextStyleBridge() {
       },
     },
     constructorSignatures: {
-      '': 'const TextStyle({bool inherit = true, InvalidType color, InvalidType backgroundColor, double? fontSize, InvalidType fontWeight, InvalidType fontStyle, double? letterSpacing, double? wordSpacing, InvalidType textBaseline, double? height, InvalidType leadingDistribution, InvalidType locale, InvalidType foreground, InvalidType background, List<InvalidType>? shadows, List<InvalidType>? fontFeatures, List<InvalidType>? fontVariations, InvalidType decoration, InvalidType decorationColor, InvalidType decorationStyle, double? decorationThickness, String? debugLabel, String? fontFamily, List<String>? fontFamilyFallback, String? package, TextOverflow? overflow})',
+      '': 'const TextStyle({bool inherit = true, Color? color, Color? backgroundColor, double? fontSize, FontWeight? fontWeight, FontStyle? fontStyle, double? letterSpacing, double? wordSpacing, TextBaseline? textBaseline, double? height, TextLeadingDistribution? leadingDistribution, Locale? locale, Paint? foreground, Paint? background, List<Shadow>? shadows, List<FontFeature>? fontFeatures, List<FontVariation>? fontVariations, TextDecoration? decoration, Color? decorationColor, TextDecorationStyle? decorationStyle, double? decorationThickness, String? debugLabel, String? fontFamily, List<String>? fontFamilyFallback, String? package, TextOverflow? overflow})',
     },
     methodSignatures: {
-      'copyWith': 'TextStyle copyWith({bool? inherit, InvalidType color, InvalidType backgroundColor, double? fontSize, InvalidType fontWeight, InvalidType fontStyle, double? letterSpacing, double? wordSpacing, InvalidType textBaseline, double? height, InvalidType leadingDistribution, InvalidType locale, InvalidType foreground, InvalidType background, List<InvalidType>? shadows, List<InvalidType>? fontFeatures, List<InvalidType>? fontVariations, InvalidType decoration, InvalidType decorationColor, InvalidType decorationStyle, double? decorationThickness, String? debugLabel, String? fontFamily, List<String>? fontFamilyFallback, String? package, TextOverflow? overflow})',
-      'apply': 'TextStyle apply({InvalidType color, InvalidType backgroundColor, InvalidType decoration, InvalidType decorationColor, InvalidType decorationStyle, double decorationThicknessFactor = 1.0, double decorationThicknessDelta = 0.0, String? fontFamily, List<String>? fontFamilyFallback, double fontSizeFactor = 1.0, double fontSizeDelta = 0.0, int fontWeightDelta = 0, InvalidType fontStyle, double letterSpacingFactor = 1.0, double letterSpacingDelta = 0.0, double wordSpacingFactor = 1.0, double wordSpacingDelta = 0.0, double heightFactor = 1.0, double heightDelta = 0.0, InvalidType textBaseline, InvalidType leadingDistribution, InvalidType locale, List<InvalidType>? shadows, List<InvalidType>? fontFeatures, List<InvalidType>? fontVariations, String? package, TextOverflow? overflow})',
+      'copyWith': 'TextStyle copyWith({bool? inherit, Color? color, Color? backgroundColor, double? fontSize, FontWeight? fontWeight, FontStyle? fontStyle, double? letterSpacing, double? wordSpacing, TextBaseline? textBaseline, double? height, TextLeadingDistribution? leadingDistribution, Locale? locale, Paint? foreground, Paint? background, List<Shadow>? shadows, List<FontFeature>? fontFeatures, List<FontVariation>? fontVariations, TextDecoration? decoration, Color? decorationColor, TextDecorationStyle? decorationStyle, double? decorationThickness, String? debugLabel, String? fontFamily, List<String>? fontFamilyFallback, String? package, TextOverflow? overflow})',
+      'apply': 'TextStyle apply({Color? color, Color? backgroundColor, TextDecoration? decoration, Color? decorationColor, TextDecorationStyle? decorationStyle, double decorationThicknessFactor = 1.0, double decorationThicknessDelta = 0.0, String? fontFamily, List<String>? fontFamilyFallback, double fontSizeFactor = 1.0, double fontSizeDelta = 0.0, int fontWeightDelta = 0, FontStyle? fontStyle, double letterSpacingFactor = 1.0, double letterSpacingDelta = 0.0, double wordSpacingFactor = 1.0, double wordSpacingDelta = 0.0, double heightFactor = 1.0, double heightDelta = 0.0, TextBaseline? textBaseline, TextLeadingDistribution? leadingDistribution, Locale? locale, List<Shadow>? shadows, List<FontFeature>? fontFeatures, List<FontVariation>? fontVariations, String? package, TextOverflow? overflow})',
       'merge': 'TextStyle merge(TextStyle? other)',
-      'getTextStyle': 'InvalidType getTextStyle({double textScaleFactor = 1.0, TextScaler textScaler = TextScaler.noScaling})',
-      'getParagraphStyle': 'InvalidType getParagraphStyle({InvalidType textAlign, InvalidType textDirection, TextScaler textScaler = TextScaler.noScaling, String? ellipsis, int? maxLines, InvalidType textHeightBehavior, InvalidType locale, String? fontFamily, double? fontSize, InvalidType fontWeight, InvalidType fontStyle, double? height, StrutStyle? strutStyle})',
+      'getTextStyle': 'TextStyle getTextStyle({double textScaleFactor = 1.0, TextScaler textScaler = TextScaler.noScaling})',
+      'getParagraphStyle': 'ParagraphStyle getParagraphStyle({TextAlign? textAlign, TextDirection? textDirection, TextScaler textScaler = TextScaler.noScaling, String? ellipsis, int? maxLines, TextHeightBehavior? textHeightBehavior, Locale? locale, String? fontFamily, double? fontSize, FontWeight? fontWeight, FontStyle? fontStyle, double? height, StrutStyle? strutStyle})',
       'compareTo': 'RenderComparison compareTo(TextStyle other)',
       'toStringShort': 'String toStringShort()',
       'debugFillProperties': 'void debugFillProperties(DiagnosticPropertiesBuilder properties, {String prefix = \'\'})',
@@ -14376,28 +12750,28 @@ BridgedClass _createTextStyleBridge() {
     },
     getterSignatures: {
       'inherit': 'bool get inherit',
-      'color': 'InvalidType get color',
-      'backgroundColor': 'InvalidType get backgroundColor',
+      'color': 'Color? get color',
+      'backgroundColor': 'Color? get backgroundColor',
       'fontFamily': 'String? get fontFamily',
       'fontSize': 'double? get fontSize',
-      'fontWeight': 'InvalidType get fontWeight',
-      'fontStyle': 'InvalidType get fontStyle',
+      'fontWeight': 'FontWeight? get fontWeight',
+      'fontStyle': 'FontStyle? get fontStyle',
       'letterSpacing': 'double? get letterSpacing',
       'wordSpacing': 'double? get wordSpacing',
-      'textBaseline': 'InvalidType get textBaseline',
+      'textBaseline': 'TextBaseline? get textBaseline',
       'height': 'double? get height',
-      'leadingDistribution': 'InvalidType get leadingDistribution',
-      'locale': 'InvalidType get locale',
-      'foreground': 'InvalidType get foreground',
-      'background': 'InvalidType get background',
-      'decoration': 'InvalidType get decoration',
-      'decorationColor': 'InvalidType get decorationColor',
-      'decorationStyle': 'InvalidType get decorationStyle',
+      'leadingDistribution': 'TextLeadingDistribution? get leadingDistribution',
+      'locale': 'Locale? get locale',
+      'foreground': 'Paint? get foreground',
+      'background': 'Paint? get background',
+      'decoration': 'TextDecoration? get decoration',
+      'decorationColor': 'Color? get decorationColor',
+      'decorationStyle': 'TextDecorationStyle? get decorationStyle',
       'decorationThickness': 'double? get decorationThickness',
       'debugLabel': 'String? get debugLabel',
-      'shadows': 'List<InvalidType>? get shadows',
-      'fontFeatures': 'List<InvalidType>? get fontFeatures',
-      'fontVariations': 'List<InvalidType>? get fontVariations',
+      'shadows': 'List<Shadow>? get shadows',
+      'fontFeatures': 'List<FontFeature>? get fontFeatures',
+      'fontVariations': 'List<FontVariation>? get fontVariations',
       'overflow': 'TextOverflow? get overflow',
       'fontFamilyFallback': 'List<String>? get fontFamilyFallback',
       'hashCode': 'int get hashCode',

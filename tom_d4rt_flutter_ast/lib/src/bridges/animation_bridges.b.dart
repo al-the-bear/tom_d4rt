@@ -1,6 +1,6 @@
 // D4rt Bridge - Generated file, do not edit
 // Sources: 11 files
-// Generated: 2026-12-23T07:39:02.272207 by tom_d4rt_generator 1.81.0
+// Generated: 2026-12-22T20:46:38.391218 by tom_d4rt_generator 1.81.0
 
 // ignore_for_file: unused_import, deprecated_member_use, prefer_function_declarations_over_variables, implementation_imports, sort_child_properties_last, non_constant_identifier_names, avoid_function_literals_in_foreach_calls, invalid_use_of_protected_member, unnecessary_non_null_assertion, invalid_use_of_visible_for_testing_member, unnecessary_cast, unused_local_variable, no_leading_underscores_for_local_identifiers, prefer_is_empty, unnecessary_question_mark, unreachable_switch_case, unintended_html_in_doc_comment, empty_constructor_bodies, prefer_const_constructors_in_immutables, prefer_final_fields, unused_field, must_call_super, no_logic_in_create_state, use_key_in_widget_constructors, annotate_overrides, non_const_argument_for_const_parameter, unnecessary_import
 // ignore_for_file: type=lint, strict_raw_type, inference_failure_on_instance_creation, inference_failure_on_function_invocation
@@ -348,11 +348,13 @@ class FlutterAnimationBridge {
       'FrameCallback',
       'TaskCallback',
       'SchedulingStrategy',
+      'TimingsCallback',
       'AsyncCallback',
       'AsyncValueGetter',
       'AsyncValueSetter',
       'ServiceExtensionCallback',
       'TickerCallback',
+      'VoidCallback',
       'AnimationStatusListener',
       'ValueListenableTransformer',
       'AnimatableCallback',
@@ -365,11 +367,13 @@ class FlutterAnimationBridge {
       'FrameCallback': (required: 1, max: 1),
       'TaskCallback': (required: 0, max: 0),
       'SchedulingStrategy': (required: 0, max: 0),
+      'TimingsCallback': (required: 1, max: 1),
       'AsyncCallback': (required: 0, max: 0),
       'AsyncValueGetter': (required: 0, max: 0),
       'AsyncValueSetter': (required: 1, max: 1),
       'ServiceExtensionCallback': (required: 1, max: 1),
       'TickerCallback': (required: 1, max: 1),
+      'VoidCallback': (required: 0, max: 0),
       'AnimationStatusListener': (required: 1, max: 1),
       'ValueListenableTransformer': (required: 1, max: 1),
       'AnimatableCallback': (required: 1, max: 1),
@@ -435,14 +439,19 @@ class FlutterAnimationBridge {
       (source: 'package:flutter/animation.dart', target: 'package:flutter/src/animation/listener_helpers.dart', show: null, hide: null),
       (source: 'package:flutter/animation.dart', target: 'package:flutter/src/animation/tween.dart', show: null, hide: null),
       (source: 'package:flutter/animation.dart', target: 'package:flutter/src/animation/tween_sequence.dart', show: null, hide: null),
+      (source: 'package:flutter/src/scheduler/binding.dart', target: 'dart:ui', show: {'AppLifecycleState', 'FrameTiming', 'TimingsCallback'}, hide: null),
       (source: 'package:flutter/src/scheduler/binding.dart', target: 'package:flutter/src/scheduler/priority.dart', show: {'Priority'}, hide: null),
+      (source: 'package:flutter/src/scheduler/ticker.dart', target: 'dart:ui', show: {'VoidCallback'}, hide: null),
       (source: 'package:flutter/src/scheduler/ticker.dart', target: 'package:flutter/foundation.dart', show: {'DiagnosticsNode'}, hide: null),
       (source: 'package:flutter/scheduler.dart', target: 'package:flutter/src/scheduler/binding.dart', show: null, hide: null),
       (source: 'package:flutter/scheduler.dart', target: 'package:flutter/src/scheduler/debug.dart', show: null, hide: null),
       (source: 'package:flutter/scheduler.dart', target: 'package:flutter/src/scheduler/priority.dart', show: null, hide: null),
       (source: 'package:flutter/scheduler.dart', target: 'package:flutter/src/scheduler/service_extensions.dart', show: null, hide: null),
       (source: 'package:flutter/scheduler.dart', target: 'package:flutter/src/scheduler/ticker.dart', show: null, hide: null),
+      (source: 'package:flutter/src/animation/animation.dart', target: 'dart:ui', show: {'VoidCallback'}, hide: null),
       (source: 'package:flutter/src/animation/animation.dart', target: 'package:flutter/src/animation/tween.dart', show: {'Animatable'}, hide: null),
+      (source: 'package:flutter/src/animation/curves.dart', target: 'dart:ui', show: {'Offset'}, hide: null),
+      (source: 'package:flutter/src/animation/tween.dart', target: 'dart:ui', show: {'Color', 'Rect', 'Size'}, hide: null),
       (source: 'package:flutter/src/animation/tween.dart', target: 'package:flutter/src/animation/animation.dart', show: {'Animation'}, hide: null),
       (source: 'package:flutter/src/animation/tween.dart', target: 'package:flutter/src/animation/curves.dart', show: {'Curve'}, hide: null),
       (source: 'package:flutter/src/physics/simulation.dart', target: 'package:flutter/src/physics/tolerance.dart', show: {'Tolerance'}, hide: null),
@@ -460,8 +469,10 @@ class FlutterAnimationBridge {
       (source: 'package:flutter/src/animation/animation_controller.dart', target: 'package:flutter/scheduler.dart', show: {'TickerFuture', 'TickerProvider'}, hide: null),
       (source: 'package:flutter/src/animation/animation_controller.dart', target: 'package:flutter/src/animation/animation.dart', show: {'Animation', 'AnimationStatus'}, hide: null),
       (source: 'package:flutter/src/animation/animation_controller.dart', target: 'package:flutter/src/animation/curves.dart', show: {'Curve'}, hide: null),
+      (source: 'package:flutter/src/animation/animations.dart', target: 'dart:ui', show: {'VoidCallback'}, hide: null),
       (source: 'package:flutter/src/animation/animations.dart', target: 'package:flutter/src/animation/animation.dart', show: {'Animation', 'AnimationStatus', 'AnimationStatusListener'}, hide: null),
       (source: 'package:flutter/src/animation/animations.dart', target: 'package:flutter/src/animation/curves.dart', show: {'Curve'}, hide: null),
+      (source: 'package:flutter/src/animation/listener_helpers.dart', target: 'dart:ui', show: {'VoidCallback'}, hide: null),
       (source: 'package:flutter/src/animation/listener_helpers.dart', target: 'package:flutter/src/animation/animation.dart', show: {'AnimationStatus', 'AnimationStatusListener'}, hide: null),
       (source: 'package:flutter/src/animation/tween_sequence.dart', target: 'package:flutter/src/animation/tween.dart', show: {'Animatable'}, hide: null),
     ];
@@ -676,8 +687,11 @@ BridgedClass _createTickerFutureBridge() {
       'whenCompleteOrCancel': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_14.TickerFuture>(target, 'TickerFuture');
         D4.requireMinArgs(positional, 1, 'whenCompleteOrCancel');
-        final callback = D4.getRequiredArg<dynamic>(positional, 0, 'callback', 'whenCompleteOrCancel');
-        t.whenCompleteOrCancel(callback);
+        if (positional.isEmpty) {
+          throw ArgumentError('whenCompleteOrCancel: Missing required argument "callback" at position 0');
+        }
+        final callbackRaw = positional[0];
+        t.whenCompleteOrCancel(() async { D4.callInterpreterCallback(visitor!, callbackRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
         return null;
       },
       'asStream': (visitor, target, positional, named, typeArgs) {
@@ -726,7 +740,7 @@ BridgedClass _createTickerFutureBridge() {
       'complete': 'TickerFuture.complete()',
     },
     methodSignatures: {
-      'whenCompleteOrCancel': 'void whenCompleteOrCancel(InvalidType callback)',
+      'whenCompleteOrCancel': 'void whenCompleteOrCancel(VoidCallback callback)',
       'asStream': 'Stream<void> asStream()',
       'catchError': 'Future<void> catchError(Function onError, {bool Function(Object)? test})',
       'then': 'Future<R> then(FutureOr<R> Function(void value) onValue, {Function? onError})',
@@ -808,15 +822,21 @@ BridgedClass _createAnimationBridge() {
       'addListener': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_1.Animation>(target, 'Animation');
         D4.requireMinArgs(positional, 1, 'addListener');
-        final listener = D4.getRequiredArg<dynamic>(positional, 0, 'listener', 'addListener');
-        t.addListener(listener);
+        if (positional.isEmpty) {
+          throw ArgumentError('addListener: Missing required argument "listener" at position 0');
+        }
+        final listenerRaw = positional[0];
+        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
         return null;
       },
       'removeListener': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_1.Animation>(target, 'Animation');
         D4.requireMinArgs(positional, 1, 'removeListener');
-        final listener = D4.getRequiredArg<dynamic>(positional, 0, 'listener', 'removeListener');
-        t.removeListener(listener);
+        if (positional.isEmpty) {
+          throw ArgumentError('removeListener: Missing required argument "listener" at position 0');
+        }
+        final listenerRaw = positional[0];
+        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
         return null;
       },
       'addStatusListener': (visitor, target, positional, named, typeArgs) {
@@ -858,8 +878,8 @@ BridgedClass _createAnimationBridge() {
       'fromValueListenable': 'factory Animation.fromValueListenable(ValueListenable<T> listenable, {ValueListenableTransformer<T>? transformer})',
     },
     methodSignatures: {
-      'addListener': 'void addListener(InvalidType listener)',
-      'removeListener': 'void removeListener(InvalidType listener)',
+      'addListener': 'void addListener(VoidCallback listener)',
+      'removeListener': 'void removeListener(VoidCallback listener)',
       'addStatusListener': 'void addStatusListener(AnimationStatusListener listener)',
       'removeStatusListener': 'void removeStatusListener(AnimationStatusListener listener)',
       'drive': 'Animation<U> drive(Animatable<U> child)',
@@ -1264,11 +1284,11 @@ BridgedClass _createThreePointCubicBridge() {
     constructors: {
       '': (visitor, positional, named) {
         D4.requireMinArgs(positional, 5, 'ThreePointCubic');
-        final a1 = D4.getRequiredArg<dynamic>(positional, 0, 'a1', 'ThreePointCubic');
-        final b1 = D4.getRequiredArg<dynamic>(positional, 1, 'b1', 'ThreePointCubic');
-        final midpoint = D4.getRequiredArg<dynamic>(positional, 2, 'midpoint', 'ThreePointCubic');
-        final a2 = D4.getRequiredArg<dynamic>(positional, 3, 'a2', 'ThreePointCubic');
-        final b2 = D4.getRequiredArg<dynamic>(positional, 4, 'b2', 'ThreePointCubic');
+        final a1 = D4.getRequiredArg<Offset>(positional, 0, 'a1', 'ThreePointCubic');
+        final b1 = D4.getRequiredArg<Offset>(positional, 1, 'b1', 'ThreePointCubic');
+        final midpoint = D4.getRequiredArg<Offset>(positional, 2, 'midpoint', 'ThreePointCubic');
+        final a2 = D4.getRequiredArg<Offset>(positional, 3, 'a2', 'ThreePointCubic');
+        final b2 = D4.getRequiredArg<Offset>(positional, 4, 'b2', 'ThreePointCubic');
         return $flutter_5.ThreePointCubic(a1, b1, midpoint, a2, b2);
       },
     },
@@ -1299,7 +1319,7 @@ BridgedClass _createThreePointCubicBridge() {
       },
     },
     constructorSignatures: {
-      '': 'const ThreePointCubic(InvalidType a1, InvalidType b1, InvalidType midpoint, InvalidType a2, InvalidType b2)',
+      '': 'const ThreePointCubic(Offset a1, Offset b1, Offset midpoint, Offset a2, Offset b2)',
     },
     methodSignatures: {
       'transform': 'double transform(double t)',
@@ -1308,11 +1328,11 @@ BridgedClass _createThreePointCubicBridge() {
     },
     getterSignatures: {
       'flipped': 'Curve get flipped',
-      'a1': 'InvalidType get a1',
-      'b1': 'InvalidType get b1',
-      'midpoint': 'InvalidType get midpoint',
-      'a2': 'InvalidType get a2',
-      'b2': 'InvalidType get b2',
+      'a1': 'Offset get a1',
+      'b1': 'Offset get b1',
+      'midpoint': 'Offset get midpoint',
+      'a2': 'Offset get a2',
+      'b2': 'Offset get b2',
     },
   );
 }
@@ -1365,8 +1385,8 @@ BridgedClass _createCurve2DBridge() {
       },
     },
     methodSignatures: {
-      'transform': 'InvalidType transform(double t)',
-      'transformInternal': 'InvalidType transformInternal(double t)',
+      'transform': 'Offset transform(double t)',
+      'transformInternal': 'Offset transformInternal(double t)',
       'toString': 'String toString()',
       'generateSamples': 'Iterable<Curve2DSample> generateSamples({double start = 0.0, double end = 1.0, double tolerance = 1e-10})',
       'findInverse': 'double findInverse(double x)',
@@ -1390,7 +1410,7 @@ BridgedClass _createCurve2DSampleBridge() {
       '': (visitor, positional, named) {
         D4.requireMinArgs(positional, 2, 'Curve2DSample');
         final t_ = D4.getRequiredArg<double>(positional, 0, 't', 'Curve2DSample');
-        final value = D4.getRequiredArg<dynamic>(positional, 1, 'value', 'Curve2DSample');
+        final value = D4.getRequiredArg<Offset>(positional, 1, 'value', 'Curve2DSample');
         return $flutter_5.Curve2DSample(t_, value);
       },
     },
@@ -1405,14 +1425,14 @@ BridgedClass _createCurve2DSampleBridge() {
       },
     },
     constructorSignatures: {
-      '': 'const Curve2DSample(double t, InvalidType value)',
+      '': 'const Curve2DSample(double t, Offset value)',
     },
     methodSignatures: {
       'toString': 'String toString()',
     },
     getterSignatures: {
       't': 'double get t',
-      'value': 'InvalidType get value',
+      'value': 'Offset get value',
     },
   );
 }
@@ -1433,50 +1453,22 @@ BridgedClass _createCatmullRomSplineBridge() {
         if (positional.isEmpty) {
           throw ArgumentError('CatmullRomSpline: Missing required argument "controlPoints" at position 0');
         }
-        final controlPoints = D4.coerceList<dynamic>(positional[0], 'controlPoints');
+        final controlPoints = D4.coerceList<Offset>(positional[0], 'controlPoints');
         final tension = D4.getNamedArgWithDefault<double>(named, 'tension', 0.0);
-        if (!named.containsKey('startHandle') && !named.containsKey('endHandle')) {
-          return $flutter_5.CatmullRomSpline(controlPoints, tension: tension);
-        }
-        if (named.containsKey('startHandle') && !named.containsKey('endHandle')) {
-          final startHandle = D4.getRequiredNamedArg<dynamic>(named, 'startHandle', 'CatmullRomSpline');
-          return $flutter_5.CatmullRomSpline(controlPoints, tension: tension, startHandle: startHandle);
-        }
-        if (!named.containsKey('startHandle') && named.containsKey('endHandle')) {
-          final endHandle = D4.getRequiredNamedArg<dynamic>(named, 'endHandle', 'CatmullRomSpline');
-          return $flutter_5.CatmullRomSpline(controlPoints, tension: tension, endHandle: endHandle);
-        }
-        if (named.containsKey('startHandle') && named.containsKey('endHandle')) {
-          final startHandle = D4.getRequiredNamedArg<dynamic>(named, 'startHandle', 'CatmullRomSpline');
-          final endHandle = D4.getRequiredNamedArg<dynamic>(named, 'endHandle', 'CatmullRomSpline');
-          return $flutter_5.CatmullRomSpline(controlPoints, tension: tension, startHandle: startHandle, endHandle: endHandle);
-        }
-        throw StateError('Unreachable: all named parameter combinations should be covered');
+        final startHandle = D4.getOptionalNamedArg<Offset?>(named, 'startHandle');
+        final endHandle = D4.getOptionalNamedArg<Offset?>(named, 'endHandle');
+        return $flutter_5.CatmullRomSpline(controlPoints, tension: tension, startHandle: startHandle, endHandle: endHandle);
       },
       'precompute': (visitor, positional, named) {
         D4.requireMinArgs(positional, 1, 'CatmullRomSpline');
         if (positional.isEmpty) {
           throw ArgumentError('CatmullRomSpline: Missing required argument "controlPoints" at position 0');
         }
-        final controlPoints = D4.coerceList<dynamic>(positional[0], 'controlPoints');
+        final controlPoints = D4.coerceList<Offset>(positional[0], 'controlPoints');
         final tension = D4.getNamedArgWithDefault<double>(named, 'tension', 0.0);
-        if (!named.containsKey('startHandle') && !named.containsKey('endHandle')) {
-          return $flutter_5.CatmullRomSpline.precompute(controlPoints, tension: tension);
-        }
-        if (named.containsKey('startHandle') && !named.containsKey('endHandle')) {
-          final startHandle = D4.getRequiredNamedArg<dynamic>(named, 'startHandle', 'CatmullRomSpline');
-          return $flutter_5.CatmullRomSpline.precompute(controlPoints, tension: tension, startHandle: startHandle);
-        }
-        if (!named.containsKey('startHandle') && named.containsKey('endHandle')) {
-          final endHandle = D4.getRequiredNamedArg<dynamic>(named, 'endHandle', 'CatmullRomSpline');
-          return $flutter_5.CatmullRomSpline.precompute(controlPoints, tension: tension, endHandle: endHandle);
-        }
-        if (named.containsKey('startHandle') && named.containsKey('endHandle')) {
-          final startHandle = D4.getRequiredNamedArg<dynamic>(named, 'startHandle', 'CatmullRomSpline');
-          final endHandle = D4.getRequiredNamedArg<dynamic>(named, 'endHandle', 'CatmullRomSpline');
-          return $flutter_5.CatmullRomSpline.precompute(controlPoints, tension: tension, startHandle: startHandle, endHandle: endHandle);
-        }
-        throw StateError('Unreachable: all named parameter combinations should be covered');
+        final startHandle = D4.getOptionalNamedArg<Offset?>(named, 'startHandle');
+        final endHandle = D4.getOptionalNamedArg<Offset?>(named, 'endHandle');
+        return $flutter_5.CatmullRomSpline.precompute(controlPoints, tension: tension, startHandle: startHandle, endHandle: endHandle);
       },
     },
     getters: {
@@ -1514,12 +1506,12 @@ BridgedClass _createCatmullRomSplineBridge() {
       },
     },
     constructorSignatures: {
-      '': 'CatmullRomSpline(List<InvalidType> controlPoints, {double tension = 0.0, InvalidType startHandle, InvalidType endHandle})',
-      'precompute': 'CatmullRomSpline.precompute(List<InvalidType> controlPoints, {double tension = 0.0, InvalidType startHandle, InvalidType endHandle})',
+      '': 'CatmullRomSpline(List<Offset> controlPoints, {double tension = 0.0, Offset? startHandle, Offset? endHandle})',
+      'precompute': 'CatmullRomSpline.precompute(List<Offset> controlPoints, {double tension = 0.0, Offset? startHandle, Offset? endHandle})',
     },
     methodSignatures: {
-      'transform': 'InvalidType transform(double t)',
-      'transformInternal': 'InvalidType transformInternal(double t)',
+      'transform': 'Offset transform(double t)',
+      'transformInternal': 'Offset transformInternal(double t)',
       'toString': 'String toString()',
       'generateSamples': 'Iterable<Curve2DSample> generateSamples({double start = 0.0, double end = 1.0, double tolerance = 1e-10})',
       'findInverse': 'double findInverse(double x)',
@@ -1546,7 +1538,7 @@ BridgedClass _createCatmullRomCurveBridge() {
         if (positional.isEmpty) {
           throw ArgumentError('CatmullRomCurve: Missing required argument "controlPoints" at position 0');
         }
-        final controlPoints = D4.coerceList<dynamic>(positional[0], 'controlPoints');
+        final controlPoints = D4.coerceList<Offset>(positional[0], 'controlPoints');
         final tension = D4.getNamedArgWithDefault<double>(named, 'tension', 0.0);
         return $flutter_5.CatmullRomCurve(controlPoints, tension: tension);
       },
@@ -1555,7 +1547,7 @@ BridgedClass _createCatmullRomCurveBridge() {
         if (positional.isEmpty) {
           throw ArgumentError('CatmullRomCurve: Missing required argument "controlPoints" at position 0');
         }
-        final controlPoints = D4.coerceList<dynamic>(positional[0], 'controlPoints');
+        final controlPoints = D4.coerceList<Offset>(positional[0], 'controlPoints');
         final tension = D4.getNamedArgWithDefault<double>(named, 'tension', 0.0);
         return $flutter_5.CatmullRomCurve.precompute(controlPoints, tension: tension);
       },
@@ -1589,15 +1581,15 @@ BridgedClass _createCatmullRomCurveBridge() {
         if (positional.isEmpty) {
           throw ArgumentError('validateControlPoints: Missing required argument "controlPoints" at position 0');
         }
-        final controlPoints = D4.coerceListOrNull<dynamic>(positional[0], 'controlPoints');
+        final controlPoints = D4.coerceListOrNull<Offset>(positional[0], 'controlPoints');
         final tension = D4.getNamedArgWithDefault<double>(named, 'tension', 0.0);
         final reasons = D4.coerceListOrNull<String>(named['reasons'], 'reasons');
         return $flutter_5.CatmullRomCurve.validateControlPoints(controlPoints, tension: tension, reasons: reasons);
       },
     },
     constructorSignatures: {
-      '': 'CatmullRomCurve(List<InvalidType> controlPoints, {double tension = 0.0})',
-      'precompute': 'CatmullRomCurve.precompute(List<InvalidType> controlPoints, {double tension = 0.0})',
+      '': 'CatmullRomCurve(List<Offset> controlPoints, {double tension = 0.0})',
+      'precompute': 'CatmullRomCurve.precompute(List<Offset> controlPoints, {double tension = 0.0})',
     },
     methodSignatures: {
       'transform': 'double transform(double t)',
@@ -1606,11 +1598,11 @@ BridgedClass _createCatmullRomCurveBridge() {
     },
     getterSignatures: {
       'flipped': 'Curve get flipped',
-      'controlPoints': 'List<InvalidType> get controlPoints',
+      'controlPoints': 'List<Offset> get controlPoints',
       'tension': 'double get tension',
     },
     staticMethodSignatures: {
-      'validateControlPoints': 'bool validateControlPoints(List<InvalidType>? controlPoints, {double tension = 0.0, List<String>? reasons})',
+      'validateControlPoints': 'bool validateControlPoints(List<Offset>? controlPoints, {double tension = 0.0, List<String>? reasons})',
     },
   );
 }
@@ -2175,23 +2167,9 @@ BridgedClass _createColorTweenBridge() {
     hierarchyDepth: 2,
     constructors: {
       '': (visitor, positional, named) {
-        if (!named.containsKey('begin') && !named.containsKey('end')) {
-          return $flutter_7.ColorTween();
-        }
-        if (named.containsKey('begin') && !named.containsKey('end')) {
-          final begin = D4.getRequiredNamedArg<dynamic>(named, 'begin', 'ColorTween');
-          return $flutter_7.ColorTween(begin: begin);
-        }
-        if (!named.containsKey('begin') && named.containsKey('end')) {
-          final end = D4.getRequiredNamedArg<dynamic>(named, 'end', 'ColorTween');
-          return $flutter_7.ColorTween(end: end);
-        }
-        if (named.containsKey('begin') && named.containsKey('end')) {
-          final begin = D4.getRequiredNamedArg<dynamic>(named, 'begin', 'ColorTween');
-          final end = D4.getRequiredNamedArg<dynamic>(named, 'end', 'ColorTween');
-          return $flutter_7.ColorTween(begin: begin, end: end);
-        }
-        throw StateError('Unreachable: all named parameter combinations should be covered');
+        final begin = D4.getOptionalNamedArg<Color?>(named, 'begin');
+        final end = D4.getOptionalNamedArg<Color?>(named, 'end');
+        return $flutter_7.ColorTween(begin: begin, end: end);
       },
     },
     getters: {
@@ -2200,9 +2178,9 @@ BridgedClass _createColorTweenBridge() {
     },
     setters: {
       'begin': (visitor, target, value) => 
-        D4.validateTarget<$flutter_7.ColorTween>(target, 'ColorTween').begin = value as dynamic,
+        D4.validateTarget<$flutter_7.ColorTween>(target, 'ColorTween').begin = D4.extractBridgedArgOrNull<Color>(value, 'begin'),
       'end': (visitor, target, value) => 
-        D4.validateTarget<$flutter_7.ColorTween>(target, 'ColorTween').end = value as dynamic,
+        D4.validateTarget<$flutter_7.ColorTween>(target, 'ColorTween').end = D4.extractBridgedArgOrNull<Color>(value, 'end'),
     },
     methods: {
       'transform': (visitor, target, positional, named, typeArgs) {
@@ -2241,23 +2219,23 @@ BridgedClass _createColorTweenBridge() {
       },
     },
     constructorSignatures: {
-      '': 'ColorTween({InvalidType begin, InvalidType end})',
+      '': 'ColorTween({Color? begin, Color? end})',
     },
     methodSignatures: {
-      'transform': 'InvalidType transform(double t)',
-      'evaluate': 'InvalidType evaluate(Animation<double> animation)',
-      'animate': 'Animation<InvalidType> animate(Animation<double> parent)',
-      'chain': 'Animatable<InvalidType> chain(Animatable<double> parent)',
-      'lerp': 'InvalidType lerp(double t)',
+      'transform': 'Color? transform(double t)',
+      'evaluate': 'Color? evaluate(Animation<double> animation)',
+      'animate': 'Animation<Color?> animate(Animation<double> parent)',
+      'chain': 'Animatable<Color?> chain(Animatable<double> parent)',
+      'lerp': 'Color? lerp(double t)',
       'toString': 'String toString()',
     },
     getterSignatures: {
-      'begin': 'InvalidType get begin',
-      'end': 'InvalidType get end',
+      'begin': 'Color? get begin',
+      'end': 'Color? get end',
     },
     setterSignatures: {
-      'begin': 'set begin(InvalidType value)',
-      'end': 'set end(InvalidType value)',
+      'begin': 'set begin(Color? value)',
+      'end': 'set end(Color? value)',
     },
   );
 }
@@ -2274,23 +2252,9 @@ BridgedClass _createSizeTweenBridge() {
     hierarchyDepth: 2,
     constructors: {
       '': (visitor, positional, named) {
-        if (!named.containsKey('begin') && !named.containsKey('end')) {
-          return $flutter_7.SizeTween();
-        }
-        if (named.containsKey('begin') && !named.containsKey('end')) {
-          final begin = D4.getRequiredNamedArg<dynamic>(named, 'begin', 'SizeTween');
-          return $flutter_7.SizeTween(begin: begin);
-        }
-        if (!named.containsKey('begin') && named.containsKey('end')) {
-          final end = D4.getRequiredNamedArg<dynamic>(named, 'end', 'SizeTween');
-          return $flutter_7.SizeTween(end: end);
-        }
-        if (named.containsKey('begin') && named.containsKey('end')) {
-          final begin = D4.getRequiredNamedArg<dynamic>(named, 'begin', 'SizeTween');
-          final end = D4.getRequiredNamedArg<dynamic>(named, 'end', 'SizeTween');
-          return $flutter_7.SizeTween(begin: begin, end: end);
-        }
-        throw StateError('Unreachable: all named parameter combinations should be covered');
+        final begin = D4.getOptionalNamedArg<Size?>(named, 'begin');
+        final end = D4.getOptionalNamedArg<Size?>(named, 'end');
+        return $flutter_7.SizeTween(begin: begin, end: end);
       },
     },
     getters: {
@@ -2299,9 +2263,9 @@ BridgedClass _createSizeTweenBridge() {
     },
     setters: {
       'begin': (visitor, target, value) => 
-        D4.validateTarget<$flutter_7.SizeTween>(target, 'SizeTween').begin = value as dynamic,
+        D4.validateTarget<$flutter_7.SizeTween>(target, 'SizeTween').begin = D4.extractBridgedArgOrNull<Size>(value, 'begin'),
       'end': (visitor, target, value) => 
-        D4.validateTarget<$flutter_7.SizeTween>(target, 'SizeTween').end = value as dynamic,
+        D4.validateTarget<$flutter_7.SizeTween>(target, 'SizeTween').end = D4.extractBridgedArgOrNull<Size>(value, 'end'),
     },
     methods: {
       'transform': (visitor, target, positional, named, typeArgs) {
@@ -2340,23 +2304,23 @@ BridgedClass _createSizeTweenBridge() {
       },
     },
     constructorSignatures: {
-      '': 'SizeTween({InvalidType begin, InvalidType end})',
+      '': 'SizeTween({Size? begin, Size? end})',
     },
     methodSignatures: {
-      'transform': 'InvalidType transform(double t)',
-      'evaluate': 'InvalidType evaluate(Animation<double> animation)',
-      'animate': 'Animation<InvalidType> animate(Animation<double> parent)',
-      'chain': 'Animatable<InvalidType> chain(Animatable<double> parent)',
-      'lerp': 'InvalidType lerp(double t)',
+      'transform': 'Size? transform(double t)',
+      'evaluate': 'Size? evaluate(Animation<double> animation)',
+      'animate': 'Animation<Size?> animate(Animation<double> parent)',
+      'chain': 'Animatable<Size?> chain(Animatable<double> parent)',
+      'lerp': 'Size? lerp(double t)',
       'toString': 'String toString()',
     },
     getterSignatures: {
-      'begin': 'InvalidType get begin',
-      'end': 'InvalidType get end',
+      'begin': 'Size? get begin',
+      'end': 'Size? get end',
     },
     setterSignatures: {
-      'begin': 'set begin(InvalidType value)',
-      'end': 'set end(InvalidType value)',
+      'begin': 'set begin(Size? value)',
+      'end': 'set end(Size? value)',
     },
   );
 }
@@ -2373,23 +2337,9 @@ BridgedClass _createRectTweenBridge() {
     hierarchyDepth: 2,
     constructors: {
       '': (visitor, positional, named) {
-        if (!named.containsKey('begin') && !named.containsKey('end')) {
-          return $flutter_7.RectTween();
-        }
-        if (named.containsKey('begin') && !named.containsKey('end')) {
-          final begin = D4.getRequiredNamedArg<dynamic>(named, 'begin', 'RectTween');
-          return $flutter_7.RectTween(begin: begin);
-        }
-        if (!named.containsKey('begin') && named.containsKey('end')) {
-          final end = D4.getRequiredNamedArg<dynamic>(named, 'end', 'RectTween');
-          return $flutter_7.RectTween(end: end);
-        }
-        if (named.containsKey('begin') && named.containsKey('end')) {
-          final begin = D4.getRequiredNamedArg<dynamic>(named, 'begin', 'RectTween');
-          final end = D4.getRequiredNamedArg<dynamic>(named, 'end', 'RectTween');
-          return $flutter_7.RectTween(begin: begin, end: end);
-        }
-        throw StateError('Unreachable: all named parameter combinations should be covered');
+        final begin = D4.getOptionalNamedArg<Rect?>(named, 'begin');
+        final end = D4.getOptionalNamedArg<Rect?>(named, 'end');
+        return $flutter_7.RectTween(begin: begin, end: end);
       },
     },
     getters: {
@@ -2398,9 +2348,9 @@ BridgedClass _createRectTweenBridge() {
     },
     setters: {
       'begin': (visitor, target, value) => 
-        D4.validateTarget<$flutter_7.RectTween>(target, 'RectTween').begin = value as dynamic,
+        D4.validateTarget<$flutter_7.RectTween>(target, 'RectTween').begin = D4.extractBridgedArgOrNull<Rect>(value, 'begin'),
       'end': (visitor, target, value) => 
-        D4.validateTarget<$flutter_7.RectTween>(target, 'RectTween').end = value as dynamic,
+        D4.validateTarget<$flutter_7.RectTween>(target, 'RectTween').end = D4.extractBridgedArgOrNull<Rect>(value, 'end'),
     },
     methods: {
       'transform': (visitor, target, positional, named, typeArgs) {
@@ -2439,23 +2389,23 @@ BridgedClass _createRectTweenBridge() {
       },
     },
     constructorSignatures: {
-      '': 'RectTween({InvalidType begin, InvalidType end})',
+      '': 'RectTween({Rect? begin, Rect? end})',
     },
     methodSignatures: {
-      'transform': 'InvalidType transform(double t)',
-      'evaluate': 'InvalidType evaluate(Animation<double> animation)',
-      'animate': 'Animation<InvalidType> animate(Animation<double> parent)',
-      'chain': 'Animatable<InvalidType> chain(Animatable<double> parent)',
-      'lerp': 'InvalidType lerp(double t)',
+      'transform': 'Rect? transform(double t)',
+      'evaluate': 'Rect? evaluate(Animation<double> animation)',
+      'animate': 'Animation<Rect?> animate(Animation<double> parent)',
+      'chain': 'Animatable<Rect?> chain(Animatable<double> parent)',
+      'lerp': 'Rect? lerp(double t)',
       'toString': 'String toString()',
     },
     getterSignatures: {
-      'begin': 'InvalidType get begin',
-      'end': 'InvalidType get end',
+      'begin': 'Rect? get begin',
+      'end': 'Rect? get end',
     },
     setterSignatures: {
-      'begin': 'set begin(InvalidType value)',
-      'end': 'set end(InvalidType value)',
+      'begin': 'set begin(Rect? value)',
+      'end': 'set end(Rect? value)',
     },
   );
 }
@@ -3023,15 +2973,21 @@ BridgedClass _createAnimationControllerBridge() {
       'addListener': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_2.AnimationController>(target, 'AnimationController');
         D4.requireMinArgs(positional, 1, 'addListener');
-        final listener = D4.getRequiredArg<dynamic>(positional, 0, 'listener', 'addListener');
-        t.addListener(listener);
+        if (positional.isEmpty) {
+          throw ArgumentError('addListener: Missing required argument "listener" at position 0');
+        }
+        final listenerRaw = positional[0];
+        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
         return null;
       },
       'removeListener': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_2.AnimationController>(target, 'AnimationController');
         D4.requireMinArgs(positional, 1, 'removeListener');
-        final listener = D4.getRequiredArg<dynamic>(positional, 0, 'listener', 'removeListener');
-        t.removeListener(listener);
+        if (positional.isEmpty) {
+          throw ArgumentError('removeListener: Missing required argument "listener" at position 0');
+        }
+        final listenerRaw = positional[0];
+        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
         return null;
       },
       'addStatusListener': (visitor, target, positional, named, typeArgs) {
@@ -3188,8 +3144,8 @@ BridgedClass _createAnimationControllerBridge() {
       'unbounded': 'AnimationController.unbounded({double value = 0.0, Duration? duration, Duration? reverseDuration, String? debugLabel, required TickerProvider vsync, AnimationBehavior animationBehavior = AnimationBehavior.preserve})',
     },
     methodSignatures: {
-      'addListener': 'void addListener(InvalidType listener)',
-      'removeListener': 'void removeListener(InvalidType listener)',
+      'addListener': 'void addListener(VoidCallback listener)',
+      'removeListener': 'void removeListener(VoidCallback listener)',
       'addStatusListener': 'void addStatusListener(AnimationStatusListener listener)',
       'removeStatusListener': 'void removeStatusListener(AnimationStatusListener listener)',
       'drive': 'Animation<U> drive(Animatable<U> child)',
@@ -3437,15 +3393,21 @@ BridgedClass _createAlwaysStoppedAnimationBridge() {
       'addListener': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_4.AlwaysStoppedAnimation>(target, 'AlwaysStoppedAnimation');
         D4.requireMinArgs(positional, 1, 'addListener');
-        final listener = D4.getRequiredArg<dynamic>(positional, 0, 'listener', 'addListener');
-        t.addListener(listener);
+        if (positional.isEmpty) {
+          throw ArgumentError('addListener: Missing required argument "listener" at position 0');
+        }
+        final listenerRaw = positional[0];
+        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
         return null;
       },
       'removeListener': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_4.AlwaysStoppedAnimation>(target, 'AlwaysStoppedAnimation');
         D4.requireMinArgs(positional, 1, 'removeListener');
-        final listener = D4.getRequiredArg<dynamic>(positional, 0, 'listener', 'removeListener');
-        t.removeListener(listener);
+        if (positional.isEmpty) {
+          throw ArgumentError('removeListener: Missing required argument "listener" at position 0');
+        }
+        final listenerRaw = positional[0];
+        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
         return null;
       },
       'addStatusListener': (visitor, target, positional, named, typeArgs) {
@@ -3487,8 +3449,8 @@ BridgedClass _createAlwaysStoppedAnimationBridge() {
       '': 'const AlwaysStoppedAnimation(T value)',
     },
     methodSignatures: {
-      'addListener': 'void addListener(InvalidType listener)',
-      'removeListener': 'void removeListener(InvalidType listener)',
+      'addListener': 'void addListener(VoidCallback listener)',
+      'removeListener': 'void removeListener(VoidCallback listener)',
       'addStatusListener': 'void addStatusListener(AnimationStatusListener listener)',
       'removeStatusListener': 'void removeStatusListener(AnimationStatusListener listener)',
       'drive': 'Animation<U> drive(Animatable<U> child)',
@@ -3540,15 +3502,21 @@ BridgedClass _createProxyAnimationBridge() {
       'addListener': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_4.ProxyAnimation>(target, 'ProxyAnimation');
         D4.requireMinArgs(positional, 1, 'addListener');
-        final listener = D4.getRequiredArg<dynamic>(positional, 0, 'listener', 'addListener');
-        t.addListener(listener);
+        if (positional.isEmpty) {
+          throw ArgumentError('addListener: Missing required argument "listener" at position 0');
+        }
+        final listenerRaw = positional[0];
+        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
         return null;
       },
       'removeListener': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_4.ProxyAnimation>(target, 'ProxyAnimation');
         D4.requireMinArgs(positional, 1, 'removeListener');
-        final listener = D4.getRequiredArg<dynamic>(positional, 0, 'listener', 'removeListener');
-        t.removeListener(listener);
+        if (positional.isEmpty) {
+          throw ArgumentError('removeListener: Missing required argument "listener" at position 0');
+        }
+        final listenerRaw = positional[0];
+        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
         return null;
       },
       'addStatusListener': (visitor, target, positional, named, typeArgs) {
@@ -3632,8 +3600,8 @@ BridgedClass _createProxyAnimationBridge() {
       '': 'ProxyAnimation([Animation<double>? animation])',
     },
     methodSignatures: {
-      'addListener': 'void addListener(InvalidType listener)',
-      'removeListener': 'void removeListener(InvalidType listener)',
+      'addListener': 'void addListener(VoidCallback listener)',
+      'removeListener': 'void removeListener(VoidCallback listener)',
       'addStatusListener': 'void addStatusListener(AnimationStatusListener listener)',
       'removeStatusListener': 'void removeStatusListener(AnimationStatusListener listener)',
       'drive': 'Animation<U> drive(Animatable<U> child)',
@@ -3695,15 +3663,21 @@ BridgedClass _createReverseAnimationBridge() {
       'addListener': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_4.ReverseAnimation>(target, 'ReverseAnimation');
         D4.requireMinArgs(positional, 1, 'addListener');
-        final listener = D4.getRequiredArg<dynamic>(positional, 0, 'listener', 'addListener');
-        t.addListener(listener);
+        if (positional.isEmpty) {
+          throw ArgumentError('addListener: Missing required argument "listener" at position 0');
+        }
+        final listenerRaw = positional[0];
+        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
         return null;
       },
       'removeListener': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_4.ReverseAnimation>(target, 'ReverseAnimation');
         D4.requireMinArgs(positional, 1, 'removeListener');
-        final listener = D4.getRequiredArg<dynamic>(positional, 0, 'listener', 'removeListener');
-        t.removeListener(listener);
+        if (positional.isEmpty) {
+          throw ArgumentError('removeListener: Missing required argument "listener" at position 0');
+        }
+        final listenerRaw = positional[0];
+        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
         return null;
       },
       'addStatusListener': (visitor, target, positional, named, typeArgs) {
@@ -3777,8 +3751,8 @@ BridgedClass _createReverseAnimationBridge() {
       '': 'ReverseAnimation(Animation<double> parent)',
     },
     methodSignatures: {
-      'addListener': 'void addListener(InvalidType listener)',
-      'removeListener': 'void removeListener(InvalidType listener)',
+      'addListener': 'void addListener(VoidCallback listener)',
+      'removeListener': 'void removeListener(VoidCallback listener)',
       'addStatusListener': 'void addStatusListener(AnimationStatusListener listener)',
       'removeStatusListener': 'void removeStatusListener(AnimationStatusListener listener)',
       'drive': 'Animation<U> drive(Animatable<U> child)',
@@ -3846,15 +3820,21 @@ BridgedClass _createCurvedAnimationBridge() {
       'addListener': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_4.CurvedAnimation>(target, 'CurvedAnimation');
         D4.requireMinArgs(positional, 1, 'addListener');
-        final listener = D4.getRequiredArg<dynamic>(positional, 0, 'listener', 'addListener');
-        t.addListener(listener);
+        if (positional.isEmpty) {
+          throw ArgumentError('addListener: Missing required argument "listener" at position 0');
+        }
+        final listenerRaw = positional[0];
+        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
         return null;
       },
       'removeListener': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_4.CurvedAnimation>(target, 'CurvedAnimation');
         D4.requireMinArgs(positional, 1, 'removeListener');
-        final listener = D4.getRequiredArg<dynamic>(positional, 0, 'listener', 'removeListener');
-        t.removeListener(listener);
+        if (positional.isEmpty) {
+          throw ArgumentError('removeListener: Missing required argument "listener" at position 0');
+        }
+        final listenerRaw = positional[0];
+        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
         return null;
       },
       'addStatusListener': (visitor, target, positional, named, typeArgs) {
@@ -3901,8 +3881,8 @@ BridgedClass _createCurvedAnimationBridge() {
       '': 'CurvedAnimation({required Animation<double> parent, required Curve curve, Curve? reverseCurve})',
     },
     methodSignatures: {
-      'addListener': 'void addListener(InvalidType listener)',
-      'removeListener': 'void removeListener(InvalidType listener)',
+      'addListener': 'void addListener(VoidCallback listener)',
+      'removeListener': 'void removeListener(VoidCallback listener)',
       'addStatusListener': 'void addStatusListener(AnimationStatusListener listener)',
       'removeStatusListener': 'void removeStatusListener(AnimationStatusListener listener)',
       'drive': 'Animation<U> drive(Animatable<U> child)',
@@ -3945,14 +3925,8 @@ BridgedClass _createTrainHoppingAnimationBridge() {
         D4.requireMinArgs(positional, 2, 'TrainHoppingAnimation');
         final currentTrain = D4.getRequiredArg<$flutter_1.Animation<double>>(positional, 0, '_currentTrain', 'TrainHoppingAnimation');
         final nextTrain = D4.getRequiredArg<$flutter_1.Animation<double>?>(positional, 1, '_nextTrain', 'TrainHoppingAnimation');
-        if (!named.containsKey('onSwitchedTrain')) {
-          return $flutter_4.TrainHoppingAnimation(currentTrain, nextTrain);
-        }
-        if (named.containsKey('onSwitchedTrain')) {
-          final onSwitchedTrain = D4.getRequiredNamedArg<dynamic>(named, 'onSwitchedTrain', 'TrainHoppingAnimation');
-          return $flutter_4.TrainHoppingAnimation(currentTrain, nextTrain, onSwitchedTrain: onSwitchedTrain);
-        }
-        throw StateError('Unreachable: all named parameter combinations should be covered');
+        final onSwitchedTrainRaw = named['onSwitchedTrain'];
+        return $flutter_4.TrainHoppingAnimation(currentTrain, nextTrain, onSwitchedTrain: onSwitchedTrainRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onSwitchedTrainRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
       },
     },
     getters: {
@@ -3966,22 +3940,30 @@ BridgedClass _createTrainHoppingAnimationBridge() {
       'currentTrain': (visitor, target) => D4.validateTarget<$flutter_4.TrainHoppingAnimation>(target, 'TrainHoppingAnimation').currentTrain,
     },
     setters: {
-      'onSwitchedTrain': (visitor, target, value) => 
-        D4.validateTarget<$flutter_4.TrainHoppingAnimation>(target, 'TrainHoppingAnimation').onSwitchedTrain = value as dynamic,
+      'onSwitchedTrain': (visitor, target, value) {
+        final onSwitchedTrainRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onSwitchedTrain');
+        D4.validateTarget<$flutter_4.TrainHoppingAnimation>(target, 'TrainHoppingAnimation').onSwitchedTrain = onSwitchedTrainRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onSwitchedTrainRaw, []); await Future.delayed(const Duration(milliseconds: 1)); };
+      },
     },
     methods: {
       'addListener': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_4.TrainHoppingAnimation>(target, 'TrainHoppingAnimation');
         D4.requireMinArgs(positional, 1, 'addListener');
-        final listener = D4.getRequiredArg<dynamic>(positional, 0, 'listener', 'addListener');
-        t.addListener(listener);
+        if (positional.isEmpty) {
+          throw ArgumentError('addListener: Missing required argument "listener" at position 0');
+        }
+        final listenerRaw = positional[0];
+        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
         return null;
       },
       'removeListener': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_4.TrainHoppingAnimation>(target, 'TrainHoppingAnimation');
         D4.requireMinArgs(positional, 1, 'removeListener');
-        final listener = D4.getRequiredArg<dynamic>(positional, 0, 'listener', 'removeListener');
-        t.removeListener(listener);
+        if (positional.isEmpty) {
+          throw ArgumentError('removeListener: Missing required argument "listener" at position 0');
+        }
+        final listenerRaw = positional[0];
+        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
         return null;
       },
       'addStatusListener': (visitor, target, positional, named, typeArgs) {
@@ -4057,11 +4039,11 @@ BridgedClass _createTrainHoppingAnimationBridge() {
       },
     },
     constructorSignatures: {
-      '': 'TrainHoppingAnimation(Animation<double> _currentTrain, Animation<double>? _nextTrain, {InvalidType onSwitchedTrain})',
+      '': 'TrainHoppingAnimation(Animation<double> _currentTrain, Animation<double>? _nextTrain, {VoidCallback? onSwitchedTrain})',
     },
     methodSignatures: {
-      'addListener': 'void addListener(InvalidType listener)',
-      'removeListener': 'void removeListener(InvalidType listener)',
+      'addListener': 'void addListener(VoidCallback listener)',
+      'removeListener': 'void removeListener(VoidCallback listener)',
       'addStatusListener': 'void addStatusListener(AnimationStatusListener listener)',
       'removeStatusListener': 'void removeStatusListener(AnimationStatusListener listener)',
       'drive': 'Animation<U> drive(Animatable<U> child)',
@@ -4082,7 +4064,7 @@ BridgedClass _createTrainHoppingAnimationBridge() {
       'isCompleted': 'bool get isCompleted',
       'isAnimating': 'bool get isAnimating',
       'isForwardOrCompleted': 'bool get isForwardOrCompleted',
-      'onSwitchedTrain': 'InvalidType get onSwitchedTrain',
+      'onSwitchedTrain': 'VoidCallback? get onSwitchedTrain',
       'currentTrain': 'Animation<double>? get currentTrain',
     },
     setterSignatures: {
@@ -4119,15 +4101,21 @@ BridgedClass _createCompoundAnimationBridge() {
       'addListener': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_4.CompoundAnimation>(target, 'CompoundAnimation');
         D4.requireMinArgs(positional, 1, 'addListener');
-        final listener = D4.getRequiredArg<dynamic>(positional, 0, 'listener', 'addListener');
-        t.addListener(listener);
+        if (positional.isEmpty) {
+          throw ArgumentError('addListener: Missing required argument "listener" at position 0');
+        }
+        final listenerRaw = positional[0];
+        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
         return null;
       },
       'removeListener': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_4.CompoundAnimation>(target, 'CompoundAnimation');
         D4.requireMinArgs(positional, 1, 'removeListener');
-        final listener = D4.getRequiredArg<dynamic>(positional, 0, 'listener', 'removeListener');
-        t.removeListener(listener);
+        if (positional.isEmpty) {
+          throw ArgumentError('removeListener: Missing required argument "listener" at position 0');
+        }
+        final listenerRaw = positional[0];
+        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
         return null;
       },
       'addStatusListener': (visitor, target, positional, named, typeArgs) {
@@ -4208,8 +4196,8 @@ BridgedClass _createCompoundAnimationBridge() {
       },
     },
     methodSignatures: {
-      'addListener': 'void addListener(InvalidType listener)',
-      'removeListener': 'void removeListener(InvalidType listener)',
+      'addListener': 'void addListener(VoidCallback listener)',
+      'removeListener': 'void removeListener(VoidCallback listener)',
       'addStatusListener': 'void addStatusListener(AnimationStatusListener listener)',
       'removeStatusListener': 'void removeStatusListener(AnimationStatusListener listener)',
       'drive': 'Animation<U> drive(Animatable<U> child)',
@@ -4270,15 +4258,21 @@ BridgedClass _createAnimationMeanBridge() {
       'addListener': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_4.AnimationMean>(target, 'AnimationMean');
         D4.requireMinArgs(positional, 1, 'addListener');
-        final listener = D4.getRequiredArg<dynamic>(positional, 0, 'listener', 'addListener');
-        t.addListener(listener);
+        if (positional.isEmpty) {
+          throw ArgumentError('addListener: Missing required argument "listener" at position 0');
+        }
+        final listenerRaw = positional[0];
+        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
         return null;
       },
       'removeListener': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_4.AnimationMean>(target, 'AnimationMean');
         D4.requireMinArgs(positional, 1, 'removeListener');
-        final listener = D4.getRequiredArg<dynamic>(positional, 0, 'listener', 'removeListener');
-        t.removeListener(listener);
+        if (positional.isEmpty) {
+          throw ArgumentError('removeListener: Missing required argument "listener" at position 0');
+        }
+        final listenerRaw = positional[0];
+        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
         return null;
       },
       'addStatusListener': (visitor, target, positional, named, typeArgs) {
@@ -4362,8 +4356,8 @@ BridgedClass _createAnimationMeanBridge() {
       '': 'AnimationMean({required Animation<double> left, required Animation<double> right})',
     },
     methodSignatures: {
-      'addListener': 'void addListener(InvalidType listener)',
-      'removeListener': 'void removeListener(InvalidType listener)',
+      'addListener': 'void addListener(VoidCallback listener)',
+      'removeListener': 'void removeListener(VoidCallback listener)',
       'addStatusListener': 'void addStatusListener(AnimationStatusListener listener)',
       'removeStatusListener': 'void removeStatusListener(AnimationStatusListener listener)',
       'drive': 'Animation<U> drive(Animatable<U> child)',
@@ -4425,15 +4419,21 @@ BridgedClass _createAnimationMaxBridge() {
       'addListener': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_4.AnimationMax>(target, 'AnimationMax');
         D4.requireMinArgs(positional, 1, 'addListener');
-        final listener = D4.getRequiredArg<dynamic>(positional, 0, 'listener', 'addListener');
-        t.addListener(listener);
+        if (positional.isEmpty) {
+          throw ArgumentError('addListener: Missing required argument "listener" at position 0');
+        }
+        final listenerRaw = positional[0];
+        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
         return null;
       },
       'removeListener': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_4.AnimationMax>(target, 'AnimationMax');
         D4.requireMinArgs(positional, 1, 'removeListener');
-        final listener = D4.getRequiredArg<dynamic>(positional, 0, 'listener', 'removeListener');
-        t.removeListener(listener);
+        if (positional.isEmpty) {
+          throw ArgumentError('removeListener: Missing required argument "listener" at position 0');
+        }
+        final listenerRaw = positional[0];
+        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
         return null;
       },
       'addStatusListener': (visitor, target, positional, named, typeArgs) {
@@ -4517,8 +4517,8 @@ BridgedClass _createAnimationMaxBridge() {
       '': 'AnimationMax(Animation<T> first, Animation<T> next)',
     },
     methodSignatures: {
-      'addListener': 'void addListener(InvalidType listener)',
-      'removeListener': 'void removeListener(InvalidType listener)',
+      'addListener': 'void addListener(VoidCallback listener)',
+      'removeListener': 'void removeListener(VoidCallback listener)',
       'addStatusListener': 'void addStatusListener(AnimationStatusListener listener)',
       'removeStatusListener': 'void removeStatusListener(AnimationStatusListener listener)',
       'drive': 'Animation<U> drive(Animatable<U> child)',
@@ -4580,15 +4580,21 @@ BridgedClass _createAnimationMinBridge() {
       'addListener': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_4.AnimationMin>(target, 'AnimationMin');
         D4.requireMinArgs(positional, 1, 'addListener');
-        final listener = D4.getRequiredArg<dynamic>(positional, 0, 'listener', 'addListener');
-        t.addListener(listener);
+        if (positional.isEmpty) {
+          throw ArgumentError('addListener: Missing required argument "listener" at position 0');
+        }
+        final listenerRaw = positional[0];
+        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
         return null;
       },
       'removeListener': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_4.AnimationMin>(target, 'AnimationMin');
         D4.requireMinArgs(positional, 1, 'removeListener');
-        final listener = D4.getRequiredArg<dynamic>(positional, 0, 'listener', 'removeListener');
-        t.removeListener(listener);
+        if (positional.isEmpty) {
+          throw ArgumentError('removeListener: Missing required argument "listener" at position 0');
+        }
+        final listenerRaw = positional[0];
+        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
         return null;
       },
       'addStatusListener': (visitor, target, positional, named, typeArgs) {
@@ -4672,8 +4678,8 @@ BridgedClass _createAnimationMinBridge() {
       '': 'AnimationMin(Animation<T> first, Animation<T> next)',
     },
     methodSignatures: {
-      'addListener': 'void addListener(InvalidType listener)',
-      'removeListener': 'void removeListener(InvalidType listener)',
+      'addListener': 'void addListener(VoidCallback listener)',
+      'removeListener': 'void removeListener(VoidCallback listener)',
       'addStatusListener': 'void addStatusListener(AnimationStatusListener listener)',
       'removeStatusListener': 'void removeStatusListener(AnimationStatusListener listener)',
       'drive': 'Animation<U> drive(Animatable<U> child)',
@@ -4723,15 +4729,21 @@ BridgedClass _createAnimationWithParentMixinBridge() {
       'addListener': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_4.AnimationWithParentMixin>(target, 'AnimationWithParentMixin');
         D4.requireMinArgs(positional, 1, 'addListener');
-        final listener = D4.getRequiredArg<dynamic>(positional, 0, 'listener', 'addListener');
-        t.addListener(listener);
+        if (positional.isEmpty) {
+          throw ArgumentError('addListener: Missing required argument "listener" at position 0');
+        }
+        final listenerRaw = positional[0];
+        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
         return null;
       },
       'removeListener': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_4.AnimationWithParentMixin>(target, 'AnimationWithParentMixin');
         D4.requireMinArgs(positional, 1, 'removeListener');
-        final listener = D4.getRequiredArg<dynamic>(positional, 0, 'listener', 'removeListener');
-        t.removeListener(listener);
+        if (positional.isEmpty) {
+          throw ArgumentError('removeListener: Missing required argument "listener" at position 0');
+        }
+        final listenerRaw = positional[0];
+        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
         return null;
       },
       'addStatusListener': (visitor, target, positional, named, typeArgs) {
@@ -4756,8 +4768,8 @@ BridgedClass _createAnimationWithParentMixinBridge() {
       },
     },
     methodSignatures: {
-      'addListener': 'void addListener(InvalidType listener)',
-      'removeListener': 'void removeListener(InvalidType listener)',
+      'addListener': 'void addListener(VoidCallback listener)',
+      'removeListener': 'void removeListener(VoidCallback listener)',
       'addStatusListener': 'void addStatusListener(AnimationStatusListener listener)',
       'removeStatusListener': 'void removeStatusListener(AnimationStatusListener listener)',
     },
@@ -4883,15 +4895,21 @@ BridgedClass _createAnimationLocalListenersMixinBridge() {
       'addListener': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_6.AnimationLocalListenersMixin>(target, 'AnimationLocalListenersMixin');
         D4.requireMinArgs(positional, 1, 'addListener');
-        final listener = D4.getRequiredArg<dynamic>(positional, 0, 'listener', 'addListener');
-        t.addListener(listener);
+        if (positional.isEmpty) {
+          throw ArgumentError('addListener: Missing required argument "listener" at position 0');
+        }
+        final listenerRaw = positional[0];
+        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
         return null;
       },
       'removeListener': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_6.AnimationLocalListenersMixin>(target, 'AnimationLocalListenersMixin');
         D4.requireMinArgs(positional, 1, 'removeListener');
-        final listener = D4.getRequiredArg<dynamic>(positional, 0, 'listener', 'removeListener');
-        t.removeListener(listener);
+        if (positional.isEmpty) {
+          throw ArgumentError('removeListener: Missing required argument "listener" at position 0');
+        }
+        final listenerRaw = positional[0];
+        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
         return null;
       },
       'clearListeners': (visitor, target, positional, named, typeArgs) {
@@ -4908,8 +4926,8 @@ BridgedClass _createAnimationLocalListenersMixinBridge() {
     methodSignatures: {
       'didRegisterListener': 'void didRegisterListener()',
       'didUnregisterListener': 'void didUnregisterListener()',
-      'addListener': 'void addListener(InvalidType listener)',
-      'removeListener': 'void removeListener(InvalidType listener)',
+      'addListener': 'void addListener(VoidCallback listener)',
+      'removeListener': 'void removeListener(VoidCallback listener)',
       'clearListeners': 'void clearListeners()',
       'notifyListeners': 'void notifyListeners()',
     },
