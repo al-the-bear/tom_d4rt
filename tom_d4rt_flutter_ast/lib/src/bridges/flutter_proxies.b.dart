@@ -1,4 +1,4 @@
-// Generated: 2026-12-11T18:08:36.608835 by tom_d4rt_generator 1.78.0
+// Generated: 2026-12-22T20:46:53.338139 by tom_d4rt_generator 1.81.0
 /// D4rt Proxy Classes for flutter_material_bridges
 ///
 /// Generated proxy/adapter subclasses that delegate abstract methods
@@ -9,6 +9,7 @@
 library;
 
 // ignore_for_file: unused_import, invalid_use_of_protected_member, unnecessary_non_null_assertion, invalid_use_of_visible_for_testing_member, unused_local_variable, unintended_html_in_doc_comment, non_constant_identifier_names, unreachable_switch_case, unnecessary_cast, no_leading_underscores_for_local_identifiers, prefer_is_empty, unnecessary_question_mark, empty_constructor_bodies, prefer_const_constructors_in_immutables, prefer_final_fields, use_key_in_widget_constructors, annotate_overrides, must_call_super, no_logic_in_create_state, unused_field, deprecated_member_use, sort_child_properties_last, unnecessary_import
+// ignore_for_file: type=lint, strict_raw_type, inference_failure_on_instance_creation, inference_failure_on_function_invocation
 
 import 'package:flutter/material.dart';
 import 'package:flutter/painting.dart';

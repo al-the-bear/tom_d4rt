@@ -1,8 +1,9 @@
 // D4rt Bridge - Generated file, do not edit
 // Source: package:vector_math/vector_math_64.dart
-// Generated: 2026-12-11T18:10:08.820952 by tom_d4rt_generator 1.78.0
+// Generated: 2026-12-22T20:47:31.898771 by tom_d4rt_generator 1.81.0
 
 // ignore_for_file: unused_import, deprecated_member_use, prefer_function_declarations_over_variables, implementation_imports, sort_child_properties_last, non_constant_identifier_names, avoid_function_literals_in_foreach_calls, invalid_use_of_protected_member, unnecessary_non_null_assertion, invalid_use_of_visible_for_testing_member, unnecessary_cast, unused_local_variable, no_leading_underscores_for_local_identifiers, prefer_is_empty, unnecessary_question_mark, unreachable_switch_case, unintended_html_in_doc_comment, empty_constructor_bodies, prefer_const_constructors_in_immutables, prefer_final_fields, unused_field, must_call_super, no_logic_in_create_state, use_key_in_widget_constructors, annotate_overrides, non_const_argument_for_const_parameter, unnecessary_import
+// ignore_for_file: type=lint, strict_raw_type, inference_failure_on_instance_creation, inference_failure_on_function_invocation
 
 import 'package:tom_d4rt/d4rt.dart';
 import 'dart:math' as $dart_math;
@@ -1023,7 +1024,7 @@ BridgedClass _createAabb3Bridge() {
         final t = D4.validateTarget<$vector_math_1.Aabb3>(target, 'Aabb3');
         D4.requireMinArgs(positional, 1, 'intersectsWithTriangle');
         final other = D4.getRequiredArg<$vector_math_1.Triangle>(positional, 0, 'other', 'intersectsWithTriangle');
-        final epsilon = D4.getNamedArgWithDefault<double>(named, 'epsilon', 0.001);
+        final epsilon = D4.getNamedArgWithDefault<double>(named, 'epsilon', 1e-3);
         final result = D4.getOptionalNamedArg<$vector_math_1.IntersectionResult?>(named, 'result');
         return t.intersectsWithTriangle(other, epsilon: epsilon, result: result);
       },
@@ -1078,7 +1079,7 @@ BridgedClass _createAabb3Bridge() {
       'intersectsWithAabb3': 'bool intersectsWithAabb3(Aabb3 other)',
       'intersectsWithSphere': 'bool intersectsWithSphere(Sphere other)',
       'intersectsWithVector3': 'bool intersectsWithVector3(Vector3 other)',
-      'intersectsWithTriangle': 'bool intersectsWithTriangle(Triangle other, {double epsilon = 0.001, IntersectionResult? result})',
+      'intersectsWithTriangle': 'bool intersectsWithTriangle(Triangle other, {double epsilon = 1e-3, IntersectionResult? result})',
       'intersectsWithPlane': 'bool intersectsWithPlane(Plane other, {IntersectionResult? result})',
       'intersectsWithQuad': 'bool intersectsWithQuad(Quad other, {IntersectionResult? result})',
     },
@@ -2791,7 +2792,7 @@ BridgedClass _createObb3Bridge() {
         final t = D4.validateTarget<$vector_math_1.Obb3>(target, 'Obb3');
         D4.requireMinArgs(positional, 1, 'intersectsWithObb3');
         final other = D4.getRequiredArg<$vector_math_1.Obb3>(positional, 0, 'other', 'intersectsWithObb3');
-        final epsilon = D4.getOptionalArgWithDefault<double>(positional, 1, 'epsilon', 0.001);
+        final epsilon = D4.getOptionalArgWithDefault<double>(positional, 1, 'epsilon', 1e-3);
         return t.intersectsWithObb3(other, epsilon);
       },
       'intersectsWithTriangle': (visitor, target, positional, named, typeArgs) {
@@ -2829,7 +2830,7 @@ BridgedClass _createObb3Bridge() {
       'transform': 'void transform(Matrix4 t)',
       'copyCorner': 'void copyCorner(int cornerIndex, Vector3 corner)',
       'closestPointTo': 'void closestPointTo(Vector3 p, Vector3 q)',
-      'intersectsWithObb3': 'bool intersectsWithObb3(Obb3 other, [double epsilon = 0.001])',
+      'intersectsWithObb3': 'bool intersectsWithObb3(Obb3 other, [double epsilon = 1e-3])',
       'intersectsWithTriangle': 'bool intersectsWithTriangle(Triangle other, {IntersectionResult? result})',
       'intersectsWithVector3': 'bool intersectsWithVector3(Vector3 other)',
       'intersectsWithQuad': 'bool intersectsWithQuad(Quad other, {IntersectionResult? result})',

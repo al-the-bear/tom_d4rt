@@ -1,5 +1,33 @@
 # Changelog
 
+## 1.81.0
+
+### Changed — the output verification follows the generator's policy, not the consumer's (gen_strict)
+
+`--verify-output` analysed the written files with `dart analyze` under the
+consuming package's `analysis_options.yaml`, so the consumer's settings
+decided the verdict: a strict mode (`strict-inference`, `strict-raw-types`) or
+a lint raised to `warning` failed a regeneration, and an error code set to
+`ignore` (e.g. `uri_does_not_exist: ignore`) made the verification blind to
+the defects it exists for. Now the files are analysed in-process, in the
+package's resolution, under the generator's own options file
+(`.dart_tool/tom_d4rt_generator/verify_analysis_options.yaml`): the
+analyzer's defaults, no strict modes, no lints. A lint is never fatal, also
+when raised. `analyzeUnderGeneratorPolicy` is the new entry point;
+`analyzePaths` (`dart analyze`) stays for analysing a package as its
+consumer sees it.
+
+### Changed — generated files silence lints and the strict-mode codes
+
+Every generated Dart file carries a second line
+`// ignore_for_file: type=lint, strict_raw_type, inference_failure_on_instance_creation, inference_failure_on_function_invocation`
+(`generatedFileIgnoreLine`), so a package's own `dart analyze` reports no
+lint (also one it raises to an error) and nothing only `strict-inference` /
+`strict-raw-types` report in code it did not write. `strict-casts` is not
+silenced. A plain double-quoted default value is written single-quoted.
+
+Every generated file changes (its header): regenerate.
+
 ## Unreleased
 
 ### Changed — `--timings` on tom_analyzer_shared's `PhaseTimings`

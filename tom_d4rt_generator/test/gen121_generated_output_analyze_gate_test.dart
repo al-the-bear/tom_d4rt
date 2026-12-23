@@ -58,6 +58,7 @@ import 'dart:io';
 import 'package:path/path.dart' as p;
 import 'package:test/test.dart';
 import 'package:tom_d4rt_generator/src/bridge_api.dart' as api;
+import 'package:tom_d4rt_generator/src/generated_stamp.dart' show generatedFileIgnoreLine;
 import 'package:tom_d4rt_generator/src/bridge_config.dart';
 import 'package:tom_d4rt_generator/src/bridge_generator.dart';
 import 'package:tom_d4rt_generator/src/verification/generated_output_analysis.dart';
@@ -109,6 +110,18 @@ class Counter {
   int bump(int by) => value += by;
 
   String get label => 'c\$value';
+}
+
+/// gen_strict: a generic class (raw types and uninferred creations under the
+/// strict modes) and a double-quoted default (prefer_single_quotes).
+class ZomHolder<T> {
+  ZomHolder();
+
+  T? held;
+
+  bool get isEmpty => held == null;
+
+  String tag([String prefix = ""]) => '\$prefix\$held';
 }
 ''');
   File(p.join(libDir.path, 'level_part.dart')).writeAsStringSync('''
@@ -722,5 +735,59 @@ void main() {
             'class that motivated it. All diagnostics:\n${all.join('\n')}',
       );
     }, timeout: const Timeout.factor(10));
+
+    // gen_strict: a consumer's own `dart analyze` reads the generated files
+    // under ITS options. Strict modes and lints are its choice for its own
+    // code; the generated header silences what only they report
+    // (`generatedFileIgnoreLine`), so such a consumer sees nothing in them.
+    const strictConsumerOptions =
+        'analyzer:\n'
+        '  language:\n'
+        '    strict-inference: true\n'
+        '    strict-raw-types: true\n'
+        '  errors:\n'
+        '    prefer_single_quotes: warning\n'
+        'linter:\n'
+        '  rules:\n'
+        '    - prefer_single_quotes\n';
+
+    Future<List<Diagnostic>> analyseAsStrictConsumer() async {
+      final options = File(p.join(gate.root.path, 'analysis_options.yaml'))
+        ..writeAsStringSync(strictConsumerOptions);
+      try {
+        final generated = File(gate.generatedFilePath).resolveSymbolicLinksSync();
+        return (await analyzeDirectory(gate.root.path))
+            .where((d) => File(d.file).resolveSymbolicLinksSync() == generated)
+            .toList();
+      } finally {
+        options.deleteSync();
+      }
+    }
+
+    test('G-GEN121-07: a consumer with strict-inference, strict-raw-types and '
+        'a lint raised to warning sees nothing in the generated file '
+        '[2026-12-22] (PASS)', () async {
+      final diagnostics = await analyseAsStrictConsumer();
+      expect(diagnostics, isEmpty, reason: diagnostics.join('\n'));
+    }, timeout: const Timeout.factor(10));
+
+    test('G-GEN121-08: without the generated ignore line the same consumer '
+        'sees the strict findings [2026-12-22] (PASS)', () async {
+      // Anti-vacuity for G-GEN121-07: the fixture really emits what the
+      // strict modes and the lint report.
+      expect(gate.readGenerated(), contains(generatedFileIgnoreLine));
+      gate.writeGenerated(
+        gate.readGenerated().replaceFirst(generatedFileIgnoreLine, ''),
+      );
+      final codes = (await analyseAsStrictConsumer()).map((d) => d.code).toSet();
+      expect(codes, contains('STRICT_RAW_TYPE'), reason: '$codes');
+    }, timeout: const Timeout.factor(10));
+
+    test('G-GEN121-09: a double-quoted default is written single-quoted '
+        '[2026-12-22] (PASS)', () {
+      final source = gate.readGenerated();
+      expect(source, contains("'prefix', '')"));
+      expect(source, isNot(contains('""')));
+    });
   });
 }
