@@ -21,10 +21,10 @@ packages:
     dependency: transitive
     description:
       name: archive
-      sha256: "2fda90592c0afd219c5e285618a98da835cd10df38372666093d25dfe457a2d0"
+      sha256: "57670d6054bd89d25a1ad52c56ffb8e126e2bef28302e0d36c9a1368a7e74cce"
       url: "https://pub.dev"
     source: hosted
-    version: "4.7.1"
+    version: "4.8.0"
   args:
     dependency: "direct main"
     description:
@@ -677,10 +677,10 @@ packages:
     dependency: "direct main"
     description:
       name: tom_build_base
-      sha256: "7baec2ad8f4002f6bd9112baf6ad69c9fdb9c9797ec36a29734e1f0233c0063c"
+      sha256: "19177f27734d958a5c393c0c9b4a10c1491cc0164edd01bcd5bb69d034728186"
       url: "https://pub.dev"
     source: hosted
-    version: "2.72.0"
+    version: "2.75.0"
   tom_d4rt:
     dependency: "direct main"
     description:

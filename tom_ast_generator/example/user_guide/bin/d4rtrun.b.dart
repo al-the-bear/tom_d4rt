@@ -1,8 +1,9 @@
 // D4rt Bridge - Generated file, do not edit
 // Test runner for user_guide_example
-// Generated: 2026-12-11T18:00:37.981760 by tom_d4rt_generator 1.78.0
+// Generated: 2026-12-22T20:44:43.224380 by tom_d4rt_generator 1.81.0
 
 // ignore_for_file: avoid_print
+// ignore_for_file: type=lint, strict_raw_type, inference_failure_on_instance_creation, inference_failure_on_function_invocation
 
 //
 // Usage:

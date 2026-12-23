@@ -315,6 +315,7 @@ String generateTestRunnerContent(
   buffer.writeln();
   // Suppress linter warnings common in generated test runners
   buffer.writeln('// ignore_for_file: avoid_print');
+  buffer.writeln(generatedFileIgnoreLine);
   buffer.writeln();
   buffer.writeln('//');
   buffer.writeln('// Usage:');

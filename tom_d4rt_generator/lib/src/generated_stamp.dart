@@ -114,3 +114,29 @@ Future<bool> writeGeneratedFile(
   await file.writeAsString(content);
   return true;
 }
+
+/// The second `// ignore_for_file:` line of every generated Dart file: what a
+/// consumer's own analysis must not report in code it did not write.
+///
+/// `type=lint` silences every lint, also one the consumer raises to an error
+/// in its `analysis_options.yaml`: a lint is a style rule for hand-written
+/// code. The three codes are what only the strict language modes report
+/// (`strict-raw-types`, `strict-inference`); the generator does not write to
+/// them, and its output verification runs without them. `strict-casts` is not
+/// silenced: its findings are compile-time-error codes, which could hide a
+/// real defect.
+const String generatedFileIgnoreLine =
+    '// ignore_for_file: type=lint, strict_raw_type, '
+    'inference_failure_on_instance_creation, '
+    'inference_failure_on_function_invocation';
+
+final _plainDoubleQuoted = RegExp(r'''^"([^"'\\$\n\r]*)"$''');
+
+/// [source], a default value's source text, with a plain double-quoted string
+/// literal (no quote, backslash or `$` inside) written single-quoted, as Dart
+/// style has it; anything else unchanged, since re-quoting it could change
+/// its value.
+String singleQuotedLiteral(String source) {
+  final m = _plainDoubleQuoted.firstMatch(source.trim());
+  return m == null ? source : "'${m.group(1)}'";
+}

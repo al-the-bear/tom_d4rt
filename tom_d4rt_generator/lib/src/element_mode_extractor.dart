@@ -26,6 +26,7 @@ import 'package:analyzer/dart/element/element.dart';
 import 'package:analyzer/dart/element/nullability_suffix.dart';
 import 'package:analyzer/dart/element/type.dart';
 
+import 'generated_stamp.dart' show singleQuotedLiteral;
 import 'bridge_generator.dart'
     show
         BridgeGenerator,
@@ -428,14 +429,15 @@ class ElementModeExtractor {
     final init = param.constantInitializer;
     if (init != null) {
       try {
-        return init.toSource();
+        return singleQuotedLiteral(init.toSource());
       } catch (_) {
         // Some constant initializers may not be renderable — fall through.
       }
     }
     // Fall back to the defaultValueCode string the element exposes.
     if (param.hasDefaultValue) {
-      return param.defaultValueCode;
+      final code = param.defaultValueCode;
+      return code == null ? null : singleQuotedLiteral(code);
     }
     return null;
   }
