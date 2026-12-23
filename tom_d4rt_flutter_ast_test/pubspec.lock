@@ -21,10 +21,10 @@ packages:
     dependency: transitive
     description:
       name: archive
-      sha256: "2fda90592c0afd219c5e285618a98da835cd10df38372666093d25dfe457a2d0"
+      sha256: "57670d6054bd89d25a1ad52c56ffb8e126e2bef28302e0d36c9a1368a7e74cce"
       url: "https://pub.dev"
     source: hosted
-    version: "4.7.1"
+    version: "4.8.0"
   args:
     dependency: transitive
     description:
@@ -532,10 +532,10 @@ packages:
     dependency: transitive
     description:
       name: tom_build_base
-      sha256: "7a332c9555e06537fe630fc544c6a278b7e93156d72e93ce1d4bf3de4d630609"
+      sha256: "19177f27734d958a5c393c0c9b4a10c1491cc0164edd01bcd5bb69d034728186"
       url: "https://pub.dev"
     source: hosted
-    version: "2.74.0"
+    version: "2.75.0"
   tom_d4rt_ast:
     dependency: "direct main"
     description:
@@ -550,7 +550,7 @@ packages:
       path: "../tom_d4rt_flutter_ast"
       relative: true
     source: path
-    version: "0.18.8"
+    version: "0.18.9"
   tom_dcli:
     dependency: transitive
     description:

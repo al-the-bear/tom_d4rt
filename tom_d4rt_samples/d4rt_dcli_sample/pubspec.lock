@@ -21,10 +21,10 @@ packages:
     dependency: transitive
     description:
       name: archive
-      sha256: "2fda90592c0afd219c5e285618a98da835cd10df38372666093d25dfe457a2d0"
+      sha256: "57670d6054bd89d25a1ad52c56ffb8e126e2bef28302e0d36c9a1368a7e74cce"
       url: "https://pub.dev"
     source: hosted
-    version: "4.7.1"
+    version: "4.8.0"
   args:
     dependency: transitive
     description:
@@ -589,10 +589,10 @@ packages:
     dependency: transitive
     description:
       name: tom_build_base
-      sha256: "7a332c9555e06537fe630fc544c6a278b7e93156d72e93ce1d4bf3de4d630609"
+      sha256: "19177f27734d958a5c393c0c9b4a10c1491cc0164edd01bcd5bb69d034728186"
       url: "https://pub.dev"
     source: hosted
-    version: "2.74.0"
+    version: "2.75.0"
   tom_d4rt:
     dependency: "direct main"
     description:
@@ -605,10 +605,10 @@ packages:
     dependency: "direct main"
     description:
       name: tom_d4rt_dcli
-      sha256: d6e17898d3369dd84187752b3614aee54cd539b08a7ba40a704d9e5fe60f7209
+      sha256: "740845d35b2c134f550059ef5a0eb6d527736e7d91f7e25bfbe7b6a0e37b8a4b"
       url: "https://pub.dev"
     source: hosted
-    version: "2.10.2"
+    version: "2.10.3"
   tom_d4rt_generator:
     dependency: "direct dev"
     description:
