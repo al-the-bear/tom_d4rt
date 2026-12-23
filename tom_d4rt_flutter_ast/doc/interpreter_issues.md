@@ -23,7 +23,7 @@ heading text verbatim, so a marker changed without the table (or the
 reverse) fails the suite. Re-derive; do not hand-edit one side alone.
 
 | Marker | Section (heading text, verbatim) | What it is |
-| ------ | -------------------------------- | ---------- |
+| --- | --- | --- |
 | `[ ]` | Open (GEN-125) — an interpreted closure is rejected against a bridged function typedef (`VoidCallback`, `ValueChanged`) | An **interpreter / bridge** defect. Blast radius: every script closure passed to a parameter typed as a Flutter function typedef — which is every Flutter callback, on every widget, wherever a declared parameter type is checked. Nothing narrows it to the widgets the corpus happens to contain. Found 2026-09-06. **Fixed in the interpreter (scd136) and published in 1.192.0 / 0.177.0; re-measured 2026-09-28**, base corpus, both twins: 0 refused callbacks across 910 scripts, against 117 on 2026-09-15. Open until a FULL-corpus run at a published fix confirms the 4 failing extended files (sce160). |
 | `[~]` | Partially fixed — script-side / Flutter framework limitations | **Not an interpreter defect** — a rolling sweep log of demo-script fixes (layout overflow, unbounded constraints, platform-unsupported services). Rows whose "After" column reads `1*` note a residual that *is* interpreter-side; each of those is tracked by its own cluster. Last sweep 2026-04-29. |
 
@@ -74,7 +74,7 @@ workarounds reverted retest".
 So a run is compared on **pass / skip / fail**, all three:
 
 | change | reading |
-| ------ | ------- |
+| --- | --- |
 | fail rises | regression — the usual one |
 | **skip rises, pass unchanged** | **regression. A test stopped being measured.** Record it under a `**Rising skip:**` field in the entry, naming the file, exactly as a new failure would be |
 | skip rises, pass rises by the same amount | a test moved between files, or a driver was split. Say which |
@@ -672,7 +672,7 @@ being a convenience.
 baseline; the first pass measured 923/1/4.
 
 | file | script | signature | cause |
-| ---- | ------ | --------- | ---- |
+| --- | --- | --- | --- |
 | `_03` | `widgets/table_test.dart` | `List<Null>` vs `List<_Slot>` | SCD92 |
 | `_08` | `foundation/stack_filter_test.dart` | `List<Null>` vs `List<String>` | SCD92 |
 | `_05` | `services/keyboard_test.dart` | `Cannot access property 'logicalKey'` | healed in the delta; never diagnosed |
@@ -724,7 +724,7 @@ but it still reduced to a two-second in-process probe rather than a corpus run.
 **Verified, both twins, base corpus, path-resolved to the working tree:**
 
 | twin | result | `flutter_base_09` |
-| ---- | ------ | ----------------- |
+| --- | --- | --- |
 | `tom_d4rt_flutter_ast` | **927 / 1 / 0** | `+26` |
 | `tom_d4rt_flutter` | **927 / 1 / 0** | `+26` |
 
@@ -777,6 +777,7 @@ falling back to legacy heuristics, and the cluster fixes become
 removable.
 
 After fix:
+
 - sample_apps: 14/14 pass (tom_d4rt_flutter_test).
 - generator_interpreter_issues: 80 / ~2 / -1 (codecs_test pre-existing).
 - essential: 105 / -3, important: 161 / -3, secondary: 651 / ~1 / -2 —
@@ -830,6 +831,7 @@ collection-`if` semantics. Applied identically in
 landing this entry.
 
 After fix:
+
 - `animated_cross_fade_test` and `physical_model_test` now PASS in full.
 - `animated_switcher_test`, `backdrop_filter_test`, `shader_mask_test`
   cleared the null cast; their remaining failures are downstream
@@ -870,6 +872,7 @@ spec compliance (and discard the result) just continue. Also brought
 tom_d4rt's branch in sync with tom_d4rt_ast's nativeProxy-fallback.
 
 After fix:
+
 - 5/5 cluster scripts cleared the super.build error. 4 fully pass
   (`shortcut_serialization`, `single_activator`,
   `single_child_render_object_element`,
@@ -909,6 +912,7 @@ silent no-op, the script's `_field = …` assignments now run normally
 and `build()` reads the assigned value as expected.
 
 After (cluster-3) fix, re-checked individually:
+
 - `autofill_group_test.dart` — PASS
 - `page_storage_test.dart` — past the late-init error (now hits a
   different cluster-7 `key` lookup)
@@ -965,6 +969,7 @@ the normal prefixed/unprefixed import paths, so `import … as math;`
 correctly hides `min` from the unprefixed scope.
 
 After fix:
+
 - All `expected double, got NativeFunction` errors on Slider.min/max
   eliminated in `generator_interpreter_issues_test`.
 - `image_filtered_test` and `indexed_stack_test` past the cluster-5
@@ -1009,6 +1014,7 @@ top-level `build()` could return an `InterpretedInstance` of a
 because it only handled `BridgedInstance` / direct casts.
 
 To make the visitor available after `executeBundle` returns:
+
 - Added a public `D4.activeVisitor` getter (mirrored in tom_d4rt and
   tom_d4rt_ast) so embedders can read the most recently active
   visitor.
@@ -1019,6 +1025,7 @@ To make the visitor available after `executeBundle` returns:
   `_interpreter.visitor`.
 
 After fix:
+
 - Eliminates ALL "Expected Widget but got InterpretedInstance" errors
   in `generator_interpreter_issues_test` (was 10).
 - generator_interpreter_issues_test: 37/0/46 → **45/0/38** (+8 pass).
@@ -1100,6 +1107,7 @@ and tom_d4rt_ast):
   but for unprefixed access.
 
 After fix:
+
 - All 4 cluster scripts past the original error:
   `transition_delegate_test`, `sliver_animated_list_state_test`,
   `sliver_child_builder_delegate_test` (setState); `page_storage_test`
@@ -1188,6 +1196,7 @@ proxy's own `_lifecycleInProgress` re-entrancy guard.
    `_registerBridgedSupertypes`.
 
 After fix:
+
 - `render_physical_shape_test` (`CustomClipper<Path>`) — PASS.
 - `render_custom_single_child_layout_box_test` — PASS.
 - `layout_builder_adv_test`, `parent_data_widget_test`,
@@ -1313,6 +1322,7 @@ Extra supertype registry entries (`InheritedModel`,
 the InheritedWidget proxy.
 
 After fix:
+
 - `image_filtered_test` — PASS (was
   "type 'InterpretedInstance' is not a subtype of type 'Widget?' in
   type cast" on the ListView itemBuilder).
@@ -3526,7 +3536,7 @@ shader-pipeline initialisation and kills the engine asynchronously.
 Reproduction matrix (all on Linux test harness with `bisect_test.dart`):
 
 | Setup | Bundle | Result |
-| ----- | ------ | ------ |
+| --- | --- | --- |
 | Minimal repro: bare `ui.FragmentProgram` access in initState | 18 KB | PASS |
 | Demo state class + stubbed `build()` + `ui.FragmentProgram` access in initState | 430 KB | CRASH |
 | Demo state class + stubbed `build()` + NO `ui.FragmentProgram` access | 425 KB | PASS |
@@ -3596,6 +3606,7 @@ important / secondary.** Committed as `403e18ee`.
 ### [X] Fixed (28, 2026-04-26) — Plan E: InheritedWidget exact-type lookup honours interpreted subclass typeArgs
 
 **Affected scripts (gii):**
+
 - `widgets/window_scope_test.dart` — RESOLVED end-to-end
 - `widgets/inherited_theme_test.dart` — exact-type lookup machinery resolved; residual null-context boundary later fixed (Plan E2, `920032c7` / `80c5d1d4`)
 - `widgets/inherited_widget_test.dart` — same as above
@@ -3727,7 +3738,7 @@ so the SDK validation reaches user code unchanged.
 Reproduction matrix (all on Linux test harness with `bisect_test.dart`):
 
 | Setup | Result |
-| ----- | ------ |
+| --- | --- |
 | Full demo + `await p.toImage(0, 20)` in try/catch (3× runs) | PASS |
 | Full demo + `await p.toImage(0, 20)` without try/catch (unhandled) | PASS |
 | Full demo + the test alone in `hardly_relevant_classes_1_test.dart` | PASS |
@@ -4330,7 +4341,7 @@ prefer the longest match too.
 #### Mirror sites (fix must land in both)
 
 | Symbol | `tom_d4rt` (`lib/src/`) | `tom_d4rt_ast` (`lib/src/runtime/`) |
-| ------ | ----------------------- | ----------------------------------- |
+| --- | --- | --- |
 | `getRuntimeType` | `environment.dart:1474` | `environment.dart:1546` |
 | `BridgedEnumValue`-only branch | `environment.dart:1248` | `environment.dart:1560` |
 | `findBridgedEnumForValue` | `environment.dart:996` | `environment.dart:1031` |
@@ -4492,7 +4503,7 @@ failing them — the widget under test still builds, so the corpus reports
 `status=success` while the callback was silently refused. By raw count:
 
 | Signature | Count |
-| --------- | ----: |
+| --- | ---: |
 | `dynamic Function(double)` vs `ValueChanged` of `onChanged` | 144 |
 | `dynamic Function(dynamic)` vs `ValueChanged` of `onChanged` | 42 |
 | `dynamic Function(dynamic)` vs `ValueChanged` of `onElementCreated` | 24 |
@@ -4560,7 +4571,7 @@ rather than reject working callbacks.
 #### Mirror sites (fix must land in both)
 
 | Symbol | `tom_d4rt` (`lib/src/`) | `tom_d4rt_ast` (`lib/src/runtime/`) |
-| ------ | ----------------------- | ----------------------------------- |
+| --- | --- | --- |
 | `FunctionRuntimeType.isSubtypeOf` | `runtime_interfaces.dart:124` | `runtime_interfaces.dart:124` |
 | typedef → `BridgedClass` registration | `module_loader.dart:541` | `ast_module_loader.dart:497` |
 | `_checkArgumentType` | `callable.dart` | `callable.dart:437` |
@@ -4684,7 +4695,7 @@ it everywhere. A script subclass survives the crossing as a registered
 behind one — so a row closes exactly when a proxy exists AND exposes it:
 
 | case | state | rows |
-| ---- | ----- | ---- |
+| --- | --- | --- |
 | proxy exists and implements `D4InterpretedProxy` | works | `ThemeExtension`; the nine `Intent` rows, measured clean |
 | proxy exists but did NOT implement it | fixed by scd138 | `StatelessWidget`, `StatefulWidget` and 19 more |
 | **no proxy registered for the base at all** | **fixed in the tree by scf31, pre-publish** | `TwoDimensionalChildBuilderDelegate`, `RenderProxyBox` |
@@ -4812,9 +4823,9 @@ interpreter (`tom_d4rt_ast` 0.65.0), with a script subclass bound to a
 parameter declared as that subclass:
 
 | construction | `StatelessWidget` | `StatefulWidget` | `Intent` |
-| ------------ | ----------------- | ---------------- | -------- |
-| `const`      | refused           | refused          | refused  |
-| non-`const`  | binds             | binds            | binds    |
+| --- | --- | --- | --- |
+| `const` | refused | refused | refused |
+| non-`const` | binds | binds | binds |
 
 A `const` instance bound to a declared LOCAL binds; a typed `for-in` variable
 binds. Only the declared-PARAMETER and declared-COLLECTION sites refuse it.
@@ -4884,7 +4895,7 @@ resolves to the first branch: `Actions.invoke` hands back the PROXY, so
 scd119's retry sees it and no unwrap/rewrap boundary repair is owed.
 
 | file | resolution | summary | `type 'Intent' is not a subtype of …` |
-| ---- | ---------- | ------- | ---: |
+| --- | --- | --- | ---: |
 | `flutter_extended_21` | hosted 0.65.0 | `+47` | **5** |
 | `flutter_extended_21` | tree 0.156.0 | `+47` | **0** |
 | `flutter_extended_13` | hosted 0.65.0 | `+61` | **4** |
@@ -4983,6 +4994,24 @@ the newest covering the base corpus with `**Current base-corpus baseline.**`
 marker in the same edit; SCE255 in `test/interpreter_issues_doc_test.dart`
 fails when a marker is left on an older entry.
 
+**2026-12-23 — Flutter 3.50.3 trial in a scratch copy, outside this tree's
+record: the published twins need bridges generated on 3.50.** A note, not a
+verification run of this tree, so it stands above the entries: it measured the published
+`tom_d4rt_flutter` 1.13.5 and `tom_d4rt_flutter_ast` 0.18.9 (tom_d4rt
+1.295.0 / tom_d4rt_ast 0.276.0 / tom_d4rt_generator 1.81.0) on Flutter
+3.50.3 / Dart 3.14.3, in a clone with its own pub cache. The baseline
+markers stay on the entry below.
+
+- The published bridges do not compile on 3.50: they bridge
+  `ignoringSemantics` (IgnorePointer, AbsorbPointer, SliverIgnorePointer and
+  their render objects), which 3.50 removed.
+- With the bridges regenerated on 3.50, both twins' base and extended files
+  equal the entry below file for file (2195 / 3 / 0 each, 0 framework
+  errors).
+
+The results, the per-file table and the run metrics are in the quest's
+[flutter350_verification.d4rt.md](../../../../_ai/quests/d4rt/flutter350_verification.d4rt.md).
+
 ### 2026-12-12 — BOTH corpora (full run), both twins, at tom_d4rt 1.294.0 / tom_d4rt_ast 0.275.0 / tom_d4rt_generator 1.79.0: a Set from braces, bridged extensions on nullable on-types
 
 **Current full-corpus baseline.** The newest run of the full corpus; a new full
@@ -5013,7 +5042,7 @@ so generator 1.79.0 leaves both twins' bridges byte-identical (checked before
 publishing: the AST twin's freshness gate, the source twin's regeneration).
 
 | Package | `tom_d4rt` | `tom_d4rt_ast` | `tom_d4rt_generator` |
-| ------- | ---------- | -------------- | -------------------- |
+| --- | --- | --- | --- |
 | `tom_d4rt_flutter` | **1.294.0** | — | **1.79.0** |
 | `tom_d4rt_flutter/test/tom_d4rt_flutter_test_app` | **1.294.0** | — | — |
 | `tom_d4rt_flutter_ast` | **1.294.0** | **0.275.0** | **1.79.0** |
@@ -5023,7 +5052,7 @@ publishing: the AST twin's freshness gate, the source twin's regeneration).
 twin, hosted, one twin at a time:
 
 | Twin | Run | files | base (17) | extended 01–24 | extended 25 | extended 26–27 | full |
-| ---- | --- | ----- | --------- | -------------- | ----------- | -------------- | ---- |
+| --- | --- | --- | --- | --- | --- | --- | --- |
 | `tom_d4rt_flutter_ast` | `testlog_20261212-2110-dofull1-post` | 44 | 927 / 1 / 0 | 1239 / 2 / 0 | 12 / 0 / 0 | 17 / 0 / 0 | **2195 / 3 / 0** |
 | `tom_d4rt_flutter` | `testlog_20261212-2110-dofull1-post` | 44 | 927 / 1 / 0 | 1239 / 2 / 0 | 12 / 0 / 0 | 17 / 0 / 0 | **2195 / 3 / 0** |
 
@@ -5073,7 +5102,7 @@ path-resolved was identical to the base baseline in both twins (not
 recorded, as the rule says).
 
 | Package | `tom_d4rt` | `tom_d4rt_ast` | `tom_d4rt_generator` |
-| ------- | ---------- | -------------- | -------------------- |
+| --- | --- | --- | --- |
 | `tom_d4rt_flutter` | **1.292.0** | — | **1.78.0** |
 | `tom_d4rt_flutter/test/tom_d4rt_flutter_test_app` | **1.292.0** | — | — |
 | `tom_d4rt_flutter_ast` | **1.292.0** | **0.273.0** | **1.78.0** |
@@ -5083,7 +5112,7 @@ recorded, as the rule says).
 twin, hosted, one twin at a time:
 
 | Twin | Run | files | base (17) | extended 01–24 | extended 25 | extended 26–27 | full |
-| ---- | --- | ----- | --------- | -------------- | ----------- | -------------- | ---- |
+| --- | --- | --- | --- | --- | --- | --- | --- |
 | `tom_d4rt_flutter_ast` | `testlog_20261212-0338-objext1-post` | 44 | 927 / 1 / 0 | 1239 / 2 / 0 | 12 / 0 / 0 | 17 / 0 / 0 | **2195 / 3 / 0** |
 | `tom_d4rt_flutter` | `testlog_20261212-0338-objext1-post` | 44 | 927 / 1 / 0 | 1239 / 2 / 0 | 12 / 0 / 0 | 17 / 0 / 0 | **2195 / 3 / 0** |
 
@@ -5122,7 +5151,7 @@ baseline (not recorded, as the rule says). The AST twin moved to
 resolution: no).
 
 | Package | `tom_d4rt` | `tom_d4rt_ast` | `tom_d4rt_generator` |
-| ------- | ---------- | -------------- | -------------------- |
+| --- | --- | --- | --- |
 | `tom_d4rt_flutter` | **1.290.0** | — | **1.76.0** |
 | `tom_d4rt_flutter/test/tom_d4rt_flutter_test_app` | **1.290.0** | — | — |
 | `tom_d4rt_flutter_ast` | **1.290.0** | **0.271.0** | **1.76.0** |
@@ -5132,7 +5161,7 @@ resolution: no).
 hosted, one twin at a time:
 
 | Twin | Run | files | base (17) | extended 01–24 | extended 25 | extended 26–27 | full |
-| ---- | --- | ----- | --------- | -------------- | ----------- | -------------- | ---- |
+| --- | --- | --- | --- | --- | --- | --- | --- |
 | `tom_d4rt_flutter_ast` | `testlog_20261210-nsmset1-post` | 44 | 927 / 1 / 0 | 1239 / 2 / 0 | 12 / 0 / 0 | 17 / 0 / 0 | **2195 / 3 / 0** |
 | `tom_d4rt_flutter` | `testlog_20261210-nsmset1-post` | 44 | 927 / 1 / 0 | 1239 / 2 / 0 | 12 / 0 / 0 | 17 / 0 / 0 | **2195 / 3 / 0** |
 
@@ -5167,7 +5196,7 @@ The twins set neither deprecated option, and the interpreters are unchanged.
 The risk the decision named was timing-sensitive scripts.
 
 | Package | `tom_d4rt` | `tom_d4rt_ast` | `tom_d4rt_generator` |
-| ------- | ---------- | -------------- | -------------------- |
+| --- | --- | --- | --- |
 | `tom_d4rt_flutter` | **1.289.0** | — | **1.76.0** |
 | `tom_d4rt_flutter/test/tom_d4rt_flutter_test_app` | **1.289.0** | — | — |
 | `tom_d4rt_flutter_ast` | **1.289.0** | **0.270.0** | **1.76.0** |
@@ -5177,7 +5206,7 @@ The risk the decision named was timing-sensitive scripts.
 twin, hosted, one twin at a time, with the regenerated bridges in the tree:
 
 | Twin | Run | files | base (17) | extended 01–24 | extended 25 | extended 26–27 | full |
-| ---- | --- | ----- | --------- | -------------- | ----------- | -------------- | ---- |
+| --- | --- | --- | --- | --- | --- | --- | --- |
 | `tom_d4rt_flutter_ast` | `testlog_20261209-2150-genopts1-post` | 44 | 927 / 1 / 0 | 1239 / 2 / 0 | 12 / 0 / 0 | 17 / 0 / 0 | **2195 / 3 / 0** |
 | `tom_d4rt_flutter` | `testlog_20261209-2150-genopts1-post` | 44 | 927 / 1 / 0 | 1239 / 2 / 0 | 12 / 0 / 0 | 17 / 0 / 0 | **2195 / 3 / 0** |
 
@@ -5209,7 +5238,7 @@ helpers such as `listEquals`, `setEquals`, `mapEquals` and `compute`). Every
 other file changed only its generator stamp. The interpreters are unchanged.
 
 | Package | `tom_d4rt` | `tom_d4rt_ast` | `tom_d4rt_generator` |
-| ------- | ---------- | -------------- | -------------------- |
+| --- | --- | --- | --- |
 | `tom_d4rt_flutter` | **1.289.0** | — | **1.75.0** |
 | `tom_d4rt_flutter/test/tom_d4rt_flutter_test_app` | **1.289.0** | — | — |
 | `tom_d4rt_flutter_ast` | **1.289.0** | **0.270.0** | **1.75.0** |
@@ -5219,7 +5248,7 @@ other file changed only its generator stamp. The interpreters are unchanged.
 the regenerated bridges in the tree:
 
 | Twin | Run | files | base (17) |
-| ---- | --- | ----- | --------- |
+| --- | --- | --- | --- |
 | `tom_d4rt_flutter_ast` | `basetestlog_20261209-2050-gendeflist1-base` | 17 | **927 / 1 / 0** |
 | `tom_d4rt_flutter` | `basetestlog_20261209-2130-gendeflist1-base` | 17 | **927 / 1 / 0** |
 
@@ -5257,7 +5286,7 @@ interpreters, working-tree generator; not recorded, as the rule says) gave the
 same counts file for file.
 
 | Package | `tom_d4rt` | `tom_d4rt_ast` | `tom_d4rt_generator` |
-| ------- | ---------- | -------------- | -------------------- |
+| --- | --- | --- | --- |
 | `tom_d4rt_flutter` | **1.289.0** | — | **1.72.0** |
 | `tom_d4rt_flutter/test/tom_d4rt_flutter_test_app` | **1.289.0** | — | — |
 | `tom_d4rt_flutter_ast` | **1.289.0** | **0.270.0** | **1.72.0** |
@@ -5267,7 +5296,7 @@ same counts file for file.
 hosted, one twin at a time:
 
 | Twin | Run | files | base (17) | extended 01–24 | extended 25 | extended 26–27 | full |
-| ---- | --- | ----- | --------- | -------------- | ----------- | -------------- | ---- |
+| --- | --- | --- | --- | --- | --- | --- | --- |
 | `tom_d4rt_flutter_ast` | `testlog_20261207-ghi9990-post` | 44 | 927 / 1 / 0 | 1239 / 2 / 0 | 12 / 0 / 0 | 17 / 0 / 0 | **2195 / 3 / 0** |
 | `tom_d4rt_flutter` | `testlog_20261207-ghi9990-post` | 44 | 927 / 1 / 0 | 1239 / 2 / 0 | 12 / 0 / 0 | 17 / 0 / 0 | **2195 / 3 / 0** |
 
@@ -5305,7 +5334,7 @@ The corpus has grown since the 2026-11-15 baseline by `flutter_extended_26`
 both added by addtests2.
 
 | Package | `tom_d4rt` | `tom_d4rt_ast` | `tom_d4rt_generator` |
-| ------- | ---------- | -------------- | -------------------- |
+| --- | --- | --- | --- |
 | `tom_d4rt_flutter` | **1.279.0** | — | **1.67.0** |
 | `tom_d4rt_flutter/test/tom_d4rt_flutter_test_app` | **1.279.0** | — | — |
 | `tom_d4rt_flutter_ast` | **1.279.0** | **0.260.0** | **1.67.0** |
@@ -5315,7 +5344,7 @@ both added by addtests2.
 hosted, one twin at a time:
 
 | Twin | Run | files | base (17) | extended 01–24 | extended 25 | extended 26–27 | full |
-| ---- | --- | ----- | --------- | -------------- | ----------- | -------------- | ---- |
+| --- | --- | --- | --- | --- | --- | --- | --- |
 | `tom_d4rt_flutter_ast` | `testlog_20261119-ghi1002-post` | 44 | 927 / 1 / 0 | 1239 / 2 / 0 | 12 / 0 / 0 | 17 / 0 / 0 | **2195 / 3 / 0** |
 | `tom_d4rt_flutter` | `testlog_20261119-ghi1002-post` + `testlog_20261119-ghi1002-post04` | 44 | 927 / 1 / 0 | 1239 / 2 / 0 | 12 / 0 / 0 | 17 / 0 / 0 | **2195 / 3 / 0** |
 
@@ -5368,7 +5397,7 @@ bridges regenerated by the tree generator (not recordable as a run): 2178 / 3 / 
 in both twins, 0 framework errors (`testlog_20261115-ghf1000-prepub`).
 
 | Package | `tom_d4rt` | `tom_d4rt_ast` | `tom_d4rt_generator` |
-| ------- | ---------- | -------------- | -------------------- |
+| --- | --- | --- | --- |
 | `tom_d4rt_flutter` | **1.264.0** | — | **1.66.0** |
 | `tom_d4rt_flutter/test/tom_d4rt_flutter_test_app` | **1.264.0** | — | — |
 | `tom_d4rt_flutter_ast` | **1.264.0** | **0.244.0** | **1.66.0** |
@@ -5378,7 +5407,7 @@ in both twins, 0 framework errors (`testlog_20261115-ghf1000-prepub`).
 hosted, one twin at a time:
 
 | Twin | Run | files | base (17) | extended 01–24 | extended 25 | full |
-| ---- | --- | ----- | --------- | -------------- | ----------- | ---- |
+| --- | --- | --- | --- | --- | --- | --- |
 | `tom_d4rt_flutter_ast` | `testlog_20261115-ghf1000-post` | 42 | 927 / 1 / 0 | 1239 / 2 / 0 | 12 / 0 / 0 | **2178 / 3 / 0** |
 | `tom_d4rt_flutter` | `testlog_20261115-ghf1000-post` | 42 | 927 / 1 / 0 | 1239 / 2 / 0 | 12 / 0 / 0 | **2178 / 3 / 0** |
 
@@ -5417,7 +5446,7 @@ the new relaxer output was measured on the base corpus with the tree generator
 in ghissues55 (927 / 1 / 0 in both) and is certified here.
 
 | Package | `tom_d4rt` | `tom_d4rt_ast` | `tom_d4rt_generator` |
-| ------- | ---------- | -------------- | -------------------- |
+| --- | --- | --- | --- |
 | `tom_d4rt_flutter` | **1.263.0** | — | **1.65.0** |
 | `tom_d4rt_flutter/test/tom_d4rt_flutter_test_app` | **1.263.0** | — | — |
 | `tom_d4rt_flutter_ast` | **1.263.0** | **0.243.0** | **1.65.0** |
@@ -5427,7 +5456,7 @@ in ghissues55 (927 / 1 / 0 in both) and is certified here.
 hosted, one twin at a time:
 
 | Twin | Run | files | base (17) | extended 01–24 | extended 25 | full |
-| ---- | --- | ----- | --------- | -------------- | ----------- | ---- |
+| --- | --- | --- | --- | --- | --- | --- |
 | `tom_d4rt_flutter_ast` | `testlog_20261115-ghi1001-post` | 42 | 927 / 1 / 0 | 1239 / 2 / 0 | 12 / 0 / 0 | **2178 / 3 / 0** |
 | `tom_d4rt_flutter` | `testlog_20261115-ghi1001-post` | 42 | 927 / 1 / 0 | 1239 / 2 / 0 | 12 / 0 / 0 | **2178 / 3 / 0** |
 
@@ -5458,7 +5487,7 @@ executed line changed. The other bridge files changed only in their
 `// Generated:` stamp and a doc comment (generator 1.63.2's example import).
 
 | Package | `tom_d4rt` | `tom_d4rt_ast` | `tom_d4rt_generator` |
-| ------- | ---------- | -------------- | -------------------- |
+| --- | --- | --- | --- |
 | `tom_d4rt_flutter` | **1.257.0** | — | **1.63.2** |
 | `tom_d4rt_flutter/test/tom_d4rt_flutter_test_app` | **1.257.0** | — | — |
 | `tom_d4rt_flutter_ast` | **1.257.0** | **0.237.0** | **1.63.2** |
@@ -5495,7 +5524,7 @@ generator (not recordable as a run): 2178 / 3 / 0 in both twins, 0 framework
 errors (`testlog_20261112-ghi999-prepub`).
 
 | Package | `tom_d4rt` | `tom_d4rt_ast` | `tom_d4rt_generator` |
-| ------- | ---------- | -------------- | -------------------- |
+| --- | --- | --- | --- |
 | `tom_d4rt_flutter` | **1.257.0** | — | **1.63.0** |
 | `tom_d4rt_flutter/test/tom_d4rt_flutter_test_app` | **1.257.0** | — | — |
 | `tom_d4rt_flutter_ast` | **1.257.0** | **0.237.0** | **1.63.0** |
@@ -5505,7 +5534,7 @@ errors (`testlog_20261112-ghi999-prepub`).
 hosted, one twin at a time:
 
 | Twin | Run | files | base (17) | extended 01–24 | extended 25 | full |
-| ---- | --- | ----- | --------- | -------------- | ----------- | ---- |
+| --- | --- | --- | --- | --- | --- | --- |
 | `tom_d4rt_flutter_ast` | `testlog_20261113-ghi999-post` | 42 | 927 / 1 / 0 | 1239 / 2 / 0 | 12 / 0 / 0 | **2178 / 3 / 0** |
 | `tom_d4rt_flutter` | `testlog_20261113-ghi999-post` | 42 | 927 / 1 / 0 | 1239 / 2 / 0 | 12 / 0 / 0 | **2178 / 3 / 0** |
 
@@ -5541,7 +5570,7 @@ the published `tom_d4rt_generator` 1.58.0. This is the first hosted run since
 2026-11-10 and the first on any interpreter after 1.231.1 / 0.212.1.
 
 | Package | `tom_d4rt` | `tom_d4rt_ast` | `tom_d4rt_generator` |
-| ------- | ---------- | -------------- | -------------------- |
+| --- | --- | --- | --- |
 | `tom_d4rt_flutter` | **1.256.0** | — | **1.58.0** |
 | `tom_d4rt_flutter/test/tom_d4rt_flutter_test_app` | **1.256.0** | — | — |
 | `tom_d4rt_flutter_ast` | **1.256.0** | **0.236.0** | **1.58.0** |
@@ -5550,7 +5579,7 @@ the published `tom_d4rt_generator` 1.58.0. This is the first hosted run since
 **Result.** `run_base_tests.sh` in each twin, hosted, one twin at a time:
 
 | Twin | Run | pass / skip / fail | Before (2026-11-10 hosted run, base files) |
-| ---- | --- | ------------------ | ------------------------------------------ |
+| --- | --- | --- | --- |
 | `tom_d4rt_flutter_ast` | `basetestlog_20261112-ghi45-base` | 927 / 1 / 0 | 927 / 1 / 0 |
 | `tom_d4rt_flutter` | `basetestlog_20261112-ghi45-base` | 927 / 1 / 0 | 927 / 1 / 0 |
 
@@ -5583,7 +5612,7 @@ published tom_d4rt 1.231.1 / tom_d4rt_ast 0.212.1 since, and SCD65 reported the
 newest entry no longer described this machine.
 
 | Package | `tom_d4rt` | `tom_d4rt_ast` | `tom_d4rt_generator` |
-| ------- | ---------- | -------------- | -------------------- |
+| --- | --- | --- | --- |
 | `tom_d4rt_flutter` | **1.231.1** | — | **1.58.0** |
 | `tom_d4rt_flutter/test/tom_d4rt_flutter_test_app` | **1.231.1** | — | — |
 | `tom_d4rt_flutter_ast` | **1.231.1** | **0.212.1** | **1.58.0** |
@@ -5596,7 +5625,7 @@ the host. No file was IDLE-KILLED.
 **Result.**
 
 | Twin | Run | files | base (17) | extended 01–24 | extended 25 | full |
-| ---- | --- | ----- | --------- | -------------- | ----------- | ---- |
+| --- | --- | --- | --- | --- | --- | --- |
 | `tom_d4rt_flutter_ast` | `testlog_20261110-full-ast` | 42 | 927 / 1 / 0 | 1233 / 2 / 6 | 12 / 0 / 0 | **2172 / 3 / 6** |
 | `tom_d4rt_flutter` | `testlog_20261110-full-src` | 42 | 927 / 1 / 0 | 1232 / 2 / 7 | 12 / 0 / 0 | **2171 / 3 / 7** |
 
@@ -5611,7 +5640,7 @@ the six (seven) failures here are new signatures. `flutter_extended_25` passes
 **The failures**, one test each, filed as clusters with their todos:
 
 | File | Script | Twins | Cluster |
-| ---- | ------ | ----- | ------- |
+| --- | --- | --- | --- |
 | `flutter_extended_01` | `cupertino/cupertino_linear_activity_indicator_test.dart` | both | GEN-128 (ghissues23) |
 | `flutter_extended_03` | `foundation/diagnosticable_tree_node_test.dart` | both | GEN-130 (ghissues25) |
 | `flutter_extended_09` | `rendering/render_app_kit_view_test.dart` | both | GEN-132 (ghissues39) |
@@ -5660,7 +5689,7 @@ through `then` (1.53.0); after regenerating, both twins ran path-resolved at
 927/1/0 (`20261106-1303-base`, `20261106-1326-base`).
 
 | Package | `tom_d4rt` | `tom_d4rt_ast` | `tom_d4rt_generator` |
-| ------- | ---------- | -------------- | -------------------- |
+| --- | --- | --- | --- |
 | `tom_d4rt_flutter` | **1.230.0** | — | **1.53.0** |
 | `tom_d4rt_flutter/test/tom_d4rt_flutter_test_app` | **1.230.0** | — | — |
 | `tom_d4rt_flutter_ast` | **1.230.0** | **0.211.0** | **1.53.0** |
@@ -5669,7 +5698,7 @@ through `then` (1.53.0); after regenerating, both twins ran path-resolved at
 **Result.** `run_base_tests.sh` in each twin, hosted, one twin at a time:
 
 | Twin | Run | pass / skip / fail | Before (2026-10-03 hosted base) |
-| ---- | --- | ------------------ | ------------------------------- |
+| --- | --- | --- | --- |
 | `tom_d4rt_flutter_ast` | `basetestlog_20261106-1450-base` | 927 / 1 / 0 | 927 / 1 / 0 |
 | `tom_d4rt_flutter` | `basetestlog_20261106-1511-base` | 927 / 1 / 0 | 927 / 1 / 0 |
 
@@ -5708,7 +5737,7 @@ with 0 framework errors and 0 refused callbacks (DFIN7, run
 only an import of an import declares.
 
 | Package | `tom_d4rt` | `tom_d4rt_ast` | `tom_d4rt_generator` |
-| ------- | ---------- | -------------- | -------------------- |
+| --- | --- | --- | --- |
 | `tom_d4rt_flutter` | **1.228.0** | — | **1.51.0** |
 | `tom_d4rt_flutter/test/tom_d4rt_flutter_test_app` | **1.228.0** | — | — |
 | `tom_d4rt_flutter_ast` | **1.228.0** | **0.209.0** | **1.51.0** |
@@ -5717,7 +5746,7 @@ only an import of an import declares.
 **Result.** `run_base_tests.sh` in each twin, hosted, one twin at a time:
 
 | Twin | Run | pass / skip / fail | Before (2026-10-01 hosted base) |
-| ---- | --- | ------------------ | ------------------------------- |
+| --- | --- | --- | --- |
 | `tom_d4rt_flutter_ast` | `basetestlog_20261003-dfin7post3` | 927 / 1 / 0 | 927 / 1 / 0 |
 | `tom_d4rt_flutter` | `basetestlog_20261003-dfin7post2` | 927 / 1 / 0 | 927 / 1 / 0 |
 
@@ -5766,7 +5795,7 @@ pre-publish run is what found the defect 1.223.0 fixes: the source twin's
 `defineBridgeAlias` had never defined.
 
 | Package | `tom_d4rt` | `tom_d4rt_ast` | `tom_d4rt_generator` |
-| ------- | ---------- | -------------- | -------------------- |
+| --- | --- | --- | --- |
 | `tom_d4rt_flutter` | **1.224.0** | — | **1.51.0** |
 | `tom_d4rt_flutter/test/tom_d4rt_flutter_test_app` | **1.224.0** | — | — |
 | `tom_d4rt_flutter_ast` | **1.224.0** | **0.206.0** | **1.51.0** |
@@ -5777,7 +5806,7 @@ host checked free of other `flutter test` processes (and the webwork session
 holding its own runs) for the whole run:
 
 | Twin | Run | pass / skip / fail | Before (2026-09-30 hosted base) |
-| ---- | --- | ------------------ | ------------------------------- |
+| --- | --- | --- | --- |
 | `tom_d4rt_flutter_ast` | `basetestlog_20261001-1346-base` | 927 / 1 / 0 | 927 / 1 / 0 |
 | `tom_d4rt_flutter` | `basetestlog_20261001-1346-base` | 927 / 1 / 0 | 927 / 1 / 0 |
 
@@ -5814,7 +5843,7 @@ recordable), and `prepublish_overrides.dart --pass` failed only on exec's five
 publish-pin checks, which the exec release itself clears.
 
 | Package | `tom_d4rt` | `tom_d4rt_ast` | `tom_d4rt_generator` |
-| ------- | ---------- | -------------- | -------------------- |
+| --- | --- | --- | --- |
 | `tom_d4rt_flutter` | **1.210.0** | — | **1.50.0** |
 | `tom_d4rt_flutter/test/tom_d4rt_flutter_test_app` | **1.210.0** | — | — |
 | `tom_d4rt_flutter_ast` | **1.210.0** | **0.195.0** | **1.50.0** |
@@ -5824,7 +5853,7 @@ publish-pin checks, which the exec release itself clears.
 checked free of other `flutter test` processes before each:
 
 | Twin | Run | pass / skip / fail | Before (2026-09-28 hosted base) |
-| ---- | --- | ------------------ | ------------------------------- |
+| --- | --- | --- | --- |
 | `tom_d4rt_flutter_ast` | `basetestlog_scf34-ast-base` | 927 / 1 / 0 | 927 / 1 / 0 |
 | `tom_d4rt_flutter` | `basetestlog_scf34-src-base` | 927 / 1 / 0 | 927 / 1 / 0 |
 
@@ -5862,7 +5891,7 @@ discharges the SCE29 deferrals that were waiting on the publish.
 exec gate (`--pass`) was clean for the 0.177.0 publish.
 
 | Package | `tom_d4rt` | `tom_d4rt_ast` | `tom_d4rt_generator` |
-| ------- | ---------- | -------------- | -------------------- |
+| --- | --- | --- | --- |
 | `tom_d4rt_flutter` | **1.192.0** | — | **1.44.0** |
 | `tom_d4rt_flutter/test/tom_d4rt_flutter_test_app` | **1.192.0** | — | — |
 | `tom_d4rt_flutter_ast` | **1.192.0** | **0.177.0** | **1.44.0** |
@@ -5871,7 +5900,7 @@ exec gate (`--pass`) was clean for the 0.177.0 publish.
 **Result.** `run_base_tests.sh` in each twin, AST twin first:
 
 | Twin | Run | pass / skip / fail | Before (2026-09-25 hosted base) |
-| ---- | --- | ------------------ | ------------------------------- |
+| --- | --- | --- | --- |
 | `tom_d4rt_flutter_ast` | `basetestlog_sce212-ast` | 927 / 1 / 0 | 927 / 1 / 0 |
 | `tom_d4rt_flutter` | `basetestlog_sce212-src` | 927 / 1 / 0 | 927 / 1 / 0 |
 
@@ -5910,7 +5939,7 @@ MEASURED, because the warning is generic and the question is not.
 beneath this one; only the generator column changed.
 
 | Package | `tom_d4rt` | `tom_d4rt_ast` | `tom_d4rt_generator` |
-| ------- | ---------- | -------------- | -------------------- |
+| --- | --- | --- | --- |
 | `tom_d4rt_flutter` | **1.77.0** | — | 1.26.2 → 1.28.0 |
 | `tom_d4rt_flutter/test/tom_d4rt_flutter_test_app` | **1.77.0** | — | — |
 | `tom_d4rt_flutter_ast` | **1.77.0** | **0.65.0** | 1.26.2 → 1.28.0 |
@@ -5960,7 +5989,7 @@ name on different target types collided. Sixteen changed lines across the
 eighteen files, plus one lint added to the ignore list.
 
 | Package | `tom_d4rt` | `tom_d4rt_ast` | `tom_d4rt_generator` |
-| ------- | ---------- | -------------- | -------------------- |
+| --- | --- | --- | --- |
 | `tom_d4rt_flutter` | **1.77.0** | — | **1.26.2** |
 | `tom_d4rt_flutter/test/tom_d4rt_flutter_test_app` | **1.77.0** | — | — |
 | `tom_d4rt_flutter_ast` | **1.77.0** | **0.65.0** | **1.26.2** |
@@ -6021,7 +6050,7 @@ corpus is the largest body of interpreted code available to look in.
 Both twins and both companion apps resolve 1.77.0 / 0.65.0, hosted.
 
 | Package | `tom_d4rt` | `tom_d4rt_ast` | `tom_d4rt_generator` |
-| ------- | ---------- | -------------- | -------------------- |
+| --- | --- | --- | --- |
 | `tom_d4rt_flutter` | **1.77.0** | — | **1.26.0** |
 | `tom_d4rt_flutter_ast` | **1.77.0** | **0.65.0** | **1.26.0** |
 | `tom_d4rt_flutter/test/tom_d4rt_flutter_test_app` | **1.77.0** | — | — |
@@ -6059,7 +6088,7 @@ IDLE-KILLED.
 **Movement vs 2026-09-14: one cell, and it is explained.**
 
 | File | 2026-09-14 | now |
-| ---- | ---------- | --- |
+| --- | --- | --- |
 | `flutter_extended_02` | `exit=0 +60 ~1` | `exit=0 +61` |
 
 The skip was `dart_ui/isolate_name_server_test.dart`, carrying
@@ -6157,7 +6186,7 @@ both twins AND both companion apps, per DGUC6. The locks are gitignored, so
 these "was → now" lines are the only record that will exist:
 
 | Package | `tom_d4rt` | `tom_d4rt_ast` | `tom_d4rt_generator` |
-| ------- | ---------- | -------------- | -------------------- |
+| --- | --- | --- | --- |
 | `tom_d4rt_flutter` | **1.77.0** | — | 1.19.0 → **1.26.0** |
 | `tom_d4rt_flutter_ast` | 1.77.0 | **0.65.0** | 1.19.0 → **1.26.0** |
 | `tom_d4rt_flutter/test/tom_d4rt_flutter_test_app` | **1.77.0** | — | — |
@@ -6229,7 +6258,7 @@ line remains behaviourally indistinguishable from the analyzer-based one.
 **Movement vs the 2026-09-06 baseline: one cell.**
 
 | File | 2026-09-06 | now |
-| ---- | ---------- | --- |
+| --- | --- | --- |
 | `flutter_extended_23` | `exit=1 +40 ~2 -4` | `exit=1 +41 ~1 -4` |
 
 A skip became a pass; the failure count is unchanged. The other three failing
@@ -6264,7 +6293,7 @@ the 2026-09-06 base entry below; the full-corpus baseline is unchanged by it.
 equal to what each twin itself resolves:
 
 | Package | `tom_d4rt` | `tom_d4rt_ast` |
-| ------- | ---------- | -------------- |
+| --- | --- | --- |
 | `tom_d4rt_flutter/test/tom_d4rt_flutter_test_app` | **1.77.0** | — |
 | `tom_d4rt_flutter_ast/test/tom_d4rt_flutter_ast_app` | — | **0.65.0** |
 
@@ -6328,7 +6357,7 @@ it and must not be compared against its corpus-wide totals.
 which are the ones the corpus actually runs:
 
 | Package | `tom_d4rt` | `tom_d4rt_ast` |
-| ------- | ---------- | -------------- |
+| --- | --- | --- |
 | `tom_d4rt_flutter/test/tom_d4rt_flutter_test_app` | **1.66.0** | — |
 | `tom_d4rt_flutter_ast/test/tom_d4rt_flutter_ast_app` | — | **0.55.0** |
 
@@ -6407,7 +6436,7 @@ figures stand as the evidence for what changed since; it in turn superseded the
 from pub.dev and a working-tree fix is invisible until published:
 
 | Package | `tom_d4rt` | `tom_d4rt_ast` |
-| ------- | ---------- | -------------- |
+| --- | --- | --- |
 | `tom_d4rt_flutter` | **1.53.0** | — |
 | `tom_d4rt_flutter/test/tom_d4rt_flutter_test_app` | **1.53.0** | — |
 | `tom_d4rt_flutter_ast` | 1.53.0 | **0.42.0** |
@@ -6442,7 +6471,7 @@ remains behaviourally indistinguishable from the analyzer-based one.
 **Movement vs the 2026-08-12 baseline.** 37 of 41 files identical:
 
 | File | 2026-08-12 | now |
-| ---- | ---------- | --- |
+| --- | --- | --- |
 | `flutter_extended_05` | `exit=0 +61` | `exit=1 +60 -1` |
 | `flutter_extended_07` | `exit=0 +46` | `exit=1 +45 -1` |
 | `flutter_extended_22` | `exit=0 +42 ~1` | `exit=1 +33 ~1 -9` |
@@ -6459,7 +6488,7 @@ files failed; 105 further scripts reported `status=success` while silently
 refusing a callback. Broken down:
 
 | Cluster | AST | source |
-| ------- | --: | -----: |
+| --- | ---: | ---: |
 | GEN-125 — closure vs bridged function typedef | 276 | 284 |
 | GEN-126 — interpreted subclass returns as its bridged base | 14 | 14 |
 | environmental (Scrollbar without `ScrollPosition`, PlatformView) | 5 | 5 |
@@ -6604,7 +6633,7 @@ now raise ordinary catchable `PlatformException`s and the app survives.
 (June had none), across 5 scripts, identically in both twins:
 
 | Class | Count | Scripts | Verdict |
-| ----- | ----- | ------- | ------- |
+| --- | --- | --- | --- |
 | PlatformView `unregistered_view_type` | 2 | `rendering/render_app_kit_view_test.dart`, `retest/widgets/app_kit_view_test.dart` | environmental |
 | Scrollbar with no attached `ScrollPosition` | 4 | `widgets/selectable_region_state_test.dart`, `widgets/two_dimensional_child_manager_test.dart` | corpus layout artifact |
 | **Applied-generic return check** | **8** | `widgets/widget_inspector_service_extensions_test.dart` | **interpreter defect → GEN-124** |
