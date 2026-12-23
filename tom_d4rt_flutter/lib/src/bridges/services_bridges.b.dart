@@ -1,6 +1,6 @@
 // D4rt Bridge - Generated file, do not edit
 // Sources: 44 files
-// Generated: 2026-12-22T20:47:20.949377 by tom_d4rt_generator 1.81.0
+// Generated: 2026-12-23T07:34:36.879356 by tom_d4rt_generator 1.81.0
 
 // ignore_for_file: unused_import, deprecated_member_use, prefer_function_declarations_over_variables, implementation_imports, sort_child_properties_last, non_constant_identifier_names, avoid_function_literals_in_foreach_calls, invalid_use_of_protected_member, unnecessary_non_null_assertion, invalid_use_of_visible_for_testing_member, unnecessary_cast, unused_local_variable, no_leading_underscores_for_local_identifiers, prefer_is_empty, unnecessary_question_mark, unreachable_switch_case, unintended_html_in_doc_comment, empty_constructor_bodies, prefer_const_constructors_in_immutables, prefer_final_fields, unused_field, must_call_super, no_logic_in_create_state, use_key_in_widget_constructors, annotate_overrides, non_const_argument_for_const_parameter, unnecessary_import
 // ignore_for_file: type=lint, strict_raw_type, inference_failure_on_instance_creation, inference_failure_on_function_invocation
@@ -59,7 +59,7 @@ import 'package:flutter/services.dart' as $flutter_44;
 import 'package:flutter/services.dart' as $flutter_45;
 import 'package:flutter/services.dart' as $flutter_46;
 import 'package:flutter/services.dart' as $flutter_47;
-import 'package:flutter/painting.dart' as $flutter_48;
+import 'package:flutter/semantics.dart' as $flutter_48;
 import 'package:flutter/services.dart' as $flutter_49;
 import 'package:flutter/services.dart' as $flutter_50;
 import 'package:flutter/services.dart' as $flutter_51;
@@ -696,9 +696,7 @@ class FlutterServicesBridge {
   /// registered so that they can be used as type arguments in D4rt scripts.
   static List<String> functionTypedefs() {
     return [
-      'VoidCallback',
       'MessageHandler',
-      'PlatformMessageResponseCallback',
       'KeyEventCallback',
       'SystemUiChangeCallback',
       'AsyncCallback',
@@ -706,7 +704,6 @@ class FlutterServicesBridge {
       'AsyncValueSetter',
       'ServiceExtensionCallback',
       'SchedulingStrategy',
-      'TimingsCallback',
       'TaskCallback',
       'FrameCallback',
       'RespondPointerEventCallback',
@@ -772,9 +769,7 @@ class FlutterServicesBridge {
   /// Positional arity of each function typedef in [functionTypedefs].
   static Map<String, ({int required, int max})> functionTypedefArity() {
     return {
-      'VoidCallback': (required: 0, max: 0),
       'MessageHandler': (required: 1, max: 1),
-      'PlatformMessageResponseCallback': (required: 1, max: 1),
       'KeyEventCallback': (required: 1, max: 1),
       'SystemUiChangeCallback': (required: 1, max: 1),
       'AsyncCallback': (required: 0, max: 0),
@@ -782,7 +777,6 @@ class FlutterServicesBridge {
       'AsyncValueSetter': (required: 1, max: 1),
       'ServiceExtensionCallback': (required: 1, max: 1),
       'SchedulingStrategy': (required: 0, max: 0),
-      'TimingsCallback': (required: 1, max: 1),
       'TaskCallback': (required: 0, max: 0),
       'FrameCallback': (required: 1, max: 1),
       'RespondPointerEventCallback': (required: 0, max: 0),
@@ -1027,24 +1021,17 @@ class FlutterServicesBridge {
       (source: 'package:flutter/services.dart', target: 'package:flutter/src/services/text_layout_metrics.dart', show: null, hide: null),
       (source: 'package:flutter/services.dart', target: 'package:flutter/src/services/undo_manager.dart', show: null, hide: null),
       (source: 'package:flutter/src/services/asset_bundle.dart', target: 'dart:typed_data', show: {'ByteData'}, hide: null),
-      (source: 'package:flutter/src/services/asset_bundle.dart', target: 'dart:ui', show: {'ImmutableBuffer'}, hide: null),
       (source: 'package:flutter/src/services/autofill.dart', target: 'package:flutter/src/services/text_input.dart', show: {'TextEditingValue', 'TextInputClient', 'TextInputConfiguration', 'TextInputConnection'}, hide: null),
-      (source: 'package:flutter/src/services/text_editing.dart', target: 'dart:ui', show: {'TextAffinity', 'TextPosition'}, hide: null),
-      (source: 'package:flutter/src/services/text_input.dart', target: 'dart:ui', show: {'Brightness', 'FontWeight', 'Offset', 'Rect', 'Size', 'TextAlign', 'TextDirection', 'TextPosition', 'TextRange'}, hide: null),
       (source: 'package:flutter/src/services/text_input.dart', target: 'package:vector_math/vector_math_64.dart', show: {'Matrix4'}, hide: null),
       (source: 'package:flutter/src/services/text_input.dart', target: 'package:flutter/src/services/autofill.dart', show: {'AutofillConfiguration', 'AutofillScope'}, hide: null),
       (source: 'package:flutter/src/services/text_input.dart', target: 'package:flutter/src/services/text_editing.dart', show: {'TextSelection'}, hide: null),
-      (source: 'package:flutter/src/services/text_editing_delta.dart', target: 'dart:ui', show: {'TextRange'}, hide: null),
       (source: 'package:flutter/src/services/text_editing_delta.dart', target: 'package:flutter/src/services/text_editing.dart', show: {'TextSelection'}, hide: null),
       (source: 'package:flutter/src/services/text_editing_delta.dart', target: 'package:flutter/src/services/text_input.dart', show: {'TextEditingValue'}, hide: null),
       (source: 'package:flutter/src/services/binary_messenger.dart', target: 'dart:typed_data', show: {'ByteData'}, hide: null),
-      (source: 'package:flutter/src/services/binary_messenger.dart', target: 'dart:ui', show: {'PlatformMessageResponseCallback'}, hide: null),
       (source: 'package:flutter/src/services/keyboard_key.g.dart', target: 'package:flutter/foundation.dart', show: {'DiagnosticPropertiesBuilder'}, hide: null),
-      (source: 'package:flutter/src/services/hardware_keyboard.dart', target: 'dart:ui', show: {'KeyData'}, hide: null),
       (source: 'package:flutter/src/services/hardware_keyboard.dart', target: 'package:flutter/foundation.dart', show: {'DiagnosticPropertiesBuilder'}, hide: null),
       (source: 'package:flutter/src/services/hardware_keyboard.dart', target: 'package:flutter/src/services/keyboard_key.g.dart', show: {'LogicalKeyboardKey', 'PhysicalKeyboardKey'}, hide: null),
       (source: 'package:flutter/src/services/restoration.dart', target: 'dart:typed_data', show: {'Uint8List'}, hide: null),
-      (source: 'package:flutter/src/services/binding.dart', target: 'dart:ui', show: {'ChannelBuffers', 'RootIsolateToken'}, hide: null),
       (source: 'package:flutter/src/services/binding.dart', target: 'package:flutter/src/services/binary_messenger.dart', show: {'BinaryMessenger'}, hide: null),
       (source: 'package:flutter/src/services/binding.dart', target: 'package:flutter/src/services/hardware_keyboard.dart', show: {'HardwareKeyboard', 'KeyEventManager'}, hide: null),
       (source: 'package:flutter/src/services/binding.dart', target: 'package:flutter/src/services/restoration.dart', show: {'RestorationManager'}, hide: null),
@@ -1055,68 +1042,52 @@ class FlutterServicesBridge {
       (source: 'package:flutter/src/services/message_codecs.dart', target: 'dart:typed_data', show: {'ByteData'}, hide: null),
       (source: 'package:flutter/src/services/message_codecs.dart', target: 'package:flutter/foundation.dart', show: {'ReadBuffer', 'WriteBuffer'}, hide: null),
       (source: 'package:flutter/src/services/message_codecs.dart', target: 'package:flutter/src/services/message_codec.dart', show: {'MethodCall'}, hide: null),
-      (source: 'package:flutter/src/gestures/gesture_settings.dart', target: 'dart:ui', show: {'FlutterView'}, hide: null),
-      (source: 'package:flutter/src/gestures/events.dart', target: 'dart:ui', show: {'Offset', 'PointerDeviceKind'}, hide: null),
       (source: 'package:flutter/src/gestures/events.dart', target: 'package:flutter/foundation.dart', show: {'DiagnosticPropertiesBuilder'}, hide: null),
       (source: 'package:flutter/src/gestures/events.dart', target: 'package:vector_math/vector_math_64.dart', show: {'Matrix4'}, hide: null),
       (source: 'package:flutter/src/gestures/events.dart', target: 'package:flutter/src/gestures/gesture_settings.dart', show: {'DeviceGestureSettings'}, hide: null),
-      (source: 'package:flutter/src/gestures/hit_test.dart', target: 'dart:ui', show: {'Offset'}, hide: null),
       (source: 'package:flutter/src/gestures/hit_test.dart', target: 'package:vector_math/vector_math_64.dart', show: {'Matrix4'}, hide: null),
       (source: 'package:flutter/src/gestures/hit_test.dart', target: 'package:flutter/src/gestures/events.dart', show: {'PointerEvent'}, hide: null),
       (source: 'package:flutter/src/gestures/pointer_router.dart', target: 'package:vector_math/vector_math_64.dart', show: {'Matrix4'}, hide: null),
       (source: 'package:flutter/src/gestures/pointer_router.dart', target: 'package:flutter/src/gestures/events.dart', show: {'PointerEvent'}, hide: null),
       (source: 'package:flutter/src/gestures/pointer_signal_resolver.dart', target: 'package:flutter/src/gestures/events.dart', show: {'PointerSignalEvent'}, hide: null),
-      (source: 'package:flutter/src/gestures/binding.dart', target: 'dart:ui', show: {'Offset'}, hide: null),
       (source: 'package:flutter/src/gestures/binding.dart', target: 'package:flutter/foundation.dart', show: {'DiagnosticsNode', 'InformationCollector'}, hide: null),
       (source: 'package:flutter/src/gestures/binding.dart', target: 'package:flutter/src/gestures/arena.dart', show: {'GestureArenaManager'}, hide: null),
       (source: 'package:flutter/src/gestures/binding.dart', target: 'package:flutter/src/gestures/events.dart', show: {'PointerEvent'}, hide: null),
       (source: 'package:flutter/src/gestures/binding.dart', target: 'package:flutter/src/gestures/hit_test.dart', show: {'HitTestEntry', 'HitTestResult', 'HitTestTarget'}, hide: null),
       (source: 'package:flutter/src/gestures/binding.dart', target: 'package:flutter/src/gestures/pointer_router.dart', show: {'PointerRouter'}, hide: null),
       (source: 'package:flutter/src/gestures/binding.dart', target: 'package:flutter/src/gestures/pointer_signal_resolver.dart', show: {'PointerSignalResolver'}, hide: null),
-      (source: 'package:flutter/src/gestures/converter.dart', target: 'dart:ui', show: {'PointerData'}, hide: null),
       (source: 'package:flutter/src/gestures/converter.dart', target: 'package:flutter/src/gestures/events.dart', show: {'PointerEvent'}, hide: null),
-      (source: 'package:flutter/src/gestures/velocity_tracker.dart', target: 'dart:ui', show: {'Offset', 'PointerDeviceKind'}, hide: null),
-      (source: 'package:flutter/src/gestures/drag_details.dart', target: 'dart:ui', show: {'Offset', 'PointerDeviceKind'}, hide: null),
       (source: 'package:flutter/src/gestures/drag_details.dart', target: 'package:flutter/src/gestures/velocity_tracker.dart', show: {'Velocity'}, hide: null),
       (source: 'package:flutter/src/gestures/drag.dart', target: 'package:flutter/src/gestures/drag_details.dart', show: {'DragEndDetails', 'DragUpdateDetails'}, hide: null),
-      (source: 'package:flutter/src/gestures/eager.dart', target: 'dart:ui', show: {'PointerDeviceKind'}, hide: null),
       (source: 'package:flutter/src/gestures/eager.dart', target: 'package:flutter/src/gestures/events.dart', show: {'PointerDownEvent', 'PointerEvent'}, hide: null),
-      (source: 'package:flutter/src/gestures/force_press.dart', target: 'dart:ui', show: {'Offset', 'PointerDeviceKind'}, hide: null),
       (source: 'package:flutter/src/gestures/force_press.dart', target: 'package:flutter/src/gestures/events.dart', show: {'PointerDownEvent', 'PointerEvent'}, hide: null),
-      (source: 'package:flutter/src/gestures/long_press.dart', target: 'dart:ui', show: {'Offset', 'PointerDeviceKind'}, hide: null),
       (source: 'package:flutter/src/gestures/long_press.dart', target: 'package:flutter/src/gestures/arena.dart', show: {'GestureDisposition'}, hide: null),
       (source: 'package:flutter/src/gestures/long_press.dart', target: 'package:flutter/src/gestures/events.dart', show: {'PointerDownEvent', 'PointerEvent'}, hide: null),
       (source: 'package:flutter/src/gestures/long_press.dart', target: 'package:flutter/src/gestures/velocity_tracker.dart', show: {'Velocity'}, hide: null),
       (source: 'package:flutter/src/gestures/team.dart', target: 'package:flutter/src/gestures/arena.dart', show: {'GestureArenaEntry', 'GestureArenaMember'}, hide: null),
-      (source: 'package:flutter/src/gestures/recognizer.dart', target: 'dart:ui', show: {'Offset', 'PointerDeviceKind'}, hide: null),
       (source: 'package:flutter/src/gestures/recognizer.dart', target: 'package:flutter/foundation.dart', show: {'DiagnosticPropertiesBuilder'}, hide: null),
       (source: 'package:flutter/src/gestures/recognizer.dart', target: 'package:vector_math/vector_math_64.dart', show: {'Matrix4'}, hide: null),
       (source: 'package:flutter/src/gestures/recognizer.dart', target: 'package:flutter/src/gestures/arena.dart', show: {'GestureDisposition'}, hide: null),
       (source: 'package:flutter/src/gestures/recognizer.dart', target: 'package:flutter/src/gestures/events.dart', show: {'PointerDownEvent', 'PointerEvent', 'PointerPanZoomStartEvent'}, hide: null),
       (source: 'package:flutter/src/gestures/recognizer.dart', target: 'package:flutter/src/gestures/gesture_settings.dart', show: {'DeviceGestureSettings'}, hide: null),
       (source: 'package:flutter/src/gestures/recognizer.dart', target: 'package:flutter/src/gestures/team.dart', show: {'GestureArenaTeam'}, hide: null),
-      (source: 'package:flutter/src/gestures/monodrag.dart', target: 'dart:ui', show: {'PointerDeviceKind'}, hide: null),
       (source: 'package:flutter/src/gestures/monodrag.dart', target: 'package:flutter/foundation.dart', show: {'DiagnosticPropertiesBuilder'}, hide: null),
       (source: 'package:flutter/src/gestures/monodrag.dart', target: 'package:flutter/src/gestures/drag.dart', show: {'DragEndDetails', 'DragUpdateDetails'}, hide: null),
       (source: 'package:flutter/src/gestures/monodrag.dart', target: 'package:flutter/src/gestures/drag_details.dart', show: {'DragDownDetails', 'DragStartDetails', 'DragUpdateDetails', 'GestureDragDownCallback', 'GestureDragStartCallback', 'GestureDragUpdateCallback'}, hide: null),
       (source: 'package:flutter/src/gestures/monodrag.dart', target: 'package:flutter/src/gestures/events.dart', show: {'PointerDownEvent', 'PointerEvent', 'PointerPanZoomStartEvent'}, hide: null),
       (source: 'package:flutter/src/gestures/monodrag.dart', target: 'package:flutter/src/gestures/recognizer.dart', show: {'DragStartBehavior'}, hide: null),
       (source: 'package:flutter/src/gestures/monodrag.dart', target: 'package:flutter/src/gestures/velocity_tracker.dart', show: {'VelocityEstimate', 'VelocityTracker'}, hide: null),
-      (source: 'package:flutter/src/gestures/multidrag.dart', target: 'dart:ui', show: {'Offset', 'PointerDeviceKind'}, hide: null),
       (source: 'package:flutter/src/gestures/multidrag.dart', target: 'package:flutter/src/gestures/arena.dart', show: {'GestureDisposition'}, hide: null),
       (source: 'package:flutter/src/gestures/multidrag.dart', target: 'package:flutter/src/gestures/drag.dart', show: {'Drag'}, hide: null),
       (source: 'package:flutter/src/gestures/multidrag.dart', target: 'package:flutter/src/gestures/events.dart', show: {'PointerDownEvent'}, hide: null),
       (source: 'package:flutter/src/gestures/multidrag.dart', target: 'package:flutter/src/gestures/gesture_settings.dart', show: {'DeviceGestureSettings'}, hide: null),
-      (source: 'package:flutter/src/gestures/tap.dart', target: 'dart:ui', show: {'Offset', 'PointerDeviceKind'}, hide: null),
       (source: 'package:flutter/src/gestures/tap.dart', target: 'package:flutter/foundation.dart', show: {'DiagnosticPropertiesBuilder'}, hide: null),
       (source: 'package:flutter/src/gestures/tap.dart', target: 'package:vector_math/vector_math_64.dart', show: {'Matrix4'}, hide: null),
       (source: 'package:flutter/src/gestures/tap.dart', target: 'package:flutter/src/gestures/arena.dart', show: {'GestureDisposition'}, hide: null),
       (source: 'package:flutter/src/gestures/tap.dart', target: 'package:flutter/src/gestures/events.dart', show: {'PointerCancelEvent', 'PointerDownEvent', 'PointerEvent', 'PointerUpEvent'}, hide: null),
-      (source: 'package:flutter/src/gestures/multitap.dart', target: 'dart:ui', show: {'Offset', 'PointerDeviceKind'}, hide: null),
       (source: 'package:flutter/src/gestures/multitap.dart', target: 'package:flutter/src/gestures/events.dart', show: {'PointerDownEvent'}, hide: null),
       (source: 'package:flutter/src/gestures/multitap.dart', target: 'package:flutter/src/gestures/tap.dart', show: {'GestureTapCancelCallback', 'GestureTapDownCallback', 'TapDownDetails', 'TapUpDetails'}, hide: null),
       (source: 'package:flutter/src/gestures/resampler.dart', target: 'package:flutter/src/gestures/events.dart', show: {'PointerEvent'}, hide: null),
-      (source: 'package:flutter/src/gestures/scale.dart', target: 'dart:ui', show: {'Offset', 'PointerDeviceKind'}, hide: null),
       (source: 'package:flutter/src/gestures/scale.dart', target: 'package:flutter/src/gestures/events.dart', show: {'PointerDownEvent', 'PointerEvent', 'PointerPanZoomStartEvent'}, hide: null),
       (source: 'package:flutter/src/gestures/scale.dart', target: 'package:flutter/src/gestures/recognizer.dart', show: {'DragStartBehavior'}, hide: null),
       (source: 'package:flutter/src/gestures/scale.dart', target: 'package:flutter/src/gestures/velocity_tracker.dart', show: {'Velocity'}, hide: null),
@@ -1156,7 +1127,6 @@ class FlutterServicesBridge {
       (source: 'package:flutter/src/services/platform_channel.dart', target: 'package:flutter/src/services/binary_messenger.dart', show: {'BinaryMessenger'}, hide: null),
       (source: 'package:flutter/src/services/platform_channel.dart', target: 'package:flutter/src/services/binding.dart', show: {'RootIsolateToken'}, hide: null),
       (source: 'package:flutter/src/services/platform_channel.dart', target: 'package:flutter/src/services/message_codec.dart', show: {'MessageCodec', 'MethodCall', 'MethodCodec'}, hide: null),
-      (source: 'package:flutter/src/services/platform_views.dart', target: 'dart:ui', show: {'Offset', 'Size', 'TextDirection', 'VoidCallback'}, hide: null),
       (source: 'package:flutter/src/services/platform_views.dart', target: 'package:flutter/gestures.dart', show: {'PointerEvent'}, hide: null),
       (source: 'package:flutter/src/services/platform_views.dart', target: 'package:flutter/src/services/message_codec.dart', show: {'MessageCodec'}, hide: null),
       (source: 'package:flutter/src/services/raw_keyboard.dart', target: 'package:flutter/foundation.dart', show: {'DiagnosticPropertiesBuilder', 'ValueChanged'}, hide: null),
@@ -1176,11 +1146,9 @@ class FlutterServicesBridge {
       (source: 'package:flutter/src/services/raw_keyboard_windows.dart', target: 'package:flutter/foundation.dart', show: {'DiagnosticPropertiesBuilder'}, hide: null),
       (source: 'package:flutter/src/services/raw_keyboard_windows.dart', target: 'package:flutter/src/services/keyboard_key.g.dart', show: {'LogicalKeyboardKey', 'PhysicalKeyboardKey'}, hide: null),
       (source: 'package:flutter/src/services/system_channels.dart', target: 'package:flutter/src/services/platform_channel.dart', show: {'BasicMessageChannel', 'MethodChannel'}, hide: null),
-      (source: 'package:flutter/src/services/system_chrome.dart', target: 'dart:ui', show: {'Brightness', 'Color'}, hide: null),
       (source: 'package:flutter/src/services/system_chrome.dart', target: 'package:flutter/src/services/binding.dart', show: {'SystemUiChangeCallback'}, hide: null),
       (source: 'package:flutter/src/services/text_formatter.dart', target: 'package:flutter/foundation.dart', show: {'TargetPlatform'}, hide: null),
       (source: 'package:flutter/src/services/text_formatter.dart', target: 'package:flutter/src/services/text_input.dart', show: {'TextEditingValue'}, hide: null),
-      (source: 'package:flutter/src/services/text_layout_metrics.dart', target: 'dart:ui', show: {'TextPosition', 'TextRange'}, hide: null),
       (source: 'package:flutter/src/services/text_layout_metrics.dart', target: 'package:flutter/src/services/text_editing.dart', show: {'TextSelection'}, hide: null),
     ];
   }
@@ -1718,7 +1686,7 @@ BridgedClass _createAssetBundleBridge() {
     },
     methodSignatures: {
       'load': 'Future<ByteData> load(String key)',
-      'loadBuffer': 'Future<ImmutableBuffer> loadBuffer(String key)',
+      'loadBuffer': 'Future<InvalidType> loadBuffer(String key)',
       'loadString': 'Future<String> loadString(String key, {bool cache = true})',
       'loadStructuredData': 'Future<T> loadStructuredData(String key, Future<T> Function(String value) parser)',
       'loadStructuredBinaryData': 'Future<T> loadStructuredBinaryData(String key, FutureOr<T> Function(ByteData data) parser)',
@@ -1808,7 +1776,7 @@ BridgedClass _createNetworkAssetBundleBridge() {
     },
     methodSignatures: {
       'load': 'Future<ByteData> load(String key)',
-      'loadBuffer': 'Future<ImmutableBuffer> loadBuffer(String key)',
+      'loadBuffer': 'Future<InvalidType> loadBuffer(String key)',
       'loadString': 'Future<String> loadString(String key, {bool cache = true})',
       'loadStructuredData': 'Future<T> loadStructuredData(String key, Future<T> Function(String value) parser)',
       'loadStructuredBinaryData': 'Future<T> loadStructuredBinaryData(String key, FutureOr<T> Function(ByteData data) parser)',
@@ -1891,7 +1859,7 @@ BridgedClass _createCachingAssetBundleBridge() {
     },
     methodSignatures: {
       'load': 'Future<ByteData> load(String key)',
-      'loadBuffer': 'Future<ImmutableBuffer> loadBuffer(String key)',
+      'loadBuffer': 'Future<InvalidType> loadBuffer(String key)',
       'loadString': 'Future<String> loadString(String key, {bool cache = true})',
       'loadStructuredData': 'Future<T> loadStructuredData(String key, Future<T> Function(String value) parser)',
       'loadStructuredBinaryData': 'Future<T> loadStructuredBinaryData(String key, FutureOr<T> Function(ByteData data) parser)',
@@ -1979,7 +1947,7 @@ BridgedClass _createPlatformAssetBundleBridge() {
     },
     methodSignatures: {
       'load': 'Future<ByteData> load(String key)',
-      'loadBuffer': 'Future<ImmutableBuffer> loadBuffer(String key)',
+      'loadBuffer': 'Future<InvalidType> loadBuffer(String key)',
       'loadString': 'Future<String> loadString(String key, {bool cache = true})',
       'loadStructuredData': 'Future<T> loadStructuredData(String key, Future<T> Function(String value) parser)',
       'loadStructuredBinaryData': 'Future<T> loadStructuredBinaryData(String key, FutureOr<T> Function(ByteData data) parser)',
@@ -2511,7 +2479,6 @@ BridgedClass _createTextInputConfigurationBridge() {
         final enableInteractiveSelection = D4.getNamedArgWithDefault<bool>(named, 'enableInteractiveSelection', true);
         final actionLabel = D4.getOptionalNamedArg<String?>(named, 'actionLabel');
         final inputAction = D4.getNamedArgWithDefault<$flutter_51.TextInputAction>(named, 'inputAction', $flutter_51.TextInputAction.done);
-        final keyboardAppearance = D4.getNamedArgWithDefault<Brightness>(named, 'keyboardAppearance', $dart_ui.Brightness.light);
         final textCapitalization = D4.getNamedArgWithDefault<$flutter_51.TextCapitalization>(named, 'textCapitalization', $flutter_51.TextCapitalization.none);
         final autofillConfiguration = D4.getNamedArgWithDefault<$flutter_13.AutofillConfiguration>(named, 'autofillConfiguration', $flutter_13.AutofillConfiguration.disabled);
         final enableIMEPersonalizedLearning = D4.getNamedArgWithDefault<bool>(named, 'enableIMEPersonalizedLearning', true);
@@ -2520,10 +2487,17 @@ BridgedClass _createTextInputConfigurationBridge() {
             : const <String>[];
         final enableDeltaModel = D4.getNamedArgWithDefault<bool>(named, 'enableDeltaModel', false);
         final hintLocales = named.containsKey('hintLocales') && named['hintLocales'] != null
-            ? D4.coerceListOrNull<Locale>(named['hintLocales'], 'hintLocales')
-            : const <Locale>[];
+            ? D4.coerceListOrNull<dynamic>(named['hintLocales'], 'hintLocales')
+            : const <dynamic>[];
         final enableInlinePrediction = D4.getOptionalNamedArg<bool?>(named, 'enableInlinePrediction');
-        return $flutter_51.TextInputConfiguration(viewId: viewId, inputType: inputType, readOnly: readOnly, obscureText: obscureText, autocorrect: autocorrect, smartDashesType: smartDashesType, smartQuotesType: smartQuotesType, enableSuggestions: enableSuggestions, enableInteractiveSelection: enableInteractiveSelection, actionLabel: actionLabel, inputAction: inputAction, keyboardAppearance: keyboardAppearance, textCapitalization: textCapitalization, autofillConfiguration: autofillConfiguration, enableIMEPersonalizedLearning: enableIMEPersonalizedLearning, allowedMimeTypes: allowedMimeTypes, enableDeltaModel: enableDeltaModel, hintLocales: hintLocales, enableInlinePrediction: enableInlinePrediction);
+        if (!named.containsKey('keyboardAppearance')) {
+          return $flutter_51.TextInputConfiguration(viewId: viewId, inputType: inputType, readOnly: readOnly, obscureText: obscureText, autocorrect: autocorrect, smartDashesType: smartDashesType, smartQuotesType: smartQuotesType, enableSuggestions: enableSuggestions, enableInteractiveSelection: enableInteractiveSelection, actionLabel: actionLabel, inputAction: inputAction, textCapitalization: textCapitalization, autofillConfiguration: autofillConfiguration, enableIMEPersonalizedLearning: enableIMEPersonalizedLearning, allowedMimeTypes: allowedMimeTypes, enableDeltaModel: enableDeltaModel, hintLocales: hintLocales, enableInlinePrediction: enableInlinePrediction);
+        }
+        if (named.containsKey('keyboardAppearance')) {
+          final keyboardAppearance = D4.getRequiredNamedArg<dynamic>(named, 'keyboardAppearance', 'TextInputConfiguration');
+          return $flutter_51.TextInputConfiguration(viewId: viewId, inputType: inputType, readOnly: readOnly, obscureText: obscureText, autocorrect: autocorrect, smartDashesType: smartDashesType, smartQuotesType: smartQuotesType, enableSuggestions: enableSuggestions, enableInteractiveSelection: enableInteractiveSelection, actionLabel: actionLabel, inputAction: inputAction, textCapitalization: textCapitalization, autofillConfiguration: autofillConfiguration, enableIMEPersonalizedLearning: enableIMEPersonalizedLearning, allowedMimeTypes: allowedMimeTypes, enableDeltaModel: enableDeltaModel, hintLocales: hintLocales, enableInlinePrediction: enableInlinePrediction, keyboardAppearance: keyboardAppearance);
+        }
+        throw StateError('Unreachable: all named parameter combinations should be covered');
       },
     },
     getters: {
@@ -2562,15 +2536,21 @@ BridgedClass _createTextInputConfigurationBridge() {
         final enableInteractiveSelection = D4.getOptionalNamedArg<bool?>(named, 'enableInteractiveSelection');
         final actionLabel = D4.getOptionalNamedArg<String?>(named, 'actionLabel');
         final inputAction = D4.getOptionalNamedArg<$flutter_51.TextInputAction?>(named, 'inputAction');
-        final keyboardAppearance = D4.getOptionalNamedArg<Brightness?>(named, 'keyboardAppearance');
         final textCapitalization = D4.getOptionalNamedArg<$flutter_51.TextCapitalization?>(named, 'textCapitalization');
         final enableIMEPersonalizedLearning = D4.getOptionalNamedArg<bool?>(named, 'enableIMEPersonalizedLearning');
         final allowedMimeTypes = D4.coerceListOrNull<String>(named['allowedMimeTypes'], 'allowedMimeTypes');
         final autofillConfiguration = D4.getOptionalNamedArg<$flutter_13.AutofillConfiguration?>(named, 'autofillConfiguration');
         final enableDeltaModel = D4.getOptionalNamedArg<bool?>(named, 'enableDeltaModel');
-        final hintLocales = D4.coerceListOrNull<Locale>(named['hintLocales'], 'hintLocales');
+        final hintLocales = D4.coerceListOrNull<dynamic>(named['hintLocales'], 'hintLocales');
         final enableInlinePrediction = D4.getOptionalNamedArg<bool?>(named, 'enableInlinePrediction');
-        return t.copyWith(viewId: viewId, inputType: inputType, readOnly: readOnly, obscureText: obscureText, autocorrect: autocorrect, smartDashesType: smartDashesType, smartQuotesType: smartQuotesType, enableSuggestions: enableSuggestions, enableInteractiveSelection: enableInteractiveSelection, actionLabel: actionLabel, inputAction: inputAction, keyboardAppearance: keyboardAppearance, textCapitalization: textCapitalization, enableIMEPersonalizedLearning: enableIMEPersonalizedLearning, allowedMimeTypes: allowedMimeTypes, autofillConfiguration: autofillConfiguration, enableDeltaModel: enableDeltaModel, hintLocales: hintLocales, enableInlinePrediction: enableInlinePrediction);
+        if (!named.containsKey('keyboardAppearance')) {
+          return t.copyWith(viewId: viewId, inputType: inputType, readOnly: readOnly, obscureText: obscureText, autocorrect: autocorrect, smartDashesType: smartDashesType, smartQuotesType: smartQuotesType, enableSuggestions: enableSuggestions, enableInteractiveSelection: enableInteractiveSelection, actionLabel: actionLabel, inputAction: inputAction, textCapitalization: textCapitalization, enableIMEPersonalizedLearning: enableIMEPersonalizedLearning, allowedMimeTypes: allowedMimeTypes, autofillConfiguration: autofillConfiguration, enableDeltaModel: enableDeltaModel, hintLocales: hintLocales, enableInlinePrediction: enableInlinePrediction);
+        }
+        if (named.containsKey('keyboardAppearance')) {
+          final keyboardAppearance = D4.getRequiredNamedArg<dynamic>(named, 'keyboardAppearance', 'copyWith');
+          return t.copyWith(viewId: viewId, inputType: inputType, readOnly: readOnly, obscureText: obscureText, autocorrect: autocorrect, smartDashesType: smartDashesType, smartQuotesType: smartQuotesType, enableSuggestions: enableSuggestions, enableInteractiveSelection: enableInteractiveSelection, actionLabel: actionLabel, inputAction: inputAction, textCapitalization: textCapitalization, enableIMEPersonalizedLearning: enableIMEPersonalizedLearning, allowedMimeTypes: allowedMimeTypes, autofillConfiguration: autofillConfiguration, enableDeltaModel: enableDeltaModel, hintLocales: hintLocales, enableInlinePrediction: enableInlinePrediction, keyboardAppearance: keyboardAppearance);
+        }
+        throw StateError('Unreachable: all named parameter combinations should be covered');
       },
       'toJson': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_51.TextInputConfiguration>(target, 'TextInputConfiguration');
@@ -2589,10 +2569,10 @@ BridgedClass _createTextInputConfigurationBridge() {
       },
     },
     constructorSignatures: {
-      '': 'const TextInputConfiguration({int? viewId, TextInputType inputType = TextInputType.text, bool readOnly = false, bool obscureText = false, bool autocorrect = true, SmartDashesType? smartDashesType, SmartQuotesType? smartQuotesType, bool enableSuggestions = true, bool enableInteractiveSelection = true, String? actionLabel, TextInputAction inputAction = TextInputAction.done, Brightness keyboardAppearance = Brightness.light, TextCapitalization textCapitalization = TextCapitalization.none, AutofillConfiguration autofillConfiguration = AutofillConfiguration.disabled, bool enableIMEPersonalizedLearning = true, List<String> allowedMimeTypes = const <String>[], bool enableDeltaModel = false, List<Locale>? hintLocales = const <Locale>[], bool? enableInlinePrediction})',
+      '': 'const TextInputConfiguration({int? viewId, TextInputType inputType = TextInputType.text, bool readOnly = false, bool obscureText = false, bool autocorrect = true, SmartDashesType? smartDashesType, SmartQuotesType? smartQuotesType, bool enableSuggestions = true, bool enableInteractiveSelection = true, String? actionLabel, TextInputAction inputAction = TextInputAction.done, InvalidType keyboardAppearance = Brightness.light, TextCapitalization textCapitalization = TextCapitalization.none, AutofillConfiguration autofillConfiguration = AutofillConfiguration.disabled, bool enableIMEPersonalizedLearning = true, List<String> allowedMimeTypes = const <String>[], bool enableDeltaModel = false, List<InvalidType>? hintLocales = const <Locale>[], bool? enableInlinePrediction})',
     },
     methodSignatures: {
-      'copyWith': 'TextInputConfiguration copyWith({int? viewId, TextInputType? inputType, bool? readOnly, bool? obscureText, bool? autocorrect, SmartDashesType? smartDashesType, SmartQuotesType? smartQuotesType, bool? enableSuggestions, bool? enableInteractiveSelection, String? actionLabel, TextInputAction? inputAction, Brightness? keyboardAppearance, TextCapitalization? textCapitalization, bool? enableIMEPersonalizedLearning, List<String>? allowedMimeTypes, AutofillConfiguration? autofillConfiguration, bool? enableDeltaModel, List<Locale>? hintLocales, bool? enableInlinePrediction})',
+      'copyWith': 'TextInputConfiguration copyWith({int? viewId, TextInputType? inputType, bool? readOnly, bool? obscureText, bool? autocorrect, SmartDashesType? smartDashesType, SmartQuotesType? smartQuotesType, bool? enableSuggestions, bool? enableInteractiveSelection, String? actionLabel, TextInputAction? inputAction, InvalidType keyboardAppearance, TextCapitalization? textCapitalization, bool? enableIMEPersonalizedLearning, List<String>? allowedMimeTypes, AutofillConfiguration? autofillConfiguration, bool? enableDeltaModel, List<InvalidType>? hintLocales, bool? enableInlinePrediction})',
       'toJson': 'Map<String, dynamic> toJson()',
       'toString': 'String toString()',
     },
@@ -2610,10 +2590,10 @@ BridgedClass _createTextInputConfigurationBridge() {
       'actionLabel': 'String? get actionLabel',
       'inputAction': 'TextInputAction get inputAction',
       'textCapitalization': 'TextCapitalization get textCapitalization',
-      'keyboardAppearance': 'Brightness get keyboardAppearance',
+      'keyboardAppearance': 'InvalidType get keyboardAppearance',
       'enableIMEPersonalizedLearning': 'bool get enableIMEPersonalizedLearning',
       'allowedMimeTypes': 'List<String> get allowedMimeTypes',
-      'hintLocales': 'List<Locale>? get hintLocales',
+      'hintLocales': 'List<InvalidType>? get hintLocales',
       'enableInlinePrediction': 'bool? get enableInlinePrediction',
       'enableDeltaModel': 'bool get enableDeltaModel',
       'hashCode': 'int get hashCode',
@@ -2632,15 +2612,16 @@ BridgedClass _createRawFloatingCursorPointBridge() {
     isAssignable: (v) => v is $flutter_51.RawFloatingCursorPoint,
     constructors: {
       '': (visitor, positional, named) {
-        final offset = D4.getOptionalNamedArg<Offset?>(named, 'offset');
-        final startLocationRaw = named['startLocation'];
-        final startLocation = startLocationRaw == null
-            ? null
-            : startLocationRaw is InterpretedRecord
-                ? (D4.extractBridgedArg<Offset>(startLocationRaw.positionalFields[0], 'startLocation.field0'), D4.extractBridgedArg<$flutter_48.TextPosition>(startLocationRaw.positionalFields[1], 'startLocation.field1'))
-                : startLocationRaw as (Offset, $flutter_48.TextPosition)?;
+        final startLocation = D4.getOptionalNamedArg<dynamic>(named, 'startLocation');
         final state = D4.getRequiredNamedArg<$flutter_51.FloatingCursorDragState>(named, 'state', 'RawFloatingCursorPoint');
-        return $flutter_51.RawFloatingCursorPoint(offset: offset, startLocation: startLocation, state: state);
+        if (!named.containsKey('offset')) {
+          return $flutter_51.RawFloatingCursorPoint(startLocation: startLocation, state: state);
+        }
+        if (named.containsKey('offset')) {
+          final offset = D4.getRequiredNamedArg<dynamic>(named, 'offset', 'RawFloatingCursorPoint');
+          return $flutter_51.RawFloatingCursorPoint(startLocation: startLocation, state: state, offset: offset);
+        }
+        throw StateError('Unreachable: all named parameter combinations should be covered');
       },
     },
     getters: {
@@ -2649,11 +2630,11 @@ BridgedClass _createRawFloatingCursorPointBridge() {
       'state': (visitor, target) => D4.validateTarget<$flutter_51.RawFloatingCursorPoint>(target, 'RawFloatingCursorPoint').state,
     },
     constructorSignatures: {
-      '': 'RawFloatingCursorPoint({Offset? offset, (Offset, TextPosition)? startLocation, required FloatingCursorDragState state})',
+      '': 'RawFloatingCursorPoint({InvalidType offset, (InvalidType, InvalidType)? startLocation, required FloatingCursorDragState state})',
     },
     getterSignatures: {
-      'offset': 'Offset? get offset',
-      'startLocation': '(Offset, TextPosition)? get startLocation',
+      'offset': 'InvalidType get offset',
+      'startLocation': '(InvalidType, InvalidType)? get startLocation',
       'state': 'FloatingCursorDragState get state',
     },
   );
@@ -2672,8 +2653,14 @@ BridgedClass _createTextEditingValueBridge() {
       '': (visitor, positional, named) {
         final text = D4.getNamedArgWithDefault<String>(named, 'text', '');
         final selection = D4.getNamedArgWithDefault<$flutter_48.TextSelection>(named, 'selection', const $flutter_48.TextSelection.collapsed(offset: -1));
-        final composing = D4.getNamedArgWithDefault<TextRange>(named, 'composing', $dart_ui.TextRange.empty);
-        return $flutter_51.TextEditingValue(text: text, selection: selection, composing: composing);
+        if (!named.containsKey('composing')) {
+          return $flutter_51.TextEditingValue(text: text, selection: selection);
+        }
+        if (named.containsKey('composing')) {
+          final composing = D4.getRequiredNamedArg<dynamic>(named, 'composing', 'TextEditingValue');
+          return $flutter_51.TextEditingValue(text: text, selection: selection, composing: composing);
+        }
+        throw StateError('Unreachable: all named parameter combinations should be covered');
       },
       'fromJSON': (visitor, positional, named) {
         D4.requireMinArgs(positional, 1, 'TextEditingValue');
@@ -2696,13 +2683,19 @@ BridgedClass _createTextEditingValueBridge() {
         final t = D4.validateTarget<$flutter_51.TextEditingValue>(target, 'TextEditingValue');
         final text = D4.getOptionalNamedArg<String?>(named, 'text');
         final selection = D4.getOptionalNamedArg<$flutter_48.TextSelection?>(named, 'selection');
-        final composing = D4.getOptionalNamedArg<TextRange?>(named, 'composing');
-        return t.copyWith(text: text, selection: selection, composing: composing);
+        if (!named.containsKey('composing')) {
+          return t.copyWith(text: text, selection: selection);
+        }
+        if (named.containsKey('composing')) {
+          final composing = D4.getRequiredNamedArg<dynamic>(named, 'composing', 'copyWith');
+          return t.copyWith(text: text, selection: selection, composing: composing);
+        }
+        throw StateError('Unreachable: all named parameter combinations should be covered');
       },
       'replaced': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_51.TextEditingValue>(target, 'TextEditingValue');
         D4.requireMinArgs(positional, 2, 'replaced');
-        final replacementRange = D4.getRequiredArg<TextRange>(positional, 0, 'replacementRange', 'replaced');
+        final replacementRange = D4.getRequiredArg<dynamic>(positional, 0, 'replacementRange', 'replaced');
         final replacementString = D4.getRequiredArg<String>(positional, 1, 'replacementString', 'replaced');
         return t.replaced(replacementRange, replacementString);
       },
@@ -2726,19 +2719,19 @@ BridgedClass _createTextEditingValueBridge() {
       'empty': (visitor) => $flutter_51.TextEditingValue.empty,
     },
     constructorSignatures: {
-      '': 'const TextEditingValue({String text = \'\', TextSelection selection = const TextSelection.collapsed(offset: -1), TextRange composing = TextRange.empty})',
+      '': 'const TextEditingValue({String text = \'\', TextSelection selection = const TextSelection.collapsed(offset: -1), InvalidType composing = TextRange.empty})',
       'fromJSON': 'factory TextEditingValue.fromJSON(Map<String, dynamic> encoded)',
     },
     methodSignatures: {
-      'copyWith': 'TextEditingValue copyWith({String? text, TextSelection? selection, TextRange? composing})',
-      'replaced': 'TextEditingValue replaced(TextRange replacementRange, String replacementString)',
+      'copyWith': 'TextEditingValue copyWith({String? text, TextSelection? selection, InvalidType composing})',
+      'replaced': 'TextEditingValue replaced(InvalidType replacementRange, String replacementString)',
       'toJSON': 'Map<String, dynamic> toJSON()',
       'toString': 'String toString()',
     },
     getterSignatures: {
       'text': 'String get text',
       'selection': 'TextSelection get selection',
-      'composing': 'TextRange get composing',
+      'composing': 'InvalidType get composing',
       'isComposingRangeValid': 'bool get isComposingRangeValid',
       'hashCode': 'int get hashCode',
     },
@@ -2768,24 +2761,24 @@ BridgedClass _createScribbleClientBridge() {
       'onScribbleFocus': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_51.ScribbleClient>(target, 'ScribbleClient');
         D4.requireMinArgs(positional, 1, 'onScribbleFocus');
-        final offset = D4.getRequiredArg<Offset>(positional, 0, 'offset', 'onScribbleFocus');
+        final offset = D4.getRequiredArg<dynamic>(positional, 0, 'offset', 'onScribbleFocus');
         t.onScribbleFocus(offset);
         return null;
       },
       'isInScribbleRect': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_51.ScribbleClient>(target, 'ScribbleClient');
         D4.requireMinArgs(positional, 1, 'isInScribbleRect');
-        final rect = D4.getRequiredArg<Rect>(positional, 0, 'rect', 'isInScribbleRect');
+        final rect = D4.getRequiredArg<dynamic>(positional, 0, 'rect', 'isInScribbleRect');
         return t.isInScribbleRect(rect);
       },
     },
     methodSignatures: {
-      'onScribbleFocus': 'void onScribbleFocus(Offset offset)',
-      'isInScribbleRect': 'bool isInScribbleRect(Rect rect)',
+      'onScribbleFocus': 'void onScribbleFocus(InvalidType offset)',
+      'isInScribbleRect': 'bool isInScribbleRect(InvalidType rect)',
     },
     getterSignatures: {
       'elementIdentifier': 'String get elementIdentifier',
-      'bounds': 'Rect get bounds',
+      'bounds': 'InvalidType get bounds',
     },
   );
 }
@@ -2802,9 +2795,15 @@ BridgedClass _createSelectionRectBridge() {
     constructors: {
       '': (visitor, positional, named) {
         final position = D4.getRequiredNamedArg<int>(named, 'position', 'SelectionRect');
-        final bounds = D4.getRequiredNamedArg<Rect>(named, 'bounds', 'SelectionRect');
-        final direction = D4.getNamedArgWithDefault<TextDirection>(named, 'direction', $dart_ui.TextDirection.ltr);
-        return $flutter_51.SelectionRect(position: position, bounds: bounds, direction: direction);
+        final bounds = D4.getRequiredNamedArg<dynamic>(named, 'bounds', 'SelectionRect');
+        if (!named.containsKey('direction')) {
+          return $flutter_51.SelectionRect(position: position, bounds: bounds);
+        }
+        if (named.containsKey('direction')) {
+          final direction = D4.getRequiredNamedArg<dynamic>(named, 'direction', 'SelectionRect');
+          return $flutter_51.SelectionRect(position: position, bounds: bounds, direction: direction);
+        }
+        throw StateError('Unreachable: all named parameter combinations should be covered');
       },
     },
     getters: {
@@ -2827,15 +2826,15 @@ BridgedClass _createSelectionRectBridge() {
       },
     },
     constructorSignatures: {
-      '': 'const SelectionRect({required int position, required Rect bounds, TextDirection direction = TextDirection.ltr})',
+      '': 'const SelectionRect({required int position, required InvalidType bounds, InvalidType direction = TextDirection.ltr})',
     },
     methodSignatures: {
       'toString': 'String toString()',
     },
     getterSignatures: {
       'position': 'int get position',
-      'bounds': 'Rect get bounds',
-      'direction': 'TextDirection get direction',
+      'bounds': 'InvalidType get bounds',
+      'direction': 'InvalidType get direction',
       'hashCode': 'int get hashCode',
     },
   );
@@ -2855,13 +2854,19 @@ BridgedClass _createTextInputStyleBridge() {
       '': (visitor, positional, named) {
         final fontFamily = D4.getOptionalNamedArg<String?>(named, 'fontFamily');
         final fontSize = D4.getOptionalNamedArg<double?>(named, 'fontSize');
-        final fontWeight = D4.getOptionalNamedArg<FontWeight?>(named, 'fontWeight');
-        final textDirection = D4.getRequiredNamedArg<TextDirection>(named, 'textDirection', 'TextInputStyle');
-        final textAlign = D4.getRequiredNamedArg<TextAlign>(named, 'textAlign', 'TextInputStyle');
+        final textDirection = D4.getRequiredNamedArg<dynamic>(named, 'textDirection', 'TextInputStyle');
+        final textAlign = D4.getRequiredNamedArg<dynamic>(named, 'textAlign', 'TextInputStyle');
         final letterSpacing = D4.getOptionalNamedArg<double?>(named, 'letterSpacing');
         final wordSpacing = D4.getOptionalNamedArg<double?>(named, 'wordSpacing');
         final lineHeight = D4.getOptionalNamedArg<double?>(named, 'lineHeight');
-        return $flutter_51.TextInputStyle(fontFamily: fontFamily, fontSize: fontSize, fontWeight: fontWeight, textDirection: textDirection, textAlign: textAlign, letterSpacing: letterSpacing, wordSpacing: wordSpacing, lineHeight: lineHeight);
+        if (!named.containsKey('fontWeight')) {
+          return $flutter_51.TextInputStyle(fontFamily: fontFamily, fontSize: fontSize, textDirection: textDirection, textAlign: textAlign, letterSpacing: letterSpacing, wordSpacing: wordSpacing, lineHeight: lineHeight);
+        }
+        if (named.containsKey('fontWeight')) {
+          final fontWeight = D4.getRequiredNamedArg<dynamic>(named, 'fontWeight', 'TextInputStyle');
+          return $flutter_51.TextInputStyle(fontFamily: fontFamily, fontSize: fontSize, textDirection: textDirection, textAlign: textAlign, letterSpacing: letterSpacing, wordSpacing: wordSpacing, lineHeight: lineHeight, fontWeight: fontWeight);
+        }
+        throw StateError('Unreachable: all named parameter combinations should be covered');
       },
     },
     getters: {
@@ -2911,7 +2916,7 @@ BridgedClass _createTextInputStyleBridge() {
       },
     },
     constructorSignatures: {
-      '': 'const TextInputStyle({String? fontFamily, double? fontSize, FontWeight? fontWeight, required TextDirection textDirection, required TextAlign textAlign, double? letterSpacing, double? wordSpacing, double? lineHeight})',
+      '': 'const TextInputStyle({String? fontFamily, double? fontSize, InvalidType fontWeight, required InvalidType textDirection, required InvalidType textAlign, double? letterSpacing, double? wordSpacing, double? lineHeight})',
     },
     methodSignatures: {
       'toJson': 'Map<String, dynamic> toJson()',
@@ -2923,9 +2928,9 @@ BridgedClass _createTextInputStyleBridge() {
     getterSignatures: {
       'fontFamily': 'String? get fontFamily',
       'fontSize': 'double? get fontSize',
-      'fontWeight': 'FontWeight? get fontWeight',
-      'textDirection': 'TextDirection get textDirection',
-      'textAlign': 'TextAlign get textAlign',
+      'fontWeight': 'InvalidType get fontWeight',
+      'textDirection': 'InvalidType get textDirection',
+      'textAlign': 'InvalidType get textAlign',
       'letterSpacing': 'double? get letterSpacing',
       'wordSpacing': 'double? get wordSpacing',
       'lineHeight': 'double? get lineHeight',
@@ -2977,7 +2982,7 @@ BridgedClass _createTextInputConnectionBridge() {
       'setEditableSizeAndTransform': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_51.TextInputConnection>(target, 'TextInputConnection');
         D4.requireMinArgs(positional, 2, 'setEditableSizeAndTransform');
-        final editableBoxSize = D4.getRequiredArg<Size>(positional, 0, 'editableBoxSize', 'setEditableSizeAndTransform');
+        final editableBoxSize = D4.getRequiredArg<dynamic>(positional, 0, 'editableBoxSize', 'setEditableSizeAndTransform');
         final transform = D4.getRequiredArg<$vector_math_1.Matrix4>(positional, 1, 'transform', 'setEditableSizeAndTransform');
         t.setEditableSizeAndTransform(editableBoxSize, transform);
         return null;
@@ -2985,14 +2990,14 @@ BridgedClass _createTextInputConnectionBridge() {
       'setComposingRect': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_51.TextInputConnection>(target, 'TextInputConnection');
         D4.requireMinArgs(positional, 1, 'setComposingRect');
-        final rect = D4.getRequiredArg<Rect>(positional, 0, 'rect', 'setComposingRect');
+        final rect = D4.getRequiredArg<dynamic>(positional, 0, 'rect', 'setComposingRect');
         t.setComposingRect(rect);
         return null;
       },
       'setCaretRect': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_51.TextInputConnection>(target, 'TextInputConnection');
         D4.requireMinArgs(positional, 1, 'setCaretRect');
-        final rect = D4.getRequiredArg<Rect>(positional, 0, 'rect', 'setCaretRect');
+        final rect = D4.getRequiredArg<dynamic>(positional, 0, 'rect', 'setCaretRect');
         t.setCaretRect(rect);
         return null;
       },
@@ -3010,9 +3015,9 @@ BridgedClass _createTextInputConnectionBridge() {
         final t = D4.validateTarget<$flutter_51.TextInputConnection>(target, 'TextInputConnection');
         final fontFamily = D4.getRequiredNamedArg<String?>(named, 'fontFamily', 'setStyle');
         final fontSize = D4.getRequiredNamedArg<double?>(named, 'fontSize', 'setStyle');
-        final fontWeight = D4.getRequiredNamedArg<FontWeight?>(named, 'fontWeight', 'setStyle');
-        final textDirection = D4.getRequiredNamedArg<TextDirection>(named, 'textDirection', 'setStyle');
-        final textAlign = D4.getRequiredNamedArg<TextAlign>(named, 'textAlign', 'setStyle');
+        final fontWeight = D4.getRequiredNamedArg<dynamic>(named, 'fontWeight', 'setStyle');
+        final textDirection = D4.getRequiredNamedArg<dynamic>(named, 'textDirection', 'setStyle');
+        final textAlign = D4.getRequiredNamedArg<dynamic>(named, 'textAlign', 'setStyle');
         t.setStyle(fontFamily: fontFamily, fontSize: fontSize, fontWeight: fontWeight, textDirection: textDirection, textAlign: textAlign);
         return null;
       },
@@ -3045,11 +3050,11 @@ BridgedClass _createTextInputConnectionBridge() {
       'requestAutofill': 'void requestAutofill()',
       'updateConfig': 'void updateConfig(TextInputConfiguration configuration)',
       'setEditingState': 'void setEditingState(TextEditingValue value)',
-      'setEditableSizeAndTransform': 'void setEditableSizeAndTransform(Size editableBoxSize, Matrix4 transform)',
-      'setComposingRect': 'void setComposingRect(Rect rect)',
-      'setCaretRect': 'void setCaretRect(Rect rect)',
+      'setEditableSizeAndTransform': 'void setEditableSizeAndTransform(InvalidType editableBoxSize, Matrix4 transform)',
+      'setComposingRect': 'void setComposingRect(InvalidType rect)',
+      'setCaretRect': 'void setCaretRect(InvalidType rect)',
       'setSelectionRects': 'void setSelectionRects(List<SelectionRect> selectionRects)',
-      'setStyle': 'void setStyle({required String? fontFamily, required double? fontSize, required FontWeight? fontWeight, required TextDirection textDirection, required TextAlign textAlign})',
+      'setStyle': 'void setStyle({required String? fontFamily, required double? fontSize, required InvalidType fontWeight, required InvalidType textDirection, required InvalidType textAlign})',
       'updateStyle': 'void updateStyle(TextInputStyle style)',
       'close': 'void close()',
       'connectionClosedReceived': 'void connectionClosedReceived()',
@@ -3157,8 +3162,14 @@ BridgedClass _createSystemContextMenuControllerBridge() {
     hierarchyDepth: 2,
     constructors: {
       '': (visitor, positional, named) {
-        final onSystemHideRaw = named['onSystemHide'];
-        return $flutter_51.SystemContextMenuController(onSystemHide: onSystemHideRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onSystemHideRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        if (!named.containsKey('onSystemHide')) {
+          return $flutter_51.SystemContextMenuController();
+        }
+        if (named.containsKey('onSystemHide')) {
+          final onSystemHide = D4.getRequiredNamedArg<dynamic>(named, 'onSystemHide', 'SystemContextMenuController');
+          return $flutter_51.SystemContextMenuController(onSystemHide: onSystemHide);
+        }
+        throw StateError('Unreachable: all named parameter combinations should be covered');
       },
     },
     getters: {
@@ -3181,13 +3192,13 @@ BridgedClass _createSystemContextMenuControllerBridge() {
       'show': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_51.SystemContextMenuController>(target, 'SystemContextMenuController');
         D4.requireMinArgs(positional, 1, 'show');
-        final targetRect = D4.getRequiredArg<Rect>(positional, 0, 'targetRect', 'show');
+        final targetRect = D4.getRequiredArg<dynamic>(positional, 0, 'targetRect', 'show');
         return t.show(targetRect);
       },
       'showWithItems': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_51.SystemContextMenuController>(target, 'SystemContextMenuController');
         D4.requireMinArgs(positional, 2, 'showWithItems');
-        final targetRect = D4.getRequiredArg<Rect>(positional, 0, 'targetRect', 'showWithItems');
+        final targetRect = D4.getRequiredArg<dynamic>(positional, 0, 'targetRect', 'showWithItems');
         if (positional.length <= 1) {
           throw ArgumentError('showWithItems: Missing required argument "items" at position 1');
         }
@@ -3227,13 +3238,13 @@ BridgedClass _createSystemContextMenuControllerBridge() {
       },
     },
     constructorSignatures: {
-      '': 'SystemContextMenuController({VoidCallback? onSystemHide})',
+      '': 'SystemContextMenuController({InvalidType onSystemHide})',
     },
     methodSignatures: {
       'handleSystemHide': 'void handleSystemHide()',
       'handleCustomContextMenuAction': 'void handleCustomContextMenuAction(String callbackId)',
-      'show': 'Future<void> show(Rect targetRect)',
-      'showWithItems': 'Future<void> showWithItems(Rect targetRect, List<IOSSystemContextMenuItemData> items)',
+      'show': 'Future<void> show(InvalidType targetRect)',
+      'showWithItems': 'Future<void> showWithItems(InvalidType targetRect, List<IOSSystemContextMenuItemData> items)',
       'hide': 'Future<void> hide()',
       'debugFillProperties': 'void debugFillProperties(DiagnosticPropertiesBuilder properties)',
       'dispose': 'void dispose()',
@@ -3242,7 +3253,7 @@ BridgedClass _createSystemContextMenuControllerBridge() {
       'toDiagnosticsNode': 'DiagnosticsNode toDiagnosticsNode({String? name, DiagnosticsTreeStyle? style})',
     },
     getterSignatures: {
-      'onSystemHide': 'VoidCallback? get onSystemHide',
+      'onSystemHide': 'InvalidType get onSystemHide',
       'isVisible': 'bool get isVisible',
     },
   );
@@ -3683,11 +3694,8 @@ BridgedClass _createIOSSystemContextMenuItemDataCustomBridge() {
     constructors: {
       '': (visitor, positional, named) {
         final title = D4.getRequiredNamedArg<String>(named, 'title', 'IOSSystemContextMenuItemDataCustom');
-        if (!named.containsKey('onPressed') || named['onPressed'] == null) {
-          throw ArgumentError('IOSSystemContextMenuItemDataCustom: Missing required named argument "onPressed"');
-        }
-        final onPressedRaw = named['onPressed'];
-        return $flutter_51.IOSSystemContextMenuItemDataCustom(title: title, onPressed: () async { D4.callInterpreterCallback(visitor!, onPressedRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        final onPressed = D4.getRequiredNamedArg<dynamic>(named, 'onPressed', 'IOSSystemContextMenuItemDataCustom');
+        return $flutter_51.IOSSystemContextMenuItemDataCustom(title: title, onPressed: onPressed);
       },
     },
     getters: {
@@ -3728,7 +3736,7 @@ BridgedClass _createIOSSystemContextMenuItemDataCustomBridge() {
       },
     },
     constructorSignatures: {
-      '': 'const IOSSystemContextMenuItemDataCustom({required String title, required VoidCallback onPressed})',
+      '': 'const IOSSystemContextMenuItemDataCustom({required String title, required InvalidType onPressed})',
     },
     methodSignatures: {
       'debugFillProperties': 'void debugFillProperties(DiagnosticPropertiesBuilder properties)',
@@ -3739,7 +3747,7 @@ BridgedClass _createIOSSystemContextMenuItemDataCustomBridge() {
     getterSignatures: {
       'title': 'String get title',
       'hashCode': 'int get hashCode',
-      'onPressed': 'VoidCallback get onPressed',
+      'onPressed': 'InvalidType get onPressed',
       'callbackId': 'String get callbackId',
     },
   );
@@ -3787,7 +3795,7 @@ BridgedClass _createTextSelectionDelegateBridge() {
       'bringIntoView': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_51.TextSelectionDelegate>(target, 'TextSelectionDelegate');
         D4.requireMinArgs(positional, 1, 'bringIntoView');
-        final position = D4.getRequiredArg<TextPosition>(positional, 0, 'position', 'bringIntoView');
+        final position = D4.getRequiredArg<dynamic>(positional, 0, 'position', 'bringIntoView');
         t.bringIntoView(position);
         return null;
       },
@@ -3822,7 +3830,7 @@ BridgedClass _createTextSelectionDelegateBridge() {
     methodSignatures: {
       'userUpdateTextEditingValue': 'void userUpdateTextEditingValue(TextEditingValue value, SelectionChangedCause cause)',
       'hideToolbar': 'void hideToolbar([bool hideHandles = true])',
-      'bringIntoView': 'void bringIntoView(TextPosition position)',
+      'bringIntoView': 'void bringIntoView(InvalidType position)',
       'cutSelection': 'void cutSelection(SelectionChangedCause cause)',
       'pasteText': 'Future<void> pasteText(SelectionChangedCause cause)',
       'selectAll': 'void selectAll(SelectionChangedCause cause)',
@@ -3932,7 +3940,7 @@ BridgedClass _createTextInputClientBridge() {
       'insertTextPlaceholder': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_51.TextInputClient>(target, 'TextInputClient');
         D4.requireMinArgs(positional, 1, 'insertTextPlaceholder');
-        final size = D4.getRequiredArg<Size>(positional, 0, 'size', 'insertTextPlaceholder');
+        final size = D4.getRequiredArg<dynamic>(positional, 0, 'size', 'insertTextPlaceholder');
         t.insertTextPlaceholder(size);
         return null;
       },
@@ -3960,7 +3968,7 @@ BridgedClass _createTextInputClientBridge() {
       'connectionClosed': 'void connectionClosed()',
       'didChangeInputControl': 'void didChangeInputControl(TextInputControl? oldControl, TextInputControl? newControl)',
       'showToolbar': 'void showToolbar()',
-      'insertTextPlaceholder': 'void insertTextPlaceholder(Size size)',
+      'insertTextPlaceholder': 'void insertTextPlaceholder(InvalidType size)',
       'removeTextPlaceholder': 'void removeTextPlaceholder()',
       'performSelector': 'void performSelector(String selectorName)',
     },
@@ -4072,7 +4080,7 @@ BridgedClass _createDeltaTextInputClientBridge() {
       'insertTextPlaceholder': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_51.DeltaTextInputClient>(target, 'DeltaTextInputClient');
         D4.requireMinArgs(positional, 1, 'insertTextPlaceholder');
-        final size = D4.getRequiredArg<Size>(positional, 0, 'size', 'insertTextPlaceholder');
+        final size = D4.getRequiredArg<dynamic>(positional, 0, 'size', 'insertTextPlaceholder');
         t.insertTextPlaceholder(size);
         return null;
       },
@@ -4101,7 +4109,7 @@ BridgedClass _createDeltaTextInputClientBridge() {
       'connectionClosed': 'void connectionClosed()',
       'didChangeInputControl': 'void didChangeInputControl(TextInputControl? oldControl, TextInputControl? newControl)',
       'showToolbar': 'void showToolbar()',
-      'insertTextPlaceholder': 'void insertTextPlaceholder(Size size)',
+      'insertTextPlaceholder': 'void insertTextPlaceholder(InvalidType size)',
       'removeTextPlaceholder': 'void removeTextPlaceholder()',
       'performSelector': 'void performSelector(String selectorName)',
     },
@@ -4168,7 +4176,7 @@ BridgedClass _createTextInputControlBridge() {
       'setEditableSizeAndTransform': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_51.TextInputControl>(target, 'TextInputControl');
         D4.requireMinArgs(positional, 2, 'setEditableSizeAndTransform');
-        final editableBoxSize = D4.getRequiredArg<Size>(positional, 0, 'editableBoxSize', 'setEditableSizeAndTransform');
+        final editableBoxSize = D4.getRequiredArg<dynamic>(positional, 0, 'editableBoxSize', 'setEditableSizeAndTransform');
         final transform = D4.getRequiredArg<$vector_math_1.Matrix4>(positional, 1, 'transform', 'setEditableSizeAndTransform');
         t.setEditableSizeAndTransform(editableBoxSize, transform);
         return null;
@@ -4176,14 +4184,14 @@ BridgedClass _createTextInputControlBridge() {
       'setComposingRect': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_51.TextInputControl>(target, 'TextInputControl');
         D4.requireMinArgs(positional, 1, 'setComposingRect');
-        final rect = D4.getRequiredArg<Rect>(positional, 0, 'rect', 'setComposingRect');
+        final rect = D4.getRequiredArg<dynamic>(positional, 0, 'rect', 'setComposingRect');
         t.setComposingRect(rect);
         return null;
       },
       'setCaretRect': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_51.TextInputControl>(target, 'TextInputControl');
         D4.requireMinArgs(positional, 1, 'setCaretRect');
-        final rect = D4.getRequiredArg<Rect>(positional, 0, 'rect', 'setCaretRect');
+        final rect = D4.getRequiredArg<dynamic>(positional, 0, 'rect', 'setCaretRect');
         t.setCaretRect(rect);
         return null;
       },
@@ -4201,9 +4209,9 @@ BridgedClass _createTextInputControlBridge() {
         final t = D4.validateTarget<$flutter_51.TextInputControl>(target, 'TextInputControl');
         final fontFamily = D4.getRequiredNamedArg<String?>(named, 'fontFamily', 'setStyle');
         final fontSize = D4.getRequiredNamedArg<double?>(named, 'fontSize', 'setStyle');
-        final fontWeight = D4.getRequiredNamedArg<FontWeight?>(named, 'fontWeight', 'setStyle');
-        final textDirection = D4.getRequiredNamedArg<TextDirection>(named, 'textDirection', 'setStyle');
-        final textAlign = D4.getRequiredNamedArg<TextAlign>(named, 'textAlign', 'setStyle');
+        final fontWeight = D4.getRequiredNamedArg<dynamic>(named, 'fontWeight', 'setStyle');
+        final textDirection = D4.getRequiredNamedArg<dynamic>(named, 'textDirection', 'setStyle');
+        final textAlign = D4.getRequiredNamedArg<dynamic>(named, 'textAlign', 'setStyle');
         t.setStyle(fontFamily: fontFamily, fontSize: fontSize, fontWeight: fontWeight, textDirection: textDirection, textAlign: textAlign);
         return null;
       },
@@ -4233,11 +4241,11 @@ BridgedClass _createTextInputControlBridge() {
       'hide': 'void hide()',
       'updateConfig': 'void updateConfig(TextInputConfiguration configuration)',
       'setEditingState': 'void setEditingState(TextEditingValue value)',
-      'setEditableSizeAndTransform': 'void setEditableSizeAndTransform(Size editableBoxSize, Matrix4 transform)',
-      'setComposingRect': 'void setComposingRect(Rect rect)',
-      'setCaretRect': 'void setCaretRect(Rect rect)',
+      'setEditableSizeAndTransform': 'void setEditableSizeAndTransform(InvalidType editableBoxSize, Matrix4 transform)',
+      'setComposingRect': 'void setComposingRect(InvalidType rect)',
+      'setCaretRect': 'void setCaretRect(InvalidType rect)',
       'setSelectionRects': 'void setSelectionRects(List<SelectionRect> selectionRects)',
-      'setStyle': 'void setStyle({required String? fontFamily, required double? fontSize, required FontWeight? fontWeight, required TextDirection textDirection, required TextAlign textAlign})',
+      'setStyle': 'void setStyle({required String? fontFamily, required double? fontSize, required InvalidType fontWeight, required InvalidType textDirection, required InvalidType textAlign})',
       'updateStyle': 'void updateStyle(TextInputStyle style)',
       'requestAutofill': 'void requestAutofill()',
       'finishAutofillContext': 'void finishAutofillContext({bool shouldSave = true})',
@@ -4314,7 +4322,7 @@ BridgedClass _createTextEditingDeltaBridge() {
     getterSignatures: {
       'oldText': 'String get oldText',
       'selection': 'TextSelection get selection',
-      'composing': 'TextRange get composing',
+      'composing': 'InvalidType get composing',
     },
   );
 }
@@ -4335,7 +4343,7 @@ BridgedClass _createTextEditingDeltaInsertionBridge() {
         final textInserted = D4.getRequiredNamedArg<String>(named, 'textInserted', 'TextEditingDeltaInsertion');
         final insertionOffset = D4.getRequiredNamedArg<int>(named, 'insertionOffset', 'TextEditingDeltaInsertion');
         final selection = D4.getRequiredNamedArg<$flutter_48.TextSelection>(named, 'selection', 'TextEditingDeltaInsertion');
-        final composing = D4.getRequiredNamedArg<TextRange>(named, 'composing', 'TextEditingDeltaInsertion');
+        final composing = D4.getRequiredNamedArg<dynamic>(named, 'composing', 'TextEditingDeltaInsertion');
         return $flutter_49.TextEditingDeltaInsertion(oldText: oldText, textInserted: textInserted, insertionOffset: insertionOffset, selection: selection, composing: composing);
       },
     },
@@ -4377,7 +4385,7 @@ BridgedClass _createTextEditingDeltaInsertionBridge() {
       },
     },
     constructorSignatures: {
-      '': 'const TextEditingDeltaInsertion({required String oldText, required String textInserted, required int insertionOffset, required TextSelection selection, required TextRange composing})',
+      '': 'const TextEditingDeltaInsertion({required String oldText, required String textInserted, required int insertionOffset, required TextSelection selection, required InvalidType composing})',
     },
     methodSignatures: {
       'apply': 'TextEditingValue apply(TextEditingValue value)',
@@ -4389,7 +4397,7 @@ BridgedClass _createTextEditingDeltaInsertionBridge() {
     getterSignatures: {
       'oldText': 'String get oldText',
       'selection': 'TextSelection get selection',
-      'composing': 'TextRange get composing',
+      'composing': 'InvalidType get composing',
       'textInserted': 'String get textInserted',
       'insertionOffset': 'int get insertionOffset',
     },
@@ -4409,9 +4417,9 @@ BridgedClass _createTextEditingDeltaDeletionBridge() {
     constructors: {
       '': (visitor, positional, named) {
         final oldText = D4.getRequiredNamedArg<String>(named, 'oldText', 'TextEditingDeltaDeletion');
-        final deletedRange = D4.getRequiredNamedArg<TextRange>(named, 'deletedRange', 'TextEditingDeltaDeletion');
+        final deletedRange = D4.getRequiredNamedArg<dynamic>(named, 'deletedRange', 'TextEditingDeltaDeletion');
         final selection = D4.getRequiredNamedArg<$flutter_48.TextSelection>(named, 'selection', 'TextEditingDeltaDeletion');
-        final composing = D4.getRequiredNamedArg<TextRange>(named, 'composing', 'TextEditingDeltaDeletion');
+        final composing = D4.getRequiredNamedArg<dynamic>(named, 'composing', 'TextEditingDeltaDeletion');
         return $flutter_49.TextEditingDeltaDeletion(oldText: oldText, deletedRange: deletedRange, selection: selection, composing: composing);
       },
     },
@@ -4453,7 +4461,7 @@ BridgedClass _createTextEditingDeltaDeletionBridge() {
       },
     },
     constructorSignatures: {
-      '': 'const TextEditingDeltaDeletion({required String oldText, required TextRange deletedRange, required TextSelection selection, required TextRange composing})',
+      '': 'const TextEditingDeltaDeletion({required String oldText, required InvalidType deletedRange, required TextSelection selection, required InvalidType composing})',
     },
     methodSignatures: {
       'apply': 'TextEditingValue apply(TextEditingValue value)',
@@ -4465,8 +4473,8 @@ BridgedClass _createTextEditingDeltaDeletionBridge() {
     getterSignatures: {
       'oldText': 'String get oldText',
       'selection': 'TextSelection get selection',
-      'composing': 'TextRange get composing',
-      'deletedRange': 'TextRange get deletedRange',
+      'composing': 'InvalidType get composing',
+      'deletedRange': 'InvalidType get deletedRange',
       'textDeleted': 'String get textDeleted',
     },
   );
@@ -4486,9 +4494,9 @@ BridgedClass _createTextEditingDeltaReplacementBridge() {
       '': (visitor, positional, named) {
         final oldText = D4.getRequiredNamedArg<String>(named, 'oldText', 'TextEditingDeltaReplacement');
         final replacementText = D4.getRequiredNamedArg<String>(named, 'replacementText', 'TextEditingDeltaReplacement');
-        final replacedRange = D4.getRequiredNamedArg<TextRange>(named, 'replacedRange', 'TextEditingDeltaReplacement');
+        final replacedRange = D4.getRequiredNamedArg<dynamic>(named, 'replacedRange', 'TextEditingDeltaReplacement');
         final selection = D4.getRequiredNamedArg<$flutter_48.TextSelection>(named, 'selection', 'TextEditingDeltaReplacement');
-        final composing = D4.getRequiredNamedArg<TextRange>(named, 'composing', 'TextEditingDeltaReplacement');
+        final composing = D4.getRequiredNamedArg<dynamic>(named, 'composing', 'TextEditingDeltaReplacement');
         return $flutter_49.TextEditingDeltaReplacement(oldText: oldText, replacementText: replacementText, replacedRange: replacedRange, selection: selection, composing: composing);
       },
     },
@@ -4531,7 +4539,7 @@ BridgedClass _createTextEditingDeltaReplacementBridge() {
       },
     },
     constructorSignatures: {
-      '': 'const TextEditingDeltaReplacement({required String oldText, required String replacementText, required TextRange replacedRange, required TextSelection selection, required TextRange composing})',
+      '': 'const TextEditingDeltaReplacement({required String oldText, required String replacementText, required InvalidType replacedRange, required TextSelection selection, required InvalidType composing})',
     },
     methodSignatures: {
       'apply': 'TextEditingValue apply(TextEditingValue value)',
@@ -4543,9 +4551,9 @@ BridgedClass _createTextEditingDeltaReplacementBridge() {
     getterSignatures: {
       'oldText': 'String get oldText',
       'selection': 'TextSelection get selection',
-      'composing': 'TextRange get composing',
+      'composing': 'InvalidType get composing',
       'replacementText': 'String get replacementText',
-      'replacedRange': 'TextRange get replacedRange',
+      'replacedRange': 'InvalidType get replacedRange',
       'textReplaced': 'String get textReplaced',
     },
   );
@@ -4565,7 +4573,7 @@ BridgedClass _createTextEditingDeltaNonTextUpdateBridge() {
       '': (visitor, positional, named) {
         final oldText = D4.getRequiredNamedArg<String>(named, 'oldText', 'TextEditingDeltaNonTextUpdate');
         final selection = D4.getRequiredNamedArg<$flutter_48.TextSelection>(named, 'selection', 'TextEditingDeltaNonTextUpdate');
-        final composing = D4.getRequiredNamedArg<TextRange>(named, 'composing', 'TextEditingDeltaNonTextUpdate');
+        final composing = D4.getRequiredNamedArg<dynamic>(named, 'composing', 'TextEditingDeltaNonTextUpdate');
         return $flutter_49.TextEditingDeltaNonTextUpdate(oldText: oldText, selection: selection, composing: composing);
       },
     },
@@ -4605,7 +4613,7 @@ BridgedClass _createTextEditingDeltaNonTextUpdateBridge() {
       },
     },
     constructorSignatures: {
-      '': 'const TextEditingDeltaNonTextUpdate({required String oldText, required TextSelection selection, required TextRange composing})',
+      '': 'const TextEditingDeltaNonTextUpdate({required String oldText, required TextSelection selection, required InvalidType composing})',
     },
     methodSignatures: {
       'apply': 'TextEditingValue apply(TextEditingValue value)',
@@ -4617,7 +4625,7 @@ BridgedClass _createTextEditingDeltaNonTextUpdateBridge() {
     getterSignatures: {
       'oldText': 'String get oldText',
       'selection': 'TextSelection get selection',
-      'composing': 'TextRange get composing',
+      'composing': 'InvalidType get composing',
     },
   );
 }
@@ -4640,11 +4648,8 @@ BridgedClass _createBinaryMessengerBridge() {
         D4.requireMinArgs(positional, 3, 'handlePlatformMessage');
         final channel = D4.getRequiredArg<String>(positional, 0, 'channel', 'handlePlatformMessage');
         final data = D4.getRequiredArg<ByteData?>(positional, 1, 'data', 'handlePlatformMessage');
-        if (positional.length <= 2) {
-          throw ArgumentError('handlePlatformMessage: Missing required argument "callback" at position 2');
-        }
-        final callbackRaw = positional[2];
-        return t.handlePlatformMessage(channel, data, callbackRaw == null ? null : (ByteData? p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        final callback = D4.getRequiredArg<dynamic>(positional, 2, 'callback', 'handlePlatformMessage');
+        return t.handlePlatformMessage(channel, data, callback);
       },
       'send': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_14.BinaryMessenger>(target, 'BinaryMessenger');
@@ -4666,7 +4671,7 @@ BridgedClass _createBinaryMessengerBridge() {
       },
     },
     methodSignatures: {
-      'handlePlatformMessage': 'Future<void> handlePlatformMessage(String channel, ByteData? data, PlatformMessageResponseCallback? callback)',
+      'handlePlatformMessage': 'Future<void> handlePlatformMessage(String channel, ByteData? data, InvalidType callback)',
       'send': 'Future<ByteData?>? send(String channel, ByteData? message)',
       'setMessageHandler': 'void setMessageHandler(String channel, MessageHandler? handler)',
     },
@@ -6431,7 +6436,7 @@ BridgedClass _createKeyEventBridge() {
       'logicalKey': 'LogicalKeyboardKey get logicalKey',
       'character': 'String? get character',
       'timeStamp': 'Duration get timeStamp',
-      'deviceType': 'KeyEventDeviceType get deviceType',
+      'deviceType': 'InvalidType get deviceType',
       'synthesized': 'bool get synthesized',
     },
   );
@@ -6458,7 +6463,7 @@ BridgedClass _createKeyDownEventBridge() {
           return $flutter_24.KeyDownEvent(physicalKey: physicalKey, logicalKey: logicalKey, character: character, timeStamp: timeStamp, synthesized: synthesized);
         }
         if (named.containsKey('deviceType')) {
-          final deviceType = D4.getRequiredNamedArg<KeyEventDeviceType>(named, 'deviceType', 'KeyDownEvent');
+          final deviceType = D4.getRequiredNamedArg<dynamic>(named, 'deviceType', 'KeyDownEvent');
           return $flutter_24.KeyDownEvent(physicalKey: physicalKey, logicalKey: logicalKey, character: character, timeStamp: timeStamp, synthesized: synthesized, deviceType: deviceType);
         }
         throw StateError('Unreachable: all named parameter combinations should be covered');
@@ -6497,7 +6502,7 @@ BridgedClass _createKeyDownEventBridge() {
       },
     },
     constructorSignatures: {
-      '': 'const KeyDownEvent({required PhysicalKeyboardKey physicalKey, required LogicalKeyboardKey logicalKey, String? character, required Duration timeStamp, bool synthesized = false, KeyEventDeviceType deviceType = ui.KeyEventDeviceType.keyboard})',
+      '': 'const KeyDownEvent({required PhysicalKeyboardKey physicalKey, required LogicalKeyboardKey logicalKey, String? character, required Duration timeStamp, bool synthesized = false, InvalidType deviceType})',
     },
     methodSignatures: {
       'debugFillProperties': 'void debugFillProperties(DiagnosticPropertiesBuilder properties)',
@@ -6510,7 +6515,7 @@ BridgedClass _createKeyDownEventBridge() {
       'logicalKey': 'LogicalKeyboardKey get logicalKey',
       'character': 'String? get character',
       'timeStamp': 'Duration get timeStamp',
-      'deviceType': 'KeyEventDeviceType get deviceType',
+      'deviceType': 'InvalidType get deviceType',
       'synthesized': 'bool get synthesized',
     },
   );
@@ -6536,7 +6541,7 @@ BridgedClass _createKeyUpEventBridge() {
           return $flutter_24.KeyUpEvent(physicalKey: physicalKey, logicalKey: logicalKey, timeStamp: timeStamp, synthesized: synthesized);
         }
         if (named.containsKey('deviceType')) {
-          final deviceType = D4.getRequiredNamedArg<KeyEventDeviceType>(named, 'deviceType', 'KeyUpEvent');
+          final deviceType = D4.getRequiredNamedArg<dynamic>(named, 'deviceType', 'KeyUpEvent');
           return $flutter_24.KeyUpEvent(physicalKey: physicalKey, logicalKey: logicalKey, timeStamp: timeStamp, synthesized: synthesized, deviceType: deviceType);
         }
         throw StateError('Unreachable: all named parameter combinations should be covered');
@@ -6575,7 +6580,7 @@ BridgedClass _createKeyUpEventBridge() {
       },
     },
     constructorSignatures: {
-      '': 'const KeyUpEvent({required PhysicalKeyboardKey physicalKey, required LogicalKeyboardKey logicalKey, required Duration timeStamp, bool synthesized = false, KeyEventDeviceType deviceType = ui.KeyEventDeviceType.keyboard})',
+      '': 'const KeyUpEvent({required PhysicalKeyboardKey physicalKey, required LogicalKeyboardKey logicalKey, required Duration timeStamp, bool synthesized = false, InvalidType deviceType})',
     },
     methodSignatures: {
       'debugFillProperties': 'void debugFillProperties(DiagnosticPropertiesBuilder properties)',
@@ -6588,7 +6593,7 @@ BridgedClass _createKeyUpEventBridge() {
       'logicalKey': 'LogicalKeyboardKey get logicalKey',
       'character': 'String? get character',
       'timeStamp': 'Duration get timeStamp',
-      'deviceType': 'KeyEventDeviceType get deviceType',
+      'deviceType': 'InvalidType get deviceType',
       'synthesized': 'bool get synthesized',
     },
   );
@@ -6614,7 +6619,7 @@ BridgedClass _createKeyRepeatEventBridge() {
           return $flutter_24.KeyRepeatEvent(physicalKey: physicalKey, logicalKey: logicalKey, character: character, timeStamp: timeStamp);
         }
         if (named.containsKey('deviceType')) {
-          final deviceType = D4.getRequiredNamedArg<KeyEventDeviceType>(named, 'deviceType', 'KeyRepeatEvent');
+          final deviceType = D4.getRequiredNamedArg<dynamic>(named, 'deviceType', 'KeyRepeatEvent');
           return $flutter_24.KeyRepeatEvent(physicalKey: physicalKey, logicalKey: logicalKey, character: character, timeStamp: timeStamp, deviceType: deviceType);
         }
         throw StateError('Unreachable: all named parameter combinations should be covered');
@@ -6653,7 +6658,7 @@ BridgedClass _createKeyRepeatEventBridge() {
       },
     },
     constructorSignatures: {
-      '': 'const KeyRepeatEvent({required PhysicalKeyboardKey physicalKey, required LogicalKeyboardKey logicalKey, String? character, required Duration timeStamp, KeyEventDeviceType deviceType = ui.KeyEventDeviceType.keyboard})',
+      '': 'const KeyRepeatEvent({required PhysicalKeyboardKey physicalKey, required LogicalKeyboardKey logicalKey, String? character, required Duration timeStamp, InvalidType deviceType})',
     },
     methodSignatures: {
       'debugFillProperties': 'void debugFillProperties(DiagnosticPropertiesBuilder properties)',
@@ -6666,7 +6671,7 @@ BridgedClass _createKeyRepeatEventBridge() {
       'logicalKey': 'LogicalKeyboardKey get logicalKey',
       'character': 'String? get character',
       'timeStamp': 'Duration get timeStamp',
-      'deviceType': 'KeyEventDeviceType get deviceType',
+      'deviceType': 'InvalidType get deviceType',
       'synthesized': 'bool get synthesized',
     },
   );
@@ -6847,21 +6852,15 @@ BridgedClass _createRestorationManagerBridge() {
       'addListener': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_38.RestorationManager>(target, 'RestorationManager');
         D4.requireMinArgs(positional, 1, 'addListener');
-        if (positional.isEmpty) {
-          throw ArgumentError('addListener: Missing required argument "listener" at position 0');
-        }
-        final listenerRaw = positional[0];
-        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        final listener = D4.getRequiredArg<dynamic>(positional, 0, 'listener', 'addListener');
+        t.addListener(listener);
         return null;
       },
       'removeListener': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_38.RestorationManager>(target, 'RestorationManager');
         D4.requireMinArgs(positional, 1, 'removeListener');
-        if (positional.isEmpty) {
-          throw ArgumentError('removeListener: Missing required argument "listener" at position 0');
-        }
-        final listenerRaw = positional[0];
-        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        final listener = D4.getRequiredArg<dynamic>(positional, 0, 'listener', 'removeListener');
+        t.removeListener(listener);
         return null;
       },
       'notifyListeners': (visitor, target, positional, named, typeArgs) {
@@ -6881,8 +6880,8 @@ BridgedClass _createRestorationManagerBridge() {
       'unscheduleSerializationFor': 'void unscheduleSerializationFor(RestorationBucket bucket)',
       'flushData': 'void flushData()',
       'dispose': 'void dispose()',
-      'addListener': 'void addListener(VoidCallback listener)',
-      'removeListener': 'void removeListener(VoidCallback listener)',
+      'addListener': 'void addListener(InvalidType listener)',
+      'removeListener': 'void removeListener(InvalidType listener)',
       'notifyListeners': 'void notifyListeners()',
     },
     getterSignatures: {
@@ -7102,7 +7101,7 @@ BridgedClass _createServicesBindingBridge() {
       'handleViewFocusChanged': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_15.ServicesBinding>(target, 'ServicesBinding');
         D4.requireMinArgs(positional, 1, 'handleViewFocusChanged');
-        final event = D4.getRequiredArg<ViewFocusEvent>(positional, 0, 'event', 'handleViewFocusChanged');
+        final event = D4.getRequiredArg<dynamic>(positional, 0, 'event', 'handleViewFocusChanged');
         t.handleViewFocusChanged(event);
         return null;
       },
@@ -7113,7 +7112,7 @@ BridgedClass _createServicesBindingBridge() {
       'exitApplication': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_15.ServicesBinding>(target, 'ServicesBinding');
         D4.requireMinArgs(positional, 1, 'exitApplication');
-        final exitType = D4.getRequiredArg<AppExitType>(positional, 0, 'exitType', 'exitApplication');
+        final exitType = D4.getRequiredArg<dynamic>(positional, 0, 'exitType', 'exitApplication');
         final exitCode = D4.getOptionalArgWithDefault<int>(positional, 1, 'exitCode', 0);
         return t.exitApplication(exitType, exitCode);
       },
@@ -7243,21 +7242,15 @@ BridgedClass _createServicesBindingBridge() {
       'addTimingsCallback': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_15.ServicesBinding>(target, 'ServicesBinding');
         D4.requireMinArgs(positional, 1, 'addTimingsCallback');
-        if (positional.isEmpty) {
-          throw ArgumentError('addTimingsCallback: Missing required argument "callback" at position 0');
-        }
-        final callbackRaw = positional[0];
-        t.addTimingsCallback((List<FrameTiming> p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        final callback = D4.getRequiredArg<dynamic>(positional, 0, 'callback', 'addTimingsCallback');
+        t.addTimingsCallback(callback);
         return null;
       },
       'removeTimingsCallback': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_15.ServicesBinding>(target, 'ServicesBinding');
         D4.requireMinArgs(positional, 1, 'removeTimingsCallback');
-        if (positional.isEmpty) {
-          throw ArgumentError('removeTimingsCallback: Missing required argument "callback" at position 0');
-        }
-        final callbackRaw = positional[0];
-        t.removeTimingsCallback((List<FrameTiming> p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        final callback = D4.getRequiredArg<dynamic>(positional, 0, 'callback', 'removeTimingsCallback');
+        t.removeTimingsCallback(callback);
         return null;
       },
       'resetInternalState': (visitor, target, positional, named, typeArgs) {
@@ -7268,7 +7261,7 @@ BridgedClass _createServicesBindingBridge() {
       'handleAppLifecycleStateChanged': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_15.ServicesBinding>(target, 'ServicesBinding');
         D4.requireMinArgs(positional, 1, 'handleAppLifecycleStateChanged');
-        final state = D4.getRequiredArg<AppLifecycleState>(positional, 0, 'state', 'handleAppLifecycleStateChanged');
+        final state = D4.getRequiredArg<dynamic>(positional, 0, 'state', 'handleAppLifecycleStateChanged');
         t.handleAppLifecycleStateChanged(state);
         return null;
       },
@@ -7385,7 +7378,7 @@ BridgedClass _createServicesBindingBridge() {
       'requestPerformanceMode': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_15.ServicesBinding>(target, 'ServicesBinding');
         D4.requireMinArgs(positional, 1, 'requestPerformanceMode');
-        final mode = D4.getRequiredArg<DartPerformanceMode>(positional, 0, 'mode', 'requestPerformanceMode');
+        final mode = D4.getRequiredArg<dynamic>(positional, 0, 'mode', 'requestPerformanceMode');
         return t.requestPerformanceMode(mode);
       },
       'debugGetRequestedPerformanceMode': (visitor, target, positional, named, typeArgs) {
@@ -7415,9 +7408,9 @@ BridgedClass _createServicesBindingBridge() {
       'initServiceExtensions': 'void initServiceExtensions()',
       'evict': 'void evict(String asset)',
       'readInitialLifecycleStateFromNativeWindow': 'void readInitialLifecycleStateFromNativeWindow()',
-      'handleViewFocusChanged': 'void handleViewFocusChanged(ViewFocusEvent event)',
-      'handleRequestAppExit': 'Future<AppExitResponse> handleRequestAppExit()',
-      'exitApplication': 'Future<AppExitResponse> exitApplication(AppExitType exitType, [int exitCode = 0])',
+      'handleViewFocusChanged': 'void handleViewFocusChanged(InvalidType event)',
+      'handleRequestAppExit': 'Future<InvalidType> handleRequestAppExit()',
+      'exitApplication': 'Future<InvalidType> exitApplication(InvalidType exitType, [int exitCode = 0])',
       'createRestorationManager': 'RestorationManager createRestorationManager()',
       'setSystemUiChangeCallback': 'void setSystemUiChangeCallback(SystemUiChangeCallback? callback)',
       'initializationComplete': 'Future<void> initializationComplete()',
@@ -7433,10 +7426,10 @@ BridgedClass _createServicesBindingBridge() {
       'registerStringServiceExtension': 'void registerStringServiceExtension({required String name, required AsyncValueGetter<String> getter, required AsyncValueSetter<String> setter})',
       'registerServiceExtension': 'void registerServiceExtension({required String name, required ServiceExtensionCallback callback})',
       'toString': 'String toString()',
-      'addTimingsCallback': 'void addTimingsCallback(TimingsCallback callback)',
-      'removeTimingsCallback': 'void removeTimingsCallback(TimingsCallback callback)',
+      'addTimingsCallback': 'void addTimingsCallback(InvalidType callback)',
+      'removeTimingsCallback': 'void removeTimingsCallback(InvalidType callback)',
       'resetInternalState': 'void resetInternalState()',
-      'handleAppLifecycleStateChanged': 'void handleAppLifecycleStateChanged(AppLifecycleState state)',
+      'handleAppLifecycleStateChanged': 'void handleAppLifecycleStateChanged(InvalidType state)',
       'scheduleTask': 'Future<T> scheduleTask(TaskCallback<T> task, Priority priority, {String? debugLabel, Flow? flow})',
       'handleEventLoopCallback': 'bool handleEventLoopCallback()',
       'scheduleFrameCallback': 'int scheduleFrameCallback(FrameCallback callback, {bool rescheduling = false, bool scheduleNewFrame = true})',
@@ -7453,8 +7446,8 @@ BridgedClass _createServicesBindingBridge() {
       'scheduleWarmUpFrame': 'void scheduleWarmUpFrame()',
       'resetEpoch': 'void resetEpoch()',
       'handleBeginFrame': 'void handleBeginFrame(Duration? rawTimeStamp)',
-      'requestPerformanceMode': 'PerformanceModeRequestHandle? requestPerformanceMode(DartPerformanceMode mode)',
-      'debugGetRequestedPerformanceMode': 'DartPerformanceMode? debugGetRequestedPerformanceMode()',
+      'requestPerformanceMode': 'PerformanceModeRequestHandle? requestPerformanceMode(InvalidType mode)',
+      'debugGetRequestedPerformanceMode': 'InvalidType debugGetRequestedPerformanceMode()',
       'handleDrawFrame': 'void handleDrawFrame()',
     },
     getterSignatures: {
@@ -7462,12 +7455,12 @@ BridgedClass _createServicesBindingBridge() {
       'keyboard': 'HardwareKeyboard get keyboard',
       'keyEventManager': 'KeyEventManager get keyEventManager',
       'defaultBinaryMessenger': 'BinaryMessenger get defaultBinaryMessenger',
-      'channelBuffers': 'ChannelBuffers get channelBuffers',
+      'channelBuffers': 'InvalidType get channelBuffers',
       'restorationManager': 'RestorationManager get restorationManager',
-      'window': 'SingletonFlutterWindow get window',
-      'platformDispatcher': 'PlatformDispatcher get platformDispatcher',
+      'window': 'InvalidType get window',
+      'platformDispatcher': 'InvalidType get platformDispatcher',
       'locked': 'bool get locked',
-      'lifecycleState': 'AppLifecycleState? get lifecycleState',
+      'lifecycleState': 'InvalidType get lifecycleState',
       'schedulingStrategy': 'SchedulingStrategy get schedulingStrategy',
       'transientCallbackCount': 'int get transientCallbackCount',
       'endOfFrame': 'Future<void> get endOfFrame',
@@ -7482,7 +7475,7 @@ BridgedClass _createServicesBindingBridge() {
     },
     staticGetterSignatures: {
       'instance': 'ServicesBinding get instance',
-      'rootIsolateToken': 'RootIsolateToken? get rootIsolateToken',
+      'rootIsolateToken': 'InvalidType get rootIsolateToken',
     },
     staticSetterSignatures: {
       'systemContextMenuClient': 'set systemContextMenuClient(SystemContextMenuClient? value)',
@@ -8476,10 +8469,7 @@ BridgedClass _createPointerEventBridge() {
         final viewId = D4.getOptionalNamedArg<int?>(named, 'viewId');
         final timeStamp = D4.getOptionalNamedArg<Duration?>(named, 'timeStamp');
         final pointer = D4.getOptionalNamedArg<int?>(named, 'pointer');
-        final kind = D4.getOptionalNamedArg<PointerDeviceKind?>(named, 'kind');
         final device = D4.getOptionalNamedArg<int?>(named, 'device');
-        final position = D4.getOptionalNamedArg<Offset?>(named, 'position');
-        final delta = D4.getOptionalNamedArg<Offset?>(named, 'delta');
         final buttons = D4.getOptionalNamedArg<int?>(named, 'buttons');
         final obscured = D4.getOptionalNamedArg<bool?>(named, 'obscured');
         final pressure = D4.getOptionalNamedArg<double?>(named, 'pressure');
@@ -8496,7 +8486,43 @@ BridgedClass _createPointerEventBridge() {
         final tilt = D4.getOptionalNamedArg<double?>(named, 'tilt');
         final synthesized = D4.getOptionalNamedArg<bool?>(named, 'synthesized');
         final embedderId = D4.getOptionalNamedArg<int?>(named, 'embedderId');
-        return t.copyWith(viewId: viewId, timeStamp: timeStamp, pointer: pointer, kind: kind, device: device, position: position, delta: delta, buttons: buttons, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, synthesized: synthesized, embedderId: embedderId);
+        if (!named.containsKey('kind') && !named.containsKey('position') && !named.containsKey('delta')) {
+          return t.copyWith(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, buttons: buttons, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, synthesized: synthesized, embedderId: embedderId);
+        }
+        if (named.containsKey('kind') && !named.containsKey('position') && !named.containsKey('delta')) {
+          final kind = D4.getRequiredNamedArg<dynamic>(named, 'kind', 'copyWith');
+          return t.copyWith(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, buttons: buttons, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, synthesized: synthesized, embedderId: embedderId, kind: kind);
+        }
+        if (!named.containsKey('kind') && named.containsKey('position') && !named.containsKey('delta')) {
+          final position = D4.getRequiredNamedArg<dynamic>(named, 'position', 'copyWith');
+          return t.copyWith(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, buttons: buttons, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, synthesized: synthesized, embedderId: embedderId, position: position);
+        }
+        if (named.containsKey('kind') && named.containsKey('position') && !named.containsKey('delta')) {
+          final kind = D4.getRequiredNamedArg<dynamic>(named, 'kind', 'copyWith');
+          final position = D4.getRequiredNamedArg<dynamic>(named, 'position', 'copyWith');
+          return t.copyWith(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, buttons: buttons, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, synthesized: synthesized, embedderId: embedderId, kind: kind, position: position);
+        }
+        if (!named.containsKey('kind') && !named.containsKey('position') && named.containsKey('delta')) {
+          final delta = D4.getRequiredNamedArg<dynamic>(named, 'delta', 'copyWith');
+          return t.copyWith(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, buttons: buttons, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, synthesized: synthesized, embedderId: embedderId, delta: delta);
+        }
+        if (named.containsKey('kind') && !named.containsKey('position') && named.containsKey('delta')) {
+          final kind = D4.getRequiredNamedArg<dynamic>(named, 'kind', 'copyWith');
+          final delta = D4.getRequiredNamedArg<dynamic>(named, 'delta', 'copyWith');
+          return t.copyWith(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, buttons: buttons, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, synthesized: synthesized, embedderId: embedderId, kind: kind, delta: delta);
+        }
+        if (!named.containsKey('kind') && named.containsKey('position') && named.containsKey('delta')) {
+          final position = D4.getRequiredNamedArg<dynamic>(named, 'position', 'copyWith');
+          final delta = D4.getRequiredNamedArg<dynamic>(named, 'delta', 'copyWith');
+          return t.copyWith(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, buttons: buttons, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, synthesized: synthesized, embedderId: embedderId, position: position, delta: delta);
+        }
+        if (named.containsKey('kind') && named.containsKey('position') && named.containsKey('delta')) {
+          final kind = D4.getRequiredNamedArg<dynamic>(named, 'kind', 'copyWith');
+          final position = D4.getRequiredNamedArg<dynamic>(named, 'position', 'copyWith');
+          final delta = D4.getRequiredNamedArg<dynamic>(named, 'delta', 'copyWith');
+          return t.copyWith(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, buttons: buttons, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, synthesized: synthesized, embedderId: embedderId, kind: kind, position: position, delta: delta);
+        }
+        throw StateError('Unreachable: all named parameter combinations should be covered');
       },
       'toStringShort': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_7.PointerEvent>(target, 'PointerEvent');
@@ -8525,13 +8551,13 @@ BridgedClass _createPointerEventBridge() {
       'transformPosition': (visitor, positional, named, typeArgs) {
         D4.requireMinArgs(positional, 2, 'transformPosition');
         final transform = D4.getRequiredArg<$vector_math_1.Matrix4?>(positional, 0, 'transform', 'transformPosition');
-        final position = D4.getRequiredArg<Offset>(positional, 1, 'position', 'transformPosition');
+        final position = D4.getRequiredArg<dynamic>(positional, 1, 'position', 'transformPosition');
         return $flutter_7.PointerEvent.transformPosition(transform, position);
       },
       'transformDeltaViaPositions': (visitor, positional, named, typeArgs) {
-        final untransformedEndPosition = D4.getRequiredNamedArg<Offset>(named, 'untransformedEndPosition', 'transformDeltaViaPositions');
-        final transformedEndPosition = D4.getOptionalNamedArg<Offset?>(named, 'transformedEndPosition');
-        final untransformedDelta = D4.getRequiredNamedArg<Offset>(named, 'untransformedDelta', 'transformDeltaViaPositions');
+        final untransformedEndPosition = D4.getRequiredNamedArg<dynamic>(named, 'untransformedEndPosition', 'transformDeltaViaPositions');
+        final transformedEndPosition = D4.getRequiredNamedArgTodoDefault<dynamic>(named, 'transformedEndPosition', 'transformDeltaViaPositions', '<default unavailable>');
+        final untransformedDelta = D4.getRequiredNamedArg<dynamic>(named, 'untransformedDelta', 'transformDeltaViaPositions');
         final transform = D4.getRequiredNamedArg<$vector_math_1.Matrix4?>(named, 'transform', 'transformDeltaViaPositions');
         return $flutter_7.PointerEvent.transformDeltaViaPositions(untransformedEndPosition: untransformedEndPosition, transformedEndPosition: transformedEndPosition, untransformedDelta: untransformedDelta, transform: transform);
       },
@@ -8543,7 +8569,7 @@ BridgedClass _createPointerEventBridge() {
     },
     methodSignatures: {
       'transformed': 'PointerEvent transformed(Matrix4? transform)',
-      'copyWith': 'PointerEvent copyWith({int? viewId, Duration? timeStamp, int? pointer, PointerDeviceKind? kind, int? device, Offset? position, Offset? delta, int? buttons, bool? obscured, double? pressure, double? pressureMin, double? pressureMax, double? distance, double? distanceMax, double? size, double? radiusMajor, double? radiusMinor, double? radiusMin, double? radiusMax, double? orientation, double? tilt, bool? synthesized, int? embedderId})',
+      'copyWith': 'PointerEvent copyWith({int? viewId, Duration? timeStamp, int? pointer, InvalidType kind, int? device, InvalidType position, InvalidType delta, int? buttons, bool? obscured, double? pressure, double? pressureMin, double? pressureMax, double? distance, double? distanceMax, double? size, double? radiusMajor, double? radiusMinor, double? radiusMin, double? radiusMax, double? orientation, double? tilt, bool? synthesized, int? embedderId})',
       'toStringShort': 'String toStringShort()',
       'toString': 'String toString({DiagnosticLevel minLevel = DiagnosticLevel.info})',
       'toDiagnosticsNode': 'DiagnosticsNode toDiagnosticsNode({String? name, DiagnosticsTreeStyle? style})',
@@ -8554,10 +8580,10 @@ BridgedClass _createPointerEventBridge() {
       'embedderId': 'int get embedderId',
       'timeStamp': 'Duration get timeStamp',
       'pointer': 'int get pointer',
-      'kind': 'PointerDeviceKind get kind',
+      'kind': 'InvalidType get kind',
       'device': 'int get device',
-      'position': 'Offset get position',
-      'delta': 'Offset get delta',
+      'position': 'InvalidType get position',
+      'delta': 'InvalidType get delta',
       'buttons': 'int get buttons',
       'down': 'bool get down',
       'obscured': 'bool get obscured',
@@ -8577,13 +8603,13 @@ BridgedClass _createPointerEventBridge() {
       'synthesized': 'bool get synthesized',
       'transform': 'Matrix4? get transform',
       'original': 'PointerEvent? get original',
-      'localPosition': 'Offset get localPosition',
-      'localDelta': 'Offset get localDelta',
+      'localPosition': 'InvalidType get localPosition',
+      'localDelta': 'InvalidType get localDelta',
       'distanceMin': 'double get distanceMin',
     },
     staticMethodSignatures: {
-      'transformPosition': 'Offset transformPosition(Matrix4? transform, Offset position)',
-      'transformDeltaViaPositions': 'Offset transformDeltaViaPositions({required Offset untransformedEndPosition, Offset? transformedEndPosition, required Offset untransformedDelta, required Matrix4? transform})',
+      'transformPosition': 'InvalidType transformPosition(Matrix4? transform, InvalidType position)',
+      'transformDeltaViaPositions': 'InvalidType transformDeltaViaPositions({required InvalidType untransformedEndPosition, InvalidType transformedEndPosition, required InvalidType untransformedDelta, required Matrix4? transform})',
       'removePerspectiveTransform': 'Matrix4 removePerspectiveTransform(Matrix4 transform)',
     },
   );
@@ -9249,51 +9275,46 @@ BridgedClass _createPlatformViewsServiceBridge() {
       'initAndroidView': (visitor, positional, named, typeArgs) {
         final id = D4.getRequiredNamedArg<int>(named, 'id', 'initAndroidView');
         final viewType = D4.getRequiredNamedArg<String>(named, 'viewType', 'initAndroidView');
-        final layoutDirection = D4.getRequiredNamedArg<TextDirection>(named, 'layoutDirection', 'initAndroidView');
+        final layoutDirection = D4.getRequiredNamedArg<dynamic>(named, 'layoutDirection', 'initAndroidView');
         final creationParams = D4.getRequiredNamedArgTodoDefault<dynamic>(named, 'creationParams', 'initAndroidView', '<default unavailable>');
         final creationParamsCodec = D4.getOptionalNamedArg<$flutter_29.MessageCodec?>(named, 'creationParamsCodec');
-        final onFocusRaw = named['onFocus'];
-        final onFocus = onFocusRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onFocusRaw, []); await Future.delayed(const Duration(milliseconds: 1)); };
+        final onFocus = D4.getRequiredNamedArgTodoDefault<dynamic>(named, 'onFocus', 'initAndroidView', '<default unavailable>');
         return $flutter_34.PlatformViewsService.initAndroidView(id: id, viewType: viewType, layoutDirection: layoutDirection, creationParams: creationParams, creationParamsCodec: creationParamsCodec, onFocus: onFocus);
       },
       'initSurfaceAndroidView': (visitor, positional, named, typeArgs) {
         final id = D4.getRequiredNamedArg<int>(named, 'id', 'initSurfaceAndroidView');
         final viewType = D4.getRequiredNamedArg<String>(named, 'viewType', 'initSurfaceAndroidView');
-        final layoutDirection = D4.getRequiredNamedArg<TextDirection>(named, 'layoutDirection', 'initSurfaceAndroidView');
+        final layoutDirection = D4.getRequiredNamedArg<dynamic>(named, 'layoutDirection', 'initSurfaceAndroidView');
         final creationParams = D4.getRequiredNamedArgTodoDefault<dynamic>(named, 'creationParams', 'initSurfaceAndroidView', '<default unavailable>');
         final creationParamsCodec = D4.getOptionalNamedArg<$flutter_29.MessageCodec?>(named, 'creationParamsCodec');
-        final onFocusRaw = named['onFocus'];
-        final onFocus = onFocusRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onFocusRaw, []); await Future.delayed(const Duration(milliseconds: 1)); };
+        final onFocus = D4.getRequiredNamedArgTodoDefault<dynamic>(named, 'onFocus', 'initSurfaceAndroidView', '<default unavailable>');
         return $flutter_34.PlatformViewsService.initSurfaceAndroidView(id: id, viewType: viewType, layoutDirection: layoutDirection, creationParams: creationParams, creationParamsCodec: creationParamsCodec, onFocus: onFocus);
       },
       'initExpensiveAndroidView': (visitor, positional, named, typeArgs) {
         final id = D4.getRequiredNamedArg<int>(named, 'id', 'initExpensiveAndroidView');
         final viewType = D4.getRequiredNamedArg<String>(named, 'viewType', 'initExpensiveAndroidView');
-        final layoutDirection = D4.getRequiredNamedArg<TextDirection>(named, 'layoutDirection', 'initExpensiveAndroidView');
+        final layoutDirection = D4.getRequiredNamedArg<dynamic>(named, 'layoutDirection', 'initExpensiveAndroidView');
         final creationParams = D4.getRequiredNamedArgTodoDefault<dynamic>(named, 'creationParams', 'initExpensiveAndroidView', '<default unavailable>');
         final creationParamsCodec = D4.getOptionalNamedArg<$flutter_29.MessageCodec?>(named, 'creationParamsCodec');
-        final onFocusRaw = named['onFocus'];
-        final onFocus = onFocusRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onFocusRaw, []); await Future.delayed(const Duration(milliseconds: 1)); };
+        final onFocus = D4.getRequiredNamedArgTodoDefault<dynamic>(named, 'onFocus', 'initExpensiveAndroidView', '<default unavailable>');
         return $flutter_34.PlatformViewsService.initExpensiveAndroidView(id: id, viewType: viewType, layoutDirection: layoutDirection, creationParams: creationParams, creationParamsCodec: creationParamsCodec, onFocus: onFocus);
       },
       'initHybridAndroidView': (visitor, positional, named, typeArgs) {
         final id = D4.getRequiredNamedArg<int>(named, 'id', 'initHybridAndroidView');
         final viewType = D4.getRequiredNamedArg<String>(named, 'viewType', 'initHybridAndroidView');
-        final layoutDirection = D4.getRequiredNamedArg<TextDirection>(named, 'layoutDirection', 'initHybridAndroidView');
+        final layoutDirection = D4.getRequiredNamedArg<dynamic>(named, 'layoutDirection', 'initHybridAndroidView');
         final creationParams = D4.getRequiredNamedArgTodoDefault<dynamic>(named, 'creationParams', 'initHybridAndroidView', '<default unavailable>');
         final creationParamsCodec = D4.getOptionalNamedArg<$flutter_29.MessageCodec?>(named, 'creationParamsCodec');
-        final onFocusRaw = named['onFocus'];
-        final onFocus = onFocusRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onFocusRaw, []); await Future.delayed(const Duration(milliseconds: 1)); };
+        final onFocus = D4.getRequiredNamedArgTodoDefault<dynamic>(named, 'onFocus', 'initHybridAndroidView', '<default unavailable>');
         return $flutter_34.PlatformViewsService.initHybridAndroidView(id: id, viewType: viewType, layoutDirection: layoutDirection, creationParams: creationParams, creationParamsCodec: creationParamsCodec, onFocus: onFocus);
       },
       'initUiKitView': (visitor, positional, named, typeArgs) {
         final id = D4.getRequiredNamedArg<int>(named, 'id', 'initUiKitView');
         final viewType = D4.getRequiredNamedArg<String>(named, 'viewType', 'initUiKitView');
-        final layoutDirection = D4.getRequiredNamedArg<TextDirection>(named, 'layoutDirection', 'initUiKitView');
+        final layoutDirection = D4.getRequiredNamedArg<dynamic>(named, 'layoutDirection', 'initUiKitView');
         final creationParams = D4.getRequiredNamedArgTodoDefault<dynamic>(named, 'creationParams', 'initUiKitView', '<default unavailable>');
         final creationParamsCodec = D4.getOptionalNamedArg<$flutter_29.MessageCodec?>(named, 'creationParamsCodec');
-        final onFocusRaw = named['onFocus'];
-        final onFocus = onFocusRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onFocusRaw, []); await Future.delayed(const Duration(milliseconds: 1)); };
+        final onFocus = D4.getRequiredNamedArgTodoDefault<dynamic>(named, 'onFocus', 'initUiKitView', '<default unavailable>');
         if (!named.containsKey('gestureBlockingPolicy')) {
           return $flutter_34.PlatformViewsService.initUiKitView(id: id, viewType: viewType, layoutDirection: layoutDirection, creationParams: creationParams, creationParamsCodec: creationParamsCodec, onFocus: onFocus);
         }
@@ -9306,21 +9327,20 @@ BridgedClass _createPlatformViewsServiceBridge() {
       'initAppKitView': (visitor, positional, named, typeArgs) {
         final id = D4.getRequiredNamedArg<int>(named, 'id', 'initAppKitView');
         final viewType = D4.getRequiredNamedArg<String>(named, 'viewType', 'initAppKitView');
-        final layoutDirection = D4.getRequiredNamedArg<TextDirection>(named, 'layoutDirection', 'initAppKitView');
+        final layoutDirection = D4.getRequiredNamedArg<dynamic>(named, 'layoutDirection', 'initAppKitView');
         final creationParams = D4.getRequiredNamedArgTodoDefault<dynamic>(named, 'creationParams', 'initAppKitView', '<default unavailable>');
         final creationParamsCodec = D4.getOptionalNamedArg<$flutter_29.MessageCodec?>(named, 'creationParamsCodec');
-        final onFocusRaw = named['onFocus'];
-        final onFocus = onFocusRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onFocusRaw, []); await Future.delayed(const Duration(milliseconds: 1)); };
+        final onFocus = D4.getRequiredNamedArgTodoDefault<dynamic>(named, 'onFocus', 'initAppKitView', '<default unavailable>');
         return $flutter_34.PlatformViewsService.initAppKitView(id: id, viewType: viewType, layoutDirection: layoutDirection, creationParams: creationParams, creationParamsCodec: creationParamsCodec, onFocus: onFocus);
       },
     },
     staticMethodSignatures: {
-      'initAndroidView': 'AndroidViewController initAndroidView({required int id, required String viewType, required TextDirection layoutDirection, dynamic creationParams, MessageCodec? creationParamsCodec, VoidCallback? onFocus})',
-      'initSurfaceAndroidView': 'SurfaceAndroidViewController initSurfaceAndroidView({required int id, required String viewType, required TextDirection layoutDirection, dynamic creationParams, MessageCodec? creationParamsCodec, VoidCallback? onFocus})',
-      'initExpensiveAndroidView': 'ExpensiveAndroidViewController initExpensiveAndroidView({required int id, required String viewType, required TextDirection layoutDirection, dynamic creationParams, MessageCodec? creationParamsCodec, VoidCallback? onFocus})',
-      'initHybridAndroidView': 'HybridAndroidViewController initHybridAndroidView({required int id, required String viewType, required TextDirection layoutDirection, dynamic creationParams, MessageCodec? creationParamsCodec, VoidCallback? onFocus})',
-      'initUiKitView': 'Future<UiKitViewController> initUiKitView({required int id, required String viewType, UiKitViewGestureBlockingPolicy gestureBlockingPolicy = .fallbackToPluginDefault, required TextDirection layoutDirection, dynamic creationParams, MessageCodec? creationParamsCodec, VoidCallback? onFocus})',
-      'initAppKitView': 'Future<AppKitViewController> initAppKitView({required int id, required String viewType, required TextDirection layoutDirection, dynamic creationParams, MessageCodec? creationParamsCodec, VoidCallback? onFocus})',
+      'initAndroidView': 'AndroidViewController initAndroidView({required int id, required String viewType, required InvalidType layoutDirection, dynamic creationParams, MessageCodec? creationParamsCodec, InvalidType onFocus})',
+      'initSurfaceAndroidView': 'SurfaceAndroidViewController initSurfaceAndroidView({required int id, required String viewType, required InvalidType layoutDirection, dynamic creationParams, MessageCodec? creationParamsCodec, InvalidType onFocus})',
+      'initExpensiveAndroidView': 'ExpensiveAndroidViewController initExpensiveAndroidView({required int id, required String viewType, required InvalidType layoutDirection, dynamic creationParams, MessageCodec? creationParamsCodec, InvalidType onFocus})',
+      'initHybridAndroidView': 'HybridAndroidViewController initHybridAndroidView({required int id, required String viewType, required InvalidType layoutDirection, dynamic creationParams, MessageCodec? creationParamsCodec, InvalidType onFocus})',
+      'initUiKitView': 'Future<UiKitViewController> initUiKitView({required int id, required String viewType, UiKitViewGestureBlockingPolicy gestureBlockingPolicy = .fallbackToPluginDefault, required InvalidType layoutDirection, dynamic creationParams, MessageCodec? creationParamsCodec, InvalidType onFocus})',
+      'initAppKitView': 'Future<AppKitViewController> initAppKitView({required int id, required String viewType, required InvalidType layoutDirection, dynamic creationParams, MessageCodec? creationParamsCodec, InvalidType onFocus})',
     },
   );
 }
@@ -9547,7 +9567,7 @@ BridgedClass _createAndroidViewControllerBridge() {
     setters: {
       'pointTransformer': (visitor, target, value) {
         final pointTransformerRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'pointTransformer');
-        D4.validateTarget<$flutter_34.AndroidViewController>(target, 'AndroidViewController').pointTransformer = ((Offset p0) { return D4.extractBridgedArg<Offset>(D4.callInterpreterCallback(visitor!, pointTransformerRaw, [p0]), 'callback', visitor) as Offset; }) as Offset Function(Offset);
+        D4.validateTarget<$flutter_34.AndroidViewController>(target, 'AndroidViewController').pointTransformer = (dynamic p0) { return D4.castCallbackResult<dynamic>(D4.callInterpreterCallback(visitor!, pointTransformerRaw, [p0])); };
       },
     },
     methods: {
@@ -9559,9 +9579,23 @@ BridgedClass _createAndroidViewControllerBridge() {
       },
       'create': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_34.AndroidViewController>(target, 'AndroidViewController');
-        final size = D4.getOptionalNamedArg<Size?>(named, 'size');
-        final position = D4.getOptionalNamedArg<Offset?>(named, 'position');
-        return t.create(size: size, position: position);
+        if (!named.containsKey('size') && !named.containsKey('position')) {
+          return t.create();
+        }
+        if (named.containsKey('size') && !named.containsKey('position')) {
+          final size = D4.getRequiredNamedArg<dynamic>(named, 'size', 'create');
+          return t.create(size: size);
+        }
+        if (!named.containsKey('size') && named.containsKey('position')) {
+          final position = D4.getRequiredNamedArg<dynamic>(named, 'position', 'create');
+          return t.create(position: position);
+        }
+        if (named.containsKey('size') && named.containsKey('position')) {
+          final size = D4.getRequiredNamedArg<dynamic>(named, 'size', 'create');
+          final position = D4.getRequiredNamedArg<dynamic>(named, 'position', 'create');
+          return t.create(size: size, position: position);
+        }
+        throw StateError('Unreachable: all named parameter combinations should be covered');
       },
       'dispose': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_34.AndroidViewController>(target, 'AndroidViewController');
@@ -9574,13 +9608,13 @@ BridgedClass _createAndroidViewControllerBridge() {
       'setSize': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_34.AndroidViewController>(target, 'AndroidViewController');
         D4.requireMinArgs(positional, 1, 'setSize');
-        final size = D4.getRequiredArg<Size>(positional, 0, 'size', 'setSize');
+        final size = D4.getRequiredArg<dynamic>(positional, 0, 'size', 'setSize');
         return t.setSize(size);
       },
       'setOffset': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_34.AndroidViewController>(target, 'AndroidViewController');
         D4.requireMinArgs(positional, 1, 'setOffset');
-        final off = D4.getRequiredArg<Offset>(positional, 0, 'off', 'setOffset');
+        final off = D4.getRequiredArg<dynamic>(positional, 0, 'off', 'setOffset');
         return t.setOffset(off);
       },
       'sendMotionEvent': (visitor, target, positional, named, typeArgs) {
@@ -9612,7 +9646,7 @@ BridgedClass _createAndroidViewControllerBridge() {
       'setLayoutDirection': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_34.AndroidViewController>(target, 'AndroidViewController');
         D4.requireMinArgs(positional, 1, 'setLayoutDirection');
-        final layoutDirection = D4.getRequiredArg<TextDirection>(positional, 0, 'layoutDirection', 'setLayoutDirection');
+        final layoutDirection = D4.getRequiredArg<dynamic>(positional, 0, 'layoutDirection', 'setLayoutDirection');
         return t.setLayoutDirection(layoutDirection);
       },
     },
@@ -9641,15 +9675,15 @@ BridgedClass _createAndroidViewControllerBridge() {
     },
     methodSignatures: {
       'dispatchPointerEvent': 'Future<void> dispatchPointerEvent(PointerEvent event)',
-      'create': 'Future<void> create({Size? size, Offset? position})',
+      'create': 'Future<void> create({InvalidType size, InvalidType position})',
       'dispose': 'Future<void> dispose()',
       'clearFocus': 'Future<void> clearFocus()',
-      'setSize': 'Future<Size> setSize(Size size)',
-      'setOffset': 'Future<void> setOffset(Offset off)',
+      'setSize': 'Future<InvalidType> setSize(InvalidType size)',
+      'setOffset': 'Future<void> setOffset(InvalidType off)',
       'sendMotionEvent': 'Future<void> sendMotionEvent(AndroidMotionEvent event)',
       'addOnPlatformViewCreatedListener': 'void addOnPlatformViewCreatedListener(PlatformViewCreatedCallback listener)',
       'removeOnPlatformViewCreatedListener': 'void removeOnPlatformViewCreatedListener(PlatformViewCreatedCallback listener)',
-      'setLayoutDirection': 'Future<void> setLayoutDirection(TextDirection layoutDirection)',
+      'setLayoutDirection': 'Future<void> setLayoutDirection(InvalidType layoutDirection)',
     },
     getterSignatures: {
       'viewId': 'int get viewId',
@@ -9708,7 +9742,7 @@ BridgedClass _createSurfaceAndroidViewControllerBridge() {
     setters: {
       'pointTransformer': (visitor, target, value) {
         final pointTransformerRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'pointTransformer');
-        D4.validateTarget<$flutter_34.SurfaceAndroidViewController>(target, 'SurfaceAndroidViewController').pointTransformer = ((Offset p0) { return D4.extractBridgedArg<Offset>(D4.callInterpreterCallback(visitor!, pointTransformerRaw, [p0]), 'callback', visitor) as Offset; }) as Offset Function(Offset);
+        D4.validateTarget<$flutter_34.SurfaceAndroidViewController>(target, 'SurfaceAndroidViewController').pointTransformer = (dynamic p0) { return D4.castCallbackResult<dynamic>(D4.callInterpreterCallback(visitor!, pointTransformerRaw, [p0])); };
       },
     },
     methods: {
@@ -9720,9 +9754,23 @@ BridgedClass _createSurfaceAndroidViewControllerBridge() {
       },
       'create': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_34.SurfaceAndroidViewController>(target, 'SurfaceAndroidViewController');
-        final size = D4.getOptionalNamedArg<Size?>(named, 'size');
-        final position = D4.getOptionalNamedArg<Offset?>(named, 'position');
-        return t.create(size: size, position: position);
+        if (!named.containsKey('size') && !named.containsKey('position')) {
+          return t.create();
+        }
+        if (named.containsKey('size') && !named.containsKey('position')) {
+          final size = D4.getRequiredNamedArg<dynamic>(named, 'size', 'create');
+          return t.create(size: size);
+        }
+        if (!named.containsKey('size') && named.containsKey('position')) {
+          final position = D4.getRequiredNamedArg<dynamic>(named, 'position', 'create');
+          return t.create(position: position);
+        }
+        if (named.containsKey('size') && named.containsKey('position')) {
+          final size = D4.getRequiredNamedArg<dynamic>(named, 'size', 'create');
+          final position = D4.getRequiredNamedArg<dynamic>(named, 'position', 'create');
+          return t.create(size: size, position: position);
+        }
+        throw StateError('Unreachable: all named parameter combinations should be covered');
       },
       'dispose': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_34.SurfaceAndroidViewController>(target, 'SurfaceAndroidViewController');
@@ -9735,13 +9783,13 @@ BridgedClass _createSurfaceAndroidViewControllerBridge() {
       'setSize': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_34.SurfaceAndroidViewController>(target, 'SurfaceAndroidViewController');
         D4.requireMinArgs(positional, 1, 'setSize');
-        final size = D4.getRequiredArg<Size>(positional, 0, 'size', 'setSize');
+        final size = D4.getRequiredArg<dynamic>(positional, 0, 'size', 'setSize');
         return t.setSize(size);
       },
       'setOffset': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_34.SurfaceAndroidViewController>(target, 'SurfaceAndroidViewController');
         D4.requireMinArgs(positional, 1, 'setOffset');
-        final off = D4.getRequiredArg<Offset>(positional, 0, 'off', 'setOffset');
+        final off = D4.getRequiredArg<dynamic>(positional, 0, 'off', 'setOffset');
         return t.setOffset(off);
       },
       'sendMotionEvent': (visitor, target, positional, named, typeArgs) {
@@ -9773,21 +9821,21 @@ BridgedClass _createSurfaceAndroidViewControllerBridge() {
       'setLayoutDirection': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_34.SurfaceAndroidViewController>(target, 'SurfaceAndroidViewController');
         D4.requireMinArgs(positional, 1, 'setLayoutDirection');
-        final layoutDirection = D4.getRequiredArg<TextDirection>(positional, 0, 'layoutDirection', 'setLayoutDirection');
+        final layoutDirection = D4.getRequiredArg<dynamic>(positional, 0, 'layoutDirection', 'setLayoutDirection');
         return t.setLayoutDirection(layoutDirection);
       },
     },
     methodSignatures: {
       'dispatchPointerEvent': 'Future<void> dispatchPointerEvent(PointerEvent event)',
-      'create': 'Future<void> create({Size? size, Offset? position})',
+      'create': 'Future<void> create({InvalidType size, InvalidType position})',
       'dispose': 'Future<void> dispose()',
       'clearFocus': 'Future<void> clearFocus()',
-      'setSize': 'Future<Size> setSize(Size size)',
-      'setOffset': 'Future<void> setOffset(Offset off)',
+      'setSize': 'Future<InvalidType> setSize(InvalidType size)',
+      'setOffset': 'Future<void> setOffset(InvalidType off)',
       'sendMotionEvent': 'Future<void> sendMotionEvent(AndroidMotionEvent event)',
       'addOnPlatformViewCreatedListener': 'void addOnPlatformViewCreatedListener(PlatformViewCreatedCallback listener)',
       'removeOnPlatformViewCreatedListener': 'void removeOnPlatformViewCreatedListener(PlatformViewCreatedCallback listener)',
-      'setLayoutDirection': 'Future<void> setLayoutDirection(TextDirection layoutDirection)',
+      'setLayoutDirection': 'Future<void> setLayoutDirection(InvalidType layoutDirection)',
     },
     getterSignatures: {
       'viewId': 'int get viewId',
@@ -9828,7 +9876,7 @@ BridgedClass _createExpensiveAndroidViewControllerBridge() {
     setters: {
       'pointTransformer': (visitor, target, value) {
         final pointTransformerRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'pointTransformer');
-        D4.validateTarget<$flutter_34.ExpensiveAndroidViewController>(target, 'ExpensiveAndroidViewController').pointTransformer = ((Offset p0) { return D4.extractBridgedArg<Offset>(D4.callInterpreterCallback(visitor!, pointTransformerRaw, [p0]), 'callback', visitor) as Offset; }) as Offset Function(Offset);
+        D4.validateTarget<$flutter_34.ExpensiveAndroidViewController>(target, 'ExpensiveAndroidViewController').pointTransformer = (dynamic p0) { return D4.castCallbackResult<dynamic>(D4.callInterpreterCallback(visitor!, pointTransformerRaw, [p0])); };
       },
     },
     methods: {
@@ -9840,9 +9888,23 @@ BridgedClass _createExpensiveAndroidViewControllerBridge() {
       },
       'create': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_34.ExpensiveAndroidViewController>(target, 'ExpensiveAndroidViewController');
-        final size = D4.getOptionalNamedArg<Size?>(named, 'size');
-        final position = D4.getOptionalNamedArg<Offset?>(named, 'position');
-        return t.create(size: size, position: position);
+        if (!named.containsKey('size') && !named.containsKey('position')) {
+          return t.create();
+        }
+        if (named.containsKey('size') && !named.containsKey('position')) {
+          final size = D4.getRequiredNamedArg<dynamic>(named, 'size', 'create');
+          return t.create(size: size);
+        }
+        if (!named.containsKey('size') && named.containsKey('position')) {
+          final position = D4.getRequiredNamedArg<dynamic>(named, 'position', 'create');
+          return t.create(position: position);
+        }
+        if (named.containsKey('size') && named.containsKey('position')) {
+          final size = D4.getRequiredNamedArg<dynamic>(named, 'size', 'create');
+          final position = D4.getRequiredNamedArg<dynamic>(named, 'position', 'create');
+          return t.create(size: size, position: position);
+        }
+        throw StateError('Unreachable: all named parameter combinations should be covered');
       },
       'dispose': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_34.ExpensiveAndroidViewController>(target, 'ExpensiveAndroidViewController');
@@ -9855,13 +9917,13 @@ BridgedClass _createExpensiveAndroidViewControllerBridge() {
       'setSize': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_34.ExpensiveAndroidViewController>(target, 'ExpensiveAndroidViewController');
         D4.requireMinArgs(positional, 1, 'setSize');
-        final size = D4.getRequiredArg<Size>(positional, 0, 'size', 'setSize');
+        final size = D4.getRequiredArg<dynamic>(positional, 0, 'size', 'setSize');
         return t.setSize(size);
       },
       'setOffset': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_34.ExpensiveAndroidViewController>(target, 'ExpensiveAndroidViewController');
         D4.requireMinArgs(positional, 1, 'setOffset');
-        final off = D4.getRequiredArg<Offset>(positional, 0, 'off', 'setOffset');
+        final off = D4.getRequiredArg<dynamic>(positional, 0, 'off', 'setOffset');
         return t.setOffset(off);
       },
       'sendMotionEvent': (visitor, target, positional, named, typeArgs) {
@@ -9893,21 +9955,21 @@ BridgedClass _createExpensiveAndroidViewControllerBridge() {
       'setLayoutDirection': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_34.ExpensiveAndroidViewController>(target, 'ExpensiveAndroidViewController');
         D4.requireMinArgs(positional, 1, 'setLayoutDirection');
-        final layoutDirection = D4.getRequiredArg<TextDirection>(positional, 0, 'layoutDirection', 'setLayoutDirection');
+        final layoutDirection = D4.getRequiredArg<dynamic>(positional, 0, 'layoutDirection', 'setLayoutDirection');
         return t.setLayoutDirection(layoutDirection);
       },
     },
     methodSignatures: {
       'dispatchPointerEvent': 'Future<void> dispatchPointerEvent(PointerEvent event)',
-      'create': 'Future<void> create({Size? size, Offset? position})',
+      'create': 'Future<void> create({InvalidType size, InvalidType position})',
       'dispose': 'Future<void> dispose()',
       'clearFocus': 'Future<void> clearFocus()',
-      'setSize': 'Future<Size> setSize(Size size)',
-      'setOffset': 'Future<void> setOffset(Offset off)',
+      'setSize': 'Future<InvalidType> setSize(InvalidType size)',
+      'setOffset': 'Future<void> setOffset(InvalidType off)',
       'sendMotionEvent': 'Future<void> sendMotionEvent(AndroidMotionEvent event)',
       'addOnPlatformViewCreatedListener': 'void addOnPlatformViewCreatedListener(PlatformViewCreatedCallback listener)',
       'removeOnPlatformViewCreatedListener': 'void removeOnPlatformViewCreatedListener(PlatformViewCreatedCallback listener)',
-      'setLayoutDirection': 'Future<void> setLayoutDirection(TextDirection layoutDirection)',
+      'setLayoutDirection': 'Future<void> setLayoutDirection(InvalidType layoutDirection)',
     },
     getterSignatures: {
       'viewId': 'int get viewId',
@@ -9948,7 +10010,7 @@ BridgedClass _createHybridAndroidViewControllerBridge() {
     setters: {
       'pointTransformer': (visitor, target, value) {
         final pointTransformerRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'pointTransformer');
-        D4.validateTarget<$flutter_34.HybridAndroidViewController>(target, 'HybridAndroidViewController').pointTransformer = ((Offset p0) { return D4.extractBridgedArg<Offset>(D4.callInterpreterCallback(visitor!, pointTransformerRaw, [p0]), 'callback', visitor) as Offset; }) as Offset Function(Offset);
+        D4.validateTarget<$flutter_34.HybridAndroidViewController>(target, 'HybridAndroidViewController').pointTransformer = (dynamic p0) { return D4.castCallbackResult<dynamic>(D4.callInterpreterCallback(visitor!, pointTransformerRaw, [p0])); };
       },
     },
     methods: {
@@ -9960,9 +10022,23 @@ BridgedClass _createHybridAndroidViewControllerBridge() {
       },
       'create': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_34.HybridAndroidViewController>(target, 'HybridAndroidViewController');
-        final size = D4.getOptionalNamedArg<Size?>(named, 'size');
-        final position = D4.getOptionalNamedArg<Offset?>(named, 'position');
-        return t.create(size: size, position: position);
+        if (!named.containsKey('size') && !named.containsKey('position')) {
+          return t.create();
+        }
+        if (named.containsKey('size') && !named.containsKey('position')) {
+          final size = D4.getRequiredNamedArg<dynamic>(named, 'size', 'create');
+          return t.create(size: size);
+        }
+        if (!named.containsKey('size') && named.containsKey('position')) {
+          final position = D4.getRequiredNamedArg<dynamic>(named, 'position', 'create');
+          return t.create(position: position);
+        }
+        if (named.containsKey('size') && named.containsKey('position')) {
+          final size = D4.getRequiredNamedArg<dynamic>(named, 'size', 'create');
+          final position = D4.getRequiredNamedArg<dynamic>(named, 'position', 'create');
+          return t.create(size: size, position: position);
+        }
+        throw StateError('Unreachable: all named parameter combinations should be covered');
       },
       'dispose': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_34.HybridAndroidViewController>(target, 'HybridAndroidViewController');
@@ -9975,13 +10051,13 @@ BridgedClass _createHybridAndroidViewControllerBridge() {
       'setSize': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_34.HybridAndroidViewController>(target, 'HybridAndroidViewController');
         D4.requireMinArgs(positional, 1, 'setSize');
-        final size = D4.getRequiredArg<Size>(positional, 0, 'size', 'setSize');
+        final size = D4.getRequiredArg<dynamic>(positional, 0, 'size', 'setSize');
         return t.setSize(size);
       },
       'setOffset': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_34.HybridAndroidViewController>(target, 'HybridAndroidViewController');
         D4.requireMinArgs(positional, 1, 'setOffset');
-        final off = D4.getRequiredArg<Offset>(positional, 0, 'off', 'setOffset');
+        final off = D4.getRequiredArg<dynamic>(positional, 0, 'off', 'setOffset');
         return t.setOffset(off);
       },
       'sendMotionEvent': (visitor, target, positional, named, typeArgs) {
@@ -10013,7 +10089,7 @@ BridgedClass _createHybridAndroidViewControllerBridge() {
       'setLayoutDirection': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_34.HybridAndroidViewController>(target, 'HybridAndroidViewController');
         D4.requireMinArgs(positional, 1, 'setLayoutDirection');
-        final layoutDirection = D4.getRequiredArg<TextDirection>(positional, 0, 'layoutDirection', 'setLayoutDirection');
+        final layoutDirection = D4.getRequiredArg<dynamic>(positional, 0, 'layoutDirection', 'setLayoutDirection');
         return t.setLayoutDirection(layoutDirection);
       },
     },
@@ -10024,15 +10100,15 @@ BridgedClass _createHybridAndroidViewControllerBridge() {
     },
     methodSignatures: {
       'dispatchPointerEvent': 'Future<void> dispatchPointerEvent(PointerEvent event)',
-      'create': 'Future<void> create({Size? size, Offset? position})',
+      'create': 'Future<void> create({InvalidType size, InvalidType position})',
       'dispose': 'Future<void> dispose()',
       'clearFocus': 'Future<void> clearFocus()',
-      'setSize': 'Future<Size> setSize(Size size)',
-      'setOffset': 'Future<void> setOffset(Offset off)',
+      'setSize': 'Future<InvalidType> setSize(InvalidType size)',
+      'setOffset': 'Future<void> setOffset(InvalidType off)',
       'sendMotionEvent': 'Future<void> sendMotionEvent(AndroidMotionEvent event)',
       'addOnPlatformViewCreatedListener': 'void addOnPlatformViewCreatedListener(PlatformViewCreatedCallback listener)',
       'removeOnPlatformViewCreatedListener': 'void removeOnPlatformViewCreatedListener(PlatformViewCreatedCallback listener)',
-      'setLayoutDirection': 'Future<void> setLayoutDirection(TextDirection layoutDirection)',
+      'setLayoutDirection': 'Future<void> setLayoutDirection(InvalidType layoutDirection)',
     },
     getterSignatures: {
       'viewId': 'int get viewId',
@@ -10076,7 +10152,7 @@ BridgedClass _createTextureAndroidViewControllerBridge() {
     setters: {
       'pointTransformer': (visitor, target, value) {
         final pointTransformerRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'pointTransformer');
-        D4.validateTarget<$flutter_34.TextureAndroidViewController>(target, 'TextureAndroidViewController').pointTransformer = ((Offset p0) { return D4.extractBridgedArg<Offset>(D4.callInterpreterCallback(visitor!, pointTransformerRaw, [p0]), 'callback', visitor) as Offset; }) as Offset Function(Offset);
+        D4.validateTarget<$flutter_34.TextureAndroidViewController>(target, 'TextureAndroidViewController').pointTransformer = (dynamic p0) { return D4.castCallbackResult<dynamic>(D4.callInterpreterCallback(visitor!, pointTransformerRaw, [p0])); };
       },
     },
     methods: {
@@ -10088,9 +10164,23 @@ BridgedClass _createTextureAndroidViewControllerBridge() {
       },
       'create': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_34.TextureAndroidViewController>(target, 'TextureAndroidViewController');
-        final size = D4.getOptionalNamedArg<Size?>(named, 'size');
-        final position = D4.getOptionalNamedArg<Offset?>(named, 'position');
-        return t.create(size: size, position: position);
+        if (!named.containsKey('size') && !named.containsKey('position')) {
+          return t.create();
+        }
+        if (named.containsKey('size') && !named.containsKey('position')) {
+          final size = D4.getRequiredNamedArg<dynamic>(named, 'size', 'create');
+          return t.create(size: size);
+        }
+        if (!named.containsKey('size') && named.containsKey('position')) {
+          final position = D4.getRequiredNamedArg<dynamic>(named, 'position', 'create');
+          return t.create(position: position);
+        }
+        if (named.containsKey('size') && named.containsKey('position')) {
+          final size = D4.getRequiredNamedArg<dynamic>(named, 'size', 'create');
+          final position = D4.getRequiredNamedArg<dynamic>(named, 'position', 'create');
+          return t.create(size: size, position: position);
+        }
+        throw StateError('Unreachable: all named parameter combinations should be covered');
       },
       'dispose': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_34.TextureAndroidViewController>(target, 'TextureAndroidViewController');
@@ -10103,13 +10193,13 @@ BridgedClass _createTextureAndroidViewControllerBridge() {
       'setSize': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_34.TextureAndroidViewController>(target, 'TextureAndroidViewController');
         D4.requireMinArgs(positional, 1, 'setSize');
-        final size = D4.getRequiredArg<Size>(positional, 0, 'size', 'setSize');
+        final size = D4.getRequiredArg<dynamic>(positional, 0, 'size', 'setSize');
         return t.setSize(size);
       },
       'setOffset': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_34.TextureAndroidViewController>(target, 'TextureAndroidViewController');
         D4.requireMinArgs(positional, 1, 'setOffset');
-        final off = D4.getRequiredArg<Offset>(positional, 0, 'off', 'setOffset');
+        final off = D4.getRequiredArg<dynamic>(positional, 0, 'off', 'setOffset');
         return t.setOffset(off);
       },
       'sendMotionEvent': (visitor, target, positional, named, typeArgs) {
@@ -10141,21 +10231,21 @@ BridgedClass _createTextureAndroidViewControllerBridge() {
       'setLayoutDirection': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_34.TextureAndroidViewController>(target, 'TextureAndroidViewController');
         D4.requireMinArgs(positional, 1, 'setLayoutDirection');
-        final layoutDirection = D4.getRequiredArg<TextDirection>(positional, 0, 'layoutDirection', 'setLayoutDirection');
+        final layoutDirection = D4.getRequiredArg<dynamic>(positional, 0, 'layoutDirection', 'setLayoutDirection');
         return t.setLayoutDirection(layoutDirection);
       },
     },
     methodSignatures: {
       'dispatchPointerEvent': 'Future<void> dispatchPointerEvent(PointerEvent event)',
-      'create': 'Future<void> create({Size? size, Offset? position})',
+      'create': 'Future<void> create({InvalidType size, InvalidType position})',
       'dispose': 'Future<void> dispose()',
       'clearFocus': 'Future<void> clearFocus()',
-      'setSize': 'Future<Size> setSize(Size size)',
-      'setOffset': 'Future<void> setOffset(Offset off)',
+      'setSize': 'Future<InvalidType> setSize(InvalidType size)',
+      'setOffset': 'Future<void> setOffset(InvalidType off)',
       'sendMotionEvent': 'Future<void> sendMotionEvent(AndroidMotionEvent event)',
       'addOnPlatformViewCreatedListener': 'void addOnPlatformViewCreatedListener(PlatformViewCreatedCallback listener)',
       'removeOnPlatformViewCreatedListener': 'void removeOnPlatformViewCreatedListener(PlatformViewCreatedCallback listener)',
-      'setLayoutDirection': 'Future<void> setLayoutDirection(TextDirection layoutDirection)',
+      'setLayoutDirection': 'Future<void> setLayoutDirection(InvalidType layoutDirection)',
     },
     getterSignatures: {
       'viewId': 'int get viewId',
@@ -10191,7 +10281,7 @@ BridgedClass _createDarwinPlatformViewControllerBridge() {
       'setLayoutDirection': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_34.DarwinPlatformViewController>(target, 'DarwinPlatformViewController');
         D4.requireMinArgs(positional, 1, 'setLayoutDirection');
-        final layoutDirection = D4.getRequiredArg<TextDirection>(positional, 0, 'layoutDirection', 'setLayoutDirection');
+        final layoutDirection = D4.getRequiredArg<dynamic>(positional, 0, 'layoutDirection', 'setLayoutDirection');
         return t.setLayoutDirection(layoutDirection);
       },
       'acceptGesture': (visitor, target, positional, named, typeArgs) {
@@ -10208,7 +10298,7 @@ BridgedClass _createDarwinPlatformViewControllerBridge() {
       },
     },
     methodSignatures: {
-      'setLayoutDirection': 'Future<void> setLayoutDirection(TextDirection layoutDirection)',
+      'setLayoutDirection': 'Future<void> setLayoutDirection(InvalidType layoutDirection)',
       'acceptGesture': 'Future<void> acceptGesture()',
       'rejectGesture': 'Future<void> rejectGesture()',
       'dispose': 'Future<void> dispose()',
@@ -10238,7 +10328,7 @@ BridgedClass _createUiKitViewControllerBridge() {
       'setLayoutDirection': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_34.UiKitViewController>(target, 'UiKitViewController');
         D4.requireMinArgs(positional, 1, 'setLayoutDirection');
-        final layoutDirection = D4.getRequiredArg<TextDirection>(positional, 0, 'layoutDirection', 'setLayoutDirection');
+        final layoutDirection = D4.getRequiredArg<dynamic>(positional, 0, 'layoutDirection', 'setLayoutDirection');
         return t.setLayoutDirection(layoutDirection);
       },
       'acceptGesture': (visitor, target, positional, named, typeArgs) {
@@ -10255,7 +10345,7 @@ BridgedClass _createUiKitViewControllerBridge() {
       },
     },
     methodSignatures: {
-      'setLayoutDirection': 'Future<void> setLayoutDirection(TextDirection layoutDirection)',
+      'setLayoutDirection': 'Future<void> setLayoutDirection(InvalidType layoutDirection)',
       'acceptGesture': 'Future<void> acceptGesture()',
       'rejectGesture': 'Future<void> rejectGesture()',
       'dispose': 'Future<void> dispose()',
@@ -10285,7 +10375,7 @@ BridgedClass _createAppKitViewControllerBridge() {
       'setLayoutDirection': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_34.AppKitViewController>(target, 'AppKitViewController');
         D4.requireMinArgs(positional, 1, 'setLayoutDirection');
-        final layoutDirection = D4.getRequiredArg<TextDirection>(positional, 0, 'layoutDirection', 'setLayoutDirection');
+        final layoutDirection = D4.getRequiredArg<dynamic>(positional, 0, 'layoutDirection', 'setLayoutDirection');
         return t.setLayoutDirection(layoutDirection);
       },
       'acceptGesture': (visitor, target, positional, named, typeArgs) {
@@ -10302,7 +10392,7 @@ BridgedClass _createAppKitViewControllerBridge() {
       },
     },
     methodSignatures: {
-      'setLayoutDirection': 'Future<void> setLayoutDirection(TextDirection layoutDirection)',
+      'setLayoutDirection': 'Future<void> setLayoutDirection(InvalidType layoutDirection)',
       'acceptGesture': 'Future<void> acceptGesture()',
       'rejectGesture': 'Future<void> rejectGesture()',
       'dispose': 'Future<void> dispose()',
@@ -10338,9 +10428,23 @@ BridgedClass _createPlatformViewControllerBridge() {
       },
       'create': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_34.PlatformViewController>(target, 'PlatformViewController');
-        final size = D4.getOptionalNamedArg<Size?>(named, 'size');
-        final position = D4.getOptionalNamedArg<Offset?>(named, 'position');
-        return t.create(size: size, position: position);
+        if (!named.containsKey('size') && !named.containsKey('position')) {
+          return t.create();
+        }
+        if (named.containsKey('size') && !named.containsKey('position')) {
+          final size = D4.getRequiredNamedArg<dynamic>(named, 'size', 'create');
+          return t.create(size: size);
+        }
+        if (!named.containsKey('size') && named.containsKey('position')) {
+          final position = D4.getRequiredNamedArg<dynamic>(named, 'position', 'create');
+          return t.create(position: position);
+        }
+        if (named.containsKey('size') && named.containsKey('position')) {
+          final size = D4.getRequiredNamedArg<dynamic>(named, 'size', 'create');
+          final position = D4.getRequiredNamedArg<dynamic>(named, 'position', 'create');
+          return t.create(size: size, position: position);
+        }
+        throw StateError('Unreachable: all named parameter combinations should be covered');
       },
       'dispose': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_34.PlatformViewController>(target, 'PlatformViewController');
@@ -10353,7 +10457,7 @@ BridgedClass _createPlatformViewControllerBridge() {
     },
     methodSignatures: {
       'dispatchPointerEvent': 'Future<void> dispatchPointerEvent(PointerEvent event)',
-      'create': 'Future<void> create({Size? size, Offset? position})',
+      'create': 'Future<void> create({InvalidType size, InvalidType position})',
       'dispose': 'Future<void> dispose()',
       'clearFocus': 'Future<void> clearFocus()',
     },
@@ -10410,7 +10514,7 @@ BridgedClass _createPredictiveBackEventBridge() {
       'toString': 'String toString()',
     },
     getterSignatures: {
-      'touchOffset': 'Offset? get touchOffset',
+      'touchOffset': 'InvalidType get touchOffset',
       'progress': 'double get progress',
       'swipeEdge': 'SwipeEdge get swipeEdge',
       'isButtonEvent': 'bool get isButtonEvent',
@@ -10638,7 +10742,7 @@ BridgedClass _createSuggestionSpanBridge() {
     constructors: {
       '': (visitor, positional, named) {
         D4.requireMinArgs(positional, 2, 'SuggestionSpan');
-        final range = D4.getRequiredArg<TextRange>(positional, 0, 'range', 'SuggestionSpan');
+        final range = D4.getRequiredArg<dynamic>(positional, 0, 'range', 'SuggestionSpan');
         if (positional.length <= 1) {
           throw ArgumentError('SuggestionSpan: Missing required argument "suggestions" at position 1');
         }
@@ -10665,13 +10769,13 @@ BridgedClass _createSuggestionSpanBridge() {
       },
     },
     constructorSignatures: {
-      '': 'const SuggestionSpan(TextRange range, List<String> suggestions)',
+      '': 'const SuggestionSpan(InvalidType range, List<String> suggestions)',
     },
     methodSignatures: {
       'toString': 'String toString()',
     },
     getterSignatures: {
-      'range': 'TextRange get range',
+      'range': 'InvalidType get range',
       'suggestions': 'List<String> get suggestions',
       'hashCode': 'int get hashCode',
     },
@@ -10746,13 +10850,13 @@ BridgedClass _createSpellCheckServiceBridge() {
       'fetchSpellCheckSuggestions': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_42.SpellCheckService>(target, 'SpellCheckService');
         D4.requireMinArgs(positional, 2, 'fetchSpellCheckSuggestions');
-        final locale = D4.getRequiredArg<Locale>(positional, 0, 'locale', 'fetchSpellCheckSuggestions');
+        final locale = D4.getRequiredArg<dynamic>(positional, 0, 'locale', 'fetchSpellCheckSuggestions');
         final text = D4.getRequiredArg<String>(positional, 1, 'text', 'fetchSpellCheckSuggestions');
         return t.fetchSpellCheckSuggestions(locale, text);
       },
     },
     methodSignatures: {
-      'fetchSpellCheckSuggestions': 'Future<List<SuggestionSpan>?> fetchSpellCheckSuggestions(Locale locale, String text)',
+      'fetchSpellCheckSuggestions': 'Future<List<SuggestionSpan>?> fetchSpellCheckSuggestions(InvalidType locale, String text)',
     },
   );
 }
@@ -10786,7 +10890,7 @@ BridgedClass _createDefaultSpellCheckServiceBridge() {
       'fetchSpellCheckSuggestions': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_42.DefaultSpellCheckService>(target, 'DefaultSpellCheckService');
         D4.requireMinArgs(positional, 2, 'fetchSpellCheckSuggestions');
-        final locale = D4.getRequiredArg<Locale>(positional, 0, 'locale', 'fetchSpellCheckSuggestions');
+        final locale = D4.getRequiredArg<dynamic>(positional, 0, 'locale', 'fetchSpellCheckSuggestions');
         final text = D4.getRequiredArg<String>(positional, 1, 'text', 'fetchSpellCheckSuggestions');
         return t.fetchSpellCheckSuggestions(locale, text);
       },
@@ -10809,7 +10913,7 @@ BridgedClass _createDefaultSpellCheckServiceBridge() {
       '': 'DefaultSpellCheckService()',
     },
     methodSignatures: {
-      'fetchSpellCheckSuggestions': 'Future<List<SuggestionSpan>?> fetchSpellCheckSuggestions(Locale locale, String text)',
+      'fetchSpellCheckSuggestions': 'Future<List<SuggestionSpan>?> fetchSpellCheckSuggestions(InvalidType locale, String text)',
     },
     getterSignatures: {
       'lastSavedResults': 'SpellCheckResults? get lastSavedResults',
@@ -10934,15 +11038,393 @@ BridgedClass _createSystemUiOverlayStyleBridge() {
     hierarchyDepth: 1,
     constructors: {
       '': (visitor, positional, named) {
-        final systemNavigationBarColor = D4.getOptionalNamedArg<Color?>(named, 'systemNavigationBarColor');
-        final systemNavigationBarDividerColor = D4.getOptionalNamedArg<Color?>(named, 'systemNavigationBarDividerColor');
-        final systemNavigationBarIconBrightness = D4.getOptionalNamedArg<Brightness?>(named, 'systemNavigationBarIconBrightness');
         final systemNavigationBarContrastEnforced = D4.getOptionalNamedArg<bool?>(named, 'systemNavigationBarContrastEnforced');
-        final statusBarColor = D4.getOptionalNamedArg<Color?>(named, 'statusBarColor');
-        final statusBarBrightness = D4.getOptionalNamedArg<Brightness?>(named, 'statusBarBrightness');
-        final statusBarIconBrightness = D4.getOptionalNamedArg<Brightness?>(named, 'statusBarIconBrightness');
         final systemStatusBarContrastEnforced = D4.getOptionalNamedArg<bool?>(named, 'systemStatusBarContrastEnforced');
-        return $flutter_44.SystemUiOverlayStyle(systemNavigationBarColor: systemNavigationBarColor, systemNavigationBarDividerColor: systemNavigationBarDividerColor, systemNavigationBarIconBrightness: systemNavigationBarIconBrightness, systemNavigationBarContrastEnforced: systemNavigationBarContrastEnforced, statusBarColor: statusBarColor, statusBarBrightness: statusBarBrightness, statusBarIconBrightness: statusBarIconBrightness, systemStatusBarContrastEnforced: systemStatusBarContrastEnforced);
+        if (!named.containsKey('systemNavigationBarColor') && !named.containsKey('systemNavigationBarDividerColor') && !named.containsKey('systemNavigationBarIconBrightness') && !named.containsKey('statusBarColor') && !named.containsKey('statusBarBrightness') && !named.containsKey('statusBarIconBrightness')) {
+          return $flutter_44.SystemUiOverlayStyle(systemNavigationBarContrastEnforced: systemNavigationBarContrastEnforced, systemStatusBarContrastEnforced: systemStatusBarContrastEnforced);
+        }
+        if (named.containsKey('systemNavigationBarColor') && !named.containsKey('systemNavigationBarDividerColor') && !named.containsKey('systemNavigationBarIconBrightness') && !named.containsKey('statusBarColor') && !named.containsKey('statusBarBrightness') && !named.containsKey('statusBarIconBrightness')) {
+          final systemNavigationBarColor = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarColor', 'SystemUiOverlayStyle');
+          return $flutter_44.SystemUiOverlayStyle(systemNavigationBarContrastEnforced: systemNavigationBarContrastEnforced, systemStatusBarContrastEnforced: systemStatusBarContrastEnforced, systemNavigationBarColor: systemNavigationBarColor);
+        }
+        if (!named.containsKey('systemNavigationBarColor') && named.containsKey('systemNavigationBarDividerColor') && !named.containsKey('systemNavigationBarIconBrightness') && !named.containsKey('statusBarColor') && !named.containsKey('statusBarBrightness') && !named.containsKey('statusBarIconBrightness')) {
+          final systemNavigationBarDividerColor = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarDividerColor', 'SystemUiOverlayStyle');
+          return $flutter_44.SystemUiOverlayStyle(systemNavigationBarContrastEnforced: systemNavigationBarContrastEnforced, systemStatusBarContrastEnforced: systemStatusBarContrastEnforced, systemNavigationBarDividerColor: systemNavigationBarDividerColor);
+        }
+        if (named.containsKey('systemNavigationBarColor') && named.containsKey('systemNavigationBarDividerColor') && !named.containsKey('systemNavigationBarIconBrightness') && !named.containsKey('statusBarColor') && !named.containsKey('statusBarBrightness') && !named.containsKey('statusBarIconBrightness')) {
+          final systemNavigationBarColor = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarColor', 'SystemUiOverlayStyle');
+          final systemNavigationBarDividerColor = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarDividerColor', 'SystemUiOverlayStyle');
+          return $flutter_44.SystemUiOverlayStyle(systemNavigationBarContrastEnforced: systemNavigationBarContrastEnforced, systemStatusBarContrastEnforced: systemStatusBarContrastEnforced, systemNavigationBarColor: systemNavigationBarColor, systemNavigationBarDividerColor: systemNavigationBarDividerColor);
+        }
+        if (!named.containsKey('systemNavigationBarColor') && !named.containsKey('systemNavigationBarDividerColor') && named.containsKey('systemNavigationBarIconBrightness') && !named.containsKey('statusBarColor') && !named.containsKey('statusBarBrightness') && !named.containsKey('statusBarIconBrightness')) {
+          final systemNavigationBarIconBrightness = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarIconBrightness', 'SystemUiOverlayStyle');
+          return $flutter_44.SystemUiOverlayStyle(systemNavigationBarContrastEnforced: systemNavigationBarContrastEnforced, systemStatusBarContrastEnforced: systemStatusBarContrastEnforced, systemNavigationBarIconBrightness: systemNavigationBarIconBrightness);
+        }
+        if (named.containsKey('systemNavigationBarColor') && !named.containsKey('systemNavigationBarDividerColor') && named.containsKey('systemNavigationBarIconBrightness') && !named.containsKey('statusBarColor') && !named.containsKey('statusBarBrightness') && !named.containsKey('statusBarIconBrightness')) {
+          final systemNavigationBarColor = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarColor', 'SystemUiOverlayStyle');
+          final systemNavigationBarIconBrightness = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarIconBrightness', 'SystemUiOverlayStyle');
+          return $flutter_44.SystemUiOverlayStyle(systemNavigationBarContrastEnforced: systemNavigationBarContrastEnforced, systemStatusBarContrastEnforced: systemStatusBarContrastEnforced, systemNavigationBarColor: systemNavigationBarColor, systemNavigationBarIconBrightness: systemNavigationBarIconBrightness);
+        }
+        if (!named.containsKey('systemNavigationBarColor') && named.containsKey('systemNavigationBarDividerColor') && named.containsKey('systemNavigationBarIconBrightness') && !named.containsKey('statusBarColor') && !named.containsKey('statusBarBrightness') && !named.containsKey('statusBarIconBrightness')) {
+          final systemNavigationBarDividerColor = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarDividerColor', 'SystemUiOverlayStyle');
+          final systemNavigationBarIconBrightness = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarIconBrightness', 'SystemUiOverlayStyle');
+          return $flutter_44.SystemUiOverlayStyle(systemNavigationBarContrastEnforced: systemNavigationBarContrastEnforced, systemStatusBarContrastEnforced: systemStatusBarContrastEnforced, systemNavigationBarDividerColor: systemNavigationBarDividerColor, systemNavigationBarIconBrightness: systemNavigationBarIconBrightness);
+        }
+        if (named.containsKey('systemNavigationBarColor') && named.containsKey('systemNavigationBarDividerColor') && named.containsKey('systemNavigationBarIconBrightness') && !named.containsKey('statusBarColor') && !named.containsKey('statusBarBrightness') && !named.containsKey('statusBarIconBrightness')) {
+          final systemNavigationBarColor = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarColor', 'SystemUiOverlayStyle');
+          final systemNavigationBarDividerColor = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarDividerColor', 'SystemUiOverlayStyle');
+          final systemNavigationBarIconBrightness = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarIconBrightness', 'SystemUiOverlayStyle');
+          return $flutter_44.SystemUiOverlayStyle(systemNavigationBarContrastEnforced: systemNavigationBarContrastEnforced, systemStatusBarContrastEnforced: systemStatusBarContrastEnforced, systemNavigationBarColor: systemNavigationBarColor, systemNavigationBarDividerColor: systemNavigationBarDividerColor, systemNavigationBarIconBrightness: systemNavigationBarIconBrightness);
+        }
+        if (!named.containsKey('systemNavigationBarColor') && !named.containsKey('systemNavigationBarDividerColor') && !named.containsKey('systemNavigationBarIconBrightness') && named.containsKey('statusBarColor') && !named.containsKey('statusBarBrightness') && !named.containsKey('statusBarIconBrightness')) {
+          final statusBarColor = D4.getRequiredNamedArg<dynamic>(named, 'statusBarColor', 'SystemUiOverlayStyle');
+          return $flutter_44.SystemUiOverlayStyle(systemNavigationBarContrastEnforced: systemNavigationBarContrastEnforced, systemStatusBarContrastEnforced: systemStatusBarContrastEnforced, statusBarColor: statusBarColor);
+        }
+        if (named.containsKey('systemNavigationBarColor') && !named.containsKey('systemNavigationBarDividerColor') && !named.containsKey('systemNavigationBarIconBrightness') && named.containsKey('statusBarColor') && !named.containsKey('statusBarBrightness') && !named.containsKey('statusBarIconBrightness')) {
+          final systemNavigationBarColor = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarColor', 'SystemUiOverlayStyle');
+          final statusBarColor = D4.getRequiredNamedArg<dynamic>(named, 'statusBarColor', 'SystemUiOverlayStyle');
+          return $flutter_44.SystemUiOverlayStyle(systemNavigationBarContrastEnforced: systemNavigationBarContrastEnforced, systemStatusBarContrastEnforced: systemStatusBarContrastEnforced, systemNavigationBarColor: systemNavigationBarColor, statusBarColor: statusBarColor);
+        }
+        if (!named.containsKey('systemNavigationBarColor') && named.containsKey('systemNavigationBarDividerColor') && !named.containsKey('systemNavigationBarIconBrightness') && named.containsKey('statusBarColor') && !named.containsKey('statusBarBrightness') && !named.containsKey('statusBarIconBrightness')) {
+          final systemNavigationBarDividerColor = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarDividerColor', 'SystemUiOverlayStyle');
+          final statusBarColor = D4.getRequiredNamedArg<dynamic>(named, 'statusBarColor', 'SystemUiOverlayStyle');
+          return $flutter_44.SystemUiOverlayStyle(systemNavigationBarContrastEnforced: systemNavigationBarContrastEnforced, systemStatusBarContrastEnforced: systemStatusBarContrastEnforced, systemNavigationBarDividerColor: systemNavigationBarDividerColor, statusBarColor: statusBarColor);
+        }
+        if (named.containsKey('systemNavigationBarColor') && named.containsKey('systemNavigationBarDividerColor') && !named.containsKey('systemNavigationBarIconBrightness') && named.containsKey('statusBarColor') && !named.containsKey('statusBarBrightness') && !named.containsKey('statusBarIconBrightness')) {
+          final systemNavigationBarColor = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarColor', 'SystemUiOverlayStyle');
+          final systemNavigationBarDividerColor = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarDividerColor', 'SystemUiOverlayStyle');
+          final statusBarColor = D4.getRequiredNamedArg<dynamic>(named, 'statusBarColor', 'SystemUiOverlayStyle');
+          return $flutter_44.SystemUiOverlayStyle(systemNavigationBarContrastEnforced: systemNavigationBarContrastEnforced, systemStatusBarContrastEnforced: systemStatusBarContrastEnforced, systemNavigationBarColor: systemNavigationBarColor, systemNavigationBarDividerColor: systemNavigationBarDividerColor, statusBarColor: statusBarColor);
+        }
+        if (!named.containsKey('systemNavigationBarColor') && !named.containsKey('systemNavigationBarDividerColor') && named.containsKey('systemNavigationBarIconBrightness') && named.containsKey('statusBarColor') && !named.containsKey('statusBarBrightness') && !named.containsKey('statusBarIconBrightness')) {
+          final systemNavigationBarIconBrightness = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarIconBrightness', 'SystemUiOverlayStyle');
+          final statusBarColor = D4.getRequiredNamedArg<dynamic>(named, 'statusBarColor', 'SystemUiOverlayStyle');
+          return $flutter_44.SystemUiOverlayStyle(systemNavigationBarContrastEnforced: systemNavigationBarContrastEnforced, systemStatusBarContrastEnforced: systemStatusBarContrastEnforced, systemNavigationBarIconBrightness: systemNavigationBarIconBrightness, statusBarColor: statusBarColor);
+        }
+        if (named.containsKey('systemNavigationBarColor') && !named.containsKey('systemNavigationBarDividerColor') && named.containsKey('systemNavigationBarIconBrightness') && named.containsKey('statusBarColor') && !named.containsKey('statusBarBrightness') && !named.containsKey('statusBarIconBrightness')) {
+          final systemNavigationBarColor = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarColor', 'SystemUiOverlayStyle');
+          final systemNavigationBarIconBrightness = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarIconBrightness', 'SystemUiOverlayStyle');
+          final statusBarColor = D4.getRequiredNamedArg<dynamic>(named, 'statusBarColor', 'SystemUiOverlayStyle');
+          return $flutter_44.SystemUiOverlayStyle(systemNavigationBarContrastEnforced: systemNavigationBarContrastEnforced, systemStatusBarContrastEnforced: systemStatusBarContrastEnforced, systemNavigationBarColor: systemNavigationBarColor, systemNavigationBarIconBrightness: systemNavigationBarIconBrightness, statusBarColor: statusBarColor);
+        }
+        if (!named.containsKey('systemNavigationBarColor') && named.containsKey('systemNavigationBarDividerColor') && named.containsKey('systemNavigationBarIconBrightness') && named.containsKey('statusBarColor') && !named.containsKey('statusBarBrightness') && !named.containsKey('statusBarIconBrightness')) {
+          final systemNavigationBarDividerColor = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarDividerColor', 'SystemUiOverlayStyle');
+          final systemNavigationBarIconBrightness = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarIconBrightness', 'SystemUiOverlayStyle');
+          final statusBarColor = D4.getRequiredNamedArg<dynamic>(named, 'statusBarColor', 'SystemUiOverlayStyle');
+          return $flutter_44.SystemUiOverlayStyle(systemNavigationBarContrastEnforced: systemNavigationBarContrastEnforced, systemStatusBarContrastEnforced: systemStatusBarContrastEnforced, systemNavigationBarDividerColor: systemNavigationBarDividerColor, systemNavigationBarIconBrightness: systemNavigationBarIconBrightness, statusBarColor: statusBarColor);
+        }
+        if (named.containsKey('systemNavigationBarColor') && named.containsKey('systemNavigationBarDividerColor') && named.containsKey('systemNavigationBarIconBrightness') && named.containsKey('statusBarColor') && !named.containsKey('statusBarBrightness') && !named.containsKey('statusBarIconBrightness')) {
+          final systemNavigationBarColor = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarColor', 'SystemUiOverlayStyle');
+          final systemNavigationBarDividerColor = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarDividerColor', 'SystemUiOverlayStyle');
+          final systemNavigationBarIconBrightness = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarIconBrightness', 'SystemUiOverlayStyle');
+          final statusBarColor = D4.getRequiredNamedArg<dynamic>(named, 'statusBarColor', 'SystemUiOverlayStyle');
+          return $flutter_44.SystemUiOverlayStyle(systemNavigationBarContrastEnforced: systemNavigationBarContrastEnforced, systemStatusBarContrastEnforced: systemStatusBarContrastEnforced, systemNavigationBarColor: systemNavigationBarColor, systemNavigationBarDividerColor: systemNavigationBarDividerColor, systemNavigationBarIconBrightness: systemNavigationBarIconBrightness, statusBarColor: statusBarColor);
+        }
+        if (!named.containsKey('systemNavigationBarColor') && !named.containsKey('systemNavigationBarDividerColor') && !named.containsKey('systemNavigationBarIconBrightness') && !named.containsKey('statusBarColor') && named.containsKey('statusBarBrightness') && !named.containsKey('statusBarIconBrightness')) {
+          final statusBarBrightness = D4.getRequiredNamedArg<dynamic>(named, 'statusBarBrightness', 'SystemUiOverlayStyle');
+          return $flutter_44.SystemUiOverlayStyle(systemNavigationBarContrastEnforced: systemNavigationBarContrastEnforced, systemStatusBarContrastEnforced: systemStatusBarContrastEnforced, statusBarBrightness: statusBarBrightness);
+        }
+        if (named.containsKey('systemNavigationBarColor') && !named.containsKey('systemNavigationBarDividerColor') && !named.containsKey('systemNavigationBarIconBrightness') && !named.containsKey('statusBarColor') && named.containsKey('statusBarBrightness') && !named.containsKey('statusBarIconBrightness')) {
+          final systemNavigationBarColor = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarColor', 'SystemUiOverlayStyle');
+          final statusBarBrightness = D4.getRequiredNamedArg<dynamic>(named, 'statusBarBrightness', 'SystemUiOverlayStyle');
+          return $flutter_44.SystemUiOverlayStyle(systemNavigationBarContrastEnforced: systemNavigationBarContrastEnforced, systemStatusBarContrastEnforced: systemStatusBarContrastEnforced, systemNavigationBarColor: systemNavigationBarColor, statusBarBrightness: statusBarBrightness);
+        }
+        if (!named.containsKey('systemNavigationBarColor') && named.containsKey('systemNavigationBarDividerColor') && !named.containsKey('systemNavigationBarIconBrightness') && !named.containsKey('statusBarColor') && named.containsKey('statusBarBrightness') && !named.containsKey('statusBarIconBrightness')) {
+          final systemNavigationBarDividerColor = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarDividerColor', 'SystemUiOverlayStyle');
+          final statusBarBrightness = D4.getRequiredNamedArg<dynamic>(named, 'statusBarBrightness', 'SystemUiOverlayStyle');
+          return $flutter_44.SystemUiOverlayStyle(systemNavigationBarContrastEnforced: systemNavigationBarContrastEnforced, systemStatusBarContrastEnforced: systemStatusBarContrastEnforced, systemNavigationBarDividerColor: systemNavigationBarDividerColor, statusBarBrightness: statusBarBrightness);
+        }
+        if (named.containsKey('systemNavigationBarColor') && named.containsKey('systemNavigationBarDividerColor') && !named.containsKey('systemNavigationBarIconBrightness') && !named.containsKey('statusBarColor') && named.containsKey('statusBarBrightness') && !named.containsKey('statusBarIconBrightness')) {
+          final systemNavigationBarColor = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarColor', 'SystemUiOverlayStyle');
+          final systemNavigationBarDividerColor = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarDividerColor', 'SystemUiOverlayStyle');
+          final statusBarBrightness = D4.getRequiredNamedArg<dynamic>(named, 'statusBarBrightness', 'SystemUiOverlayStyle');
+          return $flutter_44.SystemUiOverlayStyle(systemNavigationBarContrastEnforced: systemNavigationBarContrastEnforced, systemStatusBarContrastEnforced: systemStatusBarContrastEnforced, systemNavigationBarColor: systemNavigationBarColor, systemNavigationBarDividerColor: systemNavigationBarDividerColor, statusBarBrightness: statusBarBrightness);
+        }
+        if (!named.containsKey('systemNavigationBarColor') && !named.containsKey('systemNavigationBarDividerColor') && named.containsKey('systemNavigationBarIconBrightness') && !named.containsKey('statusBarColor') && named.containsKey('statusBarBrightness') && !named.containsKey('statusBarIconBrightness')) {
+          final systemNavigationBarIconBrightness = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarIconBrightness', 'SystemUiOverlayStyle');
+          final statusBarBrightness = D4.getRequiredNamedArg<dynamic>(named, 'statusBarBrightness', 'SystemUiOverlayStyle');
+          return $flutter_44.SystemUiOverlayStyle(systemNavigationBarContrastEnforced: systemNavigationBarContrastEnforced, systemStatusBarContrastEnforced: systemStatusBarContrastEnforced, systemNavigationBarIconBrightness: systemNavigationBarIconBrightness, statusBarBrightness: statusBarBrightness);
+        }
+        if (named.containsKey('systemNavigationBarColor') && !named.containsKey('systemNavigationBarDividerColor') && named.containsKey('systemNavigationBarIconBrightness') && !named.containsKey('statusBarColor') && named.containsKey('statusBarBrightness') && !named.containsKey('statusBarIconBrightness')) {
+          final systemNavigationBarColor = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarColor', 'SystemUiOverlayStyle');
+          final systemNavigationBarIconBrightness = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarIconBrightness', 'SystemUiOverlayStyle');
+          final statusBarBrightness = D4.getRequiredNamedArg<dynamic>(named, 'statusBarBrightness', 'SystemUiOverlayStyle');
+          return $flutter_44.SystemUiOverlayStyle(systemNavigationBarContrastEnforced: systemNavigationBarContrastEnforced, systemStatusBarContrastEnforced: systemStatusBarContrastEnforced, systemNavigationBarColor: systemNavigationBarColor, systemNavigationBarIconBrightness: systemNavigationBarIconBrightness, statusBarBrightness: statusBarBrightness);
+        }
+        if (!named.containsKey('systemNavigationBarColor') && named.containsKey('systemNavigationBarDividerColor') && named.containsKey('systemNavigationBarIconBrightness') && !named.containsKey('statusBarColor') && named.containsKey('statusBarBrightness') && !named.containsKey('statusBarIconBrightness')) {
+          final systemNavigationBarDividerColor = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarDividerColor', 'SystemUiOverlayStyle');
+          final systemNavigationBarIconBrightness = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarIconBrightness', 'SystemUiOverlayStyle');
+          final statusBarBrightness = D4.getRequiredNamedArg<dynamic>(named, 'statusBarBrightness', 'SystemUiOverlayStyle');
+          return $flutter_44.SystemUiOverlayStyle(systemNavigationBarContrastEnforced: systemNavigationBarContrastEnforced, systemStatusBarContrastEnforced: systemStatusBarContrastEnforced, systemNavigationBarDividerColor: systemNavigationBarDividerColor, systemNavigationBarIconBrightness: systemNavigationBarIconBrightness, statusBarBrightness: statusBarBrightness);
+        }
+        if (named.containsKey('systemNavigationBarColor') && named.containsKey('systemNavigationBarDividerColor') && named.containsKey('systemNavigationBarIconBrightness') && !named.containsKey('statusBarColor') && named.containsKey('statusBarBrightness') && !named.containsKey('statusBarIconBrightness')) {
+          final systemNavigationBarColor = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarColor', 'SystemUiOverlayStyle');
+          final systemNavigationBarDividerColor = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarDividerColor', 'SystemUiOverlayStyle');
+          final systemNavigationBarIconBrightness = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarIconBrightness', 'SystemUiOverlayStyle');
+          final statusBarBrightness = D4.getRequiredNamedArg<dynamic>(named, 'statusBarBrightness', 'SystemUiOverlayStyle');
+          return $flutter_44.SystemUiOverlayStyle(systemNavigationBarContrastEnforced: systemNavigationBarContrastEnforced, systemStatusBarContrastEnforced: systemStatusBarContrastEnforced, systemNavigationBarColor: systemNavigationBarColor, systemNavigationBarDividerColor: systemNavigationBarDividerColor, systemNavigationBarIconBrightness: systemNavigationBarIconBrightness, statusBarBrightness: statusBarBrightness);
+        }
+        if (!named.containsKey('systemNavigationBarColor') && !named.containsKey('systemNavigationBarDividerColor') && !named.containsKey('systemNavigationBarIconBrightness') && named.containsKey('statusBarColor') && named.containsKey('statusBarBrightness') && !named.containsKey('statusBarIconBrightness')) {
+          final statusBarColor = D4.getRequiredNamedArg<dynamic>(named, 'statusBarColor', 'SystemUiOverlayStyle');
+          final statusBarBrightness = D4.getRequiredNamedArg<dynamic>(named, 'statusBarBrightness', 'SystemUiOverlayStyle');
+          return $flutter_44.SystemUiOverlayStyle(systemNavigationBarContrastEnforced: systemNavigationBarContrastEnforced, systemStatusBarContrastEnforced: systemStatusBarContrastEnforced, statusBarColor: statusBarColor, statusBarBrightness: statusBarBrightness);
+        }
+        if (named.containsKey('systemNavigationBarColor') && !named.containsKey('systemNavigationBarDividerColor') && !named.containsKey('systemNavigationBarIconBrightness') && named.containsKey('statusBarColor') && named.containsKey('statusBarBrightness') && !named.containsKey('statusBarIconBrightness')) {
+          final systemNavigationBarColor = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarColor', 'SystemUiOverlayStyle');
+          final statusBarColor = D4.getRequiredNamedArg<dynamic>(named, 'statusBarColor', 'SystemUiOverlayStyle');
+          final statusBarBrightness = D4.getRequiredNamedArg<dynamic>(named, 'statusBarBrightness', 'SystemUiOverlayStyle');
+          return $flutter_44.SystemUiOverlayStyle(systemNavigationBarContrastEnforced: systemNavigationBarContrastEnforced, systemStatusBarContrastEnforced: systemStatusBarContrastEnforced, systemNavigationBarColor: systemNavigationBarColor, statusBarColor: statusBarColor, statusBarBrightness: statusBarBrightness);
+        }
+        if (!named.containsKey('systemNavigationBarColor') && named.containsKey('systemNavigationBarDividerColor') && !named.containsKey('systemNavigationBarIconBrightness') && named.containsKey('statusBarColor') && named.containsKey('statusBarBrightness') && !named.containsKey('statusBarIconBrightness')) {
+          final systemNavigationBarDividerColor = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarDividerColor', 'SystemUiOverlayStyle');
+          final statusBarColor = D4.getRequiredNamedArg<dynamic>(named, 'statusBarColor', 'SystemUiOverlayStyle');
+          final statusBarBrightness = D4.getRequiredNamedArg<dynamic>(named, 'statusBarBrightness', 'SystemUiOverlayStyle');
+          return $flutter_44.SystemUiOverlayStyle(systemNavigationBarContrastEnforced: systemNavigationBarContrastEnforced, systemStatusBarContrastEnforced: systemStatusBarContrastEnforced, systemNavigationBarDividerColor: systemNavigationBarDividerColor, statusBarColor: statusBarColor, statusBarBrightness: statusBarBrightness);
+        }
+        if (named.containsKey('systemNavigationBarColor') && named.containsKey('systemNavigationBarDividerColor') && !named.containsKey('systemNavigationBarIconBrightness') && named.containsKey('statusBarColor') && named.containsKey('statusBarBrightness') && !named.containsKey('statusBarIconBrightness')) {
+          final systemNavigationBarColor = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarColor', 'SystemUiOverlayStyle');
+          final systemNavigationBarDividerColor = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarDividerColor', 'SystemUiOverlayStyle');
+          final statusBarColor = D4.getRequiredNamedArg<dynamic>(named, 'statusBarColor', 'SystemUiOverlayStyle');
+          final statusBarBrightness = D4.getRequiredNamedArg<dynamic>(named, 'statusBarBrightness', 'SystemUiOverlayStyle');
+          return $flutter_44.SystemUiOverlayStyle(systemNavigationBarContrastEnforced: systemNavigationBarContrastEnforced, systemStatusBarContrastEnforced: systemStatusBarContrastEnforced, systemNavigationBarColor: systemNavigationBarColor, systemNavigationBarDividerColor: systemNavigationBarDividerColor, statusBarColor: statusBarColor, statusBarBrightness: statusBarBrightness);
+        }
+        if (!named.containsKey('systemNavigationBarColor') && !named.containsKey('systemNavigationBarDividerColor') && named.containsKey('systemNavigationBarIconBrightness') && named.containsKey('statusBarColor') && named.containsKey('statusBarBrightness') && !named.containsKey('statusBarIconBrightness')) {
+          final systemNavigationBarIconBrightness = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarIconBrightness', 'SystemUiOverlayStyle');
+          final statusBarColor = D4.getRequiredNamedArg<dynamic>(named, 'statusBarColor', 'SystemUiOverlayStyle');
+          final statusBarBrightness = D4.getRequiredNamedArg<dynamic>(named, 'statusBarBrightness', 'SystemUiOverlayStyle');
+          return $flutter_44.SystemUiOverlayStyle(systemNavigationBarContrastEnforced: systemNavigationBarContrastEnforced, systemStatusBarContrastEnforced: systemStatusBarContrastEnforced, systemNavigationBarIconBrightness: systemNavigationBarIconBrightness, statusBarColor: statusBarColor, statusBarBrightness: statusBarBrightness);
+        }
+        if (named.containsKey('systemNavigationBarColor') && !named.containsKey('systemNavigationBarDividerColor') && named.containsKey('systemNavigationBarIconBrightness') && named.containsKey('statusBarColor') && named.containsKey('statusBarBrightness') && !named.containsKey('statusBarIconBrightness')) {
+          final systemNavigationBarColor = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarColor', 'SystemUiOverlayStyle');
+          final systemNavigationBarIconBrightness = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarIconBrightness', 'SystemUiOverlayStyle');
+          final statusBarColor = D4.getRequiredNamedArg<dynamic>(named, 'statusBarColor', 'SystemUiOverlayStyle');
+          final statusBarBrightness = D4.getRequiredNamedArg<dynamic>(named, 'statusBarBrightness', 'SystemUiOverlayStyle');
+          return $flutter_44.SystemUiOverlayStyle(systemNavigationBarContrastEnforced: systemNavigationBarContrastEnforced, systemStatusBarContrastEnforced: systemStatusBarContrastEnforced, systemNavigationBarColor: systemNavigationBarColor, systemNavigationBarIconBrightness: systemNavigationBarIconBrightness, statusBarColor: statusBarColor, statusBarBrightness: statusBarBrightness);
+        }
+        if (!named.containsKey('systemNavigationBarColor') && named.containsKey('systemNavigationBarDividerColor') && named.containsKey('systemNavigationBarIconBrightness') && named.containsKey('statusBarColor') && named.containsKey('statusBarBrightness') && !named.containsKey('statusBarIconBrightness')) {
+          final systemNavigationBarDividerColor = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarDividerColor', 'SystemUiOverlayStyle');
+          final systemNavigationBarIconBrightness = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarIconBrightness', 'SystemUiOverlayStyle');
+          final statusBarColor = D4.getRequiredNamedArg<dynamic>(named, 'statusBarColor', 'SystemUiOverlayStyle');
+          final statusBarBrightness = D4.getRequiredNamedArg<dynamic>(named, 'statusBarBrightness', 'SystemUiOverlayStyle');
+          return $flutter_44.SystemUiOverlayStyle(systemNavigationBarContrastEnforced: systemNavigationBarContrastEnforced, systemStatusBarContrastEnforced: systemStatusBarContrastEnforced, systemNavigationBarDividerColor: systemNavigationBarDividerColor, systemNavigationBarIconBrightness: systemNavigationBarIconBrightness, statusBarColor: statusBarColor, statusBarBrightness: statusBarBrightness);
+        }
+        if (named.containsKey('systemNavigationBarColor') && named.containsKey('systemNavigationBarDividerColor') && named.containsKey('systemNavigationBarIconBrightness') && named.containsKey('statusBarColor') && named.containsKey('statusBarBrightness') && !named.containsKey('statusBarIconBrightness')) {
+          final systemNavigationBarColor = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarColor', 'SystemUiOverlayStyle');
+          final systemNavigationBarDividerColor = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarDividerColor', 'SystemUiOverlayStyle');
+          final systemNavigationBarIconBrightness = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarIconBrightness', 'SystemUiOverlayStyle');
+          final statusBarColor = D4.getRequiredNamedArg<dynamic>(named, 'statusBarColor', 'SystemUiOverlayStyle');
+          final statusBarBrightness = D4.getRequiredNamedArg<dynamic>(named, 'statusBarBrightness', 'SystemUiOverlayStyle');
+          return $flutter_44.SystemUiOverlayStyle(systemNavigationBarContrastEnforced: systemNavigationBarContrastEnforced, systemStatusBarContrastEnforced: systemStatusBarContrastEnforced, systemNavigationBarColor: systemNavigationBarColor, systemNavigationBarDividerColor: systemNavigationBarDividerColor, systemNavigationBarIconBrightness: systemNavigationBarIconBrightness, statusBarColor: statusBarColor, statusBarBrightness: statusBarBrightness);
+        }
+        if (!named.containsKey('systemNavigationBarColor') && !named.containsKey('systemNavigationBarDividerColor') && !named.containsKey('systemNavigationBarIconBrightness') && !named.containsKey('statusBarColor') && !named.containsKey('statusBarBrightness') && named.containsKey('statusBarIconBrightness')) {
+          final statusBarIconBrightness = D4.getRequiredNamedArg<dynamic>(named, 'statusBarIconBrightness', 'SystemUiOverlayStyle');
+          return $flutter_44.SystemUiOverlayStyle(systemNavigationBarContrastEnforced: systemNavigationBarContrastEnforced, systemStatusBarContrastEnforced: systemStatusBarContrastEnforced, statusBarIconBrightness: statusBarIconBrightness);
+        }
+        if (named.containsKey('systemNavigationBarColor') && !named.containsKey('systemNavigationBarDividerColor') && !named.containsKey('systemNavigationBarIconBrightness') && !named.containsKey('statusBarColor') && !named.containsKey('statusBarBrightness') && named.containsKey('statusBarIconBrightness')) {
+          final systemNavigationBarColor = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarColor', 'SystemUiOverlayStyle');
+          final statusBarIconBrightness = D4.getRequiredNamedArg<dynamic>(named, 'statusBarIconBrightness', 'SystemUiOverlayStyle');
+          return $flutter_44.SystemUiOverlayStyle(systemNavigationBarContrastEnforced: systemNavigationBarContrastEnforced, systemStatusBarContrastEnforced: systemStatusBarContrastEnforced, systemNavigationBarColor: systemNavigationBarColor, statusBarIconBrightness: statusBarIconBrightness);
+        }
+        if (!named.containsKey('systemNavigationBarColor') && named.containsKey('systemNavigationBarDividerColor') && !named.containsKey('systemNavigationBarIconBrightness') && !named.containsKey('statusBarColor') && !named.containsKey('statusBarBrightness') && named.containsKey('statusBarIconBrightness')) {
+          final systemNavigationBarDividerColor = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarDividerColor', 'SystemUiOverlayStyle');
+          final statusBarIconBrightness = D4.getRequiredNamedArg<dynamic>(named, 'statusBarIconBrightness', 'SystemUiOverlayStyle');
+          return $flutter_44.SystemUiOverlayStyle(systemNavigationBarContrastEnforced: systemNavigationBarContrastEnforced, systemStatusBarContrastEnforced: systemStatusBarContrastEnforced, systemNavigationBarDividerColor: systemNavigationBarDividerColor, statusBarIconBrightness: statusBarIconBrightness);
+        }
+        if (named.containsKey('systemNavigationBarColor') && named.containsKey('systemNavigationBarDividerColor') && !named.containsKey('systemNavigationBarIconBrightness') && !named.containsKey('statusBarColor') && !named.containsKey('statusBarBrightness') && named.containsKey('statusBarIconBrightness')) {
+          final systemNavigationBarColor = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarColor', 'SystemUiOverlayStyle');
+          final systemNavigationBarDividerColor = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarDividerColor', 'SystemUiOverlayStyle');
+          final statusBarIconBrightness = D4.getRequiredNamedArg<dynamic>(named, 'statusBarIconBrightness', 'SystemUiOverlayStyle');
+          return $flutter_44.SystemUiOverlayStyle(systemNavigationBarContrastEnforced: systemNavigationBarContrastEnforced, systemStatusBarContrastEnforced: systemStatusBarContrastEnforced, systemNavigationBarColor: systemNavigationBarColor, systemNavigationBarDividerColor: systemNavigationBarDividerColor, statusBarIconBrightness: statusBarIconBrightness);
+        }
+        if (!named.containsKey('systemNavigationBarColor') && !named.containsKey('systemNavigationBarDividerColor') && named.containsKey('systemNavigationBarIconBrightness') && !named.containsKey('statusBarColor') && !named.containsKey('statusBarBrightness') && named.containsKey('statusBarIconBrightness')) {
+          final systemNavigationBarIconBrightness = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarIconBrightness', 'SystemUiOverlayStyle');
+          final statusBarIconBrightness = D4.getRequiredNamedArg<dynamic>(named, 'statusBarIconBrightness', 'SystemUiOverlayStyle');
+          return $flutter_44.SystemUiOverlayStyle(systemNavigationBarContrastEnforced: systemNavigationBarContrastEnforced, systemStatusBarContrastEnforced: systemStatusBarContrastEnforced, systemNavigationBarIconBrightness: systemNavigationBarIconBrightness, statusBarIconBrightness: statusBarIconBrightness);
+        }
+        if (named.containsKey('systemNavigationBarColor') && !named.containsKey('systemNavigationBarDividerColor') && named.containsKey('systemNavigationBarIconBrightness') && !named.containsKey('statusBarColor') && !named.containsKey('statusBarBrightness') && named.containsKey('statusBarIconBrightness')) {
+          final systemNavigationBarColor = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarColor', 'SystemUiOverlayStyle');
+          final systemNavigationBarIconBrightness = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarIconBrightness', 'SystemUiOverlayStyle');
+          final statusBarIconBrightness = D4.getRequiredNamedArg<dynamic>(named, 'statusBarIconBrightness', 'SystemUiOverlayStyle');
+          return $flutter_44.SystemUiOverlayStyle(systemNavigationBarContrastEnforced: systemNavigationBarContrastEnforced, systemStatusBarContrastEnforced: systemStatusBarContrastEnforced, systemNavigationBarColor: systemNavigationBarColor, systemNavigationBarIconBrightness: systemNavigationBarIconBrightness, statusBarIconBrightness: statusBarIconBrightness);
+        }
+        if (!named.containsKey('systemNavigationBarColor') && named.containsKey('systemNavigationBarDividerColor') && named.containsKey('systemNavigationBarIconBrightness') && !named.containsKey('statusBarColor') && !named.containsKey('statusBarBrightness') && named.containsKey('statusBarIconBrightness')) {
+          final systemNavigationBarDividerColor = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarDividerColor', 'SystemUiOverlayStyle');
+          final systemNavigationBarIconBrightness = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarIconBrightness', 'SystemUiOverlayStyle');
+          final statusBarIconBrightness = D4.getRequiredNamedArg<dynamic>(named, 'statusBarIconBrightness', 'SystemUiOverlayStyle');
+          return $flutter_44.SystemUiOverlayStyle(systemNavigationBarContrastEnforced: systemNavigationBarContrastEnforced, systemStatusBarContrastEnforced: systemStatusBarContrastEnforced, systemNavigationBarDividerColor: systemNavigationBarDividerColor, systemNavigationBarIconBrightness: systemNavigationBarIconBrightness, statusBarIconBrightness: statusBarIconBrightness);
+        }
+        if (named.containsKey('systemNavigationBarColor') && named.containsKey('systemNavigationBarDividerColor') && named.containsKey('systemNavigationBarIconBrightness') && !named.containsKey('statusBarColor') && !named.containsKey('statusBarBrightness') && named.containsKey('statusBarIconBrightness')) {
+          final systemNavigationBarColor = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarColor', 'SystemUiOverlayStyle');
+          final systemNavigationBarDividerColor = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarDividerColor', 'SystemUiOverlayStyle');
+          final systemNavigationBarIconBrightness = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarIconBrightness', 'SystemUiOverlayStyle');
+          final statusBarIconBrightness = D4.getRequiredNamedArg<dynamic>(named, 'statusBarIconBrightness', 'SystemUiOverlayStyle');
+          return $flutter_44.SystemUiOverlayStyle(systemNavigationBarContrastEnforced: systemNavigationBarContrastEnforced, systemStatusBarContrastEnforced: systemStatusBarContrastEnforced, systemNavigationBarColor: systemNavigationBarColor, systemNavigationBarDividerColor: systemNavigationBarDividerColor, systemNavigationBarIconBrightness: systemNavigationBarIconBrightness, statusBarIconBrightness: statusBarIconBrightness);
+        }
+        if (!named.containsKey('systemNavigationBarColor') && !named.containsKey('systemNavigationBarDividerColor') && !named.containsKey('systemNavigationBarIconBrightness') && named.containsKey('statusBarColor') && !named.containsKey('statusBarBrightness') && named.containsKey('statusBarIconBrightness')) {
+          final statusBarColor = D4.getRequiredNamedArg<dynamic>(named, 'statusBarColor', 'SystemUiOverlayStyle');
+          final statusBarIconBrightness = D4.getRequiredNamedArg<dynamic>(named, 'statusBarIconBrightness', 'SystemUiOverlayStyle');
+          return $flutter_44.SystemUiOverlayStyle(systemNavigationBarContrastEnforced: systemNavigationBarContrastEnforced, systemStatusBarContrastEnforced: systemStatusBarContrastEnforced, statusBarColor: statusBarColor, statusBarIconBrightness: statusBarIconBrightness);
+        }
+        if (named.containsKey('systemNavigationBarColor') && !named.containsKey('systemNavigationBarDividerColor') && !named.containsKey('systemNavigationBarIconBrightness') && named.containsKey('statusBarColor') && !named.containsKey('statusBarBrightness') && named.containsKey('statusBarIconBrightness')) {
+          final systemNavigationBarColor = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarColor', 'SystemUiOverlayStyle');
+          final statusBarColor = D4.getRequiredNamedArg<dynamic>(named, 'statusBarColor', 'SystemUiOverlayStyle');
+          final statusBarIconBrightness = D4.getRequiredNamedArg<dynamic>(named, 'statusBarIconBrightness', 'SystemUiOverlayStyle');
+          return $flutter_44.SystemUiOverlayStyle(systemNavigationBarContrastEnforced: systemNavigationBarContrastEnforced, systemStatusBarContrastEnforced: systemStatusBarContrastEnforced, systemNavigationBarColor: systemNavigationBarColor, statusBarColor: statusBarColor, statusBarIconBrightness: statusBarIconBrightness);
+        }
+        if (!named.containsKey('systemNavigationBarColor') && named.containsKey('systemNavigationBarDividerColor') && !named.containsKey('systemNavigationBarIconBrightness') && named.containsKey('statusBarColor') && !named.containsKey('statusBarBrightness') && named.containsKey('statusBarIconBrightness')) {
+          final systemNavigationBarDividerColor = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarDividerColor', 'SystemUiOverlayStyle');
+          final statusBarColor = D4.getRequiredNamedArg<dynamic>(named, 'statusBarColor', 'SystemUiOverlayStyle');
+          final statusBarIconBrightness = D4.getRequiredNamedArg<dynamic>(named, 'statusBarIconBrightness', 'SystemUiOverlayStyle');
+          return $flutter_44.SystemUiOverlayStyle(systemNavigationBarContrastEnforced: systemNavigationBarContrastEnforced, systemStatusBarContrastEnforced: systemStatusBarContrastEnforced, systemNavigationBarDividerColor: systemNavigationBarDividerColor, statusBarColor: statusBarColor, statusBarIconBrightness: statusBarIconBrightness);
+        }
+        if (named.containsKey('systemNavigationBarColor') && named.containsKey('systemNavigationBarDividerColor') && !named.containsKey('systemNavigationBarIconBrightness') && named.containsKey('statusBarColor') && !named.containsKey('statusBarBrightness') && named.containsKey('statusBarIconBrightness')) {
+          final systemNavigationBarColor = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarColor', 'SystemUiOverlayStyle');
+          final systemNavigationBarDividerColor = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarDividerColor', 'SystemUiOverlayStyle');
+          final statusBarColor = D4.getRequiredNamedArg<dynamic>(named, 'statusBarColor', 'SystemUiOverlayStyle');
+          final statusBarIconBrightness = D4.getRequiredNamedArg<dynamic>(named, 'statusBarIconBrightness', 'SystemUiOverlayStyle');
+          return $flutter_44.SystemUiOverlayStyle(systemNavigationBarContrastEnforced: systemNavigationBarContrastEnforced, systemStatusBarContrastEnforced: systemStatusBarContrastEnforced, systemNavigationBarColor: systemNavigationBarColor, systemNavigationBarDividerColor: systemNavigationBarDividerColor, statusBarColor: statusBarColor, statusBarIconBrightness: statusBarIconBrightness);
+        }
+        if (!named.containsKey('systemNavigationBarColor') && !named.containsKey('systemNavigationBarDividerColor') && named.containsKey('systemNavigationBarIconBrightness') && named.containsKey('statusBarColor') && !named.containsKey('statusBarBrightness') && named.containsKey('statusBarIconBrightness')) {
+          final systemNavigationBarIconBrightness = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarIconBrightness', 'SystemUiOverlayStyle');
+          final statusBarColor = D4.getRequiredNamedArg<dynamic>(named, 'statusBarColor', 'SystemUiOverlayStyle');
+          final statusBarIconBrightness = D4.getRequiredNamedArg<dynamic>(named, 'statusBarIconBrightness', 'SystemUiOverlayStyle');
+          return $flutter_44.SystemUiOverlayStyle(systemNavigationBarContrastEnforced: systemNavigationBarContrastEnforced, systemStatusBarContrastEnforced: systemStatusBarContrastEnforced, systemNavigationBarIconBrightness: systemNavigationBarIconBrightness, statusBarColor: statusBarColor, statusBarIconBrightness: statusBarIconBrightness);
+        }
+        if (named.containsKey('systemNavigationBarColor') && !named.containsKey('systemNavigationBarDividerColor') && named.containsKey('systemNavigationBarIconBrightness') && named.containsKey('statusBarColor') && !named.containsKey('statusBarBrightness') && named.containsKey('statusBarIconBrightness')) {
+          final systemNavigationBarColor = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarColor', 'SystemUiOverlayStyle');
+          final systemNavigationBarIconBrightness = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarIconBrightness', 'SystemUiOverlayStyle');
+          final statusBarColor = D4.getRequiredNamedArg<dynamic>(named, 'statusBarColor', 'SystemUiOverlayStyle');
+          final statusBarIconBrightness = D4.getRequiredNamedArg<dynamic>(named, 'statusBarIconBrightness', 'SystemUiOverlayStyle');
+          return $flutter_44.SystemUiOverlayStyle(systemNavigationBarContrastEnforced: systemNavigationBarContrastEnforced, systemStatusBarContrastEnforced: systemStatusBarContrastEnforced, systemNavigationBarColor: systemNavigationBarColor, systemNavigationBarIconBrightness: systemNavigationBarIconBrightness, statusBarColor: statusBarColor, statusBarIconBrightness: statusBarIconBrightness);
+        }
+        if (!named.containsKey('systemNavigationBarColor') && named.containsKey('systemNavigationBarDividerColor') && named.containsKey('systemNavigationBarIconBrightness') && named.containsKey('statusBarColor') && !named.containsKey('statusBarBrightness') && named.containsKey('statusBarIconBrightness')) {
+          final systemNavigationBarDividerColor = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarDividerColor', 'SystemUiOverlayStyle');
+          final systemNavigationBarIconBrightness = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarIconBrightness', 'SystemUiOverlayStyle');
+          final statusBarColor = D4.getRequiredNamedArg<dynamic>(named, 'statusBarColor', 'SystemUiOverlayStyle');
+          final statusBarIconBrightness = D4.getRequiredNamedArg<dynamic>(named, 'statusBarIconBrightness', 'SystemUiOverlayStyle');
+          return $flutter_44.SystemUiOverlayStyle(systemNavigationBarContrastEnforced: systemNavigationBarContrastEnforced, systemStatusBarContrastEnforced: systemStatusBarContrastEnforced, systemNavigationBarDividerColor: systemNavigationBarDividerColor, systemNavigationBarIconBrightness: systemNavigationBarIconBrightness, statusBarColor: statusBarColor, statusBarIconBrightness: statusBarIconBrightness);
+        }
+        if (named.containsKey('systemNavigationBarColor') && named.containsKey('systemNavigationBarDividerColor') && named.containsKey('systemNavigationBarIconBrightness') && named.containsKey('statusBarColor') && !named.containsKey('statusBarBrightness') && named.containsKey('statusBarIconBrightness')) {
+          final systemNavigationBarColor = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarColor', 'SystemUiOverlayStyle');
+          final systemNavigationBarDividerColor = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarDividerColor', 'SystemUiOverlayStyle');
+          final systemNavigationBarIconBrightness = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarIconBrightness', 'SystemUiOverlayStyle');
+          final statusBarColor = D4.getRequiredNamedArg<dynamic>(named, 'statusBarColor', 'SystemUiOverlayStyle');
+          final statusBarIconBrightness = D4.getRequiredNamedArg<dynamic>(named, 'statusBarIconBrightness', 'SystemUiOverlayStyle');
+          return $flutter_44.SystemUiOverlayStyle(systemNavigationBarContrastEnforced: systemNavigationBarContrastEnforced, systemStatusBarContrastEnforced: systemStatusBarContrastEnforced, systemNavigationBarColor: systemNavigationBarColor, systemNavigationBarDividerColor: systemNavigationBarDividerColor, systemNavigationBarIconBrightness: systemNavigationBarIconBrightness, statusBarColor: statusBarColor, statusBarIconBrightness: statusBarIconBrightness);
+        }
+        if (!named.containsKey('systemNavigationBarColor') && !named.containsKey('systemNavigationBarDividerColor') && !named.containsKey('systemNavigationBarIconBrightness') && !named.containsKey('statusBarColor') && named.containsKey('statusBarBrightness') && named.containsKey('statusBarIconBrightness')) {
+          final statusBarBrightness = D4.getRequiredNamedArg<dynamic>(named, 'statusBarBrightness', 'SystemUiOverlayStyle');
+          final statusBarIconBrightness = D4.getRequiredNamedArg<dynamic>(named, 'statusBarIconBrightness', 'SystemUiOverlayStyle');
+          return $flutter_44.SystemUiOverlayStyle(systemNavigationBarContrastEnforced: systemNavigationBarContrastEnforced, systemStatusBarContrastEnforced: systemStatusBarContrastEnforced, statusBarBrightness: statusBarBrightness, statusBarIconBrightness: statusBarIconBrightness);
+        }
+        if (named.containsKey('systemNavigationBarColor') && !named.containsKey('systemNavigationBarDividerColor') && !named.containsKey('systemNavigationBarIconBrightness') && !named.containsKey('statusBarColor') && named.containsKey('statusBarBrightness') && named.containsKey('statusBarIconBrightness')) {
+          final systemNavigationBarColor = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarColor', 'SystemUiOverlayStyle');
+          final statusBarBrightness = D4.getRequiredNamedArg<dynamic>(named, 'statusBarBrightness', 'SystemUiOverlayStyle');
+          final statusBarIconBrightness = D4.getRequiredNamedArg<dynamic>(named, 'statusBarIconBrightness', 'SystemUiOverlayStyle');
+          return $flutter_44.SystemUiOverlayStyle(systemNavigationBarContrastEnforced: systemNavigationBarContrastEnforced, systemStatusBarContrastEnforced: systemStatusBarContrastEnforced, systemNavigationBarColor: systemNavigationBarColor, statusBarBrightness: statusBarBrightness, statusBarIconBrightness: statusBarIconBrightness);
+        }
+        if (!named.containsKey('systemNavigationBarColor') && named.containsKey('systemNavigationBarDividerColor') && !named.containsKey('systemNavigationBarIconBrightness') && !named.containsKey('statusBarColor') && named.containsKey('statusBarBrightness') && named.containsKey('statusBarIconBrightness')) {
+          final systemNavigationBarDividerColor = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarDividerColor', 'SystemUiOverlayStyle');
+          final statusBarBrightness = D4.getRequiredNamedArg<dynamic>(named, 'statusBarBrightness', 'SystemUiOverlayStyle');
+          final statusBarIconBrightness = D4.getRequiredNamedArg<dynamic>(named, 'statusBarIconBrightness', 'SystemUiOverlayStyle');
+          return $flutter_44.SystemUiOverlayStyle(systemNavigationBarContrastEnforced: systemNavigationBarContrastEnforced, systemStatusBarContrastEnforced: systemStatusBarContrastEnforced, systemNavigationBarDividerColor: systemNavigationBarDividerColor, statusBarBrightness: statusBarBrightness, statusBarIconBrightness: statusBarIconBrightness);
+        }
+        if (named.containsKey('systemNavigationBarColor') && named.containsKey('systemNavigationBarDividerColor') && !named.containsKey('systemNavigationBarIconBrightness') && !named.containsKey('statusBarColor') && named.containsKey('statusBarBrightness') && named.containsKey('statusBarIconBrightness')) {
+          final systemNavigationBarColor = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarColor', 'SystemUiOverlayStyle');
+          final systemNavigationBarDividerColor = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarDividerColor', 'SystemUiOverlayStyle');
+          final statusBarBrightness = D4.getRequiredNamedArg<dynamic>(named, 'statusBarBrightness', 'SystemUiOverlayStyle');
+          final statusBarIconBrightness = D4.getRequiredNamedArg<dynamic>(named, 'statusBarIconBrightness', 'SystemUiOverlayStyle');
+          return $flutter_44.SystemUiOverlayStyle(systemNavigationBarContrastEnforced: systemNavigationBarContrastEnforced, systemStatusBarContrastEnforced: systemStatusBarContrastEnforced, systemNavigationBarColor: systemNavigationBarColor, systemNavigationBarDividerColor: systemNavigationBarDividerColor, statusBarBrightness: statusBarBrightness, statusBarIconBrightness: statusBarIconBrightness);
+        }
+        if (!named.containsKey('systemNavigationBarColor') && !named.containsKey('systemNavigationBarDividerColor') && named.containsKey('systemNavigationBarIconBrightness') && !named.containsKey('statusBarColor') && named.containsKey('statusBarBrightness') && named.containsKey('statusBarIconBrightness')) {
+          final systemNavigationBarIconBrightness = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarIconBrightness', 'SystemUiOverlayStyle');
+          final statusBarBrightness = D4.getRequiredNamedArg<dynamic>(named, 'statusBarBrightness', 'SystemUiOverlayStyle');
+          final statusBarIconBrightness = D4.getRequiredNamedArg<dynamic>(named, 'statusBarIconBrightness', 'SystemUiOverlayStyle');
+          return $flutter_44.SystemUiOverlayStyle(systemNavigationBarContrastEnforced: systemNavigationBarContrastEnforced, systemStatusBarContrastEnforced: systemStatusBarContrastEnforced, systemNavigationBarIconBrightness: systemNavigationBarIconBrightness, statusBarBrightness: statusBarBrightness, statusBarIconBrightness: statusBarIconBrightness);
+        }
+        if (named.containsKey('systemNavigationBarColor') && !named.containsKey('systemNavigationBarDividerColor') && named.containsKey('systemNavigationBarIconBrightness') && !named.containsKey('statusBarColor') && named.containsKey('statusBarBrightness') && named.containsKey('statusBarIconBrightness')) {
+          final systemNavigationBarColor = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarColor', 'SystemUiOverlayStyle');
+          final systemNavigationBarIconBrightness = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarIconBrightness', 'SystemUiOverlayStyle');
+          final statusBarBrightness = D4.getRequiredNamedArg<dynamic>(named, 'statusBarBrightness', 'SystemUiOverlayStyle');
+          final statusBarIconBrightness = D4.getRequiredNamedArg<dynamic>(named, 'statusBarIconBrightness', 'SystemUiOverlayStyle');
+          return $flutter_44.SystemUiOverlayStyle(systemNavigationBarContrastEnforced: systemNavigationBarContrastEnforced, systemStatusBarContrastEnforced: systemStatusBarContrastEnforced, systemNavigationBarColor: systemNavigationBarColor, systemNavigationBarIconBrightness: systemNavigationBarIconBrightness, statusBarBrightness: statusBarBrightness, statusBarIconBrightness: statusBarIconBrightness);
+        }
+        if (!named.containsKey('systemNavigationBarColor') && named.containsKey('systemNavigationBarDividerColor') && named.containsKey('systemNavigationBarIconBrightness') && !named.containsKey('statusBarColor') && named.containsKey('statusBarBrightness') && named.containsKey('statusBarIconBrightness')) {
+          final systemNavigationBarDividerColor = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarDividerColor', 'SystemUiOverlayStyle');
+          final systemNavigationBarIconBrightness = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarIconBrightness', 'SystemUiOverlayStyle');
+          final statusBarBrightness = D4.getRequiredNamedArg<dynamic>(named, 'statusBarBrightness', 'SystemUiOverlayStyle');
+          final statusBarIconBrightness = D4.getRequiredNamedArg<dynamic>(named, 'statusBarIconBrightness', 'SystemUiOverlayStyle');
+          return $flutter_44.SystemUiOverlayStyle(systemNavigationBarContrastEnforced: systemNavigationBarContrastEnforced, systemStatusBarContrastEnforced: systemStatusBarContrastEnforced, systemNavigationBarDividerColor: systemNavigationBarDividerColor, systemNavigationBarIconBrightness: systemNavigationBarIconBrightness, statusBarBrightness: statusBarBrightness, statusBarIconBrightness: statusBarIconBrightness);
+        }
+        if (named.containsKey('systemNavigationBarColor') && named.containsKey('systemNavigationBarDividerColor') && named.containsKey('systemNavigationBarIconBrightness') && !named.containsKey('statusBarColor') && named.containsKey('statusBarBrightness') && named.containsKey('statusBarIconBrightness')) {
+          final systemNavigationBarColor = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarColor', 'SystemUiOverlayStyle');
+          final systemNavigationBarDividerColor = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarDividerColor', 'SystemUiOverlayStyle');
+          final systemNavigationBarIconBrightness = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarIconBrightness', 'SystemUiOverlayStyle');
+          final statusBarBrightness = D4.getRequiredNamedArg<dynamic>(named, 'statusBarBrightness', 'SystemUiOverlayStyle');
+          final statusBarIconBrightness = D4.getRequiredNamedArg<dynamic>(named, 'statusBarIconBrightness', 'SystemUiOverlayStyle');
+          return $flutter_44.SystemUiOverlayStyle(systemNavigationBarContrastEnforced: systemNavigationBarContrastEnforced, systemStatusBarContrastEnforced: systemStatusBarContrastEnforced, systemNavigationBarColor: systemNavigationBarColor, systemNavigationBarDividerColor: systemNavigationBarDividerColor, systemNavigationBarIconBrightness: systemNavigationBarIconBrightness, statusBarBrightness: statusBarBrightness, statusBarIconBrightness: statusBarIconBrightness);
+        }
+        if (!named.containsKey('systemNavigationBarColor') && !named.containsKey('systemNavigationBarDividerColor') && !named.containsKey('systemNavigationBarIconBrightness') && named.containsKey('statusBarColor') && named.containsKey('statusBarBrightness') && named.containsKey('statusBarIconBrightness')) {
+          final statusBarColor = D4.getRequiredNamedArg<dynamic>(named, 'statusBarColor', 'SystemUiOverlayStyle');
+          final statusBarBrightness = D4.getRequiredNamedArg<dynamic>(named, 'statusBarBrightness', 'SystemUiOverlayStyle');
+          final statusBarIconBrightness = D4.getRequiredNamedArg<dynamic>(named, 'statusBarIconBrightness', 'SystemUiOverlayStyle');
+          return $flutter_44.SystemUiOverlayStyle(systemNavigationBarContrastEnforced: systemNavigationBarContrastEnforced, systemStatusBarContrastEnforced: systemStatusBarContrastEnforced, statusBarColor: statusBarColor, statusBarBrightness: statusBarBrightness, statusBarIconBrightness: statusBarIconBrightness);
+        }
+        if (named.containsKey('systemNavigationBarColor') && !named.containsKey('systemNavigationBarDividerColor') && !named.containsKey('systemNavigationBarIconBrightness') && named.containsKey('statusBarColor') && named.containsKey('statusBarBrightness') && named.containsKey('statusBarIconBrightness')) {
+          final systemNavigationBarColor = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarColor', 'SystemUiOverlayStyle');
+          final statusBarColor = D4.getRequiredNamedArg<dynamic>(named, 'statusBarColor', 'SystemUiOverlayStyle');
+          final statusBarBrightness = D4.getRequiredNamedArg<dynamic>(named, 'statusBarBrightness', 'SystemUiOverlayStyle');
+          final statusBarIconBrightness = D4.getRequiredNamedArg<dynamic>(named, 'statusBarIconBrightness', 'SystemUiOverlayStyle');
+          return $flutter_44.SystemUiOverlayStyle(systemNavigationBarContrastEnforced: systemNavigationBarContrastEnforced, systemStatusBarContrastEnforced: systemStatusBarContrastEnforced, systemNavigationBarColor: systemNavigationBarColor, statusBarColor: statusBarColor, statusBarBrightness: statusBarBrightness, statusBarIconBrightness: statusBarIconBrightness);
+        }
+        if (!named.containsKey('systemNavigationBarColor') && named.containsKey('systemNavigationBarDividerColor') && !named.containsKey('systemNavigationBarIconBrightness') && named.containsKey('statusBarColor') && named.containsKey('statusBarBrightness') && named.containsKey('statusBarIconBrightness')) {
+          final systemNavigationBarDividerColor = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarDividerColor', 'SystemUiOverlayStyle');
+          final statusBarColor = D4.getRequiredNamedArg<dynamic>(named, 'statusBarColor', 'SystemUiOverlayStyle');
+          final statusBarBrightness = D4.getRequiredNamedArg<dynamic>(named, 'statusBarBrightness', 'SystemUiOverlayStyle');
+          final statusBarIconBrightness = D4.getRequiredNamedArg<dynamic>(named, 'statusBarIconBrightness', 'SystemUiOverlayStyle');
+          return $flutter_44.SystemUiOverlayStyle(systemNavigationBarContrastEnforced: systemNavigationBarContrastEnforced, systemStatusBarContrastEnforced: systemStatusBarContrastEnforced, systemNavigationBarDividerColor: systemNavigationBarDividerColor, statusBarColor: statusBarColor, statusBarBrightness: statusBarBrightness, statusBarIconBrightness: statusBarIconBrightness);
+        }
+        if (named.containsKey('systemNavigationBarColor') && named.containsKey('systemNavigationBarDividerColor') && !named.containsKey('systemNavigationBarIconBrightness') && named.containsKey('statusBarColor') && named.containsKey('statusBarBrightness') && named.containsKey('statusBarIconBrightness')) {
+          final systemNavigationBarColor = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarColor', 'SystemUiOverlayStyle');
+          final systemNavigationBarDividerColor = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarDividerColor', 'SystemUiOverlayStyle');
+          final statusBarColor = D4.getRequiredNamedArg<dynamic>(named, 'statusBarColor', 'SystemUiOverlayStyle');
+          final statusBarBrightness = D4.getRequiredNamedArg<dynamic>(named, 'statusBarBrightness', 'SystemUiOverlayStyle');
+          final statusBarIconBrightness = D4.getRequiredNamedArg<dynamic>(named, 'statusBarIconBrightness', 'SystemUiOverlayStyle');
+          return $flutter_44.SystemUiOverlayStyle(systemNavigationBarContrastEnforced: systemNavigationBarContrastEnforced, systemStatusBarContrastEnforced: systemStatusBarContrastEnforced, systemNavigationBarColor: systemNavigationBarColor, systemNavigationBarDividerColor: systemNavigationBarDividerColor, statusBarColor: statusBarColor, statusBarBrightness: statusBarBrightness, statusBarIconBrightness: statusBarIconBrightness);
+        }
+        if (!named.containsKey('systemNavigationBarColor') && !named.containsKey('systemNavigationBarDividerColor') && named.containsKey('systemNavigationBarIconBrightness') && named.containsKey('statusBarColor') && named.containsKey('statusBarBrightness') && named.containsKey('statusBarIconBrightness')) {
+          final systemNavigationBarIconBrightness = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarIconBrightness', 'SystemUiOverlayStyle');
+          final statusBarColor = D4.getRequiredNamedArg<dynamic>(named, 'statusBarColor', 'SystemUiOverlayStyle');
+          final statusBarBrightness = D4.getRequiredNamedArg<dynamic>(named, 'statusBarBrightness', 'SystemUiOverlayStyle');
+          final statusBarIconBrightness = D4.getRequiredNamedArg<dynamic>(named, 'statusBarIconBrightness', 'SystemUiOverlayStyle');
+          return $flutter_44.SystemUiOverlayStyle(systemNavigationBarContrastEnforced: systemNavigationBarContrastEnforced, systemStatusBarContrastEnforced: systemStatusBarContrastEnforced, systemNavigationBarIconBrightness: systemNavigationBarIconBrightness, statusBarColor: statusBarColor, statusBarBrightness: statusBarBrightness, statusBarIconBrightness: statusBarIconBrightness);
+        }
+        if (named.containsKey('systemNavigationBarColor') && !named.containsKey('systemNavigationBarDividerColor') && named.containsKey('systemNavigationBarIconBrightness') && named.containsKey('statusBarColor') && named.containsKey('statusBarBrightness') && named.containsKey('statusBarIconBrightness')) {
+          final systemNavigationBarColor = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarColor', 'SystemUiOverlayStyle');
+          final systemNavigationBarIconBrightness = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarIconBrightness', 'SystemUiOverlayStyle');
+          final statusBarColor = D4.getRequiredNamedArg<dynamic>(named, 'statusBarColor', 'SystemUiOverlayStyle');
+          final statusBarBrightness = D4.getRequiredNamedArg<dynamic>(named, 'statusBarBrightness', 'SystemUiOverlayStyle');
+          final statusBarIconBrightness = D4.getRequiredNamedArg<dynamic>(named, 'statusBarIconBrightness', 'SystemUiOverlayStyle');
+          return $flutter_44.SystemUiOverlayStyle(systemNavigationBarContrastEnforced: systemNavigationBarContrastEnforced, systemStatusBarContrastEnforced: systemStatusBarContrastEnforced, systemNavigationBarColor: systemNavigationBarColor, systemNavigationBarIconBrightness: systemNavigationBarIconBrightness, statusBarColor: statusBarColor, statusBarBrightness: statusBarBrightness, statusBarIconBrightness: statusBarIconBrightness);
+        }
+        if (!named.containsKey('systemNavigationBarColor') && named.containsKey('systemNavigationBarDividerColor') && named.containsKey('systemNavigationBarIconBrightness') && named.containsKey('statusBarColor') && named.containsKey('statusBarBrightness') && named.containsKey('statusBarIconBrightness')) {
+          final systemNavigationBarDividerColor = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarDividerColor', 'SystemUiOverlayStyle');
+          final systemNavigationBarIconBrightness = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarIconBrightness', 'SystemUiOverlayStyle');
+          final statusBarColor = D4.getRequiredNamedArg<dynamic>(named, 'statusBarColor', 'SystemUiOverlayStyle');
+          final statusBarBrightness = D4.getRequiredNamedArg<dynamic>(named, 'statusBarBrightness', 'SystemUiOverlayStyle');
+          final statusBarIconBrightness = D4.getRequiredNamedArg<dynamic>(named, 'statusBarIconBrightness', 'SystemUiOverlayStyle');
+          return $flutter_44.SystemUiOverlayStyle(systemNavigationBarContrastEnforced: systemNavigationBarContrastEnforced, systemStatusBarContrastEnforced: systemStatusBarContrastEnforced, systemNavigationBarDividerColor: systemNavigationBarDividerColor, systemNavigationBarIconBrightness: systemNavigationBarIconBrightness, statusBarColor: statusBarColor, statusBarBrightness: statusBarBrightness, statusBarIconBrightness: statusBarIconBrightness);
+        }
+        if (named.containsKey('systemNavigationBarColor') && named.containsKey('systemNavigationBarDividerColor') && named.containsKey('systemNavigationBarIconBrightness') && named.containsKey('statusBarColor') && named.containsKey('statusBarBrightness') && named.containsKey('statusBarIconBrightness')) {
+          final systemNavigationBarColor = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarColor', 'SystemUiOverlayStyle');
+          final systemNavigationBarDividerColor = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarDividerColor', 'SystemUiOverlayStyle');
+          final systemNavigationBarIconBrightness = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarIconBrightness', 'SystemUiOverlayStyle');
+          final statusBarColor = D4.getRequiredNamedArg<dynamic>(named, 'statusBarColor', 'SystemUiOverlayStyle');
+          final statusBarBrightness = D4.getRequiredNamedArg<dynamic>(named, 'statusBarBrightness', 'SystemUiOverlayStyle');
+          final statusBarIconBrightness = D4.getRequiredNamedArg<dynamic>(named, 'statusBarIconBrightness', 'SystemUiOverlayStyle');
+          return $flutter_44.SystemUiOverlayStyle(systemNavigationBarContrastEnforced: systemNavigationBarContrastEnforced, systemStatusBarContrastEnforced: systemStatusBarContrastEnforced, systemNavigationBarColor: systemNavigationBarColor, systemNavigationBarDividerColor: systemNavigationBarDividerColor, systemNavigationBarIconBrightness: systemNavigationBarIconBrightness, statusBarColor: statusBarColor, statusBarBrightness: statusBarBrightness, statusBarIconBrightness: statusBarIconBrightness);
+        }
+        throw StateError('Unreachable: all named parameter combinations should be covered');
       },
     },
     getters: {
@@ -10959,15 +11441,393 @@ BridgedClass _createSystemUiOverlayStyleBridge() {
     methods: {
       'copyWith': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_44.SystemUiOverlayStyle>(target, 'SystemUiOverlayStyle');
-        final systemNavigationBarColor = D4.getOptionalNamedArg<Color?>(named, 'systemNavigationBarColor');
-        final systemNavigationBarDividerColor = D4.getOptionalNamedArg<Color?>(named, 'systemNavigationBarDividerColor');
         final systemNavigationBarContrastEnforced = D4.getOptionalNamedArg<bool?>(named, 'systemNavigationBarContrastEnforced');
-        final statusBarColor = D4.getOptionalNamedArg<Color?>(named, 'statusBarColor');
-        final statusBarBrightness = D4.getOptionalNamedArg<Brightness?>(named, 'statusBarBrightness');
-        final statusBarIconBrightness = D4.getOptionalNamedArg<Brightness?>(named, 'statusBarIconBrightness');
         final systemStatusBarContrastEnforced = D4.getOptionalNamedArg<bool?>(named, 'systemStatusBarContrastEnforced');
-        final systemNavigationBarIconBrightness = D4.getOptionalNamedArg<Brightness?>(named, 'systemNavigationBarIconBrightness');
-        return t.copyWith(systemNavigationBarColor: systemNavigationBarColor, systemNavigationBarDividerColor: systemNavigationBarDividerColor, systemNavigationBarContrastEnforced: systemNavigationBarContrastEnforced, statusBarColor: statusBarColor, statusBarBrightness: statusBarBrightness, statusBarIconBrightness: statusBarIconBrightness, systemStatusBarContrastEnforced: systemStatusBarContrastEnforced, systemNavigationBarIconBrightness: systemNavigationBarIconBrightness);
+        if (!named.containsKey('systemNavigationBarColor') && !named.containsKey('systemNavigationBarDividerColor') && !named.containsKey('statusBarColor') && !named.containsKey('statusBarBrightness') && !named.containsKey('statusBarIconBrightness') && !named.containsKey('systemNavigationBarIconBrightness')) {
+          return t.copyWith(systemNavigationBarContrastEnforced: systemNavigationBarContrastEnforced, systemStatusBarContrastEnforced: systemStatusBarContrastEnforced);
+        }
+        if (named.containsKey('systemNavigationBarColor') && !named.containsKey('systemNavigationBarDividerColor') && !named.containsKey('statusBarColor') && !named.containsKey('statusBarBrightness') && !named.containsKey('statusBarIconBrightness') && !named.containsKey('systemNavigationBarIconBrightness')) {
+          final systemNavigationBarColor = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarColor', 'copyWith');
+          return t.copyWith(systemNavigationBarContrastEnforced: systemNavigationBarContrastEnforced, systemStatusBarContrastEnforced: systemStatusBarContrastEnforced, systemNavigationBarColor: systemNavigationBarColor);
+        }
+        if (!named.containsKey('systemNavigationBarColor') && named.containsKey('systemNavigationBarDividerColor') && !named.containsKey('statusBarColor') && !named.containsKey('statusBarBrightness') && !named.containsKey('statusBarIconBrightness') && !named.containsKey('systemNavigationBarIconBrightness')) {
+          final systemNavigationBarDividerColor = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarDividerColor', 'copyWith');
+          return t.copyWith(systemNavigationBarContrastEnforced: systemNavigationBarContrastEnforced, systemStatusBarContrastEnforced: systemStatusBarContrastEnforced, systemNavigationBarDividerColor: systemNavigationBarDividerColor);
+        }
+        if (named.containsKey('systemNavigationBarColor') && named.containsKey('systemNavigationBarDividerColor') && !named.containsKey('statusBarColor') && !named.containsKey('statusBarBrightness') && !named.containsKey('statusBarIconBrightness') && !named.containsKey('systemNavigationBarIconBrightness')) {
+          final systemNavigationBarColor = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarColor', 'copyWith');
+          final systemNavigationBarDividerColor = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarDividerColor', 'copyWith');
+          return t.copyWith(systemNavigationBarContrastEnforced: systemNavigationBarContrastEnforced, systemStatusBarContrastEnforced: systemStatusBarContrastEnforced, systemNavigationBarColor: systemNavigationBarColor, systemNavigationBarDividerColor: systemNavigationBarDividerColor);
+        }
+        if (!named.containsKey('systemNavigationBarColor') && !named.containsKey('systemNavigationBarDividerColor') && named.containsKey('statusBarColor') && !named.containsKey('statusBarBrightness') && !named.containsKey('statusBarIconBrightness') && !named.containsKey('systemNavigationBarIconBrightness')) {
+          final statusBarColor = D4.getRequiredNamedArg<dynamic>(named, 'statusBarColor', 'copyWith');
+          return t.copyWith(systemNavigationBarContrastEnforced: systemNavigationBarContrastEnforced, systemStatusBarContrastEnforced: systemStatusBarContrastEnforced, statusBarColor: statusBarColor);
+        }
+        if (named.containsKey('systemNavigationBarColor') && !named.containsKey('systemNavigationBarDividerColor') && named.containsKey('statusBarColor') && !named.containsKey('statusBarBrightness') && !named.containsKey('statusBarIconBrightness') && !named.containsKey('systemNavigationBarIconBrightness')) {
+          final systemNavigationBarColor = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarColor', 'copyWith');
+          final statusBarColor = D4.getRequiredNamedArg<dynamic>(named, 'statusBarColor', 'copyWith');
+          return t.copyWith(systemNavigationBarContrastEnforced: systemNavigationBarContrastEnforced, systemStatusBarContrastEnforced: systemStatusBarContrastEnforced, systemNavigationBarColor: systemNavigationBarColor, statusBarColor: statusBarColor);
+        }
+        if (!named.containsKey('systemNavigationBarColor') && named.containsKey('systemNavigationBarDividerColor') && named.containsKey('statusBarColor') && !named.containsKey('statusBarBrightness') && !named.containsKey('statusBarIconBrightness') && !named.containsKey('systemNavigationBarIconBrightness')) {
+          final systemNavigationBarDividerColor = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarDividerColor', 'copyWith');
+          final statusBarColor = D4.getRequiredNamedArg<dynamic>(named, 'statusBarColor', 'copyWith');
+          return t.copyWith(systemNavigationBarContrastEnforced: systemNavigationBarContrastEnforced, systemStatusBarContrastEnforced: systemStatusBarContrastEnforced, systemNavigationBarDividerColor: systemNavigationBarDividerColor, statusBarColor: statusBarColor);
+        }
+        if (named.containsKey('systemNavigationBarColor') && named.containsKey('systemNavigationBarDividerColor') && named.containsKey('statusBarColor') && !named.containsKey('statusBarBrightness') && !named.containsKey('statusBarIconBrightness') && !named.containsKey('systemNavigationBarIconBrightness')) {
+          final systemNavigationBarColor = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarColor', 'copyWith');
+          final systemNavigationBarDividerColor = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarDividerColor', 'copyWith');
+          final statusBarColor = D4.getRequiredNamedArg<dynamic>(named, 'statusBarColor', 'copyWith');
+          return t.copyWith(systemNavigationBarContrastEnforced: systemNavigationBarContrastEnforced, systemStatusBarContrastEnforced: systemStatusBarContrastEnforced, systemNavigationBarColor: systemNavigationBarColor, systemNavigationBarDividerColor: systemNavigationBarDividerColor, statusBarColor: statusBarColor);
+        }
+        if (!named.containsKey('systemNavigationBarColor') && !named.containsKey('systemNavigationBarDividerColor') && !named.containsKey('statusBarColor') && named.containsKey('statusBarBrightness') && !named.containsKey('statusBarIconBrightness') && !named.containsKey('systemNavigationBarIconBrightness')) {
+          final statusBarBrightness = D4.getRequiredNamedArg<dynamic>(named, 'statusBarBrightness', 'copyWith');
+          return t.copyWith(systemNavigationBarContrastEnforced: systemNavigationBarContrastEnforced, systemStatusBarContrastEnforced: systemStatusBarContrastEnforced, statusBarBrightness: statusBarBrightness);
+        }
+        if (named.containsKey('systemNavigationBarColor') && !named.containsKey('systemNavigationBarDividerColor') && !named.containsKey('statusBarColor') && named.containsKey('statusBarBrightness') && !named.containsKey('statusBarIconBrightness') && !named.containsKey('systemNavigationBarIconBrightness')) {
+          final systemNavigationBarColor = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarColor', 'copyWith');
+          final statusBarBrightness = D4.getRequiredNamedArg<dynamic>(named, 'statusBarBrightness', 'copyWith');
+          return t.copyWith(systemNavigationBarContrastEnforced: systemNavigationBarContrastEnforced, systemStatusBarContrastEnforced: systemStatusBarContrastEnforced, systemNavigationBarColor: systemNavigationBarColor, statusBarBrightness: statusBarBrightness);
+        }
+        if (!named.containsKey('systemNavigationBarColor') && named.containsKey('systemNavigationBarDividerColor') && !named.containsKey('statusBarColor') && named.containsKey('statusBarBrightness') && !named.containsKey('statusBarIconBrightness') && !named.containsKey('systemNavigationBarIconBrightness')) {
+          final systemNavigationBarDividerColor = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarDividerColor', 'copyWith');
+          final statusBarBrightness = D4.getRequiredNamedArg<dynamic>(named, 'statusBarBrightness', 'copyWith');
+          return t.copyWith(systemNavigationBarContrastEnforced: systemNavigationBarContrastEnforced, systemStatusBarContrastEnforced: systemStatusBarContrastEnforced, systemNavigationBarDividerColor: systemNavigationBarDividerColor, statusBarBrightness: statusBarBrightness);
+        }
+        if (named.containsKey('systemNavigationBarColor') && named.containsKey('systemNavigationBarDividerColor') && !named.containsKey('statusBarColor') && named.containsKey('statusBarBrightness') && !named.containsKey('statusBarIconBrightness') && !named.containsKey('systemNavigationBarIconBrightness')) {
+          final systemNavigationBarColor = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarColor', 'copyWith');
+          final systemNavigationBarDividerColor = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarDividerColor', 'copyWith');
+          final statusBarBrightness = D4.getRequiredNamedArg<dynamic>(named, 'statusBarBrightness', 'copyWith');
+          return t.copyWith(systemNavigationBarContrastEnforced: systemNavigationBarContrastEnforced, systemStatusBarContrastEnforced: systemStatusBarContrastEnforced, systemNavigationBarColor: systemNavigationBarColor, systemNavigationBarDividerColor: systemNavigationBarDividerColor, statusBarBrightness: statusBarBrightness);
+        }
+        if (!named.containsKey('systemNavigationBarColor') && !named.containsKey('systemNavigationBarDividerColor') && named.containsKey('statusBarColor') && named.containsKey('statusBarBrightness') && !named.containsKey('statusBarIconBrightness') && !named.containsKey('systemNavigationBarIconBrightness')) {
+          final statusBarColor = D4.getRequiredNamedArg<dynamic>(named, 'statusBarColor', 'copyWith');
+          final statusBarBrightness = D4.getRequiredNamedArg<dynamic>(named, 'statusBarBrightness', 'copyWith');
+          return t.copyWith(systemNavigationBarContrastEnforced: systemNavigationBarContrastEnforced, systemStatusBarContrastEnforced: systemStatusBarContrastEnforced, statusBarColor: statusBarColor, statusBarBrightness: statusBarBrightness);
+        }
+        if (named.containsKey('systemNavigationBarColor') && !named.containsKey('systemNavigationBarDividerColor') && named.containsKey('statusBarColor') && named.containsKey('statusBarBrightness') && !named.containsKey('statusBarIconBrightness') && !named.containsKey('systemNavigationBarIconBrightness')) {
+          final systemNavigationBarColor = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarColor', 'copyWith');
+          final statusBarColor = D4.getRequiredNamedArg<dynamic>(named, 'statusBarColor', 'copyWith');
+          final statusBarBrightness = D4.getRequiredNamedArg<dynamic>(named, 'statusBarBrightness', 'copyWith');
+          return t.copyWith(systemNavigationBarContrastEnforced: systemNavigationBarContrastEnforced, systemStatusBarContrastEnforced: systemStatusBarContrastEnforced, systemNavigationBarColor: systemNavigationBarColor, statusBarColor: statusBarColor, statusBarBrightness: statusBarBrightness);
+        }
+        if (!named.containsKey('systemNavigationBarColor') && named.containsKey('systemNavigationBarDividerColor') && named.containsKey('statusBarColor') && named.containsKey('statusBarBrightness') && !named.containsKey('statusBarIconBrightness') && !named.containsKey('systemNavigationBarIconBrightness')) {
+          final systemNavigationBarDividerColor = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarDividerColor', 'copyWith');
+          final statusBarColor = D4.getRequiredNamedArg<dynamic>(named, 'statusBarColor', 'copyWith');
+          final statusBarBrightness = D4.getRequiredNamedArg<dynamic>(named, 'statusBarBrightness', 'copyWith');
+          return t.copyWith(systemNavigationBarContrastEnforced: systemNavigationBarContrastEnforced, systemStatusBarContrastEnforced: systemStatusBarContrastEnforced, systemNavigationBarDividerColor: systemNavigationBarDividerColor, statusBarColor: statusBarColor, statusBarBrightness: statusBarBrightness);
+        }
+        if (named.containsKey('systemNavigationBarColor') && named.containsKey('systemNavigationBarDividerColor') && named.containsKey('statusBarColor') && named.containsKey('statusBarBrightness') && !named.containsKey('statusBarIconBrightness') && !named.containsKey('systemNavigationBarIconBrightness')) {
+          final systemNavigationBarColor = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarColor', 'copyWith');
+          final systemNavigationBarDividerColor = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarDividerColor', 'copyWith');
+          final statusBarColor = D4.getRequiredNamedArg<dynamic>(named, 'statusBarColor', 'copyWith');
+          final statusBarBrightness = D4.getRequiredNamedArg<dynamic>(named, 'statusBarBrightness', 'copyWith');
+          return t.copyWith(systemNavigationBarContrastEnforced: systemNavigationBarContrastEnforced, systemStatusBarContrastEnforced: systemStatusBarContrastEnforced, systemNavigationBarColor: systemNavigationBarColor, systemNavigationBarDividerColor: systemNavigationBarDividerColor, statusBarColor: statusBarColor, statusBarBrightness: statusBarBrightness);
+        }
+        if (!named.containsKey('systemNavigationBarColor') && !named.containsKey('systemNavigationBarDividerColor') && !named.containsKey('statusBarColor') && !named.containsKey('statusBarBrightness') && named.containsKey('statusBarIconBrightness') && !named.containsKey('systemNavigationBarIconBrightness')) {
+          final statusBarIconBrightness = D4.getRequiredNamedArg<dynamic>(named, 'statusBarIconBrightness', 'copyWith');
+          return t.copyWith(systemNavigationBarContrastEnforced: systemNavigationBarContrastEnforced, systemStatusBarContrastEnforced: systemStatusBarContrastEnforced, statusBarIconBrightness: statusBarIconBrightness);
+        }
+        if (named.containsKey('systemNavigationBarColor') && !named.containsKey('systemNavigationBarDividerColor') && !named.containsKey('statusBarColor') && !named.containsKey('statusBarBrightness') && named.containsKey('statusBarIconBrightness') && !named.containsKey('systemNavigationBarIconBrightness')) {
+          final systemNavigationBarColor = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarColor', 'copyWith');
+          final statusBarIconBrightness = D4.getRequiredNamedArg<dynamic>(named, 'statusBarIconBrightness', 'copyWith');
+          return t.copyWith(systemNavigationBarContrastEnforced: systemNavigationBarContrastEnforced, systemStatusBarContrastEnforced: systemStatusBarContrastEnforced, systemNavigationBarColor: systemNavigationBarColor, statusBarIconBrightness: statusBarIconBrightness);
+        }
+        if (!named.containsKey('systemNavigationBarColor') && named.containsKey('systemNavigationBarDividerColor') && !named.containsKey('statusBarColor') && !named.containsKey('statusBarBrightness') && named.containsKey('statusBarIconBrightness') && !named.containsKey('systemNavigationBarIconBrightness')) {
+          final systemNavigationBarDividerColor = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarDividerColor', 'copyWith');
+          final statusBarIconBrightness = D4.getRequiredNamedArg<dynamic>(named, 'statusBarIconBrightness', 'copyWith');
+          return t.copyWith(systemNavigationBarContrastEnforced: systemNavigationBarContrastEnforced, systemStatusBarContrastEnforced: systemStatusBarContrastEnforced, systemNavigationBarDividerColor: systemNavigationBarDividerColor, statusBarIconBrightness: statusBarIconBrightness);
+        }
+        if (named.containsKey('systemNavigationBarColor') && named.containsKey('systemNavigationBarDividerColor') && !named.containsKey('statusBarColor') && !named.containsKey('statusBarBrightness') && named.containsKey('statusBarIconBrightness') && !named.containsKey('systemNavigationBarIconBrightness')) {
+          final systemNavigationBarColor = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarColor', 'copyWith');
+          final systemNavigationBarDividerColor = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarDividerColor', 'copyWith');
+          final statusBarIconBrightness = D4.getRequiredNamedArg<dynamic>(named, 'statusBarIconBrightness', 'copyWith');
+          return t.copyWith(systemNavigationBarContrastEnforced: systemNavigationBarContrastEnforced, systemStatusBarContrastEnforced: systemStatusBarContrastEnforced, systemNavigationBarColor: systemNavigationBarColor, systemNavigationBarDividerColor: systemNavigationBarDividerColor, statusBarIconBrightness: statusBarIconBrightness);
+        }
+        if (!named.containsKey('systemNavigationBarColor') && !named.containsKey('systemNavigationBarDividerColor') && named.containsKey('statusBarColor') && !named.containsKey('statusBarBrightness') && named.containsKey('statusBarIconBrightness') && !named.containsKey('systemNavigationBarIconBrightness')) {
+          final statusBarColor = D4.getRequiredNamedArg<dynamic>(named, 'statusBarColor', 'copyWith');
+          final statusBarIconBrightness = D4.getRequiredNamedArg<dynamic>(named, 'statusBarIconBrightness', 'copyWith');
+          return t.copyWith(systemNavigationBarContrastEnforced: systemNavigationBarContrastEnforced, systemStatusBarContrastEnforced: systemStatusBarContrastEnforced, statusBarColor: statusBarColor, statusBarIconBrightness: statusBarIconBrightness);
+        }
+        if (named.containsKey('systemNavigationBarColor') && !named.containsKey('systemNavigationBarDividerColor') && named.containsKey('statusBarColor') && !named.containsKey('statusBarBrightness') && named.containsKey('statusBarIconBrightness') && !named.containsKey('systemNavigationBarIconBrightness')) {
+          final systemNavigationBarColor = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarColor', 'copyWith');
+          final statusBarColor = D4.getRequiredNamedArg<dynamic>(named, 'statusBarColor', 'copyWith');
+          final statusBarIconBrightness = D4.getRequiredNamedArg<dynamic>(named, 'statusBarIconBrightness', 'copyWith');
+          return t.copyWith(systemNavigationBarContrastEnforced: systemNavigationBarContrastEnforced, systemStatusBarContrastEnforced: systemStatusBarContrastEnforced, systemNavigationBarColor: systemNavigationBarColor, statusBarColor: statusBarColor, statusBarIconBrightness: statusBarIconBrightness);
+        }
+        if (!named.containsKey('systemNavigationBarColor') && named.containsKey('systemNavigationBarDividerColor') && named.containsKey('statusBarColor') && !named.containsKey('statusBarBrightness') && named.containsKey('statusBarIconBrightness') && !named.containsKey('systemNavigationBarIconBrightness')) {
+          final systemNavigationBarDividerColor = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarDividerColor', 'copyWith');
+          final statusBarColor = D4.getRequiredNamedArg<dynamic>(named, 'statusBarColor', 'copyWith');
+          final statusBarIconBrightness = D4.getRequiredNamedArg<dynamic>(named, 'statusBarIconBrightness', 'copyWith');
+          return t.copyWith(systemNavigationBarContrastEnforced: systemNavigationBarContrastEnforced, systemStatusBarContrastEnforced: systemStatusBarContrastEnforced, systemNavigationBarDividerColor: systemNavigationBarDividerColor, statusBarColor: statusBarColor, statusBarIconBrightness: statusBarIconBrightness);
+        }
+        if (named.containsKey('systemNavigationBarColor') && named.containsKey('systemNavigationBarDividerColor') && named.containsKey('statusBarColor') && !named.containsKey('statusBarBrightness') && named.containsKey('statusBarIconBrightness') && !named.containsKey('systemNavigationBarIconBrightness')) {
+          final systemNavigationBarColor = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarColor', 'copyWith');
+          final systemNavigationBarDividerColor = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarDividerColor', 'copyWith');
+          final statusBarColor = D4.getRequiredNamedArg<dynamic>(named, 'statusBarColor', 'copyWith');
+          final statusBarIconBrightness = D4.getRequiredNamedArg<dynamic>(named, 'statusBarIconBrightness', 'copyWith');
+          return t.copyWith(systemNavigationBarContrastEnforced: systemNavigationBarContrastEnforced, systemStatusBarContrastEnforced: systemStatusBarContrastEnforced, systemNavigationBarColor: systemNavigationBarColor, systemNavigationBarDividerColor: systemNavigationBarDividerColor, statusBarColor: statusBarColor, statusBarIconBrightness: statusBarIconBrightness);
+        }
+        if (!named.containsKey('systemNavigationBarColor') && !named.containsKey('systemNavigationBarDividerColor') && !named.containsKey('statusBarColor') && named.containsKey('statusBarBrightness') && named.containsKey('statusBarIconBrightness') && !named.containsKey('systemNavigationBarIconBrightness')) {
+          final statusBarBrightness = D4.getRequiredNamedArg<dynamic>(named, 'statusBarBrightness', 'copyWith');
+          final statusBarIconBrightness = D4.getRequiredNamedArg<dynamic>(named, 'statusBarIconBrightness', 'copyWith');
+          return t.copyWith(systemNavigationBarContrastEnforced: systemNavigationBarContrastEnforced, systemStatusBarContrastEnforced: systemStatusBarContrastEnforced, statusBarBrightness: statusBarBrightness, statusBarIconBrightness: statusBarIconBrightness);
+        }
+        if (named.containsKey('systemNavigationBarColor') && !named.containsKey('systemNavigationBarDividerColor') && !named.containsKey('statusBarColor') && named.containsKey('statusBarBrightness') && named.containsKey('statusBarIconBrightness') && !named.containsKey('systemNavigationBarIconBrightness')) {
+          final systemNavigationBarColor = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarColor', 'copyWith');
+          final statusBarBrightness = D4.getRequiredNamedArg<dynamic>(named, 'statusBarBrightness', 'copyWith');
+          final statusBarIconBrightness = D4.getRequiredNamedArg<dynamic>(named, 'statusBarIconBrightness', 'copyWith');
+          return t.copyWith(systemNavigationBarContrastEnforced: systemNavigationBarContrastEnforced, systemStatusBarContrastEnforced: systemStatusBarContrastEnforced, systemNavigationBarColor: systemNavigationBarColor, statusBarBrightness: statusBarBrightness, statusBarIconBrightness: statusBarIconBrightness);
+        }
+        if (!named.containsKey('systemNavigationBarColor') && named.containsKey('systemNavigationBarDividerColor') && !named.containsKey('statusBarColor') && named.containsKey('statusBarBrightness') && named.containsKey('statusBarIconBrightness') && !named.containsKey('systemNavigationBarIconBrightness')) {
+          final systemNavigationBarDividerColor = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarDividerColor', 'copyWith');
+          final statusBarBrightness = D4.getRequiredNamedArg<dynamic>(named, 'statusBarBrightness', 'copyWith');
+          final statusBarIconBrightness = D4.getRequiredNamedArg<dynamic>(named, 'statusBarIconBrightness', 'copyWith');
+          return t.copyWith(systemNavigationBarContrastEnforced: systemNavigationBarContrastEnforced, systemStatusBarContrastEnforced: systemStatusBarContrastEnforced, systemNavigationBarDividerColor: systemNavigationBarDividerColor, statusBarBrightness: statusBarBrightness, statusBarIconBrightness: statusBarIconBrightness);
+        }
+        if (named.containsKey('systemNavigationBarColor') && named.containsKey('systemNavigationBarDividerColor') && !named.containsKey('statusBarColor') && named.containsKey('statusBarBrightness') && named.containsKey('statusBarIconBrightness') && !named.containsKey('systemNavigationBarIconBrightness')) {
+          final systemNavigationBarColor = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarColor', 'copyWith');
+          final systemNavigationBarDividerColor = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarDividerColor', 'copyWith');
+          final statusBarBrightness = D4.getRequiredNamedArg<dynamic>(named, 'statusBarBrightness', 'copyWith');
+          final statusBarIconBrightness = D4.getRequiredNamedArg<dynamic>(named, 'statusBarIconBrightness', 'copyWith');
+          return t.copyWith(systemNavigationBarContrastEnforced: systemNavigationBarContrastEnforced, systemStatusBarContrastEnforced: systemStatusBarContrastEnforced, systemNavigationBarColor: systemNavigationBarColor, systemNavigationBarDividerColor: systemNavigationBarDividerColor, statusBarBrightness: statusBarBrightness, statusBarIconBrightness: statusBarIconBrightness);
+        }
+        if (!named.containsKey('systemNavigationBarColor') && !named.containsKey('systemNavigationBarDividerColor') && named.containsKey('statusBarColor') && named.containsKey('statusBarBrightness') && named.containsKey('statusBarIconBrightness') && !named.containsKey('systemNavigationBarIconBrightness')) {
+          final statusBarColor = D4.getRequiredNamedArg<dynamic>(named, 'statusBarColor', 'copyWith');
+          final statusBarBrightness = D4.getRequiredNamedArg<dynamic>(named, 'statusBarBrightness', 'copyWith');
+          final statusBarIconBrightness = D4.getRequiredNamedArg<dynamic>(named, 'statusBarIconBrightness', 'copyWith');
+          return t.copyWith(systemNavigationBarContrastEnforced: systemNavigationBarContrastEnforced, systemStatusBarContrastEnforced: systemStatusBarContrastEnforced, statusBarColor: statusBarColor, statusBarBrightness: statusBarBrightness, statusBarIconBrightness: statusBarIconBrightness);
+        }
+        if (named.containsKey('systemNavigationBarColor') && !named.containsKey('systemNavigationBarDividerColor') && named.containsKey('statusBarColor') && named.containsKey('statusBarBrightness') && named.containsKey('statusBarIconBrightness') && !named.containsKey('systemNavigationBarIconBrightness')) {
+          final systemNavigationBarColor = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarColor', 'copyWith');
+          final statusBarColor = D4.getRequiredNamedArg<dynamic>(named, 'statusBarColor', 'copyWith');
+          final statusBarBrightness = D4.getRequiredNamedArg<dynamic>(named, 'statusBarBrightness', 'copyWith');
+          final statusBarIconBrightness = D4.getRequiredNamedArg<dynamic>(named, 'statusBarIconBrightness', 'copyWith');
+          return t.copyWith(systemNavigationBarContrastEnforced: systemNavigationBarContrastEnforced, systemStatusBarContrastEnforced: systemStatusBarContrastEnforced, systemNavigationBarColor: systemNavigationBarColor, statusBarColor: statusBarColor, statusBarBrightness: statusBarBrightness, statusBarIconBrightness: statusBarIconBrightness);
+        }
+        if (!named.containsKey('systemNavigationBarColor') && named.containsKey('systemNavigationBarDividerColor') && named.containsKey('statusBarColor') && named.containsKey('statusBarBrightness') && named.containsKey('statusBarIconBrightness') && !named.containsKey('systemNavigationBarIconBrightness')) {
+          final systemNavigationBarDividerColor = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarDividerColor', 'copyWith');
+          final statusBarColor = D4.getRequiredNamedArg<dynamic>(named, 'statusBarColor', 'copyWith');
+          final statusBarBrightness = D4.getRequiredNamedArg<dynamic>(named, 'statusBarBrightness', 'copyWith');
+          final statusBarIconBrightness = D4.getRequiredNamedArg<dynamic>(named, 'statusBarIconBrightness', 'copyWith');
+          return t.copyWith(systemNavigationBarContrastEnforced: systemNavigationBarContrastEnforced, systemStatusBarContrastEnforced: systemStatusBarContrastEnforced, systemNavigationBarDividerColor: systemNavigationBarDividerColor, statusBarColor: statusBarColor, statusBarBrightness: statusBarBrightness, statusBarIconBrightness: statusBarIconBrightness);
+        }
+        if (named.containsKey('systemNavigationBarColor') && named.containsKey('systemNavigationBarDividerColor') && named.containsKey('statusBarColor') && named.containsKey('statusBarBrightness') && named.containsKey('statusBarIconBrightness') && !named.containsKey('systemNavigationBarIconBrightness')) {
+          final systemNavigationBarColor = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarColor', 'copyWith');
+          final systemNavigationBarDividerColor = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarDividerColor', 'copyWith');
+          final statusBarColor = D4.getRequiredNamedArg<dynamic>(named, 'statusBarColor', 'copyWith');
+          final statusBarBrightness = D4.getRequiredNamedArg<dynamic>(named, 'statusBarBrightness', 'copyWith');
+          final statusBarIconBrightness = D4.getRequiredNamedArg<dynamic>(named, 'statusBarIconBrightness', 'copyWith');
+          return t.copyWith(systemNavigationBarContrastEnforced: systemNavigationBarContrastEnforced, systemStatusBarContrastEnforced: systemStatusBarContrastEnforced, systemNavigationBarColor: systemNavigationBarColor, systemNavigationBarDividerColor: systemNavigationBarDividerColor, statusBarColor: statusBarColor, statusBarBrightness: statusBarBrightness, statusBarIconBrightness: statusBarIconBrightness);
+        }
+        if (!named.containsKey('systemNavigationBarColor') && !named.containsKey('systemNavigationBarDividerColor') && !named.containsKey('statusBarColor') && !named.containsKey('statusBarBrightness') && !named.containsKey('statusBarIconBrightness') && named.containsKey('systemNavigationBarIconBrightness')) {
+          final systemNavigationBarIconBrightness = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarIconBrightness', 'copyWith');
+          return t.copyWith(systemNavigationBarContrastEnforced: systemNavigationBarContrastEnforced, systemStatusBarContrastEnforced: systemStatusBarContrastEnforced, systemNavigationBarIconBrightness: systemNavigationBarIconBrightness);
+        }
+        if (named.containsKey('systemNavigationBarColor') && !named.containsKey('systemNavigationBarDividerColor') && !named.containsKey('statusBarColor') && !named.containsKey('statusBarBrightness') && !named.containsKey('statusBarIconBrightness') && named.containsKey('systemNavigationBarIconBrightness')) {
+          final systemNavigationBarColor = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarColor', 'copyWith');
+          final systemNavigationBarIconBrightness = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarIconBrightness', 'copyWith');
+          return t.copyWith(systemNavigationBarContrastEnforced: systemNavigationBarContrastEnforced, systemStatusBarContrastEnforced: systemStatusBarContrastEnforced, systemNavigationBarColor: systemNavigationBarColor, systemNavigationBarIconBrightness: systemNavigationBarIconBrightness);
+        }
+        if (!named.containsKey('systemNavigationBarColor') && named.containsKey('systemNavigationBarDividerColor') && !named.containsKey('statusBarColor') && !named.containsKey('statusBarBrightness') && !named.containsKey('statusBarIconBrightness') && named.containsKey('systemNavigationBarIconBrightness')) {
+          final systemNavigationBarDividerColor = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarDividerColor', 'copyWith');
+          final systemNavigationBarIconBrightness = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarIconBrightness', 'copyWith');
+          return t.copyWith(systemNavigationBarContrastEnforced: systemNavigationBarContrastEnforced, systemStatusBarContrastEnforced: systemStatusBarContrastEnforced, systemNavigationBarDividerColor: systemNavigationBarDividerColor, systemNavigationBarIconBrightness: systemNavigationBarIconBrightness);
+        }
+        if (named.containsKey('systemNavigationBarColor') && named.containsKey('systemNavigationBarDividerColor') && !named.containsKey('statusBarColor') && !named.containsKey('statusBarBrightness') && !named.containsKey('statusBarIconBrightness') && named.containsKey('systemNavigationBarIconBrightness')) {
+          final systemNavigationBarColor = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarColor', 'copyWith');
+          final systemNavigationBarDividerColor = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarDividerColor', 'copyWith');
+          final systemNavigationBarIconBrightness = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarIconBrightness', 'copyWith');
+          return t.copyWith(systemNavigationBarContrastEnforced: systemNavigationBarContrastEnforced, systemStatusBarContrastEnforced: systemStatusBarContrastEnforced, systemNavigationBarColor: systemNavigationBarColor, systemNavigationBarDividerColor: systemNavigationBarDividerColor, systemNavigationBarIconBrightness: systemNavigationBarIconBrightness);
+        }
+        if (!named.containsKey('systemNavigationBarColor') && !named.containsKey('systemNavigationBarDividerColor') && named.containsKey('statusBarColor') && !named.containsKey('statusBarBrightness') && !named.containsKey('statusBarIconBrightness') && named.containsKey('systemNavigationBarIconBrightness')) {
+          final statusBarColor = D4.getRequiredNamedArg<dynamic>(named, 'statusBarColor', 'copyWith');
+          final systemNavigationBarIconBrightness = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarIconBrightness', 'copyWith');
+          return t.copyWith(systemNavigationBarContrastEnforced: systemNavigationBarContrastEnforced, systemStatusBarContrastEnforced: systemStatusBarContrastEnforced, statusBarColor: statusBarColor, systemNavigationBarIconBrightness: systemNavigationBarIconBrightness);
+        }
+        if (named.containsKey('systemNavigationBarColor') && !named.containsKey('systemNavigationBarDividerColor') && named.containsKey('statusBarColor') && !named.containsKey('statusBarBrightness') && !named.containsKey('statusBarIconBrightness') && named.containsKey('systemNavigationBarIconBrightness')) {
+          final systemNavigationBarColor = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarColor', 'copyWith');
+          final statusBarColor = D4.getRequiredNamedArg<dynamic>(named, 'statusBarColor', 'copyWith');
+          final systemNavigationBarIconBrightness = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarIconBrightness', 'copyWith');
+          return t.copyWith(systemNavigationBarContrastEnforced: systemNavigationBarContrastEnforced, systemStatusBarContrastEnforced: systemStatusBarContrastEnforced, systemNavigationBarColor: systemNavigationBarColor, statusBarColor: statusBarColor, systemNavigationBarIconBrightness: systemNavigationBarIconBrightness);
+        }
+        if (!named.containsKey('systemNavigationBarColor') && named.containsKey('systemNavigationBarDividerColor') && named.containsKey('statusBarColor') && !named.containsKey('statusBarBrightness') && !named.containsKey('statusBarIconBrightness') && named.containsKey('systemNavigationBarIconBrightness')) {
+          final systemNavigationBarDividerColor = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarDividerColor', 'copyWith');
+          final statusBarColor = D4.getRequiredNamedArg<dynamic>(named, 'statusBarColor', 'copyWith');
+          final systemNavigationBarIconBrightness = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarIconBrightness', 'copyWith');
+          return t.copyWith(systemNavigationBarContrastEnforced: systemNavigationBarContrastEnforced, systemStatusBarContrastEnforced: systemStatusBarContrastEnforced, systemNavigationBarDividerColor: systemNavigationBarDividerColor, statusBarColor: statusBarColor, systemNavigationBarIconBrightness: systemNavigationBarIconBrightness);
+        }
+        if (named.containsKey('systemNavigationBarColor') && named.containsKey('systemNavigationBarDividerColor') && named.containsKey('statusBarColor') && !named.containsKey('statusBarBrightness') && !named.containsKey('statusBarIconBrightness') && named.containsKey('systemNavigationBarIconBrightness')) {
+          final systemNavigationBarColor = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarColor', 'copyWith');
+          final systemNavigationBarDividerColor = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarDividerColor', 'copyWith');
+          final statusBarColor = D4.getRequiredNamedArg<dynamic>(named, 'statusBarColor', 'copyWith');
+          final systemNavigationBarIconBrightness = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarIconBrightness', 'copyWith');
+          return t.copyWith(systemNavigationBarContrastEnforced: systemNavigationBarContrastEnforced, systemStatusBarContrastEnforced: systemStatusBarContrastEnforced, systemNavigationBarColor: systemNavigationBarColor, systemNavigationBarDividerColor: systemNavigationBarDividerColor, statusBarColor: statusBarColor, systemNavigationBarIconBrightness: systemNavigationBarIconBrightness);
+        }
+        if (!named.containsKey('systemNavigationBarColor') && !named.containsKey('systemNavigationBarDividerColor') && !named.containsKey('statusBarColor') && named.containsKey('statusBarBrightness') && !named.containsKey('statusBarIconBrightness') && named.containsKey('systemNavigationBarIconBrightness')) {
+          final statusBarBrightness = D4.getRequiredNamedArg<dynamic>(named, 'statusBarBrightness', 'copyWith');
+          final systemNavigationBarIconBrightness = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarIconBrightness', 'copyWith');
+          return t.copyWith(systemNavigationBarContrastEnforced: systemNavigationBarContrastEnforced, systemStatusBarContrastEnforced: systemStatusBarContrastEnforced, statusBarBrightness: statusBarBrightness, systemNavigationBarIconBrightness: systemNavigationBarIconBrightness);
+        }
+        if (named.containsKey('systemNavigationBarColor') && !named.containsKey('systemNavigationBarDividerColor') && !named.containsKey('statusBarColor') && named.containsKey('statusBarBrightness') && !named.containsKey('statusBarIconBrightness') && named.containsKey('systemNavigationBarIconBrightness')) {
+          final systemNavigationBarColor = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarColor', 'copyWith');
+          final statusBarBrightness = D4.getRequiredNamedArg<dynamic>(named, 'statusBarBrightness', 'copyWith');
+          final systemNavigationBarIconBrightness = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarIconBrightness', 'copyWith');
+          return t.copyWith(systemNavigationBarContrastEnforced: systemNavigationBarContrastEnforced, systemStatusBarContrastEnforced: systemStatusBarContrastEnforced, systemNavigationBarColor: systemNavigationBarColor, statusBarBrightness: statusBarBrightness, systemNavigationBarIconBrightness: systemNavigationBarIconBrightness);
+        }
+        if (!named.containsKey('systemNavigationBarColor') && named.containsKey('systemNavigationBarDividerColor') && !named.containsKey('statusBarColor') && named.containsKey('statusBarBrightness') && !named.containsKey('statusBarIconBrightness') && named.containsKey('systemNavigationBarIconBrightness')) {
+          final systemNavigationBarDividerColor = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarDividerColor', 'copyWith');
+          final statusBarBrightness = D4.getRequiredNamedArg<dynamic>(named, 'statusBarBrightness', 'copyWith');
+          final systemNavigationBarIconBrightness = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarIconBrightness', 'copyWith');
+          return t.copyWith(systemNavigationBarContrastEnforced: systemNavigationBarContrastEnforced, systemStatusBarContrastEnforced: systemStatusBarContrastEnforced, systemNavigationBarDividerColor: systemNavigationBarDividerColor, statusBarBrightness: statusBarBrightness, systemNavigationBarIconBrightness: systemNavigationBarIconBrightness);
+        }
+        if (named.containsKey('systemNavigationBarColor') && named.containsKey('systemNavigationBarDividerColor') && !named.containsKey('statusBarColor') && named.containsKey('statusBarBrightness') && !named.containsKey('statusBarIconBrightness') && named.containsKey('systemNavigationBarIconBrightness')) {
+          final systemNavigationBarColor = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarColor', 'copyWith');
+          final systemNavigationBarDividerColor = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarDividerColor', 'copyWith');
+          final statusBarBrightness = D4.getRequiredNamedArg<dynamic>(named, 'statusBarBrightness', 'copyWith');
+          final systemNavigationBarIconBrightness = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarIconBrightness', 'copyWith');
+          return t.copyWith(systemNavigationBarContrastEnforced: systemNavigationBarContrastEnforced, systemStatusBarContrastEnforced: systemStatusBarContrastEnforced, systemNavigationBarColor: systemNavigationBarColor, systemNavigationBarDividerColor: systemNavigationBarDividerColor, statusBarBrightness: statusBarBrightness, systemNavigationBarIconBrightness: systemNavigationBarIconBrightness);
+        }
+        if (!named.containsKey('systemNavigationBarColor') && !named.containsKey('systemNavigationBarDividerColor') && named.containsKey('statusBarColor') && named.containsKey('statusBarBrightness') && !named.containsKey('statusBarIconBrightness') && named.containsKey('systemNavigationBarIconBrightness')) {
+          final statusBarColor = D4.getRequiredNamedArg<dynamic>(named, 'statusBarColor', 'copyWith');
+          final statusBarBrightness = D4.getRequiredNamedArg<dynamic>(named, 'statusBarBrightness', 'copyWith');
+          final systemNavigationBarIconBrightness = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarIconBrightness', 'copyWith');
+          return t.copyWith(systemNavigationBarContrastEnforced: systemNavigationBarContrastEnforced, systemStatusBarContrastEnforced: systemStatusBarContrastEnforced, statusBarColor: statusBarColor, statusBarBrightness: statusBarBrightness, systemNavigationBarIconBrightness: systemNavigationBarIconBrightness);
+        }
+        if (named.containsKey('systemNavigationBarColor') && !named.containsKey('systemNavigationBarDividerColor') && named.containsKey('statusBarColor') && named.containsKey('statusBarBrightness') && !named.containsKey('statusBarIconBrightness') && named.containsKey('systemNavigationBarIconBrightness')) {
+          final systemNavigationBarColor = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarColor', 'copyWith');
+          final statusBarColor = D4.getRequiredNamedArg<dynamic>(named, 'statusBarColor', 'copyWith');
+          final statusBarBrightness = D4.getRequiredNamedArg<dynamic>(named, 'statusBarBrightness', 'copyWith');
+          final systemNavigationBarIconBrightness = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarIconBrightness', 'copyWith');
+          return t.copyWith(systemNavigationBarContrastEnforced: systemNavigationBarContrastEnforced, systemStatusBarContrastEnforced: systemStatusBarContrastEnforced, systemNavigationBarColor: systemNavigationBarColor, statusBarColor: statusBarColor, statusBarBrightness: statusBarBrightness, systemNavigationBarIconBrightness: systemNavigationBarIconBrightness);
+        }
+        if (!named.containsKey('systemNavigationBarColor') && named.containsKey('systemNavigationBarDividerColor') && named.containsKey('statusBarColor') && named.containsKey('statusBarBrightness') && !named.containsKey('statusBarIconBrightness') && named.containsKey('systemNavigationBarIconBrightness')) {
+          final systemNavigationBarDividerColor = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarDividerColor', 'copyWith');
+          final statusBarColor = D4.getRequiredNamedArg<dynamic>(named, 'statusBarColor', 'copyWith');
+          final statusBarBrightness = D4.getRequiredNamedArg<dynamic>(named, 'statusBarBrightness', 'copyWith');
+          final systemNavigationBarIconBrightness = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarIconBrightness', 'copyWith');
+          return t.copyWith(systemNavigationBarContrastEnforced: systemNavigationBarContrastEnforced, systemStatusBarContrastEnforced: systemStatusBarContrastEnforced, systemNavigationBarDividerColor: systemNavigationBarDividerColor, statusBarColor: statusBarColor, statusBarBrightness: statusBarBrightness, systemNavigationBarIconBrightness: systemNavigationBarIconBrightness);
+        }
+        if (named.containsKey('systemNavigationBarColor') && named.containsKey('systemNavigationBarDividerColor') && named.containsKey('statusBarColor') && named.containsKey('statusBarBrightness') && !named.containsKey('statusBarIconBrightness') && named.containsKey('systemNavigationBarIconBrightness')) {
+          final systemNavigationBarColor = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarColor', 'copyWith');
+          final systemNavigationBarDividerColor = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarDividerColor', 'copyWith');
+          final statusBarColor = D4.getRequiredNamedArg<dynamic>(named, 'statusBarColor', 'copyWith');
+          final statusBarBrightness = D4.getRequiredNamedArg<dynamic>(named, 'statusBarBrightness', 'copyWith');
+          final systemNavigationBarIconBrightness = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarIconBrightness', 'copyWith');
+          return t.copyWith(systemNavigationBarContrastEnforced: systemNavigationBarContrastEnforced, systemStatusBarContrastEnforced: systemStatusBarContrastEnforced, systemNavigationBarColor: systemNavigationBarColor, systemNavigationBarDividerColor: systemNavigationBarDividerColor, statusBarColor: statusBarColor, statusBarBrightness: statusBarBrightness, systemNavigationBarIconBrightness: systemNavigationBarIconBrightness);
+        }
+        if (!named.containsKey('systemNavigationBarColor') && !named.containsKey('systemNavigationBarDividerColor') && !named.containsKey('statusBarColor') && !named.containsKey('statusBarBrightness') && named.containsKey('statusBarIconBrightness') && named.containsKey('systemNavigationBarIconBrightness')) {
+          final statusBarIconBrightness = D4.getRequiredNamedArg<dynamic>(named, 'statusBarIconBrightness', 'copyWith');
+          final systemNavigationBarIconBrightness = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarIconBrightness', 'copyWith');
+          return t.copyWith(systemNavigationBarContrastEnforced: systemNavigationBarContrastEnforced, systemStatusBarContrastEnforced: systemStatusBarContrastEnforced, statusBarIconBrightness: statusBarIconBrightness, systemNavigationBarIconBrightness: systemNavigationBarIconBrightness);
+        }
+        if (named.containsKey('systemNavigationBarColor') && !named.containsKey('systemNavigationBarDividerColor') && !named.containsKey('statusBarColor') && !named.containsKey('statusBarBrightness') && named.containsKey('statusBarIconBrightness') && named.containsKey('systemNavigationBarIconBrightness')) {
+          final systemNavigationBarColor = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarColor', 'copyWith');
+          final statusBarIconBrightness = D4.getRequiredNamedArg<dynamic>(named, 'statusBarIconBrightness', 'copyWith');
+          final systemNavigationBarIconBrightness = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarIconBrightness', 'copyWith');
+          return t.copyWith(systemNavigationBarContrastEnforced: systemNavigationBarContrastEnforced, systemStatusBarContrastEnforced: systemStatusBarContrastEnforced, systemNavigationBarColor: systemNavigationBarColor, statusBarIconBrightness: statusBarIconBrightness, systemNavigationBarIconBrightness: systemNavigationBarIconBrightness);
+        }
+        if (!named.containsKey('systemNavigationBarColor') && named.containsKey('systemNavigationBarDividerColor') && !named.containsKey('statusBarColor') && !named.containsKey('statusBarBrightness') && named.containsKey('statusBarIconBrightness') && named.containsKey('systemNavigationBarIconBrightness')) {
+          final systemNavigationBarDividerColor = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarDividerColor', 'copyWith');
+          final statusBarIconBrightness = D4.getRequiredNamedArg<dynamic>(named, 'statusBarIconBrightness', 'copyWith');
+          final systemNavigationBarIconBrightness = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarIconBrightness', 'copyWith');
+          return t.copyWith(systemNavigationBarContrastEnforced: systemNavigationBarContrastEnforced, systemStatusBarContrastEnforced: systemStatusBarContrastEnforced, systemNavigationBarDividerColor: systemNavigationBarDividerColor, statusBarIconBrightness: statusBarIconBrightness, systemNavigationBarIconBrightness: systemNavigationBarIconBrightness);
+        }
+        if (named.containsKey('systemNavigationBarColor') && named.containsKey('systemNavigationBarDividerColor') && !named.containsKey('statusBarColor') && !named.containsKey('statusBarBrightness') && named.containsKey('statusBarIconBrightness') && named.containsKey('systemNavigationBarIconBrightness')) {
+          final systemNavigationBarColor = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarColor', 'copyWith');
+          final systemNavigationBarDividerColor = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarDividerColor', 'copyWith');
+          final statusBarIconBrightness = D4.getRequiredNamedArg<dynamic>(named, 'statusBarIconBrightness', 'copyWith');
+          final systemNavigationBarIconBrightness = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarIconBrightness', 'copyWith');
+          return t.copyWith(systemNavigationBarContrastEnforced: systemNavigationBarContrastEnforced, systemStatusBarContrastEnforced: systemStatusBarContrastEnforced, systemNavigationBarColor: systemNavigationBarColor, systemNavigationBarDividerColor: systemNavigationBarDividerColor, statusBarIconBrightness: statusBarIconBrightness, systemNavigationBarIconBrightness: systemNavigationBarIconBrightness);
+        }
+        if (!named.containsKey('systemNavigationBarColor') && !named.containsKey('systemNavigationBarDividerColor') && named.containsKey('statusBarColor') && !named.containsKey('statusBarBrightness') && named.containsKey('statusBarIconBrightness') && named.containsKey('systemNavigationBarIconBrightness')) {
+          final statusBarColor = D4.getRequiredNamedArg<dynamic>(named, 'statusBarColor', 'copyWith');
+          final statusBarIconBrightness = D4.getRequiredNamedArg<dynamic>(named, 'statusBarIconBrightness', 'copyWith');
+          final systemNavigationBarIconBrightness = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarIconBrightness', 'copyWith');
+          return t.copyWith(systemNavigationBarContrastEnforced: systemNavigationBarContrastEnforced, systemStatusBarContrastEnforced: systemStatusBarContrastEnforced, statusBarColor: statusBarColor, statusBarIconBrightness: statusBarIconBrightness, systemNavigationBarIconBrightness: systemNavigationBarIconBrightness);
+        }
+        if (named.containsKey('systemNavigationBarColor') && !named.containsKey('systemNavigationBarDividerColor') && named.containsKey('statusBarColor') && !named.containsKey('statusBarBrightness') && named.containsKey('statusBarIconBrightness') && named.containsKey('systemNavigationBarIconBrightness')) {
+          final systemNavigationBarColor = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarColor', 'copyWith');
+          final statusBarColor = D4.getRequiredNamedArg<dynamic>(named, 'statusBarColor', 'copyWith');
+          final statusBarIconBrightness = D4.getRequiredNamedArg<dynamic>(named, 'statusBarIconBrightness', 'copyWith');
+          final systemNavigationBarIconBrightness = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarIconBrightness', 'copyWith');
+          return t.copyWith(systemNavigationBarContrastEnforced: systemNavigationBarContrastEnforced, systemStatusBarContrastEnforced: systemStatusBarContrastEnforced, systemNavigationBarColor: systemNavigationBarColor, statusBarColor: statusBarColor, statusBarIconBrightness: statusBarIconBrightness, systemNavigationBarIconBrightness: systemNavigationBarIconBrightness);
+        }
+        if (!named.containsKey('systemNavigationBarColor') && named.containsKey('systemNavigationBarDividerColor') && named.containsKey('statusBarColor') && !named.containsKey('statusBarBrightness') && named.containsKey('statusBarIconBrightness') && named.containsKey('systemNavigationBarIconBrightness')) {
+          final systemNavigationBarDividerColor = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarDividerColor', 'copyWith');
+          final statusBarColor = D4.getRequiredNamedArg<dynamic>(named, 'statusBarColor', 'copyWith');
+          final statusBarIconBrightness = D4.getRequiredNamedArg<dynamic>(named, 'statusBarIconBrightness', 'copyWith');
+          final systemNavigationBarIconBrightness = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarIconBrightness', 'copyWith');
+          return t.copyWith(systemNavigationBarContrastEnforced: systemNavigationBarContrastEnforced, systemStatusBarContrastEnforced: systemStatusBarContrastEnforced, systemNavigationBarDividerColor: systemNavigationBarDividerColor, statusBarColor: statusBarColor, statusBarIconBrightness: statusBarIconBrightness, systemNavigationBarIconBrightness: systemNavigationBarIconBrightness);
+        }
+        if (named.containsKey('systemNavigationBarColor') && named.containsKey('systemNavigationBarDividerColor') && named.containsKey('statusBarColor') && !named.containsKey('statusBarBrightness') && named.containsKey('statusBarIconBrightness') && named.containsKey('systemNavigationBarIconBrightness')) {
+          final systemNavigationBarColor = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarColor', 'copyWith');
+          final systemNavigationBarDividerColor = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarDividerColor', 'copyWith');
+          final statusBarColor = D4.getRequiredNamedArg<dynamic>(named, 'statusBarColor', 'copyWith');
+          final statusBarIconBrightness = D4.getRequiredNamedArg<dynamic>(named, 'statusBarIconBrightness', 'copyWith');
+          final systemNavigationBarIconBrightness = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarIconBrightness', 'copyWith');
+          return t.copyWith(systemNavigationBarContrastEnforced: systemNavigationBarContrastEnforced, systemStatusBarContrastEnforced: systemStatusBarContrastEnforced, systemNavigationBarColor: systemNavigationBarColor, systemNavigationBarDividerColor: systemNavigationBarDividerColor, statusBarColor: statusBarColor, statusBarIconBrightness: statusBarIconBrightness, systemNavigationBarIconBrightness: systemNavigationBarIconBrightness);
+        }
+        if (!named.containsKey('systemNavigationBarColor') && !named.containsKey('systemNavigationBarDividerColor') && !named.containsKey('statusBarColor') && named.containsKey('statusBarBrightness') && named.containsKey('statusBarIconBrightness') && named.containsKey('systemNavigationBarIconBrightness')) {
+          final statusBarBrightness = D4.getRequiredNamedArg<dynamic>(named, 'statusBarBrightness', 'copyWith');
+          final statusBarIconBrightness = D4.getRequiredNamedArg<dynamic>(named, 'statusBarIconBrightness', 'copyWith');
+          final systemNavigationBarIconBrightness = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarIconBrightness', 'copyWith');
+          return t.copyWith(systemNavigationBarContrastEnforced: systemNavigationBarContrastEnforced, systemStatusBarContrastEnforced: systemStatusBarContrastEnforced, statusBarBrightness: statusBarBrightness, statusBarIconBrightness: statusBarIconBrightness, systemNavigationBarIconBrightness: systemNavigationBarIconBrightness);
+        }
+        if (named.containsKey('systemNavigationBarColor') && !named.containsKey('systemNavigationBarDividerColor') && !named.containsKey('statusBarColor') && named.containsKey('statusBarBrightness') && named.containsKey('statusBarIconBrightness') && named.containsKey('systemNavigationBarIconBrightness')) {
+          final systemNavigationBarColor = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarColor', 'copyWith');
+          final statusBarBrightness = D4.getRequiredNamedArg<dynamic>(named, 'statusBarBrightness', 'copyWith');
+          final statusBarIconBrightness = D4.getRequiredNamedArg<dynamic>(named, 'statusBarIconBrightness', 'copyWith');
+          final systemNavigationBarIconBrightness = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarIconBrightness', 'copyWith');
+          return t.copyWith(systemNavigationBarContrastEnforced: systemNavigationBarContrastEnforced, systemStatusBarContrastEnforced: systemStatusBarContrastEnforced, systemNavigationBarColor: systemNavigationBarColor, statusBarBrightness: statusBarBrightness, statusBarIconBrightness: statusBarIconBrightness, systemNavigationBarIconBrightness: systemNavigationBarIconBrightness);
+        }
+        if (!named.containsKey('systemNavigationBarColor') && named.containsKey('systemNavigationBarDividerColor') && !named.containsKey('statusBarColor') && named.containsKey('statusBarBrightness') && named.containsKey('statusBarIconBrightness') && named.containsKey('systemNavigationBarIconBrightness')) {
+          final systemNavigationBarDividerColor = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarDividerColor', 'copyWith');
+          final statusBarBrightness = D4.getRequiredNamedArg<dynamic>(named, 'statusBarBrightness', 'copyWith');
+          final statusBarIconBrightness = D4.getRequiredNamedArg<dynamic>(named, 'statusBarIconBrightness', 'copyWith');
+          final systemNavigationBarIconBrightness = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarIconBrightness', 'copyWith');
+          return t.copyWith(systemNavigationBarContrastEnforced: systemNavigationBarContrastEnforced, systemStatusBarContrastEnforced: systemStatusBarContrastEnforced, systemNavigationBarDividerColor: systemNavigationBarDividerColor, statusBarBrightness: statusBarBrightness, statusBarIconBrightness: statusBarIconBrightness, systemNavigationBarIconBrightness: systemNavigationBarIconBrightness);
+        }
+        if (named.containsKey('systemNavigationBarColor') && named.containsKey('systemNavigationBarDividerColor') && !named.containsKey('statusBarColor') && named.containsKey('statusBarBrightness') && named.containsKey('statusBarIconBrightness') && named.containsKey('systemNavigationBarIconBrightness')) {
+          final systemNavigationBarColor = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarColor', 'copyWith');
+          final systemNavigationBarDividerColor = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarDividerColor', 'copyWith');
+          final statusBarBrightness = D4.getRequiredNamedArg<dynamic>(named, 'statusBarBrightness', 'copyWith');
+          final statusBarIconBrightness = D4.getRequiredNamedArg<dynamic>(named, 'statusBarIconBrightness', 'copyWith');
+          final systemNavigationBarIconBrightness = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarIconBrightness', 'copyWith');
+          return t.copyWith(systemNavigationBarContrastEnforced: systemNavigationBarContrastEnforced, systemStatusBarContrastEnforced: systemStatusBarContrastEnforced, systemNavigationBarColor: systemNavigationBarColor, systemNavigationBarDividerColor: systemNavigationBarDividerColor, statusBarBrightness: statusBarBrightness, statusBarIconBrightness: statusBarIconBrightness, systemNavigationBarIconBrightness: systemNavigationBarIconBrightness);
+        }
+        if (!named.containsKey('systemNavigationBarColor') && !named.containsKey('systemNavigationBarDividerColor') && named.containsKey('statusBarColor') && named.containsKey('statusBarBrightness') && named.containsKey('statusBarIconBrightness') && named.containsKey('systemNavigationBarIconBrightness')) {
+          final statusBarColor = D4.getRequiredNamedArg<dynamic>(named, 'statusBarColor', 'copyWith');
+          final statusBarBrightness = D4.getRequiredNamedArg<dynamic>(named, 'statusBarBrightness', 'copyWith');
+          final statusBarIconBrightness = D4.getRequiredNamedArg<dynamic>(named, 'statusBarIconBrightness', 'copyWith');
+          final systemNavigationBarIconBrightness = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarIconBrightness', 'copyWith');
+          return t.copyWith(systemNavigationBarContrastEnforced: systemNavigationBarContrastEnforced, systemStatusBarContrastEnforced: systemStatusBarContrastEnforced, statusBarColor: statusBarColor, statusBarBrightness: statusBarBrightness, statusBarIconBrightness: statusBarIconBrightness, systemNavigationBarIconBrightness: systemNavigationBarIconBrightness);
+        }
+        if (named.containsKey('systemNavigationBarColor') && !named.containsKey('systemNavigationBarDividerColor') && named.containsKey('statusBarColor') && named.containsKey('statusBarBrightness') && named.containsKey('statusBarIconBrightness') && named.containsKey('systemNavigationBarIconBrightness')) {
+          final systemNavigationBarColor = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarColor', 'copyWith');
+          final statusBarColor = D4.getRequiredNamedArg<dynamic>(named, 'statusBarColor', 'copyWith');
+          final statusBarBrightness = D4.getRequiredNamedArg<dynamic>(named, 'statusBarBrightness', 'copyWith');
+          final statusBarIconBrightness = D4.getRequiredNamedArg<dynamic>(named, 'statusBarIconBrightness', 'copyWith');
+          final systemNavigationBarIconBrightness = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarIconBrightness', 'copyWith');
+          return t.copyWith(systemNavigationBarContrastEnforced: systemNavigationBarContrastEnforced, systemStatusBarContrastEnforced: systemStatusBarContrastEnforced, systemNavigationBarColor: systemNavigationBarColor, statusBarColor: statusBarColor, statusBarBrightness: statusBarBrightness, statusBarIconBrightness: statusBarIconBrightness, systemNavigationBarIconBrightness: systemNavigationBarIconBrightness);
+        }
+        if (!named.containsKey('systemNavigationBarColor') && named.containsKey('systemNavigationBarDividerColor') && named.containsKey('statusBarColor') && named.containsKey('statusBarBrightness') && named.containsKey('statusBarIconBrightness') && named.containsKey('systemNavigationBarIconBrightness')) {
+          final systemNavigationBarDividerColor = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarDividerColor', 'copyWith');
+          final statusBarColor = D4.getRequiredNamedArg<dynamic>(named, 'statusBarColor', 'copyWith');
+          final statusBarBrightness = D4.getRequiredNamedArg<dynamic>(named, 'statusBarBrightness', 'copyWith');
+          final statusBarIconBrightness = D4.getRequiredNamedArg<dynamic>(named, 'statusBarIconBrightness', 'copyWith');
+          final systemNavigationBarIconBrightness = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarIconBrightness', 'copyWith');
+          return t.copyWith(systemNavigationBarContrastEnforced: systemNavigationBarContrastEnforced, systemStatusBarContrastEnforced: systemStatusBarContrastEnforced, systemNavigationBarDividerColor: systemNavigationBarDividerColor, statusBarColor: statusBarColor, statusBarBrightness: statusBarBrightness, statusBarIconBrightness: statusBarIconBrightness, systemNavigationBarIconBrightness: systemNavigationBarIconBrightness);
+        }
+        if (named.containsKey('systemNavigationBarColor') && named.containsKey('systemNavigationBarDividerColor') && named.containsKey('statusBarColor') && named.containsKey('statusBarBrightness') && named.containsKey('statusBarIconBrightness') && named.containsKey('systemNavigationBarIconBrightness')) {
+          final systemNavigationBarColor = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarColor', 'copyWith');
+          final systemNavigationBarDividerColor = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarDividerColor', 'copyWith');
+          final statusBarColor = D4.getRequiredNamedArg<dynamic>(named, 'statusBarColor', 'copyWith');
+          final statusBarBrightness = D4.getRequiredNamedArg<dynamic>(named, 'statusBarBrightness', 'copyWith');
+          final statusBarIconBrightness = D4.getRequiredNamedArg<dynamic>(named, 'statusBarIconBrightness', 'copyWith');
+          final systemNavigationBarIconBrightness = D4.getRequiredNamedArg<dynamic>(named, 'systemNavigationBarIconBrightness', 'copyWith');
+          return t.copyWith(systemNavigationBarContrastEnforced: systemNavigationBarContrastEnforced, systemStatusBarContrastEnforced: systemStatusBarContrastEnforced, systemNavigationBarColor: systemNavigationBarColor, systemNavigationBarDividerColor: systemNavigationBarDividerColor, statusBarColor: statusBarColor, statusBarBrightness: statusBarBrightness, statusBarIconBrightness: statusBarIconBrightness, systemNavigationBarIconBrightness: systemNavigationBarIconBrightness);
+        }
+        throw StateError('Unreachable: all named parameter combinations should be covered');
       },
       'debugFillProperties': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_44.SystemUiOverlayStyle>(target, 'SystemUiOverlayStyle');
@@ -11004,23 +11864,23 @@ BridgedClass _createSystemUiOverlayStyleBridge() {
       'dark': (visitor) => $flutter_44.SystemUiOverlayStyle.dark,
     },
     constructorSignatures: {
-      '': 'const SystemUiOverlayStyle({Color? systemNavigationBarColor, Color? systemNavigationBarDividerColor, Brightness? systemNavigationBarIconBrightness, bool? systemNavigationBarContrastEnforced, Color? statusBarColor, Brightness? statusBarBrightness, Brightness? statusBarIconBrightness, bool? systemStatusBarContrastEnforced})',
+      '': 'const SystemUiOverlayStyle({InvalidType systemNavigationBarColor, InvalidType systemNavigationBarDividerColor, InvalidType systemNavigationBarIconBrightness, bool? systemNavigationBarContrastEnforced, InvalidType statusBarColor, InvalidType statusBarBrightness, InvalidType statusBarIconBrightness, bool? systemStatusBarContrastEnforced})',
     },
     methodSignatures: {
-      'copyWith': 'SystemUiOverlayStyle copyWith({Color? systemNavigationBarColor, Color? systemNavigationBarDividerColor, bool? systemNavigationBarContrastEnforced, Color? statusBarColor, Brightness? statusBarBrightness, Brightness? statusBarIconBrightness, bool? systemStatusBarContrastEnforced, Brightness? systemNavigationBarIconBrightness})',
+      'copyWith': 'SystemUiOverlayStyle copyWith({InvalidType systemNavigationBarColor, InvalidType systemNavigationBarDividerColor, bool? systemNavigationBarContrastEnforced, InvalidType statusBarColor, InvalidType statusBarBrightness, InvalidType statusBarIconBrightness, bool? systemStatusBarContrastEnforced, InvalidType systemNavigationBarIconBrightness})',
       'debugFillProperties': 'void debugFillProperties(DiagnosticPropertiesBuilder properties)',
       'toStringShort': 'String toStringShort()',
       'toString': 'String toString({DiagnosticLevel minLevel = DiagnosticLevel.info})',
       'toDiagnosticsNode': 'DiagnosticsNode toDiagnosticsNode({String? name, DiagnosticsTreeStyle? style})',
     },
     getterSignatures: {
-      'systemNavigationBarColor': 'Color? get systemNavigationBarColor',
-      'systemNavigationBarDividerColor': 'Color? get systemNavigationBarDividerColor',
-      'systemNavigationBarIconBrightness': 'Brightness? get systemNavigationBarIconBrightness',
+      'systemNavigationBarColor': 'InvalidType get systemNavigationBarColor',
+      'systemNavigationBarDividerColor': 'InvalidType get systemNavigationBarDividerColor',
+      'systemNavigationBarIconBrightness': 'InvalidType get systemNavigationBarIconBrightness',
       'systemNavigationBarContrastEnforced': 'bool? get systemNavigationBarContrastEnforced',
-      'statusBarColor': 'Color? get statusBarColor',
-      'statusBarBrightness': 'Brightness? get statusBarBrightness',
-      'statusBarIconBrightness': 'Brightness? get statusBarIconBrightness',
+      'statusBarColor': 'InvalidType get statusBarColor',
+      'statusBarBrightness': 'InvalidType get statusBarBrightness',
+      'statusBarIconBrightness': 'InvalidType get statusBarIconBrightness',
       'systemStatusBarContrastEnforced': 'bool? get systemStatusBarContrastEnforced',
       'hashCode': 'int get hashCode',
     },
@@ -11085,7 +11945,7 @@ BridgedClass _createSystemChromeBridge() {
       },
       'handleAppLifecycleStateChanged': (visitor, positional, named, typeArgs) {
         D4.requireMinArgs(positional, 1, 'handleAppLifecycleStateChanged');
-        final state = D4.getRequiredArg<AppLifecycleState>(positional, 0, 'state', 'handleAppLifecycleStateChanged');
+        final state = D4.getRequiredArg<dynamic>(positional, 0, 'state', 'handleAppLifecycleStateChanged');
         return $flutter_44.SystemChrome.handleAppLifecycleStateChanged(state);
       },
     },
@@ -11096,7 +11956,7 @@ BridgedClass _createSystemChromeBridge() {
       'setSystemUIChangeCallback': 'Future<void> setSystemUIChangeCallback(SystemUiChangeCallback? callback)',
       'restoreSystemUIOverlays': 'Future<void> restoreSystemUIOverlays()',
       'setSystemUIOverlayStyle': 'void setSystemUIOverlayStyle(SystemUiOverlayStyle style)',
-      'handleAppLifecycleStateChanged': 'void handleAppLifecycleStateChanged(AppLifecycleState state)',
+      'handleAppLifecycleStateChanged': 'void handleAppLifecycleStateChanged(InvalidType state)',
     },
     staticGetterSignatures: {
       'latestStyle': 'SystemUiOverlayStyle? get latestStyle',
@@ -11210,7 +12070,7 @@ BridgedClass _createTextBoundaryBridge() {
     methodSignatures: {
       'getLeadingTextBoundaryAt': 'int? getLeadingTextBoundaryAt(int position)',
       'getTrailingTextBoundaryAt': 'int? getTrailingTextBoundaryAt(int position)',
-      'getTextBoundaryAt': 'TextRange getTextBoundaryAt(int position)',
+      'getTextBoundaryAt': 'InvalidType getTextBoundaryAt(int position)',
     },
   );
 }
@@ -11258,7 +12118,7 @@ BridgedClass _createCharacterBoundaryBridge() {
     methodSignatures: {
       'getLeadingTextBoundaryAt': 'int? getLeadingTextBoundaryAt(int position)',
       'getTrailingTextBoundaryAt': 'int? getTrailingTextBoundaryAt(int position)',
-      'getTextBoundaryAt': 'TextRange getTextBoundaryAt(int position)',
+      'getTextBoundaryAt': 'InvalidType getTextBoundaryAt(int position)',
     },
   );
 }
@@ -11306,7 +12166,7 @@ BridgedClass _createLineBoundaryBridge() {
     methodSignatures: {
       'getLeadingTextBoundaryAt': 'int? getLeadingTextBoundaryAt(int position)',
       'getTrailingTextBoundaryAt': 'int? getTrailingTextBoundaryAt(int position)',
-      'getTextBoundaryAt': 'TextRange getTextBoundaryAt(int position)',
+      'getTextBoundaryAt': 'InvalidType getTextBoundaryAt(int position)',
     },
   );
 }
@@ -11354,7 +12214,7 @@ BridgedClass _createParagraphBoundaryBridge() {
     methodSignatures: {
       'getLeadingTextBoundaryAt': 'int? getLeadingTextBoundaryAt(int position)',
       'getTrailingTextBoundaryAt': 'int? getTrailingTextBoundaryAt(int position)',
-      'getTextBoundaryAt': 'TextRange getTextBoundaryAt(int position)',
+      'getTextBoundaryAt': 'InvalidType getTextBoundaryAt(int position)',
     },
   );
 }
@@ -11402,7 +12262,7 @@ BridgedClass _createDocumentBoundaryBridge() {
     methodSignatures: {
       'getLeadingTextBoundaryAt': 'int? getLeadingTextBoundaryAt(int position)',
       'getTrailingTextBoundaryAt': 'int? getTrailingTextBoundaryAt(int position)',
-      'getTextBoundaryAt': 'TextRange getTextBoundaryAt(int position)',
+      'getTextBoundaryAt': 'InvalidType getTextBoundaryAt(int position)',
     },
   );
 }
@@ -11590,25 +12450,25 @@ BridgedClass _createTextLayoutMetricsBridge() {
       'getLineAtOffset': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_52.TextLayoutMetrics>(target, 'TextLayoutMetrics');
         D4.requireMinArgs(positional, 1, 'getLineAtOffset');
-        final position = D4.getRequiredArg<TextPosition>(positional, 0, 'position', 'getLineAtOffset');
+        final position = D4.getRequiredArg<dynamic>(positional, 0, 'position', 'getLineAtOffset');
         return t.getLineAtOffset(position);
       },
       'getWordBoundary': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_52.TextLayoutMetrics>(target, 'TextLayoutMetrics');
         D4.requireMinArgs(positional, 1, 'getWordBoundary');
-        final position = D4.getRequiredArg<TextPosition>(positional, 0, 'position', 'getWordBoundary');
+        final position = D4.getRequiredArg<dynamic>(positional, 0, 'position', 'getWordBoundary');
         return t.getWordBoundary(position);
       },
       'getTextPositionAbove': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_52.TextLayoutMetrics>(target, 'TextLayoutMetrics');
         D4.requireMinArgs(positional, 1, 'getTextPositionAbove');
-        final position = D4.getRequiredArg<TextPosition>(positional, 0, 'position', 'getTextPositionAbove');
+        final position = D4.getRequiredArg<dynamic>(positional, 0, 'position', 'getTextPositionAbove');
         return t.getTextPositionAbove(position);
       },
       'getTextPositionBelow': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_52.TextLayoutMetrics>(target, 'TextLayoutMetrics');
         D4.requireMinArgs(positional, 1, 'getTextPositionBelow');
-        final position = D4.getRequiredArg<TextPosition>(positional, 0, 'position', 'getTextPositionBelow');
+        final position = D4.getRequiredArg<dynamic>(positional, 0, 'position', 'getTextPositionBelow');
         return t.getTextPositionBelow(position);
       },
     },
@@ -11625,10 +12485,10 @@ BridgedClass _createTextLayoutMetricsBridge() {
       },
     },
     methodSignatures: {
-      'getLineAtOffset': 'TextSelection getLineAtOffset(TextPosition position)',
-      'getWordBoundary': 'TextRange getWordBoundary(TextPosition position)',
-      'getTextPositionAbove': 'TextPosition getTextPositionAbove(TextPosition position)',
-      'getTextPositionBelow': 'TextPosition getTextPositionBelow(TextPosition position)',
+      'getLineAtOffset': 'TextSelection getLineAtOffset(InvalidType position)',
+      'getWordBoundary': 'InvalidType getWordBoundary(InvalidType position)',
+      'getTextPositionAbove': 'InvalidType getTextPositionAbove(InvalidType position)',
+      'getTextPositionBelow': 'InvalidType getTextPositionBelow(InvalidType position)',
     },
     staticMethodSignatures: {
       'isWhitespace': 'bool isWhitespace(int codeUnit)',

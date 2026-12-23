@@ -1,4 +1,4 @@
-// Generated: 2026-12-22T20:46:53.338139 by tom_d4rt_generator 1.81.0
+// Generated: 2026-12-23T07:39:25.689599 by tom_d4rt_generator 1.81.0
 /// D4rt Proxy Classes for flutter_material_bridges
 ///
 /// Generated proxy/adapter subclasses that delegate abstract methods
@@ -25,22 +25,22 @@ import 'package:tom_d4rt_ast/d4rt.dart';
 /// function parameters.
 class D4rtCustomPainter extends CustomPainter implements D4ReceiverProxy {
   /// Callback for [CustomPainter.paint].
-  final void Function(Canvas, Size) onPaint;
+  final void Function(InvalidType, InvalidType) onPaint;
 
   /// Callback for [CustomPainter.shouldRepaint].
   final bool Function(CustomPainter) onShouldRepaint;
 
   /// Callback for [CustomPainter.addListener].
-  final void Function(VoidCallback)? onAddListener;
+  final void Function(InvalidType)? onAddListener;
 
   /// Callback for [CustomPainter.removeListener].
-  final void Function(VoidCallback)? onRemoveListener;
+  final void Function(InvalidType)? onRemoveListener;
 
   /// Callback for [CustomPainter.shouldRebuildSemantics].
   final bool Function(CustomPainter)? onShouldRebuildSemantics;
 
   /// Callback for [CustomPainter.hitTest].
-  final bool? Function(Offset)? onHitTest;
+  final bool? Function(InvalidType)? onHitTest;
 
   /// Callback for [CustomPainter.semanticsBuilder].
   final SemanticsBuilderCallback? Function()? onSemanticsBuilder;
@@ -69,7 +69,7 @@ class D4rtCustomPainter extends CustomPainter implements D4ReceiverProxy {
   }
 
   @override
-  void paint(Canvas canvas, Size size) =>
+  void paint(InvalidType canvas, InvalidType size) =>
       onPaint(canvas, size);
 
   @override
@@ -77,7 +77,7 @@ class D4rtCustomPainter extends CustomPainter implements D4ReceiverProxy {
       onShouldRepaint(oldDelegate);
 
   @override
-  void addListener(VoidCallback listener) {
+  void addListener(InvalidType listener) {
     final d4rtForward = onAddListener;
     if (d4rtForward == null || _d4rtForwarding.contains('addListener')) {
       return super.addListener(listener);
@@ -91,7 +91,7 @@ class D4rtCustomPainter extends CustomPainter implements D4ReceiverProxy {
   }
 
   @override
-  void removeListener(VoidCallback listener) {
+  void removeListener(InvalidType listener) {
     final d4rtForward = onRemoveListener;
     if (d4rtForward == null || _d4rtForwarding.contains('removeListener')) {
       return super.removeListener(listener);
@@ -119,7 +119,7 @@ class D4rtCustomPainter extends CustomPainter implements D4ReceiverProxy {
   }
 
   @override
-  bool? hitTest(Offset position) {
+  bool? hitTest(InvalidType position) {
     final d4rtForward = onHitTest;
     if (d4rtForward == null || _d4rtForwarding.contains('hitTest')) {
       return super.hitTest(position);
@@ -155,19 +155,19 @@ class D4rtCustomPainter extends CustomPainter implements D4ReceiverProxy {
 /// function parameters.
 class D4rtCustomClipper<T> extends CustomClipper<T> implements D4ReceiverProxy {
   /// Callback for [CustomClipper.getClip].
-  final T Function(Size) onGetClip;
+  final T Function(InvalidType) onGetClip;
 
   /// Callback for [CustomClipper.shouldReclip].
   final bool Function(CustomClipper<T>) onShouldReclip;
 
   /// Callback for [CustomClipper.addListener].
-  final void Function(VoidCallback)? onAddListener;
+  final void Function(InvalidType)? onAddListener;
 
   /// Callback for [CustomClipper.removeListener].
-  final void Function(VoidCallback)? onRemoveListener;
+  final void Function(InvalidType)? onRemoveListener;
 
   /// Callback for [CustomClipper.getApproximateClipRect].
-  final Rect Function(Size)? onGetApproximateClipRect;
+  final InvalidType Function(InvalidType)? onGetApproximateClipRect;
 
   /// Creates a [D4rtCustomClipper] with callback implementations.
   D4rtCustomClipper({
@@ -191,7 +191,7 @@ class D4rtCustomClipper<T> extends CustomClipper<T> implements D4ReceiverProxy {
   }
 
   @override
-  T getClip(Size size) =>
+  T getClip(InvalidType size) =>
       onGetClip(size);
 
   @override
@@ -199,7 +199,7 @@ class D4rtCustomClipper<T> extends CustomClipper<T> implements D4ReceiverProxy {
       onShouldReclip(oldClipper);
 
   @override
-  void addListener(VoidCallback listener) {
+  void addListener(InvalidType listener) {
     final d4rtForward = onAddListener;
     if (d4rtForward == null || _d4rtForwarding.contains('addListener')) {
       return super.addListener(listener);
@@ -213,7 +213,7 @@ class D4rtCustomClipper<T> extends CustomClipper<T> implements D4ReceiverProxy {
   }
 
   @override
-  void removeListener(VoidCallback listener) {
+  void removeListener(InvalidType listener) {
     final d4rtForward = onRemoveListener;
     if (d4rtForward == null || _d4rtForwarding.contains('removeListener')) {
       return super.removeListener(listener);
@@ -227,7 +227,7 @@ class D4rtCustomClipper<T> extends CustomClipper<T> implements D4ReceiverProxy {
   }
 
   @override
-  Rect getApproximateClipRect(Size size) {
+  InvalidType getApproximateClipRect(InvalidType size) {
     final d4rtForward = onGetApproximateClipRect;
     if (d4rtForward == null || _d4rtForwarding.contains('getApproximateClipRect')) {
       return super.getApproximateClipRect(size);
@@ -255,7 +255,7 @@ class D4rtFlowDelegate extends FlowDelegate implements D4ReceiverProxy {
   final bool Function(FlowDelegate) onShouldRepaint;
 
   /// Callback for [FlowDelegate.getSize].
-  final Size Function(BoxConstraints)? onGetSize;
+  final InvalidType Function(BoxConstraints)? onGetSize;
 
   /// Callback for [FlowDelegate.getConstraintsForChild].
   final BoxConstraints Function(int, BoxConstraints)? onGetConstraintsForChild;
@@ -293,7 +293,7 @@ class D4rtFlowDelegate extends FlowDelegate implements D4ReceiverProxy {
       onShouldRepaint(oldDelegate);
 
   @override
-  Size getSize(BoxConstraints constraints) {
+  InvalidType getSize(BoxConstraints constraints) {
     final d4rtForward = onGetSize;
     if (d4rtForward == null || _d4rtForwarding.contains('getSize')) {
       return super.getSize(constraints);
@@ -343,7 +343,7 @@ class D4rtFlowDelegate extends FlowDelegate implements D4ReceiverProxy {
 /// function parameters.
 class D4rtMultiChildLayoutDelegate extends MultiChildLayoutDelegate implements D4ReceiverProxy {
   /// Callback for [MultiChildLayoutDelegate.performLayout].
-  final void Function(Size) onPerformLayout;
+  final void Function(InvalidType) onPerformLayout;
 
   /// Callback for [MultiChildLayoutDelegate.shouldRelayout].
   final bool Function(MultiChildLayoutDelegate) onShouldRelayout;
@@ -352,13 +352,13 @@ class D4rtMultiChildLayoutDelegate extends MultiChildLayoutDelegate implements D
   final bool Function(Object)? onHasChild;
 
   /// Callback for [MultiChildLayoutDelegate.layoutChild].
-  final Size Function(Object, BoxConstraints)? onLayoutChild;
+  final InvalidType Function(Object, BoxConstraints)? onLayoutChild;
 
   /// Callback for [MultiChildLayoutDelegate.positionChild].
-  final void Function(Object, Offset)? onPositionChild;
+  final void Function(Object, InvalidType)? onPositionChild;
 
   /// Callback for [MultiChildLayoutDelegate.getSize].
-  final Size Function(BoxConstraints)? onGetSize;
+  final InvalidType Function(BoxConstraints)? onGetSize;
 
   /// Creates a [D4rtMultiChildLayoutDelegate] with callback implementations.
   D4rtMultiChildLayoutDelegate({
@@ -383,7 +383,7 @@ class D4rtMultiChildLayoutDelegate extends MultiChildLayoutDelegate implements D
   }
 
   @override
-  void performLayout(Size size) =>
+  void performLayout(InvalidType size) =>
       onPerformLayout(size);
 
   @override
@@ -405,7 +405,7 @@ class D4rtMultiChildLayoutDelegate extends MultiChildLayoutDelegate implements D
   }
 
   @override
-  Size layoutChild(Object childId, BoxConstraints constraints) {
+  InvalidType layoutChild(Object childId, BoxConstraints constraints) {
     final d4rtForward = onLayoutChild;
     if (d4rtForward == null || _d4rtForwarding.contains('layoutChild')) {
       return super.layoutChild(childId, constraints);
@@ -419,7 +419,7 @@ class D4rtMultiChildLayoutDelegate extends MultiChildLayoutDelegate implements D
   }
 
   @override
-  void positionChild(Object childId, Offset offset) {
+  void positionChild(Object childId, InvalidType offset) {
     final d4rtForward = onPositionChild;
     if (d4rtForward == null || _d4rtForwarding.contains('positionChild')) {
       return super.positionChild(childId, offset);
@@ -433,7 +433,7 @@ class D4rtMultiChildLayoutDelegate extends MultiChildLayoutDelegate implements D
   }
 
   @override
-  Size getSize(BoxConstraints constraints) {
+  InvalidType getSize(BoxConstraints constraints) {
     final d4rtForward = onGetSize;
     if (d4rtForward == null || _d4rtForwarding.contains('getSize')) {
       return super.getSize(constraints);
@@ -458,13 +458,13 @@ class D4rtSingleChildLayoutDelegate extends SingleChildLayoutDelegate implements
   final bool Function(SingleChildLayoutDelegate) onShouldRelayout;
 
   /// Callback for [SingleChildLayoutDelegate.getSize].
-  final Size Function(BoxConstraints)? onGetSize;
+  final InvalidType Function(BoxConstraints)? onGetSize;
 
   /// Callback for [SingleChildLayoutDelegate.getConstraintsForChild].
   final BoxConstraints Function(BoxConstraints)? onGetConstraintsForChild;
 
   /// Callback for [SingleChildLayoutDelegate.getPositionForChild].
-  final Offset Function(Size, Size)? onGetPositionForChild;
+  final InvalidType Function(InvalidType, InvalidType)? onGetPositionForChild;
 
   /// Creates a [D4rtSingleChildLayoutDelegate] with callback implementations.
   D4rtSingleChildLayoutDelegate({
@@ -491,7 +491,7 @@ class D4rtSingleChildLayoutDelegate extends SingleChildLayoutDelegate implements
       onShouldRelayout(oldDelegate);
 
   @override
-  Size getSize(BoxConstraints constraints) {
+  InvalidType getSize(BoxConstraints constraints) {
     final d4rtForward = onGetSize;
     if (d4rtForward == null || _d4rtForwarding.contains('getSize')) {
       return super.getSize(constraints);
@@ -519,7 +519,7 @@ class D4rtSingleChildLayoutDelegate extends SingleChildLayoutDelegate implements
   }
 
   @override
-  Offset getPositionForChild(Size size, Size childSize) {
+  InvalidType getPositionForChild(InvalidType size, InvalidType childSize) {
     final d4rtForward = onGetPositionForChild;
     if (d4rtForward == null || _d4rtForwarding.contains('getPositionForChild')) {
       return super.getPositionForChild(size, childSize);
@@ -679,10 +679,10 @@ class D4rtDataTableSource extends DataTableSource implements D4ReceiverProxy {
   final int Function() onSelectedRowCount;
 
   /// Callback for [DataTableSource.addListener].
-  final void Function(VoidCallback)? onAddListener;
+  final void Function(InvalidType)? onAddListener;
 
   /// Callback for [DataTableSource.removeListener].
-  final void Function(VoidCallback)? onRemoveListener;
+  final void Function(InvalidType)? onRemoveListener;
 
   /// Callback for [DataTableSource.dispose].
   final void Function()? onDispose;
@@ -732,7 +732,7 @@ class D4rtDataTableSource extends DataTableSource implements D4ReceiverProxy {
   int get selectedRowCount => onSelectedRowCount();
 
   @override
-  void addListener(VoidCallback listener) {
+  void addListener(InvalidType listener) {
     final d4rtForward = onAddListener;
     if (d4rtForward == null || _d4rtForwarding.contains('addListener')) {
       return super.addListener(listener);
@@ -746,7 +746,7 @@ class D4rtDataTableSource extends DataTableSource implements D4ReceiverProxy {
   }
 
   @override
-  void removeListener(VoidCallback listener) {
+  void removeListener(InvalidType listener) {
     final d4rtForward = onRemoveListener;
     if (d4rtForward == null || _d4rtForwarding.contains('removeListener')) {
       return super.removeListener(listener);
@@ -842,7 +842,7 @@ class D4rtTransitionDelegate<T> extends TransitionDelegate<T> implements D4Recei
 /// function parameters.
 class D4rtGradientTransform extends GradientTransform implements D4ReceiverProxy {
   /// Callback for [GradientTransform.transform].
-  final Matrix4? Function(Rect, {TextDirection? textDirection}) onTransform;
+  final Matrix4? Function(InvalidType, {InvalidType textDirection}) onTransform;
 
   /// Creates a [D4rtGradientTransform] with callback implementations.
   D4rtGradientTransform({
@@ -862,7 +862,7 @@ class D4rtGradientTransform extends GradientTransform implements D4ReceiverProxy
   }
 
   @override
-  Matrix4? transform(Rect bounds, {TextDirection? textDirection}) =>
+  Matrix4? transform(InvalidType bounds, {InvalidType textDirection}) =>
       onTransform(bounds, textDirection: textDirection);
 
 }
@@ -874,10 +874,10 @@ class D4rtGradientTransform extends GradientTransform implements D4ReceiverProxy
 /// function parameters.
 class D4rtSliderComponentShape extends SliderComponentShape implements D4ReceiverProxy {
   /// Callback for [SliderComponentShape.getPreferredSize].
-  final Size Function(bool, bool) onGetPreferredSize;
+  final InvalidType Function(bool, bool) onGetPreferredSize;
 
   /// Callback for [SliderComponentShape.paint].
-  final void Function(PaintingContext, Offset, {required Animation<double> activationAnimation, required Animation<double> enableAnimation, required bool isDiscrete, required TextPainter labelPainter, required RenderBox parentBox, required SliderThemeData sliderTheme, required TextDirection textDirection, required double value, required double textScaleFactor, required Size sizeWithOverflow}) onPaint;
+  final void Function(PaintingContext, InvalidType, {required Animation<double> activationAnimation, required Animation<double> enableAnimation, required bool isDiscrete, required TextPainter labelPainter, required RenderBox parentBox, required SliderThemeData sliderTheme, required InvalidType textDirection, required double value, required double textScaleFactor, required InvalidType sizeWithOverflow}) onPaint;
 
   /// Creates a [D4rtSliderComponentShape] with callback implementations.
   D4rtSliderComponentShape({
@@ -898,11 +898,11 @@ class D4rtSliderComponentShape extends SliderComponentShape implements D4Receive
   }
 
   @override
-  Size getPreferredSize(bool isEnabled, bool isDiscrete) =>
+  InvalidType getPreferredSize(bool isEnabled, bool isDiscrete) =>
       onGetPreferredSize(isEnabled, isDiscrete);
 
   @override
-  void paint(PaintingContext context, Offset center, {required Animation<double> activationAnimation, required Animation<double> enableAnimation, required bool isDiscrete, required TextPainter labelPainter, required RenderBox parentBox, required SliderThemeData sliderTheme, required TextDirection textDirection, required double value, required double textScaleFactor, required Size sizeWithOverflow}) =>
+  void paint(PaintingContext context, InvalidType center, {required Animation<double> activationAnimation, required Animation<double> enableAnimation, required bool isDiscrete, required TextPainter labelPainter, required RenderBox parentBox, required SliderThemeData sliderTheme, required InvalidType textDirection, required double value, required double textScaleFactor, required InvalidType sizeWithOverflow}) =>
       onPaint(context, center, activationAnimation: activationAnimation, enableAnimation: enableAnimation, isDiscrete: isDiscrete, labelPainter: labelPainter, parentBox: parentBox, sliderTheme: sliderTheme, textDirection: textDirection, value: value, textScaleFactor: textScaleFactor, sizeWithOverflow: sizeWithOverflow);
 
 }
@@ -914,7 +914,7 @@ class D4rtSliderComponentShape extends SliderComponentShape implements D4Receive
 /// function parameters.
 class D4rtSpellCheckService extends SpellCheckService implements D4ReceiverProxy {
   /// Callback for [SpellCheckService.fetchSpellCheckSuggestions].
-  final Future<List<SuggestionSpan>?> Function(Locale, String) onFetchSpellCheckSuggestions;
+  final Future<List<SuggestionSpan>?> Function(InvalidType, String) onFetchSpellCheckSuggestions;
 
   /// Creates a [D4rtSpellCheckService] with callback implementations.
   D4rtSpellCheckService({
@@ -934,7 +934,7 @@ class D4rtSpellCheckService extends SpellCheckService implements D4ReceiverProxy
   }
 
   @override
-  Future<List<SuggestionSpan>?> fetchSpellCheckSuggestions(Locale locale, String text) =>
+  Future<List<SuggestionSpan>?> fetchSpellCheckSuggestions(InvalidType locale, String text) =>
       onFetchSpellCheckSuggestions(locale, text);
 
 }
@@ -946,7 +946,7 @@ class D4rtSpellCheckService extends SpellCheckService implements D4ReceiverProxy
 /// function parameters.
 class D4rtDecoration extends Decoration implements D4ReceiverProxy {
   /// Callback for [Decoration.createBoxPainter].
-  final BoxPainter Function(VoidCallback?) onCreateBoxPainter;
+  final BoxPainter Function(InvalidType?) onCreateBoxPainter;
 
   /// Callback for [Decoration.toStringShort].
   final String Function()? onToStringShort;
@@ -961,10 +961,10 @@ class D4rtDecoration extends Decoration implements D4ReceiverProxy {
   final Decoration? Function(Decoration?, double)? onLerpTo;
 
   /// Callback for [Decoration.hitTest].
-  final bool Function(Size, Offset, {TextDirection? textDirection})? onHitTest;
+  final bool Function(InvalidType, InvalidType, {InvalidType textDirection})? onHitTest;
 
   /// Callback for [Decoration.getClipPath].
-  final Path Function(Rect, TextDirection)? onGetClipPath;
+  final InvalidType Function(InvalidType, InvalidType)? onGetClipPath;
 
   /// Callback for [Decoration.padding].
   final EdgeInsetsGeometry Function()? onPadding;
@@ -998,7 +998,7 @@ class D4rtDecoration extends Decoration implements D4ReceiverProxy {
   }
 
   @override
-  BoxPainter createBoxPainter([VoidCallback? onChanged]) =>
+  BoxPainter createBoxPainter([InvalidType? onChanged]) =>
       onCreateBoxPainter(onChanged);
 
   @override
@@ -1058,7 +1058,7 @@ class D4rtDecoration extends Decoration implements D4ReceiverProxy {
   }
 
   @override
-  bool hitTest(Size size, Offset position, {TextDirection? textDirection}) {
+  bool hitTest(InvalidType size, InvalidType position, {InvalidType textDirection}) {
     final d4rtForward = onHitTest;
     if (d4rtForward == null || _d4rtForwarding.contains('hitTest')) {
       return super.hitTest(size, position, textDirection: textDirection);
@@ -1072,7 +1072,7 @@ class D4rtDecoration extends Decoration implements D4ReceiverProxy {
   }
 
   @override
-  Path getClipPath(Rect rect, TextDirection textDirection) {
+  InvalidType getClipPath(InvalidType rect, InvalidType textDirection) {
     final d4rtForward = onGetClipPath;
     if (d4rtForward == null || _d4rtForwarding.contains('getClipPath')) {
       return super.getClipPath(rect, textDirection);
@@ -1122,7 +1122,7 @@ class D4rtDecoration extends Decoration implements D4ReceiverProxy {
 /// function parameters.
 class D4rtBoxPainter extends BoxPainter implements D4ReceiverProxy {
   /// Callback for [BoxPainter.paint].
-  final void Function(Canvas, Offset, ImageConfiguration) onPaint;
+  final void Function(InvalidType, InvalidType, ImageConfiguration) onPaint;
 
   /// Callback for [BoxPainter.dispose].
   final void Function()? onDispose;
@@ -1146,7 +1146,7 @@ class D4rtBoxPainter extends BoxPainter implements D4ReceiverProxy {
   }
 
   @override
-  void paint(Canvas canvas, Offset offset, ImageConfiguration configuration) =>
+  void paint(InvalidType canvas, InvalidType offset, ImageConfiguration configuration) =>
       onPaint(canvas, offset, configuration);
 
   @override
@@ -1259,10 +1259,10 @@ class D4rtRouterDelegate<T> extends RouterDelegate<T> implements D4ReceiverProxy
   final Widget Function(BuildContext) onBuild;
 
   /// Callback for [RouterDelegate.addListener].
-  final void Function(VoidCallback) onAddListener;
+  final void Function(InvalidType) onAddListener;
 
   /// Callback for [RouterDelegate.removeListener].
-  final void Function(VoidCallback) onRemoveListener;
+  final void Function(InvalidType) onRemoveListener;
 
   /// Callback for [RouterDelegate.setInitialRoutePath].
   final Future<void> Function(T)? onSetInitialRoutePath;
@@ -1310,11 +1310,11 @@ class D4rtRouterDelegate<T> extends RouterDelegate<T> implements D4ReceiverProxy
       onBuild(context);
 
   @override
-  void addListener(VoidCallback listener) =>
+  void addListener(InvalidType listener) =>
       onAddListener(listener);
 
   @override
-  void removeListener(VoidCallback listener) =>
+  void removeListener(InvalidType listener) =>
       onRemoveListener(listener);
 
   @override
@@ -1375,7 +1375,7 @@ void registerProxyFactories() {
   // Register factory for CustomPainter
   D4.registerInterfaceProxy('CustomPainter', (visitor, instance) {
     return D4rtCustomPainter(
-      onPaint: (Canvas canvas, Size size) {
+      onPaint: (InvalidType canvas, InvalidType size) {
         final method = instance.klass.findInstanceMethod('paint');
         if (method != null) {
           final result = D4.enterInterpreted(visitor, method.bind(instance), [canvas, size], {}, D4rtEntryKind.proxyMethod, 'CustomPainter.paint');
@@ -1392,7 +1392,7 @@ void registerProxyFactories() {
         throw StateError('Interpreted class ${instance.klass.name} does not implement shouldRepaint');
       },
       onAddListener: instance.klass.findInstanceMethod('addListener') != null
-          ? (VoidCallback listener) {
+          ? (InvalidType listener) {
         final method = instance.klass.findInstanceMethod('addListener');
         if (method != null) {
           final result = D4.enterInterpreted(visitor, method.bind(instance), [listener], {}, D4rtEntryKind.proxyMethod, 'CustomPainter.addListener');
@@ -1402,7 +1402,7 @@ void registerProxyFactories() {
           }
           : null,
       onRemoveListener: instance.klass.findInstanceMethod('removeListener') != null
-          ? (VoidCallback listener) {
+          ? (InvalidType listener) {
         final method = instance.klass.findInstanceMethod('removeListener');
         if (method != null) {
           final result = D4.enterInterpreted(visitor, method.bind(instance), [listener], {}, D4rtEntryKind.proxyMethod, 'CustomPainter.removeListener');
@@ -1422,7 +1422,7 @@ void registerProxyFactories() {
           }
           : null,
       onHitTest: instance.klass.findInstanceMethod('hitTest') != null
-          ? (Offset position) {
+          ? (InvalidType position) {
         final method = instance.klass.findInstanceMethod('hitTest');
         if (method != null) {
           final result = D4.enterInterpreted(visitor, method.bind(instance), [position], {}, D4rtEntryKind.proxyMethod, 'CustomPainter.hitTest');
@@ -1439,7 +1439,7 @@ void registerProxyFactories() {
            if (result == null) return null;
            if (result is Callable) {
              final _callable = result;
-             return (Size p0) {
+             return (InvalidType p0) {
                final _out = D4.enterInterpreted(visitor, _callable, [p0], {}, D4rtEntryKind.callback, 'CustomPainter.semanticsBuilder');
                if (_out is List) {
                  return _out.map((e) => D4.extractBridgedArg<CustomPainterSemantics>(e, 'semanticsBuilder', visitor)).toList();
@@ -1447,14 +1447,14 @@ void registerProxyFactories() {
                return D4.extractBridgedArg<List<CustomPainterSemantics>>(_out, 'semanticsBuilder', visitor);
              };
            }
-           return D4.extractBridgedArg<List<CustomPainterSemantics> Function(Size size)?>(result, 'semanticsBuilder', visitor);
+           return D4.extractBridgedArg<List<CustomPainterSemantics> Function(InvalidType size)?>(result, 'semanticsBuilder', visitor);
         }
         try {
           final field = instance.getField('semanticsBuilder');
            if (field == null) return null;
            if (field is Callable) {
              final _callable = field;
-             return (Size p0) {
+             return (InvalidType p0) {
                final _out = D4.enterInterpreted(visitor, _callable, [p0], {}, D4rtEntryKind.callback, 'CustomPainter.semanticsBuilder');
                if (_out is List) {
                  return _out.map((e) => D4.extractBridgedArg<CustomPainterSemantics>(e, 'semanticsBuilder', visitor)).toList();
@@ -1462,7 +1462,7 @@ void registerProxyFactories() {
                return D4.extractBridgedArg<List<CustomPainterSemantics>>(_out, 'semanticsBuilder', visitor);
              };
            }
-           return D4.extractBridgedArg<List<CustomPainterSemantics> Function(Size size)?>(field, 'semanticsBuilder', visitor);
+           return D4.extractBridgedArg<List<CustomPainterSemantics> Function(InvalidType size)?>(field, 'semanticsBuilder', visitor);
         } catch (_) {}
         throw StateError('Interpreted class ${instance.klass.name} does not implement semanticsBuilder');
           }
@@ -1474,7 +1474,7 @@ void registerProxyFactories() {
   // Register factory for CustomClipper
   D4.registerInterfaceProxy('CustomClipper', (visitor, instance) {
     return D4rtCustomClipper<Object>(
-      onGetClip: (Size size) {
+      onGetClip: (InvalidType size) {
         final method = instance.klass.findInstanceMethod('getClip');
         if (method != null) {
           final result = D4.enterInterpreted(visitor, method.bind(instance), [size], {}, D4rtEntryKind.proxyMethod, 'CustomClipper.getClip');
@@ -1491,7 +1491,7 @@ void registerProxyFactories() {
         throw StateError('Interpreted class ${instance.klass.name} does not implement shouldReclip');
       },
       onAddListener: instance.klass.findInstanceMethod('addListener') != null
-          ? (VoidCallback listener) {
+          ? (InvalidType listener) {
         final method = instance.klass.findInstanceMethod('addListener');
         if (method != null) {
           final result = D4.enterInterpreted(visitor, method.bind(instance), [listener], {}, D4rtEntryKind.proxyMethod, 'CustomClipper.addListener');
@@ -1501,7 +1501,7 @@ void registerProxyFactories() {
           }
           : null,
       onRemoveListener: instance.klass.findInstanceMethod('removeListener') != null
-          ? (VoidCallback listener) {
+          ? (InvalidType listener) {
         final method = instance.klass.findInstanceMethod('removeListener');
         if (method != null) {
           final result = D4.enterInterpreted(visitor, method.bind(instance), [listener], {}, D4rtEntryKind.proxyMethod, 'CustomClipper.removeListener');
@@ -1511,11 +1511,11 @@ void registerProxyFactories() {
           }
           : null,
       onGetApproximateClipRect: instance.klass.findInstanceMethod('getApproximateClipRect') != null
-          ? (Size size) {
+          ? (InvalidType size) {
         final method = instance.klass.findInstanceMethod('getApproximateClipRect');
         if (method != null) {
           final result = D4.enterInterpreted(visitor, method.bind(instance), [size], {}, D4rtEntryKind.proxyMethod, 'CustomClipper.getApproximateClipRect');
-           return D4.extractBridgedArg<Rect>(result, 'getApproximateClipRect', visitor);
+           return D4.extractBridgedArg<InvalidType>(result, 'getApproximateClipRect', visitor);
         }
         throw StateError('Interpreted class ${instance.klass.name} does not implement getApproximateClipRect');
           }
@@ -1548,7 +1548,7 @@ void registerProxyFactories() {
         final method = instance.klass.findInstanceMethod('getSize');
         if (method != null) {
           final result = D4.enterInterpreted(visitor, method.bind(instance), [constraints], {}, D4rtEntryKind.proxyMethod, 'FlowDelegate.getSize');
-           return D4.extractBridgedArg<Size>(result, 'getSize', visitor);
+           return D4.extractBridgedArg<InvalidType>(result, 'getSize', visitor);
         }
         throw StateError('Interpreted class ${instance.klass.name} does not implement getSize');
           }
@@ -1580,7 +1580,7 @@ void registerProxyFactories() {
   // Register factory for MultiChildLayoutDelegate
   D4.registerInterfaceProxy('MultiChildLayoutDelegate', (visitor, instance) {
     return D4rtMultiChildLayoutDelegate(
-      onPerformLayout: (Size size) {
+      onPerformLayout: (InvalidType size) {
         final method = instance.klass.findInstanceMethod('performLayout');
         if (method != null) {
           final result = D4.enterInterpreted(visitor, method.bind(instance), [size], {}, D4rtEntryKind.proxyMethod, 'MultiChildLayoutDelegate.performLayout');
@@ -1611,13 +1611,13 @@ void registerProxyFactories() {
         final method = instance.klass.findInstanceMethod('layoutChild');
         if (method != null) {
           final result = D4.enterInterpreted(visitor, method.bind(instance), [childId, constraints], {}, D4rtEntryKind.proxyMethod, 'MultiChildLayoutDelegate.layoutChild');
-           return D4.extractBridgedArg<Size>(result, 'layoutChild', visitor);
+           return D4.extractBridgedArg<InvalidType>(result, 'layoutChild', visitor);
         }
         throw StateError('Interpreted class ${instance.klass.name} does not implement layoutChild');
           }
           : null,
       onPositionChild: instance.klass.findInstanceMethod('positionChild') != null
-          ? (Object childId, Offset offset) {
+          ? (Object childId, InvalidType offset) {
         final method = instance.klass.findInstanceMethod('positionChild');
         if (method != null) {
           final result = D4.enterInterpreted(visitor, method.bind(instance), [childId, offset], {}, D4rtEntryKind.proxyMethod, 'MultiChildLayoutDelegate.positionChild');
@@ -1631,7 +1631,7 @@ void registerProxyFactories() {
         final method = instance.klass.findInstanceMethod('getSize');
         if (method != null) {
           final result = D4.enterInterpreted(visitor, method.bind(instance), [constraints], {}, D4rtEntryKind.proxyMethod, 'MultiChildLayoutDelegate.getSize');
-           return D4.extractBridgedArg<Size>(result, 'getSize', visitor);
+           return D4.extractBridgedArg<InvalidType>(result, 'getSize', visitor);
         }
         throw StateError('Interpreted class ${instance.klass.name} does not implement getSize');
           }
@@ -1656,7 +1656,7 @@ void registerProxyFactories() {
         final method = instance.klass.findInstanceMethod('getSize');
         if (method != null) {
           final result = D4.enterInterpreted(visitor, method.bind(instance), [constraints], {}, D4rtEntryKind.proxyMethod, 'SingleChildLayoutDelegate.getSize');
-           return D4.extractBridgedArg<Size>(result, 'getSize', visitor);
+           return D4.extractBridgedArg<InvalidType>(result, 'getSize', visitor);
         }
         throw StateError('Interpreted class ${instance.klass.name} does not implement getSize');
           }
@@ -1672,11 +1672,11 @@ void registerProxyFactories() {
           }
           : null,
       onGetPositionForChild: instance.klass.findInstanceMethod('getPositionForChild') != null
-          ? (Size size, Size childSize) {
+          ? (InvalidType size, InvalidType childSize) {
         final method = instance.klass.findInstanceMethod('getPositionForChild');
         if (method != null) {
           final result = D4.enterInterpreted(visitor, method.bind(instance), [size, childSize], {}, D4rtEntryKind.proxyMethod, 'SingleChildLayoutDelegate.getPositionForChild');
-           return D4.extractBridgedArg<Offset>(result, 'getPositionForChild', visitor);
+           return D4.extractBridgedArg<InvalidType>(result, 'getPositionForChild', visitor);
         }
         throw StateError('Interpreted class ${instance.klass.name} does not implement getPositionForChild');
           }
@@ -1836,7 +1836,7 @@ void registerProxyFactories() {
         throw StateError('Interpreted class ${instance.klass.name} does not implement selectedRowCount');
       },
       onAddListener: instance.klass.findInstanceMethod('addListener') != null
-          ? (VoidCallback listener) {
+          ? (InvalidType listener) {
         final method = instance.klass.findInstanceMethod('addListener');
         if (method != null) {
           final result = D4.enterInterpreted(visitor, method.bind(instance), [listener], {}, D4rtEntryKind.proxyMethod, 'DataTableSource.addListener');
@@ -1846,7 +1846,7 @@ void registerProxyFactories() {
           }
           : null,
       onRemoveListener: instance.klass.findInstanceMethod('removeListener') != null
-          ? (VoidCallback listener) {
+          ? (InvalidType listener) {
         final method = instance.klass.findInstanceMethod('removeListener');
         if (method != null) {
           final result = D4.enterInterpreted(visitor, method.bind(instance), [listener], {}, D4rtEntryKind.proxyMethod, 'DataTableSource.removeListener');
@@ -1914,7 +1914,7 @@ void registerProxyFactories() {
   // Register factory for GradientTransform
   D4.registerInterfaceProxy('GradientTransform', (visitor, instance) {
     return D4rtGradientTransform(
-      onTransform: (Rect bounds, {TextDirection? textDirection}) {
+      onTransform: (InvalidType bounds, {InvalidType textDirection}) {
         final method = instance.klass.findInstanceMethod('transform');
         if (method != null) {
           final result = D4.enterInterpreted(visitor, method.bind(instance), [bounds], {'textDirection': textDirection}, D4rtEntryKind.proxyMethod, 'GradientTransform.transform');
@@ -1933,11 +1933,11 @@ void registerProxyFactories() {
         final method = instance.klass.findInstanceMethod('getPreferredSize');
         if (method != null) {
           final result = D4.enterInterpreted(visitor, method.bind(instance), [isEnabled, isDiscrete], {}, D4rtEntryKind.proxyMethod, 'SliderComponentShape.getPreferredSize');
-           return D4.extractBridgedArg<Size>(result, 'getPreferredSize', visitor);
+           return D4.extractBridgedArg<InvalidType>(result, 'getPreferredSize', visitor);
         }
         throw StateError('Interpreted class ${instance.klass.name} does not implement getPreferredSize');
       },
-      onPaint: (PaintingContext context, Offset center, {required Animation<double> activationAnimation, required Animation<double> enableAnimation, required bool isDiscrete, required TextPainter labelPainter, required RenderBox parentBox, required SliderThemeData sliderTheme, required TextDirection textDirection, required double value, required double textScaleFactor, required Size sizeWithOverflow}) {
+      onPaint: (PaintingContext context, InvalidType center, {required Animation<double> activationAnimation, required Animation<double> enableAnimation, required bool isDiscrete, required TextPainter labelPainter, required RenderBox parentBox, required SliderThemeData sliderTheme, required InvalidType textDirection, required double value, required double textScaleFactor, required InvalidType sizeWithOverflow}) {
         final method = instance.klass.findInstanceMethod('paint');
         if (method != null) {
           final result = D4.enterInterpreted(visitor, method.bind(instance), [context, center], {'activationAnimation': activationAnimation, 'enableAnimation': enableAnimation, 'isDiscrete': isDiscrete, 'labelPainter': labelPainter, 'parentBox': parentBox, 'sliderTheme': sliderTheme, 'textDirection': textDirection, 'value': value, 'textScaleFactor': textScaleFactor, 'sizeWithOverflow': sizeWithOverflow}, D4rtEntryKind.proxyMethod, 'SliderComponentShape.paint');
@@ -1952,7 +1952,7 @@ void registerProxyFactories() {
   // Register factory for SpellCheckService
   D4.registerInterfaceProxy('SpellCheckService', (visitor, instance) {
     return D4rtSpellCheckService(
-      onFetchSpellCheckSuggestions: (Locale locale, String text) {
+      onFetchSpellCheckSuggestions: (InvalidType locale, String text) {
         final method = instance.klass.findInstanceMethod('fetchSpellCheckSuggestions');
         if (method != null) {
           final result = D4.enterInterpreted(visitor, method.bind(instance), [locale, text], {}, D4rtEntryKind.proxyMethod, 'SpellCheckService.fetchSpellCheckSuggestions');
@@ -1970,7 +1970,7 @@ void registerProxyFactories() {
   // Register factory for Decoration
   D4.registerInterfaceProxy('Decoration', (visitor, instance) {
     return D4rtDecoration(
-      onCreateBoxPainter: ([VoidCallback? onChanged]) {
+      onCreateBoxPainter: ([InvalidType? onChanged]) {
         final method = instance.klass.findInstanceMethod('createBoxPainter');
         if (method != null) {
           final result = D4.enterInterpreted(visitor, method.bind(instance), [onChanged], {}, D4rtEntryKind.proxyMethod, 'Decoration.createBoxPainter');
@@ -2019,7 +2019,7 @@ void registerProxyFactories() {
           }
           : null,
       onHitTest: instance.klass.findInstanceMethod('hitTest') != null
-          ? (Size size, Offset position, {TextDirection? textDirection}) {
+          ? (InvalidType size, InvalidType position, {InvalidType textDirection}) {
         final method = instance.klass.findInstanceMethod('hitTest');
         if (method != null) {
           final result = D4.enterInterpreted(visitor, method.bind(instance), [size, position], {'textDirection': textDirection}, D4rtEntryKind.proxyMethod, 'Decoration.hitTest');
@@ -2029,11 +2029,11 @@ void registerProxyFactories() {
           }
           : null,
       onGetClipPath: instance.klass.findInstanceMethod('getClipPath') != null
-          ? (Rect rect, TextDirection textDirection) {
+          ? (InvalidType rect, InvalidType textDirection) {
         final method = instance.klass.findInstanceMethod('getClipPath');
         if (method != null) {
           final result = D4.enterInterpreted(visitor, method.bind(instance), [rect, textDirection], {}, D4rtEntryKind.proxyMethod, 'Decoration.getClipPath');
-           return D4.extractBridgedArg<Path>(result, 'getClipPath', visitor);
+           return D4.extractBridgedArg<InvalidType>(result, 'getClipPath', visitor);
         }
         throw StateError('Interpreted class ${instance.klass.name} does not implement getClipPath');
           }
@@ -2073,7 +2073,7 @@ void registerProxyFactories() {
   // Register factory for BoxPainter
   D4.registerInterfaceProxy('BoxPainter', (visitor, instance) {
     return D4rtBoxPainter(
-      onPaint: (Canvas canvas, Offset offset, ImageConfiguration configuration) {
+      onPaint: (InvalidType canvas, InvalidType offset, ImageConfiguration configuration) {
         final method = instance.klass.findInstanceMethod('paint');
         if (method != null) {
           final result = D4.enterInterpreted(visitor, method.bind(instance), [canvas, offset, configuration], {}, D4rtEntryKind.proxyMethod, 'BoxPainter.paint');
@@ -2168,7 +2168,7 @@ void registerProxyFactories() {
         }
         throw StateError('Interpreted class ${instance.klass.name} does not implement build');
       },
-      onAddListener: (VoidCallback listener) {
+      onAddListener: (InvalidType listener) {
         final method = instance.klass.findInstanceMethod('addListener');
         if (method != null) {
           final result = D4.enterInterpreted(visitor, method.bind(instance), [listener], {}, D4rtEntryKind.proxyMethod, 'RouterDelegate.addListener');
@@ -2176,7 +2176,7 @@ void registerProxyFactories() {
         }
         throw StateError('Interpreted class ${instance.klass.name} does not implement addListener');
       },
-      onRemoveListener: (VoidCallback listener) {
+      onRemoveListener: (InvalidType listener) {
         final method = instance.klass.findInstanceMethod('removeListener');
         if (method != null) {
           final result = D4.enterInterpreted(visitor, method.bind(instance), [listener], {}, D4rtEntryKind.proxyMethod, 'RouterDelegate.removeListener');

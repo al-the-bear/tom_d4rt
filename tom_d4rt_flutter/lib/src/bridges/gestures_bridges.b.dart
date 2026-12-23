@@ -1,6 +1,6 @@
 // D4rt Bridge - Generated file, do not edit
 // Sources: 27 files
-// Generated: 2026-12-22T20:47:21.543408 by tom_d4rt_generator 1.81.0
+// Generated: 2026-12-23T07:34:37.984108 by tom_d4rt_generator 1.81.0
 
 // ignore_for_file: unused_import, deprecated_member_use, prefer_function_declarations_over_variables, implementation_imports, sort_child_properties_last, non_constant_identifier_names, avoid_function_literals_in_foreach_calls, invalid_use_of_protected_member, unnecessary_non_null_assertion, invalid_use_of_visible_for_testing_member, unnecessary_cast, unused_local_variable, no_leading_underscores_for_local_identifiers, prefer_is_empty, unnecessary_question_mark, unreachable_switch_case, unintended_html_in_doc_comment, empty_constructor_bodies, prefer_const_constructors_in_immutables, prefer_final_fields, unused_field, must_call_super, no_logic_in_create_state, use_key_in_widget_constructors, annotate_overrides, non_const_argument_for_const_parameter, unnecessary_import
 // ignore_for_file: type=lint, strict_raw_type, inference_failure_on_instance_creation, inference_failure_on_function_invocation
@@ -601,7 +601,6 @@ class FlutterGesturesBridge {
       'GestureTapDragUpdateCallback',
       'GestureTapDragEndCallback',
       'GestureCancelCallback',
-      'VoidCallback',
     ];
   }
 
@@ -662,7 +661,6 @@ class FlutterGesturesBridge {
       'GestureTapDragUpdateCallback': (required: 1, max: 1),
       'GestureTapDragEndCallback': (required: 1, max: 1),
       'GestureCancelCallback': (required: 0, max: 0),
-      'VoidCallback': (required: 0, max: 0),
     };
   }
 
@@ -747,68 +745,52 @@ class FlutterGesturesBridge {
       (source: 'package:flutter/gestures.dart', target: 'package:flutter/src/gestures/tap_and_drag.dart', show: null, hide: null),
       (source: 'package:flutter/gestures.dart', target: 'package:flutter/src/gestures/team.dart', show: null, hide: null),
       (source: 'package:flutter/gestures.dart', target: 'package:flutter/src/gestures/velocity_tracker.dart', show: null, hide: null),
-      (source: 'package:flutter/src/gestures/gesture_settings.dart', target: 'dart:ui', show: {'FlutterView'}, hide: null),
-      (source: 'package:flutter/src/gestures/events.dart', target: 'dart:ui', show: {'Offset', 'PointerDeviceKind'}, hide: null),
       (source: 'package:flutter/src/gestures/events.dart', target: 'package:flutter/foundation.dart', show: {'DiagnosticPropertiesBuilder'}, hide: null),
       (source: 'package:flutter/src/gestures/events.dart', target: 'package:vector_math/vector_math_64.dart', show: {'Matrix4'}, hide: null),
       (source: 'package:flutter/src/gestures/events.dart', target: 'package:flutter/src/gestures/gesture_settings.dart', show: {'DeviceGestureSettings'}, hide: null),
-      (source: 'package:flutter/src/gestures/hit_test.dart', target: 'dart:ui', show: {'Offset'}, hide: null),
       (source: 'package:flutter/src/gestures/hit_test.dart', target: 'package:vector_math/vector_math_64.dart', show: {'Matrix4'}, hide: null),
       (source: 'package:flutter/src/gestures/hit_test.dart', target: 'package:flutter/src/gestures/events.dart', show: {'PointerEvent'}, hide: null),
       (source: 'package:flutter/src/gestures/pointer_router.dart', target: 'package:vector_math/vector_math_64.dart', show: {'Matrix4'}, hide: null),
       (source: 'package:flutter/src/gestures/pointer_router.dart', target: 'package:flutter/src/gestures/events.dart', show: {'PointerEvent'}, hide: null),
       (source: 'package:flutter/src/gestures/pointer_signal_resolver.dart', target: 'package:flutter/src/gestures/events.dart', show: {'PointerSignalEvent'}, hide: null),
-      (source: 'package:flutter/src/gestures/binding.dart', target: 'dart:ui', show: {'Offset'}, hide: null),
       (source: 'package:flutter/src/gestures/binding.dart', target: 'package:flutter/foundation.dart', show: {'DiagnosticsNode', 'InformationCollector'}, hide: null),
       (source: 'package:flutter/src/gestures/binding.dart', target: 'package:flutter/src/gestures/arena.dart', show: {'GestureArenaManager'}, hide: null),
       (source: 'package:flutter/src/gestures/binding.dart', target: 'package:flutter/src/gestures/events.dart', show: {'PointerEvent'}, hide: null),
       (source: 'package:flutter/src/gestures/binding.dart', target: 'package:flutter/src/gestures/hit_test.dart', show: {'HitTestEntry', 'HitTestResult', 'HitTestTarget'}, hide: null),
       (source: 'package:flutter/src/gestures/binding.dart', target: 'package:flutter/src/gestures/pointer_router.dart', show: {'PointerRouter'}, hide: null),
       (source: 'package:flutter/src/gestures/binding.dart', target: 'package:flutter/src/gestures/pointer_signal_resolver.dart', show: {'PointerSignalResolver'}, hide: null),
-      (source: 'package:flutter/src/gestures/converter.dart', target: 'dart:ui', show: {'PointerData'}, hide: null),
       (source: 'package:flutter/src/gestures/converter.dart', target: 'package:flutter/src/gestures/events.dart', show: {'PointerEvent'}, hide: null),
-      (source: 'package:flutter/src/gestures/velocity_tracker.dart', target: 'dart:ui', show: {'Offset', 'PointerDeviceKind'}, hide: null),
-      (source: 'package:flutter/src/gestures/drag_details.dart', target: 'dart:ui', show: {'Offset', 'PointerDeviceKind'}, hide: null),
       (source: 'package:flutter/src/gestures/drag_details.dart', target: 'package:flutter/src/gestures/velocity_tracker.dart', show: {'Velocity'}, hide: null),
       (source: 'package:flutter/src/gestures/drag.dart', target: 'package:flutter/src/gestures/drag_details.dart', show: {'DragEndDetails', 'DragUpdateDetails'}, hide: null),
-      (source: 'package:flutter/src/gestures/eager.dart', target: 'dart:ui', show: {'PointerDeviceKind'}, hide: null),
       (source: 'package:flutter/src/gestures/eager.dart', target: 'package:flutter/src/gestures/events.dart', show: {'PointerDownEvent', 'PointerEvent'}, hide: null),
-      (source: 'package:flutter/src/gestures/force_press.dart', target: 'dart:ui', show: {'Offset', 'PointerDeviceKind'}, hide: null),
       (source: 'package:flutter/src/gestures/force_press.dart', target: 'package:flutter/src/gestures/events.dart', show: {'PointerDownEvent', 'PointerEvent'}, hide: null),
-      (source: 'package:flutter/src/gestures/long_press.dart', target: 'dart:ui', show: {'Offset', 'PointerDeviceKind'}, hide: null),
       (source: 'package:flutter/src/gestures/long_press.dart', target: 'package:flutter/src/gestures/arena.dart', show: {'GestureDisposition'}, hide: null),
       (source: 'package:flutter/src/gestures/long_press.dart', target: 'package:flutter/src/gestures/events.dart', show: {'PointerDownEvent', 'PointerEvent'}, hide: null),
       (source: 'package:flutter/src/gestures/long_press.dart', target: 'package:flutter/src/gestures/velocity_tracker.dart', show: {'Velocity'}, hide: null),
       (source: 'package:flutter/src/gestures/team.dart', target: 'package:flutter/src/gestures/arena.dart', show: {'GestureArenaEntry', 'GestureArenaMember'}, hide: null),
-      (source: 'package:flutter/src/gestures/recognizer.dart', target: 'dart:ui', show: {'Offset', 'PointerDeviceKind'}, hide: null),
       (source: 'package:flutter/src/gestures/recognizer.dart', target: 'package:flutter/foundation.dart', show: {'DiagnosticPropertiesBuilder'}, hide: null),
       (source: 'package:flutter/src/gestures/recognizer.dart', target: 'package:vector_math/vector_math_64.dart', show: {'Matrix4'}, hide: null),
       (source: 'package:flutter/src/gestures/recognizer.dart', target: 'package:flutter/src/gestures/arena.dart', show: {'GestureDisposition'}, hide: null),
       (source: 'package:flutter/src/gestures/recognizer.dart', target: 'package:flutter/src/gestures/events.dart', show: {'PointerDownEvent', 'PointerEvent', 'PointerPanZoomStartEvent'}, hide: null),
       (source: 'package:flutter/src/gestures/recognizer.dart', target: 'package:flutter/src/gestures/gesture_settings.dart', show: {'DeviceGestureSettings'}, hide: null),
       (source: 'package:flutter/src/gestures/recognizer.dart', target: 'package:flutter/src/gestures/team.dart', show: {'GestureArenaTeam'}, hide: null),
-      (source: 'package:flutter/src/gestures/monodrag.dart', target: 'dart:ui', show: {'PointerDeviceKind'}, hide: null),
       (source: 'package:flutter/src/gestures/monodrag.dart', target: 'package:flutter/foundation.dart', show: {'DiagnosticPropertiesBuilder'}, hide: null),
       (source: 'package:flutter/src/gestures/monodrag.dart', target: 'package:flutter/src/gestures/drag.dart', show: {'DragEndDetails', 'DragUpdateDetails'}, hide: null),
       (source: 'package:flutter/src/gestures/monodrag.dart', target: 'package:flutter/src/gestures/drag_details.dart', show: {'DragDownDetails', 'DragStartDetails', 'DragUpdateDetails', 'GestureDragDownCallback', 'GestureDragStartCallback', 'GestureDragUpdateCallback'}, hide: null),
       (source: 'package:flutter/src/gestures/monodrag.dart', target: 'package:flutter/src/gestures/events.dart', show: {'PointerDownEvent', 'PointerEvent', 'PointerPanZoomStartEvent'}, hide: null),
       (source: 'package:flutter/src/gestures/monodrag.dart', target: 'package:flutter/src/gestures/recognizer.dart', show: {'DragStartBehavior'}, hide: null),
       (source: 'package:flutter/src/gestures/monodrag.dart', target: 'package:flutter/src/gestures/velocity_tracker.dart', show: {'VelocityEstimate', 'VelocityTracker'}, hide: null),
-      (source: 'package:flutter/src/gestures/multidrag.dart', target: 'dart:ui', show: {'Offset', 'PointerDeviceKind'}, hide: null),
       (source: 'package:flutter/src/gestures/multidrag.dart', target: 'package:flutter/src/gestures/arena.dart', show: {'GestureDisposition'}, hide: null),
       (source: 'package:flutter/src/gestures/multidrag.dart', target: 'package:flutter/src/gestures/drag.dart', show: {'Drag'}, hide: null),
       (source: 'package:flutter/src/gestures/multidrag.dart', target: 'package:flutter/src/gestures/events.dart', show: {'PointerDownEvent'}, hide: null),
       (source: 'package:flutter/src/gestures/multidrag.dart', target: 'package:flutter/src/gestures/gesture_settings.dart', show: {'DeviceGestureSettings'}, hide: null),
-      (source: 'package:flutter/src/gestures/tap.dart', target: 'dart:ui', show: {'Offset', 'PointerDeviceKind'}, hide: null),
       (source: 'package:flutter/src/gestures/tap.dart', target: 'package:flutter/foundation.dart', show: {'DiagnosticPropertiesBuilder'}, hide: null),
       (source: 'package:flutter/src/gestures/tap.dart', target: 'package:vector_math/vector_math_64.dart', show: {'Matrix4'}, hide: null),
       (source: 'package:flutter/src/gestures/tap.dart', target: 'package:flutter/src/gestures/arena.dart', show: {'GestureDisposition'}, hide: null),
       (source: 'package:flutter/src/gestures/tap.dart', target: 'package:flutter/src/gestures/events.dart', show: {'PointerCancelEvent', 'PointerDownEvent', 'PointerEvent', 'PointerUpEvent'}, hide: null),
-      (source: 'package:flutter/src/gestures/multitap.dart', target: 'dart:ui', show: {'Offset', 'PointerDeviceKind'}, hide: null),
       (source: 'package:flutter/src/gestures/multitap.dart', target: 'package:flutter/src/gestures/events.dart', show: {'PointerDownEvent'}, hide: null),
       (source: 'package:flutter/src/gestures/multitap.dart', target: 'package:flutter/src/gestures/tap.dart', show: {'GestureTapCancelCallback', 'GestureTapDownCallback', 'TapDownDetails', 'TapUpDetails'}, hide: null),
       (source: 'package:flutter/src/gestures/resampler.dart', target: 'package:flutter/src/gestures/events.dart', show: {'PointerEvent'}, hide: null),
-      (source: 'package:flutter/src/gestures/scale.dart', target: 'dart:ui', show: {'Offset', 'PointerDeviceKind'}, hide: null),
       (source: 'package:flutter/src/gestures/scale.dart', target: 'package:flutter/src/gestures/events.dart', show: {'PointerDownEvent', 'PointerEvent', 'PointerPanZoomStartEvent'}, hide: null),
       (source: 'package:flutter/src/gestures/scale.dart', target: 'package:flutter/src/gestures/recognizer.dart', show: {'DragStartBehavior'}, hide: null),
       (source: 'package:flutter/src/gestures/scale.dart', target: 'package:flutter/src/gestures/velocity_tracker.dart', show: {'Velocity'}, hide: null),
@@ -1204,19 +1186,19 @@ class FlutterGesturesBridge {
       },
       'computeHitSlop': (visitor, positional, named, typeArgs) {
         D4.requireMinArgs(positional, 2, 'computeHitSlop');
-        final kind = D4.getRequiredArg<PointerDeviceKind>(positional, 0, 'kind', 'computeHitSlop');
+        final kind = D4.getRequiredArg<dynamic>(positional, 0, 'kind', 'computeHitSlop');
         final settings = D4.getRequiredArg<$flutter_16.DeviceGestureSettings?>(positional, 1, 'settings', 'computeHitSlop');
         return $flutter_13.computeHitSlop(kind, settings);
       },
       'computePanSlop': (visitor, positional, named, typeArgs) {
         D4.requireMinArgs(positional, 2, 'computePanSlop');
-        final kind = D4.getRequiredArg<PointerDeviceKind>(positional, 0, 'kind', 'computePanSlop');
+        final kind = D4.getRequiredArg<dynamic>(positional, 0, 'kind', 'computePanSlop');
         final settings = D4.getRequiredArg<$flutter_16.DeviceGestureSettings?>(positional, 1, 'settings', 'computePanSlop');
         return $flutter_13.computePanSlop(kind, settings);
       },
       'computeScaleSlop': (visitor, positional, named, typeArgs) {
         D4.requireMinArgs(positional, 1, 'computeScaleSlop');
-        final kind = D4.getRequiredArg<PointerDeviceKind>(positional, 0, 'kind', 'computeScaleSlop');
+        final kind = D4.getRequiredArg<dynamic>(positional, 0, 'kind', 'computeScaleSlop');
         return $flutter_13.computeScaleSlop(kind);
       },
       'debugAssertAllGesturesVarsUnset': (visitor, positional, named, typeArgs) {
@@ -1251,9 +1233,9 @@ class FlutterGesturesBridge {
       'nthStylusButton': 'int nthStylusButton(int number)',
       'smallestButton': 'int smallestButton(int buttons)',
       'isSingleButton': 'bool isSingleButton(int buttons)',
-      'computeHitSlop': 'double computeHitSlop(PointerDeviceKind kind, DeviceGestureSettings? settings)',
-      'computePanSlop': 'double computePanSlop(PointerDeviceKind kind, DeviceGestureSettings? settings)',
-      'computeScaleSlop': 'double computeScaleSlop(PointerDeviceKind kind)',
+      'computeHitSlop': 'double computeHitSlop(InvalidType kind, DeviceGestureSettings? settings)',
+      'computePanSlop': 'double computePanSlop(InvalidType kind, DeviceGestureSettings? settings)',
+      'computeScaleSlop': 'double computeScaleSlop(InvalidType kind)',
       'debugAssertAllGesturesVarsUnset': 'bool debugAssertAllGesturesVarsUnset(String reason)',
     };
   }
@@ -1464,7 +1446,7 @@ BridgedClass _createDeviceGestureSettingsBridge() {
       },
       'fromView': (visitor, positional, named) {
         D4.requireMinArgs(positional, 1, 'DeviceGestureSettings');
-        final view = D4.getRequiredArg<FlutterView>(positional, 0, 'view', 'DeviceGestureSettings');
+        final view = D4.getRequiredArg<dynamic>(positional, 0, 'view', 'DeviceGestureSettings');
         return $flutter_16.DeviceGestureSettings.fromView(view);
       },
     },
@@ -1488,7 +1470,7 @@ BridgedClass _createDeviceGestureSettingsBridge() {
     },
     constructorSignatures: {
       '': 'const DeviceGestureSettings({double? touchSlop})',
-      'fromView': 'factory DeviceGestureSettings.fromView(FlutterView view)',
+      'fromView': 'factory DeviceGestureSettings.fromView(InvalidType view)',
     },
     methodSignatures: {
       'toString': 'String toString()',
@@ -1516,9 +1498,7 @@ BridgedClass _createPointerAddedEventBridge() {
         final viewId = D4.getNamedArgWithDefault<int>(named, 'viewId', 0);
         final timeStamp = D4.getNamedArgWithDefault<Duration>(named, 'timeStamp', Duration.zero);
         final pointer = D4.getNamedArgWithDefault<int>(named, 'pointer', 0);
-        final kind = D4.getNamedArgWithDefault<PointerDeviceKind>(named, 'kind', $dart_ui.PointerDeviceKind.touch);
         final device = D4.getNamedArgWithDefault<int>(named, 'device', 0);
-        final position = D4.getNamedArgWithDefault<Offset>(named, 'position', $dart_ui.Offset.zero);
         final obscured = D4.getNamedArgWithDefault<bool>(named, 'obscured', false);
         final pressureMin = D4.getNamedArgWithDefault<double>(named, 'pressureMin', 1.0);
         final pressureMax = D4.getNamedArgWithDefault<double>(named, 'pressureMax', 1.0);
@@ -1529,7 +1509,23 @@ BridgedClass _createPointerAddedEventBridge() {
         final orientation = D4.getNamedArgWithDefault<double>(named, 'orientation', 0.0);
         final tilt = D4.getNamedArgWithDefault<double>(named, 'tilt', 0.0);
         final embedderId = D4.getNamedArgWithDefault<int>(named, 'embedderId', 0);
-        return $flutter_13.PointerAddedEvent(viewId: viewId, timeStamp: timeStamp, pointer: pointer, kind: kind, device: device, position: position, obscured: obscured, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, embedderId: embedderId);
+        if (!named.containsKey('kind') && !named.containsKey('position')) {
+          return $flutter_13.PointerAddedEvent(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, obscured: obscured, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, embedderId: embedderId);
+        }
+        if (named.containsKey('kind') && !named.containsKey('position')) {
+          final kind = D4.getRequiredNamedArg<dynamic>(named, 'kind', 'PointerAddedEvent');
+          return $flutter_13.PointerAddedEvent(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, obscured: obscured, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, embedderId: embedderId, kind: kind);
+        }
+        if (!named.containsKey('kind') && named.containsKey('position')) {
+          final position = D4.getRequiredNamedArg<dynamic>(named, 'position', 'PointerAddedEvent');
+          return $flutter_13.PointerAddedEvent(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, obscured: obscured, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, embedderId: embedderId, position: position);
+        }
+        if (named.containsKey('kind') && named.containsKey('position')) {
+          final kind = D4.getRequiredNamedArg<dynamic>(named, 'kind', 'PointerAddedEvent');
+          final position = D4.getRequiredNamedArg<dynamic>(named, 'position', 'PointerAddedEvent');
+          return $flutter_13.PointerAddedEvent(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, obscured: obscured, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, embedderId: embedderId, kind: kind, position: position);
+        }
+        throw StateError('Unreachable: all named parameter combinations should be covered');
       },
     },
     getters: {
@@ -1576,10 +1572,7 @@ BridgedClass _createPointerAddedEventBridge() {
         final viewId = D4.getOptionalNamedArg<int?>(named, 'viewId');
         final timeStamp = D4.getOptionalNamedArg<Duration?>(named, 'timeStamp');
         final pointer = D4.getOptionalNamedArg<int?>(named, 'pointer');
-        final kind = D4.getOptionalNamedArg<PointerDeviceKind?>(named, 'kind');
         final device = D4.getOptionalNamedArg<int?>(named, 'device');
-        final position = D4.getOptionalNamedArg<Offset?>(named, 'position');
-        final delta = D4.getOptionalNamedArg<Offset?>(named, 'delta');
         final buttons = D4.getOptionalNamedArg<int?>(named, 'buttons');
         final obscured = D4.getOptionalNamedArg<bool?>(named, 'obscured');
         final pressure = D4.getOptionalNamedArg<double?>(named, 'pressure');
@@ -1596,7 +1589,43 @@ BridgedClass _createPointerAddedEventBridge() {
         final tilt = D4.getOptionalNamedArg<double?>(named, 'tilt');
         final synthesized = D4.getOptionalNamedArg<bool?>(named, 'synthesized');
         final embedderId = D4.getOptionalNamedArg<int?>(named, 'embedderId');
-        return t.copyWith(viewId: viewId, timeStamp: timeStamp, pointer: pointer, kind: kind, device: device, position: position, delta: delta, buttons: buttons, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, synthesized: synthesized, embedderId: embedderId);
+        if (!named.containsKey('kind') && !named.containsKey('position') && !named.containsKey('delta')) {
+          return t.copyWith(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, buttons: buttons, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, synthesized: synthesized, embedderId: embedderId);
+        }
+        if (named.containsKey('kind') && !named.containsKey('position') && !named.containsKey('delta')) {
+          final kind = D4.getRequiredNamedArg<dynamic>(named, 'kind', 'copyWith');
+          return t.copyWith(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, buttons: buttons, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, synthesized: synthesized, embedderId: embedderId, kind: kind);
+        }
+        if (!named.containsKey('kind') && named.containsKey('position') && !named.containsKey('delta')) {
+          final position = D4.getRequiredNamedArg<dynamic>(named, 'position', 'copyWith');
+          return t.copyWith(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, buttons: buttons, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, synthesized: synthesized, embedderId: embedderId, position: position);
+        }
+        if (named.containsKey('kind') && named.containsKey('position') && !named.containsKey('delta')) {
+          final kind = D4.getRequiredNamedArg<dynamic>(named, 'kind', 'copyWith');
+          final position = D4.getRequiredNamedArg<dynamic>(named, 'position', 'copyWith');
+          return t.copyWith(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, buttons: buttons, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, synthesized: synthesized, embedderId: embedderId, kind: kind, position: position);
+        }
+        if (!named.containsKey('kind') && !named.containsKey('position') && named.containsKey('delta')) {
+          final delta = D4.getRequiredNamedArg<dynamic>(named, 'delta', 'copyWith');
+          return t.copyWith(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, buttons: buttons, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, synthesized: synthesized, embedderId: embedderId, delta: delta);
+        }
+        if (named.containsKey('kind') && !named.containsKey('position') && named.containsKey('delta')) {
+          final kind = D4.getRequiredNamedArg<dynamic>(named, 'kind', 'copyWith');
+          final delta = D4.getRequiredNamedArg<dynamic>(named, 'delta', 'copyWith');
+          return t.copyWith(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, buttons: buttons, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, synthesized: synthesized, embedderId: embedderId, kind: kind, delta: delta);
+        }
+        if (!named.containsKey('kind') && named.containsKey('position') && named.containsKey('delta')) {
+          final position = D4.getRequiredNamedArg<dynamic>(named, 'position', 'copyWith');
+          final delta = D4.getRequiredNamedArg<dynamic>(named, 'delta', 'copyWith');
+          return t.copyWith(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, buttons: buttons, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, synthesized: synthesized, embedderId: embedderId, position: position, delta: delta);
+        }
+        if (named.containsKey('kind') && named.containsKey('position') && named.containsKey('delta')) {
+          final kind = D4.getRequiredNamedArg<dynamic>(named, 'kind', 'copyWith');
+          final position = D4.getRequiredNamedArg<dynamic>(named, 'position', 'copyWith');
+          final delta = D4.getRequiredNamedArg<dynamic>(named, 'delta', 'copyWith');
+          return t.copyWith(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, buttons: buttons, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, synthesized: synthesized, embedderId: embedderId, kind: kind, position: position, delta: delta);
+        }
+        throw StateError('Unreachable: all named parameter combinations should be covered');
       },
       'toStringShort': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_13.PointerAddedEvent>(target, 'PointerAddedEvent');
@@ -1626,11 +1655,11 @@ BridgedClass _createPointerAddedEventBridge() {
       },
     },
     constructorSignatures: {
-      '': 'const PointerAddedEvent({int viewId = 0, Duration timeStamp = Duration.zero, int pointer = 0, PointerDeviceKind kind = PointerDeviceKind.touch, int device = 0, Offset position = Offset.zero, bool obscured = false, double pressureMin = 1.0, double pressureMax = 1.0, double distance = 0.0, double distanceMax = 0.0, double radiusMin = 0.0, double radiusMax = 0.0, double orientation = 0.0, double tilt = 0.0, int embedderId = 0})',
+      '': 'const PointerAddedEvent({int viewId = 0, Duration timeStamp = Duration.zero, int pointer = 0, InvalidType kind, int device = 0, InvalidType position, bool obscured = false, double pressureMin = 1.0, double pressureMax = 1.0, double distance = 0.0, double distanceMax = 0.0, double radiusMin = 0.0, double radiusMax = 0.0, double orientation = 0.0, double tilt = 0.0, int embedderId = 0})',
     },
     methodSignatures: {
       'transformed': 'PointerAddedEvent transformed(Matrix4? transform)',
-      'copyWith': 'PointerAddedEvent copyWith({int? viewId, Duration? timeStamp, int? pointer, PointerDeviceKind? kind, int? device, Offset? position, Offset? delta, int? buttons, bool? obscured, double? pressure, double? pressureMin, double? pressureMax, double? distance, double? distanceMax, double? size, double? radiusMajor, double? radiusMinor, double? radiusMin, double? radiusMax, double? orientation, double? tilt, bool? synthesized, int? embedderId})',
+      'copyWith': 'PointerAddedEvent copyWith({int? viewId, Duration? timeStamp, int? pointer, InvalidType kind, int? device, InvalidType position, InvalidType delta, int? buttons, bool? obscured, double? pressure, double? pressureMin, double? pressureMax, double? distance, double? distanceMax, double? size, double? radiusMajor, double? radiusMinor, double? radiusMin, double? radiusMax, double? orientation, double? tilt, bool? synthesized, int? embedderId})',
       'toStringShort': 'String toStringShort()',
       'toString': 'String toString({DiagnosticLevel minLevel = DiagnosticLevel.info})',
       'toDiagnosticsNode': 'DiagnosticsNode toDiagnosticsNode({String? name, DiagnosticsTreeStyle? style})',
@@ -1642,10 +1671,10 @@ BridgedClass _createPointerAddedEventBridge() {
       'embedderId': 'int get embedderId',
       'timeStamp': 'Duration get timeStamp',
       'pointer': 'int get pointer',
-      'kind': 'PointerDeviceKind get kind',
+      'kind': 'InvalidType get kind',
       'device': 'int get device',
-      'position': 'Offset get position',
-      'delta': 'Offset get delta',
+      'position': 'InvalidType get position',
+      'delta': 'InvalidType get delta',
       'buttons': 'int get buttons',
       'down': 'bool get down',
       'obscured': 'bool get obscured',
@@ -1665,8 +1694,8 @@ BridgedClass _createPointerAddedEventBridge() {
       'synthesized': 'bool get synthesized',
       'transform': 'Matrix4? get transform',
       'original': 'PointerEvent? get original',
-      'localPosition': 'Offset get localPosition',
-      'localDelta': 'Offset get localDelta',
+      'localPosition': 'InvalidType get localPosition',
+      'localDelta': 'InvalidType get localDelta',
       'distanceMin': 'double get distanceMin',
     },
   );
@@ -1687,9 +1716,7 @@ BridgedClass _createPointerRemovedEventBridge() {
         final viewId = D4.getNamedArgWithDefault<int>(named, 'viewId', 0);
         final timeStamp = D4.getNamedArgWithDefault<Duration>(named, 'timeStamp', Duration.zero);
         final pointer = D4.getNamedArgWithDefault<int>(named, 'pointer', 0);
-        final kind = D4.getNamedArgWithDefault<PointerDeviceKind>(named, 'kind', $dart_ui.PointerDeviceKind.touch);
         final device = D4.getNamedArgWithDefault<int>(named, 'device', 0);
-        final position = D4.getNamedArgWithDefault<Offset>(named, 'position', $dart_ui.Offset.zero);
         final obscured = D4.getNamedArgWithDefault<bool>(named, 'obscured', false);
         final pressureMin = D4.getNamedArgWithDefault<double>(named, 'pressureMin', 1.0);
         final pressureMax = D4.getNamedArgWithDefault<double>(named, 'pressureMax', 1.0);
@@ -1698,7 +1725,23 @@ BridgedClass _createPointerRemovedEventBridge() {
         final radiusMax = D4.getNamedArgWithDefault<double>(named, 'radiusMax', 0.0);
         final original = D4.getOptionalNamedArg<$flutter_13.PointerRemovedEvent?>(named, 'original');
         final embedderId = D4.getNamedArgWithDefault<int>(named, 'embedderId', 0);
-        return $flutter_13.PointerRemovedEvent(viewId: viewId, timeStamp: timeStamp, pointer: pointer, kind: kind, device: device, position: position, obscured: obscured, pressureMin: pressureMin, pressureMax: pressureMax, distanceMax: distanceMax, radiusMin: radiusMin, radiusMax: radiusMax, original: original, embedderId: embedderId);
+        if (!named.containsKey('kind') && !named.containsKey('position')) {
+          return $flutter_13.PointerRemovedEvent(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, obscured: obscured, pressureMin: pressureMin, pressureMax: pressureMax, distanceMax: distanceMax, radiusMin: radiusMin, radiusMax: radiusMax, original: original, embedderId: embedderId);
+        }
+        if (named.containsKey('kind') && !named.containsKey('position')) {
+          final kind = D4.getRequiredNamedArg<dynamic>(named, 'kind', 'PointerRemovedEvent');
+          return $flutter_13.PointerRemovedEvent(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, obscured: obscured, pressureMin: pressureMin, pressureMax: pressureMax, distanceMax: distanceMax, radiusMin: radiusMin, radiusMax: radiusMax, original: original, embedderId: embedderId, kind: kind);
+        }
+        if (!named.containsKey('kind') && named.containsKey('position')) {
+          final position = D4.getRequiredNamedArg<dynamic>(named, 'position', 'PointerRemovedEvent');
+          return $flutter_13.PointerRemovedEvent(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, obscured: obscured, pressureMin: pressureMin, pressureMax: pressureMax, distanceMax: distanceMax, radiusMin: radiusMin, radiusMax: radiusMax, original: original, embedderId: embedderId, position: position);
+        }
+        if (named.containsKey('kind') && named.containsKey('position')) {
+          final kind = D4.getRequiredNamedArg<dynamic>(named, 'kind', 'PointerRemovedEvent');
+          final position = D4.getRequiredNamedArg<dynamic>(named, 'position', 'PointerRemovedEvent');
+          return $flutter_13.PointerRemovedEvent(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, obscured: obscured, pressureMin: pressureMin, pressureMax: pressureMax, distanceMax: distanceMax, radiusMin: radiusMin, radiusMax: radiusMax, original: original, embedderId: embedderId, kind: kind, position: position);
+        }
+        throw StateError('Unreachable: all named parameter combinations should be covered');
       },
     },
     getters: {
@@ -1745,10 +1788,7 @@ BridgedClass _createPointerRemovedEventBridge() {
         final viewId = D4.getOptionalNamedArg<int?>(named, 'viewId');
         final timeStamp = D4.getOptionalNamedArg<Duration?>(named, 'timeStamp');
         final pointer = D4.getOptionalNamedArg<int?>(named, 'pointer');
-        final kind = D4.getOptionalNamedArg<PointerDeviceKind?>(named, 'kind');
         final device = D4.getOptionalNamedArg<int?>(named, 'device');
-        final position = D4.getOptionalNamedArg<Offset?>(named, 'position');
-        final delta = D4.getOptionalNamedArg<Offset?>(named, 'delta');
         final buttons = D4.getOptionalNamedArg<int?>(named, 'buttons');
         final obscured = D4.getOptionalNamedArg<bool?>(named, 'obscured');
         final pressure = D4.getOptionalNamedArg<double?>(named, 'pressure');
@@ -1765,7 +1805,43 @@ BridgedClass _createPointerRemovedEventBridge() {
         final tilt = D4.getOptionalNamedArg<double?>(named, 'tilt');
         final synthesized = D4.getOptionalNamedArg<bool?>(named, 'synthesized');
         final embedderId = D4.getOptionalNamedArg<int?>(named, 'embedderId');
-        return t.copyWith(viewId: viewId, timeStamp: timeStamp, pointer: pointer, kind: kind, device: device, position: position, delta: delta, buttons: buttons, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, synthesized: synthesized, embedderId: embedderId);
+        if (!named.containsKey('kind') && !named.containsKey('position') && !named.containsKey('delta')) {
+          return t.copyWith(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, buttons: buttons, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, synthesized: synthesized, embedderId: embedderId);
+        }
+        if (named.containsKey('kind') && !named.containsKey('position') && !named.containsKey('delta')) {
+          final kind = D4.getRequiredNamedArg<dynamic>(named, 'kind', 'copyWith');
+          return t.copyWith(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, buttons: buttons, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, synthesized: synthesized, embedderId: embedderId, kind: kind);
+        }
+        if (!named.containsKey('kind') && named.containsKey('position') && !named.containsKey('delta')) {
+          final position = D4.getRequiredNamedArg<dynamic>(named, 'position', 'copyWith');
+          return t.copyWith(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, buttons: buttons, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, synthesized: synthesized, embedderId: embedderId, position: position);
+        }
+        if (named.containsKey('kind') && named.containsKey('position') && !named.containsKey('delta')) {
+          final kind = D4.getRequiredNamedArg<dynamic>(named, 'kind', 'copyWith');
+          final position = D4.getRequiredNamedArg<dynamic>(named, 'position', 'copyWith');
+          return t.copyWith(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, buttons: buttons, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, synthesized: synthesized, embedderId: embedderId, kind: kind, position: position);
+        }
+        if (!named.containsKey('kind') && !named.containsKey('position') && named.containsKey('delta')) {
+          final delta = D4.getRequiredNamedArg<dynamic>(named, 'delta', 'copyWith');
+          return t.copyWith(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, buttons: buttons, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, synthesized: synthesized, embedderId: embedderId, delta: delta);
+        }
+        if (named.containsKey('kind') && !named.containsKey('position') && named.containsKey('delta')) {
+          final kind = D4.getRequiredNamedArg<dynamic>(named, 'kind', 'copyWith');
+          final delta = D4.getRequiredNamedArg<dynamic>(named, 'delta', 'copyWith');
+          return t.copyWith(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, buttons: buttons, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, synthesized: synthesized, embedderId: embedderId, kind: kind, delta: delta);
+        }
+        if (!named.containsKey('kind') && named.containsKey('position') && named.containsKey('delta')) {
+          final position = D4.getRequiredNamedArg<dynamic>(named, 'position', 'copyWith');
+          final delta = D4.getRequiredNamedArg<dynamic>(named, 'delta', 'copyWith');
+          return t.copyWith(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, buttons: buttons, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, synthesized: synthesized, embedderId: embedderId, position: position, delta: delta);
+        }
+        if (named.containsKey('kind') && named.containsKey('position') && named.containsKey('delta')) {
+          final kind = D4.getRequiredNamedArg<dynamic>(named, 'kind', 'copyWith');
+          final position = D4.getRequiredNamedArg<dynamic>(named, 'position', 'copyWith');
+          final delta = D4.getRequiredNamedArg<dynamic>(named, 'delta', 'copyWith');
+          return t.copyWith(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, buttons: buttons, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, synthesized: synthesized, embedderId: embedderId, kind: kind, position: position, delta: delta);
+        }
+        throw StateError('Unreachable: all named parameter combinations should be covered');
       },
       'toStringShort': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_13.PointerRemovedEvent>(target, 'PointerRemovedEvent');
@@ -1795,11 +1871,11 @@ BridgedClass _createPointerRemovedEventBridge() {
       },
     },
     constructorSignatures: {
-      '': 'const PointerRemovedEvent({int viewId = 0, Duration timeStamp = Duration.zero, int pointer = 0, PointerDeviceKind kind = PointerDeviceKind.touch, int device = 0, Offset position = Offset.zero, bool obscured = false, double pressureMin = 1.0, double pressureMax = 1.0, double distanceMax = 0.0, double radiusMin = 0.0, double radiusMax = 0.0, PointerRemovedEvent? original, int embedderId = 0})',
+      '': 'const PointerRemovedEvent({int viewId = 0, Duration timeStamp = Duration.zero, int pointer = 0, InvalidType kind, int device = 0, InvalidType position, bool obscured = false, double pressureMin = 1.0, double pressureMax = 1.0, double distanceMax = 0.0, double radiusMin = 0.0, double radiusMax = 0.0, PointerRemovedEvent? original, int embedderId = 0})',
     },
     methodSignatures: {
       'transformed': 'PointerRemovedEvent transformed(Matrix4? transform)',
-      'copyWith': 'PointerRemovedEvent copyWith({int? viewId, Duration? timeStamp, int? pointer, PointerDeviceKind? kind, int? device, Offset? position, Offset? delta, int? buttons, bool? obscured, double? pressure, double? pressureMin, double? pressureMax, double? distance, double? distanceMax, double? size, double? radiusMajor, double? radiusMinor, double? radiusMin, double? radiusMax, double? orientation, double? tilt, bool? synthesized, int? embedderId})',
+      'copyWith': 'PointerRemovedEvent copyWith({int? viewId, Duration? timeStamp, int? pointer, InvalidType kind, int? device, InvalidType position, InvalidType delta, int? buttons, bool? obscured, double? pressure, double? pressureMin, double? pressureMax, double? distance, double? distanceMax, double? size, double? radiusMajor, double? radiusMinor, double? radiusMin, double? radiusMax, double? orientation, double? tilt, bool? synthesized, int? embedderId})',
       'toStringShort': 'String toStringShort()',
       'toString': 'String toString({DiagnosticLevel minLevel = DiagnosticLevel.info})',
       'toDiagnosticsNode': 'DiagnosticsNode toDiagnosticsNode({String? name, DiagnosticsTreeStyle? style})',
@@ -1811,10 +1887,10 @@ BridgedClass _createPointerRemovedEventBridge() {
       'embedderId': 'int get embedderId',
       'timeStamp': 'Duration get timeStamp',
       'pointer': 'int get pointer',
-      'kind': 'PointerDeviceKind get kind',
+      'kind': 'InvalidType get kind',
       'device': 'int get device',
-      'position': 'Offset get position',
-      'delta': 'Offset get delta',
+      'position': 'InvalidType get position',
+      'delta': 'InvalidType get delta',
       'buttons': 'int get buttons',
       'down': 'bool get down',
       'obscured': 'bool get obscured',
@@ -1834,8 +1910,8 @@ BridgedClass _createPointerRemovedEventBridge() {
       'synthesized': 'bool get synthesized',
       'transform': 'Matrix4? get transform',
       'original': 'PointerEvent? get original',
-      'localPosition': 'Offset get localPosition',
-      'localDelta': 'Offset get localDelta',
+      'localPosition': 'InvalidType get localPosition',
+      'localDelta': 'InvalidType get localDelta',
       'distanceMin': 'double get distanceMin',
     },
   );
@@ -1855,11 +1931,8 @@ BridgedClass _createPointerHoverEventBridge() {
       '': (visitor, positional, named) {
         final viewId = D4.getNamedArgWithDefault<int>(named, 'viewId', 0);
         final timeStamp = D4.getNamedArgWithDefault<Duration>(named, 'timeStamp', Duration.zero);
-        final kind = D4.getNamedArgWithDefault<PointerDeviceKind>(named, 'kind', $dart_ui.PointerDeviceKind.touch);
         final pointer = D4.getNamedArgWithDefault<int>(named, 'pointer', 0);
         final device = D4.getNamedArgWithDefault<int>(named, 'device', 0);
-        final position = D4.getNamedArgWithDefault<Offset>(named, 'position', $dart_ui.Offset.zero);
-        final delta = D4.getNamedArgWithDefault<Offset>(named, 'delta', $dart_ui.Offset.zero);
         final buttons = D4.getNamedArgWithDefault<int>(named, 'buttons', 0);
         final obscured = D4.getNamedArgWithDefault<bool>(named, 'obscured', false);
         final pressureMin = D4.getNamedArgWithDefault<double>(named, 'pressureMin', 1.0);
@@ -1875,7 +1948,43 @@ BridgedClass _createPointerHoverEventBridge() {
         final tilt = D4.getNamedArgWithDefault<double>(named, 'tilt', 0.0);
         final synthesized = D4.getNamedArgWithDefault<bool>(named, 'synthesized', false);
         final embedderId = D4.getNamedArgWithDefault<int>(named, 'embedderId', 0);
-        return $flutter_13.PointerHoverEvent(viewId: viewId, timeStamp: timeStamp, kind: kind, pointer: pointer, device: device, position: position, delta: delta, buttons: buttons, obscured: obscured, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, synthesized: synthesized, embedderId: embedderId);
+        if (!named.containsKey('kind') && !named.containsKey('position') && !named.containsKey('delta')) {
+          return $flutter_13.PointerHoverEvent(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, buttons: buttons, obscured: obscured, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, synthesized: synthesized, embedderId: embedderId);
+        }
+        if (named.containsKey('kind') && !named.containsKey('position') && !named.containsKey('delta')) {
+          final kind = D4.getRequiredNamedArg<dynamic>(named, 'kind', 'PointerHoverEvent');
+          return $flutter_13.PointerHoverEvent(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, buttons: buttons, obscured: obscured, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, synthesized: synthesized, embedderId: embedderId, kind: kind);
+        }
+        if (!named.containsKey('kind') && named.containsKey('position') && !named.containsKey('delta')) {
+          final position = D4.getRequiredNamedArg<dynamic>(named, 'position', 'PointerHoverEvent');
+          return $flutter_13.PointerHoverEvent(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, buttons: buttons, obscured: obscured, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, synthesized: synthesized, embedderId: embedderId, position: position);
+        }
+        if (named.containsKey('kind') && named.containsKey('position') && !named.containsKey('delta')) {
+          final kind = D4.getRequiredNamedArg<dynamic>(named, 'kind', 'PointerHoverEvent');
+          final position = D4.getRequiredNamedArg<dynamic>(named, 'position', 'PointerHoverEvent');
+          return $flutter_13.PointerHoverEvent(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, buttons: buttons, obscured: obscured, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, synthesized: synthesized, embedderId: embedderId, kind: kind, position: position);
+        }
+        if (!named.containsKey('kind') && !named.containsKey('position') && named.containsKey('delta')) {
+          final delta = D4.getRequiredNamedArg<dynamic>(named, 'delta', 'PointerHoverEvent');
+          return $flutter_13.PointerHoverEvent(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, buttons: buttons, obscured: obscured, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, synthesized: synthesized, embedderId: embedderId, delta: delta);
+        }
+        if (named.containsKey('kind') && !named.containsKey('position') && named.containsKey('delta')) {
+          final kind = D4.getRequiredNamedArg<dynamic>(named, 'kind', 'PointerHoverEvent');
+          final delta = D4.getRequiredNamedArg<dynamic>(named, 'delta', 'PointerHoverEvent');
+          return $flutter_13.PointerHoverEvent(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, buttons: buttons, obscured: obscured, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, synthesized: synthesized, embedderId: embedderId, kind: kind, delta: delta);
+        }
+        if (!named.containsKey('kind') && named.containsKey('position') && named.containsKey('delta')) {
+          final position = D4.getRequiredNamedArg<dynamic>(named, 'position', 'PointerHoverEvent');
+          final delta = D4.getRequiredNamedArg<dynamic>(named, 'delta', 'PointerHoverEvent');
+          return $flutter_13.PointerHoverEvent(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, buttons: buttons, obscured: obscured, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, synthesized: synthesized, embedderId: embedderId, position: position, delta: delta);
+        }
+        if (named.containsKey('kind') && named.containsKey('position') && named.containsKey('delta')) {
+          final kind = D4.getRequiredNamedArg<dynamic>(named, 'kind', 'PointerHoverEvent');
+          final position = D4.getRequiredNamedArg<dynamic>(named, 'position', 'PointerHoverEvent');
+          final delta = D4.getRequiredNamedArg<dynamic>(named, 'delta', 'PointerHoverEvent');
+          return $flutter_13.PointerHoverEvent(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, buttons: buttons, obscured: obscured, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, synthesized: synthesized, embedderId: embedderId, kind: kind, position: position, delta: delta);
+        }
+        throw StateError('Unreachable: all named parameter combinations should be covered');
       },
     },
     getters: {
@@ -1922,10 +2031,7 @@ BridgedClass _createPointerHoverEventBridge() {
         final viewId = D4.getOptionalNamedArg<int?>(named, 'viewId');
         final timeStamp = D4.getOptionalNamedArg<Duration?>(named, 'timeStamp');
         final pointer = D4.getOptionalNamedArg<int?>(named, 'pointer');
-        final kind = D4.getOptionalNamedArg<PointerDeviceKind?>(named, 'kind');
         final device = D4.getOptionalNamedArg<int?>(named, 'device');
-        final position = D4.getOptionalNamedArg<Offset?>(named, 'position');
-        final delta = D4.getOptionalNamedArg<Offset?>(named, 'delta');
         final buttons = D4.getOptionalNamedArg<int?>(named, 'buttons');
         final obscured = D4.getOptionalNamedArg<bool?>(named, 'obscured');
         final pressure = D4.getOptionalNamedArg<double?>(named, 'pressure');
@@ -1942,7 +2048,43 @@ BridgedClass _createPointerHoverEventBridge() {
         final tilt = D4.getOptionalNamedArg<double?>(named, 'tilt');
         final synthesized = D4.getOptionalNamedArg<bool?>(named, 'synthesized');
         final embedderId = D4.getOptionalNamedArg<int?>(named, 'embedderId');
-        return t.copyWith(viewId: viewId, timeStamp: timeStamp, pointer: pointer, kind: kind, device: device, position: position, delta: delta, buttons: buttons, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, synthesized: synthesized, embedderId: embedderId);
+        if (!named.containsKey('kind') && !named.containsKey('position') && !named.containsKey('delta')) {
+          return t.copyWith(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, buttons: buttons, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, synthesized: synthesized, embedderId: embedderId);
+        }
+        if (named.containsKey('kind') && !named.containsKey('position') && !named.containsKey('delta')) {
+          final kind = D4.getRequiredNamedArg<dynamic>(named, 'kind', 'copyWith');
+          return t.copyWith(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, buttons: buttons, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, synthesized: synthesized, embedderId: embedderId, kind: kind);
+        }
+        if (!named.containsKey('kind') && named.containsKey('position') && !named.containsKey('delta')) {
+          final position = D4.getRequiredNamedArg<dynamic>(named, 'position', 'copyWith');
+          return t.copyWith(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, buttons: buttons, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, synthesized: synthesized, embedderId: embedderId, position: position);
+        }
+        if (named.containsKey('kind') && named.containsKey('position') && !named.containsKey('delta')) {
+          final kind = D4.getRequiredNamedArg<dynamic>(named, 'kind', 'copyWith');
+          final position = D4.getRequiredNamedArg<dynamic>(named, 'position', 'copyWith');
+          return t.copyWith(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, buttons: buttons, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, synthesized: synthesized, embedderId: embedderId, kind: kind, position: position);
+        }
+        if (!named.containsKey('kind') && !named.containsKey('position') && named.containsKey('delta')) {
+          final delta = D4.getRequiredNamedArg<dynamic>(named, 'delta', 'copyWith');
+          return t.copyWith(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, buttons: buttons, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, synthesized: synthesized, embedderId: embedderId, delta: delta);
+        }
+        if (named.containsKey('kind') && !named.containsKey('position') && named.containsKey('delta')) {
+          final kind = D4.getRequiredNamedArg<dynamic>(named, 'kind', 'copyWith');
+          final delta = D4.getRequiredNamedArg<dynamic>(named, 'delta', 'copyWith');
+          return t.copyWith(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, buttons: buttons, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, synthesized: synthesized, embedderId: embedderId, kind: kind, delta: delta);
+        }
+        if (!named.containsKey('kind') && named.containsKey('position') && named.containsKey('delta')) {
+          final position = D4.getRequiredNamedArg<dynamic>(named, 'position', 'copyWith');
+          final delta = D4.getRequiredNamedArg<dynamic>(named, 'delta', 'copyWith');
+          return t.copyWith(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, buttons: buttons, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, synthesized: synthesized, embedderId: embedderId, position: position, delta: delta);
+        }
+        if (named.containsKey('kind') && named.containsKey('position') && named.containsKey('delta')) {
+          final kind = D4.getRequiredNamedArg<dynamic>(named, 'kind', 'copyWith');
+          final position = D4.getRequiredNamedArg<dynamic>(named, 'position', 'copyWith');
+          final delta = D4.getRequiredNamedArg<dynamic>(named, 'delta', 'copyWith');
+          return t.copyWith(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, buttons: buttons, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, synthesized: synthesized, embedderId: embedderId, kind: kind, position: position, delta: delta);
+        }
+        throw StateError('Unreachable: all named parameter combinations should be covered');
       },
       'toStringShort': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_13.PointerHoverEvent>(target, 'PointerHoverEvent');
@@ -1972,11 +2114,11 @@ BridgedClass _createPointerHoverEventBridge() {
       },
     },
     constructorSignatures: {
-      '': 'const PointerHoverEvent({int viewId = 0, Duration timeStamp = Duration.zero, PointerDeviceKind kind = PointerDeviceKind.touch, int pointer = 0, int device = 0, Offset position = Offset.zero, Offset delta = Offset.zero, int buttons = 0, bool obscured = false, double pressureMin = 1.0, double pressureMax = 1.0, double distance = 0.0, double distanceMax = 0.0, double size = 0.0, double radiusMajor = 0.0, double radiusMinor = 0.0, double radiusMin = 0.0, double radiusMax = 0.0, double orientation = 0.0, double tilt = 0.0, bool synthesized = false, int embedderId = 0})',
+      '': 'const PointerHoverEvent({int viewId = 0, Duration timeStamp = Duration.zero, InvalidType kind, int pointer = 0, int device = 0, InvalidType position, InvalidType delta, int buttons = 0, bool obscured = false, double pressureMin = 1.0, double pressureMax = 1.0, double distance = 0.0, double distanceMax = 0.0, double size = 0.0, double radiusMajor = 0.0, double radiusMinor = 0.0, double radiusMin = 0.0, double radiusMax = 0.0, double orientation = 0.0, double tilt = 0.0, bool synthesized = false, int embedderId = 0})',
     },
     methodSignatures: {
       'transformed': 'PointerHoverEvent transformed(Matrix4? transform)',
-      'copyWith': 'PointerHoverEvent copyWith({int? viewId, Duration? timeStamp, int? pointer, PointerDeviceKind? kind, int? device, Offset? position, Offset? delta, int? buttons, bool? obscured, double? pressure, double? pressureMin, double? pressureMax, double? distance, double? distanceMax, double? size, double? radiusMajor, double? radiusMinor, double? radiusMin, double? radiusMax, double? orientation, double? tilt, bool? synthesized, int? embedderId})',
+      'copyWith': 'PointerHoverEvent copyWith({int? viewId, Duration? timeStamp, int? pointer, InvalidType kind, int? device, InvalidType position, InvalidType delta, int? buttons, bool? obscured, double? pressure, double? pressureMin, double? pressureMax, double? distance, double? distanceMax, double? size, double? radiusMajor, double? radiusMinor, double? radiusMin, double? radiusMax, double? orientation, double? tilt, bool? synthesized, int? embedderId})',
       'toStringShort': 'String toStringShort()',
       'toString': 'String toString({DiagnosticLevel minLevel = DiagnosticLevel.info})',
       'toDiagnosticsNode': 'DiagnosticsNode toDiagnosticsNode({String? name, DiagnosticsTreeStyle? style})',
@@ -1988,10 +2130,10 @@ BridgedClass _createPointerHoverEventBridge() {
       'embedderId': 'int get embedderId',
       'timeStamp': 'Duration get timeStamp',
       'pointer': 'int get pointer',
-      'kind': 'PointerDeviceKind get kind',
+      'kind': 'InvalidType get kind',
       'device': 'int get device',
-      'position': 'Offset get position',
-      'delta': 'Offset get delta',
+      'position': 'InvalidType get position',
+      'delta': 'InvalidType get delta',
       'buttons': 'int get buttons',
       'down': 'bool get down',
       'obscured': 'bool get obscured',
@@ -2011,8 +2153,8 @@ BridgedClass _createPointerHoverEventBridge() {
       'synthesized': 'bool get synthesized',
       'transform': 'Matrix4? get transform',
       'original': 'PointerEvent? get original',
-      'localPosition': 'Offset get localPosition',
-      'localDelta': 'Offset get localDelta',
+      'localPosition': 'InvalidType get localPosition',
+      'localDelta': 'InvalidType get localDelta',
       'distanceMin': 'double get distanceMin',
     },
   );
@@ -2033,10 +2175,7 @@ BridgedClass _createPointerEnterEventBridge() {
         final viewId = D4.getNamedArgWithDefault<int>(named, 'viewId', 0);
         final timeStamp = D4.getNamedArgWithDefault<Duration>(named, 'timeStamp', Duration.zero);
         final pointer = D4.getNamedArgWithDefault<int>(named, 'pointer', 0);
-        final kind = D4.getNamedArgWithDefault<PointerDeviceKind>(named, 'kind', $dart_ui.PointerDeviceKind.touch);
         final device = D4.getNamedArgWithDefault<int>(named, 'device', 0);
-        final position = D4.getNamedArgWithDefault<Offset>(named, 'position', $dart_ui.Offset.zero);
-        final delta = D4.getNamedArgWithDefault<Offset>(named, 'delta', $dart_ui.Offset.zero);
         final buttons = D4.getNamedArgWithDefault<int>(named, 'buttons', 0);
         final obscured = D4.getNamedArgWithDefault<bool>(named, 'obscured', false);
         final pressureMin = D4.getNamedArgWithDefault<double>(named, 'pressureMin', 1.0);
@@ -2053,7 +2192,43 @@ BridgedClass _createPointerEnterEventBridge() {
         final down = D4.getNamedArgWithDefault<bool>(named, 'down', false);
         final synthesized = D4.getNamedArgWithDefault<bool>(named, 'synthesized', false);
         final embedderId = D4.getNamedArgWithDefault<int>(named, 'embedderId', 0);
-        return $flutter_13.PointerEnterEvent(viewId: viewId, timeStamp: timeStamp, pointer: pointer, kind: kind, device: device, position: position, delta: delta, buttons: buttons, obscured: obscured, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, down: down, synthesized: synthesized, embedderId: embedderId);
+        if (!named.containsKey('kind') && !named.containsKey('position') && !named.containsKey('delta')) {
+          return $flutter_13.PointerEnterEvent(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, buttons: buttons, obscured: obscured, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, down: down, synthesized: synthesized, embedderId: embedderId);
+        }
+        if (named.containsKey('kind') && !named.containsKey('position') && !named.containsKey('delta')) {
+          final kind = D4.getRequiredNamedArg<dynamic>(named, 'kind', 'PointerEnterEvent');
+          return $flutter_13.PointerEnterEvent(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, buttons: buttons, obscured: obscured, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, down: down, synthesized: synthesized, embedderId: embedderId, kind: kind);
+        }
+        if (!named.containsKey('kind') && named.containsKey('position') && !named.containsKey('delta')) {
+          final position = D4.getRequiredNamedArg<dynamic>(named, 'position', 'PointerEnterEvent');
+          return $flutter_13.PointerEnterEvent(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, buttons: buttons, obscured: obscured, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, down: down, synthesized: synthesized, embedderId: embedderId, position: position);
+        }
+        if (named.containsKey('kind') && named.containsKey('position') && !named.containsKey('delta')) {
+          final kind = D4.getRequiredNamedArg<dynamic>(named, 'kind', 'PointerEnterEvent');
+          final position = D4.getRequiredNamedArg<dynamic>(named, 'position', 'PointerEnterEvent');
+          return $flutter_13.PointerEnterEvent(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, buttons: buttons, obscured: obscured, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, down: down, synthesized: synthesized, embedderId: embedderId, kind: kind, position: position);
+        }
+        if (!named.containsKey('kind') && !named.containsKey('position') && named.containsKey('delta')) {
+          final delta = D4.getRequiredNamedArg<dynamic>(named, 'delta', 'PointerEnterEvent');
+          return $flutter_13.PointerEnterEvent(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, buttons: buttons, obscured: obscured, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, down: down, synthesized: synthesized, embedderId: embedderId, delta: delta);
+        }
+        if (named.containsKey('kind') && !named.containsKey('position') && named.containsKey('delta')) {
+          final kind = D4.getRequiredNamedArg<dynamic>(named, 'kind', 'PointerEnterEvent');
+          final delta = D4.getRequiredNamedArg<dynamic>(named, 'delta', 'PointerEnterEvent');
+          return $flutter_13.PointerEnterEvent(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, buttons: buttons, obscured: obscured, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, down: down, synthesized: synthesized, embedderId: embedderId, kind: kind, delta: delta);
+        }
+        if (!named.containsKey('kind') && named.containsKey('position') && named.containsKey('delta')) {
+          final position = D4.getRequiredNamedArg<dynamic>(named, 'position', 'PointerEnterEvent');
+          final delta = D4.getRequiredNamedArg<dynamic>(named, 'delta', 'PointerEnterEvent');
+          return $flutter_13.PointerEnterEvent(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, buttons: buttons, obscured: obscured, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, down: down, synthesized: synthesized, embedderId: embedderId, position: position, delta: delta);
+        }
+        if (named.containsKey('kind') && named.containsKey('position') && named.containsKey('delta')) {
+          final kind = D4.getRequiredNamedArg<dynamic>(named, 'kind', 'PointerEnterEvent');
+          final position = D4.getRequiredNamedArg<dynamic>(named, 'position', 'PointerEnterEvent');
+          final delta = D4.getRequiredNamedArg<dynamic>(named, 'delta', 'PointerEnterEvent');
+          return $flutter_13.PointerEnterEvent(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, buttons: buttons, obscured: obscured, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, down: down, synthesized: synthesized, embedderId: embedderId, kind: kind, position: position, delta: delta);
+        }
+        throw StateError('Unreachable: all named parameter combinations should be covered');
       },
       'fromMouseEvent': (visitor, positional, named) {
         D4.requireMinArgs(positional, 1, 'PointerEnterEvent');
@@ -2105,10 +2280,7 @@ BridgedClass _createPointerEnterEventBridge() {
         final viewId = D4.getOptionalNamedArg<int?>(named, 'viewId');
         final timeStamp = D4.getOptionalNamedArg<Duration?>(named, 'timeStamp');
         final pointer = D4.getOptionalNamedArg<int?>(named, 'pointer');
-        final kind = D4.getOptionalNamedArg<PointerDeviceKind?>(named, 'kind');
         final device = D4.getOptionalNamedArg<int?>(named, 'device');
-        final position = D4.getOptionalNamedArg<Offset?>(named, 'position');
-        final delta = D4.getOptionalNamedArg<Offset?>(named, 'delta');
         final buttons = D4.getOptionalNamedArg<int?>(named, 'buttons');
         final obscured = D4.getOptionalNamedArg<bool?>(named, 'obscured');
         final pressure = D4.getOptionalNamedArg<double?>(named, 'pressure');
@@ -2125,7 +2297,43 @@ BridgedClass _createPointerEnterEventBridge() {
         final tilt = D4.getOptionalNamedArg<double?>(named, 'tilt');
         final synthesized = D4.getOptionalNamedArg<bool?>(named, 'synthesized');
         final embedderId = D4.getOptionalNamedArg<int?>(named, 'embedderId');
-        return t.copyWith(viewId: viewId, timeStamp: timeStamp, pointer: pointer, kind: kind, device: device, position: position, delta: delta, buttons: buttons, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, synthesized: synthesized, embedderId: embedderId);
+        if (!named.containsKey('kind') && !named.containsKey('position') && !named.containsKey('delta')) {
+          return t.copyWith(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, buttons: buttons, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, synthesized: synthesized, embedderId: embedderId);
+        }
+        if (named.containsKey('kind') && !named.containsKey('position') && !named.containsKey('delta')) {
+          final kind = D4.getRequiredNamedArg<dynamic>(named, 'kind', 'copyWith');
+          return t.copyWith(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, buttons: buttons, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, synthesized: synthesized, embedderId: embedderId, kind: kind);
+        }
+        if (!named.containsKey('kind') && named.containsKey('position') && !named.containsKey('delta')) {
+          final position = D4.getRequiredNamedArg<dynamic>(named, 'position', 'copyWith');
+          return t.copyWith(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, buttons: buttons, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, synthesized: synthesized, embedderId: embedderId, position: position);
+        }
+        if (named.containsKey('kind') && named.containsKey('position') && !named.containsKey('delta')) {
+          final kind = D4.getRequiredNamedArg<dynamic>(named, 'kind', 'copyWith');
+          final position = D4.getRequiredNamedArg<dynamic>(named, 'position', 'copyWith');
+          return t.copyWith(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, buttons: buttons, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, synthesized: synthesized, embedderId: embedderId, kind: kind, position: position);
+        }
+        if (!named.containsKey('kind') && !named.containsKey('position') && named.containsKey('delta')) {
+          final delta = D4.getRequiredNamedArg<dynamic>(named, 'delta', 'copyWith');
+          return t.copyWith(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, buttons: buttons, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, synthesized: synthesized, embedderId: embedderId, delta: delta);
+        }
+        if (named.containsKey('kind') && !named.containsKey('position') && named.containsKey('delta')) {
+          final kind = D4.getRequiredNamedArg<dynamic>(named, 'kind', 'copyWith');
+          final delta = D4.getRequiredNamedArg<dynamic>(named, 'delta', 'copyWith');
+          return t.copyWith(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, buttons: buttons, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, synthesized: synthesized, embedderId: embedderId, kind: kind, delta: delta);
+        }
+        if (!named.containsKey('kind') && named.containsKey('position') && named.containsKey('delta')) {
+          final position = D4.getRequiredNamedArg<dynamic>(named, 'position', 'copyWith');
+          final delta = D4.getRequiredNamedArg<dynamic>(named, 'delta', 'copyWith');
+          return t.copyWith(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, buttons: buttons, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, synthesized: synthesized, embedderId: embedderId, position: position, delta: delta);
+        }
+        if (named.containsKey('kind') && named.containsKey('position') && named.containsKey('delta')) {
+          final kind = D4.getRequiredNamedArg<dynamic>(named, 'kind', 'copyWith');
+          final position = D4.getRequiredNamedArg<dynamic>(named, 'position', 'copyWith');
+          final delta = D4.getRequiredNamedArg<dynamic>(named, 'delta', 'copyWith');
+          return t.copyWith(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, buttons: buttons, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, synthesized: synthesized, embedderId: embedderId, kind: kind, position: position, delta: delta);
+        }
+        throw StateError('Unreachable: all named parameter combinations should be covered');
       },
       'toStringShort': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_13.PointerEnterEvent>(target, 'PointerEnterEvent');
@@ -2155,12 +2363,12 @@ BridgedClass _createPointerEnterEventBridge() {
       },
     },
     constructorSignatures: {
-      '': 'const PointerEnterEvent({int viewId = 0, Duration timeStamp = Duration.zero, int pointer = 0, PointerDeviceKind kind = PointerDeviceKind.touch, int device = 0, Offset position = Offset.zero, Offset delta = Offset.zero, int buttons = 0, bool obscured = false, double pressureMin = 1.0, double pressureMax = 1.0, double distance = 0.0, double distanceMax = 0.0, double size = 0.0, double radiusMajor = 0.0, double radiusMinor = 0.0, double radiusMin = 0.0, double radiusMax = 0.0, double orientation = 0.0, double tilt = 0.0, bool down = false, bool synthesized = false, int embedderId = 0})',
+      '': 'const PointerEnterEvent({int viewId = 0, Duration timeStamp = Duration.zero, int pointer = 0, InvalidType kind, int device = 0, InvalidType position, InvalidType delta, int buttons = 0, bool obscured = false, double pressureMin = 1.0, double pressureMax = 1.0, double distance = 0.0, double distanceMax = 0.0, double size = 0.0, double radiusMajor = 0.0, double radiusMinor = 0.0, double radiusMin = 0.0, double radiusMax = 0.0, double orientation = 0.0, double tilt = 0.0, bool down = false, bool synthesized = false, int embedderId = 0})',
       'fromMouseEvent': 'factory PointerEnterEvent.fromMouseEvent(PointerEvent event)',
     },
     methodSignatures: {
       'transformed': 'PointerEnterEvent transformed(Matrix4? transform)',
-      'copyWith': 'PointerEnterEvent copyWith({int? viewId, Duration? timeStamp, int? pointer, PointerDeviceKind? kind, int? device, Offset? position, Offset? delta, int? buttons, bool? obscured, double? pressure, double? pressureMin, double? pressureMax, double? distance, double? distanceMax, double? size, double? radiusMajor, double? radiusMinor, double? radiusMin, double? radiusMax, double? orientation, double? tilt, bool? synthesized, int? embedderId})',
+      'copyWith': 'PointerEnterEvent copyWith({int? viewId, Duration? timeStamp, int? pointer, InvalidType kind, int? device, InvalidType position, InvalidType delta, int? buttons, bool? obscured, double? pressure, double? pressureMin, double? pressureMax, double? distance, double? distanceMax, double? size, double? radiusMajor, double? radiusMinor, double? radiusMin, double? radiusMax, double? orientation, double? tilt, bool? synthesized, int? embedderId})',
       'toStringShort': 'String toStringShort()',
       'toString': 'String toString({DiagnosticLevel minLevel = DiagnosticLevel.info})',
       'toDiagnosticsNode': 'DiagnosticsNode toDiagnosticsNode({String? name, DiagnosticsTreeStyle? style})',
@@ -2172,10 +2380,10 @@ BridgedClass _createPointerEnterEventBridge() {
       'embedderId': 'int get embedderId',
       'timeStamp': 'Duration get timeStamp',
       'pointer': 'int get pointer',
-      'kind': 'PointerDeviceKind get kind',
+      'kind': 'InvalidType get kind',
       'device': 'int get device',
-      'position': 'Offset get position',
-      'delta': 'Offset get delta',
+      'position': 'InvalidType get position',
+      'delta': 'InvalidType get delta',
       'buttons': 'int get buttons',
       'down': 'bool get down',
       'obscured': 'bool get obscured',
@@ -2195,8 +2403,8 @@ BridgedClass _createPointerEnterEventBridge() {
       'synthesized': 'bool get synthesized',
       'transform': 'Matrix4? get transform',
       'original': 'PointerEvent? get original',
-      'localPosition': 'Offset get localPosition',
-      'localDelta': 'Offset get localDelta',
+      'localPosition': 'InvalidType get localPosition',
+      'localDelta': 'InvalidType get localDelta',
       'distanceMin': 'double get distanceMin',
     },
   );
@@ -2216,11 +2424,8 @@ BridgedClass _createPointerExitEventBridge() {
       '': (visitor, positional, named) {
         final viewId = D4.getNamedArgWithDefault<int>(named, 'viewId', 0);
         final timeStamp = D4.getNamedArgWithDefault<Duration>(named, 'timeStamp', Duration.zero);
-        final kind = D4.getNamedArgWithDefault<PointerDeviceKind>(named, 'kind', $dart_ui.PointerDeviceKind.touch);
         final pointer = D4.getNamedArgWithDefault<int>(named, 'pointer', 0);
         final device = D4.getNamedArgWithDefault<int>(named, 'device', 0);
-        final position = D4.getNamedArgWithDefault<Offset>(named, 'position', $dart_ui.Offset.zero);
-        final delta = D4.getNamedArgWithDefault<Offset>(named, 'delta', $dart_ui.Offset.zero);
         final buttons = D4.getNamedArgWithDefault<int>(named, 'buttons', 0);
         final obscured = D4.getNamedArgWithDefault<bool>(named, 'obscured', false);
         final pressureMin = D4.getNamedArgWithDefault<double>(named, 'pressureMin', 1.0);
@@ -2237,7 +2442,43 @@ BridgedClass _createPointerExitEventBridge() {
         final down = D4.getNamedArgWithDefault<bool>(named, 'down', false);
         final synthesized = D4.getNamedArgWithDefault<bool>(named, 'synthesized', false);
         final embedderId = D4.getNamedArgWithDefault<int>(named, 'embedderId', 0);
-        return $flutter_13.PointerExitEvent(viewId: viewId, timeStamp: timeStamp, kind: kind, pointer: pointer, device: device, position: position, delta: delta, buttons: buttons, obscured: obscured, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, down: down, synthesized: synthesized, embedderId: embedderId);
+        if (!named.containsKey('kind') && !named.containsKey('position') && !named.containsKey('delta')) {
+          return $flutter_13.PointerExitEvent(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, buttons: buttons, obscured: obscured, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, down: down, synthesized: synthesized, embedderId: embedderId);
+        }
+        if (named.containsKey('kind') && !named.containsKey('position') && !named.containsKey('delta')) {
+          final kind = D4.getRequiredNamedArg<dynamic>(named, 'kind', 'PointerExitEvent');
+          return $flutter_13.PointerExitEvent(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, buttons: buttons, obscured: obscured, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, down: down, synthesized: synthesized, embedderId: embedderId, kind: kind);
+        }
+        if (!named.containsKey('kind') && named.containsKey('position') && !named.containsKey('delta')) {
+          final position = D4.getRequiredNamedArg<dynamic>(named, 'position', 'PointerExitEvent');
+          return $flutter_13.PointerExitEvent(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, buttons: buttons, obscured: obscured, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, down: down, synthesized: synthesized, embedderId: embedderId, position: position);
+        }
+        if (named.containsKey('kind') && named.containsKey('position') && !named.containsKey('delta')) {
+          final kind = D4.getRequiredNamedArg<dynamic>(named, 'kind', 'PointerExitEvent');
+          final position = D4.getRequiredNamedArg<dynamic>(named, 'position', 'PointerExitEvent');
+          return $flutter_13.PointerExitEvent(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, buttons: buttons, obscured: obscured, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, down: down, synthesized: synthesized, embedderId: embedderId, kind: kind, position: position);
+        }
+        if (!named.containsKey('kind') && !named.containsKey('position') && named.containsKey('delta')) {
+          final delta = D4.getRequiredNamedArg<dynamic>(named, 'delta', 'PointerExitEvent');
+          return $flutter_13.PointerExitEvent(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, buttons: buttons, obscured: obscured, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, down: down, synthesized: synthesized, embedderId: embedderId, delta: delta);
+        }
+        if (named.containsKey('kind') && !named.containsKey('position') && named.containsKey('delta')) {
+          final kind = D4.getRequiredNamedArg<dynamic>(named, 'kind', 'PointerExitEvent');
+          final delta = D4.getRequiredNamedArg<dynamic>(named, 'delta', 'PointerExitEvent');
+          return $flutter_13.PointerExitEvent(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, buttons: buttons, obscured: obscured, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, down: down, synthesized: synthesized, embedderId: embedderId, kind: kind, delta: delta);
+        }
+        if (!named.containsKey('kind') && named.containsKey('position') && named.containsKey('delta')) {
+          final position = D4.getRequiredNamedArg<dynamic>(named, 'position', 'PointerExitEvent');
+          final delta = D4.getRequiredNamedArg<dynamic>(named, 'delta', 'PointerExitEvent');
+          return $flutter_13.PointerExitEvent(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, buttons: buttons, obscured: obscured, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, down: down, synthesized: synthesized, embedderId: embedderId, position: position, delta: delta);
+        }
+        if (named.containsKey('kind') && named.containsKey('position') && named.containsKey('delta')) {
+          final kind = D4.getRequiredNamedArg<dynamic>(named, 'kind', 'PointerExitEvent');
+          final position = D4.getRequiredNamedArg<dynamic>(named, 'position', 'PointerExitEvent');
+          final delta = D4.getRequiredNamedArg<dynamic>(named, 'delta', 'PointerExitEvent');
+          return $flutter_13.PointerExitEvent(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, buttons: buttons, obscured: obscured, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, down: down, synthesized: synthesized, embedderId: embedderId, kind: kind, position: position, delta: delta);
+        }
+        throw StateError('Unreachable: all named parameter combinations should be covered');
       },
       'fromMouseEvent': (visitor, positional, named) {
         D4.requireMinArgs(positional, 1, 'PointerExitEvent');
@@ -2289,10 +2530,7 @@ BridgedClass _createPointerExitEventBridge() {
         final viewId = D4.getOptionalNamedArg<int?>(named, 'viewId');
         final timeStamp = D4.getOptionalNamedArg<Duration?>(named, 'timeStamp');
         final pointer = D4.getOptionalNamedArg<int?>(named, 'pointer');
-        final kind = D4.getOptionalNamedArg<PointerDeviceKind?>(named, 'kind');
         final device = D4.getOptionalNamedArg<int?>(named, 'device');
-        final position = D4.getOptionalNamedArg<Offset?>(named, 'position');
-        final delta = D4.getOptionalNamedArg<Offset?>(named, 'delta');
         final buttons = D4.getOptionalNamedArg<int?>(named, 'buttons');
         final obscured = D4.getOptionalNamedArg<bool?>(named, 'obscured');
         final pressure = D4.getOptionalNamedArg<double?>(named, 'pressure');
@@ -2309,7 +2547,43 @@ BridgedClass _createPointerExitEventBridge() {
         final tilt = D4.getOptionalNamedArg<double?>(named, 'tilt');
         final synthesized = D4.getOptionalNamedArg<bool?>(named, 'synthesized');
         final embedderId = D4.getOptionalNamedArg<int?>(named, 'embedderId');
-        return t.copyWith(viewId: viewId, timeStamp: timeStamp, pointer: pointer, kind: kind, device: device, position: position, delta: delta, buttons: buttons, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, synthesized: synthesized, embedderId: embedderId);
+        if (!named.containsKey('kind') && !named.containsKey('position') && !named.containsKey('delta')) {
+          return t.copyWith(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, buttons: buttons, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, synthesized: synthesized, embedderId: embedderId);
+        }
+        if (named.containsKey('kind') && !named.containsKey('position') && !named.containsKey('delta')) {
+          final kind = D4.getRequiredNamedArg<dynamic>(named, 'kind', 'copyWith');
+          return t.copyWith(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, buttons: buttons, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, synthesized: synthesized, embedderId: embedderId, kind: kind);
+        }
+        if (!named.containsKey('kind') && named.containsKey('position') && !named.containsKey('delta')) {
+          final position = D4.getRequiredNamedArg<dynamic>(named, 'position', 'copyWith');
+          return t.copyWith(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, buttons: buttons, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, synthesized: synthesized, embedderId: embedderId, position: position);
+        }
+        if (named.containsKey('kind') && named.containsKey('position') && !named.containsKey('delta')) {
+          final kind = D4.getRequiredNamedArg<dynamic>(named, 'kind', 'copyWith');
+          final position = D4.getRequiredNamedArg<dynamic>(named, 'position', 'copyWith');
+          return t.copyWith(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, buttons: buttons, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, synthesized: synthesized, embedderId: embedderId, kind: kind, position: position);
+        }
+        if (!named.containsKey('kind') && !named.containsKey('position') && named.containsKey('delta')) {
+          final delta = D4.getRequiredNamedArg<dynamic>(named, 'delta', 'copyWith');
+          return t.copyWith(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, buttons: buttons, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, synthesized: synthesized, embedderId: embedderId, delta: delta);
+        }
+        if (named.containsKey('kind') && !named.containsKey('position') && named.containsKey('delta')) {
+          final kind = D4.getRequiredNamedArg<dynamic>(named, 'kind', 'copyWith');
+          final delta = D4.getRequiredNamedArg<dynamic>(named, 'delta', 'copyWith');
+          return t.copyWith(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, buttons: buttons, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, synthesized: synthesized, embedderId: embedderId, kind: kind, delta: delta);
+        }
+        if (!named.containsKey('kind') && named.containsKey('position') && named.containsKey('delta')) {
+          final position = D4.getRequiredNamedArg<dynamic>(named, 'position', 'copyWith');
+          final delta = D4.getRequiredNamedArg<dynamic>(named, 'delta', 'copyWith');
+          return t.copyWith(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, buttons: buttons, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, synthesized: synthesized, embedderId: embedderId, position: position, delta: delta);
+        }
+        if (named.containsKey('kind') && named.containsKey('position') && named.containsKey('delta')) {
+          final kind = D4.getRequiredNamedArg<dynamic>(named, 'kind', 'copyWith');
+          final position = D4.getRequiredNamedArg<dynamic>(named, 'position', 'copyWith');
+          final delta = D4.getRequiredNamedArg<dynamic>(named, 'delta', 'copyWith');
+          return t.copyWith(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, buttons: buttons, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, synthesized: synthesized, embedderId: embedderId, kind: kind, position: position, delta: delta);
+        }
+        throw StateError('Unreachable: all named parameter combinations should be covered');
       },
       'toStringShort': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_13.PointerExitEvent>(target, 'PointerExitEvent');
@@ -2339,12 +2613,12 @@ BridgedClass _createPointerExitEventBridge() {
       },
     },
     constructorSignatures: {
-      '': 'const PointerExitEvent({int viewId = 0, Duration timeStamp = Duration.zero, PointerDeviceKind kind = PointerDeviceKind.touch, int pointer = 0, int device = 0, Offset position = Offset.zero, Offset delta = Offset.zero, int buttons = 0, bool obscured = false, double pressureMin = 1.0, double pressureMax = 1.0, double distance = 0.0, double distanceMax = 0.0, double size = 0.0, double radiusMajor = 0.0, double radiusMinor = 0.0, double radiusMin = 0.0, double radiusMax = 0.0, double orientation = 0.0, double tilt = 0.0, bool down = false, bool synthesized = false, int embedderId = 0})',
+      '': 'const PointerExitEvent({int viewId = 0, Duration timeStamp = Duration.zero, InvalidType kind, int pointer = 0, int device = 0, InvalidType position, InvalidType delta, int buttons = 0, bool obscured = false, double pressureMin = 1.0, double pressureMax = 1.0, double distance = 0.0, double distanceMax = 0.0, double size = 0.0, double radiusMajor = 0.0, double radiusMinor = 0.0, double radiusMin = 0.0, double radiusMax = 0.0, double orientation = 0.0, double tilt = 0.0, bool down = false, bool synthesized = false, int embedderId = 0})',
       'fromMouseEvent': 'factory PointerExitEvent.fromMouseEvent(PointerEvent event)',
     },
     methodSignatures: {
       'transformed': 'PointerExitEvent transformed(Matrix4? transform)',
-      'copyWith': 'PointerExitEvent copyWith({int? viewId, Duration? timeStamp, int? pointer, PointerDeviceKind? kind, int? device, Offset? position, Offset? delta, int? buttons, bool? obscured, double? pressure, double? pressureMin, double? pressureMax, double? distance, double? distanceMax, double? size, double? radiusMajor, double? radiusMinor, double? radiusMin, double? radiusMax, double? orientation, double? tilt, bool? synthesized, int? embedderId})',
+      'copyWith': 'PointerExitEvent copyWith({int? viewId, Duration? timeStamp, int? pointer, InvalidType kind, int? device, InvalidType position, InvalidType delta, int? buttons, bool? obscured, double? pressure, double? pressureMin, double? pressureMax, double? distance, double? distanceMax, double? size, double? radiusMajor, double? radiusMinor, double? radiusMin, double? radiusMax, double? orientation, double? tilt, bool? synthesized, int? embedderId})',
       'toStringShort': 'String toStringShort()',
       'toString': 'String toString({DiagnosticLevel minLevel = DiagnosticLevel.info})',
       'toDiagnosticsNode': 'DiagnosticsNode toDiagnosticsNode({String? name, DiagnosticsTreeStyle? style})',
@@ -2356,10 +2630,10 @@ BridgedClass _createPointerExitEventBridge() {
       'embedderId': 'int get embedderId',
       'timeStamp': 'Duration get timeStamp',
       'pointer': 'int get pointer',
-      'kind': 'PointerDeviceKind get kind',
+      'kind': 'InvalidType get kind',
       'device': 'int get device',
-      'position': 'Offset get position',
-      'delta': 'Offset get delta',
+      'position': 'InvalidType get position',
+      'delta': 'InvalidType get delta',
       'buttons': 'int get buttons',
       'down': 'bool get down',
       'obscured': 'bool get obscured',
@@ -2379,8 +2653,8 @@ BridgedClass _createPointerExitEventBridge() {
       'synthesized': 'bool get synthesized',
       'transform': 'Matrix4? get transform',
       'original': 'PointerEvent? get original',
-      'localPosition': 'Offset get localPosition',
-      'localDelta': 'Offset get localDelta',
+      'localPosition': 'InvalidType get localPosition',
+      'localDelta': 'InvalidType get localDelta',
       'distanceMin': 'double get distanceMin',
     },
   );
@@ -2401,9 +2675,7 @@ BridgedClass _createPointerDownEventBridge() {
         final viewId = D4.getNamedArgWithDefault<int>(named, 'viewId', 0);
         final timeStamp = D4.getNamedArgWithDefault<Duration>(named, 'timeStamp', Duration.zero);
         final pointer = D4.getNamedArgWithDefault<int>(named, 'pointer', 0);
-        final kind = D4.getNamedArgWithDefault<PointerDeviceKind>(named, 'kind', $dart_ui.PointerDeviceKind.touch);
         final device = D4.getNamedArgWithDefault<int>(named, 'device', 0);
-        final position = D4.getNamedArgWithDefault<Offset>(named, 'position', $dart_ui.Offset.zero);
         final obscured = D4.getNamedArgWithDefault<bool>(named, 'obscured', false);
         final pressure = D4.getNamedArgWithDefault<double>(named, 'pressure', 1.0);
         final pressureMin = D4.getNamedArgWithDefault<double>(named, 'pressureMin', 1.0);
@@ -2417,12 +2689,41 @@ BridgedClass _createPointerDownEventBridge() {
         final orientation = D4.getNamedArgWithDefault<double>(named, 'orientation', 0.0);
         final tilt = D4.getNamedArgWithDefault<double>(named, 'tilt', 0.0);
         final embedderId = D4.getNamedArgWithDefault<int>(named, 'embedderId', 0);
-        if (!named.containsKey('buttons')) {
-          return $flutter_13.PointerDownEvent(viewId: viewId, timeStamp: timeStamp, pointer: pointer, kind: kind, device: device, position: position, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, embedderId: embedderId);
+        if (!named.containsKey('kind') && !named.containsKey('position') && !named.containsKey('buttons')) {
+          return $flutter_13.PointerDownEvent(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, embedderId: embedderId);
         }
-        if (named.containsKey('buttons')) {
+        if (named.containsKey('kind') && !named.containsKey('position') && !named.containsKey('buttons')) {
+          final kind = D4.getRequiredNamedArg<dynamic>(named, 'kind', 'PointerDownEvent');
+          return $flutter_13.PointerDownEvent(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, embedderId: embedderId, kind: kind);
+        }
+        if (!named.containsKey('kind') && named.containsKey('position') && !named.containsKey('buttons')) {
+          final position = D4.getRequiredNamedArg<dynamic>(named, 'position', 'PointerDownEvent');
+          return $flutter_13.PointerDownEvent(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, embedderId: embedderId, position: position);
+        }
+        if (named.containsKey('kind') && named.containsKey('position') && !named.containsKey('buttons')) {
+          final kind = D4.getRequiredNamedArg<dynamic>(named, 'kind', 'PointerDownEvent');
+          final position = D4.getRequiredNamedArg<dynamic>(named, 'position', 'PointerDownEvent');
+          return $flutter_13.PointerDownEvent(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, embedderId: embedderId, kind: kind, position: position);
+        }
+        if (!named.containsKey('kind') && !named.containsKey('position') && named.containsKey('buttons')) {
           final buttons = D4.getRequiredNamedArg<int>(named, 'buttons', 'PointerDownEvent');
-          return $flutter_13.PointerDownEvent(viewId: viewId, timeStamp: timeStamp, pointer: pointer, kind: kind, device: device, position: position, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, embedderId: embedderId, buttons: buttons);
+          return $flutter_13.PointerDownEvent(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, embedderId: embedderId, buttons: buttons);
+        }
+        if (named.containsKey('kind') && !named.containsKey('position') && named.containsKey('buttons')) {
+          final kind = D4.getRequiredNamedArg<dynamic>(named, 'kind', 'PointerDownEvent');
+          final buttons = D4.getRequiredNamedArg<int>(named, 'buttons', 'PointerDownEvent');
+          return $flutter_13.PointerDownEvent(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, embedderId: embedderId, kind: kind, buttons: buttons);
+        }
+        if (!named.containsKey('kind') && named.containsKey('position') && named.containsKey('buttons')) {
+          final position = D4.getRequiredNamedArg<dynamic>(named, 'position', 'PointerDownEvent');
+          final buttons = D4.getRequiredNamedArg<int>(named, 'buttons', 'PointerDownEvent');
+          return $flutter_13.PointerDownEvent(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, embedderId: embedderId, position: position, buttons: buttons);
+        }
+        if (named.containsKey('kind') && named.containsKey('position') && named.containsKey('buttons')) {
+          final kind = D4.getRequiredNamedArg<dynamic>(named, 'kind', 'PointerDownEvent');
+          final position = D4.getRequiredNamedArg<dynamic>(named, 'position', 'PointerDownEvent');
+          final buttons = D4.getRequiredNamedArg<int>(named, 'buttons', 'PointerDownEvent');
+          return $flutter_13.PointerDownEvent(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, embedderId: embedderId, kind: kind, position: position, buttons: buttons);
         }
         throw StateError('Unreachable: all named parameter combinations should be covered');
       },
@@ -2471,10 +2772,7 @@ BridgedClass _createPointerDownEventBridge() {
         final viewId = D4.getOptionalNamedArg<int?>(named, 'viewId');
         final timeStamp = D4.getOptionalNamedArg<Duration?>(named, 'timeStamp');
         final pointer = D4.getOptionalNamedArg<int?>(named, 'pointer');
-        final kind = D4.getOptionalNamedArg<PointerDeviceKind?>(named, 'kind');
         final device = D4.getOptionalNamedArg<int?>(named, 'device');
-        final position = D4.getOptionalNamedArg<Offset?>(named, 'position');
-        final delta = D4.getOptionalNamedArg<Offset?>(named, 'delta');
         final buttons = D4.getOptionalNamedArg<int?>(named, 'buttons');
         final obscured = D4.getOptionalNamedArg<bool?>(named, 'obscured');
         final pressure = D4.getOptionalNamedArg<double?>(named, 'pressure');
@@ -2491,7 +2789,43 @@ BridgedClass _createPointerDownEventBridge() {
         final tilt = D4.getOptionalNamedArg<double?>(named, 'tilt');
         final synthesized = D4.getOptionalNamedArg<bool?>(named, 'synthesized');
         final embedderId = D4.getOptionalNamedArg<int?>(named, 'embedderId');
-        return t.copyWith(viewId: viewId, timeStamp: timeStamp, pointer: pointer, kind: kind, device: device, position: position, delta: delta, buttons: buttons, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, synthesized: synthesized, embedderId: embedderId);
+        if (!named.containsKey('kind') && !named.containsKey('position') && !named.containsKey('delta')) {
+          return t.copyWith(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, buttons: buttons, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, synthesized: synthesized, embedderId: embedderId);
+        }
+        if (named.containsKey('kind') && !named.containsKey('position') && !named.containsKey('delta')) {
+          final kind = D4.getRequiredNamedArg<dynamic>(named, 'kind', 'copyWith');
+          return t.copyWith(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, buttons: buttons, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, synthesized: synthesized, embedderId: embedderId, kind: kind);
+        }
+        if (!named.containsKey('kind') && named.containsKey('position') && !named.containsKey('delta')) {
+          final position = D4.getRequiredNamedArg<dynamic>(named, 'position', 'copyWith');
+          return t.copyWith(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, buttons: buttons, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, synthesized: synthesized, embedderId: embedderId, position: position);
+        }
+        if (named.containsKey('kind') && named.containsKey('position') && !named.containsKey('delta')) {
+          final kind = D4.getRequiredNamedArg<dynamic>(named, 'kind', 'copyWith');
+          final position = D4.getRequiredNamedArg<dynamic>(named, 'position', 'copyWith');
+          return t.copyWith(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, buttons: buttons, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, synthesized: synthesized, embedderId: embedderId, kind: kind, position: position);
+        }
+        if (!named.containsKey('kind') && !named.containsKey('position') && named.containsKey('delta')) {
+          final delta = D4.getRequiredNamedArg<dynamic>(named, 'delta', 'copyWith');
+          return t.copyWith(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, buttons: buttons, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, synthesized: synthesized, embedderId: embedderId, delta: delta);
+        }
+        if (named.containsKey('kind') && !named.containsKey('position') && named.containsKey('delta')) {
+          final kind = D4.getRequiredNamedArg<dynamic>(named, 'kind', 'copyWith');
+          final delta = D4.getRequiredNamedArg<dynamic>(named, 'delta', 'copyWith');
+          return t.copyWith(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, buttons: buttons, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, synthesized: synthesized, embedderId: embedderId, kind: kind, delta: delta);
+        }
+        if (!named.containsKey('kind') && named.containsKey('position') && named.containsKey('delta')) {
+          final position = D4.getRequiredNamedArg<dynamic>(named, 'position', 'copyWith');
+          final delta = D4.getRequiredNamedArg<dynamic>(named, 'delta', 'copyWith');
+          return t.copyWith(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, buttons: buttons, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, synthesized: synthesized, embedderId: embedderId, position: position, delta: delta);
+        }
+        if (named.containsKey('kind') && named.containsKey('position') && named.containsKey('delta')) {
+          final kind = D4.getRequiredNamedArg<dynamic>(named, 'kind', 'copyWith');
+          final position = D4.getRequiredNamedArg<dynamic>(named, 'position', 'copyWith');
+          final delta = D4.getRequiredNamedArg<dynamic>(named, 'delta', 'copyWith');
+          return t.copyWith(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, buttons: buttons, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, synthesized: synthesized, embedderId: embedderId, kind: kind, position: position, delta: delta);
+        }
+        throw StateError('Unreachable: all named parameter combinations should be covered');
       },
       'toStringShort': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_13.PointerDownEvent>(target, 'PointerDownEvent');
@@ -2521,11 +2855,11 @@ BridgedClass _createPointerDownEventBridge() {
       },
     },
     constructorSignatures: {
-      '': 'const PointerDownEvent({int viewId = 0, Duration timeStamp = Duration.zero, int pointer = 0, PointerDeviceKind kind = PointerDeviceKind.touch, int device = 0, Offset position = Offset.zero, int buttons = kPrimaryButton, bool obscured = false, double pressure = 1.0, double pressureMin = 1.0, double pressureMax = 1.0, double distanceMax = 0.0, double size = 0.0, double radiusMajor = 0.0, double radiusMinor = 0.0, double radiusMin = 0.0, double radiusMax = 0.0, double orientation = 0.0, double tilt = 0.0, int embedderId = 0})',
+      '': 'const PointerDownEvent({int viewId = 0, Duration timeStamp = Duration.zero, int pointer = 0, InvalidType kind, int device = 0, InvalidType position, int buttons = kPrimaryButton, bool obscured = false, double pressure = 1.0, double pressureMin = 1.0, double pressureMax = 1.0, double distanceMax = 0.0, double size = 0.0, double radiusMajor = 0.0, double radiusMinor = 0.0, double radiusMin = 0.0, double radiusMax = 0.0, double orientation = 0.0, double tilt = 0.0, int embedderId = 0})',
     },
     methodSignatures: {
       'transformed': 'PointerDownEvent transformed(Matrix4? transform)',
-      'copyWith': 'PointerDownEvent copyWith({int? viewId, Duration? timeStamp, int? pointer, PointerDeviceKind? kind, int? device, Offset? position, Offset? delta, int? buttons, bool? obscured, double? pressure, double? pressureMin, double? pressureMax, double? distance, double? distanceMax, double? size, double? radiusMajor, double? radiusMinor, double? radiusMin, double? radiusMax, double? orientation, double? tilt, bool? synthesized, int? embedderId})',
+      'copyWith': 'PointerDownEvent copyWith({int? viewId, Duration? timeStamp, int? pointer, InvalidType kind, int? device, InvalidType position, InvalidType delta, int? buttons, bool? obscured, double? pressure, double? pressureMin, double? pressureMax, double? distance, double? distanceMax, double? size, double? radiusMajor, double? radiusMinor, double? radiusMin, double? radiusMax, double? orientation, double? tilt, bool? synthesized, int? embedderId})',
       'toStringShort': 'String toStringShort()',
       'toString': 'String toString({DiagnosticLevel minLevel = DiagnosticLevel.info})',
       'toDiagnosticsNode': 'DiagnosticsNode toDiagnosticsNode({String? name, DiagnosticsTreeStyle? style})',
@@ -2537,10 +2871,10 @@ BridgedClass _createPointerDownEventBridge() {
       'embedderId': 'int get embedderId',
       'timeStamp': 'Duration get timeStamp',
       'pointer': 'int get pointer',
-      'kind': 'PointerDeviceKind get kind',
+      'kind': 'InvalidType get kind',
       'device': 'int get device',
-      'position': 'Offset get position',
-      'delta': 'Offset get delta',
+      'position': 'InvalidType get position',
+      'delta': 'InvalidType get delta',
       'buttons': 'int get buttons',
       'down': 'bool get down',
       'obscured': 'bool get obscured',
@@ -2560,8 +2894,8 @@ BridgedClass _createPointerDownEventBridge() {
       'synthesized': 'bool get synthesized',
       'transform': 'Matrix4? get transform',
       'original': 'PointerEvent? get original',
-      'localPosition': 'Offset get localPosition',
-      'localDelta': 'Offset get localDelta',
+      'localPosition': 'InvalidType get localPosition',
+      'localDelta': 'InvalidType get localDelta',
       'distanceMin': 'double get distanceMin',
     },
   );
@@ -2582,10 +2916,7 @@ BridgedClass _createPointerMoveEventBridge() {
         final viewId = D4.getNamedArgWithDefault<int>(named, 'viewId', 0);
         final timeStamp = D4.getNamedArgWithDefault<Duration>(named, 'timeStamp', Duration.zero);
         final pointer = D4.getNamedArgWithDefault<int>(named, 'pointer', 0);
-        final kind = D4.getNamedArgWithDefault<PointerDeviceKind>(named, 'kind', $dart_ui.PointerDeviceKind.touch);
         final device = D4.getNamedArgWithDefault<int>(named, 'device', 0);
-        final position = D4.getNamedArgWithDefault<Offset>(named, 'position', $dart_ui.Offset.zero);
-        final delta = D4.getNamedArgWithDefault<Offset>(named, 'delta', $dart_ui.Offset.zero);
         final obscured = D4.getNamedArgWithDefault<bool>(named, 'obscured', false);
         final pressure = D4.getNamedArgWithDefault<double>(named, 'pressure', 1.0);
         final pressureMin = D4.getNamedArgWithDefault<double>(named, 'pressureMin', 1.0);
@@ -2601,12 +2932,85 @@ BridgedClass _createPointerMoveEventBridge() {
         final platformData = D4.getNamedArgWithDefault<int>(named, 'platformData', 0);
         final synthesized = D4.getNamedArgWithDefault<bool>(named, 'synthesized', false);
         final embedderId = D4.getNamedArgWithDefault<int>(named, 'embedderId', 0);
-        if (!named.containsKey('buttons')) {
-          return $flutter_13.PointerMoveEvent(viewId: viewId, timeStamp: timeStamp, pointer: pointer, kind: kind, device: device, position: position, delta: delta, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, platformData: platformData, synthesized: synthesized, embedderId: embedderId);
+        if (!named.containsKey('kind') && !named.containsKey('position') && !named.containsKey('delta') && !named.containsKey('buttons')) {
+          return $flutter_13.PointerMoveEvent(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, platformData: platformData, synthesized: synthesized, embedderId: embedderId);
         }
-        if (named.containsKey('buttons')) {
+        if (named.containsKey('kind') && !named.containsKey('position') && !named.containsKey('delta') && !named.containsKey('buttons')) {
+          final kind = D4.getRequiredNamedArg<dynamic>(named, 'kind', 'PointerMoveEvent');
+          return $flutter_13.PointerMoveEvent(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, platformData: platformData, synthesized: synthesized, embedderId: embedderId, kind: kind);
+        }
+        if (!named.containsKey('kind') && named.containsKey('position') && !named.containsKey('delta') && !named.containsKey('buttons')) {
+          final position = D4.getRequiredNamedArg<dynamic>(named, 'position', 'PointerMoveEvent');
+          return $flutter_13.PointerMoveEvent(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, platformData: platformData, synthesized: synthesized, embedderId: embedderId, position: position);
+        }
+        if (named.containsKey('kind') && named.containsKey('position') && !named.containsKey('delta') && !named.containsKey('buttons')) {
+          final kind = D4.getRequiredNamedArg<dynamic>(named, 'kind', 'PointerMoveEvent');
+          final position = D4.getRequiredNamedArg<dynamic>(named, 'position', 'PointerMoveEvent');
+          return $flutter_13.PointerMoveEvent(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, platformData: platformData, synthesized: synthesized, embedderId: embedderId, kind: kind, position: position);
+        }
+        if (!named.containsKey('kind') && !named.containsKey('position') && named.containsKey('delta') && !named.containsKey('buttons')) {
+          final delta = D4.getRequiredNamedArg<dynamic>(named, 'delta', 'PointerMoveEvent');
+          return $flutter_13.PointerMoveEvent(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, platformData: platformData, synthesized: synthesized, embedderId: embedderId, delta: delta);
+        }
+        if (named.containsKey('kind') && !named.containsKey('position') && named.containsKey('delta') && !named.containsKey('buttons')) {
+          final kind = D4.getRequiredNamedArg<dynamic>(named, 'kind', 'PointerMoveEvent');
+          final delta = D4.getRequiredNamedArg<dynamic>(named, 'delta', 'PointerMoveEvent');
+          return $flutter_13.PointerMoveEvent(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, platformData: platformData, synthesized: synthesized, embedderId: embedderId, kind: kind, delta: delta);
+        }
+        if (!named.containsKey('kind') && named.containsKey('position') && named.containsKey('delta') && !named.containsKey('buttons')) {
+          final position = D4.getRequiredNamedArg<dynamic>(named, 'position', 'PointerMoveEvent');
+          final delta = D4.getRequiredNamedArg<dynamic>(named, 'delta', 'PointerMoveEvent');
+          return $flutter_13.PointerMoveEvent(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, platformData: platformData, synthesized: synthesized, embedderId: embedderId, position: position, delta: delta);
+        }
+        if (named.containsKey('kind') && named.containsKey('position') && named.containsKey('delta') && !named.containsKey('buttons')) {
+          final kind = D4.getRequiredNamedArg<dynamic>(named, 'kind', 'PointerMoveEvent');
+          final position = D4.getRequiredNamedArg<dynamic>(named, 'position', 'PointerMoveEvent');
+          final delta = D4.getRequiredNamedArg<dynamic>(named, 'delta', 'PointerMoveEvent');
+          return $flutter_13.PointerMoveEvent(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, platformData: platformData, synthesized: synthesized, embedderId: embedderId, kind: kind, position: position, delta: delta);
+        }
+        if (!named.containsKey('kind') && !named.containsKey('position') && !named.containsKey('delta') && named.containsKey('buttons')) {
           final buttons = D4.getRequiredNamedArg<int>(named, 'buttons', 'PointerMoveEvent');
-          return $flutter_13.PointerMoveEvent(viewId: viewId, timeStamp: timeStamp, pointer: pointer, kind: kind, device: device, position: position, delta: delta, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, platformData: platformData, synthesized: synthesized, embedderId: embedderId, buttons: buttons);
+          return $flutter_13.PointerMoveEvent(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, platformData: platformData, synthesized: synthesized, embedderId: embedderId, buttons: buttons);
+        }
+        if (named.containsKey('kind') && !named.containsKey('position') && !named.containsKey('delta') && named.containsKey('buttons')) {
+          final kind = D4.getRequiredNamedArg<dynamic>(named, 'kind', 'PointerMoveEvent');
+          final buttons = D4.getRequiredNamedArg<int>(named, 'buttons', 'PointerMoveEvent');
+          return $flutter_13.PointerMoveEvent(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, platformData: platformData, synthesized: synthesized, embedderId: embedderId, kind: kind, buttons: buttons);
+        }
+        if (!named.containsKey('kind') && named.containsKey('position') && !named.containsKey('delta') && named.containsKey('buttons')) {
+          final position = D4.getRequiredNamedArg<dynamic>(named, 'position', 'PointerMoveEvent');
+          final buttons = D4.getRequiredNamedArg<int>(named, 'buttons', 'PointerMoveEvent');
+          return $flutter_13.PointerMoveEvent(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, platformData: platformData, synthesized: synthesized, embedderId: embedderId, position: position, buttons: buttons);
+        }
+        if (named.containsKey('kind') && named.containsKey('position') && !named.containsKey('delta') && named.containsKey('buttons')) {
+          final kind = D4.getRequiredNamedArg<dynamic>(named, 'kind', 'PointerMoveEvent');
+          final position = D4.getRequiredNamedArg<dynamic>(named, 'position', 'PointerMoveEvent');
+          final buttons = D4.getRequiredNamedArg<int>(named, 'buttons', 'PointerMoveEvent');
+          return $flutter_13.PointerMoveEvent(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, platformData: platformData, synthesized: synthesized, embedderId: embedderId, kind: kind, position: position, buttons: buttons);
+        }
+        if (!named.containsKey('kind') && !named.containsKey('position') && named.containsKey('delta') && named.containsKey('buttons')) {
+          final delta = D4.getRequiredNamedArg<dynamic>(named, 'delta', 'PointerMoveEvent');
+          final buttons = D4.getRequiredNamedArg<int>(named, 'buttons', 'PointerMoveEvent');
+          return $flutter_13.PointerMoveEvent(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, platformData: platformData, synthesized: synthesized, embedderId: embedderId, delta: delta, buttons: buttons);
+        }
+        if (named.containsKey('kind') && !named.containsKey('position') && named.containsKey('delta') && named.containsKey('buttons')) {
+          final kind = D4.getRequiredNamedArg<dynamic>(named, 'kind', 'PointerMoveEvent');
+          final delta = D4.getRequiredNamedArg<dynamic>(named, 'delta', 'PointerMoveEvent');
+          final buttons = D4.getRequiredNamedArg<int>(named, 'buttons', 'PointerMoveEvent');
+          return $flutter_13.PointerMoveEvent(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, platformData: platformData, synthesized: synthesized, embedderId: embedderId, kind: kind, delta: delta, buttons: buttons);
+        }
+        if (!named.containsKey('kind') && named.containsKey('position') && named.containsKey('delta') && named.containsKey('buttons')) {
+          final position = D4.getRequiredNamedArg<dynamic>(named, 'position', 'PointerMoveEvent');
+          final delta = D4.getRequiredNamedArg<dynamic>(named, 'delta', 'PointerMoveEvent');
+          final buttons = D4.getRequiredNamedArg<int>(named, 'buttons', 'PointerMoveEvent');
+          return $flutter_13.PointerMoveEvent(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, platformData: platformData, synthesized: synthesized, embedderId: embedderId, position: position, delta: delta, buttons: buttons);
+        }
+        if (named.containsKey('kind') && named.containsKey('position') && named.containsKey('delta') && named.containsKey('buttons')) {
+          final kind = D4.getRequiredNamedArg<dynamic>(named, 'kind', 'PointerMoveEvent');
+          final position = D4.getRequiredNamedArg<dynamic>(named, 'position', 'PointerMoveEvent');
+          final delta = D4.getRequiredNamedArg<dynamic>(named, 'delta', 'PointerMoveEvent');
+          final buttons = D4.getRequiredNamedArg<int>(named, 'buttons', 'PointerMoveEvent');
+          return $flutter_13.PointerMoveEvent(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, platformData: platformData, synthesized: synthesized, embedderId: embedderId, kind: kind, position: position, delta: delta, buttons: buttons);
         }
         throw StateError('Unreachable: all named parameter combinations should be covered');
       },
@@ -2655,10 +3059,7 @@ BridgedClass _createPointerMoveEventBridge() {
         final viewId = D4.getOptionalNamedArg<int?>(named, 'viewId');
         final timeStamp = D4.getOptionalNamedArg<Duration?>(named, 'timeStamp');
         final pointer = D4.getOptionalNamedArg<int?>(named, 'pointer');
-        final kind = D4.getOptionalNamedArg<PointerDeviceKind?>(named, 'kind');
         final device = D4.getOptionalNamedArg<int?>(named, 'device');
-        final position = D4.getOptionalNamedArg<Offset?>(named, 'position');
-        final delta = D4.getOptionalNamedArg<Offset?>(named, 'delta');
         final buttons = D4.getOptionalNamedArg<int?>(named, 'buttons');
         final obscured = D4.getOptionalNamedArg<bool?>(named, 'obscured');
         final pressure = D4.getOptionalNamedArg<double?>(named, 'pressure');
@@ -2675,7 +3076,43 @@ BridgedClass _createPointerMoveEventBridge() {
         final tilt = D4.getOptionalNamedArg<double?>(named, 'tilt');
         final synthesized = D4.getOptionalNamedArg<bool?>(named, 'synthesized');
         final embedderId = D4.getOptionalNamedArg<int?>(named, 'embedderId');
-        return t.copyWith(viewId: viewId, timeStamp: timeStamp, pointer: pointer, kind: kind, device: device, position: position, delta: delta, buttons: buttons, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, synthesized: synthesized, embedderId: embedderId);
+        if (!named.containsKey('kind') && !named.containsKey('position') && !named.containsKey('delta')) {
+          return t.copyWith(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, buttons: buttons, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, synthesized: synthesized, embedderId: embedderId);
+        }
+        if (named.containsKey('kind') && !named.containsKey('position') && !named.containsKey('delta')) {
+          final kind = D4.getRequiredNamedArg<dynamic>(named, 'kind', 'copyWith');
+          return t.copyWith(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, buttons: buttons, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, synthesized: synthesized, embedderId: embedderId, kind: kind);
+        }
+        if (!named.containsKey('kind') && named.containsKey('position') && !named.containsKey('delta')) {
+          final position = D4.getRequiredNamedArg<dynamic>(named, 'position', 'copyWith');
+          return t.copyWith(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, buttons: buttons, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, synthesized: synthesized, embedderId: embedderId, position: position);
+        }
+        if (named.containsKey('kind') && named.containsKey('position') && !named.containsKey('delta')) {
+          final kind = D4.getRequiredNamedArg<dynamic>(named, 'kind', 'copyWith');
+          final position = D4.getRequiredNamedArg<dynamic>(named, 'position', 'copyWith');
+          return t.copyWith(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, buttons: buttons, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, synthesized: synthesized, embedderId: embedderId, kind: kind, position: position);
+        }
+        if (!named.containsKey('kind') && !named.containsKey('position') && named.containsKey('delta')) {
+          final delta = D4.getRequiredNamedArg<dynamic>(named, 'delta', 'copyWith');
+          return t.copyWith(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, buttons: buttons, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, synthesized: synthesized, embedderId: embedderId, delta: delta);
+        }
+        if (named.containsKey('kind') && !named.containsKey('position') && named.containsKey('delta')) {
+          final kind = D4.getRequiredNamedArg<dynamic>(named, 'kind', 'copyWith');
+          final delta = D4.getRequiredNamedArg<dynamic>(named, 'delta', 'copyWith');
+          return t.copyWith(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, buttons: buttons, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, synthesized: synthesized, embedderId: embedderId, kind: kind, delta: delta);
+        }
+        if (!named.containsKey('kind') && named.containsKey('position') && named.containsKey('delta')) {
+          final position = D4.getRequiredNamedArg<dynamic>(named, 'position', 'copyWith');
+          final delta = D4.getRequiredNamedArg<dynamic>(named, 'delta', 'copyWith');
+          return t.copyWith(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, buttons: buttons, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, synthesized: synthesized, embedderId: embedderId, position: position, delta: delta);
+        }
+        if (named.containsKey('kind') && named.containsKey('position') && named.containsKey('delta')) {
+          final kind = D4.getRequiredNamedArg<dynamic>(named, 'kind', 'copyWith');
+          final position = D4.getRequiredNamedArg<dynamic>(named, 'position', 'copyWith');
+          final delta = D4.getRequiredNamedArg<dynamic>(named, 'delta', 'copyWith');
+          return t.copyWith(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, buttons: buttons, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, synthesized: synthesized, embedderId: embedderId, kind: kind, position: position, delta: delta);
+        }
+        throw StateError('Unreachable: all named parameter combinations should be covered');
       },
       'toStringShort': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_13.PointerMoveEvent>(target, 'PointerMoveEvent');
@@ -2705,11 +3142,11 @@ BridgedClass _createPointerMoveEventBridge() {
       },
     },
     constructorSignatures: {
-      '': 'const PointerMoveEvent({int viewId = 0, Duration timeStamp = Duration.zero, int pointer = 0, PointerDeviceKind kind = PointerDeviceKind.touch, int device = 0, Offset position = Offset.zero, Offset delta = Offset.zero, int buttons = kPrimaryButton, bool obscured = false, double pressure = 1.0, double pressureMin = 1.0, double pressureMax = 1.0, double distanceMax = 0.0, double size = 0.0, double radiusMajor = 0.0, double radiusMinor = 0.0, double radiusMin = 0.0, double radiusMax = 0.0, double orientation = 0.0, double tilt = 0.0, int platformData = 0, bool synthesized = false, int embedderId = 0})',
+      '': 'const PointerMoveEvent({int viewId = 0, Duration timeStamp = Duration.zero, int pointer = 0, InvalidType kind, int device = 0, InvalidType position, InvalidType delta, int buttons = kPrimaryButton, bool obscured = false, double pressure = 1.0, double pressureMin = 1.0, double pressureMax = 1.0, double distanceMax = 0.0, double size = 0.0, double radiusMajor = 0.0, double radiusMinor = 0.0, double radiusMin = 0.0, double radiusMax = 0.0, double orientation = 0.0, double tilt = 0.0, int platformData = 0, bool synthesized = false, int embedderId = 0})',
     },
     methodSignatures: {
       'transformed': 'PointerMoveEvent transformed(Matrix4? transform)',
-      'copyWith': 'PointerMoveEvent copyWith({int? viewId, Duration? timeStamp, int? pointer, PointerDeviceKind? kind, int? device, Offset? position, Offset? delta, int? buttons, bool? obscured, double? pressure, double? pressureMin, double? pressureMax, double? distance, double? distanceMax, double? size, double? radiusMajor, double? radiusMinor, double? radiusMin, double? radiusMax, double? orientation, double? tilt, bool? synthesized, int? embedderId})',
+      'copyWith': 'PointerMoveEvent copyWith({int? viewId, Duration? timeStamp, int? pointer, InvalidType kind, int? device, InvalidType position, InvalidType delta, int? buttons, bool? obscured, double? pressure, double? pressureMin, double? pressureMax, double? distance, double? distanceMax, double? size, double? radiusMajor, double? radiusMinor, double? radiusMin, double? radiusMax, double? orientation, double? tilt, bool? synthesized, int? embedderId})',
       'toStringShort': 'String toStringShort()',
       'toString': 'String toString({DiagnosticLevel minLevel = DiagnosticLevel.info})',
       'toDiagnosticsNode': 'DiagnosticsNode toDiagnosticsNode({String? name, DiagnosticsTreeStyle? style})',
@@ -2721,10 +3158,10 @@ BridgedClass _createPointerMoveEventBridge() {
       'embedderId': 'int get embedderId',
       'timeStamp': 'Duration get timeStamp',
       'pointer': 'int get pointer',
-      'kind': 'PointerDeviceKind get kind',
+      'kind': 'InvalidType get kind',
       'device': 'int get device',
-      'position': 'Offset get position',
-      'delta': 'Offset get delta',
+      'position': 'InvalidType get position',
+      'delta': 'InvalidType get delta',
       'buttons': 'int get buttons',
       'down': 'bool get down',
       'obscured': 'bool get obscured',
@@ -2744,8 +3181,8 @@ BridgedClass _createPointerMoveEventBridge() {
       'synthesized': 'bool get synthesized',
       'transform': 'Matrix4? get transform',
       'original': 'PointerEvent? get original',
-      'localPosition': 'Offset get localPosition',
-      'localDelta': 'Offset get localDelta',
+      'localPosition': 'InvalidType get localPosition',
+      'localDelta': 'InvalidType get localDelta',
       'distanceMin': 'double get distanceMin',
     },
   );
@@ -2766,9 +3203,7 @@ BridgedClass _createPointerUpEventBridge() {
         final viewId = D4.getNamedArgWithDefault<int>(named, 'viewId', 0);
         final timeStamp = D4.getNamedArgWithDefault<Duration>(named, 'timeStamp', Duration.zero);
         final pointer = D4.getNamedArgWithDefault<int>(named, 'pointer', 0);
-        final kind = D4.getNamedArgWithDefault<PointerDeviceKind>(named, 'kind', $dart_ui.PointerDeviceKind.touch);
         final device = D4.getNamedArgWithDefault<int>(named, 'device', 0);
-        final position = D4.getNamedArgWithDefault<Offset>(named, 'position', $dart_ui.Offset.zero);
         final buttons = D4.getNamedArgWithDefault<int>(named, 'buttons', 0);
         final obscured = D4.getNamedArgWithDefault<bool>(named, 'obscured', false);
         final pressure = D4.getNamedArgWithDefault<double>(named, 'pressure', 0.0);
@@ -2784,7 +3219,23 @@ BridgedClass _createPointerUpEventBridge() {
         final orientation = D4.getNamedArgWithDefault<double>(named, 'orientation', 0.0);
         final tilt = D4.getNamedArgWithDefault<double>(named, 'tilt', 0.0);
         final embedderId = D4.getNamedArgWithDefault<int>(named, 'embedderId', 0);
-        return $flutter_13.PointerUpEvent(viewId: viewId, timeStamp: timeStamp, pointer: pointer, kind: kind, device: device, position: position, buttons: buttons, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, embedderId: embedderId);
+        if (!named.containsKey('kind') && !named.containsKey('position')) {
+          return $flutter_13.PointerUpEvent(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, buttons: buttons, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, embedderId: embedderId);
+        }
+        if (named.containsKey('kind') && !named.containsKey('position')) {
+          final kind = D4.getRequiredNamedArg<dynamic>(named, 'kind', 'PointerUpEvent');
+          return $flutter_13.PointerUpEvent(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, buttons: buttons, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, embedderId: embedderId, kind: kind);
+        }
+        if (!named.containsKey('kind') && named.containsKey('position')) {
+          final position = D4.getRequiredNamedArg<dynamic>(named, 'position', 'PointerUpEvent');
+          return $flutter_13.PointerUpEvent(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, buttons: buttons, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, embedderId: embedderId, position: position);
+        }
+        if (named.containsKey('kind') && named.containsKey('position')) {
+          final kind = D4.getRequiredNamedArg<dynamic>(named, 'kind', 'PointerUpEvent');
+          final position = D4.getRequiredNamedArg<dynamic>(named, 'position', 'PointerUpEvent');
+          return $flutter_13.PointerUpEvent(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, buttons: buttons, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, embedderId: embedderId, kind: kind, position: position);
+        }
+        throw StateError('Unreachable: all named parameter combinations should be covered');
       },
     },
     getters: {
@@ -2831,11 +3282,7 @@ BridgedClass _createPointerUpEventBridge() {
         final viewId = D4.getOptionalNamedArg<int?>(named, 'viewId');
         final timeStamp = D4.getOptionalNamedArg<Duration?>(named, 'timeStamp');
         final pointer = D4.getOptionalNamedArg<int?>(named, 'pointer');
-        final kind = D4.getOptionalNamedArg<PointerDeviceKind?>(named, 'kind');
         final device = D4.getOptionalNamedArg<int?>(named, 'device');
-        final position = D4.getOptionalNamedArg<Offset?>(named, 'position');
-        final localPosition = D4.getOptionalNamedArg<Offset?>(named, 'localPosition');
-        final delta = D4.getOptionalNamedArg<Offset?>(named, 'delta');
         final buttons = D4.getOptionalNamedArg<int?>(named, 'buttons');
         final obscured = D4.getOptionalNamedArg<bool?>(named, 'obscured');
         final pressure = D4.getOptionalNamedArg<double?>(named, 'pressure');
@@ -2852,7 +3299,87 @@ BridgedClass _createPointerUpEventBridge() {
         final tilt = D4.getOptionalNamedArg<double?>(named, 'tilt');
         final synthesized = D4.getOptionalNamedArg<bool?>(named, 'synthesized');
         final embedderId = D4.getOptionalNamedArg<int?>(named, 'embedderId');
-        return t.copyWith(viewId: viewId, timeStamp: timeStamp, pointer: pointer, kind: kind, device: device, position: position, localPosition: localPosition, delta: delta, buttons: buttons, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, synthesized: synthesized, embedderId: embedderId);
+        if (!named.containsKey('kind') && !named.containsKey('position') && !named.containsKey('localPosition') && !named.containsKey('delta')) {
+          return t.copyWith(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, buttons: buttons, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, synthesized: synthesized, embedderId: embedderId);
+        }
+        if (named.containsKey('kind') && !named.containsKey('position') && !named.containsKey('localPosition') && !named.containsKey('delta')) {
+          final kind = D4.getRequiredNamedArg<dynamic>(named, 'kind', 'copyWith');
+          return t.copyWith(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, buttons: buttons, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, synthesized: synthesized, embedderId: embedderId, kind: kind);
+        }
+        if (!named.containsKey('kind') && named.containsKey('position') && !named.containsKey('localPosition') && !named.containsKey('delta')) {
+          final position = D4.getRequiredNamedArg<dynamic>(named, 'position', 'copyWith');
+          return t.copyWith(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, buttons: buttons, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, synthesized: synthesized, embedderId: embedderId, position: position);
+        }
+        if (named.containsKey('kind') && named.containsKey('position') && !named.containsKey('localPosition') && !named.containsKey('delta')) {
+          final kind = D4.getRequiredNamedArg<dynamic>(named, 'kind', 'copyWith');
+          final position = D4.getRequiredNamedArg<dynamic>(named, 'position', 'copyWith');
+          return t.copyWith(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, buttons: buttons, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, synthesized: synthesized, embedderId: embedderId, kind: kind, position: position);
+        }
+        if (!named.containsKey('kind') && !named.containsKey('position') && named.containsKey('localPosition') && !named.containsKey('delta')) {
+          final localPosition = D4.getRequiredNamedArg<dynamic>(named, 'localPosition', 'copyWith');
+          return t.copyWith(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, buttons: buttons, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, synthesized: synthesized, embedderId: embedderId, localPosition: localPosition);
+        }
+        if (named.containsKey('kind') && !named.containsKey('position') && named.containsKey('localPosition') && !named.containsKey('delta')) {
+          final kind = D4.getRequiredNamedArg<dynamic>(named, 'kind', 'copyWith');
+          final localPosition = D4.getRequiredNamedArg<dynamic>(named, 'localPosition', 'copyWith');
+          return t.copyWith(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, buttons: buttons, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, synthesized: synthesized, embedderId: embedderId, kind: kind, localPosition: localPosition);
+        }
+        if (!named.containsKey('kind') && named.containsKey('position') && named.containsKey('localPosition') && !named.containsKey('delta')) {
+          final position = D4.getRequiredNamedArg<dynamic>(named, 'position', 'copyWith');
+          final localPosition = D4.getRequiredNamedArg<dynamic>(named, 'localPosition', 'copyWith');
+          return t.copyWith(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, buttons: buttons, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, synthesized: synthesized, embedderId: embedderId, position: position, localPosition: localPosition);
+        }
+        if (named.containsKey('kind') && named.containsKey('position') && named.containsKey('localPosition') && !named.containsKey('delta')) {
+          final kind = D4.getRequiredNamedArg<dynamic>(named, 'kind', 'copyWith');
+          final position = D4.getRequiredNamedArg<dynamic>(named, 'position', 'copyWith');
+          final localPosition = D4.getRequiredNamedArg<dynamic>(named, 'localPosition', 'copyWith');
+          return t.copyWith(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, buttons: buttons, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, synthesized: synthesized, embedderId: embedderId, kind: kind, position: position, localPosition: localPosition);
+        }
+        if (!named.containsKey('kind') && !named.containsKey('position') && !named.containsKey('localPosition') && named.containsKey('delta')) {
+          final delta = D4.getRequiredNamedArg<dynamic>(named, 'delta', 'copyWith');
+          return t.copyWith(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, buttons: buttons, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, synthesized: synthesized, embedderId: embedderId, delta: delta);
+        }
+        if (named.containsKey('kind') && !named.containsKey('position') && !named.containsKey('localPosition') && named.containsKey('delta')) {
+          final kind = D4.getRequiredNamedArg<dynamic>(named, 'kind', 'copyWith');
+          final delta = D4.getRequiredNamedArg<dynamic>(named, 'delta', 'copyWith');
+          return t.copyWith(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, buttons: buttons, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, synthesized: synthesized, embedderId: embedderId, kind: kind, delta: delta);
+        }
+        if (!named.containsKey('kind') && named.containsKey('position') && !named.containsKey('localPosition') && named.containsKey('delta')) {
+          final position = D4.getRequiredNamedArg<dynamic>(named, 'position', 'copyWith');
+          final delta = D4.getRequiredNamedArg<dynamic>(named, 'delta', 'copyWith');
+          return t.copyWith(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, buttons: buttons, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, synthesized: synthesized, embedderId: embedderId, position: position, delta: delta);
+        }
+        if (named.containsKey('kind') && named.containsKey('position') && !named.containsKey('localPosition') && named.containsKey('delta')) {
+          final kind = D4.getRequiredNamedArg<dynamic>(named, 'kind', 'copyWith');
+          final position = D4.getRequiredNamedArg<dynamic>(named, 'position', 'copyWith');
+          final delta = D4.getRequiredNamedArg<dynamic>(named, 'delta', 'copyWith');
+          return t.copyWith(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, buttons: buttons, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, synthesized: synthesized, embedderId: embedderId, kind: kind, position: position, delta: delta);
+        }
+        if (!named.containsKey('kind') && !named.containsKey('position') && named.containsKey('localPosition') && named.containsKey('delta')) {
+          final localPosition = D4.getRequiredNamedArg<dynamic>(named, 'localPosition', 'copyWith');
+          final delta = D4.getRequiredNamedArg<dynamic>(named, 'delta', 'copyWith');
+          return t.copyWith(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, buttons: buttons, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, synthesized: synthesized, embedderId: embedderId, localPosition: localPosition, delta: delta);
+        }
+        if (named.containsKey('kind') && !named.containsKey('position') && named.containsKey('localPosition') && named.containsKey('delta')) {
+          final kind = D4.getRequiredNamedArg<dynamic>(named, 'kind', 'copyWith');
+          final localPosition = D4.getRequiredNamedArg<dynamic>(named, 'localPosition', 'copyWith');
+          final delta = D4.getRequiredNamedArg<dynamic>(named, 'delta', 'copyWith');
+          return t.copyWith(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, buttons: buttons, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, synthesized: synthesized, embedderId: embedderId, kind: kind, localPosition: localPosition, delta: delta);
+        }
+        if (!named.containsKey('kind') && named.containsKey('position') && named.containsKey('localPosition') && named.containsKey('delta')) {
+          final position = D4.getRequiredNamedArg<dynamic>(named, 'position', 'copyWith');
+          final localPosition = D4.getRequiredNamedArg<dynamic>(named, 'localPosition', 'copyWith');
+          final delta = D4.getRequiredNamedArg<dynamic>(named, 'delta', 'copyWith');
+          return t.copyWith(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, buttons: buttons, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, synthesized: synthesized, embedderId: embedderId, position: position, localPosition: localPosition, delta: delta);
+        }
+        if (named.containsKey('kind') && named.containsKey('position') && named.containsKey('localPosition') && named.containsKey('delta')) {
+          final kind = D4.getRequiredNamedArg<dynamic>(named, 'kind', 'copyWith');
+          final position = D4.getRequiredNamedArg<dynamic>(named, 'position', 'copyWith');
+          final localPosition = D4.getRequiredNamedArg<dynamic>(named, 'localPosition', 'copyWith');
+          final delta = D4.getRequiredNamedArg<dynamic>(named, 'delta', 'copyWith');
+          return t.copyWith(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, buttons: buttons, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, synthesized: synthesized, embedderId: embedderId, kind: kind, position: position, localPosition: localPosition, delta: delta);
+        }
+        throw StateError('Unreachable: all named parameter combinations should be covered');
       },
       'toStringShort': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_13.PointerUpEvent>(target, 'PointerUpEvent');
@@ -2882,11 +3409,11 @@ BridgedClass _createPointerUpEventBridge() {
       },
     },
     constructorSignatures: {
-      '': 'const PointerUpEvent({int viewId = 0, Duration timeStamp = Duration.zero, int pointer = 0, PointerDeviceKind kind = PointerDeviceKind.touch, int device = 0, Offset position = Offset.zero, int buttons = 0, bool obscured = false, double pressure = 0.0, double pressureMin = 1.0, double pressureMax = 1.0, double distance = 0.0, double distanceMax = 0.0, double size = 0.0, double radiusMajor = 0.0, double radiusMinor = 0.0, double radiusMin = 0.0, double radiusMax = 0.0, double orientation = 0.0, double tilt = 0.0, int embedderId = 0})',
+      '': 'const PointerUpEvent({int viewId = 0, Duration timeStamp = Duration.zero, int pointer = 0, InvalidType kind, int device = 0, InvalidType position, int buttons = 0, bool obscured = false, double pressure = 0.0, double pressureMin = 1.0, double pressureMax = 1.0, double distance = 0.0, double distanceMax = 0.0, double size = 0.0, double radiusMajor = 0.0, double radiusMinor = 0.0, double radiusMin = 0.0, double radiusMax = 0.0, double orientation = 0.0, double tilt = 0.0, int embedderId = 0})',
     },
     methodSignatures: {
       'transformed': 'PointerUpEvent transformed(Matrix4? transform)',
-      'copyWith': 'PointerUpEvent copyWith({int? viewId, Duration? timeStamp, int? pointer, PointerDeviceKind? kind, int? device, Offset? position, Offset? localPosition, Offset? delta, int? buttons, bool? obscured, double? pressure, double? pressureMin, double? pressureMax, double? distance, double? distanceMax, double? size, double? radiusMajor, double? radiusMinor, double? radiusMin, double? radiusMax, double? orientation, double? tilt, bool? synthesized, int? embedderId})',
+      'copyWith': 'PointerUpEvent copyWith({int? viewId, Duration? timeStamp, int? pointer, InvalidType kind, int? device, InvalidType position, InvalidType localPosition, InvalidType delta, int? buttons, bool? obscured, double? pressure, double? pressureMin, double? pressureMax, double? distance, double? distanceMax, double? size, double? radiusMajor, double? radiusMinor, double? radiusMin, double? radiusMax, double? orientation, double? tilt, bool? synthesized, int? embedderId})',
       'toStringShort': 'String toStringShort()',
       'toString': 'String toString({DiagnosticLevel minLevel = DiagnosticLevel.info})',
       'toDiagnosticsNode': 'DiagnosticsNode toDiagnosticsNode({String? name, DiagnosticsTreeStyle? style})',
@@ -2898,10 +3425,10 @@ BridgedClass _createPointerUpEventBridge() {
       'embedderId': 'int get embedderId',
       'timeStamp': 'Duration get timeStamp',
       'pointer': 'int get pointer',
-      'kind': 'PointerDeviceKind get kind',
+      'kind': 'InvalidType get kind',
       'device': 'int get device',
-      'position': 'Offset get position',
-      'delta': 'Offset get delta',
+      'position': 'InvalidType get position',
+      'delta': 'InvalidType get delta',
       'buttons': 'int get buttons',
       'down': 'bool get down',
       'obscured': 'bool get obscured',
@@ -2921,8 +3448,8 @@ BridgedClass _createPointerUpEventBridge() {
       'synthesized': 'bool get synthesized',
       'transform': 'Matrix4? get transform',
       'original': 'PointerEvent? get original',
-      'localPosition': 'Offset get localPosition',
-      'localDelta': 'Offset get localDelta',
+      'localPosition': 'InvalidType get localPosition',
+      'localDelta': 'InvalidType get localDelta',
       'distanceMin': 'double get distanceMin',
     },
   );
@@ -2985,10 +3512,7 @@ BridgedClass _createPointerSignalEventBridge() {
         final viewId = D4.getOptionalNamedArg<int?>(named, 'viewId');
         final timeStamp = D4.getOptionalNamedArg<Duration?>(named, 'timeStamp');
         final pointer = D4.getOptionalNamedArg<int?>(named, 'pointer');
-        final kind = D4.getOptionalNamedArg<PointerDeviceKind?>(named, 'kind');
         final device = D4.getOptionalNamedArg<int?>(named, 'device');
-        final position = D4.getOptionalNamedArg<Offset?>(named, 'position');
-        final delta = D4.getOptionalNamedArg<Offset?>(named, 'delta');
         final buttons = D4.getOptionalNamedArg<int?>(named, 'buttons');
         final obscured = D4.getOptionalNamedArg<bool?>(named, 'obscured');
         final pressure = D4.getOptionalNamedArg<double?>(named, 'pressure');
@@ -3005,7 +3529,43 @@ BridgedClass _createPointerSignalEventBridge() {
         final tilt = D4.getOptionalNamedArg<double?>(named, 'tilt');
         final synthesized = D4.getOptionalNamedArg<bool?>(named, 'synthesized');
         final embedderId = D4.getOptionalNamedArg<int?>(named, 'embedderId');
-        return t.copyWith(viewId: viewId, timeStamp: timeStamp, pointer: pointer, kind: kind, device: device, position: position, delta: delta, buttons: buttons, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, synthesized: synthesized, embedderId: embedderId);
+        if (!named.containsKey('kind') && !named.containsKey('position') && !named.containsKey('delta')) {
+          return t.copyWith(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, buttons: buttons, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, synthesized: synthesized, embedderId: embedderId);
+        }
+        if (named.containsKey('kind') && !named.containsKey('position') && !named.containsKey('delta')) {
+          final kind = D4.getRequiredNamedArg<dynamic>(named, 'kind', 'copyWith');
+          return t.copyWith(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, buttons: buttons, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, synthesized: synthesized, embedderId: embedderId, kind: kind);
+        }
+        if (!named.containsKey('kind') && named.containsKey('position') && !named.containsKey('delta')) {
+          final position = D4.getRequiredNamedArg<dynamic>(named, 'position', 'copyWith');
+          return t.copyWith(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, buttons: buttons, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, synthesized: synthesized, embedderId: embedderId, position: position);
+        }
+        if (named.containsKey('kind') && named.containsKey('position') && !named.containsKey('delta')) {
+          final kind = D4.getRequiredNamedArg<dynamic>(named, 'kind', 'copyWith');
+          final position = D4.getRequiredNamedArg<dynamic>(named, 'position', 'copyWith');
+          return t.copyWith(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, buttons: buttons, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, synthesized: synthesized, embedderId: embedderId, kind: kind, position: position);
+        }
+        if (!named.containsKey('kind') && !named.containsKey('position') && named.containsKey('delta')) {
+          final delta = D4.getRequiredNamedArg<dynamic>(named, 'delta', 'copyWith');
+          return t.copyWith(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, buttons: buttons, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, synthesized: synthesized, embedderId: embedderId, delta: delta);
+        }
+        if (named.containsKey('kind') && !named.containsKey('position') && named.containsKey('delta')) {
+          final kind = D4.getRequiredNamedArg<dynamic>(named, 'kind', 'copyWith');
+          final delta = D4.getRequiredNamedArg<dynamic>(named, 'delta', 'copyWith');
+          return t.copyWith(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, buttons: buttons, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, synthesized: synthesized, embedderId: embedderId, kind: kind, delta: delta);
+        }
+        if (!named.containsKey('kind') && named.containsKey('position') && named.containsKey('delta')) {
+          final position = D4.getRequiredNamedArg<dynamic>(named, 'position', 'copyWith');
+          final delta = D4.getRequiredNamedArg<dynamic>(named, 'delta', 'copyWith');
+          return t.copyWith(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, buttons: buttons, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, synthesized: synthesized, embedderId: embedderId, position: position, delta: delta);
+        }
+        if (named.containsKey('kind') && named.containsKey('position') && named.containsKey('delta')) {
+          final kind = D4.getRequiredNamedArg<dynamic>(named, 'kind', 'copyWith');
+          final position = D4.getRequiredNamedArg<dynamic>(named, 'position', 'copyWith');
+          final delta = D4.getRequiredNamedArg<dynamic>(named, 'delta', 'copyWith');
+          return t.copyWith(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, buttons: buttons, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, synthesized: synthesized, embedderId: embedderId, kind: kind, position: position, delta: delta);
+        }
+        throw StateError('Unreachable: all named parameter combinations should be covered');
       },
       'toStringShort': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_13.PointerSignalEvent>(target, 'PointerSignalEvent');
@@ -3038,7 +3598,7 @@ BridgedClass _createPointerSignalEventBridge() {
     },
     methodSignatures: {
       'transformed': 'PointerEvent transformed(Matrix4? transform)',
-      'copyWith': 'PointerEvent copyWith({int? viewId, Duration? timeStamp, int? pointer, PointerDeviceKind? kind, int? device, Offset? position, Offset? delta, int? buttons, bool? obscured, double? pressure, double? pressureMin, double? pressureMax, double? distance, double? distanceMax, double? size, double? radiusMajor, double? radiusMinor, double? radiusMin, double? radiusMax, double? orientation, double? tilt, bool? synthesized, int? embedderId})',
+      'copyWith': 'PointerEvent copyWith({int? viewId, Duration? timeStamp, int? pointer, InvalidType kind, int? device, InvalidType position, InvalidType delta, int? buttons, bool? obscured, double? pressure, double? pressureMin, double? pressureMax, double? distance, double? distanceMax, double? size, double? radiusMajor, double? radiusMinor, double? radiusMin, double? radiusMax, double? orientation, double? tilt, bool? synthesized, int? embedderId})',
       'toStringShort': 'String toStringShort()',
       'toString': 'String toString({DiagnosticLevel minLevel = DiagnosticLevel.info})',
       'toDiagnosticsNode': 'DiagnosticsNode toDiagnosticsNode({String? name, DiagnosticsTreeStyle? style})',
@@ -3050,10 +3610,10 @@ BridgedClass _createPointerSignalEventBridge() {
       'embedderId': 'int get embedderId',
       'timeStamp': 'Duration get timeStamp',
       'pointer': 'int get pointer',
-      'kind': 'PointerDeviceKind get kind',
+      'kind': 'InvalidType get kind',
       'device': 'int get device',
-      'position': 'Offset get position',
-      'delta': 'Offset get delta',
+      'position': 'InvalidType get position',
+      'delta': 'InvalidType get delta',
       'buttons': 'int get buttons',
       'down': 'bool get down',
       'obscured': 'bool get obscured',
@@ -3073,8 +3633,8 @@ BridgedClass _createPointerSignalEventBridge() {
       'synthesized': 'bool get synthesized',
       'transform': 'Matrix4? get transform',
       'original': 'PointerEvent? get original',
-      'localPosition': 'Offset get localPosition',
-      'localDelta': 'Offset get localDelta',
+      'localPosition': 'InvalidType get localPosition',
+      'localDelta': 'InvalidType get localDelta',
       'distanceMin': 'double get distanceMin',
     },
   );
@@ -3094,13 +3654,46 @@ BridgedClass _createPointerScrollEventBridge() {
       '': (visitor, positional, named) {
         final viewId = D4.getNamedArgWithDefault<int>(named, 'viewId', 0);
         final timeStamp = D4.getNamedArgWithDefault<Duration>(named, 'timeStamp', Duration.zero);
-        final kind = D4.getNamedArgWithDefault<PointerDeviceKind>(named, 'kind', $dart_ui.PointerDeviceKind.mouse);
         final device = D4.getNamedArgWithDefault<int>(named, 'device', 0);
-        final position = D4.getNamedArgWithDefault<Offset>(named, 'position', $dart_ui.Offset.zero);
-        final scrollDelta = D4.getNamedArgWithDefault<Offset>(named, 'scrollDelta', $dart_ui.Offset.zero);
         final embedderId = D4.getNamedArgWithDefault<int>(named, 'embedderId', 0);
         final onRespondRaw = named['onRespond'];
-        return $flutter_13.PointerScrollEvent(viewId: viewId, timeStamp: timeStamp, kind: kind, device: device, position: position, scrollDelta: scrollDelta, embedderId: embedderId, onRespond: onRespondRaw == null ? null : ({required bool allowPlatformDefault}) async { D4.callInterpreterCallback(visitor!, onRespondRaw, [], {'allowPlatformDefault': allowPlatformDefault}); await Future.delayed(const Duration(milliseconds: 1)); });
+        if (!named.containsKey('kind') && !named.containsKey('position') && !named.containsKey('scrollDelta')) {
+          return $flutter_13.PointerScrollEvent(viewId: viewId, timeStamp: timeStamp, device: device, embedderId: embedderId, onRespond: onRespondRaw == null ? null : ({required bool allowPlatformDefault}) async { D4.callInterpreterCallback(visitor!, onRespondRaw, [], {'allowPlatformDefault': allowPlatformDefault}); await Future.delayed(const Duration(milliseconds: 1)); });
+        }
+        if (named.containsKey('kind') && !named.containsKey('position') && !named.containsKey('scrollDelta')) {
+          final kind = D4.getRequiredNamedArg<dynamic>(named, 'kind', 'PointerScrollEvent');
+          return $flutter_13.PointerScrollEvent(viewId: viewId, timeStamp: timeStamp, device: device, embedderId: embedderId, onRespond: onRespondRaw == null ? null : ({required bool allowPlatformDefault}) async { D4.callInterpreterCallback(visitor!, onRespondRaw, [], {'allowPlatformDefault': allowPlatformDefault}); await Future.delayed(const Duration(milliseconds: 1)); }, kind: kind);
+        }
+        if (!named.containsKey('kind') && named.containsKey('position') && !named.containsKey('scrollDelta')) {
+          final position = D4.getRequiredNamedArg<dynamic>(named, 'position', 'PointerScrollEvent');
+          return $flutter_13.PointerScrollEvent(viewId: viewId, timeStamp: timeStamp, device: device, embedderId: embedderId, onRespond: onRespondRaw == null ? null : ({required bool allowPlatformDefault}) async { D4.callInterpreterCallback(visitor!, onRespondRaw, [], {'allowPlatformDefault': allowPlatformDefault}); await Future.delayed(const Duration(milliseconds: 1)); }, position: position);
+        }
+        if (named.containsKey('kind') && named.containsKey('position') && !named.containsKey('scrollDelta')) {
+          final kind = D4.getRequiredNamedArg<dynamic>(named, 'kind', 'PointerScrollEvent');
+          final position = D4.getRequiredNamedArg<dynamic>(named, 'position', 'PointerScrollEvent');
+          return $flutter_13.PointerScrollEvent(viewId: viewId, timeStamp: timeStamp, device: device, embedderId: embedderId, onRespond: onRespondRaw == null ? null : ({required bool allowPlatformDefault}) async { D4.callInterpreterCallback(visitor!, onRespondRaw, [], {'allowPlatformDefault': allowPlatformDefault}); await Future.delayed(const Duration(milliseconds: 1)); }, kind: kind, position: position);
+        }
+        if (!named.containsKey('kind') && !named.containsKey('position') && named.containsKey('scrollDelta')) {
+          final scrollDelta = D4.getRequiredNamedArg<dynamic>(named, 'scrollDelta', 'PointerScrollEvent');
+          return $flutter_13.PointerScrollEvent(viewId: viewId, timeStamp: timeStamp, device: device, embedderId: embedderId, onRespond: onRespondRaw == null ? null : ({required bool allowPlatformDefault}) async { D4.callInterpreterCallback(visitor!, onRespondRaw, [], {'allowPlatformDefault': allowPlatformDefault}); await Future.delayed(const Duration(milliseconds: 1)); }, scrollDelta: scrollDelta);
+        }
+        if (named.containsKey('kind') && !named.containsKey('position') && named.containsKey('scrollDelta')) {
+          final kind = D4.getRequiredNamedArg<dynamic>(named, 'kind', 'PointerScrollEvent');
+          final scrollDelta = D4.getRequiredNamedArg<dynamic>(named, 'scrollDelta', 'PointerScrollEvent');
+          return $flutter_13.PointerScrollEvent(viewId: viewId, timeStamp: timeStamp, device: device, embedderId: embedderId, onRespond: onRespondRaw == null ? null : ({required bool allowPlatformDefault}) async { D4.callInterpreterCallback(visitor!, onRespondRaw, [], {'allowPlatformDefault': allowPlatformDefault}); await Future.delayed(const Duration(milliseconds: 1)); }, kind: kind, scrollDelta: scrollDelta);
+        }
+        if (!named.containsKey('kind') && named.containsKey('position') && named.containsKey('scrollDelta')) {
+          final position = D4.getRequiredNamedArg<dynamic>(named, 'position', 'PointerScrollEvent');
+          final scrollDelta = D4.getRequiredNamedArg<dynamic>(named, 'scrollDelta', 'PointerScrollEvent');
+          return $flutter_13.PointerScrollEvent(viewId: viewId, timeStamp: timeStamp, device: device, embedderId: embedderId, onRespond: onRespondRaw == null ? null : ({required bool allowPlatformDefault}) async { D4.callInterpreterCallback(visitor!, onRespondRaw, [], {'allowPlatformDefault': allowPlatformDefault}); await Future.delayed(const Duration(milliseconds: 1)); }, position: position, scrollDelta: scrollDelta);
+        }
+        if (named.containsKey('kind') && named.containsKey('position') && named.containsKey('scrollDelta')) {
+          final kind = D4.getRequiredNamedArg<dynamic>(named, 'kind', 'PointerScrollEvent');
+          final position = D4.getRequiredNamedArg<dynamic>(named, 'position', 'PointerScrollEvent');
+          final scrollDelta = D4.getRequiredNamedArg<dynamic>(named, 'scrollDelta', 'PointerScrollEvent');
+          return $flutter_13.PointerScrollEvent(viewId: viewId, timeStamp: timeStamp, device: device, embedderId: embedderId, onRespond: onRespondRaw == null ? null : ({required bool allowPlatformDefault}) async { D4.callInterpreterCallback(visitor!, onRespondRaw, [], {'allowPlatformDefault': allowPlatformDefault}); await Future.delayed(const Duration(milliseconds: 1)); }, kind: kind, position: position, scrollDelta: scrollDelta);
+        }
+        throw StateError('Unreachable: all named parameter combinations should be covered');
       },
     },
     getters: {
@@ -3148,10 +3741,7 @@ BridgedClass _createPointerScrollEventBridge() {
         final viewId = D4.getOptionalNamedArg<int?>(named, 'viewId');
         final timeStamp = D4.getOptionalNamedArg<Duration?>(named, 'timeStamp');
         final pointer = D4.getOptionalNamedArg<int?>(named, 'pointer');
-        final kind = D4.getOptionalNamedArg<PointerDeviceKind?>(named, 'kind');
         final device = D4.getOptionalNamedArg<int?>(named, 'device');
-        final position = D4.getOptionalNamedArg<Offset?>(named, 'position');
-        final delta = D4.getOptionalNamedArg<Offset?>(named, 'delta');
         final buttons = D4.getOptionalNamedArg<int?>(named, 'buttons');
         final obscured = D4.getOptionalNamedArg<bool?>(named, 'obscured');
         final pressure = D4.getOptionalNamedArg<double?>(named, 'pressure');
@@ -3169,7 +3759,43 @@ BridgedClass _createPointerScrollEventBridge() {
         final synthesized = D4.getOptionalNamedArg<bool?>(named, 'synthesized');
         final embedderId = D4.getOptionalNamedArg<int?>(named, 'embedderId');
         final onRespondRaw = named['onRespond'];
-        return t.copyWith(viewId: viewId, timeStamp: timeStamp, pointer: pointer, kind: kind, device: device, position: position, delta: delta, buttons: buttons, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, synthesized: synthesized, embedderId: embedderId, onRespond: onRespondRaw == null ? null : ({required bool allowPlatformDefault}) async { D4.callInterpreterCallback(visitor!, onRespondRaw, [], {'allowPlatformDefault': allowPlatformDefault}); await Future.delayed(const Duration(milliseconds: 1)); });
+        if (!named.containsKey('kind') && !named.containsKey('position') && !named.containsKey('delta')) {
+          return t.copyWith(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, buttons: buttons, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, synthesized: synthesized, embedderId: embedderId, onRespond: onRespondRaw == null ? null : ({required bool allowPlatformDefault}) async { D4.callInterpreterCallback(visitor!, onRespondRaw, [], {'allowPlatformDefault': allowPlatformDefault}); await Future.delayed(const Duration(milliseconds: 1)); });
+        }
+        if (named.containsKey('kind') && !named.containsKey('position') && !named.containsKey('delta')) {
+          final kind = D4.getRequiredNamedArg<dynamic>(named, 'kind', 'copyWith');
+          return t.copyWith(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, buttons: buttons, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, synthesized: synthesized, embedderId: embedderId, onRespond: onRespondRaw == null ? null : ({required bool allowPlatformDefault}) async { D4.callInterpreterCallback(visitor!, onRespondRaw, [], {'allowPlatformDefault': allowPlatformDefault}); await Future.delayed(const Duration(milliseconds: 1)); }, kind: kind);
+        }
+        if (!named.containsKey('kind') && named.containsKey('position') && !named.containsKey('delta')) {
+          final position = D4.getRequiredNamedArg<dynamic>(named, 'position', 'copyWith');
+          return t.copyWith(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, buttons: buttons, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, synthesized: synthesized, embedderId: embedderId, onRespond: onRespondRaw == null ? null : ({required bool allowPlatformDefault}) async { D4.callInterpreterCallback(visitor!, onRespondRaw, [], {'allowPlatformDefault': allowPlatformDefault}); await Future.delayed(const Duration(milliseconds: 1)); }, position: position);
+        }
+        if (named.containsKey('kind') && named.containsKey('position') && !named.containsKey('delta')) {
+          final kind = D4.getRequiredNamedArg<dynamic>(named, 'kind', 'copyWith');
+          final position = D4.getRequiredNamedArg<dynamic>(named, 'position', 'copyWith');
+          return t.copyWith(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, buttons: buttons, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, synthesized: synthesized, embedderId: embedderId, onRespond: onRespondRaw == null ? null : ({required bool allowPlatformDefault}) async { D4.callInterpreterCallback(visitor!, onRespondRaw, [], {'allowPlatformDefault': allowPlatformDefault}); await Future.delayed(const Duration(milliseconds: 1)); }, kind: kind, position: position);
+        }
+        if (!named.containsKey('kind') && !named.containsKey('position') && named.containsKey('delta')) {
+          final delta = D4.getRequiredNamedArg<dynamic>(named, 'delta', 'copyWith');
+          return t.copyWith(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, buttons: buttons, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, synthesized: synthesized, embedderId: embedderId, onRespond: onRespondRaw == null ? null : ({required bool allowPlatformDefault}) async { D4.callInterpreterCallback(visitor!, onRespondRaw, [], {'allowPlatformDefault': allowPlatformDefault}); await Future.delayed(const Duration(milliseconds: 1)); }, delta: delta);
+        }
+        if (named.containsKey('kind') && !named.containsKey('position') && named.containsKey('delta')) {
+          final kind = D4.getRequiredNamedArg<dynamic>(named, 'kind', 'copyWith');
+          final delta = D4.getRequiredNamedArg<dynamic>(named, 'delta', 'copyWith');
+          return t.copyWith(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, buttons: buttons, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, synthesized: synthesized, embedderId: embedderId, onRespond: onRespondRaw == null ? null : ({required bool allowPlatformDefault}) async { D4.callInterpreterCallback(visitor!, onRespondRaw, [], {'allowPlatformDefault': allowPlatformDefault}); await Future.delayed(const Duration(milliseconds: 1)); }, kind: kind, delta: delta);
+        }
+        if (!named.containsKey('kind') && named.containsKey('position') && named.containsKey('delta')) {
+          final position = D4.getRequiredNamedArg<dynamic>(named, 'position', 'copyWith');
+          final delta = D4.getRequiredNamedArg<dynamic>(named, 'delta', 'copyWith');
+          return t.copyWith(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, buttons: buttons, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, synthesized: synthesized, embedderId: embedderId, onRespond: onRespondRaw == null ? null : ({required bool allowPlatformDefault}) async { D4.callInterpreterCallback(visitor!, onRespondRaw, [], {'allowPlatformDefault': allowPlatformDefault}); await Future.delayed(const Duration(milliseconds: 1)); }, position: position, delta: delta);
+        }
+        if (named.containsKey('kind') && named.containsKey('position') && named.containsKey('delta')) {
+          final kind = D4.getRequiredNamedArg<dynamic>(named, 'kind', 'copyWith');
+          final position = D4.getRequiredNamedArg<dynamic>(named, 'position', 'copyWith');
+          final delta = D4.getRequiredNamedArg<dynamic>(named, 'delta', 'copyWith');
+          return t.copyWith(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, buttons: buttons, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, synthesized: synthesized, embedderId: embedderId, onRespond: onRespondRaw == null ? null : ({required bool allowPlatformDefault}) async { D4.callInterpreterCallback(visitor!, onRespondRaw, [], {'allowPlatformDefault': allowPlatformDefault}); await Future.delayed(const Duration(milliseconds: 1)); }, kind: kind, position: position, delta: delta);
+        }
+        throw StateError('Unreachable: all named parameter combinations should be covered');
       },
       'toStringShort': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_13.PointerScrollEvent>(target, 'PointerScrollEvent');
@@ -3205,11 +3831,11 @@ BridgedClass _createPointerScrollEventBridge() {
       },
     },
     constructorSignatures: {
-      '': 'const PointerScrollEvent({int viewId = 0, Duration timeStamp = Duration.zero, PointerDeviceKind kind = PointerDeviceKind.mouse, int device = 0, Offset position = Offset.zero, Offset scrollDelta = Offset.zero, int embedderId = 0, RespondPointerEventCallback? onRespond})',
+      '': 'const PointerScrollEvent({int viewId = 0, Duration timeStamp = Duration.zero, InvalidType kind, int device = 0, InvalidType position, InvalidType scrollDelta = Offset.zero, int embedderId = 0, RespondPointerEventCallback? onRespond})',
     },
     methodSignatures: {
       'transformed': 'PointerScrollEvent transformed(Matrix4? transform)',
-      'copyWith': 'PointerScrollEvent copyWith({int? viewId, Duration? timeStamp, int? pointer, PointerDeviceKind? kind, int? device, Offset? position, Offset? delta, int? buttons, bool? obscured, double? pressure, double? pressureMin, double? pressureMax, double? distance, double? distanceMax, double? size, double? radiusMajor, double? radiusMinor, double? radiusMin, double? radiusMax, double? orientation, double? tilt, bool? synthesized, int? embedderId, RespondPointerEventCallback? onRespond})',
+      'copyWith': 'PointerScrollEvent copyWith({int? viewId, Duration? timeStamp, int? pointer, InvalidType kind, int? device, InvalidType position, InvalidType delta, int? buttons, bool? obscured, double? pressure, double? pressureMin, double? pressureMax, double? distance, double? distanceMax, double? size, double? radiusMajor, double? radiusMinor, double? radiusMin, double? radiusMax, double? orientation, double? tilt, bool? synthesized, int? embedderId, RespondPointerEventCallback? onRespond})',
       'toStringShort': 'String toStringShort()',
       'toString': 'String toString({DiagnosticLevel minLevel = DiagnosticLevel.info})',
       'toDiagnosticsNode': 'DiagnosticsNode toDiagnosticsNode({String? name, DiagnosticsTreeStyle? style})',
@@ -3222,10 +3848,10 @@ BridgedClass _createPointerScrollEventBridge() {
       'embedderId': 'int get embedderId',
       'timeStamp': 'Duration get timeStamp',
       'pointer': 'int get pointer',
-      'kind': 'PointerDeviceKind get kind',
+      'kind': 'InvalidType get kind',
       'device': 'int get device',
-      'position': 'Offset get position',
-      'delta': 'Offset get delta',
+      'position': 'InvalidType get position',
+      'delta': 'InvalidType get delta',
       'buttons': 'int get buttons',
       'down': 'bool get down',
       'obscured': 'bool get obscured',
@@ -3245,10 +3871,10 @@ BridgedClass _createPointerScrollEventBridge() {
       'synthesized': 'bool get synthesized',
       'transform': 'Matrix4? get transform',
       'original': 'PointerEvent? get original',
-      'localPosition': 'Offset get localPosition',
-      'localDelta': 'Offset get localDelta',
+      'localPosition': 'InvalidType get localPosition',
+      'localDelta': 'InvalidType get localDelta',
       'distanceMin': 'double get distanceMin',
-      'scrollDelta': 'Offset get scrollDelta',
+      'scrollDelta': 'InvalidType get scrollDelta',
     },
   );
 }
@@ -3267,11 +3893,25 @@ BridgedClass _createPointerScrollInertiaCancelEventBridge() {
       '': (visitor, positional, named) {
         final viewId = D4.getNamedArgWithDefault<int>(named, 'viewId', 0);
         final timeStamp = D4.getNamedArgWithDefault<Duration>(named, 'timeStamp', Duration.zero);
-        final kind = D4.getNamedArgWithDefault<PointerDeviceKind>(named, 'kind', $dart_ui.PointerDeviceKind.mouse);
         final device = D4.getNamedArgWithDefault<int>(named, 'device', 0);
-        final position = D4.getNamedArgWithDefault<Offset>(named, 'position', $dart_ui.Offset.zero);
         final embedderId = D4.getNamedArgWithDefault<int>(named, 'embedderId', 0);
-        return $flutter_13.PointerScrollInertiaCancelEvent(viewId: viewId, timeStamp: timeStamp, kind: kind, device: device, position: position, embedderId: embedderId);
+        if (!named.containsKey('kind') && !named.containsKey('position')) {
+          return $flutter_13.PointerScrollInertiaCancelEvent(viewId: viewId, timeStamp: timeStamp, device: device, embedderId: embedderId);
+        }
+        if (named.containsKey('kind') && !named.containsKey('position')) {
+          final kind = D4.getRequiredNamedArg<dynamic>(named, 'kind', 'PointerScrollInertiaCancelEvent');
+          return $flutter_13.PointerScrollInertiaCancelEvent(viewId: viewId, timeStamp: timeStamp, device: device, embedderId: embedderId, kind: kind);
+        }
+        if (!named.containsKey('kind') && named.containsKey('position')) {
+          final position = D4.getRequiredNamedArg<dynamic>(named, 'position', 'PointerScrollInertiaCancelEvent');
+          return $flutter_13.PointerScrollInertiaCancelEvent(viewId: viewId, timeStamp: timeStamp, device: device, embedderId: embedderId, position: position);
+        }
+        if (named.containsKey('kind') && named.containsKey('position')) {
+          final kind = D4.getRequiredNamedArg<dynamic>(named, 'kind', 'PointerScrollInertiaCancelEvent');
+          final position = D4.getRequiredNamedArg<dynamic>(named, 'position', 'PointerScrollInertiaCancelEvent');
+          return $flutter_13.PointerScrollInertiaCancelEvent(viewId: viewId, timeStamp: timeStamp, device: device, embedderId: embedderId, kind: kind, position: position);
+        }
+        throw StateError('Unreachable: all named parameter combinations should be covered');
       },
     },
     getters: {
@@ -3318,10 +3958,7 @@ BridgedClass _createPointerScrollInertiaCancelEventBridge() {
         final viewId = D4.getOptionalNamedArg<int?>(named, 'viewId');
         final timeStamp = D4.getOptionalNamedArg<Duration?>(named, 'timeStamp');
         final pointer = D4.getOptionalNamedArg<int?>(named, 'pointer');
-        final kind = D4.getOptionalNamedArg<PointerDeviceKind?>(named, 'kind');
         final device = D4.getOptionalNamedArg<int?>(named, 'device');
-        final position = D4.getOptionalNamedArg<Offset?>(named, 'position');
-        final delta = D4.getOptionalNamedArg<Offset?>(named, 'delta');
         final buttons = D4.getOptionalNamedArg<int?>(named, 'buttons');
         final obscured = D4.getOptionalNamedArg<bool?>(named, 'obscured');
         final pressure = D4.getOptionalNamedArg<double?>(named, 'pressure');
@@ -3338,7 +3975,43 @@ BridgedClass _createPointerScrollInertiaCancelEventBridge() {
         final tilt = D4.getOptionalNamedArg<double?>(named, 'tilt');
         final synthesized = D4.getOptionalNamedArg<bool?>(named, 'synthesized');
         final embedderId = D4.getOptionalNamedArg<int?>(named, 'embedderId');
-        return t.copyWith(viewId: viewId, timeStamp: timeStamp, pointer: pointer, kind: kind, device: device, position: position, delta: delta, buttons: buttons, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, synthesized: synthesized, embedderId: embedderId);
+        if (!named.containsKey('kind') && !named.containsKey('position') && !named.containsKey('delta')) {
+          return t.copyWith(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, buttons: buttons, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, synthesized: synthesized, embedderId: embedderId);
+        }
+        if (named.containsKey('kind') && !named.containsKey('position') && !named.containsKey('delta')) {
+          final kind = D4.getRequiredNamedArg<dynamic>(named, 'kind', 'copyWith');
+          return t.copyWith(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, buttons: buttons, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, synthesized: synthesized, embedderId: embedderId, kind: kind);
+        }
+        if (!named.containsKey('kind') && named.containsKey('position') && !named.containsKey('delta')) {
+          final position = D4.getRequiredNamedArg<dynamic>(named, 'position', 'copyWith');
+          return t.copyWith(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, buttons: buttons, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, synthesized: synthesized, embedderId: embedderId, position: position);
+        }
+        if (named.containsKey('kind') && named.containsKey('position') && !named.containsKey('delta')) {
+          final kind = D4.getRequiredNamedArg<dynamic>(named, 'kind', 'copyWith');
+          final position = D4.getRequiredNamedArg<dynamic>(named, 'position', 'copyWith');
+          return t.copyWith(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, buttons: buttons, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, synthesized: synthesized, embedderId: embedderId, kind: kind, position: position);
+        }
+        if (!named.containsKey('kind') && !named.containsKey('position') && named.containsKey('delta')) {
+          final delta = D4.getRequiredNamedArg<dynamic>(named, 'delta', 'copyWith');
+          return t.copyWith(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, buttons: buttons, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, synthesized: synthesized, embedderId: embedderId, delta: delta);
+        }
+        if (named.containsKey('kind') && !named.containsKey('position') && named.containsKey('delta')) {
+          final kind = D4.getRequiredNamedArg<dynamic>(named, 'kind', 'copyWith');
+          final delta = D4.getRequiredNamedArg<dynamic>(named, 'delta', 'copyWith');
+          return t.copyWith(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, buttons: buttons, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, synthesized: synthesized, embedderId: embedderId, kind: kind, delta: delta);
+        }
+        if (!named.containsKey('kind') && named.containsKey('position') && named.containsKey('delta')) {
+          final position = D4.getRequiredNamedArg<dynamic>(named, 'position', 'copyWith');
+          final delta = D4.getRequiredNamedArg<dynamic>(named, 'delta', 'copyWith');
+          return t.copyWith(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, buttons: buttons, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, synthesized: synthesized, embedderId: embedderId, position: position, delta: delta);
+        }
+        if (named.containsKey('kind') && named.containsKey('position') && named.containsKey('delta')) {
+          final kind = D4.getRequiredNamedArg<dynamic>(named, 'kind', 'copyWith');
+          final position = D4.getRequiredNamedArg<dynamic>(named, 'position', 'copyWith');
+          final delta = D4.getRequiredNamedArg<dynamic>(named, 'delta', 'copyWith');
+          return t.copyWith(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, buttons: buttons, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, synthesized: synthesized, embedderId: embedderId, kind: kind, position: position, delta: delta);
+        }
+        throw StateError('Unreachable: all named parameter combinations should be covered');
       },
       'toStringShort': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_13.PointerScrollInertiaCancelEvent>(target, 'PointerScrollInertiaCancelEvent');
@@ -3374,11 +4047,11 @@ BridgedClass _createPointerScrollInertiaCancelEventBridge() {
       },
     },
     constructorSignatures: {
-      '': 'const PointerScrollInertiaCancelEvent({int viewId = 0, Duration timeStamp = Duration.zero, PointerDeviceKind kind = PointerDeviceKind.mouse, int device = 0, Offset position = Offset.zero, int embedderId = 0})',
+      '': 'const PointerScrollInertiaCancelEvent({int viewId = 0, Duration timeStamp = Duration.zero, InvalidType kind, int device = 0, InvalidType position, int embedderId = 0})',
     },
     methodSignatures: {
       'transformed': 'PointerScrollInertiaCancelEvent transformed(Matrix4? transform)',
-      'copyWith': 'PointerScrollInertiaCancelEvent copyWith({int? viewId, Duration? timeStamp, int? pointer, PointerDeviceKind? kind, int? device, Offset? position, Offset? delta, int? buttons, bool? obscured, double? pressure, double? pressureMin, double? pressureMax, double? distance, double? distanceMax, double? size, double? radiusMajor, double? radiusMinor, double? radiusMin, double? radiusMax, double? orientation, double? tilt, bool? synthesized, int? embedderId})',
+      'copyWith': 'PointerScrollInertiaCancelEvent copyWith({int? viewId, Duration? timeStamp, int? pointer, InvalidType kind, int? device, InvalidType position, InvalidType delta, int? buttons, bool? obscured, double? pressure, double? pressureMin, double? pressureMax, double? distance, double? distanceMax, double? size, double? radiusMajor, double? radiusMinor, double? radiusMin, double? radiusMax, double? orientation, double? tilt, bool? synthesized, int? embedderId})',
       'toStringShort': 'String toStringShort()',
       'toString': 'String toString({DiagnosticLevel minLevel = DiagnosticLevel.info})',
       'toDiagnosticsNode': 'DiagnosticsNode toDiagnosticsNode({String? name, DiagnosticsTreeStyle? style})',
@@ -3391,10 +4064,10 @@ BridgedClass _createPointerScrollInertiaCancelEventBridge() {
       'embedderId': 'int get embedderId',
       'timeStamp': 'Duration get timeStamp',
       'pointer': 'int get pointer',
-      'kind': 'PointerDeviceKind get kind',
+      'kind': 'InvalidType get kind',
       'device': 'int get device',
-      'position': 'Offset get position',
-      'delta': 'Offset get delta',
+      'position': 'InvalidType get position',
+      'delta': 'InvalidType get delta',
       'buttons': 'int get buttons',
       'down': 'bool get down',
       'obscured': 'bool get obscured',
@@ -3414,8 +4087,8 @@ BridgedClass _createPointerScrollInertiaCancelEventBridge() {
       'synthesized': 'bool get synthesized',
       'transform': 'Matrix4? get transform',
       'original': 'PointerEvent? get original',
-      'localPosition': 'Offset get localPosition',
-      'localDelta': 'Offset get localDelta',
+      'localPosition': 'InvalidType get localPosition',
+      'localDelta': 'InvalidType get localDelta',
       'distanceMin': 'double get distanceMin',
     },
   );
@@ -3435,12 +4108,26 @@ BridgedClass _createPointerScaleEventBridge() {
       '': (visitor, positional, named) {
         final viewId = D4.getNamedArgWithDefault<int>(named, 'viewId', 0);
         final timeStamp = D4.getNamedArgWithDefault<Duration>(named, 'timeStamp', Duration.zero);
-        final kind = D4.getNamedArgWithDefault<PointerDeviceKind>(named, 'kind', $dart_ui.PointerDeviceKind.mouse);
         final device = D4.getNamedArgWithDefault<int>(named, 'device', 0);
-        final position = D4.getNamedArgWithDefault<Offset>(named, 'position', $dart_ui.Offset.zero);
         final embedderId = D4.getNamedArgWithDefault<int>(named, 'embedderId', 0);
         final scale = D4.getNamedArgWithDefault<double>(named, 'scale', 1.0);
-        return $flutter_13.PointerScaleEvent(viewId: viewId, timeStamp: timeStamp, kind: kind, device: device, position: position, embedderId: embedderId, scale: scale);
+        if (!named.containsKey('kind') && !named.containsKey('position')) {
+          return $flutter_13.PointerScaleEvent(viewId: viewId, timeStamp: timeStamp, device: device, embedderId: embedderId, scale: scale);
+        }
+        if (named.containsKey('kind') && !named.containsKey('position')) {
+          final kind = D4.getRequiredNamedArg<dynamic>(named, 'kind', 'PointerScaleEvent');
+          return $flutter_13.PointerScaleEvent(viewId: viewId, timeStamp: timeStamp, device: device, embedderId: embedderId, scale: scale, kind: kind);
+        }
+        if (!named.containsKey('kind') && named.containsKey('position')) {
+          final position = D4.getRequiredNamedArg<dynamic>(named, 'position', 'PointerScaleEvent');
+          return $flutter_13.PointerScaleEvent(viewId: viewId, timeStamp: timeStamp, device: device, embedderId: embedderId, scale: scale, position: position);
+        }
+        if (named.containsKey('kind') && named.containsKey('position')) {
+          final kind = D4.getRequiredNamedArg<dynamic>(named, 'kind', 'PointerScaleEvent');
+          final position = D4.getRequiredNamedArg<dynamic>(named, 'position', 'PointerScaleEvent');
+          return $flutter_13.PointerScaleEvent(viewId: viewId, timeStamp: timeStamp, device: device, embedderId: embedderId, scale: scale, kind: kind, position: position);
+        }
+        throw StateError('Unreachable: all named parameter combinations should be covered');
       },
     },
     getters: {
@@ -3488,10 +4175,7 @@ BridgedClass _createPointerScaleEventBridge() {
         final viewId = D4.getOptionalNamedArg<int?>(named, 'viewId');
         final timeStamp = D4.getOptionalNamedArg<Duration?>(named, 'timeStamp');
         final pointer = D4.getOptionalNamedArg<int?>(named, 'pointer');
-        final kind = D4.getOptionalNamedArg<PointerDeviceKind?>(named, 'kind');
         final device = D4.getOptionalNamedArg<int?>(named, 'device');
-        final position = D4.getOptionalNamedArg<Offset?>(named, 'position');
-        final delta = D4.getOptionalNamedArg<Offset?>(named, 'delta');
         final buttons = D4.getOptionalNamedArg<int?>(named, 'buttons');
         final obscured = D4.getOptionalNamedArg<bool?>(named, 'obscured');
         final pressure = D4.getOptionalNamedArg<double?>(named, 'pressure');
@@ -3509,7 +4193,43 @@ BridgedClass _createPointerScaleEventBridge() {
         final synthesized = D4.getOptionalNamedArg<bool?>(named, 'synthesized');
         final embedderId = D4.getOptionalNamedArg<int?>(named, 'embedderId');
         final scale = D4.getOptionalNamedArg<double?>(named, 'scale');
-        return t.copyWith(viewId: viewId, timeStamp: timeStamp, pointer: pointer, kind: kind, device: device, position: position, delta: delta, buttons: buttons, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, synthesized: synthesized, embedderId: embedderId, scale: scale);
+        if (!named.containsKey('kind') && !named.containsKey('position') && !named.containsKey('delta')) {
+          return t.copyWith(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, buttons: buttons, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, synthesized: synthesized, embedderId: embedderId, scale: scale);
+        }
+        if (named.containsKey('kind') && !named.containsKey('position') && !named.containsKey('delta')) {
+          final kind = D4.getRequiredNamedArg<dynamic>(named, 'kind', 'copyWith');
+          return t.copyWith(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, buttons: buttons, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, synthesized: synthesized, embedderId: embedderId, scale: scale, kind: kind);
+        }
+        if (!named.containsKey('kind') && named.containsKey('position') && !named.containsKey('delta')) {
+          final position = D4.getRequiredNamedArg<dynamic>(named, 'position', 'copyWith');
+          return t.copyWith(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, buttons: buttons, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, synthesized: synthesized, embedderId: embedderId, scale: scale, position: position);
+        }
+        if (named.containsKey('kind') && named.containsKey('position') && !named.containsKey('delta')) {
+          final kind = D4.getRequiredNamedArg<dynamic>(named, 'kind', 'copyWith');
+          final position = D4.getRequiredNamedArg<dynamic>(named, 'position', 'copyWith');
+          return t.copyWith(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, buttons: buttons, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, synthesized: synthesized, embedderId: embedderId, scale: scale, kind: kind, position: position);
+        }
+        if (!named.containsKey('kind') && !named.containsKey('position') && named.containsKey('delta')) {
+          final delta = D4.getRequiredNamedArg<dynamic>(named, 'delta', 'copyWith');
+          return t.copyWith(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, buttons: buttons, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, synthesized: synthesized, embedderId: embedderId, scale: scale, delta: delta);
+        }
+        if (named.containsKey('kind') && !named.containsKey('position') && named.containsKey('delta')) {
+          final kind = D4.getRequiredNamedArg<dynamic>(named, 'kind', 'copyWith');
+          final delta = D4.getRequiredNamedArg<dynamic>(named, 'delta', 'copyWith');
+          return t.copyWith(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, buttons: buttons, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, synthesized: synthesized, embedderId: embedderId, scale: scale, kind: kind, delta: delta);
+        }
+        if (!named.containsKey('kind') && named.containsKey('position') && named.containsKey('delta')) {
+          final position = D4.getRequiredNamedArg<dynamic>(named, 'position', 'copyWith');
+          final delta = D4.getRequiredNamedArg<dynamic>(named, 'delta', 'copyWith');
+          return t.copyWith(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, buttons: buttons, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, synthesized: synthesized, embedderId: embedderId, scale: scale, position: position, delta: delta);
+        }
+        if (named.containsKey('kind') && named.containsKey('position') && named.containsKey('delta')) {
+          final kind = D4.getRequiredNamedArg<dynamic>(named, 'kind', 'copyWith');
+          final position = D4.getRequiredNamedArg<dynamic>(named, 'position', 'copyWith');
+          final delta = D4.getRequiredNamedArg<dynamic>(named, 'delta', 'copyWith');
+          return t.copyWith(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, buttons: buttons, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, synthesized: synthesized, embedderId: embedderId, scale: scale, kind: kind, position: position, delta: delta);
+        }
+        throw StateError('Unreachable: all named parameter combinations should be covered');
       },
       'toStringShort': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_13.PointerScaleEvent>(target, 'PointerScaleEvent');
@@ -3545,11 +4265,11 @@ BridgedClass _createPointerScaleEventBridge() {
       },
     },
     constructorSignatures: {
-      '': 'const PointerScaleEvent({int viewId = 0, Duration timeStamp = Duration.zero, PointerDeviceKind kind = PointerDeviceKind.mouse, int device = 0, Offset position = Offset.zero, int embedderId = 0, double scale = 1.0})',
+      '': 'const PointerScaleEvent({int viewId = 0, Duration timeStamp = Duration.zero, InvalidType kind, int device = 0, InvalidType position, int embedderId = 0, double scale = 1.0})',
     },
     methodSignatures: {
       'transformed': 'PointerScaleEvent transformed(Matrix4? transform)',
-      'copyWith': 'PointerScaleEvent copyWith({int? viewId, Duration? timeStamp, int? pointer, PointerDeviceKind? kind, int? device, Offset? position, Offset? delta, int? buttons, bool? obscured, double? pressure, double? pressureMin, double? pressureMax, double? distance, double? distanceMax, double? size, double? radiusMajor, double? radiusMinor, double? radiusMin, double? radiusMax, double? orientation, double? tilt, bool? synthesized, int? embedderId, double? scale})',
+      'copyWith': 'PointerScaleEvent copyWith({int? viewId, Duration? timeStamp, int? pointer, InvalidType kind, int? device, InvalidType position, InvalidType delta, int? buttons, bool? obscured, double? pressure, double? pressureMin, double? pressureMax, double? distance, double? distanceMax, double? size, double? radiusMajor, double? radiusMinor, double? radiusMin, double? radiusMax, double? orientation, double? tilt, bool? synthesized, int? embedderId, double? scale})',
       'toStringShort': 'String toStringShort()',
       'toString': 'String toString({DiagnosticLevel minLevel = DiagnosticLevel.info})',
       'toDiagnosticsNode': 'DiagnosticsNode toDiagnosticsNode({String? name, DiagnosticsTreeStyle? style})',
@@ -3562,10 +4282,10 @@ BridgedClass _createPointerScaleEventBridge() {
       'embedderId': 'int get embedderId',
       'timeStamp': 'Duration get timeStamp',
       'pointer': 'int get pointer',
-      'kind': 'PointerDeviceKind get kind',
+      'kind': 'InvalidType get kind',
       'device': 'int get device',
-      'position': 'Offset get position',
-      'delta': 'Offset get delta',
+      'position': 'InvalidType get position',
+      'delta': 'InvalidType get delta',
       'buttons': 'int get buttons',
       'down': 'bool get down',
       'obscured': 'bool get obscured',
@@ -3585,8 +4305,8 @@ BridgedClass _createPointerScaleEventBridge() {
       'synthesized': 'bool get synthesized',
       'transform': 'Matrix4? get transform',
       'original': 'PointerEvent? get original',
-      'localPosition': 'Offset get localPosition',
-      'localDelta': 'Offset get localDelta',
+      'localPosition': 'InvalidType get localPosition',
+      'localDelta': 'InvalidType get localDelta',
       'distanceMin': 'double get distanceMin',
       'scale': 'double get scale',
     },
@@ -3609,10 +4329,16 @@ BridgedClass _createPointerPanZoomStartEventBridge() {
         final timeStamp = D4.getNamedArgWithDefault<Duration>(named, 'timeStamp', Duration.zero);
         final device = D4.getNamedArgWithDefault<int>(named, 'device', 0);
         final pointer = D4.getNamedArgWithDefault<int>(named, 'pointer', 0);
-        final position = D4.getNamedArgWithDefault<Offset>(named, 'position', $dart_ui.Offset.zero);
         final embedderId = D4.getNamedArgWithDefault<int>(named, 'embedderId', 0);
         final synthesized = D4.getNamedArgWithDefault<bool>(named, 'synthesized', false);
-        return $flutter_13.PointerPanZoomStartEvent(viewId: viewId, timeStamp: timeStamp, device: device, pointer: pointer, position: position, embedderId: embedderId, synthesized: synthesized);
+        if (!named.containsKey('position')) {
+          return $flutter_13.PointerPanZoomStartEvent(viewId: viewId, timeStamp: timeStamp, device: device, pointer: pointer, embedderId: embedderId, synthesized: synthesized);
+        }
+        if (named.containsKey('position')) {
+          final position = D4.getRequiredNamedArg<dynamic>(named, 'position', 'PointerPanZoomStartEvent');
+          return $flutter_13.PointerPanZoomStartEvent(viewId: viewId, timeStamp: timeStamp, device: device, pointer: pointer, embedderId: embedderId, synthesized: synthesized, position: position);
+        }
+        throw StateError('Unreachable: all named parameter combinations should be covered');
       },
     },
     getters: {
@@ -3659,10 +4385,7 @@ BridgedClass _createPointerPanZoomStartEventBridge() {
         final viewId = D4.getOptionalNamedArg<int?>(named, 'viewId');
         final timeStamp = D4.getOptionalNamedArg<Duration?>(named, 'timeStamp');
         final pointer = D4.getOptionalNamedArg<int?>(named, 'pointer');
-        final kind = D4.getOptionalNamedArg<PointerDeviceKind?>(named, 'kind');
         final device = D4.getOptionalNamedArg<int?>(named, 'device');
-        final position = D4.getOptionalNamedArg<Offset?>(named, 'position');
-        final delta = D4.getOptionalNamedArg<Offset?>(named, 'delta');
         final buttons = D4.getOptionalNamedArg<int?>(named, 'buttons');
         final obscured = D4.getOptionalNamedArg<bool?>(named, 'obscured');
         final pressure = D4.getOptionalNamedArg<double?>(named, 'pressure');
@@ -3679,7 +4402,43 @@ BridgedClass _createPointerPanZoomStartEventBridge() {
         final tilt = D4.getOptionalNamedArg<double?>(named, 'tilt');
         final synthesized = D4.getOptionalNamedArg<bool?>(named, 'synthesized');
         final embedderId = D4.getOptionalNamedArg<int?>(named, 'embedderId');
-        return t.copyWith(viewId: viewId, timeStamp: timeStamp, pointer: pointer, kind: kind, device: device, position: position, delta: delta, buttons: buttons, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, synthesized: synthesized, embedderId: embedderId);
+        if (!named.containsKey('kind') && !named.containsKey('position') && !named.containsKey('delta')) {
+          return t.copyWith(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, buttons: buttons, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, synthesized: synthesized, embedderId: embedderId);
+        }
+        if (named.containsKey('kind') && !named.containsKey('position') && !named.containsKey('delta')) {
+          final kind = D4.getRequiredNamedArg<dynamic>(named, 'kind', 'copyWith');
+          return t.copyWith(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, buttons: buttons, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, synthesized: synthesized, embedderId: embedderId, kind: kind);
+        }
+        if (!named.containsKey('kind') && named.containsKey('position') && !named.containsKey('delta')) {
+          final position = D4.getRequiredNamedArg<dynamic>(named, 'position', 'copyWith');
+          return t.copyWith(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, buttons: buttons, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, synthesized: synthesized, embedderId: embedderId, position: position);
+        }
+        if (named.containsKey('kind') && named.containsKey('position') && !named.containsKey('delta')) {
+          final kind = D4.getRequiredNamedArg<dynamic>(named, 'kind', 'copyWith');
+          final position = D4.getRequiredNamedArg<dynamic>(named, 'position', 'copyWith');
+          return t.copyWith(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, buttons: buttons, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, synthesized: synthesized, embedderId: embedderId, kind: kind, position: position);
+        }
+        if (!named.containsKey('kind') && !named.containsKey('position') && named.containsKey('delta')) {
+          final delta = D4.getRequiredNamedArg<dynamic>(named, 'delta', 'copyWith');
+          return t.copyWith(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, buttons: buttons, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, synthesized: synthesized, embedderId: embedderId, delta: delta);
+        }
+        if (named.containsKey('kind') && !named.containsKey('position') && named.containsKey('delta')) {
+          final kind = D4.getRequiredNamedArg<dynamic>(named, 'kind', 'copyWith');
+          final delta = D4.getRequiredNamedArg<dynamic>(named, 'delta', 'copyWith');
+          return t.copyWith(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, buttons: buttons, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, synthesized: synthesized, embedderId: embedderId, kind: kind, delta: delta);
+        }
+        if (!named.containsKey('kind') && named.containsKey('position') && named.containsKey('delta')) {
+          final position = D4.getRequiredNamedArg<dynamic>(named, 'position', 'copyWith');
+          final delta = D4.getRequiredNamedArg<dynamic>(named, 'delta', 'copyWith');
+          return t.copyWith(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, buttons: buttons, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, synthesized: synthesized, embedderId: embedderId, position: position, delta: delta);
+        }
+        if (named.containsKey('kind') && named.containsKey('position') && named.containsKey('delta')) {
+          final kind = D4.getRequiredNamedArg<dynamic>(named, 'kind', 'copyWith');
+          final position = D4.getRequiredNamedArg<dynamic>(named, 'position', 'copyWith');
+          final delta = D4.getRequiredNamedArg<dynamic>(named, 'delta', 'copyWith');
+          return t.copyWith(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, buttons: buttons, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, synthesized: synthesized, embedderId: embedderId, kind: kind, position: position, delta: delta);
+        }
+        throw StateError('Unreachable: all named parameter combinations should be covered');
       },
       'toStringShort': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_13.PointerPanZoomStartEvent>(target, 'PointerPanZoomStartEvent');
@@ -3709,11 +4468,11 @@ BridgedClass _createPointerPanZoomStartEventBridge() {
       },
     },
     constructorSignatures: {
-      '': 'const PointerPanZoomStartEvent({int viewId = 0, Duration timeStamp = Duration.zero, int device = 0, int pointer = 0, Offset position = Offset.zero, int embedderId = 0, bool synthesized = false})',
+      '': 'const PointerPanZoomStartEvent({int viewId = 0, Duration timeStamp = Duration.zero, int device = 0, int pointer = 0, InvalidType position, int embedderId = 0, bool synthesized = false})',
     },
     methodSignatures: {
       'transformed': 'PointerPanZoomStartEvent transformed(Matrix4? transform)',
-      'copyWith': 'PointerPanZoomStartEvent copyWith({int? viewId, Duration? timeStamp, int? pointer, PointerDeviceKind? kind, int? device, Offset? position, Offset? delta, int? buttons, bool? obscured, double? pressure, double? pressureMin, double? pressureMax, double? distance, double? distanceMax, double? size, double? radiusMajor, double? radiusMinor, double? radiusMin, double? radiusMax, double? orientation, double? tilt, bool? synthesized, int? embedderId})',
+      'copyWith': 'PointerPanZoomStartEvent copyWith({int? viewId, Duration? timeStamp, int? pointer, InvalidType kind, int? device, InvalidType position, InvalidType delta, int? buttons, bool? obscured, double? pressure, double? pressureMin, double? pressureMax, double? distance, double? distanceMax, double? size, double? radiusMajor, double? radiusMinor, double? radiusMin, double? radiusMax, double? orientation, double? tilt, bool? synthesized, int? embedderId})',
       'toStringShort': 'String toStringShort()',
       'toString': 'String toString({DiagnosticLevel minLevel = DiagnosticLevel.info})',
       'toDiagnosticsNode': 'DiagnosticsNode toDiagnosticsNode({String? name, DiagnosticsTreeStyle? style})',
@@ -3725,10 +4484,10 @@ BridgedClass _createPointerPanZoomStartEventBridge() {
       'embedderId': 'int get embedderId',
       'timeStamp': 'Duration get timeStamp',
       'pointer': 'int get pointer',
-      'kind': 'PointerDeviceKind get kind',
+      'kind': 'InvalidType get kind',
       'device': 'int get device',
-      'position': 'Offset get position',
-      'delta': 'Offset get delta',
+      'position': 'InvalidType get position',
+      'delta': 'InvalidType get delta',
       'buttons': 'int get buttons',
       'down': 'bool get down',
       'obscured': 'bool get obscured',
@@ -3748,8 +4507,8 @@ BridgedClass _createPointerPanZoomStartEventBridge() {
       'synthesized': 'bool get synthesized',
       'transform': 'Matrix4? get transform',
       'original': 'PointerEvent? get original',
-      'localPosition': 'Offset get localPosition',
-      'localDelta': 'Offset get localDelta',
+      'localPosition': 'InvalidType get localPosition',
+      'localDelta': 'InvalidType get localDelta',
       'distanceMin': 'double get distanceMin',
     },
   );
@@ -3771,14 +4530,47 @@ BridgedClass _createPointerPanZoomUpdateEventBridge() {
         final timeStamp = D4.getNamedArgWithDefault<Duration>(named, 'timeStamp', Duration.zero);
         final device = D4.getNamedArgWithDefault<int>(named, 'device', 0);
         final pointer = D4.getNamedArgWithDefault<int>(named, 'pointer', 0);
-        final position = D4.getNamedArgWithDefault<Offset>(named, 'position', $dart_ui.Offset.zero);
         final embedderId = D4.getNamedArgWithDefault<int>(named, 'embedderId', 0);
-        final pan = D4.getNamedArgWithDefault<Offset>(named, 'pan', $dart_ui.Offset.zero);
-        final panDelta = D4.getNamedArgWithDefault<Offset>(named, 'panDelta', $dart_ui.Offset.zero);
         final scale = D4.getNamedArgWithDefault<double>(named, 'scale', 1.0);
         final rotation = D4.getNamedArgWithDefault<double>(named, 'rotation', 0.0);
         final synthesized = D4.getNamedArgWithDefault<bool>(named, 'synthesized', false);
-        return $flutter_13.PointerPanZoomUpdateEvent(viewId: viewId, timeStamp: timeStamp, device: device, pointer: pointer, position: position, embedderId: embedderId, pan: pan, panDelta: panDelta, scale: scale, rotation: rotation, synthesized: synthesized);
+        if (!named.containsKey('position') && !named.containsKey('pan') && !named.containsKey('panDelta')) {
+          return $flutter_13.PointerPanZoomUpdateEvent(viewId: viewId, timeStamp: timeStamp, device: device, pointer: pointer, embedderId: embedderId, scale: scale, rotation: rotation, synthesized: synthesized);
+        }
+        if (named.containsKey('position') && !named.containsKey('pan') && !named.containsKey('panDelta')) {
+          final position = D4.getRequiredNamedArg<dynamic>(named, 'position', 'PointerPanZoomUpdateEvent');
+          return $flutter_13.PointerPanZoomUpdateEvent(viewId: viewId, timeStamp: timeStamp, device: device, pointer: pointer, embedderId: embedderId, scale: scale, rotation: rotation, synthesized: synthesized, position: position);
+        }
+        if (!named.containsKey('position') && named.containsKey('pan') && !named.containsKey('panDelta')) {
+          final pan = D4.getRequiredNamedArg<dynamic>(named, 'pan', 'PointerPanZoomUpdateEvent');
+          return $flutter_13.PointerPanZoomUpdateEvent(viewId: viewId, timeStamp: timeStamp, device: device, pointer: pointer, embedderId: embedderId, scale: scale, rotation: rotation, synthesized: synthesized, pan: pan);
+        }
+        if (named.containsKey('position') && named.containsKey('pan') && !named.containsKey('panDelta')) {
+          final position = D4.getRequiredNamedArg<dynamic>(named, 'position', 'PointerPanZoomUpdateEvent');
+          final pan = D4.getRequiredNamedArg<dynamic>(named, 'pan', 'PointerPanZoomUpdateEvent');
+          return $flutter_13.PointerPanZoomUpdateEvent(viewId: viewId, timeStamp: timeStamp, device: device, pointer: pointer, embedderId: embedderId, scale: scale, rotation: rotation, synthesized: synthesized, position: position, pan: pan);
+        }
+        if (!named.containsKey('position') && !named.containsKey('pan') && named.containsKey('panDelta')) {
+          final panDelta = D4.getRequiredNamedArg<dynamic>(named, 'panDelta', 'PointerPanZoomUpdateEvent');
+          return $flutter_13.PointerPanZoomUpdateEvent(viewId: viewId, timeStamp: timeStamp, device: device, pointer: pointer, embedderId: embedderId, scale: scale, rotation: rotation, synthesized: synthesized, panDelta: panDelta);
+        }
+        if (named.containsKey('position') && !named.containsKey('pan') && named.containsKey('panDelta')) {
+          final position = D4.getRequiredNamedArg<dynamic>(named, 'position', 'PointerPanZoomUpdateEvent');
+          final panDelta = D4.getRequiredNamedArg<dynamic>(named, 'panDelta', 'PointerPanZoomUpdateEvent');
+          return $flutter_13.PointerPanZoomUpdateEvent(viewId: viewId, timeStamp: timeStamp, device: device, pointer: pointer, embedderId: embedderId, scale: scale, rotation: rotation, synthesized: synthesized, position: position, panDelta: panDelta);
+        }
+        if (!named.containsKey('position') && named.containsKey('pan') && named.containsKey('panDelta')) {
+          final pan = D4.getRequiredNamedArg<dynamic>(named, 'pan', 'PointerPanZoomUpdateEvent');
+          final panDelta = D4.getRequiredNamedArg<dynamic>(named, 'panDelta', 'PointerPanZoomUpdateEvent');
+          return $flutter_13.PointerPanZoomUpdateEvent(viewId: viewId, timeStamp: timeStamp, device: device, pointer: pointer, embedderId: embedderId, scale: scale, rotation: rotation, synthesized: synthesized, pan: pan, panDelta: panDelta);
+        }
+        if (named.containsKey('position') && named.containsKey('pan') && named.containsKey('panDelta')) {
+          final position = D4.getRequiredNamedArg<dynamic>(named, 'position', 'PointerPanZoomUpdateEvent');
+          final pan = D4.getRequiredNamedArg<dynamic>(named, 'pan', 'PointerPanZoomUpdateEvent');
+          final panDelta = D4.getRequiredNamedArg<dynamic>(named, 'panDelta', 'PointerPanZoomUpdateEvent');
+          return $flutter_13.PointerPanZoomUpdateEvent(viewId: viewId, timeStamp: timeStamp, device: device, pointer: pointer, embedderId: embedderId, scale: scale, rotation: rotation, synthesized: synthesized, position: position, pan: pan, panDelta: panDelta);
+        }
+        throw StateError('Unreachable: all named parameter combinations should be covered');
       },
     },
     getters: {
@@ -3831,10 +4623,10 @@ BridgedClass _createPointerPanZoomUpdateEventBridge() {
         final viewId = D4.getOptionalNamedArg<int?>(named, 'viewId');
         final timeStamp = D4.getOptionalNamedArg<Duration?>(named, 'timeStamp');
         final pointer = D4.getOptionalNamedArg<int?>(named, 'pointer');
-        final kind = D4.getOptionalNamedArg<PointerDeviceKind?>(named, 'kind');
+        final kind = D4.getRequiredNamedArgTodoDefault<dynamic>(named, 'kind', 'copyWith', '<default unavailable>');
         final device = D4.getOptionalNamedArg<int?>(named, 'device');
-        final position = D4.getOptionalNamedArg<Offset?>(named, 'position');
-        final delta = D4.getOptionalNamedArg<Offset?>(named, 'delta');
+        final position = D4.getRequiredNamedArgTodoDefault<dynamic>(named, 'position', 'copyWith', '<default unavailable>');
+        final delta = D4.getRequiredNamedArgTodoDefault<dynamic>(named, 'delta', 'copyWith', '<default unavailable>');
         final buttons = D4.getOptionalNamedArg<int?>(named, 'buttons');
         final obscured = D4.getOptionalNamedArg<bool?>(named, 'obscured');
         final pressure = D4.getOptionalNamedArg<double?>(named, 'pressure');
@@ -3851,10 +4643,10 @@ BridgedClass _createPointerPanZoomUpdateEventBridge() {
         final tilt = D4.getOptionalNamedArg<double?>(named, 'tilt');
         final synthesized = D4.getOptionalNamedArg<bool?>(named, 'synthesized');
         final embedderId = D4.getOptionalNamedArg<int?>(named, 'embedderId');
-        final pan = D4.getOptionalNamedArg<Offset?>(named, 'pan');
-        final localPan = D4.getOptionalNamedArg<Offset?>(named, 'localPan');
-        final panDelta = D4.getOptionalNamedArg<Offset?>(named, 'panDelta');
-        final localPanDelta = D4.getOptionalNamedArg<Offset?>(named, 'localPanDelta');
+        final pan = D4.getRequiredNamedArgTodoDefault<dynamic>(named, 'pan', 'copyWith', '<default unavailable>');
+        final localPan = D4.getRequiredNamedArgTodoDefault<dynamic>(named, 'localPan', 'copyWith', '<default unavailable>');
+        final panDelta = D4.getRequiredNamedArgTodoDefault<dynamic>(named, 'panDelta', 'copyWith', '<default unavailable>');
+        final localPanDelta = D4.getRequiredNamedArgTodoDefault<dynamic>(named, 'localPanDelta', 'copyWith', '<default unavailable>');
         final scale = D4.getOptionalNamedArg<double?>(named, 'scale');
         final rotation = D4.getOptionalNamedArg<double?>(named, 'rotation');
         return t.copyWith(viewId: viewId, timeStamp: timeStamp, pointer: pointer, kind: kind, device: device, position: position, delta: delta, buttons: buttons, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, synthesized: synthesized, embedderId: embedderId, pan: pan, localPan: localPan, panDelta: panDelta, localPanDelta: localPanDelta, scale: scale, rotation: rotation);
@@ -3887,11 +4679,11 @@ BridgedClass _createPointerPanZoomUpdateEventBridge() {
       },
     },
     constructorSignatures: {
-      '': 'const PointerPanZoomUpdateEvent({int viewId = 0, Duration timeStamp = Duration.zero, int device = 0, int pointer = 0, Offset position = Offset.zero, int embedderId = 0, Offset pan = Offset.zero, Offset panDelta = Offset.zero, double scale = 1.0, double rotation = 0.0, bool synthesized = false})',
+      '': 'const PointerPanZoomUpdateEvent({int viewId = 0, Duration timeStamp = Duration.zero, int device = 0, int pointer = 0, InvalidType position, int embedderId = 0, InvalidType pan = Offset.zero, InvalidType panDelta = Offset.zero, double scale = 1.0, double rotation = 0.0, bool synthesized = false})',
     },
     methodSignatures: {
       'transformed': 'PointerPanZoomUpdateEvent transformed(Matrix4? transform)',
-      'copyWith': 'PointerPanZoomUpdateEvent copyWith({int? viewId, Duration? timeStamp, int? pointer, PointerDeviceKind? kind, int? device, Offset? position, Offset? delta, int? buttons, bool? obscured, double? pressure, double? pressureMin, double? pressureMax, double? distance, double? distanceMax, double? size, double? radiusMajor, double? radiusMinor, double? radiusMin, double? radiusMax, double? orientation, double? tilt, bool? synthesized, int? embedderId, Offset? pan, Offset? localPan, Offset? panDelta, Offset? localPanDelta, double? scale, double? rotation})',
+      'copyWith': 'PointerPanZoomUpdateEvent copyWith({int? viewId, Duration? timeStamp, int? pointer, InvalidType kind, int? device, InvalidType position, InvalidType delta, int? buttons, bool? obscured, double? pressure, double? pressureMin, double? pressureMax, double? distance, double? distanceMax, double? size, double? radiusMajor, double? radiusMinor, double? radiusMin, double? radiusMax, double? orientation, double? tilt, bool? synthesized, int? embedderId, InvalidType pan, InvalidType localPan, InvalidType panDelta, InvalidType localPanDelta, double? scale, double? rotation})',
       'toStringShort': 'String toStringShort()',
       'toString': 'String toString({DiagnosticLevel minLevel = DiagnosticLevel.info})',
       'toDiagnosticsNode': 'DiagnosticsNode toDiagnosticsNode({String? name, DiagnosticsTreeStyle? style})',
@@ -3903,10 +4695,10 @@ BridgedClass _createPointerPanZoomUpdateEventBridge() {
       'embedderId': 'int get embedderId',
       'timeStamp': 'Duration get timeStamp',
       'pointer': 'int get pointer',
-      'kind': 'PointerDeviceKind get kind',
+      'kind': 'InvalidType get kind',
       'device': 'int get device',
-      'position': 'Offset get position',
-      'delta': 'Offset get delta',
+      'position': 'InvalidType get position',
+      'delta': 'InvalidType get delta',
       'buttons': 'int get buttons',
       'down': 'bool get down',
       'obscured': 'bool get obscured',
@@ -3926,15 +4718,15 @@ BridgedClass _createPointerPanZoomUpdateEventBridge() {
       'synthesized': 'bool get synthesized',
       'transform': 'Matrix4? get transform',
       'original': 'PointerEvent? get original',
-      'localPosition': 'Offset get localPosition',
-      'localDelta': 'Offset get localDelta',
+      'localPosition': 'InvalidType get localPosition',
+      'localDelta': 'InvalidType get localDelta',
       'distanceMin': 'double get distanceMin',
-      'pan': 'Offset get pan',
-      'panDelta': 'Offset get panDelta',
+      'pan': 'InvalidType get pan',
+      'panDelta': 'InvalidType get panDelta',
       'scale': 'double get scale',
       'rotation': 'double get rotation',
-      'localPan': 'Offset get localPan',
-      'localPanDelta': 'Offset get localPanDelta',
+      'localPan': 'InvalidType get localPan',
+      'localPanDelta': 'InvalidType get localPanDelta',
     },
   );
 }
@@ -3955,10 +4747,16 @@ BridgedClass _createPointerPanZoomEndEventBridge() {
         final timeStamp = D4.getNamedArgWithDefault<Duration>(named, 'timeStamp', Duration.zero);
         final device = D4.getNamedArgWithDefault<int>(named, 'device', 0);
         final pointer = D4.getNamedArgWithDefault<int>(named, 'pointer', 0);
-        final position = D4.getNamedArgWithDefault<Offset>(named, 'position', $dart_ui.Offset.zero);
         final embedderId = D4.getNamedArgWithDefault<int>(named, 'embedderId', 0);
         final synthesized = D4.getNamedArgWithDefault<bool>(named, 'synthesized', false);
-        return $flutter_13.PointerPanZoomEndEvent(viewId: viewId, timeStamp: timeStamp, device: device, pointer: pointer, position: position, embedderId: embedderId, synthesized: synthesized);
+        if (!named.containsKey('position')) {
+          return $flutter_13.PointerPanZoomEndEvent(viewId: viewId, timeStamp: timeStamp, device: device, pointer: pointer, embedderId: embedderId, synthesized: synthesized);
+        }
+        if (named.containsKey('position')) {
+          final position = D4.getRequiredNamedArg<dynamic>(named, 'position', 'PointerPanZoomEndEvent');
+          return $flutter_13.PointerPanZoomEndEvent(viewId: viewId, timeStamp: timeStamp, device: device, pointer: pointer, embedderId: embedderId, synthesized: synthesized, position: position);
+        }
+        throw StateError('Unreachable: all named parameter combinations should be covered');
       },
     },
     getters: {
@@ -4005,10 +4803,7 @@ BridgedClass _createPointerPanZoomEndEventBridge() {
         final viewId = D4.getOptionalNamedArg<int?>(named, 'viewId');
         final timeStamp = D4.getOptionalNamedArg<Duration?>(named, 'timeStamp');
         final pointer = D4.getOptionalNamedArg<int?>(named, 'pointer');
-        final kind = D4.getOptionalNamedArg<PointerDeviceKind?>(named, 'kind');
         final device = D4.getOptionalNamedArg<int?>(named, 'device');
-        final position = D4.getOptionalNamedArg<Offset?>(named, 'position');
-        final delta = D4.getOptionalNamedArg<Offset?>(named, 'delta');
         final buttons = D4.getOptionalNamedArg<int?>(named, 'buttons');
         final obscured = D4.getOptionalNamedArg<bool?>(named, 'obscured');
         final pressure = D4.getOptionalNamedArg<double?>(named, 'pressure');
@@ -4025,7 +4820,43 @@ BridgedClass _createPointerPanZoomEndEventBridge() {
         final tilt = D4.getOptionalNamedArg<double?>(named, 'tilt');
         final synthesized = D4.getOptionalNamedArg<bool?>(named, 'synthesized');
         final embedderId = D4.getOptionalNamedArg<int?>(named, 'embedderId');
-        return t.copyWith(viewId: viewId, timeStamp: timeStamp, pointer: pointer, kind: kind, device: device, position: position, delta: delta, buttons: buttons, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, synthesized: synthesized, embedderId: embedderId);
+        if (!named.containsKey('kind') && !named.containsKey('position') && !named.containsKey('delta')) {
+          return t.copyWith(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, buttons: buttons, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, synthesized: synthesized, embedderId: embedderId);
+        }
+        if (named.containsKey('kind') && !named.containsKey('position') && !named.containsKey('delta')) {
+          final kind = D4.getRequiredNamedArg<dynamic>(named, 'kind', 'copyWith');
+          return t.copyWith(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, buttons: buttons, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, synthesized: synthesized, embedderId: embedderId, kind: kind);
+        }
+        if (!named.containsKey('kind') && named.containsKey('position') && !named.containsKey('delta')) {
+          final position = D4.getRequiredNamedArg<dynamic>(named, 'position', 'copyWith');
+          return t.copyWith(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, buttons: buttons, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, synthesized: synthesized, embedderId: embedderId, position: position);
+        }
+        if (named.containsKey('kind') && named.containsKey('position') && !named.containsKey('delta')) {
+          final kind = D4.getRequiredNamedArg<dynamic>(named, 'kind', 'copyWith');
+          final position = D4.getRequiredNamedArg<dynamic>(named, 'position', 'copyWith');
+          return t.copyWith(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, buttons: buttons, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, synthesized: synthesized, embedderId: embedderId, kind: kind, position: position);
+        }
+        if (!named.containsKey('kind') && !named.containsKey('position') && named.containsKey('delta')) {
+          final delta = D4.getRequiredNamedArg<dynamic>(named, 'delta', 'copyWith');
+          return t.copyWith(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, buttons: buttons, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, synthesized: synthesized, embedderId: embedderId, delta: delta);
+        }
+        if (named.containsKey('kind') && !named.containsKey('position') && named.containsKey('delta')) {
+          final kind = D4.getRequiredNamedArg<dynamic>(named, 'kind', 'copyWith');
+          final delta = D4.getRequiredNamedArg<dynamic>(named, 'delta', 'copyWith');
+          return t.copyWith(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, buttons: buttons, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, synthesized: synthesized, embedderId: embedderId, kind: kind, delta: delta);
+        }
+        if (!named.containsKey('kind') && named.containsKey('position') && named.containsKey('delta')) {
+          final position = D4.getRequiredNamedArg<dynamic>(named, 'position', 'copyWith');
+          final delta = D4.getRequiredNamedArg<dynamic>(named, 'delta', 'copyWith');
+          return t.copyWith(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, buttons: buttons, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, synthesized: synthesized, embedderId: embedderId, position: position, delta: delta);
+        }
+        if (named.containsKey('kind') && named.containsKey('position') && named.containsKey('delta')) {
+          final kind = D4.getRequiredNamedArg<dynamic>(named, 'kind', 'copyWith');
+          final position = D4.getRequiredNamedArg<dynamic>(named, 'position', 'copyWith');
+          final delta = D4.getRequiredNamedArg<dynamic>(named, 'delta', 'copyWith');
+          return t.copyWith(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, buttons: buttons, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, synthesized: synthesized, embedderId: embedderId, kind: kind, position: position, delta: delta);
+        }
+        throw StateError('Unreachable: all named parameter combinations should be covered');
       },
       'toStringShort': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_13.PointerPanZoomEndEvent>(target, 'PointerPanZoomEndEvent');
@@ -4055,11 +4886,11 @@ BridgedClass _createPointerPanZoomEndEventBridge() {
       },
     },
     constructorSignatures: {
-      '': 'const PointerPanZoomEndEvent({int viewId = 0, Duration timeStamp = Duration.zero, int device = 0, int pointer = 0, Offset position = Offset.zero, int embedderId = 0, bool synthesized = false})',
+      '': 'const PointerPanZoomEndEvent({int viewId = 0, Duration timeStamp = Duration.zero, int device = 0, int pointer = 0, InvalidType position, int embedderId = 0, bool synthesized = false})',
     },
     methodSignatures: {
       'transformed': 'PointerPanZoomEndEvent transformed(Matrix4? transform)',
-      'copyWith': 'PointerPanZoomEndEvent copyWith({int? viewId, Duration? timeStamp, int? pointer, PointerDeviceKind? kind, int? device, Offset? position, Offset? delta, int? buttons, bool? obscured, double? pressure, double? pressureMin, double? pressureMax, double? distance, double? distanceMax, double? size, double? radiusMajor, double? radiusMinor, double? radiusMin, double? radiusMax, double? orientation, double? tilt, bool? synthesized, int? embedderId})',
+      'copyWith': 'PointerPanZoomEndEvent copyWith({int? viewId, Duration? timeStamp, int? pointer, InvalidType kind, int? device, InvalidType position, InvalidType delta, int? buttons, bool? obscured, double? pressure, double? pressureMin, double? pressureMax, double? distance, double? distanceMax, double? size, double? radiusMajor, double? radiusMinor, double? radiusMin, double? radiusMax, double? orientation, double? tilt, bool? synthesized, int? embedderId})',
       'toStringShort': 'String toStringShort()',
       'toString': 'String toString({DiagnosticLevel minLevel = DiagnosticLevel.info})',
       'toDiagnosticsNode': 'DiagnosticsNode toDiagnosticsNode({String? name, DiagnosticsTreeStyle? style})',
@@ -4071,10 +4902,10 @@ BridgedClass _createPointerPanZoomEndEventBridge() {
       'embedderId': 'int get embedderId',
       'timeStamp': 'Duration get timeStamp',
       'pointer': 'int get pointer',
-      'kind': 'PointerDeviceKind get kind',
+      'kind': 'InvalidType get kind',
       'device': 'int get device',
-      'position': 'Offset get position',
-      'delta': 'Offset get delta',
+      'position': 'InvalidType get position',
+      'delta': 'InvalidType get delta',
       'buttons': 'int get buttons',
       'down': 'bool get down',
       'obscured': 'bool get obscured',
@@ -4094,8 +4925,8 @@ BridgedClass _createPointerPanZoomEndEventBridge() {
       'synthesized': 'bool get synthesized',
       'transform': 'Matrix4? get transform',
       'original': 'PointerEvent? get original',
-      'localPosition': 'Offset get localPosition',
-      'localDelta': 'Offset get localDelta',
+      'localPosition': 'InvalidType get localPosition',
+      'localDelta': 'InvalidType get localDelta',
       'distanceMin': 'double get distanceMin',
     },
   );
@@ -4116,9 +4947,7 @@ BridgedClass _createPointerCancelEventBridge() {
         final viewId = D4.getNamedArgWithDefault<int>(named, 'viewId', 0);
         final timeStamp = D4.getNamedArgWithDefault<Duration>(named, 'timeStamp', Duration.zero);
         final pointer = D4.getNamedArgWithDefault<int>(named, 'pointer', 0);
-        final kind = D4.getNamedArgWithDefault<PointerDeviceKind>(named, 'kind', $dart_ui.PointerDeviceKind.touch);
         final device = D4.getNamedArgWithDefault<int>(named, 'device', 0);
-        final position = D4.getNamedArgWithDefault<Offset>(named, 'position', $dart_ui.Offset.zero);
         final buttons = D4.getNamedArgWithDefault<int>(named, 'buttons', 0);
         final obscured = D4.getNamedArgWithDefault<bool>(named, 'obscured', false);
         final pressureMin = D4.getNamedArgWithDefault<double>(named, 'pressureMin', 1.0);
@@ -4133,7 +4962,23 @@ BridgedClass _createPointerCancelEventBridge() {
         final orientation = D4.getNamedArgWithDefault<double>(named, 'orientation', 0.0);
         final tilt = D4.getNamedArgWithDefault<double>(named, 'tilt', 0.0);
         final embedderId = D4.getNamedArgWithDefault<int>(named, 'embedderId', 0);
-        return $flutter_13.PointerCancelEvent(viewId: viewId, timeStamp: timeStamp, pointer: pointer, kind: kind, device: device, position: position, buttons: buttons, obscured: obscured, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, embedderId: embedderId);
+        if (!named.containsKey('kind') && !named.containsKey('position')) {
+          return $flutter_13.PointerCancelEvent(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, buttons: buttons, obscured: obscured, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, embedderId: embedderId);
+        }
+        if (named.containsKey('kind') && !named.containsKey('position')) {
+          final kind = D4.getRequiredNamedArg<dynamic>(named, 'kind', 'PointerCancelEvent');
+          return $flutter_13.PointerCancelEvent(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, buttons: buttons, obscured: obscured, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, embedderId: embedderId, kind: kind);
+        }
+        if (!named.containsKey('kind') && named.containsKey('position')) {
+          final position = D4.getRequiredNamedArg<dynamic>(named, 'position', 'PointerCancelEvent');
+          return $flutter_13.PointerCancelEvent(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, buttons: buttons, obscured: obscured, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, embedderId: embedderId, position: position);
+        }
+        if (named.containsKey('kind') && named.containsKey('position')) {
+          final kind = D4.getRequiredNamedArg<dynamic>(named, 'kind', 'PointerCancelEvent');
+          final position = D4.getRequiredNamedArg<dynamic>(named, 'position', 'PointerCancelEvent');
+          return $flutter_13.PointerCancelEvent(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, buttons: buttons, obscured: obscured, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, embedderId: embedderId, kind: kind, position: position);
+        }
+        throw StateError('Unreachable: all named parameter combinations should be covered');
       },
     },
     getters: {
@@ -4180,10 +5025,7 @@ BridgedClass _createPointerCancelEventBridge() {
         final viewId = D4.getOptionalNamedArg<int?>(named, 'viewId');
         final timeStamp = D4.getOptionalNamedArg<Duration?>(named, 'timeStamp');
         final pointer = D4.getOptionalNamedArg<int?>(named, 'pointer');
-        final kind = D4.getOptionalNamedArg<PointerDeviceKind?>(named, 'kind');
         final device = D4.getOptionalNamedArg<int?>(named, 'device');
-        final position = D4.getOptionalNamedArg<Offset?>(named, 'position');
-        final delta = D4.getOptionalNamedArg<Offset?>(named, 'delta');
         final buttons = D4.getOptionalNamedArg<int?>(named, 'buttons');
         final obscured = D4.getOptionalNamedArg<bool?>(named, 'obscured');
         final pressure = D4.getOptionalNamedArg<double?>(named, 'pressure');
@@ -4200,7 +5042,43 @@ BridgedClass _createPointerCancelEventBridge() {
         final tilt = D4.getOptionalNamedArg<double?>(named, 'tilt');
         final synthesized = D4.getOptionalNamedArg<bool?>(named, 'synthesized');
         final embedderId = D4.getOptionalNamedArg<int?>(named, 'embedderId');
-        return t.copyWith(viewId: viewId, timeStamp: timeStamp, pointer: pointer, kind: kind, device: device, position: position, delta: delta, buttons: buttons, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, synthesized: synthesized, embedderId: embedderId);
+        if (!named.containsKey('kind') && !named.containsKey('position') && !named.containsKey('delta')) {
+          return t.copyWith(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, buttons: buttons, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, synthesized: synthesized, embedderId: embedderId);
+        }
+        if (named.containsKey('kind') && !named.containsKey('position') && !named.containsKey('delta')) {
+          final kind = D4.getRequiredNamedArg<dynamic>(named, 'kind', 'copyWith');
+          return t.copyWith(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, buttons: buttons, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, synthesized: synthesized, embedderId: embedderId, kind: kind);
+        }
+        if (!named.containsKey('kind') && named.containsKey('position') && !named.containsKey('delta')) {
+          final position = D4.getRequiredNamedArg<dynamic>(named, 'position', 'copyWith');
+          return t.copyWith(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, buttons: buttons, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, synthesized: synthesized, embedderId: embedderId, position: position);
+        }
+        if (named.containsKey('kind') && named.containsKey('position') && !named.containsKey('delta')) {
+          final kind = D4.getRequiredNamedArg<dynamic>(named, 'kind', 'copyWith');
+          final position = D4.getRequiredNamedArg<dynamic>(named, 'position', 'copyWith');
+          return t.copyWith(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, buttons: buttons, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, synthesized: synthesized, embedderId: embedderId, kind: kind, position: position);
+        }
+        if (!named.containsKey('kind') && !named.containsKey('position') && named.containsKey('delta')) {
+          final delta = D4.getRequiredNamedArg<dynamic>(named, 'delta', 'copyWith');
+          return t.copyWith(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, buttons: buttons, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, synthesized: synthesized, embedderId: embedderId, delta: delta);
+        }
+        if (named.containsKey('kind') && !named.containsKey('position') && named.containsKey('delta')) {
+          final kind = D4.getRequiredNamedArg<dynamic>(named, 'kind', 'copyWith');
+          final delta = D4.getRequiredNamedArg<dynamic>(named, 'delta', 'copyWith');
+          return t.copyWith(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, buttons: buttons, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, synthesized: synthesized, embedderId: embedderId, kind: kind, delta: delta);
+        }
+        if (!named.containsKey('kind') && named.containsKey('position') && named.containsKey('delta')) {
+          final position = D4.getRequiredNamedArg<dynamic>(named, 'position', 'copyWith');
+          final delta = D4.getRequiredNamedArg<dynamic>(named, 'delta', 'copyWith');
+          return t.copyWith(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, buttons: buttons, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, synthesized: synthesized, embedderId: embedderId, position: position, delta: delta);
+        }
+        if (named.containsKey('kind') && named.containsKey('position') && named.containsKey('delta')) {
+          final kind = D4.getRequiredNamedArg<dynamic>(named, 'kind', 'copyWith');
+          final position = D4.getRequiredNamedArg<dynamic>(named, 'position', 'copyWith');
+          final delta = D4.getRequiredNamedArg<dynamic>(named, 'delta', 'copyWith');
+          return t.copyWith(viewId: viewId, timeStamp: timeStamp, pointer: pointer, device: device, buttons: buttons, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, synthesized: synthesized, embedderId: embedderId, kind: kind, position: position, delta: delta);
+        }
+        throw StateError('Unreachable: all named parameter combinations should be covered');
       },
       'toStringShort': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_13.PointerCancelEvent>(target, 'PointerCancelEvent');
@@ -4230,11 +5108,11 @@ BridgedClass _createPointerCancelEventBridge() {
       },
     },
     constructorSignatures: {
-      '': 'const PointerCancelEvent({int viewId = 0, Duration timeStamp = Duration.zero, int pointer = 0, PointerDeviceKind kind = PointerDeviceKind.touch, int device = 0, Offset position = Offset.zero, int buttons = 0, bool obscured = false, double pressureMin = 1.0, double pressureMax = 1.0, double distance = 0.0, double distanceMax = 0.0, double size = 0.0, double radiusMajor = 0.0, double radiusMinor = 0.0, double radiusMin = 0.0, double radiusMax = 0.0, double orientation = 0.0, double tilt = 0.0, int embedderId = 0})',
+      '': 'const PointerCancelEvent({int viewId = 0, Duration timeStamp = Duration.zero, int pointer = 0, InvalidType kind, int device = 0, InvalidType position, int buttons = 0, bool obscured = false, double pressureMin = 1.0, double pressureMax = 1.0, double distance = 0.0, double distanceMax = 0.0, double size = 0.0, double radiusMajor = 0.0, double radiusMinor = 0.0, double radiusMin = 0.0, double radiusMax = 0.0, double orientation = 0.0, double tilt = 0.0, int embedderId = 0})',
     },
     methodSignatures: {
       'transformed': 'PointerCancelEvent transformed(Matrix4? transform)',
-      'copyWith': 'PointerCancelEvent copyWith({int? viewId, Duration? timeStamp, int? pointer, PointerDeviceKind? kind, int? device, Offset? position, Offset? delta, int? buttons, bool? obscured, double? pressure, double? pressureMin, double? pressureMax, double? distance, double? distanceMax, double? size, double? radiusMajor, double? radiusMinor, double? radiusMin, double? radiusMax, double? orientation, double? tilt, bool? synthesized, int? embedderId})',
+      'copyWith': 'PointerCancelEvent copyWith({int? viewId, Duration? timeStamp, int? pointer, InvalidType kind, int? device, InvalidType position, InvalidType delta, int? buttons, bool? obscured, double? pressure, double? pressureMin, double? pressureMax, double? distance, double? distanceMax, double? size, double? radiusMajor, double? radiusMinor, double? radiusMin, double? radiusMax, double? orientation, double? tilt, bool? synthesized, int? embedderId})',
       'toStringShort': 'String toStringShort()',
       'toString': 'String toString({DiagnosticLevel minLevel = DiagnosticLevel.info})',
       'toDiagnosticsNode': 'DiagnosticsNode toDiagnosticsNode({String? name, DiagnosticsTreeStyle? style})',
@@ -4246,10 +5124,10 @@ BridgedClass _createPointerCancelEventBridge() {
       'embedderId': 'int get embedderId',
       'timeStamp': 'Duration get timeStamp',
       'pointer': 'int get pointer',
-      'kind': 'PointerDeviceKind get kind',
+      'kind': 'InvalidType get kind',
       'device': 'int get device',
-      'position': 'Offset get position',
-      'delta': 'Offset get delta',
+      'position': 'InvalidType get position',
+      'delta': 'InvalidType get delta',
       'buttons': 'int get buttons',
       'down': 'bool get down',
       'obscured': 'bool get obscured',
@@ -4269,8 +5147,8 @@ BridgedClass _createPointerCancelEventBridge() {
       'synthesized': 'bool get synthesized',
       'transform': 'Matrix4? get transform',
       'original': 'PointerEvent? get original',
-      'localPosition': 'Offset get localPosition',
-      'localDelta': 'Offset get localDelta',
+      'localPosition': 'InvalidType get localPosition',
+      'localDelta': 'InvalidType get localDelta',
       'distanceMin': 'double get distanceMin',
     },
   );
@@ -4293,7 +5171,7 @@ BridgedClass _createHitTestableBridge() {
         final t = D4.validateTarget<$flutter_17.HitTestable>(target, 'HitTestable');
         D4.requireMinArgs(positional, 2, 'hitTest');
         final result = D4.getRequiredArg<$flutter_17.HitTestResult>(positional, 0, 'result', 'hitTest');
-        final position = D4.getRequiredArg<Offset>(positional, 1, 'position', 'hitTest');
+        final position = D4.getRequiredArg<dynamic>(positional, 1, 'position', 'hitTest');
         t.hitTest(result, position);
         return null;
       },
@@ -4301,15 +5179,15 @@ BridgedClass _createHitTestableBridge() {
         final t = D4.validateTarget<$flutter_17.HitTestable>(target, 'HitTestable');
         D4.requireMinArgs(positional, 3, 'hitTestInView');
         final result = D4.getRequiredArg<$flutter_17.HitTestResult>(positional, 0, 'result', 'hitTestInView');
-        final position = D4.getRequiredArg<Offset>(positional, 1, 'position', 'hitTestInView');
+        final position = D4.getRequiredArg<dynamic>(positional, 1, 'position', 'hitTestInView');
         final viewId = D4.getRequiredArg<int>(positional, 2, 'viewId', 'hitTestInView');
         t.hitTestInView(result, position, viewId);
         return null;
       },
     },
     methodSignatures: {
-      'hitTest': 'void hitTest(HitTestResult result, Offset position)',
-      'hitTestInView': 'void hitTestInView(HitTestResult result, Offset position, int viewId)',
+      'hitTest': 'void hitTest(HitTestResult result, InvalidType position)',
+      'hitTestInView': 'void hitTestInView(HitTestResult result, InvalidType position, int viewId)',
     },
   );
 }
@@ -4449,7 +5327,7 @@ BridgedClass _createHitTestResultBridge() {
       'pushOffset': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_17.HitTestResult>(target, 'HitTestResult');
         D4.requireMinArgs(positional, 1, 'pushOffset');
-        final offset = D4.getRequiredArg<Offset>(positional, 0, 'offset', 'pushOffset');
+        final offset = D4.getRequiredArg<dynamic>(positional, 0, 'offset', 'pushOffset');
         t.pushOffset(offset);
         return null;
       },
@@ -4470,7 +5348,7 @@ BridgedClass _createHitTestResultBridge() {
     methodSignatures: {
       'add': 'void add(HitTestEntry<HitTestTarget> entry)',
       'pushTransform': 'void pushTransform(Matrix4 transform)',
-      'pushOffset': 'void pushOffset(Offset offset)',
+      'pushOffset': 'void pushOffset(InvalidType offset)',
       'popTransform': 'void popTransform()',
       'toString': 'String toString()',
     },
@@ -4821,7 +5699,7 @@ BridgedClass _createGestureBindingBridge() {
         final t = D4.validateTarget<$flutter_6.GestureBinding>(target, 'GestureBinding');
         D4.requireMinArgs(positional, 3, 'hitTestInView');
         final result = D4.getRequiredArg<$flutter_17.HitTestResult>(positional, 0, 'result', 'hitTestInView');
-        final position = D4.getRequiredArg<Offset>(positional, 1, 'position', 'hitTestInView');
+        final position = D4.getRequiredArg<dynamic>(positional, 1, 'position', 'hitTestInView');
         final viewId = D4.getRequiredArg<int>(positional, 2, 'viewId', 'hitTestInView');
         t.hitTestInView(result, position, viewId);
         return null;
@@ -4830,7 +5708,7 @@ BridgedClass _createGestureBindingBridge() {
         final t = D4.validateTarget<$flutter_6.GestureBinding>(target, 'GestureBinding');
         D4.requireMinArgs(positional, 2, 'hitTest');
         final result = D4.getRequiredArg<$flutter_17.HitTestResult>(positional, 0, 'result', 'hitTest');
-        final position = D4.getRequiredArg<Offset>(positional, 1, 'position', 'hitTest');
+        final position = D4.getRequiredArg<dynamic>(positional, 1, 'position', 'hitTest');
         t.hitTest(result, position);
         return null;
       },
@@ -4969,8 +5847,8 @@ BridgedClass _createGestureBindingBridge() {
       'unlocked': 'void unlocked()',
       'cancelPointer': 'void cancelPointer(int pointer)',
       'handlePointerEvent': 'void handlePointerEvent(PointerEvent event)',
-      'hitTestInView': 'void hitTestInView(HitTestResult result, Offset position, int viewId)',
-      'hitTest': 'void hitTest(HitTestResult result, Offset position)',
+      'hitTestInView': 'void hitTestInView(HitTestResult result, InvalidType position, int viewId)',
+      'hitTest': 'void hitTest(HitTestResult result, InvalidType position)',
       'dispatchEvent': 'void dispatchEvent(PointerEvent event, HitTestResult? hitTestResult)',
       'handleEvent': 'void handleEvent(PointerEvent event, HitTestEntry<HitTestTarget> entry)',
       'resetGestureBinding': 'void resetGestureBinding()',
@@ -4995,8 +5873,8 @@ BridgedClass _createGestureBindingBridge() {
       'samplingOffset': 'Duration get samplingOffset',
       'debugSamplingClock': 'SamplingClock? get debugSamplingClock',
       'samplingClock': 'SamplingClock get samplingClock',
-      'window': 'SingletonFlutterWindow get window',
-      'platformDispatcher': 'PlatformDispatcher get platformDispatcher',
+      'window': 'InvalidType get window',
+      'platformDispatcher': 'InvalidType get platformDispatcher',
       'locked': 'bool get locked',
     },
     setterSignatures: {
@@ -5027,7 +5905,7 @@ BridgedClass _createPointerEventConverterBridge() {
         if (positional.isEmpty) {
           throw ArgumentError('expand: Missing required argument "data" at position 0');
         }
-        final data = D4.coerceList<PointerData>(positional[0], 'data');
+        final data = D4.coerceList<dynamic>(positional[0], 'data');
         if (positional.length <= 1) {
           throw ArgumentError('expand: Missing required argument "devicePixelRatioForView" at position 1');
         }
@@ -5037,7 +5915,7 @@ BridgedClass _createPointerEventConverterBridge() {
       },
     },
     staticMethodSignatures: {
-      'expand': 'Iterable<PointerEvent> expand(Iterable<PointerData> data, DevicePixelRatioGetter devicePixelRatioForView)',
+      'expand': 'Iterable<PointerEvent> expand(Iterable<InvalidType> data, DevicePixelRatioGetter devicePixelRatioForView)',
     },
   );
 }
@@ -5053,7 +5931,7 @@ BridgedClass _createVelocityBridge() {
     isAssignable: (v) => v is $flutter_31.Velocity,
     constructors: {
       '': (visitor, positional, named) {
-        final pixelsPerSecond = D4.getRequiredNamedArg<Offset>(named, 'pixelsPerSecond', 'Velocity');
+        final pixelsPerSecond = D4.getRequiredNamedArg<dynamic>(named, 'pixelsPerSecond', 'Velocity');
         return $flutter_31.Velocity(pixelsPerSecond: pixelsPerSecond);
       },
     },
@@ -5101,14 +5979,14 @@ BridgedClass _createVelocityBridge() {
       'zero': (visitor) => $flutter_31.Velocity.zero,
     },
     constructorSignatures: {
-      '': 'const Velocity({required Offset pixelsPerSecond})',
+      '': 'const Velocity({required InvalidType pixelsPerSecond})',
     },
     methodSignatures: {
       'clampMagnitude': 'Velocity clampMagnitude(double minValue, double maxValue)',
       'toString': 'String toString()',
     },
     getterSignatures: {
-      'pixelsPerSecond': 'Offset get pixelsPerSecond',
+      'pixelsPerSecond': 'InvalidType get pixelsPerSecond',
       'hashCode': 'int get hashCode',
     },
     staticGetterSignatures: {
@@ -5128,10 +6006,10 @@ BridgedClass _createVelocityEstimateBridge() {
     isAssignable: (v) => v is $flutter_31.VelocityEstimate,
     constructors: {
       '': (visitor, positional, named) {
-        final pixelsPerSecond = D4.getRequiredNamedArg<Offset>(named, 'pixelsPerSecond', 'VelocityEstimate');
+        final pixelsPerSecond = D4.getRequiredNamedArg<dynamic>(named, 'pixelsPerSecond', 'VelocityEstimate');
         final confidence = D4.getRequiredNamedArg<double>(named, 'confidence', 'VelocityEstimate');
         final duration = D4.getRequiredNamedArg<Duration>(named, 'duration', 'VelocityEstimate');
-        final offset = D4.getRequiredNamedArg<Offset>(named, 'offset', 'VelocityEstimate');
+        final offset = D4.getRequiredNamedArg<dynamic>(named, 'offset', 'VelocityEstimate');
         return $flutter_31.VelocityEstimate(pixelsPerSecond: pixelsPerSecond, confidence: confidence, duration: duration, offset: offset);
       },
     },
@@ -5148,16 +6026,16 @@ BridgedClass _createVelocityEstimateBridge() {
       },
     },
     constructorSignatures: {
-      '': 'const VelocityEstimate({required Offset pixelsPerSecond, required double confidence, required Duration duration, required Offset offset})',
+      '': 'const VelocityEstimate({required InvalidType pixelsPerSecond, required double confidence, required Duration duration, required InvalidType offset})',
     },
     methodSignatures: {
       'toString': 'String toString()',
     },
     getterSignatures: {
-      'pixelsPerSecond': 'Offset get pixelsPerSecond',
+      'pixelsPerSecond': 'InvalidType get pixelsPerSecond',
       'confidence': 'double get confidence',
       'duration': 'Duration get duration',
-      'offset': 'Offset get offset',
+      'offset': 'InvalidType get offset',
     },
   );
 }
@@ -5174,7 +6052,7 @@ BridgedClass _createVelocityTrackerBridge() {
     constructors: {
       'withKind': (visitor, positional, named) {
         D4.requireMinArgs(positional, 1, 'VelocityTracker');
-        final kind = D4.getRequiredArg<PointerDeviceKind>(positional, 0, 'kind', 'VelocityTracker');
+        final kind = D4.getRequiredArg<dynamic>(positional, 0, 'kind', 'VelocityTracker');
         return $flutter_31.VelocityTracker.withKind(kind);
       },
     },
@@ -5186,7 +6064,7 @@ BridgedClass _createVelocityTrackerBridge() {
         final t = D4.validateTarget<$flutter_31.VelocityTracker>(target, 'VelocityTracker');
         D4.requireMinArgs(positional, 2, 'addPosition');
         final time = D4.getRequiredArg<Duration>(positional, 0, 'time', 'addPosition');
-        final position = D4.getRequiredArg<Offset>(positional, 1, 'position', 'addPosition');
+        final position = D4.getRequiredArg<dynamic>(positional, 1, 'position', 'addPosition');
         t.addPosition(time, position);
         return null;
       },
@@ -5200,15 +6078,15 @@ BridgedClass _createVelocityTrackerBridge() {
       },
     },
     constructorSignatures: {
-      'withKind': 'VelocityTracker.withKind(PointerDeviceKind kind)',
+      'withKind': 'VelocityTracker.withKind(InvalidType kind)',
     },
     methodSignatures: {
-      'addPosition': 'void addPosition(Duration time, Offset position)',
+      'addPosition': 'void addPosition(Duration time, InvalidType position)',
       'getVelocityEstimate': 'VelocityEstimate? getVelocityEstimate()',
       'getVelocity': 'Velocity getVelocity()',
     },
     getterSignatures: {
-      'kind': 'PointerDeviceKind get kind',
+      'kind': 'InvalidType get kind',
     },
   );
 }
@@ -5226,7 +6104,7 @@ BridgedClass _createIOSScrollViewFlingVelocityTrackerBridge() {
     constructors: {
       '': (visitor, positional, named) {
         D4.requireMinArgs(positional, 1, 'IOSScrollViewFlingVelocityTracker');
-        final kind = D4.getRequiredArg<PointerDeviceKind>(positional, 0, 'kind', 'IOSScrollViewFlingVelocityTracker');
+        final kind = D4.getRequiredArg<dynamic>(positional, 0, 'kind', 'IOSScrollViewFlingVelocityTracker');
         return $flutter_31.IOSScrollViewFlingVelocityTracker(kind);
       },
     },
@@ -5238,7 +6116,7 @@ BridgedClass _createIOSScrollViewFlingVelocityTrackerBridge() {
         final t = D4.validateTarget<$flutter_31.IOSScrollViewFlingVelocityTracker>(target, 'IOSScrollViewFlingVelocityTracker');
         D4.requireMinArgs(positional, 2, 'addPosition');
         final time = D4.getRequiredArg<Duration>(positional, 0, 'time', 'addPosition');
-        final position = D4.getRequiredArg<Offset>(positional, 1, 'position', 'addPosition');
+        final position = D4.getRequiredArg<dynamic>(positional, 1, 'position', 'addPosition');
         t.addPosition(time, position);
         return null;
       },
@@ -5252,15 +6130,15 @@ BridgedClass _createIOSScrollViewFlingVelocityTrackerBridge() {
       },
     },
     constructorSignatures: {
-      '': 'IOSScrollViewFlingVelocityTracker(PointerDeviceKind kind)',
+      '': 'IOSScrollViewFlingVelocityTracker(InvalidType kind)',
     },
     methodSignatures: {
-      'addPosition': 'void addPosition(Duration time, Offset position)',
+      'addPosition': 'void addPosition(Duration time, InvalidType position)',
       'getVelocityEstimate': 'VelocityEstimate getVelocityEstimate()',
       'getVelocity': 'Velocity getVelocity()',
     },
     getterSignatures: {
-      'kind': 'PointerDeviceKind get kind',
+      'kind': 'InvalidType get kind',
     },
   );
 }
@@ -5278,7 +6156,7 @@ BridgedClass _createMacOSScrollViewFlingVelocityTrackerBridge() {
     constructors: {
       '': (visitor, positional, named) {
         D4.requireMinArgs(positional, 1, 'MacOSScrollViewFlingVelocityTracker');
-        final kind = D4.getRequiredArg<PointerDeviceKind>(positional, 0, 'kind', 'MacOSScrollViewFlingVelocityTracker');
+        final kind = D4.getRequiredArg<dynamic>(positional, 0, 'kind', 'MacOSScrollViewFlingVelocityTracker');
         return $flutter_31.MacOSScrollViewFlingVelocityTracker(kind);
       },
     },
@@ -5290,7 +6168,7 @@ BridgedClass _createMacOSScrollViewFlingVelocityTrackerBridge() {
         final t = D4.validateTarget<$flutter_31.MacOSScrollViewFlingVelocityTracker>(target, 'MacOSScrollViewFlingVelocityTracker');
         D4.requireMinArgs(positional, 2, 'addPosition');
         final time = D4.getRequiredArg<Duration>(positional, 0, 'time', 'addPosition');
-        final position = D4.getRequiredArg<Offset>(positional, 1, 'position', 'addPosition');
+        final position = D4.getRequiredArg<dynamic>(positional, 1, 'position', 'addPosition');
         t.addPosition(time, position);
         return null;
       },
@@ -5304,15 +6182,15 @@ BridgedClass _createMacOSScrollViewFlingVelocityTrackerBridge() {
       },
     },
     constructorSignatures: {
-      '': 'MacOSScrollViewFlingVelocityTracker(PointerDeviceKind kind)',
+      '': 'MacOSScrollViewFlingVelocityTracker(InvalidType kind)',
     },
     methodSignatures: {
-      'addPosition': 'void addPosition(Duration time, Offset position)',
+      'addPosition': 'void addPosition(Duration time, InvalidType position)',
       'getVelocityEstimate': 'VelocityEstimate getVelocityEstimate()',
       'getVelocity': 'Velocity getVelocity()',
     },
     getterSignatures: {
-      'kind': 'PointerDeviceKind get kind',
+      'kind': 'InvalidType get kind',
     },
   );
 }
@@ -5329,9 +6207,23 @@ BridgedClass _createDragDownDetailsBridge() {
     hierarchyDepth: 2,
     constructors: {
       '': (visitor, positional, named) {
-        final globalPosition = D4.getNamedArgWithDefault<Offset>(named, 'globalPosition', $dart_ui.Offset.zero);
-        final localPosition = D4.getOptionalNamedArg<Offset?>(named, 'localPosition');
-        return $flutter_11.DragDownDetails(globalPosition: globalPosition, localPosition: localPosition);
+        if (!named.containsKey('globalPosition') && !named.containsKey('localPosition')) {
+          return $flutter_11.DragDownDetails();
+        }
+        if (named.containsKey('globalPosition') && !named.containsKey('localPosition')) {
+          final globalPosition = D4.getRequiredNamedArg<dynamic>(named, 'globalPosition', 'DragDownDetails');
+          return $flutter_11.DragDownDetails(globalPosition: globalPosition);
+        }
+        if (!named.containsKey('globalPosition') && named.containsKey('localPosition')) {
+          final localPosition = D4.getRequiredNamedArg<dynamic>(named, 'localPosition', 'DragDownDetails');
+          return $flutter_11.DragDownDetails(localPosition: localPosition);
+        }
+        if (named.containsKey('globalPosition') && named.containsKey('localPosition')) {
+          final globalPosition = D4.getRequiredNamedArg<dynamic>(named, 'globalPosition', 'DragDownDetails');
+          final localPosition = D4.getRequiredNamedArg<dynamic>(named, 'localPosition', 'DragDownDetails');
+          return $flutter_11.DragDownDetails(globalPosition: globalPosition, localPosition: localPosition);
+        }
+        throw StateError('Unreachable: all named parameter combinations should be covered');
       },
     },
     getters: {
@@ -5363,7 +6255,7 @@ BridgedClass _createDragDownDetailsBridge() {
       },
     },
     constructorSignatures: {
-      '': 'DragDownDetails({Offset globalPosition = Offset.zero, Offset? localPosition})',
+      '': 'DragDownDetails({InvalidType globalPosition = Offset.zero, InvalidType localPosition})',
     },
     methodSignatures: {
       'debugFillProperties': 'void debugFillProperties(DiagnosticPropertiesBuilder properties)',
@@ -5372,8 +6264,8 @@ BridgedClass _createDragDownDetailsBridge() {
       'toDiagnosticsNode': 'DiagnosticsNode toDiagnosticsNode({String? name, DiagnosticsTreeStyle? style})',
     },
     getterSignatures: {
-      'globalPosition': 'Offset get globalPosition',
-      'localPosition': 'Offset get localPosition',
+      'globalPosition': 'InvalidType get globalPosition',
+      'localPosition': 'InvalidType get localPosition',
     },
   );
 }
@@ -5390,11 +6282,44 @@ BridgedClass _createDragStartDetailsBridge() {
     hierarchyDepth: 2,
     constructors: {
       '': (visitor, positional, named) {
-        final globalPosition = D4.getNamedArgWithDefault<Offset>(named, 'globalPosition', $dart_ui.Offset.zero);
-        final localPosition = D4.getOptionalNamedArg<Offset?>(named, 'localPosition');
         final sourceTimeStamp = D4.getOptionalNamedArg<Duration?>(named, 'sourceTimeStamp');
-        final kind = D4.getOptionalNamedArg<PointerDeviceKind?>(named, 'kind');
-        return $flutter_11.DragStartDetails(globalPosition: globalPosition, localPosition: localPosition, sourceTimeStamp: sourceTimeStamp, kind: kind);
+        if (!named.containsKey('globalPosition') && !named.containsKey('localPosition') && !named.containsKey('kind')) {
+          return $flutter_11.DragStartDetails(sourceTimeStamp: sourceTimeStamp);
+        }
+        if (named.containsKey('globalPosition') && !named.containsKey('localPosition') && !named.containsKey('kind')) {
+          final globalPosition = D4.getRequiredNamedArg<dynamic>(named, 'globalPosition', 'DragStartDetails');
+          return $flutter_11.DragStartDetails(sourceTimeStamp: sourceTimeStamp, globalPosition: globalPosition);
+        }
+        if (!named.containsKey('globalPosition') && named.containsKey('localPosition') && !named.containsKey('kind')) {
+          final localPosition = D4.getRequiredNamedArg<dynamic>(named, 'localPosition', 'DragStartDetails');
+          return $flutter_11.DragStartDetails(sourceTimeStamp: sourceTimeStamp, localPosition: localPosition);
+        }
+        if (named.containsKey('globalPosition') && named.containsKey('localPosition') && !named.containsKey('kind')) {
+          final globalPosition = D4.getRequiredNamedArg<dynamic>(named, 'globalPosition', 'DragStartDetails');
+          final localPosition = D4.getRequiredNamedArg<dynamic>(named, 'localPosition', 'DragStartDetails');
+          return $flutter_11.DragStartDetails(sourceTimeStamp: sourceTimeStamp, globalPosition: globalPosition, localPosition: localPosition);
+        }
+        if (!named.containsKey('globalPosition') && !named.containsKey('localPosition') && named.containsKey('kind')) {
+          final kind = D4.getRequiredNamedArg<dynamic>(named, 'kind', 'DragStartDetails');
+          return $flutter_11.DragStartDetails(sourceTimeStamp: sourceTimeStamp, kind: kind);
+        }
+        if (named.containsKey('globalPosition') && !named.containsKey('localPosition') && named.containsKey('kind')) {
+          final globalPosition = D4.getRequiredNamedArg<dynamic>(named, 'globalPosition', 'DragStartDetails');
+          final kind = D4.getRequiredNamedArg<dynamic>(named, 'kind', 'DragStartDetails');
+          return $flutter_11.DragStartDetails(sourceTimeStamp: sourceTimeStamp, globalPosition: globalPosition, kind: kind);
+        }
+        if (!named.containsKey('globalPosition') && named.containsKey('localPosition') && named.containsKey('kind')) {
+          final localPosition = D4.getRequiredNamedArg<dynamic>(named, 'localPosition', 'DragStartDetails');
+          final kind = D4.getRequiredNamedArg<dynamic>(named, 'kind', 'DragStartDetails');
+          return $flutter_11.DragStartDetails(sourceTimeStamp: sourceTimeStamp, localPosition: localPosition, kind: kind);
+        }
+        if (named.containsKey('globalPosition') && named.containsKey('localPosition') && named.containsKey('kind')) {
+          final globalPosition = D4.getRequiredNamedArg<dynamic>(named, 'globalPosition', 'DragStartDetails');
+          final localPosition = D4.getRequiredNamedArg<dynamic>(named, 'localPosition', 'DragStartDetails');
+          final kind = D4.getRequiredNamedArg<dynamic>(named, 'kind', 'DragStartDetails');
+          return $flutter_11.DragStartDetails(sourceTimeStamp: sourceTimeStamp, globalPosition: globalPosition, localPosition: localPosition, kind: kind);
+        }
+        throw StateError('Unreachable: all named parameter combinations should be covered');
       },
     },
     getters: {
@@ -5428,7 +6353,7 @@ BridgedClass _createDragStartDetailsBridge() {
       },
     },
     constructorSignatures: {
-      '': 'DragStartDetails({Offset globalPosition = Offset.zero, Offset? localPosition, Duration? sourceTimeStamp, PointerDeviceKind? kind})',
+      '': 'DragStartDetails({InvalidType globalPosition = Offset.zero, InvalidType localPosition, Duration? sourceTimeStamp, InvalidType kind})',
     },
     methodSignatures: {
       'debugFillProperties': 'void debugFillProperties(DiagnosticPropertiesBuilder properties)',
@@ -5437,10 +6362,10 @@ BridgedClass _createDragStartDetailsBridge() {
       'toDiagnosticsNode': 'DiagnosticsNode toDiagnosticsNode({String? name, DiagnosticsTreeStyle? style})',
     },
     getterSignatures: {
-      'globalPosition': 'Offset get globalPosition',
-      'localPosition': 'Offset get localPosition',
+      'globalPosition': 'InvalidType get globalPosition',
+      'localPosition': 'InvalidType get localPosition',
       'sourceTimeStamp': 'Duration? get sourceTimeStamp',
-      'kind': 'PointerDeviceKind? get kind',
+      'kind': 'InvalidType get kind',
     },
   );
 }
@@ -5457,13 +6382,46 @@ BridgedClass _createDragUpdateDetailsBridge() {
     hierarchyDepth: 2,
     constructors: {
       '': (visitor, positional, named) {
-        final globalPosition = D4.getRequiredNamedArg<Offset>(named, 'globalPosition', 'DragUpdateDetails');
-        final localPosition = D4.getOptionalNamedArg<Offset?>(named, 'localPosition');
+        final globalPosition = D4.getRequiredNamedArg<dynamic>(named, 'globalPosition', 'DragUpdateDetails');
         final sourceTimeStamp = D4.getOptionalNamedArg<Duration?>(named, 'sourceTimeStamp');
-        final delta = D4.getNamedArgWithDefault<Offset>(named, 'delta', $dart_ui.Offset.zero);
         final primaryDelta = D4.getOptionalNamedArg<double?>(named, 'primaryDelta');
-        final kind = D4.getOptionalNamedArg<PointerDeviceKind?>(named, 'kind');
-        return $flutter_11.DragUpdateDetails(globalPosition: globalPosition, localPosition: localPosition, sourceTimeStamp: sourceTimeStamp, delta: delta, primaryDelta: primaryDelta, kind: kind);
+        if (!named.containsKey('localPosition') && !named.containsKey('delta') && !named.containsKey('kind')) {
+          return $flutter_11.DragUpdateDetails(globalPosition: globalPosition, sourceTimeStamp: sourceTimeStamp, primaryDelta: primaryDelta);
+        }
+        if (named.containsKey('localPosition') && !named.containsKey('delta') && !named.containsKey('kind')) {
+          final localPosition = D4.getRequiredNamedArg<dynamic>(named, 'localPosition', 'DragUpdateDetails');
+          return $flutter_11.DragUpdateDetails(globalPosition: globalPosition, sourceTimeStamp: sourceTimeStamp, primaryDelta: primaryDelta, localPosition: localPosition);
+        }
+        if (!named.containsKey('localPosition') && named.containsKey('delta') && !named.containsKey('kind')) {
+          final delta = D4.getRequiredNamedArg<dynamic>(named, 'delta', 'DragUpdateDetails');
+          return $flutter_11.DragUpdateDetails(globalPosition: globalPosition, sourceTimeStamp: sourceTimeStamp, primaryDelta: primaryDelta, delta: delta);
+        }
+        if (named.containsKey('localPosition') && named.containsKey('delta') && !named.containsKey('kind')) {
+          final localPosition = D4.getRequiredNamedArg<dynamic>(named, 'localPosition', 'DragUpdateDetails');
+          final delta = D4.getRequiredNamedArg<dynamic>(named, 'delta', 'DragUpdateDetails');
+          return $flutter_11.DragUpdateDetails(globalPosition: globalPosition, sourceTimeStamp: sourceTimeStamp, primaryDelta: primaryDelta, localPosition: localPosition, delta: delta);
+        }
+        if (!named.containsKey('localPosition') && !named.containsKey('delta') && named.containsKey('kind')) {
+          final kind = D4.getRequiredNamedArg<dynamic>(named, 'kind', 'DragUpdateDetails');
+          return $flutter_11.DragUpdateDetails(globalPosition: globalPosition, sourceTimeStamp: sourceTimeStamp, primaryDelta: primaryDelta, kind: kind);
+        }
+        if (named.containsKey('localPosition') && !named.containsKey('delta') && named.containsKey('kind')) {
+          final localPosition = D4.getRequiredNamedArg<dynamic>(named, 'localPosition', 'DragUpdateDetails');
+          final kind = D4.getRequiredNamedArg<dynamic>(named, 'kind', 'DragUpdateDetails');
+          return $flutter_11.DragUpdateDetails(globalPosition: globalPosition, sourceTimeStamp: sourceTimeStamp, primaryDelta: primaryDelta, localPosition: localPosition, kind: kind);
+        }
+        if (!named.containsKey('localPosition') && named.containsKey('delta') && named.containsKey('kind')) {
+          final delta = D4.getRequiredNamedArg<dynamic>(named, 'delta', 'DragUpdateDetails');
+          final kind = D4.getRequiredNamedArg<dynamic>(named, 'kind', 'DragUpdateDetails');
+          return $flutter_11.DragUpdateDetails(globalPosition: globalPosition, sourceTimeStamp: sourceTimeStamp, primaryDelta: primaryDelta, delta: delta, kind: kind);
+        }
+        if (named.containsKey('localPosition') && named.containsKey('delta') && named.containsKey('kind')) {
+          final localPosition = D4.getRequiredNamedArg<dynamic>(named, 'localPosition', 'DragUpdateDetails');
+          final delta = D4.getRequiredNamedArg<dynamic>(named, 'delta', 'DragUpdateDetails');
+          final kind = D4.getRequiredNamedArg<dynamic>(named, 'kind', 'DragUpdateDetails');
+          return $flutter_11.DragUpdateDetails(globalPosition: globalPosition, sourceTimeStamp: sourceTimeStamp, primaryDelta: primaryDelta, localPosition: localPosition, delta: delta, kind: kind);
+        }
+        throw StateError('Unreachable: all named parameter combinations should be covered');
       },
     },
     getters: {
@@ -5499,7 +6457,7 @@ BridgedClass _createDragUpdateDetailsBridge() {
       },
     },
     constructorSignatures: {
-      '': 'DragUpdateDetails({required Offset globalPosition, Offset? localPosition, Duration? sourceTimeStamp, Offset delta = Offset.zero, double? primaryDelta, PointerDeviceKind? kind})',
+      '': 'DragUpdateDetails({required InvalidType globalPosition, InvalidType localPosition, Duration? sourceTimeStamp, InvalidType delta = Offset.zero, double? primaryDelta, InvalidType kind})',
     },
     methodSignatures: {
       'debugFillProperties': 'void debugFillProperties(DiagnosticPropertiesBuilder properties)',
@@ -5508,12 +6466,12 @@ BridgedClass _createDragUpdateDetailsBridge() {
       'toDiagnosticsNode': 'DiagnosticsNode toDiagnosticsNode({String? name, DiagnosticsTreeStyle? style})',
     },
     getterSignatures: {
-      'globalPosition': 'Offset get globalPosition',
-      'localPosition': 'Offset get localPosition',
+      'globalPosition': 'InvalidType get globalPosition',
+      'localPosition': 'InvalidType get localPosition',
       'sourceTimeStamp': 'Duration? get sourceTimeStamp',
-      'delta': 'Offset get delta',
+      'delta': 'InvalidType get delta',
       'primaryDelta': 'double? get primaryDelta',
-      'kind': 'PointerDeviceKind? get kind',
+      'kind': 'InvalidType get kind',
     },
   );
 }
@@ -5530,11 +6488,25 @@ BridgedClass _createDragEndDetailsBridge() {
     hierarchyDepth: 2,
     constructors: {
       '': (visitor, positional, named) {
-        final globalPosition = D4.getNamedArgWithDefault<Offset>(named, 'globalPosition', $dart_ui.Offset.zero);
-        final localPosition = D4.getOptionalNamedArg<Offset?>(named, 'localPosition');
         final velocity = D4.getNamedArgWithDefault<$flutter_31.Velocity>(named, 'velocity', $flutter_31.Velocity.zero);
         final primaryVelocity = D4.getOptionalNamedArg<double?>(named, 'primaryVelocity');
-        return $flutter_11.DragEndDetails(globalPosition: globalPosition, localPosition: localPosition, velocity: velocity, primaryVelocity: primaryVelocity);
+        if (!named.containsKey('globalPosition') && !named.containsKey('localPosition')) {
+          return $flutter_11.DragEndDetails(velocity: velocity, primaryVelocity: primaryVelocity);
+        }
+        if (named.containsKey('globalPosition') && !named.containsKey('localPosition')) {
+          final globalPosition = D4.getRequiredNamedArg<dynamic>(named, 'globalPosition', 'DragEndDetails');
+          return $flutter_11.DragEndDetails(velocity: velocity, primaryVelocity: primaryVelocity, globalPosition: globalPosition);
+        }
+        if (!named.containsKey('globalPosition') && named.containsKey('localPosition')) {
+          final localPosition = D4.getRequiredNamedArg<dynamic>(named, 'localPosition', 'DragEndDetails');
+          return $flutter_11.DragEndDetails(velocity: velocity, primaryVelocity: primaryVelocity, localPosition: localPosition);
+        }
+        if (named.containsKey('globalPosition') && named.containsKey('localPosition')) {
+          final globalPosition = D4.getRequiredNamedArg<dynamic>(named, 'globalPosition', 'DragEndDetails');
+          final localPosition = D4.getRequiredNamedArg<dynamic>(named, 'localPosition', 'DragEndDetails');
+          return $flutter_11.DragEndDetails(velocity: velocity, primaryVelocity: primaryVelocity, globalPosition: globalPosition, localPosition: localPosition);
+        }
+        throw StateError('Unreachable: all named parameter combinations should be covered');
       },
     },
     getters: {
@@ -5568,7 +6540,7 @@ BridgedClass _createDragEndDetailsBridge() {
       },
     },
     constructorSignatures: {
-      '': 'DragEndDetails({Offset globalPosition = Offset.zero, Offset? localPosition, Velocity velocity = Velocity.zero, double? primaryVelocity})',
+      '': 'DragEndDetails({InvalidType globalPosition = Offset.zero, InvalidType localPosition, Velocity velocity = Velocity.zero, double? primaryVelocity})',
     },
     methodSignatures: {
       'debugFillProperties': 'void debugFillProperties(DiagnosticPropertiesBuilder properties)',
@@ -5577,8 +6549,8 @@ BridgedClass _createDragEndDetailsBridge() {
       'toDiagnosticsNode': 'DiagnosticsNode toDiagnosticsNode({String? name, DiagnosticsTreeStyle? style})',
     },
     getterSignatures: {
-      'globalPosition': 'Offset get globalPosition',
-      'localPosition': 'Offset get localPosition',
+      'globalPosition': 'InvalidType get globalPosition',
+      'localPosition': 'InvalidType get localPosition',
       'velocity': 'Velocity get velocity',
       'primaryVelocity': 'double? get primaryVelocity',
     },
@@ -5638,7 +6610,7 @@ BridgedClass _createEagerGestureRecognizerBridge() {
     hierarchyDepth: 6,
     constructors: {
       '': (visitor, positional, named) {
-        final supportedDevices = D4.coerceSetOrNull<PointerDeviceKind>(named['supportedDevices'], 'supportedDevices');
+        final supportedDevices = D4.coerceSetOrNull<dynamic>(named['supportedDevices'], 'supportedDevices');
         if (!named.containsKey('allowedButtonsFilter')) {
           return $flutter_12.EagerGestureRecognizer(supportedDevices: supportedDevices);
         }
@@ -5662,7 +6634,7 @@ BridgedClass _createEagerGestureRecognizerBridge() {
       'gestureSettings': (visitor, target, value) => 
         D4.validateTarget<$flutter_12.EagerGestureRecognizer>(target, 'EagerGestureRecognizer').gestureSettings = D4.extractBridgedArgOrNull<$flutter_16.DeviceGestureSettings>(value, 'gestureSettings'),
       'supportedDevices': (visitor, target, value) => 
-        D4.validateTarget<$flutter_12.EagerGestureRecognizer>(target, 'EagerGestureRecognizer').supportedDevices = value == null ? null : D4.coerceSet<PointerDeviceKind>(value, 'supportedDevices'),
+        D4.validateTarget<$flutter_12.EagerGestureRecognizer>(target, 'EagerGestureRecognizer').supportedDevices = value == null ? null : D4.coerceSet<dynamic>(value, 'supportedDevices'),
       'team': (visitor, target, value) => 
         D4.validateTarget<$flutter_12.EagerGestureRecognizer>(target, 'EagerGestureRecognizer').team = D4.extractBridgedArgOrNull<$flutter_30.GestureArenaTeam>(value, 'team'),
     },
@@ -5856,7 +6828,7 @@ BridgedClass _createEagerGestureRecognizerBridge() {
       },
     },
     constructorSignatures: {
-      '': 'EagerGestureRecognizer({Set<PointerDeviceKind>? supportedDevices, AllowedButtonsFilter allowedButtonsFilter = _defaultButtonAcceptBehavior})',
+      '': 'EagerGestureRecognizer({Set<InvalidType>? supportedDevices, AllowedButtonsFilter allowedButtonsFilter = _defaultButtonAcceptBehavior})',
     },
     methodSignatures: {
       'acceptGesture': 'void acceptGesture(int pointer)',
@@ -5869,7 +6841,7 @@ BridgedClass _createEagerGestureRecognizerBridge() {
       'isPointerAllowed': 'bool isPointerAllowed(PointerDownEvent event)',
       'handleNonAllowedPointerPanZoom': 'void handleNonAllowedPointerPanZoom(PointerPanZoomStartEvent event)',
       'isPointerPanZoomAllowed': 'bool isPointerPanZoomAllowed(PointerPanZoomStartEvent event)',
-      'getKindForPointer': 'PointerDeviceKind getKindForPointer(int pointer)',
+      'getKindForPointer': 'InvalidType getKindForPointer(int pointer)',
       'getButtonsForPointer': 'int getButtonsForPointer(int pointer)',
       'dispose': 'void dispose()',
       'invokeCallback': 'T? invokeCallback(String name, RecognizerCallback<T> callback, {String Function()? debugReport})',
@@ -5891,14 +6863,14 @@ BridgedClass _createEagerGestureRecognizerBridge() {
     getterSignatures: {
       'debugOwner': 'Object? get debugOwner',
       'gestureSettings': 'DeviceGestureSettings? get gestureSettings',
-      'supportedDevices': 'Set<PointerDeviceKind>? get supportedDevices',
+      'supportedDevices': 'Set<InvalidType>? get supportedDevices',
       'allowedButtonsFilter': 'AllowedButtonsFilter get allowedButtonsFilter',
       'debugDescription': 'String get debugDescription',
       'team': 'GestureArenaTeam? get team',
     },
     setterSignatures: {
       'gestureSettings': 'set gestureSettings(DeviceGestureSettings? value)',
-      'supportedDevices': 'set supportedDevices(Set<PointerDeviceKind>? value)',
+      'supportedDevices': 'set supportedDevices(Set<InvalidType>? value)',
       'team': 'set team(GestureArenaTeam? value)',
     },
   );
@@ -5916,10 +6888,16 @@ BridgedClass _createForcePressDetailsBridge() {
     hierarchyDepth: 2,
     constructors: {
       '': (visitor, positional, named) {
-        final globalPosition = D4.getRequiredNamedArg<Offset>(named, 'globalPosition', 'ForcePressDetails');
-        final localPosition = D4.getOptionalNamedArg<Offset?>(named, 'localPosition');
+        final globalPosition = D4.getRequiredNamedArg<dynamic>(named, 'globalPosition', 'ForcePressDetails');
         final pressure = D4.getRequiredNamedArg<double>(named, 'pressure', 'ForcePressDetails');
-        return $flutter_14.ForcePressDetails(globalPosition: globalPosition, localPosition: localPosition, pressure: pressure);
+        if (!named.containsKey('localPosition')) {
+          return $flutter_14.ForcePressDetails(globalPosition: globalPosition, pressure: pressure);
+        }
+        if (named.containsKey('localPosition')) {
+          final localPosition = D4.getRequiredNamedArg<dynamic>(named, 'localPosition', 'ForcePressDetails');
+          return $flutter_14.ForcePressDetails(globalPosition: globalPosition, pressure: pressure, localPosition: localPosition);
+        }
+        throw StateError('Unreachable: all named parameter combinations should be covered');
       },
     },
     getters: {
@@ -5952,7 +6930,7 @@ BridgedClass _createForcePressDetailsBridge() {
       },
     },
     constructorSignatures: {
-      '': 'ForcePressDetails({required Offset globalPosition, Offset? localPosition, required double pressure})',
+      '': 'ForcePressDetails({required InvalidType globalPosition, InvalidType localPosition, required double pressure})',
     },
     methodSignatures: {
       'debugFillProperties': 'void debugFillProperties(DiagnosticPropertiesBuilder properties)',
@@ -5961,8 +6939,8 @@ BridgedClass _createForcePressDetailsBridge() {
       'toDiagnosticsNode': 'DiagnosticsNode toDiagnosticsNode({String? name, DiagnosticsTreeStyle? style})',
     },
     getterSignatures: {
-      'globalPosition': 'Offset get globalPosition',
-      'localPosition': 'Offset get localPosition',
+      'globalPosition': 'InvalidType get globalPosition',
+      'localPosition': 'InvalidType get localPosition',
       'pressure': 'double get pressure',
     },
   );
@@ -5983,7 +6961,7 @@ BridgedClass _createForcePressGestureRecognizerBridge() {
         final startPressure = D4.getNamedArgWithDefault<double>(named, 'startPressure', 0.4);
         final peakPressure = D4.getNamedArgWithDefault<double>(named, 'peakPressure', 0.85);
         final debugOwner = D4.getOptionalNamedArg<Object?>(named, 'debugOwner');
-        final supportedDevices = D4.coerceSetOrNull<PointerDeviceKind>(named['supportedDevices'], 'supportedDevices');
+        final supportedDevices = D4.coerceSetOrNull<dynamic>(named['supportedDevices'], 'supportedDevices');
         if (!named.containsKey('interpolation') && !named.containsKey('allowedButtonsFilter')) {
           return $flutter_14.ForcePressGestureRecognizer(startPressure: startPressure, peakPressure: peakPressure, debugOwner: debugOwner, supportedDevices: supportedDevices);
         }
@@ -6026,7 +7004,7 @@ BridgedClass _createForcePressGestureRecognizerBridge() {
       'gestureSettings': (visitor, target, value) => 
         D4.validateTarget<$flutter_14.ForcePressGestureRecognizer>(target, 'ForcePressGestureRecognizer').gestureSettings = D4.extractBridgedArgOrNull<$flutter_16.DeviceGestureSettings>(value, 'gestureSettings'),
       'supportedDevices': (visitor, target, value) => 
-        D4.validateTarget<$flutter_14.ForcePressGestureRecognizer>(target, 'ForcePressGestureRecognizer').supportedDevices = value == null ? null : D4.coerceSet<PointerDeviceKind>(value, 'supportedDevices'),
+        D4.validateTarget<$flutter_14.ForcePressGestureRecognizer>(target, 'ForcePressGestureRecognizer').supportedDevices = value == null ? null : D4.coerceSet<dynamic>(value, 'supportedDevices'),
       'team': (visitor, target, value) => 
         D4.validateTarget<$flutter_14.ForcePressGestureRecognizer>(target, 'ForcePressGestureRecognizer').team = D4.extractBridgedArgOrNull<$flutter_30.GestureArenaTeam>(value, 'team'),
       'onStart': (visitor, target, value) {
@@ -6236,7 +7214,7 @@ BridgedClass _createForcePressGestureRecognizerBridge() {
       },
     },
     constructorSignatures: {
-      '': 'ForcePressGestureRecognizer({double startPressure = 0.4, double peakPressure = 0.85, GestureForceInterpolation interpolation = _inverseLerp, Object? debugOwner, Set<PointerDeviceKind>? supportedDevices, AllowedButtonsFilter allowedButtonsFilter = _defaultButtonAcceptBehavior})',
+      '': 'ForcePressGestureRecognizer({double startPressure = 0.4, double peakPressure = 0.85, GestureForceInterpolation interpolation = _inverseLerp, Object? debugOwner, Set<InvalidType>? supportedDevices, AllowedButtonsFilter allowedButtonsFilter = _defaultButtonAcceptBehavior})',
     },
     methodSignatures: {
       'acceptGesture': 'void acceptGesture(int pointer)',
@@ -6249,7 +7227,7 @@ BridgedClass _createForcePressGestureRecognizerBridge() {
       'isPointerAllowed': 'bool isPointerAllowed(PointerDownEvent event)',
       'handleNonAllowedPointerPanZoom': 'void handleNonAllowedPointerPanZoom(PointerPanZoomStartEvent event)',
       'isPointerPanZoomAllowed': 'bool isPointerPanZoomAllowed(PointerPanZoomStartEvent event)',
-      'getKindForPointer': 'PointerDeviceKind getKindForPointer(int pointer)',
+      'getKindForPointer': 'InvalidType getKindForPointer(int pointer)',
       'getButtonsForPointer': 'int getButtonsForPointer(int pointer)',
       'dispose': 'void dispose()',
       'invokeCallback': 'T? invokeCallback(String name, RecognizerCallback<T> callback, {String Function()? debugReport})',
@@ -6271,7 +7249,7 @@ BridgedClass _createForcePressGestureRecognizerBridge() {
     getterSignatures: {
       'debugOwner': 'Object? get debugOwner',
       'gestureSettings': 'DeviceGestureSettings? get gestureSettings',
-      'supportedDevices': 'Set<PointerDeviceKind>? get supportedDevices',
+      'supportedDevices': 'Set<InvalidType>? get supportedDevices',
       'allowedButtonsFilter': 'AllowedButtonsFilter get allowedButtonsFilter',
       'debugDescription': 'String get debugDescription',
       'team': 'GestureArenaTeam? get team',
@@ -6285,7 +7263,7 @@ BridgedClass _createForcePressGestureRecognizerBridge() {
     },
     setterSignatures: {
       'gestureSettings': 'set gestureSettings(DeviceGestureSettings? value)',
-      'supportedDevices': 'set supportedDevices(Set<PointerDeviceKind>? value)',
+      'supportedDevices': 'set supportedDevices(Set<InvalidType>? value)',
       'team': 'set team(GestureArenaTeam? value)',
       'onStart': 'set onStart(dynamic value)',
       'onUpdate': 'set onUpdate(dynamic value)',
@@ -6312,8 +7290,8 @@ BridgedClass _createPositionedGestureDetailsBridge() {
       'localPosition': (visitor, target) => D4.validateTarget<$flutter_15.PositionedGestureDetails>(target, 'PositionedGestureDetails').localPosition,
     },
     getterSignatures: {
-      'globalPosition': 'Offset get globalPosition',
-      'localPosition': 'Offset get localPosition',
+      'globalPosition': 'InvalidType get globalPosition',
+      'localPosition': 'InvalidType get localPosition',
     },
   );
 }
@@ -6330,10 +7308,43 @@ BridgedClass _createLongPressDownDetailsBridge() {
     hierarchyDepth: 2,
     constructors: {
       '': (visitor, positional, named) {
-        final globalPosition = D4.getNamedArgWithDefault<Offset>(named, 'globalPosition', $dart_ui.Offset.zero);
-        final localPosition = D4.getOptionalNamedArg<Offset?>(named, 'localPosition');
-        final kind = D4.getOptionalNamedArg<PointerDeviceKind?>(named, 'kind');
-        return $flutter_18.LongPressDownDetails(globalPosition: globalPosition, localPosition: localPosition, kind: kind);
+        if (!named.containsKey('globalPosition') && !named.containsKey('localPosition') && !named.containsKey('kind')) {
+          return $flutter_18.LongPressDownDetails();
+        }
+        if (named.containsKey('globalPosition') && !named.containsKey('localPosition') && !named.containsKey('kind')) {
+          final globalPosition = D4.getRequiredNamedArg<dynamic>(named, 'globalPosition', 'LongPressDownDetails');
+          return $flutter_18.LongPressDownDetails(globalPosition: globalPosition);
+        }
+        if (!named.containsKey('globalPosition') && named.containsKey('localPosition') && !named.containsKey('kind')) {
+          final localPosition = D4.getRequiredNamedArg<dynamic>(named, 'localPosition', 'LongPressDownDetails');
+          return $flutter_18.LongPressDownDetails(localPosition: localPosition);
+        }
+        if (named.containsKey('globalPosition') && named.containsKey('localPosition') && !named.containsKey('kind')) {
+          final globalPosition = D4.getRequiredNamedArg<dynamic>(named, 'globalPosition', 'LongPressDownDetails');
+          final localPosition = D4.getRequiredNamedArg<dynamic>(named, 'localPosition', 'LongPressDownDetails');
+          return $flutter_18.LongPressDownDetails(globalPosition: globalPosition, localPosition: localPosition);
+        }
+        if (!named.containsKey('globalPosition') && !named.containsKey('localPosition') && named.containsKey('kind')) {
+          final kind = D4.getRequiredNamedArg<dynamic>(named, 'kind', 'LongPressDownDetails');
+          return $flutter_18.LongPressDownDetails(kind: kind);
+        }
+        if (named.containsKey('globalPosition') && !named.containsKey('localPosition') && named.containsKey('kind')) {
+          final globalPosition = D4.getRequiredNamedArg<dynamic>(named, 'globalPosition', 'LongPressDownDetails');
+          final kind = D4.getRequiredNamedArg<dynamic>(named, 'kind', 'LongPressDownDetails');
+          return $flutter_18.LongPressDownDetails(globalPosition: globalPosition, kind: kind);
+        }
+        if (!named.containsKey('globalPosition') && named.containsKey('localPosition') && named.containsKey('kind')) {
+          final localPosition = D4.getRequiredNamedArg<dynamic>(named, 'localPosition', 'LongPressDownDetails');
+          final kind = D4.getRequiredNamedArg<dynamic>(named, 'kind', 'LongPressDownDetails');
+          return $flutter_18.LongPressDownDetails(localPosition: localPosition, kind: kind);
+        }
+        if (named.containsKey('globalPosition') && named.containsKey('localPosition') && named.containsKey('kind')) {
+          final globalPosition = D4.getRequiredNamedArg<dynamic>(named, 'globalPosition', 'LongPressDownDetails');
+          final localPosition = D4.getRequiredNamedArg<dynamic>(named, 'localPosition', 'LongPressDownDetails');
+          final kind = D4.getRequiredNamedArg<dynamic>(named, 'kind', 'LongPressDownDetails');
+          return $flutter_18.LongPressDownDetails(globalPosition: globalPosition, localPosition: localPosition, kind: kind);
+        }
+        throw StateError('Unreachable: all named parameter combinations should be covered');
       },
     },
     getters: {
@@ -6366,7 +7377,7 @@ BridgedClass _createLongPressDownDetailsBridge() {
       },
     },
     constructorSignatures: {
-      '': 'const LongPressDownDetails({Offset globalPosition = Offset.zero, Offset? localPosition, PointerDeviceKind? kind})',
+      '': 'const LongPressDownDetails({InvalidType globalPosition = Offset.zero, InvalidType localPosition, InvalidType kind})',
     },
     methodSignatures: {
       'debugFillProperties': 'void debugFillProperties(DiagnosticPropertiesBuilder properties)',
@@ -6375,9 +7386,9 @@ BridgedClass _createLongPressDownDetailsBridge() {
       'toDiagnosticsNode': 'DiagnosticsNode toDiagnosticsNode({String? name, DiagnosticsTreeStyle? style})',
     },
     getterSignatures: {
-      'globalPosition': 'Offset get globalPosition',
-      'localPosition': 'Offset get localPosition',
-      'kind': 'PointerDeviceKind? get kind',
+      'globalPosition': 'InvalidType get globalPosition',
+      'localPosition': 'InvalidType get localPosition',
+      'kind': 'InvalidType get kind',
     },
   );
 }
@@ -6394,9 +7405,23 @@ BridgedClass _createLongPressStartDetailsBridge() {
     hierarchyDepth: 2,
     constructors: {
       '': (visitor, positional, named) {
-        final globalPosition = D4.getNamedArgWithDefault<Offset>(named, 'globalPosition', $dart_ui.Offset.zero);
-        final localPosition = D4.getOptionalNamedArg<Offset?>(named, 'localPosition');
-        return $flutter_18.LongPressStartDetails(globalPosition: globalPosition, localPosition: localPosition);
+        if (!named.containsKey('globalPosition') && !named.containsKey('localPosition')) {
+          return $flutter_18.LongPressStartDetails();
+        }
+        if (named.containsKey('globalPosition') && !named.containsKey('localPosition')) {
+          final globalPosition = D4.getRequiredNamedArg<dynamic>(named, 'globalPosition', 'LongPressStartDetails');
+          return $flutter_18.LongPressStartDetails(globalPosition: globalPosition);
+        }
+        if (!named.containsKey('globalPosition') && named.containsKey('localPosition')) {
+          final localPosition = D4.getRequiredNamedArg<dynamic>(named, 'localPosition', 'LongPressStartDetails');
+          return $flutter_18.LongPressStartDetails(localPosition: localPosition);
+        }
+        if (named.containsKey('globalPosition') && named.containsKey('localPosition')) {
+          final globalPosition = D4.getRequiredNamedArg<dynamic>(named, 'globalPosition', 'LongPressStartDetails');
+          final localPosition = D4.getRequiredNamedArg<dynamic>(named, 'localPosition', 'LongPressStartDetails');
+          return $flutter_18.LongPressStartDetails(globalPosition: globalPosition, localPosition: localPosition);
+        }
+        throw StateError('Unreachable: all named parameter combinations should be covered');
       },
     },
     getters: {
@@ -6428,7 +7453,7 @@ BridgedClass _createLongPressStartDetailsBridge() {
       },
     },
     constructorSignatures: {
-      '': 'const LongPressStartDetails({Offset globalPosition = Offset.zero, Offset? localPosition})',
+      '': 'const LongPressStartDetails({InvalidType globalPosition = Offset.zero, InvalidType localPosition})',
     },
     methodSignatures: {
       'debugFillProperties': 'void debugFillProperties(DiagnosticPropertiesBuilder properties)',
@@ -6437,8 +7462,8 @@ BridgedClass _createLongPressStartDetailsBridge() {
       'toDiagnosticsNode': 'DiagnosticsNode toDiagnosticsNode({String? name, DiagnosticsTreeStyle? style})',
     },
     getterSignatures: {
-      'globalPosition': 'Offset get globalPosition',
-      'localPosition': 'Offset get localPosition',
+      'globalPosition': 'InvalidType get globalPosition',
+      'localPosition': 'InvalidType get localPosition',
     },
   );
 }
@@ -6455,11 +7480,87 @@ BridgedClass _createLongPressMoveUpdateDetailsBridge() {
     hierarchyDepth: 2,
     constructors: {
       '': (visitor, positional, named) {
-        final globalPosition = D4.getNamedArgWithDefault<Offset>(named, 'globalPosition', $dart_ui.Offset.zero);
-        final localPosition = D4.getOptionalNamedArg<Offset?>(named, 'localPosition');
-        final offsetFromOrigin = D4.getNamedArgWithDefault<Offset>(named, 'offsetFromOrigin', $dart_ui.Offset.zero);
-        final localOffsetFromOrigin = D4.getOptionalNamedArg<Offset?>(named, 'localOffsetFromOrigin');
-        return $flutter_18.LongPressMoveUpdateDetails(globalPosition: globalPosition, localPosition: localPosition, offsetFromOrigin: offsetFromOrigin, localOffsetFromOrigin: localOffsetFromOrigin);
+        if (!named.containsKey('globalPosition') && !named.containsKey('localPosition') && !named.containsKey('offsetFromOrigin') && !named.containsKey('localOffsetFromOrigin')) {
+          return $flutter_18.LongPressMoveUpdateDetails();
+        }
+        if (named.containsKey('globalPosition') && !named.containsKey('localPosition') && !named.containsKey('offsetFromOrigin') && !named.containsKey('localOffsetFromOrigin')) {
+          final globalPosition = D4.getRequiredNamedArg<dynamic>(named, 'globalPosition', 'LongPressMoveUpdateDetails');
+          return $flutter_18.LongPressMoveUpdateDetails(globalPosition: globalPosition);
+        }
+        if (!named.containsKey('globalPosition') && named.containsKey('localPosition') && !named.containsKey('offsetFromOrigin') && !named.containsKey('localOffsetFromOrigin')) {
+          final localPosition = D4.getRequiredNamedArg<dynamic>(named, 'localPosition', 'LongPressMoveUpdateDetails');
+          return $flutter_18.LongPressMoveUpdateDetails(localPosition: localPosition);
+        }
+        if (named.containsKey('globalPosition') && named.containsKey('localPosition') && !named.containsKey('offsetFromOrigin') && !named.containsKey('localOffsetFromOrigin')) {
+          final globalPosition = D4.getRequiredNamedArg<dynamic>(named, 'globalPosition', 'LongPressMoveUpdateDetails');
+          final localPosition = D4.getRequiredNamedArg<dynamic>(named, 'localPosition', 'LongPressMoveUpdateDetails');
+          return $flutter_18.LongPressMoveUpdateDetails(globalPosition: globalPosition, localPosition: localPosition);
+        }
+        if (!named.containsKey('globalPosition') && !named.containsKey('localPosition') && named.containsKey('offsetFromOrigin') && !named.containsKey('localOffsetFromOrigin')) {
+          final offsetFromOrigin = D4.getRequiredNamedArg<dynamic>(named, 'offsetFromOrigin', 'LongPressMoveUpdateDetails');
+          return $flutter_18.LongPressMoveUpdateDetails(offsetFromOrigin: offsetFromOrigin);
+        }
+        if (named.containsKey('globalPosition') && !named.containsKey('localPosition') && named.containsKey('offsetFromOrigin') && !named.containsKey('localOffsetFromOrigin')) {
+          final globalPosition = D4.getRequiredNamedArg<dynamic>(named, 'globalPosition', 'LongPressMoveUpdateDetails');
+          final offsetFromOrigin = D4.getRequiredNamedArg<dynamic>(named, 'offsetFromOrigin', 'LongPressMoveUpdateDetails');
+          return $flutter_18.LongPressMoveUpdateDetails(globalPosition: globalPosition, offsetFromOrigin: offsetFromOrigin);
+        }
+        if (!named.containsKey('globalPosition') && named.containsKey('localPosition') && named.containsKey('offsetFromOrigin') && !named.containsKey('localOffsetFromOrigin')) {
+          final localPosition = D4.getRequiredNamedArg<dynamic>(named, 'localPosition', 'LongPressMoveUpdateDetails');
+          final offsetFromOrigin = D4.getRequiredNamedArg<dynamic>(named, 'offsetFromOrigin', 'LongPressMoveUpdateDetails');
+          return $flutter_18.LongPressMoveUpdateDetails(localPosition: localPosition, offsetFromOrigin: offsetFromOrigin);
+        }
+        if (named.containsKey('globalPosition') && named.containsKey('localPosition') && named.containsKey('offsetFromOrigin') && !named.containsKey('localOffsetFromOrigin')) {
+          final globalPosition = D4.getRequiredNamedArg<dynamic>(named, 'globalPosition', 'LongPressMoveUpdateDetails');
+          final localPosition = D4.getRequiredNamedArg<dynamic>(named, 'localPosition', 'LongPressMoveUpdateDetails');
+          final offsetFromOrigin = D4.getRequiredNamedArg<dynamic>(named, 'offsetFromOrigin', 'LongPressMoveUpdateDetails');
+          return $flutter_18.LongPressMoveUpdateDetails(globalPosition: globalPosition, localPosition: localPosition, offsetFromOrigin: offsetFromOrigin);
+        }
+        if (!named.containsKey('globalPosition') && !named.containsKey('localPosition') && !named.containsKey('offsetFromOrigin') && named.containsKey('localOffsetFromOrigin')) {
+          final localOffsetFromOrigin = D4.getRequiredNamedArg<dynamic>(named, 'localOffsetFromOrigin', 'LongPressMoveUpdateDetails');
+          return $flutter_18.LongPressMoveUpdateDetails(localOffsetFromOrigin: localOffsetFromOrigin);
+        }
+        if (named.containsKey('globalPosition') && !named.containsKey('localPosition') && !named.containsKey('offsetFromOrigin') && named.containsKey('localOffsetFromOrigin')) {
+          final globalPosition = D4.getRequiredNamedArg<dynamic>(named, 'globalPosition', 'LongPressMoveUpdateDetails');
+          final localOffsetFromOrigin = D4.getRequiredNamedArg<dynamic>(named, 'localOffsetFromOrigin', 'LongPressMoveUpdateDetails');
+          return $flutter_18.LongPressMoveUpdateDetails(globalPosition: globalPosition, localOffsetFromOrigin: localOffsetFromOrigin);
+        }
+        if (!named.containsKey('globalPosition') && named.containsKey('localPosition') && !named.containsKey('offsetFromOrigin') && named.containsKey('localOffsetFromOrigin')) {
+          final localPosition = D4.getRequiredNamedArg<dynamic>(named, 'localPosition', 'LongPressMoveUpdateDetails');
+          final localOffsetFromOrigin = D4.getRequiredNamedArg<dynamic>(named, 'localOffsetFromOrigin', 'LongPressMoveUpdateDetails');
+          return $flutter_18.LongPressMoveUpdateDetails(localPosition: localPosition, localOffsetFromOrigin: localOffsetFromOrigin);
+        }
+        if (named.containsKey('globalPosition') && named.containsKey('localPosition') && !named.containsKey('offsetFromOrigin') && named.containsKey('localOffsetFromOrigin')) {
+          final globalPosition = D4.getRequiredNamedArg<dynamic>(named, 'globalPosition', 'LongPressMoveUpdateDetails');
+          final localPosition = D4.getRequiredNamedArg<dynamic>(named, 'localPosition', 'LongPressMoveUpdateDetails');
+          final localOffsetFromOrigin = D4.getRequiredNamedArg<dynamic>(named, 'localOffsetFromOrigin', 'LongPressMoveUpdateDetails');
+          return $flutter_18.LongPressMoveUpdateDetails(globalPosition: globalPosition, localPosition: localPosition, localOffsetFromOrigin: localOffsetFromOrigin);
+        }
+        if (!named.containsKey('globalPosition') && !named.containsKey('localPosition') && named.containsKey('offsetFromOrigin') && named.containsKey('localOffsetFromOrigin')) {
+          final offsetFromOrigin = D4.getRequiredNamedArg<dynamic>(named, 'offsetFromOrigin', 'LongPressMoveUpdateDetails');
+          final localOffsetFromOrigin = D4.getRequiredNamedArg<dynamic>(named, 'localOffsetFromOrigin', 'LongPressMoveUpdateDetails');
+          return $flutter_18.LongPressMoveUpdateDetails(offsetFromOrigin: offsetFromOrigin, localOffsetFromOrigin: localOffsetFromOrigin);
+        }
+        if (named.containsKey('globalPosition') && !named.containsKey('localPosition') && named.containsKey('offsetFromOrigin') && named.containsKey('localOffsetFromOrigin')) {
+          final globalPosition = D4.getRequiredNamedArg<dynamic>(named, 'globalPosition', 'LongPressMoveUpdateDetails');
+          final offsetFromOrigin = D4.getRequiredNamedArg<dynamic>(named, 'offsetFromOrigin', 'LongPressMoveUpdateDetails');
+          final localOffsetFromOrigin = D4.getRequiredNamedArg<dynamic>(named, 'localOffsetFromOrigin', 'LongPressMoveUpdateDetails');
+          return $flutter_18.LongPressMoveUpdateDetails(globalPosition: globalPosition, offsetFromOrigin: offsetFromOrigin, localOffsetFromOrigin: localOffsetFromOrigin);
+        }
+        if (!named.containsKey('globalPosition') && named.containsKey('localPosition') && named.containsKey('offsetFromOrigin') && named.containsKey('localOffsetFromOrigin')) {
+          final localPosition = D4.getRequiredNamedArg<dynamic>(named, 'localPosition', 'LongPressMoveUpdateDetails');
+          final offsetFromOrigin = D4.getRequiredNamedArg<dynamic>(named, 'offsetFromOrigin', 'LongPressMoveUpdateDetails');
+          final localOffsetFromOrigin = D4.getRequiredNamedArg<dynamic>(named, 'localOffsetFromOrigin', 'LongPressMoveUpdateDetails');
+          return $flutter_18.LongPressMoveUpdateDetails(localPosition: localPosition, offsetFromOrigin: offsetFromOrigin, localOffsetFromOrigin: localOffsetFromOrigin);
+        }
+        if (named.containsKey('globalPosition') && named.containsKey('localPosition') && named.containsKey('offsetFromOrigin') && named.containsKey('localOffsetFromOrigin')) {
+          final globalPosition = D4.getRequiredNamedArg<dynamic>(named, 'globalPosition', 'LongPressMoveUpdateDetails');
+          final localPosition = D4.getRequiredNamedArg<dynamic>(named, 'localPosition', 'LongPressMoveUpdateDetails');
+          final offsetFromOrigin = D4.getRequiredNamedArg<dynamic>(named, 'offsetFromOrigin', 'LongPressMoveUpdateDetails');
+          final localOffsetFromOrigin = D4.getRequiredNamedArg<dynamic>(named, 'localOffsetFromOrigin', 'LongPressMoveUpdateDetails');
+          return $flutter_18.LongPressMoveUpdateDetails(globalPosition: globalPosition, localPosition: localPosition, offsetFromOrigin: offsetFromOrigin, localOffsetFromOrigin: localOffsetFromOrigin);
+        }
+        throw StateError('Unreachable: all named parameter combinations should be covered');
       },
     },
     getters: {
@@ -6493,7 +7594,7 @@ BridgedClass _createLongPressMoveUpdateDetailsBridge() {
       },
     },
     constructorSignatures: {
-      '': 'const LongPressMoveUpdateDetails({Offset globalPosition = Offset.zero, Offset? localPosition, Offset offsetFromOrigin = Offset.zero, Offset? localOffsetFromOrigin})',
+      '': 'const LongPressMoveUpdateDetails({InvalidType globalPosition = Offset.zero, InvalidType localPosition, InvalidType offsetFromOrigin = Offset.zero, InvalidType localOffsetFromOrigin})',
     },
     methodSignatures: {
       'debugFillProperties': 'void debugFillProperties(DiagnosticPropertiesBuilder properties)',
@@ -6502,10 +7603,10 @@ BridgedClass _createLongPressMoveUpdateDetailsBridge() {
       'toDiagnosticsNode': 'DiagnosticsNode toDiagnosticsNode({String? name, DiagnosticsTreeStyle? style})',
     },
     getterSignatures: {
-      'globalPosition': 'Offset get globalPosition',
-      'localPosition': 'Offset get localPosition',
-      'offsetFromOrigin': 'Offset get offsetFromOrigin',
-      'localOffsetFromOrigin': 'Offset get localOffsetFromOrigin',
+      'globalPosition': 'InvalidType get globalPosition',
+      'localPosition': 'InvalidType get localPosition',
+      'offsetFromOrigin': 'InvalidType get offsetFromOrigin',
+      'localOffsetFromOrigin': 'InvalidType get localOffsetFromOrigin',
     },
   );
 }
@@ -6522,10 +7623,24 @@ BridgedClass _createLongPressEndDetailsBridge() {
     hierarchyDepth: 2,
     constructors: {
       '': (visitor, positional, named) {
-        final globalPosition = D4.getNamedArgWithDefault<Offset>(named, 'globalPosition', $dart_ui.Offset.zero);
-        final localPosition = D4.getOptionalNamedArg<Offset?>(named, 'localPosition');
         final velocity = D4.getNamedArgWithDefault<$flutter_31.Velocity>(named, 'velocity', $flutter_31.Velocity.zero);
-        return $flutter_18.LongPressEndDetails(globalPosition: globalPosition, localPosition: localPosition, velocity: velocity);
+        if (!named.containsKey('globalPosition') && !named.containsKey('localPosition')) {
+          return $flutter_18.LongPressEndDetails(velocity: velocity);
+        }
+        if (named.containsKey('globalPosition') && !named.containsKey('localPosition')) {
+          final globalPosition = D4.getRequiredNamedArg<dynamic>(named, 'globalPosition', 'LongPressEndDetails');
+          return $flutter_18.LongPressEndDetails(velocity: velocity, globalPosition: globalPosition);
+        }
+        if (!named.containsKey('globalPosition') && named.containsKey('localPosition')) {
+          final localPosition = D4.getRequiredNamedArg<dynamic>(named, 'localPosition', 'LongPressEndDetails');
+          return $flutter_18.LongPressEndDetails(velocity: velocity, localPosition: localPosition);
+        }
+        if (named.containsKey('globalPosition') && named.containsKey('localPosition')) {
+          final globalPosition = D4.getRequiredNamedArg<dynamic>(named, 'globalPosition', 'LongPressEndDetails');
+          final localPosition = D4.getRequiredNamedArg<dynamic>(named, 'localPosition', 'LongPressEndDetails');
+          return $flutter_18.LongPressEndDetails(velocity: velocity, globalPosition: globalPosition, localPosition: localPosition);
+        }
+        throw StateError('Unreachable: all named parameter combinations should be covered');
       },
     },
     getters: {
@@ -6558,7 +7673,7 @@ BridgedClass _createLongPressEndDetailsBridge() {
       },
     },
     constructorSignatures: {
-      '': 'const LongPressEndDetails({Offset globalPosition = Offset.zero, Offset? localPosition, Velocity velocity = Velocity.zero})',
+      '': 'const LongPressEndDetails({InvalidType globalPosition = Offset.zero, InvalidType localPosition, Velocity velocity = Velocity.zero})',
     },
     methodSignatures: {
       'debugFillProperties': 'void debugFillProperties(DiagnosticPropertiesBuilder properties)',
@@ -6567,8 +7682,8 @@ BridgedClass _createLongPressEndDetailsBridge() {
       'toDiagnosticsNode': 'DiagnosticsNode toDiagnosticsNode({String? name, DiagnosticsTreeStyle? style})',
     },
     getterSignatures: {
-      'globalPosition': 'Offset get globalPosition',
-      'localPosition': 'Offset get localPosition',
+      'globalPosition': 'InvalidType get globalPosition',
+      'localPosition': 'InvalidType get localPosition',
       'velocity': 'Velocity get velocity',
     },
   );
@@ -6588,7 +7703,7 @@ BridgedClass _createLongPressGestureRecognizerBridge() {
       '': (visitor, positional, named) {
         final duration = D4.getOptionalNamedArg<Duration?>(named, 'duration');
         final postAcceptSlopTolerance = D4.getNamedArgWithDefault<double?>(named, 'postAcceptSlopTolerance', null);
-        final supportedDevices = D4.coerceSetOrNull<PointerDeviceKind>(named['supportedDevices'], 'supportedDevices');
+        final supportedDevices = D4.coerceSetOrNull<dynamic>(named['supportedDevices'], 'supportedDevices');
         final debugOwner = D4.getOptionalNamedArg<Object?>(named, 'debugOwner');
         final allowedButtonsFilterRaw = named['allowedButtonsFilter'];
         return $flutter_18.LongPressGestureRecognizer(duration: duration, postAcceptSlopTolerance: postAcceptSlopTolerance, supportedDevices: supportedDevices, debugOwner: debugOwner, allowedButtonsFilter: allowedButtonsFilterRaw == null ? null : ((int p0) { return D4.callInterpreterCallback(visitor!, allowedButtonsFilterRaw, [p0]) as bool; }) as bool Function(int));
@@ -6633,7 +7748,7 @@ BridgedClass _createLongPressGestureRecognizerBridge() {
       'gestureSettings': (visitor, target, value) => 
         D4.validateTarget<$flutter_18.LongPressGestureRecognizer>(target, 'LongPressGestureRecognizer').gestureSettings = D4.extractBridgedArgOrNull<$flutter_16.DeviceGestureSettings>(value, 'gestureSettings'),
       'supportedDevices': (visitor, target, value) => 
-        D4.validateTarget<$flutter_18.LongPressGestureRecognizer>(target, 'LongPressGestureRecognizer').supportedDevices = value == null ? null : D4.coerceSet<PointerDeviceKind>(value, 'supportedDevices'),
+        D4.validateTarget<$flutter_18.LongPressGestureRecognizer>(target, 'LongPressGestureRecognizer').supportedDevices = value == null ? null : D4.coerceSet<dynamic>(value, 'supportedDevices'),
       'team': (visitor, target, value) => 
         D4.validateTarget<$flutter_18.LongPressGestureRecognizer>(target, 'LongPressGestureRecognizer').team = D4.extractBridgedArgOrNull<$flutter_30.GestureArenaTeam>(value, 'team'),
       'onLongPressDown': (visitor, target, value) {
@@ -6930,7 +8045,7 @@ BridgedClass _createLongPressGestureRecognizerBridge() {
       },
     },
     constructorSignatures: {
-      '': 'LongPressGestureRecognizer({Duration? duration, double? postAcceptSlopTolerance = null, Set<PointerDeviceKind>? supportedDevices, Object? debugOwner, AllowedButtonsFilter? allowedButtonsFilter})',
+      '': 'LongPressGestureRecognizer({Duration? duration, double? postAcceptSlopTolerance = null, Set<InvalidType>? supportedDevices, Object? debugOwner, AllowedButtonsFilter? allowedButtonsFilter})',
     },
     methodSignatures: {
       'acceptGesture': 'void acceptGesture(int pointer)',
@@ -6943,7 +8058,7 @@ BridgedClass _createLongPressGestureRecognizerBridge() {
       'isPointerAllowed': 'bool isPointerAllowed(PointerDownEvent event)',
       'handleNonAllowedPointerPanZoom': 'void handleNonAllowedPointerPanZoom(PointerPanZoomStartEvent event)',
       'isPointerPanZoomAllowed': 'bool isPointerPanZoomAllowed(PointerPanZoomStartEvent event)',
-      'getKindForPointer': 'PointerDeviceKind getKindForPointer(int pointer)',
+      'getKindForPointer': 'InvalidType getKindForPointer(int pointer)',
       'getButtonsForPointer': 'int getButtonsForPointer(int pointer)',
       'dispose': 'void dispose()',
       'invokeCallback': 'T? invokeCallback(String name, RecognizerCallback<T> callback, {String Function()? debugReport})',
@@ -6968,7 +8083,7 @@ BridgedClass _createLongPressGestureRecognizerBridge() {
     getterSignatures: {
       'debugOwner': 'Object? get debugOwner',
       'gestureSettings': 'DeviceGestureSettings? get gestureSettings',
-      'supportedDevices': 'Set<PointerDeviceKind>? get supportedDevices',
+      'supportedDevices': 'Set<InvalidType>? get supportedDevices',
       'allowedButtonsFilter': 'AllowedButtonsFilter get allowedButtonsFilter',
       'debugDescription': 'String get debugDescription',
       'team': 'GestureArenaTeam? get team',
@@ -7002,7 +8117,7 @@ BridgedClass _createLongPressGestureRecognizerBridge() {
     },
     setterSignatures: {
       'gestureSettings': 'set gestureSettings(DeviceGestureSettings? value)',
-      'supportedDevices': 'set supportedDevices(Set<PointerDeviceKind>? value)',
+      'supportedDevices': 'set supportedDevices(Set<InvalidType>? value)',
       'team': 'set team(GestureArenaTeam? value)',
       'onLongPressDown': 'set onLongPressDown(dynamic value)',
       'onLongPressCancel': 'set onLongPressCancel(dynamic value)',
@@ -7198,7 +8313,7 @@ BridgedClass _createGestureRecognizerBridge() {
       'gestureSettings': (visitor, target, value) => 
         D4.validateTarget<$flutter_25.GestureRecognizer>(target, 'GestureRecognizer').gestureSettings = D4.extractBridgedArgOrNull<$flutter_16.DeviceGestureSettings>(value, 'gestureSettings'),
       'supportedDevices': (visitor, target, value) => 
-        D4.validateTarget<$flutter_25.GestureRecognizer>(target, 'GestureRecognizer').supportedDevices = value == null ? null : D4.coerceSet<PointerDeviceKind>(value, 'supportedDevices'),
+        D4.validateTarget<$flutter_25.GestureRecognizer>(target, 'GestureRecognizer').supportedDevices = value == null ? null : D4.coerceSet<dynamic>(value, 'supportedDevices'),
     },
     methods: {
       'acceptGesture': (visitor, target, positional, named, typeArgs) {
@@ -7349,7 +8464,7 @@ BridgedClass _createGestureRecognizerBridge() {
       'isPointerAllowed': 'bool isPointerAllowed(PointerDownEvent event)',
       'handleNonAllowedPointerPanZoom': 'void handleNonAllowedPointerPanZoom(PointerPanZoomStartEvent event)',
       'isPointerPanZoomAllowed': 'bool isPointerPanZoomAllowed(PointerPanZoomStartEvent event)',
-      'getKindForPointer': 'PointerDeviceKind getKindForPointer(int pointer)',
+      'getKindForPointer': 'InvalidType getKindForPointer(int pointer)',
       'getButtonsForPointer': 'int getButtonsForPointer(int pointer)',
       'dispose': 'void dispose()',
       'invokeCallback': 'T? invokeCallback(String name, RecognizerCallback<T> callback, {String Function()? debugReport})',
@@ -7364,7 +8479,7 @@ BridgedClass _createGestureRecognizerBridge() {
     getterSignatures: {
       'debugOwner': 'Object? get debugOwner',
       'gestureSettings': 'DeviceGestureSettings? get gestureSettings',
-      'supportedDevices': 'Set<PointerDeviceKind>? get supportedDevices',
+      'supportedDevices': 'Set<InvalidType>? get supportedDevices',
       'allowedButtonsFilter': 'AllowedButtonsFilter get allowedButtonsFilter',
       'debugDescription': 'String get debugDescription',
     },
@@ -7400,7 +8515,7 @@ BridgedClass _createOneSequenceGestureRecognizerBridge() {
       'gestureSettings': (visitor, target, value) => 
         D4.validateTarget<$flutter_25.OneSequenceGestureRecognizer>(target, 'OneSequenceGestureRecognizer').gestureSettings = D4.extractBridgedArgOrNull<$flutter_16.DeviceGestureSettings>(value, 'gestureSettings'),
       'supportedDevices': (visitor, target, value) => 
-        D4.validateTarget<$flutter_25.OneSequenceGestureRecognizer>(target, 'OneSequenceGestureRecognizer').supportedDevices = value == null ? null : D4.coerceSet<PointerDeviceKind>(value, 'supportedDevices'),
+        D4.validateTarget<$flutter_25.OneSequenceGestureRecognizer>(target, 'OneSequenceGestureRecognizer').supportedDevices = value == null ? null : D4.coerceSet<dynamic>(value, 'supportedDevices'),
       'team': (visitor, target, value) => 
         D4.validateTarget<$flutter_25.OneSequenceGestureRecognizer>(target, 'OneSequenceGestureRecognizer').team = D4.extractBridgedArgOrNull<$flutter_30.GestureArenaTeam>(value, 'team'),
     },
@@ -7604,7 +8719,7 @@ BridgedClass _createOneSequenceGestureRecognizerBridge() {
       'isPointerAllowed': 'bool isPointerAllowed(PointerDownEvent event)',
       'handleNonAllowedPointerPanZoom': 'void handleNonAllowedPointerPanZoom(PointerPanZoomStartEvent event)',
       'isPointerPanZoomAllowed': 'bool isPointerPanZoomAllowed(PointerPanZoomStartEvent event)',
-      'getKindForPointer': 'PointerDeviceKind getKindForPointer(int pointer)',
+      'getKindForPointer': 'InvalidType getKindForPointer(int pointer)',
       'getButtonsForPointer': 'int getButtonsForPointer(int pointer)',
       'dispose': 'void dispose()',
       'invokeCallback': 'T? invokeCallback(String name, RecognizerCallback<T> callback, {String Function()? debugReport})',
@@ -7626,14 +8741,14 @@ BridgedClass _createOneSequenceGestureRecognizerBridge() {
     getterSignatures: {
       'debugOwner': 'Object? get debugOwner',
       'gestureSettings': 'DeviceGestureSettings? get gestureSettings',
-      'supportedDevices': 'Set<PointerDeviceKind>? get supportedDevices',
+      'supportedDevices': 'Set<InvalidType>? get supportedDevices',
       'allowedButtonsFilter': 'AllowedButtonsFilter get allowedButtonsFilter',
       'debugDescription': 'String get debugDescription',
       'team': 'GestureArenaTeam? get team',
     },
     setterSignatures: {
       'gestureSettings': 'set gestureSettings(DeviceGestureSettings? value)',
-      'supportedDevices': 'set supportedDevices(Set<PointerDeviceKind>? value)',
+      'supportedDevices': 'set supportedDevices(Set<InvalidType>? value)',
       'team': 'set team(GestureArenaTeam? value)',
     },
   );
@@ -7670,7 +8785,7 @@ BridgedClass _createPrimaryPointerGestureRecognizerBridge() {
       'gestureSettings': (visitor, target, value) => 
         D4.validateTarget<$flutter_25.PrimaryPointerGestureRecognizer>(target, 'PrimaryPointerGestureRecognizer').gestureSettings = D4.extractBridgedArgOrNull<$flutter_16.DeviceGestureSettings>(value, 'gestureSettings'),
       'supportedDevices': (visitor, target, value) => 
-        D4.validateTarget<$flutter_25.PrimaryPointerGestureRecognizer>(target, 'PrimaryPointerGestureRecognizer').supportedDevices = value == null ? null : D4.coerceSet<PointerDeviceKind>(value, 'supportedDevices'),
+        D4.validateTarget<$flutter_25.PrimaryPointerGestureRecognizer>(target, 'PrimaryPointerGestureRecognizer').supportedDevices = value == null ? null : D4.coerceSet<dynamic>(value, 'supportedDevices'),
       'team': (visitor, target, value) => 
         D4.validateTarget<$flutter_25.PrimaryPointerGestureRecognizer>(target, 'PrimaryPointerGestureRecognizer').team = D4.extractBridgedArgOrNull<$flutter_30.GestureArenaTeam>(value, 'team'),
     },
@@ -7893,7 +9008,7 @@ BridgedClass _createPrimaryPointerGestureRecognizerBridge() {
       'isPointerAllowed': 'bool isPointerAllowed(PointerDownEvent event)',
       'handleNonAllowedPointerPanZoom': 'void handleNonAllowedPointerPanZoom(PointerPanZoomStartEvent event)',
       'isPointerPanZoomAllowed': 'bool isPointerPanZoomAllowed(PointerPanZoomStartEvent event)',
-      'getKindForPointer': 'PointerDeviceKind getKindForPointer(int pointer)',
+      'getKindForPointer': 'InvalidType getKindForPointer(int pointer)',
       'getButtonsForPointer': 'int getButtonsForPointer(int pointer)',
       'dispose': 'void dispose()',
       'invokeCallback': 'T? invokeCallback(String name, RecognizerCallback<T> callback, {String Function()? debugReport})',
@@ -7918,7 +9033,7 @@ BridgedClass _createPrimaryPointerGestureRecognizerBridge() {
     getterSignatures: {
       'debugOwner': 'Object? get debugOwner',
       'gestureSettings': 'DeviceGestureSettings? get gestureSettings',
-      'supportedDevices': 'Set<PointerDeviceKind>? get supportedDevices',
+      'supportedDevices': 'Set<InvalidType>? get supportedDevices',
       'allowedButtonsFilter': 'AllowedButtonsFilter get allowedButtonsFilter',
       'debugDescription': 'String get debugDescription',
       'team': 'GestureArenaTeam? get team',
@@ -7931,7 +9046,7 @@ BridgedClass _createPrimaryPointerGestureRecognizerBridge() {
     },
     setterSignatures: {
       'gestureSettings': 'set gestureSettings(DeviceGestureSettings? value)',
-      'supportedDevices': 'set supportedDevices(Set<PointerDeviceKind>? value)',
+      'supportedDevices': 'set supportedDevices(Set<InvalidType>? value)',
       'team': 'set team(GestureArenaTeam? value)',
     },
   );
@@ -7948,8 +9063,8 @@ BridgedClass _createOffsetPairBridge() {
     isAssignable: (v) => v is $flutter_25.OffsetPair,
     constructors: {
       '': (visitor, positional, named) {
-        final local = D4.getRequiredNamedArg<Offset>(named, 'local', 'OffsetPair');
-        final global = D4.getRequiredNamedArg<Offset>(named, 'global', 'OffsetPair');
+        final local = D4.getRequiredNamedArg<dynamic>(named, 'local', 'OffsetPair');
+        final global = D4.getRequiredNamedArg<dynamic>(named, 'global', 'OffsetPair');
         return $flutter_25.OffsetPair(local: local, global: global);
       },
       'fromEventPosition': (visitor, positional, named) {
@@ -7987,7 +9102,7 @@ BridgedClass _createOffsetPairBridge() {
       'zero': (visitor) => $flutter_25.OffsetPair.zero,
     },
     constructorSignatures: {
-      '': 'const OffsetPair({required Offset local, required Offset global})',
+      '': 'const OffsetPair({required InvalidType local, required InvalidType global})',
       'fromEventPosition': 'OffsetPair.fromEventPosition(PointerEvent event)',
       'fromEventDelta': 'OffsetPair.fromEventDelta(PointerEvent event)',
     },
@@ -7995,8 +9110,8 @@ BridgedClass _createOffsetPairBridge() {
       'toString': 'String toString()',
     },
     getterSignatures: {
-      'local': 'Offset get local',
-      'global': 'Offset get global',
+      'local': 'InvalidType get local',
+      'global': 'InvalidType get global',
     },
     staticGetterSignatures: {
       'zero': 'OffsetPair get zero',
@@ -8043,7 +9158,7 @@ BridgedClass _createDragGestureRecognizerBridge() {
       'gestureSettings': (visitor, target, value) => 
         D4.validateTarget<$flutter_20.DragGestureRecognizer>(target, 'DragGestureRecognizer').gestureSettings = D4.extractBridgedArgOrNull<$flutter_16.DeviceGestureSettings>(value, 'gestureSettings'),
       'supportedDevices': (visitor, target, value) => 
-        D4.validateTarget<$flutter_20.DragGestureRecognizer>(target, 'DragGestureRecognizer').supportedDevices = value == null ? null : D4.coerceSet<PointerDeviceKind>(value, 'supportedDevices'),
+        D4.validateTarget<$flutter_20.DragGestureRecognizer>(target, 'DragGestureRecognizer').supportedDevices = value == null ? null : D4.coerceSet<dynamic>(value, 'supportedDevices'),
       'team': (visitor, target, value) => 
         D4.validateTarget<$flutter_20.DragGestureRecognizer>(target, 'DragGestureRecognizer').team = D4.extractBridgedArgOrNull<$flutter_30.GestureArenaTeam>(value, 'team'),
       'dragStartBehavior': (visitor, target, value) => 
@@ -8275,20 +9390,20 @@ BridgedClass _createDragGestureRecognizerBridge() {
         final t = D4.validateTarget<$flutter_20.DragGestureRecognizer>(target, 'DragGestureRecognizer');
         D4.requireMinArgs(positional, 2, 'isFlingGesture');
         final estimate = D4.getRequiredArg<$flutter_31.VelocityEstimate>(positional, 0, 'estimate', 'isFlingGesture');
-        final kind = D4.getRequiredArg<PointerDeviceKind>(positional, 1, 'kind', 'isFlingGesture');
+        final kind = D4.getRequiredArg<dynamic>(positional, 1, 'kind', 'isFlingGesture');
         return t.isFlingGesture(estimate, kind);
       },
       'considerFling': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_20.DragGestureRecognizer>(target, 'DragGestureRecognizer');
         D4.requireMinArgs(positional, 2, 'considerFling');
         final estimate = D4.getRequiredArg<$flutter_31.VelocityEstimate>(positional, 0, 'estimate', 'considerFling');
-        final kind = D4.getRequiredArg<PointerDeviceKind>(positional, 1, 'kind', 'considerFling');
+        final kind = D4.getRequiredArg<dynamic>(positional, 1, 'kind', 'considerFling');
         return t.considerFling(estimate, kind);
       },
       'hasSufficientGlobalDistanceToAccept': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_20.DragGestureRecognizer>(target, 'DragGestureRecognizer');
         D4.requireMinArgs(positional, 2, 'hasSufficientGlobalDistanceToAccept');
-        final pointerDeviceKind = D4.getRequiredArg<PointerDeviceKind>(positional, 0, 'pointerDeviceKind', 'hasSufficientGlobalDistanceToAccept');
+        final pointerDeviceKind = D4.getRequiredArg<dynamic>(positional, 0, 'pointerDeviceKind', 'hasSufficientGlobalDistanceToAccept');
         final deviceTouchSlop = D4.getRequiredArg<double?>(positional, 1, 'deviceTouchSlop', 'hasSufficientGlobalDistanceToAccept');
         return t.hasSufficientGlobalDistanceToAccept(pointerDeviceKind, deviceTouchSlop);
       },
@@ -8304,7 +9419,7 @@ BridgedClass _createDragGestureRecognizerBridge() {
       'isPointerAllowed': 'bool isPointerAllowed(PointerEvent event)',
       'handleNonAllowedPointerPanZoom': 'void handleNonAllowedPointerPanZoom(PointerPanZoomStartEvent event)',
       'isPointerPanZoomAllowed': 'bool isPointerPanZoomAllowed(PointerPanZoomStartEvent event)',
-      'getKindForPointer': 'PointerDeviceKind getKindForPointer(int pointer)',
+      'getKindForPointer': 'InvalidType getKindForPointer(int pointer)',
       'getButtonsForPointer': 'int getButtonsForPointer(int pointer)',
       'dispose': 'void dispose()',
       'invokeCallback': 'T? invokeCallback(String name, RecognizerCallback<T> callback, {String Function()? debugReport})',
@@ -8322,14 +9437,14 @@ BridgedClass _createDragGestureRecognizerBridge() {
       'startTrackingPointer': 'void startTrackingPointer(int pointer, [Matrix4? transform])',
       'stopTrackingPointer': 'void stopTrackingPointer(int pointer)',
       'stopTrackingIfPointerNoLongerDown': 'void stopTrackingIfPointerNoLongerDown(PointerEvent event)',
-      'isFlingGesture': 'bool isFlingGesture(VelocityEstimate estimate, PointerDeviceKind kind)',
-      'considerFling': 'DragEndDetails? considerFling(VelocityEstimate estimate, PointerDeviceKind kind)',
-      'hasSufficientGlobalDistanceToAccept': 'bool hasSufficientGlobalDistanceToAccept(PointerDeviceKind pointerDeviceKind, double? deviceTouchSlop)',
+      'isFlingGesture': 'bool isFlingGesture(VelocityEstimate estimate, InvalidType kind)',
+      'considerFling': 'DragEndDetails? considerFling(VelocityEstimate estimate, InvalidType kind)',
+      'hasSufficientGlobalDistanceToAccept': 'bool hasSufficientGlobalDistanceToAccept(InvalidType pointerDeviceKind, double? deviceTouchSlop)',
     },
     getterSignatures: {
       'debugOwner': 'Object? get debugOwner',
       'gestureSettings': 'DeviceGestureSettings? get gestureSettings',
-      'supportedDevices': 'Set<PointerDeviceKind>? get supportedDevices',
+      'supportedDevices': 'Set<InvalidType>? get supportedDevices',
       'allowedButtonsFilter': 'AllowedButtonsFilter get allowedButtonsFilter',
       'debugDescription': 'String get debugDescription',
       'team': 'GestureArenaTeam? get team',
@@ -8351,7 +9466,7 @@ BridgedClass _createDragGestureRecognizerBridge() {
     },
     setterSignatures: {
       'gestureSettings': 'set gestureSettings(DeviceGestureSettings? value)',
-      'supportedDevices': 'set supportedDevices(Set<PointerDeviceKind>? value)',
+      'supportedDevices': 'set supportedDevices(Set<InvalidType>? value)',
       'team': 'set team(GestureArenaTeam? value)',
       'dragStartBehavior': 'set dragStartBehavior(dynamic value)',
       'multitouchDragStrategy': 'set multitouchDragStrategy(dynamic value)',
@@ -8382,7 +9497,7 @@ BridgedClass _createVerticalDragGestureRecognizerBridge() {
     constructors: {
       '': (visitor, positional, named) {
         final debugOwner = D4.getOptionalNamedArg<Object?>(named, 'debugOwner');
-        final supportedDevices = D4.coerceSetOrNull<PointerDeviceKind>(named['supportedDevices'], 'supportedDevices');
+        final supportedDevices = D4.coerceSetOrNull<dynamic>(named['supportedDevices'], 'supportedDevices');
         if (!named.containsKey('allowedButtonsFilter')) {
           return $flutter_20.VerticalDragGestureRecognizer(debugOwner: debugOwner, supportedDevices: supportedDevices);
         }
@@ -8421,7 +9536,7 @@ BridgedClass _createVerticalDragGestureRecognizerBridge() {
       'gestureSettings': (visitor, target, value) => 
         D4.validateTarget<$flutter_20.VerticalDragGestureRecognizer>(target, 'VerticalDragGestureRecognizer').gestureSettings = D4.extractBridgedArgOrNull<$flutter_16.DeviceGestureSettings>(value, 'gestureSettings'),
       'supportedDevices': (visitor, target, value) => 
-        D4.validateTarget<$flutter_20.VerticalDragGestureRecognizer>(target, 'VerticalDragGestureRecognizer').supportedDevices = value == null ? null : D4.coerceSet<PointerDeviceKind>(value, 'supportedDevices'),
+        D4.validateTarget<$flutter_20.VerticalDragGestureRecognizer>(target, 'VerticalDragGestureRecognizer').supportedDevices = value == null ? null : D4.coerceSet<dynamic>(value, 'supportedDevices'),
       'team': (visitor, target, value) => 
         D4.validateTarget<$flutter_20.VerticalDragGestureRecognizer>(target, 'VerticalDragGestureRecognizer').team = D4.extractBridgedArgOrNull<$flutter_30.GestureArenaTeam>(value, 'team'),
       'dragStartBehavior': (visitor, target, value) => 
@@ -8653,26 +9768,26 @@ BridgedClass _createVerticalDragGestureRecognizerBridge() {
         final t = D4.validateTarget<$flutter_20.VerticalDragGestureRecognizer>(target, 'VerticalDragGestureRecognizer');
         D4.requireMinArgs(positional, 2, 'isFlingGesture');
         final estimate = D4.getRequiredArg<$flutter_31.VelocityEstimate>(positional, 0, 'estimate', 'isFlingGesture');
-        final kind = D4.getRequiredArg<PointerDeviceKind>(positional, 1, 'kind', 'isFlingGesture');
+        final kind = D4.getRequiredArg<dynamic>(positional, 1, 'kind', 'isFlingGesture');
         return t.isFlingGesture(estimate, kind);
       },
       'considerFling': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_20.VerticalDragGestureRecognizer>(target, 'VerticalDragGestureRecognizer');
         D4.requireMinArgs(positional, 2, 'considerFling');
         final estimate = D4.getRequiredArg<$flutter_31.VelocityEstimate>(positional, 0, 'estimate', 'considerFling');
-        final kind = D4.getRequiredArg<PointerDeviceKind>(positional, 1, 'kind', 'considerFling');
+        final kind = D4.getRequiredArg<dynamic>(positional, 1, 'kind', 'considerFling');
         return t.considerFling(estimate, kind);
       },
       'hasSufficientGlobalDistanceToAccept': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_20.VerticalDragGestureRecognizer>(target, 'VerticalDragGestureRecognizer');
         D4.requireMinArgs(positional, 2, 'hasSufficientGlobalDistanceToAccept');
-        final pointerDeviceKind = D4.getRequiredArg<PointerDeviceKind>(positional, 0, 'pointerDeviceKind', 'hasSufficientGlobalDistanceToAccept');
+        final pointerDeviceKind = D4.getRequiredArg<dynamic>(positional, 0, 'pointerDeviceKind', 'hasSufficientGlobalDistanceToAccept');
         final deviceTouchSlop = D4.getRequiredArg<double?>(positional, 1, 'deviceTouchSlop', 'hasSufficientGlobalDistanceToAccept');
         return t.hasSufficientGlobalDistanceToAccept(pointerDeviceKind, deviceTouchSlop);
       },
     },
     constructorSignatures: {
-      '': 'VerticalDragGestureRecognizer({Object? debugOwner, Set<PointerDeviceKind>? supportedDevices, AllowedButtonsFilter allowedButtonsFilter = _defaultButtonAcceptBehavior})',
+      '': 'VerticalDragGestureRecognizer({Object? debugOwner, Set<InvalidType>? supportedDevices, AllowedButtonsFilter allowedButtonsFilter = _defaultButtonAcceptBehavior})',
     },
     methodSignatures: {
       'acceptGesture': 'void acceptGesture(int pointer)',
@@ -8685,7 +9800,7 @@ BridgedClass _createVerticalDragGestureRecognizerBridge() {
       'isPointerAllowed': 'bool isPointerAllowed(PointerEvent event)',
       'handleNonAllowedPointerPanZoom': 'void handleNonAllowedPointerPanZoom(PointerPanZoomStartEvent event)',
       'isPointerPanZoomAllowed': 'bool isPointerPanZoomAllowed(PointerPanZoomStartEvent event)',
-      'getKindForPointer': 'PointerDeviceKind getKindForPointer(int pointer)',
+      'getKindForPointer': 'InvalidType getKindForPointer(int pointer)',
       'getButtonsForPointer': 'int getButtonsForPointer(int pointer)',
       'dispose': 'void dispose()',
       'invokeCallback': 'T? invokeCallback(String name, RecognizerCallback<T> callback, {String Function()? debugReport})',
@@ -8703,14 +9818,14 @@ BridgedClass _createVerticalDragGestureRecognizerBridge() {
       'startTrackingPointer': 'void startTrackingPointer(int pointer, [Matrix4? transform])',
       'stopTrackingPointer': 'void stopTrackingPointer(int pointer)',
       'stopTrackingIfPointerNoLongerDown': 'void stopTrackingIfPointerNoLongerDown(PointerEvent event)',
-      'isFlingGesture': 'bool isFlingGesture(VelocityEstimate estimate, PointerDeviceKind kind)',
-      'considerFling': 'DragEndDetails? considerFling(VelocityEstimate estimate, PointerDeviceKind kind)',
-      'hasSufficientGlobalDistanceToAccept': 'bool hasSufficientGlobalDistanceToAccept(PointerDeviceKind pointerDeviceKind, double? deviceTouchSlop)',
+      'isFlingGesture': 'bool isFlingGesture(VelocityEstimate estimate, InvalidType kind)',
+      'considerFling': 'DragEndDetails? considerFling(VelocityEstimate estimate, InvalidType kind)',
+      'hasSufficientGlobalDistanceToAccept': 'bool hasSufficientGlobalDistanceToAccept(InvalidType pointerDeviceKind, double? deviceTouchSlop)',
     },
     getterSignatures: {
       'debugOwner': 'Object? get debugOwner',
       'gestureSettings': 'DeviceGestureSettings? get gestureSettings',
-      'supportedDevices': 'Set<PointerDeviceKind>? get supportedDevices',
+      'supportedDevices': 'Set<InvalidType>? get supportedDevices',
       'allowedButtonsFilter': 'AllowedButtonsFilter get allowedButtonsFilter',
       'debugDescription': 'String get debugDescription',
       'team': 'GestureArenaTeam? get team',
@@ -8732,7 +9847,7 @@ BridgedClass _createVerticalDragGestureRecognizerBridge() {
     },
     setterSignatures: {
       'gestureSettings': 'set gestureSettings(DeviceGestureSettings? value)',
-      'supportedDevices': 'set supportedDevices(Set<PointerDeviceKind>? value)',
+      'supportedDevices': 'set supportedDevices(Set<InvalidType>? value)',
       'team': 'set team(GestureArenaTeam? value)',
       'dragStartBehavior': 'set dragStartBehavior(DragStartBehavior value)',
       'multitouchDragStrategy': 'set multitouchDragStrategy(MultitouchDragStrategy value)',
@@ -8763,7 +9878,7 @@ BridgedClass _createHorizontalDragGestureRecognizerBridge() {
     constructors: {
       '': (visitor, positional, named) {
         final debugOwner = D4.getOptionalNamedArg<Object?>(named, 'debugOwner');
-        final supportedDevices = D4.coerceSetOrNull<PointerDeviceKind>(named['supportedDevices'], 'supportedDevices');
+        final supportedDevices = D4.coerceSetOrNull<dynamic>(named['supportedDevices'], 'supportedDevices');
         if (!named.containsKey('allowedButtonsFilter')) {
           return $flutter_20.HorizontalDragGestureRecognizer(debugOwner: debugOwner, supportedDevices: supportedDevices);
         }
@@ -8802,7 +9917,7 @@ BridgedClass _createHorizontalDragGestureRecognizerBridge() {
       'gestureSettings': (visitor, target, value) => 
         D4.validateTarget<$flutter_20.HorizontalDragGestureRecognizer>(target, 'HorizontalDragGestureRecognizer').gestureSettings = D4.extractBridgedArgOrNull<$flutter_16.DeviceGestureSettings>(value, 'gestureSettings'),
       'supportedDevices': (visitor, target, value) => 
-        D4.validateTarget<$flutter_20.HorizontalDragGestureRecognizer>(target, 'HorizontalDragGestureRecognizer').supportedDevices = value == null ? null : D4.coerceSet<PointerDeviceKind>(value, 'supportedDevices'),
+        D4.validateTarget<$flutter_20.HorizontalDragGestureRecognizer>(target, 'HorizontalDragGestureRecognizer').supportedDevices = value == null ? null : D4.coerceSet<dynamic>(value, 'supportedDevices'),
       'team': (visitor, target, value) => 
         D4.validateTarget<$flutter_20.HorizontalDragGestureRecognizer>(target, 'HorizontalDragGestureRecognizer').team = D4.extractBridgedArgOrNull<$flutter_30.GestureArenaTeam>(value, 'team'),
       'dragStartBehavior': (visitor, target, value) => 
@@ -9034,26 +10149,26 @@ BridgedClass _createHorizontalDragGestureRecognizerBridge() {
         final t = D4.validateTarget<$flutter_20.HorizontalDragGestureRecognizer>(target, 'HorizontalDragGestureRecognizer');
         D4.requireMinArgs(positional, 2, 'isFlingGesture');
         final estimate = D4.getRequiredArg<$flutter_31.VelocityEstimate>(positional, 0, 'estimate', 'isFlingGesture');
-        final kind = D4.getRequiredArg<PointerDeviceKind>(positional, 1, 'kind', 'isFlingGesture');
+        final kind = D4.getRequiredArg<dynamic>(positional, 1, 'kind', 'isFlingGesture');
         return t.isFlingGesture(estimate, kind);
       },
       'considerFling': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_20.HorizontalDragGestureRecognizer>(target, 'HorizontalDragGestureRecognizer');
         D4.requireMinArgs(positional, 2, 'considerFling');
         final estimate = D4.getRequiredArg<$flutter_31.VelocityEstimate>(positional, 0, 'estimate', 'considerFling');
-        final kind = D4.getRequiredArg<PointerDeviceKind>(positional, 1, 'kind', 'considerFling');
+        final kind = D4.getRequiredArg<dynamic>(positional, 1, 'kind', 'considerFling');
         return t.considerFling(estimate, kind);
       },
       'hasSufficientGlobalDistanceToAccept': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_20.HorizontalDragGestureRecognizer>(target, 'HorizontalDragGestureRecognizer');
         D4.requireMinArgs(positional, 2, 'hasSufficientGlobalDistanceToAccept');
-        final pointerDeviceKind = D4.getRequiredArg<PointerDeviceKind>(positional, 0, 'pointerDeviceKind', 'hasSufficientGlobalDistanceToAccept');
+        final pointerDeviceKind = D4.getRequiredArg<dynamic>(positional, 0, 'pointerDeviceKind', 'hasSufficientGlobalDistanceToAccept');
         final deviceTouchSlop = D4.getRequiredArg<double?>(positional, 1, 'deviceTouchSlop', 'hasSufficientGlobalDistanceToAccept');
         return t.hasSufficientGlobalDistanceToAccept(pointerDeviceKind, deviceTouchSlop);
       },
     },
     constructorSignatures: {
-      '': 'HorizontalDragGestureRecognizer({Object? debugOwner, Set<PointerDeviceKind>? supportedDevices, AllowedButtonsFilter allowedButtonsFilter = _defaultButtonAcceptBehavior})',
+      '': 'HorizontalDragGestureRecognizer({Object? debugOwner, Set<InvalidType>? supportedDevices, AllowedButtonsFilter allowedButtonsFilter = _defaultButtonAcceptBehavior})',
     },
     methodSignatures: {
       'acceptGesture': 'void acceptGesture(int pointer)',
@@ -9066,7 +10181,7 @@ BridgedClass _createHorizontalDragGestureRecognizerBridge() {
       'isPointerAllowed': 'bool isPointerAllowed(PointerEvent event)',
       'handleNonAllowedPointerPanZoom': 'void handleNonAllowedPointerPanZoom(PointerPanZoomStartEvent event)',
       'isPointerPanZoomAllowed': 'bool isPointerPanZoomAllowed(PointerPanZoomStartEvent event)',
-      'getKindForPointer': 'PointerDeviceKind getKindForPointer(int pointer)',
+      'getKindForPointer': 'InvalidType getKindForPointer(int pointer)',
       'getButtonsForPointer': 'int getButtonsForPointer(int pointer)',
       'dispose': 'void dispose()',
       'invokeCallback': 'T? invokeCallback(String name, RecognizerCallback<T> callback, {String Function()? debugReport})',
@@ -9084,14 +10199,14 @@ BridgedClass _createHorizontalDragGestureRecognizerBridge() {
       'startTrackingPointer': 'void startTrackingPointer(int pointer, [Matrix4? transform])',
       'stopTrackingPointer': 'void stopTrackingPointer(int pointer)',
       'stopTrackingIfPointerNoLongerDown': 'void stopTrackingIfPointerNoLongerDown(PointerEvent event)',
-      'isFlingGesture': 'bool isFlingGesture(VelocityEstimate estimate, PointerDeviceKind kind)',
-      'considerFling': 'DragEndDetails? considerFling(VelocityEstimate estimate, PointerDeviceKind kind)',
-      'hasSufficientGlobalDistanceToAccept': 'bool hasSufficientGlobalDistanceToAccept(PointerDeviceKind pointerDeviceKind, double? deviceTouchSlop)',
+      'isFlingGesture': 'bool isFlingGesture(VelocityEstimate estimate, InvalidType kind)',
+      'considerFling': 'DragEndDetails? considerFling(VelocityEstimate estimate, InvalidType kind)',
+      'hasSufficientGlobalDistanceToAccept': 'bool hasSufficientGlobalDistanceToAccept(InvalidType pointerDeviceKind, double? deviceTouchSlop)',
     },
     getterSignatures: {
       'debugOwner': 'Object? get debugOwner',
       'gestureSettings': 'DeviceGestureSettings? get gestureSettings',
-      'supportedDevices': 'Set<PointerDeviceKind>? get supportedDevices',
+      'supportedDevices': 'Set<InvalidType>? get supportedDevices',
       'allowedButtonsFilter': 'AllowedButtonsFilter get allowedButtonsFilter',
       'debugDescription': 'String get debugDescription',
       'team': 'GestureArenaTeam? get team',
@@ -9113,7 +10228,7 @@ BridgedClass _createHorizontalDragGestureRecognizerBridge() {
     },
     setterSignatures: {
       'gestureSettings': 'set gestureSettings(DeviceGestureSettings? value)',
-      'supportedDevices': 'set supportedDevices(Set<PointerDeviceKind>? value)',
+      'supportedDevices': 'set supportedDevices(Set<InvalidType>? value)',
       'team': 'set team(GestureArenaTeam? value)',
       'dragStartBehavior': 'set dragStartBehavior(DragStartBehavior value)',
       'multitouchDragStrategy': 'set multitouchDragStrategy(MultitouchDragStrategy value)',
@@ -9144,7 +10259,7 @@ BridgedClass _createPanGestureRecognizerBridge() {
     constructors: {
       '': (visitor, positional, named) {
         final debugOwner = D4.getOptionalNamedArg<Object?>(named, 'debugOwner');
-        final supportedDevices = D4.coerceSetOrNull<PointerDeviceKind>(named['supportedDevices'], 'supportedDevices');
+        final supportedDevices = D4.coerceSetOrNull<dynamic>(named['supportedDevices'], 'supportedDevices');
         if (!named.containsKey('allowedButtonsFilter')) {
           return $flutter_20.PanGestureRecognizer(debugOwner: debugOwner, supportedDevices: supportedDevices);
         }
@@ -9183,7 +10298,7 @@ BridgedClass _createPanGestureRecognizerBridge() {
       'gestureSettings': (visitor, target, value) => 
         D4.validateTarget<$flutter_20.PanGestureRecognizer>(target, 'PanGestureRecognizer').gestureSettings = D4.extractBridgedArgOrNull<$flutter_16.DeviceGestureSettings>(value, 'gestureSettings'),
       'supportedDevices': (visitor, target, value) => 
-        D4.validateTarget<$flutter_20.PanGestureRecognizer>(target, 'PanGestureRecognizer').supportedDevices = value == null ? null : D4.coerceSet<PointerDeviceKind>(value, 'supportedDevices'),
+        D4.validateTarget<$flutter_20.PanGestureRecognizer>(target, 'PanGestureRecognizer').supportedDevices = value == null ? null : D4.coerceSet<dynamic>(value, 'supportedDevices'),
       'team': (visitor, target, value) => 
         D4.validateTarget<$flutter_20.PanGestureRecognizer>(target, 'PanGestureRecognizer').team = D4.extractBridgedArgOrNull<$flutter_30.GestureArenaTeam>(value, 'team'),
       'dragStartBehavior': (visitor, target, value) => 
@@ -9415,26 +10530,26 @@ BridgedClass _createPanGestureRecognizerBridge() {
         final t = D4.validateTarget<$flutter_20.PanGestureRecognizer>(target, 'PanGestureRecognizer');
         D4.requireMinArgs(positional, 2, 'isFlingGesture');
         final estimate = D4.getRequiredArg<$flutter_31.VelocityEstimate>(positional, 0, 'estimate', 'isFlingGesture');
-        final kind = D4.getRequiredArg<PointerDeviceKind>(positional, 1, 'kind', 'isFlingGesture');
+        final kind = D4.getRequiredArg<dynamic>(positional, 1, 'kind', 'isFlingGesture');
         return t.isFlingGesture(estimate, kind);
       },
       'considerFling': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_20.PanGestureRecognizer>(target, 'PanGestureRecognizer');
         D4.requireMinArgs(positional, 2, 'considerFling');
         final estimate = D4.getRequiredArg<$flutter_31.VelocityEstimate>(positional, 0, 'estimate', 'considerFling');
-        final kind = D4.getRequiredArg<PointerDeviceKind>(positional, 1, 'kind', 'considerFling');
+        final kind = D4.getRequiredArg<dynamic>(positional, 1, 'kind', 'considerFling');
         return t.considerFling(estimate, kind);
       },
       'hasSufficientGlobalDistanceToAccept': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_20.PanGestureRecognizer>(target, 'PanGestureRecognizer');
         D4.requireMinArgs(positional, 2, 'hasSufficientGlobalDistanceToAccept');
-        final pointerDeviceKind = D4.getRequiredArg<PointerDeviceKind>(positional, 0, 'pointerDeviceKind', 'hasSufficientGlobalDistanceToAccept');
+        final pointerDeviceKind = D4.getRequiredArg<dynamic>(positional, 0, 'pointerDeviceKind', 'hasSufficientGlobalDistanceToAccept');
         final deviceTouchSlop = D4.getRequiredArg<double?>(positional, 1, 'deviceTouchSlop', 'hasSufficientGlobalDistanceToAccept');
         return t.hasSufficientGlobalDistanceToAccept(pointerDeviceKind, deviceTouchSlop);
       },
     },
     constructorSignatures: {
-      '': 'PanGestureRecognizer({Object? debugOwner, Set<PointerDeviceKind>? supportedDevices, AllowedButtonsFilter allowedButtonsFilter = _defaultButtonAcceptBehavior})',
+      '': 'PanGestureRecognizer({Object? debugOwner, Set<InvalidType>? supportedDevices, AllowedButtonsFilter allowedButtonsFilter = _defaultButtonAcceptBehavior})',
     },
     methodSignatures: {
       'acceptGesture': 'void acceptGesture(int pointer)',
@@ -9447,7 +10562,7 @@ BridgedClass _createPanGestureRecognizerBridge() {
       'isPointerAllowed': 'bool isPointerAllowed(PointerEvent event)',
       'handleNonAllowedPointerPanZoom': 'void handleNonAllowedPointerPanZoom(PointerPanZoomStartEvent event)',
       'isPointerPanZoomAllowed': 'bool isPointerPanZoomAllowed(PointerPanZoomStartEvent event)',
-      'getKindForPointer': 'PointerDeviceKind getKindForPointer(int pointer)',
+      'getKindForPointer': 'InvalidType getKindForPointer(int pointer)',
       'getButtonsForPointer': 'int getButtonsForPointer(int pointer)',
       'dispose': 'void dispose()',
       'invokeCallback': 'T? invokeCallback(String name, RecognizerCallback<T> callback, {String Function()? debugReport})',
@@ -9465,14 +10580,14 @@ BridgedClass _createPanGestureRecognizerBridge() {
       'startTrackingPointer': 'void startTrackingPointer(int pointer, [Matrix4? transform])',
       'stopTrackingPointer': 'void stopTrackingPointer(int pointer)',
       'stopTrackingIfPointerNoLongerDown': 'void stopTrackingIfPointerNoLongerDown(PointerEvent event)',
-      'isFlingGesture': 'bool isFlingGesture(VelocityEstimate estimate, PointerDeviceKind kind)',
-      'considerFling': 'DragEndDetails? considerFling(VelocityEstimate estimate, PointerDeviceKind kind)',
-      'hasSufficientGlobalDistanceToAccept': 'bool hasSufficientGlobalDistanceToAccept(PointerDeviceKind pointerDeviceKind, double? deviceTouchSlop)',
+      'isFlingGesture': 'bool isFlingGesture(VelocityEstimate estimate, InvalidType kind)',
+      'considerFling': 'DragEndDetails? considerFling(VelocityEstimate estimate, InvalidType kind)',
+      'hasSufficientGlobalDistanceToAccept': 'bool hasSufficientGlobalDistanceToAccept(InvalidType pointerDeviceKind, double? deviceTouchSlop)',
     },
     getterSignatures: {
       'debugOwner': 'Object? get debugOwner',
       'gestureSettings': 'DeviceGestureSettings? get gestureSettings',
-      'supportedDevices': 'Set<PointerDeviceKind>? get supportedDevices',
+      'supportedDevices': 'Set<InvalidType>? get supportedDevices',
       'allowedButtonsFilter': 'AllowedButtonsFilter get allowedButtonsFilter',
       'debugDescription': 'String get debugDescription',
       'team': 'GestureArenaTeam? get team',
@@ -9494,7 +10609,7 @@ BridgedClass _createPanGestureRecognizerBridge() {
     },
     setterSignatures: {
       'gestureSettings': 'set gestureSettings(DeviceGestureSettings? value)',
-      'supportedDevices': 'set supportedDevices(Set<PointerDeviceKind>? value)',
+      'supportedDevices': 'set supportedDevices(Set<InvalidType>? value)',
       'team': 'set team(GestureArenaTeam? value)',
       'dragStartBehavior': 'set dragStartBehavior(DragStartBehavior value)',
       'multitouchDragStrategy': 'set multitouchDragStrategy(MultitouchDragStrategy value)',
@@ -9550,7 +10665,7 @@ BridgedClass _createMultiDragPointerStateBridge() {
           throw ArgumentError('accepted: Missing required argument "starter" at position 0');
         }
         final starterRaw = positional[0];
-        t.accepted(((Offset p0) { return D4.extractBridgedArg<$flutter_10.Drag?>(D4.callInterpreterCallback(visitor!, starterRaw, [p0]), 'callback', visitor) as $flutter_10.Drag?; }) as $flutter_10.Drag? Function(Offset));
+        t.accepted(((dynamic p0) { return D4.extractBridgedArg<$flutter_10.Drag?>(D4.callInterpreterCallback(visitor!, starterRaw, [p0]), 'callback', visitor) as $flutter_10.Drag?; }) as $flutter_10.Drag? Function(dynamic));
         return null;
       },
       'rejected': (visitor, target, positional, named, typeArgs) {
@@ -9573,9 +10688,9 @@ BridgedClass _createMultiDragPointerStateBridge() {
     },
     getterSignatures: {
       'gestureSettings': 'DeviceGestureSettings? get gestureSettings',
-      'initialPosition': 'Offset get initialPosition',
-      'kind': 'PointerDeviceKind get kind',
-      'pendingDelta': 'Offset? get pendingDelta',
+      'initialPosition': 'InvalidType get initialPosition',
+      'kind': 'InvalidType get kind',
+      'pendingDelta': 'InvalidType get pendingDelta',
     },
   );
 }
@@ -9605,10 +10720,10 @@ BridgedClass _createMultiDragGestureRecognizerBridge() {
       'gestureSettings': (visitor, target, value) => 
         D4.validateTarget<$flutter_21.MultiDragGestureRecognizer>(target, 'MultiDragGestureRecognizer').gestureSettings = D4.extractBridgedArgOrNull<$flutter_16.DeviceGestureSettings>(value, 'gestureSettings'),
       'supportedDevices': (visitor, target, value) => 
-        D4.validateTarget<$flutter_21.MultiDragGestureRecognizer>(target, 'MultiDragGestureRecognizer').supportedDevices = value == null ? null : D4.coerceSet<PointerDeviceKind>(value, 'supportedDevices'),
+        D4.validateTarget<$flutter_21.MultiDragGestureRecognizer>(target, 'MultiDragGestureRecognizer').supportedDevices = value == null ? null : D4.coerceSet<dynamic>(value, 'supportedDevices'),
       'onStart': (visitor, target, value) {
         final onStartRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onStart');
-        D4.validateTarget<$flutter_21.MultiDragGestureRecognizer>(target, 'MultiDragGestureRecognizer').onStart = onStartRaw == null ? null : ((Offset p0) { return D4.extractBridgedArg<$flutter_10.Drag?>(D4.callInterpreterCallback(visitor!, onStartRaw, [p0]), 'callback', visitor) as $flutter_10.Drag?; }) as $flutter_10.Drag? Function(Offset);
+        D4.validateTarget<$flutter_21.MultiDragGestureRecognizer>(target, 'MultiDragGestureRecognizer').onStart = onStartRaw == null ? null : ((dynamic p0) { return D4.extractBridgedArg<$flutter_10.Drag?>(D4.callInterpreterCallback(visitor!, onStartRaw, [p0]), 'callback', visitor) as $flutter_10.Drag?; }) as $flutter_10.Drag? Function(dynamic);
       },
     },
     methods: {
@@ -9766,7 +10881,7 @@ BridgedClass _createMultiDragGestureRecognizerBridge() {
       'isPointerAllowed': 'bool isPointerAllowed(PointerDownEvent event)',
       'handleNonAllowedPointerPanZoom': 'void handleNonAllowedPointerPanZoom(PointerPanZoomStartEvent event)',
       'isPointerPanZoomAllowed': 'bool isPointerPanZoomAllowed(PointerPanZoomStartEvent event)',
-      'getKindForPointer': 'PointerDeviceKind getKindForPointer(int pointer)',
+      'getKindForPointer': 'InvalidType getKindForPointer(int pointer)',
       'getButtonsForPointer': 'int getButtonsForPointer(int pointer)',
       'dispose': 'void dispose()',
       'invokeCallback': 'T? invokeCallback(String name, RecognizerCallback<T> callback, {String Function()? debugReport})',
@@ -9782,14 +10897,14 @@ BridgedClass _createMultiDragGestureRecognizerBridge() {
     getterSignatures: {
       'debugOwner': 'Object? get debugOwner',
       'gestureSettings': 'DeviceGestureSettings? get gestureSettings',
-      'supportedDevices': 'Set<PointerDeviceKind>? get supportedDevices',
+      'supportedDevices': 'Set<InvalidType>? get supportedDevices',
       'allowedButtonsFilter': 'AllowedButtonsFilter get allowedButtonsFilter',
       'debugDescription': 'String get debugDescription',
       'onStart': 'GestureMultiDragStartCallback? get onStart',
     },
     setterSignatures: {
       'gestureSettings': 'set gestureSettings(DeviceGestureSettings? value)',
-      'supportedDevices': 'set supportedDevices(Set<PointerDeviceKind>? value)',
+      'supportedDevices': 'set supportedDevices(Set<InvalidType>? value)',
       'onStart': 'set onStart(dynamic value)',
     },
   );
@@ -9808,7 +10923,7 @@ BridgedClass _createImmediateMultiDragGestureRecognizerBridge() {
     constructors: {
       '': (visitor, positional, named) {
         final debugOwner = D4.getOptionalNamedArg<Object?>(named, 'debugOwner');
-        final supportedDevices = D4.coerceSetOrNull<PointerDeviceKind>(named['supportedDevices'], 'supportedDevices');
+        final supportedDevices = D4.coerceSetOrNull<dynamic>(named['supportedDevices'], 'supportedDevices');
         final allowedButtonsFilterRaw = named['allowedButtonsFilter'];
         return $flutter_21.ImmediateMultiDragGestureRecognizer(debugOwner: debugOwner, supportedDevices: supportedDevices, allowedButtonsFilter: allowedButtonsFilterRaw == null ? null : ((int p0) { return D4.callInterpreterCallback(visitor!, allowedButtonsFilterRaw, [p0]) as bool; }) as bool Function(int));
       },
@@ -9825,10 +10940,10 @@ BridgedClass _createImmediateMultiDragGestureRecognizerBridge() {
       'gestureSettings': (visitor, target, value) => 
         D4.validateTarget<$flutter_21.ImmediateMultiDragGestureRecognizer>(target, 'ImmediateMultiDragGestureRecognizer').gestureSettings = D4.extractBridgedArgOrNull<$flutter_16.DeviceGestureSettings>(value, 'gestureSettings'),
       'supportedDevices': (visitor, target, value) => 
-        D4.validateTarget<$flutter_21.ImmediateMultiDragGestureRecognizer>(target, 'ImmediateMultiDragGestureRecognizer').supportedDevices = value == null ? null : D4.coerceSet<PointerDeviceKind>(value, 'supportedDevices'),
+        D4.validateTarget<$flutter_21.ImmediateMultiDragGestureRecognizer>(target, 'ImmediateMultiDragGestureRecognizer').supportedDevices = value == null ? null : D4.coerceSet<dynamic>(value, 'supportedDevices'),
       'onStart': (visitor, target, value) {
         final onStartRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onStart');
-        D4.validateTarget<$flutter_21.ImmediateMultiDragGestureRecognizer>(target, 'ImmediateMultiDragGestureRecognizer').onStart = onStartRaw == null ? null : ((Offset p0) { return D4.extractBridgedArg<$flutter_10.Drag?>(D4.callInterpreterCallback(visitor!, onStartRaw, [p0]), 'callback', visitor) as $flutter_10.Drag?; }) as $flutter_10.Drag? Function(Offset);
+        D4.validateTarget<$flutter_21.ImmediateMultiDragGestureRecognizer>(target, 'ImmediateMultiDragGestureRecognizer').onStart = onStartRaw == null ? null : ((dynamic p0) { return D4.extractBridgedArg<$flutter_10.Drag?>(D4.callInterpreterCallback(visitor!, onStartRaw, [p0]), 'callback', visitor) as $flutter_10.Drag?; }) as $flutter_10.Drag? Function(dynamic);
       },
     },
     methods: {
@@ -9976,7 +11091,7 @@ BridgedClass _createImmediateMultiDragGestureRecognizerBridge() {
       },
     },
     constructorSignatures: {
-      '': 'ImmediateMultiDragGestureRecognizer({Object? debugOwner, Set<PointerDeviceKind>? supportedDevices, AllowedButtonsFilter? allowedButtonsFilter})',
+      '': 'ImmediateMultiDragGestureRecognizer({Object? debugOwner, Set<InvalidType>? supportedDevices, AllowedButtonsFilter? allowedButtonsFilter})',
     },
     methodSignatures: {
       'acceptGesture': 'void acceptGesture(int pointer)',
@@ -9989,7 +11104,7 @@ BridgedClass _createImmediateMultiDragGestureRecognizerBridge() {
       'isPointerAllowed': 'bool isPointerAllowed(PointerDownEvent event)',
       'handleNonAllowedPointerPanZoom': 'void handleNonAllowedPointerPanZoom(PointerPanZoomStartEvent event)',
       'isPointerPanZoomAllowed': 'bool isPointerPanZoomAllowed(PointerPanZoomStartEvent event)',
-      'getKindForPointer': 'PointerDeviceKind getKindForPointer(int pointer)',
+      'getKindForPointer': 'InvalidType getKindForPointer(int pointer)',
       'getButtonsForPointer': 'int getButtonsForPointer(int pointer)',
       'dispose': 'void dispose()',
       'invokeCallback': 'T? invokeCallback(String name, RecognizerCallback<T> callback, {String Function()? debugReport})',
@@ -10005,14 +11120,14 @@ BridgedClass _createImmediateMultiDragGestureRecognizerBridge() {
     getterSignatures: {
       'debugOwner': 'Object? get debugOwner',
       'gestureSettings': 'DeviceGestureSettings? get gestureSettings',
-      'supportedDevices': 'Set<PointerDeviceKind>? get supportedDevices',
+      'supportedDevices': 'Set<InvalidType>? get supportedDevices',
       'allowedButtonsFilter': 'AllowedButtonsFilter get allowedButtonsFilter',
       'debugDescription': 'String get debugDescription',
       'onStart': 'GestureMultiDragStartCallback? get onStart',
     },
     setterSignatures: {
       'gestureSettings': 'set gestureSettings(DeviceGestureSettings? value)',
-      'supportedDevices': 'set supportedDevices(Set<PointerDeviceKind>? value)',
+      'supportedDevices': 'set supportedDevices(Set<InvalidType>? value)',
       'onStart': 'set onStart(GestureMultiDragStartCallback? value)',
     },
   );
@@ -10031,7 +11146,7 @@ BridgedClass _createHorizontalMultiDragGestureRecognizerBridge() {
     constructors: {
       '': (visitor, positional, named) {
         final debugOwner = D4.getOptionalNamedArg<Object?>(named, 'debugOwner');
-        final supportedDevices = D4.coerceSetOrNull<PointerDeviceKind>(named['supportedDevices'], 'supportedDevices');
+        final supportedDevices = D4.coerceSetOrNull<dynamic>(named['supportedDevices'], 'supportedDevices');
         final allowedButtonsFilterRaw = named['allowedButtonsFilter'];
         return $flutter_21.HorizontalMultiDragGestureRecognizer(debugOwner: debugOwner, supportedDevices: supportedDevices, allowedButtonsFilter: allowedButtonsFilterRaw == null ? null : ((int p0) { return D4.callInterpreterCallback(visitor!, allowedButtonsFilterRaw, [p0]) as bool; }) as bool Function(int));
       },
@@ -10048,10 +11163,10 @@ BridgedClass _createHorizontalMultiDragGestureRecognizerBridge() {
       'gestureSettings': (visitor, target, value) => 
         D4.validateTarget<$flutter_21.HorizontalMultiDragGestureRecognizer>(target, 'HorizontalMultiDragGestureRecognizer').gestureSettings = D4.extractBridgedArgOrNull<$flutter_16.DeviceGestureSettings>(value, 'gestureSettings'),
       'supportedDevices': (visitor, target, value) => 
-        D4.validateTarget<$flutter_21.HorizontalMultiDragGestureRecognizer>(target, 'HorizontalMultiDragGestureRecognizer').supportedDevices = value == null ? null : D4.coerceSet<PointerDeviceKind>(value, 'supportedDevices'),
+        D4.validateTarget<$flutter_21.HorizontalMultiDragGestureRecognizer>(target, 'HorizontalMultiDragGestureRecognizer').supportedDevices = value == null ? null : D4.coerceSet<dynamic>(value, 'supportedDevices'),
       'onStart': (visitor, target, value) {
         final onStartRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onStart');
-        D4.validateTarget<$flutter_21.HorizontalMultiDragGestureRecognizer>(target, 'HorizontalMultiDragGestureRecognizer').onStart = onStartRaw == null ? null : ((Offset p0) { return D4.extractBridgedArg<$flutter_10.Drag?>(D4.callInterpreterCallback(visitor!, onStartRaw, [p0]), 'callback', visitor) as $flutter_10.Drag?; }) as $flutter_10.Drag? Function(Offset);
+        D4.validateTarget<$flutter_21.HorizontalMultiDragGestureRecognizer>(target, 'HorizontalMultiDragGestureRecognizer').onStart = onStartRaw == null ? null : ((dynamic p0) { return D4.extractBridgedArg<$flutter_10.Drag?>(D4.callInterpreterCallback(visitor!, onStartRaw, [p0]), 'callback', visitor) as $flutter_10.Drag?; }) as $flutter_10.Drag? Function(dynamic);
       },
     },
     methods: {
@@ -10199,7 +11314,7 @@ BridgedClass _createHorizontalMultiDragGestureRecognizerBridge() {
       },
     },
     constructorSignatures: {
-      '': 'HorizontalMultiDragGestureRecognizer({Object? debugOwner, Set<PointerDeviceKind>? supportedDevices, AllowedButtonsFilter? allowedButtonsFilter})',
+      '': 'HorizontalMultiDragGestureRecognizer({Object? debugOwner, Set<InvalidType>? supportedDevices, AllowedButtonsFilter? allowedButtonsFilter})',
     },
     methodSignatures: {
       'acceptGesture': 'void acceptGesture(int pointer)',
@@ -10212,7 +11327,7 @@ BridgedClass _createHorizontalMultiDragGestureRecognizerBridge() {
       'isPointerAllowed': 'bool isPointerAllowed(PointerDownEvent event)',
       'handleNonAllowedPointerPanZoom': 'void handleNonAllowedPointerPanZoom(PointerPanZoomStartEvent event)',
       'isPointerPanZoomAllowed': 'bool isPointerPanZoomAllowed(PointerPanZoomStartEvent event)',
-      'getKindForPointer': 'PointerDeviceKind getKindForPointer(int pointer)',
+      'getKindForPointer': 'InvalidType getKindForPointer(int pointer)',
       'getButtonsForPointer': 'int getButtonsForPointer(int pointer)',
       'dispose': 'void dispose()',
       'invokeCallback': 'T? invokeCallback(String name, RecognizerCallback<T> callback, {String Function()? debugReport})',
@@ -10228,14 +11343,14 @@ BridgedClass _createHorizontalMultiDragGestureRecognizerBridge() {
     getterSignatures: {
       'debugOwner': 'Object? get debugOwner',
       'gestureSettings': 'DeviceGestureSettings? get gestureSettings',
-      'supportedDevices': 'Set<PointerDeviceKind>? get supportedDevices',
+      'supportedDevices': 'Set<InvalidType>? get supportedDevices',
       'allowedButtonsFilter': 'AllowedButtonsFilter get allowedButtonsFilter',
       'debugDescription': 'String get debugDescription',
       'onStart': 'GestureMultiDragStartCallback? get onStart',
     },
     setterSignatures: {
       'gestureSettings': 'set gestureSettings(DeviceGestureSettings? value)',
-      'supportedDevices': 'set supportedDevices(Set<PointerDeviceKind>? value)',
+      'supportedDevices': 'set supportedDevices(Set<InvalidType>? value)',
       'onStart': 'set onStart(GestureMultiDragStartCallback? value)',
     },
   );
@@ -10254,7 +11369,7 @@ BridgedClass _createVerticalMultiDragGestureRecognizerBridge() {
     constructors: {
       '': (visitor, positional, named) {
         final debugOwner = D4.getOptionalNamedArg<Object?>(named, 'debugOwner');
-        final supportedDevices = D4.coerceSetOrNull<PointerDeviceKind>(named['supportedDevices'], 'supportedDevices');
+        final supportedDevices = D4.coerceSetOrNull<dynamic>(named['supportedDevices'], 'supportedDevices');
         final allowedButtonsFilterRaw = named['allowedButtonsFilter'];
         return $flutter_21.VerticalMultiDragGestureRecognizer(debugOwner: debugOwner, supportedDevices: supportedDevices, allowedButtonsFilter: allowedButtonsFilterRaw == null ? null : ((int p0) { return D4.callInterpreterCallback(visitor!, allowedButtonsFilterRaw, [p0]) as bool; }) as bool Function(int));
       },
@@ -10271,10 +11386,10 @@ BridgedClass _createVerticalMultiDragGestureRecognizerBridge() {
       'gestureSettings': (visitor, target, value) => 
         D4.validateTarget<$flutter_21.VerticalMultiDragGestureRecognizer>(target, 'VerticalMultiDragGestureRecognizer').gestureSettings = D4.extractBridgedArgOrNull<$flutter_16.DeviceGestureSettings>(value, 'gestureSettings'),
       'supportedDevices': (visitor, target, value) => 
-        D4.validateTarget<$flutter_21.VerticalMultiDragGestureRecognizer>(target, 'VerticalMultiDragGestureRecognizer').supportedDevices = value == null ? null : D4.coerceSet<PointerDeviceKind>(value, 'supportedDevices'),
+        D4.validateTarget<$flutter_21.VerticalMultiDragGestureRecognizer>(target, 'VerticalMultiDragGestureRecognizer').supportedDevices = value == null ? null : D4.coerceSet<dynamic>(value, 'supportedDevices'),
       'onStart': (visitor, target, value) {
         final onStartRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onStart');
-        D4.validateTarget<$flutter_21.VerticalMultiDragGestureRecognizer>(target, 'VerticalMultiDragGestureRecognizer').onStart = onStartRaw == null ? null : ((Offset p0) { return D4.extractBridgedArg<$flutter_10.Drag?>(D4.callInterpreterCallback(visitor!, onStartRaw, [p0]), 'callback', visitor) as $flutter_10.Drag?; }) as $flutter_10.Drag? Function(Offset);
+        D4.validateTarget<$flutter_21.VerticalMultiDragGestureRecognizer>(target, 'VerticalMultiDragGestureRecognizer').onStart = onStartRaw == null ? null : ((dynamic p0) { return D4.extractBridgedArg<$flutter_10.Drag?>(D4.callInterpreterCallback(visitor!, onStartRaw, [p0]), 'callback', visitor) as $flutter_10.Drag?; }) as $flutter_10.Drag? Function(dynamic);
       },
     },
     methods: {
@@ -10422,7 +11537,7 @@ BridgedClass _createVerticalMultiDragGestureRecognizerBridge() {
       },
     },
     constructorSignatures: {
-      '': 'VerticalMultiDragGestureRecognizer({Object? debugOwner, Set<PointerDeviceKind>? supportedDevices, AllowedButtonsFilter? allowedButtonsFilter})',
+      '': 'VerticalMultiDragGestureRecognizer({Object? debugOwner, Set<InvalidType>? supportedDevices, AllowedButtonsFilter? allowedButtonsFilter})',
     },
     methodSignatures: {
       'acceptGesture': 'void acceptGesture(int pointer)',
@@ -10435,7 +11550,7 @@ BridgedClass _createVerticalMultiDragGestureRecognizerBridge() {
       'isPointerAllowed': 'bool isPointerAllowed(PointerDownEvent event)',
       'handleNonAllowedPointerPanZoom': 'void handleNonAllowedPointerPanZoom(PointerPanZoomStartEvent event)',
       'isPointerPanZoomAllowed': 'bool isPointerPanZoomAllowed(PointerPanZoomStartEvent event)',
-      'getKindForPointer': 'PointerDeviceKind getKindForPointer(int pointer)',
+      'getKindForPointer': 'InvalidType getKindForPointer(int pointer)',
       'getButtonsForPointer': 'int getButtonsForPointer(int pointer)',
       'dispose': 'void dispose()',
       'invokeCallback': 'T? invokeCallback(String name, RecognizerCallback<T> callback, {String Function()? debugReport})',
@@ -10451,14 +11566,14 @@ BridgedClass _createVerticalMultiDragGestureRecognizerBridge() {
     getterSignatures: {
       'debugOwner': 'Object? get debugOwner',
       'gestureSettings': 'DeviceGestureSettings? get gestureSettings',
-      'supportedDevices': 'Set<PointerDeviceKind>? get supportedDevices',
+      'supportedDevices': 'Set<InvalidType>? get supportedDevices',
       'allowedButtonsFilter': 'AllowedButtonsFilter get allowedButtonsFilter',
       'debugDescription': 'String get debugDescription',
       'onStart': 'GestureMultiDragStartCallback? get onStart',
     },
     setterSignatures: {
       'gestureSettings': 'set gestureSettings(DeviceGestureSettings? value)',
-      'supportedDevices': 'set supportedDevices(Set<PointerDeviceKind>? value)',
+      'supportedDevices': 'set supportedDevices(Set<InvalidType>? value)',
       'onStart': 'set onStart(GestureMultiDragStartCallback? value)',
     },
   );
@@ -10477,7 +11592,7 @@ BridgedClass _createDelayedMultiDragGestureRecognizerBridge() {
     constructors: {
       '': (visitor, positional, named) {
         final debugOwner = D4.getOptionalNamedArg<Object?>(named, 'debugOwner');
-        final supportedDevices = D4.coerceSetOrNull<PointerDeviceKind>(named['supportedDevices'], 'supportedDevices');
+        final supportedDevices = D4.coerceSetOrNull<dynamic>(named['supportedDevices'], 'supportedDevices');
         final allowedButtonsFilterRaw = named['allowedButtonsFilter'];
         if (!named.containsKey('delay')) {
           return $flutter_21.DelayedMultiDragGestureRecognizer(debugOwner: debugOwner, supportedDevices: supportedDevices, allowedButtonsFilter: allowedButtonsFilterRaw == null ? null : ((int p0) { return D4.callInterpreterCallback(visitor!, allowedButtonsFilterRaw, [p0]) as bool; }) as bool Function(int));
@@ -10502,10 +11617,10 @@ BridgedClass _createDelayedMultiDragGestureRecognizerBridge() {
       'gestureSettings': (visitor, target, value) => 
         D4.validateTarget<$flutter_21.DelayedMultiDragGestureRecognizer>(target, 'DelayedMultiDragGestureRecognizer').gestureSettings = D4.extractBridgedArgOrNull<$flutter_16.DeviceGestureSettings>(value, 'gestureSettings'),
       'supportedDevices': (visitor, target, value) => 
-        D4.validateTarget<$flutter_21.DelayedMultiDragGestureRecognizer>(target, 'DelayedMultiDragGestureRecognizer').supportedDevices = value == null ? null : D4.coerceSet<PointerDeviceKind>(value, 'supportedDevices'),
+        D4.validateTarget<$flutter_21.DelayedMultiDragGestureRecognizer>(target, 'DelayedMultiDragGestureRecognizer').supportedDevices = value == null ? null : D4.coerceSet<dynamic>(value, 'supportedDevices'),
       'onStart': (visitor, target, value) {
         final onStartRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onStart');
-        D4.validateTarget<$flutter_21.DelayedMultiDragGestureRecognizer>(target, 'DelayedMultiDragGestureRecognizer').onStart = onStartRaw == null ? null : ((Offset p0) { return D4.extractBridgedArg<$flutter_10.Drag?>(D4.callInterpreterCallback(visitor!, onStartRaw, [p0]), 'callback', visitor) as $flutter_10.Drag?; }) as $flutter_10.Drag? Function(Offset);
+        D4.validateTarget<$flutter_21.DelayedMultiDragGestureRecognizer>(target, 'DelayedMultiDragGestureRecognizer').onStart = onStartRaw == null ? null : ((dynamic p0) { return D4.extractBridgedArg<$flutter_10.Drag?>(D4.callInterpreterCallback(visitor!, onStartRaw, [p0]), 'callback', visitor) as $flutter_10.Drag?; }) as $flutter_10.Drag? Function(dynamic);
       },
     },
     methods: {
@@ -10653,7 +11768,7 @@ BridgedClass _createDelayedMultiDragGestureRecognizerBridge() {
       },
     },
     constructorSignatures: {
-      '': 'DelayedMultiDragGestureRecognizer({Duration delay = kLongPressTimeout, Object? debugOwner, Set<PointerDeviceKind>? supportedDevices, AllowedButtonsFilter? allowedButtonsFilter})',
+      '': 'DelayedMultiDragGestureRecognizer({Duration delay = kLongPressTimeout, Object? debugOwner, Set<InvalidType>? supportedDevices, AllowedButtonsFilter? allowedButtonsFilter})',
     },
     methodSignatures: {
       'acceptGesture': 'void acceptGesture(int pointer)',
@@ -10666,7 +11781,7 @@ BridgedClass _createDelayedMultiDragGestureRecognizerBridge() {
       'isPointerAllowed': 'bool isPointerAllowed(PointerDownEvent event)',
       'handleNonAllowedPointerPanZoom': 'void handleNonAllowedPointerPanZoom(PointerPanZoomStartEvent event)',
       'isPointerPanZoomAllowed': 'bool isPointerPanZoomAllowed(PointerPanZoomStartEvent event)',
-      'getKindForPointer': 'PointerDeviceKind getKindForPointer(int pointer)',
+      'getKindForPointer': 'InvalidType getKindForPointer(int pointer)',
       'getButtonsForPointer': 'int getButtonsForPointer(int pointer)',
       'dispose': 'void dispose()',
       'invokeCallback': 'T? invokeCallback(String name, RecognizerCallback<T> callback, {String Function()? debugReport})',
@@ -10682,7 +11797,7 @@ BridgedClass _createDelayedMultiDragGestureRecognizerBridge() {
     getterSignatures: {
       'debugOwner': 'Object? get debugOwner',
       'gestureSettings': 'DeviceGestureSettings? get gestureSettings',
-      'supportedDevices': 'Set<PointerDeviceKind>? get supportedDevices',
+      'supportedDevices': 'Set<InvalidType>? get supportedDevices',
       'allowedButtonsFilter': 'AllowedButtonsFilter get allowedButtonsFilter',
       'debugDescription': 'String get debugDescription',
       'onStart': 'GestureMultiDragStartCallback? get onStart',
@@ -10690,7 +11805,7 @@ BridgedClass _createDelayedMultiDragGestureRecognizerBridge() {
     },
     setterSignatures: {
       'gestureSettings': 'set gestureSettings(DeviceGestureSettings? value)',
-      'supportedDevices': 'set supportedDevices(Set<PointerDeviceKind>? value)',
+      'supportedDevices': 'set supportedDevices(Set<InvalidType>? value)',
       'onStart': 'set onStart(GestureMultiDragStartCallback? value)',
     },
   );
@@ -10708,10 +11823,43 @@ BridgedClass _createTapDownDetailsBridge() {
     hierarchyDepth: 2,
     constructors: {
       '': (visitor, positional, named) {
-        final globalPosition = D4.getNamedArgWithDefault<Offset>(named, 'globalPosition', $dart_ui.Offset.zero);
-        final localPosition = D4.getOptionalNamedArg<Offset?>(named, 'localPosition');
-        final kind = D4.getOptionalNamedArg<PointerDeviceKind?>(named, 'kind');
-        return $flutter_28.TapDownDetails(globalPosition: globalPosition, localPosition: localPosition, kind: kind);
+        if (!named.containsKey('globalPosition') && !named.containsKey('localPosition') && !named.containsKey('kind')) {
+          return $flutter_28.TapDownDetails();
+        }
+        if (named.containsKey('globalPosition') && !named.containsKey('localPosition') && !named.containsKey('kind')) {
+          final globalPosition = D4.getRequiredNamedArg<dynamic>(named, 'globalPosition', 'TapDownDetails');
+          return $flutter_28.TapDownDetails(globalPosition: globalPosition);
+        }
+        if (!named.containsKey('globalPosition') && named.containsKey('localPosition') && !named.containsKey('kind')) {
+          final localPosition = D4.getRequiredNamedArg<dynamic>(named, 'localPosition', 'TapDownDetails');
+          return $flutter_28.TapDownDetails(localPosition: localPosition);
+        }
+        if (named.containsKey('globalPosition') && named.containsKey('localPosition') && !named.containsKey('kind')) {
+          final globalPosition = D4.getRequiredNamedArg<dynamic>(named, 'globalPosition', 'TapDownDetails');
+          final localPosition = D4.getRequiredNamedArg<dynamic>(named, 'localPosition', 'TapDownDetails');
+          return $flutter_28.TapDownDetails(globalPosition: globalPosition, localPosition: localPosition);
+        }
+        if (!named.containsKey('globalPosition') && !named.containsKey('localPosition') && named.containsKey('kind')) {
+          final kind = D4.getRequiredNamedArg<dynamic>(named, 'kind', 'TapDownDetails');
+          return $flutter_28.TapDownDetails(kind: kind);
+        }
+        if (named.containsKey('globalPosition') && !named.containsKey('localPosition') && named.containsKey('kind')) {
+          final globalPosition = D4.getRequiredNamedArg<dynamic>(named, 'globalPosition', 'TapDownDetails');
+          final kind = D4.getRequiredNamedArg<dynamic>(named, 'kind', 'TapDownDetails');
+          return $flutter_28.TapDownDetails(globalPosition: globalPosition, kind: kind);
+        }
+        if (!named.containsKey('globalPosition') && named.containsKey('localPosition') && named.containsKey('kind')) {
+          final localPosition = D4.getRequiredNamedArg<dynamic>(named, 'localPosition', 'TapDownDetails');
+          final kind = D4.getRequiredNamedArg<dynamic>(named, 'kind', 'TapDownDetails');
+          return $flutter_28.TapDownDetails(localPosition: localPosition, kind: kind);
+        }
+        if (named.containsKey('globalPosition') && named.containsKey('localPosition') && named.containsKey('kind')) {
+          final globalPosition = D4.getRequiredNamedArg<dynamic>(named, 'globalPosition', 'TapDownDetails');
+          final localPosition = D4.getRequiredNamedArg<dynamic>(named, 'localPosition', 'TapDownDetails');
+          final kind = D4.getRequiredNamedArg<dynamic>(named, 'kind', 'TapDownDetails');
+          return $flutter_28.TapDownDetails(globalPosition: globalPosition, localPosition: localPosition, kind: kind);
+        }
+        throw StateError('Unreachable: all named parameter combinations should be covered');
       },
     },
     getters: {
@@ -10744,7 +11892,7 @@ BridgedClass _createTapDownDetailsBridge() {
       },
     },
     constructorSignatures: {
-      '': 'TapDownDetails({Offset globalPosition = Offset.zero, Offset? localPosition, PointerDeviceKind? kind})',
+      '': 'TapDownDetails({InvalidType globalPosition = Offset.zero, InvalidType localPosition, InvalidType kind})',
     },
     methodSignatures: {
       'debugFillProperties': 'void debugFillProperties(DiagnosticPropertiesBuilder properties)',
@@ -10753,9 +11901,9 @@ BridgedClass _createTapDownDetailsBridge() {
       'toDiagnosticsNode': 'DiagnosticsNode toDiagnosticsNode({String? name, DiagnosticsTreeStyle? style})',
     },
     getterSignatures: {
-      'globalPosition': 'Offset get globalPosition',
-      'localPosition': 'Offset get localPosition',
-      'kind': 'PointerDeviceKind? get kind',
+      'globalPosition': 'InvalidType get globalPosition',
+      'localPosition': 'InvalidType get localPosition',
+      'kind': 'InvalidType get kind',
     },
   );
 }
@@ -10772,10 +11920,24 @@ BridgedClass _createTapUpDetailsBridge() {
     hierarchyDepth: 2,
     constructors: {
       '': (visitor, positional, named) {
-        final globalPosition = D4.getNamedArgWithDefault<Offset>(named, 'globalPosition', $dart_ui.Offset.zero);
-        final localPosition = D4.getOptionalNamedArg<Offset?>(named, 'localPosition');
-        final kind = D4.getRequiredNamedArg<PointerDeviceKind>(named, 'kind', 'TapUpDetails');
-        return $flutter_28.TapUpDetails(globalPosition: globalPosition, localPosition: localPosition, kind: kind);
+        final kind = D4.getRequiredNamedArg<dynamic>(named, 'kind', 'TapUpDetails');
+        if (!named.containsKey('globalPosition') && !named.containsKey('localPosition')) {
+          return $flutter_28.TapUpDetails(kind: kind);
+        }
+        if (named.containsKey('globalPosition') && !named.containsKey('localPosition')) {
+          final globalPosition = D4.getRequiredNamedArg<dynamic>(named, 'globalPosition', 'TapUpDetails');
+          return $flutter_28.TapUpDetails(kind: kind, globalPosition: globalPosition);
+        }
+        if (!named.containsKey('globalPosition') && named.containsKey('localPosition')) {
+          final localPosition = D4.getRequiredNamedArg<dynamic>(named, 'localPosition', 'TapUpDetails');
+          return $flutter_28.TapUpDetails(kind: kind, localPosition: localPosition);
+        }
+        if (named.containsKey('globalPosition') && named.containsKey('localPosition')) {
+          final globalPosition = D4.getRequiredNamedArg<dynamic>(named, 'globalPosition', 'TapUpDetails');
+          final localPosition = D4.getRequiredNamedArg<dynamic>(named, 'localPosition', 'TapUpDetails');
+          return $flutter_28.TapUpDetails(kind: kind, globalPosition: globalPosition, localPosition: localPosition);
+        }
+        throw StateError('Unreachable: all named parameter combinations should be covered');
       },
     },
     getters: {
@@ -10808,7 +11970,7 @@ BridgedClass _createTapUpDetailsBridge() {
       },
     },
     constructorSignatures: {
-      '': 'TapUpDetails({Offset globalPosition = Offset.zero, Offset? localPosition, required PointerDeviceKind kind})',
+      '': 'TapUpDetails({InvalidType globalPosition = Offset.zero, InvalidType localPosition, required InvalidType kind})',
     },
     methodSignatures: {
       'debugFillProperties': 'void debugFillProperties(DiagnosticPropertiesBuilder properties)',
@@ -10817,9 +11979,9 @@ BridgedClass _createTapUpDetailsBridge() {
       'toDiagnosticsNode': 'DiagnosticsNode toDiagnosticsNode({String? name, DiagnosticsTreeStyle? style})',
     },
     getterSignatures: {
-      'globalPosition': 'Offset get globalPosition',
-      'localPosition': 'Offset get localPosition',
-      'kind': 'PointerDeviceKind get kind',
+      'globalPosition': 'InvalidType get globalPosition',
+      'localPosition': 'InvalidType get localPosition',
+      'kind': 'InvalidType get kind',
     },
   );
 }
@@ -10835,11 +11997,44 @@ BridgedClass _createTapMoveDetailsBridge() {
     isAssignable: (v) => v is $flutter_28.TapMoveDetails,
     constructors: {
       '': (visitor, positional, named) {
-        final kind = D4.getRequiredNamedArg<PointerDeviceKind>(named, 'kind', 'TapMoveDetails');
-        final globalPosition = D4.getNamedArgWithDefault<Offset>(named, 'globalPosition', $dart_ui.Offset.zero);
-        final delta = D4.getNamedArgWithDefault<Offset>(named, 'delta', $dart_ui.Offset.zero);
-        final localPosition = D4.getOptionalNamedArg<Offset?>(named, 'localPosition');
-        return $flutter_28.TapMoveDetails(kind: kind, globalPosition: globalPosition, delta: delta, localPosition: localPosition);
+        final kind = D4.getRequiredNamedArg<dynamic>(named, 'kind', 'TapMoveDetails');
+        if (!named.containsKey('globalPosition') && !named.containsKey('delta') && !named.containsKey('localPosition')) {
+          return $flutter_28.TapMoveDetails(kind: kind);
+        }
+        if (named.containsKey('globalPosition') && !named.containsKey('delta') && !named.containsKey('localPosition')) {
+          final globalPosition = D4.getRequiredNamedArg<dynamic>(named, 'globalPosition', 'TapMoveDetails');
+          return $flutter_28.TapMoveDetails(kind: kind, globalPosition: globalPosition);
+        }
+        if (!named.containsKey('globalPosition') && named.containsKey('delta') && !named.containsKey('localPosition')) {
+          final delta = D4.getRequiredNamedArg<dynamic>(named, 'delta', 'TapMoveDetails');
+          return $flutter_28.TapMoveDetails(kind: kind, delta: delta);
+        }
+        if (named.containsKey('globalPosition') && named.containsKey('delta') && !named.containsKey('localPosition')) {
+          final globalPosition = D4.getRequiredNamedArg<dynamic>(named, 'globalPosition', 'TapMoveDetails');
+          final delta = D4.getRequiredNamedArg<dynamic>(named, 'delta', 'TapMoveDetails');
+          return $flutter_28.TapMoveDetails(kind: kind, globalPosition: globalPosition, delta: delta);
+        }
+        if (!named.containsKey('globalPosition') && !named.containsKey('delta') && named.containsKey('localPosition')) {
+          final localPosition = D4.getRequiredNamedArg<dynamic>(named, 'localPosition', 'TapMoveDetails');
+          return $flutter_28.TapMoveDetails(kind: kind, localPosition: localPosition);
+        }
+        if (named.containsKey('globalPosition') && !named.containsKey('delta') && named.containsKey('localPosition')) {
+          final globalPosition = D4.getRequiredNamedArg<dynamic>(named, 'globalPosition', 'TapMoveDetails');
+          final localPosition = D4.getRequiredNamedArg<dynamic>(named, 'localPosition', 'TapMoveDetails');
+          return $flutter_28.TapMoveDetails(kind: kind, globalPosition: globalPosition, localPosition: localPosition);
+        }
+        if (!named.containsKey('globalPosition') && named.containsKey('delta') && named.containsKey('localPosition')) {
+          final delta = D4.getRequiredNamedArg<dynamic>(named, 'delta', 'TapMoveDetails');
+          final localPosition = D4.getRequiredNamedArg<dynamic>(named, 'localPosition', 'TapMoveDetails');
+          return $flutter_28.TapMoveDetails(kind: kind, delta: delta, localPosition: localPosition);
+        }
+        if (named.containsKey('globalPosition') && named.containsKey('delta') && named.containsKey('localPosition')) {
+          final globalPosition = D4.getRequiredNamedArg<dynamic>(named, 'globalPosition', 'TapMoveDetails');
+          final delta = D4.getRequiredNamedArg<dynamic>(named, 'delta', 'TapMoveDetails');
+          final localPosition = D4.getRequiredNamedArg<dynamic>(named, 'localPosition', 'TapMoveDetails');
+          return $flutter_28.TapMoveDetails(kind: kind, globalPosition: globalPosition, delta: delta, localPosition: localPosition);
+        }
+        throw StateError('Unreachable: all named parameter combinations should be covered');
       },
     },
     getters: {
@@ -10849,13 +12044,13 @@ BridgedClass _createTapMoveDetailsBridge() {
       'delta': (visitor, target) => D4.validateTarget<$flutter_28.TapMoveDetails>(target, 'TapMoveDetails').delta,
     },
     constructorSignatures: {
-      '': 'TapMoveDetails({required PointerDeviceKind kind, Offset globalPosition = Offset.zero, Offset delta = Offset.zero, Offset? localPosition})',
+      '': 'TapMoveDetails({required InvalidType kind, InvalidType globalPosition = Offset.zero, InvalidType delta = Offset.zero, InvalidType localPosition})',
     },
     getterSignatures: {
-      'globalPosition': 'Offset get globalPosition',
-      'localPosition': 'Offset get localPosition',
-      'kind': 'PointerDeviceKind get kind',
-      'delta': 'Offset get delta',
+      'globalPosition': 'InvalidType get globalPosition',
+      'localPosition': 'InvalidType get localPosition',
+      'kind': 'InvalidType get kind',
+      'delta': 'InvalidType get delta',
     },
   );
 }
@@ -10891,7 +12086,7 @@ BridgedClass _createBaseTapGestureRecognizerBridge() {
       'gestureSettings': (visitor, target, value) => 
         D4.validateTarget<$flutter_28.BaseTapGestureRecognizer>(target, 'BaseTapGestureRecognizer').gestureSettings = D4.extractBridgedArgOrNull<$flutter_16.DeviceGestureSettings>(value, 'gestureSettings'),
       'supportedDevices': (visitor, target, value) => 
-        D4.validateTarget<$flutter_28.BaseTapGestureRecognizer>(target, 'BaseTapGestureRecognizer').supportedDevices = value == null ? null : D4.coerceSet<PointerDeviceKind>(value, 'supportedDevices'),
+        D4.validateTarget<$flutter_28.BaseTapGestureRecognizer>(target, 'BaseTapGestureRecognizer').supportedDevices = value == null ? null : D4.coerceSet<dynamic>(value, 'supportedDevices'),
       'team': (visitor, target, value) => 
         D4.validateTarget<$flutter_28.BaseTapGestureRecognizer>(target, 'BaseTapGestureRecognizer').team = D4.extractBridgedArgOrNull<$flutter_30.GestureArenaTeam>(value, 'team'),
     },
@@ -11141,7 +12336,7 @@ BridgedClass _createBaseTapGestureRecognizerBridge() {
       'isPointerAllowed': 'bool isPointerAllowed(PointerDownEvent event)',
       'handleNonAllowedPointerPanZoom': 'void handleNonAllowedPointerPanZoom(PointerPanZoomStartEvent event)',
       'isPointerPanZoomAllowed': 'bool isPointerPanZoomAllowed(PointerPanZoomStartEvent event)',
-      'getKindForPointer': 'PointerDeviceKind getKindForPointer(int pointer)',
+      'getKindForPointer': 'InvalidType getKindForPointer(int pointer)',
       'getButtonsForPointer': 'int getButtonsForPointer(int pointer)',
       'dispose': 'void dispose()',
       'invokeCallback': 'T? invokeCallback(String name, RecognizerCallback<T> callback, {String Function()? debugReport})',
@@ -11170,7 +12365,7 @@ BridgedClass _createBaseTapGestureRecognizerBridge() {
     getterSignatures: {
       'debugOwner': 'Object? get debugOwner',
       'gestureSettings': 'DeviceGestureSettings? get gestureSettings',
-      'supportedDevices': 'Set<PointerDeviceKind>? get supportedDevices',
+      'supportedDevices': 'Set<InvalidType>? get supportedDevices',
       'allowedButtonsFilter': 'AllowedButtonsFilter get allowedButtonsFilter',
       'debugDescription': 'String get debugDescription',
       'team': 'GestureArenaTeam? get team',
@@ -11183,7 +12378,7 @@ BridgedClass _createBaseTapGestureRecognizerBridge() {
     },
     setterSignatures: {
       'gestureSettings': 'set gestureSettings(DeviceGestureSettings? value)',
-      'supportedDevices': 'set supportedDevices(Set<PointerDeviceKind>? value)',
+      'supportedDevices': 'set supportedDevices(Set<InvalidType>? value)',
       'team': 'set team(GestureArenaTeam? value)',
     },
   );
@@ -11202,7 +12397,7 @@ BridgedClass _createTapGestureRecognizerBridge() {
     constructors: {
       '': (visitor, positional, named) {
         final debugOwner = D4.getOptionalNamedArg<Object?>(named, 'debugOwner');
-        final supportedDevices = D4.coerceSetOrNull<PointerDeviceKind>(named['supportedDevices'], 'supportedDevices');
+        final supportedDevices = D4.coerceSetOrNull<dynamic>(named['supportedDevices'], 'supportedDevices');
         if (!named.containsKey('allowedButtonsFilter') && !named.containsKey('preAcceptSlopTolerance') && !named.containsKey('postAcceptSlopTolerance')) {
           return $flutter_28.TapGestureRecognizer(debugOwner: debugOwner, supportedDevices: supportedDevices);
         }
@@ -11276,7 +12471,7 @@ BridgedClass _createTapGestureRecognizerBridge() {
       'gestureSettings': (visitor, target, value) => 
         D4.validateTarget<$flutter_28.TapGestureRecognizer>(target, 'TapGestureRecognizer').gestureSettings = D4.extractBridgedArgOrNull<$flutter_16.DeviceGestureSettings>(value, 'gestureSettings'),
       'supportedDevices': (visitor, target, value) => 
-        D4.validateTarget<$flutter_28.TapGestureRecognizer>(target, 'TapGestureRecognizer').supportedDevices = value == null ? null : D4.coerceSet<PointerDeviceKind>(value, 'supportedDevices'),
+        D4.validateTarget<$flutter_28.TapGestureRecognizer>(target, 'TapGestureRecognizer').supportedDevices = value == null ? null : D4.coerceSet<dynamic>(value, 'supportedDevices'),
       'team': (visitor, target, value) => 
         D4.validateTarget<$flutter_28.TapGestureRecognizer>(target, 'TapGestureRecognizer').team = D4.extractBridgedArgOrNull<$flutter_30.GestureArenaTeam>(value, 'team'),
       'onTapDown': (visitor, target, value) {
@@ -11564,7 +12759,7 @@ BridgedClass _createTapGestureRecognizerBridge() {
       },
     },
     constructorSignatures: {
-      '': 'TapGestureRecognizer({Object? debugOwner, Set<PointerDeviceKind>? supportedDevices, AllowedButtonsFilter allowedButtonsFilter = _defaultButtonAcceptBehavior, double? preAcceptSlopTolerance = _unsetTouchSlop, double? postAcceptSlopTolerance = _unsetTouchSlop})',
+      '': 'TapGestureRecognizer({Object? debugOwner, Set<InvalidType>? supportedDevices, AllowedButtonsFilter allowedButtonsFilter = _defaultButtonAcceptBehavior, double? preAcceptSlopTolerance = _unsetTouchSlop, double? postAcceptSlopTolerance = _unsetTouchSlop})',
     },
     methodSignatures: {
       'acceptGesture': 'void acceptGesture(int pointer)',
@@ -11577,7 +12772,7 @@ BridgedClass _createTapGestureRecognizerBridge() {
       'isPointerAllowed': 'bool isPointerAllowed(PointerDownEvent event)',
       'handleNonAllowedPointerPanZoom': 'void handleNonAllowedPointerPanZoom(PointerPanZoomStartEvent event)',
       'isPointerPanZoomAllowed': 'bool isPointerPanZoomAllowed(PointerPanZoomStartEvent event)',
-      'getKindForPointer': 'PointerDeviceKind getKindForPointer(int pointer)',
+      'getKindForPointer': 'InvalidType getKindForPointer(int pointer)',
       'getButtonsForPointer': 'int getButtonsForPointer(int pointer)',
       'dispose': 'void dispose()',
       'invokeCallback': 'T? invokeCallback(String name, RecognizerCallback<T> callback, {String Function()? debugReport})',
@@ -11606,7 +12801,7 @@ BridgedClass _createTapGestureRecognizerBridge() {
     getterSignatures: {
       'debugOwner': 'Object? get debugOwner',
       'gestureSettings': 'DeviceGestureSettings? get gestureSettings',
-      'supportedDevices': 'Set<PointerDeviceKind>? get supportedDevices',
+      'supportedDevices': 'Set<InvalidType>? get supportedDevices',
       'allowedButtonsFilter': 'AllowedButtonsFilter get allowedButtonsFilter',
       'debugDescription': 'String get debugDescription',
       'team': 'GestureArenaTeam? get team',
@@ -11631,7 +12826,7 @@ BridgedClass _createTapGestureRecognizerBridge() {
     },
     setterSignatures: {
       'gestureSettings': 'set gestureSettings(DeviceGestureSettings? value)',
-      'supportedDevices': 'set supportedDevices(Set<PointerDeviceKind>? value)',
+      'supportedDevices': 'set supportedDevices(Set<InvalidType>? value)',
       'team': 'set team(GestureArenaTeam? value)',
       'onTapDown': 'set onTapDown(dynamic value)',
       'onTapUp': 'set onTapUp(dynamic value)',
@@ -11662,7 +12857,7 @@ BridgedClass _createDoubleTapGestureRecognizerBridge() {
     constructors: {
       '': (visitor, positional, named) {
         final debugOwner = D4.getOptionalNamedArg<Object?>(named, 'debugOwner');
-        final supportedDevices = D4.coerceSetOrNull<PointerDeviceKind>(named['supportedDevices'], 'supportedDevices');
+        final supportedDevices = D4.coerceSetOrNull<dynamic>(named['supportedDevices'], 'supportedDevices');
         if (!named.containsKey('allowedButtonsFilter')) {
           return $flutter_22.DoubleTapGestureRecognizer(debugOwner: debugOwner, supportedDevices: supportedDevices);
         }
@@ -11688,7 +12883,7 @@ BridgedClass _createDoubleTapGestureRecognizerBridge() {
       'gestureSettings': (visitor, target, value) => 
         D4.validateTarget<$flutter_22.DoubleTapGestureRecognizer>(target, 'DoubleTapGestureRecognizer').gestureSettings = D4.extractBridgedArgOrNull<$flutter_16.DeviceGestureSettings>(value, 'gestureSettings'),
       'supportedDevices': (visitor, target, value) => 
-        D4.validateTarget<$flutter_22.DoubleTapGestureRecognizer>(target, 'DoubleTapGestureRecognizer').supportedDevices = value == null ? null : D4.coerceSet<PointerDeviceKind>(value, 'supportedDevices'),
+        D4.validateTarget<$flutter_22.DoubleTapGestureRecognizer>(target, 'DoubleTapGestureRecognizer').supportedDevices = value == null ? null : D4.coerceSet<dynamic>(value, 'supportedDevices'),
       'onDoubleTapDown': (visitor, target, value) {
         final onDoubleTapDownRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onDoubleTapDown');
         D4.validateTarget<$flutter_22.DoubleTapGestureRecognizer>(target, 'DoubleTapGestureRecognizer').onDoubleTapDown = onDoubleTapDownRaw == null ? null : ($flutter_28.TapDownDetails p0) async { D4.callInterpreterCallback(visitor!, onDoubleTapDownRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); };
@@ -11841,7 +13036,7 @@ BridgedClass _createDoubleTapGestureRecognizerBridge() {
       },
     },
     constructorSignatures: {
-      '': 'DoubleTapGestureRecognizer({Object? debugOwner, Set<PointerDeviceKind>? supportedDevices, AllowedButtonsFilter allowedButtonsFilter = _defaultButtonAcceptBehavior})',
+      '': 'DoubleTapGestureRecognizer({Object? debugOwner, Set<InvalidType>? supportedDevices, AllowedButtonsFilter allowedButtonsFilter = _defaultButtonAcceptBehavior})',
     },
     methodSignatures: {
       'acceptGesture': 'void acceptGesture(int pointer)',
@@ -11854,7 +13049,7 @@ BridgedClass _createDoubleTapGestureRecognizerBridge() {
       'isPointerAllowed': 'bool isPointerAllowed(PointerDownEvent event)',
       'handleNonAllowedPointerPanZoom': 'void handleNonAllowedPointerPanZoom(PointerPanZoomStartEvent event)',
       'isPointerPanZoomAllowed': 'bool isPointerPanZoomAllowed(PointerPanZoomStartEvent event)',
-      'getKindForPointer': 'PointerDeviceKind getKindForPointer(int pointer)',
+      'getKindForPointer': 'InvalidType getKindForPointer(int pointer)',
       'getButtonsForPointer': 'int getButtonsForPointer(int pointer)',
       'dispose': 'void dispose()',
       'invokeCallback': 'T? invokeCallback(String name, RecognizerCallback<T> callback, {String Function()? debugReport})',
@@ -11869,7 +13064,7 @@ BridgedClass _createDoubleTapGestureRecognizerBridge() {
     getterSignatures: {
       'debugOwner': 'Object? get debugOwner',
       'gestureSettings': 'DeviceGestureSettings? get gestureSettings',
-      'supportedDevices': 'Set<PointerDeviceKind>? get supportedDevices',
+      'supportedDevices': 'Set<InvalidType>? get supportedDevices',
       'allowedButtonsFilter': 'AllowedButtonsFilter get allowedButtonsFilter',
       'debugDescription': 'String get debugDescription',
       'onDoubleTapDown': 'GestureTapDownCallback? get onDoubleTapDown',
@@ -11878,7 +13073,7 @@ BridgedClass _createDoubleTapGestureRecognizerBridge() {
     },
     setterSignatures: {
       'gestureSettings': 'set gestureSettings(DeviceGestureSettings? value)',
-      'supportedDevices': 'set supportedDevices(Set<PointerDeviceKind>? value)',
+      'supportedDevices': 'set supportedDevices(Set<InvalidType>? value)',
       'onDoubleTapDown': 'set onDoubleTapDown(dynamic value)',
       'onDoubleTap': 'set onDoubleTap(dynamic value)',
       'onDoubleTapCancel': 'set onDoubleTapCancel(dynamic value)',
@@ -11900,7 +13095,7 @@ BridgedClass _createMultiTapGestureRecognizerBridge() {
       '': (visitor, positional, named) {
         final longTapDelay = D4.getNamedArgWithDefault<Duration>(named, 'longTapDelay', Duration.zero);
         final debugOwner = D4.getOptionalNamedArg<Object?>(named, 'debugOwner');
-        final supportedDevices = D4.coerceSetOrNull<PointerDeviceKind>(named['supportedDevices'], 'supportedDevices');
+        final supportedDevices = D4.coerceSetOrNull<dynamic>(named['supportedDevices'], 'supportedDevices');
         if (!named.containsKey('allowedButtonsFilter')) {
           return $flutter_22.MultiTapGestureRecognizer(longTapDelay: longTapDelay, debugOwner: debugOwner, supportedDevices: supportedDevices);
         }
@@ -11929,7 +13124,7 @@ BridgedClass _createMultiTapGestureRecognizerBridge() {
       'gestureSettings': (visitor, target, value) => 
         D4.validateTarget<$flutter_22.MultiTapGestureRecognizer>(target, 'MultiTapGestureRecognizer').gestureSettings = D4.extractBridgedArgOrNull<$flutter_16.DeviceGestureSettings>(value, 'gestureSettings'),
       'supportedDevices': (visitor, target, value) => 
-        D4.validateTarget<$flutter_22.MultiTapGestureRecognizer>(target, 'MultiTapGestureRecognizer').supportedDevices = value == null ? null : D4.coerceSet<PointerDeviceKind>(value, 'supportedDevices'),
+        D4.validateTarget<$flutter_22.MultiTapGestureRecognizer>(target, 'MultiTapGestureRecognizer').supportedDevices = value == null ? null : D4.coerceSet<dynamic>(value, 'supportedDevices'),
       'onTapDown': (visitor, target, value) {
         final onTapDownRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onTapDown');
         D4.validateTarget<$flutter_22.MultiTapGestureRecognizer>(target, 'MultiTapGestureRecognizer').onTapDown = onTapDownRaw == null ? null : (int p0, $flutter_28.TapDownDetails p1) async { D4.callInterpreterCallback(visitor!, onTapDownRaw, [p0, p1]); await Future.delayed(const Duration(milliseconds: 1)); };
@@ -12092,7 +13287,7 @@ BridgedClass _createMultiTapGestureRecognizerBridge() {
       },
     },
     constructorSignatures: {
-      '': 'MultiTapGestureRecognizer({Duration longTapDelay = Duration.zero, Object? debugOwner, Set<PointerDeviceKind>? supportedDevices, AllowedButtonsFilter allowedButtonsFilter = _defaultButtonAcceptBehavior})',
+      '': 'MultiTapGestureRecognizer({Duration longTapDelay = Duration.zero, Object? debugOwner, Set<InvalidType>? supportedDevices, AllowedButtonsFilter allowedButtonsFilter = _defaultButtonAcceptBehavior})',
     },
     methodSignatures: {
       'acceptGesture': 'void acceptGesture(int pointer)',
@@ -12105,7 +13300,7 @@ BridgedClass _createMultiTapGestureRecognizerBridge() {
       'isPointerAllowed': 'bool isPointerAllowed(PointerDownEvent event)',
       'handleNonAllowedPointerPanZoom': 'void handleNonAllowedPointerPanZoom(PointerPanZoomStartEvent event)',
       'isPointerPanZoomAllowed': 'bool isPointerPanZoomAllowed(PointerPanZoomStartEvent event)',
-      'getKindForPointer': 'PointerDeviceKind getKindForPointer(int pointer)',
+      'getKindForPointer': 'InvalidType getKindForPointer(int pointer)',
       'getButtonsForPointer': 'int getButtonsForPointer(int pointer)',
       'dispose': 'void dispose()',
       'invokeCallback': 'T? invokeCallback(String name, RecognizerCallback<T> callback, {String Function()? debugReport})',
@@ -12120,7 +13315,7 @@ BridgedClass _createMultiTapGestureRecognizerBridge() {
     getterSignatures: {
       'debugOwner': 'Object? get debugOwner',
       'gestureSettings': 'DeviceGestureSettings? get gestureSettings',
-      'supportedDevices': 'Set<PointerDeviceKind>? get supportedDevices',
+      'supportedDevices': 'Set<InvalidType>? get supportedDevices',
       'allowedButtonsFilter': 'AllowedButtonsFilter get allowedButtonsFilter',
       'debugDescription': 'String get debugDescription',
       'onTapDown': 'GestureMultiTapDownCallback? get onTapDown',
@@ -12132,7 +13327,7 @@ BridgedClass _createMultiTapGestureRecognizerBridge() {
     },
     setterSignatures: {
       'gestureSettings': 'set gestureSettings(DeviceGestureSettings? value)',
-      'supportedDevices': 'set supportedDevices(Set<PointerDeviceKind>? value)',
+      'supportedDevices': 'set supportedDevices(Set<InvalidType>? value)',
       'onTapDown': 'set onTapDown(dynamic value)',
       'onTapUp': 'set onTapUp(dynamic value)',
       'onTap': 'set onTap(dynamic value)',
@@ -12155,12 +13350,26 @@ BridgedClass _createSerialTapDownDetailsBridge() {
     hierarchyDepth: 2,
     constructors: {
       '': (visitor, positional, named) {
-        final globalPosition = D4.getNamedArgWithDefault<Offset>(named, 'globalPosition', $dart_ui.Offset.zero);
-        final localPosition = D4.getOptionalNamedArg<Offset?>(named, 'localPosition');
-        final kind = D4.getRequiredNamedArg<PointerDeviceKind>(named, 'kind', 'SerialTapDownDetails');
+        final kind = D4.getRequiredNamedArg<dynamic>(named, 'kind', 'SerialTapDownDetails');
         final buttons = D4.getNamedArgWithDefault<int>(named, 'buttons', 0);
         final count = D4.getNamedArgWithDefault<int>(named, 'count', 1);
-        return $flutter_22.SerialTapDownDetails(globalPosition: globalPosition, localPosition: localPosition, kind: kind, buttons: buttons, count: count);
+        if (!named.containsKey('globalPosition') && !named.containsKey('localPosition')) {
+          return $flutter_22.SerialTapDownDetails(kind: kind, buttons: buttons, count: count);
+        }
+        if (named.containsKey('globalPosition') && !named.containsKey('localPosition')) {
+          final globalPosition = D4.getRequiredNamedArg<dynamic>(named, 'globalPosition', 'SerialTapDownDetails');
+          return $flutter_22.SerialTapDownDetails(kind: kind, buttons: buttons, count: count, globalPosition: globalPosition);
+        }
+        if (!named.containsKey('globalPosition') && named.containsKey('localPosition')) {
+          final localPosition = D4.getRequiredNamedArg<dynamic>(named, 'localPosition', 'SerialTapDownDetails');
+          return $flutter_22.SerialTapDownDetails(kind: kind, buttons: buttons, count: count, localPosition: localPosition);
+        }
+        if (named.containsKey('globalPosition') && named.containsKey('localPosition')) {
+          final globalPosition = D4.getRequiredNamedArg<dynamic>(named, 'globalPosition', 'SerialTapDownDetails');
+          final localPosition = D4.getRequiredNamedArg<dynamic>(named, 'localPosition', 'SerialTapDownDetails');
+          return $flutter_22.SerialTapDownDetails(kind: kind, buttons: buttons, count: count, globalPosition: globalPosition, localPosition: localPosition);
+        }
+        throw StateError('Unreachable: all named parameter combinations should be covered');
       },
     },
     getters: {
@@ -12195,7 +13404,7 @@ BridgedClass _createSerialTapDownDetailsBridge() {
       },
     },
     constructorSignatures: {
-      '': 'SerialTapDownDetails({Offset globalPosition = Offset.zero, Offset? localPosition, required PointerDeviceKind kind, int buttons = 0, int count = 1})',
+      '': 'SerialTapDownDetails({InvalidType globalPosition = Offset.zero, InvalidType localPosition, required InvalidType kind, int buttons = 0, int count = 1})',
     },
     methodSignatures: {
       'debugFillProperties': 'void debugFillProperties(DiagnosticPropertiesBuilder properties)',
@@ -12204,9 +13413,9 @@ BridgedClass _createSerialTapDownDetailsBridge() {
       'toDiagnosticsNode': 'DiagnosticsNode toDiagnosticsNode({String? name, DiagnosticsTreeStyle? style})',
     },
     getterSignatures: {
-      'globalPosition': 'Offset get globalPosition',
-      'localPosition': 'Offset get localPosition',
-      'kind': 'PointerDeviceKind get kind',
+      'globalPosition': 'InvalidType get globalPosition',
+      'localPosition': 'InvalidType get localPosition',
+      'kind': 'InvalidType get kind',
       'buttons': 'int get buttons',
       'count': 'int get count',
     },
@@ -12283,11 +13492,44 @@ BridgedClass _createSerialTapUpDetailsBridge() {
     hierarchyDepth: 2,
     constructors: {
       '': (visitor, positional, named) {
-        final globalPosition = D4.getNamedArgWithDefault<Offset>(named, 'globalPosition', $dart_ui.Offset.zero);
-        final localPosition = D4.getOptionalNamedArg<Offset?>(named, 'localPosition');
-        final kind = D4.getOptionalNamedArg<PointerDeviceKind?>(named, 'kind');
         final count = D4.getNamedArgWithDefault<int>(named, 'count', 1);
-        return $flutter_22.SerialTapUpDetails(globalPosition: globalPosition, localPosition: localPosition, kind: kind, count: count);
+        if (!named.containsKey('globalPosition') && !named.containsKey('localPosition') && !named.containsKey('kind')) {
+          return $flutter_22.SerialTapUpDetails(count: count);
+        }
+        if (named.containsKey('globalPosition') && !named.containsKey('localPosition') && !named.containsKey('kind')) {
+          final globalPosition = D4.getRequiredNamedArg<dynamic>(named, 'globalPosition', 'SerialTapUpDetails');
+          return $flutter_22.SerialTapUpDetails(count: count, globalPosition: globalPosition);
+        }
+        if (!named.containsKey('globalPosition') && named.containsKey('localPosition') && !named.containsKey('kind')) {
+          final localPosition = D4.getRequiredNamedArg<dynamic>(named, 'localPosition', 'SerialTapUpDetails');
+          return $flutter_22.SerialTapUpDetails(count: count, localPosition: localPosition);
+        }
+        if (named.containsKey('globalPosition') && named.containsKey('localPosition') && !named.containsKey('kind')) {
+          final globalPosition = D4.getRequiredNamedArg<dynamic>(named, 'globalPosition', 'SerialTapUpDetails');
+          final localPosition = D4.getRequiredNamedArg<dynamic>(named, 'localPosition', 'SerialTapUpDetails');
+          return $flutter_22.SerialTapUpDetails(count: count, globalPosition: globalPosition, localPosition: localPosition);
+        }
+        if (!named.containsKey('globalPosition') && !named.containsKey('localPosition') && named.containsKey('kind')) {
+          final kind = D4.getRequiredNamedArg<dynamic>(named, 'kind', 'SerialTapUpDetails');
+          return $flutter_22.SerialTapUpDetails(count: count, kind: kind);
+        }
+        if (named.containsKey('globalPosition') && !named.containsKey('localPosition') && named.containsKey('kind')) {
+          final globalPosition = D4.getRequiredNamedArg<dynamic>(named, 'globalPosition', 'SerialTapUpDetails');
+          final kind = D4.getRequiredNamedArg<dynamic>(named, 'kind', 'SerialTapUpDetails');
+          return $flutter_22.SerialTapUpDetails(count: count, globalPosition: globalPosition, kind: kind);
+        }
+        if (!named.containsKey('globalPosition') && named.containsKey('localPosition') && named.containsKey('kind')) {
+          final localPosition = D4.getRequiredNamedArg<dynamic>(named, 'localPosition', 'SerialTapUpDetails');
+          final kind = D4.getRequiredNamedArg<dynamic>(named, 'kind', 'SerialTapUpDetails');
+          return $flutter_22.SerialTapUpDetails(count: count, localPosition: localPosition, kind: kind);
+        }
+        if (named.containsKey('globalPosition') && named.containsKey('localPosition') && named.containsKey('kind')) {
+          final globalPosition = D4.getRequiredNamedArg<dynamic>(named, 'globalPosition', 'SerialTapUpDetails');
+          final localPosition = D4.getRequiredNamedArg<dynamic>(named, 'localPosition', 'SerialTapUpDetails');
+          final kind = D4.getRequiredNamedArg<dynamic>(named, 'kind', 'SerialTapUpDetails');
+          return $flutter_22.SerialTapUpDetails(count: count, globalPosition: globalPosition, localPosition: localPosition, kind: kind);
+        }
+        throw StateError('Unreachable: all named parameter combinations should be covered');
       },
     },
     getters: {
@@ -12321,7 +13563,7 @@ BridgedClass _createSerialTapUpDetailsBridge() {
       },
     },
     constructorSignatures: {
-      '': 'SerialTapUpDetails({Offset globalPosition = Offset.zero, Offset? localPosition, PointerDeviceKind? kind, int count = 1})',
+      '': 'SerialTapUpDetails({InvalidType globalPosition = Offset.zero, InvalidType localPosition, InvalidType kind, int count = 1})',
     },
     methodSignatures: {
       'debugFillProperties': 'void debugFillProperties(DiagnosticPropertiesBuilder properties)',
@@ -12330,9 +13572,9 @@ BridgedClass _createSerialTapUpDetailsBridge() {
       'toDiagnosticsNode': 'DiagnosticsNode toDiagnosticsNode({String? name, DiagnosticsTreeStyle? style})',
     },
     getterSignatures: {
-      'globalPosition': 'Offset get globalPosition',
-      'localPosition': 'Offset get localPosition',
-      'kind': 'PointerDeviceKind? get kind',
+      'globalPosition': 'InvalidType get globalPosition',
+      'localPosition': 'InvalidType get localPosition',
+      'kind': 'InvalidType get kind',
       'count': 'int get count',
     },
   );
@@ -12351,7 +13593,7 @@ BridgedClass _createSerialTapGestureRecognizerBridge() {
     constructors: {
       '': (visitor, positional, named) {
         final debugOwner = D4.getOptionalNamedArg<Object?>(named, 'debugOwner');
-        final supportedDevices = D4.coerceSetOrNull<PointerDeviceKind>(named['supportedDevices'], 'supportedDevices');
+        final supportedDevices = D4.coerceSetOrNull<dynamic>(named['supportedDevices'], 'supportedDevices');
         if (!named.containsKey('allowedButtonsFilter')) {
           return $flutter_22.SerialTapGestureRecognizer(debugOwner: debugOwner, supportedDevices: supportedDevices);
         }
@@ -12378,7 +13620,7 @@ BridgedClass _createSerialTapGestureRecognizerBridge() {
       'gestureSettings': (visitor, target, value) => 
         D4.validateTarget<$flutter_22.SerialTapGestureRecognizer>(target, 'SerialTapGestureRecognizer').gestureSettings = D4.extractBridgedArgOrNull<$flutter_16.DeviceGestureSettings>(value, 'gestureSettings'),
       'supportedDevices': (visitor, target, value) => 
-        D4.validateTarget<$flutter_22.SerialTapGestureRecognizer>(target, 'SerialTapGestureRecognizer').supportedDevices = value == null ? null : D4.coerceSet<PointerDeviceKind>(value, 'supportedDevices'),
+        D4.validateTarget<$flutter_22.SerialTapGestureRecognizer>(target, 'SerialTapGestureRecognizer').supportedDevices = value == null ? null : D4.coerceSet<dynamic>(value, 'supportedDevices'),
       'onSerialTapDown': (visitor, target, value) {
         final onSerialTapDownRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onSerialTapDown');
         D4.validateTarget<$flutter_22.SerialTapGestureRecognizer>(target, 'SerialTapGestureRecognizer').onSerialTapDown = onSerialTapDownRaw == null ? null : ($flutter_22.SerialTapDownDetails p0) async { D4.callInterpreterCallback(visitor!, onSerialTapDownRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); };
@@ -12531,7 +13773,7 @@ BridgedClass _createSerialTapGestureRecognizerBridge() {
       },
     },
     constructorSignatures: {
-      '': 'SerialTapGestureRecognizer({Object? debugOwner, Set<PointerDeviceKind>? supportedDevices, AllowedButtonsFilter allowedButtonsFilter = _defaultButtonAcceptBehavior})',
+      '': 'SerialTapGestureRecognizer({Object? debugOwner, Set<InvalidType>? supportedDevices, AllowedButtonsFilter allowedButtonsFilter = _defaultButtonAcceptBehavior})',
     },
     methodSignatures: {
       'acceptGesture': 'void acceptGesture(int pointer)',
@@ -12544,7 +13786,7 @@ BridgedClass _createSerialTapGestureRecognizerBridge() {
       'isPointerAllowed': 'bool isPointerAllowed(PointerDownEvent event)',
       'handleNonAllowedPointerPanZoom': 'void handleNonAllowedPointerPanZoom(PointerPanZoomStartEvent event)',
       'isPointerPanZoomAllowed': 'bool isPointerPanZoomAllowed(PointerPanZoomStartEvent event)',
-      'getKindForPointer': 'PointerDeviceKind getKindForPointer(int pointer)',
+      'getKindForPointer': 'InvalidType getKindForPointer(int pointer)',
       'getButtonsForPointer': 'int getButtonsForPointer(int pointer)',
       'dispose': 'void dispose()',
       'invokeCallback': 'T? invokeCallback(String name, RecognizerCallback<T> callback, {String Function()? debugReport})',
@@ -12559,7 +13801,7 @@ BridgedClass _createSerialTapGestureRecognizerBridge() {
     getterSignatures: {
       'debugOwner': 'Object? get debugOwner',
       'gestureSettings': 'DeviceGestureSettings? get gestureSettings',
-      'supportedDevices': 'Set<PointerDeviceKind>? get supportedDevices',
+      'supportedDevices': 'Set<InvalidType>? get supportedDevices',
       'allowedButtonsFilter': 'AllowedButtonsFilter get allowedButtonsFilter',
       'debugDescription': 'String get debugDescription',
       'onSerialTapDown': 'GestureSerialTapDownCallback? get onSerialTapDown',
@@ -12569,7 +13811,7 @@ BridgedClass _createSerialTapGestureRecognizerBridge() {
     },
     setterSignatures: {
       'gestureSettings': 'set gestureSettings(DeviceGestureSettings? value)',
-      'supportedDevices': 'set supportedDevices(Set<PointerDeviceKind>? value)',
+      'supportedDevices': 'set supportedDevices(Set<InvalidType>? value)',
       'onSerialTapDown': 'set onSerialTapDown(dynamic value)',
       'onSerialTapCancel': 'set onSerialTapCancel(dynamic value)',
       'onSerialTapUp': 'set onSerialTapUp(dynamic value)',
@@ -12655,12 +13897,45 @@ BridgedClass _createScaleStartDetailsBridge() {
     hierarchyDepth: 1,
     constructors: {
       '': (visitor, positional, named) {
-        final focalPoint = D4.getNamedArgWithDefault<Offset>(named, 'focalPoint', $dart_ui.Offset.zero);
-        final localFocalPoint = D4.getOptionalNamedArg<Offset?>(named, 'localFocalPoint');
         final pointerCount = D4.getNamedArgWithDefault<int>(named, 'pointerCount', 0);
         final sourceTimeStamp = D4.getOptionalNamedArg<Duration?>(named, 'sourceTimeStamp');
-        final kind = D4.getOptionalNamedArg<PointerDeviceKind?>(named, 'kind');
-        return $flutter_27.ScaleStartDetails(focalPoint: focalPoint, localFocalPoint: localFocalPoint, pointerCount: pointerCount, sourceTimeStamp: sourceTimeStamp, kind: kind);
+        if (!named.containsKey('focalPoint') && !named.containsKey('localFocalPoint') && !named.containsKey('kind')) {
+          return $flutter_27.ScaleStartDetails(pointerCount: pointerCount, sourceTimeStamp: sourceTimeStamp);
+        }
+        if (named.containsKey('focalPoint') && !named.containsKey('localFocalPoint') && !named.containsKey('kind')) {
+          final focalPoint = D4.getRequiredNamedArg<dynamic>(named, 'focalPoint', 'ScaleStartDetails');
+          return $flutter_27.ScaleStartDetails(pointerCount: pointerCount, sourceTimeStamp: sourceTimeStamp, focalPoint: focalPoint);
+        }
+        if (!named.containsKey('focalPoint') && named.containsKey('localFocalPoint') && !named.containsKey('kind')) {
+          final localFocalPoint = D4.getRequiredNamedArg<dynamic>(named, 'localFocalPoint', 'ScaleStartDetails');
+          return $flutter_27.ScaleStartDetails(pointerCount: pointerCount, sourceTimeStamp: sourceTimeStamp, localFocalPoint: localFocalPoint);
+        }
+        if (named.containsKey('focalPoint') && named.containsKey('localFocalPoint') && !named.containsKey('kind')) {
+          final focalPoint = D4.getRequiredNamedArg<dynamic>(named, 'focalPoint', 'ScaleStartDetails');
+          final localFocalPoint = D4.getRequiredNamedArg<dynamic>(named, 'localFocalPoint', 'ScaleStartDetails');
+          return $flutter_27.ScaleStartDetails(pointerCount: pointerCount, sourceTimeStamp: sourceTimeStamp, focalPoint: focalPoint, localFocalPoint: localFocalPoint);
+        }
+        if (!named.containsKey('focalPoint') && !named.containsKey('localFocalPoint') && named.containsKey('kind')) {
+          final kind = D4.getRequiredNamedArg<dynamic>(named, 'kind', 'ScaleStartDetails');
+          return $flutter_27.ScaleStartDetails(pointerCount: pointerCount, sourceTimeStamp: sourceTimeStamp, kind: kind);
+        }
+        if (named.containsKey('focalPoint') && !named.containsKey('localFocalPoint') && named.containsKey('kind')) {
+          final focalPoint = D4.getRequiredNamedArg<dynamic>(named, 'focalPoint', 'ScaleStartDetails');
+          final kind = D4.getRequiredNamedArg<dynamic>(named, 'kind', 'ScaleStartDetails');
+          return $flutter_27.ScaleStartDetails(pointerCount: pointerCount, sourceTimeStamp: sourceTimeStamp, focalPoint: focalPoint, kind: kind);
+        }
+        if (!named.containsKey('focalPoint') && named.containsKey('localFocalPoint') && named.containsKey('kind')) {
+          final localFocalPoint = D4.getRequiredNamedArg<dynamic>(named, 'localFocalPoint', 'ScaleStartDetails');
+          final kind = D4.getRequiredNamedArg<dynamic>(named, 'kind', 'ScaleStartDetails');
+          return $flutter_27.ScaleStartDetails(pointerCount: pointerCount, sourceTimeStamp: sourceTimeStamp, localFocalPoint: localFocalPoint, kind: kind);
+        }
+        if (named.containsKey('focalPoint') && named.containsKey('localFocalPoint') && named.containsKey('kind')) {
+          final focalPoint = D4.getRequiredNamedArg<dynamic>(named, 'focalPoint', 'ScaleStartDetails');
+          final localFocalPoint = D4.getRequiredNamedArg<dynamic>(named, 'localFocalPoint', 'ScaleStartDetails');
+          final kind = D4.getRequiredNamedArg<dynamic>(named, 'kind', 'ScaleStartDetails');
+          return $flutter_27.ScaleStartDetails(pointerCount: pointerCount, sourceTimeStamp: sourceTimeStamp, focalPoint: focalPoint, localFocalPoint: localFocalPoint, kind: kind);
+        }
+        throw StateError('Unreachable: all named parameter combinations should be covered');
       },
     },
     getters: {
@@ -12695,7 +13970,7 @@ BridgedClass _createScaleStartDetailsBridge() {
       },
     },
     constructorSignatures: {
-      '': 'ScaleStartDetails({Offset focalPoint = Offset.zero, Offset? localFocalPoint, int pointerCount = 0, Duration? sourceTimeStamp, PointerDeviceKind? kind})',
+      '': 'ScaleStartDetails({InvalidType focalPoint = Offset.zero, InvalidType localFocalPoint, int pointerCount = 0, Duration? sourceTimeStamp, InvalidType kind})',
     },
     methodSignatures: {
       'debugFillProperties': 'void debugFillProperties(DiagnosticPropertiesBuilder properties)',
@@ -12704,11 +13979,11 @@ BridgedClass _createScaleStartDetailsBridge() {
       'toDiagnosticsNode': 'DiagnosticsNode toDiagnosticsNode({String? name, DiagnosticsTreeStyle? style})',
     },
     getterSignatures: {
-      'focalPoint': 'Offset get focalPoint',
-      'localFocalPoint': 'Offset get localFocalPoint',
+      'focalPoint': 'InvalidType get focalPoint',
+      'localFocalPoint': 'InvalidType get localFocalPoint',
       'pointerCount': 'int get pointerCount',
       'sourceTimeStamp': 'Duration? get sourceTimeStamp',
-      'kind': 'PointerDeviceKind? get kind',
+      'kind': 'InvalidType get kind',
     },
   );
 }
@@ -12725,16 +14000,49 @@ BridgedClass _createScaleUpdateDetailsBridge() {
     hierarchyDepth: 1,
     constructors: {
       '': (visitor, positional, named) {
-        final focalPoint = D4.getNamedArgWithDefault<Offset>(named, 'focalPoint', $dart_ui.Offset.zero);
-        final localFocalPoint = D4.getOptionalNamedArg<Offset?>(named, 'localFocalPoint');
         final scale = D4.getNamedArgWithDefault<double>(named, 'scale', 1.0);
         final horizontalScale = D4.getNamedArgWithDefault<double>(named, 'horizontalScale', 1.0);
         final verticalScale = D4.getNamedArgWithDefault<double>(named, 'verticalScale', 1.0);
         final rotation = D4.getNamedArgWithDefault<double>(named, 'rotation', 0.0);
         final pointerCount = D4.getNamedArgWithDefault<int>(named, 'pointerCount', 0);
-        final focalPointDelta = D4.getNamedArgWithDefault<Offset>(named, 'focalPointDelta', $dart_ui.Offset.zero);
         final sourceTimeStamp = D4.getOptionalNamedArg<Duration?>(named, 'sourceTimeStamp');
-        return $flutter_27.ScaleUpdateDetails(focalPoint: focalPoint, localFocalPoint: localFocalPoint, scale: scale, horizontalScale: horizontalScale, verticalScale: verticalScale, rotation: rotation, pointerCount: pointerCount, focalPointDelta: focalPointDelta, sourceTimeStamp: sourceTimeStamp);
+        if (!named.containsKey('focalPoint') && !named.containsKey('localFocalPoint') && !named.containsKey('focalPointDelta')) {
+          return $flutter_27.ScaleUpdateDetails(scale: scale, horizontalScale: horizontalScale, verticalScale: verticalScale, rotation: rotation, pointerCount: pointerCount, sourceTimeStamp: sourceTimeStamp);
+        }
+        if (named.containsKey('focalPoint') && !named.containsKey('localFocalPoint') && !named.containsKey('focalPointDelta')) {
+          final focalPoint = D4.getRequiredNamedArg<dynamic>(named, 'focalPoint', 'ScaleUpdateDetails');
+          return $flutter_27.ScaleUpdateDetails(scale: scale, horizontalScale: horizontalScale, verticalScale: verticalScale, rotation: rotation, pointerCount: pointerCount, sourceTimeStamp: sourceTimeStamp, focalPoint: focalPoint);
+        }
+        if (!named.containsKey('focalPoint') && named.containsKey('localFocalPoint') && !named.containsKey('focalPointDelta')) {
+          final localFocalPoint = D4.getRequiredNamedArg<dynamic>(named, 'localFocalPoint', 'ScaleUpdateDetails');
+          return $flutter_27.ScaleUpdateDetails(scale: scale, horizontalScale: horizontalScale, verticalScale: verticalScale, rotation: rotation, pointerCount: pointerCount, sourceTimeStamp: sourceTimeStamp, localFocalPoint: localFocalPoint);
+        }
+        if (named.containsKey('focalPoint') && named.containsKey('localFocalPoint') && !named.containsKey('focalPointDelta')) {
+          final focalPoint = D4.getRequiredNamedArg<dynamic>(named, 'focalPoint', 'ScaleUpdateDetails');
+          final localFocalPoint = D4.getRequiredNamedArg<dynamic>(named, 'localFocalPoint', 'ScaleUpdateDetails');
+          return $flutter_27.ScaleUpdateDetails(scale: scale, horizontalScale: horizontalScale, verticalScale: verticalScale, rotation: rotation, pointerCount: pointerCount, sourceTimeStamp: sourceTimeStamp, focalPoint: focalPoint, localFocalPoint: localFocalPoint);
+        }
+        if (!named.containsKey('focalPoint') && !named.containsKey('localFocalPoint') && named.containsKey('focalPointDelta')) {
+          final focalPointDelta = D4.getRequiredNamedArg<dynamic>(named, 'focalPointDelta', 'ScaleUpdateDetails');
+          return $flutter_27.ScaleUpdateDetails(scale: scale, horizontalScale: horizontalScale, verticalScale: verticalScale, rotation: rotation, pointerCount: pointerCount, sourceTimeStamp: sourceTimeStamp, focalPointDelta: focalPointDelta);
+        }
+        if (named.containsKey('focalPoint') && !named.containsKey('localFocalPoint') && named.containsKey('focalPointDelta')) {
+          final focalPoint = D4.getRequiredNamedArg<dynamic>(named, 'focalPoint', 'ScaleUpdateDetails');
+          final focalPointDelta = D4.getRequiredNamedArg<dynamic>(named, 'focalPointDelta', 'ScaleUpdateDetails');
+          return $flutter_27.ScaleUpdateDetails(scale: scale, horizontalScale: horizontalScale, verticalScale: verticalScale, rotation: rotation, pointerCount: pointerCount, sourceTimeStamp: sourceTimeStamp, focalPoint: focalPoint, focalPointDelta: focalPointDelta);
+        }
+        if (!named.containsKey('focalPoint') && named.containsKey('localFocalPoint') && named.containsKey('focalPointDelta')) {
+          final localFocalPoint = D4.getRequiredNamedArg<dynamic>(named, 'localFocalPoint', 'ScaleUpdateDetails');
+          final focalPointDelta = D4.getRequiredNamedArg<dynamic>(named, 'focalPointDelta', 'ScaleUpdateDetails');
+          return $flutter_27.ScaleUpdateDetails(scale: scale, horizontalScale: horizontalScale, verticalScale: verticalScale, rotation: rotation, pointerCount: pointerCount, sourceTimeStamp: sourceTimeStamp, localFocalPoint: localFocalPoint, focalPointDelta: focalPointDelta);
+        }
+        if (named.containsKey('focalPoint') && named.containsKey('localFocalPoint') && named.containsKey('focalPointDelta')) {
+          final focalPoint = D4.getRequiredNamedArg<dynamic>(named, 'focalPoint', 'ScaleUpdateDetails');
+          final localFocalPoint = D4.getRequiredNamedArg<dynamic>(named, 'localFocalPoint', 'ScaleUpdateDetails');
+          final focalPointDelta = D4.getRequiredNamedArg<dynamic>(named, 'focalPointDelta', 'ScaleUpdateDetails');
+          return $flutter_27.ScaleUpdateDetails(scale: scale, horizontalScale: horizontalScale, verticalScale: verticalScale, rotation: rotation, pointerCount: pointerCount, sourceTimeStamp: sourceTimeStamp, focalPoint: focalPoint, localFocalPoint: localFocalPoint, focalPointDelta: focalPointDelta);
+        }
+        throw StateError('Unreachable: all named parameter combinations should be covered');
       },
     },
     getters: {
@@ -12773,7 +14081,7 @@ BridgedClass _createScaleUpdateDetailsBridge() {
       },
     },
     constructorSignatures: {
-      '': 'ScaleUpdateDetails({Offset focalPoint = Offset.zero, Offset? localFocalPoint, double scale = 1.0, double horizontalScale = 1.0, double verticalScale = 1.0, double rotation = 0.0, int pointerCount = 0, Offset focalPointDelta = Offset.zero, Duration? sourceTimeStamp})',
+      '': 'ScaleUpdateDetails({InvalidType focalPoint = Offset.zero, InvalidType localFocalPoint, double scale = 1.0, double horizontalScale = 1.0, double verticalScale = 1.0, double rotation = 0.0, int pointerCount = 0, InvalidType focalPointDelta = Offset.zero, Duration? sourceTimeStamp})',
     },
     methodSignatures: {
       'debugFillProperties': 'void debugFillProperties(DiagnosticPropertiesBuilder properties)',
@@ -12782,9 +14090,9 @@ BridgedClass _createScaleUpdateDetailsBridge() {
       'toDiagnosticsNode': 'DiagnosticsNode toDiagnosticsNode({String? name, DiagnosticsTreeStyle? style})',
     },
     getterSignatures: {
-      'focalPointDelta': 'Offset get focalPointDelta',
-      'focalPoint': 'Offset get focalPoint',
-      'localFocalPoint': 'Offset get localFocalPoint',
+      'focalPointDelta': 'InvalidType get focalPointDelta',
+      'focalPoint': 'InvalidType get focalPoint',
+      'localFocalPoint': 'InvalidType get localFocalPoint',
       'scale': 'double get scale',
       'horizontalScale': 'double get horizontalScale',
       'verticalScale': 'double get verticalScale',
@@ -12872,7 +14180,7 @@ BridgedClass _createScaleGestureRecognizerBridge() {
     constructors: {
       '': (visitor, positional, named) {
         final debugOwner = D4.getOptionalNamedArg<Object?>(named, 'debugOwner');
-        final supportedDevices = D4.coerceSetOrNull<PointerDeviceKind>(named['supportedDevices'], 'supportedDevices');
+        final supportedDevices = D4.coerceSetOrNull<dynamic>(named['supportedDevices'], 'supportedDevices');
         final dragStartBehavior = D4.getNamedArgWithDefault<$flutter_25.DragStartBehavior>(named, 'dragStartBehavior', $flutter_25.DragStartBehavior.down);
         final trackpadScrollCausesScale = D4.getNamedArgWithDefault<bool>(named, 'trackpadScrollCausesScale', false);
         if (!named.containsKey('allowedButtonsFilter') && !named.containsKey('trackpadScrollToScaleFactor')) {
@@ -12884,13 +14192,13 @@ BridgedClass _createScaleGestureRecognizerBridge() {
           return $flutter_27.ScaleGestureRecognizer(debugOwner: debugOwner, supportedDevices: supportedDevices, dragStartBehavior: dragStartBehavior, trackpadScrollCausesScale: trackpadScrollCausesScale, allowedButtonsFilter: allowedButtonsFilter);
         }
         if (!named.containsKey('allowedButtonsFilter') && named.containsKey('trackpadScrollToScaleFactor')) {
-          final trackpadScrollToScaleFactor = D4.getRequiredNamedArg<Offset>(named, 'trackpadScrollToScaleFactor', 'ScaleGestureRecognizer');
+          final trackpadScrollToScaleFactor = D4.getRequiredNamedArg<dynamic>(named, 'trackpadScrollToScaleFactor', 'ScaleGestureRecognizer');
           return $flutter_27.ScaleGestureRecognizer(debugOwner: debugOwner, supportedDevices: supportedDevices, dragStartBehavior: dragStartBehavior, trackpadScrollCausesScale: trackpadScrollCausesScale, trackpadScrollToScaleFactor: trackpadScrollToScaleFactor);
         }
         if (named.containsKey('allowedButtonsFilter') && named.containsKey('trackpadScrollToScaleFactor')) {
           final allowedButtonsFilterRaw = named['allowedButtonsFilter'];
           final allowedButtonsFilter = ((int p0) { return D4.callInterpreterCallback(visitor!, allowedButtonsFilterRaw, [p0]) as bool; }) as bool Function(int);
-          final trackpadScrollToScaleFactor = D4.getRequiredNamedArg<Offset>(named, 'trackpadScrollToScaleFactor', 'ScaleGestureRecognizer');
+          final trackpadScrollToScaleFactor = D4.getRequiredNamedArg<dynamic>(named, 'trackpadScrollToScaleFactor', 'ScaleGestureRecognizer');
           return $flutter_27.ScaleGestureRecognizer(debugOwner: debugOwner, supportedDevices: supportedDevices, dragStartBehavior: dragStartBehavior, trackpadScrollCausesScale: trackpadScrollCausesScale, allowedButtonsFilter: allowedButtonsFilter, trackpadScrollToScaleFactor: trackpadScrollToScaleFactor);
         }
         throw StateError('Unreachable: all named parameter combinations should be covered');
@@ -12915,7 +14223,7 @@ BridgedClass _createScaleGestureRecognizerBridge() {
       'gestureSettings': (visitor, target, value) => 
         D4.validateTarget<$flutter_27.ScaleGestureRecognizer>(target, 'ScaleGestureRecognizer').gestureSettings = D4.extractBridgedArgOrNull<$flutter_16.DeviceGestureSettings>(value, 'gestureSettings'),
       'supportedDevices': (visitor, target, value) => 
-        D4.validateTarget<$flutter_27.ScaleGestureRecognizer>(target, 'ScaleGestureRecognizer').supportedDevices = value == null ? null : D4.coerceSet<PointerDeviceKind>(value, 'supportedDevices'),
+        D4.validateTarget<$flutter_27.ScaleGestureRecognizer>(target, 'ScaleGestureRecognizer').supportedDevices = value == null ? null : D4.coerceSet<dynamic>(value, 'supportedDevices'),
       'team': (visitor, target, value) => 
         D4.validateTarget<$flutter_27.ScaleGestureRecognizer>(target, 'ScaleGestureRecognizer').team = D4.extractBridgedArgOrNull<$flutter_30.GestureArenaTeam>(value, 'team'),
       'dragStartBehavior': (visitor, target, value) => 
@@ -12935,7 +14243,7 @@ BridgedClass _createScaleGestureRecognizerBridge() {
       'trackpadScrollCausesScale': (visitor, target, value) => 
         D4.validateTarget<$flutter_27.ScaleGestureRecognizer>(target, 'ScaleGestureRecognizer').trackpadScrollCausesScale = D4.extractBridgedArg<bool>(value, 'trackpadScrollCausesScale'),
       'trackpadScrollToScaleFactor': (visitor, target, value) => 
-        D4.validateTarget<$flutter_27.ScaleGestureRecognizer>(target, 'ScaleGestureRecognizer').trackpadScrollToScaleFactor = D4.extractBridgedArg<Offset>(value, 'trackpadScrollToScaleFactor'),
+        D4.validateTarget<$flutter_27.ScaleGestureRecognizer>(target, 'ScaleGestureRecognizer').trackpadScrollToScaleFactor = value as dynamic,
     },
     methods: {
       'acceptGesture': (visitor, target, positional, named, typeArgs) {
@@ -13127,7 +14435,7 @@ BridgedClass _createScaleGestureRecognizerBridge() {
       },
     },
     constructorSignatures: {
-      '': 'ScaleGestureRecognizer({Object? debugOwner, Set<PointerDeviceKind>? supportedDevices, AllowedButtonsFilter allowedButtonsFilter = _defaultButtonAcceptBehavior, DragStartBehavior dragStartBehavior = DragStartBehavior.down, bool trackpadScrollCausesScale = false, Offset trackpadScrollToScaleFactor = kDefaultTrackpadScrollToScaleFactor})',
+      '': 'ScaleGestureRecognizer({Object? debugOwner, Set<InvalidType>? supportedDevices, AllowedButtonsFilter allowedButtonsFilter = _defaultButtonAcceptBehavior, DragStartBehavior dragStartBehavior = DragStartBehavior.down, bool trackpadScrollCausesScale = false, InvalidType trackpadScrollToScaleFactor = kDefaultTrackpadScrollToScaleFactor})',
     },
     methodSignatures: {
       'acceptGesture': 'void acceptGesture(int pointer)',
@@ -13140,7 +14448,7 @@ BridgedClass _createScaleGestureRecognizerBridge() {
       'isPointerAllowed': 'bool isPointerAllowed(PointerDownEvent event)',
       'handleNonAllowedPointerPanZoom': 'void handleNonAllowedPointerPanZoom(PointerPanZoomStartEvent event)',
       'isPointerPanZoomAllowed': 'bool isPointerPanZoomAllowed(PointerPanZoomStartEvent event)',
-      'getKindForPointer': 'PointerDeviceKind getKindForPointer(int pointer)',
+      'getKindForPointer': 'InvalidType getKindForPointer(int pointer)',
       'getButtonsForPointer': 'int getButtonsForPointer(int pointer)',
       'dispose': 'void dispose()',
       'invokeCallback': 'T? invokeCallback(String name, RecognizerCallback<T> callback, {String Function()? debugReport})',
@@ -13162,7 +14470,7 @@ BridgedClass _createScaleGestureRecognizerBridge() {
     getterSignatures: {
       'debugOwner': 'Object? get debugOwner',
       'gestureSettings': 'DeviceGestureSettings? get gestureSettings',
-      'supportedDevices': 'Set<PointerDeviceKind>? get supportedDevices',
+      'supportedDevices': 'Set<InvalidType>? get supportedDevices',
       'allowedButtonsFilter': 'AllowedButtonsFilter get allowedButtonsFilter',
       'debugDescription': 'String get debugDescription',
       'team': 'GestureArenaTeam? get team',
@@ -13171,12 +14479,12 @@ BridgedClass _createScaleGestureRecognizerBridge() {
       'onUpdate': 'GestureScaleUpdateCallback? get onUpdate',
       'onEnd': 'GestureScaleEndCallback? get onEnd',
       'trackpadScrollCausesScale': 'bool get trackpadScrollCausesScale',
-      'trackpadScrollToScaleFactor': 'Offset get trackpadScrollToScaleFactor',
+      'trackpadScrollToScaleFactor': 'InvalidType get trackpadScrollToScaleFactor',
       'pointerCount': 'int get pointerCount',
     },
     setterSignatures: {
       'gestureSettings': 'set gestureSettings(DeviceGestureSettings? value)',
-      'supportedDevices': 'set supportedDevices(Set<PointerDeviceKind>? value)',
+      'supportedDevices': 'set supportedDevices(Set<InvalidType>? value)',
       'team': 'set team(GestureArenaTeam? value)',
       'dragStartBehavior': 'set dragStartBehavior(dynamic value)',
       'onStart': 'set onStart(dynamic value)',
@@ -13200,11 +14508,17 @@ BridgedClass _createTapDragDownDetailsBridge() {
     hierarchyDepth: 2,
     constructors: {
       '': (visitor, positional, named) {
-        final globalPosition = D4.getRequiredNamedArg<Offset>(named, 'globalPosition', 'TapDragDownDetails');
-        final localPosition = D4.getRequiredNamedArg<Offset>(named, 'localPosition', 'TapDragDownDetails');
-        final kind = D4.getOptionalNamedArg<PointerDeviceKind?>(named, 'kind');
+        final globalPosition = D4.getRequiredNamedArg<dynamic>(named, 'globalPosition', 'TapDragDownDetails');
+        final localPosition = D4.getRequiredNamedArg<dynamic>(named, 'localPosition', 'TapDragDownDetails');
         final consecutiveTapCount = D4.getRequiredNamedArg<int>(named, 'consecutiveTapCount', 'TapDragDownDetails');
-        return $flutter_29.TapDragDownDetails(globalPosition: globalPosition, localPosition: localPosition, kind: kind, consecutiveTapCount: consecutiveTapCount);
+        if (!named.containsKey('kind')) {
+          return $flutter_29.TapDragDownDetails(globalPosition: globalPosition, localPosition: localPosition, consecutiveTapCount: consecutiveTapCount);
+        }
+        if (named.containsKey('kind')) {
+          final kind = D4.getRequiredNamedArg<dynamic>(named, 'kind', 'TapDragDownDetails');
+          return $flutter_29.TapDragDownDetails(globalPosition: globalPosition, localPosition: localPosition, consecutiveTapCount: consecutiveTapCount, kind: kind);
+        }
+        throw StateError('Unreachable: all named parameter combinations should be covered');
       },
     },
     getters: {
@@ -13238,7 +14552,7 @@ BridgedClass _createTapDragDownDetailsBridge() {
       },
     },
     constructorSignatures: {
-      '': 'TapDragDownDetails({required Offset globalPosition, required Offset localPosition, PointerDeviceKind? kind, required int consecutiveTapCount})',
+      '': 'TapDragDownDetails({required InvalidType globalPosition, required InvalidType localPosition, InvalidType kind, required int consecutiveTapCount})',
     },
     methodSignatures: {
       'debugFillProperties': 'void debugFillProperties(DiagnosticPropertiesBuilder properties)',
@@ -13247,9 +14561,9 @@ BridgedClass _createTapDragDownDetailsBridge() {
       'toDiagnosticsNode': 'DiagnosticsNode toDiagnosticsNode({String? name, DiagnosticsTreeStyle? style})',
     },
     getterSignatures: {
-      'globalPosition': 'Offset get globalPosition',
-      'localPosition': 'Offset get localPosition',
-      'kind': 'PointerDeviceKind? get kind',
+      'globalPosition': 'InvalidType get globalPosition',
+      'localPosition': 'InvalidType get localPosition',
+      'kind': 'InvalidType get kind',
       'consecutiveTapCount': 'int get consecutiveTapCount',
     },
   );
@@ -13267,9 +14581,9 @@ BridgedClass _createTapDragUpDetailsBridge() {
     hierarchyDepth: 2,
     constructors: {
       '': (visitor, positional, named) {
-        final globalPosition = D4.getRequiredNamedArg<Offset>(named, 'globalPosition', 'TapDragUpDetails');
-        final localPosition = D4.getRequiredNamedArg<Offset>(named, 'localPosition', 'TapDragUpDetails');
-        final kind = D4.getRequiredNamedArg<PointerDeviceKind>(named, 'kind', 'TapDragUpDetails');
+        final globalPosition = D4.getRequiredNamedArg<dynamic>(named, 'globalPosition', 'TapDragUpDetails');
+        final localPosition = D4.getRequiredNamedArg<dynamic>(named, 'localPosition', 'TapDragUpDetails');
+        final kind = D4.getRequiredNamedArg<dynamic>(named, 'kind', 'TapDragUpDetails');
         final consecutiveTapCount = D4.getRequiredNamedArg<int>(named, 'consecutiveTapCount', 'TapDragUpDetails');
         return $flutter_29.TapDragUpDetails(globalPosition: globalPosition, localPosition: localPosition, kind: kind, consecutiveTapCount: consecutiveTapCount);
       },
@@ -13305,7 +14619,7 @@ BridgedClass _createTapDragUpDetailsBridge() {
       },
     },
     constructorSignatures: {
-      '': 'TapDragUpDetails({required Offset globalPosition, required Offset localPosition, required PointerDeviceKind kind, required int consecutiveTapCount})',
+      '': 'TapDragUpDetails({required InvalidType globalPosition, required InvalidType localPosition, required InvalidType kind, required int consecutiveTapCount})',
     },
     methodSignatures: {
       'debugFillProperties': 'void debugFillProperties(DiagnosticPropertiesBuilder properties)',
@@ -13314,9 +14628,9 @@ BridgedClass _createTapDragUpDetailsBridge() {
       'toDiagnosticsNode': 'DiagnosticsNode toDiagnosticsNode({String? name, DiagnosticsTreeStyle? style})',
     },
     getterSignatures: {
-      'globalPosition': 'Offset get globalPosition',
-      'localPosition': 'Offset get localPosition',
-      'kind': 'PointerDeviceKind get kind',
+      'globalPosition': 'InvalidType get globalPosition',
+      'localPosition': 'InvalidType get localPosition',
+      'kind': 'InvalidType get kind',
       'consecutiveTapCount': 'int get consecutiveTapCount',
     },
   );
@@ -13334,12 +14648,18 @@ BridgedClass _createTapDragStartDetailsBridge() {
     hierarchyDepth: 2,
     constructors: {
       '': (visitor, positional, named) {
-        final globalPosition = D4.getRequiredNamedArg<Offset>(named, 'globalPosition', 'TapDragStartDetails');
-        final localPosition = D4.getRequiredNamedArg<Offset>(named, 'localPosition', 'TapDragStartDetails');
+        final globalPosition = D4.getRequiredNamedArg<dynamic>(named, 'globalPosition', 'TapDragStartDetails');
+        final localPosition = D4.getRequiredNamedArg<dynamic>(named, 'localPosition', 'TapDragStartDetails');
         final sourceTimeStamp = D4.getOptionalNamedArg<Duration?>(named, 'sourceTimeStamp');
-        final kind = D4.getOptionalNamedArg<PointerDeviceKind?>(named, 'kind');
         final consecutiveTapCount = D4.getRequiredNamedArg<int>(named, 'consecutiveTapCount', 'TapDragStartDetails');
-        return $flutter_29.TapDragStartDetails(globalPosition: globalPosition, localPosition: localPosition, sourceTimeStamp: sourceTimeStamp, kind: kind, consecutiveTapCount: consecutiveTapCount);
+        if (!named.containsKey('kind')) {
+          return $flutter_29.TapDragStartDetails(globalPosition: globalPosition, localPosition: localPosition, sourceTimeStamp: sourceTimeStamp, consecutiveTapCount: consecutiveTapCount);
+        }
+        if (named.containsKey('kind')) {
+          final kind = D4.getRequiredNamedArg<dynamic>(named, 'kind', 'TapDragStartDetails');
+          return $flutter_29.TapDragStartDetails(globalPosition: globalPosition, localPosition: localPosition, sourceTimeStamp: sourceTimeStamp, consecutiveTapCount: consecutiveTapCount, kind: kind);
+        }
+        throw StateError('Unreachable: all named parameter combinations should be covered');
       },
     },
     getters: {
@@ -13374,7 +14694,7 @@ BridgedClass _createTapDragStartDetailsBridge() {
       },
     },
     constructorSignatures: {
-      '': 'TapDragStartDetails({required Offset globalPosition, required Offset localPosition, Duration? sourceTimeStamp, PointerDeviceKind? kind, required int consecutiveTapCount})',
+      '': 'TapDragStartDetails({required InvalidType globalPosition, required InvalidType localPosition, Duration? sourceTimeStamp, InvalidType kind, required int consecutiveTapCount})',
     },
     methodSignatures: {
       'debugFillProperties': 'void debugFillProperties(DiagnosticPropertiesBuilder properties)',
@@ -13383,10 +14703,10 @@ BridgedClass _createTapDragStartDetailsBridge() {
       'toDiagnosticsNode': 'DiagnosticsNode toDiagnosticsNode({String? name, DiagnosticsTreeStyle? style})',
     },
     getterSignatures: {
-      'globalPosition': 'Offset get globalPosition',
-      'localPosition': 'Offset get localPosition',
+      'globalPosition': 'InvalidType get globalPosition',
+      'localPosition': 'InvalidType get localPosition',
       'sourceTimeStamp': 'Duration? get sourceTimeStamp',
-      'kind': 'PointerDeviceKind? get kind',
+      'kind': 'InvalidType get kind',
       'consecutiveTapCount': 'int get consecutiveTapCount',
     },
   );
@@ -13404,16 +14724,30 @@ BridgedClass _createTapDragUpdateDetailsBridge() {
     hierarchyDepth: 2,
     constructors: {
       '': (visitor, positional, named) {
-        final globalPosition = D4.getRequiredNamedArg<Offset>(named, 'globalPosition', 'TapDragUpdateDetails');
-        final localPosition = D4.getRequiredNamedArg<Offset>(named, 'localPosition', 'TapDragUpdateDetails');
+        final globalPosition = D4.getRequiredNamedArg<dynamic>(named, 'globalPosition', 'TapDragUpdateDetails');
+        final localPosition = D4.getRequiredNamedArg<dynamic>(named, 'localPosition', 'TapDragUpdateDetails');
         final sourceTimeStamp = D4.getOptionalNamedArg<Duration?>(named, 'sourceTimeStamp');
-        final delta = D4.getNamedArgWithDefault<Offset>(named, 'delta', $dart_ui.Offset.zero);
         final primaryDelta = D4.getOptionalNamedArg<double?>(named, 'primaryDelta');
-        final kind = D4.getOptionalNamedArg<PointerDeviceKind?>(named, 'kind');
-        final offsetFromOrigin = D4.getRequiredNamedArg<Offset>(named, 'offsetFromOrigin', 'TapDragUpdateDetails');
-        final localOffsetFromOrigin = D4.getRequiredNamedArg<Offset>(named, 'localOffsetFromOrigin', 'TapDragUpdateDetails');
+        final offsetFromOrigin = D4.getRequiredNamedArg<dynamic>(named, 'offsetFromOrigin', 'TapDragUpdateDetails');
+        final localOffsetFromOrigin = D4.getRequiredNamedArg<dynamic>(named, 'localOffsetFromOrigin', 'TapDragUpdateDetails');
         final consecutiveTapCount = D4.getRequiredNamedArg<int>(named, 'consecutiveTapCount', 'TapDragUpdateDetails');
-        return $flutter_29.TapDragUpdateDetails(globalPosition: globalPosition, localPosition: localPosition, sourceTimeStamp: sourceTimeStamp, delta: delta, primaryDelta: primaryDelta, kind: kind, offsetFromOrigin: offsetFromOrigin, localOffsetFromOrigin: localOffsetFromOrigin, consecutiveTapCount: consecutiveTapCount);
+        if (!named.containsKey('delta') && !named.containsKey('kind')) {
+          return $flutter_29.TapDragUpdateDetails(globalPosition: globalPosition, localPosition: localPosition, sourceTimeStamp: sourceTimeStamp, primaryDelta: primaryDelta, offsetFromOrigin: offsetFromOrigin, localOffsetFromOrigin: localOffsetFromOrigin, consecutiveTapCount: consecutiveTapCount);
+        }
+        if (named.containsKey('delta') && !named.containsKey('kind')) {
+          final delta = D4.getRequiredNamedArg<dynamic>(named, 'delta', 'TapDragUpdateDetails');
+          return $flutter_29.TapDragUpdateDetails(globalPosition: globalPosition, localPosition: localPosition, sourceTimeStamp: sourceTimeStamp, primaryDelta: primaryDelta, offsetFromOrigin: offsetFromOrigin, localOffsetFromOrigin: localOffsetFromOrigin, consecutiveTapCount: consecutiveTapCount, delta: delta);
+        }
+        if (!named.containsKey('delta') && named.containsKey('kind')) {
+          final kind = D4.getRequiredNamedArg<dynamic>(named, 'kind', 'TapDragUpdateDetails');
+          return $flutter_29.TapDragUpdateDetails(globalPosition: globalPosition, localPosition: localPosition, sourceTimeStamp: sourceTimeStamp, primaryDelta: primaryDelta, offsetFromOrigin: offsetFromOrigin, localOffsetFromOrigin: localOffsetFromOrigin, consecutiveTapCount: consecutiveTapCount, kind: kind);
+        }
+        if (named.containsKey('delta') && named.containsKey('kind')) {
+          final delta = D4.getRequiredNamedArg<dynamic>(named, 'delta', 'TapDragUpdateDetails');
+          final kind = D4.getRequiredNamedArg<dynamic>(named, 'kind', 'TapDragUpdateDetails');
+          return $flutter_29.TapDragUpdateDetails(globalPosition: globalPosition, localPosition: localPosition, sourceTimeStamp: sourceTimeStamp, primaryDelta: primaryDelta, offsetFromOrigin: offsetFromOrigin, localOffsetFromOrigin: localOffsetFromOrigin, consecutiveTapCount: consecutiveTapCount, delta: delta, kind: kind);
+        }
+        throw StateError('Unreachable: all named parameter combinations should be covered');
       },
     },
     getters: {
@@ -13452,7 +14786,7 @@ BridgedClass _createTapDragUpdateDetailsBridge() {
       },
     },
     constructorSignatures: {
-      '': 'TapDragUpdateDetails({required Offset globalPosition, required Offset localPosition, Duration? sourceTimeStamp, Offset delta = Offset.zero, double? primaryDelta, PointerDeviceKind? kind, required Offset offsetFromOrigin, required Offset localOffsetFromOrigin, required int consecutiveTapCount})',
+      '': 'TapDragUpdateDetails({required InvalidType globalPosition, required InvalidType localPosition, Duration? sourceTimeStamp, InvalidType delta = Offset.zero, double? primaryDelta, InvalidType kind, required InvalidType offsetFromOrigin, required InvalidType localOffsetFromOrigin, required int consecutiveTapCount})',
     },
     methodSignatures: {
       'debugFillProperties': 'void debugFillProperties(DiagnosticPropertiesBuilder properties)',
@@ -13461,14 +14795,14 @@ BridgedClass _createTapDragUpdateDetailsBridge() {
       'toDiagnosticsNode': 'DiagnosticsNode toDiagnosticsNode({String? name, DiagnosticsTreeStyle? style})',
     },
     getterSignatures: {
-      'globalPosition': 'Offset get globalPosition',
-      'localPosition': 'Offset get localPosition',
+      'globalPosition': 'InvalidType get globalPosition',
+      'localPosition': 'InvalidType get localPosition',
       'sourceTimeStamp': 'Duration? get sourceTimeStamp',
-      'delta': 'Offset get delta',
+      'delta': 'InvalidType get delta',
       'primaryDelta': 'double? get primaryDelta',
-      'kind': 'PointerDeviceKind? get kind',
-      'offsetFromOrigin': 'Offset get offsetFromOrigin',
-      'localOffsetFromOrigin': 'Offset get localOffsetFromOrigin',
+      'kind': 'InvalidType get kind',
+      'offsetFromOrigin': 'InvalidType get offsetFromOrigin',
+      'localOffsetFromOrigin': 'InvalidType get localOffsetFromOrigin',
       'consecutiveTapCount': 'int get consecutiveTapCount',
     },
   );
@@ -13486,12 +14820,26 @@ BridgedClass _createTapDragEndDetailsBridge() {
     hierarchyDepth: 2,
     constructors: {
       '': (visitor, positional, named) {
-        final globalPosition = D4.getNamedArgWithDefault<Offset>(named, 'globalPosition', $dart_ui.Offset.zero);
-        final localPosition = D4.getOptionalNamedArg<Offset?>(named, 'localPosition');
         final velocity = D4.getNamedArgWithDefault<$flutter_31.Velocity>(named, 'velocity', $flutter_31.Velocity.zero);
         final primaryVelocity = D4.getOptionalNamedArg<double?>(named, 'primaryVelocity');
         final consecutiveTapCount = D4.getRequiredNamedArg<int>(named, 'consecutiveTapCount', 'TapDragEndDetails');
-        return $flutter_29.TapDragEndDetails(globalPosition: globalPosition, localPosition: localPosition, velocity: velocity, primaryVelocity: primaryVelocity, consecutiveTapCount: consecutiveTapCount);
+        if (!named.containsKey('globalPosition') && !named.containsKey('localPosition')) {
+          return $flutter_29.TapDragEndDetails(velocity: velocity, primaryVelocity: primaryVelocity, consecutiveTapCount: consecutiveTapCount);
+        }
+        if (named.containsKey('globalPosition') && !named.containsKey('localPosition')) {
+          final globalPosition = D4.getRequiredNamedArg<dynamic>(named, 'globalPosition', 'TapDragEndDetails');
+          return $flutter_29.TapDragEndDetails(velocity: velocity, primaryVelocity: primaryVelocity, consecutiveTapCount: consecutiveTapCount, globalPosition: globalPosition);
+        }
+        if (!named.containsKey('globalPosition') && named.containsKey('localPosition')) {
+          final localPosition = D4.getRequiredNamedArg<dynamic>(named, 'localPosition', 'TapDragEndDetails');
+          return $flutter_29.TapDragEndDetails(velocity: velocity, primaryVelocity: primaryVelocity, consecutiveTapCount: consecutiveTapCount, localPosition: localPosition);
+        }
+        if (named.containsKey('globalPosition') && named.containsKey('localPosition')) {
+          final globalPosition = D4.getRequiredNamedArg<dynamic>(named, 'globalPosition', 'TapDragEndDetails');
+          final localPosition = D4.getRequiredNamedArg<dynamic>(named, 'localPosition', 'TapDragEndDetails');
+          return $flutter_29.TapDragEndDetails(velocity: velocity, primaryVelocity: primaryVelocity, consecutiveTapCount: consecutiveTapCount, globalPosition: globalPosition, localPosition: localPosition);
+        }
+        throw StateError('Unreachable: all named parameter combinations should be covered');
       },
     },
     getters: {
@@ -13526,7 +14874,7 @@ BridgedClass _createTapDragEndDetailsBridge() {
       },
     },
     constructorSignatures: {
-      '': 'TapDragEndDetails({Offset globalPosition = Offset.zero, Offset? localPosition, Velocity velocity = Velocity.zero, double? primaryVelocity, required int consecutiveTapCount})',
+      '': 'TapDragEndDetails({InvalidType globalPosition = Offset.zero, InvalidType localPosition, Velocity velocity = Velocity.zero, double? primaryVelocity, required int consecutiveTapCount})',
     },
     methodSignatures: {
       'debugFillProperties': 'void debugFillProperties(DiagnosticPropertiesBuilder properties)',
@@ -13535,8 +14883,8 @@ BridgedClass _createTapDragEndDetailsBridge() {
       'toDiagnosticsNode': 'DiagnosticsNode toDiagnosticsNode({String? name, DiagnosticsTreeStyle? style})',
     },
     getterSignatures: {
-      'globalPosition': 'Offset get globalPosition',
-      'localPosition': 'Offset get localPosition',
+      'globalPosition': 'InvalidType get globalPosition',
+      'localPosition': 'InvalidType get localPosition',
       'velocity': 'Velocity get velocity',
       'primaryVelocity': 'double? get primaryVelocity',
       'consecutiveTapCount': 'int get consecutiveTapCount',
@@ -13583,7 +14931,7 @@ BridgedClass _createBaseTapAndDragGestureRecognizerBridge() {
       'gestureSettings': (visitor, target, value) => 
         D4.validateTarget<$flutter_29.BaseTapAndDragGestureRecognizer>(target, 'BaseTapAndDragGestureRecognizer').gestureSettings = D4.extractBridgedArgOrNull<$flutter_16.DeviceGestureSettings>(value, 'gestureSettings'),
       'supportedDevices': (visitor, target, value) => 
-        D4.validateTarget<$flutter_29.BaseTapAndDragGestureRecognizer>(target, 'BaseTapAndDragGestureRecognizer').supportedDevices = value == null ? null : D4.coerceSet<PointerDeviceKind>(value, 'supportedDevices'),
+        D4.validateTarget<$flutter_29.BaseTapAndDragGestureRecognizer>(target, 'BaseTapAndDragGestureRecognizer').supportedDevices = value == null ? null : D4.coerceSet<dynamic>(value, 'supportedDevices'),
       'team': (visitor, target, value) => 
         D4.validateTarget<$flutter_29.BaseTapAndDragGestureRecognizer>(target, 'BaseTapAndDragGestureRecognizer').team = D4.extractBridgedArgOrNull<$flutter_30.GestureArenaTeam>(value, 'team'),
       'dragStartBehavior': (visitor, target, value) => 
@@ -13618,14 +14966,10 @@ BridgedClass _createBaseTapAndDragGestureRecognizerBridge() {
         final onCancelRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onCancel');
         D4.validateTarget<$flutter_29.BaseTapAndDragGestureRecognizer>(target, 'BaseTapAndDragGestureRecognizer').onCancel = onCancelRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onCancelRaw, []); await Future.delayed(const Duration(milliseconds: 1)); };
       },
-      'onTapTrackStart': (visitor, target, value) {
-        final onTapTrackStartRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onTapTrackStart');
-        D4.validateTarget<$flutter_29.BaseTapAndDragGestureRecognizer>(target, 'BaseTapAndDragGestureRecognizer').onTapTrackStart = onTapTrackStartRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onTapTrackStartRaw, []); await Future.delayed(const Duration(milliseconds: 1)); };
-      },
-      'onTapTrackReset': (visitor, target, value) {
-        final onTapTrackResetRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onTapTrackReset');
-        D4.validateTarget<$flutter_29.BaseTapAndDragGestureRecognizer>(target, 'BaseTapAndDragGestureRecognizer').onTapTrackReset = onTapTrackResetRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onTapTrackResetRaw, []); await Future.delayed(const Duration(milliseconds: 1)); };
-      },
+      'onTapTrackStart': (visitor, target, value) => 
+        D4.validateTarget<$flutter_29.BaseTapAndDragGestureRecognizer>(target, 'BaseTapAndDragGestureRecognizer').onTapTrackStart = value as dynamic,
+      'onTapTrackReset': (visitor, target, value) => 
+        D4.validateTarget<$flutter_29.BaseTapAndDragGestureRecognizer>(target, 'BaseTapAndDragGestureRecognizer').onTapTrackReset = value as dynamic,
     },
     methods: {
       'acceptGesture': (visitor, target, positional, named, typeArgs) {
@@ -13827,7 +15171,7 @@ BridgedClass _createBaseTapAndDragGestureRecognizerBridge() {
       'isPointerAllowed': 'bool isPointerAllowed(PointerEvent event)',
       'handleNonAllowedPointerPanZoom': 'void handleNonAllowedPointerPanZoom(PointerPanZoomStartEvent event)',
       'isPointerPanZoomAllowed': 'bool isPointerPanZoomAllowed(PointerPanZoomStartEvent event)',
-      'getKindForPointer': 'PointerDeviceKind getKindForPointer(int pointer)',
+      'getKindForPointer': 'InvalidType getKindForPointer(int pointer)',
       'getButtonsForPointer': 'int getButtonsForPointer(int pointer)',
       'dispose': 'void dispose()',
       'invokeCallback': 'T? invokeCallback(String name, RecognizerCallback<T> callback, {String Function()? debugReport})',
@@ -13849,7 +15193,7 @@ BridgedClass _createBaseTapAndDragGestureRecognizerBridge() {
     getterSignatures: {
       'debugOwner': 'Object? get debugOwner',
       'gestureSettings': 'DeviceGestureSettings? get gestureSettings',
-      'supportedDevices': 'Set<PointerDeviceKind>? get supportedDevices',
+      'supportedDevices': 'Set<InvalidType>? get supportedDevices',
       'allowedButtonsFilter': 'AllowedButtonsFilter get allowedButtonsFilter',
       'debugDescription': 'String get debugDescription',
       'team': 'GestureArenaTeam? get team',
@@ -13866,12 +15210,12 @@ BridgedClass _createBaseTapAndDragGestureRecognizerBridge() {
       'currentDown': 'PointerDownEvent? get currentDown',
       'currentUp': 'PointerUpEvent? get currentUp',
       'consecutiveTapCount': 'int get consecutiveTapCount',
-      'onTapTrackStart': 'VoidCallback? get onTapTrackStart',
-      'onTapTrackReset': 'VoidCallback? get onTapTrackReset',
+      'onTapTrackStart': 'InvalidType get onTapTrackStart',
+      'onTapTrackReset': 'InvalidType get onTapTrackReset',
     },
     setterSignatures: {
       'gestureSettings': 'set gestureSettings(DeviceGestureSettings? value)',
-      'supportedDevices': 'set supportedDevices(Set<PointerDeviceKind>? value)',
+      'supportedDevices': 'set supportedDevices(Set<InvalidType>? value)',
       'team': 'set team(GestureArenaTeam? value)',
       'dragStartBehavior': 'set dragStartBehavior(dynamic value)',
       'dragUpdateThrottleFrequency': 'set dragUpdateThrottleFrequency(dynamic value)',
@@ -13883,8 +15227,8 @@ BridgedClass _createBaseTapAndDragGestureRecognizerBridge() {
       'onDragUpdate': 'set onDragUpdate(dynamic value)',
       'onDragEnd': 'set onDragEnd(dynamic value)',
       'onCancel': 'set onCancel(dynamic value)',
-      'onTapTrackStart': 'set onTapTrackStart(VoidCallback? value)',
-      'onTapTrackReset': 'set onTapTrackReset(VoidCallback? value)',
+      'onTapTrackStart': 'set onTapTrackStart(InvalidType value)',
+      'onTapTrackReset': 'set onTapTrackReset(InvalidType value)',
     },
   );
 }
@@ -13902,7 +15246,7 @@ BridgedClass _createTapAndHorizontalDragGestureRecognizerBridge() {
     constructors: {
       '': (visitor, positional, named) {
         final debugOwner = D4.getOptionalNamedArg<Object?>(named, 'debugOwner');
-        final supportedDevices = D4.coerceSetOrNull<PointerDeviceKind>(named['supportedDevices'], 'supportedDevices');
+        final supportedDevices = D4.coerceSetOrNull<dynamic>(named['supportedDevices'], 'supportedDevices');
         return $flutter_29.TapAndHorizontalDragGestureRecognizer(debugOwner: debugOwner, supportedDevices: supportedDevices);
       },
     },
@@ -13933,7 +15277,7 @@ BridgedClass _createTapAndHorizontalDragGestureRecognizerBridge() {
       'gestureSettings': (visitor, target, value) => 
         D4.validateTarget<$flutter_29.TapAndHorizontalDragGestureRecognizer>(target, 'TapAndHorizontalDragGestureRecognizer').gestureSettings = D4.extractBridgedArgOrNull<$flutter_16.DeviceGestureSettings>(value, 'gestureSettings'),
       'supportedDevices': (visitor, target, value) => 
-        D4.validateTarget<$flutter_29.TapAndHorizontalDragGestureRecognizer>(target, 'TapAndHorizontalDragGestureRecognizer').supportedDevices = value == null ? null : D4.coerceSet<PointerDeviceKind>(value, 'supportedDevices'),
+        D4.validateTarget<$flutter_29.TapAndHorizontalDragGestureRecognizer>(target, 'TapAndHorizontalDragGestureRecognizer').supportedDevices = value == null ? null : D4.coerceSet<dynamic>(value, 'supportedDevices'),
       'team': (visitor, target, value) => 
         D4.validateTarget<$flutter_29.TapAndHorizontalDragGestureRecognizer>(target, 'TapAndHorizontalDragGestureRecognizer').team = D4.extractBridgedArgOrNull<$flutter_30.GestureArenaTeam>(value, 'team'),
       'dragStartBehavior': (visitor, target, value) => 
@@ -13968,14 +15312,10 @@ BridgedClass _createTapAndHorizontalDragGestureRecognizerBridge() {
         final onCancelRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onCancel');
         D4.validateTarget<$flutter_29.TapAndHorizontalDragGestureRecognizer>(target, 'TapAndHorizontalDragGestureRecognizer').onCancel = onCancelRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onCancelRaw, []); await Future.delayed(const Duration(milliseconds: 1)); };
       },
-      'onTapTrackStart': (visitor, target, value) {
-        final onTapTrackStartRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onTapTrackStart');
-        D4.validateTarget<$flutter_29.TapAndHorizontalDragGestureRecognizer>(target, 'TapAndHorizontalDragGestureRecognizer').onTapTrackStart = onTapTrackStartRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onTapTrackStartRaw, []); await Future.delayed(const Duration(milliseconds: 1)); };
-      },
-      'onTapTrackReset': (visitor, target, value) {
-        final onTapTrackResetRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onTapTrackReset');
-        D4.validateTarget<$flutter_29.TapAndHorizontalDragGestureRecognizer>(target, 'TapAndHorizontalDragGestureRecognizer').onTapTrackReset = onTapTrackResetRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onTapTrackResetRaw, []); await Future.delayed(const Duration(milliseconds: 1)); };
-      },
+      'onTapTrackStart': (visitor, target, value) => 
+        D4.validateTarget<$flutter_29.TapAndHorizontalDragGestureRecognizer>(target, 'TapAndHorizontalDragGestureRecognizer').onTapTrackStart = value as dynamic,
+      'onTapTrackReset': (visitor, target, value) => 
+        D4.validateTarget<$flutter_29.TapAndHorizontalDragGestureRecognizer>(target, 'TapAndHorizontalDragGestureRecognizer').onTapTrackReset = value as dynamic,
     },
     methods: {
       'acceptGesture': (visitor, target, positional, named, typeArgs) {
@@ -14167,7 +15507,7 @@ BridgedClass _createTapAndHorizontalDragGestureRecognizerBridge() {
       },
     },
     constructorSignatures: {
-      '': 'TapAndHorizontalDragGestureRecognizer({Object? debugOwner, Set<PointerDeviceKind>? supportedDevices})',
+      '': 'TapAndHorizontalDragGestureRecognizer({Object? debugOwner, Set<InvalidType>? supportedDevices})',
     },
     methodSignatures: {
       'acceptGesture': 'void acceptGesture(int pointer)',
@@ -14180,7 +15520,7 @@ BridgedClass _createTapAndHorizontalDragGestureRecognizerBridge() {
       'isPointerAllowed': 'bool isPointerAllowed(PointerEvent event)',
       'handleNonAllowedPointerPanZoom': 'void handleNonAllowedPointerPanZoom(PointerPanZoomStartEvent event)',
       'isPointerPanZoomAllowed': 'bool isPointerPanZoomAllowed(PointerPanZoomStartEvent event)',
-      'getKindForPointer': 'PointerDeviceKind getKindForPointer(int pointer)',
+      'getKindForPointer': 'InvalidType getKindForPointer(int pointer)',
       'getButtonsForPointer': 'int getButtonsForPointer(int pointer)',
       'dispose': 'void dispose()',
       'invokeCallback': 'T? invokeCallback(String name, RecognizerCallback<T> callback, {String Function()? debugReport})',
@@ -14202,7 +15542,7 @@ BridgedClass _createTapAndHorizontalDragGestureRecognizerBridge() {
     getterSignatures: {
       'debugOwner': 'Object? get debugOwner',
       'gestureSettings': 'DeviceGestureSettings? get gestureSettings',
-      'supportedDevices': 'Set<PointerDeviceKind>? get supportedDevices',
+      'supportedDevices': 'Set<InvalidType>? get supportedDevices',
       'allowedButtonsFilter': 'AllowedButtonsFilter get allowedButtonsFilter',
       'debugDescription': 'String get debugDescription',
       'team': 'GestureArenaTeam? get team',
@@ -14219,12 +15559,12 @@ BridgedClass _createTapAndHorizontalDragGestureRecognizerBridge() {
       'currentDown': 'PointerDownEvent? get currentDown',
       'currentUp': 'PointerUpEvent? get currentUp',
       'consecutiveTapCount': 'int get consecutiveTapCount',
-      'onTapTrackStart': 'VoidCallback? get onTapTrackStart',
-      'onTapTrackReset': 'VoidCallback? get onTapTrackReset',
+      'onTapTrackStart': 'InvalidType get onTapTrackStart',
+      'onTapTrackReset': 'InvalidType get onTapTrackReset',
     },
     setterSignatures: {
       'gestureSettings': 'set gestureSettings(DeviceGestureSettings? value)',
-      'supportedDevices': 'set supportedDevices(Set<PointerDeviceKind>? value)',
+      'supportedDevices': 'set supportedDevices(Set<InvalidType>? value)',
       'team': 'set team(GestureArenaTeam? value)',
       'dragStartBehavior': 'set dragStartBehavior(DragStartBehavior value)',
       'dragUpdateThrottleFrequency': 'set dragUpdateThrottleFrequency(Duration? value)',
@@ -14236,8 +15576,8 @@ BridgedClass _createTapAndHorizontalDragGestureRecognizerBridge() {
       'onDragUpdate': 'set onDragUpdate(GestureTapDragUpdateCallback? value)',
       'onDragEnd': 'set onDragEnd(GestureTapDragEndCallback? value)',
       'onCancel': 'set onCancel(GestureCancelCallback? value)',
-      'onTapTrackStart': 'set onTapTrackStart(VoidCallback? value)',
-      'onTapTrackReset': 'set onTapTrackReset(VoidCallback? value)',
+      'onTapTrackStart': 'set onTapTrackStart(InvalidType value)',
+      'onTapTrackReset': 'set onTapTrackReset(InvalidType value)',
     },
   );
 }
@@ -14255,7 +15595,7 @@ BridgedClass _createTapAndPanGestureRecognizerBridge() {
     constructors: {
       '': (visitor, positional, named) {
         final debugOwner = D4.getOptionalNamedArg<Object?>(named, 'debugOwner');
-        final supportedDevices = D4.coerceSetOrNull<PointerDeviceKind>(named['supportedDevices'], 'supportedDevices');
+        final supportedDevices = D4.coerceSetOrNull<dynamic>(named['supportedDevices'], 'supportedDevices');
         return $flutter_29.TapAndPanGestureRecognizer(debugOwner: debugOwner, supportedDevices: supportedDevices);
       },
     },
@@ -14286,7 +15626,7 @@ BridgedClass _createTapAndPanGestureRecognizerBridge() {
       'gestureSettings': (visitor, target, value) => 
         D4.validateTarget<$flutter_29.TapAndPanGestureRecognizer>(target, 'TapAndPanGestureRecognizer').gestureSettings = D4.extractBridgedArgOrNull<$flutter_16.DeviceGestureSettings>(value, 'gestureSettings'),
       'supportedDevices': (visitor, target, value) => 
-        D4.validateTarget<$flutter_29.TapAndPanGestureRecognizer>(target, 'TapAndPanGestureRecognizer').supportedDevices = value == null ? null : D4.coerceSet<PointerDeviceKind>(value, 'supportedDevices'),
+        D4.validateTarget<$flutter_29.TapAndPanGestureRecognizer>(target, 'TapAndPanGestureRecognizer').supportedDevices = value == null ? null : D4.coerceSet<dynamic>(value, 'supportedDevices'),
       'team': (visitor, target, value) => 
         D4.validateTarget<$flutter_29.TapAndPanGestureRecognizer>(target, 'TapAndPanGestureRecognizer').team = D4.extractBridgedArgOrNull<$flutter_30.GestureArenaTeam>(value, 'team'),
       'dragStartBehavior': (visitor, target, value) => 
@@ -14321,14 +15661,10 @@ BridgedClass _createTapAndPanGestureRecognizerBridge() {
         final onCancelRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onCancel');
         D4.validateTarget<$flutter_29.TapAndPanGestureRecognizer>(target, 'TapAndPanGestureRecognizer').onCancel = onCancelRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onCancelRaw, []); await Future.delayed(const Duration(milliseconds: 1)); };
       },
-      'onTapTrackStart': (visitor, target, value) {
-        final onTapTrackStartRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onTapTrackStart');
-        D4.validateTarget<$flutter_29.TapAndPanGestureRecognizer>(target, 'TapAndPanGestureRecognizer').onTapTrackStart = onTapTrackStartRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onTapTrackStartRaw, []); await Future.delayed(const Duration(milliseconds: 1)); };
-      },
-      'onTapTrackReset': (visitor, target, value) {
-        final onTapTrackResetRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onTapTrackReset');
-        D4.validateTarget<$flutter_29.TapAndPanGestureRecognizer>(target, 'TapAndPanGestureRecognizer').onTapTrackReset = onTapTrackResetRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onTapTrackResetRaw, []); await Future.delayed(const Duration(milliseconds: 1)); };
-      },
+      'onTapTrackStart': (visitor, target, value) => 
+        D4.validateTarget<$flutter_29.TapAndPanGestureRecognizer>(target, 'TapAndPanGestureRecognizer').onTapTrackStart = value as dynamic,
+      'onTapTrackReset': (visitor, target, value) => 
+        D4.validateTarget<$flutter_29.TapAndPanGestureRecognizer>(target, 'TapAndPanGestureRecognizer').onTapTrackReset = value as dynamic,
     },
     methods: {
       'acceptGesture': (visitor, target, positional, named, typeArgs) {
@@ -14520,7 +15856,7 @@ BridgedClass _createTapAndPanGestureRecognizerBridge() {
       },
     },
     constructorSignatures: {
-      '': 'TapAndPanGestureRecognizer({Object? debugOwner, Set<PointerDeviceKind>? supportedDevices})',
+      '': 'TapAndPanGestureRecognizer({Object? debugOwner, Set<InvalidType>? supportedDevices})',
     },
     methodSignatures: {
       'acceptGesture': 'void acceptGesture(int pointer)',
@@ -14533,7 +15869,7 @@ BridgedClass _createTapAndPanGestureRecognizerBridge() {
       'isPointerAllowed': 'bool isPointerAllowed(PointerEvent event)',
       'handleNonAllowedPointerPanZoom': 'void handleNonAllowedPointerPanZoom(PointerPanZoomStartEvent event)',
       'isPointerPanZoomAllowed': 'bool isPointerPanZoomAllowed(PointerPanZoomStartEvent event)',
-      'getKindForPointer': 'PointerDeviceKind getKindForPointer(int pointer)',
+      'getKindForPointer': 'InvalidType getKindForPointer(int pointer)',
       'getButtonsForPointer': 'int getButtonsForPointer(int pointer)',
       'dispose': 'void dispose()',
       'invokeCallback': 'T? invokeCallback(String name, RecognizerCallback<T> callback, {String Function()? debugReport})',
@@ -14555,7 +15891,7 @@ BridgedClass _createTapAndPanGestureRecognizerBridge() {
     getterSignatures: {
       'debugOwner': 'Object? get debugOwner',
       'gestureSettings': 'DeviceGestureSettings? get gestureSettings',
-      'supportedDevices': 'Set<PointerDeviceKind>? get supportedDevices',
+      'supportedDevices': 'Set<InvalidType>? get supportedDevices',
       'allowedButtonsFilter': 'AllowedButtonsFilter get allowedButtonsFilter',
       'debugDescription': 'String get debugDescription',
       'team': 'GestureArenaTeam? get team',
@@ -14572,12 +15908,12 @@ BridgedClass _createTapAndPanGestureRecognizerBridge() {
       'currentDown': 'PointerDownEvent? get currentDown',
       'currentUp': 'PointerUpEvent? get currentUp',
       'consecutiveTapCount': 'int get consecutiveTapCount',
-      'onTapTrackStart': 'VoidCallback? get onTapTrackStart',
-      'onTapTrackReset': 'VoidCallback? get onTapTrackReset',
+      'onTapTrackStart': 'InvalidType get onTapTrackStart',
+      'onTapTrackReset': 'InvalidType get onTapTrackReset',
     },
     setterSignatures: {
       'gestureSettings': 'set gestureSettings(DeviceGestureSettings? value)',
-      'supportedDevices': 'set supportedDevices(Set<PointerDeviceKind>? value)',
+      'supportedDevices': 'set supportedDevices(Set<InvalidType>? value)',
       'team': 'set team(GestureArenaTeam? value)',
       'dragStartBehavior': 'set dragStartBehavior(DragStartBehavior value)',
       'dragUpdateThrottleFrequency': 'set dragUpdateThrottleFrequency(Duration? value)',
@@ -14589,8 +15925,8 @@ BridgedClass _createTapAndPanGestureRecognizerBridge() {
       'onDragUpdate': 'set onDragUpdate(GestureTapDragUpdateCallback? value)',
       'onDragEnd': 'set onDragEnd(GestureTapDragEndCallback? value)',
       'onCancel': 'set onCancel(GestureCancelCallback? value)',
-      'onTapTrackStart': 'set onTapTrackStart(VoidCallback? value)',
-      'onTapTrackReset': 'set onTapTrackReset(VoidCallback? value)',
+      'onTapTrackStart': 'set onTapTrackStart(InvalidType value)',
+      'onTapTrackReset': 'set onTapTrackReset(InvalidType value)',
     },
   );
 }

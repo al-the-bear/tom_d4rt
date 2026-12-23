@@ -1,6 +1,6 @@
 // D4rt Bridge - Generated file, do not edit
 // Sources: 5 files
-// Generated: 2026-12-22T20:47:18.576036 by tom_d4rt_generator 1.81.0
+// Generated: 2026-12-23T07:34:34.257772 by tom_d4rt_generator 1.81.0
 
 // ignore_for_file: unused_import, deprecated_member_use, prefer_function_declarations_over_variables, implementation_imports, sort_child_properties_last, non_constant_identifier_names, avoid_function_literals_in_foreach_calls, invalid_use_of_protected_member, unnecessary_non_null_assertion, invalid_use_of_visible_for_testing_member, unnecessary_cast, unused_local_variable, no_leading_underscores_for_local_identifiers, prefer_is_empty, unnecessary_question_mark, unreachable_switch_case, unintended_html_in_doc_comment, empty_constructor_bodies, prefer_const_constructors_in_immutables, prefer_final_fields, unused_field, must_call_super, no_logic_in_create_state, use_key_in_widget_constructors, annotate_overrides, non_const_argument_for_const_parameter, unnecessary_import
 // ignore_for_file: type=lint, strict_raw_type, inference_failure_on_instance_creation, inference_failure_on_function_invocation
@@ -110,13 +110,11 @@ class FlutterSchedulerBridge {
       'FrameCallback',
       'TaskCallback',
       'SchedulingStrategy',
-      'TimingsCallback',
       'AsyncCallback',
       'AsyncValueGetter',
       'AsyncValueSetter',
       'ServiceExtensionCallback',
       'TickerCallback',
-      'VoidCallback',
     ];
   }
 
@@ -126,13 +124,11 @@ class FlutterSchedulerBridge {
       'FrameCallback': (required: 1, max: 1),
       'TaskCallback': (required: 0, max: 0),
       'SchedulingStrategy': (required: 0, max: 0),
-      'TimingsCallback': (required: 1, max: 1),
       'AsyncCallback': (required: 0, max: 0),
       'AsyncValueGetter': (required: 0, max: 0),
       'AsyncValueSetter': (required: 1, max: 1),
       'ServiceExtensionCallback': (required: 1, max: 1),
       'TickerCallback': (required: 1, max: 1),
-      'VoidCallback': (required: 0, max: 0),
     };
   }
 
@@ -185,9 +181,7 @@ class FlutterSchedulerBridge {
       (source: 'package:flutter/scheduler.dart', target: 'package:flutter/src/scheduler/priority.dart', show: null, hide: null),
       (source: 'package:flutter/scheduler.dart', target: 'package:flutter/src/scheduler/service_extensions.dart', show: null, hide: null),
       (source: 'package:flutter/scheduler.dart', target: 'package:flutter/src/scheduler/ticker.dart', show: null, hide: null),
-      (source: 'package:flutter/src/scheduler/binding.dart', target: 'dart:ui', show: {'AppLifecycleState', 'FrameTiming', 'TimingsCallback'}, hide: null),
       (source: 'package:flutter/src/scheduler/binding.dart', target: 'package:flutter/src/scheduler/priority.dart', show: {'Priority'}, hide: null),
-      (source: 'package:flutter/src/scheduler/ticker.dart', target: 'dart:ui', show: {'VoidCallback'}, hide: null),
       (source: 'package:flutter/src/scheduler/ticker.dart', target: 'package:flutter/foundation.dart', show: {'DiagnosticsNode'}, hide: null),
     ];
   }
@@ -502,21 +496,15 @@ BridgedClass _createSchedulerBindingBridge() {
       'addTimingsCallback': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_4.SchedulerBinding>(target, 'SchedulerBinding');
         D4.requireMinArgs(positional, 1, 'addTimingsCallback');
-        if (positional.isEmpty) {
-          throw ArgumentError('addTimingsCallback: Missing required argument "callback" at position 0');
-        }
-        final callbackRaw = positional[0];
-        t.addTimingsCallback((List<FrameTiming> p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        final callback = D4.getRequiredArg<dynamic>(positional, 0, 'callback', 'addTimingsCallback');
+        t.addTimingsCallback(callback);
         return null;
       },
       'removeTimingsCallback': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_4.SchedulerBinding>(target, 'SchedulerBinding');
         D4.requireMinArgs(positional, 1, 'removeTimingsCallback');
-        if (positional.isEmpty) {
-          throw ArgumentError('removeTimingsCallback: Missing required argument "callback" at position 0');
-        }
-        final callbackRaw = positional[0];
-        t.removeTimingsCallback((List<FrameTiming> p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        final callback = D4.getRequiredArg<dynamic>(positional, 0, 'callback', 'removeTimingsCallback');
+        t.removeTimingsCallback(callback);
         return null;
       },
       'initServiceExtensions': (visitor, target, positional, named, typeArgs) {
@@ -532,7 +520,7 @@ BridgedClass _createSchedulerBindingBridge() {
       'handleAppLifecycleStateChanged': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_4.SchedulerBinding>(target, 'SchedulerBinding');
         D4.requireMinArgs(positional, 1, 'handleAppLifecycleStateChanged');
-        final state = D4.getRequiredArg<AppLifecycleState>(positional, 0, 'state', 'handleAppLifecycleStateChanged');
+        final state = D4.getRequiredArg<dynamic>(positional, 0, 'state', 'handleAppLifecycleStateChanged');
         t.handleAppLifecycleStateChanged(state);
         return null;
       },
@@ -654,7 +642,7 @@ BridgedClass _createSchedulerBindingBridge() {
       'requestPerformanceMode': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_4.SchedulerBinding>(target, 'SchedulerBinding');
         D4.requireMinArgs(positional, 1, 'requestPerformanceMode');
-        final mode = D4.getRequiredArg<DartPerformanceMode>(positional, 0, 'mode', 'requestPerformanceMode');
+        final mode = D4.getRequiredArg<dynamic>(positional, 0, 'mode', 'requestPerformanceMode');
         return t.requestPerformanceMode(mode);
       },
       'debugGetRequestedPerformanceMode': (visitor, target, positional, named, typeArgs) {
@@ -777,11 +765,11 @@ BridgedClass _createSchedulerBindingBridge() {
     },
     methodSignatures: {
       'initInstances': 'void initInstances()',
-      'addTimingsCallback': 'void addTimingsCallback(TimingsCallback callback)',
-      'removeTimingsCallback': 'void removeTimingsCallback(TimingsCallback callback)',
+      'addTimingsCallback': 'void addTimingsCallback(InvalidType callback)',
+      'removeTimingsCallback': 'void removeTimingsCallback(InvalidType callback)',
       'initServiceExtensions': 'void initServiceExtensions()',
       'resetInternalState': 'void resetInternalState()',
-      'handleAppLifecycleStateChanged': 'void handleAppLifecycleStateChanged(AppLifecycleState state)',
+      'handleAppLifecycleStateChanged': 'void handleAppLifecycleStateChanged(InvalidType state)',
       'scheduleTask': 'Future<T> scheduleTask(TaskCallback<T> task, Priority priority, {String? debugLabel, Flow? flow})',
       'unlocked': 'void unlocked()',
       'handleEventLoopCallback': 'bool handleEventLoopCallback()',
@@ -799,8 +787,8 @@ BridgedClass _createSchedulerBindingBridge() {
       'scheduleWarmUpFrame': 'void scheduleWarmUpFrame()',
       'resetEpoch': 'void resetEpoch()',
       'handleBeginFrame': 'void handleBeginFrame(Duration? rawTimeStamp)',
-      'requestPerformanceMode': 'PerformanceModeRequestHandle? requestPerformanceMode(DartPerformanceMode mode)',
-      'debugGetRequestedPerformanceMode': 'DartPerformanceMode? debugGetRequestedPerformanceMode()',
+      'requestPerformanceMode': 'PerformanceModeRequestHandle? requestPerformanceMode(InvalidType mode)',
+      'debugGetRequestedPerformanceMode': 'InvalidType debugGetRequestedPerformanceMode()',
       'handleDrawFrame': 'void handleDrawFrame()',
       'debugCheckZone': 'bool debugCheckZone(String entryPoint)',
       'lockEvents': 'Future<void> lockEvents(Future<void> Function() callback)',
@@ -816,7 +804,7 @@ BridgedClass _createSchedulerBindingBridge() {
     },
     getterSignatures: {
       'schedulingStrategy': 'SchedulingStrategy get schedulingStrategy',
-      'lifecycleState': 'AppLifecycleState? get lifecycleState',
+      'lifecycleState': 'InvalidType get lifecycleState',
       'transientCallbackCount': 'int get transientCallbackCount',
       'endOfFrame': 'Future<void> get endOfFrame',
       'hasScheduledFrame': 'bool get hasScheduledFrame',
@@ -824,8 +812,8 @@ BridgedClass _createSchedulerBindingBridge() {
       'framesEnabled': 'bool get framesEnabled',
       'currentFrameTimeStamp': 'Duration get currentFrameTimeStamp',
       'currentSystemFrameTimeStamp': 'Duration get currentSystemFrameTimeStamp',
-      'window': 'SingletonFlutterWindow get window',
-      'platformDispatcher': 'PlatformDispatcher get platformDispatcher',
+      'window': 'InvalidType get window',
+      'platformDispatcher': 'InvalidType get platformDispatcher',
       'locked': 'bool get locked',
     },
     setterSignatures: {
