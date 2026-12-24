@@ -27,7 +27,15 @@ import 'package:test/test.dart';
 import 'package:tom_d4rt_ast/src/runtime/stdlib/core/int.dart';
 import 'package:tom_d4rt_ast/src/runtime/unbridged_reasons.dart';
 
-import '../tool/stdlib_member_diff.dart';
+// The stdlib member audit of the runtime this package interprets with: a
+// TOOL of tom_d4rt_ast, so no `package:` URI reaches it. Importing
+// tom_d4rt's tool instead would measure the other interpreter while
+// appearing to measure this one.
+import '../../tom_d4rt_ast/tool/stdlib_member_audit.dart'
+    show
+        auditSdkFloor,
+        buildFullyRegisteredEnvironment,
+        sdkMembersNewerThanFloor;
 import 'interpreter_test.dart';
 
 /// Whether the running SDK is Dart 3.13 or newer, where the native members
