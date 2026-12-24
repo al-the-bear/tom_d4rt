@@ -18,7 +18,7 @@ bridge-side adapter infrastructure.
 ## Table of Contents
 
 | # | Limitation | Test Failures | Status |
-|---|-----------|---------------|--------|
+| --- | --- | --- | --- |
 | 1 | [Bridged mixins with `on` clauses](#1-bridged-mixins-with-on-clauses-singletickerprovider) | 15+ | Needs adapter |
 | 2 | [Enum exhaustiveness in switch statements](#2-enum-exhaustiveness-in-switch-statements) | Many | Script workaround |
 | 3 | [Sealed class exhaustiveness](#3-sealed-class-exhaustiveness) | TBD | Script workaround |
@@ -34,7 +34,7 @@ bridge-side adapter infrastructure.
 
 ### Error Messages
 
-```
+```text
 Undefined property 'widget' on _MyState
 Undefined property or method 'accent' on bridged instance of 'StatefulWidget'
 Cannot access property 'X' on target of type null
@@ -59,11 +59,11 @@ The interpreter maintains `bridgedSuperObject` — a native instance of the brid
 
 The solution has two parts:
 
-**1. Adapter Proxies (`_InterpretedState`, etc.)**
+#### 1. Adapter Proxies (`_InterpretedState`, etc.)
 
 Native adapter classes extend the abstract bridged class and hold a reference to the `InterpretedInstance`. These are created via `D4.registerInterfaceProxy()` and stored in `InterpretedInstance.nativeProxy`.
 
-**2. Property Interceptors (RC-9)**
+#### 2. Property Interceptors (RC-9)
 
 For properties like `widget` that return native wrappers but need to return `InterpretedInstance` objects, interceptors redirect the property access:
 
@@ -106,7 +106,7 @@ D4.registerPropertyInterceptor('State', (instance, propertyName, nativeProxy, br
 - Adapter classes: [d4rt_runtime_registrations.dart](../lib/src/d4rt_runtime_registrations.dart)
 - Property interceptors: same file, `_registerPropertyInterceptors()`
 - Interceptor mechanism: [D4 class](../../tom_d4rt_ast/lib/src/runtime/generator/d4.dart) (RC-9 section)
-- Documentation: [Advanced Bridging User Guide](../../tom_d4rt/doc/advanced_bridging_user_guide.md#rc-9-property-interceptors)
+- Documentation: [Advanced Bridging User Guide](../../tom_d4rt/doc/advanced_bridging_user_guide.md#rc-9-state-proxy-field-fallbacks)
 
 ---
 
@@ -114,7 +114,7 @@ D4.registerPropertyInterceptor('State', (instance, propertyName, nativeProxy, br
 
 ### Error Messages
 
-```
+```text
 '>' called on null
 Cannot access property 'value' on target of type null
 Non-exhaustive switch statement: case X not handled
@@ -192,7 +192,7 @@ Add a `default:` case or `_` wildcard to handle unmatched sealed class subtypes.
 
 ### Error Messages
 
-```
+```text
 Unsupported operation: SystemColor not supported on the current platform.
 ```
 
@@ -237,12 +237,12 @@ if (light == null) {
 
 ### Error Messages
 
-```
+```text
 Runtime Error: Bridged class 'SingleTickerProviderStateMixin' cannot be used as a mixin.
 Set canBeUsedAsMixin=true when registering the bridge.
 ```
 
-```
+```text
 Runtime Error: Type 'State' in 'on' clause of mixin '_TickerProviderShim' not found.
 Ensure it's defined.
 ```
@@ -296,7 +296,7 @@ The existing codebase already has adapter patterns for bridging interpreted clas
 to native Flutter types:
 
 | Adapter | Purpose | Location |
-|---------|---------|----------|
+| --- | --- | --- |
 | `_InterpretedTickerProvider` | `TickerProvider` interface delegation | [d4rt_runtime_registrations.dart](../lib/src/d4rt_runtime_registrations.dart) |
 | `_InterpretedStatelessWidget` | `StatelessWidget.build()` delegation | same file |
 | `_InterpretedStatefulWidget` | `StatefulWidget.createState()` delegation | same file |
@@ -518,7 +518,7 @@ So the wrapper falls back through every path, the original
 `InterpretedFunction` is forwarded across the bridge, and the bridge's
 argument validator rejects it:
 
-```
+```text
 Argument Error: Invalid parameter "semanticsBuilder":
   expected ((Size) => List<CustomPainterSemantics>)?,
   got InterpretedFunction
@@ -613,7 +613,7 @@ This requires re-running the bridge generator and regenerating every
 
 ### Error Messages
 
-```
+```text
 NoSuchMethodError: The getter 'sendPort' was called on null.
 Null check operator used on a null value
 IsolateNameServer.registerPortWithName returned false
@@ -648,6 +648,7 @@ isolates and therefore cannot support:
 
 **Won't fix — fundamental limit.** The interpreter is intentionally single-threaded
 to maintain sandboxing guarantees. Supporting real isolates would require either:
+
 - Native host code to pre-spawn isolates and proxy interpreted code into them
   (very complex, breaks sandboxing), or
 - A first-class "simulated isolate" model (major interpreter rework, not planned).
@@ -663,7 +664,7 @@ This is tracked here as a known limitation rather than a bug.
 
 ### Error Messages
 
-```
+```text
 TimeoutException after 0:00:30.000000: Test timed out after 30 seconds.
   dart:isolate  _RawReceivePort._handleMessage
 ```
@@ -737,7 +738,7 @@ failures.
 
 ### Error Messages
 
-```
+```text
 flutter: Unable to find an action for an Intent with type _InterpretedIntent in an Actions widget.
 ```
 
@@ -764,6 +765,7 @@ interpreted Intent subclass has `runtimeType == _InterpretedIntent` — regardle
 script-level class name.
 
 When the `Actions` widget is constructed with:
+
 ```dart
 Actions(
   actions: {GreetIntent: greetAction, ToggleIntent: toggleAction},
@@ -784,7 +786,8 @@ runtime `Type` value without declaring a new class at compile time.
 
 The proxy factory emits a `debugPrint` warning the first time each interpreted Intent class
 is wrapped, identifying the class name and explaining the limitation:
-```
+
+```text
 [D4rt] D4rt-LIMIT: User-defined Intent subclass "GreetIntent" wrapped as _InterpretedIntent.
 Actions.invoke<GreetIntent> / type-keyed dispatch (...) will NOT work — all interpreted Intent
 subclasses share runtimeType _InterpretedIntent at runtime. Workaround: call
@@ -798,7 +801,7 @@ Dart classes with distinct `runtimeType` values. These can be used with `Actions
 and `Actions(actions: {T: myAction})` without any workaround:
 
 | SDK Intent Type | Works with `Actions.invoke`? |
-|----------------|------------------------------|
+| --- | --- |
 | `VoidCallbackIntent` | ✅ Yes |
 | `DismissIntent` | ✅ Yes |
 | `ScrollIntent` | ✅ Yes |
@@ -856,7 +859,7 @@ invoke sites.
 The following patterns were identified across the full retest corpus:
 
 | Pattern | Files | Works? |
-|---------|-------|--------|
+| --- | --- | --- |
 | SDK Intent types with `Actions.invoke` (e.g. `ScrollIntent`, `DismissIntent`) | Several | ✅ Yes |
 | User-defined `Action` subclass direct `invoke()` | Several | ✅ Yes |
 | `Actions(actions: {SdkIntent: action})` widget construction | Several | ✅ Yes |

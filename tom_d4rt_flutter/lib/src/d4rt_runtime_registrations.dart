@@ -3038,9 +3038,10 @@ class _InterpretedInheritedWidget extends InheritedWidget
 /// Custom [InheritedElement] for [_InterpretedInheritedWidget].
 ///
 /// Overrides [debugDeactivated] to suppress the `_dependents.isEmpty`
-/// assertion. The assertion fires because [_deactivateRecursively] visits
-/// parents before children, so this element's dependents haven't removed
-/// themselves yet when `deactivate()` is called. In release mode this is
+/// assertion. The assertion fires because the framework's
+/// `_deactivateRecursively` visits parents before children, so this
+/// element's dependents haven't removed themselves yet when `deactivate()`
+/// is called. In release mode this is
 /// non-fatal — `finalizeTree()` completes the cleanup correctly. In debug
 /// mode the assertion throws from inside `finalizeTree()`, interrupting the
 /// deactivation pass and leaving the element tree in a partially deactivated

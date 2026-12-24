@@ -1,5 +1,15 @@
 # Changelog
 
+## 2.0.1
+
+### Changed — doc comments name only what exists (02_flutterm8)
+
+The `_InterpretedInheritedElement` doc names Flutter's private `_deactivateRecursively` in backticks rather than as a reference, which named nothing in the library (`buildkit :check --rule dartdoc`). `doc/interpreter_unfixable.md`: the table of contents links the renamed E8, L1, U6, U7, U15 and U17 entries by their current headings (E8 with its current title and status), and the RC-9 link points at the guide's current section.
+
+Comment and documentation only; no behaviour changes.
+
+Name resolution: no
+
 ## 2.0.0
 
 ### Breaking — the bridges compile on Flutter 3.47 and 3.50; API deprecated before Flutter v3.9 is no longer bridged (02_flutterm4)

@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.83.1
+
+### Changed — doc comments name only what exists (02_flutterm8)
+
+`BridgeGenerator`'s note on excluded constructors names `_isConstructorExcluded`, the method that consults the set, instead of `_emitClassBridge`, which does not exist (`buildkit :check --rule dartdoc`).
+
+Comment and documentation only; no behaviour changes.
+
+Name resolution: no
+
 ## 1.83.0
 
 ### Fixed — every name a generated file writes has its import (02_flutterm6)

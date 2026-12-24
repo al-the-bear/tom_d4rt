@@ -1382,7 +1382,7 @@ class BridgeGenerator {
   ///
   /// Set at the start of [generateBridges] / [generateBridgesWithWriter] from
   /// the module's `excludeConstructors` config and consulted in
-  /// [_emitClassBridge] so a single constructor can be pruned while the class
+  /// [_isConstructorExcluded] so a single constructor can be pruned while the class
   /// is otherwise bridged. See [ModuleConfig.excludeConstructors].
   Set<String> _excludeConstructors = const {};
 
