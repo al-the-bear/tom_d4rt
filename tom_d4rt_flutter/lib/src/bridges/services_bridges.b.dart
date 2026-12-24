@@ -1,6 +1,6 @@
 // D4rt Bridge - Generated file, do not edit
 // Sources: 44 files
-// Generated: 2026-12-22T20:47:20.949377 by tom_d4rt_generator 1.81.0
+// Generated: 2026-12-24T08:40:55.902555 by tom_d4rt_generator 1.81.0
 
 // ignore_for_file: unused_import, deprecated_member_use, prefer_function_declarations_over_variables, implementation_imports, sort_child_properties_last, non_constant_identifier_names, avoid_function_literals_in_foreach_calls, invalid_use_of_protected_member, unnecessary_non_null_assertion, invalid_use_of_visible_for_testing_member, unnecessary_cast, unused_local_variable, no_leading_underscores_for_local_identifiers, prefer_is_empty, unnecessary_question_mark, unreachable_switch_case, unintended_html_in_doc_comment, empty_constructor_bodies, prefer_const_constructors_in_immutables, prefer_final_fields, unused_field, must_call_super, no_logic_in_create_state, use_key_in_widget_constructors, annotate_overrides, non_const_argument_for_const_parameter, unnecessary_import
 // ignore_for_file: type=lint, strict_raw_type, inference_failure_on_instance_creation, inference_failure_on_function_invocation
@@ -698,7 +698,6 @@ class FlutterServicesBridge {
     return [
       'VoidCallback',
       'MessageHandler',
-      'PlatformMessageResponseCallback',
       'KeyEventCallback',
       'SystemUiChangeCallback',
       'AsyncCallback',
@@ -774,7 +773,6 @@ class FlutterServicesBridge {
     return {
       'VoidCallback': (required: 0, max: 0),
       'MessageHandler': (required: 1, max: 1),
-      'PlatformMessageResponseCallback': (required: 1, max: 1),
       'KeyEventCallback': (required: 1, max: 1),
       'SystemUiChangeCallback': (required: 1, max: 1),
       'AsyncCallback': (required: 0, max: 0),
@@ -4635,17 +4633,6 @@ BridgedClass _createBinaryMessengerBridge() {
     constructors: {
     },
     methods: {
-      'handlePlatformMessage': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_14.BinaryMessenger>(target, 'BinaryMessenger');
-        D4.requireMinArgs(positional, 3, 'handlePlatformMessage');
-        final channel = D4.getRequiredArg<String>(positional, 0, 'channel', 'handlePlatformMessage');
-        final data = D4.getRequiredArg<ByteData?>(positional, 1, 'data', 'handlePlatformMessage');
-        if (positional.length <= 2) {
-          throw ArgumentError('handlePlatformMessage: Missing required argument "callback" at position 2');
-        }
-        final callbackRaw = positional[2];
-        return t.handlePlatformMessage(channel, data, callbackRaw == null ? null : (ByteData? p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
-      },
       'send': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_14.BinaryMessenger>(target, 'BinaryMessenger');
         D4.requireMinArgs(positional, 2, 'send');
@@ -4666,7 +4653,6 @@ BridgedClass _createBinaryMessengerBridge() {
       },
     },
     methodSignatures: {
-      'handlePlatformMessage': 'Future<void> handlePlatformMessage(String channel, ByteData? data, PlatformMessageResponseCallback? callback)',
       'send': 'Future<ByteData?>? send(String channel, ByteData? message)',
       'setMessageHandler': 'void setMessageHandler(String channel, MessageHandler? handler)',
     },
@@ -7037,7 +7023,6 @@ BridgedClass _createServicesBindingBridge() {
       'defaultBinaryMessenger': (visitor, target) => D4.validateTarget<$flutter_15.ServicesBinding>(target, 'ServicesBinding').defaultBinaryMessenger,
       'channelBuffers': (visitor, target) => D4.validateTarget<$flutter_15.ServicesBinding>(target, 'ServicesBinding').channelBuffers,
       'restorationManager': (visitor, target) => D4.validateTarget<$flutter_15.ServicesBinding>(target, 'ServicesBinding').restorationManager,
-      'window': (visitor, target) => D4.validateTarget<$flutter_15.ServicesBinding>(target, 'ServicesBinding').window,
       'platformDispatcher': (visitor, target) => D4.validateTarget<$flutter_15.ServicesBinding>(target, 'ServicesBinding').platformDispatcher,
       'locked': (visitor, target) => D4.validateTarget<$flutter_15.ServicesBinding>(target, 'ServicesBinding').locked,
       'lifecycleState': (visitor, target) => D4.validateTarget<$flutter_15.ServicesBinding>(target, 'ServicesBinding').lifecycleState,
@@ -7464,7 +7449,6 @@ BridgedClass _createServicesBindingBridge() {
       'defaultBinaryMessenger': 'BinaryMessenger get defaultBinaryMessenger',
       'channelBuffers': 'ChannelBuffers get channelBuffers',
       'restorationManager': 'RestorationManager get restorationManager',
-      'window': 'SingletonFlutterWindow get window',
       'platformDispatcher': 'PlatformDispatcher get platformDispatcher',
       'locked': 'bool get locked',
       'lifecycleState': 'AppLifecycleState? get lifecycleState',
@@ -11133,11 +11117,10 @@ BridgedClass _createSystemNavigatorBridge() {
         return $flutter_45.SystemNavigator.selectMultiEntryHistory();
       },
       'routeInformationUpdated': (visitor, positional, named, typeArgs) {
-        final location = D4.getOptionalNamedArg<String?>(named, 'location');
         final uri = D4.getOptionalNamedArg<Uri?>(named, 'uri');
         final state = D4.getOptionalNamedArg<Object?>(named, 'state');
         final replace = D4.getNamedArgWithDefault<bool>(named, 'replace', false);
-        return $flutter_45.SystemNavigator.routeInformationUpdated(location: location, uri: uri, state: state, replace: replace);
+        return $flutter_45.SystemNavigator.routeInformationUpdated(uri: uri, state: state, replace: replace);
       },
     },
     staticMethodSignatures: {
@@ -11145,7 +11128,7 @@ BridgedClass _createSystemNavigatorBridge() {
       'pop': 'Future<void> pop({bool? animated})',
       'selectSingleEntryHistory': 'Future<void> selectSingleEntryHistory()',
       'selectMultiEntryHistory': 'Future<void> selectMultiEntryHistory()',
-      'routeInformationUpdated': 'Future<void> routeInformationUpdated({String? location, Uri? uri, Object? state, bool replace = false})',
+      'routeInformationUpdated': 'Future<void> routeInformationUpdated({Uri? uri, Object? state, bool replace = false})',
     },
   );
 }
