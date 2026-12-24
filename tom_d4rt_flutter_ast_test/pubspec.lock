@@ -548,17 +548,17 @@ packages:
     dependency: "direct main"
     description:
       name: tom_d4rt_ast
-      sha256: a2bfa683b6ef102bafffb22e189e13181e3e9e955dd266739e418bfe670cbd28
+      sha256: "6c7716fd7d1e5baa2f1bb3d44662482d73a7fab668d16b376a0972b573b70a53"
       url: "https://pub.dev"
     source: hosted
-    version: "0.276.0"
+    version: "0.276.1"
   tom_d4rt_flutter_ast:
     dependency: "direct main"
     description:
       path: "../tom_d4rt_flutter_ast"
       relative: true
     source: path
-    version: "2.0.1"
+    version: "2.1.0"
   tom_dcli:
     dependency: transitive
     description:
@@ -648,5 +648,5 @@ packages:
     source: hosted
     version: "2.2.4"
 sdks:
-  dart: ">=3.13.0 <4.0.0"
-  flutter: ">=3.47.0"
+  dart: ">=3.14.0 <4.0.0"
+  flutter: ">=3.50.0"
