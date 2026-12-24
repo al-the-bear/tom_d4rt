@@ -1,6 +1,6 @@
 // D4rt Bridge - Generated file, do not edit
 // Sources: 5 files
-// Generated: 2026-12-24T08:40:55.022080 by tom_d4rt_generator 1.81.0
+// Generated: 2026-12-24T20:08:54.047439 by tom_d4rt_generator 1.83.2
 
 // ignore_for_file: unused_import, deprecated_member_use, prefer_function_declarations_over_variables, implementation_imports, sort_child_properties_last, non_constant_identifier_names, avoid_function_literals_in_foreach_calls, invalid_use_of_protected_member, unnecessary_non_null_assertion, invalid_use_of_visible_for_testing_member, unnecessary_cast, unused_local_variable, no_leading_underscores_for_local_identifiers, prefer_is_empty, unnecessary_question_mark, unreachable_switch_case, unintended_html_in_doc_comment, empty_constructor_bodies, prefer_const_constructors_in_immutables, prefer_final_fields, unused_field, must_call_super, no_logic_in_create_state, use_key_in_widget_constructors, annotate_overrides, non_const_argument_for_const_parameter, unnecessary_import
 // ignore_for_file: type=lint, strict_raw_type, inference_failure_on_instance_creation, inference_failure_on_function_invocation
@@ -20,12 +20,12 @@ import 'package:flutter/semantics.dart' as $flutter_7;
 import 'package:flutter/semantics.dart' as $flutter_8;
 import 'package:flutter/semantics.dart' as $flutter_9;
 import 'package:flutter/painting.dart' as $flutter_10;
+import 'package:listen/listen.dart' as $listen_1;
 import 'package:tom_d4rt_flutter/src/d4rt_user_bridges/basic_message_channel_user_bridge.dart' as $tom_d4rt_flutter_1;
 import 'package:tom_d4rt_flutter/src/d4rt_user_bridges/state_user_bridge.dart' as $tom_d4rt_flutter_2;
 import 'package:tom_d4rt_flutter/src/d4rt_user_bridges/strut_style_user_bridge.dart' as $tom_d4rt_flutter_3;
 import 'package:tom_d4rt_flutter/src/d4rt_user_bridges/text_user_bridge.dart' as $tom_d4rt_flutter_4;
 import 'package:vector_math/vector_math_64.dart' as $vector_math_1;
-import 'package:flutter/foundation.dart' as $aux_flutter_2;
 
 /// Bridge class for flutter_semantics module.
 class FlutterSemanticsBridge {
@@ -432,6 +432,7 @@ class FlutterSemanticsBridge {
       (source: 'package:flutter/src/services/text_input.dart', target: 'package:vector_math/vector_math_64.dart', show: {'Matrix4'}, hide: null),
       (source: 'package:flutter/src/services/text_input.dart', target: 'package:flutter/src/services/autofill.dart', show: {'AutofillConfiguration', 'AutofillScope'}, hide: null),
       (source: 'package:flutter/src/services/text_input.dart', target: 'package:flutter/src/services/text_editing.dart', show: {'TextSelection'}, hide: null),
+      (source: 'package:flutter/src/services/text_input.dart', target: 'package:flutter/src/services/text_editing_delta.dart', show: {'TextEditingDelta'}, hide: null),
       (source: 'package:flutter/src/services/text_editing_delta.dart', target: 'dart:ui', show: {'TextRange'}, hide: null),
       (source: 'package:flutter/src/services/text_editing_delta.dart', target: 'package:flutter/src/services/text_editing.dart', show: {'TextSelection'}, hide: null),
       (source: 'package:flutter/src/services/text_editing_delta.dart', target: 'package:flutter/src/services/text_input.dart', show: {'TextEditingValue'}, hide: null),
@@ -1930,6 +1931,10 @@ BridgedClass _createSemanticsDataBridge() {
         final action = D4.getRequiredArg<SemanticsAction>(positional, 0, 'action', 'hasAction');
         return t.hasAction(action);
       },
+      'toJson': (visitor, target, positional, named, typeArgs) {
+        final t = D4.validateTarget<$flutter_7.SemanticsData>(target, 'SemanticsData');
+        return t.toJson();
+      },
       'toStringShort': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_7.SemanticsData>(target, 'SemanticsData');
         return t.toStringShort();
@@ -1966,6 +1971,7 @@ BridgedClass _createSemanticsDataBridge() {
     methodSignatures: {
       'hasFlag': 'bool hasFlag(SemanticsFlag flag)',
       'hasAction': 'bool hasAction(SemanticsAction action)',
+      'toJson': 'Map<String, Object?> toJson()',
       'toStringShort': 'String toStringShort()',
       'debugFillProperties': 'void debugFillProperties(DiagnosticPropertiesBuilder properties)',
       'toString': 'String toString({DiagnosticLevel minLevel = DiagnosticLevel.info})',
@@ -2637,6 +2643,10 @@ BridgedClass _createSemanticsNodeBridge() {
         final childOrder = D4.getRequiredArg<$flutter_7.DebugSemanticsDumpOrder>(positional, 0, 'childOrder', 'debugListChildrenInOrder');
         return t.debugListChildrenInOrder(childOrder);
       },
+      'toJson': (visitor, target, positional, named, typeArgs) {
+        final t = D4.validateTarget<$flutter_7.SemanticsNode>(target, 'SemanticsNode');
+        return t.toJson();
+      },
       'toString': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_7.SemanticsNode>(target, 'SemanticsNode');
         final minLevel = D4.getNamedArgWithDefault<$flutter_3.DiagnosticLevel>(named, 'minLevel', $flutter_3.DiagnosticLevel.info);
@@ -2668,6 +2678,7 @@ BridgedClass _createSemanticsNodeBridge() {
       'toDiagnosticsNode': 'DiagnosticsNode toDiagnosticsNode({String? name, DiagnosticsTreeStyle? style = DiagnosticsTreeStyle.sparse, DebugSemanticsDumpOrder childOrder = DebugSemanticsDumpOrder.traversalOrder})',
       'debugDescribeChildren': 'List<DiagnosticsNode> debugDescribeChildren({DebugSemanticsDumpOrder childOrder = DebugSemanticsDumpOrder.traversalOrder})',
       'debugListChildrenInOrder': 'List<SemanticsNode> debugListChildrenInOrder(DebugSemanticsDumpOrder childOrder)',
+      'toJson': 'Map<String, Object?> toJson()',
       'toString': 'String toString({DiagnosticLevel minLevel = DiagnosticLevel.info})',
       'toStringShallow': 'String toStringShallow({String joiner = \', \', DiagnosticLevel minLevel = DiagnosticLevel.debug})',
     },

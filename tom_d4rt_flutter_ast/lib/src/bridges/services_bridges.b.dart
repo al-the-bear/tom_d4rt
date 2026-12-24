@@ -1,6 +1,6 @@
 // D4rt Bridge - Generated file, do not edit
 // Sources: 44 files
-// Generated: 2026-12-24T08:00:27.507507 by tom_d4rt_generator 1.81.0
+// Generated: 2026-12-24T20:12:28.069584 by tom_d4rt_generator 1.83.2
 
 // ignore_for_file: unused_import, deprecated_member_use, prefer_function_declarations_over_variables, implementation_imports, sort_child_properties_last, non_constant_identifier_names, avoid_function_literals_in_foreach_calls, invalid_use_of_protected_member, unnecessary_non_null_assertion, invalid_use_of_visible_for_testing_member, unnecessary_cast, unused_local_variable, no_leading_underscores_for_local_identifiers, prefer_is_empty, unnecessary_question_mark, unreachable_switch_case, unintended_html_in_doc_comment, empty_constructor_bodies, prefer_const_constructors_in_immutables, prefer_final_fields, unused_field, must_call_super, no_logic_in_create_state, use_key_in_widget_constructors, annotate_overrides, non_const_argument_for_const_parameter, unnecessary_import
 // ignore_for_file: type=lint, strict_raw_type, inference_failure_on_instance_creation, inference_failure_on_function_invocation
@@ -18,10 +18,10 @@ import 'package:flutter/foundation.dart' as $flutter_2;
 import 'package:flutter/foundation.dart' as $flutter_3;
 import 'package:flutter/foundation.dart' as $flutter_4;
 import 'package:flutter/foundation.dart' as $flutter_5;
-import 'package:flutter/foundation.dart' as $flutter_6;
-import 'package:flutter/gestures.dart' as $flutter_7;
+import 'package:flutter/gestures.dart' as $flutter_6;
+import 'package:flutter/scheduler.dart' as $flutter_7;
 import 'package:flutter/scheduler.dart' as $flutter_8;
-import 'package:flutter/scheduler.dart' as $flutter_9;
+import 'package:flutter/services.dart' as $flutter_9;
 import 'package:flutter/services.dart' as $flutter_10;
 import 'package:flutter/services.dart' as $flutter_11;
 import 'package:flutter/services.dart' as $flutter_12;
@@ -59,13 +59,13 @@ import 'package:flutter/services.dart' as $flutter_43;
 import 'package:flutter/services.dart' as $flutter_44;
 import 'package:flutter/services.dart' as $flutter_45;
 import 'package:flutter/services.dart' as $flutter_46;
-import 'package:flutter/services.dart' as $flutter_47;
-import 'package:flutter/painting.dart' as $flutter_48;
+import 'package:flutter/painting.dart' as $flutter_47;
+import 'package:flutter/services.dart' as $flutter_48;
 import 'package:flutter/services.dart' as $flutter_49;
 import 'package:flutter/services.dart' as $flutter_50;
 import 'package:flutter/services.dart' as $flutter_51;
 import 'package:flutter/services.dart' as $flutter_52;
-import 'package:flutter/services.dart' as $flutter_53;
+import 'package:listen/listen.dart' as $listen_1;
 import 'package:tom_d4rt_flutter_ast/src/d4rt_user_bridges/basic_message_channel_user_bridge.dart' as $tom_d4rt_flutter_ast_1;
 import 'package:tom_d4rt_flutter_ast/src/d4rt_user_bridges/scene_builder_user_bridge.dart' as $tom_d4rt_flutter_ast_2;
 import 'package:tom_d4rt_flutter_ast/src/d4rt_user_bridges/state_user_bridge.dart' as $tom_d4rt_flutter_ast_3;
@@ -349,131 +349,131 @@ class FlutterServicesBridge {
   /// lookup thunk without building the BridgedClass.
   static Map<String, Type> bridgeClassTypes() {
     return {
-      'AssetBundle': $flutter_11.AssetBundle,
-      'NetworkAssetBundle': $flutter_11.NetworkAssetBundle,
-      'CachingAssetBundle': $flutter_11.CachingAssetBundle,
-      'PlatformAssetBundle': $flutter_11.PlatformAssetBundle,
-      'AssetManifest': $flutter_12.AssetManifest,
-      'AssetMetadata': $flutter_12.AssetMetadata,
-      'AutofillHints': $flutter_13.AutofillHints,
-      'AutofillConfiguration': $flutter_13.AutofillConfiguration,
-      'AutofillClient': $flutter_13.AutofillClient,
-      'AutofillScope': $flutter_13.AutofillScope,
-      'AutofillScopeMixin': $flutter_13.AutofillScopeMixin,
-      'TextInputType': $flutter_51.TextInputType,
-      'TextInputConfiguration': $flutter_51.TextInputConfiguration,
-      'RawFloatingCursorPoint': $flutter_51.RawFloatingCursorPoint,
-      'TextEditingValue': $flutter_51.TextEditingValue,
-      'ScribbleClient': $flutter_51.ScribbleClient,
-      'SelectionRect': $flutter_51.SelectionRect,
-      'TextInputStyle': $flutter_51.TextInputStyle,
-      'TextInputConnection': $flutter_51.TextInputConnection,
-      'TextInput': $flutter_51.TextInput,
-      'SystemContextMenuController': $flutter_51.SystemContextMenuController,
-      'IOSSystemContextMenuItemData': $flutter_51.IOSSystemContextMenuItemData,
-      'IOSSystemContextMenuItemDataCopy': $flutter_51.IOSSystemContextMenuItemDataCopy,
-      'IOSSystemContextMenuItemDataCut': $flutter_51.IOSSystemContextMenuItemDataCut,
-      'IOSSystemContextMenuItemDataPaste': $flutter_51.IOSSystemContextMenuItemDataPaste,
-      'IOSSystemContextMenuItemDataSelectAll': $flutter_51.IOSSystemContextMenuItemDataSelectAll,
-      'IOSSystemContextMenuItemDataLookUp': $flutter_51.IOSSystemContextMenuItemDataLookUp,
-      'IOSSystemContextMenuItemDataSearchWeb': $flutter_51.IOSSystemContextMenuItemDataSearchWeb,
-      'IOSSystemContextMenuItemDataShare': $flutter_51.IOSSystemContextMenuItemDataShare,
-      'IOSSystemContextMenuItemDataLiveText': $flutter_51.IOSSystemContextMenuItemDataLiveText,
-      'IOSSystemContextMenuItemDataCustom': $flutter_51.IOSSystemContextMenuItemDataCustom,
-      'TextSelectionDelegate': $flutter_51.TextSelectionDelegate,
-      'TextInputClient': $flutter_51.TextInputClient,
-      'DeltaTextInputClient': $flutter_51.DeltaTextInputClient,
-      'TextInputControl': $flutter_51.TextInputControl,
-      'TextEditingDelta': $flutter_49.TextEditingDelta,
-      'TextEditingDeltaInsertion': $flutter_49.TextEditingDeltaInsertion,
-      'TextEditingDeltaDeletion': $flutter_49.TextEditingDeltaDeletion,
-      'TextEditingDeltaReplacement': $flutter_49.TextEditingDeltaReplacement,
-      'TextEditingDeltaNonTextUpdate': $flutter_49.TextEditingDeltaNonTextUpdate,
-      'BinaryMessenger': $flutter_14.BinaryMessenger,
-      'KeyboardKey': $flutter_26.KeyboardKey,
-      'LogicalKeyboardKey': $flutter_26.LogicalKeyboardKey,
-      'PhysicalKeyboardKey': $flutter_26.PhysicalKeyboardKey,
-      'KeyEvent': $flutter_24.KeyEvent,
-      'KeyDownEvent': $flutter_24.KeyDownEvent,
-      'KeyUpEvent': $flutter_24.KeyUpEvent,
-      'KeyRepeatEvent': $flutter_24.KeyRepeatEvent,
-      'HardwareKeyboard': $flutter_24.HardwareKeyboard,
-      'RestorationManager': $flutter_38.RestorationManager,
-      'RestorationBucket': $flutter_38.RestorationBucket,
-      'ServicesBinding': $flutter_15.ServicesBinding,
-      'SystemContextMenuClient': $flutter_15.SystemContextMenuClient,
-      'BrowserContextMenu': $flutter_16.BrowserContextMenu,
-      'ClipboardData': $flutter_17.ClipboardData,
-      'Clipboard': $flutter_17.Clipboard,
-      'DeferredComponent': $flutter_19.DeferredComponent,
-      'FlutterVersion': $flutter_21.FlutterVersion,
-      'FontLoader': $flutter_22.FontLoader,
-      'HapticFeedback': $flutter_23.HapticFeedback,
-      'KeyboardInsertedContent': $flutter_25.KeyboardInsertedContent,
-      'LiveText': $flutter_28.LiveText,
-      'MessageCodec': $flutter_29.MessageCodec,
-      'MethodCall': $flutter_29.MethodCall,
-      'MethodCodec': $flutter_29.MethodCodec,
-      'PlatformException': $flutter_29.PlatformException,
-      'MissingPluginException': $flutter_29.MissingPluginException,
-      'BinaryCodec': $flutter_30.BinaryCodec,
-      'StringCodec': $flutter_30.StringCodec,
-      'JSONMessageCodec': $flutter_30.JSONMessageCodec,
-      'JSONMethodCodec': $flutter_30.JSONMethodCodec,
-      'StandardMessageCodec': $flutter_30.StandardMessageCodec,
-      'StandardMethodCodec': $flutter_30.StandardMethodCodec,
-      'PointerEvent': $flutter_7.PointerEvent,
-      'MouseCursorManager': $flutter_31.MouseCursorManager,
-      'MouseCursorSession': $flutter_31.MouseCursorSession,
-      'MouseCursor': $flutter_31.MouseCursor,
-      'SystemMouseCursor': $flutter_31.SystemMouseCursor,
-      'SystemMouseCursors': $flutter_31.SystemMouseCursors,
-      'MouseTrackerAnnotation': $flutter_32.MouseTrackerAnnotation,
-      'BasicMessageChannel': $flutter_33.BasicMessageChannel,
-      'MethodChannel': $flutter_33.MethodChannel,
-      'OptionalMethodChannel': $flutter_33.OptionalMethodChannel,
-      'EventChannel': $flutter_33.EventChannel,
-      'PlatformViewsRegistry': $flutter_34.PlatformViewsRegistry,
-      'PlatformViewsService': $flutter_34.PlatformViewsService,
-      'AndroidPointerProperties': $flutter_34.AndroidPointerProperties,
-      'AndroidPointerCoords': $flutter_34.AndroidPointerCoords,
-      'AndroidMotionEvent': $flutter_34.AndroidMotionEvent,
-      'AndroidViewController': $flutter_34.AndroidViewController,
-      'SurfaceAndroidViewController': $flutter_34.SurfaceAndroidViewController,
-      'ExpensiveAndroidViewController': $flutter_34.ExpensiveAndroidViewController,
-      'HybridAndroidViewController': $flutter_34.HybridAndroidViewController,
-      'TextureAndroidViewController': $flutter_34.TextureAndroidViewController,
-      'DarwinPlatformViewController': $flutter_34.DarwinPlatformViewController,
-      'UiKitViewController': $flutter_34.UiKitViewController,
-      'AppKitViewController': $flutter_34.AppKitViewController,
-      'PlatformViewController': $flutter_34.PlatformViewController,
-      'PredictiveBackEvent': $flutter_35.PredictiveBackEvent,
-      'ProcessTextAction': $flutter_36.ProcessTextAction,
-      'ProcessTextService': $flutter_36.ProcessTextService,
-      'DefaultProcessTextService': $flutter_36.DefaultProcessTextService,
-      'Scribe': $flutter_39.Scribe,
-      'SensitiveContentService': $flutter_40.SensitiveContentService,
-      'SuggestionSpan': $flutter_42.SuggestionSpan,
-      'SpellCheckResults': $flutter_42.SpellCheckResults,
-      'SpellCheckService': $flutter_42.SpellCheckService,
-      'DefaultSpellCheckService': $flutter_42.DefaultSpellCheckService,
-      'SystemChannels': $flutter_43.SystemChannels,
-      'ApplicationSwitcherDescription': $flutter_44.ApplicationSwitcherDescription,
-      'SystemUiOverlayStyle': $flutter_44.SystemUiOverlayStyle,
-      'SystemChrome': $flutter_44.SystemChrome,
-      'SystemNavigator': $flutter_45.SystemNavigator,
-      'SystemSound': $flutter_46.SystemSound,
-      'TextBoundary': $flutter_47.TextBoundary,
-      'CharacterBoundary': $flutter_47.CharacterBoundary,
-      'LineBoundary': $flutter_47.LineBoundary,
-      'ParagraphBoundary': $flutter_47.ParagraphBoundary,
-      'DocumentBoundary': $flutter_47.DocumentBoundary,
-      'TextInputFormatter': $flutter_50.TextInputFormatter,
-      'FilteringTextInputFormatter': $flutter_50.FilteringTextInputFormatter,
-      'LengthLimitingTextInputFormatter': $flutter_50.LengthLimitingTextInputFormatter,
-      'TextLayoutMetrics': $flutter_52.TextLayoutMetrics,
-      'UndoManager': $flutter_53.UndoManager,
-      'UndoManagerClient': $flutter_53.UndoManagerClient,
+      'AssetBundle': $flutter_10.AssetBundle,
+      'NetworkAssetBundle': $flutter_10.NetworkAssetBundle,
+      'CachingAssetBundle': $flutter_10.CachingAssetBundle,
+      'PlatformAssetBundle': $flutter_10.PlatformAssetBundle,
+      'AssetManifest': $flutter_11.AssetManifest,
+      'AssetMetadata': $flutter_11.AssetMetadata,
+      'AutofillHints': $flutter_12.AutofillHints,
+      'AutofillConfiguration': $flutter_12.AutofillConfiguration,
+      'AutofillClient': $flutter_12.AutofillClient,
+      'AutofillScope': $flutter_12.AutofillScope,
+      'AutofillScopeMixin': $flutter_12.AutofillScopeMixin,
+      'TextInputType': $flutter_50.TextInputType,
+      'TextInputConfiguration': $flutter_50.TextInputConfiguration,
+      'RawFloatingCursorPoint': $flutter_50.RawFloatingCursorPoint,
+      'TextEditingValue': $flutter_50.TextEditingValue,
+      'ScribbleClient': $flutter_50.ScribbleClient,
+      'SelectionRect': $flutter_50.SelectionRect,
+      'TextInputStyle': $flutter_50.TextInputStyle,
+      'TextInputConnection': $flutter_50.TextInputConnection,
+      'TextInput': $flutter_50.TextInput,
+      'SystemContextMenuController': $flutter_50.SystemContextMenuController,
+      'IOSSystemContextMenuItemData': $flutter_50.IOSSystemContextMenuItemData,
+      'IOSSystemContextMenuItemDataCopy': $flutter_50.IOSSystemContextMenuItemDataCopy,
+      'IOSSystemContextMenuItemDataCut': $flutter_50.IOSSystemContextMenuItemDataCut,
+      'IOSSystemContextMenuItemDataPaste': $flutter_50.IOSSystemContextMenuItemDataPaste,
+      'IOSSystemContextMenuItemDataSelectAll': $flutter_50.IOSSystemContextMenuItemDataSelectAll,
+      'IOSSystemContextMenuItemDataLookUp': $flutter_50.IOSSystemContextMenuItemDataLookUp,
+      'IOSSystemContextMenuItemDataSearchWeb': $flutter_50.IOSSystemContextMenuItemDataSearchWeb,
+      'IOSSystemContextMenuItemDataShare': $flutter_50.IOSSystemContextMenuItemDataShare,
+      'IOSSystemContextMenuItemDataLiveText': $flutter_50.IOSSystemContextMenuItemDataLiveText,
+      'IOSSystemContextMenuItemDataCustom': $flutter_50.IOSSystemContextMenuItemDataCustom,
+      'TextSelectionDelegate': $flutter_50.TextSelectionDelegate,
+      'TextInputClient': $flutter_50.TextInputClient,
+      'DeltaTextInputClient': $flutter_50.DeltaTextInputClient,
+      'TextInputControl': $flutter_50.TextInputControl,
+      'TextEditingDelta': $flutter_48.TextEditingDelta,
+      'TextEditingDeltaInsertion': $flutter_48.TextEditingDeltaInsertion,
+      'TextEditingDeltaDeletion': $flutter_48.TextEditingDeltaDeletion,
+      'TextEditingDeltaReplacement': $flutter_48.TextEditingDeltaReplacement,
+      'TextEditingDeltaNonTextUpdate': $flutter_48.TextEditingDeltaNonTextUpdate,
+      'BinaryMessenger': $flutter_13.BinaryMessenger,
+      'KeyboardKey': $flutter_25.KeyboardKey,
+      'LogicalKeyboardKey': $flutter_25.LogicalKeyboardKey,
+      'PhysicalKeyboardKey': $flutter_25.PhysicalKeyboardKey,
+      'KeyEvent': $flutter_23.KeyEvent,
+      'KeyDownEvent': $flutter_23.KeyDownEvent,
+      'KeyUpEvent': $flutter_23.KeyUpEvent,
+      'KeyRepeatEvent': $flutter_23.KeyRepeatEvent,
+      'HardwareKeyboard': $flutter_23.HardwareKeyboard,
+      'RestorationManager': $flutter_37.RestorationManager,
+      'RestorationBucket': $flutter_37.RestorationBucket,
+      'ServicesBinding': $flutter_14.ServicesBinding,
+      'SystemContextMenuClient': $flutter_14.SystemContextMenuClient,
+      'BrowserContextMenu': $flutter_15.BrowserContextMenu,
+      'ClipboardData': $flutter_16.ClipboardData,
+      'Clipboard': $flutter_16.Clipboard,
+      'DeferredComponent': $flutter_18.DeferredComponent,
+      'FlutterVersion': $flutter_20.FlutterVersion,
+      'FontLoader': $flutter_21.FontLoader,
+      'HapticFeedback': $flutter_22.HapticFeedback,
+      'KeyboardInsertedContent': $flutter_24.KeyboardInsertedContent,
+      'LiveText': $flutter_27.LiveText,
+      'MessageCodec': $flutter_28.MessageCodec,
+      'MethodCall': $flutter_28.MethodCall,
+      'MethodCodec': $flutter_28.MethodCodec,
+      'PlatformException': $flutter_28.PlatformException,
+      'MissingPluginException': $flutter_28.MissingPluginException,
+      'BinaryCodec': $flutter_29.BinaryCodec,
+      'StringCodec': $flutter_29.StringCodec,
+      'JSONMessageCodec': $flutter_29.JSONMessageCodec,
+      'JSONMethodCodec': $flutter_29.JSONMethodCodec,
+      'StandardMessageCodec': $flutter_29.StandardMessageCodec,
+      'StandardMethodCodec': $flutter_29.StandardMethodCodec,
+      'PointerEvent': $flutter_6.PointerEvent,
+      'MouseCursorManager': $flutter_30.MouseCursorManager,
+      'MouseCursorSession': $flutter_30.MouseCursorSession,
+      'MouseCursor': $flutter_30.MouseCursor,
+      'SystemMouseCursor': $flutter_30.SystemMouseCursor,
+      'SystemMouseCursors': $flutter_30.SystemMouseCursors,
+      'MouseTrackerAnnotation': $flutter_31.MouseTrackerAnnotation,
+      'BasicMessageChannel': $flutter_32.BasicMessageChannel,
+      'MethodChannel': $flutter_32.MethodChannel,
+      'OptionalMethodChannel': $flutter_32.OptionalMethodChannel,
+      'EventChannel': $flutter_32.EventChannel,
+      'PlatformViewsRegistry': $flutter_33.PlatformViewsRegistry,
+      'PlatformViewsService': $flutter_33.PlatformViewsService,
+      'AndroidPointerProperties': $flutter_33.AndroidPointerProperties,
+      'AndroidPointerCoords': $flutter_33.AndroidPointerCoords,
+      'AndroidMotionEvent': $flutter_33.AndroidMotionEvent,
+      'AndroidViewController': $flutter_33.AndroidViewController,
+      'SurfaceAndroidViewController': $flutter_33.SurfaceAndroidViewController,
+      'ExpensiveAndroidViewController': $flutter_33.ExpensiveAndroidViewController,
+      'HybridAndroidViewController': $flutter_33.HybridAndroidViewController,
+      'TextureAndroidViewController': $flutter_33.TextureAndroidViewController,
+      'DarwinPlatformViewController': $flutter_33.DarwinPlatformViewController,
+      'UiKitViewController': $flutter_33.UiKitViewController,
+      'AppKitViewController': $flutter_33.AppKitViewController,
+      'PlatformViewController': $flutter_33.PlatformViewController,
+      'PredictiveBackEvent': $flutter_34.PredictiveBackEvent,
+      'ProcessTextAction': $flutter_35.ProcessTextAction,
+      'ProcessTextService': $flutter_35.ProcessTextService,
+      'DefaultProcessTextService': $flutter_35.DefaultProcessTextService,
+      'Scribe': $flutter_38.Scribe,
+      'SensitiveContentService': $flutter_39.SensitiveContentService,
+      'SuggestionSpan': $flutter_41.SuggestionSpan,
+      'SpellCheckResults': $flutter_41.SpellCheckResults,
+      'SpellCheckService': $flutter_41.SpellCheckService,
+      'DefaultSpellCheckService': $flutter_41.DefaultSpellCheckService,
+      'SystemChannels': $flutter_42.SystemChannels,
+      'ApplicationSwitcherDescription': $flutter_43.ApplicationSwitcherDescription,
+      'SystemUiOverlayStyle': $flutter_43.SystemUiOverlayStyle,
+      'SystemChrome': $flutter_43.SystemChrome,
+      'SystemNavigator': $flutter_44.SystemNavigator,
+      'SystemSound': $flutter_45.SystemSound,
+      'TextBoundary': $flutter_46.TextBoundary,
+      'CharacterBoundary': $flutter_46.CharacterBoundary,
+      'LineBoundary': $flutter_46.LineBoundary,
+      'ParagraphBoundary': $flutter_46.ParagraphBoundary,
+      'DocumentBoundary': $flutter_46.DocumentBoundary,
+      'TextInputFormatter': $flutter_49.TextInputFormatter,
+      'FilteringTextInputFormatter': $flutter_49.FilteringTextInputFormatter,
+      'LengthLimitingTextInputFormatter': $flutter_49.LengthLimitingTextInputFormatter,
+      'TextLayoutMetrics': $flutter_51.TextLayoutMetrics,
+      'UndoManager': $flutter_52.UndoManager,
+      'UndoManagerClient': $flutter_52.UndoManagerClient,
     };
   }
 
@@ -848,84 +848,84 @@ class FlutterServicesBridge {
   /// Returns all bridged enum definitions.
   static List<BridgedEnumDefinition> bridgedEnums() {
     return [
-      BridgedEnumDefinition<$flutter_51.SmartDashesType>(
+      BridgedEnumDefinition<$flutter_50.SmartDashesType>(
         name: 'SmartDashesType',
-        values: $flutter_51.SmartDashesType.values,
+        values: $flutter_50.SmartDashesType.values,
       ),
-      BridgedEnumDefinition<$flutter_51.SmartQuotesType>(
+      BridgedEnumDefinition<$flutter_50.SmartQuotesType>(
         name: 'SmartQuotesType',
-        values: $flutter_51.SmartQuotesType.values,
+        values: $flutter_50.SmartQuotesType.values,
       ),
-      BridgedEnumDefinition<$flutter_51.TextInputAction>(
+      BridgedEnumDefinition<$flutter_50.TextInputAction>(
         name: 'TextInputAction',
-        values: $flutter_51.TextInputAction.values,
+        values: $flutter_50.TextInputAction.values,
       ),
-      BridgedEnumDefinition<$flutter_51.TextCapitalization>(
+      BridgedEnumDefinition<$flutter_50.TextCapitalization>(
         name: 'TextCapitalization',
-        values: $flutter_51.TextCapitalization.values,
+        values: $flutter_50.TextCapitalization.values,
       ),
-      BridgedEnumDefinition<$flutter_51.FloatingCursorDragState>(
+      BridgedEnumDefinition<$flutter_50.FloatingCursorDragState>(
         name: 'FloatingCursorDragState',
-        values: $flutter_51.FloatingCursorDragState.values,
+        values: $flutter_50.FloatingCursorDragState.values,
       ),
-      BridgedEnumDefinition<$flutter_51.SelectionChangedCause>(
+      BridgedEnumDefinition<$flutter_50.SelectionChangedCause>(
         name: 'SelectionChangedCause',
-        values: $flutter_51.SelectionChangedCause.values,
+        values: $flutter_50.SelectionChangedCause.values,
         staticGetters: {
-          'scribble': () => $flutter_51.SelectionChangedCause.scribble,
+          'scribble': () => $flutter_50.SelectionChangedCause.scribble,
         },
       ),
-      BridgedEnumDefinition<$flutter_24.KeyboardLockMode>(
+      BridgedEnumDefinition<$flutter_23.KeyboardLockMode>(
         name: 'KeyboardLockMode',
-        values: $flutter_24.KeyboardLockMode.values,
+        values: $flutter_23.KeyboardLockMode.values,
         getters: {
-          'logicalKey': (visitor, target) => (target as $flutter_24.KeyboardLockMode).logicalKey,
+          'logicalKey': (visitor, target) => (target as $flutter_23.KeyboardLockMode).logicalKey,
         },
         staticMethods: {
           'findLockByLogicalKey': (visitor, positional, named, typeArgs) {
-            return Function.apply($flutter_24.KeyboardLockMode.findLockByLogicalKey, positional, named.map((k, v) => MapEntry(Symbol(k), v)));
+            return Function.apply($flutter_23.KeyboardLockMode.findLockByLogicalKey, positional, named.map((k, v) => MapEntry(Symbol(k), v)));
           },
         },
       ),
-      BridgedEnumDefinition<$flutter_34.UiKitViewGestureBlockingPolicy>(
+      BridgedEnumDefinition<$flutter_33.UiKitViewGestureBlockingPolicy>(
         name: 'UiKitViewGestureBlockingPolicy',
-        values: $flutter_34.UiKitViewGestureBlockingPolicy.values,
+        values: $flutter_33.UiKitViewGestureBlockingPolicy.values,
       ),
-      BridgedEnumDefinition<$flutter_35.SwipeEdge>(
+      BridgedEnumDefinition<$flutter_34.SwipeEdge>(
         name: 'SwipeEdge',
-        values: $flutter_35.SwipeEdge.values,
+        values: $flutter_34.SwipeEdge.values,
       ),
-      BridgedEnumDefinition<$flutter_40.ContentSensitivity>(
+      BridgedEnumDefinition<$flutter_39.ContentSensitivity>(
         name: 'ContentSensitivity',
-        values: $flutter_40.ContentSensitivity.values,
+        values: $flutter_39.ContentSensitivity.values,
       ),
-      BridgedEnumDefinition<$flutter_41.ServicesServiceExtensions>(
+      BridgedEnumDefinition<$flutter_40.ServicesServiceExtensions>(
         name: 'ServicesServiceExtensions',
-        values: $flutter_41.ServicesServiceExtensions.values,
+        values: $flutter_40.ServicesServiceExtensions.values,
       ),
-      BridgedEnumDefinition<$flutter_44.DeviceOrientation>(
+      BridgedEnumDefinition<$flutter_43.DeviceOrientation>(
         name: 'DeviceOrientation',
-        values: $flutter_44.DeviceOrientation.values,
+        values: $flutter_43.DeviceOrientation.values,
       ),
-      BridgedEnumDefinition<$flutter_44.SystemUiOverlay>(
+      BridgedEnumDefinition<$flutter_43.SystemUiOverlay>(
         name: 'SystemUiOverlay',
-        values: $flutter_44.SystemUiOverlay.values,
+        values: $flutter_43.SystemUiOverlay.values,
       ),
-      BridgedEnumDefinition<$flutter_44.SystemUiMode>(
+      BridgedEnumDefinition<$flutter_43.SystemUiMode>(
         name: 'SystemUiMode',
-        values: $flutter_44.SystemUiMode.values,
+        values: $flutter_43.SystemUiMode.values,
       ),
-      BridgedEnumDefinition<$flutter_46.SystemSoundType>(
+      BridgedEnumDefinition<$flutter_45.SystemSoundType>(
         name: 'SystemSoundType',
-        values: $flutter_46.SystemSoundType.values,
+        values: $flutter_45.SystemSoundType.values,
       ),
-      BridgedEnumDefinition<$flutter_50.MaxLengthEnforcement>(
+      BridgedEnumDefinition<$flutter_49.MaxLengthEnforcement>(
         name: 'MaxLengthEnforcement',
-        values: $flutter_50.MaxLengthEnforcement.values,
+        values: $flutter_49.MaxLengthEnforcement.values,
       ),
-      BridgedEnumDefinition<$flutter_53.UndoDirection>(
+      BridgedEnumDefinition<$flutter_52.UndoDirection>(
         name: 'UndoDirection',
-        values: $flutter_53.UndoDirection.values,
+        values: $flutter_52.UndoDirection.values,
       ),
     ];
   }
@@ -1034,6 +1034,7 @@ class FlutterServicesBridge {
       (source: 'package:flutter/src/services/text_input.dart', target: 'package:vector_math/vector_math_64.dart', show: {'Matrix4'}, hide: null),
       (source: 'package:flutter/src/services/text_input.dart', target: 'package:flutter/src/services/autofill.dart', show: {'AutofillConfiguration', 'AutofillScope'}, hide: null),
       (source: 'package:flutter/src/services/text_input.dart', target: 'package:flutter/src/services/text_editing.dart', show: {'TextSelection'}, hide: null),
+      (source: 'package:flutter/src/services/text_input.dart', target: 'package:flutter/src/services/text_editing_delta.dart', show: {'TextEditingDelta'}, hide: null),
       (source: 'package:flutter/src/services/text_editing_delta.dart', target: 'dart:ui', show: {'TextRange'}, hide: null),
       (source: 'package:flutter/src/services/text_editing_delta.dart', target: 'package:flutter/src/services/text_editing.dart', show: {'TextSelection'}, hide: null),
       (source: 'package:flutter/src/services/text_editing_delta.dart', target: 'package:flutter/src/services/text_input.dart', show: {'TextEditingValue'}, hide: null),
@@ -1272,237 +1273,237 @@ class FlutterServicesBridge {
 
     if (include == null || include('package:flutter/src/services/app_version.dart')) {
     try {
-      interpreter.registerGlobalVariable('appBuildName', $flutter_10.appBuildName, importPath, sourceUri: 'package:flutter/src/services/app_version.dart');
+      interpreter.registerGlobalVariable('appBuildName', $flutter_9.appBuildName, importPath, sourceUri: 'package:flutter/src/services/app_version.dart');
     } catch (e) {
       errors.add('Failed to register variable "appBuildName": $e');
     }
     }
     if (include == null || include('package:flutter/src/services/app_version.dart')) {
     try {
-      interpreter.registerGlobalVariable('appBuildNumber', $flutter_10.appBuildNumber, importPath, sourceUri: 'package:flutter/src/services/app_version.dart');
+      interpreter.registerGlobalVariable('appBuildNumber', $flutter_9.appBuildNumber, importPath, sourceUri: 'package:flutter/src/services/app_version.dart');
     } catch (e) {
       errors.add('Failed to register variable "appBuildNumber": $e');
     }
     }
     if (include == null || include('package:flutter/src/services/asset_bundle.dart')) {
     try {
-      interpreter.registerGlobalVariable('rootBundle', $flutter_11.rootBundle, importPath, sourceUri: 'package:flutter/src/services/asset_bundle.dart');
+      interpreter.registerGlobalVariable('rootBundle', $flutter_10.rootBundle, importPath, sourceUri: 'package:flutter/src/services/asset_bundle.dart');
     } catch (e) {
       errors.add('Failed to register variable "rootBundle": $e');
     }
     }
     if (include == null || include('package:flutter/src/services/debug.dart')) {
     try {
-      interpreter.registerGlobalVariable('debugPrintKeyboardEvents', $flutter_18.debugPrintKeyboardEvents, importPath, sourceUri: 'package:flutter/src/services/debug.dart');
+      interpreter.registerGlobalVariable('debugPrintKeyboardEvents', $flutter_17.debugPrintKeyboardEvents, importPath, sourceUri: 'package:flutter/src/services/debug.dart');
     } catch (e) {
       errors.add('Failed to register variable "debugPrintKeyboardEvents": $e');
     }
     }
     if (include == null || include('package:flutter/src/services/debug.dart')) {
     try {
-      interpreter.registerGlobalVariable('debugProfilePlatformChannels', $flutter_18.debugProfilePlatformChannels, importPath, sourceUri: 'package:flutter/src/services/debug.dart');
+      interpreter.registerGlobalVariable('debugProfilePlatformChannels', $flutter_17.debugProfilePlatformChannels, importPath, sourceUri: 'package:flutter/src/services/debug.dart');
     } catch (e) {
       errors.add('Failed to register variable "debugProfilePlatformChannels": $e');
     }
     }
     if (include == null || include('package:flutter/src/services/flavor.dart')) {
     try {
-      interpreter.registerGlobalVariable('appFlavor', $flutter_20.appFlavor, importPath, sourceUri: 'package:flutter/src/services/flavor.dart');
+      interpreter.registerGlobalVariable('appFlavor', $flutter_19.appFlavor, importPath, sourceUri: 'package:flutter/src/services/flavor.dart');
     } catch (e) {
       errors.add('Failed to register variable "appFlavor": $e');
     }
     }
     if (include == null || include('package:flutter/src/services/keyboard_maps.g.dart')) {
     try {
-      interpreter.registerGlobalVariable('kAndroidToLogicalKey', $flutter_27.kAndroidToLogicalKey, importPath, sourceUri: 'package:flutter/src/services/keyboard_maps.g.dart');
+      interpreter.registerGlobalVariable('kAndroidToLogicalKey', $flutter_26.kAndroidToLogicalKey, importPath, sourceUri: 'package:flutter/src/services/keyboard_maps.g.dart');
     } catch (e) {
       errors.add('Failed to register variable "kAndroidToLogicalKey": $e');
     }
     }
     if (include == null || include('package:flutter/src/services/keyboard_maps.g.dart')) {
     try {
-      interpreter.registerGlobalVariable('kAndroidToPhysicalKey', $flutter_27.kAndroidToPhysicalKey, importPath, sourceUri: 'package:flutter/src/services/keyboard_maps.g.dart');
+      interpreter.registerGlobalVariable('kAndroidToPhysicalKey', $flutter_26.kAndroidToPhysicalKey, importPath, sourceUri: 'package:flutter/src/services/keyboard_maps.g.dart');
     } catch (e) {
       errors.add('Failed to register variable "kAndroidToPhysicalKey": $e');
     }
     }
     if (include == null || include('package:flutter/src/services/keyboard_maps.g.dart')) {
     try {
-      interpreter.registerGlobalVariable('kAndroidNumPadMap', $flutter_27.kAndroidNumPadMap, importPath, sourceUri: 'package:flutter/src/services/keyboard_maps.g.dart');
+      interpreter.registerGlobalVariable('kAndroidNumPadMap', $flutter_26.kAndroidNumPadMap, importPath, sourceUri: 'package:flutter/src/services/keyboard_maps.g.dart');
     } catch (e) {
       errors.add('Failed to register variable "kAndroidNumPadMap": $e');
     }
     }
     if (include == null || include('package:flutter/src/services/keyboard_maps.g.dart')) {
     try {
-      interpreter.registerGlobalVariable('kFuchsiaToLogicalKey', $flutter_27.kFuchsiaToLogicalKey, importPath, sourceUri: 'package:flutter/src/services/keyboard_maps.g.dart');
+      interpreter.registerGlobalVariable('kFuchsiaToLogicalKey', $flutter_26.kFuchsiaToLogicalKey, importPath, sourceUri: 'package:flutter/src/services/keyboard_maps.g.dart');
     } catch (e) {
       errors.add('Failed to register variable "kFuchsiaToLogicalKey": $e');
     }
     }
     if (include == null || include('package:flutter/src/services/keyboard_maps.g.dart')) {
     try {
-      interpreter.registerGlobalVariable('kFuchsiaToPhysicalKey', $flutter_27.kFuchsiaToPhysicalKey, importPath, sourceUri: 'package:flutter/src/services/keyboard_maps.g.dart');
+      interpreter.registerGlobalVariable('kFuchsiaToPhysicalKey', $flutter_26.kFuchsiaToPhysicalKey, importPath, sourceUri: 'package:flutter/src/services/keyboard_maps.g.dart');
     } catch (e) {
       errors.add('Failed to register variable "kFuchsiaToPhysicalKey": $e');
     }
     }
     if (include == null || include('package:flutter/src/services/keyboard_maps.g.dart')) {
     try {
-      interpreter.registerGlobalVariable('kMacOsToPhysicalKey', $flutter_27.kMacOsToPhysicalKey, importPath, sourceUri: 'package:flutter/src/services/keyboard_maps.g.dart');
+      interpreter.registerGlobalVariable('kMacOsToPhysicalKey', $flutter_26.kMacOsToPhysicalKey, importPath, sourceUri: 'package:flutter/src/services/keyboard_maps.g.dart');
     } catch (e) {
       errors.add('Failed to register variable "kMacOsToPhysicalKey": $e');
     }
     }
     if (include == null || include('package:flutter/src/services/keyboard_maps.g.dart')) {
     try {
-      interpreter.registerGlobalVariable('kMacOsNumPadMap', $flutter_27.kMacOsNumPadMap, importPath, sourceUri: 'package:flutter/src/services/keyboard_maps.g.dart');
+      interpreter.registerGlobalVariable('kMacOsNumPadMap', $flutter_26.kMacOsNumPadMap, importPath, sourceUri: 'package:flutter/src/services/keyboard_maps.g.dart');
     } catch (e) {
       errors.add('Failed to register variable "kMacOsNumPadMap": $e');
     }
     }
     if (include == null || include('package:flutter/src/services/keyboard_maps.g.dart')) {
     try {
-      interpreter.registerGlobalVariable('kMacOsFunctionKeyMap', $flutter_27.kMacOsFunctionKeyMap, importPath, sourceUri: 'package:flutter/src/services/keyboard_maps.g.dart');
+      interpreter.registerGlobalVariable('kMacOsFunctionKeyMap', $flutter_26.kMacOsFunctionKeyMap, importPath, sourceUri: 'package:flutter/src/services/keyboard_maps.g.dart');
     } catch (e) {
       errors.add('Failed to register variable "kMacOsFunctionKeyMap": $e');
     }
     }
     if (include == null || include('package:flutter/src/services/keyboard_maps.g.dart')) {
     try {
-      interpreter.registerGlobalVariable('kMacOsToLogicalKey', $flutter_27.kMacOsToLogicalKey, importPath, sourceUri: 'package:flutter/src/services/keyboard_maps.g.dart');
+      interpreter.registerGlobalVariable('kMacOsToLogicalKey', $flutter_26.kMacOsToLogicalKey, importPath, sourceUri: 'package:flutter/src/services/keyboard_maps.g.dart');
     } catch (e) {
       errors.add('Failed to register variable "kMacOsToLogicalKey": $e');
     }
     }
     if (include == null || include('package:flutter/src/services/keyboard_maps.g.dart')) {
     try {
-      interpreter.registerGlobalVariable('kIosToPhysicalKey', $flutter_27.kIosToPhysicalKey, importPath, sourceUri: 'package:flutter/src/services/keyboard_maps.g.dart');
+      interpreter.registerGlobalVariable('kIosToPhysicalKey', $flutter_26.kIosToPhysicalKey, importPath, sourceUri: 'package:flutter/src/services/keyboard_maps.g.dart');
     } catch (e) {
       errors.add('Failed to register variable "kIosToPhysicalKey": $e');
     }
     }
     if (include == null || include('package:flutter/src/services/keyboard_maps.g.dart')) {
     try {
-      interpreter.registerGlobalVariable('kIosSpecialLogicalMap', $flutter_27.kIosSpecialLogicalMap, importPath, sourceUri: 'package:flutter/src/services/keyboard_maps.g.dart');
+      interpreter.registerGlobalVariable('kIosSpecialLogicalMap', $flutter_26.kIosSpecialLogicalMap, importPath, sourceUri: 'package:flutter/src/services/keyboard_maps.g.dart');
     } catch (e) {
       errors.add('Failed to register variable "kIosSpecialLogicalMap": $e');
     }
     }
     if (include == null || include('package:flutter/src/services/keyboard_maps.g.dart')) {
     try {
-      interpreter.registerGlobalVariable('kIosNumPadMap', $flutter_27.kIosNumPadMap, importPath, sourceUri: 'package:flutter/src/services/keyboard_maps.g.dart');
+      interpreter.registerGlobalVariable('kIosNumPadMap', $flutter_26.kIosNumPadMap, importPath, sourceUri: 'package:flutter/src/services/keyboard_maps.g.dart');
     } catch (e) {
       errors.add('Failed to register variable "kIosNumPadMap": $e');
     }
     }
     if (include == null || include('package:flutter/src/services/keyboard_maps.g.dart')) {
     try {
-      interpreter.registerGlobalVariable('kIosToLogicalKey', $flutter_27.kIosToLogicalKey, importPath, sourceUri: 'package:flutter/src/services/keyboard_maps.g.dart');
+      interpreter.registerGlobalVariable('kIosToLogicalKey', $flutter_26.kIosToLogicalKey, importPath, sourceUri: 'package:flutter/src/services/keyboard_maps.g.dart');
     } catch (e) {
       errors.add('Failed to register variable "kIosToLogicalKey": $e');
     }
     }
     if (include == null || include('package:flutter/src/services/keyboard_maps.g.dart')) {
     try {
-      interpreter.registerGlobalVariable('kGlfwToLogicalKey', $flutter_27.kGlfwToLogicalKey, importPath, sourceUri: 'package:flutter/src/services/keyboard_maps.g.dart');
+      interpreter.registerGlobalVariable('kGlfwToLogicalKey', $flutter_26.kGlfwToLogicalKey, importPath, sourceUri: 'package:flutter/src/services/keyboard_maps.g.dart');
     } catch (e) {
       errors.add('Failed to register variable "kGlfwToLogicalKey": $e');
     }
     }
     if (include == null || include('package:flutter/src/services/keyboard_maps.g.dart')) {
     try {
-      interpreter.registerGlobalVariable('kGlfwNumpadMap', $flutter_27.kGlfwNumpadMap, importPath, sourceUri: 'package:flutter/src/services/keyboard_maps.g.dart');
+      interpreter.registerGlobalVariable('kGlfwNumpadMap', $flutter_26.kGlfwNumpadMap, importPath, sourceUri: 'package:flutter/src/services/keyboard_maps.g.dart');
     } catch (e) {
       errors.add('Failed to register variable "kGlfwNumpadMap": $e');
     }
     }
     if (include == null || include('package:flutter/src/services/keyboard_maps.g.dart')) {
     try {
-      interpreter.registerGlobalVariable('kGtkToLogicalKey', $flutter_27.kGtkToLogicalKey, importPath, sourceUri: 'package:flutter/src/services/keyboard_maps.g.dart');
+      interpreter.registerGlobalVariable('kGtkToLogicalKey', $flutter_26.kGtkToLogicalKey, importPath, sourceUri: 'package:flutter/src/services/keyboard_maps.g.dart');
     } catch (e) {
       errors.add('Failed to register variable "kGtkToLogicalKey": $e');
     }
     }
     if (include == null || include('package:flutter/src/services/keyboard_maps.g.dart')) {
     try {
-      interpreter.registerGlobalVariable('kGtkNumpadMap', $flutter_27.kGtkNumpadMap, importPath, sourceUri: 'package:flutter/src/services/keyboard_maps.g.dart');
+      interpreter.registerGlobalVariable('kGtkNumpadMap', $flutter_26.kGtkNumpadMap, importPath, sourceUri: 'package:flutter/src/services/keyboard_maps.g.dart');
     } catch (e) {
       errors.add('Failed to register variable "kGtkNumpadMap": $e');
     }
     }
     if (include == null || include('package:flutter/src/services/keyboard_maps.g.dart')) {
     try {
-      interpreter.registerGlobalVariable('kLinuxToPhysicalKey', $flutter_27.kLinuxToPhysicalKey, importPath, sourceUri: 'package:flutter/src/services/keyboard_maps.g.dart');
+      interpreter.registerGlobalVariable('kLinuxToPhysicalKey', $flutter_26.kLinuxToPhysicalKey, importPath, sourceUri: 'package:flutter/src/services/keyboard_maps.g.dart');
     } catch (e) {
       errors.add('Failed to register variable "kLinuxToPhysicalKey": $e');
     }
     }
     if (include == null || include('package:flutter/src/services/keyboard_maps.g.dart')) {
     try {
-      interpreter.registerGlobalVariable('kWebToLogicalKey', $flutter_27.kWebToLogicalKey, importPath, sourceUri: 'package:flutter/src/services/keyboard_maps.g.dart');
+      interpreter.registerGlobalVariable('kWebToLogicalKey', $flutter_26.kWebToLogicalKey, importPath, sourceUri: 'package:flutter/src/services/keyboard_maps.g.dart');
     } catch (e) {
       errors.add('Failed to register variable "kWebToLogicalKey": $e');
     }
     }
     if (include == null || include('package:flutter/src/services/keyboard_maps.g.dart')) {
     try {
-      interpreter.registerGlobalVariable('kWebToPhysicalKey', $flutter_27.kWebToPhysicalKey, importPath, sourceUri: 'package:flutter/src/services/keyboard_maps.g.dart');
+      interpreter.registerGlobalVariable('kWebToPhysicalKey', $flutter_26.kWebToPhysicalKey, importPath, sourceUri: 'package:flutter/src/services/keyboard_maps.g.dart');
     } catch (e) {
       errors.add('Failed to register variable "kWebToPhysicalKey": $e');
     }
     }
     if (include == null || include('package:flutter/src/services/keyboard_maps.g.dart')) {
     try {
-      interpreter.registerGlobalVariable('kWebNumPadMap', $flutter_27.kWebNumPadMap, importPath, sourceUri: 'package:flutter/src/services/keyboard_maps.g.dart');
+      interpreter.registerGlobalVariable('kWebNumPadMap', $flutter_26.kWebNumPadMap, importPath, sourceUri: 'package:flutter/src/services/keyboard_maps.g.dart');
     } catch (e) {
       errors.add('Failed to register variable "kWebNumPadMap": $e');
     }
     }
     if (include == null || include('package:flutter/src/services/keyboard_maps.g.dart')) {
     try {
-      interpreter.registerGlobalVariable('kWebLocationMap', $flutter_27.kWebLocationMap, importPath, sourceUri: 'package:flutter/src/services/keyboard_maps.g.dart');
+      interpreter.registerGlobalVariable('kWebLocationMap', $flutter_26.kWebLocationMap, importPath, sourceUri: 'package:flutter/src/services/keyboard_maps.g.dart');
     } catch (e) {
       errors.add('Failed to register variable "kWebLocationMap": $e');
     }
     }
     if (include == null || include('package:flutter/src/services/keyboard_maps.g.dart')) {
     try {
-      interpreter.registerGlobalVariable('kWindowsToLogicalKey', $flutter_27.kWindowsToLogicalKey, importPath, sourceUri: 'package:flutter/src/services/keyboard_maps.g.dart');
+      interpreter.registerGlobalVariable('kWindowsToLogicalKey', $flutter_26.kWindowsToLogicalKey, importPath, sourceUri: 'package:flutter/src/services/keyboard_maps.g.dart');
     } catch (e) {
       errors.add('Failed to register variable "kWindowsToLogicalKey": $e');
     }
     }
     if (include == null || include('package:flutter/src/services/keyboard_maps.g.dart')) {
     try {
-      interpreter.registerGlobalVariable('kWindowsToPhysicalKey', $flutter_27.kWindowsToPhysicalKey, importPath, sourceUri: 'package:flutter/src/services/keyboard_maps.g.dart');
+      interpreter.registerGlobalVariable('kWindowsToPhysicalKey', $flutter_26.kWindowsToPhysicalKey, importPath, sourceUri: 'package:flutter/src/services/keyboard_maps.g.dart');
     } catch (e) {
       errors.add('Failed to register variable "kWindowsToPhysicalKey": $e');
     }
     }
     if (include == null || include('package:flutter/src/services/keyboard_maps.g.dart')) {
     try {
-      interpreter.registerGlobalVariable('kWindowsNumPadMap', $flutter_27.kWindowsNumPadMap, importPath, sourceUri: 'package:flutter/src/services/keyboard_maps.g.dart');
+      interpreter.registerGlobalVariable('kWindowsNumPadMap', $flutter_26.kWindowsNumPadMap, importPath, sourceUri: 'package:flutter/src/services/keyboard_maps.g.dart');
     } catch (e) {
       errors.add('Failed to register variable "kWindowsNumPadMap": $e');
     }
     }
     if (include == null || include('package:flutter/src/services/platform_channel.dart')) {
     try {
-      interpreter.registerGlobalVariable('kProfilePlatformChannels', $flutter_33.kProfilePlatformChannels, importPath, sourceUri: 'package:flutter/src/services/platform_channel.dart');
+      interpreter.registerGlobalVariable('kProfilePlatformChannels', $flutter_32.kProfilePlatformChannels, importPath, sourceUri: 'package:flutter/src/services/platform_channel.dart');
     } catch (e) {
       errors.add('Failed to register variable "kProfilePlatformChannels": $e');
     }
     }
     if (include == null || include('package:flutter/src/services/platform_views.dart')) {
     try {
-      interpreter.registerGlobalVariable('platformViewsRegistry', $flutter_34.platformViewsRegistry, importPath, sourceUri: 'package:flutter/src/services/platform_views.dart');
+      interpreter.registerGlobalVariable('platformViewsRegistry', $flutter_33.platformViewsRegistry, importPath, sourceUri: 'package:flutter/src/services/platform_views.dart');
     } catch (e) {
       errors.add('Failed to register variable "platformViewsRegistry": $e');
     }
     }
     if (include == null || include('package:flutter/src/services/platform_channel.dart')) {
-    interpreter.registerGlobalGetter('shouldProfilePlatformChannels', () => $flutter_33.shouldProfilePlatformChannels, importPath, sourceUri: 'package:flutter/src/services/platform_channel.dart');
+    interpreter.registerGlobalGetter('shouldProfilePlatformChannels', () => $flutter_32.shouldProfilePlatformChannels, importPath, sourceUri: 'package:flutter/src/services/platform_channel.dart');
     }
 
     if (errors.isNotEmpty) {
@@ -1516,17 +1517,17 @@ class FlutterServicesBridge {
       'debugIsSerializableForRestoration': (visitor, positional, named, typeArgs) {
         D4.requireMinArgs(positional, 1, 'debugIsSerializableForRestoration');
         final object = D4.getRequiredArg<Object?>(positional, 0, 'object', 'debugIsSerializableForRestoration');
-        return $flutter_38.debugIsSerializableForRestoration(object);
+        return $flutter_37.debugIsSerializableForRestoration(object);
       },
       'debugAssertAllServicesVarsUnset': (visitor, positional, named, typeArgs) {
         D4.requireMinArgs(positional, 1, 'debugAssertAllServicesVarsUnset');
         final reason = D4.getRequiredArg<String>(positional, 0, 'reason', 'debugAssertAllServicesVarsUnset');
-        return $flutter_18.debugAssertAllServicesVarsUnset(reason);
+        return $flutter_17.debugAssertAllServicesVarsUnset(reason);
       },
       'runeToLowerCase': (visitor, positional, named, typeArgs) {
         D4.requireMinArgs(positional, 1, 'runeToLowerCase');
         final rune = D4.getRequiredArg<int>(positional, 0, 'rune', 'runeToLowerCase');
-        return $flutter_37.runeToLowerCase(rune);
+        return $flutter_36.runeToLowerCase(rune);
       },
     };
   }
@@ -1653,34 +1654,34 @@ class FlutterServicesBridge {
 
 BridgedClass _createAssetBundleBridge() {
   return BridgedClass(
-    nativeType: $flutter_11.AssetBundle,
+    nativeType: $flutter_10.AssetBundle,
     name: 'AssetBundle',
-    isAssignable: (v) => v is $flutter_11.AssetBundle,
+    isAssignable: (v) => v is $flutter_10.AssetBundle,
     isAbstract: true,
     constructors: {
     },
     methods: {
       'load': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_11.AssetBundle>(target, 'AssetBundle');
+        final t = D4.validateTarget<$flutter_10.AssetBundle>(target, 'AssetBundle');
         D4.requireMinArgs(positional, 1, 'load');
         final key = D4.getRequiredArg<String>(positional, 0, 'key', 'load');
         return t.load(key);
       },
       'loadBuffer': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_11.AssetBundle>(target, 'AssetBundle');
+        final t = D4.validateTarget<$flutter_10.AssetBundle>(target, 'AssetBundle');
         D4.requireMinArgs(positional, 1, 'loadBuffer');
         final key = D4.getRequiredArg<String>(positional, 0, 'key', 'loadBuffer');
         return t.loadBuffer(key);
       },
       'loadString': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_11.AssetBundle>(target, 'AssetBundle');
+        final t = D4.validateTarget<$flutter_10.AssetBundle>(target, 'AssetBundle');
         D4.requireMinArgs(positional, 1, 'loadString');
         final key = D4.getRequiredArg<String>(positional, 0, 'key', 'loadString');
         final cache = D4.getNamedArgWithDefault<bool>(named, 'cache', true);
         return t.loadString(key, cache: cache);
       },
       'loadStructuredData': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_11.AssetBundle>(target, 'AssetBundle');
+        final t = D4.validateTarget<$flutter_10.AssetBundle>(target, 'AssetBundle');
         D4.requireMinArgs(positional, 2, 'loadStructuredData');
         final key = D4.getRequiredArg<String>(positional, 0, 'key', 'loadStructuredData');
         if (positional.length <= 1) {
@@ -1690,7 +1691,7 @@ BridgedClass _createAssetBundleBridge() {
         return t.loadStructuredData<Object?>(key, ((String p0) { return Future.value(D4.callInterpreterCallback(visitor!, parserRaw, [p0])).then((v) => v as dynamic); }) as Future<dynamic> Function(String));
       },
       'loadStructuredBinaryData': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_11.AssetBundle>(target, 'AssetBundle');
+        final t = D4.validateTarget<$flutter_10.AssetBundle>(target, 'AssetBundle');
         D4.requireMinArgs(positional, 2, 'loadStructuredBinaryData');
         final key = D4.getRequiredArg<String>(positional, 0, 'key', 'loadStructuredBinaryData');
         if (positional.length <= 1) {
@@ -1700,19 +1701,19 @@ BridgedClass _createAssetBundleBridge() {
         return t.loadStructuredBinaryData<Object?>(key, ((ByteData p0) { return D4.castCallbackResult<FutureOr<Object?>>(D4.callInterpreterCallback(visitor!, parserRaw, [p0])); }) as FutureOr<Object?> Function(ByteData));
       },
       'evict': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_11.AssetBundle>(target, 'AssetBundle');
+        final t = D4.validateTarget<$flutter_10.AssetBundle>(target, 'AssetBundle');
         D4.requireMinArgs(positional, 1, 'evict');
         final key = D4.getRequiredArg<String>(positional, 0, 'key', 'evict');
         t.evict(key);
         return null;
       },
       'clear': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_11.AssetBundle>(target, 'AssetBundle');
+        final t = D4.validateTarget<$flutter_10.AssetBundle>(target, 'AssetBundle');
         t.clear();
         return null;
       },
       'toString': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_11.AssetBundle>(target, 'AssetBundle');
+        final t = D4.validateTarget<$flutter_10.AssetBundle>(target, 'AssetBundle');
         return t.toString();
       },
     },
@@ -1735,39 +1736,39 @@ BridgedClass _createAssetBundleBridge() {
 
 BridgedClass _createNetworkAssetBundleBridge() {
   return BridgedClass(
-    nativeType: $flutter_11.NetworkAssetBundle,
+    nativeType: $flutter_10.NetworkAssetBundle,
     name: 'NetworkAssetBundle',
-    isAssignable: (v) => v is $flutter_11.NetworkAssetBundle,
+    isAssignable: (v) => v is $flutter_10.NetworkAssetBundle,
     hierarchyDepth: 1,
     constructors: {
       '': (visitor, positional, named) {
         D4.requireMinArgs(positional, 1, 'NetworkAssetBundle');
         final baseUrl = D4.getRequiredArg<Uri>(positional, 0, 'baseUrl', 'NetworkAssetBundle');
-        return $flutter_11.NetworkAssetBundle(baseUrl);
+        return $flutter_10.NetworkAssetBundle(baseUrl);
       },
     },
     methods: {
       'load': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_11.NetworkAssetBundle>(target, 'NetworkAssetBundle');
+        final t = D4.validateTarget<$flutter_10.NetworkAssetBundle>(target, 'NetworkAssetBundle');
         D4.requireMinArgs(positional, 1, 'load');
         final key = D4.getRequiredArg<String>(positional, 0, 'key', 'load');
         return t.load(key);
       },
       'loadBuffer': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_11.NetworkAssetBundle>(target, 'NetworkAssetBundle');
+        final t = D4.validateTarget<$flutter_10.NetworkAssetBundle>(target, 'NetworkAssetBundle');
         D4.requireMinArgs(positional, 1, 'loadBuffer');
         final key = D4.getRequiredArg<String>(positional, 0, 'key', 'loadBuffer');
         return t.loadBuffer(key);
       },
       'loadString': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_11.NetworkAssetBundle>(target, 'NetworkAssetBundle');
+        final t = D4.validateTarget<$flutter_10.NetworkAssetBundle>(target, 'NetworkAssetBundle');
         D4.requireMinArgs(positional, 1, 'loadString');
         final key = D4.getRequiredArg<String>(positional, 0, 'key', 'loadString');
         final cache = D4.getNamedArgWithDefault<bool>(named, 'cache', true);
         return t.loadString(key, cache: cache);
       },
       'loadStructuredData': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_11.NetworkAssetBundle>(target, 'NetworkAssetBundle');
+        final t = D4.validateTarget<$flutter_10.NetworkAssetBundle>(target, 'NetworkAssetBundle');
         D4.requireMinArgs(positional, 2, 'loadStructuredData');
         final key = D4.getRequiredArg<String>(positional, 0, 'key', 'loadStructuredData');
         if (positional.length <= 1) {
@@ -1777,7 +1778,7 @@ BridgedClass _createNetworkAssetBundleBridge() {
         return t.loadStructuredData<Object?>(key, ((String p0) { return Future.value(D4.callInterpreterCallback(visitor!, parserRaw, [p0])).then((v) => v as dynamic); }) as Future<dynamic> Function(String));
       },
       'loadStructuredBinaryData': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_11.NetworkAssetBundle>(target, 'NetworkAssetBundle');
+        final t = D4.validateTarget<$flutter_10.NetworkAssetBundle>(target, 'NetworkAssetBundle');
         D4.requireMinArgs(positional, 2, 'loadStructuredBinaryData');
         final key = D4.getRequiredArg<String>(positional, 0, 'key', 'loadStructuredBinaryData');
         if (positional.length <= 1) {
@@ -1787,19 +1788,19 @@ BridgedClass _createNetworkAssetBundleBridge() {
         return t.loadStructuredBinaryData<Object?>(key, ((ByteData p0) { return D4.castCallbackResult<FutureOr<Object?>>(D4.callInterpreterCallback(visitor!, parserRaw, [p0])); }) as FutureOr<Object?> Function(ByteData));
       },
       'evict': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_11.NetworkAssetBundle>(target, 'NetworkAssetBundle');
+        final t = D4.validateTarget<$flutter_10.NetworkAssetBundle>(target, 'NetworkAssetBundle');
         D4.requireMinArgs(positional, 1, 'evict');
         final key = D4.getRequiredArg<String>(positional, 0, 'key', 'evict');
         t.evict(key);
         return null;
       },
       'clear': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_11.NetworkAssetBundle>(target, 'NetworkAssetBundle');
+        final t = D4.validateTarget<$flutter_10.NetworkAssetBundle>(target, 'NetworkAssetBundle');
         t.clear();
         return null;
       },
       'toString': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_11.NetworkAssetBundle>(target, 'NetworkAssetBundle');
+        final t = D4.validateTarget<$flutter_10.NetworkAssetBundle>(target, 'NetworkAssetBundle');
         return t.toString();
       },
     },
@@ -1825,35 +1826,35 @@ BridgedClass _createNetworkAssetBundleBridge() {
 
 BridgedClass _createCachingAssetBundleBridge() {
   return BridgedClass(
-    nativeType: $flutter_11.CachingAssetBundle,
+    nativeType: $flutter_10.CachingAssetBundle,
     name: 'CachingAssetBundle',
-    isAssignable: (v) => v is $flutter_11.CachingAssetBundle,
+    isAssignable: (v) => v is $flutter_10.CachingAssetBundle,
     hierarchyDepth: 1,
     isAbstract: true,
     constructors: {
     },
     methods: {
       'load': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_11.CachingAssetBundle>(target, 'CachingAssetBundle');
+        final t = D4.validateTarget<$flutter_10.CachingAssetBundle>(target, 'CachingAssetBundle');
         D4.requireMinArgs(positional, 1, 'load');
         final key = D4.getRequiredArg<String>(positional, 0, 'key', 'load');
         return t.load(key);
       },
       'loadBuffer': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_11.CachingAssetBundle>(target, 'CachingAssetBundle');
+        final t = D4.validateTarget<$flutter_10.CachingAssetBundle>(target, 'CachingAssetBundle');
         D4.requireMinArgs(positional, 1, 'loadBuffer');
         final key = D4.getRequiredArg<String>(positional, 0, 'key', 'loadBuffer');
         return t.loadBuffer(key);
       },
       'loadString': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_11.CachingAssetBundle>(target, 'CachingAssetBundle');
+        final t = D4.validateTarget<$flutter_10.CachingAssetBundle>(target, 'CachingAssetBundle');
         D4.requireMinArgs(positional, 1, 'loadString');
         final key = D4.getRequiredArg<String>(positional, 0, 'key', 'loadString');
         final cache = D4.getNamedArgWithDefault<bool>(named, 'cache', true);
         return t.loadString(key, cache: cache);
       },
       'loadStructuredData': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_11.CachingAssetBundle>(target, 'CachingAssetBundle');
+        final t = D4.validateTarget<$flutter_10.CachingAssetBundle>(target, 'CachingAssetBundle');
         D4.requireMinArgs(positional, 2, 'loadStructuredData');
         final key = D4.getRequiredArg<String>(positional, 0, 'key', 'loadStructuredData');
         if (positional.length <= 1) {
@@ -1863,7 +1864,7 @@ BridgedClass _createCachingAssetBundleBridge() {
         return t.loadStructuredData<Object?>(key, ((String p0) { return Future.value(D4.callInterpreterCallback(visitor!, parserRaw, [p0])).then((v) => v as dynamic); }) as Future<dynamic> Function(String));
       },
       'loadStructuredBinaryData': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_11.CachingAssetBundle>(target, 'CachingAssetBundle');
+        final t = D4.validateTarget<$flutter_10.CachingAssetBundle>(target, 'CachingAssetBundle');
         D4.requireMinArgs(positional, 2, 'loadStructuredBinaryData');
         final key = D4.getRequiredArg<String>(positional, 0, 'key', 'loadStructuredBinaryData');
         if (positional.length <= 1) {
@@ -1873,19 +1874,19 @@ BridgedClass _createCachingAssetBundleBridge() {
         return t.loadStructuredBinaryData<Object?>(key, ((ByteData p0) { return D4.castCallbackResult<FutureOr<Object?>>(D4.callInterpreterCallback(visitor!, parserRaw, [p0])); }) as FutureOr<Object?> Function(ByteData));
       },
       'evict': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_11.CachingAssetBundle>(target, 'CachingAssetBundle');
+        final t = D4.validateTarget<$flutter_10.CachingAssetBundle>(target, 'CachingAssetBundle');
         D4.requireMinArgs(positional, 1, 'evict');
         final key = D4.getRequiredArg<String>(positional, 0, 'key', 'evict');
         t.evict(key);
         return null;
       },
       'clear': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_11.CachingAssetBundle>(target, 'CachingAssetBundle');
+        final t = D4.validateTarget<$flutter_10.CachingAssetBundle>(target, 'CachingAssetBundle');
         t.clear();
         return null;
       },
       'toString': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_11.CachingAssetBundle>(target, 'CachingAssetBundle');
+        final t = D4.validateTarget<$flutter_10.CachingAssetBundle>(target, 'CachingAssetBundle');
         return t.toString();
       },
     },
@@ -1908,37 +1909,37 @@ BridgedClass _createCachingAssetBundleBridge() {
 
 BridgedClass _createPlatformAssetBundleBridge() {
   return BridgedClass(
-    nativeType: $flutter_11.PlatformAssetBundle,
+    nativeType: $flutter_10.PlatformAssetBundle,
     name: 'PlatformAssetBundle',
-    isAssignable: (v) => v is $flutter_11.PlatformAssetBundle,
+    isAssignable: (v) => v is $flutter_10.PlatformAssetBundle,
     hierarchyDepth: 2,
     constructors: {
       '': (visitor, positional, named) {
-        return $flutter_11.PlatformAssetBundle();
+        return $flutter_10.PlatformAssetBundle();
       },
     },
     methods: {
       'load': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_11.PlatformAssetBundle>(target, 'PlatformAssetBundle');
+        final t = D4.validateTarget<$flutter_10.PlatformAssetBundle>(target, 'PlatformAssetBundle');
         D4.requireMinArgs(positional, 1, 'load');
         final key = D4.getRequiredArg<String>(positional, 0, 'key', 'load');
         return t.load(key);
       },
       'loadBuffer': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_11.PlatformAssetBundle>(target, 'PlatformAssetBundle');
+        final t = D4.validateTarget<$flutter_10.PlatformAssetBundle>(target, 'PlatformAssetBundle');
         D4.requireMinArgs(positional, 1, 'loadBuffer');
         final key = D4.getRequiredArg<String>(positional, 0, 'key', 'loadBuffer');
         return t.loadBuffer(key);
       },
       'loadString': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_11.PlatformAssetBundle>(target, 'PlatformAssetBundle');
+        final t = D4.validateTarget<$flutter_10.PlatformAssetBundle>(target, 'PlatformAssetBundle');
         D4.requireMinArgs(positional, 1, 'loadString');
         final key = D4.getRequiredArg<String>(positional, 0, 'key', 'loadString');
         final cache = D4.getNamedArgWithDefault<bool>(named, 'cache', true);
         return t.loadString(key, cache: cache);
       },
       'loadStructuredData': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_11.PlatformAssetBundle>(target, 'PlatformAssetBundle');
+        final t = D4.validateTarget<$flutter_10.PlatformAssetBundle>(target, 'PlatformAssetBundle');
         D4.requireMinArgs(positional, 2, 'loadStructuredData');
         final key = D4.getRequiredArg<String>(positional, 0, 'key', 'loadStructuredData');
         if (positional.length <= 1) {
@@ -1948,7 +1949,7 @@ BridgedClass _createPlatformAssetBundleBridge() {
         return t.loadStructuredData<Object?>(key, ((String p0) { return Future.value(D4.callInterpreterCallback(visitor!, parserRaw, [p0])).then((v) => v as dynamic); }) as Future<dynamic> Function(String));
       },
       'loadStructuredBinaryData': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_11.PlatformAssetBundle>(target, 'PlatformAssetBundle');
+        final t = D4.validateTarget<$flutter_10.PlatformAssetBundle>(target, 'PlatformAssetBundle');
         D4.requireMinArgs(positional, 2, 'loadStructuredBinaryData');
         final key = D4.getRequiredArg<String>(positional, 0, 'key', 'loadStructuredBinaryData');
         if (positional.length <= 1) {
@@ -1958,19 +1959,19 @@ BridgedClass _createPlatformAssetBundleBridge() {
         return t.loadStructuredBinaryData<Object?>(key, ((ByteData p0) { return D4.castCallbackResult<FutureOr<Object?>>(D4.callInterpreterCallback(visitor!, parserRaw, [p0])); }) as FutureOr<Object?> Function(ByteData));
       },
       'evict': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_11.PlatformAssetBundle>(target, 'PlatformAssetBundle');
+        final t = D4.validateTarget<$flutter_10.PlatformAssetBundle>(target, 'PlatformAssetBundle');
         D4.requireMinArgs(positional, 1, 'evict');
         final key = D4.getRequiredArg<String>(positional, 0, 'key', 'evict');
         t.evict(key);
         return null;
       },
       'clear': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_11.PlatformAssetBundle>(target, 'PlatformAssetBundle');
+        final t = D4.validateTarget<$flutter_10.PlatformAssetBundle>(target, 'PlatformAssetBundle');
         t.clear();
         return null;
       },
       'toString': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_11.PlatformAssetBundle>(target, 'PlatformAssetBundle');
+        final t = D4.validateTarget<$flutter_10.PlatformAssetBundle>(target, 'PlatformAssetBundle');
         return t.toString();
       },
     },
@@ -1996,19 +1997,19 @@ BridgedClass _createPlatformAssetBundleBridge() {
 
 BridgedClass _createAssetManifestBridge() {
   return BridgedClass(
-    nativeType: $flutter_12.AssetManifest,
+    nativeType: $flutter_11.AssetManifest,
     name: 'AssetManifest',
-    isAssignable: (v) => v is $flutter_12.AssetManifest,
+    isAssignable: (v) => v is $flutter_11.AssetManifest,
     isAbstract: true,
     constructors: {
     },
     methods: {
       'listAssets': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_12.AssetManifest>(target, 'AssetManifest');
+        final t = D4.validateTarget<$flutter_11.AssetManifest>(target, 'AssetManifest');
         return t.listAssets();
       },
       'getAssetVariants': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_12.AssetManifest>(target, 'AssetManifest');
+        final t = D4.validateTarget<$flutter_11.AssetManifest>(target, 'AssetManifest');
         D4.requireMinArgs(positional, 1, 'getAssetVariants');
         final key = D4.getRequiredArg<String>(positional, 0, 'key', 'getAssetVariants');
         return t.getAssetVariants(key);
@@ -2017,8 +2018,8 @@ BridgedClass _createAssetManifestBridge() {
     staticMethods: {
       'loadFromAssetBundle': (visitor, positional, named, typeArgs) {
         D4.requireMinArgs(positional, 1, 'loadFromAssetBundle');
-        final bundle = D4.getRequiredArg<$flutter_11.AssetBundle>(positional, 0, 'bundle', 'loadFromAssetBundle');
-        return $flutter_12.AssetManifest.loadFromAssetBundle(bundle);
+        final bundle = D4.getRequiredArg<$flutter_10.AssetBundle>(positional, 0, 'bundle', 'loadFromAssetBundle');
+        return $flutter_11.AssetManifest.loadFromAssetBundle(bundle);
       },
     },
     methodSignatures: {
@@ -2037,21 +2038,21 @@ BridgedClass _createAssetManifestBridge() {
 
 BridgedClass _createAssetMetadataBridge() {
   return BridgedClass(
-    nativeType: $flutter_12.AssetMetadata,
+    nativeType: $flutter_11.AssetMetadata,
     name: 'AssetMetadata',
-    isAssignable: (v) => v is $flutter_12.AssetMetadata,
+    isAssignable: (v) => v is $flutter_11.AssetMetadata,
     constructors: {
       '': (visitor, positional, named) {
         final key = D4.getRequiredNamedArg<String>(named, 'key', 'AssetMetadata');
         final targetDevicePixelRatio = D4.getRequiredNamedArg<double?>(named, 'targetDevicePixelRatio', 'AssetMetadata');
         final main = D4.getRequiredNamedArg<bool>(named, 'main', 'AssetMetadata');
-        return $flutter_12.AssetMetadata(key: key, targetDevicePixelRatio: targetDevicePixelRatio, main: main);
+        return $flutter_11.AssetMetadata(key: key, targetDevicePixelRatio: targetDevicePixelRatio, main: main);
       },
     },
     getters: {
-      'targetDevicePixelRatio': (visitor, target) => D4.validateTarget<$flutter_12.AssetMetadata>(target, 'AssetMetadata').targetDevicePixelRatio,
-      'key': (visitor, target) => D4.validateTarget<$flutter_12.AssetMetadata>(target, 'AssetMetadata').key,
-      'main': (visitor, target) => D4.validateTarget<$flutter_12.AssetMetadata>(target, 'AssetMetadata').main,
+      'targetDevicePixelRatio': (visitor, target) => D4.validateTarget<$flutter_11.AssetMetadata>(target, 'AssetMetadata').targetDevicePixelRatio,
+      'key': (visitor, target) => D4.validateTarget<$flutter_11.AssetMetadata>(target, 'AssetMetadata').key,
+      'main': (visitor, target) => D4.validateTarget<$flutter_11.AssetMetadata>(target, 'AssetMetadata').main,
     },
     constructorSignatures: {
       '': 'const AssetMetadata({required String key, required double? targetDevicePixelRatio, required bool main})',
@@ -2070,79 +2071,80 @@ BridgedClass _createAssetMetadataBridge() {
 
 BridgedClass _createAutofillHintsBridge() {
   return BridgedClass(
-    nativeType: $flutter_13.AutofillHints,
+    nativeType: $flutter_12.AutofillHints,
     name: 'AutofillHints',
-    isAssignable: (v) => v is $flutter_13.AutofillHints,
+    isAssignable: (v) => v is $flutter_12.AutofillHints,
     isAbstract: true,
     constructors: {
     },
     staticGetters: {
-      'addressCity': (visitor) => $flutter_13.AutofillHints.addressCity,
-      'addressCityAndState': (visitor) => $flutter_13.AutofillHints.addressCityAndState,
-      'addressState': (visitor) => $flutter_13.AutofillHints.addressState,
-      'birthday': (visitor) => $flutter_13.AutofillHints.birthday,
-      'birthdayDay': (visitor) => $flutter_13.AutofillHints.birthdayDay,
-      'birthdayMonth': (visitor) => $flutter_13.AutofillHints.birthdayMonth,
-      'birthdayYear': (visitor) => $flutter_13.AutofillHints.birthdayYear,
-      'countryCode': (visitor) => $flutter_13.AutofillHints.countryCode,
-      'countryName': (visitor) => $flutter_13.AutofillHints.countryName,
-      'creditCardExpirationDate': (visitor) => $flutter_13.AutofillHints.creditCardExpirationDate,
-      'creditCardExpirationDay': (visitor) => $flutter_13.AutofillHints.creditCardExpirationDay,
-      'creditCardExpirationMonth': (visitor) => $flutter_13.AutofillHints.creditCardExpirationMonth,
-      'creditCardExpirationYear': (visitor) => $flutter_13.AutofillHints.creditCardExpirationYear,
-      'creditCardFamilyName': (visitor) => $flutter_13.AutofillHints.creditCardFamilyName,
-      'creditCardGivenName': (visitor) => $flutter_13.AutofillHints.creditCardGivenName,
-      'creditCardMiddleName': (visitor) => $flutter_13.AutofillHints.creditCardMiddleName,
-      'creditCardName': (visitor) => $flutter_13.AutofillHints.creditCardName,
-      'creditCardNumber': (visitor) => $flutter_13.AutofillHints.creditCardNumber,
-      'creditCardSecurityCode': (visitor) => $flutter_13.AutofillHints.creditCardSecurityCode,
-      'creditCardType': (visitor) => $flutter_13.AutofillHints.creditCardType,
-      'email': (visitor) => $flutter_13.AutofillHints.email,
-      'familyName': (visitor) => $flutter_13.AutofillHints.familyName,
-      'fullStreetAddress': (visitor) => $flutter_13.AutofillHints.fullStreetAddress,
-      'gender': (visitor) => $flutter_13.AutofillHints.gender,
-      'givenName': (visitor) => $flutter_13.AutofillHints.givenName,
-      'impp': (visitor) => $flutter_13.AutofillHints.impp,
-      'jobTitle': (visitor) => $flutter_13.AutofillHints.jobTitle,
-      'language': (visitor) => $flutter_13.AutofillHints.language,
-      'location': (visitor) => $flutter_13.AutofillHints.location,
-      'middleInitial': (visitor) => $flutter_13.AutofillHints.middleInitial,
-      'middleName': (visitor) => $flutter_13.AutofillHints.middleName,
-      'name': (visitor) => $flutter_13.AutofillHints.name,
-      'namePrefix': (visitor) => $flutter_13.AutofillHints.namePrefix,
-      'nameSuffix': (visitor) => $flutter_13.AutofillHints.nameSuffix,
-      'newPassword': (visitor) => $flutter_13.AutofillHints.newPassword,
-      'newUsername': (visitor) => $flutter_13.AutofillHints.newUsername,
-      'nickname': (visitor) => $flutter_13.AutofillHints.nickname,
-      'oneTimeCode': (visitor) => $flutter_13.AutofillHints.oneTimeCode,
-      'organizationName': (visitor) => $flutter_13.AutofillHints.organizationName,
-      'password': (visitor) => $flutter_13.AutofillHints.password,
-      'photo': (visitor) => $flutter_13.AutofillHints.photo,
-      'postalAddress': (visitor) => $flutter_13.AutofillHints.postalAddress,
-      'postalAddressExtended': (visitor) => $flutter_13.AutofillHints.postalAddressExtended,
-      'postalAddressExtendedPostalCode': (visitor) => $flutter_13.AutofillHints.postalAddressExtendedPostalCode,
-      'postalCode': (visitor) => $flutter_13.AutofillHints.postalCode,
-      'streetAddressLevel1': (visitor) => $flutter_13.AutofillHints.streetAddressLevel1,
-      'streetAddressLevel2': (visitor) => $flutter_13.AutofillHints.streetAddressLevel2,
-      'streetAddressLevel3': (visitor) => $flutter_13.AutofillHints.streetAddressLevel3,
-      'streetAddressLevel4': (visitor) => $flutter_13.AutofillHints.streetAddressLevel4,
-      'streetAddressLine1': (visitor) => $flutter_13.AutofillHints.streetAddressLine1,
-      'streetAddressLine2': (visitor) => $flutter_13.AutofillHints.streetAddressLine2,
-      'streetAddressLine3': (visitor) => $flutter_13.AutofillHints.streetAddressLine3,
-      'sublocality': (visitor) => $flutter_13.AutofillHints.sublocality,
-      'telephoneNumber': (visitor) => $flutter_13.AutofillHints.telephoneNumber,
-      'telephoneNumberAreaCode': (visitor) => $flutter_13.AutofillHints.telephoneNumberAreaCode,
-      'telephoneNumberCountryCode': (visitor) => $flutter_13.AutofillHints.telephoneNumberCountryCode,
-      'telephoneNumberDevice': (visitor) => $flutter_13.AutofillHints.telephoneNumberDevice,
-      'telephoneNumberExtension': (visitor) => $flutter_13.AutofillHints.telephoneNumberExtension,
-      'telephoneNumberLocal': (visitor) => $flutter_13.AutofillHints.telephoneNumberLocal,
-      'telephoneNumberLocalPrefix': (visitor) => $flutter_13.AutofillHints.telephoneNumberLocalPrefix,
-      'telephoneNumberLocalSuffix': (visitor) => $flutter_13.AutofillHints.telephoneNumberLocalSuffix,
-      'telephoneNumberNational': (visitor) => $flutter_13.AutofillHints.telephoneNumberNational,
-      'transactionAmount': (visitor) => $flutter_13.AutofillHints.transactionAmount,
-      'transactionCurrency': (visitor) => $flutter_13.AutofillHints.transactionCurrency,
-      'url': (visitor) => $flutter_13.AutofillHints.url,
-      'username': (visitor) => $flutter_13.AutofillHints.username,
+      'addressCity': (visitor) => $flutter_12.AutofillHints.addressCity,
+      'addressCityAndState': (visitor) => $flutter_12.AutofillHints.addressCityAndState,
+      'addressState': (visitor) => $flutter_12.AutofillHints.addressState,
+      'birthday': (visitor) => $flutter_12.AutofillHints.birthday,
+      'birthdayDay': (visitor) => $flutter_12.AutofillHints.birthdayDay,
+      'birthdayMonth': (visitor) => $flutter_12.AutofillHints.birthdayMonth,
+      'birthdayYear': (visitor) => $flutter_12.AutofillHints.birthdayYear,
+      'countryCode': (visitor) => $flutter_12.AutofillHints.countryCode,
+      'countryName': (visitor) => $flutter_12.AutofillHints.countryName,
+      'creditCardExpirationDate': (visitor) => $flutter_12.AutofillHints.creditCardExpirationDate,
+      'creditCardExpirationDay': (visitor) => $flutter_12.AutofillHints.creditCardExpirationDay,
+      'creditCardExpirationMonth': (visitor) => $flutter_12.AutofillHints.creditCardExpirationMonth,
+      'creditCardExpirationYear': (visitor) => $flutter_12.AutofillHints.creditCardExpirationYear,
+      'creditCardFamilyName': (visitor) => $flutter_12.AutofillHints.creditCardFamilyName,
+      'creditCardGivenName': (visitor) => $flutter_12.AutofillHints.creditCardGivenName,
+      'creditCardMiddleName': (visitor) => $flutter_12.AutofillHints.creditCardMiddleName,
+      'creditCardName': (visitor) => $flutter_12.AutofillHints.creditCardName,
+      'creditCardNumber': (visitor) => $flutter_12.AutofillHints.creditCardNumber,
+      'creditCardSecurityCode': (visitor) => $flutter_12.AutofillHints.creditCardSecurityCode,
+      'creditCardType': (visitor) => $flutter_12.AutofillHints.creditCardType,
+      'email': (visitor) => $flutter_12.AutofillHints.email,
+      'familyName': (visitor) => $flutter_12.AutofillHints.familyName,
+      'fullStreetAddress': (visitor) => $flutter_12.AutofillHints.fullStreetAddress,
+      'gender': (visitor) => $flutter_12.AutofillHints.gender,
+      'givenName': (visitor) => $flutter_12.AutofillHints.givenName,
+      'impp': (visitor) => $flutter_12.AutofillHints.impp,
+      'jobTitle': (visitor) => $flutter_12.AutofillHints.jobTitle,
+      'language': (visitor) => $flutter_12.AutofillHints.language,
+      'location': (visitor) => $flutter_12.AutofillHints.location,
+      'middleInitial': (visitor) => $flutter_12.AutofillHints.middleInitial,
+      'middleName': (visitor) => $flutter_12.AutofillHints.middleName,
+      'name': (visitor) => $flutter_12.AutofillHints.name,
+      'namePrefix': (visitor) => $flutter_12.AutofillHints.namePrefix,
+      'nameSuffix': (visitor) => $flutter_12.AutofillHints.nameSuffix,
+      'newPassword': (visitor) => $flutter_12.AutofillHints.newPassword,
+      'newUsername': (visitor) => $flutter_12.AutofillHints.newUsername,
+      'nickname': (visitor) => $flutter_12.AutofillHints.nickname,
+      'oneTimeCode': (visitor) => $flutter_12.AutofillHints.oneTimeCode,
+      'emailOTPCode': (visitor) => $flutter_12.AutofillHints.emailOTPCode,
+      'organizationName': (visitor) => $flutter_12.AutofillHints.organizationName,
+      'password': (visitor) => $flutter_12.AutofillHints.password,
+      'photo': (visitor) => $flutter_12.AutofillHints.photo,
+      'postalAddress': (visitor) => $flutter_12.AutofillHints.postalAddress,
+      'postalAddressExtended': (visitor) => $flutter_12.AutofillHints.postalAddressExtended,
+      'postalAddressExtendedPostalCode': (visitor) => $flutter_12.AutofillHints.postalAddressExtendedPostalCode,
+      'postalCode': (visitor) => $flutter_12.AutofillHints.postalCode,
+      'streetAddressLevel1': (visitor) => $flutter_12.AutofillHints.streetAddressLevel1,
+      'streetAddressLevel2': (visitor) => $flutter_12.AutofillHints.streetAddressLevel2,
+      'streetAddressLevel3': (visitor) => $flutter_12.AutofillHints.streetAddressLevel3,
+      'streetAddressLevel4': (visitor) => $flutter_12.AutofillHints.streetAddressLevel4,
+      'streetAddressLine1': (visitor) => $flutter_12.AutofillHints.streetAddressLine1,
+      'streetAddressLine2': (visitor) => $flutter_12.AutofillHints.streetAddressLine2,
+      'streetAddressLine3': (visitor) => $flutter_12.AutofillHints.streetAddressLine3,
+      'sublocality': (visitor) => $flutter_12.AutofillHints.sublocality,
+      'telephoneNumber': (visitor) => $flutter_12.AutofillHints.telephoneNumber,
+      'telephoneNumberAreaCode': (visitor) => $flutter_12.AutofillHints.telephoneNumberAreaCode,
+      'telephoneNumberCountryCode': (visitor) => $flutter_12.AutofillHints.telephoneNumberCountryCode,
+      'telephoneNumberDevice': (visitor) => $flutter_12.AutofillHints.telephoneNumberDevice,
+      'telephoneNumberExtension': (visitor) => $flutter_12.AutofillHints.telephoneNumberExtension,
+      'telephoneNumberLocal': (visitor) => $flutter_12.AutofillHints.telephoneNumberLocal,
+      'telephoneNumberLocalPrefix': (visitor) => $flutter_12.AutofillHints.telephoneNumberLocalPrefix,
+      'telephoneNumberLocalSuffix': (visitor) => $flutter_12.AutofillHints.telephoneNumberLocalSuffix,
+      'telephoneNumberNational': (visitor) => $flutter_12.AutofillHints.telephoneNumberNational,
+      'transactionAmount': (visitor) => $flutter_12.AutofillHints.transactionAmount,
+      'transactionCurrency': (visitor) => $flutter_12.AutofillHints.transactionCurrency,
+      'url': (visitor) => $flutter_12.AutofillHints.url,
+      'username': (visitor) => $flutter_12.AutofillHints.username,
     },
     staticGetterSignatures: {
       'addressCity': 'String get addressCity',
@@ -2183,6 +2185,7 @@ BridgedClass _createAutofillHintsBridge() {
       'newUsername': 'String get newUsername',
       'nickname': 'String get nickname',
       'oneTimeCode': 'String get oneTimeCode',
+      'emailOTPCode': 'String get emailOTPCode',
       'organizationName': 'String get organizationName',
       'password': 'String get password',
       'photo': 'String get photo',
@@ -2221,9 +2224,9 @@ BridgedClass _createAutofillHintsBridge() {
 
 BridgedClass _createAutofillConfigurationBridge() {
   return BridgedClass(
-    nativeType: $flutter_13.AutofillConfiguration,
+    nativeType: $flutter_12.AutofillConfiguration,
     name: 'AutofillConfiguration',
-    isAssignable: (v) => v is $flutter_13.AutofillConfiguration,
+    isAssignable: (v) => v is $flutter_12.AutofillConfiguration,
     constructors: {
       '': (visitor, positional, named) {
         final uniqueIdentifier = D4.getRequiredNamedArg<String>(named, 'uniqueIdentifier', 'AutofillConfiguration');
@@ -2231,30 +2234,30 @@ BridgedClass _createAutofillConfigurationBridge() {
           throw ArgumentError('AutofillConfiguration: Missing required named argument "autofillHints"');
         }
         final autofillHints = D4.coerceList<String>(named['autofillHints'], 'autofillHints');
-        final currentEditingValue = D4.getRequiredNamedArg<$flutter_51.TextEditingValue>(named, 'currentEditingValue', 'AutofillConfiguration');
+        final currentEditingValue = D4.getRequiredNamedArg<$flutter_50.TextEditingValue>(named, 'currentEditingValue', 'AutofillConfiguration');
         final hintText = D4.getOptionalNamedArg<String?>(named, 'hintText');
-        return $flutter_13.AutofillConfiguration(uniqueIdentifier: uniqueIdentifier, autofillHints: autofillHints, currentEditingValue: currentEditingValue, hintText: hintText);
+        return $flutter_12.AutofillConfiguration(uniqueIdentifier: uniqueIdentifier, autofillHints: autofillHints, currentEditingValue: currentEditingValue, hintText: hintText);
       },
     },
     getters: {
-      'enabled': (visitor, target) => D4.validateTarget<$flutter_13.AutofillConfiguration>(target, 'AutofillConfiguration').enabled,
-      'uniqueIdentifier': (visitor, target) => D4.validateTarget<$flutter_13.AutofillConfiguration>(target, 'AutofillConfiguration').uniqueIdentifier,
-      'autofillHints': (visitor, target) => D4.validateTarget<$flutter_13.AutofillConfiguration>(target, 'AutofillConfiguration').autofillHints,
-      'currentEditingValue': (visitor, target) => D4.validateTarget<$flutter_13.AutofillConfiguration>(target, 'AutofillConfiguration').currentEditingValue,
-      'hintText': (visitor, target) => D4.validateTarget<$flutter_13.AutofillConfiguration>(target, 'AutofillConfiguration').hintText,
-      'hashCode': (visitor, target) => D4.validateTarget<$flutter_13.AutofillConfiguration>(target, 'AutofillConfiguration').hashCode,
+      'enabled': (visitor, target) => D4.validateTarget<$flutter_12.AutofillConfiguration>(target, 'AutofillConfiguration').enabled,
+      'uniqueIdentifier': (visitor, target) => D4.validateTarget<$flutter_12.AutofillConfiguration>(target, 'AutofillConfiguration').uniqueIdentifier,
+      'autofillHints': (visitor, target) => D4.validateTarget<$flutter_12.AutofillConfiguration>(target, 'AutofillConfiguration').autofillHints,
+      'currentEditingValue': (visitor, target) => D4.validateTarget<$flutter_12.AutofillConfiguration>(target, 'AutofillConfiguration').currentEditingValue,
+      'hintText': (visitor, target) => D4.validateTarget<$flutter_12.AutofillConfiguration>(target, 'AutofillConfiguration').hintText,
+      'hashCode': (visitor, target) => D4.validateTarget<$flutter_12.AutofillConfiguration>(target, 'AutofillConfiguration').hashCode,
     },
     methods: {
       'toJson': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_13.AutofillConfiguration>(target, 'AutofillConfiguration');
+        final t = D4.validateTarget<$flutter_12.AutofillConfiguration>(target, 'AutofillConfiguration');
         return t.toJson();
       },
       'toString': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_13.AutofillConfiguration>(target, 'AutofillConfiguration');
+        final t = D4.validateTarget<$flutter_12.AutofillConfiguration>(target, 'AutofillConfiguration');
         return t.toString();
       },
       '==': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_13.AutofillConfiguration>(target, 'AutofillConfiguration');
+        final t = D4.validateTarget<$flutter_12.AutofillConfiguration>(target, 'AutofillConfiguration');
         // GEN-103: Dart spec — non-null == null is always false.
         if (positional.isEmpty || positional[0] == null) return false;
         final other = D4.getRequiredArg<Object>(positional, 0, 'other', 'operator==');
@@ -2262,7 +2265,7 @@ BridgedClass _createAutofillConfigurationBridge() {
       },
     },
     staticGetters: {
-      'disabled': (visitor) => $flutter_13.AutofillConfiguration.disabled,
+      'disabled': (visitor) => $flutter_12.AutofillConfiguration.disabled,
     },
     constructorSignatures: {
       '': 'const AutofillConfiguration({required String uniqueIdentifier, required List<String> autofillHints, required TextEditingValue currentEditingValue, String? hintText})',
@@ -2291,21 +2294,21 @@ BridgedClass _createAutofillConfigurationBridge() {
 
 BridgedClass _createAutofillClientBridge() {
   return BridgedClass(
-    nativeType: $flutter_13.AutofillClient,
+    nativeType: $flutter_12.AutofillClient,
     name: 'AutofillClient',
-    isAssignable: (v) => v is $flutter_13.AutofillClient,
+    isAssignable: (v) => v is $flutter_12.AutofillClient,
     isAbstract: true,
     constructors: {
     },
     getters: {
-      'autofillId': (visitor, target) => D4.validateTarget<$flutter_13.AutofillClient>(target, 'AutofillClient').autofillId,
-      'textInputConfiguration': (visitor, target) => D4.validateTarget<$flutter_13.AutofillClient>(target, 'AutofillClient').textInputConfiguration,
+      'autofillId': (visitor, target) => D4.validateTarget<$flutter_12.AutofillClient>(target, 'AutofillClient').autofillId,
+      'textInputConfiguration': (visitor, target) => D4.validateTarget<$flutter_12.AutofillClient>(target, 'AutofillClient').textInputConfiguration,
     },
     methods: {
       'autofill': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_13.AutofillClient>(target, 'AutofillClient');
+        final t = D4.validateTarget<$flutter_12.AutofillClient>(target, 'AutofillClient');
         D4.requireMinArgs(positional, 1, 'autofill');
-        final newEditingValue = D4.getRequiredArg<$flutter_51.TextEditingValue>(positional, 0, 'newEditingValue', 'autofill');
+        final newEditingValue = D4.getRequiredArg<$flutter_50.TextEditingValue>(positional, 0, 'newEditingValue', 'autofill');
         t.autofill(newEditingValue);
         return null;
       },
@@ -2326,27 +2329,27 @@ BridgedClass _createAutofillClientBridge() {
 
 BridgedClass _createAutofillScopeBridge() {
   return BridgedClass(
-    nativeType: $flutter_13.AutofillScope,
+    nativeType: $flutter_12.AutofillScope,
     name: 'AutofillScope',
-    isAssignable: (v) => v is $flutter_13.AutofillScope,
+    isAssignable: (v) => v is $flutter_12.AutofillScope,
     isAbstract: true,
     constructors: {
     },
     getters: {
-      'autofillClients': (visitor, target) => D4.validateTarget<$flutter_13.AutofillScope>(target, 'AutofillScope').autofillClients,
+      'autofillClients': (visitor, target) => D4.validateTarget<$flutter_12.AutofillScope>(target, 'AutofillScope').autofillClients,
     },
     methods: {
       'getAutofillClient': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_13.AutofillScope>(target, 'AutofillScope');
+        final t = D4.validateTarget<$flutter_12.AutofillScope>(target, 'AutofillScope');
         D4.requireMinArgs(positional, 1, 'getAutofillClient');
         final autofillId = D4.getRequiredArg<String>(positional, 0, 'autofillId', 'getAutofillClient');
         return t.getAutofillClient(autofillId);
       },
       'attach': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_13.AutofillScope>(target, 'AutofillScope');
+        final t = D4.validateTarget<$flutter_12.AutofillScope>(target, 'AutofillScope');
         D4.requireMinArgs(positional, 2, 'attach');
-        final trigger = D4.getRequiredArg<$flutter_51.TextInputClient>(positional, 0, 'trigger', 'attach');
-        final configuration = D4.getRequiredArg<$flutter_51.TextInputConfiguration>(positional, 1, 'configuration', 'attach');
+        final trigger = D4.getRequiredArg<$flutter_50.TextInputClient>(positional, 0, 'trigger', 'attach');
+        final configuration = D4.getRequiredArg<$flutter_50.TextInputConfiguration>(positional, 1, 'configuration', 'attach');
         return t.attach(trigger, configuration);
       },
     },
@@ -2366,27 +2369,27 @@ BridgedClass _createAutofillScopeBridge() {
 
 BridgedClass _createAutofillScopeMixinBridge() {
   return BridgedClass(
-    nativeType: $flutter_13.AutofillScopeMixin,
+    nativeType: $flutter_12.AutofillScopeMixin,
     name: 'AutofillScopeMixin',
-    isAssignable: (v) => v is $flutter_13.AutofillScopeMixin,
+    isAssignable: (v) => v is $flutter_12.AutofillScopeMixin,
     hierarchyDepth: 1,
     canBeUsedAsMixin: true,
     isAbstract: true,
     constructors: {
     },
     getters: {
-      'autofillClients': (visitor, target) => D4.validateTarget<$flutter_13.AutofillScopeMixin>(target, 'AutofillScopeMixin').autofillClients,
+      'autofillClients': (visitor, target) => D4.validateTarget<$flutter_12.AutofillScopeMixin>(target, 'AutofillScopeMixin').autofillClients,
     },
     methods: {
       'attach': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_13.AutofillScopeMixin>(target, 'AutofillScopeMixin');
+        final t = D4.validateTarget<$flutter_12.AutofillScopeMixin>(target, 'AutofillScopeMixin');
         D4.requireMinArgs(positional, 2, 'attach');
-        final trigger = D4.getRequiredArg<$flutter_51.TextInputClient>(positional, 0, 'trigger', 'attach');
-        final configuration = D4.getRequiredArg<$flutter_51.TextInputConfiguration>(positional, 1, 'configuration', 'attach');
+        final trigger = D4.getRequiredArg<$flutter_50.TextInputClient>(positional, 0, 'trigger', 'attach');
+        final configuration = D4.getRequiredArg<$flutter_50.TextInputConfiguration>(positional, 1, 'configuration', 'attach');
         return t.attach(trigger, configuration);
       },
       'getAutofillClient': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_13.AutofillScopeMixin>(target, 'AutofillScopeMixin');
+        final t = D4.validateTarget<$flutter_12.AutofillScopeMixin>(target, 'AutofillScopeMixin');
         D4.requireMinArgs(positional, 1, 'getAutofillClient');
         final autofillId = D4.getRequiredArg<String>(positional, 0, 'autofillId', 'getAutofillClient');
         return t.getAutofillClient(autofillId);
@@ -2408,33 +2411,35 @@ BridgedClass _createAutofillScopeMixinBridge() {
 
 BridgedClass _createTextInputTypeBridge() {
   return BridgedClass(
-    nativeType: $flutter_51.TextInputType,
+    nativeType: $flutter_50.TextInputType,
     name: 'TextInputType',
-    isAssignable: (v) => v is $flutter_51.TextInputType,
+    isAssignable: (v) => v is $flutter_50.TextInputType,
     constructors: {
       'numberWithOptions': (visitor, positional, named) {
         final signed = D4.getNamedArgWithDefault<bool?>(named, 'signed', false);
         final decimal = D4.getNamedArgWithDefault<bool?>(named, 'decimal', false);
-        return $flutter_51.TextInputType.numberWithOptions(signed: signed, decimal: decimal);
+        final password = D4.getNamedArgWithDefault<bool?>(named, 'password', false);
+        return $flutter_50.TextInputType.numberWithOptions(signed: signed, decimal: decimal, password: password);
       },
     },
     getters: {
-      'index': (visitor, target) => D4.validateTarget<$flutter_51.TextInputType>(target, 'TextInputType').index,
-      'signed': (visitor, target) => D4.validateTarget<$flutter_51.TextInputType>(target, 'TextInputType').signed,
-      'decimal': (visitor, target) => D4.validateTarget<$flutter_51.TextInputType>(target, 'TextInputType').decimal,
-      'hashCode': (visitor, target) => D4.validateTarget<$flutter_51.TextInputType>(target, 'TextInputType').hashCode,
+      'index': (visitor, target) => D4.validateTarget<$flutter_50.TextInputType>(target, 'TextInputType').index,
+      'signed': (visitor, target) => D4.validateTarget<$flutter_50.TextInputType>(target, 'TextInputType').signed,
+      'decimal': (visitor, target) => D4.validateTarget<$flutter_50.TextInputType>(target, 'TextInputType').decimal,
+      'password': (visitor, target) => D4.validateTarget<$flutter_50.TextInputType>(target, 'TextInputType').password,
+      'hashCode': (visitor, target) => D4.validateTarget<$flutter_50.TextInputType>(target, 'TextInputType').hashCode,
     },
     methods: {
       'toJson': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_51.TextInputType>(target, 'TextInputType');
+        final t = D4.validateTarget<$flutter_50.TextInputType>(target, 'TextInputType');
         return t.toJson();
       },
       'toString': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_51.TextInputType>(target, 'TextInputType');
+        final t = D4.validateTarget<$flutter_50.TextInputType>(target, 'TextInputType');
         return t.toString();
       },
       '==': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_51.TextInputType>(target, 'TextInputType');
+        final t = D4.validateTarget<$flutter_50.TextInputType>(target, 'TextInputType');
         // GEN-103: Dart spec — non-null == null is always false.
         if (positional.isEmpty || positional[0] == null) return false;
         final other = D4.getRequiredArg<Object>(positional, 0, 'other', 'operator==');
@@ -2442,23 +2447,23 @@ BridgedClass _createTextInputTypeBridge() {
       },
     },
     staticGetters: {
-      'text': (visitor) => $flutter_51.TextInputType.text,
-      'multiline': (visitor) => $flutter_51.TextInputType.multiline,
-      'number': (visitor) => $flutter_51.TextInputType.number,
-      'phone': (visitor) => $flutter_51.TextInputType.phone,
-      'datetime': (visitor) => $flutter_51.TextInputType.datetime,
-      'emailAddress': (visitor) => $flutter_51.TextInputType.emailAddress,
-      'url': (visitor) => $flutter_51.TextInputType.url,
-      'visiblePassword': (visitor) => $flutter_51.TextInputType.visiblePassword,
-      'name': (visitor) => $flutter_51.TextInputType.name,
-      'streetAddress': (visitor) => $flutter_51.TextInputType.streetAddress,
-      'none': (visitor) => $flutter_51.TextInputType.none,
-      'webSearch': (visitor) => $flutter_51.TextInputType.webSearch,
-      'twitter': (visitor) => $flutter_51.TextInputType.twitter,
-      'values': (visitor) => $flutter_51.TextInputType.values,
+      'text': (visitor) => $flutter_50.TextInputType.text,
+      'multiline': (visitor) => $flutter_50.TextInputType.multiline,
+      'number': (visitor) => $flutter_50.TextInputType.number,
+      'phone': (visitor) => $flutter_50.TextInputType.phone,
+      'datetime': (visitor) => $flutter_50.TextInputType.datetime,
+      'emailAddress': (visitor) => $flutter_50.TextInputType.emailAddress,
+      'url': (visitor) => $flutter_50.TextInputType.url,
+      'visiblePassword': (visitor) => $flutter_50.TextInputType.visiblePassword,
+      'name': (visitor) => $flutter_50.TextInputType.name,
+      'streetAddress': (visitor) => $flutter_50.TextInputType.streetAddress,
+      'none': (visitor) => $flutter_50.TextInputType.none,
+      'webSearch': (visitor) => $flutter_50.TextInputType.webSearch,
+      'twitter': (visitor) => $flutter_50.TextInputType.twitter,
+      'values': (visitor) => $flutter_50.TextInputType.values,
     },
     constructorSignatures: {
-      'numberWithOptions': 'const TextInputType.numberWithOptions({bool? signed = false, bool? decimal = false})',
+      'numberWithOptions': 'const TextInputType.numberWithOptions({bool? signed = false, bool? decimal = false, bool? password = false})',
     },
     methodSignatures: {
       'toJson': 'Map<String, dynamic> toJson()',
@@ -2468,6 +2473,7 @@ BridgedClass _createTextInputTypeBridge() {
       'index': 'int get index',
       'signed': 'bool? get signed',
       'decimal': 'bool? get decimal',
+      'password': 'bool? get password',
       'hashCode': 'int get hashCode',
     },
     staticGetterSignatures: {
@@ -2495,25 +2501,25 @@ BridgedClass _createTextInputTypeBridge() {
 
 BridgedClass _createTextInputConfigurationBridge() {
   return BridgedClass(
-    nativeType: $flutter_51.TextInputConfiguration,
+    nativeType: $flutter_50.TextInputConfiguration,
     name: 'TextInputConfiguration',
-    isAssignable: (v) => v is $flutter_51.TextInputConfiguration,
+    isAssignable: (v) => v is $flutter_50.TextInputConfiguration,
     constructors: {
       '': (visitor, positional, named) {
         final viewId = D4.getOptionalNamedArg<int?>(named, 'viewId');
-        final inputType = D4.getNamedArgWithDefault<$flutter_51.TextInputType>(named, 'inputType', $flutter_51.TextInputType.text);
+        final inputType = D4.getNamedArgWithDefault<$flutter_50.TextInputType>(named, 'inputType', $flutter_50.TextInputType.text);
         final readOnly = D4.getNamedArgWithDefault<bool>(named, 'readOnly', false);
         final obscureText = D4.getNamedArgWithDefault<bool>(named, 'obscureText', false);
         final autocorrect = D4.getNamedArgWithDefault<bool>(named, 'autocorrect', true);
-        final smartDashesType = D4.getOptionalNamedArg<$flutter_51.SmartDashesType?>(named, 'smartDashesType');
-        final smartQuotesType = D4.getOptionalNamedArg<$flutter_51.SmartQuotesType?>(named, 'smartQuotesType');
+        final smartDashesType = D4.getOptionalNamedArg<$flutter_50.SmartDashesType?>(named, 'smartDashesType');
+        final smartQuotesType = D4.getOptionalNamedArg<$flutter_50.SmartQuotesType?>(named, 'smartQuotesType');
         final enableSuggestions = D4.getNamedArgWithDefault<bool>(named, 'enableSuggestions', true);
         final enableInteractiveSelection = D4.getNamedArgWithDefault<bool>(named, 'enableInteractiveSelection', true);
         final actionLabel = D4.getOptionalNamedArg<String?>(named, 'actionLabel');
-        final inputAction = D4.getNamedArgWithDefault<$flutter_51.TextInputAction>(named, 'inputAction', $flutter_51.TextInputAction.done);
+        final inputAction = D4.getNamedArgWithDefault<$flutter_50.TextInputAction>(named, 'inputAction', $flutter_50.TextInputAction.done);
         final keyboardAppearance = D4.getNamedArgWithDefault<Brightness>(named, 'keyboardAppearance', $dart_ui.Brightness.light);
-        final textCapitalization = D4.getNamedArgWithDefault<$flutter_51.TextCapitalization>(named, 'textCapitalization', $flutter_51.TextCapitalization.none);
-        final autofillConfiguration = D4.getNamedArgWithDefault<$flutter_13.AutofillConfiguration>(named, 'autofillConfiguration', $flutter_13.AutofillConfiguration.disabled);
+        final textCapitalization = D4.getNamedArgWithDefault<$flutter_50.TextCapitalization>(named, 'textCapitalization', $flutter_50.TextCapitalization.none);
+        final autofillConfiguration = D4.getNamedArgWithDefault<$flutter_12.AutofillConfiguration>(named, 'autofillConfiguration', $flutter_12.AutofillConfiguration.disabled);
         final enableIMEPersonalizedLearning = D4.getNamedArgWithDefault<bool>(named, 'enableIMEPersonalizedLearning', true);
         final allowedMimeTypes = named.containsKey('allowedMimeTypes') && named['allowedMimeTypes'] != null
             ? D4.coerceList<String>(named['allowedMimeTypes'], 'allowedMimeTypes')
@@ -2523,65 +2529,65 @@ BridgedClass _createTextInputConfigurationBridge() {
             ? D4.coerceListOrNull<Locale>(named['hintLocales'], 'hintLocales')
             : const <Locale>[];
         final enableInlinePrediction = D4.getOptionalNamedArg<bool?>(named, 'enableInlinePrediction');
-        return $flutter_51.TextInputConfiguration(viewId: viewId, inputType: inputType, readOnly: readOnly, obscureText: obscureText, autocorrect: autocorrect, smartDashesType: smartDashesType, smartQuotesType: smartQuotesType, enableSuggestions: enableSuggestions, enableInteractiveSelection: enableInteractiveSelection, actionLabel: actionLabel, inputAction: inputAction, keyboardAppearance: keyboardAppearance, textCapitalization: textCapitalization, autofillConfiguration: autofillConfiguration, enableIMEPersonalizedLearning: enableIMEPersonalizedLearning, allowedMimeTypes: allowedMimeTypes, enableDeltaModel: enableDeltaModel, hintLocales: hintLocales, enableInlinePrediction: enableInlinePrediction);
+        return $flutter_50.TextInputConfiguration(viewId: viewId, inputType: inputType, readOnly: readOnly, obscureText: obscureText, autocorrect: autocorrect, smartDashesType: smartDashesType, smartQuotesType: smartQuotesType, enableSuggestions: enableSuggestions, enableInteractiveSelection: enableInteractiveSelection, actionLabel: actionLabel, inputAction: inputAction, keyboardAppearance: keyboardAppearance, textCapitalization: textCapitalization, autofillConfiguration: autofillConfiguration, enableIMEPersonalizedLearning: enableIMEPersonalizedLearning, allowedMimeTypes: allowedMimeTypes, enableDeltaModel: enableDeltaModel, hintLocales: hintLocales, enableInlinePrediction: enableInlinePrediction);
       },
     },
     getters: {
-      'viewId': (visitor, target) => D4.validateTarget<$flutter_51.TextInputConfiguration>(target, 'TextInputConfiguration').viewId,
-      'inputType': (visitor, target) => D4.validateTarget<$flutter_51.TextInputConfiguration>(target, 'TextInputConfiguration').inputType,
-      'readOnly': (visitor, target) => D4.validateTarget<$flutter_51.TextInputConfiguration>(target, 'TextInputConfiguration').readOnly,
-      'obscureText': (visitor, target) => D4.validateTarget<$flutter_51.TextInputConfiguration>(target, 'TextInputConfiguration').obscureText,
-      'autocorrect': (visitor, target) => D4.validateTarget<$flutter_51.TextInputConfiguration>(target, 'TextInputConfiguration').autocorrect,
-      'autofillConfiguration': (visitor, target) => D4.validateTarget<$flutter_51.TextInputConfiguration>(target, 'TextInputConfiguration').autofillConfiguration,
-      'smartDashesType': (visitor, target) => D4.validateTarget<$flutter_51.TextInputConfiguration>(target, 'TextInputConfiguration').smartDashesType,
-      'smartQuotesType': (visitor, target) => D4.validateTarget<$flutter_51.TextInputConfiguration>(target, 'TextInputConfiguration').smartQuotesType,
-      'enableSuggestions': (visitor, target) => D4.validateTarget<$flutter_51.TextInputConfiguration>(target, 'TextInputConfiguration').enableSuggestions,
-      'enableInteractiveSelection': (visitor, target) => D4.validateTarget<$flutter_51.TextInputConfiguration>(target, 'TextInputConfiguration').enableInteractiveSelection,
-      'actionLabel': (visitor, target) => D4.validateTarget<$flutter_51.TextInputConfiguration>(target, 'TextInputConfiguration').actionLabel,
-      'inputAction': (visitor, target) => D4.validateTarget<$flutter_51.TextInputConfiguration>(target, 'TextInputConfiguration').inputAction,
-      'textCapitalization': (visitor, target) => D4.validateTarget<$flutter_51.TextInputConfiguration>(target, 'TextInputConfiguration').textCapitalization,
-      'keyboardAppearance': (visitor, target) => D4.validateTarget<$flutter_51.TextInputConfiguration>(target, 'TextInputConfiguration').keyboardAppearance,
-      'enableIMEPersonalizedLearning': (visitor, target) => D4.validateTarget<$flutter_51.TextInputConfiguration>(target, 'TextInputConfiguration').enableIMEPersonalizedLearning,
-      'allowedMimeTypes': (visitor, target) => D4.validateTarget<$flutter_51.TextInputConfiguration>(target, 'TextInputConfiguration').allowedMimeTypes,
-      'hintLocales': (visitor, target) => D4.validateTarget<$flutter_51.TextInputConfiguration>(target, 'TextInputConfiguration').hintLocales,
-      'enableInlinePrediction': (visitor, target) => D4.validateTarget<$flutter_51.TextInputConfiguration>(target, 'TextInputConfiguration').enableInlinePrediction,
-      'enableDeltaModel': (visitor, target) => D4.validateTarget<$flutter_51.TextInputConfiguration>(target, 'TextInputConfiguration').enableDeltaModel,
-      'hashCode': (visitor, target) => D4.validateTarget<$flutter_51.TextInputConfiguration>(target, 'TextInputConfiguration').hashCode,
+      'viewId': (visitor, target) => D4.validateTarget<$flutter_50.TextInputConfiguration>(target, 'TextInputConfiguration').viewId,
+      'inputType': (visitor, target) => D4.validateTarget<$flutter_50.TextInputConfiguration>(target, 'TextInputConfiguration').inputType,
+      'readOnly': (visitor, target) => D4.validateTarget<$flutter_50.TextInputConfiguration>(target, 'TextInputConfiguration').readOnly,
+      'obscureText': (visitor, target) => D4.validateTarget<$flutter_50.TextInputConfiguration>(target, 'TextInputConfiguration').obscureText,
+      'autocorrect': (visitor, target) => D4.validateTarget<$flutter_50.TextInputConfiguration>(target, 'TextInputConfiguration').autocorrect,
+      'autofillConfiguration': (visitor, target) => D4.validateTarget<$flutter_50.TextInputConfiguration>(target, 'TextInputConfiguration').autofillConfiguration,
+      'smartDashesType': (visitor, target) => D4.validateTarget<$flutter_50.TextInputConfiguration>(target, 'TextInputConfiguration').smartDashesType,
+      'smartQuotesType': (visitor, target) => D4.validateTarget<$flutter_50.TextInputConfiguration>(target, 'TextInputConfiguration').smartQuotesType,
+      'enableSuggestions': (visitor, target) => D4.validateTarget<$flutter_50.TextInputConfiguration>(target, 'TextInputConfiguration').enableSuggestions,
+      'enableInteractiveSelection': (visitor, target) => D4.validateTarget<$flutter_50.TextInputConfiguration>(target, 'TextInputConfiguration').enableInteractiveSelection,
+      'actionLabel': (visitor, target) => D4.validateTarget<$flutter_50.TextInputConfiguration>(target, 'TextInputConfiguration').actionLabel,
+      'inputAction': (visitor, target) => D4.validateTarget<$flutter_50.TextInputConfiguration>(target, 'TextInputConfiguration').inputAction,
+      'textCapitalization': (visitor, target) => D4.validateTarget<$flutter_50.TextInputConfiguration>(target, 'TextInputConfiguration').textCapitalization,
+      'keyboardAppearance': (visitor, target) => D4.validateTarget<$flutter_50.TextInputConfiguration>(target, 'TextInputConfiguration').keyboardAppearance,
+      'enableIMEPersonalizedLearning': (visitor, target) => D4.validateTarget<$flutter_50.TextInputConfiguration>(target, 'TextInputConfiguration').enableIMEPersonalizedLearning,
+      'allowedMimeTypes': (visitor, target) => D4.validateTarget<$flutter_50.TextInputConfiguration>(target, 'TextInputConfiguration').allowedMimeTypes,
+      'hintLocales': (visitor, target) => D4.validateTarget<$flutter_50.TextInputConfiguration>(target, 'TextInputConfiguration').hintLocales,
+      'enableInlinePrediction': (visitor, target) => D4.validateTarget<$flutter_50.TextInputConfiguration>(target, 'TextInputConfiguration').enableInlinePrediction,
+      'enableDeltaModel': (visitor, target) => D4.validateTarget<$flutter_50.TextInputConfiguration>(target, 'TextInputConfiguration').enableDeltaModel,
+      'hashCode': (visitor, target) => D4.validateTarget<$flutter_50.TextInputConfiguration>(target, 'TextInputConfiguration').hashCode,
     },
     methods: {
       'copyWith': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_51.TextInputConfiguration>(target, 'TextInputConfiguration');
+        final t = D4.validateTarget<$flutter_50.TextInputConfiguration>(target, 'TextInputConfiguration');
         final viewId = D4.getOptionalNamedArg<int?>(named, 'viewId');
-        final inputType = D4.getOptionalNamedArg<$flutter_51.TextInputType?>(named, 'inputType');
+        final inputType = D4.getOptionalNamedArg<$flutter_50.TextInputType?>(named, 'inputType');
         final readOnly = D4.getOptionalNamedArg<bool?>(named, 'readOnly');
         final obscureText = D4.getOptionalNamedArg<bool?>(named, 'obscureText');
         final autocorrect = D4.getOptionalNamedArg<bool?>(named, 'autocorrect');
-        final smartDashesType = D4.getOptionalNamedArg<$flutter_51.SmartDashesType?>(named, 'smartDashesType');
-        final smartQuotesType = D4.getOptionalNamedArg<$flutter_51.SmartQuotesType?>(named, 'smartQuotesType');
+        final smartDashesType = D4.getOptionalNamedArg<$flutter_50.SmartDashesType?>(named, 'smartDashesType');
+        final smartQuotesType = D4.getOptionalNamedArg<$flutter_50.SmartQuotesType?>(named, 'smartQuotesType');
         final enableSuggestions = D4.getOptionalNamedArg<bool?>(named, 'enableSuggestions');
         final enableInteractiveSelection = D4.getOptionalNamedArg<bool?>(named, 'enableInteractiveSelection');
         final actionLabel = D4.getOptionalNamedArg<String?>(named, 'actionLabel');
-        final inputAction = D4.getOptionalNamedArg<$flutter_51.TextInputAction?>(named, 'inputAction');
+        final inputAction = D4.getOptionalNamedArg<$flutter_50.TextInputAction?>(named, 'inputAction');
         final keyboardAppearance = D4.getOptionalNamedArg<Brightness?>(named, 'keyboardAppearance');
-        final textCapitalization = D4.getOptionalNamedArg<$flutter_51.TextCapitalization?>(named, 'textCapitalization');
+        final textCapitalization = D4.getOptionalNamedArg<$flutter_50.TextCapitalization?>(named, 'textCapitalization');
         final enableIMEPersonalizedLearning = D4.getOptionalNamedArg<bool?>(named, 'enableIMEPersonalizedLearning');
         final allowedMimeTypes = D4.coerceListOrNull<String>(named['allowedMimeTypes'], 'allowedMimeTypes');
-        final autofillConfiguration = D4.getOptionalNamedArg<$flutter_13.AutofillConfiguration?>(named, 'autofillConfiguration');
+        final autofillConfiguration = D4.getOptionalNamedArg<$flutter_12.AutofillConfiguration?>(named, 'autofillConfiguration');
         final enableDeltaModel = D4.getOptionalNamedArg<bool?>(named, 'enableDeltaModel');
         final hintLocales = D4.coerceListOrNull<Locale>(named['hintLocales'], 'hintLocales');
         final enableInlinePrediction = D4.getOptionalNamedArg<bool?>(named, 'enableInlinePrediction');
         return t.copyWith(viewId: viewId, inputType: inputType, readOnly: readOnly, obscureText: obscureText, autocorrect: autocorrect, smartDashesType: smartDashesType, smartQuotesType: smartQuotesType, enableSuggestions: enableSuggestions, enableInteractiveSelection: enableInteractiveSelection, actionLabel: actionLabel, inputAction: inputAction, keyboardAppearance: keyboardAppearance, textCapitalization: textCapitalization, enableIMEPersonalizedLearning: enableIMEPersonalizedLearning, allowedMimeTypes: allowedMimeTypes, autofillConfiguration: autofillConfiguration, enableDeltaModel: enableDeltaModel, hintLocales: hintLocales, enableInlinePrediction: enableInlinePrediction);
       },
       'toJson': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_51.TextInputConfiguration>(target, 'TextInputConfiguration');
+        final t = D4.validateTarget<$flutter_50.TextInputConfiguration>(target, 'TextInputConfiguration');
         return t.toJson();
       },
       'toString': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_51.TextInputConfiguration>(target, 'TextInputConfiguration');
+        final t = D4.validateTarget<$flutter_50.TextInputConfiguration>(target, 'TextInputConfiguration');
         return t.toString();
       },
       '==': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_51.TextInputConfiguration>(target, 'TextInputConfiguration');
+        final t = D4.validateTarget<$flutter_50.TextInputConfiguration>(target, 'TextInputConfiguration');
         // GEN-103: Dart spec — non-null == null is always false.
         if (positional.isEmpty || positional[0] == null) return false;
         final other = D4.getRequiredArg<Object>(positional, 0, 'other', 'operator==');
@@ -2627,9 +2633,9 @@ BridgedClass _createTextInputConfigurationBridge() {
 
 BridgedClass _createRawFloatingCursorPointBridge() {
   return BridgedClass(
-    nativeType: $flutter_51.RawFloatingCursorPoint,
+    nativeType: $flutter_50.RawFloatingCursorPoint,
     name: 'RawFloatingCursorPoint',
-    isAssignable: (v) => v is $flutter_51.RawFloatingCursorPoint,
+    isAssignable: (v) => v is $flutter_50.RawFloatingCursorPoint,
     constructors: {
       '': (visitor, positional, named) {
         final offset = D4.getOptionalNamedArg<Offset?>(named, 'offset');
@@ -2637,16 +2643,16 @@ BridgedClass _createRawFloatingCursorPointBridge() {
         final startLocation = startLocationRaw == null
             ? null
             : startLocationRaw is InterpretedRecord
-                ? (D4.extractBridgedArg<Offset>(startLocationRaw.positionalFields[0], 'startLocation.field0'), D4.extractBridgedArg<$flutter_48.TextPosition>(startLocationRaw.positionalFields[1], 'startLocation.field1'))
-                : startLocationRaw as (Offset, $flutter_48.TextPosition)?;
-        final state = D4.getRequiredNamedArg<$flutter_51.FloatingCursorDragState>(named, 'state', 'RawFloatingCursorPoint');
-        return $flutter_51.RawFloatingCursorPoint(offset: offset, startLocation: startLocation, state: state);
+                ? (D4.extractBridgedArg<Offset>(startLocationRaw.positionalFields[0], 'startLocation.field0'), D4.extractBridgedArg<$flutter_47.TextPosition>(startLocationRaw.positionalFields[1], 'startLocation.field1'))
+                : startLocationRaw as (Offset, $flutter_47.TextPosition)?;
+        final state = D4.getRequiredNamedArg<$flutter_50.FloatingCursorDragState>(named, 'state', 'RawFloatingCursorPoint');
+        return $flutter_50.RawFloatingCursorPoint(offset: offset, startLocation: startLocation, state: state);
       },
     },
     getters: {
-      'offset': (visitor, target) => D4.validateTarget<$flutter_51.RawFloatingCursorPoint>(target, 'RawFloatingCursorPoint').offset,
-      'startLocation': (visitor, target) => D4.validateTarget<$flutter_51.RawFloatingCursorPoint>(target, 'RawFloatingCursorPoint').startLocation,
-      'state': (visitor, target) => D4.validateTarget<$flutter_51.RawFloatingCursorPoint>(target, 'RawFloatingCursorPoint').state,
+      'offset': (visitor, target) => D4.validateTarget<$flutter_50.RawFloatingCursorPoint>(target, 'RawFloatingCursorPoint').offset,
+      'startLocation': (visitor, target) => D4.validateTarget<$flutter_50.RawFloatingCursorPoint>(target, 'RawFloatingCursorPoint').startLocation,
+      'state': (visitor, target) => D4.validateTarget<$flutter_50.RawFloatingCursorPoint>(target, 'RawFloatingCursorPoint').state,
     },
     constructorSignatures: {
       '': 'RawFloatingCursorPoint({Offset? offset, (Offset, TextPosition)? startLocation, required FloatingCursorDragState state})',
@@ -2665,15 +2671,15 @@ BridgedClass _createRawFloatingCursorPointBridge() {
 
 BridgedClass _createTextEditingValueBridge() {
   return BridgedClass(
-    nativeType: $flutter_51.TextEditingValue,
+    nativeType: $flutter_50.TextEditingValue,
     name: 'TextEditingValue',
-    isAssignable: (v) => v is $flutter_51.TextEditingValue,
+    isAssignable: (v) => v is $flutter_50.TextEditingValue,
     constructors: {
       '': (visitor, positional, named) {
         final text = D4.getNamedArgWithDefault<String>(named, 'text', '');
-        final selection = D4.getNamedArgWithDefault<$flutter_48.TextSelection>(named, 'selection', const $flutter_48.TextSelection.collapsed(offset: -1));
+        final selection = D4.getNamedArgWithDefault<$flutter_47.TextSelection>(named, 'selection', const $flutter_47.TextSelection.collapsed(offset: -1));
         final composing = D4.getNamedArgWithDefault<TextRange>(named, 'composing', $dart_ui.TextRange.empty);
-        return $flutter_51.TextEditingValue(text: text, selection: selection, composing: composing);
+        return $flutter_50.TextEditingValue(text: text, selection: selection, composing: composing);
       },
       'fromJSON': (visitor, positional, named) {
         D4.requireMinArgs(positional, 1, 'TextEditingValue');
@@ -2681,41 +2687,41 @@ BridgedClass _createTextEditingValueBridge() {
           throw ArgumentError('TextEditingValue: Missing required argument "encoded" at position 0');
         }
         final encoded = D4.coerceMap<String, dynamic>(positional[0], 'encoded');
-        return $flutter_51.TextEditingValue.fromJSON(encoded);
+        return $flutter_50.TextEditingValue.fromJSON(encoded);
       },
     },
     getters: {
-      'text': (visitor, target) => D4.validateTarget<$flutter_51.TextEditingValue>(target, 'TextEditingValue').text,
-      'selection': (visitor, target) => D4.validateTarget<$flutter_51.TextEditingValue>(target, 'TextEditingValue').selection,
-      'composing': (visitor, target) => D4.validateTarget<$flutter_51.TextEditingValue>(target, 'TextEditingValue').composing,
-      'isComposingRangeValid': (visitor, target) => D4.validateTarget<$flutter_51.TextEditingValue>(target, 'TextEditingValue').isComposingRangeValid,
-      'hashCode': (visitor, target) => D4.validateTarget<$flutter_51.TextEditingValue>(target, 'TextEditingValue').hashCode,
+      'text': (visitor, target) => D4.validateTarget<$flutter_50.TextEditingValue>(target, 'TextEditingValue').text,
+      'selection': (visitor, target) => D4.validateTarget<$flutter_50.TextEditingValue>(target, 'TextEditingValue').selection,
+      'composing': (visitor, target) => D4.validateTarget<$flutter_50.TextEditingValue>(target, 'TextEditingValue').composing,
+      'isComposingRangeValid': (visitor, target) => D4.validateTarget<$flutter_50.TextEditingValue>(target, 'TextEditingValue').isComposingRangeValid,
+      'hashCode': (visitor, target) => D4.validateTarget<$flutter_50.TextEditingValue>(target, 'TextEditingValue').hashCode,
     },
     methods: {
       'copyWith': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_51.TextEditingValue>(target, 'TextEditingValue');
+        final t = D4.validateTarget<$flutter_50.TextEditingValue>(target, 'TextEditingValue');
         final text = D4.getOptionalNamedArg<String?>(named, 'text');
-        final selection = D4.getOptionalNamedArg<$flutter_48.TextSelection?>(named, 'selection');
+        final selection = D4.getOptionalNamedArg<$flutter_47.TextSelection?>(named, 'selection');
         final composing = D4.getOptionalNamedArg<TextRange?>(named, 'composing');
         return t.copyWith(text: text, selection: selection, composing: composing);
       },
       'replaced': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_51.TextEditingValue>(target, 'TextEditingValue');
+        final t = D4.validateTarget<$flutter_50.TextEditingValue>(target, 'TextEditingValue');
         D4.requireMinArgs(positional, 2, 'replaced');
         final replacementRange = D4.getRequiredArg<TextRange>(positional, 0, 'replacementRange', 'replaced');
         final replacementString = D4.getRequiredArg<String>(positional, 1, 'replacementString', 'replaced');
         return t.replaced(replacementRange, replacementString);
       },
       'toJSON': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_51.TextEditingValue>(target, 'TextEditingValue');
+        final t = D4.validateTarget<$flutter_50.TextEditingValue>(target, 'TextEditingValue');
         return t.toJSON();
       },
       'toString': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_51.TextEditingValue>(target, 'TextEditingValue');
+        final t = D4.validateTarget<$flutter_50.TextEditingValue>(target, 'TextEditingValue');
         return t.toString();
       },
       '==': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_51.TextEditingValue>(target, 'TextEditingValue');
+        final t = D4.validateTarget<$flutter_50.TextEditingValue>(target, 'TextEditingValue');
         // GEN-103: Dart spec — non-null == null is always false.
         if (positional.isEmpty || positional[0] == null) return false;
         final other = D4.getRequiredArg<Object>(positional, 0, 'other', 'operator==');
@@ -2723,7 +2729,7 @@ BridgedClass _createTextEditingValueBridge() {
       },
     },
     staticGetters: {
-      'empty': (visitor) => $flutter_51.TextEditingValue.empty,
+      'empty': (visitor) => $flutter_50.TextEditingValue.empty,
     },
     constructorSignatures: {
       '': 'const TextEditingValue({String text = \'\', TextSelection selection = const TextSelection.collapsed(offset: -1), TextRange composing = TextRange.empty})',
@@ -2754,26 +2760,26 @@ BridgedClass _createTextEditingValueBridge() {
 
 BridgedClass _createScribbleClientBridge() {
   return BridgedClass(
-    nativeType: $flutter_51.ScribbleClient,
+    nativeType: $flutter_50.ScribbleClient,
     name: 'ScribbleClient',
-    isAssignable: (v) => v is $flutter_51.ScribbleClient,
+    isAssignable: (v) => v is $flutter_50.ScribbleClient,
     isAbstract: true,
     constructors: {
     },
     getters: {
-      'elementIdentifier': (visitor, target) => D4.validateTarget<$flutter_51.ScribbleClient>(target, 'ScribbleClient').elementIdentifier,
-      'bounds': (visitor, target) => D4.validateTarget<$flutter_51.ScribbleClient>(target, 'ScribbleClient').bounds,
+      'elementIdentifier': (visitor, target) => D4.validateTarget<$flutter_50.ScribbleClient>(target, 'ScribbleClient').elementIdentifier,
+      'bounds': (visitor, target) => D4.validateTarget<$flutter_50.ScribbleClient>(target, 'ScribbleClient').bounds,
     },
     methods: {
       'onScribbleFocus': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_51.ScribbleClient>(target, 'ScribbleClient');
+        final t = D4.validateTarget<$flutter_50.ScribbleClient>(target, 'ScribbleClient');
         D4.requireMinArgs(positional, 1, 'onScribbleFocus');
         final offset = D4.getRequiredArg<Offset>(positional, 0, 'offset', 'onScribbleFocus');
         t.onScribbleFocus(offset);
         return null;
       },
       'isInScribbleRect': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_51.ScribbleClient>(target, 'ScribbleClient');
+        final t = D4.validateTarget<$flutter_50.ScribbleClient>(target, 'ScribbleClient');
         D4.requireMinArgs(positional, 1, 'isInScribbleRect');
         final rect = D4.getRequiredArg<Rect>(positional, 0, 'rect', 'isInScribbleRect');
         return t.isInScribbleRect(rect);
@@ -2796,30 +2802,30 @@ BridgedClass _createScribbleClientBridge() {
 
 BridgedClass _createSelectionRectBridge() {
   return BridgedClass(
-    nativeType: $flutter_51.SelectionRect,
+    nativeType: $flutter_50.SelectionRect,
     name: 'SelectionRect',
-    isAssignable: (v) => v is $flutter_51.SelectionRect,
+    isAssignable: (v) => v is $flutter_50.SelectionRect,
     constructors: {
       '': (visitor, positional, named) {
         final position = D4.getRequiredNamedArg<int>(named, 'position', 'SelectionRect');
         final bounds = D4.getRequiredNamedArg<Rect>(named, 'bounds', 'SelectionRect');
         final direction = D4.getNamedArgWithDefault<TextDirection>(named, 'direction', $dart_ui.TextDirection.ltr);
-        return $flutter_51.SelectionRect(position: position, bounds: bounds, direction: direction);
+        return $flutter_50.SelectionRect(position: position, bounds: bounds, direction: direction);
       },
     },
     getters: {
-      'position': (visitor, target) => D4.validateTarget<$flutter_51.SelectionRect>(target, 'SelectionRect').position,
-      'bounds': (visitor, target) => D4.validateTarget<$flutter_51.SelectionRect>(target, 'SelectionRect').bounds,
-      'direction': (visitor, target) => D4.validateTarget<$flutter_51.SelectionRect>(target, 'SelectionRect').direction,
-      'hashCode': (visitor, target) => D4.validateTarget<$flutter_51.SelectionRect>(target, 'SelectionRect').hashCode,
+      'position': (visitor, target) => D4.validateTarget<$flutter_50.SelectionRect>(target, 'SelectionRect').position,
+      'bounds': (visitor, target) => D4.validateTarget<$flutter_50.SelectionRect>(target, 'SelectionRect').bounds,
+      'direction': (visitor, target) => D4.validateTarget<$flutter_50.SelectionRect>(target, 'SelectionRect').direction,
+      'hashCode': (visitor, target) => D4.validateTarget<$flutter_50.SelectionRect>(target, 'SelectionRect').hashCode,
     },
     methods: {
       'toString': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_51.SelectionRect>(target, 'SelectionRect');
+        final t = D4.validateTarget<$flutter_50.SelectionRect>(target, 'SelectionRect');
         return t.toString();
       },
       '==': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_51.SelectionRect>(target, 'SelectionRect');
+        final t = D4.validateTarget<$flutter_50.SelectionRect>(target, 'SelectionRect');
         // GEN-103: Dart spec — non-null == null is always false.
         if (positional.isEmpty || positional[0] == null) return false;
         final other = D4.getRequiredArg<Object>(positional, 0, 'other', 'operator==');
@@ -2847,9 +2853,9 @@ BridgedClass _createSelectionRectBridge() {
 
 BridgedClass _createTextInputStyleBridge() {
   return BridgedClass(
-    nativeType: $flutter_51.TextInputStyle,
+    nativeType: $flutter_50.TextInputStyle,
     name: 'TextInputStyle',
-    isAssignable: (v) => v is $flutter_51.TextInputStyle,
+    isAssignable: (v) => v is $flutter_50.TextInputStyle,
     hierarchyDepth: 1,
     constructors: {
       '': (visitor, positional, named) {
@@ -2861,49 +2867,49 @@ BridgedClass _createTextInputStyleBridge() {
         final letterSpacing = D4.getOptionalNamedArg<double?>(named, 'letterSpacing');
         final wordSpacing = D4.getOptionalNamedArg<double?>(named, 'wordSpacing');
         final lineHeight = D4.getOptionalNamedArg<double?>(named, 'lineHeight');
-        return $flutter_51.TextInputStyle(fontFamily: fontFamily, fontSize: fontSize, fontWeight: fontWeight, textDirection: textDirection, textAlign: textAlign, letterSpacing: letterSpacing, wordSpacing: wordSpacing, lineHeight: lineHeight);
+        return $flutter_50.TextInputStyle(fontFamily: fontFamily, fontSize: fontSize, fontWeight: fontWeight, textDirection: textDirection, textAlign: textAlign, letterSpacing: letterSpacing, wordSpacing: wordSpacing, lineHeight: lineHeight);
       },
     },
     getters: {
-      'fontFamily': (visitor, target) => D4.validateTarget<$flutter_51.TextInputStyle>(target, 'TextInputStyle').fontFamily,
-      'fontSize': (visitor, target) => D4.validateTarget<$flutter_51.TextInputStyle>(target, 'TextInputStyle').fontSize,
-      'fontWeight': (visitor, target) => D4.validateTarget<$flutter_51.TextInputStyle>(target, 'TextInputStyle').fontWeight,
-      'textDirection': (visitor, target) => D4.validateTarget<$flutter_51.TextInputStyle>(target, 'TextInputStyle').textDirection,
-      'textAlign': (visitor, target) => D4.validateTarget<$flutter_51.TextInputStyle>(target, 'TextInputStyle').textAlign,
-      'letterSpacing': (visitor, target) => D4.validateTarget<$flutter_51.TextInputStyle>(target, 'TextInputStyle').letterSpacing,
-      'wordSpacing': (visitor, target) => D4.validateTarget<$flutter_51.TextInputStyle>(target, 'TextInputStyle').wordSpacing,
-      'lineHeight': (visitor, target) => D4.validateTarget<$flutter_51.TextInputStyle>(target, 'TextInputStyle').lineHeight,
-      'hashCode': (visitor, target) => D4.validateTarget<$flutter_51.TextInputStyle>(target, 'TextInputStyle').hashCode,
+      'fontFamily': (visitor, target) => D4.validateTarget<$flutter_50.TextInputStyle>(target, 'TextInputStyle').fontFamily,
+      'fontSize': (visitor, target) => D4.validateTarget<$flutter_50.TextInputStyle>(target, 'TextInputStyle').fontSize,
+      'fontWeight': (visitor, target) => D4.validateTarget<$flutter_50.TextInputStyle>(target, 'TextInputStyle').fontWeight,
+      'textDirection': (visitor, target) => D4.validateTarget<$flutter_50.TextInputStyle>(target, 'TextInputStyle').textDirection,
+      'textAlign': (visitor, target) => D4.validateTarget<$flutter_50.TextInputStyle>(target, 'TextInputStyle').textAlign,
+      'letterSpacing': (visitor, target) => D4.validateTarget<$flutter_50.TextInputStyle>(target, 'TextInputStyle').letterSpacing,
+      'wordSpacing': (visitor, target) => D4.validateTarget<$flutter_50.TextInputStyle>(target, 'TextInputStyle').wordSpacing,
+      'lineHeight': (visitor, target) => D4.validateTarget<$flutter_50.TextInputStyle>(target, 'TextInputStyle').lineHeight,
+      'hashCode': (visitor, target) => D4.validateTarget<$flutter_50.TextInputStyle>(target, 'TextInputStyle').hashCode,
     },
     methods: {
       'toJson': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_51.TextInputStyle>(target, 'TextInputStyle');
+        final t = D4.validateTarget<$flutter_50.TextInputStyle>(target, 'TextInputStyle');
         return t.toJson();
       },
       'debugFillProperties': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_51.TextInputStyle>(target, 'TextInputStyle');
+        final t = D4.validateTarget<$flutter_50.TextInputStyle>(target, 'TextInputStyle');
         D4.requireMinArgs(positional, 1, 'debugFillProperties');
-        final properties = D4.getRequiredArg<$flutter_4.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
+        final properties = D4.getRequiredArg<$flutter_3.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
         (t as dynamic).debugFillProperties(properties);
         return null;
       },
       'toStringShort': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_51.TextInputStyle>(target, 'TextInputStyle');
+        final t = D4.validateTarget<$flutter_50.TextInputStyle>(target, 'TextInputStyle');
         return t.toStringShort();
       },
       'toString': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_51.TextInputStyle>(target, 'TextInputStyle');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_4.DiagnosticLevel>(named, 'minLevel', $flutter_4.DiagnosticLevel.info);
+        final t = D4.validateTarget<$flutter_50.TextInputStyle>(target, 'TextInputStyle');
+        final minLevel = D4.getNamedArgWithDefault<$flutter_3.DiagnosticLevel>(named, 'minLevel', $flutter_3.DiagnosticLevel.info);
         return t.toString(minLevel: minLevel);
       },
       'toDiagnosticsNode': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_51.TextInputStyle>(target, 'TextInputStyle');
+        final t = D4.validateTarget<$flutter_50.TextInputStyle>(target, 'TextInputStyle');
         final name = D4.getOptionalNamedArg<String?>(named, 'name');
-        final style = D4.getOptionalNamedArg<$flutter_4.DiagnosticsTreeStyle?>(named, 'style');
+        final style = D4.getOptionalNamedArg<$flutter_3.DiagnosticsTreeStyle?>(named, 'style');
         return t.toDiagnosticsNode(name: name, style: style);
       },
       '==': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_51.TextInputStyle>(target, 'TextInputStyle');
+        final t = D4.validateTarget<$flutter_50.TextInputStyle>(target, 'TextInputStyle');
         // GEN-103: Dart spec — non-null == null is always false.
         if (positional.isEmpty || positional[0] == null) return false;
         final other = D4.getRequiredArg<Object>(positional, 0, 'other', 'operator==');
@@ -2940,42 +2946,42 @@ BridgedClass _createTextInputStyleBridge() {
 
 BridgedClass _createTextInputConnectionBridge() {
   return BridgedClass(
-    nativeType: $flutter_51.TextInputConnection,
+    nativeType: $flutter_50.TextInputConnection,
     name: 'TextInputConnection',
-    isAssignable: (v) => v is $flutter_51.TextInputConnection,
+    isAssignable: (v) => v is $flutter_50.TextInputConnection,
     constructors: {
     },
     getters: {
-      'attached': (visitor, target) => D4.validateTarget<$flutter_51.TextInputConnection>(target, 'TextInputConnection').attached,
-      'scribbleInProgress': (visitor, target) => D4.validateTarget<$flutter_51.TextInputConnection>(target, 'TextInputConnection').scribbleInProgress,
+      'attached': (visitor, target) => D4.validateTarget<$flutter_50.TextInputConnection>(target, 'TextInputConnection').attached,
+      'scribbleInProgress': (visitor, target) => D4.validateTarget<$flutter_50.TextInputConnection>(target, 'TextInputConnection').scribbleInProgress,
     },
     methods: {
       'show': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_51.TextInputConnection>(target, 'TextInputConnection');
+        final t = D4.validateTarget<$flutter_50.TextInputConnection>(target, 'TextInputConnection');
         t.show();
         return null;
       },
       'requestAutofill': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_51.TextInputConnection>(target, 'TextInputConnection');
+        final t = D4.validateTarget<$flutter_50.TextInputConnection>(target, 'TextInputConnection');
         t.requestAutofill();
         return null;
       },
       'updateConfig': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_51.TextInputConnection>(target, 'TextInputConnection');
+        final t = D4.validateTarget<$flutter_50.TextInputConnection>(target, 'TextInputConnection');
         D4.requireMinArgs(positional, 1, 'updateConfig');
-        final configuration = D4.getRequiredArg<$flutter_51.TextInputConfiguration>(positional, 0, 'configuration', 'updateConfig');
+        final configuration = D4.getRequiredArg<$flutter_50.TextInputConfiguration>(positional, 0, 'configuration', 'updateConfig');
         t.updateConfig(configuration);
         return null;
       },
       'setEditingState': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_51.TextInputConnection>(target, 'TextInputConnection');
+        final t = D4.validateTarget<$flutter_50.TextInputConnection>(target, 'TextInputConnection');
         D4.requireMinArgs(positional, 1, 'setEditingState');
-        final value = D4.getRequiredArg<$flutter_51.TextEditingValue>(positional, 0, 'value', 'setEditingState');
+        final value = D4.getRequiredArg<$flutter_50.TextEditingValue>(positional, 0, 'value', 'setEditingState');
         t.setEditingState(value);
         return null;
       },
       'setEditableSizeAndTransform': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_51.TextInputConnection>(target, 'TextInputConnection');
+        final t = D4.validateTarget<$flutter_50.TextInputConnection>(target, 'TextInputConnection');
         D4.requireMinArgs(positional, 2, 'setEditableSizeAndTransform');
         final editableBoxSize = D4.getRequiredArg<Size>(positional, 0, 'editableBoxSize', 'setEditableSizeAndTransform');
         final transform = D4.getRequiredArg<$vector_math_1.Matrix4>(positional, 1, 'transform', 'setEditableSizeAndTransform');
@@ -2983,31 +2989,31 @@ BridgedClass _createTextInputConnectionBridge() {
         return null;
       },
       'setComposingRect': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_51.TextInputConnection>(target, 'TextInputConnection');
+        final t = D4.validateTarget<$flutter_50.TextInputConnection>(target, 'TextInputConnection');
         D4.requireMinArgs(positional, 1, 'setComposingRect');
         final rect = D4.getRequiredArg<Rect>(positional, 0, 'rect', 'setComposingRect');
         t.setComposingRect(rect);
         return null;
       },
       'setCaretRect': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_51.TextInputConnection>(target, 'TextInputConnection');
+        final t = D4.validateTarget<$flutter_50.TextInputConnection>(target, 'TextInputConnection');
         D4.requireMinArgs(positional, 1, 'setCaretRect');
         final rect = D4.getRequiredArg<Rect>(positional, 0, 'rect', 'setCaretRect');
         t.setCaretRect(rect);
         return null;
       },
       'setSelectionRects': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_51.TextInputConnection>(target, 'TextInputConnection');
+        final t = D4.validateTarget<$flutter_50.TextInputConnection>(target, 'TextInputConnection');
         D4.requireMinArgs(positional, 1, 'setSelectionRects');
         if (positional.isEmpty) {
           throw ArgumentError('setSelectionRects: Missing required argument "selectionRects" at position 0');
         }
-        final selectionRects = D4.coerceList<$flutter_51.SelectionRect>(positional[0], 'selectionRects');
+        final selectionRects = D4.coerceList<$flutter_50.SelectionRect>(positional[0], 'selectionRects');
         t.setSelectionRects(selectionRects);
         return null;
       },
       'setStyle': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_51.TextInputConnection>(target, 'TextInputConnection');
+        final t = D4.validateTarget<$flutter_50.TextInputConnection>(target, 'TextInputConnection');
         final fontFamily = D4.getRequiredNamedArg<String?>(named, 'fontFamily', 'setStyle');
         final fontSize = D4.getRequiredNamedArg<double?>(named, 'fontSize', 'setStyle');
         final fontWeight = D4.getRequiredNamedArg<FontWeight?>(named, 'fontWeight', 'setStyle');
@@ -3017,19 +3023,19 @@ BridgedClass _createTextInputConnectionBridge() {
         return null;
       },
       'updateStyle': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_51.TextInputConnection>(target, 'TextInputConnection');
+        final t = D4.validateTarget<$flutter_50.TextInputConnection>(target, 'TextInputConnection');
         D4.requireMinArgs(positional, 1, 'updateStyle');
-        final style = D4.getRequiredArg<$flutter_51.TextInputStyle>(positional, 0, 'style', 'updateStyle');
+        final style = D4.getRequiredArg<$flutter_50.TextInputStyle>(positional, 0, 'style', 'updateStyle');
         t.updateStyle(style);
         return null;
       },
       'close': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_51.TextInputConnection>(target, 'TextInputConnection');
+        final t = D4.validateTarget<$flutter_50.TextInputConnection>(target, 'TextInputConnection');
         t.close();
         return null;
       },
       'connectionClosedReceived': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_51.TextInputConnection>(target, 'TextInputConnection');
+        final t = D4.validateTarget<$flutter_50.TextInputConnection>(target, 'TextInputConnection');
         t.connectionClosedReceived();
         return null;
       },
@@ -3037,7 +3043,7 @@ BridgedClass _createTextInputConnectionBridge() {
     staticMethods: {
       'debugResetId': (visitor, positional, named, typeArgs) {
         final to = D4.getNamedArgWithDefault<int>(named, 'to', 1);
-        return $flutter_51.TextInputConnection.debugResetId(to: to);
+        return $flutter_50.TextInputConnection.debugResetId(to: to);
       },
     },
     methodSignatures: {
@@ -3070,59 +3076,59 @@ BridgedClass _createTextInputConnectionBridge() {
 
 BridgedClass _createTextInputBridge() {
   return BridgedClass(
-    nativeType: $flutter_51.TextInput,
+    nativeType: $flutter_50.TextInput,
     name: 'TextInput',
-    isAssignable: (v) => v is $flutter_51.TextInput,
+    isAssignable: (v) => v is $flutter_50.TextInput,
     constructors: {
     },
     getters: {
-      'scribbleInProgress': (visitor, target) => D4.validateTarget<$flutter_51.TextInput>(target, 'TextInput').scribbleInProgress,
+      'scribbleInProgress': (visitor, target) => D4.validateTarget<$flutter_50.TextInput>(target, 'TextInput').scribbleInProgress,
     },
     staticGetters: {
-      'scribbleClients': (visitor) => $flutter_51.TextInput.scribbleClients,
+      'scribbleClients': (visitor) => $flutter_50.TextInput.scribbleClients,
     },
     staticMethods: {
       'setChannel': (visitor, positional, named, typeArgs) {
         D4.requireMinArgs(positional, 1, 'setChannel');
-        final newChannel = D4.getRequiredArg<$flutter_33.MethodChannel>(positional, 0, 'newChannel', 'setChannel');
-        return $flutter_51.TextInput.setChannel(newChannel);
+        final newChannel = D4.getRequiredArg<$flutter_32.MethodChannel>(positional, 0, 'newChannel', 'setChannel');
+        return $flutter_50.TextInput.setChannel(newChannel);
       },
       'setInputControl': (visitor, positional, named, typeArgs) {
         D4.requireMinArgs(positional, 1, 'setInputControl');
-        final newControl = D4.getRequiredArg<$flutter_51.TextInputControl?>(positional, 0, 'newControl', 'setInputControl');
-        return $flutter_51.TextInput.setInputControl(newControl);
+        final newControl = D4.getRequiredArg<$flutter_50.TextInputControl?>(positional, 0, 'newControl', 'setInputControl');
+        return $flutter_50.TextInput.setInputControl(newControl);
       },
       'restorePlatformInputControl': (visitor, positional, named, typeArgs) {
-        return $flutter_51.TextInput.restorePlatformInputControl();
+        return $flutter_50.TextInput.restorePlatformInputControl();
       },
       'ensureInitialized': (visitor, positional, named, typeArgs) {
-        return $flutter_51.TextInput.ensureInitialized();
+        return $flutter_50.TextInput.ensureInitialized();
       },
       'attach': (visitor, positional, named, typeArgs) {
         D4.requireMinArgs(positional, 2, 'attach');
-        final client = D4.getRequiredArg<$flutter_51.TextInputClient>(positional, 0, 'client', 'attach');
-        final configuration = D4.getRequiredArg<$flutter_51.TextInputConfiguration>(positional, 1, 'configuration', 'attach');
-        return $flutter_51.TextInput.attach(client, configuration);
+        final client = D4.getRequiredArg<$flutter_50.TextInputClient>(positional, 0, 'client', 'attach');
+        final configuration = D4.getRequiredArg<$flutter_50.TextInputConfiguration>(positional, 1, 'configuration', 'attach');
+        return $flutter_50.TextInput.attach(client, configuration);
       },
       'updateEditingValue': (visitor, positional, named, typeArgs) {
         D4.requireMinArgs(positional, 1, 'updateEditingValue');
-        final value = D4.getRequiredArg<$flutter_51.TextEditingValue>(positional, 0, 'value', 'updateEditingValue');
-        return $flutter_51.TextInput.updateEditingValue(value);
+        final value = D4.getRequiredArg<$flutter_50.TextEditingValue>(positional, 0, 'value', 'updateEditingValue');
+        return $flutter_50.TextInput.updateEditingValue(value);
       },
       'finishAutofillContext': (visitor, positional, named, typeArgs) {
         final shouldSave = D4.getNamedArgWithDefault<bool>(named, 'shouldSave', true);
-        return $flutter_51.TextInput.finishAutofillContext(shouldSave: shouldSave);
+        return $flutter_50.TextInput.finishAutofillContext(shouldSave: shouldSave);
       },
       'registerScribbleElement': (visitor, positional, named, typeArgs) {
         D4.requireMinArgs(positional, 2, 'registerScribbleElement');
         final elementIdentifier = D4.getRequiredArg<String>(positional, 0, 'elementIdentifier', 'registerScribbleElement');
-        final scribbleClient = D4.getRequiredArg<$flutter_51.ScribbleClient>(positional, 1, 'scribbleClient', 'registerScribbleElement');
-        return $flutter_51.TextInput.registerScribbleElement(elementIdentifier, scribbleClient);
+        final scribbleClient = D4.getRequiredArg<$flutter_50.ScribbleClient>(positional, 1, 'scribbleClient', 'registerScribbleElement');
+        return $flutter_50.TextInput.registerScribbleElement(elementIdentifier, scribbleClient);
       },
       'unregisterScribbleElement': (visitor, positional, named, typeArgs) {
         D4.requireMinArgs(positional, 1, 'unregisterScribbleElement');
         final elementIdentifier = D4.getRequiredArg<String>(positional, 0, 'elementIdentifier', 'unregisterScribbleElement');
-        return $flutter_51.TextInput.unregisterScribbleElement(elementIdentifier);
+        return $flutter_50.TextInput.unregisterScribbleElement(elementIdentifier);
       },
     },
     getterSignatures: {
@@ -3151,78 +3157,78 @@ BridgedClass _createTextInputBridge() {
 
 BridgedClass _createSystemContextMenuControllerBridge() {
   return BridgedClass(
-    nativeType: $flutter_51.SystemContextMenuController,
+    nativeType: $flutter_50.SystemContextMenuController,
     name: 'SystemContextMenuController',
-    isAssignable: (v) => v is $flutter_51.SystemContextMenuController,
+    isAssignable: (v) => v is $flutter_50.SystemContextMenuController,
     hierarchyDepth: 2,
     constructors: {
       '': (visitor, positional, named) {
         final onSystemHideRaw = named['onSystemHide'];
-        return $flutter_51.SystemContextMenuController(onSystemHide: onSystemHideRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onSystemHideRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        return $flutter_50.SystemContextMenuController(onSystemHide: onSystemHideRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onSystemHideRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
       },
     },
     getters: {
-      'onSystemHide': (visitor, target) => D4.validateTarget<$flutter_51.SystemContextMenuController>(target, 'SystemContextMenuController').onSystemHide,
-      'isVisible': (visitor, target) => D4.validateTarget<$flutter_51.SystemContextMenuController>(target, 'SystemContextMenuController').isVisible,
+      'onSystemHide': (visitor, target) => D4.validateTarget<$flutter_50.SystemContextMenuController>(target, 'SystemContextMenuController').onSystemHide,
+      'isVisible': (visitor, target) => D4.validateTarget<$flutter_50.SystemContextMenuController>(target, 'SystemContextMenuController').isVisible,
     },
     methods: {
       'handleSystemHide': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_51.SystemContextMenuController>(target, 'SystemContextMenuController');
+        final t = D4.validateTarget<$flutter_50.SystemContextMenuController>(target, 'SystemContextMenuController');
         t.handleSystemHide();
         return null;
       },
       'handleCustomContextMenuAction': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_51.SystemContextMenuController>(target, 'SystemContextMenuController');
+        final t = D4.validateTarget<$flutter_50.SystemContextMenuController>(target, 'SystemContextMenuController');
         D4.requireMinArgs(positional, 1, 'handleCustomContextMenuAction');
         final callbackId = D4.getRequiredArg<String>(positional, 0, 'callbackId', 'handleCustomContextMenuAction');
         t.handleCustomContextMenuAction(callbackId);
         return null;
       },
       'show': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_51.SystemContextMenuController>(target, 'SystemContextMenuController');
+        final t = D4.validateTarget<$flutter_50.SystemContextMenuController>(target, 'SystemContextMenuController');
         D4.requireMinArgs(positional, 1, 'show');
         final targetRect = D4.getRequiredArg<Rect>(positional, 0, 'targetRect', 'show');
         return t.show(targetRect);
       },
       'showWithItems': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_51.SystemContextMenuController>(target, 'SystemContextMenuController');
+        final t = D4.validateTarget<$flutter_50.SystemContextMenuController>(target, 'SystemContextMenuController');
         D4.requireMinArgs(positional, 2, 'showWithItems');
         final targetRect = D4.getRequiredArg<Rect>(positional, 0, 'targetRect', 'showWithItems');
         if (positional.length <= 1) {
           throw ArgumentError('showWithItems: Missing required argument "items" at position 1');
         }
-        final items = D4.coerceList<$flutter_51.IOSSystemContextMenuItemData>(positional[1], 'items');
+        final items = D4.coerceList<$flutter_50.IOSSystemContextMenuItemData>(positional[1], 'items');
         return t.showWithItems(targetRect, items);
       },
       'hide': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_51.SystemContextMenuController>(target, 'SystemContextMenuController');
+        final t = D4.validateTarget<$flutter_50.SystemContextMenuController>(target, 'SystemContextMenuController');
         return t.hide();
       },
       'debugFillProperties': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_51.SystemContextMenuController>(target, 'SystemContextMenuController');
+        final t = D4.validateTarget<$flutter_50.SystemContextMenuController>(target, 'SystemContextMenuController');
         D4.requireMinArgs(positional, 1, 'debugFillProperties');
-        final properties = D4.getRequiredArg<$flutter_4.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
+        final properties = D4.getRequiredArg<$flutter_3.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
         (t as dynamic).debugFillProperties(properties);
         return null;
       },
       'dispose': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_51.SystemContextMenuController>(target, 'SystemContextMenuController');
+        final t = D4.validateTarget<$flutter_50.SystemContextMenuController>(target, 'SystemContextMenuController');
         (t as dynamic).dispose();
         return null;
       },
       'toStringShort': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_51.SystemContextMenuController>(target, 'SystemContextMenuController');
+        final t = D4.validateTarget<$flutter_50.SystemContextMenuController>(target, 'SystemContextMenuController');
         return t.toStringShort();
       },
       'toString': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_51.SystemContextMenuController>(target, 'SystemContextMenuController');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_4.DiagnosticLevel>(named, 'minLevel', $flutter_4.DiagnosticLevel.info);
+        final t = D4.validateTarget<$flutter_50.SystemContextMenuController>(target, 'SystemContextMenuController');
+        final minLevel = D4.getNamedArgWithDefault<$flutter_3.DiagnosticLevel>(named, 'minLevel', $flutter_3.DiagnosticLevel.info);
         return t.toString(minLevel: minLevel);
       },
       'toDiagnosticsNode': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_51.SystemContextMenuController>(target, 'SystemContextMenuController');
+        final t = D4.validateTarget<$flutter_50.SystemContextMenuController>(target, 'SystemContextMenuController');
         final name = D4.getOptionalNamedArg<String?>(named, 'name');
-        final style = D4.getOptionalNamedArg<$flutter_4.DiagnosticsTreeStyle?>(named, 'style');
+        final style = D4.getOptionalNamedArg<$flutter_3.DiagnosticsTreeStyle?>(named, 'style');
         return t.toDiagnosticsNode(name: name, style: style);
       },
     },
@@ -3254,18 +3260,18 @@ BridgedClass _createSystemContextMenuControllerBridge() {
 
 BridgedClass _createIOSSystemContextMenuItemDataBridge() {
   return BridgedClass(
-    nativeType: $flutter_51.IOSSystemContextMenuItemData,
+    nativeType: $flutter_50.IOSSystemContextMenuItemData,
     name: 'IOSSystemContextMenuItemData',
-    isAssignable: (v) => v is $flutter_51.IOSSystemContextMenuItemData,
+    isAssignable: (v) => v is $flutter_50.IOSSystemContextMenuItemData,
     constructors: {
     },
     getters: {
-      'title': (visitor, target) => D4.validateTarget<$flutter_51.IOSSystemContextMenuItemData>(target, 'IOSSystemContextMenuItemData').title,
-      'hashCode': (visitor, target) => D4.validateTarget<$flutter_51.IOSSystemContextMenuItemData>(target, 'IOSSystemContextMenuItemData').hashCode,
+      'title': (visitor, target) => D4.validateTarget<$flutter_50.IOSSystemContextMenuItemData>(target, 'IOSSystemContextMenuItemData').title,
+      'hashCode': (visitor, target) => D4.validateTarget<$flutter_50.IOSSystemContextMenuItemData>(target, 'IOSSystemContextMenuItemData').hashCode,
     },
     methods: {
       '==': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_51.IOSSystemContextMenuItemData>(target, 'IOSSystemContextMenuItemData');
+        final t = D4.validateTarget<$flutter_50.IOSSystemContextMenuItemData>(target, 'IOSSystemContextMenuItemData');
         // GEN-103: Dart spec — non-null == null is always false.
         if (positional.isEmpty || positional[0] == null) return false;
         final other = D4.getRequiredArg<Object>(positional, 0, 'other', 'operator==');
@@ -3285,22 +3291,22 @@ BridgedClass _createIOSSystemContextMenuItemDataBridge() {
 
 BridgedClass _createIOSSystemContextMenuItemDataCopyBridge() {
   return BridgedClass(
-    nativeType: $flutter_51.IOSSystemContextMenuItemDataCopy,
+    nativeType: $flutter_50.IOSSystemContextMenuItemDataCopy,
     name: 'IOSSystemContextMenuItemDataCopy',
-    isAssignable: (v) => v is $flutter_51.IOSSystemContextMenuItemDataCopy,
+    isAssignable: (v) => v is $flutter_50.IOSSystemContextMenuItemDataCopy,
     hierarchyDepth: 1,
     constructors: {
       '': (visitor, positional, named) {
-        return $flutter_51.IOSSystemContextMenuItemDataCopy();
+        return $flutter_50.IOSSystemContextMenuItemDataCopy();
       },
     },
     getters: {
-      'title': (visitor, target) => D4.validateTarget<$flutter_51.IOSSystemContextMenuItemDataCopy>(target, 'IOSSystemContextMenuItemDataCopy').title,
-      'hashCode': (visitor, target) => D4.validateTarget<$flutter_51.IOSSystemContextMenuItemDataCopy>(target, 'IOSSystemContextMenuItemDataCopy').hashCode,
+      'title': (visitor, target) => D4.validateTarget<$flutter_50.IOSSystemContextMenuItemDataCopy>(target, 'IOSSystemContextMenuItemDataCopy').title,
+      'hashCode': (visitor, target) => D4.validateTarget<$flutter_50.IOSSystemContextMenuItemDataCopy>(target, 'IOSSystemContextMenuItemDataCopy').hashCode,
     },
     methods: {
       '==': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_51.IOSSystemContextMenuItemDataCopy>(target, 'IOSSystemContextMenuItemDataCopy');
+        final t = D4.validateTarget<$flutter_50.IOSSystemContextMenuItemDataCopy>(target, 'IOSSystemContextMenuItemDataCopy');
         // GEN-103: Dart spec — non-null == null is always false.
         if (positional.isEmpty || positional[0] == null) return false;
         final other = D4.getRequiredArg<Object>(positional, 0, 'other', 'operator==');
@@ -3323,22 +3329,22 @@ BridgedClass _createIOSSystemContextMenuItemDataCopyBridge() {
 
 BridgedClass _createIOSSystemContextMenuItemDataCutBridge() {
   return BridgedClass(
-    nativeType: $flutter_51.IOSSystemContextMenuItemDataCut,
+    nativeType: $flutter_50.IOSSystemContextMenuItemDataCut,
     name: 'IOSSystemContextMenuItemDataCut',
-    isAssignable: (v) => v is $flutter_51.IOSSystemContextMenuItemDataCut,
+    isAssignable: (v) => v is $flutter_50.IOSSystemContextMenuItemDataCut,
     hierarchyDepth: 1,
     constructors: {
       '': (visitor, positional, named) {
-        return $flutter_51.IOSSystemContextMenuItemDataCut();
+        return $flutter_50.IOSSystemContextMenuItemDataCut();
       },
     },
     getters: {
-      'title': (visitor, target) => D4.validateTarget<$flutter_51.IOSSystemContextMenuItemDataCut>(target, 'IOSSystemContextMenuItemDataCut').title,
-      'hashCode': (visitor, target) => D4.validateTarget<$flutter_51.IOSSystemContextMenuItemDataCut>(target, 'IOSSystemContextMenuItemDataCut').hashCode,
+      'title': (visitor, target) => D4.validateTarget<$flutter_50.IOSSystemContextMenuItemDataCut>(target, 'IOSSystemContextMenuItemDataCut').title,
+      'hashCode': (visitor, target) => D4.validateTarget<$flutter_50.IOSSystemContextMenuItemDataCut>(target, 'IOSSystemContextMenuItemDataCut').hashCode,
     },
     methods: {
       '==': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_51.IOSSystemContextMenuItemDataCut>(target, 'IOSSystemContextMenuItemDataCut');
+        final t = D4.validateTarget<$flutter_50.IOSSystemContextMenuItemDataCut>(target, 'IOSSystemContextMenuItemDataCut');
         // GEN-103: Dart spec — non-null == null is always false.
         if (positional.isEmpty || positional[0] == null) return false;
         final other = D4.getRequiredArg<Object>(positional, 0, 'other', 'operator==');
@@ -3361,22 +3367,22 @@ BridgedClass _createIOSSystemContextMenuItemDataCutBridge() {
 
 BridgedClass _createIOSSystemContextMenuItemDataPasteBridge() {
   return BridgedClass(
-    nativeType: $flutter_51.IOSSystemContextMenuItemDataPaste,
+    nativeType: $flutter_50.IOSSystemContextMenuItemDataPaste,
     name: 'IOSSystemContextMenuItemDataPaste',
-    isAssignable: (v) => v is $flutter_51.IOSSystemContextMenuItemDataPaste,
+    isAssignable: (v) => v is $flutter_50.IOSSystemContextMenuItemDataPaste,
     hierarchyDepth: 1,
     constructors: {
       '': (visitor, positional, named) {
-        return $flutter_51.IOSSystemContextMenuItemDataPaste();
+        return $flutter_50.IOSSystemContextMenuItemDataPaste();
       },
     },
     getters: {
-      'title': (visitor, target) => D4.validateTarget<$flutter_51.IOSSystemContextMenuItemDataPaste>(target, 'IOSSystemContextMenuItemDataPaste').title,
-      'hashCode': (visitor, target) => D4.validateTarget<$flutter_51.IOSSystemContextMenuItemDataPaste>(target, 'IOSSystemContextMenuItemDataPaste').hashCode,
+      'title': (visitor, target) => D4.validateTarget<$flutter_50.IOSSystemContextMenuItemDataPaste>(target, 'IOSSystemContextMenuItemDataPaste').title,
+      'hashCode': (visitor, target) => D4.validateTarget<$flutter_50.IOSSystemContextMenuItemDataPaste>(target, 'IOSSystemContextMenuItemDataPaste').hashCode,
     },
     methods: {
       '==': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_51.IOSSystemContextMenuItemDataPaste>(target, 'IOSSystemContextMenuItemDataPaste');
+        final t = D4.validateTarget<$flutter_50.IOSSystemContextMenuItemDataPaste>(target, 'IOSSystemContextMenuItemDataPaste');
         // GEN-103: Dart spec — non-null == null is always false.
         if (positional.isEmpty || positional[0] == null) return false;
         final other = D4.getRequiredArg<Object>(positional, 0, 'other', 'operator==');
@@ -3399,22 +3405,22 @@ BridgedClass _createIOSSystemContextMenuItemDataPasteBridge() {
 
 BridgedClass _createIOSSystemContextMenuItemDataSelectAllBridge() {
   return BridgedClass(
-    nativeType: $flutter_51.IOSSystemContextMenuItemDataSelectAll,
+    nativeType: $flutter_50.IOSSystemContextMenuItemDataSelectAll,
     name: 'IOSSystemContextMenuItemDataSelectAll',
-    isAssignable: (v) => v is $flutter_51.IOSSystemContextMenuItemDataSelectAll,
+    isAssignable: (v) => v is $flutter_50.IOSSystemContextMenuItemDataSelectAll,
     hierarchyDepth: 1,
     constructors: {
       '': (visitor, positional, named) {
-        return $flutter_51.IOSSystemContextMenuItemDataSelectAll();
+        return $flutter_50.IOSSystemContextMenuItemDataSelectAll();
       },
     },
     getters: {
-      'title': (visitor, target) => D4.validateTarget<$flutter_51.IOSSystemContextMenuItemDataSelectAll>(target, 'IOSSystemContextMenuItemDataSelectAll').title,
-      'hashCode': (visitor, target) => D4.validateTarget<$flutter_51.IOSSystemContextMenuItemDataSelectAll>(target, 'IOSSystemContextMenuItemDataSelectAll').hashCode,
+      'title': (visitor, target) => D4.validateTarget<$flutter_50.IOSSystemContextMenuItemDataSelectAll>(target, 'IOSSystemContextMenuItemDataSelectAll').title,
+      'hashCode': (visitor, target) => D4.validateTarget<$flutter_50.IOSSystemContextMenuItemDataSelectAll>(target, 'IOSSystemContextMenuItemDataSelectAll').hashCode,
     },
     methods: {
       '==': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_51.IOSSystemContextMenuItemDataSelectAll>(target, 'IOSSystemContextMenuItemDataSelectAll');
+        final t = D4.validateTarget<$flutter_50.IOSSystemContextMenuItemDataSelectAll>(target, 'IOSSystemContextMenuItemDataSelectAll');
         // GEN-103: Dart spec — non-null == null is always false.
         if (positional.isEmpty || positional[0] == null) return false;
         final other = D4.getRequiredArg<Object>(positional, 0, 'other', 'operator==');
@@ -3437,45 +3443,45 @@ BridgedClass _createIOSSystemContextMenuItemDataSelectAllBridge() {
 
 BridgedClass _createIOSSystemContextMenuItemDataLookUpBridge() {
   return BridgedClass(
-    nativeType: $flutter_51.IOSSystemContextMenuItemDataLookUp,
+    nativeType: $flutter_50.IOSSystemContextMenuItemDataLookUp,
     name: 'IOSSystemContextMenuItemDataLookUp',
-    isAssignable: (v) => v is $flutter_51.IOSSystemContextMenuItemDataLookUp,
+    isAssignable: (v) => v is $flutter_50.IOSSystemContextMenuItemDataLookUp,
     hierarchyDepth: 2,
     constructors: {
       '': (visitor, positional, named) {
         final title = D4.getRequiredNamedArg<String>(named, 'title', 'IOSSystemContextMenuItemDataLookUp');
-        return $flutter_51.IOSSystemContextMenuItemDataLookUp(title: title);
+        return $flutter_50.IOSSystemContextMenuItemDataLookUp(title: title);
       },
     },
     getters: {
-      'title': (visitor, target) => D4.validateTarget<$flutter_51.IOSSystemContextMenuItemDataLookUp>(target, 'IOSSystemContextMenuItemDataLookUp').title,
-      'hashCode': (visitor, target) => D4.validateTarget<$flutter_51.IOSSystemContextMenuItemDataLookUp>(target, 'IOSSystemContextMenuItemDataLookUp').hashCode,
+      'title': (visitor, target) => D4.validateTarget<$flutter_50.IOSSystemContextMenuItemDataLookUp>(target, 'IOSSystemContextMenuItemDataLookUp').title,
+      'hashCode': (visitor, target) => D4.validateTarget<$flutter_50.IOSSystemContextMenuItemDataLookUp>(target, 'IOSSystemContextMenuItemDataLookUp').hashCode,
     },
     methods: {
       'debugFillProperties': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_51.IOSSystemContextMenuItemDataLookUp>(target, 'IOSSystemContextMenuItemDataLookUp');
+        final t = D4.validateTarget<$flutter_50.IOSSystemContextMenuItemDataLookUp>(target, 'IOSSystemContextMenuItemDataLookUp');
         D4.requireMinArgs(positional, 1, 'debugFillProperties');
-        final properties = D4.getRequiredArg<$flutter_4.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
+        final properties = D4.getRequiredArg<$flutter_3.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
         (t as dynamic).debugFillProperties(properties);
         return null;
       },
       'toStringShort': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_51.IOSSystemContextMenuItemDataLookUp>(target, 'IOSSystemContextMenuItemDataLookUp');
+        final t = D4.validateTarget<$flutter_50.IOSSystemContextMenuItemDataLookUp>(target, 'IOSSystemContextMenuItemDataLookUp');
         return t.toStringShort();
       },
       'toString': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_51.IOSSystemContextMenuItemDataLookUp>(target, 'IOSSystemContextMenuItemDataLookUp');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_4.DiagnosticLevel>(named, 'minLevel', $flutter_4.DiagnosticLevel.info);
+        final t = D4.validateTarget<$flutter_50.IOSSystemContextMenuItemDataLookUp>(target, 'IOSSystemContextMenuItemDataLookUp');
+        final minLevel = D4.getNamedArgWithDefault<$flutter_3.DiagnosticLevel>(named, 'minLevel', $flutter_3.DiagnosticLevel.info);
         return t.toString(minLevel: minLevel);
       },
       'toDiagnosticsNode': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_51.IOSSystemContextMenuItemDataLookUp>(target, 'IOSSystemContextMenuItemDataLookUp');
+        final t = D4.validateTarget<$flutter_50.IOSSystemContextMenuItemDataLookUp>(target, 'IOSSystemContextMenuItemDataLookUp');
         final name = D4.getOptionalNamedArg<String?>(named, 'name');
-        final style = D4.getOptionalNamedArg<$flutter_4.DiagnosticsTreeStyle?>(named, 'style');
+        final style = D4.getOptionalNamedArg<$flutter_3.DiagnosticsTreeStyle?>(named, 'style');
         return t.toDiagnosticsNode(name: name, style: style);
       },
       '==': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_51.IOSSystemContextMenuItemDataLookUp>(target, 'IOSSystemContextMenuItemDataLookUp');
+        final t = D4.validateTarget<$flutter_50.IOSSystemContextMenuItemDataLookUp>(target, 'IOSSystemContextMenuItemDataLookUp');
         // GEN-103: Dart spec — non-null == null is always false.
         if (positional.isEmpty || positional[0] == null) return false;
         final other = D4.getRequiredArg<Object>(positional, 0, 'other', 'operator==');
@@ -3504,45 +3510,45 @@ BridgedClass _createIOSSystemContextMenuItemDataLookUpBridge() {
 
 BridgedClass _createIOSSystemContextMenuItemDataSearchWebBridge() {
   return BridgedClass(
-    nativeType: $flutter_51.IOSSystemContextMenuItemDataSearchWeb,
+    nativeType: $flutter_50.IOSSystemContextMenuItemDataSearchWeb,
     name: 'IOSSystemContextMenuItemDataSearchWeb',
-    isAssignable: (v) => v is $flutter_51.IOSSystemContextMenuItemDataSearchWeb,
+    isAssignable: (v) => v is $flutter_50.IOSSystemContextMenuItemDataSearchWeb,
     hierarchyDepth: 2,
     constructors: {
       '': (visitor, positional, named) {
         final title = D4.getRequiredNamedArg<String>(named, 'title', 'IOSSystemContextMenuItemDataSearchWeb');
-        return $flutter_51.IOSSystemContextMenuItemDataSearchWeb(title: title);
+        return $flutter_50.IOSSystemContextMenuItemDataSearchWeb(title: title);
       },
     },
     getters: {
-      'title': (visitor, target) => D4.validateTarget<$flutter_51.IOSSystemContextMenuItemDataSearchWeb>(target, 'IOSSystemContextMenuItemDataSearchWeb').title,
-      'hashCode': (visitor, target) => D4.validateTarget<$flutter_51.IOSSystemContextMenuItemDataSearchWeb>(target, 'IOSSystemContextMenuItemDataSearchWeb').hashCode,
+      'title': (visitor, target) => D4.validateTarget<$flutter_50.IOSSystemContextMenuItemDataSearchWeb>(target, 'IOSSystemContextMenuItemDataSearchWeb').title,
+      'hashCode': (visitor, target) => D4.validateTarget<$flutter_50.IOSSystemContextMenuItemDataSearchWeb>(target, 'IOSSystemContextMenuItemDataSearchWeb').hashCode,
     },
     methods: {
       'debugFillProperties': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_51.IOSSystemContextMenuItemDataSearchWeb>(target, 'IOSSystemContextMenuItemDataSearchWeb');
+        final t = D4.validateTarget<$flutter_50.IOSSystemContextMenuItemDataSearchWeb>(target, 'IOSSystemContextMenuItemDataSearchWeb');
         D4.requireMinArgs(positional, 1, 'debugFillProperties');
-        final properties = D4.getRequiredArg<$flutter_4.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
+        final properties = D4.getRequiredArg<$flutter_3.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
         (t as dynamic).debugFillProperties(properties);
         return null;
       },
       'toStringShort': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_51.IOSSystemContextMenuItemDataSearchWeb>(target, 'IOSSystemContextMenuItemDataSearchWeb');
+        final t = D4.validateTarget<$flutter_50.IOSSystemContextMenuItemDataSearchWeb>(target, 'IOSSystemContextMenuItemDataSearchWeb');
         return t.toStringShort();
       },
       'toString': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_51.IOSSystemContextMenuItemDataSearchWeb>(target, 'IOSSystemContextMenuItemDataSearchWeb');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_4.DiagnosticLevel>(named, 'minLevel', $flutter_4.DiagnosticLevel.info);
+        final t = D4.validateTarget<$flutter_50.IOSSystemContextMenuItemDataSearchWeb>(target, 'IOSSystemContextMenuItemDataSearchWeb');
+        final minLevel = D4.getNamedArgWithDefault<$flutter_3.DiagnosticLevel>(named, 'minLevel', $flutter_3.DiagnosticLevel.info);
         return t.toString(minLevel: minLevel);
       },
       'toDiagnosticsNode': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_51.IOSSystemContextMenuItemDataSearchWeb>(target, 'IOSSystemContextMenuItemDataSearchWeb');
+        final t = D4.validateTarget<$flutter_50.IOSSystemContextMenuItemDataSearchWeb>(target, 'IOSSystemContextMenuItemDataSearchWeb');
         final name = D4.getOptionalNamedArg<String?>(named, 'name');
-        final style = D4.getOptionalNamedArg<$flutter_4.DiagnosticsTreeStyle?>(named, 'style');
+        final style = D4.getOptionalNamedArg<$flutter_3.DiagnosticsTreeStyle?>(named, 'style');
         return t.toDiagnosticsNode(name: name, style: style);
       },
       '==': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_51.IOSSystemContextMenuItemDataSearchWeb>(target, 'IOSSystemContextMenuItemDataSearchWeb');
+        final t = D4.validateTarget<$flutter_50.IOSSystemContextMenuItemDataSearchWeb>(target, 'IOSSystemContextMenuItemDataSearchWeb');
         // GEN-103: Dart spec — non-null == null is always false.
         if (positional.isEmpty || positional[0] == null) return false;
         final other = D4.getRequiredArg<Object>(positional, 0, 'other', 'operator==');
@@ -3571,45 +3577,45 @@ BridgedClass _createIOSSystemContextMenuItemDataSearchWebBridge() {
 
 BridgedClass _createIOSSystemContextMenuItemDataShareBridge() {
   return BridgedClass(
-    nativeType: $flutter_51.IOSSystemContextMenuItemDataShare,
+    nativeType: $flutter_50.IOSSystemContextMenuItemDataShare,
     name: 'IOSSystemContextMenuItemDataShare',
-    isAssignable: (v) => v is $flutter_51.IOSSystemContextMenuItemDataShare,
+    isAssignable: (v) => v is $flutter_50.IOSSystemContextMenuItemDataShare,
     hierarchyDepth: 2,
     constructors: {
       '': (visitor, positional, named) {
         final title = D4.getRequiredNamedArg<String>(named, 'title', 'IOSSystemContextMenuItemDataShare');
-        return $flutter_51.IOSSystemContextMenuItemDataShare(title: title);
+        return $flutter_50.IOSSystemContextMenuItemDataShare(title: title);
       },
     },
     getters: {
-      'title': (visitor, target) => D4.validateTarget<$flutter_51.IOSSystemContextMenuItemDataShare>(target, 'IOSSystemContextMenuItemDataShare').title,
-      'hashCode': (visitor, target) => D4.validateTarget<$flutter_51.IOSSystemContextMenuItemDataShare>(target, 'IOSSystemContextMenuItemDataShare').hashCode,
+      'title': (visitor, target) => D4.validateTarget<$flutter_50.IOSSystemContextMenuItemDataShare>(target, 'IOSSystemContextMenuItemDataShare').title,
+      'hashCode': (visitor, target) => D4.validateTarget<$flutter_50.IOSSystemContextMenuItemDataShare>(target, 'IOSSystemContextMenuItemDataShare').hashCode,
     },
     methods: {
       'debugFillProperties': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_51.IOSSystemContextMenuItemDataShare>(target, 'IOSSystemContextMenuItemDataShare');
+        final t = D4.validateTarget<$flutter_50.IOSSystemContextMenuItemDataShare>(target, 'IOSSystemContextMenuItemDataShare');
         D4.requireMinArgs(positional, 1, 'debugFillProperties');
-        final properties = D4.getRequiredArg<$flutter_4.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
+        final properties = D4.getRequiredArg<$flutter_3.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
         (t as dynamic).debugFillProperties(properties);
         return null;
       },
       'toStringShort': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_51.IOSSystemContextMenuItemDataShare>(target, 'IOSSystemContextMenuItemDataShare');
+        final t = D4.validateTarget<$flutter_50.IOSSystemContextMenuItemDataShare>(target, 'IOSSystemContextMenuItemDataShare');
         return t.toStringShort();
       },
       'toString': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_51.IOSSystemContextMenuItemDataShare>(target, 'IOSSystemContextMenuItemDataShare');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_4.DiagnosticLevel>(named, 'minLevel', $flutter_4.DiagnosticLevel.info);
+        final t = D4.validateTarget<$flutter_50.IOSSystemContextMenuItemDataShare>(target, 'IOSSystemContextMenuItemDataShare');
+        final minLevel = D4.getNamedArgWithDefault<$flutter_3.DiagnosticLevel>(named, 'minLevel', $flutter_3.DiagnosticLevel.info);
         return t.toString(minLevel: minLevel);
       },
       'toDiagnosticsNode': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_51.IOSSystemContextMenuItemDataShare>(target, 'IOSSystemContextMenuItemDataShare');
+        final t = D4.validateTarget<$flutter_50.IOSSystemContextMenuItemDataShare>(target, 'IOSSystemContextMenuItemDataShare');
         final name = D4.getOptionalNamedArg<String?>(named, 'name');
-        final style = D4.getOptionalNamedArg<$flutter_4.DiagnosticsTreeStyle?>(named, 'style');
+        final style = D4.getOptionalNamedArg<$flutter_3.DiagnosticsTreeStyle?>(named, 'style');
         return t.toDiagnosticsNode(name: name, style: style);
       },
       '==': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_51.IOSSystemContextMenuItemDataShare>(target, 'IOSSystemContextMenuItemDataShare');
+        final t = D4.validateTarget<$flutter_50.IOSSystemContextMenuItemDataShare>(target, 'IOSSystemContextMenuItemDataShare');
         // GEN-103: Dart spec — non-null == null is always false.
         if (positional.isEmpty || positional[0] == null) return false;
         final other = D4.getRequiredArg<Object>(positional, 0, 'other', 'operator==');
@@ -3638,22 +3644,22 @@ BridgedClass _createIOSSystemContextMenuItemDataShareBridge() {
 
 BridgedClass _createIOSSystemContextMenuItemDataLiveTextBridge() {
   return BridgedClass(
-    nativeType: $flutter_51.IOSSystemContextMenuItemDataLiveText,
+    nativeType: $flutter_50.IOSSystemContextMenuItemDataLiveText,
     name: 'IOSSystemContextMenuItemDataLiveText',
-    isAssignable: (v) => v is $flutter_51.IOSSystemContextMenuItemDataLiveText,
+    isAssignable: (v) => v is $flutter_50.IOSSystemContextMenuItemDataLiveText,
     hierarchyDepth: 1,
     constructors: {
       '': (visitor, positional, named) {
-        return $flutter_51.IOSSystemContextMenuItemDataLiveText();
+        return $flutter_50.IOSSystemContextMenuItemDataLiveText();
       },
     },
     getters: {
-      'title': (visitor, target) => D4.validateTarget<$flutter_51.IOSSystemContextMenuItemDataLiveText>(target, 'IOSSystemContextMenuItemDataLiveText').title,
-      'hashCode': (visitor, target) => D4.validateTarget<$flutter_51.IOSSystemContextMenuItemDataLiveText>(target, 'IOSSystemContextMenuItemDataLiveText').hashCode,
+      'title': (visitor, target) => D4.validateTarget<$flutter_50.IOSSystemContextMenuItemDataLiveText>(target, 'IOSSystemContextMenuItemDataLiveText').title,
+      'hashCode': (visitor, target) => D4.validateTarget<$flutter_50.IOSSystemContextMenuItemDataLiveText>(target, 'IOSSystemContextMenuItemDataLiveText').hashCode,
     },
     methods: {
       '==': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_51.IOSSystemContextMenuItemDataLiveText>(target, 'IOSSystemContextMenuItemDataLiveText');
+        final t = D4.validateTarget<$flutter_50.IOSSystemContextMenuItemDataLiveText>(target, 'IOSSystemContextMenuItemDataLiveText');
         // GEN-103: Dart spec — non-null == null is always false.
         if (positional.isEmpty || positional[0] == null) return false;
         final other = D4.getRequiredArg<Object>(positional, 0, 'other', 'operator==');
@@ -3676,9 +3682,9 @@ BridgedClass _createIOSSystemContextMenuItemDataLiveTextBridge() {
 
 BridgedClass _createIOSSystemContextMenuItemDataCustomBridge() {
   return BridgedClass(
-    nativeType: $flutter_51.IOSSystemContextMenuItemDataCustom,
+    nativeType: $flutter_50.IOSSystemContextMenuItemDataCustom,
     name: 'IOSSystemContextMenuItemDataCustom',
-    isAssignable: (v) => v is $flutter_51.IOSSystemContextMenuItemDataCustom,
+    isAssignable: (v) => v is $flutter_50.IOSSystemContextMenuItemDataCustom,
     hierarchyDepth: 2,
     constructors: {
       '': (visitor, positional, named) {
@@ -3687,40 +3693,40 @@ BridgedClass _createIOSSystemContextMenuItemDataCustomBridge() {
           throw ArgumentError('IOSSystemContextMenuItemDataCustom: Missing required named argument "onPressed"');
         }
         final onPressedRaw = named['onPressed'];
-        return $flutter_51.IOSSystemContextMenuItemDataCustom(title: title, onPressed: () async { D4.callInterpreterCallback(visitor!, onPressedRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        return $flutter_50.IOSSystemContextMenuItemDataCustom(title: title, onPressed: () async { D4.callInterpreterCallback(visitor!, onPressedRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
       },
     },
     getters: {
-      'title': (visitor, target) => D4.validateTarget<$flutter_51.IOSSystemContextMenuItemDataCustom>(target, 'IOSSystemContextMenuItemDataCustom').title,
-      'hashCode': (visitor, target) => D4.validateTarget<$flutter_51.IOSSystemContextMenuItemDataCustom>(target, 'IOSSystemContextMenuItemDataCustom').hashCode,
-      'onPressed': (visitor, target) => D4.validateTarget<$flutter_51.IOSSystemContextMenuItemDataCustom>(target, 'IOSSystemContextMenuItemDataCustom').onPressed,
-      'callbackId': (visitor, target) => D4.validateTarget<$flutter_51.IOSSystemContextMenuItemDataCustom>(target, 'IOSSystemContextMenuItemDataCustom').callbackId,
+      'title': (visitor, target) => D4.validateTarget<$flutter_50.IOSSystemContextMenuItemDataCustom>(target, 'IOSSystemContextMenuItemDataCustom').title,
+      'hashCode': (visitor, target) => D4.validateTarget<$flutter_50.IOSSystemContextMenuItemDataCustom>(target, 'IOSSystemContextMenuItemDataCustom').hashCode,
+      'onPressed': (visitor, target) => D4.validateTarget<$flutter_50.IOSSystemContextMenuItemDataCustom>(target, 'IOSSystemContextMenuItemDataCustom').onPressed,
+      'callbackId': (visitor, target) => D4.validateTarget<$flutter_50.IOSSystemContextMenuItemDataCustom>(target, 'IOSSystemContextMenuItemDataCustom').callbackId,
     },
     methods: {
       'debugFillProperties': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_51.IOSSystemContextMenuItemDataCustom>(target, 'IOSSystemContextMenuItemDataCustom');
+        final t = D4.validateTarget<$flutter_50.IOSSystemContextMenuItemDataCustom>(target, 'IOSSystemContextMenuItemDataCustom');
         D4.requireMinArgs(positional, 1, 'debugFillProperties');
-        final properties = D4.getRequiredArg<$flutter_4.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
+        final properties = D4.getRequiredArg<$flutter_3.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
         (t as dynamic).debugFillProperties(properties);
         return null;
       },
       'toStringShort': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_51.IOSSystemContextMenuItemDataCustom>(target, 'IOSSystemContextMenuItemDataCustom');
+        final t = D4.validateTarget<$flutter_50.IOSSystemContextMenuItemDataCustom>(target, 'IOSSystemContextMenuItemDataCustom');
         return t.toStringShort();
       },
       'toString': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_51.IOSSystemContextMenuItemDataCustom>(target, 'IOSSystemContextMenuItemDataCustom');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_4.DiagnosticLevel>(named, 'minLevel', $flutter_4.DiagnosticLevel.info);
+        final t = D4.validateTarget<$flutter_50.IOSSystemContextMenuItemDataCustom>(target, 'IOSSystemContextMenuItemDataCustom');
+        final minLevel = D4.getNamedArgWithDefault<$flutter_3.DiagnosticLevel>(named, 'minLevel', $flutter_3.DiagnosticLevel.info);
         return t.toString(minLevel: minLevel);
       },
       'toDiagnosticsNode': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_51.IOSSystemContextMenuItemDataCustom>(target, 'IOSSystemContextMenuItemDataCustom');
+        final t = D4.validateTarget<$flutter_50.IOSSystemContextMenuItemDataCustom>(target, 'IOSSystemContextMenuItemDataCustom');
         final name = D4.getOptionalNamedArg<String?>(named, 'name');
-        final style = D4.getOptionalNamedArg<$flutter_4.DiagnosticsTreeStyle?>(named, 'style');
+        final style = D4.getOptionalNamedArg<$flutter_3.DiagnosticsTreeStyle?>(named, 'style');
         return t.toDiagnosticsNode(name: name, style: style);
       },
       '==': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_51.IOSSystemContextMenuItemDataCustom>(target, 'IOSSystemContextMenuItemDataCustom');
+        final t = D4.validateTarget<$flutter_50.IOSSystemContextMenuItemDataCustom>(target, 'IOSSystemContextMenuItemDataCustom');
         // GEN-103: Dart spec — non-null == null is always false.
         if (positional.isEmpty || positional[0] == null) return false;
         final other = D4.getRequiredArg<Object>(positional, 0, 'other', 'operator==');
@@ -3751,70 +3757,70 @@ BridgedClass _createIOSSystemContextMenuItemDataCustomBridge() {
 
 BridgedClass _createTextSelectionDelegateBridge() {
   return BridgedClass(
-    nativeType: $flutter_51.TextSelectionDelegate,
+    nativeType: $flutter_50.TextSelectionDelegate,
     name: 'TextSelectionDelegate',
-    isAssignable: (v) => v is $flutter_51.TextSelectionDelegate,
+    isAssignable: (v) => v is $flutter_50.TextSelectionDelegate,
     canBeUsedAsMixin: true,
     isAbstract: true,
     constructors: {
     },
     getters: {
-      'textEditingValue': (visitor, target) => D4.validateTarget<$flutter_51.TextSelectionDelegate>(target, 'TextSelectionDelegate').textEditingValue,
-      'cutEnabled': (visitor, target) => D4.validateTarget<$flutter_51.TextSelectionDelegate>(target, 'TextSelectionDelegate').cutEnabled,
-      'copyEnabled': (visitor, target) => D4.validateTarget<$flutter_51.TextSelectionDelegate>(target, 'TextSelectionDelegate').copyEnabled,
-      'pasteEnabled': (visitor, target) => D4.validateTarget<$flutter_51.TextSelectionDelegate>(target, 'TextSelectionDelegate').pasteEnabled,
-      'selectAllEnabled': (visitor, target) => D4.validateTarget<$flutter_51.TextSelectionDelegate>(target, 'TextSelectionDelegate').selectAllEnabled,
-      'lookUpEnabled': (visitor, target) => D4.validateTarget<$flutter_51.TextSelectionDelegate>(target, 'TextSelectionDelegate').lookUpEnabled,
-      'searchWebEnabled': (visitor, target) => D4.validateTarget<$flutter_51.TextSelectionDelegate>(target, 'TextSelectionDelegate').searchWebEnabled,
-      'shareEnabled': (visitor, target) => D4.validateTarget<$flutter_51.TextSelectionDelegate>(target, 'TextSelectionDelegate').shareEnabled,
-      'liveTextInputEnabled': (visitor, target) => D4.validateTarget<$flutter_51.TextSelectionDelegate>(target, 'TextSelectionDelegate').liveTextInputEnabled,
+      'textEditingValue': (visitor, target) => D4.validateTarget<$flutter_50.TextSelectionDelegate>(target, 'TextSelectionDelegate').textEditingValue,
+      'cutEnabled': (visitor, target) => D4.validateTarget<$flutter_50.TextSelectionDelegate>(target, 'TextSelectionDelegate').cutEnabled,
+      'copyEnabled': (visitor, target) => D4.validateTarget<$flutter_50.TextSelectionDelegate>(target, 'TextSelectionDelegate').copyEnabled,
+      'pasteEnabled': (visitor, target) => D4.validateTarget<$flutter_50.TextSelectionDelegate>(target, 'TextSelectionDelegate').pasteEnabled,
+      'selectAllEnabled': (visitor, target) => D4.validateTarget<$flutter_50.TextSelectionDelegate>(target, 'TextSelectionDelegate').selectAllEnabled,
+      'lookUpEnabled': (visitor, target) => D4.validateTarget<$flutter_50.TextSelectionDelegate>(target, 'TextSelectionDelegate').lookUpEnabled,
+      'searchWebEnabled': (visitor, target) => D4.validateTarget<$flutter_50.TextSelectionDelegate>(target, 'TextSelectionDelegate').searchWebEnabled,
+      'shareEnabled': (visitor, target) => D4.validateTarget<$flutter_50.TextSelectionDelegate>(target, 'TextSelectionDelegate').shareEnabled,
+      'liveTextInputEnabled': (visitor, target) => D4.validateTarget<$flutter_50.TextSelectionDelegate>(target, 'TextSelectionDelegate').liveTextInputEnabled,
     },
     methods: {
       'userUpdateTextEditingValue': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_51.TextSelectionDelegate>(target, 'TextSelectionDelegate');
+        final t = D4.validateTarget<$flutter_50.TextSelectionDelegate>(target, 'TextSelectionDelegate');
         D4.requireMinArgs(positional, 2, 'userUpdateTextEditingValue');
-        final value = D4.getRequiredArg<$flutter_51.TextEditingValue>(positional, 0, 'value', 'userUpdateTextEditingValue');
-        final cause = D4.getRequiredArg<$flutter_51.SelectionChangedCause>(positional, 1, 'cause', 'userUpdateTextEditingValue');
+        final value = D4.getRequiredArg<$flutter_50.TextEditingValue>(positional, 0, 'value', 'userUpdateTextEditingValue');
+        final cause = D4.getRequiredArg<$flutter_50.SelectionChangedCause>(positional, 1, 'cause', 'userUpdateTextEditingValue');
         t.userUpdateTextEditingValue(value, cause);
         return null;
       },
       'hideToolbar': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_51.TextSelectionDelegate>(target, 'TextSelectionDelegate');
+        final t = D4.validateTarget<$flutter_50.TextSelectionDelegate>(target, 'TextSelectionDelegate');
         final hideHandles = D4.getOptionalArgWithDefault<bool>(positional, 0, 'hideHandles', true);
         t.hideToolbar(hideHandles);
         return null;
       },
       'bringIntoView': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_51.TextSelectionDelegate>(target, 'TextSelectionDelegate');
+        final t = D4.validateTarget<$flutter_50.TextSelectionDelegate>(target, 'TextSelectionDelegate');
         D4.requireMinArgs(positional, 1, 'bringIntoView');
         final position = D4.getRequiredArg<TextPosition>(positional, 0, 'position', 'bringIntoView');
         t.bringIntoView(position);
         return null;
       },
       'cutSelection': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_51.TextSelectionDelegate>(target, 'TextSelectionDelegate');
+        final t = D4.validateTarget<$flutter_50.TextSelectionDelegate>(target, 'TextSelectionDelegate');
         D4.requireMinArgs(positional, 1, 'cutSelection');
-        final cause = D4.getRequiredArg<$flutter_51.SelectionChangedCause>(positional, 0, 'cause', 'cutSelection');
+        final cause = D4.getRequiredArg<$flutter_50.SelectionChangedCause>(positional, 0, 'cause', 'cutSelection');
         t.cutSelection(cause);
         return null;
       },
       'pasteText': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_51.TextSelectionDelegate>(target, 'TextSelectionDelegate');
+        final t = D4.validateTarget<$flutter_50.TextSelectionDelegate>(target, 'TextSelectionDelegate');
         D4.requireMinArgs(positional, 1, 'pasteText');
-        final cause = D4.getRequiredArg<$flutter_51.SelectionChangedCause>(positional, 0, 'cause', 'pasteText');
+        final cause = D4.getRequiredArg<$flutter_50.SelectionChangedCause>(positional, 0, 'cause', 'pasteText');
         return t.pasteText(cause);
       },
       'selectAll': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_51.TextSelectionDelegate>(target, 'TextSelectionDelegate');
+        final t = D4.validateTarget<$flutter_50.TextSelectionDelegate>(target, 'TextSelectionDelegate');
         D4.requireMinArgs(positional, 1, 'selectAll');
-        final cause = D4.getRequiredArg<$flutter_51.SelectionChangedCause>(positional, 0, 'cause', 'selectAll');
+        final cause = D4.getRequiredArg<$flutter_50.SelectionChangedCause>(positional, 0, 'cause', 'selectAll');
         t.selectAll(cause);
         return null;
       },
       'copySelection': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_51.TextSelectionDelegate>(target, 'TextSelectionDelegate');
+        final t = D4.validateTarget<$flutter_50.TextSelectionDelegate>(target, 'TextSelectionDelegate');
         D4.requireMinArgs(positional, 1, 'copySelection');
-        final cause = D4.getRequiredArg<$flutter_51.SelectionChangedCause>(positional, 0, 'cause', 'copySelection');
+        final cause = D4.getRequiredArg<$flutter_50.SelectionChangedCause>(positional, 0, 'cause', 'copySelection');
         t.copySelection(cause);
         return null;
       },
@@ -3848,41 +3854,41 @@ BridgedClass _createTextSelectionDelegateBridge() {
 
 BridgedClass _createTextInputClientBridge() {
   return BridgedClass(
-    nativeType: $flutter_51.TextInputClient,
+    nativeType: $flutter_50.TextInputClient,
     name: 'TextInputClient',
-    isAssignable: (v) => v is $flutter_51.TextInputClient,
+    isAssignable: (v) => v is $flutter_50.TextInputClient,
     canBeUsedAsMixin: true,
     isAbstract: true,
     constructors: {
     },
     getters: {
-      'currentTextEditingValue': (visitor, target) => D4.validateTarget<$flutter_51.TextInputClient>(target, 'TextInputClient').currentTextEditingValue,
-      'currentAutofillScope': (visitor, target) => D4.validateTarget<$flutter_51.TextInputClient>(target, 'TextInputClient').currentAutofillScope,
+      'currentTextEditingValue': (visitor, target) => D4.validateTarget<$flutter_50.TextInputClient>(target, 'TextInputClient').currentTextEditingValue,
+      'currentAutofillScope': (visitor, target) => D4.validateTarget<$flutter_50.TextInputClient>(target, 'TextInputClient').currentAutofillScope,
     },
     methods: {
       'updateEditingValue': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_51.TextInputClient>(target, 'TextInputClient');
+        final t = D4.validateTarget<$flutter_50.TextInputClient>(target, 'TextInputClient');
         D4.requireMinArgs(positional, 1, 'updateEditingValue');
-        final value = D4.getRequiredArg<$flutter_51.TextEditingValue>(positional, 0, 'value', 'updateEditingValue');
+        final value = D4.getRequiredArg<$flutter_50.TextEditingValue>(positional, 0, 'value', 'updateEditingValue');
         t.updateEditingValue(value);
         return null;
       },
       'performAction': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_51.TextInputClient>(target, 'TextInputClient');
+        final t = D4.validateTarget<$flutter_50.TextInputClient>(target, 'TextInputClient');
         D4.requireMinArgs(positional, 1, 'performAction');
-        final action = D4.getRequiredArg<$flutter_51.TextInputAction>(positional, 0, 'action', 'performAction');
+        final action = D4.getRequiredArg<$flutter_50.TextInputAction>(positional, 0, 'action', 'performAction');
         t.performAction(action);
         return null;
       },
       'insertContent': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_51.TextInputClient>(target, 'TextInputClient');
+        final t = D4.validateTarget<$flutter_50.TextInputClient>(target, 'TextInputClient');
         D4.requireMinArgs(positional, 1, 'insertContent');
-        final content = D4.getRequiredArg<$flutter_25.KeyboardInsertedContent>(positional, 0, 'content', 'insertContent');
+        final content = D4.getRequiredArg<$flutter_24.KeyboardInsertedContent>(positional, 0, 'content', 'insertContent');
         t.insertContent(content);
         return null;
       },
       'performPrivateCommand': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_51.TextInputClient>(target, 'TextInputClient');
+        final t = D4.validateTarget<$flutter_50.TextInputClient>(target, 'TextInputClient');
         D4.requireMinArgs(positional, 2, 'performPrivateCommand');
         final action = D4.getRequiredArg<String>(positional, 0, 'action', 'performPrivateCommand');
         if (positional.length <= 1) {
@@ -3893,14 +3899,14 @@ BridgedClass _createTextInputClientBridge() {
         return null;
       },
       'updateFloatingCursor': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_51.TextInputClient>(target, 'TextInputClient');
+        final t = D4.validateTarget<$flutter_50.TextInputClient>(target, 'TextInputClient');
         D4.requireMinArgs(positional, 1, 'updateFloatingCursor');
-        final point = D4.getRequiredArg<$flutter_51.RawFloatingCursorPoint>(positional, 0, 'point', 'updateFloatingCursor');
+        final point = D4.getRequiredArg<$flutter_50.RawFloatingCursorPoint>(positional, 0, 'point', 'updateFloatingCursor');
         t.updateFloatingCursor(point);
         return null;
       },
       'showAutocorrectionPromptRect': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_51.TextInputClient>(target, 'TextInputClient');
+        final t = D4.validateTarget<$flutter_50.TextInputClient>(target, 'TextInputClient');
         D4.requireMinArgs(positional, 2, 'showAutocorrectionPromptRect');
         final start = D4.getRequiredArg<int>(positional, 0, 'start', 'showAutocorrectionPromptRect');
         final end = D4.getRequiredArg<int>(positional, 1, 'end', 'showAutocorrectionPromptRect');
@@ -3908,41 +3914,41 @@ BridgedClass _createTextInputClientBridge() {
         return null;
       },
       'onFocusReceived': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_51.TextInputClient>(target, 'TextInputClient');
+        final t = D4.validateTarget<$flutter_50.TextInputClient>(target, 'TextInputClient');
         return t.onFocusReceived();
       },
       'connectionClosed': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_51.TextInputClient>(target, 'TextInputClient');
+        final t = D4.validateTarget<$flutter_50.TextInputClient>(target, 'TextInputClient');
         t.connectionClosed();
         return null;
       },
       'didChangeInputControl': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_51.TextInputClient>(target, 'TextInputClient');
+        final t = D4.validateTarget<$flutter_50.TextInputClient>(target, 'TextInputClient');
         D4.requireMinArgs(positional, 2, 'didChangeInputControl');
-        final oldControl = D4.getRequiredArg<$flutter_51.TextInputControl?>(positional, 0, 'oldControl', 'didChangeInputControl');
-        final newControl = D4.getRequiredArg<$flutter_51.TextInputControl?>(positional, 1, 'newControl', 'didChangeInputControl');
+        final oldControl = D4.getRequiredArg<$flutter_50.TextInputControl?>(positional, 0, 'oldControl', 'didChangeInputControl');
+        final newControl = D4.getRequiredArg<$flutter_50.TextInputControl?>(positional, 1, 'newControl', 'didChangeInputControl');
         t.didChangeInputControl(oldControl, newControl);
         return null;
       },
       'showToolbar': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_51.TextInputClient>(target, 'TextInputClient');
+        final t = D4.validateTarget<$flutter_50.TextInputClient>(target, 'TextInputClient');
         t.showToolbar();
         return null;
       },
       'insertTextPlaceholder': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_51.TextInputClient>(target, 'TextInputClient');
+        final t = D4.validateTarget<$flutter_50.TextInputClient>(target, 'TextInputClient');
         D4.requireMinArgs(positional, 1, 'insertTextPlaceholder');
         final size = D4.getRequiredArg<Size>(positional, 0, 'size', 'insertTextPlaceholder');
         t.insertTextPlaceholder(size);
         return null;
       },
       'removeTextPlaceholder': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_51.TextInputClient>(target, 'TextInputClient');
+        final t = D4.validateTarget<$flutter_50.TextInputClient>(target, 'TextInputClient');
         t.removeTextPlaceholder();
         return null;
       },
       'performSelector': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_51.TextInputClient>(target, 'TextInputClient');
+        final t = D4.validateTarget<$flutter_50.TextInputClient>(target, 'TextInputClient');
         D4.requireMinArgs(positional, 1, 'performSelector');
         final selectorName = D4.getRequiredArg<String>(positional, 0, 'selectorName', 'performSelector');
         t.performSelector(selectorName);
@@ -3977,52 +3983,52 @@ BridgedClass _createTextInputClientBridge() {
 
 BridgedClass _createDeltaTextInputClientBridge() {
   return BridgedClass(
-    nativeType: $flutter_51.DeltaTextInputClient,
+    nativeType: $flutter_50.DeltaTextInputClient,
     name: 'DeltaTextInputClient',
-    isAssignable: (v) => v is $flutter_51.DeltaTextInputClient,
+    isAssignable: (v) => v is $flutter_50.DeltaTextInputClient,
     hierarchyDepth: 1,
     canBeUsedAsMixin: true,
     isAbstract: true,
     constructors: {
     },
     getters: {
-      'currentTextEditingValue': (visitor, target) => D4.validateTarget<$flutter_51.DeltaTextInputClient>(target, 'DeltaTextInputClient').currentTextEditingValue,
-      'currentAutofillScope': (visitor, target) => D4.validateTarget<$flutter_51.DeltaTextInputClient>(target, 'DeltaTextInputClient').currentAutofillScope,
+      'currentTextEditingValue': (visitor, target) => D4.validateTarget<$flutter_50.DeltaTextInputClient>(target, 'DeltaTextInputClient').currentTextEditingValue,
+      'currentAutofillScope': (visitor, target) => D4.validateTarget<$flutter_50.DeltaTextInputClient>(target, 'DeltaTextInputClient').currentAutofillScope,
     },
     methods: {
       'updateEditingValueWithDeltas': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_51.DeltaTextInputClient>(target, 'DeltaTextInputClient');
+        final t = D4.validateTarget<$flutter_50.DeltaTextInputClient>(target, 'DeltaTextInputClient');
         D4.requireMinArgs(positional, 1, 'updateEditingValueWithDeltas');
         if (positional.isEmpty) {
           throw ArgumentError('updateEditingValueWithDeltas: Missing required argument "textEditingDeltas" at position 0');
         }
-        final textEditingDeltas = D4.coerceList<$flutter_49.TextEditingDelta>(positional[0], 'textEditingDeltas');
+        final textEditingDeltas = D4.coerceList<$flutter_48.TextEditingDelta>(positional[0], 'textEditingDeltas');
         t.updateEditingValueWithDeltas(textEditingDeltas);
         return null;
       },
       'updateEditingValue': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_51.DeltaTextInputClient>(target, 'DeltaTextInputClient');
+        final t = D4.validateTarget<$flutter_50.DeltaTextInputClient>(target, 'DeltaTextInputClient');
         D4.requireMinArgs(positional, 1, 'updateEditingValue');
-        final value = D4.getRequiredArg<$flutter_51.TextEditingValue>(positional, 0, 'value', 'updateEditingValue');
+        final value = D4.getRequiredArg<$flutter_50.TextEditingValue>(positional, 0, 'value', 'updateEditingValue');
         t.updateEditingValue(value);
         return null;
       },
       'performAction': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_51.DeltaTextInputClient>(target, 'DeltaTextInputClient');
+        final t = D4.validateTarget<$flutter_50.DeltaTextInputClient>(target, 'DeltaTextInputClient');
         D4.requireMinArgs(positional, 1, 'performAction');
-        final action = D4.getRequiredArg<$flutter_51.TextInputAction>(positional, 0, 'action', 'performAction');
+        final action = D4.getRequiredArg<$flutter_50.TextInputAction>(positional, 0, 'action', 'performAction');
         t.performAction(action);
         return null;
       },
       'insertContent': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_51.DeltaTextInputClient>(target, 'DeltaTextInputClient');
+        final t = D4.validateTarget<$flutter_50.DeltaTextInputClient>(target, 'DeltaTextInputClient');
         D4.requireMinArgs(positional, 1, 'insertContent');
-        final content = D4.getRequiredArg<$flutter_25.KeyboardInsertedContent>(positional, 0, 'content', 'insertContent');
+        final content = D4.getRequiredArg<$flutter_24.KeyboardInsertedContent>(positional, 0, 'content', 'insertContent');
         t.insertContent(content);
         return null;
       },
       'performPrivateCommand': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_51.DeltaTextInputClient>(target, 'DeltaTextInputClient');
+        final t = D4.validateTarget<$flutter_50.DeltaTextInputClient>(target, 'DeltaTextInputClient');
         D4.requireMinArgs(positional, 2, 'performPrivateCommand');
         final action = D4.getRequiredArg<String>(positional, 0, 'action', 'performPrivateCommand');
         if (positional.length <= 1) {
@@ -4033,14 +4039,14 @@ BridgedClass _createDeltaTextInputClientBridge() {
         return null;
       },
       'updateFloatingCursor': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_51.DeltaTextInputClient>(target, 'DeltaTextInputClient');
+        final t = D4.validateTarget<$flutter_50.DeltaTextInputClient>(target, 'DeltaTextInputClient');
         D4.requireMinArgs(positional, 1, 'updateFloatingCursor');
-        final point = D4.getRequiredArg<$flutter_51.RawFloatingCursorPoint>(positional, 0, 'point', 'updateFloatingCursor');
+        final point = D4.getRequiredArg<$flutter_50.RawFloatingCursorPoint>(positional, 0, 'point', 'updateFloatingCursor');
         t.updateFloatingCursor(point);
         return null;
       },
       'showAutocorrectionPromptRect': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_51.DeltaTextInputClient>(target, 'DeltaTextInputClient');
+        final t = D4.validateTarget<$flutter_50.DeltaTextInputClient>(target, 'DeltaTextInputClient');
         D4.requireMinArgs(positional, 2, 'showAutocorrectionPromptRect');
         final start = D4.getRequiredArg<int>(positional, 0, 'start', 'showAutocorrectionPromptRect');
         final end = D4.getRequiredArg<int>(positional, 1, 'end', 'showAutocorrectionPromptRect');
@@ -4048,41 +4054,41 @@ BridgedClass _createDeltaTextInputClientBridge() {
         return null;
       },
       'onFocusReceived': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_51.DeltaTextInputClient>(target, 'DeltaTextInputClient');
+        final t = D4.validateTarget<$flutter_50.DeltaTextInputClient>(target, 'DeltaTextInputClient');
         return t.onFocusReceived();
       },
       'connectionClosed': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_51.DeltaTextInputClient>(target, 'DeltaTextInputClient');
+        final t = D4.validateTarget<$flutter_50.DeltaTextInputClient>(target, 'DeltaTextInputClient');
         t.connectionClosed();
         return null;
       },
       'didChangeInputControl': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_51.DeltaTextInputClient>(target, 'DeltaTextInputClient');
+        final t = D4.validateTarget<$flutter_50.DeltaTextInputClient>(target, 'DeltaTextInputClient');
         D4.requireMinArgs(positional, 2, 'didChangeInputControl');
-        final oldControl = D4.getRequiredArg<$flutter_51.TextInputControl?>(positional, 0, 'oldControl', 'didChangeInputControl');
-        final newControl = D4.getRequiredArg<$flutter_51.TextInputControl?>(positional, 1, 'newControl', 'didChangeInputControl');
+        final oldControl = D4.getRequiredArg<$flutter_50.TextInputControl?>(positional, 0, 'oldControl', 'didChangeInputControl');
+        final newControl = D4.getRequiredArg<$flutter_50.TextInputControl?>(positional, 1, 'newControl', 'didChangeInputControl');
         t.didChangeInputControl(oldControl, newControl);
         return null;
       },
       'showToolbar': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_51.DeltaTextInputClient>(target, 'DeltaTextInputClient');
+        final t = D4.validateTarget<$flutter_50.DeltaTextInputClient>(target, 'DeltaTextInputClient');
         t.showToolbar();
         return null;
       },
       'insertTextPlaceholder': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_51.DeltaTextInputClient>(target, 'DeltaTextInputClient');
+        final t = D4.validateTarget<$flutter_50.DeltaTextInputClient>(target, 'DeltaTextInputClient');
         D4.requireMinArgs(positional, 1, 'insertTextPlaceholder');
         final size = D4.getRequiredArg<Size>(positional, 0, 'size', 'insertTextPlaceholder');
         t.insertTextPlaceholder(size);
         return null;
       },
       'removeTextPlaceholder': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_51.DeltaTextInputClient>(target, 'DeltaTextInputClient');
+        final t = D4.validateTarget<$flutter_50.DeltaTextInputClient>(target, 'DeltaTextInputClient');
         t.removeTextPlaceholder();
         return null;
       },
       'performSelector': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_51.DeltaTextInputClient>(target, 'DeltaTextInputClient');
+        final t = D4.validateTarget<$flutter_50.DeltaTextInputClient>(target, 'DeltaTextInputClient');
         D4.requireMinArgs(positional, 1, 'performSelector');
         final selectorName = D4.getRequiredArg<String>(positional, 0, 'selectorName', 'performSelector');
         t.performSelector(selectorName);
@@ -4118,55 +4124,55 @@ BridgedClass _createDeltaTextInputClientBridge() {
 
 BridgedClass _createTextInputControlBridge() {
   return BridgedClass(
-    nativeType: $flutter_51.TextInputControl,
+    nativeType: $flutter_50.TextInputControl,
     name: 'TextInputControl',
-    isAssignable: (v) => v is $flutter_51.TextInputControl,
+    isAssignable: (v) => v is $flutter_50.TextInputControl,
     canBeUsedAsMixin: true,
     isAbstract: true,
     constructors: {
     },
     methods: {
       'attach': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_51.TextInputControl>(target, 'TextInputControl');
+        final t = D4.validateTarget<$flutter_50.TextInputControl>(target, 'TextInputControl');
         D4.requireMinArgs(positional, 2, 'attach');
-        final client = D4.getRequiredArg<$flutter_51.TextInputClient>(positional, 0, 'client', 'attach');
-        final configuration = D4.getRequiredArg<$flutter_51.TextInputConfiguration>(positional, 1, 'configuration', 'attach');
+        final client = D4.getRequiredArg<$flutter_50.TextInputClient>(positional, 0, 'client', 'attach');
+        final configuration = D4.getRequiredArg<$flutter_50.TextInputConfiguration>(positional, 1, 'configuration', 'attach');
         t.attach(client, configuration);
         return null;
       },
       'detach': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_51.TextInputControl>(target, 'TextInputControl');
+        final t = D4.validateTarget<$flutter_50.TextInputControl>(target, 'TextInputControl');
         D4.requireMinArgs(positional, 1, 'detach');
-        final client = D4.getRequiredArg<$flutter_51.TextInputClient>(positional, 0, 'client', 'detach');
+        final client = D4.getRequiredArg<$flutter_50.TextInputClient>(positional, 0, 'client', 'detach');
         t.detach(client);
         return null;
       },
       'show': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_51.TextInputControl>(target, 'TextInputControl');
+        final t = D4.validateTarget<$flutter_50.TextInputControl>(target, 'TextInputControl');
         t.show();
         return null;
       },
       'hide': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_51.TextInputControl>(target, 'TextInputControl');
+        final t = D4.validateTarget<$flutter_50.TextInputControl>(target, 'TextInputControl');
         t.hide();
         return null;
       },
       'updateConfig': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_51.TextInputControl>(target, 'TextInputControl');
+        final t = D4.validateTarget<$flutter_50.TextInputControl>(target, 'TextInputControl');
         D4.requireMinArgs(positional, 1, 'updateConfig');
-        final configuration = D4.getRequiredArg<$flutter_51.TextInputConfiguration>(positional, 0, 'configuration', 'updateConfig');
+        final configuration = D4.getRequiredArg<$flutter_50.TextInputConfiguration>(positional, 0, 'configuration', 'updateConfig');
         t.updateConfig(configuration);
         return null;
       },
       'setEditingState': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_51.TextInputControl>(target, 'TextInputControl');
+        final t = D4.validateTarget<$flutter_50.TextInputControl>(target, 'TextInputControl');
         D4.requireMinArgs(positional, 1, 'setEditingState');
-        final value = D4.getRequiredArg<$flutter_51.TextEditingValue>(positional, 0, 'value', 'setEditingState');
+        final value = D4.getRequiredArg<$flutter_50.TextEditingValue>(positional, 0, 'value', 'setEditingState');
         t.setEditingState(value);
         return null;
       },
       'setEditableSizeAndTransform': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_51.TextInputControl>(target, 'TextInputControl');
+        final t = D4.validateTarget<$flutter_50.TextInputControl>(target, 'TextInputControl');
         D4.requireMinArgs(positional, 2, 'setEditableSizeAndTransform');
         final editableBoxSize = D4.getRequiredArg<Size>(positional, 0, 'editableBoxSize', 'setEditableSizeAndTransform');
         final transform = D4.getRequiredArg<$vector_math_1.Matrix4>(positional, 1, 'transform', 'setEditableSizeAndTransform');
@@ -4174,31 +4180,31 @@ BridgedClass _createTextInputControlBridge() {
         return null;
       },
       'setComposingRect': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_51.TextInputControl>(target, 'TextInputControl');
+        final t = D4.validateTarget<$flutter_50.TextInputControl>(target, 'TextInputControl');
         D4.requireMinArgs(positional, 1, 'setComposingRect');
         final rect = D4.getRequiredArg<Rect>(positional, 0, 'rect', 'setComposingRect');
         t.setComposingRect(rect);
         return null;
       },
       'setCaretRect': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_51.TextInputControl>(target, 'TextInputControl');
+        final t = D4.validateTarget<$flutter_50.TextInputControl>(target, 'TextInputControl');
         D4.requireMinArgs(positional, 1, 'setCaretRect');
         final rect = D4.getRequiredArg<Rect>(positional, 0, 'rect', 'setCaretRect');
         t.setCaretRect(rect);
         return null;
       },
       'setSelectionRects': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_51.TextInputControl>(target, 'TextInputControl');
+        final t = D4.validateTarget<$flutter_50.TextInputControl>(target, 'TextInputControl');
         D4.requireMinArgs(positional, 1, 'setSelectionRects');
         if (positional.isEmpty) {
           throw ArgumentError('setSelectionRects: Missing required argument "selectionRects" at position 0');
         }
-        final selectionRects = D4.coerceList<$flutter_51.SelectionRect>(positional[0], 'selectionRects');
+        final selectionRects = D4.coerceList<$flutter_50.SelectionRect>(positional[0], 'selectionRects');
         t.setSelectionRects(selectionRects);
         return null;
       },
       'setStyle': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_51.TextInputControl>(target, 'TextInputControl');
+        final t = D4.validateTarget<$flutter_50.TextInputControl>(target, 'TextInputControl');
         final fontFamily = D4.getRequiredNamedArg<String?>(named, 'fontFamily', 'setStyle');
         final fontSize = D4.getRequiredNamedArg<double?>(named, 'fontSize', 'setStyle');
         final fontWeight = D4.getRequiredNamedArg<FontWeight?>(named, 'fontWeight', 'setStyle');
@@ -4208,19 +4214,19 @@ BridgedClass _createTextInputControlBridge() {
         return null;
       },
       'updateStyle': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_51.TextInputControl>(target, 'TextInputControl');
+        final t = D4.validateTarget<$flutter_50.TextInputControl>(target, 'TextInputControl');
         D4.requireMinArgs(positional, 1, 'updateStyle');
-        final style = D4.getRequiredArg<$flutter_51.TextInputStyle>(positional, 0, 'style', 'updateStyle');
+        final style = D4.getRequiredArg<$flutter_50.TextInputStyle>(positional, 0, 'style', 'updateStyle');
         t.updateStyle(style);
         return null;
       },
       'requestAutofill': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_51.TextInputControl>(target, 'TextInputControl');
+        final t = D4.validateTarget<$flutter_50.TextInputControl>(target, 'TextInputControl');
         t.requestAutofill();
         return null;
       },
       'finishAutofillContext': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_51.TextInputControl>(target, 'TextInputControl');
+        final t = D4.validateTarget<$flutter_50.TextInputControl>(target, 'TextInputControl');
         final shouldSave = D4.getNamedArgWithDefault<bool>(named, 'shouldSave', true);
         t.finishAutofillContext(shouldSave: shouldSave);
         return null;
@@ -4251,9 +4257,9 @@ BridgedClass _createTextInputControlBridge() {
 
 BridgedClass _createTextEditingDeltaBridge() {
   return BridgedClass(
-    nativeType: $flutter_49.TextEditingDelta,
+    nativeType: $flutter_48.TextEditingDelta,
     name: 'TextEditingDelta',
-    isAssignable: (v) => v is $flutter_49.TextEditingDelta,
+    isAssignable: (v) => v is $flutter_48.TextEditingDelta,
     hierarchyDepth: 1,
     isAbstract: true,
     constructors: {
@@ -4263,40 +4269,40 @@ BridgedClass _createTextEditingDeltaBridge() {
           throw ArgumentError('TextEditingDelta: Missing required argument "encoded" at position 0');
         }
         final encoded = D4.coerceMap<String, dynamic>(positional[0], 'encoded');
-        return $flutter_49.TextEditingDelta.fromJSON(encoded);
+        return $flutter_48.TextEditingDelta.fromJSON(encoded);
       },
     },
     getters: {
-      'oldText': (visitor, target) => D4.validateTarget<$flutter_49.TextEditingDelta>(target, 'TextEditingDelta').oldText,
-      'selection': (visitor, target) => D4.validateTarget<$flutter_49.TextEditingDelta>(target, 'TextEditingDelta').selection,
-      'composing': (visitor, target) => D4.validateTarget<$flutter_49.TextEditingDelta>(target, 'TextEditingDelta').composing,
+      'oldText': (visitor, target) => D4.validateTarget<$flutter_48.TextEditingDelta>(target, 'TextEditingDelta').oldText,
+      'selection': (visitor, target) => D4.validateTarget<$flutter_48.TextEditingDelta>(target, 'TextEditingDelta').selection,
+      'composing': (visitor, target) => D4.validateTarget<$flutter_48.TextEditingDelta>(target, 'TextEditingDelta').composing,
     },
     methods: {
       'apply': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_49.TextEditingDelta>(target, 'TextEditingDelta');
+        final t = D4.validateTarget<$flutter_48.TextEditingDelta>(target, 'TextEditingDelta');
         D4.requireMinArgs(positional, 1, 'apply');
-        final value = D4.getRequiredArg<$flutter_51.TextEditingValue>(positional, 0, 'value', 'apply');
+        final value = D4.getRequiredArg<$flutter_50.TextEditingValue>(positional, 0, 'value', 'apply');
         return t.apply(value);
       },
       'toStringShort': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_49.TextEditingDelta>(target, 'TextEditingDelta');
+        final t = D4.validateTarget<$flutter_48.TextEditingDelta>(target, 'TextEditingDelta');
         return t.toStringShort();
       },
       'toString': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_49.TextEditingDelta>(target, 'TextEditingDelta');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_4.DiagnosticLevel>(named, 'minLevel', $flutter_4.DiagnosticLevel.info);
+        final t = D4.validateTarget<$flutter_48.TextEditingDelta>(target, 'TextEditingDelta');
+        final minLevel = D4.getNamedArgWithDefault<$flutter_3.DiagnosticLevel>(named, 'minLevel', $flutter_3.DiagnosticLevel.info);
         return t.toString(minLevel: minLevel);
       },
       'toDiagnosticsNode': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_49.TextEditingDelta>(target, 'TextEditingDelta');
+        final t = D4.validateTarget<$flutter_48.TextEditingDelta>(target, 'TextEditingDelta');
         final name = D4.getOptionalNamedArg<String?>(named, 'name');
-        final style = D4.getOptionalNamedArg<$flutter_4.DiagnosticsTreeStyle?>(named, 'style');
+        final style = D4.getOptionalNamedArg<$flutter_3.DiagnosticsTreeStyle?>(named, 'style');
         return t.toDiagnosticsNode(name: name, style: style);
       },
       'debugFillProperties': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_49.TextEditingDelta>(target, 'TextEditingDelta');
+        final t = D4.validateTarget<$flutter_48.TextEditingDelta>(target, 'TextEditingDelta');
         D4.requireMinArgs(positional, 1, 'debugFillProperties');
-        final properties = D4.getRequiredArg<$flutter_4.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
+        final properties = D4.getRequiredArg<$flutter_3.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
         (t as dynamic).debugFillProperties(properties);
         return null;
       },
@@ -4325,53 +4331,53 @@ BridgedClass _createTextEditingDeltaBridge() {
 
 BridgedClass _createTextEditingDeltaInsertionBridge() {
   return BridgedClass(
-    nativeType: $flutter_49.TextEditingDeltaInsertion,
+    nativeType: $flutter_48.TextEditingDeltaInsertion,
     name: 'TextEditingDeltaInsertion',
-    isAssignable: (v) => v is $flutter_49.TextEditingDeltaInsertion,
+    isAssignable: (v) => v is $flutter_48.TextEditingDeltaInsertion,
     hierarchyDepth: 2,
     constructors: {
       '': (visitor, positional, named) {
         final oldText = D4.getRequiredNamedArg<String>(named, 'oldText', 'TextEditingDeltaInsertion');
         final textInserted = D4.getRequiredNamedArg<String>(named, 'textInserted', 'TextEditingDeltaInsertion');
         final insertionOffset = D4.getRequiredNamedArg<int>(named, 'insertionOffset', 'TextEditingDeltaInsertion');
-        final selection = D4.getRequiredNamedArg<$flutter_48.TextSelection>(named, 'selection', 'TextEditingDeltaInsertion');
+        final selection = D4.getRequiredNamedArg<$flutter_47.TextSelection>(named, 'selection', 'TextEditingDeltaInsertion');
         final composing = D4.getRequiredNamedArg<TextRange>(named, 'composing', 'TextEditingDeltaInsertion');
-        return $flutter_49.TextEditingDeltaInsertion(oldText: oldText, textInserted: textInserted, insertionOffset: insertionOffset, selection: selection, composing: composing);
+        return $flutter_48.TextEditingDeltaInsertion(oldText: oldText, textInserted: textInserted, insertionOffset: insertionOffset, selection: selection, composing: composing);
       },
     },
     getters: {
-      'oldText': (visitor, target) => D4.validateTarget<$flutter_49.TextEditingDeltaInsertion>(target, 'TextEditingDeltaInsertion').oldText,
-      'selection': (visitor, target) => D4.validateTarget<$flutter_49.TextEditingDeltaInsertion>(target, 'TextEditingDeltaInsertion').selection,
-      'composing': (visitor, target) => D4.validateTarget<$flutter_49.TextEditingDeltaInsertion>(target, 'TextEditingDeltaInsertion').composing,
-      'textInserted': (visitor, target) => D4.validateTarget<$flutter_49.TextEditingDeltaInsertion>(target, 'TextEditingDeltaInsertion').textInserted,
-      'insertionOffset': (visitor, target) => D4.validateTarget<$flutter_49.TextEditingDeltaInsertion>(target, 'TextEditingDeltaInsertion').insertionOffset,
+      'oldText': (visitor, target) => D4.validateTarget<$flutter_48.TextEditingDeltaInsertion>(target, 'TextEditingDeltaInsertion').oldText,
+      'selection': (visitor, target) => D4.validateTarget<$flutter_48.TextEditingDeltaInsertion>(target, 'TextEditingDeltaInsertion').selection,
+      'composing': (visitor, target) => D4.validateTarget<$flutter_48.TextEditingDeltaInsertion>(target, 'TextEditingDeltaInsertion').composing,
+      'textInserted': (visitor, target) => D4.validateTarget<$flutter_48.TextEditingDeltaInsertion>(target, 'TextEditingDeltaInsertion').textInserted,
+      'insertionOffset': (visitor, target) => D4.validateTarget<$flutter_48.TextEditingDeltaInsertion>(target, 'TextEditingDeltaInsertion').insertionOffset,
     },
     methods: {
       'apply': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_49.TextEditingDeltaInsertion>(target, 'TextEditingDeltaInsertion');
+        final t = D4.validateTarget<$flutter_48.TextEditingDeltaInsertion>(target, 'TextEditingDeltaInsertion');
         D4.requireMinArgs(positional, 1, 'apply');
-        final value = D4.getRequiredArg<$flutter_51.TextEditingValue>(positional, 0, 'value', 'apply');
+        final value = D4.getRequiredArg<$flutter_50.TextEditingValue>(positional, 0, 'value', 'apply');
         return t.apply(value);
       },
       'toStringShort': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_49.TextEditingDeltaInsertion>(target, 'TextEditingDeltaInsertion');
+        final t = D4.validateTarget<$flutter_48.TextEditingDeltaInsertion>(target, 'TextEditingDeltaInsertion');
         return t.toStringShort();
       },
       'toString': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_49.TextEditingDeltaInsertion>(target, 'TextEditingDeltaInsertion');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_4.DiagnosticLevel>(named, 'minLevel', $flutter_4.DiagnosticLevel.info);
+        final t = D4.validateTarget<$flutter_48.TextEditingDeltaInsertion>(target, 'TextEditingDeltaInsertion');
+        final minLevel = D4.getNamedArgWithDefault<$flutter_3.DiagnosticLevel>(named, 'minLevel', $flutter_3.DiagnosticLevel.info);
         return t.toString(minLevel: minLevel);
       },
       'toDiagnosticsNode': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_49.TextEditingDeltaInsertion>(target, 'TextEditingDeltaInsertion');
+        final t = D4.validateTarget<$flutter_48.TextEditingDeltaInsertion>(target, 'TextEditingDeltaInsertion');
         final name = D4.getOptionalNamedArg<String?>(named, 'name');
-        final style = D4.getOptionalNamedArg<$flutter_4.DiagnosticsTreeStyle?>(named, 'style');
+        final style = D4.getOptionalNamedArg<$flutter_3.DiagnosticsTreeStyle?>(named, 'style');
         return t.toDiagnosticsNode(name: name, style: style);
       },
       'debugFillProperties': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_49.TextEditingDeltaInsertion>(target, 'TextEditingDeltaInsertion');
+        final t = D4.validateTarget<$flutter_48.TextEditingDeltaInsertion>(target, 'TextEditingDeltaInsertion');
         D4.requireMinArgs(positional, 1, 'debugFillProperties');
-        final properties = D4.getRequiredArg<$flutter_4.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
+        final properties = D4.getRequiredArg<$flutter_3.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
         (t as dynamic).debugFillProperties(properties);
         return null;
       },
@@ -4402,52 +4408,52 @@ BridgedClass _createTextEditingDeltaInsertionBridge() {
 
 BridgedClass _createTextEditingDeltaDeletionBridge() {
   return BridgedClass(
-    nativeType: $flutter_49.TextEditingDeltaDeletion,
+    nativeType: $flutter_48.TextEditingDeltaDeletion,
     name: 'TextEditingDeltaDeletion',
-    isAssignable: (v) => v is $flutter_49.TextEditingDeltaDeletion,
+    isAssignable: (v) => v is $flutter_48.TextEditingDeltaDeletion,
     hierarchyDepth: 2,
     constructors: {
       '': (visitor, positional, named) {
         final oldText = D4.getRequiredNamedArg<String>(named, 'oldText', 'TextEditingDeltaDeletion');
         final deletedRange = D4.getRequiredNamedArg<TextRange>(named, 'deletedRange', 'TextEditingDeltaDeletion');
-        final selection = D4.getRequiredNamedArg<$flutter_48.TextSelection>(named, 'selection', 'TextEditingDeltaDeletion');
+        final selection = D4.getRequiredNamedArg<$flutter_47.TextSelection>(named, 'selection', 'TextEditingDeltaDeletion');
         final composing = D4.getRequiredNamedArg<TextRange>(named, 'composing', 'TextEditingDeltaDeletion');
-        return $flutter_49.TextEditingDeltaDeletion(oldText: oldText, deletedRange: deletedRange, selection: selection, composing: composing);
+        return $flutter_48.TextEditingDeltaDeletion(oldText: oldText, deletedRange: deletedRange, selection: selection, composing: composing);
       },
     },
     getters: {
-      'oldText': (visitor, target) => D4.validateTarget<$flutter_49.TextEditingDeltaDeletion>(target, 'TextEditingDeltaDeletion').oldText,
-      'selection': (visitor, target) => D4.validateTarget<$flutter_49.TextEditingDeltaDeletion>(target, 'TextEditingDeltaDeletion').selection,
-      'composing': (visitor, target) => D4.validateTarget<$flutter_49.TextEditingDeltaDeletion>(target, 'TextEditingDeltaDeletion').composing,
-      'deletedRange': (visitor, target) => D4.validateTarget<$flutter_49.TextEditingDeltaDeletion>(target, 'TextEditingDeltaDeletion').deletedRange,
-      'textDeleted': (visitor, target) => D4.validateTarget<$flutter_49.TextEditingDeltaDeletion>(target, 'TextEditingDeltaDeletion').textDeleted,
+      'oldText': (visitor, target) => D4.validateTarget<$flutter_48.TextEditingDeltaDeletion>(target, 'TextEditingDeltaDeletion').oldText,
+      'selection': (visitor, target) => D4.validateTarget<$flutter_48.TextEditingDeltaDeletion>(target, 'TextEditingDeltaDeletion').selection,
+      'composing': (visitor, target) => D4.validateTarget<$flutter_48.TextEditingDeltaDeletion>(target, 'TextEditingDeltaDeletion').composing,
+      'deletedRange': (visitor, target) => D4.validateTarget<$flutter_48.TextEditingDeltaDeletion>(target, 'TextEditingDeltaDeletion').deletedRange,
+      'textDeleted': (visitor, target) => D4.validateTarget<$flutter_48.TextEditingDeltaDeletion>(target, 'TextEditingDeltaDeletion').textDeleted,
     },
     methods: {
       'apply': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_49.TextEditingDeltaDeletion>(target, 'TextEditingDeltaDeletion');
+        final t = D4.validateTarget<$flutter_48.TextEditingDeltaDeletion>(target, 'TextEditingDeltaDeletion');
         D4.requireMinArgs(positional, 1, 'apply');
-        final value = D4.getRequiredArg<$flutter_51.TextEditingValue>(positional, 0, 'value', 'apply');
+        final value = D4.getRequiredArg<$flutter_50.TextEditingValue>(positional, 0, 'value', 'apply');
         return t.apply(value);
       },
       'toStringShort': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_49.TextEditingDeltaDeletion>(target, 'TextEditingDeltaDeletion');
+        final t = D4.validateTarget<$flutter_48.TextEditingDeltaDeletion>(target, 'TextEditingDeltaDeletion');
         return t.toStringShort();
       },
       'toString': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_49.TextEditingDeltaDeletion>(target, 'TextEditingDeltaDeletion');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_4.DiagnosticLevel>(named, 'minLevel', $flutter_4.DiagnosticLevel.info);
+        final t = D4.validateTarget<$flutter_48.TextEditingDeltaDeletion>(target, 'TextEditingDeltaDeletion');
+        final minLevel = D4.getNamedArgWithDefault<$flutter_3.DiagnosticLevel>(named, 'minLevel', $flutter_3.DiagnosticLevel.info);
         return t.toString(minLevel: minLevel);
       },
       'toDiagnosticsNode': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_49.TextEditingDeltaDeletion>(target, 'TextEditingDeltaDeletion');
+        final t = D4.validateTarget<$flutter_48.TextEditingDeltaDeletion>(target, 'TextEditingDeltaDeletion');
         final name = D4.getOptionalNamedArg<String?>(named, 'name');
-        final style = D4.getOptionalNamedArg<$flutter_4.DiagnosticsTreeStyle?>(named, 'style');
+        final style = D4.getOptionalNamedArg<$flutter_3.DiagnosticsTreeStyle?>(named, 'style');
         return t.toDiagnosticsNode(name: name, style: style);
       },
       'debugFillProperties': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_49.TextEditingDeltaDeletion>(target, 'TextEditingDeltaDeletion');
+        final t = D4.validateTarget<$flutter_48.TextEditingDeltaDeletion>(target, 'TextEditingDeltaDeletion');
         D4.requireMinArgs(positional, 1, 'debugFillProperties');
-        final properties = D4.getRequiredArg<$flutter_4.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
+        final properties = D4.getRequiredArg<$flutter_3.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
         (t as dynamic).debugFillProperties(properties);
         return null;
       },
@@ -4478,54 +4484,54 @@ BridgedClass _createTextEditingDeltaDeletionBridge() {
 
 BridgedClass _createTextEditingDeltaReplacementBridge() {
   return BridgedClass(
-    nativeType: $flutter_49.TextEditingDeltaReplacement,
+    nativeType: $flutter_48.TextEditingDeltaReplacement,
     name: 'TextEditingDeltaReplacement',
-    isAssignable: (v) => v is $flutter_49.TextEditingDeltaReplacement,
+    isAssignable: (v) => v is $flutter_48.TextEditingDeltaReplacement,
     hierarchyDepth: 2,
     constructors: {
       '': (visitor, positional, named) {
         final oldText = D4.getRequiredNamedArg<String>(named, 'oldText', 'TextEditingDeltaReplacement');
         final replacementText = D4.getRequiredNamedArg<String>(named, 'replacementText', 'TextEditingDeltaReplacement');
         final replacedRange = D4.getRequiredNamedArg<TextRange>(named, 'replacedRange', 'TextEditingDeltaReplacement');
-        final selection = D4.getRequiredNamedArg<$flutter_48.TextSelection>(named, 'selection', 'TextEditingDeltaReplacement');
+        final selection = D4.getRequiredNamedArg<$flutter_47.TextSelection>(named, 'selection', 'TextEditingDeltaReplacement');
         final composing = D4.getRequiredNamedArg<TextRange>(named, 'composing', 'TextEditingDeltaReplacement');
-        return $flutter_49.TextEditingDeltaReplacement(oldText: oldText, replacementText: replacementText, replacedRange: replacedRange, selection: selection, composing: composing);
+        return $flutter_48.TextEditingDeltaReplacement(oldText: oldText, replacementText: replacementText, replacedRange: replacedRange, selection: selection, composing: composing);
       },
     },
     getters: {
-      'oldText': (visitor, target) => D4.validateTarget<$flutter_49.TextEditingDeltaReplacement>(target, 'TextEditingDeltaReplacement').oldText,
-      'selection': (visitor, target) => D4.validateTarget<$flutter_49.TextEditingDeltaReplacement>(target, 'TextEditingDeltaReplacement').selection,
-      'composing': (visitor, target) => D4.validateTarget<$flutter_49.TextEditingDeltaReplacement>(target, 'TextEditingDeltaReplacement').composing,
-      'replacementText': (visitor, target) => D4.validateTarget<$flutter_49.TextEditingDeltaReplacement>(target, 'TextEditingDeltaReplacement').replacementText,
-      'replacedRange': (visitor, target) => D4.validateTarget<$flutter_49.TextEditingDeltaReplacement>(target, 'TextEditingDeltaReplacement').replacedRange,
-      'textReplaced': (visitor, target) => D4.validateTarget<$flutter_49.TextEditingDeltaReplacement>(target, 'TextEditingDeltaReplacement').textReplaced,
+      'oldText': (visitor, target) => D4.validateTarget<$flutter_48.TextEditingDeltaReplacement>(target, 'TextEditingDeltaReplacement').oldText,
+      'selection': (visitor, target) => D4.validateTarget<$flutter_48.TextEditingDeltaReplacement>(target, 'TextEditingDeltaReplacement').selection,
+      'composing': (visitor, target) => D4.validateTarget<$flutter_48.TextEditingDeltaReplacement>(target, 'TextEditingDeltaReplacement').composing,
+      'replacementText': (visitor, target) => D4.validateTarget<$flutter_48.TextEditingDeltaReplacement>(target, 'TextEditingDeltaReplacement').replacementText,
+      'replacedRange': (visitor, target) => D4.validateTarget<$flutter_48.TextEditingDeltaReplacement>(target, 'TextEditingDeltaReplacement').replacedRange,
+      'textReplaced': (visitor, target) => D4.validateTarget<$flutter_48.TextEditingDeltaReplacement>(target, 'TextEditingDeltaReplacement').textReplaced,
     },
     methods: {
       'apply': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_49.TextEditingDeltaReplacement>(target, 'TextEditingDeltaReplacement');
+        final t = D4.validateTarget<$flutter_48.TextEditingDeltaReplacement>(target, 'TextEditingDeltaReplacement');
         D4.requireMinArgs(positional, 1, 'apply');
-        final value = D4.getRequiredArg<$flutter_51.TextEditingValue>(positional, 0, 'value', 'apply');
+        final value = D4.getRequiredArg<$flutter_50.TextEditingValue>(positional, 0, 'value', 'apply');
         return t.apply(value);
       },
       'toStringShort': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_49.TextEditingDeltaReplacement>(target, 'TextEditingDeltaReplacement');
+        final t = D4.validateTarget<$flutter_48.TextEditingDeltaReplacement>(target, 'TextEditingDeltaReplacement');
         return t.toStringShort();
       },
       'toString': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_49.TextEditingDeltaReplacement>(target, 'TextEditingDeltaReplacement');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_4.DiagnosticLevel>(named, 'minLevel', $flutter_4.DiagnosticLevel.info);
+        final t = D4.validateTarget<$flutter_48.TextEditingDeltaReplacement>(target, 'TextEditingDeltaReplacement');
+        final minLevel = D4.getNamedArgWithDefault<$flutter_3.DiagnosticLevel>(named, 'minLevel', $flutter_3.DiagnosticLevel.info);
         return t.toString(minLevel: minLevel);
       },
       'toDiagnosticsNode': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_49.TextEditingDeltaReplacement>(target, 'TextEditingDeltaReplacement');
+        final t = D4.validateTarget<$flutter_48.TextEditingDeltaReplacement>(target, 'TextEditingDeltaReplacement');
         final name = D4.getOptionalNamedArg<String?>(named, 'name');
-        final style = D4.getOptionalNamedArg<$flutter_4.DiagnosticsTreeStyle?>(named, 'style');
+        final style = D4.getOptionalNamedArg<$flutter_3.DiagnosticsTreeStyle?>(named, 'style');
         return t.toDiagnosticsNode(name: name, style: style);
       },
       'debugFillProperties': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_49.TextEditingDeltaReplacement>(target, 'TextEditingDeltaReplacement');
+        final t = D4.validateTarget<$flutter_48.TextEditingDeltaReplacement>(target, 'TextEditingDeltaReplacement');
         D4.requireMinArgs(positional, 1, 'debugFillProperties');
-        final properties = D4.getRequiredArg<$flutter_4.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
+        final properties = D4.getRequiredArg<$flutter_3.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
         (t as dynamic).debugFillProperties(properties);
         return null;
       },
@@ -4557,49 +4563,49 @@ BridgedClass _createTextEditingDeltaReplacementBridge() {
 
 BridgedClass _createTextEditingDeltaNonTextUpdateBridge() {
   return BridgedClass(
-    nativeType: $flutter_49.TextEditingDeltaNonTextUpdate,
+    nativeType: $flutter_48.TextEditingDeltaNonTextUpdate,
     name: 'TextEditingDeltaNonTextUpdate',
-    isAssignable: (v) => v is $flutter_49.TextEditingDeltaNonTextUpdate,
+    isAssignable: (v) => v is $flutter_48.TextEditingDeltaNonTextUpdate,
     hierarchyDepth: 2,
     constructors: {
       '': (visitor, positional, named) {
         final oldText = D4.getRequiredNamedArg<String>(named, 'oldText', 'TextEditingDeltaNonTextUpdate');
-        final selection = D4.getRequiredNamedArg<$flutter_48.TextSelection>(named, 'selection', 'TextEditingDeltaNonTextUpdate');
+        final selection = D4.getRequiredNamedArg<$flutter_47.TextSelection>(named, 'selection', 'TextEditingDeltaNonTextUpdate');
         final composing = D4.getRequiredNamedArg<TextRange>(named, 'composing', 'TextEditingDeltaNonTextUpdate');
-        return $flutter_49.TextEditingDeltaNonTextUpdate(oldText: oldText, selection: selection, composing: composing);
+        return $flutter_48.TextEditingDeltaNonTextUpdate(oldText: oldText, selection: selection, composing: composing);
       },
     },
     getters: {
-      'oldText': (visitor, target) => D4.validateTarget<$flutter_49.TextEditingDeltaNonTextUpdate>(target, 'TextEditingDeltaNonTextUpdate').oldText,
-      'selection': (visitor, target) => D4.validateTarget<$flutter_49.TextEditingDeltaNonTextUpdate>(target, 'TextEditingDeltaNonTextUpdate').selection,
-      'composing': (visitor, target) => D4.validateTarget<$flutter_49.TextEditingDeltaNonTextUpdate>(target, 'TextEditingDeltaNonTextUpdate').composing,
+      'oldText': (visitor, target) => D4.validateTarget<$flutter_48.TextEditingDeltaNonTextUpdate>(target, 'TextEditingDeltaNonTextUpdate').oldText,
+      'selection': (visitor, target) => D4.validateTarget<$flutter_48.TextEditingDeltaNonTextUpdate>(target, 'TextEditingDeltaNonTextUpdate').selection,
+      'composing': (visitor, target) => D4.validateTarget<$flutter_48.TextEditingDeltaNonTextUpdate>(target, 'TextEditingDeltaNonTextUpdate').composing,
     },
     methods: {
       'apply': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_49.TextEditingDeltaNonTextUpdate>(target, 'TextEditingDeltaNonTextUpdate');
+        final t = D4.validateTarget<$flutter_48.TextEditingDeltaNonTextUpdate>(target, 'TextEditingDeltaNonTextUpdate');
         D4.requireMinArgs(positional, 1, 'apply');
-        final value = D4.getRequiredArg<$flutter_51.TextEditingValue>(positional, 0, 'value', 'apply');
+        final value = D4.getRequiredArg<$flutter_50.TextEditingValue>(positional, 0, 'value', 'apply');
         return t.apply(value);
       },
       'toStringShort': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_49.TextEditingDeltaNonTextUpdate>(target, 'TextEditingDeltaNonTextUpdate');
+        final t = D4.validateTarget<$flutter_48.TextEditingDeltaNonTextUpdate>(target, 'TextEditingDeltaNonTextUpdate');
         return t.toStringShort();
       },
       'toString': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_49.TextEditingDeltaNonTextUpdate>(target, 'TextEditingDeltaNonTextUpdate');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_4.DiagnosticLevel>(named, 'minLevel', $flutter_4.DiagnosticLevel.info);
+        final t = D4.validateTarget<$flutter_48.TextEditingDeltaNonTextUpdate>(target, 'TextEditingDeltaNonTextUpdate');
+        final minLevel = D4.getNamedArgWithDefault<$flutter_3.DiagnosticLevel>(named, 'minLevel', $flutter_3.DiagnosticLevel.info);
         return t.toString(minLevel: minLevel);
       },
       'toDiagnosticsNode': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_49.TextEditingDeltaNonTextUpdate>(target, 'TextEditingDeltaNonTextUpdate');
+        final t = D4.validateTarget<$flutter_48.TextEditingDeltaNonTextUpdate>(target, 'TextEditingDeltaNonTextUpdate');
         final name = D4.getOptionalNamedArg<String?>(named, 'name');
-        final style = D4.getOptionalNamedArg<$flutter_4.DiagnosticsTreeStyle?>(named, 'style');
+        final style = D4.getOptionalNamedArg<$flutter_3.DiagnosticsTreeStyle?>(named, 'style');
         return t.toDiagnosticsNode(name: name, style: style);
       },
       'debugFillProperties': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_49.TextEditingDeltaNonTextUpdate>(target, 'TextEditingDeltaNonTextUpdate');
+        final t = D4.validateTarget<$flutter_48.TextEditingDeltaNonTextUpdate>(target, 'TextEditingDeltaNonTextUpdate');
         D4.requireMinArgs(positional, 1, 'debugFillProperties');
-        final properties = D4.getRequiredArg<$flutter_4.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
+        final properties = D4.getRequiredArg<$flutter_3.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
         (t as dynamic).debugFillProperties(properties);
         return null;
       },
@@ -4628,22 +4634,22 @@ BridgedClass _createTextEditingDeltaNonTextUpdateBridge() {
 
 BridgedClass _createBinaryMessengerBridge() {
   return BridgedClass(
-    nativeType: $flutter_14.BinaryMessenger,
+    nativeType: $flutter_13.BinaryMessenger,
     name: 'BinaryMessenger',
-    isAssignable: (v) => v is $flutter_14.BinaryMessenger,
+    isAssignable: (v) => v is $flutter_13.BinaryMessenger,
     isAbstract: true,
     constructors: {
     },
     methods: {
       'send': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_14.BinaryMessenger>(target, 'BinaryMessenger');
+        final t = D4.validateTarget<$flutter_13.BinaryMessenger>(target, 'BinaryMessenger');
         D4.requireMinArgs(positional, 2, 'send');
         final channel = D4.getRequiredArg<String>(positional, 0, 'channel', 'send');
         final message = D4.getRequiredArg<ByteData?>(positional, 1, 'message', 'send');
         return t.send(channel, message);
       },
       'setMessageHandler': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_14.BinaryMessenger>(target, 'BinaryMessenger');
+        final t = D4.validateTarget<$flutter_13.BinaryMessenger>(target, 'BinaryMessenger');
         D4.requireMinArgs(positional, 2, 'setMessageHandler');
         final channel = D4.getRequiredArg<String>(positional, 0, 'channel', 'setMessageHandler');
         if (positional.length <= 1) {
@@ -4667,33 +4673,33 @@ BridgedClass _createBinaryMessengerBridge() {
 
 BridgedClass _createKeyboardKeyBridge() {
   return BridgedClass(
-    nativeType: $flutter_26.KeyboardKey,
+    nativeType: $flutter_25.KeyboardKey,
     name: 'KeyboardKey',
-    isAssignable: (v) => v is $flutter_26.KeyboardKey,
+    isAssignable: (v) => v is $flutter_25.KeyboardKey,
     hierarchyDepth: 1,
     isAbstract: true,
     constructors: {
     },
     methods: {
       'toStringShort': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_26.KeyboardKey>(target, 'KeyboardKey');
+        final t = D4.validateTarget<$flutter_25.KeyboardKey>(target, 'KeyboardKey');
         return t.toStringShort();
       },
       'toString': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_26.KeyboardKey>(target, 'KeyboardKey');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_4.DiagnosticLevel>(named, 'minLevel', $flutter_4.DiagnosticLevel.info);
+        final t = D4.validateTarget<$flutter_25.KeyboardKey>(target, 'KeyboardKey');
+        final minLevel = D4.getNamedArgWithDefault<$flutter_3.DiagnosticLevel>(named, 'minLevel', $flutter_3.DiagnosticLevel.info);
         return t.toString(minLevel: minLevel);
       },
       'toDiagnosticsNode': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_26.KeyboardKey>(target, 'KeyboardKey');
+        final t = D4.validateTarget<$flutter_25.KeyboardKey>(target, 'KeyboardKey');
         final name = D4.getOptionalNamedArg<String?>(named, 'name');
-        final style = D4.getOptionalNamedArg<$flutter_4.DiagnosticsTreeStyle?>(named, 'style');
+        final style = D4.getOptionalNamedArg<$flutter_3.DiagnosticsTreeStyle?>(named, 'style');
         return t.toDiagnosticsNode(name: name, style: style);
       },
       'debugFillProperties': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_26.KeyboardKey>(target, 'KeyboardKey');
+        final t = D4.validateTarget<$flutter_25.KeyboardKey>(target, 'KeyboardKey');
         D4.requireMinArgs(positional, 1, 'debugFillProperties');
-        final properties = D4.getRequiredArg<$flutter_4.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
+        final properties = D4.getRequiredArg<$flutter_3.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
         (t as dynamic).debugFillProperties(properties);
         return null;
       },
@@ -4713,50 +4719,50 @@ BridgedClass _createKeyboardKeyBridge() {
 
 BridgedClass _createLogicalKeyboardKeyBridge() {
   return BridgedClass(
-    nativeType: $flutter_26.LogicalKeyboardKey,
+    nativeType: $flutter_25.LogicalKeyboardKey,
     name: 'LogicalKeyboardKey',
-    isAssignable: (v) => v is $flutter_26.LogicalKeyboardKey,
+    isAssignable: (v) => v is $flutter_25.LogicalKeyboardKey,
     hierarchyDepth: 2,
     constructors: {
       '': (visitor, positional, named) {
         D4.requireMinArgs(positional, 1, 'LogicalKeyboardKey');
         final keyId = D4.getRequiredArg<int>(positional, 0, 'keyId', 'LogicalKeyboardKey');
-        return $flutter_26.LogicalKeyboardKey(keyId);
+        return $flutter_25.LogicalKeyboardKey(keyId);
       },
     },
     getters: {
-      'keyId': (visitor, target) => D4.validateTarget<$flutter_26.LogicalKeyboardKey>(target, 'LogicalKeyboardKey').keyId,
-      'keyLabel': (visitor, target) => D4.validateTarget<$flutter_26.LogicalKeyboardKey>(target, 'LogicalKeyboardKey').keyLabel,
-      'debugName': (visitor, target) => D4.validateTarget<$flutter_26.LogicalKeyboardKey>(target, 'LogicalKeyboardKey').debugName,
-      'hashCode': (visitor, target) => D4.validateTarget<$flutter_26.LogicalKeyboardKey>(target, 'LogicalKeyboardKey').hashCode,
-      'isAutogenerated': (visitor, target) => D4.validateTarget<$flutter_26.LogicalKeyboardKey>(target, 'LogicalKeyboardKey').isAutogenerated,
-      'synonyms': (visitor, target) => D4.validateTarget<$flutter_26.LogicalKeyboardKey>(target, 'LogicalKeyboardKey').synonyms,
+      'keyId': (visitor, target) => D4.validateTarget<$flutter_25.LogicalKeyboardKey>(target, 'LogicalKeyboardKey').keyId,
+      'keyLabel': (visitor, target) => D4.validateTarget<$flutter_25.LogicalKeyboardKey>(target, 'LogicalKeyboardKey').keyLabel,
+      'debugName': (visitor, target) => D4.validateTarget<$flutter_25.LogicalKeyboardKey>(target, 'LogicalKeyboardKey').debugName,
+      'hashCode': (visitor, target) => D4.validateTarget<$flutter_25.LogicalKeyboardKey>(target, 'LogicalKeyboardKey').hashCode,
+      'isAutogenerated': (visitor, target) => D4.validateTarget<$flutter_25.LogicalKeyboardKey>(target, 'LogicalKeyboardKey').isAutogenerated,
+      'synonyms': (visitor, target) => D4.validateTarget<$flutter_25.LogicalKeyboardKey>(target, 'LogicalKeyboardKey').synonyms,
     },
     methods: {
       'toStringShort': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_26.LogicalKeyboardKey>(target, 'LogicalKeyboardKey');
+        final t = D4.validateTarget<$flutter_25.LogicalKeyboardKey>(target, 'LogicalKeyboardKey');
         return t.toStringShort();
       },
       'toString': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_26.LogicalKeyboardKey>(target, 'LogicalKeyboardKey');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_4.DiagnosticLevel>(named, 'minLevel', $flutter_4.DiagnosticLevel.info);
+        final t = D4.validateTarget<$flutter_25.LogicalKeyboardKey>(target, 'LogicalKeyboardKey');
+        final minLevel = D4.getNamedArgWithDefault<$flutter_3.DiagnosticLevel>(named, 'minLevel', $flutter_3.DiagnosticLevel.info);
         return t.toString(minLevel: minLevel);
       },
       'toDiagnosticsNode': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_26.LogicalKeyboardKey>(target, 'LogicalKeyboardKey');
+        final t = D4.validateTarget<$flutter_25.LogicalKeyboardKey>(target, 'LogicalKeyboardKey');
         final name = D4.getOptionalNamedArg<String?>(named, 'name');
-        final style = D4.getOptionalNamedArg<$flutter_4.DiagnosticsTreeStyle?>(named, 'style');
+        final style = D4.getOptionalNamedArg<$flutter_3.DiagnosticsTreeStyle?>(named, 'style');
         return t.toDiagnosticsNode(name: name, style: style);
       },
       'debugFillProperties': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_26.LogicalKeyboardKey>(target, 'LogicalKeyboardKey');
+        final t = D4.validateTarget<$flutter_25.LogicalKeyboardKey>(target, 'LogicalKeyboardKey');
         D4.requireMinArgs(positional, 1, 'debugFillProperties');
-        final properties = D4.getRequiredArg<$flutter_4.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
+        final properties = D4.getRequiredArg<$flutter_3.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
         (t as dynamic).debugFillProperties(properties);
         return null;
       },
       '==': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_26.LogicalKeyboardKey>(target, 'LogicalKeyboardKey');
+        final t = D4.validateTarget<$flutter_25.LogicalKeyboardKey>(target, 'LogicalKeyboardKey');
         // GEN-103: Dart spec — non-null == null is always false.
         if (positional.isEmpty || positional[0] == null) return false;
         final other = D4.getRequiredArg<Object>(positional, 0, 'other', 'operator==');
@@ -4764,492 +4770,492 @@ BridgedClass _createLogicalKeyboardKeyBridge() {
       },
     },
     staticGetters: {
-      'valueMask': (visitor) => $flutter_26.LogicalKeyboardKey.valueMask,
-      'planeMask': (visitor) => $flutter_26.LogicalKeyboardKey.planeMask,
-      'unicodePlane': (visitor) => $flutter_26.LogicalKeyboardKey.unicodePlane,
-      'unprintablePlane': (visitor) => $flutter_26.LogicalKeyboardKey.unprintablePlane,
-      'flutterPlane': (visitor) => $flutter_26.LogicalKeyboardKey.flutterPlane,
-      'startOfPlatformPlanes': (visitor) => $flutter_26.LogicalKeyboardKey.startOfPlatformPlanes,
-      'androidPlane': (visitor) => $flutter_26.LogicalKeyboardKey.androidPlane,
-      'fuchsiaPlane': (visitor) => $flutter_26.LogicalKeyboardKey.fuchsiaPlane,
-      'iosPlane': (visitor) => $flutter_26.LogicalKeyboardKey.iosPlane,
-      'macosPlane': (visitor) => $flutter_26.LogicalKeyboardKey.macosPlane,
-      'gtkPlane': (visitor) => $flutter_26.LogicalKeyboardKey.gtkPlane,
-      'windowsPlane': (visitor) => $flutter_26.LogicalKeyboardKey.windowsPlane,
-      'webPlane': (visitor) => $flutter_26.LogicalKeyboardKey.webPlane,
-      'glfwPlane': (visitor) => $flutter_26.LogicalKeyboardKey.glfwPlane,
-      'space': (visitor) => $flutter_26.LogicalKeyboardKey.space,
-      'exclamation': (visitor) => $flutter_26.LogicalKeyboardKey.exclamation,
-      'quote': (visitor) => $flutter_26.LogicalKeyboardKey.quote,
-      'numberSign': (visitor) => $flutter_26.LogicalKeyboardKey.numberSign,
-      'dollar': (visitor) => $flutter_26.LogicalKeyboardKey.dollar,
-      'percent': (visitor) => $flutter_26.LogicalKeyboardKey.percent,
-      'ampersand': (visitor) => $flutter_26.LogicalKeyboardKey.ampersand,
-      'quoteSingle': (visitor) => $flutter_26.LogicalKeyboardKey.quoteSingle,
-      'parenthesisLeft': (visitor) => $flutter_26.LogicalKeyboardKey.parenthesisLeft,
-      'parenthesisRight': (visitor) => $flutter_26.LogicalKeyboardKey.parenthesisRight,
-      'asterisk': (visitor) => $flutter_26.LogicalKeyboardKey.asterisk,
-      'add': (visitor) => $flutter_26.LogicalKeyboardKey.add,
-      'comma': (visitor) => $flutter_26.LogicalKeyboardKey.comma,
-      'minus': (visitor) => $flutter_26.LogicalKeyboardKey.minus,
-      'period': (visitor) => $flutter_26.LogicalKeyboardKey.period,
-      'slash': (visitor) => $flutter_26.LogicalKeyboardKey.slash,
-      'digit0': (visitor) => $flutter_26.LogicalKeyboardKey.digit0,
-      'digit1': (visitor) => $flutter_26.LogicalKeyboardKey.digit1,
-      'digit2': (visitor) => $flutter_26.LogicalKeyboardKey.digit2,
-      'digit3': (visitor) => $flutter_26.LogicalKeyboardKey.digit3,
-      'digit4': (visitor) => $flutter_26.LogicalKeyboardKey.digit4,
-      'digit5': (visitor) => $flutter_26.LogicalKeyboardKey.digit5,
-      'digit6': (visitor) => $flutter_26.LogicalKeyboardKey.digit6,
-      'digit7': (visitor) => $flutter_26.LogicalKeyboardKey.digit7,
-      'digit8': (visitor) => $flutter_26.LogicalKeyboardKey.digit8,
-      'digit9': (visitor) => $flutter_26.LogicalKeyboardKey.digit9,
-      'colon': (visitor) => $flutter_26.LogicalKeyboardKey.colon,
-      'semicolon': (visitor) => $flutter_26.LogicalKeyboardKey.semicolon,
-      'less': (visitor) => $flutter_26.LogicalKeyboardKey.less,
-      'equal': (visitor) => $flutter_26.LogicalKeyboardKey.equal,
-      'greater': (visitor) => $flutter_26.LogicalKeyboardKey.greater,
-      'question': (visitor) => $flutter_26.LogicalKeyboardKey.question,
-      'at': (visitor) => $flutter_26.LogicalKeyboardKey.at,
-      'bracketLeft': (visitor) => $flutter_26.LogicalKeyboardKey.bracketLeft,
-      'backslash': (visitor) => $flutter_26.LogicalKeyboardKey.backslash,
-      'bracketRight': (visitor) => $flutter_26.LogicalKeyboardKey.bracketRight,
-      'caret': (visitor) => $flutter_26.LogicalKeyboardKey.caret,
-      'underscore': (visitor) => $flutter_26.LogicalKeyboardKey.underscore,
-      'backquote': (visitor) => $flutter_26.LogicalKeyboardKey.backquote,
-      'keyA': (visitor) => $flutter_26.LogicalKeyboardKey.keyA,
-      'keyB': (visitor) => $flutter_26.LogicalKeyboardKey.keyB,
-      'keyC': (visitor) => $flutter_26.LogicalKeyboardKey.keyC,
-      'keyD': (visitor) => $flutter_26.LogicalKeyboardKey.keyD,
-      'keyE': (visitor) => $flutter_26.LogicalKeyboardKey.keyE,
-      'keyF': (visitor) => $flutter_26.LogicalKeyboardKey.keyF,
-      'keyG': (visitor) => $flutter_26.LogicalKeyboardKey.keyG,
-      'keyH': (visitor) => $flutter_26.LogicalKeyboardKey.keyH,
-      'keyI': (visitor) => $flutter_26.LogicalKeyboardKey.keyI,
-      'keyJ': (visitor) => $flutter_26.LogicalKeyboardKey.keyJ,
-      'keyK': (visitor) => $flutter_26.LogicalKeyboardKey.keyK,
-      'keyL': (visitor) => $flutter_26.LogicalKeyboardKey.keyL,
-      'keyM': (visitor) => $flutter_26.LogicalKeyboardKey.keyM,
-      'keyN': (visitor) => $flutter_26.LogicalKeyboardKey.keyN,
-      'keyO': (visitor) => $flutter_26.LogicalKeyboardKey.keyO,
-      'keyP': (visitor) => $flutter_26.LogicalKeyboardKey.keyP,
-      'keyQ': (visitor) => $flutter_26.LogicalKeyboardKey.keyQ,
-      'keyR': (visitor) => $flutter_26.LogicalKeyboardKey.keyR,
-      'keyS': (visitor) => $flutter_26.LogicalKeyboardKey.keyS,
-      'keyT': (visitor) => $flutter_26.LogicalKeyboardKey.keyT,
-      'keyU': (visitor) => $flutter_26.LogicalKeyboardKey.keyU,
-      'keyV': (visitor) => $flutter_26.LogicalKeyboardKey.keyV,
-      'keyW': (visitor) => $flutter_26.LogicalKeyboardKey.keyW,
-      'keyX': (visitor) => $flutter_26.LogicalKeyboardKey.keyX,
-      'keyY': (visitor) => $flutter_26.LogicalKeyboardKey.keyY,
-      'keyZ': (visitor) => $flutter_26.LogicalKeyboardKey.keyZ,
-      'braceLeft': (visitor) => $flutter_26.LogicalKeyboardKey.braceLeft,
-      'bar': (visitor) => $flutter_26.LogicalKeyboardKey.bar,
-      'braceRight': (visitor) => $flutter_26.LogicalKeyboardKey.braceRight,
-      'tilde': (visitor) => $flutter_26.LogicalKeyboardKey.tilde,
-      'unidentified': (visitor) => $flutter_26.LogicalKeyboardKey.unidentified,
-      'backspace': (visitor) => $flutter_26.LogicalKeyboardKey.backspace,
-      'tab': (visitor) => $flutter_26.LogicalKeyboardKey.tab,
-      'enter': (visitor) => $flutter_26.LogicalKeyboardKey.enter,
-      'escape': (visitor) => $flutter_26.LogicalKeyboardKey.escape,
-      'delete': (visitor) => $flutter_26.LogicalKeyboardKey.delete,
-      'accel': (visitor) => $flutter_26.LogicalKeyboardKey.accel,
-      'altGraph': (visitor) => $flutter_26.LogicalKeyboardKey.altGraph,
-      'capsLock': (visitor) => $flutter_26.LogicalKeyboardKey.capsLock,
-      'fn': (visitor) => $flutter_26.LogicalKeyboardKey.fn,
-      'fnLock': (visitor) => $flutter_26.LogicalKeyboardKey.fnLock,
-      'hyper': (visitor) => $flutter_26.LogicalKeyboardKey.hyper,
-      'numLock': (visitor) => $flutter_26.LogicalKeyboardKey.numLock,
-      'scrollLock': (visitor) => $flutter_26.LogicalKeyboardKey.scrollLock,
-      'superKey': (visitor) => $flutter_26.LogicalKeyboardKey.superKey,
-      'symbol': (visitor) => $flutter_26.LogicalKeyboardKey.symbol,
-      'symbolLock': (visitor) => $flutter_26.LogicalKeyboardKey.symbolLock,
-      'shiftLevel5': (visitor) => $flutter_26.LogicalKeyboardKey.shiftLevel5,
-      'arrowDown': (visitor) => $flutter_26.LogicalKeyboardKey.arrowDown,
-      'arrowLeft': (visitor) => $flutter_26.LogicalKeyboardKey.arrowLeft,
-      'arrowRight': (visitor) => $flutter_26.LogicalKeyboardKey.arrowRight,
-      'arrowUp': (visitor) => $flutter_26.LogicalKeyboardKey.arrowUp,
-      'end': (visitor) => $flutter_26.LogicalKeyboardKey.end,
-      'home': (visitor) => $flutter_26.LogicalKeyboardKey.home,
-      'pageDown': (visitor) => $flutter_26.LogicalKeyboardKey.pageDown,
-      'pageUp': (visitor) => $flutter_26.LogicalKeyboardKey.pageUp,
-      'clear': (visitor) => $flutter_26.LogicalKeyboardKey.clear,
-      'copy': (visitor) => $flutter_26.LogicalKeyboardKey.copy,
-      'crSel': (visitor) => $flutter_26.LogicalKeyboardKey.crSel,
-      'cut': (visitor) => $flutter_26.LogicalKeyboardKey.cut,
-      'eraseEof': (visitor) => $flutter_26.LogicalKeyboardKey.eraseEof,
-      'exSel': (visitor) => $flutter_26.LogicalKeyboardKey.exSel,
-      'insert': (visitor) => $flutter_26.LogicalKeyboardKey.insert,
-      'paste': (visitor) => $flutter_26.LogicalKeyboardKey.paste,
-      'redo': (visitor) => $flutter_26.LogicalKeyboardKey.redo,
-      'undo': (visitor) => $flutter_26.LogicalKeyboardKey.undo,
-      'accept': (visitor) => $flutter_26.LogicalKeyboardKey.accept,
-      'again': (visitor) => $flutter_26.LogicalKeyboardKey.again,
-      'attn': (visitor) => $flutter_26.LogicalKeyboardKey.attn,
-      'cancel': (visitor) => $flutter_26.LogicalKeyboardKey.cancel,
-      'contextMenu': (visitor) => $flutter_26.LogicalKeyboardKey.contextMenu,
-      'execute': (visitor) => $flutter_26.LogicalKeyboardKey.execute,
-      'find': (visitor) => $flutter_26.LogicalKeyboardKey.find,
-      'help': (visitor) => $flutter_26.LogicalKeyboardKey.help,
-      'pause': (visitor) => $flutter_26.LogicalKeyboardKey.pause,
-      'play': (visitor) => $flutter_26.LogicalKeyboardKey.play,
-      'props': (visitor) => $flutter_26.LogicalKeyboardKey.props,
-      'select': (visitor) => $flutter_26.LogicalKeyboardKey.select,
-      'zoomIn': (visitor) => $flutter_26.LogicalKeyboardKey.zoomIn,
-      'zoomOut': (visitor) => $flutter_26.LogicalKeyboardKey.zoomOut,
-      'brightnessDown': (visitor) => $flutter_26.LogicalKeyboardKey.brightnessDown,
-      'brightnessUp': (visitor) => $flutter_26.LogicalKeyboardKey.brightnessUp,
-      'camera': (visitor) => $flutter_26.LogicalKeyboardKey.camera,
-      'eject': (visitor) => $flutter_26.LogicalKeyboardKey.eject,
-      'logOff': (visitor) => $flutter_26.LogicalKeyboardKey.logOff,
-      'power': (visitor) => $flutter_26.LogicalKeyboardKey.power,
-      'powerOff': (visitor) => $flutter_26.LogicalKeyboardKey.powerOff,
-      'printScreen': (visitor) => $flutter_26.LogicalKeyboardKey.printScreen,
-      'hibernate': (visitor) => $flutter_26.LogicalKeyboardKey.hibernate,
-      'standby': (visitor) => $flutter_26.LogicalKeyboardKey.standby,
-      'wakeUp': (visitor) => $flutter_26.LogicalKeyboardKey.wakeUp,
-      'allCandidates': (visitor) => $flutter_26.LogicalKeyboardKey.allCandidates,
-      'alphanumeric': (visitor) => $flutter_26.LogicalKeyboardKey.alphanumeric,
-      'codeInput': (visitor) => $flutter_26.LogicalKeyboardKey.codeInput,
-      'compose': (visitor) => $flutter_26.LogicalKeyboardKey.compose,
-      'convert': (visitor) => $flutter_26.LogicalKeyboardKey.convert,
-      'finalMode': (visitor) => $flutter_26.LogicalKeyboardKey.finalMode,
-      'groupFirst': (visitor) => $flutter_26.LogicalKeyboardKey.groupFirst,
-      'groupLast': (visitor) => $flutter_26.LogicalKeyboardKey.groupLast,
-      'groupNext': (visitor) => $flutter_26.LogicalKeyboardKey.groupNext,
-      'groupPrevious': (visitor) => $flutter_26.LogicalKeyboardKey.groupPrevious,
-      'modeChange': (visitor) => $flutter_26.LogicalKeyboardKey.modeChange,
-      'nextCandidate': (visitor) => $flutter_26.LogicalKeyboardKey.nextCandidate,
-      'nonConvert': (visitor) => $flutter_26.LogicalKeyboardKey.nonConvert,
-      'previousCandidate': (visitor) => $flutter_26.LogicalKeyboardKey.previousCandidate,
-      'process': (visitor) => $flutter_26.LogicalKeyboardKey.process,
-      'singleCandidate': (visitor) => $flutter_26.LogicalKeyboardKey.singleCandidate,
-      'hangulMode': (visitor) => $flutter_26.LogicalKeyboardKey.hangulMode,
-      'hanjaMode': (visitor) => $flutter_26.LogicalKeyboardKey.hanjaMode,
-      'junjaMode': (visitor) => $flutter_26.LogicalKeyboardKey.junjaMode,
-      'eisu': (visitor) => $flutter_26.LogicalKeyboardKey.eisu,
-      'hankaku': (visitor) => $flutter_26.LogicalKeyboardKey.hankaku,
-      'hiragana': (visitor) => $flutter_26.LogicalKeyboardKey.hiragana,
-      'hiraganaKatakana': (visitor) => $flutter_26.LogicalKeyboardKey.hiraganaKatakana,
-      'kanaMode': (visitor) => $flutter_26.LogicalKeyboardKey.kanaMode,
-      'kanjiMode': (visitor) => $flutter_26.LogicalKeyboardKey.kanjiMode,
-      'katakana': (visitor) => $flutter_26.LogicalKeyboardKey.katakana,
-      'romaji': (visitor) => $flutter_26.LogicalKeyboardKey.romaji,
-      'zenkaku': (visitor) => $flutter_26.LogicalKeyboardKey.zenkaku,
-      'zenkakuHankaku': (visitor) => $flutter_26.LogicalKeyboardKey.zenkakuHankaku,
-      'f1': (visitor) => $flutter_26.LogicalKeyboardKey.f1,
-      'f2': (visitor) => $flutter_26.LogicalKeyboardKey.f2,
-      'f3': (visitor) => $flutter_26.LogicalKeyboardKey.f3,
-      'f4': (visitor) => $flutter_26.LogicalKeyboardKey.f4,
-      'f5': (visitor) => $flutter_26.LogicalKeyboardKey.f5,
-      'f6': (visitor) => $flutter_26.LogicalKeyboardKey.f6,
-      'f7': (visitor) => $flutter_26.LogicalKeyboardKey.f7,
-      'f8': (visitor) => $flutter_26.LogicalKeyboardKey.f8,
-      'f9': (visitor) => $flutter_26.LogicalKeyboardKey.f9,
-      'f10': (visitor) => $flutter_26.LogicalKeyboardKey.f10,
-      'f11': (visitor) => $flutter_26.LogicalKeyboardKey.f11,
-      'f12': (visitor) => $flutter_26.LogicalKeyboardKey.f12,
-      'f13': (visitor) => $flutter_26.LogicalKeyboardKey.f13,
-      'f14': (visitor) => $flutter_26.LogicalKeyboardKey.f14,
-      'f15': (visitor) => $flutter_26.LogicalKeyboardKey.f15,
-      'f16': (visitor) => $flutter_26.LogicalKeyboardKey.f16,
-      'f17': (visitor) => $flutter_26.LogicalKeyboardKey.f17,
-      'f18': (visitor) => $flutter_26.LogicalKeyboardKey.f18,
-      'f19': (visitor) => $flutter_26.LogicalKeyboardKey.f19,
-      'f20': (visitor) => $flutter_26.LogicalKeyboardKey.f20,
-      'f21': (visitor) => $flutter_26.LogicalKeyboardKey.f21,
-      'f22': (visitor) => $flutter_26.LogicalKeyboardKey.f22,
-      'f23': (visitor) => $flutter_26.LogicalKeyboardKey.f23,
-      'f24': (visitor) => $flutter_26.LogicalKeyboardKey.f24,
-      'soft1': (visitor) => $flutter_26.LogicalKeyboardKey.soft1,
-      'soft2': (visitor) => $flutter_26.LogicalKeyboardKey.soft2,
-      'soft3': (visitor) => $flutter_26.LogicalKeyboardKey.soft3,
-      'soft4': (visitor) => $flutter_26.LogicalKeyboardKey.soft4,
-      'soft5': (visitor) => $flutter_26.LogicalKeyboardKey.soft5,
-      'soft6': (visitor) => $flutter_26.LogicalKeyboardKey.soft6,
-      'soft7': (visitor) => $flutter_26.LogicalKeyboardKey.soft7,
-      'soft8': (visitor) => $flutter_26.LogicalKeyboardKey.soft8,
-      'close': (visitor) => $flutter_26.LogicalKeyboardKey.close,
-      'mailForward': (visitor) => $flutter_26.LogicalKeyboardKey.mailForward,
-      'mailReply': (visitor) => $flutter_26.LogicalKeyboardKey.mailReply,
-      'mailSend': (visitor) => $flutter_26.LogicalKeyboardKey.mailSend,
-      'mediaPlayPause': (visitor) => $flutter_26.LogicalKeyboardKey.mediaPlayPause,
-      'mediaStop': (visitor) => $flutter_26.LogicalKeyboardKey.mediaStop,
-      'mediaTrackNext': (visitor) => $flutter_26.LogicalKeyboardKey.mediaTrackNext,
-      'mediaTrackPrevious': (visitor) => $flutter_26.LogicalKeyboardKey.mediaTrackPrevious,
-      'newKey': (visitor) => $flutter_26.LogicalKeyboardKey.newKey,
-      'open': (visitor) => $flutter_26.LogicalKeyboardKey.open,
-      'print': (visitor) => $flutter_26.LogicalKeyboardKey.print,
-      'save': (visitor) => $flutter_26.LogicalKeyboardKey.save,
-      'spellCheck': (visitor) => $flutter_26.LogicalKeyboardKey.spellCheck,
-      'audioVolumeDown': (visitor) => $flutter_26.LogicalKeyboardKey.audioVolumeDown,
-      'audioVolumeUp': (visitor) => $flutter_26.LogicalKeyboardKey.audioVolumeUp,
-      'audioVolumeMute': (visitor) => $flutter_26.LogicalKeyboardKey.audioVolumeMute,
-      'launchApplication2': (visitor) => $flutter_26.LogicalKeyboardKey.launchApplication2,
-      'launchCalendar': (visitor) => $flutter_26.LogicalKeyboardKey.launchCalendar,
-      'launchMail': (visitor) => $flutter_26.LogicalKeyboardKey.launchMail,
-      'launchMediaPlayer': (visitor) => $flutter_26.LogicalKeyboardKey.launchMediaPlayer,
-      'launchMusicPlayer': (visitor) => $flutter_26.LogicalKeyboardKey.launchMusicPlayer,
-      'launchApplication1': (visitor) => $flutter_26.LogicalKeyboardKey.launchApplication1,
-      'launchScreenSaver': (visitor) => $flutter_26.LogicalKeyboardKey.launchScreenSaver,
-      'launchSpreadsheet': (visitor) => $flutter_26.LogicalKeyboardKey.launchSpreadsheet,
-      'launchWebBrowser': (visitor) => $flutter_26.LogicalKeyboardKey.launchWebBrowser,
-      'launchWebCam': (visitor) => $flutter_26.LogicalKeyboardKey.launchWebCam,
-      'launchWordProcessor': (visitor) => $flutter_26.LogicalKeyboardKey.launchWordProcessor,
-      'launchContacts': (visitor) => $flutter_26.LogicalKeyboardKey.launchContacts,
-      'launchPhone': (visitor) => $flutter_26.LogicalKeyboardKey.launchPhone,
-      'launchAssistant': (visitor) => $flutter_26.LogicalKeyboardKey.launchAssistant,
-      'launchControlPanel': (visitor) => $flutter_26.LogicalKeyboardKey.launchControlPanel,
-      'browserBack': (visitor) => $flutter_26.LogicalKeyboardKey.browserBack,
-      'browserFavorites': (visitor) => $flutter_26.LogicalKeyboardKey.browserFavorites,
-      'browserForward': (visitor) => $flutter_26.LogicalKeyboardKey.browserForward,
-      'browserHome': (visitor) => $flutter_26.LogicalKeyboardKey.browserHome,
-      'browserRefresh': (visitor) => $flutter_26.LogicalKeyboardKey.browserRefresh,
-      'browserSearch': (visitor) => $flutter_26.LogicalKeyboardKey.browserSearch,
-      'browserStop': (visitor) => $flutter_26.LogicalKeyboardKey.browserStop,
-      'audioBalanceLeft': (visitor) => $flutter_26.LogicalKeyboardKey.audioBalanceLeft,
-      'audioBalanceRight': (visitor) => $flutter_26.LogicalKeyboardKey.audioBalanceRight,
-      'audioBassBoostDown': (visitor) => $flutter_26.LogicalKeyboardKey.audioBassBoostDown,
-      'audioBassBoostUp': (visitor) => $flutter_26.LogicalKeyboardKey.audioBassBoostUp,
-      'audioFaderFront': (visitor) => $flutter_26.LogicalKeyboardKey.audioFaderFront,
-      'audioFaderRear': (visitor) => $flutter_26.LogicalKeyboardKey.audioFaderRear,
-      'audioSurroundModeNext': (visitor) => $flutter_26.LogicalKeyboardKey.audioSurroundModeNext,
-      'avrInput': (visitor) => $flutter_26.LogicalKeyboardKey.avrInput,
-      'avrPower': (visitor) => $flutter_26.LogicalKeyboardKey.avrPower,
-      'channelDown': (visitor) => $flutter_26.LogicalKeyboardKey.channelDown,
-      'channelUp': (visitor) => $flutter_26.LogicalKeyboardKey.channelUp,
-      'colorF0Red': (visitor) => $flutter_26.LogicalKeyboardKey.colorF0Red,
-      'colorF1Green': (visitor) => $flutter_26.LogicalKeyboardKey.colorF1Green,
-      'colorF2Yellow': (visitor) => $flutter_26.LogicalKeyboardKey.colorF2Yellow,
-      'colorF3Blue': (visitor) => $flutter_26.LogicalKeyboardKey.colorF3Blue,
-      'colorF4Grey': (visitor) => $flutter_26.LogicalKeyboardKey.colorF4Grey,
-      'colorF5Brown': (visitor) => $flutter_26.LogicalKeyboardKey.colorF5Brown,
-      'closedCaptionToggle': (visitor) => $flutter_26.LogicalKeyboardKey.closedCaptionToggle,
-      'dimmer': (visitor) => $flutter_26.LogicalKeyboardKey.dimmer,
-      'displaySwap': (visitor) => $flutter_26.LogicalKeyboardKey.displaySwap,
-      'exit': (visitor) => $flutter_26.LogicalKeyboardKey.exit,
-      'favoriteClear0': (visitor) => $flutter_26.LogicalKeyboardKey.favoriteClear0,
-      'favoriteClear1': (visitor) => $flutter_26.LogicalKeyboardKey.favoriteClear1,
-      'favoriteClear2': (visitor) => $flutter_26.LogicalKeyboardKey.favoriteClear2,
-      'favoriteClear3': (visitor) => $flutter_26.LogicalKeyboardKey.favoriteClear3,
-      'favoriteRecall0': (visitor) => $flutter_26.LogicalKeyboardKey.favoriteRecall0,
-      'favoriteRecall1': (visitor) => $flutter_26.LogicalKeyboardKey.favoriteRecall1,
-      'favoriteRecall2': (visitor) => $flutter_26.LogicalKeyboardKey.favoriteRecall2,
-      'favoriteRecall3': (visitor) => $flutter_26.LogicalKeyboardKey.favoriteRecall3,
-      'favoriteStore0': (visitor) => $flutter_26.LogicalKeyboardKey.favoriteStore0,
-      'favoriteStore1': (visitor) => $flutter_26.LogicalKeyboardKey.favoriteStore1,
-      'favoriteStore2': (visitor) => $flutter_26.LogicalKeyboardKey.favoriteStore2,
-      'favoriteStore3': (visitor) => $flutter_26.LogicalKeyboardKey.favoriteStore3,
-      'guide': (visitor) => $flutter_26.LogicalKeyboardKey.guide,
-      'guideNextDay': (visitor) => $flutter_26.LogicalKeyboardKey.guideNextDay,
-      'guidePreviousDay': (visitor) => $flutter_26.LogicalKeyboardKey.guidePreviousDay,
-      'info': (visitor) => $flutter_26.LogicalKeyboardKey.info,
-      'instantReplay': (visitor) => $flutter_26.LogicalKeyboardKey.instantReplay,
-      'link': (visitor) => $flutter_26.LogicalKeyboardKey.link,
-      'listProgram': (visitor) => $flutter_26.LogicalKeyboardKey.listProgram,
-      'liveContent': (visitor) => $flutter_26.LogicalKeyboardKey.liveContent,
-      'lock': (visitor) => $flutter_26.LogicalKeyboardKey.lock,
-      'mediaApps': (visitor) => $flutter_26.LogicalKeyboardKey.mediaApps,
-      'mediaFastForward': (visitor) => $flutter_26.LogicalKeyboardKey.mediaFastForward,
-      'mediaLast': (visitor) => $flutter_26.LogicalKeyboardKey.mediaLast,
-      'mediaPause': (visitor) => $flutter_26.LogicalKeyboardKey.mediaPause,
-      'mediaPlay': (visitor) => $flutter_26.LogicalKeyboardKey.mediaPlay,
-      'mediaRecord': (visitor) => $flutter_26.LogicalKeyboardKey.mediaRecord,
-      'mediaRewind': (visitor) => $flutter_26.LogicalKeyboardKey.mediaRewind,
-      'mediaSkip': (visitor) => $flutter_26.LogicalKeyboardKey.mediaSkip,
-      'nextFavoriteChannel': (visitor) => $flutter_26.LogicalKeyboardKey.nextFavoriteChannel,
-      'nextUserProfile': (visitor) => $flutter_26.LogicalKeyboardKey.nextUserProfile,
-      'onDemand': (visitor) => $flutter_26.LogicalKeyboardKey.onDemand,
-      'pInPDown': (visitor) => $flutter_26.LogicalKeyboardKey.pInPDown,
-      'pInPMove': (visitor) => $flutter_26.LogicalKeyboardKey.pInPMove,
-      'pInPToggle': (visitor) => $flutter_26.LogicalKeyboardKey.pInPToggle,
-      'pInPUp': (visitor) => $flutter_26.LogicalKeyboardKey.pInPUp,
-      'playSpeedDown': (visitor) => $flutter_26.LogicalKeyboardKey.playSpeedDown,
-      'playSpeedReset': (visitor) => $flutter_26.LogicalKeyboardKey.playSpeedReset,
-      'playSpeedUp': (visitor) => $flutter_26.LogicalKeyboardKey.playSpeedUp,
-      'randomToggle': (visitor) => $flutter_26.LogicalKeyboardKey.randomToggle,
-      'rcLowBattery': (visitor) => $flutter_26.LogicalKeyboardKey.rcLowBattery,
-      'recordSpeedNext': (visitor) => $flutter_26.LogicalKeyboardKey.recordSpeedNext,
-      'rfBypass': (visitor) => $flutter_26.LogicalKeyboardKey.rfBypass,
-      'scanChannelsToggle': (visitor) => $flutter_26.LogicalKeyboardKey.scanChannelsToggle,
-      'screenModeNext': (visitor) => $flutter_26.LogicalKeyboardKey.screenModeNext,
-      'settings': (visitor) => $flutter_26.LogicalKeyboardKey.settings,
-      'splitScreenToggle': (visitor) => $flutter_26.LogicalKeyboardKey.splitScreenToggle,
-      'stbInput': (visitor) => $flutter_26.LogicalKeyboardKey.stbInput,
-      'stbPower': (visitor) => $flutter_26.LogicalKeyboardKey.stbPower,
-      'subtitle': (visitor) => $flutter_26.LogicalKeyboardKey.subtitle,
-      'teletext': (visitor) => $flutter_26.LogicalKeyboardKey.teletext,
-      'tv': (visitor) => $flutter_26.LogicalKeyboardKey.tv,
-      'tvInput': (visitor) => $flutter_26.LogicalKeyboardKey.tvInput,
-      'tvPower': (visitor) => $flutter_26.LogicalKeyboardKey.tvPower,
-      'videoModeNext': (visitor) => $flutter_26.LogicalKeyboardKey.videoModeNext,
-      'wink': (visitor) => $flutter_26.LogicalKeyboardKey.wink,
-      'zoomToggle': (visitor) => $flutter_26.LogicalKeyboardKey.zoomToggle,
-      'dvr': (visitor) => $flutter_26.LogicalKeyboardKey.dvr,
-      'mediaAudioTrack': (visitor) => $flutter_26.LogicalKeyboardKey.mediaAudioTrack,
-      'mediaSkipBackward': (visitor) => $flutter_26.LogicalKeyboardKey.mediaSkipBackward,
-      'mediaSkipForward': (visitor) => $flutter_26.LogicalKeyboardKey.mediaSkipForward,
-      'mediaStepBackward': (visitor) => $flutter_26.LogicalKeyboardKey.mediaStepBackward,
-      'mediaStepForward': (visitor) => $flutter_26.LogicalKeyboardKey.mediaStepForward,
-      'mediaTopMenu': (visitor) => $flutter_26.LogicalKeyboardKey.mediaTopMenu,
-      'navigateIn': (visitor) => $flutter_26.LogicalKeyboardKey.navigateIn,
-      'navigateNext': (visitor) => $flutter_26.LogicalKeyboardKey.navigateNext,
-      'navigateOut': (visitor) => $flutter_26.LogicalKeyboardKey.navigateOut,
-      'navigatePrevious': (visitor) => $flutter_26.LogicalKeyboardKey.navigatePrevious,
-      'pairing': (visitor) => $flutter_26.LogicalKeyboardKey.pairing,
-      'mediaClose': (visitor) => $flutter_26.LogicalKeyboardKey.mediaClose,
-      'audioBassBoostToggle': (visitor) => $flutter_26.LogicalKeyboardKey.audioBassBoostToggle,
-      'audioTrebleDown': (visitor) => $flutter_26.LogicalKeyboardKey.audioTrebleDown,
-      'audioTrebleUp': (visitor) => $flutter_26.LogicalKeyboardKey.audioTrebleUp,
-      'microphoneToggle': (visitor) => $flutter_26.LogicalKeyboardKey.microphoneToggle,
-      'microphoneVolumeDown': (visitor) => $flutter_26.LogicalKeyboardKey.microphoneVolumeDown,
-      'microphoneVolumeUp': (visitor) => $flutter_26.LogicalKeyboardKey.microphoneVolumeUp,
-      'microphoneVolumeMute': (visitor) => $flutter_26.LogicalKeyboardKey.microphoneVolumeMute,
-      'speechCorrectionList': (visitor) => $flutter_26.LogicalKeyboardKey.speechCorrectionList,
-      'speechInputToggle': (visitor) => $flutter_26.LogicalKeyboardKey.speechInputToggle,
-      'appSwitch': (visitor) => $flutter_26.LogicalKeyboardKey.appSwitch,
-      'call': (visitor) => $flutter_26.LogicalKeyboardKey.call,
-      'cameraFocus': (visitor) => $flutter_26.LogicalKeyboardKey.cameraFocus,
-      'endCall': (visitor) => $flutter_26.LogicalKeyboardKey.endCall,
-      'goBack': (visitor) => $flutter_26.LogicalKeyboardKey.goBack,
-      'goHome': (visitor) => $flutter_26.LogicalKeyboardKey.goHome,
-      'headsetHook': (visitor) => $flutter_26.LogicalKeyboardKey.headsetHook,
-      'lastNumberRedial': (visitor) => $flutter_26.LogicalKeyboardKey.lastNumberRedial,
-      'notification': (visitor) => $flutter_26.LogicalKeyboardKey.notification,
-      'mannerMode': (visitor) => $flutter_26.LogicalKeyboardKey.mannerMode,
-      'voiceDial': (visitor) => $flutter_26.LogicalKeyboardKey.voiceDial,
-      'tv3DMode': (visitor) => $flutter_26.LogicalKeyboardKey.tv3DMode,
-      'tvAntennaCable': (visitor) => $flutter_26.LogicalKeyboardKey.tvAntennaCable,
-      'tvAudioDescription': (visitor) => $flutter_26.LogicalKeyboardKey.tvAudioDescription,
-      'tvAudioDescriptionMixDown': (visitor) => $flutter_26.LogicalKeyboardKey.tvAudioDescriptionMixDown,
-      'tvAudioDescriptionMixUp': (visitor) => $flutter_26.LogicalKeyboardKey.tvAudioDescriptionMixUp,
-      'tvContentsMenu': (visitor) => $flutter_26.LogicalKeyboardKey.tvContentsMenu,
-      'tvDataService': (visitor) => $flutter_26.LogicalKeyboardKey.tvDataService,
-      'tvInputComponent1': (visitor) => $flutter_26.LogicalKeyboardKey.tvInputComponent1,
-      'tvInputComponent2': (visitor) => $flutter_26.LogicalKeyboardKey.tvInputComponent2,
-      'tvInputComposite1': (visitor) => $flutter_26.LogicalKeyboardKey.tvInputComposite1,
-      'tvInputComposite2': (visitor) => $flutter_26.LogicalKeyboardKey.tvInputComposite2,
-      'tvInputHDMI1': (visitor) => $flutter_26.LogicalKeyboardKey.tvInputHDMI1,
-      'tvInputHDMI2': (visitor) => $flutter_26.LogicalKeyboardKey.tvInputHDMI2,
-      'tvInputHDMI3': (visitor) => $flutter_26.LogicalKeyboardKey.tvInputHDMI3,
-      'tvInputHDMI4': (visitor) => $flutter_26.LogicalKeyboardKey.tvInputHDMI4,
-      'tvInputVGA1': (visitor) => $flutter_26.LogicalKeyboardKey.tvInputVGA1,
-      'tvMediaContext': (visitor) => $flutter_26.LogicalKeyboardKey.tvMediaContext,
-      'tvNetwork': (visitor) => $flutter_26.LogicalKeyboardKey.tvNetwork,
-      'tvNumberEntry': (visitor) => $flutter_26.LogicalKeyboardKey.tvNumberEntry,
-      'tvRadioService': (visitor) => $flutter_26.LogicalKeyboardKey.tvRadioService,
-      'tvSatellite': (visitor) => $flutter_26.LogicalKeyboardKey.tvSatellite,
-      'tvSatelliteBS': (visitor) => $flutter_26.LogicalKeyboardKey.tvSatelliteBS,
-      'tvSatelliteCS': (visitor) => $flutter_26.LogicalKeyboardKey.tvSatelliteCS,
-      'tvSatelliteToggle': (visitor) => $flutter_26.LogicalKeyboardKey.tvSatelliteToggle,
-      'tvTerrestrialAnalog': (visitor) => $flutter_26.LogicalKeyboardKey.tvTerrestrialAnalog,
-      'tvTerrestrialDigital': (visitor) => $flutter_26.LogicalKeyboardKey.tvTerrestrialDigital,
-      'tvTimer': (visitor) => $flutter_26.LogicalKeyboardKey.tvTimer,
-      'key11': (visitor) => $flutter_26.LogicalKeyboardKey.key11,
-      'key12': (visitor) => $flutter_26.LogicalKeyboardKey.key12,
-      'suspend': (visitor) => $flutter_26.LogicalKeyboardKey.suspend,
-      'resume': (visitor) => $flutter_26.LogicalKeyboardKey.resume,
-      'sleep': (visitor) => $flutter_26.LogicalKeyboardKey.sleep,
-      'abort': (visitor) => $flutter_26.LogicalKeyboardKey.abort,
-      'lang1': (visitor) => $flutter_26.LogicalKeyboardKey.lang1,
-      'lang2': (visitor) => $flutter_26.LogicalKeyboardKey.lang2,
-      'lang3': (visitor) => $flutter_26.LogicalKeyboardKey.lang3,
-      'lang4': (visitor) => $flutter_26.LogicalKeyboardKey.lang4,
-      'lang5': (visitor) => $flutter_26.LogicalKeyboardKey.lang5,
-      'intlBackslash': (visitor) => $flutter_26.LogicalKeyboardKey.intlBackslash,
-      'intlRo': (visitor) => $flutter_26.LogicalKeyboardKey.intlRo,
-      'intlYen': (visitor) => $flutter_26.LogicalKeyboardKey.intlYen,
-      'controlLeft': (visitor) => $flutter_26.LogicalKeyboardKey.controlLeft,
-      'controlRight': (visitor) => $flutter_26.LogicalKeyboardKey.controlRight,
-      'shiftLeft': (visitor) => $flutter_26.LogicalKeyboardKey.shiftLeft,
-      'shiftRight': (visitor) => $flutter_26.LogicalKeyboardKey.shiftRight,
-      'altLeft': (visitor) => $flutter_26.LogicalKeyboardKey.altLeft,
-      'altRight': (visitor) => $flutter_26.LogicalKeyboardKey.altRight,
-      'metaLeft': (visitor) => $flutter_26.LogicalKeyboardKey.metaLeft,
-      'metaRight': (visitor) => $flutter_26.LogicalKeyboardKey.metaRight,
-      'control': (visitor) => $flutter_26.LogicalKeyboardKey.control,
-      'shift': (visitor) => $flutter_26.LogicalKeyboardKey.shift,
-      'alt': (visitor) => $flutter_26.LogicalKeyboardKey.alt,
-      'meta': (visitor) => $flutter_26.LogicalKeyboardKey.meta,
-      'numpadEnter': (visitor) => $flutter_26.LogicalKeyboardKey.numpadEnter,
-      'numpadParenLeft': (visitor) => $flutter_26.LogicalKeyboardKey.numpadParenLeft,
-      'numpadParenRight': (visitor) => $flutter_26.LogicalKeyboardKey.numpadParenRight,
-      'numpadMultiply': (visitor) => $flutter_26.LogicalKeyboardKey.numpadMultiply,
-      'numpadAdd': (visitor) => $flutter_26.LogicalKeyboardKey.numpadAdd,
-      'numpadComma': (visitor) => $flutter_26.LogicalKeyboardKey.numpadComma,
-      'numpadSubtract': (visitor) => $flutter_26.LogicalKeyboardKey.numpadSubtract,
-      'numpadDecimal': (visitor) => $flutter_26.LogicalKeyboardKey.numpadDecimal,
-      'numpadDivide': (visitor) => $flutter_26.LogicalKeyboardKey.numpadDivide,
-      'numpad0': (visitor) => $flutter_26.LogicalKeyboardKey.numpad0,
-      'numpad1': (visitor) => $flutter_26.LogicalKeyboardKey.numpad1,
-      'numpad2': (visitor) => $flutter_26.LogicalKeyboardKey.numpad2,
-      'numpad3': (visitor) => $flutter_26.LogicalKeyboardKey.numpad3,
-      'numpad4': (visitor) => $flutter_26.LogicalKeyboardKey.numpad4,
-      'numpad5': (visitor) => $flutter_26.LogicalKeyboardKey.numpad5,
-      'numpad6': (visitor) => $flutter_26.LogicalKeyboardKey.numpad6,
-      'numpad7': (visitor) => $flutter_26.LogicalKeyboardKey.numpad7,
-      'numpad8': (visitor) => $flutter_26.LogicalKeyboardKey.numpad8,
-      'numpad9': (visitor) => $flutter_26.LogicalKeyboardKey.numpad9,
-      'numpadEqual': (visitor) => $flutter_26.LogicalKeyboardKey.numpadEqual,
-      'gameButton1': (visitor) => $flutter_26.LogicalKeyboardKey.gameButton1,
-      'gameButton2': (visitor) => $flutter_26.LogicalKeyboardKey.gameButton2,
-      'gameButton3': (visitor) => $flutter_26.LogicalKeyboardKey.gameButton3,
-      'gameButton4': (visitor) => $flutter_26.LogicalKeyboardKey.gameButton4,
-      'gameButton5': (visitor) => $flutter_26.LogicalKeyboardKey.gameButton5,
-      'gameButton6': (visitor) => $flutter_26.LogicalKeyboardKey.gameButton6,
-      'gameButton7': (visitor) => $flutter_26.LogicalKeyboardKey.gameButton7,
-      'gameButton8': (visitor) => $flutter_26.LogicalKeyboardKey.gameButton8,
-      'gameButton9': (visitor) => $flutter_26.LogicalKeyboardKey.gameButton9,
-      'gameButton10': (visitor) => $flutter_26.LogicalKeyboardKey.gameButton10,
-      'gameButton11': (visitor) => $flutter_26.LogicalKeyboardKey.gameButton11,
-      'gameButton12': (visitor) => $flutter_26.LogicalKeyboardKey.gameButton12,
-      'gameButton13': (visitor) => $flutter_26.LogicalKeyboardKey.gameButton13,
-      'gameButton14': (visitor) => $flutter_26.LogicalKeyboardKey.gameButton14,
-      'gameButton15': (visitor) => $flutter_26.LogicalKeyboardKey.gameButton15,
-      'gameButton16': (visitor) => $flutter_26.LogicalKeyboardKey.gameButton16,
-      'gameButtonA': (visitor) => $flutter_26.LogicalKeyboardKey.gameButtonA,
-      'gameButtonB': (visitor) => $flutter_26.LogicalKeyboardKey.gameButtonB,
-      'gameButtonC': (visitor) => $flutter_26.LogicalKeyboardKey.gameButtonC,
-      'gameButtonLeft1': (visitor) => $flutter_26.LogicalKeyboardKey.gameButtonLeft1,
-      'gameButtonLeft2': (visitor) => $flutter_26.LogicalKeyboardKey.gameButtonLeft2,
-      'gameButtonMode': (visitor) => $flutter_26.LogicalKeyboardKey.gameButtonMode,
-      'gameButtonRight1': (visitor) => $flutter_26.LogicalKeyboardKey.gameButtonRight1,
-      'gameButtonRight2': (visitor) => $flutter_26.LogicalKeyboardKey.gameButtonRight2,
-      'gameButtonSelect': (visitor) => $flutter_26.LogicalKeyboardKey.gameButtonSelect,
-      'gameButtonStart': (visitor) => $flutter_26.LogicalKeyboardKey.gameButtonStart,
-      'gameButtonThumbLeft': (visitor) => $flutter_26.LogicalKeyboardKey.gameButtonThumbLeft,
-      'gameButtonThumbRight': (visitor) => $flutter_26.LogicalKeyboardKey.gameButtonThumbRight,
-      'gameButtonX': (visitor) => $flutter_26.LogicalKeyboardKey.gameButtonX,
-      'gameButtonY': (visitor) => $flutter_26.LogicalKeyboardKey.gameButtonY,
-      'gameButtonZ': (visitor) => $flutter_26.LogicalKeyboardKey.gameButtonZ,
-      'knownLogicalKeys': (visitor) => $flutter_26.LogicalKeyboardKey.knownLogicalKeys,
+      'valueMask': (visitor) => $flutter_25.LogicalKeyboardKey.valueMask,
+      'planeMask': (visitor) => $flutter_25.LogicalKeyboardKey.planeMask,
+      'unicodePlane': (visitor) => $flutter_25.LogicalKeyboardKey.unicodePlane,
+      'unprintablePlane': (visitor) => $flutter_25.LogicalKeyboardKey.unprintablePlane,
+      'flutterPlane': (visitor) => $flutter_25.LogicalKeyboardKey.flutterPlane,
+      'startOfPlatformPlanes': (visitor) => $flutter_25.LogicalKeyboardKey.startOfPlatformPlanes,
+      'androidPlane': (visitor) => $flutter_25.LogicalKeyboardKey.androidPlane,
+      'fuchsiaPlane': (visitor) => $flutter_25.LogicalKeyboardKey.fuchsiaPlane,
+      'iosPlane': (visitor) => $flutter_25.LogicalKeyboardKey.iosPlane,
+      'macosPlane': (visitor) => $flutter_25.LogicalKeyboardKey.macosPlane,
+      'gtkPlane': (visitor) => $flutter_25.LogicalKeyboardKey.gtkPlane,
+      'windowsPlane': (visitor) => $flutter_25.LogicalKeyboardKey.windowsPlane,
+      'webPlane': (visitor) => $flutter_25.LogicalKeyboardKey.webPlane,
+      'glfwPlane': (visitor) => $flutter_25.LogicalKeyboardKey.glfwPlane,
+      'space': (visitor) => $flutter_25.LogicalKeyboardKey.space,
+      'exclamation': (visitor) => $flutter_25.LogicalKeyboardKey.exclamation,
+      'quote': (visitor) => $flutter_25.LogicalKeyboardKey.quote,
+      'numberSign': (visitor) => $flutter_25.LogicalKeyboardKey.numberSign,
+      'dollar': (visitor) => $flutter_25.LogicalKeyboardKey.dollar,
+      'percent': (visitor) => $flutter_25.LogicalKeyboardKey.percent,
+      'ampersand': (visitor) => $flutter_25.LogicalKeyboardKey.ampersand,
+      'quoteSingle': (visitor) => $flutter_25.LogicalKeyboardKey.quoteSingle,
+      'parenthesisLeft': (visitor) => $flutter_25.LogicalKeyboardKey.parenthesisLeft,
+      'parenthesisRight': (visitor) => $flutter_25.LogicalKeyboardKey.parenthesisRight,
+      'asterisk': (visitor) => $flutter_25.LogicalKeyboardKey.asterisk,
+      'add': (visitor) => $flutter_25.LogicalKeyboardKey.add,
+      'comma': (visitor) => $flutter_25.LogicalKeyboardKey.comma,
+      'minus': (visitor) => $flutter_25.LogicalKeyboardKey.minus,
+      'period': (visitor) => $flutter_25.LogicalKeyboardKey.period,
+      'slash': (visitor) => $flutter_25.LogicalKeyboardKey.slash,
+      'digit0': (visitor) => $flutter_25.LogicalKeyboardKey.digit0,
+      'digit1': (visitor) => $flutter_25.LogicalKeyboardKey.digit1,
+      'digit2': (visitor) => $flutter_25.LogicalKeyboardKey.digit2,
+      'digit3': (visitor) => $flutter_25.LogicalKeyboardKey.digit3,
+      'digit4': (visitor) => $flutter_25.LogicalKeyboardKey.digit4,
+      'digit5': (visitor) => $flutter_25.LogicalKeyboardKey.digit5,
+      'digit6': (visitor) => $flutter_25.LogicalKeyboardKey.digit6,
+      'digit7': (visitor) => $flutter_25.LogicalKeyboardKey.digit7,
+      'digit8': (visitor) => $flutter_25.LogicalKeyboardKey.digit8,
+      'digit9': (visitor) => $flutter_25.LogicalKeyboardKey.digit9,
+      'colon': (visitor) => $flutter_25.LogicalKeyboardKey.colon,
+      'semicolon': (visitor) => $flutter_25.LogicalKeyboardKey.semicolon,
+      'less': (visitor) => $flutter_25.LogicalKeyboardKey.less,
+      'equal': (visitor) => $flutter_25.LogicalKeyboardKey.equal,
+      'greater': (visitor) => $flutter_25.LogicalKeyboardKey.greater,
+      'question': (visitor) => $flutter_25.LogicalKeyboardKey.question,
+      'at': (visitor) => $flutter_25.LogicalKeyboardKey.at,
+      'bracketLeft': (visitor) => $flutter_25.LogicalKeyboardKey.bracketLeft,
+      'backslash': (visitor) => $flutter_25.LogicalKeyboardKey.backslash,
+      'bracketRight': (visitor) => $flutter_25.LogicalKeyboardKey.bracketRight,
+      'caret': (visitor) => $flutter_25.LogicalKeyboardKey.caret,
+      'underscore': (visitor) => $flutter_25.LogicalKeyboardKey.underscore,
+      'backquote': (visitor) => $flutter_25.LogicalKeyboardKey.backquote,
+      'keyA': (visitor) => $flutter_25.LogicalKeyboardKey.keyA,
+      'keyB': (visitor) => $flutter_25.LogicalKeyboardKey.keyB,
+      'keyC': (visitor) => $flutter_25.LogicalKeyboardKey.keyC,
+      'keyD': (visitor) => $flutter_25.LogicalKeyboardKey.keyD,
+      'keyE': (visitor) => $flutter_25.LogicalKeyboardKey.keyE,
+      'keyF': (visitor) => $flutter_25.LogicalKeyboardKey.keyF,
+      'keyG': (visitor) => $flutter_25.LogicalKeyboardKey.keyG,
+      'keyH': (visitor) => $flutter_25.LogicalKeyboardKey.keyH,
+      'keyI': (visitor) => $flutter_25.LogicalKeyboardKey.keyI,
+      'keyJ': (visitor) => $flutter_25.LogicalKeyboardKey.keyJ,
+      'keyK': (visitor) => $flutter_25.LogicalKeyboardKey.keyK,
+      'keyL': (visitor) => $flutter_25.LogicalKeyboardKey.keyL,
+      'keyM': (visitor) => $flutter_25.LogicalKeyboardKey.keyM,
+      'keyN': (visitor) => $flutter_25.LogicalKeyboardKey.keyN,
+      'keyO': (visitor) => $flutter_25.LogicalKeyboardKey.keyO,
+      'keyP': (visitor) => $flutter_25.LogicalKeyboardKey.keyP,
+      'keyQ': (visitor) => $flutter_25.LogicalKeyboardKey.keyQ,
+      'keyR': (visitor) => $flutter_25.LogicalKeyboardKey.keyR,
+      'keyS': (visitor) => $flutter_25.LogicalKeyboardKey.keyS,
+      'keyT': (visitor) => $flutter_25.LogicalKeyboardKey.keyT,
+      'keyU': (visitor) => $flutter_25.LogicalKeyboardKey.keyU,
+      'keyV': (visitor) => $flutter_25.LogicalKeyboardKey.keyV,
+      'keyW': (visitor) => $flutter_25.LogicalKeyboardKey.keyW,
+      'keyX': (visitor) => $flutter_25.LogicalKeyboardKey.keyX,
+      'keyY': (visitor) => $flutter_25.LogicalKeyboardKey.keyY,
+      'keyZ': (visitor) => $flutter_25.LogicalKeyboardKey.keyZ,
+      'braceLeft': (visitor) => $flutter_25.LogicalKeyboardKey.braceLeft,
+      'bar': (visitor) => $flutter_25.LogicalKeyboardKey.bar,
+      'braceRight': (visitor) => $flutter_25.LogicalKeyboardKey.braceRight,
+      'tilde': (visitor) => $flutter_25.LogicalKeyboardKey.tilde,
+      'unidentified': (visitor) => $flutter_25.LogicalKeyboardKey.unidentified,
+      'backspace': (visitor) => $flutter_25.LogicalKeyboardKey.backspace,
+      'tab': (visitor) => $flutter_25.LogicalKeyboardKey.tab,
+      'enter': (visitor) => $flutter_25.LogicalKeyboardKey.enter,
+      'escape': (visitor) => $flutter_25.LogicalKeyboardKey.escape,
+      'delete': (visitor) => $flutter_25.LogicalKeyboardKey.delete,
+      'accel': (visitor) => $flutter_25.LogicalKeyboardKey.accel,
+      'altGraph': (visitor) => $flutter_25.LogicalKeyboardKey.altGraph,
+      'capsLock': (visitor) => $flutter_25.LogicalKeyboardKey.capsLock,
+      'fn': (visitor) => $flutter_25.LogicalKeyboardKey.fn,
+      'fnLock': (visitor) => $flutter_25.LogicalKeyboardKey.fnLock,
+      'hyper': (visitor) => $flutter_25.LogicalKeyboardKey.hyper,
+      'numLock': (visitor) => $flutter_25.LogicalKeyboardKey.numLock,
+      'scrollLock': (visitor) => $flutter_25.LogicalKeyboardKey.scrollLock,
+      'superKey': (visitor) => $flutter_25.LogicalKeyboardKey.superKey,
+      'symbol': (visitor) => $flutter_25.LogicalKeyboardKey.symbol,
+      'symbolLock': (visitor) => $flutter_25.LogicalKeyboardKey.symbolLock,
+      'shiftLevel5': (visitor) => $flutter_25.LogicalKeyboardKey.shiftLevel5,
+      'arrowDown': (visitor) => $flutter_25.LogicalKeyboardKey.arrowDown,
+      'arrowLeft': (visitor) => $flutter_25.LogicalKeyboardKey.arrowLeft,
+      'arrowRight': (visitor) => $flutter_25.LogicalKeyboardKey.arrowRight,
+      'arrowUp': (visitor) => $flutter_25.LogicalKeyboardKey.arrowUp,
+      'end': (visitor) => $flutter_25.LogicalKeyboardKey.end,
+      'home': (visitor) => $flutter_25.LogicalKeyboardKey.home,
+      'pageDown': (visitor) => $flutter_25.LogicalKeyboardKey.pageDown,
+      'pageUp': (visitor) => $flutter_25.LogicalKeyboardKey.pageUp,
+      'clear': (visitor) => $flutter_25.LogicalKeyboardKey.clear,
+      'copy': (visitor) => $flutter_25.LogicalKeyboardKey.copy,
+      'crSel': (visitor) => $flutter_25.LogicalKeyboardKey.crSel,
+      'cut': (visitor) => $flutter_25.LogicalKeyboardKey.cut,
+      'eraseEof': (visitor) => $flutter_25.LogicalKeyboardKey.eraseEof,
+      'exSel': (visitor) => $flutter_25.LogicalKeyboardKey.exSel,
+      'insert': (visitor) => $flutter_25.LogicalKeyboardKey.insert,
+      'paste': (visitor) => $flutter_25.LogicalKeyboardKey.paste,
+      'redo': (visitor) => $flutter_25.LogicalKeyboardKey.redo,
+      'undo': (visitor) => $flutter_25.LogicalKeyboardKey.undo,
+      'accept': (visitor) => $flutter_25.LogicalKeyboardKey.accept,
+      'again': (visitor) => $flutter_25.LogicalKeyboardKey.again,
+      'attn': (visitor) => $flutter_25.LogicalKeyboardKey.attn,
+      'cancel': (visitor) => $flutter_25.LogicalKeyboardKey.cancel,
+      'contextMenu': (visitor) => $flutter_25.LogicalKeyboardKey.contextMenu,
+      'execute': (visitor) => $flutter_25.LogicalKeyboardKey.execute,
+      'find': (visitor) => $flutter_25.LogicalKeyboardKey.find,
+      'help': (visitor) => $flutter_25.LogicalKeyboardKey.help,
+      'pause': (visitor) => $flutter_25.LogicalKeyboardKey.pause,
+      'play': (visitor) => $flutter_25.LogicalKeyboardKey.play,
+      'props': (visitor) => $flutter_25.LogicalKeyboardKey.props,
+      'select': (visitor) => $flutter_25.LogicalKeyboardKey.select,
+      'zoomIn': (visitor) => $flutter_25.LogicalKeyboardKey.zoomIn,
+      'zoomOut': (visitor) => $flutter_25.LogicalKeyboardKey.zoomOut,
+      'brightnessDown': (visitor) => $flutter_25.LogicalKeyboardKey.brightnessDown,
+      'brightnessUp': (visitor) => $flutter_25.LogicalKeyboardKey.brightnessUp,
+      'camera': (visitor) => $flutter_25.LogicalKeyboardKey.camera,
+      'eject': (visitor) => $flutter_25.LogicalKeyboardKey.eject,
+      'logOff': (visitor) => $flutter_25.LogicalKeyboardKey.logOff,
+      'power': (visitor) => $flutter_25.LogicalKeyboardKey.power,
+      'powerOff': (visitor) => $flutter_25.LogicalKeyboardKey.powerOff,
+      'printScreen': (visitor) => $flutter_25.LogicalKeyboardKey.printScreen,
+      'hibernate': (visitor) => $flutter_25.LogicalKeyboardKey.hibernate,
+      'standby': (visitor) => $flutter_25.LogicalKeyboardKey.standby,
+      'wakeUp': (visitor) => $flutter_25.LogicalKeyboardKey.wakeUp,
+      'allCandidates': (visitor) => $flutter_25.LogicalKeyboardKey.allCandidates,
+      'alphanumeric': (visitor) => $flutter_25.LogicalKeyboardKey.alphanumeric,
+      'codeInput': (visitor) => $flutter_25.LogicalKeyboardKey.codeInput,
+      'compose': (visitor) => $flutter_25.LogicalKeyboardKey.compose,
+      'convert': (visitor) => $flutter_25.LogicalKeyboardKey.convert,
+      'finalMode': (visitor) => $flutter_25.LogicalKeyboardKey.finalMode,
+      'groupFirst': (visitor) => $flutter_25.LogicalKeyboardKey.groupFirst,
+      'groupLast': (visitor) => $flutter_25.LogicalKeyboardKey.groupLast,
+      'groupNext': (visitor) => $flutter_25.LogicalKeyboardKey.groupNext,
+      'groupPrevious': (visitor) => $flutter_25.LogicalKeyboardKey.groupPrevious,
+      'modeChange': (visitor) => $flutter_25.LogicalKeyboardKey.modeChange,
+      'nextCandidate': (visitor) => $flutter_25.LogicalKeyboardKey.nextCandidate,
+      'nonConvert': (visitor) => $flutter_25.LogicalKeyboardKey.nonConvert,
+      'previousCandidate': (visitor) => $flutter_25.LogicalKeyboardKey.previousCandidate,
+      'process': (visitor) => $flutter_25.LogicalKeyboardKey.process,
+      'singleCandidate': (visitor) => $flutter_25.LogicalKeyboardKey.singleCandidate,
+      'hangulMode': (visitor) => $flutter_25.LogicalKeyboardKey.hangulMode,
+      'hanjaMode': (visitor) => $flutter_25.LogicalKeyboardKey.hanjaMode,
+      'junjaMode': (visitor) => $flutter_25.LogicalKeyboardKey.junjaMode,
+      'eisu': (visitor) => $flutter_25.LogicalKeyboardKey.eisu,
+      'hankaku': (visitor) => $flutter_25.LogicalKeyboardKey.hankaku,
+      'hiragana': (visitor) => $flutter_25.LogicalKeyboardKey.hiragana,
+      'hiraganaKatakana': (visitor) => $flutter_25.LogicalKeyboardKey.hiraganaKatakana,
+      'kanaMode': (visitor) => $flutter_25.LogicalKeyboardKey.kanaMode,
+      'kanjiMode': (visitor) => $flutter_25.LogicalKeyboardKey.kanjiMode,
+      'katakana': (visitor) => $flutter_25.LogicalKeyboardKey.katakana,
+      'romaji': (visitor) => $flutter_25.LogicalKeyboardKey.romaji,
+      'zenkaku': (visitor) => $flutter_25.LogicalKeyboardKey.zenkaku,
+      'zenkakuHankaku': (visitor) => $flutter_25.LogicalKeyboardKey.zenkakuHankaku,
+      'f1': (visitor) => $flutter_25.LogicalKeyboardKey.f1,
+      'f2': (visitor) => $flutter_25.LogicalKeyboardKey.f2,
+      'f3': (visitor) => $flutter_25.LogicalKeyboardKey.f3,
+      'f4': (visitor) => $flutter_25.LogicalKeyboardKey.f4,
+      'f5': (visitor) => $flutter_25.LogicalKeyboardKey.f5,
+      'f6': (visitor) => $flutter_25.LogicalKeyboardKey.f6,
+      'f7': (visitor) => $flutter_25.LogicalKeyboardKey.f7,
+      'f8': (visitor) => $flutter_25.LogicalKeyboardKey.f8,
+      'f9': (visitor) => $flutter_25.LogicalKeyboardKey.f9,
+      'f10': (visitor) => $flutter_25.LogicalKeyboardKey.f10,
+      'f11': (visitor) => $flutter_25.LogicalKeyboardKey.f11,
+      'f12': (visitor) => $flutter_25.LogicalKeyboardKey.f12,
+      'f13': (visitor) => $flutter_25.LogicalKeyboardKey.f13,
+      'f14': (visitor) => $flutter_25.LogicalKeyboardKey.f14,
+      'f15': (visitor) => $flutter_25.LogicalKeyboardKey.f15,
+      'f16': (visitor) => $flutter_25.LogicalKeyboardKey.f16,
+      'f17': (visitor) => $flutter_25.LogicalKeyboardKey.f17,
+      'f18': (visitor) => $flutter_25.LogicalKeyboardKey.f18,
+      'f19': (visitor) => $flutter_25.LogicalKeyboardKey.f19,
+      'f20': (visitor) => $flutter_25.LogicalKeyboardKey.f20,
+      'f21': (visitor) => $flutter_25.LogicalKeyboardKey.f21,
+      'f22': (visitor) => $flutter_25.LogicalKeyboardKey.f22,
+      'f23': (visitor) => $flutter_25.LogicalKeyboardKey.f23,
+      'f24': (visitor) => $flutter_25.LogicalKeyboardKey.f24,
+      'soft1': (visitor) => $flutter_25.LogicalKeyboardKey.soft1,
+      'soft2': (visitor) => $flutter_25.LogicalKeyboardKey.soft2,
+      'soft3': (visitor) => $flutter_25.LogicalKeyboardKey.soft3,
+      'soft4': (visitor) => $flutter_25.LogicalKeyboardKey.soft4,
+      'soft5': (visitor) => $flutter_25.LogicalKeyboardKey.soft5,
+      'soft6': (visitor) => $flutter_25.LogicalKeyboardKey.soft6,
+      'soft7': (visitor) => $flutter_25.LogicalKeyboardKey.soft7,
+      'soft8': (visitor) => $flutter_25.LogicalKeyboardKey.soft8,
+      'close': (visitor) => $flutter_25.LogicalKeyboardKey.close,
+      'mailForward': (visitor) => $flutter_25.LogicalKeyboardKey.mailForward,
+      'mailReply': (visitor) => $flutter_25.LogicalKeyboardKey.mailReply,
+      'mailSend': (visitor) => $flutter_25.LogicalKeyboardKey.mailSend,
+      'mediaPlayPause': (visitor) => $flutter_25.LogicalKeyboardKey.mediaPlayPause,
+      'mediaStop': (visitor) => $flutter_25.LogicalKeyboardKey.mediaStop,
+      'mediaTrackNext': (visitor) => $flutter_25.LogicalKeyboardKey.mediaTrackNext,
+      'mediaTrackPrevious': (visitor) => $flutter_25.LogicalKeyboardKey.mediaTrackPrevious,
+      'newKey': (visitor) => $flutter_25.LogicalKeyboardKey.newKey,
+      'open': (visitor) => $flutter_25.LogicalKeyboardKey.open,
+      'print': (visitor) => $flutter_25.LogicalKeyboardKey.print,
+      'save': (visitor) => $flutter_25.LogicalKeyboardKey.save,
+      'spellCheck': (visitor) => $flutter_25.LogicalKeyboardKey.spellCheck,
+      'audioVolumeDown': (visitor) => $flutter_25.LogicalKeyboardKey.audioVolumeDown,
+      'audioVolumeUp': (visitor) => $flutter_25.LogicalKeyboardKey.audioVolumeUp,
+      'audioVolumeMute': (visitor) => $flutter_25.LogicalKeyboardKey.audioVolumeMute,
+      'launchApplication2': (visitor) => $flutter_25.LogicalKeyboardKey.launchApplication2,
+      'launchCalendar': (visitor) => $flutter_25.LogicalKeyboardKey.launchCalendar,
+      'launchMail': (visitor) => $flutter_25.LogicalKeyboardKey.launchMail,
+      'launchMediaPlayer': (visitor) => $flutter_25.LogicalKeyboardKey.launchMediaPlayer,
+      'launchMusicPlayer': (visitor) => $flutter_25.LogicalKeyboardKey.launchMusicPlayer,
+      'launchApplication1': (visitor) => $flutter_25.LogicalKeyboardKey.launchApplication1,
+      'launchScreenSaver': (visitor) => $flutter_25.LogicalKeyboardKey.launchScreenSaver,
+      'launchSpreadsheet': (visitor) => $flutter_25.LogicalKeyboardKey.launchSpreadsheet,
+      'launchWebBrowser': (visitor) => $flutter_25.LogicalKeyboardKey.launchWebBrowser,
+      'launchWebCam': (visitor) => $flutter_25.LogicalKeyboardKey.launchWebCam,
+      'launchWordProcessor': (visitor) => $flutter_25.LogicalKeyboardKey.launchWordProcessor,
+      'launchContacts': (visitor) => $flutter_25.LogicalKeyboardKey.launchContacts,
+      'launchPhone': (visitor) => $flutter_25.LogicalKeyboardKey.launchPhone,
+      'launchAssistant': (visitor) => $flutter_25.LogicalKeyboardKey.launchAssistant,
+      'launchControlPanel': (visitor) => $flutter_25.LogicalKeyboardKey.launchControlPanel,
+      'browserBack': (visitor) => $flutter_25.LogicalKeyboardKey.browserBack,
+      'browserFavorites': (visitor) => $flutter_25.LogicalKeyboardKey.browserFavorites,
+      'browserForward': (visitor) => $flutter_25.LogicalKeyboardKey.browserForward,
+      'browserHome': (visitor) => $flutter_25.LogicalKeyboardKey.browserHome,
+      'browserRefresh': (visitor) => $flutter_25.LogicalKeyboardKey.browserRefresh,
+      'browserSearch': (visitor) => $flutter_25.LogicalKeyboardKey.browserSearch,
+      'browserStop': (visitor) => $flutter_25.LogicalKeyboardKey.browserStop,
+      'audioBalanceLeft': (visitor) => $flutter_25.LogicalKeyboardKey.audioBalanceLeft,
+      'audioBalanceRight': (visitor) => $flutter_25.LogicalKeyboardKey.audioBalanceRight,
+      'audioBassBoostDown': (visitor) => $flutter_25.LogicalKeyboardKey.audioBassBoostDown,
+      'audioBassBoostUp': (visitor) => $flutter_25.LogicalKeyboardKey.audioBassBoostUp,
+      'audioFaderFront': (visitor) => $flutter_25.LogicalKeyboardKey.audioFaderFront,
+      'audioFaderRear': (visitor) => $flutter_25.LogicalKeyboardKey.audioFaderRear,
+      'audioSurroundModeNext': (visitor) => $flutter_25.LogicalKeyboardKey.audioSurroundModeNext,
+      'avrInput': (visitor) => $flutter_25.LogicalKeyboardKey.avrInput,
+      'avrPower': (visitor) => $flutter_25.LogicalKeyboardKey.avrPower,
+      'channelDown': (visitor) => $flutter_25.LogicalKeyboardKey.channelDown,
+      'channelUp': (visitor) => $flutter_25.LogicalKeyboardKey.channelUp,
+      'colorF0Red': (visitor) => $flutter_25.LogicalKeyboardKey.colorF0Red,
+      'colorF1Green': (visitor) => $flutter_25.LogicalKeyboardKey.colorF1Green,
+      'colorF2Yellow': (visitor) => $flutter_25.LogicalKeyboardKey.colorF2Yellow,
+      'colorF3Blue': (visitor) => $flutter_25.LogicalKeyboardKey.colorF3Blue,
+      'colorF4Grey': (visitor) => $flutter_25.LogicalKeyboardKey.colorF4Grey,
+      'colorF5Brown': (visitor) => $flutter_25.LogicalKeyboardKey.colorF5Brown,
+      'closedCaptionToggle': (visitor) => $flutter_25.LogicalKeyboardKey.closedCaptionToggle,
+      'dimmer': (visitor) => $flutter_25.LogicalKeyboardKey.dimmer,
+      'displaySwap': (visitor) => $flutter_25.LogicalKeyboardKey.displaySwap,
+      'exit': (visitor) => $flutter_25.LogicalKeyboardKey.exit,
+      'favoriteClear0': (visitor) => $flutter_25.LogicalKeyboardKey.favoriteClear0,
+      'favoriteClear1': (visitor) => $flutter_25.LogicalKeyboardKey.favoriteClear1,
+      'favoriteClear2': (visitor) => $flutter_25.LogicalKeyboardKey.favoriteClear2,
+      'favoriteClear3': (visitor) => $flutter_25.LogicalKeyboardKey.favoriteClear3,
+      'favoriteRecall0': (visitor) => $flutter_25.LogicalKeyboardKey.favoriteRecall0,
+      'favoriteRecall1': (visitor) => $flutter_25.LogicalKeyboardKey.favoriteRecall1,
+      'favoriteRecall2': (visitor) => $flutter_25.LogicalKeyboardKey.favoriteRecall2,
+      'favoriteRecall3': (visitor) => $flutter_25.LogicalKeyboardKey.favoriteRecall3,
+      'favoriteStore0': (visitor) => $flutter_25.LogicalKeyboardKey.favoriteStore0,
+      'favoriteStore1': (visitor) => $flutter_25.LogicalKeyboardKey.favoriteStore1,
+      'favoriteStore2': (visitor) => $flutter_25.LogicalKeyboardKey.favoriteStore2,
+      'favoriteStore3': (visitor) => $flutter_25.LogicalKeyboardKey.favoriteStore3,
+      'guide': (visitor) => $flutter_25.LogicalKeyboardKey.guide,
+      'guideNextDay': (visitor) => $flutter_25.LogicalKeyboardKey.guideNextDay,
+      'guidePreviousDay': (visitor) => $flutter_25.LogicalKeyboardKey.guidePreviousDay,
+      'info': (visitor) => $flutter_25.LogicalKeyboardKey.info,
+      'instantReplay': (visitor) => $flutter_25.LogicalKeyboardKey.instantReplay,
+      'link': (visitor) => $flutter_25.LogicalKeyboardKey.link,
+      'listProgram': (visitor) => $flutter_25.LogicalKeyboardKey.listProgram,
+      'liveContent': (visitor) => $flutter_25.LogicalKeyboardKey.liveContent,
+      'lock': (visitor) => $flutter_25.LogicalKeyboardKey.lock,
+      'mediaApps': (visitor) => $flutter_25.LogicalKeyboardKey.mediaApps,
+      'mediaFastForward': (visitor) => $flutter_25.LogicalKeyboardKey.mediaFastForward,
+      'mediaLast': (visitor) => $flutter_25.LogicalKeyboardKey.mediaLast,
+      'mediaPause': (visitor) => $flutter_25.LogicalKeyboardKey.mediaPause,
+      'mediaPlay': (visitor) => $flutter_25.LogicalKeyboardKey.mediaPlay,
+      'mediaRecord': (visitor) => $flutter_25.LogicalKeyboardKey.mediaRecord,
+      'mediaRewind': (visitor) => $flutter_25.LogicalKeyboardKey.mediaRewind,
+      'mediaSkip': (visitor) => $flutter_25.LogicalKeyboardKey.mediaSkip,
+      'nextFavoriteChannel': (visitor) => $flutter_25.LogicalKeyboardKey.nextFavoriteChannel,
+      'nextUserProfile': (visitor) => $flutter_25.LogicalKeyboardKey.nextUserProfile,
+      'onDemand': (visitor) => $flutter_25.LogicalKeyboardKey.onDemand,
+      'pInPDown': (visitor) => $flutter_25.LogicalKeyboardKey.pInPDown,
+      'pInPMove': (visitor) => $flutter_25.LogicalKeyboardKey.pInPMove,
+      'pInPToggle': (visitor) => $flutter_25.LogicalKeyboardKey.pInPToggle,
+      'pInPUp': (visitor) => $flutter_25.LogicalKeyboardKey.pInPUp,
+      'playSpeedDown': (visitor) => $flutter_25.LogicalKeyboardKey.playSpeedDown,
+      'playSpeedReset': (visitor) => $flutter_25.LogicalKeyboardKey.playSpeedReset,
+      'playSpeedUp': (visitor) => $flutter_25.LogicalKeyboardKey.playSpeedUp,
+      'randomToggle': (visitor) => $flutter_25.LogicalKeyboardKey.randomToggle,
+      'rcLowBattery': (visitor) => $flutter_25.LogicalKeyboardKey.rcLowBattery,
+      'recordSpeedNext': (visitor) => $flutter_25.LogicalKeyboardKey.recordSpeedNext,
+      'rfBypass': (visitor) => $flutter_25.LogicalKeyboardKey.rfBypass,
+      'scanChannelsToggle': (visitor) => $flutter_25.LogicalKeyboardKey.scanChannelsToggle,
+      'screenModeNext': (visitor) => $flutter_25.LogicalKeyboardKey.screenModeNext,
+      'settings': (visitor) => $flutter_25.LogicalKeyboardKey.settings,
+      'splitScreenToggle': (visitor) => $flutter_25.LogicalKeyboardKey.splitScreenToggle,
+      'stbInput': (visitor) => $flutter_25.LogicalKeyboardKey.stbInput,
+      'stbPower': (visitor) => $flutter_25.LogicalKeyboardKey.stbPower,
+      'subtitle': (visitor) => $flutter_25.LogicalKeyboardKey.subtitle,
+      'teletext': (visitor) => $flutter_25.LogicalKeyboardKey.teletext,
+      'tv': (visitor) => $flutter_25.LogicalKeyboardKey.tv,
+      'tvInput': (visitor) => $flutter_25.LogicalKeyboardKey.tvInput,
+      'tvPower': (visitor) => $flutter_25.LogicalKeyboardKey.tvPower,
+      'videoModeNext': (visitor) => $flutter_25.LogicalKeyboardKey.videoModeNext,
+      'wink': (visitor) => $flutter_25.LogicalKeyboardKey.wink,
+      'zoomToggle': (visitor) => $flutter_25.LogicalKeyboardKey.zoomToggle,
+      'dvr': (visitor) => $flutter_25.LogicalKeyboardKey.dvr,
+      'mediaAudioTrack': (visitor) => $flutter_25.LogicalKeyboardKey.mediaAudioTrack,
+      'mediaSkipBackward': (visitor) => $flutter_25.LogicalKeyboardKey.mediaSkipBackward,
+      'mediaSkipForward': (visitor) => $flutter_25.LogicalKeyboardKey.mediaSkipForward,
+      'mediaStepBackward': (visitor) => $flutter_25.LogicalKeyboardKey.mediaStepBackward,
+      'mediaStepForward': (visitor) => $flutter_25.LogicalKeyboardKey.mediaStepForward,
+      'mediaTopMenu': (visitor) => $flutter_25.LogicalKeyboardKey.mediaTopMenu,
+      'navigateIn': (visitor) => $flutter_25.LogicalKeyboardKey.navigateIn,
+      'navigateNext': (visitor) => $flutter_25.LogicalKeyboardKey.navigateNext,
+      'navigateOut': (visitor) => $flutter_25.LogicalKeyboardKey.navigateOut,
+      'navigatePrevious': (visitor) => $flutter_25.LogicalKeyboardKey.navigatePrevious,
+      'pairing': (visitor) => $flutter_25.LogicalKeyboardKey.pairing,
+      'mediaClose': (visitor) => $flutter_25.LogicalKeyboardKey.mediaClose,
+      'audioBassBoostToggle': (visitor) => $flutter_25.LogicalKeyboardKey.audioBassBoostToggle,
+      'audioTrebleDown': (visitor) => $flutter_25.LogicalKeyboardKey.audioTrebleDown,
+      'audioTrebleUp': (visitor) => $flutter_25.LogicalKeyboardKey.audioTrebleUp,
+      'microphoneToggle': (visitor) => $flutter_25.LogicalKeyboardKey.microphoneToggle,
+      'microphoneVolumeDown': (visitor) => $flutter_25.LogicalKeyboardKey.microphoneVolumeDown,
+      'microphoneVolumeUp': (visitor) => $flutter_25.LogicalKeyboardKey.microphoneVolumeUp,
+      'microphoneVolumeMute': (visitor) => $flutter_25.LogicalKeyboardKey.microphoneVolumeMute,
+      'speechCorrectionList': (visitor) => $flutter_25.LogicalKeyboardKey.speechCorrectionList,
+      'speechInputToggle': (visitor) => $flutter_25.LogicalKeyboardKey.speechInputToggle,
+      'appSwitch': (visitor) => $flutter_25.LogicalKeyboardKey.appSwitch,
+      'call': (visitor) => $flutter_25.LogicalKeyboardKey.call,
+      'cameraFocus': (visitor) => $flutter_25.LogicalKeyboardKey.cameraFocus,
+      'endCall': (visitor) => $flutter_25.LogicalKeyboardKey.endCall,
+      'goBack': (visitor) => $flutter_25.LogicalKeyboardKey.goBack,
+      'goHome': (visitor) => $flutter_25.LogicalKeyboardKey.goHome,
+      'headsetHook': (visitor) => $flutter_25.LogicalKeyboardKey.headsetHook,
+      'lastNumberRedial': (visitor) => $flutter_25.LogicalKeyboardKey.lastNumberRedial,
+      'notification': (visitor) => $flutter_25.LogicalKeyboardKey.notification,
+      'mannerMode': (visitor) => $flutter_25.LogicalKeyboardKey.mannerMode,
+      'voiceDial': (visitor) => $flutter_25.LogicalKeyboardKey.voiceDial,
+      'tv3DMode': (visitor) => $flutter_25.LogicalKeyboardKey.tv3DMode,
+      'tvAntennaCable': (visitor) => $flutter_25.LogicalKeyboardKey.tvAntennaCable,
+      'tvAudioDescription': (visitor) => $flutter_25.LogicalKeyboardKey.tvAudioDescription,
+      'tvAudioDescriptionMixDown': (visitor) => $flutter_25.LogicalKeyboardKey.tvAudioDescriptionMixDown,
+      'tvAudioDescriptionMixUp': (visitor) => $flutter_25.LogicalKeyboardKey.tvAudioDescriptionMixUp,
+      'tvContentsMenu': (visitor) => $flutter_25.LogicalKeyboardKey.tvContentsMenu,
+      'tvDataService': (visitor) => $flutter_25.LogicalKeyboardKey.tvDataService,
+      'tvInputComponent1': (visitor) => $flutter_25.LogicalKeyboardKey.tvInputComponent1,
+      'tvInputComponent2': (visitor) => $flutter_25.LogicalKeyboardKey.tvInputComponent2,
+      'tvInputComposite1': (visitor) => $flutter_25.LogicalKeyboardKey.tvInputComposite1,
+      'tvInputComposite2': (visitor) => $flutter_25.LogicalKeyboardKey.tvInputComposite2,
+      'tvInputHDMI1': (visitor) => $flutter_25.LogicalKeyboardKey.tvInputHDMI1,
+      'tvInputHDMI2': (visitor) => $flutter_25.LogicalKeyboardKey.tvInputHDMI2,
+      'tvInputHDMI3': (visitor) => $flutter_25.LogicalKeyboardKey.tvInputHDMI3,
+      'tvInputHDMI4': (visitor) => $flutter_25.LogicalKeyboardKey.tvInputHDMI4,
+      'tvInputVGA1': (visitor) => $flutter_25.LogicalKeyboardKey.tvInputVGA1,
+      'tvMediaContext': (visitor) => $flutter_25.LogicalKeyboardKey.tvMediaContext,
+      'tvNetwork': (visitor) => $flutter_25.LogicalKeyboardKey.tvNetwork,
+      'tvNumberEntry': (visitor) => $flutter_25.LogicalKeyboardKey.tvNumberEntry,
+      'tvRadioService': (visitor) => $flutter_25.LogicalKeyboardKey.tvRadioService,
+      'tvSatellite': (visitor) => $flutter_25.LogicalKeyboardKey.tvSatellite,
+      'tvSatelliteBS': (visitor) => $flutter_25.LogicalKeyboardKey.tvSatelliteBS,
+      'tvSatelliteCS': (visitor) => $flutter_25.LogicalKeyboardKey.tvSatelliteCS,
+      'tvSatelliteToggle': (visitor) => $flutter_25.LogicalKeyboardKey.tvSatelliteToggle,
+      'tvTerrestrialAnalog': (visitor) => $flutter_25.LogicalKeyboardKey.tvTerrestrialAnalog,
+      'tvTerrestrialDigital': (visitor) => $flutter_25.LogicalKeyboardKey.tvTerrestrialDigital,
+      'tvTimer': (visitor) => $flutter_25.LogicalKeyboardKey.tvTimer,
+      'key11': (visitor) => $flutter_25.LogicalKeyboardKey.key11,
+      'key12': (visitor) => $flutter_25.LogicalKeyboardKey.key12,
+      'suspend': (visitor) => $flutter_25.LogicalKeyboardKey.suspend,
+      'resume': (visitor) => $flutter_25.LogicalKeyboardKey.resume,
+      'sleep': (visitor) => $flutter_25.LogicalKeyboardKey.sleep,
+      'abort': (visitor) => $flutter_25.LogicalKeyboardKey.abort,
+      'lang1': (visitor) => $flutter_25.LogicalKeyboardKey.lang1,
+      'lang2': (visitor) => $flutter_25.LogicalKeyboardKey.lang2,
+      'lang3': (visitor) => $flutter_25.LogicalKeyboardKey.lang3,
+      'lang4': (visitor) => $flutter_25.LogicalKeyboardKey.lang4,
+      'lang5': (visitor) => $flutter_25.LogicalKeyboardKey.lang5,
+      'intlBackslash': (visitor) => $flutter_25.LogicalKeyboardKey.intlBackslash,
+      'intlRo': (visitor) => $flutter_25.LogicalKeyboardKey.intlRo,
+      'intlYen': (visitor) => $flutter_25.LogicalKeyboardKey.intlYen,
+      'controlLeft': (visitor) => $flutter_25.LogicalKeyboardKey.controlLeft,
+      'controlRight': (visitor) => $flutter_25.LogicalKeyboardKey.controlRight,
+      'shiftLeft': (visitor) => $flutter_25.LogicalKeyboardKey.shiftLeft,
+      'shiftRight': (visitor) => $flutter_25.LogicalKeyboardKey.shiftRight,
+      'altLeft': (visitor) => $flutter_25.LogicalKeyboardKey.altLeft,
+      'altRight': (visitor) => $flutter_25.LogicalKeyboardKey.altRight,
+      'metaLeft': (visitor) => $flutter_25.LogicalKeyboardKey.metaLeft,
+      'metaRight': (visitor) => $flutter_25.LogicalKeyboardKey.metaRight,
+      'control': (visitor) => $flutter_25.LogicalKeyboardKey.control,
+      'shift': (visitor) => $flutter_25.LogicalKeyboardKey.shift,
+      'alt': (visitor) => $flutter_25.LogicalKeyboardKey.alt,
+      'meta': (visitor) => $flutter_25.LogicalKeyboardKey.meta,
+      'numpadEnter': (visitor) => $flutter_25.LogicalKeyboardKey.numpadEnter,
+      'numpadParenLeft': (visitor) => $flutter_25.LogicalKeyboardKey.numpadParenLeft,
+      'numpadParenRight': (visitor) => $flutter_25.LogicalKeyboardKey.numpadParenRight,
+      'numpadMultiply': (visitor) => $flutter_25.LogicalKeyboardKey.numpadMultiply,
+      'numpadAdd': (visitor) => $flutter_25.LogicalKeyboardKey.numpadAdd,
+      'numpadComma': (visitor) => $flutter_25.LogicalKeyboardKey.numpadComma,
+      'numpadSubtract': (visitor) => $flutter_25.LogicalKeyboardKey.numpadSubtract,
+      'numpadDecimal': (visitor) => $flutter_25.LogicalKeyboardKey.numpadDecimal,
+      'numpadDivide': (visitor) => $flutter_25.LogicalKeyboardKey.numpadDivide,
+      'numpad0': (visitor) => $flutter_25.LogicalKeyboardKey.numpad0,
+      'numpad1': (visitor) => $flutter_25.LogicalKeyboardKey.numpad1,
+      'numpad2': (visitor) => $flutter_25.LogicalKeyboardKey.numpad2,
+      'numpad3': (visitor) => $flutter_25.LogicalKeyboardKey.numpad3,
+      'numpad4': (visitor) => $flutter_25.LogicalKeyboardKey.numpad4,
+      'numpad5': (visitor) => $flutter_25.LogicalKeyboardKey.numpad5,
+      'numpad6': (visitor) => $flutter_25.LogicalKeyboardKey.numpad6,
+      'numpad7': (visitor) => $flutter_25.LogicalKeyboardKey.numpad7,
+      'numpad8': (visitor) => $flutter_25.LogicalKeyboardKey.numpad8,
+      'numpad9': (visitor) => $flutter_25.LogicalKeyboardKey.numpad9,
+      'numpadEqual': (visitor) => $flutter_25.LogicalKeyboardKey.numpadEqual,
+      'gameButton1': (visitor) => $flutter_25.LogicalKeyboardKey.gameButton1,
+      'gameButton2': (visitor) => $flutter_25.LogicalKeyboardKey.gameButton2,
+      'gameButton3': (visitor) => $flutter_25.LogicalKeyboardKey.gameButton3,
+      'gameButton4': (visitor) => $flutter_25.LogicalKeyboardKey.gameButton4,
+      'gameButton5': (visitor) => $flutter_25.LogicalKeyboardKey.gameButton5,
+      'gameButton6': (visitor) => $flutter_25.LogicalKeyboardKey.gameButton6,
+      'gameButton7': (visitor) => $flutter_25.LogicalKeyboardKey.gameButton7,
+      'gameButton8': (visitor) => $flutter_25.LogicalKeyboardKey.gameButton8,
+      'gameButton9': (visitor) => $flutter_25.LogicalKeyboardKey.gameButton9,
+      'gameButton10': (visitor) => $flutter_25.LogicalKeyboardKey.gameButton10,
+      'gameButton11': (visitor) => $flutter_25.LogicalKeyboardKey.gameButton11,
+      'gameButton12': (visitor) => $flutter_25.LogicalKeyboardKey.gameButton12,
+      'gameButton13': (visitor) => $flutter_25.LogicalKeyboardKey.gameButton13,
+      'gameButton14': (visitor) => $flutter_25.LogicalKeyboardKey.gameButton14,
+      'gameButton15': (visitor) => $flutter_25.LogicalKeyboardKey.gameButton15,
+      'gameButton16': (visitor) => $flutter_25.LogicalKeyboardKey.gameButton16,
+      'gameButtonA': (visitor) => $flutter_25.LogicalKeyboardKey.gameButtonA,
+      'gameButtonB': (visitor) => $flutter_25.LogicalKeyboardKey.gameButtonB,
+      'gameButtonC': (visitor) => $flutter_25.LogicalKeyboardKey.gameButtonC,
+      'gameButtonLeft1': (visitor) => $flutter_25.LogicalKeyboardKey.gameButtonLeft1,
+      'gameButtonLeft2': (visitor) => $flutter_25.LogicalKeyboardKey.gameButtonLeft2,
+      'gameButtonMode': (visitor) => $flutter_25.LogicalKeyboardKey.gameButtonMode,
+      'gameButtonRight1': (visitor) => $flutter_25.LogicalKeyboardKey.gameButtonRight1,
+      'gameButtonRight2': (visitor) => $flutter_25.LogicalKeyboardKey.gameButtonRight2,
+      'gameButtonSelect': (visitor) => $flutter_25.LogicalKeyboardKey.gameButtonSelect,
+      'gameButtonStart': (visitor) => $flutter_25.LogicalKeyboardKey.gameButtonStart,
+      'gameButtonThumbLeft': (visitor) => $flutter_25.LogicalKeyboardKey.gameButtonThumbLeft,
+      'gameButtonThumbRight': (visitor) => $flutter_25.LogicalKeyboardKey.gameButtonThumbRight,
+      'gameButtonX': (visitor) => $flutter_25.LogicalKeyboardKey.gameButtonX,
+      'gameButtonY': (visitor) => $flutter_25.LogicalKeyboardKey.gameButtonY,
+      'gameButtonZ': (visitor) => $flutter_25.LogicalKeyboardKey.gameButtonZ,
+      'knownLogicalKeys': (visitor) => $flutter_25.LogicalKeyboardKey.knownLogicalKeys,
     },
     staticMethods: {
       'findKeyByKeyId': (visitor, positional, named, typeArgs) {
         D4.requireMinArgs(positional, 1, 'findKeyByKeyId');
         final keyId = D4.getRequiredArg<int>(positional, 0, 'keyId', 'findKeyByKeyId');
-        return $flutter_26.LogicalKeyboardKey.findKeyByKeyId(keyId);
+        return $flutter_25.LogicalKeyboardKey.findKeyByKeyId(keyId);
       },
       'isControlCharacter': (visitor, positional, named, typeArgs) {
         D4.requireMinArgs(positional, 1, 'isControlCharacter');
         final label = D4.getRequiredArg<String>(positional, 0, 'label', 'isControlCharacter');
-        return $flutter_26.LogicalKeyboardKey.isControlCharacter(label);
+        return $flutter_25.LogicalKeyboardKey.isControlCharacter(label);
       },
       'collapseSynonyms': (visitor, positional, named, typeArgs) {
         D4.requireMinArgs(positional, 1, 'collapseSynonyms');
         if (positional.isEmpty) {
           throw ArgumentError('collapseSynonyms: Missing required argument "input" at position 0');
         }
-        final input = D4.coerceSet<$flutter_26.LogicalKeyboardKey>(positional[0], 'input');
-        return $flutter_26.LogicalKeyboardKey.collapseSynonyms(input);
+        final input = D4.coerceSet<$flutter_25.LogicalKeyboardKey>(positional[0], 'input');
+        return $flutter_25.LogicalKeyboardKey.collapseSynonyms(input);
       },
       'expandSynonyms': (visitor, positional, named, typeArgs) {
         D4.requireMinArgs(positional, 1, 'expandSynonyms');
         if (positional.isEmpty) {
           throw ArgumentError('expandSynonyms: Missing required argument "input" at position 0');
         }
-        final input = D4.coerceSet<$flutter_26.LogicalKeyboardKey>(positional[0], 'input');
-        return $flutter_26.LogicalKeyboardKey.expandSynonyms(input);
+        final input = D4.coerceSet<$flutter_25.LogicalKeyboardKey>(positional[0], 'input');
+        return $flutter_25.LogicalKeyboardKey.expandSynonyms(input);
       },
     },
     constructorSignatures: {
@@ -5745,47 +5751,47 @@ BridgedClass _createLogicalKeyboardKeyBridge() {
 
 BridgedClass _createPhysicalKeyboardKeyBridge() {
   return BridgedClass(
-    nativeType: $flutter_26.PhysicalKeyboardKey,
+    nativeType: $flutter_25.PhysicalKeyboardKey,
     name: 'PhysicalKeyboardKey',
-    isAssignable: (v) => v is $flutter_26.PhysicalKeyboardKey,
+    isAssignable: (v) => v is $flutter_25.PhysicalKeyboardKey,
     hierarchyDepth: 2,
     constructors: {
       '': (visitor, positional, named) {
         D4.requireMinArgs(positional, 1, 'PhysicalKeyboardKey');
         final usbHidUsage = D4.getRequiredArg<int>(positional, 0, 'usbHidUsage', 'PhysicalKeyboardKey');
-        return $flutter_26.PhysicalKeyboardKey(usbHidUsage);
+        return $flutter_25.PhysicalKeyboardKey(usbHidUsage);
       },
     },
     getters: {
-      'usbHidUsage': (visitor, target) => D4.validateTarget<$flutter_26.PhysicalKeyboardKey>(target, 'PhysicalKeyboardKey').usbHidUsage,
-      'debugName': (visitor, target) => D4.validateTarget<$flutter_26.PhysicalKeyboardKey>(target, 'PhysicalKeyboardKey').debugName,
-      'hashCode': (visitor, target) => D4.validateTarget<$flutter_26.PhysicalKeyboardKey>(target, 'PhysicalKeyboardKey').hashCode,
+      'usbHidUsage': (visitor, target) => D4.validateTarget<$flutter_25.PhysicalKeyboardKey>(target, 'PhysicalKeyboardKey').usbHidUsage,
+      'debugName': (visitor, target) => D4.validateTarget<$flutter_25.PhysicalKeyboardKey>(target, 'PhysicalKeyboardKey').debugName,
+      'hashCode': (visitor, target) => D4.validateTarget<$flutter_25.PhysicalKeyboardKey>(target, 'PhysicalKeyboardKey').hashCode,
     },
     methods: {
       'toStringShort': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_26.PhysicalKeyboardKey>(target, 'PhysicalKeyboardKey');
+        final t = D4.validateTarget<$flutter_25.PhysicalKeyboardKey>(target, 'PhysicalKeyboardKey');
         return t.toStringShort();
       },
       'toString': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_26.PhysicalKeyboardKey>(target, 'PhysicalKeyboardKey');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_4.DiagnosticLevel>(named, 'minLevel', $flutter_4.DiagnosticLevel.info);
+        final t = D4.validateTarget<$flutter_25.PhysicalKeyboardKey>(target, 'PhysicalKeyboardKey');
+        final minLevel = D4.getNamedArgWithDefault<$flutter_3.DiagnosticLevel>(named, 'minLevel', $flutter_3.DiagnosticLevel.info);
         return t.toString(minLevel: minLevel);
       },
       'toDiagnosticsNode': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_26.PhysicalKeyboardKey>(target, 'PhysicalKeyboardKey');
+        final t = D4.validateTarget<$flutter_25.PhysicalKeyboardKey>(target, 'PhysicalKeyboardKey');
         final name = D4.getOptionalNamedArg<String?>(named, 'name');
-        final style = D4.getOptionalNamedArg<$flutter_4.DiagnosticsTreeStyle?>(named, 'style');
+        final style = D4.getOptionalNamedArg<$flutter_3.DiagnosticsTreeStyle?>(named, 'style');
         return t.toDiagnosticsNode(name: name, style: style);
       },
       'debugFillProperties': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_26.PhysicalKeyboardKey>(target, 'PhysicalKeyboardKey');
+        final t = D4.validateTarget<$flutter_25.PhysicalKeyboardKey>(target, 'PhysicalKeyboardKey');
         D4.requireMinArgs(positional, 1, 'debugFillProperties');
-        final properties = D4.getRequiredArg<$flutter_4.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
+        final properties = D4.getRequiredArg<$flutter_3.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
         (t as dynamic).debugFillProperties(properties);
         return null;
       },
       '==': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_26.PhysicalKeyboardKey>(target, 'PhysicalKeyboardKey');
+        final t = D4.validateTarget<$flutter_25.PhysicalKeyboardKey>(target, 'PhysicalKeyboardKey');
         // GEN-103: Dart spec — non-null == null is always false.
         if (positional.isEmpty || positional[0] == null) return false;
         final other = D4.getRequiredArg<Object>(positional, 0, 'other', 'operator==');
@@ -5793,282 +5799,282 @@ BridgedClass _createPhysicalKeyboardKeyBridge() {
       },
     },
     staticGetters: {
-      'hyper': (visitor) => $flutter_26.PhysicalKeyboardKey.hyper,
-      'superKey': (visitor) => $flutter_26.PhysicalKeyboardKey.superKey,
-      'fn': (visitor) => $flutter_26.PhysicalKeyboardKey.fn,
-      'fnLock': (visitor) => $flutter_26.PhysicalKeyboardKey.fnLock,
-      'suspend': (visitor) => $flutter_26.PhysicalKeyboardKey.suspend,
-      'resume': (visitor) => $flutter_26.PhysicalKeyboardKey.resume,
-      'turbo': (visitor) => $flutter_26.PhysicalKeyboardKey.turbo,
-      'privacyScreenToggle': (visitor) => $flutter_26.PhysicalKeyboardKey.privacyScreenToggle,
-      'microphoneMuteToggle': (visitor) => $flutter_26.PhysicalKeyboardKey.microphoneMuteToggle,
-      'sleep': (visitor) => $flutter_26.PhysicalKeyboardKey.sleep,
-      'wakeUp': (visitor) => $flutter_26.PhysicalKeyboardKey.wakeUp,
-      'displayToggleIntExt': (visitor) => $flutter_26.PhysicalKeyboardKey.displayToggleIntExt,
-      'gameButton1': (visitor) => $flutter_26.PhysicalKeyboardKey.gameButton1,
-      'gameButton2': (visitor) => $flutter_26.PhysicalKeyboardKey.gameButton2,
-      'gameButton3': (visitor) => $flutter_26.PhysicalKeyboardKey.gameButton3,
-      'gameButton4': (visitor) => $flutter_26.PhysicalKeyboardKey.gameButton4,
-      'gameButton5': (visitor) => $flutter_26.PhysicalKeyboardKey.gameButton5,
-      'gameButton6': (visitor) => $flutter_26.PhysicalKeyboardKey.gameButton6,
-      'gameButton7': (visitor) => $flutter_26.PhysicalKeyboardKey.gameButton7,
-      'gameButton8': (visitor) => $flutter_26.PhysicalKeyboardKey.gameButton8,
-      'gameButton9': (visitor) => $flutter_26.PhysicalKeyboardKey.gameButton9,
-      'gameButton10': (visitor) => $flutter_26.PhysicalKeyboardKey.gameButton10,
-      'gameButton11': (visitor) => $flutter_26.PhysicalKeyboardKey.gameButton11,
-      'gameButton12': (visitor) => $flutter_26.PhysicalKeyboardKey.gameButton12,
-      'gameButton13': (visitor) => $flutter_26.PhysicalKeyboardKey.gameButton13,
-      'gameButton14': (visitor) => $flutter_26.PhysicalKeyboardKey.gameButton14,
-      'gameButton15': (visitor) => $flutter_26.PhysicalKeyboardKey.gameButton15,
-      'gameButton16': (visitor) => $flutter_26.PhysicalKeyboardKey.gameButton16,
-      'gameButtonA': (visitor) => $flutter_26.PhysicalKeyboardKey.gameButtonA,
-      'gameButtonB': (visitor) => $flutter_26.PhysicalKeyboardKey.gameButtonB,
-      'gameButtonC': (visitor) => $flutter_26.PhysicalKeyboardKey.gameButtonC,
-      'gameButtonLeft1': (visitor) => $flutter_26.PhysicalKeyboardKey.gameButtonLeft1,
-      'gameButtonLeft2': (visitor) => $flutter_26.PhysicalKeyboardKey.gameButtonLeft2,
-      'gameButtonMode': (visitor) => $flutter_26.PhysicalKeyboardKey.gameButtonMode,
-      'gameButtonRight1': (visitor) => $flutter_26.PhysicalKeyboardKey.gameButtonRight1,
-      'gameButtonRight2': (visitor) => $flutter_26.PhysicalKeyboardKey.gameButtonRight2,
-      'gameButtonSelect': (visitor) => $flutter_26.PhysicalKeyboardKey.gameButtonSelect,
-      'gameButtonStart': (visitor) => $flutter_26.PhysicalKeyboardKey.gameButtonStart,
-      'gameButtonThumbLeft': (visitor) => $flutter_26.PhysicalKeyboardKey.gameButtonThumbLeft,
-      'gameButtonThumbRight': (visitor) => $flutter_26.PhysicalKeyboardKey.gameButtonThumbRight,
-      'gameButtonX': (visitor) => $flutter_26.PhysicalKeyboardKey.gameButtonX,
-      'gameButtonY': (visitor) => $flutter_26.PhysicalKeyboardKey.gameButtonY,
-      'gameButtonZ': (visitor) => $flutter_26.PhysicalKeyboardKey.gameButtonZ,
-      'usbReserved': (visitor) => $flutter_26.PhysicalKeyboardKey.usbReserved,
-      'usbErrorRollOver': (visitor) => $flutter_26.PhysicalKeyboardKey.usbErrorRollOver,
-      'usbPostFail': (visitor) => $flutter_26.PhysicalKeyboardKey.usbPostFail,
-      'usbErrorUndefined': (visitor) => $flutter_26.PhysicalKeyboardKey.usbErrorUndefined,
-      'keyA': (visitor) => $flutter_26.PhysicalKeyboardKey.keyA,
-      'keyB': (visitor) => $flutter_26.PhysicalKeyboardKey.keyB,
-      'keyC': (visitor) => $flutter_26.PhysicalKeyboardKey.keyC,
-      'keyD': (visitor) => $flutter_26.PhysicalKeyboardKey.keyD,
-      'keyE': (visitor) => $flutter_26.PhysicalKeyboardKey.keyE,
-      'keyF': (visitor) => $flutter_26.PhysicalKeyboardKey.keyF,
-      'keyG': (visitor) => $flutter_26.PhysicalKeyboardKey.keyG,
-      'keyH': (visitor) => $flutter_26.PhysicalKeyboardKey.keyH,
-      'keyI': (visitor) => $flutter_26.PhysicalKeyboardKey.keyI,
-      'keyJ': (visitor) => $flutter_26.PhysicalKeyboardKey.keyJ,
-      'keyK': (visitor) => $flutter_26.PhysicalKeyboardKey.keyK,
-      'keyL': (visitor) => $flutter_26.PhysicalKeyboardKey.keyL,
-      'keyM': (visitor) => $flutter_26.PhysicalKeyboardKey.keyM,
-      'keyN': (visitor) => $flutter_26.PhysicalKeyboardKey.keyN,
-      'keyO': (visitor) => $flutter_26.PhysicalKeyboardKey.keyO,
-      'keyP': (visitor) => $flutter_26.PhysicalKeyboardKey.keyP,
-      'keyQ': (visitor) => $flutter_26.PhysicalKeyboardKey.keyQ,
-      'keyR': (visitor) => $flutter_26.PhysicalKeyboardKey.keyR,
-      'keyS': (visitor) => $flutter_26.PhysicalKeyboardKey.keyS,
-      'keyT': (visitor) => $flutter_26.PhysicalKeyboardKey.keyT,
-      'keyU': (visitor) => $flutter_26.PhysicalKeyboardKey.keyU,
-      'keyV': (visitor) => $flutter_26.PhysicalKeyboardKey.keyV,
-      'keyW': (visitor) => $flutter_26.PhysicalKeyboardKey.keyW,
-      'keyX': (visitor) => $flutter_26.PhysicalKeyboardKey.keyX,
-      'keyY': (visitor) => $flutter_26.PhysicalKeyboardKey.keyY,
-      'keyZ': (visitor) => $flutter_26.PhysicalKeyboardKey.keyZ,
-      'digit1': (visitor) => $flutter_26.PhysicalKeyboardKey.digit1,
-      'digit2': (visitor) => $flutter_26.PhysicalKeyboardKey.digit2,
-      'digit3': (visitor) => $flutter_26.PhysicalKeyboardKey.digit3,
-      'digit4': (visitor) => $flutter_26.PhysicalKeyboardKey.digit4,
-      'digit5': (visitor) => $flutter_26.PhysicalKeyboardKey.digit5,
-      'digit6': (visitor) => $flutter_26.PhysicalKeyboardKey.digit6,
-      'digit7': (visitor) => $flutter_26.PhysicalKeyboardKey.digit7,
-      'digit8': (visitor) => $flutter_26.PhysicalKeyboardKey.digit8,
-      'digit9': (visitor) => $flutter_26.PhysicalKeyboardKey.digit9,
-      'digit0': (visitor) => $flutter_26.PhysicalKeyboardKey.digit0,
-      'enter': (visitor) => $flutter_26.PhysicalKeyboardKey.enter,
-      'escape': (visitor) => $flutter_26.PhysicalKeyboardKey.escape,
-      'backspace': (visitor) => $flutter_26.PhysicalKeyboardKey.backspace,
-      'tab': (visitor) => $flutter_26.PhysicalKeyboardKey.tab,
-      'space': (visitor) => $flutter_26.PhysicalKeyboardKey.space,
-      'minus': (visitor) => $flutter_26.PhysicalKeyboardKey.minus,
-      'equal': (visitor) => $flutter_26.PhysicalKeyboardKey.equal,
-      'bracketLeft': (visitor) => $flutter_26.PhysicalKeyboardKey.bracketLeft,
-      'bracketRight': (visitor) => $flutter_26.PhysicalKeyboardKey.bracketRight,
-      'backslash': (visitor) => $flutter_26.PhysicalKeyboardKey.backslash,
-      'semicolon': (visitor) => $flutter_26.PhysicalKeyboardKey.semicolon,
-      'quote': (visitor) => $flutter_26.PhysicalKeyboardKey.quote,
-      'backquote': (visitor) => $flutter_26.PhysicalKeyboardKey.backquote,
-      'comma': (visitor) => $flutter_26.PhysicalKeyboardKey.comma,
-      'period': (visitor) => $flutter_26.PhysicalKeyboardKey.period,
-      'slash': (visitor) => $flutter_26.PhysicalKeyboardKey.slash,
-      'capsLock': (visitor) => $flutter_26.PhysicalKeyboardKey.capsLock,
-      'f1': (visitor) => $flutter_26.PhysicalKeyboardKey.f1,
-      'f2': (visitor) => $flutter_26.PhysicalKeyboardKey.f2,
-      'f3': (visitor) => $flutter_26.PhysicalKeyboardKey.f3,
-      'f4': (visitor) => $flutter_26.PhysicalKeyboardKey.f4,
-      'f5': (visitor) => $flutter_26.PhysicalKeyboardKey.f5,
-      'f6': (visitor) => $flutter_26.PhysicalKeyboardKey.f6,
-      'f7': (visitor) => $flutter_26.PhysicalKeyboardKey.f7,
-      'f8': (visitor) => $flutter_26.PhysicalKeyboardKey.f8,
-      'f9': (visitor) => $flutter_26.PhysicalKeyboardKey.f9,
-      'f10': (visitor) => $flutter_26.PhysicalKeyboardKey.f10,
-      'f11': (visitor) => $flutter_26.PhysicalKeyboardKey.f11,
-      'f12': (visitor) => $flutter_26.PhysicalKeyboardKey.f12,
-      'printScreen': (visitor) => $flutter_26.PhysicalKeyboardKey.printScreen,
-      'scrollLock': (visitor) => $flutter_26.PhysicalKeyboardKey.scrollLock,
-      'pause': (visitor) => $flutter_26.PhysicalKeyboardKey.pause,
-      'insert': (visitor) => $flutter_26.PhysicalKeyboardKey.insert,
-      'home': (visitor) => $flutter_26.PhysicalKeyboardKey.home,
-      'pageUp': (visitor) => $flutter_26.PhysicalKeyboardKey.pageUp,
-      'delete': (visitor) => $flutter_26.PhysicalKeyboardKey.delete,
-      'end': (visitor) => $flutter_26.PhysicalKeyboardKey.end,
-      'pageDown': (visitor) => $flutter_26.PhysicalKeyboardKey.pageDown,
-      'arrowRight': (visitor) => $flutter_26.PhysicalKeyboardKey.arrowRight,
-      'arrowLeft': (visitor) => $flutter_26.PhysicalKeyboardKey.arrowLeft,
-      'arrowDown': (visitor) => $flutter_26.PhysicalKeyboardKey.arrowDown,
-      'arrowUp': (visitor) => $flutter_26.PhysicalKeyboardKey.arrowUp,
-      'numLock': (visitor) => $flutter_26.PhysicalKeyboardKey.numLock,
-      'numpadDivide': (visitor) => $flutter_26.PhysicalKeyboardKey.numpadDivide,
-      'numpadMultiply': (visitor) => $flutter_26.PhysicalKeyboardKey.numpadMultiply,
-      'numpadSubtract': (visitor) => $flutter_26.PhysicalKeyboardKey.numpadSubtract,
-      'numpadAdd': (visitor) => $flutter_26.PhysicalKeyboardKey.numpadAdd,
-      'numpadEnter': (visitor) => $flutter_26.PhysicalKeyboardKey.numpadEnter,
-      'numpad1': (visitor) => $flutter_26.PhysicalKeyboardKey.numpad1,
-      'numpad2': (visitor) => $flutter_26.PhysicalKeyboardKey.numpad2,
-      'numpad3': (visitor) => $flutter_26.PhysicalKeyboardKey.numpad3,
-      'numpad4': (visitor) => $flutter_26.PhysicalKeyboardKey.numpad4,
-      'numpad5': (visitor) => $flutter_26.PhysicalKeyboardKey.numpad5,
-      'numpad6': (visitor) => $flutter_26.PhysicalKeyboardKey.numpad6,
-      'numpad7': (visitor) => $flutter_26.PhysicalKeyboardKey.numpad7,
-      'numpad8': (visitor) => $flutter_26.PhysicalKeyboardKey.numpad8,
-      'numpad9': (visitor) => $flutter_26.PhysicalKeyboardKey.numpad9,
-      'numpad0': (visitor) => $flutter_26.PhysicalKeyboardKey.numpad0,
-      'numpadDecimal': (visitor) => $flutter_26.PhysicalKeyboardKey.numpadDecimal,
-      'intlBackslash': (visitor) => $flutter_26.PhysicalKeyboardKey.intlBackslash,
-      'contextMenu': (visitor) => $flutter_26.PhysicalKeyboardKey.contextMenu,
-      'power': (visitor) => $flutter_26.PhysicalKeyboardKey.power,
-      'numpadEqual': (visitor) => $flutter_26.PhysicalKeyboardKey.numpadEqual,
-      'f13': (visitor) => $flutter_26.PhysicalKeyboardKey.f13,
-      'f14': (visitor) => $flutter_26.PhysicalKeyboardKey.f14,
-      'f15': (visitor) => $flutter_26.PhysicalKeyboardKey.f15,
-      'f16': (visitor) => $flutter_26.PhysicalKeyboardKey.f16,
-      'f17': (visitor) => $flutter_26.PhysicalKeyboardKey.f17,
-      'f18': (visitor) => $flutter_26.PhysicalKeyboardKey.f18,
-      'f19': (visitor) => $flutter_26.PhysicalKeyboardKey.f19,
-      'f20': (visitor) => $flutter_26.PhysicalKeyboardKey.f20,
-      'f21': (visitor) => $flutter_26.PhysicalKeyboardKey.f21,
-      'f22': (visitor) => $flutter_26.PhysicalKeyboardKey.f22,
-      'f23': (visitor) => $flutter_26.PhysicalKeyboardKey.f23,
-      'f24': (visitor) => $flutter_26.PhysicalKeyboardKey.f24,
-      'open': (visitor) => $flutter_26.PhysicalKeyboardKey.open,
-      'help': (visitor) => $flutter_26.PhysicalKeyboardKey.help,
-      'select': (visitor) => $flutter_26.PhysicalKeyboardKey.select,
-      'again': (visitor) => $flutter_26.PhysicalKeyboardKey.again,
-      'undo': (visitor) => $flutter_26.PhysicalKeyboardKey.undo,
-      'cut': (visitor) => $flutter_26.PhysicalKeyboardKey.cut,
-      'copy': (visitor) => $flutter_26.PhysicalKeyboardKey.copy,
-      'paste': (visitor) => $flutter_26.PhysicalKeyboardKey.paste,
-      'find': (visitor) => $flutter_26.PhysicalKeyboardKey.find,
-      'audioVolumeMute': (visitor) => $flutter_26.PhysicalKeyboardKey.audioVolumeMute,
-      'audioVolumeUp': (visitor) => $flutter_26.PhysicalKeyboardKey.audioVolumeUp,
-      'audioVolumeDown': (visitor) => $flutter_26.PhysicalKeyboardKey.audioVolumeDown,
-      'numpadComma': (visitor) => $flutter_26.PhysicalKeyboardKey.numpadComma,
-      'intlRo': (visitor) => $flutter_26.PhysicalKeyboardKey.intlRo,
-      'kanaMode': (visitor) => $flutter_26.PhysicalKeyboardKey.kanaMode,
-      'intlYen': (visitor) => $flutter_26.PhysicalKeyboardKey.intlYen,
-      'convert': (visitor) => $flutter_26.PhysicalKeyboardKey.convert,
-      'nonConvert': (visitor) => $flutter_26.PhysicalKeyboardKey.nonConvert,
-      'lang1': (visitor) => $flutter_26.PhysicalKeyboardKey.lang1,
-      'lang2': (visitor) => $flutter_26.PhysicalKeyboardKey.lang2,
-      'lang3': (visitor) => $flutter_26.PhysicalKeyboardKey.lang3,
-      'lang4': (visitor) => $flutter_26.PhysicalKeyboardKey.lang4,
-      'lang5': (visitor) => $flutter_26.PhysicalKeyboardKey.lang5,
-      'abort': (visitor) => $flutter_26.PhysicalKeyboardKey.abort,
-      'props': (visitor) => $flutter_26.PhysicalKeyboardKey.props,
-      'numpadParenLeft': (visitor) => $flutter_26.PhysicalKeyboardKey.numpadParenLeft,
-      'numpadParenRight': (visitor) => $flutter_26.PhysicalKeyboardKey.numpadParenRight,
-      'numpadBackspace': (visitor) => $flutter_26.PhysicalKeyboardKey.numpadBackspace,
-      'numpadMemoryStore': (visitor) => $flutter_26.PhysicalKeyboardKey.numpadMemoryStore,
-      'numpadMemoryRecall': (visitor) => $flutter_26.PhysicalKeyboardKey.numpadMemoryRecall,
-      'numpadMemoryClear': (visitor) => $flutter_26.PhysicalKeyboardKey.numpadMemoryClear,
-      'numpadMemoryAdd': (visitor) => $flutter_26.PhysicalKeyboardKey.numpadMemoryAdd,
-      'numpadMemorySubtract': (visitor) => $flutter_26.PhysicalKeyboardKey.numpadMemorySubtract,
-      'numpadSignChange': (visitor) => $flutter_26.PhysicalKeyboardKey.numpadSignChange,
-      'numpadClear': (visitor) => $flutter_26.PhysicalKeyboardKey.numpadClear,
-      'numpadClearEntry': (visitor) => $flutter_26.PhysicalKeyboardKey.numpadClearEntry,
-      'controlLeft': (visitor) => $flutter_26.PhysicalKeyboardKey.controlLeft,
-      'shiftLeft': (visitor) => $flutter_26.PhysicalKeyboardKey.shiftLeft,
-      'altLeft': (visitor) => $flutter_26.PhysicalKeyboardKey.altLeft,
-      'metaLeft': (visitor) => $flutter_26.PhysicalKeyboardKey.metaLeft,
-      'controlRight': (visitor) => $flutter_26.PhysicalKeyboardKey.controlRight,
-      'shiftRight': (visitor) => $flutter_26.PhysicalKeyboardKey.shiftRight,
-      'altRight': (visitor) => $flutter_26.PhysicalKeyboardKey.altRight,
-      'metaRight': (visitor) => $flutter_26.PhysicalKeyboardKey.metaRight,
-      'info': (visitor) => $flutter_26.PhysicalKeyboardKey.info,
-      'closedCaptionToggle': (visitor) => $flutter_26.PhysicalKeyboardKey.closedCaptionToggle,
-      'brightnessUp': (visitor) => $flutter_26.PhysicalKeyboardKey.brightnessUp,
-      'brightnessDown': (visitor) => $flutter_26.PhysicalKeyboardKey.brightnessDown,
-      'brightnessToggle': (visitor) => $flutter_26.PhysicalKeyboardKey.brightnessToggle,
-      'brightnessMinimum': (visitor) => $flutter_26.PhysicalKeyboardKey.brightnessMinimum,
-      'brightnessMaximum': (visitor) => $flutter_26.PhysicalKeyboardKey.brightnessMaximum,
-      'brightnessAuto': (visitor) => $flutter_26.PhysicalKeyboardKey.brightnessAuto,
-      'kbdIllumUp': (visitor) => $flutter_26.PhysicalKeyboardKey.kbdIllumUp,
-      'kbdIllumDown': (visitor) => $flutter_26.PhysicalKeyboardKey.kbdIllumDown,
-      'mediaLast': (visitor) => $flutter_26.PhysicalKeyboardKey.mediaLast,
-      'launchPhone': (visitor) => $flutter_26.PhysicalKeyboardKey.launchPhone,
-      'programGuide': (visitor) => $flutter_26.PhysicalKeyboardKey.programGuide,
-      'exit': (visitor) => $flutter_26.PhysicalKeyboardKey.exit,
-      'channelUp': (visitor) => $flutter_26.PhysicalKeyboardKey.channelUp,
-      'channelDown': (visitor) => $flutter_26.PhysicalKeyboardKey.channelDown,
-      'mediaPlay': (visitor) => $flutter_26.PhysicalKeyboardKey.mediaPlay,
-      'mediaPause': (visitor) => $flutter_26.PhysicalKeyboardKey.mediaPause,
-      'mediaRecord': (visitor) => $flutter_26.PhysicalKeyboardKey.mediaRecord,
-      'mediaFastForward': (visitor) => $flutter_26.PhysicalKeyboardKey.mediaFastForward,
-      'mediaRewind': (visitor) => $flutter_26.PhysicalKeyboardKey.mediaRewind,
-      'mediaTrackNext': (visitor) => $flutter_26.PhysicalKeyboardKey.mediaTrackNext,
-      'mediaTrackPrevious': (visitor) => $flutter_26.PhysicalKeyboardKey.mediaTrackPrevious,
-      'mediaStop': (visitor) => $flutter_26.PhysicalKeyboardKey.mediaStop,
-      'eject': (visitor) => $flutter_26.PhysicalKeyboardKey.eject,
-      'mediaPlayPause': (visitor) => $flutter_26.PhysicalKeyboardKey.mediaPlayPause,
-      'speechInputToggle': (visitor) => $flutter_26.PhysicalKeyboardKey.speechInputToggle,
-      'bassBoost': (visitor) => $flutter_26.PhysicalKeyboardKey.bassBoost,
-      'mediaSelect': (visitor) => $flutter_26.PhysicalKeyboardKey.mediaSelect,
-      'launchWordProcessor': (visitor) => $flutter_26.PhysicalKeyboardKey.launchWordProcessor,
-      'launchSpreadsheet': (visitor) => $flutter_26.PhysicalKeyboardKey.launchSpreadsheet,
-      'launchMail': (visitor) => $flutter_26.PhysicalKeyboardKey.launchMail,
-      'launchContacts': (visitor) => $flutter_26.PhysicalKeyboardKey.launchContacts,
-      'launchCalendar': (visitor) => $flutter_26.PhysicalKeyboardKey.launchCalendar,
-      'launchApp2': (visitor) => $flutter_26.PhysicalKeyboardKey.launchApp2,
-      'launchApp1': (visitor) => $flutter_26.PhysicalKeyboardKey.launchApp1,
-      'launchInternetBrowser': (visitor) => $flutter_26.PhysicalKeyboardKey.launchInternetBrowser,
-      'logOff': (visitor) => $flutter_26.PhysicalKeyboardKey.logOff,
-      'lockScreen': (visitor) => $flutter_26.PhysicalKeyboardKey.lockScreen,
-      'launchControlPanel': (visitor) => $flutter_26.PhysicalKeyboardKey.launchControlPanel,
-      'selectTask': (visitor) => $flutter_26.PhysicalKeyboardKey.selectTask,
-      'launchDocuments': (visitor) => $flutter_26.PhysicalKeyboardKey.launchDocuments,
-      'spellCheck': (visitor) => $flutter_26.PhysicalKeyboardKey.spellCheck,
-      'launchKeyboardLayout': (visitor) => $flutter_26.PhysicalKeyboardKey.launchKeyboardLayout,
-      'launchScreenSaver': (visitor) => $flutter_26.PhysicalKeyboardKey.launchScreenSaver,
-      'launchAudioBrowser': (visitor) => $flutter_26.PhysicalKeyboardKey.launchAudioBrowser,
-      'launchAssistant': (visitor) => $flutter_26.PhysicalKeyboardKey.launchAssistant,
-      'newKey': (visitor) => $flutter_26.PhysicalKeyboardKey.newKey,
-      'close': (visitor) => $flutter_26.PhysicalKeyboardKey.close,
-      'save': (visitor) => $flutter_26.PhysicalKeyboardKey.save,
-      'print': (visitor) => $flutter_26.PhysicalKeyboardKey.print,
-      'browserSearch': (visitor) => $flutter_26.PhysicalKeyboardKey.browserSearch,
-      'browserHome': (visitor) => $flutter_26.PhysicalKeyboardKey.browserHome,
-      'browserBack': (visitor) => $flutter_26.PhysicalKeyboardKey.browserBack,
-      'browserForward': (visitor) => $flutter_26.PhysicalKeyboardKey.browserForward,
-      'browserStop': (visitor) => $flutter_26.PhysicalKeyboardKey.browserStop,
-      'browserRefresh': (visitor) => $flutter_26.PhysicalKeyboardKey.browserRefresh,
-      'browserFavorites': (visitor) => $flutter_26.PhysicalKeyboardKey.browserFavorites,
-      'zoomIn': (visitor) => $flutter_26.PhysicalKeyboardKey.zoomIn,
-      'zoomOut': (visitor) => $flutter_26.PhysicalKeyboardKey.zoomOut,
-      'zoomToggle': (visitor) => $flutter_26.PhysicalKeyboardKey.zoomToggle,
-      'redo': (visitor) => $flutter_26.PhysicalKeyboardKey.redo,
-      'mailReply': (visitor) => $flutter_26.PhysicalKeyboardKey.mailReply,
-      'mailForward': (visitor) => $flutter_26.PhysicalKeyboardKey.mailForward,
-      'mailSend': (visitor) => $flutter_26.PhysicalKeyboardKey.mailSend,
-      'keyboardLayoutSelect': (visitor) => $flutter_26.PhysicalKeyboardKey.keyboardLayoutSelect,
-      'showAllWindows': (visitor) => $flutter_26.PhysicalKeyboardKey.showAllWindows,
-      'knownPhysicalKeys': (visitor) => $flutter_26.PhysicalKeyboardKey.knownPhysicalKeys,
+      'hyper': (visitor) => $flutter_25.PhysicalKeyboardKey.hyper,
+      'superKey': (visitor) => $flutter_25.PhysicalKeyboardKey.superKey,
+      'fn': (visitor) => $flutter_25.PhysicalKeyboardKey.fn,
+      'fnLock': (visitor) => $flutter_25.PhysicalKeyboardKey.fnLock,
+      'suspend': (visitor) => $flutter_25.PhysicalKeyboardKey.suspend,
+      'resume': (visitor) => $flutter_25.PhysicalKeyboardKey.resume,
+      'turbo': (visitor) => $flutter_25.PhysicalKeyboardKey.turbo,
+      'privacyScreenToggle': (visitor) => $flutter_25.PhysicalKeyboardKey.privacyScreenToggle,
+      'microphoneMuteToggle': (visitor) => $flutter_25.PhysicalKeyboardKey.microphoneMuteToggle,
+      'sleep': (visitor) => $flutter_25.PhysicalKeyboardKey.sleep,
+      'wakeUp': (visitor) => $flutter_25.PhysicalKeyboardKey.wakeUp,
+      'displayToggleIntExt': (visitor) => $flutter_25.PhysicalKeyboardKey.displayToggleIntExt,
+      'gameButton1': (visitor) => $flutter_25.PhysicalKeyboardKey.gameButton1,
+      'gameButton2': (visitor) => $flutter_25.PhysicalKeyboardKey.gameButton2,
+      'gameButton3': (visitor) => $flutter_25.PhysicalKeyboardKey.gameButton3,
+      'gameButton4': (visitor) => $flutter_25.PhysicalKeyboardKey.gameButton4,
+      'gameButton5': (visitor) => $flutter_25.PhysicalKeyboardKey.gameButton5,
+      'gameButton6': (visitor) => $flutter_25.PhysicalKeyboardKey.gameButton6,
+      'gameButton7': (visitor) => $flutter_25.PhysicalKeyboardKey.gameButton7,
+      'gameButton8': (visitor) => $flutter_25.PhysicalKeyboardKey.gameButton8,
+      'gameButton9': (visitor) => $flutter_25.PhysicalKeyboardKey.gameButton9,
+      'gameButton10': (visitor) => $flutter_25.PhysicalKeyboardKey.gameButton10,
+      'gameButton11': (visitor) => $flutter_25.PhysicalKeyboardKey.gameButton11,
+      'gameButton12': (visitor) => $flutter_25.PhysicalKeyboardKey.gameButton12,
+      'gameButton13': (visitor) => $flutter_25.PhysicalKeyboardKey.gameButton13,
+      'gameButton14': (visitor) => $flutter_25.PhysicalKeyboardKey.gameButton14,
+      'gameButton15': (visitor) => $flutter_25.PhysicalKeyboardKey.gameButton15,
+      'gameButton16': (visitor) => $flutter_25.PhysicalKeyboardKey.gameButton16,
+      'gameButtonA': (visitor) => $flutter_25.PhysicalKeyboardKey.gameButtonA,
+      'gameButtonB': (visitor) => $flutter_25.PhysicalKeyboardKey.gameButtonB,
+      'gameButtonC': (visitor) => $flutter_25.PhysicalKeyboardKey.gameButtonC,
+      'gameButtonLeft1': (visitor) => $flutter_25.PhysicalKeyboardKey.gameButtonLeft1,
+      'gameButtonLeft2': (visitor) => $flutter_25.PhysicalKeyboardKey.gameButtonLeft2,
+      'gameButtonMode': (visitor) => $flutter_25.PhysicalKeyboardKey.gameButtonMode,
+      'gameButtonRight1': (visitor) => $flutter_25.PhysicalKeyboardKey.gameButtonRight1,
+      'gameButtonRight2': (visitor) => $flutter_25.PhysicalKeyboardKey.gameButtonRight2,
+      'gameButtonSelect': (visitor) => $flutter_25.PhysicalKeyboardKey.gameButtonSelect,
+      'gameButtonStart': (visitor) => $flutter_25.PhysicalKeyboardKey.gameButtonStart,
+      'gameButtonThumbLeft': (visitor) => $flutter_25.PhysicalKeyboardKey.gameButtonThumbLeft,
+      'gameButtonThumbRight': (visitor) => $flutter_25.PhysicalKeyboardKey.gameButtonThumbRight,
+      'gameButtonX': (visitor) => $flutter_25.PhysicalKeyboardKey.gameButtonX,
+      'gameButtonY': (visitor) => $flutter_25.PhysicalKeyboardKey.gameButtonY,
+      'gameButtonZ': (visitor) => $flutter_25.PhysicalKeyboardKey.gameButtonZ,
+      'usbReserved': (visitor) => $flutter_25.PhysicalKeyboardKey.usbReserved,
+      'usbErrorRollOver': (visitor) => $flutter_25.PhysicalKeyboardKey.usbErrorRollOver,
+      'usbPostFail': (visitor) => $flutter_25.PhysicalKeyboardKey.usbPostFail,
+      'usbErrorUndefined': (visitor) => $flutter_25.PhysicalKeyboardKey.usbErrorUndefined,
+      'keyA': (visitor) => $flutter_25.PhysicalKeyboardKey.keyA,
+      'keyB': (visitor) => $flutter_25.PhysicalKeyboardKey.keyB,
+      'keyC': (visitor) => $flutter_25.PhysicalKeyboardKey.keyC,
+      'keyD': (visitor) => $flutter_25.PhysicalKeyboardKey.keyD,
+      'keyE': (visitor) => $flutter_25.PhysicalKeyboardKey.keyE,
+      'keyF': (visitor) => $flutter_25.PhysicalKeyboardKey.keyF,
+      'keyG': (visitor) => $flutter_25.PhysicalKeyboardKey.keyG,
+      'keyH': (visitor) => $flutter_25.PhysicalKeyboardKey.keyH,
+      'keyI': (visitor) => $flutter_25.PhysicalKeyboardKey.keyI,
+      'keyJ': (visitor) => $flutter_25.PhysicalKeyboardKey.keyJ,
+      'keyK': (visitor) => $flutter_25.PhysicalKeyboardKey.keyK,
+      'keyL': (visitor) => $flutter_25.PhysicalKeyboardKey.keyL,
+      'keyM': (visitor) => $flutter_25.PhysicalKeyboardKey.keyM,
+      'keyN': (visitor) => $flutter_25.PhysicalKeyboardKey.keyN,
+      'keyO': (visitor) => $flutter_25.PhysicalKeyboardKey.keyO,
+      'keyP': (visitor) => $flutter_25.PhysicalKeyboardKey.keyP,
+      'keyQ': (visitor) => $flutter_25.PhysicalKeyboardKey.keyQ,
+      'keyR': (visitor) => $flutter_25.PhysicalKeyboardKey.keyR,
+      'keyS': (visitor) => $flutter_25.PhysicalKeyboardKey.keyS,
+      'keyT': (visitor) => $flutter_25.PhysicalKeyboardKey.keyT,
+      'keyU': (visitor) => $flutter_25.PhysicalKeyboardKey.keyU,
+      'keyV': (visitor) => $flutter_25.PhysicalKeyboardKey.keyV,
+      'keyW': (visitor) => $flutter_25.PhysicalKeyboardKey.keyW,
+      'keyX': (visitor) => $flutter_25.PhysicalKeyboardKey.keyX,
+      'keyY': (visitor) => $flutter_25.PhysicalKeyboardKey.keyY,
+      'keyZ': (visitor) => $flutter_25.PhysicalKeyboardKey.keyZ,
+      'digit1': (visitor) => $flutter_25.PhysicalKeyboardKey.digit1,
+      'digit2': (visitor) => $flutter_25.PhysicalKeyboardKey.digit2,
+      'digit3': (visitor) => $flutter_25.PhysicalKeyboardKey.digit3,
+      'digit4': (visitor) => $flutter_25.PhysicalKeyboardKey.digit4,
+      'digit5': (visitor) => $flutter_25.PhysicalKeyboardKey.digit5,
+      'digit6': (visitor) => $flutter_25.PhysicalKeyboardKey.digit6,
+      'digit7': (visitor) => $flutter_25.PhysicalKeyboardKey.digit7,
+      'digit8': (visitor) => $flutter_25.PhysicalKeyboardKey.digit8,
+      'digit9': (visitor) => $flutter_25.PhysicalKeyboardKey.digit9,
+      'digit0': (visitor) => $flutter_25.PhysicalKeyboardKey.digit0,
+      'enter': (visitor) => $flutter_25.PhysicalKeyboardKey.enter,
+      'escape': (visitor) => $flutter_25.PhysicalKeyboardKey.escape,
+      'backspace': (visitor) => $flutter_25.PhysicalKeyboardKey.backspace,
+      'tab': (visitor) => $flutter_25.PhysicalKeyboardKey.tab,
+      'space': (visitor) => $flutter_25.PhysicalKeyboardKey.space,
+      'minus': (visitor) => $flutter_25.PhysicalKeyboardKey.minus,
+      'equal': (visitor) => $flutter_25.PhysicalKeyboardKey.equal,
+      'bracketLeft': (visitor) => $flutter_25.PhysicalKeyboardKey.bracketLeft,
+      'bracketRight': (visitor) => $flutter_25.PhysicalKeyboardKey.bracketRight,
+      'backslash': (visitor) => $flutter_25.PhysicalKeyboardKey.backslash,
+      'semicolon': (visitor) => $flutter_25.PhysicalKeyboardKey.semicolon,
+      'quote': (visitor) => $flutter_25.PhysicalKeyboardKey.quote,
+      'backquote': (visitor) => $flutter_25.PhysicalKeyboardKey.backquote,
+      'comma': (visitor) => $flutter_25.PhysicalKeyboardKey.comma,
+      'period': (visitor) => $flutter_25.PhysicalKeyboardKey.period,
+      'slash': (visitor) => $flutter_25.PhysicalKeyboardKey.slash,
+      'capsLock': (visitor) => $flutter_25.PhysicalKeyboardKey.capsLock,
+      'f1': (visitor) => $flutter_25.PhysicalKeyboardKey.f1,
+      'f2': (visitor) => $flutter_25.PhysicalKeyboardKey.f2,
+      'f3': (visitor) => $flutter_25.PhysicalKeyboardKey.f3,
+      'f4': (visitor) => $flutter_25.PhysicalKeyboardKey.f4,
+      'f5': (visitor) => $flutter_25.PhysicalKeyboardKey.f5,
+      'f6': (visitor) => $flutter_25.PhysicalKeyboardKey.f6,
+      'f7': (visitor) => $flutter_25.PhysicalKeyboardKey.f7,
+      'f8': (visitor) => $flutter_25.PhysicalKeyboardKey.f8,
+      'f9': (visitor) => $flutter_25.PhysicalKeyboardKey.f9,
+      'f10': (visitor) => $flutter_25.PhysicalKeyboardKey.f10,
+      'f11': (visitor) => $flutter_25.PhysicalKeyboardKey.f11,
+      'f12': (visitor) => $flutter_25.PhysicalKeyboardKey.f12,
+      'printScreen': (visitor) => $flutter_25.PhysicalKeyboardKey.printScreen,
+      'scrollLock': (visitor) => $flutter_25.PhysicalKeyboardKey.scrollLock,
+      'pause': (visitor) => $flutter_25.PhysicalKeyboardKey.pause,
+      'insert': (visitor) => $flutter_25.PhysicalKeyboardKey.insert,
+      'home': (visitor) => $flutter_25.PhysicalKeyboardKey.home,
+      'pageUp': (visitor) => $flutter_25.PhysicalKeyboardKey.pageUp,
+      'delete': (visitor) => $flutter_25.PhysicalKeyboardKey.delete,
+      'end': (visitor) => $flutter_25.PhysicalKeyboardKey.end,
+      'pageDown': (visitor) => $flutter_25.PhysicalKeyboardKey.pageDown,
+      'arrowRight': (visitor) => $flutter_25.PhysicalKeyboardKey.arrowRight,
+      'arrowLeft': (visitor) => $flutter_25.PhysicalKeyboardKey.arrowLeft,
+      'arrowDown': (visitor) => $flutter_25.PhysicalKeyboardKey.arrowDown,
+      'arrowUp': (visitor) => $flutter_25.PhysicalKeyboardKey.arrowUp,
+      'numLock': (visitor) => $flutter_25.PhysicalKeyboardKey.numLock,
+      'numpadDivide': (visitor) => $flutter_25.PhysicalKeyboardKey.numpadDivide,
+      'numpadMultiply': (visitor) => $flutter_25.PhysicalKeyboardKey.numpadMultiply,
+      'numpadSubtract': (visitor) => $flutter_25.PhysicalKeyboardKey.numpadSubtract,
+      'numpadAdd': (visitor) => $flutter_25.PhysicalKeyboardKey.numpadAdd,
+      'numpadEnter': (visitor) => $flutter_25.PhysicalKeyboardKey.numpadEnter,
+      'numpad1': (visitor) => $flutter_25.PhysicalKeyboardKey.numpad1,
+      'numpad2': (visitor) => $flutter_25.PhysicalKeyboardKey.numpad2,
+      'numpad3': (visitor) => $flutter_25.PhysicalKeyboardKey.numpad3,
+      'numpad4': (visitor) => $flutter_25.PhysicalKeyboardKey.numpad4,
+      'numpad5': (visitor) => $flutter_25.PhysicalKeyboardKey.numpad5,
+      'numpad6': (visitor) => $flutter_25.PhysicalKeyboardKey.numpad6,
+      'numpad7': (visitor) => $flutter_25.PhysicalKeyboardKey.numpad7,
+      'numpad8': (visitor) => $flutter_25.PhysicalKeyboardKey.numpad8,
+      'numpad9': (visitor) => $flutter_25.PhysicalKeyboardKey.numpad9,
+      'numpad0': (visitor) => $flutter_25.PhysicalKeyboardKey.numpad0,
+      'numpadDecimal': (visitor) => $flutter_25.PhysicalKeyboardKey.numpadDecimal,
+      'intlBackslash': (visitor) => $flutter_25.PhysicalKeyboardKey.intlBackslash,
+      'contextMenu': (visitor) => $flutter_25.PhysicalKeyboardKey.contextMenu,
+      'power': (visitor) => $flutter_25.PhysicalKeyboardKey.power,
+      'numpadEqual': (visitor) => $flutter_25.PhysicalKeyboardKey.numpadEqual,
+      'f13': (visitor) => $flutter_25.PhysicalKeyboardKey.f13,
+      'f14': (visitor) => $flutter_25.PhysicalKeyboardKey.f14,
+      'f15': (visitor) => $flutter_25.PhysicalKeyboardKey.f15,
+      'f16': (visitor) => $flutter_25.PhysicalKeyboardKey.f16,
+      'f17': (visitor) => $flutter_25.PhysicalKeyboardKey.f17,
+      'f18': (visitor) => $flutter_25.PhysicalKeyboardKey.f18,
+      'f19': (visitor) => $flutter_25.PhysicalKeyboardKey.f19,
+      'f20': (visitor) => $flutter_25.PhysicalKeyboardKey.f20,
+      'f21': (visitor) => $flutter_25.PhysicalKeyboardKey.f21,
+      'f22': (visitor) => $flutter_25.PhysicalKeyboardKey.f22,
+      'f23': (visitor) => $flutter_25.PhysicalKeyboardKey.f23,
+      'f24': (visitor) => $flutter_25.PhysicalKeyboardKey.f24,
+      'open': (visitor) => $flutter_25.PhysicalKeyboardKey.open,
+      'help': (visitor) => $flutter_25.PhysicalKeyboardKey.help,
+      'select': (visitor) => $flutter_25.PhysicalKeyboardKey.select,
+      'again': (visitor) => $flutter_25.PhysicalKeyboardKey.again,
+      'undo': (visitor) => $flutter_25.PhysicalKeyboardKey.undo,
+      'cut': (visitor) => $flutter_25.PhysicalKeyboardKey.cut,
+      'copy': (visitor) => $flutter_25.PhysicalKeyboardKey.copy,
+      'paste': (visitor) => $flutter_25.PhysicalKeyboardKey.paste,
+      'find': (visitor) => $flutter_25.PhysicalKeyboardKey.find,
+      'audioVolumeMute': (visitor) => $flutter_25.PhysicalKeyboardKey.audioVolumeMute,
+      'audioVolumeUp': (visitor) => $flutter_25.PhysicalKeyboardKey.audioVolumeUp,
+      'audioVolumeDown': (visitor) => $flutter_25.PhysicalKeyboardKey.audioVolumeDown,
+      'numpadComma': (visitor) => $flutter_25.PhysicalKeyboardKey.numpadComma,
+      'intlRo': (visitor) => $flutter_25.PhysicalKeyboardKey.intlRo,
+      'kanaMode': (visitor) => $flutter_25.PhysicalKeyboardKey.kanaMode,
+      'intlYen': (visitor) => $flutter_25.PhysicalKeyboardKey.intlYen,
+      'convert': (visitor) => $flutter_25.PhysicalKeyboardKey.convert,
+      'nonConvert': (visitor) => $flutter_25.PhysicalKeyboardKey.nonConvert,
+      'lang1': (visitor) => $flutter_25.PhysicalKeyboardKey.lang1,
+      'lang2': (visitor) => $flutter_25.PhysicalKeyboardKey.lang2,
+      'lang3': (visitor) => $flutter_25.PhysicalKeyboardKey.lang3,
+      'lang4': (visitor) => $flutter_25.PhysicalKeyboardKey.lang4,
+      'lang5': (visitor) => $flutter_25.PhysicalKeyboardKey.lang5,
+      'abort': (visitor) => $flutter_25.PhysicalKeyboardKey.abort,
+      'props': (visitor) => $flutter_25.PhysicalKeyboardKey.props,
+      'numpadParenLeft': (visitor) => $flutter_25.PhysicalKeyboardKey.numpadParenLeft,
+      'numpadParenRight': (visitor) => $flutter_25.PhysicalKeyboardKey.numpadParenRight,
+      'numpadBackspace': (visitor) => $flutter_25.PhysicalKeyboardKey.numpadBackspace,
+      'numpadMemoryStore': (visitor) => $flutter_25.PhysicalKeyboardKey.numpadMemoryStore,
+      'numpadMemoryRecall': (visitor) => $flutter_25.PhysicalKeyboardKey.numpadMemoryRecall,
+      'numpadMemoryClear': (visitor) => $flutter_25.PhysicalKeyboardKey.numpadMemoryClear,
+      'numpadMemoryAdd': (visitor) => $flutter_25.PhysicalKeyboardKey.numpadMemoryAdd,
+      'numpadMemorySubtract': (visitor) => $flutter_25.PhysicalKeyboardKey.numpadMemorySubtract,
+      'numpadSignChange': (visitor) => $flutter_25.PhysicalKeyboardKey.numpadSignChange,
+      'numpadClear': (visitor) => $flutter_25.PhysicalKeyboardKey.numpadClear,
+      'numpadClearEntry': (visitor) => $flutter_25.PhysicalKeyboardKey.numpadClearEntry,
+      'controlLeft': (visitor) => $flutter_25.PhysicalKeyboardKey.controlLeft,
+      'shiftLeft': (visitor) => $flutter_25.PhysicalKeyboardKey.shiftLeft,
+      'altLeft': (visitor) => $flutter_25.PhysicalKeyboardKey.altLeft,
+      'metaLeft': (visitor) => $flutter_25.PhysicalKeyboardKey.metaLeft,
+      'controlRight': (visitor) => $flutter_25.PhysicalKeyboardKey.controlRight,
+      'shiftRight': (visitor) => $flutter_25.PhysicalKeyboardKey.shiftRight,
+      'altRight': (visitor) => $flutter_25.PhysicalKeyboardKey.altRight,
+      'metaRight': (visitor) => $flutter_25.PhysicalKeyboardKey.metaRight,
+      'info': (visitor) => $flutter_25.PhysicalKeyboardKey.info,
+      'closedCaptionToggle': (visitor) => $flutter_25.PhysicalKeyboardKey.closedCaptionToggle,
+      'brightnessUp': (visitor) => $flutter_25.PhysicalKeyboardKey.brightnessUp,
+      'brightnessDown': (visitor) => $flutter_25.PhysicalKeyboardKey.brightnessDown,
+      'brightnessToggle': (visitor) => $flutter_25.PhysicalKeyboardKey.brightnessToggle,
+      'brightnessMinimum': (visitor) => $flutter_25.PhysicalKeyboardKey.brightnessMinimum,
+      'brightnessMaximum': (visitor) => $flutter_25.PhysicalKeyboardKey.brightnessMaximum,
+      'brightnessAuto': (visitor) => $flutter_25.PhysicalKeyboardKey.brightnessAuto,
+      'kbdIllumUp': (visitor) => $flutter_25.PhysicalKeyboardKey.kbdIllumUp,
+      'kbdIllumDown': (visitor) => $flutter_25.PhysicalKeyboardKey.kbdIllumDown,
+      'mediaLast': (visitor) => $flutter_25.PhysicalKeyboardKey.mediaLast,
+      'launchPhone': (visitor) => $flutter_25.PhysicalKeyboardKey.launchPhone,
+      'programGuide': (visitor) => $flutter_25.PhysicalKeyboardKey.programGuide,
+      'exit': (visitor) => $flutter_25.PhysicalKeyboardKey.exit,
+      'channelUp': (visitor) => $flutter_25.PhysicalKeyboardKey.channelUp,
+      'channelDown': (visitor) => $flutter_25.PhysicalKeyboardKey.channelDown,
+      'mediaPlay': (visitor) => $flutter_25.PhysicalKeyboardKey.mediaPlay,
+      'mediaPause': (visitor) => $flutter_25.PhysicalKeyboardKey.mediaPause,
+      'mediaRecord': (visitor) => $flutter_25.PhysicalKeyboardKey.mediaRecord,
+      'mediaFastForward': (visitor) => $flutter_25.PhysicalKeyboardKey.mediaFastForward,
+      'mediaRewind': (visitor) => $flutter_25.PhysicalKeyboardKey.mediaRewind,
+      'mediaTrackNext': (visitor) => $flutter_25.PhysicalKeyboardKey.mediaTrackNext,
+      'mediaTrackPrevious': (visitor) => $flutter_25.PhysicalKeyboardKey.mediaTrackPrevious,
+      'mediaStop': (visitor) => $flutter_25.PhysicalKeyboardKey.mediaStop,
+      'eject': (visitor) => $flutter_25.PhysicalKeyboardKey.eject,
+      'mediaPlayPause': (visitor) => $flutter_25.PhysicalKeyboardKey.mediaPlayPause,
+      'speechInputToggle': (visitor) => $flutter_25.PhysicalKeyboardKey.speechInputToggle,
+      'bassBoost': (visitor) => $flutter_25.PhysicalKeyboardKey.bassBoost,
+      'mediaSelect': (visitor) => $flutter_25.PhysicalKeyboardKey.mediaSelect,
+      'launchWordProcessor': (visitor) => $flutter_25.PhysicalKeyboardKey.launchWordProcessor,
+      'launchSpreadsheet': (visitor) => $flutter_25.PhysicalKeyboardKey.launchSpreadsheet,
+      'launchMail': (visitor) => $flutter_25.PhysicalKeyboardKey.launchMail,
+      'launchContacts': (visitor) => $flutter_25.PhysicalKeyboardKey.launchContacts,
+      'launchCalendar': (visitor) => $flutter_25.PhysicalKeyboardKey.launchCalendar,
+      'launchApp2': (visitor) => $flutter_25.PhysicalKeyboardKey.launchApp2,
+      'launchApp1': (visitor) => $flutter_25.PhysicalKeyboardKey.launchApp1,
+      'launchInternetBrowser': (visitor) => $flutter_25.PhysicalKeyboardKey.launchInternetBrowser,
+      'logOff': (visitor) => $flutter_25.PhysicalKeyboardKey.logOff,
+      'lockScreen': (visitor) => $flutter_25.PhysicalKeyboardKey.lockScreen,
+      'launchControlPanel': (visitor) => $flutter_25.PhysicalKeyboardKey.launchControlPanel,
+      'selectTask': (visitor) => $flutter_25.PhysicalKeyboardKey.selectTask,
+      'launchDocuments': (visitor) => $flutter_25.PhysicalKeyboardKey.launchDocuments,
+      'spellCheck': (visitor) => $flutter_25.PhysicalKeyboardKey.spellCheck,
+      'launchKeyboardLayout': (visitor) => $flutter_25.PhysicalKeyboardKey.launchKeyboardLayout,
+      'launchScreenSaver': (visitor) => $flutter_25.PhysicalKeyboardKey.launchScreenSaver,
+      'launchAudioBrowser': (visitor) => $flutter_25.PhysicalKeyboardKey.launchAudioBrowser,
+      'launchAssistant': (visitor) => $flutter_25.PhysicalKeyboardKey.launchAssistant,
+      'newKey': (visitor) => $flutter_25.PhysicalKeyboardKey.newKey,
+      'close': (visitor) => $flutter_25.PhysicalKeyboardKey.close,
+      'save': (visitor) => $flutter_25.PhysicalKeyboardKey.save,
+      'print': (visitor) => $flutter_25.PhysicalKeyboardKey.print,
+      'browserSearch': (visitor) => $flutter_25.PhysicalKeyboardKey.browserSearch,
+      'browserHome': (visitor) => $flutter_25.PhysicalKeyboardKey.browserHome,
+      'browserBack': (visitor) => $flutter_25.PhysicalKeyboardKey.browserBack,
+      'browserForward': (visitor) => $flutter_25.PhysicalKeyboardKey.browserForward,
+      'browserStop': (visitor) => $flutter_25.PhysicalKeyboardKey.browserStop,
+      'browserRefresh': (visitor) => $flutter_25.PhysicalKeyboardKey.browserRefresh,
+      'browserFavorites': (visitor) => $flutter_25.PhysicalKeyboardKey.browserFavorites,
+      'zoomIn': (visitor) => $flutter_25.PhysicalKeyboardKey.zoomIn,
+      'zoomOut': (visitor) => $flutter_25.PhysicalKeyboardKey.zoomOut,
+      'zoomToggle': (visitor) => $flutter_25.PhysicalKeyboardKey.zoomToggle,
+      'redo': (visitor) => $flutter_25.PhysicalKeyboardKey.redo,
+      'mailReply': (visitor) => $flutter_25.PhysicalKeyboardKey.mailReply,
+      'mailForward': (visitor) => $flutter_25.PhysicalKeyboardKey.mailForward,
+      'mailSend': (visitor) => $flutter_25.PhysicalKeyboardKey.mailSend,
+      'keyboardLayoutSelect': (visitor) => $flutter_25.PhysicalKeyboardKey.keyboardLayoutSelect,
+      'showAllWindows': (visitor) => $flutter_25.PhysicalKeyboardKey.showAllWindows,
+      'knownPhysicalKeys': (visitor) => $flutter_25.PhysicalKeyboardKey.knownPhysicalKeys,
     },
     staticMethods: {
       'findKeyByCode': (visitor, positional, named, typeArgs) {
         D4.requireMinArgs(positional, 1, 'findKeyByCode');
         final usageCode = D4.getRequiredArg<int>(positional, 0, 'usageCode', 'findKeyByCode');
-        return $flutter_26.PhysicalKeyboardKey.findKeyByCode(usageCode);
+        return $flutter_25.PhysicalKeyboardKey.findKeyByCode(usageCode);
       },
     },
     constructorSignatures: {
@@ -6369,42 +6375,42 @@ BridgedClass _createPhysicalKeyboardKeyBridge() {
 
 BridgedClass _createKeyEventBridge() {
   return BridgedClass(
-    nativeType: $flutter_24.KeyEvent,
+    nativeType: $flutter_23.KeyEvent,
     name: 'KeyEvent',
-    isAssignable: (v) => v is $flutter_24.KeyEvent,
+    isAssignable: (v) => v is $flutter_23.KeyEvent,
     hierarchyDepth: 1,
     isAbstract: true,
     constructors: {
     },
     getters: {
-      'physicalKey': (visitor, target) => D4.validateTarget<$flutter_24.KeyEvent>(target, 'KeyEvent').physicalKey,
-      'logicalKey': (visitor, target) => D4.validateTarget<$flutter_24.KeyEvent>(target, 'KeyEvent').logicalKey,
-      'character': (visitor, target) => D4.validateTarget<$flutter_24.KeyEvent>(target, 'KeyEvent').character,
-      'timeStamp': (visitor, target) => D4.validateTarget<$flutter_24.KeyEvent>(target, 'KeyEvent').timeStamp,
-      'deviceType': (visitor, target) => D4.validateTarget<$flutter_24.KeyEvent>(target, 'KeyEvent').deviceType,
-      'synthesized': (visitor, target) => D4.validateTarget<$flutter_24.KeyEvent>(target, 'KeyEvent').synthesized,
+      'physicalKey': (visitor, target) => D4.validateTarget<$flutter_23.KeyEvent>(target, 'KeyEvent').physicalKey,
+      'logicalKey': (visitor, target) => D4.validateTarget<$flutter_23.KeyEvent>(target, 'KeyEvent').logicalKey,
+      'character': (visitor, target) => D4.validateTarget<$flutter_23.KeyEvent>(target, 'KeyEvent').character,
+      'timeStamp': (visitor, target) => D4.validateTarget<$flutter_23.KeyEvent>(target, 'KeyEvent').timeStamp,
+      'deviceType': (visitor, target) => D4.validateTarget<$flutter_23.KeyEvent>(target, 'KeyEvent').deviceType,
+      'synthesized': (visitor, target) => D4.validateTarget<$flutter_23.KeyEvent>(target, 'KeyEvent').synthesized,
     },
     methods: {
       'debugFillProperties': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_24.KeyEvent>(target, 'KeyEvent');
+        final t = D4.validateTarget<$flutter_23.KeyEvent>(target, 'KeyEvent');
         D4.requireMinArgs(positional, 1, 'debugFillProperties');
-        final properties = D4.getRequiredArg<$flutter_4.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
+        final properties = D4.getRequiredArg<$flutter_3.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
         (t as dynamic).debugFillProperties(properties);
         return null;
       },
       'toStringShort': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_24.KeyEvent>(target, 'KeyEvent');
+        final t = D4.validateTarget<$flutter_23.KeyEvent>(target, 'KeyEvent');
         return t.toStringShort();
       },
       'toString': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_24.KeyEvent>(target, 'KeyEvent');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_4.DiagnosticLevel>(named, 'minLevel', $flutter_4.DiagnosticLevel.info);
+        final t = D4.validateTarget<$flutter_23.KeyEvent>(target, 'KeyEvent');
+        final minLevel = D4.getNamedArgWithDefault<$flutter_3.DiagnosticLevel>(named, 'minLevel', $flutter_3.DiagnosticLevel.info);
         return t.toString(minLevel: minLevel);
       },
       'toDiagnosticsNode': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_24.KeyEvent>(target, 'KeyEvent');
+        final t = D4.validateTarget<$flutter_23.KeyEvent>(target, 'KeyEvent');
         final name = D4.getOptionalNamedArg<String?>(named, 'name');
-        final style = D4.getOptionalNamedArg<$flutter_4.DiagnosticsTreeStyle?>(named, 'style');
+        final style = D4.getOptionalNamedArg<$flutter_3.DiagnosticsTreeStyle?>(named, 'style');
         return t.toDiagnosticsNode(name: name, style: style);
       },
     },
@@ -6431,56 +6437,56 @@ BridgedClass _createKeyEventBridge() {
 
 BridgedClass _createKeyDownEventBridge() {
   return BridgedClass(
-    nativeType: $flutter_24.KeyDownEvent,
+    nativeType: $flutter_23.KeyDownEvent,
     name: 'KeyDownEvent',
-    isAssignable: (v) => v is $flutter_24.KeyDownEvent,
+    isAssignable: (v) => v is $flutter_23.KeyDownEvent,
     hierarchyDepth: 2,
     constructors: {
       '': (visitor, positional, named) {
-        final physicalKey = D4.getRequiredNamedArg<$flutter_26.PhysicalKeyboardKey>(named, 'physicalKey', 'KeyDownEvent');
-        final logicalKey = D4.getRequiredNamedArg<$flutter_26.LogicalKeyboardKey>(named, 'logicalKey', 'KeyDownEvent');
+        final physicalKey = D4.getRequiredNamedArg<$flutter_25.PhysicalKeyboardKey>(named, 'physicalKey', 'KeyDownEvent');
+        final logicalKey = D4.getRequiredNamedArg<$flutter_25.LogicalKeyboardKey>(named, 'logicalKey', 'KeyDownEvent');
         final character = D4.getOptionalNamedArg<String?>(named, 'character');
         final timeStamp = D4.getRequiredNamedArg<Duration>(named, 'timeStamp', 'KeyDownEvent');
         final synthesized = D4.getNamedArgWithDefault<bool>(named, 'synthesized', false);
         if (!named.containsKey('deviceType')) {
-          return $flutter_24.KeyDownEvent(physicalKey: physicalKey, logicalKey: logicalKey, character: character, timeStamp: timeStamp, synthesized: synthesized);
+          return $flutter_23.KeyDownEvent(physicalKey: physicalKey, logicalKey: logicalKey, character: character, timeStamp: timeStamp, synthesized: synthesized);
         }
         if (named.containsKey('deviceType')) {
           final deviceType = D4.getRequiredNamedArg<KeyEventDeviceType>(named, 'deviceType', 'KeyDownEvent');
-          return $flutter_24.KeyDownEvent(physicalKey: physicalKey, logicalKey: logicalKey, character: character, timeStamp: timeStamp, synthesized: synthesized, deviceType: deviceType);
+          return $flutter_23.KeyDownEvent(physicalKey: physicalKey, logicalKey: logicalKey, character: character, timeStamp: timeStamp, synthesized: synthesized, deviceType: deviceType);
         }
         throw StateError('Unreachable: all named parameter combinations should be covered');
       },
     },
     getters: {
-      'physicalKey': (visitor, target) => D4.validateTarget<$flutter_24.KeyDownEvent>(target, 'KeyDownEvent').physicalKey,
-      'logicalKey': (visitor, target) => D4.validateTarget<$flutter_24.KeyDownEvent>(target, 'KeyDownEvent').logicalKey,
-      'character': (visitor, target) => D4.validateTarget<$flutter_24.KeyDownEvent>(target, 'KeyDownEvent').character,
-      'timeStamp': (visitor, target) => D4.validateTarget<$flutter_24.KeyDownEvent>(target, 'KeyDownEvent').timeStamp,
-      'deviceType': (visitor, target) => D4.validateTarget<$flutter_24.KeyDownEvent>(target, 'KeyDownEvent').deviceType,
-      'synthesized': (visitor, target) => D4.validateTarget<$flutter_24.KeyDownEvent>(target, 'KeyDownEvent').synthesized,
+      'physicalKey': (visitor, target) => D4.validateTarget<$flutter_23.KeyDownEvent>(target, 'KeyDownEvent').physicalKey,
+      'logicalKey': (visitor, target) => D4.validateTarget<$flutter_23.KeyDownEvent>(target, 'KeyDownEvent').logicalKey,
+      'character': (visitor, target) => D4.validateTarget<$flutter_23.KeyDownEvent>(target, 'KeyDownEvent').character,
+      'timeStamp': (visitor, target) => D4.validateTarget<$flutter_23.KeyDownEvent>(target, 'KeyDownEvent').timeStamp,
+      'deviceType': (visitor, target) => D4.validateTarget<$flutter_23.KeyDownEvent>(target, 'KeyDownEvent').deviceType,
+      'synthesized': (visitor, target) => D4.validateTarget<$flutter_23.KeyDownEvent>(target, 'KeyDownEvent').synthesized,
     },
     methods: {
       'debugFillProperties': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_24.KeyDownEvent>(target, 'KeyDownEvent');
+        final t = D4.validateTarget<$flutter_23.KeyDownEvent>(target, 'KeyDownEvent');
         D4.requireMinArgs(positional, 1, 'debugFillProperties');
-        final properties = D4.getRequiredArg<$flutter_4.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
+        final properties = D4.getRequiredArg<$flutter_3.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
         (t as dynamic).debugFillProperties(properties);
         return null;
       },
       'toStringShort': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_24.KeyDownEvent>(target, 'KeyDownEvent');
+        final t = D4.validateTarget<$flutter_23.KeyDownEvent>(target, 'KeyDownEvent');
         return t.toStringShort();
       },
       'toString': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_24.KeyDownEvent>(target, 'KeyDownEvent');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_4.DiagnosticLevel>(named, 'minLevel', $flutter_4.DiagnosticLevel.info);
+        final t = D4.validateTarget<$flutter_23.KeyDownEvent>(target, 'KeyDownEvent');
+        final minLevel = D4.getNamedArgWithDefault<$flutter_3.DiagnosticLevel>(named, 'minLevel', $flutter_3.DiagnosticLevel.info);
         return t.toString(minLevel: minLevel);
       },
       'toDiagnosticsNode': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_24.KeyDownEvent>(target, 'KeyDownEvent');
+        final t = D4.validateTarget<$flutter_23.KeyDownEvent>(target, 'KeyDownEvent');
         final name = D4.getOptionalNamedArg<String?>(named, 'name');
-        final style = D4.getOptionalNamedArg<$flutter_4.DiagnosticsTreeStyle?>(named, 'style');
+        final style = D4.getOptionalNamedArg<$flutter_3.DiagnosticsTreeStyle?>(named, 'style');
         return t.toDiagnosticsNode(name: name, style: style);
       },
     },
@@ -6510,55 +6516,55 @@ BridgedClass _createKeyDownEventBridge() {
 
 BridgedClass _createKeyUpEventBridge() {
   return BridgedClass(
-    nativeType: $flutter_24.KeyUpEvent,
+    nativeType: $flutter_23.KeyUpEvent,
     name: 'KeyUpEvent',
-    isAssignable: (v) => v is $flutter_24.KeyUpEvent,
+    isAssignable: (v) => v is $flutter_23.KeyUpEvent,
     hierarchyDepth: 2,
     constructors: {
       '': (visitor, positional, named) {
-        final physicalKey = D4.getRequiredNamedArg<$flutter_26.PhysicalKeyboardKey>(named, 'physicalKey', 'KeyUpEvent');
-        final logicalKey = D4.getRequiredNamedArg<$flutter_26.LogicalKeyboardKey>(named, 'logicalKey', 'KeyUpEvent');
+        final physicalKey = D4.getRequiredNamedArg<$flutter_25.PhysicalKeyboardKey>(named, 'physicalKey', 'KeyUpEvent');
+        final logicalKey = D4.getRequiredNamedArg<$flutter_25.LogicalKeyboardKey>(named, 'logicalKey', 'KeyUpEvent');
         final timeStamp = D4.getRequiredNamedArg<Duration>(named, 'timeStamp', 'KeyUpEvent');
         final synthesized = D4.getNamedArgWithDefault<bool>(named, 'synthesized', false);
         if (!named.containsKey('deviceType')) {
-          return $flutter_24.KeyUpEvent(physicalKey: physicalKey, logicalKey: logicalKey, timeStamp: timeStamp, synthesized: synthesized);
+          return $flutter_23.KeyUpEvent(physicalKey: physicalKey, logicalKey: logicalKey, timeStamp: timeStamp, synthesized: synthesized);
         }
         if (named.containsKey('deviceType')) {
           final deviceType = D4.getRequiredNamedArg<KeyEventDeviceType>(named, 'deviceType', 'KeyUpEvent');
-          return $flutter_24.KeyUpEvent(physicalKey: physicalKey, logicalKey: logicalKey, timeStamp: timeStamp, synthesized: synthesized, deviceType: deviceType);
+          return $flutter_23.KeyUpEvent(physicalKey: physicalKey, logicalKey: logicalKey, timeStamp: timeStamp, synthesized: synthesized, deviceType: deviceType);
         }
         throw StateError('Unreachable: all named parameter combinations should be covered');
       },
     },
     getters: {
-      'physicalKey': (visitor, target) => D4.validateTarget<$flutter_24.KeyUpEvent>(target, 'KeyUpEvent').physicalKey,
-      'logicalKey': (visitor, target) => D4.validateTarget<$flutter_24.KeyUpEvent>(target, 'KeyUpEvent').logicalKey,
-      'character': (visitor, target) => D4.validateTarget<$flutter_24.KeyUpEvent>(target, 'KeyUpEvent').character,
-      'timeStamp': (visitor, target) => D4.validateTarget<$flutter_24.KeyUpEvent>(target, 'KeyUpEvent').timeStamp,
-      'deviceType': (visitor, target) => D4.validateTarget<$flutter_24.KeyUpEvent>(target, 'KeyUpEvent').deviceType,
-      'synthesized': (visitor, target) => D4.validateTarget<$flutter_24.KeyUpEvent>(target, 'KeyUpEvent').synthesized,
+      'physicalKey': (visitor, target) => D4.validateTarget<$flutter_23.KeyUpEvent>(target, 'KeyUpEvent').physicalKey,
+      'logicalKey': (visitor, target) => D4.validateTarget<$flutter_23.KeyUpEvent>(target, 'KeyUpEvent').logicalKey,
+      'character': (visitor, target) => D4.validateTarget<$flutter_23.KeyUpEvent>(target, 'KeyUpEvent').character,
+      'timeStamp': (visitor, target) => D4.validateTarget<$flutter_23.KeyUpEvent>(target, 'KeyUpEvent').timeStamp,
+      'deviceType': (visitor, target) => D4.validateTarget<$flutter_23.KeyUpEvent>(target, 'KeyUpEvent').deviceType,
+      'synthesized': (visitor, target) => D4.validateTarget<$flutter_23.KeyUpEvent>(target, 'KeyUpEvent').synthesized,
     },
     methods: {
       'debugFillProperties': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_24.KeyUpEvent>(target, 'KeyUpEvent');
+        final t = D4.validateTarget<$flutter_23.KeyUpEvent>(target, 'KeyUpEvent');
         D4.requireMinArgs(positional, 1, 'debugFillProperties');
-        final properties = D4.getRequiredArg<$flutter_4.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
+        final properties = D4.getRequiredArg<$flutter_3.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
         (t as dynamic).debugFillProperties(properties);
         return null;
       },
       'toStringShort': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_24.KeyUpEvent>(target, 'KeyUpEvent');
+        final t = D4.validateTarget<$flutter_23.KeyUpEvent>(target, 'KeyUpEvent');
         return t.toStringShort();
       },
       'toString': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_24.KeyUpEvent>(target, 'KeyUpEvent');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_4.DiagnosticLevel>(named, 'minLevel', $flutter_4.DiagnosticLevel.info);
+        final t = D4.validateTarget<$flutter_23.KeyUpEvent>(target, 'KeyUpEvent');
+        final minLevel = D4.getNamedArgWithDefault<$flutter_3.DiagnosticLevel>(named, 'minLevel', $flutter_3.DiagnosticLevel.info);
         return t.toString(minLevel: minLevel);
       },
       'toDiagnosticsNode': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_24.KeyUpEvent>(target, 'KeyUpEvent');
+        final t = D4.validateTarget<$flutter_23.KeyUpEvent>(target, 'KeyUpEvent');
         final name = D4.getOptionalNamedArg<String?>(named, 'name');
-        final style = D4.getOptionalNamedArg<$flutter_4.DiagnosticsTreeStyle?>(named, 'style');
+        final style = D4.getOptionalNamedArg<$flutter_3.DiagnosticsTreeStyle?>(named, 'style');
         return t.toDiagnosticsNode(name: name, style: style);
       },
     },
@@ -6588,55 +6594,55 @@ BridgedClass _createKeyUpEventBridge() {
 
 BridgedClass _createKeyRepeatEventBridge() {
   return BridgedClass(
-    nativeType: $flutter_24.KeyRepeatEvent,
+    nativeType: $flutter_23.KeyRepeatEvent,
     name: 'KeyRepeatEvent',
-    isAssignable: (v) => v is $flutter_24.KeyRepeatEvent,
+    isAssignable: (v) => v is $flutter_23.KeyRepeatEvent,
     hierarchyDepth: 2,
     constructors: {
       '': (visitor, positional, named) {
-        final physicalKey = D4.getRequiredNamedArg<$flutter_26.PhysicalKeyboardKey>(named, 'physicalKey', 'KeyRepeatEvent');
-        final logicalKey = D4.getRequiredNamedArg<$flutter_26.LogicalKeyboardKey>(named, 'logicalKey', 'KeyRepeatEvent');
+        final physicalKey = D4.getRequiredNamedArg<$flutter_25.PhysicalKeyboardKey>(named, 'physicalKey', 'KeyRepeatEvent');
+        final logicalKey = D4.getRequiredNamedArg<$flutter_25.LogicalKeyboardKey>(named, 'logicalKey', 'KeyRepeatEvent');
         final character = D4.getOptionalNamedArg<String?>(named, 'character');
         final timeStamp = D4.getRequiredNamedArg<Duration>(named, 'timeStamp', 'KeyRepeatEvent');
         if (!named.containsKey('deviceType')) {
-          return $flutter_24.KeyRepeatEvent(physicalKey: physicalKey, logicalKey: logicalKey, character: character, timeStamp: timeStamp);
+          return $flutter_23.KeyRepeatEvent(physicalKey: physicalKey, logicalKey: logicalKey, character: character, timeStamp: timeStamp);
         }
         if (named.containsKey('deviceType')) {
           final deviceType = D4.getRequiredNamedArg<KeyEventDeviceType>(named, 'deviceType', 'KeyRepeatEvent');
-          return $flutter_24.KeyRepeatEvent(physicalKey: physicalKey, logicalKey: logicalKey, character: character, timeStamp: timeStamp, deviceType: deviceType);
+          return $flutter_23.KeyRepeatEvent(physicalKey: physicalKey, logicalKey: logicalKey, character: character, timeStamp: timeStamp, deviceType: deviceType);
         }
         throw StateError('Unreachable: all named parameter combinations should be covered');
       },
     },
     getters: {
-      'physicalKey': (visitor, target) => D4.validateTarget<$flutter_24.KeyRepeatEvent>(target, 'KeyRepeatEvent').physicalKey,
-      'logicalKey': (visitor, target) => D4.validateTarget<$flutter_24.KeyRepeatEvent>(target, 'KeyRepeatEvent').logicalKey,
-      'character': (visitor, target) => D4.validateTarget<$flutter_24.KeyRepeatEvent>(target, 'KeyRepeatEvent').character,
-      'timeStamp': (visitor, target) => D4.validateTarget<$flutter_24.KeyRepeatEvent>(target, 'KeyRepeatEvent').timeStamp,
-      'deviceType': (visitor, target) => D4.validateTarget<$flutter_24.KeyRepeatEvent>(target, 'KeyRepeatEvent').deviceType,
-      'synthesized': (visitor, target) => D4.validateTarget<$flutter_24.KeyRepeatEvent>(target, 'KeyRepeatEvent').synthesized,
+      'physicalKey': (visitor, target) => D4.validateTarget<$flutter_23.KeyRepeatEvent>(target, 'KeyRepeatEvent').physicalKey,
+      'logicalKey': (visitor, target) => D4.validateTarget<$flutter_23.KeyRepeatEvent>(target, 'KeyRepeatEvent').logicalKey,
+      'character': (visitor, target) => D4.validateTarget<$flutter_23.KeyRepeatEvent>(target, 'KeyRepeatEvent').character,
+      'timeStamp': (visitor, target) => D4.validateTarget<$flutter_23.KeyRepeatEvent>(target, 'KeyRepeatEvent').timeStamp,
+      'deviceType': (visitor, target) => D4.validateTarget<$flutter_23.KeyRepeatEvent>(target, 'KeyRepeatEvent').deviceType,
+      'synthesized': (visitor, target) => D4.validateTarget<$flutter_23.KeyRepeatEvent>(target, 'KeyRepeatEvent').synthesized,
     },
     methods: {
       'debugFillProperties': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_24.KeyRepeatEvent>(target, 'KeyRepeatEvent');
+        final t = D4.validateTarget<$flutter_23.KeyRepeatEvent>(target, 'KeyRepeatEvent');
         D4.requireMinArgs(positional, 1, 'debugFillProperties');
-        final properties = D4.getRequiredArg<$flutter_4.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
+        final properties = D4.getRequiredArg<$flutter_3.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
         (t as dynamic).debugFillProperties(properties);
         return null;
       },
       'toStringShort': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_24.KeyRepeatEvent>(target, 'KeyRepeatEvent');
+        final t = D4.validateTarget<$flutter_23.KeyRepeatEvent>(target, 'KeyRepeatEvent');
         return t.toStringShort();
       },
       'toString': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_24.KeyRepeatEvent>(target, 'KeyRepeatEvent');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_4.DiagnosticLevel>(named, 'minLevel', $flutter_4.DiagnosticLevel.info);
+        final t = D4.validateTarget<$flutter_23.KeyRepeatEvent>(target, 'KeyRepeatEvent');
+        final minLevel = D4.getNamedArgWithDefault<$flutter_3.DiagnosticLevel>(named, 'minLevel', $flutter_3.DiagnosticLevel.info);
         return t.toString(minLevel: minLevel);
       },
       'toDiagnosticsNode': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_24.KeyRepeatEvent>(target, 'KeyRepeatEvent');
+        final t = D4.validateTarget<$flutter_23.KeyRepeatEvent>(target, 'KeyRepeatEvent');
         final name = D4.getOptionalNamedArg<String?>(named, 'name');
-        final style = D4.getOptionalNamedArg<$flutter_4.DiagnosticsTreeStyle?>(named, 'style');
+        final style = D4.getOptionalNamedArg<$flutter_3.DiagnosticsTreeStyle?>(named, 'style');
         return t.toDiagnosticsNode(name: name, style: style);
       },
     },
@@ -6666,80 +6672,80 @@ BridgedClass _createKeyRepeatEventBridge() {
 
 BridgedClass _createHardwareKeyboardBridge() {
   return BridgedClass(
-    nativeType: $flutter_24.HardwareKeyboard,
+    nativeType: $flutter_23.HardwareKeyboard,
     name: 'HardwareKeyboard',
-    isAssignable: (v) => v is $flutter_24.HardwareKeyboard,
+    isAssignable: (v) => v is $flutter_23.HardwareKeyboard,
     constructors: {
       '': (visitor, positional, named) {
-        return $flutter_24.HardwareKeyboard();
+        return $flutter_23.HardwareKeyboard();
       },
     },
     getters: {
-      'physicalKeysPressed': (visitor, target) => D4.validateTarget<$flutter_24.HardwareKeyboard>(target, 'HardwareKeyboard').physicalKeysPressed,
-      'logicalKeysPressed': (visitor, target) => D4.validateTarget<$flutter_24.HardwareKeyboard>(target, 'HardwareKeyboard').logicalKeysPressed,
-      'lockModesEnabled': (visitor, target) => D4.validateTarget<$flutter_24.HardwareKeyboard>(target, 'HardwareKeyboard').lockModesEnabled,
-      'isControlPressed': (visitor, target) => D4.validateTarget<$flutter_24.HardwareKeyboard>(target, 'HardwareKeyboard').isControlPressed,
-      'isShiftPressed': (visitor, target) => D4.validateTarget<$flutter_24.HardwareKeyboard>(target, 'HardwareKeyboard').isShiftPressed,
-      'isAltPressed': (visitor, target) => D4.validateTarget<$flutter_24.HardwareKeyboard>(target, 'HardwareKeyboard').isAltPressed,
-      'isMetaPressed': (visitor, target) => D4.validateTarget<$flutter_24.HardwareKeyboard>(target, 'HardwareKeyboard').isMetaPressed,
+      'physicalKeysPressed': (visitor, target) => D4.validateTarget<$flutter_23.HardwareKeyboard>(target, 'HardwareKeyboard').physicalKeysPressed,
+      'logicalKeysPressed': (visitor, target) => D4.validateTarget<$flutter_23.HardwareKeyboard>(target, 'HardwareKeyboard').logicalKeysPressed,
+      'lockModesEnabled': (visitor, target) => D4.validateTarget<$flutter_23.HardwareKeyboard>(target, 'HardwareKeyboard').lockModesEnabled,
+      'isControlPressed': (visitor, target) => D4.validateTarget<$flutter_23.HardwareKeyboard>(target, 'HardwareKeyboard').isControlPressed,
+      'isShiftPressed': (visitor, target) => D4.validateTarget<$flutter_23.HardwareKeyboard>(target, 'HardwareKeyboard').isShiftPressed,
+      'isAltPressed': (visitor, target) => D4.validateTarget<$flutter_23.HardwareKeyboard>(target, 'HardwareKeyboard').isAltPressed,
+      'isMetaPressed': (visitor, target) => D4.validateTarget<$flutter_23.HardwareKeyboard>(target, 'HardwareKeyboard').isMetaPressed,
     },
     methods: {
       'lookUpLayout': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_24.HardwareKeyboard>(target, 'HardwareKeyboard');
+        final t = D4.validateTarget<$flutter_23.HardwareKeyboard>(target, 'HardwareKeyboard');
         D4.requireMinArgs(positional, 1, 'lookUpLayout');
-        final physicalKey = D4.getRequiredArg<$flutter_26.PhysicalKeyboardKey>(positional, 0, 'physicalKey', 'lookUpLayout');
+        final physicalKey = D4.getRequiredArg<$flutter_25.PhysicalKeyboardKey>(positional, 0, 'physicalKey', 'lookUpLayout');
         return t.lookUpLayout(physicalKey);
       },
       'isLogicalKeyPressed': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_24.HardwareKeyboard>(target, 'HardwareKeyboard');
+        final t = D4.validateTarget<$flutter_23.HardwareKeyboard>(target, 'HardwareKeyboard');
         D4.requireMinArgs(positional, 1, 'isLogicalKeyPressed');
-        final key = D4.getRequiredArg<$flutter_26.LogicalKeyboardKey>(positional, 0, 'key', 'isLogicalKeyPressed');
+        final key = D4.getRequiredArg<$flutter_25.LogicalKeyboardKey>(positional, 0, 'key', 'isLogicalKeyPressed');
         return t.isLogicalKeyPressed(key);
       },
       'isPhysicalKeyPressed': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_24.HardwareKeyboard>(target, 'HardwareKeyboard');
+        final t = D4.validateTarget<$flutter_23.HardwareKeyboard>(target, 'HardwareKeyboard');
         D4.requireMinArgs(positional, 1, 'isPhysicalKeyPressed');
-        final key = D4.getRequiredArg<$flutter_26.PhysicalKeyboardKey>(positional, 0, 'key', 'isPhysicalKeyPressed');
+        final key = D4.getRequiredArg<$flutter_25.PhysicalKeyboardKey>(positional, 0, 'key', 'isPhysicalKeyPressed');
         return t.isPhysicalKeyPressed(key);
       },
       'addHandler': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_24.HardwareKeyboard>(target, 'HardwareKeyboard');
+        final t = D4.validateTarget<$flutter_23.HardwareKeyboard>(target, 'HardwareKeyboard');
         D4.requireMinArgs(positional, 1, 'addHandler');
         if (positional.isEmpty) {
           throw ArgumentError('addHandler: Missing required argument "handler" at position 0');
         }
         final handlerRaw = positional[0];
-        t.addHandler((($flutter_24.KeyEvent p0) { return D4.callInterpreterCallback(visitor!, handlerRaw, [p0]) as bool; }) as bool Function($flutter_24.KeyEvent));
+        t.addHandler((($flutter_23.KeyEvent p0) { return D4.callInterpreterCallback(visitor!, handlerRaw, [p0]) as bool; }) as bool Function($flutter_23.KeyEvent));
         return null;
       },
       'removeHandler': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_24.HardwareKeyboard>(target, 'HardwareKeyboard');
+        final t = D4.validateTarget<$flutter_23.HardwareKeyboard>(target, 'HardwareKeyboard');
         D4.requireMinArgs(positional, 1, 'removeHandler');
         if (positional.isEmpty) {
           throw ArgumentError('removeHandler: Missing required argument "handler" at position 0');
         }
         final handlerRaw = positional[0];
-        t.removeHandler((($flutter_24.KeyEvent p0) { return D4.callInterpreterCallback(visitor!, handlerRaw, [p0]) as bool; }) as bool Function($flutter_24.KeyEvent));
+        t.removeHandler((($flutter_23.KeyEvent p0) { return D4.callInterpreterCallback(visitor!, handlerRaw, [p0]) as bool; }) as bool Function($flutter_23.KeyEvent));
         return null;
       },
       'syncKeyboardState': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_24.HardwareKeyboard>(target, 'HardwareKeyboard');
+        final t = D4.validateTarget<$flutter_23.HardwareKeyboard>(target, 'HardwareKeyboard');
         return t.syncKeyboardState();
       },
       'handleKeyEvent': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_24.HardwareKeyboard>(target, 'HardwareKeyboard');
+        final t = D4.validateTarget<$flutter_23.HardwareKeyboard>(target, 'HardwareKeyboard');
         D4.requireMinArgs(positional, 1, 'handleKeyEvent');
-        final event = D4.getRequiredArg<$flutter_24.KeyEvent>(positional, 0, 'event', 'handleKeyEvent');
+        final event = D4.getRequiredArg<$flutter_23.KeyEvent>(positional, 0, 'event', 'handleKeyEvent');
         return t.handleKeyEvent(event);
       },
       'clearState': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_24.HardwareKeyboard>(target, 'HardwareKeyboard');
+        final t = D4.validateTarget<$flutter_23.HardwareKeyboard>(target, 'HardwareKeyboard');
         t.clearState();
         return null;
       },
     },
     staticGetters: {
-      'instance': (visitor) => $flutter_24.HardwareKeyboard.instance,
+      'instance': (visitor) => $flutter_23.HardwareKeyboard.instance,
     },
     constructorSignatures: {
       '': 'HardwareKeyboard()',
@@ -6775,65 +6781,65 @@ BridgedClass _createHardwareKeyboardBridge() {
 
 BridgedClass _createRestorationManagerBridge() {
   return BridgedClass(
-    nativeType: $flutter_38.RestorationManager,
+    nativeType: $flutter_37.RestorationManager,
     name: 'RestorationManager',
-    isAssignable: (v) => v is $flutter_38.RestorationManager,
+    isAssignable: (v) => v is $flutter_37.RestorationManager,
     hierarchyDepth: 2,
     constructors: {
       '': (visitor, positional, named) {
-        return $flutter_38.RestorationManager();
+        return $flutter_37.RestorationManager();
       },
     },
     getters: {
-      'rootBucket': (visitor, target) => D4.validateTarget<$flutter_38.RestorationManager>(target, 'RestorationManager').rootBucket,
-      'isReplacing': (visitor, target) => D4.validateTarget<$flutter_38.RestorationManager>(target, 'RestorationManager').isReplacing,
-      'hasListeners': (visitor, target) => D4.validateTarget<$flutter_38.RestorationManager>(target, 'RestorationManager').hasListeners,
+      'rootBucket': (visitor, target) => D4.validateTarget<$flutter_37.RestorationManager>(target, 'RestorationManager').rootBucket,
+      'isReplacing': (visitor, target) => D4.validateTarget<$flutter_37.RestorationManager>(target, 'RestorationManager').isReplacing,
+      'hasListeners': (visitor, target) => D4.validateTarget<$flutter_37.RestorationManager>(target, 'RestorationManager').hasListeners,
     },
     methods: {
       'initChannels': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_38.RestorationManager>(target, 'RestorationManager');
+        final t = D4.validateTarget<$flutter_37.RestorationManager>(target, 'RestorationManager');
         t.initChannels();
         return null;
       },
       'handleRestorationUpdateFromEngine': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_38.RestorationManager>(target, 'RestorationManager');
+        final t = D4.validateTarget<$flutter_37.RestorationManager>(target, 'RestorationManager');
         final enabled = D4.getRequiredNamedArg<bool>(named, 'enabled', 'handleRestorationUpdateFromEngine');
         final data = D4.getRequiredNamedArg<Uint8List?>(named, 'data', 'handleRestorationUpdateFromEngine');
         t.handleRestorationUpdateFromEngine(enabled: enabled, data: data);
         return null;
       },
       'sendToEngine': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_38.RestorationManager>(target, 'RestorationManager');
+        final t = D4.validateTarget<$flutter_37.RestorationManager>(target, 'RestorationManager');
         D4.requireMinArgs(positional, 1, 'sendToEngine');
         final encodedData = D4.getRequiredArg<Uint8List>(positional, 0, 'encodedData', 'sendToEngine');
         return t.sendToEngine(encodedData);
       },
       'scheduleSerializationFor': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_38.RestorationManager>(target, 'RestorationManager');
+        final t = D4.validateTarget<$flutter_37.RestorationManager>(target, 'RestorationManager');
         D4.requireMinArgs(positional, 1, 'scheduleSerializationFor');
-        final bucket = D4.getRequiredArg<$flutter_38.RestorationBucket>(positional, 0, 'bucket', 'scheduleSerializationFor');
+        final bucket = D4.getRequiredArg<$flutter_37.RestorationBucket>(positional, 0, 'bucket', 'scheduleSerializationFor');
         t.scheduleSerializationFor(bucket);
         return null;
       },
       'unscheduleSerializationFor': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_38.RestorationManager>(target, 'RestorationManager');
+        final t = D4.validateTarget<$flutter_37.RestorationManager>(target, 'RestorationManager');
         D4.requireMinArgs(positional, 1, 'unscheduleSerializationFor');
-        final bucket = D4.getRequiredArg<$flutter_38.RestorationBucket>(positional, 0, 'bucket', 'unscheduleSerializationFor');
+        final bucket = D4.getRequiredArg<$flutter_37.RestorationBucket>(positional, 0, 'bucket', 'unscheduleSerializationFor');
         t.unscheduleSerializationFor(bucket);
         return null;
       },
       'flushData': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_38.RestorationManager>(target, 'RestorationManager');
+        final t = D4.validateTarget<$flutter_37.RestorationManager>(target, 'RestorationManager');
         t.flushData();
         return null;
       },
       'dispose': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_38.RestorationManager>(target, 'RestorationManager');
+        final t = D4.validateTarget<$flutter_37.RestorationManager>(target, 'RestorationManager');
         (t as dynamic).dispose();
         return null;
       },
       'addListener': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_38.RestorationManager>(target, 'RestorationManager');
+        final t = D4.validateTarget<$flutter_37.RestorationManager>(target, 'RestorationManager');
         D4.requireMinArgs(positional, 1, 'addListener');
         if (positional.isEmpty) {
           throw ArgumentError('addListener: Missing required argument "listener" at position 0');
@@ -6843,7 +6849,7 @@ BridgedClass _createRestorationManagerBridge() {
         return null;
       },
       'removeListener': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_38.RestorationManager>(target, 'RestorationManager');
+        final t = D4.validateTarget<$flutter_37.RestorationManager>(target, 'RestorationManager');
         D4.requireMinArgs(positional, 1, 'removeListener');
         if (positional.isEmpty) {
           throw ArgumentError('removeListener: Missing required argument "listener" at position 0');
@@ -6853,7 +6859,7 @@ BridgedClass _createRestorationManagerBridge() {
         return null;
       },
       'notifyListeners': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_38.RestorationManager>(target, 'RestorationManager');
+        final t = D4.validateTarget<$flutter_37.RestorationManager>(target, 'RestorationManager');
         t.notifyListeners();
         return null;
       },
@@ -6887,44 +6893,44 @@ BridgedClass _createRestorationManagerBridge() {
 
 BridgedClass _createRestorationBucketBridge() {
   return BridgedClass(
-    nativeType: $flutter_38.RestorationBucket,
+    nativeType: $flutter_37.RestorationBucket,
     name: 'RestorationBucket',
-    isAssignable: (v) => v is $flutter_38.RestorationBucket,
+    isAssignable: (v) => v is $flutter_37.RestorationBucket,
     constructors: {
       'empty': (visitor, positional, named) {
         final restorationId = D4.getRequiredNamedArg<String>(named, 'restorationId', 'RestorationBucket');
         final debugOwner = D4.getRequiredNamedArg<Object?>(named, 'debugOwner', 'RestorationBucket');
-        return $flutter_38.RestorationBucket.empty(restorationId: restorationId, debugOwner: debugOwner);
+        return $flutter_37.RestorationBucket.empty(restorationId: restorationId, debugOwner: debugOwner);
       },
       'root': (visitor, positional, named) {
-        final manager = D4.getRequiredNamedArg<$flutter_38.RestorationManager>(named, 'manager', 'RestorationBucket');
+        final manager = D4.getRequiredNamedArg<$flutter_37.RestorationManager>(named, 'manager', 'RestorationBucket');
         if (!named.containsKey('rawData')) {
           throw ArgumentError('RestorationBucket: Missing required named argument "rawData"');
         }
         final rawData = D4.coerceMapOrNull<Object?, Object?>(named['rawData'], 'rawData');
-        return $flutter_38.RestorationBucket.root(manager: manager, rawData: rawData);
+        return $flutter_37.RestorationBucket.root(manager: manager, rawData: rawData);
       },
       'child': (visitor, positional, named) {
         final restorationId = D4.getRequiredNamedArg<String>(named, 'restorationId', 'RestorationBucket');
-        final parent = D4.getRequiredNamedArg<$flutter_38.RestorationBucket>(named, 'parent', 'RestorationBucket');
+        final parent = D4.getRequiredNamedArg<$flutter_37.RestorationBucket>(named, 'parent', 'RestorationBucket');
         final debugOwner = D4.getRequiredNamedArg<Object?>(named, 'debugOwner', 'RestorationBucket');
-        return $flutter_38.RestorationBucket.child(restorationId: restorationId, parent: parent, debugOwner: debugOwner);
+        return $flutter_37.RestorationBucket.child(restorationId: restorationId, parent: parent, debugOwner: debugOwner);
       },
     },
     getters: {
-      'debugOwner': (visitor, target) => D4.validateTarget<$flutter_38.RestorationBucket>(target, 'RestorationBucket').debugOwner,
-      'isReplacing': (visitor, target) => D4.validateTarget<$flutter_38.RestorationBucket>(target, 'RestorationBucket').isReplacing,
-      'restorationId': (visitor, target) => D4.validateTarget<$flutter_38.RestorationBucket>(target, 'RestorationBucket').restorationId,
+      'debugOwner': (visitor, target) => D4.validateTarget<$flutter_37.RestorationBucket>(target, 'RestorationBucket').debugOwner,
+      'isReplacing': (visitor, target) => D4.validateTarget<$flutter_37.RestorationBucket>(target, 'RestorationBucket').isReplacing,
+      'restorationId': (visitor, target) => D4.validateTarget<$flutter_37.RestorationBucket>(target, 'RestorationBucket').restorationId,
     },
     methods: {
       'read': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_38.RestorationBucket>(target, 'RestorationBucket');
+        final t = D4.validateTarget<$flutter_37.RestorationBucket>(target, 'RestorationBucket');
         D4.requireMinArgs(positional, 1, 'read');
         final restorationId = D4.getRequiredArg<String>(positional, 0, 'restorationId', 'read');
         return t.read(restorationId);
       },
       'write': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_38.RestorationBucket>(target, 'RestorationBucket');
+        final t = D4.validateTarget<$flutter_37.RestorationBucket>(target, 'RestorationBucket');
         D4.requireMinArgs(positional, 2, 'write');
         final restorationId = D4.getRequiredArg<String>(positional, 0, 'restorationId', 'write');
         final value = D4.getRequiredArg<dynamic>(positional, 1, 'value', 'write');
@@ -6932,50 +6938,50 @@ BridgedClass _createRestorationBucketBridge() {
         return null;
       },
       'remove': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_38.RestorationBucket>(target, 'RestorationBucket');
+        final t = D4.validateTarget<$flutter_37.RestorationBucket>(target, 'RestorationBucket');
         D4.requireMinArgs(positional, 1, 'remove');
         final restorationId = D4.getRequiredArg<String>(positional, 0, 'restorationId', 'remove');
         return t.remove(restorationId);
       },
       'contains': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_38.RestorationBucket>(target, 'RestorationBucket');
+        final t = D4.validateTarget<$flutter_37.RestorationBucket>(target, 'RestorationBucket');
         D4.requireMinArgs(positional, 1, 'contains');
         final restorationId = D4.getRequiredArg<String>(positional, 0, 'restorationId', 'contains');
         return t.contains(restorationId);
       },
       'claimChild': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_38.RestorationBucket>(target, 'RestorationBucket');
+        final t = D4.validateTarget<$flutter_37.RestorationBucket>(target, 'RestorationBucket');
         D4.requireMinArgs(positional, 1, 'claimChild');
         final restorationId = D4.getRequiredArg<String>(positional, 0, 'restorationId', 'claimChild');
         final debugOwner = D4.getRequiredNamedArg<Object?>(named, 'debugOwner', 'claimChild');
         return t.claimChild(restorationId, debugOwner: debugOwner);
       },
       'adoptChild': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_38.RestorationBucket>(target, 'RestorationBucket');
+        final t = D4.validateTarget<$flutter_37.RestorationBucket>(target, 'RestorationBucket');
         D4.requireMinArgs(positional, 1, 'adoptChild');
-        final child = D4.getRequiredArg<$flutter_38.RestorationBucket>(positional, 0, 'child', 'adoptChild');
+        final child = D4.getRequiredArg<$flutter_37.RestorationBucket>(positional, 0, 'child', 'adoptChild');
         t.adoptChild(child);
         return null;
       },
       'finalize': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_38.RestorationBucket>(target, 'RestorationBucket');
+        final t = D4.validateTarget<$flutter_37.RestorationBucket>(target, 'RestorationBucket');
         t.finalize();
         return null;
       },
       'rename': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_38.RestorationBucket>(target, 'RestorationBucket');
+        final t = D4.validateTarget<$flutter_37.RestorationBucket>(target, 'RestorationBucket');
         D4.requireMinArgs(positional, 1, 'rename');
         final newRestorationId = D4.getRequiredArg<String>(positional, 0, 'newRestorationId', 'rename');
         t.rename(newRestorationId);
         return null;
       },
       'dispose': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_38.RestorationBucket>(target, 'RestorationBucket');
+        final t = D4.validateTarget<$flutter_37.RestorationBucket>(target, 'RestorationBucket');
         (t as dynamic).dispose();
         return null;
       },
       'toString': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_38.RestorationBucket>(target, 'RestorationBucket');
+        final t = D4.validateTarget<$flutter_37.RestorationBucket>(target, 'RestorationBucket');
         return t.toString();
       },
     },
@@ -7010,106 +7016,106 @@ BridgedClass _createRestorationBucketBridge() {
 
 BridgedClass _createServicesBindingBridge() {
   return BridgedClass(
-    nativeType: $flutter_15.ServicesBinding,
+    nativeType: $flutter_14.ServicesBinding,
     name: 'ServicesBinding',
-    isAssignable: (v) => v is $flutter_15.ServicesBinding,
+    isAssignable: (v) => v is $flutter_14.ServicesBinding,
     hierarchyDepth: 2,
     canBeUsedAsMixin: true,
     isAbstract: true,
     constructors: {
     },
     getters: {
-      'accessibilityFocus': (visitor, target) => D4.validateTarget<$flutter_15.ServicesBinding>(target, 'ServicesBinding').accessibilityFocus,
-      'keyboard': (visitor, target) => D4.validateTarget<$flutter_15.ServicesBinding>(target, 'ServicesBinding').keyboard,
-      'keyEventManager': (visitor, target) => D4.validateTarget<$flutter_15.ServicesBinding>(target, 'ServicesBinding').keyEventManager,
-      'defaultBinaryMessenger': (visitor, target) => D4.validateTarget<$flutter_15.ServicesBinding>(target, 'ServicesBinding').defaultBinaryMessenger,
-      'channelBuffers': (visitor, target) => D4.validateTarget<$flutter_15.ServicesBinding>(target, 'ServicesBinding').channelBuffers,
-      'restorationManager': (visitor, target) => D4.validateTarget<$flutter_15.ServicesBinding>(target, 'ServicesBinding').restorationManager,
-      'platformDispatcher': (visitor, target) => D4.validateTarget<$flutter_15.ServicesBinding>(target, 'ServicesBinding').platformDispatcher,
-      'locked': (visitor, target) => D4.validateTarget<$flutter_15.ServicesBinding>(target, 'ServicesBinding').locked,
-      'lifecycleState': (visitor, target) => D4.validateTarget<$flutter_15.ServicesBinding>(target, 'ServicesBinding').lifecycleState,
-      'schedulingStrategy': (visitor, target) => D4.validateTarget<$flutter_15.ServicesBinding>(target, 'ServicesBinding').schedulingStrategy,
-      'transientCallbackCount': (visitor, target) => D4.validateTarget<$flutter_15.ServicesBinding>(target, 'ServicesBinding').transientCallbackCount,
-      'endOfFrame': (visitor, target) => D4.validateTarget<$flutter_15.ServicesBinding>(target, 'ServicesBinding').endOfFrame,
-      'hasScheduledFrame': (visitor, target) => D4.validateTarget<$flutter_15.ServicesBinding>(target, 'ServicesBinding').hasScheduledFrame,
-      'schedulerPhase': (visitor, target) => D4.validateTarget<$flutter_15.ServicesBinding>(target, 'ServicesBinding').schedulerPhase,
-      'framesEnabled': (visitor, target) => D4.validateTarget<$flutter_15.ServicesBinding>(target, 'ServicesBinding').framesEnabled,
-      'currentFrameTimeStamp': (visitor, target) => D4.validateTarget<$flutter_15.ServicesBinding>(target, 'ServicesBinding').currentFrameTimeStamp,
-      'currentSystemFrameTimeStamp': (visitor, target) => D4.validateTarget<$flutter_15.ServicesBinding>(target, 'ServicesBinding').currentSystemFrameTimeStamp,
+      'accessibilityFocus': (visitor, target) => D4.validateTarget<$flutter_14.ServicesBinding>(target, 'ServicesBinding').accessibilityFocus,
+      'keyboard': (visitor, target) => D4.validateTarget<$flutter_14.ServicesBinding>(target, 'ServicesBinding').keyboard,
+      'keyEventManager': (visitor, target) => D4.validateTarget<$flutter_14.ServicesBinding>(target, 'ServicesBinding').keyEventManager,
+      'defaultBinaryMessenger': (visitor, target) => D4.validateTarget<$flutter_14.ServicesBinding>(target, 'ServicesBinding').defaultBinaryMessenger,
+      'channelBuffers': (visitor, target) => D4.validateTarget<$flutter_14.ServicesBinding>(target, 'ServicesBinding').channelBuffers,
+      'restorationManager': (visitor, target) => D4.validateTarget<$flutter_14.ServicesBinding>(target, 'ServicesBinding').restorationManager,
+      'platformDispatcher': (visitor, target) => D4.validateTarget<$flutter_14.ServicesBinding>(target, 'ServicesBinding').platformDispatcher,
+      'locked': (visitor, target) => D4.validateTarget<$flutter_14.ServicesBinding>(target, 'ServicesBinding').locked,
+      'lifecycleState': (visitor, target) => D4.validateTarget<$flutter_14.ServicesBinding>(target, 'ServicesBinding').lifecycleState,
+      'schedulingStrategy': (visitor, target) => D4.validateTarget<$flutter_14.ServicesBinding>(target, 'ServicesBinding').schedulingStrategy,
+      'transientCallbackCount': (visitor, target) => D4.validateTarget<$flutter_14.ServicesBinding>(target, 'ServicesBinding').transientCallbackCount,
+      'endOfFrame': (visitor, target) => D4.validateTarget<$flutter_14.ServicesBinding>(target, 'ServicesBinding').endOfFrame,
+      'hasScheduledFrame': (visitor, target) => D4.validateTarget<$flutter_14.ServicesBinding>(target, 'ServicesBinding').hasScheduledFrame,
+      'schedulerPhase': (visitor, target) => D4.validateTarget<$flutter_14.ServicesBinding>(target, 'ServicesBinding').schedulerPhase,
+      'framesEnabled': (visitor, target) => D4.validateTarget<$flutter_14.ServicesBinding>(target, 'ServicesBinding').framesEnabled,
+      'currentFrameTimeStamp': (visitor, target) => D4.validateTarget<$flutter_14.ServicesBinding>(target, 'ServicesBinding').currentFrameTimeStamp,
+      'currentSystemFrameTimeStamp': (visitor, target) => D4.validateTarget<$flutter_14.ServicesBinding>(target, 'ServicesBinding').currentSystemFrameTimeStamp,
     },
     setters: {
       'schedulingStrategy': (visitor, target, value) {
         final schedulingStrategyRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'schedulingStrategy');
-        D4.validateTarget<$flutter_15.ServicesBinding>(target, 'ServicesBinding').schedulingStrategy = ({required int priority, required $flutter_8.SchedulerBinding scheduler}) { return D4.callInterpreterCallback(visitor!, schedulingStrategyRaw, [], {'priority': priority, 'scheduler': scheduler}) as bool; };
+        D4.validateTarget<$flutter_14.ServicesBinding>(target, 'ServicesBinding').schedulingStrategy = ({required int priority, required $flutter_7.SchedulerBinding scheduler}) { return D4.callInterpreterCallback(visitor!, schedulingStrategyRaw, [], {'priority': priority, 'scheduler': scheduler}) as bool; };
       },
     },
     methods: {
       'initInstances': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_15.ServicesBinding>(target, 'ServicesBinding');
+        final t = D4.validateTarget<$flutter_14.ServicesBinding>(target, 'ServicesBinding');
         t.initInstances();
         return null;
       },
       'createBinaryMessenger': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_15.ServicesBinding>(target, 'ServicesBinding');
+        final t = D4.validateTarget<$flutter_14.ServicesBinding>(target, 'ServicesBinding');
         return t.createBinaryMessenger();
       },
       'handleMemoryPressure': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_15.ServicesBinding>(target, 'ServicesBinding');
+        final t = D4.validateTarget<$flutter_14.ServicesBinding>(target, 'ServicesBinding');
         t.handleMemoryPressure();
         return null;
       },
       'handleSystemMessage': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_15.ServicesBinding>(target, 'ServicesBinding');
+        final t = D4.validateTarget<$flutter_14.ServicesBinding>(target, 'ServicesBinding');
         D4.requireMinArgs(positional, 1, 'handleSystemMessage');
         final systemMessage = D4.getRequiredArg<Object>(positional, 0, 'systemMessage', 'handleSystemMessage');
         return t.handleSystemMessage(systemMessage);
       },
       'initLicenses': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_15.ServicesBinding>(target, 'ServicesBinding');
+        final t = D4.validateTarget<$flutter_14.ServicesBinding>(target, 'ServicesBinding');
         t.initLicenses();
         return null;
       },
       'initServiceExtensions': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_15.ServicesBinding>(target, 'ServicesBinding');
+        final t = D4.validateTarget<$flutter_14.ServicesBinding>(target, 'ServicesBinding');
         (t as dynamic).initServiceExtensions();
         return null;
       },
       'evict': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_15.ServicesBinding>(target, 'ServicesBinding');
+        final t = D4.validateTarget<$flutter_14.ServicesBinding>(target, 'ServicesBinding');
         D4.requireMinArgs(positional, 1, 'evict');
         final asset = D4.getRequiredArg<String>(positional, 0, 'asset', 'evict');
         t.evict(asset);
         return null;
       },
       'readInitialLifecycleStateFromNativeWindow': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_15.ServicesBinding>(target, 'ServicesBinding');
+        final t = D4.validateTarget<$flutter_14.ServicesBinding>(target, 'ServicesBinding');
         t.readInitialLifecycleStateFromNativeWindow();
         return null;
       },
       'handleViewFocusChanged': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_15.ServicesBinding>(target, 'ServicesBinding');
+        final t = D4.validateTarget<$flutter_14.ServicesBinding>(target, 'ServicesBinding');
         D4.requireMinArgs(positional, 1, 'handleViewFocusChanged');
         final event = D4.getRequiredArg<ViewFocusEvent>(positional, 0, 'event', 'handleViewFocusChanged');
         t.handleViewFocusChanged(event);
         return null;
       },
       'handleRequestAppExit': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_15.ServicesBinding>(target, 'ServicesBinding');
+        final t = D4.validateTarget<$flutter_14.ServicesBinding>(target, 'ServicesBinding');
         return t.handleRequestAppExit();
       },
       'exitApplication': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_15.ServicesBinding>(target, 'ServicesBinding');
+        final t = D4.validateTarget<$flutter_14.ServicesBinding>(target, 'ServicesBinding');
         D4.requireMinArgs(positional, 1, 'exitApplication');
         final exitType = D4.getRequiredArg<AppExitType>(positional, 0, 'exitType', 'exitApplication');
         final exitCode = D4.getOptionalArgWithDefault<int>(positional, 1, 'exitCode', 0);
         return t.exitApplication(exitType, exitCode);
       },
       'createRestorationManager': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_15.ServicesBinding>(target, 'ServicesBinding');
+        final t = D4.validateTarget<$flutter_14.ServicesBinding>(target, 'ServicesBinding');
         return t.createRestorationManager();
       },
       'setSystemUiChangeCallback': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_15.ServicesBinding>(target, 'ServicesBinding');
+        final t = D4.validateTarget<$flutter_14.ServicesBinding>(target, 'ServicesBinding');
         D4.requireMinArgs(positional, 1, 'setSystemUiChangeCallback');
         if (positional.isEmpty) {
           throw ArgumentError('setSystemUiChangeCallback: Missing required argument "callback" at position 0');
@@ -7119,17 +7125,17 @@ BridgedClass _createServicesBindingBridge() {
         return null;
       },
       'initializationComplete': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_15.ServicesBinding>(target, 'ServicesBinding');
+        final t = D4.validateTarget<$flutter_14.ServicesBinding>(target, 'ServicesBinding');
         return t.initializationComplete();
       },
       'debugCheckZone': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_15.ServicesBinding>(target, 'ServicesBinding');
+        final t = D4.validateTarget<$flutter_14.ServicesBinding>(target, 'ServicesBinding');
         D4.requireMinArgs(positional, 1, 'debugCheckZone');
         final entryPoint = D4.getRequiredArg<String>(positional, 0, 'entryPoint', 'debugCheckZone');
         return t.debugCheckZone(entryPoint);
       },
       'lockEvents': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_15.ServicesBinding>(target, 'ServicesBinding');
+        final t = D4.validateTarget<$flutter_14.ServicesBinding>(target, 'ServicesBinding');
         D4.requireMinArgs(positional, 1, 'lockEvents');
         if (positional.isEmpty) {
           throw ArgumentError('lockEvents: Missing required argument "callback" at position 0');
@@ -7138,20 +7144,20 @@ BridgedClass _createServicesBindingBridge() {
         return t.lockEvents((() { return Future.value(D4.callInterpreterCallback(visitor!, callbackRaw, [])); }) as Future<void> Function());
       },
       'unlocked': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_15.ServicesBinding>(target, 'ServicesBinding');
+        final t = D4.validateTarget<$flutter_14.ServicesBinding>(target, 'ServicesBinding');
         (t as dynamic).unlocked();
         return null;
       },
       'reassembleApplication': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_15.ServicesBinding>(target, 'ServicesBinding');
+        final t = D4.validateTarget<$flutter_14.ServicesBinding>(target, 'ServicesBinding');
         return t.reassembleApplication();
       },
       'performReassemble': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_15.ServicesBinding>(target, 'ServicesBinding');
+        final t = D4.validateTarget<$flutter_14.ServicesBinding>(target, 'ServicesBinding');
         return t.performReassemble();
       },
       'registerSignalServiceExtension': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_15.ServicesBinding>(target, 'ServicesBinding');
+        final t = D4.validateTarget<$flutter_14.ServicesBinding>(target, 'ServicesBinding');
         final name = D4.getRequiredNamedArg<String>(named, 'name', 'registerSignalServiceExtension');
         if (!named.containsKey('callback') || named['callback'] == null) {
           throw ArgumentError('registerSignalServiceExtension: Missing required named argument "callback"');
@@ -7161,7 +7167,7 @@ BridgedClass _createServicesBindingBridge() {
         return null;
       },
       'registerBoolServiceExtension': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_15.ServicesBinding>(target, 'ServicesBinding');
+        final t = D4.validateTarget<$flutter_14.ServicesBinding>(target, 'ServicesBinding');
         final name = D4.getRequiredNamedArg<String>(named, 'name', 'registerBoolServiceExtension');
         if (!named.containsKey('getter') || named['getter'] == null) {
           throw ArgumentError('registerBoolServiceExtension: Missing required named argument "getter"');
@@ -7175,7 +7181,7 @@ BridgedClass _createServicesBindingBridge() {
         return null;
       },
       'registerNumericServiceExtension': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_15.ServicesBinding>(target, 'ServicesBinding');
+        final t = D4.validateTarget<$flutter_14.ServicesBinding>(target, 'ServicesBinding');
         final name = D4.getRequiredNamedArg<String>(named, 'name', 'registerNumericServiceExtension');
         if (!named.containsKey('getter') || named['getter'] == null) {
           throw ArgumentError('registerNumericServiceExtension: Missing required named argument "getter"');
@@ -7189,7 +7195,7 @@ BridgedClass _createServicesBindingBridge() {
         return null;
       },
       'postEvent': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_15.ServicesBinding>(target, 'ServicesBinding');
+        final t = D4.validateTarget<$flutter_14.ServicesBinding>(target, 'ServicesBinding');
         D4.requireMinArgs(positional, 2, 'postEvent');
         final eventKind = D4.getRequiredArg<String>(positional, 0, 'eventKind', 'postEvent');
         if (positional.length <= 1) {
@@ -7200,7 +7206,7 @@ BridgedClass _createServicesBindingBridge() {
         return null;
       },
       'registerStringServiceExtension': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_15.ServicesBinding>(target, 'ServicesBinding');
+        final t = D4.validateTarget<$flutter_14.ServicesBinding>(target, 'ServicesBinding');
         final name = D4.getRequiredNamedArg<String>(named, 'name', 'registerStringServiceExtension');
         if (!named.containsKey('getter') || named['getter'] == null) {
           throw ArgumentError('registerStringServiceExtension: Missing required named argument "getter"');
@@ -7214,7 +7220,7 @@ BridgedClass _createServicesBindingBridge() {
         return null;
       },
       'registerServiceExtension': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_15.ServicesBinding>(target, 'ServicesBinding');
+        final t = D4.validateTarget<$flutter_14.ServicesBinding>(target, 'ServicesBinding');
         final name = D4.getRequiredNamedArg<String>(named, 'name', 'registerServiceExtension');
         if (!named.containsKey('callback') || named['callback'] == null) {
           throw ArgumentError('registerServiceExtension: Missing required named argument "callback"');
@@ -7224,11 +7230,11 @@ BridgedClass _createServicesBindingBridge() {
         return null;
       },
       'toString': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_15.ServicesBinding>(target, 'ServicesBinding');
+        final t = D4.validateTarget<$flutter_14.ServicesBinding>(target, 'ServicesBinding');
         return t.toString();
       },
       'addTimingsCallback': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_15.ServicesBinding>(target, 'ServicesBinding');
+        final t = D4.validateTarget<$flutter_14.ServicesBinding>(target, 'ServicesBinding');
         D4.requireMinArgs(positional, 1, 'addTimingsCallback');
         if (positional.isEmpty) {
           throw ArgumentError('addTimingsCallback: Missing required argument "callback" at position 0');
@@ -7238,7 +7244,7 @@ BridgedClass _createServicesBindingBridge() {
         return null;
       },
       'removeTimingsCallback': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_15.ServicesBinding>(target, 'ServicesBinding');
+        final t = D4.validateTarget<$flutter_14.ServicesBinding>(target, 'ServicesBinding');
         D4.requireMinArgs(positional, 1, 'removeTimingsCallback');
         if (positional.isEmpty) {
           throw ArgumentError('removeTimingsCallback: Missing required argument "callback" at position 0');
@@ -7248,35 +7254,35 @@ BridgedClass _createServicesBindingBridge() {
         return null;
       },
       'resetInternalState': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_15.ServicesBinding>(target, 'ServicesBinding');
+        final t = D4.validateTarget<$flutter_14.ServicesBinding>(target, 'ServicesBinding');
         t.resetInternalState();
         return null;
       },
       'handleAppLifecycleStateChanged': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_15.ServicesBinding>(target, 'ServicesBinding');
+        final t = D4.validateTarget<$flutter_14.ServicesBinding>(target, 'ServicesBinding');
         D4.requireMinArgs(positional, 1, 'handleAppLifecycleStateChanged');
         final state = D4.getRequiredArg<AppLifecycleState>(positional, 0, 'state', 'handleAppLifecycleStateChanged');
         t.handleAppLifecycleStateChanged(state);
         return null;
       },
       'scheduleTask': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_15.ServicesBinding>(target, 'ServicesBinding');
+        final t = D4.validateTarget<$flutter_14.ServicesBinding>(target, 'ServicesBinding');
         D4.requireMinArgs(positional, 2, 'scheduleTask');
         if (positional.isEmpty) {
           throw ArgumentError('scheduleTask: Missing required argument "task" at position 0');
         }
         final taskRaw = positional[0];
-        final priority = D4.getRequiredArg<$flutter_9.Priority>(positional, 1, 'priority', 'scheduleTask');
+        final priority = D4.getRequiredArg<$flutter_8.Priority>(positional, 1, 'priority', 'scheduleTask');
         final debugLabel = D4.getOptionalNamedArg<String?>(named, 'debugLabel');
         final flow = D4.getOptionalNamedArg<Flow?>(named, 'flow');
         return t.scheduleTask<Object?>((() { return D4.castCallbackResult<FutureOr<Object?>>(D4.callInterpreterCallback(visitor!, taskRaw, [])); }) as FutureOr<Object?> Function(), priority, debugLabel: debugLabel, flow: flow);
       },
       'handleEventLoopCallback': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_15.ServicesBinding>(target, 'ServicesBinding');
+        final t = D4.validateTarget<$flutter_14.ServicesBinding>(target, 'ServicesBinding');
         return t.handleEventLoopCallback();
       },
       'scheduleFrameCallback': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_15.ServicesBinding>(target, 'ServicesBinding');
+        final t = D4.validateTarget<$flutter_14.ServicesBinding>(target, 'ServicesBinding');
         D4.requireMinArgs(positional, 1, 'scheduleFrameCallback');
         if (positional.isEmpty) {
           throw ArgumentError('scheduleFrameCallback: Missing required argument "callback" at position 0');
@@ -7287,32 +7293,32 @@ BridgedClass _createServicesBindingBridge() {
         return t.scheduleFrameCallback((Duration p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, rescheduling: rescheduling, scheduleNewFrame: scheduleNewFrame);
       },
       'cancelFrameCallbackWithId': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_15.ServicesBinding>(target, 'ServicesBinding');
+        final t = D4.validateTarget<$flutter_14.ServicesBinding>(target, 'ServicesBinding');
         D4.requireMinArgs(positional, 1, 'cancelFrameCallbackWithId');
         final id = D4.getRequiredArg<int>(positional, 0, 'id', 'cancelFrameCallbackWithId');
         t.cancelFrameCallbackWithId(id);
         return null;
       },
       'debugAssertNoTransientCallbacks': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_15.ServicesBinding>(target, 'ServicesBinding');
+        final t = D4.validateTarget<$flutter_14.ServicesBinding>(target, 'ServicesBinding');
         D4.requireMinArgs(positional, 1, 'debugAssertNoTransientCallbacks');
         final reason = D4.getRequiredArg<String>(positional, 0, 'reason', 'debugAssertNoTransientCallbacks');
         return t.debugAssertNoTransientCallbacks(reason);
       },
       'debugAssertNoPendingPerformanceModeRequests': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_15.ServicesBinding>(target, 'ServicesBinding');
+        final t = D4.validateTarget<$flutter_14.ServicesBinding>(target, 'ServicesBinding');
         D4.requireMinArgs(positional, 1, 'debugAssertNoPendingPerformanceModeRequests');
         final reason = D4.getRequiredArg<String>(positional, 0, 'reason', 'debugAssertNoPendingPerformanceModeRequests');
         return t.debugAssertNoPendingPerformanceModeRequests(reason);
       },
       'debugAssertNoTimeDilation': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_15.ServicesBinding>(target, 'ServicesBinding');
+        final t = D4.validateTarget<$flutter_14.ServicesBinding>(target, 'ServicesBinding');
         D4.requireMinArgs(positional, 1, 'debugAssertNoTimeDilation');
         final reason = D4.getRequiredArg<String>(positional, 0, 'reason', 'debugAssertNoTimeDilation');
         return t.debugAssertNoTimeDilation(reason);
       },
       'addPersistentFrameCallback': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_15.ServicesBinding>(target, 'ServicesBinding');
+        final t = D4.validateTarget<$flutter_14.ServicesBinding>(target, 'ServicesBinding');
         D4.requireMinArgs(positional, 1, 'addPersistentFrameCallback');
         if (positional.isEmpty) {
           throw ArgumentError('addPersistentFrameCallback: Missing required argument "callback" at position 0');
@@ -7322,7 +7328,7 @@ BridgedClass _createServicesBindingBridge() {
         return null;
       },
       'addPostFrameCallback': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_15.ServicesBinding>(target, 'ServicesBinding');
+        final t = D4.validateTarget<$flutter_14.ServicesBinding>(target, 'ServicesBinding');
         D4.requireMinArgs(positional, 1, 'addPostFrameCallback');
         if (positional.isEmpty) {
           throw ArgumentError('addPostFrameCallback: Missing required argument "callback" at position 0');
@@ -7333,65 +7339,65 @@ BridgedClass _createServicesBindingBridge() {
         return null;
       },
       'ensureFrameCallbacksRegistered': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_15.ServicesBinding>(target, 'ServicesBinding');
+        final t = D4.validateTarget<$flutter_14.ServicesBinding>(target, 'ServicesBinding');
         t.ensureFrameCallbacksRegistered();
         return null;
       },
       'ensureVisualUpdate': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_15.ServicesBinding>(target, 'ServicesBinding');
+        final t = D4.validateTarget<$flutter_14.ServicesBinding>(target, 'ServicesBinding');
         t.ensureVisualUpdate();
         return null;
       },
       'scheduleFrame': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_15.ServicesBinding>(target, 'ServicesBinding');
+        final t = D4.validateTarget<$flutter_14.ServicesBinding>(target, 'ServicesBinding');
         t.scheduleFrame();
         return null;
       },
       'scheduleForcedFrame': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_15.ServicesBinding>(target, 'ServicesBinding');
+        final t = D4.validateTarget<$flutter_14.ServicesBinding>(target, 'ServicesBinding');
         t.scheduleForcedFrame();
         return null;
       },
       'scheduleWarmUpFrame': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_15.ServicesBinding>(target, 'ServicesBinding');
+        final t = D4.validateTarget<$flutter_14.ServicesBinding>(target, 'ServicesBinding');
         t.scheduleWarmUpFrame();
         return null;
       },
       'resetEpoch': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_15.ServicesBinding>(target, 'ServicesBinding');
+        final t = D4.validateTarget<$flutter_14.ServicesBinding>(target, 'ServicesBinding');
         t.resetEpoch();
         return null;
       },
       'handleBeginFrame': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_15.ServicesBinding>(target, 'ServicesBinding');
+        final t = D4.validateTarget<$flutter_14.ServicesBinding>(target, 'ServicesBinding');
         D4.requireMinArgs(positional, 1, 'handleBeginFrame');
         final rawTimeStamp = D4.getRequiredArg<Duration?>(positional, 0, 'rawTimeStamp', 'handleBeginFrame');
         t.handleBeginFrame(rawTimeStamp);
         return null;
       },
       'requestPerformanceMode': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_15.ServicesBinding>(target, 'ServicesBinding');
+        final t = D4.validateTarget<$flutter_14.ServicesBinding>(target, 'ServicesBinding');
         D4.requireMinArgs(positional, 1, 'requestPerformanceMode');
         final mode = D4.getRequiredArg<DartPerformanceMode>(positional, 0, 'mode', 'requestPerformanceMode');
         return t.requestPerformanceMode(mode);
       },
       'debugGetRequestedPerformanceMode': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_15.ServicesBinding>(target, 'ServicesBinding');
+        final t = D4.validateTarget<$flutter_14.ServicesBinding>(target, 'ServicesBinding');
         return t.debugGetRequestedPerformanceMode();
       },
       'handleDrawFrame': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_15.ServicesBinding>(target, 'ServicesBinding');
+        final t = D4.validateTarget<$flutter_14.ServicesBinding>(target, 'ServicesBinding');
         t.handleDrawFrame();
         return null;
       },
     },
     staticGetters: {
-      'instance': (visitor) => $flutter_15.ServicesBinding.instance,
-      'rootIsolateToken': (visitor) => $flutter_15.ServicesBinding.rootIsolateToken,
+      'instance': (visitor) => $flutter_14.ServicesBinding.instance,
+      'rootIsolateToken': (visitor) => $flutter_14.ServicesBinding.rootIsolateToken,
     },
     staticSetters: {
       'systemContextMenuClient': (visitor, value) => 
-        $flutter_15.ServicesBinding.systemContextMenuClient = D4.extractBridgedArgOrNull<$flutter_15.SystemContextMenuClient>(value, 'systemContextMenuClient'),
+        $flutter_14.ServicesBinding.systemContextMenuClient = D4.extractBridgedArgOrNull<$flutter_14.SystemContextMenuClient>(value, 'systemContextMenuClient'),
     },
     methodSignatures: {
       'initInstances': 'void initInstances()',
@@ -7482,21 +7488,21 @@ BridgedClass _createServicesBindingBridge() {
 
 BridgedClass _createSystemContextMenuClientBridge() {
   return BridgedClass(
-    nativeType: $flutter_15.SystemContextMenuClient,
+    nativeType: $flutter_14.SystemContextMenuClient,
     name: 'SystemContextMenuClient',
-    isAssignable: (v) => v is $flutter_15.SystemContextMenuClient,
+    isAssignable: (v) => v is $flutter_14.SystemContextMenuClient,
     canBeUsedAsMixin: true,
     isAbstract: true,
     constructors: {
     },
     methods: {
       'handleSystemHide': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_15.SystemContextMenuClient>(target, 'SystemContextMenuClient');
+        final t = D4.validateTarget<$flutter_14.SystemContextMenuClient>(target, 'SystemContextMenuClient');
         t.handleSystemHide();
         return null;
       },
       'handleCustomContextMenuAction': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_15.SystemContextMenuClient>(target, 'SystemContextMenuClient');
+        final t = D4.validateTarget<$flutter_14.SystemContextMenuClient>(target, 'SystemContextMenuClient');
         D4.requireMinArgs(positional, 1, 'handleCustomContextMenuAction');
         final actionId = D4.getRequiredArg<String>(positional, 0, 'actionId', 'handleCustomContextMenuAction');
         t.handleCustomContextMenuAction(actionId);
@@ -7516,20 +7522,20 @@ BridgedClass _createSystemContextMenuClientBridge() {
 
 BridgedClass _createBrowserContextMenuBridge() {
   return BridgedClass(
-    nativeType: $flutter_16.BrowserContextMenu,
+    nativeType: $flutter_15.BrowserContextMenu,
     name: 'BrowserContextMenu',
-    isAssignable: (v) => v is $flutter_16.BrowserContextMenu,
+    isAssignable: (v) => v is $flutter_15.BrowserContextMenu,
     constructors: {
     },
     staticGetters: {
-      'enabled': (visitor) => $flutter_16.BrowserContextMenu.enabled,
+      'enabled': (visitor) => $flutter_15.BrowserContextMenu.enabled,
     },
     staticMethods: {
       'disableContextMenu': (visitor, positional, named, typeArgs) {
-        return $flutter_16.BrowserContextMenu.disableContextMenu();
+        return $flutter_15.BrowserContextMenu.disableContextMenu();
       },
       'enableContextMenu': (visitor, positional, named, typeArgs) {
-        return $flutter_16.BrowserContextMenu.enableContextMenu();
+        return $flutter_15.BrowserContextMenu.enableContextMenu();
       },
     },
     staticMethodSignatures: {
@@ -7548,17 +7554,17 @@ BridgedClass _createBrowserContextMenuBridge() {
 
 BridgedClass _createClipboardDataBridge() {
   return BridgedClass(
-    nativeType: $flutter_17.ClipboardData,
+    nativeType: $flutter_16.ClipboardData,
     name: 'ClipboardData',
-    isAssignable: (v) => v is $flutter_17.ClipboardData,
+    isAssignable: (v) => v is $flutter_16.ClipboardData,
     constructors: {
       '': (visitor, positional, named) {
         final text = D4.getRequiredNamedArg<String>(named, 'text', 'ClipboardData');
-        return $flutter_17.ClipboardData(text: text);
+        return $flutter_16.ClipboardData(text: text);
       },
     },
     getters: {
-      'text': (visitor, target) => D4.validateTarget<$flutter_17.ClipboardData>(target, 'ClipboardData').text,
+      'text': (visitor, target) => D4.validateTarget<$flutter_16.ClipboardData>(target, 'ClipboardData').text,
     },
     constructorSignatures: {
       '': 'const ClipboardData({required String text})',
@@ -7575,28 +7581,28 @@ BridgedClass _createClipboardDataBridge() {
 
 BridgedClass _createClipboardBridge() {
   return BridgedClass(
-    nativeType: $flutter_17.Clipboard,
+    nativeType: $flutter_16.Clipboard,
     name: 'Clipboard',
-    isAssignable: (v) => v is $flutter_17.Clipboard,
+    isAssignable: (v) => v is $flutter_16.Clipboard,
     isAbstract: true,
     constructors: {
     },
     staticGetters: {
-      'kTextPlain': (visitor) => $flutter_17.Clipboard.kTextPlain,
+      'kTextPlain': (visitor) => $flutter_16.Clipboard.kTextPlain,
     },
     staticMethods: {
       'setData': (visitor, positional, named, typeArgs) {
         D4.requireMinArgs(positional, 1, 'setData');
-        final data = D4.getRequiredArg<$flutter_17.ClipboardData>(positional, 0, 'data', 'setData');
-        return $flutter_17.Clipboard.setData(data);
+        final data = D4.getRequiredArg<$flutter_16.ClipboardData>(positional, 0, 'data', 'setData');
+        return $flutter_16.Clipboard.setData(data);
       },
       'getData': (visitor, positional, named, typeArgs) {
         D4.requireMinArgs(positional, 1, 'getData');
         final format = D4.getRequiredArg<String>(positional, 0, 'format', 'getData');
-        return $flutter_17.Clipboard.getData(format);
+        return $flutter_16.Clipboard.getData(format);
       },
       'hasStrings': (visitor, positional, named, typeArgs) {
-        return $flutter_17.Clipboard.hasStrings();
+        return $flutter_16.Clipboard.hasStrings();
       },
     },
     staticMethodSignatures: {
@@ -7616,20 +7622,20 @@ BridgedClass _createClipboardBridge() {
 
 BridgedClass _createDeferredComponentBridge() {
   return BridgedClass(
-    nativeType: $flutter_19.DeferredComponent,
+    nativeType: $flutter_18.DeferredComponent,
     name: 'DeferredComponent',
-    isAssignable: (v) => v is $flutter_19.DeferredComponent,
+    isAssignable: (v) => v is $flutter_18.DeferredComponent,
     isAbstract: true,
     constructors: {
     },
     staticMethods: {
       'installDeferredComponent': (visitor, positional, named, typeArgs) {
         final componentName = D4.getRequiredNamedArg<String>(named, 'componentName', 'installDeferredComponent');
-        return $flutter_19.DeferredComponent.installDeferredComponent(componentName: componentName);
+        return $flutter_18.DeferredComponent.installDeferredComponent(componentName: componentName);
       },
       'uninstallDeferredComponent': (visitor, positional, named, typeArgs) {
         final componentName = D4.getRequiredNamedArg<String>(named, 'componentName', 'uninstallDeferredComponent');
-        return $flutter_19.DeferredComponent.uninstallDeferredComponent(componentName: componentName);
+        return $flutter_18.DeferredComponent.uninstallDeferredComponent(componentName: componentName);
       },
     },
     staticMethodSignatures: {
@@ -7645,19 +7651,19 @@ BridgedClass _createDeferredComponentBridge() {
 
 BridgedClass _createFlutterVersionBridge() {
   return BridgedClass(
-    nativeType: $flutter_21.FlutterVersion,
+    nativeType: $flutter_20.FlutterVersion,
     name: 'FlutterVersion',
-    isAssignable: (v) => v is $flutter_21.FlutterVersion,
+    isAssignable: (v) => v is $flutter_20.FlutterVersion,
     isAbstract: true,
     constructors: {
     },
     staticGetters: {
-      'version': (visitor) => $flutter_21.FlutterVersion.version,
-      'channel': (visitor) => $flutter_21.FlutterVersion.channel,
-      'gitUrl': (visitor) => $flutter_21.FlutterVersion.gitUrl,
-      'frameworkRevision': (visitor) => $flutter_21.FlutterVersion.frameworkRevision,
-      'engineRevision': (visitor) => $flutter_21.FlutterVersion.engineRevision,
-      'dartVersion': (visitor) => $flutter_21.FlutterVersion.dartVersion,
+      'version': (visitor) => $flutter_20.FlutterVersion.version,
+      'channel': (visitor) => $flutter_20.FlutterVersion.channel,
+      'gitUrl': (visitor) => $flutter_20.FlutterVersion.gitUrl,
+      'frameworkRevision': (visitor) => $flutter_20.FlutterVersion.frameworkRevision,
+      'engineRevision': (visitor) => $flutter_20.FlutterVersion.engineRevision,
+      'dartVersion': (visitor) => $flutter_20.FlutterVersion.dartVersion,
     },
     staticGetterSignatures: {
       'version': 'String? get version',
@@ -7676,33 +7682,33 @@ BridgedClass _createFlutterVersionBridge() {
 
 BridgedClass _createFontLoaderBridge() {
   return BridgedClass(
-    nativeType: $flutter_22.FontLoader,
+    nativeType: $flutter_21.FontLoader,
     name: 'FontLoader',
-    isAssignable: (v) => v is $flutter_22.FontLoader,
+    isAssignable: (v) => v is $flutter_21.FontLoader,
     constructors: {
       '': (visitor, positional, named) {
         D4.requireMinArgs(positional, 1, 'FontLoader');
         final family = D4.getRequiredArg<String>(positional, 0, 'family', 'FontLoader');
-        return $flutter_22.FontLoader(family);
+        return $flutter_21.FontLoader(family);
       },
     },
     getters: {
-      'family': (visitor, target) => D4.validateTarget<$flutter_22.FontLoader>(target, 'FontLoader').family,
+      'family': (visitor, target) => D4.validateTarget<$flutter_21.FontLoader>(target, 'FontLoader').family,
     },
     methods: {
       'addFont': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_22.FontLoader>(target, 'FontLoader');
+        final t = D4.validateTarget<$flutter_21.FontLoader>(target, 'FontLoader');
         D4.requireMinArgs(positional, 1, 'addFont');
         final bytes = D4.getRequiredArg<Future<ByteData>>(positional, 0, 'bytes', 'addFont');
         t.addFont(bytes);
         return null;
       },
       'load': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_22.FontLoader>(target, 'FontLoader');
+        final t = D4.validateTarget<$flutter_21.FontLoader>(target, 'FontLoader');
         return t.load();
       },
       'loadFont': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_22.FontLoader>(target, 'FontLoader');
+        final t = D4.validateTarget<$flutter_21.FontLoader>(target, 'FontLoader');
         D4.requireMinArgs(positional, 2, 'loadFont');
         final list = D4.getRequiredArg<Uint8List>(positional, 0, 'list', 'loadFont');
         final family = D4.getRequiredArg<String>(positional, 1, 'family', 'loadFont');
@@ -7729,36 +7735,36 @@ BridgedClass _createFontLoaderBridge() {
 
 BridgedClass _createHapticFeedbackBridge() {
   return BridgedClass(
-    nativeType: $flutter_23.HapticFeedback,
+    nativeType: $flutter_22.HapticFeedback,
     name: 'HapticFeedback',
-    isAssignable: (v) => v is $flutter_23.HapticFeedback,
+    isAssignable: (v) => v is $flutter_22.HapticFeedback,
     isAbstract: true,
     constructors: {
     },
     staticMethods: {
       'vibrate': (visitor, positional, named, typeArgs) {
-        return $flutter_23.HapticFeedback.vibrate();
+        return $flutter_22.HapticFeedback.vibrate();
       },
       'lightImpact': (visitor, positional, named, typeArgs) {
-        return $flutter_23.HapticFeedback.lightImpact();
+        return $flutter_22.HapticFeedback.lightImpact();
       },
       'mediumImpact': (visitor, positional, named, typeArgs) {
-        return $flutter_23.HapticFeedback.mediumImpact();
+        return $flutter_22.HapticFeedback.mediumImpact();
       },
       'heavyImpact': (visitor, positional, named, typeArgs) {
-        return $flutter_23.HapticFeedback.heavyImpact();
+        return $flutter_22.HapticFeedback.heavyImpact();
       },
       'selectionClick': (visitor, positional, named, typeArgs) {
-        return $flutter_23.HapticFeedback.selectionClick();
+        return $flutter_22.HapticFeedback.selectionClick();
       },
       'successNotification': (visitor, positional, named, typeArgs) {
-        return $flutter_23.HapticFeedback.successNotification();
+        return $flutter_22.HapticFeedback.successNotification();
       },
       'warningNotification': (visitor, positional, named, typeArgs) {
-        return $flutter_23.HapticFeedback.warningNotification();
+        return $flutter_22.HapticFeedback.warningNotification();
       },
       'errorNotification': (visitor, positional, named, typeArgs) {
-        return $flutter_23.HapticFeedback.errorNotification();
+        return $flutter_22.HapticFeedback.errorNotification();
       },
     },
     staticMethodSignatures: {
@@ -7780,15 +7786,15 @@ BridgedClass _createHapticFeedbackBridge() {
 
 BridgedClass _createKeyboardInsertedContentBridge() {
   return BridgedClass(
-    nativeType: $flutter_25.KeyboardInsertedContent,
+    nativeType: $flutter_24.KeyboardInsertedContent,
     name: 'KeyboardInsertedContent',
-    isAssignable: (v) => v is $flutter_25.KeyboardInsertedContent,
+    isAssignable: (v) => v is $flutter_24.KeyboardInsertedContent,
     constructors: {
       '': (visitor, positional, named) {
         final mimeType = D4.getRequiredNamedArg<String>(named, 'mimeType', 'KeyboardInsertedContent');
         final uri = D4.getRequiredNamedArg<String>(named, 'uri', 'KeyboardInsertedContent');
         final data = D4.getOptionalNamedArg<Uint8List?>(named, 'data');
-        return $flutter_25.KeyboardInsertedContent(mimeType: mimeType, uri: uri, data: data);
+        return $flutter_24.KeyboardInsertedContent(mimeType: mimeType, uri: uri, data: data);
       },
       'fromJson': (visitor, positional, named) {
         D4.requireMinArgs(positional, 1, 'KeyboardInsertedContent');
@@ -7796,23 +7802,23 @@ BridgedClass _createKeyboardInsertedContentBridge() {
           throw ArgumentError('KeyboardInsertedContent: Missing required argument "metadata" at position 0');
         }
         final metadata = D4.coerceMap<String, dynamic>(positional[0], 'metadata');
-        return $flutter_25.KeyboardInsertedContent.fromJson(metadata);
+        return $flutter_24.KeyboardInsertedContent.fromJson(metadata);
       },
     },
     getters: {
-      'mimeType': (visitor, target) => D4.validateTarget<$flutter_25.KeyboardInsertedContent>(target, 'KeyboardInsertedContent').mimeType,
-      'uri': (visitor, target) => D4.validateTarget<$flutter_25.KeyboardInsertedContent>(target, 'KeyboardInsertedContent').uri,
-      'data': (visitor, target) => D4.validateTarget<$flutter_25.KeyboardInsertedContent>(target, 'KeyboardInsertedContent').data,
-      'hasData': (visitor, target) => D4.validateTarget<$flutter_25.KeyboardInsertedContent>(target, 'KeyboardInsertedContent').hasData,
-      'hashCode': (visitor, target) => D4.validateTarget<$flutter_25.KeyboardInsertedContent>(target, 'KeyboardInsertedContent').hashCode,
+      'mimeType': (visitor, target) => D4.validateTarget<$flutter_24.KeyboardInsertedContent>(target, 'KeyboardInsertedContent').mimeType,
+      'uri': (visitor, target) => D4.validateTarget<$flutter_24.KeyboardInsertedContent>(target, 'KeyboardInsertedContent').uri,
+      'data': (visitor, target) => D4.validateTarget<$flutter_24.KeyboardInsertedContent>(target, 'KeyboardInsertedContent').data,
+      'hasData': (visitor, target) => D4.validateTarget<$flutter_24.KeyboardInsertedContent>(target, 'KeyboardInsertedContent').hasData,
+      'hashCode': (visitor, target) => D4.validateTarget<$flutter_24.KeyboardInsertedContent>(target, 'KeyboardInsertedContent').hashCode,
     },
     methods: {
       'toString': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_25.KeyboardInsertedContent>(target, 'KeyboardInsertedContent');
+        final t = D4.validateTarget<$flutter_24.KeyboardInsertedContent>(target, 'KeyboardInsertedContent');
         return t.toString();
       },
       '==': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_25.KeyboardInsertedContent>(target, 'KeyboardInsertedContent');
+        final t = D4.validateTarget<$flutter_24.KeyboardInsertedContent>(target, 'KeyboardInsertedContent');
         // GEN-103: Dart spec — non-null == null is always false.
         if (positional.isEmpty || positional[0] == null) return false;
         final other = D4.getRequiredArg<Object>(positional, 0, 'other', 'operator==');
@@ -7842,18 +7848,18 @@ BridgedClass _createKeyboardInsertedContentBridge() {
 
 BridgedClass _createLiveTextBridge() {
   return BridgedClass(
-    nativeType: $flutter_28.LiveText,
+    nativeType: $flutter_27.LiveText,
     name: 'LiveText',
-    isAssignable: (v) => v is $flutter_28.LiveText,
+    isAssignable: (v) => v is $flutter_27.LiveText,
     isAbstract: true,
     constructors: {
     },
     staticMethods: {
       'isLiveTextInputAvailable': (visitor, positional, named, typeArgs) {
-        return $flutter_28.LiveText.isLiveTextInputAvailable();
+        return $flutter_27.LiveText.isLiveTextInputAvailable();
       },
       'startLiveTextInput': (visitor, positional, named, typeArgs) {
-        return $flutter_28.LiveText.startLiveTextInput();
+        return $flutter_27.LiveText.startLiveTextInput();
       },
     },
     staticMethodSignatures: {
@@ -7869,21 +7875,21 @@ BridgedClass _createLiveTextBridge() {
 
 BridgedClass _createMessageCodecBridge() {
   return BridgedClass(
-    nativeType: $flutter_29.MessageCodec,
+    nativeType: $flutter_28.MessageCodec,
     name: 'MessageCodec',
-    isAssignable: (v) => v is $flutter_29.MessageCodec,
+    isAssignable: (v) => v is $flutter_28.MessageCodec,
     isAbstract: true,
     constructors: {
     },
     methods: {
       'encodeMessage': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_29.MessageCodec>(target, 'MessageCodec');
+        final t = D4.validateTarget<$flutter_28.MessageCodec>(target, 'MessageCodec');
         D4.requireMinArgs(positional, 1, 'encodeMessage');
         final message = D4.getRequiredArg<dynamic>(positional, 0, 'message', 'encodeMessage');
         return t.encodeMessage(message);
       },
       'decodeMessage': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_29.MessageCodec>(target, 'MessageCodec');
+        final t = D4.validateTarget<$flutter_28.MessageCodec>(target, 'MessageCodec');
         D4.requireMinArgs(positional, 1, 'decodeMessage');
         final message = D4.getRequiredArg<ByteData?>(positional, 0, 'message', 'decodeMessage');
         return t.decodeMessage(message);
@@ -7902,24 +7908,24 @@ BridgedClass _createMessageCodecBridge() {
 
 BridgedClass _createMethodCallBridge() {
   return BridgedClass(
-    nativeType: $flutter_29.MethodCall,
+    nativeType: $flutter_28.MethodCall,
     name: 'MethodCall',
-    isAssignable: (v) => v is $flutter_29.MethodCall,
+    isAssignable: (v) => v is $flutter_28.MethodCall,
     constructors: {
       '': (visitor, positional, named) {
         D4.requireMinArgs(positional, 1, 'MethodCall');
         final method = D4.getRequiredArg<String>(positional, 0, 'method', 'MethodCall');
         final arguments = D4.getOptionalArg<dynamic>(positional, 1, 'arguments');
-        return $flutter_29.MethodCall(method, arguments);
+        return $flutter_28.MethodCall(method, arguments);
       },
     },
     getters: {
-      'method': (visitor, target) => D4.validateTarget<$flutter_29.MethodCall>(target, 'MethodCall').method,
-      'arguments': (visitor, target) => D4.validateTarget<$flutter_29.MethodCall>(target, 'MethodCall').arguments,
+      'method': (visitor, target) => D4.validateTarget<$flutter_28.MethodCall>(target, 'MethodCall').method,
+      'arguments': (visitor, target) => D4.validateTarget<$flutter_28.MethodCall>(target, 'MethodCall').arguments,
     },
     methods: {
       'toString': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_29.MethodCall>(target, 'MethodCall');
+        final t = D4.validateTarget<$flutter_28.MethodCall>(target, 'MethodCall');
         return t.toString();
       },
     },
@@ -7942,39 +7948,39 @@ BridgedClass _createMethodCallBridge() {
 
 BridgedClass _createMethodCodecBridge() {
   return BridgedClass(
-    nativeType: $flutter_29.MethodCodec,
+    nativeType: $flutter_28.MethodCodec,
     name: 'MethodCodec',
-    isAssignable: (v) => v is $flutter_29.MethodCodec,
+    isAssignable: (v) => v is $flutter_28.MethodCodec,
     isAbstract: true,
     constructors: {
     },
     methods: {
       'encodeMethodCall': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_29.MethodCodec>(target, 'MethodCodec');
+        final t = D4.validateTarget<$flutter_28.MethodCodec>(target, 'MethodCodec');
         D4.requireMinArgs(positional, 1, 'encodeMethodCall');
-        final methodCall = D4.getRequiredArg<$flutter_29.MethodCall>(positional, 0, 'methodCall', 'encodeMethodCall');
+        final methodCall = D4.getRequiredArg<$flutter_28.MethodCall>(positional, 0, 'methodCall', 'encodeMethodCall');
         return t.encodeMethodCall(methodCall);
       },
       'decodeMethodCall': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_29.MethodCodec>(target, 'MethodCodec');
+        final t = D4.validateTarget<$flutter_28.MethodCodec>(target, 'MethodCodec');
         D4.requireMinArgs(positional, 1, 'decodeMethodCall');
         final methodCall = D4.getRequiredArg<ByteData?>(positional, 0, 'methodCall', 'decodeMethodCall');
         return t.decodeMethodCall(methodCall);
       },
       'decodeEnvelope': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_29.MethodCodec>(target, 'MethodCodec');
+        final t = D4.validateTarget<$flutter_28.MethodCodec>(target, 'MethodCodec');
         D4.requireMinArgs(positional, 1, 'decodeEnvelope');
         final envelope = D4.getRequiredArg<ByteData>(positional, 0, 'envelope', 'decodeEnvelope');
         return t.decodeEnvelope(envelope);
       },
       'encodeSuccessEnvelope': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_29.MethodCodec>(target, 'MethodCodec');
+        final t = D4.validateTarget<$flutter_28.MethodCodec>(target, 'MethodCodec');
         D4.requireMinArgs(positional, 1, 'encodeSuccessEnvelope');
         final result = D4.getRequiredArg<Object?>(positional, 0, 'result', 'encodeSuccessEnvelope');
         return t.encodeSuccessEnvelope(result);
       },
       'encodeErrorEnvelope': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_29.MethodCodec>(target, 'MethodCodec');
+        final t = D4.validateTarget<$flutter_28.MethodCodec>(target, 'MethodCodec');
         final code = D4.getRequiredNamedArg<String>(named, 'code', 'encodeErrorEnvelope');
         final message = D4.getOptionalNamedArg<String?>(named, 'message');
         final details = D4.getOptionalNamedArg<Object?>(named, 'details');
@@ -7997,9 +8003,9 @@ BridgedClass _createMethodCodecBridge() {
 
 BridgedClass _createPlatformExceptionBridge() {
   return BridgedClass(
-    nativeType: $flutter_29.PlatformException,
+    nativeType: $flutter_28.PlatformException,
     name: 'PlatformException',
-    isAssignable: (v) => v is $flutter_29.PlatformException,
+    isAssignable: (v) => v is $flutter_28.PlatformException,
     hierarchyDepth: 1,
     constructors: {
       '': (visitor, positional, named) {
@@ -8007,24 +8013,24 @@ BridgedClass _createPlatformExceptionBridge() {
         final message = D4.getOptionalNamedArg<String?>(named, 'message');
         final stacktrace = D4.getOptionalNamedArg<String?>(named, 'stacktrace');
         if (!named.containsKey('details')) {
-          return $flutter_29.PlatformException(code: code, message: message, stacktrace: stacktrace);
+          return $flutter_28.PlatformException(code: code, message: message, stacktrace: stacktrace);
         }
         if (named.containsKey('details')) {
           final details = D4.getRequiredNamedArg<dynamic>(named, 'details', 'PlatformException');
-          return $flutter_29.PlatformException(code: code, message: message, stacktrace: stacktrace, details: details);
+          return $flutter_28.PlatformException(code: code, message: message, stacktrace: stacktrace, details: details);
         }
         throw StateError('Unreachable: all named parameter combinations should be covered');
       },
     },
     getters: {
-      'code': (visitor, target) => D4.validateTarget<$flutter_29.PlatformException>(target, 'PlatformException').code,
-      'message': (visitor, target) => D4.validateTarget<$flutter_29.PlatformException>(target, 'PlatformException').message,
-      'details': (visitor, target) => D4.validateTarget<$flutter_29.PlatformException>(target, 'PlatformException').details,
-      'stacktrace': (visitor, target) => D4.validateTarget<$flutter_29.PlatformException>(target, 'PlatformException').stacktrace,
+      'code': (visitor, target) => D4.validateTarget<$flutter_28.PlatformException>(target, 'PlatformException').code,
+      'message': (visitor, target) => D4.validateTarget<$flutter_28.PlatformException>(target, 'PlatformException').message,
+      'details': (visitor, target) => D4.validateTarget<$flutter_28.PlatformException>(target, 'PlatformException').details,
+      'stacktrace': (visitor, target) => D4.validateTarget<$flutter_28.PlatformException>(target, 'PlatformException').stacktrace,
     },
     methods: {
       'toString': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_29.PlatformException>(target, 'PlatformException');
+        final t = D4.validateTarget<$flutter_28.PlatformException>(target, 'PlatformException');
         return t.toString();
       },
     },
@@ -8049,22 +8055,22 @@ BridgedClass _createPlatformExceptionBridge() {
 
 BridgedClass _createMissingPluginExceptionBridge() {
   return BridgedClass(
-    nativeType: $flutter_29.MissingPluginException,
+    nativeType: $flutter_28.MissingPluginException,
     name: 'MissingPluginException',
-    isAssignable: (v) => v is $flutter_29.MissingPluginException,
+    isAssignable: (v) => v is $flutter_28.MissingPluginException,
     hierarchyDepth: 1,
     constructors: {
       '': (visitor, positional, named) {
         final message = D4.getOptionalArg<String?>(positional, 0, 'message');
-        return $flutter_29.MissingPluginException(message);
+        return $flutter_28.MissingPluginException(message);
       },
     },
     getters: {
-      'message': (visitor, target) => D4.validateTarget<$flutter_29.MissingPluginException>(target, 'MissingPluginException').message,
+      'message': (visitor, target) => D4.validateTarget<$flutter_28.MissingPluginException>(target, 'MissingPluginException').message,
     },
     methods: {
       'toString': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_29.MissingPluginException>(target, 'MissingPluginException');
+        final t = D4.validateTarget<$flutter_28.MissingPluginException>(target, 'MissingPluginException');
         return t.toString();
       },
     },
@@ -8086,24 +8092,24 @@ BridgedClass _createMissingPluginExceptionBridge() {
 
 BridgedClass _createBinaryCodecBridge() {
   return BridgedClass(
-    nativeType: $flutter_30.BinaryCodec,
+    nativeType: $flutter_29.BinaryCodec,
     name: 'BinaryCodec',
-    isAssignable: (v) => v is $flutter_30.BinaryCodec,
+    isAssignable: (v) => v is $flutter_29.BinaryCodec,
     hierarchyDepth: 1,
     constructors: {
       '': (visitor, positional, named) {
-        return $flutter_30.BinaryCodec();
+        return $flutter_29.BinaryCodec();
       },
     },
     methods: {
       'decodeMessage': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_30.BinaryCodec>(target, 'BinaryCodec');
+        final t = D4.validateTarget<$flutter_29.BinaryCodec>(target, 'BinaryCodec');
         D4.requireMinArgs(positional, 1, 'decodeMessage');
         final message = D4.getRequiredArg<ByteData?>(positional, 0, 'message', 'decodeMessage');
         return t.decodeMessage(message);
       },
       'encodeMessage': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_30.BinaryCodec>(target, 'BinaryCodec');
+        final t = D4.validateTarget<$flutter_29.BinaryCodec>(target, 'BinaryCodec');
         D4.requireMinArgs(positional, 1, 'encodeMessage');
         final message = D4.getRequiredArg<ByteData?>(positional, 0, 'message', 'encodeMessage');
         return t.encodeMessage(message);
@@ -8125,24 +8131,24 @@ BridgedClass _createBinaryCodecBridge() {
 
 BridgedClass _createStringCodecBridge() {
   return BridgedClass(
-    nativeType: $flutter_30.StringCodec,
+    nativeType: $flutter_29.StringCodec,
     name: 'StringCodec',
-    isAssignable: (v) => v is $flutter_30.StringCodec,
+    isAssignable: (v) => v is $flutter_29.StringCodec,
     hierarchyDepth: 1,
     constructors: {
       '': (visitor, positional, named) {
-        return $flutter_30.StringCodec();
+        return $flutter_29.StringCodec();
       },
     },
     methods: {
       'decodeMessage': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_30.StringCodec>(target, 'StringCodec');
+        final t = D4.validateTarget<$flutter_29.StringCodec>(target, 'StringCodec');
         D4.requireMinArgs(positional, 1, 'decodeMessage');
         final message = D4.getRequiredArg<ByteData?>(positional, 0, 'message', 'decodeMessage');
         return t.decodeMessage(message);
       },
       'encodeMessage': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_30.StringCodec>(target, 'StringCodec');
+        final t = D4.validateTarget<$flutter_29.StringCodec>(target, 'StringCodec');
         D4.requireMinArgs(positional, 1, 'encodeMessage');
         final message = D4.getRequiredArg<String?>(positional, 0, 'message', 'encodeMessage');
         return t.encodeMessage(message);
@@ -8164,24 +8170,24 @@ BridgedClass _createStringCodecBridge() {
 
 BridgedClass _createJSONMessageCodecBridge() {
   return BridgedClass(
-    nativeType: $flutter_30.JSONMessageCodec,
+    nativeType: $flutter_29.JSONMessageCodec,
     name: 'JSONMessageCodec',
-    isAssignable: (v) => v is $flutter_30.JSONMessageCodec,
+    isAssignable: (v) => v is $flutter_29.JSONMessageCodec,
     hierarchyDepth: 1,
     constructors: {
       '': (visitor, positional, named) {
-        return $flutter_30.JSONMessageCodec();
+        return $flutter_29.JSONMessageCodec();
       },
     },
     methods: {
       'encodeMessage': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_30.JSONMessageCodec>(target, 'JSONMessageCodec');
+        final t = D4.validateTarget<$flutter_29.JSONMessageCodec>(target, 'JSONMessageCodec');
         D4.requireMinArgs(positional, 1, 'encodeMessage');
         final message = D4.getRequiredArg<Object?>(positional, 0, 'message', 'encodeMessage');
         return t.encodeMessage(message);
       },
       'decodeMessage': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_30.JSONMessageCodec>(target, 'JSONMessageCodec');
+        final t = D4.validateTarget<$flutter_29.JSONMessageCodec>(target, 'JSONMessageCodec');
         D4.requireMinArgs(positional, 1, 'decodeMessage');
         final message = D4.getRequiredArg<ByteData?>(positional, 0, 'message', 'decodeMessage');
         return t.decodeMessage(message);
@@ -8203,42 +8209,42 @@ BridgedClass _createJSONMessageCodecBridge() {
 
 BridgedClass _createJSONMethodCodecBridge() {
   return BridgedClass(
-    nativeType: $flutter_30.JSONMethodCodec,
+    nativeType: $flutter_29.JSONMethodCodec,
     name: 'JSONMethodCodec',
-    isAssignable: (v) => v is $flutter_30.JSONMethodCodec,
+    isAssignable: (v) => v is $flutter_29.JSONMethodCodec,
     hierarchyDepth: 1,
     constructors: {
       '': (visitor, positional, named) {
-        return $flutter_30.JSONMethodCodec();
+        return $flutter_29.JSONMethodCodec();
       },
     },
     methods: {
       'encodeMethodCall': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_30.JSONMethodCodec>(target, 'JSONMethodCodec');
+        final t = D4.validateTarget<$flutter_29.JSONMethodCodec>(target, 'JSONMethodCodec');
         D4.requireMinArgs(positional, 1, 'encodeMethodCall');
-        final methodCall = D4.getRequiredArg<$flutter_29.MethodCall>(positional, 0, 'methodCall', 'encodeMethodCall');
+        final methodCall = D4.getRequiredArg<$flutter_28.MethodCall>(positional, 0, 'methodCall', 'encodeMethodCall');
         return t.encodeMethodCall(methodCall);
       },
       'decodeMethodCall': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_30.JSONMethodCodec>(target, 'JSONMethodCodec');
+        final t = D4.validateTarget<$flutter_29.JSONMethodCodec>(target, 'JSONMethodCodec');
         D4.requireMinArgs(positional, 1, 'decodeMethodCall');
         final methodCall = D4.getRequiredArg<ByteData?>(positional, 0, 'methodCall', 'decodeMethodCall');
         return t.decodeMethodCall(methodCall);
       },
       'decodeEnvelope': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_30.JSONMethodCodec>(target, 'JSONMethodCodec');
+        final t = D4.validateTarget<$flutter_29.JSONMethodCodec>(target, 'JSONMethodCodec');
         D4.requireMinArgs(positional, 1, 'decodeEnvelope');
         final envelope = D4.getRequiredArg<ByteData>(positional, 0, 'envelope', 'decodeEnvelope');
         return t.decodeEnvelope(envelope);
       },
       'encodeSuccessEnvelope': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_30.JSONMethodCodec>(target, 'JSONMethodCodec');
+        final t = D4.validateTarget<$flutter_29.JSONMethodCodec>(target, 'JSONMethodCodec');
         D4.requireMinArgs(positional, 1, 'encodeSuccessEnvelope');
         final result = D4.getRequiredArg<Object?>(positional, 0, 'result', 'encodeSuccessEnvelope');
         return t.encodeSuccessEnvelope(result);
       },
       'encodeErrorEnvelope': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_30.JSONMethodCodec>(target, 'JSONMethodCodec');
+        final t = D4.validateTarget<$flutter_29.JSONMethodCodec>(target, 'JSONMethodCodec');
         final code = D4.getRequiredNamedArg<String>(named, 'code', 'encodeErrorEnvelope');
         final message = D4.getOptionalNamedArg<String?>(named, 'message');
         final details = D4.getOptionalNamedArg<Object?>(named, 'details');
@@ -8264,61 +8270,61 @@ BridgedClass _createJSONMethodCodecBridge() {
 
 BridgedClass _createStandardMessageCodecBridge() {
   return BridgedClass(
-    nativeType: $flutter_30.StandardMessageCodec,
+    nativeType: $flutter_29.StandardMessageCodec,
     name: 'StandardMessageCodec',
-    isAssignable: (v) => v is $flutter_30.StandardMessageCodec,
+    isAssignable: (v) => v is $flutter_29.StandardMessageCodec,
     hierarchyDepth: 1,
     constructors: {
       '': (visitor, positional, named) {
-        return $flutter_30.StandardMessageCodec();
+        return $flutter_29.StandardMessageCodec();
       },
     },
     methods: {
       'encodeMessage': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_30.StandardMessageCodec>(target, 'StandardMessageCodec');
+        final t = D4.validateTarget<$flutter_29.StandardMessageCodec>(target, 'StandardMessageCodec');
         D4.requireMinArgs(positional, 1, 'encodeMessage');
         final message = D4.getRequiredArg<Object?>(positional, 0, 'message', 'encodeMessage');
         return t.encodeMessage(message);
       },
       'decodeMessage': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_30.StandardMessageCodec>(target, 'StandardMessageCodec');
+        final t = D4.validateTarget<$flutter_29.StandardMessageCodec>(target, 'StandardMessageCodec');
         D4.requireMinArgs(positional, 1, 'decodeMessage');
         final message = D4.getRequiredArg<ByteData?>(positional, 0, 'message', 'decodeMessage');
         return t.decodeMessage(message);
       },
       'writeValue': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_30.StandardMessageCodec>(target, 'StandardMessageCodec');
+        final t = D4.validateTarget<$flutter_29.StandardMessageCodec>(target, 'StandardMessageCodec');
         D4.requireMinArgs(positional, 2, 'writeValue');
-        final buffer = D4.getRequiredArg<$flutter_6.WriteBuffer>(positional, 0, 'buffer', 'writeValue');
+        final buffer = D4.getRequiredArg<$flutter_5.WriteBuffer>(positional, 0, 'buffer', 'writeValue');
         final value = D4.getRequiredArg<Object?>(positional, 1, 'value', 'writeValue');
         t.writeValue(buffer, value);
         return null;
       },
       'readValue': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_30.StandardMessageCodec>(target, 'StandardMessageCodec');
+        final t = D4.validateTarget<$flutter_29.StandardMessageCodec>(target, 'StandardMessageCodec');
         D4.requireMinArgs(positional, 1, 'readValue');
-        final buffer = D4.getRequiredArg<$flutter_6.ReadBuffer>(positional, 0, 'buffer', 'readValue');
+        final buffer = D4.getRequiredArg<$flutter_5.ReadBuffer>(positional, 0, 'buffer', 'readValue');
         return t.readValue(buffer);
       },
       'readValueOfType': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_30.StandardMessageCodec>(target, 'StandardMessageCodec');
+        final t = D4.validateTarget<$flutter_29.StandardMessageCodec>(target, 'StandardMessageCodec');
         D4.requireMinArgs(positional, 2, 'readValueOfType');
         final type = D4.getRequiredArg<int>(positional, 0, 'type', 'readValueOfType');
-        final buffer = D4.getRequiredArg<$flutter_6.ReadBuffer>(positional, 1, 'buffer', 'readValueOfType');
+        final buffer = D4.getRequiredArg<$flutter_5.ReadBuffer>(positional, 1, 'buffer', 'readValueOfType');
         return t.readValueOfType(type, buffer);
       },
       'writeSize': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_30.StandardMessageCodec>(target, 'StandardMessageCodec');
+        final t = D4.validateTarget<$flutter_29.StandardMessageCodec>(target, 'StandardMessageCodec');
         D4.requireMinArgs(positional, 2, 'writeSize');
-        final buffer = D4.getRequiredArg<$flutter_6.WriteBuffer>(positional, 0, 'buffer', 'writeSize');
+        final buffer = D4.getRequiredArg<$flutter_5.WriteBuffer>(positional, 0, 'buffer', 'writeSize');
         final value = D4.getRequiredArg<int>(positional, 1, 'value', 'writeSize');
         t.writeSize(buffer, value);
         return null;
       },
       'readSize': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_30.StandardMessageCodec>(target, 'StandardMessageCodec');
+        final t = D4.validateTarget<$flutter_29.StandardMessageCodec>(target, 'StandardMessageCodec');
         D4.requireMinArgs(positional, 1, 'readSize');
-        final buffer = D4.getRequiredArg<$flutter_6.ReadBuffer>(positional, 0, 'buffer', 'readSize');
+        final buffer = D4.getRequiredArg<$flutter_5.ReadBuffer>(positional, 0, 'buffer', 'readSize');
         return t.readSize(buffer);
       },
     },
@@ -8343,47 +8349,47 @@ BridgedClass _createStandardMessageCodecBridge() {
 
 BridgedClass _createStandardMethodCodecBridge() {
   return BridgedClass(
-    nativeType: $flutter_30.StandardMethodCodec,
+    nativeType: $flutter_29.StandardMethodCodec,
     name: 'StandardMethodCodec',
-    isAssignable: (v) => v is $flutter_30.StandardMethodCodec,
+    isAssignable: (v) => v is $flutter_29.StandardMethodCodec,
     hierarchyDepth: 1,
     constructors: {
       '': (visitor, positional, named) {
-        final messageCodec = D4.getOptionalArgWithDefault<$flutter_30.StandardMessageCodec>(positional, 0, 'messageCodec', const $flutter_30.StandardMessageCodec());
-        return $flutter_30.StandardMethodCodec(messageCodec);
+        final messageCodec = D4.getOptionalArgWithDefault<$flutter_29.StandardMessageCodec>(positional, 0, 'messageCodec', const $flutter_29.StandardMessageCodec());
+        return $flutter_29.StandardMethodCodec(messageCodec);
       },
     },
     getters: {
-      'messageCodec': (visitor, target) => D4.validateTarget<$flutter_30.StandardMethodCodec>(target, 'StandardMethodCodec').messageCodec,
+      'messageCodec': (visitor, target) => D4.validateTarget<$flutter_29.StandardMethodCodec>(target, 'StandardMethodCodec').messageCodec,
     },
     methods: {
       'encodeMethodCall': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_30.StandardMethodCodec>(target, 'StandardMethodCodec');
+        final t = D4.validateTarget<$flutter_29.StandardMethodCodec>(target, 'StandardMethodCodec');
         D4.requireMinArgs(positional, 1, 'encodeMethodCall');
-        final methodCall = D4.getRequiredArg<$flutter_29.MethodCall>(positional, 0, 'methodCall', 'encodeMethodCall');
+        final methodCall = D4.getRequiredArg<$flutter_28.MethodCall>(positional, 0, 'methodCall', 'encodeMethodCall');
         return t.encodeMethodCall(methodCall);
       },
       'decodeMethodCall': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_30.StandardMethodCodec>(target, 'StandardMethodCodec');
+        final t = D4.validateTarget<$flutter_29.StandardMethodCodec>(target, 'StandardMethodCodec');
         D4.requireMinArgs(positional, 1, 'decodeMethodCall');
         final methodCall = D4.getRequiredArg<ByteData?>(positional, 0, 'methodCall', 'decodeMethodCall');
         return t.decodeMethodCall(methodCall);
       },
       'encodeSuccessEnvelope': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_30.StandardMethodCodec>(target, 'StandardMethodCodec');
+        final t = D4.validateTarget<$flutter_29.StandardMethodCodec>(target, 'StandardMethodCodec');
         D4.requireMinArgs(positional, 1, 'encodeSuccessEnvelope');
         final result = D4.getRequiredArg<Object?>(positional, 0, 'result', 'encodeSuccessEnvelope');
         return t.encodeSuccessEnvelope(result);
       },
       'encodeErrorEnvelope': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_30.StandardMethodCodec>(target, 'StandardMethodCodec');
+        final t = D4.validateTarget<$flutter_29.StandardMethodCodec>(target, 'StandardMethodCodec');
         final code = D4.getRequiredNamedArg<String>(named, 'code', 'encodeErrorEnvelope');
         final message = D4.getOptionalNamedArg<String?>(named, 'message');
         final details = D4.getOptionalNamedArg<Object?>(named, 'details');
         return t.encodeErrorEnvelope(code: code, message: message, details: details);
       },
       'decodeEnvelope': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_30.StandardMethodCodec>(target, 'StandardMethodCodec');
+        final t = D4.validateTarget<$flutter_29.StandardMethodCodec>(target, 'StandardMethodCodec');
         D4.requireMinArgs(positional, 1, 'decodeEnvelope');
         final envelope = D4.getRequiredArg<ByteData>(positional, 0, 'envelope', 'decodeEnvelope');
         return t.decodeEnvelope(envelope);
@@ -8411,54 +8417,54 @@ BridgedClass _createStandardMethodCodecBridge() {
 
 BridgedClass _createPointerEventBridge() {
   return BridgedClass(
-    nativeType: $flutter_7.PointerEvent,
+    nativeType: $flutter_6.PointerEvent,
     name: 'PointerEvent',
-    isAssignable: (v) => v is $flutter_7.PointerEvent,
+    isAssignable: (v) => v is $flutter_6.PointerEvent,
     hierarchyDepth: 1,
     isAbstract: true,
     constructors: {
     },
     getters: {
-      'viewId': (visitor, target) => D4.validateTarget<$flutter_7.PointerEvent>(target, 'PointerEvent').viewId,
-      'embedderId': (visitor, target) => D4.validateTarget<$flutter_7.PointerEvent>(target, 'PointerEvent').embedderId,
-      'timeStamp': (visitor, target) => D4.validateTarget<$flutter_7.PointerEvent>(target, 'PointerEvent').timeStamp,
-      'pointer': (visitor, target) => D4.validateTarget<$flutter_7.PointerEvent>(target, 'PointerEvent').pointer,
-      'kind': (visitor, target) => D4.validateTarget<$flutter_7.PointerEvent>(target, 'PointerEvent').kind,
-      'device': (visitor, target) => D4.validateTarget<$flutter_7.PointerEvent>(target, 'PointerEvent').device,
-      'position': (visitor, target) => D4.validateTarget<$flutter_7.PointerEvent>(target, 'PointerEvent').position,
-      'delta': (visitor, target) => D4.validateTarget<$flutter_7.PointerEvent>(target, 'PointerEvent').delta,
-      'buttons': (visitor, target) => D4.validateTarget<$flutter_7.PointerEvent>(target, 'PointerEvent').buttons,
-      'down': (visitor, target) => D4.validateTarget<$flutter_7.PointerEvent>(target, 'PointerEvent').down,
-      'obscured': (visitor, target) => D4.validateTarget<$flutter_7.PointerEvent>(target, 'PointerEvent').obscured,
-      'pressure': (visitor, target) => D4.validateTarget<$flutter_7.PointerEvent>(target, 'PointerEvent').pressure,
-      'pressureMin': (visitor, target) => D4.validateTarget<$flutter_7.PointerEvent>(target, 'PointerEvent').pressureMin,
-      'pressureMax': (visitor, target) => D4.validateTarget<$flutter_7.PointerEvent>(target, 'PointerEvent').pressureMax,
-      'distance': (visitor, target) => D4.validateTarget<$flutter_7.PointerEvent>(target, 'PointerEvent').distance,
-      'distanceMax': (visitor, target) => D4.validateTarget<$flutter_7.PointerEvent>(target, 'PointerEvent').distanceMax,
-      'size': (visitor, target) => D4.validateTarget<$flutter_7.PointerEvent>(target, 'PointerEvent').size,
-      'radiusMajor': (visitor, target) => D4.validateTarget<$flutter_7.PointerEvent>(target, 'PointerEvent').radiusMajor,
-      'radiusMinor': (visitor, target) => D4.validateTarget<$flutter_7.PointerEvent>(target, 'PointerEvent').radiusMinor,
-      'radiusMin': (visitor, target) => D4.validateTarget<$flutter_7.PointerEvent>(target, 'PointerEvent').radiusMin,
-      'radiusMax': (visitor, target) => D4.validateTarget<$flutter_7.PointerEvent>(target, 'PointerEvent').radiusMax,
-      'orientation': (visitor, target) => D4.validateTarget<$flutter_7.PointerEvent>(target, 'PointerEvent').orientation,
-      'tilt': (visitor, target) => D4.validateTarget<$flutter_7.PointerEvent>(target, 'PointerEvent').tilt,
-      'platformData': (visitor, target) => D4.validateTarget<$flutter_7.PointerEvent>(target, 'PointerEvent').platformData,
-      'synthesized': (visitor, target) => D4.validateTarget<$flutter_7.PointerEvent>(target, 'PointerEvent').synthesized,
-      'transform': (visitor, target) => D4.validateTarget<$flutter_7.PointerEvent>(target, 'PointerEvent').transform,
-      'original': (visitor, target) => D4.validateTarget<$flutter_7.PointerEvent>(target, 'PointerEvent').original,
-      'localPosition': (visitor, target) => D4.validateTarget<$flutter_7.PointerEvent>(target, 'PointerEvent').localPosition,
-      'localDelta': (visitor, target) => D4.validateTarget<$flutter_7.PointerEvent>(target, 'PointerEvent').localDelta,
-      'distanceMin': (visitor, target) => D4.validateTarget<$flutter_7.PointerEvent>(target, 'PointerEvent').distanceMin,
+      'viewId': (visitor, target) => D4.validateTarget<$flutter_6.PointerEvent>(target, 'PointerEvent').viewId,
+      'embedderId': (visitor, target) => D4.validateTarget<$flutter_6.PointerEvent>(target, 'PointerEvent').embedderId,
+      'timeStamp': (visitor, target) => D4.validateTarget<$flutter_6.PointerEvent>(target, 'PointerEvent').timeStamp,
+      'pointer': (visitor, target) => D4.validateTarget<$flutter_6.PointerEvent>(target, 'PointerEvent').pointer,
+      'kind': (visitor, target) => D4.validateTarget<$flutter_6.PointerEvent>(target, 'PointerEvent').kind,
+      'device': (visitor, target) => D4.validateTarget<$flutter_6.PointerEvent>(target, 'PointerEvent').device,
+      'position': (visitor, target) => D4.validateTarget<$flutter_6.PointerEvent>(target, 'PointerEvent').position,
+      'delta': (visitor, target) => D4.validateTarget<$flutter_6.PointerEvent>(target, 'PointerEvent').delta,
+      'buttons': (visitor, target) => D4.validateTarget<$flutter_6.PointerEvent>(target, 'PointerEvent').buttons,
+      'down': (visitor, target) => D4.validateTarget<$flutter_6.PointerEvent>(target, 'PointerEvent').down,
+      'obscured': (visitor, target) => D4.validateTarget<$flutter_6.PointerEvent>(target, 'PointerEvent').obscured,
+      'pressure': (visitor, target) => D4.validateTarget<$flutter_6.PointerEvent>(target, 'PointerEvent').pressure,
+      'pressureMin': (visitor, target) => D4.validateTarget<$flutter_6.PointerEvent>(target, 'PointerEvent').pressureMin,
+      'pressureMax': (visitor, target) => D4.validateTarget<$flutter_6.PointerEvent>(target, 'PointerEvent').pressureMax,
+      'distance': (visitor, target) => D4.validateTarget<$flutter_6.PointerEvent>(target, 'PointerEvent').distance,
+      'distanceMax': (visitor, target) => D4.validateTarget<$flutter_6.PointerEvent>(target, 'PointerEvent').distanceMax,
+      'size': (visitor, target) => D4.validateTarget<$flutter_6.PointerEvent>(target, 'PointerEvent').size,
+      'radiusMajor': (visitor, target) => D4.validateTarget<$flutter_6.PointerEvent>(target, 'PointerEvent').radiusMajor,
+      'radiusMinor': (visitor, target) => D4.validateTarget<$flutter_6.PointerEvent>(target, 'PointerEvent').radiusMinor,
+      'radiusMin': (visitor, target) => D4.validateTarget<$flutter_6.PointerEvent>(target, 'PointerEvent').radiusMin,
+      'radiusMax': (visitor, target) => D4.validateTarget<$flutter_6.PointerEvent>(target, 'PointerEvent').radiusMax,
+      'orientation': (visitor, target) => D4.validateTarget<$flutter_6.PointerEvent>(target, 'PointerEvent').orientation,
+      'tilt': (visitor, target) => D4.validateTarget<$flutter_6.PointerEvent>(target, 'PointerEvent').tilt,
+      'platformData': (visitor, target) => D4.validateTarget<$flutter_6.PointerEvent>(target, 'PointerEvent').platformData,
+      'synthesized': (visitor, target) => D4.validateTarget<$flutter_6.PointerEvent>(target, 'PointerEvent').synthesized,
+      'transform': (visitor, target) => D4.validateTarget<$flutter_6.PointerEvent>(target, 'PointerEvent').transform,
+      'original': (visitor, target) => D4.validateTarget<$flutter_6.PointerEvent>(target, 'PointerEvent').original,
+      'localPosition': (visitor, target) => D4.validateTarget<$flutter_6.PointerEvent>(target, 'PointerEvent').localPosition,
+      'localDelta': (visitor, target) => D4.validateTarget<$flutter_6.PointerEvent>(target, 'PointerEvent').localDelta,
+      'distanceMin': (visitor, target) => D4.validateTarget<$flutter_6.PointerEvent>(target, 'PointerEvent').distanceMin,
     },
     methods: {
       'transformed': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_7.PointerEvent>(target, 'PointerEvent');
+        final t = D4.validateTarget<$flutter_6.PointerEvent>(target, 'PointerEvent');
         D4.requireMinArgs(positional, 1, 'transformed');
         final transform = D4.getRequiredArg<$vector_math_1.Matrix4?>(positional, 0, 'transform', 'transformed');
         return t.transformed(transform);
       },
       'copyWith': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_7.PointerEvent>(target, 'PointerEvent');
+        final t = D4.validateTarget<$flutter_6.PointerEvent>(target, 'PointerEvent');
         final viewId = D4.getOptionalNamedArg<int?>(named, 'viewId');
         final timeStamp = D4.getOptionalNamedArg<Duration?>(named, 'timeStamp');
         final pointer = D4.getOptionalNamedArg<int?>(named, 'pointer');
@@ -8485,24 +8491,24 @@ BridgedClass _createPointerEventBridge() {
         return t.copyWith(viewId: viewId, timeStamp: timeStamp, pointer: pointer, kind: kind, device: device, position: position, delta: delta, buttons: buttons, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, synthesized: synthesized, embedderId: embedderId);
       },
       'toStringShort': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_7.PointerEvent>(target, 'PointerEvent');
+        final t = D4.validateTarget<$flutter_6.PointerEvent>(target, 'PointerEvent');
         return t.toStringShort();
       },
       'toString': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_7.PointerEvent>(target, 'PointerEvent');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_4.DiagnosticLevel>(named, 'minLevel', $flutter_4.DiagnosticLevel.info);
+        final t = D4.validateTarget<$flutter_6.PointerEvent>(target, 'PointerEvent');
+        final minLevel = D4.getNamedArgWithDefault<$flutter_3.DiagnosticLevel>(named, 'minLevel', $flutter_3.DiagnosticLevel.info);
         return t.toString(minLevel: minLevel);
       },
       'toDiagnosticsNode': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_7.PointerEvent>(target, 'PointerEvent');
+        final t = D4.validateTarget<$flutter_6.PointerEvent>(target, 'PointerEvent');
         final name = D4.getOptionalNamedArg<String?>(named, 'name');
-        final style = D4.getOptionalNamedArg<$flutter_4.DiagnosticsTreeStyle?>(named, 'style');
+        final style = D4.getOptionalNamedArg<$flutter_3.DiagnosticsTreeStyle?>(named, 'style');
         return t.toDiagnosticsNode(name: name, style: style);
       },
       'debugFillProperties': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_7.PointerEvent>(target, 'PointerEvent');
+        final t = D4.validateTarget<$flutter_6.PointerEvent>(target, 'PointerEvent');
         D4.requireMinArgs(positional, 1, 'debugFillProperties');
-        final properties = D4.getRequiredArg<$flutter_4.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
+        final properties = D4.getRequiredArg<$flutter_3.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
         (t as dynamic).debugFillProperties(properties);
         return null;
       },
@@ -8512,19 +8518,19 @@ BridgedClass _createPointerEventBridge() {
         D4.requireMinArgs(positional, 2, 'transformPosition');
         final transform = D4.getRequiredArg<$vector_math_1.Matrix4?>(positional, 0, 'transform', 'transformPosition');
         final position = D4.getRequiredArg<Offset>(positional, 1, 'position', 'transformPosition');
-        return $flutter_7.PointerEvent.transformPosition(transform, position);
+        return $flutter_6.PointerEvent.transformPosition(transform, position);
       },
       'transformDeltaViaPositions': (visitor, positional, named, typeArgs) {
         final untransformedEndPosition = D4.getRequiredNamedArg<Offset>(named, 'untransformedEndPosition', 'transformDeltaViaPositions');
         final transformedEndPosition = D4.getOptionalNamedArg<Offset?>(named, 'transformedEndPosition');
         final untransformedDelta = D4.getRequiredNamedArg<Offset>(named, 'untransformedDelta', 'transformDeltaViaPositions');
         final transform = D4.getRequiredNamedArg<$vector_math_1.Matrix4?>(named, 'transform', 'transformDeltaViaPositions');
-        return $flutter_7.PointerEvent.transformDeltaViaPositions(untransformedEndPosition: untransformedEndPosition, transformedEndPosition: transformedEndPosition, untransformedDelta: untransformedDelta, transform: transform);
+        return $flutter_6.PointerEvent.transformDeltaViaPositions(untransformedEndPosition: untransformedEndPosition, transformedEndPosition: transformedEndPosition, untransformedDelta: untransformedDelta, transform: transform);
       },
       'removePerspectiveTransform': (visitor, positional, named, typeArgs) {
         D4.requireMinArgs(positional, 1, 'removePerspectiveTransform');
         final transform = D4.getRequiredArg<$vector_math_1.Matrix4>(positional, 0, 'transform', 'removePerspectiveTransform');
-        return $flutter_7.PointerEvent.removePerspectiveTransform(transform);
+        return $flutter_6.PointerEvent.removePerspectiveTransform(transform);
       },
     },
     methodSignatures: {
@@ -8581,35 +8587,35 @@ BridgedClass _createPointerEventBridge() {
 
 BridgedClass _createMouseCursorManagerBridge() {
   return BridgedClass(
-    nativeType: $flutter_31.MouseCursorManager,
+    nativeType: $flutter_30.MouseCursorManager,
     name: 'MouseCursorManager',
-    isAssignable: (v) => v is $flutter_31.MouseCursorManager,
+    isAssignable: (v) => v is $flutter_30.MouseCursorManager,
     constructors: {
       '': (visitor, positional, named) {
         D4.requireMinArgs(positional, 1, 'MouseCursorManager');
-        final fallbackMouseCursor = D4.getRequiredArg<$flutter_31.MouseCursor>(positional, 0, 'fallbackMouseCursor', 'MouseCursorManager');
-        return $flutter_31.MouseCursorManager(fallbackMouseCursor);
+        final fallbackMouseCursor = D4.getRequiredArg<$flutter_30.MouseCursor>(positional, 0, 'fallbackMouseCursor', 'MouseCursorManager');
+        return $flutter_30.MouseCursorManager(fallbackMouseCursor);
       },
     },
     getters: {
-      'fallbackMouseCursor': (visitor, target) => D4.validateTarget<$flutter_31.MouseCursorManager>(target, 'MouseCursorManager').fallbackMouseCursor,
+      'fallbackMouseCursor': (visitor, target) => D4.validateTarget<$flutter_30.MouseCursorManager>(target, 'MouseCursorManager').fallbackMouseCursor,
     },
     methods: {
       'debugDeviceActiveCursor': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_31.MouseCursorManager>(target, 'MouseCursorManager');
+        final t = D4.validateTarget<$flutter_30.MouseCursorManager>(target, 'MouseCursorManager');
         D4.requireMinArgs(positional, 1, 'debugDeviceActiveCursor');
         final device = D4.getRequiredArg<int>(positional, 0, 'device', 'debugDeviceActiveCursor');
         return t.debugDeviceActiveCursor(device);
       },
       'handleDeviceCursorUpdate': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_31.MouseCursorManager>(target, 'MouseCursorManager');
+        final t = D4.validateTarget<$flutter_30.MouseCursorManager>(target, 'MouseCursorManager');
         D4.requireMinArgs(positional, 3, 'handleDeviceCursorUpdate');
         final device = D4.getRequiredArg<int>(positional, 0, 'device', 'handleDeviceCursorUpdate');
-        final triggeringEvent = D4.getRequiredArg<$flutter_7.PointerEvent?>(positional, 1, 'triggeringEvent', 'handleDeviceCursorUpdate');
+        final triggeringEvent = D4.getRequiredArg<$flutter_6.PointerEvent?>(positional, 1, 'triggeringEvent', 'handleDeviceCursorUpdate');
         if (positional.length <= 2) {
           throw ArgumentError('handleDeviceCursorUpdate: Missing required argument "cursorCandidates" at position 2');
         }
-        final cursorCandidates = D4.coerceList<$flutter_31.MouseCursor>(positional[2], 'cursorCandidates');
+        final cursorCandidates = D4.coerceList<$flutter_30.MouseCursor>(positional[2], 'cursorCandidates');
         t.handleDeviceCursorUpdate(device, triggeringEvent, cursorCandidates);
         return null;
       },
@@ -8633,23 +8639,23 @@ BridgedClass _createMouseCursorManagerBridge() {
 
 BridgedClass _createMouseCursorSessionBridge() {
   return BridgedClass(
-    nativeType: $flutter_31.MouseCursorSession,
+    nativeType: $flutter_30.MouseCursorSession,
     name: 'MouseCursorSession',
-    isAssignable: (v) => v is $flutter_31.MouseCursorSession,
+    isAssignable: (v) => v is $flutter_30.MouseCursorSession,
     isAbstract: true,
     constructors: {
     },
     getters: {
-      'cursor': (visitor, target) => (D4.validateTarget<$flutter_31.MouseCursorSession>(target, 'MouseCursorSession') as dynamic).cursor,
-      'device': (visitor, target) => D4.validateTarget<$flutter_31.MouseCursorSession>(target, 'MouseCursorSession').device,
+      'cursor': (visitor, target) => (D4.validateTarget<$flutter_30.MouseCursorSession>(target, 'MouseCursorSession') as dynamic).cursor,
+      'device': (visitor, target) => D4.validateTarget<$flutter_30.MouseCursorSession>(target, 'MouseCursorSession').device,
     },
     methods: {
       'activate': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_31.MouseCursorSession>(target, 'MouseCursorSession');
+        final t = D4.validateTarget<$flutter_30.MouseCursorSession>(target, 'MouseCursorSession');
         return (t as dynamic).activate();
       },
       'dispose': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_31.MouseCursorSession>(target, 'MouseCursorSession');
+        final t = D4.validateTarget<$flutter_30.MouseCursorSession>(target, 'MouseCursorSession');
         (t as dynamic).dispose();
         return null;
       },
@@ -8671,49 +8677,49 @@ BridgedClass _createMouseCursorSessionBridge() {
 
 BridgedClass _createMouseCursorBridge() {
   return BridgedClass(
-    nativeType: $flutter_31.MouseCursor,
+    nativeType: $flutter_30.MouseCursor,
     name: 'MouseCursor',
-    isAssignable: (v) => v is $flutter_31.MouseCursor,
+    isAssignable: (v) => v is $flutter_30.MouseCursor,
     hierarchyDepth: 1,
     isAbstract: true,
     constructors: {
     },
     getters: {
-      'debugDescription': (visitor, target) => D4.validateTarget<$flutter_31.MouseCursor>(target, 'MouseCursor').debugDescription,
+      'debugDescription': (visitor, target) => D4.validateTarget<$flutter_30.MouseCursor>(target, 'MouseCursor').debugDescription,
     },
     methods: {
       'createSession': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_31.MouseCursor>(target, 'MouseCursor');
+        final t = D4.validateTarget<$flutter_30.MouseCursor>(target, 'MouseCursor');
         D4.requireMinArgs(positional, 1, 'createSession');
         final device = D4.getRequiredArg<int>(positional, 0, 'device', 'createSession');
         return t.createSession(device);
       },
       'toString': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_31.MouseCursor>(target, 'MouseCursor');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_4.DiagnosticLevel>(named, 'minLevel', $flutter_4.DiagnosticLevel.info);
+        final t = D4.validateTarget<$flutter_30.MouseCursor>(target, 'MouseCursor');
+        final minLevel = D4.getNamedArgWithDefault<$flutter_3.DiagnosticLevel>(named, 'minLevel', $flutter_3.DiagnosticLevel.info);
         return t.toString(minLevel: minLevel);
       },
       'toStringShort': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_31.MouseCursor>(target, 'MouseCursor');
+        final t = D4.validateTarget<$flutter_30.MouseCursor>(target, 'MouseCursor');
         return t.toStringShort();
       },
       'toDiagnosticsNode': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_31.MouseCursor>(target, 'MouseCursor');
+        final t = D4.validateTarget<$flutter_30.MouseCursor>(target, 'MouseCursor');
         final name = D4.getOptionalNamedArg<String?>(named, 'name');
-        final style = D4.getOptionalNamedArg<$flutter_4.DiagnosticsTreeStyle?>(named, 'style');
+        final style = D4.getOptionalNamedArg<$flutter_3.DiagnosticsTreeStyle?>(named, 'style');
         return t.toDiagnosticsNode(name: name, style: style);
       },
       'debugFillProperties': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_31.MouseCursor>(target, 'MouseCursor');
+        final t = D4.validateTarget<$flutter_30.MouseCursor>(target, 'MouseCursor');
         D4.requireMinArgs(positional, 1, 'debugFillProperties');
-        final properties = D4.getRequiredArg<$flutter_4.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
+        final properties = D4.getRequiredArg<$flutter_3.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
         (t as dynamic).debugFillProperties(properties);
         return null;
       },
     },
     staticGetters: {
-      'defer': (visitor) => $flutter_31.MouseCursor.defer,
-      'uncontrolled': (visitor) => $flutter_31.MouseCursor.uncontrolled,
+      'defer': (visitor) => $flutter_30.MouseCursor.defer,
+      'uncontrolled': (visitor) => $flutter_30.MouseCursor.uncontrolled,
     },
     methodSignatures: {
       'createSession': 'MouseCursorSession createSession(int device)',
@@ -8738,48 +8744,48 @@ BridgedClass _createMouseCursorBridge() {
 
 BridgedClass _createSystemMouseCursorBridge() {
   return BridgedClass(
-    nativeType: $flutter_31.SystemMouseCursor,
+    nativeType: $flutter_30.SystemMouseCursor,
     name: 'SystemMouseCursor',
-    isAssignable: (v) => v is $flutter_31.SystemMouseCursor,
+    isAssignable: (v) => v is $flutter_30.SystemMouseCursor,
     hierarchyDepth: 2,
     constructors: {
     },
     getters: {
-      'debugDescription': (visitor, target) => D4.validateTarget<$flutter_31.SystemMouseCursor>(target, 'SystemMouseCursor').debugDescription,
-      'kind': (visitor, target) => D4.validateTarget<$flutter_31.SystemMouseCursor>(target, 'SystemMouseCursor').kind,
-      'hashCode': (visitor, target) => D4.validateTarget<$flutter_31.SystemMouseCursor>(target, 'SystemMouseCursor').hashCode,
+      'debugDescription': (visitor, target) => D4.validateTarget<$flutter_30.SystemMouseCursor>(target, 'SystemMouseCursor').debugDescription,
+      'kind': (visitor, target) => D4.validateTarget<$flutter_30.SystemMouseCursor>(target, 'SystemMouseCursor').kind,
+      'hashCode': (visitor, target) => D4.validateTarget<$flutter_30.SystemMouseCursor>(target, 'SystemMouseCursor').hashCode,
     },
     methods: {
       'createSession': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_31.SystemMouseCursor>(target, 'SystemMouseCursor');
+        final t = D4.validateTarget<$flutter_30.SystemMouseCursor>(target, 'SystemMouseCursor');
         D4.requireMinArgs(positional, 1, 'createSession');
         final device = D4.getRequiredArg<int>(positional, 0, 'device', 'createSession');
         return t.createSession(device);
       },
       'toString': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_31.SystemMouseCursor>(target, 'SystemMouseCursor');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_4.DiagnosticLevel>(named, 'minLevel', $flutter_4.DiagnosticLevel.info);
+        final t = D4.validateTarget<$flutter_30.SystemMouseCursor>(target, 'SystemMouseCursor');
+        final minLevel = D4.getNamedArgWithDefault<$flutter_3.DiagnosticLevel>(named, 'minLevel', $flutter_3.DiagnosticLevel.info);
         return t.toString(minLevel: minLevel);
       },
       'toStringShort': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_31.SystemMouseCursor>(target, 'SystemMouseCursor');
+        final t = D4.validateTarget<$flutter_30.SystemMouseCursor>(target, 'SystemMouseCursor');
         return t.toStringShort();
       },
       'toDiagnosticsNode': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_31.SystemMouseCursor>(target, 'SystemMouseCursor');
+        final t = D4.validateTarget<$flutter_30.SystemMouseCursor>(target, 'SystemMouseCursor');
         final name = D4.getOptionalNamedArg<String?>(named, 'name');
-        final style = D4.getOptionalNamedArg<$flutter_4.DiagnosticsTreeStyle?>(named, 'style');
+        final style = D4.getOptionalNamedArg<$flutter_3.DiagnosticsTreeStyle?>(named, 'style');
         return t.toDiagnosticsNode(name: name, style: style);
       },
       'debugFillProperties': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_31.SystemMouseCursor>(target, 'SystemMouseCursor');
+        final t = D4.validateTarget<$flutter_30.SystemMouseCursor>(target, 'SystemMouseCursor');
         D4.requireMinArgs(positional, 1, 'debugFillProperties');
-        final properties = D4.getRequiredArg<$flutter_4.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
+        final properties = D4.getRequiredArg<$flutter_3.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
         (t as dynamic).debugFillProperties(properties);
         return null;
       },
       '==': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_31.SystemMouseCursor>(target, 'SystemMouseCursor');
+        final t = D4.validateTarget<$flutter_30.SystemMouseCursor>(target, 'SystemMouseCursor');
         // GEN-103: Dart spec — non-null == null is always false.
         if (positional.isEmpty || positional[0] == null) return false;
         final other = D4.getRequiredArg<Object>(positional, 0, 'other', 'operator==');
@@ -8807,49 +8813,49 @@ BridgedClass _createSystemMouseCursorBridge() {
 
 BridgedClass _createSystemMouseCursorsBridge() {
   return BridgedClass(
-    nativeType: $flutter_31.SystemMouseCursors,
+    nativeType: $flutter_30.SystemMouseCursors,
     name: 'SystemMouseCursors',
-    isAssignable: (v) => v is $flutter_31.SystemMouseCursors,
+    isAssignable: (v) => v is $flutter_30.SystemMouseCursors,
     isAbstract: true,
     constructors: {
     },
     staticGetters: {
-      'none': (visitor) => $flutter_31.SystemMouseCursors.none,
-      'basic': (visitor) => $flutter_31.SystemMouseCursors.basic,
-      'click': (visitor) => $flutter_31.SystemMouseCursors.click,
-      'forbidden': (visitor) => $flutter_31.SystemMouseCursors.forbidden,
-      'wait': (visitor) => $flutter_31.SystemMouseCursors.wait,
-      'progress': (visitor) => $flutter_31.SystemMouseCursors.progress,
-      'contextMenu': (visitor) => $flutter_31.SystemMouseCursors.contextMenu,
-      'help': (visitor) => $flutter_31.SystemMouseCursors.help,
-      'text': (visitor) => $flutter_31.SystemMouseCursors.text,
-      'verticalText': (visitor) => $flutter_31.SystemMouseCursors.verticalText,
-      'cell': (visitor) => $flutter_31.SystemMouseCursors.cell,
-      'precise': (visitor) => $flutter_31.SystemMouseCursors.precise,
-      'move': (visitor) => $flutter_31.SystemMouseCursors.move,
-      'grab': (visitor) => $flutter_31.SystemMouseCursors.grab,
-      'grabbing': (visitor) => $flutter_31.SystemMouseCursors.grabbing,
-      'noDrop': (visitor) => $flutter_31.SystemMouseCursors.noDrop,
-      'alias': (visitor) => $flutter_31.SystemMouseCursors.alias,
-      'copy': (visitor) => $flutter_31.SystemMouseCursors.copy,
-      'disappearing': (visitor) => $flutter_31.SystemMouseCursors.disappearing,
-      'allScroll': (visitor) => $flutter_31.SystemMouseCursors.allScroll,
-      'resizeLeftRight': (visitor) => $flutter_31.SystemMouseCursors.resizeLeftRight,
-      'resizeUpDown': (visitor) => $flutter_31.SystemMouseCursors.resizeUpDown,
-      'resizeUpLeftDownRight': (visitor) => $flutter_31.SystemMouseCursors.resizeUpLeftDownRight,
-      'resizeUpRightDownLeft': (visitor) => $flutter_31.SystemMouseCursors.resizeUpRightDownLeft,
-      'resizeUp': (visitor) => $flutter_31.SystemMouseCursors.resizeUp,
-      'resizeDown': (visitor) => $flutter_31.SystemMouseCursors.resizeDown,
-      'resizeLeft': (visitor) => $flutter_31.SystemMouseCursors.resizeLeft,
-      'resizeRight': (visitor) => $flutter_31.SystemMouseCursors.resizeRight,
-      'resizeUpLeft': (visitor) => $flutter_31.SystemMouseCursors.resizeUpLeft,
-      'resizeUpRight': (visitor) => $flutter_31.SystemMouseCursors.resizeUpRight,
-      'resizeDownLeft': (visitor) => $flutter_31.SystemMouseCursors.resizeDownLeft,
-      'resizeDownRight': (visitor) => $flutter_31.SystemMouseCursors.resizeDownRight,
-      'resizeColumn': (visitor) => $flutter_31.SystemMouseCursors.resizeColumn,
-      'resizeRow': (visitor) => $flutter_31.SystemMouseCursors.resizeRow,
-      'zoomIn': (visitor) => $flutter_31.SystemMouseCursors.zoomIn,
-      'zoomOut': (visitor) => $flutter_31.SystemMouseCursors.zoomOut,
+      'none': (visitor) => $flutter_30.SystemMouseCursors.none,
+      'basic': (visitor) => $flutter_30.SystemMouseCursors.basic,
+      'click': (visitor) => $flutter_30.SystemMouseCursors.click,
+      'forbidden': (visitor) => $flutter_30.SystemMouseCursors.forbidden,
+      'wait': (visitor) => $flutter_30.SystemMouseCursors.wait,
+      'progress': (visitor) => $flutter_30.SystemMouseCursors.progress,
+      'contextMenu': (visitor) => $flutter_30.SystemMouseCursors.contextMenu,
+      'help': (visitor) => $flutter_30.SystemMouseCursors.help,
+      'text': (visitor) => $flutter_30.SystemMouseCursors.text,
+      'verticalText': (visitor) => $flutter_30.SystemMouseCursors.verticalText,
+      'cell': (visitor) => $flutter_30.SystemMouseCursors.cell,
+      'precise': (visitor) => $flutter_30.SystemMouseCursors.precise,
+      'move': (visitor) => $flutter_30.SystemMouseCursors.move,
+      'grab': (visitor) => $flutter_30.SystemMouseCursors.grab,
+      'grabbing': (visitor) => $flutter_30.SystemMouseCursors.grabbing,
+      'noDrop': (visitor) => $flutter_30.SystemMouseCursors.noDrop,
+      'alias': (visitor) => $flutter_30.SystemMouseCursors.alias,
+      'copy': (visitor) => $flutter_30.SystemMouseCursors.copy,
+      'disappearing': (visitor) => $flutter_30.SystemMouseCursors.disappearing,
+      'allScroll': (visitor) => $flutter_30.SystemMouseCursors.allScroll,
+      'resizeLeftRight': (visitor) => $flutter_30.SystemMouseCursors.resizeLeftRight,
+      'resizeUpDown': (visitor) => $flutter_30.SystemMouseCursors.resizeUpDown,
+      'resizeUpLeftDownRight': (visitor) => $flutter_30.SystemMouseCursors.resizeUpLeftDownRight,
+      'resizeUpRightDownLeft': (visitor) => $flutter_30.SystemMouseCursors.resizeUpRightDownLeft,
+      'resizeUp': (visitor) => $flutter_30.SystemMouseCursors.resizeUp,
+      'resizeDown': (visitor) => $flutter_30.SystemMouseCursors.resizeDown,
+      'resizeLeft': (visitor) => $flutter_30.SystemMouseCursors.resizeLeft,
+      'resizeRight': (visitor) => $flutter_30.SystemMouseCursors.resizeRight,
+      'resizeUpLeft': (visitor) => $flutter_30.SystemMouseCursors.resizeUpLeft,
+      'resizeUpRight': (visitor) => $flutter_30.SystemMouseCursors.resizeUpRight,
+      'resizeDownLeft': (visitor) => $flutter_30.SystemMouseCursors.resizeDownLeft,
+      'resizeDownRight': (visitor) => $flutter_30.SystemMouseCursors.resizeDownRight,
+      'resizeColumn': (visitor) => $flutter_30.SystemMouseCursors.resizeColumn,
+      'resizeRow': (visitor) => $flutter_30.SystemMouseCursors.resizeRow,
+      'zoomIn': (visitor) => $flutter_30.SystemMouseCursors.zoomIn,
+      'zoomOut': (visitor) => $flutter_30.SystemMouseCursors.zoomOut,
     },
     staticGetterSignatures: {
       'none': 'SystemMouseCursor get none',
@@ -8898,46 +8904,46 @@ BridgedClass _createSystemMouseCursorsBridge() {
 
 BridgedClass _createMouseTrackerAnnotationBridge() {
   return BridgedClass(
-    nativeType: $flutter_32.MouseTrackerAnnotation,
+    nativeType: $flutter_31.MouseTrackerAnnotation,
     name: 'MouseTrackerAnnotation',
-    isAssignable: (v) => v is $flutter_32.MouseTrackerAnnotation,
+    isAssignable: (v) => v is $flutter_31.MouseTrackerAnnotation,
     hierarchyDepth: 1,
     constructors: {
       '': (visitor, positional, named) {
         final onEnterRaw = named['onEnter'];
         final onExitRaw = named['onExit'];
-        final cursor = D4.getNamedArgWithDefault<$flutter_31.MouseCursor>(named, 'cursor', $flutter_31.MouseCursor.defer);
+        final cursor = D4.getNamedArgWithDefault<$flutter_30.MouseCursor>(named, 'cursor', $flutter_30.MouseCursor.defer);
         final validForMouseTracker = D4.getNamedArgWithDefault<bool>(named, 'validForMouseTracker', true);
-        return $flutter_32.MouseTrackerAnnotation(onEnter: onEnterRaw == null ? null : ($flutter_7.PointerEnterEvent p0) async { D4.callInterpreterCallback(visitor!, onEnterRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onExit: onExitRaw == null ? null : ($flutter_7.PointerExitEvent p0) async { D4.callInterpreterCallback(visitor!, onExitRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, cursor: cursor, validForMouseTracker: validForMouseTracker);
+        return $flutter_31.MouseTrackerAnnotation(onEnter: onEnterRaw == null ? null : ($flutter_6.PointerEnterEvent p0) async { D4.callInterpreterCallback(visitor!, onEnterRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onExit: onExitRaw == null ? null : ($flutter_6.PointerExitEvent p0) async { D4.callInterpreterCallback(visitor!, onExitRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, cursor: cursor, validForMouseTracker: validForMouseTracker);
       },
     },
     getters: {
-      'onEnter': (visitor, target) => D4.validateTarget<$flutter_32.MouseTrackerAnnotation>(target, 'MouseTrackerAnnotation').onEnter,
-      'onExit': (visitor, target) => D4.validateTarget<$flutter_32.MouseTrackerAnnotation>(target, 'MouseTrackerAnnotation').onExit,
-      'cursor': (visitor, target) => (D4.validateTarget<$flutter_32.MouseTrackerAnnotation>(target, 'MouseTrackerAnnotation') as dynamic).cursor,
-      'validForMouseTracker': (visitor, target) => D4.validateTarget<$flutter_32.MouseTrackerAnnotation>(target, 'MouseTrackerAnnotation').validForMouseTracker,
+      'onEnter': (visitor, target) => D4.validateTarget<$flutter_31.MouseTrackerAnnotation>(target, 'MouseTrackerAnnotation').onEnter,
+      'onExit': (visitor, target) => D4.validateTarget<$flutter_31.MouseTrackerAnnotation>(target, 'MouseTrackerAnnotation').onExit,
+      'cursor': (visitor, target) => (D4.validateTarget<$flutter_31.MouseTrackerAnnotation>(target, 'MouseTrackerAnnotation') as dynamic).cursor,
+      'validForMouseTracker': (visitor, target) => D4.validateTarget<$flutter_31.MouseTrackerAnnotation>(target, 'MouseTrackerAnnotation').validForMouseTracker,
     },
     methods: {
       'debugFillProperties': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_32.MouseTrackerAnnotation>(target, 'MouseTrackerAnnotation');
+        final t = D4.validateTarget<$flutter_31.MouseTrackerAnnotation>(target, 'MouseTrackerAnnotation');
         D4.requireMinArgs(positional, 1, 'debugFillProperties');
-        final properties = D4.getRequiredArg<$flutter_4.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
+        final properties = D4.getRequiredArg<$flutter_3.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
         (t as dynamic).debugFillProperties(properties);
         return null;
       },
       'toStringShort': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_32.MouseTrackerAnnotation>(target, 'MouseTrackerAnnotation');
+        final t = D4.validateTarget<$flutter_31.MouseTrackerAnnotation>(target, 'MouseTrackerAnnotation');
         return t.toStringShort();
       },
       'toString': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_32.MouseTrackerAnnotation>(target, 'MouseTrackerAnnotation');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_4.DiagnosticLevel>(named, 'minLevel', $flutter_4.DiagnosticLevel.info);
+        final t = D4.validateTarget<$flutter_31.MouseTrackerAnnotation>(target, 'MouseTrackerAnnotation');
+        final minLevel = D4.getNamedArgWithDefault<$flutter_3.DiagnosticLevel>(named, 'minLevel', $flutter_3.DiagnosticLevel.info);
         return t.toString(minLevel: minLevel);
       },
       'toDiagnosticsNode': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_32.MouseTrackerAnnotation>(target, 'MouseTrackerAnnotation');
+        final t = D4.validateTarget<$flutter_31.MouseTrackerAnnotation>(target, 'MouseTrackerAnnotation');
         final name = D4.getOptionalNamedArg<String?>(named, 'name');
-        final style = D4.getOptionalNamedArg<$flutter_4.DiagnosticsTreeStyle?>(named, 'style');
+        final style = D4.getOptionalNamedArg<$flutter_3.DiagnosticsTreeStyle?>(named, 'style');
         return t.toDiagnosticsNode(name: name, style: style);
       },
     },
@@ -8965,26 +8971,26 @@ BridgedClass _createMouseTrackerAnnotationBridge() {
 
 BridgedClass _createBasicMessageChannelBridge() {
   return BridgedClass(
-    nativeType: $flutter_33.BasicMessageChannel,
+    nativeType: $flutter_32.BasicMessageChannel,
     name: 'BasicMessageChannel',
-    isAssignable: (v) => v is $flutter_33.BasicMessageChannel,
+    isAssignable: (v) => v is $flutter_32.BasicMessageChannel,
     constructors: {
       '': (visitor, positional, named) {
         D4.requireMinArgs(positional, 2, 'BasicMessageChannel');
         final name = D4.getRequiredArg<String>(positional, 0, 'name', 'BasicMessageChannel');
-        final codec = D4.getRequiredArg<$flutter_29.MessageCodec<dynamic>>(positional, 1, 'codec', 'BasicMessageChannel');
-        final binaryMessenger = D4.getOptionalNamedArg<$flutter_14.BinaryMessenger?>(named, 'binaryMessenger');
-        return $flutter_33.BasicMessageChannel(name, codec, binaryMessenger: binaryMessenger);
+        final codec = D4.getRequiredArg<$flutter_28.MessageCodec<dynamic>>(positional, 1, 'codec', 'BasicMessageChannel');
+        final binaryMessenger = D4.getOptionalNamedArg<$flutter_13.BinaryMessenger?>(named, 'binaryMessenger');
+        return $flutter_32.BasicMessageChannel(name, codec, binaryMessenger: binaryMessenger);
       },
     },
     getters: {
-      'name': (visitor, target) => D4.validateTarget<$flutter_33.BasicMessageChannel>(target, 'BasicMessageChannel').name,
-      'codec': (visitor, target) => (D4.validateTarget<$flutter_33.BasicMessageChannel>(target, 'BasicMessageChannel') as dynamic).codec,
-      'binaryMessenger': (visitor, target) => D4.validateTarget<$flutter_33.BasicMessageChannel>(target, 'BasicMessageChannel').binaryMessenger,
+      'name': (visitor, target) => D4.validateTarget<$flutter_32.BasicMessageChannel>(target, 'BasicMessageChannel').name,
+      'codec': (visitor, target) => (D4.validateTarget<$flutter_32.BasicMessageChannel>(target, 'BasicMessageChannel') as dynamic).codec,
+      'binaryMessenger': (visitor, target) => D4.validateTarget<$flutter_32.BasicMessageChannel>(target, 'BasicMessageChannel').binaryMessenger,
     },
     methods: {
       'send': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_33.BasicMessageChannel>(target, 'BasicMessageChannel');
+        final t = D4.validateTarget<$flutter_32.BasicMessageChannel>(target, 'BasicMessageChannel');
         D4.requireMinArgs(positional, 1, 'send');
         final message = D4.getRequiredArg<dynamic>(positional, 0, 'message', 'send');
         return t.send(message);
@@ -9012,53 +9018,53 @@ BridgedClass _createBasicMessageChannelBridge() {
 
 BridgedClass _createMethodChannelBridge() {
   return BridgedClass(
-    nativeType: $flutter_33.MethodChannel,
+    nativeType: $flutter_32.MethodChannel,
     name: 'MethodChannel',
-    isAssignable: (v) => v is $flutter_33.MethodChannel,
+    isAssignable: (v) => v is $flutter_32.MethodChannel,
     constructors: {
       '': (visitor, positional, named) {
         D4.requireMinArgs(positional, 1, 'MethodChannel');
         final name = D4.getRequiredArg<String>(positional, 0, 'name', 'MethodChannel');
-        final codec = D4.getOptionalArgWithDefault<$flutter_29.MethodCodec>(positional, 1, 'codec', const $flutter_30.StandardMethodCodec());
-        final binaryMessenger = D4.getOptionalArg<$flutter_14.BinaryMessenger?>(positional, 2, 'binaryMessenger');
-        return $flutter_33.MethodChannel(name, codec, binaryMessenger);
+        final codec = D4.getOptionalArgWithDefault<$flutter_28.MethodCodec>(positional, 1, 'codec', const $flutter_29.StandardMethodCodec());
+        final binaryMessenger = D4.getOptionalArg<$flutter_13.BinaryMessenger?>(positional, 2, 'binaryMessenger');
+        return $flutter_32.MethodChannel(name, codec, binaryMessenger);
       },
     },
     getters: {
-      'name': (visitor, target) => D4.validateTarget<$flutter_33.MethodChannel>(target, 'MethodChannel').name,
-      'codec': (visitor, target) => D4.validateTarget<$flutter_33.MethodChannel>(target, 'MethodChannel').codec,
-      'binaryMessenger': (visitor, target) => D4.validateTarget<$flutter_33.MethodChannel>(target, 'MethodChannel').binaryMessenger,
+      'name': (visitor, target) => D4.validateTarget<$flutter_32.MethodChannel>(target, 'MethodChannel').name,
+      'codec': (visitor, target) => D4.validateTarget<$flutter_32.MethodChannel>(target, 'MethodChannel').codec,
+      'binaryMessenger': (visitor, target) => D4.validateTarget<$flutter_32.MethodChannel>(target, 'MethodChannel').binaryMessenger,
     },
     methods: {
       'invokeMethod': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_33.MethodChannel>(target, 'MethodChannel');
+        final t = D4.validateTarget<$flutter_32.MethodChannel>(target, 'MethodChannel');
         D4.requireMinArgs(positional, 1, 'invokeMethod');
         final method = D4.getRequiredArg<String>(positional, 0, 'method', 'invokeMethod');
         final arguments = D4.getOptionalArg<dynamic>(positional, 1, 'arguments');
         return t.invokeMethod(method, arguments);
       },
       'invokeListMethod': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_33.MethodChannel>(target, 'MethodChannel');
+        final t = D4.validateTarget<$flutter_32.MethodChannel>(target, 'MethodChannel');
         D4.requireMinArgs(positional, 1, 'invokeListMethod');
         final method = D4.getRequiredArg<String>(positional, 0, 'method', 'invokeListMethod');
         final arguments = D4.getOptionalArg<dynamic>(positional, 1, 'arguments');
         return t.invokeListMethod(method, arguments);
       },
       'invokeMapMethod': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_33.MethodChannel>(target, 'MethodChannel');
+        final t = D4.validateTarget<$flutter_32.MethodChannel>(target, 'MethodChannel');
         D4.requireMinArgs(positional, 1, 'invokeMapMethod');
         final method = D4.getRequiredArg<String>(positional, 0, 'method', 'invokeMapMethod');
         final arguments = D4.getOptionalArg<dynamic>(positional, 1, 'arguments');
         return t.invokeMapMethod(method, arguments);
       },
       'setMethodCallHandler': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_33.MethodChannel>(target, 'MethodChannel');
+        final t = D4.validateTarget<$flutter_32.MethodChannel>(target, 'MethodChannel');
         D4.requireMinArgs(positional, 1, 'setMethodCallHandler');
         if (positional.isEmpty) {
           throw ArgumentError('setMethodCallHandler: Missing required argument "handler" at position 0');
         }
         final handlerRaw = positional[0];
-        t.setMethodCallHandler(handlerRaw == null ? null : (($flutter_29.MethodCall p0) { return Future.value(D4.callInterpreterCallback(visitor!, handlerRaw, [p0])).then((v) => v as dynamic); }) as Future<dynamic> Function($flutter_29.MethodCall));
+        t.setMethodCallHandler(handlerRaw == null ? null : (($flutter_28.MethodCall p0) { return Future.value(D4.callInterpreterCallback(visitor!, handlerRaw, [p0])).then((v) => v as dynamic); }) as Future<dynamic> Function($flutter_28.MethodCall));
         return null;
       },
     },
@@ -9085,54 +9091,54 @@ BridgedClass _createMethodChannelBridge() {
 
 BridgedClass _createOptionalMethodChannelBridge() {
   return BridgedClass(
-    nativeType: $flutter_33.OptionalMethodChannel,
+    nativeType: $flutter_32.OptionalMethodChannel,
     name: 'OptionalMethodChannel',
-    isAssignable: (v) => v is $flutter_33.OptionalMethodChannel,
+    isAssignable: (v) => v is $flutter_32.OptionalMethodChannel,
     hierarchyDepth: 1,
     constructors: {
       '': (visitor, positional, named) {
         D4.requireMinArgs(positional, 1, 'OptionalMethodChannel');
         final name = D4.getRequiredArg<String>(positional, 0, 'name', 'OptionalMethodChannel');
-        final codec = D4.getOptionalArgWithDefault<$flutter_29.MethodCodec>(positional, 1, 'codec', const $flutter_30.StandardMethodCodec());
-        final binaryMessenger = D4.getOptionalArg<$flutter_14.BinaryMessenger?>(positional, 2, 'binaryMessenger');
-        return $flutter_33.OptionalMethodChannel(name, codec, binaryMessenger);
+        final codec = D4.getOptionalArgWithDefault<$flutter_28.MethodCodec>(positional, 1, 'codec', const $flutter_29.StandardMethodCodec());
+        final binaryMessenger = D4.getOptionalArg<$flutter_13.BinaryMessenger?>(positional, 2, 'binaryMessenger');
+        return $flutter_32.OptionalMethodChannel(name, codec, binaryMessenger);
       },
     },
     getters: {
-      'name': (visitor, target) => D4.validateTarget<$flutter_33.OptionalMethodChannel>(target, 'OptionalMethodChannel').name,
-      'codec': (visitor, target) => D4.validateTarget<$flutter_33.OptionalMethodChannel>(target, 'OptionalMethodChannel').codec,
-      'binaryMessenger': (visitor, target) => D4.validateTarget<$flutter_33.OptionalMethodChannel>(target, 'OptionalMethodChannel').binaryMessenger,
+      'name': (visitor, target) => D4.validateTarget<$flutter_32.OptionalMethodChannel>(target, 'OptionalMethodChannel').name,
+      'codec': (visitor, target) => D4.validateTarget<$flutter_32.OptionalMethodChannel>(target, 'OptionalMethodChannel').codec,
+      'binaryMessenger': (visitor, target) => D4.validateTarget<$flutter_32.OptionalMethodChannel>(target, 'OptionalMethodChannel').binaryMessenger,
     },
     methods: {
       'invokeMethod': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_33.OptionalMethodChannel>(target, 'OptionalMethodChannel');
+        final t = D4.validateTarget<$flutter_32.OptionalMethodChannel>(target, 'OptionalMethodChannel');
         D4.requireMinArgs(positional, 1, 'invokeMethod');
         final method = D4.getRequiredArg<String>(positional, 0, 'method', 'invokeMethod');
         final arguments = D4.getOptionalArg<dynamic>(positional, 1, 'arguments');
         return t.invokeMethod(method, arguments);
       },
       'invokeListMethod': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_33.OptionalMethodChannel>(target, 'OptionalMethodChannel');
+        final t = D4.validateTarget<$flutter_32.OptionalMethodChannel>(target, 'OptionalMethodChannel');
         D4.requireMinArgs(positional, 1, 'invokeListMethod');
         final method = D4.getRequiredArg<String>(positional, 0, 'method', 'invokeListMethod');
         final arguments = D4.getOptionalArg<dynamic>(positional, 1, 'arguments');
         return t.invokeListMethod(method, arguments);
       },
       'invokeMapMethod': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_33.OptionalMethodChannel>(target, 'OptionalMethodChannel');
+        final t = D4.validateTarget<$flutter_32.OptionalMethodChannel>(target, 'OptionalMethodChannel');
         D4.requireMinArgs(positional, 1, 'invokeMapMethod');
         final method = D4.getRequiredArg<String>(positional, 0, 'method', 'invokeMapMethod');
         final arguments = D4.getOptionalArg<dynamic>(positional, 1, 'arguments');
         return t.invokeMapMethod(method, arguments);
       },
       'setMethodCallHandler': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_33.OptionalMethodChannel>(target, 'OptionalMethodChannel');
+        final t = D4.validateTarget<$flutter_32.OptionalMethodChannel>(target, 'OptionalMethodChannel');
         D4.requireMinArgs(positional, 1, 'setMethodCallHandler');
         if (positional.isEmpty) {
           throw ArgumentError('setMethodCallHandler: Missing required argument "handler" at position 0');
         }
         final handlerRaw = positional[0];
-        t.setMethodCallHandler(handlerRaw == null ? null : (($flutter_29.MethodCall p0) { return Future.value(D4.callInterpreterCallback(visitor!, handlerRaw, [p0])).then((v) => v as dynamic); }) as Future<dynamic> Function($flutter_29.MethodCall));
+        t.setMethodCallHandler(handlerRaw == null ? null : (($flutter_28.MethodCall p0) { return Future.value(D4.callInterpreterCallback(visitor!, handlerRaw, [p0])).then((v) => v as dynamic); }) as Future<dynamic> Function($flutter_28.MethodCall));
         return null;
       },
     },
@@ -9159,26 +9165,26 @@ BridgedClass _createOptionalMethodChannelBridge() {
 
 BridgedClass _createEventChannelBridge() {
   return BridgedClass(
-    nativeType: $flutter_33.EventChannel,
+    nativeType: $flutter_32.EventChannel,
     name: 'EventChannel',
-    isAssignable: (v) => v is $flutter_33.EventChannel,
+    isAssignable: (v) => v is $flutter_32.EventChannel,
     constructors: {
       '': (visitor, positional, named) {
         D4.requireMinArgs(positional, 1, 'EventChannel');
         final name = D4.getRequiredArg<String>(positional, 0, 'name', 'EventChannel');
-        final codec = D4.getOptionalArgWithDefault<$flutter_29.MethodCodec>(positional, 1, 'codec', const $flutter_30.StandardMethodCodec());
-        final binaryMessenger = D4.getOptionalArg<$flutter_14.BinaryMessenger?>(positional, 2, 'binaryMessenger');
-        return $flutter_33.EventChannel(name, codec, binaryMessenger);
+        final codec = D4.getOptionalArgWithDefault<$flutter_28.MethodCodec>(positional, 1, 'codec', const $flutter_29.StandardMethodCodec());
+        final binaryMessenger = D4.getOptionalArg<$flutter_13.BinaryMessenger?>(positional, 2, 'binaryMessenger');
+        return $flutter_32.EventChannel(name, codec, binaryMessenger);
       },
     },
     getters: {
-      'name': (visitor, target) => D4.validateTarget<$flutter_33.EventChannel>(target, 'EventChannel').name,
-      'codec': (visitor, target) => D4.validateTarget<$flutter_33.EventChannel>(target, 'EventChannel').codec,
-      'binaryMessenger': (visitor, target) => D4.validateTarget<$flutter_33.EventChannel>(target, 'EventChannel').binaryMessenger,
+      'name': (visitor, target) => D4.validateTarget<$flutter_32.EventChannel>(target, 'EventChannel').name,
+      'codec': (visitor, target) => D4.validateTarget<$flutter_32.EventChannel>(target, 'EventChannel').codec,
+      'binaryMessenger': (visitor, target) => D4.validateTarget<$flutter_32.EventChannel>(target, 'EventChannel').binaryMessenger,
     },
     methods: {
       'receiveBroadcastStream': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_33.EventChannel>(target, 'EventChannel');
+        final t = D4.validateTarget<$flutter_32.EventChannel>(target, 'EventChannel');
         final arguments = D4.getOptionalArg<dynamic>(positional, 0, 'arguments');
         return t.receiveBroadcastStream(arguments);
       },
@@ -9203,14 +9209,14 @@ BridgedClass _createEventChannelBridge() {
 
 BridgedClass _createPlatformViewsRegistryBridge() {
   return BridgedClass(
-    nativeType: $flutter_34.PlatformViewsRegistry,
+    nativeType: $flutter_33.PlatformViewsRegistry,
     name: 'PlatformViewsRegistry',
-    isAssignable: (v) => v is $flutter_34.PlatformViewsRegistry,
+    isAssignable: (v) => v is $flutter_33.PlatformViewsRegistry,
     constructors: {
     },
     methods: {
       'getNextPlatformViewId': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_34.PlatformViewsRegistry>(target, 'PlatformViewsRegistry');
+        final t = D4.validateTarget<$flutter_33.PlatformViewsRegistry>(target, 'PlatformViewsRegistry');
         return t.getNextPlatformViewId();
       },
     },
@@ -9226,9 +9232,9 @@ BridgedClass _createPlatformViewsRegistryBridge() {
 
 BridgedClass _createPlatformViewsServiceBridge() {
   return BridgedClass(
-    nativeType: $flutter_34.PlatformViewsService,
+    nativeType: $flutter_33.PlatformViewsService,
     name: 'PlatformViewsService',
-    isAssignable: (v) => v is $flutter_34.PlatformViewsService,
+    isAssignable: (v) => v is $flutter_33.PlatformViewsService,
     constructors: {
     },
     staticMethods: {
@@ -9237,55 +9243,55 @@ BridgedClass _createPlatformViewsServiceBridge() {
         final viewType = D4.getRequiredNamedArg<String>(named, 'viewType', 'initAndroidView');
         final layoutDirection = D4.getRequiredNamedArg<TextDirection>(named, 'layoutDirection', 'initAndroidView');
         final creationParams = D4.getRequiredNamedArgTodoDefault<dynamic>(named, 'creationParams', 'initAndroidView', '<default unavailable>');
-        final creationParamsCodec = D4.getOptionalNamedArg<$flutter_29.MessageCodec?>(named, 'creationParamsCodec');
+        final creationParamsCodec = D4.getOptionalNamedArg<$flutter_28.MessageCodec?>(named, 'creationParamsCodec');
         final onFocusRaw = named['onFocus'];
         final onFocus = onFocusRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onFocusRaw, []); await Future.delayed(const Duration(milliseconds: 1)); };
-        return $flutter_34.PlatformViewsService.initAndroidView(id: id, viewType: viewType, layoutDirection: layoutDirection, creationParams: creationParams, creationParamsCodec: creationParamsCodec, onFocus: onFocus);
+        return $flutter_33.PlatformViewsService.initAndroidView(id: id, viewType: viewType, layoutDirection: layoutDirection, creationParams: creationParams, creationParamsCodec: creationParamsCodec, onFocus: onFocus);
       },
       'initSurfaceAndroidView': (visitor, positional, named, typeArgs) {
         final id = D4.getRequiredNamedArg<int>(named, 'id', 'initSurfaceAndroidView');
         final viewType = D4.getRequiredNamedArg<String>(named, 'viewType', 'initSurfaceAndroidView');
         final layoutDirection = D4.getRequiredNamedArg<TextDirection>(named, 'layoutDirection', 'initSurfaceAndroidView');
         final creationParams = D4.getRequiredNamedArgTodoDefault<dynamic>(named, 'creationParams', 'initSurfaceAndroidView', '<default unavailable>');
-        final creationParamsCodec = D4.getOptionalNamedArg<$flutter_29.MessageCodec?>(named, 'creationParamsCodec');
+        final creationParamsCodec = D4.getOptionalNamedArg<$flutter_28.MessageCodec?>(named, 'creationParamsCodec');
         final onFocusRaw = named['onFocus'];
         final onFocus = onFocusRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onFocusRaw, []); await Future.delayed(const Duration(milliseconds: 1)); };
-        return $flutter_34.PlatformViewsService.initSurfaceAndroidView(id: id, viewType: viewType, layoutDirection: layoutDirection, creationParams: creationParams, creationParamsCodec: creationParamsCodec, onFocus: onFocus);
+        return $flutter_33.PlatformViewsService.initSurfaceAndroidView(id: id, viewType: viewType, layoutDirection: layoutDirection, creationParams: creationParams, creationParamsCodec: creationParamsCodec, onFocus: onFocus);
       },
       'initExpensiveAndroidView': (visitor, positional, named, typeArgs) {
         final id = D4.getRequiredNamedArg<int>(named, 'id', 'initExpensiveAndroidView');
         final viewType = D4.getRequiredNamedArg<String>(named, 'viewType', 'initExpensiveAndroidView');
         final layoutDirection = D4.getRequiredNamedArg<TextDirection>(named, 'layoutDirection', 'initExpensiveAndroidView');
         final creationParams = D4.getRequiredNamedArgTodoDefault<dynamic>(named, 'creationParams', 'initExpensiveAndroidView', '<default unavailable>');
-        final creationParamsCodec = D4.getOptionalNamedArg<$flutter_29.MessageCodec?>(named, 'creationParamsCodec');
+        final creationParamsCodec = D4.getOptionalNamedArg<$flutter_28.MessageCodec?>(named, 'creationParamsCodec');
         final onFocusRaw = named['onFocus'];
         final onFocus = onFocusRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onFocusRaw, []); await Future.delayed(const Duration(milliseconds: 1)); };
-        return $flutter_34.PlatformViewsService.initExpensiveAndroidView(id: id, viewType: viewType, layoutDirection: layoutDirection, creationParams: creationParams, creationParamsCodec: creationParamsCodec, onFocus: onFocus);
+        return $flutter_33.PlatformViewsService.initExpensiveAndroidView(id: id, viewType: viewType, layoutDirection: layoutDirection, creationParams: creationParams, creationParamsCodec: creationParamsCodec, onFocus: onFocus);
       },
       'initHybridAndroidView': (visitor, positional, named, typeArgs) {
         final id = D4.getRequiredNamedArg<int>(named, 'id', 'initHybridAndroidView');
         final viewType = D4.getRequiredNamedArg<String>(named, 'viewType', 'initHybridAndroidView');
         final layoutDirection = D4.getRequiredNamedArg<TextDirection>(named, 'layoutDirection', 'initHybridAndroidView');
         final creationParams = D4.getRequiredNamedArgTodoDefault<dynamic>(named, 'creationParams', 'initHybridAndroidView', '<default unavailable>');
-        final creationParamsCodec = D4.getOptionalNamedArg<$flutter_29.MessageCodec?>(named, 'creationParamsCodec');
+        final creationParamsCodec = D4.getOptionalNamedArg<$flutter_28.MessageCodec?>(named, 'creationParamsCodec');
         final onFocusRaw = named['onFocus'];
         final onFocus = onFocusRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onFocusRaw, []); await Future.delayed(const Duration(milliseconds: 1)); };
-        return $flutter_34.PlatformViewsService.initHybridAndroidView(id: id, viewType: viewType, layoutDirection: layoutDirection, creationParams: creationParams, creationParamsCodec: creationParamsCodec, onFocus: onFocus);
+        return $flutter_33.PlatformViewsService.initHybridAndroidView(id: id, viewType: viewType, layoutDirection: layoutDirection, creationParams: creationParams, creationParamsCodec: creationParamsCodec, onFocus: onFocus);
       },
       'initUiKitView': (visitor, positional, named, typeArgs) {
         final id = D4.getRequiredNamedArg<int>(named, 'id', 'initUiKitView');
         final viewType = D4.getRequiredNamedArg<String>(named, 'viewType', 'initUiKitView');
         final layoutDirection = D4.getRequiredNamedArg<TextDirection>(named, 'layoutDirection', 'initUiKitView');
         final creationParams = D4.getRequiredNamedArgTodoDefault<dynamic>(named, 'creationParams', 'initUiKitView', '<default unavailable>');
-        final creationParamsCodec = D4.getOptionalNamedArg<$flutter_29.MessageCodec?>(named, 'creationParamsCodec');
+        final creationParamsCodec = D4.getOptionalNamedArg<$flutter_28.MessageCodec?>(named, 'creationParamsCodec');
         final onFocusRaw = named['onFocus'];
         final onFocus = onFocusRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onFocusRaw, []); await Future.delayed(const Duration(milliseconds: 1)); };
         if (!named.containsKey('gestureBlockingPolicy')) {
-          return $flutter_34.PlatformViewsService.initUiKitView(id: id, viewType: viewType, layoutDirection: layoutDirection, creationParams: creationParams, creationParamsCodec: creationParamsCodec, onFocus: onFocus);
+          return $flutter_33.PlatformViewsService.initUiKitView(id: id, viewType: viewType, layoutDirection: layoutDirection, creationParams: creationParams, creationParamsCodec: creationParamsCodec, onFocus: onFocus);
         }
         if (named.containsKey('gestureBlockingPolicy')) {
-          final gestureBlockingPolicy = D4.getRequiredNamedArg<$flutter_34.UiKitViewGestureBlockingPolicy>(named, 'gestureBlockingPolicy', 'initUiKitView');
-          return $flutter_34.PlatformViewsService.initUiKitView(id: id, viewType: viewType, layoutDirection: layoutDirection, creationParams: creationParams, creationParamsCodec: creationParamsCodec, onFocus: onFocus, gestureBlockingPolicy: gestureBlockingPolicy);
+          final gestureBlockingPolicy = D4.getRequiredNamedArg<$flutter_33.UiKitViewGestureBlockingPolicy>(named, 'gestureBlockingPolicy', 'initUiKitView');
+          return $flutter_33.PlatformViewsService.initUiKitView(id: id, viewType: viewType, layoutDirection: layoutDirection, creationParams: creationParams, creationParamsCodec: creationParamsCodec, onFocus: onFocus, gestureBlockingPolicy: gestureBlockingPolicy);
         }
         throw StateError('Unreachable: all named parameter combinations should be covered');
       },
@@ -9294,10 +9300,10 @@ BridgedClass _createPlatformViewsServiceBridge() {
         final viewType = D4.getRequiredNamedArg<String>(named, 'viewType', 'initAppKitView');
         final layoutDirection = D4.getRequiredNamedArg<TextDirection>(named, 'layoutDirection', 'initAppKitView');
         final creationParams = D4.getRequiredNamedArgTodoDefault<dynamic>(named, 'creationParams', 'initAppKitView', '<default unavailable>');
-        final creationParamsCodec = D4.getOptionalNamedArg<$flutter_29.MessageCodec?>(named, 'creationParamsCodec');
+        final creationParamsCodec = D4.getOptionalNamedArg<$flutter_28.MessageCodec?>(named, 'creationParamsCodec');
         final onFocusRaw = named['onFocus'];
         final onFocus = onFocusRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onFocusRaw, []); await Future.delayed(const Duration(milliseconds: 1)); };
-        return $flutter_34.PlatformViewsService.initAppKitView(id: id, viewType: viewType, layoutDirection: layoutDirection, creationParams: creationParams, creationParamsCodec: creationParamsCodec, onFocus: onFocus);
+        return $flutter_33.PlatformViewsService.initAppKitView(id: id, viewType: viewType, layoutDirection: layoutDirection, creationParams: creationParams, creationParamsCodec: creationParamsCodec, onFocus: onFocus);
       },
     },
     staticMethodSignatures: {
@@ -9317,32 +9323,32 @@ BridgedClass _createPlatformViewsServiceBridge() {
 
 BridgedClass _createAndroidPointerPropertiesBridge() {
   return BridgedClass(
-    nativeType: $flutter_34.AndroidPointerProperties,
+    nativeType: $flutter_33.AndroidPointerProperties,
     name: 'AndroidPointerProperties',
-    isAssignable: (v) => v is $flutter_34.AndroidPointerProperties,
+    isAssignable: (v) => v is $flutter_33.AndroidPointerProperties,
     constructors: {
       '': (visitor, positional, named) {
         final id = D4.getRequiredNamedArg<int>(named, 'id', 'AndroidPointerProperties');
         final toolType = D4.getRequiredNamedArg<int>(named, 'toolType', 'AndroidPointerProperties');
-        return $flutter_34.AndroidPointerProperties(id: id, toolType: toolType);
+        return $flutter_33.AndroidPointerProperties(id: id, toolType: toolType);
       },
     },
     getters: {
-      'id': (visitor, target) => D4.validateTarget<$flutter_34.AndroidPointerProperties>(target, 'AndroidPointerProperties').id,
-      'toolType': (visitor, target) => D4.validateTarget<$flutter_34.AndroidPointerProperties>(target, 'AndroidPointerProperties').toolType,
+      'id': (visitor, target) => D4.validateTarget<$flutter_33.AndroidPointerProperties>(target, 'AndroidPointerProperties').id,
+      'toolType': (visitor, target) => D4.validateTarget<$flutter_33.AndroidPointerProperties>(target, 'AndroidPointerProperties').toolType,
     },
     methods: {
       'toString': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_34.AndroidPointerProperties>(target, 'AndroidPointerProperties');
+        final t = D4.validateTarget<$flutter_33.AndroidPointerProperties>(target, 'AndroidPointerProperties');
         return t.toString();
       },
     },
     staticGetters: {
-      'kToolTypeUnknown': (visitor) => $flutter_34.AndroidPointerProperties.kToolTypeUnknown,
-      'kToolTypeFinger': (visitor) => $flutter_34.AndroidPointerProperties.kToolTypeFinger,
-      'kToolTypeStylus': (visitor) => $flutter_34.AndroidPointerProperties.kToolTypeStylus,
-      'kToolTypeMouse': (visitor) => $flutter_34.AndroidPointerProperties.kToolTypeMouse,
-      'kToolTypeEraser': (visitor) => $flutter_34.AndroidPointerProperties.kToolTypeEraser,
+      'kToolTypeUnknown': (visitor) => $flutter_33.AndroidPointerProperties.kToolTypeUnknown,
+      'kToolTypeFinger': (visitor) => $flutter_33.AndroidPointerProperties.kToolTypeFinger,
+      'kToolTypeStylus': (visitor) => $flutter_33.AndroidPointerProperties.kToolTypeStylus,
+      'kToolTypeMouse': (visitor) => $flutter_33.AndroidPointerProperties.kToolTypeMouse,
+      'kToolTypeEraser': (visitor) => $flutter_33.AndroidPointerProperties.kToolTypeEraser,
     },
     constructorSignatures: {
       '': 'const AndroidPointerProperties({required int id, required int toolType})',
@@ -9370,9 +9376,9 @@ BridgedClass _createAndroidPointerPropertiesBridge() {
 
 BridgedClass _createAndroidPointerCoordsBridge() {
   return BridgedClass(
-    nativeType: $flutter_34.AndroidPointerCoords,
+    nativeType: $flutter_33.AndroidPointerCoords,
     name: 'AndroidPointerCoords',
-    isAssignable: (v) => v is $flutter_34.AndroidPointerCoords,
+    isAssignable: (v) => v is $flutter_33.AndroidPointerCoords,
     constructors: {
       '': (visitor, positional, named) {
         final orientation = D4.getRequiredNamedArg<double>(named, 'orientation', 'AndroidPointerCoords');
@@ -9384,23 +9390,23 @@ BridgedClass _createAndroidPointerCoordsBridge() {
         final touchMinor = D4.getRequiredNamedArg<double>(named, 'touchMinor', 'AndroidPointerCoords');
         final x = D4.getRequiredNamedArg<double>(named, 'x', 'AndroidPointerCoords');
         final y = D4.getRequiredNamedArg<double>(named, 'y', 'AndroidPointerCoords');
-        return $flutter_34.AndroidPointerCoords(orientation: orientation, pressure: pressure, size: size, toolMajor: toolMajor, toolMinor: toolMinor, touchMajor: touchMajor, touchMinor: touchMinor, x: x, y: y);
+        return $flutter_33.AndroidPointerCoords(orientation: orientation, pressure: pressure, size: size, toolMajor: toolMajor, toolMinor: toolMinor, touchMajor: touchMajor, touchMinor: touchMinor, x: x, y: y);
       },
     },
     getters: {
-      'orientation': (visitor, target) => D4.validateTarget<$flutter_34.AndroidPointerCoords>(target, 'AndroidPointerCoords').orientation,
-      'pressure': (visitor, target) => D4.validateTarget<$flutter_34.AndroidPointerCoords>(target, 'AndroidPointerCoords').pressure,
-      'size': (visitor, target) => D4.validateTarget<$flutter_34.AndroidPointerCoords>(target, 'AndroidPointerCoords').size,
-      'toolMajor': (visitor, target) => D4.validateTarget<$flutter_34.AndroidPointerCoords>(target, 'AndroidPointerCoords').toolMajor,
-      'toolMinor': (visitor, target) => D4.validateTarget<$flutter_34.AndroidPointerCoords>(target, 'AndroidPointerCoords').toolMinor,
-      'touchMajor': (visitor, target) => D4.validateTarget<$flutter_34.AndroidPointerCoords>(target, 'AndroidPointerCoords').touchMajor,
-      'touchMinor': (visitor, target) => D4.validateTarget<$flutter_34.AndroidPointerCoords>(target, 'AndroidPointerCoords').touchMinor,
-      'x': (visitor, target) => D4.validateTarget<$flutter_34.AndroidPointerCoords>(target, 'AndroidPointerCoords').x,
-      'y': (visitor, target) => D4.validateTarget<$flutter_34.AndroidPointerCoords>(target, 'AndroidPointerCoords').y,
+      'orientation': (visitor, target) => D4.validateTarget<$flutter_33.AndroidPointerCoords>(target, 'AndroidPointerCoords').orientation,
+      'pressure': (visitor, target) => D4.validateTarget<$flutter_33.AndroidPointerCoords>(target, 'AndroidPointerCoords').pressure,
+      'size': (visitor, target) => D4.validateTarget<$flutter_33.AndroidPointerCoords>(target, 'AndroidPointerCoords').size,
+      'toolMajor': (visitor, target) => D4.validateTarget<$flutter_33.AndroidPointerCoords>(target, 'AndroidPointerCoords').toolMajor,
+      'toolMinor': (visitor, target) => D4.validateTarget<$flutter_33.AndroidPointerCoords>(target, 'AndroidPointerCoords').toolMinor,
+      'touchMajor': (visitor, target) => D4.validateTarget<$flutter_33.AndroidPointerCoords>(target, 'AndroidPointerCoords').touchMajor,
+      'touchMinor': (visitor, target) => D4.validateTarget<$flutter_33.AndroidPointerCoords>(target, 'AndroidPointerCoords').touchMinor,
+      'x': (visitor, target) => D4.validateTarget<$flutter_33.AndroidPointerCoords>(target, 'AndroidPointerCoords').x,
+      'y': (visitor, target) => D4.validateTarget<$flutter_33.AndroidPointerCoords>(target, 'AndroidPointerCoords').y,
     },
     methods: {
       'toString': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_34.AndroidPointerCoords>(target, 'AndroidPointerCoords');
+        final t = D4.validateTarget<$flutter_33.AndroidPointerCoords>(target, 'AndroidPointerCoords');
         return t.toString();
       },
     },
@@ -9430,9 +9436,9 @@ BridgedClass _createAndroidPointerCoordsBridge() {
 
 BridgedClass _createAndroidMotionEventBridge() {
   return BridgedClass(
-    nativeType: $flutter_34.AndroidMotionEvent,
+    nativeType: $flutter_33.AndroidMotionEvent,
     name: 'AndroidMotionEvent',
-    isAssignable: (v) => v is $flutter_34.AndroidMotionEvent,
+    isAssignable: (v) => v is $flutter_33.AndroidMotionEvent,
     constructors: {
       '': (visitor, positional, named) {
         final downTime = D4.getRequiredNamedArg<int>(named, 'downTime', 'AndroidMotionEvent');
@@ -9442,11 +9448,11 @@ BridgedClass _createAndroidMotionEventBridge() {
         if (!named.containsKey('pointerProperties') || named['pointerProperties'] == null) {
           throw ArgumentError('AndroidMotionEvent: Missing required named argument "pointerProperties"');
         }
-        final pointerProperties = D4.coerceList<$flutter_34.AndroidPointerProperties>(named['pointerProperties'], 'pointerProperties');
+        final pointerProperties = D4.coerceList<$flutter_33.AndroidPointerProperties>(named['pointerProperties'], 'pointerProperties');
         if (!named.containsKey('pointerCoords') || named['pointerCoords'] == null) {
           throw ArgumentError('AndroidMotionEvent: Missing required named argument "pointerCoords"');
         }
-        final pointerCoords = D4.coerceList<$flutter_34.AndroidPointerCoords>(named['pointerCoords'], 'pointerCoords');
+        final pointerCoords = D4.coerceList<$flutter_33.AndroidPointerCoords>(named['pointerCoords'], 'pointerCoords');
         final metaState = D4.getRequiredNamedArg<int>(named, 'metaState', 'AndroidMotionEvent');
         final buttonState = D4.getRequiredNamedArg<int>(named, 'buttonState', 'AndroidMotionEvent');
         final xPrecision = D4.getRequiredNamedArg<double>(named, 'xPrecision', 'AndroidMotionEvent');
@@ -9456,29 +9462,29 @@ BridgedClass _createAndroidMotionEventBridge() {
         final source = D4.getRequiredNamedArg<int>(named, 'source', 'AndroidMotionEvent');
         final flags = D4.getRequiredNamedArg<int>(named, 'flags', 'AndroidMotionEvent');
         final motionEventId = D4.getRequiredNamedArg<int>(named, 'motionEventId', 'AndroidMotionEvent');
-        return $flutter_34.AndroidMotionEvent(downTime: downTime, eventTime: eventTime, action: action, pointerCount: pointerCount, pointerProperties: pointerProperties, pointerCoords: pointerCoords, metaState: metaState, buttonState: buttonState, xPrecision: xPrecision, yPrecision: yPrecision, deviceId: deviceId, edgeFlags: edgeFlags, source: source, flags: flags, motionEventId: motionEventId);
+        return $flutter_33.AndroidMotionEvent(downTime: downTime, eventTime: eventTime, action: action, pointerCount: pointerCount, pointerProperties: pointerProperties, pointerCoords: pointerCoords, metaState: metaState, buttonState: buttonState, xPrecision: xPrecision, yPrecision: yPrecision, deviceId: deviceId, edgeFlags: edgeFlags, source: source, flags: flags, motionEventId: motionEventId);
       },
     },
     getters: {
-      'downTime': (visitor, target) => D4.validateTarget<$flutter_34.AndroidMotionEvent>(target, 'AndroidMotionEvent').downTime,
-      'eventTime': (visitor, target) => D4.validateTarget<$flutter_34.AndroidMotionEvent>(target, 'AndroidMotionEvent').eventTime,
-      'action': (visitor, target) => D4.validateTarget<$flutter_34.AndroidMotionEvent>(target, 'AndroidMotionEvent').action,
-      'pointerCount': (visitor, target) => D4.validateTarget<$flutter_34.AndroidMotionEvent>(target, 'AndroidMotionEvent').pointerCount,
-      'pointerProperties': (visitor, target) => D4.validateTarget<$flutter_34.AndroidMotionEvent>(target, 'AndroidMotionEvent').pointerProperties,
-      'pointerCoords': (visitor, target) => D4.validateTarget<$flutter_34.AndroidMotionEvent>(target, 'AndroidMotionEvent').pointerCoords,
-      'metaState': (visitor, target) => D4.validateTarget<$flutter_34.AndroidMotionEvent>(target, 'AndroidMotionEvent').metaState,
-      'buttonState': (visitor, target) => D4.validateTarget<$flutter_34.AndroidMotionEvent>(target, 'AndroidMotionEvent').buttonState,
-      'xPrecision': (visitor, target) => D4.validateTarget<$flutter_34.AndroidMotionEvent>(target, 'AndroidMotionEvent').xPrecision,
-      'yPrecision': (visitor, target) => D4.validateTarget<$flutter_34.AndroidMotionEvent>(target, 'AndroidMotionEvent').yPrecision,
-      'deviceId': (visitor, target) => D4.validateTarget<$flutter_34.AndroidMotionEvent>(target, 'AndroidMotionEvent').deviceId,
-      'edgeFlags': (visitor, target) => D4.validateTarget<$flutter_34.AndroidMotionEvent>(target, 'AndroidMotionEvent').edgeFlags,
-      'source': (visitor, target) => D4.validateTarget<$flutter_34.AndroidMotionEvent>(target, 'AndroidMotionEvent').source,
-      'flags': (visitor, target) => D4.validateTarget<$flutter_34.AndroidMotionEvent>(target, 'AndroidMotionEvent').flags,
-      'motionEventId': (visitor, target) => D4.validateTarget<$flutter_34.AndroidMotionEvent>(target, 'AndroidMotionEvent').motionEventId,
+      'downTime': (visitor, target) => D4.validateTarget<$flutter_33.AndroidMotionEvent>(target, 'AndroidMotionEvent').downTime,
+      'eventTime': (visitor, target) => D4.validateTarget<$flutter_33.AndroidMotionEvent>(target, 'AndroidMotionEvent').eventTime,
+      'action': (visitor, target) => D4.validateTarget<$flutter_33.AndroidMotionEvent>(target, 'AndroidMotionEvent').action,
+      'pointerCount': (visitor, target) => D4.validateTarget<$flutter_33.AndroidMotionEvent>(target, 'AndroidMotionEvent').pointerCount,
+      'pointerProperties': (visitor, target) => D4.validateTarget<$flutter_33.AndroidMotionEvent>(target, 'AndroidMotionEvent').pointerProperties,
+      'pointerCoords': (visitor, target) => D4.validateTarget<$flutter_33.AndroidMotionEvent>(target, 'AndroidMotionEvent').pointerCoords,
+      'metaState': (visitor, target) => D4.validateTarget<$flutter_33.AndroidMotionEvent>(target, 'AndroidMotionEvent').metaState,
+      'buttonState': (visitor, target) => D4.validateTarget<$flutter_33.AndroidMotionEvent>(target, 'AndroidMotionEvent').buttonState,
+      'xPrecision': (visitor, target) => D4.validateTarget<$flutter_33.AndroidMotionEvent>(target, 'AndroidMotionEvent').xPrecision,
+      'yPrecision': (visitor, target) => D4.validateTarget<$flutter_33.AndroidMotionEvent>(target, 'AndroidMotionEvent').yPrecision,
+      'deviceId': (visitor, target) => D4.validateTarget<$flutter_33.AndroidMotionEvent>(target, 'AndroidMotionEvent').deviceId,
+      'edgeFlags': (visitor, target) => D4.validateTarget<$flutter_33.AndroidMotionEvent>(target, 'AndroidMotionEvent').edgeFlags,
+      'source': (visitor, target) => D4.validateTarget<$flutter_33.AndroidMotionEvent>(target, 'AndroidMotionEvent').source,
+      'flags': (visitor, target) => D4.validateTarget<$flutter_33.AndroidMotionEvent>(target, 'AndroidMotionEvent').flags,
+      'motionEventId': (visitor, target) => D4.validateTarget<$flutter_33.AndroidMotionEvent>(target, 'AndroidMotionEvent').motionEventId,
     },
     methods: {
       'toString': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_34.AndroidMotionEvent>(target, 'AndroidMotionEvent');
+        final t = D4.validateTarget<$flutter_33.AndroidMotionEvent>(target, 'AndroidMotionEvent');
         return t.toString();
       },
     },
@@ -9514,69 +9520,74 @@ BridgedClass _createAndroidMotionEventBridge() {
 
 BridgedClass _createAndroidViewControllerBridge() {
   return BridgedClass(
-    nativeType: $flutter_34.AndroidViewController,
+    nativeType: $flutter_33.AndroidViewController,
     name: 'AndroidViewController',
-    isAssignable: (v) => v is $flutter_34.AndroidViewController,
+    isAssignable: (v) => v is $flutter_33.AndroidViewController,
     hierarchyDepth: 1,
     isAbstract: true,
     constructors: {
     },
     getters: {
-      'viewId': (visitor, target) => D4.validateTarget<$flutter_34.AndroidViewController>(target, 'AndroidViewController').viewId,
-      'awaitingCreation': (visitor, target) => D4.validateTarget<$flutter_34.AndroidViewController>(target, 'AndroidViewController').awaitingCreation,
-      'textureId': (visitor, target) => D4.validateTarget<$flutter_34.AndroidViewController>(target, 'AndroidViewController').textureId,
-      'requiresViewComposition': (visitor, target) => D4.validateTarget<$flutter_34.AndroidViewController>(target, 'AndroidViewController').requiresViewComposition,
-      'pointTransformer': (visitor, target) => D4.validateTarget<$flutter_34.AndroidViewController>(target, 'AndroidViewController').pointTransformer,
-      'isCreated': (visitor, target) => D4.validateTarget<$flutter_34.AndroidViewController>(target, 'AndroidViewController').isCreated,
-      'createdCallbacks': (visitor, target) => D4.validateTarget<$flutter_34.AndroidViewController>(target, 'AndroidViewController').createdCallbacks,
+      'viewId': (visitor, target) => D4.validateTarget<$flutter_33.AndroidViewController>(target, 'AndroidViewController').viewId,
+      'awaitingCreation': (visitor, target) => D4.validateTarget<$flutter_33.AndroidViewController>(target, 'AndroidViewController').awaitingCreation,
+      'textureId': (visitor, target) => D4.validateTarget<$flutter_33.AndroidViewController>(target, 'AndroidViewController').textureId,
+      'requiresViewComposition': (visitor, target) => D4.validateTarget<$flutter_33.AndroidViewController>(target, 'AndroidViewController').requiresViewComposition,
+      'pointTransformer': (visitor, target) => D4.validateTarget<$flutter_33.AndroidViewController>(target, 'AndroidViewController').pointTransformer,
+      'isCreated': (visitor, target) => D4.validateTarget<$flutter_33.AndroidViewController>(target, 'AndroidViewController').isCreated,
+      'createdCallbacks': (visitor, target) => D4.validateTarget<$flutter_33.AndroidViewController>(target, 'AndroidViewController').createdCallbacks,
     },
     setters: {
       'pointTransformer': (visitor, target, value) {
         final pointTransformerRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'pointTransformer');
-        D4.validateTarget<$flutter_34.AndroidViewController>(target, 'AndroidViewController').pointTransformer = ((Offset p0) { return D4.extractBridgedArg<Offset>(D4.callInterpreterCallback(visitor!, pointTransformerRaw, [p0]), 'callback', visitor) as Offset; }) as Offset Function(Offset);
+        D4.validateTarget<$flutter_33.AndroidViewController>(target, 'AndroidViewController').pointTransformer = ((Offset p0) { return D4.extractBridgedArg<Offset>(D4.callInterpreterCallback(visitor!, pointTransformerRaw, [p0]), 'callback', visitor) as Offset; }) as Offset Function(Offset);
       },
     },
     methods: {
       'dispatchPointerEvent': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_34.AndroidViewController>(target, 'AndroidViewController');
+        final t = D4.validateTarget<$flutter_33.AndroidViewController>(target, 'AndroidViewController');
         D4.requireMinArgs(positional, 1, 'dispatchPointerEvent');
-        final event = D4.getRequiredArg<$flutter_7.PointerEvent>(positional, 0, 'event', 'dispatchPointerEvent');
+        final event = D4.getRequiredArg<$flutter_6.PointerEvent>(positional, 0, 'event', 'dispatchPointerEvent');
         return t.dispatchPointerEvent(event);
       },
       'create': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_34.AndroidViewController>(target, 'AndroidViewController');
+        final t = D4.validateTarget<$flutter_33.AndroidViewController>(target, 'AndroidViewController');
         final size = D4.getOptionalNamedArg<Size?>(named, 'size');
         final position = D4.getOptionalNamedArg<Offset?>(named, 'position');
         return t.create(size: size, position: position);
       },
       'dispose': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_34.AndroidViewController>(target, 'AndroidViewController');
+        final t = D4.validateTarget<$flutter_33.AndroidViewController>(target, 'AndroidViewController');
         return (t as dynamic).dispose();
       },
       'clearFocus': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_34.AndroidViewController>(target, 'AndroidViewController');
+        final t = D4.validateTarget<$flutter_33.AndroidViewController>(target, 'AndroidViewController');
         return t.clearFocus();
       },
+      'rejectGesture': (visitor, target, positional, named, typeArgs) {
+        final t = D4.validateTarget<$flutter_33.AndroidViewController>(target, 'AndroidViewController');
+        final gestureId = D4.getOptionalNamedArg<int?>(named, 'gestureId');
+        return t.rejectGesture(gestureId: gestureId);
+      },
       'setSize': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_34.AndroidViewController>(target, 'AndroidViewController');
+        final t = D4.validateTarget<$flutter_33.AndroidViewController>(target, 'AndroidViewController');
         D4.requireMinArgs(positional, 1, 'setSize');
         final size = D4.getRequiredArg<Size>(positional, 0, 'size', 'setSize');
         return t.setSize(size);
       },
       'setOffset': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_34.AndroidViewController>(target, 'AndroidViewController');
+        final t = D4.validateTarget<$flutter_33.AndroidViewController>(target, 'AndroidViewController');
         D4.requireMinArgs(positional, 1, 'setOffset');
         final off = D4.getRequiredArg<Offset>(positional, 0, 'off', 'setOffset');
         return t.setOffset(off);
       },
       'sendMotionEvent': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_34.AndroidViewController>(target, 'AndroidViewController');
+        final t = D4.validateTarget<$flutter_33.AndroidViewController>(target, 'AndroidViewController');
         D4.requireMinArgs(positional, 1, 'sendMotionEvent');
-        final event = D4.getRequiredArg<$flutter_34.AndroidMotionEvent>(positional, 0, 'event', 'sendMotionEvent');
+        final event = D4.getRequiredArg<$flutter_33.AndroidMotionEvent>(positional, 0, 'event', 'sendMotionEvent');
         return t.sendMotionEvent(event);
       },
       'addOnPlatformViewCreatedListener': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_34.AndroidViewController>(target, 'AndroidViewController');
+        final t = D4.validateTarget<$flutter_33.AndroidViewController>(target, 'AndroidViewController');
         D4.requireMinArgs(positional, 1, 'addOnPlatformViewCreatedListener');
         if (positional.isEmpty) {
           throw ArgumentError('addOnPlatformViewCreatedListener: Missing required argument "listener" at position 0');
@@ -9586,7 +9597,7 @@ BridgedClass _createAndroidViewControllerBridge() {
         return null;
       },
       'removeOnPlatformViewCreatedListener': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_34.AndroidViewController>(target, 'AndroidViewController');
+        final t = D4.validateTarget<$flutter_33.AndroidViewController>(target, 'AndroidViewController');
         D4.requireMinArgs(positional, 1, 'removeOnPlatformViewCreatedListener');
         if (positional.isEmpty) {
           throw ArgumentError('removeOnPlatformViewCreatedListener: Missing required argument "listener" at position 0');
@@ -9596,33 +9607,33 @@ BridgedClass _createAndroidViewControllerBridge() {
         return null;
       },
       'setLayoutDirection': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_34.AndroidViewController>(target, 'AndroidViewController');
+        final t = D4.validateTarget<$flutter_33.AndroidViewController>(target, 'AndroidViewController');
         D4.requireMinArgs(positional, 1, 'setLayoutDirection');
         final layoutDirection = D4.getRequiredArg<TextDirection>(positional, 0, 'layoutDirection', 'setLayoutDirection');
         return t.setLayoutDirection(layoutDirection);
       },
     },
     staticGetters: {
-      'kActionDown': (visitor) => $flutter_34.AndroidViewController.kActionDown,
-      'kActionUp': (visitor) => $flutter_34.AndroidViewController.kActionUp,
-      'kActionMove': (visitor) => $flutter_34.AndroidViewController.kActionMove,
-      'kActionCancel': (visitor) => $flutter_34.AndroidViewController.kActionCancel,
-      'kActionPointerDown': (visitor) => $flutter_34.AndroidViewController.kActionPointerDown,
-      'kActionPointerUp': (visitor) => $flutter_34.AndroidViewController.kActionPointerUp,
-      'kAndroidLayoutDirectionLtr': (visitor) => $flutter_34.AndroidViewController.kAndroidLayoutDirectionLtr,
-      'kAndroidLayoutDirectionRtl': (visitor) => $flutter_34.AndroidViewController.kAndroidLayoutDirectionRtl,
-      'kInputDeviceSourceUnknown': (visitor) => $flutter_34.AndroidViewController.kInputDeviceSourceUnknown,
-      'kInputDeviceSourceTouchScreen': (visitor) => $flutter_34.AndroidViewController.kInputDeviceSourceTouchScreen,
-      'kInputDeviceSourceMouse': (visitor) => $flutter_34.AndroidViewController.kInputDeviceSourceMouse,
-      'kInputDeviceSourceStylus': (visitor) => $flutter_34.AndroidViewController.kInputDeviceSourceStylus,
-      'kInputDeviceSourceTouchPad': (visitor) => $flutter_34.AndroidViewController.kInputDeviceSourceTouchPad,
+      'kActionDown': (visitor) => $flutter_33.AndroidViewController.kActionDown,
+      'kActionUp': (visitor) => $flutter_33.AndroidViewController.kActionUp,
+      'kActionMove': (visitor) => $flutter_33.AndroidViewController.kActionMove,
+      'kActionCancel': (visitor) => $flutter_33.AndroidViewController.kActionCancel,
+      'kActionPointerDown': (visitor) => $flutter_33.AndroidViewController.kActionPointerDown,
+      'kActionPointerUp': (visitor) => $flutter_33.AndroidViewController.kActionPointerUp,
+      'kAndroidLayoutDirectionLtr': (visitor) => $flutter_33.AndroidViewController.kAndroidLayoutDirectionLtr,
+      'kAndroidLayoutDirectionRtl': (visitor) => $flutter_33.AndroidViewController.kAndroidLayoutDirectionRtl,
+      'kInputDeviceSourceUnknown': (visitor) => $flutter_33.AndroidViewController.kInputDeviceSourceUnknown,
+      'kInputDeviceSourceTouchScreen': (visitor) => $flutter_33.AndroidViewController.kInputDeviceSourceTouchScreen,
+      'kInputDeviceSourceMouse': (visitor) => $flutter_33.AndroidViewController.kInputDeviceSourceMouse,
+      'kInputDeviceSourceStylus': (visitor) => $flutter_33.AndroidViewController.kInputDeviceSourceStylus,
+      'kInputDeviceSourceTouchPad': (visitor) => $flutter_33.AndroidViewController.kInputDeviceSourceTouchPad,
     },
     staticMethods: {
       'pointerAction': (visitor, positional, named, typeArgs) {
         D4.requireMinArgs(positional, 2, 'pointerAction');
         final pointerId = D4.getRequiredArg<int>(positional, 0, 'pointerId', 'pointerAction');
         final action = D4.getRequiredArg<int>(positional, 1, 'action', 'pointerAction');
-        return $flutter_34.AndroidViewController.pointerAction(pointerId, action);
+        return $flutter_33.AndroidViewController.pointerAction(pointerId, action);
       },
     },
     methodSignatures: {
@@ -9630,6 +9641,7 @@ BridgedClass _createAndroidViewControllerBridge() {
       'create': 'Future<void> create({Size? size, Offset? position})',
       'dispose': 'Future<void> dispose()',
       'clearFocus': 'Future<void> clearFocus()',
+      'rejectGesture': 'Future<void> rejectGesture({int? gestureId})',
       'setSize': 'Future<Size> setSize(Size size)',
       'setOffset': 'Future<void> setOffset(Offset off)',
       'sendMotionEvent': 'Future<void> sendMotionEvent(AndroidMotionEvent event)',
@@ -9676,68 +9688,73 @@ BridgedClass _createAndroidViewControllerBridge() {
 
 BridgedClass _createSurfaceAndroidViewControllerBridge() {
   return BridgedClass(
-    nativeType: $flutter_34.SurfaceAndroidViewController,
+    nativeType: $flutter_33.SurfaceAndroidViewController,
     name: 'SurfaceAndroidViewController',
-    isAssignable: (v) => v is $flutter_34.SurfaceAndroidViewController,
+    isAssignable: (v) => v is $flutter_33.SurfaceAndroidViewController,
     hierarchyDepth: 2,
     constructors: {
     },
     getters: {
-      'viewId': (visitor, target) => D4.validateTarget<$flutter_34.SurfaceAndroidViewController>(target, 'SurfaceAndroidViewController').viewId,
-      'awaitingCreation': (visitor, target) => D4.validateTarget<$flutter_34.SurfaceAndroidViewController>(target, 'SurfaceAndroidViewController').awaitingCreation,
-      'textureId': (visitor, target) => D4.validateTarget<$flutter_34.SurfaceAndroidViewController>(target, 'SurfaceAndroidViewController').textureId,
-      'requiresViewComposition': (visitor, target) => D4.validateTarget<$flutter_34.SurfaceAndroidViewController>(target, 'SurfaceAndroidViewController').requiresViewComposition,
-      'pointTransformer': (visitor, target) => D4.validateTarget<$flutter_34.SurfaceAndroidViewController>(target, 'SurfaceAndroidViewController').pointTransformer,
-      'isCreated': (visitor, target) => D4.validateTarget<$flutter_34.SurfaceAndroidViewController>(target, 'SurfaceAndroidViewController').isCreated,
-      'createdCallbacks': (visitor, target) => D4.validateTarget<$flutter_34.SurfaceAndroidViewController>(target, 'SurfaceAndroidViewController').createdCallbacks,
+      'viewId': (visitor, target) => D4.validateTarget<$flutter_33.SurfaceAndroidViewController>(target, 'SurfaceAndroidViewController').viewId,
+      'awaitingCreation': (visitor, target) => D4.validateTarget<$flutter_33.SurfaceAndroidViewController>(target, 'SurfaceAndroidViewController').awaitingCreation,
+      'textureId': (visitor, target) => D4.validateTarget<$flutter_33.SurfaceAndroidViewController>(target, 'SurfaceAndroidViewController').textureId,
+      'requiresViewComposition': (visitor, target) => D4.validateTarget<$flutter_33.SurfaceAndroidViewController>(target, 'SurfaceAndroidViewController').requiresViewComposition,
+      'pointTransformer': (visitor, target) => D4.validateTarget<$flutter_33.SurfaceAndroidViewController>(target, 'SurfaceAndroidViewController').pointTransformer,
+      'isCreated': (visitor, target) => D4.validateTarget<$flutter_33.SurfaceAndroidViewController>(target, 'SurfaceAndroidViewController').isCreated,
+      'createdCallbacks': (visitor, target) => D4.validateTarget<$flutter_33.SurfaceAndroidViewController>(target, 'SurfaceAndroidViewController').createdCallbacks,
     },
     setters: {
       'pointTransformer': (visitor, target, value) {
         final pointTransformerRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'pointTransformer');
-        D4.validateTarget<$flutter_34.SurfaceAndroidViewController>(target, 'SurfaceAndroidViewController').pointTransformer = ((Offset p0) { return D4.extractBridgedArg<Offset>(D4.callInterpreterCallback(visitor!, pointTransformerRaw, [p0]), 'callback', visitor) as Offset; }) as Offset Function(Offset);
+        D4.validateTarget<$flutter_33.SurfaceAndroidViewController>(target, 'SurfaceAndroidViewController').pointTransformer = ((Offset p0) { return D4.extractBridgedArg<Offset>(D4.callInterpreterCallback(visitor!, pointTransformerRaw, [p0]), 'callback', visitor) as Offset; }) as Offset Function(Offset);
       },
     },
     methods: {
       'dispatchPointerEvent': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_34.SurfaceAndroidViewController>(target, 'SurfaceAndroidViewController');
+        final t = D4.validateTarget<$flutter_33.SurfaceAndroidViewController>(target, 'SurfaceAndroidViewController');
         D4.requireMinArgs(positional, 1, 'dispatchPointerEvent');
-        final event = D4.getRequiredArg<$flutter_7.PointerEvent>(positional, 0, 'event', 'dispatchPointerEvent');
+        final event = D4.getRequiredArg<$flutter_6.PointerEvent>(positional, 0, 'event', 'dispatchPointerEvent');
         return t.dispatchPointerEvent(event);
       },
       'create': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_34.SurfaceAndroidViewController>(target, 'SurfaceAndroidViewController');
+        final t = D4.validateTarget<$flutter_33.SurfaceAndroidViewController>(target, 'SurfaceAndroidViewController');
         final size = D4.getOptionalNamedArg<Size?>(named, 'size');
         final position = D4.getOptionalNamedArg<Offset?>(named, 'position');
         return t.create(size: size, position: position);
       },
       'dispose': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_34.SurfaceAndroidViewController>(target, 'SurfaceAndroidViewController');
+        final t = D4.validateTarget<$flutter_33.SurfaceAndroidViewController>(target, 'SurfaceAndroidViewController');
         return (t as dynamic).dispose();
       },
       'clearFocus': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_34.SurfaceAndroidViewController>(target, 'SurfaceAndroidViewController');
+        final t = D4.validateTarget<$flutter_33.SurfaceAndroidViewController>(target, 'SurfaceAndroidViewController');
         return t.clearFocus();
       },
+      'rejectGesture': (visitor, target, positional, named, typeArgs) {
+        final t = D4.validateTarget<$flutter_33.SurfaceAndroidViewController>(target, 'SurfaceAndroidViewController');
+        final gestureId = D4.getOptionalNamedArg<int?>(named, 'gestureId');
+        return t.rejectGesture(gestureId: gestureId);
+      },
       'setSize': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_34.SurfaceAndroidViewController>(target, 'SurfaceAndroidViewController');
+        final t = D4.validateTarget<$flutter_33.SurfaceAndroidViewController>(target, 'SurfaceAndroidViewController');
         D4.requireMinArgs(positional, 1, 'setSize');
         final size = D4.getRequiredArg<Size>(positional, 0, 'size', 'setSize');
         return t.setSize(size);
       },
       'setOffset': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_34.SurfaceAndroidViewController>(target, 'SurfaceAndroidViewController');
+        final t = D4.validateTarget<$flutter_33.SurfaceAndroidViewController>(target, 'SurfaceAndroidViewController');
         D4.requireMinArgs(positional, 1, 'setOffset');
         final off = D4.getRequiredArg<Offset>(positional, 0, 'off', 'setOffset');
         return t.setOffset(off);
       },
       'sendMotionEvent': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_34.SurfaceAndroidViewController>(target, 'SurfaceAndroidViewController');
+        final t = D4.validateTarget<$flutter_33.SurfaceAndroidViewController>(target, 'SurfaceAndroidViewController');
         D4.requireMinArgs(positional, 1, 'sendMotionEvent');
-        final event = D4.getRequiredArg<$flutter_34.AndroidMotionEvent>(positional, 0, 'event', 'sendMotionEvent');
+        final event = D4.getRequiredArg<$flutter_33.AndroidMotionEvent>(positional, 0, 'event', 'sendMotionEvent');
         return t.sendMotionEvent(event);
       },
       'addOnPlatformViewCreatedListener': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_34.SurfaceAndroidViewController>(target, 'SurfaceAndroidViewController');
+        final t = D4.validateTarget<$flutter_33.SurfaceAndroidViewController>(target, 'SurfaceAndroidViewController');
         D4.requireMinArgs(positional, 1, 'addOnPlatformViewCreatedListener');
         if (positional.isEmpty) {
           throw ArgumentError('addOnPlatformViewCreatedListener: Missing required argument "listener" at position 0');
@@ -9747,7 +9764,7 @@ BridgedClass _createSurfaceAndroidViewControllerBridge() {
         return null;
       },
       'removeOnPlatformViewCreatedListener': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_34.SurfaceAndroidViewController>(target, 'SurfaceAndroidViewController');
+        final t = D4.validateTarget<$flutter_33.SurfaceAndroidViewController>(target, 'SurfaceAndroidViewController');
         D4.requireMinArgs(positional, 1, 'removeOnPlatformViewCreatedListener');
         if (positional.isEmpty) {
           throw ArgumentError('removeOnPlatformViewCreatedListener: Missing required argument "listener" at position 0');
@@ -9757,7 +9774,7 @@ BridgedClass _createSurfaceAndroidViewControllerBridge() {
         return null;
       },
       'setLayoutDirection': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_34.SurfaceAndroidViewController>(target, 'SurfaceAndroidViewController');
+        final t = D4.validateTarget<$flutter_33.SurfaceAndroidViewController>(target, 'SurfaceAndroidViewController');
         D4.requireMinArgs(positional, 1, 'setLayoutDirection');
         final layoutDirection = D4.getRequiredArg<TextDirection>(positional, 0, 'layoutDirection', 'setLayoutDirection');
         return t.setLayoutDirection(layoutDirection);
@@ -9768,6 +9785,7 @@ BridgedClass _createSurfaceAndroidViewControllerBridge() {
       'create': 'Future<void> create({Size? size, Offset? position})',
       'dispose': 'Future<void> dispose()',
       'clearFocus': 'Future<void> clearFocus()',
+      'rejectGesture': 'Future<void> rejectGesture({int? gestureId})',
       'setSize': 'Future<Size> setSize(Size size)',
       'setOffset': 'Future<void> setOffset(Offset off)',
       'sendMotionEvent': 'Future<void> sendMotionEvent(AndroidMotionEvent event)',
@@ -9796,68 +9814,73 @@ BridgedClass _createSurfaceAndroidViewControllerBridge() {
 
 BridgedClass _createExpensiveAndroidViewControllerBridge() {
   return BridgedClass(
-    nativeType: $flutter_34.ExpensiveAndroidViewController,
+    nativeType: $flutter_33.ExpensiveAndroidViewController,
     name: 'ExpensiveAndroidViewController',
-    isAssignable: (v) => v is $flutter_34.ExpensiveAndroidViewController,
+    isAssignable: (v) => v is $flutter_33.ExpensiveAndroidViewController,
     hierarchyDepth: 2,
     constructors: {
     },
     getters: {
-      'viewId': (visitor, target) => D4.validateTarget<$flutter_34.ExpensiveAndroidViewController>(target, 'ExpensiveAndroidViewController').viewId,
-      'awaitingCreation': (visitor, target) => D4.validateTarget<$flutter_34.ExpensiveAndroidViewController>(target, 'ExpensiveAndroidViewController').awaitingCreation,
-      'textureId': (visitor, target) => D4.validateTarget<$flutter_34.ExpensiveAndroidViewController>(target, 'ExpensiveAndroidViewController').textureId,
-      'requiresViewComposition': (visitor, target) => D4.validateTarget<$flutter_34.ExpensiveAndroidViewController>(target, 'ExpensiveAndroidViewController').requiresViewComposition,
-      'pointTransformer': (visitor, target) => D4.validateTarget<$flutter_34.ExpensiveAndroidViewController>(target, 'ExpensiveAndroidViewController').pointTransformer,
-      'isCreated': (visitor, target) => D4.validateTarget<$flutter_34.ExpensiveAndroidViewController>(target, 'ExpensiveAndroidViewController').isCreated,
-      'createdCallbacks': (visitor, target) => D4.validateTarget<$flutter_34.ExpensiveAndroidViewController>(target, 'ExpensiveAndroidViewController').createdCallbacks,
+      'viewId': (visitor, target) => D4.validateTarget<$flutter_33.ExpensiveAndroidViewController>(target, 'ExpensiveAndroidViewController').viewId,
+      'awaitingCreation': (visitor, target) => D4.validateTarget<$flutter_33.ExpensiveAndroidViewController>(target, 'ExpensiveAndroidViewController').awaitingCreation,
+      'textureId': (visitor, target) => D4.validateTarget<$flutter_33.ExpensiveAndroidViewController>(target, 'ExpensiveAndroidViewController').textureId,
+      'requiresViewComposition': (visitor, target) => D4.validateTarget<$flutter_33.ExpensiveAndroidViewController>(target, 'ExpensiveAndroidViewController').requiresViewComposition,
+      'pointTransformer': (visitor, target) => D4.validateTarget<$flutter_33.ExpensiveAndroidViewController>(target, 'ExpensiveAndroidViewController').pointTransformer,
+      'isCreated': (visitor, target) => D4.validateTarget<$flutter_33.ExpensiveAndroidViewController>(target, 'ExpensiveAndroidViewController').isCreated,
+      'createdCallbacks': (visitor, target) => D4.validateTarget<$flutter_33.ExpensiveAndroidViewController>(target, 'ExpensiveAndroidViewController').createdCallbacks,
     },
     setters: {
       'pointTransformer': (visitor, target, value) {
         final pointTransformerRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'pointTransformer');
-        D4.validateTarget<$flutter_34.ExpensiveAndroidViewController>(target, 'ExpensiveAndroidViewController').pointTransformer = ((Offset p0) { return D4.extractBridgedArg<Offset>(D4.callInterpreterCallback(visitor!, pointTransformerRaw, [p0]), 'callback', visitor) as Offset; }) as Offset Function(Offset);
+        D4.validateTarget<$flutter_33.ExpensiveAndroidViewController>(target, 'ExpensiveAndroidViewController').pointTransformer = ((Offset p0) { return D4.extractBridgedArg<Offset>(D4.callInterpreterCallback(visitor!, pointTransformerRaw, [p0]), 'callback', visitor) as Offset; }) as Offset Function(Offset);
       },
     },
     methods: {
       'dispatchPointerEvent': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_34.ExpensiveAndroidViewController>(target, 'ExpensiveAndroidViewController');
+        final t = D4.validateTarget<$flutter_33.ExpensiveAndroidViewController>(target, 'ExpensiveAndroidViewController');
         D4.requireMinArgs(positional, 1, 'dispatchPointerEvent');
-        final event = D4.getRequiredArg<$flutter_7.PointerEvent>(positional, 0, 'event', 'dispatchPointerEvent');
+        final event = D4.getRequiredArg<$flutter_6.PointerEvent>(positional, 0, 'event', 'dispatchPointerEvent');
         return t.dispatchPointerEvent(event);
       },
       'create': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_34.ExpensiveAndroidViewController>(target, 'ExpensiveAndroidViewController');
+        final t = D4.validateTarget<$flutter_33.ExpensiveAndroidViewController>(target, 'ExpensiveAndroidViewController');
         final size = D4.getOptionalNamedArg<Size?>(named, 'size');
         final position = D4.getOptionalNamedArg<Offset?>(named, 'position');
         return t.create(size: size, position: position);
       },
       'dispose': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_34.ExpensiveAndroidViewController>(target, 'ExpensiveAndroidViewController');
+        final t = D4.validateTarget<$flutter_33.ExpensiveAndroidViewController>(target, 'ExpensiveAndroidViewController');
         return (t as dynamic).dispose();
       },
       'clearFocus': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_34.ExpensiveAndroidViewController>(target, 'ExpensiveAndroidViewController');
+        final t = D4.validateTarget<$flutter_33.ExpensiveAndroidViewController>(target, 'ExpensiveAndroidViewController');
         return t.clearFocus();
       },
+      'rejectGesture': (visitor, target, positional, named, typeArgs) {
+        final t = D4.validateTarget<$flutter_33.ExpensiveAndroidViewController>(target, 'ExpensiveAndroidViewController');
+        final gestureId = D4.getOptionalNamedArg<int?>(named, 'gestureId');
+        return t.rejectGesture(gestureId: gestureId);
+      },
       'setSize': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_34.ExpensiveAndroidViewController>(target, 'ExpensiveAndroidViewController');
+        final t = D4.validateTarget<$flutter_33.ExpensiveAndroidViewController>(target, 'ExpensiveAndroidViewController');
         D4.requireMinArgs(positional, 1, 'setSize');
         final size = D4.getRequiredArg<Size>(positional, 0, 'size', 'setSize');
         return t.setSize(size);
       },
       'setOffset': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_34.ExpensiveAndroidViewController>(target, 'ExpensiveAndroidViewController');
+        final t = D4.validateTarget<$flutter_33.ExpensiveAndroidViewController>(target, 'ExpensiveAndroidViewController');
         D4.requireMinArgs(positional, 1, 'setOffset');
         final off = D4.getRequiredArg<Offset>(positional, 0, 'off', 'setOffset');
         return t.setOffset(off);
       },
       'sendMotionEvent': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_34.ExpensiveAndroidViewController>(target, 'ExpensiveAndroidViewController');
+        final t = D4.validateTarget<$flutter_33.ExpensiveAndroidViewController>(target, 'ExpensiveAndroidViewController');
         D4.requireMinArgs(positional, 1, 'sendMotionEvent');
-        final event = D4.getRequiredArg<$flutter_34.AndroidMotionEvent>(positional, 0, 'event', 'sendMotionEvent');
+        final event = D4.getRequiredArg<$flutter_33.AndroidMotionEvent>(positional, 0, 'event', 'sendMotionEvent');
         return t.sendMotionEvent(event);
       },
       'addOnPlatformViewCreatedListener': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_34.ExpensiveAndroidViewController>(target, 'ExpensiveAndroidViewController');
+        final t = D4.validateTarget<$flutter_33.ExpensiveAndroidViewController>(target, 'ExpensiveAndroidViewController');
         D4.requireMinArgs(positional, 1, 'addOnPlatformViewCreatedListener');
         if (positional.isEmpty) {
           throw ArgumentError('addOnPlatformViewCreatedListener: Missing required argument "listener" at position 0');
@@ -9867,7 +9890,7 @@ BridgedClass _createExpensiveAndroidViewControllerBridge() {
         return null;
       },
       'removeOnPlatformViewCreatedListener': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_34.ExpensiveAndroidViewController>(target, 'ExpensiveAndroidViewController');
+        final t = D4.validateTarget<$flutter_33.ExpensiveAndroidViewController>(target, 'ExpensiveAndroidViewController');
         D4.requireMinArgs(positional, 1, 'removeOnPlatformViewCreatedListener');
         if (positional.isEmpty) {
           throw ArgumentError('removeOnPlatformViewCreatedListener: Missing required argument "listener" at position 0');
@@ -9877,7 +9900,7 @@ BridgedClass _createExpensiveAndroidViewControllerBridge() {
         return null;
       },
       'setLayoutDirection': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_34.ExpensiveAndroidViewController>(target, 'ExpensiveAndroidViewController');
+        final t = D4.validateTarget<$flutter_33.ExpensiveAndroidViewController>(target, 'ExpensiveAndroidViewController');
         D4.requireMinArgs(positional, 1, 'setLayoutDirection');
         final layoutDirection = D4.getRequiredArg<TextDirection>(positional, 0, 'layoutDirection', 'setLayoutDirection');
         return t.setLayoutDirection(layoutDirection);
@@ -9888,6 +9911,7 @@ BridgedClass _createExpensiveAndroidViewControllerBridge() {
       'create': 'Future<void> create({Size? size, Offset? position})',
       'dispose': 'Future<void> dispose()',
       'clearFocus': 'Future<void> clearFocus()',
+      'rejectGesture': 'Future<void> rejectGesture({int? gestureId})',
       'setSize': 'Future<Size> setSize(Size size)',
       'setOffset': 'Future<void> setOffset(Offset off)',
       'sendMotionEvent': 'Future<void> sendMotionEvent(AndroidMotionEvent event)',
@@ -9916,68 +9940,73 @@ BridgedClass _createExpensiveAndroidViewControllerBridge() {
 
 BridgedClass _createHybridAndroidViewControllerBridge() {
   return BridgedClass(
-    nativeType: $flutter_34.HybridAndroidViewController,
+    nativeType: $flutter_33.HybridAndroidViewController,
     name: 'HybridAndroidViewController',
-    isAssignable: (v) => v is $flutter_34.HybridAndroidViewController,
+    isAssignable: (v) => v is $flutter_33.HybridAndroidViewController,
     hierarchyDepth: 2,
     constructors: {
     },
     getters: {
-      'viewId': (visitor, target) => D4.validateTarget<$flutter_34.HybridAndroidViewController>(target, 'HybridAndroidViewController').viewId,
-      'awaitingCreation': (visitor, target) => D4.validateTarget<$flutter_34.HybridAndroidViewController>(target, 'HybridAndroidViewController').awaitingCreation,
-      'textureId': (visitor, target) => D4.validateTarget<$flutter_34.HybridAndroidViewController>(target, 'HybridAndroidViewController').textureId,
-      'requiresViewComposition': (visitor, target) => D4.validateTarget<$flutter_34.HybridAndroidViewController>(target, 'HybridAndroidViewController').requiresViewComposition,
-      'pointTransformer': (visitor, target) => D4.validateTarget<$flutter_34.HybridAndroidViewController>(target, 'HybridAndroidViewController').pointTransformer,
-      'isCreated': (visitor, target) => D4.validateTarget<$flutter_34.HybridAndroidViewController>(target, 'HybridAndroidViewController').isCreated,
-      'createdCallbacks': (visitor, target) => D4.validateTarget<$flutter_34.HybridAndroidViewController>(target, 'HybridAndroidViewController').createdCallbacks,
+      'viewId': (visitor, target) => D4.validateTarget<$flutter_33.HybridAndroidViewController>(target, 'HybridAndroidViewController').viewId,
+      'awaitingCreation': (visitor, target) => D4.validateTarget<$flutter_33.HybridAndroidViewController>(target, 'HybridAndroidViewController').awaitingCreation,
+      'textureId': (visitor, target) => D4.validateTarget<$flutter_33.HybridAndroidViewController>(target, 'HybridAndroidViewController').textureId,
+      'requiresViewComposition': (visitor, target) => D4.validateTarget<$flutter_33.HybridAndroidViewController>(target, 'HybridAndroidViewController').requiresViewComposition,
+      'pointTransformer': (visitor, target) => D4.validateTarget<$flutter_33.HybridAndroidViewController>(target, 'HybridAndroidViewController').pointTransformer,
+      'isCreated': (visitor, target) => D4.validateTarget<$flutter_33.HybridAndroidViewController>(target, 'HybridAndroidViewController').isCreated,
+      'createdCallbacks': (visitor, target) => D4.validateTarget<$flutter_33.HybridAndroidViewController>(target, 'HybridAndroidViewController').createdCallbacks,
     },
     setters: {
       'pointTransformer': (visitor, target, value) {
         final pointTransformerRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'pointTransformer');
-        D4.validateTarget<$flutter_34.HybridAndroidViewController>(target, 'HybridAndroidViewController').pointTransformer = ((Offset p0) { return D4.extractBridgedArg<Offset>(D4.callInterpreterCallback(visitor!, pointTransformerRaw, [p0]), 'callback', visitor) as Offset; }) as Offset Function(Offset);
+        D4.validateTarget<$flutter_33.HybridAndroidViewController>(target, 'HybridAndroidViewController').pointTransformer = ((Offset p0) { return D4.extractBridgedArg<Offset>(D4.callInterpreterCallback(visitor!, pointTransformerRaw, [p0]), 'callback', visitor) as Offset; }) as Offset Function(Offset);
       },
     },
     methods: {
       'dispatchPointerEvent': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_34.HybridAndroidViewController>(target, 'HybridAndroidViewController');
+        final t = D4.validateTarget<$flutter_33.HybridAndroidViewController>(target, 'HybridAndroidViewController');
         D4.requireMinArgs(positional, 1, 'dispatchPointerEvent');
-        final event = D4.getRequiredArg<$flutter_7.PointerEvent>(positional, 0, 'event', 'dispatchPointerEvent');
+        final event = D4.getRequiredArg<$flutter_6.PointerEvent>(positional, 0, 'event', 'dispatchPointerEvent');
         return t.dispatchPointerEvent(event);
       },
       'create': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_34.HybridAndroidViewController>(target, 'HybridAndroidViewController');
+        final t = D4.validateTarget<$flutter_33.HybridAndroidViewController>(target, 'HybridAndroidViewController');
         final size = D4.getOptionalNamedArg<Size?>(named, 'size');
         final position = D4.getOptionalNamedArg<Offset?>(named, 'position');
         return t.create(size: size, position: position);
       },
       'dispose': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_34.HybridAndroidViewController>(target, 'HybridAndroidViewController');
+        final t = D4.validateTarget<$flutter_33.HybridAndroidViewController>(target, 'HybridAndroidViewController');
         return (t as dynamic).dispose();
       },
       'clearFocus': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_34.HybridAndroidViewController>(target, 'HybridAndroidViewController');
+        final t = D4.validateTarget<$flutter_33.HybridAndroidViewController>(target, 'HybridAndroidViewController');
         return t.clearFocus();
       },
+      'rejectGesture': (visitor, target, positional, named, typeArgs) {
+        final t = D4.validateTarget<$flutter_33.HybridAndroidViewController>(target, 'HybridAndroidViewController');
+        final gestureId = D4.getOptionalNamedArg<int?>(named, 'gestureId');
+        return t.rejectGesture(gestureId: gestureId);
+      },
       'setSize': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_34.HybridAndroidViewController>(target, 'HybridAndroidViewController');
+        final t = D4.validateTarget<$flutter_33.HybridAndroidViewController>(target, 'HybridAndroidViewController');
         D4.requireMinArgs(positional, 1, 'setSize');
         final size = D4.getRequiredArg<Size>(positional, 0, 'size', 'setSize');
         return t.setSize(size);
       },
       'setOffset': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_34.HybridAndroidViewController>(target, 'HybridAndroidViewController');
+        final t = D4.validateTarget<$flutter_33.HybridAndroidViewController>(target, 'HybridAndroidViewController');
         D4.requireMinArgs(positional, 1, 'setOffset');
         final off = D4.getRequiredArg<Offset>(positional, 0, 'off', 'setOffset');
         return t.setOffset(off);
       },
       'sendMotionEvent': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_34.HybridAndroidViewController>(target, 'HybridAndroidViewController');
+        final t = D4.validateTarget<$flutter_33.HybridAndroidViewController>(target, 'HybridAndroidViewController');
         D4.requireMinArgs(positional, 1, 'sendMotionEvent');
-        final event = D4.getRequiredArg<$flutter_34.AndroidMotionEvent>(positional, 0, 'event', 'sendMotionEvent');
+        final event = D4.getRequiredArg<$flutter_33.AndroidMotionEvent>(positional, 0, 'event', 'sendMotionEvent');
         return t.sendMotionEvent(event);
       },
       'addOnPlatformViewCreatedListener': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_34.HybridAndroidViewController>(target, 'HybridAndroidViewController');
+        final t = D4.validateTarget<$flutter_33.HybridAndroidViewController>(target, 'HybridAndroidViewController');
         D4.requireMinArgs(positional, 1, 'addOnPlatformViewCreatedListener');
         if (positional.isEmpty) {
           throw ArgumentError('addOnPlatformViewCreatedListener: Missing required argument "listener" at position 0');
@@ -9987,7 +10016,7 @@ BridgedClass _createHybridAndroidViewControllerBridge() {
         return null;
       },
       'removeOnPlatformViewCreatedListener': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_34.HybridAndroidViewController>(target, 'HybridAndroidViewController');
+        final t = D4.validateTarget<$flutter_33.HybridAndroidViewController>(target, 'HybridAndroidViewController');
         D4.requireMinArgs(positional, 1, 'removeOnPlatformViewCreatedListener');
         if (positional.isEmpty) {
           throw ArgumentError('removeOnPlatformViewCreatedListener: Missing required argument "listener" at position 0');
@@ -9997,7 +10026,7 @@ BridgedClass _createHybridAndroidViewControllerBridge() {
         return null;
       },
       'setLayoutDirection': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_34.HybridAndroidViewController>(target, 'HybridAndroidViewController');
+        final t = D4.validateTarget<$flutter_33.HybridAndroidViewController>(target, 'HybridAndroidViewController');
         D4.requireMinArgs(positional, 1, 'setLayoutDirection');
         final layoutDirection = D4.getRequiredArg<TextDirection>(positional, 0, 'layoutDirection', 'setLayoutDirection');
         return t.setLayoutDirection(layoutDirection);
@@ -10005,7 +10034,7 @@ BridgedClass _createHybridAndroidViewControllerBridge() {
     },
     staticMethods: {
       'checkIfSupported': (visitor, positional, named, typeArgs) {
-        return $flutter_34.HybridAndroidViewController.checkIfSupported();
+        return $flutter_33.HybridAndroidViewController.checkIfSupported();
       },
     },
     methodSignatures: {
@@ -10013,6 +10042,7 @@ BridgedClass _createHybridAndroidViewControllerBridge() {
       'create': 'Future<void> create({Size? size, Offset? position})',
       'dispose': 'Future<void> dispose()',
       'clearFocus': 'Future<void> clearFocus()',
+      'rejectGesture': 'Future<void> rejectGesture({int? gestureId})',
       'setSize': 'Future<Size> setSize(Size size)',
       'setOffset': 'Future<void> setOffset(Offset off)',
       'sendMotionEvent': 'Future<void> sendMotionEvent(AndroidMotionEvent event)',
@@ -10044,68 +10074,73 @@ BridgedClass _createHybridAndroidViewControllerBridge() {
 
 BridgedClass _createTextureAndroidViewControllerBridge() {
   return BridgedClass(
-    nativeType: $flutter_34.TextureAndroidViewController,
+    nativeType: $flutter_33.TextureAndroidViewController,
     name: 'TextureAndroidViewController',
-    isAssignable: (v) => v is $flutter_34.TextureAndroidViewController,
+    isAssignable: (v) => v is $flutter_33.TextureAndroidViewController,
     hierarchyDepth: 2,
     constructors: {
     },
     getters: {
-      'viewId': (visitor, target) => D4.validateTarget<$flutter_34.TextureAndroidViewController>(target, 'TextureAndroidViewController').viewId,
-      'awaitingCreation': (visitor, target) => D4.validateTarget<$flutter_34.TextureAndroidViewController>(target, 'TextureAndroidViewController').awaitingCreation,
-      'textureId': (visitor, target) => D4.validateTarget<$flutter_34.TextureAndroidViewController>(target, 'TextureAndroidViewController').textureId,
-      'requiresViewComposition': (visitor, target) => D4.validateTarget<$flutter_34.TextureAndroidViewController>(target, 'TextureAndroidViewController').requiresViewComposition,
-      'pointTransformer': (visitor, target) => D4.validateTarget<$flutter_34.TextureAndroidViewController>(target, 'TextureAndroidViewController').pointTransformer,
-      'isCreated': (visitor, target) => D4.validateTarget<$flutter_34.TextureAndroidViewController>(target, 'TextureAndroidViewController').isCreated,
-      'createdCallbacks': (visitor, target) => D4.validateTarget<$flutter_34.TextureAndroidViewController>(target, 'TextureAndroidViewController').createdCallbacks,
+      'viewId': (visitor, target) => D4.validateTarget<$flutter_33.TextureAndroidViewController>(target, 'TextureAndroidViewController').viewId,
+      'awaitingCreation': (visitor, target) => D4.validateTarget<$flutter_33.TextureAndroidViewController>(target, 'TextureAndroidViewController').awaitingCreation,
+      'textureId': (visitor, target) => D4.validateTarget<$flutter_33.TextureAndroidViewController>(target, 'TextureAndroidViewController').textureId,
+      'requiresViewComposition': (visitor, target) => D4.validateTarget<$flutter_33.TextureAndroidViewController>(target, 'TextureAndroidViewController').requiresViewComposition,
+      'pointTransformer': (visitor, target) => D4.validateTarget<$flutter_33.TextureAndroidViewController>(target, 'TextureAndroidViewController').pointTransformer,
+      'isCreated': (visitor, target) => D4.validateTarget<$flutter_33.TextureAndroidViewController>(target, 'TextureAndroidViewController').isCreated,
+      'createdCallbacks': (visitor, target) => D4.validateTarget<$flutter_33.TextureAndroidViewController>(target, 'TextureAndroidViewController').createdCallbacks,
     },
     setters: {
       'pointTransformer': (visitor, target, value) {
         final pointTransformerRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'pointTransformer');
-        D4.validateTarget<$flutter_34.TextureAndroidViewController>(target, 'TextureAndroidViewController').pointTransformer = ((Offset p0) { return D4.extractBridgedArg<Offset>(D4.callInterpreterCallback(visitor!, pointTransformerRaw, [p0]), 'callback', visitor) as Offset; }) as Offset Function(Offset);
+        D4.validateTarget<$flutter_33.TextureAndroidViewController>(target, 'TextureAndroidViewController').pointTransformer = ((Offset p0) { return D4.extractBridgedArg<Offset>(D4.callInterpreterCallback(visitor!, pointTransformerRaw, [p0]), 'callback', visitor) as Offset; }) as Offset Function(Offset);
       },
     },
     methods: {
       'dispatchPointerEvent': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_34.TextureAndroidViewController>(target, 'TextureAndroidViewController');
+        final t = D4.validateTarget<$flutter_33.TextureAndroidViewController>(target, 'TextureAndroidViewController');
         D4.requireMinArgs(positional, 1, 'dispatchPointerEvent');
-        final event = D4.getRequiredArg<$flutter_7.PointerEvent>(positional, 0, 'event', 'dispatchPointerEvent');
+        final event = D4.getRequiredArg<$flutter_6.PointerEvent>(positional, 0, 'event', 'dispatchPointerEvent');
         return t.dispatchPointerEvent(event);
       },
       'create': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_34.TextureAndroidViewController>(target, 'TextureAndroidViewController');
+        final t = D4.validateTarget<$flutter_33.TextureAndroidViewController>(target, 'TextureAndroidViewController');
         final size = D4.getOptionalNamedArg<Size?>(named, 'size');
         final position = D4.getOptionalNamedArg<Offset?>(named, 'position');
         return t.create(size: size, position: position);
       },
       'dispose': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_34.TextureAndroidViewController>(target, 'TextureAndroidViewController');
+        final t = D4.validateTarget<$flutter_33.TextureAndroidViewController>(target, 'TextureAndroidViewController');
         return (t as dynamic).dispose();
       },
       'clearFocus': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_34.TextureAndroidViewController>(target, 'TextureAndroidViewController');
+        final t = D4.validateTarget<$flutter_33.TextureAndroidViewController>(target, 'TextureAndroidViewController');
         return t.clearFocus();
       },
+      'rejectGesture': (visitor, target, positional, named, typeArgs) {
+        final t = D4.validateTarget<$flutter_33.TextureAndroidViewController>(target, 'TextureAndroidViewController');
+        final gestureId = D4.getOptionalNamedArg<int?>(named, 'gestureId');
+        return t.rejectGesture(gestureId: gestureId);
+      },
       'setSize': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_34.TextureAndroidViewController>(target, 'TextureAndroidViewController');
+        final t = D4.validateTarget<$flutter_33.TextureAndroidViewController>(target, 'TextureAndroidViewController');
         D4.requireMinArgs(positional, 1, 'setSize');
         final size = D4.getRequiredArg<Size>(positional, 0, 'size', 'setSize');
         return t.setSize(size);
       },
       'setOffset': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_34.TextureAndroidViewController>(target, 'TextureAndroidViewController');
+        final t = D4.validateTarget<$flutter_33.TextureAndroidViewController>(target, 'TextureAndroidViewController');
         D4.requireMinArgs(positional, 1, 'setOffset');
         final off = D4.getRequiredArg<Offset>(positional, 0, 'off', 'setOffset');
         return t.setOffset(off);
       },
       'sendMotionEvent': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_34.TextureAndroidViewController>(target, 'TextureAndroidViewController');
+        final t = D4.validateTarget<$flutter_33.TextureAndroidViewController>(target, 'TextureAndroidViewController');
         D4.requireMinArgs(positional, 1, 'sendMotionEvent');
-        final event = D4.getRequiredArg<$flutter_34.AndroidMotionEvent>(positional, 0, 'event', 'sendMotionEvent');
+        final event = D4.getRequiredArg<$flutter_33.AndroidMotionEvent>(positional, 0, 'event', 'sendMotionEvent');
         return t.sendMotionEvent(event);
       },
       'addOnPlatformViewCreatedListener': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_34.TextureAndroidViewController>(target, 'TextureAndroidViewController');
+        final t = D4.validateTarget<$flutter_33.TextureAndroidViewController>(target, 'TextureAndroidViewController');
         D4.requireMinArgs(positional, 1, 'addOnPlatformViewCreatedListener');
         if (positional.isEmpty) {
           throw ArgumentError('addOnPlatformViewCreatedListener: Missing required argument "listener" at position 0');
@@ -10115,7 +10150,7 @@ BridgedClass _createTextureAndroidViewControllerBridge() {
         return null;
       },
       'removeOnPlatformViewCreatedListener': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_34.TextureAndroidViewController>(target, 'TextureAndroidViewController');
+        final t = D4.validateTarget<$flutter_33.TextureAndroidViewController>(target, 'TextureAndroidViewController');
         D4.requireMinArgs(positional, 1, 'removeOnPlatformViewCreatedListener');
         if (positional.isEmpty) {
           throw ArgumentError('removeOnPlatformViewCreatedListener: Missing required argument "listener" at position 0');
@@ -10125,7 +10160,7 @@ BridgedClass _createTextureAndroidViewControllerBridge() {
         return null;
       },
       'setLayoutDirection': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_34.TextureAndroidViewController>(target, 'TextureAndroidViewController');
+        final t = D4.validateTarget<$flutter_33.TextureAndroidViewController>(target, 'TextureAndroidViewController');
         D4.requireMinArgs(positional, 1, 'setLayoutDirection');
         final layoutDirection = D4.getRequiredArg<TextDirection>(positional, 0, 'layoutDirection', 'setLayoutDirection');
         return t.setLayoutDirection(layoutDirection);
@@ -10136,6 +10171,7 @@ BridgedClass _createTextureAndroidViewControllerBridge() {
       'create': 'Future<void> create({Size? size, Offset? position})',
       'dispose': 'Future<void> dispose()',
       'clearFocus': 'Future<void> clearFocus()',
+      'rejectGesture': 'Future<void> rejectGesture({int? gestureId})',
       'setSize': 'Future<Size> setSize(Size size)',
       'setOffset': 'Future<void> setOffset(Offset off)',
       'sendMotionEvent': 'Future<void> sendMotionEvent(AndroidMotionEvent event)',
@@ -10164,32 +10200,32 @@ BridgedClass _createTextureAndroidViewControllerBridge() {
 
 BridgedClass _createDarwinPlatformViewControllerBridge() {
   return BridgedClass(
-    nativeType: $flutter_34.DarwinPlatformViewController,
+    nativeType: $flutter_33.DarwinPlatformViewController,
     name: 'DarwinPlatformViewController',
-    isAssignable: (v) => v is $flutter_34.DarwinPlatformViewController,
+    isAssignable: (v) => v is $flutter_33.DarwinPlatformViewController,
     isAbstract: true,
     constructors: {
     },
     getters: {
-      'id': (visitor, target) => D4.validateTarget<$flutter_34.DarwinPlatformViewController>(target, 'DarwinPlatformViewController').id,
+      'id': (visitor, target) => D4.validateTarget<$flutter_33.DarwinPlatformViewController>(target, 'DarwinPlatformViewController').id,
     },
     methods: {
       'setLayoutDirection': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_34.DarwinPlatformViewController>(target, 'DarwinPlatformViewController');
+        final t = D4.validateTarget<$flutter_33.DarwinPlatformViewController>(target, 'DarwinPlatformViewController');
         D4.requireMinArgs(positional, 1, 'setLayoutDirection');
         final layoutDirection = D4.getRequiredArg<TextDirection>(positional, 0, 'layoutDirection', 'setLayoutDirection');
         return t.setLayoutDirection(layoutDirection);
       },
       'acceptGesture': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_34.DarwinPlatformViewController>(target, 'DarwinPlatformViewController');
+        final t = D4.validateTarget<$flutter_33.DarwinPlatformViewController>(target, 'DarwinPlatformViewController');
         return t.acceptGesture();
       },
       'rejectGesture': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_34.DarwinPlatformViewController>(target, 'DarwinPlatformViewController');
+        final t = D4.validateTarget<$flutter_33.DarwinPlatformViewController>(target, 'DarwinPlatformViewController');
         return t.rejectGesture();
       },
       'dispose': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_34.DarwinPlatformViewController>(target, 'DarwinPlatformViewController');
+        final t = D4.validateTarget<$flutter_33.DarwinPlatformViewController>(target, 'DarwinPlatformViewController');
         return (t as dynamic).dispose();
       },
     },
@@ -10211,32 +10247,32 @@ BridgedClass _createDarwinPlatformViewControllerBridge() {
 
 BridgedClass _createUiKitViewControllerBridge() {
   return BridgedClass(
-    nativeType: $flutter_34.UiKitViewController,
+    nativeType: $flutter_33.UiKitViewController,
     name: 'UiKitViewController',
-    isAssignable: (v) => v is $flutter_34.UiKitViewController,
+    isAssignable: (v) => v is $flutter_33.UiKitViewController,
     hierarchyDepth: 1,
     constructors: {
     },
     getters: {
-      'id': (visitor, target) => D4.validateTarget<$flutter_34.UiKitViewController>(target, 'UiKitViewController').id,
+      'id': (visitor, target) => D4.validateTarget<$flutter_33.UiKitViewController>(target, 'UiKitViewController').id,
     },
     methods: {
       'setLayoutDirection': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_34.UiKitViewController>(target, 'UiKitViewController');
+        final t = D4.validateTarget<$flutter_33.UiKitViewController>(target, 'UiKitViewController');
         D4.requireMinArgs(positional, 1, 'setLayoutDirection');
         final layoutDirection = D4.getRequiredArg<TextDirection>(positional, 0, 'layoutDirection', 'setLayoutDirection');
         return t.setLayoutDirection(layoutDirection);
       },
       'acceptGesture': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_34.UiKitViewController>(target, 'UiKitViewController');
+        final t = D4.validateTarget<$flutter_33.UiKitViewController>(target, 'UiKitViewController');
         return t.acceptGesture();
       },
       'rejectGesture': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_34.UiKitViewController>(target, 'UiKitViewController');
+        final t = D4.validateTarget<$flutter_33.UiKitViewController>(target, 'UiKitViewController');
         return t.rejectGesture();
       },
       'dispose': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_34.UiKitViewController>(target, 'UiKitViewController');
+        final t = D4.validateTarget<$flutter_33.UiKitViewController>(target, 'UiKitViewController');
         return (t as dynamic).dispose();
       },
     },
@@ -10258,32 +10294,32 @@ BridgedClass _createUiKitViewControllerBridge() {
 
 BridgedClass _createAppKitViewControllerBridge() {
   return BridgedClass(
-    nativeType: $flutter_34.AppKitViewController,
+    nativeType: $flutter_33.AppKitViewController,
     name: 'AppKitViewController',
-    isAssignable: (v) => v is $flutter_34.AppKitViewController,
+    isAssignable: (v) => v is $flutter_33.AppKitViewController,
     hierarchyDepth: 1,
     constructors: {
     },
     getters: {
-      'id': (visitor, target) => D4.validateTarget<$flutter_34.AppKitViewController>(target, 'AppKitViewController').id,
+      'id': (visitor, target) => D4.validateTarget<$flutter_33.AppKitViewController>(target, 'AppKitViewController').id,
     },
     methods: {
       'setLayoutDirection': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_34.AppKitViewController>(target, 'AppKitViewController');
+        final t = D4.validateTarget<$flutter_33.AppKitViewController>(target, 'AppKitViewController');
         D4.requireMinArgs(positional, 1, 'setLayoutDirection');
         final layoutDirection = D4.getRequiredArg<TextDirection>(positional, 0, 'layoutDirection', 'setLayoutDirection');
         return t.setLayoutDirection(layoutDirection);
       },
       'acceptGesture': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_34.AppKitViewController>(target, 'AppKitViewController');
+        final t = D4.validateTarget<$flutter_33.AppKitViewController>(target, 'AppKitViewController');
         return t.acceptGesture();
       },
       'rejectGesture': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_34.AppKitViewController>(target, 'AppKitViewController');
+        final t = D4.validateTarget<$flutter_33.AppKitViewController>(target, 'AppKitViewController');
         return t.rejectGesture();
       },
       'dispose': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_34.AppKitViewController>(target, 'AppKitViewController');
+        final t = D4.validateTarget<$flutter_33.AppKitViewController>(target, 'AppKitViewController');
         return (t as dynamic).dispose();
       },
     },
@@ -10305,36 +10341,41 @@ BridgedClass _createAppKitViewControllerBridge() {
 
 BridgedClass _createPlatformViewControllerBridge() {
   return BridgedClass(
-    nativeType: $flutter_34.PlatformViewController,
+    nativeType: $flutter_33.PlatformViewController,
     name: 'PlatformViewController',
-    isAssignable: (v) => v is $flutter_34.PlatformViewController,
+    isAssignable: (v) => v is $flutter_33.PlatformViewController,
     isAbstract: true,
     constructors: {
     },
     getters: {
-      'viewId': (visitor, target) => D4.validateTarget<$flutter_34.PlatformViewController>(target, 'PlatformViewController').viewId,
-      'awaitingCreation': (visitor, target) => D4.validateTarget<$flutter_34.PlatformViewController>(target, 'PlatformViewController').awaitingCreation,
+      'viewId': (visitor, target) => D4.validateTarget<$flutter_33.PlatformViewController>(target, 'PlatformViewController').viewId,
+      'awaitingCreation': (visitor, target) => D4.validateTarget<$flutter_33.PlatformViewController>(target, 'PlatformViewController').awaitingCreation,
     },
     methods: {
       'dispatchPointerEvent': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_34.PlatformViewController>(target, 'PlatformViewController');
+        final t = D4.validateTarget<$flutter_33.PlatformViewController>(target, 'PlatformViewController');
         D4.requireMinArgs(positional, 1, 'dispatchPointerEvent');
-        final event = D4.getRequiredArg<$flutter_7.PointerEvent>(positional, 0, 'event', 'dispatchPointerEvent');
+        final event = D4.getRequiredArg<$flutter_6.PointerEvent>(positional, 0, 'event', 'dispatchPointerEvent');
         return t.dispatchPointerEvent(event);
       },
       'create': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_34.PlatformViewController>(target, 'PlatformViewController');
+        final t = D4.validateTarget<$flutter_33.PlatformViewController>(target, 'PlatformViewController');
         final size = D4.getOptionalNamedArg<Size?>(named, 'size');
         final position = D4.getOptionalNamedArg<Offset?>(named, 'position');
         return t.create(size: size, position: position);
       },
       'dispose': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_34.PlatformViewController>(target, 'PlatformViewController');
+        final t = D4.validateTarget<$flutter_33.PlatformViewController>(target, 'PlatformViewController');
         return (t as dynamic).dispose();
       },
       'clearFocus': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_34.PlatformViewController>(target, 'PlatformViewController');
+        final t = D4.validateTarget<$flutter_33.PlatformViewController>(target, 'PlatformViewController');
         return t.clearFocus();
+      },
+      'rejectGesture': (visitor, target, positional, named, typeArgs) {
+        final t = D4.validateTarget<$flutter_33.PlatformViewController>(target, 'PlatformViewController');
+        final gestureId = D4.getOptionalNamedArg<int?>(named, 'gestureId');
+        return t.rejectGesture(gestureId: gestureId);
       },
     },
     methodSignatures: {
@@ -10342,6 +10383,7 @@ BridgedClass _createPlatformViewControllerBridge() {
       'create': 'Future<void> create({Size? size, Offset? position})',
       'dispose': 'Future<void> dispose()',
       'clearFocus': 'Future<void> clearFocus()',
+      'rejectGesture': 'Future<void> rejectGesture({int? gestureId})',
     },
     getterSignatures: {
       'viewId': 'int get viewId',
@@ -10356,9 +10398,9 @@ BridgedClass _createPlatformViewControllerBridge() {
 
 BridgedClass _createPredictiveBackEventBridge() {
   return BridgedClass(
-    nativeType: $flutter_35.PredictiveBackEvent,
+    nativeType: $flutter_34.PredictiveBackEvent,
     name: 'PredictiveBackEvent',
-    isAssignable: (v) => v is $flutter_35.PredictiveBackEvent,
+    isAssignable: (v) => v is $flutter_34.PredictiveBackEvent,
     constructors: {
       'fromMap': (visitor, positional, named) {
         D4.requireMinArgs(positional, 1, 'PredictiveBackEvent');
@@ -10366,23 +10408,23 @@ BridgedClass _createPredictiveBackEventBridge() {
           throw ArgumentError('PredictiveBackEvent: Missing required argument "map" at position 0');
         }
         final map = D4.coerceMap<String?, Object?>(positional[0], 'map');
-        return $flutter_35.PredictiveBackEvent.fromMap(map);
+        return $flutter_34.PredictiveBackEvent.fromMap(map);
       },
     },
     getters: {
-      'touchOffset': (visitor, target) => D4.validateTarget<$flutter_35.PredictiveBackEvent>(target, 'PredictiveBackEvent').touchOffset,
-      'progress': (visitor, target) => D4.validateTarget<$flutter_35.PredictiveBackEvent>(target, 'PredictiveBackEvent').progress,
-      'swipeEdge': (visitor, target) => D4.validateTarget<$flutter_35.PredictiveBackEvent>(target, 'PredictiveBackEvent').swipeEdge,
-      'isButtonEvent': (visitor, target) => D4.validateTarget<$flutter_35.PredictiveBackEvent>(target, 'PredictiveBackEvent').isButtonEvent,
-      'hashCode': (visitor, target) => D4.validateTarget<$flutter_35.PredictiveBackEvent>(target, 'PredictiveBackEvent').hashCode,
+      'touchOffset': (visitor, target) => D4.validateTarget<$flutter_34.PredictiveBackEvent>(target, 'PredictiveBackEvent').touchOffset,
+      'progress': (visitor, target) => D4.validateTarget<$flutter_34.PredictiveBackEvent>(target, 'PredictiveBackEvent').progress,
+      'swipeEdge': (visitor, target) => D4.validateTarget<$flutter_34.PredictiveBackEvent>(target, 'PredictiveBackEvent').swipeEdge,
+      'isButtonEvent': (visitor, target) => D4.validateTarget<$flutter_34.PredictiveBackEvent>(target, 'PredictiveBackEvent').isButtonEvent,
+      'hashCode': (visitor, target) => D4.validateTarget<$flutter_34.PredictiveBackEvent>(target, 'PredictiveBackEvent').hashCode,
     },
     methods: {
       'toString': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_35.PredictiveBackEvent>(target, 'PredictiveBackEvent');
+        final t = D4.validateTarget<$flutter_34.PredictiveBackEvent>(target, 'PredictiveBackEvent');
         return t.toString();
       },
       '==': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_35.PredictiveBackEvent>(target, 'PredictiveBackEvent');
+        final t = D4.validateTarget<$flutter_34.PredictiveBackEvent>(target, 'PredictiveBackEvent');
         // GEN-103: Dart spec — non-null == null is always false.
         if (positional.isEmpty || positional[0] == null) return false;
         final other = D4.getRequiredArg<Object>(positional, 0, 'other', 'operator==');
@@ -10411,25 +10453,25 @@ BridgedClass _createPredictiveBackEventBridge() {
 
 BridgedClass _createProcessTextActionBridge() {
   return BridgedClass(
-    nativeType: $flutter_36.ProcessTextAction,
+    nativeType: $flutter_35.ProcessTextAction,
     name: 'ProcessTextAction',
-    isAssignable: (v) => v is $flutter_36.ProcessTextAction,
+    isAssignable: (v) => v is $flutter_35.ProcessTextAction,
     constructors: {
       '': (visitor, positional, named) {
         D4.requireMinArgs(positional, 2, 'ProcessTextAction');
         final id = D4.getRequiredArg<String>(positional, 0, 'id', 'ProcessTextAction');
         final label = D4.getRequiredArg<String>(positional, 1, 'label', 'ProcessTextAction');
-        return $flutter_36.ProcessTextAction(id, label);
+        return $flutter_35.ProcessTextAction(id, label);
       },
     },
     getters: {
-      'id': (visitor, target) => D4.validateTarget<$flutter_36.ProcessTextAction>(target, 'ProcessTextAction').id,
-      'label': (visitor, target) => D4.validateTarget<$flutter_36.ProcessTextAction>(target, 'ProcessTextAction').label,
-      'hashCode': (visitor, target) => D4.validateTarget<$flutter_36.ProcessTextAction>(target, 'ProcessTextAction').hashCode,
+      'id': (visitor, target) => D4.validateTarget<$flutter_35.ProcessTextAction>(target, 'ProcessTextAction').id,
+      'label': (visitor, target) => D4.validateTarget<$flutter_35.ProcessTextAction>(target, 'ProcessTextAction').label,
+      'hashCode': (visitor, target) => D4.validateTarget<$flutter_35.ProcessTextAction>(target, 'ProcessTextAction').hashCode,
     },
     methods: {
       '==': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_36.ProcessTextAction>(target, 'ProcessTextAction');
+        final t = D4.validateTarget<$flutter_35.ProcessTextAction>(target, 'ProcessTextAction');
         // GEN-103: Dart spec — non-null == null is always false.
         if (positional.isEmpty || positional[0] == null) return false;
         final other = D4.getRequiredArg<Object>(positional, 0, 'other', 'operator==');
@@ -10453,19 +10495,19 @@ BridgedClass _createProcessTextActionBridge() {
 
 BridgedClass _createProcessTextServiceBridge() {
   return BridgedClass(
-    nativeType: $flutter_36.ProcessTextService,
+    nativeType: $flutter_35.ProcessTextService,
     name: 'ProcessTextService',
-    isAssignable: (v) => v is $flutter_36.ProcessTextService,
+    isAssignable: (v) => v is $flutter_35.ProcessTextService,
     isAbstract: true,
     constructors: {
     },
     methods: {
       'queryTextActions': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_36.ProcessTextService>(target, 'ProcessTextService');
+        final t = D4.validateTarget<$flutter_35.ProcessTextService>(target, 'ProcessTextService');
         return t.queryTextActions();
       },
       'processTextAction': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_36.ProcessTextService>(target, 'ProcessTextService');
+        final t = D4.validateTarget<$flutter_35.ProcessTextService>(target, 'ProcessTextService');
         D4.requireMinArgs(positional, 3, 'processTextAction');
         final id = D4.getRequiredArg<String>(positional, 0, 'id', 'processTextAction');
         final text = D4.getRequiredArg<String>(positional, 1, 'text', 'processTextAction');
@@ -10486,29 +10528,29 @@ BridgedClass _createProcessTextServiceBridge() {
 
 BridgedClass _createDefaultProcessTextServiceBridge() {
   return BridgedClass(
-    nativeType: $flutter_36.DefaultProcessTextService,
+    nativeType: $flutter_35.DefaultProcessTextService,
     name: 'DefaultProcessTextService',
-    isAssignable: (v) => v is $flutter_36.DefaultProcessTextService,
+    isAssignable: (v) => v is $flutter_35.DefaultProcessTextService,
     hierarchyDepth: 1,
     constructors: {
       '': (visitor, positional, named) {
-        return $flutter_36.DefaultProcessTextService();
+        return $flutter_35.DefaultProcessTextService();
       },
     },
     methods: {
       'setChannel': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_36.DefaultProcessTextService>(target, 'DefaultProcessTextService');
+        final t = D4.validateTarget<$flutter_35.DefaultProcessTextService>(target, 'DefaultProcessTextService');
         D4.requireMinArgs(positional, 1, 'setChannel');
-        final newChannel = D4.getRequiredArg<$flutter_33.MethodChannel>(positional, 0, 'newChannel', 'setChannel');
+        final newChannel = D4.getRequiredArg<$flutter_32.MethodChannel>(positional, 0, 'newChannel', 'setChannel');
         t.setChannel(newChannel);
         return null;
       },
       'queryTextActions': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_36.DefaultProcessTextService>(target, 'DefaultProcessTextService');
+        final t = D4.validateTarget<$flutter_35.DefaultProcessTextService>(target, 'DefaultProcessTextService');
         return t.queryTextActions();
       },
       'processTextAction': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_36.DefaultProcessTextService>(target, 'DefaultProcessTextService');
+        final t = D4.validateTarget<$flutter_35.DefaultProcessTextService>(target, 'DefaultProcessTextService');
         D4.requireMinArgs(positional, 3, 'processTextAction');
         final id = D4.getRequiredArg<String>(positional, 0, 'id', 'processTextAction');
         final text = D4.getRequiredArg<String>(positional, 1, 'text', 'processTextAction');
@@ -10533,21 +10575,21 @@ BridgedClass _createDefaultProcessTextServiceBridge() {
 
 BridgedClass _createScribeBridge() {
   return BridgedClass(
-    nativeType: $flutter_39.Scribe,
+    nativeType: $flutter_38.Scribe,
     name: 'Scribe',
-    isAssignable: (v) => v is $flutter_39.Scribe,
+    isAssignable: (v) => v is $flutter_38.Scribe,
     isAbstract: true,
     constructors: {
     },
     staticMethods: {
       'isFeatureAvailable': (visitor, positional, named, typeArgs) {
-        return $flutter_39.Scribe.isFeatureAvailable();
+        return $flutter_38.Scribe.isFeatureAvailable();
       },
       'isStylusHandwritingAvailable': (visitor, positional, named, typeArgs) {
-        return $flutter_39.Scribe.isStylusHandwritingAvailable();
+        return $flutter_38.Scribe.isStylusHandwritingAvailable();
       },
       'startStylusHandwriting': (visitor, positional, named, typeArgs) {
-        return $flutter_39.Scribe.startStylusHandwriting();
+        return $flutter_38.Scribe.startStylusHandwriting();
       },
     },
     staticMethodSignatures: {
@@ -10564,34 +10606,34 @@ BridgedClass _createScribeBridge() {
 
 BridgedClass _createSensitiveContentServiceBridge() {
   return BridgedClass(
-    nativeType: $flutter_40.SensitiveContentService,
+    nativeType: $flutter_39.SensitiveContentService,
     name: 'SensitiveContentService',
-    isAssignable: (v) => v is $flutter_40.SensitiveContentService,
+    isAssignable: (v) => v is $flutter_39.SensitiveContentService,
     constructors: {
       '': (visitor, positional, named) {
-        return $flutter_40.SensitiveContentService();
+        return $flutter_39.SensitiveContentService();
       },
     },
     getters: {
-      'sensitiveContentChannel': (visitor, target) => D4.validateTarget<$flutter_40.SensitiveContentService>(target, 'SensitiveContentService').sensitiveContentChannel,
+      'sensitiveContentChannel': (visitor, target) => D4.validateTarget<$flutter_39.SensitiveContentService>(target, 'SensitiveContentService').sensitiveContentChannel,
     },
     setters: {
       'sensitiveContentChannel': (visitor, target, value) => 
-        D4.validateTarget<$flutter_40.SensitiveContentService>(target, 'SensitiveContentService').sensitiveContentChannel = D4.extractBridgedArg<$flutter_33.MethodChannel>(value, 'sensitiveContentChannel'),
+        D4.validateTarget<$flutter_39.SensitiveContentService>(target, 'SensitiveContentService').sensitiveContentChannel = D4.extractBridgedArg<$flutter_32.MethodChannel>(value, 'sensitiveContentChannel'),
     },
     methods: {
       'setContentSensitivity': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_40.SensitiveContentService>(target, 'SensitiveContentService');
+        final t = D4.validateTarget<$flutter_39.SensitiveContentService>(target, 'SensitiveContentService');
         D4.requireMinArgs(positional, 1, 'setContentSensitivity');
-        final contentSensitivity = D4.getRequiredArg<$flutter_40.ContentSensitivity>(positional, 0, 'contentSensitivity', 'setContentSensitivity');
+        final contentSensitivity = D4.getRequiredArg<$flutter_39.ContentSensitivity>(positional, 0, 'contentSensitivity', 'setContentSensitivity');
         return t.setContentSensitivity(contentSensitivity);
       },
       'getContentSensitivity': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_40.SensitiveContentService>(target, 'SensitiveContentService');
+        final t = D4.validateTarget<$flutter_39.SensitiveContentService>(target, 'SensitiveContentService');
         return t.getContentSensitivity();
       },
       'isSupported': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_40.SensitiveContentService>(target, 'SensitiveContentService');
+        final t = D4.validateTarget<$flutter_39.SensitiveContentService>(target, 'SensitiveContentService');
         return t.isSupported();
       },
     },
@@ -10618,9 +10660,9 @@ BridgedClass _createSensitiveContentServiceBridge() {
 
 BridgedClass _createSuggestionSpanBridge() {
   return BridgedClass(
-    nativeType: $flutter_42.SuggestionSpan,
+    nativeType: $flutter_41.SuggestionSpan,
     name: 'SuggestionSpan',
-    isAssignable: (v) => v is $flutter_42.SuggestionSpan,
+    isAssignable: (v) => v is $flutter_41.SuggestionSpan,
     constructors: {
       '': (visitor, positional, named) {
         D4.requireMinArgs(positional, 2, 'SuggestionSpan');
@@ -10629,21 +10671,21 @@ BridgedClass _createSuggestionSpanBridge() {
           throw ArgumentError('SuggestionSpan: Missing required argument "suggestions" at position 1');
         }
         final suggestions = D4.coerceList<String>(positional[1], 'suggestions');
-        return $flutter_42.SuggestionSpan(range, suggestions);
+        return $flutter_41.SuggestionSpan(range, suggestions);
       },
     },
     getters: {
-      'range': (visitor, target) => D4.validateTarget<$flutter_42.SuggestionSpan>(target, 'SuggestionSpan').range,
-      'suggestions': (visitor, target) => D4.validateTarget<$flutter_42.SuggestionSpan>(target, 'SuggestionSpan').suggestions,
-      'hashCode': (visitor, target) => D4.validateTarget<$flutter_42.SuggestionSpan>(target, 'SuggestionSpan').hashCode,
+      'range': (visitor, target) => D4.validateTarget<$flutter_41.SuggestionSpan>(target, 'SuggestionSpan').range,
+      'suggestions': (visitor, target) => D4.validateTarget<$flutter_41.SuggestionSpan>(target, 'SuggestionSpan').suggestions,
+      'hashCode': (visitor, target) => D4.validateTarget<$flutter_41.SuggestionSpan>(target, 'SuggestionSpan').hashCode,
     },
     methods: {
       'toString': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_42.SuggestionSpan>(target, 'SuggestionSpan');
+        final t = D4.validateTarget<$flutter_41.SuggestionSpan>(target, 'SuggestionSpan');
         return t.toString();
       },
       '==': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_42.SuggestionSpan>(target, 'SuggestionSpan');
+        final t = D4.validateTarget<$flutter_41.SuggestionSpan>(target, 'SuggestionSpan');
         // GEN-103: Dart spec — non-null == null is always false.
         if (positional.isEmpty || positional[0] == null) return false;
         final other = D4.getRequiredArg<Object>(positional, 0, 'other', 'operator==');
@@ -10670,9 +10712,9 @@ BridgedClass _createSuggestionSpanBridge() {
 
 BridgedClass _createSpellCheckResultsBridge() {
   return BridgedClass(
-    nativeType: $flutter_42.SpellCheckResults,
+    nativeType: $flutter_41.SpellCheckResults,
     name: 'SpellCheckResults',
-    isAssignable: (v) => v is $flutter_42.SpellCheckResults,
+    isAssignable: (v) => v is $flutter_41.SpellCheckResults,
     constructors: {
       '': (visitor, positional, named) {
         D4.requireMinArgs(positional, 2, 'SpellCheckResults');
@@ -10680,22 +10722,22 @@ BridgedClass _createSpellCheckResultsBridge() {
         if (positional.length <= 1) {
           throw ArgumentError('SpellCheckResults: Missing required argument "suggestionSpans" at position 1');
         }
-        final suggestionSpans = D4.coerceList<$flutter_42.SuggestionSpan>(positional[1], 'suggestionSpans');
-        return $flutter_42.SpellCheckResults(spellCheckedText, suggestionSpans);
+        final suggestionSpans = D4.coerceList<$flutter_41.SuggestionSpan>(positional[1], 'suggestionSpans');
+        return $flutter_41.SpellCheckResults(spellCheckedText, suggestionSpans);
       },
     },
     getters: {
-      'spellCheckedText': (visitor, target) => D4.validateTarget<$flutter_42.SpellCheckResults>(target, 'SpellCheckResults').spellCheckedText,
-      'suggestionSpans': (visitor, target) => D4.validateTarget<$flutter_42.SpellCheckResults>(target, 'SpellCheckResults').suggestionSpans,
-      'hashCode': (visitor, target) => D4.validateTarget<$flutter_42.SpellCheckResults>(target, 'SpellCheckResults').hashCode,
+      'spellCheckedText': (visitor, target) => D4.validateTarget<$flutter_41.SpellCheckResults>(target, 'SpellCheckResults').spellCheckedText,
+      'suggestionSpans': (visitor, target) => D4.validateTarget<$flutter_41.SpellCheckResults>(target, 'SpellCheckResults').suggestionSpans,
+      'hashCode': (visitor, target) => D4.validateTarget<$flutter_41.SpellCheckResults>(target, 'SpellCheckResults').hashCode,
     },
     methods: {
       'toString': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_42.SpellCheckResults>(target, 'SpellCheckResults');
+        final t = D4.validateTarget<$flutter_41.SpellCheckResults>(target, 'SpellCheckResults');
         return t.toString();
       },
       '==': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_42.SpellCheckResults>(target, 'SpellCheckResults');
+        final t = D4.validateTarget<$flutter_41.SpellCheckResults>(target, 'SpellCheckResults');
         // GEN-103: Dart spec — non-null == null is always false.
         if (positional.isEmpty || positional[0] == null) return false;
         final other = D4.getRequiredArg<Object>(positional, 0, 'other', 'operator==');
@@ -10722,15 +10764,15 @@ BridgedClass _createSpellCheckResultsBridge() {
 
 BridgedClass _createSpellCheckServiceBridge() {
   return BridgedClass(
-    nativeType: $flutter_42.SpellCheckService,
+    nativeType: $flutter_41.SpellCheckService,
     name: 'SpellCheckService',
-    isAssignable: (v) => v is $flutter_42.SpellCheckService,
+    isAssignable: (v) => v is $flutter_41.SpellCheckService,
     isAbstract: true,
     constructors: {
     },
     methods: {
       'fetchSpellCheckSuggestions': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_42.SpellCheckService>(target, 'SpellCheckService');
+        final t = D4.validateTarget<$flutter_41.SpellCheckService>(target, 'SpellCheckService');
         D4.requireMinArgs(positional, 2, 'fetchSpellCheckSuggestions');
         final locale = D4.getRequiredArg<Locale>(positional, 0, 'locale', 'fetchSpellCheckSuggestions');
         final text = D4.getRequiredArg<String>(positional, 1, 'text', 'fetchSpellCheckSuggestions');
@@ -10749,28 +10791,28 @@ BridgedClass _createSpellCheckServiceBridge() {
 
 BridgedClass _createDefaultSpellCheckServiceBridge() {
   return BridgedClass(
-    nativeType: $flutter_42.DefaultSpellCheckService,
+    nativeType: $flutter_41.DefaultSpellCheckService,
     name: 'DefaultSpellCheckService',
-    isAssignable: (v) => v is $flutter_42.DefaultSpellCheckService,
+    isAssignable: (v) => v is $flutter_41.DefaultSpellCheckService,
     hierarchyDepth: 1,
     constructors: {
       '': (visitor, positional, named) {
-        return $flutter_42.DefaultSpellCheckService();
+        return $flutter_41.DefaultSpellCheckService();
       },
     },
     getters: {
-      'lastSavedResults': (visitor, target) => D4.validateTarget<$flutter_42.DefaultSpellCheckService>(target, 'DefaultSpellCheckService').lastSavedResults,
-      'spellCheckChannel': (visitor, target) => D4.validateTarget<$flutter_42.DefaultSpellCheckService>(target, 'DefaultSpellCheckService').spellCheckChannel,
+      'lastSavedResults': (visitor, target) => D4.validateTarget<$flutter_41.DefaultSpellCheckService>(target, 'DefaultSpellCheckService').lastSavedResults,
+      'spellCheckChannel': (visitor, target) => D4.validateTarget<$flutter_41.DefaultSpellCheckService>(target, 'DefaultSpellCheckService').spellCheckChannel,
     },
     setters: {
       'lastSavedResults': (visitor, target, value) => 
-        D4.validateTarget<$flutter_42.DefaultSpellCheckService>(target, 'DefaultSpellCheckService').lastSavedResults = D4.extractBridgedArgOrNull<$flutter_42.SpellCheckResults>(value, 'lastSavedResults'),
+        D4.validateTarget<$flutter_41.DefaultSpellCheckService>(target, 'DefaultSpellCheckService').lastSavedResults = D4.extractBridgedArgOrNull<$flutter_41.SpellCheckResults>(value, 'lastSavedResults'),
       'spellCheckChannel': (visitor, target, value) => 
-        D4.validateTarget<$flutter_42.DefaultSpellCheckService>(target, 'DefaultSpellCheckService').spellCheckChannel = D4.extractBridgedArg<$flutter_33.MethodChannel>(value, 'spellCheckChannel'),
+        D4.validateTarget<$flutter_41.DefaultSpellCheckService>(target, 'DefaultSpellCheckService').spellCheckChannel = D4.extractBridgedArg<$flutter_32.MethodChannel>(value, 'spellCheckChannel'),
     },
     methods: {
       'fetchSpellCheckSuggestions': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_42.DefaultSpellCheckService>(target, 'DefaultSpellCheckService');
+        final t = D4.validateTarget<$flutter_41.DefaultSpellCheckService>(target, 'DefaultSpellCheckService');
         D4.requireMinArgs(positional, 2, 'fetchSpellCheckSuggestions');
         final locale = D4.getRequiredArg<Locale>(positional, 0, 'locale', 'fetchSpellCheckSuggestions');
         final text = D4.getRequiredArg<String>(positional, 1, 'text', 'fetchSpellCheckSuggestions');
@@ -10783,12 +10825,12 @@ BridgedClass _createDefaultSpellCheckServiceBridge() {
         if (positional.isEmpty) {
           throw ArgumentError('mergeResults: Missing required argument "oldResults" at position 0');
         }
-        final oldResults = D4.coerceList<$flutter_42.SuggestionSpan>(positional[0], 'oldResults');
+        final oldResults = D4.coerceList<$flutter_41.SuggestionSpan>(positional[0], 'oldResults');
         if (positional.length <= 1) {
           throw ArgumentError('mergeResults: Missing required argument "newResults" at position 1');
         }
-        final newResults = D4.coerceList<$flutter_42.SuggestionSpan>(positional[1], 'newResults');
-        return $flutter_42.DefaultSpellCheckService.mergeResults(oldResults, newResults);
+        final newResults = D4.coerceList<$flutter_41.SuggestionSpan>(positional[1], 'newResults');
+        return $flutter_41.DefaultSpellCheckService.mergeResults(oldResults, newResults);
       },
     },
     constructorSignatures: {
@@ -10817,37 +10859,37 @@ BridgedClass _createDefaultSpellCheckServiceBridge() {
 
 BridgedClass _createSystemChannelsBridge() {
   return BridgedClass(
-    nativeType: $flutter_43.SystemChannels,
+    nativeType: $flutter_42.SystemChannels,
     name: 'SystemChannels',
-    isAssignable: (v) => v is $flutter_43.SystemChannels,
+    isAssignable: (v) => v is $flutter_42.SystemChannels,
     isAbstract: true,
     constructors: {
     },
     staticGetters: {
-      'navigation': (visitor) => $flutter_43.SystemChannels.navigation,
-      'backGesture': (visitor) => $flutter_43.SystemChannels.backGesture,
-      'platform': (visitor) => $flutter_43.SystemChannels.platform,
-      'statusBar': (visitor) => $flutter_43.SystemChannels.statusBar,
-      'processText': (visitor) => $flutter_43.SystemChannels.processText,
-      'textInput': (visitor) => $flutter_43.SystemChannels.textInput,
-      'scribe': (visitor) => $flutter_43.SystemChannels.scribe,
-      'spellCheck': (visitor) => $flutter_43.SystemChannels.spellCheck,
-      'undoManager': (visitor) => $flutter_43.SystemChannels.undoManager,
-      'keyEvent': (visitor) => $flutter_43.SystemChannels.keyEvent,
-      'lifecycle': (visitor) => $flutter_43.SystemChannels.lifecycle,
-      'system': (visitor) => $flutter_43.SystemChannels.system,
-      'accessibility': (visitor) => $flutter_43.SystemChannels.accessibility,
-      'platform_views': (visitor) => $flutter_43.SystemChannels.platform_views,
-      'platform_views_2': (visitor) => $flutter_43.SystemChannels.platform_views_2,
-      'skia': (visitor) => $flutter_43.SystemChannels.skia,
-      'mouseCursor': (visitor) => $flutter_43.SystemChannels.mouseCursor,
-      'restoration': (visitor) => $flutter_43.SystemChannels.restoration,
-      'deferredComponent': (visitor) => $flutter_43.SystemChannels.deferredComponent,
-      'localization': (visitor) => $flutter_43.SystemChannels.localization,
-      'menu': (visitor) => $flutter_43.SystemChannels.menu,
-      'contextMenu': (visitor) => $flutter_43.SystemChannels.contextMenu,
-      'keyboard': (visitor) => $flutter_43.SystemChannels.keyboard,
-      'sensitiveContent': (visitor) => $flutter_43.SystemChannels.sensitiveContent,
+      'navigation': (visitor) => $flutter_42.SystemChannels.navigation,
+      'backGesture': (visitor) => $flutter_42.SystemChannels.backGesture,
+      'platform': (visitor) => $flutter_42.SystemChannels.platform,
+      'statusBar': (visitor) => $flutter_42.SystemChannels.statusBar,
+      'processText': (visitor) => $flutter_42.SystemChannels.processText,
+      'textInput': (visitor) => $flutter_42.SystemChannels.textInput,
+      'scribe': (visitor) => $flutter_42.SystemChannels.scribe,
+      'spellCheck': (visitor) => $flutter_42.SystemChannels.spellCheck,
+      'undoManager': (visitor) => $flutter_42.SystemChannels.undoManager,
+      'keyEvent': (visitor) => $flutter_42.SystemChannels.keyEvent,
+      'lifecycle': (visitor) => $flutter_42.SystemChannels.lifecycle,
+      'system': (visitor) => $flutter_42.SystemChannels.system,
+      'accessibility': (visitor) => $flutter_42.SystemChannels.accessibility,
+      'platform_views': (visitor) => $flutter_42.SystemChannels.platform_views,
+      'platform_views_2': (visitor) => $flutter_42.SystemChannels.platform_views_2,
+      'skia': (visitor) => $flutter_42.SystemChannels.skia,
+      'mouseCursor': (visitor) => $flutter_42.SystemChannels.mouseCursor,
+      'restoration': (visitor) => $flutter_42.SystemChannels.restoration,
+      'deferredComponent': (visitor) => $flutter_42.SystemChannels.deferredComponent,
+      'localization': (visitor) => $flutter_42.SystemChannels.localization,
+      'menu': (visitor) => $flutter_42.SystemChannels.menu,
+      'contextMenu': (visitor) => $flutter_42.SystemChannels.contextMenu,
+      'keyboard': (visitor) => $flutter_42.SystemChannels.keyboard,
+      'sensitiveContent': (visitor) => $flutter_42.SystemChannels.sensitiveContent,
     },
     staticGetterSignatures: {
       'navigation': 'MethodChannel get navigation',
@@ -10884,19 +10926,19 @@ BridgedClass _createSystemChannelsBridge() {
 
 BridgedClass _createApplicationSwitcherDescriptionBridge() {
   return BridgedClass(
-    nativeType: $flutter_44.ApplicationSwitcherDescription,
+    nativeType: $flutter_43.ApplicationSwitcherDescription,
     name: 'ApplicationSwitcherDescription',
-    isAssignable: (v) => v is $flutter_44.ApplicationSwitcherDescription,
+    isAssignable: (v) => v is $flutter_43.ApplicationSwitcherDescription,
     constructors: {
       '': (visitor, positional, named) {
         final label = D4.getOptionalNamedArg<String?>(named, 'label');
         final primaryColor = D4.getOptionalNamedArg<int?>(named, 'primaryColor');
-        return $flutter_44.ApplicationSwitcherDescription(label: label, primaryColor: primaryColor);
+        return $flutter_43.ApplicationSwitcherDescription(label: label, primaryColor: primaryColor);
       },
     },
     getters: {
-      'label': (visitor, target) => D4.validateTarget<$flutter_44.ApplicationSwitcherDescription>(target, 'ApplicationSwitcherDescription').label,
-      'primaryColor': (visitor, target) => D4.validateTarget<$flutter_44.ApplicationSwitcherDescription>(target, 'ApplicationSwitcherDescription').primaryColor,
+      'label': (visitor, target) => D4.validateTarget<$flutter_43.ApplicationSwitcherDescription>(target, 'ApplicationSwitcherDescription').label,
+      'primaryColor': (visitor, target) => D4.validateTarget<$flutter_43.ApplicationSwitcherDescription>(target, 'ApplicationSwitcherDescription').primaryColor,
     },
     constructorSignatures: {
       '': 'const ApplicationSwitcherDescription({String? label, int? primaryColor})',
@@ -10914,9 +10956,9 @@ BridgedClass _createApplicationSwitcherDescriptionBridge() {
 
 BridgedClass _createSystemUiOverlayStyleBridge() {
   return BridgedClass(
-    nativeType: $flutter_44.SystemUiOverlayStyle,
+    nativeType: $flutter_43.SystemUiOverlayStyle,
     name: 'SystemUiOverlayStyle',
-    isAssignable: (v) => v is $flutter_44.SystemUiOverlayStyle,
+    isAssignable: (v) => v is $flutter_43.SystemUiOverlayStyle,
     hierarchyDepth: 1,
     constructors: {
       '': (visitor, positional, named) {
@@ -10928,23 +10970,23 @@ BridgedClass _createSystemUiOverlayStyleBridge() {
         final statusBarBrightness = D4.getOptionalNamedArg<Brightness?>(named, 'statusBarBrightness');
         final statusBarIconBrightness = D4.getOptionalNamedArg<Brightness?>(named, 'statusBarIconBrightness');
         final systemStatusBarContrastEnforced = D4.getOptionalNamedArg<bool?>(named, 'systemStatusBarContrastEnforced');
-        return $flutter_44.SystemUiOverlayStyle(systemNavigationBarColor: systemNavigationBarColor, systemNavigationBarDividerColor: systemNavigationBarDividerColor, systemNavigationBarIconBrightness: systemNavigationBarIconBrightness, systemNavigationBarContrastEnforced: systemNavigationBarContrastEnforced, statusBarColor: statusBarColor, statusBarBrightness: statusBarBrightness, statusBarIconBrightness: statusBarIconBrightness, systemStatusBarContrastEnforced: systemStatusBarContrastEnforced);
+        return $flutter_43.SystemUiOverlayStyle(systemNavigationBarColor: systemNavigationBarColor, systemNavigationBarDividerColor: systemNavigationBarDividerColor, systemNavigationBarIconBrightness: systemNavigationBarIconBrightness, systemNavigationBarContrastEnforced: systemNavigationBarContrastEnforced, statusBarColor: statusBarColor, statusBarBrightness: statusBarBrightness, statusBarIconBrightness: statusBarIconBrightness, systemStatusBarContrastEnforced: systemStatusBarContrastEnforced);
       },
     },
     getters: {
-      'systemNavigationBarColor': (visitor, target) => D4.validateTarget<$flutter_44.SystemUiOverlayStyle>(target, 'SystemUiOverlayStyle').systemNavigationBarColor,
-      'systemNavigationBarDividerColor': (visitor, target) => D4.validateTarget<$flutter_44.SystemUiOverlayStyle>(target, 'SystemUiOverlayStyle').systemNavigationBarDividerColor,
-      'systemNavigationBarIconBrightness': (visitor, target) => D4.validateTarget<$flutter_44.SystemUiOverlayStyle>(target, 'SystemUiOverlayStyle').systemNavigationBarIconBrightness,
-      'systemNavigationBarContrastEnforced': (visitor, target) => D4.validateTarget<$flutter_44.SystemUiOverlayStyle>(target, 'SystemUiOverlayStyle').systemNavigationBarContrastEnforced,
-      'statusBarColor': (visitor, target) => D4.validateTarget<$flutter_44.SystemUiOverlayStyle>(target, 'SystemUiOverlayStyle').statusBarColor,
-      'statusBarBrightness': (visitor, target) => D4.validateTarget<$flutter_44.SystemUiOverlayStyle>(target, 'SystemUiOverlayStyle').statusBarBrightness,
-      'statusBarIconBrightness': (visitor, target) => D4.validateTarget<$flutter_44.SystemUiOverlayStyle>(target, 'SystemUiOverlayStyle').statusBarIconBrightness,
-      'systemStatusBarContrastEnforced': (visitor, target) => D4.validateTarget<$flutter_44.SystemUiOverlayStyle>(target, 'SystemUiOverlayStyle').systemStatusBarContrastEnforced,
-      'hashCode': (visitor, target) => D4.validateTarget<$flutter_44.SystemUiOverlayStyle>(target, 'SystemUiOverlayStyle').hashCode,
+      'systemNavigationBarColor': (visitor, target) => D4.validateTarget<$flutter_43.SystemUiOverlayStyle>(target, 'SystemUiOverlayStyle').systemNavigationBarColor,
+      'systemNavigationBarDividerColor': (visitor, target) => D4.validateTarget<$flutter_43.SystemUiOverlayStyle>(target, 'SystemUiOverlayStyle').systemNavigationBarDividerColor,
+      'systemNavigationBarIconBrightness': (visitor, target) => D4.validateTarget<$flutter_43.SystemUiOverlayStyle>(target, 'SystemUiOverlayStyle').systemNavigationBarIconBrightness,
+      'systemNavigationBarContrastEnforced': (visitor, target) => D4.validateTarget<$flutter_43.SystemUiOverlayStyle>(target, 'SystemUiOverlayStyle').systemNavigationBarContrastEnforced,
+      'statusBarColor': (visitor, target) => D4.validateTarget<$flutter_43.SystemUiOverlayStyle>(target, 'SystemUiOverlayStyle').statusBarColor,
+      'statusBarBrightness': (visitor, target) => D4.validateTarget<$flutter_43.SystemUiOverlayStyle>(target, 'SystemUiOverlayStyle').statusBarBrightness,
+      'statusBarIconBrightness': (visitor, target) => D4.validateTarget<$flutter_43.SystemUiOverlayStyle>(target, 'SystemUiOverlayStyle').statusBarIconBrightness,
+      'systemStatusBarContrastEnforced': (visitor, target) => D4.validateTarget<$flutter_43.SystemUiOverlayStyle>(target, 'SystemUiOverlayStyle').systemStatusBarContrastEnforced,
+      'hashCode': (visitor, target) => D4.validateTarget<$flutter_43.SystemUiOverlayStyle>(target, 'SystemUiOverlayStyle').hashCode,
     },
     methods: {
       'copyWith': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_44.SystemUiOverlayStyle>(target, 'SystemUiOverlayStyle');
+        final t = D4.validateTarget<$flutter_43.SystemUiOverlayStyle>(target, 'SystemUiOverlayStyle');
         final systemNavigationBarColor = D4.getOptionalNamedArg<Color?>(named, 'systemNavigationBarColor');
         final systemNavigationBarDividerColor = D4.getOptionalNamedArg<Color?>(named, 'systemNavigationBarDividerColor');
         final systemNavigationBarContrastEnforced = D4.getOptionalNamedArg<bool?>(named, 'systemNavigationBarContrastEnforced');
@@ -10956,29 +10998,29 @@ BridgedClass _createSystemUiOverlayStyleBridge() {
         return t.copyWith(systemNavigationBarColor: systemNavigationBarColor, systemNavigationBarDividerColor: systemNavigationBarDividerColor, systemNavigationBarContrastEnforced: systemNavigationBarContrastEnforced, statusBarColor: statusBarColor, statusBarBrightness: statusBarBrightness, statusBarIconBrightness: statusBarIconBrightness, systemStatusBarContrastEnforced: systemStatusBarContrastEnforced, systemNavigationBarIconBrightness: systemNavigationBarIconBrightness);
       },
       'debugFillProperties': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_44.SystemUiOverlayStyle>(target, 'SystemUiOverlayStyle');
+        final t = D4.validateTarget<$flutter_43.SystemUiOverlayStyle>(target, 'SystemUiOverlayStyle');
         D4.requireMinArgs(positional, 1, 'debugFillProperties');
-        final properties = D4.getRequiredArg<$flutter_4.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
+        final properties = D4.getRequiredArg<$flutter_3.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
         (t as dynamic).debugFillProperties(properties);
         return null;
       },
       'toStringShort': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_44.SystemUiOverlayStyle>(target, 'SystemUiOverlayStyle');
+        final t = D4.validateTarget<$flutter_43.SystemUiOverlayStyle>(target, 'SystemUiOverlayStyle');
         return t.toStringShort();
       },
       'toString': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_44.SystemUiOverlayStyle>(target, 'SystemUiOverlayStyle');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_4.DiagnosticLevel>(named, 'minLevel', $flutter_4.DiagnosticLevel.info);
+        final t = D4.validateTarget<$flutter_43.SystemUiOverlayStyle>(target, 'SystemUiOverlayStyle');
+        final minLevel = D4.getNamedArgWithDefault<$flutter_3.DiagnosticLevel>(named, 'minLevel', $flutter_3.DiagnosticLevel.info);
         return t.toString(minLevel: minLevel);
       },
       'toDiagnosticsNode': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_44.SystemUiOverlayStyle>(target, 'SystemUiOverlayStyle');
+        final t = D4.validateTarget<$flutter_43.SystemUiOverlayStyle>(target, 'SystemUiOverlayStyle');
         final name = D4.getOptionalNamedArg<String?>(named, 'name');
-        final style = D4.getOptionalNamedArg<$flutter_4.DiagnosticsTreeStyle?>(named, 'style');
+        final style = D4.getOptionalNamedArg<$flutter_3.DiagnosticsTreeStyle?>(named, 'style');
         return t.toDiagnosticsNode(name: name, style: style);
       },
       '==': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_44.SystemUiOverlayStyle>(target, 'SystemUiOverlayStyle');
+        final t = D4.validateTarget<$flutter_43.SystemUiOverlayStyle>(target, 'SystemUiOverlayStyle');
         // GEN-103: Dart spec — non-null == null is always false.
         if (positional.isEmpty || positional[0] == null) return false;
         final other = D4.getRequiredArg<Object>(positional, 0, 'other', 'operator==');
@@ -10986,8 +11028,8 @@ BridgedClass _createSystemUiOverlayStyleBridge() {
       },
     },
     staticGetters: {
-      'light': (visitor) => $flutter_44.SystemUiOverlayStyle.light,
-      'dark': (visitor) => $flutter_44.SystemUiOverlayStyle.dark,
+      'light': (visitor) => $flutter_43.SystemUiOverlayStyle.light,
+      'dark': (visitor) => $flutter_43.SystemUiOverlayStyle.dark,
     },
     constructorSignatures: {
       '': 'const SystemUiOverlayStyle({Color? systemNavigationBarColor, Color? systemNavigationBarDividerColor, Brightness? systemNavigationBarIconBrightness, bool? systemNavigationBarContrastEnforced, Color? statusBarColor, Brightness? statusBarBrightness, Brightness? statusBarIconBrightness, bool? systemStatusBarContrastEnforced})',
@@ -11023,14 +11065,14 @@ BridgedClass _createSystemUiOverlayStyleBridge() {
 
 BridgedClass _createSystemChromeBridge() {
   return BridgedClass(
-    nativeType: $flutter_44.SystemChrome,
+    nativeType: $flutter_43.SystemChrome,
     name: 'SystemChrome',
-    isAssignable: (v) => v is $flutter_44.SystemChrome,
+    isAssignable: (v) => v is $flutter_43.SystemChrome,
     isAbstract: true,
     constructors: {
     },
     staticGetters: {
-      'latestStyle': (visitor) => $flutter_44.SystemChrome.latestStyle,
+      'latestStyle': (visitor) => $flutter_43.SystemChrome.latestStyle,
     },
     staticMethods: {
       'setPreferredOrientations': (visitor, positional, named, typeArgs) {
@@ -11038,19 +11080,19 @@ BridgedClass _createSystemChromeBridge() {
         if (positional.isEmpty) {
           throw ArgumentError('setPreferredOrientations: Missing required argument "orientations" at position 0');
         }
-        final orientations = D4.coerceList<$flutter_44.DeviceOrientation>(positional[0], 'orientations');
-        return $flutter_44.SystemChrome.setPreferredOrientations(orientations);
+        final orientations = D4.coerceList<$flutter_43.DeviceOrientation>(positional[0], 'orientations');
+        return $flutter_43.SystemChrome.setPreferredOrientations(orientations);
       },
       'setApplicationSwitcherDescription': (visitor, positional, named, typeArgs) {
         D4.requireMinArgs(positional, 1, 'setApplicationSwitcherDescription');
-        final description = D4.getRequiredArg<$flutter_44.ApplicationSwitcherDescription>(positional, 0, 'description', 'setApplicationSwitcherDescription');
-        return $flutter_44.SystemChrome.setApplicationSwitcherDescription(description);
+        final description = D4.getRequiredArg<$flutter_43.ApplicationSwitcherDescription>(positional, 0, 'description', 'setApplicationSwitcherDescription');
+        return $flutter_43.SystemChrome.setApplicationSwitcherDescription(description);
       },
       'setEnabledSystemUIMode': (visitor, positional, named, typeArgs) {
         D4.requireMinArgs(positional, 1, 'setEnabledSystemUIMode');
-        final mode = D4.getRequiredArg<$flutter_44.SystemUiMode>(positional, 0, 'mode', 'setEnabledSystemUIMode');
-        final overlays = D4.coerceListOrNull<$flutter_44.SystemUiOverlay>(named['overlays'], 'overlays');
-        return $flutter_44.SystemChrome.setEnabledSystemUIMode(mode, overlays: overlays);
+        final mode = D4.getRequiredArg<$flutter_43.SystemUiMode>(positional, 0, 'mode', 'setEnabledSystemUIMode');
+        final overlays = D4.coerceListOrNull<$flutter_43.SystemUiOverlay>(named['overlays'], 'overlays');
+        return $flutter_43.SystemChrome.setEnabledSystemUIMode(mode, overlays: overlays);
       },
       'setSystemUIChangeCallback': (visitor, positional, named, typeArgs) {
         D4.requireMinArgs(positional, 1, 'setSystemUIChangeCallback');
@@ -11059,20 +11101,20 @@ BridgedClass _createSystemChromeBridge() {
         }
         final callbackRaw = positional[0];
         final callback = callbackRaw == null ? null : ((bool p0) { return Future.value(D4.callInterpreterCallback(visitor!, callbackRaw, [p0])); }) as Future<void> Function(bool);
-        return $flutter_44.SystemChrome.setSystemUIChangeCallback(callback);
+        return $flutter_43.SystemChrome.setSystemUIChangeCallback(callback);
       },
       'restoreSystemUIOverlays': (visitor, positional, named, typeArgs) {
-        return $flutter_44.SystemChrome.restoreSystemUIOverlays();
+        return $flutter_43.SystemChrome.restoreSystemUIOverlays();
       },
       'setSystemUIOverlayStyle': (visitor, positional, named, typeArgs) {
         D4.requireMinArgs(positional, 1, 'setSystemUIOverlayStyle');
-        final style = D4.getRequiredArg<$flutter_44.SystemUiOverlayStyle>(positional, 0, 'style', 'setSystemUIOverlayStyle');
-        return $flutter_44.SystemChrome.setSystemUIOverlayStyle(style);
+        final style = D4.getRequiredArg<$flutter_43.SystemUiOverlayStyle>(positional, 0, 'style', 'setSystemUIOverlayStyle');
+        return $flutter_43.SystemChrome.setSystemUIOverlayStyle(style);
       },
       'handleAppLifecycleStateChanged': (visitor, positional, named, typeArgs) {
         D4.requireMinArgs(positional, 1, 'handleAppLifecycleStateChanged');
         final state = D4.getRequiredArg<AppLifecycleState>(positional, 0, 'state', 'handleAppLifecycleStateChanged');
-        return $flutter_44.SystemChrome.handleAppLifecycleStateChanged(state);
+        return $flutter_43.SystemChrome.handleAppLifecycleStateChanged(state);
       },
     },
     staticMethodSignatures: {
@@ -11096,9 +11138,9 @@ BridgedClass _createSystemChromeBridge() {
 
 BridgedClass _createSystemNavigatorBridge() {
   return BridgedClass(
-    nativeType: $flutter_45.SystemNavigator,
+    nativeType: $flutter_44.SystemNavigator,
     name: 'SystemNavigator',
-    isAssignable: (v) => v is $flutter_45.SystemNavigator,
+    isAssignable: (v) => v is $flutter_44.SystemNavigator,
     isAbstract: true,
     constructors: {
     },
@@ -11106,23 +11148,23 @@ BridgedClass _createSystemNavigatorBridge() {
       'setFrameworkHandlesBack': (visitor, positional, named, typeArgs) {
         D4.requireMinArgs(positional, 1, 'setFrameworkHandlesBack');
         final frameworkHandlesBack = D4.getRequiredArg<bool>(positional, 0, 'frameworkHandlesBack', 'setFrameworkHandlesBack');
-        return $flutter_45.SystemNavigator.setFrameworkHandlesBack(frameworkHandlesBack);
+        return $flutter_44.SystemNavigator.setFrameworkHandlesBack(frameworkHandlesBack);
       },
       'pop': (visitor, positional, named, typeArgs) {
         final animated = D4.getOptionalNamedArg<bool?>(named, 'animated');
-        return $flutter_45.SystemNavigator.pop(animated: animated);
+        return $flutter_44.SystemNavigator.pop(animated: animated);
       },
       'selectSingleEntryHistory': (visitor, positional, named, typeArgs) {
-        return $flutter_45.SystemNavigator.selectSingleEntryHistory();
+        return $flutter_44.SystemNavigator.selectSingleEntryHistory();
       },
       'selectMultiEntryHistory': (visitor, positional, named, typeArgs) {
-        return $flutter_45.SystemNavigator.selectMultiEntryHistory();
+        return $flutter_44.SystemNavigator.selectMultiEntryHistory();
       },
       'routeInformationUpdated': (visitor, positional, named, typeArgs) {
         final uri = D4.getOptionalNamedArg<Uri?>(named, 'uri');
         final state = D4.getOptionalNamedArg<Object?>(named, 'state');
         final replace = D4.getNamedArgWithDefault<bool>(named, 'replace', false);
-        return $flutter_45.SystemNavigator.routeInformationUpdated(uri: uri, state: state, replace: replace);
+        return $flutter_44.SystemNavigator.routeInformationUpdated(uri: uri, state: state, replace: replace);
       },
     },
     staticMethodSignatures: {
@@ -11141,17 +11183,17 @@ BridgedClass _createSystemNavigatorBridge() {
 
 BridgedClass _createSystemSoundBridge() {
   return BridgedClass(
-    nativeType: $flutter_46.SystemSound,
+    nativeType: $flutter_45.SystemSound,
     name: 'SystemSound',
-    isAssignable: (v) => v is $flutter_46.SystemSound,
+    isAssignable: (v) => v is $flutter_45.SystemSound,
     isAbstract: true,
     constructors: {
     },
     staticMethods: {
       'play': (visitor, positional, named, typeArgs) {
         D4.requireMinArgs(positional, 1, 'play');
-        final type = D4.getRequiredArg<$flutter_46.SystemSoundType>(positional, 0, 'type', 'play');
-        return $flutter_46.SystemSound.play(type);
+        final type = D4.getRequiredArg<$flutter_45.SystemSoundType>(positional, 0, 'type', 'play');
+        return $flutter_45.SystemSound.play(type);
       },
     },
     staticMethodSignatures: {
@@ -11166,27 +11208,27 @@ BridgedClass _createSystemSoundBridge() {
 
 BridgedClass _createTextBoundaryBridge() {
   return BridgedClass(
-    nativeType: $flutter_47.TextBoundary,
+    nativeType: $flutter_46.TextBoundary,
     name: 'TextBoundary',
-    isAssignable: (v) => v is $flutter_47.TextBoundary,
+    isAssignable: (v) => v is $flutter_46.TextBoundary,
     isAbstract: true,
     constructors: {
     },
     methods: {
       'getLeadingTextBoundaryAt': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_47.TextBoundary>(target, 'TextBoundary');
+        final t = D4.validateTarget<$flutter_46.TextBoundary>(target, 'TextBoundary');
         D4.requireMinArgs(positional, 1, 'getLeadingTextBoundaryAt');
         final position = D4.getRequiredArg<int>(positional, 0, 'position', 'getLeadingTextBoundaryAt');
         return t.getLeadingTextBoundaryAt(position);
       },
       'getTrailingTextBoundaryAt': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_47.TextBoundary>(target, 'TextBoundary');
+        final t = D4.validateTarget<$flutter_46.TextBoundary>(target, 'TextBoundary');
         D4.requireMinArgs(positional, 1, 'getTrailingTextBoundaryAt');
         final position = D4.getRequiredArg<int>(positional, 0, 'position', 'getTrailingTextBoundaryAt');
         return t.getTrailingTextBoundaryAt(position);
       },
       'getTextBoundaryAt': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_47.TextBoundary>(target, 'TextBoundary');
+        final t = D4.validateTarget<$flutter_46.TextBoundary>(target, 'TextBoundary');
         D4.requireMinArgs(positional, 1, 'getTextBoundaryAt');
         final position = D4.getRequiredArg<int>(positional, 0, 'position', 'getTextBoundaryAt');
         return t.getTextBoundaryAt(position);
@@ -11206,32 +11248,32 @@ BridgedClass _createTextBoundaryBridge() {
 
 BridgedClass _createCharacterBoundaryBridge() {
   return BridgedClass(
-    nativeType: $flutter_47.CharacterBoundary,
+    nativeType: $flutter_46.CharacterBoundary,
     name: 'CharacterBoundary',
-    isAssignable: (v) => v is $flutter_47.CharacterBoundary,
+    isAssignable: (v) => v is $flutter_46.CharacterBoundary,
     hierarchyDepth: 1,
     constructors: {
       '': (visitor, positional, named) {
         D4.requireMinArgs(positional, 1, 'CharacterBoundary');
         final text = D4.getRequiredArg<String>(positional, 0, '_text', 'CharacterBoundary');
-        return $flutter_47.CharacterBoundary(text);
+        return $flutter_46.CharacterBoundary(text);
       },
     },
     methods: {
       'getLeadingTextBoundaryAt': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_47.CharacterBoundary>(target, 'CharacterBoundary');
+        final t = D4.validateTarget<$flutter_46.CharacterBoundary>(target, 'CharacterBoundary');
         D4.requireMinArgs(positional, 1, 'getLeadingTextBoundaryAt');
         final position = D4.getRequiredArg<int>(positional, 0, 'position', 'getLeadingTextBoundaryAt');
         return t.getLeadingTextBoundaryAt(position);
       },
       'getTrailingTextBoundaryAt': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_47.CharacterBoundary>(target, 'CharacterBoundary');
+        final t = D4.validateTarget<$flutter_46.CharacterBoundary>(target, 'CharacterBoundary');
         D4.requireMinArgs(positional, 1, 'getTrailingTextBoundaryAt');
         final position = D4.getRequiredArg<int>(positional, 0, 'position', 'getTrailingTextBoundaryAt');
         return t.getTrailingTextBoundaryAt(position);
       },
       'getTextBoundaryAt': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_47.CharacterBoundary>(target, 'CharacterBoundary');
+        final t = D4.validateTarget<$flutter_46.CharacterBoundary>(target, 'CharacterBoundary');
         D4.requireMinArgs(positional, 1, 'getTextBoundaryAt');
         final position = D4.getRequiredArg<int>(positional, 0, 'position', 'getTextBoundaryAt');
         return t.getTextBoundaryAt(position);
@@ -11254,32 +11296,32 @@ BridgedClass _createCharacterBoundaryBridge() {
 
 BridgedClass _createLineBoundaryBridge() {
   return BridgedClass(
-    nativeType: $flutter_47.LineBoundary,
+    nativeType: $flutter_46.LineBoundary,
     name: 'LineBoundary',
-    isAssignable: (v) => v is $flutter_47.LineBoundary,
+    isAssignable: (v) => v is $flutter_46.LineBoundary,
     hierarchyDepth: 1,
     constructors: {
       '': (visitor, positional, named) {
         D4.requireMinArgs(positional, 1, 'LineBoundary');
-        final textLayout = D4.getRequiredArg<$flutter_52.TextLayoutMetrics>(positional, 0, '_textLayout', 'LineBoundary');
-        return $flutter_47.LineBoundary(textLayout);
+        final textLayout = D4.getRequiredArg<$flutter_51.TextLayoutMetrics>(positional, 0, '_textLayout', 'LineBoundary');
+        return $flutter_46.LineBoundary(textLayout);
       },
     },
     methods: {
       'getLeadingTextBoundaryAt': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_47.LineBoundary>(target, 'LineBoundary');
+        final t = D4.validateTarget<$flutter_46.LineBoundary>(target, 'LineBoundary');
         D4.requireMinArgs(positional, 1, 'getLeadingTextBoundaryAt');
         final position = D4.getRequiredArg<int>(positional, 0, 'position', 'getLeadingTextBoundaryAt');
         return t.getLeadingTextBoundaryAt(position);
       },
       'getTrailingTextBoundaryAt': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_47.LineBoundary>(target, 'LineBoundary');
+        final t = D4.validateTarget<$flutter_46.LineBoundary>(target, 'LineBoundary');
         D4.requireMinArgs(positional, 1, 'getTrailingTextBoundaryAt');
         final position = D4.getRequiredArg<int>(positional, 0, 'position', 'getTrailingTextBoundaryAt');
         return t.getTrailingTextBoundaryAt(position);
       },
       'getTextBoundaryAt': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_47.LineBoundary>(target, 'LineBoundary');
+        final t = D4.validateTarget<$flutter_46.LineBoundary>(target, 'LineBoundary');
         D4.requireMinArgs(positional, 1, 'getTextBoundaryAt');
         final position = D4.getRequiredArg<int>(positional, 0, 'position', 'getTextBoundaryAt');
         return t.getTextBoundaryAt(position);
@@ -11302,32 +11344,32 @@ BridgedClass _createLineBoundaryBridge() {
 
 BridgedClass _createParagraphBoundaryBridge() {
   return BridgedClass(
-    nativeType: $flutter_47.ParagraphBoundary,
+    nativeType: $flutter_46.ParagraphBoundary,
     name: 'ParagraphBoundary',
-    isAssignable: (v) => v is $flutter_47.ParagraphBoundary,
+    isAssignable: (v) => v is $flutter_46.ParagraphBoundary,
     hierarchyDepth: 1,
     constructors: {
       '': (visitor, positional, named) {
         D4.requireMinArgs(positional, 1, 'ParagraphBoundary');
         final text = D4.getRequiredArg<String>(positional, 0, '_text', 'ParagraphBoundary');
-        return $flutter_47.ParagraphBoundary(text);
+        return $flutter_46.ParagraphBoundary(text);
       },
     },
     methods: {
       'getLeadingTextBoundaryAt': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_47.ParagraphBoundary>(target, 'ParagraphBoundary');
+        final t = D4.validateTarget<$flutter_46.ParagraphBoundary>(target, 'ParagraphBoundary');
         D4.requireMinArgs(positional, 1, 'getLeadingTextBoundaryAt');
         final position = D4.getRequiredArg<int>(positional, 0, 'position', 'getLeadingTextBoundaryAt');
         return t.getLeadingTextBoundaryAt(position);
       },
       'getTrailingTextBoundaryAt': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_47.ParagraphBoundary>(target, 'ParagraphBoundary');
+        final t = D4.validateTarget<$flutter_46.ParagraphBoundary>(target, 'ParagraphBoundary');
         D4.requireMinArgs(positional, 1, 'getTrailingTextBoundaryAt');
         final position = D4.getRequiredArg<int>(positional, 0, 'position', 'getTrailingTextBoundaryAt');
         return t.getTrailingTextBoundaryAt(position);
       },
       'getTextBoundaryAt': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_47.ParagraphBoundary>(target, 'ParagraphBoundary');
+        final t = D4.validateTarget<$flutter_46.ParagraphBoundary>(target, 'ParagraphBoundary');
         D4.requireMinArgs(positional, 1, 'getTextBoundaryAt');
         final position = D4.getRequiredArg<int>(positional, 0, 'position', 'getTextBoundaryAt');
         return t.getTextBoundaryAt(position);
@@ -11350,32 +11392,32 @@ BridgedClass _createParagraphBoundaryBridge() {
 
 BridgedClass _createDocumentBoundaryBridge() {
   return BridgedClass(
-    nativeType: $flutter_47.DocumentBoundary,
+    nativeType: $flutter_46.DocumentBoundary,
     name: 'DocumentBoundary',
-    isAssignable: (v) => v is $flutter_47.DocumentBoundary,
+    isAssignable: (v) => v is $flutter_46.DocumentBoundary,
     hierarchyDepth: 1,
     constructors: {
       '': (visitor, positional, named) {
         D4.requireMinArgs(positional, 1, 'DocumentBoundary');
         final text = D4.getRequiredArg<String>(positional, 0, '_text', 'DocumentBoundary');
-        return $flutter_47.DocumentBoundary(text);
+        return $flutter_46.DocumentBoundary(text);
       },
     },
     methods: {
       'getLeadingTextBoundaryAt': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_47.DocumentBoundary>(target, 'DocumentBoundary');
+        final t = D4.validateTarget<$flutter_46.DocumentBoundary>(target, 'DocumentBoundary');
         D4.requireMinArgs(positional, 1, 'getLeadingTextBoundaryAt');
         final position = D4.getRequiredArg<int>(positional, 0, 'position', 'getLeadingTextBoundaryAt');
         return t.getLeadingTextBoundaryAt(position);
       },
       'getTrailingTextBoundaryAt': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_47.DocumentBoundary>(target, 'DocumentBoundary');
+        final t = D4.validateTarget<$flutter_46.DocumentBoundary>(target, 'DocumentBoundary');
         D4.requireMinArgs(positional, 1, 'getTrailingTextBoundaryAt');
         final position = D4.getRequiredArg<int>(positional, 0, 'position', 'getTrailingTextBoundaryAt');
         return t.getTrailingTextBoundaryAt(position);
       },
       'getTextBoundaryAt': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_47.DocumentBoundary>(target, 'DocumentBoundary');
+        final t = D4.validateTarget<$flutter_46.DocumentBoundary>(target, 'DocumentBoundary');
         D4.requireMinArgs(positional, 1, 'getTextBoundaryAt');
         final position = D4.getRequiredArg<int>(positional, 0, 'position', 'getTextBoundaryAt');
         return t.getTextBoundaryAt(position);
@@ -11398,9 +11440,9 @@ BridgedClass _createDocumentBoundaryBridge() {
 
 BridgedClass _createTextInputFormatterBridge() {
   return BridgedClass(
-    nativeType: $flutter_50.TextInputFormatter,
+    nativeType: $flutter_49.TextInputFormatter,
     name: 'TextInputFormatter',
-    isAssignable: (v) => v is $flutter_50.TextInputFormatter,
+    isAssignable: (v) => v is $flutter_49.TextInputFormatter,
     isAbstract: true,
     constructors: {
       'withFunction': (visitor, positional, named) {
@@ -11409,15 +11451,15 @@ BridgedClass _createTextInputFormatterBridge() {
           throw ArgumentError('TextInputFormatter: Missing required argument "formatFunction" at position 0');
         }
         final formatFunctionRaw = positional[0];
-        return $flutter_50.TextInputFormatter.withFunction((($flutter_51.TextEditingValue p0, $flutter_51.TextEditingValue p1) { return D4.extractBridgedArg<$flutter_51.TextEditingValue>(D4.callInterpreterCallback(visitor!, formatFunctionRaw, [p0, p1]), 'callback', visitor) as $flutter_51.TextEditingValue; }) as $flutter_51.TextEditingValue Function($flutter_51.TextEditingValue, $flutter_51.TextEditingValue));
+        return $flutter_49.TextInputFormatter.withFunction((($flutter_50.TextEditingValue p0, $flutter_50.TextEditingValue p1) { return D4.extractBridgedArg<$flutter_50.TextEditingValue>(D4.callInterpreterCallback(visitor!, formatFunctionRaw, [p0, p1]), 'callback', visitor) as $flutter_50.TextEditingValue; }) as $flutter_50.TextEditingValue Function($flutter_50.TextEditingValue, $flutter_50.TextEditingValue));
       },
     },
     methods: {
       'formatEditUpdate': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_50.TextInputFormatter>(target, 'TextInputFormatter');
+        final t = D4.validateTarget<$flutter_49.TextInputFormatter>(target, 'TextInputFormatter');
         D4.requireMinArgs(positional, 2, 'formatEditUpdate');
-        final oldValue = D4.getRequiredArg<$flutter_51.TextEditingValue>(positional, 0, 'oldValue', 'formatEditUpdate');
-        final newValue = D4.getRequiredArg<$flutter_51.TextEditingValue>(positional, 1, 'newValue', 'formatEditUpdate');
+        final oldValue = D4.getRequiredArg<$flutter_50.TextEditingValue>(positional, 0, 'oldValue', 'formatEditUpdate');
+        final newValue = D4.getRequiredArg<$flutter_50.TextEditingValue>(positional, 1, 'newValue', 'formatEditUpdate');
         return t.formatEditUpdate(oldValue, newValue);
       },
     },
@@ -11436,9 +11478,9 @@ BridgedClass _createTextInputFormatterBridge() {
 
 BridgedClass _createFilteringTextInputFormatterBridge() {
   return BridgedClass(
-    nativeType: $flutter_50.FilteringTextInputFormatter,
+    nativeType: $flutter_49.FilteringTextInputFormatter,
     name: 'FilteringTextInputFormatter',
-    isAssignable: (v) => v is $flutter_50.FilteringTextInputFormatter,
+    isAssignable: (v) => v is $flutter_49.FilteringTextInputFormatter,
     hierarchyDepth: 1,
     constructors: {
       '': (visitor, positional, named) {
@@ -11446,38 +11488,38 @@ BridgedClass _createFilteringTextInputFormatterBridge() {
         final filterPattern = D4.getRequiredArg<Pattern>(positional, 0, 'filterPattern', 'FilteringTextInputFormatter');
         final allow = D4.getRequiredNamedArg<bool>(named, 'allow', 'FilteringTextInputFormatter');
         final replacementString = D4.getNamedArgWithDefault<String>(named, 'replacementString', '');
-        return $flutter_50.FilteringTextInputFormatter(filterPattern, allow: allow, replacementString: replacementString);
+        return $flutter_49.FilteringTextInputFormatter(filterPattern, allow: allow, replacementString: replacementString);
       },
       'allow': (visitor, positional, named) {
         D4.requireMinArgs(positional, 1, 'FilteringTextInputFormatter');
         final filterPattern = D4.getRequiredArg<Pattern>(positional, 0, 'filterPattern', 'FilteringTextInputFormatter');
         final replacementString = D4.getNamedArgWithDefault<String>(named, 'replacementString', '');
-        return $flutter_50.FilteringTextInputFormatter.allow(filterPattern, replacementString: replacementString);
+        return $flutter_49.FilteringTextInputFormatter.allow(filterPattern, replacementString: replacementString);
       },
       'deny': (visitor, positional, named) {
         D4.requireMinArgs(positional, 1, 'FilteringTextInputFormatter');
         final filterPattern = D4.getRequiredArg<Pattern>(positional, 0, 'filterPattern', 'FilteringTextInputFormatter');
         final replacementString = D4.getNamedArgWithDefault<String>(named, 'replacementString', '');
-        return $flutter_50.FilteringTextInputFormatter.deny(filterPattern, replacementString: replacementString);
+        return $flutter_49.FilteringTextInputFormatter.deny(filterPattern, replacementString: replacementString);
       },
     },
     getters: {
-      'filterPattern': (visitor, target) => D4.validateTarget<$flutter_50.FilteringTextInputFormatter>(target, 'FilteringTextInputFormatter').filterPattern,
-      'allow': (visitor, target) => D4.validateTarget<$flutter_50.FilteringTextInputFormatter>(target, 'FilteringTextInputFormatter').allow,
-      'replacementString': (visitor, target) => D4.validateTarget<$flutter_50.FilteringTextInputFormatter>(target, 'FilteringTextInputFormatter').replacementString,
+      'filterPattern': (visitor, target) => D4.validateTarget<$flutter_49.FilteringTextInputFormatter>(target, 'FilteringTextInputFormatter').filterPattern,
+      'allow': (visitor, target) => D4.validateTarget<$flutter_49.FilteringTextInputFormatter>(target, 'FilteringTextInputFormatter').allow,
+      'replacementString': (visitor, target) => D4.validateTarget<$flutter_49.FilteringTextInputFormatter>(target, 'FilteringTextInputFormatter').replacementString,
     },
     methods: {
       'formatEditUpdate': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_50.FilteringTextInputFormatter>(target, 'FilteringTextInputFormatter');
+        final t = D4.validateTarget<$flutter_49.FilteringTextInputFormatter>(target, 'FilteringTextInputFormatter');
         D4.requireMinArgs(positional, 2, 'formatEditUpdate');
-        final oldValue = D4.getRequiredArg<$flutter_51.TextEditingValue>(positional, 0, 'oldValue', 'formatEditUpdate');
-        final newValue = D4.getRequiredArg<$flutter_51.TextEditingValue>(positional, 1, 'newValue', 'formatEditUpdate');
+        final oldValue = D4.getRequiredArg<$flutter_50.TextEditingValue>(positional, 0, 'oldValue', 'formatEditUpdate');
+        final newValue = D4.getRequiredArg<$flutter_50.TextEditingValue>(positional, 1, 'newValue', 'formatEditUpdate');
         return t.formatEditUpdate(oldValue, newValue);
       },
     },
     staticGetters: {
-      'singleLineFormatter': (visitor) => $flutter_50.FilteringTextInputFormatter.singleLineFormatter,
-      'digitsOnly': (visitor) => $flutter_50.FilteringTextInputFormatter.digitsOnly,
+      'singleLineFormatter': (visitor) => $flutter_49.FilteringTextInputFormatter.singleLineFormatter,
+      'digitsOnly': (visitor) => $flutter_49.FilteringTextInputFormatter.digitsOnly,
     },
     constructorSignatures: {
       '': 'FilteringTextInputFormatter(Pattern filterPattern, {required bool allow, String replacementString = \'\'})',
@@ -11505,41 +11547,41 @@ BridgedClass _createFilteringTextInputFormatterBridge() {
 
 BridgedClass _createLengthLimitingTextInputFormatterBridge() {
   return BridgedClass(
-    nativeType: $flutter_50.LengthLimitingTextInputFormatter,
+    nativeType: $flutter_49.LengthLimitingTextInputFormatter,
     name: 'LengthLimitingTextInputFormatter',
-    isAssignable: (v) => v is $flutter_50.LengthLimitingTextInputFormatter,
+    isAssignable: (v) => v is $flutter_49.LengthLimitingTextInputFormatter,
     hierarchyDepth: 1,
     constructors: {
       '': (visitor, positional, named) {
         D4.requireMinArgs(positional, 1, 'LengthLimitingTextInputFormatter');
         final maxLength = D4.getRequiredArg<int?>(positional, 0, 'maxLength', 'LengthLimitingTextInputFormatter');
-        final maxLengthEnforcement = D4.getOptionalNamedArg<$flutter_50.MaxLengthEnforcement?>(named, 'maxLengthEnforcement');
-        return $flutter_50.LengthLimitingTextInputFormatter(maxLength, maxLengthEnforcement: maxLengthEnforcement);
+        final maxLengthEnforcement = D4.getOptionalNamedArg<$flutter_49.MaxLengthEnforcement?>(named, 'maxLengthEnforcement');
+        return $flutter_49.LengthLimitingTextInputFormatter(maxLength, maxLengthEnforcement: maxLengthEnforcement);
       },
     },
     getters: {
-      'maxLength': (visitor, target) => D4.validateTarget<$flutter_50.LengthLimitingTextInputFormatter>(target, 'LengthLimitingTextInputFormatter').maxLength,
-      'maxLengthEnforcement': (visitor, target) => D4.validateTarget<$flutter_50.LengthLimitingTextInputFormatter>(target, 'LengthLimitingTextInputFormatter').maxLengthEnforcement,
+      'maxLength': (visitor, target) => D4.validateTarget<$flutter_49.LengthLimitingTextInputFormatter>(target, 'LengthLimitingTextInputFormatter').maxLength,
+      'maxLengthEnforcement': (visitor, target) => D4.validateTarget<$flutter_49.LengthLimitingTextInputFormatter>(target, 'LengthLimitingTextInputFormatter').maxLengthEnforcement,
     },
     methods: {
       'formatEditUpdate': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_50.LengthLimitingTextInputFormatter>(target, 'LengthLimitingTextInputFormatter');
+        final t = D4.validateTarget<$flutter_49.LengthLimitingTextInputFormatter>(target, 'LengthLimitingTextInputFormatter');
         D4.requireMinArgs(positional, 2, 'formatEditUpdate');
-        final oldValue = D4.getRequiredArg<$flutter_51.TextEditingValue>(positional, 0, 'oldValue', 'formatEditUpdate');
-        final newValue = D4.getRequiredArg<$flutter_51.TextEditingValue>(positional, 1, 'newValue', 'formatEditUpdate');
+        final oldValue = D4.getRequiredArg<$flutter_50.TextEditingValue>(positional, 0, 'oldValue', 'formatEditUpdate');
+        final newValue = D4.getRequiredArg<$flutter_50.TextEditingValue>(positional, 1, 'newValue', 'formatEditUpdate');
         return t.formatEditUpdate(oldValue, newValue);
       },
     },
     staticMethods: {
       'getDefaultMaxLengthEnforcement': (visitor, positional, named, typeArgs) {
-        final platform = D4.getOptionalArg<$flutter_5.TargetPlatform?>(positional, 0, 'platform');
-        return $flutter_50.LengthLimitingTextInputFormatter.getDefaultMaxLengthEnforcement(platform);
+        final platform = D4.getOptionalArg<$flutter_4.TargetPlatform?>(positional, 0, 'platform');
+        return $flutter_49.LengthLimitingTextInputFormatter.getDefaultMaxLengthEnforcement(platform);
       },
       'truncate': (visitor, positional, named, typeArgs) {
         D4.requireMinArgs(positional, 2, 'truncate');
-        final value = D4.getRequiredArg<$flutter_51.TextEditingValue>(positional, 0, 'value', 'truncate');
+        final value = D4.getRequiredArg<$flutter_50.TextEditingValue>(positional, 0, 'value', 'truncate');
         final maxLength = D4.getRequiredArg<int>(positional, 1, 'maxLength', 'truncate');
-        return $flutter_50.LengthLimitingTextInputFormatter.truncate(value, maxLength);
+        return $flutter_49.LengthLimitingTextInputFormatter.truncate(value, maxLength);
       },
     },
     constructorSignatures: {
@@ -11565,33 +11607,33 @@ BridgedClass _createLengthLimitingTextInputFormatterBridge() {
 
 BridgedClass _createTextLayoutMetricsBridge() {
   return BridgedClass(
-    nativeType: $flutter_52.TextLayoutMetrics,
+    nativeType: $flutter_51.TextLayoutMetrics,
     name: 'TextLayoutMetrics',
-    isAssignable: (v) => v is $flutter_52.TextLayoutMetrics,
+    isAssignable: (v) => v is $flutter_51.TextLayoutMetrics,
     isAbstract: true,
     constructors: {
     },
     methods: {
       'getLineAtOffset': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_52.TextLayoutMetrics>(target, 'TextLayoutMetrics');
+        final t = D4.validateTarget<$flutter_51.TextLayoutMetrics>(target, 'TextLayoutMetrics');
         D4.requireMinArgs(positional, 1, 'getLineAtOffset');
         final position = D4.getRequiredArg<TextPosition>(positional, 0, 'position', 'getLineAtOffset');
         return t.getLineAtOffset(position);
       },
       'getWordBoundary': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_52.TextLayoutMetrics>(target, 'TextLayoutMetrics');
+        final t = D4.validateTarget<$flutter_51.TextLayoutMetrics>(target, 'TextLayoutMetrics');
         D4.requireMinArgs(positional, 1, 'getWordBoundary');
         final position = D4.getRequiredArg<TextPosition>(positional, 0, 'position', 'getWordBoundary');
         return t.getWordBoundary(position);
       },
       'getTextPositionAbove': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_52.TextLayoutMetrics>(target, 'TextLayoutMetrics');
+        final t = D4.validateTarget<$flutter_51.TextLayoutMetrics>(target, 'TextLayoutMetrics');
         D4.requireMinArgs(positional, 1, 'getTextPositionAbove');
         final position = D4.getRequiredArg<TextPosition>(positional, 0, 'position', 'getTextPositionAbove');
         return t.getTextPositionAbove(position);
       },
       'getTextPositionBelow': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_52.TextLayoutMetrics>(target, 'TextLayoutMetrics');
+        final t = D4.validateTarget<$flutter_51.TextLayoutMetrics>(target, 'TextLayoutMetrics');
         D4.requireMinArgs(positional, 1, 'getTextPositionBelow');
         final position = D4.getRequiredArg<TextPosition>(positional, 0, 'position', 'getTextPositionBelow');
         return t.getTextPositionBelow(position);
@@ -11601,12 +11643,12 @@ BridgedClass _createTextLayoutMetricsBridge() {
       'isWhitespace': (visitor, positional, named, typeArgs) {
         D4.requireMinArgs(positional, 1, 'isWhitespace');
         final codeUnit = D4.getRequiredArg<int>(positional, 0, 'codeUnit', 'isWhitespace');
-        return $flutter_52.TextLayoutMetrics.isWhitespace(codeUnit);
+        return $flutter_51.TextLayoutMetrics.isWhitespace(codeUnit);
       },
       'isLineTerminator': (visitor, positional, named, typeArgs) {
         D4.requireMinArgs(positional, 1, 'isLineTerminator');
         final codeUnit = D4.getRequiredArg<int>(positional, 0, 'codeUnit', 'isLineTerminator');
-        return $flutter_52.TextLayoutMetrics.isLineTerminator(codeUnit);
+        return $flutter_51.TextLayoutMetrics.isLineTerminator(codeUnit);
       },
     },
     methodSignatures: {
@@ -11628,29 +11670,29 @@ BridgedClass _createTextLayoutMetricsBridge() {
 
 BridgedClass _createUndoManagerBridge() {
   return BridgedClass(
-    nativeType: $flutter_53.UndoManager,
+    nativeType: $flutter_52.UndoManager,
     name: 'UndoManager',
-    isAssignable: (v) => v is $flutter_53.UndoManager,
+    isAssignable: (v) => v is $flutter_52.UndoManager,
     constructors: {
     },
     staticGetters: {
-      'client': (visitor) => $flutter_53.UndoManager.client,
+      'client': (visitor) => $flutter_52.UndoManager.client,
     },
     staticMethods: {
       'setChannel': (visitor, positional, named, typeArgs) {
         D4.requireMinArgs(positional, 1, 'setChannel');
-        final newChannel = D4.getRequiredArg<$flutter_33.MethodChannel>(positional, 0, 'newChannel', 'setChannel');
-        return $flutter_53.UndoManager.setChannel(newChannel);
+        final newChannel = D4.getRequiredArg<$flutter_32.MethodChannel>(positional, 0, 'newChannel', 'setChannel');
+        return $flutter_52.UndoManager.setChannel(newChannel);
       },
       'setUndoState': (visitor, positional, named, typeArgs) {
         final canUndo = D4.getNamedArgWithDefault<bool>(named, 'canUndo', false);
         final canRedo = D4.getNamedArgWithDefault<bool>(named, 'canRedo', false);
-        return $flutter_53.UndoManager.setUndoState(canUndo: canUndo, canRedo: canRedo);
+        return $flutter_52.UndoManager.setUndoState(canUndo: canUndo, canRedo: canRedo);
       },
     },
     staticSetters: {
       'client': (visitor, value) => 
-        $flutter_53.UndoManager.client = D4.extractBridgedArgOrNull<$flutter_53.UndoManagerClient>(value, 'client'),
+        $flutter_52.UndoManager.client = D4.extractBridgedArgOrNull<$flutter_52.UndoManagerClient>(value, 'client'),
     },
     staticMethodSignatures: {
       'setChannel': 'void setChannel(MethodChannel newChannel)',
@@ -11671,32 +11713,32 @@ BridgedClass _createUndoManagerBridge() {
 
 BridgedClass _createUndoManagerClientBridge() {
   return BridgedClass(
-    nativeType: $flutter_53.UndoManagerClient,
+    nativeType: $flutter_52.UndoManagerClient,
     name: 'UndoManagerClient',
-    isAssignable: (v) => v is $flutter_53.UndoManagerClient,
+    isAssignable: (v) => v is $flutter_52.UndoManagerClient,
     canBeUsedAsMixin: true,
     isAbstract: true,
     constructors: {
     },
     getters: {
-      'canUndo': (visitor, target) => D4.validateTarget<$flutter_53.UndoManagerClient>(target, 'UndoManagerClient').canUndo,
-      'canRedo': (visitor, target) => D4.validateTarget<$flutter_53.UndoManagerClient>(target, 'UndoManagerClient').canRedo,
+      'canUndo': (visitor, target) => D4.validateTarget<$flutter_52.UndoManagerClient>(target, 'UndoManagerClient').canUndo,
+      'canRedo': (visitor, target) => D4.validateTarget<$flutter_52.UndoManagerClient>(target, 'UndoManagerClient').canRedo,
     },
     methods: {
       'handlePlatformUndo': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_53.UndoManagerClient>(target, 'UndoManagerClient');
+        final t = D4.validateTarget<$flutter_52.UndoManagerClient>(target, 'UndoManagerClient');
         D4.requireMinArgs(positional, 1, 'handlePlatformUndo');
-        final direction = D4.getRequiredArg<$flutter_53.UndoDirection>(positional, 0, 'direction', 'handlePlatformUndo');
+        final direction = D4.getRequiredArg<$flutter_52.UndoDirection>(positional, 0, 'direction', 'handlePlatformUndo');
         t.handlePlatformUndo(direction);
         return null;
       },
       'undo': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_53.UndoManagerClient>(target, 'UndoManagerClient');
+        final t = D4.validateTarget<$flutter_52.UndoManagerClient>(target, 'UndoManagerClient');
         t.undo();
         return null;
       },
       'redo': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_53.UndoManagerClient>(target, 'UndoManagerClient');
+        final t = D4.validateTarget<$flutter_52.UndoManagerClient>(target, 'UndoManagerClient');
         t.redo();
         return null;
       },

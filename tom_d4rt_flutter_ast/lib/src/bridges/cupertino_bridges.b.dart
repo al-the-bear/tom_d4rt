@@ -1,6 +1,6 @@
 // D4rt Bridge - Generated file, do not edit
-// Sources: 111 files
-// Generated: 2026-12-24T08:01:12.830651 by tom_d4rt_generator 1.81.0
+// Sources: 112 files
+// Generated: 2026-12-24T20:12:49.418990 by tom_d4rt_generator 1.83.2
 
 // ignore_for_file: unused_import, deprecated_member_use, prefer_function_declarations_over_variables, implementation_imports, sort_child_properties_last, non_constant_identifier_names, avoid_function_literals_in_foreach_calls, invalid_use_of_protected_member, unnecessary_non_null_assertion, invalid_use_of_visible_for_testing_member, unnecessary_cast, unused_local_variable, no_leading_underscores_for_local_identifiers, prefer_is_empty, unnecessary_question_mark, unreachable_switch_case, unintended_html_in_doc_comment, empty_constructor_bodies, prefer_const_constructors_in_immutables, prefer_final_fields, unused_field, must_call_super, no_logic_in_create_state, use_key_in_widget_constructors, annotate_overrides, non_const_argument_for_const_parameter, unnecessary_import
 // ignore_for_file: type=lint, strict_raw_type, inference_failure_on_instance_creation, inference_failure_on_function_invocation
@@ -71,13 +71,13 @@ import 'package:flutter/foundation.dart' as $flutter_56;
 import 'package:flutter/foundation.dart' as $flutter_57;
 import 'package:flutter/foundation.dart' as $flutter_58;
 import 'package:flutter/foundation.dart' as $flutter_59;
-import 'package:flutter/foundation.dart' as $flutter_60;
+import 'package:flutter/gestures.dart' as $flutter_60;
 import 'package:flutter/gestures.dart' as $flutter_61;
 import 'package:flutter/gestures.dart' as $flutter_62;
 import 'package:flutter/gestures.dart' as $flutter_63;
 import 'package:flutter/gestures.dart' as $flutter_64;
 import 'package:flutter/gestures.dart' as $flutter_65;
-import 'package:flutter/gestures.dart' as $flutter_66;
+import 'package:flutter/painting.dart' as $flutter_66;
 import 'package:flutter/painting.dart' as $flutter_67;
 import 'package:flutter/painting.dart' as $flutter_68;
 import 'package:flutter/painting.dart' as $flutter_69;
@@ -94,22 +94,22 @@ import 'package:flutter/painting.dart' as $flutter_79;
 import 'package:flutter/painting.dart' as $flutter_80;
 import 'package:flutter/painting.dart' as $flutter_81;
 import 'package:flutter/painting.dart' as $flutter_82;
-import 'package:flutter/painting.dart' as $flutter_83;
-import 'package:flutter/physics.dart' as $flutter_84;
+import 'package:flutter/physics.dart' as $flutter_83;
+import 'package:flutter/rendering.dart' as $flutter_84;
 import 'package:flutter/rendering.dart' as $flutter_85;
 import 'package:flutter/rendering.dart' as $flutter_86;
 import 'package:flutter/rendering.dart' as $flutter_87;
-import 'package:flutter/rendering.dart' as $flutter_88;
-import 'package:flutter/scheduler.dart' as $flutter_89;
+import 'package:flutter/scheduler.dart' as $flutter_88;
+import 'package:flutter/services.dart' as $flutter_89;
 import 'package:flutter/services.dart' as $flutter_90;
 import 'package:flutter/services.dart' as $flutter_91;
 import 'package:flutter/services.dart' as $flutter_92;
 import 'package:flutter/services.dart' as $flutter_93;
-import 'package:flutter/services.dart' as $flutter_94;
-import 'package:flutter/painting.dart' as $flutter_95;
+import 'package:flutter/painting.dart' as $flutter_94;
+import 'package:flutter/services.dart' as $flutter_95;
 import 'package:flutter/services.dart' as $flutter_96;
-import 'package:flutter/services.dart' as $flutter_97;
-import 'package:flutter/src/widgets/_html_element_view_io.dart' as $flutter_98;
+import 'package:flutter/src/widgets/_html_element_view_io.dart' as $flutter_97;
+import 'package:flutter/widgets.dart' as $flutter_98;
 import 'package:flutter/widgets.dart' as $flutter_99;
 import 'package:flutter/widgets.dart' as $flutter_100;
 import 'package:flutter/widgets.dart' as $flutter_101;
@@ -180,6 +180,7 @@ import 'package:flutter/widgets.dart' as $flutter_165;
 import 'package:flutter/widgets.dart' as $flutter_166;
 import 'package:flutter/widgets.dart' as $flutter_167;
 import 'package:flutter/widgets.dart' as $flutter_168;
+import 'package:listen/listen.dart' as $listen_1;
 import 'package:tom_d4rt_flutter_ast/src/d4rt_user_bridges/basic_message_channel_user_bridge.dart' as $tom_d4rt_flutter_ast_1;
 import 'package:tom_d4rt_flutter_ast/src/d4rt_user_bridges/scene_builder_user_bridge.dart' as $tom_d4rt_flutter_ast_2;
 import 'package:tom_d4rt_flutter_ast/src/d4rt_user_bridges/state_user_bridge.dart' as $tom_d4rt_flutter_ast_3;
@@ -477,13 +478,13 @@ class FlutterCupertinoBridge {
       'CupertinoThemeData': $flutter_54.CupertinoThemeData,
       'NoDefaultCupertinoThemeData': $flutter_54.NoDefaultCupertinoThemeData,
       'CupertinoThumbPainter': $flutter_55.CupertinoThumbPainter,
-      'DiagnosticsProperty': $flutter_58.DiagnosticsProperty,
-      'ImageConfiguration': $flutter_76.ImageConfiguration,
-      'ImageProvider': $flutter_76.ImageProvider,
-      'TextSpan': $flutter_82.TextSpan,
-      'TextEditingValue': $flutter_97.TextEditingValue,
-      'TextStyle': $flutter_83.TextStyle,
-      'SpellCheckResults': $flutter_94.SpellCheckResults,
+      'DiagnosticsProperty': $flutter_57.DiagnosticsProperty,
+      'ImageConfiguration': $flutter_75.ImageConfiguration,
+      'ImageProvider': $flutter_75.ImageProvider,
+      'TextSpan': $flutter_81.TextSpan,
+      'TextEditingValue': $flutter_96.TextEditingValue,
+      'TextStyle': $flutter_82.TextStyle,
+      'SpellCheckResults': $flutter_93.SpellCheckResults,
     };
   }
 
@@ -718,6 +719,7 @@ class FlutterCupertinoBridge {
       'WillPopCallback',
       'PopInvokedWithResultCallback',
       'RouteTransitionsBuilder',
+      'RouteBarrierBuilder',
       'ScrollNotificationPredicate',
       'ScrollableWidgetBuilder',
       'ImageErrorListener',
@@ -730,6 +732,9 @@ class FlutterCupertinoBridge {
       'FormFieldBuilder',
       'FormFieldErrorBuilder',
       'CupertinoToolbarBuilder',
+      'ErrorCallback',
+      'ObjectCreatedCallback',
+      'ObjectDisposedCallback',
       'ValueSetter',
       'ValueGetter',
       'IterableFilter',
@@ -965,6 +970,7 @@ class FlutterCupertinoBridge {
       'WillPopCallback': (required: 0, max: 0),
       'PopInvokedWithResultCallback': (required: 2, max: 2),
       'RouteTransitionsBuilder': (required: 4, max: 4),
+      'RouteBarrierBuilder': (required: 3, max: 3),
       'ScrollNotificationPredicate': (required: 1, max: 1),
       'ScrollableWidgetBuilder': (required: 2, max: 2),
       'ImageErrorListener': (required: 2, max: 2),
@@ -977,6 +983,9 @@ class FlutterCupertinoBridge {
       'FormFieldBuilder': (required: 1, max: 1),
       'FormFieldErrorBuilder': (required: 2, max: 2),
       'CupertinoToolbarBuilder': (required: 4, max: 4),
+      'ErrorCallback': (required: 3, max: 3),
+      'ObjectCreatedCallback': (required: 2, max: 2),
+      'ObjectDisposedCallback': (required: 1, max: 1),
       'ValueSetter': (required: 1, max: 1),
       'ValueGetter': (required: 0, max: 0),
       'IterableFilter': (required: 1, max: 1),
@@ -1233,37 +1242,41 @@ class FlutterCupertinoBridge {
         name: 'OverlayVisibilityMode',
         values: $flutter_48.OverlayVisibilityMode.values,
       ),
-      BridgedEnumDefinition<$flutter_88.TextSelectionHandleType>(
+      BridgedEnumDefinition<$flutter_87.TextSelectionHandleType>(
         name: 'TextSelectionHandleType',
-        values: $flutter_88.TextSelectionHandleType.values,
+        values: $flutter_87.TextSelectionHandleType.values,
       ),
-      BridgedEnumDefinition<$flutter_100.CrossFadeState>(
+      BridgedEnumDefinition<$flutter_99.CrossFadeState>(
         name: 'CrossFadeState',
-        values: $flutter_100.CrossFadeState.values,
+        values: $flutter_99.CrossFadeState.values,
       ),
-      BridgedEnumDefinition<$flutter_102.ConnectionState>(
+      BridgedEnumDefinition<$flutter_101.ConnectionState>(
         name: 'ConnectionState',
-        values: $flutter_102.ConnectionState.values,
+        values: $flutter_101.ConnectionState.values,
       ),
-      BridgedEnumDefinition<$flutter_103.OptionsViewOpenDirection>(
+      BridgedEnumDefinition<$flutter_102.OptionsViewOpenDirection>(
         name: 'OptionsViewOpenDirection',
-        values: $flutter_103.OptionsViewOpenDirection.values,
+        values: $flutter_102.OptionsViewOpenDirection.values,
       ),
-      BridgedEnumDefinition<$flutter_104.AutofillContextAction>(
+      BridgedEnumDefinition<$flutter_103.AutofillContextAction>(
         name: 'AutofillContextAction',
-        values: $flutter_104.AutofillContextAction.values,
+        values: $flutter_103.AutofillContextAction.values,
       ),
-      BridgedEnumDefinition<$flutter_105.BannerLocation>(
+      BridgedEnumDefinition<$flutter_104.BannerLocation>(
         name: 'BannerLocation',
-        values: $flutter_105.BannerLocation.values,
+        values: $flutter_104.BannerLocation.values,
       ),
-      BridgedEnumDefinition<$flutter_109.ContextMenuButtonType>(
+      BridgedEnumDefinition<$flutter_108.ContextMenuButtonType>(
         name: 'ContextMenuButtonType',
-        values: $flutter_109.ContextMenuButtonType.values,
+        values: $flutter_108.ContextMenuButtonType.values,
       ),
-      BridgedEnumDefinition<$flutter_114.DismissDirection>(
+      BridgedEnumDefinition<$flutter_113.DismissDirection>(
         name: 'DismissDirection',
-        values: $flutter_114.DismissDirection.values,
+        values: $flutter_113.DismissDirection.values,
+      ),
+      BridgedEnumDefinition<$flutter_118.FadeInImageTransition>(
+        name: 'FadeInImageTransition',
+        values: $flutter_118.FadeInImageTransition.values,
       ),
       BridgedEnumDefinition<$flutter_119.KeyEventResult>(
         name: 'KeyEventResult',
@@ -1381,6 +1394,13 @@ class FlutterCupertinoBridge {
         name: 'WidgetInspectorServiceExtensions',
         values: $flutter_156.WidgetInspectorServiceExtensions.values,
       ),
+      BridgedEnumDefinition<$flutter_156.AccessibilityServiceExtensions>(
+        name: 'AccessibilityServiceExtensions',
+        values: $flutter_156.AccessibilityServiceExtensions.values,
+        getters: {
+          'extensionName': (visitor, target) => (target as $flutter_156.AccessibilityServiceExtensions).extensionName,
+        },
+      ),
       BridgedEnumDefinition<$flutter_157.LockState>(
         name: 'LockState',
         values: $flutter_157.LockState.values,
@@ -1466,6 +1486,7 @@ class FlutterCupertinoBridge {
       'BannerLocation': 'package:flutter/src/widgets/banner.dart',
       'ContextMenuButtonType': 'package:flutter/src/widgets/context_menu_button_item.dart',
       'DismissDirection': 'package:flutter/src/widgets/dismissible.dart',
+      'FadeInImageTransition': 'package:flutter/src/widgets/fade_in_image.dart',
       'KeyEventResult': 'package:flutter/src/widgets/focus_manager.dart',
       'UnfocusDisposition': 'package:flutter/src/widgets/focus_manager.dart',
       'FocusHighlightMode': 'package:flutter/src/widgets/focus_manager.dart',
@@ -1495,6 +1516,7 @@ class FlutterCupertinoBridge {
       'SelectableRegionSelectionStatus': 'package:flutter/src/widgets/selectable_region.dart',
       'WidgetsServiceExtensions': 'package:flutter/src/widgets/service_extensions.dart',
       'WidgetInspectorServiceExtensions': 'package:flutter/src/widgets/service_extensions.dart',
+      'AccessibilityServiceExtensions': 'package:flutter/src/widgets/service_extensions.dart',
       'LockState': 'package:flutter/src/widgets/shortcuts.dart',
       'FloatingHeaderSnapMode': 'package:flutter/src/widgets/sliver_floating_header.dart',
       'SnapshotMode': 'package:flutter/src/widgets/snapshot_widget.dart',
@@ -1591,26 +1613,27 @@ class FlutterCupertinoBridge {
       (source: 'package:flutter/src/cupertino/theme.dart', target: 'package:flutter/foundation.dart', show: {'Brightness'}, hide: null),
       (source: 'package:characters/characters.dart', target: 'package:characters/src/characters.dart', show: null, hide: null),
       (source: 'package:characters/characters.dart', target: 'package:characters/src/extensions.dart', show: null, hide: null),
+      (source: 'package:listen/listen.dart', target: 'package:listen/src/listen.dart', show: null, hide: null),
       (source: 'package:flutter/src/foundation/assertions.dart', target: 'package:flutter/src/foundation/basic_types.dart', show: {'IterableFilter'}, hide: null),
       (source: 'package:flutter/src/foundation/assertions.dart', target: 'package:flutter/src/foundation/diagnostics.dart', show: {'DiagnosticLevel', 'DiagnosticPropertiesBuilder', 'DiagnosticsNode', 'DiagnosticsTreeStyle'}, hide: null),
       (source: 'package:flutter/src/foundation/assertions.dart', target: 'package:flutter/src/foundation/stack_frame.dart', show: {'StackFrame'}, hide: null),
       (source: 'package:flutter/src/foundation/binding.dart', target: 'dart:ui', show: {'PlatformDispatcher', 'SingletonFlutterWindow', 'clampDouble'}, hide: null),
       (source: 'package:flutter/src/foundation/binding.dart', target: 'package:flutter/src/foundation/basic_types.dart', show: {'AsyncCallback', 'AsyncValueGetter', 'AsyncValueSetter'}, hide: null),
-      (source: 'package:flutter/src/foundation/change_notifier.dart', target: 'dart:ui', show: {'VoidCallback'}, hide: null),
       (source: 'package:flutter/src/foundation/consolidate_response.dart', target: 'dart:io', show: {'HttpClientResponse'}, hide: null),
       (source: 'package:flutter/src/foundation/consolidate_response.dart', target: 'dart:typed_data', show: {'Uint8List'}, hide: null),
       (source: 'package:flutter/src/foundation/debug.dart', target: 'dart:ui', show: {'Brightness'}, hide: null),
       (source: 'package:flutter/src/foundation/debug.dart', target: 'package:flutter/src/foundation/print.dart', show: {'DebugPrintCallback'}, hide: null),
       (source: 'package:flutter/src/foundation/error_dumper.dart', target: 'package:flutter/src/foundation/_error_dumper_io.dart', show: null, hide: null),
       (source: 'package:flutter/src/foundation/serialization.dart', target: 'dart:typed_data', show: {'ByteData', 'Endian', 'Float32List', 'Float64List', 'Int32List', 'Int64List', 'Uint8List'}, hide: null),
-      (source: 'package:flutter/foundation.dart', target: 'package:meta/meta.dart', show: {'awaitNotRequired', 'factory', 'immutable', 'internal', 'mustBeConst', 'mustCallSuper', 'nonVirtual', 'optionalTypeArgs', 'protected', 'required', 'visibleForOverriding', 'visibleForTesting'}, hide: null),
+      (source: 'package:flutter/foundation.dart', target: 'dart:ui', show: {'VoidCallback'}, hide: null),
+      (source: 'package:flutter/foundation.dart', target: 'package:listen/listen.dart', show: {'ChangeNotifier', 'Listenable', 'ValueListenable', 'ValueNotifier'}, hide: null),
+      (source: 'package:flutter/foundation.dart', target: 'package:meta/meta.dart', show: {'RecordUse', 'awaitNotRequired', 'factory', 'immutable', 'internal', 'mustBeConst', 'mustCallSuper', 'nonVirtual', 'optionalTypeArgs', 'protected', 'required', 'visibleForOverriding', 'visibleForTesting'}, hide: null),
       (source: 'package:flutter/foundation.dart', target: 'package:flutter/src/foundation/annotations.dart', show: null, hide: null),
       (source: 'package:flutter/foundation.dart', target: 'package:flutter/src/foundation/assertions.dart', show: null, hide: null),
       (source: 'package:flutter/foundation.dart', target: 'package:flutter/src/foundation/basic_types.dart', show: null, hide: null),
       (source: 'package:flutter/foundation.dart', target: 'package:flutter/src/foundation/binding.dart', show: null, hide: null),
       (source: 'package:flutter/foundation.dart', target: 'package:flutter/src/foundation/bitfield.dart', show: null, hide: null),
       (source: 'package:flutter/foundation.dart', target: 'package:flutter/src/foundation/capabilities.dart', show: null, hide: null),
-      (source: 'package:flutter/foundation.dart', target: 'package:flutter/src/foundation/change_notifier.dart', show: null, hide: null),
       (source: 'package:flutter/foundation.dart', target: 'package:flutter/src/foundation/collections.dart', show: null, hide: null),
       (source: 'package:flutter/foundation.dart', target: 'package:flutter/src/foundation/consolidate_response.dart', show: null, hide: null),
       (source: 'package:flutter/foundation.dart', target: 'package:flutter/src/foundation/constants.dart', show: null, hide: null),
@@ -1674,6 +1697,7 @@ class FlutterCupertinoBridge {
       (source: 'package:flutter/rendering.dart', target: 'package:flutter/src/rendering/service_extensions.dart', show: null, hide: null),
       (source: 'package:flutter/rendering.dart', target: 'package:flutter/src/rendering/shifted_box.dart', show: null, hide: null),
       (source: 'package:flutter/rendering.dart', target: 'package:flutter/src/rendering/sliver.dart', show: null, hide: null),
+      (source: 'package:flutter/rendering.dart', target: 'package:flutter/src/rendering/sliver_clip.dart', show: null, hide: null),
       (source: 'package:flutter/rendering.dart', target: 'package:flutter/src/rendering/sliver_fill.dart', show: null, hide: null),
       (source: 'package:flutter/rendering.dart', target: 'package:flutter/src/rendering/sliver_fixed_extent_list.dart', show: null, hide: null),
       (source: 'package:flutter/rendering.dart', target: 'package:flutter/src/rendering/sliver_grid.dart', show: null, hide: null),
@@ -1719,13 +1743,14 @@ class FlutterCupertinoBridge {
       (source: 'package:flutter/src/widgets/scroll_position.dart', target: 'package:flutter/src/widgets/scroll_activity.dart', show: {'ScrollHoldController'}, hide: null),
       (source: 'package:flutter/src/widgets/scrollable.dart', target: 'package:flutter/physics.dart', show: {'Tolerance'}, hide: null),
       (source: 'package:flutter/src/widgets/scrollable_helpers.dart', target: 'package:flutter/physics.dart', show: {'Tolerance'}, hide: null),
+      (source: 'package:flutter/src/widgets/sliver_clip.dart', target: 'package:flutter/rendering.dart', show: {'ClipOverlapBehavior'}, hide: null),
       (source: 'package:flutter/src/widgets/table.dart', target: 'package:flutter/rendering.dart', show: {'FixedColumnWidth', 'FlexColumnWidth', 'FractionColumnWidth', 'IntrinsicColumnWidth', 'MaxColumnWidth', 'MinColumnWidth', 'TableBorder', 'TableCellVerticalAlignment', 'TableColumnWidth'}, hide: null),
       (source: 'package:flutter/src/widgets/text_selection.dart', target: 'package:flutter/rendering.dart', show: {'TextSelectionPoint'}, hide: null),
       (source: 'package:flutter/src/widgets/text_selection.dart', target: 'package:flutter/services.dart', show: {'TextSelectionDelegate'}, hide: null),
       (source: 'package:flutter/src/widgets/ticker_provider.dart', target: 'package:flutter/scheduler.dart', show: {'TickerProvider'}, hide: null),
       (source: 'package:flutter/src/widgets/transitions.dart', target: 'package:flutter/rendering.dart', show: {'RelativeRect'}, hide: null),
       (source: 'package:flutter/src/widgets/two_dimensional_viewport.dart', target: 'package:flutter/rendering.dart', show: {'AxisDirection'}, hide: null),
-      (source: 'package:flutter/src/widgets/viewport.dart', target: 'package:flutter/rendering.dart', show: {'AxisDirection', 'GrowthDirection', 'SliverPaintOrder'}, hide: null),
+      (source: 'package:flutter/src/widgets/viewport.dart', target: 'package:flutter/rendering.dart', show: {'AxisDirection', 'GrowthDirection', 'ScrollCacheExtent', 'SliverPaintOrder'}, hide: null),
       (source: 'package:flutter/widgets.dart', target: 'package:characters/characters.dart', show: null, hide: null),
       (source: 'package:flutter/widgets.dart', target: 'package:vector_math/vector_math_64.dart', show: {'Matrix4'}, hide: null),
       (source: 'package:flutter/widgets.dart', target: 'package:flutter/foundation.dart', show: {'Brightness', 'UniqueKey'}, hide: null),
@@ -1860,6 +1885,7 @@ class FlutterCupertinoBridge {
       (source: 'package:flutter/widgets.dart', target: 'package:flutter/src/widgets/single_child_scroll_view.dart', show: null, hide: null),
       (source: 'package:flutter/widgets.dart', target: 'package:flutter/src/widgets/size_changed_layout_notifier.dart', show: null, hide: null),
       (source: 'package:flutter/widgets.dart', target: 'package:flutter/src/widgets/sliver.dart', show: null, hide: null),
+      (source: 'package:flutter/widgets.dart', target: 'package:flutter/src/widgets/sliver_clip.dart', show: null, hide: null),
       (source: 'package:flutter/widgets.dart', target: 'package:flutter/src/widgets/sliver_fill.dart', show: null, hide: null),
       (source: 'package:flutter/widgets.dart', target: 'package:flutter/src/widgets/sliver_floating_header.dart', show: null, hide: null),
       (source: 'package:flutter/widgets.dart', target: 'package:flutter/src/widgets/sliver_layout_builder.dart', show: null, hide: null),
@@ -2118,77 +2144,77 @@ class FlutterCupertinoBridge {
     }
     if (include == null || include('package:flutter/src/widgets/debug.dart')) {
     try {
-      interpreter.registerGlobalVariable('debugPrintRebuildDirtyWidgets', $flutter_111.debugPrintRebuildDirtyWidgets, importPath, sourceUri: 'package:flutter/src/widgets/debug.dart');
+      interpreter.registerGlobalVariable('debugPrintRebuildDirtyWidgets', $flutter_110.debugPrintRebuildDirtyWidgets, importPath, sourceUri: 'package:flutter/src/widgets/debug.dart');
     } catch (e) {
       errors.add('Failed to register variable "debugPrintRebuildDirtyWidgets": $e');
     }
     }
     if (include == null || include('package:flutter/src/widgets/debug.dart')) {
     try {
-      interpreter.registerGlobalVariable('debugOnRebuildDirtyWidget', $flutter_111.debugOnRebuildDirtyWidget, importPath, sourceUri: 'package:flutter/src/widgets/debug.dart');
+      interpreter.registerGlobalVariable('debugOnRebuildDirtyWidget', $flutter_110.debugOnRebuildDirtyWidget, importPath, sourceUri: 'package:flutter/src/widgets/debug.dart');
     } catch (e) {
       errors.add('Failed to register variable "debugOnRebuildDirtyWidget": $e');
     }
     }
     if (include == null || include('package:flutter/src/widgets/debug.dart')) {
     try {
-      interpreter.registerGlobalVariable('debugPrintBuildScope', $flutter_111.debugPrintBuildScope, importPath, sourceUri: 'package:flutter/src/widgets/debug.dart');
+      interpreter.registerGlobalVariable('debugPrintBuildScope', $flutter_110.debugPrintBuildScope, importPath, sourceUri: 'package:flutter/src/widgets/debug.dart');
     } catch (e) {
       errors.add('Failed to register variable "debugPrintBuildScope": $e');
     }
     }
     if (include == null || include('package:flutter/src/widgets/debug.dart')) {
     try {
-      interpreter.registerGlobalVariable('debugPrintScheduleBuildForStacks', $flutter_111.debugPrintScheduleBuildForStacks, importPath, sourceUri: 'package:flutter/src/widgets/debug.dart');
+      interpreter.registerGlobalVariable('debugPrintScheduleBuildForStacks', $flutter_110.debugPrintScheduleBuildForStacks, importPath, sourceUri: 'package:flutter/src/widgets/debug.dart');
     } catch (e) {
       errors.add('Failed to register variable "debugPrintScheduleBuildForStacks": $e');
     }
     }
     if (include == null || include('package:flutter/src/widgets/debug.dart')) {
     try {
-      interpreter.registerGlobalVariable('debugPrintGlobalKeyedWidgetLifecycle', $flutter_111.debugPrintGlobalKeyedWidgetLifecycle, importPath, sourceUri: 'package:flutter/src/widgets/debug.dart');
+      interpreter.registerGlobalVariable('debugPrintGlobalKeyedWidgetLifecycle', $flutter_110.debugPrintGlobalKeyedWidgetLifecycle, importPath, sourceUri: 'package:flutter/src/widgets/debug.dart');
     } catch (e) {
       errors.add('Failed to register variable "debugPrintGlobalKeyedWidgetLifecycle": $e');
     }
     }
     if (include == null || include('package:flutter/src/widgets/debug.dart')) {
     try {
-      interpreter.registerGlobalVariable('debugProfileBuildsEnabled', $flutter_111.debugProfileBuildsEnabled, importPath, sourceUri: 'package:flutter/src/widgets/debug.dart');
+      interpreter.registerGlobalVariable('debugProfileBuildsEnabled', $flutter_110.debugProfileBuildsEnabled, importPath, sourceUri: 'package:flutter/src/widgets/debug.dart');
     } catch (e) {
       errors.add('Failed to register variable "debugProfileBuildsEnabled": $e');
     }
     }
     if (include == null || include('package:flutter/src/widgets/debug.dart')) {
     try {
-      interpreter.registerGlobalVariable('debugProfileBuildsEnabledUserWidgets', $flutter_111.debugProfileBuildsEnabledUserWidgets, importPath, sourceUri: 'package:flutter/src/widgets/debug.dart');
+      interpreter.registerGlobalVariable('debugProfileBuildsEnabledUserWidgets', $flutter_110.debugProfileBuildsEnabledUserWidgets, importPath, sourceUri: 'package:flutter/src/widgets/debug.dart');
     } catch (e) {
       errors.add('Failed to register variable "debugProfileBuildsEnabledUserWidgets": $e');
     }
     }
     if (include == null || include('package:flutter/src/widgets/debug.dart')) {
     try {
-      interpreter.registerGlobalVariable('debugEnhanceBuildTimelineArguments', $flutter_111.debugEnhanceBuildTimelineArguments, importPath, sourceUri: 'package:flutter/src/widgets/debug.dart');
+      interpreter.registerGlobalVariable('debugEnhanceBuildTimelineArguments', $flutter_110.debugEnhanceBuildTimelineArguments, importPath, sourceUri: 'package:flutter/src/widgets/debug.dart');
     } catch (e) {
       errors.add('Failed to register variable "debugEnhanceBuildTimelineArguments": $e');
     }
     }
     if (include == null || include('package:flutter/src/widgets/debug.dart')) {
     try {
-      interpreter.registerGlobalVariable('debugHighlightDeprecatedWidgets', $flutter_111.debugHighlightDeprecatedWidgets, importPath, sourceUri: 'package:flutter/src/widgets/debug.dart');
+      interpreter.registerGlobalVariable('debugHighlightDeprecatedWidgets', $flutter_110.debugHighlightDeprecatedWidgets, importPath, sourceUri: 'package:flutter/src/widgets/debug.dart');
     } catch (e) {
       errors.add('Failed to register variable "debugHighlightDeprecatedWidgets": $e');
     }
     }
     if (include == null || include('package:flutter/src/widgets/debug.dart')) {
     try {
-      interpreter.registerGlobalVariable('debugPaintFocusBoxes', $flutter_111.debugPaintFocusBoxes, importPath, sourceUri: 'package:flutter/src/widgets/debug.dart');
+      interpreter.registerGlobalVariable('debugPaintFocusBoxes', $flutter_110.debugPaintFocusBoxes, importPath, sourceUri: 'package:flutter/src/widgets/debug.dart');
     } catch (e) {
       errors.add('Failed to register variable "debugPaintFocusBoxes": $e');
     }
     }
     if (include == null || include('package:flutter/src/widgets/editable_text.dart')) {
     try {
-      interpreter.registerGlobalVariable('kDefaultContentInsertionMimeTypes', $flutter_117.kDefaultContentInsertionMimeTypes, importPath, sourceUri: 'package:flutter/src/widgets/editable_text.dart');
+      interpreter.registerGlobalVariable('kDefaultContentInsertionMimeTypes', $flutter_116.kDefaultContentInsertionMimeTypes, importPath, sourceUri: 'package:flutter/src/widgets/editable_text.dart');
     } catch (e) {
       errors.add('Failed to register variable "kDefaultContentInsertionMimeTypes": $e');
     }
@@ -2252,8 +2278,8 @@ class FlutterCupertinoBridge {
         final name = D4.getRequiredArg<String>(positional, 0, 'name', 'createCupertinoColorProperty');
         final value = D4.getRequiredArg<Color?>(positional, 1, 'value', 'createCupertinoColorProperty');
         final showName = D4.getNamedArgWithDefault<bool>(named, 'showName', true);
-        final style = D4.getNamedArgWithDefault<$flutter_58.DiagnosticsTreeStyle>(named, 'style', $flutter_58.DiagnosticsTreeStyle.singleLine);
-        final level = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'level', $flutter_58.DiagnosticLevel.info);
+        final style = D4.getNamedArgWithDefault<$flutter_57.DiagnosticsTreeStyle>(named, 'style', $flutter_57.DiagnosticsTreeStyle.singleLine);
+        final level = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'level', $flutter_57.DiagnosticLevel.info);
         if (!named.containsKey('defaultValue')) {
           return $flutter_10.createCupertinoColorProperty(name, value, showName: showName, style: style, level: level);
         }
@@ -2332,27 +2358,27 @@ class FlutterCupertinoBridge {
           throw ArgumentError('basicLocaleListResolution: Missing required argument "supportedLocales" at position 1');
         }
         final supportedLocales = D4.coerceList<Locale>(positional[1], 'supportedLocales');
-        return $flutter_101.basicLocaleListResolution(preferredLocales, supportedLocales);
+        return $flutter_100.basicLocaleListResolution(preferredLocales, supportedLocales);
       },
       'getAxisDirectionFromAxisReverseAndDirectionality': (visitor, positional, named, typeArgs) {
         D4.requireMinArgs(positional, 3, 'getAxisDirectionFromAxisReverseAndDirectionality');
         final context = D4.getRequiredArg<$flutter_122.BuildContext>(positional, 0, 'context', 'getAxisDirectionFromAxisReverseAndDirectionality');
-        final axis = D4.getRequiredArg<$flutter_68.Axis>(positional, 1, 'axis', 'getAxisDirectionFromAxisReverseAndDirectionality');
+        final axis = D4.getRequiredArg<$flutter_67.Axis>(positional, 1, 'axis', 'getAxisDirectionFromAxisReverseAndDirectionality');
         final reverse = D4.getRequiredArg<bool>(positional, 2, 'reverse', 'getAxisDirectionFromAxisReverseAndDirectionality');
-        return $flutter_106.getAxisDirectionFromAxisReverseAndDirectionality(context, axis, reverse);
+        return $flutter_105.getAxisDirectionFromAxisReverseAndDirectionality(context, axis, reverse);
       },
       'runApp': (visitor, positional, named, typeArgs) {
         D4.requireMinArgs(positional, 1, 'runApp');
         final app = D4.getRequiredArg<$flutter_122.Widget>(positional, 0, 'app', 'runApp');
-        return $flutter_107.runApp(app);
+        return $flutter_106.runApp(app);
       },
       'runWidget': (visitor, positional, named, typeArgs) {
         D4.requireMinArgs(positional, 1, 'runWidget');
         final app = D4.getRequiredArg<$flutter_122.Widget>(positional, 0, 'app', 'runWidget');
-        return $flutter_107.runWidget(app);
+        return $flutter_106.runWidget(app);
       },
       'debugDumpApp': (visitor, positional, named, typeArgs) {
-        return $flutter_107.debugDumpApp();
+        return $flutter_106.debugDumpApp();
       },
       'debugChildrenHaveDuplicateKeys': (visitor, positional, named, typeArgs) {
         D4.requireMinArgs(positional, 2, 'debugChildrenHaveDuplicateKeys');
@@ -2362,7 +2388,7 @@ class FlutterCupertinoBridge {
         }
         final children = D4.coerceList<$flutter_122.Widget>(positional[1], 'children');
         final message = D4.getOptionalNamedArg<String?>(named, 'message');
-        return $flutter_111.debugChildrenHaveDuplicateKeys(parent, children, message: message);
+        return $flutter_110.debugChildrenHaveDuplicateKeys(parent, children, message: message);
       },
       'debugItemsHaveDuplicateKeys': (visitor, positional, named, typeArgs) {
         D4.requireMinArgs(positional, 1, 'debugItemsHaveDuplicateKeys');
@@ -2370,17 +2396,17 @@ class FlutterCupertinoBridge {
           throw ArgumentError('debugItemsHaveDuplicateKeys: Missing required argument "items" at position 0');
         }
         final items = D4.coerceList<$flutter_122.Widget>(positional[0], 'items');
-        return $flutter_111.debugItemsHaveDuplicateKeys(items);
+        return $flutter_110.debugItemsHaveDuplicateKeys(items);
       },
       'debugCheckHasTable': (visitor, positional, named, typeArgs) {
         D4.requireMinArgs(positional, 1, 'debugCheckHasTable');
         final context = D4.getRequiredArg<$flutter_122.BuildContext>(positional, 0, 'context', 'debugCheckHasTable');
-        return $flutter_111.debugCheckHasTable(context);
+        return $flutter_110.debugCheckHasTable(context);
       },
       'debugCheckHasMediaQuery': (visitor, positional, named, typeArgs) {
         D4.requireMinArgs(positional, 1, 'debugCheckHasMediaQuery');
         final context = D4.getRequiredArg<$flutter_122.BuildContext>(positional, 0, 'context', 'debugCheckHasMediaQuery');
-        return $flutter_111.debugCheckHasMediaQuery(context);
+        return $flutter_110.debugCheckHasMediaQuery(context);
       },
       'debugCheckHasDirectionality': (visitor, positional, named, typeArgs) {
         D4.requireMinArgs(positional, 1, 'debugCheckHasDirectionality');
@@ -2388,33 +2414,33 @@ class FlutterCupertinoBridge {
         final why = D4.getOptionalNamedArg<String?>(named, 'why');
         final hint = D4.getOptionalNamedArg<String?>(named, 'hint');
         final alternative = D4.getOptionalNamedArg<String?>(named, 'alternative');
-        return $flutter_111.debugCheckHasDirectionality(context, why: why, hint: hint, alternative: alternative);
+        return $flutter_110.debugCheckHasDirectionality(context, why: why, hint: hint, alternative: alternative);
       },
       'debugWidgetBuilderValue': (visitor, positional, named, typeArgs) {
         D4.requireMinArgs(positional, 2, 'debugWidgetBuilderValue');
         final widget = D4.getRequiredArg<$flutter_122.Widget>(positional, 0, 'widget', 'debugWidgetBuilderValue');
         final built = D4.getRequiredArg<$flutter_122.Widget?>(positional, 1, 'built', 'debugWidgetBuilderValue');
-        return $flutter_111.debugWidgetBuilderValue(widget, built);
+        return $flutter_110.debugWidgetBuilderValue(widget, built);
       },
       'debugCheckHasWidgetsLocalizations': (visitor, positional, named, typeArgs) {
         D4.requireMinArgs(positional, 1, 'debugCheckHasWidgetsLocalizations');
         final context = D4.getRequiredArg<$flutter_122.BuildContext>(positional, 0, 'context', 'debugCheckHasWidgetsLocalizations');
-        return $flutter_111.debugCheckHasWidgetsLocalizations(context);
+        return $flutter_110.debugCheckHasWidgetsLocalizations(context);
       },
       'debugCheckHasOverlay': (visitor, positional, named, typeArgs) {
         D4.requireMinArgs(positional, 1, 'debugCheckHasOverlay');
         final context = D4.getRequiredArg<$flutter_122.BuildContext>(positional, 0, 'context', 'debugCheckHasOverlay');
-        return $flutter_111.debugCheckHasOverlay(context);
+        return $flutter_110.debugCheckHasOverlay(context);
       },
       'debugAssertAllWidgetVarsUnset': (visitor, positional, named, typeArgs) {
         D4.requireMinArgs(positional, 1, 'debugAssertAllWidgetVarsUnset');
         final reason = D4.getRequiredArg<String>(positional, 0, 'reason', 'debugAssertAllWidgetVarsUnset');
-        return $flutter_111.debugAssertAllWidgetVarsUnset(reason);
+        return $flutter_110.debugAssertAllWidgetVarsUnset(reason);
       },
       'intentForMacOSSelector': (visitor, positional, named, typeArgs) {
         D4.requireMinArgs(positional, 1, 'intentForMacOSSelector');
         final selectorName = D4.getRequiredArg<String>(positional, 0, 'selectorName', 'intentForMacOSSelector');
-        return $flutter_112.intentForMacOSSelector(selectorName);
+        return $flutter_111.intentForMacOSSelector(selectorName);
       },
       'showRawDialog': (visitor, positional, named, typeArgs) {
         final context = D4.getRequiredNamedArg<$flutter_122.BuildContext>(named, 'context', 'showRawDialog');
@@ -2428,21 +2454,21 @@ class FlutterCupertinoBridge {
         final useRootNavigator = D4.getNamedArgWithDefault<bool>(named, 'useRootNavigator', true);
         final routeSettings = D4.getOptionalNamedArg<$flutter_133.RouteSettings?>(named, 'routeSettings');
         final fullscreenDialog = D4.getNamedArgWithDefault<bool>(named, 'fullscreenDialog', false);
-        return $flutter_113.showRawDialog<dynamic>(context: context, builder: builder, routeBuilder: routeBuilder, useRootNavigator: useRootNavigator, routeSettings: routeSettings, fullscreenDialog: fullscreenDialog);
+        return $flutter_112.showRawDialog<dynamic>(context: context, builder: builder, routeBuilder: routeBuilder, useRootNavigator: useRootNavigator, routeSettings: routeSettings, fullscreenDialog: fullscreenDialog);
       },
       'childDragAnchorStrategy': (visitor, positional, named, typeArgs) {
         D4.requireMinArgs(positional, 3, 'childDragAnchorStrategy');
-        final draggable = D4.getRequiredArg<$flutter_115.Draggable<Object>>(positional, 0, 'draggable', 'childDragAnchorStrategy');
+        final draggable = D4.getRequiredArg<$flutter_114.Draggable<Object>>(positional, 0, 'draggable', 'childDragAnchorStrategy');
         final context = D4.getRequiredArg<$flutter_122.BuildContext>(positional, 1, 'context', 'childDragAnchorStrategy');
         final position = D4.getRequiredArg<Offset>(positional, 2, 'position', 'childDragAnchorStrategy');
-        return $flutter_115.childDragAnchorStrategy(draggable, context, position);
+        return $flutter_114.childDragAnchorStrategy(draggable, context, position);
       },
       'pointerDragAnchorStrategy': (visitor, positional, named, typeArgs) {
         D4.requireMinArgs(positional, 3, 'pointerDragAnchorStrategy');
-        final draggable = D4.getRequiredArg<$flutter_115.Draggable<Object>>(positional, 0, 'draggable', 'pointerDragAnchorStrategy');
+        final draggable = D4.getRequiredArg<$flutter_114.Draggable<Object>>(positional, 0, 'draggable', 'pointerDragAnchorStrategy');
         final context = D4.getRequiredArg<$flutter_122.BuildContext>(positional, 1, 'context', 'pointerDragAnchorStrategy');
         final position = D4.getRequiredArg<Offset>(positional, 2, 'position', 'pointerDragAnchorStrategy');
-        return $flutter_115.pointerDragAnchorStrategy(draggable, context, position);
+        return $flutter_114.pointerDragAnchorStrategy(draggable, context, position);
       },
       'combineKeyEventResults': (visitor, positional, named, typeArgs) {
         D4.requireMinArgs(positional, 1, 'combineKeyEventResults');
@@ -2466,7 +2492,7 @@ class FlutterCupertinoBridge {
       },
       'precacheImage': (visitor, positional, named, typeArgs) {
         D4.requireMinArgs(positional, 2, 'precacheImage');
-        final provider = D4.getRequiredArg<$flutter_76.ImageProvider<Object>>(positional, 0, 'provider', 'precacheImage');
+        final provider = D4.getRequiredArg<$flutter_75.ImageProvider<Object>>(positional, 0, 'provider', 'precacheImage');
         final context = D4.getRequiredArg<$flutter_122.BuildContext>(positional, 1, 'context', 'precacheImage');
         final size = D4.getOptionalNamedArg<Size?>(named, 'size');
         final onErrorRaw = named['onError'];
@@ -2486,12 +2512,14 @@ class FlutterCupertinoBridge {
         final transitionDuration = D4.getNamedArgWithDefault<Duration>(named, 'transitionDuration', const Duration(milliseconds: 200));
         final transitionBuilderRaw = named['transitionBuilder'];
         final transitionBuilder = transitionBuilderRaw == null ? null : (($flutter_122.BuildContext p0, $flutter_1.Animation<double> p1, $flutter_1.Animation<double> p2, $flutter_122.Widget p3) { return D4.extractBridgedArg<$flutter_122.Widget>(D4.callInterpreterCallback(visitor!, transitionBuilderRaw, [p0, p1, p2, p3]), 'callback', visitor) as $flutter_122.Widget; }) as $flutter_122.Widget Function($flutter_122.BuildContext, $flutter_1.Animation<double>, $flutter_1.Animation<double>, $flutter_122.Widget);
+        final barrierBuilderRaw = named['barrierBuilder'];
+        final barrierBuilder = barrierBuilderRaw == null ? null : (($flutter_122.BuildContext p0, $flutter_145.RouteBarrierDetails p1, $flutter_122.Widget p2) { return D4.extractBridgedArg<$flutter_122.Widget>(D4.callInterpreterCallback(visitor!, barrierBuilderRaw, [p0, p1, p2]), 'callback', visitor) as $flutter_122.Widget; }) as $flutter_122.Widget Function($flutter_122.BuildContext, $flutter_145.RouteBarrierDetails, $flutter_122.Widget);
         final useRootNavigator = D4.getNamedArgWithDefault<bool>(named, 'useRootNavigator', true);
         final fullscreenDialog = D4.getNamedArgWithDefault<bool>(named, 'fullscreenDialog', false);
         final routeSettings = D4.getOptionalNamedArg<$flutter_133.RouteSettings?>(named, 'routeSettings');
         final anchorPoint = D4.getOptionalNamedArg<Offset?>(named, 'anchorPoint');
         final requestFocus = D4.getOptionalNamedArg<bool?>(named, 'requestFocus');
-        return $flutter_145.showGeneralDialog(context: context, pageBuilder: pageBuilder, barrierDismissible: barrierDismissible, barrierLabel: barrierLabel, barrierColor: barrierColor, transitionDuration: transitionDuration, transitionBuilder: transitionBuilder, useRootNavigator: useRootNavigator, fullscreenDialog: fullscreenDialog, routeSettings: routeSettings, anchorPoint: anchorPoint, requestFocus: requestFocus);
+        return $flutter_145.showGeneralDialog(context: context, pageBuilder: pageBuilder, barrierDismissible: barrierDismissible, barrierLabel: barrierLabel, barrierColor: barrierColor, transitionDuration: transitionDuration, transitionBuilder: transitionBuilder, barrierBuilder: barrierBuilder, useRootNavigator: useRootNavigator, fullscreenDialog: fullscreenDialog, routeSettings: routeSettings, anchorPoint: anchorPoint, requestFocus: requestFocus);
       },
       'defaultScrollNotificationPredicate': (visitor, positional, named, typeArgs) {
         D4.requireMinArgs(positional, 1, 'defaultScrollNotificationPredicate');
@@ -2500,11 +2528,11 @@ class FlutterCupertinoBridge {
       },
       'buildTextSpanWithSpellCheckSuggestions': (visitor, positional, named, typeArgs) {
         D4.requireMinArgs(positional, 5, 'buildTextSpanWithSpellCheckSuggestions');
-        final value = D4.getRequiredArg<$flutter_97.TextEditingValue>(positional, 0, 'value', 'buildTextSpanWithSpellCheckSuggestions');
+        final value = D4.getRequiredArg<$flutter_96.TextEditingValue>(positional, 0, 'value', 'buildTextSpanWithSpellCheckSuggestions');
         final composingWithinCurrentTextRange = D4.getRequiredArg<bool>(positional, 1, 'composingWithinCurrentTextRange', 'buildTextSpanWithSpellCheckSuggestions');
-        final style = D4.getRequiredArg<$flutter_83.TextStyle?>(positional, 2, 'style', 'buildTextSpanWithSpellCheckSuggestions');
-        final misspelledTextStyle = D4.getRequiredArg<$flutter_83.TextStyle>(positional, 3, 'misspelledTextStyle', 'buildTextSpanWithSpellCheckSuggestions');
-        final spellCheckResults = D4.getRequiredArg<$flutter_94.SpellCheckResults>(positional, 4, 'spellCheckResults', 'buildTextSpanWithSpellCheckSuggestions');
+        final style = D4.getRequiredArg<$flutter_82.TextStyle?>(positional, 2, 'style', 'buildTextSpanWithSpellCheckSuggestions');
+        final misspelledTextStyle = D4.getRequiredArg<$flutter_82.TextStyle>(positional, 3, 'misspelledTextStyle', 'buildTextSpanWithSpellCheckSuggestions');
+        final spellCheckResults = D4.getRequiredArg<$flutter_93.SpellCheckResults>(positional, 4, 'spellCheckResults', 'buildTextSpanWithSpellCheckSuggestions');
         return $flutter_160.buildTextSpanWithSpellCheckSuggestions(value, composingWithinCurrentTextRange, style, misspelledTextStyle, spellCheckResults);
       },
       'debugTransformDebugCreator': (visitor, positional, named, typeArgs) {
@@ -2512,7 +2540,7 @@ class FlutterCupertinoBridge {
         if (positional.isEmpty) {
           throw ArgumentError('debugTransformDebugCreator: Missing required argument "properties" at position 0');
         }
-        final properties = D4.coerceList<$flutter_58.DiagnosticsNode>(positional[0], 'properties');
+        final properties = D4.coerceList<$flutter_57.DiagnosticsNode>(positional[0], 'properties');
         return $flutter_167.debugTransformDebugCreator(properties);
       },
       'debugIsLocalCreationLocation': (visitor, positional, named, typeArgs) {
@@ -2602,7 +2630,7 @@ class FlutterCupertinoBridge {
       'debugDumpFocusTree': 'void debugDumpFocusTree()',
       'createLocalImageConfiguration': 'ImageConfiguration createLocalImageConfiguration(BuildContext context, {Size? size})',
       'precacheImage': 'Future<void> precacheImage(ImageProvider<Object> provider, BuildContext context, {Size? size, ImageErrorListener? onError})',
-      'showGeneralDialog': 'Future<T?> showGeneralDialog({required BuildContext context, required RoutePageBuilder pageBuilder, bool barrierDismissible = false, String? barrierLabel, Color barrierColor = const Color(0x80000000), Duration transitionDuration = const Duration(milliseconds: 200), RouteTransitionsBuilder? transitionBuilder, bool useRootNavigator = true, bool fullscreenDialog = false, RouteSettings? routeSettings, Offset? anchorPoint, bool? requestFocus})',
+      'showGeneralDialog': 'Future<T?> showGeneralDialog({required BuildContext context, required RoutePageBuilder pageBuilder, bool barrierDismissible = false, String? barrierLabel, Color barrierColor = const Color(0x80000000), Duration transitionDuration = const Duration(milliseconds: 200), RouteTransitionsBuilder? transitionBuilder, RouteBarrierBuilder? barrierBuilder, bool useRootNavigator = true, bool fullscreenDialog = false, RouteSettings? routeSettings, Offset? anchorPoint, bool? requestFocus})',
       'defaultScrollNotificationPredicate': 'bool defaultScrollNotificationPredicate(ScrollNotification notification)',
       'buildTextSpanWithSpellCheckSuggestions': 'TextSpan buildTextSpanWithSpellCheckSuggestions(TextEditingValue value, bool composingWithinCurrentTextRange, TextStyle? style, TextStyle misspelledTextStyle, SpellCheckResults spellCheckResults)',
       'debugTransformDebugCreator': 'Iterable<DiagnosticsNode> debugTransformDebugCreator(Iterable<DiagnosticsNode> properties)',
@@ -2692,6 +2720,7 @@ class FlutterCupertinoBridge {
       'package:flutter/src/widgets/dismissible.dart',
       'package:flutter/src/widgets/drag_target.dart',
       'package:flutter/src/widgets/editable_text.dart',
+      'package:flutter/src/widgets/fade_in_image.dart',
       'package:flutter/src/widgets/focus_manager.dart',
       'package:flutter/src/widgets/focus_traversal.dart',
       'package:flutter/src/widgets/form.dart',
@@ -2774,6 +2803,7 @@ class FlutterCupertinoBridge {
     'BannerLocation',
     'ContextMenuButtonType',
     'DismissDirection',
+    'FadeInImageTransition',
     'KeyEventResult',
     'UnfocusDisposition',
     'FocusHighlightMode',
@@ -2803,6 +2833,7 @@ class FlutterCupertinoBridge {
     'SelectableRegionSelectionStatus',
     'WidgetsServiceExtensions',
     'WidgetInspectorServiceExtensions',
+    'AccessibilityServiceExtensions',
     'LockState',
     'FloatingHeaderSnapMode',
     'SnapshotMode',
@@ -2827,7 +2858,7 @@ BridgedClass _createCupertinoActivityIndicatorBridge() {
     hierarchyDepth: 4,
     constructors: {
       '': (visitor, positional, named) {
-        final key = D4.getOptionalNamedArg<$flutter_59.Key?>(named, 'key');
+        final key = D4.getOptionalNamedArg<$flutter_58.Key?>(named, 'key');
         final color = D4.getOptionalNamedArg<Color?>(named, 'color');
         final animating = D4.getNamedArgWithDefault<bool>(named, 'animating', true);
         if (!named.containsKey('radius')) {
@@ -2840,7 +2871,7 @@ BridgedClass _createCupertinoActivityIndicatorBridge() {
         throw StateError('Unreachable: all named parameter combinations should be covered');
       },
       'partiallyRevealed': (visitor, positional, named) {
-        final key = D4.getOptionalNamedArg<$flutter_59.Key?>(named, 'key');
+        final key = D4.getOptionalNamedArg<$flutter_58.Key?>(named, 'key');
         final color = D4.getOptionalNamedArg<Color?>(named, 'color');
         final progress = D4.getNamedArgWithDefault<double>(named, 'progress', 1.0);
         if (!named.containsKey('radius')) {
@@ -2873,28 +2904,28 @@ BridgedClass _createCupertinoActivityIndicatorBridge() {
       'debugFillProperties': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_4.CupertinoActivityIndicator>(target, 'CupertinoActivityIndicator');
         D4.requireMinArgs(positional, 1, 'debugFillProperties');
-        final properties = D4.getRequiredArg<$flutter_58.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
+        final properties = D4.getRequiredArg<$flutter_57.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
         (t as dynamic).debugFillProperties(properties);
         return null;
       },
       'toStringShallow': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_4.CupertinoActivityIndicator>(target, 'CupertinoActivityIndicator');
         final joiner = D4.getNamedArgWithDefault<String>(named, 'joiner', ', ');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.debug);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.debug);
         return t.toStringShallow(joiner: joiner, minLevel: minLevel);
       },
       'toStringDeep': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_4.CupertinoActivityIndicator>(target, 'CupertinoActivityIndicator');
         final prefixLineOne = D4.getNamedArgWithDefault<String>(named, 'prefixLineOne', '');
         final prefixOtherLines = D4.getOptionalNamedArg<String?>(named, 'prefixOtherLines');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.debug);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.debug);
         final wrapWidth = D4.getNamedArgWithDefault<int>(named, 'wrapWidth', 65);
         return t.toStringDeep(prefixLineOne: prefixLineOne, prefixOtherLines: prefixOtherLines, minLevel: minLevel, wrapWidth: wrapWidth);
       },
       'toDiagnosticsNode': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_4.CupertinoActivityIndicator>(target, 'CupertinoActivityIndicator');
         final name = D4.getOptionalNamedArg<String?>(named, 'name');
-        final style = D4.getOptionalNamedArg<$flutter_58.DiagnosticsTreeStyle?>(named, 'style');
+        final style = D4.getOptionalNamedArg<$flutter_57.DiagnosticsTreeStyle?>(named, 'style');
         return t.toDiagnosticsNode(name: name, style: style);
       },
       'debugDescribeChildren': (visitor, target, positional, named, typeArgs) {
@@ -2903,7 +2934,7 @@ BridgedClass _createCupertinoActivityIndicatorBridge() {
       },
       'toString': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_4.CupertinoActivityIndicator>(target, 'CupertinoActivityIndicator');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.info);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.info);
         return t.toString(minLevel: minLevel);
       },
       'createState': (visitor, target, positional, named, typeArgs) {
@@ -2956,7 +2987,7 @@ BridgedClass _createCupertinoLinearActivityIndicatorBridge() {
     hierarchyDepth: 4,
     constructors: {
       '': (visitor, positional, named) {
-        final key = D4.getOptionalNamedArg<$flutter_59.Key?>(named, 'key');
+        final key = D4.getOptionalNamedArg<$flutter_58.Key?>(named, 'key');
         final progress = D4.getRequiredNamedArg<double>(named, 'progress', 'CupertinoLinearActivityIndicator');
         final height = D4.getNamedArgWithDefault<double>(named, 'height', 4.5);
         final color = D4.getOptionalNamedArg<Color?>(named, 'color');
@@ -2982,28 +3013,28 @@ BridgedClass _createCupertinoLinearActivityIndicatorBridge() {
       'debugFillProperties': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_4.CupertinoLinearActivityIndicator>(target, 'CupertinoLinearActivityIndicator');
         D4.requireMinArgs(positional, 1, 'debugFillProperties');
-        final properties = D4.getRequiredArg<$flutter_58.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
+        final properties = D4.getRequiredArg<$flutter_57.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
         (t as dynamic).debugFillProperties(properties);
         return null;
       },
       'toStringShallow': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_4.CupertinoLinearActivityIndicator>(target, 'CupertinoLinearActivityIndicator');
         final joiner = D4.getNamedArgWithDefault<String>(named, 'joiner', ', ');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.debug);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.debug);
         return t.toStringShallow(joiner: joiner, minLevel: minLevel);
       },
       'toStringDeep': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_4.CupertinoLinearActivityIndicator>(target, 'CupertinoLinearActivityIndicator');
         final prefixLineOne = D4.getNamedArgWithDefault<String>(named, 'prefixLineOne', '');
         final prefixOtherLines = D4.getOptionalNamedArg<String?>(named, 'prefixOtherLines');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.debug);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.debug);
         final wrapWidth = D4.getNamedArgWithDefault<int>(named, 'wrapWidth', 65);
         return t.toStringDeep(prefixLineOne: prefixLineOne, prefixOtherLines: prefixOtherLines, minLevel: minLevel, wrapWidth: wrapWidth);
       },
       'toDiagnosticsNode': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_4.CupertinoLinearActivityIndicator>(target, 'CupertinoLinearActivityIndicator');
         final name = D4.getOptionalNamedArg<String?>(named, 'name');
-        final style = D4.getOptionalNamedArg<$flutter_58.DiagnosticsTreeStyle?>(named, 'style');
+        final style = D4.getOptionalNamedArg<$flutter_57.DiagnosticsTreeStyle?>(named, 'style');
         return t.toDiagnosticsNode(name: name, style: style);
       },
       'debugDescribeChildren': (visitor, target, positional, named, typeArgs) {
@@ -3012,7 +3043,7 @@ BridgedClass _createCupertinoLinearActivityIndicatorBridge() {
       },
       'toString': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_4.CupertinoLinearActivityIndicator>(target, 'CupertinoLinearActivityIndicator');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.info);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.info);
         return t.toString(minLevel: minLevel);
       },
       'build': (visitor, target, positional, named, typeArgs) {
@@ -3065,7 +3096,7 @@ BridgedClass _createCupertinoAdaptiveTextSelectionToolbarBridge() {
     hierarchyDepth: 4,
     constructors: {
       '': (visitor, positional, named) {
-        final key = D4.getOptionalNamedArg<$flutter_59.Key?>(named, 'key');
+        final key = D4.getOptionalNamedArg<$flutter_58.Key?>(named, 'key');
         if (!named.containsKey('children')) {
           throw ArgumentError('CupertinoAdaptiveTextSelectionToolbar: Missing required named argument "children"');
         }
@@ -3074,16 +3105,16 @@ BridgedClass _createCupertinoAdaptiveTextSelectionToolbarBridge() {
         return $flutter_5.CupertinoAdaptiveTextSelectionToolbar(key: key, children: children, anchors: anchors);
       },
       'buttonItems': (visitor, positional, named) {
-        final key = D4.getOptionalNamedArg<$flutter_59.Key?>(named, 'key');
+        final key = D4.getOptionalNamedArg<$flutter_58.Key?>(named, 'key');
         if (!named.containsKey('buttonItems')) {
           throw ArgumentError('CupertinoAdaptiveTextSelectionToolbar: Missing required named argument "buttonItems"');
         }
-        final buttonItems = D4.coerceListOrNull<$flutter_109.ContextMenuButtonItem>(named['buttonItems'], 'buttonItems');
+        final buttonItems = D4.coerceListOrNull<$flutter_108.ContextMenuButtonItem>(named['buttonItems'], 'buttonItems');
         final anchors = D4.getRequiredNamedArg<$flutter_164.TextSelectionToolbarAnchors>(named, 'anchors', 'CupertinoAdaptiveTextSelectionToolbar');
         return $flutter_5.CupertinoAdaptiveTextSelectionToolbar.buttonItems(key: key, buttonItems: buttonItems, anchors: anchors);
       },
       'editable': (visitor, positional, named) {
-        final key = D4.getOptionalNamedArg<$flutter_59.Key?>(named, 'key');
+        final key = D4.getOptionalNamedArg<$flutter_58.Key?>(named, 'key');
         final clipboardStatus = D4.getRequiredNamedArg<$flutter_163.ClipboardStatus>(named, 'clipboardStatus', 'CupertinoAdaptiveTextSelectionToolbar');
         if (!named.containsKey('onCopy')) {
           throw ArgumentError('CupertinoAdaptiveTextSelectionToolbar: Missing required named argument "onCopy"');
@@ -3121,12 +3152,12 @@ BridgedClass _createCupertinoAdaptiveTextSelectionToolbarBridge() {
         return $flutter_5.CupertinoAdaptiveTextSelectionToolbar.editable(key: key, clipboardStatus: clipboardStatus, onCopy: onCopyRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onCopyRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onCut: onCutRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onCutRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onPaste: onPasteRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onPasteRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onSelectAll: onSelectAllRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onSelectAllRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onLookUp: onLookUpRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onLookUpRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onSearchWeb: onSearchWebRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onSearchWebRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onShare: onShareRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onShareRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onLiveTextInput: onLiveTextInputRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onLiveTextInputRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, anchors: anchors);
       },
       'editableText': (visitor, positional, named) {
-        final key = D4.getOptionalNamedArg<$flutter_59.Key?>(named, 'key');
-        final editableTextState = D4.getRequiredNamedArg<$flutter_117.EditableTextState>(named, 'editableTextState', 'CupertinoAdaptiveTextSelectionToolbar');
+        final key = D4.getOptionalNamedArg<$flutter_58.Key?>(named, 'key');
+        final editableTextState = D4.getRequiredNamedArg<$flutter_116.EditableTextState>(named, 'editableTextState', 'CupertinoAdaptiveTextSelectionToolbar');
         return $flutter_5.CupertinoAdaptiveTextSelectionToolbar.editableText(key: key, editableTextState: editableTextState);
       },
       'selectable': (visitor, positional, named) {
-        final key = D4.getOptionalNamedArg<$flutter_59.Key?>(named, 'key');
+        final key = D4.getOptionalNamedArg<$flutter_58.Key?>(named, 'key');
         if (!named.containsKey('onCopy') || named['onCopy'] == null) {
           throw ArgumentError('CupertinoAdaptiveTextSelectionToolbar: Missing required named argument "onCopy"');
         }
@@ -3135,7 +3166,7 @@ BridgedClass _createCupertinoAdaptiveTextSelectionToolbarBridge() {
           throw ArgumentError('CupertinoAdaptiveTextSelectionToolbar: Missing required named argument "onSelectAll"');
         }
         final onSelectAllRaw = named['onSelectAll'];
-        final selectionGeometry = D4.getRequiredNamedArg<$flutter_88.SelectionGeometry>(named, 'selectionGeometry', 'CupertinoAdaptiveTextSelectionToolbar');
+        final selectionGeometry = D4.getRequiredNamedArg<$flutter_87.SelectionGeometry>(named, 'selectionGeometry', 'CupertinoAdaptiveTextSelectionToolbar');
         final anchors = D4.getRequiredNamedArg<$flutter_164.TextSelectionToolbarAnchors>(named, 'anchors', 'CupertinoAdaptiveTextSelectionToolbar');
         return $flutter_5.CupertinoAdaptiveTextSelectionToolbar.selectable(key: key, onCopy: () async { D4.callInterpreterCallback(visitor!, onCopyRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onSelectAll: () async { D4.callInterpreterCallback(visitor!, onSelectAllRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, selectionGeometry: selectionGeometry, anchors: anchors);
       },
@@ -3159,28 +3190,28 @@ BridgedClass _createCupertinoAdaptiveTextSelectionToolbarBridge() {
       'debugFillProperties': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_5.CupertinoAdaptiveTextSelectionToolbar>(target, 'CupertinoAdaptiveTextSelectionToolbar');
         D4.requireMinArgs(positional, 1, 'debugFillProperties');
-        final properties = D4.getRequiredArg<$flutter_58.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
+        final properties = D4.getRequiredArg<$flutter_57.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
         (t as dynamic).debugFillProperties(properties);
         return null;
       },
       'toStringShallow': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_5.CupertinoAdaptiveTextSelectionToolbar>(target, 'CupertinoAdaptiveTextSelectionToolbar');
         final joiner = D4.getNamedArgWithDefault<String>(named, 'joiner', ', ');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.debug);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.debug);
         return t.toStringShallow(joiner: joiner, minLevel: minLevel);
       },
       'toStringDeep': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_5.CupertinoAdaptiveTextSelectionToolbar>(target, 'CupertinoAdaptiveTextSelectionToolbar');
         final prefixLineOne = D4.getNamedArgWithDefault<String>(named, 'prefixLineOne', '');
         final prefixOtherLines = D4.getOptionalNamedArg<String?>(named, 'prefixOtherLines');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.debug);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.debug);
         final wrapWidth = D4.getNamedArgWithDefault<int>(named, 'wrapWidth', 65);
         return t.toStringDeep(prefixLineOne: prefixLineOne, prefixOtherLines: prefixOtherLines, minLevel: minLevel, wrapWidth: wrapWidth);
       },
       'toDiagnosticsNode': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_5.CupertinoAdaptiveTextSelectionToolbar>(target, 'CupertinoAdaptiveTextSelectionToolbar');
         final name = D4.getOptionalNamedArg<String?>(named, 'name');
-        final style = D4.getOptionalNamedArg<$flutter_58.DiagnosticsTreeStyle?>(named, 'style');
+        final style = D4.getOptionalNamedArg<$flutter_57.DiagnosticsTreeStyle?>(named, 'style');
         return t.toDiagnosticsNode(name: name, style: style);
       },
       'debugDescribeChildren': (visitor, target, positional, named, typeArgs) {
@@ -3189,7 +3220,7 @@ BridgedClass _createCupertinoAdaptiveTextSelectionToolbarBridge() {
       },
       'toString': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_5.CupertinoAdaptiveTextSelectionToolbar>(target, 'CupertinoAdaptiveTextSelectionToolbar');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.info);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.info);
         return t.toString(minLevel: minLevel);
       },
       'build': (visitor, target, positional, named, typeArgs) {
@@ -3213,7 +3244,7 @@ BridgedClass _createCupertinoAdaptiveTextSelectionToolbarBridge() {
         if (positional.length <= 1) {
           throw ArgumentError('getAdaptiveButtons: Missing required argument "buttonItems" at position 1');
         }
-        final buttonItems = D4.coerceList<$flutter_109.ContextMenuButtonItem>(positional[1], 'buttonItems');
+        final buttonItems = D4.coerceList<$flutter_108.ContextMenuButtonItem>(positional[1], 'buttonItems');
         return $flutter_5.CupertinoAdaptiveTextSelectionToolbar.getAdaptiveButtons(context, buttonItems);
       },
     },
@@ -3260,7 +3291,7 @@ BridgedClass _createCupertinoAppBridge() {
     hierarchyDepth: 4,
     constructors: {
       '': (visitor, positional, named) {
-        final key = D4.getOptionalNamedArg<$flutter_59.Key?>(named, 'key');
+        final key = D4.getOptionalNamedArg<$flutter_58.Key?>(named, 'key');
         final navigatorKey = D4.getOptionalNamedArg<$flutter_122.GlobalKey<$flutter_133.NavigatorState>?>(named, 'navigatorKey');
         final home = D4.getOptionalNamedArg<$flutter_122.Widget?>(named, 'home');
         final theme = D4.getOptionalNamedArg<$flutter_54.CupertinoThemeData?>(named, 'theme');
@@ -3306,8 +3337,8 @@ BridgedClass _createCupertinoAppBridge() {
         final checkerboardOffscreenLayers = D4.getNamedArgWithDefault<bool>(named, 'checkerboardOffscreenLayers', false);
         final showSemanticsDebugger = D4.getNamedArgWithDefault<bool>(named, 'showSemanticsDebugger', false);
         final debugShowCheckedModeBanner = D4.getNamedArgWithDefault<bool>(named, 'debugShowCheckedModeBanner', true);
-        final shortcuts = D4.coerceMapOrNull<$flutter_157.ShortcutActivator, $flutter_99.Intent>(named['shortcuts'], 'shortcuts');
-        final actions = D4.coerceMapOrNull<Type, $flutter_99.Action<$flutter_99.Intent>>(named['actions'], 'actions');
+        final shortcuts = D4.coerceMapOrNull<$flutter_157.ShortcutActivator, $flutter_98.Intent>(named['shortcuts'], 'shortcuts');
+        final actions = D4.coerceMapOrNull<Type, $flutter_98.Action<$flutter_98.Intent>>(named['actions'], 'actions');
         final restorationScopeId = D4.getOptionalNamedArg<String?>(named, 'restorationScopeId');
         final scrollBehavior = D4.getOptionalNamedArg<$flutter_146.ScrollBehavior?>(named, 'scrollBehavior');
         if (!named.containsKey('supportedLocales')) {
@@ -3320,7 +3351,7 @@ BridgedClass _createCupertinoAppBridge() {
         throw StateError('Unreachable: all named parameter combinations should be covered');
       },
       'router': (visitor, positional, named) {
-        final key = D4.getOptionalNamedArg<$flutter_59.Key?>(named, 'key');
+        final key = D4.getOptionalNamedArg<$flutter_58.Key?>(named, 'key');
         final routeInformationProvider = D4.getOptionalNamedArg<$flutter_144.RouteInformationProvider?>(named, 'routeInformationProvider');
         final routeInformationParser = D4.getOptionalNamedArg<$flutter_144.RouteInformationParser<Object>?>(named, 'routeInformationParser');
         final routerDelegate = D4.getOptionalNamedArg<$flutter_144.RouterDelegate<Object>?>(named, 'routerDelegate');
@@ -3341,8 +3372,8 @@ BridgedClass _createCupertinoAppBridge() {
         final checkerboardOffscreenLayers = D4.getNamedArgWithDefault<bool>(named, 'checkerboardOffscreenLayers', false);
         final showSemanticsDebugger = D4.getNamedArgWithDefault<bool>(named, 'showSemanticsDebugger', false);
         final debugShowCheckedModeBanner = D4.getNamedArgWithDefault<bool>(named, 'debugShowCheckedModeBanner', true);
-        final shortcuts = D4.coerceMapOrNull<$flutter_157.ShortcutActivator, $flutter_99.Intent>(named['shortcuts'], 'shortcuts');
-        final actions = D4.coerceMapOrNull<Type, $flutter_99.Action<$flutter_99.Intent>>(named['actions'], 'actions');
+        final shortcuts = D4.coerceMapOrNull<$flutter_157.ShortcutActivator, $flutter_98.Intent>(named['shortcuts'], 'shortcuts');
+        final actions = D4.coerceMapOrNull<Type, $flutter_98.Action<$flutter_98.Intent>>(named['actions'], 'actions');
         final restorationScopeId = D4.getOptionalNamedArg<String?>(named, 'restorationScopeId');
         final scrollBehavior = D4.getOptionalNamedArg<$flutter_146.ScrollBehavior?>(named, 'scrollBehavior');
         if (!named.containsKey('supportedLocales')) {
@@ -3404,28 +3435,28 @@ BridgedClass _createCupertinoAppBridge() {
       'debugFillProperties': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_6.CupertinoApp>(target, 'CupertinoApp');
         D4.requireMinArgs(positional, 1, 'debugFillProperties');
-        final properties = D4.getRequiredArg<$flutter_58.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
+        final properties = D4.getRequiredArg<$flutter_57.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
         (t as dynamic).debugFillProperties(properties);
         return null;
       },
       'toStringShallow': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_6.CupertinoApp>(target, 'CupertinoApp');
         final joiner = D4.getNamedArgWithDefault<String>(named, 'joiner', ', ');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.debug);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.debug);
         return t.toStringShallow(joiner: joiner, minLevel: minLevel);
       },
       'toStringDeep': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_6.CupertinoApp>(target, 'CupertinoApp');
         final prefixLineOne = D4.getNamedArgWithDefault<String>(named, 'prefixLineOne', '');
         final prefixOtherLines = D4.getOptionalNamedArg<String?>(named, 'prefixOtherLines');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.debug);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.debug);
         final wrapWidth = D4.getNamedArgWithDefault<int>(named, 'wrapWidth', 65);
         return t.toStringDeep(prefixLineOne: prefixLineOne, prefixOtherLines: prefixOtherLines, minLevel: minLevel, wrapWidth: wrapWidth);
       },
       'toDiagnosticsNode': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_6.CupertinoApp>(target, 'CupertinoApp');
         final name = D4.getOptionalNamedArg<String?>(named, 'name');
-        final style = D4.getOptionalNamedArg<$flutter_58.DiagnosticsTreeStyle?>(named, 'style');
+        final style = D4.getOptionalNamedArg<$flutter_57.DiagnosticsTreeStyle?>(named, 'style');
         return t.toDiagnosticsNode(name: name, style: style);
       },
       'debugDescribeChildren': (visitor, target, positional, named, typeArgs) {
@@ -3434,7 +3465,7 @@ BridgedClass _createCupertinoAppBridge() {
       },
       'toString': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_6.CupertinoApp>(target, 'CupertinoApp');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.info);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.info);
         return t.toString(minLevel: minLevel);
       },
       'createState': (visitor, target, positional, named, typeArgs) {
@@ -3537,10 +3568,10 @@ BridgedClass _createCupertinoScrollBehaviorBridge() {
         final scrollbars = D4.getOptionalNamedArg<bool?>(named, 'scrollbars');
         final overscroll = D4.getOptionalNamedArg<bool?>(named, 'overscroll');
         final dragDevices = D4.coerceSetOrNull<PointerDeviceKind>(named['dragDevices'], 'dragDevices');
-        final multitouchDragStrategy = D4.getOptionalNamedArg<$flutter_64.MultitouchDragStrategy?>(named, 'multitouchDragStrategy');
-        final pointerAxisModifiers = D4.coerceSetOrNull<$flutter_91.LogicalKeyboardKey>(named['pointerAxisModifiers'], 'pointerAxisModifiers');
+        final multitouchDragStrategy = D4.getOptionalNamedArg<$flutter_63.MultitouchDragStrategy?>(named, 'multitouchDragStrategy');
+        final pointerAxisModifiers = D4.coerceSetOrNull<$flutter_90.LogicalKeyboardKey>(named['pointerAxisModifiers'], 'pointerAxisModifiers');
         final physics = D4.getOptionalNamedArg<$flutter_149.ScrollPhysics?>(named, 'physics');
-        final platform = D4.getOptionalNamedArg<$flutter_60.TargetPlatform?>(named, 'platform');
+        final platform = D4.getOptionalNamedArg<$flutter_59.TargetPlatform?>(named, 'platform');
         final keyboardDismissBehavior = D4.getOptionalNamedArg<$flutter_151.ScrollViewKeyboardDismissBehavior?>(named, 'keyboardDismissBehavior');
         return t.copyWith(scrollbars: scrollbars, overscroll: overscroll, dragDevices: dragDevices, multitouchDragStrategy: multitouchDragStrategy, pointerAxisModifiers: pointerAxisModifiers, physics: physics, platform: platform, keyboardDismissBehavior: keyboardDismissBehavior);
       },
@@ -3635,11 +3666,11 @@ BridgedClass _createCupertinoTabBarBridge() {
     hierarchyDepth: 5,
     constructors: {
       '': (visitor, positional, named) {
-        final key = D4.getOptionalNamedArg<$flutter_59.Key?>(named, 'key');
+        final key = D4.getOptionalNamedArg<$flutter_58.Key?>(named, 'key');
         if (!named.containsKey('items') || named['items'] == null) {
           throw ArgumentError('CupertinoTabBar: Missing required named argument "items"');
         }
-        final items = D4.coerceList<$flutter_108.BottomNavigationBarItem>(named['items'], 'items');
+        final items = D4.coerceList<$flutter_107.BottomNavigationBarItem>(named['items'], 'items');
         final onTapRaw = named['onTap'];
         final currentIndex = D4.getNamedArgWithDefault<int>(named, 'currentIndex', 0);
         final backgroundColor = D4.getOptionalNamedArg<Color?>(named, 'backgroundColor');
@@ -3662,23 +3693,23 @@ BridgedClass _createCupertinoTabBarBridge() {
           return $flutter_7.CupertinoTabBar(key: key, items: items, onTap: onTapRaw == null ? null : (int p0) async { D4.callInterpreterCallback(visitor!, onTapRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, currentIndex: currentIndex, backgroundColor: backgroundColor, activeColor: activeColor, iconSize: iconSize, inactiveColor: inactiveColor, height: height);
         }
         if (!named.containsKey('inactiveColor') && !named.containsKey('height') && named.containsKey('border')) {
-          final border = D4.getRequiredNamedArg<$flutter_71.Border?>(named, 'border', 'CupertinoTabBar');
+          final border = D4.getRequiredNamedArg<$flutter_70.Border?>(named, 'border', 'CupertinoTabBar');
           return $flutter_7.CupertinoTabBar(key: key, items: items, onTap: onTapRaw == null ? null : (int p0) async { D4.callInterpreterCallback(visitor!, onTapRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, currentIndex: currentIndex, backgroundColor: backgroundColor, activeColor: activeColor, iconSize: iconSize, border: border);
         }
         if (named.containsKey('inactiveColor') && !named.containsKey('height') && named.containsKey('border')) {
           final inactiveColor = D4.getRequiredNamedArg<Color>(named, 'inactiveColor', 'CupertinoTabBar');
-          final border = D4.getRequiredNamedArg<$flutter_71.Border?>(named, 'border', 'CupertinoTabBar');
+          final border = D4.getRequiredNamedArg<$flutter_70.Border?>(named, 'border', 'CupertinoTabBar');
           return $flutter_7.CupertinoTabBar(key: key, items: items, onTap: onTapRaw == null ? null : (int p0) async { D4.callInterpreterCallback(visitor!, onTapRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, currentIndex: currentIndex, backgroundColor: backgroundColor, activeColor: activeColor, iconSize: iconSize, inactiveColor: inactiveColor, border: border);
         }
         if (!named.containsKey('inactiveColor') && named.containsKey('height') && named.containsKey('border')) {
           final height = D4.getRequiredNamedArg<double>(named, 'height', 'CupertinoTabBar');
-          final border = D4.getRequiredNamedArg<$flutter_71.Border?>(named, 'border', 'CupertinoTabBar');
+          final border = D4.getRequiredNamedArg<$flutter_70.Border?>(named, 'border', 'CupertinoTabBar');
           return $flutter_7.CupertinoTabBar(key: key, items: items, onTap: onTapRaw == null ? null : (int p0) async { D4.callInterpreterCallback(visitor!, onTapRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, currentIndex: currentIndex, backgroundColor: backgroundColor, activeColor: activeColor, iconSize: iconSize, height: height, border: border);
         }
         if (named.containsKey('inactiveColor') && named.containsKey('height') && named.containsKey('border')) {
           final inactiveColor = D4.getRequiredNamedArg<Color>(named, 'inactiveColor', 'CupertinoTabBar');
           final height = D4.getRequiredNamedArg<double>(named, 'height', 'CupertinoTabBar');
-          final border = D4.getRequiredNamedArg<$flutter_71.Border?>(named, 'border', 'CupertinoTabBar');
+          final border = D4.getRequiredNamedArg<$flutter_70.Border?>(named, 'border', 'CupertinoTabBar');
           return $flutter_7.CupertinoTabBar(key: key, items: items, onTap: onTapRaw == null ? null : (int p0) async { D4.callInterpreterCallback(visitor!, onTapRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, currentIndex: currentIndex, backgroundColor: backgroundColor, activeColor: activeColor, iconSize: iconSize, inactiveColor: inactiveColor, height: height, border: border);
         }
         throw StateError('Unreachable: all named parameter combinations should be covered');
@@ -3710,28 +3741,28 @@ BridgedClass _createCupertinoTabBarBridge() {
       'debugFillProperties': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_7.CupertinoTabBar>(target, 'CupertinoTabBar');
         D4.requireMinArgs(positional, 1, 'debugFillProperties');
-        final properties = D4.getRequiredArg<$flutter_58.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
+        final properties = D4.getRequiredArg<$flutter_57.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
         (t as dynamic).debugFillProperties(properties);
         return null;
       },
       'toStringShallow': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_7.CupertinoTabBar>(target, 'CupertinoTabBar');
         final joiner = D4.getNamedArgWithDefault<String>(named, 'joiner', ', ');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.debug);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.debug);
         return t.toStringShallow(joiner: joiner, minLevel: minLevel);
       },
       'toStringDeep': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_7.CupertinoTabBar>(target, 'CupertinoTabBar');
         final prefixLineOne = D4.getNamedArgWithDefault<String>(named, 'prefixLineOne', '');
         final prefixOtherLines = D4.getOptionalNamedArg<String?>(named, 'prefixOtherLines');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.debug);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.debug);
         final wrapWidth = D4.getNamedArgWithDefault<int>(named, 'wrapWidth', 65);
         return t.toStringDeep(prefixLineOne: prefixLineOne, prefixOtherLines: prefixOtherLines, minLevel: minLevel, wrapWidth: wrapWidth);
       },
       'toDiagnosticsNode': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_7.CupertinoTabBar>(target, 'CupertinoTabBar');
         final name = D4.getOptionalNamedArg<String?>(named, 'name');
-        final style = D4.getOptionalNamedArg<$flutter_58.DiagnosticsTreeStyle?>(named, 'style');
+        final style = D4.getOptionalNamedArg<$flutter_57.DiagnosticsTreeStyle?>(named, 'style');
         return t.toDiagnosticsNode(name: name, style: style);
       },
       'debugDescribeChildren': (visitor, target, positional, named, typeArgs) {
@@ -3740,7 +3771,7 @@ BridgedClass _createCupertinoTabBarBridge() {
       },
       'toString': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_7.CupertinoTabBar>(target, 'CupertinoTabBar');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.info);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.info);
         return t.toString(minLevel: minLevel);
       },
       'build': (visitor, target, positional, named, typeArgs) {
@@ -3757,14 +3788,14 @@ BridgedClass _createCupertinoTabBarBridge() {
       },
       'copyWith': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_7.CupertinoTabBar>(target, 'CupertinoTabBar');
-        final key = D4.getOptionalNamedArg<$flutter_59.Key?>(named, 'key');
-        final items = D4.coerceListOrNull<$flutter_108.BottomNavigationBarItem>(named['items'], 'items');
+        final key = D4.getOptionalNamedArg<$flutter_58.Key?>(named, 'key');
+        final items = D4.coerceListOrNull<$flutter_107.BottomNavigationBarItem>(named['items'], 'items');
         final backgroundColor = D4.getOptionalNamedArg<Color?>(named, 'backgroundColor');
         final activeColor = D4.getOptionalNamedArg<Color?>(named, 'activeColor');
         final inactiveColor = D4.getOptionalNamedArg<Color?>(named, 'inactiveColor');
         final iconSize = D4.getOptionalNamedArg<double?>(named, 'iconSize');
         final height = D4.getOptionalNamedArg<double?>(named, 'height');
-        final border = D4.getOptionalNamedArg<$flutter_71.Border?>(named, 'border');
+        final border = D4.getOptionalNamedArg<$flutter_70.Border?>(named, 'border');
         final currentIndex = D4.getOptionalNamedArg<int?>(named, 'currentIndex');
         final onTapRaw = named['onTap'];
         return t.copyWith(key: key, items: items, backgroundColor: backgroundColor, activeColor: activeColor, inactiveColor: inactiveColor, iconSize: iconSize, height: height, border: border, currentIndex: currentIndex, onTap: onTapRaw == null ? null : (int p0) async { D4.callInterpreterCallback(visitor!, onTapRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
@@ -3822,23 +3853,23 @@ BridgedClass _createCupertinoButtonBridge() {
     hierarchyDepth: 4,
     constructors: {
       '': (visitor, positional, named) {
-        final key = D4.getOptionalNamedArg<$flutter_59.Key?>(named, 'key');
+        final key = D4.getOptionalNamedArg<$flutter_58.Key?>(named, 'key');
         final child = D4.getRequiredNamedArg<$flutter_122.Widget>(named, 'child', 'CupertinoButton');
         final sizeStyle = D4.getNamedArgWithDefault<$flutter_8.CupertinoButtonSize>(named, 'sizeStyle', $flutter_8.CupertinoButtonSize.large);
-        final padding = D4.getOptionalNamedArg<$flutter_74.EdgeInsetsGeometry?>(named, 'padding');
+        final padding = D4.getOptionalNamedArg<$flutter_73.EdgeInsetsGeometry?>(named, 'padding');
         final color = D4.getOptionalNamedArg<Color?>(named, 'color');
         final foregroundColor = D4.getOptionalNamedArg<Color?>(named, 'foregroundColor');
         final disabledColor = D4.getNamedArgWithDefault<Color>(named, 'disabledColor', $flutter_10.CupertinoColors.quaternarySystemFill);
         final minSize = D4.getOptionalNamedArg<double?>(named, 'minSize');
         final minimumSize = D4.getOptionalNamedArg<Size?>(named, 'minimumSize');
         final pressedOpacity = D4.getNamedArgWithDefault<double?>(named, 'pressedOpacity', 0.4);
-        final borderRadius = D4.getOptionalNamedArg<$flutter_69.BorderRadius?>(named, 'borderRadius');
-        final alignment = D4.getNamedArgWithDefault<$flutter_67.AlignmentGeometry>(named, 'alignment', $aux_flutter.Alignment.center);
+        final borderRadius = D4.getOptionalNamedArg<$flutter_68.BorderRadius?>(named, 'borderRadius');
+        final alignment = D4.getNamedArgWithDefault<$flutter_66.AlignmentGeometry>(named, 'alignment', $aux_flutter.Alignment.center);
         final focusColor = D4.getOptionalNamedArg<Color?>(named, 'focusColor');
         final focusNode = D4.getOptionalNamedArg<$flutter_119.FocusNode?>(named, 'focusNode');
         final onFocusChangeRaw = named['onFocusChange'];
         final autofocus = D4.getNamedArgWithDefault<bool>(named, 'autofocus', false);
-        final mouseCursor = D4.getOptionalNamedArg<$flutter_92.MouseCursor?>(named, 'mouseCursor');
+        final mouseCursor = D4.getOptionalNamedArg<$flutter_91.MouseCursor?>(named, 'mouseCursor');
         final onLongPressRaw = named['onLongPress'];
         if (!named.containsKey('onPressed')) {
           throw ArgumentError('CupertinoButton: Missing required named argument "onPressed"');
@@ -3847,23 +3878,23 @@ BridgedClass _createCupertinoButtonBridge() {
         return $flutter_8.CupertinoButton(key: key, child: child, sizeStyle: sizeStyle, padding: padding, color: color, foregroundColor: foregroundColor, disabledColor: disabledColor, minSize: minSize, minimumSize: minimumSize, pressedOpacity: pressedOpacity, borderRadius: borderRadius, alignment: alignment, focusColor: focusColor, focusNode: focusNode, onFocusChange: onFocusChangeRaw == null ? null : (bool p0) async { D4.callInterpreterCallback(visitor!, onFocusChangeRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, autofocus: autofocus, mouseCursor: mouseCursor, onLongPress: onLongPressRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onLongPressRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onPressed: onPressedRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onPressedRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
       },
       'tinted': (visitor, positional, named) {
-        final key = D4.getOptionalNamedArg<$flutter_59.Key?>(named, 'key');
+        final key = D4.getOptionalNamedArg<$flutter_58.Key?>(named, 'key');
         final child = D4.getRequiredNamedArg<$flutter_122.Widget>(named, 'child', 'CupertinoButton');
         final sizeStyle = D4.getNamedArgWithDefault<$flutter_8.CupertinoButtonSize>(named, 'sizeStyle', $flutter_8.CupertinoButtonSize.large);
-        final padding = D4.getOptionalNamedArg<$flutter_74.EdgeInsetsGeometry?>(named, 'padding');
+        final padding = D4.getOptionalNamedArg<$flutter_73.EdgeInsetsGeometry?>(named, 'padding');
         final color = D4.getOptionalNamedArg<Color?>(named, 'color');
         final foregroundColor = D4.getOptionalNamedArg<Color?>(named, 'foregroundColor');
         final disabledColor = D4.getNamedArgWithDefault<Color>(named, 'disabledColor', $flutter_10.CupertinoColors.tertiarySystemFill);
         final minSize = D4.getOptionalNamedArg<double?>(named, 'minSize');
         final minimumSize = D4.getOptionalNamedArg<Size?>(named, 'minimumSize');
         final pressedOpacity = D4.getNamedArgWithDefault<double?>(named, 'pressedOpacity', 0.4);
-        final borderRadius = D4.getOptionalNamedArg<$flutter_69.BorderRadius?>(named, 'borderRadius');
-        final alignment = D4.getNamedArgWithDefault<$flutter_67.AlignmentGeometry>(named, 'alignment', $aux_flutter.Alignment.center);
+        final borderRadius = D4.getOptionalNamedArg<$flutter_68.BorderRadius?>(named, 'borderRadius');
+        final alignment = D4.getNamedArgWithDefault<$flutter_66.AlignmentGeometry>(named, 'alignment', $aux_flutter.Alignment.center);
         final focusColor = D4.getOptionalNamedArg<Color?>(named, 'focusColor');
         final focusNode = D4.getOptionalNamedArg<$flutter_119.FocusNode?>(named, 'focusNode');
         final onFocusChangeRaw = named['onFocusChange'];
         final autofocus = D4.getNamedArgWithDefault<bool>(named, 'autofocus', false);
-        final mouseCursor = D4.getOptionalNamedArg<$flutter_92.MouseCursor?>(named, 'mouseCursor');
+        final mouseCursor = D4.getOptionalNamedArg<$flutter_91.MouseCursor?>(named, 'mouseCursor');
         final onLongPressRaw = named['onLongPress'];
         if (!named.containsKey('onPressed')) {
           throw ArgumentError('CupertinoButton: Missing required named argument "onPressed"');
@@ -3872,23 +3903,23 @@ BridgedClass _createCupertinoButtonBridge() {
         return $flutter_8.CupertinoButton.tinted(key: key, child: child, sizeStyle: sizeStyle, padding: padding, color: color, foregroundColor: foregroundColor, disabledColor: disabledColor, minSize: minSize, minimumSize: minimumSize, pressedOpacity: pressedOpacity, borderRadius: borderRadius, alignment: alignment, focusColor: focusColor, focusNode: focusNode, onFocusChange: onFocusChangeRaw == null ? null : (bool p0) async { D4.callInterpreterCallback(visitor!, onFocusChangeRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, autofocus: autofocus, mouseCursor: mouseCursor, onLongPress: onLongPressRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onLongPressRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onPressed: onPressedRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onPressedRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
       },
       'filled': (visitor, positional, named) {
-        final key = D4.getOptionalNamedArg<$flutter_59.Key?>(named, 'key');
+        final key = D4.getOptionalNamedArg<$flutter_58.Key?>(named, 'key');
         final child = D4.getRequiredNamedArg<$flutter_122.Widget>(named, 'child', 'CupertinoButton');
         final sizeStyle = D4.getNamedArgWithDefault<$flutter_8.CupertinoButtonSize>(named, 'sizeStyle', $flutter_8.CupertinoButtonSize.large);
-        final padding = D4.getOptionalNamedArg<$flutter_74.EdgeInsetsGeometry?>(named, 'padding');
+        final padding = D4.getOptionalNamedArg<$flutter_73.EdgeInsetsGeometry?>(named, 'padding');
         final color = D4.getOptionalNamedArg<Color?>(named, 'color');
         final disabledColor = D4.getNamedArgWithDefault<Color>(named, 'disabledColor', $flutter_10.CupertinoColors.tertiarySystemFill);
         final foregroundColor = D4.getOptionalNamedArg<Color?>(named, 'foregroundColor');
         final minSize = D4.getOptionalNamedArg<double?>(named, 'minSize');
         final minimumSize = D4.getOptionalNamedArg<Size?>(named, 'minimumSize');
         final pressedOpacity = D4.getNamedArgWithDefault<double?>(named, 'pressedOpacity', 0.4);
-        final borderRadius = D4.getOptionalNamedArg<$flutter_69.BorderRadius?>(named, 'borderRadius');
-        final alignment = D4.getNamedArgWithDefault<$flutter_67.AlignmentGeometry>(named, 'alignment', $aux_flutter.Alignment.center);
+        final borderRadius = D4.getOptionalNamedArg<$flutter_68.BorderRadius?>(named, 'borderRadius');
+        final alignment = D4.getNamedArgWithDefault<$flutter_66.AlignmentGeometry>(named, 'alignment', $aux_flutter.Alignment.center);
         final focusColor = D4.getOptionalNamedArg<Color?>(named, 'focusColor');
         final focusNode = D4.getOptionalNamedArg<$flutter_119.FocusNode?>(named, 'focusNode');
         final onFocusChangeRaw = named['onFocusChange'];
         final autofocus = D4.getNamedArgWithDefault<bool>(named, 'autofocus', false);
-        final mouseCursor = D4.getOptionalNamedArg<$flutter_92.MouseCursor?>(named, 'mouseCursor');
+        final mouseCursor = D4.getOptionalNamedArg<$flutter_91.MouseCursor?>(named, 'mouseCursor');
         final onLongPressRaw = named['onLongPress'];
         if (!named.containsKey('onPressed')) {
           throw ArgumentError('CupertinoButton: Missing required named argument "onPressed"');
@@ -3932,28 +3963,28 @@ BridgedClass _createCupertinoButtonBridge() {
       'debugFillProperties': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_8.CupertinoButton>(target, 'CupertinoButton');
         D4.requireMinArgs(positional, 1, 'debugFillProperties');
-        final properties = D4.getRequiredArg<$flutter_58.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
+        final properties = D4.getRequiredArg<$flutter_57.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
         (t as dynamic).debugFillProperties(properties);
         return null;
       },
       'toStringShallow': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_8.CupertinoButton>(target, 'CupertinoButton');
         final joiner = D4.getNamedArgWithDefault<String>(named, 'joiner', ', ');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.debug);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.debug);
         return t.toStringShallow(joiner: joiner, minLevel: minLevel);
       },
       'toStringDeep': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_8.CupertinoButton>(target, 'CupertinoButton');
         final prefixLineOne = D4.getNamedArgWithDefault<String>(named, 'prefixLineOne', '');
         final prefixOtherLines = D4.getOptionalNamedArg<String?>(named, 'prefixOtherLines');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.debug);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.debug);
         final wrapWidth = D4.getNamedArgWithDefault<int>(named, 'wrapWidth', 65);
         return t.toStringDeep(prefixLineOne: prefixLineOne, prefixOtherLines: prefixOtherLines, minLevel: minLevel, wrapWidth: wrapWidth);
       },
       'toDiagnosticsNode': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_8.CupertinoButton>(target, 'CupertinoButton');
         final name = D4.getOptionalNamedArg<String?>(named, 'name');
-        final style = D4.getOptionalNamedArg<$flutter_58.DiagnosticsTreeStyle?>(named, 'style');
+        final style = D4.getOptionalNamedArg<$flutter_57.DiagnosticsTreeStyle?>(named, 'style');
         return t.toDiagnosticsNode(name: name, style: style);
       },
       'debugDescribeChildren': (visitor, target, positional, named, typeArgs) {
@@ -3962,7 +3993,7 @@ BridgedClass _createCupertinoButtonBridge() {
       },
       'toString': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_8.CupertinoButton>(target, 'CupertinoButton');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.info);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.info);
         return t.toString(minLevel: minLevel);
       },
       'createState': (visitor, target, positional, named, typeArgs) {
@@ -4039,14 +4070,14 @@ BridgedClass _createCupertinoCheckboxBridge() {
     hierarchyDepth: 4,
     constructors: {
       '': (visitor, positional, named) {
-        final key = D4.getOptionalNamedArg<$flutter_59.Key?>(named, 'key');
+        final key = D4.getOptionalNamedArg<$flutter_58.Key?>(named, 'key');
         final value = D4.getRequiredNamedArg<bool?>(named, 'value', 'CupertinoCheckbox');
         final tristate = D4.getNamedArgWithDefault<bool>(named, 'tristate', false);
         if (!named.containsKey('onChanged')) {
           throw ArgumentError('CupertinoCheckbox: Missing required named argument "onChanged"');
         }
         final onChangedRaw = named['onChanged'];
-        final mouseCursor = D4.getOptionalNamedArg<$flutter_92.MouseCursor?>(named, 'mouseCursor');
+        final mouseCursor = D4.getOptionalNamedArg<$flutter_91.MouseCursor?>(named, 'mouseCursor');
         final activeColor = D4.getOptionalNamedArg<Color?>(named, 'activeColor');
         final inactiveColor = D4.getOptionalNamedArg<Color?>(named, 'inactiveColor');
         final fillColor = D4.getOptionalNamedArg<$flutter_168.WidgetStateProperty<Color?>?>(named, 'fillColor');
@@ -4054,8 +4085,8 @@ BridgedClass _createCupertinoCheckboxBridge() {
         final focusColor = D4.getOptionalNamedArg<Color?>(named, 'focusColor');
         final focusNode = D4.getOptionalNamedArg<$flutter_119.FocusNode?>(named, 'focusNode');
         final autofocus = D4.getNamedArgWithDefault<bool>(named, 'autofocus', false);
-        final side = D4.getOptionalNamedArg<$flutter_70.BorderSide?>(named, 'side');
-        final shape = D4.getOptionalNamedArg<$flutter_70.OutlinedBorder?>(named, 'shape');
+        final side = D4.getOptionalNamedArg<$flutter_69.BorderSide?>(named, 'side');
+        final shape = D4.getOptionalNamedArg<$flutter_69.OutlinedBorder?>(named, 'shape');
         final tapTargetSize = D4.getOptionalNamedArg<Size?>(named, 'tapTargetSize');
         final semanticLabel = D4.getOptionalNamedArg<String?>(named, 'semanticLabel');
         return $flutter_9.CupertinoCheckbox(key: key, value: value, tristate: tristate, onChanged: onChangedRaw == null ? null : (bool? p0) async { D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, mouseCursor: mouseCursor, activeColor: activeColor, inactiveColor: inactiveColor, fillColor: fillColor, checkColor: checkColor, focusColor: focusColor, focusNode: focusNode, autofocus: autofocus, side: side, shape: shape, tapTargetSize: tapTargetSize, semanticLabel: semanticLabel);
@@ -4092,28 +4123,28 @@ BridgedClass _createCupertinoCheckboxBridge() {
       'debugFillProperties': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_9.CupertinoCheckbox>(target, 'CupertinoCheckbox');
         D4.requireMinArgs(positional, 1, 'debugFillProperties');
-        final properties = D4.getRequiredArg<$flutter_58.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
+        final properties = D4.getRequiredArg<$flutter_57.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
         (t as dynamic).debugFillProperties(properties);
         return null;
       },
       'toStringShallow': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_9.CupertinoCheckbox>(target, 'CupertinoCheckbox');
         final joiner = D4.getNamedArgWithDefault<String>(named, 'joiner', ', ');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.debug);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.debug);
         return t.toStringShallow(joiner: joiner, minLevel: minLevel);
       },
       'toStringDeep': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_9.CupertinoCheckbox>(target, 'CupertinoCheckbox');
         final prefixLineOne = D4.getNamedArgWithDefault<String>(named, 'prefixLineOne', '');
         final prefixOtherLines = D4.getOptionalNamedArg<String?>(named, 'prefixOtherLines');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.debug);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.debug);
         final wrapWidth = D4.getNamedArgWithDefault<int>(named, 'wrapWidth', 65);
         return t.toStringDeep(prefixLineOne: prefixLineOne, prefixOtherLines: prefixOtherLines, minLevel: minLevel, wrapWidth: wrapWidth);
       },
       'toDiagnosticsNode': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_9.CupertinoCheckbox>(target, 'CupertinoCheckbox');
         final name = D4.getOptionalNamedArg<String?>(named, 'name');
-        final style = D4.getOptionalNamedArg<$flutter_58.DiagnosticsTreeStyle?>(named, 'style');
+        final style = D4.getOptionalNamedArg<$flutter_57.DiagnosticsTreeStyle?>(named, 'style');
         return t.toDiagnosticsNode(name: name, style: style);
       },
       'debugDescribeChildren': (visitor, target, positional, named, typeArgs) {
@@ -4122,7 +4153,7 @@ BridgedClass _createCupertinoCheckboxBridge() {
       },
       'toString': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_9.CupertinoCheckbox>(target, 'CupertinoCheckbox');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.info);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.info);
         return t.toString(minLevel: minLevel);
       },
       'createState': (visitor, target, positional, named, typeArgs) {
@@ -4361,13 +4392,13 @@ BridgedClass _createCupertinoDynamicColorBridge() {
       },
       'toString': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_10.CupertinoDynamicColor>(target, 'CupertinoDynamicColor');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.info);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.info);
         return t.toString(minLevel: minLevel);
       },
       'debugFillProperties': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_10.CupertinoDynamicColor>(target, 'CupertinoDynamicColor');
         D4.requireMinArgs(positional, 1, 'debugFillProperties');
-        final properties = D4.getRequiredArg<$flutter_58.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
+        final properties = D4.getRequiredArg<$flutter_57.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
         (t as dynamic).debugFillProperties(properties);
         return null;
       },
@@ -4425,7 +4456,7 @@ BridgedClass _createCupertinoDynamicColorBridge() {
       'toDiagnosticsNode': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_10.CupertinoDynamicColor>(target, 'CupertinoDynamicColor');
         final name = D4.getOptionalNamedArg<String?>(named, 'name');
-        final style = D4.getOptionalNamedArg<$flutter_58.DiagnosticsTreeStyle?>(named, 'style');
+        final style = D4.getOptionalNamedArg<$flutter_57.DiagnosticsTreeStyle?>(named, 'style');
         return t.toDiagnosticsNode(name: name, style: style);
       },
       '==': (visitor, target, positional, named, typeArgs) {
@@ -4511,7 +4542,7 @@ BridgedClass _createCupertinoContextMenuBridge() {
     hierarchyDepth: 4,
     constructors: {
       '': (visitor, positional, named) {
-        final key = D4.getOptionalNamedArg<$flutter_59.Key?>(named, 'key');
+        final key = D4.getOptionalNamedArg<$flutter_58.Key?>(named, 'key');
         if (!named.containsKey('actions') || named['actions'] == null) {
           throw ArgumentError('CupertinoContextMenu: Missing required named argument "actions"');
         }
@@ -4521,7 +4552,7 @@ BridgedClass _createCupertinoContextMenuBridge() {
         return $flutter_12.CupertinoContextMenu(key: key, actions: actions, child: child, enableHapticFeedback: enableHapticFeedback);
       },
       'builder': (visitor, positional, named) {
-        final key = D4.getOptionalNamedArg<$flutter_59.Key?>(named, 'key');
+        final key = D4.getOptionalNamedArg<$flutter_58.Key?>(named, 'key');
         if (!named.containsKey('actions') || named['actions'] == null) {
           throw ArgumentError('CupertinoContextMenu: Missing required named argument "actions"');
         }
@@ -4554,28 +4585,28 @@ BridgedClass _createCupertinoContextMenuBridge() {
       'debugFillProperties': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_12.CupertinoContextMenu>(target, 'CupertinoContextMenu');
         D4.requireMinArgs(positional, 1, 'debugFillProperties');
-        final properties = D4.getRequiredArg<$flutter_58.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
+        final properties = D4.getRequiredArg<$flutter_57.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
         (t as dynamic).debugFillProperties(properties);
         return null;
       },
       'toStringShallow': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_12.CupertinoContextMenu>(target, 'CupertinoContextMenu');
         final joiner = D4.getNamedArgWithDefault<String>(named, 'joiner', ', ');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.debug);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.debug);
         return t.toStringShallow(joiner: joiner, minLevel: minLevel);
       },
       'toStringDeep': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_12.CupertinoContextMenu>(target, 'CupertinoContextMenu');
         final prefixLineOne = D4.getNamedArgWithDefault<String>(named, 'prefixLineOne', '');
         final prefixOtherLines = D4.getOptionalNamedArg<String?>(named, 'prefixOtherLines');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.debug);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.debug);
         final wrapWidth = D4.getNamedArgWithDefault<int>(named, 'wrapWidth', 65);
         return t.toStringDeep(prefixLineOne: prefixLineOne, prefixOtherLines: prefixOtherLines, minLevel: minLevel, wrapWidth: wrapWidth);
       },
       'toDiagnosticsNode': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_12.CupertinoContextMenu>(target, 'CupertinoContextMenu');
         final name = D4.getOptionalNamedArg<String?>(named, 'name');
-        final style = D4.getOptionalNamedArg<$flutter_58.DiagnosticsTreeStyle?>(named, 'style');
+        final style = D4.getOptionalNamedArg<$flutter_57.DiagnosticsTreeStyle?>(named, 'style');
         return t.toDiagnosticsNode(name: name, style: style);
       },
       'debugDescribeChildren': (visitor, target, positional, named, typeArgs) {
@@ -4584,7 +4615,7 @@ BridgedClass _createCupertinoContextMenuBridge() {
       },
       'toString': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_12.CupertinoContextMenu>(target, 'CupertinoContextMenu');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.info);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.info);
         return t.toString(minLevel: minLevel);
       },
       'createState': (visitor, target, positional, named, typeArgs) {
@@ -4649,7 +4680,7 @@ BridgedClass _createCupertinoContextMenuActionBridge() {
     hierarchyDepth: 4,
     constructors: {
       '': (visitor, positional, named) {
-        final key = D4.getOptionalNamedArg<$flutter_59.Key?>(named, 'key');
+        final key = D4.getOptionalNamedArg<$flutter_58.Key?>(named, 'key');
         final child = D4.getRequiredNamedArg<$flutter_122.Widget>(named, 'child', 'CupertinoContextMenuAction');
         final isDefaultAction = D4.getNamedArgWithDefault<bool>(named, 'isDefaultAction', false);
         final isDestructiveAction = D4.getNamedArgWithDefault<bool>(named, 'isDestructiveAction', false);
@@ -4679,28 +4710,28 @@ BridgedClass _createCupertinoContextMenuActionBridge() {
       'debugFillProperties': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_13.CupertinoContextMenuAction>(target, 'CupertinoContextMenuAction');
         D4.requireMinArgs(positional, 1, 'debugFillProperties');
-        final properties = D4.getRequiredArg<$flutter_58.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
+        final properties = D4.getRequiredArg<$flutter_57.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
         (t as dynamic).debugFillProperties(properties);
         return null;
       },
       'toStringShallow': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_13.CupertinoContextMenuAction>(target, 'CupertinoContextMenuAction');
         final joiner = D4.getNamedArgWithDefault<String>(named, 'joiner', ', ');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.debug);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.debug);
         return t.toStringShallow(joiner: joiner, minLevel: minLevel);
       },
       'toStringDeep': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_13.CupertinoContextMenuAction>(target, 'CupertinoContextMenuAction');
         final prefixLineOne = D4.getNamedArgWithDefault<String>(named, 'prefixLineOne', '');
         final prefixOtherLines = D4.getOptionalNamedArg<String?>(named, 'prefixOtherLines');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.debug);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.debug);
         final wrapWidth = D4.getNamedArgWithDefault<int>(named, 'wrapWidth', 65);
         return t.toStringDeep(prefixLineOne: prefixLineOne, prefixOtherLines: prefixOtherLines, minLevel: minLevel, wrapWidth: wrapWidth);
       },
       'toDiagnosticsNode': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_13.CupertinoContextMenuAction>(target, 'CupertinoContextMenuAction');
         final name = D4.getOptionalNamedArg<String?>(named, 'name');
-        final style = D4.getOptionalNamedArg<$flutter_58.DiagnosticsTreeStyle?>(named, 'style');
+        final style = D4.getOptionalNamedArg<$flutter_57.DiagnosticsTreeStyle?>(named, 'style');
         return t.toDiagnosticsNode(name: name, style: style);
       },
       'debugDescribeChildren': (visitor, target, positional, named, typeArgs) {
@@ -4709,7 +4740,7 @@ BridgedClass _createCupertinoContextMenuActionBridge() {
       },
       'toString': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_13.CupertinoContextMenuAction>(target, 'CupertinoContextMenuAction');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.info);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.info);
         return t.toString(minLevel: minLevel);
       },
       'createState': (visitor, target, positional, named, typeArgs) {
@@ -4763,19 +4794,19 @@ BridgedClass _createCupertinoFocusHaloBridge() {
     constructors: {
       'withRect': (visitor, positional, named) {
         final child = D4.getRequiredNamedArg<$flutter_122.Widget>(named, 'child', 'CupertinoFocusHalo');
-        final key = D4.getOptionalNamedArg<$flutter_59.Key?>(named, 'key');
+        final key = D4.getOptionalNamedArg<$flutter_58.Key?>(named, 'key');
         return $flutter_14.CupertinoFocusHalo.withRect(child: child, key: key);
       },
       'withRRect': (visitor, positional, named) {
         final child = D4.getRequiredNamedArg<$flutter_122.Widget>(named, 'child', 'CupertinoFocusHalo');
-        final borderRadius = D4.getRequiredNamedArg<$flutter_69.BorderRadiusGeometry>(named, 'borderRadius', 'CupertinoFocusHalo');
-        final key = D4.getOptionalNamedArg<$flutter_59.Key?>(named, 'key');
+        final borderRadius = D4.getRequiredNamedArg<$flutter_68.BorderRadiusGeometry>(named, 'borderRadius', 'CupertinoFocusHalo');
+        final key = D4.getOptionalNamedArg<$flutter_58.Key?>(named, 'key');
         return $flutter_14.CupertinoFocusHalo.withRRect(child: child, borderRadius: borderRadius, key: key);
       },
       'withRoundedSuperellipse': (visitor, positional, named) {
         final child = D4.getRequiredNamedArg<$flutter_122.Widget>(named, 'child', 'CupertinoFocusHalo');
-        final borderRadius = D4.getRequiredNamedArg<$flutter_69.BorderRadiusGeometry>(named, 'borderRadius', 'CupertinoFocusHalo');
-        final key = D4.getOptionalNamedArg<$flutter_59.Key?>(named, 'key');
+        final borderRadius = D4.getRequiredNamedArg<$flutter_68.BorderRadiusGeometry>(named, 'borderRadius', 'CupertinoFocusHalo');
+        final key = D4.getOptionalNamedArg<$flutter_58.Key?>(named, 'key');
         return $flutter_14.CupertinoFocusHalo.withRoundedSuperellipse(child: child, borderRadius: borderRadius, key: key);
       },
     },
@@ -4796,28 +4827,28 @@ BridgedClass _createCupertinoFocusHaloBridge() {
       'debugFillProperties': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_14.CupertinoFocusHalo>(target, 'CupertinoFocusHalo');
         D4.requireMinArgs(positional, 1, 'debugFillProperties');
-        final properties = D4.getRequiredArg<$flutter_58.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
+        final properties = D4.getRequiredArg<$flutter_57.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
         (t as dynamic).debugFillProperties(properties);
         return null;
       },
       'toStringShallow': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_14.CupertinoFocusHalo>(target, 'CupertinoFocusHalo');
         final joiner = D4.getNamedArgWithDefault<String>(named, 'joiner', ', ');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.debug);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.debug);
         return t.toStringShallow(joiner: joiner, minLevel: minLevel);
       },
       'toStringDeep': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_14.CupertinoFocusHalo>(target, 'CupertinoFocusHalo');
         final prefixLineOne = D4.getNamedArgWithDefault<String>(named, 'prefixLineOne', '');
         final prefixOtherLines = D4.getOptionalNamedArg<String?>(named, 'prefixOtherLines');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.debug);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.debug);
         final wrapWidth = D4.getNamedArgWithDefault<int>(named, 'wrapWidth', 65);
         return t.toStringDeep(prefixLineOne: prefixLineOne, prefixOtherLines: prefixOtherLines, minLevel: minLevel, wrapWidth: wrapWidth);
       },
       'toDiagnosticsNode': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_14.CupertinoFocusHalo>(target, 'CupertinoFocusHalo');
         final name = D4.getOptionalNamedArg<String?>(named, 'name');
-        final style = D4.getOptionalNamedArg<$flutter_58.DiagnosticsTreeStyle?>(named, 'style');
+        final style = D4.getOptionalNamedArg<$flutter_57.DiagnosticsTreeStyle?>(named, 'style');
         return t.toDiagnosticsNode(name: name, style: style);
       },
       'debugDescribeChildren': (visitor, target, positional, named, typeArgs) {
@@ -4826,7 +4857,7 @@ BridgedClass _createCupertinoFocusHaloBridge() {
       },
       'toString': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_14.CupertinoFocusHalo>(target, 'CupertinoFocusHalo');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.info);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.info);
         return t.toString(minLevel: minLevel);
       },
       'createState': (visitor, target, positional, named, typeArgs) {
@@ -4877,7 +4908,7 @@ BridgedClass _createCupertinoDatePickerBridge() {
     hierarchyDepth: 4,
     constructors: {
       '': (visitor, positional, named) {
-        final key = D4.getOptionalNamedArg<$flutter_59.Key?>(named, 'key');
+        final key = D4.getOptionalNamedArg<$flutter_58.Key?>(named, 'key');
         final mode = D4.getNamedArgWithDefault<$flutter_15.CupertinoDatePickerMode>(named, 'mode', $flutter_15.CupertinoDatePickerMode.dateAndTime);
         if (!named.containsKey('onDateTimeChanged') || named['onDateTimeChanged'] == null) {
           throw ArgumentError('CupertinoDatePicker: Missing required named argument "onDateTimeChanged"');
@@ -4940,28 +4971,28 @@ BridgedClass _createCupertinoDatePickerBridge() {
       'debugFillProperties': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_15.CupertinoDatePicker>(target, 'CupertinoDatePicker');
         D4.requireMinArgs(positional, 1, 'debugFillProperties');
-        final properties = D4.getRequiredArg<$flutter_58.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
+        final properties = D4.getRequiredArg<$flutter_57.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
         (t as dynamic).debugFillProperties(properties);
         return null;
       },
       'toStringShallow': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_15.CupertinoDatePicker>(target, 'CupertinoDatePicker');
         final joiner = D4.getNamedArgWithDefault<String>(named, 'joiner', ', ');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.debug);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.debug);
         return t.toStringShallow(joiner: joiner, minLevel: minLevel);
       },
       'toStringDeep': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_15.CupertinoDatePicker>(target, 'CupertinoDatePicker');
         final prefixLineOne = D4.getNamedArgWithDefault<String>(named, 'prefixLineOne', '');
         final prefixOtherLines = D4.getOptionalNamedArg<String?>(named, 'prefixOtherLines');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.debug);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.debug);
         final wrapWidth = D4.getNamedArgWithDefault<int>(named, 'wrapWidth', 65);
         return t.toStringDeep(prefixLineOne: prefixLineOne, prefixOtherLines: prefixOtherLines, minLevel: minLevel, wrapWidth: wrapWidth);
       },
       'toDiagnosticsNode': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_15.CupertinoDatePicker>(target, 'CupertinoDatePicker');
         final name = D4.getOptionalNamedArg<String?>(named, 'name');
-        final style = D4.getOptionalNamedArg<$flutter_58.DiagnosticsTreeStyle?>(named, 'style');
+        final style = D4.getOptionalNamedArg<$flutter_57.DiagnosticsTreeStyle?>(named, 'style');
         return t.toDiagnosticsNode(name: name, style: style);
       },
       'debugDescribeChildren': (visitor, target, positional, named, typeArgs) {
@@ -4970,7 +5001,7 @@ BridgedClass _createCupertinoDatePickerBridge() {
       },
       'toString': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_15.CupertinoDatePicker>(target, 'CupertinoDatePicker');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.info);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.info);
         return t.toString(minLevel: minLevel);
       },
       'createState': (visitor, target, positional, named, typeArgs) {
@@ -4992,7 +5023,7 @@ BridgedClass _createCupertinoDatePickerBridge() {
         }
         final texts = D4.coerceList<String>(named['texts'], 'texts');
         final context = D4.getRequiredNamedArg<$flutter_122.BuildContext>(named, 'context', 'getColumnWidth');
-        final textStyle = D4.getOptionalNamedArg<$flutter_83.TextStyle?>(named, 'textStyle');
+        final textStyle = D4.getOptionalNamedArg<$flutter_82.TextStyle?>(named, 'textStyle');
         return $flutter_15.CupertinoDatePicker.getColumnWidth(texts: texts, context: context, textStyle: textStyle);
       },
     },
@@ -5049,12 +5080,12 @@ BridgedClass _createCupertinoTimerPickerBridge() {
     hierarchyDepth: 4,
     constructors: {
       '': (visitor, positional, named) {
-        final key = D4.getOptionalNamedArg<$flutter_59.Key?>(named, 'key');
+        final key = D4.getOptionalNamedArg<$flutter_58.Key?>(named, 'key');
         final mode = D4.getNamedArgWithDefault<$flutter_15.CupertinoTimerPickerMode>(named, 'mode', $flutter_15.CupertinoTimerPickerMode.hms);
         final initialTimerDuration = D4.getNamedArgWithDefault<Duration>(named, 'initialTimerDuration', Duration.zero);
         final minuteInterval = D4.getNamedArgWithDefault<int>(named, 'minuteInterval', 1);
         final secondInterval = D4.getNamedArgWithDefault<int>(named, 'secondInterval', 1);
-        final alignment = D4.getNamedArgWithDefault<$flutter_67.AlignmentGeometry>(named, 'alignment', $aux_flutter.Alignment.center);
+        final alignment = D4.getNamedArgWithDefault<$flutter_66.AlignmentGeometry>(named, 'alignment', $aux_flutter.Alignment.center);
         final backgroundColor = D4.getOptionalNamedArg<Color?>(named, 'backgroundColor');
         if (!named.containsKey('onTimerDurationChanged') || named['onTimerDurationChanged'] == null) {
           throw ArgumentError('CupertinoTimerPicker: Missing required named argument "onTimerDurationChanged"');
@@ -5098,28 +5129,28 @@ BridgedClass _createCupertinoTimerPickerBridge() {
       'debugFillProperties': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_15.CupertinoTimerPicker>(target, 'CupertinoTimerPicker');
         D4.requireMinArgs(positional, 1, 'debugFillProperties');
-        final properties = D4.getRequiredArg<$flutter_58.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
+        final properties = D4.getRequiredArg<$flutter_57.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
         (t as dynamic).debugFillProperties(properties);
         return null;
       },
       'toStringShallow': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_15.CupertinoTimerPicker>(target, 'CupertinoTimerPicker');
         final joiner = D4.getNamedArgWithDefault<String>(named, 'joiner', ', ');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.debug);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.debug);
         return t.toStringShallow(joiner: joiner, minLevel: minLevel);
       },
       'toStringDeep': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_15.CupertinoTimerPicker>(target, 'CupertinoTimerPicker');
         final prefixLineOne = D4.getNamedArgWithDefault<String>(named, 'prefixLineOne', '');
         final prefixOtherLines = D4.getOptionalNamedArg<String?>(named, 'prefixOtherLines');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.debug);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.debug);
         final wrapWidth = D4.getNamedArgWithDefault<int>(named, 'wrapWidth', 65);
         return t.toStringDeep(prefixLineOne: prefixLineOne, prefixOtherLines: prefixOtherLines, minLevel: minLevel, wrapWidth: wrapWidth);
       },
       'toDiagnosticsNode': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_15.CupertinoTimerPicker>(target, 'CupertinoTimerPicker');
         final name = D4.getOptionalNamedArg<String?>(named, 'name');
-        final style = D4.getOptionalNamedArg<$flutter_58.DiagnosticsTreeStyle?>(named, 'style');
+        final style = D4.getOptionalNamedArg<$flutter_57.DiagnosticsTreeStyle?>(named, 'style');
         return t.toDiagnosticsNode(name: name, style: style);
       },
       'debugDescribeChildren': (visitor, target, positional, named, typeArgs) {
@@ -5128,7 +5159,7 @@ BridgedClass _createCupertinoTimerPickerBridge() {
       },
       'toString': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_15.CupertinoTimerPicker>(target, 'CupertinoTimerPicker');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.info);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.info);
         return t.toString(minLevel: minLevel);
       },
       'createState': (visitor, target, positional, named, typeArgs) {
@@ -5194,7 +5225,7 @@ BridgedClass _createCupertinoDesktopTextSelectionControlsBridge() {
         final t = D4.validateTarget<$flutter_17.CupertinoDesktopTextSelectionControls>(target, 'CupertinoDesktopTextSelectionControls');
         D4.requireMinArgs(positional, 3, 'buildHandle');
         final context = D4.getRequiredArg<$flutter_122.BuildContext>(positional, 0, 'context', 'buildHandle');
-        final type = D4.getRequiredArg<$flutter_88.TextSelectionHandleType>(positional, 1, 'type', 'buildHandle');
+        final type = D4.getRequiredArg<$flutter_87.TextSelectionHandleType>(positional, 1, 'type', 'buildHandle');
         final textLineHeight = D4.getRequiredArg<double>(positional, 2, 'textLineHeight', 'buildHandle');
         final onTapRaw = positional.length > 3 ? positional[3] : null;
         return t.buildHandle(context, type, textLineHeight, onTapRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onTapRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
@@ -5202,7 +5233,7 @@ BridgedClass _createCupertinoDesktopTextSelectionControlsBridge() {
       'getHandleAnchor': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_17.CupertinoDesktopTextSelectionControls>(target, 'CupertinoDesktopTextSelectionControls');
         D4.requireMinArgs(positional, 2, 'getHandleAnchor');
-        final type = D4.getRequiredArg<$flutter_88.TextSelectionHandleType>(positional, 0, 'type', 'getHandleAnchor');
+        final type = D4.getRequiredArg<$flutter_87.TextSelectionHandleType>(positional, 0, 'type', 'getHandleAnchor');
         final textLineHeight = D4.getRequiredArg<double>(positional, 1, 'textLineHeight', 'getHandleAnchor');
         return t.getHandleAnchor(type, textLineHeight);
       },
@@ -5236,7 +5267,7 @@ BridgedClass _createCupertinoDesktopTextSelectionToolbarBridge() {
     hierarchyDepth: 4,
     constructors: {
       '': (visitor, positional, named) {
-        final key = D4.getOptionalNamedArg<$flutter_59.Key?>(named, 'key');
+        final key = D4.getOptionalNamedArg<$flutter_58.Key?>(named, 'key');
         final anchor = D4.getRequiredNamedArg<Offset>(named, 'anchor', 'CupertinoDesktopTextSelectionToolbar');
         if (!named.containsKey('children') || named['children'] == null) {
           throw ArgumentError('CupertinoDesktopTextSelectionToolbar: Missing required named argument "children"');
@@ -5263,28 +5294,28 @@ BridgedClass _createCupertinoDesktopTextSelectionToolbarBridge() {
       'debugFillProperties': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_18.CupertinoDesktopTextSelectionToolbar>(target, 'CupertinoDesktopTextSelectionToolbar');
         D4.requireMinArgs(positional, 1, 'debugFillProperties');
-        final properties = D4.getRequiredArg<$flutter_58.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
+        final properties = D4.getRequiredArg<$flutter_57.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
         (t as dynamic).debugFillProperties(properties);
         return null;
       },
       'toStringShallow': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_18.CupertinoDesktopTextSelectionToolbar>(target, 'CupertinoDesktopTextSelectionToolbar');
         final joiner = D4.getNamedArgWithDefault<String>(named, 'joiner', ', ');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.debug);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.debug);
         return t.toStringShallow(joiner: joiner, minLevel: minLevel);
       },
       'toStringDeep': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_18.CupertinoDesktopTextSelectionToolbar>(target, 'CupertinoDesktopTextSelectionToolbar');
         final prefixLineOne = D4.getNamedArgWithDefault<String>(named, 'prefixLineOne', '');
         final prefixOtherLines = D4.getOptionalNamedArg<String?>(named, 'prefixOtherLines');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.debug);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.debug);
         final wrapWidth = D4.getNamedArgWithDefault<int>(named, 'wrapWidth', 65);
         return t.toStringDeep(prefixLineOne: prefixLineOne, prefixOtherLines: prefixOtherLines, minLevel: minLevel, wrapWidth: wrapWidth);
       },
       'toDiagnosticsNode': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_18.CupertinoDesktopTextSelectionToolbar>(target, 'CupertinoDesktopTextSelectionToolbar');
         final name = D4.getOptionalNamedArg<String?>(named, 'name');
-        final style = D4.getOptionalNamedArg<$flutter_58.DiagnosticsTreeStyle?>(named, 'style');
+        final style = D4.getOptionalNamedArg<$flutter_57.DiagnosticsTreeStyle?>(named, 'style');
         return t.toDiagnosticsNode(name: name, style: style);
       },
       'debugDescribeChildren': (visitor, target, positional, named, typeArgs) {
@@ -5293,7 +5324,7 @@ BridgedClass _createCupertinoDesktopTextSelectionToolbarBridge() {
       },
       'toString': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_18.CupertinoDesktopTextSelectionToolbar>(target, 'CupertinoDesktopTextSelectionToolbar');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.info);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.info);
         return t.toString(minLevel: minLevel);
       },
       'build': (visitor, target, positional, named, typeArgs) {
@@ -5345,7 +5376,7 @@ BridgedClass _createCupertinoDesktopTextSelectionToolbarButtonBridge() {
     hierarchyDepth: 4,
     constructors: {
       '': (visitor, positional, named) {
-        final key = D4.getOptionalNamedArg<$flutter_59.Key?>(named, 'key');
+        final key = D4.getOptionalNamedArg<$flutter_58.Key?>(named, 'key');
         if (!named.containsKey('onPressed')) {
           throw ArgumentError('CupertinoDesktopTextSelectionToolbarButton: Missing required named argument "onPressed"');
         }
@@ -5354,7 +5385,7 @@ BridgedClass _createCupertinoDesktopTextSelectionToolbarButtonBridge() {
         return $flutter_19.CupertinoDesktopTextSelectionToolbarButton(key: key, onPressed: onPressedRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onPressedRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, child: child);
       },
       'text': (visitor, positional, named) {
-        final key = D4.getOptionalNamedArg<$flutter_59.Key?>(named, 'key');
+        final key = D4.getOptionalNamedArg<$flutter_58.Key?>(named, 'key');
         if (!named.containsKey('onPressed')) {
           throw ArgumentError('CupertinoDesktopTextSelectionToolbarButton: Missing required named argument "onPressed"');
         }
@@ -5363,8 +5394,8 @@ BridgedClass _createCupertinoDesktopTextSelectionToolbarButtonBridge() {
         return $flutter_19.CupertinoDesktopTextSelectionToolbarButton.text(key: key, onPressed: onPressedRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onPressedRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, text: text);
       },
       'buttonItem': (visitor, positional, named) {
-        final key = D4.getOptionalNamedArg<$flutter_59.Key?>(named, 'key');
-        final buttonItem = D4.getRequiredNamedArg<$flutter_109.ContextMenuButtonItem>(named, 'buttonItem', 'CupertinoDesktopTextSelectionToolbarButton');
+        final key = D4.getOptionalNamedArg<$flutter_58.Key?>(named, 'key');
+        final buttonItem = D4.getRequiredNamedArg<$flutter_108.ContextMenuButtonItem>(named, 'buttonItem', 'CupertinoDesktopTextSelectionToolbarButton');
         return $flutter_19.CupertinoDesktopTextSelectionToolbarButton.buttonItem(key: key, buttonItem: buttonItem);
       },
     },
@@ -5388,28 +5419,28 @@ BridgedClass _createCupertinoDesktopTextSelectionToolbarButtonBridge() {
       'debugFillProperties': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_19.CupertinoDesktopTextSelectionToolbarButton>(target, 'CupertinoDesktopTextSelectionToolbarButton');
         D4.requireMinArgs(positional, 1, 'debugFillProperties');
-        final properties = D4.getRequiredArg<$flutter_58.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
+        final properties = D4.getRequiredArg<$flutter_57.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
         (t as dynamic).debugFillProperties(properties);
         return null;
       },
       'toStringShallow': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_19.CupertinoDesktopTextSelectionToolbarButton>(target, 'CupertinoDesktopTextSelectionToolbarButton');
         final joiner = D4.getNamedArgWithDefault<String>(named, 'joiner', ', ');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.debug);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.debug);
         return t.toStringShallow(joiner: joiner, minLevel: minLevel);
       },
       'toStringDeep': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_19.CupertinoDesktopTextSelectionToolbarButton>(target, 'CupertinoDesktopTextSelectionToolbarButton');
         final prefixLineOne = D4.getNamedArgWithDefault<String>(named, 'prefixLineOne', '');
         final prefixOtherLines = D4.getOptionalNamedArg<String?>(named, 'prefixOtherLines');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.debug);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.debug);
         final wrapWidth = D4.getNamedArgWithDefault<int>(named, 'wrapWidth', 65);
         return t.toStringDeep(prefixLineOne: prefixLineOne, prefixOtherLines: prefixOtherLines, minLevel: minLevel, wrapWidth: wrapWidth);
       },
       'toDiagnosticsNode': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_19.CupertinoDesktopTextSelectionToolbarButton>(target, 'CupertinoDesktopTextSelectionToolbarButton');
         final name = D4.getOptionalNamedArg<String?>(named, 'name');
-        final style = D4.getOptionalNamedArg<$flutter_58.DiagnosticsTreeStyle?>(named, 'style');
+        final style = D4.getOptionalNamedArg<$flutter_57.DiagnosticsTreeStyle?>(named, 'style');
         return t.toDiagnosticsNode(name: name, style: style);
       },
       'debugDescribeChildren': (visitor, target, positional, named, typeArgs) {
@@ -5418,7 +5449,7 @@ BridgedClass _createCupertinoDesktopTextSelectionToolbarButtonBridge() {
       },
       'toString': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_19.CupertinoDesktopTextSelectionToolbarButton>(target, 'CupertinoDesktopTextSelectionToolbarButton');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.info);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.info);
         return t.toString(minLevel: minLevel);
       },
       'createState': (visitor, target, positional, named, typeArgs) {
@@ -5472,7 +5503,7 @@ BridgedClass _createCupertinoAlertDialogBridge() {
     hierarchyDepth: 4,
     constructors: {
       '': (visitor, positional, named) {
-        final key = D4.getOptionalNamedArg<$flutter_59.Key?>(named, 'key');
+        final key = D4.getOptionalNamedArg<$flutter_58.Key?>(named, 'key');
         final title = D4.getOptionalNamedArg<$flutter_122.Widget?>(named, 'title');
         final content = D4.getOptionalNamedArg<$flutter_122.Widget?>(named, 'content');
         final actions = named.containsKey('actions') && named['actions'] != null
@@ -5508,28 +5539,28 @@ BridgedClass _createCupertinoAlertDialogBridge() {
       'debugFillProperties': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_20.CupertinoAlertDialog>(target, 'CupertinoAlertDialog');
         D4.requireMinArgs(positional, 1, 'debugFillProperties');
-        final properties = D4.getRequiredArg<$flutter_58.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
+        final properties = D4.getRequiredArg<$flutter_57.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
         (t as dynamic).debugFillProperties(properties);
         return null;
       },
       'toStringShallow': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_20.CupertinoAlertDialog>(target, 'CupertinoAlertDialog');
         final joiner = D4.getNamedArgWithDefault<String>(named, 'joiner', ', ');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.debug);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.debug);
         return t.toStringShallow(joiner: joiner, minLevel: minLevel);
       },
       'toStringDeep': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_20.CupertinoAlertDialog>(target, 'CupertinoAlertDialog');
         final prefixLineOne = D4.getNamedArgWithDefault<String>(named, 'prefixLineOne', '');
         final prefixOtherLines = D4.getOptionalNamedArg<String?>(named, 'prefixOtherLines');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.debug);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.debug);
         final wrapWidth = D4.getNamedArgWithDefault<int>(named, 'wrapWidth', 65);
         return t.toStringDeep(prefixLineOne: prefixLineOne, prefixOtherLines: prefixOtherLines, minLevel: minLevel, wrapWidth: wrapWidth);
       },
       'toDiagnosticsNode': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_20.CupertinoAlertDialog>(target, 'CupertinoAlertDialog');
         final name = D4.getOptionalNamedArg<String?>(named, 'name');
-        final style = D4.getOptionalNamedArg<$flutter_58.DiagnosticsTreeStyle?>(named, 'style');
+        final style = D4.getOptionalNamedArg<$flutter_57.DiagnosticsTreeStyle?>(named, 'style');
         return t.toDiagnosticsNode(name: name, style: style);
       },
       'debugDescribeChildren': (visitor, target, positional, named, typeArgs) {
@@ -5538,7 +5569,7 @@ BridgedClass _createCupertinoAlertDialogBridge() {
       },
       'toString': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_20.CupertinoAlertDialog>(target, 'CupertinoAlertDialog');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.info);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.info);
         return t.toString(minLevel: minLevel);
       },
       'createState': (visitor, target, positional, named, typeArgs) {
@@ -5593,7 +5624,7 @@ BridgedClass _createCupertinoPopupSurfaceBridge() {
     hierarchyDepth: 4,
     constructors: {
       '': (visitor, positional, named) {
-        final key = D4.getOptionalNamedArg<$flutter_59.Key?>(named, 'key');
+        final key = D4.getOptionalNamedArg<$flutter_58.Key?>(named, 'key');
         final isSurfacePainted = D4.getNamedArgWithDefault<bool>(named, 'isSurfacePainted', true);
         final child = D4.getRequiredNamedArg<$flutter_122.Widget>(named, 'child', 'CupertinoPopupSurface');
         if (!named.containsKey('blurSigma')) {
@@ -5625,28 +5656,28 @@ BridgedClass _createCupertinoPopupSurfaceBridge() {
       'debugFillProperties': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_20.CupertinoPopupSurface>(target, 'CupertinoPopupSurface');
         D4.requireMinArgs(positional, 1, 'debugFillProperties');
-        final properties = D4.getRequiredArg<$flutter_58.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
+        final properties = D4.getRequiredArg<$flutter_57.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
         (t as dynamic).debugFillProperties(properties);
         return null;
       },
       'toStringShallow': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_20.CupertinoPopupSurface>(target, 'CupertinoPopupSurface');
         final joiner = D4.getNamedArgWithDefault<String>(named, 'joiner', ', ');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.debug);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.debug);
         return t.toStringShallow(joiner: joiner, minLevel: minLevel);
       },
       'toStringDeep': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_20.CupertinoPopupSurface>(target, 'CupertinoPopupSurface');
         final prefixLineOne = D4.getNamedArgWithDefault<String>(named, 'prefixLineOne', '');
         final prefixOtherLines = D4.getOptionalNamedArg<String?>(named, 'prefixOtherLines');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.debug);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.debug);
         final wrapWidth = D4.getNamedArgWithDefault<int>(named, 'wrapWidth', 65);
         return t.toStringDeep(prefixLineOne: prefixLineOne, prefixOtherLines: prefixOtherLines, minLevel: minLevel, wrapWidth: wrapWidth);
       },
       'toDiagnosticsNode': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_20.CupertinoPopupSurface>(target, 'CupertinoPopupSurface');
         final name = D4.getOptionalNamedArg<String?>(named, 'name');
-        final style = D4.getOptionalNamedArg<$flutter_58.DiagnosticsTreeStyle?>(named, 'style');
+        final style = D4.getOptionalNamedArg<$flutter_57.DiagnosticsTreeStyle?>(named, 'style');
         return t.toDiagnosticsNode(name: name, style: style);
       },
       'debugDescribeChildren': (visitor, target, positional, named, typeArgs) {
@@ -5655,7 +5686,7 @@ BridgedClass _createCupertinoPopupSurfaceBridge() {
       },
       'toString': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_20.CupertinoPopupSurface>(target, 'CupertinoPopupSurface');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.info);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.info);
         return t.toString(minLevel: minLevel);
       },
       'build': (visitor, target, positional, named, typeArgs) {
@@ -5723,7 +5754,7 @@ BridgedClass _createCupertinoActionSheetBridge() {
     hierarchyDepth: 4,
     constructors: {
       '': (visitor, positional, named) {
-        final key = D4.getOptionalNamedArg<$flutter_59.Key?>(named, 'key');
+        final key = D4.getOptionalNamedArg<$flutter_58.Key?>(named, 'key');
         final title = D4.getOptionalNamedArg<$flutter_122.Widget?>(named, 'title');
         final message = D4.getOptionalNamedArg<$flutter_122.Widget?>(named, 'message');
         final actions = D4.coerceListOrNull<$flutter_122.Widget>(named['actions'], 'actions');
@@ -5755,28 +5786,28 @@ BridgedClass _createCupertinoActionSheetBridge() {
       'debugFillProperties': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_20.CupertinoActionSheet>(target, 'CupertinoActionSheet');
         D4.requireMinArgs(positional, 1, 'debugFillProperties');
-        final properties = D4.getRequiredArg<$flutter_58.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
+        final properties = D4.getRequiredArg<$flutter_57.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
         (t as dynamic).debugFillProperties(properties);
         return null;
       },
       'toStringShallow': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_20.CupertinoActionSheet>(target, 'CupertinoActionSheet');
         final joiner = D4.getNamedArgWithDefault<String>(named, 'joiner', ', ');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.debug);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.debug);
         return t.toStringShallow(joiner: joiner, minLevel: minLevel);
       },
       'toStringDeep': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_20.CupertinoActionSheet>(target, 'CupertinoActionSheet');
         final prefixLineOne = D4.getNamedArgWithDefault<String>(named, 'prefixLineOne', '');
         final prefixOtherLines = D4.getOptionalNamedArg<String?>(named, 'prefixOtherLines');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.debug);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.debug);
         final wrapWidth = D4.getNamedArgWithDefault<int>(named, 'wrapWidth', 65);
         return t.toStringDeep(prefixLineOne: prefixLineOne, prefixOtherLines: prefixOtherLines, minLevel: minLevel, wrapWidth: wrapWidth);
       },
       'toDiagnosticsNode': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_20.CupertinoActionSheet>(target, 'CupertinoActionSheet');
         final name = D4.getOptionalNamedArg<String?>(named, 'name');
-        final style = D4.getOptionalNamedArg<$flutter_58.DiagnosticsTreeStyle?>(named, 'style');
+        final style = D4.getOptionalNamedArg<$flutter_57.DiagnosticsTreeStyle?>(named, 'style');
         return t.toDiagnosticsNode(name: name, style: style);
       },
       'debugDescribeChildren': (visitor, target, positional, named, typeArgs) {
@@ -5785,7 +5816,7 @@ BridgedClass _createCupertinoActionSheetBridge() {
       },
       'toString': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_20.CupertinoActionSheet>(target, 'CupertinoActionSheet');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.info);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.info);
         return t.toString(minLevel: minLevel);
       },
       'createState': (visitor, target, positional, named, typeArgs) {
@@ -5839,14 +5870,14 @@ BridgedClass _createCupertinoActionSheetActionBridge() {
     hierarchyDepth: 4,
     constructors: {
       '': (visitor, positional, named) {
-        final key = D4.getOptionalNamedArg<$flutter_59.Key?>(named, 'key');
+        final key = D4.getOptionalNamedArg<$flutter_58.Key?>(named, 'key');
         if (!named.containsKey('onPressed') || named['onPressed'] == null) {
           throw ArgumentError('CupertinoActionSheetAction: Missing required named argument "onPressed"');
         }
         final onPressedRaw = named['onPressed'];
         final isDefaultAction = D4.getNamedArgWithDefault<bool>(named, 'isDefaultAction', false);
         final isDestructiveAction = D4.getNamedArgWithDefault<bool>(named, 'isDestructiveAction', false);
-        final mouseCursor = D4.getOptionalNamedArg<$flutter_92.MouseCursor?>(named, 'mouseCursor');
+        final mouseCursor = D4.getOptionalNamedArg<$flutter_91.MouseCursor?>(named, 'mouseCursor');
         final focusNode = D4.getOptionalNamedArg<$flutter_119.FocusNode?>(named, 'focusNode');
         final focusColor = D4.getOptionalNamedArg<Color?>(named, 'focusColor');
         final child = D4.getRequiredNamedArg<$flutter_122.Widget>(named, 'child', 'CupertinoActionSheetAction');
@@ -5876,28 +5907,28 @@ BridgedClass _createCupertinoActionSheetActionBridge() {
       'debugFillProperties': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_20.CupertinoActionSheetAction>(target, 'CupertinoActionSheetAction');
         D4.requireMinArgs(positional, 1, 'debugFillProperties');
-        final properties = D4.getRequiredArg<$flutter_58.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
+        final properties = D4.getRequiredArg<$flutter_57.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
         (t as dynamic).debugFillProperties(properties);
         return null;
       },
       'toStringShallow': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_20.CupertinoActionSheetAction>(target, 'CupertinoActionSheetAction');
         final joiner = D4.getNamedArgWithDefault<String>(named, 'joiner', ', ');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.debug);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.debug);
         return t.toStringShallow(joiner: joiner, minLevel: minLevel);
       },
       'toStringDeep': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_20.CupertinoActionSheetAction>(target, 'CupertinoActionSheetAction');
         final prefixLineOne = D4.getNamedArgWithDefault<String>(named, 'prefixLineOne', '');
         final prefixOtherLines = D4.getOptionalNamedArg<String?>(named, 'prefixOtherLines');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.debug);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.debug);
         final wrapWidth = D4.getNamedArgWithDefault<int>(named, 'wrapWidth', 65);
         return t.toStringDeep(prefixLineOne: prefixLineOne, prefixOtherLines: prefixOtherLines, minLevel: minLevel, wrapWidth: wrapWidth);
       },
       'toDiagnosticsNode': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_20.CupertinoActionSheetAction>(target, 'CupertinoActionSheetAction');
         final name = D4.getOptionalNamedArg<String?>(named, 'name');
-        final style = D4.getOptionalNamedArg<$flutter_58.DiagnosticsTreeStyle?>(named, 'style');
+        final style = D4.getOptionalNamedArg<$flutter_57.DiagnosticsTreeStyle?>(named, 'style');
         return t.toDiagnosticsNode(name: name, style: style);
       },
       'debugDescribeChildren': (visitor, target, positional, named, typeArgs) {
@@ -5906,7 +5937,7 @@ BridgedClass _createCupertinoActionSheetActionBridge() {
       },
       'toString': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_20.CupertinoActionSheetAction>(target, 'CupertinoActionSheetAction');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.info);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.info);
         return t.toString(minLevel: minLevel);
       },
       'createState': (visitor, target, positional, named, typeArgs) {
@@ -5961,12 +5992,12 @@ BridgedClass _createCupertinoDialogActionBridge() {
     hierarchyDepth: 4,
     constructors: {
       '': (visitor, positional, named) {
-        final key = D4.getOptionalNamedArg<$flutter_59.Key?>(named, 'key');
+        final key = D4.getOptionalNamedArg<$flutter_58.Key?>(named, 'key');
         final onPressedRaw = named['onPressed'];
         final isDefaultAction = D4.getNamedArgWithDefault<bool>(named, 'isDefaultAction', false);
         final isDestructiveAction = D4.getNamedArgWithDefault<bool>(named, 'isDestructiveAction', false);
-        final textStyle = D4.getOptionalNamedArg<$flutter_83.TextStyle?>(named, 'textStyle');
-        final mouseCursor = D4.getOptionalNamedArg<$flutter_92.MouseCursor?>(named, 'mouseCursor');
+        final textStyle = D4.getOptionalNamedArg<$flutter_82.TextStyle?>(named, 'textStyle');
+        final mouseCursor = D4.getOptionalNamedArg<$flutter_91.MouseCursor?>(named, 'mouseCursor');
         final child = D4.getRequiredNamedArg<$flutter_122.Widget>(named, 'child', 'CupertinoDialogAction');
         return $flutter_20.CupertinoDialogAction(key: key, onPressed: onPressedRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onPressedRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, isDefaultAction: isDefaultAction, isDestructiveAction: isDestructiveAction, textStyle: textStyle, mouseCursor: mouseCursor, child: child);
       },
@@ -5993,28 +6024,28 @@ BridgedClass _createCupertinoDialogActionBridge() {
       'debugFillProperties': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_20.CupertinoDialogAction>(target, 'CupertinoDialogAction');
         D4.requireMinArgs(positional, 1, 'debugFillProperties');
-        final properties = D4.getRequiredArg<$flutter_58.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
+        final properties = D4.getRequiredArg<$flutter_57.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
         (t as dynamic).debugFillProperties(properties);
         return null;
       },
       'toStringShallow': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_20.CupertinoDialogAction>(target, 'CupertinoDialogAction');
         final joiner = D4.getNamedArgWithDefault<String>(named, 'joiner', ', ');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.debug);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.debug);
         return t.toStringShallow(joiner: joiner, minLevel: minLevel);
       },
       'toStringDeep': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_20.CupertinoDialogAction>(target, 'CupertinoDialogAction');
         final prefixLineOne = D4.getNamedArgWithDefault<String>(named, 'prefixLineOne', '');
         final prefixOtherLines = D4.getOptionalNamedArg<String?>(named, 'prefixOtherLines');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.debug);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.debug);
         final wrapWidth = D4.getNamedArgWithDefault<int>(named, 'wrapWidth', 65);
         return t.toStringDeep(prefixLineOne: prefixLineOne, prefixOtherLines: prefixOtherLines, minLevel: minLevel, wrapWidth: wrapWidth);
       },
       'toDiagnosticsNode': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_20.CupertinoDialogAction>(target, 'CupertinoDialogAction');
         final name = D4.getOptionalNamedArg<String?>(named, 'name');
-        final style = D4.getOptionalNamedArg<$flutter_58.DiagnosticsTreeStyle?>(named, 'style');
+        final style = D4.getOptionalNamedArg<$flutter_57.DiagnosticsTreeStyle?>(named, 'style');
         return t.toDiagnosticsNode(name: name, style: style);
       },
       'debugDescribeChildren': (visitor, target, positional, named, typeArgs) {
@@ -6023,7 +6054,7 @@ BridgedClass _createCupertinoDialogActionBridge() {
       },
       'toString': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_20.CupertinoDialogAction>(target, 'CupertinoDialogAction');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.info);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.info);
         return t.toString(minLevel: minLevel);
       },
       'createState': (visitor, target, positional, named, typeArgs) {
@@ -6077,10 +6108,10 @@ BridgedClass _createCupertinoExpansionTileBridge() {
     hierarchyDepth: 4,
     constructors: {
       '': (visitor, positional, named) {
-        final key = D4.getOptionalNamedArg<$flutter_59.Key?>(named, 'key');
+        final key = D4.getOptionalNamedArg<$flutter_58.Key?>(named, 'key');
         final title = D4.getRequiredNamedArg<$flutter_122.Widget>(named, 'title', 'CupertinoExpansionTile');
         final child = D4.getRequiredNamedArg<$flutter_122.Widget>(named, 'child', 'CupertinoExpansionTile');
-        final controller = D4.getOptionalNamedArg<$flutter_118.ExpansibleController?>(named, 'controller');
+        final controller = D4.getOptionalNamedArg<$flutter_117.ExpansibleController?>(named, 'controller');
         final transitionMode = D4.getNamedArgWithDefault<$flutter_21.ExpansionTileTransitionMode>(named, 'transitionMode', $flutter_21.ExpansionTileTransitionMode.fade);
         return $flutter_21.CupertinoExpansionTile(key: key, title: title, child: child, controller: controller, transitionMode: transitionMode);
       },
@@ -6105,28 +6136,28 @@ BridgedClass _createCupertinoExpansionTileBridge() {
       'debugFillProperties': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_21.CupertinoExpansionTile>(target, 'CupertinoExpansionTile');
         D4.requireMinArgs(positional, 1, 'debugFillProperties');
-        final properties = D4.getRequiredArg<$flutter_58.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
+        final properties = D4.getRequiredArg<$flutter_57.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
         (t as dynamic).debugFillProperties(properties);
         return null;
       },
       'toStringShallow': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_21.CupertinoExpansionTile>(target, 'CupertinoExpansionTile');
         final joiner = D4.getNamedArgWithDefault<String>(named, 'joiner', ', ');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.debug);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.debug);
         return t.toStringShallow(joiner: joiner, minLevel: minLevel);
       },
       'toStringDeep': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_21.CupertinoExpansionTile>(target, 'CupertinoExpansionTile');
         final prefixLineOne = D4.getNamedArgWithDefault<String>(named, 'prefixLineOne', '');
         final prefixOtherLines = D4.getOptionalNamedArg<String?>(named, 'prefixOtherLines');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.debug);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.debug);
         final wrapWidth = D4.getNamedArgWithDefault<int>(named, 'wrapWidth', 65);
         return t.toStringDeep(prefixLineOne: prefixLineOne, prefixOtherLines: prefixOtherLines, minLevel: minLevel, wrapWidth: wrapWidth);
       },
       'toDiagnosticsNode': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_21.CupertinoExpansionTile>(target, 'CupertinoExpansionTile');
         final name = D4.getOptionalNamedArg<String?>(named, 'name');
-        final style = D4.getOptionalNamedArg<$flutter_58.DiagnosticsTreeStyle?>(named, 'style');
+        final style = D4.getOptionalNamedArg<$flutter_57.DiagnosticsTreeStyle?>(named, 'style');
         return t.toDiagnosticsNode(name: name, style: style);
       },
       'debugDescribeChildren': (visitor, target, positional, named, typeArgs) {
@@ -6135,7 +6166,7 @@ BridgedClass _createCupertinoExpansionTileBridge() {
       },
       'toString': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_21.CupertinoExpansionTile>(target, 'CupertinoExpansionTile');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.info);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.info);
         return t.toString(minLevel: minLevel);
       },
       'createState': (visitor, target, positional, named, typeArgs) {
@@ -6187,10 +6218,10 @@ BridgedClass _createCupertinoFormRowBridge() {
     hierarchyDepth: 4,
     constructors: {
       '': (visitor, positional, named) {
-        final key = D4.getOptionalNamedArg<$flutter_59.Key?>(named, 'key');
+        final key = D4.getOptionalNamedArg<$flutter_58.Key?>(named, 'key');
         final child = D4.getRequiredNamedArg<$flutter_122.Widget>(named, 'child', 'CupertinoFormRow');
         final prefix = D4.getOptionalNamedArg<$flutter_122.Widget?>(named, 'prefix');
-        final padding = D4.getOptionalNamedArg<$flutter_74.EdgeInsetsGeometry?>(named, 'padding');
+        final padding = D4.getOptionalNamedArg<$flutter_73.EdgeInsetsGeometry?>(named, 'padding');
         final helper = D4.getOptionalNamedArg<$flutter_122.Widget?>(named, 'helper');
         final error = D4.getOptionalNamedArg<$flutter_122.Widget?>(named, 'error');
         return $flutter_22.CupertinoFormRow(key: key, child: child, prefix: prefix, padding: padding, helper: helper, error: error);
@@ -6217,28 +6248,28 @@ BridgedClass _createCupertinoFormRowBridge() {
       'debugFillProperties': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_22.CupertinoFormRow>(target, 'CupertinoFormRow');
         D4.requireMinArgs(positional, 1, 'debugFillProperties');
-        final properties = D4.getRequiredArg<$flutter_58.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
+        final properties = D4.getRequiredArg<$flutter_57.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
         (t as dynamic).debugFillProperties(properties);
         return null;
       },
       'toStringShallow': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_22.CupertinoFormRow>(target, 'CupertinoFormRow');
         final joiner = D4.getNamedArgWithDefault<String>(named, 'joiner', ', ');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.debug);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.debug);
         return t.toStringShallow(joiner: joiner, minLevel: minLevel);
       },
       'toStringDeep': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_22.CupertinoFormRow>(target, 'CupertinoFormRow');
         final prefixLineOne = D4.getNamedArgWithDefault<String>(named, 'prefixLineOne', '');
         final prefixOtherLines = D4.getOptionalNamedArg<String?>(named, 'prefixOtherLines');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.debug);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.debug);
         final wrapWidth = D4.getNamedArgWithDefault<int>(named, 'wrapWidth', 65);
         return t.toStringDeep(prefixLineOne: prefixLineOne, prefixOtherLines: prefixOtherLines, minLevel: minLevel, wrapWidth: wrapWidth);
       },
       'toDiagnosticsNode': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_22.CupertinoFormRow>(target, 'CupertinoFormRow');
         final name = D4.getOptionalNamedArg<String?>(named, 'name');
-        final style = D4.getOptionalNamedArg<$flutter_58.DiagnosticsTreeStyle?>(named, 'style');
+        final style = D4.getOptionalNamedArg<$flutter_57.DiagnosticsTreeStyle?>(named, 'style');
         return t.toDiagnosticsNode(name: name, style: style);
       },
       'debugDescribeChildren': (visitor, target, positional, named, typeArgs) {
@@ -6247,7 +6278,7 @@ BridgedClass _createCupertinoFormRowBridge() {
       },
       'toString': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_22.CupertinoFormRow>(target, 'CupertinoFormRow');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.info);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.info);
         return t.toString(minLevel: minLevel);
       },
       'build': (visitor, target, positional, named, typeArgs) {
@@ -6302,21 +6333,21 @@ BridgedClass _createCupertinoFormSectionBridge() {
     hierarchyDepth: 4,
     constructors: {
       '': (visitor, positional, named) {
-        final key = D4.getOptionalNamedArg<$flutter_59.Key?>(named, 'key');
+        final key = D4.getOptionalNamedArg<$flutter_58.Key?>(named, 'key');
         if (!named.containsKey('children') || named['children'] == null) {
           throw ArgumentError('CupertinoFormSection: Missing required named argument "children"');
         }
         final children = D4.coerceList<$flutter_122.Widget>(named['children'], 'children');
         final header = D4.getOptionalNamedArg<$flutter_122.Widget?>(named, 'header');
         final footer = D4.getOptionalNamedArg<$flutter_122.Widget?>(named, 'footer');
-        final margin = D4.getNamedArgWithDefault<$flutter_74.EdgeInsetsGeometry>(named, 'margin', $aux_flutter.EdgeInsets.zero);
+        final margin = D4.getNamedArgWithDefault<$flutter_73.EdgeInsetsGeometry>(named, 'margin', $aux_flutter.EdgeInsets.zero);
         final backgroundColor = D4.getNamedArgWithDefault<Color>(named, 'backgroundColor', $flutter_10.CupertinoColors.systemGroupedBackground);
-        final decoration = D4.getOptionalNamedArg<$flutter_72.BoxDecoration?>(named, 'decoration');
+        final decoration = D4.getOptionalNamedArg<$flutter_71.BoxDecoration?>(named, 'decoration');
         final clipBehavior = D4.getNamedArgWithDefault<Clip>(named, 'clipBehavior', $dart_ui.Clip.none);
         return $flutter_23.CupertinoFormSection(key: key, children: children, header: header, footer: footer, margin: margin, backgroundColor: backgroundColor, decoration: decoration, clipBehavior: clipBehavior);
       },
       'insetGrouped': (visitor, positional, named) {
-        final key = D4.getOptionalNamedArg<$flutter_59.Key?>(named, 'key');
+        final key = D4.getOptionalNamedArg<$flutter_58.Key?>(named, 'key');
         if (!named.containsKey('children') || named['children'] == null) {
           throw ArgumentError('CupertinoFormSection: Missing required named argument "children"');
         }
@@ -6324,13 +6355,13 @@ BridgedClass _createCupertinoFormSectionBridge() {
         final header = D4.getOptionalNamedArg<$flutter_122.Widget?>(named, 'header');
         final footer = D4.getOptionalNamedArg<$flutter_122.Widget?>(named, 'footer');
         final backgroundColor = D4.getNamedArgWithDefault<Color>(named, 'backgroundColor', $flutter_10.CupertinoColors.systemGroupedBackground);
-        final decoration = D4.getOptionalNamedArg<$flutter_72.BoxDecoration?>(named, 'decoration');
+        final decoration = D4.getOptionalNamedArg<$flutter_71.BoxDecoration?>(named, 'decoration');
         final clipBehavior = D4.getNamedArgWithDefault<Clip>(named, 'clipBehavior', $dart_ui.Clip.none);
         if (!named.containsKey('margin')) {
           return $flutter_23.CupertinoFormSection.insetGrouped(key: key, children: children, header: header, footer: footer, backgroundColor: backgroundColor, decoration: decoration, clipBehavior: clipBehavior);
         }
         if (named.containsKey('margin')) {
-          final margin = D4.getRequiredNamedArg<$flutter_74.EdgeInsetsGeometry>(named, 'margin', 'CupertinoFormSection');
+          final margin = D4.getRequiredNamedArg<$flutter_73.EdgeInsetsGeometry>(named, 'margin', 'CupertinoFormSection');
           return $flutter_23.CupertinoFormSection.insetGrouped(key: key, children: children, header: header, footer: footer, backgroundColor: backgroundColor, decoration: decoration, clipBehavior: clipBehavior, margin: margin);
         }
         throw StateError('Unreachable: all named parameter combinations should be covered');
@@ -6359,28 +6390,28 @@ BridgedClass _createCupertinoFormSectionBridge() {
       'debugFillProperties': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_23.CupertinoFormSection>(target, 'CupertinoFormSection');
         D4.requireMinArgs(positional, 1, 'debugFillProperties');
-        final properties = D4.getRequiredArg<$flutter_58.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
+        final properties = D4.getRequiredArg<$flutter_57.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
         (t as dynamic).debugFillProperties(properties);
         return null;
       },
       'toStringShallow': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_23.CupertinoFormSection>(target, 'CupertinoFormSection');
         final joiner = D4.getNamedArgWithDefault<String>(named, 'joiner', ', ');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.debug);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.debug);
         return t.toStringShallow(joiner: joiner, minLevel: minLevel);
       },
       'toStringDeep': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_23.CupertinoFormSection>(target, 'CupertinoFormSection');
         final prefixLineOne = D4.getNamedArgWithDefault<String>(named, 'prefixLineOne', '');
         final prefixOtherLines = D4.getOptionalNamedArg<String?>(named, 'prefixOtherLines');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.debug);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.debug);
         final wrapWidth = D4.getNamedArgWithDefault<int>(named, 'wrapWidth', 65);
         return t.toStringDeep(prefixLineOne: prefixLineOne, prefixOtherLines: prefixOtherLines, minLevel: minLevel, wrapWidth: wrapWidth);
       },
       'toDiagnosticsNode': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_23.CupertinoFormSection>(target, 'CupertinoFormSection');
         final name = D4.getOptionalNamedArg<String?>(named, 'name');
-        final style = D4.getOptionalNamedArg<$flutter_58.DiagnosticsTreeStyle?>(named, 'style');
+        final style = D4.getOptionalNamedArg<$flutter_57.DiagnosticsTreeStyle?>(named, 'style');
         return t.toDiagnosticsNode(name: name, style: style);
       },
       'debugDescribeChildren': (visitor, target, positional, named, typeArgs) {
@@ -6389,7 +6420,7 @@ BridgedClass _createCupertinoFormSectionBridge() {
       },
       'toString': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_23.CupertinoFormSection>(target, 'CupertinoFormSection');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.info);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.info);
         return t.toString(minLevel: minLevel);
       },
       'build': (visitor, target, positional, named, typeArgs) {
@@ -6501,7 +6532,7 @@ BridgedClass _createCupertinoIconThemeDataBridge() {
       'debugFillProperties': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_24.CupertinoIconThemeData>(target, 'CupertinoIconThemeData');
         D4.requireMinArgs(positional, 1, 'debugFillProperties');
-        final properties = D4.getRequiredArg<$flutter_58.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
+        final properties = D4.getRequiredArg<$flutter_57.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
         (t as dynamic).debugFillProperties(properties);
         return null;
       },
@@ -6511,13 +6542,13 @@ BridgedClass _createCupertinoIconThemeDataBridge() {
       },
       'toString': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_24.CupertinoIconThemeData>(target, 'CupertinoIconThemeData');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.info);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.info);
         return t.toString(minLevel: minLevel);
       },
       'toDiagnosticsNode': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_24.CupertinoIconThemeData>(target, 'CupertinoIconThemeData');
         final name = D4.getOptionalNamedArg<String?>(named, 'name');
-        final style = D4.getOptionalNamedArg<$flutter_58.DiagnosticsTreeStyle?>(named, 'style');
+        final style = D4.getOptionalNamedArg<$flutter_57.DiagnosticsTreeStyle?>(named, 'style');
         return t.toDiagnosticsNode(name: name, style: style);
       },
       '==': (visitor, target, positional, named, typeArgs) {
@@ -9235,7 +9266,7 @@ BridgedClass _createCupertinoUserInterfaceLevelBridge() {
     hierarchyDepth: 5,
     constructors: {
       '': (visitor, positional, named) {
-        final key = D4.getOptionalNamedArg<$flutter_59.Key?>(named, 'key');
+        final key = D4.getOptionalNamedArg<$flutter_58.Key?>(named, 'key');
         final data = D4.getRequiredNamedArg<$flutter_26.CupertinoUserInterfaceLevelData>(named, 'data', 'CupertinoUserInterfaceLevel');
         final child = D4.getRequiredNamedArg<$flutter_122.Widget>(named, 'child', 'CupertinoUserInterfaceLevel');
         return $flutter_26.CupertinoUserInterfaceLevel(key: key, data: data, child: child);
@@ -9258,28 +9289,28 @@ BridgedClass _createCupertinoUserInterfaceLevelBridge() {
       'debugFillProperties': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_26.CupertinoUserInterfaceLevel>(target, 'CupertinoUserInterfaceLevel');
         D4.requireMinArgs(positional, 1, 'debugFillProperties');
-        final properties = D4.getRequiredArg<$flutter_58.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
+        final properties = D4.getRequiredArg<$flutter_57.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
         (t as dynamic).debugFillProperties(properties);
         return null;
       },
       'toStringShallow': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_26.CupertinoUserInterfaceLevel>(target, 'CupertinoUserInterfaceLevel');
         final joiner = D4.getNamedArgWithDefault<String>(named, 'joiner', ', ');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.debug);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.debug);
         return t.toStringShallow(joiner: joiner, minLevel: minLevel);
       },
       'toStringDeep': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_26.CupertinoUserInterfaceLevel>(target, 'CupertinoUserInterfaceLevel');
         final prefixLineOne = D4.getNamedArgWithDefault<String>(named, 'prefixLineOne', '');
         final prefixOtherLines = D4.getOptionalNamedArg<String?>(named, 'prefixOtherLines');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.debug);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.debug);
         final wrapWidth = D4.getNamedArgWithDefault<int>(named, 'wrapWidth', 65);
         return t.toStringDeep(prefixLineOne: prefixLineOne, prefixOtherLines: prefixOtherLines, minLevel: minLevel, wrapWidth: wrapWidth);
       },
       'toDiagnosticsNode': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_26.CupertinoUserInterfaceLevel>(target, 'CupertinoUserInterfaceLevel');
         final name = D4.getOptionalNamedArg<String?>(named, 'name');
-        final style = D4.getOptionalNamedArg<$flutter_58.DiagnosticsTreeStyle?>(named, 'style');
+        final style = D4.getOptionalNamedArg<$flutter_57.DiagnosticsTreeStyle?>(named, 'style');
         return t.toDiagnosticsNode(name: name, style: style);
       },
       'debugDescribeChildren': (visitor, target, positional, named, typeArgs) {
@@ -9288,7 +9319,7 @@ BridgedClass _createCupertinoUserInterfaceLevelBridge() {
       },
       'toString': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_26.CupertinoUserInterfaceLevel>(target, 'CupertinoUserInterfaceLevel');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.info);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.info);
         return t.toString(minLevel: minLevel);
       },
       'updateShouldNotify': (visitor, target, positional, named, typeArgs) {
@@ -9355,12 +9386,12 @@ BridgedClass _createCupertinoListSectionBridge() {
     hierarchyDepth: 4,
     constructors: {
       '': (visitor, positional, named) {
-        final key = D4.getOptionalNamedArg<$flutter_59.Key?>(named, 'key');
+        final key = D4.getOptionalNamedArg<$flutter_58.Key?>(named, 'key');
         final children = D4.coerceListOrNull<$flutter_122.Widget>(named['children'], 'children');
         final header = D4.getOptionalNamedArg<$flutter_122.Widget?>(named, 'header');
         final footer = D4.getOptionalNamedArg<$flutter_122.Widget?>(named, 'footer');
         final backgroundColor = D4.getNamedArgWithDefault<Color>(named, 'backgroundColor', $flutter_10.CupertinoColors.systemGroupedBackground);
-        final decoration = D4.getOptionalNamedArg<$flutter_72.BoxDecoration?>(named, 'decoration');
+        final decoration = D4.getOptionalNamedArg<$flutter_71.BoxDecoration?>(named, 'decoration');
         final clipBehavior = D4.getNamedArgWithDefault<Clip>(named, 'clipBehavior', $dart_ui.Clip.none);
         final additionalDividerMargin = D4.getOptionalNamedArg<double?>(named, 'additionalDividerMargin');
         final hasLeading = D4.getNamedArgWithDefault<bool>(named, 'hasLeading', true);
@@ -9369,7 +9400,7 @@ BridgedClass _createCupertinoListSectionBridge() {
           return $flutter_27.CupertinoListSection(key: key, children: children, header: header, footer: footer, backgroundColor: backgroundColor, decoration: decoration, clipBehavior: clipBehavior, additionalDividerMargin: additionalDividerMargin, hasLeading: hasLeading, separatorColor: separatorColor);
         }
         if (named.containsKey('margin') && !named.containsKey('dividerMargin') && !named.containsKey('topMargin')) {
-          final margin = D4.getRequiredNamedArg<$flutter_74.EdgeInsetsGeometry>(named, 'margin', 'CupertinoListSection');
+          final margin = D4.getRequiredNamedArg<$flutter_73.EdgeInsetsGeometry>(named, 'margin', 'CupertinoListSection');
           return $flutter_27.CupertinoListSection(key: key, children: children, header: header, footer: footer, backgroundColor: backgroundColor, decoration: decoration, clipBehavior: clipBehavior, additionalDividerMargin: additionalDividerMargin, hasLeading: hasLeading, separatorColor: separatorColor, margin: margin);
         }
         if (!named.containsKey('margin') && named.containsKey('dividerMargin') && !named.containsKey('topMargin')) {
@@ -9377,7 +9408,7 @@ BridgedClass _createCupertinoListSectionBridge() {
           return $flutter_27.CupertinoListSection(key: key, children: children, header: header, footer: footer, backgroundColor: backgroundColor, decoration: decoration, clipBehavior: clipBehavior, additionalDividerMargin: additionalDividerMargin, hasLeading: hasLeading, separatorColor: separatorColor, dividerMargin: dividerMargin);
         }
         if (named.containsKey('margin') && named.containsKey('dividerMargin') && !named.containsKey('topMargin')) {
-          final margin = D4.getRequiredNamedArg<$flutter_74.EdgeInsetsGeometry>(named, 'margin', 'CupertinoListSection');
+          final margin = D4.getRequiredNamedArg<$flutter_73.EdgeInsetsGeometry>(named, 'margin', 'CupertinoListSection');
           final dividerMargin = D4.getRequiredNamedArg<double>(named, 'dividerMargin', 'CupertinoListSection');
           return $flutter_27.CupertinoListSection(key: key, children: children, header: header, footer: footer, backgroundColor: backgroundColor, decoration: decoration, clipBehavior: clipBehavior, additionalDividerMargin: additionalDividerMargin, hasLeading: hasLeading, separatorColor: separatorColor, margin: margin, dividerMargin: dividerMargin);
         }
@@ -9386,7 +9417,7 @@ BridgedClass _createCupertinoListSectionBridge() {
           return $flutter_27.CupertinoListSection(key: key, children: children, header: header, footer: footer, backgroundColor: backgroundColor, decoration: decoration, clipBehavior: clipBehavior, additionalDividerMargin: additionalDividerMargin, hasLeading: hasLeading, separatorColor: separatorColor, topMargin: topMargin);
         }
         if (named.containsKey('margin') && !named.containsKey('dividerMargin') && named.containsKey('topMargin')) {
-          final margin = D4.getRequiredNamedArg<$flutter_74.EdgeInsetsGeometry>(named, 'margin', 'CupertinoListSection');
+          final margin = D4.getRequiredNamedArg<$flutter_73.EdgeInsetsGeometry>(named, 'margin', 'CupertinoListSection');
           final topMargin = D4.getRequiredNamedArg<double?>(named, 'topMargin', 'CupertinoListSection');
           return $flutter_27.CupertinoListSection(key: key, children: children, header: header, footer: footer, backgroundColor: backgroundColor, decoration: decoration, clipBehavior: clipBehavior, additionalDividerMargin: additionalDividerMargin, hasLeading: hasLeading, separatorColor: separatorColor, margin: margin, topMargin: topMargin);
         }
@@ -9396,7 +9427,7 @@ BridgedClass _createCupertinoListSectionBridge() {
           return $flutter_27.CupertinoListSection(key: key, children: children, header: header, footer: footer, backgroundColor: backgroundColor, decoration: decoration, clipBehavior: clipBehavior, additionalDividerMargin: additionalDividerMargin, hasLeading: hasLeading, separatorColor: separatorColor, dividerMargin: dividerMargin, topMargin: topMargin);
         }
         if (named.containsKey('margin') && named.containsKey('dividerMargin') && named.containsKey('topMargin')) {
-          final margin = D4.getRequiredNamedArg<$flutter_74.EdgeInsetsGeometry>(named, 'margin', 'CupertinoListSection');
+          final margin = D4.getRequiredNamedArg<$flutter_73.EdgeInsetsGeometry>(named, 'margin', 'CupertinoListSection');
           final dividerMargin = D4.getRequiredNamedArg<double>(named, 'dividerMargin', 'CupertinoListSection');
           final topMargin = D4.getRequiredNamedArg<double?>(named, 'topMargin', 'CupertinoListSection');
           return $flutter_27.CupertinoListSection(key: key, children: children, header: header, footer: footer, backgroundColor: backgroundColor, decoration: decoration, clipBehavior: clipBehavior, additionalDividerMargin: additionalDividerMargin, hasLeading: hasLeading, separatorColor: separatorColor, margin: margin, dividerMargin: dividerMargin, topMargin: topMargin);
@@ -9404,13 +9435,13 @@ BridgedClass _createCupertinoListSectionBridge() {
         throw StateError('Unreachable: all named parameter combinations should be covered');
       },
       'insetGrouped': (visitor, positional, named) {
-        final key = D4.getOptionalNamedArg<$flutter_59.Key?>(named, 'key');
+        final key = D4.getOptionalNamedArg<$flutter_58.Key?>(named, 'key');
         final children = D4.coerceListOrNull<$flutter_122.Widget>(named['children'], 'children');
         final header = D4.getOptionalNamedArg<$flutter_122.Widget?>(named, 'header');
         final footer = D4.getOptionalNamedArg<$flutter_122.Widget?>(named, 'footer');
-        final margin = D4.getOptionalNamedArg<$flutter_74.EdgeInsetsGeometry?>(named, 'margin');
+        final margin = D4.getOptionalNamedArg<$flutter_73.EdgeInsetsGeometry?>(named, 'margin');
         final backgroundColor = D4.getNamedArgWithDefault<Color>(named, 'backgroundColor', $flutter_10.CupertinoColors.systemGroupedBackground);
-        final decoration = D4.getOptionalNamedArg<$flutter_72.BoxDecoration?>(named, 'decoration');
+        final decoration = D4.getOptionalNamedArg<$flutter_71.BoxDecoration?>(named, 'decoration');
         final clipBehavior = D4.getNamedArgWithDefault<Clip>(named, 'clipBehavior', $dart_ui.Clip.hardEdge);
         final additionalDividerMargin = D4.getOptionalNamedArg<double?>(named, 'additionalDividerMargin');
         final topMargin = D4.getOptionalNamedArg<double?>(named, 'topMargin');
@@ -9454,28 +9485,28 @@ BridgedClass _createCupertinoListSectionBridge() {
       'debugFillProperties': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_27.CupertinoListSection>(target, 'CupertinoListSection');
         D4.requireMinArgs(positional, 1, 'debugFillProperties');
-        final properties = D4.getRequiredArg<$flutter_58.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
+        final properties = D4.getRequiredArg<$flutter_57.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
         (t as dynamic).debugFillProperties(properties);
         return null;
       },
       'toStringShallow': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_27.CupertinoListSection>(target, 'CupertinoListSection');
         final joiner = D4.getNamedArgWithDefault<String>(named, 'joiner', ', ');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.debug);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.debug);
         return t.toStringShallow(joiner: joiner, minLevel: minLevel);
       },
       'toStringDeep': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_27.CupertinoListSection>(target, 'CupertinoListSection');
         final prefixLineOne = D4.getNamedArgWithDefault<String>(named, 'prefixLineOne', '');
         final prefixOtherLines = D4.getOptionalNamedArg<String?>(named, 'prefixOtherLines');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.debug);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.debug);
         final wrapWidth = D4.getNamedArgWithDefault<int>(named, 'wrapWidth', 65);
         return t.toStringDeep(prefixLineOne: prefixLineOne, prefixOtherLines: prefixOtherLines, minLevel: minLevel, wrapWidth: wrapWidth);
       },
       'toDiagnosticsNode': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_27.CupertinoListSection>(target, 'CupertinoListSection');
         final name = D4.getOptionalNamedArg<String?>(named, 'name');
-        final style = D4.getOptionalNamedArg<$flutter_58.DiagnosticsTreeStyle?>(named, 'style');
+        final style = D4.getOptionalNamedArg<$flutter_57.DiagnosticsTreeStyle?>(named, 'style');
         return t.toDiagnosticsNode(name: name, style: style);
       },
       'debugDescribeChildren': (visitor, target, positional, named, typeArgs) {
@@ -9484,7 +9515,7 @@ BridgedClass _createCupertinoListSectionBridge() {
       },
       'toString': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_27.CupertinoListSection>(target, 'CupertinoListSection');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.info);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.info);
         return t.toString(minLevel: minLevel);
       },
       'build': (visitor, target, positional, named, typeArgs) {
@@ -9547,7 +9578,7 @@ BridgedClass _createCupertinoListTileBridge() {
     hierarchyDepth: 4,
     constructors: {
       '': (visitor, positional, named) {
-        final key = D4.getOptionalNamedArg<$flutter_59.Key?>(named, 'key');
+        final key = D4.getOptionalNamedArg<$flutter_58.Key?>(named, 'key');
         final title = D4.getRequiredNamedArg<$flutter_122.Widget>(named, 'title', 'CupertinoListTile');
         final subtitle = D4.getOptionalNamedArg<$flutter_122.Widget?>(named, 'subtitle');
         final additionalInfo = D4.getOptionalNamedArg<$flutter_122.Widget?>(named, 'additionalInfo');
@@ -9556,7 +9587,7 @@ BridgedClass _createCupertinoListTileBridge() {
         final onTapRaw = named['onTap'];
         final backgroundColor = D4.getOptionalNamedArg<Color?>(named, 'backgroundColor');
         final backgroundColorActivated = D4.getOptionalNamedArg<Color?>(named, 'backgroundColorActivated');
-        final padding = D4.getOptionalNamedArg<$flutter_74.EdgeInsetsGeometry?>(named, 'padding');
+        final padding = D4.getOptionalNamedArg<$flutter_73.EdgeInsetsGeometry?>(named, 'padding');
         if (!named.containsKey('leadingSize') && !named.containsKey('leadingToTitle')) {
           return $flutter_28.CupertinoListTile(key: key, title: title, subtitle: subtitle, additionalInfo: additionalInfo, leading: leading, trailing: trailing, onTap: onTapRaw == null ? null : (() { return D4.extractBridgedArg<FutureOr<void>>(D4.callInterpreterCallback(visitor!, onTapRaw, []), 'callback', visitor) as FutureOr<void>; }) as FutureOr<void> Function(), backgroundColor: backgroundColor, backgroundColorActivated: backgroundColorActivated, padding: padding);
         }
@@ -9576,7 +9607,7 @@ BridgedClass _createCupertinoListTileBridge() {
         throw StateError('Unreachable: all named parameter combinations should be covered');
       },
       'notched': (visitor, positional, named) {
-        final key = D4.getOptionalNamedArg<$flutter_59.Key?>(named, 'key');
+        final key = D4.getOptionalNamedArg<$flutter_58.Key?>(named, 'key');
         final title = D4.getRequiredNamedArg<$flutter_122.Widget>(named, 'title', 'CupertinoListTile');
         final subtitle = D4.getOptionalNamedArg<$flutter_122.Widget?>(named, 'subtitle');
         final additionalInfo = D4.getOptionalNamedArg<$flutter_122.Widget?>(named, 'additionalInfo');
@@ -9585,7 +9616,7 @@ BridgedClass _createCupertinoListTileBridge() {
         final onTapRaw = named['onTap'];
         final backgroundColor = D4.getOptionalNamedArg<Color?>(named, 'backgroundColor');
         final backgroundColorActivated = D4.getOptionalNamedArg<Color?>(named, 'backgroundColorActivated');
-        final padding = D4.getOptionalNamedArg<$flutter_74.EdgeInsetsGeometry?>(named, 'padding');
+        final padding = D4.getOptionalNamedArg<$flutter_73.EdgeInsetsGeometry?>(named, 'padding');
         if (!named.containsKey('leadingSize') && !named.containsKey('leadingToTitle')) {
           return $flutter_28.CupertinoListTile.notched(key: key, title: title, subtitle: subtitle, additionalInfo: additionalInfo, leading: leading, trailing: trailing, onTap: onTapRaw == null ? null : (() { return D4.extractBridgedArg<FutureOr<void>>(D4.callInterpreterCallback(visitor!, onTapRaw, []), 'callback', visitor) as FutureOr<void>; }) as FutureOr<void> Function(), backgroundColor: backgroundColor, backgroundColorActivated: backgroundColorActivated, padding: padding);
         }
@@ -9632,28 +9663,28 @@ BridgedClass _createCupertinoListTileBridge() {
       'debugFillProperties': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_28.CupertinoListTile>(target, 'CupertinoListTile');
         D4.requireMinArgs(positional, 1, 'debugFillProperties');
-        final properties = D4.getRequiredArg<$flutter_58.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
+        final properties = D4.getRequiredArg<$flutter_57.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
         (t as dynamic).debugFillProperties(properties);
         return null;
       },
       'toStringShallow': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_28.CupertinoListTile>(target, 'CupertinoListTile');
         final joiner = D4.getNamedArgWithDefault<String>(named, 'joiner', ', ');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.debug);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.debug);
         return t.toStringShallow(joiner: joiner, minLevel: minLevel);
       },
       'toStringDeep': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_28.CupertinoListTile>(target, 'CupertinoListTile');
         final prefixLineOne = D4.getNamedArgWithDefault<String>(named, 'prefixLineOne', '');
         final prefixOtherLines = D4.getOptionalNamedArg<String?>(named, 'prefixOtherLines');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.debug);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.debug);
         final wrapWidth = D4.getNamedArgWithDefault<int>(named, 'wrapWidth', 65);
         return t.toStringDeep(prefixLineOne: prefixLineOne, prefixOtherLines: prefixOtherLines, minLevel: minLevel, wrapWidth: wrapWidth);
       },
       'toDiagnosticsNode': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_28.CupertinoListTile>(target, 'CupertinoListTile');
         final name = D4.getOptionalNamedArg<String?>(named, 'name');
-        final style = D4.getOptionalNamedArg<$flutter_58.DiagnosticsTreeStyle?>(named, 'style');
+        final style = D4.getOptionalNamedArg<$flutter_57.DiagnosticsTreeStyle?>(named, 'style');
         return t.toDiagnosticsNode(name: name, style: style);
       },
       'debugDescribeChildren': (visitor, target, positional, named, typeArgs) {
@@ -9662,7 +9693,7 @@ BridgedClass _createCupertinoListTileBridge() {
       },
       'toString': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_28.CupertinoListTile>(target, 'CupertinoListTile');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.info);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.info);
         return t.toString(minLevel: minLevel);
       },
       'createState': (visitor, target, positional, named, typeArgs) {
@@ -9722,7 +9753,7 @@ BridgedClass _createCupertinoListTileChevronBridge() {
     hierarchyDepth: 4,
     constructors: {
       '': (visitor, positional, named) {
-        final key = D4.getOptionalNamedArg<$flutter_59.Key?>(named, 'key');
+        final key = D4.getOptionalNamedArg<$flutter_58.Key?>(named, 'key');
         return $flutter_28.CupertinoListTileChevron(key: key);
       },
     },
@@ -9742,28 +9773,28 @@ BridgedClass _createCupertinoListTileChevronBridge() {
       'debugFillProperties': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_28.CupertinoListTileChevron>(target, 'CupertinoListTileChevron');
         D4.requireMinArgs(positional, 1, 'debugFillProperties');
-        final properties = D4.getRequiredArg<$flutter_58.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
+        final properties = D4.getRequiredArg<$flutter_57.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
         (t as dynamic).debugFillProperties(properties);
         return null;
       },
       'toStringShallow': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_28.CupertinoListTileChevron>(target, 'CupertinoListTileChevron');
         final joiner = D4.getNamedArgWithDefault<String>(named, 'joiner', ', ');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.debug);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.debug);
         return t.toStringShallow(joiner: joiner, minLevel: minLevel);
       },
       'toStringDeep': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_28.CupertinoListTileChevron>(target, 'CupertinoListTileChevron');
         final prefixLineOne = D4.getNamedArgWithDefault<String>(named, 'prefixLineOne', '');
         final prefixOtherLines = D4.getOptionalNamedArg<String?>(named, 'prefixOtherLines');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.debug);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.debug);
         final wrapWidth = D4.getNamedArgWithDefault<int>(named, 'wrapWidth', 65);
         return t.toStringDeep(prefixLineOne: prefixLineOne, prefixOtherLines: prefixOtherLines, minLevel: minLevel, wrapWidth: wrapWidth);
       },
       'toDiagnosticsNode': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_28.CupertinoListTileChevron>(target, 'CupertinoListTileChevron');
         final name = D4.getOptionalNamedArg<String?>(named, 'name');
-        final style = D4.getOptionalNamedArg<$flutter_58.DiagnosticsTreeStyle?>(named, 'style');
+        final style = D4.getOptionalNamedArg<$flutter_57.DiagnosticsTreeStyle?>(named, 'style');
         return t.toDiagnosticsNode(name: name, style: style);
       },
       'debugDescribeChildren': (visitor, target, positional, named, typeArgs) {
@@ -9772,7 +9803,7 @@ BridgedClass _createCupertinoListTileChevronBridge() {
       },
       'toString': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_28.CupertinoListTileChevron>(target, 'CupertinoListTileChevron');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.info);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.info);
         return t.toString(minLevel: minLevel);
       },
       'build': (visitor, target, positional, named, typeArgs) {
@@ -10242,13 +10273,13 @@ BridgedClass _createCupertinoTextMagnifierBridge() {
     hierarchyDepth: 4,
     constructors: {
       '': (visitor, positional, named) {
-        final key = D4.getOptionalNamedArg<$flutter_59.Key?>(named, 'key');
+        final key = D4.getOptionalNamedArg<$flutter_58.Key?>(named, 'key');
         final animationCurve = D4.getNamedArgWithDefault<$flutter_3.Curve>(named, 'animationCurve', $aux_flutter.Curves.easeOut);
         final controller = D4.getRequiredNamedArg<$flutter_131.MagnifierController>(named, 'controller', 'CupertinoTextMagnifier');
         final dragResistance = D4.getNamedArgWithDefault<double>(named, 'dragResistance', 10.0);
         final hideBelowThreshold = D4.getNamedArgWithDefault<double>(named, 'hideBelowThreshold', 48.0);
         final horizontalScreenEdgePadding = D4.getNamedArgWithDefault<double>(named, 'horizontalScreenEdgePadding', 10.0);
-        final magnifierInfo = D4.getRequiredNamedArg<$flutter_57.ValueNotifier<$flutter_131.MagnifierInfo>>(named, 'magnifierInfo', 'CupertinoTextMagnifier');
+        final magnifierInfo = D4.getRequiredNamedArg<$listen_1.ValueNotifier<$flutter_131.MagnifierInfo>>(named, 'magnifierInfo', 'CupertinoTextMagnifier');
         return $flutter_30.CupertinoTextMagnifier(key: key, animationCurve: animationCurve, controller: controller, dragResistance: dragResistance, hideBelowThreshold: hideBelowThreshold, horizontalScreenEdgePadding: horizontalScreenEdgePadding, magnifierInfo: magnifierInfo);
       },
     },
@@ -10274,28 +10305,28 @@ BridgedClass _createCupertinoTextMagnifierBridge() {
       'debugFillProperties': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_30.CupertinoTextMagnifier>(target, 'CupertinoTextMagnifier');
         D4.requireMinArgs(positional, 1, 'debugFillProperties');
-        final properties = D4.getRequiredArg<$flutter_58.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
+        final properties = D4.getRequiredArg<$flutter_57.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
         (t as dynamic).debugFillProperties(properties);
         return null;
       },
       'toStringShallow': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_30.CupertinoTextMagnifier>(target, 'CupertinoTextMagnifier');
         final joiner = D4.getNamedArgWithDefault<String>(named, 'joiner', ', ');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.debug);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.debug);
         return t.toStringShallow(joiner: joiner, minLevel: minLevel);
       },
       'toStringDeep': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_30.CupertinoTextMagnifier>(target, 'CupertinoTextMagnifier');
         final prefixLineOne = D4.getNamedArgWithDefault<String>(named, 'prefixLineOne', '');
         final prefixOtherLines = D4.getOptionalNamedArg<String?>(named, 'prefixOtherLines');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.debug);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.debug);
         final wrapWidth = D4.getNamedArgWithDefault<int>(named, 'wrapWidth', 65);
         return t.toStringDeep(prefixLineOne: prefixLineOne, prefixOtherLines: prefixOtherLines, minLevel: minLevel, wrapWidth: wrapWidth);
       },
       'toDiagnosticsNode': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_30.CupertinoTextMagnifier>(target, 'CupertinoTextMagnifier');
         final name = D4.getOptionalNamedArg<String?>(named, 'name');
-        final style = D4.getOptionalNamedArg<$flutter_58.DiagnosticsTreeStyle?>(named, 'style');
+        final style = D4.getOptionalNamedArg<$flutter_57.DiagnosticsTreeStyle?>(named, 'style');
         return t.toDiagnosticsNode(name: name, style: style);
       },
       'debugDescribeChildren': (visitor, target, positional, named, typeArgs) {
@@ -10304,7 +10335,7 @@ BridgedClass _createCupertinoTextMagnifierBridge() {
       },
       'toString': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_30.CupertinoTextMagnifier>(target, 'CupertinoTextMagnifier');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.info);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.info);
         return t.toString(minLevel: minLevel);
       },
       'createState': (visitor, target, positional, named, typeArgs) {
@@ -10358,11 +10389,11 @@ BridgedClass _createCupertinoMagnifierBridge() {
     hierarchyDepth: 4,
     constructors: {
       '': (visitor, positional, named) {
-        final key = D4.getOptionalNamedArg<$flutter_59.Key?>(named, 'key');
-        final borderRadius = D4.getNamedArgWithDefault<$flutter_69.BorderRadius>(named, 'borderRadius', const $flutter_69.BorderRadius.all($aux_flutter.Radius.elliptical(60, 50)));
+        final key = D4.getOptionalNamedArg<$flutter_58.Key?>(named, 'key');
+        final borderRadius = D4.getNamedArgWithDefault<$flutter_68.BorderRadius>(named, 'borderRadius', const $flutter_68.BorderRadius.all($aux_flutter.Radius.elliptical(60, 50)));
         final additionalFocalPointOffset = D4.getNamedArgWithDefault<Offset>(named, 'additionalFocalPointOffset', $dart_ui.Offset.zero);
         final clipBehavior = D4.getNamedArgWithDefault<Clip>(named, 'clipBehavior', $dart_ui.Clip.none);
-        final borderSide = D4.getNamedArgWithDefault<$flutter_70.BorderSide>(named, 'borderSide', const $flutter_70.BorderSide(color: $aux_flutter.Color.fromARGB(255, 0, 124, 255), width: 2.0));
+        final borderSide = D4.getNamedArgWithDefault<$flutter_69.BorderSide>(named, 'borderSide', const $flutter_69.BorderSide(color: $aux_flutter.Color.fromARGB(255, 0, 124, 255), width: 2.0));
         final inOutAnimation = D4.getOptionalNamedArg<$flutter_1.Animation<double>?>(named, 'inOutAnimation');
         final magnificationScale = D4.getNamedArgWithDefault<double>(named, 'magnificationScale', 1.0);
         if (!named.containsKey('size') && !named.containsKey('shadows')) {
@@ -10373,12 +10404,12 @@ BridgedClass _createCupertinoMagnifierBridge() {
           return $flutter_30.CupertinoMagnifier(key: key, borderRadius: borderRadius, additionalFocalPointOffset: additionalFocalPointOffset, clipBehavior: clipBehavior, borderSide: borderSide, inOutAnimation: inOutAnimation, magnificationScale: magnificationScale, size: size);
         }
         if (!named.containsKey('size') && named.containsKey('shadows')) {
-          final shadows = D4.coerceList<$flutter_73.BoxShadow>(named['shadows'], 'shadows');
+          final shadows = D4.coerceList<$flutter_72.BoxShadow>(named['shadows'], 'shadows');
           return $flutter_30.CupertinoMagnifier(key: key, borderRadius: borderRadius, additionalFocalPointOffset: additionalFocalPointOffset, clipBehavior: clipBehavior, borderSide: borderSide, inOutAnimation: inOutAnimation, magnificationScale: magnificationScale, shadows: shadows);
         }
         if (named.containsKey('size') && named.containsKey('shadows')) {
           final size = D4.getRequiredNamedArg<Size>(named, 'size', 'CupertinoMagnifier');
-          final shadows = D4.coerceList<$flutter_73.BoxShadow>(named['shadows'], 'shadows');
+          final shadows = D4.coerceList<$flutter_72.BoxShadow>(named['shadows'], 'shadows');
           return $flutter_30.CupertinoMagnifier(key: key, borderRadius: borderRadius, additionalFocalPointOffset: additionalFocalPointOffset, clipBehavior: clipBehavior, borderSide: borderSide, inOutAnimation: inOutAnimation, magnificationScale: magnificationScale, size: size, shadows: shadows);
         }
         throw StateError('Unreachable: all named parameter combinations should be covered');
@@ -10408,28 +10439,28 @@ BridgedClass _createCupertinoMagnifierBridge() {
       'debugFillProperties': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_30.CupertinoMagnifier>(target, 'CupertinoMagnifier');
         D4.requireMinArgs(positional, 1, 'debugFillProperties');
-        final properties = D4.getRequiredArg<$flutter_58.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
+        final properties = D4.getRequiredArg<$flutter_57.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
         (t as dynamic).debugFillProperties(properties);
         return null;
       },
       'toStringShallow': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_30.CupertinoMagnifier>(target, 'CupertinoMagnifier');
         final joiner = D4.getNamedArgWithDefault<String>(named, 'joiner', ', ');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.debug);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.debug);
         return t.toStringShallow(joiner: joiner, minLevel: minLevel);
       },
       'toStringDeep': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_30.CupertinoMagnifier>(target, 'CupertinoMagnifier');
         final prefixLineOne = D4.getNamedArgWithDefault<String>(named, 'prefixLineOne', '');
         final prefixOtherLines = D4.getOptionalNamedArg<String?>(named, 'prefixOtherLines');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.debug);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.debug);
         final wrapWidth = D4.getNamedArgWithDefault<int>(named, 'wrapWidth', 65);
         return t.toStringDeep(prefixLineOne: prefixLineOne, prefixOtherLines: prefixOtherLines, minLevel: minLevel, wrapWidth: wrapWidth);
       },
       'toDiagnosticsNode': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_30.CupertinoMagnifier>(target, 'CupertinoMagnifier');
         final name = D4.getOptionalNamedArg<String?>(named, 'name');
-        final style = D4.getOptionalNamedArg<$flutter_58.DiagnosticsTreeStyle?>(named, 'style');
+        final style = D4.getOptionalNamedArg<$flutter_57.DiagnosticsTreeStyle?>(named, 'style');
         return t.toDiagnosticsNode(name: name, style: style);
       },
       'debugDescribeChildren': (visitor, target, positional, named, typeArgs) {
@@ -10438,7 +10469,7 @@ BridgedClass _createCupertinoMagnifierBridge() {
       },
       'toString': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_30.CupertinoMagnifier>(target, 'CupertinoMagnifier');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.info);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.info);
         return t.toString(minLevel: minLevel);
       },
       'build': (visitor, target, positional, named, typeArgs) {
@@ -10536,18 +10567,18 @@ BridgedClass _createCupertinoMenuAnchorBridge() {
     hierarchyDepth: 4,
     constructors: {
       '': (visitor, positional, named) {
-        final key = D4.getOptionalNamedArg<$flutter_59.Key?>(named, 'key');
+        final key = D4.getOptionalNamedArg<$flutter_58.Key?>(named, 'key');
         final controller = D4.getOptionalNamedArg<$flutter_141.MenuController?>(named, 'controller');
         final onOpenRaw = named['onOpen'];
         final onCloseRaw = named['onClose'];
         final onAnimationStatusChangedRaw = named['onAnimationStatusChanged'];
-        final constraints = D4.getOptionalNamedArg<$flutter_85.BoxConstraints?>(named, 'constraints');
+        final constraints = D4.getOptionalNamedArg<$flutter_84.BoxConstraints?>(named, 'constraints');
         final constrainCrossAxis = D4.getNamedArgWithDefault<bool>(named, 'constrainCrossAxis', false);
         final consumeOutsideTaps = D4.getNamedArgWithDefault<bool>(named, 'consumeOutsideTaps', false);
         final enableSwipe = D4.getNamedArgWithDefault<bool>(named, 'enableSwipe', true);
         final enableLongPressToOpen = D4.getNamedArgWithDefault<bool>(named, 'enableLongPressToOpen', false);
         final useRootOverlay = D4.getNamedArgWithDefault<bool>(named, 'useRootOverlay', false);
-        final overlayPadding = D4.getNamedArgWithDefault<$flutter_74.EdgeInsetsGeometry>(named, 'overlayPadding', const $aux_flutter.EdgeInsets.all(8));
+        final overlayPadding = D4.getNamedArgWithDefault<$flutter_73.EdgeInsetsGeometry>(named, 'overlayPadding', const $aux_flutter.EdgeInsets.all(8));
         if (!named.containsKey('menuChildren') || named['menuChildren'] == null) {
           throw ArgumentError('CupertinoMenuAnchor: Missing required named argument "menuChildren"');
         }
@@ -10589,28 +10620,28 @@ BridgedClass _createCupertinoMenuAnchorBridge() {
       'debugFillProperties': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_31.CupertinoMenuAnchor>(target, 'CupertinoMenuAnchor');
         D4.requireMinArgs(positional, 1, 'debugFillProperties');
-        final properties = D4.getRequiredArg<$flutter_58.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
+        final properties = D4.getRequiredArg<$flutter_57.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
         (t as dynamic).debugFillProperties(properties);
         return null;
       },
       'toStringShallow': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_31.CupertinoMenuAnchor>(target, 'CupertinoMenuAnchor');
         final joiner = D4.getNamedArgWithDefault<String>(named, 'joiner', ', ');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.debug);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.debug);
         return t.toStringShallow(joiner: joiner, minLevel: minLevel);
       },
       'toStringDeep': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_31.CupertinoMenuAnchor>(target, 'CupertinoMenuAnchor');
         final prefixLineOne = D4.getNamedArgWithDefault<String>(named, 'prefixLineOne', '');
         final prefixOtherLines = D4.getOptionalNamedArg<String?>(named, 'prefixOtherLines');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.debug);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.debug);
         final wrapWidth = D4.getNamedArgWithDefault<int>(named, 'wrapWidth', 65);
         return t.toStringDeep(prefixLineOne: prefixLineOne, prefixOtherLines: prefixOtherLines, minLevel: minLevel, wrapWidth: wrapWidth);
       },
       'toDiagnosticsNode': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_31.CupertinoMenuAnchor>(target, 'CupertinoMenuAnchor');
         final name = D4.getOptionalNamedArg<String?>(named, 'name');
-        final style = D4.getOptionalNamedArg<$flutter_58.DiagnosticsTreeStyle?>(named, 'style');
+        final style = D4.getOptionalNamedArg<$flutter_57.DiagnosticsTreeStyle?>(named, 'style');
         return t.toDiagnosticsNode(name: name, style: style);
       },
       'debugDescribeChildren': (visitor, target, positional, named, typeArgs) {
@@ -10619,7 +10650,7 @@ BridgedClass _createCupertinoMenuAnchorBridge() {
       },
       'toString': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_31.CupertinoMenuAnchor>(target, 'CupertinoMenuAnchor');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.info);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.info);
         return t.toString(minLevel: minLevel);
       },
       'createState': (visitor, target, positional, named, typeArgs) {
@@ -10692,7 +10723,7 @@ BridgedClass _createCupertinoMenuDividerBridge() {
     hierarchyDepth: 5,
     constructors: {
       '': (visitor, positional, named) {
-        final key = D4.getOptionalNamedArg<$flutter_59.Key?>(named, 'key');
+        final key = D4.getOptionalNamedArg<$flutter_58.Key?>(named, 'key');
         if (!named.containsKey('color')) {
           return $flutter_31.CupertinoMenuDivider(key: key);
         }
@@ -10721,28 +10752,28 @@ BridgedClass _createCupertinoMenuDividerBridge() {
       'debugFillProperties': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_31.CupertinoMenuDivider>(target, 'CupertinoMenuDivider');
         D4.requireMinArgs(positional, 1, 'debugFillProperties');
-        final properties = D4.getRequiredArg<$flutter_58.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
+        final properties = D4.getRequiredArg<$flutter_57.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
         (t as dynamic).debugFillProperties(properties);
         return null;
       },
       'toStringShallow': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_31.CupertinoMenuDivider>(target, 'CupertinoMenuDivider');
         final joiner = D4.getNamedArgWithDefault<String>(named, 'joiner', ', ');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.debug);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.debug);
         return t.toStringShallow(joiner: joiner, minLevel: minLevel);
       },
       'toStringDeep': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_31.CupertinoMenuDivider>(target, 'CupertinoMenuDivider');
         final prefixLineOne = D4.getNamedArgWithDefault<String>(named, 'prefixLineOne', '');
         final prefixOtherLines = D4.getOptionalNamedArg<String?>(named, 'prefixOtherLines');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.debug);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.debug);
         final wrapWidth = D4.getNamedArgWithDefault<int>(named, 'wrapWidth', 65);
         return t.toStringDeep(prefixLineOne: prefixLineOne, prefixOtherLines: prefixOtherLines, minLevel: minLevel, wrapWidth: wrapWidth);
       },
       'toDiagnosticsNode': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_31.CupertinoMenuDivider>(target, 'CupertinoMenuDivider');
         final name = D4.getOptionalNamedArg<String?>(named, 'name');
-        final style = D4.getOptionalNamedArg<$flutter_58.DiagnosticsTreeStyle?>(named, 'style');
+        final style = D4.getOptionalNamedArg<$flutter_57.DiagnosticsTreeStyle?>(named, 'style');
         return t.toDiagnosticsNode(name: name, style: style);
       },
       'debugDescribeChildren': (visitor, target, positional, named, typeArgs) {
@@ -10751,7 +10782,7 @@ BridgedClass _createCupertinoMenuDividerBridge() {
       },
       'toString': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_31.CupertinoMenuDivider>(target, 'CupertinoMenuDivider');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.info);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.info);
         return t.toString(minLevel: minLevel);
       },
       'build': (visitor, target, positional, named, typeArgs) {
@@ -10816,25 +10847,25 @@ BridgedClass _createCupertinoMenuItemBridge() {
     hierarchyDepth: 5,
     constructors: {
       '': (visitor, positional, named) {
-        final key = D4.getOptionalNamedArg<$flutter_59.Key?>(named, 'key');
+        final key = D4.getOptionalNamedArg<$flutter_58.Key?>(named, 'key');
         final child = D4.getRequiredNamedArg<$flutter_122.Widget>(named, 'child', 'CupertinoMenuItem');
         final subtitle = D4.getOptionalNamedArg<$flutter_122.Widget?>(named, 'subtitle');
         final leading = D4.getOptionalNamedArg<$flutter_122.Widget?>(named, 'leading');
         final leadingWidth = D4.getOptionalNamedArg<double?>(named, 'leadingWidth');
-        final leadingMidpointAlignment = D4.getOptionalNamedArg<$flutter_67.AlignmentGeometry?>(named, 'leadingMidpointAlignment');
+        final leadingMidpointAlignment = D4.getOptionalNamedArg<$flutter_66.AlignmentGeometry?>(named, 'leadingMidpointAlignment');
         final trailing = D4.getOptionalNamedArg<$flutter_122.Widget?>(named, 'trailing');
         final trailingWidth = D4.getOptionalNamedArg<double?>(named, 'trailingWidth');
-        final trailingMidpointAlignment = D4.getOptionalNamedArg<$flutter_67.AlignmentGeometry?>(named, 'trailingMidpointAlignment');
-        final padding = D4.getOptionalNamedArg<$flutter_74.EdgeInsetsGeometry?>(named, 'padding');
-        final constraints = D4.getOptionalNamedArg<$flutter_85.BoxConstraints?>(named, 'constraints');
+        final trailingMidpointAlignment = D4.getOptionalNamedArg<$flutter_66.AlignmentGeometry?>(named, 'trailingMidpointAlignment');
+        final padding = D4.getOptionalNamedArg<$flutter_73.EdgeInsetsGeometry?>(named, 'padding');
+        final constraints = D4.getOptionalNamedArg<$flutter_84.BoxConstraints?>(named, 'constraints');
         final autofocus = D4.getNamedArgWithDefault<bool>(named, 'autofocus', false);
         final focusNode = D4.getOptionalNamedArg<$flutter_119.FocusNode?>(named, 'focusNode');
         final onFocusChangeRaw = named['onFocusChange'];
         final onHoverRaw = named['onHover'];
         final onPressedRaw = named['onPressed'];
-        final decoration = D4.getOptionalNamedArg<$flutter_168.WidgetStateProperty<$flutter_72.BoxDecoration>?>(named, 'decoration');
-        final mouseCursor = D4.getOptionalNamedArg<$flutter_168.WidgetStateProperty<$flutter_92.MouseCursor>?>(named, 'mouseCursor');
-        final behavior = D4.getNamedArgWithDefault<$flutter_87.HitTestBehavior>(named, 'behavior', $flutter_87.HitTestBehavior.opaque);
+        final decoration = D4.getOptionalNamedArg<$flutter_168.WidgetStateProperty<$flutter_71.BoxDecoration>?>(named, 'decoration');
+        final mouseCursor = D4.getOptionalNamedArg<$flutter_168.WidgetStateProperty<$flutter_91.MouseCursor>?>(named, 'mouseCursor');
+        final behavior = D4.getNamedArgWithDefault<$flutter_86.HitTestBehavior>(named, 'behavior', $flutter_86.HitTestBehavior.opaque);
         final requestCloseOnActivate = D4.getNamedArgWithDefault<bool>(named, 'requestCloseOnActivate', true);
         final requestFocusOnHover = D4.getNamedArgWithDefault<bool>(named, 'requestFocusOnHover', true);
         final isDestructiveAction = D4.getNamedArgWithDefault<bool>(named, 'isDestructiveAction', false);
@@ -10879,28 +10910,28 @@ BridgedClass _createCupertinoMenuItemBridge() {
       'debugFillProperties': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_31.CupertinoMenuItem>(target, 'CupertinoMenuItem');
         D4.requireMinArgs(positional, 1, 'debugFillProperties');
-        final properties = D4.getRequiredArg<$flutter_58.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
+        final properties = D4.getRequiredArg<$flutter_57.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
         (t as dynamic).debugFillProperties(properties);
         return null;
       },
       'toStringShallow': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_31.CupertinoMenuItem>(target, 'CupertinoMenuItem');
         final joiner = D4.getNamedArgWithDefault<String>(named, 'joiner', ', ');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.debug);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.debug);
         return t.toStringShallow(joiner: joiner, minLevel: minLevel);
       },
       'toStringDeep': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_31.CupertinoMenuItem>(target, 'CupertinoMenuItem');
         final prefixLineOne = D4.getNamedArgWithDefault<String>(named, 'prefixLineOne', '');
         final prefixOtherLines = D4.getOptionalNamedArg<String?>(named, 'prefixOtherLines');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.debug);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.debug);
         final wrapWidth = D4.getNamedArgWithDefault<int>(named, 'wrapWidth', 65);
         return t.toStringDeep(prefixLineOne: prefixLineOne, prefixOtherLines: prefixOtherLines, minLevel: minLevel, wrapWidth: wrapWidth);
       },
       'toDiagnosticsNode': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_31.CupertinoMenuItem>(target, 'CupertinoMenuItem');
         final name = D4.getOptionalNamedArg<String?>(named, 'name');
-        final style = D4.getOptionalNamedArg<$flutter_58.DiagnosticsTreeStyle?>(named, 'style');
+        final style = D4.getOptionalNamedArg<$flutter_57.DiagnosticsTreeStyle?>(named, 'style');
         return t.toDiagnosticsNode(name: name, style: style);
       },
       'debugDescribeChildren': (visitor, target, positional, named, typeArgs) {
@@ -10909,7 +10940,7 @@ BridgedClass _createCupertinoMenuItemBridge() {
       },
       'toString': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_31.CupertinoMenuItem>(target, 'CupertinoMenuItem');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.info);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.info);
         return t.toString(minLevel: minLevel);
       },
       'build': (visitor, target, positional, named, typeArgs) {
@@ -10994,7 +11025,7 @@ BridgedClass _createCupertinoNavigationBarBridge() {
     hierarchyDepth: 6,
     constructors: {
       '': (visitor, positional, named) {
-        final key = D4.getOptionalNamedArg<$flutter_59.Key?>(named, 'key');
+        final key = D4.getOptionalNamedArg<$flutter_58.Key?>(named, 'key');
         final leading = D4.getOptionalNamedArg<$flutter_122.Widget?>(named, 'leading');
         final automaticallyImplyLeading = D4.getNamedArgWithDefault<bool>(named, 'automaticallyImplyLeading', true);
         final automaticallyImplyMiddle = D4.getNamedArgWithDefault<bool>(named, 'automaticallyImplyMiddle', true);
@@ -11005,14 +11036,14 @@ BridgedClass _createCupertinoNavigationBarBridge() {
         final automaticBackgroundVisibility = D4.getNamedArgWithDefault<bool>(named, 'automaticBackgroundVisibility', true);
         final enableBackgroundFilterBlur = D4.getNamedArgWithDefault<bool>(named, 'enableBackgroundFilterBlur', true);
         final brightness = D4.getOptionalNamedArg<Brightness?>(named, 'brightness');
-        final padding = D4.getOptionalNamedArg<$flutter_74.EdgeInsetsDirectional?>(named, 'padding');
+        final padding = D4.getOptionalNamedArg<$flutter_73.EdgeInsetsDirectional?>(named, 'padding');
         final transitionBetweenRoutes = D4.getNamedArgWithDefault<bool>(named, 'transitionBetweenRoutes', true);
         final bottom = D4.getOptionalNamedArg<$flutter_139.PreferredSizeWidget?>(named, 'bottom');
         if (!named.containsKey('border') && !named.containsKey('heroTag')) {
           return $flutter_32.CupertinoNavigationBar(key: key, leading: leading, automaticallyImplyLeading: automaticallyImplyLeading, automaticallyImplyMiddle: automaticallyImplyMiddle, previousPageTitle: previousPageTitle, middle: middle, trailing: trailing, backgroundColor: backgroundColor, automaticBackgroundVisibility: automaticBackgroundVisibility, enableBackgroundFilterBlur: enableBackgroundFilterBlur, brightness: brightness, padding: padding, transitionBetweenRoutes: transitionBetweenRoutes, bottom: bottom);
         }
         if (named.containsKey('border') && !named.containsKey('heroTag')) {
-          final border = D4.getRequiredNamedArg<$flutter_71.Border?>(named, 'border', 'CupertinoNavigationBar');
+          final border = D4.getRequiredNamedArg<$flutter_70.Border?>(named, 'border', 'CupertinoNavigationBar');
           return $flutter_32.CupertinoNavigationBar(key: key, leading: leading, automaticallyImplyLeading: automaticallyImplyLeading, automaticallyImplyMiddle: automaticallyImplyMiddle, previousPageTitle: previousPageTitle, middle: middle, trailing: trailing, backgroundColor: backgroundColor, automaticBackgroundVisibility: automaticBackgroundVisibility, enableBackgroundFilterBlur: enableBackgroundFilterBlur, brightness: brightness, padding: padding, transitionBetweenRoutes: transitionBetweenRoutes, bottom: bottom, border: border);
         }
         if (!named.containsKey('border') && named.containsKey('heroTag')) {
@@ -11020,14 +11051,14 @@ BridgedClass _createCupertinoNavigationBarBridge() {
           return $flutter_32.CupertinoNavigationBar(key: key, leading: leading, automaticallyImplyLeading: automaticallyImplyLeading, automaticallyImplyMiddle: automaticallyImplyMiddle, previousPageTitle: previousPageTitle, middle: middle, trailing: trailing, backgroundColor: backgroundColor, automaticBackgroundVisibility: automaticBackgroundVisibility, enableBackgroundFilterBlur: enableBackgroundFilterBlur, brightness: brightness, padding: padding, transitionBetweenRoutes: transitionBetweenRoutes, bottom: bottom, heroTag: heroTag);
         }
         if (named.containsKey('border') && named.containsKey('heroTag')) {
-          final border = D4.getRequiredNamedArg<$flutter_71.Border?>(named, 'border', 'CupertinoNavigationBar');
+          final border = D4.getRequiredNamedArg<$flutter_70.Border?>(named, 'border', 'CupertinoNavigationBar');
           final heroTag = D4.getRequiredNamedArg<Object>(named, 'heroTag', 'CupertinoNavigationBar');
           return $flutter_32.CupertinoNavigationBar(key: key, leading: leading, automaticallyImplyLeading: automaticallyImplyLeading, automaticallyImplyMiddle: automaticallyImplyMiddle, previousPageTitle: previousPageTitle, middle: middle, trailing: trailing, backgroundColor: backgroundColor, automaticBackgroundVisibility: automaticBackgroundVisibility, enableBackgroundFilterBlur: enableBackgroundFilterBlur, brightness: brightness, padding: padding, transitionBetweenRoutes: transitionBetweenRoutes, bottom: bottom, border: border, heroTag: heroTag);
         }
         throw StateError('Unreachable: all named parameter combinations should be covered');
       },
       'large': (visitor, positional, named) {
-        final key = D4.getOptionalNamedArg<$flutter_59.Key?>(named, 'key');
+        final key = D4.getOptionalNamedArg<$flutter_58.Key?>(named, 'key');
         final largeTitle = D4.getOptionalNamedArg<$flutter_122.Widget?>(named, 'largeTitle');
         final leading = D4.getOptionalNamedArg<$flutter_122.Widget?>(named, 'leading');
         final automaticallyImplyLeading = D4.getNamedArgWithDefault<bool>(named, 'automaticallyImplyLeading', true);
@@ -11038,14 +11069,14 @@ BridgedClass _createCupertinoNavigationBarBridge() {
         final automaticBackgroundVisibility = D4.getNamedArgWithDefault<bool>(named, 'automaticBackgroundVisibility', true);
         final enableBackgroundFilterBlur = D4.getNamedArgWithDefault<bool>(named, 'enableBackgroundFilterBlur', true);
         final brightness = D4.getOptionalNamedArg<Brightness?>(named, 'brightness');
-        final padding = D4.getOptionalNamedArg<$flutter_74.EdgeInsetsDirectional?>(named, 'padding');
+        final padding = D4.getOptionalNamedArg<$flutter_73.EdgeInsetsDirectional?>(named, 'padding');
         final transitionBetweenRoutes = D4.getNamedArgWithDefault<bool>(named, 'transitionBetweenRoutes', true);
         final bottom = D4.getOptionalNamedArg<$flutter_139.PreferredSizeWidget?>(named, 'bottom');
         if (!named.containsKey('border') && !named.containsKey('heroTag')) {
           return $flutter_32.CupertinoNavigationBar.large(key: key, largeTitle: largeTitle, leading: leading, automaticallyImplyLeading: automaticallyImplyLeading, automaticallyImplyTitle: automaticallyImplyTitle, previousPageTitle: previousPageTitle, trailing: trailing, backgroundColor: backgroundColor, automaticBackgroundVisibility: automaticBackgroundVisibility, enableBackgroundFilterBlur: enableBackgroundFilterBlur, brightness: brightness, padding: padding, transitionBetweenRoutes: transitionBetweenRoutes, bottom: bottom);
         }
         if (named.containsKey('border') && !named.containsKey('heroTag')) {
-          final border = D4.getRequiredNamedArg<$flutter_71.Border?>(named, 'border', 'CupertinoNavigationBar');
+          final border = D4.getRequiredNamedArg<$flutter_70.Border?>(named, 'border', 'CupertinoNavigationBar');
           return $flutter_32.CupertinoNavigationBar.large(key: key, largeTitle: largeTitle, leading: leading, automaticallyImplyLeading: automaticallyImplyLeading, automaticallyImplyTitle: automaticallyImplyTitle, previousPageTitle: previousPageTitle, trailing: trailing, backgroundColor: backgroundColor, automaticBackgroundVisibility: automaticBackgroundVisibility, enableBackgroundFilterBlur: enableBackgroundFilterBlur, brightness: brightness, padding: padding, transitionBetweenRoutes: transitionBetweenRoutes, bottom: bottom, border: border);
         }
         if (!named.containsKey('border') && named.containsKey('heroTag')) {
@@ -11053,7 +11084,7 @@ BridgedClass _createCupertinoNavigationBarBridge() {
           return $flutter_32.CupertinoNavigationBar.large(key: key, largeTitle: largeTitle, leading: leading, automaticallyImplyLeading: automaticallyImplyLeading, automaticallyImplyTitle: automaticallyImplyTitle, previousPageTitle: previousPageTitle, trailing: trailing, backgroundColor: backgroundColor, automaticBackgroundVisibility: automaticBackgroundVisibility, enableBackgroundFilterBlur: enableBackgroundFilterBlur, brightness: brightness, padding: padding, transitionBetweenRoutes: transitionBetweenRoutes, bottom: bottom, heroTag: heroTag);
         }
         if (named.containsKey('border') && named.containsKey('heroTag')) {
-          final border = D4.getRequiredNamedArg<$flutter_71.Border?>(named, 'border', 'CupertinoNavigationBar');
+          final border = D4.getRequiredNamedArg<$flutter_70.Border?>(named, 'border', 'CupertinoNavigationBar');
           final heroTag = D4.getRequiredNamedArg<Object>(named, 'heroTag', 'CupertinoNavigationBar');
           return $flutter_32.CupertinoNavigationBar.large(key: key, largeTitle: largeTitle, leading: leading, automaticallyImplyLeading: automaticallyImplyLeading, automaticallyImplyTitle: automaticallyImplyTitle, previousPageTitle: previousPageTitle, trailing: trailing, backgroundColor: backgroundColor, automaticBackgroundVisibility: automaticBackgroundVisibility, enableBackgroundFilterBlur: enableBackgroundFilterBlur, brightness: brightness, padding: padding, transitionBetweenRoutes: transitionBetweenRoutes, bottom: bottom, border: border, heroTag: heroTag);
         }
@@ -11093,28 +11124,28 @@ BridgedClass _createCupertinoNavigationBarBridge() {
       'debugFillProperties': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_32.CupertinoNavigationBar>(target, 'CupertinoNavigationBar');
         D4.requireMinArgs(positional, 1, 'debugFillProperties');
-        final properties = D4.getRequiredArg<$flutter_58.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
+        final properties = D4.getRequiredArg<$flutter_57.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
         (t as dynamic).debugFillProperties(properties);
         return null;
       },
       'toStringShallow': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_32.CupertinoNavigationBar>(target, 'CupertinoNavigationBar');
         final joiner = D4.getNamedArgWithDefault<String>(named, 'joiner', ', ');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.debug);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.debug);
         return t.toStringShallow(joiner: joiner, minLevel: minLevel);
       },
       'toStringDeep': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_32.CupertinoNavigationBar>(target, 'CupertinoNavigationBar');
         final prefixLineOne = D4.getNamedArgWithDefault<String>(named, 'prefixLineOne', '');
         final prefixOtherLines = D4.getOptionalNamedArg<String?>(named, 'prefixOtherLines');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.debug);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.debug);
         final wrapWidth = D4.getNamedArgWithDefault<int>(named, 'wrapWidth', 65);
         return t.toStringDeep(prefixLineOne: prefixLineOne, prefixOtherLines: prefixOtherLines, minLevel: minLevel, wrapWidth: wrapWidth);
       },
       'toDiagnosticsNode': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_32.CupertinoNavigationBar>(target, 'CupertinoNavigationBar');
         final name = D4.getOptionalNamedArg<String?>(named, 'name');
-        final style = D4.getOptionalNamedArg<$flutter_58.DiagnosticsTreeStyle?>(named, 'style');
+        final style = D4.getOptionalNamedArg<$flutter_57.DiagnosticsTreeStyle?>(named, 'style');
         return t.toDiagnosticsNode(name: name, style: style);
       },
       'debugDescribeChildren': (visitor, target, positional, named, typeArgs) {
@@ -11123,7 +11154,7 @@ BridgedClass _createCupertinoNavigationBarBridge() {
       },
       'toString': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_32.CupertinoNavigationBar>(target, 'CupertinoNavigationBar');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.info);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.info);
         return t.toString(minLevel: minLevel);
       },
       'createState': (visitor, target, positional, named, typeArgs) {
@@ -11196,7 +11227,7 @@ BridgedClass _createCupertinoSliverNavigationBarBridge() {
     hierarchyDepth: 4,
     constructors: {
       '': (visitor, positional, named) {
-        final key = D4.getOptionalNamedArg<$flutter_59.Key?>(named, 'key');
+        final key = D4.getOptionalNamedArg<$flutter_58.Key?>(named, 'key');
         final largeTitle = D4.getOptionalNamedArg<$flutter_122.Widget?>(named, 'largeTitle');
         final leading = D4.getOptionalNamedArg<$flutter_122.Widget?>(named, 'leading');
         final automaticallyImplyLeading = D4.getNamedArgWithDefault<bool>(named, 'automaticallyImplyLeading', true);
@@ -11209,7 +11240,7 @@ BridgedClass _createCupertinoSliverNavigationBarBridge() {
         final automaticBackgroundVisibility = D4.getNamedArgWithDefault<bool>(named, 'automaticBackgroundVisibility', true);
         final enableBackgroundFilterBlur = D4.getNamedArgWithDefault<bool>(named, 'enableBackgroundFilterBlur', true);
         final brightness = D4.getOptionalNamedArg<Brightness?>(named, 'brightness');
-        final padding = D4.getOptionalNamedArg<$flutter_74.EdgeInsetsDirectional?>(named, 'padding');
+        final padding = D4.getOptionalNamedArg<$flutter_73.EdgeInsetsDirectional?>(named, 'padding');
         final transitionBetweenRoutes = D4.getNamedArgWithDefault<bool>(named, 'transitionBetweenRoutes', true);
         final stretch = D4.getNamedArgWithDefault<bool>(named, 'stretch', false);
         final bottom = D4.getOptionalNamedArg<$flutter_139.PreferredSizeWidget?>(named, 'bottom');
@@ -11218,7 +11249,7 @@ BridgedClass _createCupertinoSliverNavigationBarBridge() {
           return $flutter_32.CupertinoSliverNavigationBar(key: key, largeTitle: largeTitle, leading: leading, automaticallyImplyLeading: automaticallyImplyLeading, automaticallyImplyTitle: automaticallyImplyTitle, alwaysShowMiddle: alwaysShowMiddle, previousPageTitle: previousPageTitle, middle: middle, trailing: trailing, backgroundColor: backgroundColor, automaticBackgroundVisibility: automaticBackgroundVisibility, enableBackgroundFilterBlur: enableBackgroundFilterBlur, brightness: brightness, padding: padding, transitionBetweenRoutes: transitionBetweenRoutes, stretch: stretch, bottom: bottom, bottomMode: bottomMode);
         }
         if (named.containsKey('border') && !named.containsKey('heroTag')) {
-          final border = D4.getRequiredNamedArg<$flutter_71.Border?>(named, 'border', 'CupertinoSliverNavigationBar');
+          final border = D4.getRequiredNamedArg<$flutter_70.Border?>(named, 'border', 'CupertinoSliverNavigationBar');
           return $flutter_32.CupertinoSliverNavigationBar(key: key, largeTitle: largeTitle, leading: leading, automaticallyImplyLeading: automaticallyImplyLeading, automaticallyImplyTitle: automaticallyImplyTitle, alwaysShowMiddle: alwaysShowMiddle, previousPageTitle: previousPageTitle, middle: middle, trailing: trailing, backgroundColor: backgroundColor, automaticBackgroundVisibility: automaticBackgroundVisibility, enableBackgroundFilterBlur: enableBackgroundFilterBlur, brightness: brightness, padding: padding, transitionBetweenRoutes: transitionBetweenRoutes, stretch: stretch, bottom: bottom, bottomMode: bottomMode, border: border);
         }
         if (!named.containsKey('border') && named.containsKey('heroTag')) {
@@ -11226,14 +11257,14 @@ BridgedClass _createCupertinoSliverNavigationBarBridge() {
           return $flutter_32.CupertinoSliverNavigationBar(key: key, largeTitle: largeTitle, leading: leading, automaticallyImplyLeading: automaticallyImplyLeading, automaticallyImplyTitle: automaticallyImplyTitle, alwaysShowMiddle: alwaysShowMiddle, previousPageTitle: previousPageTitle, middle: middle, trailing: trailing, backgroundColor: backgroundColor, automaticBackgroundVisibility: automaticBackgroundVisibility, enableBackgroundFilterBlur: enableBackgroundFilterBlur, brightness: brightness, padding: padding, transitionBetweenRoutes: transitionBetweenRoutes, stretch: stretch, bottom: bottom, bottomMode: bottomMode, heroTag: heroTag);
         }
         if (named.containsKey('border') && named.containsKey('heroTag')) {
-          final border = D4.getRequiredNamedArg<$flutter_71.Border?>(named, 'border', 'CupertinoSliverNavigationBar');
+          final border = D4.getRequiredNamedArg<$flutter_70.Border?>(named, 'border', 'CupertinoSliverNavigationBar');
           final heroTag = D4.getRequiredNamedArg<Object>(named, 'heroTag', 'CupertinoSliverNavigationBar');
           return $flutter_32.CupertinoSliverNavigationBar(key: key, largeTitle: largeTitle, leading: leading, automaticallyImplyLeading: automaticallyImplyLeading, automaticallyImplyTitle: automaticallyImplyTitle, alwaysShowMiddle: alwaysShowMiddle, previousPageTitle: previousPageTitle, middle: middle, trailing: trailing, backgroundColor: backgroundColor, automaticBackgroundVisibility: automaticBackgroundVisibility, enableBackgroundFilterBlur: enableBackgroundFilterBlur, brightness: brightness, padding: padding, transitionBetweenRoutes: transitionBetweenRoutes, stretch: stretch, bottom: bottom, bottomMode: bottomMode, border: border, heroTag: heroTag);
         }
         throw StateError('Unreachable: all named parameter combinations should be covered');
       },
       'search': (visitor, positional, named) {
-        final key = D4.getOptionalNamedArg<$flutter_59.Key?>(named, 'key');
+        final key = D4.getOptionalNamedArg<$flutter_58.Key?>(named, 'key');
         final searchField = D4.getRequiredNamedArg<$flutter_122.Widget>(named, 'searchField', 'CupertinoSliverNavigationBar');
         final largeTitle = D4.getOptionalNamedArg<$flutter_122.Widget?>(named, 'largeTitle');
         final leading = D4.getOptionalNamedArg<$flutter_122.Widget?>(named, 'leading');
@@ -11247,7 +11278,7 @@ BridgedClass _createCupertinoSliverNavigationBarBridge() {
         final automaticBackgroundVisibility = D4.getNamedArgWithDefault<bool>(named, 'automaticBackgroundVisibility', true);
         final enableBackgroundFilterBlur = D4.getNamedArgWithDefault<bool>(named, 'enableBackgroundFilterBlur', true);
         final brightness = D4.getOptionalNamedArg<Brightness?>(named, 'brightness');
-        final padding = D4.getOptionalNamedArg<$flutter_74.EdgeInsetsDirectional?>(named, 'padding');
+        final padding = D4.getOptionalNamedArg<$flutter_73.EdgeInsetsDirectional?>(named, 'padding');
         final transitionBetweenRoutes = D4.getNamedArgWithDefault<bool>(named, 'transitionBetweenRoutes', true);
         final stretch = D4.getNamedArgWithDefault<bool>(named, 'stretch', false);
         final bottomMode = D4.getNamedArgWithDefault<$flutter_32.NavigationBarBottomMode?>(named, 'bottomMode', $flutter_32.NavigationBarBottomMode.automatic);
@@ -11256,7 +11287,7 @@ BridgedClass _createCupertinoSliverNavigationBarBridge() {
           return $flutter_32.CupertinoSliverNavigationBar.search(key: key, searchField: searchField, largeTitle: largeTitle, leading: leading, automaticallyImplyLeading: automaticallyImplyLeading, automaticallyImplyTitle: automaticallyImplyTitle, alwaysShowMiddle: alwaysShowMiddle, previousPageTitle: previousPageTitle, middle: middle, trailing: trailing, backgroundColor: backgroundColor, automaticBackgroundVisibility: automaticBackgroundVisibility, enableBackgroundFilterBlur: enableBackgroundFilterBlur, brightness: brightness, padding: padding, transitionBetweenRoutes: transitionBetweenRoutes, stretch: stretch, bottomMode: bottomMode, onSearchableBottomTap: onSearchableBottomTapRaw == null ? null : (bool p0) async { D4.callInterpreterCallback(visitor!, onSearchableBottomTapRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
         }
         if (named.containsKey('border') && !named.containsKey('heroTag')) {
-          final border = D4.getRequiredNamedArg<$flutter_71.Border?>(named, 'border', 'CupertinoSliverNavigationBar');
+          final border = D4.getRequiredNamedArg<$flutter_70.Border?>(named, 'border', 'CupertinoSliverNavigationBar');
           return $flutter_32.CupertinoSliverNavigationBar.search(key: key, searchField: searchField, largeTitle: largeTitle, leading: leading, automaticallyImplyLeading: automaticallyImplyLeading, automaticallyImplyTitle: automaticallyImplyTitle, alwaysShowMiddle: alwaysShowMiddle, previousPageTitle: previousPageTitle, middle: middle, trailing: trailing, backgroundColor: backgroundColor, automaticBackgroundVisibility: automaticBackgroundVisibility, enableBackgroundFilterBlur: enableBackgroundFilterBlur, brightness: brightness, padding: padding, transitionBetweenRoutes: transitionBetweenRoutes, stretch: stretch, bottomMode: bottomMode, onSearchableBottomTap: onSearchableBottomTapRaw == null ? null : (bool p0) async { D4.callInterpreterCallback(visitor!, onSearchableBottomTapRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, border: border);
         }
         if (!named.containsKey('border') && named.containsKey('heroTag')) {
@@ -11264,7 +11295,7 @@ BridgedClass _createCupertinoSliverNavigationBarBridge() {
           return $flutter_32.CupertinoSliverNavigationBar.search(key: key, searchField: searchField, largeTitle: largeTitle, leading: leading, automaticallyImplyLeading: automaticallyImplyLeading, automaticallyImplyTitle: automaticallyImplyTitle, alwaysShowMiddle: alwaysShowMiddle, previousPageTitle: previousPageTitle, middle: middle, trailing: trailing, backgroundColor: backgroundColor, automaticBackgroundVisibility: automaticBackgroundVisibility, enableBackgroundFilterBlur: enableBackgroundFilterBlur, brightness: brightness, padding: padding, transitionBetweenRoutes: transitionBetweenRoutes, stretch: stretch, bottomMode: bottomMode, onSearchableBottomTap: onSearchableBottomTapRaw == null ? null : (bool p0) async { D4.callInterpreterCallback(visitor!, onSearchableBottomTapRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, heroTag: heroTag);
         }
         if (named.containsKey('border') && named.containsKey('heroTag')) {
-          final border = D4.getRequiredNamedArg<$flutter_71.Border?>(named, 'border', 'CupertinoSliverNavigationBar');
+          final border = D4.getRequiredNamedArg<$flutter_70.Border?>(named, 'border', 'CupertinoSliverNavigationBar');
           final heroTag = D4.getRequiredNamedArg<Object>(named, 'heroTag', 'CupertinoSliverNavigationBar');
           return $flutter_32.CupertinoSliverNavigationBar.search(key: key, searchField: searchField, largeTitle: largeTitle, leading: leading, automaticallyImplyLeading: automaticallyImplyLeading, automaticallyImplyTitle: automaticallyImplyTitle, alwaysShowMiddle: alwaysShowMiddle, previousPageTitle: previousPageTitle, middle: middle, trailing: trailing, backgroundColor: backgroundColor, automaticBackgroundVisibility: automaticBackgroundVisibility, enableBackgroundFilterBlur: enableBackgroundFilterBlur, brightness: brightness, padding: padding, transitionBetweenRoutes: transitionBetweenRoutes, stretch: stretch, bottomMode: bottomMode, onSearchableBottomTap: onSearchableBottomTapRaw == null ? null : (bool p0) async { D4.callInterpreterCallback(visitor!, onSearchableBottomTapRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, border: border, heroTag: heroTag);
         }
@@ -11309,28 +11340,28 @@ BridgedClass _createCupertinoSliverNavigationBarBridge() {
       'debugFillProperties': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_32.CupertinoSliverNavigationBar>(target, 'CupertinoSliverNavigationBar');
         D4.requireMinArgs(positional, 1, 'debugFillProperties');
-        final properties = D4.getRequiredArg<$flutter_58.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
+        final properties = D4.getRequiredArg<$flutter_57.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
         (t as dynamic).debugFillProperties(properties);
         return null;
       },
       'toStringShallow': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_32.CupertinoSliverNavigationBar>(target, 'CupertinoSliverNavigationBar');
         final joiner = D4.getNamedArgWithDefault<String>(named, 'joiner', ', ');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.debug);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.debug);
         return t.toStringShallow(joiner: joiner, minLevel: minLevel);
       },
       'toStringDeep': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_32.CupertinoSliverNavigationBar>(target, 'CupertinoSliverNavigationBar');
         final prefixLineOne = D4.getNamedArgWithDefault<String>(named, 'prefixLineOne', '');
         final prefixOtherLines = D4.getOptionalNamedArg<String?>(named, 'prefixOtherLines');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.debug);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.debug);
         final wrapWidth = D4.getNamedArgWithDefault<int>(named, 'wrapWidth', 65);
         return t.toStringDeep(prefixLineOne: prefixLineOne, prefixOtherLines: prefixOtherLines, minLevel: minLevel, wrapWidth: wrapWidth);
       },
       'toDiagnosticsNode': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_32.CupertinoSliverNavigationBar>(target, 'CupertinoSliverNavigationBar');
         final name = D4.getOptionalNamedArg<String?>(named, 'name');
-        final style = D4.getOptionalNamedArg<$flutter_58.DiagnosticsTreeStyle?>(named, 'style');
+        final style = D4.getOptionalNamedArg<$flutter_57.DiagnosticsTreeStyle?>(named, 'style');
         return t.toDiagnosticsNode(name: name, style: style);
       },
       'debugDescribeChildren': (visitor, target, positional, named, typeArgs) {
@@ -11339,7 +11370,7 @@ BridgedClass _createCupertinoSliverNavigationBarBridge() {
       },
       'toString': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_32.CupertinoSliverNavigationBar>(target, 'CupertinoSliverNavigationBar');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.info);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.info);
         return t.toString(minLevel: minLevel);
       },
       'createState': (visitor, target, positional, named, typeArgs) {
@@ -11410,7 +11441,7 @@ BridgedClass _createCupertinoNavigationBarBackButtonBridge() {
     hierarchyDepth: 4,
     constructors: {
       '': (visitor, positional, named) {
-        final key = D4.getOptionalNamedArg<$flutter_59.Key?>(named, 'key');
+        final key = D4.getOptionalNamedArg<$flutter_58.Key?>(named, 'key');
         final color = D4.getOptionalNamedArg<Color?>(named, 'color');
         final previousPageTitle = D4.getOptionalNamedArg<String?>(named, 'previousPageTitle');
         final onPressedRaw = named['onPressed'];
@@ -11436,28 +11467,28 @@ BridgedClass _createCupertinoNavigationBarBackButtonBridge() {
       'debugFillProperties': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_32.CupertinoNavigationBarBackButton>(target, 'CupertinoNavigationBarBackButton');
         D4.requireMinArgs(positional, 1, 'debugFillProperties');
-        final properties = D4.getRequiredArg<$flutter_58.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
+        final properties = D4.getRequiredArg<$flutter_57.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
         (t as dynamic).debugFillProperties(properties);
         return null;
       },
       'toStringShallow': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_32.CupertinoNavigationBarBackButton>(target, 'CupertinoNavigationBarBackButton');
         final joiner = D4.getNamedArgWithDefault<String>(named, 'joiner', ', ');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.debug);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.debug);
         return t.toStringShallow(joiner: joiner, minLevel: minLevel);
       },
       'toStringDeep': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_32.CupertinoNavigationBarBackButton>(target, 'CupertinoNavigationBarBackButton');
         final prefixLineOne = D4.getNamedArgWithDefault<String>(named, 'prefixLineOne', '');
         final prefixOtherLines = D4.getOptionalNamedArg<String?>(named, 'prefixOtherLines');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.debug);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.debug);
         final wrapWidth = D4.getNamedArgWithDefault<int>(named, 'wrapWidth', 65);
         return t.toStringDeep(prefixLineOne: prefixLineOne, prefixOtherLines: prefixOtherLines, minLevel: minLevel, wrapWidth: wrapWidth);
       },
       'toDiagnosticsNode': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_32.CupertinoNavigationBarBackButton>(target, 'CupertinoNavigationBarBackButton');
         final name = D4.getOptionalNamedArg<String?>(named, 'name');
-        final style = D4.getOptionalNamedArg<$flutter_58.DiagnosticsTreeStyle?>(named, 'style');
+        final style = D4.getOptionalNamedArg<$flutter_57.DiagnosticsTreeStyle?>(named, 'style');
         return t.toDiagnosticsNode(name: name, style: style);
       },
       'debugDescribeChildren': (visitor, target, positional, named, typeArgs) {
@@ -11466,7 +11497,7 @@ BridgedClass _createCupertinoNavigationBarBackButtonBridge() {
       },
       'toString': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_32.CupertinoNavigationBarBackButton>(target, 'CupertinoNavigationBarBackButton');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.info);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.info);
         return t.toString(minLevel: minLevel);
       },
       'build': (visitor, target, positional, named, typeArgs) {
@@ -11519,7 +11550,7 @@ BridgedClass _createCupertinoPageScaffoldBridge() {
     hierarchyDepth: 4,
     constructors: {
       '': (visitor, positional, named) {
-        final key = D4.getOptionalNamedArg<$flutter_59.Key?>(named, 'key');
+        final key = D4.getOptionalNamedArg<$flutter_58.Key?>(named, 'key');
         final navigationBar = D4.getOptionalNamedArg<$flutter_33.ObstructingPreferredSizeWidget?>(named, 'navigationBar');
         final backgroundColor = D4.getOptionalNamedArg<Color?>(named, 'backgroundColor');
         final resizeToAvoidBottomInset = D4.getNamedArgWithDefault<bool>(named, 'resizeToAvoidBottomInset', true);
@@ -11547,28 +11578,28 @@ BridgedClass _createCupertinoPageScaffoldBridge() {
       'debugFillProperties': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_33.CupertinoPageScaffold>(target, 'CupertinoPageScaffold');
         D4.requireMinArgs(positional, 1, 'debugFillProperties');
-        final properties = D4.getRequiredArg<$flutter_58.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
+        final properties = D4.getRequiredArg<$flutter_57.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
         (t as dynamic).debugFillProperties(properties);
         return null;
       },
       'toStringShallow': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_33.CupertinoPageScaffold>(target, 'CupertinoPageScaffold');
         final joiner = D4.getNamedArgWithDefault<String>(named, 'joiner', ', ');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.debug);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.debug);
         return t.toStringShallow(joiner: joiner, minLevel: minLevel);
       },
       'toStringDeep': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_33.CupertinoPageScaffold>(target, 'CupertinoPageScaffold');
         final prefixLineOne = D4.getNamedArgWithDefault<String>(named, 'prefixLineOne', '');
         final prefixOtherLines = D4.getOptionalNamedArg<String?>(named, 'prefixOtherLines');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.debug);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.debug);
         final wrapWidth = D4.getNamedArgWithDefault<int>(named, 'wrapWidth', 65);
         return t.toStringDeep(prefixLineOne: prefixLineOne, prefixOtherLines: prefixOtherLines, minLevel: minLevel, wrapWidth: wrapWidth);
       },
       'toDiagnosticsNode': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_33.CupertinoPageScaffold>(target, 'CupertinoPageScaffold');
         final name = D4.getOptionalNamedArg<String?>(named, 'name');
-        final style = D4.getOptionalNamedArg<$flutter_58.DiagnosticsTreeStyle?>(named, 'style');
+        final style = D4.getOptionalNamedArg<$flutter_57.DiagnosticsTreeStyle?>(named, 'style');
         return t.toDiagnosticsNode(name: name, style: style);
       },
       'debugDescribeChildren': (visitor, target, positional, named, typeArgs) {
@@ -11577,7 +11608,7 @@ BridgedClass _createCupertinoPageScaffoldBridge() {
       },
       'toString': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_33.CupertinoPageScaffold>(target, 'CupertinoPageScaffold');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.info);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.info);
         return t.toString(minLevel: minLevel);
       },
       'createState': (visitor, target, positional, named, typeArgs) {
@@ -11631,7 +11662,7 @@ BridgedClass _createCupertinoPageScaffoldBackgroundColorBridge() {
       '': (visitor, positional, named) {
         final child = D4.getRequiredNamedArg<$flutter_122.Widget>(named, 'child', 'CupertinoPageScaffoldBackgroundColor');
         final color = D4.getRequiredNamedArg<Color>(named, 'color', 'CupertinoPageScaffoldBackgroundColor');
-        final key = D4.getOptionalNamedArg<$flutter_59.Key?>(named, 'key');
+        final key = D4.getOptionalNamedArg<$flutter_58.Key?>(named, 'key');
         return $flutter_33.CupertinoPageScaffoldBackgroundColor(child: child, color: color, key: key);
       },
     },
@@ -11653,28 +11684,28 @@ BridgedClass _createCupertinoPageScaffoldBackgroundColorBridge() {
       'debugFillProperties': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_33.CupertinoPageScaffoldBackgroundColor>(target, 'CupertinoPageScaffoldBackgroundColor');
         D4.requireMinArgs(positional, 1, 'debugFillProperties');
-        final properties = D4.getRequiredArg<$flutter_58.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
+        final properties = D4.getRequiredArg<$flutter_57.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
         (t as dynamic).debugFillProperties(properties);
         return null;
       },
       'toStringShallow': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_33.CupertinoPageScaffoldBackgroundColor>(target, 'CupertinoPageScaffoldBackgroundColor');
         final joiner = D4.getNamedArgWithDefault<String>(named, 'joiner', ', ');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.debug);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.debug);
         return t.toStringShallow(joiner: joiner, minLevel: minLevel);
       },
       'toStringDeep': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_33.CupertinoPageScaffoldBackgroundColor>(target, 'CupertinoPageScaffoldBackgroundColor');
         final prefixLineOne = D4.getNamedArgWithDefault<String>(named, 'prefixLineOne', '');
         final prefixOtherLines = D4.getOptionalNamedArg<String?>(named, 'prefixOtherLines');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.debug);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.debug);
         final wrapWidth = D4.getNamedArgWithDefault<int>(named, 'wrapWidth', 65);
         return t.toStringDeep(prefixLineOne: prefixLineOne, prefixOtherLines: prefixOtherLines, minLevel: minLevel, wrapWidth: wrapWidth);
       },
       'toDiagnosticsNode': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_33.CupertinoPageScaffoldBackgroundColor>(target, 'CupertinoPageScaffoldBackgroundColor');
         final name = D4.getOptionalNamedArg<String?>(named, 'name');
-        final style = D4.getOptionalNamedArg<$flutter_58.DiagnosticsTreeStyle?>(named, 'style');
+        final style = D4.getOptionalNamedArg<$flutter_57.DiagnosticsTreeStyle?>(named, 'style');
         return t.toDiagnosticsNode(name: name, style: style);
       },
       'debugDescribeChildren': (visitor, target, positional, named, typeArgs) {
@@ -11683,7 +11714,7 @@ BridgedClass _createCupertinoPageScaffoldBackgroundColorBridge() {
       },
       'toString': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_33.CupertinoPageScaffoldBackgroundColor>(target, 'CupertinoPageScaffoldBackgroundColor');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.info);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.info);
         return t.toString(minLevel: minLevel);
       },
       'updateShouldNotify': (visitor, target, positional, named, typeArgs) {
@@ -11769,28 +11800,28 @@ BridgedClass _createObstructingPreferredSizeWidgetBridge() {
       'debugFillProperties': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_33.ObstructingPreferredSizeWidget>(target, 'ObstructingPreferredSizeWidget');
         D4.requireMinArgs(positional, 1, 'debugFillProperties');
-        final properties = D4.getRequiredArg<$flutter_58.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
+        final properties = D4.getRequiredArg<$flutter_57.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
         (t as dynamic).debugFillProperties(properties);
         return null;
       },
       'toStringShallow': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_33.ObstructingPreferredSizeWidget>(target, 'ObstructingPreferredSizeWidget');
         final joiner = D4.getNamedArgWithDefault<String>(named, 'joiner', ', ');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.debug);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.debug);
         return t.toStringShallow(joiner: joiner, minLevel: minLevel);
       },
       'toStringDeep': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_33.ObstructingPreferredSizeWidget>(target, 'ObstructingPreferredSizeWidget');
         final prefixLineOne = D4.getNamedArgWithDefault<String>(named, 'prefixLineOne', '');
         final prefixOtherLines = D4.getOptionalNamedArg<String?>(named, 'prefixOtherLines');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.debug);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.debug);
         final wrapWidth = D4.getNamedArgWithDefault<int>(named, 'wrapWidth', 65);
         return t.toStringDeep(prefixLineOne: prefixLineOne, prefixOtherLines: prefixOtherLines, minLevel: minLevel, wrapWidth: wrapWidth);
       },
       'toDiagnosticsNode': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_33.ObstructingPreferredSizeWidget>(target, 'ObstructingPreferredSizeWidget');
         final name = D4.getOptionalNamedArg<String?>(named, 'name');
-        final style = D4.getOptionalNamedArg<$flutter_58.DiagnosticsTreeStyle?>(named, 'style');
+        final style = D4.getOptionalNamedArg<$flutter_57.DiagnosticsTreeStyle?>(named, 'style');
         return t.toDiagnosticsNode(name: name, style: style);
       },
       'debugDescribeChildren': (visitor, target, positional, named, typeArgs) {
@@ -11799,7 +11830,7 @@ BridgedClass _createObstructingPreferredSizeWidgetBridge() {
       },
       'toString': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_33.ObstructingPreferredSizeWidget>(target, 'ObstructingPreferredSizeWidget');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.info);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.info);
         return t.toString(minLevel: minLevel);
       },
       '==': (visitor, target, positional, named, typeArgs) {
@@ -11841,7 +11872,7 @@ BridgedClass _createCupertinoPickerBridge() {
     hierarchyDepth: 4,
     constructors: {
       '': (visitor, positional, named) {
-        final key = D4.getOptionalNamedArg<$flutter_59.Key?>(named, 'key');
+        final key = D4.getOptionalNamedArg<$flutter_58.Key?>(named, 'key');
         final backgroundColor = D4.getOptionalNamedArg<Color?>(named, 'backgroundColor');
         final offAxisFraction = D4.getNamedArgWithDefault<double>(named, 'offAxisFraction', 0.0);
         final useMagnifier = D4.getNamedArgWithDefault<bool>(named, 'useMagnifier', false);
@@ -11897,7 +11928,7 @@ BridgedClass _createCupertinoPickerBridge() {
         throw StateError('Unreachable: all named parameter combinations should be covered');
       },
       'builder': (visitor, positional, named) {
-        final key = D4.getOptionalNamedArg<$flutter_59.Key?>(named, 'key');
+        final key = D4.getOptionalNamedArg<$flutter_58.Key?>(named, 'key');
         final backgroundColor = D4.getOptionalNamedArg<Color?>(named, 'backgroundColor');
         final offAxisFraction = D4.getNamedArgWithDefault<double>(named, 'offAxisFraction', 0.0);
         final useMagnifier = D4.getNamedArgWithDefault<bool>(named, 'useMagnifier', false);
@@ -11981,28 +12012,28 @@ BridgedClass _createCupertinoPickerBridge() {
       'debugFillProperties': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_34.CupertinoPicker>(target, 'CupertinoPicker');
         D4.requireMinArgs(positional, 1, 'debugFillProperties');
-        final properties = D4.getRequiredArg<$flutter_58.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
+        final properties = D4.getRequiredArg<$flutter_57.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
         (t as dynamic).debugFillProperties(properties);
         return null;
       },
       'toStringShallow': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_34.CupertinoPicker>(target, 'CupertinoPicker');
         final joiner = D4.getNamedArgWithDefault<String>(named, 'joiner', ', ');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.debug);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.debug);
         return t.toStringShallow(joiner: joiner, minLevel: minLevel);
       },
       'toStringDeep': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_34.CupertinoPicker>(target, 'CupertinoPicker');
         final prefixLineOne = D4.getNamedArgWithDefault<String>(named, 'prefixLineOne', '');
         final prefixOtherLines = D4.getOptionalNamedArg<String?>(named, 'prefixOtherLines');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.debug);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.debug);
         final wrapWidth = D4.getNamedArgWithDefault<int>(named, 'wrapWidth', 65);
         return t.toStringDeep(prefixLineOne: prefixLineOne, prefixOtherLines: prefixOtherLines, minLevel: minLevel, wrapWidth: wrapWidth);
       },
       'toDiagnosticsNode': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_34.CupertinoPicker>(target, 'CupertinoPicker');
         final name = D4.getOptionalNamedArg<String?>(named, 'name');
-        final style = D4.getOptionalNamedArg<$flutter_58.DiagnosticsTreeStyle?>(named, 'style');
+        final style = D4.getOptionalNamedArg<$flutter_57.DiagnosticsTreeStyle?>(named, 'style');
         return t.toDiagnosticsNode(name: name, style: style);
       },
       'debugDescribeChildren': (visitor, target, positional, named, typeArgs) {
@@ -12011,7 +12042,7 @@ BridgedClass _createCupertinoPickerBridge() {
       },
       'toString': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_34.CupertinoPicker>(target, 'CupertinoPicker');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.info);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.info);
         return t.toString(minLevel: minLevel);
       },
       'createState': (visitor, target, positional, named, typeArgs) {
@@ -12072,7 +12103,7 @@ BridgedClass _createCupertinoPickerDefaultSelectionOverlayBridge() {
     hierarchyDepth: 4,
     constructors: {
       '': (visitor, positional, named) {
-        final key = D4.getOptionalNamedArg<$flutter_59.Key?>(named, 'key');
+        final key = D4.getOptionalNamedArg<$flutter_58.Key?>(named, 'key');
         final background = D4.getNamedArgWithDefault<Color>(named, 'background', $flutter_10.CupertinoColors.tertiarySystemFill);
         final capStartEdge = D4.getNamedArgWithDefault<bool>(named, 'capStartEdge', true);
         final capEndEdge = D4.getNamedArgWithDefault<bool>(named, 'capEndEdge', true);
@@ -12098,28 +12129,28 @@ BridgedClass _createCupertinoPickerDefaultSelectionOverlayBridge() {
       'debugFillProperties': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_34.CupertinoPickerDefaultSelectionOverlay>(target, 'CupertinoPickerDefaultSelectionOverlay');
         D4.requireMinArgs(positional, 1, 'debugFillProperties');
-        final properties = D4.getRequiredArg<$flutter_58.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
+        final properties = D4.getRequiredArg<$flutter_57.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
         (t as dynamic).debugFillProperties(properties);
         return null;
       },
       'toStringShallow': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_34.CupertinoPickerDefaultSelectionOverlay>(target, 'CupertinoPickerDefaultSelectionOverlay');
         final joiner = D4.getNamedArgWithDefault<String>(named, 'joiner', ', ');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.debug);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.debug);
         return t.toStringShallow(joiner: joiner, minLevel: minLevel);
       },
       'toStringDeep': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_34.CupertinoPickerDefaultSelectionOverlay>(target, 'CupertinoPickerDefaultSelectionOverlay');
         final prefixLineOne = D4.getNamedArgWithDefault<String>(named, 'prefixLineOne', '');
         final prefixOtherLines = D4.getOptionalNamedArg<String?>(named, 'prefixOtherLines');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.debug);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.debug);
         final wrapWidth = D4.getNamedArgWithDefault<int>(named, 'wrapWidth', 65);
         return t.toStringDeep(prefixLineOne: prefixLineOne, prefixOtherLines: prefixOtherLines, minLevel: minLevel, wrapWidth: wrapWidth);
       },
       'toDiagnosticsNode': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_34.CupertinoPickerDefaultSelectionOverlay>(target, 'CupertinoPickerDefaultSelectionOverlay');
         final name = D4.getOptionalNamedArg<String?>(named, 'name');
-        final style = D4.getOptionalNamedArg<$flutter_58.DiagnosticsTreeStyle?>(named, 'style');
+        final style = D4.getOptionalNamedArg<$flutter_57.DiagnosticsTreeStyle?>(named, 'style');
         return t.toDiagnosticsNode(name: name, style: style);
       },
       'debugDescribeChildren': (visitor, target, positional, named, typeArgs) {
@@ -12128,7 +12159,7 @@ BridgedClass _createCupertinoPickerDefaultSelectionOverlayBridge() {
       },
       'toString': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_34.CupertinoPickerDefaultSelectionOverlay>(target, 'CupertinoPickerDefaultSelectionOverlay');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.info);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.info);
         return t.toString(minLevel: minLevel);
       },
       'build': (visitor, target, positional, named, typeArgs) {
@@ -12181,11 +12212,11 @@ BridgedClass _createCupertinoRadioBridge() {
     hierarchyDepth: 4,
     constructors: {
       '': (visitor, positional, named) {
-        final key = D4.getOptionalNamedArg<$flutter_59.Key?>(named, 'key');
+        final key = D4.getOptionalNamedArg<$flutter_58.Key?>(named, 'key');
         final value = D4.getRequiredNamedArg<dynamic>(named, 'value', 'CupertinoRadio');
         final groupValue = D4.getOptionalNamedArg<dynamic>(named, 'groupValue');
         final onChangedRaw = named['onChanged'];
-        final mouseCursor = D4.getOptionalNamedArg<$flutter_92.MouseCursor?>(named, 'mouseCursor');
+        final mouseCursor = D4.getOptionalNamedArg<$flutter_91.MouseCursor?>(named, 'mouseCursor');
         final toggleable = D4.getNamedArgWithDefault<bool>(named, 'toggleable', false);
         final activeColor = D4.getOptionalNamedArg<Color?>(named, 'activeColor');
         final inactiveColor = D4.getOptionalNamedArg<Color?>(named, 'inactiveColor');
@@ -12229,28 +12260,28 @@ BridgedClass _createCupertinoRadioBridge() {
       'debugFillProperties': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_35.CupertinoRadio>(target, 'CupertinoRadio');
         D4.requireMinArgs(positional, 1, 'debugFillProperties');
-        final properties = D4.getRequiredArg<$flutter_58.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
+        final properties = D4.getRequiredArg<$flutter_57.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
         (t as dynamic).debugFillProperties(properties);
         return null;
       },
       'toStringShallow': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_35.CupertinoRadio>(target, 'CupertinoRadio');
         final joiner = D4.getNamedArgWithDefault<String>(named, 'joiner', ', ');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.debug);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.debug);
         return t.toStringShallow(joiner: joiner, minLevel: minLevel);
       },
       'toStringDeep': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_35.CupertinoRadio>(target, 'CupertinoRadio');
         final prefixLineOne = D4.getNamedArgWithDefault<String>(named, 'prefixLineOne', '');
         final prefixOtherLines = D4.getOptionalNamedArg<String?>(named, 'prefixOtherLines');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.debug);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.debug);
         final wrapWidth = D4.getNamedArgWithDefault<int>(named, 'wrapWidth', 65);
         return t.toStringDeep(prefixLineOne: prefixLineOne, prefixOtherLines: prefixOtherLines, minLevel: minLevel, wrapWidth: wrapWidth);
       },
       'toDiagnosticsNode': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_35.CupertinoRadio>(target, 'CupertinoRadio');
         final name = D4.getOptionalNamedArg<String?>(named, 'name');
-        final style = D4.getOptionalNamedArg<$flutter_58.DiagnosticsTreeStyle?>(named, 'style');
+        final style = D4.getOptionalNamedArg<$flutter_57.DiagnosticsTreeStyle?>(named, 'style');
         return t.toDiagnosticsNode(name: name, style: style);
       },
       'debugDescribeChildren': (visitor, target, positional, named, typeArgs) {
@@ -12259,7 +12290,7 @@ BridgedClass _createCupertinoRadioBridge() {
       },
       'toString': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_35.CupertinoRadio>(target, 'CupertinoRadio');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.info);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.info);
         return t.toString(minLevel: minLevel);
       },
       'createState': (visitor, target, positional, named, typeArgs) {
@@ -12321,7 +12352,7 @@ BridgedClass _createCupertinoSliverRefreshControlBridge() {
     hierarchyDepth: 4,
     constructors: {
       '': (visitor, positional, named) {
-        final key = D4.getOptionalNamedArg<$flutter_59.Key?>(named, 'key');
+        final key = D4.getOptionalNamedArg<$flutter_58.Key?>(named, 'key');
         final onRefreshRaw = named['onRefresh'];
         if (!named.containsKey('refreshTriggerPullDistance') && !named.containsKey('refreshIndicatorExtent') && !named.containsKey('builder')) {
           return $flutter_36.CupertinoSliverRefreshControl(key: key, onRefresh: onRefreshRaw == null ? null : (() { return Future.value(D4.callInterpreterCallback(visitor!, onRefreshRaw, [])); }) as Future<void> Function());
@@ -12386,28 +12417,28 @@ BridgedClass _createCupertinoSliverRefreshControlBridge() {
       'debugFillProperties': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_36.CupertinoSliverRefreshControl>(target, 'CupertinoSliverRefreshControl');
         D4.requireMinArgs(positional, 1, 'debugFillProperties');
-        final properties = D4.getRequiredArg<$flutter_58.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
+        final properties = D4.getRequiredArg<$flutter_57.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
         (t as dynamic).debugFillProperties(properties);
         return null;
       },
       'toStringShallow': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_36.CupertinoSliverRefreshControl>(target, 'CupertinoSliverRefreshControl');
         final joiner = D4.getNamedArgWithDefault<String>(named, 'joiner', ', ');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.debug);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.debug);
         return t.toStringShallow(joiner: joiner, minLevel: minLevel);
       },
       'toStringDeep': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_36.CupertinoSliverRefreshControl>(target, 'CupertinoSliverRefreshControl');
         final prefixLineOne = D4.getNamedArgWithDefault<String>(named, 'prefixLineOne', '');
         final prefixOtherLines = D4.getOptionalNamedArg<String?>(named, 'prefixOtherLines');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.debug);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.debug);
         final wrapWidth = D4.getNamedArgWithDefault<int>(named, 'wrapWidth', 65);
         return t.toStringDeep(prefixLineOne: prefixLineOne, prefixOtherLines: prefixOtherLines, minLevel: minLevel, wrapWidth: wrapWidth);
       },
       'toDiagnosticsNode': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_36.CupertinoSliverRefreshControl>(target, 'CupertinoSliverRefreshControl');
         final name = D4.getOptionalNamedArg<String?>(named, 'name');
-        final style = D4.getOptionalNamedArg<$flutter_58.DiagnosticsTreeStyle?>(named, 'style');
+        final style = D4.getOptionalNamedArg<$flutter_57.DiagnosticsTreeStyle?>(named, 'style');
         return t.toDiagnosticsNode(name: name, style: style);
       },
       'debugDescribeChildren': (visitor, target, positional, named, typeArgs) {
@@ -12416,7 +12447,7 @@ BridgedClass _createCupertinoSliverRefreshControlBridge() {
       },
       'toString': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_36.CupertinoSliverRefreshControl>(target, 'CupertinoSliverRefreshControl');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.info);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.info);
         return t.toString(minLevel: minLevel);
       },
       'createState': (visitor, target, positional, named, typeArgs) {
@@ -12910,7 +12941,7 @@ BridgedClass _createCupertinoPageBridge() {
         final fullscreenDialog = D4.getNamedArgWithDefault<bool>(named, 'fullscreenDialog', false);
         final allowSnapshotting = D4.getNamedArgWithDefault<bool>(named, 'allowSnapshotting', true);
         final canPop = D4.getNamedArgWithDefault<bool>(named, 'canPop', true);
-        final key = D4.getOptionalNamedArg<$flutter_59.LocalKey?>(named, 'key');
+        final key = D4.getOptionalNamedArg<$flutter_58.LocalKey?>(named, 'key');
         final name = D4.getOptionalNamedArg<String?>(named, 'name');
         final arguments = D4.getOptionalNamedArg<Object?>(named, 'arguments');
         final restorationId = D4.getOptionalNamedArg<String?>(named, 'restorationId');
@@ -12992,7 +13023,7 @@ BridgedClass _createCupertinoPageTransitionBridge() {
     hierarchyDepth: 4,
     constructors: {
       '': (visitor, positional, named) {
-        final key = D4.getOptionalNamedArg<$flutter_59.Key?>(named, 'key');
+        final key = D4.getOptionalNamedArg<$flutter_58.Key?>(named, 'key');
         final primaryRouteAnimation = D4.getRequiredNamedArg<$flutter_1.Animation<double>>(named, 'primaryRouteAnimation', 'CupertinoPageTransition');
         final secondaryRouteAnimation = D4.getRequiredNamedArg<$flutter_1.Animation<double>>(named, 'secondaryRouteAnimation', 'CupertinoPageTransition');
         final child = D4.getRequiredNamedArg<$flutter_122.Widget>(named, 'child', 'CupertinoPageTransition');
@@ -13020,28 +13051,28 @@ BridgedClass _createCupertinoPageTransitionBridge() {
       'debugFillProperties': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_37.CupertinoPageTransition>(target, 'CupertinoPageTransition');
         D4.requireMinArgs(positional, 1, 'debugFillProperties');
-        final properties = D4.getRequiredArg<$flutter_58.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
+        final properties = D4.getRequiredArg<$flutter_57.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
         (t as dynamic).debugFillProperties(properties);
         return null;
       },
       'toStringShallow': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_37.CupertinoPageTransition>(target, 'CupertinoPageTransition');
         final joiner = D4.getNamedArgWithDefault<String>(named, 'joiner', ', ');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.debug);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.debug);
         return t.toStringShallow(joiner: joiner, minLevel: minLevel);
       },
       'toStringDeep': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_37.CupertinoPageTransition>(target, 'CupertinoPageTransition');
         final prefixLineOne = D4.getNamedArgWithDefault<String>(named, 'prefixLineOne', '');
         final prefixOtherLines = D4.getOptionalNamedArg<String?>(named, 'prefixOtherLines');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.debug);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.debug);
         final wrapWidth = D4.getNamedArgWithDefault<int>(named, 'wrapWidth', 65);
         return t.toStringDeep(prefixLineOne: prefixLineOne, prefixOtherLines: prefixOtherLines, minLevel: minLevel, wrapWidth: wrapWidth);
       },
       'toDiagnosticsNode': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_37.CupertinoPageTransition>(target, 'CupertinoPageTransition');
         final name = D4.getOptionalNamedArg<String?>(named, 'name');
-        final style = D4.getOptionalNamedArg<$flutter_58.DiagnosticsTreeStyle?>(named, 'style');
+        final style = D4.getOptionalNamedArg<$flutter_57.DiagnosticsTreeStyle?>(named, 'style');
         return t.toDiagnosticsNode(name: name, style: style);
       },
       'debugDescribeChildren': (visitor, target, positional, named, typeArgs) {
@@ -13050,7 +13081,7 @@ BridgedClass _createCupertinoPageTransitionBridge() {
       },
       'toString': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_37.CupertinoPageTransition>(target, 'CupertinoPageTransition');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.info);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.info);
         return t.toString(minLevel: minLevel);
       },
       'createState': (visitor, target, positional, named, typeArgs) {
@@ -13116,7 +13147,7 @@ BridgedClass _createCupertinoFullscreenDialogTransitionBridge() {
     hierarchyDepth: 4,
     constructors: {
       '': (visitor, positional, named) {
-        final key = D4.getOptionalNamedArg<$flutter_59.Key?>(named, 'key');
+        final key = D4.getOptionalNamedArg<$flutter_58.Key?>(named, 'key');
         final primaryRouteAnimation = D4.getRequiredNamedArg<$flutter_1.Animation<double>>(named, 'primaryRouteAnimation', 'CupertinoFullscreenDialogTransition');
         final secondaryRouteAnimation = D4.getRequiredNamedArg<$flutter_1.Animation<double>>(named, 'secondaryRouteAnimation', 'CupertinoFullscreenDialogTransition');
         final child = D4.getRequiredNamedArg<$flutter_122.Widget>(named, 'child', 'CupertinoFullscreenDialogTransition');
@@ -13144,28 +13175,28 @@ BridgedClass _createCupertinoFullscreenDialogTransitionBridge() {
       'debugFillProperties': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_37.CupertinoFullscreenDialogTransition>(target, 'CupertinoFullscreenDialogTransition');
         D4.requireMinArgs(positional, 1, 'debugFillProperties');
-        final properties = D4.getRequiredArg<$flutter_58.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
+        final properties = D4.getRequiredArg<$flutter_57.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
         (t as dynamic).debugFillProperties(properties);
         return null;
       },
       'toStringShallow': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_37.CupertinoFullscreenDialogTransition>(target, 'CupertinoFullscreenDialogTransition');
         final joiner = D4.getNamedArgWithDefault<String>(named, 'joiner', ', ');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.debug);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.debug);
         return t.toStringShallow(joiner: joiner, minLevel: minLevel);
       },
       'toStringDeep': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_37.CupertinoFullscreenDialogTransition>(target, 'CupertinoFullscreenDialogTransition');
         final prefixLineOne = D4.getNamedArgWithDefault<String>(named, 'prefixLineOne', '');
         final prefixOtherLines = D4.getOptionalNamedArg<String?>(named, 'prefixOtherLines');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.debug);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.debug);
         final wrapWidth = D4.getNamedArgWithDefault<int>(named, 'wrapWidth', 65);
         return t.toStringDeep(prefixLineOne: prefixLineOne, prefixOtherLines: prefixOtherLines, minLevel: minLevel, wrapWidth: wrapWidth);
       },
       'toDiagnosticsNode': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_37.CupertinoFullscreenDialogTransition>(target, 'CupertinoFullscreenDialogTransition');
         final name = D4.getOptionalNamedArg<String?>(named, 'name');
-        final style = D4.getOptionalNamedArg<$flutter_58.DiagnosticsTreeStyle?>(named, 'style');
+        final style = D4.getOptionalNamedArg<$flutter_57.DiagnosticsTreeStyle?>(named, 'style');
         return t.toDiagnosticsNode(name: name, style: style);
       },
       'debugDescribeChildren': (visitor, target, positional, named, typeArgs) {
@@ -13174,7 +13205,7 @@ BridgedClass _createCupertinoFullscreenDialogTransitionBridge() {
       },
       'toString': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_37.CupertinoFullscreenDialogTransition>(target, 'CupertinoFullscreenDialogTransition');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.info);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.info);
         return t.toString(minLevel: minLevel);
       },
       'createState': (visitor, target, positional, named, typeArgs) {
@@ -13700,6 +13731,7 @@ BridgedClass _createCupertinoDialogRouteBridge() {
       'canPop': (visitor, target) => D4.validateTarget<$flutter_37.CupertinoDialogRoute>(target, 'CupertinoDialogRoute').canPop,
       'impliesAppBarDismissal': (visitor, target) => D4.validateTarget<$flutter_37.CupertinoDialogRoute>(target, 'CupertinoDialogRoute').impliesAppBarDismissal,
       'fullscreenDialog': (visitor, target) => D4.validateTarget<$flutter_37.CupertinoDialogRoute>(target, 'CupertinoDialogRoute').fullscreenDialog,
+      'barrierBuilder': (visitor, target) => D4.validateTarget<$flutter_37.CupertinoDialogRoute>(target, 'CupertinoDialogRoute').barrierBuilder,
       'anchorPoint': (visitor, target) => D4.validateTarget<$flutter_37.CupertinoDialogRoute>(target, 'CupertinoDialogRoute').anchorPoint,
       'transitionBuilder': (visitor, target) => D4.validateTarget<$flutter_37.CupertinoDialogRoute>(target, 'CupertinoDialogRoute').transitionBuilder,
     },
@@ -14030,6 +14062,7 @@ BridgedClass _createCupertinoDialogRouteBridge() {
       'canPop': 'bool get canPop',
       'impliesAppBarDismissal': 'bool get impliesAppBarDismissal',
       'fullscreenDialog': 'bool get fullscreenDialog',
+      'barrierBuilder': 'Widget Function(BuildContext context, RouteBarrierDetails details, Widget barrier) get barrierBuilder',
       'anchorPoint': 'Offset? get anchorPoint',
       'transitionBuilder': 'RouteTransitionsBuilder? get transitionBuilder',
     },
@@ -14519,7 +14552,7 @@ BridgedClass _createCupertinoScrollbarBridge() {
     hierarchyDepth: 5,
     constructors: {
       '': (visitor, positional, named) {
-        final key = D4.getOptionalNamedArg<$flutter_59.Key?>(named, 'key');
+        final key = D4.getOptionalNamedArg<$flutter_58.Key?>(named, 'key');
         final child = D4.getRequiredNamedArg<$flutter_122.Widget>(named, 'child', 'CupertinoScrollbar');
         final controller = D4.getOptionalNamedArg<$flutter_147.ScrollController?>(named, 'controller');
         final thumbVisibility = D4.getOptionalNamedArg<bool?>(named, 'thumbVisibility');
@@ -14729,6 +14762,7 @@ BridgedClass _createCupertinoScrollbarBridge() {
       'mainAxisMargin': (visitor, target) => D4.validateTarget<$flutter_38.CupertinoScrollbar>(target, 'CupertinoScrollbar').mainAxisMargin,
       'crossAxisMargin': (visitor, target) => D4.validateTarget<$flutter_38.CupertinoScrollbar>(target, 'CupertinoScrollbar').crossAxisMargin,
       'padding': (visitor, target) => D4.validateTarget<$flutter_38.CupertinoScrollbar>(target, 'CupertinoScrollbar').padding,
+      'mouseCursor': (visitor, target) => D4.validateTarget<$flutter_38.CupertinoScrollbar>(target, 'CupertinoScrollbar').mouseCursor,
       'thicknessWhileDragging': (visitor, target) => D4.validateTarget<$flutter_38.CupertinoScrollbar>(target, 'CupertinoScrollbar').thicknessWhileDragging,
       'radiusWhileDragging': (visitor, target) => D4.validateTarget<$flutter_38.CupertinoScrollbar>(target, 'CupertinoScrollbar').radiusWhileDragging,
     },
@@ -14744,28 +14778,28 @@ BridgedClass _createCupertinoScrollbarBridge() {
       'debugFillProperties': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_38.CupertinoScrollbar>(target, 'CupertinoScrollbar');
         D4.requireMinArgs(positional, 1, 'debugFillProperties');
-        final properties = D4.getRequiredArg<$flutter_58.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
+        final properties = D4.getRequiredArg<$flutter_57.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
         (t as dynamic).debugFillProperties(properties);
         return null;
       },
       'toStringShallow': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_38.CupertinoScrollbar>(target, 'CupertinoScrollbar');
         final joiner = D4.getNamedArgWithDefault<String>(named, 'joiner', ', ');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.debug);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.debug);
         return t.toStringShallow(joiner: joiner, minLevel: minLevel);
       },
       'toStringDeep': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_38.CupertinoScrollbar>(target, 'CupertinoScrollbar');
         final prefixLineOne = D4.getNamedArgWithDefault<String>(named, 'prefixLineOne', '');
         final prefixOtherLines = D4.getOptionalNamedArg<String?>(named, 'prefixOtherLines');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.debug);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.debug);
         final wrapWidth = D4.getNamedArgWithDefault<int>(named, 'wrapWidth', 65);
         return t.toStringDeep(prefixLineOne: prefixLineOne, prefixOtherLines: prefixOtherLines, minLevel: minLevel, wrapWidth: wrapWidth);
       },
       'toDiagnosticsNode': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_38.CupertinoScrollbar>(target, 'CupertinoScrollbar');
         final name = D4.getOptionalNamedArg<String?>(named, 'name');
-        final style = D4.getOptionalNamedArg<$flutter_58.DiagnosticsTreeStyle?>(named, 'style');
+        final style = D4.getOptionalNamedArg<$flutter_57.DiagnosticsTreeStyle?>(named, 'style');
         return t.toDiagnosticsNode(name: name, style: style);
       },
       'debugDescribeChildren': (visitor, target, positional, named, typeArgs) {
@@ -14774,7 +14808,7 @@ BridgedClass _createCupertinoScrollbarBridge() {
       },
       'toString': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_38.CupertinoScrollbar>(target, 'CupertinoScrollbar');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.info);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.info);
         return t.toString(minLevel: minLevel);
       },
       'createState': (visitor, target, positional, named, typeArgs) {
@@ -14834,6 +14868,7 @@ BridgedClass _createCupertinoScrollbarBridge() {
       'mainAxisMargin': 'double get mainAxisMargin',
       'crossAxisMargin': 'double get crossAxisMargin',
       'padding': 'EdgeInsetsGeometry? get padding',
+      'mouseCursor': 'WidgetStateProperty<MouseCursor?>? get mouseCursor',
       'thicknessWhileDragging': 'double get thicknessWhileDragging',
       'radiusWhileDragging': 'Radius get radiusWhileDragging',
     },
@@ -14858,30 +14893,30 @@ BridgedClass _createCupertinoSearchTextFieldBridge() {
     hierarchyDepth: 4,
     constructors: {
       '': (visitor, positional, named) {
-        final key = D4.getOptionalNamedArg<$flutter_59.Key?>(named, 'key');
-        final controller = D4.getOptionalNamedArg<$flutter_117.TextEditingController?>(named, 'controller');
+        final key = D4.getOptionalNamedArg<$flutter_58.Key?>(named, 'key');
+        final controller = D4.getOptionalNamedArg<$flutter_116.TextEditingController?>(named, 'controller');
         final onChangedRaw = named['onChanged'];
         final onSubmittedRaw = named['onSubmitted'];
-        final style = D4.getOptionalNamedArg<$flutter_83.TextStyle?>(named, 'style');
+        final style = D4.getOptionalNamedArg<$flutter_82.TextStyle?>(named, 'style');
         final placeholder = D4.getOptionalNamedArg<String?>(named, 'placeholder');
-        final placeholderStyle = D4.getOptionalNamedArg<$flutter_83.TextStyle?>(named, 'placeholderStyle');
-        final decoration = D4.getOptionalNamedArg<$flutter_72.BoxDecoration?>(named, 'decoration');
+        final placeholderStyle = D4.getOptionalNamedArg<$flutter_82.TextStyle?>(named, 'placeholderStyle');
+        final decoration = D4.getOptionalNamedArg<$flutter_71.BoxDecoration?>(named, 'decoration');
         final backgroundColor = D4.getOptionalNamedArg<Color?>(named, 'backgroundColor');
-        final borderRadius = D4.getOptionalNamedArg<$flutter_69.BorderRadius?>(named, 'borderRadius');
-        final keyboardType = D4.getNamedArgWithDefault<$flutter_97.TextInputType?>(named, 'keyboardType', $flutter_97.TextInputType.text);
-        final padding = D4.getNamedArgWithDefault<$flutter_74.EdgeInsetsGeometry>(named, 'padding', const $aux_flutter.EdgeInsetsDirectional.fromSTEB(5.5, 8, 5.5, 8));
+        final borderRadius = D4.getOptionalNamedArg<$flutter_68.BorderRadius?>(named, 'borderRadius');
+        final keyboardType = D4.getNamedArgWithDefault<$flutter_96.TextInputType?>(named, 'keyboardType', $flutter_96.TextInputType.text);
+        final padding = D4.getNamedArgWithDefault<$flutter_73.EdgeInsetsGeometry>(named, 'padding', const $aux_flutter.EdgeInsetsDirectional.fromSTEB(5.5, 8, 5.5, 8));
         final itemColor = D4.getNamedArgWithDefault<Color>(named, 'itemColor', $flutter_10.CupertinoColors.secondaryLabel);
         final itemSize = D4.getNamedArgWithDefault<double>(named, 'itemSize', 20.0);
-        final prefixInsets = D4.getNamedArgWithDefault<$flutter_74.EdgeInsetsGeometry>(named, 'prefixInsets', const $aux_flutter.EdgeInsetsDirectional.fromSTEB(6, 8, 0, 8));
+        final prefixInsets = D4.getNamedArgWithDefault<$flutter_73.EdgeInsetsGeometry>(named, 'prefixInsets', const $aux_flutter.EdgeInsetsDirectional.fromSTEB(6, 8, 0, 8));
         final prefixIcon = D4.getNamedArgWithDefault<$flutter_122.Widget>(named, 'prefixIcon', const $aux_flutter.Icon($flutter_25.CupertinoIcons.search));
-        final suffixInsets = D4.getNamedArgWithDefault<$flutter_74.EdgeInsetsGeometry>(named, 'suffixInsets', const $aux_flutter.EdgeInsetsDirectional.fromSTEB(0, 8, 5, 8));
+        final suffixInsets = D4.getNamedArgWithDefault<$flutter_73.EdgeInsetsGeometry>(named, 'suffixInsets', const $aux_flutter.EdgeInsetsDirectional.fromSTEB(0, 8, 5, 8));
         final suffixIcon = D4.getNamedArgWithDefault<$flutter_124.Icon>(named, 'suffixIcon', const $flutter_124.Icon($flutter_25.CupertinoIcons.xmark_circle_fill));
         final suffixMode = D4.getNamedArgWithDefault<$flutter_48.OverlayVisibilityMode>(named, 'suffixMode', $flutter_48.OverlayVisibilityMode.editing);
         final onSuffixTapRaw = named['onSuffixTap'];
         final restorationId = D4.getOptionalNamedArg<String?>(named, 'restorationId');
         final focusNode = D4.getOptionalNamedArg<$flutter_119.FocusNode?>(named, 'focusNode');
-        final smartQuotesType = D4.getOptionalNamedArg<$flutter_97.SmartQuotesType?>(named, 'smartQuotesType');
-        final smartDashesType = D4.getOptionalNamedArg<$flutter_97.SmartDashesType?>(named, 'smartDashesType');
+        final smartQuotesType = D4.getOptionalNamedArg<$flutter_96.SmartQuotesType?>(named, 'smartQuotesType');
+        final smartDashesType = D4.getOptionalNamedArg<$flutter_96.SmartDashesType?>(named, 'smartDashesType');
         final enableIMEPersonalizedLearning = D4.getNamedArgWithDefault<bool>(named, 'enableIMEPersonalizedLearning', true);
         final autofocus = D4.getNamedArgWithDefault<bool>(named, 'autofocus', false);
         final onTapRaw = named['onTap'];
@@ -14944,28 +14979,28 @@ BridgedClass _createCupertinoSearchTextFieldBridge() {
       'debugFillProperties': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_39.CupertinoSearchTextField>(target, 'CupertinoSearchTextField');
         D4.requireMinArgs(positional, 1, 'debugFillProperties');
-        final properties = D4.getRequiredArg<$flutter_58.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
+        final properties = D4.getRequiredArg<$flutter_57.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
         (t as dynamic).debugFillProperties(properties);
         return null;
       },
       'toStringShallow': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_39.CupertinoSearchTextField>(target, 'CupertinoSearchTextField');
         final joiner = D4.getNamedArgWithDefault<String>(named, 'joiner', ', ');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.debug);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.debug);
         return t.toStringShallow(joiner: joiner, minLevel: minLevel);
       },
       'toStringDeep': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_39.CupertinoSearchTextField>(target, 'CupertinoSearchTextField');
         final prefixLineOne = D4.getNamedArgWithDefault<String>(named, 'prefixLineOne', '');
         final prefixOtherLines = D4.getOptionalNamedArg<String?>(named, 'prefixOtherLines');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.debug);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.debug);
         final wrapWidth = D4.getNamedArgWithDefault<int>(named, 'wrapWidth', 65);
         return t.toStringDeep(prefixLineOne: prefixLineOne, prefixOtherLines: prefixOtherLines, minLevel: minLevel, wrapWidth: wrapWidth);
       },
       'toDiagnosticsNode': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_39.CupertinoSearchTextField>(target, 'CupertinoSearchTextField');
         final name = D4.getOptionalNamedArg<String?>(named, 'name');
-        final style = D4.getOptionalNamedArg<$flutter_58.DiagnosticsTreeStyle?>(named, 'style');
+        final style = D4.getOptionalNamedArg<$flutter_57.DiagnosticsTreeStyle?>(named, 'style');
         return t.toDiagnosticsNode(name: name, style: style);
       },
       'debugDescribeChildren': (visitor, target, positional, named, typeArgs) {
@@ -14974,7 +15009,7 @@ BridgedClass _createCupertinoSearchTextFieldBridge() {
       },
       'toString': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_39.CupertinoSearchTextField>(target, 'CupertinoSearchTextField');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.info);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.info);
         return t.toString(minLevel: minLevel);
       },
       'createState': (visitor, target, positional, named, typeArgs) {
@@ -15055,7 +15090,7 @@ BridgedClass _createCupertinoSegmentedControlBridge() {
     hierarchyDepth: 4,
     constructors: {
       '': (visitor, positional, named) {
-        final key = D4.getOptionalNamedArg<$flutter_59.Key?>(named, 'key');
+        final key = D4.getOptionalNamedArg<$flutter_58.Key?>(named, 'key');
         if (!named.containsKey('children') || named['children'] == null) {
           throw ArgumentError('CupertinoSegmentedControl: Missing required named argument "children"');
         }
@@ -15071,7 +15106,7 @@ BridgedClass _createCupertinoSegmentedControlBridge() {
         final pressedColor = D4.getOptionalNamedArg<Color?>(named, 'pressedColor');
         final disabledColor = D4.getOptionalNamedArg<Color?>(named, 'disabledColor');
         final disabledTextColor = D4.getOptionalNamedArg<Color?>(named, 'disabledTextColor');
-        final padding = D4.getOptionalNamedArg<$flutter_74.EdgeInsetsGeometry?>(named, 'padding');
+        final padding = D4.getOptionalNamedArg<$flutter_73.EdgeInsetsGeometry?>(named, 'padding');
         final disabledChildren = named.containsKey('disabledChildren') && named['disabledChildren'] != null
             ? D4.coerceSet<Object>(named['disabledChildren'], 'disabledChildren')
             : const <Object>{};
@@ -15105,28 +15140,28 @@ BridgedClass _createCupertinoSegmentedControlBridge() {
       'debugFillProperties': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_40.CupertinoSegmentedControl>(target, 'CupertinoSegmentedControl');
         D4.requireMinArgs(positional, 1, 'debugFillProperties');
-        final properties = D4.getRequiredArg<$flutter_58.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
+        final properties = D4.getRequiredArg<$flutter_57.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
         (t as dynamic).debugFillProperties(properties);
         return null;
       },
       'toStringShallow': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_40.CupertinoSegmentedControl>(target, 'CupertinoSegmentedControl');
         final joiner = D4.getNamedArgWithDefault<String>(named, 'joiner', ', ');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.debug);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.debug);
         return t.toStringShallow(joiner: joiner, minLevel: minLevel);
       },
       'toStringDeep': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_40.CupertinoSegmentedControl>(target, 'CupertinoSegmentedControl');
         final prefixLineOne = D4.getNamedArgWithDefault<String>(named, 'prefixLineOne', '');
         final prefixOtherLines = D4.getOptionalNamedArg<String?>(named, 'prefixOtherLines');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.debug);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.debug);
         final wrapWidth = D4.getNamedArgWithDefault<int>(named, 'wrapWidth', 65);
         return t.toStringDeep(prefixLineOne: prefixLineOne, prefixOtherLines: prefixOtherLines, minLevel: minLevel, wrapWidth: wrapWidth);
       },
       'toDiagnosticsNode': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_40.CupertinoSegmentedControl>(target, 'CupertinoSegmentedControl');
         final name = D4.getOptionalNamedArg<String?>(named, 'name');
-        final style = D4.getOptionalNamedArg<$flutter_58.DiagnosticsTreeStyle?>(named, 'style');
+        final style = D4.getOptionalNamedArg<$flutter_57.DiagnosticsTreeStyle?>(named, 'style');
         return t.toDiagnosticsNode(name: name, style: style);
       },
       'debugDescribeChildren': (visitor, target, positional, named, typeArgs) {
@@ -15135,7 +15170,7 @@ BridgedClass _createCupertinoSegmentedControlBridge() {
       },
       'toString': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_40.CupertinoSegmentedControl>(target, 'CupertinoSegmentedControl');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.info);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.info);
         return t.toString(minLevel: minLevel);
       },
       'createState': (visitor, target, positional, named, typeArgs) {
@@ -15194,7 +15229,7 @@ BridgedClass _createCupertinoSheetTransitionBridge() {
     hierarchyDepth: 4,
     constructors: {
       '': (visitor, positional, named) {
-        final key = D4.getOptionalNamedArg<$flutter_59.Key?>(named, 'key');
+        final key = D4.getOptionalNamedArg<$flutter_58.Key?>(named, 'key');
         final primaryRouteAnimation = D4.getRequiredNamedArg<$flutter_1.Animation<double>>(named, 'primaryRouteAnimation', 'CupertinoSheetTransition');
         final secondaryRouteAnimation = D4.getRequiredNamedArg<$flutter_1.Animation<double>>(named, 'secondaryRouteAnimation', 'CupertinoSheetTransition');
         final child = D4.getRequiredNamedArg<$flutter_122.Widget>(named, 'child', 'CupertinoSheetTransition');
@@ -15230,28 +15265,28 @@ BridgedClass _createCupertinoSheetTransitionBridge() {
       'debugFillProperties': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_41.CupertinoSheetTransition>(target, 'CupertinoSheetTransition');
         D4.requireMinArgs(positional, 1, 'debugFillProperties');
-        final properties = D4.getRequiredArg<$flutter_58.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
+        final properties = D4.getRequiredArg<$flutter_57.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
         (t as dynamic).debugFillProperties(properties);
         return null;
       },
       'toStringShallow': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_41.CupertinoSheetTransition>(target, 'CupertinoSheetTransition');
         final joiner = D4.getNamedArgWithDefault<String>(named, 'joiner', ', ');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.debug);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.debug);
         return t.toStringShallow(joiner: joiner, minLevel: minLevel);
       },
       'toStringDeep': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_41.CupertinoSheetTransition>(target, 'CupertinoSheetTransition');
         final prefixLineOne = D4.getNamedArgWithDefault<String>(named, 'prefixLineOne', '');
         final prefixOtherLines = D4.getOptionalNamedArg<String?>(named, 'prefixOtherLines');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.debug);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.debug);
         final wrapWidth = D4.getNamedArgWithDefault<int>(named, 'wrapWidth', 65);
         return t.toStringDeep(prefixLineOne: prefixLineOne, prefixOtherLines: prefixOtherLines, minLevel: minLevel, wrapWidth: wrapWidth);
       },
       'toDiagnosticsNode': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_41.CupertinoSheetTransition>(target, 'CupertinoSheetTransition');
         final name = D4.getOptionalNamedArg<String?>(named, 'name');
-        final style = D4.getOptionalNamedArg<$flutter_58.DiagnosticsTreeStyle?>(named, 'style');
+        final style = D4.getOptionalNamedArg<$flutter_57.DiagnosticsTreeStyle?>(named, 'style');
         return t.toDiagnosticsNode(name: name, style: style);
       },
       'debugDescribeChildren': (visitor, target, positional, named, typeArgs) {
@@ -15260,7 +15295,7 @@ BridgedClass _createCupertinoSheetTransitionBridge() {
       },
       'toString': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_41.CupertinoSheetTransition>(target, 'CupertinoSheetTransition');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.info);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.info);
         return t.toString(minLevel: minLevel);
       },
       'createState': (visitor, target, positional, named, typeArgs) {
@@ -15758,7 +15793,7 @@ BridgedClass _createCupertinoSliderBridge() {
     hierarchyDepth: 4,
     constructors: {
       '': (visitor, positional, named) {
-        final key = D4.getOptionalNamedArg<$flutter_59.Key?>(named, 'key');
+        final key = D4.getOptionalNamedArg<$flutter_58.Key?>(named, 'key');
         final value = D4.getRequiredNamedArg<double>(named, 'value', 'CupertinoSlider');
         if (!named.containsKey('onChanged')) {
           throw ArgumentError('CupertinoSlider: Missing required named argument "onChanged"');
@@ -15799,28 +15834,28 @@ BridgedClass _createCupertinoSliderBridge() {
       'debugFillProperties': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_42.CupertinoSlider>(target, 'CupertinoSlider');
         D4.requireMinArgs(positional, 1, 'debugFillProperties');
-        final properties = D4.getRequiredArg<$flutter_58.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
+        final properties = D4.getRequiredArg<$flutter_57.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
         (t as dynamic).debugFillProperties(properties);
         return null;
       },
       'toStringShallow': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_42.CupertinoSlider>(target, 'CupertinoSlider');
         final joiner = D4.getNamedArgWithDefault<String>(named, 'joiner', ', ');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.debug);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.debug);
         return t.toStringShallow(joiner: joiner, minLevel: minLevel);
       },
       'toStringDeep': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_42.CupertinoSlider>(target, 'CupertinoSlider');
         final prefixLineOne = D4.getNamedArgWithDefault<String>(named, 'prefixLineOne', '');
         final prefixOtherLines = D4.getOptionalNamedArg<String?>(named, 'prefixOtherLines');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.debug);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.debug);
         final wrapWidth = D4.getNamedArgWithDefault<int>(named, 'wrapWidth', 65);
         return t.toStringDeep(prefixLineOne: prefixLineOne, prefixOtherLines: prefixOtherLines, minLevel: minLevel, wrapWidth: wrapWidth);
       },
       'toDiagnosticsNode': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_42.CupertinoSlider>(target, 'CupertinoSlider');
         final name = D4.getOptionalNamedArg<String?>(named, 'name');
-        final style = D4.getOptionalNamedArg<$flutter_58.DiagnosticsTreeStyle?>(named, 'style');
+        final style = D4.getOptionalNamedArg<$flutter_57.DiagnosticsTreeStyle?>(named, 'style');
         return t.toDiagnosticsNode(name: name, style: style);
       },
       'debugDescribeChildren': (visitor, target, positional, named, typeArgs) {
@@ -15829,7 +15864,7 @@ BridgedClass _createCupertinoSliderBridge() {
       },
       'toString': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_42.CupertinoSlider>(target, 'CupertinoSlider');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.info);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.info);
         return t.toString(minLevel: minLevel);
       },
       'createState': (visitor, target, positional, named, typeArgs) {
@@ -15886,7 +15921,7 @@ BridgedClass _createCupertinoSlidingSegmentedControlBridge() {
     hierarchyDepth: 4,
     constructors: {
       '': (visitor, positional, named) {
-        final key = D4.getOptionalNamedArg<$flutter_59.Key?>(named, 'key');
+        final key = D4.getOptionalNamedArg<$flutter_58.Key?>(named, 'key');
         if (!named.containsKey('children') || named['children'] == null) {
           throw ArgumentError('CupertinoSlidingSegmentedControl: Missing required named argument "children"');
         }
@@ -15910,12 +15945,12 @@ BridgedClass _createCupertinoSlidingSegmentedControlBridge() {
           return $flutter_43.CupertinoSlidingSegmentedControl(key: key, children: children, onValueChanged: (Object? p0) async { D4.callInterpreterCallback(visitor!, onValueChangedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, disabledChildren: disabledChildren, groupValue: groupValue, backgroundColor: backgroundColor, proportionalWidth: proportionalWidth, isMomentary: isMomentary, thumbColor: thumbColor);
         }
         if (!named.containsKey('thumbColor') && named.containsKey('padding')) {
-          final padding = D4.getRequiredNamedArg<$flutter_74.EdgeInsetsGeometry>(named, 'padding', 'CupertinoSlidingSegmentedControl');
+          final padding = D4.getRequiredNamedArg<$flutter_73.EdgeInsetsGeometry>(named, 'padding', 'CupertinoSlidingSegmentedControl');
           return $flutter_43.CupertinoSlidingSegmentedControl(key: key, children: children, onValueChanged: (Object? p0) async { D4.callInterpreterCallback(visitor!, onValueChangedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, disabledChildren: disabledChildren, groupValue: groupValue, backgroundColor: backgroundColor, proportionalWidth: proportionalWidth, isMomentary: isMomentary, padding: padding);
         }
         if (named.containsKey('thumbColor') && named.containsKey('padding')) {
           final thumbColor = D4.getRequiredNamedArg<Color>(named, 'thumbColor', 'CupertinoSlidingSegmentedControl');
-          final padding = D4.getRequiredNamedArg<$flutter_74.EdgeInsetsGeometry>(named, 'padding', 'CupertinoSlidingSegmentedControl');
+          final padding = D4.getRequiredNamedArg<$flutter_73.EdgeInsetsGeometry>(named, 'padding', 'CupertinoSlidingSegmentedControl');
           return $flutter_43.CupertinoSlidingSegmentedControl(key: key, children: children, onValueChanged: (Object? p0) async { D4.callInterpreterCallback(visitor!, onValueChangedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, disabledChildren: disabledChildren, groupValue: groupValue, backgroundColor: backgroundColor, proportionalWidth: proportionalWidth, isMomentary: isMomentary, thumbColor: thumbColor, padding: padding);
         }
         throw StateError('Unreachable: all named parameter combinations should be covered');
@@ -15946,28 +15981,28 @@ BridgedClass _createCupertinoSlidingSegmentedControlBridge() {
       'debugFillProperties': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_43.CupertinoSlidingSegmentedControl>(target, 'CupertinoSlidingSegmentedControl');
         D4.requireMinArgs(positional, 1, 'debugFillProperties');
-        final properties = D4.getRequiredArg<$flutter_58.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
+        final properties = D4.getRequiredArg<$flutter_57.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
         (t as dynamic).debugFillProperties(properties);
         return null;
       },
       'toStringShallow': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_43.CupertinoSlidingSegmentedControl>(target, 'CupertinoSlidingSegmentedControl');
         final joiner = D4.getNamedArgWithDefault<String>(named, 'joiner', ', ');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.debug);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.debug);
         return t.toStringShallow(joiner: joiner, minLevel: minLevel);
       },
       'toStringDeep': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_43.CupertinoSlidingSegmentedControl>(target, 'CupertinoSlidingSegmentedControl');
         final prefixLineOne = D4.getNamedArgWithDefault<String>(named, 'prefixLineOne', '');
         final prefixOtherLines = D4.getOptionalNamedArg<String?>(named, 'prefixOtherLines');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.debug);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.debug);
         final wrapWidth = D4.getNamedArgWithDefault<int>(named, 'wrapWidth', 65);
         return t.toStringDeep(prefixLineOne: prefixLineOne, prefixOtherLines: prefixOtherLines, minLevel: minLevel, wrapWidth: wrapWidth);
       },
       'toDiagnosticsNode': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_43.CupertinoSlidingSegmentedControl>(target, 'CupertinoSlidingSegmentedControl');
         final name = D4.getOptionalNamedArg<String?>(named, 'name');
-        final style = D4.getOptionalNamedArg<$flutter_58.DiagnosticsTreeStyle?>(named, 'style');
+        final style = D4.getOptionalNamedArg<$flutter_57.DiagnosticsTreeStyle?>(named, 'style');
         return t.toDiagnosticsNode(name: name, style: style);
       },
       'debugDescribeChildren': (visitor, target, positional, named, typeArgs) {
@@ -15976,7 +16011,7 @@ BridgedClass _createCupertinoSlidingSegmentedControlBridge() {
       },
       'toString': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_43.CupertinoSlidingSegmentedControl>(target, 'CupertinoSlidingSegmentedControl');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.info);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.info);
         return t.toString(minLevel: minLevel);
       },
       'createState': (visitor, target, positional, named, typeArgs) {
@@ -16033,17 +16068,17 @@ BridgedClass _createCupertinoSpellCheckSuggestionsToolbarBridge() {
     hierarchyDepth: 4,
     constructors: {
       '': (visitor, positional, named) {
-        final key = D4.getOptionalNamedArg<$flutter_59.Key?>(named, 'key');
+        final key = D4.getOptionalNamedArg<$flutter_58.Key?>(named, 'key');
         final anchors = D4.getRequiredNamedArg<$flutter_164.TextSelectionToolbarAnchors>(named, 'anchors', 'CupertinoSpellCheckSuggestionsToolbar');
         if (!named.containsKey('buttonItems') || named['buttonItems'] == null) {
           throw ArgumentError('CupertinoSpellCheckSuggestionsToolbar: Missing required named argument "buttonItems"');
         }
-        final buttonItems = D4.coerceList<$flutter_109.ContextMenuButtonItem>(named['buttonItems'], 'buttonItems');
+        final buttonItems = D4.coerceList<$flutter_108.ContextMenuButtonItem>(named['buttonItems'], 'buttonItems');
         return $flutter_44.CupertinoSpellCheckSuggestionsToolbar(key: key, anchors: anchors, buttonItems: buttonItems);
       },
       'editableText': (visitor, positional, named) {
-        final key = D4.getOptionalNamedArg<$flutter_59.Key?>(named, 'key');
-        final editableTextState = D4.getRequiredNamedArg<$flutter_117.EditableTextState>(named, 'editableTextState', 'CupertinoSpellCheckSuggestionsToolbar');
+        final key = D4.getOptionalNamedArg<$flutter_58.Key?>(named, 'key');
+        final editableTextState = D4.getRequiredNamedArg<$flutter_116.EditableTextState>(named, 'editableTextState', 'CupertinoSpellCheckSuggestionsToolbar');
         return $flutter_44.CupertinoSpellCheckSuggestionsToolbar.editableText(key: key, editableTextState: editableTextState);
       },
     },
@@ -16065,28 +16100,28 @@ BridgedClass _createCupertinoSpellCheckSuggestionsToolbarBridge() {
       'debugFillProperties': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_44.CupertinoSpellCheckSuggestionsToolbar>(target, 'CupertinoSpellCheckSuggestionsToolbar');
         D4.requireMinArgs(positional, 1, 'debugFillProperties');
-        final properties = D4.getRequiredArg<$flutter_58.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
+        final properties = D4.getRequiredArg<$flutter_57.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
         (t as dynamic).debugFillProperties(properties);
         return null;
       },
       'toStringShallow': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_44.CupertinoSpellCheckSuggestionsToolbar>(target, 'CupertinoSpellCheckSuggestionsToolbar');
         final joiner = D4.getNamedArgWithDefault<String>(named, 'joiner', ', ');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.debug);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.debug);
         return t.toStringShallow(joiner: joiner, minLevel: minLevel);
       },
       'toStringDeep': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_44.CupertinoSpellCheckSuggestionsToolbar>(target, 'CupertinoSpellCheckSuggestionsToolbar');
         final prefixLineOne = D4.getNamedArgWithDefault<String>(named, 'prefixLineOne', '');
         final prefixOtherLines = D4.getOptionalNamedArg<String?>(named, 'prefixOtherLines');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.debug);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.debug);
         final wrapWidth = D4.getNamedArgWithDefault<int>(named, 'wrapWidth', 65);
         return t.toStringDeep(prefixLineOne: prefixLineOne, prefixOtherLines: prefixOtherLines, minLevel: minLevel, wrapWidth: wrapWidth);
       },
       'toDiagnosticsNode': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_44.CupertinoSpellCheckSuggestionsToolbar>(target, 'CupertinoSpellCheckSuggestionsToolbar');
         final name = D4.getOptionalNamedArg<String?>(named, 'name');
-        final style = D4.getOptionalNamedArg<$flutter_58.DiagnosticsTreeStyle?>(named, 'style');
+        final style = D4.getOptionalNamedArg<$flutter_57.DiagnosticsTreeStyle?>(named, 'style');
         return t.toDiagnosticsNode(name: name, style: style);
       },
       'debugDescribeChildren': (visitor, target, positional, named, typeArgs) {
@@ -16095,7 +16130,7 @@ BridgedClass _createCupertinoSpellCheckSuggestionsToolbarBridge() {
       },
       'toString': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_44.CupertinoSpellCheckSuggestionsToolbar>(target, 'CupertinoSpellCheckSuggestionsToolbar');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.info);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.info);
         return t.toString(minLevel: minLevel);
       },
       'build': (visitor, target, positional, named, typeArgs) {
@@ -16115,7 +16150,7 @@ BridgedClass _createCupertinoSpellCheckSuggestionsToolbarBridge() {
     staticMethods: {
       'buildButtonItems': (visitor, positional, named, typeArgs) {
         D4.requireMinArgs(positional, 1, 'buildButtonItems');
-        final editableTextState = D4.getRequiredArg<$flutter_117.EditableTextState>(positional, 0, 'editableTextState', 'buildButtonItems');
+        final editableTextState = D4.getRequiredArg<$flutter_116.EditableTextState>(positional, 0, 'editableTextState', 'buildButtonItems');
         return $flutter_44.CupertinoSpellCheckSuggestionsToolbar.buildButtonItems(editableTextState);
       },
     },
@@ -16158,7 +16193,7 @@ BridgedClass _createCupertinoSwitchBridge() {
     hierarchyDepth: 4,
     constructors: {
       '': (visitor, positional, named) {
-        final key = D4.getOptionalNamedArg<$flutter_59.Key?>(named, 'key');
+        final key = D4.getOptionalNamedArg<$flutter_58.Key?>(named, 'key');
         final value = D4.getRequiredNamedArg<bool>(named, 'value', 'CupertinoSwitch');
         if (!named.containsKey('onChanged')) {
           throw ArgumentError('CupertinoSwitch: Missing required named argument "onChanged"');
@@ -16174,18 +16209,18 @@ BridgedClass _createCupertinoSwitchBridge() {
         final focusColor = D4.getOptionalNamedArg<Color?>(named, 'focusColor');
         final onLabelColor = D4.getOptionalNamedArg<Color?>(named, 'onLabelColor');
         final offLabelColor = D4.getOptionalNamedArg<Color?>(named, 'offLabelColor');
-        final activeThumbImage = D4.getOptionalNamedArg<$flutter_76.ImageProvider<Object>?>(named, 'activeThumbImage');
+        final activeThumbImage = D4.getOptionalNamedArg<$flutter_75.ImageProvider<Object>?>(named, 'activeThumbImage');
         final onActiveThumbImageErrorRaw = named['onActiveThumbImageError'];
-        final inactiveThumbImage = D4.getOptionalNamedArg<$flutter_76.ImageProvider<Object>?>(named, 'inactiveThumbImage');
+        final inactiveThumbImage = D4.getOptionalNamedArg<$flutter_75.ImageProvider<Object>?>(named, 'inactiveThumbImage');
         final onInactiveThumbImageErrorRaw = named['onInactiveThumbImageError'];
         final trackOutlineColor = D4.getOptionalNamedArg<$flutter_168.WidgetStateProperty<Color?>?>(named, 'trackOutlineColor');
         final trackOutlineWidth = D4.getOptionalNamedArg<$flutter_168.WidgetStateProperty<double?>?>(named, 'trackOutlineWidth');
         final thumbIcon = D4.getOptionalNamedArg<$flutter_168.WidgetStateProperty<$flutter_124.Icon>?>(named, 'thumbIcon');
-        final mouseCursor = D4.getOptionalNamedArg<$flutter_168.WidgetStateProperty<$flutter_92.MouseCursor>?>(named, 'mouseCursor');
+        final mouseCursor = D4.getOptionalNamedArg<$flutter_168.WidgetStateProperty<$flutter_91.MouseCursor>?>(named, 'mouseCursor');
         final focusNode = D4.getOptionalNamedArg<$flutter_119.FocusNode?>(named, 'focusNode');
         final onFocusChangeRaw = named['onFocusChange'];
         final autofocus = D4.getNamedArgWithDefault<bool>(named, 'autofocus', false);
-        final dragStartBehavior = D4.getNamedArgWithDefault<$flutter_64.DragStartBehavior>(named, 'dragStartBehavior', $flutter_64.DragStartBehavior.start);
+        final dragStartBehavior = D4.getNamedArgWithDefault<$flutter_63.DragStartBehavior>(named, 'dragStartBehavior', $flutter_63.DragStartBehavior.start);
         return $flutter_45.CupertinoSwitch(key: key, value: value, onChanged: onChangedRaw == null ? null : (bool p0) async { D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, activeColor: activeColor, trackColor: trackColor, activeTrackColor: activeTrackColor, inactiveTrackColor: inactiveTrackColor, thumbColor: thumbColor, inactiveThumbColor: inactiveThumbColor, applyTheme: applyTheme, focusColor: focusColor, onLabelColor: onLabelColor, offLabelColor: offLabelColor, activeThumbImage: activeThumbImage, onActiveThumbImageError: onActiveThumbImageErrorRaw == null ? null : (Object p0, StackTrace? p1) async { D4.callInterpreterCallback(visitor!, onActiveThumbImageErrorRaw, [p0, p1]); await Future.delayed(const Duration(milliseconds: 1)); }, inactiveThumbImage: inactiveThumbImage, onInactiveThumbImageError: onInactiveThumbImageErrorRaw == null ? null : (Object p0, StackTrace? p1) async { D4.callInterpreterCallback(visitor!, onInactiveThumbImageErrorRaw, [p0, p1]); await Future.delayed(const Duration(milliseconds: 1)); }, trackOutlineColor: trackOutlineColor, trackOutlineWidth: trackOutlineWidth, thumbIcon: thumbIcon, mouseCursor: mouseCursor, focusNode: focusNode, onFocusChange: onFocusChangeRaw == null ? null : (bool p0) async { D4.callInterpreterCallback(visitor!, onFocusChangeRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, autofocus: autofocus, dragStartBehavior: dragStartBehavior);
       },
     },
@@ -16229,28 +16264,28 @@ BridgedClass _createCupertinoSwitchBridge() {
       'debugFillProperties': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_45.CupertinoSwitch>(target, 'CupertinoSwitch');
         D4.requireMinArgs(positional, 1, 'debugFillProperties');
-        final properties = D4.getRequiredArg<$flutter_58.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
+        final properties = D4.getRequiredArg<$flutter_57.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
         (t as dynamic).debugFillProperties(properties);
         return null;
       },
       'toStringShallow': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_45.CupertinoSwitch>(target, 'CupertinoSwitch');
         final joiner = D4.getNamedArgWithDefault<String>(named, 'joiner', ', ');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.debug);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.debug);
         return t.toStringShallow(joiner: joiner, minLevel: minLevel);
       },
       'toStringDeep': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_45.CupertinoSwitch>(target, 'CupertinoSwitch');
         final prefixLineOne = D4.getNamedArgWithDefault<String>(named, 'prefixLineOne', '');
         final prefixOtherLines = D4.getOptionalNamedArg<String?>(named, 'prefixOtherLines');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.debug);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.debug);
         final wrapWidth = D4.getNamedArgWithDefault<int>(named, 'wrapWidth', 65);
         return t.toStringDeep(prefixLineOne: prefixLineOne, prefixOtherLines: prefixOtherLines, minLevel: minLevel, wrapWidth: wrapWidth);
       },
       'toDiagnosticsNode': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_45.CupertinoSwitch>(target, 'CupertinoSwitch');
         final name = D4.getOptionalNamedArg<String?>(named, 'name');
-        final style = D4.getOptionalNamedArg<$flutter_58.DiagnosticsTreeStyle?>(named, 'style');
+        final style = D4.getOptionalNamedArg<$flutter_57.DiagnosticsTreeStyle?>(named, 'style');
         return t.toDiagnosticsNode(name: name, style: style);
       },
       'debugDescribeChildren': (visitor, target, positional, named, typeArgs) {
@@ -16259,7 +16294,7 @@ BridgedClass _createCupertinoSwitchBridge() {
       },
       'toString': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_45.CupertinoSwitch>(target, 'CupertinoSwitch');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.info);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.info);
         return t.toString(minLevel: minLevel);
       },
       'createState': (visitor, target, positional, named, typeArgs) {
@@ -16406,7 +16441,7 @@ BridgedClass _createCupertinoTabScaffoldBridge() {
     hierarchyDepth: 4,
     constructors: {
       '': (visitor, positional, named) {
-        final key = D4.getOptionalNamedArg<$flutter_59.Key?>(named, 'key');
+        final key = D4.getOptionalNamedArg<$flutter_58.Key?>(named, 'key');
         final tabBar = D4.getRequiredNamedArg<$flutter_7.CupertinoTabBar>(named, 'tabBar', 'CupertinoTabScaffold');
         if (!named.containsKey('tabBuilder') || named['tabBuilder'] == null) {
           throw ArgumentError('CupertinoTabScaffold: Missing required named argument "tabBuilder"');
@@ -16441,28 +16476,28 @@ BridgedClass _createCupertinoTabScaffoldBridge() {
       'debugFillProperties': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_46.CupertinoTabScaffold>(target, 'CupertinoTabScaffold');
         D4.requireMinArgs(positional, 1, 'debugFillProperties');
-        final properties = D4.getRequiredArg<$flutter_58.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
+        final properties = D4.getRequiredArg<$flutter_57.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
         (t as dynamic).debugFillProperties(properties);
         return null;
       },
       'toStringShallow': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_46.CupertinoTabScaffold>(target, 'CupertinoTabScaffold');
         final joiner = D4.getNamedArgWithDefault<String>(named, 'joiner', ', ');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.debug);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.debug);
         return t.toStringShallow(joiner: joiner, minLevel: minLevel);
       },
       'toStringDeep': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_46.CupertinoTabScaffold>(target, 'CupertinoTabScaffold');
         final prefixLineOne = D4.getNamedArgWithDefault<String>(named, 'prefixLineOne', '');
         final prefixOtherLines = D4.getOptionalNamedArg<String?>(named, 'prefixOtherLines');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.debug);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.debug);
         final wrapWidth = D4.getNamedArgWithDefault<int>(named, 'wrapWidth', 65);
         return t.toStringDeep(prefixLineOne: prefixLineOne, prefixOtherLines: prefixOtherLines, minLevel: minLevel, wrapWidth: wrapWidth);
       },
       'toDiagnosticsNode': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_46.CupertinoTabScaffold>(target, 'CupertinoTabScaffold');
         final name = D4.getOptionalNamedArg<String?>(named, 'name');
-        final style = D4.getOptionalNamedArg<$flutter_58.DiagnosticsTreeStyle?>(named, 'style');
+        final style = D4.getOptionalNamedArg<$flutter_57.DiagnosticsTreeStyle?>(named, 'style');
         return t.toDiagnosticsNode(name: name, style: style);
       },
       'debugDescribeChildren': (visitor, target, positional, named, typeArgs) {
@@ -16471,7 +16506,7 @@ BridgedClass _createCupertinoTabScaffoldBridge() {
       },
       'toString': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_46.CupertinoTabScaffold>(target, 'CupertinoTabScaffold');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.info);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.info);
         return t.toString(minLevel: minLevel);
       },
       'createState': (visitor, target, positional, named, typeArgs) {
@@ -16624,7 +16659,7 @@ BridgedClass _createCupertinoTabViewBridge() {
     hierarchyDepth: 4,
     constructors: {
       '': (visitor, positional, named) {
-        final key = D4.getOptionalNamedArg<$flutter_59.Key?>(named, 'key');
+        final key = D4.getOptionalNamedArg<$flutter_58.Key?>(named, 'key');
         final builderRaw = named['builder'];
         final navigatorKey = D4.getOptionalNamedArg<$flutter_122.GlobalKey<$flutter_133.NavigatorState>?>(named, 'navigatorKey');
         final defaultTitle = D4.getOptionalNamedArg<String?>(named, 'defaultTitle');
@@ -16683,28 +16718,28 @@ BridgedClass _createCupertinoTabViewBridge() {
       'debugFillProperties': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_47.CupertinoTabView>(target, 'CupertinoTabView');
         D4.requireMinArgs(positional, 1, 'debugFillProperties');
-        final properties = D4.getRequiredArg<$flutter_58.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
+        final properties = D4.getRequiredArg<$flutter_57.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
         (t as dynamic).debugFillProperties(properties);
         return null;
       },
       'toStringShallow': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_47.CupertinoTabView>(target, 'CupertinoTabView');
         final joiner = D4.getNamedArgWithDefault<String>(named, 'joiner', ', ');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.debug);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.debug);
         return t.toStringShallow(joiner: joiner, minLevel: minLevel);
       },
       'toStringDeep': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_47.CupertinoTabView>(target, 'CupertinoTabView');
         final prefixLineOne = D4.getNamedArgWithDefault<String>(named, 'prefixLineOne', '');
         final prefixOtherLines = D4.getOptionalNamedArg<String?>(named, 'prefixOtherLines');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.debug);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.debug);
         final wrapWidth = D4.getNamedArgWithDefault<int>(named, 'wrapWidth', 65);
         return t.toStringDeep(prefixLineOne: prefixLineOne, prefixOtherLines: prefixOtherLines, minLevel: minLevel, wrapWidth: wrapWidth);
       },
       'toDiagnosticsNode': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_47.CupertinoTabView>(target, 'CupertinoTabView');
         final name = D4.getOptionalNamedArg<String?>(named, 'name');
-        final style = D4.getOptionalNamedArg<$flutter_58.DiagnosticsTreeStyle?>(named, 'style');
+        final style = D4.getOptionalNamedArg<$flutter_57.DiagnosticsTreeStyle?>(named, 'style');
         return t.toDiagnosticsNode(name: name, style: style);
       },
       'debugDescribeChildren': (visitor, target, positional, named, typeArgs) {
@@ -16713,7 +16748,7 @@ BridgedClass _createCupertinoTabViewBridge() {
       },
       'toString': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_47.CupertinoTabView>(target, 'CupertinoTabView');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.info);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.info);
         return t.toString(minLevel: minLevel);
       },
       'createState': (visitor, target, positional, named, typeArgs) {
@@ -16769,27 +16804,27 @@ BridgedClass _createCupertinoTextFieldBridge() {
     hierarchyDepth: 4,
     constructors: {
       '': (visitor, positional, named) {
-        final key = D4.getOptionalNamedArg<$flutter_59.Key?>(named, 'key');
-        final controller = D4.getOptionalNamedArg<$flutter_117.TextEditingController?>(named, 'controller');
+        final key = D4.getOptionalNamedArg<$flutter_58.Key?>(named, 'key');
+        final controller = D4.getOptionalNamedArg<$flutter_116.TextEditingController?>(named, 'controller');
         final focusNode = D4.getOptionalNamedArg<$flutter_119.FocusNode?>(named, 'focusNode');
         final undoController = D4.getOptionalNamedArg<$flutter_166.UndoHistoryController?>(named, 'undoController');
-        final padding = D4.getNamedArgWithDefault<$flutter_74.EdgeInsetsGeometry>(named, 'padding', const $aux_flutter.EdgeInsets.all(7.0));
+        final padding = D4.getNamedArgWithDefault<$flutter_73.EdgeInsetsGeometry>(named, 'padding', const $aux_flutter.EdgeInsets.all(7.0));
         final placeholder = D4.getOptionalNamedArg<String?>(named, 'placeholder');
-        final placeholderStyle = D4.getNamedArgWithDefault<$flutter_83.TextStyle?>(named, 'placeholderStyle', const $flutter_83.TextStyle(fontWeight: $aux_flutter.FontWeight.w400, color: $flutter_10.CupertinoColors.placeholderText));
+        final placeholderStyle = D4.getNamedArgWithDefault<$flutter_82.TextStyle?>(named, 'placeholderStyle', const $flutter_82.TextStyle(fontWeight: $aux_flutter.FontWeight.w400, color: $flutter_10.CupertinoColors.placeholderText));
         final prefix = D4.getOptionalNamedArg<$flutter_122.Widget?>(named, 'prefix');
         final prefixMode = D4.getNamedArgWithDefault<$flutter_48.OverlayVisibilityMode>(named, 'prefixMode', $flutter_48.OverlayVisibilityMode.always);
         final suffix = D4.getOptionalNamedArg<$flutter_122.Widget?>(named, 'suffix');
         final suffixMode = D4.getNamedArgWithDefault<$flutter_48.OverlayVisibilityMode>(named, 'suffixMode', $flutter_48.OverlayVisibilityMode.always);
-        final crossAxisAlignment = D4.getNamedArgWithDefault<$flutter_86.CrossAxisAlignment>(named, 'crossAxisAlignment', $flutter_86.CrossAxisAlignment.center);
+        final crossAxisAlignment = D4.getNamedArgWithDefault<$flutter_85.CrossAxisAlignment>(named, 'crossAxisAlignment', $flutter_85.CrossAxisAlignment.center);
         final clearButtonMode = D4.getNamedArgWithDefault<$flutter_48.OverlayVisibilityMode>(named, 'clearButtonMode', $flutter_48.OverlayVisibilityMode.never);
         final clearButtonSemanticLabel = D4.getOptionalNamedArg<String?>(named, 'clearButtonSemanticLabel');
-        final keyboardType = D4.getOptionalNamedArg<$flutter_97.TextInputType?>(named, 'keyboardType');
-        final textInputAction = D4.getOptionalNamedArg<$flutter_97.TextInputAction?>(named, 'textInputAction');
-        final textCapitalization = D4.getNamedArgWithDefault<$flutter_97.TextCapitalization>(named, 'textCapitalization', $flutter_97.TextCapitalization.none);
-        final style = D4.getOptionalNamedArg<$flutter_83.TextStyle?>(named, 'style');
-        final strutStyle = D4.getOptionalNamedArg<$flutter_79.StrutStyle?>(named, 'strutStyle');
+        final keyboardType = D4.getOptionalNamedArg<$flutter_96.TextInputType?>(named, 'keyboardType');
+        final textInputAction = D4.getOptionalNamedArg<$flutter_96.TextInputAction?>(named, 'textInputAction');
+        final textCapitalization = D4.getNamedArgWithDefault<$flutter_96.TextCapitalization>(named, 'textCapitalization', $flutter_96.TextCapitalization.none);
+        final style = D4.getOptionalNamedArg<$flutter_82.TextStyle?>(named, 'style');
+        final strutStyle = D4.getOptionalNamedArg<$flutter_78.StrutStyle?>(named, 'strutStyle');
         final textAlign = D4.getNamedArgWithDefault<TextAlign>(named, 'textAlign', $dart_ui.TextAlign.start);
-        final textAlignVertical = D4.getOptionalNamedArg<$flutter_67.TextAlignVertical?>(named, 'textAlignVertical');
+        final textAlignVertical = D4.getOptionalNamedArg<$flutter_66.TextAlignVertical?>(named, 'textAlignVertical');
         final textDirection = D4.getOptionalNamedArg<TextDirection?>(named, 'textDirection');
         final readOnly = D4.getNamedArgWithDefault<bool>(named, 'readOnly', false);
         final showCursor = D4.getOptionalNamedArg<bool?>(named, 'showCursor');
@@ -16797,20 +16832,20 @@ BridgedClass _createCupertinoTextFieldBridge() {
         final obscuringCharacter = D4.getNamedArgWithDefault<String>(named, 'obscuringCharacter', '•');
         final obscureText = D4.getNamedArgWithDefault<bool>(named, 'obscureText', false);
         final autocorrect = D4.getNamedArgWithDefault<bool?>(named, 'autocorrect', true);
-        final smartDashesType = D4.getOptionalNamedArg<$flutter_97.SmartDashesType?>(named, 'smartDashesType');
-        final smartQuotesType = D4.getOptionalNamedArg<$flutter_97.SmartQuotesType?>(named, 'smartQuotesType');
+        final smartDashesType = D4.getOptionalNamedArg<$flutter_96.SmartDashesType?>(named, 'smartDashesType');
+        final smartQuotesType = D4.getOptionalNamedArg<$flutter_96.SmartQuotesType?>(named, 'smartQuotesType');
         final enableSuggestions = D4.getNamedArgWithDefault<bool>(named, 'enableSuggestions', true);
         final maxLines = D4.getNamedArgWithDefault<int?>(named, 'maxLines', 1);
         final minLines = D4.getOptionalNamedArg<int?>(named, 'minLines');
         final expands = D4.getNamedArgWithDefault<bool>(named, 'expands', false);
         final maxLength = D4.getOptionalNamedArg<int?>(named, 'maxLength');
-        final maxLengthEnforcement = D4.getOptionalNamedArg<$flutter_96.MaxLengthEnforcement?>(named, 'maxLengthEnforcement');
+        final maxLengthEnforcement = D4.getOptionalNamedArg<$flutter_95.MaxLengthEnforcement?>(named, 'maxLengthEnforcement');
         final onChangedRaw = named['onChanged'];
         final onEditingCompleteRaw = named['onEditingComplete'];
         final onSubmittedRaw = named['onSubmitted'];
         final onTapOutsideRaw = named['onTapOutside'];
         final onTapUpOutsideRaw = named['onTapUpOutside'];
-        final inputFormatters = D4.coerceListOrNull<$flutter_96.TextInputFormatter>(named['inputFormatters'], 'inputFormatters');
+        final inputFormatters = D4.coerceListOrNull<$flutter_95.TextInputFormatter>(named['inputFormatters'], 'inputFormatters');
         final enabled = D4.getNamedArgWithDefault<bool>(named, 'enabled', true);
         final cursorWidth = D4.getNamedArgWithDefault<double>(named, 'cursorWidth', 2.0);
         final cursorHeight = D4.getOptionalNamedArg<double?>(named, 'cursorHeight');
@@ -16820,8 +16855,8 @@ BridgedClass _createCupertinoTextFieldBridge() {
         final selectionHeightStyle = D4.getOptionalNamedArg<BoxHeightStyle?>(named, 'selectionHeightStyle');
         final selectionWidthStyle = D4.getOptionalNamedArg<BoxWidthStyle?>(named, 'selectionWidthStyle');
         final keyboardAppearance = D4.getOptionalNamedArg<Brightness?>(named, 'keyboardAppearance');
-        final scrollPadding = D4.getNamedArgWithDefault<$flutter_74.EdgeInsets>(named, 'scrollPadding', const $flutter_74.EdgeInsets.all(20.0));
-        final dragStartBehavior = D4.getNamedArgWithDefault<$flutter_64.DragStartBehavior>(named, 'dragStartBehavior', $flutter_64.DragStartBehavior.start);
+        final scrollPadding = D4.getNamedArgWithDefault<$flutter_73.EdgeInsets>(named, 'scrollPadding', const $flutter_73.EdgeInsets.all(20.0));
+        final dragStartBehavior = D4.getNamedArgWithDefault<$flutter_63.DragStartBehavior>(named, 'dragStartBehavior', $flutter_63.DragStartBehavior.start);
         final enableInteractiveSelection = D4.getOptionalNamedArg<bool?>(named, 'enableInteractiveSelection');
         final selectAllOnFocus = D4.getOptionalNamedArg<bool?>(named, 'selectAllOnFocus');
         final selectionControls = D4.getOptionalNamedArg<$flutter_163.TextSelectionControls?>(named, 'selectionControls');
@@ -16831,7 +16866,7 @@ BridgedClass _createCupertinoTextFieldBridge() {
         final autofillHints = named.containsKey('autofillHints') && named['autofillHints'] != null
             ? D4.coerceListOrNull<String>(named['autofillHints'], 'autofillHints')
             : const <String>[];
-        final contentInsertionConfiguration = D4.getOptionalNamedArg<$flutter_117.ContentInsertionConfiguration?>(named, 'contentInsertionConfiguration');
+        final contentInsertionConfiguration = D4.getOptionalNamedArg<$flutter_116.ContentInsertionConfiguration?>(named, 'contentInsertionConfiguration');
         final clipBehavior = D4.getNamedArgWithDefault<Clip>(named, 'clipBehavior', $dart_ui.Clip.hardEdge);
         final restorationId = D4.getOptionalNamedArg<String?>(named, 'restorationId');
         final scribbleEnabled = D4.getNamedArgWithDefault<bool>(named, 'scribbleEnabled', true);
@@ -16841,69 +16876,69 @@ BridgedClass _createCupertinoTextFieldBridge() {
         final spellCheckConfiguration = D4.getOptionalNamedArg<$flutter_160.SpellCheckConfiguration?>(named, 'spellCheckConfiguration');
         final magnifierConfiguration = D4.getOptionalNamedArg<$flutter_131.TextMagnifierConfiguration?>(named, 'magnifierConfiguration');
         if (!named.containsKey('groupId') && !named.containsKey('decoration') && !named.containsKey('contextMenuBuilder')) {
-          return $flutter_48.CupertinoTextField(key: key, controller: controller, focusNode: focusNode, undoController: undoController, padding: padding, placeholder: placeholder, placeholderStyle: placeholderStyle, prefix: prefix, prefixMode: prefixMode, suffix: suffix, suffixMode: suffixMode, crossAxisAlignment: crossAxisAlignment, clearButtonMode: clearButtonMode, clearButtonSemanticLabel: clearButtonSemanticLabel, keyboardType: keyboardType, textInputAction: textInputAction, textCapitalization: textCapitalization, style: style, strutStyle: strutStyle, textAlign: textAlign, textAlignVertical: textAlignVertical, textDirection: textDirection, readOnly: readOnly, showCursor: showCursor, autofocus: autofocus, obscuringCharacter: obscuringCharacter, obscureText: obscureText, autocorrect: autocorrect, smartDashesType: smartDashesType, smartQuotesType: smartQuotesType, enableSuggestions: enableSuggestions, maxLines: maxLines, minLines: minLines, expands: expands, maxLength: maxLength, maxLengthEnforcement: maxLengthEnforcement, onChanged: onChangedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onEditingComplete: onEditingCompleteRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onEditingCompleteRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onSubmitted: onSubmittedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onSubmittedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTapOutside: onTapOutsideRaw == null ? null : ($flutter_61.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onTapOutsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTapUpOutside: onTapUpOutsideRaw == null ? null : ($flutter_61.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onTapUpOutsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, inputFormatters: inputFormatters, enabled: enabled, cursorWidth: cursorWidth, cursorHeight: cursorHeight, cursorRadius: cursorRadius, cursorOpacityAnimates: cursorOpacityAnimates, cursorColor: cursorColor, selectionHeightStyle: selectionHeightStyle, selectionWidthStyle: selectionWidthStyle, keyboardAppearance: keyboardAppearance, scrollPadding: scrollPadding, dragStartBehavior: dragStartBehavior, enableInteractiveSelection: enableInteractiveSelection, selectAllOnFocus: selectAllOnFocus, selectionControls: selectionControls, onTap: onTapRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onTapRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, scrollController: scrollController, scrollPhysics: scrollPhysics, autofillHints: autofillHints, contentInsertionConfiguration: contentInsertionConfiguration, clipBehavior: clipBehavior, restorationId: restorationId, scribbleEnabled: scribbleEnabled, stylusHandwritingEnabled: stylusHandwritingEnabled, enableIMEPersonalizedLearning: enableIMEPersonalizedLearning, enableInlinePrediction: enableInlinePrediction, spellCheckConfiguration: spellCheckConfiguration, magnifierConfiguration: magnifierConfiguration);
+          return $flutter_48.CupertinoTextField(key: key, controller: controller, focusNode: focusNode, undoController: undoController, padding: padding, placeholder: placeholder, placeholderStyle: placeholderStyle, prefix: prefix, prefixMode: prefixMode, suffix: suffix, suffixMode: suffixMode, crossAxisAlignment: crossAxisAlignment, clearButtonMode: clearButtonMode, clearButtonSemanticLabel: clearButtonSemanticLabel, keyboardType: keyboardType, textInputAction: textInputAction, textCapitalization: textCapitalization, style: style, strutStyle: strutStyle, textAlign: textAlign, textAlignVertical: textAlignVertical, textDirection: textDirection, readOnly: readOnly, showCursor: showCursor, autofocus: autofocus, obscuringCharacter: obscuringCharacter, obscureText: obscureText, autocorrect: autocorrect, smartDashesType: smartDashesType, smartQuotesType: smartQuotesType, enableSuggestions: enableSuggestions, maxLines: maxLines, minLines: minLines, expands: expands, maxLength: maxLength, maxLengthEnforcement: maxLengthEnforcement, onChanged: onChangedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onEditingComplete: onEditingCompleteRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onEditingCompleteRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onSubmitted: onSubmittedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onSubmittedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTapOutside: onTapOutsideRaw == null ? null : ($flutter_60.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onTapOutsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTapUpOutside: onTapUpOutsideRaw == null ? null : ($flutter_60.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onTapUpOutsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, inputFormatters: inputFormatters, enabled: enabled, cursorWidth: cursorWidth, cursorHeight: cursorHeight, cursorRadius: cursorRadius, cursorOpacityAnimates: cursorOpacityAnimates, cursorColor: cursorColor, selectionHeightStyle: selectionHeightStyle, selectionWidthStyle: selectionWidthStyle, keyboardAppearance: keyboardAppearance, scrollPadding: scrollPadding, dragStartBehavior: dragStartBehavior, enableInteractiveSelection: enableInteractiveSelection, selectAllOnFocus: selectAllOnFocus, selectionControls: selectionControls, onTap: onTapRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onTapRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, scrollController: scrollController, scrollPhysics: scrollPhysics, autofillHints: autofillHints, contentInsertionConfiguration: contentInsertionConfiguration, clipBehavior: clipBehavior, restorationId: restorationId, scribbleEnabled: scribbleEnabled, stylusHandwritingEnabled: stylusHandwritingEnabled, enableIMEPersonalizedLearning: enableIMEPersonalizedLearning, enableInlinePrediction: enableInlinePrediction, spellCheckConfiguration: spellCheckConfiguration, magnifierConfiguration: magnifierConfiguration);
         }
         if (named.containsKey('groupId') && !named.containsKey('decoration') && !named.containsKey('contextMenuBuilder')) {
           final groupId = D4.getRequiredNamedArg<Object>(named, 'groupId', 'CupertinoTextField');
-          return $flutter_48.CupertinoTextField(key: key, controller: controller, focusNode: focusNode, undoController: undoController, padding: padding, placeholder: placeholder, placeholderStyle: placeholderStyle, prefix: prefix, prefixMode: prefixMode, suffix: suffix, suffixMode: suffixMode, crossAxisAlignment: crossAxisAlignment, clearButtonMode: clearButtonMode, clearButtonSemanticLabel: clearButtonSemanticLabel, keyboardType: keyboardType, textInputAction: textInputAction, textCapitalization: textCapitalization, style: style, strutStyle: strutStyle, textAlign: textAlign, textAlignVertical: textAlignVertical, textDirection: textDirection, readOnly: readOnly, showCursor: showCursor, autofocus: autofocus, obscuringCharacter: obscuringCharacter, obscureText: obscureText, autocorrect: autocorrect, smartDashesType: smartDashesType, smartQuotesType: smartQuotesType, enableSuggestions: enableSuggestions, maxLines: maxLines, minLines: minLines, expands: expands, maxLength: maxLength, maxLengthEnforcement: maxLengthEnforcement, onChanged: onChangedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onEditingComplete: onEditingCompleteRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onEditingCompleteRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onSubmitted: onSubmittedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onSubmittedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTapOutside: onTapOutsideRaw == null ? null : ($flutter_61.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onTapOutsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTapUpOutside: onTapUpOutsideRaw == null ? null : ($flutter_61.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onTapUpOutsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, inputFormatters: inputFormatters, enabled: enabled, cursorWidth: cursorWidth, cursorHeight: cursorHeight, cursorRadius: cursorRadius, cursorOpacityAnimates: cursorOpacityAnimates, cursorColor: cursorColor, selectionHeightStyle: selectionHeightStyle, selectionWidthStyle: selectionWidthStyle, keyboardAppearance: keyboardAppearance, scrollPadding: scrollPadding, dragStartBehavior: dragStartBehavior, enableInteractiveSelection: enableInteractiveSelection, selectAllOnFocus: selectAllOnFocus, selectionControls: selectionControls, onTap: onTapRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onTapRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, scrollController: scrollController, scrollPhysics: scrollPhysics, autofillHints: autofillHints, contentInsertionConfiguration: contentInsertionConfiguration, clipBehavior: clipBehavior, restorationId: restorationId, scribbleEnabled: scribbleEnabled, stylusHandwritingEnabled: stylusHandwritingEnabled, enableIMEPersonalizedLearning: enableIMEPersonalizedLearning, enableInlinePrediction: enableInlinePrediction, spellCheckConfiguration: spellCheckConfiguration, magnifierConfiguration: magnifierConfiguration, groupId: groupId);
+          return $flutter_48.CupertinoTextField(key: key, controller: controller, focusNode: focusNode, undoController: undoController, padding: padding, placeholder: placeholder, placeholderStyle: placeholderStyle, prefix: prefix, prefixMode: prefixMode, suffix: suffix, suffixMode: suffixMode, crossAxisAlignment: crossAxisAlignment, clearButtonMode: clearButtonMode, clearButtonSemanticLabel: clearButtonSemanticLabel, keyboardType: keyboardType, textInputAction: textInputAction, textCapitalization: textCapitalization, style: style, strutStyle: strutStyle, textAlign: textAlign, textAlignVertical: textAlignVertical, textDirection: textDirection, readOnly: readOnly, showCursor: showCursor, autofocus: autofocus, obscuringCharacter: obscuringCharacter, obscureText: obscureText, autocorrect: autocorrect, smartDashesType: smartDashesType, smartQuotesType: smartQuotesType, enableSuggestions: enableSuggestions, maxLines: maxLines, minLines: minLines, expands: expands, maxLength: maxLength, maxLengthEnforcement: maxLengthEnforcement, onChanged: onChangedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onEditingComplete: onEditingCompleteRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onEditingCompleteRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onSubmitted: onSubmittedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onSubmittedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTapOutside: onTapOutsideRaw == null ? null : ($flutter_60.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onTapOutsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTapUpOutside: onTapUpOutsideRaw == null ? null : ($flutter_60.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onTapUpOutsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, inputFormatters: inputFormatters, enabled: enabled, cursorWidth: cursorWidth, cursorHeight: cursorHeight, cursorRadius: cursorRadius, cursorOpacityAnimates: cursorOpacityAnimates, cursorColor: cursorColor, selectionHeightStyle: selectionHeightStyle, selectionWidthStyle: selectionWidthStyle, keyboardAppearance: keyboardAppearance, scrollPadding: scrollPadding, dragStartBehavior: dragStartBehavior, enableInteractiveSelection: enableInteractiveSelection, selectAllOnFocus: selectAllOnFocus, selectionControls: selectionControls, onTap: onTapRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onTapRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, scrollController: scrollController, scrollPhysics: scrollPhysics, autofillHints: autofillHints, contentInsertionConfiguration: contentInsertionConfiguration, clipBehavior: clipBehavior, restorationId: restorationId, scribbleEnabled: scribbleEnabled, stylusHandwritingEnabled: stylusHandwritingEnabled, enableIMEPersonalizedLearning: enableIMEPersonalizedLearning, enableInlinePrediction: enableInlinePrediction, spellCheckConfiguration: spellCheckConfiguration, magnifierConfiguration: magnifierConfiguration, groupId: groupId);
         }
         if (!named.containsKey('groupId') && named.containsKey('decoration') && !named.containsKey('contextMenuBuilder')) {
-          final decoration = D4.getRequiredNamedArg<$flutter_72.BoxDecoration?>(named, 'decoration', 'CupertinoTextField');
-          return $flutter_48.CupertinoTextField(key: key, controller: controller, focusNode: focusNode, undoController: undoController, padding: padding, placeholder: placeholder, placeholderStyle: placeholderStyle, prefix: prefix, prefixMode: prefixMode, suffix: suffix, suffixMode: suffixMode, crossAxisAlignment: crossAxisAlignment, clearButtonMode: clearButtonMode, clearButtonSemanticLabel: clearButtonSemanticLabel, keyboardType: keyboardType, textInputAction: textInputAction, textCapitalization: textCapitalization, style: style, strutStyle: strutStyle, textAlign: textAlign, textAlignVertical: textAlignVertical, textDirection: textDirection, readOnly: readOnly, showCursor: showCursor, autofocus: autofocus, obscuringCharacter: obscuringCharacter, obscureText: obscureText, autocorrect: autocorrect, smartDashesType: smartDashesType, smartQuotesType: smartQuotesType, enableSuggestions: enableSuggestions, maxLines: maxLines, minLines: minLines, expands: expands, maxLength: maxLength, maxLengthEnforcement: maxLengthEnforcement, onChanged: onChangedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onEditingComplete: onEditingCompleteRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onEditingCompleteRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onSubmitted: onSubmittedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onSubmittedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTapOutside: onTapOutsideRaw == null ? null : ($flutter_61.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onTapOutsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTapUpOutside: onTapUpOutsideRaw == null ? null : ($flutter_61.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onTapUpOutsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, inputFormatters: inputFormatters, enabled: enabled, cursorWidth: cursorWidth, cursorHeight: cursorHeight, cursorRadius: cursorRadius, cursorOpacityAnimates: cursorOpacityAnimates, cursorColor: cursorColor, selectionHeightStyle: selectionHeightStyle, selectionWidthStyle: selectionWidthStyle, keyboardAppearance: keyboardAppearance, scrollPadding: scrollPadding, dragStartBehavior: dragStartBehavior, enableInteractiveSelection: enableInteractiveSelection, selectAllOnFocus: selectAllOnFocus, selectionControls: selectionControls, onTap: onTapRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onTapRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, scrollController: scrollController, scrollPhysics: scrollPhysics, autofillHints: autofillHints, contentInsertionConfiguration: contentInsertionConfiguration, clipBehavior: clipBehavior, restorationId: restorationId, scribbleEnabled: scribbleEnabled, stylusHandwritingEnabled: stylusHandwritingEnabled, enableIMEPersonalizedLearning: enableIMEPersonalizedLearning, enableInlinePrediction: enableInlinePrediction, spellCheckConfiguration: spellCheckConfiguration, magnifierConfiguration: magnifierConfiguration, decoration: decoration);
+          final decoration = D4.getRequiredNamedArg<$flutter_71.BoxDecoration?>(named, 'decoration', 'CupertinoTextField');
+          return $flutter_48.CupertinoTextField(key: key, controller: controller, focusNode: focusNode, undoController: undoController, padding: padding, placeholder: placeholder, placeholderStyle: placeholderStyle, prefix: prefix, prefixMode: prefixMode, suffix: suffix, suffixMode: suffixMode, crossAxisAlignment: crossAxisAlignment, clearButtonMode: clearButtonMode, clearButtonSemanticLabel: clearButtonSemanticLabel, keyboardType: keyboardType, textInputAction: textInputAction, textCapitalization: textCapitalization, style: style, strutStyle: strutStyle, textAlign: textAlign, textAlignVertical: textAlignVertical, textDirection: textDirection, readOnly: readOnly, showCursor: showCursor, autofocus: autofocus, obscuringCharacter: obscuringCharacter, obscureText: obscureText, autocorrect: autocorrect, smartDashesType: smartDashesType, smartQuotesType: smartQuotesType, enableSuggestions: enableSuggestions, maxLines: maxLines, minLines: minLines, expands: expands, maxLength: maxLength, maxLengthEnforcement: maxLengthEnforcement, onChanged: onChangedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onEditingComplete: onEditingCompleteRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onEditingCompleteRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onSubmitted: onSubmittedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onSubmittedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTapOutside: onTapOutsideRaw == null ? null : ($flutter_60.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onTapOutsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTapUpOutside: onTapUpOutsideRaw == null ? null : ($flutter_60.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onTapUpOutsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, inputFormatters: inputFormatters, enabled: enabled, cursorWidth: cursorWidth, cursorHeight: cursorHeight, cursorRadius: cursorRadius, cursorOpacityAnimates: cursorOpacityAnimates, cursorColor: cursorColor, selectionHeightStyle: selectionHeightStyle, selectionWidthStyle: selectionWidthStyle, keyboardAppearance: keyboardAppearance, scrollPadding: scrollPadding, dragStartBehavior: dragStartBehavior, enableInteractiveSelection: enableInteractiveSelection, selectAllOnFocus: selectAllOnFocus, selectionControls: selectionControls, onTap: onTapRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onTapRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, scrollController: scrollController, scrollPhysics: scrollPhysics, autofillHints: autofillHints, contentInsertionConfiguration: contentInsertionConfiguration, clipBehavior: clipBehavior, restorationId: restorationId, scribbleEnabled: scribbleEnabled, stylusHandwritingEnabled: stylusHandwritingEnabled, enableIMEPersonalizedLearning: enableIMEPersonalizedLearning, enableInlinePrediction: enableInlinePrediction, spellCheckConfiguration: spellCheckConfiguration, magnifierConfiguration: magnifierConfiguration, decoration: decoration);
         }
         if (named.containsKey('groupId') && named.containsKey('decoration') && !named.containsKey('contextMenuBuilder')) {
           final groupId = D4.getRequiredNamedArg<Object>(named, 'groupId', 'CupertinoTextField');
-          final decoration = D4.getRequiredNamedArg<$flutter_72.BoxDecoration?>(named, 'decoration', 'CupertinoTextField');
-          return $flutter_48.CupertinoTextField(key: key, controller: controller, focusNode: focusNode, undoController: undoController, padding: padding, placeholder: placeholder, placeholderStyle: placeholderStyle, prefix: prefix, prefixMode: prefixMode, suffix: suffix, suffixMode: suffixMode, crossAxisAlignment: crossAxisAlignment, clearButtonMode: clearButtonMode, clearButtonSemanticLabel: clearButtonSemanticLabel, keyboardType: keyboardType, textInputAction: textInputAction, textCapitalization: textCapitalization, style: style, strutStyle: strutStyle, textAlign: textAlign, textAlignVertical: textAlignVertical, textDirection: textDirection, readOnly: readOnly, showCursor: showCursor, autofocus: autofocus, obscuringCharacter: obscuringCharacter, obscureText: obscureText, autocorrect: autocorrect, smartDashesType: smartDashesType, smartQuotesType: smartQuotesType, enableSuggestions: enableSuggestions, maxLines: maxLines, minLines: minLines, expands: expands, maxLength: maxLength, maxLengthEnforcement: maxLengthEnforcement, onChanged: onChangedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onEditingComplete: onEditingCompleteRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onEditingCompleteRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onSubmitted: onSubmittedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onSubmittedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTapOutside: onTapOutsideRaw == null ? null : ($flutter_61.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onTapOutsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTapUpOutside: onTapUpOutsideRaw == null ? null : ($flutter_61.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onTapUpOutsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, inputFormatters: inputFormatters, enabled: enabled, cursorWidth: cursorWidth, cursorHeight: cursorHeight, cursorRadius: cursorRadius, cursorOpacityAnimates: cursorOpacityAnimates, cursorColor: cursorColor, selectionHeightStyle: selectionHeightStyle, selectionWidthStyle: selectionWidthStyle, keyboardAppearance: keyboardAppearance, scrollPadding: scrollPadding, dragStartBehavior: dragStartBehavior, enableInteractiveSelection: enableInteractiveSelection, selectAllOnFocus: selectAllOnFocus, selectionControls: selectionControls, onTap: onTapRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onTapRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, scrollController: scrollController, scrollPhysics: scrollPhysics, autofillHints: autofillHints, contentInsertionConfiguration: contentInsertionConfiguration, clipBehavior: clipBehavior, restorationId: restorationId, scribbleEnabled: scribbleEnabled, stylusHandwritingEnabled: stylusHandwritingEnabled, enableIMEPersonalizedLearning: enableIMEPersonalizedLearning, enableInlinePrediction: enableInlinePrediction, spellCheckConfiguration: spellCheckConfiguration, magnifierConfiguration: magnifierConfiguration, groupId: groupId, decoration: decoration);
+          final decoration = D4.getRequiredNamedArg<$flutter_71.BoxDecoration?>(named, 'decoration', 'CupertinoTextField');
+          return $flutter_48.CupertinoTextField(key: key, controller: controller, focusNode: focusNode, undoController: undoController, padding: padding, placeholder: placeholder, placeholderStyle: placeholderStyle, prefix: prefix, prefixMode: prefixMode, suffix: suffix, suffixMode: suffixMode, crossAxisAlignment: crossAxisAlignment, clearButtonMode: clearButtonMode, clearButtonSemanticLabel: clearButtonSemanticLabel, keyboardType: keyboardType, textInputAction: textInputAction, textCapitalization: textCapitalization, style: style, strutStyle: strutStyle, textAlign: textAlign, textAlignVertical: textAlignVertical, textDirection: textDirection, readOnly: readOnly, showCursor: showCursor, autofocus: autofocus, obscuringCharacter: obscuringCharacter, obscureText: obscureText, autocorrect: autocorrect, smartDashesType: smartDashesType, smartQuotesType: smartQuotesType, enableSuggestions: enableSuggestions, maxLines: maxLines, minLines: minLines, expands: expands, maxLength: maxLength, maxLengthEnforcement: maxLengthEnforcement, onChanged: onChangedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onEditingComplete: onEditingCompleteRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onEditingCompleteRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onSubmitted: onSubmittedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onSubmittedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTapOutside: onTapOutsideRaw == null ? null : ($flutter_60.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onTapOutsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTapUpOutside: onTapUpOutsideRaw == null ? null : ($flutter_60.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onTapUpOutsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, inputFormatters: inputFormatters, enabled: enabled, cursorWidth: cursorWidth, cursorHeight: cursorHeight, cursorRadius: cursorRadius, cursorOpacityAnimates: cursorOpacityAnimates, cursorColor: cursorColor, selectionHeightStyle: selectionHeightStyle, selectionWidthStyle: selectionWidthStyle, keyboardAppearance: keyboardAppearance, scrollPadding: scrollPadding, dragStartBehavior: dragStartBehavior, enableInteractiveSelection: enableInteractiveSelection, selectAllOnFocus: selectAllOnFocus, selectionControls: selectionControls, onTap: onTapRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onTapRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, scrollController: scrollController, scrollPhysics: scrollPhysics, autofillHints: autofillHints, contentInsertionConfiguration: contentInsertionConfiguration, clipBehavior: clipBehavior, restorationId: restorationId, scribbleEnabled: scribbleEnabled, stylusHandwritingEnabled: stylusHandwritingEnabled, enableIMEPersonalizedLearning: enableIMEPersonalizedLearning, enableInlinePrediction: enableInlinePrediction, spellCheckConfiguration: spellCheckConfiguration, magnifierConfiguration: magnifierConfiguration, groupId: groupId, decoration: decoration);
         }
         if (!named.containsKey('groupId') && !named.containsKey('decoration') && named.containsKey('contextMenuBuilder')) {
           final contextMenuBuilderRaw = named['contextMenuBuilder'];
-          final contextMenuBuilder = (($flutter_122.BuildContext p0, $flutter_117.EditableTextState p1) { return D4.extractBridgedArg<$flutter_122.Widget>(D4.callInterpreterCallback(visitor!, contextMenuBuilderRaw, [p0, p1]), 'callback', visitor) as $flutter_122.Widget; }) as $flutter_122.Widget Function($flutter_122.BuildContext, $flutter_117.EditableTextState);
-          return $flutter_48.CupertinoTextField(key: key, controller: controller, focusNode: focusNode, undoController: undoController, padding: padding, placeholder: placeholder, placeholderStyle: placeholderStyle, prefix: prefix, prefixMode: prefixMode, suffix: suffix, suffixMode: suffixMode, crossAxisAlignment: crossAxisAlignment, clearButtonMode: clearButtonMode, clearButtonSemanticLabel: clearButtonSemanticLabel, keyboardType: keyboardType, textInputAction: textInputAction, textCapitalization: textCapitalization, style: style, strutStyle: strutStyle, textAlign: textAlign, textAlignVertical: textAlignVertical, textDirection: textDirection, readOnly: readOnly, showCursor: showCursor, autofocus: autofocus, obscuringCharacter: obscuringCharacter, obscureText: obscureText, autocorrect: autocorrect, smartDashesType: smartDashesType, smartQuotesType: smartQuotesType, enableSuggestions: enableSuggestions, maxLines: maxLines, minLines: minLines, expands: expands, maxLength: maxLength, maxLengthEnforcement: maxLengthEnforcement, onChanged: onChangedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onEditingComplete: onEditingCompleteRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onEditingCompleteRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onSubmitted: onSubmittedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onSubmittedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTapOutside: onTapOutsideRaw == null ? null : ($flutter_61.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onTapOutsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTapUpOutside: onTapUpOutsideRaw == null ? null : ($flutter_61.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onTapUpOutsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, inputFormatters: inputFormatters, enabled: enabled, cursorWidth: cursorWidth, cursorHeight: cursorHeight, cursorRadius: cursorRadius, cursorOpacityAnimates: cursorOpacityAnimates, cursorColor: cursorColor, selectionHeightStyle: selectionHeightStyle, selectionWidthStyle: selectionWidthStyle, keyboardAppearance: keyboardAppearance, scrollPadding: scrollPadding, dragStartBehavior: dragStartBehavior, enableInteractiveSelection: enableInteractiveSelection, selectAllOnFocus: selectAllOnFocus, selectionControls: selectionControls, onTap: onTapRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onTapRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, scrollController: scrollController, scrollPhysics: scrollPhysics, autofillHints: autofillHints, contentInsertionConfiguration: contentInsertionConfiguration, clipBehavior: clipBehavior, restorationId: restorationId, scribbleEnabled: scribbleEnabled, stylusHandwritingEnabled: stylusHandwritingEnabled, enableIMEPersonalizedLearning: enableIMEPersonalizedLearning, enableInlinePrediction: enableInlinePrediction, spellCheckConfiguration: spellCheckConfiguration, magnifierConfiguration: magnifierConfiguration, contextMenuBuilder: contextMenuBuilder);
+          final contextMenuBuilder = (($flutter_122.BuildContext p0, $flutter_116.EditableTextState p1) { return D4.extractBridgedArg<$flutter_122.Widget>(D4.callInterpreterCallback(visitor!, contextMenuBuilderRaw, [p0, p1]), 'callback', visitor) as $flutter_122.Widget; }) as $flutter_122.Widget Function($flutter_122.BuildContext, $flutter_116.EditableTextState);
+          return $flutter_48.CupertinoTextField(key: key, controller: controller, focusNode: focusNode, undoController: undoController, padding: padding, placeholder: placeholder, placeholderStyle: placeholderStyle, prefix: prefix, prefixMode: prefixMode, suffix: suffix, suffixMode: suffixMode, crossAxisAlignment: crossAxisAlignment, clearButtonMode: clearButtonMode, clearButtonSemanticLabel: clearButtonSemanticLabel, keyboardType: keyboardType, textInputAction: textInputAction, textCapitalization: textCapitalization, style: style, strutStyle: strutStyle, textAlign: textAlign, textAlignVertical: textAlignVertical, textDirection: textDirection, readOnly: readOnly, showCursor: showCursor, autofocus: autofocus, obscuringCharacter: obscuringCharacter, obscureText: obscureText, autocorrect: autocorrect, smartDashesType: smartDashesType, smartQuotesType: smartQuotesType, enableSuggestions: enableSuggestions, maxLines: maxLines, minLines: minLines, expands: expands, maxLength: maxLength, maxLengthEnforcement: maxLengthEnforcement, onChanged: onChangedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onEditingComplete: onEditingCompleteRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onEditingCompleteRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onSubmitted: onSubmittedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onSubmittedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTapOutside: onTapOutsideRaw == null ? null : ($flutter_60.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onTapOutsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTapUpOutside: onTapUpOutsideRaw == null ? null : ($flutter_60.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onTapUpOutsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, inputFormatters: inputFormatters, enabled: enabled, cursorWidth: cursorWidth, cursorHeight: cursorHeight, cursorRadius: cursorRadius, cursorOpacityAnimates: cursorOpacityAnimates, cursorColor: cursorColor, selectionHeightStyle: selectionHeightStyle, selectionWidthStyle: selectionWidthStyle, keyboardAppearance: keyboardAppearance, scrollPadding: scrollPadding, dragStartBehavior: dragStartBehavior, enableInteractiveSelection: enableInteractiveSelection, selectAllOnFocus: selectAllOnFocus, selectionControls: selectionControls, onTap: onTapRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onTapRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, scrollController: scrollController, scrollPhysics: scrollPhysics, autofillHints: autofillHints, contentInsertionConfiguration: contentInsertionConfiguration, clipBehavior: clipBehavior, restorationId: restorationId, scribbleEnabled: scribbleEnabled, stylusHandwritingEnabled: stylusHandwritingEnabled, enableIMEPersonalizedLearning: enableIMEPersonalizedLearning, enableInlinePrediction: enableInlinePrediction, spellCheckConfiguration: spellCheckConfiguration, magnifierConfiguration: magnifierConfiguration, contextMenuBuilder: contextMenuBuilder);
         }
         if (named.containsKey('groupId') && !named.containsKey('decoration') && named.containsKey('contextMenuBuilder')) {
           final groupId = D4.getRequiredNamedArg<Object>(named, 'groupId', 'CupertinoTextField');
           final contextMenuBuilderRaw = named['contextMenuBuilder'];
-          final contextMenuBuilder = (($flutter_122.BuildContext p0, $flutter_117.EditableTextState p1) { return D4.extractBridgedArg<$flutter_122.Widget>(D4.callInterpreterCallback(visitor!, contextMenuBuilderRaw, [p0, p1]), 'callback', visitor) as $flutter_122.Widget; }) as $flutter_122.Widget Function($flutter_122.BuildContext, $flutter_117.EditableTextState);
-          return $flutter_48.CupertinoTextField(key: key, controller: controller, focusNode: focusNode, undoController: undoController, padding: padding, placeholder: placeholder, placeholderStyle: placeholderStyle, prefix: prefix, prefixMode: prefixMode, suffix: suffix, suffixMode: suffixMode, crossAxisAlignment: crossAxisAlignment, clearButtonMode: clearButtonMode, clearButtonSemanticLabel: clearButtonSemanticLabel, keyboardType: keyboardType, textInputAction: textInputAction, textCapitalization: textCapitalization, style: style, strutStyle: strutStyle, textAlign: textAlign, textAlignVertical: textAlignVertical, textDirection: textDirection, readOnly: readOnly, showCursor: showCursor, autofocus: autofocus, obscuringCharacter: obscuringCharacter, obscureText: obscureText, autocorrect: autocorrect, smartDashesType: smartDashesType, smartQuotesType: smartQuotesType, enableSuggestions: enableSuggestions, maxLines: maxLines, minLines: minLines, expands: expands, maxLength: maxLength, maxLengthEnforcement: maxLengthEnforcement, onChanged: onChangedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onEditingComplete: onEditingCompleteRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onEditingCompleteRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onSubmitted: onSubmittedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onSubmittedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTapOutside: onTapOutsideRaw == null ? null : ($flutter_61.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onTapOutsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTapUpOutside: onTapUpOutsideRaw == null ? null : ($flutter_61.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onTapUpOutsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, inputFormatters: inputFormatters, enabled: enabled, cursorWidth: cursorWidth, cursorHeight: cursorHeight, cursorRadius: cursorRadius, cursorOpacityAnimates: cursorOpacityAnimates, cursorColor: cursorColor, selectionHeightStyle: selectionHeightStyle, selectionWidthStyle: selectionWidthStyle, keyboardAppearance: keyboardAppearance, scrollPadding: scrollPadding, dragStartBehavior: dragStartBehavior, enableInteractiveSelection: enableInteractiveSelection, selectAllOnFocus: selectAllOnFocus, selectionControls: selectionControls, onTap: onTapRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onTapRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, scrollController: scrollController, scrollPhysics: scrollPhysics, autofillHints: autofillHints, contentInsertionConfiguration: contentInsertionConfiguration, clipBehavior: clipBehavior, restorationId: restorationId, scribbleEnabled: scribbleEnabled, stylusHandwritingEnabled: stylusHandwritingEnabled, enableIMEPersonalizedLearning: enableIMEPersonalizedLearning, enableInlinePrediction: enableInlinePrediction, spellCheckConfiguration: spellCheckConfiguration, magnifierConfiguration: magnifierConfiguration, groupId: groupId, contextMenuBuilder: contextMenuBuilder);
+          final contextMenuBuilder = (($flutter_122.BuildContext p0, $flutter_116.EditableTextState p1) { return D4.extractBridgedArg<$flutter_122.Widget>(D4.callInterpreterCallback(visitor!, contextMenuBuilderRaw, [p0, p1]), 'callback', visitor) as $flutter_122.Widget; }) as $flutter_122.Widget Function($flutter_122.BuildContext, $flutter_116.EditableTextState);
+          return $flutter_48.CupertinoTextField(key: key, controller: controller, focusNode: focusNode, undoController: undoController, padding: padding, placeholder: placeholder, placeholderStyle: placeholderStyle, prefix: prefix, prefixMode: prefixMode, suffix: suffix, suffixMode: suffixMode, crossAxisAlignment: crossAxisAlignment, clearButtonMode: clearButtonMode, clearButtonSemanticLabel: clearButtonSemanticLabel, keyboardType: keyboardType, textInputAction: textInputAction, textCapitalization: textCapitalization, style: style, strutStyle: strutStyle, textAlign: textAlign, textAlignVertical: textAlignVertical, textDirection: textDirection, readOnly: readOnly, showCursor: showCursor, autofocus: autofocus, obscuringCharacter: obscuringCharacter, obscureText: obscureText, autocorrect: autocorrect, smartDashesType: smartDashesType, smartQuotesType: smartQuotesType, enableSuggestions: enableSuggestions, maxLines: maxLines, minLines: minLines, expands: expands, maxLength: maxLength, maxLengthEnforcement: maxLengthEnforcement, onChanged: onChangedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onEditingComplete: onEditingCompleteRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onEditingCompleteRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onSubmitted: onSubmittedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onSubmittedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTapOutside: onTapOutsideRaw == null ? null : ($flutter_60.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onTapOutsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTapUpOutside: onTapUpOutsideRaw == null ? null : ($flutter_60.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onTapUpOutsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, inputFormatters: inputFormatters, enabled: enabled, cursorWidth: cursorWidth, cursorHeight: cursorHeight, cursorRadius: cursorRadius, cursorOpacityAnimates: cursorOpacityAnimates, cursorColor: cursorColor, selectionHeightStyle: selectionHeightStyle, selectionWidthStyle: selectionWidthStyle, keyboardAppearance: keyboardAppearance, scrollPadding: scrollPadding, dragStartBehavior: dragStartBehavior, enableInteractiveSelection: enableInteractiveSelection, selectAllOnFocus: selectAllOnFocus, selectionControls: selectionControls, onTap: onTapRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onTapRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, scrollController: scrollController, scrollPhysics: scrollPhysics, autofillHints: autofillHints, contentInsertionConfiguration: contentInsertionConfiguration, clipBehavior: clipBehavior, restorationId: restorationId, scribbleEnabled: scribbleEnabled, stylusHandwritingEnabled: stylusHandwritingEnabled, enableIMEPersonalizedLearning: enableIMEPersonalizedLearning, enableInlinePrediction: enableInlinePrediction, spellCheckConfiguration: spellCheckConfiguration, magnifierConfiguration: magnifierConfiguration, groupId: groupId, contextMenuBuilder: contextMenuBuilder);
         }
         if (!named.containsKey('groupId') && named.containsKey('decoration') && named.containsKey('contextMenuBuilder')) {
-          final decoration = D4.getRequiredNamedArg<$flutter_72.BoxDecoration?>(named, 'decoration', 'CupertinoTextField');
+          final decoration = D4.getRequiredNamedArg<$flutter_71.BoxDecoration?>(named, 'decoration', 'CupertinoTextField');
           final contextMenuBuilderRaw = named['contextMenuBuilder'];
-          final contextMenuBuilder = (($flutter_122.BuildContext p0, $flutter_117.EditableTextState p1) { return D4.extractBridgedArg<$flutter_122.Widget>(D4.callInterpreterCallback(visitor!, contextMenuBuilderRaw, [p0, p1]), 'callback', visitor) as $flutter_122.Widget; }) as $flutter_122.Widget Function($flutter_122.BuildContext, $flutter_117.EditableTextState);
-          return $flutter_48.CupertinoTextField(key: key, controller: controller, focusNode: focusNode, undoController: undoController, padding: padding, placeholder: placeholder, placeholderStyle: placeholderStyle, prefix: prefix, prefixMode: prefixMode, suffix: suffix, suffixMode: suffixMode, crossAxisAlignment: crossAxisAlignment, clearButtonMode: clearButtonMode, clearButtonSemanticLabel: clearButtonSemanticLabel, keyboardType: keyboardType, textInputAction: textInputAction, textCapitalization: textCapitalization, style: style, strutStyle: strutStyle, textAlign: textAlign, textAlignVertical: textAlignVertical, textDirection: textDirection, readOnly: readOnly, showCursor: showCursor, autofocus: autofocus, obscuringCharacter: obscuringCharacter, obscureText: obscureText, autocorrect: autocorrect, smartDashesType: smartDashesType, smartQuotesType: smartQuotesType, enableSuggestions: enableSuggestions, maxLines: maxLines, minLines: minLines, expands: expands, maxLength: maxLength, maxLengthEnforcement: maxLengthEnforcement, onChanged: onChangedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onEditingComplete: onEditingCompleteRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onEditingCompleteRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onSubmitted: onSubmittedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onSubmittedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTapOutside: onTapOutsideRaw == null ? null : ($flutter_61.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onTapOutsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTapUpOutside: onTapUpOutsideRaw == null ? null : ($flutter_61.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onTapUpOutsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, inputFormatters: inputFormatters, enabled: enabled, cursorWidth: cursorWidth, cursorHeight: cursorHeight, cursorRadius: cursorRadius, cursorOpacityAnimates: cursorOpacityAnimates, cursorColor: cursorColor, selectionHeightStyle: selectionHeightStyle, selectionWidthStyle: selectionWidthStyle, keyboardAppearance: keyboardAppearance, scrollPadding: scrollPadding, dragStartBehavior: dragStartBehavior, enableInteractiveSelection: enableInteractiveSelection, selectAllOnFocus: selectAllOnFocus, selectionControls: selectionControls, onTap: onTapRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onTapRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, scrollController: scrollController, scrollPhysics: scrollPhysics, autofillHints: autofillHints, contentInsertionConfiguration: contentInsertionConfiguration, clipBehavior: clipBehavior, restorationId: restorationId, scribbleEnabled: scribbleEnabled, stylusHandwritingEnabled: stylusHandwritingEnabled, enableIMEPersonalizedLearning: enableIMEPersonalizedLearning, enableInlinePrediction: enableInlinePrediction, spellCheckConfiguration: spellCheckConfiguration, magnifierConfiguration: magnifierConfiguration, decoration: decoration, contextMenuBuilder: contextMenuBuilder);
+          final contextMenuBuilder = (($flutter_122.BuildContext p0, $flutter_116.EditableTextState p1) { return D4.extractBridgedArg<$flutter_122.Widget>(D4.callInterpreterCallback(visitor!, contextMenuBuilderRaw, [p0, p1]), 'callback', visitor) as $flutter_122.Widget; }) as $flutter_122.Widget Function($flutter_122.BuildContext, $flutter_116.EditableTextState);
+          return $flutter_48.CupertinoTextField(key: key, controller: controller, focusNode: focusNode, undoController: undoController, padding: padding, placeholder: placeholder, placeholderStyle: placeholderStyle, prefix: prefix, prefixMode: prefixMode, suffix: suffix, suffixMode: suffixMode, crossAxisAlignment: crossAxisAlignment, clearButtonMode: clearButtonMode, clearButtonSemanticLabel: clearButtonSemanticLabel, keyboardType: keyboardType, textInputAction: textInputAction, textCapitalization: textCapitalization, style: style, strutStyle: strutStyle, textAlign: textAlign, textAlignVertical: textAlignVertical, textDirection: textDirection, readOnly: readOnly, showCursor: showCursor, autofocus: autofocus, obscuringCharacter: obscuringCharacter, obscureText: obscureText, autocorrect: autocorrect, smartDashesType: smartDashesType, smartQuotesType: smartQuotesType, enableSuggestions: enableSuggestions, maxLines: maxLines, minLines: minLines, expands: expands, maxLength: maxLength, maxLengthEnforcement: maxLengthEnforcement, onChanged: onChangedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onEditingComplete: onEditingCompleteRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onEditingCompleteRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onSubmitted: onSubmittedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onSubmittedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTapOutside: onTapOutsideRaw == null ? null : ($flutter_60.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onTapOutsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTapUpOutside: onTapUpOutsideRaw == null ? null : ($flutter_60.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onTapUpOutsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, inputFormatters: inputFormatters, enabled: enabled, cursorWidth: cursorWidth, cursorHeight: cursorHeight, cursorRadius: cursorRadius, cursorOpacityAnimates: cursorOpacityAnimates, cursorColor: cursorColor, selectionHeightStyle: selectionHeightStyle, selectionWidthStyle: selectionWidthStyle, keyboardAppearance: keyboardAppearance, scrollPadding: scrollPadding, dragStartBehavior: dragStartBehavior, enableInteractiveSelection: enableInteractiveSelection, selectAllOnFocus: selectAllOnFocus, selectionControls: selectionControls, onTap: onTapRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onTapRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, scrollController: scrollController, scrollPhysics: scrollPhysics, autofillHints: autofillHints, contentInsertionConfiguration: contentInsertionConfiguration, clipBehavior: clipBehavior, restorationId: restorationId, scribbleEnabled: scribbleEnabled, stylusHandwritingEnabled: stylusHandwritingEnabled, enableIMEPersonalizedLearning: enableIMEPersonalizedLearning, enableInlinePrediction: enableInlinePrediction, spellCheckConfiguration: spellCheckConfiguration, magnifierConfiguration: magnifierConfiguration, decoration: decoration, contextMenuBuilder: contextMenuBuilder);
         }
         if (named.containsKey('groupId') && named.containsKey('decoration') && named.containsKey('contextMenuBuilder')) {
           final groupId = D4.getRequiredNamedArg<Object>(named, 'groupId', 'CupertinoTextField');
-          final decoration = D4.getRequiredNamedArg<$flutter_72.BoxDecoration?>(named, 'decoration', 'CupertinoTextField');
+          final decoration = D4.getRequiredNamedArg<$flutter_71.BoxDecoration?>(named, 'decoration', 'CupertinoTextField');
           final contextMenuBuilderRaw = named['contextMenuBuilder'];
-          final contextMenuBuilder = (($flutter_122.BuildContext p0, $flutter_117.EditableTextState p1) { return D4.extractBridgedArg<$flutter_122.Widget>(D4.callInterpreterCallback(visitor!, contextMenuBuilderRaw, [p0, p1]), 'callback', visitor) as $flutter_122.Widget; }) as $flutter_122.Widget Function($flutter_122.BuildContext, $flutter_117.EditableTextState);
-          return $flutter_48.CupertinoTextField(key: key, controller: controller, focusNode: focusNode, undoController: undoController, padding: padding, placeholder: placeholder, placeholderStyle: placeholderStyle, prefix: prefix, prefixMode: prefixMode, suffix: suffix, suffixMode: suffixMode, crossAxisAlignment: crossAxisAlignment, clearButtonMode: clearButtonMode, clearButtonSemanticLabel: clearButtonSemanticLabel, keyboardType: keyboardType, textInputAction: textInputAction, textCapitalization: textCapitalization, style: style, strutStyle: strutStyle, textAlign: textAlign, textAlignVertical: textAlignVertical, textDirection: textDirection, readOnly: readOnly, showCursor: showCursor, autofocus: autofocus, obscuringCharacter: obscuringCharacter, obscureText: obscureText, autocorrect: autocorrect, smartDashesType: smartDashesType, smartQuotesType: smartQuotesType, enableSuggestions: enableSuggestions, maxLines: maxLines, minLines: minLines, expands: expands, maxLength: maxLength, maxLengthEnforcement: maxLengthEnforcement, onChanged: onChangedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onEditingComplete: onEditingCompleteRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onEditingCompleteRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onSubmitted: onSubmittedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onSubmittedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTapOutside: onTapOutsideRaw == null ? null : ($flutter_61.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onTapOutsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTapUpOutside: onTapUpOutsideRaw == null ? null : ($flutter_61.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onTapUpOutsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, inputFormatters: inputFormatters, enabled: enabled, cursorWidth: cursorWidth, cursorHeight: cursorHeight, cursorRadius: cursorRadius, cursorOpacityAnimates: cursorOpacityAnimates, cursorColor: cursorColor, selectionHeightStyle: selectionHeightStyle, selectionWidthStyle: selectionWidthStyle, keyboardAppearance: keyboardAppearance, scrollPadding: scrollPadding, dragStartBehavior: dragStartBehavior, enableInteractiveSelection: enableInteractiveSelection, selectAllOnFocus: selectAllOnFocus, selectionControls: selectionControls, onTap: onTapRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onTapRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, scrollController: scrollController, scrollPhysics: scrollPhysics, autofillHints: autofillHints, contentInsertionConfiguration: contentInsertionConfiguration, clipBehavior: clipBehavior, restorationId: restorationId, scribbleEnabled: scribbleEnabled, stylusHandwritingEnabled: stylusHandwritingEnabled, enableIMEPersonalizedLearning: enableIMEPersonalizedLearning, enableInlinePrediction: enableInlinePrediction, spellCheckConfiguration: spellCheckConfiguration, magnifierConfiguration: magnifierConfiguration, groupId: groupId, decoration: decoration, contextMenuBuilder: contextMenuBuilder);
+          final contextMenuBuilder = (($flutter_122.BuildContext p0, $flutter_116.EditableTextState p1) { return D4.extractBridgedArg<$flutter_122.Widget>(D4.callInterpreterCallback(visitor!, contextMenuBuilderRaw, [p0, p1]), 'callback', visitor) as $flutter_122.Widget; }) as $flutter_122.Widget Function($flutter_122.BuildContext, $flutter_116.EditableTextState);
+          return $flutter_48.CupertinoTextField(key: key, controller: controller, focusNode: focusNode, undoController: undoController, padding: padding, placeholder: placeholder, placeholderStyle: placeholderStyle, prefix: prefix, prefixMode: prefixMode, suffix: suffix, suffixMode: suffixMode, crossAxisAlignment: crossAxisAlignment, clearButtonMode: clearButtonMode, clearButtonSemanticLabel: clearButtonSemanticLabel, keyboardType: keyboardType, textInputAction: textInputAction, textCapitalization: textCapitalization, style: style, strutStyle: strutStyle, textAlign: textAlign, textAlignVertical: textAlignVertical, textDirection: textDirection, readOnly: readOnly, showCursor: showCursor, autofocus: autofocus, obscuringCharacter: obscuringCharacter, obscureText: obscureText, autocorrect: autocorrect, smartDashesType: smartDashesType, smartQuotesType: smartQuotesType, enableSuggestions: enableSuggestions, maxLines: maxLines, minLines: minLines, expands: expands, maxLength: maxLength, maxLengthEnforcement: maxLengthEnforcement, onChanged: onChangedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onEditingComplete: onEditingCompleteRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onEditingCompleteRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onSubmitted: onSubmittedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onSubmittedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTapOutside: onTapOutsideRaw == null ? null : ($flutter_60.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onTapOutsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTapUpOutside: onTapUpOutsideRaw == null ? null : ($flutter_60.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onTapUpOutsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, inputFormatters: inputFormatters, enabled: enabled, cursorWidth: cursorWidth, cursorHeight: cursorHeight, cursorRadius: cursorRadius, cursorOpacityAnimates: cursorOpacityAnimates, cursorColor: cursorColor, selectionHeightStyle: selectionHeightStyle, selectionWidthStyle: selectionWidthStyle, keyboardAppearance: keyboardAppearance, scrollPadding: scrollPadding, dragStartBehavior: dragStartBehavior, enableInteractiveSelection: enableInteractiveSelection, selectAllOnFocus: selectAllOnFocus, selectionControls: selectionControls, onTap: onTapRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onTapRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, scrollController: scrollController, scrollPhysics: scrollPhysics, autofillHints: autofillHints, contentInsertionConfiguration: contentInsertionConfiguration, clipBehavior: clipBehavior, restorationId: restorationId, scribbleEnabled: scribbleEnabled, stylusHandwritingEnabled: stylusHandwritingEnabled, enableIMEPersonalizedLearning: enableIMEPersonalizedLearning, enableInlinePrediction: enableInlinePrediction, spellCheckConfiguration: spellCheckConfiguration, magnifierConfiguration: magnifierConfiguration, groupId: groupId, decoration: decoration, contextMenuBuilder: contextMenuBuilder);
         }
         throw StateError('Unreachable: all named parameter combinations should be covered');
       },
       'borderless': (visitor, positional, named) {
-        final key = D4.getOptionalNamedArg<$flutter_59.Key?>(named, 'key');
-        final controller = D4.getOptionalNamedArg<$flutter_117.TextEditingController?>(named, 'controller');
+        final key = D4.getOptionalNamedArg<$flutter_58.Key?>(named, 'key');
+        final controller = D4.getOptionalNamedArg<$flutter_116.TextEditingController?>(named, 'controller');
         final focusNode = D4.getOptionalNamedArg<$flutter_119.FocusNode?>(named, 'focusNode');
         final undoController = D4.getOptionalNamedArg<$flutter_166.UndoHistoryController?>(named, 'undoController');
-        final decoration = D4.getOptionalNamedArg<$flutter_72.BoxDecoration?>(named, 'decoration');
-        final padding = D4.getNamedArgWithDefault<$flutter_74.EdgeInsetsGeometry>(named, 'padding', const $aux_flutter.EdgeInsets.all(7.0));
+        final decoration = D4.getOptionalNamedArg<$flutter_71.BoxDecoration?>(named, 'decoration');
+        final padding = D4.getNamedArgWithDefault<$flutter_73.EdgeInsetsGeometry>(named, 'padding', const $aux_flutter.EdgeInsets.all(7.0));
         final placeholder = D4.getOptionalNamedArg<String?>(named, 'placeholder');
         final prefix = D4.getOptionalNamedArg<$flutter_122.Widget?>(named, 'prefix');
         final prefixMode = D4.getNamedArgWithDefault<$flutter_48.OverlayVisibilityMode>(named, 'prefixMode', $flutter_48.OverlayVisibilityMode.always);
         final suffix = D4.getOptionalNamedArg<$flutter_122.Widget?>(named, 'suffix');
         final suffixMode = D4.getNamedArgWithDefault<$flutter_48.OverlayVisibilityMode>(named, 'suffixMode', $flutter_48.OverlayVisibilityMode.always);
-        final crossAxisAlignment = D4.getNamedArgWithDefault<$flutter_86.CrossAxisAlignment>(named, 'crossAxisAlignment', $flutter_86.CrossAxisAlignment.center);
+        final crossAxisAlignment = D4.getNamedArgWithDefault<$flutter_85.CrossAxisAlignment>(named, 'crossAxisAlignment', $flutter_85.CrossAxisAlignment.center);
         final clearButtonMode = D4.getNamedArgWithDefault<$flutter_48.OverlayVisibilityMode>(named, 'clearButtonMode', $flutter_48.OverlayVisibilityMode.never);
         final clearButtonSemanticLabel = D4.getOptionalNamedArg<String?>(named, 'clearButtonSemanticLabel');
-        final keyboardType = D4.getOptionalNamedArg<$flutter_97.TextInputType?>(named, 'keyboardType');
-        final textInputAction = D4.getOptionalNamedArg<$flutter_97.TextInputAction?>(named, 'textInputAction');
-        final textCapitalization = D4.getNamedArgWithDefault<$flutter_97.TextCapitalization>(named, 'textCapitalization', $flutter_97.TextCapitalization.none);
-        final style = D4.getOptionalNamedArg<$flutter_83.TextStyle?>(named, 'style');
-        final strutStyle = D4.getOptionalNamedArg<$flutter_79.StrutStyle?>(named, 'strutStyle');
+        final keyboardType = D4.getOptionalNamedArg<$flutter_96.TextInputType?>(named, 'keyboardType');
+        final textInputAction = D4.getOptionalNamedArg<$flutter_96.TextInputAction?>(named, 'textInputAction');
+        final textCapitalization = D4.getNamedArgWithDefault<$flutter_96.TextCapitalization>(named, 'textCapitalization', $flutter_96.TextCapitalization.none);
+        final style = D4.getOptionalNamedArg<$flutter_82.TextStyle?>(named, 'style');
+        final strutStyle = D4.getOptionalNamedArg<$flutter_78.StrutStyle?>(named, 'strutStyle');
         final textAlign = D4.getNamedArgWithDefault<TextAlign>(named, 'textAlign', $dart_ui.TextAlign.start);
-        final textAlignVertical = D4.getOptionalNamedArg<$flutter_67.TextAlignVertical?>(named, 'textAlignVertical');
+        final textAlignVertical = D4.getOptionalNamedArg<$flutter_66.TextAlignVertical?>(named, 'textAlignVertical');
         final textDirection = D4.getOptionalNamedArg<TextDirection?>(named, 'textDirection');
         final readOnly = D4.getNamedArgWithDefault<bool>(named, 'readOnly', false);
         final showCursor = D4.getOptionalNamedArg<bool?>(named, 'showCursor');
@@ -16911,20 +16946,20 @@ BridgedClass _createCupertinoTextFieldBridge() {
         final obscuringCharacter = D4.getNamedArgWithDefault<String>(named, 'obscuringCharacter', '•');
         final obscureText = D4.getNamedArgWithDefault<bool>(named, 'obscureText', false);
         final autocorrect = D4.getOptionalNamedArg<bool?>(named, 'autocorrect');
-        final smartDashesType = D4.getOptionalNamedArg<$flutter_97.SmartDashesType?>(named, 'smartDashesType');
-        final smartQuotesType = D4.getOptionalNamedArg<$flutter_97.SmartQuotesType?>(named, 'smartQuotesType');
+        final smartDashesType = D4.getOptionalNamedArg<$flutter_96.SmartDashesType?>(named, 'smartDashesType');
+        final smartQuotesType = D4.getOptionalNamedArg<$flutter_96.SmartQuotesType?>(named, 'smartQuotesType');
         final enableSuggestions = D4.getNamedArgWithDefault<bool>(named, 'enableSuggestions', true);
         final maxLines = D4.getNamedArgWithDefault<int?>(named, 'maxLines', 1);
         final minLines = D4.getOptionalNamedArg<int?>(named, 'minLines');
         final expands = D4.getNamedArgWithDefault<bool>(named, 'expands', false);
         final maxLength = D4.getOptionalNamedArg<int?>(named, 'maxLength');
-        final maxLengthEnforcement = D4.getOptionalNamedArg<$flutter_96.MaxLengthEnforcement?>(named, 'maxLengthEnforcement');
+        final maxLengthEnforcement = D4.getOptionalNamedArg<$flutter_95.MaxLengthEnforcement?>(named, 'maxLengthEnforcement');
         final onChangedRaw = named['onChanged'];
         final onEditingCompleteRaw = named['onEditingComplete'];
         final onSubmittedRaw = named['onSubmitted'];
         final onTapOutsideRaw = named['onTapOutside'];
         final onTapUpOutsideRaw = named['onTapUpOutside'];
-        final inputFormatters = D4.coerceListOrNull<$flutter_96.TextInputFormatter>(named['inputFormatters'], 'inputFormatters');
+        final inputFormatters = D4.coerceListOrNull<$flutter_95.TextInputFormatter>(named['inputFormatters'], 'inputFormatters');
         final enabled = D4.getNamedArgWithDefault<bool>(named, 'enabled', true);
         final cursorWidth = D4.getNamedArgWithDefault<double>(named, 'cursorWidth', 2.0);
         final cursorHeight = D4.getOptionalNamedArg<double?>(named, 'cursorHeight');
@@ -16934,8 +16969,8 @@ BridgedClass _createCupertinoTextFieldBridge() {
         final selectionHeightStyle = D4.getOptionalNamedArg<BoxHeightStyle?>(named, 'selectionHeightStyle');
         final selectionWidthStyle = D4.getOptionalNamedArg<BoxWidthStyle?>(named, 'selectionWidthStyle');
         final keyboardAppearance = D4.getOptionalNamedArg<Brightness?>(named, 'keyboardAppearance');
-        final scrollPadding = D4.getNamedArgWithDefault<$flutter_74.EdgeInsets>(named, 'scrollPadding', const $flutter_74.EdgeInsets.all(20.0));
-        final dragStartBehavior = D4.getNamedArgWithDefault<$flutter_64.DragStartBehavior>(named, 'dragStartBehavior', $flutter_64.DragStartBehavior.start);
+        final scrollPadding = D4.getNamedArgWithDefault<$flutter_73.EdgeInsets>(named, 'scrollPadding', const $flutter_73.EdgeInsets.all(20.0));
+        final dragStartBehavior = D4.getNamedArgWithDefault<$flutter_63.DragStartBehavior>(named, 'dragStartBehavior', $flutter_63.DragStartBehavior.start);
         final enableInteractiveSelection = D4.getOptionalNamedArg<bool?>(named, 'enableInteractiveSelection');
         final selectAllOnFocus = D4.getOptionalNamedArg<bool?>(named, 'selectAllOnFocus');
         final selectionControls = D4.getOptionalNamedArg<$flutter_163.TextSelectionControls?>(named, 'selectionControls');
@@ -16945,7 +16980,7 @@ BridgedClass _createCupertinoTextFieldBridge() {
         final autofillHints = named.containsKey('autofillHints') && named['autofillHints'] != null
             ? D4.coerceListOrNull<String>(named['autofillHints'], 'autofillHints')
             : const <String>[];
-        final contentInsertionConfiguration = D4.getOptionalNamedArg<$flutter_117.ContentInsertionConfiguration?>(named, 'contentInsertionConfiguration');
+        final contentInsertionConfiguration = D4.getOptionalNamedArg<$flutter_116.ContentInsertionConfiguration?>(named, 'contentInsertionConfiguration');
         final clipBehavior = D4.getNamedArgWithDefault<Clip>(named, 'clipBehavior', $dart_ui.Clip.hardEdge);
         final restorationId = D4.getOptionalNamedArg<String?>(named, 'restorationId');
         final scribbleEnabled = D4.getNamedArgWithDefault<bool>(named, 'scribbleEnabled', true);
@@ -16955,44 +16990,44 @@ BridgedClass _createCupertinoTextFieldBridge() {
         final spellCheckConfiguration = D4.getOptionalNamedArg<$flutter_160.SpellCheckConfiguration?>(named, 'spellCheckConfiguration');
         final magnifierConfiguration = D4.getOptionalNamedArg<$flutter_131.TextMagnifierConfiguration?>(named, 'magnifierConfiguration');
         if (!named.containsKey('groupId') && !named.containsKey('placeholderStyle') && !named.containsKey('contextMenuBuilder')) {
-          return $flutter_48.CupertinoTextField.borderless(key: key, controller: controller, focusNode: focusNode, undoController: undoController, decoration: decoration, padding: padding, placeholder: placeholder, prefix: prefix, prefixMode: prefixMode, suffix: suffix, suffixMode: suffixMode, crossAxisAlignment: crossAxisAlignment, clearButtonMode: clearButtonMode, clearButtonSemanticLabel: clearButtonSemanticLabel, keyboardType: keyboardType, textInputAction: textInputAction, textCapitalization: textCapitalization, style: style, strutStyle: strutStyle, textAlign: textAlign, textAlignVertical: textAlignVertical, textDirection: textDirection, readOnly: readOnly, showCursor: showCursor, autofocus: autofocus, obscuringCharacter: obscuringCharacter, obscureText: obscureText, autocorrect: autocorrect, smartDashesType: smartDashesType, smartQuotesType: smartQuotesType, enableSuggestions: enableSuggestions, maxLines: maxLines, minLines: minLines, expands: expands, maxLength: maxLength, maxLengthEnforcement: maxLengthEnforcement, onChanged: onChangedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onEditingComplete: onEditingCompleteRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onEditingCompleteRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onSubmitted: onSubmittedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onSubmittedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTapOutside: onTapOutsideRaw == null ? null : ($flutter_61.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onTapOutsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTapUpOutside: onTapUpOutsideRaw == null ? null : ($flutter_61.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onTapUpOutsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, inputFormatters: inputFormatters, enabled: enabled, cursorWidth: cursorWidth, cursorHeight: cursorHeight, cursorRadius: cursorRadius, cursorOpacityAnimates: cursorOpacityAnimates, cursorColor: cursorColor, selectionHeightStyle: selectionHeightStyle, selectionWidthStyle: selectionWidthStyle, keyboardAppearance: keyboardAppearance, scrollPadding: scrollPadding, dragStartBehavior: dragStartBehavior, enableInteractiveSelection: enableInteractiveSelection, selectAllOnFocus: selectAllOnFocus, selectionControls: selectionControls, onTap: onTapRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onTapRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, scrollController: scrollController, scrollPhysics: scrollPhysics, autofillHints: autofillHints, contentInsertionConfiguration: contentInsertionConfiguration, clipBehavior: clipBehavior, restorationId: restorationId, scribbleEnabled: scribbleEnabled, stylusHandwritingEnabled: stylusHandwritingEnabled, enableIMEPersonalizedLearning: enableIMEPersonalizedLearning, enableInlinePrediction: enableInlinePrediction, spellCheckConfiguration: spellCheckConfiguration, magnifierConfiguration: magnifierConfiguration);
+          return $flutter_48.CupertinoTextField.borderless(key: key, controller: controller, focusNode: focusNode, undoController: undoController, decoration: decoration, padding: padding, placeholder: placeholder, prefix: prefix, prefixMode: prefixMode, suffix: suffix, suffixMode: suffixMode, crossAxisAlignment: crossAxisAlignment, clearButtonMode: clearButtonMode, clearButtonSemanticLabel: clearButtonSemanticLabel, keyboardType: keyboardType, textInputAction: textInputAction, textCapitalization: textCapitalization, style: style, strutStyle: strutStyle, textAlign: textAlign, textAlignVertical: textAlignVertical, textDirection: textDirection, readOnly: readOnly, showCursor: showCursor, autofocus: autofocus, obscuringCharacter: obscuringCharacter, obscureText: obscureText, autocorrect: autocorrect, smartDashesType: smartDashesType, smartQuotesType: smartQuotesType, enableSuggestions: enableSuggestions, maxLines: maxLines, minLines: minLines, expands: expands, maxLength: maxLength, maxLengthEnforcement: maxLengthEnforcement, onChanged: onChangedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onEditingComplete: onEditingCompleteRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onEditingCompleteRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onSubmitted: onSubmittedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onSubmittedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTapOutside: onTapOutsideRaw == null ? null : ($flutter_60.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onTapOutsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTapUpOutside: onTapUpOutsideRaw == null ? null : ($flutter_60.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onTapUpOutsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, inputFormatters: inputFormatters, enabled: enabled, cursorWidth: cursorWidth, cursorHeight: cursorHeight, cursorRadius: cursorRadius, cursorOpacityAnimates: cursorOpacityAnimates, cursorColor: cursorColor, selectionHeightStyle: selectionHeightStyle, selectionWidthStyle: selectionWidthStyle, keyboardAppearance: keyboardAppearance, scrollPadding: scrollPadding, dragStartBehavior: dragStartBehavior, enableInteractiveSelection: enableInteractiveSelection, selectAllOnFocus: selectAllOnFocus, selectionControls: selectionControls, onTap: onTapRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onTapRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, scrollController: scrollController, scrollPhysics: scrollPhysics, autofillHints: autofillHints, contentInsertionConfiguration: contentInsertionConfiguration, clipBehavior: clipBehavior, restorationId: restorationId, scribbleEnabled: scribbleEnabled, stylusHandwritingEnabled: stylusHandwritingEnabled, enableIMEPersonalizedLearning: enableIMEPersonalizedLearning, enableInlinePrediction: enableInlinePrediction, spellCheckConfiguration: spellCheckConfiguration, magnifierConfiguration: magnifierConfiguration);
         }
         if (named.containsKey('groupId') && !named.containsKey('placeholderStyle') && !named.containsKey('contextMenuBuilder')) {
           final groupId = D4.getRequiredNamedArg<Object>(named, 'groupId', 'CupertinoTextField');
-          return $flutter_48.CupertinoTextField.borderless(key: key, controller: controller, focusNode: focusNode, undoController: undoController, decoration: decoration, padding: padding, placeholder: placeholder, prefix: prefix, prefixMode: prefixMode, suffix: suffix, suffixMode: suffixMode, crossAxisAlignment: crossAxisAlignment, clearButtonMode: clearButtonMode, clearButtonSemanticLabel: clearButtonSemanticLabel, keyboardType: keyboardType, textInputAction: textInputAction, textCapitalization: textCapitalization, style: style, strutStyle: strutStyle, textAlign: textAlign, textAlignVertical: textAlignVertical, textDirection: textDirection, readOnly: readOnly, showCursor: showCursor, autofocus: autofocus, obscuringCharacter: obscuringCharacter, obscureText: obscureText, autocorrect: autocorrect, smartDashesType: smartDashesType, smartQuotesType: smartQuotesType, enableSuggestions: enableSuggestions, maxLines: maxLines, minLines: minLines, expands: expands, maxLength: maxLength, maxLengthEnforcement: maxLengthEnforcement, onChanged: onChangedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onEditingComplete: onEditingCompleteRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onEditingCompleteRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onSubmitted: onSubmittedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onSubmittedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTapOutside: onTapOutsideRaw == null ? null : ($flutter_61.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onTapOutsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTapUpOutside: onTapUpOutsideRaw == null ? null : ($flutter_61.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onTapUpOutsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, inputFormatters: inputFormatters, enabled: enabled, cursorWidth: cursorWidth, cursorHeight: cursorHeight, cursorRadius: cursorRadius, cursorOpacityAnimates: cursorOpacityAnimates, cursorColor: cursorColor, selectionHeightStyle: selectionHeightStyle, selectionWidthStyle: selectionWidthStyle, keyboardAppearance: keyboardAppearance, scrollPadding: scrollPadding, dragStartBehavior: dragStartBehavior, enableInteractiveSelection: enableInteractiveSelection, selectAllOnFocus: selectAllOnFocus, selectionControls: selectionControls, onTap: onTapRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onTapRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, scrollController: scrollController, scrollPhysics: scrollPhysics, autofillHints: autofillHints, contentInsertionConfiguration: contentInsertionConfiguration, clipBehavior: clipBehavior, restorationId: restorationId, scribbleEnabled: scribbleEnabled, stylusHandwritingEnabled: stylusHandwritingEnabled, enableIMEPersonalizedLearning: enableIMEPersonalizedLearning, enableInlinePrediction: enableInlinePrediction, spellCheckConfiguration: spellCheckConfiguration, magnifierConfiguration: magnifierConfiguration, groupId: groupId);
+          return $flutter_48.CupertinoTextField.borderless(key: key, controller: controller, focusNode: focusNode, undoController: undoController, decoration: decoration, padding: padding, placeholder: placeholder, prefix: prefix, prefixMode: prefixMode, suffix: suffix, suffixMode: suffixMode, crossAxisAlignment: crossAxisAlignment, clearButtonMode: clearButtonMode, clearButtonSemanticLabel: clearButtonSemanticLabel, keyboardType: keyboardType, textInputAction: textInputAction, textCapitalization: textCapitalization, style: style, strutStyle: strutStyle, textAlign: textAlign, textAlignVertical: textAlignVertical, textDirection: textDirection, readOnly: readOnly, showCursor: showCursor, autofocus: autofocus, obscuringCharacter: obscuringCharacter, obscureText: obscureText, autocorrect: autocorrect, smartDashesType: smartDashesType, smartQuotesType: smartQuotesType, enableSuggestions: enableSuggestions, maxLines: maxLines, minLines: minLines, expands: expands, maxLength: maxLength, maxLengthEnforcement: maxLengthEnforcement, onChanged: onChangedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onEditingComplete: onEditingCompleteRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onEditingCompleteRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onSubmitted: onSubmittedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onSubmittedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTapOutside: onTapOutsideRaw == null ? null : ($flutter_60.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onTapOutsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTapUpOutside: onTapUpOutsideRaw == null ? null : ($flutter_60.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onTapUpOutsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, inputFormatters: inputFormatters, enabled: enabled, cursorWidth: cursorWidth, cursorHeight: cursorHeight, cursorRadius: cursorRadius, cursorOpacityAnimates: cursorOpacityAnimates, cursorColor: cursorColor, selectionHeightStyle: selectionHeightStyle, selectionWidthStyle: selectionWidthStyle, keyboardAppearance: keyboardAppearance, scrollPadding: scrollPadding, dragStartBehavior: dragStartBehavior, enableInteractiveSelection: enableInteractiveSelection, selectAllOnFocus: selectAllOnFocus, selectionControls: selectionControls, onTap: onTapRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onTapRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, scrollController: scrollController, scrollPhysics: scrollPhysics, autofillHints: autofillHints, contentInsertionConfiguration: contentInsertionConfiguration, clipBehavior: clipBehavior, restorationId: restorationId, scribbleEnabled: scribbleEnabled, stylusHandwritingEnabled: stylusHandwritingEnabled, enableIMEPersonalizedLearning: enableIMEPersonalizedLearning, enableInlinePrediction: enableInlinePrediction, spellCheckConfiguration: spellCheckConfiguration, magnifierConfiguration: magnifierConfiguration, groupId: groupId);
         }
         if (!named.containsKey('groupId') && named.containsKey('placeholderStyle') && !named.containsKey('contextMenuBuilder')) {
-          final placeholderStyle = D4.getRequiredNamedArg<$flutter_83.TextStyle?>(named, 'placeholderStyle', 'CupertinoTextField');
-          return $flutter_48.CupertinoTextField.borderless(key: key, controller: controller, focusNode: focusNode, undoController: undoController, decoration: decoration, padding: padding, placeholder: placeholder, prefix: prefix, prefixMode: prefixMode, suffix: suffix, suffixMode: suffixMode, crossAxisAlignment: crossAxisAlignment, clearButtonMode: clearButtonMode, clearButtonSemanticLabel: clearButtonSemanticLabel, keyboardType: keyboardType, textInputAction: textInputAction, textCapitalization: textCapitalization, style: style, strutStyle: strutStyle, textAlign: textAlign, textAlignVertical: textAlignVertical, textDirection: textDirection, readOnly: readOnly, showCursor: showCursor, autofocus: autofocus, obscuringCharacter: obscuringCharacter, obscureText: obscureText, autocorrect: autocorrect, smartDashesType: smartDashesType, smartQuotesType: smartQuotesType, enableSuggestions: enableSuggestions, maxLines: maxLines, minLines: minLines, expands: expands, maxLength: maxLength, maxLengthEnforcement: maxLengthEnforcement, onChanged: onChangedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onEditingComplete: onEditingCompleteRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onEditingCompleteRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onSubmitted: onSubmittedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onSubmittedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTapOutside: onTapOutsideRaw == null ? null : ($flutter_61.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onTapOutsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTapUpOutside: onTapUpOutsideRaw == null ? null : ($flutter_61.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onTapUpOutsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, inputFormatters: inputFormatters, enabled: enabled, cursorWidth: cursorWidth, cursorHeight: cursorHeight, cursorRadius: cursorRadius, cursorOpacityAnimates: cursorOpacityAnimates, cursorColor: cursorColor, selectionHeightStyle: selectionHeightStyle, selectionWidthStyle: selectionWidthStyle, keyboardAppearance: keyboardAppearance, scrollPadding: scrollPadding, dragStartBehavior: dragStartBehavior, enableInteractiveSelection: enableInteractiveSelection, selectAllOnFocus: selectAllOnFocus, selectionControls: selectionControls, onTap: onTapRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onTapRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, scrollController: scrollController, scrollPhysics: scrollPhysics, autofillHints: autofillHints, contentInsertionConfiguration: contentInsertionConfiguration, clipBehavior: clipBehavior, restorationId: restorationId, scribbleEnabled: scribbleEnabled, stylusHandwritingEnabled: stylusHandwritingEnabled, enableIMEPersonalizedLearning: enableIMEPersonalizedLearning, enableInlinePrediction: enableInlinePrediction, spellCheckConfiguration: spellCheckConfiguration, magnifierConfiguration: magnifierConfiguration, placeholderStyle: placeholderStyle);
+          final placeholderStyle = D4.getRequiredNamedArg<$flutter_82.TextStyle?>(named, 'placeholderStyle', 'CupertinoTextField');
+          return $flutter_48.CupertinoTextField.borderless(key: key, controller: controller, focusNode: focusNode, undoController: undoController, decoration: decoration, padding: padding, placeholder: placeholder, prefix: prefix, prefixMode: prefixMode, suffix: suffix, suffixMode: suffixMode, crossAxisAlignment: crossAxisAlignment, clearButtonMode: clearButtonMode, clearButtonSemanticLabel: clearButtonSemanticLabel, keyboardType: keyboardType, textInputAction: textInputAction, textCapitalization: textCapitalization, style: style, strutStyle: strutStyle, textAlign: textAlign, textAlignVertical: textAlignVertical, textDirection: textDirection, readOnly: readOnly, showCursor: showCursor, autofocus: autofocus, obscuringCharacter: obscuringCharacter, obscureText: obscureText, autocorrect: autocorrect, smartDashesType: smartDashesType, smartQuotesType: smartQuotesType, enableSuggestions: enableSuggestions, maxLines: maxLines, minLines: minLines, expands: expands, maxLength: maxLength, maxLengthEnforcement: maxLengthEnforcement, onChanged: onChangedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onEditingComplete: onEditingCompleteRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onEditingCompleteRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onSubmitted: onSubmittedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onSubmittedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTapOutside: onTapOutsideRaw == null ? null : ($flutter_60.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onTapOutsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTapUpOutside: onTapUpOutsideRaw == null ? null : ($flutter_60.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onTapUpOutsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, inputFormatters: inputFormatters, enabled: enabled, cursorWidth: cursorWidth, cursorHeight: cursorHeight, cursorRadius: cursorRadius, cursorOpacityAnimates: cursorOpacityAnimates, cursorColor: cursorColor, selectionHeightStyle: selectionHeightStyle, selectionWidthStyle: selectionWidthStyle, keyboardAppearance: keyboardAppearance, scrollPadding: scrollPadding, dragStartBehavior: dragStartBehavior, enableInteractiveSelection: enableInteractiveSelection, selectAllOnFocus: selectAllOnFocus, selectionControls: selectionControls, onTap: onTapRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onTapRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, scrollController: scrollController, scrollPhysics: scrollPhysics, autofillHints: autofillHints, contentInsertionConfiguration: contentInsertionConfiguration, clipBehavior: clipBehavior, restorationId: restorationId, scribbleEnabled: scribbleEnabled, stylusHandwritingEnabled: stylusHandwritingEnabled, enableIMEPersonalizedLearning: enableIMEPersonalizedLearning, enableInlinePrediction: enableInlinePrediction, spellCheckConfiguration: spellCheckConfiguration, magnifierConfiguration: magnifierConfiguration, placeholderStyle: placeholderStyle);
         }
         if (named.containsKey('groupId') && named.containsKey('placeholderStyle') && !named.containsKey('contextMenuBuilder')) {
           final groupId = D4.getRequiredNamedArg<Object>(named, 'groupId', 'CupertinoTextField');
-          final placeholderStyle = D4.getRequiredNamedArg<$flutter_83.TextStyle?>(named, 'placeholderStyle', 'CupertinoTextField');
-          return $flutter_48.CupertinoTextField.borderless(key: key, controller: controller, focusNode: focusNode, undoController: undoController, decoration: decoration, padding: padding, placeholder: placeholder, prefix: prefix, prefixMode: prefixMode, suffix: suffix, suffixMode: suffixMode, crossAxisAlignment: crossAxisAlignment, clearButtonMode: clearButtonMode, clearButtonSemanticLabel: clearButtonSemanticLabel, keyboardType: keyboardType, textInputAction: textInputAction, textCapitalization: textCapitalization, style: style, strutStyle: strutStyle, textAlign: textAlign, textAlignVertical: textAlignVertical, textDirection: textDirection, readOnly: readOnly, showCursor: showCursor, autofocus: autofocus, obscuringCharacter: obscuringCharacter, obscureText: obscureText, autocorrect: autocorrect, smartDashesType: smartDashesType, smartQuotesType: smartQuotesType, enableSuggestions: enableSuggestions, maxLines: maxLines, minLines: minLines, expands: expands, maxLength: maxLength, maxLengthEnforcement: maxLengthEnforcement, onChanged: onChangedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onEditingComplete: onEditingCompleteRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onEditingCompleteRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onSubmitted: onSubmittedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onSubmittedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTapOutside: onTapOutsideRaw == null ? null : ($flutter_61.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onTapOutsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTapUpOutside: onTapUpOutsideRaw == null ? null : ($flutter_61.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onTapUpOutsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, inputFormatters: inputFormatters, enabled: enabled, cursorWidth: cursorWidth, cursorHeight: cursorHeight, cursorRadius: cursorRadius, cursorOpacityAnimates: cursorOpacityAnimates, cursorColor: cursorColor, selectionHeightStyle: selectionHeightStyle, selectionWidthStyle: selectionWidthStyle, keyboardAppearance: keyboardAppearance, scrollPadding: scrollPadding, dragStartBehavior: dragStartBehavior, enableInteractiveSelection: enableInteractiveSelection, selectAllOnFocus: selectAllOnFocus, selectionControls: selectionControls, onTap: onTapRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onTapRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, scrollController: scrollController, scrollPhysics: scrollPhysics, autofillHints: autofillHints, contentInsertionConfiguration: contentInsertionConfiguration, clipBehavior: clipBehavior, restorationId: restorationId, scribbleEnabled: scribbleEnabled, stylusHandwritingEnabled: stylusHandwritingEnabled, enableIMEPersonalizedLearning: enableIMEPersonalizedLearning, enableInlinePrediction: enableInlinePrediction, spellCheckConfiguration: spellCheckConfiguration, magnifierConfiguration: magnifierConfiguration, groupId: groupId, placeholderStyle: placeholderStyle);
+          final placeholderStyle = D4.getRequiredNamedArg<$flutter_82.TextStyle?>(named, 'placeholderStyle', 'CupertinoTextField');
+          return $flutter_48.CupertinoTextField.borderless(key: key, controller: controller, focusNode: focusNode, undoController: undoController, decoration: decoration, padding: padding, placeholder: placeholder, prefix: prefix, prefixMode: prefixMode, suffix: suffix, suffixMode: suffixMode, crossAxisAlignment: crossAxisAlignment, clearButtonMode: clearButtonMode, clearButtonSemanticLabel: clearButtonSemanticLabel, keyboardType: keyboardType, textInputAction: textInputAction, textCapitalization: textCapitalization, style: style, strutStyle: strutStyle, textAlign: textAlign, textAlignVertical: textAlignVertical, textDirection: textDirection, readOnly: readOnly, showCursor: showCursor, autofocus: autofocus, obscuringCharacter: obscuringCharacter, obscureText: obscureText, autocorrect: autocorrect, smartDashesType: smartDashesType, smartQuotesType: smartQuotesType, enableSuggestions: enableSuggestions, maxLines: maxLines, minLines: minLines, expands: expands, maxLength: maxLength, maxLengthEnforcement: maxLengthEnforcement, onChanged: onChangedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onEditingComplete: onEditingCompleteRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onEditingCompleteRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onSubmitted: onSubmittedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onSubmittedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTapOutside: onTapOutsideRaw == null ? null : ($flutter_60.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onTapOutsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTapUpOutside: onTapUpOutsideRaw == null ? null : ($flutter_60.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onTapUpOutsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, inputFormatters: inputFormatters, enabled: enabled, cursorWidth: cursorWidth, cursorHeight: cursorHeight, cursorRadius: cursorRadius, cursorOpacityAnimates: cursorOpacityAnimates, cursorColor: cursorColor, selectionHeightStyle: selectionHeightStyle, selectionWidthStyle: selectionWidthStyle, keyboardAppearance: keyboardAppearance, scrollPadding: scrollPadding, dragStartBehavior: dragStartBehavior, enableInteractiveSelection: enableInteractiveSelection, selectAllOnFocus: selectAllOnFocus, selectionControls: selectionControls, onTap: onTapRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onTapRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, scrollController: scrollController, scrollPhysics: scrollPhysics, autofillHints: autofillHints, contentInsertionConfiguration: contentInsertionConfiguration, clipBehavior: clipBehavior, restorationId: restorationId, scribbleEnabled: scribbleEnabled, stylusHandwritingEnabled: stylusHandwritingEnabled, enableIMEPersonalizedLearning: enableIMEPersonalizedLearning, enableInlinePrediction: enableInlinePrediction, spellCheckConfiguration: spellCheckConfiguration, magnifierConfiguration: magnifierConfiguration, groupId: groupId, placeholderStyle: placeholderStyle);
         }
         if (!named.containsKey('groupId') && !named.containsKey('placeholderStyle') && named.containsKey('contextMenuBuilder')) {
           final contextMenuBuilderRaw = named['contextMenuBuilder'];
-          final contextMenuBuilder = (($flutter_122.BuildContext p0, $flutter_117.EditableTextState p1) { return D4.extractBridgedArg<$flutter_122.Widget>(D4.callInterpreterCallback(visitor!, contextMenuBuilderRaw, [p0, p1]), 'callback', visitor) as $flutter_122.Widget; }) as $flutter_122.Widget Function($flutter_122.BuildContext, $flutter_117.EditableTextState);
-          return $flutter_48.CupertinoTextField.borderless(key: key, controller: controller, focusNode: focusNode, undoController: undoController, decoration: decoration, padding: padding, placeholder: placeholder, prefix: prefix, prefixMode: prefixMode, suffix: suffix, suffixMode: suffixMode, crossAxisAlignment: crossAxisAlignment, clearButtonMode: clearButtonMode, clearButtonSemanticLabel: clearButtonSemanticLabel, keyboardType: keyboardType, textInputAction: textInputAction, textCapitalization: textCapitalization, style: style, strutStyle: strutStyle, textAlign: textAlign, textAlignVertical: textAlignVertical, textDirection: textDirection, readOnly: readOnly, showCursor: showCursor, autofocus: autofocus, obscuringCharacter: obscuringCharacter, obscureText: obscureText, autocorrect: autocorrect, smartDashesType: smartDashesType, smartQuotesType: smartQuotesType, enableSuggestions: enableSuggestions, maxLines: maxLines, minLines: minLines, expands: expands, maxLength: maxLength, maxLengthEnforcement: maxLengthEnforcement, onChanged: onChangedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onEditingComplete: onEditingCompleteRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onEditingCompleteRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onSubmitted: onSubmittedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onSubmittedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTapOutside: onTapOutsideRaw == null ? null : ($flutter_61.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onTapOutsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTapUpOutside: onTapUpOutsideRaw == null ? null : ($flutter_61.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onTapUpOutsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, inputFormatters: inputFormatters, enabled: enabled, cursorWidth: cursorWidth, cursorHeight: cursorHeight, cursorRadius: cursorRadius, cursorOpacityAnimates: cursorOpacityAnimates, cursorColor: cursorColor, selectionHeightStyle: selectionHeightStyle, selectionWidthStyle: selectionWidthStyle, keyboardAppearance: keyboardAppearance, scrollPadding: scrollPadding, dragStartBehavior: dragStartBehavior, enableInteractiveSelection: enableInteractiveSelection, selectAllOnFocus: selectAllOnFocus, selectionControls: selectionControls, onTap: onTapRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onTapRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, scrollController: scrollController, scrollPhysics: scrollPhysics, autofillHints: autofillHints, contentInsertionConfiguration: contentInsertionConfiguration, clipBehavior: clipBehavior, restorationId: restorationId, scribbleEnabled: scribbleEnabled, stylusHandwritingEnabled: stylusHandwritingEnabled, enableIMEPersonalizedLearning: enableIMEPersonalizedLearning, enableInlinePrediction: enableInlinePrediction, spellCheckConfiguration: spellCheckConfiguration, magnifierConfiguration: magnifierConfiguration, contextMenuBuilder: contextMenuBuilder);
+          final contextMenuBuilder = (($flutter_122.BuildContext p0, $flutter_116.EditableTextState p1) { return D4.extractBridgedArg<$flutter_122.Widget>(D4.callInterpreterCallback(visitor!, contextMenuBuilderRaw, [p0, p1]), 'callback', visitor) as $flutter_122.Widget; }) as $flutter_122.Widget Function($flutter_122.BuildContext, $flutter_116.EditableTextState);
+          return $flutter_48.CupertinoTextField.borderless(key: key, controller: controller, focusNode: focusNode, undoController: undoController, decoration: decoration, padding: padding, placeholder: placeholder, prefix: prefix, prefixMode: prefixMode, suffix: suffix, suffixMode: suffixMode, crossAxisAlignment: crossAxisAlignment, clearButtonMode: clearButtonMode, clearButtonSemanticLabel: clearButtonSemanticLabel, keyboardType: keyboardType, textInputAction: textInputAction, textCapitalization: textCapitalization, style: style, strutStyle: strutStyle, textAlign: textAlign, textAlignVertical: textAlignVertical, textDirection: textDirection, readOnly: readOnly, showCursor: showCursor, autofocus: autofocus, obscuringCharacter: obscuringCharacter, obscureText: obscureText, autocorrect: autocorrect, smartDashesType: smartDashesType, smartQuotesType: smartQuotesType, enableSuggestions: enableSuggestions, maxLines: maxLines, minLines: minLines, expands: expands, maxLength: maxLength, maxLengthEnforcement: maxLengthEnforcement, onChanged: onChangedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onEditingComplete: onEditingCompleteRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onEditingCompleteRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onSubmitted: onSubmittedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onSubmittedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTapOutside: onTapOutsideRaw == null ? null : ($flutter_60.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onTapOutsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTapUpOutside: onTapUpOutsideRaw == null ? null : ($flutter_60.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onTapUpOutsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, inputFormatters: inputFormatters, enabled: enabled, cursorWidth: cursorWidth, cursorHeight: cursorHeight, cursorRadius: cursorRadius, cursorOpacityAnimates: cursorOpacityAnimates, cursorColor: cursorColor, selectionHeightStyle: selectionHeightStyle, selectionWidthStyle: selectionWidthStyle, keyboardAppearance: keyboardAppearance, scrollPadding: scrollPadding, dragStartBehavior: dragStartBehavior, enableInteractiveSelection: enableInteractiveSelection, selectAllOnFocus: selectAllOnFocus, selectionControls: selectionControls, onTap: onTapRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onTapRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, scrollController: scrollController, scrollPhysics: scrollPhysics, autofillHints: autofillHints, contentInsertionConfiguration: contentInsertionConfiguration, clipBehavior: clipBehavior, restorationId: restorationId, scribbleEnabled: scribbleEnabled, stylusHandwritingEnabled: stylusHandwritingEnabled, enableIMEPersonalizedLearning: enableIMEPersonalizedLearning, enableInlinePrediction: enableInlinePrediction, spellCheckConfiguration: spellCheckConfiguration, magnifierConfiguration: magnifierConfiguration, contextMenuBuilder: contextMenuBuilder);
         }
         if (named.containsKey('groupId') && !named.containsKey('placeholderStyle') && named.containsKey('contextMenuBuilder')) {
           final groupId = D4.getRequiredNamedArg<Object>(named, 'groupId', 'CupertinoTextField');
           final contextMenuBuilderRaw = named['contextMenuBuilder'];
-          final contextMenuBuilder = (($flutter_122.BuildContext p0, $flutter_117.EditableTextState p1) { return D4.extractBridgedArg<$flutter_122.Widget>(D4.callInterpreterCallback(visitor!, contextMenuBuilderRaw, [p0, p1]), 'callback', visitor) as $flutter_122.Widget; }) as $flutter_122.Widget Function($flutter_122.BuildContext, $flutter_117.EditableTextState);
-          return $flutter_48.CupertinoTextField.borderless(key: key, controller: controller, focusNode: focusNode, undoController: undoController, decoration: decoration, padding: padding, placeholder: placeholder, prefix: prefix, prefixMode: prefixMode, suffix: suffix, suffixMode: suffixMode, crossAxisAlignment: crossAxisAlignment, clearButtonMode: clearButtonMode, clearButtonSemanticLabel: clearButtonSemanticLabel, keyboardType: keyboardType, textInputAction: textInputAction, textCapitalization: textCapitalization, style: style, strutStyle: strutStyle, textAlign: textAlign, textAlignVertical: textAlignVertical, textDirection: textDirection, readOnly: readOnly, showCursor: showCursor, autofocus: autofocus, obscuringCharacter: obscuringCharacter, obscureText: obscureText, autocorrect: autocorrect, smartDashesType: smartDashesType, smartQuotesType: smartQuotesType, enableSuggestions: enableSuggestions, maxLines: maxLines, minLines: minLines, expands: expands, maxLength: maxLength, maxLengthEnforcement: maxLengthEnforcement, onChanged: onChangedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onEditingComplete: onEditingCompleteRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onEditingCompleteRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onSubmitted: onSubmittedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onSubmittedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTapOutside: onTapOutsideRaw == null ? null : ($flutter_61.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onTapOutsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTapUpOutside: onTapUpOutsideRaw == null ? null : ($flutter_61.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onTapUpOutsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, inputFormatters: inputFormatters, enabled: enabled, cursorWidth: cursorWidth, cursorHeight: cursorHeight, cursorRadius: cursorRadius, cursorOpacityAnimates: cursorOpacityAnimates, cursorColor: cursorColor, selectionHeightStyle: selectionHeightStyle, selectionWidthStyle: selectionWidthStyle, keyboardAppearance: keyboardAppearance, scrollPadding: scrollPadding, dragStartBehavior: dragStartBehavior, enableInteractiveSelection: enableInteractiveSelection, selectAllOnFocus: selectAllOnFocus, selectionControls: selectionControls, onTap: onTapRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onTapRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, scrollController: scrollController, scrollPhysics: scrollPhysics, autofillHints: autofillHints, contentInsertionConfiguration: contentInsertionConfiguration, clipBehavior: clipBehavior, restorationId: restorationId, scribbleEnabled: scribbleEnabled, stylusHandwritingEnabled: stylusHandwritingEnabled, enableIMEPersonalizedLearning: enableIMEPersonalizedLearning, enableInlinePrediction: enableInlinePrediction, spellCheckConfiguration: spellCheckConfiguration, magnifierConfiguration: magnifierConfiguration, groupId: groupId, contextMenuBuilder: contextMenuBuilder);
+          final contextMenuBuilder = (($flutter_122.BuildContext p0, $flutter_116.EditableTextState p1) { return D4.extractBridgedArg<$flutter_122.Widget>(D4.callInterpreterCallback(visitor!, contextMenuBuilderRaw, [p0, p1]), 'callback', visitor) as $flutter_122.Widget; }) as $flutter_122.Widget Function($flutter_122.BuildContext, $flutter_116.EditableTextState);
+          return $flutter_48.CupertinoTextField.borderless(key: key, controller: controller, focusNode: focusNode, undoController: undoController, decoration: decoration, padding: padding, placeholder: placeholder, prefix: prefix, prefixMode: prefixMode, suffix: suffix, suffixMode: suffixMode, crossAxisAlignment: crossAxisAlignment, clearButtonMode: clearButtonMode, clearButtonSemanticLabel: clearButtonSemanticLabel, keyboardType: keyboardType, textInputAction: textInputAction, textCapitalization: textCapitalization, style: style, strutStyle: strutStyle, textAlign: textAlign, textAlignVertical: textAlignVertical, textDirection: textDirection, readOnly: readOnly, showCursor: showCursor, autofocus: autofocus, obscuringCharacter: obscuringCharacter, obscureText: obscureText, autocorrect: autocorrect, smartDashesType: smartDashesType, smartQuotesType: smartQuotesType, enableSuggestions: enableSuggestions, maxLines: maxLines, minLines: minLines, expands: expands, maxLength: maxLength, maxLengthEnforcement: maxLengthEnforcement, onChanged: onChangedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onEditingComplete: onEditingCompleteRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onEditingCompleteRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onSubmitted: onSubmittedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onSubmittedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTapOutside: onTapOutsideRaw == null ? null : ($flutter_60.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onTapOutsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTapUpOutside: onTapUpOutsideRaw == null ? null : ($flutter_60.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onTapUpOutsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, inputFormatters: inputFormatters, enabled: enabled, cursorWidth: cursorWidth, cursorHeight: cursorHeight, cursorRadius: cursorRadius, cursorOpacityAnimates: cursorOpacityAnimates, cursorColor: cursorColor, selectionHeightStyle: selectionHeightStyle, selectionWidthStyle: selectionWidthStyle, keyboardAppearance: keyboardAppearance, scrollPadding: scrollPadding, dragStartBehavior: dragStartBehavior, enableInteractiveSelection: enableInteractiveSelection, selectAllOnFocus: selectAllOnFocus, selectionControls: selectionControls, onTap: onTapRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onTapRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, scrollController: scrollController, scrollPhysics: scrollPhysics, autofillHints: autofillHints, contentInsertionConfiguration: contentInsertionConfiguration, clipBehavior: clipBehavior, restorationId: restorationId, scribbleEnabled: scribbleEnabled, stylusHandwritingEnabled: stylusHandwritingEnabled, enableIMEPersonalizedLearning: enableIMEPersonalizedLearning, enableInlinePrediction: enableInlinePrediction, spellCheckConfiguration: spellCheckConfiguration, magnifierConfiguration: magnifierConfiguration, groupId: groupId, contextMenuBuilder: contextMenuBuilder);
         }
         if (!named.containsKey('groupId') && named.containsKey('placeholderStyle') && named.containsKey('contextMenuBuilder')) {
-          final placeholderStyle = D4.getRequiredNamedArg<$flutter_83.TextStyle?>(named, 'placeholderStyle', 'CupertinoTextField');
+          final placeholderStyle = D4.getRequiredNamedArg<$flutter_82.TextStyle?>(named, 'placeholderStyle', 'CupertinoTextField');
           final contextMenuBuilderRaw = named['contextMenuBuilder'];
-          final contextMenuBuilder = (($flutter_122.BuildContext p0, $flutter_117.EditableTextState p1) { return D4.extractBridgedArg<$flutter_122.Widget>(D4.callInterpreterCallback(visitor!, contextMenuBuilderRaw, [p0, p1]), 'callback', visitor) as $flutter_122.Widget; }) as $flutter_122.Widget Function($flutter_122.BuildContext, $flutter_117.EditableTextState);
-          return $flutter_48.CupertinoTextField.borderless(key: key, controller: controller, focusNode: focusNode, undoController: undoController, decoration: decoration, padding: padding, placeholder: placeholder, prefix: prefix, prefixMode: prefixMode, suffix: suffix, suffixMode: suffixMode, crossAxisAlignment: crossAxisAlignment, clearButtonMode: clearButtonMode, clearButtonSemanticLabel: clearButtonSemanticLabel, keyboardType: keyboardType, textInputAction: textInputAction, textCapitalization: textCapitalization, style: style, strutStyle: strutStyle, textAlign: textAlign, textAlignVertical: textAlignVertical, textDirection: textDirection, readOnly: readOnly, showCursor: showCursor, autofocus: autofocus, obscuringCharacter: obscuringCharacter, obscureText: obscureText, autocorrect: autocorrect, smartDashesType: smartDashesType, smartQuotesType: smartQuotesType, enableSuggestions: enableSuggestions, maxLines: maxLines, minLines: minLines, expands: expands, maxLength: maxLength, maxLengthEnforcement: maxLengthEnforcement, onChanged: onChangedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onEditingComplete: onEditingCompleteRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onEditingCompleteRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onSubmitted: onSubmittedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onSubmittedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTapOutside: onTapOutsideRaw == null ? null : ($flutter_61.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onTapOutsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTapUpOutside: onTapUpOutsideRaw == null ? null : ($flutter_61.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onTapUpOutsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, inputFormatters: inputFormatters, enabled: enabled, cursorWidth: cursorWidth, cursorHeight: cursorHeight, cursorRadius: cursorRadius, cursorOpacityAnimates: cursorOpacityAnimates, cursorColor: cursorColor, selectionHeightStyle: selectionHeightStyle, selectionWidthStyle: selectionWidthStyle, keyboardAppearance: keyboardAppearance, scrollPadding: scrollPadding, dragStartBehavior: dragStartBehavior, enableInteractiveSelection: enableInteractiveSelection, selectAllOnFocus: selectAllOnFocus, selectionControls: selectionControls, onTap: onTapRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onTapRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, scrollController: scrollController, scrollPhysics: scrollPhysics, autofillHints: autofillHints, contentInsertionConfiguration: contentInsertionConfiguration, clipBehavior: clipBehavior, restorationId: restorationId, scribbleEnabled: scribbleEnabled, stylusHandwritingEnabled: stylusHandwritingEnabled, enableIMEPersonalizedLearning: enableIMEPersonalizedLearning, enableInlinePrediction: enableInlinePrediction, spellCheckConfiguration: spellCheckConfiguration, magnifierConfiguration: magnifierConfiguration, placeholderStyle: placeholderStyle, contextMenuBuilder: contextMenuBuilder);
+          final contextMenuBuilder = (($flutter_122.BuildContext p0, $flutter_116.EditableTextState p1) { return D4.extractBridgedArg<$flutter_122.Widget>(D4.callInterpreterCallback(visitor!, contextMenuBuilderRaw, [p0, p1]), 'callback', visitor) as $flutter_122.Widget; }) as $flutter_122.Widget Function($flutter_122.BuildContext, $flutter_116.EditableTextState);
+          return $flutter_48.CupertinoTextField.borderless(key: key, controller: controller, focusNode: focusNode, undoController: undoController, decoration: decoration, padding: padding, placeholder: placeholder, prefix: prefix, prefixMode: prefixMode, suffix: suffix, suffixMode: suffixMode, crossAxisAlignment: crossAxisAlignment, clearButtonMode: clearButtonMode, clearButtonSemanticLabel: clearButtonSemanticLabel, keyboardType: keyboardType, textInputAction: textInputAction, textCapitalization: textCapitalization, style: style, strutStyle: strutStyle, textAlign: textAlign, textAlignVertical: textAlignVertical, textDirection: textDirection, readOnly: readOnly, showCursor: showCursor, autofocus: autofocus, obscuringCharacter: obscuringCharacter, obscureText: obscureText, autocorrect: autocorrect, smartDashesType: smartDashesType, smartQuotesType: smartQuotesType, enableSuggestions: enableSuggestions, maxLines: maxLines, minLines: minLines, expands: expands, maxLength: maxLength, maxLengthEnforcement: maxLengthEnforcement, onChanged: onChangedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onEditingComplete: onEditingCompleteRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onEditingCompleteRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onSubmitted: onSubmittedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onSubmittedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTapOutside: onTapOutsideRaw == null ? null : ($flutter_60.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onTapOutsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTapUpOutside: onTapUpOutsideRaw == null ? null : ($flutter_60.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onTapUpOutsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, inputFormatters: inputFormatters, enabled: enabled, cursorWidth: cursorWidth, cursorHeight: cursorHeight, cursorRadius: cursorRadius, cursorOpacityAnimates: cursorOpacityAnimates, cursorColor: cursorColor, selectionHeightStyle: selectionHeightStyle, selectionWidthStyle: selectionWidthStyle, keyboardAppearance: keyboardAppearance, scrollPadding: scrollPadding, dragStartBehavior: dragStartBehavior, enableInteractiveSelection: enableInteractiveSelection, selectAllOnFocus: selectAllOnFocus, selectionControls: selectionControls, onTap: onTapRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onTapRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, scrollController: scrollController, scrollPhysics: scrollPhysics, autofillHints: autofillHints, contentInsertionConfiguration: contentInsertionConfiguration, clipBehavior: clipBehavior, restorationId: restorationId, scribbleEnabled: scribbleEnabled, stylusHandwritingEnabled: stylusHandwritingEnabled, enableIMEPersonalizedLearning: enableIMEPersonalizedLearning, enableInlinePrediction: enableInlinePrediction, spellCheckConfiguration: spellCheckConfiguration, magnifierConfiguration: magnifierConfiguration, placeholderStyle: placeholderStyle, contextMenuBuilder: contextMenuBuilder);
         }
         if (named.containsKey('groupId') && named.containsKey('placeholderStyle') && named.containsKey('contextMenuBuilder')) {
           final groupId = D4.getRequiredNamedArg<Object>(named, 'groupId', 'CupertinoTextField');
-          final placeholderStyle = D4.getRequiredNamedArg<$flutter_83.TextStyle?>(named, 'placeholderStyle', 'CupertinoTextField');
+          final placeholderStyle = D4.getRequiredNamedArg<$flutter_82.TextStyle?>(named, 'placeholderStyle', 'CupertinoTextField');
           final contextMenuBuilderRaw = named['contextMenuBuilder'];
-          final contextMenuBuilder = (($flutter_122.BuildContext p0, $flutter_117.EditableTextState p1) { return D4.extractBridgedArg<$flutter_122.Widget>(D4.callInterpreterCallback(visitor!, contextMenuBuilderRaw, [p0, p1]), 'callback', visitor) as $flutter_122.Widget; }) as $flutter_122.Widget Function($flutter_122.BuildContext, $flutter_117.EditableTextState);
-          return $flutter_48.CupertinoTextField.borderless(key: key, controller: controller, focusNode: focusNode, undoController: undoController, decoration: decoration, padding: padding, placeholder: placeholder, prefix: prefix, prefixMode: prefixMode, suffix: suffix, suffixMode: suffixMode, crossAxisAlignment: crossAxisAlignment, clearButtonMode: clearButtonMode, clearButtonSemanticLabel: clearButtonSemanticLabel, keyboardType: keyboardType, textInputAction: textInputAction, textCapitalization: textCapitalization, style: style, strutStyle: strutStyle, textAlign: textAlign, textAlignVertical: textAlignVertical, textDirection: textDirection, readOnly: readOnly, showCursor: showCursor, autofocus: autofocus, obscuringCharacter: obscuringCharacter, obscureText: obscureText, autocorrect: autocorrect, smartDashesType: smartDashesType, smartQuotesType: smartQuotesType, enableSuggestions: enableSuggestions, maxLines: maxLines, minLines: minLines, expands: expands, maxLength: maxLength, maxLengthEnforcement: maxLengthEnforcement, onChanged: onChangedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onEditingComplete: onEditingCompleteRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onEditingCompleteRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onSubmitted: onSubmittedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onSubmittedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTapOutside: onTapOutsideRaw == null ? null : ($flutter_61.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onTapOutsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTapUpOutside: onTapUpOutsideRaw == null ? null : ($flutter_61.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onTapUpOutsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, inputFormatters: inputFormatters, enabled: enabled, cursorWidth: cursorWidth, cursorHeight: cursorHeight, cursorRadius: cursorRadius, cursorOpacityAnimates: cursorOpacityAnimates, cursorColor: cursorColor, selectionHeightStyle: selectionHeightStyle, selectionWidthStyle: selectionWidthStyle, keyboardAppearance: keyboardAppearance, scrollPadding: scrollPadding, dragStartBehavior: dragStartBehavior, enableInteractiveSelection: enableInteractiveSelection, selectAllOnFocus: selectAllOnFocus, selectionControls: selectionControls, onTap: onTapRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onTapRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, scrollController: scrollController, scrollPhysics: scrollPhysics, autofillHints: autofillHints, contentInsertionConfiguration: contentInsertionConfiguration, clipBehavior: clipBehavior, restorationId: restorationId, scribbleEnabled: scribbleEnabled, stylusHandwritingEnabled: stylusHandwritingEnabled, enableIMEPersonalizedLearning: enableIMEPersonalizedLearning, enableInlinePrediction: enableInlinePrediction, spellCheckConfiguration: spellCheckConfiguration, magnifierConfiguration: magnifierConfiguration, groupId: groupId, placeholderStyle: placeholderStyle, contextMenuBuilder: contextMenuBuilder);
+          final contextMenuBuilder = (($flutter_122.BuildContext p0, $flutter_116.EditableTextState p1) { return D4.extractBridgedArg<$flutter_122.Widget>(D4.callInterpreterCallback(visitor!, contextMenuBuilderRaw, [p0, p1]), 'callback', visitor) as $flutter_122.Widget; }) as $flutter_122.Widget Function($flutter_122.BuildContext, $flutter_116.EditableTextState);
+          return $flutter_48.CupertinoTextField.borderless(key: key, controller: controller, focusNode: focusNode, undoController: undoController, decoration: decoration, padding: padding, placeholder: placeholder, prefix: prefix, prefixMode: prefixMode, suffix: suffix, suffixMode: suffixMode, crossAxisAlignment: crossAxisAlignment, clearButtonMode: clearButtonMode, clearButtonSemanticLabel: clearButtonSemanticLabel, keyboardType: keyboardType, textInputAction: textInputAction, textCapitalization: textCapitalization, style: style, strutStyle: strutStyle, textAlign: textAlign, textAlignVertical: textAlignVertical, textDirection: textDirection, readOnly: readOnly, showCursor: showCursor, autofocus: autofocus, obscuringCharacter: obscuringCharacter, obscureText: obscureText, autocorrect: autocorrect, smartDashesType: smartDashesType, smartQuotesType: smartQuotesType, enableSuggestions: enableSuggestions, maxLines: maxLines, minLines: minLines, expands: expands, maxLength: maxLength, maxLengthEnforcement: maxLengthEnforcement, onChanged: onChangedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onEditingComplete: onEditingCompleteRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onEditingCompleteRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onSubmitted: onSubmittedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onSubmittedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTapOutside: onTapOutsideRaw == null ? null : ($flutter_60.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onTapOutsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTapUpOutside: onTapUpOutsideRaw == null ? null : ($flutter_60.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onTapUpOutsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, inputFormatters: inputFormatters, enabled: enabled, cursorWidth: cursorWidth, cursorHeight: cursorHeight, cursorRadius: cursorRadius, cursorOpacityAnimates: cursorOpacityAnimates, cursorColor: cursorColor, selectionHeightStyle: selectionHeightStyle, selectionWidthStyle: selectionWidthStyle, keyboardAppearance: keyboardAppearance, scrollPadding: scrollPadding, dragStartBehavior: dragStartBehavior, enableInteractiveSelection: enableInteractiveSelection, selectAllOnFocus: selectAllOnFocus, selectionControls: selectionControls, onTap: onTapRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onTapRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, scrollController: scrollController, scrollPhysics: scrollPhysics, autofillHints: autofillHints, contentInsertionConfiguration: contentInsertionConfiguration, clipBehavior: clipBehavior, restorationId: restorationId, scribbleEnabled: scribbleEnabled, stylusHandwritingEnabled: stylusHandwritingEnabled, enableIMEPersonalizedLearning: enableIMEPersonalizedLearning, enableInlinePrediction: enableInlinePrediction, spellCheckConfiguration: spellCheckConfiguration, magnifierConfiguration: magnifierConfiguration, groupId: groupId, placeholderStyle: placeholderStyle, contextMenuBuilder: contextMenuBuilder);
         }
         throw StateError('Unreachable: all named parameter combinations should be covered');
       },
@@ -17085,28 +17120,28 @@ BridgedClass _createCupertinoTextFieldBridge() {
       'debugFillProperties': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_48.CupertinoTextField>(target, 'CupertinoTextField');
         D4.requireMinArgs(positional, 1, 'debugFillProperties');
-        final properties = D4.getRequiredArg<$flutter_58.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
+        final properties = D4.getRequiredArg<$flutter_57.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
         (t as dynamic).debugFillProperties(properties);
         return null;
       },
       'toStringShallow': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_48.CupertinoTextField>(target, 'CupertinoTextField');
         final joiner = D4.getNamedArgWithDefault<String>(named, 'joiner', ', ');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.debug);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.debug);
         return t.toStringShallow(joiner: joiner, minLevel: minLevel);
       },
       'toStringDeep': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_48.CupertinoTextField>(target, 'CupertinoTextField');
         final prefixLineOne = D4.getNamedArgWithDefault<String>(named, 'prefixLineOne', '');
         final prefixOtherLines = D4.getOptionalNamedArg<String?>(named, 'prefixOtherLines');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.debug);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.debug);
         final wrapWidth = D4.getNamedArgWithDefault<int>(named, 'wrapWidth', 65);
         return t.toStringDeep(prefixLineOne: prefixLineOne, prefixOtherLines: prefixOtherLines, minLevel: minLevel, wrapWidth: wrapWidth);
       },
       'toDiagnosticsNode': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_48.CupertinoTextField>(target, 'CupertinoTextField');
         final name = D4.getOptionalNamedArg<String?>(named, 'name');
-        final style = D4.getOptionalNamedArg<$flutter_58.DiagnosticsTreeStyle?>(named, 'style');
+        final style = D4.getOptionalNamedArg<$flutter_57.DiagnosticsTreeStyle?>(named, 'style');
         return t.toDiagnosticsNode(name: name, style: style);
       },
       'debugDescribeChildren': (visitor, target, positional, named, typeArgs) {
@@ -17115,7 +17150,7 @@ BridgedClass _createCupertinoTextFieldBridge() {
       },
       'toString': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_48.CupertinoTextField>(target, 'CupertinoTextField');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.info);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.info);
         return t.toString(minLevel: minLevel);
       },
       'createState': (visitor, target, positional, named, typeArgs) {
@@ -17138,7 +17173,7 @@ BridgedClass _createCupertinoTextFieldBridge() {
       'defaultSpellCheckSuggestionsToolbarBuilder': (visitor, positional, named, typeArgs) {
         D4.requireMinArgs(positional, 2, 'defaultSpellCheckSuggestionsToolbarBuilder');
         final context = D4.getRequiredArg<$flutter_122.BuildContext>(positional, 0, 'context', 'defaultSpellCheckSuggestionsToolbarBuilder');
-        final editableTextState = D4.getRequiredArg<$flutter_117.EditableTextState>(positional, 1, 'editableTextState', 'defaultSpellCheckSuggestionsToolbarBuilder');
+        final editableTextState = D4.getRequiredArg<$flutter_116.EditableTextState>(positional, 1, 'editableTextState', 'defaultSpellCheckSuggestionsToolbarBuilder');
         return $flutter_48.CupertinoTextField.defaultSpellCheckSuggestionsToolbarBuilder(context, editableTextState);
       },
       'inferIOSSpellCheckConfiguration': (visitor, positional, named, typeArgs) {
@@ -17261,29 +17296,29 @@ BridgedClass _createCupertinoTextFormFieldRowBridge() {
     hierarchyDepth: 5,
     constructors: {
       '': (visitor, positional, named) {
-        final key = D4.getOptionalNamedArg<$flutter_59.Key?>(named, 'key');
+        final key = D4.getOptionalNamedArg<$flutter_58.Key?>(named, 'key');
         final prefix = D4.getOptionalNamedArg<$flutter_122.Widget?>(named, 'prefix');
-        final padding = D4.getOptionalNamedArg<$flutter_74.EdgeInsetsGeometry?>(named, 'padding');
-        final controller = D4.getOptionalNamedArg<$flutter_117.TextEditingController?>(named, 'controller');
+        final padding = D4.getOptionalNamedArg<$flutter_73.EdgeInsetsGeometry?>(named, 'padding');
+        final controller = D4.getOptionalNamedArg<$flutter_116.TextEditingController?>(named, 'controller');
         final initialValue = D4.getOptionalNamedArg<String?>(named, 'initialValue');
         final focusNode = D4.getOptionalNamedArg<$flutter_119.FocusNode?>(named, 'focusNode');
-        final decoration = D4.getOptionalNamedArg<$flutter_72.BoxDecoration?>(named, 'decoration');
-        final keyboardType = D4.getOptionalNamedArg<$flutter_97.TextInputType?>(named, 'keyboardType');
-        final textCapitalization = D4.getNamedArgWithDefault<$flutter_97.TextCapitalization>(named, 'textCapitalization', $flutter_97.TextCapitalization.none);
-        final textInputAction = D4.getOptionalNamedArg<$flutter_97.TextInputAction?>(named, 'textInputAction');
-        final style = D4.getOptionalNamedArg<$flutter_83.TextStyle?>(named, 'style');
-        final strutStyle = D4.getOptionalNamedArg<$flutter_79.StrutStyle?>(named, 'strutStyle');
+        final decoration = D4.getOptionalNamedArg<$flutter_71.BoxDecoration?>(named, 'decoration');
+        final keyboardType = D4.getOptionalNamedArg<$flutter_96.TextInputType?>(named, 'keyboardType');
+        final textCapitalization = D4.getNamedArgWithDefault<$flutter_96.TextCapitalization>(named, 'textCapitalization', $flutter_96.TextCapitalization.none);
+        final textInputAction = D4.getOptionalNamedArg<$flutter_96.TextInputAction?>(named, 'textInputAction');
+        final style = D4.getOptionalNamedArg<$flutter_82.TextStyle?>(named, 'style');
+        final strutStyle = D4.getOptionalNamedArg<$flutter_78.StrutStyle?>(named, 'strutStyle');
         final textDirection = D4.getOptionalNamedArg<TextDirection?>(named, 'textDirection');
         final textAlign = D4.getNamedArgWithDefault<TextAlign>(named, 'textAlign', $dart_ui.TextAlign.start);
-        final textAlignVertical = D4.getOptionalNamedArg<$flutter_67.TextAlignVertical?>(named, 'textAlignVertical');
+        final textAlignVertical = D4.getOptionalNamedArg<$flutter_66.TextAlignVertical?>(named, 'textAlignVertical');
         final autofocus = D4.getNamedArgWithDefault<bool>(named, 'autofocus', false);
         final readOnly = D4.getNamedArgWithDefault<bool>(named, 'readOnly', false);
         final showCursor = D4.getOptionalNamedArg<bool?>(named, 'showCursor');
         final obscuringCharacter = D4.getNamedArgWithDefault<String>(named, 'obscuringCharacter', '•');
         final obscureText = D4.getNamedArgWithDefault<bool>(named, 'obscureText', false);
         final autocorrect = D4.getNamedArgWithDefault<bool>(named, 'autocorrect', true);
-        final smartDashesType = D4.getOptionalNamedArg<$flutter_97.SmartDashesType?>(named, 'smartDashesType');
-        final smartQuotesType = D4.getOptionalNamedArg<$flutter_97.SmartQuotesType?>(named, 'smartQuotesType');
+        final smartDashesType = D4.getOptionalNamedArg<$flutter_96.SmartDashesType?>(named, 'smartDashesType');
+        final smartQuotesType = D4.getOptionalNamedArg<$flutter_96.SmartQuotesType?>(named, 'smartQuotesType');
         final enableSuggestions = D4.getNamedArgWithDefault<bool>(named, 'enableSuggestions', true);
         final maxLines = D4.getNamedArgWithDefault<int?>(named, 'maxLines', 1);
         final minLines = D4.getOptionalNamedArg<int?>(named, 'minLines');
@@ -17295,20 +17330,20 @@ BridgedClass _createCupertinoTextFormFieldRowBridge() {
         final onFieldSubmittedRaw = named['onFieldSubmitted'];
         final onSavedRaw = named['onSaved'];
         final validatorRaw = named['validator'];
-        final inputFormatters = D4.coerceListOrNull<$flutter_96.TextInputFormatter>(named['inputFormatters'], 'inputFormatters');
+        final inputFormatters = D4.coerceListOrNull<$flutter_95.TextInputFormatter>(named['inputFormatters'], 'inputFormatters');
         final enabled = D4.getOptionalNamedArg<bool?>(named, 'enabled');
         final cursorWidth = D4.getNamedArgWithDefault<double>(named, 'cursorWidth', 2.0);
         final cursorHeight = D4.getOptionalNamedArg<double?>(named, 'cursorHeight');
         final cursorColor = D4.getOptionalNamedArg<Color?>(named, 'cursorColor');
         final keyboardAppearance = D4.getOptionalNamedArg<Brightness?>(named, 'keyboardAppearance');
-        final scrollPadding = D4.getNamedArgWithDefault<$flutter_74.EdgeInsets>(named, 'scrollPadding', const $flutter_74.EdgeInsets.all(20.0));
+        final scrollPadding = D4.getNamedArgWithDefault<$flutter_73.EdgeInsets>(named, 'scrollPadding', const $flutter_73.EdgeInsets.all(20.0));
         final enableInteractiveSelection = D4.getNamedArgWithDefault<bool>(named, 'enableInteractiveSelection', true);
         final selectionControls = D4.getOptionalNamedArg<$flutter_163.TextSelectionControls?>(named, 'selectionControls');
         final scrollPhysics = D4.getOptionalNamedArg<$flutter_149.ScrollPhysics?>(named, 'scrollPhysics');
         final autofillHints = D4.coerceListOrNull<String>(named['autofillHints'], 'autofillHints');
         final autovalidateMode = D4.getNamedArgWithDefault<$flutter_121.AutovalidateMode>(named, 'autovalidateMode', $flutter_121.AutovalidateMode.disabled);
         final placeholder = D4.getOptionalNamedArg<String?>(named, 'placeholder');
-        final placeholderStyle = D4.getNamedArgWithDefault<$flutter_83.TextStyle?>(named, 'placeholderStyle', const $flutter_83.TextStyle(fontWeight: $aux_flutter.FontWeight.w400, color: $flutter_10.CupertinoColors.placeholderText));
+        final placeholderStyle = D4.getNamedArgWithDefault<$flutter_82.TextStyle?>(named, 'placeholderStyle', const $flutter_82.TextStyle(fontWeight: $aux_flutter.FontWeight.w400, color: $flutter_10.CupertinoColors.placeholderText));
         final spellCheckConfiguration = D4.getOptionalNamedArg<$flutter_160.SpellCheckConfiguration?>(named, 'spellCheckConfiguration');
         final selectionHeightStyle = D4.getOptionalNamedArg<BoxHeightStyle?>(named, 'selectionHeightStyle');
         final selectionWidthStyle = D4.getOptionalNamedArg<BoxWidthStyle?>(named, 'selectionWidthStyle');
@@ -17318,7 +17353,7 @@ BridgedClass _createCupertinoTextFormFieldRowBridge() {
         }
         if (named.containsKey('contextMenuBuilder')) {
           final contextMenuBuilderRaw = named['contextMenuBuilder'];
-          final contextMenuBuilder = (($flutter_122.BuildContext p0, $flutter_117.EditableTextState p1) { return D4.extractBridgedArg<$flutter_122.Widget>(D4.callInterpreterCallback(visitor!, contextMenuBuilderRaw, [p0, p1]), 'callback', visitor) as $flutter_122.Widget; }) as $flutter_122.Widget Function($flutter_122.BuildContext, $flutter_117.EditableTextState);
+          final contextMenuBuilder = (($flutter_122.BuildContext p0, $flutter_116.EditableTextState p1) { return D4.extractBridgedArg<$flutter_122.Widget>(D4.callInterpreterCallback(visitor!, contextMenuBuilderRaw, [p0, p1]), 'callback', visitor) as $flutter_122.Widget; }) as $flutter_122.Widget Function($flutter_122.BuildContext, $flutter_116.EditableTextState);
           return $flutter_49.CupertinoTextFormFieldRow(key: key, prefix: prefix, padding: padding, controller: controller, initialValue: initialValue, focusNode: focusNode, decoration: decoration, keyboardType: keyboardType, textCapitalization: textCapitalization, textInputAction: textInputAction, style: style, strutStyle: strutStyle, textDirection: textDirection, textAlign: textAlign, textAlignVertical: textAlignVertical, autofocus: autofocus, readOnly: readOnly, showCursor: showCursor, obscuringCharacter: obscuringCharacter, obscureText: obscureText, autocorrect: autocorrect, smartDashesType: smartDashesType, smartQuotesType: smartQuotesType, enableSuggestions: enableSuggestions, maxLines: maxLines, minLines: minLines, expands: expands, maxLength: maxLength, onChanged: onChangedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTap: onTapRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onTapRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onEditingComplete: onEditingCompleteRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onEditingCompleteRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onFieldSubmitted: onFieldSubmittedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onFieldSubmittedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onSaved: onSavedRaw == null ? null : (String? p0) async { D4.callInterpreterCallback(visitor!, onSavedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, validator: validatorRaw == null ? null : ((String? p0) { return D4.callInterpreterCallback(visitor!, validatorRaw, [p0]) as String?; }) as String? Function(String?), inputFormatters: inputFormatters, enabled: enabled, cursorWidth: cursorWidth, cursorHeight: cursorHeight, cursorColor: cursorColor, keyboardAppearance: keyboardAppearance, scrollPadding: scrollPadding, enableInteractiveSelection: enableInteractiveSelection, selectionControls: selectionControls, scrollPhysics: scrollPhysics, autofillHints: autofillHints, autovalidateMode: autovalidateMode, placeholder: placeholder, placeholderStyle: placeholderStyle, spellCheckConfiguration: spellCheckConfiguration, selectionHeightStyle: selectionHeightStyle, selectionWidthStyle: selectionWidthStyle, restorationId: restorationId, contextMenuBuilder: contextMenuBuilder);
         }
         throw StateError('Unreachable: all named parameter combinations should be covered');
@@ -17354,28 +17389,28 @@ BridgedClass _createCupertinoTextFormFieldRowBridge() {
       'debugFillProperties': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_49.CupertinoTextFormFieldRow>(target, 'CupertinoTextFormFieldRow');
         D4.requireMinArgs(positional, 1, 'debugFillProperties');
-        final properties = D4.getRequiredArg<$flutter_58.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
+        final properties = D4.getRequiredArg<$flutter_57.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
         (t as dynamic).debugFillProperties(properties);
         return null;
       },
       'toStringShallow': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_49.CupertinoTextFormFieldRow>(target, 'CupertinoTextFormFieldRow');
         final joiner = D4.getNamedArgWithDefault<String>(named, 'joiner', ', ');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.debug);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.debug);
         return t.toStringShallow(joiner: joiner, minLevel: minLevel);
       },
       'toStringDeep': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_49.CupertinoTextFormFieldRow>(target, 'CupertinoTextFormFieldRow');
         final prefixLineOne = D4.getNamedArgWithDefault<String>(named, 'prefixLineOne', '');
         final prefixOtherLines = D4.getOptionalNamedArg<String?>(named, 'prefixOtherLines');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.debug);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.debug);
         final wrapWidth = D4.getNamedArgWithDefault<int>(named, 'wrapWidth', 65);
         return t.toStringDeep(prefixLineOne: prefixLineOne, prefixOtherLines: prefixOtherLines, minLevel: minLevel, wrapWidth: wrapWidth);
       },
       'toDiagnosticsNode': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_49.CupertinoTextFormFieldRow>(target, 'CupertinoTextFormFieldRow');
         final name = D4.getOptionalNamedArg<String?>(named, 'name');
-        final style = D4.getOptionalNamedArg<$flutter_58.DiagnosticsTreeStyle?>(named, 'style');
+        final style = D4.getOptionalNamedArg<$flutter_57.DiagnosticsTreeStyle?>(named, 'style');
         return t.toDiagnosticsNode(name: name, style: style);
       },
       'debugDescribeChildren': (visitor, target, positional, named, typeArgs) {
@@ -17384,7 +17419,7 @@ BridgedClass _createCupertinoTextFormFieldRowBridge() {
       },
       'toString': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_49.CupertinoTextFormFieldRow>(target, 'CupertinoTextFormFieldRow');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.info);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.info);
         return t.toString(minLevel: minLevel);
       },
       'createState': (visitor, target, positional, named, typeArgs) {
@@ -17454,7 +17489,7 @@ BridgedClass _createCupertinoTextSelectionControlsBridge() {
         final t = D4.validateTarget<$flutter_50.CupertinoTextSelectionControls>(target, 'CupertinoTextSelectionControls');
         D4.requireMinArgs(positional, 3, 'buildHandle');
         final context = D4.getRequiredArg<$flutter_122.BuildContext>(positional, 0, 'context', 'buildHandle');
-        final type = D4.getRequiredArg<$flutter_88.TextSelectionHandleType>(positional, 1, 'type', 'buildHandle');
+        final type = D4.getRequiredArg<$flutter_87.TextSelectionHandleType>(positional, 1, 'type', 'buildHandle');
         final textLineHeight = D4.getRequiredArg<double>(positional, 2, 'textLineHeight', 'buildHandle');
         final onTapRaw = positional.length > 3 ? positional[3] : null;
         return t.buildHandle(context, type, textLineHeight, onTapRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onTapRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
@@ -17462,7 +17497,7 @@ BridgedClass _createCupertinoTextSelectionControlsBridge() {
       'getHandleAnchor': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_50.CupertinoTextSelectionControls>(target, 'CupertinoTextSelectionControls');
         D4.requireMinArgs(positional, 2, 'getHandleAnchor');
-        final type = D4.getRequiredArg<$flutter_88.TextSelectionHandleType>(positional, 0, 'type', 'getHandleAnchor');
+        final type = D4.getRequiredArg<$flutter_87.TextSelectionHandleType>(positional, 0, 'type', 'getHandleAnchor');
         final textLineHeight = D4.getRequiredArg<double>(positional, 1, 'textLineHeight', 'getHandleAnchor');
         return t.getHandleAnchor(type, textLineHeight);
       },
@@ -17496,7 +17531,7 @@ BridgedClass _createCupertinoTextSelectionToolbarBridge() {
     hierarchyDepth: 4,
     constructors: {
       '': (visitor, positional, named) {
-        final key = D4.getOptionalNamedArg<$flutter_59.Key?>(named, 'key');
+        final key = D4.getOptionalNamedArg<$flutter_58.Key?>(named, 'key');
         final anchorAbove = D4.getRequiredNamedArg<Offset>(named, 'anchorAbove', 'CupertinoTextSelectionToolbar');
         final anchorBelow = D4.getRequiredNamedArg<Offset>(named, 'anchorBelow', 'CupertinoTextSelectionToolbar');
         if (!named.containsKey('children') || named['children'] == null) {
@@ -17534,28 +17569,28 @@ BridgedClass _createCupertinoTextSelectionToolbarBridge() {
       'debugFillProperties': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_51.CupertinoTextSelectionToolbar>(target, 'CupertinoTextSelectionToolbar');
         D4.requireMinArgs(positional, 1, 'debugFillProperties');
-        final properties = D4.getRequiredArg<$flutter_58.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
+        final properties = D4.getRequiredArg<$flutter_57.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
         (t as dynamic).debugFillProperties(properties);
         return null;
       },
       'toStringShallow': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_51.CupertinoTextSelectionToolbar>(target, 'CupertinoTextSelectionToolbar');
         final joiner = D4.getNamedArgWithDefault<String>(named, 'joiner', ', ');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.debug);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.debug);
         return t.toStringShallow(joiner: joiner, minLevel: minLevel);
       },
       'toStringDeep': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_51.CupertinoTextSelectionToolbar>(target, 'CupertinoTextSelectionToolbar');
         final prefixLineOne = D4.getNamedArgWithDefault<String>(named, 'prefixLineOne', '');
         final prefixOtherLines = D4.getOptionalNamedArg<String?>(named, 'prefixOtherLines');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.debug);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.debug);
         final wrapWidth = D4.getNamedArgWithDefault<int>(named, 'wrapWidth', 65);
         return t.toStringDeep(prefixLineOne: prefixLineOne, prefixOtherLines: prefixOtherLines, minLevel: minLevel, wrapWidth: wrapWidth);
       },
       'toDiagnosticsNode': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_51.CupertinoTextSelectionToolbar>(target, 'CupertinoTextSelectionToolbar');
         final name = D4.getOptionalNamedArg<String?>(named, 'name');
-        final style = D4.getOptionalNamedArg<$flutter_58.DiagnosticsTreeStyle?>(named, 'style');
+        final style = D4.getOptionalNamedArg<$flutter_57.DiagnosticsTreeStyle?>(named, 'style');
         return t.toDiagnosticsNode(name: name, style: style);
       },
       'debugDescribeChildren': (visitor, target, positional, named, typeArgs) {
@@ -17564,7 +17599,7 @@ BridgedClass _createCupertinoTextSelectionToolbarBridge() {
       },
       'toString': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_51.CupertinoTextSelectionToolbar>(target, 'CupertinoTextSelectionToolbar');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.info);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.info);
         return t.toString(minLevel: minLevel);
       },
       'build': (visitor, target, positional, named, typeArgs) {
@@ -17624,20 +17659,20 @@ BridgedClass _createCupertinoTextSelectionToolbarButtonBridge() {
     hierarchyDepth: 4,
     constructors: {
       '': (visitor, positional, named) {
-        final key = D4.getOptionalNamedArg<$flutter_59.Key?>(named, 'key');
+        final key = D4.getOptionalNamedArg<$flutter_58.Key?>(named, 'key');
         final onPressedRaw = named['onPressed'];
         final child = D4.getRequiredNamedArg<$flutter_122.Widget>(named, 'child', 'CupertinoTextSelectionToolbarButton');
         return $flutter_52.CupertinoTextSelectionToolbarButton(key: key, onPressed: onPressedRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onPressedRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, child: child);
       },
       'text': (visitor, positional, named) {
-        final key = D4.getOptionalNamedArg<$flutter_59.Key?>(named, 'key');
+        final key = D4.getOptionalNamedArg<$flutter_58.Key?>(named, 'key');
         final onPressedRaw = named['onPressed'];
         final text = D4.getRequiredNamedArg<String?>(named, 'text', 'CupertinoTextSelectionToolbarButton');
         return $flutter_52.CupertinoTextSelectionToolbarButton.text(key: key, onPressed: onPressedRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onPressedRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, text: text);
       },
       'buttonItem': (visitor, positional, named) {
-        final key = D4.getOptionalNamedArg<$flutter_59.Key?>(named, 'key');
-        final buttonItem = D4.getRequiredNamedArg<$flutter_109.ContextMenuButtonItem>(named, 'buttonItem', 'CupertinoTextSelectionToolbarButton');
+        final key = D4.getOptionalNamedArg<$flutter_58.Key?>(named, 'key');
+        final buttonItem = D4.getRequiredNamedArg<$flutter_108.ContextMenuButtonItem>(named, 'buttonItem', 'CupertinoTextSelectionToolbarButton');
         return $flutter_52.CupertinoTextSelectionToolbarButton.buttonItem(key: key, buttonItem: buttonItem);
       },
     },
@@ -17661,28 +17696,28 @@ BridgedClass _createCupertinoTextSelectionToolbarButtonBridge() {
       'debugFillProperties': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_52.CupertinoTextSelectionToolbarButton>(target, 'CupertinoTextSelectionToolbarButton');
         D4.requireMinArgs(positional, 1, 'debugFillProperties');
-        final properties = D4.getRequiredArg<$flutter_58.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
+        final properties = D4.getRequiredArg<$flutter_57.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
         (t as dynamic).debugFillProperties(properties);
         return null;
       },
       'toStringShallow': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_52.CupertinoTextSelectionToolbarButton>(target, 'CupertinoTextSelectionToolbarButton');
         final joiner = D4.getNamedArgWithDefault<String>(named, 'joiner', ', ');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.debug);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.debug);
         return t.toStringShallow(joiner: joiner, minLevel: minLevel);
       },
       'toStringDeep': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_52.CupertinoTextSelectionToolbarButton>(target, 'CupertinoTextSelectionToolbarButton');
         final prefixLineOne = D4.getNamedArgWithDefault<String>(named, 'prefixLineOne', '');
         final prefixOtherLines = D4.getOptionalNamedArg<String?>(named, 'prefixOtherLines');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.debug);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.debug);
         final wrapWidth = D4.getNamedArgWithDefault<int>(named, 'wrapWidth', 65);
         return t.toStringDeep(prefixLineOne: prefixLineOne, prefixOtherLines: prefixOtherLines, minLevel: minLevel, wrapWidth: wrapWidth);
       },
       'toDiagnosticsNode': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_52.CupertinoTextSelectionToolbarButton>(target, 'CupertinoTextSelectionToolbarButton');
         final name = D4.getOptionalNamedArg<String?>(named, 'name');
-        final style = D4.getOptionalNamedArg<$flutter_58.DiagnosticsTreeStyle?>(named, 'style');
+        final style = D4.getOptionalNamedArg<$flutter_57.DiagnosticsTreeStyle?>(named, 'style');
         return t.toDiagnosticsNode(name: name, style: style);
       },
       'debugDescribeChildren': (visitor, target, positional, named, typeArgs) {
@@ -17691,7 +17726,7 @@ BridgedClass _createCupertinoTextSelectionToolbarButtonBridge() {
       },
       'toString': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_52.CupertinoTextSelectionToolbarButton>(target, 'CupertinoTextSelectionToolbarButton');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.info);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.info);
         return t.toString(minLevel: minLevel);
       },
       'createState': (visitor, target, positional, named, typeArgs) {
@@ -17710,7 +17745,7 @@ BridgedClass _createCupertinoTextSelectionToolbarButtonBridge() {
       'getButtonLabel': (visitor, positional, named, typeArgs) {
         D4.requireMinArgs(positional, 2, 'getButtonLabel');
         final context = D4.getRequiredArg<$flutter_122.BuildContext>(positional, 0, 'context', 'getButtonLabel');
-        final buttonItem = D4.getRequiredArg<$flutter_109.ContextMenuButtonItem>(positional, 1, 'buttonItem', 'getButtonLabel');
+        final buttonItem = D4.getRequiredArg<$flutter_108.ContextMenuButtonItem>(positional, 1, 'buttonItem', 'getButtonLabel');
         return $flutter_52.CupertinoTextSelectionToolbarButton.getButtonLabel(context, buttonItem);
       },
     },
@@ -17757,15 +17792,15 @@ BridgedClass _createCupertinoTextThemeDataBridge() {
     constructors: {
       '': (visitor, positional, named) {
         final primaryColor = D4.getNamedArgWithDefault<Color>(named, 'primaryColor', $flutter_10.CupertinoColors.systemBlue);
-        final textStyle = D4.getOptionalNamedArg<$flutter_83.TextStyle?>(named, 'textStyle');
-        final actionTextStyle = D4.getOptionalNamedArg<$flutter_83.TextStyle?>(named, 'actionTextStyle');
-        final actionSmallTextStyle = D4.getOptionalNamedArg<$flutter_83.TextStyle?>(named, 'actionSmallTextStyle');
-        final tabLabelTextStyle = D4.getOptionalNamedArg<$flutter_83.TextStyle?>(named, 'tabLabelTextStyle');
-        final navTitleTextStyle = D4.getOptionalNamedArg<$flutter_83.TextStyle?>(named, 'navTitleTextStyle');
-        final navLargeTitleTextStyle = D4.getOptionalNamedArg<$flutter_83.TextStyle?>(named, 'navLargeTitleTextStyle');
-        final navActionTextStyle = D4.getOptionalNamedArg<$flutter_83.TextStyle?>(named, 'navActionTextStyle');
-        final pickerTextStyle = D4.getOptionalNamedArg<$flutter_83.TextStyle?>(named, 'pickerTextStyle');
-        final dateTimePickerTextStyle = D4.getOptionalNamedArg<$flutter_83.TextStyle?>(named, 'dateTimePickerTextStyle');
+        final textStyle = D4.getOptionalNamedArg<$flutter_82.TextStyle?>(named, 'textStyle');
+        final actionTextStyle = D4.getOptionalNamedArg<$flutter_82.TextStyle?>(named, 'actionTextStyle');
+        final actionSmallTextStyle = D4.getOptionalNamedArg<$flutter_82.TextStyle?>(named, 'actionSmallTextStyle');
+        final tabLabelTextStyle = D4.getOptionalNamedArg<$flutter_82.TextStyle?>(named, 'tabLabelTextStyle');
+        final navTitleTextStyle = D4.getOptionalNamedArg<$flutter_82.TextStyle?>(named, 'navTitleTextStyle');
+        final navLargeTitleTextStyle = D4.getOptionalNamedArg<$flutter_82.TextStyle?>(named, 'navLargeTitleTextStyle');
+        final navActionTextStyle = D4.getOptionalNamedArg<$flutter_82.TextStyle?>(named, 'navActionTextStyle');
+        final pickerTextStyle = D4.getOptionalNamedArg<$flutter_82.TextStyle?>(named, 'pickerTextStyle');
+        final dateTimePickerTextStyle = D4.getOptionalNamedArg<$flutter_82.TextStyle?>(named, 'dateTimePickerTextStyle');
         return $flutter_53.CupertinoTextThemeData(primaryColor: primaryColor, textStyle: textStyle, actionTextStyle: actionTextStyle, actionSmallTextStyle: actionSmallTextStyle, tabLabelTextStyle: tabLabelTextStyle, navTitleTextStyle: navTitleTextStyle, navLargeTitleTextStyle: navLargeTitleTextStyle, navActionTextStyle: navActionTextStyle, pickerTextStyle: pickerTextStyle, dateTimePickerTextStyle: dateTimePickerTextStyle);
       },
     },
@@ -17791,21 +17826,21 @@ BridgedClass _createCupertinoTextThemeDataBridge() {
       'copyWith': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_53.CupertinoTextThemeData>(target, 'CupertinoTextThemeData');
         final primaryColor = D4.getOptionalNamedArg<Color?>(named, 'primaryColor');
-        final textStyle = D4.getOptionalNamedArg<$flutter_83.TextStyle?>(named, 'textStyle');
-        final actionTextStyle = D4.getOptionalNamedArg<$flutter_83.TextStyle?>(named, 'actionTextStyle');
-        final actionSmallTextStyle = D4.getOptionalNamedArg<$flutter_83.TextStyle?>(named, 'actionSmallTextStyle');
-        final tabLabelTextStyle = D4.getOptionalNamedArg<$flutter_83.TextStyle?>(named, 'tabLabelTextStyle');
-        final navTitleTextStyle = D4.getOptionalNamedArg<$flutter_83.TextStyle?>(named, 'navTitleTextStyle');
-        final navLargeTitleTextStyle = D4.getOptionalNamedArg<$flutter_83.TextStyle?>(named, 'navLargeTitleTextStyle');
-        final navActionTextStyle = D4.getOptionalNamedArg<$flutter_83.TextStyle?>(named, 'navActionTextStyle');
-        final pickerTextStyle = D4.getOptionalNamedArg<$flutter_83.TextStyle?>(named, 'pickerTextStyle');
-        final dateTimePickerTextStyle = D4.getOptionalNamedArg<$flutter_83.TextStyle?>(named, 'dateTimePickerTextStyle');
+        final textStyle = D4.getOptionalNamedArg<$flutter_82.TextStyle?>(named, 'textStyle');
+        final actionTextStyle = D4.getOptionalNamedArg<$flutter_82.TextStyle?>(named, 'actionTextStyle');
+        final actionSmallTextStyle = D4.getOptionalNamedArg<$flutter_82.TextStyle?>(named, 'actionSmallTextStyle');
+        final tabLabelTextStyle = D4.getOptionalNamedArg<$flutter_82.TextStyle?>(named, 'tabLabelTextStyle');
+        final navTitleTextStyle = D4.getOptionalNamedArg<$flutter_82.TextStyle?>(named, 'navTitleTextStyle');
+        final navLargeTitleTextStyle = D4.getOptionalNamedArg<$flutter_82.TextStyle?>(named, 'navLargeTitleTextStyle');
+        final navActionTextStyle = D4.getOptionalNamedArg<$flutter_82.TextStyle?>(named, 'navActionTextStyle');
+        final pickerTextStyle = D4.getOptionalNamedArg<$flutter_82.TextStyle?>(named, 'pickerTextStyle');
+        final dateTimePickerTextStyle = D4.getOptionalNamedArg<$flutter_82.TextStyle?>(named, 'dateTimePickerTextStyle');
         return t.copyWith(primaryColor: primaryColor, textStyle: textStyle, actionTextStyle: actionTextStyle, actionSmallTextStyle: actionSmallTextStyle, tabLabelTextStyle: tabLabelTextStyle, navTitleTextStyle: navTitleTextStyle, navLargeTitleTextStyle: navLargeTitleTextStyle, navActionTextStyle: navActionTextStyle, pickerTextStyle: pickerTextStyle, dateTimePickerTextStyle: dateTimePickerTextStyle);
       },
       'debugFillProperties': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_53.CupertinoTextThemeData>(target, 'CupertinoTextThemeData');
         D4.requireMinArgs(positional, 1, 'debugFillProperties');
-        final properties = D4.getRequiredArg<$flutter_58.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
+        final properties = D4.getRequiredArg<$flutter_57.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
         (t as dynamic).debugFillProperties(properties);
         return null;
       },
@@ -17815,13 +17850,13 @@ BridgedClass _createCupertinoTextThemeDataBridge() {
       },
       'toString': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_53.CupertinoTextThemeData>(target, 'CupertinoTextThemeData');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.info);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.info);
         return t.toString(minLevel: minLevel);
       },
       'toDiagnosticsNode': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_53.CupertinoTextThemeData>(target, 'CupertinoTextThemeData');
         final name = D4.getOptionalNamedArg<String?>(named, 'name');
-        final style = D4.getOptionalNamedArg<$flutter_58.DiagnosticsTreeStyle?>(named, 'style');
+        final style = D4.getOptionalNamedArg<$flutter_57.DiagnosticsTreeStyle?>(named, 'style');
         return t.toDiagnosticsNode(name: name, style: style);
       },
       '==': (visitor, target, positional, named, typeArgs) {
@@ -17870,7 +17905,7 @@ BridgedClass _createCupertinoThemeBridge() {
     hierarchyDepth: 4,
     constructors: {
       '': (visitor, positional, named) {
-        final key = D4.getOptionalNamedArg<$flutter_59.Key?>(named, 'key');
+        final key = D4.getOptionalNamedArg<$flutter_58.Key?>(named, 'key');
         final data = D4.getRequiredNamedArg<$flutter_54.CupertinoThemeData>(named, 'data', 'CupertinoTheme');
         final child = D4.getRequiredNamedArg<$flutter_122.Widget>(named, 'child', 'CupertinoTheme');
         return $flutter_54.CupertinoTheme(key: key, data: data, child: child);
@@ -17894,28 +17929,28 @@ BridgedClass _createCupertinoThemeBridge() {
       'debugFillProperties': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_54.CupertinoTheme>(target, 'CupertinoTheme');
         D4.requireMinArgs(positional, 1, 'debugFillProperties');
-        final properties = D4.getRequiredArg<$flutter_58.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
+        final properties = D4.getRequiredArg<$flutter_57.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
         (t as dynamic).debugFillProperties(properties);
         return null;
       },
       'toStringShallow': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_54.CupertinoTheme>(target, 'CupertinoTheme');
         final joiner = D4.getNamedArgWithDefault<String>(named, 'joiner', ', ');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.debug);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.debug);
         return t.toStringShallow(joiner: joiner, minLevel: minLevel);
       },
       'toStringDeep': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_54.CupertinoTheme>(target, 'CupertinoTheme');
         final prefixLineOne = D4.getNamedArgWithDefault<String>(named, 'prefixLineOne', '');
         final prefixOtherLines = D4.getOptionalNamedArg<String?>(named, 'prefixOtherLines');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.debug);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.debug);
         final wrapWidth = D4.getNamedArgWithDefault<int>(named, 'wrapWidth', 65);
         return t.toStringDeep(prefixLineOne: prefixLineOne, prefixOtherLines: prefixOtherLines, minLevel: minLevel, wrapWidth: wrapWidth);
       },
       'toDiagnosticsNode': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_54.CupertinoTheme>(target, 'CupertinoTheme');
         final name = D4.getOptionalNamedArg<String?>(named, 'name');
-        final style = D4.getOptionalNamedArg<$flutter_58.DiagnosticsTreeStyle?>(named, 'style');
+        final style = D4.getOptionalNamedArg<$flutter_57.DiagnosticsTreeStyle?>(named, 'style');
         return t.toDiagnosticsNode(name: name, style: style);
       },
       'debugDescribeChildren': (visitor, target, positional, named, typeArgs) {
@@ -17924,7 +17959,7 @@ BridgedClass _createCupertinoThemeBridge() {
       },
       'toString': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_54.CupertinoTheme>(target, 'CupertinoTheme');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.info);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.info);
         return t.toString(minLevel: minLevel);
       },
       'build': (visitor, target, positional, named, typeArgs) {
@@ -17998,7 +18033,7 @@ BridgedClass _createInheritedCupertinoThemeBridge() {
     hierarchyDepth: 6,
     constructors: {
       '': (visitor, positional, named) {
-        final key = D4.getOptionalNamedArg<$flutter_59.Key?>(named, 'key');
+        final key = D4.getOptionalNamedArg<$flutter_58.Key?>(named, 'key');
         final theme = D4.getRequiredNamedArg<$flutter_54.CupertinoTheme>(named, 'theme', 'InheritedCupertinoTheme');
         final child = D4.getRequiredNamedArg<$flutter_122.Widget>(named, 'child', 'InheritedCupertinoTheme');
         return $flutter_54.InheritedCupertinoTheme(key: key, theme: theme, child: child);
@@ -18022,28 +18057,28 @@ BridgedClass _createInheritedCupertinoThemeBridge() {
       'debugFillProperties': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_54.InheritedCupertinoTheme>(target, 'InheritedCupertinoTheme');
         D4.requireMinArgs(positional, 1, 'debugFillProperties');
-        final properties = D4.getRequiredArg<$flutter_58.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
+        final properties = D4.getRequiredArg<$flutter_57.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
         (t as dynamic).debugFillProperties(properties);
         return null;
       },
       'toStringShallow': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_54.InheritedCupertinoTheme>(target, 'InheritedCupertinoTheme');
         final joiner = D4.getNamedArgWithDefault<String>(named, 'joiner', ', ');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.debug);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.debug);
         return t.toStringShallow(joiner: joiner, minLevel: minLevel);
       },
       'toStringDeep': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_54.InheritedCupertinoTheme>(target, 'InheritedCupertinoTheme');
         final prefixLineOne = D4.getNamedArgWithDefault<String>(named, 'prefixLineOne', '');
         final prefixOtherLines = D4.getOptionalNamedArg<String?>(named, 'prefixOtherLines');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.debug);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.debug);
         final wrapWidth = D4.getNamedArgWithDefault<int>(named, 'wrapWidth', 65);
         return t.toStringDeep(prefixLineOne: prefixLineOne, prefixOtherLines: prefixOtherLines, minLevel: minLevel, wrapWidth: wrapWidth);
       },
       'toDiagnosticsNode': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_54.InheritedCupertinoTheme>(target, 'InheritedCupertinoTheme');
         final name = D4.getOptionalNamedArg<String?>(named, 'name');
-        final style = D4.getOptionalNamedArg<$flutter_58.DiagnosticsTreeStyle?>(named, 'style');
+        final style = D4.getOptionalNamedArg<$flutter_57.DiagnosticsTreeStyle?>(named, 'style');
         return t.toDiagnosticsNode(name: name, style: style);
       },
       'debugDescribeChildren': (visitor, target, positional, named, typeArgs) {
@@ -18052,7 +18087,7 @@ BridgedClass _createInheritedCupertinoThemeBridge() {
       },
       'toString': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_54.InheritedCupertinoTheme>(target, 'InheritedCupertinoTheme');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.info);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.info);
         return t.toString(minLevel: minLevel);
       },
       'updateShouldNotify': (visitor, target, positional, named, typeArgs) {
@@ -18172,7 +18207,7 @@ BridgedClass _createCupertinoThemeDataBridge() {
       'debugFillProperties': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_54.CupertinoThemeData>(target, 'CupertinoThemeData');
         D4.requireMinArgs(positional, 1, 'debugFillProperties');
-        final properties = D4.getRequiredArg<$flutter_58.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
+        final properties = D4.getRequiredArg<$flutter_57.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
         (t as dynamic).debugFillProperties(properties);
         return null;
       },
@@ -18182,13 +18217,13 @@ BridgedClass _createCupertinoThemeDataBridge() {
       },
       'toString': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_54.CupertinoThemeData>(target, 'CupertinoThemeData');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.info);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.info);
         return t.toString(minLevel: minLevel);
       },
       'toDiagnosticsNode': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_54.CupertinoThemeData>(target, 'CupertinoThemeData');
         final name = D4.getOptionalNamedArg<String?>(named, 'name');
-        final style = D4.getOptionalNamedArg<$flutter_58.DiagnosticsTreeStyle?>(named, 'style');
+        final style = D4.getOptionalNamedArg<$flutter_57.DiagnosticsTreeStyle?>(named, 'style');
         return t.toDiagnosticsNode(name: name, style: style);
       },
       '==': (visitor, target, positional, named, typeArgs) {
@@ -18328,7 +18363,7 @@ BridgedClass _createCupertinoThumbPainterBridge() {
           return $flutter_55.CupertinoThumbPainter(color: color);
         }
         if (named.containsKey('shadows')) {
-          final shadows = D4.coerceList<$flutter_73.BoxShadow>(named['shadows'], 'shadows');
+          final shadows = D4.coerceList<$flutter_72.BoxShadow>(named['shadows'], 'shadows');
           return $flutter_55.CupertinoThumbPainter(color: color, shadows: shadows);
         }
         throw StateError('Unreachable: all named parameter combinations should be covered');
@@ -18339,7 +18374,7 @@ BridgedClass _createCupertinoThumbPainterBridge() {
           return $flutter_55.CupertinoThumbPainter.switchThumb(color: color);
         }
         if (named.containsKey('shadows')) {
-          final shadows = D4.coerceList<$flutter_73.BoxShadow>(named['shadows'], 'shadows');
+          final shadows = D4.coerceList<$flutter_72.BoxShadow>(named['shadows'], 'shadows');
           return $flutter_55.CupertinoThumbPainter.switchThumb(color: color, shadows: shadows);
         }
         throw StateError('Unreachable: all named parameter combinations should be covered');
@@ -18387,9 +18422,9 @@ BridgedClass _createCupertinoThumbPainterBridge() {
 
 BridgedClass _createDiagnosticsPropertyBridge() {
   return BridgedClass(
-    nativeType: $flutter_58.DiagnosticsProperty,
+    nativeType: $flutter_57.DiagnosticsProperty,
     name: 'DiagnosticsProperty',
-    isAssignable: (v) => v is $flutter_58.DiagnosticsProperty,
+    isAssignable: (v) => v is $flutter_57.DiagnosticsProperty,
     hierarchyDepth: 1,
     constructors: {
       '': (visitor, positional, named) {
@@ -18407,14 +18442,14 @@ BridgedClass _createDiagnosticsPropertyBridge() {
         final expandableValue = D4.getNamedArgWithDefault<bool>(named, 'expandableValue', false);
         final allowWrap = D4.getNamedArgWithDefault<bool>(named, 'allowWrap', true);
         final allowNameWrap = D4.getNamedArgWithDefault<bool>(named, 'allowNameWrap', true);
-        final style = D4.getNamedArgWithDefault<$flutter_58.DiagnosticsTreeStyle>(named, 'style', $flutter_58.DiagnosticsTreeStyle.singleLine);
-        final level = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'level', $flutter_58.DiagnosticLevel.info);
+        final style = D4.getNamedArgWithDefault<$flutter_57.DiagnosticsTreeStyle>(named, 'style', $flutter_57.DiagnosticsTreeStyle.singleLine);
+        final level = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'level', $flutter_57.DiagnosticLevel.info);
         if (!named.containsKey('defaultValue')) {
-          return $flutter_58.DiagnosticsProperty(name, value, description: description, ifNull: ifNull, ifEmpty: ifEmpty, showName: showName, showSeparator: showSeparator, tooltip: tooltip, missingIfNull: missingIfNull, linePrefix: linePrefix, expandableValue: expandableValue, allowWrap: allowWrap, allowNameWrap: allowNameWrap, style: style, level: level);
+          return $flutter_57.DiagnosticsProperty(name, value, description: description, ifNull: ifNull, ifEmpty: ifEmpty, showName: showName, showSeparator: showSeparator, tooltip: tooltip, missingIfNull: missingIfNull, linePrefix: linePrefix, expandableValue: expandableValue, allowWrap: allowWrap, allowNameWrap: allowNameWrap, style: style, level: level);
         }
         if (named.containsKey('defaultValue')) {
           final defaultValue = D4.getRequiredNamedArg<Object?>(named, 'defaultValue', 'DiagnosticsProperty');
-          return $flutter_58.DiagnosticsProperty(name, value, description: description, ifNull: ifNull, ifEmpty: ifEmpty, showName: showName, showSeparator: showSeparator, tooltip: tooltip, missingIfNull: missingIfNull, linePrefix: linePrefix, expandableValue: expandableValue, allowWrap: allowWrap, allowNameWrap: allowNameWrap, style: style, level: level, defaultValue: defaultValue);
+          return $flutter_57.DiagnosticsProperty(name, value, description: description, ifNull: ifNull, ifEmpty: ifEmpty, showName: showName, showSeparator: showSeparator, tooltip: tooltip, missingIfNull: missingIfNull, linePrefix: linePrefix, expandableValue: expandableValue, allowWrap: allowWrap, allowNameWrap: allowNameWrap, style: style, level: level, defaultValue: defaultValue);
         }
         throw StateError('Unreachable: all named parameter combinations should be covered');
       },
@@ -18435,94 +18470,94 @@ BridgedClass _createDiagnosticsPropertyBridge() {
         final expandableValue = D4.getNamedArgWithDefault<bool>(named, 'expandableValue', false);
         final allowWrap = D4.getNamedArgWithDefault<bool>(named, 'allowWrap', true);
         final allowNameWrap = D4.getNamedArgWithDefault<bool>(named, 'allowNameWrap', true);
-        final style = D4.getNamedArgWithDefault<$flutter_58.DiagnosticsTreeStyle>(named, 'style', $flutter_58.DiagnosticsTreeStyle.singleLine);
-        final level = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'level', $flutter_58.DiagnosticLevel.info);
+        final style = D4.getNamedArgWithDefault<$flutter_57.DiagnosticsTreeStyle>(named, 'style', $flutter_57.DiagnosticsTreeStyle.singleLine);
+        final level = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'level', $flutter_57.DiagnosticLevel.info);
         if (!named.containsKey('defaultValue')) {
-          return $flutter_58.DiagnosticsProperty.lazy(name, () { return D4.castCallbackResult<dynamic>(D4.callInterpreterCallback(visitor!, computeValueRaw, [])); }, description: description, ifNull: ifNull, ifEmpty: ifEmpty, showName: showName, showSeparator: showSeparator, tooltip: tooltip, missingIfNull: missingIfNull, expandableValue: expandableValue, allowWrap: allowWrap, allowNameWrap: allowNameWrap, style: style, level: level);
+          return $flutter_57.DiagnosticsProperty.lazy(name, () { return D4.castCallbackResult<dynamic>(D4.callInterpreterCallback(visitor!, computeValueRaw, [])); }, description: description, ifNull: ifNull, ifEmpty: ifEmpty, showName: showName, showSeparator: showSeparator, tooltip: tooltip, missingIfNull: missingIfNull, expandableValue: expandableValue, allowWrap: allowWrap, allowNameWrap: allowNameWrap, style: style, level: level);
         }
         if (named.containsKey('defaultValue')) {
           final defaultValue = D4.getRequiredNamedArg<Object?>(named, 'defaultValue', 'DiagnosticsProperty');
-          return $flutter_58.DiagnosticsProperty.lazy(name, () { return D4.castCallbackResult<dynamic>(D4.callInterpreterCallback(visitor!, computeValueRaw, [])); }, description: description, ifNull: ifNull, ifEmpty: ifEmpty, showName: showName, showSeparator: showSeparator, tooltip: tooltip, missingIfNull: missingIfNull, expandableValue: expandableValue, allowWrap: allowWrap, allowNameWrap: allowNameWrap, style: style, level: level, defaultValue: defaultValue);
+          return $flutter_57.DiagnosticsProperty.lazy(name, () { return D4.castCallbackResult<dynamic>(D4.callInterpreterCallback(visitor!, computeValueRaw, [])); }, description: description, ifNull: ifNull, ifEmpty: ifEmpty, showName: showName, showSeparator: showSeparator, tooltip: tooltip, missingIfNull: missingIfNull, expandableValue: expandableValue, allowWrap: allowWrap, allowNameWrap: allowNameWrap, style: style, level: level, defaultValue: defaultValue);
         }
         throw StateError('Unreachable: all named parameter combinations should be covered');
       },
     },
     getters: {
-      'expandableValue': (visitor, target) => D4.validateTarget<$flutter_58.DiagnosticsProperty>(target, 'DiagnosticsProperty').expandableValue,
-      'allowWrap': (visitor, target) => D4.validateTarget<$flutter_58.DiagnosticsProperty>(target, 'DiagnosticsProperty').allowWrap,
-      'allowNameWrap': (visitor, target) => D4.validateTarget<$flutter_58.DiagnosticsProperty>(target, 'DiagnosticsProperty').allowNameWrap,
-      'ifNull': (visitor, target) => D4.validateTarget<$flutter_58.DiagnosticsProperty>(target, 'DiagnosticsProperty').ifNull,
-      'ifEmpty': (visitor, target) => D4.validateTarget<$flutter_58.DiagnosticsProperty>(target, 'DiagnosticsProperty').ifEmpty,
-      'tooltip': (visitor, target) => D4.validateTarget<$flutter_58.DiagnosticsProperty>(target, 'DiagnosticsProperty').tooltip,
-      'missingIfNull': (visitor, target) => D4.validateTarget<$flutter_58.DiagnosticsProperty>(target, 'DiagnosticsProperty').missingIfNull,
-      'defaultValue': (visitor, target) => D4.validateTarget<$flutter_58.DiagnosticsProperty>(target, 'DiagnosticsProperty').defaultValue,
-      'propertyType': (visitor, target) => D4.validateTarget<$flutter_58.DiagnosticsProperty>(target, 'DiagnosticsProperty').propertyType,
-      'value': (visitor, target) => D4.validateTarget<$flutter_58.DiagnosticsProperty>(target, 'DiagnosticsProperty').value,
-      'exception': (visitor, target) => D4.validateTarget<$flutter_58.DiagnosticsProperty>(target, 'DiagnosticsProperty').exception,
-      'isInteresting': (visitor, target) => D4.validateTarget<$flutter_58.DiagnosticsProperty>(target, 'DiagnosticsProperty').isInteresting,
-      'level': (visitor, target) => D4.validateTarget<$flutter_58.DiagnosticsProperty>(target, 'DiagnosticsProperty').level,
-      'name': (visitor, target) => D4.validateTarget<$flutter_58.DiagnosticsProperty>(target, 'DiagnosticsProperty').name,
-      'showSeparator': (visitor, target) => D4.validateTarget<$flutter_58.DiagnosticsProperty>(target, 'DiagnosticsProperty').showSeparator,
-      'showName': (visitor, target) => D4.validateTarget<$flutter_58.DiagnosticsProperty>(target, 'DiagnosticsProperty').showName,
-      'linePrefix': (visitor, target) => D4.validateTarget<$flutter_58.DiagnosticsProperty>(target, 'DiagnosticsProperty').linePrefix,
-      'emptyBodyDescription': (visitor, target) => D4.validateTarget<$flutter_58.DiagnosticsProperty>(target, 'DiagnosticsProperty').emptyBodyDescription,
-      'style': (visitor, target) => D4.validateTarget<$flutter_58.DiagnosticsProperty>(target, 'DiagnosticsProperty').style,
-      'allowTruncate': (visitor, target) => D4.validateTarget<$flutter_58.DiagnosticsProperty>(target, 'DiagnosticsProperty').allowTruncate,
-      'textTreeConfiguration': (visitor, target) => D4.validateTarget<$flutter_58.DiagnosticsProperty>(target, 'DiagnosticsProperty').textTreeConfiguration,
+      'expandableValue': (visitor, target) => D4.validateTarget<$flutter_57.DiagnosticsProperty>(target, 'DiagnosticsProperty').expandableValue,
+      'allowWrap': (visitor, target) => D4.validateTarget<$flutter_57.DiagnosticsProperty>(target, 'DiagnosticsProperty').allowWrap,
+      'allowNameWrap': (visitor, target) => D4.validateTarget<$flutter_57.DiagnosticsProperty>(target, 'DiagnosticsProperty').allowNameWrap,
+      'ifNull': (visitor, target) => D4.validateTarget<$flutter_57.DiagnosticsProperty>(target, 'DiagnosticsProperty').ifNull,
+      'ifEmpty': (visitor, target) => D4.validateTarget<$flutter_57.DiagnosticsProperty>(target, 'DiagnosticsProperty').ifEmpty,
+      'tooltip': (visitor, target) => D4.validateTarget<$flutter_57.DiagnosticsProperty>(target, 'DiagnosticsProperty').tooltip,
+      'missingIfNull': (visitor, target) => D4.validateTarget<$flutter_57.DiagnosticsProperty>(target, 'DiagnosticsProperty').missingIfNull,
+      'defaultValue': (visitor, target) => D4.validateTarget<$flutter_57.DiagnosticsProperty>(target, 'DiagnosticsProperty').defaultValue,
+      'propertyType': (visitor, target) => D4.validateTarget<$flutter_57.DiagnosticsProperty>(target, 'DiagnosticsProperty').propertyType,
+      'value': (visitor, target) => D4.validateTarget<$flutter_57.DiagnosticsProperty>(target, 'DiagnosticsProperty').value,
+      'exception': (visitor, target) => D4.validateTarget<$flutter_57.DiagnosticsProperty>(target, 'DiagnosticsProperty').exception,
+      'isInteresting': (visitor, target) => D4.validateTarget<$flutter_57.DiagnosticsProperty>(target, 'DiagnosticsProperty').isInteresting,
+      'level': (visitor, target) => D4.validateTarget<$flutter_57.DiagnosticsProperty>(target, 'DiagnosticsProperty').level,
+      'name': (visitor, target) => D4.validateTarget<$flutter_57.DiagnosticsProperty>(target, 'DiagnosticsProperty').name,
+      'showSeparator': (visitor, target) => D4.validateTarget<$flutter_57.DiagnosticsProperty>(target, 'DiagnosticsProperty').showSeparator,
+      'showName': (visitor, target) => D4.validateTarget<$flutter_57.DiagnosticsProperty>(target, 'DiagnosticsProperty').showName,
+      'linePrefix': (visitor, target) => D4.validateTarget<$flutter_57.DiagnosticsProperty>(target, 'DiagnosticsProperty').linePrefix,
+      'emptyBodyDescription': (visitor, target) => D4.validateTarget<$flutter_57.DiagnosticsProperty>(target, 'DiagnosticsProperty').emptyBodyDescription,
+      'style': (visitor, target) => D4.validateTarget<$flutter_57.DiagnosticsProperty>(target, 'DiagnosticsProperty').style,
+      'allowTruncate': (visitor, target) => D4.validateTarget<$flutter_57.DiagnosticsProperty>(target, 'DiagnosticsProperty').allowTruncate,
+      'textTreeConfiguration': (visitor, target) => D4.validateTarget<$flutter_57.DiagnosticsProperty>(target, 'DiagnosticsProperty').textTreeConfiguration,
     },
     methods: {
       'toJsonMap': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_58.DiagnosticsProperty>(target, 'DiagnosticsProperty');
+        final t = D4.validateTarget<$flutter_57.DiagnosticsProperty>(target, 'DiagnosticsProperty');
         D4.requireMinArgs(positional, 1, 'toJsonMap');
-        final delegate = D4.getRequiredArg<$flutter_58.DiagnosticsSerializationDelegate>(positional, 0, 'delegate', 'toJsonMap');
+        final delegate = D4.getRequiredArg<$flutter_57.DiagnosticsSerializationDelegate>(positional, 0, 'delegate', 'toJsonMap');
         return t.toJsonMap(delegate);
       },
       'valueToString': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_58.DiagnosticsProperty>(target, 'DiagnosticsProperty');
-        final parentConfiguration = D4.getOptionalNamedArg<$flutter_58.TextTreeConfiguration?>(named, 'parentConfiguration');
+        final t = D4.validateTarget<$flutter_57.DiagnosticsProperty>(target, 'DiagnosticsProperty');
+        final parentConfiguration = D4.getOptionalNamedArg<$flutter_57.TextTreeConfiguration?>(named, 'parentConfiguration');
         return t.valueToString(parentConfiguration: parentConfiguration);
       },
       'toDescription': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_58.DiagnosticsProperty>(target, 'DiagnosticsProperty');
-        final parentConfiguration = D4.getOptionalNamedArg<$flutter_58.TextTreeConfiguration?>(named, 'parentConfiguration');
+        final t = D4.validateTarget<$flutter_57.DiagnosticsProperty>(target, 'DiagnosticsProperty');
+        final parentConfiguration = D4.getOptionalNamedArg<$flutter_57.TextTreeConfiguration?>(named, 'parentConfiguration');
         return t.toDescription(parentConfiguration: parentConfiguration);
       },
       'getProperties': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_58.DiagnosticsProperty>(target, 'DiagnosticsProperty');
+        final t = D4.validateTarget<$flutter_57.DiagnosticsProperty>(target, 'DiagnosticsProperty');
         return t.getProperties();
       },
       'getChildren': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_58.DiagnosticsProperty>(target, 'DiagnosticsProperty');
+        final t = D4.validateTarget<$flutter_57.DiagnosticsProperty>(target, 'DiagnosticsProperty');
         return t.getChildren();
       },
       'isFiltered': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_58.DiagnosticsProperty>(target, 'DiagnosticsProperty');
+        final t = D4.validateTarget<$flutter_57.DiagnosticsProperty>(target, 'DiagnosticsProperty');
         D4.requireMinArgs(positional, 1, 'isFiltered');
-        final minLevel = D4.getRequiredArg<$flutter_58.DiagnosticLevel>(positional, 0, 'minLevel', 'isFiltered');
+        final minLevel = D4.getRequiredArg<$flutter_57.DiagnosticLevel>(positional, 0, 'minLevel', 'isFiltered');
         return t.isFiltered(minLevel);
       },
       'toTimelineArguments': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_58.DiagnosticsProperty>(target, 'DiagnosticsProperty');
+        final t = D4.validateTarget<$flutter_57.DiagnosticsProperty>(target, 'DiagnosticsProperty');
         return t.toTimelineArguments();
       },
       'toJsonMapIterative': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_58.DiagnosticsProperty>(target, 'DiagnosticsProperty');
+        final t = D4.validateTarget<$flutter_57.DiagnosticsProperty>(target, 'DiagnosticsProperty');
         D4.requireMinArgs(positional, 1, 'toJsonMapIterative');
-        final delegate = D4.getRequiredArg<$flutter_58.DiagnosticsSerializationDelegate>(positional, 0, 'delegate', 'toJsonMapIterative');
+        final delegate = D4.getRequiredArg<$flutter_57.DiagnosticsSerializationDelegate>(positional, 0, 'delegate', 'toJsonMapIterative');
         return t.toJsonMapIterative(delegate);
       },
       'toString': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_58.DiagnosticsProperty>(target, 'DiagnosticsProperty');
-        final parentConfiguration = D4.getOptionalNamedArg<$flutter_58.TextTreeConfiguration?>(named, 'parentConfiguration');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.info);
+        final t = D4.validateTarget<$flutter_57.DiagnosticsProperty>(target, 'DiagnosticsProperty');
+        final parentConfiguration = D4.getOptionalNamedArg<$flutter_57.TextTreeConfiguration?>(named, 'parentConfiguration');
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.info);
         return t.toString(parentConfiguration: parentConfiguration, minLevel: minLevel);
       },
       'toStringDeep': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_58.DiagnosticsProperty>(target, 'DiagnosticsProperty');
+        final t = D4.validateTarget<$flutter_57.DiagnosticsProperty>(target, 'DiagnosticsProperty');
         final prefixLineOne = D4.getNamedArgWithDefault<String>(named, 'prefixLineOne', '');
         final prefixOtherLines = D4.getOptionalNamedArg<String?>(named, 'prefixOtherLines');
-        final parentConfiguration = D4.getOptionalNamedArg<$flutter_58.TextTreeConfiguration?>(named, 'parentConfiguration');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.debug);
+        final parentConfiguration = D4.getOptionalNamedArg<$flutter_57.TextTreeConfiguration?>(named, 'parentConfiguration');
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.debug);
         final wrapWidth = D4.getNamedArgWithDefault<int>(named, 'wrapWidth', 65);
         return t.toStringDeep(prefixLineOne: prefixLineOne, prefixOtherLines: prefixOtherLines, parentConfiguration: parentConfiguration, minLevel: minLevel, wrapWidth: wrapWidth);
       },
@@ -18575,46 +18610,46 @@ BridgedClass _createDiagnosticsPropertyBridge() {
 
 BridgedClass _createImageConfigurationBridge() {
   return BridgedClass(
-    nativeType: $flutter_76.ImageConfiguration,
+    nativeType: $flutter_75.ImageConfiguration,
     name: 'ImageConfiguration',
-    isAssignable: (v) => v is $flutter_76.ImageConfiguration,
+    isAssignable: (v) => v is $flutter_75.ImageConfiguration,
     constructors: {
       '': (visitor, positional, named) {
-        final bundle = D4.getOptionalNamedArg<$flutter_90.AssetBundle?>(named, 'bundle');
+        final bundle = D4.getOptionalNamedArg<$flutter_89.AssetBundle?>(named, 'bundle');
         final devicePixelRatio = D4.getOptionalNamedArg<double?>(named, 'devicePixelRatio');
         final locale = D4.getOptionalNamedArg<Locale?>(named, 'locale');
         final textDirection = D4.getOptionalNamedArg<TextDirection?>(named, 'textDirection');
         final size = D4.getOptionalNamedArg<Size?>(named, 'size');
-        final platform = D4.getOptionalNamedArg<$flutter_60.TargetPlatform?>(named, 'platform');
-        return $flutter_76.ImageConfiguration(bundle: bundle, devicePixelRatio: devicePixelRatio, locale: locale, textDirection: textDirection, size: size, platform: platform);
+        final platform = D4.getOptionalNamedArg<$flutter_59.TargetPlatform?>(named, 'platform');
+        return $flutter_75.ImageConfiguration(bundle: bundle, devicePixelRatio: devicePixelRatio, locale: locale, textDirection: textDirection, size: size, platform: platform);
       },
     },
     getters: {
-      'bundle': (visitor, target) => D4.validateTarget<$flutter_76.ImageConfiguration>(target, 'ImageConfiguration').bundle,
-      'devicePixelRatio': (visitor, target) => D4.validateTarget<$flutter_76.ImageConfiguration>(target, 'ImageConfiguration').devicePixelRatio,
-      'locale': (visitor, target) => D4.validateTarget<$flutter_76.ImageConfiguration>(target, 'ImageConfiguration').locale,
-      'textDirection': (visitor, target) => D4.validateTarget<$flutter_76.ImageConfiguration>(target, 'ImageConfiguration').textDirection,
-      'size': (visitor, target) => D4.validateTarget<$flutter_76.ImageConfiguration>(target, 'ImageConfiguration').size,
-      'platform': (visitor, target) => D4.validateTarget<$flutter_76.ImageConfiguration>(target, 'ImageConfiguration').platform,
-      'hashCode': (visitor, target) => D4.validateTarget<$flutter_76.ImageConfiguration>(target, 'ImageConfiguration').hashCode,
+      'bundle': (visitor, target) => D4.validateTarget<$flutter_75.ImageConfiguration>(target, 'ImageConfiguration').bundle,
+      'devicePixelRatio': (visitor, target) => D4.validateTarget<$flutter_75.ImageConfiguration>(target, 'ImageConfiguration').devicePixelRatio,
+      'locale': (visitor, target) => D4.validateTarget<$flutter_75.ImageConfiguration>(target, 'ImageConfiguration').locale,
+      'textDirection': (visitor, target) => D4.validateTarget<$flutter_75.ImageConfiguration>(target, 'ImageConfiguration').textDirection,
+      'size': (visitor, target) => D4.validateTarget<$flutter_75.ImageConfiguration>(target, 'ImageConfiguration').size,
+      'platform': (visitor, target) => D4.validateTarget<$flutter_75.ImageConfiguration>(target, 'ImageConfiguration').platform,
+      'hashCode': (visitor, target) => D4.validateTarget<$flutter_75.ImageConfiguration>(target, 'ImageConfiguration').hashCode,
     },
     methods: {
       'copyWith': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_76.ImageConfiguration>(target, 'ImageConfiguration');
-        final bundle = D4.getOptionalNamedArg<$flutter_90.AssetBundle?>(named, 'bundle');
+        final t = D4.validateTarget<$flutter_75.ImageConfiguration>(target, 'ImageConfiguration');
+        final bundle = D4.getOptionalNamedArg<$flutter_89.AssetBundle?>(named, 'bundle');
         final devicePixelRatio = D4.getOptionalNamedArg<double?>(named, 'devicePixelRatio');
         final locale = D4.getOptionalNamedArg<Locale?>(named, 'locale');
         final textDirection = D4.getOptionalNamedArg<TextDirection?>(named, 'textDirection');
         final size = D4.getOptionalNamedArg<Size?>(named, 'size');
-        final platform = D4.getOptionalNamedArg<$flutter_60.TargetPlatform?>(named, 'platform');
+        final platform = D4.getOptionalNamedArg<$flutter_59.TargetPlatform?>(named, 'platform');
         return t.copyWith(bundle: bundle, devicePixelRatio: devicePixelRatio, locale: locale, textDirection: textDirection, size: size, platform: platform);
       },
       'toString': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_76.ImageConfiguration>(target, 'ImageConfiguration');
+        final t = D4.validateTarget<$flutter_75.ImageConfiguration>(target, 'ImageConfiguration');
         return t.toString();
       },
       '==': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_76.ImageConfiguration>(target, 'ImageConfiguration');
+        final t = D4.validateTarget<$flutter_75.ImageConfiguration>(target, 'ImageConfiguration');
         // GEN-103: Dart spec — non-null == null is always false.
         if (positional.isEmpty || positional[0] == null) return false;
         final other = D4.getRequiredArg<Object>(positional, 0, 'other', 'operator==');
@@ -18622,7 +18657,7 @@ BridgedClass _createImageConfigurationBridge() {
       },
     },
     staticGetters: {
-      'empty': (visitor) => $flutter_76.ImageConfiguration.empty,
+      'empty': (visitor) => $flutter_75.ImageConfiguration.empty,
     },
     constructorSignatures: {
       '': 'const ImageConfiguration({AssetBundle? bundle, double? devicePixelRatio, Locale? locale, TextDirection? textDirection, Size? size, TargetPlatform? platform})',
@@ -18652,36 +18687,36 @@ BridgedClass _createImageConfigurationBridge() {
 
 BridgedClass _createImageProviderBridge() {
   return BridgedClass(
-    nativeType: $flutter_76.ImageProvider,
+    nativeType: $flutter_75.ImageProvider,
     name: 'ImageProvider',
-    isAssignable: (v) => v is $flutter_76.ImageProvider,
+    isAssignable: (v) => v is $flutter_75.ImageProvider,
     isAbstract: true,
     constructors: {
     },
     methods: {
       'resolve': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_76.ImageProvider>(target, 'ImageProvider');
+        final t = D4.validateTarget<$flutter_75.ImageProvider>(target, 'ImageProvider');
         D4.requireMinArgs(positional, 1, 'resolve');
-        final configuration = D4.getRequiredArg<$flutter_76.ImageConfiguration>(positional, 0, 'configuration', 'resolve');
+        final configuration = D4.getRequiredArg<$flutter_75.ImageConfiguration>(positional, 0, 'configuration', 'resolve');
         return t.resolve(configuration);
       },
       'createStream': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_76.ImageProvider>(target, 'ImageProvider');
+        final t = D4.validateTarget<$flutter_75.ImageProvider>(target, 'ImageProvider');
         D4.requireMinArgs(positional, 1, 'createStream');
-        final configuration = D4.getRequiredArg<$flutter_76.ImageConfiguration>(positional, 0, 'configuration', 'createStream');
+        final configuration = D4.getRequiredArg<$flutter_75.ImageConfiguration>(positional, 0, 'configuration', 'createStream');
         return t.createStream(configuration);
       },
       'obtainCacheStatus': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_76.ImageProvider>(target, 'ImageProvider');
-        final configuration = D4.getRequiredNamedArg<$flutter_76.ImageConfiguration>(named, 'configuration', 'obtainCacheStatus');
+        final t = D4.validateTarget<$flutter_75.ImageProvider>(target, 'ImageProvider');
+        final configuration = D4.getRequiredNamedArg<$flutter_75.ImageConfiguration>(named, 'configuration', 'obtainCacheStatus');
         final handleErrorRaw = named['handleError'];
         return (t as dynamic).obtainCacheStatus(configuration: configuration, handleError: handleErrorRaw == null ? null : (Object p0, StackTrace? p1) async { D4.callInterpreterCallback(visitor!, handleErrorRaw, [p0, p1]); await Future.delayed(const Duration(milliseconds: 1)); });
       },
       'resolveStreamForKey': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_76.ImageProvider>(target, 'ImageProvider');
+        final t = D4.validateTarget<$flutter_75.ImageProvider>(target, 'ImageProvider');
         D4.requireMinArgs(positional, 4, 'resolveStreamForKey');
-        final configuration = D4.getRequiredArg<$flutter_76.ImageConfiguration>(positional, 0, 'configuration', 'resolveStreamForKey');
-        final stream = D4.getRequiredArg<$flutter_77.ImageStream>(positional, 1, 'stream', 'resolveStreamForKey');
+        final configuration = D4.getRequiredArg<$flutter_75.ImageConfiguration>(positional, 0, 'configuration', 'resolveStreamForKey');
+        final stream = D4.getRequiredArg<$flutter_76.ImageStream>(positional, 1, 'stream', 'resolveStreamForKey');
         final key = D4.getRequiredArg<Object>(positional, 2, 'key', 'resolveStreamForKey');
         if (positional.length <= 3) {
           throw ArgumentError('resolveStreamForKey: Missing required argument "handleError" at position 3');
@@ -18691,19 +18726,19 @@ BridgedClass _createImageProviderBridge() {
         return null;
       },
       'evict': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_76.ImageProvider>(target, 'ImageProvider');
-        final cache = D4.getOptionalNamedArg<$flutter_75.ImageCache?>(named, 'cache');
-        final configuration = D4.getNamedArgWithDefault<$flutter_76.ImageConfiguration>(named, 'configuration', $flutter_76.ImageConfiguration.empty);
+        final t = D4.validateTarget<$flutter_75.ImageProvider>(target, 'ImageProvider');
+        final cache = D4.getOptionalNamedArg<$flutter_74.ImageCache?>(named, 'cache');
+        final configuration = D4.getNamedArgWithDefault<$flutter_75.ImageConfiguration>(named, 'configuration', $flutter_75.ImageConfiguration.empty);
         return t.evict(cache: cache, configuration: configuration);
       },
       'obtainKey': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_76.ImageProvider>(target, 'ImageProvider');
+        final t = D4.validateTarget<$flutter_75.ImageProvider>(target, 'ImageProvider');
         D4.requireMinArgs(positional, 1, 'obtainKey');
-        final configuration = D4.getRequiredArg<$flutter_76.ImageConfiguration>(positional, 0, 'configuration', 'obtainKey');
+        final configuration = D4.getRequiredArg<$flutter_75.ImageConfiguration>(positional, 0, 'configuration', 'obtainKey');
         return t.obtainKey(configuration);
       },
       'loadImage': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_76.ImageProvider>(target, 'ImageProvider');
+        final t = D4.validateTarget<$flutter_75.ImageProvider>(target, 'ImageProvider');
         D4.requireMinArgs(positional, 2, 'loadImage');
         final key = D4.getRequiredArg<Object>(positional, 0, 'key', 'loadImage');
         if (positional.length <= 1) {
@@ -18713,7 +18748,7 @@ BridgedClass _createImageProviderBridge() {
         return (t as dynamic).loadImage(key, (ImmutableBuffer p0, {TargetImageSize Function(int, int)? getTargetSize}) { return Future.value(D4.callInterpreterCallback(visitor!, decodeRaw, [p0], {'getTargetSize': getTargetSize})).then((v) => v as Codec); });
       },
       'toString': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_76.ImageProvider>(target, 'ImageProvider');
+        final t = D4.validateTarget<$flutter_75.ImageProvider>(target, 'ImageProvider');
         return t.toString();
       },
     },
@@ -18736,87 +18771,87 @@ BridgedClass _createImageProviderBridge() {
 
 BridgedClass _createTextSpanBridge() {
   return BridgedClass(
-    nativeType: $flutter_82.TextSpan,
+    nativeType: $flutter_81.TextSpan,
     name: 'TextSpan',
-    isAssignable: (v) => v is $flutter_82.TextSpan,
+    isAssignable: (v) => v is $flutter_81.TextSpan,
     hierarchyDepth: 5,
     constructors: {
       '': (visitor, positional, named) {
         final text = D4.getOptionalNamedArg<String?>(named, 'text');
-        final children = D4.coerceListOrNull<$flutter_78.InlineSpan>(named['children'], 'children');
-        final style = D4.getOptionalNamedArg<$flutter_83.TextStyle?>(named, 'style');
-        final recognizer = D4.getOptionalNamedArg<$flutter_64.GestureRecognizer?>(named, 'recognizer');
-        final mouseCursor = D4.getOptionalNamedArg<$flutter_92.MouseCursor?>(named, 'mouseCursor');
+        final children = D4.coerceListOrNull<$flutter_77.InlineSpan>(named['children'], 'children');
+        final style = D4.getOptionalNamedArg<$flutter_82.TextStyle?>(named, 'style');
+        final recognizer = D4.getOptionalNamedArg<$flutter_63.GestureRecognizer?>(named, 'recognizer');
+        final mouseCursor = D4.getOptionalNamedArg<$flutter_91.MouseCursor?>(named, 'mouseCursor');
         final onEnterRaw = named['onEnter'];
         final onExitRaw = named['onExit'];
         final semanticsLabel = D4.getOptionalNamedArg<String?>(named, 'semanticsLabel');
         final semanticsIdentifier = D4.getOptionalNamedArg<String?>(named, 'semanticsIdentifier');
         final locale = D4.getOptionalNamedArg<Locale?>(named, 'locale');
         final spellOut = D4.getOptionalNamedArg<bool?>(named, 'spellOut');
-        return $flutter_82.TextSpan(text: text, children: children, style: style, recognizer: recognizer, mouseCursor: mouseCursor, onEnter: onEnterRaw == null ? null : ($flutter_61.PointerEnterEvent p0) async { D4.callInterpreterCallback(visitor!, onEnterRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onExit: onExitRaw == null ? null : ($flutter_61.PointerExitEvent p0) async { D4.callInterpreterCallback(visitor!, onExitRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, semanticsLabel: semanticsLabel, semanticsIdentifier: semanticsIdentifier, locale: locale, spellOut: spellOut);
+        return $flutter_81.TextSpan(text: text, children: children, style: style, recognizer: recognizer, mouseCursor: mouseCursor, onEnter: onEnterRaw == null ? null : ($flutter_60.PointerEnterEvent p0) async { D4.callInterpreterCallback(visitor!, onEnterRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onExit: onExitRaw == null ? null : ($flutter_60.PointerExitEvent p0) async { D4.callInterpreterCallback(visitor!, onExitRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, semanticsLabel: semanticsLabel, semanticsIdentifier: semanticsIdentifier, locale: locale, spellOut: spellOut);
       },
     },
     getters: {
-      'text': (visitor, target) => D4.validateTarget<$flutter_82.TextSpan>(target, 'TextSpan').text,
-      'children': (visitor, target) => D4.validateTarget<$flutter_82.TextSpan>(target, 'TextSpan').children,
-      'recognizer': (visitor, target) => D4.validateTarget<$flutter_82.TextSpan>(target, 'TextSpan').recognizer,
-      'mouseCursor': (visitor, target) => D4.validateTarget<$flutter_82.TextSpan>(target, 'TextSpan').mouseCursor,
-      'onEnter': (visitor, target) => D4.validateTarget<$flutter_82.TextSpan>(target, 'TextSpan').onEnter,
-      'onExit': (visitor, target) => D4.validateTarget<$flutter_82.TextSpan>(target, 'TextSpan').onExit,
-      'semanticsLabel': (visitor, target) => D4.validateTarget<$flutter_82.TextSpan>(target, 'TextSpan').semanticsLabel,
-      'semanticsIdentifier': (visitor, target) => D4.validateTarget<$flutter_82.TextSpan>(target, 'TextSpan').semanticsIdentifier,
-      'locale': (visitor, target) => D4.validateTarget<$flutter_82.TextSpan>(target, 'TextSpan').locale,
-      'spellOut': (visitor, target) => D4.validateTarget<$flutter_82.TextSpan>(target, 'TextSpan').spellOut,
-      'cursor': (visitor, target) => (D4.validateTarget<$flutter_82.TextSpan>(target, 'TextSpan') as dynamic).cursor,
-      'validForMouseTracker': (visitor, target) => D4.validateTarget<$flutter_82.TextSpan>(target, 'TextSpan').validForMouseTracker,
-      'hashCode': (visitor, target) => D4.validateTarget<$flutter_82.TextSpan>(target, 'TextSpan').hashCode,
-      'style': (visitor, target) => D4.validateTarget<$flutter_82.TextSpan>(target, 'TextSpan').style,
+      'text': (visitor, target) => D4.validateTarget<$flutter_81.TextSpan>(target, 'TextSpan').text,
+      'children': (visitor, target) => D4.validateTarget<$flutter_81.TextSpan>(target, 'TextSpan').children,
+      'recognizer': (visitor, target) => D4.validateTarget<$flutter_81.TextSpan>(target, 'TextSpan').recognizer,
+      'mouseCursor': (visitor, target) => D4.validateTarget<$flutter_81.TextSpan>(target, 'TextSpan').mouseCursor,
+      'onEnter': (visitor, target) => D4.validateTarget<$flutter_81.TextSpan>(target, 'TextSpan').onEnter,
+      'onExit': (visitor, target) => D4.validateTarget<$flutter_81.TextSpan>(target, 'TextSpan').onExit,
+      'semanticsLabel': (visitor, target) => D4.validateTarget<$flutter_81.TextSpan>(target, 'TextSpan').semanticsLabel,
+      'semanticsIdentifier': (visitor, target) => D4.validateTarget<$flutter_81.TextSpan>(target, 'TextSpan').semanticsIdentifier,
+      'locale': (visitor, target) => D4.validateTarget<$flutter_81.TextSpan>(target, 'TextSpan').locale,
+      'spellOut': (visitor, target) => D4.validateTarget<$flutter_81.TextSpan>(target, 'TextSpan').spellOut,
+      'cursor': (visitor, target) => (D4.validateTarget<$flutter_81.TextSpan>(target, 'TextSpan') as dynamic).cursor,
+      'validForMouseTracker': (visitor, target) => D4.validateTarget<$flutter_81.TextSpan>(target, 'TextSpan').validForMouseTracker,
+      'hashCode': (visitor, target) => D4.validateTarget<$flutter_81.TextSpan>(target, 'TextSpan').hashCode,
+      'style': (visitor, target) => D4.validateTarget<$flutter_81.TextSpan>(target, 'TextSpan').style,
     },
     methods: {
       'handleEvent': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_82.TextSpan>(target, 'TextSpan');
+        final t = D4.validateTarget<$flutter_81.TextSpan>(target, 'TextSpan');
         D4.requireMinArgs(positional, 2, 'handleEvent');
-        final event = D4.getRequiredArg<$flutter_61.PointerEvent>(positional, 0, 'event', 'handleEvent');
-        final entry = D4.getRequiredArg<$flutter_62.HitTestEntry<$flutter_62.HitTestTarget>>(positional, 1, 'entry', 'handleEvent');
+        final event = D4.getRequiredArg<$flutter_60.PointerEvent>(positional, 0, 'event', 'handleEvent');
+        final entry = D4.getRequiredArg<$flutter_61.HitTestEntry<$flutter_61.HitTestTarget>>(positional, 1, 'entry', 'handleEvent');
         t.handleEvent(event, entry);
         return null;
       },
       'build': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_82.TextSpan>(target, 'TextSpan');
+        final t = D4.validateTarget<$flutter_81.TextSpan>(target, 'TextSpan');
         D4.requireMinArgs(positional, 1, 'build');
         final builder = D4.getRequiredArg<ParagraphBuilder>(positional, 0, 'builder', 'build');
-        final textScaler = D4.getNamedArgWithDefault<$flutter_81.TextScaler>(named, 'textScaler', $flutter_81.TextScaler.noScaling);
-        final dimensions = D4.coerceListOrNull<$flutter_80.PlaceholderDimensions>(named['dimensions'], 'dimensions');
+        final textScaler = D4.getNamedArgWithDefault<$flutter_80.TextScaler>(named, 'textScaler', $flutter_80.TextScaler.noScaling);
+        final dimensions = D4.coerceListOrNull<$flutter_79.PlaceholderDimensions>(named['dimensions'], 'dimensions');
         (t as dynamic).build(builder, textScaler: textScaler, dimensions: dimensions);
         return null;
       },
       'visitChildren': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_82.TextSpan>(target, 'TextSpan');
+        final t = D4.validateTarget<$flutter_81.TextSpan>(target, 'TextSpan');
         D4.requireMinArgs(positional, 1, 'visitChildren');
         if (positional.isEmpty) {
           throw ArgumentError('visitChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        return t.visitChildren((($flutter_78.InlineSpan p0) { return D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]) as bool; }) as bool Function($flutter_78.InlineSpan));
+        return t.visitChildren((($flutter_77.InlineSpan p0) { return D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]) as bool; }) as bool Function($flutter_77.InlineSpan));
       },
       'visitDirectChildren': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_82.TextSpan>(target, 'TextSpan');
+        final t = D4.validateTarget<$flutter_81.TextSpan>(target, 'TextSpan');
         D4.requireMinArgs(positional, 1, 'visitDirectChildren');
         if (positional.isEmpty) {
           throw ArgumentError('visitDirectChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        return t.visitDirectChildren((($flutter_78.InlineSpan p0) { return D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]) as bool; }) as bool Function($flutter_78.InlineSpan));
+        return t.visitDirectChildren((($flutter_77.InlineSpan p0) { return D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]) as bool; }) as bool Function($flutter_77.InlineSpan));
       },
       'getSpanForPositionVisitor': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_82.TextSpan>(target, 'TextSpan');
+        final t = D4.validateTarget<$flutter_81.TextSpan>(target, 'TextSpan');
         D4.requireMinArgs(positional, 2, 'getSpanForPositionVisitor');
         final position = D4.getRequiredArg<TextPosition>(positional, 0, 'position', 'getSpanForPositionVisitor');
-        final offset = D4.getRequiredArg<$flutter_78.Accumulator>(positional, 1, 'offset', 'getSpanForPositionVisitor');
+        final offset = D4.getRequiredArg<$flutter_77.Accumulator>(positional, 1, 'offset', 'getSpanForPositionVisitor');
         return t.getSpanForPositionVisitor(position, offset);
       },
       'computeToPlainText': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_82.TextSpan>(target, 'TextSpan');
+        final t = D4.validateTarget<$flutter_81.TextSpan>(target, 'TextSpan');
         D4.requireMinArgs(positional, 1, 'computeToPlainText');
         final buffer = D4.getRequiredArg<StringBuffer>(positional, 0, 'buffer', 'computeToPlainText');
         final includeSemanticsLabels = D4.getNamedArgWithDefault<bool>(named, 'includeSemanticsLabels', true);
@@ -18825,98 +18860,98 @@ BridgedClass _createTextSpanBridge() {
         return null;
       },
       'computeSemanticsInformation': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_82.TextSpan>(target, 'TextSpan');
+        final t = D4.validateTarget<$flutter_81.TextSpan>(target, 'TextSpan');
         D4.requireMinArgs(positional, 1, 'computeSemanticsInformation');
         if (positional.isEmpty) {
           throw ArgumentError('computeSemanticsInformation: Missing required argument "collector" at position 0');
         }
-        final collector = D4.coerceList<$flutter_78.InlineSpanSemanticsInformation>(positional[0], 'collector');
+        final collector = D4.coerceList<$flutter_77.InlineSpanSemanticsInformation>(positional[0], 'collector');
         final inheritedLocale = D4.getOptionalNamedArg<Locale?>(named, 'inheritedLocale');
         final inheritedSpellOut = D4.getNamedArgWithDefault<bool>(named, 'inheritedSpellOut', false);
         t.computeSemanticsInformation(collector, inheritedLocale: inheritedLocale, inheritedSpellOut: inheritedSpellOut);
         return null;
       },
       'codeUnitAtVisitor': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_82.TextSpan>(target, 'TextSpan');
+        final t = D4.validateTarget<$flutter_81.TextSpan>(target, 'TextSpan');
         D4.requireMinArgs(positional, 2, 'codeUnitAtVisitor');
         final index = D4.getRequiredArg<int>(positional, 0, 'index', 'codeUnitAtVisitor');
-        final offset = D4.getRequiredArg<$flutter_78.Accumulator>(positional, 1, 'offset', 'codeUnitAtVisitor');
+        final offset = D4.getRequiredArg<$flutter_77.Accumulator>(positional, 1, 'offset', 'codeUnitAtVisitor');
         return t.codeUnitAtVisitor(index, offset);
       },
       'debugAssertIsValid': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_82.TextSpan>(target, 'TextSpan');
+        final t = D4.validateTarget<$flutter_81.TextSpan>(target, 'TextSpan');
         return t.debugAssertIsValid();
       },
       'compareTo': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_82.TextSpan>(target, 'TextSpan');
+        final t = D4.validateTarget<$flutter_81.TextSpan>(target, 'TextSpan');
         D4.requireMinArgs(positional, 1, 'compareTo');
-        final other = D4.getRequiredArg<$flutter_78.InlineSpan>(positional, 0, 'other', 'compareTo');
+        final other = D4.getRequiredArg<$flutter_77.InlineSpan>(positional, 0, 'other', 'compareTo');
         return t.compareTo(other);
       },
       'toStringShort': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_82.TextSpan>(target, 'TextSpan');
+        final t = D4.validateTarget<$flutter_81.TextSpan>(target, 'TextSpan');
         return t.toStringShort();
       },
       'debugFillProperties': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_82.TextSpan>(target, 'TextSpan');
+        final t = D4.validateTarget<$flutter_81.TextSpan>(target, 'TextSpan');
         D4.requireMinArgs(positional, 1, 'debugFillProperties');
-        final properties = D4.getRequiredArg<$flutter_58.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
+        final properties = D4.getRequiredArg<$flutter_57.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
         (t as dynamic).debugFillProperties(properties);
         return null;
       },
       'debugDescribeChildren': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_82.TextSpan>(target, 'TextSpan');
+        final t = D4.validateTarget<$flutter_81.TextSpan>(target, 'TextSpan');
         return t.debugDescribeChildren();
       },
       'getSpanForPosition': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_82.TextSpan>(target, 'TextSpan');
+        final t = D4.validateTarget<$flutter_81.TextSpan>(target, 'TextSpan');
         D4.requireMinArgs(positional, 1, 'getSpanForPosition');
         final position = D4.getRequiredArg<TextPosition>(positional, 0, 'position', 'getSpanForPosition');
         return t.getSpanForPosition(position);
       },
       'toPlainText': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_82.TextSpan>(target, 'TextSpan');
+        final t = D4.validateTarget<$flutter_81.TextSpan>(target, 'TextSpan');
         final includeSemanticsLabels = D4.getNamedArgWithDefault<bool>(named, 'includeSemanticsLabels', true);
         final includePlaceholders = D4.getNamedArgWithDefault<bool>(named, 'includePlaceholders', true);
         return t.toPlainText(includeSemanticsLabels: includeSemanticsLabels, includePlaceholders: includePlaceholders);
       },
       'getSemanticsInformation': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_82.TextSpan>(target, 'TextSpan');
+        final t = D4.validateTarget<$flutter_81.TextSpan>(target, 'TextSpan');
         return t.getSemanticsInformation();
       },
       'codeUnitAt': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_82.TextSpan>(target, 'TextSpan');
+        final t = D4.validateTarget<$flutter_81.TextSpan>(target, 'TextSpan');
         D4.requireMinArgs(positional, 1, 'codeUnitAt');
         final index = D4.getRequiredArg<int>(positional, 0, 'index', 'codeUnitAt');
         return t.codeUnitAt(index);
       },
       'toStringShallow': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_82.TextSpan>(target, 'TextSpan');
+        final t = D4.validateTarget<$flutter_81.TextSpan>(target, 'TextSpan');
         final joiner = D4.getNamedArgWithDefault<String>(named, 'joiner', ', ');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.debug);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.debug);
         return t.toStringShallow(joiner: joiner, minLevel: minLevel);
       },
       'toStringDeep': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_82.TextSpan>(target, 'TextSpan');
+        final t = D4.validateTarget<$flutter_81.TextSpan>(target, 'TextSpan');
         final prefixLineOne = D4.getNamedArgWithDefault<String>(named, 'prefixLineOne', '');
         final prefixOtherLines = D4.getOptionalNamedArg<String?>(named, 'prefixOtherLines');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.debug);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.debug);
         final wrapWidth = D4.getNamedArgWithDefault<int>(named, 'wrapWidth', 65);
         return t.toStringDeep(prefixLineOne: prefixLineOne, prefixOtherLines: prefixOtherLines, minLevel: minLevel, wrapWidth: wrapWidth);
       },
       'toDiagnosticsNode': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_82.TextSpan>(target, 'TextSpan');
+        final t = D4.validateTarget<$flutter_81.TextSpan>(target, 'TextSpan');
         final name = D4.getOptionalNamedArg<String?>(named, 'name');
-        final style = D4.getOptionalNamedArg<$flutter_58.DiagnosticsTreeStyle?>(named, 'style');
+        final style = D4.getOptionalNamedArg<$flutter_57.DiagnosticsTreeStyle?>(named, 'style');
         return t.toDiagnosticsNode(name: name, style: style);
       },
       'toString': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_82.TextSpan>(target, 'TextSpan');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.info);
+        final t = D4.validateTarget<$flutter_81.TextSpan>(target, 'TextSpan');
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.info);
         return t.toString(minLevel: minLevel);
       },
       '==': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_82.TextSpan>(target, 'TextSpan');
+        final t = D4.validateTarget<$flutter_81.TextSpan>(target, 'TextSpan');
         // GEN-103: Dart spec — non-null == null is always false.
         if (positional.isEmpty || positional[0] == null) return false;
         final other = D4.getRequiredArg<Object>(positional, 0, 'other', 'operator==');
@@ -18974,15 +19009,15 @@ BridgedClass _createTextSpanBridge() {
 
 BridgedClass _createTextEditingValueBridge() {
   return BridgedClass(
-    nativeType: $flutter_97.TextEditingValue,
+    nativeType: $flutter_96.TextEditingValue,
     name: 'TextEditingValue',
-    isAssignable: (v) => v is $flutter_97.TextEditingValue,
+    isAssignable: (v) => v is $flutter_96.TextEditingValue,
     constructors: {
       '': (visitor, positional, named) {
         final text = D4.getNamedArgWithDefault<String>(named, 'text', '');
-        final selection = D4.getNamedArgWithDefault<$flutter_95.TextSelection>(named, 'selection', const $flutter_95.TextSelection.collapsed(offset: -1));
+        final selection = D4.getNamedArgWithDefault<$flutter_94.TextSelection>(named, 'selection', const $flutter_94.TextSelection.collapsed(offset: -1));
         final composing = D4.getNamedArgWithDefault<TextRange>(named, 'composing', $dart_ui.TextRange.empty);
-        return $flutter_97.TextEditingValue(text: text, selection: selection, composing: composing);
+        return $flutter_96.TextEditingValue(text: text, selection: selection, composing: composing);
       },
       'fromJSON': (visitor, positional, named) {
         D4.requireMinArgs(positional, 1, 'TextEditingValue');
@@ -18990,41 +19025,41 @@ BridgedClass _createTextEditingValueBridge() {
           throw ArgumentError('TextEditingValue: Missing required argument "encoded" at position 0');
         }
         final encoded = D4.coerceMap<String, dynamic>(positional[0], 'encoded');
-        return $flutter_97.TextEditingValue.fromJSON(encoded);
+        return $flutter_96.TextEditingValue.fromJSON(encoded);
       },
     },
     getters: {
-      'text': (visitor, target) => D4.validateTarget<$flutter_97.TextEditingValue>(target, 'TextEditingValue').text,
-      'selection': (visitor, target) => D4.validateTarget<$flutter_97.TextEditingValue>(target, 'TextEditingValue').selection,
-      'composing': (visitor, target) => D4.validateTarget<$flutter_97.TextEditingValue>(target, 'TextEditingValue').composing,
-      'isComposingRangeValid': (visitor, target) => D4.validateTarget<$flutter_97.TextEditingValue>(target, 'TextEditingValue').isComposingRangeValid,
-      'hashCode': (visitor, target) => D4.validateTarget<$flutter_97.TextEditingValue>(target, 'TextEditingValue').hashCode,
+      'text': (visitor, target) => D4.validateTarget<$flutter_96.TextEditingValue>(target, 'TextEditingValue').text,
+      'selection': (visitor, target) => D4.validateTarget<$flutter_96.TextEditingValue>(target, 'TextEditingValue').selection,
+      'composing': (visitor, target) => D4.validateTarget<$flutter_96.TextEditingValue>(target, 'TextEditingValue').composing,
+      'isComposingRangeValid': (visitor, target) => D4.validateTarget<$flutter_96.TextEditingValue>(target, 'TextEditingValue').isComposingRangeValid,
+      'hashCode': (visitor, target) => D4.validateTarget<$flutter_96.TextEditingValue>(target, 'TextEditingValue').hashCode,
     },
     methods: {
       'copyWith': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_97.TextEditingValue>(target, 'TextEditingValue');
+        final t = D4.validateTarget<$flutter_96.TextEditingValue>(target, 'TextEditingValue');
         final text = D4.getOptionalNamedArg<String?>(named, 'text');
-        final selection = D4.getOptionalNamedArg<$flutter_95.TextSelection?>(named, 'selection');
+        final selection = D4.getOptionalNamedArg<$flutter_94.TextSelection?>(named, 'selection');
         final composing = D4.getOptionalNamedArg<TextRange?>(named, 'composing');
         return t.copyWith(text: text, selection: selection, composing: composing);
       },
       'replaced': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_97.TextEditingValue>(target, 'TextEditingValue');
+        final t = D4.validateTarget<$flutter_96.TextEditingValue>(target, 'TextEditingValue');
         D4.requireMinArgs(positional, 2, 'replaced');
         final replacementRange = D4.getRequiredArg<TextRange>(positional, 0, 'replacementRange', 'replaced');
         final replacementString = D4.getRequiredArg<String>(positional, 1, 'replacementString', 'replaced');
         return t.replaced(replacementRange, replacementString);
       },
       'toJSON': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_97.TextEditingValue>(target, 'TextEditingValue');
+        final t = D4.validateTarget<$flutter_96.TextEditingValue>(target, 'TextEditingValue');
         return t.toJSON();
       },
       'toString': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_97.TextEditingValue>(target, 'TextEditingValue');
+        final t = D4.validateTarget<$flutter_96.TextEditingValue>(target, 'TextEditingValue');
         return t.toString();
       },
       '==': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_97.TextEditingValue>(target, 'TextEditingValue');
+        final t = D4.validateTarget<$flutter_96.TextEditingValue>(target, 'TextEditingValue');
         // GEN-103: Dart spec — non-null == null is always false.
         if (positional.isEmpty || positional[0] == null) return false;
         final other = D4.getRequiredArg<Object>(positional, 0, 'other', 'operator==');
@@ -19032,7 +19067,7 @@ BridgedClass _createTextEditingValueBridge() {
       },
     },
     staticGetters: {
-      'empty': (visitor) => $flutter_97.TextEditingValue.empty,
+      'empty': (visitor) => $flutter_96.TextEditingValue.empty,
     },
     constructorSignatures: {
       '': 'const TextEditingValue({String text = \'\', TextSelection selection = const TextSelection.collapsed(offset: -1), TextRange composing = TextRange.empty})',
@@ -19063,9 +19098,9 @@ BridgedClass _createTextEditingValueBridge() {
 
 BridgedClass _createTextStyleBridge() {
   return BridgedClass(
-    nativeType: $flutter_83.TextStyle,
+    nativeType: $flutter_82.TextStyle,
     name: 'TextStyle',
-    isAssignable: (v) => v is $flutter_83.TextStyle,
+    isAssignable: (v) => v is $flutter_82.TextStyle,
     hierarchyDepth: 1,
     constructors: {
       '': (visitor, positional, named) {
@@ -19094,41 +19129,41 @@ BridgedClass _createTextStyleBridge() {
         final fontFamily = D4.getOptionalNamedArg<String?>(named, 'fontFamily');
         final fontFamilyFallback = D4.coerceListOrNull<String>(named['fontFamilyFallback'], 'fontFamilyFallback');
         final package = D4.getOptionalNamedArg<String?>(named, 'package');
-        final overflow = D4.getOptionalNamedArg<$flutter_80.TextOverflow?>(named, 'overflow');
-        return $flutter_83.TextStyle(inherit: inherit, color: color, backgroundColor: backgroundColor, fontSize: fontSize, fontWeight: fontWeight, fontStyle: fontStyle, letterSpacing: letterSpacing, wordSpacing: wordSpacing, textBaseline: textBaseline, height: height, leadingDistribution: leadingDistribution, locale: locale, foreground: foreground, background: background, shadows: shadows, fontFeatures: fontFeatures, fontVariations: fontVariations, decoration: decoration, decorationColor: decorationColor, decorationStyle: decorationStyle, decorationThickness: decorationThickness, debugLabel: debugLabel, fontFamily: fontFamily, fontFamilyFallback: fontFamilyFallback, package: package, overflow: overflow);
+        final overflow = D4.getOptionalNamedArg<$flutter_79.TextOverflow?>(named, 'overflow');
+        return $flutter_82.TextStyle(inherit: inherit, color: color, backgroundColor: backgroundColor, fontSize: fontSize, fontWeight: fontWeight, fontStyle: fontStyle, letterSpacing: letterSpacing, wordSpacing: wordSpacing, textBaseline: textBaseline, height: height, leadingDistribution: leadingDistribution, locale: locale, foreground: foreground, background: background, shadows: shadows, fontFeatures: fontFeatures, fontVariations: fontVariations, decoration: decoration, decorationColor: decorationColor, decorationStyle: decorationStyle, decorationThickness: decorationThickness, debugLabel: debugLabel, fontFamily: fontFamily, fontFamilyFallback: fontFamilyFallback, package: package, overflow: overflow);
       },
     },
     getters: {
-      'inherit': (visitor, target) => D4.validateTarget<$flutter_83.TextStyle>(target, 'TextStyle').inherit,
-      'color': (visitor, target) => D4.validateTarget<$flutter_83.TextStyle>(target, 'TextStyle').color,
-      'backgroundColor': (visitor, target) => D4.validateTarget<$flutter_83.TextStyle>(target, 'TextStyle').backgroundColor,
-      'fontFamily': (visitor, target) => D4.validateTarget<$flutter_83.TextStyle>(target, 'TextStyle').fontFamily,
-      'fontSize': (visitor, target) => D4.validateTarget<$flutter_83.TextStyle>(target, 'TextStyle').fontSize,
-      'fontWeight': (visitor, target) => D4.validateTarget<$flutter_83.TextStyle>(target, 'TextStyle').fontWeight,
-      'fontStyle': (visitor, target) => D4.validateTarget<$flutter_83.TextStyle>(target, 'TextStyle').fontStyle,
-      'letterSpacing': (visitor, target) => D4.validateTarget<$flutter_83.TextStyle>(target, 'TextStyle').letterSpacing,
-      'wordSpacing': (visitor, target) => D4.validateTarget<$flutter_83.TextStyle>(target, 'TextStyle').wordSpacing,
-      'textBaseline': (visitor, target) => D4.validateTarget<$flutter_83.TextStyle>(target, 'TextStyle').textBaseline,
-      'height': (visitor, target) => D4.validateTarget<$flutter_83.TextStyle>(target, 'TextStyle').height,
-      'leadingDistribution': (visitor, target) => D4.validateTarget<$flutter_83.TextStyle>(target, 'TextStyle').leadingDistribution,
-      'locale': (visitor, target) => D4.validateTarget<$flutter_83.TextStyle>(target, 'TextStyle').locale,
-      'foreground': (visitor, target) => D4.validateTarget<$flutter_83.TextStyle>(target, 'TextStyle').foreground,
-      'background': (visitor, target) => D4.validateTarget<$flutter_83.TextStyle>(target, 'TextStyle').background,
-      'decoration': (visitor, target) => D4.validateTarget<$flutter_83.TextStyle>(target, 'TextStyle').decoration,
-      'decorationColor': (visitor, target) => D4.validateTarget<$flutter_83.TextStyle>(target, 'TextStyle').decorationColor,
-      'decorationStyle': (visitor, target) => D4.validateTarget<$flutter_83.TextStyle>(target, 'TextStyle').decorationStyle,
-      'decorationThickness': (visitor, target) => D4.validateTarget<$flutter_83.TextStyle>(target, 'TextStyle').decorationThickness,
-      'debugLabel': (visitor, target) => D4.validateTarget<$flutter_83.TextStyle>(target, 'TextStyle').debugLabel,
-      'shadows': (visitor, target) => D4.validateTarget<$flutter_83.TextStyle>(target, 'TextStyle').shadows,
-      'fontFeatures': (visitor, target) => D4.validateTarget<$flutter_83.TextStyle>(target, 'TextStyle').fontFeatures,
-      'fontVariations': (visitor, target) => D4.validateTarget<$flutter_83.TextStyle>(target, 'TextStyle').fontVariations,
-      'overflow': (visitor, target) => D4.validateTarget<$flutter_83.TextStyle>(target, 'TextStyle').overflow,
-      'fontFamilyFallback': (visitor, target) => D4.validateTarget<$flutter_83.TextStyle>(target, 'TextStyle').fontFamilyFallback,
-      'hashCode': (visitor, target) => D4.validateTarget<$flutter_83.TextStyle>(target, 'TextStyle').hashCode,
+      'inherit': (visitor, target) => D4.validateTarget<$flutter_82.TextStyle>(target, 'TextStyle').inherit,
+      'color': (visitor, target) => D4.validateTarget<$flutter_82.TextStyle>(target, 'TextStyle').color,
+      'backgroundColor': (visitor, target) => D4.validateTarget<$flutter_82.TextStyle>(target, 'TextStyle').backgroundColor,
+      'fontFamily': (visitor, target) => D4.validateTarget<$flutter_82.TextStyle>(target, 'TextStyle').fontFamily,
+      'fontSize': (visitor, target) => D4.validateTarget<$flutter_82.TextStyle>(target, 'TextStyle').fontSize,
+      'fontWeight': (visitor, target) => D4.validateTarget<$flutter_82.TextStyle>(target, 'TextStyle').fontWeight,
+      'fontStyle': (visitor, target) => D4.validateTarget<$flutter_82.TextStyle>(target, 'TextStyle').fontStyle,
+      'letterSpacing': (visitor, target) => D4.validateTarget<$flutter_82.TextStyle>(target, 'TextStyle').letterSpacing,
+      'wordSpacing': (visitor, target) => D4.validateTarget<$flutter_82.TextStyle>(target, 'TextStyle').wordSpacing,
+      'textBaseline': (visitor, target) => D4.validateTarget<$flutter_82.TextStyle>(target, 'TextStyle').textBaseline,
+      'height': (visitor, target) => D4.validateTarget<$flutter_82.TextStyle>(target, 'TextStyle').height,
+      'leadingDistribution': (visitor, target) => D4.validateTarget<$flutter_82.TextStyle>(target, 'TextStyle').leadingDistribution,
+      'locale': (visitor, target) => D4.validateTarget<$flutter_82.TextStyle>(target, 'TextStyle').locale,
+      'foreground': (visitor, target) => D4.validateTarget<$flutter_82.TextStyle>(target, 'TextStyle').foreground,
+      'background': (visitor, target) => D4.validateTarget<$flutter_82.TextStyle>(target, 'TextStyle').background,
+      'decoration': (visitor, target) => D4.validateTarget<$flutter_82.TextStyle>(target, 'TextStyle').decoration,
+      'decorationColor': (visitor, target) => D4.validateTarget<$flutter_82.TextStyle>(target, 'TextStyle').decorationColor,
+      'decorationStyle': (visitor, target) => D4.validateTarget<$flutter_82.TextStyle>(target, 'TextStyle').decorationStyle,
+      'decorationThickness': (visitor, target) => D4.validateTarget<$flutter_82.TextStyle>(target, 'TextStyle').decorationThickness,
+      'debugLabel': (visitor, target) => D4.validateTarget<$flutter_82.TextStyle>(target, 'TextStyle').debugLabel,
+      'shadows': (visitor, target) => D4.validateTarget<$flutter_82.TextStyle>(target, 'TextStyle').shadows,
+      'fontFeatures': (visitor, target) => D4.validateTarget<$flutter_82.TextStyle>(target, 'TextStyle').fontFeatures,
+      'fontVariations': (visitor, target) => D4.validateTarget<$flutter_82.TextStyle>(target, 'TextStyle').fontVariations,
+      'overflow': (visitor, target) => D4.validateTarget<$flutter_82.TextStyle>(target, 'TextStyle').overflow,
+      'fontFamilyFallback': (visitor, target) => D4.validateTarget<$flutter_82.TextStyle>(target, 'TextStyle').fontFamilyFallback,
+      'hashCode': (visitor, target) => D4.validateTarget<$flutter_82.TextStyle>(target, 'TextStyle').hashCode,
     },
     methods: {
       'copyWith': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_83.TextStyle>(target, 'TextStyle');
+        final t = D4.validateTarget<$flutter_82.TextStyle>(target, 'TextStyle');
         final inherit = D4.getOptionalNamedArg<bool?>(named, 'inherit');
         final color = D4.getOptionalNamedArg<Color?>(named, 'color');
         final backgroundColor = D4.getOptionalNamedArg<Color?>(named, 'backgroundColor');
@@ -19154,11 +19189,11 @@ BridgedClass _createTextStyleBridge() {
         final fontFamily = D4.getOptionalNamedArg<String?>(named, 'fontFamily');
         final fontFamilyFallback = D4.coerceListOrNull<String>(named['fontFamilyFallback'], 'fontFamilyFallback');
         final package = D4.getOptionalNamedArg<String?>(named, 'package');
-        final overflow = D4.getOptionalNamedArg<$flutter_80.TextOverflow?>(named, 'overflow');
+        final overflow = D4.getOptionalNamedArg<$flutter_79.TextOverflow?>(named, 'overflow');
         return t.copyWith(inherit: inherit, color: color, backgroundColor: backgroundColor, fontSize: fontSize, fontWeight: fontWeight, fontStyle: fontStyle, letterSpacing: letterSpacing, wordSpacing: wordSpacing, textBaseline: textBaseline, height: height, leadingDistribution: leadingDistribution, locale: locale, foreground: foreground, background: background, shadows: shadows, fontFeatures: fontFeatures, fontVariations: fontVariations, decoration: decoration, decorationColor: decorationColor, decorationStyle: decorationStyle, decorationThickness: decorationThickness, debugLabel: debugLabel, fontFamily: fontFamily, fontFamilyFallback: fontFamilyFallback, package: package, overflow: overflow);
       },
       'apply': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_83.TextStyle>(target, 'TextStyle');
+        final t = D4.validateTarget<$flutter_82.TextStyle>(target, 'TextStyle');
         final color = D4.getOptionalNamedArg<Color?>(named, 'color');
         final backgroundColor = D4.getOptionalNamedArg<Color?>(named, 'backgroundColor');
         final decoration = D4.getOptionalNamedArg<TextDecoration?>(named, 'decoration');
@@ -19185,69 +19220,70 @@ BridgedClass _createTextStyleBridge() {
         final fontFeatures = D4.coerceListOrNull<FontFeature>(named['fontFeatures'], 'fontFeatures');
         final fontVariations = D4.coerceListOrNull<FontVariation>(named['fontVariations'], 'fontVariations');
         final package = D4.getOptionalNamedArg<String?>(named, 'package');
-        final overflow = D4.getOptionalNamedArg<$flutter_80.TextOverflow?>(named, 'overflow');
+        final overflow = D4.getOptionalNamedArg<$flutter_79.TextOverflow?>(named, 'overflow');
         return t.apply(color: color, backgroundColor: backgroundColor, decoration: decoration, decorationColor: decorationColor, decorationStyle: decorationStyle, decorationThicknessFactor: decorationThicknessFactor, decorationThicknessDelta: decorationThicknessDelta, fontFamily: fontFamily, fontFamilyFallback: fontFamilyFallback, fontSizeFactor: fontSizeFactor, fontSizeDelta: fontSizeDelta, fontWeightDelta: fontWeightDelta, fontStyle: fontStyle, letterSpacingFactor: letterSpacingFactor, letterSpacingDelta: letterSpacingDelta, wordSpacingFactor: wordSpacingFactor, wordSpacingDelta: wordSpacingDelta, heightFactor: heightFactor, heightDelta: heightDelta, textBaseline: textBaseline, leadingDistribution: leadingDistribution, locale: locale, shadows: shadows, fontFeatures: fontFeatures, fontVariations: fontVariations, package: package, overflow: overflow);
       },
       'merge': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_83.TextStyle>(target, 'TextStyle');
+        final t = D4.validateTarget<$flutter_82.TextStyle>(target, 'TextStyle');
         D4.requireMinArgs(positional, 1, 'merge');
-        final other = D4.getRequiredArg<$flutter_83.TextStyle?>(positional, 0, 'other', 'merge');
+        final other = D4.getRequiredArg<$flutter_82.TextStyle?>(positional, 0, 'other', 'merge');
         return t.merge(other);
       },
       'getTextStyle': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_83.TextStyle>(target, 'TextStyle');
+        final t = D4.validateTarget<$flutter_82.TextStyle>(target, 'TextStyle');
         final textScaleFactor = D4.getNamedArgWithDefault<double>(named, 'textScaleFactor', 1.0);
-        final textScaler = D4.getNamedArgWithDefault<$flutter_81.TextScaler>(named, 'textScaler', $flutter_81.TextScaler.noScaling);
+        final textScaler = D4.getNamedArgWithDefault<$flutter_80.TextScaler>(named, 'textScaler', $flutter_80.TextScaler.noScaling);
         return t.getTextStyle(textScaleFactor: textScaleFactor, textScaler: textScaler);
       },
       'getParagraphStyle': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_83.TextStyle>(target, 'TextStyle');
+        final t = D4.validateTarget<$flutter_82.TextStyle>(target, 'TextStyle');
         final textAlign = D4.getOptionalNamedArg<TextAlign?>(named, 'textAlign');
         final textDirection = D4.getOptionalNamedArg<TextDirection?>(named, 'textDirection');
-        final textScaler = D4.getNamedArgWithDefault<$flutter_81.TextScaler>(named, 'textScaler', $flutter_81.TextScaler.noScaling);
+        final textScaler = D4.getNamedArgWithDefault<$flutter_80.TextScaler>(named, 'textScaler', $flutter_80.TextScaler.noScaling);
         final ellipsis = D4.getOptionalNamedArg<String?>(named, 'ellipsis');
         final maxLines = D4.getOptionalNamedArg<int?>(named, 'maxLines');
         final textHeightBehavior = D4.getOptionalNamedArg<TextHeightBehavior?>(named, 'textHeightBehavior');
+        final hyphens = D4.getOptionalNamedArg<Hyphens?>(named, 'hyphens');
         final locale = D4.getOptionalNamedArg<Locale?>(named, 'locale');
         final fontFamily = D4.getOptionalNamedArg<String?>(named, 'fontFamily');
         final fontSize = D4.getOptionalNamedArg<double?>(named, 'fontSize');
         final fontWeight = D4.getOptionalNamedArg<FontWeight?>(named, 'fontWeight');
         final fontStyle = D4.getOptionalNamedArg<FontStyle?>(named, 'fontStyle');
         final height = D4.getOptionalNamedArg<double?>(named, 'height');
-        final strutStyle = D4.getOptionalNamedArg<$flutter_79.StrutStyle?>(named, 'strutStyle');
-        return t.getParagraphStyle(textAlign: textAlign, textDirection: textDirection, textScaler: textScaler, ellipsis: ellipsis, maxLines: maxLines, textHeightBehavior: textHeightBehavior, locale: locale, fontFamily: fontFamily, fontSize: fontSize, fontWeight: fontWeight, fontStyle: fontStyle, height: height, strutStyle: strutStyle);
+        final strutStyle = D4.getOptionalNamedArg<$flutter_78.StrutStyle?>(named, 'strutStyle');
+        return t.getParagraphStyle(textAlign: textAlign, textDirection: textDirection, textScaler: textScaler, ellipsis: ellipsis, maxLines: maxLines, textHeightBehavior: textHeightBehavior, hyphens: hyphens, locale: locale, fontFamily: fontFamily, fontSize: fontSize, fontWeight: fontWeight, fontStyle: fontStyle, height: height, strutStyle: strutStyle);
       },
       'compareTo': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_83.TextStyle>(target, 'TextStyle');
+        final t = D4.validateTarget<$flutter_82.TextStyle>(target, 'TextStyle');
         D4.requireMinArgs(positional, 1, 'compareTo');
-        final other = D4.getRequiredArg<$flutter_83.TextStyle>(positional, 0, 'other', 'compareTo');
+        final other = D4.getRequiredArg<$flutter_82.TextStyle>(positional, 0, 'other', 'compareTo');
         return t.compareTo(other);
       },
       'toStringShort': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_83.TextStyle>(target, 'TextStyle');
+        final t = D4.validateTarget<$flutter_82.TextStyle>(target, 'TextStyle');
         return t.toStringShort();
       },
       'debugFillProperties': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_83.TextStyle>(target, 'TextStyle');
+        final t = D4.validateTarget<$flutter_82.TextStyle>(target, 'TextStyle');
         D4.requireMinArgs(positional, 1, 'debugFillProperties');
-        final properties = D4.getRequiredArg<$flutter_58.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
+        final properties = D4.getRequiredArg<$flutter_57.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
         final prefix = D4.getNamedArgWithDefault<String>(named, 'prefix', '');
         (t as dynamic).debugFillProperties(properties, prefix: prefix);
         return null;
       },
       'toString': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_83.TextStyle>(target, 'TextStyle');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_58.DiagnosticLevel>(named, 'minLevel', $flutter_58.DiagnosticLevel.info);
+        final t = D4.validateTarget<$flutter_82.TextStyle>(target, 'TextStyle');
+        final minLevel = D4.getNamedArgWithDefault<$flutter_57.DiagnosticLevel>(named, 'minLevel', $flutter_57.DiagnosticLevel.info);
         return t.toString(minLevel: minLevel);
       },
       'toDiagnosticsNode': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_83.TextStyle>(target, 'TextStyle');
+        final t = D4.validateTarget<$flutter_82.TextStyle>(target, 'TextStyle');
         final name = D4.getOptionalNamedArg<String?>(named, 'name');
-        final style = D4.getOptionalNamedArg<$flutter_58.DiagnosticsTreeStyle?>(named, 'style');
+        final style = D4.getOptionalNamedArg<$flutter_57.DiagnosticsTreeStyle?>(named, 'style');
         return t.toDiagnosticsNode(name: name, style: style);
       },
       '==': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_83.TextStyle>(target, 'TextStyle');
+        final t = D4.validateTarget<$flutter_82.TextStyle>(target, 'TextStyle');
         // GEN-103: Dart spec — non-null == null is always false.
         if (positional.isEmpty || positional[0] == null) return false;
         final other = D4.getRequiredArg<Object>(positional, 0, 'other', 'operator==');
@@ -19257,10 +19293,10 @@ BridgedClass _createTextStyleBridge() {
     staticMethods: {
       'lerp': (visitor, positional, named, typeArgs) {
         D4.requireMinArgs(positional, 3, 'lerp');
-        final a = D4.getRequiredArg<$flutter_83.TextStyle?>(positional, 0, 'a', 'lerp');
-        final b = D4.getRequiredArg<$flutter_83.TextStyle?>(positional, 1, 'b', 'lerp');
+        final a = D4.getRequiredArg<$flutter_82.TextStyle?>(positional, 0, 'a', 'lerp');
+        final b = D4.getRequiredArg<$flutter_82.TextStyle?>(positional, 1, 'b', 'lerp');
         final t_ = D4.getRequiredArg<double>(positional, 2, 't', 'lerp');
-        return $flutter_83.TextStyle.lerp(a, b, t_);
+        return $flutter_82.TextStyle.lerp(a, b, t_);
       },
     },
     constructorSignatures: {
@@ -19271,7 +19307,7 @@ BridgedClass _createTextStyleBridge() {
       'apply': 'TextStyle apply({Color? color, Color? backgroundColor, TextDecoration? decoration, Color? decorationColor, TextDecorationStyle? decorationStyle, double decorationThicknessFactor = 1.0, double decorationThicknessDelta = 0.0, String? fontFamily, List<String>? fontFamilyFallback, double fontSizeFactor = 1.0, double fontSizeDelta = 0.0, int fontWeightDelta = 0, FontStyle? fontStyle, double letterSpacingFactor = 1.0, double letterSpacingDelta = 0.0, double wordSpacingFactor = 1.0, double wordSpacingDelta = 0.0, double heightFactor = 1.0, double heightDelta = 0.0, TextBaseline? textBaseline, TextLeadingDistribution? leadingDistribution, Locale? locale, List<Shadow>? shadows, List<FontFeature>? fontFeatures, List<FontVariation>? fontVariations, String? package, TextOverflow? overflow})',
       'merge': 'TextStyle merge(TextStyle? other)',
       'getTextStyle': 'TextStyle getTextStyle({double textScaleFactor = 1.0, TextScaler textScaler = TextScaler.noScaling})',
-      'getParagraphStyle': 'ParagraphStyle getParagraphStyle({TextAlign? textAlign, TextDirection? textDirection, TextScaler textScaler = TextScaler.noScaling, String? ellipsis, int? maxLines, TextHeightBehavior? textHeightBehavior, Locale? locale, String? fontFamily, double? fontSize, FontWeight? fontWeight, FontStyle? fontStyle, double? height, StrutStyle? strutStyle})',
+      'getParagraphStyle': 'ParagraphStyle getParagraphStyle({TextAlign? textAlign, TextDirection? textDirection, TextScaler textScaler = TextScaler.noScaling, String? ellipsis, int? maxLines, TextHeightBehavior? textHeightBehavior, Hyphens? hyphens, Locale? locale, String? fontFamily, double? fontSize, FontWeight? fontWeight, FontStyle? fontStyle, double? height, StrutStyle? strutStyle})',
       'compareTo': 'RenderComparison compareTo(TextStyle other)',
       'toStringShort': 'String toStringShort()',
       'debugFillProperties': 'void debugFillProperties(DiagnosticPropertiesBuilder properties, {String prefix = \'\'})',
@@ -19318,9 +19354,9 @@ BridgedClass _createTextStyleBridge() {
 
 BridgedClass _createSpellCheckResultsBridge() {
   return BridgedClass(
-    nativeType: $flutter_94.SpellCheckResults,
+    nativeType: $flutter_93.SpellCheckResults,
     name: 'SpellCheckResults',
-    isAssignable: (v) => v is $flutter_94.SpellCheckResults,
+    isAssignable: (v) => v is $flutter_93.SpellCheckResults,
     constructors: {
       '': (visitor, positional, named) {
         D4.requireMinArgs(positional, 2, 'SpellCheckResults');
@@ -19328,22 +19364,22 @@ BridgedClass _createSpellCheckResultsBridge() {
         if (positional.length <= 1) {
           throw ArgumentError('SpellCheckResults: Missing required argument "suggestionSpans" at position 1');
         }
-        final suggestionSpans = D4.coerceList<$flutter_94.SuggestionSpan>(positional[1], 'suggestionSpans');
-        return $flutter_94.SpellCheckResults(spellCheckedText, suggestionSpans);
+        final suggestionSpans = D4.coerceList<$flutter_93.SuggestionSpan>(positional[1], 'suggestionSpans');
+        return $flutter_93.SpellCheckResults(spellCheckedText, suggestionSpans);
       },
     },
     getters: {
-      'spellCheckedText': (visitor, target) => D4.validateTarget<$flutter_94.SpellCheckResults>(target, 'SpellCheckResults').spellCheckedText,
-      'suggestionSpans': (visitor, target) => D4.validateTarget<$flutter_94.SpellCheckResults>(target, 'SpellCheckResults').suggestionSpans,
-      'hashCode': (visitor, target) => D4.validateTarget<$flutter_94.SpellCheckResults>(target, 'SpellCheckResults').hashCode,
+      'spellCheckedText': (visitor, target) => D4.validateTarget<$flutter_93.SpellCheckResults>(target, 'SpellCheckResults').spellCheckedText,
+      'suggestionSpans': (visitor, target) => D4.validateTarget<$flutter_93.SpellCheckResults>(target, 'SpellCheckResults').suggestionSpans,
+      'hashCode': (visitor, target) => D4.validateTarget<$flutter_93.SpellCheckResults>(target, 'SpellCheckResults').hashCode,
     },
     methods: {
       'toString': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_94.SpellCheckResults>(target, 'SpellCheckResults');
+        final t = D4.validateTarget<$flutter_93.SpellCheckResults>(target, 'SpellCheckResults');
         return t.toString();
       },
       '==': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_94.SpellCheckResults>(target, 'SpellCheckResults');
+        final t = D4.validateTarget<$flutter_93.SpellCheckResults>(target, 'SpellCheckResults');
         // GEN-103: Dart spec — non-null == null is always false.
         if (positional.isEmpty || positional[0] == null) return false;
         final other = D4.getRequiredArg<Object>(positional, 0, 'other', 'operator==');
