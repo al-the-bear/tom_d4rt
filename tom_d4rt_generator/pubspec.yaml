@@ -75,7 +75,7 @@ dependencies:
   # the generator hands it the project directory. Caret on the current minor:
   # the generator calls only `runSummaryCacheStage`, whose signature 0.11 to
   # 0.15 leave unchanged.
-  tom_analyzer_shared: ^0.16.1
+  tom_analyzer_shared: ^0.16.2
   pub_semver: ^2.2.1
 
 executables:

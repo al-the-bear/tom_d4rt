@@ -11,11 +11,12 @@ re-exports missing; its verification reported 5683 errors in the Flutter
 twins. The SDK summary it reads came from tom_analyzer_shared, which
 looked for Flutter with `which flutter` (Windows has no `which`), built the
 summary without Flutter's embedder and cached it without `dart:ui`. The
-generator now needs tom_analyzer_shared 0.16.1, which finds Flutter on the
+generator now needs tom_analyzer_shared 0.16.2, which finds Flutter on the
 search path on every platform, takes the embedder of the project's
-`sky_engine` and rebuilds a cached SDK summary that lacks `dart:ui`. The
-bridges written on Windows are now identical to those written on macOS and
-Linux.
+`sky_engine`, rebuilds a cached SDK summary that lacks `dart:ui` and names
+the package bundles that see `dart:ui` by the SDK summary they were linked
+against, so bundles linked without it are not read again. The bridges
+written on Windows are now identical to those written on macOS and Linux.
 
 Name resolution: no
 
