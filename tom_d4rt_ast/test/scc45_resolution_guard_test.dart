@@ -199,7 +199,7 @@ import 'package:test/test.dart';
 // definition, read in two directions.
 import '../tool/stale_locks.dart';
 
-/// Packages exempted from [F_SCC45_2], each naming the todo that owns the
+/// Packages exempted from F-SCC45-2, each naming the todo that owns the
 /// unfreeze.
 ///
 /// AN EXCEPTION WITHOUT AN OWNER IS A LEAK. SCC44 found a divergence register

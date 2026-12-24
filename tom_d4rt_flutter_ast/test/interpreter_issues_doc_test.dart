@@ -141,7 +141,7 @@ String? fieldStatement(List<String> body, String field) {
 
 /// The rows of the `## What is still open` table, as (marker, section) pairs.
 ///
-/// Row shape: `| \`[MARKER]\` | section text | explanation |`. The marker is
+/// Row shape: ``| `[MARKER]` | section text | explanation |``. The marker is
 /// read out of its backticks so the table stays readable as markdown while
 /// still being machine-checkable.
 List<OpenCluster> parseOpenClustersFromTable(List<String> lines) {
