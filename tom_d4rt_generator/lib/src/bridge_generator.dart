@@ -2005,6 +2005,17 @@ class BridgeGenerator {
     }
   }
 
+  /// 02_flutterm6: for each of [declaringUris], the library a generated file
+  /// imports to name a type declared there - the public library of its
+  /// package that exports it (GitHub #5), else the URI itself.
+  Future<Map<String, String>> publicImportTargetsFor(
+    Iterable<String> declaringUris,
+  ) async {
+    final uris = declaringUris.toSet();
+    await _preparePublicImportTargets(uris);
+    return {for (final uri in uris) uri: _importTargetFor(uri)};
+  }
+
   /// ghissues55: the names a file importing [importUris] can name
   /// unprefixed - resolved in this generator's analysis context, so the
   /// answer does not depend on how a class's source file is spelled.
@@ -6757,6 +6768,9 @@ class BridgeGenerator {
         );
       }
     }
+    // 02_flutterm6: where imports for auxiliary prefixes the body creates
+    // later go (see [_lateAuxiliaryImports]).
+    final lateImportOffset = buffer.length;
     buffer.writeln();
 
     // Generate module bridge class - use override name if provided, otherwise derive from file
@@ -8550,7 +8564,36 @@ class BridgeGenerator {
       }
     }
 
-    return buffer.toString();
+    // 02_flutterm6: the header's imports were written before the body, so a
+    // prefix the body created while emitting a type from outside the
+    // imported libraries (`$aux_intl_3.NumberParserBase` for
+    // `NumberFormat.parseWith`) has no import yet. Add one for each.
+    final text = buffer.toString();
+    final late = _lateAuxiliaryImports();
+    if (late.isEmpty) return text;
+    return text.substring(0, lateImportOffset) +
+        late +
+        text.substring(lateImportOffset);
+  }
+
+  /// The `import ... as $aux_...;` lines for the auxiliary prefixes created
+  /// after the header's imports were written, one line each, by the header's
+  /// rules: a part-of file imports its library, a URI already imported needs
+  /// none, a URI that is no `package:` / `dart:` URI is dropped (GEN-119).
+  /// Each line marks its URI imported.
+  String _lateAuxiliaryImports() {
+    final lines = StringBuffer();
+    for (final uri in _auxiliaryPrefixes.keys.toList()..sort()) {
+      final auxPrefix = _auxiliaryPrefixes[uri]!;
+      final importUri = _partOfToParent[uri] ?? uri;
+      if (_importPrefixes.containsKey(importUri)) continue;
+      if (!importUri.startsWith('package:') && !importUri.startsWith('dart:')) {
+        continue;
+      }
+      _importPrefixes[importUri] = auxPrefix;
+      lines.writeln("import '${_importTargetFor(importUri)}' as $auxPrefix;");
+    }
+    return lines.toString();
   }
 
   /// Gets a module name from a file path.

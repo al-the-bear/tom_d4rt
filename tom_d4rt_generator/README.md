@@ -557,6 +557,13 @@ libraries). A declaration from a `dart:` library yields to a package
 library's, as in Dart. When an import does not resolve, the generator falls
 back to judging a class by its source file's location.
 
+A wrapper repeats the bridged class's signatures, whose types may come from
+libraries no barrel exports (`TextInputFormatter` from
+`package:flutter/services.dart` in a `package:material_ui` bridge,
+`ImageFilter` from `dart:ui`). The relaxer file imports each such name `show`n
+by name, through the public library of its package that exports it
+(`BridgeGenerator.publicImportTargetsFor`), never its `src/` file.
+
 ### `ProxyGenerator`
 
 Reads the `proxyClasses` list from `BridgeConfig`, resolves each class through

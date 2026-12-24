@@ -169,6 +169,11 @@ const String _rc2FactoriesMarker = '// @@d4rtgen-rc2-factories@@\n';
 ///   Parts are written only when the generator writes the files itself: a
 ///   build_runner [writeFile] sink can only write its declared output, so
 ///   there the output stays one file and a warning names its size.
+/// - [publicImportTargets]: with [importedNames], maps the declaring library
+///   of a type the relaxer text names but its imports do not make nameable
+///   (a parameter type from a library no module covers, e.g. Flutter's
+///   `TextInputFormatter` in a `package:material_ui` bridge) to the library
+///   the file imports it through, `show`n by name (02_flutterm6).
 Future<RelaxerGenerationResult> generateRelaxers({
   required BridgeConfig config,
   required String projectPath,
@@ -180,6 +185,7 @@ Future<RelaxerGenerationResult> generateRelaxers({
   int maxFileBytes = defaultRelaxerMaxFileBytes,
   Set<String>? bridgedClassNames,
   ImportedNames? importedNames,
+  PublicImportTargets? publicImportTargets,
 }) async {
   // relaxerOutputPath always has a value (auto-derived default), but guard
   // for programmatic callers who pass a config with the constructor default.
@@ -577,11 +583,23 @@ Future<RelaxerGenerationResult> generateRelaxers({
     );
   }
 
-  final mainSource = _withUserRelaxerImports(
+  var mainSource = _withUserRelaxerImports(
     buffer.toString(),
     userRelaxerImports,
   );
-  final oneFile = _replaceRc2Marker(mainSource, rc2Factories.join());
+  var oneFile = _replaceRc2Marker(mainSource, rc2Factories.join());
+  if (importedNames != null && publicImportTargets != null) {
+    final typeImports = await signatureTypeImports(
+      oneFile,
+      importedNames: importedNames,
+      declaringLibraries: _declaringLibrariesOf(globalClassLookup),
+      publicImportTargets: publicImportTargets,
+    );
+    if (typeImports.isNotEmpty) {
+      mainSource = _withUserRelaxerImports(mainSource, typeImports);
+      oneFile = _replaceRc2Marker(mainSource, rc2Factories.join());
+    }
+  }
   final totalBytes = oneFile.length;
   final split = writeFile == null && totalBytes > maxFileBytes;
   if (writeFile != null && totalBytes > maxFileBytes) {
@@ -1936,6 +1954,87 @@ void _writePartHeader(
   buffer.writeln();
   buffer.writeln(_ignoreForFileLine);
   buffer.writeln();
+}
+
+/// Maps declaring library URIs to the library a generated file imports each
+/// through (`BridgeGenerator.publicImportTargetsFor`).
+typedef PublicImportTargets =
+    Future<Map<String, String>> Function(Iterable<String> declaringUris);
+
+/// The type names the classes of [lookup] use in their signatures, each with
+/// the URI of its declaring library, as the extractor recorded them.
+Map<String, String> _declaringLibrariesOf(Map<String, ClassInfo> lookup) {
+  final result = <String, String>{};
+  void addParameters(List<ParameterInfo> parameters) {
+    for (final parameter in parameters) {
+      result.addAll(parameter.typeToUri);
+    }
+  }
+
+  for (final info in lookup.values) {
+    for (final member in info.members) {
+      result.addAll(member.returnTypeToUri);
+      addParameters(member.parameters);
+    }
+    for (final constructor in info.constructors) {
+      addParameters(constructor.parameters);
+    }
+    final superclass = info.superclass;
+    final superclassUri = info.superclassUri;
+    if (superclass != null && superclassUri != null) {
+      result[superclass.split('<').first] = superclassUri;
+    }
+  }
+  return result;
+}
+
+/// 02_flutterm6: the import lines that make every type name [source] uses
+/// in code nameable when its imports ([importedNames]) do not: a relaxer
+/// override repeats the bridged member's signature, whose types may come
+/// from a library no module's barrel exports (`TextInputFormatter` from
+/// `package:flutter/services.dart` in a `package:material_ui` bridge,
+/// `ImageFilter` from `dart:ui`). Each name found in [declaringLibraries] is
+/// imported `show`n by name through [publicImportTargets] (a package's
+/// public library, never its `src/` file where one exports it), so no other
+/// name of that library can clash with the file's. Ambiguous names and
+/// names already nameable are left alone; `dart:_` libraries are never
+/// imported. Empty when nothing is missing.
+@visibleForTesting
+Future<String> signatureTypeImports(
+  String source, {
+  required ImportedNames importedNames,
+  required Map<String, String> declaringLibraries,
+  required PublicImportTargets publicImportTargets,
+}) async {
+  final code = source
+      .replaceAll(RegExp(r"'(?:[^'\\\n]|\\.)*'"), "''")
+      .replaceAll(RegExp(r'//[^\n]*'), '');
+  final missing = <String, String>{};
+  for (final match in RegExp(r'(?<![\w$.])[A-Z]\w*').allMatches(code)) {
+    final name = match.group(0)!;
+    if (missing.containsKey(name) ||
+        importedNames.nameable.contains(name) ||
+        importedNames.ambiguous.containsKey(name)) {
+      continue;
+    }
+    final uri = declaringLibraries[name];
+    if (uri == null || uri.startsWith('dart:_')) continue;
+    if (!uri.startsWith('dart:') && !uri.startsWith('package:')) continue;
+    missing[name] = uri;
+  }
+  if (missing.isEmpty) return '';
+  final targets = await publicImportTargets(missing.values.toSet());
+  final byTarget = <String, Set<String>>{};
+  for (final entry in missing.entries) {
+    final target = targets[entry.value] ?? entry.value;
+    byTarget.putIfAbsent(target, () => {}).add(entry.key);
+  }
+  final lines = StringBuffer();
+  for (final target in byTarget.keys.toList()..sort()) {
+    final names = byTarget[target]!.toList()..sort();
+    lines.writeln("import '$target' show ${names.join(', ')};");
+  }
+  return lines.toString();
 }
 
 String _withUserRelaxerImports(String source, String imports) {

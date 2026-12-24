@@ -1,5 +1,31 @@
 # Changelog
 
+## 1.83.0
+
+### Fixed — every name a generated file writes has its import (02_flutterm6)
+
+d4rtgen over `package:material_ui` / `package:cupertino_ui` wrote bridges
+that did not compile (53 errors), for two reasons:
+
+- **The relaxer file named types no module barrel exports.** It imports only
+  the barrels, but a relaxer repeats a bridged signature whose types may come
+  from other libraries: `TextInputFormatter` (`package:flutter/services.dart`)
+  in `$RelaxedCalendarDelegate`, `ImageFilter` (`dart:ui`) in RC-2 factory
+  parameters. Each such name is now imported `show`n by name, through the
+  public library of its package that exports it, never its `src/` file
+  (`BridgeGenerator.publicImportTargetsFor`, `signatureTypeImports`). Names
+  the barrels already make nameable, ambiguous names and `dart:_` libraries
+  are left alone.
+- **A bridge file used an auxiliary prefix without its import.** A prefix
+  created while a member body was written (a generic method's bound,
+  `P extends NumberParserBase<R>` in `NumberFormat.parseWith`) came after the
+  header's imports, so `$aux_intl_3` had no import. Such prefixes are now
+  imported after the body is written, beside the header's.
+
+Generated output changes only where a name was missing its import.
+
+Name resolution: no
+
 ## 1.82.0
 
 ### Added — `omitDeprecatedBefore`: leave out what was deprecated before an SDK version (02_flutterm4)

@@ -724,6 +724,7 @@ Future<GenerationResult> _generateBridges({
           gen075Classes: allGen075Classes,
           bridgedClassNames: barrelExportedClasses,
           importedNames: importedNames,
+          publicImportTargets: lastGenerator?.publicImportTargetsFor,
         ),
       );
       // Its part files too: the freshness check compares what is reported.
