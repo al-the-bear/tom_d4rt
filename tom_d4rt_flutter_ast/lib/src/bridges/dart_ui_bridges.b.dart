@@ -1,6 +1,6 @@
 // D4rt Bridge - Generated file, do not edit
 // Source: dart:ui
-// Generated: 2026-12-24T07:59:32.639205 by tom_d4rt_generator 1.81.0
+// Generated: 2026-12-24T20:03:35.867168 by tom_d4rt_generator 1.83.2
 
 // ignore_for_file: unused_import, deprecated_member_use, prefer_function_declarations_over_variables, implementation_imports, sort_child_properties_last, non_constant_identifier_names, avoid_function_literals_in_foreach_calls, invalid_use_of_protected_member, unnecessary_non_null_assertion, invalid_use_of_visible_for_testing_member, unnecessary_cast, unused_local_variable, no_leading_underscores_for_local_identifiers, prefer_is_empty, unnecessary_question_mark, unreachable_switch_case, unintended_html_in_doc_comment, empty_constructor_bodies, prefer_const_constructors_in_immutables, prefer_final_fields, unused_field, must_call_super, no_logic_in_create_state, use_key_in_widget_constructors, annotate_overrides, non_const_argument_for_const_parameter, unnecessary_import
 // ignore_for_file: type=lint, strict_raw_type, inference_failure_on_instance_creation, inference_failure_on_function_invocation
@@ -797,6 +797,10 @@ class DartUiBridge {
         name: 'TextAlign',
         values: $dart_ui.TextAlign.values,
       ),
+      BridgedEnumDefinition<$dart_ui.Hyphens>(
+        name: 'Hyphens',
+        values: $dart_ui.Hyphens.values,
+      ),
       BridgedEnumDefinition<$dart_ui.TextBaseline>(
         name: 'TextBaseline',
         values: $dart_ui.TextBaseline.values,
@@ -881,6 +885,7 @@ class DartUiBridge {
       'SemanticsValidationResult': 'dart:ui',
       'FontStyle': 'dart:ui',
       'TextAlign': 'dart:ui',
+      'Hyphens': 'dart:ui',
       'TextBaseline': 'dart:ui',
       'TextDecorationStyle': 'dart:ui',
       'TextLeadingDistribution': 'dart:ui',
@@ -1228,6 +1233,7 @@ class DartUiBridge {
     'SemanticsValidationResult',
     'FontStyle',
     'TextAlign',
+    'Hyphens',
     'TextBaseline',
     'TextDecorationStyle',
     'TextLeadingDistribution',
@@ -4559,7 +4565,8 @@ BridgedClass _createImageFilterBridge() {
       'shader': (visitor, positional, named) {
         D4.requireMinArgs(positional, 1, 'ImageFilter');
         final shader = D4.getRequiredArg<$dart_ui.FragmentShader>(positional, 0, 'shader', 'ImageFilter');
-        return $dart_ui.ImageFilter.shader(shader);
+        final filterQuality = D4.getNamedArgWithDefault<$dart_ui.FilterQuality>(named, 'filterQuality', $dart_ui.FilterQuality.none);
+        return $dart_ui.ImageFilter.shader(shader, filterQuality: filterQuality);
       },
     },
     getters: {
@@ -4574,7 +4581,7 @@ BridgedClass _createImageFilterBridge() {
       'erode': 'factory ImageFilter.erode({double radiusX = 0.0, double radiusY = 0.0})',
       'matrix': 'factory ImageFilter.matrix(Float64List matrix4, {FilterQuality filterQuality = FilterQuality.medium})',
       'compose': 'factory ImageFilter.compose({required ImageFilter outer, required ImageFilter inner})',
-      'shader': 'factory ImageFilter.shader(FragmentShader shader)',
+      'shader': 'factory ImageFilter.shader(FragmentShader shader, {FilterQuality filterQuality = FilterQuality.none})',
     },
     getterSignatures: {
       'debugShortDescription': 'String get debugShortDescription',
@@ -6236,6 +6243,11 @@ BridgedClass _createPlatformDispatcherBridge() {
         t.requestViewFocusChange(viewId: viewId, state: state, direction: direction);
         return null;
       },
+      'resetInternalState': (visitor, target, positional, named, typeArgs) {
+        final t = D4.validateTarget<$dart_ui.PlatformDispatcher>(target, 'PlatformDispatcher');
+        t.resetInternalState();
+        return null;
+      },
       'sendPlatformMessage': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$dart_ui.PlatformDispatcher>(target, 'PlatformDispatcher');
         D4.requireMinArgs(positional, 3, 'sendPlatformMessage');
@@ -6344,6 +6356,7 @@ BridgedClass _createPlatformDispatcherBridge() {
     methodSignatures: {
       'view': 'FlutterView? view({required int id})',
       'requestViewFocusChange': 'void requestViewFocusChange({required int viewId, required ViewFocusState state, required ViewFocusDirection direction})',
+      'resetInternalState': 'void resetInternalState()',
       'sendPlatformMessage': 'void sendPlatformMessage(String name, ByteData? data, PlatformMessageResponseCallback? callback)',
       'sendPortPlatformMessage': 'void sendPortPlatformMessage(String name, ByteData? data, int identifier, SendPort port)',
       'registerBackgroundIsolate': 'void registerBackgroundIsolate(RootIsolateToken token)',
@@ -8369,7 +8382,8 @@ BridgedClass _createParagraphStyleBridge() {
         final strutStyle = D4.getOptionalNamedArg<$dart_ui.StrutStyle?>(named, 'strutStyle');
         final ellipsis = D4.getOptionalNamedArg<String?>(named, 'ellipsis');
         final locale = D4.getOptionalNamedArg<$dart_ui.Locale?>(named, 'locale');
-        return $dart_ui.ParagraphStyle(textAlign: textAlign, textDirection: textDirection, maxLines: maxLines, fontFamily: fontFamily, fontSize: fontSize, height: height, textHeightBehavior: textHeightBehavior, fontWeight: fontWeight, fontStyle: fontStyle, strutStyle: strutStyle, ellipsis: ellipsis, locale: locale);
+        final hyphens = D4.getOptionalNamedArg<$dart_ui.Hyphens?>(named, 'hyphens');
+        return $dart_ui.ParagraphStyle(textAlign: textAlign, textDirection: textDirection, maxLines: maxLines, fontFamily: fontFamily, fontSize: fontSize, height: height, textHeightBehavior: textHeightBehavior, fontWeight: fontWeight, fontStyle: fontStyle, strutStyle: strutStyle, ellipsis: ellipsis, locale: locale, hyphens: hyphens);
       },
     },
     getters: {
@@ -8389,7 +8403,7 @@ BridgedClass _createParagraphStyleBridge() {
       },
     },
     constructorSignatures: {
-      '': 'ParagraphStyle({TextAlign? textAlign, TextDirection? textDirection, int? maxLines, String? fontFamily, double? fontSize, double? height, TextHeightBehavior? textHeightBehavior, FontWeight? fontWeight, FontStyle? fontStyle, StrutStyle? strutStyle, String? ellipsis, Locale? locale})',
+      '': 'ParagraphStyle({TextAlign? textAlign, TextDirection? textDirection, int? maxLines, String? fontFamily, double? fontSize, double? height, TextHeightBehavior? textHeightBehavior, FontWeight? fontWeight, FontStyle? fontStyle, StrutStyle? strutStyle, String? ellipsis, Locale? locale, Hyphens? hyphens})',
     },
     methodSignatures: {
       'toString': 'String toString()',
