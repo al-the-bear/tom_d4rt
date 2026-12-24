@@ -59,30 +59,29 @@ other is a near-miss the bridge corpus has already had.
 
 ## Clearing a frozen lock
 
-One command, from anywhere inside the repo:
+One command, from the workspace root (`tom_agent_container`):
 
 ```bash
-dart run tom_d4rt_ast/tool/upgrade_stale_locks.dart --dry-run   # the plan
-dart run tom_d4rt_ast/tool/upgrade_stale_locks.dart             # apply
+buildkit :locks --upgrade --path tom_ai/d4rt --dry-run   # the plan
+buildkit :locks --upgrade --path tom_ai/d4rt             # apply
 ```
 
-It walks every package under the repo root — nested fixtures and both
-companion apps included, each of which carries its own ignored lock — chooses
-`flutter pub upgrade` or `dart pub upgrade` by reading `sdk: flutter` out of
-the pubspec rather than guessing from the path, and **re-measures afterwards**
-rather than trusting exit codes. A lock that will not move is a *constraint*
-holding it there, and the tool says so instead of reporting success.
-
-It shares its definition with the guard: the walk, the lock parse and the
-version comparison live in `tom_d4rt_ast/tool/stale_locks.dart`, which
-`scc45_resolution_guard_test.dart` imports. A tool that clears a red the guard
-still reports would be worse than either alone.
+It walks every package under `tom_ai/d4rt` — nested fixtures and both
+companion apps included, each of which carries its own ignored lock — runs
+`pub upgrade` in each whose lock is behind pub.dev, choosing `flutter` or
+`dart` from the pubspec rather than from the path, and then upgrades the
+packages that reach an upgraded one by `path:`, so a fixture does not go on
+compiling its host's new `lib/` against old resolutions. Re-run
+`scc45_resolution_guard_test.dart` afterwards: buildkit judges against pub.dev,
+F-SCC45-2 against this machine's pub cache, with its own walk and comparison
+in `tom_d4rt_ast/test/stale_locks.dart`. A lock that will not move is a
+*constraint* holding it there.
 
 **A green `F-SCC45-2` is not a corpus re-measurement.** Upgrading a Flutter
 twin's lock moves the bridge corpus onto a new interpreter without re-running
-it — DGUC6 arriving by a side door. The tool prints a warning naming the
-packages it moved when that happens; re-run `./test/run_base_tests.sh` in each
-twin, serially, and record the run.
+it — DGUC6 arriving by a side door. When the upgrade moved a lock of
+`tom_d4rt_flutter`, `tom_d4rt_flutter_ast` or their companion apps, re-run
+`./test/run_base_tests.sh` in each twin, serially, and record the run.
 
 ## Before any run whose result will be quoted
 
@@ -100,7 +99,7 @@ Four mechanisms, each answering a different question. None of them is a
 substitute for another.
 
 | Mechanism | Answers | Scope |
-| --------- | ------- | ----- |
+| --- | --- | --- |
 | The caret in `pubspec.yaml` | which minor line, from a committed file | every library |
 | `[SCC45] interpreter resolved per package` | the exact version every package in the repo resolves, printed on every run | `tom_d4rt_ast`'s suite |
 | `F-SCC80-1`'s printed line | the exact version and declared floor, in the run's own log | `tom_d4rt_exec` |
@@ -113,7 +112,7 @@ For a consumer that is not a corpus host, the caret is the record.
 ## Related guards
 
 | Check | Lives in | Asserts |
-| ----- | -------- | ------- |
+| --- | --- | --- |
 | `F-SCC45-1` | `tom_d4rt_ast` | no package resolves a `tom_*` from a path it does not declare |
 | `F-SCC45-2` | `tom_d4rt_ast` | no lock is behind a version already in this machine's pub cache |
 | `F-SCC45-6` | `tom_d4rt_ast` | the shared walk reaches both companion apps and classifies them as Flutter |

@@ -1,26 +1,19 @@
 /// Which `pubspec.lock` files in this repo resolve a `tom_*` package older
-/// than one the pub cache already holds — the one definition, used by the
-/// guard that reports it and by the tool that clears it.
+/// than one the pub cache already holds: the measurement of F-SCC45-2 in
+/// `scc45_resolution_guard_test.dart`.
 ///
-/// SCD206. `F-SCC45-2` in `scc45_resolution_guard_test.dart` finds these and
-/// says "run `dart pub upgrade` (or `flutter pub upgrade`) in the …", and
-/// stops there. Clearing it once meant forty-one findings across twenty-nine
-/// packages, split by hand between `dart` and `flutter` by reading each path
-/// back to its kind. `pubspec.lock` is gitignored repo-wide (DGUC10), so that
-/// is per-machine work that recurs on every fleet machine after every publish
-/// — and a check whose remedy is that expensive is one people switch off
-/// rather than act on.
+/// SCD206 split it out of the guard so the tool that cleared F-SCC45-2,
+/// `tool/upgrade_stale_locks.dart`, read the same walk and comparison. That
+/// tool is retired: `buildkit :locks --upgrade --path tom_ai/d4rt` is the
+/// remedy (stalelocks1; last state in
+/// `tom_archived/code/261224_d4rt-upgrade-stale-locks-tool`), and this file
+/// is the guard's alone. buildkit judges currency against pub.dev; the guard
+/// keeps its own discriminator, the pub cache (see [staleLocks]).
 ///
-/// TWO CALLERS, ONE COMPARISON, deliberately. The guard and
-/// `upgrade_stale_locks.dart` have to agree about what "behind" means or the
-/// tool clears a red the guard still reports, which is worse than either alone.
-/// The todo that asked for the tool asked for this factoring in the same
-/// breath.
-///
-/// ZERO DEPENDENCIES, like the guard it came from. The lock is parsed by hand
-/// rather than with `package:yaml`: `tom_d4rt_ast` ships to Flutter apps and
-/// gains no dev-dependency it does not need. A lock is machine-written and its
-/// shape is fixed, so indentation is a reliable key — package names sit at two
+/// ZERO DEPENDENCIES, like the guard. The lock is parsed by hand rather than
+/// with `package:yaml`: `tom_d4rt_ast` ships to Flutter apps and gains no
+/// dev-dependency it does not need. A lock is machine-written and its shape
+/// is fixed, so indentation is a reliable key — package names sit at two
 /// spaces, their fields at four.
 library;
 
@@ -251,7 +244,7 @@ class HeldBack {
 ///
 /// THE CACHE PROVES A VERSION WAS ON HAND, NOT THAT IT WAS ADMISSIBLE. A newer
 /// release can require something every package here excludes: a lock then
-/// lags it however often it is upgraded, and `upgrade_stale_locks` reports it
+/// lags it however often it is upgraded, and F-SCC45-2 would report it
 /// "still stale" every run. A hold names that range, the todo that lifts it,
 /// and why, so the check stays red for everything else in those packages.
 /// F-SCC45-8 fails once a hold no longer holds anything back.
@@ -301,55 +294,4 @@ List<StaleLock> staleLocks(
     }
   }
   return out;
-}
-
-/// The `name:` [package]'s pubspec declares, or null.
-String? packageName(Directory package) {
-  final pubspec = File('${package.path}/pubspec.yaml');
-  if (!pubspec.existsSync()) return null;
-  final match = RegExp(
-    r'^name:\s*([A-Za-z0-9_]+)\s*$',
-    multiLine: true,
-  ).firstMatch(pubspec.readAsStringSync());
-  return match?.group(1);
-}
-
-/// Packages under [root] that reach one of [moved] by `path:`.
-///
-/// UPGRADING A PACKAGE DE-SYNCS ITS PATH-LINKED FIXTURES, and this is the half
-/// that is easy to miss because the fixtures hold no stale `tom_*` entry of
-/// their own. A fixture reaching its host by `path:` inherits the host's
-/// SOURCE but resolves its own DEPENDENCIES: move the host to `archive` 4.3.0
-/// and the fixture goes on compiling the host's current `lib/` against 4.2.0.
-/// `G-PARITY-EX` in the three generator packages reports exactly that, and
-/// SCD206's first sweep created one — clearing one guard's red by creating
-/// another's is not a remedy.
-///
-/// [moved] is a set of PACKAGE NAMES. Returns every walked package other than
-/// those, whose lock holds a `path` entry naming one of them.
-List<Directory> pathLinkedDependents(Directory root, Set<String> moved) {
-  final out = <Directory>[];
-  for (final package in packagesUnder(root)) {
-    if (moved.contains(packageName(package))) continue;
-    final linked = lockedTomPackages(
-      package,
-    ).any((r) => r.source == 'path' && moved.contains(r.name));
-    if (linked) out.add(package);
-  }
-  return out;
-}
-
-/// Whether [package] declares the Flutter SDK, and so needs `flutter pub`.
-///
-/// The ONLY distinction that matters when choosing the upgrade command, and it
-/// is readable from the pubspec rather than guessed from the path — a
-/// companion app nested under a twin's `test/` is a Flutter package whose path
-/// says nothing about it.
-bool isFlutterPackage(Directory package) {
-  final pubspec = File('${package.path}/pubspec.yaml');
-  if (!pubspec.existsSync()) return false;
-  return RegExp(
-    r'^\s{2,}flutter:\s*$\n\s{4,}sdk:\s*flutter\s*$',
-    multiLine: true,
-  ).hasMatch(pubspec.readAsStringSync());
 }
