@@ -1,12 +1,12 @@
 name: tom_d4rt_flutter_ast
 description: "D4rt Flutter Material bridge — execute D4rt scripts that return Flutter widget trees."
-version: 2.0.1
+version: 2.1.0
 repository: https://github.com/al-the-bear/tom_d4rt
 homepage: https://github.com/al-the-bear/tom_d4rt/tree/main/tom_d4rt_flutter_ast
 
 environment:
-  sdk: ^3.11.4
-  flutter: ">=3.47.0"
+  sdk: ^3.14.0
+  flutter: ">=3.50.0"
 
 dependencies:
   flutter:
@@ -37,6 +37,9 @@ dev_dependencies:
     sdk: flutter
   flutter_lints: ^6.0.0
   path: ^1.9.0
+  # Flutter 3.50 moved `ValueListenable` and its kin into package:listen,
+  # which the generated bridges import; Flutter itself depends on ^1.0.1.
+  listen: ^1.0.1
   # Bridge regeneration (tool/regenerate_bridges.dart). The generator, exec
   # and astgen are on analyzer ^14 (from 1.53.0 / 1.52.0 / 0.2.0), sharing one
   # resolution; analyzer 14 needs meta ^1.18.3, so this package needs Flutter

@@ -97,11 +97,12 @@ project's `pubspec.yaml` for those.
 
 ## Flutter versions
 
-The bridges are generated against **Flutter 3.47.9** (Dart 3.13.7), so the
-package requires `flutter: ">=3.47.0"`: they use API that older releases do
-not have. They compile on Flutter 3.50 as well: the generator leaves out API
-Flutter deprecated before v3.9 (`omitDeprecatedBefore: 3.9.0` in
-`buildkit.yaml`), which covers what Flutter 3.50 removed (`ignoringSemantics`). They import each Flutter class through Flutter's public libraries
+The bridges are generated against **Flutter 3.50.3** (Dart 3.14.3), so the
+package requires `flutter: ">=3.50.0"`: they use API that older releases do
+not have, and import `ValueListenable` and its kin from `package:listen`, where
+Flutter 3.50 moved them. The generator leaves out API Flutter deprecated before
+v3.9 (`omitDeprecatedBefore: 3.9.0` in `buildkit.yaml`). On Flutter 3.47, use
+2.0.x, whose bridges compile on 3.47 and 3.50. They import each Flutter class through Flutter's public libraries
 (`package:flutter/material.dart`, `widgets.dart`, ...), not through the
 `package:flutter/src/...` file that declares it, so a later Flutter release
 that only moves a file does not break them (GitHub #5). The one exception is

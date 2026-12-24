@@ -1,5 +1,19 @@
 # Changelog
 
+## 2.1.0
+
+### Changed — the bridges are generated on Flutter 3.50; the package requires Flutter 3.50 (stalelocks3)
+
+The bridges are now generated on Flutter 3.50.3 (Dart 3.14.3) with
+tom_d4rt_generator 1.83.2, so they bridge Flutter 3.50's API (for example
+`FadeInImageTransition`) and import `ValueListenable` and its kin from
+`package:listen`, where Flutter 3.50 moved them. The package requires
+`flutter: ">=3.50.0"` (Dart `^3.14.0`) and depends on `listen: ^1.0.1`, as
+Flutter does. On Flutter 3.47, pub keeps resolving 2.0.x, whose bridges compile
+on 3.47 and 3.50. `omitDeprecatedBefore: 3.9.0` stays.
+
+Name resolution: no
+
 ## 2.0.1
 
 ### Changed — doc comments name only what exists (02_flutterm8)

@@ -29,6 +29,7 @@ import 'package:flutter/foundation.dart'
         VoidCallback,
         debugPrint,
         shortHash;
+// ignore: deprecated_member_use - Flutter 3.50 deprecates this barrel for material_ui / cupertino_ui; the move is 04a_flutterm6.
 import 'package:flutter/material.dart'
     show
         ButtonSegment,
