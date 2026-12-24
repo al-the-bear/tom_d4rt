@@ -27,6 +27,9 @@ dependencies:
   # scripts fail. 0.20.1 restores Dart's platform-library precedence.
   tom_d4rt_ast: "^0.276.0"
   archive: ^4.0.9
+  # Flutter 3.50 moved `ValueListenable` and its kin into package:listen,
+  # which the generated bridges import; Flutter itself depends on ^1.0.1.
+  listen: ^1.0.1
   # Explicit transitive Flutter deps used in generated bridge code
   characters: ^1.4.0
   meta: ^1.17.0
@@ -37,9 +40,6 @@ dev_dependencies:
     sdk: flutter
   flutter_lints: ^6.0.0
   path: ^1.9.0
-  # Flutter 3.50 moved `ValueListenable` and its kin into package:listen,
-  # which the generated bridges import; Flutter itself depends on ^1.0.1.
-  listen: ^1.0.1
   # Bridge regeneration (tool/regenerate_bridges.dart). The generator, exec
   # and astgen are on analyzer ^14 (from 1.53.0 / 1.52.0 / 0.2.0), sharing one
   # resolution; analyzer 14 needs meta ^1.18.3, so this package needs Flutter

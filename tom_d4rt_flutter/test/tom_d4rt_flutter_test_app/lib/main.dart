@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'dart:developer' as developer;
 import 'dart:io';
 
+// ignore: deprecated_member_use - Flutter 3.50 deprecates this barrel for material_ui / cupertino_ui; the move is 04a_flutterm8.
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:tom_d4rt/d4rt.dart' show IsolatePermission;
