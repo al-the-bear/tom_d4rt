@@ -1,6 +1,6 @@
 // D4rt Bridge - Generated file, do not edit
 // Sources: 11 files
-// Generated: 2026-12-22T20:47:17.775151 by tom_d4rt_generator 1.81.0
+// Generated: 2026-12-24T20:31:44.664011 by tom_d4rt_generator 1.83.2
 
 // ignore_for_file: unused_import, deprecated_member_use, prefer_function_declarations_over_variables, implementation_imports, sort_child_properties_last, non_constant_identifier_names, avoid_function_literals_in_foreach_calls, invalid_use_of_protected_member, unnecessary_non_null_assertion, invalid_use_of_visible_for_testing_member, unnecessary_cast, unused_local_variable, no_leading_underscores_for_local_identifiers, prefer_is_empty, unnecessary_question_mark, unreachable_switch_case, unintended_html_in_doc_comment, empty_constructor_bodies, prefer_const_constructors_in_immutables, prefer_final_fields, unused_field, must_call_super, no_logic_in_create_state, use_key_in_widget_constructors, annotate_overrides, non_const_argument_for_const_parameter, unnecessary_import
 // ignore_for_file: type=lint, strict_raw_type, inference_failure_on_instance_creation, inference_failure_on_function_invocation
@@ -19,16 +19,15 @@ import 'package:flutter/animation.dart' as $flutter_6;
 import 'package:flutter/animation.dart' as $flutter_7;
 import 'package:flutter/animation.dart' as $flutter_8;
 import 'package:flutter/foundation.dart' as $flutter_9;
-import 'package:flutter/foundation.dart' as $flutter_10;
+import 'package:flutter/physics.dart' as $flutter_10;
 import 'package:flutter/physics.dart' as $flutter_11;
 import 'package:flutter/physics.dart' as $flutter_12;
-import 'package:flutter/physics.dart' as $flutter_13;
-import 'package:flutter/scheduler.dart' as $flutter_14;
+import 'package:flutter/scheduler.dart' as $flutter_13;
+import 'package:listen/listen.dart' as $listen_1;
 import 'package:tom_d4rt_flutter/src/d4rt_user_bridges/basic_message_channel_user_bridge.dart' as $tom_d4rt_flutter_1;
 import 'package:tom_d4rt_flutter/src/d4rt_user_bridges/state_user_bridge.dart' as $tom_d4rt_flutter_2;
 import 'package:tom_d4rt_flutter/src/d4rt_user_bridges/strut_style_user_bridge.dart' as $tom_d4rt_flutter_3;
 import 'package:tom_d4rt_flutter/src/d4rt_user_bridges/text_user_bridge.dart' as $tom_d4rt_flutter_4;
-import 'package:flutter/cupertino.dart' as $aux_flutter;
 
 /// Bridge class for flutter_animation module.
 class FlutterAnimationBridge {
@@ -160,9 +159,9 @@ class FlutterAnimationBridge {
   /// lookup thunk without building the BridgedClass.
   static Map<String, Type> bridgeClassTypes() {
     return {
-      'TickerProvider': $flutter_14.TickerProvider,
-      'TickerFuture': $flutter_14.TickerFuture,
-      'TickerCanceled': $flutter_14.TickerCanceled,
+      'TickerProvider': $flutter_13.TickerProvider,
+      'TickerFuture': $flutter_13.TickerFuture,
+      'TickerCanceled': $flutter_13.TickerCanceled,
       'Animation': $flutter_1.Animation,
       'ParametricCurve': $flutter_5.ParametricCurve,
       'Curve': $flutter_5.Curve,
@@ -191,8 +190,8 @@ class FlutterAnimationBridge {
       'StepTween': $flutter_7.StepTween,
       'ConstantTween': $flutter_7.ConstantTween,
       'CurveTween': $flutter_7.CurveTween,
-      'Simulation': $flutter_11.Simulation,
-      'SpringDescription': $flutter_12.SpringDescription,
+      'Simulation': $flutter_10.Simulation,
+      'SpringDescription': $flutter_11.SpringDescription,
       'AnimationController': $flutter_2.AnimationController,
       'AnimationStyle': $flutter_3.AnimationStyle,
       'AlwaysStoppedAnimation': $flutter_4.AlwaysStoppedAnimation,
@@ -640,15 +639,15 @@ class FlutterAnimationBridge {
 
 BridgedClass _createTickerProviderBridge() {
   return BridgedClass(
-    nativeType: $flutter_14.TickerProvider,
+    nativeType: $flutter_13.TickerProvider,
     name: 'TickerProvider',
-    isAssignable: (v) => v is $flutter_14.TickerProvider,
+    isAssignable: (v) => v is $flutter_13.TickerProvider,
     isAbstract: true,
     constructors: {
     },
     methods: {
       'createTicker': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_14.TickerProvider>(target, 'TickerProvider');
+        final t = D4.validateTarget<$flutter_13.TickerProvider>(target, 'TickerProvider');
         D4.requireMinArgs(positional, 1, 'createTicker');
         if (positional.isEmpty) {
           throw ArgumentError('createTicker: Missing required argument "onTick" at position 0');
@@ -669,21 +668,21 @@ BridgedClass _createTickerProviderBridge() {
 
 BridgedClass _createTickerFutureBridge() {
   return BridgedClass(
-    nativeType: $flutter_14.TickerFuture,
+    nativeType: $flutter_13.TickerFuture,
     name: 'TickerFuture',
-    isAssignable: (v) => v is $flutter_14.TickerFuture,
+    isAssignable: (v) => v is $flutter_13.TickerFuture,
     hierarchyDepth: 1,
     constructors: {
       'complete': (visitor, positional, named) {
-        return $flutter_14.TickerFuture.complete();
+        return $flutter_13.TickerFuture.complete();
       },
     },
     getters: {
-      'orCancel': (visitor, target) => D4.validateTarget<$flutter_14.TickerFuture>(target, 'TickerFuture').orCancel,
+      'orCancel': (visitor, target) => D4.validateTarget<$flutter_13.TickerFuture>(target, 'TickerFuture').orCancel,
     },
     methods: {
       'whenCompleteOrCancel': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_14.TickerFuture>(target, 'TickerFuture');
+        final t = D4.validateTarget<$flutter_13.TickerFuture>(target, 'TickerFuture');
         D4.requireMinArgs(positional, 1, 'whenCompleteOrCancel');
         if (positional.isEmpty) {
           throw ArgumentError('whenCompleteOrCancel: Missing required argument "callback" at position 0');
@@ -693,18 +692,18 @@ BridgedClass _createTickerFutureBridge() {
         return null;
       },
       'asStream': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_14.TickerFuture>(target, 'TickerFuture');
+        final t = D4.validateTarget<$flutter_13.TickerFuture>(target, 'TickerFuture');
         return t.asStream();
       },
       'catchError': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_14.TickerFuture>(target, 'TickerFuture');
+        final t = D4.validateTarget<$flutter_13.TickerFuture>(target, 'TickerFuture');
         D4.requireMinArgs(positional, 1, 'catchError');
         final onError = D4.getRequiredArg<Function>(positional, 0, 'onError', 'catchError');
         final testRaw = named['test'];
         return t.catchError(onError, test: testRaw == null ? null : ((Object p0) { return D4.callInterpreterCallback(visitor!, testRaw, [p0]) as bool; }) as bool Function(Object));
       },
       'then': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_14.TickerFuture>(target, 'TickerFuture');
+        final t = D4.validateTarget<$flutter_13.TickerFuture>(target, 'TickerFuture');
         D4.requireMinArgs(positional, 1, 'then');
         if (positional.isEmpty) {
           throw ArgumentError('then: Missing required argument "onValue" at position 0');
@@ -714,14 +713,14 @@ BridgedClass _createTickerFutureBridge() {
         return t.then<Object?>(((void p0) { return D4.castCallbackResult<FutureOr<Object?>>(D4.callInterpreterCallback(visitor!, onValueRaw, [null])); }) as FutureOr<Object?> Function(void), onError: onError);
       },
       'timeout': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_14.TickerFuture>(target, 'TickerFuture');
+        final t = D4.validateTarget<$flutter_13.TickerFuture>(target, 'TickerFuture');
         D4.requireMinArgs(positional, 1, 'timeout');
         final timeLimit = D4.getRequiredArg<Duration>(positional, 0, 'timeLimit', 'timeout');
         final onTimeoutRaw = named['onTimeout'];
         return t.timeout(timeLimit, onTimeout: onTimeoutRaw == null ? null : (() { return D4.extractBridgedArg<FutureOr<void>>(D4.callInterpreterCallback(visitor!, onTimeoutRaw, []), 'callback', visitor) as FutureOr<void>; }) as FutureOr<void> Function());
       },
       'whenComplete': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_14.TickerFuture>(target, 'TickerFuture');
+        final t = D4.validateTarget<$flutter_13.TickerFuture>(target, 'TickerFuture');
         D4.requireMinArgs(positional, 1, 'whenComplete');
         if (positional.isEmpty) {
           throw ArgumentError('whenComplete: Missing required argument "action" at position 0');
@@ -730,7 +729,7 @@ BridgedClass _createTickerFutureBridge() {
         return t.whenComplete(() { return D4.castCallbackResult<dynamic>(D4.callInterpreterCallback(visitor!, actionRaw, [])); });
       },
       'toString': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_14.TickerFuture>(target, 'TickerFuture');
+        final t = D4.validateTarget<$flutter_13.TickerFuture>(target, 'TickerFuture');
         return t.toString();
       },
     },
@@ -758,22 +757,22 @@ BridgedClass _createTickerFutureBridge() {
 
 BridgedClass _createTickerCanceledBridge() {
   return BridgedClass(
-    nativeType: $flutter_14.TickerCanceled,
+    nativeType: $flutter_13.TickerCanceled,
     name: 'TickerCanceled',
-    isAssignable: (v) => v is $flutter_14.TickerCanceled,
+    isAssignable: (v) => v is $flutter_13.TickerCanceled,
     hierarchyDepth: 1,
     constructors: {
       '': (visitor, positional, named) {
-        final ticker = D4.getOptionalArg<$flutter_14.Ticker?>(positional, 0, 'ticker');
-        return $flutter_14.TickerCanceled(ticker);
+        final ticker = D4.getOptionalArg<$flutter_13.Ticker?>(positional, 0, 'ticker');
+        return $flutter_13.TickerCanceled(ticker);
       },
     },
     getters: {
-      'ticker': (visitor, target) => D4.validateTarget<$flutter_14.TickerCanceled>(target, 'TickerCanceled').ticker,
+      'ticker': (visitor, target) => D4.validateTarget<$flutter_13.TickerCanceled>(target, 'TickerCanceled').ticker,
     },
     methods: {
       'toString': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_14.TickerCanceled>(target, 'TickerCanceled');
+        final t = D4.validateTarget<$flutter_13.TickerCanceled>(target, 'TickerCanceled');
         return t.toString();
       },
     },
@@ -803,7 +802,7 @@ BridgedClass _createAnimationBridge() {
     constructors: {
       'fromValueListenable': (visitor, positional, named) {
         D4.requireMinArgs(positional, 1, 'Animation');
-        final listenable = D4.getRequiredArg<$flutter_9.ValueListenable<dynamic>>(positional, 0, 'listenable', 'Animation');
+        final listenable = D4.getRequiredArg<$listen_1.ValueListenable<dynamic>>(positional, 0, 'listenable', 'Animation');
         final transformerRaw = named['transformer'];
         return $flutter_1.Animation.fromValueListenable(listenable, transformer: transformerRaw == null ? null : (dynamic p0) { return D4.castCallbackResult<dynamic>(D4.callInterpreterCallback(visitor!, transformerRaw, [p0])); });
       },
@@ -1047,8 +1046,14 @@ BridgedClass _createIntervalBridge() {
         D4.requireMinArgs(positional, 2, 'Interval');
         final begin = D4.getRequiredArg<double>(positional, 0, 'begin', 'Interval');
         final end = D4.getRequiredArg<double>(positional, 1, 'end', 'Interval');
-        final curve = D4.getNamedArgWithDefault<$flutter_5.Curve>(named, 'curve', $aux_flutter.Curves.linear);
-        return $flutter_5.Interval(begin, end, curve: curve);
+        if (!named.containsKey('curve')) {
+          return $flutter_5.Interval(begin, end);
+        }
+        if (named.containsKey('curve')) {
+          final curve = D4.getRequiredNamedArg<$flutter_5.Curve>(named, 'curve', 'Interval');
+          return $flutter_5.Interval(begin, end, curve: curve);
+        }
+        throw StateError('Unreachable: all named parameter combinations should be covered');
       },
     },
     getters: {
@@ -1106,9 +1111,23 @@ BridgedClass _createSplitBridge() {
       '': (visitor, positional, named) {
         D4.requireMinArgs(positional, 1, 'Split');
         final split = D4.getRequiredArg<double>(positional, 0, 'split', 'Split');
-        final beginCurve = D4.getNamedArgWithDefault<$flutter_5.Curve>(named, 'beginCurve', $aux_flutter.Curves.linear);
-        final endCurve = D4.getNamedArgWithDefault<$flutter_5.Curve>(named, 'endCurve', $aux_flutter.Curves.easeOutCubic);
-        return $flutter_5.Split(split, beginCurve: beginCurve, endCurve: endCurve);
+        if (!named.containsKey('beginCurve') && !named.containsKey('endCurve')) {
+          return $flutter_5.Split(split);
+        }
+        if (named.containsKey('beginCurve') && !named.containsKey('endCurve')) {
+          final beginCurve = D4.getRequiredNamedArg<$flutter_5.Curve>(named, 'beginCurve', 'Split');
+          return $flutter_5.Split(split, beginCurve: beginCurve);
+        }
+        if (!named.containsKey('beginCurve') && named.containsKey('endCurve')) {
+          final endCurve = D4.getRequiredNamedArg<$flutter_5.Curve>(named, 'endCurve', 'Split');
+          return $flutter_5.Split(split, endCurve: endCurve);
+        }
+        if (named.containsKey('beginCurve') && named.containsKey('endCurve')) {
+          final beginCurve = D4.getRequiredNamedArg<$flutter_5.Curve>(named, 'beginCurve', 'Split');
+          final endCurve = D4.getRequiredNamedArg<$flutter_5.Curve>(named, 'endCurve', 'Split');
+          return $flutter_5.Split(split, beginCurve: beginCurve, endCurve: endCurve);
+        }
+        throw StateError('Unreachable: all named parameter combinations should be covered');
       },
     },
     getters: {
@@ -2632,8 +2651,8 @@ BridgedClass _createConstantTweenBridge() {
           case $flutter_5.Curve _: return $flutter_7.ConstantTween<$flutter_5.Curve>(value);
           case $flutter_5.Curve2D _: return $flutter_7.ConstantTween<$flutter_5.Curve2D>(value);
           case $flutter_7.CurveTween _: return $flutter_7.ConstantTween<$flutter_7.CurveTween>(value);
-          case $flutter_14.TickerCanceled _: return $flutter_7.ConstantTween<$flutter_14.TickerCanceled>(value);
-          case $flutter_14.TickerFuture _: return $flutter_7.ConstantTween<$flutter_14.TickerFuture>(value);
+          case $flutter_13.TickerCanceled _: return $flutter_7.ConstantTween<$flutter_13.TickerCanceled>(value);
+          case $flutter_13.TickerFuture _: return $flutter_7.ConstantTween<$flutter_13.TickerFuture>(value);
           case $flutter_7.Tween _: return $flutter_7.ConstantTween<$flutter_7.Tween>(value);
           case $flutter_8.TweenSequence _: return $flutter_7.ConstantTween<$flutter_8.TweenSequence>(value);
           case $flutter_7.Animatable _: return $flutter_7.ConstantTween<$flutter_7.Animatable>(value);
@@ -2645,9 +2664,9 @@ BridgedClass _createConstantTweenBridge() {
           case $flutter_5.Curve2DSample _: return $flutter_7.ConstantTween<$flutter_5.Curve2DSample>(value);
           case $flutter_5.Curves _: return $flutter_7.ConstantTween<$flutter_5.Curves>(value);
           case $flutter_5.ParametricCurve _: return $flutter_7.ConstantTween<$flutter_5.ParametricCurve>(value);
-          case $flutter_11.Simulation _: return $flutter_7.ConstantTween<$flutter_11.Simulation>(value);
-          case $flutter_12.SpringDescription _: return $flutter_7.ConstantTween<$flutter_12.SpringDescription>(value);
-          case $flutter_14.TickerProvider _: return $flutter_7.ConstantTween<$flutter_14.TickerProvider>(value);
+          case $flutter_10.Simulation _: return $flutter_7.ConstantTween<$flutter_10.Simulation>(value);
+          case $flutter_11.SpringDescription _: return $flutter_7.ConstantTween<$flutter_11.SpringDescription>(value);
+          case $flutter_13.TickerProvider _: return $flutter_7.ConstantTween<$flutter_13.TickerProvider>(value);
           case $flutter_8.TweenSequenceItem _: return $flutter_7.ConstantTween<$flutter_8.TweenSequenceItem>(value);
           default: return $flutter_7.ConstantTween(value);
         }
@@ -2799,40 +2818,40 @@ BridgedClass _createCurveTweenBridge() {
 
 BridgedClass _createSimulationBridge() {
   return BridgedClass(
-    nativeType: $flutter_11.Simulation,
+    nativeType: $flutter_10.Simulation,
     name: 'Simulation',
-    isAssignable: (v) => v is $flutter_11.Simulation,
+    isAssignable: (v) => v is $flutter_10.Simulation,
     isAbstract: true,
     constructors: {
     },
     getters: {
-      'tolerance': (visitor, target) => D4.validateTarget<$flutter_11.Simulation>(target, 'Simulation').tolerance,
+      'tolerance': (visitor, target) => D4.validateTarget<$flutter_10.Simulation>(target, 'Simulation').tolerance,
     },
     setters: {
       'tolerance': (visitor, target, value) => 
-        D4.validateTarget<$flutter_11.Simulation>(target, 'Simulation').tolerance = D4.extractBridgedArg<$flutter_13.Tolerance>(value, 'tolerance'),
+        D4.validateTarget<$flutter_10.Simulation>(target, 'Simulation').tolerance = D4.extractBridgedArg<$flutter_12.Tolerance>(value, 'tolerance'),
     },
     methods: {
       'x': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_11.Simulation>(target, 'Simulation');
+        final t = D4.validateTarget<$flutter_10.Simulation>(target, 'Simulation');
         D4.requireMinArgs(positional, 1, 'x');
         final time = D4.getRequiredArg<double>(positional, 0, 'time', 'x');
         return t.x(time);
       },
       'dx': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_11.Simulation>(target, 'Simulation');
+        final t = D4.validateTarget<$flutter_10.Simulation>(target, 'Simulation');
         D4.requireMinArgs(positional, 1, 'dx');
         final time = D4.getRequiredArg<double>(positional, 0, 'time', 'dx');
         return t.dx(time);
       },
       'isDone': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_11.Simulation>(target, 'Simulation');
+        final t = D4.validateTarget<$flutter_10.Simulation>(target, 'Simulation');
         D4.requireMinArgs(positional, 1, 'isDone');
         final time = D4.getRequiredArg<double>(positional, 0, 'time', 'isDone');
         return t.isDone(time);
       },
       'toString': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_11.Simulation>(target, 'Simulation');
+        final t = D4.validateTarget<$flutter_10.Simulation>(target, 'Simulation');
         return t.toString();
       },
     },
@@ -2857,38 +2876,38 @@ BridgedClass _createSimulationBridge() {
 
 BridgedClass _createSpringDescriptionBridge() {
   return BridgedClass(
-    nativeType: $flutter_12.SpringDescription,
+    nativeType: $flutter_11.SpringDescription,
     name: 'SpringDescription',
-    isAssignable: (v) => v is $flutter_12.SpringDescription,
+    isAssignable: (v) => v is $flutter_11.SpringDescription,
     constructors: {
       '': (visitor, positional, named) {
         final mass = D4.getRequiredNamedArg<double>(named, 'mass', 'SpringDescription');
         final stiffness = D4.getRequiredNamedArg<double>(named, 'stiffness', 'SpringDescription');
         final damping = D4.getRequiredNamedArg<double>(named, 'damping', 'SpringDescription');
-        return $flutter_12.SpringDescription(mass: mass, stiffness: stiffness, damping: damping);
+        return $flutter_11.SpringDescription(mass: mass, stiffness: stiffness, damping: damping);
       },
       'withDampingRatio': (visitor, positional, named) {
         final mass = D4.getRequiredNamedArg<double>(named, 'mass', 'SpringDescription');
         final stiffness = D4.getRequiredNamedArg<double>(named, 'stiffness', 'SpringDescription');
         final ratio = D4.getNamedArgWithDefault<double>(named, 'ratio', 1.0);
-        return $flutter_12.SpringDescription.withDampingRatio(mass: mass, stiffness: stiffness, ratio: ratio);
+        return $flutter_11.SpringDescription.withDampingRatio(mass: mass, stiffness: stiffness, ratio: ratio);
       },
       'withDurationAndBounce': (visitor, positional, named) {
         final duration = D4.getNamedArgWithDefault<Duration>(named, 'duration', const Duration(milliseconds: 500));
         final bounce = D4.getNamedArgWithDefault<double>(named, 'bounce', 0.0);
-        return $flutter_12.SpringDescription.withDurationAndBounce(duration: duration, bounce: bounce);
+        return $flutter_11.SpringDescription.withDurationAndBounce(duration: duration, bounce: bounce);
       },
     },
     getters: {
-      'mass': (visitor, target) => D4.validateTarget<$flutter_12.SpringDescription>(target, 'SpringDescription').mass,
-      'stiffness': (visitor, target) => D4.validateTarget<$flutter_12.SpringDescription>(target, 'SpringDescription').stiffness,
-      'damping': (visitor, target) => D4.validateTarget<$flutter_12.SpringDescription>(target, 'SpringDescription').damping,
-      'duration': (visitor, target) => D4.validateTarget<$flutter_12.SpringDescription>(target, 'SpringDescription').duration,
-      'bounce': (visitor, target) => D4.validateTarget<$flutter_12.SpringDescription>(target, 'SpringDescription').bounce,
+      'mass': (visitor, target) => D4.validateTarget<$flutter_11.SpringDescription>(target, 'SpringDescription').mass,
+      'stiffness': (visitor, target) => D4.validateTarget<$flutter_11.SpringDescription>(target, 'SpringDescription').stiffness,
+      'damping': (visitor, target) => D4.validateTarget<$flutter_11.SpringDescription>(target, 'SpringDescription').damping,
+      'duration': (visitor, target) => D4.validateTarget<$flutter_11.SpringDescription>(target, 'SpringDescription').duration,
+      'bounce': (visitor, target) => D4.validateTarget<$flutter_11.SpringDescription>(target, 'SpringDescription').bounce,
     },
     methods: {
       'toString': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_12.SpringDescription>(target, 'SpringDescription');
+        final t = D4.validateTarget<$flutter_11.SpringDescription>(target, 'SpringDescription');
         return t.toString();
       },
     },
@@ -2929,7 +2948,7 @@ BridgedClass _createAnimationControllerBridge() {
         final lowerBound = D4.getNamedArgWithDefault<double>(named, 'lowerBound', 0.0);
         final upperBound = D4.getNamedArgWithDefault<double>(named, 'upperBound', 1.0);
         final animationBehavior = D4.getNamedArgWithDefault<$flutter_2.AnimationBehavior>(named, 'animationBehavior', $flutter_2.AnimationBehavior.normal);
-        final vsync = D4.getRequiredNamedArg<$flutter_14.TickerProvider>(named, 'vsync', 'AnimationController');
+        final vsync = D4.getRequiredNamedArg<$flutter_13.TickerProvider>(named, 'vsync', 'AnimationController');
         return $flutter_2.AnimationController(value: value, duration: duration, reverseDuration: reverseDuration, debugLabel: debugLabel, lowerBound: lowerBound, upperBound: upperBound, animationBehavior: animationBehavior, vsync: vsync);
       },
       'unbounded': (visitor, positional, named) {
@@ -2937,7 +2956,7 @@ BridgedClass _createAnimationControllerBridge() {
         final duration = D4.getOptionalNamedArg<Duration?>(named, 'duration');
         final reverseDuration = D4.getOptionalNamedArg<Duration?>(named, 'reverseDuration');
         final debugLabel = D4.getOptionalNamedArg<String?>(named, 'debugLabel');
-        final vsync = D4.getRequiredNamedArg<$flutter_14.TickerProvider>(named, 'vsync', 'AnimationController');
+        final vsync = D4.getRequiredNamedArg<$flutter_13.TickerProvider>(named, 'vsync', 'AnimationController');
         final animationBehavior = D4.getNamedArgWithDefault<$flutter_2.AnimationBehavior>(named, 'animationBehavior', $flutter_2.AnimationBehavior.preserve);
         return $flutter_2.AnimationController.unbounded(value: value, duration: duration, reverseDuration: reverseDuration, debugLabel: debugLabel, vsync: vsync, animationBehavior: animationBehavior);
       },
@@ -3025,7 +3044,7 @@ BridgedClass _createAnimationControllerBridge() {
       'resync': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_2.AnimationController>(target, 'AnimationController');
         D4.requireMinArgs(positional, 1, 'resync');
-        final vsync = D4.getRequiredArg<$flutter_14.TickerProvider>(positional, 0, 'vsync', 'resync');
+        final vsync = D4.getRequiredArg<$flutter_13.TickerProvider>(positional, 0, 'vsync', 'resync');
         t.resync(vsync);
         return null;
       },
@@ -3077,20 +3096,20 @@ BridgedClass _createAnimationControllerBridge() {
       'fling': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_2.AnimationController>(target, 'AnimationController');
         final velocity = D4.getNamedArgWithDefault<double>(named, 'velocity', 1.0);
-        final springDescription = D4.getOptionalNamedArg<$flutter_12.SpringDescription?>(named, 'springDescription');
+        final springDescription = D4.getOptionalNamedArg<$flutter_11.SpringDescription?>(named, 'springDescription');
         final animationBehavior = D4.getOptionalNamedArg<$flutter_2.AnimationBehavior?>(named, 'animationBehavior');
         return t.fling(velocity: velocity, springDescription: springDescription, animationBehavior: animationBehavior);
       },
       'animateWith': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_2.AnimationController>(target, 'AnimationController');
         D4.requireMinArgs(positional, 1, 'animateWith');
-        final simulation = D4.getRequiredArg<$flutter_11.Simulation>(positional, 0, 'simulation', 'animateWith');
+        final simulation = D4.getRequiredArg<$flutter_10.Simulation>(positional, 0, 'simulation', 'animateWith');
         return t.animateWith(simulation);
       },
       'animateBackWith': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_2.AnimationController>(target, 'AnimationController');
         D4.requireMinArgs(positional, 1, 'animateBackWith');
-        final simulation = D4.getRequiredArg<$flutter_11.Simulation>(positional, 0, 'simulation', 'animateBackWith');
+        final simulation = D4.getRequiredArg<$flutter_10.Simulation>(positional, 0, 'simulation', 'animateBackWith');
         return t.animateBackWith(simulation);
       },
       'stop': (visitor, target, positional, named, typeArgs) {
@@ -3238,7 +3257,7 @@ BridgedClass _createAnimationStyleBridge() {
       'debugFillProperties': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_3.AnimationStyle>(target, 'AnimationStyle');
         D4.requireMinArgs(positional, 1, 'debugFillProperties');
-        final properties = D4.getRequiredArg<$flutter_10.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
+        final properties = D4.getRequiredArg<$flutter_9.DiagnosticPropertiesBuilder>(positional, 0, 'properties', 'debugFillProperties');
         (t as dynamic).debugFillProperties(properties);
         return null;
       },
@@ -3248,13 +3267,13 @@ BridgedClass _createAnimationStyleBridge() {
       },
       'toString': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_3.AnimationStyle>(target, 'AnimationStyle');
-        final minLevel = D4.getNamedArgWithDefault<$flutter_10.DiagnosticLevel>(named, 'minLevel', $flutter_10.DiagnosticLevel.info);
+        final minLevel = D4.getNamedArgWithDefault<$flutter_9.DiagnosticLevel>(named, 'minLevel', $flutter_9.DiagnosticLevel.info);
         return t.toString(minLevel: minLevel);
       },
       'toDiagnosticsNode': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_3.AnimationStyle>(target, 'AnimationStyle');
         final name = D4.getOptionalNamedArg<String?>(named, 'name');
-        final style = D4.getOptionalNamedArg<$flutter_10.DiagnosticsTreeStyle?>(named, 'style');
+        final style = D4.getOptionalNamedArg<$flutter_9.DiagnosticsTreeStyle?>(named, 'style');
         return t.toDiagnosticsNode(name: name, style: style);
       },
       '==': (visitor, target, positional, named, typeArgs) {
@@ -3358,8 +3377,8 @@ BridgedClass _createAlwaysStoppedAnimationBridge() {
           case $flutter_5.Curve _: return $flutter_4.AlwaysStoppedAnimation<$flutter_5.Curve>(value);
           case $flutter_5.Curve2D _: return $flutter_4.AlwaysStoppedAnimation<$flutter_5.Curve2D>(value);
           case $flutter_7.CurveTween _: return $flutter_4.AlwaysStoppedAnimation<$flutter_7.CurveTween>(value);
-          case $flutter_14.TickerCanceled _: return $flutter_4.AlwaysStoppedAnimation<$flutter_14.TickerCanceled>(value);
-          case $flutter_14.TickerFuture _: return $flutter_4.AlwaysStoppedAnimation<$flutter_14.TickerFuture>(value);
+          case $flutter_13.TickerCanceled _: return $flutter_4.AlwaysStoppedAnimation<$flutter_13.TickerCanceled>(value);
+          case $flutter_13.TickerFuture _: return $flutter_4.AlwaysStoppedAnimation<$flutter_13.TickerFuture>(value);
           case $flutter_7.Tween _: return $flutter_4.AlwaysStoppedAnimation<$flutter_7.Tween>(value);
           case $flutter_8.TweenSequence _: return $flutter_4.AlwaysStoppedAnimation<$flutter_8.TweenSequence>(value);
           case $flutter_7.Animatable _: return $flutter_4.AlwaysStoppedAnimation<$flutter_7.Animatable>(value);
@@ -3371,9 +3390,9 @@ BridgedClass _createAlwaysStoppedAnimationBridge() {
           case $flutter_5.Curve2DSample _: return $flutter_4.AlwaysStoppedAnimation<$flutter_5.Curve2DSample>(value);
           case $flutter_5.Curves _: return $flutter_4.AlwaysStoppedAnimation<$flutter_5.Curves>(value);
           case $flutter_5.ParametricCurve _: return $flutter_4.AlwaysStoppedAnimation<$flutter_5.ParametricCurve>(value);
-          case $flutter_11.Simulation _: return $flutter_4.AlwaysStoppedAnimation<$flutter_11.Simulation>(value);
-          case $flutter_12.SpringDescription _: return $flutter_4.AlwaysStoppedAnimation<$flutter_12.SpringDescription>(value);
-          case $flutter_14.TickerProvider _: return $flutter_4.AlwaysStoppedAnimation<$flutter_14.TickerProvider>(value);
+          case $flutter_10.Simulation _: return $flutter_4.AlwaysStoppedAnimation<$flutter_10.Simulation>(value);
+          case $flutter_11.SpringDescription _: return $flutter_4.AlwaysStoppedAnimation<$flutter_11.SpringDescription>(value);
+          case $flutter_13.TickerProvider _: return $flutter_4.AlwaysStoppedAnimation<$flutter_13.TickerProvider>(value);
           case $flutter_8.TweenSequenceItem _: return $flutter_4.AlwaysStoppedAnimation<$flutter_8.TweenSequenceItem>(value);
           default: return $flutter_4.AlwaysStoppedAnimation(value);
         }
