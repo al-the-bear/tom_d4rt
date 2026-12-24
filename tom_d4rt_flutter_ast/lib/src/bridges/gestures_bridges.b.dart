@@ -1,6 +1,6 @@
 // D4rt Bridge - Generated file, do not edit
 // Sources: 27 files
-// Generated: 2026-12-22T20:46:42.082290 by tom_d4rt_generator 1.81.0
+// Generated: 2026-12-24T08:00:33.970941 by tom_d4rt_generator 1.81.0
 
 // ignore_for_file: unused_import, deprecated_member_use, prefer_function_declarations_over_variables, implementation_imports, sort_child_properties_last, non_constant_identifier_names, avoid_function_literals_in_foreach_calls, invalid_use_of_protected_member, unnecessary_non_null_assertion, invalid_use_of_visible_for_testing_member, unnecessary_cast, unused_local_variable, no_leading_underscores_for_local_identifiers, prefer_is_empty, unnecessary_question_mark, unreachable_switch_case, unintended_html_in_doc_comment, empty_constructor_bodies, prefer_const_constructors_in_immutables, prefer_final_fields, unused_field, must_call_super, no_logic_in_create_state, use_key_in_widget_constructors, annotate_overrides, non_const_argument_for_const_parameter, unnecessary_import
 // ignore_for_file: type=lint, strict_raw_type, inference_failure_on_instance_creation, inference_failure_on_function_invocation
@@ -4784,7 +4784,6 @@ BridgedClass _createGestureBindingBridge() {
       'samplingOffset': (visitor, target) => D4.validateTarget<$flutter_6.GestureBinding>(target, 'GestureBinding').samplingOffset,
       'debugSamplingClock': (visitor, target) => D4.validateTarget<$flutter_6.GestureBinding>(target, 'GestureBinding').debugSamplingClock,
       'samplingClock': (visitor, target) => D4.validateTarget<$flutter_6.GestureBinding>(target, 'GestureBinding').samplingClock,
-      'window': (visitor, target) => D4.validateTarget<$flutter_6.GestureBinding>(target, 'GestureBinding').window,
       'platformDispatcher': (visitor, target) => D4.validateTarget<$flutter_6.GestureBinding>(target, 'GestureBinding').platformDispatcher,
       'locked': (visitor, target) => D4.validateTarget<$flutter_6.GestureBinding>(target, 'GestureBinding').locked,
     },
@@ -4997,7 +4996,6 @@ BridgedClass _createGestureBindingBridge() {
       'samplingOffset': 'Duration get samplingOffset',
       'debugSamplingClock': 'SamplingClock? get debugSamplingClock',
       'samplingClock': 'SamplingClock get samplingClock',
-      'window': 'SingletonFlutterWindow get window',
       'platformDispatcher': 'PlatformDispatcher get platformDispatcher',
       'locked': 'bool get locked',
     },

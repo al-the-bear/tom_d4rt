@@ -1,6 +1,6 @@
 name: tom_d4rt_generator
 description: D4rt bridge generator for creating BridgedClass implementations from Dart source. Supports per-package generation, deduplication, and cross-package bridging.
-version: 1.81.0
+version: 1.83.2
 repository: https://github.com/al-the-bear/tom_d4rt
 homepage: https://github.com/al-the-bear/tom_d4rt/tree/main/tom_d4rt_generator
 topics:
@@ -75,7 +75,7 @@ dependencies:
   # the generator hands it the project directory. Caret on the current minor:
   # the generator calls only `runSummaryCacheStage`, whose signature 0.11 to
   # 0.15 leave unchanged.
-  tom_analyzer_shared: ^0.16.0
+  tom_analyzer_shared: ^0.16.2
   pub_semver: ^2.2.1
 
 executables:

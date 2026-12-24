@@ -52,7 +52,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
   /// Raising here converts that class of defect from "wrong answer, blamed
   /// elsewhere" into "named diagnostic, at the offset". The two node types that
   /// were legitimately reaching this default now have explicit handlers — see
-  /// [visitNamedExpression] and [visitTypedefDeclaration], both found by
+  /// [visitNamedArgument] and [visitTypedefDeclaration], both found by
   /// instrumenting this method and running the suite rather than by reading the
   /// code.
   ///

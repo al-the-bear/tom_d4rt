@@ -47,37 +47,29 @@
 // is one people switch off rather than act on, which is how a guard stops
 // being a guard.
 //
-// `tool/upgrade_stale_locks.dart` now does it in one command. The walk, the
-// lock parse and the version comparison moved to `tool/stale_locks.dart`,
-// which this file imports: if the two disagreed about what "behind" means,
-// the tool would clear a red the guard still reports, which is worse than
-// either alone. That is also why the import points from `test/` into `tool/`
-// rather than the reverse — one definition, read in two directions, the same
-// arrangement `tom_d4rt_exec/tool/remeasure_pins.dart` uses.
+// The remedy is `buildkit :locks --upgrade --path tom_ai/d4rt`: `pub upgrade`
+// in every package whose lock is stale, `flutter` or `dart` read from the
+// pubspec, then the packages that reach an upgraded one by `path:` (a fixture
+// inherits its host's SOURCE while resolving its own dependencies; SCD206's
+// first sweep turned `G-PARITY-EX[d4_test_scripts]` red by skipping them).
+// SCD206 gave this guard a d4rt tool for it, `tool/upgrade_stale_locks.dart`;
+// buildkit now does the same for every repository and the tool is retired
+// (stalelocks1; last state in tom_archived/code/261224_d4rt-upgrade-stale-locks-tool).
+// The walk, the lock parse and the comparison stay with this guard, in
+// `stale_locks.dart` beside it. buildkit's lock walk reaches the same
+// packages (48 lock-holding packages under tom_ai/d4rt on both, measured
+// 2026-12-24) but judges against pub.dev, not the pub cache.
 //
-// The shared walk now decides what gets UPGRADED and not only what gets
-// reported, so F-SCC45-6 and -7 guard the two places a silent miss costs most:
-// the companion apps, whose own locks are what the bridge corpus executes
-// (SCD193), and the path-linked fixtures, which inherit an upgraded host's
-// SOURCE while resolving their own dependencies. The tool's first sweep
-// cleared F-SCC45-2 and turned `G-PARITY-EX[d4_test_scripts]` red in
-// `tom_d4rt_generator` doing exactly that.
+// F-SCC45-6 guards the place a silent miss costs most: the companion apps,
+// whose own locks are what the bridge corpus executes (SCD193). A walk that
+// skips them reports nothing about them.
 //
 // EVERY ONE OF THEM HAS BEEN SEEN TO FAIL:
 //
 //   | Injected fault                                  | Fires          |
 //   | ----------------------------------------------- | -------------- |
 //   | `packagesUnder` depth limit lowered 5 → 2        | -6, walk 17    |
-//   | `isFlutterPackage` guesses from the path         | -6, both apps  |
-//   | `pathLinkedDependents` matches `hosted`          | -7, misses `d4`|
-//   | its self-exclusion deleted                       | -7, returns d4 |
 //   | a hold's `from` raised past every cached version | -2 and -8      |
-//
-// THE LAST TWO ARE WHY -7 NAMES A PACKAGE RATHER THAN ASSERTING isNotEmpty.
-// It was written as an emptiness check first, and NEITHER fault fired:
-// `tom_ast_generator` resolves `tom_d4rt_exec` hosted, so a source-blind
-// implementation still returns something, and the excluded package is absent
-// from an arbitrary result for free.
 //
 // THE PUB-CACHE DISCRIMINATOR
 //
@@ -137,7 +129,7 @@
 // F-SCC45-3  every entry in F-SCC45-2's exception list is still load-bearing,
 //            so the list cannot outlive its reasons
 // F-SCC45-8  every held-back version range (`heldBackVersions` in
-//            tool/stale_locks.dart) still holds a lock back, so a hold cannot
+//            stale_locks.dart) still holds a lock back, so a hold cannot
 //            outlive the constraint that made it necessary
 // F-SCC45-4  no example, sample or demo-app pubspec DECLARES a hosted
 //            interpreter floor below a version already in the pub cache
@@ -191,15 +183,11 @@ import 'dart:io';
 
 import 'package:test/test.dart';
 
-// SCD206: the walk, the lock parse and the comparison live in `tool/`,
-// because a TOOL now clears what this guard reports and a tool that clears
-// a red the guard still reports is worse than either alone. The import
-// goes this way round — test reaching into tool — for the same reason
-// `tom_d4rt_exec/tool/remeasure_pins.dart` reaches into `test/`: one
-// definition, read in two directions.
-import '../tool/stale_locks.dart';
+// The walk, the lock parse and the comparison (SCD206 kept them in a file of
+// their own, shared with the retired upgrade tool).
+import 'stale_locks.dart';
 
-/// Packages exempted from [F_SCC45_2], each naming the todo that owns the
+/// Packages exempted from F-SCC45-2, each naming the todo that owns the
 /// unfreeze.
 ///
 /// AN EXCEPTION WITHOUT AN OWNER IS A LEAK. SCC44 found a divergence register
@@ -614,8 +602,8 @@ void main() {
       }
       if (!canDiscriminate('F-SCC45-2')) return;
 
-      // The walk, the parse and the comparison come from `tool/stale_locks.dart`
-      // so that the tool below clears exactly what this reports. Exceptions are
+      // The walk, the parse and the comparison come from `stale_locks.dart`.
+      // Exceptions are
       // keyed on the owning top-level package, so one covers the companion app
       // nested under its `test/` too — those share the corpus run that owns
       // the unfreeze.
@@ -632,17 +620,19 @@ void main() {
             'constraint admits a newer version without ever selecting it. '
             'These locks were passed over by a resolution that had the newer '
             'version on hand.\n'
-            'REMEDY, from anywhere inside the repo:\n'
-            '  dart run tom_d4rt_ast/tool/upgrade_stale_locks.dart --dry-run\n'
-            '  dart run tom_d4rt_ast/tool/upgrade_stale_locks.dart\n'
-            'It walks every package under the repo root — nested fixtures and '
+            'REMEDY, from the workspace root (tom_agent_container):\n'
+            '  buildkit :locks --upgrade --path tom_ai/d4rt --dry-run\n'
+            '  buildkit :locks --upgrade --path tom_ai/d4rt\n'
+            'It walks every package under tom_ai/d4rt — nested fixtures and '
             'the companion apps included, each of which carries its own '
-            'ignored lock — picks `flutter pub upgrade` or `dart pub upgrade` '
-            'from the pubspec, re-measures afterwards rather than trusting '
-            'exit codes, and says so on exit when it moved a lock the bridge '
-            'corpus depends on. SCD206 added it because doing this by hand '
-            'was forty-one findings across twenty-nine packages, and a check '
-            'whose remedy costs that much is one people switch off.\n'
+            'ignored lock — runs `flutter pub upgrade` or `dart pub upgrade` '
+            'as the pubspec says, then upgrades the packages that reach an '
+            'upgraded one by `path:`. Re-run this guard afterwards: buildkit '
+            'judges against pub.dev, this check against the pub cache.\n'
+            'THE BRIDGE CORPUS IS NOT RE-MEASURED by an upgrade: when it moves '
+            'a lock of tom_d4rt_flutter, tom_d4rt_flutter_ast or their '
+            'companion apps (test/tom_d4rt_flutter*_app), the corpus result '
+            'on record was measured against the version it replaced (DGUC6).\n'
             'If the upgrade does NOT move a version, the cause is the other '
             'one: either a CONSTRAINT is holding it there (raise it), or the '
             'sibling working tree has unpublished work (DGUC6) and the fix is '
@@ -707,7 +697,7 @@ void main() {
         obsolete,
         isEmpty,
         reason:
-            'These holds in tool/stale_locks.dart `heldBackVersions` no longer '
+            'These holds in stale_locks.dart `heldBackVersions` no longer '
             'hold any lock back: every package now resolves the held-back '
             'range, so its constraint has been lifted. Delete the entries; a '
             'hold that outlives its reason hides the next real lag.\n'
@@ -899,26 +889,14 @@ void main() {
       );
     });
 
-    test('F-SCC45-6: the walk reaches the companion apps, and knows they are '
-        'Flutter packages [2026-09-15] (PASS)', () {
-      // SCD206. The remedy above is now a tool, and both the guard and the
-      // tool take their package list from `packagesUnder`. So this walk
-      // decides what gets UPGRADED, not only what gets reported — and the
-      // companion apps are the packages where being missed costs the most.
-      //
+    test('F-SCC45-6: the walk reaches the companion apps [2026-09-15] '
+        '(PASS)', () {
       // Each twin's companion app carries its OWN lock and is what the bridge
       // corpus actually executes. SCD193 exists because upgrading a twin and
       // forgetting its app leaves the corpus measuring the old interpreter
       // while every visible signal says it was upgraded. A walk that skipped
       // them — by depth, by a `test/` prune, or by a special case — would
-      // reproduce that silently and the suite would stay green.
-      //
-      // The Flutter classification is the second half: `dart pub upgrade` in
-      // a Flutter package fails, so an app misclassified as a Dart package is
-      // reported as an upgrade FAILURE rather than silently skipped. Pinning
-      // it here keeps the reason readable, since the classification is read
-      // from the pubspec and a path-based guess would get these two wrong —
-      // nothing about `.../test/tom_d4rt_flutter_ast_app` says Flutter.
+      // never report them, and the suite would stay green.
       if (root == null) {
         markTestSkipped('d4rt repo root not reachable — nothing to check');
         return;
@@ -929,130 +907,18 @@ void main() {
         'tom_d4rt_flutter_ast/test/tom_d4rt_flutter_ast_app',
       ];
 
-      final walked = {for (final p in packages) relativeTo(root, p): p};
+      final walked = {for (final p in packages) relativeTo(root, p)};
       expect(
-        walked.keys,
+        walked,
         containsAll(apps),
         reason:
-            'The shared walk in `tool/stale_locks.dart` did not reach a '
-            'companion app. It walked ${walked.length} packages:\n'
-            '  ${walked.keys.take(40).join('\n  ')}\n\n'
-            'Both `upgrade_stale_locks.dart` and F-SCC45-2 take their package '
-            'list from it, so an app outside the walk is an app that never '
-            'gets upgraded AND never gets reported — which is exactly the '
-            'state SCD193 was filed about. Check the depth limit and the '
-            'pruned directory names in `packagesUnder`.',
-      );
-
-      for (final app in apps) {
-        expect(
-          isFlutterPackage(walked[app]!),
-          isTrue,
-          reason:
-              '$app was not recognised as a Flutter package, so '
-              '`upgrade_stale_locks.dart` would run `dart pub upgrade` in it '
-              'and that fails. The classification reads `sdk: flutter` out of '
-              'the pubspec — check it is still declared there.',
-        );
-      }
-    });
-
-    test('F-SCC45-7: the path-linked fixtures of an upgraded package are '
-        'reachable [2026-09-15] (PASS)', () {
-      // SCD206, second half. `upgrade_stale_locks.dart` moves a package and
-      // then re-resolves the fixtures that reach it by `path:`, because a
-      // fixture inherits its host's SOURCE while resolving its OWN
-      // dependencies — move the host and the fixture goes on compiling the new
-      // `lib/` against the old third-party versions. The tool's first sweep
-      // did exactly that and turned `G-PARITY-EX[d4_test_scripts]` red in
-      // `tom_d4rt_generator` while clearing F-SCC45-2 here.
-      //
-      // WHY THIS CASE EXISTS AT ALL: once the repo is clean the second pass
-      // never runs, so nothing exercises `pathLinkedDependents` on a green
-      // tree. A silently-empty result would make the pass a no-op that reads
-      // as working. `tom_d4rt_exec` is the anchor because its examples reach
-      // it by `path:` — the per-package print in setUpAll shows them.
-      if (root == null) {
-        markTestSkipped('d4rt repo root not reachable — nothing to check');
-        return;
-      }
-
-      // SCE147: THE ANCHOR HAS TO HAVE BEEN RESOLVED, and on a host where it
-      // has not this case accused the wrong thing. `pathLinkedDependents`
-      // reads LOCKS, so a fixture nobody has run `pub get` in is invisible to
-      // it — and the failure below then reads "`pathLinkedDependents` missed a
-      // fixture … the second pass is a no-op that reads as working", which is
-      // a bug report about the tool. On legiondary01 the tool was fine and the
-      // fixture had simply never been resolved; 14 of the repo's 40-odd
-      // packages had locks at all.
-      //
-      // Same shape as SCD130's cache floor one case over: "the mechanism is
-      // broken" and "this host has not run it yet" are opposite diagnoses, and
-      // reporting them in one sentence sends the reader after the wrong one.
-      final anchorLock = File(
-        '${root.path}/tom_d4rt_exec/example/d4/pubspec.lock',
-      );
-      if (!anchorLock.existsSync()) {
-        markTestSkipped(
-          'F-SCC45-7 cannot answer on this machine: its anchor fixture '
-          'tom_d4rt_exec/example/d4 has no pubspec.lock, so '
-          '`pathLinkedDependents` has nothing to find there and an empty '
-          'result would read as a broken tool. Run `dart pub get` in that '
-          'fixture and re-run.',
-        );
-        return;
-      }
-
-      // A NON-EMPTY RESULT IS NOT ENOUGH, and two ablations proved it:
-      // flipping the source test from `path` to `hosted`, and deleting the
-      // self-exclusion, both left an emptiness check passing.
-      // `tom_ast_generator` resolves tom_d4rt_exec as HOSTED, so a
-      // source-blind implementation still returns something. The named pair
-      // below is what separates them.
-      final dependents = pathLinkedDependents(root, {
-        'tom_d4rt_exec',
-      }).map((p) => relativeTo(root, p)).toList();
-
-      expect(
-        dependents,
-        contains('tom_d4rt_exec/example/d4'),
-        reason:
-            '`pathLinkedDependents` missed a fixture that reaches '
-            'tom_d4rt_exec by `path: "../.."`, so the second pass of '
-            '`upgrade_stale_locks.dart` is a no-op that reads as working — '
-            'the tool would move tom_d4rt_exec and leave this fixture '
-            'compiling the new lib/ against its old third-party '
-            'resolutions.\n'
-            'Found: '
-            '${dependents.isEmpty ? '(nothing)' : dependents.join(', ')}',
-      );
-
-      expect(
-        dependents,
-        isNot(contains('tom_ast_generator')),
-        reason:
-            'tom_ast_generator resolves tom_d4rt_exec as HOSTED, not by path, '
-            'so it does not inherit the working tree and needs no '
-            're-resolution. Its presence means the source field is being '
-            'ignored — which would make the second pass a repo-wide '
-            '`pub upgrade` rather than the targeted repair it is meant to be.',
-      );
-
-      // Self-exclusion, asked so the answer cannot be yes by accident: `d4` is
-      // in the moved set here AND path-links to tom_d4rt_exec, so an
-      // implementation without the exclusion would return it.
-      expect(
-        pathLinkedDependents(root, {
-          'tom_d4rt_exec',
-          'd4_example',
-        }).map((p) => relativeTo(root, p)),
-        isNot(contains('tom_d4rt_exec/example/d4')),
-        reason:
-            'A package that MOVED is in its own dependent list, so the tool '
-            'would upgrade it twice. The exclusion is by pubspec `name:` — '
-            '`tom_d4rt_exec/example/d4` declares `name: d4_example`, which is '
-            'why it cannot be done on the directory name. Check `packageName` '
-            'still reads it.',
+            'The walk in `stale_locks.dart` did not reach a companion app. It '
+            'walked ${walked.length} packages:\n'
+            '  ${walked.take(40).join('\n  ')}\n\n'
+            'F-SCC45-2 takes its package list from it, so an app outside the '
+            'walk is an app whose stale lock is never reported — which is '
+            'exactly the state SCD193 was filed about. Check the depth limit '
+            'and the pruned directory names in `packagesUnder`.',
       );
     });
   });

@@ -435,11 +435,10 @@ class D4 {
 
   /// Register a type coercion from one type to another.
   ///
-  /// [sourceTypeName] is the runtime type name of the source (e.g., 'TextStyle').
-  /// [targetTypeName] is the expected type name (e.g., 'TextStyle') — but in a
-  /// different package. The key used is "sourceType->targetType" but since both
-  /// may have the same name, we use the native [Type] objects.
-  /// [sourceType] and [targetType] are the actual Dart [Type] objects.
+  /// [sourceType] and [targetType] are the actual Dart [Type] objects: the
+  /// runtime type of the source and the expected type, which may share a name
+  /// across packages (`TextStyle`), so the key is built from the [Type]
+  /// objects, not their names.
   /// The [factory] converts the source to the target type.
   ///
   /// **Idempotent:** Repeated calls with the same `(sourceType, targetType)`

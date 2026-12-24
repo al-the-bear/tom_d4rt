@@ -10,8 +10,8 @@
 `tom_d4rt_flutter` is the reusable library at the centre of the Flutter-facing
 D4rt stack, and the **primary, recommended** way to run interpreted Dart UI on
 Flutter. It exposes `SourceFlutterD4rt`: a `tom_d4rt` interpreter pre-loaded
-with the full generated Flutter Material bridge surface (17 generated bridge
-files under `lib/src/bridges/`) plus hand-written runtime registrations
+with the full generated Flutter Material bridge surface (21 generated files
+under `lib/src/bridges/`: 18 bridge files and the relaxer file's three parts) plus hand-written runtime registrations
 (interface proxies, type relaxers, generic factories) and the
 `d4rt_user_bridges/` overrides. Feed it raw Dart source and it returns a live
 `Widget`.
@@ -20,7 +20,7 @@ files under `lib/src/bridges/`) plus hand-written runtime registrations
 > and mobile development — it parses Dart source directly and has the simplest
 > workflow.
 
-### Source-based vs analyzer-free — which D4rt family
+## Source-based vs analyzer-free — which D4rt family
 
 D4rt ships in two execution families, and `tom_d4rt_flutter` is the
 **source-based** Flutter member:
@@ -64,7 +64,7 @@ The barrel (`lib/tom_d4rt_flutter.dart`) exports:
   directly.
 
 | Entry point | Use it for |
-|---|---|
+| --- | --- |
 | `build<T>(source, [context])` | A single-file script — calls its top-level `build` function and unwraps the result as `T`. |
 | `buildMultiFile<T>(mainFilePath, {buildContext})` | A multi-file program on disk (desktop) — resolves every relative `import` into the interpreter's source map, then runs `build`. |
 | `buildProgram<T>(program, {buildContext})` | A pre-resolved `SampleProgram` (mobile / asset-bundled) — no filesystem access. |
@@ -178,7 +178,7 @@ short-circuit.
 ## Documentation
 
 | Doc | What it covers |
-|-----|----------------|
+| --- | --- |
 | [doc/tom_d4rt_flutter_user_guide.md](doc/tom_d4rt_flutter_user_guide.md) | **Authoritative Flutter-runtime guide** — `SourceFlutterD4rt`, the four execution entry points, multi-file programs, extension registration, performance/GC, and the known-limits summary. |
 | [doc/tom_d4rt_flutter_limitations.md](doc/tom_d4rt_flutter_limitations.md) | Full bridge-adapter limits catalogue (Flutter-runtime delta) with per-case script workarounds. |
 | [doc/manual_bridge_interventions.md](doc/manual_bridge_interventions.md) | The hand-written runtime registrations layered on top of the generated bridges — interface proxies, type relaxers, generic factories, and `d4rt_user_bridges/` overrides — and why each is needed. |
@@ -193,7 +193,7 @@ short-circuit.
 ## Where it sits in the D4rt ecosystem
 
 | Package | Role | Relationship |
-|---------|------|--------------|
+| --- | --- | --- |
 | **`tom_d4rt`** | Analyzer-based, source-driven D4rt interpreter. | **Path dependency** (`../tom_d4rt`) — the interpreter this library drives. |
 | **`tom_d4rt_generator`** | The `d4rtgen` bridge generator. | **Dev path dependency** — regenerates `lib/src/bridges/*.b.dart`. |
 | **`tom_d4rt_flutter_ast`** | AST/bundle parallel (`FlutterD4rt`). | Sibling. Shares the conformance script corpus (see *Testing*). |
@@ -209,7 +209,7 @@ program rendered through `SourceFlutterD4rt`. They double as the broadest
 real-world exercise of the bridge surface:
 
 | | | | |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `bezier_curve_editor` | `bottom_nav_shell` | `bouncing_balls_physics` | `calculator` |
 | `card_swiper` | `carousel_pager` | `chat_ui` | `clock_face` |
 | `color_picker_studio` | `conway_life` | `counter2` | `counter_app` |
@@ -244,7 +244,9 @@ holds the minimal library-usage snippet.
 
 The bridges are generated against **Flutter 3.47.9** (Dart 3.13.7), so the
 package requires `flutter: ">=3.47.0"`: they use API that older releases do
-not have. They import each Flutter class through Flutter's public libraries
+not have. They compile on Flutter 3.50 as well: the generator leaves out API
+Flutter deprecated before v3.9 (`omitDeprecatedBefore: 3.9.0` in
+`buildkit.yaml`), which covers what Flutter 3.50 removed (`ignoringSemantics`). They import each Flutter class through Flutter's public libraries
 (`package:flutter/material.dart`, `widgets.dart`, ...), not through the
 `package:flutter/src/...` file that declares it, so a later Flutter release
 that only moves a file does not break them (GitHub #5). The one exception is

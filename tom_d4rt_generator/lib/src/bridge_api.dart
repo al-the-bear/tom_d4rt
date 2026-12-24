@@ -462,6 +462,8 @@ Future<GenerationResult> _generateBridges({
       generator.generateDeprecatedElements = module.generateDeprecatedElements;
       generator.deprecatedAllowlist = module.deprecatedAllowlist.toSet();
       generator.yieldVoidCallbacks = bridgeConfig.yieldVoidCallbacks;
+      // 02_flutterm4: leave out what was deprecated before the cutoff.
+      generator.omitDeprecatedBefore = bridgeConfig.omitDeprecatedBeforeVersion;
       lastGenerator = generator;
 
       // Resolve barrel files - if they're package: or dart: URIs, pass as-is; otherwise join with projectDir
@@ -722,6 +724,7 @@ Future<GenerationResult> _generateBridges({
           gen075Classes: allGen075Classes,
           bridgedClassNames: barrelExportedClasses,
           importedNames: importedNames,
+          publicImportTargets: lastGenerator?.publicImportTargetsFor,
         ),
       );
       // Its part files too: the freshness check compares what is reported.

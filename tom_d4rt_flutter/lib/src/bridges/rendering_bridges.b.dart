@@ -1,6 +1,6 @@
 // D4rt Bridge - Generated file, do not edit
 // Sources: 49 files
-// Generated: 2026-12-22T20:47:22.657419 by tom_d4rt_generator 1.81.0
+// Generated: 2026-12-24T08:40:57.677010 by tom_d4rt_generator 1.81.0
 
 // ignore_for_file: unused_import, deprecated_member_use, prefer_function_declarations_over_variables, implementation_imports, sort_child_properties_last, non_constant_identifier_names, avoid_function_literals_in_foreach_calls, invalid_use_of_protected_member, unnecessary_non_null_assertion, invalid_use_of_visible_for_testing_member, unnecessary_cast, unused_local_variable, no_leading_underscores_for_local_identifiers, prefer_is_empty, unnecessary_question_mark, unreachable_switch_case, unintended_html_in_doc_comment, empty_constructor_bodies, prefer_const_constructors_in_immutables, prefer_final_fields, unused_field, must_call_super, no_logic_in_create_state, use_key_in_widget_constructors, annotate_overrides, non_const_argument_for_const_parameter, unnecessary_import
 // ignore_for_file: type=lint, strict_raw_type, inference_failure_on_instance_creation, inference_failure_on_function_invocation
@@ -2917,7 +2917,6 @@ BridgedClass _createRenderingFlutterBindingBridge() {
       },
     },
     getters: {
-      'window': (visitor, target) => D4.validateTarget<$flutter_41.RenderingFlutterBinding>(target, 'RenderingFlutterBinding').window,
       'platformDispatcher': (visitor, target) => D4.validateTarget<$flutter_41.RenderingFlutterBinding>(target, 'RenderingFlutterBinding').platformDispatcher,
       'locked': (visitor, target) => D4.validateTarget<$flutter_41.RenderingFlutterBinding>(target, 'RenderingFlutterBinding').locked,
       'pointerRouter': (visitor, target) => D4.validateTarget<$flutter_41.RenderingFlutterBinding>(target, 'RenderingFlutterBinding').pointerRouter,
@@ -3429,15 +3428,6 @@ BridgedClass _createRenderingFlutterBindingBridge() {
         final t = D4.validateTarget<$flutter_41.RenderingFlutterBinding>(target, 'RenderingFlutterBinding');
         return t.createImageCache();
       },
-      'instantiateImageCodecFromBuffer': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_41.RenderingFlutterBinding>(target, 'RenderingFlutterBinding');
-        D4.requireMinArgs(positional, 1, 'instantiateImageCodecFromBuffer');
-        final buffer = D4.getRequiredArg<ImmutableBuffer>(positional, 0, 'buffer', 'instantiateImageCodecFromBuffer');
-        final cacheWidth = D4.getOptionalNamedArg<int?>(named, 'cacheWidth');
-        final cacheHeight = D4.getOptionalNamedArg<int?>(named, 'cacheHeight');
-        final allowUpscaling = D4.getNamedArgWithDefault<bool>(named, 'allowUpscaling', false);
-        return t.instantiateImageCodecFromBuffer(buffer, cacheWidth: cacheWidth, cacheHeight: cacheHeight, allowUpscaling: allowUpscaling);
-      },
       'instantiateImageCodecWithSize': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_41.RenderingFlutterBinding>(target, 'RenderingFlutterBinding');
         D4.requireMinArgs(positional, 1, 'instantiateImageCodecWithSize');
@@ -3600,7 +3590,6 @@ BridgedClass _createRenderingFlutterBindingBridge() {
       'handleAccessibilityFeaturesChanged': 'void handleAccessibilityFeaturesChanged()',
       'createSemanticsUpdateBuilder': 'SemanticsUpdateBuilder createSemanticsUpdateBuilder()',
       'createImageCache': 'ImageCache createImageCache()',
-      'instantiateImageCodecFromBuffer': 'Future<Codec> instantiateImageCodecFromBuffer(ImmutableBuffer buffer, {int? cacheWidth, int? cacheHeight, bool allowUpscaling = false})',
       'instantiateImageCodecWithSize': 'Future<Codec> instantiateImageCodecWithSize(ImmutableBuffer buffer, {TargetImageSizeCallback? getTargetSize})',
       'createRootPipelineOwner': 'PipelineOwner createRootPipelineOwner()',
       'addRenderView': 'void addRenderView(RenderView view)',
@@ -3619,7 +3608,6 @@ BridgedClass _createRenderingFlutterBindingBridge() {
       'drawFrame': 'void drawFrame()',
     },
     getterSignatures: {
-      'window': 'SingletonFlutterWindow get window',
       'platformDispatcher': 'PlatformDispatcher get platformDispatcher',
       'locked': 'bool get locked',
       'pointerRouter': 'PointerRouter get pointerRouter',
@@ -3689,7 +3677,6 @@ BridgedClass _createRendererBindingBridge() {
       'rootPipelineOwner': (visitor, target) => D4.validateTarget<$flutter_41.RendererBinding>(target, 'RendererBinding').rootPipelineOwner,
       'renderViews': (visitor, target) => D4.validateTarget<$flutter_41.RendererBinding>(target, 'RendererBinding').renderViews,
       'sendFramesToEngine': (visitor, target) => D4.validateTarget<$flutter_41.RendererBinding>(target, 'RendererBinding').sendFramesToEngine,
-      'window': (visitor, target) => D4.validateTarget<$flutter_41.RendererBinding>(target, 'RendererBinding').window,
       'platformDispatcher': (visitor, target) => D4.validateTarget<$flutter_41.RendererBinding>(target, 'RendererBinding').platformDispatcher,
       'locked': (visitor, target) => D4.validateTarget<$flutter_41.RendererBinding>(target, 'RendererBinding').locked,
       'keyboard': (visitor, target) => D4.validateTarget<$flutter_41.RendererBinding>(target, 'RendererBinding').keyboard,
@@ -4361,7 +4348,6 @@ BridgedClass _createRendererBindingBridge() {
       'rootPipelineOwner': 'PipelineOwner get rootPipelineOwner',
       'renderViews': 'Iterable<RenderView> get renderViews',
       'sendFramesToEngine': 'bool get sendFramesToEngine',
-      'window': 'SingletonFlutterWindow get window',
       'platformDispatcher': 'PlatformDispatcher get platformDispatcher',
       'locked': 'bool get locked',
       'keyboard': 'HardwareKeyboard get keyboard',
@@ -50142,8 +50128,7 @@ BridgedClass _createRenderIgnorePointerBridge() {
       '': (visitor, positional, named) {
         final child = D4.getOptionalNamedArg<$flutter_42.RenderBox?>(named, 'child');
         final ignoring = D4.getNamedArgWithDefault<bool>(named, 'ignoring', true);
-        final ignoringSemantics = D4.getOptionalNamedArg<bool?>(named, 'ignoringSemantics');
-        return $flutter_63.RenderIgnorePointer(child: child, ignoring: ignoring, ignoringSemantics: ignoringSemantics);
+        return $flutter_63.RenderIgnorePointer(child: child, ignoring: ignoring);
       },
     },
     getters: {
@@ -50178,7 +50163,6 @@ BridgedClass _createRenderIgnorePointerBridge() {
       'size': (visitor, target) => D4.validateTarget<$flutter_63.RenderIgnorePointer>(target, 'RenderIgnorePointer').size,
       'child': (visitor, target) => D4.validateTarget<$flutter_63.RenderIgnorePointer>(target, 'RenderIgnorePointer').child,
       'ignoring': (visitor, target) => D4.validateTarget<$flutter_63.RenderIgnorePointer>(target, 'RenderIgnorePointer').ignoring,
-      'ignoringSemantics': (visitor, target) => D4.validateTarget<$flutter_63.RenderIgnorePointer>(target, 'RenderIgnorePointer').ignoringSemantics,
     },
     setters: {
       'parentData': (visitor, target, value) => 
@@ -50193,8 +50177,6 @@ BridgedClass _createRenderIgnorePointerBridge() {
         D4.validateTarget<$flutter_63.RenderIgnorePointer>(target, 'RenderIgnorePointer').child = D4.extractBridgedArg<$flutter_42.RenderBox>(value, 'child'),
       'ignoring': (visitor, target, value) => 
         D4.validateTarget<$flutter_63.RenderIgnorePointer>(target, 'RenderIgnorePointer').ignoring = D4.extractBridgedArg<bool>(value, 'ignoring'),
-      'ignoringSemantics': (visitor, target, value) => 
-        D4.validateTarget<$flutter_63.RenderIgnorePointer>(target, 'RenderIgnorePointer').ignoringSemantics = D4.extractBridgedArgOrNull<bool>(value, 'ignoringSemantics'),
     },
     methods: {
       'reassemble': (visitor, target, positional, named, typeArgs) {
@@ -50708,7 +50690,7 @@ BridgedClass _createRenderIgnorePointerBridge() {
       },
     },
     constructorSignatures: {
-      '': 'RenderIgnorePointer({RenderBox? child, bool ignoring = true, bool? ignoringSemantics})',
+      '': 'RenderIgnorePointer({RenderBox? child, bool ignoring = true})',
     },
     methodSignatures: {
       'reassemble': 'void reassemble()',
@@ -50823,7 +50805,6 @@ BridgedClass _createRenderIgnorePointerBridge() {
       'size': 'Size get size',
       'child': 'RenderBox get child',
       'ignoring': 'bool get ignoring',
-      'ignoringSemantics': 'bool? get ignoringSemantics',
     },
     setterSignatures: {
       'parentData': 'set parentData(ParentData? value)',
@@ -50832,7 +50813,6 @@ BridgedClass _createRenderIgnorePointerBridge() {
       'size': 'set size(Size value)',
       'child': 'set child(RenderBox value)',
       'ignoring': 'set ignoring(bool value)',
-      'ignoringSemantics': 'set ignoringSemantics(bool? value)',
     },
   );
 }
@@ -51554,8 +51534,7 @@ BridgedClass _createRenderAbsorbPointerBridge() {
       '': (visitor, positional, named) {
         final child = D4.getOptionalNamedArg<$flutter_42.RenderBox?>(named, 'child');
         final absorbing = D4.getNamedArgWithDefault<bool>(named, 'absorbing', true);
-        final ignoringSemantics = D4.getOptionalNamedArg<bool?>(named, 'ignoringSemantics');
-        return $flutter_63.RenderAbsorbPointer(child: child, absorbing: absorbing, ignoringSemantics: ignoringSemantics);
+        return $flutter_63.RenderAbsorbPointer(child: child, absorbing: absorbing);
       },
     },
     getters: {
@@ -51590,7 +51569,6 @@ BridgedClass _createRenderAbsorbPointerBridge() {
       'size': (visitor, target) => D4.validateTarget<$flutter_63.RenderAbsorbPointer>(target, 'RenderAbsorbPointer').size,
       'child': (visitor, target) => D4.validateTarget<$flutter_63.RenderAbsorbPointer>(target, 'RenderAbsorbPointer').child,
       'absorbing': (visitor, target) => D4.validateTarget<$flutter_63.RenderAbsorbPointer>(target, 'RenderAbsorbPointer').absorbing,
-      'ignoringSemantics': (visitor, target) => D4.validateTarget<$flutter_63.RenderAbsorbPointer>(target, 'RenderAbsorbPointer').ignoringSemantics,
     },
     setters: {
       'parentData': (visitor, target, value) => 
@@ -51605,8 +51583,6 @@ BridgedClass _createRenderAbsorbPointerBridge() {
         D4.validateTarget<$flutter_63.RenderAbsorbPointer>(target, 'RenderAbsorbPointer').child = D4.extractBridgedArg<$flutter_42.RenderBox>(value, 'child'),
       'absorbing': (visitor, target, value) => 
         D4.validateTarget<$flutter_63.RenderAbsorbPointer>(target, 'RenderAbsorbPointer').absorbing = D4.extractBridgedArg<bool>(value, 'absorbing'),
-      'ignoringSemantics': (visitor, target, value) => 
-        D4.validateTarget<$flutter_63.RenderAbsorbPointer>(target, 'RenderAbsorbPointer').ignoringSemantics = D4.extractBridgedArgOrNull<bool>(value, 'ignoringSemantics'),
     },
     methods: {
       'reassemble': (visitor, target, positional, named, typeArgs) {
@@ -52120,7 +52096,7 @@ BridgedClass _createRenderAbsorbPointerBridge() {
       },
     },
     constructorSignatures: {
-      '': 'RenderAbsorbPointer({RenderBox? child, bool absorbing = true, bool? ignoringSemantics})',
+      '': 'RenderAbsorbPointer({RenderBox? child, bool absorbing = true})',
     },
     methodSignatures: {
       'reassemble': 'void reassemble()',
@@ -52235,7 +52211,6 @@ BridgedClass _createRenderAbsorbPointerBridge() {
       'size': 'Size get size',
       'child': 'RenderBox get child',
       'absorbing': 'bool get absorbing',
-      'ignoringSemantics': 'bool? get ignoringSemantics',
     },
     setterSignatures: {
       'parentData': 'set parentData(ParentData? value)',
@@ -52244,7 +52219,6 @@ BridgedClass _createRenderAbsorbPointerBridge() {
       'size': 'set size(Size value)',
       'child': 'set child(RenderBox value)',
       'absorbing': 'set absorbing(bool value)',
-      'ignoringSemantics': 'set ignoringSemantics(bool? value)',
     },
   );
 }
@@ -61766,8 +61740,7 @@ BridgedClass _createRenderSliverIgnorePointerBridge() {
       '': (visitor, positional, named) {
         final sliver = D4.getOptionalNamedArg<$flutter_69.RenderSliver?>(named, 'sliver');
         final ignoring = D4.getNamedArgWithDefault<bool>(named, 'ignoring', true);
-        final ignoringSemantics = D4.getOptionalNamedArg<bool?>(named, 'ignoringSemantics');
-        return $flutter_64.RenderSliverIgnorePointer(sliver: sliver, ignoring: ignoring, ignoringSemantics: ignoringSemantics);
+        return $flutter_64.RenderSliverIgnorePointer(sliver: sliver, ignoring: ignoring);
       },
     },
     getters: {
@@ -61803,7 +61776,6 @@ BridgedClass _createRenderSliverIgnorePointerBridge() {
       'centerOffsetAdjustment': (visitor, target) => D4.validateTarget<$flutter_64.RenderSliverIgnorePointer>(target, 'RenderSliverIgnorePointer').centerOffsetAdjustment,
       'child': (visitor, target) => D4.validateTarget<$flutter_64.RenderSliverIgnorePointer>(target, 'RenderSliverIgnorePointer').child,
       'ignoring': (visitor, target) => D4.validateTarget<$flutter_64.RenderSliverIgnorePointer>(target, 'RenderSliverIgnorePointer').ignoring,
-      'ignoringSemantics': (visitor, target) => D4.validateTarget<$flutter_64.RenderSliverIgnorePointer>(target, 'RenderSliverIgnorePointer').ignoringSemantics,
     },
     setters: {
       'parentData': (visitor, target, value) => 
@@ -61818,8 +61790,6 @@ BridgedClass _createRenderSliverIgnorePointerBridge() {
         D4.validateTarget<$flutter_64.RenderSliverIgnorePointer>(target, 'RenderSliverIgnorePointer').child = D4.extractBridgedArg<$flutter_69.RenderSliver>(value, 'child'),
       'ignoring': (visitor, target, value) => 
         D4.validateTarget<$flutter_64.RenderSliverIgnorePointer>(target, 'RenderSliverIgnorePointer').ignoring = D4.extractBridgedArg<bool>(value, 'ignoring'),
-      'ignoringSemantics': (visitor, target, value) => 
-        D4.validateTarget<$flutter_64.RenderSliverIgnorePointer>(target, 'RenderSliverIgnorePointer').ignoringSemantics = D4.extractBridgedArgOrNull<bool>(value, 'ignoringSemantics'),
     },
     methods: {
       'reassemble': (visitor, target, positional, named, typeArgs) {
@@ -62225,7 +62195,7 @@ BridgedClass _createRenderSliverIgnorePointerBridge() {
       },
     },
     constructorSignatures: {
-      '': 'RenderSliverIgnorePointer({RenderSliver? sliver, bool ignoring = true, bool? ignoringSemantics})',
+      '': 'RenderSliverIgnorePointer({RenderSliver? sliver, bool ignoring = true})',
     },
     methodSignatures: {
       'reassemble': 'void reassemble()',
@@ -62325,7 +62295,6 @@ BridgedClass _createRenderSliverIgnorePointerBridge() {
       'centerOffsetAdjustment': 'double get centerOffsetAdjustment',
       'child': 'RenderSliver get child',
       'ignoring': 'bool get ignoring',
-      'ignoringSemantics': 'bool? get ignoringSemantics',
     },
     setterSignatures: {
       'parentData': 'set parentData(ParentData? value)',
@@ -62334,7 +62303,6 @@ BridgedClass _createRenderSliverIgnorePointerBridge() {
       'geometry': 'set geometry(SliverGeometry? value)',
       'child': 'set child(RenderSliver value)',
       'ignoring': 'set ignoring(bool value)',
-      'ignoringSemantics': 'set ignoringSemantics(bool? value)',
     },
   );
 }

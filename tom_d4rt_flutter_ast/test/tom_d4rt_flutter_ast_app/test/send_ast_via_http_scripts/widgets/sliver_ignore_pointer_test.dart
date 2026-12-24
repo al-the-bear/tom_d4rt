@@ -914,8 +914,9 @@ dynamic build(BuildContext context) {
         child: Padding(
           padding: const EdgeInsets.all(14.0),
           child: Text(
-            'The sliver below has ignoring:true, ignoringSemantics:false.\n'
-            'Screen readers still announce it but taps do not work.',
+            'The sliver below has ignoring:true.\n'
+            'Taps do not work; screen readers still announce it, without '
+            'its tap actions (Flutter 3.8+).',
             style: TextStyle(
               fontSize: 12.0,
               color: Colors.grey.shade600,
@@ -926,7 +927,6 @@ dynamic build(BuildContext context) {
       ),
       SliverIgnorePointer(
         ignoring: true,
-        ignoringSemantics: false,
         sliver: SliverList(
           delegate: SliverChildListDelegate([
             Container(

@@ -14,7 +14,7 @@ links to the dedicated docs rather than re-explaining them — see
 ## Where configuration lives
 
 | File | Role |
-|------|------|
+| --- | --- |
 | `buildkit.yaml` → `d4rtgen:` | The configuration consumed by the `d4rtgen` CLI. Authoritative. |
 | `build.yaml` → `targets: … d4rt_bridge_builder` | The `build_runner` builder options (see [bridgegenerator_user_reference.md](bridgegenerator_user_reference.md)). |
 | `tom_build.yaml` | Workspace discovery marker for `d4rtgen --scan`. |
@@ -49,7 +49,7 @@ Mirrors `BridgeConfig` in `lib/src/bridge_config.dart`.
 ### Identity & entry-point generation
 
 | Key | Type | Default | Description |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `name` | `String` | **required** | Project name used for class/identifier naming. |
 | `modules` | `List` | **required** | One or more module definitions (see below). |
 | `d4rtImport` | `String` | `package:tom_d4rt/d4rt.dart` | D4rt runtime import emitted in generated files. Override to `package:tom_d4rt_exec/d4rt.dart` for the analyzer-free exec runtime. |
@@ -73,7 +73,7 @@ only the builder reads is still accepted by the other two and does nothing —
 which reads as "configured" to anyone looking at the file.
 
 | Key | Read by |
-|---|---|
+| --- | --- |
 | `libraryPath` | `PerPackageBridgeOrchestrator`, under build_runner only |
 
 `d4rtgen` and `generateBridges` print a warning naming any such option they
@@ -95,7 +95,7 @@ that package meant to use it.
 ### Relaxers, proxies, generic constructors (mechanism toggles)
 
 | Key | Type | Default | Description |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `recursiveBoundTypes` | `List<String>` | `[]` | Extra types for recursive-bound dispatch (`T extends Comparable<T>`). Bare name or `package:uri.dart:Type`. |
 | `generateProxies` | `bool` | `false` | Emit proxy subclasses for abstract delegates (Category D). |
 | `proxiesOutputPath` | `String` | — | Output path for the proxies file. |
@@ -112,10 +112,35 @@ that package meant to use it.
 | `receiverProxies` | `bool` | `true` | Make every generated proxy the receiver of its script instance (`D4.markProxyIsReceiver`): a member a script class inherits from the abstract bridged class runs on the proxy natively instead of answering null, and a script's `super.m()` runs the native member (`D4ReceiverProxy`). Emitted only for a project resolving tom_d4rt >= 1.251.0 / tom_d4rt_ast >= 0.231.0; otherwise the proxy is generated as before, with a warning. |
 | `receiverProxyExclude` | `List<String>` | `[]` | Proxy classes (by class name) not made receivers even with `receiverProxies` on. |
 | `strictNamedArgs` | `bool` | `false` | Generated adapters that take named arguments refuse the ones their declaration does not have; see [Strict named arguments](#strict-named-arguments). A module's own `strictNamedArgs` overrides it. |
+| `omitDeprecatedBefore` | `String` | unset | Leave out what was deprecated before this SDK version (`major.minor.patch`), read from each `@Deprecated` message; see [Leaving out old deprecated API](#leaving-out-old-deprecated-api). |
 
 When all four dormant lists (`recreatorClasses`, `genericInterceptors`,
 `genericConstructors`) are empty and `generateAllRelaxers` keeps its default,
 generated `*.b.dart` output is byte-identical to the historical behaviour.
+
+### Leaving out old deprecated API
+
+`omitDeprecatedBefore: 3.9.0` leaves out every declaration whose
+`@Deprecated` message names a version before 3.9.0 in Flutter's form
+("... This feature was deprecated after v3.8.0-12.0.pre."): class members
+(declared and inherited), constructors, optional named parameters of
+constructors and methods, and top-level declarations, also where
+`generateDeprecatedElements` would bridge them. A getter and the setter of the
+same property go together. A deprecation naming no version, and a required
+parameter, are kept.
+
+It lets bridges generated on one SDK compile on a newer one that removed old
+deprecated API. Flutter 3.50 removed `ignoringSemantics` (deprecated after
+v3.8.0-12.0.pre), so the Flutter twins generate on 3.47 with `3.9.0` and
+compile on both. Flutter removes deprecated API by its own schedule, not by
+age, so a cutoff also leaves out older deprecated members the newer SDK still
+has; read the bridge diff after setting it. A value that is no
+`major.minor.patch` is refused when the configuration is read.
+
+```yaml
+d4rtgen:
+  omitDeprecatedBefore: 3.9.0
+```
 
 ### Strict named arguments
 
@@ -173,7 +198,7 @@ d4rtgen:
 ### Type-mapping escape hatch
 
 | Key | Type | Default | Description |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `typeMappings` | `Map<String,String>` | `{}` | Substitute an awkward source type with another type at emission time. Keyed by source type name (`SomeType`) or its exact nullable spelling (`SomeType?`); the value is emitted verbatim wherever that type would appear — parameters, fields, return types, and each type argument inside generics. A bare key covers both nullable and non-nullable occurrences. The mapped type's own bridge registration is left intact. |
 | `additionalImports` | `List<String>` | `[]` | Full `import` URIs added to every generated bridge file. Pairs with `typeMappings` when a substitute type lives in a package the generator would not otherwise import. |
 
@@ -196,7 +221,7 @@ d4rtgen:
 Mirrors `ModuleConfig` in `lib/src/bridge_config.dart`.
 
 | Key | Type | Default | Description |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `name` | `String` | **required** | Module name. |
 | `barrelFiles` | `List<String>` | required (or inferred from `barrelImport`) | Barrel files to scan; export graph is followed recursively. Each is a `package:` URI or a path from the package root (`lib/my_package.dart`). |
 | `barrelImport` | `String` | first of `barrelFiles` | The import scripts use for the module, under which the bridges are registered: a `package:` URI or a path relative to `lib/`. Paths become `package:<name>/...`. |
@@ -260,7 +285,7 @@ d4rtgen:
 The three map keys on a proxy entry are independent and may be combined:
 
 | Proxy key | Type | Purpose |
-|-----------|------|---------|
+| --- | --- | --- |
 | `proxyName` | `String` | Override the generated proxy class name (default `D4rt<ClassName>`). |
 | `mixinVariants` | `List<String>` | Emit one proxy variant per mixin so an interpreted subclass can mix in `SingleTickerProviderStateMixin` etc. |
 | `typeArgVariants` | `List<{typeArg, defaultExpr}>` | Emit one typed proxy per type argument; the first entry is the default arm. |

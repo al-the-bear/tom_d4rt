@@ -359,7 +359,7 @@ class _D4rtTestPageState extends State<D4rtTestPage>
   ///
   /// Certain non-fatal debug-mode assertions are silenced from the red-screen
   /// display (but still printed to the debug console) because they stem from
-  /// known ordering edge-cases in our [_InterpretedInheritedWidget] proxy
+  /// known ordering edge-cases in our `_InterpretedInheritedWidget` proxy
   /// teardown and do not affect runtime correctness.
   void _handleFlutterError(FlutterErrorDetails details) {
     final message = details.exceptionAsString();

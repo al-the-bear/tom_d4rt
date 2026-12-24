@@ -80,7 +80,7 @@ stand alone. Never prune under a live citation.
 A pruned analysis that nobody promoted is still in the history, and
 the run id is enough to find it:
 
-```
+```text
 git log --all --diff-filter=A -- '*/doc/testlog_<id>/*.md'
 git show <commit>:<path>
 ```
@@ -116,20 +116,20 @@ section of `todo_impossible.md`.
 ## Index
 
 | Section | Category | Source |
-|---|---|---|
+| --- | --- | --- |
 | [Abstract Class Inheritance — architecture](#abstract-class-inheritance) | Interpreter limitation (worked around via adapter proxies; `Diagnosticable*` proxy auto-generation landed — was E12, FIXED `3a068fd8`) | Architectural |
 | [`gir` W1–W5 transport cascade — structural](#cluster-r--gir-w1-w5-transport-cascade-test-app-structural) | Truly unfixable (test-app transport layer) | W1–W5 wedgers (all 5 pass in isolation, see `test/blocking_tests_test.dart`) |
 | [E3 — `findAncestorStateOfType<T>()` ignores type argument](#e3--findancestorstateoftypet-ignores-type-argument) | Interpreter limitation (bridge generator drops `T`; script-side rewrite supplied) | `widgets/scroll_position_with_single_context_test.dart` |
 | [E6 — Native Dart Record named-field access](#e6--native-dart-record-named-field-access-interpreter-limitation) | Interpreter limitation (no reflection for named fields without `dart:mirrors`; positional access works, named access requires destructuring or class wrapper) | E6 partial closure (`widgets/platform_menu_widgets_test.dart` only used positional access; named-field consumers must use the workarounds) |
 | [E7 — `Iterable.whereType<T>()` drops generic argument](#e7--iterablewheretypet-drops-generic-argument-interpreter-limitation) | Interpreter limitation (stdlib `whereType`/`cast` adapters discard `T`; same family as E3 generic-erasure). Script-side rewrite supplied inline, see the entry's Workaround section. | `widgets/restorable_double_n_test.dart` |
-| [E8 — `ScrollController` state field passed through a `StatelessWidget` chain to a `Scrollable`](#e8--scrollcontroller-state-field-passed-through-statelesswidget-chain-to-a-scrollable-interpreter-limitation) | Interpreter limitation (scaling: each leaf `Scrollable` that receives the propagated controller produces exactly one null-check; locally-constructed controllers do not exhibit it). Layout-cascade fix already lands script-side (8→2); residual 2 errors deferred. | `widgets/scroll_deceleration_rate_test.dart` (E8 partial closure) |
+| [E8 — Reading `ScrollPosition.maxScrollExtent` between attach and first `applyContentDimensions`](#e8--reading-scrollpositionmaxscrollextent-between-attach-and-first-applycontentdimensions-script-side-guard-required) | Resolved as script-side guard tightening (Fa2, 2026-04-28): `hasClients` does not imply `hasContentDimensions`, so a consumer of the position getters guards with both. Not an interpreter limitation; the entry explains the earlier misdiagnosis. | `widgets/scroll_deceleration_rate_test.dart` |
 | [Fa1-N1 — Layout-cascade FE residuals on 6 deep-demo scripts](#fa1-n1--layout-cascade-fe-residuals-on-6-deep-demo-scripts-script-side-annotation-deferred) | Script-side limitation (cosmetic only; zero test failures). Closing route documented per sub-pocket; deferred via `D4RT-SCRIPT-LIMITATION: layout cascade` annotations. Sentinel: `test/fa1_bisect_test.dart [fa1-2250-sentinel]`. **Small-overflow + EditableText + C3 sub-pockets all closed 2026-04-29** (see Fa1-N1 §Affected scripts and §Small-overflow pocket — empirical findings 2026-04-29). | ~~`snapshot_mode_test.dart` (small-overflow, 1 FE)~~ closed, ~~`restorable_double_test.dart` (small-overflow, 1 FE)~~ closed, ~~`select_all_text_intent_test.dart` / `transpose_characters_intent_test.dart` / `restoration_mixin_test.dart` (EditableText, 3+2+3 FE)~~ closed, ~~`widget_state_color_test.dart` / `text_magnifier_configuration_test.dart` (C3 sliver-row, 9+6 FE)~~ closed |
 | [N2 — Bridged `RestorableProperty` proxy: late-`_value` + cross-script `for-in BridgedInstance<Object>`](#n2--bridged-restorableproperty-proxy-script-side-eager-init--defensive-iteration) | Same architectural limitation as D3/D4 (bridged `RestorationMixin` lifecycle dispatch under cross-script ordering); script-side workaround supplied: eager-init `_value` from constructor + `_favoritesSnapshot()` defensive iteration. | `widgets/restorable_property_test.dart` (closed 2026-04-29) |
 | [P1 — `PreferredSizeWidget` cast fails when arg arrives as a cached native widget proxy](#p1--preferredsizewidget-cast-fails-when-arg-arrives-as-a-cached-native-widget-proxy) | Interpreter limitation (proxy walk runs on `InterpretedInstance` only; once the same instance has been wrapped in `_InterpretedStatelessWidget` and cached as `nativeProxy`, the bridge call site receives the native widget directly and the multi-interface walk over `bridgedInterfaces` is skipped). Script-side workaround supplied (`PreferredSize(preferredSize: …, child: AppBar(...))`). | `widgets/snapshot_mode_test.dart` (1 FE — Scaffold.appBar) |
 | [P4 — `switch (BridgedEnum)` may fall through every case, returning null](#p4--switch-bridgedenum-may-fall-through-every-case-returning-null) | Interpreter limitation (bridged-enum case match is unreliable for some Flutter enums in `case BridgedEnum.value:` form — the equality probe in `visitSwitchStatement` returns `false` for both directions on certain bridged enum values, so a `String`-returning helper falls through and returns `null` implicitly). Script-side workaround: convert switches to `if/else` chains over `==` (the path used by `_isCupertinoFamily` is reliable), and seed local result variables with a default. | `widgets/tooltip_window_controller_delegate_test.dart`, `foundation/target_platform_test.dart`, `material/time_of_day_format_test.dart` |
-| [G1 — `D4.getNamedArgWithDefault<T?>` collapses explicit `null` to default](#g1--d4getnamedargwithdefaultt-collapses-explicit-null-to-default-for-nullable-typed-named-args) | Generator/runtime helper limitation (the helper conflates "key absent" with "key present but `null`" by guarding on `!named.containsKey(p) || named[p] == null`, so an explicit `null` named-arg falls back to the constructor default). Script-side workaround: prefer a finite cap over an explicit `null` when the bridge default would violate a downstream invariant (`CupertinoTextField`'s `(maxLines == null) || (maxLines >= minLines)` assertion). | `cupertino/textfield_test.dart`, `cupertino/cupertino_text_selection_handle_controls_test.dart` |
+| [G1 — `D4.getNamedArgWithDefault<T?>` collapses explicit `null` to default](#g1--d4getnamedargwithdefaultt-collapses-explicit-null-to-default-for-nullable-typed-named-args) | Generator/runtime helper limitation (the helper conflates "key absent" with "key present but `null`" by guarding on `!named.containsKey(p) \|\| named[p] == null`, so an explicit `null` named-arg falls back to the constructor default). Script-side workaround: prefer a finite cap over an explicit `null` when the bridge default would violate a downstream invariant (`CupertinoTextField`'s `(maxLines == null) \|\| (maxLines >= minLines)` assertion). | `cupertino/textfield_test.dart`, `cupertino/cupertino_text_selection_handle_controls_test.dart` |
 | [R1 — Redirecting factory constructor syntax (`factory X() = Y`) not implemented](#r1--redirecting-factory-constructor-syntax-factory-x--y-not-implemented) | Interpreter limitation (parser/interpreter does not lower the redirecting-factory `=` form into a forwarding call to the redirected concrete constructor; the abstract class is treated as directly instantiable and throws `Cannot instantiate abstract class`). Script-side workaround: instantiate the redirected concrete subclass directly while keeping the variable type as the abstract base. | `widgets/regular_window_test.dart` (4 sites: `RegularWindowController(...)` → `_HostRegularWindowController(...)`) |
-| [L1 — `AnimatedBuilder.animation` rejects script-defined subclass of bridged `Listenable`/`ChangeNotifier`](#l1--animatedbuilderanimation-rejects-script-defined-subclass-of-bridged-listenablechangenotifier) | Bridge-generator architectural limitation (proxy/relaxer pipeline does not synthesise native `ChangeNotifier`-backed proxies for script-defined subclasses of bridged `Listenable`; `D4.getRequiredArg<Listenable>` rejects the `InterpretedInstance` even though its synthetic class hierarchy reaches `ChangeNotifier`). Script-side workaround: pass `const AlwaysStoppedAnimation<double>(0.0)` as the `animation:` argument and access the controller via closure capture inside the `builder`. | `widgets/windowing_owner_mac_o_s_test.dart` (2 sites: `_MacChrome.build`, `_DockTile.build`) |
+| [L1 — `AnimatedBuilder.animation` rejects script-defined subclass of bridged `Listenable`/`ChangeNotifier`](#l1--animatedbuilderanimation-rejects-script-defined-subclass-of-bridged-listenablechangenotifier-resolved-2026-05-10) | Bridge-generator architectural limitation (proxy/relaxer pipeline does not synthesise native `ChangeNotifier`-backed proxies for script-defined subclasses of bridged `Listenable`; `D4.getRequiredArg<Listenable>` rejects the `InterpretedInstance` even though its synthetic class hierarchy reaches `ChangeNotifier`). Script-side workaround: pass `const AlwaysStoppedAnimation<double>(0.0)` as the `animation:` argument and access the controller via closure capture inside the `builder`. | `widgets/windowing_owner_mac_o_s_test.dart` (2 sites: `_MacChrome.build`, `_DockTile.build`) |
 | [I1 — C-style `for (var i = 0; …; i++)` shares loop variable across closures](#i1--c-style-for-loop-shares-loop-variable-across-closures-interpreter-limitation) | Interpreter limitation (`_executeClassicFor` creates one `loopEnvironment` for the whole loop and reuses it every iteration; standard Dart instead allocates a fresh per-iteration variable so closures created inside the body each capture their own `i`). Script-side workaround: replace collection-`for` / body-less for-loops that build closures over `i` with `List<T>.generate(n, (i) => …)`, which gives each iteration a fresh function-parameter `i`. | `widgets/drag_target_details_test.dart` (Section 11 rank-slot row, 5 FE) |
 | [T1 — `runtimeType.toString()` on user-defined interpreted classes](#t1--runtimetypetostring-on-user-defined-interpreted-classes) | Interpreter limitation (`InterpretedInstance.runtimeType` returns the `InterpretedClass`, which does not expose `toString` as a callable static — the chained call resolves to a static lookup and throws). Script-side workaround: emit the class-name string from an explicit `is`-check ladder. | `widgets/route_transition_record_test.dart` (1 FE — `_buildSurfaceRow` line 836) |
 | [S1 — `const Stream<T>.empty()` rejected by `Stream` bridge](#s1--const-streamtempty-rejected-by-stream-bridge-interpreter-limitation) | Interpreter limitation (the stdlib `Stream` `BridgedClass` registers `empty`/`value`/`fromIterable`/etc. under `staticMethods:` and leaves `constructors: {}`. `MethodInvocation`-shaped calls — `Stream.empty()` — fall through to `staticMethods` and succeed; `InstanceCreationExpression`-shaped calls — `const Stream<int>.empty()` — go through `findConstructorAdapter` only and never see the static-method registration, so the lookup throws `Bridged class 'Stream' does not have a registered constructor named 'empty'`). Script-side workaround: drop `const`, drop the explicit type-arg, and call as a method invocation (`Stream<int>.empty()` or `Stream.fromIterable(const <int>[])`), or hold the stream in a non-const `final` so the parser keeps the call as `MethodInvocation`. | `widgets/streambuilder_test.dart` (Section 6 — `stream: const Stream<int>.empty()`) |
@@ -138,16 +138,16 @@ section of `todo_impossible.md`.
 | [U3 — Interpreted subclass of native abstract `Curve`: `transformInternal` override not routed through `Curve.transform`](#u3--interpreted-subclass-of-native-abstract-curve-transforminternal-override-not-routed-through-curvetransform-interpreter-limitation) | Interpreter limitation (adapter-proxy delegation gap). The native `Curve.transform(t)` template-methods through `Curve.transformInternal(t)`; for script-defined subclasses of `Curve`, the adapter proxy does not intercept the native call to `transformInternal` and route it back to the interpreted override, so `transform()` returns `null` to the bridge consumer. Downstream arithmetic on the null sample (`28.0 * s`, then `12.0 + …`) throws `Native error during bridged operator '+' on double: type 'Null' is not a subtype of type 'num' in type cast`. Reproduces both const and non-const, so distinct from U1. Workaround: use a framework-provided `Curve` subclass (`FlippedCurve(Curves.easeInOut)`) instead of a script-defined `Curve` subclass. | `animation/animation_misc_adv_test.dart` (C10 closed 2026-05-17 — `_FlippedShim extends Curve`) |
 | [U4 — Standalone `'\n'` `TextSpan` between two styled siblings crashes the test-app transport](#u4--standalone-n-textspan-between-two-styled-siblings-crashes-the-test-app-transport-truly-unfixable) | Truly unfixable — Dart-VM-level crash inside the bridged render path; `Lost connection to device.` surfaces only as `Bad state: Transport failure while running …`. Trigger is specifically a child `TextSpan(text: '\n')` (literal newline, with or without `style`, with or without `const`) sitting between two other `TextSpan` siblings that each carry a non-null `style`, in the same parent `TextSpan.children` list (`RichText` / `Tooltip(richMessage:)` / `Text.rich(...)`). Both the `'\n'` character and the flanking pair of style-bearing siblings are necessary. Mandatory script-side workaround: append the `'\n'` to the preceding styled `TextSpan`'s `text` and drop the standalone newline child. | `material/tooltip_feedback_test.dart` (C15 closed 2026-05-17 — `_privateRichMessageExample` `RichText`) |
 | [U5 — Interpreted subclass of native abstract `NotchedShape` / `FloatingActionButtonLocation` rejected at the bridged-constructor boundary](#u5--interpreted-subclass-of-native-abstract-notchedshape--floatingactionbuttonlocation-rejected-at-the-bridged-constructor-boundary-interpreter-limitation) | Interpreter limitation (same adapter-proxy delegation gap as U3 for `Curve`). The bridge generator does not synthesise a proxy that recognises a script-defined `InterpretedInstance` as a valid native `NotchedShape` / `FloatingActionButtonLocation` argument, so `D4.getNamedArg<T>` rejects the value with `Argument Error: Invalid parameter "shape": expected NotchedShape?, got InterpretedInstance(_TopRoundedNotchedShape)` (or the analogous `floatingActionButtonLocation` error). Workaround: use a framework-provided subclass (`CircularNotchedRectangle`, `AutomaticNotchedShape`; `FloatingActionButtonLocation.endFloat`, `.centerDocked`, …). | `material/bottom_app_bar_test.dart` (C16 closed 2026-05-17 — `_TopRoundedNotchedShape extends NotchedShape`, `_CustomFabLocation extends FloatingActionButtonLocation`) |
-| [U6 — Direct import of `package:vector_math/vector_math_64.dart` is not resolvable in d4rt scripts](#u6--direct-import-of-packagevector_mathvector_math_64dart-is-not-resolvable-in-d4rt-scripts-module-loader-limitation--✅-resolved-2026-06-07-opt-in-vector_math_64-module) | **✅ RESOLVED 2026-06-07 (opt-in `vector_math_64` module).** The opt-in `vector_math_64` module now bridges 19 classes (incl. `Vector3`/`Quad`) on both twins, so the direct import resolves at bundle/load time. Historical: the package was not in `bridgedLibraries`/`explicitSources`, so both drivers rejected the import even though Flutter bridges consume `Vector3` internally. Remaining: integration + serial base-test gate (`todo_impossible.md` #9). | `painting/matrixutils_test.dart` (C17 closed 2026-05-17 — `Vector3(40, 0, 0)` fed through `Matrix4.transform3`) |
-| [U7 — Dart-internal `_ConstMap` (runtime class of `const <K, V>{}`) is not in the Map bridge's `nativeNames`](#u7--dart-internal-_constmap-runtime-class-of-const-k-v-is-not-in-the-map-bridges-nativenames-interpreter-limitation) | Interpreter limitation. The Map `BridgedClass` (`tom_d4rt/lib/src/stdlib/core/map.dart` and `tom_d4rt_ast/lib/src/runtime/stdlib/core/map.dart`) lists `UnmodifiableMapView`, `_UnmodifiableMapView`, `_CompactLinkedHashMap`, `ListMapView`, `_MapView` in `nativeNames`, but not `_ConstMap` — the Dart-internal runtime type of `const <K, V>{}`. Any member access on a `_ConstMap` (`.entries`, `.keys`, `.length`, …) falls through the `SPrefixedIdentifier` lookup and throws `Cannot access property '<name>' on target of type _ConstMap<…>.`. The trigger comes both from script-side `const <K, V>{}` defaults and from Flutter APIs that return `const <…>{}` themselves — notably `SemanticsEvent.getDataMap()` for payload-free events (`LongPressSemanticsEvent`, `TapSemanticEvent`, `FocusSemanticEvent`). Workaround: drop `const` on script-side defaults and copy bridged map values through `Map<K, V>.from(value)` at the assignment site so the runtime type is a regular `LinkedHashMap`. | `semantics/semantics_events_test.dart` (C18 closed 2026-05-17 — `dataMap.entries.toList()` on the values of `probe.getDataMap()` for `LongPressSemanticsEvent` / `TapSemanticEvent` / `FocusSemanticEvent`) |
+| [U6 — Direct import of `package:vector_math/vector_math_64.dart` is not resolvable in d4rt scripts](#u6--direct-import-of-packagevector_mathvector_math_64dart-is-not-resolvable-in-d4rt-scripts-module-loader-limitation---resolved-2026-06-07-opt-in-vector_math_64-module) | **✅ RESOLVED 2026-06-07 (opt-in `vector_math_64` module).** The opt-in `vector_math_64` module now bridges 19 classes (incl. `Vector3`/`Quad`) on both twins, so the direct import resolves at bundle/load time. Historical: the package was not in `bridgedLibraries`/`explicitSources`, so both drivers rejected the import even though Flutter bridges consume `Vector3` internally. Remaining: integration + serial base-test gate (`todo_impossible.md` #9). | `painting/matrixutils_test.dart` (C17 closed 2026-05-17 — `Vector3(40, 0, 0)` fed through `Matrix4.transform3`) |
+| [U7 — Dart-internal `_ConstMap` (runtime class of `const <K, V>{}`) is not in the Map bridge's `nativeNames`](#u7--dart-internal-_constmap-runtime-class-of-const-k-v-is-not-in-the-map-bridges-nativenames-interpreter-limitation---fixed-in-commit-f5ff30ee) | Interpreter limitation. The Map `BridgedClass` (`tom_d4rt/lib/src/stdlib/core/map.dart` and `tom_d4rt_ast/lib/src/runtime/stdlib/core/map.dart`) lists `UnmodifiableMapView`, `_UnmodifiableMapView`, `_CompactLinkedHashMap`, `ListMapView`, `_MapView` in `nativeNames`, but not `_ConstMap` — the Dart-internal runtime type of `const <K, V>{}`. Any member access on a `_ConstMap` (`.entries`, `.keys`, `.length`, …) falls through the `SPrefixedIdentifier` lookup and throws `Cannot access property '<name>' on target of type _ConstMap<…>.`. The trigger comes both from script-side `const <K, V>{}` defaults and from Flutter APIs that return `const <…>{}` themselves — notably `SemanticsEvent.getDataMap()` for payload-free events (`LongPressSemanticsEvent`, `TapSemanticEvent`, `FocusSemanticEvent`). Workaround: drop `const` on script-side defaults and copy bridged map values through `Map<K, V>.from(value)` at the assignment site so the runtime type is a regular `LinkedHashMap`. | `semantics/semantics_events_test.dart` (C18 closed 2026-05-17 — `dataMap.entries.toList()` on the values of `probe.getDataMap()` for `LongPressSemanticsEvent` / `TapSemanticEvent` / `FocusSemanticEvent`) |
 | [U8 — Script-defined enum values are `InterpretedEnumValue`, not native `Enum`; plus `RestorableValue.value` asserts `isRegistered`](#u8--script-defined-enum-values-are-interpretedenumvalue-not-native-enum-plus-restorablevaluevalue-asserts-isregistered-interpreter-limitation--scripting-trap) | Interpreter limitation + scripting trap. (1) d4rt represents every script-defined `enum X { … }` value as `InterpretedEnumValue` (`tom_d4rt_ast/lib/src/runtime/runtime_types.dart` line 1861), which implements `RuntimeValue` but **not** Dart's native `Enum`. Any bridged API parameter typed `Enum` (`RestorableEnum<E>(E defaultValue, …)`, `RestorableEnumN<E>`, generic enum-typed setters) rejects the script value at the bridge boundary via `D4.getRequiredArg<Enum>`. Same family as U3 / U5 — script-defined subtypes can't cross d4rt → native as the native abstract / built-in type. (2) Latent Flutter trap that often surfaces *after* the U8 enum workaround unmasks it: `RestorableValue<T>.value` asserts `isRegistered` at line 85 of `restoration_properties.dart`; in debug mode (which is how `flutter test` runs) accessing `.value` on an unregistered restorable throws. Workarounds: (a) replace any script-defined enum used at a native API boundary with a framework enum (`Brightness`, `TargetPlatform`, `TextDirection`, …); (b) when reading `RestorableValue.value` on a restorable that the script never registers via `RestorationMixin`, shadow each restorable with a plain Dart variable holding the construction-time default and read the shadow (the demo never mutates the stored value, so the shadow equals what the getter would return). | `widgets/restorable_values_test.dart` (C20 closed 2026-05-17 — `RestorableEnum<_Mood>(_Mood.focused, values: _Mood.values)` plus 44 `restXxx.value` reads on never-registered restorables) |
 | [U9 — Script-defined `RouteAware` cannot be subscribed to a native `RouteObserver`](#u9--script-defined-routeaware-cannot-be-subscribed-to-a-native-routeobserver-interpreter-limitation) | Interpreter limitation. The bridged `RouteObserver.subscribe(RouteAware aware, R route)` validates `aware` with `D4.getRequiredArg<RouteAware>`, which rejects a d4rt `InterpretedInstance` even when the script class declares `with RouteAware` (or `implements RouteAware`). Same architectural family as U3 (`Curve`), U5 (`NotchedShape` / `FloatingActionButtonLocation`), and U8 (`Enum`): a script-defined subtype of a bridged native abstract / mixin type cannot cross the d4rt → native boundary as that native type. There is no framework-provided `RouteAware` concrete subclass to substitute, because `RouteAware` is intended to be mixed into application-side `State` objects. Mandatory script-side workaround: use a script-side stand-in observer that mirrors the native `subscribe` / `unsubscribe` / `didPush` / `didPop` / `didReplace` protocol over `Map<Route, List<_LoggingRouteAware>>`, so the demo's call-order timeline is produced without crossing the d4rt → native boundary. The native `RouteObserver` instance can still be constructed (the constructor itself is safe — no script-defined `RouteAware` argument is involved) to demonstrate the type exists. | `widgets/route_observer_test.dart` (C22 closed 2026-05-17 — `_LoggingRouteAware with RouteAware` × 4 subscribed via `routeObserver.subscribe(...)`) |
 | [U11 — Script-defined `HitTestTarget` rejected by `HitTestEntry(target)` constructor](#u11--script-defined-hittesttarget-rejected-by-hittestentrytarget-constructor-interpreter-limitation) | Interpreter limitation. The bridged `HitTestEntry(HitTestTarget target)` constructor validates `target` via `D4.getRequiredArg<HitTestTarget>`, which rejects an `InterpretedInstance` even when the script class declares `implements HitTestTarget`. Same architectural family as U3 (`Curve`), U5 (`NotchedShape`), U8 (`Enum`), U9 (`RouteAware`), U10 (`Diagnosticable*`). There is no framework-provided concrete `HitTestTarget` the script can substitute without standing up a full render tree, which is out of scope for a static teaching demo. Mandatory script-side workaround: keep the `_FakeTarget implements HitTestTarget` class declaration as a teaching reference but do not instantiate it; substitute a pure script-side `_DemoHitEntry(label, runtimeTypeStr)` for the anatomy-panel display. Native `HitTestResult()` and `BoxHitTestResult()` constructors still execute successfully — only the `HitTestEntry(<script HitTestTarget>)` boundary crossing is skipped. | `gestures/hit_testable_test.dart` (C39 closed 2026-05-18 — `_FakeTarget implements HitTestTarget` × 3 fed into `HitTestEntry(target)` for the sample `HitTestResult.path`) |
 | [U12 — `@Deprecated`-annotated SDK symbols are filtered out of the bridge surface by design](#u12--deprecated-annotated-sdk-symbols-are-filtered-out-of-the-bridge-surface-by-design-generator-policy) | Generator policy (intentional). `ElementModeExtractor.generateDeprecatedElements = false` skips every `@Deprecated`-annotated enum/class/member/typedef during bridge generation so the bridge surface stays aligned with Flutter's non-deprecated API. Two workaround variants: **(A) local stand-in** for symbols with no bridged equivalent (declare a private `_<Name>` mirroring the SDK shape); **(B) modern-name swap** for typedef-renames pointing at a still-bridged modern symbol (use the modern name in code positions, preserve the alias in strings/comments). | `services/key_data_transit_mode_test.dart` (C44 closed 2026-05-18 — variant A, `_KeyDataTransitMode`); `services/keyboard_side_test.dart` (C45 closed 2026-05-18 — variant A, dual-enum `_KeyboardSide` + `_ModifierKey`); `services/mouse_tracker_annotation_test.dart` (test-driver C46 closed 2026-05-18 — variant B, `MaterialState*` → `WidgetState*`); pattern expected for C49/C50 (`RawKeyEventDataWeb`, `RawKeyEventDataLinux`) |
 | [U14 — `Center > ConstrainedBox(maxWidth)` in `SingleChildScrollView`, or `Expanded` inside `Column(mainAxisSize.min)` in `GridView.count` cell, leaks `maxHeight: infinity` down to `RenderConstrainedBox`](#u14--center--constrainedboxmaxwidth-inside-singlechildscrollview-or-expanded-inside-columnmainaxissizemin-inside-gridviewcount-cell-leaks-maxheight-infinity-down-to-renderconstrainedbox-bridgeinterpreter-constraints-propagation-gap) | ~~Bridge/interpreter constraints-propagation gap (non-fatal).~~ ~~No script-side fix possible — accept the banner and defer.~~ → **FIXED 2026-05-23 (entry #19).** Section-level bisection localised the source to a different construct entirely — two `Row(crossAxisAlignment.stretch)` blocks in `_PrivateConstructorCards`. Wrapping each in `IntrinsicHeight` clears the assertion. The U14 entry's "Center/ConstrainedBox + GridView.count" diagnostic was a red herring; the entry is retained as a cautionary tale for future bisection-first investigation. The interpreter-side propagation gap remains a theoretical concern for genuine `Center > ConstrainedBox > SCV` cases not yet observed in the corpus. | ~~`animation/cubic_test.dart` (4 script-rewrite attempts reverted 2026-05-19)~~ → FIXED entry #19 (IntrinsicHeight on Row(stretch)) |
-| [U15 — `RenderFlex overflowed by 2.0 pixels on the right` inside a bridged Cupertino layout the script cannot identify](#u15--renderflex-overflowed-by-20-pixels-on-the-right-inside-a-bridged-cupertino-layout-the-script-cannot-identify-bridge-layout-rounding-gap) | Bridge layout-rounding gap (non-fatal). On the 800-pixel test viewport, a Cupertino-flavoured deep-demo page produces two identical `RenderFlex overflowed by 2.0 pixels on the right.` assertions per frame. Four script-level workarounds (three independent `Row → Wrap` conversions on hero chips and boxed/sliding label rows, plus shrinking `CupertinoNavigationBar.middle`'s `SizedBox(width: 220) → 180`) all failed to clear the banner because the offending `RenderFlex` is synthesised internally by a bridged Cupertino widget the script does not own (CupertinoNavigationBar internals, sliding-segmented-control thumb track, etc.). Test passes throughout (`frameworkErrors=2 status=success`); banner is cosmetic only. **No script-side fix possible — accept the banner and defer.** | `cupertino/cupertino_nav_segmented_test.dart` (4 script-rewrite attempts reverted 2026-05-19) |
+| [U15 — `RenderFlex overflowed by 2.0 pixels on the right` inside a bridged Cupertino layout the script cannot identify](#u15--renderflex-overflowed-by-20-pixels-on-the-right-inside-a-bridged-cupertino-layout-the-script-cannot-identify-bridge-layout-rounding-gap---fixed-in-2206-baseline-apparent-self-resolution) | Bridge layout-rounding gap (non-fatal). On the 800-pixel test viewport, a Cupertino-flavoured deep-demo page produces two identical `RenderFlex overflowed by 2.0 pixels on the right.` assertions per frame. Four script-level workarounds (three independent `Row → Wrap` conversions on hero chips and boxed/sliding label rows, plus shrinking `CupertinoNavigationBar.middle`'s `SizedBox(width: 220) → 180`) all failed to clear the banner because the offending `RenderFlex` is synthesised internally by a bridged Cupertino widget the script does not own (CupertinoNavigationBar internals, sliding-segmented-control thumb track, etc.). Test passes throughout (`frameworkErrors=2 status=success`); banner is cosmetic only. **No script-side fix possible — accept the banner and defer.** | `cupertino/cupertino_nav_segmented_test.dart` (4 script-rewrite attempts reverted 2026-05-19) |
 | [U16 — `Text('')` (empty-string `Text` widget) triggers a NaN `Offset` assertion in `dart:ui` paragraph painting](#u16--text-empty-string-text-widget-triggers-a-nan-offset-assertion-in-dartui-paragraph-painting-bridgeinterpreter-text-layout-gap) | Bridge/interpreter text-layout gap (non-fatal). Rendering a `Text` widget whose `data` is the empty string `''` through the bridged Flutter pipeline emits `Offset argument contained a NaN value.` (dart:ui/painting.dart line 41). The native Flutter pipeline short-circuits empty paragraphs to `Offset.zero`; the bridged painter computes a NaN baseline instead. Test passes (`status=success`) but a framework-error banner is emitted. **Script-side workaround:** guard every `Text(...)` site that may receive an empty string and substitute a single space (`' '`). Visual result is indistinguishable in a blank-line role. | `cupertino/restorable_cupertino_tab_controller_test.dart` (fixed script-side 2026-05-19 by guarding the composed text in `_CodeBlock.build`; underlying bridge bug remains) |
-| [U17 — `ConstraintsTransformBox` teaching script is intrinsically incompatible with `frameworkErrors=0`](#u17--constraintstransformbox-teaching-script-render_constraints_transform_box_testdart-is-intrinsically-incompatible-with-frameworkerrors0-script-design) | Truly unfixable (script design). `render_constraints_transform_box_test.dart` is a deep-demo script whose purpose is to feed pathological inputs to `ConstraintsTransformBox` and observe Flutter's debug-mode assertions / overflow banners. The visible `frameworkErrors=1` (NOT NORMALIZED, from a user-defined `kHalveMaxWidth` transform on a tight-width input) is the *first* of a cascade — pre-normalising it immediately surfaces `RenderConstraintsTransformBox overflowed by 30/15/15/30` from section 7's intentional clipBehavior showcase, and behind that further banners from sections 4 and 8. Any workaround that suppresses one tile erases the teaching content of that tile. **No script-side fix possible — accept the banner and defer.** | `rendering/render_constraints_transform_box_test.dart` (kHalveMaxWidth normalize fix attempted and reverted 2026-05-20) |
+| [U17 — `ConstraintsTransformBox` teaching script is intrinsically incompatible with `frameworkErrors=0`](#u17--constraintstransformbox-teaching-script-render_constraints_transform_box_testdart-is-intrinsically-incompatible-with-frameworkerrors0-script-design---fully-closed-2026-05-30-suppression-removed-script-rewritten-not-a-workaround--a-real-fix) | Truly unfixable (script design). `render_constraints_transform_box_test.dart` is a deep-demo script whose purpose is to feed pathological inputs to `ConstraintsTransformBox` and observe Flutter's debug-mode assertions / overflow banners. The visible `frameworkErrors=1` (NOT NORMALIZED, from a user-defined `kHalveMaxWidth` transform on a tight-width input) is the *first* of a cascade — pre-normalising it immediately surfaces `RenderConstraintsTransformBox overflowed by 30/15/15/30` from section 7's intentional clipBehavior showcase, and behind that further banners from sections 4 and 8. Any workaround that suppresses one tile erases the teaching content of that tile. **No script-side fix possible — accept the banner and defer.** | `rendering/render_constraints_transform_box_test.dart` (kHalveMaxWidth normalize fix attempted and reverted 2026-05-20) |
 
 Entries that previously lived here but carried **suggested
 interpreter / generator fixes** were moved out into the
@@ -227,7 +227,7 @@ D4.registerPropertyInterceptor('State', (instance, propertyName, nativeProxy, ..
 });
 ```
 
-See the [Advanced Bridging User Guide](../../tom_d4rt/doc/advanced_bridging_user_guide.md#rc-9-property-interceptors)
+See the [Advanced Bridging User Guide](../../tom_d4rt/doc/advanced_bridging_user_guide.md#rc-9-state-proxy-field-fallbacks)
 for the complete RC-9 documentation.
 
 **Classes requiring adapters:**
@@ -274,7 +274,7 @@ W3, W4, W5) produced **all five passing** in 38 seconds wall
 time, with `frameworkErrors=0` on every script:
 
 | Wedger | Script | totalMs | frameworkErrors |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | W1 | `retest/widgets/context_action_test.dart` | 1725 | 0 |
 | W2 | `retest/widgets/default_text_editing_shortcuts_test.dart` | 11100 (10 s preamble) | 0 |
 | W3 | `retest/widgets/live_text_input_status_test.dart` | 11172 (10 s preamble) | 0 |
@@ -349,7 +349,7 @@ only exists on its own State subclass, the bridge adapter for
 the framework State doesn't have the field, and the runtime
 surfaces:
 
-```
+```text
 Runtime Error: Undefined property or method '_controller' on
 bridged instance of 'SingleTickerProviderStateMixin'.
 ```
@@ -690,12 +690,12 @@ surface in a routine baseline run.
 ### Affected scripts and FE shapes
 
 | Script | FE | Sub-pocket | Triggering Flutter codepath |
-|---|---:|---|---|
-| `widgets/snapshot_mode_test.dart`                | 1 | small-overflow   | `RenderFlex` overflowed by 14 px on the bottom — one of the panel-level Columns has fixed children summing > available height |
-| `widgets/select_all_text_intent_test.dart`       | 3 | EditableText     | Negative-min-h on `_RenderEditableCustomPaint` + semantics-layout race |
-| `widgets/transpose_characters_intent_test.dart`  | 2 | EditableText     | Same as above (semantics race fires; the leading constraint failure is suppressed by Flutter's tolerance, leaving 2 FE) |
-| `widgets/restoration_mixin_test.dart`            | 3 | EditableText     | Same as `select_all_text_intent_test.dart` |
-| `widgets/widget_state_color_test.dart`           | 9 | C3 (Row(stretch)+Expanded inside Sliver) | Row(stretch) + Expanded children inside SliverToBoxAdapter — sliver protocol gives unbounded vertical, Row(stretch) cannot resolve |
+| --- | ---: | --- | --- |
+| `widgets/snapshot_mode_test.dart` | 1 | small-overflow | `RenderFlex` overflowed by 14 px on the bottom — one of the panel-level Columns has fixed children summing > available height |
+| `widgets/select_all_text_intent_test.dart` | 3 | EditableText | Negative-min-h on `_RenderEditableCustomPaint` + semantics-layout race |
+| `widgets/transpose_characters_intent_test.dart` | 2 | EditableText | Same as above (semantics race fires; the leading constraint failure is suppressed by Flutter's tolerance, leaving 2 FE) |
+| `widgets/restoration_mixin_test.dart` | 3 | EditableText | Same as `select_all_text_intent_test.dart` |
+| `widgets/widget_state_color_test.dart` | 9 | C3 (Row(stretch)+Expanded inside Sliver) | Row(stretch) + Expanded children inside SliverToBoxAdapter — sliver protocol gives unbounded vertical, Row(stretch) cannot resolve |
 | `widgets/text_magnifier_configuration_test.dart` | 6 | C3 (Row(stretch)+Expanded inside Sliver) | Same as `widget_state_color_test.dart` |
 
 **Not annotated.** ~~`widgets/restorable_double_test.dart` —
@@ -759,14 +759,14 @@ proving the recipes work and producing reusable bisect knowledge:
 
 - **`snapshot_mode_test.dart` (1 FE):** closed by bumping the
   AppBar `preferredSize` from 72 → 88 to fit the 44 px shutter
-  + 38 px padding combination.
+  plus 38 px padding combination.
 
 - **`restorable_double_test.dart` (1 FE):** closed by capping the
   VU meter shaft heights — `centreMax` 190→170, `leftMax/rightMax`
   170→150 — so each `Column(mainAxisSize.min)` fits inside its
   parent `SizedBox(height: 220)` minus the surrounding
   `Container(padding: all(12))`. The Column adds shaft + 6 px gap
-  + ~16 px Text label, so the budget is `220 − 24 (padding) − 6
+  plus ~16 px Text label, so the budget is `220 − 24 (padding) − 6
   (gap) − 16 (label) ≈ 174 px max shaft`. The original 190 px
   centre exceeded that by 17 px under cross-script font/sub-pixel
   rounding (any preceding `restorable_*` render in the same
@@ -1438,7 +1438,7 @@ The `Scaffold` bridge constructor calls
 `D4.extractBridgedArg<PreferredSizeWidget?>(arg, 'appBar', visitor)`.
 The reported error is:
 
-```
+```text
 Native error during default bridged constructor for 'Scaffold':
 Argument Error: Invalid parameter "appBar":
 expected PreferredSizeWidget?, got _InterpretedStatelessWidget
@@ -1665,7 +1665,7 @@ changes need only individual retests, no full essential /
 important / secondary regression suite:
 
 | Script | Driver | Result |
-|--------|--------|--------|
+| --- | --- | --- |
 | `widgets/tooltip_window_controller_delegate_test.dart` | `tom_d4rt_flutter_ast` | **PASS** (was the gii failure in §2.2) |
 | `widgets/tooltip_window_controller_delegate_test.dart` | `tom_d4rt_flutter_test` | **PASS** |
 | `foundation/target_platform_test.dart` | `tom_d4rt_flutter_ast` | **PASS** (was the hr1 failure in §2.3) |
@@ -1723,7 +1723,7 @@ assert(
 — so passing `maxLines: null` short-circuits the assertion. Under
 d4rt the assertion fires:
 
-```
+```text
 Native error during default bridged constructor for
 'CupertinoTextField': 'package:flutter/src/cupertino/text_field.dart':
 Failed assertion: line 320 pos 10: '(maxLines == null) ||
@@ -1841,7 +1841,7 @@ interpreter/runtime change requires the individual scripts plus
 the essential, important, and secondary suites:
 
 | Script | Driver | Result |
-|--------|--------|--------|
+| --- | --- | --- |
 | `cupertino/textfield_test.dart` (individual, reverted form) | `tom_d4rt_flutter_test` | ✅ pass (`g1fix-verify` run, 2026-05-04) |
 | `cupertino/cupertino_text_selection_handle_controls_test.dart` (individual, reverted form) | `tom_d4rt_flutter_test` | ✅ pass (`g1fix-verify` run, 2026-05-04) |
 | `essential_classes_test.dart` | `tom_d4rt_flutter_test` | ✅ 108/108 pass |
@@ -2076,7 +2076,7 @@ the 2026-05-03 (2009) pass analysis cluster
 **C2** for `widgets/windowing_owner_mac_o_s_test.dart`, with 11
 failure events of:
 
-```
+```text
 Native error during default bridged constructor for 'AnimatedBuilder':
 Argument Error: Invalid parameter "animation":
 expected Listenable, got InterpretedInstance(RegularWindowControllerMacOS)
@@ -2354,7 +2354,7 @@ implementation, and its parameter env is fresh per call).
 ### Affected scripts
 
 | Script | Site | FE before | FE after |
-|---|---|---:|---:|
+| --- | --- | ---: | ---: |
 | `widgets/drag_target_details_test.dart` | Section 11 (`_buildRankSlots`) | 5 | 0 |
 
 ### Future fix path
@@ -2371,7 +2371,7 @@ valid Dart shape and not a regression).
 
 ### Symptom
 
-```
+```text
 Runtime Error: Bridged class 'Stream' does not have a registered
 constructor named 'empty'. Check bridge definition.
 ```
@@ -2512,7 +2512,7 @@ final s = Stream<int>.empty(); …; stream: s,    // ← RHS is still IC-expr
 ### Affected scripts
 
 | Script | Site |
-|--------|------|
+| --- | --- |
 | `tom_d4rt_flutter_ast/test/tom_d4rt_flutter_ast_app/test/send_ast_via_http_scripts/widgets/streambuilder_test.dart` | Section 6 — `stream: const Stream<int>.empty()` (line ≈ 758, rewritten in commit `5dc78999` "test(flutter_ast): hand-author Batch 2 deep demos") |
 
 ### What a real fix would look like
@@ -2538,7 +2538,7 @@ script-side workaround above is the closure for now.
 
 The Flutter test app crashes mid-run with:
 
-```
+```text
 Bad state: Transport failure
 Lost connection to device.
 ```
@@ -2686,7 +2686,7 @@ larger.
 ### Affected scripts
 
 | Script | Sites | Notes |
-|--------|-------|-------|
+| --- | --- | --- |
 | `widgets/notificationlistener_test.dart` | top-level `_PrivateScoreNotification` class + 3 `const _kSampleScore*` values; Section 7's `_privateCodeBlock(...)` (~1.8 KB recipe) | Both sub-cases neutralised by inlining displayed values and switching Section 7 to `_privatePlainCodeBlock`. C05 closed 2026-05-17 on both drivers. |
 | `services/text_editing_delta_insertion_test.dart` | 11-card demo Scaffold (title banner + anatomy + 6 gallery cards via `Wrap` + 3 offset + 3 composing + sibling table + chat mock + apply flow + 15-line RichText code snippet + 5 footguns + recap) returned from `build()`. No top-level `const` native-abstract subclass; the rendered widget tree itself overloaded the transport. Script logged "Deep Demo completed successfully" before `Lost connection to device.` (no Dart stack, no FlutterError). | Workaround: U1 variant 2 extension — collapsed the 15 `_codeLine(...)` RichText calls in Section 9 to a single plain `Text`, then collapsed the entire return Scaffold to a `Center` → `Text` summary. All demo data and `print` output retained; built widgets still referenced via a discarded `_unused` list so their bridged constructors stay exercised. C52/C51 closed 2026-05-18 on both drivers. |
 
@@ -2717,7 +2717,7 @@ Calling a positional-only bridged constructor whose Dart signature
 has an arithmetic-expression default value, while passing fewer
 positionals than the index of that parameter, throws:
 
-```
+```text
 Runtime Error: Native error during bridged constructor 'sweep' for class 'Gradient':
 Argument Error: Gradient: Parameter "endAngle" has non-wrappable default (math.pi * 2).
 Value must be specified but was null.
@@ -2847,7 +2847,7 @@ Two practical notes when applying this workaround:
 ### Affected scripts
 
 | Script | Sites | Notes |
-|--------|-------|-------|
+| --- | --- | --- |
 | `rendering/gradient_rendering_test.dart` | 1 (Section "sweep gradient", lines 1416–1437) | `ui.Gradient.sweep(center, colors)` expanded to 6 positionals (added `colorStops` 9-element stop list, `TileMode.clamp`, `0.0`, `math.pi * 2.0`). C09 closed 2026-05-17 on both drivers. |
 
 ### What a real fix would look like
@@ -2878,7 +2878,7 @@ as the framework expects — returns `null` from `curve.transform(t)`
 when invoked through the bridge. Downstream arithmetic on the null
 sample then throws:
 
-```
+```text
 Runtime Error: Native error during bridged operator '+' on double:
 type 'Null' is not a subtype of type 'num' in type cast
 ```
@@ -2989,7 +2989,7 @@ documentation of the user-extension pattern, annotated with
 ### Affected scripts
 
 | Script | Sites | Notes |
-|--------|-------|-------|
+| --- | --- | --- |
 | `animation/animation_misc_adv_test.dart` | 1 (`_customCurves` specimens list, original lines 863–866; specimen class `_FlippedShim` at original lines 911–935) | Replaced specimen with `MapEntry<String, Curve>('FlippedCurve(easeInOut) [native]', FlippedCurve(Curves.easeInOut))`. `_FlippedShim` class retained for documentation with `// ignore: unused_element`. C10 closed 2026-05-17 on both drivers. |
 
 ### What a real fix would look like
@@ -3052,7 +3052,7 @@ the 2026-05-17 pass analysis for the
 full bisect trail and probe-log filenames):
 
 | children layout | result |
-|-----------------|--------|
+| --- | --- |
 | `[styled, styled, styled]` (no `\n`-only child) | pass |
 | `[styled, TextSpan(text: 'middle', style: red), styled]` | pass |
 | `[styled, TextSpan(text: '\n'), styled]` (no `const`, no `style`) | crash |
@@ -3221,7 +3221,7 @@ isolation but cannot be handed back to native APIs.
 subclass of the native abstract type:
 
 | Abstract type | Framework alternatives |
-|---------------|------------------------|
+| --- | --- |
 | `NotchedShape` | `CircularNotchedRectangle()`, `AutomaticNotchedShape(OutlinedBorder host, [ShapeBorder? guest])` |
 | `FloatingActionButtonLocation` | `FloatingActionButtonLocation.{centerDocked, endDocked, startDocked, miniCenterDocked, miniEndDocked, centerFloat, endFloat, startFloat, miniCenterFloat, miniEndFloat, miniStartFloat, centerTop, endTop, startTop, endContained}` |
 
@@ -3369,7 +3369,7 @@ out. The replacement strategy depends on what the script was
 constructing:
 
 | Original use | Replacement |
-|--------------|-------------|
+| --- | --- |
 | `Vector3(x, y, z)` + `Matrix4.transform3` | Inline column-major matrix·vector product over `Matrix4.storage` |
 | `Matrix4.transform3((x, y, 0))` for 2D | `MatrixUtils.transformPoint(matrix, Offset(x, y))` |
 | `Matrix4.getTranslation()` → `Vector3` reads | Read `Matrix4.storage[12..14]` directly |
@@ -3652,7 +3652,7 @@ API boundary with a framework-provided one. Good substitutes,
 sorted by member count:
 
 | Substitute | Values | Notes |
-|------------|-------:|-------|
+| --- | ---: | --- |
 | `Brightness` | 2 | Cleanest two-state enum |
 | `TextDirection` | 2 | ltr / rtl |
 | `Orientation` | 2 | portrait / landscape |
@@ -4333,7 +4333,7 @@ type-test is not recoverable inside d4rt.
 ### Affected scripts
 
 | Script | Sites | Notes |
-|--------|-------|-------|
+| --- | --- | --- |
 | `retest/services/method_codec_test.dart` | Section 6 error-envelope showcase — two `std.decodeEnvelope` / `json.decodeEnvelope` calls inside `on PlatformException catch (pe)` blocks. The first envelope decode threw the wrapper-style `RuntimeError`, escaped the try-block, and surfaced as the test failure. | Workaround applied: broad `catch (e)` + string-parsing of the wrapper's `'PlatformException(<code>, …)'` marker to recover the code, then re-flagging `thrownType = 'PlatformException'`. C55 (test driver) / C53 (AST driver) closed 2026-05-18 on both drivers. |
 | `services/codecs_test.dart` | Single `stdMethodCodec.decodeEnvelope(stdErrorBd)` call inside `on PlatformException catch (e)` at the `_buildBinaryCodecsPage` error-envelope demo (~line 463). The decode threw the wrapper-style `RuntimeD4rtException`, escaped the typed catch, and surfaced as the test's lone framework error. | Workaround applied 2026-05-23 (Cluster E #10 of `testlog_20260522-1328-issue-analysis`): broaden to `catch (e)` and surface the wrapped message as `'PlatformException-like: ${e.toString()}'`. Codec's intended contract (an exception is thrown for error envelopes) remains verified. Same family closure as C55; also clears the gii row #31 and important row #11 entries listed in the testlog. |
 
@@ -4542,7 +4542,7 @@ the script is not fixable at the script level.
 ### Affected scripts
 
 | Script | Sites | Notes |
-|--------|-------|-------|
+| --- | --- | --- |
 | `animation/cubic_test.dart` | Section 3 (`_PrivateGalleryCard` — `GridView.count(childAspectRatio: 1.05)` with `_PrivateGalleryTile` containing `Expanded(CustomPaint)` inside `Column(mainAxisSize.min)`), and Section 6 (`_PrivateSiblingCurveCard` — `GridView.count(childAspectRatio: 1.25)` with `_PrivateSiblingCurveTile` using the same pattern). The top-level `Center > ConstrainedBox(maxWidth: 1080)` wrapping the body is a third contributor but not individually sufficient. | Four script-rewrite attempts (P1 `SizedBox(800)`, `Center(heightFactor:1.0)`, `Row` sidestep, `Expanded → SizedBox(60)` inside both gallery tiles) all reverted on 2026-05-19 — banner persists in every variant. Test passes throughout (`expect(result.success, isTrue)` succeeds, all 2 tests "All tests passed!", `frameworkErrors=1 status=success` only). Marked as U14 and deferred. |
 
 ### What a real fix would look like
@@ -4704,7 +4704,7 @@ Accept the banner; the script is not fixable at the script level.
 ### Affected scripts
 
 | Script | Sites | Notes |
-|--------|-------|-------|
+| --- | --- | --- |
 | `cupertino/cupertino_nav_segmented_test.dart` | Two unidentifiable internal `RenderFlex`s in the Cupertino subtree (likely `CupertinoNavigationBar` middle/leading/trailing row, `CupertinoSlidingSegmentedControl` thumb track, or `CupertinoButton` content row). | Four script-rewrite attempts (P3: 3× `Row → Wrap` on boxed-default labels, sliding-default labels, and hero chips; plus P1: `SizedBox(width: 220) → 180` on the navbar middle slot) all reverted on 2026-05-19 — banner persists at 2 in every variant. Test passes throughout (`All tests passed!`, `frameworkErrors=2 status=success` only). Marked as U15 and deferred. |
 
 ### What a real fix would look like
@@ -4894,7 +4894,7 @@ this variant.
 ### Affected scripts
 
 | Script | Sites | Notes |
-|--------|-------|-------|
+| --- | --- | --- |
 | `cupertino/restorable_cupertino_tab_controller_test.dart` | Six empty-`_CodeLine` entries fed into `Text('${' ' * indent}${text}')` inside `_CodeBlock`. | Fixed at the script level on 2026-05-19 by guarding the composed text with `composed.isEmpty ? ' ' : composed` in `_CodeBlock.build`. Verified `frameworkErrors=0 status=success` (was 1). Underlying bridge bug remains and is documented here for future scripts that hit the same shape. |
 | `gestures/velocity_test.dart` | One blank `_CodeLine('')` separator inside the equality-section bordered code block, descendant of `_SectionCard`'s `IntrinsicHeight > Row(stretch)` chrome (chrome itself added as part of the P1 `IntrinsicHeight` fix). | Same underlying bug shape as U16 but surfaces with a different banner — `BoxConstraints forces an infinite height` on `RenderFlex.layout()` rather than the NaN-Offset paint banner. Under an `IntrinsicHeight` ancestor the empty `Text` propagates an unbounded intrinsic height instead of a NaN paint origin; both stem from the bridge's empty-paragraph metric path. Fixed at the script level on 2026-05-19 by replacing the blank `_CodeLine('')` separator with `SizedBox(height: 14)` (idiomatic for a fixed vertical gap inside the code-listing Column). Verified `frameworkErrors=0 status=success` (was 1). |
 
@@ -5100,6 +5100,7 @@ re-confirmed; U17 status unchanged at "by design / deferred"
 (entry #21).** Re-probed the cascade for entry #21 of
 the 2026-05-23 pass analysis. Result
 matches the 2026-05-20 finding exactly:
+
 1. Original baseline: `BoxConstraints(616.8<=w<=308.4, h=182.0;
    NOT NORMALIZED) is not normalized` — kHalveMaxWidth produces
    non-normalized constraints when the parent's width is tight.
@@ -5176,7 +5177,7 @@ None of these belong in the per-item fix sweep — they are
 ### Affected scripts
 
 | Script | Host suites | Sites | Notes |
-|--------|-------------|-------|-------|
+| --- | --- | --- | --- |
 | `rendering/render_constraints_transform_box_test.dart` | `secondary_classes_test` (1/1), `timeout_tests_test` (1/1) | ~~kHalveMaxWidth produces non-normalized~~ (fixed entry #21 — minWidth clamped to halved maxWidth, see U17 §"2026-05-23 update"); sections 4 / 7 / 8 deliberately overflow CTBs for `clipBehavior` and pre-defined-transform demos (intentional, by design). | **2026-05-23 entry #21 update:** kHalveMaxWidth correctness fix retained; fwErr count unchanged at 1 (banner source shifted from real bug to section 7's intentional `clipBehavior` overflow). U17 still deferred by design. |
 
 ---
@@ -5232,8 +5233,9 @@ Widget _defaultVsThemeCard() {
 }
 ```
 
-The page root is `Container > Column(crossAxisAlignment.stretch)
-> [...sections..., _defaultVsThemeCard(), ...]` with **no
+The page root is
+`Container > Column(crossAxisAlignment.stretch) > [...sections..., _defaultVsThemeCard(), ...]`
+with **no
 `SingleChildScrollView` ancestor**, so the top-level Container's
 height is unbounded. `Column(stretch)` propagates that down to
 its children; the Row then sees `h=0..Infinity`, and with
@@ -5244,7 +5246,7 @@ constraint to `h=Infinity`. `RenderConstrainedBox.layout`'s
 **What was tried (all crash the test app).**
 
 | Attempt | Change | Result |
-|---|---|---|
+| --- | --- | --- |
 | A1 | Wrap the Row in `IntrinsicHeight` (canonical P1) | `transport_error httpStatus=-1 outputLines=0 frameworkErrors=0` |
 | A2 | Change `crossAxisAlignment.stretch` → `start` | `transport_error httpStatus=-1 outputLines=0 frameworkErrors=0` |
 | A3 | Replace `Row` with `Column(stretch)` (drop the two `Expanded`, replace `SizedBox(width: 14)` with `SizedBox(height: 14)`) | `transport_error httpStatus=-1 outputLines=0 frameworkErrors=0` |
@@ -5352,7 +5354,7 @@ in "What a real fix would look like" item 1 remains the path.
 ### Affected scripts
 
 | Script | Host suites | Sites | Notes |
-|--------|-------------|-------|-------|
+| --- | --- | --- | --- |
 | ~~`services/platform_test.dart`~~ | ~~`important_classes_test` (1/1)~~ | ~~`_defaultVsThemeCard` Row(stretch)+Expanded(_twinCard); page has no bounded-h ancestor.~~ | ~~Reverted/deferred. Marked reverted/deferred 2026-05-20 — see U18 root-cause analysis above.~~ → **FIXED 2026-05-23 (entry #20)** — re-attempted IntrinsicHeight wrap on the Row (transport-cliff did not reproduce this time), then wrapped the page body in `SingleChildScrollView` to clear the unmasked 7257-px overflow. `fwErr 1→0` on both projects. See U18 §"2026-05-23 update" above. |
 
 ---
@@ -5543,7 +5545,7 @@ construction over non-Latin text and substitute as described.
 ### Affected scripts
 
 | Script | Sites | Notes |
-|--------|-------|-------|
+| --- | --- | --- |
 | `services/text_editing_delta_non_text_update_test.dart` | `_frozenFrame` called from `_renderExampleCard` for worked examples `e)` and `f)` (`greet = 'こんにちは'`, beforeComposing/afterComposing both non-empty). 4 paint invocations → 4 banners. | Fixed at the script level on 2026-05-20 by changing `greet` from `'こんにちは'` to `'aiueo'`; the Japanese form is retained in the example `story` prose. Verified `frameworkErrors=0 status=success` (was 4). Underlying bridge bug remains and is documented here for future scripts that hit the same shape. |
 
 ### What a real fix would look like
@@ -5578,7 +5580,7 @@ any non-`null` `TableBorder` whose `horizontalInside` and
 line 1515) and the very first assertion at line 289 of
 `table_border.dart` fires:
 
-```
+```text
 'package:flutter/src/rendering/table_border.dart':
 Failed assertion: line 289 pos 12:
 'rows.isEmpty || (rows.first >= 0.0 && rows.last <= rect.height)':
@@ -5652,7 +5654,7 @@ The underlying cause is not yet pinned down. Possibilities:
 ### Affected scripts
 
 | Script | Sites | Notes |
-|--------|-------|-------|
+| --- | --- | --- |
 | `widgets/editable_text_misc_test.dart` | Seven `Table(border: TableBorder.all(...))` calls (`paletteTable`, `enumTable`, `smartTable`, `pitfallTable`, `glossaryTable`, `comparisonTable`, `cheatTable`). Six use `brassEdge` at width `0.6`, one (`pitfallTable`) uses `oxblood` at width `0.6`. | Fixed at the script level on 2026-05-20 by dropping the `border:` parameter from all seven Tables; each Table remains framed by `cardShell`'s outer `Border.all(color: brassEdge, width: 1.2)`, so the bordered-card look is preserved at the cost of the interior brass grid lines. Verified `frameworkErrors=0 status=success` (was 1; Flutter dedupes the seven assertion banners to one). |
 
 ### What a real fix would look like
@@ -5800,7 +5802,7 @@ items; the rest of the batch was fixed script-side under H23 —
 see the 2026-05-23 "Add U22" entry in the changelog below.
 
 | Script | Error | Status |
-|--------|-------|--------|
+| --- | --- | --- |
 | ~~`animation/cubic_test.dart`~~ | ~~`BoxConstraints forces an infinite height` (RenderConstrainedBox)~~ | **FIXED 2026-05-23 (entry #19).** The U14 diagnostic mis-identified the source — it was not the `Center > ConstrainedBox` or `GridView.count` pattern but two `Row(crossAxisAlignment.stretch)` blocks in `_PrivateConstructorCards` (section 4) that propagated infinite cross-axis into a synthetic RenderConstrainedBox inside each card. Fix: `IntrinsicHeight` wrap on both Rows. Same family as entry #10's `render_exclude_semantics_test.dart` fix. See U14 §"2026-05-23 update" for retrospective. |
 | ~~`material/dropdownform_test.dart`~~ | ~~`An InputDecorator, which is typically created by a TextField, cannot have an unbounded width`~~ | **FIXED 2026-05-23 (entry #18).** Bisected to `_buildSection06`'s `intrinsic` widget: a bare `DropdownButtonFormField<String>` (no `isExpanded`, no `Expanded`/`Flexible`/`SizedBox` wrapper) inside a `Row` with a trailing `Spacer()`. A `Row` gives unbounded horizontal constraints to children without flex wrappers, and the DDFF's internal `InputDecorator` rejects unbounded width. **Native Flutter exhibits the same crash** — this was a script-side authoring bug, not a bridge gap. **Fix 1:** wrap the DDFF in `SizedBox(width: 220)` to bound its width while preserving the "intrinsic-like sizing with trailing space" teaching intent. **Fix 2 (follow-up after Fix 1 unmasked a previously-hidden error):** the `complexItems` DDFF in `_buildSection01` used 2-line per-item children (label + monospace 'id:' subtitle in a Container with vertical 4 padding) measuring ~70 px per item. This exceeded the DropdownButton's default `kMinInteractiveDimension=48` selected-item slot and produced a 22-px bottom `RenderFlex overflow`. Attempted `itemHeight: 70` first — the bridged `DropdownButtonFormField` does not honour the `itemHeight` parameter (no effect). Workaround: collapsed the per-item layout to a single Row line (icon-Container + Expanded(label with maxLines:1, ellipsis) + 'id:' trailing Text), all of which fits comfortably inside the 48-px slot. The "arbitrary widget subtrees" teaching point is still demonstrated by the icon + Text + trailing-id Row. `fwErr 1→0` on both projects. |
 | ~~`material/dropdown_test.dart`~~ | ~~`Argument Error: Invalid parameter "callback": expected List<Widget>, got List<Object?>`~~ | **FIXED 2026-05-23 (entry #17).** The interpreter generics-erasure root cause (`colorChoices.map<Widget>(...).toList()` erases the `Widget` generic to `Object?` at the bridge boundary, regardless of `.map<Widget>` / `List<Widget>.from(...)` / `<Widget>[]` literal / imperative loop source form — all four script-side variants surfaced the same coercion error in H23) remains unresolved at the interpreter level. **Workaround:** omit the `selectedItemBuilder` parameter entirely from the `selectedItemBuilderDropdown`. Default `DropdownButton` behaviour renders the matching `items` widget (the chip) for the selected display too — slight visual change (shows the regular `chipForColor` instead of the custom "Selected: NAME" Container), but the `selectedItemBuilder` teaching content is preserved further down via the code-block sections that demonstrate the pattern as static `Text` snippets. The underlying typed-collection coercion limitation is unchanged — see U22 §"What a real fix would look like" item (1). `fwErr 1→0` on both projects. |
@@ -5809,7 +5811,7 @@ see the 2026-05-23 "Add U22" entry in the changelog below.
 | `rendering/render_constraints_transform_box_test.dart` | ~~`BoxConstraints(699.6<=w<=349.8, h=182.0; NOT NORMALIZED) is not normalized`~~ → now `A RenderConstraintsTransformBox overflowed by 30/15/15/30` (section 7's intentional `clipBehavior` showcase) | **Still U17 — by design.** Entry #21 (2026-05-23) **retained** the kHalveMaxWidth normalize fix (correctness — minWidth clamped to halved maxWidth). The first banner cleared; section 7's intentional overflow surfaced exactly as U17 predicted. The script's design intent is to demonstrate Flutter's overflow assertions via real overflowing widgets in sections 4 / 7 / 8 — replacing them with non-overflowing equivalents destroys the teaching. fwErr count unchanged at 1; banner source shifted from real bug to intentional teaching. |
 | `scheduler/ticker_test.dart` | `BoxConstraints forces an infinite height` (RenderDecoratedBox) | **Fixed script-side under H23** — `IntrinsicHeight` wrap on the per-row `Row(crossAxisAlignment.stretch, children: [Expanded(buildCompCell)…])` comparison-table builder. Not part of U22. |
 | ~~`services/platform_test.dart`~~ | ~~`BoxConstraints forces an infinite height` (RenderConstrainedBox)~~ | **FIXED 2026-05-23 (entry #20).** The 4 prior A1–A4 script-side attempts in 2026-05-20 all hit a transport-cliff (`status=transport_error, httpStatus=-1`); re-attempt of A1 (`IntrinsicHeight` on the `_defaultVsThemeCard` Row) in 2026-05-23 did NOT reproduce the cliff — instead surfaced a 7257-px bottom overflow caused by the page's ~7000-px natural height with no scroll ancestor. Combined fix: IntrinsicHeight wrap on the Row + `SingleChildScrollView` wrap on the page body. See U18 §"2026-05-23 update" for retrospective. |
-| ~~`widgets/animation_test.dart`~~ | ~~`Runtime Error: LateInitializationError: Late variable '_meanAnim' without initializer is accessed before being assigned.`~~ | **FIXED 2026-05-23 (entry #16).** The `_MeanAnimation extends CompoundAnimation<double>` script-defined subclass remains unconstructible under d4rt (architectural U-family limitation). **Workaround:** removed the `_meanAnim` field and `_MeanAnimation` class entirely; the mean trace is now synthesised inline in `_CompoundSection` using `AnimatedBuilder(animation: Listenable.merge([minA, maxA]), builder: ...)` that computes `(min + max) / 2` on the fly. Mathematically equivalent — for any two values A and B, `mean(A,B) = (min(A,B) + max(A,B)) / 2` because `min + max = A + B` always. Visual impact: identical mean trace; the demo retains its "blend two parents into one Animation<double>" teaching content via `AnimationMin` and `AnimationMax` (the genuine public Flutter SDK classes). `fwErr 1→0` on both projects. The underlying interpreter limitation (script-defined subclass of bridged abstract class) remains documented under U3/U5/U9/U10/U11. |
+| ~~`widgets/animation_test.dart`~~ | ~~`Runtime Error: LateInitializationError: Late variable '_meanAnim' without initializer is accessed before being assigned.`~~ | **FIXED 2026-05-23 (entry #16).** The `_MeanAnimation extends CompoundAnimation<double>` script-defined subclass remains unconstructible under d4rt (architectural U-family limitation). **Workaround:** removed the `_meanAnim` field and `_MeanAnimation` class entirely; the mean trace is now synthesised inline in `_CompoundSection` using `AnimatedBuilder(animation: Listenable.merge([minA, maxA]), builder: ...)` that computes `(min + max) / 2` on the fly. Mathematically equivalent — for any two values A and B, `mean(A,B) = (min(A,B) + max(A,B)) / 2` because `min + max = A + B` always. Visual impact: identical mean trace; the demo retains its "blend two parents into one `Animation<double>`" teaching content via `AnimationMin` and `AnimationMax` (the genuine public Flutter SDK classes). `fwErr 1→0` on both projects. The underlying interpreter limitation (script-defined subclass of bridged abstract class) remains documented under U3/U5/U9/U10/U11. |
 | ~~`widgets/slotted_multi_child_render_object_widget_test.dart`~~ | ~~`Runtime Error: Cannot access property 'r' on target of type null.`~~ | **FIXED 2026-05-23 (entry #14).** Confirmed the bridge returns `null` for `_accents[i]` (not just for `.r/.g/.b`) — `_accent` itself is null because `_accents` is a script-defined `static const List<Color>` whose element type erases to `Object?`/`dynamic` through the bridge. Both `.r` and `.value` fail with the same `Cannot access property '…' on target of type null.` Workaround applied: log the **accent INDEX** instead of trying to resolve the Color object's channels (`'accentIndex=${_accentIndex.round() % _accents.length}'`). The rest of the script still uses `_accent` in `decoration: BoxDecoration(color: _accent)` contexts where the bridge accepts the dynamic-typed value (paint-time coercion is more lenient than property access). Visual impact on rendered widgets: none — debug log records the index instead of channel values. `fwErr 1→0` on both projects. |
 | ~~`retest/widgets/app_kit_view_test.dart`~~ | ~~`Runtime Error: Native error during default bridged constructor for 'AppKitView': Argument Error: Invalid parameter "gestureRecognizers": cannot convert to Set<Factory<OneSequenceGestureRecognizer>>`~~ | **FIXED 2026-05-23 (entry #15).** Investigation showed the crash fires on the **first frame** (before `initState`'s `_boot()` resolves `_status`). `_status` starts at `'boot'` (line 1692), which fell through all the `if (_status == '...')` guards in `_AppKitLane.build()` and reached `_liveSurface()` → `AppKitView(gestureRecognizers: widget.gestureRecognizers)`. The bridge then attempted to coerce the script-defined `Set<Factory<OneSequenceGestureRecognizer>>` to the parameterised type and crashed per U22 generics-erasure. **Native Flutter** doesn't surface this because StatefulWidget's first build happens after initState; the d4rt interpreter's build cycle differs slightly. **Fix:** add `'boot'` to the placeholder guard set — first frame renders the simulation placeholder, then `_boot()` resolves `_status` to its real value on the next frame. No change to steady-state behaviour. `fwErr 1→0` AND **F5** (Cluster B failure on flutter_test) cleared on both projects. |
 | `foundation/diagnosticable_tree_mixin_test.dart` | `Runtime Error: Instance of '_PrivateNode' has no method named 'toStringDeep'` | **Fixed script-side under H23** via the U10 sparse-fallback pattern (`_sparseToStringDeepFallback(tree)` helper that walks the script's data model and emits a string visually equivalent to Flutter's sparse `toStringDeep`). Mirrors `foundation/text_tree_configuration_test.dart`'s existing U10 workaround. Not part of U22; entry kept here only for cross-reference. |
@@ -5853,7 +5855,7 @@ propagation gap):
 ### Affected scripts
 
 | Script | Notes |
-|--------|-------|
+| --- | --- |
 | ~~`material/dropdown_test.dart`~~ | ~~Reverted to original `colorChoices.map<Widget>((name) {...}).toList()` after four script-side variants all surfaced the same `List<Widget>` coercion error.~~ → **FIXED entry #17** (omit `selectedItemBuilder` entirely; default `DropdownButton` renders `items` widget for selected display). Underlying typed-collection coercion gap unchanged. |
 | ~~`widgets/animation_test.dart`~~ | ~~`_MeanAnimation extends CompoundAnimation<double>` construction silently fails; `_meanAnim` stays unassigned.~~ → **FIXED entry #16** (remove _MeanAnimation; synthesise mean inline via Listenable.merge(min,max) + AnimatedBuilder) |
 | ~~`widgets/slotted_multi_child_render_object_widget_test.dart`~~ | ~~`_accent.r` access in `_PrivateContentReporter._report`; root null source not yet pinned down.~~ → **FIXED entry #14** (log accent INDEX instead of resolved Color channels) |
@@ -5901,7 +5903,7 @@ The 7 remaining items are deferred here, cross-referenced where
 they fit existing patterns:
 
 | Script | Error | Status |
-|--------|-------|--------|
+| --- | --- | --- |
 | ~~`painting/textstyle_test.dart`~~ | ~~`Runtime Error: Native error during bridged method call 'withOpacity' on MaterialColor: 'dart:ui/painting.dart' line 342 assertion`~~ | **FIXED 2026-05-23 (entry #9).** Investigation showed this was a **script-side bug**, not a bridge gap: `Colors.grey.withOpacity(0.18 * (7 - i))` at line 1074 with `i=1` evaluates to `1.08`, exceeding Flutter's `assert(opacity >= 0.0 && opacity <= 1.0)` in `dart:ui/painting.dart` line 342. Native Flutter would assert at the same line — not a bridge-specific issue. **Fix:** clamp the computed alpha to `[0.0, 1.0]`. `frameworkErrors=1 → 0` on both projects. The "withOpacity on MaterialColor" framing in the earlier note was a red herring — the receiver type was incidental; the trigger was the out-of-range numeric input. |
 | ~~`material/dialog_themes_test.dart`~~ | ~~`RenderFlex overflowed by 2.0 px on the right`~~ | **FIXED 2026-05-23 (entry #11).** Located via 4-step section bisection (hero-elevation clean; +alignment+flavours+actionStyle → 2.0 px; flavour single-out → simpleFlavour is the source). Root cause: `_simpleDialogOption` Row `[Icon(18) + _wgap(10) + Text(label)]` inside `SimpleDialog` of width 240 rendered in a narrower Expanded slot. The Text widget had no flex wrapper, so it kept its natural width. **Fix:** wrap the Text in `Expanded(child: Text(..., maxLines: 1, overflow: TextOverflow.ellipsis))`. `fwErr 1→0` on both projects. |
 | ~~`cupertino/cupertino_themes_batch3_test.dart`~~ | ~~`RenderFlex overflowed by 1.8 px on the right`~~ | **FIXED 2026-05-23 (entry #12).** Earlier attempts (entry #9 — convert `sampleControls` first Row to a Wrap) failed because the overflow was deeper in the bridged `CupertinoSwitch` / `CupertinoSlider` width measurement. Successful approach: in `section15`'s comparison row layout `[SizedBox(88) label + Expanded light-preview + SizedBox(8) + Expanded dark-preview]`, shrink the label SizedBox from 88 to 70. The recovered 18 px is handed to the two preview Expandeds, which is enough for the bridged controls' intrinsic-width rounding to fit without overflowing. The label Text is wrapped in `Expanded(... maxLines: 2, overflow: ellipsis)` so any narrowing on the longest label `'Active Blue'` (11 chars) wraps to 2 lines instead of overflowing the narrower SizedBox. `fwErr 1→0` on both projects. **U23 is now empty** — all 7 originally deferred scripts are fixed; 5 of the 6 U15-family small-pixel overflows turned out to be script-side fixable after deeper bisection. |
@@ -5945,7 +5947,7 @@ infinite-height issue is identical to the
 ### Affected scripts (cross-referenced from H-5 follow-up entries #6 + #8)
 
 | Script | Suite | Status |
-|--------|-------|--------|
+| --- | --- | --- |
 | ~~`painting/textstyle_test.dart`~~ | ~~essential~~ | ~~U23~~ → **FIXED entry #9** (script-side alpha clamp) |
 | ~~`material/dialog_themes_test.dart`~~ | ~~important~~ | ~~U23 (U15 family)~~ → **FIXED entry #11** (Expanded label in _simpleDialogOption Row) |
 | ~~`cupertino/cupertino_themes_batch3_test.dart`~~ | ~~important~~ | ~~U23 (U15 family)~~ → **FIXED entry #12** (shrink label SizedBox 88→70 in section15) |
@@ -6057,7 +6059,7 @@ underlying U24 limitation.
 ### Affected scripts
 
 | Script | Host suites | Notes |
-|--------|-------------|-------|
+| --- | --- | --- |
 | `retest/dart_ui/system_color_palette_test.dart` | `generator_interpreter_retest_test` (1/1) | Skipped on every desktop platform via the workaround above. The original `dart_ui/system_color_palette_test.dart` continues to run unchanged. |
 
 ---
@@ -6133,7 +6135,7 @@ in `tom_d4rt_flutter_test/test/secondary_classes_test.dart` group
 `widgets/ individual`. Three consecutive cold-start runs (each
 `flutter test` invocation kills + restarts the test app):
 
-```
+```text
 [METRIC] sourceChars=42551 clearMs=2011 httpMs=30027 totalMs=32045 status=error httpStatus=400  (Build timed out after 30 seconds)
 [METRIC] sourceChars=42551 clearMs=2012 httpMs=50005 totalMs=52040 status=transport_error      (server-side 30s removed; HTTP 50s caller cap fires instead)
 [METRIC] sourceChars=42551 clearMs=2013 httpMs=50003 totalMs=52028 status=transport_error      (same as above, deterministic)
@@ -6142,14 +6144,14 @@ in `tom_d4rt_flutter_test/test/secondary_classes_test.dart` group
 Compare to the warm follow-up (test app already running from a previous
 `flutter test` invocation that completed `setUpAll`):
 
-```
+```text
 [METRIC] sourceChars=42551 clearMs=37 httpMs=1655 totalMs=1699 status=success frameworkErrors=0
 ```
 
 The same script in `tom_d4rt_flutter_ast` (which loads a 479 KB AST
 bundle and skips parsing) completes in ~1.4 s on cold start:
 
-```
+```text
 [METRIC] sourceBytes=42579 sourceChars=42551 bundleJsonBytes=479097 clearMs=19 readMs=2 bundleMs=166 httpMs=1353 totalMs=1542 status=success frameworkErrors=0
 ```
 
@@ -6220,7 +6222,7 @@ are the scripts whose source-based cold-start exceeds the 25 s default;
 each was triaged with a serial isolated re-run):
 
 | Script | Suite | Cold httpMs | Warm httpMs | Resolution |
-|--------|-------|-------------:|-------------:|------------|
+| --- | --- | ---: | ---: | --- |
 | `widgets/always_scrollable_scroll_physics_test.dart` | secondary | 50000+ (hang) | 1655 | **U25 (this entry)** — source-cold exceeds 50 s; ast variant fixed via caller-side timeout raise. |
 | `widgets/inherited_widget_test.dart` (E5) | secondary + gii | 30095 (server cap) | 5537 (ast) / 1.3 s (test warm) | **U25 (this entry)** — 2535-line / 88 KB / 1.3 MB bundle; ast variant cold-build itself exceeds the 30 s server-side cap (not just source-cold). Both variants affected. Caller-side bump 25 s → 50 s does **not** help: server fires at 30 s before the caller cap. |
 | `services/hybrid_android_view_controller_test.dart` | secondary | ~25000 | 1586 | **E2 fix** — caller-side 50 s timeout sufficient (cold-start contention was 25 s, not 30 s+). |
@@ -6286,7 +6288,6 @@ falls in the 30 s–50 s gap. Tracked outside this entry.
 
 ### Original investigation (pre-fix, retained for reference)
 
-
 **Category.** Cross-runner interpreter divergence on a constructor
 boundary that accepts a `RouterDelegate<Object>?`. The analyzer-free
 `tom_d4rt_ast` runner — used by `tom_d4rt_flutter_ast` — accepts a
@@ -6328,7 +6329,7 @@ calls as the ast variant), the `routeInformationParser` side
 **What we confirmed identical between the two runners.**
 
 | Concern | tom_d4rt | tom_d4rt_ast |
-|---|---|---|
+| --- | --- | --- |
 | Proxy class source | `D4rtRouterDelegate<Object>` extends `RouterDelegate<Object>` with the same method overrides | `D4rtRouterDelegate<Object>` extends `RouterDelegate<Object>` with the same method overrides |
 | `D4.registerInterfaceProxy('RouterDelegate', factory)` registration site in generated `flutter_proxies.b.dart` | present, identical signature | present, identical signature |
 | `D4.extractBridgedArg<T>(...)` resolution path | falls through to `tryCreateInterfaceProxyWithVisitor<T>` for `InterpretedInstance` | falls through to `tryCreateInterfaceProxyWithVisitor<T>` for `InterpretedInstance` |
@@ -6394,7 +6395,7 @@ side deferred to this U26.
 **Affected scripts.**
 
 | Script | Runner | Status | Note |
-|--------|--------|--------|------|
+| --- | --- | --- | --- |
 | `material/materialapp_test.dart` | tom_d4rt_flutter_ast | passes | `MaterialApp.router(routerDelegate: _SimpleRouterDelegate())` accepted. |
 | `material/materialapp_test.dart` | tom_d4rt_flutter_test | **fails** | `MaterialApp.router(routerDelegate: _SimpleRouterDelegate())` rejected at constructor adapter — proxy walk not reached. |
 
@@ -6463,7 +6464,7 @@ final ro = (ctx != null && ctx.mounted) ? ctx.findRenderObject() : null;
 
 …which fails at runtime with
 
-```
+```text
 Runtime Error: Native error during bridged method call 'findRenderObject'
   on SingleChildRenderObjectElement: Cannot get renderObject of inactive element.
 ```
@@ -6887,7 +6888,7 @@ cluster E) extended the U28 evidence base. Captured in the
 **Serial-sweep wedge rate (flutter_ast, no parallel pressure):**
 
 | Suite | Tests | Wedges (`transport_error`) | `clear_failed` | Median inter-wedge gap |
-|---|---:|---:|---:|---:|
+| --- | ---: | ---: | ---: | ---: |
 | `essential_classes_test` | 108 | 0 | 0 | n/a |
 | `secondary_classes_test` | 656 | 22 | 16 | 18 tests |
 | `hardly_relevant_classes_1_test` | 192 | ~5 | ~7 | ~28 tests |
@@ -6931,7 +6932,7 @@ Result on `secondary_classes_test` serial rerun (aborted at +240
 -40, ≈ 36 % of suite):
 
 | Metric | Baseline serial | Proactive-recycle serial |
-|---|---:|---:|
+| --- | ---: | ---: |
 | Wedge rate at same progress point | 6/240 ≈ 2.5 % | 14/240 ≈ 5.8 % |
 | First wedge position | test 37 | test 13 |
 | Median inter-wedge gap | 18 | 15 |
@@ -7061,8 +7062,8 @@ via its runner forward) now call it unconditionally, so an embedder's
 build's framework objects. Candidate #2 (the D4 generator static
 *registration* caches) is deliberately **left intact** — those are
 populated once at bridge finalization and must persist across builds;
-clearing them would break every bridge on the next cycle. Candidates
-#3 (Flutter framework state) and #4 (bridge-registered globals) remain
+clearing them would break every bridge on the next cycle.
+Candidates #3 (Flutter framework state) and #4 (bridge-registered globals) remain
 out of scope (the former is the embedder app's teardown responsibility,
 the latter is intended-persistent). Regression coverage:
 `tom_d4rt_ast/test/runtime/native_accumulator_reset_test.dart` and
@@ -7128,7 +7129,7 @@ to re-add it temporarily:
 (the highest-density transport_clear_wedge file from the 2206
 sweep — 32 errors AST / 33 errors TEST):**
 
-```
+```text
 AST (tom_d4rt_flutter_ast, port 14255, 12 dumps captured):
   clearCount=1..18  →  expandoAddCount=0
                        interfaceProxies=44 (flat)
@@ -7322,7 +7323,7 @@ final ImageProvider _glyphImage = MemoryImage(_png1x1White);
 then references `_glyphImage` in ~18 `ImageIcon(_glyphImage, …)` call
 sites. Every render of the demo emits
 
-```
+```text
 Exception: Codec failed to produce an image, possibly due to invalid image data.
 ```
 
@@ -7563,7 +7564,7 @@ aggressive UI interaction testing."
 
 The captured framework error is:
 
-```
+```text
 'package:flutter/src/widgets/framework.dart': Failed assertion: line 6417 pos 14: '() {
   // check that it really is our descendant
   Element? ancestor = dependent._parent;
@@ -7678,7 +7679,7 @@ protocol is possible.
 (either AST or TEST) fails immediately after the `[D4rtApp][clean]
 [build] clearCount=1 …` line with:
 
-```
+```text
 Captured app STDERR tail:
   Failed to foreground app; open returned 1
 
@@ -8136,8 +8137,8 @@ than script-correlated.
   reachable via script-side changes.
 - 2026-05-23: **Update U23 (entry #10)** — Two more scripts moved
   from U23-deferred to FIXED:
-  - `painting/box_painter_test.dart` — `_galleryCard` title `Row(Icon
-    + SizedBox + Text(title))` overflowed the inner card width when the
+  - `painting/box_painter_test.dart` — `_galleryCard` title
+    `Row(Icon + SizedBox + Text(title))` overflowed the inner card width when the
     longest title (`'FlutterLogoDecoration'`) rendered. Fix: wrap the
     title `Text` in `Expanded` with maxLines+ellipsis. `fwErr 1→0`.
   - `rendering/render_exclude_semantics_test.dart` — `Row(crossAxisAlignment.stretch)`
@@ -8196,8 +8197,9 @@ than script-correlated.
   the 2026-05-22 pass analysis.
 - 2026-05-20: **Add U20** — `Table(border: TableBorder.all(...))`
   triggers a Flutter framework assertion in
-  `table_border.dart` line 289 (`'rows.isEmpty || (rows.first
-  >= 0.0 && rows.last <= rect.height)'`) regardless of row
+  `table_border.dart` line 289
+  (`'rows.isEmpty || (rows.first >= 0.0 && rows.last <= rect.height)'`)
+  regardless of row
   count, column widths, or row decoration. Mathematically the
   assertion's invariant is satisfied by construction of
   `RenderTable._rowTops` (monotonically non-decreasing because

@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.276.1
+
+### Changed — doc comments name only what exists (02_flutterm7)
+
+Doc comments that bracketed names no code declares (`buildkit :check --rule
+dartdoc.vanished-names`) now name current members or use backticks:
+`BoundExtensionCallable`'s description, `D4.registerTypeCoercion`'s
+parameters (`sourceType`, `targetType`), and the `visitNode` note on `visitNamedArgument`.
+
+Comment and documentation only; no behaviour changes.
+
+Name resolution: no
+
 ## 0.276.0
 
 ### Fixed — a collection literal in a const context is const (constdecl1)
@@ -560,6 +573,7 @@ type, as Dart's run-time check does. `(<String>[] as dynamic).add(1)` throws
 `type 'int' is not a subtype of type 'String' of 'value'` (a `TypeError`).
 
 This covers:
+
 - the List, Set and Map writing members: `add`, `addAll`, `insert`,
   `insertAll`, `setAll`, `setRange`, `fillRange`, `replaceRange`, `[]=`,
   `putIfAbsent`, `update`, `updateAll`, `addEntries`;
@@ -569,6 +583,7 @@ A written collection passed as the argument of `addAll` is checked by its
 type argument, as in Dart (`<Object>['s']` is not an `Iterable<String>`).
 
 Where it differs from Dart:
+
 - an `int` into a `double` collection is widened;
 - an argument Dart refuses for its static type is refused for the element it
   would store;
@@ -584,6 +599,7 @@ Name resolution: no.
 `Box<int>().runtimeType` printed `Box`; it now prints `Box<int>`, as in Dart.
 It is equal to another instance's of the same class with the same arguments
 only:
+
 - `Box<int>` against `Box<String>` is unequal;
 - `Box<int>().runtimeType == Box` is false, since `Box` denotes `Box<dynamic>`.
 
@@ -1938,6 +1954,7 @@ N is the SDK's own positional count, read through `dart:mirrors` by
 happens to read, so a member with an optional positional parameter keeps
 accepting it. Two adapters turned out to ignore such a parameter, and now
 honour it:
+
 - `num.parse`'s `onError` is called with the input when the input does not
   parse.
 - `Uri.parseIPv4Address` forwards `start` and `end`.
@@ -2791,10 +2808,10 @@ F-SCD133-4 in both Flutter twins answers that over a registry rather than an
 example: it ablates `getRuntimeType`'s enum branch and asks what the class path
 alone returns for every bridged enum the live Flutter environment holds.
 
-| line   | enums | mistyped, published | mistyped, narrowed |
-| ------ | ----: | ------------------: | -----------------: |
-| AST    |   213 |                 104 |                  0 |
-| source |   151 |                  82 |                  0 |
+| line | enums | mistyped, published | mistyped, narrowed |
+| --- | ---: | ---: | ---: |
+| AST | 213 | 104 | 0 |
+| source | 151 | 82 | 0 |
 
 Every one of the 213 and 151 now throws. The comment beside the fallthrough
 claimed a throw is "more honest than returning a wrong bridge"; this is that
@@ -3382,11 +3399,11 @@ and the one-to-one mapping this check relies on does not hold".
 
 Nobody had counted. Counted now, over 279 claims:
 
-| section        | claims | resolved one-to-one |
-| -------------- | -----: | ------------------: |
-| methods        |    145 |                 145 |
-| constructors   |     71 |                  70 |
-| staticMethods  |     63 |                  63 |
+| section | claims | resolved one-to-one |
+| --- | ---: | ---: |
+| methods | 145 | 145 |
+| constructors | 71 | 70 |
+| staticMethods | 63 | 63 |
 
 The hypothesis was wrong by 278 to 1 — the single exception is `BytesBuilder`'s
 unnamed constructor, a factory on an abstract class mirrors does not expose.
@@ -3476,14 +3493,14 @@ operation, and they were implemented twice — an eleven-name ladder in
 with a permissive `default`. Measured before the merge they disagreed on eight
 inputs, and each knew something the other did not:
 
-| input             | expression  | pattern | Dart   |
-| ----------------- | ----------- | ------- | ------ |
-| `'s' as int`      | throws      | MISS    | throws |
-| `1 as double`     | 1.0         | MISS    | 1.0    |
-| `1 as Null`       | throws      | HIT     | throws |
-| `'s' as I` (=int) | throws      | HIT     | throws |
-| `'s' as Map`      | RETURNS 's' | miss    | throws |
-| `'s' as Set`      | RETURNS 's' | miss    | throws |
+| input | expression | pattern | Dart |
+| --- | --- | --- | --- |
+| `'s' as int` | throws | MISS | throws |
+| `1 as double` | 1.0 | MISS | 1.0 |
+| `1 as Null` | throws | HIT | throws |
+| `'s' as I` (=int) | throws | HIT | throws |
+| `'s' as Map` | RETURNS 's' | miss | throws |
+| `'s' as Set` | RETURNS 's' | miss | throws |
 
 The pattern lacked `Null`, alias resolution (SCD100) and the `int`→`double`
 promotion (GEN-094); the expression lacked `Map` and `Set` entirely, so a
@@ -3515,12 +3532,12 @@ Name resolution: no.
 The fourth and last site that asks "does this value fit this written type", and
 the widest: every typed local in every script passes through it.
 
-| site                   | closed by  |
-| ---------------------- | ---------- |
-| parameter binding      | SCC29      |
-| typed patterns         | SCC18      |
-| for-each loop variable | SCD63      |
-| **typed local**        | **SCE103** |
+| site | closed by |
+| --- | --- |
+| parameter binding | SCC29 |
+| typed patterns | SCC18 |
+| for-each loop variable | SCD63 |
+| **typed local** | **SCE103** |
 
 `int x = 'two';` bound the String. So did every later `x = 'two';`, and so did
 `for (x in ['two'])` — the for-each IDENTIFIER form, which SCD63 pinned as a
@@ -3572,12 +3589,12 @@ null)` — so the FUNCTION ended there. Not the loop. Every statement after it
 was skipped and the declared return value never happened. Measured in an
 `async` function:
 
-| loop                                | returned | expected |
-| ----------------------------------- | -------- | -------- |
-| `for (final x in [1, 2]) {}`        | null     | `'ran'`  |
-| `for (var i = 0; i < 2; i++) {}`    | **true** | `'ran'`  |
-| `await for (final x in s) {}`       | **true** | `'ran'`  |
-| `while (i++ < 2) {}`                | null     | `'ran'`  |
+| loop | returned | expected |
+| --- | --- | --- |
+| `for (final x in [1, 2]) {}` | null | `'ran'` |
+| `for (var i = 0; i < 2; i++) {}` | **true** | `'ran'` |
+| `await for (final x in s) {}` | **true** | `'ran'` |
+| `while (i++ < 2) {}` | null | `'ran'` |
 
 Three different wrong answers from one cause: the value is whatever
 `lastResult` held, which is null after a for-in and the CONDITION after the two
@@ -3613,13 +3630,13 @@ declared-type check and `on` clauses. `_checkValueMatchesType` answers the
 ELEMENT and KEY/VALUE types of a generic collection, and it answered five
 questions differently:
 
-| question                                       | `x is T` | `[x] is List<T>` |
-| ---------------------------------------------- | -------- | ---------------- |
-| null against `Null`                            | true     | FALSE            |
-| null against `dynamic`                         | true     | FALSE            |
-| a class against `Type`                         | true     | FALSE            |
-| a NATIVE bridged value against its own class   | true     | FALSE            |
-| a WRAPPED bridged value against `List`         | true     | FALSE            |
+| question | `x is T` | `[x] is List<T>` |
+| --- | --- | --- |
+| null against `Null` | true | FALSE |
+| null against `dynamic` | true | FALSE |
+| a class against `Type` | true | FALSE |
+| a NATIVE bridged value against its own class | true | FALSE |
+| a WRAPPED bridged value against `List` | true | FALSE |
 
 `Null`, `dynamic` and `Type` had no arm at all — `dynamic` shared `Object`'s
 "non-null", which is wrong for exactly the value `dynamic` exists to accept.
@@ -3741,7 +3758,7 @@ the audit simply could not see them. They are now bridged, and the count is
 back to 0.
 
 | class | members |
-| ----- | ------- |
+| --- | --- |
 | `HttpHeaders` | the 45 remaining static header-name constants |
 | `RawSocketOption` | `levelIPv4`, `levelIPv6`, `IPv4MulticastInterface`, `IPv6MulticastInterface` |
 | `ConnectionTask` | `fromSocket` |

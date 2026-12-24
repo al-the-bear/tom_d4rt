@@ -42,6 +42,7 @@ import 'bridge_generator.dart'
         ParameterInfo,
         mapPrivateSdkLibrary,
         normalizeLibraryIdentifier;
+import 'deprecation_version.dart';
 import 'generation_timings.dart';
 import 'source_package.dart';
 import 'type_rendering.dart' as shared_type_rendering;
@@ -59,6 +60,10 @@ class ElementModeExtractor {
   /// API a script still needs) without flipping the whole library's policy on.
   /// Empty by default ⇒ fully inert (no symbols opted in).
   final Set<String> deprecatedAllowlist;
+
+  /// 02_flutterm4: leave out declarations deprecated before this version
+  /// (`BridgeConfig.omitDeprecatedBefore`); null leaves out nothing.
+  final DeprecationVersion? omitDeprecatedBefore;
 
   /// When true, declared class members are emitted in
   /// source order (sorted by `firstFragment.nameOffset`) before inherited
@@ -100,6 +105,7 @@ class ElementModeExtractor {
     this.skipPrivate = true,
     this.generateDeprecatedElements = false,
     this.deprecatedAllowlist = const {},
+    this.omitDeprecatedBefore,
     this.sortDeclaredMembersBySourceOrder = false,
   });
 
@@ -210,7 +216,56 @@ class ElementModeExtractor {
   /// Matches `_hasInternalAnnotation` for AnnotatedNode (AST). Same predicate,
   /// but applied to an element.
   bool _isInternalOrSkippable(Element element) =>
-      _hasInternalElementAnnotation(element);
+      _hasInternalElementAnnotation(element) ||
+      _isDeprecatedBeforeCutoff(element);
+
+  /// 02_flutterm4: whether [element] is deprecated after a version before
+  /// [omitDeprecatedBefore], read from its `@Deprecated` message ("... This
+  /// feature was deprecated after v3.8.0-12.0.pre."). A deprecation naming no
+  /// version is not.
+  ///
+  /// A getter and a setter of one property go together: Flutter annotates
+  /// only the getter of `RenderIgnorePointer.ignoringSemantics`, and 3.50
+  /// removed the setter with it.
+  bool _isDeprecatedBeforeCutoff(Element element) {
+    if (omitDeprecatedBefore == null) return false;
+    if (_annotatedBeforeCutoff(element)) return true;
+    final paired = switch (element) {
+      SetterElement() => element.correspondingGetter,
+      GetterElement() => element.correspondingSetter,
+      _ => null,
+    };
+    return paired != null && _annotatedBeforeCutoff(paired);
+  }
+
+  /// Whether [element]'s own `@Deprecated` names a version before
+  /// [omitDeprecatedBefore].
+  bool _annotatedBeforeCutoff(Element element) {
+    final cutoff = omitDeprecatedBefore!;
+    for (final annotation in element.metadata.annotations) {
+      if (!annotation.isDeprecated) continue;
+      final message = annotation
+          .computeConstantValue()
+          ?.getField('message')
+          ?.toStringValue();
+      final version = DeprecationVersion.fromMessage(message);
+      if (version != null && version.isBefore(cutoff)) return true;
+    }
+    return false;
+  }
+
+  /// [params] without the optional named parameters deprecated before
+  /// [omitDeprecatedBefore]. A positional or required parameter is kept:
+  /// leaving it out would shift the others or make the call impossible.
+  List<FormalParameterElement> _keptParameters(
+    List<FormalParameterElement> params,
+  ) {
+    if (omitDeprecatedBefore == null) return params;
+    return [
+      for (final p in params)
+        if (!(p.isNamed && !p.isRequired && _isDeprecatedBeforeCutoff(p))) p,
+    ];
+  }
 
   // ---------------------------------------------------------------------------
   // Type collection
@@ -446,7 +501,7 @@ class ElementModeExtractor {
     List<FormalParameterElement> params,
   ) {
     final result = <ParameterInfo>[];
-    for (final p in params) {
+    for (final p in _keptParameters(params)) {
       final typeInfo = _collectTypeInfo(p.type);
       result.add(
         ParameterInfo(
@@ -648,7 +703,7 @@ class ElementModeExtractor {
   }
 
   EnumMethodDetail _collectEnumMethodDetail(MethodElement method) {
-    final params = method.formalParameters.map((p) {
+    final params = _keptParameters(method.formalParameters).map((p) {
       final paramTypeImportUris = <String>{};
       final paramTypeToUri = <String, String>{};
       _collectInfoFromDartType(p.type, paramTypeImportUris, paramTypeToUri);
@@ -1255,7 +1310,7 @@ class ElementModeExtractor {
         final gname = getter.name;
         if (gname == null) continue;
         if (gname.startsWith('_')) continue;
-        if (_hasInternalElementAnnotation(getter)) continue;
+        if (_isInternalOrSkippable(getter)) continue;
 
         final qualified = 'get:$gname';
         if (processedNames.contains(qualified)) {
@@ -1293,7 +1348,7 @@ class ElementModeExtractor {
         final sname = setter.name;
         if (sname == null) continue;
         if (sname.startsWith('_')) continue;
-        if (_hasInternalElementAnnotation(setter)) continue;
+        if (_isInternalOrSkippable(setter)) continue;
 
         final qualified = 'set:$sname';
         if (processedNames.contains(qualified)) {
@@ -1327,7 +1382,7 @@ class ElementModeExtractor {
         if (method.isStatic) continue;
         final mname = method.name;
         if (mname == null || mname.startsWith('_')) continue;
-        if (_hasInternalElementAnnotation(method)) continue;
+        if (_isInternalOrSkippable(method)) continue;
 
         MethodElement effectiveMethod = method;
         Map<String, DartType>? effectiveSubstitution = typeSubstitution;
@@ -1372,7 +1427,7 @@ class ElementModeExtractor {
         if (!method.isOperator) continue;
         final mname = method.name;
         if (mname == null || mname.startsWith('_')) continue;
-        if (_hasInternalElementAnnotation(method)) continue;
+        if (_isInternalOrSkippable(method)) continue;
 
         if (processedNames.contains(mname)) continue;
 
@@ -1551,7 +1606,7 @@ class ElementModeExtractor {
     final typeToUri = <String, String>{};
     _collectInfoFromDartType(rawReturnType, typeImportUris, typeToUri);
 
-    final parameters = method.formalParameters.map((p) {
+    final parameters = _keptParameters(method.formalParameters).map((p) {
       final paramTypeImportUris = <String>{};
       final paramTypeToUri = <String, String>{};
       _collectInfoFromDartType(p.type, paramTypeImportUris, paramTypeToUri);
@@ -1611,7 +1666,7 @@ class ElementModeExtractor {
     final rawReturnType = method.returnType;
     final typeInfo = _collectTypeInfo(rawReturnType);
 
-    final parameters = method.formalParameters.map((p) {
+    final parameters = _keptParameters(method.formalParameters).map((p) {
       final paramTypeImportUris = <String>{};
       final paramTypeToUri = <String, String>{};
       _collectInfoFromDartType(p.type, paramTypeImportUris, paramTypeToUri);
@@ -1697,6 +1752,7 @@ class ElementExtractionCache {
     required bool skipPrivate,
     required bool generateDeprecatedElements,
     required Set<String> deprecatedAllowlist,
+    DeprecationVersion? omitDeprecatedBefore,
     required void Function(ElementModeExtractor extractor, LibraryElement library)
     run,
   }) {
@@ -1705,6 +1761,7 @@ class ElementExtractionCache {
       skipPrivate,
       generateDeprecatedElements,
       (deprecatedAllowlist.toList()..sort()).join(','),
+      omitDeprecatedBefore?.toString() ?? '',
     ].join('\u0000');
     final cached = _extractions[key];
     if (cached != null) {
@@ -1716,6 +1773,7 @@ class ElementExtractionCache {
       skipPrivate: skipPrivate,
       generateDeprecatedElements: generateDeprecatedElements,
       deprecatedAllowlist: deprecatedAllowlist,
+      omitDeprecatedBefore: omitDeprecatedBefore,
     );
     run(extractor, library);
     return _extractions[key] = extractor;
