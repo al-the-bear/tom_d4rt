@@ -613,18 +613,18 @@ packages:
     dependency: transitive
     description:
       name: tom_d4rt
-      sha256: f2bfea276c52af1ce25e7d43a25425518ed9fe93ceaca1416b956f8a92049c48
+      sha256: "422f2ab20f7812824afeb9ba822f6f65c675e51807126033012f2cdd9696efe1"
       url: "https://pub.dev"
     source: hosted
-    version: "1.295.0"
+    version: "1.295.1"
   tom_d4rt_ast:
     dependency: "direct main"
     description:
       name: tom_d4rt_ast
-      sha256: a2bfa683b6ef102bafffb22e189e13181e3e9e955dd266739e418bfe670cbd28
+      sha256: "6c7716fd7d1e5baa2f1bb3d44662482d73a7fab668d16b376a0972b573b70a53"
       url: "https://pub.dev"
     source: hosted
-    version: "0.276.0"
+    version: "0.276.1"
   tom_d4rt_exec:
     dependency: "direct main"
     description:
