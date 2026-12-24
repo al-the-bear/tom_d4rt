@@ -1,6 +1,6 @@
 // D4rt Bridge - Generated file, do not edit
 // Sources: 46 files
-// Generated: 2026-12-22T20:46:36.564427 by tom_d4rt_generator 1.81.0
+// Generated: 2026-12-24T07:59:51.493130 by tom_d4rt_generator 1.81.0
 
 // ignore_for_file: unused_import, deprecated_member_use, prefer_function_declarations_over_variables, implementation_imports, sort_child_properties_last, non_constant_identifier_names, avoid_function_literals_in_foreach_calls, invalid_use_of_protected_member, unnecessary_non_null_assertion, invalid_use_of_visible_for_testing_member, unnecessary_cast, unused_local_variable, no_leading_underscores_for_local_identifiers, prefer_is_empty, unnecessary_question_mark, unreachable_switch_case, unintended_html_in_doc_comment, empty_constructor_bodies, prefer_const_constructors_in_immutables, prefer_final_fields, unused_field, must_call_super, no_logic_in_create_state, use_key_in_widget_constructors, annotate_overrides, non_const_argument_for_const_parameter, unnecessary_import
 // ignore_for_file: type=lint, strict_raw_type, inference_failure_on_instance_creation, inference_failure_on_function_invocation
@@ -600,7 +600,6 @@ class FlutterPaintingBridge {
       'ImageChunkListener',
       'InlineSpanVisitor',
       'MessageHandler',
-      'PlatformMessageResponseCallback',
       'KeyEventCallback',
       'RespondPointerEventCallback',
       'PointerRoute',
@@ -701,7 +700,6 @@ class FlutterPaintingBridge {
       'ImageChunkListener': (required: 1, max: 1),
       'InlineSpanVisitor': (required: 1, max: 1),
       'MessageHandler': (required: 1, max: 1),
-      'PlatformMessageResponseCallback': (required: 1, max: 1),
       'KeyEventCallback': (required: 1, max: 1),
       'RespondPointerEventCallback': (required: 0, max: 0),
       'PointerRoute': (required: 1, max: 1),
@@ -2228,7 +2226,6 @@ BridgedClass _createPaintingBindingBridge() {
     getters: {
       'imageCache': (visitor, target) => D4.validateTarget<$flutter_13.PaintingBinding>(target, 'PaintingBinding').imageCache,
       'systemFonts': (visitor, target) => D4.validateTarget<$flutter_13.PaintingBinding>(target, 'PaintingBinding').systemFonts,
-      'window': (visitor, target) => D4.validateTarget<$flutter_13.PaintingBinding>(target, 'PaintingBinding').window,
       'platformDispatcher': (visitor, target) => D4.validateTarget<$flutter_13.PaintingBinding>(target, 'PaintingBinding').platformDispatcher,
       'locked': (visitor, target) => D4.validateTarget<$flutter_13.PaintingBinding>(target, 'PaintingBinding').locked,
       'keyboard': (visitor, target) => D4.validateTarget<$flutter_13.PaintingBinding>(target, 'PaintingBinding').keyboard,
@@ -2262,15 +2259,6 @@ BridgedClass _createPaintingBindingBridge() {
       'createImageCache': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_13.PaintingBinding>(target, 'PaintingBinding');
         return t.createImageCache();
-      },
-      'instantiateImageCodecFromBuffer': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_13.PaintingBinding>(target, 'PaintingBinding');
-        D4.requireMinArgs(positional, 1, 'instantiateImageCodecFromBuffer');
-        final buffer = D4.getRequiredArg<ImmutableBuffer>(positional, 0, 'buffer', 'instantiateImageCodecFromBuffer');
-        final cacheWidth = D4.getOptionalNamedArg<int?>(named, 'cacheWidth');
-        final cacheHeight = D4.getOptionalNamedArg<int?>(named, 'cacheHeight');
-        final allowUpscaling = D4.getNamedArgWithDefault<bool>(named, 'allowUpscaling', false);
-        return t.instantiateImageCodecFromBuffer(buffer, cacheWidth: cacheWidth, cacheHeight: cacheHeight, allowUpscaling: allowUpscaling);
       },
       'instantiateImageCodecWithSize': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_13.PaintingBinding>(target, 'PaintingBinding');
@@ -2626,7 +2614,6 @@ BridgedClass _createPaintingBindingBridge() {
     methodSignatures: {
       'initInstances': 'void initInstances()',
       'createImageCache': 'ImageCache createImageCache()',
-      'instantiateImageCodecFromBuffer': 'Future<Codec> instantiateImageCodecFromBuffer(ImmutableBuffer buffer, {int? cacheWidth, int? cacheHeight, bool allowUpscaling = false})',
       'instantiateImageCodecWithSize': 'Future<Codec> instantiateImageCodecWithSize(ImmutableBuffer buffer, {TargetImageSizeCallback? getTargetSize})',
       'evict': 'void evict(String asset)',
       'handleMemoryPressure': 'void handleMemoryPressure()',
@@ -2680,7 +2667,6 @@ BridgedClass _createPaintingBindingBridge() {
     getterSignatures: {
       'imageCache': 'ImageCache get imageCache',
       'systemFonts': 'Listenable get systemFonts',
-      'window': 'SingletonFlutterWindow get window',
       'platformDispatcher': 'PlatformDispatcher get platformDispatcher',
       'locked': 'bool get locked',
       'keyboard': 'HardwareKeyboard get keyboard',
@@ -6264,12 +6250,6 @@ BridgedClass _createEdgeInsetsBridge() {
         final devicePixelRatio = D4.getRequiredArg<double>(positional, 1, 'devicePixelRatio', 'EdgeInsets');
         return $flutter_27.EdgeInsets.fromViewPadding(padding, devicePixelRatio);
       },
-      'fromWindowPadding': (visitor, positional, named) {
-        D4.requireMinArgs(positional, 2, 'EdgeInsets');
-        final padding = D4.getRequiredArg<ViewPadding>(positional, 0, 'padding', 'EdgeInsets');
-        final devicePixelRatio = D4.getRequiredArg<double>(positional, 1, 'devicePixelRatio', 'EdgeInsets');
-        return $flutter_27.EdgeInsets.fromWindowPadding(padding, devicePixelRatio);
-      },
     },
     getters: {
       'isNonNegative': (visitor, target) => D4.validateTarget<$flutter_27.EdgeInsets>(target, 'EdgeInsets').isNonNegative,
@@ -6429,7 +6409,6 @@ BridgedClass _createEdgeInsetsBridge() {
       'only': 'const EdgeInsets.only({double left = 0.0, double top = 0.0, double right = 0.0, double bottom = 0.0})',
       'symmetric': 'const EdgeInsets.symmetric({double vertical = 0.0, double horizontal = 0.0})',
       'fromViewPadding': 'EdgeInsets.fromViewPadding(ViewPadding padding, double devicePixelRatio)',
-      'fromWindowPadding': 'factory EdgeInsets.fromWindowPadding(ViewPadding padding, double devicePixelRatio)',
     },
     methodSignatures: {
       'along': 'double along(Axis axis)',
@@ -7799,16 +7778,6 @@ BridgedClass _createImageProviderBridge() {
         final configuration = D4.getRequiredArg<$flutter_34.ImageConfiguration>(positional, 0, 'configuration', 'obtainKey');
         return t.obtainKey(configuration);
       },
-      'loadBuffer': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_34.ImageProvider>(target, 'ImageProvider');
-        D4.requireMinArgs(positional, 2, 'loadBuffer');
-        final key = D4.getRequiredArg<Object>(positional, 0, 'key', 'loadBuffer');
-        if (positional.length <= 1) {
-          throw ArgumentError('loadBuffer: Missing required argument "decode" at position 1');
-        }
-        final decodeRaw = positional[1];
-        return t.loadBuffer(key, (ImmutableBuffer p0, {bool allowUpscaling = false, int? cacheHeight, int? cacheWidth}) { return Future.value(D4.callInterpreterCallback(visitor!, decodeRaw, [p0], {'allowUpscaling': allowUpscaling, 'cacheHeight': cacheHeight, 'cacheWidth': cacheWidth})).then((v) => v as Codec); });
-      },
       'loadImage': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_34.ImageProvider>(target, 'ImageProvider');
         D4.requireMinArgs(positional, 2, 'loadImage');
@@ -7831,7 +7800,6 @@ BridgedClass _createImageProviderBridge() {
       'resolveStreamForKey': 'void resolveStreamForKey(ImageConfiguration configuration, ImageStream stream, T key, ImageErrorListener handleError)',
       'evict': 'Future<bool> evict({ImageCache? cache, ImageConfiguration configuration = ImageConfiguration.empty})',
       'obtainKey': 'Future<T> obtainKey(ImageConfiguration configuration)',
-      'loadBuffer': 'ImageStreamCompleter loadBuffer(T key, DecoderBufferCallback decode)',
       'loadImage': 'ImageStreamCompleter loadImage(T key, ImageDecoderCallback decode)',
       'toString': 'String toString()',
     },
@@ -7946,16 +7914,6 @@ BridgedClass _createAssetBundleImageProviderBridge() {
         final configuration = D4.getRequiredArg<$flutter_34.ImageConfiguration>(positional, 0, 'configuration', 'obtainKey');
         return t.obtainKey(configuration);
       },
-      'loadBuffer': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_34.AssetBundleImageProvider>(target, 'AssetBundleImageProvider');
-        D4.requireMinArgs(positional, 2, 'loadBuffer');
-        final key = D4.getRequiredArg<$flutter_34.AssetBundleImageKey>(positional, 0, 'key', 'loadBuffer');
-        if (positional.length <= 1) {
-          throw ArgumentError('loadBuffer: Missing required argument "decode" at position 1');
-        }
-        final decodeRaw = positional[1];
-        return t.loadBuffer(key, (ImmutableBuffer p0, {bool allowUpscaling = false, int? cacheHeight, int? cacheWidth}) { return Future.value(D4.callInterpreterCallback(visitor!, decodeRaw, [p0], {'allowUpscaling': allowUpscaling, 'cacheHeight': cacheHeight, 'cacheWidth': cacheWidth})).then((v) => v as Codec); });
-      },
       'loadImage': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_34.AssetBundleImageProvider>(target, 'AssetBundleImageProvider');
         D4.requireMinArgs(positional, 2, 'loadImage');
@@ -7970,6 +7928,16 @@ BridgedClass _createAssetBundleImageProviderBridge() {
         final t = D4.validateTarget<$flutter_34.AssetBundleImageProvider>(target, 'AssetBundleImageProvider');
         return t.toString();
       },
+      'loadBuffer': (visitor, target, positional, named, typeArgs) {
+        final t = D4.validateTarget<$flutter_34.AssetBundleImageProvider>(target, 'AssetBundleImageProvider');
+        D4.requireMinArgs(positional, 2, 'loadBuffer');
+        final key = D4.getRequiredArg<$flutter_34.AssetBundleImageKey>(positional, 0, 'key', 'loadBuffer');
+        if (positional.length <= 1) {
+          throw ArgumentError('loadBuffer: Missing required argument "decode" at position 1');
+        }
+        final decodeRaw = positional[1];
+        return t.loadBuffer(key, (ImmutableBuffer p0, {bool allowUpscaling = false, int? cacheHeight, int? cacheWidth}) { return Future.value(D4.callInterpreterCallback(visitor!, decodeRaw, [p0], {'allowUpscaling': allowUpscaling, 'cacheHeight': cacheHeight, 'cacheWidth': cacheWidth})).then((v) => v as Codec); });
+      },
     },
     methodSignatures: {
       'resolve': 'ImageStream resolve(ImageConfiguration configuration)',
@@ -7978,9 +7946,9 @@ BridgedClass _createAssetBundleImageProviderBridge() {
       'resolveStreamForKey': 'void resolveStreamForKey(ImageConfiguration configuration, ImageStream stream, AssetBundleImageKey key, ImageErrorListener handleError)',
       'evict': 'Future<bool> evict({ImageCache? cache, ImageConfiguration configuration = ImageConfiguration.empty})',
       'obtainKey': 'Future<AssetBundleImageKey> obtainKey(ImageConfiguration configuration)',
-      'loadBuffer': 'ImageStreamCompleter loadBuffer(AssetBundleImageKey key, DecoderBufferCallback decode)',
       'loadImage': 'ImageStreamCompleter loadImage(AssetBundleImageKey key, ImageDecoderCallback decode)',
       'toString': 'String toString()',
+      'loadBuffer': 'ImageStreamCompleter loadBuffer(AssetBundleImageKey key, DecoderBufferCallback decode)',
     },
   );
 }
@@ -8087,16 +8055,6 @@ BridgedClass _createResizeImageBridge() {
         final configuration = D4.getRequiredArg<$flutter_34.ImageConfiguration>(positional, 0, 'configuration', 'obtainKey');
         return t.obtainKey(configuration);
       },
-      'loadBuffer': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_34.ResizeImage>(target, 'ResizeImage');
-        D4.requireMinArgs(positional, 2, 'loadBuffer');
-        final key = D4.getRequiredArg<$flutter_34.ResizeImageKey>(positional, 0, 'key', 'loadBuffer');
-        if (positional.length <= 1) {
-          throw ArgumentError('loadBuffer: Missing required argument "decode" at position 1');
-        }
-        final decodeRaw = positional[1];
-        return t.loadBuffer(key, (ImmutableBuffer p0, {bool allowUpscaling = false, int? cacheHeight, int? cacheWidth}) { return Future.value(D4.callInterpreterCallback(visitor!, decodeRaw, [p0], {'allowUpscaling': allowUpscaling, 'cacheHeight': cacheHeight, 'cacheWidth': cacheWidth})).then((v) => v as Codec); });
-      },
       'loadImage': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_34.ResizeImage>(target, 'ResizeImage');
         D4.requireMinArgs(positional, 2, 'loadImage');
@@ -8138,7 +8096,6 @@ BridgedClass _createResizeImageBridge() {
       'resolveStreamForKey': 'void resolveStreamForKey(ImageConfiguration configuration, ImageStream stream, ResizeImageKey key, ImageErrorListener handleError)',
       'evict': 'Future<bool> evict({ImageCache? cache, ImageConfiguration configuration = ImageConfiguration.empty})',
       'obtainKey': 'Future<ResizeImageKey> obtainKey(ImageConfiguration configuration)',
-      'loadBuffer': 'ImageStreamCompleter loadBuffer(ResizeImageKey key, DecoderBufferCallback decode)',
       'loadImage': 'ImageStreamCompleter loadImage(ResizeImageKey key, ImageDecoderCallback decode)',
       'toString': 'String toString()',
     },
@@ -8241,16 +8198,6 @@ BridgedClass _createNetworkImageBridge() {
         final configuration = D4.getRequiredArg<$flutter_34.ImageConfiguration>(positional, 0, 'configuration', 'obtainKey');
         return t.obtainKey(configuration);
       },
-      'loadBuffer': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_34.NetworkImage>(target, 'NetworkImage');
-        D4.requireMinArgs(positional, 2, 'loadBuffer');
-        final key = D4.getRequiredArg<$flutter_34.NetworkImage>(positional, 0, 'key', 'loadBuffer');
-        if (positional.length <= 1) {
-          throw ArgumentError('loadBuffer: Missing required argument "decode" at position 1');
-        }
-        final decodeRaw = positional[1];
-        return t.loadBuffer(key, (ImmutableBuffer p0, {bool allowUpscaling = false, int? cacheHeight, int? cacheWidth}) { return Future.value(D4.callInterpreterCallback(visitor!, decodeRaw, [p0], {'allowUpscaling': allowUpscaling, 'cacheHeight': cacheHeight, 'cacheWidth': cacheWidth})).then((v) => v as Codec); });
-      },
       'loadImage': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_34.NetworkImage>(target, 'NetworkImage');
         D4.requireMinArgs(positional, 2, 'loadImage');
@@ -8265,6 +8212,16 @@ BridgedClass _createNetworkImageBridge() {
         final t = D4.validateTarget<$flutter_34.NetworkImage>(target, 'NetworkImage');
         return t.toString();
       },
+      'loadBuffer': (visitor, target, positional, named, typeArgs) {
+        final t = D4.validateTarget<$flutter_34.NetworkImage>(target, 'NetworkImage');
+        D4.requireMinArgs(positional, 2, 'loadBuffer');
+        final key = D4.getRequiredArg<$flutter_34.NetworkImage>(positional, 0, 'key', 'loadBuffer');
+        if (positional.length <= 1) {
+          throw ArgumentError('loadBuffer: Missing required argument "decode" at position 1');
+        }
+        final decodeRaw = positional[1];
+        return t.loadBuffer(key, (ImmutableBuffer p0, {bool allowUpscaling = false, int? cacheHeight, int? cacheWidth}) { return Future.value(D4.callInterpreterCallback(visitor!, decodeRaw, [p0], {'allowUpscaling': allowUpscaling, 'cacheHeight': cacheHeight, 'cacheWidth': cacheWidth})).then((v) => v as Codec); });
+      },
     },
     constructorSignatures: {
       '': 'const factory NetworkImage(String url, {double scale, Map<String, String>? headers, WebHtmlElementStrategy webHtmlElementStrategy})',
@@ -8276,9 +8233,9 @@ BridgedClass _createNetworkImageBridge() {
       'resolveStreamForKey': 'void resolveStreamForKey(ImageConfiguration configuration, ImageStream stream, NetworkImage key, ImageErrorListener handleError)',
       'evict': 'Future<bool> evict({ImageCache? cache, ImageConfiguration configuration = ImageConfiguration.empty})',
       'obtainKey': 'Future<NetworkImage> obtainKey(ImageConfiguration configuration)',
-      'loadBuffer': 'ImageStreamCompleter loadBuffer(NetworkImage key, DecoderBufferCallback decode)',
       'loadImage': 'ImageStreamCompleter loadImage(NetworkImage key, ImageDecoderCallback decode)',
       'toString': 'String toString()',
+      'loadBuffer': 'ImageStreamCompleter loadBuffer(NetworkImage key, DecoderBufferCallback decode)',
     },
     getterSignatures: {
       'url': 'String get url',
@@ -8356,16 +8313,6 @@ BridgedClass _createMemoryImageBridge() {
         final configuration = D4.getRequiredArg<$flutter_34.ImageConfiguration>(positional, 0, 'configuration', 'obtainKey');
         return t.obtainKey(configuration);
       },
-      'loadBuffer': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_34.MemoryImage>(target, 'MemoryImage');
-        D4.requireMinArgs(positional, 2, 'loadBuffer');
-        final key = D4.getRequiredArg<$flutter_34.MemoryImage>(positional, 0, 'key', 'loadBuffer');
-        if (positional.length <= 1) {
-          throw ArgumentError('loadBuffer: Missing required argument "decode" at position 1');
-        }
-        final decodeRaw = positional[1];
-        return t.loadBuffer(key, (ImmutableBuffer p0, {bool allowUpscaling = false, int? cacheHeight, int? cacheWidth}) { return Future.value(D4.callInterpreterCallback(visitor!, decodeRaw, [p0], {'allowUpscaling': allowUpscaling, 'cacheHeight': cacheHeight, 'cacheWidth': cacheWidth})).then((v) => v as Codec); });
-      },
       'loadImage': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_34.MemoryImage>(target, 'MemoryImage');
         D4.requireMinArgs(positional, 2, 'loadImage');
@@ -8379,6 +8326,16 @@ BridgedClass _createMemoryImageBridge() {
       'toString': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_34.MemoryImage>(target, 'MemoryImage');
         return t.toString();
+      },
+      'loadBuffer': (visitor, target, positional, named, typeArgs) {
+        final t = D4.validateTarget<$flutter_34.MemoryImage>(target, 'MemoryImage');
+        D4.requireMinArgs(positional, 2, 'loadBuffer');
+        final key = D4.getRequiredArg<$flutter_34.MemoryImage>(positional, 0, 'key', 'loadBuffer');
+        if (positional.length <= 1) {
+          throw ArgumentError('loadBuffer: Missing required argument "decode" at position 1');
+        }
+        final decodeRaw = positional[1];
+        return t.loadBuffer(key, (ImmutableBuffer p0, {bool allowUpscaling = false, int? cacheHeight, int? cacheWidth}) { return Future.value(D4.callInterpreterCallback(visitor!, decodeRaw, [p0], {'allowUpscaling': allowUpscaling, 'cacheHeight': cacheHeight, 'cacheWidth': cacheWidth})).then((v) => v as Codec); });
       },
       '==': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_34.MemoryImage>(target, 'MemoryImage');
@@ -8398,9 +8355,9 @@ BridgedClass _createMemoryImageBridge() {
       'resolveStreamForKey': 'void resolveStreamForKey(ImageConfiguration configuration, ImageStream stream, MemoryImage key, ImageErrorListener handleError)',
       'evict': 'Future<bool> evict({ImageCache? cache, ImageConfiguration configuration = ImageConfiguration.empty})',
       'obtainKey': 'Future<MemoryImage> obtainKey(ImageConfiguration configuration)',
-      'loadBuffer': 'ImageStreamCompleter loadBuffer(MemoryImage key, DecoderBufferCallback decode)',
       'loadImage': 'ImageStreamCompleter loadImage(MemoryImage key, ImageDecoderCallback decode)',
       'toString': 'String toString()',
+      'loadBuffer': 'ImageStreamCompleter loadBuffer(MemoryImage key, DecoderBufferCallback decode)',
     },
     getterSignatures: {
       'bytes': 'Uint8List get bytes',
@@ -8482,16 +8439,6 @@ BridgedClass _createExactAssetImageBridge() {
         final configuration = D4.getRequiredArg<$flutter_34.ImageConfiguration>(positional, 0, 'configuration', 'obtainKey');
         return t.obtainKey(configuration);
       },
-      'loadBuffer': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_34.ExactAssetImage>(target, 'ExactAssetImage');
-        D4.requireMinArgs(positional, 2, 'loadBuffer');
-        final key = D4.getRequiredArg<$flutter_34.AssetBundleImageKey>(positional, 0, 'key', 'loadBuffer');
-        if (positional.length <= 1) {
-          throw ArgumentError('loadBuffer: Missing required argument "decode" at position 1');
-        }
-        final decodeRaw = positional[1];
-        return t.loadBuffer(key, (ImmutableBuffer p0, {bool allowUpscaling = false, int? cacheHeight, int? cacheWidth}) { return Future.value(D4.callInterpreterCallback(visitor!, decodeRaw, [p0], {'allowUpscaling': allowUpscaling, 'cacheHeight': cacheHeight, 'cacheWidth': cacheWidth})).then((v) => v as Codec); });
-      },
       'loadImage': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_34.ExactAssetImage>(target, 'ExactAssetImage');
         D4.requireMinArgs(positional, 2, 'loadImage');
@@ -8505,6 +8452,16 @@ BridgedClass _createExactAssetImageBridge() {
       'toString': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_34.ExactAssetImage>(target, 'ExactAssetImage');
         return t.toString();
+      },
+      'loadBuffer': (visitor, target, positional, named, typeArgs) {
+        final t = D4.validateTarget<$flutter_34.ExactAssetImage>(target, 'ExactAssetImage');
+        D4.requireMinArgs(positional, 2, 'loadBuffer');
+        final key = D4.getRequiredArg<$flutter_34.AssetBundleImageKey>(positional, 0, 'key', 'loadBuffer');
+        if (positional.length <= 1) {
+          throw ArgumentError('loadBuffer: Missing required argument "decode" at position 1');
+        }
+        final decodeRaw = positional[1];
+        return t.loadBuffer(key, (ImmutableBuffer p0, {bool allowUpscaling = false, int? cacheHeight, int? cacheWidth}) { return Future.value(D4.callInterpreterCallback(visitor!, decodeRaw, [p0], {'allowUpscaling': allowUpscaling, 'cacheHeight': cacheHeight, 'cacheWidth': cacheWidth})).then((v) => v as Codec); });
       },
       '==': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_34.ExactAssetImage>(target, 'ExactAssetImage');
@@ -8524,9 +8481,9 @@ BridgedClass _createExactAssetImageBridge() {
       'resolveStreamForKey': 'void resolveStreamForKey(ImageConfiguration configuration, ImageStream stream, AssetBundleImageKey key, ImageErrorListener handleError)',
       'evict': 'Future<bool> evict({ImageCache? cache, ImageConfiguration configuration = ImageConfiguration.empty})',
       'obtainKey': 'Future<AssetBundleImageKey> obtainKey(ImageConfiguration configuration)',
-      'loadBuffer': 'ImageStreamCompleter loadBuffer(AssetBundleImageKey key, DecoderBufferCallback decode)',
       'loadImage': 'ImageStreamCompleter loadImage(AssetBundleImageKey key, ImageDecoderCallback decode)',
       'toString': 'String toString()',
+      'loadBuffer': 'ImageStreamCompleter loadBuffer(AssetBundleImageKey key, DecoderBufferCallback decode)',
     },
     getterSignatures: {
       'assetName': 'String get assetName',
@@ -8649,16 +8606,6 @@ BridgedClass _createAssetImageBridge() {
         final configuration = D4.getRequiredArg<$flutter_34.ImageConfiguration>(positional, 0, 'configuration', 'obtainKey');
         return t.obtainKey(configuration);
       },
-      'loadBuffer': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_35.AssetImage>(target, 'AssetImage');
-        D4.requireMinArgs(positional, 2, 'loadBuffer');
-        final key = D4.getRequiredArg<$flutter_34.AssetBundleImageKey>(positional, 0, 'key', 'loadBuffer');
-        if (positional.length <= 1) {
-          throw ArgumentError('loadBuffer: Missing required argument "decode" at position 1');
-        }
-        final decodeRaw = positional[1];
-        return t.loadBuffer(key, (ImmutableBuffer p0, {bool allowUpscaling = false, int? cacheHeight, int? cacheWidth}) { return Future.value(D4.callInterpreterCallback(visitor!, decodeRaw, [p0], {'allowUpscaling': allowUpscaling, 'cacheHeight': cacheHeight, 'cacheWidth': cacheWidth})).then((v) => v as Codec); });
-      },
       'loadImage': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_35.AssetImage>(target, 'AssetImage');
         D4.requireMinArgs(positional, 2, 'loadImage');
@@ -8672,6 +8619,16 @@ BridgedClass _createAssetImageBridge() {
       'toString': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_35.AssetImage>(target, 'AssetImage');
         return t.toString();
+      },
+      'loadBuffer': (visitor, target, positional, named, typeArgs) {
+        final t = D4.validateTarget<$flutter_35.AssetImage>(target, 'AssetImage');
+        D4.requireMinArgs(positional, 2, 'loadBuffer');
+        final key = D4.getRequiredArg<$flutter_34.AssetBundleImageKey>(positional, 0, 'key', 'loadBuffer');
+        if (positional.length <= 1) {
+          throw ArgumentError('loadBuffer: Missing required argument "decode" at position 1');
+        }
+        final decodeRaw = positional[1];
+        return t.loadBuffer(key, (ImmutableBuffer p0, {bool allowUpscaling = false, int? cacheHeight, int? cacheWidth}) { return Future.value(D4.callInterpreterCallback(visitor!, decodeRaw, [p0], {'allowUpscaling': allowUpscaling, 'cacheHeight': cacheHeight, 'cacheWidth': cacheWidth})).then((v) => v as Codec); });
       },
       '==': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_35.AssetImage>(target, 'AssetImage');
@@ -8691,9 +8648,9 @@ BridgedClass _createAssetImageBridge() {
       'resolveStreamForKey': 'void resolveStreamForKey(ImageConfiguration configuration, ImageStream stream, AssetBundleImageKey key, ImageErrorListener handleError)',
       'evict': 'Future<bool> evict({ImageCache? cache, ImageConfiguration configuration = ImageConfiguration.empty})',
       'obtainKey': 'Future<AssetBundleImageKey> obtainKey(ImageConfiguration configuration)',
-      'loadBuffer': 'ImageStreamCompleter loadBuffer(AssetBundleImageKey key, DecoderBufferCallback decode)',
       'loadImage': 'ImageStreamCompleter loadImage(AssetBundleImageKey key, ImageDecoderCallback decode)',
       'toString': 'String toString()',
+      'loadBuffer': 'ImageStreamCompleter loadBuffer(AssetBundleImageKey key, DecoderBufferCallback decode)',
     },
     getterSignatures: {
       'assetName': 'String get assetName',

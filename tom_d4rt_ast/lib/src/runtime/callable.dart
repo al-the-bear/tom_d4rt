@@ -8169,8 +8169,7 @@ abstract class ExtensionMemberCallable implements Callable {
 ///
 /// When `call` is invoked, it prepends the bound target as the first
 /// positional argument and delegates to the underlying extension callable.
-/// This replaces both [BoundExtensionMethodCallable] and
-/// [BoundNativeExtensionCallable] with a single unified type.
+/// One type binds every extension member, interpreted and native alike.
 class BoundExtensionCallable implements Callable {
   final Object? target;
   final ExtensionMemberCallable extensionCallable;

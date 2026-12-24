@@ -61,7 +61,7 @@ applies.
 The bridge layer covers `dart:ui` plus the following Flutter library barrels:
 
 | Library | Bridge file |
-|---|---|
+| --- | --- |
 | `dart:ui` | `dart_ui_bridges.b.dart` |
 | `flutter/painting.dart` | `painting_bridges.b.dart` |
 | `flutter/foundation.dart` | `foundation_bridges.b.dart` |
@@ -99,7 +99,9 @@ project's `pubspec.yaml` for those.
 
 The bridges are generated against **Flutter 3.47.9** (Dart 3.13.7), so the
 package requires `flutter: ">=3.47.0"`: they use API that older releases do
-not have. They import each Flutter class through Flutter's public libraries
+not have. They compile on Flutter 3.50 as well: the generator leaves out API
+Flutter deprecated before v3.9 (`omitDeprecatedBefore: 3.9.0` in
+`buildkit.yaml`), which covers what Flutter 3.50 removed (`ignoringSemantics`). They import each Flutter class through Flutter's public libraries
 (`package:flutter/material.dart`, `widgets.dart`, ...), not through the
 `package:flutter/src/...` file that declares it, so a later Flutter release
 that only moves a file does not break them (GitHub #5). The one exception is
@@ -265,7 +267,7 @@ Three classes in `lib/src/d4rt_user_bridges/` override specific auto-generated a
 behaviour where the generator cannot produce a correct implementation:
 
 | User bridge | Target | Why it overrides the generated code |
-|---|---|---|
+| --- | --- | --- |
 | `StateUserBridge` | `flutter/src/widgets/framework.dart :: State` | Defers `setState` calls that arrive mid-frame via `addPostFrameCallback`, avoiding `Build scheduled during frame` errors. |
 | `StrutStyleUserBridge` | `dart:ui :: StrutStyle` | Always creates `painting.StrutStyle` instead of the opaque engine object so that property access (fontSize, height, fontWeight, …) works inside D4rt scripts. |
 | `BasicMessageChannelUserBridge` | `flutter/src/services/platform_channel.dart :: BasicMessageChannel` | Bypasses the generic-typed `setMessageHandler` signature by installing the handler at the `BinaryMessenger` layer, avoiding a Dart runtime function-type check that the generator cannot satisfy. |
@@ -284,7 +286,7 @@ analyzer-free path. They are the broadest real-world exercise of the bridge
 surface and the over-the-air UI scenario:
 
 | | | | |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `bezier_curve_editor` | `bottom_nav_shell` | `bouncing_balls_physics` | `calculator` |
 | `card_swiper` | `carousel_pager` | `chat_ui` | `clock_face` |
 | `color_picker_studio` | `conway_life` | `counter2` | `counter_app` |
@@ -324,7 +326,7 @@ snippet.
 ## Documentation
 
 | Doc | What it covers |
-|-----|----------------|
+| --- | --- |
 | [doc/tom_d4rt_flutter_ast_user_guide.md](doc/tom_d4rt_flutter_ast_user_guide.md) | **Differences-only guide** vs the source-based runtime — `FlutterD4rt`, bundle-driven execution, the sync/async entry points, and the web / over-the-air fit. |
 | [doc/creating_fully_dynamic_applications.md](doc/creating_fully_dynamic_applications.md) | The over-the-air / fully-dynamic-app playbook — compiling UI to `AstBundle`s on a server, shipping them to a thin host app, and rendering them at runtime. |
 | [doc/test_script_context.md](doc/test_script_context.md) | The script-side contract — the `build` / named-entry convention, the `BuildContext` argument, and what a bundle-driven script may assume. |
@@ -337,7 +339,7 @@ snippet.
 
 ### Generated bridges vs hand-written user bridges
 
-```
+```text
 lib/
   src/
     bridges/                  ← GENERATED — do not edit
@@ -407,7 +409,7 @@ Altering this order will break scripts that use generic-parameterised types.
 
 The package sits at the top of the D4rt interpreter stack:
 
-```
+```text
 tom_ast_model
      |
 tom_d4rt_ast          (analyzer-free AST interpreter runtime)
@@ -428,7 +430,7 @@ under the `tom_ai/d4rt/` sub-tree.
 ### Related packages
 
 | Package | Relationship |
-|---|---|
+| --- | --- |
 | [`tom_d4rt_flutter`](../tom_d4rt_flutter/README.md) | Source-based twin — same bridge surface and script corpus on the analyzer path. |
 | [`tom_d4rt_ast`](../tom_d4rt_ast/README.md) | The zero-dependency analyzer-free interpreter core this package runs on. |
 | [`tom_ast_generator`](../tom_ast_generator/README.md) | Compiles Dart source into the `AstBundle`s this package executes. |

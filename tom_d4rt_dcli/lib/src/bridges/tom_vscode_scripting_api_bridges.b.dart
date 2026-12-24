@@ -1,6 +1,6 @@
 // D4rt Bridge - Generated file, do not edit
 // Sources: 32 files
-// Generated: 2026-12-22T20:41:44.015154 by tom_d4rt_generator 1.81.0
+// Generated: 2026-12-23T18:46:51.639829 by tom_d4rt_generator 1.81.0
 
 // ignore_for_file: unused_import, deprecated_member_use, prefer_function_declarations_over_variables, implementation_imports, sort_child_properties_last, non_constant_identifier_names, avoid_function_literals_in_foreach_calls, invalid_use_of_protected_member, unnecessary_non_null_assertion, invalid_use_of_visible_for_testing_member, unnecessary_cast, unused_local_variable, no_leading_underscores_for_local_identifiers, prefer_is_empty, unnecessary_question_mark, unreachable_switch_case, unintended_html_in_doc_comment, empty_constructor_bodies, prefer_const_constructors_in_immutables, prefer_final_fields, unused_field, must_call_super, no_logic_in_create_state, use_key_in_widget_constructors, annotate_overrides, non_const_argument_for_const_parameter, unnecessary_import
 // ignore_for_file: type=lint, strict_raw_type, inference_failure_on_instance_creation, inference_failure_on_function_invocation
@@ -9141,7 +9141,6 @@ BridgedClass _createTomTodoScopeBridge() {
     isAssignable: (v) => v is $tom_todo_model_3.TomTodoScope,
     constructors: {
       '': (visitor, positional, named) {
-        final project = D4.getOptionalNamedArg<String?>(named, 'project');
         final projects = named.containsKey('projects') && named['projects'] != null
             ? D4.coerceList<String>(named['projects'], 'projects')
             : const <String>[];
@@ -9151,11 +9150,10 @@ BridgedClass _createTomTodoScopeBridge() {
             ? D4.coerceList<String>(named['files'], 'files')
             : const <String>[];
         final path = D4.getOptionalNamedArg<String?>(named, 'path');
-        return $tom_todo_model_3.TomTodoScope(project: project, projects: projects, module: module, area: area, files: files, path: path);
+        return $tom_todo_model_3.TomTodoScope(projects: projects, module: module, area: area, files: files, path: path);
       },
     },
     getters: {
-      'project': (visitor, target) => D4.validateTarget<$tom_todo_model_3.TomTodoScope>(target, 'TomTodoScope').project,
       'projects': (visitor, target) => D4.validateTarget<$tom_todo_model_3.TomTodoScope>(target, 'TomTodoScope').projects,
       'module': (visitor, target) => D4.validateTarget<$tom_todo_model_3.TomTodoScope>(target, 'TomTodoScope').module,
       'area': (visitor, target) => D4.validateTarget<$tom_todo_model_3.TomTodoScope>(target, 'TomTodoScope').area,
@@ -9164,8 +9162,6 @@ BridgedClass _createTomTodoScopeBridge() {
       'isEmpty': (visitor, target) => D4.validateTarget<$tom_todo_model_3.TomTodoScope>(target, 'TomTodoScope').isEmpty,
     },
     setters: {
-      'project': (visitor, target, value) => 
-        D4.validateTarget<$tom_todo_model_3.TomTodoScope>(target, 'TomTodoScope').project = D4.extractBridgedArgOrNull<String>(value, 'project'),
       'projects': (visitor, target, value) => 
         D4.validateTarget<$tom_todo_model_3.TomTodoScope>(target, 'TomTodoScope').projects = D4.coerceList<String>(value, 'projects'),
       'module': (visitor, target, value) => 
@@ -9195,14 +9191,13 @@ BridgedClass _createTomTodoScopeBridge() {
       },
     },
     constructorSignatures: {
-      '': 'TomTodoScope({String? project, List<String> projects = const [], String? module, String? area, List<String> files = const [], String? path})',
+      '': 'TomTodoScope({List<String> projects = const [], String? module, String? area, List<String> files = const [], String? path})',
     },
     methodSignatures: {
       'copy': 'TomTodoScope copy()',
       'toMap': 'Map<String, Object?> toMap()',
     },
     getterSignatures: {
-      'project': 'String? get project',
       'projects': 'List<String> get projects',
       'module': 'String? get module',
       'area': 'String? get area',
@@ -9211,7 +9206,6 @@ BridgedClass _createTomTodoScopeBridge() {
       'isEmpty': 'bool get isEmpty',
     },
     setterSignatures: {
-      'project': 'set project(dynamic value)',
       'projects': 'set projects(dynamic value)',
       'module': 'set module(dynamic value)',
       'area': 'set area(dynamic value)',

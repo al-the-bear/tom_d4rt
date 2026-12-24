@@ -38,7 +38,7 @@
 ///
 /// The work this came from expected a noisy first run to triage down. After the
 /// analyzer exemption below — which was anticipated, not invented to make the
-/// number look good — NOTHING survives. That is why [_findings] is asserted
+/// number look good — NOTHING survives. That is why [_Surface.findings] is asserted
 /// EMPTY rather than ratcheted against a recorded baseline: there is no
 /// baseline to record, and a hard zero is both a stronger guard and a cheaper
 /// one to keep honest.

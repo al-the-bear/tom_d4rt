@@ -1,6 +1,6 @@
 // D4rt Bridge - Generated file, do not edit
 // Sources: 111 files
-// Generated: 2026-12-22T20:47:31.372503 by tom_d4rt_generator 1.81.0
+// Generated: 2026-12-24T08:41:07.615590 by tom_d4rt_generator 1.81.0
 
 // ignore_for_file: unused_import, deprecated_member_use, prefer_function_declarations_over_variables, implementation_imports, sort_child_properties_last, non_constant_identifier_names, avoid_function_literals_in_foreach_calls, invalid_use_of_protected_member, unnecessary_non_null_assertion, invalid_use_of_visible_for_testing_member, unnecessary_cast, unused_local_variable, no_leading_underscores_for_local_identifiers, prefer_is_empty, unnecessary_question_mark, unreachable_switch_case, unintended_html_in_doc_comment, empty_constructor_bodies, prefer_const_constructors_in_immutables, prefer_final_fields, unused_field, must_call_super, no_logic_in_create_state, use_key_in_widget_constructors, annotate_overrides, non_const_argument_for_const_parameter, unnecessary_import
 // ignore_for_file: type=lint, strict_raw_type, inference_failure_on_instance_creation, inference_failure_on_function_invocation
@@ -99,17 +99,17 @@ import 'package:flutter/rendering.dart' as $flutter_85;
 import 'package:flutter/rendering.dart' as $flutter_86;
 import 'package:flutter/rendering.dart' as $flutter_87;
 import 'package:flutter/rendering.dart' as $flutter_88;
-import 'package:flutter/rendering.dart' as $flutter_89;
-import 'package:flutter/scheduler.dart' as $flutter_90;
+import 'package:flutter/scheduler.dart' as $flutter_89;
+import 'package:flutter/services.dart' as $flutter_90;
 import 'package:flutter/services.dart' as $flutter_91;
 import 'package:flutter/services.dart' as $flutter_92;
 import 'package:flutter/services.dart' as $flutter_93;
 import 'package:flutter/services.dart' as $flutter_94;
-import 'package:flutter/services.dart' as $flutter_95;
-import 'package:flutter/painting.dart' as $flutter_96;
+import 'package:flutter/painting.dart' as $flutter_95;
+import 'package:flutter/services.dart' as $flutter_96;
 import 'package:flutter/services.dart' as $flutter_97;
-import 'package:flutter/services.dart' as $flutter_98;
-import 'package:flutter/src/widgets/_html_element_view_io.dart' as $flutter_99;
+import 'package:flutter/src/widgets/_html_element_view_io.dart' as $flutter_98;
+import 'package:flutter/widgets.dart' as $flutter_99;
 import 'package:flutter/widgets.dart' as $flutter_100;
 import 'package:flutter/widgets.dart' as $flutter_101;
 import 'package:flutter/widgets.dart' as $flutter_102;
@@ -179,7 +179,6 @@ import 'package:flutter/widgets.dart' as $flutter_165;
 import 'package:flutter/widgets.dart' as $flutter_166;
 import 'package:flutter/widgets.dart' as $flutter_167;
 import 'package:flutter/widgets.dart' as $flutter_168;
-import 'package:flutter/widgets.dart' as $flutter_169;
 import 'package:tom_d4rt_flutter/src/d4rt_user_bridges/basic_message_channel_user_bridge.dart' as $tom_d4rt_flutter_1;
 import 'package:tom_d4rt_flutter/src/d4rt_user_bridges/state_user_bridge.dart' as $tom_d4rt_flutter_2;
 import 'package:tom_d4rt_flutter/src/d4rt_user_bridges/strut_style_user_bridge.dart' as $tom_d4rt_flutter_3;
@@ -480,9 +479,9 @@ class FlutterCupertinoBridge {
       'ImageConfiguration': $flutter_76.ImageConfiguration,
       'ImageProvider': $flutter_76.ImageProvider,
       'TextSpan': $flutter_82.TextSpan,
-      'TextEditingValue': $flutter_98.TextEditingValue,
+      'TextEditingValue': $flutter_97.TextEditingValue,
       'TextStyle': $flutter_83.TextStyle,
-      'SpellCheckResults': $flutter_95.SpellCheckResults,
+      'SpellCheckResults': $flutter_94.SpellCheckResults,
     };
   }
 
@@ -1232,209 +1231,209 @@ class FlutterCupertinoBridge {
         name: 'OverlayVisibilityMode',
         values: $flutter_48.OverlayVisibilityMode.values,
       ),
-      BridgedEnumDefinition<$flutter_89.TextSelectionHandleType>(
+      BridgedEnumDefinition<$flutter_88.TextSelectionHandleType>(
         name: 'TextSelectionHandleType',
-        values: $flutter_89.TextSelectionHandleType.values,
+        values: $flutter_88.TextSelectionHandleType.values,
       ),
-      BridgedEnumDefinition<$flutter_101.CrossFadeState>(
+      BridgedEnumDefinition<$flutter_100.CrossFadeState>(
         name: 'CrossFadeState',
-        values: $flutter_101.CrossFadeState.values,
+        values: $flutter_100.CrossFadeState.values,
       ),
-      BridgedEnumDefinition<$flutter_103.ConnectionState>(
+      BridgedEnumDefinition<$flutter_102.ConnectionState>(
         name: 'ConnectionState',
-        values: $flutter_103.ConnectionState.values,
+        values: $flutter_102.ConnectionState.values,
       ),
-      BridgedEnumDefinition<$flutter_104.OptionsViewOpenDirection>(
+      BridgedEnumDefinition<$flutter_103.OptionsViewOpenDirection>(
         name: 'OptionsViewOpenDirection',
-        values: $flutter_104.OptionsViewOpenDirection.values,
+        values: $flutter_103.OptionsViewOpenDirection.values,
       ),
-      BridgedEnumDefinition<$flutter_105.AutofillContextAction>(
+      BridgedEnumDefinition<$flutter_104.AutofillContextAction>(
         name: 'AutofillContextAction',
-        values: $flutter_105.AutofillContextAction.values,
+        values: $flutter_104.AutofillContextAction.values,
       ),
-      BridgedEnumDefinition<$flutter_106.BannerLocation>(
+      BridgedEnumDefinition<$flutter_105.BannerLocation>(
         name: 'BannerLocation',
-        values: $flutter_106.BannerLocation.values,
+        values: $flutter_105.BannerLocation.values,
       ),
-      BridgedEnumDefinition<$flutter_110.ContextMenuButtonType>(
+      BridgedEnumDefinition<$flutter_109.ContextMenuButtonType>(
         name: 'ContextMenuButtonType',
-        values: $flutter_110.ContextMenuButtonType.values,
+        values: $flutter_109.ContextMenuButtonType.values,
       ),
-      BridgedEnumDefinition<$flutter_115.DismissDirection>(
+      BridgedEnumDefinition<$flutter_114.DismissDirection>(
         name: 'DismissDirection',
-        values: $flutter_115.DismissDirection.values,
+        values: $flutter_114.DismissDirection.values,
       ),
-      BridgedEnumDefinition<$flutter_120.KeyEventResult>(
+      BridgedEnumDefinition<$flutter_119.KeyEventResult>(
         name: 'KeyEventResult',
-        values: $flutter_120.KeyEventResult.values,
+        values: $flutter_119.KeyEventResult.values,
       ),
-      BridgedEnumDefinition<$flutter_120.UnfocusDisposition>(
+      BridgedEnumDefinition<$flutter_119.UnfocusDisposition>(
         name: 'UnfocusDisposition',
-        values: $flutter_120.UnfocusDisposition.values,
+        values: $flutter_119.UnfocusDisposition.values,
       ),
-      BridgedEnumDefinition<$flutter_120.FocusHighlightMode>(
+      BridgedEnumDefinition<$flutter_119.FocusHighlightMode>(
         name: 'FocusHighlightMode',
-        values: $flutter_120.FocusHighlightMode.values,
+        values: $flutter_119.FocusHighlightMode.values,
       ),
-      BridgedEnumDefinition<$flutter_120.FocusHighlightStrategy>(
+      BridgedEnumDefinition<$flutter_119.FocusHighlightStrategy>(
         name: 'FocusHighlightStrategy',
-        values: $flutter_120.FocusHighlightStrategy.values,
+        values: $flutter_119.FocusHighlightStrategy.values,
       ),
-      BridgedEnumDefinition<$flutter_121.TraversalDirection>(
+      BridgedEnumDefinition<$flutter_120.TraversalDirection>(
         name: 'TraversalDirection',
-        values: $flutter_121.TraversalDirection.values,
+        values: $flutter_120.TraversalDirection.values,
       ),
-      BridgedEnumDefinition<$flutter_121.TraversalEdgeBehavior>(
+      BridgedEnumDefinition<$flutter_120.TraversalEdgeBehavior>(
         name: 'TraversalEdgeBehavior',
-        values: $flutter_121.TraversalEdgeBehavior.values,
+        values: $flutter_120.TraversalEdgeBehavior.values,
       ),
-      BridgedEnumDefinition<$flutter_122.AutovalidateMode>(
+      BridgedEnumDefinition<$flutter_121.AutovalidateMode>(
         name: 'AutovalidateMode',
-        values: $flutter_122.AutovalidateMode.values,
+        values: $flutter_121.AutovalidateMode.values,
       ),
-      BridgedEnumDefinition<$flutter_124.HeroFlightDirection>(
+      BridgedEnumDefinition<$flutter_123.HeroFlightDirection>(
         name: 'HeroFlightDirection',
-        values: $flutter_124.HeroFlightDirection.values,
+        values: $flutter_123.HeroFlightDirection.values,
       ),
-      BridgedEnumDefinition<$flutter_129.PanAxis>(
+      BridgedEnumDefinition<$flutter_128.PanAxis>(
         name: 'PanAxis',
-        values: $flutter_129.PanAxis.values,
+        values: $flutter_128.PanAxis.values,
       ),
-      BridgedEnumDefinition<$flutter_130.ChangeReportingBehavior>(
+      BridgedEnumDefinition<$flutter_129.ChangeReportingBehavior>(
         name: 'ChangeReportingBehavior',
-        values: $flutter_130.ChangeReportingBehavior.values,
+        values: $flutter_129.ChangeReportingBehavior.values,
       ),
-      BridgedEnumDefinition<$flutter_133.Orientation>(
+      BridgedEnumDefinition<$flutter_132.Orientation>(
         name: 'Orientation',
-        values: $flutter_133.Orientation.values,
+        values: $flutter_132.Orientation.values,
       ),
-      BridgedEnumDefinition<$flutter_133.NavigationMode>(
+      BridgedEnumDefinition<$flutter_132.NavigationMode>(
         name: 'NavigationMode',
-        values: $flutter_133.NavigationMode.values,
+        values: $flutter_132.NavigationMode.values,
       ),
-      BridgedEnumDefinition<$flutter_134.RoutePopDisposition>(
+      BridgedEnumDefinition<$flutter_133.RoutePopDisposition>(
         name: 'RoutePopDisposition',
-        values: $flutter_134.RoutePopDisposition.values,
+        values: $flutter_133.RoutePopDisposition.values,
       ),
-      BridgedEnumDefinition<$flutter_136.OverflowBarAlignment>(
+      BridgedEnumDefinition<$flutter_135.OverflowBarAlignment>(
         name: 'OverflowBarAlignment',
-        values: $flutter_136.OverflowBarAlignment.values,
+        values: $flutter_135.OverflowBarAlignment.values,
       ),
-      BridgedEnumDefinition<$flutter_137.OverlayChildLocation>(
+      BridgedEnumDefinition<$flutter_136.OverlayChildLocation>(
         name: 'OverlayChildLocation',
-        values: $flutter_137.OverlayChildLocation.values,
+        values: $flutter_136.OverlayChildLocation.values,
       ),
-      BridgedEnumDefinition<$flutter_139.PlatformProvidedMenuItemType>(
+      BridgedEnumDefinition<$flutter_138.PlatformProvidedMenuItemType>(
         name: 'PlatformProvidedMenuItemType',
-        values: $flutter_139.PlatformProvidedMenuItemType.values,
+        values: $flutter_138.PlatformProvidedMenuItemType.values,
       ),
-      BridgedEnumDefinition<$flutter_143.TooltipTriggerMode>(
+      BridgedEnumDefinition<$flutter_142.TooltipTriggerMode>(
         name: 'TooltipTriggerMode',
-        values: $flutter_143.TooltipTriggerMode.values,
+        values: $flutter_142.TooltipTriggerMode.values,
       ),
-      BridgedEnumDefinition<$flutter_144.RepeatMode>(
+      BridgedEnumDefinition<$flutter_143.RepeatMode>(
         name: 'RepeatMode',
-        values: $flutter_144.RepeatMode.values,
+        values: $flutter_143.RepeatMode.values,
       ),
-      BridgedEnumDefinition<$flutter_145.RouteInformationReportingType>(
+      BridgedEnumDefinition<$flutter_144.RouteInformationReportingType>(
         name: 'RouteInformationReportingType',
-        values: $flutter_145.RouteInformationReportingType.values,
+        values: $flutter_144.RouteInformationReportingType.values,
       ),
-      BridgedEnumDefinition<$flutter_147.AndroidOverscrollIndicator>(
+      BridgedEnumDefinition<$flutter_146.AndroidOverscrollIndicator>(
         name: 'AndroidOverscrollIndicator',
-        values: $flutter_147.AndroidOverscrollIndicator.values,
+        values: $flutter_146.AndroidOverscrollIndicator.values,
       ),
-      BridgedEnumDefinition<$flutter_150.ScrollDecelerationRate>(
+      BridgedEnumDefinition<$flutter_149.ScrollDecelerationRate>(
         name: 'ScrollDecelerationRate',
-        values: $flutter_150.ScrollDecelerationRate.values,
+        values: $flutter_149.ScrollDecelerationRate.values,
       ),
-      BridgedEnumDefinition<$flutter_151.ScrollPositionAlignmentPolicy>(
+      BridgedEnumDefinition<$flutter_150.ScrollPositionAlignmentPolicy>(
         name: 'ScrollPositionAlignmentPolicy',
-        values: $flutter_151.ScrollPositionAlignmentPolicy.values,
+        values: $flutter_150.ScrollPositionAlignmentPolicy.values,
       ),
-      BridgedEnumDefinition<$flutter_152.ScrollViewKeyboardDismissBehavior>(
+      BridgedEnumDefinition<$flutter_151.ScrollViewKeyboardDismissBehavior>(
         name: 'ScrollViewKeyboardDismissBehavior',
-        values: $flutter_152.ScrollViewKeyboardDismissBehavior.values,
+        values: $flutter_151.ScrollViewKeyboardDismissBehavior.values,
       ),
-      BridgedEnumDefinition<$flutter_153.DiagonalDragBehavior>(
+      BridgedEnumDefinition<$flutter_152.DiagonalDragBehavior>(
         name: 'DiagonalDragBehavior',
-        values: $flutter_153.DiagonalDragBehavior.values,
+        values: $flutter_152.DiagonalDragBehavior.values,
       ),
-      BridgedEnumDefinition<$flutter_154.ScrollIncrementType>(
+      BridgedEnumDefinition<$flutter_153.ScrollIncrementType>(
         name: 'ScrollIncrementType',
-        values: $flutter_154.ScrollIncrementType.values,
+        values: $flutter_153.ScrollIncrementType.values,
       ),
-      BridgedEnumDefinition<$flutter_155.ScrollbarOrientation>(
+      BridgedEnumDefinition<$flutter_154.ScrollbarOrientation>(
         name: 'ScrollbarOrientation',
-        values: $flutter_155.ScrollbarOrientation.values,
+        values: $flutter_154.ScrollbarOrientation.values,
       ),
-      BridgedEnumDefinition<$flutter_156.SelectableRegionSelectionStatus>(
+      BridgedEnumDefinition<$flutter_155.SelectableRegionSelectionStatus>(
         name: 'SelectableRegionSelectionStatus',
-        values: $flutter_156.SelectableRegionSelectionStatus.values,
+        values: $flutter_155.SelectableRegionSelectionStatus.values,
       ),
-      BridgedEnumDefinition<$flutter_157.WidgetsServiceExtensions>(
+      BridgedEnumDefinition<$flutter_156.WidgetsServiceExtensions>(
         name: 'WidgetsServiceExtensions',
-        values: $flutter_157.WidgetsServiceExtensions.values,
+        values: $flutter_156.WidgetsServiceExtensions.values,
       ),
-      BridgedEnumDefinition<$flutter_157.WidgetInspectorServiceExtensions>(
+      BridgedEnumDefinition<$flutter_156.WidgetInspectorServiceExtensions>(
         name: 'WidgetInspectorServiceExtensions',
-        values: $flutter_157.WidgetInspectorServiceExtensions.values,
+        values: $flutter_156.WidgetInspectorServiceExtensions.values,
       ),
-      BridgedEnumDefinition<$flutter_158.LockState>(
+      BridgedEnumDefinition<$flutter_157.LockState>(
         name: 'LockState',
-        values: $flutter_158.LockState.values,
+        values: $flutter_157.LockState.values,
       ),
-      BridgedEnumDefinition<$flutter_159.FloatingHeaderSnapMode>(
+      BridgedEnumDefinition<$flutter_158.FloatingHeaderSnapMode>(
         name: 'FloatingHeaderSnapMode',
-        values: $flutter_159.FloatingHeaderSnapMode.values,
+        values: $flutter_158.FloatingHeaderSnapMode.values,
       ),
-      BridgedEnumDefinition<$flutter_160.SnapshotMode>(
+      BridgedEnumDefinition<$flutter_159.SnapshotMode>(
         name: 'SnapshotMode',
-        values: $flutter_160.SnapshotMode.values,
+        values: $flutter_159.SnapshotMode.values,
       ),
-      BridgedEnumDefinition<$flutter_162.StandardComponentType>(
+      BridgedEnumDefinition<$flutter_161.StandardComponentType>(
         name: 'StandardComponentType',
-        values: $flutter_162.StandardComponentType.values,
+        values: $flutter_161.StandardComponentType.values,
         getters: {
-          'key': (visitor, target) => (target as $flutter_162.StandardComponentType).key,
+          'key': (visitor, target) => (target as $flutter_161.StandardComponentType).key,
         },
       ),
-      BridgedEnumDefinition<$flutter_164.ClipboardStatus>(
+      BridgedEnumDefinition<$flutter_163.ClipboardStatus>(
         name: 'ClipboardStatus',
-        values: $flutter_164.ClipboardStatus.values,
+        values: $flutter_163.ClipboardStatus.values,
       ),
-      BridgedEnumDefinition<$flutter_164.LiveTextInputStatus>(
+      BridgedEnumDefinition<$flutter_163.LiveTextInputStatus>(
         name: 'LiveTextInputStatus',
-        values: $flutter_164.LiveTextInputStatus.values,
+        values: $flutter_163.LiveTextInputStatus.values,
       ),
-      BridgedEnumDefinition<$flutter_168.InspectorButtonVariant>(
+      BridgedEnumDefinition<$flutter_167.InspectorButtonVariant>(
         name: 'InspectorButtonVariant',
-        values: $flutter_168.InspectorButtonVariant.values,
+        values: $flutter_167.InspectorButtonVariant.values,
       ),
-      BridgedEnumDefinition<$flutter_169.WidgetState>(
+      BridgedEnumDefinition<$flutter_168.WidgetState>(
         name: 'WidgetState',
-        values: $flutter_169.WidgetState.values,
+        values: $flutter_168.WidgetState.values,
         methods: {
           'isSatisfiedBy': (visitor, target, positional, named, typeArgs) {
-            final t = target as $flutter_169.WidgetState;
-            final states = D4.coerceSet<$flutter_169.WidgetState>(positional[0], 'states');
+            final t = target as $flutter_168.WidgetState;
+            final states = D4.coerceSet<$flutter_168.WidgetState>(positional[0], 'states');
             return t.isSatisfiedBy(states);
           },
           '&': (visitor, target, positional, named, typeArgs) {
-            final t = target as $flutter_169.WidgetState;
+            final t = target as $flutter_168.WidgetState;
             return (t as dynamic) & positional[0];
           },
           '|': (visitor, target, positional, named, typeArgs) {
-            final t = target as $flutter_169.WidgetState;
+            final t = target as $flutter_168.WidgetState;
             return (t as dynamic) | positional[0];
           },
           '~': (visitor, target, positional, named, typeArgs) {
-            final t = target as $flutter_169.WidgetState;
+            final t = target as $flutter_168.WidgetState;
             return ~t;
           },
         },
         staticGetters: {
-          'any': () => $flutter_169.WidgetState.any,
+          'any': () => $flutter_168.WidgetState.any,
         },
       ),
     ];
@@ -2117,125 +2116,125 @@ class FlutterCupertinoBridge {
     }
     if (include == null || include('package:flutter/src/widgets/debug.dart')) {
     try {
-      interpreter.registerGlobalVariable('debugPrintRebuildDirtyWidgets', $flutter_112.debugPrintRebuildDirtyWidgets, importPath, sourceUri: 'package:flutter/src/widgets/debug.dart');
+      interpreter.registerGlobalVariable('debugPrintRebuildDirtyWidgets', $flutter_111.debugPrintRebuildDirtyWidgets, importPath, sourceUri: 'package:flutter/src/widgets/debug.dart');
     } catch (e) {
       errors.add('Failed to register variable "debugPrintRebuildDirtyWidgets": $e');
     }
     }
     if (include == null || include('package:flutter/src/widgets/debug.dart')) {
     try {
-      interpreter.registerGlobalVariable('debugOnRebuildDirtyWidget', $flutter_112.debugOnRebuildDirtyWidget, importPath, sourceUri: 'package:flutter/src/widgets/debug.dart');
+      interpreter.registerGlobalVariable('debugOnRebuildDirtyWidget', $flutter_111.debugOnRebuildDirtyWidget, importPath, sourceUri: 'package:flutter/src/widgets/debug.dart');
     } catch (e) {
       errors.add('Failed to register variable "debugOnRebuildDirtyWidget": $e');
     }
     }
     if (include == null || include('package:flutter/src/widgets/debug.dart')) {
     try {
-      interpreter.registerGlobalVariable('debugPrintBuildScope', $flutter_112.debugPrintBuildScope, importPath, sourceUri: 'package:flutter/src/widgets/debug.dart');
+      interpreter.registerGlobalVariable('debugPrintBuildScope', $flutter_111.debugPrintBuildScope, importPath, sourceUri: 'package:flutter/src/widgets/debug.dart');
     } catch (e) {
       errors.add('Failed to register variable "debugPrintBuildScope": $e');
     }
     }
     if (include == null || include('package:flutter/src/widgets/debug.dart')) {
     try {
-      interpreter.registerGlobalVariable('debugPrintScheduleBuildForStacks', $flutter_112.debugPrintScheduleBuildForStacks, importPath, sourceUri: 'package:flutter/src/widgets/debug.dart');
+      interpreter.registerGlobalVariable('debugPrintScheduleBuildForStacks', $flutter_111.debugPrintScheduleBuildForStacks, importPath, sourceUri: 'package:flutter/src/widgets/debug.dart');
     } catch (e) {
       errors.add('Failed to register variable "debugPrintScheduleBuildForStacks": $e');
     }
     }
     if (include == null || include('package:flutter/src/widgets/debug.dart')) {
     try {
-      interpreter.registerGlobalVariable('debugPrintGlobalKeyedWidgetLifecycle', $flutter_112.debugPrintGlobalKeyedWidgetLifecycle, importPath, sourceUri: 'package:flutter/src/widgets/debug.dart');
+      interpreter.registerGlobalVariable('debugPrintGlobalKeyedWidgetLifecycle', $flutter_111.debugPrintGlobalKeyedWidgetLifecycle, importPath, sourceUri: 'package:flutter/src/widgets/debug.dart');
     } catch (e) {
       errors.add('Failed to register variable "debugPrintGlobalKeyedWidgetLifecycle": $e');
     }
     }
     if (include == null || include('package:flutter/src/widgets/debug.dart')) {
     try {
-      interpreter.registerGlobalVariable('debugProfileBuildsEnabled', $flutter_112.debugProfileBuildsEnabled, importPath, sourceUri: 'package:flutter/src/widgets/debug.dart');
+      interpreter.registerGlobalVariable('debugProfileBuildsEnabled', $flutter_111.debugProfileBuildsEnabled, importPath, sourceUri: 'package:flutter/src/widgets/debug.dart');
     } catch (e) {
       errors.add('Failed to register variable "debugProfileBuildsEnabled": $e');
     }
     }
     if (include == null || include('package:flutter/src/widgets/debug.dart')) {
     try {
-      interpreter.registerGlobalVariable('debugProfileBuildsEnabledUserWidgets', $flutter_112.debugProfileBuildsEnabledUserWidgets, importPath, sourceUri: 'package:flutter/src/widgets/debug.dart');
+      interpreter.registerGlobalVariable('debugProfileBuildsEnabledUserWidgets', $flutter_111.debugProfileBuildsEnabledUserWidgets, importPath, sourceUri: 'package:flutter/src/widgets/debug.dart');
     } catch (e) {
       errors.add('Failed to register variable "debugProfileBuildsEnabledUserWidgets": $e');
     }
     }
     if (include == null || include('package:flutter/src/widgets/debug.dart')) {
     try {
-      interpreter.registerGlobalVariable('debugEnhanceBuildTimelineArguments', $flutter_112.debugEnhanceBuildTimelineArguments, importPath, sourceUri: 'package:flutter/src/widgets/debug.dart');
+      interpreter.registerGlobalVariable('debugEnhanceBuildTimelineArguments', $flutter_111.debugEnhanceBuildTimelineArguments, importPath, sourceUri: 'package:flutter/src/widgets/debug.dart');
     } catch (e) {
       errors.add('Failed to register variable "debugEnhanceBuildTimelineArguments": $e');
     }
     }
     if (include == null || include('package:flutter/src/widgets/debug.dart')) {
     try {
-      interpreter.registerGlobalVariable('debugHighlightDeprecatedWidgets', $flutter_112.debugHighlightDeprecatedWidgets, importPath, sourceUri: 'package:flutter/src/widgets/debug.dart');
+      interpreter.registerGlobalVariable('debugHighlightDeprecatedWidgets', $flutter_111.debugHighlightDeprecatedWidgets, importPath, sourceUri: 'package:flutter/src/widgets/debug.dart');
     } catch (e) {
       errors.add('Failed to register variable "debugHighlightDeprecatedWidgets": $e');
     }
     }
     if (include == null || include('package:flutter/src/widgets/debug.dart')) {
     try {
-      interpreter.registerGlobalVariable('debugPaintFocusBoxes', $flutter_112.debugPaintFocusBoxes, importPath, sourceUri: 'package:flutter/src/widgets/debug.dart');
+      interpreter.registerGlobalVariable('debugPaintFocusBoxes', $flutter_111.debugPaintFocusBoxes, importPath, sourceUri: 'package:flutter/src/widgets/debug.dart');
     } catch (e) {
       errors.add('Failed to register variable "debugPaintFocusBoxes": $e');
     }
     }
     if (include == null || include('package:flutter/src/widgets/editable_text.dart')) {
     try {
-      interpreter.registerGlobalVariable('kDefaultContentInsertionMimeTypes', $flutter_118.kDefaultContentInsertionMimeTypes, importPath, sourceUri: 'package:flutter/src/widgets/editable_text.dart');
+      interpreter.registerGlobalVariable('kDefaultContentInsertionMimeTypes', $flutter_117.kDefaultContentInsertionMimeTypes, importPath, sourceUri: 'package:flutter/src/widgets/editable_text.dart');
     } catch (e) {
       errors.add('Failed to register variable "kDefaultContentInsertionMimeTypes": $e');
     }
     }
     if (include == null || include('package:flutter/src/widgets/focus_manager.dart')) {
     try {
-      interpreter.registerGlobalVariable('debugFocusChanges', $flutter_120.debugFocusChanges, importPath, sourceUri: 'package:flutter/src/widgets/focus_manager.dart');
+      interpreter.registerGlobalVariable('debugFocusChanges', $flutter_119.debugFocusChanges, importPath, sourceUri: 'package:flutter/src/widgets/focus_manager.dart');
     } catch (e) {
       errors.add('Failed to register variable "debugFocusChanges": $e');
     }
     }
     if (include == null || include('package:flutter/src/widgets/icon_data.dart')) {
     try {
-      interpreter.registerGlobalVariable('staticIconProvider', $flutter_126.staticIconProvider, importPath, sourceUri: 'package:flutter/src/widgets/icon_data.dart');
+      interpreter.registerGlobalVariable('staticIconProvider', $flutter_125.staticIconProvider, importPath, sourceUri: 'package:flutter/src/widgets/icon_data.dart');
     } catch (e) {
       errors.add('Failed to register variable "staticIconProvider": $e');
     }
     }
     if (include == null || include('package:flutter/src/widgets/navigator.dart')) {
     try {
-      interpreter.registerGlobalVariable('kDefaultRouteTraversalEdgeBehavior', $flutter_134.kDefaultRouteTraversalEdgeBehavior, importPath, sourceUri: 'package:flutter/src/widgets/navigator.dart');
+      interpreter.registerGlobalVariable('kDefaultRouteTraversalEdgeBehavior', $flutter_133.kDefaultRouteTraversalEdgeBehavior, importPath, sourceUri: 'package:flutter/src/widgets/navigator.dart');
     } catch (e) {
       errors.add('Failed to register variable "kDefaultRouteTraversalEdgeBehavior": $e');
     }
     }
     if (include == null || include('package:flutter/src/widgets/navigator.dart')) {
     try {
-      interpreter.registerGlobalVariable('kDefaultRouteDirectionalTraversalEdgeBehavior', $flutter_134.kDefaultRouteDirectionalTraversalEdgeBehavior, importPath, sourceUri: 'package:flutter/src/widgets/navigator.dart');
+      interpreter.registerGlobalVariable('kDefaultRouteDirectionalTraversalEdgeBehavior', $flutter_133.kDefaultRouteDirectionalTraversalEdgeBehavior, importPath, sourceUri: 'package:flutter/src/widgets/navigator.dart');
     } catch (e) {
       errors.add('Failed to register variable "kDefaultRouteDirectionalTraversalEdgeBehavior": $e');
     }
     }
     if (include == null || include('package:flutter/src/widgets/text_selection.dart')) {
     try {
-      interpreter.registerGlobalVariable('emptyTextSelectionControls', $flutter_164.emptyTextSelectionControls, importPath, sourceUri: 'package:flutter/src/widgets/text_selection.dart');
+      interpreter.registerGlobalVariable('emptyTextSelectionControls', $flutter_163.emptyTextSelectionControls, importPath, sourceUri: 'package:flutter/src/widgets/text_selection.dart');
     } catch (e) {
       errors.add('Failed to register variable "emptyTextSelectionControls": $e');
     }
     }
     if (include == null || include('package:flutter/src/widgets/widget_inspector.dart')) {
     try {
-      interpreter.registerGlobalVariable('widgetFactory', $flutter_168.widgetFactory, importPath, sourceUri: 'package:flutter/src/widgets/widget_inspector.dart');
+      interpreter.registerGlobalVariable('widgetFactory', $flutter_167.widgetFactory, importPath, sourceUri: 'package:flutter/src/widgets/widget_inspector.dart');
     } catch (e) {
       errors.add('Failed to register variable "widgetFactory": $e');
     }
     }
     if (include == null || include('package:flutter/src/widgets/focus_manager.dart')) {
-    interpreter.registerGlobalGetter('primaryFocus', () => $flutter_120.primaryFocus, importPath, sourceUri: 'package:flutter/src/widgets/focus_manager.dart');
+    interpreter.registerGlobalGetter('primaryFocus', () => $flutter_119.primaryFocus, importPath, sourceUri: 'package:flutter/src/widgets/focus_manager.dart');
     }
 
     if (errors.isNotEmpty) {
@@ -2264,21 +2263,21 @@ class FlutterCupertinoBridge {
       },
       'debugCheckHasCupertinoLocalizations': (visitor, positional, named, typeArgs) {
         D4.requireMinArgs(positional, 1, 'debugCheckHasCupertinoLocalizations');
-        final context = D4.getRequiredArg<$flutter_123.BuildContext>(positional, 0, 'context', 'debugCheckHasCupertinoLocalizations');
+        final context = D4.getRequiredArg<$flutter_122.BuildContext>(positional, 0, 'context', 'debugCheckHasCupertinoLocalizations');
         return $flutter_16.debugCheckHasCupertinoLocalizations(context);
       },
       'showCupertinoModalPopup': (visitor, positional, named, typeArgs) {
-        final context = D4.getRequiredNamedArg<$flutter_123.BuildContext>(named, 'context', 'showCupertinoModalPopup');
+        final context = D4.getRequiredNamedArg<$flutter_122.BuildContext>(named, 'context', 'showCupertinoModalPopup');
         final builderRaw = named['builder'];
         if (builderRaw == null) {
           throw ArgumentError('showCupertinoModalPopup: Missing required named argument "builder"');
         }
-        final builder = (($flutter_123.BuildContext p0) { return D4.extractBridgedArg<$flutter_123.Widget>(D4.callInterpreterCallback(visitor!, builderRaw, [p0]), 'callback', visitor) as $flutter_123.Widget; }) as $flutter_123.Widget Function($flutter_123.BuildContext);
+        final builder = (($flutter_122.BuildContext p0) { return D4.extractBridgedArg<$flutter_122.Widget>(D4.callInterpreterCallback(visitor!, builderRaw, [p0]), 'callback', visitor) as $flutter_122.Widget; }) as $flutter_122.Widget Function($flutter_122.BuildContext);
         final filter = D4.getOptionalNamedArg<ImageFilter?>(named, 'filter');
         final barrierDismissible = D4.getNamedArgWithDefault<bool>(named, 'barrierDismissible', true);
         final useRootNavigator = D4.getNamedArgWithDefault<bool>(named, 'useRootNavigator', true);
         final semanticsDismissible = D4.getNamedArgWithDefault<bool>(named, 'semanticsDismissible', false);
-        final routeSettings = D4.getOptionalNamedArg<$flutter_134.RouteSettings?>(named, 'routeSettings');
+        final routeSettings = D4.getOptionalNamedArg<$flutter_133.RouteSettings?>(named, 'routeSettings');
         final anchorPoint = D4.getOptionalNamedArg<Offset?>(named, 'anchorPoint');
         final requestFocus = D4.getOptionalNamedArg<bool?>(named, 'requestFocus');
         if (!named.containsKey('barrierColor')) {
@@ -2291,32 +2290,32 @@ class FlutterCupertinoBridge {
         throw StateError('Unreachable: all named parameter combinations should be covered');
       },
       'showCupertinoDialog': (visitor, positional, named, typeArgs) {
-        final context = D4.getRequiredNamedArg<$flutter_123.BuildContext>(named, 'context', 'showCupertinoDialog');
+        final context = D4.getRequiredNamedArg<$flutter_122.BuildContext>(named, 'context', 'showCupertinoDialog');
         final builderRaw = named['builder'];
         if (builderRaw == null) {
           throw ArgumentError('showCupertinoDialog: Missing required named argument "builder"');
         }
-        final builder = (($flutter_123.BuildContext p0) { return D4.extractBridgedArg<$flutter_123.Widget>(D4.callInterpreterCallback(visitor!, builderRaw, [p0]), 'callback', visitor) as $flutter_123.Widget; }) as $flutter_123.Widget Function($flutter_123.BuildContext);
+        final builder = (($flutter_122.BuildContext p0) { return D4.extractBridgedArg<$flutter_122.Widget>(D4.callInterpreterCallback(visitor!, builderRaw, [p0]), 'callback', visitor) as $flutter_122.Widget; }) as $flutter_122.Widget Function($flutter_122.BuildContext);
         final barrierLabel = D4.getOptionalNamedArg<String?>(named, 'barrierLabel');
         final barrierColor = D4.getOptionalNamedArg<Color?>(named, 'barrierColor');
         final useRootNavigator = D4.getNamedArgWithDefault<bool>(named, 'useRootNavigator', true);
         final barrierDismissible = D4.getNamedArgWithDefault<bool>(named, 'barrierDismissible', false);
-        final routeSettings = D4.getOptionalNamedArg<$flutter_134.RouteSettings?>(named, 'routeSettings');
+        final routeSettings = D4.getOptionalNamedArg<$flutter_133.RouteSettings?>(named, 'routeSettings');
         final anchorPoint = D4.getOptionalNamedArg<Offset?>(named, 'anchorPoint');
         final requestFocus = D4.getOptionalNamedArg<bool?>(named, 'requestFocus');
         return $flutter_37.showCupertinoDialog<dynamic>(context: context, builder: builder, barrierLabel: barrierLabel, barrierColor: barrierColor, useRootNavigator: useRootNavigator, barrierDismissible: barrierDismissible, routeSettings: routeSettings, anchorPoint: anchorPoint, requestFocus: requestFocus);
       },
       'showCupertinoSheet': (visitor, positional, named, typeArgs) {
-        final context = D4.getRequiredNamedArg<$flutter_123.BuildContext>(named, 'context', 'showCupertinoSheet');
+        final context = D4.getRequiredNamedArg<$flutter_122.BuildContext>(named, 'context', 'showCupertinoSheet');
         final pageBuilderRaw = named['pageBuilder'];
-        final pageBuilder = pageBuilderRaw == null ? null : (($flutter_123.BuildContext p0) { return D4.extractBridgedArg<$flutter_123.Widget>(D4.callInterpreterCallback(visitor!, pageBuilderRaw, [p0]), 'callback', visitor) as $flutter_123.Widget; }) as $flutter_123.Widget Function($flutter_123.BuildContext);
+        final pageBuilder = pageBuilderRaw == null ? null : (($flutter_122.BuildContext p0) { return D4.extractBridgedArg<$flutter_122.Widget>(D4.callInterpreterCallback(visitor!, pageBuilderRaw, [p0]), 'callback', visitor) as $flutter_122.Widget; }) as $flutter_122.Widget Function($flutter_122.BuildContext);
         final builderRaw = named['builder'];
-        final builder = builderRaw == null ? null : (($flutter_123.BuildContext p0) { return D4.extractBridgedArg<$flutter_123.Widget>(D4.callInterpreterCallback(visitor!, builderRaw, [p0]), 'callback', visitor) as $flutter_123.Widget; }) as $flutter_123.Widget Function($flutter_123.BuildContext);
+        final builder = builderRaw == null ? null : (($flutter_122.BuildContext p0) { return D4.extractBridgedArg<$flutter_122.Widget>(D4.callInterpreterCallback(visitor!, builderRaw, [p0]), 'callback', visitor) as $flutter_122.Widget; }) as $flutter_122.Widget Function($flutter_122.BuildContext);
         final scrollableBuilderRaw = named['scrollableBuilder'];
-        final scrollableBuilder = scrollableBuilderRaw == null ? null : (($flutter_123.BuildContext p0, $flutter_148.ScrollController p1) { return D4.extractBridgedArg<$flutter_123.Widget>(D4.callInterpreterCallback(visitor!, scrollableBuilderRaw, [p0, p1]), 'callback', visitor) as $flutter_123.Widget; }) as $flutter_123.Widget Function($flutter_123.BuildContext, $flutter_148.ScrollController);
+        final scrollableBuilder = scrollableBuilderRaw == null ? null : (($flutter_122.BuildContext p0, $flutter_147.ScrollController p1) { return D4.extractBridgedArg<$flutter_122.Widget>(D4.callInterpreterCallback(visitor!, scrollableBuilderRaw, [p0, p1]), 'callback', visitor) as $flutter_122.Widget; }) as $flutter_122.Widget Function($flutter_122.BuildContext, $flutter_147.ScrollController);
         final useNestedNavigation = D4.getNamedArgWithDefault<bool>(named, 'useNestedNavigation', false);
         final enableDrag = D4.getNamedArgWithDefault<bool>(named, 'enableDrag', true);
-        final settings = D4.getOptionalNamedArg<$flutter_134.RouteSettings?>(named, 'settings');
+        final settings = D4.getOptionalNamedArg<$flutter_133.RouteSettings?>(named, 'settings');
         final topGap = D4.getOptionalNamedArg<double?>(named, 'topGap');
         final showDragHandle = D4.getNamedArgWithDefault<bool>(named, 'showDragHandle', false);
         return $flutter_41.showCupertinoSheet<dynamic>(context: context, pageBuilder: pageBuilder, builder: builder, scrollableBuilder: scrollableBuilder, useNestedNavigation: useNestedNavigation, enableDrag: enableDrag, settings: settings, topGap: topGap, showDragHandle: showDragHandle);
@@ -2331,180 +2330,180 @@ class FlutterCupertinoBridge {
           throw ArgumentError('basicLocaleListResolution: Missing required argument "supportedLocales" at position 1');
         }
         final supportedLocales = D4.coerceList<Locale>(positional[1], 'supportedLocales');
-        return $flutter_102.basicLocaleListResolution(preferredLocales, supportedLocales);
+        return $flutter_101.basicLocaleListResolution(preferredLocales, supportedLocales);
       },
       'getAxisDirectionFromAxisReverseAndDirectionality': (visitor, positional, named, typeArgs) {
         D4.requireMinArgs(positional, 3, 'getAxisDirectionFromAxisReverseAndDirectionality');
-        final context = D4.getRequiredArg<$flutter_123.BuildContext>(positional, 0, 'context', 'getAxisDirectionFromAxisReverseAndDirectionality');
+        final context = D4.getRequiredArg<$flutter_122.BuildContext>(positional, 0, 'context', 'getAxisDirectionFromAxisReverseAndDirectionality');
         final axis = D4.getRequiredArg<$flutter_68.Axis>(positional, 1, 'axis', 'getAxisDirectionFromAxisReverseAndDirectionality');
         final reverse = D4.getRequiredArg<bool>(positional, 2, 'reverse', 'getAxisDirectionFromAxisReverseAndDirectionality');
-        return $flutter_107.getAxisDirectionFromAxisReverseAndDirectionality(context, axis, reverse);
+        return $flutter_106.getAxisDirectionFromAxisReverseAndDirectionality(context, axis, reverse);
       },
       'runApp': (visitor, positional, named, typeArgs) {
         D4.requireMinArgs(positional, 1, 'runApp');
-        final app = D4.getRequiredArg<$flutter_123.Widget>(positional, 0, 'app', 'runApp');
-        return $flutter_108.runApp(app);
+        final app = D4.getRequiredArg<$flutter_122.Widget>(positional, 0, 'app', 'runApp');
+        return $flutter_107.runApp(app);
       },
       'runWidget': (visitor, positional, named, typeArgs) {
         D4.requireMinArgs(positional, 1, 'runWidget');
-        final app = D4.getRequiredArg<$flutter_123.Widget>(positional, 0, 'app', 'runWidget');
-        return $flutter_108.runWidget(app);
+        final app = D4.getRequiredArg<$flutter_122.Widget>(positional, 0, 'app', 'runWidget');
+        return $flutter_107.runWidget(app);
       },
       'debugDumpApp': (visitor, positional, named, typeArgs) {
-        return $flutter_108.debugDumpApp();
+        return $flutter_107.debugDumpApp();
       },
       'debugChildrenHaveDuplicateKeys': (visitor, positional, named, typeArgs) {
         D4.requireMinArgs(positional, 2, 'debugChildrenHaveDuplicateKeys');
-        final parent = D4.getRequiredArg<$flutter_123.Widget>(positional, 0, 'parent', 'debugChildrenHaveDuplicateKeys');
+        final parent = D4.getRequiredArg<$flutter_122.Widget>(positional, 0, 'parent', 'debugChildrenHaveDuplicateKeys');
         if (positional.length <= 1) {
           throw ArgumentError('debugChildrenHaveDuplicateKeys: Missing required argument "children" at position 1');
         }
-        final children = D4.coerceList<$flutter_123.Widget>(positional[1], 'children');
+        final children = D4.coerceList<$flutter_122.Widget>(positional[1], 'children');
         final message = D4.getOptionalNamedArg<String?>(named, 'message');
-        return $flutter_112.debugChildrenHaveDuplicateKeys(parent, children, message: message);
+        return $flutter_111.debugChildrenHaveDuplicateKeys(parent, children, message: message);
       },
       'debugItemsHaveDuplicateKeys': (visitor, positional, named, typeArgs) {
         D4.requireMinArgs(positional, 1, 'debugItemsHaveDuplicateKeys');
         if (positional.isEmpty) {
           throw ArgumentError('debugItemsHaveDuplicateKeys: Missing required argument "items" at position 0');
         }
-        final items = D4.coerceList<$flutter_123.Widget>(positional[0], 'items');
-        return $flutter_112.debugItemsHaveDuplicateKeys(items);
+        final items = D4.coerceList<$flutter_122.Widget>(positional[0], 'items');
+        return $flutter_111.debugItemsHaveDuplicateKeys(items);
       },
       'debugCheckHasTable': (visitor, positional, named, typeArgs) {
         D4.requireMinArgs(positional, 1, 'debugCheckHasTable');
-        final context = D4.getRequiredArg<$flutter_123.BuildContext>(positional, 0, 'context', 'debugCheckHasTable');
-        return $flutter_112.debugCheckHasTable(context);
+        final context = D4.getRequiredArg<$flutter_122.BuildContext>(positional, 0, 'context', 'debugCheckHasTable');
+        return $flutter_111.debugCheckHasTable(context);
       },
       'debugCheckHasMediaQuery': (visitor, positional, named, typeArgs) {
         D4.requireMinArgs(positional, 1, 'debugCheckHasMediaQuery');
-        final context = D4.getRequiredArg<$flutter_123.BuildContext>(positional, 0, 'context', 'debugCheckHasMediaQuery');
-        return $flutter_112.debugCheckHasMediaQuery(context);
+        final context = D4.getRequiredArg<$flutter_122.BuildContext>(positional, 0, 'context', 'debugCheckHasMediaQuery');
+        return $flutter_111.debugCheckHasMediaQuery(context);
       },
       'debugCheckHasDirectionality': (visitor, positional, named, typeArgs) {
         D4.requireMinArgs(positional, 1, 'debugCheckHasDirectionality');
-        final context = D4.getRequiredArg<$flutter_123.BuildContext>(positional, 0, 'context', 'debugCheckHasDirectionality');
+        final context = D4.getRequiredArg<$flutter_122.BuildContext>(positional, 0, 'context', 'debugCheckHasDirectionality');
         final why = D4.getOptionalNamedArg<String?>(named, 'why');
         final hint = D4.getOptionalNamedArg<String?>(named, 'hint');
         final alternative = D4.getOptionalNamedArg<String?>(named, 'alternative');
-        return $flutter_112.debugCheckHasDirectionality(context, why: why, hint: hint, alternative: alternative);
+        return $flutter_111.debugCheckHasDirectionality(context, why: why, hint: hint, alternative: alternative);
       },
       'debugWidgetBuilderValue': (visitor, positional, named, typeArgs) {
         D4.requireMinArgs(positional, 2, 'debugWidgetBuilderValue');
-        final widget = D4.getRequiredArg<$flutter_123.Widget>(positional, 0, 'widget', 'debugWidgetBuilderValue');
-        final built = D4.getRequiredArg<$flutter_123.Widget?>(positional, 1, 'built', 'debugWidgetBuilderValue');
-        return $flutter_112.debugWidgetBuilderValue(widget, built);
+        final widget = D4.getRequiredArg<$flutter_122.Widget>(positional, 0, 'widget', 'debugWidgetBuilderValue');
+        final built = D4.getRequiredArg<$flutter_122.Widget?>(positional, 1, 'built', 'debugWidgetBuilderValue');
+        return $flutter_111.debugWidgetBuilderValue(widget, built);
       },
       'debugCheckHasWidgetsLocalizations': (visitor, positional, named, typeArgs) {
         D4.requireMinArgs(positional, 1, 'debugCheckHasWidgetsLocalizations');
-        final context = D4.getRequiredArg<$flutter_123.BuildContext>(positional, 0, 'context', 'debugCheckHasWidgetsLocalizations');
-        return $flutter_112.debugCheckHasWidgetsLocalizations(context);
+        final context = D4.getRequiredArg<$flutter_122.BuildContext>(positional, 0, 'context', 'debugCheckHasWidgetsLocalizations');
+        return $flutter_111.debugCheckHasWidgetsLocalizations(context);
       },
       'debugCheckHasOverlay': (visitor, positional, named, typeArgs) {
         D4.requireMinArgs(positional, 1, 'debugCheckHasOverlay');
-        final context = D4.getRequiredArg<$flutter_123.BuildContext>(positional, 0, 'context', 'debugCheckHasOverlay');
-        return $flutter_112.debugCheckHasOverlay(context);
+        final context = D4.getRequiredArg<$flutter_122.BuildContext>(positional, 0, 'context', 'debugCheckHasOverlay');
+        return $flutter_111.debugCheckHasOverlay(context);
       },
       'debugAssertAllWidgetVarsUnset': (visitor, positional, named, typeArgs) {
         D4.requireMinArgs(positional, 1, 'debugAssertAllWidgetVarsUnset');
         final reason = D4.getRequiredArg<String>(positional, 0, 'reason', 'debugAssertAllWidgetVarsUnset');
-        return $flutter_112.debugAssertAllWidgetVarsUnset(reason);
+        return $flutter_111.debugAssertAllWidgetVarsUnset(reason);
       },
       'intentForMacOSSelector': (visitor, positional, named, typeArgs) {
         D4.requireMinArgs(positional, 1, 'intentForMacOSSelector');
         final selectorName = D4.getRequiredArg<String>(positional, 0, 'selectorName', 'intentForMacOSSelector');
-        return $flutter_113.intentForMacOSSelector(selectorName);
+        return $flutter_112.intentForMacOSSelector(selectorName);
       },
       'showRawDialog': (visitor, positional, named, typeArgs) {
-        final context = D4.getRequiredNamedArg<$flutter_123.BuildContext>(named, 'context', 'showRawDialog');
+        final context = D4.getRequiredNamedArg<$flutter_122.BuildContext>(named, 'context', 'showRawDialog');
         final builderRaw = named['builder'];
         if (builderRaw == null) {
           throw ArgumentError('showRawDialog: Missing required named argument "builder"');
         }
-        final builder = (($flutter_123.BuildContext p0) { return D4.extractBridgedArg<$flutter_123.Widget>(D4.callInterpreterCallback(visitor!, builderRaw, [p0]), 'callback', visitor) as $flutter_123.Widget; }) as $flutter_123.Widget Function($flutter_123.BuildContext);
+        final builder = (($flutter_122.BuildContext p0) { return D4.extractBridgedArg<$flutter_122.Widget>(D4.callInterpreterCallback(visitor!, builderRaw, [p0]), 'callback', visitor) as $flutter_122.Widget; }) as $flutter_122.Widget Function($flutter_122.BuildContext);
         final routeBuilderRaw = named['routeBuilder'];
-        final routeBuilder = routeBuilderRaw == null ? null : (($flutter_123.BuildContext p0, $flutter_123.Widget Function($flutter_123.BuildContext) p1) { return D4.extractBridgedArg<$flutter_134.Route<dynamic>>(D4.callInterpreterCallback(visitor!, routeBuilderRaw, [p0, p1]), 'callback', visitor) as $flutter_134.Route<dynamic>; }) as $flutter_134.Route<dynamic> Function($flutter_123.BuildContext, $flutter_123.Widget Function($flutter_123.BuildContext));
+        final routeBuilder = routeBuilderRaw == null ? null : (($flutter_122.BuildContext p0, $flutter_122.Widget Function($flutter_122.BuildContext) p1) { return D4.extractBridgedArg<$flutter_133.Route<dynamic>>(D4.callInterpreterCallback(visitor!, routeBuilderRaw, [p0, p1]), 'callback', visitor) as $flutter_133.Route<dynamic>; }) as $flutter_133.Route<dynamic> Function($flutter_122.BuildContext, $flutter_122.Widget Function($flutter_122.BuildContext));
         final useRootNavigator = D4.getNamedArgWithDefault<bool>(named, 'useRootNavigator', true);
-        final routeSettings = D4.getOptionalNamedArg<$flutter_134.RouteSettings?>(named, 'routeSettings');
+        final routeSettings = D4.getOptionalNamedArg<$flutter_133.RouteSettings?>(named, 'routeSettings');
         final fullscreenDialog = D4.getNamedArgWithDefault<bool>(named, 'fullscreenDialog', false);
-        return $flutter_114.showRawDialog<dynamic>(context: context, builder: builder, routeBuilder: routeBuilder, useRootNavigator: useRootNavigator, routeSettings: routeSettings, fullscreenDialog: fullscreenDialog);
+        return $flutter_113.showRawDialog<dynamic>(context: context, builder: builder, routeBuilder: routeBuilder, useRootNavigator: useRootNavigator, routeSettings: routeSettings, fullscreenDialog: fullscreenDialog);
       },
       'childDragAnchorStrategy': (visitor, positional, named, typeArgs) {
         D4.requireMinArgs(positional, 3, 'childDragAnchorStrategy');
-        final draggable = D4.getRequiredArg<$flutter_116.Draggable<Object>>(positional, 0, 'draggable', 'childDragAnchorStrategy');
-        final context = D4.getRequiredArg<$flutter_123.BuildContext>(positional, 1, 'context', 'childDragAnchorStrategy');
+        final draggable = D4.getRequiredArg<$flutter_115.Draggable<Object>>(positional, 0, 'draggable', 'childDragAnchorStrategy');
+        final context = D4.getRequiredArg<$flutter_122.BuildContext>(positional, 1, 'context', 'childDragAnchorStrategy');
         final position = D4.getRequiredArg<Offset>(positional, 2, 'position', 'childDragAnchorStrategy');
-        return $flutter_116.childDragAnchorStrategy(draggable, context, position);
+        return $flutter_115.childDragAnchorStrategy(draggable, context, position);
       },
       'pointerDragAnchorStrategy': (visitor, positional, named, typeArgs) {
         D4.requireMinArgs(positional, 3, 'pointerDragAnchorStrategy');
-        final draggable = D4.getRequiredArg<$flutter_116.Draggable<Object>>(positional, 0, 'draggable', 'pointerDragAnchorStrategy');
-        final context = D4.getRequiredArg<$flutter_123.BuildContext>(positional, 1, 'context', 'pointerDragAnchorStrategy');
+        final draggable = D4.getRequiredArg<$flutter_115.Draggable<Object>>(positional, 0, 'draggable', 'pointerDragAnchorStrategy');
+        final context = D4.getRequiredArg<$flutter_122.BuildContext>(positional, 1, 'context', 'pointerDragAnchorStrategy');
         final position = D4.getRequiredArg<Offset>(positional, 2, 'position', 'pointerDragAnchorStrategy');
-        return $flutter_116.pointerDragAnchorStrategy(draggable, context, position);
+        return $flutter_115.pointerDragAnchorStrategy(draggable, context, position);
       },
       'combineKeyEventResults': (visitor, positional, named, typeArgs) {
         D4.requireMinArgs(positional, 1, 'combineKeyEventResults');
         if (positional.isEmpty) {
           throw ArgumentError('combineKeyEventResults: Missing required argument "results" at position 0');
         }
-        final results = D4.coerceList<$flutter_120.KeyEventResult>(positional[0], 'results');
-        return $flutter_120.combineKeyEventResults(results);
+        final results = D4.coerceList<$flutter_119.KeyEventResult>(positional[0], 'results');
+        return $flutter_119.combineKeyEventResults(results);
       },
       'debugDescribeFocusTree': (visitor, positional, named, typeArgs) {
-        return $flutter_120.debugDescribeFocusTree();
+        return $flutter_119.debugDescribeFocusTree();
       },
       'debugDumpFocusTree': (visitor, positional, named, typeArgs) {
-        return $flutter_120.debugDumpFocusTree();
+        return $flutter_119.debugDumpFocusTree();
       },
       'createLocalImageConfiguration': (visitor, positional, named, typeArgs) {
         D4.requireMinArgs(positional, 1, 'createLocalImageConfiguration');
-        final context = D4.getRequiredArg<$flutter_123.BuildContext>(positional, 0, 'context', 'createLocalImageConfiguration');
+        final context = D4.getRequiredArg<$flutter_122.BuildContext>(positional, 0, 'context', 'createLocalImageConfiguration');
         final size = D4.getOptionalNamedArg<Size?>(named, 'size');
-        return $flutter_128.createLocalImageConfiguration(context, size: size);
+        return $flutter_127.createLocalImageConfiguration(context, size: size);
       },
       'precacheImage': (visitor, positional, named, typeArgs) {
         D4.requireMinArgs(positional, 2, 'precacheImage');
         final provider = D4.getRequiredArg<$flutter_76.ImageProvider<Object>>(positional, 0, 'provider', 'precacheImage');
-        final context = D4.getRequiredArg<$flutter_123.BuildContext>(positional, 1, 'context', 'precacheImage');
+        final context = D4.getRequiredArg<$flutter_122.BuildContext>(positional, 1, 'context', 'precacheImage');
         final size = D4.getOptionalNamedArg<Size?>(named, 'size');
         final onErrorRaw = named['onError'];
         final onError = onErrorRaw == null ? null : (Object p0, StackTrace? p1) async { D4.callInterpreterCallback(visitor!, onErrorRaw, [p0, p1]); await Future.delayed(const Duration(milliseconds: 1)); };
-        return $flutter_128.precacheImage(provider, context, size: size, onError: onError);
+        return $flutter_127.precacheImage(provider, context, size: size, onError: onError);
       },
       'showGeneralDialog': (visitor, positional, named, typeArgs) {
-        final context = D4.getRequiredNamedArg<$flutter_123.BuildContext>(named, 'context', 'showGeneralDialog');
+        final context = D4.getRequiredNamedArg<$flutter_122.BuildContext>(named, 'context', 'showGeneralDialog');
         final pageBuilderRaw = named['pageBuilder'];
         if (pageBuilderRaw == null) {
           throw ArgumentError('showGeneralDialog: Missing required named argument "pageBuilder"');
         }
-        final pageBuilder = (($flutter_123.BuildContext p0, $flutter_1.Animation<double> p1, $flutter_1.Animation<double> p2) { return D4.extractBridgedArg<$flutter_123.Widget>(D4.callInterpreterCallback(visitor!, pageBuilderRaw, [p0, p1, p2]), 'callback', visitor) as $flutter_123.Widget; }) as $flutter_123.Widget Function($flutter_123.BuildContext, $flutter_1.Animation<double>, $flutter_1.Animation<double>);
+        final pageBuilder = (($flutter_122.BuildContext p0, $flutter_1.Animation<double> p1, $flutter_1.Animation<double> p2) { return D4.extractBridgedArg<$flutter_122.Widget>(D4.callInterpreterCallback(visitor!, pageBuilderRaw, [p0, p1, p2]), 'callback', visitor) as $flutter_122.Widget; }) as $flutter_122.Widget Function($flutter_122.BuildContext, $flutter_1.Animation<double>, $flutter_1.Animation<double>);
         final barrierDismissible = D4.getNamedArgWithDefault<bool>(named, 'barrierDismissible', false);
         final barrierLabel = D4.getOptionalNamedArg<String?>(named, 'barrierLabel');
         final barrierColor = D4.getNamedArgWithDefault<Color>(named, 'barrierColor', const $dart_ui.Color(0x80000000));
         final transitionDuration = D4.getNamedArgWithDefault<Duration>(named, 'transitionDuration', const Duration(milliseconds: 200));
         final transitionBuilderRaw = named['transitionBuilder'];
-        final transitionBuilder = transitionBuilderRaw == null ? null : (($flutter_123.BuildContext p0, $flutter_1.Animation<double> p1, $flutter_1.Animation<double> p2, $flutter_123.Widget p3) { return D4.extractBridgedArg<$flutter_123.Widget>(D4.callInterpreterCallback(visitor!, transitionBuilderRaw, [p0, p1, p2, p3]), 'callback', visitor) as $flutter_123.Widget; }) as $flutter_123.Widget Function($flutter_123.BuildContext, $flutter_1.Animation<double>, $flutter_1.Animation<double>, $flutter_123.Widget);
+        final transitionBuilder = transitionBuilderRaw == null ? null : (($flutter_122.BuildContext p0, $flutter_1.Animation<double> p1, $flutter_1.Animation<double> p2, $flutter_122.Widget p3) { return D4.extractBridgedArg<$flutter_122.Widget>(D4.callInterpreterCallback(visitor!, transitionBuilderRaw, [p0, p1, p2, p3]), 'callback', visitor) as $flutter_122.Widget; }) as $flutter_122.Widget Function($flutter_122.BuildContext, $flutter_1.Animation<double>, $flutter_1.Animation<double>, $flutter_122.Widget);
         final useRootNavigator = D4.getNamedArgWithDefault<bool>(named, 'useRootNavigator', true);
         final fullscreenDialog = D4.getNamedArgWithDefault<bool>(named, 'fullscreenDialog', false);
-        final routeSettings = D4.getOptionalNamedArg<$flutter_134.RouteSettings?>(named, 'routeSettings');
+        final routeSettings = D4.getOptionalNamedArg<$flutter_133.RouteSettings?>(named, 'routeSettings');
         final anchorPoint = D4.getOptionalNamedArg<Offset?>(named, 'anchorPoint');
         final requestFocus = D4.getOptionalNamedArg<bool?>(named, 'requestFocus');
-        return $flutter_146.showGeneralDialog(context: context, pageBuilder: pageBuilder, barrierDismissible: barrierDismissible, barrierLabel: barrierLabel, barrierColor: barrierColor, transitionDuration: transitionDuration, transitionBuilder: transitionBuilder, useRootNavigator: useRootNavigator, fullscreenDialog: fullscreenDialog, routeSettings: routeSettings, anchorPoint: anchorPoint, requestFocus: requestFocus);
+        return $flutter_145.showGeneralDialog(context: context, pageBuilder: pageBuilder, barrierDismissible: barrierDismissible, barrierLabel: barrierLabel, barrierColor: barrierColor, transitionDuration: transitionDuration, transitionBuilder: transitionBuilder, useRootNavigator: useRootNavigator, fullscreenDialog: fullscreenDialog, routeSettings: routeSettings, anchorPoint: anchorPoint, requestFocus: requestFocus);
       },
       'defaultScrollNotificationPredicate': (visitor, positional, named, typeArgs) {
         D4.requireMinArgs(positional, 1, 'defaultScrollNotificationPredicate');
-        final notification = D4.getRequiredArg<$flutter_149.ScrollNotification>(positional, 0, 'notification', 'defaultScrollNotificationPredicate');
-        return $flutter_149.defaultScrollNotificationPredicate(notification);
+        final notification = D4.getRequiredArg<$flutter_148.ScrollNotification>(positional, 0, 'notification', 'defaultScrollNotificationPredicate');
+        return $flutter_148.defaultScrollNotificationPredicate(notification);
       },
       'buildTextSpanWithSpellCheckSuggestions': (visitor, positional, named, typeArgs) {
         D4.requireMinArgs(positional, 5, 'buildTextSpanWithSpellCheckSuggestions');
-        final value = D4.getRequiredArg<$flutter_98.TextEditingValue>(positional, 0, 'value', 'buildTextSpanWithSpellCheckSuggestions');
+        final value = D4.getRequiredArg<$flutter_97.TextEditingValue>(positional, 0, 'value', 'buildTextSpanWithSpellCheckSuggestions');
         final composingWithinCurrentTextRange = D4.getRequiredArg<bool>(positional, 1, 'composingWithinCurrentTextRange', 'buildTextSpanWithSpellCheckSuggestions');
         final style = D4.getRequiredArg<$flutter_83.TextStyle?>(positional, 2, 'style', 'buildTextSpanWithSpellCheckSuggestions');
         final misspelledTextStyle = D4.getRequiredArg<$flutter_83.TextStyle>(positional, 3, 'misspelledTextStyle', 'buildTextSpanWithSpellCheckSuggestions');
-        final spellCheckResults = D4.getRequiredArg<$flutter_95.SpellCheckResults>(positional, 4, 'spellCheckResults', 'buildTextSpanWithSpellCheckSuggestions');
-        return $flutter_161.buildTextSpanWithSpellCheckSuggestions(value, composingWithinCurrentTextRange, style, misspelledTextStyle, spellCheckResults);
+        final spellCheckResults = D4.getRequiredArg<$flutter_94.SpellCheckResults>(positional, 4, 'spellCheckResults', 'buildTextSpanWithSpellCheckSuggestions');
+        return $flutter_160.buildTextSpanWithSpellCheckSuggestions(value, composingWithinCurrentTextRange, style, misspelledTextStyle, spellCheckResults);
       },
       'debugTransformDebugCreator': (visitor, positional, named, typeArgs) {
         D4.requireMinArgs(positional, 1, 'debugTransformDebugCreator');
@@ -2512,17 +2511,17 @@ class FlutterCupertinoBridge {
           throw ArgumentError('debugTransformDebugCreator: Missing required argument "properties" at position 0');
         }
         final properties = D4.coerceList<$flutter_58.DiagnosticsNode>(positional[0], 'properties');
-        return $flutter_168.debugTransformDebugCreator(properties);
+        return $flutter_167.debugTransformDebugCreator(properties);
       },
       'debugIsLocalCreationLocation': (visitor, positional, named, typeArgs) {
         D4.requireMinArgs(positional, 1, 'debugIsLocalCreationLocation');
         final object = D4.getRequiredArg<Object>(positional, 0, 'object', 'debugIsLocalCreationLocation');
-        return $flutter_168.debugIsLocalCreationLocation(object);
+        return $flutter_167.debugIsLocalCreationLocation(object);
       },
       'debugIsWidgetLocalCreation': (visitor, positional, named, typeArgs) {
         D4.requireMinArgs(positional, 1, 'debugIsWidgetLocalCreation');
-        final widget = D4.getRequiredArg<$flutter_123.Widget>(positional, 0, 'widget', 'debugIsWidgetLocalCreation');
-        return $flutter_168.debugIsWidgetLocalCreation(widget);
+        final widget = D4.getRequiredArg<$flutter_122.Widget>(positional, 0, 'widget', 'debugIsWidgetLocalCreation');
+        return $flutter_167.debugIsWidgetLocalCreation(widget);
       },
     };
   }
@@ -3017,7 +3016,7 @@ BridgedClass _createCupertinoLinearActivityIndicatorBridge() {
       'build': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_4.CupertinoLinearActivityIndicator>(target, 'CupertinoLinearActivityIndicator');
         D4.requireMinArgs(positional, 1, 'build');
-        final context = D4.getRequiredArg<$flutter_123.BuildContext>(positional, 0, 'context', 'build');
+        final context = D4.getRequiredArg<$flutter_122.BuildContext>(positional, 0, 'context', 'build');
         return (t as dynamic).build(context);
       },
       '==': (visitor, target, positional, named, typeArgs) {
@@ -3068,8 +3067,8 @@ BridgedClass _createCupertinoAdaptiveTextSelectionToolbarBridge() {
         if (!named.containsKey('children')) {
           throw ArgumentError('CupertinoAdaptiveTextSelectionToolbar: Missing required named argument "children"');
         }
-        final children = D4.coerceListOrNull<$flutter_123.Widget>(named['children'], 'children');
-        final anchors = D4.getRequiredNamedArg<$flutter_165.TextSelectionToolbarAnchors>(named, 'anchors', 'CupertinoAdaptiveTextSelectionToolbar');
+        final children = D4.coerceListOrNull<$flutter_122.Widget>(named['children'], 'children');
+        final anchors = D4.getRequiredNamedArg<$flutter_164.TextSelectionToolbarAnchors>(named, 'anchors', 'CupertinoAdaptiveTextSelectionToolbar');
         return $flutter_5.CupertinoAdaptiveTextSelectionToolbar(key: key, children: children, anchors: anchors);
       },
       'buttonItems': (visitor, positional, named) {
@@ -3077,13 +3076,13 @@ BridgedClass _createCupertinoAdaptiveTextSelectionToolbarBridge() {
         if (!named.containsKey('buttonItems')) {
           throw ArgumentError('CupertinoAdaptiveTextSelectionToolbar: Missing required named argument "buttonItems"');
         }
-        final buttonItems = D4.coerceListOrNull<$flutter_110.ContextMenuButtonItem>(named['buttonItems'], 'buttonItems');
-        final anchors = D4.getRequiredNamedArg<$flutter_165.TextSelectionToolbarAnchors>(named, 'anchors', 'CupertinoAdaptiveTextSelectionToolbar');
+        final buttonItems = D4.coerceListOrNull<$flutter_109.ContextMenuButtonItem>(named['buttonItems'], 'buttonItems');
+        final anchors = D4.getRequiredNamedArg<$flutter_164.TextSelectionToolbarAnchors>(named, 'anchors', 'CupertinoAdaptiveTextSelectionToolbar');
         return $flutter_5.CupertinoAdaptiveTextSelectionToolbar.buttonItems(key: key, buttonItems: buttonItems, anchors: anchors);
       },
       'editable': (visitor, positional, named) {
         final key = D4.getOptionalNamedArg<$flutter_59.Key?>(named, 'key');
-        final clipboardStatus = D4.getRequiredNamedArg<$flutter_164.ClipboardStatus>(named, 'clipboardStatus', 'CupertinoAdaptiveTextSelectionToolbar');
+        final clipboardStatus = D4.getRequiredNamedArg<$flutter_163.ClipboardStatus>(named, 'clipboardStatus', 'CupertinoAdaptiveTextSelectionToolbar');
         if (!named.containsKey('onCopy')) {
           throw ArgumentError('CupertinoAdaptiveTextSelectionToolbar: Missing required named argument "onCopy"');
         }
@@ -3116,12 +3115,12 @@ BridgedClass _createCupertinoAdaptiveTextSelectionToolbarBridge() {
           throw ArgumentError('CupertinoAdaptiveTextSelectionToolbar: Missing required named argument "onLiveTextInput"');
         }
         final onLiveTextInputRaw = named['onLiveTextInput'];
-        final anchors = D4.getRequiredNamedArg<$flutter_165.TextSelectionToolbarAnchors>(named, 'anchors', 'CupertinoAdaptiveTextSelectionToolbar');
+        final anchors = D4.getRequiredNamedArg<$flutter_164.TextSelectionToolbarAnchors>(named, 'anchors', 'CupertinoAdaptiveTextSelectionToolbar');
         return $flutter_5.CupertinoAdaptiveTextSelectionToolbar.editable(key: key, clipboardStatus: clipboardStatus, onCopy: onCopyRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onCopyRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onCut: onCutRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onCutRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onPaste: onPasteRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onPasteRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onSelectAll: onSelectAllRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onSelectAllRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onLookUp: onLookUpRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onLookUpRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onSearchWeb: onSearchWebRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onSearchWebRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onShare: onShareRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onShareRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onLiveTextInput: onLiveTextInputRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onLiveTextInputRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, anchors: anchors);
       },
       'editableText': (visitor, positional, named) {
         final key = D4.getOptionalNamedArg<$flutter_59.Key?>(named, 'key');
-        final editableTextState = D4.getRequiredNamedArg<$flutter_118.EditableTextState>(named, 'editableTextState', 'CupertinoAdaptiveTextSelectionToolbar');
+        final editableTextState = D4.getRequiredNamedArg<$flutter_117.EditableTextState>(named, 'editableTextState', 'CupertinoAdaptiveTextSelectionToolbar');
         return $flutter_5.CupertinoAdaptiveTextSelectionToolbar.editableText(key: key, editableTextState: editableTextState);
       },
       'selectable': (visitor, positional, named) {
@@ -3134,8 +3133,8 @@ BridgedClass _createCupertinoAdaptiveTextSelectionToolbarBridge() {
           throw ArgumentError('CupertinoAdaptiveTextSelectionToolbar: Missing required named argument "onSelectAll"');
         }
         final onSelectAllRaw = named['onSelectAll'];
-        final selectionGeometry = D4.getRequiredNamedArg<$flutter_89.SelectionGeometry>(named, 'selectionGeometry', 'CupertinoAdaptiveTextSelectionToolbar');
-        final anchors = D4.getRequiredNamedArg<$flutter_165.TextSelectionToolbarAnchors>(named, 'anchors', 'CupertinoAdaptiveTextSelectionToolbar');
+        final selectionGeometry = D4.getRequiredNamedArg<$flutter_88.SelectionGeometry>(named, 'selectionGeometry', 'CupertinoAdaptiveTextSelectionToolbar');
+        final anchors = D4.getRequiredNamedArg<$flutter_164.TextSelectionToolbarAnchors>(named, 'anchors', 'CupertinoAdaptiveTextSelectionToolbar');
         return $flutter_5.CupertinoAdaptiveTextSelectionToolbar.selectable(key: key, onCopy: () async { D4.callInterpreterCallback(visitor!, onCopyRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onSelectAll: () async { D4.callInterpreterCallback(visitor!, onSelectAllRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, selectionGeometry: selectionGeometry, anchors: anchors);
       },
     },
@@ -3194,7 +3193,7 @@ BridgedClass _createCupertinoAdaptiveTextSelectionToolbarBridge() {
       'build': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_5.CupertinoAdaptiveTextSelectionToolbar>(target, 'CupertinoAdaptiveTextSelectionToolbar');
         D4.requireMinArgs(positional, 1, 'build');
-        final context = D4.getRequiredArg<$flutter_123.BuildContext>(positional, 0, 'context', 'build');
+        final context = D4.getRequiredArg<$flutter_122.BuildContext>(positional, 0, 'context', 'build');
         return (t as dynamic).build(context);
       },
       '==': (visitor, target, positional, named, typeArgs) {
@@ -3208,11 +3207,11 @@ BridgedClass _createCupertinoAdaptiveTextSelectionToolbarBridge() {
     staticMethods: {
       'getAdaptiveButtons': (visitor, positional, named, typeArgs) {
         D4.requireMinArgs(positional, 2, 'getAdaptiveButtons');
-        final context = D4.getRequiredArg<$flutter_123.BuildContext>(positional, 0, 'context', 'getAdaptiveButtons');
+        final context = D4.getRequiredArg<$flutter_122.BuildContext>(positional, 0, 'context', 'getAdaptiveButtons');
         if (positional.length <= 1) {
           throw ArgumentError('getAdaptiveButtons: Missing required argument "buttonItems" at position 1');
         }
-        final buttonItems = D4.coerceList<$flutter_110.ContextMenuButtonItem>(positional[1], 'buttonItems');
+        final buttonItems = D4.coerceList<$flutter_109.ContextMenuButtonItem>(positional[1], 'buttonItems');
         return $flutter_5.CupertinoAdaptiveTextSelectionToolbar.getAdaptiveButtons(context, buttonItems);
       },
     },
@@ -3260,14 +3259,14 @@ BridgedClass _createCupertinoAppBridge() {
     constructors: {
       '': (visitor, positional, named) {
         final key = D4.getOptionalNamedArg<$flutter_59.Key?>(named, 'key');
-        final navigatorKey = D4.getOptionalNamedArg<$flutter_123.GlobalKey<$flutter_134.NavigatorState>?>(named, 'navigatorKey');
-        final home = D4.getOptionalNamedArg<$flutter_123.Widget?>(named, 'home');
+        final navigatorKey = D4.getOptionalNamedArg<$flutter_122.GlobalKey<$flutter_133.NavigatorState>?>(named, 'navigatorKey');
+        final home = D4.getOptionalNamedArg<$flutter_122.Widget?>(named, 'home');
         final theme = D4.getOptionalNamedArg<$flutter_54.CupertinoThemeData?>(named, 'theme');
-        var routes = <String, $flutter_123.Widget Function($flutter_123.BuildContext)>{};
+        var routes = <String, $flutter_122.Widget Function($flutter_122.BuildContext)>{};
         if (named.containsKey('routes') && named['routes'] != null) {
           // Convert map with function values inline
           final routesRaw = named['routes'] as Map?;
-          routes = <String, $flutter_123.Widget Function($flutter_123.BuildContext)>{};
+          routes = <String, $flutter_122.Widget Function($flutter_122.BuildContext)>{};
           if (routesRaw != null) {
             for (final entry in routesRaw.entries) {
               final k = D4.extractBridgedArg<String>(entry.key, 'routes[key]');
@@ -3275,14 +3274,14 @@ BridgedClass _createCupertinoAppBridge() {
               if (v == null) {
                 // Skip null values for non-nullable function type
               } else if (v is Callable) {
-                routes[k] = (($flutter_123.BuildContext p0) { return D4.extractBridgedArg<$flutter_123.Widget>(D4.callInterpreterCallback(visitor, v, [p0]), 'callback', visitor) as $flutter_123.Widget; }) as $flutter_123.Widget Function($flutter_123.BuildContext);
+                routes[k] = (($flutter_122.BuildContext p0) { return D4.extractBridgedArg<$flutter_122.Widget>(D4.callInterpreterCallback(visitor, v, [p0]), 'callback', visitor) as $flutter_122.Widget; }) as $flutter_122.Widget Function($flutter_122.BuildContext);
               } else {
-                routes[k] = v as $flutter_123.Widget Function($flutter_123.BuildContext);
+                routes[k] = v as $flutter_122.Widget Function($flutter_122.BuildContext);
               }
             }
           }
         } else {
-          routes = const <String, $flutter_123.Widget Function($flutter_123.BuildContext)>{};
+          routes = const <String, $flutter_122.Widget Function($flutter_122.BuildContext)>{};
         }
         final initialRoute = D4.getOptionalNamedArg<String?>(named, 'initialRoute');
         final onGenerateRouteRaw = named['onGenerateRoute'];
@@ -3290,14 +3289,14 @@ BridgedClass _createCupertinoAppBridge() {
         final onUnknownRouteRaw = named['onUnknownRoute'];
         final onNavigationNotificationRaw = named['onNavigationNotification'];
         final navigatorObservers = named.containsKey('navigatorObservers') && named['navigatorObservers'] != null
-            ? D4.coerceList<$flutter_134.NavigatorObserver>(named['navigatorObservers'], 'navigatorObservers')
-            : const <$flutter_134.NavigatorObserver>[];
+            ? D4.coerceList<$flutter_133.NavigatorObserver>(named['navigatorObservers'], 'navigatorObservers')
+            : const <$flutter_133.NavigatorObserver>[];
         final builderRaw = named['builder'];
         final title = D4.getOptionalNamedArg<String?>(named, 'title');
         final onGenerateTitleRaw = named['onGenerateTitle'];
         final color = D4.getOptionalNamedArg<Color?>(named, 'color');
         final locale = D4.getOptionalNamedArg<Locale?>(named, 'locale');
-        final localizationsDelegates = D4.coerceListOrNull<$flutter_131.LocalizationsDelegate>(named['localizationsDelegates'], 'localizationsDelegates');
+        final localizationsDelegates = D4.coerceListOrNull<$flutter_130.LocalizationsDelegate>(named['localizationsDelegates'], 'localizationsDelegates');
         final localeListResolutionCallbackRaw = named['localeListResolutionCallback'];
         final localeResolutionCallbackRaw = named['localeResolutionCallback'];
         final showPerformanceOverlay = D4.getNamedArgWithDefault<bool>(named, 'showPerformanceOverlay', false);
@@ -3305,27 +3304,26 @@ BridgedClass _createCupertinoAppBridge() {
         final checkerboardOffscreenLayers = D4.getNamedArgWithDefault<bool>(named, 'checkerboardOffscreenLayers', false);
         final showSemanticsDebugger = D4.getNamedArgWithDefault<bool>(named, 'showSemanticsDebugger', false);
         final debugShowCheckedModeBanner = D4.getNamedArgWithDefault<bool>(named, 'debugShowCheckedModeBanner', true);
-        final shortcuts = D4.coerceMapOrNull<$flutter_158.ShortcutActivator, $flutter_100.Intent>(named['shortcuts'], 'shortcuts');
-        final actions = D4.coerceMapOrNull<Type, $flutter_100.Action<$flutter_100.Intent>>(named['actions'], 'actions');
+        final shortcuts = D4.coerceMapOrNull<$flutter_157.ShortcutActivator, $flutter_99.Intent>(named['shortcuts'], 'shortcuts');
+        final actions = D4.coerceMapOrNull<Type, $flutter_99.Action<$flutter_99.Intent>>(named['actions'], 'actions');
         final restorationScopeId = D4.getOptionalNamedArg<String?>(named, 'restorationScopeId');
-        final scrollBehavior = D4.getOptionalNamedArg<$flutter_147.ScrollBehavior?>(named, 'scrollBehavior');
-        final useInheritedMediaQuery = D4.getNamedArgWithDefault<bool>(named, 'useInheritedMediaQuery', false);
+        final scrollBehavior = D4.getOptionalNamedArg<$flutter_146.ScrollBehavior?>(named, 'scrollBehavior');
         if (!named.containsKey('supportedLocales')) {
-          return $flutter_6.CupertinoApp(key: key, navigatorKey: navigatorKey, home: home, theme: theme, routes: routes, initialRoute: initialRoute, onGenerateRoute: onGenerateRouteRaw == null ? null : (($flutter_134.RouteSettings p0) { return D4.extractBridgedArg<$flutter_134.Route<dynamic>?>(D4.callInterpreterCallback(visitor!, onGenerateRouteRaw, [p0]), 'callback', visitor) as $flutter_134.Route<dynamic>?; }) as $flutter_134.Route<dynamic>? Function($flutter_134.RouteSettings), onGenerateInitialRoutes: onGenerateInitialRoutesRaw == null ? null : ((String p0) { return D4.coerceList<$flutter_134.Route<dynamic>>(D4.callInterpreterCallback(visitor!, onGenerateInitialRoutesRaw, [p0]), 'callback'); }) as List<$flutter_134.Route<dynamic>> Function(String), onUnknownRoute: onUnknownRouteRaw == null ? null : (($flutter_134.RouteSettings p0) { return D4.extractBridgedArg<$flutter_134.Route<dynamic>?>(D4.callInterpreterCallback(visitor!, onUnknownRouteRaw, [p0]), 'callback', visitor) as $flutter_134.Route<dynamic>?; }) as $flutter_134.Route<dynamic>? Function($flutter_134.RouteSettings), onNavigationNotification: onNavigationNotificationRaw == null ? null : (($flutter_134.NavigationNotification p0) { return D4.callInterpreterCallback(visitor!, onNavigationNotificationRaw, [p0]) as bool; }) as bool Function($flutter_134.NavigationNotification), navigatorObservers: navigatorObservers, builder: builderRaw == null ? null : (($flutter_123.BuildContext p0, $flutter_123.Widget? p1) { return D4.extractBridgedArg<$flutter_123.Widget>(D4.callInterpreterCallback(visitor!, builderRaw, [p0, p1]), 'callback', visitor) as $flutter_123.Widget; }) as $flutter_123.Widget Function($flutter_123.BuildContext, $flutter_123.Widget?), title: title, onGenerateTitle: onGenerateTitleRaw == null ? null : (($flutter_123.BuildContext p0) { return D4.callInterpreterCallback(visitor!, onGenerateTitleRaw, [p0]) as String; }) as String Function($flutter_123.BuildContext), color: color, locale: locale, localizationsDelegates: localizationsDelegates, localeListResolutionCallback: localeListResolutionCallbackRaw == null ? null : ((List<Locale>? p0, Iterable<Locale> p1) { return D4.extractBridgedArg<Locale?>(D4.callInterpreterCallback(visitor!, localeListResolutionCallbackRaw, [p0, p1]), 'callback', visitor) as Locale?; }) as Locale? Function(List<Locale>?, Iterable<Locale>), localeResolutionCallback: localeResolutionCallbackRaw == null ? null : ((Locale? p0, Iterable<Locale> p1) { return D4.extractBridgedArg<Locale?>(D4.callInterpreterCallback(visitor!, localeResolutionCallbackRaw, [p0, p1]), 'callback', visitor) as Locale?; }) as Locale? Function(Locale?, Iterable<Locale>), showPerformanceOverlay: showPerformanceOverlay, checkerboardRasterCacheImages: checkerboardRasterCacheImages, checkerboardOffscreenLayers: checkerboardOffscreenLayers, showSemanticsDebugger: showSemanticsDebugger, debugShowCheckedModeBanner: debugShowCheckedModeBanner, shortcuts: shortcuts, actions: actions, restorationScopeId: restorationScopeId, scrollBehavior: scrollBehavior, useInheritedMediaQuery: useInheritedMediaQuery);
+          return $flutter_6.CupertinoApp(key: key, navigatorKey: navigatorKey, home: home, theme: theme, routes: routes, initialRoute: initialRoute, onGenerateRoute: onGenerateRouteRaw == null ? null : (($flutter_133.RouteSettings p0) { return D4.extractBridgedArg<$flutter_133.Route<dynamic>?>(D4.callInterpreterCallback(visitor!, onGenerateRouteRaw, [p0]), 'callback', visitor) as $flutter_133.Route<dynamic>?; }) as $flutter_133.Route<dynamic>? Function($flutter_133.RouteSettings), onGenerateInitialRoutes: onGenerateInitialRoutesRaw == null ? null : ((String p0) { return D4.coerceList<$flutter_133.Route<dynamic>>(D4.callInterpreterCallback(visitor!, onGenerateInitialRoutesRaw, [p0]), 'callback'); }) as List<$flutter_133.Route<dynamic>> Function(String), onUnknownRoute: onUnknownRouteRaw == null ? null : (($flutter_133.RouteSettings p0) { return D4.extractBridgedArg<$flutter_133.Route<dynamic>?>(D4.callInterpreterCallback(visitor!, onUnknownRouteRaw, [p0]), 'callback', visitor) as $flutter_133.Route<dynamic>?; }) as $flutter_133.Route<dynamic>? Function($flutter_133.RouteSettings), onNavigationNotification: onNavigationNotificationRaw == null ? null : (($flutter_133.NavigationNotification p0) { return D4.callInterpreterCallback(visitor!, onNavigationNotificationRaw, [p0]) as bool; }) as bool Function($flutter_133.NavigationNotification), navigatorObservers: navigatorObservers, builder: builderRaw == null ? null : (($flutter_122.BuildContext p0, $flutter_122.Widget? p1) { return D4.extractBridgedArg<$flutter_122.Widget>(D4.callInterpreterCallback(visitor!, builderRaw, [p0, p1]), 'callback', visitor) as $flutter_122.Widget; }) as $flutter_122.Widget Function($flutter_122.BuildContext, $flutter_122.Widget?), title: title, onGenerateTitle: onGenerateTitleRaw == null ? null : (($flutter_122.BuildContext p0) { return D4.callInterpreterCallback(visitor!, onGenerateTitleRaw, [p0]) as String; }) as String Function($flutter_122.BuildContext), color: color, locale: locale, localizationsDelegates: localizationsDelegates, localeListResolutionCallback: localeListResolutionCallbackRaw == null ? null : ((List<Locale>? p0, Iterable<Locale> p1) { return D4.extractBridgedArg<Locale?>(D4.callInterpreterCallback(visitor!, localeListResolutionCallbackRaw, [p0, p1]), 'callback', visitor) as Locale?; }) as Locale? Function(List<Locale>?, Iterable<Locale>), localeResolutionCallback: localeResolutionCallbackRaw == null ? null : ((Locale? p0, Iterable<Locale> p1) { return D4.extractBridgedArg<Locale?>(D4.callInterpreterCallback(visitor!, localeResolutionCallbackRaw, [p0, p1]), 'callback', visitor) as Locale?; }) as Locale? Function(Locale?, Iterable<Locale>), showPerformanceOverlay: showPerformanceOverlay, checkerboardRasterCacheImages: checkerboardRasterCacheImages, checkerboardOffscreenLayers: checkerboardOffscreenLayers, showSemanticsDebugger: showSemanticsDebugger, debugShowCheckedModeBanner: debugShowCheckedModeBanner, shortcuts: shortcuts, actions: actions, restorationScopeId: restorationScopeId, scrollBehavior: scrollBehavior);
         }
         if (named.containsKey('supportedLocales')) {
           final supportedLocales = D4.coerceList<Locale>(named['supportedLocales'], 'supportedLocales');
-          return $flutter_6.CupertinoApp(key: key, navigatorKey: navigatorKey, home: home, theme: theme, routes: routes, initialRoute: initialRoute, onGenerateRoute: onGenerateRouteRaw == null ? null : (($flutter_134.RouteSettings p0) { return D4.extractBridgedArg<$flutter_134.Route<dynamic>?>(D4.callInterpreterCallback(visitor!, onGenerateRouteRaw, [p0]), 'callback', visitor) as $flutter_134.Route<dynamic>?; }) as $flutter_134.Route<dynamic>? Function($flutter_134.RouteSettings), onGenerateInitialRoutes: onGenerateInitialRoutesRaw == null ? null : ((String p0) { return D4.coerceList<$flutter_134.Route<dynamic>>(D4.callInterpreterCallback(visitor!, onGenerateInitialRoutesRaw, [p0]), 'callback'); }) as List<$flutter_134.Route<dynamic>> Function(String), onUnknownRoute: onUnknownRouteRaw == null ? null : (($flutter_134.RouteSettings p0) { return D4.extractBridgedArg<$flutter_134.Route<dynamic>?>(D4.callInterpreterCallback(visitor!, onUnknownRouteRaw, [p0]), 'callback', visitor) as $flutter_134.Route<dynamic>?; }) as $flutter_134.Route<dynamic>? Function($flutter_134.RouteSettings), onNavigationNotification: onNavigationNotificationRaw == null ? null : (($flutter_134.NavigationNotification p0) { return D4.callInterpreterCallback(visitor!, onNavigationNotificationRaw, [p0]) as bool; }) as bool Function($flutter_134.NavigationNotification), navigatorObservers: navigatorObservers, builder: builderRaw == null ? null : (($flutter_123.BuildContext p0, $flutter_123.Widget? p1) { return D4.extractBridgedArg<$flutter_123.Widget>(D4.callInterpreterCallback(visitor!, builderRaw, [p0, p1]), 'callback', visitor) as $flutter_123.Widget; }) as $flutter_123.Widget Function($flutter_123.BuildContext, $flutter_123.Widget?), title: title, onGenerateTitle: onGenerateTitleRaw == null ? null : (($flutter_123.BuildContext p0) { return D4.callInterpreterCallback(visitor!, onGenerateTitleRaw, [p0]) as String; }) as String Function($flutter_123.BuildContext), color: color, locale: locale, localizationsDelegates: localizationsDelegates, localeListResolutionCallback: localeListResolutionCallbackRaw == null ? null : ((List<Locale>? p0, Iterable<Locale> p1) { return D4.extractBridgedArg<Locale?>(D4.callInterpreterCallback(visitor!, localeListResolutionCallbackRaw, [p0, p1]), 'callback', visitor) as Locale?; }) as Locale? Function(List<Locale>?, Iterable<Locale>), localeResolutionCallback: localeResolutionCallbackRaw == null ? null : ((Locale? p0, Iterable<Locale> p1) { return D4.extractBridgedArg<Locale?>(D4.callInterpreterCallback(visitor!, localeResolutionCallbackRaw, [p0, p1]), 'callback', visitor) as Locale?; }) as Locale? Function(Locale?, Iterable<Locale>), showPerformanceOverlay: showPerformanceOverlay, checkerboardRasterCacheImages: checkerboardRasterCacheImages, checkerboardOffscreenLayers: checkerboardOffscreenLayers, showSemanticsDebugger: showSemanticsDebugger, debugShowCheckedModeBanner: debugShowCheckedModeBanner, shortcuts: shortcuts, actions: actions, restorationScopeId: restorationScopeId, scrollBehavior: scrollBehavior, useInheritedMediaQuery: useInheritedMediaQuery, supportedLocales: supportedLocales);
+          return $flutter_6.CupertinoApp(key: key, navigatorKey: navigatorKey, home: home, theme: theme, routes: routes, initialRoute: initialRoute, onGenerateRoute: onGenerateRouteRaw == null ? null : (($flutter_133.RouteSettings p0) { return D4.extractBridgedArg<$flutter_133.Route<dynamic>?>(D4.callInterpreterCallback(visitor!, onGenerateRouteRaw, [p0]), 'callback', visitor) as $flutter_133.Route<dynamic>?; }) as $flutter_133.Route<dynamic>? Function($flutter_133.RouteSettings), onGenerateInitialRoutes: onGenerateInitialRoutesRaw == null ? null : ((String p0) { return D4.coerceList<$flutter_133.Route<dynamic>>(D4.callInterpreterCallback(visitor!, onGenerateInitialRoutesRaw, [p0]), 'callback'); }) as List<$flutter_133.Route<dynamic>> Function(String), onUnknownRoute: onUnknownRouteRaw == null ? null : (($flutter_133.RouteSettings p0) { return D4.extractBridgedArg<$flutter_133.Route<dynamic>?>(D4.callInterpreterCallback(visitor!, onUnknownRouteRaw, [p0]), 'callback', visitor) as $flutter_133.Route<dynamic>?; }) as $flutter_133.Route<dynamic>? Function($flutter_133.RouteSettings), onNavigationNotification: onNavigationNotificationRaw == null ? null : (($flutter_133.NavigationNotification p0) { return D4.callInterpreterCallback(visitor!, onNavigationNotificationRaw, [p0]) as bool; }) as bool Function($flutter_133.NavigationNotification), navigatorObservers: navigatorObservers, builder: builderRaw == null ? null : (($flutter_122.BuildContext p0, $flutter_122.Widget? p1) { return D4.extractBridgedArg<$flutter_122.Widget>(D4.callInterpreterCallback(visitor!, builderRaw, [p0, p1]), 'callback', visitor) as $flutter_122.Widget; }) as $flutter_122.Widget Function($flutter_122.BuildContext, $flutter_122.Widget?), title: title, onGenerateTitle: onGenerateTitleRaw == null ? null : (($flutter_122.BuildContext p0) { return D4.callInterpreterCallback(visitor!, onGenerateTitleRaw, [p0]) as String; }) as String Function($flutter_122.BuildContext), color: color, locale: locale, localizationsDelegates: localizationsDelegates, localeListResolutionCallback: localeListResolutionCallbackRaw == null ? null : ((List<Locale>? p0, Iterable<Locale> p1) { return D4.extractBridgedArg<Locale?>(D4.callInterpreterCallback(visitor!, localeListResolutionCallbackRaw, [p0, p1]), 'callback', visitor) as Locale?; }) as Locale? Function(List<Locale>?, Iterable<Locale>), localeResolutionCallback: localeResolutionCallbackRaw == null ? null : ((Locale? p0, Iterable<Locale> p1) { return D4.extractBridgedArg<Locale?>(D4.callInterpreterCallback(visitor!, localeResolutionCallbackRaw, [p0, p1]), 'callback', visitor) as Locale?; }) as Locale? Function(Locale?, Iterable<Locale>), showPerformanceOverlay: showPerformanceOverlay, checkerboardRasterCacheImages: checkerboardRasterCacheImages, checkerboardOffscreenLayers: checkerboardOffscreenLayers, showSemanticsDebugger: showSemanticsDebugger, debugShowCheckedModeBanner: debugShowCheckedModeBanner, shortcuts: shortcuts, actions: actions, restorationScopeId: restorationScopeId, scrollBehavior: scrollBehavior, supportedLocales: supportedLocales);
         }
         throw StateError('Unreachable: all named parameter combinations should be covered');
       },
       'router': (visitor, positional, named) {
         final key = D4.getOptionalNamedArg<$flutter_59.Key?>(named, 'key');
-        final routeInformationProvider = D4.getOptionalNamedArg<$flutter_145.RouteInformationProvider?>(named, 'routeInformationProvider');
-        final routeInformationParser = D4.getOptionalNamedArg<$flutter_145.RouteInformationParser<Object>?>(named, 'routeInformationParser');
-        final routerDelegate = D4.getOptionalNamedArg<$flutter_145.RouterDelegate<Object>?>(named, 'routerDelegate');
-        final backButtonDispatcher = D4.getOptionalNamedArg<$flutter_145.BackButtonDispatcher?>(named, 'backButtonDispatcher');
-        final routerConfig = D4.getOptionalNamedArg<$flutter_145.RouterConfig<Object>?>(named, 'routerConfig');
+        final routeInformationProvider = D4.getOptionalNamedArg<$flutter_144.RouteInformationProvider?>(named, 'routeInformationProvider');
+        final routeInformationParser = D4.getOptionalNamedArg<$flutter_144.RouteInformationParser<Object>?>(named, 'routeInformationParser');
+        final routerDelegate = D4.getOptionalNamedArg<$flutter_144.RouterDelegate<Object>?>(named, 'routerDelegate');
+        final backButtonDispatcher = D4.getOptionalNamedArg<$flutter_144.BackButtonDispatcher?>(named, 'backButtonDispatcher');
+        final routerConfig = D4.getOptionalNamedArg<$flutter_144.RouterConfig<Object>?>(named, 'routerConfig');
         final theme = D4.getOptionalNamedArg<$flutter_54.CupertinoThemeData?>(named, 'theme');
         final builderRaw = named['builder'];
         final title = D4.getOptionalNamedArg<String?>(named, 'title');
@@ -3333,7 +3331,7 @@ BridgedClass _createCupertinoAppBridge() {
         final onNavigationNotificationRaw = named['onNavigationNotification'];
         final color = D4.getOptionalNamedArg<Color?>(named, 'color');
         final locale = D4.getOptionalNamedArg<Locale?>(named, 'locale');
-        final localizationsDelegates = D4.coerceListOrNull<$flutter_131.LocalizationsDelegate>(named['localizationsDelegates'], 'localizationsDelegates');
+        final localizationsDelegates = D4.coerceListOrNull<$flutter_130.LocalizationsDelegate>(named['localizationsDelegates'], 'localizationsDelegates');
         final localeListResolutionCallbackRaw = named['localeListResolutionCallback'];
         final localeResolutionCallbackRaw = named['localeResolutionCallback'];
         final showPerformanceOverlay = D4.getNamedArgWithDefault<bool>(named, 'showPerformanceOverlay', false);
@@ -3341,17 +3339,16 @@ BridgedClass _createCupertinoAppBridge() {
         final checkerboardOffscreenLayers = D4.getNamedArgWithDefault<bool>(named, 'checkerboardOffscreenLayers', false);
         final showSemanticsDebugger = D4.getNamedArgWithDefault<bool>(named, 'showSemanticsDebugger', false);
         final debugShowCheckedModeBanner = D4.getNamedArgWithDefault<bool>(named, 'debugShowCheckedModeBanner', true);
-        final shortcuts = D4.coerceMapOrNull<$flutter_158.ShortcutActivator, $flutter_100.Intent>(named['shortcuts'], 'shortcuts');
-        final actions = D4.coerceMapOrNull<Type, $flutter_100.Action<$flutter_100.Intent>>(named['actions'], 'actions');
+        final shortcuts = D4.coerceMapOrNull<$flutter_157.ShortcutActivator, $flutter_99.Intent>(named['shortcuts'], 'shortcuts');
+        final actions = D4.coerceMapOrNull<Type, $flutter_99.Action<$flutter_99.Intent>>(named['actions'], 'actions');
         final restorationScopeId = D4.getOptionalNamedArg<String?>(named, 'restorationScopeId');
-        final scrollBehavior = D4.getOptionalNamedArg<$flutter_147.ScrollBehavior?>(named, 'scrollBehavior');
-        final useInheritedMediaQuery = D4.getNamedArgWithDefault<bool>(named, 'useInheritedMediaQuery', false);
+        final scrollBehavior = D4.getOptionalNamedArg<$flutter_146.ScrollBehavior?>(named, 'scrollBehavior');
         if (!named.containsKey('supportedLocales')) {
-          return $flutter_6.CupertinoApp.router(key: key, routeInformationProvider: routeInformationProvider, routeInformationParser: routeInformationParser, routerDelegate: routerDelegate, backButtonDispatcher: backButtonDispatcher, routerConfig: routerConfig, theme: theme, builder: builderRaw == null ? null : (($flutter_123.BuildContext p0, $flutter_123.Widget? p1) { return D4.extractBridgedArg<$flutter_123.Widget>(D4.callInterpreterCallback(visitor!, builderRaw, [p0, p1]), 'callback', visitor) as $flutter_123.Widget; }) as $flutter_123.Widget Function($flutter_123.BuildContext, $flutter_123.Widget?), title: title, onGenerateTitle: onGenerateTitleRaw == null ? null : (($flutter_123.BuildContext p0) { return D4.callInterpreterCallback(visitor!, onGenerateTitleRaw, [p0]) as String; }) as String Function($flutter_123.BuildContext), onNavigationNotification: onNavigationNotificationRaw == null ? null : (($flutter_134.NavigationNotification p0) { return D4.callInterpreterCallback(visitor!, onNavigationNotificationRaw, [p0]) as bool; }) as bool Function($flutter_134.NavigationNotification), color: color, locale: locale, localizationsDelegates: localizationsDelegates, localeListResolutionCallback: localeListResolutionCallbackRaw == null ? null : ((List<Locale>? p0, Iterable<Locale> p1) { return D4.extractBridgedArg<Locale?>(D4.callInterpreterCallback(visitor!, localeListResolutionCallbackRaw, [p0, p1]), 'callback', visitor) as Locale?; }) as Locale? Function(List<Locale>?, Iterable<Locale>), localeResolutionCallback: localeResolutionCallbackRaw == null ? null : ((Locale? p0, Iterable<Locale> p1) { return D4.extractBridgedArg<Locale?>(D4.callInterpreterCallback(visitor!, localeResolutionCallbackRaw, [p0, p1]), 'callback', visitor) as Locale?; }) as Locale? Function(Locale?, Iterable<Locale>), showPerformanceOverlay: showPerformanceOverlay, checkerboardRasterCacheImages: checkerboardRasterCacheImages, checkerboardOffscreenLayers: checkerboardOffscreenLayers, showSemanticsDebugger: showSemanticsDebugger, debugShowCheckedModeBanner: debugShowCheckedModeBanner, shortcuts: shortcuts, actions: actions, restorationScopeId: restorationScopeId, scrollBehavior: scrollBehavior, useInheritedMediaQuery: useInheritedMediaQuery);
+          return $flutter_6.CupertinoApp.router(key: key, routeInformationProvider: routeInformationProvider, routeInformationParser: routeInformationParser, routerDelegate: routerDelegate, backButtonDispatcher: backButtonDispatcher, routerConfig: routerConfig, theme: theme, builder: builderRaw == null ? null : (($flutter_122.BuildContext p0, $flutter_122.Widget? p1) { return D4.extractBridgedArg<$flutter_122.Widget>(D4.callInterpreterCallback(visitor!, builderRaw, [p0, p1]), 'callback', visitor) as $flutter_122.Widget; }) as $flutter_122.Widget Function($flutter_122.BuildContext, $flutter_122.Widget?), title: title, onGenerateTitle: onGenerateTitleRaw == null ? null : (($flutter_122.BuildContext p0) { return D4.callInterpreterCallback(visitor!, onGenerateTitleRaw, [p0]) as String; }) as String Function($flutter_122.BuildContext), onNavigationNotification: onNavigationNotificationRaw == null ? null : (($flutter_133.NavigationNotification p0) { return D4.callInterpreterCallback(visitor!, onNavigationNotificationRaw, [p0]) as bool; }) as bool Function($flutter_133.NavigationNotification), color: color, locale: locale, localizationsDelegates: localizationsDelegates, localeListResolutionCallback: localeListResolutionCallbackRaw == null ? null : ((List<Locale>? p0, Iterable<Locale> p1) { return D4.extractBridgedArg<Locale?>(D4.callInterpreterCallback(visitor!, localeListResolutionCallbackRaw, [p0, p1]), 'callback', visitor) as Locale?; }) as Locale? Function(List<Locale>?, Iterable<Locale>), localeResolutionCallback: localeResolutionCallbackRaw == null ? null : ((Locale? p0, Iterable<Locale> p1) { return D4.extractBridgedArg<Locale?>(D4.callInterpreterCallback(visitor!, localeResolutionCallbackRaw, [p0, p1]), 'callback', visitor) as Locale?; }) as Locale? Function(Locale?, Iterable<Locale>), showPerformanceOverlay: showPerformanceOverlay, checkerboardRasterCacheImages: checkerboardRasterCacheImages, checkerboardOffscreenLayers: checkerboardOffscreenLayers, showSemanticsDebugger: showSemanticsDebugger, debugShowCheckedModeBanner: debugShowCheckedModeBanner, shortcuts: shortcuts, actions: actions, restorationScopeId: restorationScopeId, scrollBehavior: scrollBehavior);
         }
         if (named.containsKey('supportedLocales')) {
           final supportedLocales = D4.coerceList<Locale>(named['supportedLocales'], 'supportedLocales');
-          return $flutter_6.CupertinoApp.router(key: key, routeInformationProvider: routeInformationProvider, routeInformationParser: routeInformationParser, routerDelegate: routerDelegate, backButtonDispatcher: backButtonDispatcher, routerConfig: routerConfig, theme: theme, builder: builderRaw == null ? null : (($flutter_123.BuildContext p0, $flutter_123.Widget? p1) { return D4.extractBridgedArg<$flutter_123.Widget>(D4.callInterpreterCallback(visitor!, builderRaw, [p0, p1]), 'callback', visitor) as $flutter_123.Widget; }) as $flutter_123.Widget Function($flutter_123.BuildContext, $flutter_123.Widget?), title: title, onGenerateTitle: onGenerateTitleRaw == null ? null : (($flutter_123.BuildContext p0) { return D4.callInterpreterCallback(visitor!, onGenerateTitleRaw, [p0]) as String; }) as String Function($flutter_123.BuildContext), onNavigationNotification: onNavigationNotificationRaw == null ? null : (($flutter_134.NavigationNotification p0) { return D4.callInterpreterCallback(visitor!, onNavigationNotificationRaw, [p0]) as bool; }) as bool Function($flutter_134.NavigationNotification), color: color, locale: locale, localizationsDelegates: localizationsDelegates, localeListResolutionCallback: localeListResolutionCallbackRaw == null ? null : ((List<Locale>? p0, Iterable<Locale> p1) { return D4.extractBridgedArg<Locale?>(D4.callInterpreterCallback(visitor!, localeListResolutionCallbackRaw, [p0, p1]), 'callback', visitor) as Locale?; }) as Locale? Function(List<Locale>?, Iterable<Locale>), localeResolutionCallback: localeResolutionCallbackRaw == null ? null : ((Locale? p0, Iterable<Locale> p1) { return D4.extractBridgedArg<Locale?>(D4.callInterpreterCallback(visitor!, localeResolutionCallbackRaw, [p0, p1]), 'callback', visitor) as Locale?; }) as Locale? Function(Locale?, Iterable<Locale>), showPerformanceOverlay: showPerformanceOverlay, checkerboardRasterCacheImages: checkerboardRasterCacheImages, checkerboardOffscreenLayers: checkerboardOffscreenLayers, showSemanticsDebugger: showSemanticsDebugger, debugShowCheckedModeBanner: debugShowCheckedModeBanner, shortcuts: shortcuts, actions: actions, restorationScopeId: restorationScopeId, scrollBehavior: scrollBehavior, useInheritedMediaQuery: useInheritedMediaQuery, supportedLocales: supportedLocales);
+          return $flutter_6.CupertinoApp.router(key: key, routeInformationProvider: routeInformationProvider, routeInformationParser: routeInformationParser, routerDelegate: routerDelegate, backButtonDispatcher: backButtonDispatcher, routerConfig: routerConfig, theme: theme, builder: builderRaw == null ? null : (($flutter_122.BuildContext p0, $flutter_122.Widget? p1) { return D4.extractBridgedArg<$flutter_122.Widget>(D4.callInterpreterCallback(visitor!, builderRaw, [p0, p1]), 'callback', visitor) as $flutter_122.Widget; }) as $flutter_122.Widget Function($flutter_122.BuildContext, $flutter_122.Widget?), title: title, onGenerateTitle: onGenerateTitleRaw == null ? null : (($flutter_122.BuildContext p0) { return D4.callInterpreterCallback(visitor!, onGenerateTitleRaw, [p0]) as String; }) as String Function($flutter_122.BuildContext), onNavigationNotification: onNavigationNotificationRaw == null ? null : (($flutter_133.NavigationNotification p0) { return D4.callInterpreterCallback(visitor!, onNavigationNotificationRaw, [p0]) as bool; }) as bool Function($flutter_133.NavigationNotification), color: color, locale: locale, localizationsDelegates: localizationsDelegates, localeListResolutionCallback: localeListResolutionCallbackRaw == null ? null : ((List<Locale>? p0, Iterable<Locale> p1) { return D4.extractBridgedArg<Locale?>(D4.callInterpreterCallback(visitor!, localeListResolutionCallbackRaw, [p0, p1]), 'callback', visitor) as Locale?; }) as Locale? Function(List<Locale>?, Iterable<Locale>), localeResolutionCallback: localeResolutionCallbackRaw == null ? null : ((Locale? p0, Iterable<Locale> p1) { return D4.extractBridgedArg<Locale?>(D4.callInterpreterCallback(visitor!, localeResolutionCallbackRaw, [p0, p1]), 'callback', visitor) as Locale?; }) as Locale? Function(Locale?, Iterable<Locale>), showPerformanceOverlay: showPerformanceOverlay, checkerboardRasterCacheImages: checkerboardRasterCacheImages, checkerboardOffscreenLayers: checkerboardOffscreenLayers, showSemanticsDebugger: showSemanticsDebugger, debugShowCheckedModeBanner: debugShowCheckedModeBanner, shortcuts: shortcuts, actions: actions, restorationScopeId: restorationScopeId, scrollBehavior: scrollBehavior, supportedLocales: supportedLocales);
         }
         throw StateError('Unreachable: all named parameter combinations should be covered');
       },
@@ -3392,7 +3389,6 @@ BridgedClass _createCupertinoAppBridge() {
       'actions': (visitor, target) => D4.validateTarget<$flutter_6.CupertinoApp>(target, 'CupertinoApp').actions,
       'restorationScopeId': (visitor, target) => D4.validateTarget<$flutter_6.CupertinoApp>(target, 'CupertinoApp').restorationScopeId,
       'scrollBehavior': (visitor, target) => D4.validateTarget<$flutter_6.CupertinoApp>(target, 'CupertinoApp').scrollBehavior,
-      'useInheritedMediaQuery': (visitor, target) => D4.validateTarget<$flutter_6.CupertinoApp>(target, 'CupertinoApp').useInheritedMediaQuery,
     },
     methods: {
       'createElement': (visitor, target, positional, named, typeArgs) {
@@ -3457,8 +3453,8 @@ BridgedClass _createCupertinoAppBridge() {
       },
     },
     constructorSignatures: {
-      '': 'const CupertinoApp({Key? key, GlobalKey<NavigatorState>? navigatorKey, Widget? home, CupertinoThemeData? theme, Map<String, Widget Function(BuildContext)> routes = const <String, WidgetBuilder>{}, String? initialRoute, RouteFactory? onGenerateRoute, InitialRouteListFactory? onGenerateInitialRoutes, RouteFactory? onUnknownRoute, NotificationListenerCallback<NavigationNotification>? onNavigationNotification, List<NavigatorObserver> navigatorObservers = const <NavigatorObserver>[], TransitionBuilder? builder, String? title, GenerateAppTitle? onGenerateTitle, Color? color, Locale? locale, Iterable<LocalizationsDelegate>? localizationsDelegates, LocaleListResolutionCallback? localeListResolutionCallback, LocaleResolutionCallback? localeResolutionCallback, Iterable<Locale> supportedLocales = const <Locale>[Locale(\'en\', \'US\')], bool showPerformanceOverlay = false, bool checkerboardRasterCacheImages = false, bool checkerboardOffscreenLayers = false, bool showSemanticsDebugger = false, bool debugShowCheckedModeBanner = true, Map<ShortcutActivator, Intent>? shortcuts, Map<Type, Action<Intent>>? actions, String? restorationScopeId, ScrollBehavior? scrollBehavior, bool useInheritedMediaQuery = false})',
-      'router': 'const CupertinoApp.router({Key? key, RouteInformationProvider? routeInformationProvider, RouteInformationParser<Object>? routeInformationParser, RouterDelegate<Object>? routerDelegate, BackButtonDispatcher? backButtonDispatcher, RouterConfig<Object>? routerConfig, CupertinoThemeData? theme, TransitionBuilder? builder, String? title, GenerateAppTitle? onGenerateTitle, NotificationListenerCallback<NavigationNotification>? onNavigationNotification, Color? color, Locale? locale, Iterable<LocalizationsDelegate>? localizationsDelegates, LocaleListResolutionCallback? localeListResolutionCallback, LocaleResolutionCallback? localeResolutionCallback, Iterable<Locale> supportedLocales = const <Locale>[Locale(\'en\', \'US\')], bool showPerformanceOverlay = false, bool checkerboardRasterCacheImages = false, bool checkerboardOffscreenLayers = false, bool showSemanticsDebugger = false, bool debugShowCheckedModeBanner = true, Map<ShortcutActivator, Intent>? shortcuts, Map<Type, Action<Intent>>? actions, String? restorationScopeId, ScrollBehavior? scrollBehavior, bool useInheritedMediaQuery = false})',
+      '': 'const CupertinoApp({Key? key, GlobalKey<NavigatorState>? navigatorKey, Widget? home, CupertinoThemeData? theme, Map<String, Widget Function(BuildContext)> routes = const <String, WidgetBuilder>{}, String? initialRoute, RouteFactory? onGenerateRoute, InitialRouteListFactory? onGenerateInitialRoutes, RouteFactory? onUnknownRoute, NotificationListenerCallback<NavigationNotification>? onNavigationNotification, List<NavigatorObserver> navigatorObservers = const <NavigatorObserver>[], TransitionBuilder? builder, String? title, GenerateAppTitle? onGenerateTitle, Color? color, Locale? locale, Iterable<LocalizationsDelegate>? localizationsDelegates, LocaleListResolutionCallback? localeListResolutionCallback, LocaleResolutionCallback? localeResolutionCallback, Iterable<Locale> supportedLocales = const <Locale>[Locale(\'en\', \'US\')], bool showPerformanceOverlay = false, bool checkerboardRasterCacheImages = false, bool checkerboardOffscreenLayers = false, bool showSemanticsDebugger = false, bool debugShowCheckedModeBanner = true, Map<ShortcutActivator, Intent>? shortcuts, Map<Type, Action<Intent>>? actions, String? restorationScopeId, ScrollBehavior? scrollBehavior})',
+      'router': 'const CupertinoApp.router({Key? key, RouteInformationProvider? routeInformationProvider, RouteInformationParser<Object>? routeInformationParser, RouterDelegate<Object>? routerDelegate, BackButtonDispatcher? backButtonDispatcher, RouterConfig<Object>? routerConfig, CupertinoThemeData? theme, TransitionBuilder? builder, String? title, GenerateAppTitle? onGenerateTitle, NotificationListenerCallback<NavigationNotification>? onNavigationNotification, Color? color, Locale? locale, Iterable<LocalizationsDelegate>? localizationsDelegates, LocaleListResolutionCallback? localeListResolutionCallback, LocaleResolutionCallback? localeResolutionCallback, Iterable<Locale> supportedLocales = const <Locale>[Locale(\'en\', \'US\')], bool showPerformanceOverlay = false, bool checkerboardRasterCacheImages = false, bool checkerboardOffscreenLayers = false, bool showSemanticsDebugger = false, bool debugShowCheckedModeBanner = true, Map<ShortcutActivator, Intent>? shortcuts, Map<Type, Action<Intent>>? actions, String? restorationScopeId, ScrollBehavior? scrollBehavior})',
     },
     methodSignatures: {
       'createElement': 'StatefulElement createElement()',
@@ -3507,7 +3503,6 @@ BridgedClass _createCupertinoAppBridge() {
       'actions': 'Map<Type, Action<Intent>>? get actions',
       'restorationScopeId': 'String? get restorationScopeId',
       'scrollBehavior': 'ScrollBehavior? get scrollBehavior',
-      'useInheritedMediaQuery': 'bool get useInheritedMediaQuery',
     },
     staticMethodSignatures: {
       'createCupertinoHeroController': 'HeroController createCupertinoHeroController()',
@@ -3541,62 +3536,62 @@ BridgedClass _createCupertinoScrollBehaviorBridge() {
         final overscroll = D4.getOptionalNamedArg<bool?>(named, 'overscroll');
         final dragDevices = D4.coerceSetOrNull<PointerDeviceKind>(named['dragDevices'], 'dragDevices');
         final multitouchDragStrategy = D4.getOptionalNamedArg<$flutter_64.MultitouchDragStrategy?>(named, 'multitouchDragStrategy');
-        final pointerAxisModifiers = D4.coerceSetOrNull<$flutter_92.LogicalKeyboardKey>(named['pointerAxisModifiers'], 'pointerAxisModifiers');
-        final physics = D4.getOptionalNamedArg<$flutter_150.ScrollPhysics?>(named, 'physics');
+        final pointerAxisModifiers = D4.coerceSetOrNull<$flutter_91.LogicalKeyboardKey>(named['pointerAxisModifiers'], 'pointerAxisModifiers');
+        final physics = D4.getOptionalNamedArg<$flutter_149.ScrollPhysics?>(named, 'physics');
         final platform = D4.getOptionalNamedArg<$flutter_60.TargetPlatform?>(named, 'platform');
-        final keyboardDismissBehavior = D4.getOptionalNamedArg<$flutter_152.ScrollViewKeyboardDismissBehavior?>(named, 'keyboardDismissBehavior');
+        final keyboardDismissBehavior = D4.getOptionalNamedArg<$flutter_151.ScrollViewKeyboardDismissBehavior?>(named, 'keyboardDismissBehavior');
         return t.copyWith(scrollbars: scrollbars, overscroll: overscroll, dragDevices: dragDevices, multitouchDragStrategy: multitouchDragStrategy, pointerAxisModifiers: pointerAxisModifiers, physics: physics, platform: platform, keyboardDismissBehavior: keyboardDismissBehavior);
       },
       'getPlatform': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_6.CupertinoScrollBehavior>(target, 'CupertinoScrollBehavior');
         D4.requireMinArgs(positional, 1, 'getPlatform');
-        final context = D4.getRequiredArg<$flutter_123.BuildContext>(positional, 0, 'context', 'getPlatform');
+        final context = D4.getRequiredArg<$flutter_122.BuildContext>(positional, 0, 'context', 'getPlatform');
         return t.getPlatform(context);
       },
       'getMultitouchDragStrategy': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_6.CupertinoScrollBehavior>(target, 'CupertinoScrollBehavior');
         D4.requireMinArgs(positional, 1, 'getMultitouchDragStrategy');
-        final context = D4.getRequiredArg<$flutter_123.BuildContext>(positional, 0, 'context', 'getMultitouchDragStrategy');
+        final context = D4.getRequiredArg<$flutter_122.BuildContext>(positional, 0, 'context', 'getMultitouchDragStrategy');
         return t.getMultitouchDragStrategy(context);
       },
       'buildScrollbar': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_6.CupertinoScrollBehavior>(target, 'CupertinoScrollBehavior');
         D4.requireMinArgs(positional, 3, 'buildScrollbar');
-        final context = D4.getRequiredArg<$flutter_123.BuildContext>(positional, 0, 'context', 'buildScrollbar');
-        final child = D4.getRequiredArg<$flutter_123.Widget>(positional, 1, 'child', 'buildScrollbar');
-        final details = D4.getRequiredArg<$flutter_154.ScrollableDetails>(positional, 2, 'details', 'buildScrollbar');
+        final context = D4.getRequiredArg<$flutter_122.BuildContext>(positional, 0, 'context', 'buildScrollbar');
+        final child = D4.getRequiredArg<$flutter_122.Widget>(positional, 1, 'child', 'buildScrollbar');
+        final details = D4.getRequiredArg<$flutter_153.ScrollableDetails>(positional, 2, 'details', 'buildScrollbar');
         return t.buildScrollbar(context, child, details);
       },
       'buildOverscrollIndicator': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_6.CupertinoScrollBehavior>(target, 'CupertinoScrollBehavior');
         D4.requireMinArgs(positional, 3, 'buildOverscrollIndicator');
-        final context = D4.getRequiredArg<$flutter_123.BuildContext>(positional, 0, 'context', 'buildOverscrollIndicator');
-        final child = D4.getRequiredArg<$flutter_123.Widget>(positional, 1, 'child', 'buildOverscrollIndicator');
-        final details = D4.getRequiredArg<$flutter_154.ScrollableDetails>(positional, 2, 'details', 'buildOverscrollIndicator');
+        final context = D4.getRequiredArg<$flutter_122.BuildContext>(positional, 0, 'context', 'buildOverscrollIndicator');
+        final child = D4.getRequiredArg<$flutter_122.Widget>(positional, 1, 'child', 'buildOverscrollIndicator');
+        final details = D4.getRequiredArg<$flutter_153.ScrollableDetails>(positional, 2, 'details', 'buildOverscrollIndicator');
         return t.buildOverscrollIndicator(context, child, details);
       },
       'velocityTrackerBuilder': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_6.CupertinoScrollBehavior>(target, 'CupertinoScrollBehavior');
         D4.requireMinArgs(positional, 1, 'velocityTrackerBuilder');
-        final context = D4.getRequiredArg<$flutter_123.BuildContext>(positional, 0, 'context', 'velocityTrackerBuilder');
+        final context = D4.getRequiredArg<$flutter_122.BuildContext>(positional, 0, 'context', 'velocityTrackerBuilder');
         return t.velocityTrackerBuilder(context);
       },
       'getScrollPhysics': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_6.CupertinoScrollBehavior>(target, 'CupertinoScrollBehavior');
         D4.requireMinArgs(positional, 1, 'getScrollPhysics');
-        final context = D4.getRequiredArg<$flutter_123.BuildContext>(positional, 0, 'context', 'getScrollPhysics');
+        final context = D4.getRequiredArg<$flutter_122.BuildContext>(positional, 0, 'context', 'getScrollPhysics');
         return t.getScrollPhysics(context);
       },
       'shouldNotify': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_6.CupertinoScrollBehavior>(target, 'CupertinoScrollBehavior');
         D4.requireMinArgs(positional, 1, 'shouldNotify');
-        final oldDelegate = D4.getRequiredArg<$flutter_147.ScrollBehavior>(positional, 0, 'oldDelegate', 'shouldNotify');
+        final oldDelegate = D4.getRequiredArg<$flutter_146.ScrollBehavior>(positional, 0, 'oldDelegate', 'shouldNotify');
         return t.shouldNotify(oldDelegate);
       },
       'getKeyboardDismissBehavior': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_6.CupertinoScrollBehavior>(target, 'CupertinoScrollBehavior');
         D4.requireMinArgs(positional, 1, 'getKeyboardDismissBehavior');
-        final context = D4.getRequiredArg<$flutter_123.BuildContext>(positional, 0, 'context', 'getKeyboardDismissBehavior');
+        final context = D4.getRequiredArg<$flutter_122.BuildContext>(positional, 0, 'context', 'getKeyboardDismissBehavior');
         return t.getKeyboardDismissBehavior(context);
       },
       'toString': (visitor, target, positional, named, typeArgs) {
@@ -3642,7 +3637,7 @@ BridgedClass _createCupertinoTabBarBridge() {
         if (!named.containsKey('items') || named['items'] == null) {
           throw ArgumentError('CupertinoTabBar: Missing required named argument "items"');
         }
-        final items = D4.coerceList<$flutter_109.BottomNavigationBarItem>(named['items'], 'items');
+        final items = D4.coerceList<$flutter_108.BottomNavigationBarItem>(named['items'], 'items');
         final onTapRaw = named['onTap'];
         final currentIndex = D4.getNamedArgWithDefault<int>(named, 'currentIndex', 0);
         final backgroundColor = D4.getOptionalNamedArg<Color?>(named, 'backgroundColor');
@@ -3749,19 +3744,19 @@ BridgedClass _createCupertinoTabBarBridge() {
       'build': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_7.CupertinoTabBar>(target, 'CupertinoTabBar');
         D4.requireMinArgs(positional, 1, 'build');
-        final context = D4.getRequiredArg<$flutter_123.BuildContext>(positional, 0, 'context', 'build');
+        final context = D4.getRequiredArg<$flutter_122.BuildContext>(positional, 0, 'context', 'build');
         return (t as dynamic).build(context);
       },
       'opaque': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_7.CupertinoTabBar>(target, 'CupertinoTabBar');
         D4.requireMinArgs(positional, 1, 'opaque');
-        final context = D4.getRequiredArg<$flutter_123.BuildContext>(positional, 0, 'context', 'opaque');
+        final context = D4.getRequiredArg<$flutter_122.BuildContext>(positional, 0, 'context', 'opaque');
         return t.opaque(context);
       },
       'copyWith': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_7.CupertinoTabBar>(target, 'CupertinoTabBar');
         final key = D4.getOptionalNamedArg<$flutter_59.Key?>(named, 'key');
-        final items = D4.coerceListOrNull<$flutter_109.BottomNavigationBarItem>(named['items'], 'items');
+        final items = D4.coerceListOrNull<$flutter_108.BottomNavigationBarItem>(named['items'], 'items');
         final backgroundColor = D4.getOptionalNamedArg<Color?>(named, 'backgroundColor');
         final activeColor = D4.getOptionalNamedArg<Color?>(named, 'activeColor');
         final inactiveColor = D4.getOptionalNamedArg<Color?>(named, 'inactiveColor');
@@ -3826,7 +3821,7 @@ BridgedClass _createCupertinoButtonBridge() {
     constructors: {
       '': (visitor, positional, named) {
         final key = D4.getOptionalNamedArg<$flutter_59.Key?>(named, 'key');
-        final child = D4.getRequiredNamedArg<$flutter_123.Widget>(named, 'child', 'CupertinoButton');
+        final child = D4.getRequiredNamedArg<$flutter_122.Widget>(named, 'child', 'CupertinoButton');
         final sizeStyle = D4.getNamedArgWithDefault<$flutter_8.CupertinoButtonSize>(named, 'sizeStyle', $flutter_8.CupertinoButtonSize.large);
         final padding = D4.getOptionalNamedArg<$flutter_74.EdgeInsetsGeometry?>(named, 'padding');
         final color = D4.getOptionalNamedArg<Color?>(named, 'color');
@@ -3838,10 +3833,10 @@ BridgedClass _createCupertinoButtonBridge() {
         final borderRadius = D4.getOptionalNamedArg<$flutter_69.BorderRadius?>(named, 'borderRadius');
         final alignment = D4.getNamedArgWithDefault<$flutter_67.AlignmentGeometry>(named, 'alignment', $aux_flutter.Alignment.center);
         final focusColor = D4.getOptionalNamedArg<Color?>(named, 'focusColor');
-        final focusNode = D4.getOptionalNamedArg<$flutter_120.FocusNode?>(named, 'focusNode');
+        final focusNode = D4.getOptionalNamedArg<$flutter_119.FocusNode?>(named, 'focusNode');
         final onFocusChangeRaw = named['onFocusChange'];
         final autofocus = D4.getNamedArgWithDefault<bool>(named, 'autofocus', false);
-        final mouseCursor = D4.getOptionalNamedArg<$flutter_93.MouseCursor?>(named, 'mouseCursor');
+        final mouseCursor = D4.getOptionalNamedArg<$flutter_92.MouseCursor?>(named, 'mouseCursor');
         final onLongPressRaw = named['onLongPress'];
         if (!named.containsKey('onPressed')) {
           throw ArgumentError('CupertinoButton: Missing required named argument "onPressed"');
@@ -3851,7 +3846,7 @@ BridgedClass _createCupertinoButtonBridge() {
       },
       'tinted': (visitor, positional, named) {
         final key = D4.getOptionalNamedArg<$flutter_59.Key?>(named, 'key');
-        final child = D4.getRequiredNamedArg<$flutter_123.Widget>(named, 'child', 'CupertinoButton');
+        final child = D4.getRequiredNamedArg<$flutter_122.Widget>(named, 'child', 'CupertinoButton');
         final sizeStyle = D4.getNamedArgWithDefault<$flutter_8.CupertinoButtonSize>(named, 'sizeStyle', $flutter_8.CupertinoButtonSize.large);
         final padding = D4.getOptionalNamedArg<$flutter_74.EdgeInsetsGeometry?>(named, 'padding');
         final color = D4.getOptionalNamedArg<Color?>(named, 'color');
@@ -3863,10 +3858,10 @@ BridgedClass _createCupertinoButtonBridge() {
         final borderRadius = D4.getOptionalNamedArg<$flutter_69.BorderRadius?>(named, 'borderRadius');
         final alignment = D4.getNamedArgWithDefault<$flutter_67.AlignmentGeometry>(named, 'alignment', $aux_flutter.Alignment.center);
         final focusColor = D4.getOptionalNamedArg<Color?>(named, 'focusColor');
-        final focusNode = D4.getOptionalNamedArg<$flutter_120.FocusNode?>(named, 'focusNode');
+        final focusNode = D4.getOptionalNamedArg<$flutter_119.FocusNode?>(named, 'focusNode');
         final onFocusChangeRaw = named['onFocusChange'];
         final autofocus = D4.getNamedArgWithDefault<bool>(named, 'autofocus', false);
-        final mouseCursor = D4.getOptionalNamedArg<$flutter_93.MouseCursor?>(named, 'mouseCursor');
+        final mouseCursor = D4.getOptionalNamedArg<$flutter_92.MouseCursor?>(named, 'mouseCursor');
         final onLongPressRaw = named['onLongPress'];
         if (!named.containsKey('onPressed')) {
           throw ArgumentError('CupertinoButton: Missing required named argument "onPressed"');
@@ -3876,7 +3871,7 @@ BridgedClass _createCupertinoButtonBridge() {
       },
       'filled': (visitor, positional, named) {
         final key = D4.getOptionalNamedArg<$flutter_59.Key?>(named, 'key');
-        final child = D4.getRequiredNamedArg<$flutter_123.Widget>(named, 'child', 'CupertinoButton');
+        final child = D4.getRequiredNamedArg<$flutter_122.Widget>(named, 'child', 'CupertinoButton');
         final sizeStyle = D4.getNamedArgWithDefault<$flutter_8.CupertinoButtonSize>(named, 'sizeStyle', $flutter_8.CupertinoButtonSize.large);
         final padding = D4.getOptionalNamedArg<$flutter_74.EdgeInsetsGeometry?>(named, 'padding');
         final color = D4.getOptionalNamedArg<Color?>(named, 'color');
@@ -3888,10 +3883,10 @@ BridgedClass _createCupertinoButtonBridge() {
         final borderRadius = D4.getOptionalNamedArg<$flutter_69.BorderRadius?>(named, 'borderRadius');
         final alignment = D4.getNamedArgWithDefault<$flutter_67.AlignmentGeometry>(named, 'alignment', $aux_flutter.Alignment.center);
         final focusColor = D4.getOptionalNamedArg<Color?>(named, 'focusColor');
-        final focusNode = D4.getOptionalNamedArg<$flutter_120.FocusNode?>(named, 'focusNode');
+        final focusNode = D4.getOptionalNamedArg<$flutter_119.FocusNode?>(named, 'focusNode');
         final onFocusChangeRaw = named['onFocusChange'];
         final autofocus = D4.getNamedArgWithDefault<bool>(named, 'autofocus', false);
-        final mouseCursor = D4.getOptionalNamedArg<$flutter_93.MouseCursor?>(named, 'mouseCursor');
+        final mouseCursor = D4.getOptionalNamedArg<$flutter_92.MouseCursor?>(named, 'mouseCursor');
         final onLongPressRaw = named['onLongPress'];
         if (!named.containsKey('onPressed')) {
           throw ArgumentError('CupertinoButton: Missing required named argument "onPressed"');
@@ -4049,13 +4044,13 @@ BridgedClass _createCupertinoCheckboxBridge() {
           throw ArgumentError('CupertinoCheckbox: Missing required named argument "onChanged"');
         }
         final onChangedRaw = named['onChanged'];
-        final mouseCursor = D4.getOptionalNamedArg<$flutter_93.MouseCursor?>(named, 'mouseCursor');
+        final mouseCursor = D4.getOptionalNamedArg<$flutter_92.MouseCursor?>(named, 'mouseCursor');
         final activeColor = D4.getOptionalNamedArg<Color?>(named, 'activeColor');
         final inactiveColor = D4.getOptionalNamedArg<Color?>(named, 'inactiveColor');
-        final fillColor = D4.getOptionalNamedArg<$flutter_169.WidgetStateProperty<Color?>?>(named, 'fillColor');
+        final fillColor = D4.getOptionalNamedArg<$flutter_168.WidgetStateProperty<Color?>?>(named, 'fillColor');
         final checkColor = D4.getOptionalNamedArg<Color?>(named, 'checkColor');
         final focusColor = D4.getOptionalNamedArg<Color?>(named, 'focusColor');
-        final focusNode = D4.getOptionalNamedArg<$flutter_120.FocusNode?>(named, 'focusNode');
+        final focusNode = D4.getOptionalNamedArg<$flutter_119.FocusNode?>(named, 'focusNode');
         final autofocus = D4.getNamedArgWithDefault<bool>(named, 'autofocus', false);
         final side = D4.getOptionalNamedArg<$flutter_70.BorderSide?>(named, 'side');
         final shape = D4.getOptionalNamedArg<$flutter_70.OutlinedBorder?>(named, 'shape');
@@ -4359,7 +4354,7 @@ BridgedClass _createCupertinoDynamicColorBridge() {
       'resolveFrom': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_10.CupertinoDynamicColor>(target, 'CupertinoDynamicColor');
         D4.requireMinArgs(positional, 1, 'resolveFrom');
-        final context = D4.getRequiredArg<$flutter_123.BuildContext>(positional, 0, 'context', 'resolveFrom');
+        final context = D4.getRequiredArg<$flutter_122.BuildContext>(positional, 0, 'context', 'resolveFrom');
         return t.resolveFrom(context);
       },
       'toString': (visitor, target, positional, named, typeArgs) {
@@ -4443,13 +4438,13 @@ BridgedClass _createCupertinoDynamicColorBridge() {
       'resolve': (visitor, positional, named, typeArgs) {
         D4.requireMinArgs(positional, 2, 'resolve');
         final resolvable = D4.getRequiredArg<Color>(positional, 0, 'resolvable', 'resolve');
-        final context = D4.getRequiredArg<$flutter_123.BuildContext>(positional, 1, 'context', 'resolve');
+        final context = D4.getRequiredArg<$flutter_122.BuildContext>(positional, 1, 'context', 'resolve');
         return $flutter_10.CupertinoDynamicColor.resolve(resolvable, context);
       },
       'maybeResolve': (visitor, positional, named, typeArgs) {
         D4.requireMinArgs(positional, 2, 'maybeResolve');
         final resolvable = D4.getRequiredArg<Color?>(positional, 0, 'resolvable', 'maybeResolve');
-        final context = D4.getRequiredArg<$flutter_123.BuildContext>(positional, 1, 'context', 'maybeResolve');
+        final context = D4.getRequiredArg<$flutter_122.BuildContext>(positional, 1, 'context', 'maybeResolve');
         return $flutter_10.CupertinoDynamicColor.maybeResolve(resolvable, context);
       },
     },
@@ -4518,8 +4513,8 @@ BridgedClass _createCupertinoContextMenuBridge() {
         if (!named.containsKey('actions') || named['actions'] == null) {
           throw ArgumentError('CupertinoContextMenu: Missing required named argument "actions"');
         }
-        final actions = D4.coerceList<$flutter_123.Widget>(named['actions'], 'actions');
-        final child = D4.getRequiredNamedArg<$flutter_123.Widget>(named, 'child', 'CupertinoContextMenu');
+        final actions = D4.coerceList<$flutter_122.Widget>(named['actions'], 'actions');
+        final child = D4.getRequiredNamedArg<$flutter_122.Widget>(named, 'child', 'CupertinoContextMenu');
         final enableHapticFeedback = D4.getNamedArgWithDefault<bool>(named, 'enableHapticFeedback', false);
         return $flutter_12.CupertinoContextMenu(key: key, actions: actions, child: child, enableHapticFeedback: enableHapticFeedback);
       },
@@ -4528,13 +4523,13 @@ BridgedClass _createCupertinoContextMenuBridge() {
         if (!named.containsKey('actions') || named['actions'] == null) {
           throw ArgumentError('CupertinoContextMenu: Missing required named argument "actions"');
         }
-        final actions = D4.coerceList<$flutter_123.Widget>(named['actions'], 'actions');
+        final actions = D4.coerceList<$flutter_122.Widget>(named['actions'], 'actions');
         if (!named.containsKey('builder') || named['builder'] == null) {
           throw ArgumentError('CupertinoContextMenu: Missing required named argument "builder"');
         }
         final builderRaw = named['builder'];
         final enableHapticFeedback = D4.getNamedArgWithDefault<bool>(named, 'enableHapticFeedback', false);
-        return $flutter_12.CupertinoContextMenu.builder(key: key, actions: actions, builder: (($flutter_123.BuildContext p0, $flutter_1.Animation<double> p1) { return D4.extractBridgedArg<$flutter_123.Widget>(D4.callInterpreterCallback(visitor!, builderRaw, [p0, p1]), 'callback', visitor) as $flutter_123.Widget; }) as $flutter_123.Widget Function($flutter_123.BuildContext, $flutter_1.Animation<double>), enableHapticFeedback: enableHapticFeedback);
+        return $flutter_12.CupertinoContextMenu.builder(key: key, actions: actions, builder: (($flutter_122.BuildContext p0, $flutter_1.Animation<double> p1) { return D4.extractBridgedArg<$flutter_122.Widget>(D4.callInterpreterCallback(visitor!, builderRaw, [p0, p1]), 'callback', visitor) as $flutter_122.Widget; }) as $flutter_122.Widget Function($flutter_122.BuildContext, $flutter_1.Animation<double>), enableHapticFeedback: enableHapticFeedback);
       },
     },
     getters: {
@@ -4653,11 +4648,11 @@ BridgedClass _createCupertinoContextMenuActionBridge() {
     constructors: {
       '': (visitor, positional, named) {
         final key = D4.getOptionalNamedArg<$flutter_59.Key?>(named, 'key');
-        final child = D4.getRequiredNamedArg<$flutter_123.Widget>(named, 'child', 'CupertinoContextMenuAction');
+        final child = D4.getRequiredNamedArg<$flutter_122.Widget>(named, 'child', 'CupertinoContextMenuAction');
         final isDefaultAction = D4.getNamedArgWithDefault<bool>(named, 'isDefaultAction', false);
         final isDestructiveAction = D4.getNamedArgWithDefault<bool>(named, 'isDestructiveAction', false);
         final onPressedRaw = named['onPressed'];
-        final trailingIcon = D4.getOptionalNamedArg<$flutter_126.IconData?>(named, 'trailingIcon');
+        final trailingIcon = D4.getOptionalNamedArg<$flutter_125.IconData?>(named, 'trailingIcon');
         return $flutter_13.CupertinoContextMenuAction(key: key, child: child, isDefaultAction: isDefaultAction, isDestructiveAction: isDestructiveAction, onPressed: onPressedRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onPressedRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, trailingIcon: trailingIcon);
       },
     },
@@ -4765,18 +4760,18 @@ BridgedClass _createCupertinoFocusHaloBridge() {
     hierarchyDepth: 4,
     constructors: {
       'withRect': (visitor, positional, named) {
-        final child = D4.getRequiredNamedArg<$flutter_123.Widget>(named, 'child', 'CupertinoFocusHalo');
+        final child = D4.getRequiredNamedArg<$flutter_122.Widget>(named, 'child', 'CupertinoFocusHalo');
         final key = D4.getOptionalNamedArg<$flutter_59.Key?>(named, 'key');
         return $flutter_14.CupertinoFocusHalo.withRect(child: child, key: key);
       },
       'withRRect': (visitor, positional, named) {
-        final child = D4.getRequiredNamedArg<$flutter_123.Widget>(named, 'child', 'CupertinoFocusHalo');
+        final child = D4.getRequiredNamedArg<$flutter_122.Widget>(named, 'child', 'CupertinoFocusHalo');
         final borderRadius = D4.getRequiredNamedArg<$flutter_69.BorderRadiusGeometry>(named, 'borderRadius', 'CupertinoFocusHalo');
         final key = D4.getOptionalNamedArg<$flutter_59.Key?>(named, 'key');
         return $flutter_14.CupertinoFocusHalo.withRRect(child: child, borderRadius: borderRadius, key: key);
       },
       'withRoundedSuperellipse': (visitor, positional, named) {
-        final child = D4.getRequiredNamedArg<$flutter_123.Widget>(named, 'child', 'CupertinoFocusHalo');
+        final child = D4.getRequiredNamedArg<$flutter_122.Widget>(named, 'child', 'CupertinoFocusHalo');
         final borderRadius = D4.getRequiredNamedArg<$flutter_69.BorderRadiusGeometry>(named, 'borderRadius', 'CupertinoFocusHalo');
         final key = D4.getOptionalNamedArg<$flutter_59.Key?>(named, 'key');
         return $flutter_14.CupertinoFocusHalo.withRoundedSuperellipse(child: child, borderRadius: borderRadius, key: key);
@@ -4899,13 +4894,13 @@ BridgedClass _createCupertinoDatePickerBridge() {
         final showTimeSeparator = D4.getNamedArgWithDefault<bool>(named, 'showTimeSeparator', false);
         final selectionOverlayBuilderRaw = named['selectionOverlayBuilder'];
         final selectableDayPredicateRaw = named['selectableDayPredicate'];
-        final changeReportingBehavior = D4.getNamedArgWithDefault<$flutter_130.ChangeReportingBehavior>(named, 'changeReportingBehavior', $flutter_130.ChangeReportingBehavior.onScrollUpdate);
+        final changeReportingBehavior = D4.getNamedArgWithDefault<$flutter_129.ChangeReportingBehavior>(named, 'changeReportingBehavior', $flutter_129.ChangeReportingBehavior.onScrollUpdate);
         if (!named.containsKey('itemExtent')) {
-          return $flutter_15.CupertinoDatePicker(key: key, mode: mode, onDateTimeChanged: (DateTime p0) async { D4.callInterpreterCallback(visitor!, onDateTimeChangedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, initialDateTime: initialDateTime, minimumDate: minimumDate, maximumDate: maximumDate, minimumYear: minimumYear, maximumYear: maximumYear, minuteInterval: minuteInterval, use24hFormat: use24hFormat, dateOrder: dateOrder, backgroundColor: backgroundColor, showDayOfWeek: showDayOfWeek, showTimeSeparator: showTimeSeparator, selectionOverlayBuilder: selectionOverlayBuilderRaw == null ? null : ($flutter_123.BuildContext p0, {required int columnCount, required int selectedIndex}) { return D4.extractBridgedArg<$flutter_123.Widget?>(D4.callInterpreterCallback(visitor!, selectionOverlayBuilderRaw, [p0], {'columnCount': columnCount, 'selectedIndex': selectedIndex}), 'callback', visitor) as $flutter_123.Widget?; }, selectableDayPredicate: selectableDayPredicateRaw == null ? null : ((DateTime p0) { return D4.callInterpreterCallback(visitor!, selectableDayPredicateRaw, [p0]) as bool; }) as bool Function(DateTime), changeReportingBehavior: changeReportingBehavior);
+          return $flutter_15.CupertinoDatePicker(key: key, mode: mode, onDateTimeChanged: (DateTime p0) async { D4.callInterpreterCallback(visitor!, onDateTimeChangedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, initialDateTime: initialDateTime, minimumDate: minimumDate, maximumDate: maximumDate, minimumYear: minimumYear, maximumYear: maximumYear, minuteInterval: minuteInterval, use24hFormat: use24hFormat, dateOrder: dateOrder, backgroundColor: backgroundColor, showDayOfWeek: showDayOfWeek, showTimeSeparator: showTimeSeparator, selectionOverlayBuilder: selectionOverlayBuilderRaw == null ? null : ($flutter_122.BuildContext p0, {required int columnCount, required int selectedIndex}) { return D4.extractBridgedArg<$flutter_122.Widget?>(D4.callInterpreterCallback(visitor!, selectionOverlayBuilderRaw, [p0], {'columnCount': columnCount, 'selectedIndex': selectedIndex}), 'callback', visitor) as $flutter_122.Widget?; }, selectableDayPredicate: selectableDayPredicateRaw == null ? null : ((DateTime p0) { return D4.callInterpreterCallback(visitor!, selectableDayPredicateRaw, [p0]) as bool; }) as bool Function(DateTime), changeReportingBehavior: changeReportingBehavior);
         }
         if (named.containsKey('itemExtent')) {
           final itemExtent = D4.getRequiredNamedArg<double>(named, 'itemExtent', 'CupertinoDatePicker');
-          return $flutter_15.CupertinoDatePicker(key: key, mode: mode, onDateTimeChanged: (DateTime p0) async { D4.callInterpreterCallback(visitor!, onDateTimeChangedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, initialDateTime: initialDateTime, minimumDate: minimumDate, maximumDate: maximumDate, minimumYear: minimumYear, maximumYear: maximumYear, minuteInterval: minuteInterval, use24hFormat: use24hFormat, dateOrder: dateOrder, backgroundColor: backgroundColor, showDayOfWeek: showDayOfWeek, showTimeSeparator: showTimeSeparator, selectionOverlayBuilder: selectionOverlayBuilderRaw == null ? null : ($flutter_123.BuildContext p0, {required int columnCount, required int selectedIndex}) { return D4.extractBridgedArg<$flutter_123.Widget?>(D4.callInterpreterCallback(visitor!, selectionOverlayBuilderRaw, [p0], {'columnCount': columnCount, 'selectedIndex': selectedIndex}), 'callback', visitor) as $flutter_123.Widget?; }, selectableDayPredicate: selectableDayPredicateRaw == null ? null : ((DateTime p0) { return D4.callInterpreterCallback(visitor!, selectableDayPredicateRaw, [p0]) as bool; }) as bool Function(DateTime), changeReportingBehavior: changeReportingBehavior, itemExtent: itemExtent);
+          return $flutter_15.CupertinoDatePicker(key: key, mode: mode, onDateTimeChanged: (DateTime p0) async { D4.callInterpreterCallback(visitor!, onDateTimeChangedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, initialDateTime: initialDateTime, minimumDate: minimumDate, maximumDate: maximumDate, minimumYear: minimumYear, maximumYear: maximumYear, minuteInterval: minuteInterval, use24hFormat: use24hFormat, dateOrder: dateOrder, backgroundColor: backgroundColor, showDayOfWeek: showDayOfWeek, showTimeSeparator: showTimeSeparator, selectionOverlayBuilder: selectionOverlayBuilderRaw == null ? null : ($flutter_122.BuildContext p0, {required int columnCount, required int selectedIndex}) { return D4.extractBridgedArg<$flutter_122.Widget?>(D4.callInterpreterCallback(visitor!, selectionOverlayBuilderRaw, [p0], {'columnCount': columnCount, 'selectedIndex': selectedIndex}), 'callback', visitor) as $flutter_122.Widget?; }, selectableDayPredicate: selectableDayPredicateRaw == null ? null : ((DateTime p0) { return D4.callInterpreterCallback(visitor!, selectableDayPredicateRaw, [p0]) as bool; }) as bool Function(DateTime), changeReportingBehavior: changeReportingBehavior, itemExtent: itemExtent);
         }
         throw StateError('Unreachable: all named parameter combinations should be covered');
       },
@@ -4994,7 +4989,7 @@ BridgedClass _createCupertinoDatePickerBridge() {
           throw ArgumentError('getColumnWidth: Missing required named argument "texts"');
         }
         final texts = D4.coerceList<String>(named['texts'], 'texts');
-        final context = D4.getRequiredNamedArg<$flutter_123.BuildContext>(named, 'context', 'getColumnWidth');
+        final context = D4.getRequiredNamedArg<$flutter_122.BuildContext>(named, 'context', 'getColumnWidth');
         final textStyle = D4.getOptionalNamedArg<$flutter_83.TextStyle?>(named, 'textStyle');
         return $flutter_15.CupertinoDatePicker.getColumnWidth(texts: texts, context: context, textStyle: textStyle);
       },
@@ -5063,14 +5058,14 @@ BridgedClass _createCupertinoTimerPickerBridge() {
           throw ArgumentError('CupertinoTimerPicker: Missing required named argument "onTimerDurationChanged"');
         }
         final onTimerDurationChangedRaw = named['onTimerDurationChanged'];
-        final changeReportingBehavior = D4.getNamedArgWithDefault<$flutter_130.ChangeReportingBehavior>(named, 'changeReportingBehavior', $flutter_130.ChangeReportingBehavior.onScrollUpdate);
+        final changeReportingBehavior = D4.getNamedArgWithDefault<$flutter_129.ChangeReportingBehavior>(named, 'changeReportingBehavior', $flutter_129.ChangeReportingBehavior.onScrollUpdate);
         final selectionOverlayBuilderRaw = named['selectionOverlayBuilder'];
         if (!named.containsKey('itemExtent')) {
-          return $flutter_15.CupertinoTimerPicker(key: key, mode: mode, initialTimerDuration: initialTimerDuration, minuteInterval: minuteInterval, secondInterval: secondInterval, alignment: alignment, backgroundColor: backgroundColor, onTimerDurationChanged: (Duration p0) async { D4.callInterpreterCallback(visitor!, onTimerDurationChangedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, changeReportingBehavior: changeReportingBehavior, selectionOverlayBuilder: selectionOverlayBuilderRaw == null ? null : ($flutter_123.BuildContext p0, {required int columnCount, required int selectedIndex}) { return D4.extractBridgedArg<$flutter_123.Widget?>(D4.callInterpreterCallback(visitor!, selectionOverlayBuilderRaw, [p0], {'columnCount': columnCount, 'selectedIndex': selectedIndex}), 'callback', visitor) as $flutter_123.Widget?; });
+          return $flutter_15.CupertinoTimerPicker(key: key, mode: mode, initialTimerDuration: initialTimerDuration, minuteInterval: minuteInterval, secondInterval: secondInterval, alignment: alignment, backgroundColor: backgroundColor, onTimerDurationChanged: (Duration p0) async { D4.callInterpreterCallback(visitor!, onTimerDurationChangedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, changeReportingBehavior: changeReportingBehavior, selectionOverlayBuilder: selectionOverlayBuilderRaw == null ? null : ($flutter_122.BuildContext p0, {required int columnCount, required int selectedIndex}) { return D4.extractBridgedArg<$flutter_122.Widget?>(D4.callInterpreterCallback(visitor!, selectionOverlayBuilderRaw, [p0], {'columnCount': columnCount, 'selectedIndex': selectedIndex}), 'callback', visitor) as $flutter_122.Widget?; });
         }
         if (named.containsKey('itemExtent')) {
           final itemExtent = D4.getRequiredNamedArg<double>(named, 'itemExtent', 'CupertinoTimerPicker');
-          return $flutter_15.CupertinoTimerPicker(key: key, mode: mode, initialTimerDuration: initialTimerDuration, minuteInterval: minuteInterval, secondInterval: secondInterval, alignment: alignment, backgroundColor: backgroundColor, onTimerDurationChanged: (Duration p0) async { D4.callInterpreterCallback(visitor!, onTimerDurationChangedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, changeReportingBehavior: changeReportingBehavior, selectionOverlayBuilder: selectionOverlayBuilderRaw == null ? null : ($flutter_123.BuildContext p0, {required int columnCount, required int selectedIndex}) { return D4.extractBridgedArg<$flutter_123.Widget?>(D4.callInterpreterCallback(visitor!, selectionOverlayBuilderRaw, [p0], {'columnCount': columnCount, 'selectedIndex': selectedIndex}), 'callback', visitor) as $flutter_123.Widget?; }, itemExtent: itemExtent);
+          return $flutter_15.CupertinoTimerPicker(key: key, mode: mode, initialTimerDuration: initialTimerDuration, minuteInterval: minuteInterval, secondInterval: secondInterval, alignment: alignment, backgroundColor: backgroundColor, onTimerDurationChanged: (Duration p0) async { D4.callInterpreterCallback(visitor!, onTimerDurationChangedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, changeReportingBehavior: changeReportingBehavior, selectionOverlayBuilder: selectionOverlayBuilderRaw == null ? null : ($flutter_122.BuildContext p0, {required int columnCount, required int selectedIndex}) { return D4.extractBridgedArg<$flutter_122.Widget?>(D4.callInterpreterCallback(visitor!, selectionOverlayBuilderRaw, [p0], {'columnCount': columnCount, 'selectedIndex': selectedIndex}), 'callback', visitor) as $flutter_122.Widget?; }, itemExtent: itemExtent);
         }
         throw StateError('Unreachable: all named parameter combinations should be covered');
       },
@@ -5196,8 +5191,8 @@ BridgedClass _createCupertinoDesktopTextSelectionControlsBridge() {
       'buildHandle': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_17.CupertinoDesktopTextSelectionControls>(target, 'CupertinoDesktopTextSelectionControls');
         D4.requireMinArgs(positional, 3, 'buildHandle');
-        final context = D4.getRequiredArg<$flutter_123.BuildContext>(positional, 0, 'context', 'buildHandle');
-        final type = D4.getRequiredArg<$flutter_89.TextSelectionHandleType>(positional, 1, 'type', 'buildHandle');
+        final context = D4.getRequiredArg<$flutter_122.BuildContext>(positional, 0, 'context', 'buildHandle');
+        final type = D4.getRequiredArg<$flutter_88.TextSelectionHandleType>(positional, 1, 'type', 'buildHandle');
         final textLineHeight = D4.getRequiredArg<double>(positional, 2, 'textLineHeight', 'buildHandle');
         final onTapRaw = positional.length > 3 ? positional[3] : null;
         return t.buildHandle(context, type, textLineHeight, onTapRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onTapRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
@@ -5205,82 +5200,15 @@ BridgedClass _createCupertinoDesktopTextSelectionControlsBridge() {
       'getHandleAnchor': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_17.CupertinoDesktopTextSelectionControls>(target, 'CupertinoDesktopTextSelectionControls');
         D4.requireMinArgs(positional, 2, 'getHandleAnchor');
-        final type = D4.getRequiredArg<$flutter_89.TextSelectionHandleType>(positional, 0, 'type', 'getHandleAnchor');
+        final type = D4.getRequiredArg<$flutter_88.TextSelectionHandleType>(positional, 0, 'type', 'getHandleAnchor');
         final textLineHeight = D4.getRequiredArg<double>(positional, 1, 'textLineHeight', 'getHandleAnchor');
         return t.getHandleAnchor(type, textLineHeight);
-      },
-      'buildToolbar': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_17.CupertinoDesktopTextSelectionControls>(target, 'CupertinoDesktopTextSelectionControls');
-        D4.requireMinArgs(positional, 8, 'buildToolbar');
-        final context = D4.getRequiredArg<$flutter_123.BuildContext>(positional, 0, 'context', 'buildToolbar');
-        final globalEditableRegion = D4.getRequiredArg<Rect>(positional, 1, 'globalEditableRegion', 'buildToolbar');
-        final textLineHeight = D4.getRequiredArg<double>(positional, 2, 'textLineHeight', 'buildToolbar');
-        final selectionMidpoint = D4.getRequiredArg<Offset>(positional, 3, 'selectionMidpoint', 'buildToolbar');
-        if (positional.length <= 4) {
-          throw ArgumentError('buildToolbar: Missing required argument "endpoints" at position 4');
-        }
-        final endpoints = D4.coerceList<$flutter_86.TextSelectionPoint>(positional[4], 'endpoints');
-        final delegate = D4.getRequiredArg<$flutter_98.TextSelectionDelegate>(positional, 5, 'delegate', 'buildToolbar');
-        final clipboardStatus = D4.getRequiredArg<$flutter_57.ValueListenable<$flutter_164.ClipboardStatus>?>(positional, 6, 'clipboardStatus', 'buildToolbar');
-        final lastSecondaryTapDownPosition = D4.getRequiredArg<Offset?>(positional, 7, 'lastSecondaryTapDownPosition', 'buildToolbar');
-        return t.buildToolbar(context, globalEditableRegion, textLineHeight, selectionMidpoint, endpoints, delegate, clipboardStatus, lastSecondaryTapDownPosition);
       },
       'getHandleSize': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_17.CupertinoDesktopTextSelectionControls>(target, 'CupertinoDesktopTextSelectionControls');
         D4.requireMinArgs(positional, 1, 'getHandleSize');
         final textLineHeight = D4.getRequiredArg<double>(positional, 0, 'textLineHeight', 'getHandleSize');
         return t.getHandleSize(textLineHeight);
-      },
-      'canCut': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_17.CupertinoDesktopTextSelectionControls>(target, 'CupertinoDesktopTextSelectionControls');
-        D4.requireMinArgs(positional, 1, 'canCut');
-        final delegate = D4.getRequiredArg<$flutter_98.TextSelectionDelegate>(positional, 0, 'delegate', 'canCut');
-        return t.canCut(delegate);
-      },
-      'canCopy': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_17.CupertinoDesktopTextSelectionControls>(target, 'CupertinoDesktopTextSelectionControls');
-        D4.requireMinArgs(positional, 1, 'canCopy');
-        final delegate = D4.getRequiredArg<$flutter_98.TextSelectionDelegate>(positional, 0, 'delegate', 'canCopy');
-        return t.canCopy(delegate);
-      },
-      'canPaste': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_17.CupertinoDesktopTextSelectionControls>(target, 'CupertinoDesktopTextSelectionControls');
-        D4.requireMinArgs(positional, 1, 'canPaste');
-        final delegate = D4.getRequiredArg<$flutter_98.TextSelectionDelegate>(positional, 0, 'delegate', 'canPaste');
-        return t.canPaste(delegate);
-      },
-      'canSelectAll': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_17.CupertinoDesktopTextSelectionControls>(target, 'CupertinoDesktopTextSelectionControls');
-        D4.requireMinArgs(positional, 1, 'canSelectAll');
-        final delegate = D4.getRequiredArg<$flutter_98.TextSelectionDelegate>(positional, 0, 'delegate', 'canSelectAll');
-        return t.canSelectAll(delegate);
-      },
-      'handleCut': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_17.CupertinoDesktopTextSelectionControls>(target, 'CupertinoDesktopTextSelectionControls');
-        D4.requireMinArgs(positional, 1, 'handleCut');
-        final delegate = D4.getRequiredArg<$flutter_98.TextSelectionDelegate>(positional, 0, 'delegate', 'handleCut');
-        t.handleCut(delegate);
-        return null;
-      },
-      'handleCopy': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_17.CupertinoDesktopTextSelectionControls>(target, 'CupertinoDesktopTextSelectionControls');
-        D4.requireMinArgs(positional, 1, 'handleCopy');
-        final delegate = D4.getRequiredArg<$flutter_98.TextSelectionDelegate>(positional, 0, 'delegate', 'handleCopy');
-        t.handleCopy(delegate);
-        return null;
-      },
-      'handlePaste': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_17.CupertinoDesktopTextSelectionControls>(target, 'CupertinoDesktopTextSelectionControls');
-        D4.requireMinArgs(positional, 1, 'handlePaste');
-        final delegate = D4.getRequiredArg<$flutter_98.TextSelectionDelegate>(positional, 0, 'delegate', 'handlePaste');
-        return t.handlePaste(delegate);
-      },
-      'handleSelectAll': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_17.CupertinoDesktopTextSelectionControls>(target, 'CupertinoDesktopTextSelectionControls');
-        D4.requireMinArgs(positional, 1, 'handleSelectAll');
-        final delegate = D4.getRequiredArg<$flutter_98.TextSelectionDelegate>(positional, 0, 'delegate', 'handleSelectAll');
-        t.handleSelectAll(delegate);
-        return null;
       },
     },
     constructorSignatures: {
@@ -5289,16 +5217,7 @@ BridgedClass _createCupertinoDesktopTextSelectionControlsBridge() {
     methodSignatures: {
       'buildHandle': 'Widget buildHandle(BuildContext context, TextSelectionHandleType type, double textLineHeight, [VoidCallback? onTap])',
       'getHandleAnchor': 'Offset getHandleAnchor(TextSelectionHandleType type, double textLineHeight)',
-      'buildToolbar': 'Widget buildToolbar(BuildContext context, Rect globalEditableRegion, double textLineHeight, Offset selectionMidpoint, List<TextSelectionPoint> endpoints, TextSelectionDelegate delegate, ValueListenable<ClipboardStatus>? clipboardStatus, Offset? lastSecondaryTapDownPosition)',
       'getHandleSize': 'Size getHandleSize(double textLineHeight)',
-      'canCut': 'bool canCut(TextSelectionDelegate delegate)',
-      'canCopy': 'bool canCopy(TextSelectionDelegate delegate)',
-      'canPaste': 'bool canPaste(TextSelectionDelegate delegate)',
-      'canSelectAll': 'bool canSelectAll(TextSelectionDelegate delegate)',
-      'handleCut': 'void handleCut(TextSelectionDelegate delegate)',
-      'handleCopy': 'void handleCopy(TextSelectionDelegate delegate)',
-      'handlePaste': 'Future<void> handlePaste(TextSelectionDelegate delegate)',
-      'handleSelectAll': 'void handleSelectAll(TextSelectionDelegate delegate)',
     },
   );
 }
@@ -5320,7 +5239,7 @@ BridgedClass _createCupertinoDesktopTextSelectionToolbarBridge() {
         if (!named.containsKey('children') || named['children'] == null) {
           throw ArgumentError('CupertinoDesktopTextSelectionToolbar: Missing required named argument "children"');
         }
-        final children = D4.coerceList<$flutter_123.Widget>(named['children'], 'children');
+        final children = D4.coerceList<$flutter_122.Widget>(named['children'], 'children');
         return $flutter_18.CupertinoDesktopTextSelectionToolbar(key: key, anchor: anchor, children: children);
       },
     },
@@ -5378,7 +5297,7 @@ BridgedClass _createCupertinoDesktopTextSelectionToolbarBridge() {
       'build': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_18.CupertinoDesktopTextSelectionToolbar>(target, 'CupertinoDesktopTextSelectionToolbar');
         D4.requireMinArgs(positional, 1, 'build');
-        final context = D4.getRequiredArg<$flutter_123.BuildContext>(positional, 0, 'context', 'build');
+        final context = D4.getRequiredArg<$flutter_122.BuildContext>(positional, 0, 'context', 'build');
         return (t as dynamic).build(context);
       },
       '==': (visitor, target, positional, named, typeArgs) {
@@ -5429,7 +5348,7 @@ BridgedClass _createCupertinoDesktopTextSelectionToolbarButtonBridge() {
           throw ArgumentError('CupertinoDesktopTextSelectionToolbarButton: Missing required named argument "onPressed"');
         }
         final onPressedRaw = named['onPressed'];
-        final child = D4.getRequiredNamedArg<$flutter_123.Widget>(named, 'child', 'CupertinoDesktopTextSelectionToolbarButton');
+        final child = D4.getRequiredNamedArg<$flutter_122.Widget>(named, 'child', 'CupertinoDesktopTextSelectionToolbarButton');
         return $flutter_19.CupertinoDesktopTextSelectionToolbarButton(key: key, onPressed: onPressedRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onPressedRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, child: child);
       },
       'text': (visitor, positional, named) {
@@ -5443,7 +5362,7 @@ BridgedClass _createCupertinoDesktopTextSelectionToolbarButtonBridge() {
       },
       'buttonItem': (visitor, positional, named) {
         final key = D4.getOptionalNamedArg<$flutter_59.Key?>(named, 'key');
-        final buttonItem = D4.getRequiredNamedArg<$flutter_110.ContextMenuButtonItem>(named, 'buttonItem', 'CupertinoDesktopTextSelectionToolbarButton');
+        final buttonItem = D4.getRequiredNamedArg<$flutter_109.ContextMenuButtonItem>(named, 'buttonItem', 'CupertinoDesktopTextSelectionToolbarButton');
         return $flutter_19.CupertinoDesktopTextSelectionToolbarButton.buttonItem(key: key, buttonItem: buttonItem);
       },
     },
@@ -5552,13 +5471,13 @@ BridgedClass _createCupertinoAlertDialogBridge() {
     constructors: {
       '': (visitor, positional, named) {
         final key = D4.getOptionalNamedArg<$flutter_59.Key?>(named, 'key');
-        final title = D4.getOptionalNamedArg<$flutter_123.Widget?>(named, 'title');
-        final content = D4.getOptionalNamedArg<$flutter_123.Widget?>(named, 'content');
+        final title = D4.getOptionalNamedArg<$flutter_122.Widget?>(named, 'title');
+        final content = D4.getOptionalNamedArg<$flutter_122.Widget?>(named, 'content');
         final actions = named.containsKey('actions') && named['actions'] != null
-            ? D4.coerceList<$flutter_123.Widget>(named['actions'], 'actions')
-            : const <$flutter_123.Widget>[];
-        final scrollController = D4.getOptionalNamedArg<$flutter_148.ScrollController?>(named, 'scrollController');
-        final actionScrollController = D4.getOptionalNamedArg<$flutter_148.ScrollController?>(named, 'actionScrollController');
+            ? D4.coerceList<$flutter_122.Widget>(named['actions'], 'actions')
+            : const <$flutter_122.Widget>[];
+        final scrollController = D4.getOptionalNamedArg<$flutter_147.ScrollController?>(named, 'scrollController');
+        final actionScrollController = D4.getOptionalNamedArg<$flutter_147.ScrollController?>(named, 'actionScrollController');
         final insetAnimationDuration = D4.getNamedArgWithDefault<Duration>(named, 'insetAnimationDuration', const Duration(milliseconds: 100));
         final insetAnimationCurve = D4.getNamedArgWithDefault<$flutter_3.Curve>(named, 'insetAnimationCurve', $aux_flutter.Curves.decelerate);
         return $flutter_20.CupertinoAlertDialog(key: key, title: title, content: content, actions: actions, scrollController: scrollController, actionScrollController: actionScrollController, insetAnimationDuration: insetAnimationDuration, insetAnimationCurve: insetAnimationCurve);
@@ -5674,7 +5593,7 @@ BridgedClass _createCupertinoPopupSurfaceBridge() {
       '': (visitor, positional, named) {
         final key = D4.getOptionalNamedArg<$flutter_59.Key?>(named, 'key');
         final isSurfacePainted = D4.getNamedArgWithDefault<bool>(named, 'isSurfacePainted', true);
-        final child = D4.getRequiredNamedArg<$flutter_123.Widget>(named, 'child', 'CupertinoPopupSurface');
+        final child = D4.getRequiredNamedArg<$flutter_122.Widget>(named, 'child', 'CupertinoPopupSurface');
         if (!named.containsKey('blurSigma')) {
           return $flutter_20.CupertinoPopupSurface(key: key, isSurfacePainted: isSurfacePainted, child: child);
         }
@@ -5740,7 +5659,7 @@ BridgedClass _createCupertinoPopupSurfaceBridge() {
       'build': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_20.CupertinoPopupSurface>(target, 'CupertinoPopupSurface');
         D4.requireMinArgs(positional, 1, 'build');
-        final context = D4.getRequiredArg<$flutter_123.BuildContext>(positional, 0, 'context', 'build');
+        final context = D4.getRequiredArg<$flutter_122.BuildContext>(positional, 0, 'context', 'build');
         return (t as dynamic).build(context);
       },
       '==': (visitor, target, positional, named, typeArgs) {
@@ -5803,12 +5722,12 @@ BridgedClass _createCupertinoActionSheetBridge() {
     constructors: {
       '': (visitor, positional, named) {
         final key = D4.getOptionalNamedArg<$flutter_59.Key?>(named, 'key');
-        final title = D4.getOptionalNamedArg<$flutter_123.Widget?>(named, 'title');
-        final message = D4.getOptionalNamedArg<$flutter_123.Widget?>(named, 'message');
-        final actions = D4.coerceListOrNull<$flutter_123.Widget>(named['actions'], 'actions');
-        final messageScrollController = D4.getOptionalNamedArg<$flutter_148.ScrollController?>(named, 'messageScrollController');
-        final actionScrollController = D4.getOptionalNamedArg<$flutter_148.ScrollController?>(named, 'actionScrollController');
-        final cancelButton = D4.getOptionalNamedArg<$flutter_123.Widget?>(named, 'cancelButton');
+        final title = D4.getOptionalNamedArg<$flutter_122.Widget?>(named, 'title');
+        final message = D4.getOptionalNamedArg<$flutter_122.Widget?>(named, 'message');
+        final actions = D4.coerceListOrNull<$flutter_122.Widget>(named['actions'], 'actions');
+        final messageScrollController = D4.getOptionalNamedArg<$flutter_147.ScrollController?>(named, 'messageScrollController');
+        final actionScrollController = D4.getOptionalNamedArg<$flutter_147.ScrollController?>(named, 'actionScrollController');
+        final cancelButton = D4.getOptionalNamedArg<$flutter_122.Widget?>(named, 'cancelButton');
         return $flutter_20.CupertinoActionSheet(key: key, title: title, message: message, actions: actions, messageScrollController: messageScrollController, actionScrollController: actionScrollController, cancelButton: cancelButton);
       },
     },
@@ -5925,10 +5844,10 @@ BridgedClass _createCupertinoActionSheetActionBridge() {
         final onPressedRaw = named['onPressed'];
         final isDefaultAction = D4.getNamedArgWithDefault<bool>(named, 'isDefaultAction', false);
         final isDestructiveAction = D4.getNamedArgWithDefault<bool>(named, 'isDestructiveAction', false);
-        final mouseCursor = D4.getOptionalNamedArg<$flutter_93.MouseCursor?>(named, 'mouseCursor');
-        final focusNode = D4.getOptionalNamedArg<$flutter_120.FocusNode?>(named, 'focusNode');
+        final mouseCursor = D4.getOptionalNamedArg<$flutter_92.MouseCursor?>(named, 'mouseCursor');
+        final focusNode = D4.getOptionalNamedArg<$flutter_119.FocusNode?>(named, 'focusNode');
         final focusColor = D4.getOptionalNamedArg<Color?>(named, 'focusColor');
-        final child = D4.getRequiredNamedArg<$flutter_123.Widget>(named, 'child', 'CupertinoActionSheetAction');
+        final child = D4.getRequiredNamedArg<$flutter_122.Widget>(named, 'child', 'CupertinoActionSheetAction');
         return $flutter_20.CupertinoActionSheetAction(key: key, onPressed: () async { D4.callInterpreterCallback(visitor!, onPressedRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, isDefaultAction: isDefaultAction, isDestructiveAction: isDestructiveAction, mouseCursor: mouseCursor, focusNode: focusNode, focusColor: focusColor, child: child);
       },
     },
@@ -6045,8 +5964,8 @@ BridgedClass _createCupertinoDialogActionBridge() {
         final isDefaultAction = D4.getNamedArgWithDefault<bool>(named, 'isDefaultAction', false);
         final isDestructiveAction = D4.getNamedArgWithDefault<bool>(named, 'isDestructiveAction', false);
         final textStyle = D4.getOptionalNamedArg<$flutter_83.TextStyle?>(named, 'textStyle');
-        final mouseCursor = D4.getOptionalNamedArg<$flutter_93.MouseCursor?>(named, 'mouseCursor');
-        final child = D4.getRequiredNamedArg<$flutter_123.Widget>(named, 'child', 'CupertinoDialogAction');
+        final mouseCursor = D4.getOptionalNamedArg<$flutter_92.MouseCursor?>(named, 'mouseCursor');
+        final child = D4.getRequiredNamedArg<$flutter_122.Widget>(named, 'child', 'CupertinoDialogAction');
         return $flutter_20.CupertinoDialogAction(key: key, onPressed: onPressedRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onPressedRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, isDefaultAction: isDefaultAction, isDestructiveAction: isDestructiveAction, textStyle: textStyle, mouseCursor: mouseCursor, child: child);
       },
     },
@@ -6157,9 +6076,9 @@ BridgedClass _createCupertinoExpansionTileBridge() {
     constructors: {
       '': (visitor, positional, named) {
         final key = D4.getOptionalNamedArg<$flutter_59.Key?>(named, 'key');
-        final title = D4.getRequiredNamedArg<$flutter_123.Widget>(named, 'title', 'CupertinoExpansionTile');
-        final child = D4.getRequiredNamedArg<$flutter_123.Widget>(named, 'child', 'CupertinoExpansionTile');
-        final controller = D4.getOptionalNamedArg<$flutter_119.ExpansibleController?>(named, 'controller');
+        final title = D4.getRequiredNamedArg<$flutter_122.Widget>(named, 'title', 'CupertinoExpansionTile');
+        final child = D4.getRequiredNamedArg<$flutter_122.Widget>(named, 'child', 'CupertinoExpansionTile');
+        final controller = D4.getOptionalNamedArg<$flutter_118.ExpansibleController?>(named, 'controller');
         final transitionMode = D4.getNamedArgWithDefault<$flutter_21.ExpansionTileTransitionMode>(named, 'transitionMode', $flutter_21.ExpansionTileTransitionMode.fade);
         return $flutter_21.CupertinoExpansionTile(key: key, title: title, child: child, controller: controller, transitionMode: transitionMode);
       },
@@ -6267,11 +6186,11 @@ BridgedClass _createCupertinoFormRowBridge() {
     constructors: {
       '': (visitor, positional, named) {
         final key = D4.getOptionalNamedArg<$flutter_59.Key?>(named, 'key');
-        final child = D4.getRequiredNamedArg<$flutter_123.Widget>(named, 'child', 'CupertinoFormRow');
-        final prefix = D4.getOptionalNamedArg<$flutter_123.Widget?>(named, 'prefix');
+        final child = D4.getRequiredNamedArg<$flutter_122.Widget>(named, 'child', 'CupertinoFormRow');
+        final prefix = D4.getOptionalNamedArg<$flutter_122.Widget?>(named, 'prefix');
         final padding = D4.getOptionalNamedArg<$flutter_74.EdgeInsetsGeometry?>(named, 'padding');
-        final helper = D4.getOptionalNamedArg<$flutter_123.Widget?>(named, 'helper');
-        final error = D4.getOptionalNamedArg<$flutter_123.Widget?>(named, 'error');
+        final helper = D4.getOptionalNamedArg<$flutter_122.Widget?>(named, 'helper');
+        final error = D4.getOptionalNamedArg<$flutter_122.Widget?>(named, 'error');
         return $flutter_22.CupertinoFormRow(key: key, child: child, prefix: prefix, padding: padding, helper: helper, error: error);
       },
     },
@@ -6332,7 +6251,7 @@ BridgedClass _createCupertinoFormRowBridge() {
       'build': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_22.CupertinoFormRow>(target, 'CupertinoFormRow');
         D4.requireMinArgs(positional, 1, 'build');
-        final context = D4.getRequiredArg<$flutter_123.BuildContext>(positional, 0, 'context', 'build');
+        final context = D4.getRequiredArg<$flutter_122.BuildContext>(positional, 0, 'context', 'build');
         return (t as dynamic).build(context);
       },
       '==': (visitor, target, positional, named, typeArgs) {
@@ -6385,9 +6304,9 @@ BridgedClass _createCupertinoFormSectionBridge() {
         if (!named.containsKey('children') || named['children'] == null) {
           throw ArgumentError('CupertinoFormSection: Missing required named argument "children"');
         }
-        final children = D4.coerceList<$flutter_123.Widget>(named['children'], 'children');
-        final header = D4.getOptionalNamedArg<$flutter_123.Widget?>(named, 'header');
-        final footer = D4.getOptionalNamedArg<$flutter_123.Widget?>(named, 'footer');
+        final children = D4.coerceList<$flutter_122.Widget>(named['children'], 'children');
+        final header = D4.getOptionalNamedArg<$flutter_122.Widget?>(named, 'header');
+        final footer = D4.getOptionalNamedArg<$flutter_122.Widget?>(named, 'footer');
         final margin = D4.getNamedArgWithDefault<$flutter_74.EdgeInsetsGeometry>(named, 'margin', $aux_flutter.EdgeInsets.zero);
         final backgroundColor = D4.getNamedArgWithDefault<Color>(named, 'backgroundColor', $flutter_10.CupertinoColors.systemGroupedBackground);
         final decoration = D4.getOptionalNamedArg<$flutter_72.BoxDecoration?>(named, 'decoration');
@@ -6399,9 +6318,9 @@ BridgedClass _createCupertinoFormSectionBridge() {
         if (!named.containsKey('children') || named['children'] == null) {
           throw ArgumentError('CupertinoFormSection: Missing required named argument "children"');
         }
-        final children = D4.coerceList<$flutter_123.Widget>(named['children'], 'children');
-        final header = D4.getOptionalNamedArg<$flutter_123.Widget?>(named, 'header');
-        final footer = D4.getOptionalNamedArg<$flutter_123.Widget?>(named, 'footer');
+        final children = D4.coerceList<$flutter_122.Widget>(named['children'], 'children');
+        final header = D4.getOptionalNamedArg<$flutter_122.Widget?>(named, 'header');
+        final footer = D4.getOptionalNamedArg<$flutter_122.Widget?>(named, 'footer');
         final backgroundColor = D4.getNamedArgWithDefault<Color>(named, 'backgroundColor', $flutter_10.CupertinoColors.systemGroupedBackground);
         final decoration = D4.getOptionalNamedArg<$flutter_72.BoxDecoration?>(named, 'decoration');
         final clipBehavior = D4.getNamedArgWithDefault<Clip>(named, 'clipBehavior', $dart_ui.Clip.none);
@@ -6474,7 +6393,7 @@ BridgedClass _createCupertinoFormSectionBridge() {
       'build': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_23.CupertinoFormSection>(target, 'CupertinoFormSection');
         D4.requireMinArgs(positional, 1, 'build');
-        final context = D4.getRequiredArg<$flutter_123.BuildContext>(positional, 0, 'context', 'build');
+        final context = D4.getRequiredArg<$flutter_122.BuildContext>(positional, 0, 'context', 'build');
         return (t as dynamic).build(context);
       },
       '==': (visitor, target, positional, named, typeArgs) {
@@ -6568,13 +6487,13 @@ BridgedClass _createCupertinoIconThemeDataBridge() {
       'merge': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_24.CupertinoIconThemeData>(target, 'CupertinoIconThemeData');
         D4.requireMinArgs(positional, 1, 'merge');
-        final other = D4.getRequiredArg<$flutter_127.IconThemeData?>(positional, 0, 'other', 'merge');
+        final other = D4.getRequiredArg<$flutter_126.IconThemeData?>(positional, 0, 'other', 'merge');
         return t.merge(other);
       },
       'resolve': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_24.CupertinoIconThemeData>(target, 'CupertinoIconThemeData');
         D4.requireMinArgs(positional, 1, 'resolve');
-        final context = D4.getRequiredArg<$flutter_123.BuildContext>(positional, 0, 'context', 'resolve');
+        final context = D4.getRequiredArg<$flutter_122.BuildContext>(positional, 0, 'context', 'resolve');
         return t.resolve(context);
       },
       'debugFillProperties': (visitor, target, positional, named, typeArgs) {
@@ -9316,7 +9235,7 @@ BridgedClass _createCupertinoUserInterfaceLevelBridge() {
       '': (visitor, positional, named) {
         final key = D4.getOptionalNamedArg<$flutter_59.Key?>(named, 'key');
         final data = D4.getRequiredNamedArg<$flutter_26.CupertinoUserInterfaceLevelData>(named, 'data', 'CupertinoUserInterfaceLevel');
-        final child = D4.getRequiredNamedArg<$flutter_123.Widget>(named, 'child', 'CupertinoUserInterfaceLevel');
+        final child = D4.getRequiredNamedArg<$flutter_122.Widget>(named, 'child', 'CupertinoUserInterfaceLevel');
         return $flutter_26.CupertinoUserInterfaceLevel(key: key, data: data, child: child);
       },
     },
@@ -9387,12 +9306,12 @@ BridgedClass _createCupertinoUserInterfaceLevelBridge() {
     staticMethods: {
       'of': (visitor, positional, named, typeArgs) {
         D4.requireMinArgs(positional, 1, 'of');
-        final context = D4.getRequiredArg<$flutter_123.BuildContext>(positional, 0, 'context', 'of');
+        final context = D4.getRequiredArg<$flutter_122.BuildContext>(positional, 0, 'context', 'of');
         return $flutter_26.CupertinoUserInterfaceLevel.of(context);
       },
       'maybeOf': (visitor, positional, named, typeArgs) {
         D4.requireMinArgs(positional, 1, 'maybeOf');
-        final context = D4.getRequiredArg<$flutter_123.BuildContext>(positional, 0, 'context', 'maybeOf');
+        final context = D4.getRequiredArg<$flutter_122.BuildContext>(positional, 0, 'context', 'maybeOf');
         return $flutter_26.CupertinoUserInterfaceLevel.maybeOf(context);
       },
     },
@@ -9435,9 +9354,9 @@ BridgedClass _createCupertinoListSectionBridge() {
     constructors: {
       '': (visitor, positional, named) {
         final key = D4.getOptionalNamedArg<$flutter_59.Key?>(named, 'key');
-        final children = D4.coerceListOrNull<$flutter_123.Widget>(named['children'], 'children');
-        final header = D4.getOptionalNamedArg<$flutter_123.Widget?>(named, 'header');
-        final footer = D4.getOptionalNamedArg<$flutter_123.Widget?>(named, 'footer');
+        final children = D4.coerceListOrNull<$flutter_122.Widget>(named['children'], 'children');
+        final header = D4.getOptionalNamedArg<$flutter_122.Widget?>(named, 'header');
+        final footer = D4.getOptionalNamedArg<$flutter_122.Widget?>(named, 'footer');
         final backgroundColor = D4.getNamedArgWithDefault<Color>(named, 'backgroundColor', $flutter_10.CupertinoColors.systemGroupedBackground);
         final decoration = D4.getOptionalNamedArg<$flutter_72.BoxDecoration?>(named, 'decoration');
         final clipBehavior = D4.getNamedArgWithDefault<Clip>(named, 'clipBehavior', $dart_ui.Clip.none);
@@ -9484,9 +9403,9 @@ BridgedClass _createCupertinoListSectionBridge() {
       },
       'insetGrouped': (visitor, positional, named) {
         final key = D4.getOptionalNamedArg<$flutter_59.Key?>(named, 'key');
-        final children = D4.coerceListOrNull<$flutter_123.Widget>(named['children'], 'children');
-        final header = D4.getOptionalNamedArg<$flutter_123.Widget?>(named, 'header');
-        final footer = D4.getOptionalNamedArg<$flutter_123.Widget?>(named, 'footer');
+        final children = D4.coerceListOrNull<$flutter_122.Widget>(named['children'], 'children');
+        final header = D4.getOptionalNamedArg<$flutter_122.Widget?>(named, 'header');
+        final footer = D4.getOptionalNamedArg<$flutter_122.Widget?>(named, 'footer');
         final margin = D4.getOptionalNamedArg<$flutter_74.EdgeInsetsGeometry?>(named, 'margin');
         final backgroundColor = D4.getNamedArgWithDefault<Color>(named, 'backgroundColor', $flutter_10.CupertinoColors.systemGroupedBackground);
         final decoration = D4.getOptionalNamedArg<$flutter_72.BoxDecoration?>(named, 'decoration');
@@ -9569,7 +9488,7 @@ BridgedClass _createCupertinoListSectionBridge() {
       'build': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_27.CupertinoListSection>(target, 'CupertinoListSection');
         D4.requireMinArgs(positional, 1, 'build');
-        final context = D4.getRequiredArg<$flutter_123.BuildContext>(positional, 0, 'context', 'build');
+        final context = D4.getRequiredArg<$flutter_122.BuildContext>(positional, 0, 'context', 'build');
         return (t as dynamic).build(context);
       },
       '==': (visitor, target, positional, named, typeArgs) {
@@ -9627,11 +9546,11 @@ BridgedClass _createCupertinoListTileBridge() {
     constructors: {
       '': (visitor, positional, named) {
         final key = D4.getOptionalNamedArg<$flutter_59.Key?>(named, 'key');
-        final title = D4.getRequiredNamedArg<$flutter_123.Widget>(named, 'title', 'CupertinoListTile');
-        final subtitle = D4.getOptionalNamedArg<$flutter_123.Widget?>(named, 'subtitle');
-        final additionalInfo = D4.getOptionalNamedArg<$flutter_123.Widget?>(named, 'additionalInfo');
-        final leading = D4.getOptionalNamedArg<$flutter_123.Widget?>(named, 'leading');
-        final trailing = D4.getOptionalNamedArg<$flutter_123.Widget?>(named, 'trailing');
+        final title = D4.getRequiredNamedArg<$flutter_122.Widget>(named, 'title', 'CupertinoListTile');
+        final subtitle = D4.getOptionalNamedArg<$flutter_122.Widget?>(named, 'subtitle');
+        final additionalInfo = D4.getOptionalNamedArg<$flutter_122.Widget?>(named, 'additionalInfo');
+        final leading = D4.getOptionalNamedArg<$flutter_122.Widget?>(named, 'leading');
+        final trailing = D4.getOptionalNamedArg<$flutter_122.Widget?>(named, 'trailing');
         final onTapRaw = named['onTap'];
         final backgroundColor = D4.getOptionalNamedArg<Color?>(named, 'backgroundColor');
         final backgroundColorActivated = D4.getOptionalNamedArg<Color?>(named, 'backgroundColorActivated');
@@ -9656,11 +9575,11 @@ BridgedClass _createCupertinoListTileBridge() {
       },
       'notched': (visitor, positional, named) {
         final key = D4.getOptionalNamedArg<$flutter_59.Key?>(named, 'key');
-        final title = D4.getRequiredNamedArg<$flutter_123.Widget>(named, 'title', 'CupertinoListTile');
-        final subtitle = D4.getOptionalNamedArg<$flutter_123.Widget?>(named, 'subtitle');
-        final additionalInfo = D4.getOptionalNamedArg<$flutter_123.Widget?>(named, 'additionalInfo');
-        final leading = D4.getOptionalNamedArg<$flutter_123.Widget?>(named, 'leading');
-        final trailing = D4.getOptionalNamedArg<$flutter_123.Widget?>(named, 'trailing');
+        final title = D4.getRequiredNamedArg<$flutter_122.Widget>(named, 'title', 'CupertinoListTile');
+        final subtitle = D4.getOptionalNamedArg<$flutter_122.Widget?>(named, 'subtitle');
+        final additionalInfo = D4.getOptionalNamedArg<$flutter_122.Widget?>(named, 'additionalInfo');
+        final leading = D4.getOptionalNamedArg<$flutter_122.Widget?>(named, 'leading');
+        final trailing = D4.getOptionalNamedArg<$flutter_122.Widget?>(named, 'trailing');
         final onTapRaw = named['onTap'];
         final backgroundColor = D4.getOptionalNamedArg<Color?>(named, 'backgroundColor');
         final backgroundColorActivated = D4.getOptionalNamedArg<Color?>(named, 'backgroundColorActivated');
@@ -9857,7 +9776,7 @@ BridgedClass _createCupertinoListTileChevronBridge() {
       'build': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_28.CupertinoListTileChevron>(target, 'CupertinoListTileChevron');
         D4.requireMinArgs(positional, 1, 'build');
-        final context = D4.getRequiredArg<$flutter_123.BuildContext>(positional, 0, 'context', 'build');
+        final context = D4.getRequiredArg<$flutter_122.BuildContext>(positional, 0, 'context', 'build');
         return (t as dynamic).build(context);
       },
       '==': (visitor, target, positional, named, typeArgs) {
@@ -10034,7 +9953,7 @@ BridgedClass _createCupertinoLocalizationsBridge() {
     staticMethods: {
       'of': (visitor, positional, named, typeArgs) {
         D4.requireMinArgs(positional, 1, 'of');
-        final context = D4.getRequiredArg<$flutter_123.BuildContext>(positional, 0, 'context', 'of');
+        final context = D4.getRequiredArg<$flutter_122.BuildContext>(positional, 0, 'context', 'of');
         return $flutter_29.CupertinoLocalizations.of(context);
       },
     },
@@ -10323,11 +10242,11 @@ BridgedClass _createCupertinoTextMagnifierBridge() {
       '': (visitor, positional, named) {
         final key = D4.getOptionalNamedArg<$flutter_59.Key?>(named, 'key');
         final animationCurve = D4.getNamedArgWithDefault<$flutter_3.Curve>(named, 'animationCurve', $aux_flutter.Curves.easeOut);
-        final controller = D4.getRequiredNamedArg<$flutter_132.MagnifierController>(named, 'controller', 'CupertinoTextMagnifier');
+        final controller = D4.getRequiredNamedArg<$flutter_131.MagnifierController>(named, 'controller', 'CupertinoTextMagnifier');
         final dragResistance = D4.getNamedArgWithDefault<double>(named, 'dragResistance', 10.0);
         final hideBelowThreshold = D4.getNamedArgWithDefault<double>(named, 'hideBelowThreshold', 48.0);
         final horizontalScreenEdgePadding = D4.getNamedArgWithDefault<double>(named, 'horizontalScreenEdgePadding', 10.0);
-        final magnifierInfo = D4.getRequiredNamedArg<$flutter_57.ValueNotifier<$flutter_132.MagnifierInfo>>(named, 'magnifierInfo', 'CupertinoTextMagnifier');
+        final magnifierInfo = D4.getRequiredNamedArg<$flutter_57.ValueNotifier<$flutter_131.MagnifierInfo>>(named, 'magnifierInfo', 'CupertinoTextMagnifier');
         return $flutter_30.CupertinoTextMagnifier(key: key, animationCurve: animationCurve, controller: controller, dragResistance: dragResistance, hideBelowThreshold: hideBelowThreshold, horizontalScreenEdgePadding: horizontalScreenEdgePadding, magnifierInfo: magnifierInfo);
       },
     },
@@ -10523,7 +10442,7 @@ BridgedClass _createCupertinoMagnifierBridge() {
       'build': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_30.CupertinoMagnifier>(target, 'CupertinoMagnifier');
         D4.requireMinArgs(positional, 1, 'build');
-        final context = D4.getRequiredArg<$flutter_123.BuildContext>(positional, 0, 'context', 'build');
+        final context = D4.getRequiredArg<$flutter_122.BuildContext>(positional, 0, 'context', 'build');
         return (t as dynamic).build(context);
       },
       '==': (visitor, target, positional, named, typeArgs) {
@@ -10590,7 +10509,7 @@ BridgedClass _createCupertinoMenuEntryBridge() {
       'hasLeading': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_31.CupertinoMenuEntry>(target, 'CupertinoMenuEntry');
         D4.requireMinArgs(positional, 1, 'hasLeading');
-        final context = D4.getRequiredArg<$flutter_123.BuildContext>(positional, 0, 'context', 'hasLeading');
+        final context = D4.getRequiredArg<$flutter_122.BuildContext>(positional, 0, 'context', 'hasLeading');
         return t.hasLeading(context);
       },
     },
@@ -10616,7 +10535,7 @@ BridgedClass _createCupertinoMenuAnchorBridge() {
     constructors: {
       '': (visitor, positional, named) {
         final key = D4.getOptionalNamedArg<$flutter_59.Key?>(named, 'key');
-        final controller = D4.getOptionalNamedArg<$flutter_142.MenuController?>(named, 'controller');
+        final controller = D4.getOptionalNamedArg<$flutter_141.MenuController?>(named, 'controller');
         final onOpenRaw = named['onOpen'];
         final onCloseRaw = named['onClose'];
         final onAnimationStatusChangedRaw = named['onAnimationStatusChanged'];
@@ -10630,11 +10549,11 @@ BridgedClass _createCupertinoMenuAnchorBridge() {
         if (!named.containsKey('menuChildren') || named['menuChildren'] == null) {
           throw ArgumentError('CupertinoMenuAnchor: Missing required named argument "menuChildren"');
         }
-        final menuChildren = D4.coerceList<$flutter_123.Widget>(named['menuChildren'], 'menuChildren');
+        final menuChildren = D4.coerceList<$flutter_122.Widget>(named['menuChildren'], 'menuChildren');
         final builderRaw = named['builder'];
-        final child = D4.getOptionalNamedArg<$flutter_123.Widget?>(named, 'child');
-        final childFocusNode = D4.getOptionalNamedArg<$flutter_120.FocusNode?>(named, 'childFocusNode');
-        return $flutter_31.CupertinoMenuAnchor(key: key, controller: controller, onOpen: onOpenRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onOpenRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onClose: onCloseRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onCloseRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onAnimationStatusChanged: onAnimationStatusChangedRaw == null ? null : ($flutter_1.AnimationStatus p0) async { D4.callInterpreterCallback(visitor!, onAnimationStatusChangedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, constraints: constraints, constrainCrossAxis: constrainCrossAxis, consumeOutsideTaps: consumeOutsideTaps, enableSwipe: enableSwipe, enableLongPressToOpen: enableLongPressToOpen, useRootOverlay: useRootOverlay, overlayPadding: overlayPadding, menuChildren: menuChildren, builder: builderRaw == null ? null : (($flutter_123.BuildContext p0, $flutter_142.MenuController p1, $flutter_123.Widget? p2) { return D4.extractBridgedArg<$flutter_123.Widget>(D4.callInterpreterCallback(visitor!, builderRaw, [p0, p1, p2]), 'callback', visitor) as $flutter_123.Widget; }) as $flutter_123.Widget Function($flutter_123.BuildContext, $flutter_142.MenuController, $flutter_123.Widget?), child: child, childFocusNode: childFocusNode);
+        final child = D4.getOptionalNamedArg<$flutter_122.Widget?>(named, 'child');
+        final childFocusNode = D4.getOptionalNamedArg<$flutter_119.FocusNode?>(named, 'childFocusNode');
+        return $flutter_31.CupertinoMenuAnchor(key: key, controller: controller, onOpen: onOpenRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onOpenRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onClose: onCloseRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onCloseRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onAnimationStatusChanged: onAnimationStatusChangedRaw == null ? null : ($flutter_1.AnimationStatus p0) async { D4.callInterpreterCallback(visitor!, onAnimationStatusChangedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, constraints: constraints, constrainCrossAxis: constrainCrossAxis, consumeOutsideTaps: consumeOutsideTaps, enableSwipe: enableSwipe, enableLongPressToOpen: enableLongPressToOpen, useRootOverlay: useRootOverlay, overlayPadding: overlayPadding, menuChildren: menuChildren, builder: builderRaw == null ? null : (($flutter_122.BuildContext p0, $flutter_141.MenuController p1, $flutter_122.Widget? p2) { return D4.extractBridgedArg<$flutter_122.Widget>(D4.callInterpreterCallback(visitor!, builderRaw, [p0, p1, p2]), 'callback', visitor) as $flutter_122.Widget; }) as $flutter_122.Widget Function($flutter_122.BuildContext, $flutter_141.MenuController, $flutter_122.Widget?), child: child, childFocusNode: childFocusNode);
       },
     },
     getters: {
@@ -10716,7 +10635,7 @@ BridgedClass _createCupertinoMenuAnchorBridge() {
     staticMethods: {
       'maybeHasLeadingOf': (visitor, positional, named, typeArgs) {
         D4.requireMinArgs(positional, 1, 'maybeHasLeadingOf');
-        final context = D4.getRequiredArg<$flutter_123.BuildContext>(positional, 0, 'context', 'maybeHasLeadingOf');
+        final context = D4.getRequiredArg<$flutter_122.BuildContext>(positional, 0, 'context', 'maybeHasLeadingOf');
         return $flutter_31.CupertinoMenuAnchor.maybeHasLeadingOf(context);
       },
     },
@@ -10836,13 +10755,13 @@ BridgedClass _createCupertinoMenuDividerBridge() {
       'build': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_31.CupertinoMenuDivider>(target, 'CupertinoMenuDivider');
         D4.requireMinArgs(positional, 1, 'build');
-        final context = D4.getRequiredArg<$flutter_123.BuildContext>(positional, 0, 'context', 'build');
+        final context = D4.getRequiredArg<$flutter_122.BuildContext>(positional, 0, 'context', 'build');
         return (t as dynamic).build(context);
       },
       'hasLeading': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_31.CupertinoMenuDivider>(target, 'CupertinoMenuDivider');
         D4.requireMinArgs(positional, 1, 'hasLeading');
-        final context = D4.getRequiredArg<$flutter_123.BuildContext>(positional, 0, 'context', 'hasLeading');
+        final context = D4.getRequiredArg<$flutter_122.BuildContext>(positional, 0, 'context', 'hasLeading');
         return t.hasLeading(context);
       },
       '==': (visitor, target, positional, named, typeArgs) {
@@ -10896,24 +10815,24 @@ BridgedClass _createCupertinoMenuItemBridge() {
     constructors: {
       '': (visitor, positional, named) {
         final key = D4.getOptionalNamedArg<$flutter_59.Key?>(named, 'key');
-        final child = D4.getRequiredNamedArg<$flutter_123.Widget>(named, 'child', 'CupertinoMenuItem');
-        final subtitle = D4.getOptionalNamedArg<$flutter_123.Widget?>(named, 'subtitle');
-        final leading = D4.getOptionalNamedArg<$flutter_123.Widget?>(named, 'leading');
+        final child = D4.getRequiredNamedArg<$flutter_122.Widget>(named, 'child', 'CupertinoMenuItem');
+        final subtitle = D4.getOptionalNamedArg<$flutter_122.Widget?>(named, 'subtitle');
+        final leading = D4.getOptionalNamedArg<$flutter_122.Widget?>(named, 'leading');
         final leadingWidth = D4.getOptionalNamedArg<double?>(named, 'leadingWidth');
         final leadingMidpointAlignment = D4.getOptionalNamedArg<$flutter_67.AlignmentGeometry?>(named, 'leadingMidpointAlignment');
-        final trailing = D4.getOptionalNamedArg<$flutter_123.Widget?>(named, 'trailing');
+        final trailing = D4.getOptionalNamedArg<$flutter_122.Widget?>(named, 'trailing');
         final trailingWidth = D4.getOptionalNamedArg<double?>(named, 'trailingWidth');
         final trailingMidpointAlignment = D4.getOptionalNamedArg<$flutter_67.AlignmentGeometry?>(named, 'trailingMidpointAlignment');
         final padding = D4.getOptionalNamedArg<$flutter_74.EdgeInsetsGeometry?>(named, 'padding');
         final constraints = D4.getOptionalNamedArg<$flutter_85.BoxConstraints?>(named, 'constraints');
         final autofocus = D4.getNamedArgWithDefault<bool>(named, 'autofocus', false);
-        final focusNode = D4.getOptionalNamedArg<$flutter_120.FocusNode?>(named, 'focusNode');
+        final focusNode = D4.getOptionalNamedArg<$flutter_119.FocusNode?>(named, 'focusNode');
         final onFocusChangeRaw = named['onFocusChange'];
         final onHoverRaw = named['onHover'];
         final onPressedRaw = named['onPressed'];
-        final decoration = D4.getOptionalNamedArg<$flutter_169.WidgetStateProperty<$flutter_72.BoxDecoration>?>(named, 'decoration');
-        final mouseCursor = D4.getOptionalNamedArg<$flutter_169.WidgetStateProperty<$flutter_93.MouseCursor>?>(named, 'mouseCursor');
-        final behavior = D4.getNamedArgWithDefault<$flutter_88.HitTestBehavior>(named, 'behavior', $flutter_88.HitTestBehavior.opaque);
+        final decoration = D4.getOptionalNamedArg<$flutter_168.WidgetStateProperty<$flutter_72.BoxDecoration>?>(named, 'decoration');
+        final mouseCursor = D4.getOptionalNamedArg<$flutter_168.WidgetStateProperty<$flutter_92.MouseCursor>?>(named, 'mouseCursor');
+        final behavior = D4.getNamedArgWithDefault<$flutter_87.HitTestBehavior>(named, 'behavior', $flutter_87.HitTestBehavior.opaque);
         final requestCloseOnActivate = D4.getNamedArgWithDefault<bool>(named, 'requestCloseOnActivate', true);
         final requestFocusOnHover = D4.getNamedArgWithDefault<bool>(named, 'requestFocusOnHover', true);
         final isDestructiveAction = D4.getNamedArgWithDefault<bool>(named, 'isDestructiveAction', false);
@@ -10994,13 +10913,13 @@ BridgedClass _createCupertinoMenuItemBridge() {
       'build': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_31.CupertinoMenuItem>(target, 'CupertinoMenuItem');
         D4.requireMinArgs(positional, 1, 'build');
-        final context = D4.getRequiredArg<$flutter_123.BuildContext>(positional, 0, 'context', 'build');
+        final context = D4.getRequiredArg<$flutter_122.BuildContext>(positional, 0, 'context', 'build');
         return (t as dynamic).build(context);
       },
       'hasLeading': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_31.CupertinoMenuItem>(target, 'CupertinoMenuItem');
         D4.requireMinArgs(positional, 1, 'hasLeading');
-        final context = D4.getRequiredArg<$flutter_123.BuildContext>(positional, 0, 'context', 'hasLeading');
+        final context = D4.getRequiredArg<$flutter_122.BuildContext>(positional, 0, 'context', 'hasLeading');
         return t.hasLeading(context);
       },
       '==': (visitor, target, positional, named, typeArgs) {
@@ -11074,19 +10993,19 @@ BridgedClass _createCupertinoNavigationBarBridge() {
     constructors: {
       '': (visitor, positional, named) {
         final key = D4.getOptionalNamedArg<$flutter_59.Key?>(named, 'key');
-        final leading = D4.getOptionalNamedArg<$flutter_123.Widget?>(named, 'leading');
+        final leading = D4.getOptionalNamedArg<$flutter_122.Widget?>(named, 'leading');
         final automaticallyImplyLeading = D4.getNamedArgWithDefault<bool>(named, 'automaticallyImplyLeading', true);
         final automaticallyImplyMiddle = D4.getNamedArgWithDefault<bool>(named, 'automaticallyImplyMiddle', true);
         final previousPageTitle = D4.getOptionalNamedArg<String?>(named, 'previousPageTitle');
-        final middle = D4.getOptionalNamedArg<$flutter_123.Widget?>(named, 'middle');
-        final trailing = D4.getOptionalNamedArg<$flutter_123.Widget?>(named, 'trailing');
+        final middle = D4.getOptionalNamedArg<$flutter_122.Widget?>(named, 'middle');
+        final trailing = D4.getOptionalNamedArg<$flutter_122.Widget?>(named, 'trailing');
         final backgroundColor = D4.getOptionalNamedArg<Color?>(named, 'backgroundColor');
         final automaticBackgroundVisibility = D4.getNamedArgWithDefault<bool>(named, 'automaticBackgroundVisibility', true);
         final enableBackgroundFilterBlur = D4.getNamedArgWithDefault<bool>(named, 'enableBackgroundFilterBlur', true);
         final brightness = D4.getOptionalNamedArg<Brightness?>(named, 'brightness');
         final padding = D4.getOptionalNamedArg<$flutter_74.EdgeInsetsDirectional?>(named, 'padding');
         final transitionBetweenRoutes = D4.getNamedArgWithDefault<bool>(named, 'transitionBetweenRoutes', true);
-        final bottom = D4.getOptionalNamedArg<$flutter_140.PreferredSizeWidget?>(named, 'bottom');
+        final bottom = D4.getOptionalNamedArg<$flutter_139.PreferredSizeWidget?>(named, 'bottom');
         if (!named.containsKey('border') && !named.containsKey('heroTag')) {
           return $flutter_32.CupertinoNavigationBar(key: key, leading: leading, automaticallyImplyLeading: automaticallyImplyLeading, automaticallyImplyMiddle: automaticallyImplyMiddle, previousPageTitle: previousPageTitle, middle: middle, trailing: trailing, backgroundColor: backgroundColor, automaticBackgroundVisibility: automaticBackgroundVisibility, enableBackgroundFilterBlur: enableBackgroundFilterBlur, brightness: brightness, padding: padding, transitionBetweenRoutes: transitionBetweenRoutes, bottom: bottom);
         }
@@ -11107,19 +11026,19 @@ BridgedClass _createCupertinoNavigationBarBridge() {
       },
       'large': (visitor, positional, named) {
         final key = D4.getOptionalNamedArg<$flutter_59.Key?>(named, 'key');
-        final largeTitle = D4.getOptionalNamedArg<$flutter_123.Widget?>(named, 'largeTitle');
-        final leading = D4.getOptionalNamedArg<$flutter_123.Widget?>(named, 'leading');
+        final largeTitle = D4.getOptionalNamedArg<$flutter_122.Widget?>(named, 'largeTitle');
+        final leading = D4.getOptionalNamedArg<$flutter_122.Widget?>(named, 'leading');
         final automaticallyImplyLeading = D4.getNamedArgWithDefault<bool>(named, 'automaticallyImplyLeading', true);
         final automaticallyImplyTitle = D4.getNamedArgWithDefault<bool>(named, 'automaticallyImplyTitle', true);
         final previousPageTitle = D4.getOptionalNamedArg<String?>(named, 'previousPageTitle');
-        final trailing = D4.getOptionalNamedArg<$flutter_123.Widget?>(named, 'trailing');
+        final trailing = D4.getOptionalNamedArg<$flutter_122.Widget?>(named, 'trailing');
         final backgroundColor = D4.getOptionalNamedArg<Color?>(named, 'backgroundColor');
         final automaticBackgroundVisibility = D4.getNamedArgWithDefault<bool>(named, 'automaticBackgroundVisibility', true);
         final enableBackgroundFilterBlur = D4.getNamedArgWithDefault<bool>(named, 'enableBackgroundFilterBlur', true);
         final brightness = D4.getOptionalNamedArg<Brightness?>(named, 'brightness');
         final padding = D4.getOptionalNamedArg<$flutter_74.EdgeInsetsDirectional?>(named, 'padding');
         final transitionBetweenRoutes = D4.getNamedArgWithDefault<bool>(named, 'transitionBetweenRoutes', true);
-        final bottom = D4.getOptionalNamedArg<$flutter_140.PreferredSizeWidget?>(named, 'bottom');
+        final bottom = D4.getOptionalNamedArg<$flutter_139.PreferredSizeWidget?>(named, 'bottom');
         if (!named.containsKey('border') && !named.containsKey('heroTag')) {
           return $flutter_32.CupertinoNavigationBar.large(key: key, largeTitle: largeTitle, leading: leading, automaticallyImplyLeading: automaticallyImplyLeading, automaticallyImplyTitle: automaticallyImplyTitle, previousPageTitle: previousPageTitle, trailing: trailing, backgroundColor: backgroundColor, automaticBackgroundVisibility: automaticBackgroundVisibility, enableBackgroundFilterBlur: enableBackgroundFilterBlur, brightness: brightness, padding: padding, transitionBetweenRoutes: transitionBetweenRoutes, bottom: bottom);
         }
@@ -11212,7 +11131,7 @@ BridgedClass _createCupertinoNavigationBarBridge() {
       'shouldFullyObstruct': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_32.CupertinoNavigationBar>(target, 'CupertinoNavigationBar');
         D4.requireMinArgs(positional, 1, 'shouldFullyObstruct');
-        final context = D4.getRequiredArg<$flutter_123.BuildContext>(positional, 0, 'context', 'shouldFullyObstruct');
+        final context = D4.getRequiredArg<$flutter_122.BuildContext>(positional, 0, 'context', 'shouldFullyObstruct');
         return t.shouldFullyObstruct(context);
       },
       '==': (visitor, target, positional, named, typeArgs) {
@@ -11276,14 +11195,14 @@ BridgedClass _createCupertinoSliverNavigationBarBridge() {
     constructors: {
       '': (visitor, positional, named) {
         final key = D4.getOptionalNamedArg<$flutter_59.Key?>(named, 'key');
-        final largeTitle = D4.getOptionalNamedArg<$flutter_123.Widget?>(named, 'largeTitle');
-        final leading = D4.getOptionalNamedArg<$flutter_123.Widget?>(named, 'leading');
+        final largeTitle = D4.getOptionalNamedArg<$flutter_122.Widget?>(named, 'largeTitle');
+        final leading = D4.getOptionalNamedArg<$flutter_122.Widget?>(named, 'leading');
         final automaticallyImplyLeading = D4.getNamedArgWithDefault<bool>(named, 'automaticallyImplyLeading', true);
         final automaticallyImplyTitle = D4.getNamedArgWithDefault<bool>(named, 'automaticallyImplyTitle', true);
         final alwaysShowMiddle = D4.getNamedArgWithDefault<bool>(named, 'alwaysShowMiddle', true);
         final previousPageTitle = D4.getOptionalNamedArg<String?>(named, 'previousPageTitle');
-        final middle = D4.getOptionalNamedArg<$flutter_123.Widget?>(named, 'middle');
-        final trailing = D4.getOptionalNamedArg<$flutter_123.Widget?>(named, 'trailing');
+        final middle = D4.getOptionalNamedArg<$flutter_122.Widget?>(named, 'middle');
+        final trailing = D4.getOptionalNamedArg<$flutter_122.Widget?>(named, 'trailing');
         final backgroundColor = D4.getOptionalNamedArg<Color?>(named, 'backgroundColor');
         final automaticBackgroundVisibility = D4.getNamedArgWithDefault<bool>(named, 'automaticBackgroundVisibility', true);
         final enableBackgroundFilterBlur = D4.getNamedArgWithDefault<bool>(named, 'enableBackgroundFilterBlur', true);
@@ -11291,7 +11210,7 @@ BridgedClass _createCupertinoSliverNavigationBarBridge() {
         final padding = D4.getOptionalNamedArg<$flutter_74.EdgeInsetsDirectional?>(named, 'padding');
         final transitionBetweenRoutes = D4.getNamedArgWithDefault<bool>(named, 'transitionBetweenRoutes', true);
         final stretch = D4.getNamedArgWithDefault<bool>(named, 'stretch', false);
-        final bottom = D4.getOptionalNamedArg<$flutter_140.PreferredSizeWidget?>(named, 'bottom');
+        final bottom = D4.getOptionalNamedArg<$flutter_139.PreferredSizeWidget?>(named, 'bottom');
         final bottomMode = D4.getOptionalNamedArg<$flutter_32.NavigationBarBottomMode?>(named, 'bottomMode');
         if (!named.containsKey('border') && !named.containsKey('heroTag')) {
           return $flutter_32.CupertinoSliverNavigationBar(key: key, largeTitle: largeTitle, leading: leading, automaticallyImplyLeading: automaticallyImplyLeading, automaticallyImplyTitle: automaticallyImplyTitle, alwaysShowMiddle: alwaysShowMiddle, previousPageTitle: previousPageTitle, middle: middle, trailing: trailing, backgroundColor: backgroundColor, automaticBackgroundVisibility: automaticBackgroundVisibility, enableBackgroundFilterBlur: enableBackgroundFilterBlur, brightness: brightness, padding: padding, transitionBetweenRoutes: transitionBetweenRoutes, stretch: stretch, bottom: bottom, bottomMode: bottomMode);
@@ -11313,15 +11232,15 @@ BridgedClass _createCupertinoSliverNavigationBarBridge() {
       },
       'search': (visitor, positional, named) {
         final key = D4.getOptionalNamedArg<$flutter_59.Key?>(named, 'key');
-        final searchField = D4.getRequiredNamedArg<$flutter_123.Widget>(named, 'searchField', 'CupertinoSliverNavigationBar');
-        final largeTitle = D4.getOptionalNamedArg<$flutter_123.Widget?>(named, 'largeTitle');
-        final leading = D4.getOptionalNamedArg<$flutter_123.Widget?>(named, 'leading');
+        final searchField = D4.getRequiredNamedArg<$flutter_122.Widget>(named, 'searchField', 'CupertinoSliverNavigationBar');
+        final largeTitle = D4.getOptionalNamedArg<$flutter_122.Widget?>(named, 'largeTitle');
+        final leading = D4.getOptionalNamedArg<$flutter_122.Widget?>(named, 'leading');
         final automaticallyImplyLeading = D4.getNamedArgWithDefault<bool>(named, 'automaticallyImplyLeading', true);
         final automaticallyImplyTitle = D4.getNamedArgWithDefault<bool>(named, 'automaticallyImplyTitle', true);
         final alwaysShowMiddle = D4.getNamedArgWithDefault<bool>(named, 'alwaysShowMiddle', true);
         final previousPageTitle = D4.getOptionalNamedArg<String?>(named, 'previousPageTitle');
-        final middle = D4.getOptionalNamedArg<$flutter_123.Widget?>(named, 'middle');
-        final trailing = D4.getOptionalNamedArg<$flutter_123.Widget?>(named, 'trailing');
+        final middle = D4.getOptionalNamedArg<$flutter_122.Widget?>(named, 'middle');
+        final trailing = D4.getOptionalNamedArg<$flutter_122.Widget?>(named, 'trailing');
         final backgroundColor = D4.getOptionalNamedArg<Color?>(named, 'backgroundColor');
         final automaticBackgroundVisibility = D4.getNamedArgWithDefault<bool>(named, 'automaticBackgroundVisibility', true);
         final enableBackgroundFilterBlur = D4.getNamedArgWithDefault<bool>(named, 'enableBackgroundFilterBlur', true);
@@ -11551,7 +11470,7 @@ BridgedClass _createCupertinoNavigationBarBackButtonBridge() {
       'build': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_32.CupertinoNavigationBarBackButton>(target, 'CupertinoNavigationBarBackButton');
         D4.requireMinArgs(positional, 1, 'build');
-        final context = D4.getRequiredArg<$flutter_123.BuildContext>(positional, 0, 'context', 'build');
+        final context = D4.getRequiredArg<$flutter_122.BuildContext>(positional, 0, 'context', 'build');
         return (t as dynamic).build(context);
       },
       '==': (visitor, target, positional, named, typeArgs) {
@@ -11602,7 +11521,7 @@ BridgedClass _createCupertinoPageScaffoldBridge() {
         final navigationBar = D4.getOptionalNamedArg<$flutter_33.ObstructingPreferredSizeWidget?>(named, 'navigationBar');
         final backgroundColor = D4.getOptionalNamedArg<Color?>(named, 'backgroundColor');
         final resizeToAvoidBottomInset = D4.getNamedArgWithDefault<bool>(named, 'resizeToAvoidBottomInset', true);
-        final child = D4.getRequiredNamedArg<$flutter_123.Widget>(named, 'child', 'CupertinoPageScaffold');
+        final child = D4.getRequiredNamedArg<$flutter_122.Widget>(named, 'child', 'CupertinoPageScaffold');
         return $flutter_33.CupertinoPageScaffold(key: key, navigationBar: navigationBar, backgroundColor: backgroundColor, resizeToAvoidBottomInset: resizeToAvoidBottomInset, child: child);
       },
     },
@@ -11708,7 +11627,7 @@ BridgedClass _createCupertinoPageScaffoldBackgroundColorBridge() {
     hierarchyDepth: 5,
     constructors: {
       '': (visitor, positional, named) {
-        final child = D4.getRequiredNamedArg<$flutter_123.Widget>(named, 'child', 'CupertinoPageScaffoldBackgroundColor');
+        final child = D4.getRequiredNamedArg<$flutter_122.Widget>(named, 'child', 'CupertinoPageScaffoldBackgroundColor');
         final color = D4.getRequiredNamedArg<Color>(named, 'color', 'CupertinoPageScaffoldBackgroundColor');
         final key = D4.getOptionalNamedArg<$flutter_59.Key?>(named, 'key');
         return $flutter_33.CupertinoPageScaffoldBackgroundColor(child: child, color: color, key: key);
@@ -11782,7 +11701,7 @@ BridgedClass _createCupertinoPageScaffoldBackgroundColorBridge() {
     staticMethods: {
       'maybeOf': (visitor, positional, named, typeArgs) {
         D4.requireMinArgs(positional, 1, 'maybeOf');
-        final context = D4.getRequiredArg<$flutter_123.BuildContext>(positional, 0, 'context', 'maybeOf');
+        final context = D4.getRequiredArg<$flutter_122.BuildContext>(positional, 0, 'context', 'maybeOf');
         return $flutter_33.CupertinoPageScaffoldBackgroundColor.maybeOf(context);
       },
     },
@@ -11834,7 +11753,7 @@ BridgedClass _createObstructingPreferredSizeWidgetBridge() {
       'shouldFullyObstruct': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_33.ObstructingPreferredSizeWidget>(target, 'ObstructingPreferredSizeWidget');
         D4.requireMinArgs(positional, 1, 'shouldFullyObstruct');
-        final context = D4.getRequiredArg<$flutter_123.BuildContext>(positional, 0, 'context', 'shouldFullyObstruct');
+        final context = D4.getRequiredArg<$flutter_122.BuildContext>(positional, 0, 'context', 'shouldFullyObstruct');
         return t.shouldFullyObstruct(context);
       },
       'createElement': (visitor, target, positional, named, typeArgs) {
@@ -11925,8 +11844,8 @@ BridgedClass _createCupertinoPickerBridge() {
         final offAxisFraction = D4.getNamedArgWithDefault<double>(named, 'offAxisFraction', 0.0);
         final useMagnifier = D4.getNamedArgWithDefault<bool>(named, 'useMagnifier', false);
         final magnification = D4.getNamedArgWithDefault<double>(named, 'magnification', 1.0);
-        final scrollController = D4.getOptionalNamedArg<$flutter_130.FixedExtentScrollController?>(named, 'scrollController');
-        final changeReportingBehavior = D4.getNamedArgWithDefault<$flutter_130.ChangeReportingBehavior>(named, 'changeReportingBehavior', $flutter_130.ChangeReportingBehavior.onScrollUpdate);
+        final scrollController = D4.getOptionalNamedArg<$flutter_129.FixedExtentScrollController?>(named, 'scrollController');
+        final changeReportingBehavior = D4.getNamedArgWithDefault<$flutter_129.ChangeReportingBehavior>(named, 'changeReportingBehavior', $flutter_129.ChangeReportingBehavior.onScrollUpdate);
         final itemExtent = D4.getRequiredNamedArg<double>(named, 'itemExtent', 'CupertinoPicker');
         if (!named.containsKey('onSelectedItemChanged')) {
           throw ArgumentError('CupertinoPicker: Missing required named argument "onSelectedItemChanged"');
@@ -11935,7 +11854,7 @@ BridgedClass _createCupertinoPickerBridge() {
         if (!named.containsKey('children') || named['children'] == null) {
           throw ArgumentError('CupertinoPicker: Missing required named argument "children"');
         }
-        final children = D4.coerceList<$flutter_123.Widget>(named['children'], 'children');
+        final children = D4.coerceList<$flutter_122.Widget>(named['children'], 'children');
         final looping = D4.getNamedArgWithDefault<bool>(named, 'looping', false);
         if (!named.containsKey('diameterRatio') && !named.containsKey('squeeze') && !named.containsKey('selectionOverlay')) {
           return $flutter_34.CupertinoPicker(key: key, backgroundColor: backgroundColor, offAxisFraction: offAxisFraction, useMagnifier: useMagnifier, magnification: magnification, scrollController: scrollController, changeReportingBehavior: changeReportingBehavior, itemExtent: itemExtent, onSelectedItemChanged: onSelectedItemChangedRaw == null ? null : (int p0) async { D4.callInterpreterCallback(visitor!, onSelectedItemChangedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, children: children, looping: looping);
@@ -11954,23 +11873,23 @@ BridgedClass _createCupertinoPickerBridge() {
           return $flutter_34.CupertinoPicker(key: key, backgroundColor: backgroundColor, offAxisFraction: offAxisFraction, useMagnifier: useMagnifier, magnification: magnification, scrollController: scrollController, changeReportingBehavior: changeReportingBehavior, itemExtent: itemExtent, onSelectedItemChanged: onSelectedItemChangedRaw == null ? null : (int p0) async { D4.callInterpreterCallback(visitor!, onSelectedItemChangedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, children: children, looping: looping, diameterRatio: diameterRatio, squeeze: squeeze);
         }
         if (!named.containsKey('diameterRatio') && !named.containsKey('squeeze') && named.containsKey('selectionOverlay')) {
-          final selectionOverlay = D4.getRequiredNamedArg<$flutter_123.Widget?>(named, 'selectionOverlay', 'CupertinoPicker');
+          final selectionOverlay = D4.getRequiredNamedArg<$flutter_122.Widget?>(named, 'selectionOverlay', 'CupertinoPicker');
           return $flutter_34.CupertinoPicker(key: key, backgroundColor: backgroundColor, offAxisFraction: offAxisFraction, useMagnifier: useMagnifier, magnification: magnification, scrollController: scrollController, changeReportingBehavior: changeReportingBehavior, itemExtent: itemExtent, onSelectedItemChanged: onSelectedItemChangedRaw == null ? null : (int p0) async { D4.callInterpreterCallback(visitor!, onSelectedItemChangedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, children: children, looping: looping, selectionOverlay: selectionOverlay);
         }
         if (named.containsKey('diameterRatio') && !named.containsKey('squeeze') && named.containsKey('selectionOverlay')) {
           final diameterRatio = D4.getRequiredNamedArg<double>(named, 'diameterRatio', 'CupertinoPicker');
-          final selectionOverlay = D4.getRequiredNamedArg<$flutter_123.Widget?>(named, 'selectionOverlay', 'CupertinoPicker');
+          final selectionOverlay = D4.getRequiredNamedArg<$flutter_122.Widget?>(named, 'selectionOverlay', 'CupertinoPicker');
           return $flutter_34.CupertinoPicker(key: key, backgroundColor: backgroundColor, offAxisFraction: offAxisFraction, useMagnifier: useMagnifier, magnification: magnification, scrollController: scrollController, changeReportingBehavior: changeReportingBehavior, itemExtent: itemExtent, onSelectedItemChanged: onSelectedItemChangedRaw == null ? null : (int p0) async { D4.callInterpreterCallback(visitor!, onSelectedItemChangedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, children: children, looping: looping, diameterRatio: diameterRatio, selectionOverlay: selectionOverlay);
         }
         if (!named.containsKey('diameterRatio') && named.containsKey('squeeze') && named.containsKey('selectionOverlay')) {
           final squeeze = D4.getRequiredNamedArg<double>(named, 'squeeze', 'CupertinoPicker');
-          final selectionOverlay = D4.getRequiredNamedArg<$flutter_123.Widget?>(named, 'selectionOverlay', 'CupertinoPicker');
+          final selectionOverlay = D4.getRequiredNamedArg<$flutter_122.Widget?>(named, 'selectionOverlay', 'CupertinoPicker');
           return $flutter_34.CupertinoPicker(key: key, backgroundColor: backgroundColor, offAxisFraction: offAxisFraction, useMagnifier: useMagnifier, magnification: magnification, scrollController: scrollController, changeReportingBehavior: changeReportingBehavior, itemExtent: itemExtent, onSelectedItemChanged: onSelectedItemChangedRaw == null ? null : (int p0) async { D4.callInterpreterCallback(visitor!, onSelectedItemChangedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, children: children, looping: looping, squeeze: squeeze, selectionOverlay: selectionOverlay);
         }
         if (named.containsKey('diameterRatio') && named.containsKey('squeeze') && named.containsKey('selectionOverlay')) {
           final diameterRatio = D4.getRequiredNamedArg<double>(named, 'diameterRatio', 'CupertinoPicker');
           final squeeze = D4.getRequiredNamedArg<double>(named, 'squeeze', 'CupertinoPicker');
-          final selectionOverlay = D4.getRequiredNamedArg<$flutter_123.Widget?>(named, 'selectionOverlay', 'CupertinoPicker');
+          final selectionOverlay = D4.getRequiredNamedArg<$flutter_122.Widget?>(named, 'selectionOverlay', 'CupertinoPicker');
           return $flutter_34.CupertinoPicker(key: key, backgroundColor: backgroundColor, offAxisFraction: offAxisFraction, useMagnifier: useMagnifier, magnification: magnification, scrollController: scrollController, changeReportingBehavior: changeReportingBehavior, itemExtent: itemExtent, onSelectedItemChanged: onSelectedItemChangedRaw == null ? null : (int p0) async { D4.callInterpreterCallback(visitor!, onSelectedItemChangedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, children: children, looping: looping, diameterRatio: diameterRatio, squeeze: squeeze, selectionOverlay: selectionOverlay);
         }
         throw StateError('Unreachable: all named parameter combinations should be covered');
@@ -11981,8 +11900,8 @@ BridgedClass _createCupertinoPickerBridge() {
         final offAxisFraction = D4.getNamedArgWithDefault<double>(named, 'offAxisFraction', 0.0);
         final useMagnifier = D4.getNamedArgWithDefault<bool>(named, 'useMagnifier', false);
         final magnification = D4.getNamedArgWithDefault<double>(named, 'magnification', 1.0);
-        final scrollController = D4.getOptionalNamedArg<$flutter_130.FixedExtentScrollController?>(named, 'scrollController');
-        final changeReportingBehavior = D4.getNamedArgWithDefault<$flutter_130.ChangeReportingBehavior>(named, 'changeReportingBehavior', $flutter_130.ChangeReportingBehavior.onScrollUpdate);
+        final scrollController = D4.getOptionalNamedArg<$flutter_129.FixedExtentScrollController?>(named, 'scrollController');
+        final changeReportingBehavior = D4.getNamedArgWithDefault<$flutter_129.ChangeReportingBehavior>(named, 'changeReportingBehavior', $flutter_129.ChangeReportingBehavior.onScrollUpdate);
         final itemExtent = D4.getRequiredNamedArg<double>(named, 'itemExtent', 'CupertinoPicker');
         if (!named.containsKey('onSelectedItemChanged')) {
           throw ArgumentError('CupertinoPicker: Missing required named argument "onSelectedItemChanged"');
@@ -11994,40 +11913,40 @@ BridgedClass _createCupertinoPickerBridge() {
         final itemBuilderRaw = named['itemBuilder'];
         final childCount = D4.getOptionalNamedArg<int?>(named, 'childCount');
         if (!named.containsKey('diameterRatio') && !named.containsKey('squeeze') && !named.containsKey('selectionOverlay')) {
-          return $flutter_34.CupertinoPicker.builder(key: key, backgroundColor: backgroundColor, offAxisFraction: offAxisFraction, useMagnifier: useMagnifier, magnification: magnification, scrollController: scrollController, changeReportingBehavior: changeReportingBehavior, itemExtent: itemExtent, onSelectedItemChanged: onSelectedItemChangedRaw == null ? null : (int p0) async { D4.callInterpreterCallback(visitor!, onSelectedItemChangedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, itemBuilder: (($flutter_123.BuildContext p0, int p1) { return D4.extractBridgedArg<$flutter_123.Widget?>(D4.callInterpreterCallback(visitor!, itemBuilderRaw, [p0, p1]), 'callback', visitor) as $flutter_123.Widget?; }) as $flutter_123.Widget? Function($flutter_123.BuildContext, int), childCount: childCount);
+          return $flutter_34.CupertinoPicker.builder(key: key, backgroundColor: backgroundColor, offAxisFraction: offAxisFraction, useMagnifier: useMagnifier, magnification: magnification, scrollController: scrollController, changeReportingBehavior: changeReportingBehavior, itemExtent: itemExtent, onSelectedItemChanged: onSelectedItemChangedRaw == null ? null : (int p0) async { D4.callInterpreterCallback(visitor!, onSelectedItemChangedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, itemBuilder: (($flutter_122.BuildContext p0, int p1) { return D4.extractBridgedArg<$flutter_122.Widget?>(D4.callInterpreterCallback(visitor!, itemBuilderRaw, [p0, p1]), 'callback', visitor) as $flutter_122.Widget?; }) as $flutter_122.Widget? Function($flutter_122.BuildContext, int), childCount: childCount);
         }
         if (named.containsKey('diameterRatio') && !named.containsKey('squeeze') && !named.containsKey('selectionOverlay')) {
           final diameterRatio = D4.getRequiredNamedArg<double>(named, 'diameterRatio', 'CupertinoPicker');
-          return $flutter_34.CupertinoPicker.builder(key: key, backgroundColor: backgroundColor, offAxisFraction: offAxisFraction, useMagnifier: useMagnifier, magnification: magnification, scrollController: scrollController, changeReportingBehavior: changeReportingBehavior, itemExtent: itemExtent, onSelectedItemChanged: onSelectedItemChangedRaw == null ? null : (int p0) async { D4.callInterpreterCallback(visitor!, onSelectedItemChangedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, itemBuilder: (($flutter_123.BuildContext p0, int p1) { return D4.extractBridgedArg<$flutter_123.Widget?>(D4.callInterpreterCallback(visitor!, itemBuilderRaw, [p0, p1]), 'callback', visitor) as $flutter_123.Widget?; }) as $flutter_123.Widget? Function($flutter_123.BuildContext, int), childCount: childCount, diameterRatio: diameterRatio);
+          return $flutter_34.CupertinoPicker.builder(key: key, backgroundColor: backgroundColor, offAxisFraction: offAxisFraction, useMagnifier: useMagnifier, magnification: magnification, scrollController: scrollController, changeReportingBehavior: changeReportingBehavior, itemExtent: itemExtent, onSelectedItemChanged: onSelectedItemChangedRaw == null ? null : (int p0) async { D4.callInterpreterCallback(visitor!, onSelectedItemChangedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, itemBuilder: (($flutter_122.BuildContext p0, int p1) { return D4.extractBridgedArg<$flutter_122.Widget?>(D4.callInterpreterCallback(visitor!, itemBuilderRaw, [p0, p1]), 'callback', visitor) as $flutter_122.Widget?; }) as $flutter_122.Widget? Function($flutter_122.BuildContext, int), childCount: childCount, diameterRatio: diameterRatio);
         }
         if (!named.containsKey('diameterRatio') && named.containsKey('squeeze') && !named.containsKey('selectionOverlay')) {
           final squeeze = D4.getRequiredNamedArg<double>(named, 'squeeze', 'CupertinoPicker');
-          return $flutter_34.CupertinoPicker.builder(key: key, backgroundColor: backgroundColor, offAxisFraction: offAxisFraction, useMagnifier: useMagnifier, magnification: magnification, scrollController: scrollController, changeReportingBehavior: changeReportingBehavior, itemExtent: itemExtent, onSelectedItemChanged: onSelectedItemChangedRaw == null ? null : (int p0) async { D4.callInterpreterCallback(visitor!, onSelectedItemChangedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, itemBuilder: (($flutter_123.BuildContext p0, int p1) { return D4.extractBridgedArg<$flutter_123.Widget?>(D4.callInterpreterCallback(visitor!, itemBuilderRaw, [p0, p1]), 'callback', visitor) as $flutter_123.Widget?; }) as $flutter_123.Widget? Function($flutter_123.BuildContext, int), childCount: childCount, squeeze: squeeze);
+          return $flutter_34.CupertinoPicker.builder(key: key, backgroundColor: backgroundColor, offAxisFraction: offAxisFraction, useMagnifier: useMagnifier, magnification: magnification, scrollController: scrollController, changeReportingBehavior: changeReportingBehavior, itemExtent: itemExtent, onSelectedItemChanged: onSelectedItemChangedRaw == null ? null : (int p0) async { D4.callInterpreterCallback(visitor!, onSelectedItemChangedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, itemBuilder: (($flutter_122.BuildContext p0, int p1) { return D4.extractBridgedArg<$flutter_122.Widget?>(D4.callInterpreterCallback(visitor!, itemBuilderRaw, [p0, p1]), 'callback', visitor) as $flutter_122.Widget?; }) as $flutter_122.Widget? Function($flutter_122.BuildContext, int), childCount: childCount, squeeze: squeeze);
         }
         if (named.containsKey('diameterRatio') && named.containsKey('squeeze') && !named.containsKey('selectionOverlay')) {
           final diameterRatio = D4.getRequiredNamedArg<double>(named, 'diameterRatio', 'CupertinoPicker');
           final squeeze = D4.getRequiredNamedArg<double>(named, 'squeeze', 'CupertinoPicker');
-          return $flutter_34.CupertinoPicker.builder(key: key, backgroundColor: backgroundColor, offAxisFraction: offAxisFraction, useMagnifier: useMagnifier, magnification: magnification, scrollController: scrollController, changeReportingBehavior: changeReportingBehavior, itemExtent: itemExtent, onSelectedItemChanged: onSelectedItemChangedRaw == null ? null : (int p0) async { D4.callInterpreterCallback(visitor!, onSelectedItemChangedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, itemBuilder: (($flutter_123.BuildContext p0, int p1) { return D4.extractBridgedArg<$flutter_123.Widget?>(D4.callInterpreterCallback(visitor!, itemBuilderRaw, [p0, p1]), 'callback', visitor) as $flutter_123.Widget?; }) as $flutter_123.Widget? Function($flutter_123.BuildContext, int), childCount: childCount, diameterRatio: diameterRatio, squeeze: squeeze);
+          return $flutter_34.CupertinoPicker.builder(key: key, backgroundColor: backgroundColor, offAxisFraction: offAxisFraction, useMagnifier: useMagnifier, magnification: magnification, scrollController: scrollController, changeReportingBehavior: changeReportingBehavior, itemExtent: itemExtent, onSelectedItemChanged: onSelectedItemChangedRaw == null ? null : (int p0) async { D4.callInterpreterCallback(visitor!, onSelectedItemChangedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, itemBuilder: (($flutter_122.BuildContext p0, int p1) { return D4.extractBridgedArg<$flutter_122.Widget?>(D4.callInterpreterCallback(visitor!, itemBuilderRaw, [p0, p1]), 'callback', visitor) as $flutter_122.Widget?; }) as $flutter_122.Widget? Function($flutter_122.BuildContext, int), childCount: childCount, diameterRatio: diameterRatio, squeeze: squeeze);
         }
         if (!named.containsKey('diameterRatio') && !named.containsKey('squeeze') && named.containsKey('selectionOverlay')) {
-          final selectionOverlay = D4.getRequiredNamedArg<$flutter_123.Widget?>(named, 'selectionOverlay', 'CupertinoPicker');
-          return $flutter_34.CupertinoPicker.builder(key: key, backgroundColor: backgroundColor, offAxisFraction: offAxisFraction, useMagnifier: useMagnifier, magnification: magnification, scrollController: scrollController, changeReportingBehavior: changeReportingBehavior, itemExtent: itemExtent, onSelectedItemChanged: onSelectedItemChangedRaw == null ? null : (int p0) async { D4.callInterpreterCallback(visitor!, onSelectedItemChangedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, itemBuilder: (($flutter_123.BuildContext p0, int p1) { return D4.extractBridgedArg<$flutter_123.Widget?>(D4.callInterpreterCallback(visitor!, itemBuilderRaw, [p0, p1]), 'callback', visitor) as $flutter_123.Widget?; }) as $flutter_123.Widget? Function($flutter_123.BuildContext, int), childCount: childCount, selectionOverlay: selectionOverlay);
+          final selectionOverlay = D4.getRequiredNamedArg<$flutter_122.Widget?>(named, 'selectionOverlay', 'CupertinoPicker');
+          return $flutter_34.CupertinoPicker.builder(key: key, backgroundColor: backgroundColor, offAxisFraction: offAxisFraction, useMagnifier: useMagnifier, magnification: magnification, scrollController: scrollController, changeReportingBehavior: changeReportingBehavior, itemExtent: itemExtent, onSelectedItemChanged: onSelectedItemChangedRaw == null ? null : (int p0) async { D4.callInterpreterCallback(visitor!, onSelectedItemChangedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, itemBuilder: (($flutter_122.BuildContext p0, int p1) { return D4.extractBridgedArg<$flutter_122.Widget?>(D4.callInterpreterCallback(visitor!, itemBuilderRaw, [p0, p1]), 'callback', visitor) as $flutter_122.Widget?; }) as $flutter_122.Widget? Function($flutter_122.BuildContext, int), childCount: childCount, selectionOverlay: selectionOverlay);
         }
         if (named.containsKey('diameterRatio') && !named.containsKey('squeeze') && named.containsKey('selectionOverlay')) {
           final diameterRatio = D4.getRequiredNamedArg<double>(named, 'diameterRatio', 'CupertinoPicker');
-          final selectionOverlay = D4.getRequiredNamedArg<$flutter_123.Widget?>(named, 'selectionOverlay', 'CupertinoPicker');
-          return $flutter_34.CupertinoPicker.builder(key: key, backgroundColor: backgroundColor, offAxisFraction: offAxisFraction, useMagnifier: useMagnifier, magnification: magnification, scrollController: scrollController, changeReportingBehavior: changeReportingBehavior, itemExtent: itemExtent, onSelectedItemChanged: onSelectedItemChangedRaw == null ? null : (int p0) async { D4.callInterpreterCallback(visitor!, onSelectedItemChangedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, itemBuilder: (($flutter_123.BuildContext p0, int p1) { return D4.extractBridgedArg<$flutter_123.Widget?>(D4.callInterpreterCallback(visitor!, itemBuilderRaw, [p0, p1]), 'callback', visitor) as $flutter_123.Widget?; }) as $flutter_123.Widget? Function($flutter_123.BuildContext, int), childCount: childCount, diameterRatio: diameterRatio, selectionOverlay: selectionOverlay);
+          final selectionOverlay = D4.getRequiredNamedArg<$flutter_122.Widget?>(named, 'selectionOverlay', 'CupertinoPicker');
+          return $flutter_34.CupertinoPicker.builder(key: key, backgroundColor: backgroundColor, offAxisFraction: offAxisFraction, useMagnifier: useMagnifier, magnification: magnification, scrollController: scrollController, changeReportingBehavior: changeReportingBehavior, itemExtent: itemExtent, onSelectedItemChanged: onSelectedItemChangedRaw == null ? null : (int p0) async { D4.callInterpreterCallback(visitor!, onSelectedItemChangedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, itemBuilder: (($flutter_122.BuildContext p0, int p1) { return D4.extractBridgedArg<$flutter_122.Widget?>(D4.callInterpreterCallback(visitor!, itemBuilderRaw, [p0, p1]), 'callback', visitor) as $flutter_122.Widget?; }) as $flutter_122.Widget? Function($flutter_122.BuildContext, int), childCount: childCount, diameterRatio: diameterRatio, selectionOverlay: selectionOverlay);
         }
         if (!named.containsKey('diameterRatio') && named.containsKey('squeeze') && named.containsKey('selectionOverlay')) {
           final squeeze = D4.getRequiredNamedArg<double>(named, 'squeeze', 'CupertinoPicker');
-          final selectionOverlay = D4.getRequiredNamedArg<$flutter_123.Widget?>(named, 'selectionOverlay', 'CupertinoPicker');
-          return $flutter_34.CupertinoPicker.builder(key: key, backgroundColor: backgroundColor, offAxisFraction: offAxisFraction, useMagnifier: useMagnifier, magnification: magnification, scrollController: scrollController, changeReportingBehavior: changeReportingBehavior, itemExtent: itemExtent, onSelectedItemChanged: onSelectedItemChangedRaw == null ? null : (int p0) async { D4.callInterpreterCallback(visitor!, onSelectedItemChangedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, itemBuilder: (($flutter_123.BuildContext p0, int p1) { return D4.extractBridgedArg<$flutter_123.Widget?>(D4.callInterpreterCallback(visitor!, itemBuilderRaw, [p0, p1]), 'callback', visitor) as $flutter_123.Widget?; }) as $flutter_123.Widget? Function($flutter_123.BuildContext, int), childCount: childCount, squeeze: squeeze, selectionOverlay: selectionOverlay);
+          final selectionOverlay = D4.getRequiredNamedArg<$flutter_122.Widget?>(named, 'selectionOverlay', 'CupertinoPicker');
+          return $flutter_34.CupertinoPicker.builder(key: key, backgroundColor: backgroundColor, offAxisFraction: offAxisFraction, useMagnifier: useMagnifier, magnification: magnification, scrollController: scrollController, changeReportingBehavior: changeReportingBehavior, itemExtent: itemExtent, onSelectedItemChanged: onSelectedItemChangedRaw == null ? null : (int p0) async { D4.callInterpreterCallback(visitor!, onSelectedItemChangedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, itemBuilder: (($flutter_122.BuildContext p0, int p1) { return D4.extractBridgedArg<$flutter_122.Widget?>(D4.callInterpreterCallback(visitor!, itemBuilderRaw, [p0, p1]), 'callback', visitor) as $flutter_122.Widget?; }) as $flutter_122.Widget? Function($flutter_122.BuildContext, int), childCount: childCount, squeeze: squeeze, selectionOverlay: selectionOverlay);
         }
         if (named.containsKey('diameterRatio') && named.containsKey('squeeze') && named.containsKey('selectionOverlay')) {
           final diameterRatio = D4.getRequiredNamedArg<double>(named, 'diameterRatio', 'CupertinoPicker');
           final squeeze = D4.getRequiredNamedArg<double>(named, 'squeeze', 'CupertinoPicker');
-          final selectionOverlay = D4.getRequiredNamedArg<$flutter_123.Widget?>(named, 'selectionOverlay', 'CupertinoPicker');
-          return $flutter_34.CupertinoPicker.builder(key: key, backgroundColor: backgroundColor, offAxisFraction: offAxisFraction, useMagnifier: useMagnifier, magnification: magnification, scrollController: scrollController, changeReportingBehavior: changeReportingBehavior, itemExtent: itemExtent, onSelectedItemChanged: onSelectedItemChangedRaw == null ? null : (int p0) async { D4.callInterpreterCallback(visitor!, onSelectedItemChangedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, itemBuilder: (($flutter_123.BuildContext p0, int p1) { return D4.extractBridgedArg<$flutter_123.Widget?>(D4.callInterpreterCallback(visitor!, itemBuilderRaw, [p0, p1]), 'callback', visitor) as $flutter_123.Widget?; }) as $flutter_123.Widget? Function($flutter_123.BuildContext, int), childCount: childCount, diameterRatio: diameterRatio, squeeze: squeeze, selectionOverlay: selectionOverlay);
+          final selectionOverlay = D4.getRequiredNamedArg<$flutter_122.Widget?>(named, 'selectionOverlay', 'CupertinoPicker');
+          return $flutter_34.CupertinoPicker.builder(key: key, backgroundColor: backgroundColor, offAxisFraction: offAxisFraction, useMagnifier: useMagnifier, magnification: magnification, scrollController: scrollController, changeReportingBehavior: changeReportingBehavior, itemExtent: itemExtent, onSelectedItemChanged: onSelectedItemChangedRaw == null ? null : (int p0) async { D4.callInterpreterCallback(visitor!, onSelectedItemChangedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, itemBuilder: (($flutter_122.BuildContext p0, int p1) { return D4.extractBridgedArg<$flutter_122.Widget?>(D4.callInterpreterCallback(visitor!, itemBuilderRaw, [p0, p1]), 'callback', visitor) as $flutter_122.Widget?; }) as $flutter_122.Widget? Function($flutter_122.BuildContext, int), childCount: childCount, diameterRatio: diameterRatio, squeeze: squeeze, selectionOverlay: selectionOverlay);
         }
         throw StateError('Unreachable: all named parameter combinations should be covered');
       },
@@ -12213,7 +12132,7 @@ BridgedClass _createCupertinoPickerDefaultSelectionOverlayBridge() {
       'build': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_34.CupertinoPickerDefaultSelectionOverlay>(target, 'CupertinoPickerDefaultSelectionOverlay');
         D4.requireMinArgs(positional, 1, 'build');
-        final context = D4.getRequiredArg<$flutter_123.BuildContext>(positional, 0, 'context', 'build');
+        final context = D4.getRequiredArg<$flutter_122.BuildContext>(positional, 0, 'context', 'build');
         return (t as dynamic).build(context);
       },
       '==': (visitor, target, positional, named, typeArgs) {
@@ -12264,17 +12183,17 @@ BridgedClass _createCupertinoRadioBridge() {
         final value = D4.getRequiredNamedArg<dynamic>(named, 'value', 'CupertinoRadio');
         final groupValue = D4.getOptionalNamedArg<dynamic>(named, 'groupValue');
         final onChangedRaw = named['onChanged'];
-        final mouseCursor = D4.getOptionalNamedArg<$flutter_93.MouseCursor?>(named, 'mouseCursor');
+        final mouseCursor = D4.getOptionalNamedArg<$flutter_92.MouseCursor?>(named, 'mouseCursor');
         final toggleable = D4.getNamedArgWithDefault<bool>(named, 'toggleable', false);
         final activeColor = D4.getOptionalNamedArg<Color?>(named, 'activeColor');
         final inactiveColor = D4.getOptionalNamedArg<Color?>(named, 'inactiveColor');
         final fillColor = D4.getOptionalNamedArg<Color?>(named, 'fillColor');
         final focusColor = D4.getOptionalNamedArg<Color?>(named, 'focusColor');
-        final focusNode = D4.getOptionalNamedArg<$flutter_120.FocusNode?>(named, 'focusNode');
+        final focusNode = D4.getOptionalNamedArg<$flutter_119.FocusNode?>(named, 'focusNode');
         final autofocus = D4.getNamedArgWithDefault<bool>(named, 'autofocus', false);
         final useCheckmarkStyle = D4.getNamedArgWithDefault<bool>(named, 'useCheckmarkStyle', false);
         final enabled = D4.getOptionalNamedArg<bool?>(named, 'enabled');
-        final groupRegistry = D4.getOptionalNamedArg<$flutter_141.RadioGroupRegistry<dynamic>?>(named, 'groupRegistry');
+        final groupRegistry = D4.getOptionalNamedArg<$flutter_140.RadioGroupRegistry<dynamic>?>(named, 'groupRegistry');
         return $flutter_35.CupertinoRadio(key: key, value: value, groupValue: groupValue, onChanged: onChangedRaw == null ? null : (dynamic p0) async { D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, mouseCursor: mouseCursor, toggleable: toggleable, activeColor: activeColor, inactiveColor: inactiveColor, fillColor: fillColor, focusColor: focusColor, focusNode: focusNode, autofocus: autofocus, useCheckmarkStyle: useCheckmarkStyle, enabled: enabled, groupRegistry: groupRegistry);
       },
     },
@@ -12420,26 +12339,26 @@ BridgedClass _createCupertinoSliverRefreshControlBridge() {
         }
         if (!named.containsKey('refreshTriggerPullDistance') && !named.containsKey('refreshIndicatorExtent') && named.containsKey('builder')) {
           final builderRaw = named['builder'];
-          final builder = (($flutter_123.BuildContext p0, $flutter_36.RefreshIndicatorMode p1, double p2, double p3, double p4) { return D4.extractBridgedArg<$flutter_123.Widget>(D4.callInterpreterCallback(visitor!, builderRaw, [p0, p1, p2, p3, p4]), 'callback', visitor) as $flutter_123.Widget; }) as $flutter_123.Widget Function($flutter_123.BuildContext, $flutter_36.RefreshIndicatorMode, double, double, double);
+          final builder = (($flutter_122.BuildContext p0, $flutter_36.RefreshIndicatorMode p1, double p2, double p3, double p4) { return D4.extractBridgedArg<$flutter_122.Widget>(D4.callInterpreterCallback(visitor!, builderRaw, [p0, p1, p2, p3, p4]), 'callback', visitor) as $flutter_122.Widget; }) as $flutter_122.Widget Function($flutter_122.BuildContext, $flutter_36.RefreshIndicatorMode, double, double, double);
           return $flutter_36.CupertinoSliverRefreshControl(key: key, onRefresh: onRefreshRaw == null ? null : (() { return Future.value(D4.callInterpreterCallback(visitor!, onRefreshRaw, [])); }) as Future<void> Function(), builder: builder);
         }
         if (named.containsKey('refreshTriggerPullDistance') && !named.containsKey('refreshIndicatorExtent') && named.containsKey('builder')) {
           final refreshTriggerPullDistance = D4.getRequiredNamedArg<double>(named, 'refreshTriggerPullDistance', 'CupertinoSliverRefreshControl');
           final builderRaw = named['builder'];
-          final builder = (($flutter_123.BuildContext p0, $flutter_36.RefreshIndicatorMode p1, double p2, double p3, double p4) { return D4.extractBridgedArg<$flutter_123.Widget>(D4.callInterpreterCallback(visitor!, builderRaw, [p0, p1, p2, p3, p4]), 'callback', visitor) as $flutter_123.Widget; }) as $flutter_123.Widget Function($flutter_123.BuildContext, $flutter_36.RefreshIndicatorMode, double, double, double);
+          final builder = (($flutter_122.BuildContext p0, $flutter_36.RefreshIndicatorMode p1, double p2, double p3, double p4) { return D4.extractBridgedArg<$flutter_122.Widget>(D4.callInterpreterCallback(visitor!, builderRaw, [p0, p1, p2, p3, p4]), 'callback', visitor) as $flutter_122.Widget; }) as $flutter_122.Widget Function($flutter_122.BuildContext, $flutter_36.RefreshIndicatorMode, double, double, double);
           return $flutter_36.CupertinoSliverRefreshControl(key: key, onRefresh: onRefreshRaw == null ? null : (() { return Future.value(D4.callInterpreterCallback(visitor!, onRefreshRaw, [])); }) as Future<void> Function(), refreshTriggerPullDistance: refreshTriggerPullDistance, builder: builder);
         }
         if (!named.containsKey('refreshTriggerPullDistance') && named.containsKey('refreshIndicatorExtent') && named.containsKey('builder')) {
           final refreshIndicatorExtent = D4.getRequiredNamedArg<double>(named, 'refreshIndicatorExtent', 'CupertinoSliverRefreshControl');
           final builderRaw = named['builder'];
-          final builder = (($flutter_123.BuildContext p0, $flutter_36.RefreshIndicatorMode p1, double p2, double p3, double p4) { return D4.extractBridgedArg<$flutter_123.Widget>(D4.callInterpreterCallback(visitor!, builderRaw, [p0, p1, p2, p3, p4]), 'callback', visitor) as $flutter_123.Widget; }) as $flutter_123.Widget Function($flutter_123.BuildContext, $flutter_36.RefreshIndicatorMode, double, double, double);
+          final builder = (($flutter_122.BuildContext p0, $flutter_36.RefreshIndicatorMode p1, double p2, double p3, double p4) { return D4.extractBridgedArg<$flutter_122.Widget>(D4.callInterpreterCallback(visitor!, builderRaw, [p0, p1, p2, p3, p4]), 'callback', visitor) as $flutter_122.Widget; }) as $flutter_122.Widget Function($flutter_122.BuildContext, $flutter_36.RefreshIndicatorMode, double, double, double);
           return $flutter_36.CupertinoSliverRefreshControl(key: key, onRefresh: onRefreshRaw == null ? null : (() { return Future.value(D4.callInterpreterCallback(visitor!, onRefreshRaw, [])); }) as Future<void> Function(), refreshIndicatorExtent: refreshIndicatorExtent, builder: builder);
         }
         if (named.containsKey('refreshTriggerPullDistance') && named.containsKey('refreshIndicatorExtent') && named.containsKey('builder')) {
           final refreshTriggerPullDistance = D4.getRequiredNamedArg<double>(named, 'refreshTriggerPullDistance', 'CupertinoSliverRefreshControl');
           final refreshIndicatorExtent = D4.getRequiredNamedArg<double>(named, 'refreshIndicatorExtent', 'CupertinoSliverRefreshControl');
           final builderRaw = named['builder'];
-          final builder = (($flutter_123.BuildContext p0, $flutter_36.RefreshIndicatorMode p1, double p2, double p3, double p4) { return D4.extractBridgedArg<$flutter_123.Widget>(D4.callInterpreterCallback(visitor!, builderRaw, [p0, p1, p2, p3, p4]), 'callback', visitor) as $flutter_123.Widget; }) as $flutter_123.Widget Function($flutter_123.BuildContext, $flutter_36.RefreshIndicatorMode, double, double, double);
+          final builder = (($flutter_122.BuildContext p0, $flutter_36.RefreshIndicatorMode p1, double p2, double p3, double p4) { return D4.extractBridgedArg<$flutter_122.Widget>(D4.callInterpreterCallback(visitor!, builderRaw, [p0, p1, p2, p3, p4]), 'callback', visitor) as $flutter_122.Widget; }) as $flutter_122.Widget Function($flutter_122.BuildContext, $flutter_36.RefreshIndicatorMode, double, double, double);
           return $flutter_36.CupertinoSliverRefreshControl(key: key, onRefresh: onRefreshRaw == null ? null : (() { return Future.value(D4.callInterpreterCallback(visitor!, onRefreshRaw, [])); }) as Future<void> Function(), refreshTriggerPullDistance: refreshTriggerPullDistance, refreshIndicatorExtent: refreshIndicatorExtent, builder: builder);
         }
         throw StateError('Unreachable: all named parameter combinations should be covered');
@@ -12513,12 +12432,12 @@ BridgedClass _createCupertinoSliverRefreshControlBridge() {
     staticMethods: {
       'state': (visitor, positional, named, typeArgs) {
         D4.requireMinArgs(positional, 1, 'state');
-        final context = D4.getRequiredArg<$flutter_123.BuildContext>(positional, 0, 'context', 'state');
+        final context = D4.getRequiredArg<$flutter_122.BuildContext>(positional, 0, 'context', 'state');
         return $flutter_36.CupertinoSliverRefreshControl.state(context);
       },
       'buildRefreshIndicator': (visitor, positional, named, typeArgs) {
         D4.requireMinArgs(positional, 5, 'buildRefreshIndicator');
-        final context = D4.getRequiredArg<$flutter_123.BuildContext>(positional, 0, 'context', 'buildRefreshIndicator');
+        final context = D4.getRequiredArg<$flutter_122.BuildContext>(positional, 0, 'context', 'buildRefreshIndicator');
         final refreshState = D4.getRequiredArg<$flutter_36.RefreshIndicatorMode>(positional, 1, 'refreshState', 'buildRefreshIndicator');
         final pulledExtent = D4.getRequiredArg<double>(positional, 2, 'pulledExtent', 'buildRefreshIndicator');
         final refreshTriggerPullDistance = D4.getRequiredArg<double>(positional, 3, 'refreshTriggerPullDistance', 'buildRefreshIndicator');
@@ -12572,13 +12491,13 @@ BridgedClass _createCupertinoPageRouteBridge() {
         }
         final builderRaw = named['builder'];
         final title = D4.getOptionalNamedArg<String?>(named, 'title');
-        final settings = D4.getOptionalNamedArg<$flutter_134.RouteSettings?>(named, 'settings');
+        final settings = D4.getOptionalNamedArg<$flutter_133.RouteSettings?>(named, 'settings');
         final requestFocus = D4.getOptionalNamedArg<bool?>(named, 'requestFocus');
         final maintainState = D4.getNamedArgWithDefault<bool>(named, 'maintainState', true);
         final fullscreenDialog = D4.getNamedArgWithDefault<bool>(named, 'fullscreenDialog', false);
         final allowSnapshotting = D4.getNamedArgWithDefault<bool>(named, 'allowSnapshotting', true);
         final barrierDismissible = D4.getNamedArgWithDefault<bool>(named, 'barrierDismissible', false);
-        return $flutter_37.CupertinoPageRoute(builder: (($flutter_123.BuildContext p0) { return D4.extractBridgedArg<$flutter_123.Widget>(D4.callInterpreterCallback(visitor!, builderRaw, [p0]), 'callback', visitor) as $flutter_123.Widget; }) as $flutter_123.Widget Function($flutter_123.BuildContext), title: title, settings: settings, requestFocus: requestFocus, maintainState: maintainState, fullscreenDialog: fullscreenDialog, allowSnapshotting: allowSnapshotting, barrierDismissible: barrierDismissible);
+        return $flutter_37.CupertinoPageRoute(builder: (($flutter_122.BuildContext p0) { return D4.extractBridgedArg<$flutter_122.Widget>(D4.callInterpreterCallback(visitor!, builderRaw, [p0]), 'callback', visitor) as $flutter_122.Widget; }) as $flutter_122.Widget Function($flutter_122.BuildContext), title: title, settings: settings, requestFocus: requestFocus, maintainState: maintainState, fullscreenDialog: fullscreenDialog, allowSnapshotting: allowSnapshotting, barrierDismissible: barrierDismissible);
       },
     },
     getters: {
@@ -12655,7 +12574,7 @@ BridgedClass _createCupertinoPageRouteBridge() {
       'didReplace': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_37.CupertinoPageRoute>(target, 'CupertinoPageRoute');
         D4.requireMinArgs(positional, 1, 'didReplace');
-        final oldRoute = D4.getRequiredArg<$flutter_134.Route?>(positional, 0, 'oldRoute', 'didReplace');
+        final oldRoute = D4.getRequiredArg<$flutter_133.Route?>(positional, 0, 'oldRoute', 'didReplace');
         t.didReplace(oldRoute);
         return null;
       },
@@ -12694,21 +12613,21 @@ BridgedClass _createCupertinoPageRouteBridge() {
       'didPopNext': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_37.CupertinoPageRoute>(target, 'CupertinoPageRoute');
         D4.requireMinArgs(positional, 1, 'didPopNext');
-        final nextRoute = D4.getRequiredArg<$flutter_134.Route>(positional, 0, 'nextRoute', 'didPopNext');
+        final nextRoute = D4.getRequiredArg<$flutter_133.Route>(positional, 0, 'nextRoute', 'didPopNext');
         t.didPopNext(nextRoute);
         return null;
       },
       'didChangeNext': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_37.CupertinoPageRoute>(target, 'CupertinoPageRoute');
         D4.requireMinArgs(positional, 1, 'didChangeNext');
-        final nextRoute = D4.getRequiredArg<$flutter_134.Route?>(positional, 0, 'nextRoute', 'didChangeNext');
+        final nextRoute = D4.getRequiredArg<$flutter_133.Route?>(positional, 0, 'nextRoute', 'didChangeNext');
         t.didChangeNext(nextRoute);
         return null;
       },
       'didChangePrevious': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_37.CupertinoPageRoute>(target, 'CupertinoPageRoute');
         D4.requireMinArgs(positional, 1, 'didChangePrevious');
-        final previousRoute = D4.getRequiredArg<$flutter_134.Route?>(positional, 0, 'previousRoute', 'didChangePrevious');
+        final previousRoute = D4.getRequiredArg<$flutter_133.Route?>(positional, 0, 'previousRoute', 'didChangePrevious');
         t.didChangePrevious(previousRoute);
         return null;
       },
@@ -12751,13 +12670,13 @@ BridgedClass _createCupertinoPageRouteBridge() {
       'canTransitionTo': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_37.CupertinoPageRoute>(target, 'CupertinoPageRoute');
         D4.requireMinArgs(positional, 1, 'canTransitionTo');
-        final nextRoute = D4.getRequiredArg<$flutter_146.TransitionRoute>(positional, 0, 'nextRoute', 'canTransitionTo');
+        final nextRoute = D4.getRequiredArg<$flutter_145.TransitionRoute>(positional, 0, 'nextRoute', 'canTransitionTo');
         return t.canTransitionTo(nextRoute);
       },
       'canTransitionFrom': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_37.CupertinoPageRoute>(target, 'CupertinoPageRoute');
         D4.requireMinArgs(positional, 1, 'canTransitionFrom');
-        final previousRoute = D4.getRequiredArg<$flutter_146.TransitionRoute>(positional, 0, 'previousRoute', 'canTransitionFrom');
+        final previousRoute = D4.getRequiredArg<$flutter_145.TransitionRoute>(positional, 0, 'previousRoute', 'canTransitionFrom');
         return t.canTransitionFrom(previousRoute);
       },
       'handleStartBackGesture': (visitor, target, positional, named, typeArgs) {
@@ -12799,7 +12718,7 @@ BridgedClass _createCupertinoPageRouteBridge() {
       'buildPage': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_37.CupertinoPageRoute>(target, 'CupertinoPageRoute');
         D4.requireMinArgs(positional, 3, 'buildPage');
-        final context = D4.getRequiredArg<$flutter_123.BuildContext>(positional, 0, 'context', 'buildPage');
+        final context = D4.getRequiredArg<$flutter_122.BuildContext>(positional, 0, 'context', 'buildPage');
         final animation = D4.getRequiredArg<$flutter_1.Animation<double>>(positional, 1, 'animation', 'buildPage');
         final secondaryAnimation = D4.getRequiredArg<$flutter_1.Animation<double>>(positional, 2, 'secondaryAnimation', 'buildPage');
         return t.buildPage(context, animation, secondaryAnimation);
@@ -12807,10 +12726,10 @@ BridgedClass _createCupertinoPageRouteBridge() {
       'buildTransitions': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_37.CupertinoPageRoute>(target, 'CupertinoPageRoute');
         D4.requireMinArgs(positional, 4, 'buildTransitions');
-        final context = D4.getRequiredArg<$flutter_123.BuildContext>(positional, 0, 'context', 'buildTransitions');
+        final context = D4.getRequiredArg<$flutter_122.BuildContext>(positional, 0, 'context', 'buildTransitions');
         final animation = D4.getRequiredArg<$flutter_1.Animation<double>>(positional, 1, 'animation', 'buildTransitions');
         final secondaryAnimation = D4.getRequiredArg<$flutter_1.Animation<double>>(positional, 2, 'secondaryAnimation', 'buildTransitions');
-        final child = D4.getRequiredArg<$flutter_123.Widget>(positional, 3, 'child', 'buildTransitions');
+        final child = D4.getRequiredArg<$flutter_122.Widget>(positional, 3, 'child', 'buildTransitions');
         return t.buildTransitions(context, animation, secondaryAnimation, child);
       },
       'addScopedWillPopCallback': (visitor, target, positional, named, typeArgs) {
@@ -12836,14 +12755,14 @@ BridgedClass _createCupertinoPageRouteBridge() {
       'registerPopEntry': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_37.CupertinoPageRoute>(target, 'CupertinoPageRoute');
         D4.requireMinArgs(positional, 1, 'registerPopEntry');
-        final popEntry = D4.getRequiredArg<$flutter_146.PopEntry<Object?>>(positional, 0, 'popEntry', 'registerPopEntry');
+        final popEntry = D4.getRequiredArg<$flutter_145.PopEntry<Object?>>(positional, 0, 'popEntry', 'registerPopEntry');
         t.registerPopEntry(popEntry);
         return null;
       },
       'unregisterPopEntry': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_37.CupertinoPageRoute>(target, 'CupertinoPageRoute');
         D4.requireMinArgs(positional, 1, 'unregisterPopEntry');
-        final popEntry = D4.getRequiredArg<$flutter_146.PopEntry<Object?>>(positional, 0, 'popEntry', 'unregisterPopEntry');
+        final popEntry = D4.getRequiredArg<$flutter_145.PopEntry<Object?>>(positional, 0, 'popEntry', 'unregisterPopEntry');
         t.unregisterPopEntry(popEntry);
         return null;
       },
@@ -12854,21 +12773,21 @@ BridgedClass _createCupertinoPageRouteBridge() {
       'addLocalHistoryEntry': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_37.CupertinoPageRoute>(target, 'CupertinoPageRoute');
         D4.requireMinArgs(positional, 1, 'addLocalHistoryEntry');
-        final entry = D4.getRequiredArg<$flutter_146.LocalHistoryEntry>(positional, 0, 'entry', 'addLocalHistoryEntry');
+        final entry = D4.getRequiredArg<$flutter_145.LocalHistoryEntry>(positional, 0, 'entry', 'addLocalHistoryEntry');
         t.addLocalHistoryEntry(entry);
         return null;
       },
       'removeLocalHistoryEntry': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_37.CupertinoPageRoute>(target, 'CupertinoPageRoute');
         D4.requireMinArgs(positional, 1, 'removeLocalHistoryEntry');
-        final entry = D4.getRequiredArg<$flutter_146.LocalHistoryEntry>(positional, 0, 'entry', 'removeLocalHistoryEntry');
+        final entry = D4.getRequiredArg<$flutter_145.LocalHistoryEntry>(positional, 0, 'entry', 'removeLocalHistoryEntry');
         t.removeLocalHistoryEntry(entry);
         return null;
       },
       'buildContent': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_37.CupertinoPageRoute>(target, 'CupertinoPageRoute');
         D4.requireMinArgs(positional, 1, 'buildContent');
-        final context = D4.getRequiredArg<$flutter_123.BuildContext>(positional, 0, 'context', 'buildContent');
+        final context = D4.getRequiredArg<$flutter_122.BuildContext>(positional, 0, 'context', 'buildContent');
         return t.buildContent(context);
       },
     },
@@ -12983,7 +12902,7 @@ BridgedClass _createCupertinoPageBridge() {
     hierarchyDepth: 2,
     constructors: {
       '': (visitor, positional, named) {
-        final child = D4.getRequiredNamedArg<$flutter_123.Widget>(named, 'child', 'CupertinoPage');
+        final child = D4.getRequiredNamedArg<$flutter_122.Widget>(named, 'child', 'CupertinoPage');
         final maintainState = D4.getNamedArgWithDefault<bool>(named, 'maintainState', true);
         final title = D4.getOptionalNamedArg<String?>(named, 'title');
         final fullscreenDialog = D4.getNamedArgWithDefault<bool>(named, 'fullscreenDialog', false);
@@ -13025,13 +12944,13 @@ BridgedClass _createCupertinoPageBridge() {
       'canUpdate': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_37.CupertinoPage>(target, 'CupertinoPage');
         D4.requireMinArgs(positional, 1, 'canUpdate');
-        final other = D4.getRequiredArg<$flutter_134.Page>(positional, 0, 'other', 'canUpdate');
+        final other = D4.getRequiredArg<$flutter_133.Page>(positional, 0, 'other', 'canUpdate');
         return t.canUpdate(other);
       },
       'createRoute': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_37.CupertinoPage>(target, 'CupertinoPage');
         D4.requireMinArgs(positional, 1, 'createRoute');
-        final context = D4.getRequiredArg<$flutter_123.BuildContext>(positional, 0, 'context', 'createRoute');
+        final context = D4.getRequiredArg<$flutter_122.BuildContext>(positional, 0, 'context', 'createRoute');
         return t.createRoute(context);
       },
     },
@@ -13074,7 +12993,7 @@ BridgedClass _createCupertinoPageTransitionBridge() {
         final key = D4.getOptionalNamedArg<$flutter_59.Key?>(named, 'key');
         final primaryRouteAnimation = D4.getRequiredNamedArg<$flutter_1.Animation<double>>(named, 'primaryRouteAnimation', 'CupertinoPageTransition');
         final secondaryRouteAnimation = D4.getRequiredNamedArg<$flutter_1.Animation<double>>(named, 'secondaryRouteAnimation', 'CupertinoPageTransition');
-        final child = D4.getRequiredNamedArg<$flutter_123.Widget>(named, 'child', 'CupertinoPageTransition');
+        final child = D4.getRequiredNamedArg<$flutter_122.Widget>(named, 'child', 'CupertinoPageTransition');
         final linearTransition = D4.getRequiredNamedArg<bool>(named, 'linearTransition', 'CupertinoPageTransition');
         return $flutter_37.CupertinoPageTransition(key: key, primaryRouteAnimation: primaryRouteAnimation, secondaryRouteAnimation: secondaryRouteAnimation, child: child, linearTransition: linearTransition);
       },
@@ -13147,11 +13066,11 @@ BridgedClass _createCupertinoPageTransitionBridge() {
     staticMethods: {
       'delegatedTransition': (visitor, positional, named, typeArgs) {
         D4.requireMinArgs(positional, 5, 'delegatedTransition');
-        final context = D4.getRequiredArg<$flutter_123.BuildContext>(positional, 0, 'context', 'delegatedTransition');
+        final context = D4.getRequiredArg<$flutter_122.BuildContext>(positional, 0, 'context', 'delegatedTransition');
         final animation = D4.getRequiredArg<$flutter_1.Animation<double>>(positional, 1, 'animation', 'delegatedTransition');
         final secondaryAnimation = D4.getRequiredArg<$flutter_1.Animation<double>>(positional, 2, 'secondaryAnimation', 'delegatedTransition');
         final allowSnapshotting = D4.getRequiredArg<bool>(positional, 3, 'allowSnapshotting', 'delegatedTransition');
-        final child = D4.getRequiredArg<$flutter_123.Widget?>(positional, 4, 'child', 'delegatedTransition');
+        final child = D4.getRequiredArg<$flutter_122.Widget?>(positional, 4, 'child', 'delegatedTransition');
         return $flutter_37.CupertinoPageTransition.delegatedTransition(context, animation, secondaryAnimation, allowSnapshotting, child);
       },
     },
@@ -13198,7 +13117,7 @@ BridgedClass _createCupertinoFullscreenDialogTransitionBridge() {
         final key = D4.getOptionalNamedArg<$flutter_59.Key?>(named, 'key');
         final primaryRouteAnimation = D4.getRequiredNamedArg<$flutter_1.Animation<double>>(named, 'primaryRouteAnimation', 'CupertinoFullscreenDialogTransition');
         final secondaryRouteAnimation = D4.getRequiredNamedArg<$flutter_1.Animation<double>>(named, 'secondaryRouteAnimation', 'CupertinoFullscreenDialogTransition');
-        final child = D4.getRequiredNamedArg<$flutter_123.Widget>(named, 'child', 'CupertinoFullscreenDialogTransition');
+        final child = D4.getRequiredNamedArg<$flutter_122.Widget>(named, 'child', 'CupertinoFullscreenDialogTransition');
         final linearTransition = D4.getRequiredNamedArg<bool>(named, 'linearTransition', 'CupertinoFullscreenDialogTransition');
         return $flutter_37.CupertinoFullscreenDialogTransition(key: key, primaryRouteAnimation: primaryRouteAnimation, secondaryRouteAnimation: secondaryRouteAnimation, child: child, linearTransition: linearTransition);
       },
@@ -13313,15 +13232,15 @@ BridgedClass _createCupertinoModalPopupRouteBridge() {
         final barrierDismissible = D4.getNamedArgWithDefault<bool>(named, 'barrierDismissible', true);
         final semanticsDismissible = D4.getNamedArgWithDefault<bool>(named, 'semanticsDismissible', false);
         final filter = D4.getOptionalNamedArg<ImageFilter?>(named, 'filter');
-        final settings = D4.getOptionalNamedArg<$flutter_134.RouteSettings?>(named, 'settings');
+        final settings = D4.getOptionalNamedArg<$flutter_133.RouteSettings?>(named, 'settings');
         final requestFocus = D4.getOptionalNamedArg<bool?>(named, 'requestFocus');
         final anchorPoint = D4.getOptionalNamedArg<Offset?>(named, 'anchorPoint');
         if (!named.containsKey('barrierColor')) {
-          return $flutter_37.CupertinoModalPopupRoute(builder: (($flutter_123.BuildContext p0) { return D4.extractBridgedArg<$flutter_123.Widget>(D4.callInterpreterCallback(visitor!, builderRaw, [p0]), 'callback', visitor) as $flutter_123.Widget; }) as $flutter_123.Widget Function($flutter_123.BuildContext), barrierLabel: barrierLabel, barrierDismissible: barrierDismissible, semanticsDismissible: semanticsDismissible, filter: filter, settings: settings, requestFocus: requestFocus, anchorPoint: anchorPoint);
+          return $flutter_37.CupertinoModalPopupRoute(builder: (($flutter_122.BuildContext p0) { return D4.extractBridgedArg<$flutter_122.Widget>(D4.callInterpreterCallback(visitor!, builderRaw, [p0]), 'callback', visitor) as $flutter_122.Widget; }) as $flutter_122.Widget Function($flutter_122.BuildContext), barrierLabel: barrierLabel, barrierDismissible: barrierDismissible, semanticsDismissible: semanticsDismissible, filter: filter, settings: settings, requestFocus: requestFocus, anchorPoint: anchorPoint);
         }
         if (named.containsKey('barrierColor')) {
           final barrierColor = D4.getRequiredNamedArg<Color?>(named, 'barrierColor', 'CupertinoModalPopupRoute');
-          return $flutter_37.CupertinoModalPopupRoute(builder: (($flutter_123.BuildContext p0) { return D4.extractBridgedArg<$flutter_123.Widget>(D4.callInterpreterCallback(visitor!, builderRaw, [p0]), 'callback', visitor) as $flutter_123.Widget; }) as $flutter_123.Widget Function($flutter_123.BuildContext), barrierLabel: barrierLabel, barrierDismissible: barrierDismissible, semanticsDismissible: semanticsDismissible, filter: filter, settings: settings, requestFocus: requestFocus, anchorPoint: anchorPoint, barrierColor: barrierColor);
+          return $flutter_37.CupertinoModalPopupRoute(builder: (($flutter_122.BuildContext p0) { return D4.extractBridgedArg<$flutter_122.Widget>(D4.callInterpreterCallback(visitor!, builderRaw, [p0]), 'callback', visitor) as $flutter_122.Widget; }) as $flutter_122.Widget Function($flutter_122.BuildContext), barrierLabel: barrierLabel, barrierDismissible: barrierDismissible, semanticsDismissible: semanticsDismissible, filter: filter, settings: settings, requestFocus: requestFocus, anchorPoint: anchorPoint, barrierColor: barrierColor);
         }
         throw StateError('Unreachable: all named parameter combinations should be covered');
       },
@@ -13399,7 +13318,7 @@ BridgedClass _createCupertinoModalPopupRouteBridge() {
       'didReplace': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_37.CupertinoModalPopupRoute>(target, 'CupertinoModalPopupRoute');
         D4.requireMinArgs(positional, 1, 'didReplace');
-        final oldRoute = D4.getRequiredArg<$flutter_134.Route?>(positional, 0, 'oldRoute', 'didReplace');
+        final oldRoute = D4.getRequiredArg<$flutter_133.Route?>(positional, 0, 'oldRoute', 'didReplace');
         t.didReplace(oldRoute);
         return null;
       },
@@ -13438,21 +13357,21 @@ BridgedClass _createCupertinoModalPopupRouteBridge() {
       'didPopNext': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_37.CupertinoModalPopupRoute>(target, 'CupertinoModalPopupRoute');
         D4.requireMinArgs(positional, 1, 'didPopNext');
-        final nextRoute = D4.getRequiredArg<$flutter_134.Route>(positional, 0, 'nextRoute', 'didPopNext');
+        final nextRoute = D4.getRequiredArg<$flutter_133.Route>(positional, 0, 'nextRoute', 'didPopNext');
         t.didPopNext(nextRoute);
         return null;
       },
       'didChangeNext': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_37.CupertinoModalPopupRoute>(target, 'CupertinoModalPopupRoute');
         D4.requireMinArgs(positional, 1, 'didChangeNext');
-        final nextRoute = D4.getRequiredArg<$flutter_134.Route?>(positional, 0, 'nextRoute', 'didChangeNext');
+        final nextRoute = D4.getRequiredArg<$flutter_133.Route?>(positional, 0, 'nextRoute', 'didChangeNext');
         t.didChangeNext(nextRoute);
         return null;
       },
       'didChangePrevious': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_37.CupertinoModalPopupRoute>(target, 'CupertinoModalPopupRoute');
         D4.requireMinArgs(positional, 1, 'didChangePrevious');
-        final previousRoute = D4.getRequiredArg<$flutter_134.Route?>(positional, 0, 'previousRoute', 'didChangePrevious');
+        final previousRoute = D4.getRequiredArg<$flutter_133.Route?>(positional, 0, 'previousRoute', 'didChangePrevious');
         t.didChangePrevious(previousRoute);
         return null;
       },
@@ -13495,13 +13414,13 @@ BridgedClass _createCupertinoModalPopupRouteBridge() {
       'canTransitionTo': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_37.CupertinoModalPopupRoute>(target, 'CupertinoModalPopupRoute');
         D4.requireMinArgs(positional, 1, 'canTransitionTo');
-        final nextRoute = D4.getRequiredArg<$flutter_146.TransitionRoute>(positional, 0, 'nextRoute', 'canTransitionTo');
+        final nextRoute = D4.getRequiredArg<$flutter_145.TransitionRoute>(positional, 0, 'nextRoute', 'canTransitionTo');
         return t.canTransitionTo(nextRoute);
       },
       'canTransitionFrom': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_37.CupertinoModalPopupRoute>(target, 'CupertinoModalPopupRoute');
         D4.requireMinArgs(positional, 1, 'canTransitionFrom');
-        final previousRoute = D4.getRequiredArg<$flutter_146.TransitionRoute>(positional, 0, 'previousRoute', 'canTransitionFrom');
+        final previousRoute = D4.getRequiredArg<$flutter_145.TransitionRoute>(positional, 0, 'previousRoute', 'canTransitionFrom');
         return t.canTransitionFrom(previousRoute);
       },
       'handleStartBackGesture': (visitor, target, positional, named, typeArgs) {
@@ -13543,7 +13462,7 @@ BridgedClass _createCupertinoModalPopupRouteBridge() {
       'buildPage': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_37.CupertinoModalPopupRoute>(target, 'CupertinoModalPopupRoute');
         D4.requireMinArgs(positional, 3, 'buildPage');
-        final context = D4.getRequiredArg<$flutter_123.BuildContext>(positional, 0, 'context', 'buildPage');
+        final context = D4.getRequiredArg<$flutter_122.BuildContext>(positional, 0, 'context', 'buildPage');
         final animation = D4.getRequiredArg<$flutter_1.Animation<double>>(positional, 1, 'animation', 'buildPage');
         final secondaryAnimation = D4.getRequiredArg<$flutter_1.Animation<double>>(positional, 2, 'secondaryAnimation', 'buildPage');
         return t.buildPage(context, animation, secondaryAnimation);
@@ -13551,10 +13470,10 @@ BridgedClass _createCupertinoModalPopupRouteBridge() {
       'buildTransitions': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_37.CupertinoModalPopupRoute>(target, 'CupertinoModalPopupRoute');
         D4.requireMinArgs(positional, 4, 'buildTransitions');
-        final context = D4.getRequiredArg<$flutter_123.BuildContext>(positional, 0, 'context', 'buildTransitions');
+        final context = D4.getRequiredArg<$flutter_122.BuildContext>(positional, 0, 'context', 'buildTransitions');
         final animation = D4.getRequiredArg<$flutter_1.Animation<double>>(positional, 1, 'animation', 'buildTransitions');
         final secondaryAnimation = D4.getRequiredArg<$flutter_1.Animation<double>>(positional, 2, 'secondaryAnimation', 'buildTransitions');
-        final child = D4.getRequiredArg<$flutter_123.Widget>(positional, 3, 'child', 'buildTransitions');
+        final child = D4.getRequiredArg<$flutter_122.Widget>(positional, 3, 'child', 'buildTransitions');
         return t.buildTransitions(context, animation, secondaryAnimation, child);
       },
       'addScopedWillPopCallback': (visitor, target, positional, named, typeArgs) {
@@ -13580,14 +13499,14 @@ BridgedClass _createCupertinoModalPopupRouteBridge() {
       'registerPopEntry': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_37.CupertinoModalPopupRoute>(target, 'CupertinoModalPopupRoute');
         D4.requireMinArgs(positional, 1, 'registerPopEntry');
-        final popEntry = D4.getRequiredArg<$flutter_146.PopEntry<Object?>>(positional, 0, 'popEntry', 'registerPopEntry');
+        final popEntry = D4.getRequiredArg<$flutter_145.PopEntry<Object?>>(positional, 0, 'popEntry', 'registerPopEntry');
         t.registerPopEntry(popEntry);
         return null;
       },
       'unregisterPopEntry': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_37.CupertinoModalPopupRoute>(target, 'CupertinoModalPopupRoute');
         D4.requireMinArgs(positional, 1, 'unregisterPopEntry');
-        final popEntry = D4.getRequiredArg<$flutter_146.PopEntry<Object?>>(positional, 0, 'popEntry', 'unregisterPopEntry');
+        final popEntry = D4.getRequiredArg<$flutter_145.PopEntry<Object?>>(positional, 0, 'popEntry', 'unregisterPopEntry');
         t.unregisterPopEntry(popEntry);
         return null;
       },
@@ -13598,14 +13517,14 @@ BridgedClass _createCupertinoModalPopupRouteBridge() {
       'addLocalHistoryEntry': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_37.CupertinoModalPopupRoute>(target, 'CupertinoModalPopupRoute');
         D4.requireMinArgs(positional, 1, 'addLocalHistoryEntry');
-        final entry = D4.getRequiredArg<$flutter_146.LocalHistoryEntry>(positional, 0, 'entry', 'addLocalHistoryEntry');
+        final entry = D4.getRequiredArg<$flutter_145.LocalHistoryEntry>(positional, 0, 'entry', 'addLocalHistoryEntry');
         t.addLocalHistoryEntry(entry);
         return null;
       },
       'removeLocalHistoryEntry': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_37.CupertinoModalPopupRoute>(target, 'CupertinoModalPopupRoute');
         D4.requireMinArgs(positional, 1, 'removeLocalHistoryEntry');
-        final entry = D4.getRequiredArg<$flutter_146.LocalHistoryEntry>(positional, 0, 'entry', 'removeLocalHistoryEntry');
+        final entry = D4.getRequiredArg<$flutter_145.LocalHistoryEntry>(positional, 0, 'entry', 'removeLocalHistoryEntry');
         t.removeLocalHistoryEntry(entry);
         return null;
       },
@@ -13723,16 +13642,16 @@ BridgedClass _createCupertinoDialogRouteBridge() {
           throw ArgumentError('CupertinoDialogRoute: Missing required named argument "builder"');
         }
         final builderRaw = named['builder'];
-        final context = D4.getRequiredNamedArg<$flutter_123.BuildContext>(named, 'context', 'CupertinoDialogRoute');
+        final context = D4.getRequiredNamedArg<$flutter_122.BuildContext>(named, 'context', 'CupertinoDialogRoute');
         final barrierDismissible = D4.getNamedArgWithDefault<bool>(named, 'barrierDismissible', true);
         final barrierColor = D4.getOptionalNamedArg<Color?>(named, 'barrierColor');
         final barrierLabel = D4.getOptionalNamedArg<String?>(named, 'barrierLabel');
         final transitionDuration = D4.getNamedArgWithDefault<Duration>(named, 'transitionDuration', const Duration(milliseconds: 250));
         final transitionBuilderRaw = named['transitionBuilder'];
-        final settings = D4.getOptionalNamedArg<$flutter_134.RouteSettings?>(named, 'settings');
+        final settings = D4.getOptionalNamedArg<$flutter_133.RouteSettings?>(named, 'settings');
         final requestFocus = D4.getOptionalNamedArg<bool?>(named, 'requestFocus');
         final anchorPoint = D4.getOptionalNamedArg<Offset?>(named, 'anchorPoint');
-        return $flutter_37.CupertinoDialogRoute(builder: (($flutter_123.BuildContext p0) { return D4.extractBridgedArg<$flutter_123.Widget>(D4.callInterpreterCallback(visitor!, builderRaw, [p0]), 'callback', visitor) as $flutter_123.Widget; }) as $flutter_123.Widget Function($flutter_123.BuildContext), context: context, barrierDismissible: barrierDismissible, barrierColor: barrierColor, barrierLabel: barrierLabel, transitionDuration: transitionDuration, transitionBuilder: transitionBuilderRaw == null ? null : (($flutter_123.BuildContext p0, $flutter_1.Animation<double> p1, $flutter_1.Animation<double> p2, $flutter_123.Widget p3) { return D4.extractBridgedArg<$flutter_123.Widget>(D4.callInterpreterCallback(visitor!, transitionBuilderRaw, [p0, p1, p2, p3]), 'callback', visitor) as $flutter_123.Widget; }) as $flutter_123.Widget Function($flutter_123.BuildContext, $flutter_1.Animation<double>, $flutter_1.Animation<double>, $flutter_123.Widget), settings: settings, requestFocus: requestFocus, anchorPoint: anchorPoint);
+        return $flutter_37.CupertinoDialogRoute(builder: (($flutter_122.BuildContext p0) { return D4.extractBridgedArg<$flutter_122.Widget>(D4.callInterpreterCallback(visitor!, builderRaw, [p0]), 'callback', visitor) as $flutter_122.Widget; }) as $flutter_122.Widget Function($flutter_122.BuildContext), context: context, barrierDismissible: barrierDismissible, barrierColor: barrierColor, barrierLabel: barrierLabel, transitionDuration: transitionDuration, transitionBuilder: transitionBuilderRaw == null ? null : (($flutter_122.BuildContext p0, $flutter_1.Animation<double> p1, $flutter_1.Animation<double> p2, $flutter_122.Widget p3) { return D4.extractBridgedArg<$flutter_122.Widget>(D4.callInterpreterCallback(visitor!, transitionBuilderRaw, [p0, p1, p2, p3]), 'callback', visitor) as $flutter_122.Widget; }) as $flutter_122.Widget Function($flutter_122.BuildContext, $flutter_1.Animation<double>, $flutter_1.Animation<double>, $flutter_122.Widget), settings: settings, requestFocus: requestFocus, anchorPoint: anchorPoint);
       },
     },
     getters: {
@@ -13791,7 +13710,7 @@ BridgedClass _createCupertinoDialogRouteBridge() {
         D4.validateTarget<$flutter_37.CupertinoDialogRoute>(target, 'CupertinoDialogRoute').offstage = D4.extractBridgedArg<bool>(value, 'offstage'),
       'transitionBuilder': (visitor, target, value) {
         final transitionBuilderRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'transitionBuilder');
-        D4.validateTarget<$flutter_37.CupertinoDialogRoute>(target, 'CupertinoDialogRoute').transitionBuilder = transitionBuilderRaw == null ? null : (($flutter_123.BuildContext p0, $flutter_1.Animation<double> p1, $flutter_1.Animation<double> p2, $flutter_123.Widget p3) { return D4.extractBridgedArg<$flutter_123.Widget>(D4.callInterpreterCallback(visitor!, transitionBuilderRaw, [p0, p1, p2, p3]), 'callback', visitor) as $flutter_123.Widget; }) as $flutter_123.Widget Function($flutter_123.BuildContext, $flutter_1.Animation<double>, $flutter_1.Animation<double>, $flutter_123.Widget);
+        D4.validateTarget<$flutter_37.CupertinoDialogRoute>(target, 'CupertinoDialogRoute').transitionBuilder = transitionBuilderRaw == null ? null : (($flutter_122.BuildContext p0, $flutter_1.Animation<double> p1, $flutter_1.Animation<double> p2, $flutter_122.Widget p3) { return D4.extractBridgedArg<$flutter_122.Widget>(D4.callInterpreterCallback(visitor!, transitionBuilderRaw, [p0, p1, p2, p3]), 'callback', visitor) as $flutter_122.Widget; }) as $flutter_122.Widget Function($flutter_122.BuildContext, $flutter_1.Animation<double>, $flutter_1.Animation<double>, $flutter_122.Widget);
       },
     },
     methods: {
@@ -13812,7 +13731,7 @@ BridgedClass _createCupertinoDialogRouteBridge() {
       'didReplace': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_37.CupertinoDialogRoute>(target, 'CupertinoDialogRoute');
         D4.requireMinArgs(positional, 1, 'didReplace');
-        final oldRoute = D4.getRequiredArg<$flutter_134.Route?>(positional, 0, 'oldRoute', 'didReplace');
+        final oldRoute = D4.getRequiredArg<$flutter_133.Route?>(positional, 0, 'oldRoute', 'didReplace');
         t.didReplace(oldRoute);
         return null;
       },
@@ -13851,21 +13770,21 @@ BridgedClass _createCupertinoDialogRouteBridge() {
       'didPopNext': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_37.CupertinoDialogRoute>(target, 'CupertinoDialogRoute');
         D4.requireMinArgs(positional, 1, 'didPopNext');
-        final nextRoute = D4.getRequiredArg<$flutter_134.Route>(positional, 0, 'nextRoute', 'didPopNext');
+        final nextRoute = D4.getRequiredArg<$flutter_133.Route>(positional, 0, 'nextRoute', 'didPopNext');
         t.didPopNext(nextRoute);
         return null;
       },
       'didChangeNext': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_37.CupertinoDialogRoute>(target, 'CupertinoDialogRoute');
         D4.requireMinArgs(positional, 1, 'didChangeNext');
-        final nextRoute = D4.getRequiredArg<$flutter_134.Route?>(positional, 0, 'nextRoute', 'didChangeNext');
+        final nextRoute = D4.getRequiredArg<$flutter_133.Route?>(positional, 0, 'nextRoute', 'didChangeNext');
         t.didChangeNext(nextRoute);
         return null;
       },
       'didChangePrevious': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_37.CupertinoDialogRoute>(target, 'CupertinoDialogRoute');
         D4.requireMinArgs(positional, 1, 'didChangePrevious');
-        final previousRoute = D4.getRequiredArg<$flutter_134.Route?>(positional, 0, 'previousRoute', 'didChangePrevious');
+        final previousRoute = D4.getRequiredArg<$flutter_133.Route?>(positional, 0, 'previousRoute', 'didChangePrevious');
         t.didChangePrevious(previousRoute);
         return null;
       },
@@ -13908,13 +13827,13 @@ BridgedClass _createCupertinoDialogRouteBridge() {
       'canTransitionTo': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_37.CupertinoDialogRoute>(target, 'CupertinoDialogRoute');
         D4.requireMinArgs(positional, 1, 'canTransitionTo');
-        final nextRoute = D4.getRequiredArg<$flutter_146.TransitionRoute>(positional, 0, 'nextRoute', 'canTransitionTo');
+        final nextRoute = D4.getRequiredArg<$flutter_145.TransitionRoute>(positional, 0, 'nextRoute', 'canTransitionTo');
         return t.canTransitionTo(nextRoute);
       },
       'canTransitionFrom': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_37.CupertinoDialogRoute>(target, 'CupertinoDialogRoute');
         D4.requireMinArgs(positional, 1, 'canTransitionFrom');
-        final previousRoute = D4.getRequiredArg<$flutter_146.TransitionRoute>(positional, 0, 'previousRoute', 'canTransitionFrom');
+        final previousRoute = D4.getRequiredArg<$flutter_145.TransitionRoute>(positional, 0, 'previousRoute', 'canTransitionFrom');
         return t.canTransitionFrom(previousRoute);
       },
       'handleStartBackGesture': (visitor, target, positional, named, typeArgs) {
@@ -13956,7 +13875,7 @@ BridgedClass _createCupertinoDialogRouteBridge() {
       'buildPage': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_37.CupertinoDialogRoute>(target, 'CupertinoDialogRoute');
         D4.requireMinArgs(positional, 3, 'buildPage');
-        final context = D4.getRequiredArg<$flutter_123.BuildContext>(positional, 0, 'context', 'buildPage');
+        final context = D4.getRequiredArg<$flutter_122.BuildContext>(positional, 0, 'context', 'buildPage');
         final animation = D4.getRequiredArg<$flutter_1.Animation<double>>(positional, 1, 'animation', 'buildPage');
         final secondaryAnimation = D4.getRequiredArg<$flutter_1.Animation<double>>(positional, 2, 'secondaryAnimation', 'buildPage');
         return t.buildPage(context, animation, secondaryAnimation);
@@ -13964,10 +13883,10 @@ BridgedClass _createCupertinoDialogRouteBridge() {
       'buildTransitions': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_37.CupertinoDialogRoute>(target, 'CupertinoDialogRoute');
         D4.requireMinArgs(positional, 4, 'buildTransitions');
-        final context = D4.getRequiredArg<$flutter_123.BuildContext>(positional, 0, 'context', 'buildTransitions');
+        final context = D4.getRequiredArg<$flutter_122.BuildContext>(positional, 0, 'context', 'buildTransitions');
         final animation = D4.getRequiredArg<$flutter_1.Animation<double>>(positional, 1, 'animation', 'buildTransitions');
         final secondaryAnimation = D4.getRequiredArg<$flutter_1.Animation<double>>(positional, 2, 'secondaryAnimation', 'buildTransitions');
-        final child = D4.getRequiredArg<$flutter_123.Widget>(positional, 3, 'child', 'buildTransitions');
+        final child = D4.getRequiredArg<$flutter_122.Widget>(positional, 3, 'child', 'buildTransitions');
         return t.buildTransitions(context, animation, secondaryAnimation, child);
       },
       'addScopedWillPopCallback': (visitor, target, positional, named, typeArgs) {
@@ -13993,14 +13912,14 @@ BridgedClass _createCupertinoDialogRouteBridge() {
       'registerPopEntry': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_37.CupertinoDialogRoute>(target, 'CupertinoDialogRoute');
         D4.requireMinArgs(positional, 1, 'registerPopEntry');
-        final popEntry = D4.getRequiredArg<$flutter_146.PopEntry<Object?>>(positional, 0, 'popEntry', 'registerPopEntry');
+        final popEntry = D4.getRequiredArg<$flutter_145.PopEntry<Object?>>(positional, 0, 'popEntry', 'registerPopEntry');
         t.registerPopEntry(popEntry);
         return null;
       },
       'unregisterPopEntry': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_37.CupertinoDialogRoute>(target, 'CupertinoDialogRoute');
         D4.requireMinArgs(positional, 1, 'unregisterPopEntry');
-        final popEntry = D4.getRequiredArg<$flutter_146.PopEntry<Object?>>(positional, 0, 'popEntry', 'unregisterPopEntry');
+        final popEntry = D4.getRequiredArg<$flutter_145.PopEntry<Object?>>(positional, 0, 'popEntry', 'unregisterPopEntry');
         t.unregisterPopEntry(popEntry);
         return null;
       },
@@ -14011,14 +13930,14 @@ BridgedClass _createCupertinoDialogRouteBridge() {
       'addLocalHistoryEntry': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_37.CupertinoDialogRoute>(target, 'CupertinoDialogRoute');
         D4.requireMinArgs(positional, 1, 'addLocalHistoryEntry');
-        final entry = D4.getRequiredArg<$flutter_146.LocalHistoryEntry>(positional, 0, 'entry', 'addLocalHistoryEntry');
+        final entry = D4.getRequiredArg<$flutter_145.LocalHistoryEntry>(positional, 0, 'entry', 'addLocalHistoryEntry');
         t.addLocalHistoryEntry(entry);
         return null;
       },
       'removeLocalHistoryEntry': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_37.CupertinoDialogRoute>(target, 'CupertinoDialogRoute');
         D4.requireMinArgs(positional, 1, 'removeLocalHistoryEntry');
-        final entry = D4.getRequiredArg<$flutter_146.LocalHistoryEntry>(positional, 0, 'entry', 'removeLocalHistoryEntry');
+        final entry = D4.getRequiredArg<$flutter_145.LocalHistoryEntry>(positional, 0, 'entry', 'removeLocalHistoryEntry');
         t.removeLocalHistoryEntry(entry);
         return null;
       },
@@ -14145,11 +14064,11 @@ BridgedClass _createCupertinoPageTransitionsBuilderBridge() {
       'buildTransitions': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_37.CupertinoPageTransitionsBuilder>(target, 'CupertinoPageTransitionsBuilder');
         D4.requireMinArgs(positional, 5, 'buildTransitions');
-        final route = D4.getRequiredArg<$flutter_138.PageRoute<dynamic>>(positional, 0, 'route', 'buildTransitions');
-        final context = D4.getRequiredArg<$flutter_123.BuildContext>(positional, 1, 'context', 'buildTransitions');
+        final route = D4.getRequiredArg<$flutter_137.PageRoute<dynamic>>(positional, 0, 'route', 'buildTransitions');
+        final context = D4.getRequiredArg<$flutter_122.BuildContext>(positional, 1, 'context', 'buildTransitions');
         final animation = D4.getRequiredArg<$flutter_1.Animation<double>>(positional, 2, 'animation', 'buildTransitions');
         final secondaryAnimation = D4.getRequiredArg<$flutter_1.Animation<double>>(positional, 3, 'secondaryAnimation', 'buildTransitions');
-        final child = D4.getRequiredArg<$flutter_123.Widget>(positional, 4, 'child', 'buildTransitions');
+        final child = D4.getRequiredArg<$flutter_122.Widget>(positional, 4, 'child', 'buildTransitions');
         return t.buildTransitions(route, context, animation, secondaryAnimation, child);
       },
     },
@@ -14254,7 +14173,7 @@ BridgedClass _createCupertinoRouteTransitionMixinBridge() {
       'didReplace': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_37.CupertinoRouteTransitionMixin>(target, 'CupertinoRouteTransitionMixin');
         D4.requireMinArgs(positional, 1, 'didReplace');
-        final oldRoute = D4.getRequiredArg<$flutter_134.Route?>(positional, 0, 'oldRoute', 'didReplace');
+        final oldRoute = D4.getRequiredArg<$flutter_133.Route?>(positional, 0, 'oldRoute', 'didReplace');
         t.didReplace(oldRoute);
         return null;
       },
@@ -14293,21 +14212,21 @@ BridgedClass _createCupertinoRouteTransitionMixinBridge() {
       'didPopNext': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_37.CupertinoRouteTransitionMixin>(target, 'CupertinoRouteTransitionMixin');
         D4.requireMinArgs(positional, 1, 'didPopNext');
-        final nextRoute = D4.getRequiredArg<$flutter_134.Route>(positional, 0, 'nextRoute', 'didPopNext');
+        final nextRoute = D4.getRequiredArg<$flutter_133.Route>(positional, 0, 'nextRoute', 'didPopNext');
         t.didPopNext(nextRoute);
         return null;
       },
       'didChangeNext': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_37.CupertinoRouteTransitionMixin>(target, 'CupertinoRouteTransitionMixin');
         D4.requireMinArgs(positional, 1, 'didChangeNext');
-        final nextRoute = D4.getRequiredArg<$flutter_134.Route?>(positional, 0, 'nextRoute', 'didChangeNext');
+        final nextRoute = D4.getRequiredArg<$flutter_133.Route?>(positional, 0, 'nextRoute', 'didChangeNext');
         t.didChangeNext(nextRoute);
         return null;
       },
       'didChangePrevious': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_37.CupertinoRouteTransitionMixin>(target, 'CupertinoRouteTransitionMixin');
         D4.requireMinArgs(positional, 1, 'didChangePrevious');
-        final previousRoute = D4.getRequiredArg<$flutter_134.Route?>(positional, 0, 'previousRoute', 'didChangePrevious');
+        final previousRoute = D4.getRequiredArg<$flutter_133.Route?>(positional, 0, 'previousRoute', 'didChangePrevious');
         t.didChangePrevious(previousRoute);
         return null;
       },
@@ -14350,13 +14269,13 @@ BridgedClass _createCupertinoRouteTransitionMixinBridge() {
       'canTransitionTo': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_37.CupertinoRouteTransitionMixin>(target, 'CupertinoRouteTransitionMixin');
         D4.requireMinArgs(positional, 1, 'canTransitionTo');
-        final nextRoute = D4.getRequiredArg<$flutter_146.TransitionRoute>(positional, 0, 'nextRoute', 'canTransitionTo');
+        final nextRoute = D4.getRequiredArg<$flutter_145.TransitionRoute>(positional, 0, 'nextRoute', 'canTransitionTo');
         return t.canTransitionTo(nextRoute);
       },
       'canTransitionFrom': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_37.CupertinoRouteTransitionMixin>(target, 'CupertinoRouteTransitionMixin');
         D4.requireMinArgs(positional, 1, 'canTransitionFrom');
-        final previousRoute = D4.getRequiredArg<$flutter_146.TransitionRoute>(positional, 0, 'previousRoute', 'canTransitionFrom');
+        final previousRoute = D4.getRequiredArg<$flutter_145.TransitionRoute>(positional, 0, 'previousRoute', 'canTransitionFrom');
         return t.canTransitionFrom(previousRoute);
       },
       'handleStartBackGesture': (visitor, target, positional, named, typeArgs) {
@@ -14398,7 +14317,7 @@ BridgedClass _createCupertinoRouteTransitionMixinBridge() {
       'buildPage': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_37.CupertinoRouteTransitionMixin>(target, 'CupertinoRouteTransitionMixin');
         D4.requireMinArgs(positional, 3, 'buildPage');
-        final context = D4.getRequiredArg<$flutter_123.BuildContext>(positional, 0, 'context', 'buildPage');
+        final context = D4.getRequiredArg<$flutter_122.BuildContext>(positional, 0, 'context', 'buildPage');
         final animation = D4.getRequiredArg<$flutter_1.Animation<double>>(positional, 1, 'animation', 'buildPage');
         final secondaryAnimation = D4.getRequiredArg<$flutter_1.Animation<double>>(positional, 2, 'secondaryAnimation', 'buildPage');
         return t.buildPage(context, animation, secondaryAnimation);
@@ -14406,10 +14325,10 @@ BridgedClass _createCupertinoRouteTransitionMixinBridge() {
       'buildTransitions': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_37.CupertinoRouteTransitionMixin>(target, 'CupertinoRouteTransitionMixin');
         D4.requireMinArgs(positional, 4, 'buildTransitions');
-        final context = D4.getRequiredArg<$flutter_123.BuildContext>(positional, 0, 'context', 'buildTransitions');
+        final context = D4.getRequiredArg<$flutter_122.BuildContext>(positional, 0, 'context', 'buildTransitions');
         final animation = D4.getRequiredArg<$flutter_1.Animation<double>>(positional, 1, 'animation', 'buildTransitions');
         final secondaryAnimation = D4.getRequiredArg<$flutter_1.Animation<double>>(positional, 2, 'secondaryAnimation', 'buildTransitions');
-        final child = D4.getRequiredArg<$flutter_123.Widget>(positional, 3, 'child', 'buildTransitions');
+        final child = D4.getRequiredArg<$flutter_122.Widget>(positional, 3, 'child', 'buildTransitions');
         return t.buildTransitions(context, animation, secondaryAnimation, child);
       },
       'addScopedWillPopCallback': (visitor, target, positional, named, typeArgs) {
@@ -14435,14 +14354,14 @@ BridgedClass _createCupertinoRouteTransitionMixinBridge() {
       'registerPopEntry': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_37.CupertinoRouteTransitionMixin>(target, 'CupertinoRouteTransitionMixin');
         D4.requireMinArgs(positional, 1, 'registerPopEntry');
-        final popEntry = D4.getRequiredArg<$flutter_146.PopEntry<Object?>>(positional, 0, 'popEntry', 'registerPopEntry');
+        final popEntry = D4.getRequiredArg<$flutter_145.PopEntry<Object?>>(positional, 0, 'popEntry', 'registerPopEntry');
         t.registerPopEntry(popEntry);
         return null;
       },
       'unregisterPopEntry': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_37.CupertinoRouteTransitionMixin>(target, 'CupertinoRouteTransitionMixin');
         D4.requireMinArgs(positional, 1, 'unregisterPopEntry');
-        final popEntry = D4.getRequiredArg<$flutter_146.PopEntry<Object?>>(positional, 0, 'popEntry', 'unregisterPopEntry');
+        final popEntry = D4.getRequiredArg<$flutter_145.PopEntry<Object?>>(positional, 0, 'popEntry', 'unregisterPopEntry');
         t.unregisterPopEntry(popEntry);
         return null;
       },
@@ -14453,21 +14372,21 @@ BridgedClass _createCupertinoRouteTransitionMixinBridge() {
       'addLocalHistoryEntry': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_37.CupertinoRouteTransitionMixin>(target, 'CupertinoRouteTransitionMixin');
         D4.requireMinArgs(positional, 1, 'addLocalHistoryEntry');
-        final entry = D4.getRequiredArg<$flutter_146.LocalHistoryEntry>(positional, 0, 'entry', 'addLocalHistoryEntry');
+        final entry = D4.getRequiredArg<$flutter_145.LocalHistoryEntry>(positional, 0, 'entry', 'addLocalHistoryEntry');
         t.addLocalHistoryEntry(entry);
         return null;
       },
       'removeLocalHistoryEntry': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_37.CupertinoRouteTransitionMixin>(target, 'CupertinoRouteTransitionMixin');
         D4.requireMinArgs(positional, 1, 'removeLocalHistoryEntry');
-        final entry = D4.getRequiredArg<$flutter_146.LocalHistoryEntry>(positional, 0, 'entry', 'removeLocalHistoryEntry');
+        final entry = D4.getRequiredArg<$flutter_145.LocalHistoryEntry>(positional, 0, 'entry', 'removeLocalHistoryEntry');
         t.removeLocalHistoryEntry(entry);
         return null;
       },
       'buildContent': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_37.CupertinoRouteTransitionMixin>(target, 'CupertinoRouteTransitionMixin');
         D4.requireMinArgs(positional, 1, 'buildContent');
-        final context = D4.getRequiredArg<$flutter_123.BuildContext>(positional, 0, 'context', 'buildContent');
+        final context = D4.getRequiredArg<$flutter_122.BuildContext>(positional, 0, 'context', 'buildContent');
         return t.buildContent(context);
       },
     },
@@ -14477,11 +14396,11 @@ BridgedClass _createCupertinoRouteTransitionMixinBridge() {
     staticMethods: {
       'buildPageTransitions': (visitor, positional, named, typeArgs) {
         D4.requireMinArgs(positional, 5, 'buildPageTransitions');
-        final route = D4.getRequiredArg<$flutter_138.PageRoute<dynamic>>(positional, 0, 'route', 'buildPageTransitions');
-        final context = D4.getRequiredArg<$flutter_123.BuildContext>(positional, 1, 'context', 'buildPageTransitions');
+        final route = D4.getRequiredArg<$flutter_137.PageRoute<dynamic>>(positional, 0, 'route', 'buildPageTransitions');
+        final context = D4.getRequiredArg<$flutter_122.BuildContext>(positional, 1, 'context', 'buildPageTransitions');
         final animation = D4.getRequiredArg<$flutter_1.Animation<double>>(positional, 2, 'animation', 'buildPageTransitions');
         final secondaryAnimation = D4.getRequiredArg<$flutter_1.Animation<double>>(positional, 3, 'secondaryAnimation', 'buildPageTransitions');
-        final child = D4.getRequiredArg<$flutter_123.Widget>(positional, 4, 'child', 'buildPageTransitions');
+        final child = D4.getRequiredArg<$flutter_122.Widget>(positional, 4, 'child', 'buildPageTransitions');
         return $flutter_37.CupertinoRouteTransitionMixin.buildPageTransitions(route, context, animation, secondaryAnimation, child);
       },
     },
@@ -14599,178 +14518,178 @@ BridgedClass _createCupertinoScrollbarBridge() {
     constructors: {
       '': (visitor, positional, named) {
         final key = D4.getOptionalNamedArg<$flutter_59.Key?>(named, 'key');
-        final child = D4.getRequiredNamedArg<$flutter_123.Widget>(named, 'child', 'CupertinoScrollbar');
-        final controller = D4.getOptionalNamedArg<$flutter_148.ScrollController?>(named, 'controller');
+        final child = D4.getRequiredNamedArg<$flutter_122.Widget>(named, 'child', 'CupertinoScrollbar');
+        final controller = D4.getOptionalNamedArg<$flutter_147.ScrollController?>(named, 'controller');
         final thumbVisibility = D4.getOptionalNamedArg<bool?>(named, 'thumbVisibility');
         final notificationPredicateRaw = named['notificationPredicate'];
-        final scrollbarOrientation = D4.getOptionalNamedArg<$flutter_155.ScrollbarOrientation?>(named, 'scrollbarOrientation');
+        final scrollbarOrientation = D4.getOptionalNamedArg<$flutter_154.ScrollbarOrientation?>(named, 'scrollbarOrientation');
         if (!named.containsKey('thickness') && !named.containsKey('thicknessWhileDragging') && !named.containsKey('radius') && !named.containsKey('radiusWhileDragging') && !named.containsKey('mainAxisMargin')) {
-          return $flutter_38.CupertinoScrollbar(key: key, child: child, controller: controller, thumbVisibility: thumbVisibility, notificationPredicate: notificationPredicateRaw == null ? null : (($flutter_149.ScrollNotification p0) { return D4.callInterpreterCallback(visitor!, notificationPredicateRaw, [p0]) as bool; }) as bool Function($flutter_149.ScrollNotification), scrollbarOrientation: scrollbarOrientation);
+          return $flutter_38.CupertinoScrollbar(key: key, child: child, controller: controller, thumbVisibility: thumbVisibility, notificationPredicate: notificationPredicateRaw == null ? null : (($flutter_148.ScrollNotification p0) { return D4.callInterpreterCallback(visitor!, notificationPredicateRaw, [p0]) as bool; }) as bool Function($flutter_148.ScrollNotification), scrollbarOrientation: scrollbarOrientation);
         }
         if (named.containsKey('thickness') && !named.containsKey('thicknessWhileDragging') && !named.containsKey('radius') && !named.containsKey('radiusWhileDragging') && !named.containsKey('mainAxisMargin')) {
           final thickness = D4.getRequiredNamedArg<double>(named, 'thickness', 'CupertinoScrollbar');
-          return $flutter_38.CupertinoScrollbar(key: key, child: child, controller: controller, thumbVisibility: thumbVisibility, notificationPredicate: notificationPredicateRaw == null ? null : (($flutter_149.ScrollNotification p0) { return D4.callInterpreterCallback(visitor!, notificationPredicateRaw, [p0]) as bool; }) as bool Function($flutter_149.ScrollNotification), scrollbarOrientation: scrollbarOrientation, thickness: thickness);
+          return $flutter_38.CupertinoScrollbar(key: key, child: child, controller: controller, thumbVisibility: thumbVisibility, notificationPredicate: notificationPredicateRaw == null ? null : (($flutter_148.ScrollNotification p0) { return D4.callInterpreterCallback(visitor!, notificationPredicateRaw, [p0]) as bool; }) as bool Function($flutter_148.ScrollNotification), scrollbarOrientation: scrollbarOrientation, thickness: thickness);
         }
         if (!named.containsKey('thickness') && named.containsKey('thicknessWhileDragging') && !named.containsKey('radius') && !named.containsKey('radiusWhileDragging') && !named.containsKey('mainAxisMargin')) {
           final thicknessWhileDragging = D4.getRequiredNamedArg<double>(named, 'thicknessWhileDragging', 'CupertinoScrollbar');
-          return $flutter_38.CupertinoScrollbar(key: key, child: child, controller: controller, thumbVisibility: thumbVisibility, notificationPredicate: notificationPredicateRaw == null ? null : (($flutter_149.ScrollNotification p0) { return D4.callInterpreterCallback(visitor!, notificationPredicateRaw, [p0]) as bool; }) as bool Function($flutter_149.ScrollNotification), scrollbarOrientation: scrollbarOrientation, thicknessWhileDragging: thicknessWhileDragging);
+          return $flutter_38.CupertinoScrollbar(key: key, child: child, controller: controller, thumbVisibility: thumbVisibility, notificationPredicate: notificationPredicateRaw == null ? null : (($flutter_148.ScrollNotification p0) { return D4.callInterpreterCallback(visitor!, notificationPredicateRaw, [p0]) as bool; }) as bool Function($flutter_148.ScrollNotification), scrollbarOrientation: scrollbarOrientation, thicknessWhileDragging: thicknessWhileDragging);
         }
         if (named.containsKey('thickness') && named.containsKey('thicknessWhileDragging') && !named.containsKey('radius') && !named.containsKey('radiusWhileDragging') && !named.containsKey('mainAxisMargin')) {
           final thickness = D4.getRequiredNamedArg<double>(named, 'thickness', 'CupertinoScrollbar');
           final thicknessWhileDragging = D4.getRequiredNamedArg<double>(named, 'thicknessWhileDragging', 'CupertinoScrollbar');
-          return $flutter_38.CupertinoScrollbar(key: key, child: child, controller: controller, thumbVisibility: thumbVisibility, notificationPredicate: notificationPredicateRaw == null ? null : (($flutter_149.ScrollNotification p0) { return D4.callInterpreterCallback(visitor!, notificationPredicateRaw, [p0]) as bool; }) as bool Function($flutter_149.ScrollNotification), scrollbarOrientation: scrollbarOrientation, thickness: thickness, thicknessWhileDragging: thicknessWhileDragging);
+          return $flutter_38.CupertinoScrollbar(key: key, child: child, controller: controller, thumbVisibility: thumbVisibility, notificationPredicate: notificationPredicateRaw == null ? null : (($flutter_148.ScrollNotification p0) { return D4.callInterpreterCallback(visitor!, notificationPredicateRaw, [p0]) as bool; }) as bool Function($flutter_148.ScrollNotification), scrollbarOrientation: scrollbarOrientation, thickness: thickness, thicknessWhileDragging: thicknessWhileDragging);
         }
         if (!named.containsKey('thickness') && !named.containsKey('thicknessWhileDragging') && named.containsKey('radius') && !named.containsKey('radiusWhileDragging') && !named.containsKey('mainAxisMargin')) {
           final radius = D4.getRequiredNamedArg<Radius>(named, 'radius', 'CupertinoScrollbar');
-          return $flutter_38.CupertinoScrollbar(key: key, child: child, controller: controller, thumbVisibility: thumbVisibility, notificationPredicate: notificationPredicateRaw == null ? null : (($flutter_149.ScrollNotification p0) { return D4.callInterpreterCallback(visitor!, notificationPredicateRaw, [p0]) as bool; }) as bool Function($flutter_149.ScrollNotification), scrollbarOrientation: scrollbarOrientation, radius: radius);
+          return $flutter_38.CupertinoScrollbar(key: key, child: child, controller: controller, thumbVisibility: thumbVisibility, notificationPredicate: notificationPredicateRaw == null ? null : (($flutter_148.ScrollNotification p0) { return D4.callInterpreterCallback(visitor!, notificationPredicateRaw, [p0]) as bool; }) as bool Function($flutter_148.ScrollNotification), scrollbarOrientation: scrollbarOrientation, radius: radius);
         }
         if (named.containsKey('thickness') && !named.containsKey('thicknessWhileDragging') && named.containsKey('radius') && !named.containsKey('radiusWhileDragging') && !named.containsKey('mainAxisMargin')) {
           final thickness = D4.getRequiredNamedArg<double>(named, 'thickness', 'CupertinoScrollbar');
           final radius = D4.getRequiredNamedArg<Radius>(named, 'radius', 'CupertinoScrollbar');
-          return $flutter_38.CupertinoScrollbar(key: key, child: child, controller: controller, thumbVisibility: thumbVisibility, notificationPredicate: notificationPredicateRaw == null ? null : (($flutter_149.ScrollNotification p0) { return D4.callInterpreterCallback(visitor!, notificationPredicateRaw, [p0]) as bool; }) as bool Function($flutter_149.ScrollNotification), scrollbarOrientation: scrollbarOrientation, thickness: thickness, radius: radius);
+          return $flutter_38.CupertinoScrollbar(key: key, child: child, controller: controller, thumbVisibility: thumbVisibility, notificationPredicate: notificationPredicateRaw == null ? null : (($flutter_148.ScrollNotification p0) { return D4.callInterpreterCallback(visitor!, notificationPredicateRaw, [p0]) as bool; }) as bool Function($flutter_148.ScrollNotification), scrollbarOrientation: scrollbarOrientation, thickness: thickness, radius: radius);
         }
         if (!named.containsKey('thickness') && named.containsKey('thicknessWhileDragging') && named.containsKey('radius') && !named.containsKey('radiusWhileDragging') && !named.containsKey('mainAxisMargin')) {
           final thicknessWhileDragging = D4.getRequiredNamedArg<double>(named, 'thicknessWhileDragging', 'CupertinoScrollbar');
           final radius = D4.getRequiredNamedArg<Radius>(named, 'radius', 'CupertinoScrollbar');
-          return $flutter_38.CupertinoScrollbar(key: key, child: child, controller: controller, thumbVisibility: thumbVisibility, notificationPredicate: notificationPredicateRaw == null ? null : (($flutter_149.ScrollNotification p0) { return D4.callInterpreterCallback(visitor!, notificationPredicateRaw, [p0]) as bool; }) as bool Function($flutter_149.ScrollNotification), scrollbarOrientation: scrollbarOrientation, thicknessWhileDragging: thicknessWhileDragging, radius: radius);
+          return $flutter_38.CupertinoScrollbar(key: key, child: child, controller: controller, thumbVisibility: thumbVisibility, notificationPredicate: notificationPredicateRaw == null ? null : (($flutter_148.ScrollNotification p0) { return D4.callInterpreterCallback(visitor!, notificationPredicateRaw, [p0]) as bool; }) as bool Function($flutter_148.ScrollNotification), scrollbarOrientation: scrollbarOrientation, thicknessWhileDragging: thicknessWhileDragging, radius: radius);
         }
         if (named.containsKey('thickness') && named.containsKey('thicknessWhileDragging') && named.containsKey('radius') && !named.containsKey('radiusWhileDragging') && !named.containsKey('mainAxisMargin')) {
           final thickness = D4.getRequiredNamedArg<double>(named, 'thickness', 'CupertinoScrollbar');
           final thicknessWhileDragging = D4.getRequiredNamedArg<double>(named, 'thicknessWhileDragging', 'CupertinoScrollbar');
           final radius = D4.getRequiredNamedArg<Radius>(named, 'radius', 'CupertinoScrollbar');
-          return $flutter_38.CupertinoScrollbar(key: key, child: child, controller: controller, thumbVisibility: thumbVisibility, notificationPredicate: notificationPredicateRaw == null ? null : (($flutter_149.ScrollNotification p0) { return D4.callInterpreterCallback(visitor!, notificationPredicateRaw, [p0]) as bool; }) as bool Function($flutter_149.ScrollNotification), scrollbarOrientation: scrollbarOrientation, thickness: thickness, thicknessWhileDragging: thicknessWhileDragging, radius: radius);
+          return $flutter_38.CupertinoScrollbar(key: key, child: child, controller: controller, thumbVisibility: thumbVisibility, notificationPredicate: notificationPredicateRaw == null ? null : (($flutter_148.ScrollNotification p0) { return D4.callInterpreterCallback(visitor!, notificationPredicateRaw, [p0]) as bool; }) as bool Function($flutter_148.ScrollNotification), scrollbarOrientation: scrollbarOrientation, thickness: thickness, thicknessWhileDragging: thicknessWhileDragging, radius: radius);
         }
         if (!named.containsKey('thickness') && !named.containsKey('thicknessWhileDragging') && !named.containsKey('radius') && named.containsKey('radiusWhileDragging') && !named.containsKey('mainAxisMargin')) {
           final radiusWhileDragging = D4.getRequiredNamedArg<Radius>(named, 'radiusWhileDragging', 'CupertinoScrollbar');
-          return $flutter_38.CupertinoScrollbar(key: key, child: child, controller: controller, thumbVisibility: thumbVisibility, notificationPredicate: notificationPredicateRaw == null ? null : (($flutter_149.ScrollNotification p0) { return D4.callInterpreterCallback(visitor!, notificationPredicateRaw, [p0]) as bool; }) as bool Function($flutter_149.ScrollNotification), scrollbarOrientation: scrollbarOrientation, radiusWhileDragging: radiusWhileDragging);
+          return $flutter_38.CupertinoScrollbar(key: key, child: child, controller: controller, thumbVisibility: thumbVisibility, notificationPredicate: notificationPredicateRaw == null ? null : (($flutter_148.ScrollNotification p0) { return D4.callInterpreterCallback(visitor!, notificationPredicateRaw, [p0]) as bool; }) as bool Function($flutter_148.ScrollNotification), scrollbarOrientation: scrollbarOrientation, radiusWhileDragging: radiusWhileDragging);
         }
         if (named.containsKey('thickness') && !named.containsKey('thicknessWhileDragging') && !named.containsKey('radius') && named.containsKey('radiusWhileDragging') && !named.containsKey('mainAxisMargin')) {
           final thickness = D4.getRequiredNamedArg<double>(named, 'thickness', 'CupertinoScrollbar');
           final radiusWhileDragging = D4.getRequiredNamedArg<Radius>(named, 'radiusWhileDragging', 'CupertinoScrollbar');
-          return $flutter_38.CupertinoScrollbar(key: key, child: child, controller: controller, thumbVisibility: thumbVisibility, notificationPredicate: notificationPredicateRaw == null ? null : (($flutter_149.ScrollNotification p0) { return D4.callInterpreterCallback(visitor!, notificationPredicateRaw, [p0]) as bool; }) as bool Function($flutter_149.ScrollNotification), scrollbarOrientation: scrollbarOrientation, thickness: thickness, radiusWhileDragging: radiusWhileDragging);
+          return $flutter_38.CupertinoScrollbar(key: key, child: child, controller: controller, thumbVisibility: thumbVisibility, notificationPredicate: notificationPredicateRaw == null ? null : (($flutter_148.ScrollNotification p0) { return D4.callInterpreterCallback(visitor!, notificationPredicateRaw, [p0]) as bool; }) as bool Function($flutter_148.ScrollNotification), scrollbarOrientation: scrollbarOrientation, thickness: thickness, radiusWhileDragging: radiusWhileDragging);
         }
         if (!named.containsKey('thickness') && named.containsKey('thicknessWhileDragging') && !named.containsKey('radius') && named.containsKey('radiusWhileDragging') && !named.containsKey('mainAxisMargin')) {
           final thicknessWhileDragging = D4.getRequiredNamedArg<double>(named, 'thicknessWhileDragging', 'CupertinoScrollbar');
           final radiusWhileDragging = D4.getRequiredNamedArg<Radius>(named, 'radiusWhileDragging', 'CupertinoScrollbar');
-          return $flutter_38.CupertinoScrollbar(key: key, child: child, controller: controller, thumbVisibility: thumbVisibility, notificationPredicate: notificationPredicateRaw == null ? null : (($flutter_149.ScrollNotification p0) { return D4.callInterpreterCallback(visitor!, notificationPredicateRaw, [p0]) as bool; }) as bool Function($flutter_149.ScrollNotification), scrollbarOrientation: scrollbarOrientation, thicknessWhileDragging: thicknessWhileDragging, radiusWhileDragging: radiusWhileDragging);
+          return $flutter_38.CupertinoScrollbar(key: key, child: child, controller: controller, thumbVisibility: thumbVisibility, notificationPredicate: notificationPredicateRaw == null ? null : (($flutter_148.ScrollNotification p0) { return D4.callInterpreterCallback(visitor!, notificationPredicateRaw, [p0]) as bool; }) as bool Function($flutter_148.ScrollNotification), scrollbarOrientation: scrollbarOrientation, thicknessWhileDragging: thicknessWhileDragging, radiusWhileDragging: radiusWhileDragging);
         }
         if (named.containsKey('thickness') && named.containsKey('thicknessWhileDragging') && !named.containsKey('radius') && named.containsKey('radiusWhileDragging') && !named.containsKey('mainAxisMargin')) {
           final thickness = D4.getRequiredNamedArg<double>(named, 'thickness', 'CupertinoScrollbar');
           final thicknessWhileDragging = D4.getRequiredNamedArg<double>(named, 'thicknessWhileDragging', 'CupertinoScrollbar');
           final radiusWhileDragging = D4.getRequiredNamedArg<Radius>(named, 'radiusWhileDragging', 'CupertinoScrollbar');
-          return $flutter_38.CupertinoScrollbar(key: key, child: child, controller: controller, thumbVisibility: thumbVisibility, notificationPredicate: notificationPredicateRaw == null ? null : (($flutter_149.ScrollNotification p0) { return D4.callInterpreterCallback(visitor!, notificationPredicateRaw, [p0]) as bool; }) as bool Function($flutter_149.ScrollNotification), scrollbarOrientation: scrollbarOrientation, thickness: thickness, thicknessWhileDragging: thicknessWhileDragging, radiusWhileDragging: radiusWhileDragging);
+          return $flutter_38.CupertinoScrollbar(key: key, child: child, controller: controller, thumbVisibility: thumbVisibility, notificationPredicate: notificationPredicateRaw == null ? null : (($flutter_148.ScrollNotification p0) { return D4.callInterpreterCallback(visitor!, notificationPredicateRaw, [p0]) as bool; }) as bool Function($flutter_148.ScrollNotification), scrollbarOrientation: scrollbarOrientation, thickness: thickness, thicknessWhileDragging: thicknessWhileDragging, radiusWhileDragging: radiusWhileDragging);
         }
         if (!named.containsKey('thickness') && !named.containsKey('thicknessWhileDragging') && named.containsKey('radius') && named.containsKey('radiusWhileDragging') && !named.containsKey('mainAxisMargin')) {
           final radius = D4.getRequiredNamedArg<Radius>(named, 'radius', 'CupertinoScrollbar');
           final radiusWhileDragging = D4.getRequiredNamedArg<Radius>(named, 'radiusWhileDragging', 'CupertinoScrollbar');
-          return $flutter_38.CupertinoScrollbar(key: key, child: child, controller: controller, thumbVisibility: thumbVisibility, notificationPredicate: notificationPredicateRaw == null ? null : (($flutter_149.ScrollNotification p0) { return D4.callInterpreterCallback(visitor!, notificationPredicateRaw, [p0]) as bool; }) as bool Function($flutter_149.ScrollNotification), scrollbarOrientation: scrollbarOrientation, radius: radius, radiusWhileDragging: radiusWhileDragging);
+          return $flutter_38.CupertinoScrollbar(key: key, child: child, controller: controller, thumbVisibility: thumbVisibility, notificationPredicate: notificationPredicateRaw == null ? null : (($flutter_148.ScrollNotification p0) { return D4.callInterpreterCallback(visitor!, notificationPredicateRaw, [p0]) as bool; }) as bool Function($flutter_148.ScrollNotification), scrollbarOrientation: scrollbarOrientation, radius: radius, radiusWhileDragging: radiusWhileDragging);
         }
         if (named.containsKey('thickness') && !named.containsKey('thicknessWhileDragging') && named.containsKey('radius') && named.containsKey('radiusWhileDragging') && !named.containsKey('mainAxisMargin')) {
           final thickness = D4.getRequiredNamedArg<double>(named, 'thickness', 'CupertinoScrollbar');
           final radius = D4.getRequiredNamedArg<Radius>(named, 'radius', 'CupertinoScrollbar');
           final radiusWhileDragging = D4.getRequiredNamedArg<Radius>(named, 'radiusWhileDragging', 'CupertinoScrollbar');
-          return $flutter_38.CupertinoScrollbar(key: key, child: child, controller: controller, thumbVisibility: thumbVisibility, notificationPredicate: notificationPredicateRaw == null ? null : (($flutter_149.ScrollNotification p0) { return D4.callInterpreterCallback(visitor!, notificationPredicateRaw, [p0]) as bool; }) as bool Function($flutter_149.ScrollNotification), scrollbarOrientation: scrollbarOrientation, thickness: thickness, radius: radius, radiusWhileDragging: radiusWhileDragging);
+          return $flutter_38.CupertinoScrollbar(key: key, child: child, controller: controller, thumbVisibility: thumbVisibility, notificationPredicate: notificationPredicateRaw == null ? null : (($flutter_148.ScrollNotification p0) { return D4.callInterpreterCallback(visitor!, notificationPredicateRaw, [p0]) as bool; }) as bool Function($flutter_148.ScrollNotification), scrollbarOrientation: scrollbarOrientation, thickness: thickness, radius: radius, radiusWhileDragging: radiusWhileDragging);
         }
         if (!named.containsKey('thickness') && named.containsKey('thicknessWhileDragging') && named.containsKey('radius') && named.containsKey('radiusWhileDragging') && !named.containsKey('mainAxisMargin')) {
           final thicknessWhileDragging = D4.getRequiredNamedArg<double>(named, 'thicknessWhileDragging', 'CupertinoScrollbar');
           final radius = D4.getRequiredNamedArg<Radius>(named, 'radius', 'CupertinoScrollbar');
           final radiusWhileDragging = D4.getRequiredNamedArg<Radius>(named, 'radiusWhileDragging', 'CupertinoScrollbar');
-          return $flutter_38.CupertinoScrollbar(key: key, child: child, controller: controller, thumbVisibility: thumbVisibility, notificationPredicate: notificationPredicateRaw == null ? null : (($flutter_149.ScrollNotification p0) { return D4.callInterpreterCallback(visitor!, notificationPredicateRaw, [p0]) as bool; }) as bool Function($flutter_149.ScrollNotification), scrollbarOrientation: scrollbarOrientation, thicknessWhileDragging: thicknessWhileDragging, radius: radius, radiusWhileDragging: radiusWhileDragging);
+          return $flutter_38.CupertinoScrollbar(key: key, child: child, controller: controller, thumbVisibility: thumbVisibility, notificationPredicate: notificationPredicateRaw == null ? null : (($flutter_148.ScrollNotification p0) { return D4.callInterpreterCallback(visitor!, notificationPredicateRaw, [p0]) as bool; }) as bool Function($flutter_148.ScrollNotification), scrollbarOrientation: scrollbarOrientation, thicknessWhileDragging: thicknessWhileDragging, radius: radius, radiusWhileDragging: radiusWhileDragging);
         }
         if (named.containsKey('thickness') && named.containsKey('thicknessWhileDragging') && named.containsKey('radius') && named.containsKey('radiusWhileDragging') && !named.containsKey('mainAxisMargin')) {
           final thickness = D4.getRequiredNamedArg<double>(named, 'thickness', 'CupertinoScrollbar');
           final thicknessWhileDragging = D4.getRequiredNamedArg<double>(named, 'thicknessWhileDragging', 'CupertinoScrollbar');
           final radius = D4.getRequiredNamedArg<Radius>(named, 'radius', 'CupertinoScrollbar');
           final radiusWhileDragging = D4.getRequiredNamedArg<Radius>(named, 'radiusWhileDragging', 'CupertinoScrollbar');
-          return $flutter_38.CupertinoScrollbar(key: key, child: child, controller: controller, thumbVisibility: thumbVisibility, notificationPredicate: notificationPredicateRaw == null ? null : (($flutter_149.ScrollNotification p0) { return D4.callInterpreterCallback(visitor!, notificationPredicateRaw, [p0]) as bool; }) as bool Function($flutter_149.ScrollNotification), scrollbarOrientation: scrollbarOrientation, thickness: thickness, thicknessWhileDragging: thicknessWhileDragging, radius: radius, radiusWhileDragging: radiusWhileDragging);
+          return $flutter_38.CupertinoScrollbar(key: key, child: child, controller: controller, thumbVisibility: thumbVisibility, notificationPredicate: notificationPredicateRaw == null ? null : (($flutter_148.ScrollNotification p0) { return D4.callInterpreterCallback(visitor!, notificationPredicateRaw, [p0]) as bool; }) as bool Function($flutter_148.ScrollNotification), scrollbarOrientation: scrollbarOrientation, thickness: thickness, thicknessWhileDragging: thicknessWhileDragging, radius: radius, radiusWhileDragging: radiusWhileDragging);
         }
         if (!named.containsKey('thickness') && !named.containsKey('thicknessWhileDragging') && !named.containsKey('radius') && !named.containsKey('radiusWhileDragging') && named.containsKey('mainAxisMargin')) {
           final mainAxisMargin = D4.getRequiredNamedArg<double>(named, 'mainAxisMargin', 'CupertinoScrollbar');
-          return $flutter_38.CupertinoScrollbar(key: key, child: child, controller: controller, thumbVisibility: thumbVisibility, notificationPredicate: notificationPredicateRaw == null ? null : (($flutter_149.ScrollNotification p0) { return D4.callInterpreterCallback(visitor!, notificationPredicateRaw, [p0]) as bool; }) as bool Function($flutter_149.ScrollNotification), scrollbarOrientation: scrollbarOrientation, mainAxisMargin: mainAxisMargin);
+          return $flutter_38.CupertinoScrollbar(key: key, child: child, controller: controller, thumbVisibility: thumbVisibility, notificationPredicate: notificationPredicateRaw == null ? null : (($flutter_148.ScrollNotification p0) { return D4.callInterpreterCallback(visitor!, notificationPredicateRaw, [p0]) as bool; }) as bool Function($flutter_148.ScrollNotification), scrollbarOrientation: scrollbarOrientation, mainAxisMargin: mainAxisMargin);
         }
         if (named.containsKey('thickness') && !named.containsKey('thicknessWhileDragging') && !named.containsKey('radius') && !named.containsKey('radiusWhileDragging') && named.containsKey('mainAxisMargin')) {
           final thickness = D4.getRequiredNamedArg<double>(named, 'thickness', 'CupertinoScrollbar');
           final mainAxisMargin = D4.getRequiredNamedArg<double>(named, 'mainAxisMargin', 'CupertinoScrollbar');
-          return $flutter_38.CupertinoScrollbar(key: key, child: child, controller: controller, thumbVisibility: thumbVisibility, notificationPredicate: notificationPredicateRaw == null ? null : (($flutter_149.ScrollNotification p0) { return D4.callInterpreterCallback(visitor!, notificationPredicateRaw, [p0]) as bool; }) as bool Function($flutter_149.ScrollNotification), scrollbarOrientation: scrollbarOrientation, thickness: thickness, mainAxisMargin: mainAxisMargin);
+          return $flutter_38.CupertinoScrollbar(key: key, child: child, controller: controller, thumbVisibility: thumbVisibility, notificationPredicate: notificationPredicateRaw == null ? null : (($flutter_148.ScrollNotification p0) { return D4.callInterpreterCallback(visitor!, notificationPredicateRaw, [p0]) as bool; }) as bool Function($flutter_148.ScrollNotification), scrollbarOrientation: scrollbarOrientation, thickness: thickness, mainAxisMargin: mainAxisMargin);
         }
         if (!named.containsKey('thickness') && named.containsKey('thicknessWhileDragging') && !named.containsKey('radius') && !named.containsKey('radiusWhileDragging') && named.containsKey('mainAxisMargin')) {
           final thicknessWhileDragging = D4.getRequiredNamedArg<double>(named, 'thicknessWhileDragging', 'CupertinoScrollbar');
           final mainAxisMargin = D4.getRequiredNamedArg<double>(named, 'mainAxisMargin', 'CupertinoScrollbar');
-          return $flutter_38.CupertinoScrollbar(key: key, child: child, controller: controller, thumbVisibility: thumbVisibility, notificationPredicate: notificationPredicateRaw == null ? null : (($flutter_149.ScrollNotification p0) { return D4.callInterpreterCallback(visitor!, notificationPredicateRaw, [p0]) as bool; }) as bool Function($flutter_149.ScrollNotification), scrollbarOrientation: scrollbarOrientation, thicknessWhileDragging: thicknessWhileDragging, mainAxisMargin: mainAxisMargin);
+          return $flutter_38.CupertinoScrollbar(key: key, child: child, controller: controller, thumbVisibility: thumbVisibility, notificationPredicate: notificationPredicateRaw == null ? null : (($flutter_148.ScrollNotification p0) { return D4.callInterpreterCallback(visitor!, notificationPredicateRaw, [p0]) as bool; }) as bool Function($flutter_148.ScrollNotification), scrollbarOrientation: scrollbarOrientation, thicknessWhileDragging: thicknessWhileDragging, mainAxisMargin: mainAxisMargin);
         }
         if (named.containsKey('thickness') && named.containsKey('thicknessWhileDragging') && !named.containsKey('radius') && !named.containsKey('radiusWhileDragging') && named.containsKey('mainAxisMargin')) {
           final thickness = D4.getRequiredNamedArg<double>(named, 'thickness', 'CupertinoScrollbar');
           final thicknessWhileDragging = D4.getRequiredNamedArg<double>(named, 'thicknessWhileDragging', 'CupertinoScrollbar');
           final mainAxisMargin = D4.getRequiredNamedArg<double>(named, 'mainAxisMargin', 'CupertinoScrollbar');
-          return $flutter_38.CupertinoScrollbar(key: key, child: child, controller: controller, thumbVisibility: thumbVisibility, notificationPredicate: notificationPredicateRaw == null ? null : (($flutter_149.ScrollNotification p0) { return D4.callInterpreterCallback(visitor!, notificationPredicateRaw, [p0]) as bool; }) as bool Function($flutter_149.ScrollNotification), scrollbarOrientation: scrollbarOrientation, thickness: thickness, thicknessWhileDragging: thicknessWhileDragging, mainAxisMargin: mainAxisMargin);
+          return $flutter_38.CupertinoScrollbar(key: key, child: child, controller: controller, thumbVisibility: thumbVisibility, notificationPredicate: notificationPredicateRaw == null ? null : (($flutter_148.ScrollNotification p0) { return D4.callInterpreterCallback(visitor!, notificationPredicateRaw, [p0]) as bool; }) as bool Function($flutter_148.ScrollNotification), scrollbarOrientation: scrollbarOrientation, thickness: thickness, thicknessWhileDragging: thicknessWhileDragging, mainAxisMargin: mainAxisMargin);
         }
         if (!named.containsKey('thickness') && !named.containsKey('thicknessWhileDragging') && named.containsKey('radius') && !named.containsKey('radiusWhileDragging') && named.containsKey('mainAxisMargin')) {
           final radius = D4.getRequiredNamedArg<Radius>(named, 'radius', 'CupertinoScrollbar');
           final mainAxisMargin = D4.getRequiredNamedArg<double>(named, 'mainAxisMargin', 'CupertinoScrollbar');
-          return $flutter_38.CupertinoScrollbar(key: key, child: child, controller: controller, thumbVisibility: thumbVisibility, notificationPredicate: notificationPredicateRaw == null ? null : (($flutter_149.ScrollNotification p0) { return D4.callInterpreterCallback(visitor!, notificationPredicateRaw, [p0]) as bool; }) as bool Function($flutter_149.ScrollNotification), scrollbarOrientation: scrollbarOrientation, radius: radius, mainAxisMargin: mainAxisMargin);
+          return $flutter_38.CupertinoScrollbar(key: key, child: child, controller: controller, thumbVisibility: thumbVisibility, notificationPredicate: notificationPredicateRaw == null ? null : (($flutter_148.ScrollNotification p0) { return D4.callInterpreterCallback(visitor!, notificationPredicateRaw, [p0]) as bool; }) as bool Function($flutter_148.ScrollNotification), scrollbarOrientation: scrollbarOrientation, radius: radius, mainAxisMargin: mainAxisMargin);
         }
         if (named.containsKey('thickness') && !named.containsKey('thicknessWhileDragging') && named.containsKey('radius') && !named.containsKey('radiusWhileDragging') && named.containsKey('mainAxisMargin')) {
           final thickness = D4.getRequiredNamedArg<double>(named, 'thickness', 'CupertinoScrollbar');
           final radius = D4.getRequiredNamedArg<Radius>(named, 'radius', 'CupertinoScrollbar');
           final mainAxisMargin = D4.getRequiredNamedArg<double>(named, 'mainAxisMargin', 'CupertinoScrollbar');
-          return $flutter_38.CupertinoScrollbar(key: key, child: child, controller: controller, thumbVisibility: thumbVisibility, notificationPredicate: notificationPredicateRaw == null ? null : (($flutter_149.ScrollNotification p0) { return D4.callInterpreterCallback(visitor!, notificationPredicateRaw, [p0]) as bool; }) as bool Function($flutter_149.ScrollNotification), scrollbarOrientation: scrollbarOrientation, thickness: thickness, radius: radius, mainAxisMargin: mainAxisMargin);
+          return $flutter_38.CupertinoScrollbar(key: key, child: child, controller: controller, thumbVisibility: thumbVisibility, notificationPredicate: notificationPredicateRaw == null ? null : (($flutter_148.ScrollNotification p0) { return D4.callInterpreterCallback(visitor!, notificationPredicateRaw, [p0]) as bool; }) as bool Function($flutter_148.ScrollNotification), scrollbarOrientation: scrollbarOrientation, thickness: thickness, radius: radius, mainAxisMargin: mainAxisMargin);
         }
         if (!named.containsKey('thickness') && named.containsKey('thicknessWhileDragging') && named.containsKey('radius') && !named.containsKey('radiusWhileDragging') && named.containsKey('mainAxisMargin')) {
           final thicknessWhileDragging = D4.getRequiredNamedArg<double>(named, 'thicknessWhileDragging', 'CupertinoScrollbar');
           final radius = D4.getRequiredNamedArg<Radius>(named, 'radius', 'CupertinoScrollbar');
           final mainAxisMargin = D4.getRequiredNamedArg<double>(named, 'mainAxisMargin', 'CupertinoScrollbar');
-          return $flutter_38.CupertinoScrollbar(key: key, child: child, controller: controller, thumbVisibility: thumbVisibility, notificationPredicate: notificationPredicateRaw == null ? null : (($flutter_149.ScrollNotification p0) { return D4.callInterpreterCallback(visitor!, notificationPredicateRaw, [p0]) as bool; }) as bool Function($flutter_149.ScrollNotification), scrollbarOrientation: scrollbarOrientation, thicknessWhileDragging: thicknessWhileDragging, radius: radius, mainAxisMargin: mainAxisMargin);
+          return $flutter_38.CupertinoScrollbar(key: key, child: child, controller: controller, thumbVisibility: thumbVisibility, notificationPredicate: notificationPredicateRaw == null ? null : (($flutter_148.ScrollNotification p0) { return D4.callInterpreterCallback(visitor!, notificationPredicateRaw, [p0]) as bool; }) as bool Function($flutter_148.ScrollNotification), scrollbarOrientation: scrollbarOrientation, thicknessWhileDragging: thicknessWhileDragging, radius: radius, mainAxisMargin: mainAxisMargin);
         }
         if (named.containsKey('thickness') && named.containsKey('thicknessWhileDragging') && named.containsKey('radius') && !named.containsKey('radiusWhileDragging') && named.containsKey('mainAxisMargin')) {
           final thickness = D4.getRequiredNamedArg<double>(named, 'thickness', 'CupertinoScrollbar');
           final thicknessWhileDragging = D4.getRequiredNamedArg<double>(named, 'thicknessWhileDragging', 'CupertinoScrollbar');
           final radius = D4.getRequiredNamedArg<Radius>(named, 'radius', 'CupertinoScrollbar');
           final mainAxisMargin = D4.getRequiredNamedArg<double>(named, 'mainAxisMargin', 'CupertinoScrollbar');
-          return $flutter_38.CupertinoScrollbar(key: key, child: child, controller: controller, thumbVisibility: thumbVisibility, notificationPredicate: notificationPredicateRaw == null ? null : (($flutter_149.ScrollNotification p0) { return D4.callInterpreterCallback(visitor!, notificationPredicateRaw, [p0]) as bool; }) as bool Function($flutter_149.ScrollNotification), scrollbarOrientation: scrollbarOrientation, thickness: thickness, thicknessWhileDragging: thicknessWhileDragging, radius: radius, mainAxisMargin: mainAxisMargin);
+          return $flutter_38.CupertinoScrollbar(key: key, child: child, controller: controller, thumbVisibility: thumbVisibility, notificationPredicate: notificationPredicateRaw == null ? null : (($flutter_148.ScrollNotification p0) { return D4.callInterpreterCallback(visitor!, notificationPredicateRaw, [p0]) as bool; }) as bool Function($flutter_148.ScrollNotification), scrollbarOrientation: scrollbarOrientation, thickness: thickness, thicknessWhileDragging: thicknessWhileDragging, radius: radius, mainAxisMargin: mainAxisMargin);
         }
         if (!named.containsKey('thickness') && !named.containsKey('thicknessWhileDragging') && !named.containsKey('radius') && named.containsKey('radiusWhileDragging') && named.containsKey('mainAxisMargin')) {
           final radiusWhileDragging = D4.getRequiredNamedArg<Radius>(named, 'radiusWhileDragging', 'CupertinoScrollbar');
           final mainAxisMargin = D4.getRequiredNamedArg<double>(named, 'mainAxisMargin', 'CupertinoScrollbar');
-          return $flutter_38.CupertinoScrollbar(key: key, child: child, controller: controller, thumbVisibility: thumbVisibility, notificationPredicate: notificationPredicateRaw == null ? null : (($flutter_149.ScrollNotification p0) { return D4.callInterpreterCallback(visitor!, notificationPredicateRaw, [p0]) as bool; }) as bool Function($flutter_149.ScrollNotification), scrollbarOrientation: scrollbarOrientation, radiusWhileDragging: radiusWhileDragging, mainAxisMargin: mainAxisMargin);
+          return $flutter_38.CupertinoScrollbar(key: key, child: child, controller: controller, thumbVisibility: thumbVisibility, notificationPredicate: notificationPredicateRaw == null ? null : (($flutter_148.ScrollNotification p0) { return D4.callInterpreterCallback(visitor!, notificationPredicateRaw, [p0]) as bool; }) as bool Function($flutter_148.ScrollNotification), scrollbarOrientation: scrollbarOrientation, radiusWhileDragging: radiusWhileDragging, mainAxisMargin: mainAxisMargin);
         }
         if (named.containsKey('thickness') && !named.containsKey('thicknessWhileDragging') && !named.containsKey('radius') && named.containsKey('radiusWhileDragging') && named.containsKey('mainAxisMargin')) {
           final thickness = D4.getRequiredNamedArg<double>(named, 'thickness', 'CupertinoScrollbar');
           final radiusWhileDragging = D4.getRequiredNamedArg<Radius>(named, 'radiusWhileDragging', 'CupertinoScrollbar');
           final mainAxisMargin = D4.getRequiredNamedArg<double>(named, 'mainAxisMargin', 'CupertinoScrollbar');
-          return $flutter_38.CupertinoScrollbar(key: key, child: child, controller: controller, thumbVisibility: thumbVisibility, notificationPredicate: notificationPredicateRaw == null ? null : (($flutter_149.ScrollNotification p0) { return D4.callInterpreterCallback(visitor!, notificationPredicateRaw, [p0]) as bool; }) as bool Function($flutter_149.ScrollNotification), scrollbarOrientation: scrollbarOrientation, thickness: thickness, radiusWhileDragging: radiusWhileDragging, mainAxisMargin: mainAxisMargin);
+          return $flutter_38.CupertinoScrollbar(key: key, child: child, controller: controller, thumbVisibility: thumbVisibility, notificationPredicate: notificationPredicateRaw == null ? null : (($flutter_148.ScrollNotification p0) { return D4.callInterpreterCallback(visitor!, notificationPredicateRaw, [p0]) as bool; }) as bool Function($flutter_148.ScrollNotification), scrollbarOrientation: scrollbarOrientation, thickness: thickness, radiusWhileDragging: radiusWhileDragging, mainAxisMargin: mainAxisMargin);
         }
         if (!named.containsKey('thickness') && named.containsKey('thicknessWhileDragging') && !named.containsKey('radius') && named.containsKey('radiusWhileDragging') && named.containsKey('mainAxisMargin')) {
           final thicknessWhileDragging = D4.getRequiredNamedArg<double>(named, 'thicknessWhileDragging', 'CupertinoScrollbar');
           final radiusWhileDragging = D4.getRequiredNamedArg<Radius>(named, 'radiusWhileDragging', 'CupertinoScrollbar');
           final mainAxisMargin = D4.getRequiredNamedArg<double>(named, 'mainAxisMargin', 'CupertinoScrollbar');
-          return $flutter_38.CupertinoScrollbar(key: key, child: child, controller: controller, thumbVisibility: thumbVisibility, notificationPredicate: notificationPredicateRaw == null ? null : (($flutter_149.ScrollNotification p0) { return D4.callInterpreterCallback(visitor!, notificationPredicateRaw, [p0]) as bool; }) as bool Function($flutter_149.ScrollNotification), scrollbarOrientation: scrollbarOrientation, thicknessWhileDragging: thicknessWhileDragging, radiusWhileDragging: radiusWhileDragging, mainAxisMargin: mainAxisMargin);
+          return $flutter_38.CupertinoScrollbar(key: key, child: child, controller: controller, thumbVisibility: thumbVisibility, notificationPredicate: notificationPredicateRaw == null ? null : (($flutter_148.ScrollNotification p0) { return D4.callInterpreterCallback(visitor!, notificationPredicateRaw, [p0]) as bool; }) as bool Function($flutter_148.ScrollNotification), scrollbarOrientation: scrollbarOrientation, thicknessWhileDragging: thicknessWhileDragging, radiusWhileDragging: radiusWhileDragging, mainAxisMargin: mainAxisMargin);
         }
         if (named.containsKey('thickness') && named.containsKey('thicknessWhileDragging') && !named.containsKey('radius') && named.containsKey('radiusWhileDragging') && named.containsKey('mainAxisMargin')) {
           final thickness = D4.getRequiredNamedArg<double>(named, 'thickness', 'CupertinoScrollbar');
           final thicknessWhileDragging = D4.getRequiredNamedArg<double>(named, 'thicknessWhileDragging', 'CupertinoScrollbar');
           final radiusWhileDragging = D4.getRequiredNamedArg<Radius>(named, 'radiusWhileDragging', 'CupertinoScrollbar');
           final mainAxisMargin = D4.getRequiredNamedArg<double>(named, 'mainAxisMargin', 'CupertinoScrollbar');
-          return $flutter_38.CupertinoScrollbar(key: key, child: child, controller: controller, thumbVisibility: thumbVisibility, notificationPredicate: notificationPredicateRaw == null ? null : (($flutter_149.ScrollNotification p0) { return D4.callInterpreterCallback(visitor!, notificationPredicateRaw, [p0]) as bool; }) as bool Function($flutter_149.ScrollNotification), scrollbarOrientation: scrollbarOrientation, thickness: thickness, thicknessWhileDragging: thicknessWhileDragging, radiusWhileDragging: radiusWhileDragging, mainAxisMargin: mainAxisMargin);
+          return $flutter_38.CupertinoScrollbar(key: key, child: child, controller: controller, thumbVisibility: thumbVisibility, notificationPredicate: notificationPredicateRaw == null ? null : (($flutter_148.ScrollNotification p0) { return D4.callInterpreterCallback(visitor!, notificationPredicateRaw, [p0]) as bool; }) as bool Function($flutter_148.ScrollNotification), scrollbarOrientation: scrollbarOrientation, thickness: thickness, thicknessWhileDragging: thicknessWhileDragging, radiusWhileDragging: radiusWhileDragging, mainAxisMargin: mainAxisMargin);
         }
         if (!named.containsKey('thickness') && !named.containsKey('thicknessWhileDragging') && named.containsKey('radius') && named.containsKey('radiusWhileDragging') && named.containsKey('mainAxisMargin')) {
           final radius = D4.getRequiredNamedArg<Radius>(named, 'radius', 'CupertinoScrollbar');
           final radiusWhileDragging = D4.getRequiredNamedArg<Radius>(named, 'radiusWhileDragging', 'CupertinoScrollbar');
           final mainAxisMargin = D4.getRequiredNamedArg<double>(named, 'mainAxisMargin', 'CupertinoScrollbar');
-          return $flutter_38.CupertinoScrollbar(key: key, child: child, controller: controller, thumbVisibility: thumbVisibility, notificationPredicate: notificationPredicateRaw == null ? null : (($flutter_149.ScrollNotification p0) { return D4.callInterpreterCallback(visitor!, notificationPredicateRaw, [p0]) as bool; }) as bool Function($flutter_149.ScrollNotification), scrollbarOrientation: scrollbarOrientation, radius: radius, radiusWhileDragging: radiusWhileDragging, mainAxisMargin: mainAxisMargin);
+          return $flutter_38.CupertinoScrollbar(key: key, child: child, controller: controller, thumbVisibility: thumbVisibility, notificationPredicate: notificationPredicateRaw == null ? null : (($flutter_148.ScrollNotification p0) { return D4.callInterpreterCallback(visitor!, notificationPredicateRaw, [p0]) as bool; }) as bool Function($flutter_148.ScrollNotification), scrollbarOrientation: scrollbarOrientation, radius: radius, radiusWhileDragging: radiusWhileDragging, mainAxisMargin: mainAxisMargin);
         }
         if (named.containsKey('thickness') && !named.containsKey('thicknessWhileDragging') && named.containsKey('radius') && named.containsKey('radiusWhileDragging') && named.containsKey('mainAxisMargin')) {
           final thickness = D4.getRequiredNamedArg<double>(named, 'thickness', 'CupertinoScrollbar');
           final radius = D4.getRequiredNamedArg<Radius>(named, 'radius', 'CupertinoScrollbar');
           final radiusWhileDragging = D4.getRequiredNamedArg<Radius>(named, 'radiusWhileDragging', 'CupertinoScrollbar');
           final mainAxisMargin = D4.getRequiredNamedArg<double>(named, 'mainAxisMargin', 'CupertinoScrollbar');
-          return $flutter_38.CupertinoScrollbar(key: key, child: child, controller: controller, thumbVisibility: thumbVisibility, notificationPredicate: notificationPredicateRaw == null ? null : (($flutter_149.ScrollNotification p0) { return D4.callInterpreterCallback(visitor!, notificationPredicateRaw, [p0]) as bool; }) as bool Function($flutter_149.ScrollNotification), scrollbarOrientation: scrollbarOrientation, thickness: thickness, radius: radius, radiusWhileDragging: radiusWhileDragging, mainAxisMargin: mainAxisMargin);
+          return $flutter_38.CupertinoScrollbar(key: key, child: child, controller: controller, thumbVisibility: thumbVisibility, notificationPredicate: notificationPredicateRaw == null ? null : (($flutter_148.ScrollNotification p0) { return D4.callInterpreterCallback(visitor!, notificationPredicateRaw, [p0]) as bool; }) as bool Function($flutter_148.ScrollNotification), scrollbarOrientation: scrollbarOrientation, thickness: thickness, radius: radius, radiusWhileDragging: radiusWhileDragging, mainAxisMargin: mainAxisMargin);
         }
         if (!named.containsKey('thickness') && named.containsKey('thicknessWhileDragging') && named.containsKey('radius') && named.containsKey('radiusWhileDragging') && named.containsKey('mainAxisMargin')) {
           final thicknessWhileDragging = D4.getRequiredNamedArg<double>(named, 'thicknessWhileDragging', 'CupertinoScrollbar');
           final radius = D4.getRequiredNamedArg<Radius>(named, 'radius', 'CupertinoScrollbar');
           final radiusWhileDragging = D4.getRequiredNamedArg<Radius>(named, 'radiusWhileDragging', 'CupertinoScrollbar');
           final mainAxisMargin = D4.getRequiredNamedArg<double>(named, 'mainAxisMargin', 'CupertinoScrollbar');
-          return $flutter_38.CupertinoScrollbar(key: key, child: child, controller: controller, thumbVisibility: thumbVisibility, notificationPredicate: notificationPredicateRaw == null ? null : (($flutter_149.ScrollNotification p0) { return D4.callInterpreterCallback(visitor!, notificationPredicateRaw, [p0]) as bool; }) as bool Function($flutter_149.ScrollNotification), scrollbarOrientation: scrollbarOrientation, thicknessWhileDragging: thicknessWhileDragging, radius: radius, radiusWhileDragging: radiusWhileDragging, mainAxisMargin: mainAxisMargin);
+          return $flutter_38.CupertinoScrollbar(key: key, child: child, controller: controller, thumbVisibility: thumbVisibility, notificationPredicate: notificationPredicateRaw == null ? null : (($flutter_148.ScrollNotification p0) { return D4.callInterpreterCallback(visitor!, notificationPredicateRaw, [p0]) as bool; }) as bool Function($flutter_148.ScrollNotification), scrollbarOrientation: scrollbarOrientation, thicknessWhileDragging: thicknessWhileDragging, radius: radius, radiusWhileDragging: radiusWhileDragging, mainAxisMargin: mainAxisMargin);
         }
         if (named.containsKey('thickness') && named.containsKey('thicknessWhileDragging') && named.containsKey('radius') && named.containsKey('radiusWhileDragging') && named.containsKey('mainAxisMargin')) {
           final thickness = D4.getRequiredNamedArg<double>(named, 'thickness', 'CupertinoScrollbar');
@@ -14778,7 +14697,7 @@ BridgedClass _createCupertinoScrollbarBridge() {
           final radius = D4.getRequiredNamedArg<Radius>(named, 'radius', 'CupertinoScrollbar');
           final radiusWhileDragging = D4.getRequiredNamedArg<Radius>(named, 'radiusWhileDragging', 'CupertinoScrollbar');
           final mainAxisMargin = D4.getRequiredNamedArg<double>(named, 'mainAxisMargin', 'CupertinoScrollbar');
-          return $flutter_38.CupertinoScrollbar(key: key, child: child, controller: controller, thumbVisibility: thumbVisibility, notificationPredicate: notificationPredicateRaw == null ? null : (($flutter_149.ScrollNotification p0) { return D4.callInterpreterCallback(visitor!, notificationPredicateRaw, [p0]) as bool; }) as bool Function($flutter_149.ScrollNotification), scrollbarOrientation: scrollbarOrientation, thickness: thickness, thicknessWhileDragging: thicknessWhileDragging, radius: radius, radiusWhileDragging: radiusWhileDragging, mainAxisMargin: mainAxisMargin);
+          return $flutter_38.CupertinoScrollbar(key: key, child: child, controller: controller, thumbVisibility: thumbVisibility, notificationPredicate: notificationPredicateRaw == null ? null : (($flutter_148.ScrollNotification p0) { return D4.callInterpreterCallback(visitor!, notificationPredicateRaw, [p0]) as bool; }) as bool Function($flutter_148.ScrollNotification), scrollbarOrientation: scrollbarOrientation, thickness: thickness, thicknessWhileDragging: thicknessWhileDragging, radius: radius, radiusWhileDragging: radiusWhileDragging, mainAxisMargin: mainAxisMargin);
         }
         throw StateError('Unreachable: all named parameter combinations should be covered');
       },
@@ -14938,7 +14857,7 @@ BridgedClass _createCupertinoSearchTextFieldBridge() {
     constructors: {
       '': (visitor, positional, named) {
         final key = D4.getOptionalNamedArg<$flutter_59.Key?>(named, 'key');
-        final controller = D4.getOptionalNamedArg<$flutter_118.TextEditingController?>(named, 'controller');
+        final controller = D4.getOptionalNamedArg<$flutter_117.TextEditingController?>(named, 'controller');
         final onChangedRaw = named['onChanged'];
         final onSubmittedRaw = named['onSubmitted'];
         final style = D4.getOptionalNamedArg<$flutter_83.TextStyle?>(named, 'style');
@@ -14947,20 +14866,20 @@ BridgedClass _createCupertinoSearchTextFieldBridge() {
         final decoration = D4.getOptionalNamedArg<$flutter_72.BoxDecoration?>(named, 'decoration');
         final backgroundColor = D4.getOptionalNamedArg<Color?>(named, 'backgroundColor');
         final borderRadius = D4.getOptionalNamedArg<$flutter_69.BorderRadius?>(named, 'borderRadius');
-        final keyboardType = D4.getNamedArgWithDefault<$flutter_98.TextInputType?>(named, 'keyboardType', $flutter_98.TextInputType.text);
+        final keyboardType = D4.getNamedArgWithDefault<$flutter_97.TextInputType?>(named, 'keyboardType', $flutter_97.TextInputType.text);
         final padding = D4.getNamedArgWithDefault<$flutter_74.EdgeInsetsGeometry>(named, 'padding', const $aux_flutter.EdgeInsetsDirectional.fromSTEB(5.5, 8, 5.5, 8));
         final itemColor = D4.getNamedArgWithDefault<Color>(named, 'itemColor', $flutter_10.CupertinoColors.secondaryLabel);
         final itemSize = D4.getNamedArgWithDefault<double>(named, 'itemSize', 20.0);
         final prefixInsets = D4.getNamedArgWithDefault<$flutter_74.EdgeInsetsGeometry>(named, 'prefixInsets', const $aux_flutter.EdgeInsetsDirectional.fromSTEB(6, 8, 0, 8));
-        final prefixIcon = D4.getNamedArgWithDefault<$flutter_123.Widget>(named, 'prefixIcon', const $aux_flutter.Icon($flutter_25.CupertinoIcons.search));
+        final prefixIcon = D4.getNamedArgWithDefault<$flutter_122.Widget>(named, 'prefixIcon', const $aux_flutter.Icon($flutter_25.CupertinoIcons.search));
         final suffixInsets = D4.getNamedArgWithDefault<$flutter_74.EdgeInsetsGeometry>(named, 'suffixInsets', const $aux_flutter.EdgeInsetsDirectional.fromSTEB(0, 8, 5, 8));
-        final suffixIcon = D4.getNamedArgWithDefault<$flutter_125.Icon>(named, 'suffixIcon', const $flutter_125.Icon($flutter_25.CupertinoIcons.xmark_circle_fill));
+        final suffixIcon = D4.getNamedArgWithDefault<$flutter_124.Icon>(named, 'suffixIcon', const $flutter_124.Icon($flutter_25.CupertinoIcons.xmark_circle_fill));
         final suffixMode = D4.getNamedArgWithDefault<$flutter_48.OverlayVisibilityMode>(named, 'suffixMode', $flutter_48.OverlayVisibilityMode.editing);
         final onSuffixTapRaw = named['onSuffixTap'];
         final restorationId = D4.getOptionalNamedArg<String?>(named, 'restorationId');
-        final focusNode = D4.getOptionalNamedArg<$flutter_120.FocusNode?>(named, 'focusNode');
-        final smartQuotesType = D4.getOptionalNamedArg<$flutter_98.SmartQuotesType?>(named, 'smartQuotesType');
-        final smartDashesType = D4.getOptionalNamedArg<$flutter_98.SmartDashesType?>(named, 'smartDashesType');
+        final focusNode = D4.getOptionalNamedArg<$flutter_119.FocusNode?>(named, 'focusNode');
+        final smartQuotesType = D4.getOptionalNamedArg<$flutter_97.SmartQuotesType?>(named, 'smartQuotesType');
+        final smartDashesType = D4.getOptionalNamedArg<$flutter_97.SmartDashesType?>(named, 'smartDashesType');
         final enableIMEPersonalizedLearning = D4.getNamedArgWithDefault<bool>(named, 'enableIMEPersonalizedLearning', true);
         final autofocus = D4.getNamedArgWithDefault<bool>(named, 'autofocus', false);
         final onTapRaw = named['onTap'];
@@ -15138,7 +15057,7 @@ BridgedClass _createCupertinoSegmentedControlBridge() {
         if (!named.containsKey('children') || named['children'] == null) {
           throw ArgumentError('CupertinoSegmentedControl: Missing required named argument "children"');
         }
-        final children = D4.coerceMap<Object, $flutter_123.Widget>(named['children'], 'children');
+        final children = D4.coerceMap<Object, $flutter_122.Widget>(named['children'], 'children');
         if (!named.containsKey('onValueChanged') || named['onValueChanged'] == null) {
           throw ArgumentError('CupertinoSegmentedControl: Missing required named argument "onValueChanged"');
         }
@@ -15276,7 +15195,7 @@ BridgedClass _createCupertinoSheetTransitionBridge() {
         final key = D4.getOptionalNamedArg<$flutter_59.Key?>(named, 'key');
         final primaryRouteAnimation = D4.getRequiredNamedArg<$flutter_1.Animation<double>>(named, 'primaryRouteAnimation', 'CupertinoSheetTransition');
         final secondaryRouteAnimation = D4.getRequiredNamedArg<$flutter_1.Animation<double>>(named, 'secondaryRouteAnimation', 'CupertinoSheetTransition');
-        final child = D4.getRequiredNamedArg<$flutter_123.Widget>(named, 'child', 'CupertinoSheetTransition');
+        final child = D4.getRequiredNamedArg<$flutter_122.Widget>(named, 'child', 'CupertinoSheetTransition');
         final linearTransition = D4.getRequiredNamedArg<bool>(named, 'linearTransition', 'CupertinoSheetTransition');
         if (!named.containsKey('topGap')) {
           return $flutter_41.CupertinoSheetTransition(key: key, primaryRouteAnimation: primaryRouteAnimation, secondaryRouteAnimation: secondaryRouteAnimation, child: child, linearTransition: linearTransition);
@@ -15357,11 +15276,11 @@ BridgedClass _createCupertinoSheetTransitionBridge() {
     staticMethods: {
       'delegateTransition': (visitor, positional, named, typeArgs) {
         D4.requireMinArgs(positional, 5, 'delegateTransition');
-        final context = D4.getRequiredArg<$flutter_123.BuildContext>(positional, 0, 'context', 'delegateTransition');
+        final context = D4.getRequiredArg<$flutter_122.BuildContext>(positional, 0, 'context', 'delegateTransition');
         final animation = D4.getRequiredArg<$flutter_1.Animation<double>>(positional, 1, 'animation', 'delegateTransition');
         final secondaryAnimation = D4.getRequiredArg<$flutter_1.Animation<double>>(positional, 2, 'secondaryAnimation', 'delegateTransition');
         final allowSnapshotting = D4.getRequiredArg<bool>(positional, 3, 'allowSnapshotting', 'delegateTransition');
-        final child = D4.getRequiredArg<$flutter_123.Widget?>(positional, 4, 'child', 'delegateTransition');
+        final child = D4.getRequiredArg<$flutter_122.Widget?>(positional, 4, 'child', 'delegateTransition');
         return $flutter_41.CupertinoSheetTransition.delegateTransition(context, animation, secondaryAnimation, allowSnapshotting, child);
       },
     },
@@ -15406,13 +15325,13 @@ BridgedClass _createCupertinoSheetRouteBridge() {
     hierarchyDepth: 9,
     constructors: {
       '': (visitor, positional, named) {
-        final settings = D4.getOptionalNamedArg<$flutter_134.RouteSettings?>(named, 'settings');
+        final settings = D4.getOptionalNamedArg<$flutter_133.RouteSettings?>(named, 'settings');
         final builderRaw = named['builder'];
         final scrollableBuilderRaw = named['scrollableBuilder'];
         final enableDrag = D4.getNamedArgWithDefault<bool>(named, 'enableDrag', true);
         final showDragHandle = D4.getNamedArgWithDefault<bool>(named, 'showDragHandle', false);
         final topGap = D4.getOptionalNamedArg<double?>(named, 'topGap');
-        return $flutter_41.CupertinoSheetRoute(settings: settings, builder: builderRaw == null ? null : (($flutter_123.BuildContext p0) { return D4.extractBridgedArg<$flutter_123.Widget>(D4.callInterpreterCallback(visitor!, builderRaw, [p0]), 'callback', visitor) as $flutter_123.Widget; }) as $flutter_123.Widget Function($flutter_123.BuildContext), scrollableBuilder: scrollableBuilderRaw == null ? null : (($flutter_123.BuildContext p0, $flutter_148.ScrollController p1) { return D4.extractBridgedArg<$flutter_123.Widget>(D4.callInterpreterCallback(visitor!, scrollableBuilderRaw, [p0, p1]), 'callback', visitor) as $flutter_123.Widget; }) as $flutter_123.Widget Function($flutter_123.BuildContext, $flutter_148.ScrollController), enableDrag: enableDrag, showDragHandle: showDragHandle, topGap: topGap);
+        return $flutter_41.CupertinoSheetRoute(settings: settings, builder: builderRaw == null ? null : (($flutter_122.BuildContext p0) { return D4.extractBridgedArg<$flutter_122.Widget>(D4.callInterpreterCallback(visitor!, builderRaw, [p0]), 'callback', visitor) as $flutter_122.Widget; }) as $flutter_122.Widget Function($flutter_122.BuildContext), scrollableBuilder: scrollableBuilderRaw == null ? null : (($flutter_122.BuildContext p0, $flutter_147.ScrollController p1) { return D4.extractBridgedArg<$flutter_122.Widget>(D4.callInterpreterCallback(visitor!, scrollableBuilderRaw, [p0, p1]), 'callback', visitor) as $flutter_122.Widget; }) as $flutter_122.Widget Function($flutter_122.BuildContext, $flutter_147.ScrollController), enableDrag: enableDrag, showDragHandle: showDragHandle, topGap: topGap);
       },
     },
     getters: {
@@ -15491,7 +15410,7 @@ BridgedClass _createCupertinoSheetRouteBridge() {
       'didReplace': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_41.CupertinoSheetRoute>(target, 'CupertinoSheetRoute');
         D4.requireMinArgs(positional, 1, 'didReplace');
-        final oldRoute = D4.getRequiredArg<$flutter_134.Route?>(positional, 0, 'oldRoute', 'didReplace');
+        final oldRoute = D4.getRequiredArg<$flutter_133.Route?>(positional, 0, 'oldRoute', 'didReplace');
         t.didReplace(oldRoute);
         return null;
       },
@@ -15530,21 +15449,21 @@ BridgedClass _createCupertinoSheetRouteBridge() {
       'didPopNext': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_41.CupertinoSheetRoute>(target, 'CupertinoSheetRoute');
         D4.requireMinArgs(positional, 1, 'didPopNext');
-        final nextRoute = D4.getRequiredArg<$flutter_134.Route>(positional, 0, 'nextRoute', 'didPopNext');
+        final nextRoute = D4.getRequiredArg<$flutter_133.Route>(positional, 0, 'nextRoute', 'didPopNext');
         t.didPopNext(nextRoute);
         return null;
       },
       'didChangeNext': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_41.CupertinoSheetRoute>(target, 'CupertinoSheetRoute');
         D4.requireMinArgs(positional, 1, 'didChangeNext');
-        final nextRoute = D4.getRequiredArg<$flutter_134.Route?>(positional, 0, 'nextRoute', 'didChangeNext');
+        final nextRoute = D4.getRequiredArg<$flutter_133.Route?>(positional, 0, 'nextRoute', 'didChangeNext');
         t.didChangeNext(nextRoute);
         return null;
       },
       'didChangePrevious': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_41.CupertinoSheetRoute>(target, 'CupertinoSheetRoute');
         D4.requireMinArgs(positional, 1, 'didChangePrevious');
-        final previousRoute = D4.getRequiredArg<$flutter_134.Route?>(positional, 0, 'previousRoute', 'didChangePrevious');
+        final previousRoute = D4.getRequiredArg<$flutter_133.Route?>(positional, 0, 'previousRoute', 'didChangePrevious');
         t.didChangePrevious(previousRoute);
         return null;
       },
@@ -15587,13 +15506,13 @@ BridgedClass _createCupertinoSheetRouteBridge() {
       'canTransitionTo': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_41.CupertinoSheetRoute>(target, 'CupertinoSheetRoute');
         D4.requireMinArgs(positional, 1, 'canTransitionTo');
-        final nextRoute = D4.getRequiredArg<$flutter_146.TransitionRoute>(positional, 0, 'nextRoute', 'canTransitionTo');
+        final nextRoute = D4.getRequiredArg<$flutter_145.TransitionRoute>(positional, 0, 'nextRoute', 'canTransitionTo');
         return t.canTransitionTo(nextRoute);
       },
       'canTransitionFrom': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_41.CupertinoSheetRoute>(target, 'CupertinoSheetRoute');
         D4.requireMinArgs(positional, 1, 'canTransitionFrom');
-        final previousRoute = D4.getRequiredArg<$flutter_146.TransitionRoute>(positional, 0, 'previousRoute', 'canTransitionFrom');
+        final previousRoute = D4.getRequiredArg<$flutter_145.TransitionRoute>(positional, 0, 'previousRoute', 'canTransitionFrom');
         return t.canTransitionFrom(previousRoute);
       },
       'handleStartBackGesture': (visitor, target, positional, named, typeArgs) {
@@ -15635,7 +15554,7 @@ BridgedClass _createCupertinoSheetRouteBridge() {
       'buildPage': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_41.CupertinoSheetRoute>(target, 'CupertinoSheetRoute');
         D4.requireMinArgs(positional, 3, 'buildPage');
-        final context = D4.getRequiredArg<$flutter_123.BuildContext>(positional, 0, 'context', 'buildPage');
+        final context = D4.getRequiredArg<$flutter_122.BuildContext>(positional, 0, 'context', 'buildPage');
         final animation = D4.getRequiredArg<$flutter_1.Animation<double>>(positional, 1, 'animation', 'buildPage');
         final secondaryAnimation = D4.getRequiredArg<$flutter_1.Animation<double>>(positional, 2, 'secondaryAnimation', 'buildPage');
         return t.buildPage(context, animation, secondaryAnimation);
@@ -15643,10 +15562,10 @@ BridgedClass _createCupertinoSheetRouteBridge() {
       'buildTransitions': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_41.CupertinoSheetRoute>(target, 'CupertinoSheetRoute');
         D4.requireMinArgs(positional, 4, 'buildTransitions');
-        final context = D4.getRequiredArg<$flutter_123.BuildContext>(positional, 0, 'context', 'buildTransitions');
+        final context = D4.getRequiredArg<$flutter_122.BuildContext>(positional, 0, 'context', 'buildTransitions');
         final animation = D4.getRequiredArg<$flutter_1.Animation<double>>(positional, 1, 'animation', 'buildTransitions');
         final secondaryAnimation = D4.getRequiredArg<$flutter_1.Animation<double>>(positional, 2, 'secondaryAnimation', 'buildTransitions');
-        final child = D4.getRequiredArg<$flutter_123.Widget>(positional, 3, 'child', 'buildTransitions');
+        final child = D4.getRequiredArg<$flutter_122.Widget>(positional, 3, 'child', 'buildTransitions');
         return t.buildTransitions(context, animation, secondaryAnimation, child);
       },
       'addScopedWillPopCallback': (visitor, target, positional, named, typeArgs) {
@@ -15672,14 +15591,14 @@ BridgedClass _createCupertinoSheetRouteBridge() {
       'registerPopEntry': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_41.CupertinoSheetRoute>(target, 'CupertinoSheetRoute');
         D4.requireMinArgs(positional, 1, 'registerPopEntry');
-        final popEntry = D4.getRequiredArg<$flutter_146.PopEntry<Object?>>(positional, 0, 'popEntry', 'registerPopEntry');
+        final popEntry = D4.getRequiredArg<$flutter_145.PopEntry<Object?>>(positional, 0, 'popEntry', 'registerPopEntry');
         t.registerPopEntry(popEntry);
         return null;
       },
       'unregisterPopEntry': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_41.CupertinoSheetRoute>(target, 'CupertinoSheetRoute');
         D4.requireMinArgs(positional, 1, 'unregisterPopEntry');
-        final popEntry = D4.getRequiredArg<$flutter_146.PopEntry<Object?>>(positional, 0, 'popEntry', 'unregisterPopEntry');
+        final popEntry = D4.getRequiredArg<$flutter_145.PopEntry<Object?>>(positional, 0, 'popEntry', 'unregisterPopEntry');
         t.unregisterPopEntry(popEntry);
         return null;
       },
@@ -15690,33 +15609,33 @@ BridgedClass _createCupertinoSheetRouteBridge() {
       'addLocalHistoryEntry': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_41.CupertinoSheetRoute>(target, 'CupertinoSheetRoute');
         D4.requireMinArgs(positional, 1, 'addLocalHistoryEntry');
-        final entry = D4.getRequiredArg<$flutter_146.LocalHistoryEntry>(positional, 0, 'entry', 'addLocalHistoryEntry');
+        final entry = D4.getRequiredArg<$flutter_145.LocalHistoryEntry>(positional, 0, 'entry', 'addLocalHistoryEntry');
         t.addLocalHistoryEntry(entry);
         return null;
       },
       'removeLocalHistoryEntry': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_41.CupertinoSheetRoute>(target, 'CupertinoSheetRoute');
         D4.requireMinArgs(positional, 1, 'removeLocalHistoryEntry');
-        final entry = D4.getRequiredArg<$flutter_146.LocalHistoryEntry>(positional, 0, 'entry', 'removeLocalHistoryEntry');
+        final entry = D4.getRequiredArg<$flutter_145.LocalHistoryEntry>(positional, 0, 'entry', 'removeLocalHistoryEntry');
         t.removeLocalHistoryEntry(entry);
         return null;
       },
       'buildContent': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_41.CupertinoSheetRoute>(target, 'CupertinoSheetRoute');
         D4.requireMinArgs(positional, 1, 'buildContent');
-        final context = D4.getRequiredArg<$flutter_123.BuildContext>(positional, 0, 'context', 'buildContent');
+        final context = D4.getRequiredArg<$flutter_122.BuildContext>(positional, 0, 'context', 'buildContent');
         return t.buildContent(context);
       },
     },
     staticMethods: {
       'hasParentSheet': (visitor, positional, named, typeArgs) {
         D4.requireMinArgs(positional, 1, 'hasParentSheet');
-        final context = D4.getRequiredArg<$flutter_123.BuildContext>(positional, 0, 'context', 'hasParentSheet');
+        final context = D4.getRequiredArg<$flutter_122.BuildContext>(positional, 0, 'context', 'hasParentSheet');
         return $flutter_41.CupertinoSheetRoute.hasParentSheet(context);
       },
       'popSheet': (visitor, positional, named, typeArgs) {
         D4.requireMinArgs(positional, 1, 'popSheet');
-        final context = D4.getRequiredArg<$flutter_123.BuildContext>(positional, 0, 'context', 'popSheet');
+        final context = D4.getRequiredArg<$flutter_122.BuildContext>(positional, 0, 'context', 'popSheet');
         return $flutter_41.CupertinoSheetRoute.popSheet(context);
       },
     },
@@ -15969,7 +15888,7 @@ BridgedClass _createCupertinoSlidingSegmentedControlBridge() {
         if (!named.containsKey('children') || named['children'] == null) {
           throw ArgumentError('CupertinoSlidingSegmentedControl: Missing required named argument "children"');
         }
-        final children = D4.coerceMap<Object, $flutter_123.Widget>(named['children'], 'children');
+        final children = D4.coerceMap<Object, $flutter_122.Widget>(named['children'], 'children');
         if (!named.containsKey('onValueChanged') || named['onValueChanged'] == null) {
           throw ArgumentError('CupertinoSlidingSegmentedControl: Missing required named argument "onValueChanged"');
         }
@@ -16113,16 +16032,16 @@ BridgedClass _createCupertinoSpellCheckSuggestionsToolbarBridge() {
     constructors: {
       '': (visitor, positional, named) {
         final key = D4.getOptionalNamedArg<$flutter_59.Key?>(named, 'key');
-        final anchors = D4.getRequiredNamedArg<$flutter_165.TextSelectionToolbarAnchors>(named, 'anchors', 'CupertinoSpellCheckSuggestionsToolbar');
+        final anchors = D4.getRequiredNamedArg<$flutter_164.TextSelectionToolbarAnchors>(named, 'anchors', 'CupertinoSpellCheckSuggestionsToolbar');
         if (!named.containsKey('buttonItems') || named['buttonItems'] == null) {
           throw ArgumentError('CupertinoSpellCheckSuggestionsToolbar: Missing required named argument "buttonItems"');
         }
-        final buttonItems = D4.coerceList<$flutter_110.ContextMenuButtonItem>(named['buttonItems'], 'buttonItems');
+        final buttonItems = D4.coerceList<$flutter_109.ContextMenuButtonItem>(named['buttonItems'], 'buttonItems');
         return $flutter_44.CupertinoSpellCheckSuggestionsToolbar(key: key, anchors: anchors, buttonItems: buttonItems);
       },
       'editableText': (visitor, positional, named) {
         final key = D4.getOptionalNamedArg<$flutter_59.Key?>(named, 'key');
-        final editableTextState = D4.getRequiredNamedArg<$flutter_118.EditableTextState>(named, 'editableTextState', 'CupertinoSpellCheckSuggestionsToolbar');
+        final editableTextState = D4.getRequiredNamedArg<$flutter_117.EditableTextState>(named, 'editableTextState', 'CupertinoSpellCheckSuggestionsToolbar');
         return $flutter_44.CupertinoSpellCheckSuggestionsToolbar.editableText(key: key, editableTextState: editableTextState);
       },
     },
@@ -16180,7 +16099,7 @@ BridgedClass _createCupertinoSpellCheckSuggestionsToolbarBridge() {
       'build': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_44.CupertinoSpellCheckSuggestionsToolbar>(target, 'CupertinoSpellCheckSuggestionsToolbar');
         D4.requireMinArgs(positional, 1, 'build');
-        final context = D4.getRequiredArg<$flutter_123.BuildContext>(positional, 0, 'context', 'build');
+        final context = D4.getRequiredArg<$flutter_122.BuildContext>(positional, 0, 'context', 'build');
         return (t as dynamic).build(context);
       },
       '==': (visitor, target, positional, named, typeArgs) {
@@ -16194,7 +16113,7 @@ BridgedClass _createCupertinoSpellCheckSuggestionsToolbarBridge() {
     staticMethods: {
       'buildButtonItems': (visitor, positional, named, typeArgs) {
         D4.requireMinArgs(positional, 1, 'buildButtonItems');
-        final editableTextState = D4.getRequiredArg<$flutter_118.EditableTextState>(positional, 0, 'editableTextState', 'buildButtonItems');
+        final editableTextState = D4.getRequiredArg<$flutter_117.EditableTextState>(positional, 0, 'editableTextState', 'buildButtonItems');
         return $flutter_44.CupertinoSpellCheckSuggestionsToolbar.buildButtonItems(editableTextState);
       },
     },
@@ -16257,11 +16176,11 @@ BridgedClass _createCupertinoSwitchBridge() {
         final onActiveThumbImageErrorRaw = named['onActiveThumbImageError'];
         final inactiveThumbImage = D4.getOptionalNamedArg<$flutter_76.ImageProvider<Object>?>(named, 'inactiveThumbImage');
         final onInactiveThumbImageErrorRaw = named['onInactiveThumbImageError'];
-        final trackOutlineColor = D4.getOptionalNamedArg<$flutter_169.WidgetStateProperty<Color?>?>(named, 'trackOutlineColor');
-        final trackOutlineWidth = D4.getOptionalNamedArg<$flutter_169.WidgetStateProperty<double?>?>(named, 'trackOutlineWidth');
-        final thumbIcon = D4.getOptionalNamedArg<$flutter_169.WidgetStateProperty<$flutter_125.Icon>?>(named, 'thumbIcon');
-        final mouseCursor = D4.getOptionalNamedArg<$flutter_169.WidgetStateProperty<$flutter_93.MouseCursor>?>(named, 'mouseCursor');
-        final focusNode = D4.getOptionalNamedArg<$flutter_120.FocusNode?>(named, 'focusNode');
+        final trackOutlineColor = D4.getOptionalNamedArg<$flutter_168.WidgetStateProperty<Color?>?>(named, 'trackOutlineColor');
+        final trackOutlineWidth = D4.getOptionalNamedArg<$flutter_168.WidgetStateProperty<double?>?>(named, 'trackOutlineWidth');
+        final thumbIcon = D4.getOptionalNamedArg<$flutter_168.WidgetStateProperty<$flutter_124.Icon>?>(named, 'thumbIcon');
+        final mouseCursor = D4.getOptionalNamedArg<$flutter_168.WidgetStateProperty<$flutter_92.MouseCursor>?>(named, 'mouseCursor');
+        final focusNode = D4.getOptionalNamedArg<$flutter_119.FocusNode?>(named, 'focusNode');
         final onFocusChangeRaw = named['onFocusChange'];
         final autofocus = D4.getNamedArgWithDefault<bool>(named, 'autofocus', false);
         final dragStartBehavior = D4.getNamedArgWithDefault<$flutter_64.DragStartBehavior>(named, 'dragStartBehavior', $flutter_64.DragStartBehavior.start);
@@ -16495,7 +16414,7 @@ BridgedClass _createCupertinoTabScaffoldBridge() {
         final backgroundColor = D4.getOptionalNamedArg<Color?>(named, 'backgroundColor');
         final resizeToAvoidBottomInset = D4.getNamedArgWithDefault<bool>(named, 'resizeToAvoidBottomInset', true);
         final restorationId = D4.getOptionalNamedArg<String?>(named, 'restorationId');
-        return $flutter_46.CupertinoTabScaffold(key: key, tabBar: tabBar, tabBuilder: (($flutter_123.BuildContext p0, int p1) { return D4.extractBridgedArg<$flutter_123.Widget>(D4.callInterpreterCallback(visitor!, tabBuilderRaw, [p0, p1]), 'callback', visitor) as $flutter_123.Widget; }) as $flutter_123.Widget Function($flutter_123.BuildContext, int), controller: controller, backgroundColor: backgroundColor, resizeToAvoidBottomInset: resizeToAvoidBottomInset, restorationId: restorationId);
+        return $flutter_46.CupertinoTabScaffold(key: key, tabBar: tabBar, tabBuilder: (($flutter_122.BuildContext p0, int p1) { return D4.extractBridgedArg<$flutter_122.Widget>(D4.callInterpreterCallback(visitor!, tabBuilderRaw, [p0, p1]), 'callback', visitor) as $flutter_122.Widget; }) as $flutter_122.Widget Function($flutter_122.BuildContext, int), controller: controller, backgroundColor: backgroundColor, resizeToAvoidBottomInset: resizeToAvoidBottomInset, restorationId: restorationId);
       },
     },
     getters: {
@@ -16705,9 +16624,9 @@ BridgedClass _createCupertinoTabViewBridge() {
       '': (visitor, positional, named) {
         final key = D4.getOptionalNamedArg<$flutter_59.Key?>(named, 'key');
         final builderRaw = named['builder'];
-        final navigatorKey = D4.getOptionalNamedArg<$flutter_123.GlobalKey<$flutter_134.NavigatorState>?>(named, 'navigatorKey');
+        final navigatorKey = D4.getOptionalNamedArg<$flutter_122.GlobalKey<$flutter_133.NavigatorState>?>(named, 'navigatorKey');
         final defaultTitle = D4.getOptionalNamedArg<String?>(named, 'defaultTitle');
-        Map<String, $flutter_123.Widget Function($flutter_123.BuildContext)>? routes;
+        Map<String, $flutter_122.Widget Function($flutter_122.BuildContext)>? routes;
         if (named.containsKey('routes') && named['routes'] != null) {
           // Convert map with function values inline
           final routesRaw = named['routes'] as Map?;
@@ -16718,11 +16637,11 @@ BridgedClass _createCupertinoTabViewBridge() {
               if (v == null) {
                 // Skip null values for non-nullable function type
               } else if (v is Callable) {
-                routes ??= <String, $flutter_123.Widget Function($flutter_123.BuildContext)>{};
-                routes![k] = (($flutter_123.BuildContext p0) { return D4.extractBridgedArg<$flutter_123.Widget>(D4.callInterpreterCallback(visitor, v, [p0]), 'callback', visitor) as $flutter_123.Widget; }) as $flutter_123.Widget Function($flutter_123.BuildContext);
+                routes ??= <String, $flutter_122.Widget Function($flutter_122.BuildContext)>{};
+                routes![k] = (($flutter_122.BuildContext p0) { return D4.extractBridgedArg<$flutter_122.Widget>(D4.callInterpreterCallback(visitor, v, [p0]), 'callback', visitor) as $flutter_122.Widget; }) as $flutter_122.Widget Function($flutter_122.BuildContext);
               } else {
-                routes ??= <String, $flutter_123.Widget Function($flutter_123.BuildContext)>{};
-                routes![k] = v as $flutter_123.Widget Function($flutter_123.BuildContext);
+                routes ??= <String, $flutter_122.Widget Function($flutter_122.BuildContext)>{};
+                routes![k] = v as $flutter_122.Widget Function($flutter_122.BuildContext);
               }
             }
           }
@@ -16732,10 +16651,10 @@ BridgedClass _createCupertinoTabViewBridge() {
         final onGenerateRouteRaw = named['onGenerateRoute'];
         final onUnknownRouteRaw = named['onUnknownRoute'];
         final navigatorObservers = named.containsKey('navigatorObservers') && named['navigatorObservers'] != null
-            ? D4.coerceList<$flutter_134.NavigatorObserver>(named['navigatorObservers'], 'navigatorObservers')
-            : const <$flutter_134.NavigatorObserver>[];
+            ? D4.coerceList<$flutter_133.NavigatorObserver>(named['navigatorObservers'], 'navigatorObservers')
+            : const <$flutter_133.NavigatorObserver>[];
         final restorationScopeId = D4.getOptionalNamedArg<String?>(named, 'restorationScopeId');
-        return $flutter_47.CupertinoTabView(key: key, builder: builderRaw == null ? null : (($flutter_123.BuildContext p0) { return D4.extractBridgedArg<$flutter_123.Widget>(D4.callInterpreterCallback(visitor!, builderRaw, [p0]), 'callback', visitor) as $flutter_123.Widget; }) as $flutter_123.Widget Function($flutter_123.BuildContext), navigatorKey: navigatorKey, defaultTitle: defaultTitle, routes: routes, onGenerateRoute: onGenerateRouteRaw == null ? null : (($flutter_134.RouteSettings p0) { return D4.extractBridgedArg<$flutter_134.Route<dynamic>?>(D4.callInterpreterCallback(visitor!, onGenerateRouteRaw, [p0]), 'callback', visitor) as $flutter_134.Route<dynamic>?; }) as $flutter_134.Route<dynamic>? Function($flutter_134.RouteSettings), onUnknownRoute: onUnknownRouteRaw == null ? null : (($flutter_134.RouteSettings p0) { return D4.extractBridgedArg<$flutter_134.Route<dynamic>?>(D4.callInterpreterCallback(visitor!, onUnknownRouteRaw, [p0]), 'callback', visitor) as $flutter_134.Route<dynamic>?; }) as $flutter_134.Route<dynamic>? Function($flutter_134.RouteSettings), navigatorObservers: navigatorObservers, restorationScopeId: restorationScopeId);
+        return $flutter_47.CupertinoTabView(key: key, builder: builderRaw == null ? null : (($flutter_122.BuildContext p0) { return D4.extractBridgedArg<$flutter_122.Widget>(D4.callInterpreterCallback(visitor!, builderRaw, [p0]), 'callback', visitor) as $flutter_122.Widget; }) as $flutter_122.Widget Function($flutter_122.BuildContext), navigatorKey: navigatorKey, defaultTitle: defaultTitle, routes: routes, onGenerateRoute: onGenerateRouteRaw == null ? null : (($flutter_133.RouteSettings p0) { return D4.extractBridgedArg<$flutter_133.Route<dynamic>?>(D4.callInterpreterCallback(visitor!, onGenerateRouteRaw, [p0]), 'callback', visitor) as $flutter_133.Route<dynamic>?; }) as $flutter_133.Route<dynamic>? Function($flutter_133.RouteSettings), onUnknownRoute: onUnknownRouteRaw == null ? null : (($flutter_133.RouteSettings p0) { return D4.extractBridgedArg<$flutter_133.Route<dynamic>?>(D4.callInterpreterCallback(visitor!, onUnknownRouteRaw, [p0]), 'callback', visitor) as $flutter_133.Route<dynamic>?; }) as $flutter_133.Route<dynamic>? Function($flutter_133.RouteSettings), navigatorObservers: navigatorObservers, restorationScopeId: restorationScopeId);
       },
     },
     getters: {
@@ -16849,48 +16768,47 @@ BridgedClass _createCupertinoTextFieldBridge() {
     constructors: {
       '': (visitor, positional, named) {
         final key = D4.getOptionalNamedArg<$flutter_59.Key?>(named, 'key');
-        final controller = D4.getOptionalNamedArg<$flutter_118.TextEditingController?>(named, 'controller');
-        final focusNode = D4.getOptionalNamedArg<$flutter_120.FocusNode?>(named, 'focusNode');
-        final undoController = D4.getOptionalNamedArg<$flutter_167.UndoHistoryController?>(named, 'undoController');
+        final controller = D4.getOptionalNamedArg<$flutter_117.TextEditingController?>(named, 'controller');
+        final focusNode = D4.getOptionalNamedArg<$flutter_119.FocusNode?>(named, 'focusNode');
+        final undoController = D4.getOptionalNamedArg<$flutter_166.UndoHistoryController?>(named, 'undoController');
         final padding = D4.getNamedArgWithDefault<$flutter_74.EdgeInsetsGeometry>(named, 'padding', const $aux_flutter.EdgeInsets.all(7.0));
         final placeholder = D4.getOptionalNamedArg<String?>(named, 'placeholder');
         final placeholderStyle = D4.getNamedArgWithDefault<$flutter_83.TextStyle?>(named, 'placeholderStyle', const $flutter_83.TextStyle(fontWeight: $aux_flutter.FontWeight.w400, color: $flutter_10.CupertinoColors.placeholderText));
-        final prefix = D4.getOptionalNamedArg<$flutter_123.Widget?>(named, 'prefix');
+        final prefix = D4.getOptionalNamedArg<$flutter_122.Widget?>(named, 'prefix');
         final prefixMode = D4.getNamedArgWithDefault<$flutter_48.OverlayVisibilityMode>(named, 'prefixMode', $flutter_48.OverlayVisibilityMode.always);
-        final suffix = D4.getOptionalNamedArg<$flutter_123.Widget?>(named, 'suffix');
+        final suffix = D4.getOptionalNamedArg<$flutter_122.Widget?>(named, 'suffix');
         final suffixMode = D4.getNamedArgWithDefault<$flutter_48.OverlayVisibilityMode>(named, 'suffixMode', $flutter_48.OverlayVisibilityMode.always);
-        final crossAxisAlignment = D4.getNamedArgWithDefault<$flutter_87.CrossAxisAlignment>(named, 'crossAxisAlignment', $flutter_87.CrossAxisAlignment.center);
+        final crossAxisAlignment = D4.getNamedArgWithDefault<$flutter_86.CrossAxisAlignment>(named, 'crossAxisAlignment', $flutter_86.CrossAxisAlignment.center);
         final clearButtonMode = D4.getNamedArgWithDefault<$flutter_48.OverlayVisibilityMode>(named, 'clearButtonMode', $flutter_48.OverlayVisibilityMode.never);
         final clearButtonSemanticLabel = D4.getOptionalNamedArg<String?>(named, 'clearButtonSemanticLabel');
-        final keyboardType = D4.getOptionalNamedArg<$flutter_98.TextInputType?>(named, 'keyboardType');
-        final textInputAction = D4.getOptionalNamedArg<$flutter_98.TextInputAction?>(named, 'textInputAction');
-        final textCapitalization = D4.getNamedArgWithDefault<$flutter_98.TextCapitalization>(named, 'textCapitalization', $flutter_98.TextCapitalization.none);
+        final keyboardType = D4.getOptionalNamedArg<$flutter_97.TextInputType?>(named, 'keyboardType');
+        final textInputAction = D4.getOptionalNamedArg<$flutter_97.TextInputAction?>(named, 'textInputAction');
+        final textCapitalization = D4.getNamedArgWithDefault<$flutter_97.TextCapitalization>(named, 'textCapitalization', $flutter_97.TextCapitalization.none);
         final style = D4.getOptionalNamedArg<$flutter_83.TextStyle?>(named, 'style');
         final strutStyle = D4.getOptionalNamedArg<$flutter_79.StrutStyle?>(named, 'strutStyle');
         final textAlign = D4.getNamedArgWithDefault<TextAlign>(named, 'textAlign', $dart_ui.TextAlign.start);
         final textAlignVertical = D4.getOptionalNamedArg<$flutter_67.TextAlignVertical?>(named, 'textAlignVertical');
         final textDirection = D4.getOptionalNamedArg<TextDirection?>(named, 'textDirection');
         final readOnly = D4.getNamedArgWithDefault<bool>(named, 'readOnly', false);
-        final toolbarOptions = D4.getOptionalNamedArg<$flutter_118.ToolbarOptions?>(named, 'toolbarOptions');
         final showCursor = D4.getOptionalNamedArg<bool?>(named, 'showCursor');
         final autofocus = D4.getNamedArgWithDefault<bool>(named, 'autofocus', false);
         final obscuringCharacter = D4.getNamedArgWithDefault<String>(named, 'obscuringCharacter', '•');
         final obscureText = D4.getNamedArgWithDefault<bool>(named, 'obscureText', false);
         final autocorrect = D4.getNamedArgWithDefault<bool?>(named, 'autocorrect', true);
-        final smartDashesType = D4.getOptionalNamedArg<$flutter_98.SmartDashesType?>(named, 'smartDashesType');
-        final smartQuotesType = D4.getOptionalNamedArg<$flutter_98.SmartQuotesType?>(named, 'smartQuotesType');
+        final smartDashesType = D4.getOptionalNamedArg<$flutter_97.SmartDashesType?>(named, 'smartDashesType');
+        final smartQuotesType = D4.getOptionalNamedArg<$flutter_97.SmartQuotesType?>(named, 'smartQuotesType');
         final enableSuggestions = D4.getNamedArgWithDefault<bool>(named, 'enableSuggestions', true);
         final maxLines = D4.getNamedArgWithDefault<int?>(named, 'maxLines', 1);
         final minLines = D4.getOptionalNamedArg<int?>(named, 'minLines');
         final expands = D4.getNamedArgWithDefault<bool>(named, 'expands', false);
         final maxLength = D4.getOptionalNamedArg<int?>(named, 'maxLength');
-        final maxLengthEnforcement = D4.getOptionalNamedArg<$flutter_97.MaxLengthEnforcement?>(named, 'maxLengthEnforcement');
+        final maxLengthEnforcement = D4.getOptionalNamedArg<$flutter_96.MaxLengthEnforcement?>(named, 'maxLengthEnforcement');
         final onChangedRaw = named['onChanged'];
         final onEditingCompleteRaw = named['onEditingComplete'];
         final onSubmittedRaw = named['onSubmitted'];
         final onTapOutsideRaw = named['onTapOutside'];
         final onTapUpOutsideRaw = named['onTapUpOutside'];
-        final inputFormatters = D4.coerceListOrNull<$flutter_97.TextInputFormatter>(named['inputFormatters'], 'inputFormatters');
+        final inputFormatters = D4.coerceListOrNull<$flutter_96.TextInputFormatter>(named['inputFormatters'], 'inputFormatters');
         final enabled = D4.getNamedArgWithDefault<bool>(named, 'enabled', true);
         final cursorWidth = D4.getNamedArgWithDefault<double>(named, 'cursorWidth', 2.0);
         final cursorHeight = D4.getOptionalNamedArg<double?>(named, 'cursorHeight');
@@ -16904,108 +16822,107 @@ BridgedClass _createCupertinoTextFieldBridge() {
         final dragStartBehavior = D4.getNamedArgWithDefault<$flutter_64.DragStartBehavior>(named, 'dragStartBehavior', $flutter_64.DragStartBehavior.start);
         final enableInteractiveSelection = D4.getOptionalNamedArg<bool?>(named, 'enableInteractiveSelection');
         final selectAllOnFocus = D4.getOptionalNamedArg<bool?>(named, 'selectAllOnFocus');
-        final selectionControls = D4.getOptionalNamedArg<$flutter_164.TextSelectionControls?>(named, 'selectionControls');
+        final selectionControls = D4.getOptionalNamedArg<$flutter_163.TextSelectionControls?>(named, 'selectionControls');
         final onTapRaw = named['onTap'];
-        final scrollController = D4.getOptionalNamedArg<$flutter_148.ScrollController?>(named, 'scrollController');
-        final scrollPhysics = D4.getOptionalNamedArg<$flutter_150.ScrollPhysics?>(named, 'scrollPhysics');
+        final scrollController = D4.getOptionalNamedArg<$flutter_147.ScrollController?>(named, 'scrollController');
+        final scrollPhysics = D4.getOptionalNamedArg<$flutter_149.ScrollPhysics?>(named, 'scrollPhysics');
         final autofillHints = named.containsKey('autofillHints') && named['autofillHints'] != null
             ? D4.coerceListOrNull<String>(named['autofillHints'], 'autofillHints')
             : const <String>[];
-        final contentInsertionConfiguration = D4.getOptionalNamedArg<$flutter_118.ContentInsertionConfiguration?>(named, 'contentInsertionConfiguration');
+        final contentInsertionConfiguration = D4.getOptionalNamedArg<$flutter_117.ContentInsertionConfiguration?>(named, 'contentInsertionConfiguration');
         final clipBehavior = D4.getNamedArgWithDefault<Clip>(named, 'clipBehavior', $dart_ui.Clip.hardEdge);
         final restorationId = D4.getOptionalNamedArg<String?>(named, 'restorationId');
         final scribbleEnabled = D4.getNamedArgWithDefault<bool>(named, 'scribbleEnabled', true);
         final stylusHandwritingEnabled = D4.getNamedArgWithDefault<bool>(named, 'stylusHandwritingEnabled', $aux_flutter.EditableText.defaultStylusHandwritingEnabled);
         final enableIMEPersonalizedLearning = D4.getNamedArgWithDefault<bool>(named, 'enableIMEPersonalizedLearning', true);
         final enableInlinePrediction = D4.getOptionalNamedArg<bool?>(named, 'enableInlinePrediction');
-        final spellCheckConfiguration = D4.getOptionalNamedArg<$flutter_161.SpellCheckConfiguration?>(named, 'spellCheckConfiguration');
-        final magnifierConfiguration = D4.getOptionalNamedArg<$flutter_132.TextMagnifierConfiguration?>(named, 'magnifierConfiguration');
+        final spellCheckConfiguration = D4.getOptionalNamedArg<$flutter_160.SpellCheckConfiguration?>(named, 'spellCheckConfiguration');
+        final magnifierConfiguration = D4.getOptionalNamedArg<$flutter_131.TextMagnifierConfiguration?>(named, 'magnifierConfiguration');
         if (!named.containsKey('groupId') && !named.containsKey('decoration') && !named.containsKey('contextMenuBuilder')) {
-          return $flutter_48.CupertinoTextField(key: key, controller: controller, focusNode: focusNode, undoController: undoController, padding: padding, placeholder: placeholder, placeholderStyle: placeholderStyle, prefix: prefix, prefixMode: prefixMode, suffix: suffix, suffixMode: suffixMode, crossAxisAlignment: crossAxisAlignment, clearButtonMode: clearButtonMode, clearButtonSemanticLabel: clearButtonSemanticLabel, keyboardType: keyboardType, textInputAction: textInputAction, textCapitalization: textCapitalization, style: style, strutStyle: strutStyle, textAlign: textAlign, textAlignVertical: textAlignVertical, textDirection: textDirection, readOnly: readOnly, toolbarOptions: toolbarOptions, showCursor: showCursor, autofocus: autofocus, obscuringCharacter: obscuringCharacter, obscureText: obscureText, autocorrect: autocorrect, smartDashesType: smartDashesType, smartQuotesType: smartQuotesType, enableSuggestions: enableSuggestions, maxLines: maxLines, minLines: minLines, expands: expands, maxLength: maxLength, maxLengthEnforcement: maxLengthEnforcement, onChanged: onChangedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onEditingComplete: onEditingCompleteRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onEditingCompleteRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onSubmitted: onSubmittedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onSubmittedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTapOutside: onTapOutsideRaw == null ? null : ($flutter_61.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onTapOutsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTapUpOutside: onTapUpOutsideRaw == null ? null : ($flutter_61.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onTapUpOutsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, inputFormatters: inputFormatters, enabled: enabled, cursorWidth: cursorWidth, cursorHeight: cursorHeight, cursorRadius: cursorRadius, cursorOpacityAnimates: cursorOpacityAnimates, cursorColor: cursorColor, selectionHeightStyle: selectionHeightStyle, selectionWidthStyle: selectionWidthStyle, keyboardAppearance: keyboardAppearance, scrollPadding: scrollPadding, dragStartBehavior: dragStartBehavior, enableInteractiveSelection: enableInteractiveSelection, selectAllOnFocus: selectAllOnFocus, selectionControls: selectionControls, onTap: onTapRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onTapRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, scrollController: scrollController, scrollPhysics: scrollPhysics, autofillHints: autofillHints, contentInsertionConfiguration: contentInsertionConfiguration, clipBehavior: clipBehavior, restorationId: restorationId, scribbleEnabled: scribbleEnabled, stylusHandwritingEnabled: stylusHandwritingEnabled, enableIMEPersonalizedLearning: enableIMEPersonalizedLearning, enableInlinePrediction: enableInlinePrediction, spellCheckConfiguration: spellCheckConfiguration, magnifierConfiguration: magnifierConfiguration);
+          return $flutter_48.CupertinoTextField(key: key, controller: controller, focusNode: focusNode, undoController: undoController, padding: padding, placeholder: placeholder, placeholderStyle: placeholderStyle, prefix: prefix, prefixMode: prefixMode, suffix: suffix, suffixMode: suffixMode, crossAxisAlignment: crossAxisAlignment, clearButtonMode: clearButtonMode, clearButtonSemanticLabel: clearButtonSemanticLabel, keyboardType: keyboardType, textInputAction: textInputAction, textCapitalization: textCapitalization, style: style, strutStyle: strutStyle, textAlign: textAlign, textAlignVertical: textAlignVertical, textDirection: textDirection, readOnly: readOnly, showCursor: showCursor, autofocus: autofocus, obscuringCharacter: obscuringCharacter, obscureText: obscureText, autocorrect: autocorrect, smartDashesType: smartDashesType, smartQuotesType: smartQuotesType, enableSuggestions: enableSuggestions, maxLines: maxLines, minLines: minLines, expands: expands, maxLength: maxLength, maxLengthEnforcement: maxLengthEnforcement, onChanged: onChangedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onEditingComplete: onEditingCompleteRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onEditingCompleteRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onSubmitted: onSubmittedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onSubmittedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTapOutside: onTapOutsideRaw == null ? null : ($flutter_61.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onTapOutsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTapUpOutside: onTapUpOutsideRaw == null ? null : ($flutter_61.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onTapUpOutsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, inputFormatters: inputFormatters, enabled: enabled, cursorWidth: cursorWidth, cursorHeight: cursorHeight, cursorRadius: cursorRadius, cursorOpacityAnimates: cursorOpacityAnimates, cursorColor: cursorColor, selectionHeightStyle: selectionHeightStyle, selectionWidthStyle: selectionWidthStyle, keyboardAppearance: keyboardAppearance, scrollPadding: scrollPadding, dragStartBehavior: dragStartBehavior, enableInteractiveSelection: enableInteractiveSelection, selectAllOnFocus: selectAllOnFocus, selectionControls: selectionControls, onTap: onTapRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onTapRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, scrollController: scrollController, scrollPhysics: scrollPhysics, autofillHints: autofillHints, contentInsertionConfiguration: contentInsertionConfiguration, clipBehavior: clipBehavior, restorationId: restorationId, scribbleEnabled: scribbleEnabled, stylusHandwritingEnabled: stylusHandwritingEnabled, enableIMEPersonalizedLearning: enableIMEPersonalizedLearning, enableInlinePrediction: enableInlinePrediction, spellCheckConfiguration: spellCheckConfiguration, magnifierConfiguration: magnifierConfiguration);
         }
         if (named.containsKey('groupId') && !named.containsKey('decoration') && !named.containsKey('contextMenuBuilder')) {
           final groupId = D4.getRequiredNamedArg<Object>(named, 'groupId', 'CupertinoTextField');
-          return $flutter_48.CupertinoTextField(key: key, controller: controller, focusNode: focusNode, undoController: undoController, padding: padding, placeholder: placeholder, placeholderStyle: placeholderStyle, prefix: prefix, prefixMode: prefixMode, suffix: suffix, suffixMode: suffixMode, crossAxisAlignment: crossAxisAlignment, clearButtonMode: clearButtonMode, clearButtonSemanticLabel: clearButtonSemanticLabel, keyboardType: keyboardType, textInputAction: textInputAction, textCapitalization: textCapitalization, style: style, strutStyle: strutStyle, textAlign: textAlign, textAlignVertical: textAlignVertical, textDirection: textDirection, readOnly: readOnly, toolbarOptions: toolbarOptions, showCursor: showCursor, autofocus: autofocus, obscuringCharacter: obscuringCharacter, obscureText: obscureText, autocorrect: autocorrect, smartDashesType: smartDashesType, smartQuotesType: smartQuotesType, enableSuggestions: enableSuggestions, maxLines: maxLines, minLines: minLines, expands: expands, maxLength: maxLength, maxLengthEnforcement: maxLengthEnforcement, onChanged: onChangedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onEditingComplete: onEditingCompleteRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onEditingCompleteRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onSubmitted: onSubmittedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onSubmittedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTapOutside: onTapOutsideRaw == null ? null : ($flutter_61.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onTapOutsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTapUpOutside: onTapUpOutsideRaw == null ? null : ($flutter_61.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onTapUpOutsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, inputFormatters: inputFormatters, enabled: enabled, cursorWidth: cursorWidth, cursorHeight: cursorHeight, cursorRadius: cursorRadius, cursorOpacityAnimates: cursorOpacityAnimates, cursorColor: cursorColor, selectionHeightStyle: selectionHeightStyle, selectionWidthStyle: selectionWidthStyle, keyboardAppearance: keyboardAppearance, scrollPadding: scrollPadding, dragStartBehavior: dragStartBehavior, enableInteractiveSelection: enableInteractiveSelection, selectAllOnFocus: selectAllOnFocus, selectionControls: selectionControls, onTap: onTapRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onTapRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, scrollController: scrollController, scrollPhysics: scrollPhysics, autofillHints: autofillHints, contentInsertionConfiguration: contentInsertionConfiguration, clipBehavior: clipBehavior, restorationId: restorationId, scribbleEnabled: scribbleEnabled, stylusHandwritingEnabled: stylusHandwritingEnabled, enableIMEPersonalizedLearning: enableIMEPersonalizedLearning, enableInlinePrediction: enableInlinePrediction, spellCheckConfiguration: spellCheckConfiguration, magnifierConfiguration: magnifierConfiguration, groupId: groupId);
+          return $flutter_48.CupertinoTextField(key: key, controller: controller, focusNode: focusNode, undoController: undoController, padding: padding, placeholder: placeholder, placeholderStyle: placeholderStyle, prefix: prefix, prefixMode: prefixMode, suffix: suffix, suffixMode: suffixMode, crossAxisAlignment: crossAxisAlignment, clearButtonMode: clearButtonMode, clearButtonSemanticLabel: clearButtonSemanticLabel, keyboardType: keyboardType, textInputAction: textInputAction, textCapitalization: textCapitalization, style: style, strutStyle: strutStyle, textAlign: textAlign, textAlignVertical: textAlignVertical, textDirection: textDirection, readOnly: readOnly, showCursor: showCursor, autofocus: autofocus, obscuringCharacter: obscuringCharacter, obscureText: obscureText, autocorrect: autocorrect, smartDashesType: smartDashesType, smartQuotesType: smartQuotesType, enableSuggestions: enableSuggestions, maxLines: maxLines, minLines: minLines, expands: expands, maxLength: maxLength, maxLengthEnforcement: maxLengthEnforcement, onChanged: onChangedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onEditingComplete: onEditingCompleteRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onEditingCompleteRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onSubmitted: onSubmittedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onSubmittedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTapOutside: onTapOutsideRaw == null ? null : ($flutter_61.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onTapOutsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTapUpOutside: onTapUpOutsideRaw == null ? null : ($flutter_61.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onTapUpOutsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, inputFormatters: inputFormatters, enabled: enabled, cursorWidth: cursorWidth, cursorHeight: cursorHeight, cursorRadius: cursorRadius, cursorOpacityAnimates: cursorOpacityAnimates, cursorColor: cursorColor, selectionHeightStyle: selectionHeightStyle, selectionWidthStyle: selectionWidthStyle, keyboardAppearance: keyboardAppearance, scrollPadding: scrollPadding, dragStartBehavior: dragStartBehavior, enableInteractiveSelection: enableInteractiveSelection, selectAllOnFocus: selectAllOnFocus, selectionControls: selectionControls, onTap: onTapRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onTapRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, scrollController: scrollController, scrollPhysics: scrollPhysics, autofillHints: autofillHints, contentInsertionConfiguration: contentInsertionConfiguration, clipBehavior: clipBehavior, restorationId: restorationId, scribbleEnabled: scribbleEnabled, stylusHandwritingEnabled: stylusHandwritingEnabled, enableIMEPersonalizedLearning: enableIMEPersonalizedLearning, enableInlinePrediction: enableInlinePrediction, spellCheckConfiguration: spellCheckConfiguration, magnifierConfiguration: magnifierConfiguration, groupId: groupId);
         }
         if (!named.containsKey('groupId') && named.containsKey('decoration') && !named.containsKey('contextMenuBuilder')) {
           final decoration = D4.getRequiredNamedArg<$flutter_72.BoxDecoration?>(named, 'decoration', 'CupertinoTextField');
-          return $flutter_48.CupertinoTextField(key: key, controller: controller, focusNode: focusNode, undoController: undoController, padding: padding, placeholder: placeholder, placeholderStyle: placeholderStyle, prefix: prefix, prefixMode: prefixMode, suffix: suffix, suffixMode: suffixMode, crossAxisAlignment: crossAxisAlignment, clearButtonMode: clearButtonMode, clearButtonSemanticLabel: clearButtonSemanticLabel, keyboardType: keyboardType, textInputAction: textInputAction, textCapitalization: textCapitalization, style: style, strutStyle: strutStyle, textAlign: textAlign, textAlignVertical: textAlignVertical, textDirection: textDirection, readOnly: readOnly, toolbarOptions: toolbarOptions, showCursor: showCursor, autofocus: autofocus, obscuringCharacter: obscuringCharacter, obscureText: obscureText, autocorrect: autocorrect, smartDashesType: smartDashesType, smartQuotesType: smartQuotesType, enableSuggestions: enableSuggestions, maxLines: maxLines, minLines: minLines, expands: expands, maxLength: maxLength, maxLengthEnforcement: maxLengthEnforcement, onChanged: onChangedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onEditingComplete: onEditingCompleteRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onEditingCompleteRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onSubmitted: onSubmittedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onSubmittedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTapOutside: onTapOutsideRaw == null ? null : ($flutter_61.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onTapOutsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTapUpOutside: onTapUpOutsideRaw == null ? null : ($flutter_61.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onTapUpOutsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, inputFormatters: inputFormatters, enabled: enabled, cursorWidth: cursorWidth, cursorHeight: cursorHeight, cursorRadius: cursorRadius, cursorOpacityAnimates: cursorOpacityAnimates, cursorColor: cursorColor, selectionHeightStyle: selectionHeightStyle, selectionWidthStyle: selectionWidthStyle, keyboardAppearance: keyboardAppearance, scrollPadding: scrollPadding, dragStartBehavior: dragStartBehavior, enableInteractiveSelection: enableInteractiveSelection, selectAllOnFocus: selectAllOnFocus, selectionControls: selectionControls, onTap: onTapRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onTapRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, scrollController: scrollController, scrollPhysics: scrollPhysics, autofillHints: autofillHints, contentInsertionConfiguration: contentInsertionConfiguration, clipBehavior: clipBehavior, restorationId: restorationId, scribbleEnabled: scribbleEnabled, stylusHandwritingEnabled: stylusHandwritingEnabled, enableIMEPersonalizedLearning: enableIMEPersonalizedLearning, enableInlinePrediction: enableInlinePrediction, spellCheckConfiguration: spellCheckConfiguration, magnifierConfiguration: magnifierConfiguration, decoration: decoration);
+          return $flutter_48.CupertinoTextField(key: key, controller: controller, focusNode: focusNode, undoController: undoController, padding: padding, placeholder: placeholder, placeholderStyle: placeholderStyle, prefix: prefix, prefixMode: prefixMode, suffix: suffix, suffixMode: suffixMode, crossAxisAlignment: crossAxisAlignment, clearButtonMode: clearButtonMode, clearButtonSemanticLabel: clearButtonSemanticLabel, keyboardType: keyboardType, textInputAction: textInputAction, textCapitalization: textCapitalization, style: style, strutStyle: strutStyle, textAlign: textAlign, textAlignVertical: textAlignVertical, textDirection: textDirection, readOnly: readOnly, showCursor: showCursor, autofocus: autofocus, obscuringCharacter: obscuringCharacter, obscureText: obscureText, autocorrect: autocorrect, smartDashesType: smartDashesType, smartQuotesType: smartQuotesType, enableSuggestions: enableSuggestions, maxLines: maxLines, minLines: minLines, expands: expands, maxLength: maxLength, maxLengthEnforcement: maxLengthEnforcement, onChanged: onChangedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onEditingComplete: onEditingCompleteRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onEditingCompleteRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onSubmitted: onSubmittedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onSubmittedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTapOutside: onTapOutsideRaw == null ? null : ($flutter_61.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onTapOutsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTapUpOutside: onTapUpOutsideRaw == null ? null : ($flutter_61.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onTapUpOutsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, inputFormatters: inputFormatters, enabled: enabled, cursorWidth: cursorWidth, cursorHeight: cursorHeight, cursorRadius: cursorRadius, cursorOpacityAnimates: cursorOpacityAnimates, cursorColor: cursorColor, selectionHeightStyle: selectionHeightStyle, selectionWidthStyle: selectionWidthStyle, keyboardAppearance: keyboardAppearance, scrollPadding: scrollPadding, dragStartBehavior: dragStartBehavior, enableInteractiveSelection: enableInteractiveSelection, selectAllOnFocus: selectAllOnFocus, selectionControls: selectionControls, onTap: onTapRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onTapRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, scrollController: scrollController, scrollPhysics: scrollPhysics, autofillHints: autofillHints, contentInsertionConfiguration: contentInsertionConfiguration, clipBehavior: clipBehavior, restorationId: restorationId, scribbleEnabled: scribbleEnabled, stylusHandwritingEnabled: stylusHandwritingEnabled, enableIMEPersonalizedLearning: enableIMEPersonalizedLearning, enableInlinePrediction: enableInlinePrediction, spellCheckConfiguration: spellCheckConfiguration, magnifierConfiguration: magnifierConfiguration, decoration: decoration);
         }
         if (named.containsKey('groupId') && named.containsKey('decoration') && !named.containsKey('contextMenuBuilder')) {
           final groupId = D4.getRequiredNamedArg<Object>(named, 'groupId', 'CupertinoTextField');
           final decoration = D4.getRequiredNamedArg<$flutter_72.BoxDecoration?>(named, 'decoration', 'CupertinoTextField');
-          return $flutter_48.CupertinoTextField(key: key, controller: controller, focusNode: focusNode, undoController: undoController, padding: padding, placeholder: placeholder, placeholderStyle: placeholderStyle, prefix: prefix, prefixMode: prefixMode, suffix: suffix, suffixMode: suffixMode, crossAxisAlignment: crossAxisAlignment, clearButtonMode: clearButtonMode, clearButtonSemanticLabel: clearButtonSemanticLabel, keyboardType: keyboardType, textInputAction: textInputAction, textCapitalization: textCapitalization, style: style, strutStyle: strutStyle, textAlign: textAlign, textAlignVertical: textAlignVertical, textDirection: textDirection, readOnly: readOnly, toolbarOptions: toolbarOptions, showCursor: showCursor, autofocus: autofocus, obscuringCharacter: obscuringCharacter, obscureText: obscureText, autocorrect: autocorrect, smartDashesType: smartDashesType, smartQuotesType: smartQuotesType, enableSuggestions: enableSuggestions, maxLines: maxLines, minLines: minLines, expands: expands, maxLength: maxLength, maxLengthEnforcement: maxLengthEnforcement, onChanged: onChangedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onEditingComplete: onEditingCompleteRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onEditingCompleteRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onSubmitted: onSubmittedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onSubmittedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTapOutside: onTapOutsideRaw == null ? null : ($flutter_61.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onTapOutsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTapUpOutside: onTapUpOutsideRaw == null ? null : ($flutter_61.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onTapUpOutsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, inputFormatters: inputFormatters, enabled: enabled, cursorWidth: cursorWidth, cursorHeight: cursorHeight, cursorRadius: cursorRadius, cursorOpacityAnimates: cursorOpacityAnimates, cursorColor: cursorColor, selectionHeightStyle: selectionHeightStyle, selectionWidthStyle: selectionWidthStyle, keyboardAppearance: keyboardAppearance, scrollPadding: scrollPadding, dragStartBehavior: dragStartBehavior, enableInteractiveSelection: enableInteractiveSelection, selectAllOnFocus: selectAllOnFocus, selectionControls: selectionControls, onTap: onTapRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onTapRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, scrollController: scrollController, scrollPhysics: scrollPhysics, autofillHints: autofillHints, contentInsertionConfiguration: contentInsertionConfiguration, clipBehavior: clipBehavior, restorationId: restorationId, scribbleEnabled: scribbleEnabled, stylusHandwritingEnabled: stylusHandwritingEnabled, enableIMEPersonalizedLearning: enableIMEPersonalizedLearning, enableInlinePrediction: enableInlinePrediction, spellCheckConfiguration: spellCheckConfiguration, magnifierConfiguration: magnifierConfiguration, groupId: groupId, decoration: decoration);
+          return $flutter_48.CupertinoTextField(key: key, controller: controller, focusNode: focusNode, undoController: undoController, padding: padding, placeholder: placeholder, placeholderStyle: placeholderStyle, prefix: prefix, prefixMode: prefixMode, suffix: suffix, suffixMode: suffixMode, crossAxisAlignment: crossAxisAlignment, clearButtonMode: clearButtonMode, clearButtonSemanticLabel: clearButtonSemanticLabel, keyboardType: keyboardType, textInputAction: textInputAction, textCapitalization: textCapitalization, style: style, strutStyle: strutStyle, textAlign: textAlign, textAlignVertical: textAlignVertical, textDirection: textDirection, readOnly: readOnly, showCursor: showCursor, autofocus: autofocus, obscuringCharacter: obscuringCharacter, obscureText: obscureText, autocorrect: autocorrect, smartDashesType: smartDashesType, smartQuotesType: smartQuotesType, enableSuggestions: enableSuggestions, maxLines: maxLines, minLines: minLines, expands: expands, maxLength: maxLength, maxLengthEnforcement: maxLengthEnforcement, onChanged: onChangedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onEditingComplete: onEditingCompleteRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onEditingCompleteRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onSubmitted: onSubmittedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onSubmittedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTapOutside: onTapOutsideRaw == null ? null : ($flutter_61.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onTapOutsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTapUpOutside: onTapUpOutsideRaw == null ? null : ($flutter_61.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onTapUpOutsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, inputFormatters: inputFormatters, enabled: enabled, cursorWidth: cursorWidth, cursorHeight: cursorHeight, cursorRadius: cursorRadius, cursorOpacityAnimates: cursorOpacityAnimates, cursorColor: cursorColor, selectionHeightStyle: selectionHeightStyle, selectionWidthStyle: selectionWidthStyle, keyboardAppearance: keyboardAppearance, scrollPadding: scrollPadding, dragStartBehavior: dragStartBehavior, enableInteractiveSelection: enableInteractiveSelection, selectAllOnFocus: selectAllOnFocus, selectionControls: selectionControls, onTap: onTapRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onTapRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, scrollController: scrollController, scrollPhysics: scrollPhysics, autofillHints: autofillHints, contentInsertionConfiguration: contentInsertionConfiguration, clipBehavior: clipBehavior, restorationId: restorationId, scribbleEnabled: scribbleEnabled, stylusHandwritingEnabled: stylusHandwritingEnabled, enableIMEPersonalizedLearning: enableIMEPersonalizedLearning, enableInlinePrediction: enableInlinePrediction, spellCheckConfiguration: spellCheckConfiguration, magnifierConfiguration: magnifierConfiguration, groupId: groupId, decoration: decoration);
         }
         if (!named.containsKey('groupId') && !named.containsKey('decoration') && named.containsKey('contextMenuBuilder')) {
           final contextMenuBuilderRaw = named['contextMenuBuilder'];
-          final contextMenuBuilder = (($flutter_123.BuildContext p0, $flutter_118.EditableTextState p1) { return D4.extractBridgedArg<$flutter_123.Widget>(D4.callInterpreterCallback(visitor!, contextMenuBuilderRaw, [p0, p1]), 'callback', visitor) as $flutter_123.Widget; }) as $flutter_123.Widget Function($flutter_123.BuildContext, $flutter_118.EditableTextState);
-          return $flutter_48.CupertinoTextField(key: key, controller: controller, focusNode: focusNode, undoController: undoController, padding: padding, placeholder: placeholder, placeholderStyle: placeholderStyle, prefix: prefix, prefixMode: prefixMode, suffix: suffix, suffixMode: suffixMode, crossAxisAlignment: crossAxisAlignment, clearButtonMode: clearButtonMode, clearButtonSemanticLabel: clearButtonSemanticLabel, keyboardType: keyboardType, textInputAction: textInputAction, textCapitalization: textCapitalization, style: style, strutStyle: strutStyle, textAlign: textAlign, textAlignVertical: textAlignVertical, textDirection: textDirection, readOnly: readOnly, toolbarOptions: toolbarOptions, showCursor: showCursor, autofocus: autofocus, obscuringCharacter: obscuringCharacter, obscureText: obscureText, autocorrect: autocorrect, smartDashesType: smartDashesType, smartQuotesType: smartQuotesType, enableSuggestions: enableSuggestions, maxLines: maxLines, minLines: minLines, expands: expands, maxLength: maxLength, maxLengthEnforcement: maxLengthEnforcement, onChanged: onChangedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onEditingComplete: onEditingCompleteRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onEditingCompleteRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onSubmitted: onSubmittedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onSubmittedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTapOutside: onTapOutsideRaw == null ? null : ($flutter_61.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onTapOutsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTapUpOutside: onTapUpOutsideRaw == null ? null : ($flutter_61.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onTapUpOutsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, inputFormatters: inputFormatters, enabled: enabled, cursorWidth: cursorWidth, cursorHeight: cursorHeight, cursorRadius: cursorRadius, cursorOpacityAnimates: cursorOpacityAnimates, cursorColor: cursorColor, selectionHeightStyle: selectionHeightStyle, selectionWidthStyle: selectionWidthStyle, keyboardAppearance: keyboardAppearance, scrollPadding: scrollPadding, dragStartBehavior: dragStartBehavior, enableInteractiveSelection: enableInteractiveSelection, selectAllOnFocus: selectAllOnFocus, selectionControls: selectionControls, onTap: onTapRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onTapRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, scrollController: scrollController, scrollPhysics: scrollPhysics, autofillHints: autofillHints, contentInsertionConfiguration: contentInsertionConfiguration, clipBehavior: clipBehavior, restorationId: restorationId, scribbleEnabled: scribbleEnabled, stylusHandwritingEnabled: stylusHandwritingEnabled, enableIMEPersonalizedLearning: enableIMEPersonalizedLearning, enableInlinePrediction: enableInlinePrediction, spellCheckConfiguration: spellCheckConfiguration, magnifierConfiguration: magnifierConfiguration, contextMenuBuilder: contextMenuBuilder);
+          final contextMenuBuilder = (($flutter_122.BuildContext p0, $flutter_117.EditableTextState p1) { return D4.extractBridgedArg<$flutter_122.Widget>(D4.callInterpreterCallback(visitor!, contextMenuBuilderRaw, [p0, p1]), 'callback', visitor) as $flutter_122.Widget; }) as $flutter_122.Widget Function($flutter_122.BuildContext, $flutter_117.EditableTextState);
+          return $flutter_48.CupertinoTextField(key: key, controller: controller, focusNode: focusNode, undoController: undoController, padding: padding, placeholder: placeholder, placeholderStyle: placeholderStyle, prefix: prefix, prefixMode: prefixMode, suffix: suffix, suffixMode: suffixMode, crossAxisAlignment: crossAxisAlignment, clearButtonMode: clearButtonMode, clearButtonSemanticLabel: clearButtonSemanticLabel, keyboardType: keyboardType, textInputAction: textInputAction, textCapitalization: textCapitalization, style: style, strutStyle: strutStyle, textAlign: textAlign, textAlignVertical: textAlignVertical, textDirection: textDirection, readOnly: readOnly, showCursor: showCursor, autofocus: autofocus, obscuringCharacter: obscuringCharacter, obscureText: obscureText, autocorrect: autocorrect, smartDashesType: smartDashesType, smartQuotesType: smartQuotesType, enableSuggestions: enableSuggestions, maxLines: maxLines, minLines: minLines, expands: expands, maxLength: maxLength, maxLengthEnforcement: maxLengthEnforcement, onChanged: onChangedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onEditingComplete: onEditingCompleteRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onEditingCompleteRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onSubmitted: onSubmittedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onSubmittedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTapOutside: onTapOutsideRaw == null ? null : ($flutter_61.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onTapOutsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTapUpOutside: onTapUpOutsideRaw == null ? null : ($flutter_61.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onTapUpOutsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, inputFormatters: inputFormatters, enabled: enabled, cursorWidth: cursorWidth, cursorHeight: cursorHeight, cursorRadius: cursorRadius, cursorOpacityAnimates: cursorOpacityAnimates, cursorColor: cursorColor, selectionHeightStyle: selectionHeightStyle, selectionWidthStyle: selectionWidthStyle, keyboardAppearance: keyboardAppearance, scrollPadding: scrollPadding, dragStartBehavior: dragStartBehavior, enableInteractiveSelection: enableInteractiveSelection, selectAllOnFocus: selectAllOnFocus, selectionControls: selectionControls, onTap: onTapRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onTapRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, scrollController: scrollController, scrollPhysics: scrollPhysics, autofillHints: autofillHints, contentInsertionConfiguration: contentInsertionConfiguration, clipBehavior: clipBehavior, restorationId: restorationId, scribbleEnabled: scribbleEnabled, stylusHandwritingEnabled: stylusHandwritingEnabled, enableIMEPersonalizedLearning: enableIMEPersonalizedLearning, enableInlinePrediction: enableInlinePrediction, spellCheckConfiguration: spellCheckConfiguration, magnifierConfiguration: magnifierConfiguration, contextMenuBuilder: contextMenuBuilder);
         }
         if (named.containsKey('groupId') && !named.containsKey('decoration') && named.containsKey('contextMenuBuilder')) {
           final groupId = D4.getRequiredNamedArg<Object>(named, 'groupId', 'CupertinoTextField');
           final contextMenuBuilderRaw = named['contextMenuBuilder'];
-          final contextMenuBuilder = (($flutter_123.BuildContext p0, $flutter_118.EditableTextState p1) { return D4.extractBridgedArg<$flutter_123.Widget>(D4.callInterpreterCallback(visitor!, contextMenuBuilderRaw, [p0, p1]), 'callback', visitor) as $flutter_123.Widget; }) as $flutter_123.Widget Function($flutter_123.BuildContext, $flutter_118.EditableTextState);
-          return $flutter_48.CupertinoTextField(key: key, controller: controller, focusNode: focusNode, undoController: undoController, padding: padding, placeholder: placeholder, placeholderStyle: placeholderStyle, prefix: prefix, prefixMode: prefixMode, suffix: suffix, suffixMode: suffixMode, crossAxisAlignment: crossAxisAlignment, clearButtonMode: clearButtonMode, clearButtonSemanticLabel: clearButtonSemanticLabel, keyboardType: keyboardType, textInputAction: textInputAction, textCapitalization: textCapitalization, style: style, strutStyle: strutStyle, textAlign: textAlign, textAlignVertical: textAlignVertical, textDirection: textDirection, readOnly: readOnly, toolbarOptions: toolbarOptions, showCursor: showCursor, autofocus: autofocus, obscuringCharacter: obscuringCharacter, obscureText: obscureText, autocorrect: autocorrect, smartDashesType: smartDashesType, smartQuotesType: smartQuotesType, enableSuggestions: enableSuggestions, maxLines: maxLines, minLines: minLines, expands: expands, maxLength: maxLength, maxLengthEnforcement: maxLengthEnforcement, onChanged: onChangedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onEditingComplete: onEditingCompleteRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onEditingCompleteRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onSubmitted: onSubmittedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onSubmittedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTapOutside: onTapOutsideRaw == null ? null : ($flutter_61.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onTapOutsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTapUpOutside: onTapUpOutsideRaw == null ? null : ($flutter_61.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onTapUpOutsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, inputFormatters: inputFormatters, enabled: enabled, cursorWidth: cursorWidth, cursorHeight: cursorHeight, cursorRadius: cursorRadius, cursorOpacityAnimates: cursorOpacityAnimates, cursorColor: cursorColor, selectionHeightStyle: selectionHeightStyle, selectionWidthStyle: selectionWidthStyle, keyboardAppearance: keyboardAppearance, scrollPadding: scrollPadding, dragStartBehavior: dragStartBehavior, enableInteractiveSelection: enableInteractiveSelection, selectAllOnFocus: selectAllOnFocus, selectionControls: selectionControls, onTap: onTapRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onTapRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, scrollController: scrollController, scrollPhysics: scrollPhysics, autofillHints: autofillHints, contentInsertionConfiguration: contentInsertionConfiguration, clipBehavior: clipBehavior, restorationId: restorationId, scribbleEnabled: scribbleEnabled, stylusHandwritingEnabled: stylusHandwritingEnabled, enableIMEPersonalizedLearning: enableIMEPersonalizedLearning, enableInlinePrediction: enableInlinePrediction, spellCheckConfiguration: spellCheckConfiguration, magnifierConfiguration: magnifierConfiguration, groupId: groupId, contextMenuBuilder: contextMenuBuilder);
+          final contextMenuBuilder = (($flutter_122.BuildContext p0, $flutter_117.EditableTextState p1) { return D4.extractBridgedArg<$flutter_122.Widget>(D4.callInterpreterCallback(visitor!, contextMenuBuilderRaw, [p0, p1]), 'callback', visitor) as $flutter_122.Widget; }) as $flutter_122.Widget Function($flutter_122.BuildContext, $flutter_117.EditableTextState);
+          return $flutter_48.CupertinoTextField(key: key, controller: controller, focusNode: focusNode, undoController: undoController, padding: padding, placeholder: placeholder, placeholderStyle: placeholderStyle, prefix: prefix, prefixMode: prefixMode, suffix: suffix, suffixMode: suffixMode, crossAxisAlignment: crossAxisAlignment, clearButtonMode: clearButtonMode, clearButtonSemanticLabel: clearButtonSemanticLabel, keyboardType: keyboardType, textInputAction: textInputAction, textCapitalization: textCapitalization, style: style, strutStyle: strutStyle, textAlign: textAlign, textAlignVertical: textAlignVertical, textDirection: textDirection, readOnly: readOnly, showCursor: showCursor, autofocus: autofocus, obscuringCharacter: obscuringCharacter, obscureText: obscureText, autocorrect: autocorrect, smartDashesType: smartDashesType, smartQuotesType: smartQuotesType, enableSuggestions: enableSuggestions, maxLines: maxLines, minLines: minLines, expands: expands, maxLength: maxLength, maxLengthEnforcement: maxLengthEnforcement, onChanged: onChangedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onEditingComplete: onEditingCompleteRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onEditingCompleteRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onSubmitted: onSubmittedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onSubmittedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTapOutside: onTapOutsideRaw == null ? null : ($flutter_61.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onTapOutsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTapUpOutside: onTapUpOutsideRaw == null ? null : ($flutter_61.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onTapUpOutsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, inputFormatters: inputFormatters, enabled: enabled, cursorWidth: cursorWidth, cursorHeight: cursorHeight, cursorRadius: cursorRadius, cursorOpacityAnimates: cursorOpacityAnimates, cursorColor: cursorColor, selectionHeightStyle: selectionHeightStyle, selectionWidthStyle: selectionWidthStyle, keyboardAppearance: keyboardAppearance, scrollPadding: scrollPadding, dragStartBehavior: dragStartBehavior, enableInteractiveSelection: enableInteractiveSelection, selectAllOnFocus: selectAllOnFocus, selectionControls: selectionControls, onTap: onTapRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onTapRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, scrollController: scrollController, scrollPhysics: scrollPhysics, autofillHints: autofillHints, contentInsertionConfiguration: contentInsertionConfiguration, clipBehavior: clipBehavior, restorationId: restorationId, scribbleEnabled: scribbleEnabled, stylusHandwritingEnabled: stylusHandwritingEnabled, enableIMEPersonalizedLearning: enableIMEPersonalizedLearning, enableInlinePrediction: enableInlinePrediction, spellCheckConfiguration: spellCheckConfiguration, magnifierConfiguration: magnifierConfiguration, groupId: groupId, contextMenuBuilder: contextMenuBuilder);
         }
         if (!named.containsKey('groupId') && named.containsKey('decoration') && named.containsKey('contextMenuBuilder')) {
           final decoration = D4.getRequiredNamedArg<$flutter_72.BoxDecoration?>(named, 'decoration', 'CupertinoTextField');
           final contextMenuBuilderRaw = named['contextMenuBuilder'];
-          final contextMenuBuilder = (($flutter_123.BuildContext p0, $flutter_118.EditableTextState p1) { return D4.extractBridgedArg<$flutter_123.Widget>(D4.callInterpreterCallback(visitor!, contextMenuBuilderRaw, [p0, p1]), 'callback', visitor) as $flutter_123.Widget; }) as $flutter_123.Widget Function($flutter_123.BuildContext, $flutter_118.EditableTextState);
-          return $flutter_48.CupertinoTextField(key: key, controller: controller, focusNode: focusNode, undoController: undoController, padding: padding, placeholder: placeholder, placeholderStyle: placeholderStyle, prefix: prefix, prefixMode: prefixMode, suffix: suffix, suffixMode: suffixMode, crossAxisAlignment: crossAxisAlignment, clearButtonMode: clearButtonMode, clearButtonSemanticLabel: clearButtonSemanticLabel, keyboardType: keyboardType, textInputAction: textInputAction, textCapitalization: textCapitalization, style: style, strutStyle: strutStyle, textAlign: textAlign, textAlignVertical: textAlignVertical, textDirection: textDirection, readOnly: readOnly, toolbarOptions: toolbarOptions, showCursor: showCursor, autofocus: autofocus, obscuringCharacter: obscuringCharacter, obscureText: obscureText, autocorrect: autocorrect, smartDashesType: smartDashesType, smartQuotesType: smartQuotesType, enableSuggestions: enableSuggestions, maxLines: maxLines, minLines: minLines, expands: expands, maxLength: maxLength, maxLengthEnforcement: maxLengthEnforcement, onChanged: onChangedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onEditingComplete: onEditingCompleteRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onEditingCompleteRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onSubmitted: onSubmittedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onSubmittedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTapOutside: onTapOutsideRaw == null ? null : ($flutter_61.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onTapOutsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTapUpOutside: onTapUpOutsideRaw == null ? null : ($flutter_61.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onTapUpOutsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, inputFormatters: inputFormatters, enabled: enabled, cursorWidth: cursorWidth, cursorHeight: cursorHeight, cursorRadius: cursorRadius, cursorOpacityAnimates: cursorOpacityAnimates, cursorColor: cursorColor, selectionHeightStyle: selectionHeightStyle, selectionWidthStyle: selectionWidthStyle, keyboardAppearance: keyboardAppearance, scrollPadding: scrollPadding, dragStartBehavior: dragStartBehavior, enableInteractiveSelection: enableInteractiveSelection, selectAllOnFocus: selectAllOnFocus, selectionControls: selectionControls, onTap: onTapRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onTapRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, scrollController: scrollController, scrollPhysics: scrollPhysics, autofillHints: autofillHints, contentInsertionConfiguration: contentInsertionConfiguration, clipBehavior: clipBehavior, restorationId: restorationId, scribbleEnabled: scribbleEnabled, stylusHandwritingEnabled: stylusHandwritingEnabled, enableIMEPersonalizedLearning: enableIMEPersonalizedLearning, enableInlinePrediction: enableInlinePrediction, spellCheckConfiguration: spellCheckConfiguration, magnifierConfiguration: magnifierConfiguration, decoration: decoration, contextMenuBuilder: contextMenuBuilder);
+          final contextMenuBuilder = (($flutter_122.BuildContext p0, $flutter_117.EditableTextState p1) { return D4.extractBridgedArg<$flutter_122.Widget>(D4.callInterpreterCallback(visitor!, contextMenuBuilderRaw, [p0, p1]), 'callback', visitor) as $flutter_122.Widget; }) as $flutter_122.Widget Function($flutter_122.BuildContext, $flutter_117.EditableTextState);
+          return $flutter_48.CupertinoTextField(key: key, controller: controller, focusNode: focusNode, undoController: undoController, padding: padding, placeholder: placeholder, placeholderStyle: placeholderStyle, prefix: prefix, prefixMode: prefixMode, suffix: suffix, suffixMode: suffixMode, crossAxisAlignment: crossAxisAlignment, clearButtonMode: clearButtonMode, clearButtonSemanticLabel: clearButtonSemanticLabel, keyboardType: keyboardType, textInputAction: textInputAction, textCapitalization: textCapitalization, style: style, strutStyle: strutStyle, textAlign: textAlign, textAlignVertical: textAlignVertical, textDirection: textDirection, readOnly: readOnly, showCursor: showCursor, autofocus: autofocus, obscuringCharacter: obscuringCharacter, obscureText: obscureText, autocorrect: autocorrect, smartDashesType: smartDashesType, smartQuotesType: smartQuotesType, enableSuggestions: enableSuggestions, maxLines: maxLines, minLines: minLines, expands: expands, maxLength: maxLength, maxLengthEnforcement: maxLengthEnforcement, onChanged: onChangedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onEditingComplete: onEditingCompleteRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onEditingCompleteRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onSubmitted: onSubmittedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onSubmittedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTapOutside: onTapOutsideRaw == null ? null : ($flutter_61.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onTapOutsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTapUpOutside: onTapUpOutsideRaw == null ? null : ($flutter_61.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onTapUpOutsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, inputFormatters: inputFormatters, enabled: enabled, cursorWidth: cursorWidth, cursorHeight: cursorHeight, cursorRadius: cursorRadius, cursorOpacityAnimates: cursorOpacityAnimates, cursorColor: cursorColor, selectionHeightStyle: selectionHeightStyle, selectionWidthStyle: selectionWidthStyle, keyboardAppearance: keyboardAppearance, scrollPadding: scrollPadding, dragStartBehavior: dragStartBehavior, enableInteractiveSelection: enableInteractiveSelection, selectAllOnFocus: selectAllOnFocus, selectionControls: selectionControls, onTap: onTapRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onTapRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, scrollController: scrollController, scrollPhysics: scrollPhysics, autofillHints: autofillHints, contentInsertionConfiguration: contentInsertionConfiguration, clipBehavior: clipBehavior, restorationId: restorationId, scribbleEnabled: scribbleEnabled, stylusHandwritingEnabled: stylusHandwritingEnabled, enableIMEPersonalizedLearning: enableIMEPersonalizedLearning, enableInlinePrediction: enableInlinePrediction, spellCheckConfiguration: spellCheckConfiguration, magnifierConfiguration: magnifierConfiguration, decoration: decoration, contextMenuBuilder: contextMenuBuilder);
         }
         if (named.containsKey('groupId') && named.containsKey('decoration') && named.containsKey('contextMenuBuilder')) {
           final groupId = D4.getRequiredNamedArg<Object>(named, 'groupId', 'CupertinoTextField');
           final decoration = D4.getRequiredNamedArg<$flutter_72.BoxDecoration?>(named, 'decoration', 'CupertinoTextField');
           final contextMenuBuilderRaw = named['contextMenuBuilder'];
-          final contextMenuBuilder = (($flutter_123.BuildContext p0, $flutter_118.EditableTextState p1) { return D4.extractBridgedArg<$flutter_123.Widget>(D4.callInterpreterCallback(visitor!, contextMenuBuilderRaw, [p0, p1]), 'callback', visitor) as $flutter_123.Widget; }) as $flutter_123.Widget Function($flutter_123.BuildContext, $flutter_118.EditableTextState);
-          return $flutter_48.CupertinoTextField(key: key, controller: controller, focusNode: focusNode, undoController: undoController, padding: padding, placeholder: placeholder, placeholderStyle: placeholderStyle, prefix: prefix, prefixMode: prefixMode, suffix: suffix, suffixMode: suffixMode, crossAxisAlignment: crossAxisAlignment, clearButtonMode: clearButtonMode, clearButtonSemanticLabel: clearButtonSemanticLabel, keyboardType: keyboardType, textInputAction: textInputAction, textCapitalization: textCapitalization, style: style, strutStyle: strutStyle, textAlign: textAlign, textAlignVertical: textAlignVertical, textDirection: textDirection, readOnly: readOnly, toolbarOptions: toolbarOptions, showCursor: showCursor, autofocus: autofocus, obscuringCharacter: obscuringCharacter, obscureText: obscureText, autocorrect: autocorrect, smartDashesType: smartDashesType, smartQuotesType: smartQuotesType, enableSuggestions: enableSuggestions, maxLines: maxLines, minLines: minLines, expands: expands, maxLength: maxLength, maxLengthEnforcement: maxLengthEnforcement, onChanged: onChangedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onEditingComplete: onEditingCompleteRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onEditingCompleteRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onSubmitted: onSubmittedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onSubmittedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTapOutside: onTapOutsideRaw == null ? null : ($flutter_61.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onTapOutsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTapUpOutside: onTapUpOutsideRaw == null ? null : ($flutter_61.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onTapUpOutsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, inputFormatters: inputFormatters, enabled: enabled, cursorWidth: cursorWidth, cursorHeight: cursorHeight, cursorRadius: cursorRadius, cursorOpacityAnimates: cursorOpacityAnimates, cursorColor: cursorColor, selectionHeightStyle: selectionHeightStyle, selectionWidthStyle: selectionWidthStyle, keyboardAppearance: keyboardAppearance, scrollPadding: scrollPadding, dragStartBehavior: dragStartBehavior, enableInteractiveSelection: enableInteractiveSelection, selectAllOnFocus: selectAllOnFocus, selectionControls: selectionControls, onTap: onTapRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onTapRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, scrollController: scrollController, scrollPhysics: scrollPhysics, autofillHints: autofillHints, contentInsertionConfiguration: contentInsertionConfiguration, clipBehavior: clipBehavior, restorationId: restorationId, scribbleEnabled: scribbleEnabled, stylusHandwritingEnabled: stylusHandwritingEnabled, enableIMEPersonalizedLearning: enableIMEPersonalizedLearning, enableInlinePrediction: enableInlinePrediction, spellCheckConfiguration: spellCheckConfiguration, magnifierConfiguration: magnifierConfiguration, groupId: groupId, decoration: decoration, contextMenuBuilder: contextMenuBuilder);
+          final contextMenuBuilder = (($flutter_122.BuildContext p0, $flutter_117.EditableTextState p1) { return D4.extractBridgedArg<$flutter_122.Widget>(D4.callInterpreterCallback(visitor!, contextMenuBuilderRaw, [p0, p1]), 'callback', visitor) as $flutter_122.Widget; }) as $flutter_122.Widget Function($flutter_122.BuildContext, $flutter_117.EditableTextState);
+          return $flutter_48.CupertinoTextField(key: key, controller: controller, focusNode: focusNode, undoController: undoController, padding: padding, placeholder: placeholder, placeholderStyle: placeholderStyle, prefix: prefix, prefixMode: prefixMode, suffix: suffix, suffixMode: suffixMode, crossAxisAlignment: crossAxisAlignment, clearButtonMode: clearButtonMode, clearButtonSemanticLabel: clearButtonSemanticLabel, keyboardType: keyboardType, textInputAction: textInputAction, textCapitalization: textCapitalization, style: style, strutStyle: strutStyle, textAlign: textAlign, textAlignVertical: textAlignVertical, textDirection: textDirection, readOnly: readOnly, showCursor: showCursor, autofocus: autofocus, obscuringCharacter: obscuringCharacter, obscureText: obscureText, autocorrect: autocorrect, smartDashesType: smartDashesType, smartQuotesType: smartQuotesType, enableSuggestions: enableSuggestions, maxLines: maxLines, minLines: minLines, expands: expands, maxLength: maxLength, maxLengthEnforcement: maxLengthEnforcement, onChanged: onChangedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onEditingComplete: onEditingCompleteRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onEditingCompleteRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onSubmitted: onSubmittedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onSubmittedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTapOutside: onTapOutsideRaw == null ? null : ($flutter_61.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onTapOutsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTapUpOutside: onTapUpOutsideRaw == null ? null : ($flutter_61.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onTapUpOutsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, inputFormatters: inputFormatters, enabled: enabled, cursorWidth: cursorWidth, cursorHeight: cursorHeight, cursorRadius: cursorRadius, cursorOpacityAnimates: cursorOpacityAnimates, cursorColor: cursorColor, selectionHeightStyle: selectionHeightStyle, selectionWidthStyle: selectionWidthStyle, keyboardAppearance: keyboardAppearance, scrollPadding: scrollPadding, dragStartBehavior: dragStartBehavior, enableInteractiveSelection: enableInteractiveSelection, selectAllOnFocus: selectAllOnFocus, selectionControls: selectionControls, onTap: onTapRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onTapRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, scrollController: scrollController, scrollPhysics: scrollPhysics, autofillHints: autofillHints, contentInsertionConfiguration: contentInsertionConfiguration, clipBehavior: clipBehavior, restorationId: restorationId, scribbleEnabled: scribbleEnabled, stylusHandwritingEnabled: stylusHandwritingEnabled, enableIMEPersonalizedLearning: enableIMEPersonalizedLearning, enableInlinePrediction: enableInlinePrediction, spellCheckConfiguration: spellCheckConfiguration, magnifierConfiguration: magnifierConfiguration, groupId: groupId, decoration: decoration, contextMenuBuilder: contextMenuBuilder);
         }
         throw StateError('Unreachable: all named parameter combinations should be covered');
       },
       'borderless': (visitor, positional, named) {
         final key = D4.getOptionalNamedArg<$flutter_59.Key?>(named, 'key');
-        final controller = D4.getOptionalNamedArg<$flutter_118.TextEditingController?>(named, 'controller');
-        final focusNode = D4.getOptionalNamedArg<$flutter_120.FocusNode?>(named, 'focusNode');
-        final undoController = D4.getOptionalNamedArg<$flutter_167.UndoHistoryController?>(named, 'undoController');
+        final controller = D4.getOptionalNamedArg<$flutter_117.TextEditingController?>(named, 'controller');
+        final focusNode = D4.getOptionalNamedArg<$flutter_119.FocusNode?>(named, 'focusNode');
+        final undoController = D4.getOptionalNamedArg<$flutter_166.UndoHistoryController?>(named, 'undoController');
         final decoration = D4.getOptionalNamedArg<$flutter_72.BoxDecoration?>(named, 'decoration');
         final padding = D4.getNamedArgWithDefault<$flutter_74.EdgeInsetsGeometry>(named, 'padding', const $aux_flutter.EdgeInsets.all(7.0));
         final placeholder = D4.getOptionalNamedArg<String?>(named, 'placeholder');
-        final prefix = D4.getOptionalNamedArg<$flutter_123.Widget?>(named, 'prefix');
+        final prefix = D4.getOptionalNamedArg<$flutter_122.Widget?>(named, 'prefix');
         final prefixMode = D4.getNamedArgWithDefault<$flutter_48.OverlayVisibilityMode>(named, 'prefixMode', $flutter_48.OverlayVisibilityMode.always);
-        final suffix = D4.getOptionalNamedArg<$flutter_123.Widget?>(named, 'suffix');
+        final suffix = D4.getOptionalNamedArg<$flutter_122.Widget?>(named, 'suffix');
         final suffixMode = D4.getNamedArgWithDefault<$flutter_48.OverlayVisibilityMode>(named, 'suffixMode', $flutter_48.OverlayVisibilityMode.always);
-        final crossAxisAlignment = D4.getNamedArgWithDefault<$flutter_87.CrossAxisAlignment>(named, 'crossAxisAlignment', $flutter_87.CrossAxisAlignment.center);
+        final crossAxisAlignment = D4.getNamedArgWithDefault<$flutter_86.CrossAxisAlignment>(named, 'crossAxisAlignment', $flutter_86.CrossAxisAlignment.center);
         final clearButtonMode = D4.getNamedArgWithDefault<$flutter_48.OverlayVisibilityMode>(named, 'clearButtonMode', $flutter_48.OverlayVisibilityMode.never);
         final clearButtonSemanticLabel = D4.getOptionalNamedArg<String?>(named, 'clearButtonSemanticLabel');
-        final keyboardType = D4.getOptionalNamedArg<$flutter_98.TextInputType?>(named, 'keyboardType');
-        final textInputAction = D4.getOptionalNamedArg<$flutter_98.TextInputAction?>(named, 'textInputAction');
-        final textCapitalization = D4.getNamedArgWithDefault<$flutter_98.TextCapitalization>(named, 'textCapitalization', $flutter_98.TextCapitalization.none);
+        final keyboardType = D4.getOptionalNamedArg<$flutter_97.TextInputType?>(named, 'keyboardType');
+        final textInputAction = D4.getOptionalNamedArg<$flutter_97.TextInputAction?>(named, 'textInputAction');
+        final textCapitalization = D4.getNamedArgWithDefault<$flutter_97.TextCapitalization>(named, 'textCapitalization', $flutter_97.TextCapitalization.none);
         final style = D4.getOptionalNamedArg<$flutter_83.TextStyle?>(named, 'style');
         final strutStyle = D4.getOptionalNamedArg<$flutter_79.StrutStyle?>(named, 'strutStyle');
         final textAlign = D4.getNamedArgWithDefault<TextAlign>(named, 'textAlign', $dart_ui.TextAlign.start);
         final textAlignVertical = D4.getOptionalNamedArg<$flutter_67.TextAlignVertical?>(named, 'textAlignVertical');
         final textDirection = D4.getOptionalNamedArg<TextDirection?>(named, 'textDirection');
         final readOnly = D4.getNamedArgWithDefault<bool>(named, 'readOnly', false);
-        final toolbarOptions = D4.getOptionalNamedArg<$flutter_118.ToolbarOptions?>(named, 'toolbarOptions');
         final showCursor = D4.getOptionalNamedArg<bool?>(named, 'showCursor');
         final autofocus = D4.getNamedArgWithDefault<bool>(named, 'autofocus', false);
         final obscuringCharacter = D4.getNamedArgWithDefault<String>(named, 'obscuringCharacter', '•');
         final obscureText = D4.getNamedArgWithDefault<bool>(named, 'obscureText', false);
         final autocorrect = D4.getOptionalNamedArg<bool?>(named, 'autocorrect');
-        final smartDashesType = D4.getOptionalNamedArg<$flutter_98.SmartDashesType?>(named, 'smartDashesType');
-        final smartQuotesType = D4.getOptionalNamedArg<$flutter_98.SmartQuotesType?>(named, 'smartQuotesType');
+        final smartDashesType = D4.getOptionalNamedArg<$flutter_97.SmartDashesType?>(named, 'smartDashesType');
+        final smartQuotesType = D4.getOptionalNamedArg<$flutter_97.SmartQuotesType?>(named, 'smartQuotesType');
         final enableSuggestions = D4.getNamedArgWithDefault<bool>(named, 'enableSuggestions', true);
         final maxLines = D4.getNamedArgWithDefault<int?>(named, 'maxLines', 1);
         final minLines = D4.getOptionalNamedArg<int?>(named, 'minLines');
         final expands = D4.getNamedArgWithDefault<bool>(named, 'expands', false);
         final maxLength = D4.getOptionalNamedArg<int?>(named, 'maxLength');
-        final maxLengthEnforcement = D4.getOptionalNamedArg<$flutter_97.MaxLengthEnforcement?>(named, 'maxLengthEnforcement');
+        final maxLengthEnforcement = D4.getOptionalNamedArg<$flutter_96.MaxLengthEnforcement?>(named, 'maxLengthEnforcement');
         final onChangedRaw = named['onChanged'];
         final onEditingCompleteRaw = named['onEditingComplete'];
         final onSubmittedRaw = named['onSubmitted'];
         final onTapOutsideRaw = named['onTapOutside'];
         final onTapUpOutsideRaw = named['onTapUpOutside'];
-        final inputFormatters = D4.coerceListOrNull<$flutter_97.TextInputFormatter>(named['inputFormatters'], 'inputFormatters');
+        final inputFormatters = D4.coerceListOrNull<$flutter_96.TextInputFormatter>(named['inputFormatters'], 'inputFormatters');
         final enabled = D4.getNamedArgWithDefault<bool>(named, 'enabled', true);
         final cursorWidth = D4.getNamedArgWithDefault<double>(named, 'cursorWidth', 2.0);
         final cursorHeight = D4.getOptionalNamedArg<double?>(named, 'cursorHeight');
@@ -17019,61 +16936,61 @@ BridgedClass _createCupertinoTextFieldBridge() {
         final dragStartBehavior = D4.getNamedArgWithDefault<$flutter_64.DragStartBehavior>(named, 'dragStartBehavior', $flutter_64.DragStartBehavior.start);
         final enableInteractiveSelection = D4.getOptionalNamedArg<bool?>(named, 'enableInteractiveSelection');
         final selectAllOnFocus = D4.getOptionalNamedArg<bool?>(named, 'selectAllOnFocus');
-        final selectionControls = D4.getOptionalNamedArg<$flutter_164.TextSelectionControls?>(named, 'selectionControls');
+        final selectionControls = D4.getOptionalNamedArg<$flutter_163.TextSelectionControls?>(named, 'selectionControls');
         final onTapRaw = named['onTap'];
-        final scrollController = D4.getOptionalNamedArg<$flutter_148.ScrollController?>(named, 'scrollController');
-        final scrollPhysics = D4.getOptionalNamedArg<$flutter_150.ScrollPhysics?>(named, 'scrollPhysics');
+        final scrollController = D4.getOptionalNamedArg<$flutter_147.ScrollController?>(named, 'scrollController');
+        final scrollPhysics = D4.getOptionalNamedArg<$flutter_149.ScrollPhysics?>(named, 'scrollPhysics');
         final autofillHints = named.containsKey('autofillHints') && named['autofillHints'] != null
             ? D4.coerceListOrNull<String>(named['autofillHints'], 'autofillHints')
             : const <String>[];
-        final contentInsertionConfiguration = D4.getOptionalNamedArg<$flutter_118.ContentInsertionConfiguration?>(named, 'contentInsertionConfiguration');
+        final contentInsertionConfiguration = D4.getOptionalNamedArg<$flutter_117.ContentInsertionConfiguration?>(named, 'contentInsertionConfiguration');
         final clipBehavior = D4.getNamedArgWithDefault<Clip>(named, 'clipBehavior', $dart_ui.Clip.hardEdge);
         final restorationId = D4.getOptionalNamedArg<String?>(named, 'restorationId');
         final scribbleEnabled = D4.getNamedArgWithDefault<bool>(named, 'scribbleEnabled', true);
         final stylusHandwritingEnabled = D4.getNamedArgWithDefault<bool>(named, 'stylusHandwritingEnabled', true);
         final enableIMEPersonalizedLearning = D4.getNamedArgWithDefault<bool>(named, 'enableIMEPersonalizedLearning', true);
         final enableInlinePrediction = D4.getOptionalNamedArg<bool?>(named, 'enableInlinePrediction');
-        final spellCheckConfiguration = D4.getOptionalNamedArg<$flutter_161.SpellCheckConfiguration?>(named, 'spellCheckConfiguration');
-        final magnifierConfiguration = D4.getOptionalNamedArg<$flutter_132.TextMagnifierConfiguration?>(named, 'magnifierConfiguration');
+        final spellCheckConfiguration = D4.getOptionalNamedArg<$flutter_160.SpellCheckConfiguration?>(named, 'spellCheckConfiguration');
+        final magnifierConfiguration = D4.getOptionalNamedArg<$flutter_131.TextMagnifierConfiguration?>(named, 'magnifierConfiguration');
         if (!named.containsKey('groupId') && !named.containsKey('placeholderStyle') && !named.containsKey('contextMenuBuilder')) {
-          return $flutter_48.CupertinoTextField.borderless(key: key, controller: controller, focusNode: focusNode, undoController: undoController, decoration: decoration, padding: padding, placeholder: placeholder, prefix: prefix, prefixMode: prefixMode, suffix: suffix, suffixMode: suffixMode, crossAxisAlignment: crossAxisAlignment, clearButtonMode: clearButtonMode, clearButtonSemanticLabel: clearButtonSemanticLabel, keyboardType: keyboardType, textInputAction: textInputAction, textCapitalization: textCapitalization, style: style, strutStyle: strutStyle, textAlign: textAlign, textAlignVertical: textAlignVertical, textDirection: textDirection, readOnly: readOnly, toolbarOptions: toolbarOptions, showCursor: showCursor, autofocus: autofocus, obscuringCharacter: obscuringCharacter, obscureText: obscureText, autocorrect: autocorrect, smartDashesType: smartDashesType, smartQuotesType: smartQuotesType, enableSuggestions: enableSuggestions, maxLines: maxLines, minLines: minLines, expands: expands, maxLength: maxLength, maxLengthEnforcement: maxLengthEnforcement, onChanged: onChangedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onEditingComplete: onEditingCompleteRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onEditingCompleteRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onSubmitted: onSubmittedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onSubmittedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTapOutside: onTapOutsideRaw == null ? null : ($flutter_61.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onTapOutsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTapUpOutside: onTapUpOutsideRaw == null ? null : ($flutter_61.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onTapUpOutsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, inputFormatters: inputFormatters, enabled: enabled, cursorWidth: cursorWidth, cursorHeight: cursorHeight, cursorRadius: cursorRadius, cursorOpacityAnimates: cursorOpacityAnimates, cursorColor: cursorColor, selectionHeightStyle: selectionHeightStyle, selectionWidthStyle: selectionWidthStyle, keyboardAppearance: keyboardAppearance, scrollPadding: scrollPadding, dragStartBehavior: dragStartBehavior, enableInteractiveSelection: enableInteractiveSelection, selectAllOnFocus: selectAllOnFocus, selectionControls: selectionControls, onTap: onTapRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onTapRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, scrollController: scrollController, scrollPhysics: scrollPhysics, autofillHints: autofillHints, contentInsertionConfiguration: contentInsertionConfiguration, clipBehavior: clipBehavior, restorationId: restorationId, scribbleEnabled: scribbleEnabled, stylusHandwritingEnabled: stylusHandwritingEnabled, enableIMEPersonalizedLearning: enableIMEPersonalizedLearning, enableInlinePrediction: enableInlinePrediction, spellCheckConfiguration: spellCheckConfiguration, magnifierConfiguration: magnifierConfiguration);
+          return $flutter_48.CupertinoTextField.borderless(key: key, controller: controller, focusNode: focusNode, undoController: undoController, decoration: decoration, padding: padding, placeholder: placeholder, prefix: prefix, prefixMode: prefixMode, suffix: suffix, suffixMode: suffixMode, crossAxisAlignment: crossAxisAlignment, clearButtonMode: clearButtonMode, clearButtonSemanticLabel: clearButtonSemanticLabel, keyboardType: keyboardType, textInputAction: textInputAction, textCapitalization: textCapitalization, style: style, strutStyle: strutStyle, textAlign: textAlign, textAlignVertical: textAlignVertical, textDirection: textDirection, readOnly: readOnly, showCursor: showCursor, autofocus: autofocus, obscuringCharacter: obscuringCharacter, obscureText: obscureText, autocorrect: autocorrect, smartDashesType: smartDashesType, smartQuotesType: smartQuotesType, enableSuggestions: enableSuggestions, maxLines: maxLines, minLines: minLines, expands: expands, maxLength: maxLength, maxLengthEnforcement: maxLengthEnforcement, onChanged: onChangedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onEditingComplete: onEditingCompleteRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onEditingCompleteRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onSubmitted: onSubmittedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onSubmittedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTapOutside: onTapOutsideRaw == null ? null : ($flutter_61.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onTapOutsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTapUpOutside: onTapUpOutsideRaw == null ? null : ($flutter_61.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onTapUpOutsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, inputFormatters: inputFormatters, enabled: enabled, cursorWidth: cursorWidth, cursorHeight: cursorHeight, cursorRadius: cursorRadius, cursorOpacityAnimates: cursorOpacityAnimates, cursorColor: cursorColor, selectionHeightStyle: selectionHeightStyle, selectionWidthStyle: selectionWidthStyle, keyboardAppearance: keyboardAppearance, scrollPadding: scrollPadding, dragStartBehavior: dragStartBehavior, enableInteractiveSelection: enableInteractiveSelection, selectAllOnFocus: selectAllOnFocus, selectionControls: selectionControls, onTap: onTapRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onTapRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, scrollController: scrollController, scrollPhysics: scrollPhysics, autofillHints: autofillHints, contentInsertionConfiguration: contentInsertionConfiguration, clipBehavior: clipBehavior, restorationId: restorationId, scribbleEnabled: scribbleEnabled, stylusHandwritingEnabled: stylusHandwritingEnabled, enableIMEPersonalizedLearning: enableIMEPersonalizedLearning, enableInlinePrediction: enableInlinePrediction, spellCheckConfiguration: spellCheckConfiguration, magnifierConfiguration: magnifierConfiguration);
         }
         if (named.containsKey('groupId') && !named.containsKey('placeholderStyle') && !named.containsKey('contextMenuBuilder')) {
           final groupId = D4.getRequiredNamedArg<Object>(named, 'groupId', 'CupertinoTextField');
-          return $flutter_48.CupertinoTextField.borderless(key: key, controller: controller, focusNode: focusNode, undoController: undoController, decoration: decoration, padding: padding, placeholder: placeholder, prefix: prefix, prefixMode: prefixMode, suffix: suffix, suffixMode: suffixMode, crossAxisAlignment: crossAxisAlignment, clearButtonMode: clearButtonMode, clearButtonSemanticLabel: clearButtonSemanticLabel, keyboardType: keyboardType, textInputAction: textInputAction, textCapitalization: textCapitalization, style: style, strutStyle: strutStyle, textAlign: textAlign, textAlignVertical: textAlignVertical, textDirection: textDirection, readOnly: readOnly, toolbarOptions: toolbarOptions, showCursor: showCursor, autofocus: autofocus, obscuringCharacter: obscuringCharacter, obscureText: obscureText, autocorrect: autocorrect, smartDashesType: smartDashesType, smartQuotesType: smartQuotesType, enableSuggestions: enableSuggestions, maxLines: maxLines, minLines: minLines, expands: expands, maxLength: maxLength, maxLengthEnforcement: maxLengthEnforcement, onChanged: onChangedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onEditingComplete: onEditingCompleteRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onEditingCompleteRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onSubmitted: onSubmittedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onSubmittedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTapOutside: onTapOutsideRaw == null ? null : ($flutter_61.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onTapOutsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTapUpOutside: onTapUpOutsideRaw == null ? null : ($flutter_61.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onTapUpOutsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, inputFormatters: inputFormatters, enabled: enabled, cursorWidth: cursorWidth, cursorHeight: cursorHeight, cursorRadius: cursorRadius, cursorOpacityAnimates: cursorOpacityAnimates, cursorColor: cursorColor, selectionHeightStyle: selectionHeightStyle, selectionWidthStyle: selectionWidthStyle, keyboardAppearance: keyboardAppearance, scrollPadding: scrollPadding, dragStartBehavior: dragStartBehavior, enableInteractiveSelection: enableInteractiveSelection, selectAllOnFocus: selectAllOnFocus, selectionControls: selectionControls, onTap: onTapRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onTapRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, scrollController: scrollController, scrollPhysics: scrollPhysics, autofillHints: autofillHints, contentInsertionConfiguration: contentInsertionConfiguration, clipBehavior: clipBehavior, restorationId: restorationId, scribbleEnabled: scribbleEnabled, stylusHandwritingEnabled: stylusHandwritingEnabled, enableIMEPersonalizedLearning: enableIMEPersonalizedLearning, enableInlinePrediction: enableInlinePrediction, spellCheckConfiguration: spellCheckConfiguration, magnifierConfiguration: magnifierConfiguration, groupId: groupId);
+          return $flutter_48.CupertinoTextField.borderless(key: key, controller: controller, focusNode: focusNode, undoController: undoController, decoration: decoration, padding: padding, placeholder: placeholder, prefix: prefix, prefixMode: prefixMode, suffix: suffix, suffixMode: suffixMode, crossAxisAlignment: crossAxisAlignment, clearButtonMode: clearButtonMode, clearButtonSemanticLabel: clearButtonSemanticLabel, keyboardType: keyboardType, textInputAction: textInputAction, textCapitalization: textCapitalization, style: style, strutStyle: strutStyle, textAlign: textAlign, textAlignVertical: textAlignVertical, textDirection: textDirection, readOnly: readOnly, showCursor: showCursor, autofocus: autofocus, obscuringCharacter: obscuringCharacter, obscureText: obscureText, autocorrect: autocorrect, smartDashesType: smartDashesType, smartQuotesType: smartQuotesType, enableSuggestions: enableSuggestions, maxLines: maxLines, minLines: minLines, expands: expands, maxLength: maxLength, maxLengthEnforcement: maxLengthEnforcement, onChanged: onChangedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onEditingComplete: onEditingCompleteRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onEditingCompleteRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onSubmitted: onSubmittedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onSubmittedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTapOutside: onTapOutsideRaw == null ? null : ($flutter_61.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onTapOutsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTapUpOutside: onTapUpOutsideRaw == null ? null : ($flutter_61.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onTapUpOutsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, inputFormatters: inputFormatters, enabled: enabled, cursorWidth: cursorWidth, cursorHeight: cursorHeight, cursorRadius: cursorRadius, cursorOpacityAnimates: cursorOpacityAnimates, cursorColor: cursorColor, selectionHeightStyle: selectionHeightStyle, selectionWidthStyle: selectionWidthStyle, keyboardAppearance: keyboardAppearance, scrollPadding: scrollPadding, dragStartBehavior: dragStartBehavior, enableInteractiveSelection: enableInteractiveSelection, selectAllOnFocus: selectAllOnFocus, selectionControls: selectionControls, onTap: onTapRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onTapRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, scrollController: scrollController, scrollPhysics: scrollPhysics, autofillHints: autofillHints, contentInsertionConfiguration: contentInsertionConfiguration, clipBehavior: clipBehavior, restorationId: restorationId, scribbleEnabled: scribbleEnabled, stylusHandwritingEnabled: stylusHandwritingEnabled, enableIMEPersonalizedLearning: enableIMEPersonalizedLearning, enableInlinePrediction: enableInlinePrediction, spellCheckConfiguration: spellCheckConfiguration, magnifierConfiguration: magnifierConfiguration, groupId: groupId);
         }
         if (!named.containsKey('groupId') && named.containsKey('placeholderStyle') && !named.containsKey('contextMenuBuilder')) {
           final placeholderStyle = D4.getRequiredNamedArg<$flutter_83.TextStyle?>(named, 'placeholderStyle', 'CupertinoTextField');
-          return $flutter_48.CupertinoTextField.borderless(key: key, controller: controller, focusNode: focusNode, undoController: undoController, decoration: decoration, padding: padding, placeholder: placeholder, prefix: prefix, prefixMode: prefixMode, suffix: suffix, suffixMode: suffixMode, crossAxisAlignment: crossAxisAlignment, clearButtonMode: clearButtonMode, clearButtonSemanticLabel: clearButtonSemanticLabel, keyboardType: keyboardType, textInputAction: textInputAction, textCapitalization: textCapitalization, style: style, strutStyle: strutStyle, textAlign: textAlign, textAlignVertical: textAlignVertical, textDirection: textDirection, readOnly: readOnly, toolbarOptions: toolbarOptions, showCursor: showCursor, autofocus: autofocus, obscuringCharacter: obscuringCharacter, obscureText: obscureText, autocorrect: autocorrect, smartDashesType: smartDashesType, smartQuotesType: smartQuotesType, enableSuggestions: enableSuggestions, maxLines: maxLines, minLines: minLines, expands: expands, maxLength: maxLength, maxLengthEnforcement: maxLengthEnforcement, onChanged: onChangedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onEditingComplete: onEditingCompleteRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onEditingCompleteRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onSubmitted: onSubmittedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onSubmittedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTapOutside: onTapOutsideRaw == null ? null : ($flutter_61.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onTapOutsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTapUpOutside: onTapUpOutsideRaw == null ? null : ($flutter_61.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onTapUpOutsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, inputFormatters: inputFormatters, enabled: enabled, cursorWidth: cursorWidth, cursorHeight: cursorHeight, cursorRadius: cursorRadius, cursorOpacityAnimates: cursorOpacityAnimates, cursorColor: cursorColor, selectionHeightStyle: selectionHeightStyle, selectionWidthStyle: selectionWidthStyle, keyboardAppearance: keyboardAppearance, scrollPadding: scrollPadding, dragStartBehavior: dragStartBehavior, enableInteractiveSelection: enableInteractiveSelection, selectAllOnFocus: selectAllOnFocus, selectionControls: selectionControls, onTap: onTapRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onTapRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, scrollController: scrollController, scrollPhysics: scrollPhysics, autofillHints: autofillHints, contentInsertionConfiguration: contentInsertionConfiguration, clipBehavior: clipBehavior, restorationId: restorationId, scribbleEnabled: scribbleEnabled, stylusHandwritingEnabled: stylusHandwritingEnabled, enableIMEPersonalizedLearning: enableIMEPersonalizedLearning, enableInlinePrediction: enableInlinePrediction, spellCheckConfiguration: spellCheckConfiguration, magnifierConfiguration: magnifierConfiguration, placeholderStyle: placeholderStyle);
+          return $flutter_48.CupertinoTextField.borderless(key: key, controller: controller, focusNode: focusNode, undoController: undoController, decoration: decoration, padding: padding, placeholder: placeholder, prefix: prefix, prefixMode: prefixMode, suffix: suffix, suffixMode: suffixMode, crossAxisAlignment: crossAxisAlignment, clearButtonMode: clearButtonMode, clearButtonSemanticLabel: clearButtonSemanticLabel, keyboardType: keyboardType, textInputAction: textInputAction, textCapitalization: textCapitalization, style: style, strutStyle: strutStyle, textAlign: textAlign, textAlignVertical: textAlignVertical, textDirection: textDirection, readOnly: readOnly, showCursor: showCursor, autofocus: autofocus, obscuringCharacter: obscuringCharacter, obscureText: obscureText, autocorrect: autocorrect, smartDashesType: smartDashesType, smartQuotesType: smartQuotesType, enableSuggestions: enableSuggestions, maxLines: maxLines, minLines: minLines, expands: expands, maxLength: maxLength, maxLengthEnforcement: maxLengthEnforcement, onChanged: onChangedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onEditingComplete: onEditingCompleteRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onEditingCompleteRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onSubmitted: onSubmittedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onSubmittedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTapOutside: onTapOutsideRaw == null ? null : ($flutter_61.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onTapOutsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTapUpOutside: onTapUpOutsideRaw == null ? null : ($flutter_61.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onTapUpOutsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, inputFormatters: inputFormatters, enabled: enabled, cursorWidth: cursorWidth, cursorHeight: cursorHeight, cursorRadius: cursorRadius, cursorOpacityAnimates: cursorOpacityAnimates, cursorColor: cursorColor, selectionHeightStyle: selectionHeightStyle, selectionWidthStyle: selectionWidthStyle, keyboardAppearance: keyboardAppearance, scrollPadding: scrollPadding, dragStartBehavior: dragStartBehavior, enableInteractiveSelection: enableInteractiveSelection, selectAllOnFocus: selectAllOnFocus, selectionControls: selectionControls, onTap: onTapRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onTapRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, scrollController: scrollController, scrollPhysics: scrollPhysics, autofillHints: autofillHints, contentInsertionConfiguration: contentInsertionConfiguration, clipBehavior: clipBehavior, restorationId: restorationId, scribbleEnabled: scribbleEnabled, stylusHandwritingEnabled: stylusHandwritingEnabled, enableIMEPersonalizedLearning: enableIMEPersonalizedLearning, enableInlinePrediction: enableInlinePrediction, spellCheckConfiguration: spellCheckConfiguration, magnifierConfiguration: magnifierConfiguration, placeholderStyle: placeholderStyle);
         }
         if (named.containsKey('groupId') && named.containsKey('placeholderStyle') && !named.containsKey('contextMenuBuilder')) {
           final groupId = D4.getRequiredNamedArg<Object>(named, 'groupId', 'CupertinoTextField');
           final placeholderStyle = D4.getRequiredNamedArg<$flutter_83.TextStyle?>(named, 'placeholderStyle', 'CupertinoTextField');
-          return $flutter_48.CupertinoTextField.borderless(key: key, controller: controller, focusNode: focusNode, undoController: undoController, decoration: decoration, padding: padding, placeholder: placeholder, prefix: prefix, prefixMode: prefixMode, suffix: suffix, suffixMode: suffixMode, crossAxisAlignment: crossAxisAlignment, clearButtonMode: clearButtonMode, clearButtonSemanticLabel: clearButtonSemanticLabel, keyboardType: keyboardType, textInputAction: textInputAction, textCapitalization: textCapitalization, style: style, strutStyle: strutStyle, textAlign: textAlign, textAlignVertical: textAlignVertical, textDirection: textDirection, readOnly: readOnly, toolbarOptions: toolbarOptions, showCursor: showCursor, autofocus: autofocus, obscuringCharacter: obscuringCharacter, obscureText: obscureText, autocorrect: autocorrect, smartDashesType: smartDashesType, smartQuotesType: smartQuotesType, enableSuggestions: enableSuggestions, maxLines: maxLines, minLines: minLines, expands: expands, maxLength: maxLength, maxLengthEnforcement: maxLengthEnforcement, onChanged: onChangedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onEditingComplete: onEditingCompleteRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onEditingCompleteRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onSubmitted: onSubmittedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onSubmittedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTapOutside: onTapOutsideRaw == null ? null : ($flutter_61.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onTapOutsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTapUpOutside: onTapUpOutsideRaw == null ? null : ($flutter_61.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onTapUpOutsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, inputFormatters: inputFormatters, enabled: enabled, cursorWidth: cursorWidth, cursorHeight: cursorHeight, cursorRadius: cursorRadius, cursorOpacityAnimates: cursorOpacityAnimates, cursorColor: cursorColor, selectionHeightStyle: selectionHeightStyle, selectionWidthStyle: selectionWidthStyle, keyboardAppearance: keyboardAppearance, scrollPadding: scrollPadding, dragStartBehavior: dragStartBehavior, enableInteractiveSelection: enableInteractiveSelection, selectAllOnFocus: selectAllOnFocus, selectionControls: selectionControls, onTap: onTapRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onTapRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, scrollController: scrollController, scrollPhysics: scrollPhysics, autofillHints: autofillHints, contentInsertionConfiguration: contentInsertionConfiguration, clipBehavior: clipBehavior, restorationId: restorationId, scribbleEnabled: scribbleEnabled, stylusHandwritingEnabled: stylusHandwritingEnabled, enableIMEPersonalizedLearning: enableIMEPersonalizedLearning, enableInlinePrediction: enableInlinePrediction, spellCheckConfiguration: spellCheckConfiguration, magnifierConfiguration: magnifierConfiguration, groupId: groupId, placeholderStyle: placeholderStyle);
+          return $flutter_48.CupertinoTextField.borderless(key: key, controller: controller, focusNode: focusNode, undoController: undoController, decoration: decoration, padding: padding, placeholder: placeholder, prefix: prefix, prefixMode: prefixMode, suffix: suffix, suffixMode: suffixMode, crossAxisAlignment: crossAxisAlignment, clearButtonMode: clearButtonMode, clearButtonSemanticLabel: clearButtonSemanticLabel, keyboardType: keyboardType, textInputAction: textInputAction, textCapitalization: textCapitalization, style: style, strutStyle: strutStyle, textAlign: textAlign, textAlignVertical: textAlignVertical, textDirection: textDirection, readOnly: readOnly, showCursor: showCursor, autofocus: autofocus, obscuringCharacter: obscuringCharacter, obscureText: obscureText, autocorrect: autocorrect, smartDashesType: smartDashesType, smartQuotesType: smartQuotesType, enableSuggestions: enableSuggestions, maxLines: maxLines, minLines: minLines, expands: expands, maxLength: maxLength, maxLengthEnforcement: maxLengthEnforcement, onChanged: onChangedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onEditingComplete: onEditingCompleteRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onEditingCompleteRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onSubmitted: onSubmittedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onSubmittedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTapOutside: onTapOutsideRaw == null ? null : ($flutter_61.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onTapOutsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTapUpOutside: onTapUpOutsideRaw == null ? null : ($flutter_61.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onTapUpOutsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, inputFormatters: inputFormatters, enabled: enabled, cursorWidth: cursorWidth, cursorHeight: cursorHeight, cursorRadius: cursorRadius, cursorOpacityAnimates: cursorOpacityAnimates, cursorColor: cursorColor, selectionHeightStyle: selectionHeightStyle, selectionWidthStyle: selectionWidthStyle, keyboardAppearance: keyboardAppearance, scrollPadding: scrollPadding, dragStartBehavior: dragStartBehavior, enableInteractiveSelection: enableInteractiveSelection, selectAllOnFocus: selectAllOnFocus, selectionControls: selectionControls, onTap: onTapRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onTapRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, scrollController: scrollController, scrollPhysics: scrollPhysics, autofillHints: autofillHints, contentInsertionConfiguration: contentInsertionConfiguration, clipBehavior: clipBehavior, restorationId: restorationId, scribbleEnabled: scribbleEnabled, stylusHandwritingEnabled: stylusHandwritingEnabled, enableIMEPersonalizedLearning: enableIMEPersonalizedLearning, enableInlinePrediction: enableInlinePrediction, spellCheckConfiguration: spellCheckConfiguration, magnifierConfiguration: magnifierConfiguration, groupId: groupId, placeholderStyle: placeholderStyle);
         }
         if (!named.containsKey('groupId') && !named.containsKey('placeholderStyle') && named.containsKey('contextMenuBuilder')) {
           final contextMenuBuilderRaw = named['contextMenuBuilder'];
-          final contextMenuBuilder = (($flutter_123.BuildContext p0, $flutter_118.EditableTextState p1) { return D4.extractBridgedArg<$flutter_123.Widget>(D4.callInterpreterCallback(visitor!, contextMenuBuilderRaw, [p0, p1]), 'callback', visitor) as $flutter_123.Widget; }) as $flutter_123.Widget Function($flutter_123.BuildContext, $flutter_118.EditableTextState);
-          return $flutter_48.CupertinoTextField.borderless(key: key, controller: controller, focusNode: focusNode, undoController: undoController, decoration: decoration, padding: padding, placeholder: placeholder, prefix: prefix, prefixMode: prefixMode, suffix: suffix, suffixMode: suffixMode, crossAxisAlignment: crossAxisAlignment, clearButtonMode: clearButtonMode, clearButtonSemanticLabel: clearButtonSemanticLabel, keyboardType: keyboardType, textInputAction: textInputAction, textCapitalization: textCapitalization, style: style, strutStyle: strutStyle, textAlign: textAlign, textAlignVertical: textAlignVertical, textDirection: textDirection, readOnly: readOnly, toolbarOptions: toolbarOptions, showCursor: showCursor, autofocus: autofocus, obscuringCharacter: obscuringCharacter, obscureText: obscureText, autocorrect: autocorrect, smartDashesType: smartDashesType, smartQuotesType: smartQuotesType, enableSuggestions: enableSuggestions, maxLines: maxLines, minLines: minLines, expands: expands, maxLength: maxLength, maxLengthEnforcement: maxLengthEnforcement, onChanged: onChangedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onEditingComplete: onEditingCompleteRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onEditingCompleteRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onSubmitted: onSubmittedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onSubmittedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTapOutside: onTapOutsideRaw == null ? null : ($flutter_61.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onTapOutsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTapUpOutside: onTapUpOutsideRaw == null ? null : ($flutter_61.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onTapUpOutsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, inputFormatters: inputFormatters, enabled: enabled, cursorWidth: cursorWidth, cursorHeight: cursorHeight, cursorRadius: cursorRadius, cursorOpacityAnimates: cursorOpacityAnimates, cursorColor: cursorColor, selectionHeightStyle: selectionHeightStyle, selectionWidthStyle: selectionWidthStyle, keyboardAppearance: keyboardAppearance, scrollPadding: scrollPadding, dragStartBehavior: dragStartBehavior, enableInteractiveSelection: enableInteractiveSelection, selectAllOnFocus: selectAllOnFocus, selectionControls: selectionControls, onTap: onTapRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onTapRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, scrollController: scrollController, scrollPhysics: scrollPhysics, autofillHints: autofillHints, contentInsertionConfiguration: contentInsertionConfiguration, clipBehavior: clipBehavior, restorationId: restorationId, scribbleEnabled: scribbleEnabled, stylusHandwritingEnabled: stylusHandwritingEnabled, enableIMEPersonalizedLearning: enableIMEPersonalizedLearning, enableInlinePrediction: enableInlinePrediction, spellCheckConfiguration: spellCheckConfiguration, magnifierConfiguration: magnifierConfiguration, contextMenuBuilder: contextMenuBuilder);
+          final contextMenuBuilder = (($flutter_122.BuildContext p0, $flutter_117.EditableTextState p1) { return D4.extractBridgedArg<$flutter_122.Widget>(D4.callInterpreterCallback(visitor!, contextMenuBuilderRaw, [p0, p1]), 'callback', visitor) as $flutter_122.Widget; }) as $flutter_122.Widget Function($flutter_122.BuildContext, $flutter_117.EditableTextState);
+          return $flutter_48.CupertinoTextField.borderless(key: key, controller: controller, focusNode: focusNode, undoController: undoController, decoration: decoration, padding: padding, placeholder: placeholder, prefix: prefix, prefixMode: prefixMode, suffix: suffix, suffixMode: suffixMode, crossAxisAlignment: crossAxisAlignment, clearButtonMode: clearButtonMode, clearButtonSemanticLabel: clearButtonSemanticLabel, keyboardType: keyboardType, textInputAction: textInputAction, textCapitalization: textCapitalization, style: style, strutStyle: strutStyle, textAlign: textAlign, textAlignVertical: textAlignVertical, textDirection: textDirection, readOnly: readOnly, showCursor: showCursor, autofocus: autofocus, obscuringCharacter: obscuringCharacter, obscureText: obscureText, autocorrect: autocorrect, smartDashesType: smartDashesType, smartQuotesType: smartQuotesType, enableSuggestions: enableSuggestions, maxLines: maxLines, minLines: minLines, expands: expands, maxLength: maxLength, maxLengthEnforcement: maxLengthEnforcement, onChanged: onChangedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onEditingComplete: onEditingCompleteRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onEditingCompleteRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onSubmitted: onSubmittedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onSubmittedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTapOutside: onTapOutsideRaw == null ? null : ($flutter_61.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onTapOutsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTapUpOutside: onTapUpOutsideRaw == null ? null : ($flutter_61.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onTapUpOutsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, inputFormatters: inputFormatters, enabled: enabled, cursorWidth: cursorWidth, cursorHeight: cursorHeight, cursorRadius: cursorRadius, cursorOpacityAnimates: cursorOpacityAnimates, cursorColor: cursorColor, selectionHeightStyle: selectionHeightStyle, selectionWidthStyle: selectionWidthStyle, keyboardAppearance: keyboardAppearance, scrollPadding: scrollPadding, dragStartBehavior: dragStartBehavior, enableInteractiveSelection: enableInteractiveSelection, selectAllOnFocus: selectAllOnFocus, selectionControls: selectionControls, onTap: onTapRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onTapRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, scrollController: scrollController, scrollPhysics: scrollPhysics, autofillHints: autofillHints, contentInsertionConfiguration: contentInsertionConfiguration, clipBehavior: clipBehavior, restorationId: restorationId, scribbleEnabled: scribbleEnabled, stylusHandwritingEnabled: stylusHandwritingEnabled, enableIMEPersonalizedLearning: enableIMEPersonalizedLearning, enableInlinePrediction: enableInlinePrediction, spellCheckConfiguration: spellCheckConfiguration, magnifierConfiguration: magnifierConfiguration, contextMenuBuilder: contextMenuBuilder);
         }
         if (named.containsKey('groupId') && !named.containsKey('placeholderStyle') && named.containsKey('contextMenuBuilder')) {
           final groupId = D4.getRequiredNamedArg<Object>(named, 'groupId', 'CupertinoTextField');
           final contextMenuBuilderRaw = named['contextMenuBuilder'];
-          final contextMenuBuilder = (($flutter_123.BuildContext p0, $flutter_118.EditableTextState p1) { return D4.extractBridgedArg<$flutter_123.Widget>(D4.callInterpreterCallback(visitor!, contextMenuBuilderRaw, [p0, p1]), 'callback', visitor) as $flutter_123.Widget; }) as $flutter_123.Widget Function($flutter_123.BuildContext, $flutter_118.EditableTextState);
-          return $flutter_48.CupertinoTextField.borderless(key: key, controller: controller, focusNode: focusNode, undoController: undoController, decoration: decoration, padding: padding, placeholder: placeholder, prefix: prefix, prefixMode: prefixMode, suffix: suffix, suffixMode: suffixMode, crossAxisAlignment: crossAxisAlignment, clearButtonMode: clearButtonMode, clearButtonSemanticLabel: clearButtonSemanticLabel, keyboardType: keyboardType, textInputAction: textInputAction, textCapitalization: textCapitalization, style: style, strutStyle: strutStyle, textAlign: textAlign, textAlignVertical: textAlignVertical, textDirection: textDirection, readOnly: readOnly, toolbarOptions: toolbarOptions, showCursor: showCursor, autofocus: autofocus, obscuringCharacter: obscuringCharacter, obscureText: obscureText, autocorrect: autocorrect, smartDashesType: smartDashesType, smartQuotesType: smartQuotesType, enableSuggestions: enableSuggestions, maxLines: maxLines, minLines: minLines, expands: expands, maxLength: maxLength, maxLengthEnforcement: maxLengthEnforcement, onChanged: onChangedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onEditingComplete: onEditingCompleteRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onEditingCompleteRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onSubmitted: onSubmittedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onSubmittedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTapOutside: onTapOutsideRaw == null ? null : ($flutter_61.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onTapOutsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTapUpOutside: onTapUpOutsideRaw == null ? null : ($flutter_61.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onTapUpOutsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, inputFormatters: inputFormatters, enabled: enabled, cursorWidth: cursorWidth, cursorHeight: cursorHeight, cursorRadius: cursorRadius, cursorOpacityAnimates: cursorOpacityAnimates, cursorColor: cursorColor, selectionHeightStyle: selectionHeightStyle, selectionWidthStyle: selectionWidthStyle, keyboardAppearance: keyboardAppearance, scrollPadding: scrollPadding, dragStartBehavior: dragStartBehavior, enableInteractiveSelection: enableInteractiveSelection, selectAllOnFocus: selectAllOnFocus, selectionControls: selectionControls, onTap: onTapRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onTapRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, scrollController: scrollController, scrollPhysics: scrollPhysics, autofillHints: autofillHints, contentInsertionConfiguration: contentInsertionConfiguration, clipBehavior: clipBehavior, restorationId: restorationId, scribbleEnabled: scribbleEnabled, stylusHandwritingEnabled: stylusHandwritingEnabled, enableIMEPersonalizedLearning: enableIMEPersonalizedLearning, enableInlinePrediction: enableInlinePrediction, spellCheckConfiguration: spellCheckConfiguration, magnifierConfiguration: magnifierConfiguration, groupId: groupId, contextMenuBuilder: contextMenuBuilder);
+          final contextMenuBuilder = (($flutter_122.BuildContext p0, $flutter_117.EditableTextState p1) { return D4.extractBridgedArg<$flutter_122.Widget>(D4.callInterpreterCallback(visitor!, contextMenuBuilderRaw, [p0, p1]), 'callback', visitor) as $flutter_122.Widget; }) as $flutter_122.Widget Function($flutter_122.BuildContext, $flutter_117.EditableTextState);
+          return $flutter_48.CupertinoTextField.borderless(key: key, controller: controller, focusNode: focusNode, undoController: undoController, decoration: decoration, padding: padding, placeholder: placeholder, prefix: prefix, prefixMode: prefixMode, suffix: suffix, suffixMode: suffixMode, crossAxisAlignment: crossAxisAlignment, clearButtonMode: clearButtonMode, clearButtonSemanticLabel: clearButtonSemanticLabel, keyboardType: keyboardType, textInputAction: textInputAction, textCapitalization: textCapitalization, style: style, strutStyle: strutStyle, textAlign: textAlign, textAlignVertical: textAlignVertical, textDirection: textDirection, readOnly: readOnly, showCursor: showCursor, autofocus: autofocus, obscuringCharacter: obscuringCharacter, obscureText: obscureText, autocorrect: autocorrect, smartDashesType: smartDashesType, smartQuotesType: smartQuotesType, enableSuggestions: enableSuggestions, maxLines: maxLines, minLines: minLines, expands: expands, maxLength: maxLength, maxLengthEnforcement: maxLengthEnforcement, onChanged: onChangedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onEditingComplete: onEditingCompleteRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onEditingCompleteRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onSubmitted: onSubmittedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onSubmittedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTapOutside: onTapOutsideRaw == null ? null : ($flutter_61.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onTapOutsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTapUpOutside: onTapUpOutsideRaw == null ? null : ($flutter_61.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onTapUpOutsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, inputFormatters: inputFormatters, enabled: enabled, cursorWidth: cursorWidth, cursorHeight: cursorHeight, cursorRadius: cursorRadius, cursorOpacityAnimates: cursorOpacityAnimates, cursorColor: cursorColor, selectionHeightStyle: selectionHeightStyle, selectionWidthStyle: selectionWidthStyle, keyboardAppearance: keyboardAppearance, scrollPadding: scrollPadding, dragStartBehavior: dragStartBehavior, enableInteractiveSelection: enableInteractiveSelection, selectAllOnFocus: selectAllOnFocus, selectionControls: selectionControls, onTap: onTapRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onTapRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, scrollController: scrollController, scrollPhysics: scrollPhysics, autofillHints: autofillHints, contentInsertionConfiguration: contentInsertionConfiguration, clipBehavior: clipBehavior, restorationId: restorationId, scribbleEnabled: scribbleEnabled, stylusHandwritingEnabled: stylusHandwritingEnabled, enableIMEPersonalizedLearning: enableIMEPersonalizedLearning, enableInlinePrediction: enableInlinePrediction, spellCheckConfiguration: spellCheckConfiguration, magnifierConfiguration: magnifierConfiguration, groupId: groupId, contextMenuBuilder: contextMenuBuilder);
         }
         if (!named.containsKey('groupId') && named.containsKey('placeholderStyle') && named.containsKey('contextMenuBuilder')) {
           final placeholderStyle = D4.getRequiredNamedArg<$flutter_83.TextStyle?>(named, 'placeholderStyle', 'CupertinoTextField');
           final contextMenuBuilderRaw = named['contextMenuBuilder'];
-          final contextMenuBuilder = (($flutter_123.BuildContext p0, $flutter_118.EditableTextState p1) { return D4.extractBridgedArg<$flutter_123.Widget>(D4.callInterpreterCallback(visitor!, contextMenuBuilderRaw, [p0, p1]), 'callback', visitor) as $flutter_123.Widget; }) as $flutter_123.Widget Function($flutter_123.BuildContext, $flutter_118.EditableTextState);
-          return $flutter_48.CupertinoTextField.borderless(key: key, controller: controller, focusNode: focusNode, undoController: undoController, decoration: decoration, padding: padding, placeholder: placeholder, prefix: prefix, prefixMode: prefixMode, suffix: suffix, suffixMode: suffixMode, crossAxisAlignment: crossAxisAlignment, clearButtonMode: clearButtonMode, clearButtonSemanticLabel: clearButtonSemanticLabel, keyboardType: keyboardType, textInputAction: textInputAction, textCapitalization: textCapitalization, style: style, strutStyle: strutStyle, textAlign: textAlign, textAlignVertical: textAlignVertical, textDirection: textDirection, readOnly: readOnly, toolbarOptions: toolbarOptions, showCursor: showCursor, autofocus: autofocus, obscuringCharacter: obscuringCharacter, obscureText: obscureText, autocorrect: autocorrect, smartDashesType: smartDashesType, smartQuotesType: smartQuotesType, enableSuggestions: enableSuggestions, maxLines: maxLines, minLines: minLines, expands: expands, maxLength: maxLength, maxLengthEnforcement: maxLengthEnforcement, onChanged: onChangedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onEditingComplete: onEditingCompleteRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onEditingCompleteRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onSubmitted: onSubmittedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onSubmittedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTapOutside: onTapOutsideRaw == null ? null : ($flutter_61.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onTapOutsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTapUpOutside: onTapUpOutsideRaw == null ? null : ($flutter_61.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onTapUpOutsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, inputFormatters: inputFormatters, enabled: enabled, cursorWidth: cursorWidth, cursorHeight: cursorHeight, cursorRadius: cursorRadius, cursorOpacityAnimates: cursorOpacityAnimates, cursorColor: cursorColor, selectionHeightStyle: selectionHeightStyle, selectionWidthStyle: selectionWidthStyle, keyboardAppearance: keyboardAppearance, scrollPadding: scrollPadding, dragStartBehavior: dragStartBehavior, enableInteractiveSelection: enableInteractiveSelection, selectAllOnFocus: selectAllOnFocus, selectionControls: selectionControls, onTap: onTapRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onTapRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, scrollController: scrollController, scrollPhysics: scrollPhysics, autofillHints: autofillHints, contentInsertionConfiguration: contentInsertionConfiguration, clipBehavior: clipBehavior, restorationId: restorationId, scribbleEnabled: scribbleEnabled, stylusHandwritingEnabled: stylusHandwritingEnabled, enableIMEPersonalizedLearning: enableIMEPersonalizedLearning, enableInlinePrediction: enableInlinePrediction, spellCheckConfiguration: spellCheckConfiguration, magnifierConfiguration: magnifierConfiguration, placeholderStyle: placeholderStyle, contextMenuBuilder: contextMenuBuilder);
+          final contextMenuBuilder = (($flutter_122.BuildContext p0, $flutter_117.EditableTextState p1) { return D4.extractBridgedArg<$flutter_122.Widget>(D4.callInterpreterCallback(visitor!, contextMenuBuilderRaw, [p0, p1]), 'callback', visitor) as $flutter_122.Widget; }) as $flutter_122.Widget Function($flutter_122.BuildContext, $flutter_117.EditableTextState);
+          return $flutter_48.CupertinoTextField.borderless(key: key, controller: controller, focusNode: focusNode, undoController: undoController, decoration: decoration, padding: padding, placeholder: placeholder, prefix: prefix, prefixMode: prefixMode, suffix: suffix, suffixMode: suffixMode, crossAxisAlignment: crossAxisAlignment, clearButtonMode: clearButtonMode, clearButtonSemanticLabel: clearButtonSemanticLabel, keyboardType: keyboardType, textInputAction: textInputAction, textCapitalization: textCapitalization, style: style, strutStyle: strutStyle, textAlign: textAlign, textAlignVertical: textAlignVertical, textDirection: textDirection, readOnly: readOnly, showCursor: showCursor, autofocus: autofocus, obscuringCharacter: obscuringCharacter, obscureText: obscureText, autocorrect: autocorrect, smartDashesType: smartDashesType, smartQuotesType: smartQuotesType, enableSuggestions: enableSuggestions, maxLines: maxLines, minLines: minLines, expands: expands, maxLength: maxLength, maxLengthEnforcement: maxLengthEnforcement, onChanged: onChangedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onEditingComplete: onEditingCompleteRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onEditingCompleteRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onSubmitted: onSubmittedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onSubmittedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTapOutside: onTapOutsideRaw == null ? null : ($flutter_61.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onTapOutsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTapUpOutside: onTapUpOutsideRaw == null ? null : ($flutter_61.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onTapUpOutsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, inputFormatters: inputFormatters, enabled: enabled, cursorWidth: cursorWidth, cursorHeight: cursorHeight, cursorRadius: cursorRadius, cursorOpacityAnimates: cursorOpacityAnimates, cursorColor: cursorColor, selectionHeightStyle: selectionHeightStyle, selectionWidthStyle: selectionWidthStyle, keyboardAppearance: keyboardAppearance, scrollPadding: scrollPadding, dragStartBehavior: dragStartBehavior, enableInteractiveSelection: enableInteractiveSelection, selectAllOnFocus: selectAllOnFocus, selectionControls: selectionControls, onTap: onTapRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onTapRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, scrollController: scrollController, scrollPhysics: scrollPhysics, autofillHints: autofillHints, contentInsertionConfiguration: contentInsertionConfiguration, clipBehavior: clipBehavior, restorationId: restorationId, scribbleEnabled: scribbleEnabled, stylusHandwritingEnabled: stylusHandwritingEnabled, enableIMEPersonalizedLearning: enableIMEPersonalizedLearning, enableInlinePrediction: enableInlinePrediction, spellCheckConfiguration: spellCheckConfiguration, magnifierConfiguration: magnifierConfiguration, placeholderStyle: placeholderStyle, contextMenuBuilder: contextMenuBuilder);
         }
         if (named.containsKey('groupId') && named.containsKey('placeholderStyle') && named.containsKey('contextMenuBuilder')) {
           final groupId = D4.getRequiredNamedArg<Object>(named, 'groupId', 'CupertinoTextField');
           final placeholderStyle = D4.getRequiredNamedArg<$flutter_83.TextStyle?>(named, 'placeholderStyle', 'CupertinoTextField');
           final contextMenuBuilderRaw = named['contextMenuBuilder'];
-          final contextMenuBuilder = (($flutter_123.BuildContext p0, $flutter_118.EditableTextState p1) { return D4.extractBridgedArg<$flutter_123.Widget>(D4.callInterpreterCallback(visitor!, contextMenuBuilderRaw, [p0, p1]), 'callback', visitor) as $flutter_123.Widget; }) as $flutter_123.Widget Function($flutter_123.BuildContext, $flutter_118.EditableTextState);
-          return $flutter_48.CupertinoTextField.borderless(key: key, controller: controller, focusNode: focusNode, undoController: undoController, decoration: decoration, padding: padding, placeholder: placeholder, prefix: prefix, prefixMode: prefixMode, suffix: suffix, suffixMode: suffixMode, crossAxisAlignment: crossAxisAlignment, clearButtonMode: clearButtonMode, clearButtonSemanticLabel: clearButtonSemanticLabel, keyboardType: keyboardType, textInputAction: textInputAction, textCapitalization: textCapitalization, style: style, strutStyle: strutStyle, textAlign: textAlign, textAlignVertical: textAlignVertical, textDirection: textDirection, readOnly: readOnly, toolbarOptions: toolbarOptions, showCursor: showCursor, autofocus: autofocus, obscuringCharacter: obscuringCharacter, obscureText: obscureText, autocorrect: autocorrect, smartDashesType: smartDashesType, smartQuotesType: smartQuotesType, enableSuggestions: enableSuggestions, maxLines: maxLines, minLines: minLines, expands: expands, maxLength: maxLength, maxLengthEnforcement: maxLengthEnforcement, onChanged: onChangedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onEditingComplete: onEditingCompleteRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onEditingCompleteRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onSubmitted: onSubmittedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onSubmittedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTapOutside: onTapOutsideRaw == null ? null : ($flutter_61.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onTapOutsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTapUpOutside: onTapUpOutsideRaw == null ? null : ($flutter_61.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onTapUpOutsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, inputFormatters: inputFormatters, enabled: enabled, cursorWidth: cursorWidth, cursorHeight: cursorHeight, cursorRadius: cursorRadius, cursorOpacityAnimates: cursorOpacityAnimates, cursorColor: cursorColor, selectionHeightStyle: selectionHeightStyle, selectionWidthStyle: selectionWidthStyle, keyboardAppearance: keyboardAppearance, scrollPadding: scrollPadding, dragStartBehavior: dragStartBehavior, enableInteractiveSelection: enableInteractiveSelection, selectAllOnFocus: selectAllOnFocus, selectionControls: selectionControls, onTap: onTapRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onTapRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, scrollController: scrollController, scrollPhysics: scrollPhysics, autofillHints: autofillHints, contentInsertionConfiguration: contentInsertionConfiguration, clipBehavior: clipBehavior, restorationId: restorationId, scribbleEnabled: scribbleEnabled, stylusHandwritingEnabled: stylusHandwritingEnabled, enableIMEPersonalizedLearning: enableIMEPersonalizedLearning, enableInlinePrediction: enableInlinePrediction, spellCheckConfiguration: spellCheckConfiguration, magnifierConfiguration: magnifierConfiguration, groupId: groupId, placeholderStyle: placeholderStyle, contextMenuBuilder: contextMenuBuilder);
+          final contextMenuBuilder = (($flutter_122.BuildContext p0, $flutter_117.EditableTextState p1) { return D4.extractBridgedArg<$flutter_122.Widget>(D4.callInterpreterCallback(visitor!, contextMenuBuilderRaw, [p0, p1]), 'callback', visitor) as $flutter_122.Widget; }) as $flutter_122.Widget Function($flutter_122.BuildContext, $flutter_117.EditableTextState);
+          return $flutter_48.CupertinoTextField.borderless(key: key, controller: controller, focusNode: focusNode, undoController: undoController, decoration: decoration, padding: padding, placeholder: placeholder, prefix: prefix, prefixMode: prefixMode, suffix: suffix, suffixMode: suffixMode, crossAxisAlignment: crossAxisAlignment, clearButtonMode: clearButtonMode, clearButtonSemanticLabel: clearButtonSemanticLabel, keyboardType: keyboardType, textInputAction: textInputAction, textCapitalization: textCapitalization, style: style, strutStyle: strutStyle, textAlign: textAlign, textAlignVertical: textAlignVertical, textDirection: textDirection, readOnly: readOnly, showCursor: showCursor, autofocus: autofocus, obscuringCharacter: obscuringCharacter, obscureText: obscureText, autocorrect: autocorrect, smartDashesType: smartDashesType, smartQuotesType: smartQuotesType, enableSuggestions: enableSuggestions, maxLines: maxLines, minLines: minLines, expands: expands, maxLength: maxLength, maxLengthEnforcement: maxLengthEnforcement, onChanged: onChangedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onEditingComplete: onEditingCompleteRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onEditingCompleteRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onSubmitted: onSubmittedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onSubmittedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTapOutside: onTapOutsideRaw == null ? null : ($flutter_61.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onTapOutsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTapUpOutside: onTapUpOutsideRaw == null ? null : ($flutter_61.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onTapUpOutsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, inputFormatters: inputFormatters, enabled: enabled, cursorWidth: cursorWidth, cursorHeight: cursorHeight, cursorRadius: cursorRadius, cursorOpacityAnimates: cursorOpacityAnimates, cursorColor: cursorColor, selectionHeightStyle: selectionHeightStyle, selectionWidthStyle: selectionWidthStyle, keyboardAppearance: keyboardAppearance, scrollPadding: scrollPadding, dragStartBehavior: dragStartBehavior, enableInteractiveSelection: enableInteractiveSelection, selectAllOnFocus: selectAllOnFocus, selectionControls: selectionControls, onTap: onTapRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onTapRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, scrollController: scrollController, scrollPhysics: scrollPhysics, autofillHints: autofillHints, contentInsertionConfiguration: contentInsertionConfiguration, clipBehavior: clipBehavior, restorationId: restorationId, scribbleEnabled: scribbleEnabled, stylusHandwritingEnabled: stylusHandwritingEnabled, enableIMEPersonalizedLearning: enableIMEPersonalizedLearning, enableInlinePrediction: enableInlinePrediction, spellCheckConfiguration: spellCheckConfiguration, magnifierConfiguration: magnifierConfiguration, groupId: groupId, placeholderStyle: placeholderStyle, contextMenuBuilder: contextMenuBuilder);
         }
         throw StateError('Unreachable: all named parameter combinations should be covered');
       },
@@ -17101,7 +17018,6 @@ BridgedClass _createCupertinoTextFieldBridge() {
       'style': (visitor, target) => D4.validateTarget<$flutter_48.CupertinoTextField>(target, 'CupertinoTextField').style,
       'strutStyle': (visitor, target) => D4.validateTarget<$flutter_48.CupertinoTextField>(target, 'CupertinoTextField').strutStyle,
       'textAlign': (visitor, target) => D4.validateTarget<$flutter_48.CupertinoTextField>(target, 'CupertinoTextField').textAlign,
-      'toolbarOptions': (visitor, target) => D4.validateTarget<$flutter_48.CupertinoTextField>(target, 'CupertinoTextField').toolbarOptions,
       'textAlignVertical': (visitor, target) => D4.validateTarget<$flutter_48.CupertinoTextField>(target, 'CupertinoTextField').textAlignVertical,
       'textDirection': (visitor, target) => D4.validateTarget<$flutter_48.CupertinoTextField>(target, 'CupertinoTextField').textDirection,
       'readOnly': (visitor, target) => D4.validateTarget<$flutter_48.CupertinoTextField>(target, 'CupertinoTextField').readOnly,
@@ -17219,19 +17135,19 @@ BridgedClass _createCupertinoTextFieldBridge() {
     staticMethods: {
       'defaultSpellCheckSuggestionsToolbarBuilder': (visitor, positional, named, typeArgs) {
         D4.requireMinArgs(positional, 2, 'defaultSpellCheckSuggestionsToolbarBuilder');
-        final context = D4.getRequiredArg<$flutter_123.BuildContext>(positional, 0, 'context', 'defaultSpellCheckSuggestionsToolbarBuilder');
-        final editableTextState = D4.getRequiredArg<$flutter_118.EditableTextState>(positional, 1, 'editableTextState', 'defaultSpellCheckSuggestionsToolbarBuilder');
+        final context = D4.getRequiredArg<$flutter_122.BuildContext>(positional, 0, 'context', 'defaultSpellCheckSuggestionsToolbarBuilder');
+        final editableTextState = D4.getRequiredArg<$flutter_117.EditableTextState>(positional, 1, 'editableTextState', 'defaultSpellCheckSuggestionsToolbarBuilder');
         return $flutter_48.CupertinoTextField.defaultSpellCheckSuggestionsToolbarBuilder(context, editableTextState);
       },
       'inferIOSSpellCheckConfiguration': (visitor, positional, named, typeArgs) {
         D4.requireMinArgs(positional, 1, 'inferIOSSpellCheckConfiguration');
-        final configuration = D4.getRequiredArg<$flutter_161.SpellCheckConfiguration?>(positional, 0, 'configuration', 'inferIOSSpellCheckConfiguration');
+        final configuration = D4.getRequiredArg<$flutter_160.SpellCheckConfiguration?>(positional, 0, 'configuration', 'inferIOSSpellCheckConfiguration');
         return $flutter_48.CupertinoTextField.inferIOSSpellCheckConfiguration(configuration);
       },
     },
     constructorSignatures: {
-      '': 'const CupertinoTextField({Key? key, Object groupId = EditableText, TextEditingController? controller, FocusNode? focusNode, UndoHistoryController? undoController, BoxDecoration? decoration = _kDefaultRoundedBorderDecoration, EdgeInsetsGeometry padding = const EdgeInsets.all(7.0), String? placeholder, TextStyle? placeholderStyle = const TextStyle(fontWeight: FontWeight.w400, color: CupertinoColors.placeholderText), Widget? prefix, OverlayVisibilityMode prefixMode = OverlayVisibilityMode.always, Widget? suffix, OverlayVisibilityMode suffixMode = OverlayVisibilityMode.always, CrossAxisAlignment crossAxisAlignment = CrossAxisAlignment.center, OverlayVisibilityMode clearButtonMode = OverlayVisibilityMode.never, String? clearButtonSemanticLabel, TextInputType? keyboardType, TextInputAction? textInputAction, TextCapitalization textCapitalization = TextCapitalization.none, TextStyle? style, StrutStyle? strutStyle, TextAlign textAlign = TextAlign.start, TextAlignVertical? textAlignVertical, TextDirection? textDirection, bool readOnly = false, ToolbarOptions? toolbarOptions, bool? showCursor, bool autofocus = false, String obscuringCharacter = \'•\', bool obscureText = false, bool? autocorrect = true, SmartDashesType? smartDashesType, SmartQuotesType? smartQuotesType, bool enableSuggestions = true, int? maxLines = 1, int? minLines, bool expands = false, int? maxLength, MaxLengthEnforcement? maxLengthEnforcement, ValueChanged<String>? onChanged, VoidCallback? onEditingComplete, ValueChanged<String>? onSubmitted, TapRegionCallback? onTapOutside, TapRegionCallback? onTapUpOutside, List<TextInputFormatter>? inputFormatters, bool enabled = true, double cursorWidth = 2.0, double? cursorHeight, Radius cursorRadius = const Radius.circular(2.0), bool cursorOpacityAnimates = true, Color? cursorColor, BoxHeightStyle? selectionHeightStyle, BoxWidthStyle? selectionWidthStyle, Brightness? keyboardAppearance, EdgeInsets scrollPadding = const EdgeInsets.all(20.0), DragStartBehavior dragStartBehavior = DragStartBehavior.start, bool? enableInteractiveSelection, bool? selectAllOnFocus, TextSelectionControls? selectionControls, GestureTapCallback? onTap, ScrollController? scrollController, ScrollPhysics? scrollPhysics, Iterable<String>? autofillHints = const <String>[], ContentInsertionConfiguration? contentInsertionConfiguration, Clip clipBehavior = Clip.hardEdge, String? restorationId, bool scribbleEnabled = true, bool stylusHandwritingEnabled = EditableText.defaultStylusHandwritingEnabled, bool enableIMEPersonalizedLearning = true, bool? enableInlinePrediction, EditableTextContextMenuBuilder? contextMenuBuilder = _defaultContextMenuBuilder, SpellCheckConfiguration? spellCheckConfiguration, TextMagnifierConfiguration? magnifierConfiguration})',
-      'borderless': 'const CupertinoTextField.borderless({Key? key, Object groupId = EditableText, TextEditingController? controller, FocusNode? focusNode, UndoHistoryController? undoController, BoxDecoration? decoration, EdgeInsetsGeometry padding = const EdgeInsets.all(7.0), String? placeholder, TextStyle? placeholderStyle = _kDefaultPlaceholderStyle, Widget? prefix, OverlayVisibilityMode prefixMode = OverlayVisibilityMode.always, Widget? suffix, OverlayVisibilityMode suffixMode = OverlayVisibilityMode.always, CrossAxisAlignment crossAxisAlignment = CrossAxisAlignment.center, OverlayVisibilityMode clearButtonMode = OverlayVisibilityMode.never, String? clearButtonSemanticLabel, TextInputType? keyboardType, TextInputAction? textInputAction, TextCapitalization textCapitalization = TextCapitalization.none, TextStyle? style, StrutStyle? strutStyle, TextAlign textAlign = TextAlign.start, TextAlignVertical? textAlignVertical, TextDirection? textDirection, bool readOnly = false, ToolbarOptions? toolbarOptions, bool? showCursor, bool autofocus = false, String obscuringCharacter = \'•\', bool obscureText = false, bool? autocorrect, SmartDashesType? smartDashesType, SmartQuotesType? smartQuotesType, bool enableSuggestions = true, int? maxLines = 1, int? minLines, bool expands = false, int? maxLength, MaxLengthEnforcement? maxLengthEnforcement, ValueChanged<String>? onChanged, VoidCallback? onEditingComplete, ValueChanged<String>? onSubmitted, TapRegionCallback? onTapOutside, TapRegionCallback? onTapUpOutside, List<TextInputFormatter>? inputFormatters, bool enabled = true, double cursorWidth = 2.0, double? cursorHeight, Radius cursorRadius = const Radius.circular(2.0), bool cursorOpacityAnimates = true, Color? cursorColor, BoxHeightStyle? selectionHeightStyle, BoxWidthStyle? selectionWidthStyle, Brightness? keyboardAppearance, EdgeInsets scrollPadding = const EdgeInsets.all(20.0), DragStartBehavior dragStartBehavior = DragStartBehavior.start, bool? enableInteractiveSelection, bool? selectAllOnFocus, TextSelectionControls? selectionControls, GestureTapCallback? onTap, ScrollController? scrollController, ScrollPhysics? scrollPhysics, Iterable<String>? autofillHints = const <String>[], ContentInsertionConfiguration? contentInsertionConfiguration, Clip clipBehavior = Clip.hardEdge, String? restorationId, bool scribbleEnabled = true, bool stylusHandwritingEnabled = true, bool enableIMEPersonalizedLearning = true, bool? enableInlinePrediction, EditableTextContextMenuBuilder? contextMenuBuilder = _defaultContextMenuBuilder, SpellCheckConfiguration? spellCheckConfiguration, TextMagnifierConfiguration? magnifierConfiguration})',
+      '': 'const CupertinoTextField({Key? key, Object groupId = EditableText, TextEditingController? controller, FocusNode? focusNode, UndoHistoryController? undoController, BoxDecoration? decoration = _kDefaultRoundedBorderDecoration, EdgeInsetsGeometry padding = const EdgeInsets.all(7.0), String? placeholder, TextStyle? placeholderStyle = const TextStyle(fontWeight: FontWeight.w400, color: CupertinoColors.placeholderText), Widget? prefix, OverlayVisibilityMode prefixMode = OverlayVisibilityMode.always, Widget? suffix, OverlayVisibilityMode suffixMode = OverlayVisibilityMode.always, CrossAxisAlignment crossAxisAlignment = CrossAxisAlignment.center, OverlayVisibilityMode clearButtonMode = OverlayVisibilityMode.never, String? clearButtonSemanticLabel, TextInputType? keyboardType, TextInputAction? textInputAction, TextCapitalization textCapitalization = TextCapitalization.none, TextStyle? style, StrutStyle? strutStyle, TextAlign textAlign = TextAlign.start, TextAlignVertical? textAlignVertical, TextDirection? textDirection, bool readOnly = false, bool? showCursor, bool autofocus = false, String obscuringCharacter = \'•\', bool obscureText = false, bool? autocorrect = true, SmartDashesType? smartDashesType, SmartQuotesType? smartQuotesType, bool enableSuggestions = true, int? maxLines = 1, int? minLines, bool expands = false, int? maxLength, MaxLengthEnforcement? maxLengthEnforcement, ValueChanged<String>? onChanged, VoidCallback? onEditingComplete, ValueChanged<String>? onSubmitted, TapRegionCallback? onTapOutside, TapRegionCallback? onTapUpOutside, List<TextInputFormatter>? inputFormatters, bool enabled = true, double cursorWidth = 2.0, double? cursorHeight, Radius cursorRadius = const Radius.circular(2.0), bool cursorOpacityAnimates = true, Color? cursorColor, BoxHeightStyle? selectionHeightStyle, BoxWidthStyle? selectionWidthStyle, Brightness? keyboardAppearance, EdgeInsets scrollPadding = const EdgeInsets.all(20.0), DragStartBehavior dragStartBehavior = DragStartBehavior.start, bool? enableInteractiveSelection, bool? selectAllOnFocus, TextSelectionControls? selectionControls, GestureTapCallback? onTap, ScrollController? scrollController, ScrollPhysics? scrollPhysics, Iterable<String>? autofillHints = const <String>[], ContentInsertionConfiguration? contentInsertionConfiguration, Clip clipBehavior = Clip.hardEdge, String? restorationId, bool scribbleEnabled = true, bool stylusHandwritingEnabled = EditableText.defaultStylusHandwritingEnabled, bool enableIMEPersonalizedLearning = true, bool? enableInlinePrediction, EditableTextContextMenuBuilder? contextMenuBuilder = _defaultContextMenuBuilder, SpellCheckConfiguration? spellCheckConfiguration, TextMagnifierConfiguration? magnifierConfiguration})',
+      'borderless': 'const CupertinoTextField.borderless({Key? key, Object groupId = EditableText, TextEditingController? controller, FocusNode? focusNode, UndoHistoryController? undoController, BoxDecoration? decoration, EdgeInsetsGeometry padding = const EdgeInsets.all(7.0), String? placeholder, TextStyle? placeholderStyle = _kDefaultPlaceholderStyle, Widget? prefix, OverlayVisibilityMode prefixMode = OverlayVisibilityMode.always, Widget? suffix, OverlayVisibilityMode suffixMode = OverlayVisibilityMode.always, CrossAxisAlignment crossAxisAlignment = CrossAxisAlignment.center, OverlayVisibilityMode clearButtonMode = OverlayVisibilityMode.never, String? clearButtonSemanticLabel, TextInputType? keyboardType, TextInputAction? textInputAction, TextCapitalization textCapitalization = TextCapitalization.none, TextStyle? style, StrutStyle? strutStyle, TextAlign textAlign = TextAlign.start, TextAlignVertical? textAlignVertical, TextDirection? textDirection, bool readOnly = false, bool? showCursor, bool autofocus = false, String obscuringCharacter = \'•\', bool obscureText = false, bool? autocorrect, SmartDashesType? smartDashesType, SmartQuotesType? smartQuotesType, bool enableSuggestions = true, int? maxLines = 1, int? minLines, bool expands = false, int? maxLength, MaxLengthEnforcement? maxLengthEnforcement, ValueChanged<String>? onChanged, VoidCallback? onEditingComplete, ValueChanged<String>? onSubmitted, TapRegionCallback? onTapOutside, TapRegionCallback? onTapUpOutside, List<TextInputFormatter>? inputFormatters, bool enabled = true, double cursorWidth = 2.0, double? cursorHeight, Radius cursorRadius = const Radius.circular(2.0), bool cursorOpacityAnimates = true, Color? cursorColor, BoxHeightStyle? selectionHeightStyle, BoxWidthStyle? selectionWidthStyle, Brightness? keyboardAppearance, EdgeInsets scrollPadding = const EdgeInsets.all(20.0), DragStartBehavior dragStartBehavior = DragStartBehavior.start, bool? enableInteractiveSelection, bool? selectAllOnFocus, TextSelectionControls? selectionControls, GestureTapCallback? onTap, ScrollController? scrollController, ScrollPhysics? scrollPhysics, Iterable<String>? autofillHints = const <String>[], ContentInsertionConfiguration? contentInsertionConfiguration, Clip clipBehavior = Clip.hardEdge, String? restorationId, bool scribbleEnabled = true, bool stylusHandwritingEnabled = true, bool enableIMEPersonalizedLearning = true, bool? enableInlinePrediction, EditableTextContextMenuBuilder? contextMenuBuilder = _defaultContextMenuBuilder, SpellCheckConfiguration? spellCheckConfiguration, TextMagnifierConfiguration? magnifierConfiguration})',
     },
     methodSignatures: {
       'createElement': 'StatefulElement createElement()',
@@ -17267,7 +17183,6 @@ BridgedClass _createCupertinoTextFieldBridge() {
       'style': 'TextStyle? get style',
       'strutStyle': 'StrutStyle? get strutStyle',
       'textAlign': 'TextAlign get textAlign',
-      'toolbarOptions': 'ToolbarOptions? get toolbarOptions',
       'textAlignVertical': 'TextAlignVertical? get textAlignVertical',
       'textDirection': 'TextDirection? get textDirection',
       'readOnly': 'bool get readOnly',
@@ -17345,15 +17260,15 @@ BridgedClass _createCupertinoTextFormFieldRowBridge() {
     constructors: {
       '': (visitor, positional, named) {
         final key = D4.getOptionalNamedArg<$flutter_59.Key?>(named, 'key');
-        final prefix = D4.getOptionalNamedArg<$flutter_123.Widget?>(named, 'prefix');
+        final prefix = D4.getOptionalNamedArg<$flutter_122.Widget?>(named, 'prefix');
         final padding = D4.getOptionalNamedArg<$flutter_74.EdgeInsetsGeometry?>(named, 'padding');
-        final controller = D4.getOptionalNamedArg<$flutter_118.TextEditingController?>(named, 'controller');
+        final controller = D4.getOptionalNamedArg<$flutter_117.TextEditingController?>(named, 'controller');
         final initialValue = D4.getOptionalNamedArg<String?>(named, 'initialValue');
-        final focusNode = D4.getOptionalNamedArg<$flutter_120.FocusNode?>(named, 'focusNode');
+        final focusNode = D4.getOptionalNamedArg<$flutter_119.FocusNode?>(named, 'focusNode');
         final decoration = D4.getOptionalNamedArg<$flutter_72.BoxDecoration?>(named, 'decoration');
-        final keyboardType = D4.getOptionalNamedArg<$flutter_98.TextInputType?>(named, 'keyboardType');
-        final textCapitalization = D4.getNamedArgWithDefault<$flutter_98.TextCapitalization>(named, 'textCapitalization', $flutter_98.TextCapitalization.none);
-        final textInputAction = D4.getOptionalNamedArg<$flutter_98.TextInputAction?>(named, 'textInputAction');
+        final keyboardType = D4.getOptionalNamedArg<$flutter_97.TextInputType?>(named, 'keyboardType');
+        final textCapitalization = D4.getNamedArgWithDefault<$flutter_97.TextCapitalization>(named, 'textCapitalization', $flutter_97.TextCapitalization.none);
+        final textInputAction = D4.getOptionalNamedArg<$flutter_97.TextInputAction?>(named, 'textInputAction');
         final style = D4.getOptionalNamedArg<$flutter_83.TextStyle?>(named, 'style');
         final strutStyle = D4.getOptionalNamedArg<$flutter_79.StrutStyle?>(named, 'strutStyle');
         final textDirection = D4.getOptionalNamedArg<TextDirection?>(named, 'textDirection');
@@ -17361,13 +17276,12 @@ BridgedClass _createCupertinoTextFormFieldRowBridge() {
         final textAlignVertical = D4.getOptionalNamedArg<$flutter_67.TextAlignVertical?>(named, 'textAlignVertical');
         final autofocus = D4.getNamedArgWithDefault<bool>(named, 'autofocus', false);
         final readOnly = D4.getNamedArgWithDefault<bool>(named, 'readOnly', false);
-        final toolbarOptions = D4.getOptionalNamedArg<$flutter_118.ToolbarOptions?>(named, 'toolbarOptions');
         final showCursor = D4.getOptionalNamedArg<bool?>(named, 'showCursor');
         final obscuringCharacter = D4.getNamedArgWithDefault<String>(named, 'obscuringCharacter', '•');
         final obscureText = D4.getNamedArgWithDefault<bool>(named, 'obscureText', false);
         final autocorrect = D4.getNamedArgWithDefault<bool>(named, 'autocorrect', true);
-        final smartDashesType = D4.getOptionalNamedArg<$flutter_98.SmartDashesType?>(named, 'smartDashesType');
-        final smartQuotesType = D4.getOptionalNamedArg<$flutter_98.SmartQuotesType?>(named, 'smartQuotesType');
+        final smartDashesType = D4.getOptionalNamedArg<$flutter_97.SmartDashesType?>(named, 'smartDashesType');
+        final smartQuotesType = D4.getOptionalNamedArg<$flutter_97.SmartQuotesType?>(named, 'smartQuotesType');
         final enableSuggestions = D4.getNamedArgWithDefault<bool>(named, 'enableSuggestions', true);
         final maxLines = D4.getNamedArgWithDefault<int?>(named, 'maxLines', 1);
         final minLines = D4.getOptionalNamedArg<int?>(named, 'minLines');
@@ -17379,7 +17293,7 @@ BridgedClass _createCupertinoTextFormFieldRowBridge() {
         final onFieldSubmittedRaw = named['onFieldSubmitted'];
         final onSavedRaw = named['onSaved'];
         final validatorRaw = named['validator'];
-        final inputFormatters = D4.coerceListOrNull<$flutter_97.TextInputFormatter>(named['inputFormatters'], 'inputFormatters');
+        final inputFormatters = D4.coerceListOrNull<$flutter_96.TextInputFormatter>(named['inputFormatters'], 'inputFormatters');
         final enabled = D4.getOptionalNamedArg<bool?>(named, 'enabled');
         final cursorWidth = D4.getNamedArgWithDefault<double>(named, 'cursorWidth', 2.0);
         final cursorHeight = D4.getOptionalNamedArg<double?>(named, 'cursorHeight');
@@ -17387,23 +17301,23 @@ BridgedClass _createCupertinoTextFormFieldRowBridge() {
         final keyboardAppearance = D4.getOptionalNamedArg<Brightness?>(named, 'keyboardAppearance');
         final scrollPadding = D4.getNamedArgWithDefault<$flutter_74.EdgeInsets>(named, 'scrollPadding', const $flutter_74.EdgeInsets.all(20.0));
         final enableInteractiveSelection = D4.getNamedArgWithDefault<bool>(named, 'enableInteractiveSelection', true);
-        final selectionControls = D4.getOptionalNamedArg<$flutter_164.TextSelectionControls?>(named, 'selectionControls');
-        final scrollPhysics = D4.getOptionalNamedArg<$flutter_150.ScrollPhysics?>(named, 'scrollPhysics');
+        final selectionControls = D4.getOptionalNamedArg<$flutter_163.TextSelectionControls?>(named, 'selectionControls');
+        final scrollPhysics = D4.getOptionalNamedArg<$flutter_149.ScrollPhysics?>(named, 'scrollPhysics');
         final autofillHints = D4.coerceListOrNull<String>(named['autofillHints'], 'autofillHints');
-        final autovalidateMode = D4.getNamedArgWithDefault<$flutter_122.AutovalidateMode>(named, 'autovalidateMode', $flutter_122.AutovalidateMode.disabled);
+        final autovalidateMode = D4.getNamedArgWithDefault<$flutter_121.AutovalidateMode>(named, 'autovalidateMode', $flutter_121.AutovalidateMode.disabled);
         final placeholder = D4.getOptionalNamedArg<String?>(named, 'placeholder');
         final placeholderStyle = D4.getNamedArgWithDefault<$flutter_83.TextStyle?>(named, 'placeholderStyle', const $flutter_83.TextStyle(fontWeight: $aux_flutter.FontWeight.w400, color: $flutter_10.CupertinoColors.placeholderText));
-        final spellCheckConfiguration = D4.getOptionalNamedArg<$flutter_161.SpellCheckConfiguration?>(named, 'spellCheckConfiguration');
+        final spellCheckConfiguration = D4.getOptionalNamedArg<$flutter_160.SpellCheckConfiguration?>(named, 'spellCheckConfiguration');
         final selectionHeightStyle = D4.getOptionalNamedArg<BoxHeightStyle?>(named, 'selectionHeightStyle');
         final selectionWidthStyle = D4.getOptionalNamedArg<BoxWidthStyle?>(named, 'selectionWidthStyle');
         final restorationId = D4.getOptionalNamedArg<String?>(named, 'restorationId');
         if (!named.containsKey('contextMenuBuilder')) {
-          return $flutter_49.CupertinoTextFormFieldRow(key: key, prefix: prefix, padding: padding, controller: controller, initialValue: initialValue, focusNode: focusNode, decoration: decoration, keyboardType: keyboardType, textCapitalization: textCapitalization, textInputAction: textInputAction, style: style, strutStyle: strutStyle, textDirection: textDirection, textAlign: textAlign, textAlignVertical: textAlignVertical, autofocus: autofocus, readOnly: readOnly, toolbarOptions: toolbarOptions, showCursor: showCursor, obscuringCharacter: obscuringCharacter, obscureText: obscureText, autocorrect: autocorrect, smartDashesType: smartDashesType, smartQuotesType: smartQuotesType, enableSuggestions: enableSuggestions, maxLines: maxLines, minLines: minLines, expands: expands, maxLength: maxLength, onChanged: onChangedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTap: onTapRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onTapRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onEditingComplete: onEditingCompleteRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onEditingCompleteRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onFieldSubmitted: onFieldSubmittedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onFieldSubmittedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onSaved: onSavedRaw == null ? null : (String? p0) async { D4.callInterpreterCallback(visitor!, onSavedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, validator: validatorRaw == null ? null : ((String? p0) { return D4.callInterpreterCallback(visitor!, validatorRaw, [p0]) as String?; }) as String? Function(String?), inputFormatters: inputFormatters, enabled: enabled, cursorWidth: cursorWidth, cursorHeight: cursorHeight, cursorColor: cursorColor, keyboardAppearance: keyboardAppearance, scrollPadding: scrollPadding, enableInteractiveSelection: enableInteractiveSelection, selectionControls: selectionControls, scrollPhysics: scrollPhysics, autofillHints: autofillHints, autovalidateMode: autovalidateMode, placeholder: placeholder, placeholderStyle: placeholderStyle, spellCheckConfiguration: spellCheckConfiguration, selectionHeightStyle: selectionHeightStyle, selectionWidthStyle: selectionWidthStyle, restorationId: restorationId);
+          return $flutter_49.CupertinoTextFormFieldRow(key: key, prefix: prefix, padding: padding, controller: controller, initialValue: initialValue, focusNode: focusNode, decoration: decoration, keyboardType: keyboardType, textCapitalization: textCapitalization, textInputAction: textInputAction, style: style, strutStyle: strutStyle, textDirection: textDirection, textAlign: textAlign, textAlignVertical: textAlignVertical, autofocus: autofocus, readOnly: readOnly, showCursor: showCursor, obscuringCharacter: obscuringCharacter, obscureText: obscureText, autocorrect: autocorrect, smartDashesType: smartDashesType, smartQuotesType: smartQuotesType, enableSuggestions: enableSuggestions, maxLines: maxLines, minLines: minLines, expands: expands, maxLength: maxLength, onChanged: onChangedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTap: onTapRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onTapRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onEditingComplete: onEditingCompleteRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onEditingCompleteRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onFieldSubmitted: onFieldSubmittedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onFieldSubmittedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onSaved: onSavedRaw == null ? null : (String? p0) async { D4.callInterpreterCallback(visitor!, onSavedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, validator: validatorRaw == null ? null : ((String? p0) { return D4.callInterpreterCallback(visitor!, validatorRaw, [p0]) as String?; }) as String? Function(String?), inputFormatters: inputFormatters, enabled: enabled, cursorWidth: cursorWidth, cursorHeight: cursorHeight, cursorColor: cursorColor, keyboardAppearance: keyboardAppearance, scrollPadding: scrollPadding, enableInteractiveSelection: enableInteractiveSelection, selectionControls: selectionControls, scrollPhysics: scrollPhysics, autofillHints: autofillHints, autovalidateMode: autovalidateMode, placeholder: placeholder, placeholderStyle: placeholderStyle, spellCheckConfiguration: spellCheckConfiguration, selectionHeightStyle: selectionHeightStyle, selectionWidthStyle: selectionWidthStyle, restorationId: restorationId);
         }
         if (named.containsKey('contextMenuBuilder')) {
           final contextMenuBuilderRaw = named['contextMenuBuilder'];
-          final contextMenuBuilder = (($flutter_123.BuildContext p0, $flutter_118.EditableTextState p1) { return D4.extractBridgedArg<$flutter_123.Widget>(D4.callInterpreterCallback(visitor!, contextMenuBuilderRaw, [p0, p1]), 'callback', visitor) as $flutter_123.Widget; }) as $flutter_123.Widget Function($flutter_123.BuildContext, $flutter_118.EditableTextState);
-          return $flutter_49.CupertinoTextFormFieldRow(key: key, prefix: prefix, padding: padding, controller: controller, initialValue: initialValue, focusNode: focusNode, decoration: decoration, keyboardType: keyboardType, textCapitalization: textCapitalization, textInputAction: textInputAction, style: style, strutStyle: strutStyle, textDirection: textDirection, textAlign: textAlign, textAlignVertical: textAlignVertical, autofocus: autofocus, readOnly: readOnly, toolbarOptions: toolbarOptions, showCursor: showCursor, obscuringCharacter: obscuringCharacter, obscureText: obscureText, autocorrect: autocorrect, smartDashesType: smartDashesType, smartQuotesType: smartQuotesType, enableSuggestions: enableSuggestions, maxLines: maxLines, minLines: minLines, expands: expands, maxLength: maxLength, onChanged: onChangedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTap: onTapRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onTapRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onEditingComplete: onEditingCompleteRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onEditingCompleteRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onFieldSubmitted: onFieldSubmittedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onFieldSubmittedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onSaved: onSavedRaw == null ? null : (String? p0) async { D4.callInterpreterCallback(visitor!, onSavedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, validator: validatorRaw == null ? null : ((String? p0) { return D4.callInterpreterCallback(visitor!, validatorRaw, [p0]) as String?; }) as String? Function(String?), inputFormatters: inputFormatters, enabled: enabled, cursorWidth: cursorWidth, cursorHeight: cursorHeight, cursorColor: cursorColor, keyboardAppearance: keyboardAppearance, scrollPadding: scrollPadding, enableInteractiveSelection: enableInteractiveSelection, selectionControls: selectionControls, scrollPhysics: scrollPhysics, autofillHints: autofillHints, autovalidateMode: autovalidateMode, placeholder: placeholder, placeholderStyle: placeholderStyle, spellCheckConfiguration: spellCheckConfiguration, selectionHeightStyle: selectionHeightStyle, selectionWidthStyle: selectionWidthStyle, restorationId: restorationId, contextMenuBuilder: contextMenuBuilder);
+          final contextMenuBuilder = (($flutter_122.BuildContext p0, $flutter_117.EditableTextState p1) { return D4.extractBridgedArg<$flutter_122.Widget>(D4.callInterpreterCallback(visitor!, contextMenuBuilderRaw, [p0, p1]), 'callback', visitor) as $flutter_122.Widget; }) as $flutter_122.Widget Function($flutter_122.BuildContext, $flutter_117.EditableTextState);
+          return $flutter_49.CupertinoTextFormFieldRow(key: key, prefix: prefix, padding: padding, controller: controller, initialValue: initialValue, focusNode: focusNode, decoration: decoration, keyboardType: keyboardType, textCapitalization: textCapitalization, textInputAction: textInputAction, style: style, strutStyle: strutStyle, textDirection: textDirection, textAlign: textAlign, textAlignVertical: textAlignVertical, autofocus: autofocus, readOnly: readOnly, showCursor: showCursor, obscuringCharacter: obscuringCharacter, obscureText: obscureText, autocorrect: autocorrect, smartDashesType: smartDashesType, smartQuotesType: smartQuotesType, enableSuggestions: enableSuggestions, maxLines: maxLines, minLines: minLines, expands: expands, maxLength: maxLength, onChanged: onChangedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTap: onTapRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onTapRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onEditingComplete: onEditingCompleteRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onEditingCompleteRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onFieldSubmitted: onFieldSubmittedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onFieldSubmittedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onSaved: onSavedRaw == null ? null : (String? p0) async { D4.callInterpreterCallback(visitor!, onSavedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, validator: validatorRaw == null ? null : ((String? p0) { return D4.callInterpreterCallback(visitor!, validatorRaw, [p0]) as String?; }) as String? Function(String?), inputFormatters: inputFormatters, enabled: enabled, cursorWidth: cursorWidth, cursorHeight: cursorHeight, cursorColor: cursorColor, keyboardAppearance: keyboardAppearance, scrollPadding: scrollPadding, enableInteractiveSelection: enableInteractiveSelection, selectionControls: selectionControls, scrollPhysics: scrollPhysics, autofillHints: autofillHints, autovalidateMode: autovalidateMode, placeholder: placeholder, placeholderStyle: placeholderStyle, spellCheckConfiguration: spellCheckConfiguration, selectionHeightStyle: selectionHeightStyle, selectionWidthStyle: selectionWidthStyle, restorationId: restorationId, contextMenuBuilder: contextMenuBuilder);
         }
         throw StateError('Unreachable: all named parameter combinations should be covered');
       },
@@ -17484,7 +17398,7 @@ BridgedClass _createCupertinoTextFormFieldRowBridge() {
       },
     },
     constructorSignatures: {
-      '': 'CupertinoTextFormFieldRow({Key? key, Widget? prefix, EdgeInsetsGeometry? padding, TextEditingController? controller, String? initialValue, FocusNode? focusNode, BoxDecoration? decoration, TextInputType? keyboardType, TextCapitalization textCapitalization = TextCapitalization.none, TextInputAction? textInputAction, TextStyle? style, StrutStyle? strutStyle, TextDirection? textDirection, TextAlign textAlign = TextAlign.start, TextAlignVertical? textAlignVertical, bool autofocus = false, bool readOnly = false, ToolbarOptions? toolbarOptions, bool? showCursor, String obscuringCharacter = \'•\', bool obscureText = false, bool autocorrect = true, SmartDashesType? smartDashesType, SmartQuotesType? smartQuotesType, bool enableSuggestions = true, int? maxLines = 1, int? minLines, bool expands = false, int? maxLength, ValueChanged<String>? onChanged, GestureTapCallback? onTap, VoidCallback? onEditingComplete, ValueChanged<String>? onFieldSubmitted, FormFieldSetter<String>? onSaved, FormFieldValidator<String>? validator, List<TextInputFormatter>? inputFormatters, bool? enabled, double cursorWidth = 2.0, double? cursorHeight, Color? cursorColor, Brightness? keyboardAppearance, EdgeInsets scrollPadding = const EdgeInsets.all(20.0), bool enableInteractiveSelection = true, TextSelectionControls? selectionControls, ScrollPhysics? scrollPhysics, Iterable<String>? autofillHints, AutovalidateMode autovalidateMode = AutovalidateMode.disabled, String? placeholder, TextStyle? placeholderStyle = const TextStyle(fontWeight: FontWeight.w400, color: CupertinoColors.placeholderText), EditableTextContextMenuBuilder? contextMenuBuilder = _defaultContextMenuBuilder, SpellCheckConfiguration? spellCheckConfiguration, BoxHeightStyle? selectionHeightStyle, BoxWidthStyle? selectionWidthStyle, String? restorationId})',
+      '': 'CupertinoTextFormFieldRow({Key? key, Widget? prefix, EdgeInsetsGeometry? padding, TextEditingController? controller, String? initialValue, FocusNode? focusNode, BoxDecoration? decoration, TextInputType? keyboardType, TextCapitalization textCapitalization = TextCapitalization.none, TextInputAction? textInputAction, TextStyle? style, StrutStyle? strutStyle, TextDirection? textDirection, TextAlign textAlign = TextAlign.start, TextAlignVertical? textAlignVertical, bool autofocus = false, bool readOnly = false, bool? showCursor, String obscuringCharacter = \'•\', bool obscureText = false, bool autocorrect = true, SmartDashesType? smartDashesType, SmartQuotesType? smartQuotesType, bool enableSuggestions = true, int? maxLines = 1, int? minLines, bool expands = false, int? maxLength, ValueChanged<String>? onChanged, GestureTapCallback? onTap, VoidCallback? onEditingComplete, ValueChanged<String>? onFieldSubmitted, FormFieldSetter<String>? onSaved, FormFieldValidator<String>? validator, List<TextInputFormatter>? inputFormatters, bool? enabled, double cursorWidth = 2.0, double? cursorHeight, Color? cursorColor, Brightness? keyboardAppearance, EdgeInsets scrollPadding = const EdgeInsets.all(20.0), bool enableInteractiveSelection = true, TextSelectionControls? selectionControls, ScrollPhysics? scrollPhysics, Iterable<String>? autofillHints, AutovalidateMode autovalidateMode = AutovalidateMode.disabled, String? placeholder, TextStyle? placeholderStyle = const TextStyle(fontWeight: FontWeight.w400, color: CupertinoColors.placeholderText), EditableTextContextMenuBuilder? contextMenuBuilder = _defaultContextMenuBuilder, SpellCheckConfiguration? spellCheckConfiguration, BoxHeightStyle? selectionHeightStyle, BoxWidthStyle? selectionWidthStyle, String? restorationId})',
     },
     methodSignatures: {
       'createElement': 'StatefulElement createElement()',
@@ -17537,8 +17451,8 @@ BridgedClass _createCupertinoTextSelectionControlsBridge() {
       'buildHandle': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_50.CupertinoTextSelectionControls>(target, 'CupertinoTextSelectionControls');
         D4.requireMinArgs(positional, 3, 'buildHandle');
-        final context = D4.getRequiredArg<$flutter_123.BuildContext>(positional, 0, 'context', 'buildHandle');
-        final type = D4.getRequiredArg<$flutter_89.TextSelectionHandleType>(positional, 1, 'type', 'buildHandle');
+        final context = D4.getRequiredArg<$flutter_122.BuildContext>(positional, 0, 'context', 'buildHandle');
+        final type = D4.getRequiredArg<$flutter_88.TextSelectionHandleType>(positional, 1, 'type', 'buildHandle');
         final textLineHeight = D4.getRequiredArg<double>(positional, 2, 'textLineHeight', 'buildHandle');
         final onTapRaw = positional.length > 3 ? positional[3] : null;
         return t.buildHandle(context, type, textLineHeight, onTapRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onTapRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
@@ -17546,82 +17460,15 @@ BridgedClass _createCupertinoTextSelectionControlsBridge() {
       'getHandleAnchor': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_50.CupertinoTextSelectionControls>(target, 'CupertinoTextSelectionControls');
         D4.requireMinArgs(positional, 2, 'getHandleAnchor');
-        final type = D4.getRequiredArg<$flutter_89.TextSelectionHandleType>(positional, 0, 'type', 'getHandleAnchor');
+        final type = D4.getRequiredArg<$flutter_88.TextSelectionHandleType>(positional, 0, 'type', 'getHandleAnchor');
         final textLineHeight = D4.getRequiredArg<double>(positional, 1, 'textLineHeight', 'getHandleAnchor');
         return t.getHandleAnchor(type, textLineHeight);
-      },
-      'buildToolbar': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_50.CupertinoTextSelectionControls>(target, 'CupertinoTextSelectionControls');
-        D4.requireMinArgs(positional, 8, 'buildToolbar');
-        final context = D4.getRequiredArg<$flutter_123.BuildContext>(positional, 0, 'context', 'buildToolbar');
-        final globalEditableRegion = D4.getRequiredArg<Rect>(positional, 1, 'globalEditableRegion', 'buildToolbar');
-        final textLineHeight = D4.getRequiredArg<double>(positional, 2, 'textLineHeight', 'buildToolbar');
-        final selectionMidpoint = D4.getRequiredArg<Offset>(positional, 3, 'selectionMidpoint', 'buildToolbar');
-        if (positional.length <= 4) {
-          throw ArgumentError('buildToolbar: Missing required argument "endpoints" at position 4');
-        }
-        final endpoints = D4.coerceList<$flutter_86.TextSelectionPoint>(positional[4], 'endpoints');
-        final delegate = D4.getRequiredArg<$flutter_98.TextSelectionDelegate>(positional, 5, 'delegate', 'buildToolbar');
-        final clipboardStatus = D4.getRequiredArg<$flutter_57.ValueListenable<$flutter_164.ClipboardStatus>?>(positional, 6, 'clipboardStatus', 'buildToolbar');
-        final lastSecondaryTapDownPosition = D4.getRequiredArg<Offset?>(positional, 7, 'lastSecondaryTapDownPosition', 'buildToolbar');
-        return t.buildToolbar(context, globalEditableRegion, textLineHeight, selectionMidpoint, endpoints, delegate, clipboardStatus, lastSecondaryTapDownPosition);
       },
       'getHandleSize': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_50.CupertinoTextSelectionControls>(target, 'CupertinoTextSelectionControls');
         D4.requireMinArgs(positional, 1, 'getHandleSize');
         final textLineHeight = D4.getRequiredArg<double>(positional, 0, 'textLineHeight', 'getHandleSize');
         return t.getHandleSize(textLineHeight);
-      },
-      'canCut': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_50.CupertinoTextSelectionControls>(target, 'CupertinoTextSelectionControls');
-        D4.requireMinArgs(positional, 1, 'canCut');
-        final delegate = D4.getRequiredArg<$flutter_98.TextSelectionDelegate>(positional, 0, 'delegate', 'canCut');
-        return t.canCut(delegate);
-      },
-      'canCopy': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_50.CupertinoTextSelectionControls>(target, 'CupertinoTextSelectionControls');
-        D4.requireMinArgs(positional, 1, 'canCopy');
-        final delegate = D4.getRequiredArg<$flutter_98.TextSelectionDelegate>(positional, 0, 'delegate', 'canCopy');
-        return t.canCopy(delegate);
-      },
-      'canPaste': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_50.CupertinoTextSelectionControls>(target, 'CupertinoTextSelectionControls');
-        D4.requireMinArgs(positional, 1, 'canPaste');
-        final delegate = D4.getRequiredArg<$flutter_98.TextSelectionDelegate>(positional, 0, 'delegate', 'canPaste');
-        return t.canPaste(delegate);
-      },
-      'canSelectAll': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_50.CupertinoTextSelectionControls>(target, 'CupertinoTextSelectionControls');
-        D4.requireMinArgs(positional, 1, 'canSelectAll');
-        final delegate = D4.getRequiredArg<$flutter_98.TextSelectionDelegate>(positional, 0, 'delegate', 'canSelectAll');
-        return t.canSelectAll(delegate);
-      },
-      'handleCut': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_50.CupertinoTextSelectionControls>(target, 'CupertinoTextSelectionControls');
-        D4.requireMinArgs(positional, 1, 'handleCut');
-        final delegate = D4.getRequiredArg<$flutter_98.TextSelectionDelegate>(positional, 0, 'delegate', 'handleCut');
-        t.handleCut(delegate);
-        return null;
-      },
-      'handleCopy': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_50.CupertinoTextSelectionControls>(target, 'CupertinoTextSelectionControls');
-        D4.requireMinArgs(positional, 1, 'handleCopy');
-        final delegate = D4.getRequiredArg<$flutter_98.TextSelectionDelegate>(positional, 0, 'delegate', 'handleCopy');
-        t.handleCopy(delegate);
-        return null;
-      },
-      'handlePaste': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_50.CupertinoTextSelectionControls>(target, 'CupertinoTextSelectionControls');
-        D4.requireMinArgs(positional, 1, 'handlePaste');
-        final delegate = D4.getRequiredArg<$flutter_98.TextSelectionDelegate>(positional, 0, 'delegate', 'handlePaste');
-        return t.handlePaste(delegate);
-      },
-      'handleSelectAll': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_50.CupertinoTextSelectionControls>(target, 'CupertinoTextSelectionControls');
-        D4.requireMinArgs(positional, 1, 'handleSelectAll');
-        final delegate = D4.getRequiredArg<$flutter_98.TextSelectionDelegate>(positional, 0, 'delegate', 'handleSelectAll');
-        t.handleSelectAll(delegate);
-        return null;
       },
     },
     constructorSignatures: {
@@ -17630,16 +17477,7 @@ BridgedClass _createCupertinoTextSelectionControlsBridge() {
     methodSignatures: {
       'buildHandle': 'Widget buildHandle(BuildContext context, TextSelectionHandleType type, double textLineHeight, [VoidCallback? onTap])',
       'getHandleAnchor': 'Offset getHandleAnchor(TextSelectionHandleType type, double textLineHeight)',
-      'buildToolbar': 'Widget buildToolbar(BuildContext context, Rect globalEditableRegion, double textLineHeight, Offset selectionMidpoint, List<TextSelectionPoint> endpoints, TextSelectionDelegate delegate, ValueListenable<ClipboardStatus>? clipboardStatus, Offset? lastSecondaryTapDownPosition)',
       'getHandleSize': 'Size getHandleSize(double textLineHeight)',
-      'canCut': 'bool canCut(TextSelectionDelegate delegate)',
-      'canCopy': 'bool canCopy(TextSelectionDelegate delegate)',
-      'canPaste': 'bool canPaste(TextSelectionDelegate delegate)',
-      'canSelectAll': 'bool canSelectAll(TextSelectionDelegate delegate)',
-      'handleCut': 'void handleCut(TextSelectionDelegate delegate)',
-      'handleCopy': 'void handleCopy(TextSelectionDelegate delegate)',
-      'handlePaste': 'Future<void> handlePaste(TextSelectionDelegate delegate)',
-      'handleSelectAll': 'void handleSelectAll(TextSelectionDelegate delegate)',
     },
   );
 }
@@ -17662,13 +17500,13 @@ BridgedClass _createCupertinoTextSelectionToolbarBridge() {
         if (!named.containsKey('children') || named['children'] == null) {
           throw ArgumentError('CupertinoTextSelectionToolbar: Missing required named argument "children"');
         }
-        final children = D4.coerceList<$flutter_123.Widget>(named['children'], 'children');
+        final children = D4.coerceList<$flutter_122.Widget>(named['children'], 'children');
         if (!named.containsKey('toolbarBuilder')) {
           return $flutter_51.CupertinoTextSelectionToolbar(key: key, anchorAbove: anchorAbove, anchorBelow: anchorBelow, children: children);
         }
         if (named.containsKey('toolbarBuilder')) {
           final toolbarBuilderRaw = named['toolbarBuilder'];
-          final toolbarBuilder = (($flutter_123.BuildContext p0, Offset p1, Offset p2, $flutter_123.Widget p3) { return D4.extractBridgedArg<$flutter_123.Widget>(D4.callInterpreterCallback(visitor!, toolbarBuilderRaw, [p0, p1, p2, p3]), 'callback', visitor) as $flutter_123.Widget; }) as $flutter_123.Widget Function($flutter_123.BuildContext, Offset, Offset, $flutter_123.Widget);
+          final toolbarBuilder = (($flutter_122.BuildContext p0, Offset p1, Offset p2, $flutter_122.Widget p3) { return D4.extractBridgedArg<$flutter_122.Widget>(D4.callInterpreterCallback(visitor!, toolbarBuilderRaw, [p0, p1, p2, p3]), 'callback', visitor) as $flutter_122.Widget; }) as $flutter_122.Widget Function($flutter_122.BuildContext, Offset, Offset, $flutter_122.Widget);
           return $flutter_51.CupertinoTextSelectionToolbar(key: key, anchorAbove: anchorAbove, anchorBelow: anchorBelow, children: children, toolbarBuilder: toolbarBuilder);
         }
         throw StateError('Unreachable: all named parameter combinations should be covered');
@@ -17730,7 +17568,7 @@ BridgedClass _createCupertinoTextSelectionToolbarBridge() {
       'build': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_51.CupertinoTextSelectionToolbar>(target, 'CupertinoTextSelectionToolbar');
         D4.requireMinArgs(positional, 1, 'build');
-        final context = D4.getRequiredArg<$flutter_123.BuildContext>(positional, 0, 'context', 'build');
+        final context = D4.getRequiredArg<$flutter_122.BuildContext>(positional, 0, 'context', 'build');
         return (t as dynamic).build(context);
       },
       '==': (visitor, target, positional, named, typeArgs) {
@@ -17786,7 +17624,7 @@ BridgedClass _createCupertinoTextSelectionToolbarButtonBridge() {
       '': (visitor, positional, named) {
         final key = D4.getOptionalNamedArg<$flutter_59.Key?>(named, 'key');
         final onPressedRaw = named['onPressed'];
-        final child = D4.getRequiredNamedArg<$flutter_123.Widget>(named, 'child', 'CupertinoTextSelectionToolbarButton');
+        final child = D4.getRequiredNamedArg<$flutter_122.Widget>(named, 'child', 'CupertinoTextSelectionToolbarButton');
         return $flutter_52.CupertinoTextSelectionToolbarButton(key: key, onPressed: onPressedRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onPressedRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, child: child);
       },
       'text': (visitor, positional, named) {
@@ -17797,7 +17635,7 @@ BridgedClass _createCupertinoTextSelectionToolbarButtonBridge() {
       },
       'buttonItem': (visitor, positional, named) {
         final key = D4.getOptionalNamedArg<$flutter_59.Key?>(named, 'key');
-        final buttonItem = D4.getRequiredNamedArg<$flutter_110.ContextMenuButtonItem>(named, 'buttonItem', 'CupertinoTextSelectionToolbarButton');
+        final buttonItem = D4.getRequiredNamedArg<$flutter_109.ContextMenuButtonItem>(named, 'buttonItem', 'CupertinoTextSelectionToolbarButton');
         return $flutter_52.CupertinoTextSelectionToolbarButton.buttonItem(key: key, buttonItem: buttonItem);
       },
     },
@@ -17869,8 +17707,8 @@ BridgedClass _createCupertinoTextSelectionToolbarButtonBridge() {
     staticMethods: {
       'getButtonLabel': (visitor, positional, named, typeArgs) {
         D4.requireMinArgs(positional, 2, 'getButtonLabel');
-        final context = D4.getRequiredArg<$flutter_123.BuildContext>(positional, 0, 'context', 'getButtonLabel');
-        final buttonItem = D4.getRequiredArg<$flutter_110.ContextMenuButtonItem>(positional, 1, 'buttonItem', 'getButtonLabel');
+        final context = D4.getRequiredArg<$flutter_122.BuildContext>(positional, 0, 'context', 'getButtonLabel');
+        final buttonItem = D4.getRequiredArg<$flutter_109.ContextMenuButtonItem>(positional, 1, 'buttonItem', 'getButtonLabel');
         return $flutter_52.CupertinoTextSelectionToolbarButton.getButtonLabel(context, buttonItem);
       },
     },
@@ -17945,7 +17783,7 @@ BridgedClass _createCupertinoTextThemeDataBridge() {
       'resolveFrom': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_53.CupertinoTextThemeData>(target, 'CupertinoTextThemeData');
         D4.requireMinArgs(positional, 1, 'resolveFrom');
-        final context = D4.getRequiredArg<$flutter_123.BuildContext>(positional, 0, 'context', 'resolveFrom');
+        final context = D4.getRequiredArg<$flutter_122.BuildContext>(positional, 0, 'context', 'resolveFrom');
         return t.resolveFrom(context);
       },
       'copyWith': (visitor, target, positional, named, typeArgs) {
@@ -18032,7 +17870,7 @@ BridgedClass _createCupertinoThemeBridge() {
       '': (visitor, positional, named) {
         final key = D4.getOptionalNamedArg<$flutter_59.Key?>(named, 'key');
         final data = D4.getRequiredNamedArg<$flutter_54.CupertinoThemeData>(named, 'data', 'CupertinoTheme');
-        final child = D4.getRequiredNamedArg<$flutter_123.Widget>(named, 'child', 'CupertinoTheme');
+        final child = D4.getRequiredNamedArg<$flutter_122.Widget>(named, 'child', 'CupertinoTheme');
         return $flutter_54.CupertinoTheme(key: key, data: data, child: child);
       },
     },
@@ -18090,7 +17928,7 @@ BridgedClass _createCupertinoThemeBridge() {
       'build': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_54.CupertinoTheme>(target, 'CupertinoTheme');
         D4.requireMinArgs(positional, 1, 'build');
-        final context = D4.getRequiredArg<$flutter_123.BuildContext>(positional, 0, 'context', 'build');
+        final context = D4.getRequiredArg<$flutter_122.BuildContext>(positional, 0, 'context', 'build');
         return (t as dynamic).build(context);
       },
       '==': (visitor, target, positional, named, typeArgs) {
@@ -18104,17 +17942,17 @@ BridgedClass _createCupertinoThemeBridge() {
     staticMethods: {
       'of': (visitor, positional, named, typeArgs) {
         D4.requireMinArgs(positional, 1, 'of');
-        final context = D4.getRequiredArg<$flutter_123.BuildContext>(positional, 0, 'context', 'of');
+        final context = D4.getRequiredArg<$flutter_122.BuildContext>(positional, 0, 'context', 'of');
         return $flutter_54.CupertinoTheme.of(context);
       },
       'brightnessOf': (visitor, positional, named, typeArgs) {
         D4.requireMinArgs(positional, 1, 'brightnessOf');
-        final context = D4.getRequiredArg<$flutter_123.BuildContext>(positional, 0, 'context', 'brightnessOf');
+        final context = D4.getRequiredArg<$flutter_122.BuildContext>(positional, 0, 'context', 'brightnessOf');
         return $flutter_54.CupertinoTheme.brightnessOf(context);
       },
       'maybeBrightnessOf': (visitor, positional, named, typeArgs) {
         D4.requireMinArgs(positional, 1, 'maybeBrightnessOf');
-        final context = D4.getRequiredArg<$flutter_123.BuildContext>(positional, 0, 'context', 'maybeBrightnessOf');
+        final context = D4.getRequiredArg<$flutter_122.BuildContext>(positional, 0, 'context', 'maybeBrightnessOf');
         return $flutter_54.CupertinoTheme.maybeBrightnessOf(context);
       },
     },
@@ -18160,7 +17998,7 @@ BridgedClass _createInheritedCupertinoThemeBridge() {
       '': (visitor, positional, named) {
         final key = D4.getOptionalNamedArg<$flutter_59.Key?>(named, 'key');
         final theme = D4.getRequiredNamedArg<$flutter_54.CupertinoTheme>(named, 'theme', 'InheritedCupertinoTheme');
-        final child = D4.getRequiredNamedArg<$flutter_123.Widget>(named, 'child', 'InheritedCupertinoTheme');
+        final child = D4.getRequiredNamedArg<$flutter_122.Widget>(named, 'child', 'InheritedCupertinoTheme');
         return $flutter_54.InheritedCupertinoTheme(key: key, theme: theme, child: child);
       },
     },
@@ -18224,8 +18062,8 @@ BridgedClass _createInheritedCupertinoThemeBridge() {
       'wrap': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_54.InheritedCupertinoTheme>(target, 'InheritedCupertinoTheme');
         D4.requireMinArgs(positional, 2, 'wrap');
-        final context = D4.getRequiredArg<$flutter_123.BuildContext>(positional, 0, 'context', 'wrap');
-        final child = D4.getRequiredArg<$flutter_123.Widget>(positional, 1, 'child', 'wrap');
+        final context = D4.getRequiredArg<$flutter_122.BuildContext>(positional, 0, 'context', 'wrap');
+        final child = D4.getRequiredArg<$flutter_122.Widget>(positional, 1, 'child', 'wrap');
         return t.wrap(context, child);
       },
       '==': (visitor, target, positional, named, typeArgs) {
@@ -18314,7 +18152,7 @@ BridgedClass _createCupertinoThemeDataBridge() {
       'resolveFrom': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_54.CupertinoThemeData>(target, 'CupertinoThemeData');
         D4.requireMinArgs(positional, 1, 'resolveFrom');
-        final context = D4.getRequiredArg<$flutter_123.BuildContext>(positional, 0, 'context', 'resolveFrom');
+        final context = D4.getRequiredArg<$flutter_122.BuildContext>(positional, 0, 'context', 'resolveFrom');
         return t.resolveFrom(context);
       },
       'copyWith': (visitor, target, positional, named, typeArgs) {
@@ -18427,7 +18265,7 @@ BridgedClass _createNoDefaultCupertinoThemeDataBridge() {
       'resolveFrom': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_54.NoDefaultCupertinoThemeData>(target, 'NoDefaultCupertinoThemeData');
         D4.requireMinArgs(positional, 1, 'resolveFrom');
-        final context = D4.getRequiredArg<$flutter_123.BuildContext>(positional, 0, 'context', 'resolveFrom');
+        final context = D4.getRequiredArg<$flutter_122.BuildContext>(positional, 0, 'context', 'resolveFrom');
         return t.resolveFrom(context);
       },
       'copyWith': (visitor, target, positional, named, typeArgs) {
@@ -18740,7 +18578,7 @@ BridgedClass _createImageConfigurationBridge() {
     isAssignable: (v) => v is $flutter_76.ImageConfiguration,
     constructors: {
       '': (visitor, positional, named) {
-        final bundle = D4.getOptionalNamedArg<$flutter_91.AssetBundle?>(named, 'bundle');
+        final bundle = D4.getOptionalNamedArg<$flutter_90.AssetBundle?>(named, 'bundle');
         final devicePixelRatio = D4.getOptionalNamedArg<double?>(named, 'devicePixelRatio');
         final locale = D4.getOptionalNamedArg<Locale?>(named, 'locale');
         final textDirection = D4.getOptionalNamedArg<TextDirection?>(named, 'textDirection');
@@ -18761,7 +18599,7 @@ BridgedClass _createImageConfigurationBridge() {
     methods: {
       'copyWith': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_76.ImageConfiguration>(target, 'ImageConfiguration');
-        final bundle = D4.getOptionalNamedArg<$flutter_91.AssetBundle?>(named, 'bundle');
+        final bundle = D4.getOptionalNamedArg<$flutter_90.AssetBundle?>(named, 'bundle');
         final devicePixelRatio = D4.getOptionalNamedArg<double?>(named, 'devicePixelRatio');
         final locale = D4.getOptionalNamedArg<Locale?>(named, 'locale');
         final textDirection = D4.getOptionalNamedArg<TextDirection?>(named, 'textDirection');
@@ -18862,16 +18700,6 @@ BridgedClass _createImageProviderBridge() {
         final configuration = D4.getRequiredArg<$flutter_76.ImageConfiguration>(positional, 0, 'configuration', 'obtainKey');
         return t.obtainKey(configuration);
       },
-      'loadBuffer': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_76.ImageProvider>(target, 'ImageProvider');
-        D4.requireMinArgs(positional, 2, 'loadBuffer');
-        final key = D4.getRequiredArg<Object>(positional, 0, 'key', 'loadBuffer');
-        if (positional.length <= 1) {
-          throw ArgumentError('loadBuffer: Missing required argument "decode" at position 1');
-        }
-        final decodeRaw = positional[1];
-        return t.loadBuffer(key, (ImmutableBuffer p0, {bool allowUpscaling = false, int? cacheHeight, int? cacheWidth}) { return Future.value(D4.callInterpreterCallback(visitor!, decodeRaw, [p0], {'allowUpscaling': allowUpscaling, 'cacheHeight': cacheHeight, 'cacheWidth': cacheWidth})).then((v) => v as Codec); });
-      },
       'loadImage': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_76.ImageProvider>(target, 'ImageProvider');
         D4.requireMinArgs(positional, 2, 'loadImage');
@@ -18894,7 +18722,6 @@ BridgedClass _createImageProviderBridge() {
       'resolveStreamForKey': 'void resolveStreamForKey(ImageConfiguration configuration, ImageStream stream, T key, ImageErrorListener handleError)',
       'evict': 'Future<bool> evict({ImageCache? cache, ImageConfiguration configuration = ImageConfiguration.empty})',
       'obtainKey': 'Future<T> obtainKey(ImageConfiguration configuration)',
-      'loadBuffer': 'ImageStreamCompleter loadBuffer(T key, DecoderBufferCallback decode)',
       'loadImage': 'ImageStreamCompleter loadImage(T key, ImageDecoderCallback decode)',
       'toString': 'String toString()',
     },
@@ -18917,7 +18744,7 @@ BridgedClass _createTextSpanBridge() {
         final children = D4.coerceListOrNull<$flutter_78.InlineSpan>(named['children'], 'children');
         final style = D4.getOptionalNamedArg<$flutter_83.TextStyle?>(named, 'style');
         final recognizer = D4.getOptionalNamedArg<$flutter_64.GestureRecognizer?>(named, 'recognizer');
-        final mouseCursor = D4.getOptionalNamedArg<$flutter_93.MouseCursor?>(named, 'mouseCursor');
+        final mouseCursor = D4.getOptionalNamedArg<$flutter_92.MouseCursor?>(named, 'mouseCursor');
         final onEnterRaw = named['onEnter'];
         final onExitRaw = named['onExit'];
         final semanticsLabel = D4.getOptionalNamedArg<String?>(named, 'semanticsLabel');
@@ -19145,15 +18972,15 @@ BridgedClass _createTextSpanBridge() {
 
 BridgedClass _createTextEditingValueBridge() {
   return BridgedClass(
-    nativeType: $flutter_98.TextEditingValue,
+    nativeType: $flutter_97.TextEditingValue,
     name: 'TextEditingValue',
-    isAssignable: (v) => v is $flutter_98.TextEditingValue,
+    isAssignable: (v) => v is $flutter_97.TextEditingValue,
     constructors: {
       '': (visitor, positional, named) {
         final text = D4.getNamedArgWithDefault<String>(named, 'text', '');
-        final selection = D4.getNamedArgWithDefault<$flutter_96.TextSelection>(named, 'selection', const $flutter_96.TextSelection.collapsed(offset: -1));
+        final selection = D4.getNamedArgWithDefault<$flutter_95.TextSelection>(named, 'selection', const $flutter_95.TextSelection.collapsed(offset: -1));
         final composing = D4.getNamedArgWithDefault<TextRange>(named, 'composing', $dart_ui.TextRange.empty);
-        return $flutter_98.TextEditingValue(text: text, selection: selection, composing: composing);
+        return $flutter_97.TextEditingValue(text: text, selection: selection, composing: composing);
       },
       'fromJSON': (visitor, positional, named) {
         D4.requireMinArgs(positional, 1, 'TextEditingValue');
@@ -19161,41 +18988,41 @@ BridgedClass _createTextEditingValueBridge() {
           throw ArgumentError('TextEditingValue: Missing required argument "encoded" at position 0');
         }
         final encoded = D4.coerceMap<String, dynamic>(positional[0], 'encoded');
-        return $flutter_98.TextEditingValue.fromJSON(encoded);
+        return $flutter_97.TextEditingValue.fromJSON(encoded);
       },
     },
     getters: {
-      'text': (visitor, target) => D4.validateTarget<$flutter_98.TextEditingValue>(target, 'TextEditingValue').text,
-      'selection': (visitor, target) => D4.validateTarget<$flutter_98.TextEditingValue>(target, 'TextEditingValue').selection,
-      'composing': (visitor, target) => D4.validateTarget<$flutter_98.TextEditingValue>(target, 'TextEditingValue').composing,
-      'isComposingRangeValid': (visitor, target) => D4.validateTarget<$flutter_98.TextEditingValue>(target, 'TextEditingValue').isComposingRangeValid,
-      'hashCode': (visitor, target) => D4.validateTarget<$flutter_98.TextEditingValue>(target, 'TextEditingValue').hashCode,
+      'text': (visitor, target) => D4.validateTarget<$flutter_97.TextEditingValue>(target, 'TextEditingValue').text,
+      'selection': (visitor, target) => D4.validateTarget<$flutter_97.TextEditingValue>(target, 'TextEditingValue').selection,
+      'composing': (visitor, target) => D4.validateTarget<$flutter_97.TextEditingValue>(target, 'TextEditingValue').composing,
+      'isComposingRangeValid': (visitor, target) => D4.validateTarget<$flutter_97.TextEditingValue>(target, 'TextEditingValue').isComposingRangeValid,
+      'hashCode': (visitor, target) => D4.validateTarget<$flutter_97.TextEditingValue>(target, 'TextEditingValue').hashCode,
     },
     methods: {
       'copyWith': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_98.TextEditingValue>(target, 'TextEditingValue');
+        final t = D4.validateTarget<$flutter_97.TextEditingValue>(target, 'TextEditingValue');
         final text = D4.getOptionalNamedArg<String?>(named, 'text');
-        final selection = D4.getOptionalNamedArg<$flutter_96.TextSelection?>(named, 'selection');
+        final selection = D4.getOptionalNamedArg<$flutter_95.TextSelection?>(named, 'selection');
         final composing = D4.getOptionalNamedArg<TextRange?>(named, 'composing');
         return t.copyWith(text: text, selection: selection, composing: composing);
       },
       'replaced': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_98.TextEditingValue>(target, 'TextEditingValue');
+        final t = D4.validateTarget<$flutter_97.TextEditingValue>(target, 'TextEditingValue');
         D4.requireMinArgs(positional, 2, 'replaced');
         final replacementRange = D4.getRequiredArg<TextRange>(positional, 0, 'replacementRange', 'replaced');
         final replacementString = D4.getRequiredArg<String>(positional, 1, 'replacementString', 'replaced');
         return t.replaced(replacementRange, replacementString);
       },
       'toJSON': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_98.TextEditingValue>(target, 'TextEditingValue');
+        final t = D4.validateTarget<$flutter_97.TextEditingValue>(target, 'TextEditingValue');
         return t.toJSON();
       },
       'toString': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_98.TextEditingValue>(target, 'TextEditingValue');
+        final t = D4.validateTarget<$flutter_97.TextEditingValue>(target, 'TextEditingValue');
         return t.toString();
       },
       '==': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_98.TextEditingValue>(target, 'TextEditingValue');
+        final t = D4.validateTarget<$flutter_97.TextEditingValue>(target, 'TextEditingValue');
         // GEN-103: Dart spec — non-null == null is always false.
         if (positional.isEmpty || positional[0] == null) return false;
         final other = D4.getRequiredArg<Object>(positional, 0, 'other', 'operator==');
@@ -19203,7 +19030,7 @@ BridgedClass _createTextEditingValueBridge() {
       },
     },
     staticGetters: {
-      'empty': (visitor) => $flutter_98.TextEditingValue.empty,
+      'empty': (visitor) => $flutter_97.TextEditingValue.empty,
     },
     constructorSignatures: {
       '': 'const TextEditingValue({String text = \'\', TextSelection selection = const TextSelection.collapsed(offset: -1), TextRange composing = TextRange.empty})',
@@ -19489,9 +19316,9 @@ BridgedClass _createTextStyleBridge() {
 
 BridgedClass _createSpellCheckResultsBridge() {
   return BridgedClass(
-    nativeType: $flutter_95.SpellCheckResults,
+    nativeType: $flutter_94.SpellCheckResults,
     name: 'SpellCheckResults',
-    isAssignable: (v) => v is $flutter_95.SpellCheckResults,
+    isAssignable: (v) => v is $flutter_94.SpellCheckResults,
     constructors: {
       '': (visitor, positional, named) {
         D4.requireMinArgs(positional, 2, 'SpellCheckResults');
@@ -19499,22 +19326,22 @@ BridgedClass _createSpellCheckResultsBridge() {
         if (positional.length <= 1) {
           throw ArgumentError('SpellCheckResults: Missing required argument "suggestionSpans" at position 1');
         }
-        final suggestionSpans = D4.coerceList<$flutter_95.SuggestionSpan>(positional[1], 'suggestionSpans');
-        return $flutter_95.SpellCheckResults(spellCheckedText, suggestionSpans);
+        final suggestionSpans = D4.coerceList<$flutter_94.SuggestionSpan>(positional[1], 'suggestionSpans');
+        return $flutter_94.SpellCheckResults(spellCheckedText, suggestionSpans);
       },
     },
     getters: {
-      'spellCheckedText': (visitor, target) => D4.validateTarget<$flutter_95.SpellCheckResults>(target, 'SpellCheckResults').spellCheckedText,
-      'suggestionSpans': (visitor, target) => D4.validateTarget<$flutter_95.SpellCheckResults>(target, 'SpellCheckResults').suggestionSpans,
-      'hashCode': (visitor, target) => D4.validateTarget<$flutter_95.SpellCheckResults>(target, 'SpellCheckResults').hashCode,
+      'spellCheckedText': (visitor, target) => D4.validateTarget<$flutter_94.SpellCheckResults>(target, 'SpellCheckResults').spellCheckedText,
+      'suggestionSpans': (visitor, target) => D4.validateTarget<$flutter_94.SpellCheckResults>(target, 'SpellCheckResults').suggestionSpans,
+      'hashCode': (visitor, target) => D4.validateTarget<$flutter_94.SpellCheckResults>(target, 'SpellCheckResults').hashCode,
     },
     methods: {
       'toString': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_95.SpellCheckResults>(target, 'SpellCheckResults');
+        final t = D4.validateTarget<$flutter_94.SpellCheckResults>(target, 'SpellCheckResults');
         return t.toString();
       },
       '==': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_95.SpellCheckResults>(target, 'SpellCheckResults');
+        final t = D4.validateTarget<$flutter_94.SpellCheckResults>(target, 'SpellCheckResults');
         // GEN-103: Dart spec — non-null == null is always false.
         if (positional.isEmpty || positional[0] == null) return false;
         final other = D4.getRequiredArg<Object>(positional, 0, 'other', 'operator==');

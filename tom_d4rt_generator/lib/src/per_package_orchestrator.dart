@@ -508,6 +508,9 @@ class PerPackageBridgeOrchestrator {
         librarySummaryPaths: librarySummaryPaths,
         sdkSummaryPath: sdkSummaryPath,
       );
+      // 02_flutterm4: the class lookup leaves out the same deprecated members
+      // as the generation, so an inheriting class does not get them back.
+      generator.omitDeprecatedBefore = config.omitDeprecatedBeforeVersion;
 
       // Parse all classes from this package's source files
       for (final sourceFile in pkgInfo.sourceFiles) {
@@ -609,6 +612,8 @@ class PerPackageBridgeOrchestrator {
       generator.yieldVoidCallbacks = config.yieldVoidCallbacks;
       // ghissues88: strict named arguments (off by default).
       generator.strictNamedArgs = pkgInfo.strictNamedArgs;
+      // 02_flutterm4: leave out what was deprecated before the cutoff.
+      generator.omitDeprecatedBefore = config.omitDeprecatedBeforeVersion;
 
       // Pass global class lookup for cross-package inheritance resolution
       generator.externalClassLookup = Map.of(_globalClassLookup);

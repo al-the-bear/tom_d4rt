@@ -28,6 +28,7 @@ library;
 export 'src/bridge_api.dart';
 export 'src/bridge_config.dart';
 export 'src/bridge_freshness.dart';
+export 'src/deprecation_version.dart';
 export 'src/generation_preview.dart';
 export 'src/element_mode_extractor.dart' show ElementExtractionCache;
 export 'src/generated_stamp.dart';

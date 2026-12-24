@@ -126,8 +126,8 @@ const _universalObjectMembers = <String>{
 /// A HAND-WRITTEN ALLOWLIST IS THE RIGHT SHAPE for this, not a stopgap. The set
 /// is small, it changes only when the SDK adds an extension, and it fails in the
 /// safe direction: a missing entry reports a correct bridge as unexplained,
-/// which is a question; a stale entry is caught by [_staleExtensionAllowlist]
-/// below rather than silently hiding a defect. Teaching the tool to read the
+/// which is a question; a stale entry is caught by the stale-allowlist check
+/// in [main] rather than silently hiding a defect. Teaching the tool to read the
 /// SDK's extension declarations with the analyzer would be a real front end and
 /// a much larger change — worth it only if this list becomes troublesome.
 ///
