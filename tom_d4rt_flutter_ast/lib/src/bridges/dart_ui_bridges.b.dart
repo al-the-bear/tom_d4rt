@@ -1,6 +1,6 @@
 // D4rt Bridge - Generated file, do not edit
 // Source: dart:ui
-// Generated: 2026-12-22T20:46:27.714203 by tom_d4rt_generator 1.81.0
+// Generated: 2026-12-24T07:59:32.639205 by tom_d4rt_generator 1.81.0
 
 // ignore_for_file: unused_import, deprecated_member_use, prefer_function_declarations_over_variables, implementation_imports, sort_child_properties_last, non_constant_identifier_names, avoid_function_literals_in_foreach_calls, invalid_use_of_protected_member, unnecessary_non_null_assertion, invalid_use_of_visible_for_testing_member, unnecessary_cast, unused_local_variable, no_leading_underscores_for_local_identifiers, prefer_is_empty, unnecessary_question_mark, unreachable_switch_case, unintended_html_in_doc_comment, empty_constructor_bodies, prefer_const_constructors_in_immutables, prefer_final_fields, unused_field, must_call_super, no_logic_in_create_state, use_key_in_widget_constructors, annotate_overrides, non_const_argument_for_const_parameter, unnecessary_import
 // ignore_for_file: type=lint, strict_raw_type, inference_failure_on_instance_creation, inference_failure_on_function_invocation
@@ -548,7 +548,6 @@ class DartUiBridge {
   /// bridged class under its canonical name.
   static Map<String, String> classAliases() {
     return {
-      'WindowPadding': 'ViewPadding',
     };
   }
 
@@ -970,14 +969,6 @@ class DartUiBridge {
     for (final entry in funcs.entries) {
       if (!include(funcSources[entry.key])) continue;
       interpreter.registertopLevelFunction(entry.key, entry.value, importPath, sourceUri: funcSources[entry.key], signature: funcSigs[entry.key]);
-    }
-
-    // Register class aliases (typedef type aliases)
-    final aliases = classAliases();
-    for (final entry in aliases.entries) {
-      // An alias follows the class it names; it has no source of its own.
-      if (ownPrefix != null && !include(classSources[entry.value])) continue;
-      interpreter.registerClassAlias(entry.key, entry.value, importPath);
     }
 
     // Register function typedefs for type resolution

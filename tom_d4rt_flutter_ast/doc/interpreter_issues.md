@@ -5012,13 +5012,68 @@ markers stay on the entry below.
 The results, the per-file table and the run metrics are in the quest's
 [flutter350_verification.d4rt.md](../../../../_ai/quests/d4rt/flutter350_verification.d4rt.md).
 
-### 2026-12-12 — BOTH corpora (full run), both twins, at tom_d4rt 1.294.0 / tom_d4rt_ast 0.275.0 / tom_d4rt_generator 1.79.0: a Set from braces, bridged extensions on nullable on-types
+### 2026-12-24 — BOTH corpora (full run), both twins, at tom_d4rt 1.295.0 / tom_d4rt_ast 0.276.0 / tom_d4rt_generator 1.82.0: API deprecated before Flutter v3.9 left out of the bridges (2.0.0)
 
 **Current full-corpus baseline.** The newest run of the full corpus; a new full
 run is compared against this one, and moves the marker.
 
 **Current base-corpus baseline.** The newest run of the base corpus; a new base
 run is compared against this one, and moves the marker.
+
+**Why this run exists.** Two things had no run yet.
+
+- **02_flutterm4:** `tom_d4rt_generator` 1.82.0's `omitDeprecatedBefore` leaves
+  out what was deprecated before a given SDK version. Both twins now generate
+  with `omitDeprecatedBefore: 3.9.0`, which drops `ignoringSemantics` (removed
+  in Flutter 3.50, so the bridges compile on Flutter 3.47 and 3.50) and 26
+  further member names Flutter deprecated before v3.9 (58 classes in all:
+  `window` on the bindings, the old `TextSelectionControls` methods,
+  `toolbarOptions`, `ScrollPhysics.tolerance`, ...). Released as
+  `tom_d4rt_flutter` 2.0.0 and `tom_d4rt_flutter_ast` 2.0.0.
+- **postpub1295:** `tom_d4rt` 1.295.0 / `tom_d4rt_ast` 0.276.0 (constdecl1),
+  published 2026-12-22, had no corpus run in this tree; the companion apps
+  resolve them, which SCD65-2 reported.
+
+The risk was a script calling a member the bridges no longer carry. 104
+scripts name one of the dropped member names somewhere (most as their own
+overrides or on other types); none of them changed result. The bridges come
+from the published generator 1.82.0, and the runner's own freshness check
+regenerated them unchanged.
+
+| Package | `tom_d4rt` | `tom_d4rt_ast` | `tom_d4rt_generator` |
+| --- | --- | --- | --- |
+| `tom_d4rt_flutter` | **1.295.0** | — | **1.82.0** |
+| `tom_d4rt_flutter/test/tom_d4rt_flutter_test_app` | **1.295.0** | — | — |
+| `tom_d4rt_flutter_ast` | **1.295.0** | **0.276.0** | **1.82.0** |
+| `tom_d4rt_flutter_ast/test/tom_d4rt_flutter_ast_app` | — | **0.276.0** | — |
+
+**Result.** `run_issue_analysis_tests.sh 20261224-1017-odb-2-0-0` in each
+twin, hosted, on Flutter 3.47.9, one twin at a time:
+
+| Twin | Run | files | base (17) | extended 01–24 | extended 25 | extended 26–27 | full |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `tom_d4rt_flutter_ast` | `testlog_20261224-1017-odb-2-0-0` | 44 | 927 / 1 / 0 | 1239 / 2 / 0 | 12 / 0 / 0 | 17 / 0 / 0 | **2195 / 3 / 0** |
+| `tom_d4rt_flutter` | `testlog_20261224-1017-odb-2-0-0` | 44 | 927 / 1 / 0 | 1239 / 2 / 0 | 12 / 0 / 0 | 17 / 0 / 0 | **2195 / 3 / 0** |
+
+**Against the baselines.** Full and base corpus as in the 2026-12-12 full run
+below, file for file on its 44 files in both twins (every file's exit code and
+counts equal). The three skips are the platform skips of `flutter_base_15`,
+`flutter_extended_22` and `flutter_extended_23`, unchanged: no rising skip.
+Every file exits 0.
+
+**Framework errors** (SCE247 trailer):
+
+- `tom_d4rt_flutter_ast`: 0 framework error(s) in 0 of 2151 script(s); 0 refused callback(s)
+- `tom_d4rt_flutter`: 0 framework error(s) in 0 of 2151 script(s); 0 refused callback(s)
+
+**Shared-cause counts:** not a shared-cause claim; no failure is attributed to
+anything.
+
+### 2026-12-12 — BOTH corpora (full run), both twins, at tom_d4rt 1.294.0 / tom_d4rt_ast 0.275.0 / tom_d4rt_generator 1.79.0: a Set from braces, bridged extensions on nullable on-types
+
+**Superseded as the full-corpus and base-corpus baseline** by the 2026-12-24
+run above (tom_d4rt 1.295.0 / tom_d4rt_ast 0.276.0, tom_d4rt_generator 1.82.0,
+the 2.0.0 bridges).
 
 **Why this run exists.** Two changes were published together in `tom_d4rt`
 1.294.0 and `tom_d4rt_ast` 0.275.0 (1.293.0 / 0.274.0 were never published on

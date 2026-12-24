@@ -5,6 +5,7 @@ project_id: D4AFLU
 natures: [tom-framework, tom-flutter]
 d4rtgen:
   name: flutter_material_bridges
+  omitDeprecatedBefore: 3.9.0
   d4rtImport: package:tom_d4rt_ast/d4rt.dart
   helpersImport: package:tom_d4rt_ast/tom_d4rt_ast.dart
   generateBarrel: true

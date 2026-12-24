@@ -1,4 +1,4 @@
-// Generated: 2026-12-22T20:46:53.399443 by tom_d4rt_generator 1.81.0
+// Generated: 2026-12-24T08:01:14.964460 by tom_d4rt_generator 1.81.0
 /// D4rt GEN-079 Relaxer Wrappers for flutter_material_bridges
 ///
 /// Auto-generated wrapper classes and factory functions for generic
@@ -685,9 +685,6 @@ class $RelaxedImageProvider<V extends Object> implements ImageProvider<V> {
 
   @override
   Future<V> obtainKey(ImageConfiguration configuration) => _inner.obtainKey(configuration) as Future<V>;
-
-  @override
-  ImageStreamCompleter loadBuffer(V key, DecoderBufferCallback decode) => _inner.loadBuffer(key, decode);
 
   @override
   ImageStreamCompleter loadImage(V key, ImageDecoderCallback decode) => _inner.loadImage(key, decode);
@@ -44773,28 +44770,6 @@ Object? _relaxValueListenable$widgets(Object value, String innerTypeArg) {
 }
 
 
-/// Auto-generated relaxer factory for ValueListenable — flutter_material layer types.
-Object? _relaxValueListenable$material(Object value, String innerTypeArg) {
-  if (value is! ValueListenable) return null;
-  return switch (innerTypeArg) {
-    'ClipboardStatus' => $RelaxedValueListenable<ClipboardStatus>(value),
-    'ClipboardStatus?' => $RelaxedValueListenable<ClipboardStatus?>(value),
-    _ => null,
-  };
-}
-
-
-/// Auto-generated relaxer factory for ValueListenable — flutter_cupertino layer types.
-Object? _relaxValueListenable$cupertino(Object value, String innerTypeArg) {
-  if (value is! ValueListenable) return null;
-  return switch (innerTypeArg) {
-    'ClipboardStatus' => $RelaxedValueListenable<ClipboardStatus>(value),
-    'ClipboardStatus?' => $RelaxedValueListenable<ClipboardStatus?>(value),
-    _ => null,
-  };
-}
-
-
 /// Auto-generated relaxer factory for ValueListenable — rc2 layer types.
 Object? _relaxValueListenable$rc2(Object value, String innerTypeArg) {
   if (value is! ValueListenable) return null;
@@ -56348,8 +56323,6 @@ void registerRelaxers() {
   D4.registerGenericTypeWrapper('TweenSequenceItem', _relaxTweenSequenceItem$animation);
   D4.registerGenericTypeWrapper('ValueKey', _relaxValueKey$rc2);
   D4.registerGenericTypeWrapper('ValueListenable', _relaxValueListenable$widgets);
-  D4.registerGenericTypeWrapper('ValueListenable', _relaxValueListenable$material);
-  D4.registerGenericTypeWrapper('ValueListenable', _relaxValueListenable$cupertino);
   D4.registerGenericTypeWrapper('ValueListenable', _relaxValueListenable$rc2);
   D4.registerGenericTypeWrapper('ValueNotifier', _relaxValueNotifier$rendering);
   D4.registerGenericTypeWrapper('ValueNotifier', _relaxValueNotifier$widgets);

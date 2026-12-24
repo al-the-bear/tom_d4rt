@@ -1,6 +1,6 @@
 // D4rt Bridge - Generated file, do not edit
 // Sources: 174 files
-// Generated: 2026-12-22T20:46:46.140263 by tom_d4rt_generator 1.81.0
+// Generated: 2026-12-24T08:05:10.423315 by tom_d4rt_generator 1.81.0
 
 // ignore_for_file: unused_import, deprecated_member_use, prefer_function_declarations_over_variables, implementation_imports, sort_child_properties_last, non_constant_identifier_names, avoid_function_literals_in_foreach_calls, invalid_use_of_protected_member, unnecessary_non_null_assertion, invalid_use_of_visible_for_testing_member, unnecessary_cast, unused_local_variable, no_leading_underscores_for_local_identifiers, prefer_is_empty, unnecessary_question_mark, unreachable_switch_case, unintended_html_in_doc_comment, empty_constructor_bodies, prefer_const_constructors_in_immutables, prefer_final_fields, unused_field, must_call_super, no_logic_in_create_state, use_key_in_widget_constructors, annotate_overrides, non_const_argument_for_const_parameter, unnecessary_import
 // ignore_for_file: type=lint, strict_raw_type, inference_failure_on_instance_creation, inference_failure_on_function_invocation
@@ -11148,13 +11148,12 @@ BridgedClass _createWidgetsAppBridge() {
         final shortcuts = D4.coerceMapOrNull<$flutter_245.ShortcutActivator, $flutter_122.Intent>(named['shortcuts'], 'shortcuts');
         final actions = D4.coerceMapOrNull<Type, $flutter_122.Action<$flutter_122.Intent>>(named['actions'], 'actions');
         final restorationScopeId = D4.getOptionalNamedArg<String?>(named, 'restorationScopeId');
-        final useInheritedMediaQuery = D4.getNamedArgWithDefault<bool>(named, 'useInheritedMediaQuery', false);
         if (!named.containsKey('supportedLocales')) {
-          return $flutter_129.WidgetsApp(key: key, navigatorKey: navigatorKey, onGenerateRoute: onGenerateRouteRaw == null ? null : (($flutter_191.RouteSettings p0) { return D4.extractBridgedArg<$flutter_191.Route<dynamic>?>(D4.callInterpreterCallback(visitor!, onGenerateRouteRaw, [p0]), 'callback', visitor) as $flutter_191.Route<dynamic>?; }) as $flutter_191.Route<dynamic>? Function($flutter_191.RouteSettings), onGenerateInitialRoutes: onGenerateInitialRoutesRaw == null ? null : ((String p0) { return D4.coerceList<$flutter_191.Route<dynamic>>(D4.callInterpreterCallback(visitor!, onGenerateInitialRoutesRaw, [p0]), 'callback'); }) as List<$flutter_191.Route<dynamic>> Function(String), onUnknownRoute: onUnknownRouteRaw == null ? null : (($flutter_191.RouteSettings p0) { return D4.extractBridgedArg<$flutter_191.Route<dynamic>?>(D4.callInterpreterCallback(visitor!, onUnknownRouteRaw, [p0]), 'callback', visitor) as $flutter_191.Route<dynamic>?; }) as $flutter_191.Route<dynamic>? Function($flutter_191.RouteSettings), onNavigationNotification: onNavigationNotificationRaw == null ? null : (($flutter_191.NavigationNotification p0) { return D4.callInterpreterCallback(visitor!, onNavigationNotificationRaw, [p0]) as bool; }) as bool Function($flutter_191.NavigationNotification), navigatorObservers: navigatorObservers, initialRoute: initialRoute, pageRouteBuilder: pageRouteBuilderRaw == null ? null : <T>($flutter_191.RouteSettings p0, $flutter_165.Widget Function($flutter_165.BuildContext) p1) { return D4.extractBridgedArg<$flutter_202.PageRoute<T>>(D4.callInterpreterCallback(visitor!, pageRouteBuilderRaw, [p0, p1]), 'callback', visitor) as $flutter_202.PageRoute<T>; }, home: home, routes: routes, builder: builderRaw == null ? null : (($flutter_165.BuildContext p0, $flutter_165.Widget? p1) { return D4.extractBridgedArg<$flutter_165.Widget>(D4.callInterpreterCallback(visitor!, builderRaw, [p0, p1]), 'callback', visitor) as $flutter_165.Widget; }) as $flutter_165.Widget Function($flutter_165.BuildContext, $flutter_165.Widget?), title: title, onGenerateTitle: onGenerateTitleRaw == null ? null : (($flutter_165.BuildContext p0) { return D4.callInterpreterCallback(visitor!, onGenerateTitleRaw, [p0]) as String; }) as String Function($flutter_165.BuildContext), textStyle: textStyle, color: color, locale: locale, localizationsDelegates: localizationsDelegates, localeListResolutionCallback: localeListResolutionCallbackRaw == null ? null : ((List<Locale>? p0, Iterable<Locale> p1) { return D4.extractBridgedArg<Locale?>(D4.callInterpreterCallback(visitor!, localeListResolutionCallbackRaw, [p0, p1]), 'callback', visitor) as Locale?; }) as Locale? Function(List<Locale>?, Iterable<Locale>), localeResolutionCallback: localeResolutionCallbackRaw == null ? null : ((Locale? p0, Iterable<Locale> p1) { return D4.extractBridgedArg<Locale?>(D4.callInterpreterCallback(visitor!, localeResolutionCallbackRaw, [p0, p1]), 'callback', visitor) as Locale?; }) as Locale? Function(Locale?, Iterable<Locale>), showPerformanceOverlay: showPerformanceOverlay, showSemanticsDebugger: showSemanticsDebugger, debugShowWidgetInspector: debugShowWidgetInspector, debugShowCheckedModeBanner: debugShowCheckedModeBanner, exitWidgetSelectionButtonBuilder: exitWidgetSelectionButtonBuilderRaw == null ? null : ($flutter_165.BuildContext p0, {required $flutter_165.GlobalKey<$flutter_165.State<$flutter_165.StatefulWidget>> key, required void Function() onPressed, required String semanticsLabel}) { return D4.extractBridgedArg<$flutter_165.Widget>(D4.callInterpreterCallback(visitor!, exitWidgetSelectionButtonBuilderRaw, [p0], {'key': key, 'onPressed': onPressed, 'semanticsLabel': semanticsLabel}), 'callback', visitor) as $flutter_165.Widget; }, moveExitWidgetSelectionButtonBuilder: moveExitWidgetSelectionButtonBuilderRaw == null ? null : ($flutter_165.BuildContext p0, {required void Function() onPressed, required String semanticsLabel, bool usesDefaultAlignment = false}) { return D4.extractBridgedArg<$flutter_165.Widget>(D4.callInterpreterCallback(visitor!, moveExitWidgetSelectionButtonBuilderRaw, [p0], {'onPressed': onPressed, 'semanticsLabel': semanticsLabel, 'usesDefaultAlignment': usesDefaultAlignment}), 'callback', visitor) as $flutter_165.Widget; }, tapBehaviorButtonBuilder: tapBehaviorButtonBuilderRaw == null ? null : ($flutter_165.BuildContext p0, {required void Function() onPressed, required bool selectionOnTapEnabled, required String semanticsLabel}) { return D4.extractBridgedArg<$flutter_165.Widget>(D4.callInterpreterCallback(visitor!, tapBehaviorButtonBuilderRaw, [p0], {'onPressed': onPressed, 'selectionOnTapEnabled': selectionOnTapEnabled, 'semanticsLabel': semanticsLabel}), 'callback', visitor) as $flutter_165.Widget; }, shortcuts: shortcuts, actions: actions, restorationScopeId: restorationScopeId, useInheritedMediaQuery: useInheritedMediaQuery);
+          return $flutter_129.WidgetsApp(key: key, navigatorKey: navigatorKey, onGenerateRoute: onGenerateRouteRaw == null ? null : (($flutter_191.RouteSettings p0) { return D4.extractBridgedArg<$flutter_191.Route<dynamic>?>(D4.callInterpreterCallback(visitor!, onGenerateRouteRaw, [p0]), 'callback', visitor) as $flutter_191.Route<dynamic>?; }) as $flutter_191.Route<dynamic>? Function($flutter_191.RouteSettings), onGenerateInitialRoutes: onGenerateInitialRoutesRaw == null ? null : ((String p0) { return D4.coerceList<$flutter_191.Route<dynamic>>(D4.callInterpreterCallback(visitor!, onGenerateInitialRoutesRaw, [p0]), 'callback'); }) as List<$flutter_191.Route<dynamic>> Function(String), onUnknownRoute: onUnknownRouteRaw == null ? null : (($flutter_191.RouteSettings p0) { return D4.extractBridgedArg<$flutter_191.Route<dynamic>?>(D4.callInterpreterCallback(visitor!, onUnknownRouteRaw, [p0]), 'callback', visitor) as $flutter_191.Route<dynamic>?; }) as $flutter_191.Route<dynamic>? Function($flutter_191.RouteSettings), onNavigationNotification: onNavigationNotificationRaw == null ? null : (($flutter_191.NavigationNotification p0) { return D4.callInterpreterCallback(visitor!, onNavigationNotificationRaw, [p0]) as bool; }) as bool Function($flutter_191.NavigationNotification), navigatorObservers: navigatorObservers, initialRoute: initialRoute, pageRouteBuilder: pageRouteBuilderRaw == null ? null : <T>($flutter_191.RouteSettings p0, $flutter_165.Widget Function($flutter_165.BuildContext) p1) { return D4.extractBridgedArg<$flutter_202.PageRoute<T>>(D4.callInterpreterCallback(visitor!, pageRouteBuilderRaw, [p0, p1]), 'callback', visitor) as $flutter_202.PageRoute<T>; }, home: home, routes: routes, builder: builderRaw == null ? null : (($flutter_165.BuildContext p0, $flutter_165.Widget? p1) { return D4.extractBridgedArg<$flutter_165.Widget>(D4.callInterpreterCallback(visitor!, builderRaw, [p0, p1]), 'callback', visitor) as $flutter_165.Widget; }) as $flutter_165.Widget Function($flutter_165.BuildContext, $flutter_165.Widget?), title: title, onGenerateTitle: onGenerateTitleRaw == null ? null : (($flutter_165.BuildContext p0) { return D4.callInterpreterCallback(visitor!, onGenerateTitleRaw, [p0]) as String; }) as String Function($flutter_165.BuildContext), textStyle: textStyle, color: color, locale: locale, localizationsDelegates: localizationsDelegates, localeListResolutionCallback: localeListResolutionCallbackRaw == null ? null : ((List<Locale>? p0, Iterable<Locale> p1) { return D4.extractBridgedArg<Locale?>(D4.callInterpreterCallback(visitor!, localeListResolutionCallbackRaw, [p0, p1]), 'callback', visitor) as Locale?; }) as Locale? Function(List<Locale>?, Iterable<Locale>), localeResolutionCallback: localeResolutionCallbackRaw == null ? null : ((Locale? p0, Iterable<Locale> p1) { return D4.extractBridgedArg<Locale?>(D4.callInterpreterCallback(visitor!, localeResolutionCallbackRaw, [p0, p1]), 'callback', visitor) as Locale?; }) as Locale? Function(Locale?, Iterable<Locale>), showPerformanceOverlay: showPerformanceOverlay, showSemanticsDebugger: showSemanticsDebugger, debugShowWidgetInspector: debugShowWidgetInspector, debugShowCheckedModeBanner: debugShowCheckedModeBanner, exitWidgetSelectionButtonBuilder: exitWidgetSelectionButtonBuilderRaw == null ? null : ($flutter_165.BuildContext p0, {required $flutter_165.GlobalKey<$flutter_165.State<$flutter_165.StatefulWidget>> key, required void Function() onPressed, required String semanticsLabel}) { return D4.extractBridgedArg<$flutter_165.Widget>(D4.callInterpreterCallback(visitor!, exitWidgetSelectionButtonBuilderRaw, [p0], {'key': key, 'onPressed': onPressed, 'semanticsLabel': semanticsLabel}), 'callback', visitor) as $flutter_165.Widget; }, moveExitWidgetSelectionButtonBuilder: moveExitWidgetSelectionButtonBuilderRaw == null ? null : ($flutter_165.BuildContext p0, {required void Function() onPressed, required String semanticsLabel, bool usesDefaultAlignment = false}) { return D4.extractBridgedArg<$flutter_165.Widget>(D4.callInterpreterCallback(visitor!, moveExitWidgetSelectionButtonBuilderRaw, [p0], {'onPressed': onPressed, 'semanticsLabel': semanticsLabel, 'usesDefaultAlignment': usesDefaultAlignment}), 'callback', visitor) as $flutter_165.Widget; }, tapBehaviorButtonBuilder: tapBehaviorButtonBuilderRaw == null ? null : ($flutter_165.BuildContext p0, {required void Function() onPressed, required bool selectionOnTapEnabled, required String semanticsLabel}) { return D4.extractBridgedArg<$flutter_165.Widget>(D4.callInterpreterCallback(visitor!, tapBehaviorButtonBuilderRaw, [p0], {'onPressed': onPressed, 'selectionOnTapEnabled': selectionOnTapEnabled, 'semanticsLabel': semanticsLabel}), 'callback', visitor) as $flutter_165.Widget; }, shortcuts: shortcuts, actions: actions, restorationScopeId: restorationScopeId);
         }
         if (named.containsKey('supportedLocales')) {
           final supportedLocales = D4.coerceList<Locale>(named['supportedLocales'], 'supportedLocales');
-          return $flutter_129.WidgetsApp(key: key, navigatorKey: navigatorKey, onGenerateRoute: onGenerateRouteRaw == null ? null : (($flutter_191.RouteSettings p0) { return D4.extractBridgedArg<$flutter_191.Route<dynamic>?>(D4.callInterpreterCallback(visitor!, onGenerateRouteRaw, [p0]), 'callback', visitor) as $flutter_191.Route<dynamic>?; }) as $flutter_191.Route<dynamic>? Function($flutter_191.RouteSettings), onGenerateInitialRoutes: onGenerateInitialRoutesRaw == null ? null : ((String p0) { return D4.coerceList<$flutter_191.Route<dynamic>>(D4.callInterpreterCallback(visitor!, onGenerateInitialRoutesRaw, [p0]), 'callback'); }) as List<$flutter_191.Route<dynamic>> Function(String), onUnknownRoute: onUnknownRouteRaw == null ? null : (($flutter_191.RouteSettings p0) { return D4.extractBridgedArg<$flutter_191.Route<dynamic>?>(D4.callInterpreterCallback(visitor!, onUnknownRouteRaw, [p0]), 'callback', visitor) as $flutter_191.Route<dynamic>?; }) as $flutter_191.Route<dynamic>? Function($flutter_191.RouteSettings), onNavigationNotification: onNavigationNotificationRaw == null ? null : (($flutter_191.NavigationNotification p0) { return D4.callInterpreterCallback(visitor!, onNavigationNotificationRaw, [p0]) as bool; }) as bool Function($flutter_191.NavigationNotification), navigatorObservers: navigatorObservers, initialRoute: initialRoute, pageRouteBuilder: pageRouteBuilderRaw == null ? null : <T>($flutter_191.RouteSettings p0, $flutter_165.Widget Function($flutter_165.BuildContext) p1) { return D4.extractBridgedArg<$flutter_202.PageRoute<T>>(D4.callInterpreterCallback(visitor!, pageRouteBuilderRaw, [p0, p1]), 'callback', visitor) as $flutter_202.PageRoute<T>; }, home: home, routes: routes, builder: builderRaw == null ? null : (($flutter_165.BuildContext p0, $flutter_165.Widget? p1) { return D4.extractBridgedArg<$flutter_165.Widget>(D4.callInterpreterCallback(visitor!, builderRaw, [p0, p1]), 'callback', visitor) as $flutter_165.Widget; }) as $flutter_165.Widget Function($flutter_165.BuildContext, $flutter_165.Widget?), title: title, onGenerateTitle: onGenerateTitleRaw == null ? null : (($flutter_165.BuildContext p0) { return D4.callInterpreterCallback(visitor!, onGenerateTitleRaw, [p0]) as String; }) as String Function($flutter_165.BuildContext), textStyle: textStyle, color: color, locale: locale, localizationsDelegates: localizationsDelegates, localeListResolutionCallback: localeListResolutionCallbackRaw == null ? null : ((List<Locale>? p0, Iterable<Locale> p1) { return D4.extractBridgedArg<Locale?>(D4.callInterpreterCallback(visitor!, localeListResolutionCallbackRaw, [p0, p1]), 'callback', visitor) as Locale?; }) as Locale? Function(List<Locale>?, Iterable<Locale>), localeResolutionCallback: localeResolutionCallbackRaw == null ? null : ((Locale? p0, Iterable<Locale> p1) { return D4.extractBridgedArg<Locale?>(D4.callInterpreterCallback(visitor!, localeResolutionCallbackRaw, [p0, p1]), 'callback', visitor) as Locale?; }) as Locale? Function(Locale?, Iterable<Locale>), showPerformanceOverlay: showPerformanceOverlay, showSemanticsDebugger: showSemanticsDebugger, debugShowWidgetInspector: debugShowWidgetInspector, debugShowCheckedModeBanner: debugShowCheckedModeBanner, exitWidgetSelectionButtonBuilder: exitWidgetSelectionButtonBuilderRaw == null ? null : ($flutter_165.BuildContext p0, {required $flutter_165.GlobalKey<$flutter_165.State<$flutter_165.StatefulWidget>> key, required void Function() onPressed, required String semanticsLabel}) { return D4.extractBridgedArg<$flutter_165.Widget>(D4.callInterpreterCallback(visitor!, exitWidgetSelectionButtonBuilderRaw, [p0], {'key': key, 'onPressed': onPressed, 'semanticsLabel': semanticsLabel}), 'callback', visitor) as $flutter_165.Widget; }, moveExitWidgetSelectionButtonBuilder: moveExitWidgetSelectionButtonBuilderRaw == null ? null : ($flutter_165.BuildContext p0, {required void Function() onPressed, required String semanticsLabel, bool usesDefaultAlignment = false}) { return D4.extractBridgedArg<$flutter_165.Widget>(D4.callInterpreterCallback(visitor!, moveExitWidgetSelectionButtonBuilderRaw, [p0], {'onPressed': onPressed, 'semanticsLabel': semanticsLabel, 'usesDefaultAlignment': usesDefaultAlignment}), 'callback', visitor) as $flutter_165.Widget; }, tapBehaviorButtonBuilder: tapBehaviorButtonBuilderRaw == null ? null : ($flutter_165.BuildContext p0, {required void Function() onPressed, required bool selectionOnTapEnabled, required String semanticsLabel}) { return D4.extractBridgedArg<$flutter_165.Widget>(D4.callInterpreterCallback(visitor!, tapBehaviorButtonBuilderRaw, [p0], {'onPressed': onPressed, 'selectionOnTapEnabled': selectionOnTapEnabled, 'semanticsLabel': semanticsLabel}), 'callback', visitor) as $flutter_165.Widget; }, shortcuts: shortcuts, actions: actions, restorationScopeId: restorationScopeId, useInheritedMediaQuery: useInheritedMediaQuery, supportedLocales: supportedLocales);
+          return $flutter_129.WidgetsApp(key: key, navigatorKey: navigatorKey, onGenerateRoute: onGenerateRouteRaw == null ? null : (($flutter_191.RouteSettings p0) { return D4.extractBridgedArg<$flutter_191.Route<dynamic>?>(D4.callInterpreterCallback(visitor!, onGenerateRouteRaw, [p0]), 'callback', visitor) as $flutter_191.Route<dynamic>?; }) as $flutter_191.Route<dynamic>? Function($flutter_191.RouteSettings), onGenerateInitialRoutes: onGenerateInitialRoutesRaw == null ? null : ((String p0) { return D4.coerceList<$flutter_191.Route<dynamic>>(D4.callInterpreterCallback(visitor!, onGenerateInitialRoutesRaw, [p0]), 'callback'); }) as List<$flutter_191.Route<dynamic>> Function(String), onUnknownRoute: onUnknownRouteRaw == null ? null : (($flutter_191.RouteSettings p0) { return D4.extractBridgedArg<$flutter_191.Route<dynamic>?>(D4.callInterpreterCallback(visitor!, onUnknownRouteRaw, [p0]), 'callback', visitor) as $flutter_191.Route<dynamic>?; }) as $flutter_191.Route<dynamic>? Function($flutter_191.RouteSettings), onNavigationNotification: onNavigationNotificationRaw == null ? null : (($flutter_191.NavigationNotification p0) { return D4.callInterpreterCallback(visitor!, onNavigationNotificationRaw, [p0]) as bool; }) as bool Function($flutter_191.NavigationNotification), navigatorObservers: navigatorObservers, initialRoute: initialRoute, pageRouteBuilder: pageRouteBuilderRaw == null ? null : <T>($flutter_191.RouteSettings p0, $flutter_165.Widget Function($flutter_165.BuildContext) p1) { return D4.extractBridgedArg<$flutter_202.PageRoute<T>>(D4.callInterpreterCallback(visitor!, pageRouteBuilderRaw, [p0, p1]), 'callback', visitor) as $flutter_202.PageRoute<T>; }, home: home, routes: routes, builder: builderRaw == null ? null : (($flutter_165.BuildContext p0, $flutter_165.Widget? p1) { return D4.extractBridgedArg<$flutter_165.Widget>(D4.callInterpreterCallback(visitor!, builderRaw, [p0, p1]), 'callback', visitor) as $flutter_165.Widget; }) as $flutter_165.Widget Function($flutter_165.BuildContext, $flutter_165.Widget?), title: title, onGenerateTitle: onGenerateTitleRaw == null ? null : (($flutter_165.BuildContext p0) { return D4.callInterpreterCallback(visitor!, onGenerateTitleRaw, [p0]) as String; }) as String Function($flutter_165.BuildContext), textStyle: textStyle, color: color, locale: locale, localizationsDelegates: localizationsDelegates, localeListResolutionCallback: localeListResolutionCallbackRaw == null ? null : ((List<Locale>? p0, Iterable<Locale> p1) { return D4.extractBridgedArg<Locale?>(D4.callInterpreterCallback(visitor!, localeListResolutionCallbackRaw, [p0, p1]), 'callback', visitor) as Locale?; }) as Locale? Function(List<Locale>?, Iterable<Locale>), localeResolutionCallback: localeResolutionCallbackRaw == null ? null : ((Locale? p0, Iterable<Locale> p1) { return D4.extractBridgedArg<Locale?>(D4.callInterpreterCallback(visitor!, localeResolutionCallbackRaw, [p0, p1]), 'callback', visitor) as Locale?; }) as Locale? Function(Locale?, Iterable<Locale>), showPerformanceOverlay: showPerformanceOverlay, showSemanticsDebugger: showSemanticsDebugger, debugShowWidgetInspector: debugShowWidgetInspector, debugShowCheckedModeBanner: debugShowCheckedModeBanner, exitWidgetSelectionButtonBuilder: exitWidgetSelectionButtonBuilderRaw == null ? null : ($flutter_165.BuildContext p0, {required $flutter_165.GlobalKey<$flutter_165.State<$flutter_165.StatefulWidget>> key, required void Function() onPressed, required String semanticsLabel}) { return D4.extractBridgedArg<$flutter_165.Widget>(D4.callInterpreterCallback(visitor!, exitWidgetSelectionButtonBuilderRaw, [p0], {'key': key, 'onPressed': onPressed, 'semanticsLabel': semanticsLabel}), 'callback', visitor) as $flutter_165.Widget; }, moveExitWidgetSelectionButtonBuilder: moveExitWidgetSelectionButtonBuilderRaw == null ? null : ($flutter_165.BuildContext p0, {required void Function() onPressed, required String semanticsLabel, bool usesDefaultAlignment = false}) { return D4.extractBridgedArg<$flutter_165.Widget>(D4.callInterpreterCallback(visitor!, moveExitWidgetSelectionButtonBuilderRaw, [p0], {'onPressed': onPressed, 'semanticsLabel': semanticsLabel, 'usesDefaultAlignment': usesDefaultAlignment}), 'callback', visitor) as $flutter_165.Widget; }, tapBehaviorButtonBuilder: tapBehaviorButtonBuilderRaw == null ? null : ($flutter_165.BuildContext p0, {required void Function() onPressed, required bool selectionOnTapEnabled, required String semanticsLabel}) { return D4.extractBridgedArg<$flutter_165.Widget>(D4.callInterpreterCallback(visitor!, tapBehaviorButtonBuilderRaw, [p0], {'onPressed': onPressed, 'selectionOnTapEnabled': selectionOnTapEnabled, 'semanticsLabel': semanticsLabel}), 'callback', visitor) as $flutter_165.Widget; }, shortcuts: shortcuts, actions: actions, restorationScopeId: restorationScopeId, supportedLocales: supportedLocales);
         }
         throw StateError('Unreachable: all named parameter combinations should be covered');
       },
@@ -11185,13 +11184,12 @@ BridgedClass _createWidgetsAppBridge() {
         final shortcuts = D4.coerceMapOrNull<$flutter_245.ShortcutActivator, $flutter_122.Intent>(named['shortcuts'], 'shortcuts');
         final actions = D4.coerceMapOrNull<Type, $flutter_122.Action<$flutter_122.Intent>>(named['actions'], 'actions');
         final restorationScopeId = D4.getOptionalNamedArg<String?>(named, 'restorationScopeId');
-        final useInheritedMediaQuery = D4.getNamedArgWithDefault<bool>(named, 'useInheritedMediaQuery', false);
         if (!named.containsKey('supportedLocales')) {
-          return $flutter_129.WidgetsApp.router(key: key, routeInformationProvider: routeInformationProvider, routeInformationParser: routeInformationParser, routerDelegate: routerDelegate, routerConfig: routerConfig, backButtonDispatcher: backButtonDispatcher, builder: builderRaw == null ? null : (($flutter_165.BuildContext p0, $flutter_165.Widget? p1) { return D4.extractBridgedArg<$flutter_165.Widget>(D4.callInterpreterCallback(visitor!, builderRaw, [p0, p1]), 'callback', visitor) as $flutter_165.Widget; }) as $flutter_165.Widget Function($flutter_165.BuildContext, $flutter_165.Widget?), title: title, onGenerateTitle: onGenerateTitleRaw == null ? null : (($flutter_165.BuildContext p0) { return D4.callInterpreterCallback(visitor!, onGenerateTitleRaw, [p0]) as String; }) as String Function($flutter_165.BuildContext), onNavigationNotification: onNavigationNotificationRaw == null ? null : (($flutter_191.NavigationNotification p0) { return D4.callInterpreterCallback(visitor!, onNavigationNotificationRaw, [p0]) as bool; }) as bool Function($flutter_191.NavigationNotification), textStyle: textStyle, color: color, locale: locale, localizationsDelegates: localizationsDelegates, localeListResolutionCallback: localeListResolutionCallbackRaw == null ? null : ((List<Locale>? p0, Iterable<Locale> p1) { return D4.extractBridgedArg<Locale?>(D4.callInterpreterCallback(visitor!, localeListResolutionCallbackRaw, [p0, p1]), 'callback', visitor) as Locale?; }) as Locale? Function(List<Locale>?, Iterable<Locale>), localeResolutionCallback: localeResolutionCallbackRaw == null ? null : ((Locale? p0, Iterable<Locale> p1) { return D4.extractBridgedArg<Locale?>(D4.callInterpreterCallback(visitor!, localeResolutionCallbackRaw, [p0, p1]), 'callback', visitor) as Locale?; }) as Locale? Function(Locale?, Iterable<Locale>), showPerformanceOverlay: showPerformanceOverlay, showSemanticsDebugger: showSemanticsDebugger, debugShowWidgetInspector: debugShowWidgetInspector, debugShowCheckedModeBanner: debugShowCheckedModeBanner, exitWidgetSelectionButtonBuilder: exitWidgetSelectionButtonBuilderRaw == null ? null : ($flutter_165.BuildContext p0, {required $flutter_165.GlobalKey<$flutter_165.State<$flutter_165.StatefulWidget>> key, required void Function() onPressed, required String semanticsLabel}) { return D4.extractBridgedArg<$flutter_165.Widget>(D4.callInterpreterCallback(visitor!, exitWidgetSelectionButtonBuilderRaw, [p0], {'key': key, 'onPressed': onPressed, 'semanticsLabel': semanticsLabel}), 'callback', visitor) as $flutter_165.Widget; }, moveExitWidgetSelectionButtonBuilder: moveExitWidgetSelectionButtonBuilderRaw == null ? null : ($flutter_165.BuildContext p0, {required void Function() onPressed, required String semanticsLabel, bool usesDefaultAlignment = false}) { return D4.extractBridgedArg<$flutter_165.Widget>(D4.callInterpreterCallback(visitor!, moveExitWidgetSelectionButtonBuilderRaw, [p0], {'onPressed': onPressed, 'semanticsLabel': semanticsLabel, 'usesDefaultAlignment': usesDefaultAlignment}), 'callback', visitor) as $flutter_165.Widget; }, tapBehaviorButtonBuilder: tapBehaviorButtonBuilderRaw == null ? null : ($flutter_165.BuildContext p0, {required void Function() onPressed, required bool selectionOnTapEnabled, required String semanticsLabel}) { return D4.extractBridgedArg<$flutter_165.Widget>(D4.callInterpreterCallback(visitor!, tapBehaviorButtonBuilderRaw, [p0], {'onPressed': onPressed, 'selectionOnTapEnabled': selectionOnTapEnabled, 'semanticsLabel': semanticsLabel}), 'callback', visitor) as $flutter_165.Widget; }, shortcuts: shortcuts, actions: actions, restorationScopeId: restorationScopeId, useInheritedMediaQuery: useInheritedMediaQuery);
+          return $flutter_129.WidgetsApp.router(key: key, routeInformationProvider: routeInformationProvider, routeInformationParser: routeInformationParser, routerDelegate: routerDelegate, routerConfig: routerConfig, backButtonDispatcher: backButtonDispatcher, builder: builderRaw == null ? null : (($flutter_165.BuildContext p0, $flutter_165.Widget? p1) { return D4.extractBridgedArg<$flutter_165.Widget>(D4.callInterpreterCallback(visitor!, builderRaw, [p0, p1]), 'callback', visitor) as $flutter_165.Widget; }) as $flutter_165.Widget Function($flutter_165.BuildContext, $flutter_165.Widget?), title: title, onGenerateTitle: onGenerateTitleRaw == null ? null : (($flutter_165.BuildContext p0) { return D4.callInterpreterCallback(visitor!, onGenerateTitleRaw, [p0]) as String; }) as String Function($flutter_165.BuildContext), onNavigationNotification: onNavigationNotificationRaw == null ? null : (($flutter_191.NavigationNotification p0) { return D4.callInterpreterCallback(visitor!, onNavigationNotificationRaw, [p0]) as bool; }) as bool Function($flutter_191.NavigationNotification), textStyle: textStyle, color: color, locale: locale, localizationsDelegates: localizationsDelegates, localeListResolutionCallback: localeListResolutionCallbackRaw == null ? null : ((List<Locale>? p0, Iterable<Locale> p1) { return D4.extractBridgedArg<Locale?>(D4.callInterpreterCallback(visitor!, localeListResolutionCallbackRaw, [p0, p1]), 'callback', visitor) as Locale?; }) as Locale? Function(List<Locale>?, Iterable<Locale>), localeResolutionCallback: localeResolutionCallbackRaw == null ? null : ((Locale? p0, Iterable<Locale> p1) { return D4.extractBridgedArg<Locale?>(D4.callInterpreterCallback(visitor!, localeResolutionCallbackRaw, [p0, p1]), 'callback', visitor) as Locale?; }) as Locale? Function(Locale?, Iterable<Locale>), showPerformanceOverlay: showPerformanceOverlay, showSemanticsDebugger: showSemanticsDebugger, debugShowWidgetInspector: debugShowWidgetInspector, debugShowCheckedModeBanner: debugShowCheckedModeBanner, exitWidgetSelectionButtonBuilder: exitWidgetSelectionButtonBuilderRaw == null ? null : ($flutter_165.BuildContext p0, {required $flutter_165.GlobalKey<$flutter_165.State<$flutter_165.StatefulWidget>> key, required void Function() onPressed, required String semanticsLabel}) { return D4.extractBridgedArg<$flutter_165.Widget>(D4.callInterpreterCallback(visitor!, exitWidgetSelectionButtonBuilderRaw, [p0], {'key': key, 'onPressed': onPressed, 'semanticsLabel': semanticsLabel}), 'callback', visitor) as $flutter_165.Widget; }, moveExitWidgetSelectionButtonBuilder: moveExitWidgetSelectionButtonBuilderRaw == null ? null : ($flutter_165.BuildContext p0, {required void Function() onPressed, required String semanticsLabel, bool usesDefaultAlignment = false}) { return D4.extractBridgedArg<$flutter_165.Widget>(D4.callInterpreterCallback(visitor!, moveExitWidgetSelectionButtonBuilderRaw, [p0], {'onPressed': onPressed, 'semanticsLabel': semanticsLabel, 'usesDefaultAlignment': usesDefaultAlignment}), 'callback', visitor) as $flutter_165.Widget; }, tapBehaviorButtonBuilder: tapBehaviorButtonBuilderRaw == null ? null : ($flutter_165.BuildContext p0, {required void Function() onPressed, required bool selectionOnTapEnabled, required String semanticsLabel}) { return D4.extractBridgedArg<$flutter_165.Widget>(D4.callInterpreterCallback(visitor!, tapBehaviorButtonBuilderRaw, [p0], {'onPressed': onPressed, 'selectionOnTapEnabled': selectionOnTapEnabled, 'semanticsLabel': semanticsLabel}), 'callback', visitor) as $flutter_165.Widget; }, shortcuts: shortcuts, actions: actions, restorationScopeId: restorationScopeId);
         }
         if (named.containsKey('supportedLocales')) {
           final supportedLocales = D4.coerceList<Locale>(named['supportedLocales'], 'supportedLocales');
-          return $flutter_129.WidgetsApp.router(key: key, routeInformationProvider: routeInformationProvider, routeInformationParser: routeInformationParser, routerDelegate: routerDelegate, routerConfig: routerConfig, backButtonDispatcher: backButtonDispatcher, builder: builderRaw == null ? null : (($flutter_165.BuildContext p0, $flutter_165.Widget? p1) { return D4.extractBridgedArg<$flutter_165.Widget>(D4.callInterpreterCallback(visitor!, builderRaw, [p0, p1]), 'callback', visitor) as $flutter_165.Widget; }) as $flutter_165.Widget Function($flutter_165.BuildContext, $flutter_165.Widget?), title: title, onGenerateTitle: onGenerateTitleRaw == null ? null : (($flutter_165.BuildContext p0) { return D4.callInterpreterCallback(visitor!, onGenerateTitleRaw, [p0]) as String; }) as String Function($flutter_165.BuildContext), onNavigationNotification: onNavigationNotificationRaw == null ? null : (($flutter_191.NavigationNotification p0) { return D4.callInterpreterCallback(visitor!, onNavigationNotificationRaw, [p0]) as bool; }) as bool Function($flutter_191.NavigationNotification), textStyle: textStyle, color: color, locale: locale, localizationsDelegates: localizationsDelegates, localeListResolutionCallback: localeListResolutionCallbackRaw == null ? null : ((List<Locale>? p0, Iterable<Locale> p1) { return D4.extractBridgedArg<Locale?>(D4.callInterpreterCallback(visitor!, localeListResolutionCallbackRaw, [p0, p1]), 'callback', visitor) as Locale?; }) as Locale? Function(List<Locale>?, Iterable<Locale>), localeResolutionCallback: localeResolutionCallbackRaw == null ? null : ((Locale? p0, Iterable<Locale> p1) { return D4.extractBridgedArg<Locale?>(D4.callInterpreterCallback(visitor!, localeResolutionCallbackRaw, [p0, p1]), 'callback', visitor) as Locale?; }) as Locale? Function(Locale?, Iterable<Locale>), showPerformanceOverlay: showPerformanceOverlay, showSemanticsDebugger: showSemanticsDebugger, debugShowWidgetInspector: debugShowWidgetInspector, debugShowCheckedModeBanner: debugShowCheckedModeBanner, exitWidgetSelectionButtonBuilder: exitWidgetSelectionButtonBuilderRaw == null ? null : ($flutter_165.BuildContext p0, {required $flutter_165.GlobalKey<$flutter_165.State<$flutter_165.StatefulWidget>> key, required void Function() onPressed, required String semanticsLabel}) { return D4.extractBridgedArg<$flutter_165.Widget>(D4.callInterpreterCallback(visitor!, exitWidgetSelectionButtonBuilderRaw, [p0], {'key': key, 'onPressed': onPressed, 'semanticsLabel': semanticsLabel}), 'callback', visitor) as $flutter_165.Widget; }, moveExitWidgetSelectionButtonBuilder: moveExitWidgetSelectionButtonBuilderRaw == null ? null : ($flutter_165.BuildContext p0, {required void Function() onPressed, required String semanticsLabel, bool usesDefaultAlignment = false}) { return D4.extractBridgedArg<$flutter_165.Widget>(D4.callInterpreterCallback(visitor!, moveExitWidgetSelectionButtonBuilderRaw, [p0], {'onPressed': onPressed, 'semanticsLabel': semanticsLabel, 'usesDefaultAlignment': usesDefaultAlignment}), 'callback', visitor) as $flutter_165.Widget; }, tapBehaviorButtonBuilder: tapBehaviorButtonBuilderRaw == null ? null : ($flutter_165.BuildContext p0, {required void Function() onPressed, required bool selectionOnTapEnabled, required String semanticsLabel}) { return D4.extractBridgedArg<$flutter_165.Widget>(D4.callInterpreterCallback(visitor!, tapBehaviorButtonBuilderRaw, [p0], {'onPressed': onPressed, 'selectionOnTapEnabled': selectionOnTapEnabled, 'semanticsLabel': semanticsLabel}), 'callback', visitor) as $flutter_165.Widget; }, shortcuts: shortcuts, actions: actions, restorationScopeId: restorationScopeId, useInheritedMediaQuery: useInheritedMediaQuery, supportedLocales: supportedLocales);
+          return $flutter_129.WidgetsApp.router(key: key, routeInformationProvider: routeInformationProvider, routeInformationParser: routeInformationParser, routerDelegate: routerDelegate, routerConfig: routerConfig, backButtonDispatcher: backButtonDispatcher, builder: builderRaw == null ? null : (($flutter_165.BuildContext p0, $flutter_165.Widget? p1) { return D4.extractBridgedArg<$flutter_165.Widget>(D4.callInterpreterCallback(visitor!, builderRaw, [p0, p1]), 'callback', visitor) as $flutter_165.Widget; }) as $flutter_165.Widget Function($flutter_165.BuildContext, $flutter_165.Widget?), title: title, onGenerateTitle: onGenerateTitleRaw == null ? null : (($flutter_165.BuildContext p0) { return D4.callInterpreterCallback(visitor!, onGenerateTitleRaw, [p0]) as String; }) as String Function($flutter_165.BuildContext), onNavigationNotification: onNavigationNotificationRaw == null ? null : (($flutter_191.NavigationNotification p0) { return D4.callInterpreterCallback(visitor!, onNavigationNotificationRaw, [p0]) as bool; }) as bool Function($flutter_191.NavigationNotification), textStyle: textStyle, color: color, locale: locale, localizationsDelegates: localizationsDelegates, localeListResolutionCallback: localeListResolutionCallbackRaw == null ? null : ((List<Locale>? p0, Iterable<Locale> p1) { return D4.extractBridgedArg<Locale?>(D4.callInterpreterCallback(visitor!, localeListResolutionCallbackRaw, [p0, p1]), 'callback', visitor) as Locale?; }) as Locale? Function(List<Locale>?, Iterable<Locale>), localeResolutionCallback: localeResolutionCallbackRaw == null ? null : ((Locale? p0, Iterable<Locale> p1) { return D4.extractBridgedArg<Locale?>(D4.callInterpreterCallback(visitor!, localeResolutionCallbackRaw, [p0, p1]), 'callback', visitor) as Locale?; }) as Locale? Function(Locale?, Iterable<Locale>), showPerformanceOverlay: showPerformanceOverlay, showSemanticsDebugger: showSemanticsDebugger, debugShowWidgetInspector: debugShowWidgetInspector, debugShowCheckedModeBanner: debugShowCheckedModeBanner, exitWidgetSelectionButtonBuilder: exitWidgetSelectionButtonBuilderRaw == null ? null : ($flutter_165.BuildContext p0, {required $flutter_165.GlobalKey<$flutter_165.State<$flutter_165.StatefulWidget>> key, required void Function() onPressed, required String semanticsLabel}) { return D4.extractBridgedArg<$flutter_165.Widget>(D4.callInterpreterCallback(visitor!, exitWidgetSelectionButtonBuilderRaw, [p0], {'key': key, 'onPressed': onPressed, 'semanticsLabel': semanticsLabel}), 'callback', visitor) as $flutter_165.Widget; }, moveExitWidgetSelectionButtonBuilder: moveExitWidgetSelectionButtonBuilderRaw == null ? null : ($flutter_165.BuildContext p0, {required void Function() onPressed, required String semanticsLabel, bool usesDefaultAlignment = false}) { return D4.extractBridgedArg<$flutter_165.Widget>(D4.callInterpreterCallback(visitor!, moveExitWidgetSelectionButtonBuilderRaw, [p0], {'onPressed': onPressed, 'semanticsLabel': semanticsLabel, 'usesDefaultAlignment': usesDefaultAlignment}), 'callback', visitor) as $flutter_165.Widget; }, tapBehaviorButtonBuilder: tapBehaviorButtonBuilderRaw == null ? null : ($flutter_165.BuildContext p0, {required void Function() onPressed, required bool selectionOnTapEnabled, required String semanticsLabel}) { return D4.extractBridgedArg<$flutter_165.Widget>(D4.callInterpreterCallback(visitor!, tapBehaviorButtonBuilderRaw, [p0], {'onPressed': onPressed, 'selectionOnTapEnabled': selectionOnTapEnabled, 'semanticsLabel': semanticsLabel}), 'callback', visitor) as $flutter_165.Widget; }, shortcuts: shortcuts, actions: actions, restorationScopeId: restorationScopeId, supportedLocales: supportedLocales);
         }
         throw StateError('Unreachable: all named parameter combinations should be covered');
       },
@@ -11234,7 +11232,6 @@ BridgedClass _createWidgetsAppBridge() {
       'shortcuts': (visitor, target) => D4.validateTarget<$flutter_129.WidgetsApp>(target, 'WidgetsApp').shortcuts,
       'actions': (visitor, target) => D4.validateTarget<$flutter_129.WidgetsApp>(target, 'WidgetsApp').actions,
       'restorationScopeId': (visitor, target) => D4.validateTarget<$flutter_129.WidgetsApp>(target, 'WidgetsApp').restorationScopeId,
-      'useInheritedMediaQuery': (visitor, target) => D4.validateTarget<$flutter_129.WidgetsApp>(target, 'WidgetsApp').useInheritedMediaQuery,
     },
     methods: {
       'createElement': (visitor, target, positional, named, typeArgs) {
@@ -11311,8 +11308,8 @@ BridgedClass _createWidgetsAppBridge() {
         $flutter_129.WidgetsApp.debugShowWidgetInspectorOverride = D4.extractBridgedArg<bool>(value, 'debugShowWidgetInspectorOverride'),
     },
     constructorSignatures: {
-      '': 'WidgetsApp({Key? key, GlobalKey<NavigatorState>? navigatorKey, RouteFactory? onGenerateRoute, InitialRouteListFactory? onGenerateInitialRoutes, RouteFactory? onUnknownRoute, NotificationListenerCallback<NavigationNotification>? onNavigationNotification, List<NavigatorObserver> navigatorObservers = const <NavigatorObserver>[], String? initialRoute, PageRouteFactory? pageRouteBuilder, Widget? home, Map<String, WidgetBuilder> routes = const <String, WidgetBuilder>{}, TransitionBuilder? builder, String? title, GenerateAppTitle? onGenerateTitle, TextStyle? textStyle, required Color color, Locale? locale, Iterable<LocalizationsDelegate>? localizationsDelegates, LocaleListResolutionCallback? localeListResolutionCallback, LocaleResolutionCallback? localeResolutionCallback, Iterable<Locale> supportedLocales = const <Locale>[Locale(\'en\', \'US\')], bool showPerformanceOverlay = false, bool showSemanticsDebugger = false, bool debugShowWidgetInspector = false, bool debugShowCheckedModeBanner = true, ExitWidgetSelectionButtonBuilder? exitWidgetSelectionButtonBuilder, MoveExitWidgetSelectionButtonBuilder? moveExitWidgetSelectionButtonBuilder, TapBehaviorButtonBuilder? tapBehaviorButtonBuilder, Map<ShortcutActivator, Intent>? shortcuts, Map<Type, Action<Intent>>? actions, String? restorationScopeId, bool useInheritedMediaQuery = false})',
-      'router': 'WidgetsApp.router({Key? key, RouteInformationProvider? routeInformationProvider, RouteInformationParser<Object>? routeInformationParser, RouterDelegate<Object>? routerDelegate, RouterConfig<Object>? routerConfig, BackButtonDispatcher? backButtonDispatcher, TransitionBuilder? builder, String? title, GenerateAppTitle? onGenerateTitle, NotificationListenerCallback<NavigationNotification>? onNavigationNotification, TextStyle? textStyle, required Color color, Locale? locale, Iterable<LocalizationsDelegate>? localizationsDelegates, LocaleListResolutionCallback? localeListResolutionCallback, LocaleResolutionCallback? localeResolutionCallback, Iterable<Locale> supportedLocales = const <Locale>[Locale(\'en\', \'US\')], bool showPerformanceOverlay = false, bool showSemanticsDebugger = false, bool debugShowWidgetInspector = false, bool debugShowCheckedModeBanner = true, ExitWidgetSelectionButtonBuilder? exitWidgetSelectionButtonBuilder, MoveExitWidgetSelectionButtonBuilder? moveExitWidgetSelectionButtonBuilder, TapBehaviorButtonBuilder? tapBehaviorButtonBuilder, Map<ShortcutActivator, Intent>? shortcuts, Map<Type, Action<Intent>>? actions, String? restorationScopeId, bool useInheritedMediaQuery = false})',
+      '': 'WidgetsApp({Key? key, GlobalKey<NavigatorState>? navigatorKey, RouteFactory? onGenerateRoute, InitialRouteListFactory? onGenerateInitialRoutes, RouteFactory? onUnknownRoute, NotificationListenerCallback<NavigationNotification>? onNavigationNotification, List<NavigatorObserver> navigatorObservers = const <NavigatorObserver>[], String? initialRoute, PageRouteFactory? pageRouteBuilder, Widget? home, Map<String, WidgetBuilder> routes = const <String, WidgetBuilder>{}, TransitionBuilder? builder, String? title, GenerateAppTitle? onGenerateTitle, TextStyle? textStyle, required Color color, Locale? locale, Iterable<LocalizationsDelegate>? localizationsDelegates, LocaleListResolutionCallback? localeListResolutionCallback, LocaleResolutionCallback? localeResolutionCallback, Iterable<Locale> supportedLocales = const <Locale>[Locale(\'en\', \'US\')], bool showPerformanceOverlay = false, bool showSemanticsDebugger = false, bool debugShowWidgetInspector = false, bool debugShowCheckedModeBanner = true, ExitWidgetSelectionButtonBuilder? exitWidgetSelectionButtonBuilder, MoveExitWidgetSelectionButtonBuilder? moveExitWidgetSelectionButtonBuilder, TapBehaviorButtonBuilder? tapBehaviorButtonBuilder, Map<ShortcutActivator, Intent>? shortcuts, Map<Type, Action<Intent>>? actions, String? restorationScopeId})',
+      'router': 'WidgetsApp.router({Key? key, RouteInformationProvider? routeInformationProvider, RouteInformationParser<Object>? routeInformationParser, RouterDelegate<Object>? routerDelegate, RouterConfig<Object>? routerConfig, BackButtonDispatcher? backButtonDispatcher, TransitionBuilder? builder, String? title, GenerateAppTitle? onGenerateTitle, NotificationListenerCallback<NavigationNotification>? onNavigationNotification, TextStyle? textStyle, required Color color, Locale? locale, Iterable<LocalizationsDelegate>? localizationsDelegates, LocaleListResolutionCallback? localeListResolutionCallback, LocaleResolutionCallback? localeResolutionCallback, Iterable<Locale> supportedLocales = const <Locale>[Locale(\'en\', \'US\')], bool showPerformanceOverlay = false, bool showSemanticsDebugger = false, bool debugShowWidgetInspector = false, bool debugShowCheckedModeBanner = true, ExitWidgetSelectionButtonBuilder? exitWidgetSelectionButtonBuilder, MoveExitWidgetSelectionButtonBuilder? moveExitWidgetSelectionButtonBuilder, TapBehaviorButtonBuilder? tapBehaviorButtonBuilder, Map<ShortcutActivator, Intent>? shortcuts, Map<Type, Action<Intent>>? actions, String? restorationScopeId})',
     },
     methodSignatures: {
       'createElement': 'StatefulElement createElement()',
@@ -11363,7 +11360,6 @@ BridgedClass _createWidgetsAppBridge() {
       'shortcuts': 'Map<ShortcutActivator, Intent>? get shortcuts',
       'actions': 'Map<Type, Action<Intent>>? get actions',
       'restorationScopeId': 'String? get restorationScopeId',
-      'useInheritedMediaQuery': 'bool get useInheritedMediaQuery',
     },
     staticGetterSignatures: {
       'showPerformanceOverlayOverride': 'bool get showPerformanceOverlayOverride',
@@ -11474,12 +11470,6 @@ BridgedClass _createAppLifecycleListenerBridge() {
         t.handleStatusBarTap();
         return null;
       },
-      'didPushRoute': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_130.AppLifecycleListener>(target, 'AppLifecycleListener');
-        D4.requireMinArgs(positional, 1, 'didPushRoute');
-        final route = D4.getRequiredArg<String>(positional, 0, 'route', 'didPushRoute');
-        return t.didPushRoute(route);
-      },
       'didPushRouteInformation': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_130.AppLifecycleListener>(target, 'AppLifecycleListener');
         D4.requireMinArgs(positional, 1, 'didPushRouteInformation');
@@ -11558,7 +11548,6 @@ BridgedClass _createAppLifecycleListenerBridge() {
       'handleCommitBackGesture': 'void handleCommitBackGesture()',
       'handleCancelBackGesture': 'void handleCancelBackGesture()',
       'handleStatusBarTap': 'void handleStatusBarTap()',
-      'didPushRoute': 'Future<bool> didPushRoute(String route)',
       'didPushRouteInformation': 'Future<bool> didPushRouteInformation(RouteInformation routeInformation)',
       'didChangeMetrics': 'void didChangeMetrics()',
       'didChangeTextScaleFactor': 'void didChangeTextScaleFactor()',
@@ -22585,9 +22574,8 @@ BridgedClass _createIgnorePointerBridge() {
       '': (visitor, positional, named) {
         final key = D4.getOptionalNamedArg<$flutter_12.Key?>(named, 'key');
         final ignoring = D4.getNamedArgWithDefault<bool>(named, 'ignoring', true);
-        final ignoringSemantics = D4.getOptionalNamedArg<bool?>(named, 'ignoringSemantics');
         final child = D4.getOptionalNamedArg<$flutter_165.Widget?>(named, 'child');
-        return $flutter_136.IgnorePointer(key: key, ignoring: ignoring, ignoringSemantics: ignoringSemantics, child: child);
+        return $flutter_136.IgnorePointer(key: key, ignoring: ignoring, child: child);
       },
     },
     getters: {
@@ -22595,7 +22583,6 @@ BridgedClass _createIgnorePointerBridge() {
       'hashCode': (visitor, target) => D4.validateTarget<$flutter_136.IgnorePointer>(target, 'IgnorePointer').hashCode,
       'child': (visitor, target) => D4.validateTarget<$flutter_136.IgnorePointer>(target, 'IgnorePointer').child,
       'ignoring': (visitor, target) => D4.validateTarget<$flutter_136.IgnorePointer>(target, 'IgnorePointer').ignoring,
-      'ignoringSemantics': (visitor, target) => D4.validateTarget<$flutter_136.IgnorePointer>(target, 'IgnorePointer').ignoringSemantics,
     },
     methods: {
       'createElement': (visitor, target, positional, named, typeArgs) {
@@ -22672,7 +22659,7 @@ BridgedClass _createIgnorePointerBridge() {
       },
     },
     constructorSignatures: {
-      '': 'const IgnorePointer({Key? key, bool ignoring = true, bool? ignoringSemantics, Widget? child})',
+      '': 'const IgnorePointer({Key? key, bool ignoring = true, Widget? child})',
     },
     methodSignatures: {
       'createElement': 'SingleChildRenderObjectElement createElement()',
@@ -22692,7 +22679,6 @@ BridgedClass _createIgnorePointerBridge() {
       'hashCode': 'int get hashCode',
       'child': 'Widget? get child',
       'ignoring': 'bool get ignoring',
-      'ignoringSemantics': 'bool? get ignoringSemantics',
     },
   );
 }
@@ -22711,9 +22697,8 @@ BridgedClass _createAbsorbPointerBridge() {
       '': (visitor, positional, named) {
         final key = D4.getOptionalNamedArg<$flutter_12.Key?>(named, 'key');
         final absorbing = D4.getNamedArgWithDefault<bool>(named, 'absorbing', true);
-        final ignoringSemantics = D4.getOptionalNamedArg<bool?>(named, 'ignoringSemantics');
         final child = D4.getOptionalNamedArg<$flutter_165.Widget?>(named, 'child');
-        return $flutter_136.AbsorbPointer(key: key, absorbing: absorbing, ignoringSemantics: ignoringSemantics, child: child);
+        return $flutter_136.AbsorbPointer(key: key, absorbing: absorbing, child: child);
       },
     },
     getters: {
@@ -22721,7 +22706,6 @@ BridgedClass _createAbsorbPointerBridge() {
       'hashCode': (visitor, target) => D4.validateTarget<$flutter_136.AbsorbPointer>(target, 'AbsorbPointer').hashCode,
       'child': (visitor, target) => D4.validateTarget<$flutter_136.AbsorbPointer>(target, 'AbsorbPointer').child,
       'absorbing': (visitor, target) => D4.validateTarget<$flutter_136.AbsorbPointer>(target, 'AbsorbPointer').absorbing,
-      'ignoringSemantics': (visitor, target) => D4.validateTarget<$flutter_136.AbsorbPointer>(target, 'AbsorbPointer').ignoringSemantics,
     },
     methods: {
       'createElement': (visitor, target, positional, named, typeArgs) {
@@ -22798,7 +22782,7 @@ BridgedClass _createAbsorbPointerBridge() {
       },
     },
     constructorSignatures: {
-      '': 'const AbsorbPointer({Key? key, bool absorbing = true, bool? ignoringSemantics, Widget? child})',
+      '': 'const AbsorbPointer({Key? key, bool absorbing = true, Widget? child})',
     },
     methodSignatures: {
       'createElement': 'SingleChildRenderObjectElement createElement()',
@@ -22818,7 +22802,6 @@ BridgedClass _createAbsorbPointerBridge() {
       'hashCode': 'int get hashCode',
       'child': 'Widget? get child',
       'absorbing': 'bool get absorbing',
-      'ignoringSemantics': 'bool? get ignoringSemantics',
     },
   );
 }
@@ -24197,12 +24180,6 @@ BridgedClass _createWidgetsBindingObserverBridge() {
         t.handleStatusBarTap();
         return null;
       },
-      'didPushRoute': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_137.WidgetsBindingObserver>(target, 'WidgetsBindingObserver');
-        D4.requireMinArgs(positional, 1, 'didPushRoute');
-        final route = D4.getRequiredArg<String>(positional, 0, 'route', 'didPushRoute');
-        return t.didPushRoute(route);
-      },
       'didPushRouteInformation': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_137.WidgetsBindingObserver>(target, 'WidgetsBindingObserver');
         D4.requireMinArgs(positional, 1, 'didPushRouteInformation');
@@ -24270,7 +24247,6 @@ BridgedClass _createWidgetsBindingObserverBridge() {
       'handleCommitBackGesture': 'void handleCommitBackGesture()',
       'handleCancelBackGesture': 'void handleCancelBackGesture()',
       'handleStatusBarTap': 'void handleStatusBarTap()',
-      'didPushRoute': 'Future<bool> didPushRoute(String route)',
       'didPushRouteInformation': 'Future<bool> didPushRouteInformation(RouteInformation routeInformation)',
       'didChangeMetrics': 'void didChangeMetrics()',
       'didChangeTextScaleFactor': 'void didChangeTextScaleFactor()',
@@ -24841,7 +24817,6 @@ BridgedClass _createWidgetsFlutterBindingBridge() {
       },
     },
     getters: {
-      'window': (visitor, target) => D4.validateTarget<$flutter_137.WidgetsFlutterBinding>(target, 'WidgetsFlutterBinding').window,
       'platformDispatcher': (visitor, target) => D4.validateTarget<$flutter_137.WidgetsFlutterBinding>(target, 'WidgetsFlutterBinding').platformDispatcher,
       'locked': (visitor, target) => D4.validateTarget<$flutter_137.WidgetsFlutterBinding>(target, 'WidgetsFlutterBinding').locked,
       'pointerRouter': (visitor, target) => D4.validateTarget<$flutter_137.WidgetsFlutterBinding>(target, 'WidgetsFlutterBinding').pointerRouter,
@@ -24890,7 +24865,6 @@ BridgedClass _createWidgetsFlutterBindingBridge() {
       'debugDidSendFirstFrameEvent': (visitor, target) => D4.validateTarget<$flutter_137.WidgetsFlutterBinding>(target, 'WidgetsFlutterBinding').debugDidSendFirstFrameEvent,
       'debugBuildingDirtyElements': (visitor, target) => (D4.validateTarget<$flutter_137.WidgetsFlutterBinding>(target, 'WidgetsFlutterBinding') as dynamic).debugBuildingDirtyElements,
       'rootElement': (visitor, target) => D4.validateTarget<$flutter_137.WidgetsFlutterBinding>(target, 'WidgetsFlutterBinding').rootElement,
-      'renderViewElement': (visitor, target) => D4.validateTarget<$flutter_137.WidgetsFlutterBinding>(target, 'WidgetsFlutterBinding').renderViewElement,
       'isRootWidgetAttached': (visitor, target) => D4.validateTarget<$flutter_137.WidgetsFlutterBinding>(target, 'WidgetsFlutterBinding').isRootWidgetAttached,
     },
     setters: {
@@ -25308,15 +25282,6 @@ BridgedClass _createWidgetsFlutterBindingBridge() {
         final t = D4.validateTarget<$flutter_137.WidgetsFlutterBinding>(target, 'WidgetsFlutterBinding');
         return t.createImageCache();
       },
-      'instantiateImageCodecFromBuffer': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_137.WidgetsFlutterBinding>(target, 'WidgetsFlutterBinding');
-        D4.requireMinArgs(positional, 1, 'instantiateImageCodecFromBuffer');
-        final buffer = D4.getRequiredArg<ImmutableBuffer>(positional, 0, 'buffer', 'instantiateImageCodecFromBuffer');
-        final cacheWidth = D4.getOptionalNamedArg<int?>(named, 'cacheWidth');
-        final cacheHeight = D4.getOptionalNamedArg<int?>(named, 'cacheHeight');
-        final allowUpscaling = D4.getNamedArgWithDefault<bool>(named, 'allowUpscaling', false);
-        return t.instantiateImageCodecFromBuffer(buffer, cacheWidth: cacheWidth, cacheHeight: cacheHeight, allowUpscaling: allowUpscaling);
-      },
       'instantiateImageCodecWithSize': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_137.WidgetsFlutterBinding>(target, 'WidgetsFlutterBinding');
         D4.requireMinArgs(positional, 1, 'instantiateImageCodecWithSize');
@@ -25616,7 +25581,6 @@ BridgedClass _createWidgetsFlutterBindingBridge() {
       'setSystemUiChangeCallback': 'void setSystemUiChangeCallback(SystemUiChangeCallback? callback)',
       'initializationComplete': 'Future<void> initializationComplete()',
       'createImageCache': 'ImageCache createImageCache()',
-      'instantiateImageCodecFromBuffer': 'Future<Codec> instantiateImageCodecFromBuffer(ImmutableBuffer buffer, {int? cacheWidth, int? cacheHeight, bool allowUpscaling = false})',
       'instantiateImageCodecWithSize': 'Future<Codec> instantiateImageCodecWithSize(ImmutableBuffer buffer, {TargetImageSizeCallback? getTargetSize})',
       'addSemanticsEnabledListener': 'void addSemanticsEnabledListener(VoidCallback listener)',
       'removeSemanticsEnabledListener': 'void removeSemanticsEnabledListener(VoidCallback listener)',
@@ -25656,7 +25620,6 @@ BridgedClass _createWidgetsFlutterBindingBridge() {
       'computePlatformResolvedLocale': 'Locale? computePlatformResolvedLocale(List<Locale> supportedLocales)',
     },
     getterSignatures: {
-      'window': 'SingletonFlutterWindow get window',
       'platformDispatcher': 'PlatformDispatcher get platformDispatcher',
       'locked': 'bool get locked',
       'pointerRouter': 'PointerRouter get pointerRouter',
@@ -25705,7 +25668,6 @@ BridgedClass _createWidgetsFlutterBindingBridge() {
       'debugDidSendFirstFrameEvent': 'bool get debugDidSendFirstFrameEvent',
       'debugBuildingDirtyElements': 'bool get debugBuildingDirtyElements',
       'rootElement': 'Element? get rootElement',
-      'renderViewElement': 'Element? get renderViewElement',
       'isRootWidgetAttached': 'bool get isRootWidgetAttached',
     },
     setterSignatures: {
@@ -25750,10 +25712,8 @@ BridgedClass _createWidgetsBindingBridge() {
       'waitUntilFirstFrameRasterized': (visitor, target) => D4.validateTarget<$flutter_137.WidgetsBinding>(target, 'WidgetsBinding').waitUntilFirstFrameRasterized,
       'debugDidSendFirstFrameEvent': (visitor, target) => D4.validateTarget<$flutter_137.WidgetsBinding>(target, 'WidgetsBinding').debugDidSendFirstFrameEvent,
       'rootElement': (visitor, target) => D4.validateTarget<$flutter_137.WidgetsBinding>(target, 'WidgetsBinding').rootElement,
-      'renderViewElement': (visitor, target) => D4.validateTarget<$flutter_137.WidgetsBinding>(target, 'WidgetsBinding').renderViewElement,
       'framesEnabled': (visitor, target) => D4.validateTarget<$flutter_137.WidgetsBinding>(target, 'WidgetsBinding').framesEnabled,
       'isRootWidgetAttached': (visitor, target) => D4.validateTarget<$flutter_137.WidgetsBinding>(target, 'WidgetsBinding').isRootWidgetAttached,
-      'window': (visitor, target) => D4.validateTarget<$flutter_137.WidgetsBinding>(target, 'WidgetsBinding').window,
       'platformDispatcher': (visitor, target) => D4.validateTarget<$flutter_137.WidgetsBinding>(target, 'WidgetsBinding').platformDispatcher,
       'locked': (visitor, target) => D4.validateTarget<$flutter_137.WidgetsBinding>(target, 'WidgetsBinding').locked,
       'keyboard': (visitor, target) => D4.validateTarget<$flutter_137.WidgetsBinding>(target, 'WidgetsBinding').keyboard,
@@ -26535,10 +26495,8 @@ BridgedClass _createWidgetsBindingBridge() {
       'waitUntilFirstFrameRasterized': 'Future<void> get waitUntilFirstFrameRasterized',
       'debugDidSendFirstFrameEvent': 'bool get debugDidSendFirstFrameEvent',
       'rootElement': 'Element? get rootElement',
-      'renderViewElement': 'Element? get renderViewElement',
       'framesEnabled': 'bool get framesEnabled',
       'isRootWidgetAttached': 'bool get isRootWidgetAttached',
-      'window': 'SingletonFlutterWindow get window',
       'platformDispatcher': 'PlatformDispatcher get platformDispatcher',
       'locked': 'bool get locked',
       'keyboard': 'HardwareKeyboard get keyboard',
@@ -29456,7 +29414,6 @@ BridgedClass _createEditableTextBridge() {
         final scrollController = D4.getOptionalNamedArg<$flutter_226.ScrollController?>(named, 'scrollController');
         final scrollPhysics = D4.getOptionalNamedArg<$flutter_231.ScrollPhysics?>(named, 'scrollPhysics');
         final autocorrectionTextRectColor = D4.getOptionalNamedArg<Color?>(named, 'autocorrectionTextRectColor');
-        final toolbarOptions = D4.getOptionalNamedArg<$flutter_156.ToolbarOptions?>(named, 'toolbarOptions');
         final autofillHints = named.containsKey('autofillHints') && named['autofillHints'] != null
             ? D4.coerceListOrNull<String>(named['autofillHints'], 'autofillHints')
             : const <String>[];
@@ -29474,20 +29431,20 @@ BridgedClass _createEditableTextBridge() {
         final hintLocales = D4.coerceListOrNull<Locale>(named['hintLocales'], 'hintLocales');
         final enableInlinePrediction = D4.getOptionalNamedArg<bool?>(named, 'enableInlinePrediction');
         if (!named.containsKey('groupId') && !named.containsKey('stylusHandwritingEnabled')) {
-          return $flutter_156.EditableText(key: key, controller: controller, focusNode: focusNode, readOnly: readOnly, obscuringCharacter: obscuringCharacter, obscureText: obscureText, autocorrect: autocorrect, smartDashesType: smartDashesType, smartQuotesType: smartQuotesType, enableSuggestions: enableSuggestions, style: style, strutStyle: strutStyle, cursorColor: cursorColor, backgroundCursorColor: backgroundCursorColor, textAlign: textAlign, textDirection: textDirection, locale: locale, textScaleFactor: textScaleFactor, textScaler: textScaler, maxLines: maxLines, minLines: minLines, expands: expands, forceLine: forceLine, textHeightBehavior: textHeightBehavior, textWidthBasis: textWidthBasis, autofocus: autofocus, showCursor: showCursor, showSelectionHandles: showSelectionHandles, selectionColor: selectionColor, selectionControls: selectionControls, keyboardType: keyboardType, textInputAction: textInputAction, textCapitalization: textCapitalization, onChanged: onChangedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onEditingComplete: onEditingCompleteRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onEditingCompleteRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onSubmitted: onSubmittedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onSubmittedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onAppPrivateCommand: onAppPrivateCommandRaw == null ? null : (String p0, Map<String, dynamic> p1) async { D4.callInterpreterCallback(visitor!, onAppPrivateCommandRaw, [p0, p1]); await Future.delayed(const Duration(milliseconds: 1)); }, onSelectionChanged: onSelectionChangedRaw == null ? null : ($flutter_117.TextSelection p0, $flutter_119.SelectionChangedCause? p1) async { D4.callInterpreterCallback(visitor!, onSelectionChangedRaw, [p0, p1]); await Future.delayed(const Duration(milliseconds: 1)); }, onSelectionHandleTapped: onSelectionHandleTappedRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onSelectionHandleTappedRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onTapOutside: onTapOutsideRaw == null ? null : ($flutter_18.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onTapOutsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTapUpOutside: onTapUpOutsideRaw == null ? null : ($flutter_18.PointerUpEvent p0) async { D4.callInterpreterCallback(visitor!, onTapUpOutsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, inputFormatters: inputFormatters, mouseCursor: mouseCursor, rendererIgnoresPointer: rendererIgnoresPointer, cursorWidth: cursorWidth, cursorHeight: cursorHeight, cursorRadius: cursorRadius, cursorOpacityAnimates: cursorOpacityAnimates, cursorOffset: cursorOffset, paintCursorAboveText: paintCursorAboveText, selectionHeightStyle: selectionHeightStyle, selectionWidthStyle: selectionWidthStyle, scrollPadding: scrollPadding, keyboardAppearance: keyboardAppearance, dragStartBehavior: dragStartBehavior, enableInteractiveSelection: enableInteractiveSelection, selectAllOnFocus: selectAllOnFocus, scrollController: scrollController, scrollPhysics: scrollPhysics, autocorrectionTextRectColor: autocorrectionTextRectColor, toolbarOptions: toolbarOptions, autofillHints: autofillHints, autofillClient: autofillClient, clipBehavior: clipBehavior, restorationId: restorationId, scrollBehavior: scrollBehavior, scribbleEnabled: scribbleEnabled, enableIMEPersonalizedLearning: enableIMEPersonalizedLearning, contentInsertionConfiguration: contentInsertionConfiguration, contextMenuBuilder: contextMenuBuilderRaw == null ? null : (($flutter_165.BuildContext p0, $flutter_156.EditableTextState p1) { return D4.extractBridgedArg<$flutter_165.Widget>(D4.callInterpreterCallback(visitor!, contextMenuBuilderRaw, [p0, p1]), 'callback', visitor) as $flutter_165.Widget; }) as $flutter_165.Widget Function($flutter_165.BuildContext, $flutter_156.EditableTextState), spellCheckConfiguration: spellCheckConfiguration, magnifierConfiguration: magnifierConfiguration, undoController: undoController, hintLocales: hintLocales, enableInlinePrediction: enableInlinePrediction);
+          return $flutter_156.EditableText(key: key, controller: controller, focusNode: focusNode, readOnly: readOnly, obscuringCharacter: obscuringCharacter, obscureText: obscureText, autocorrect: autocorrect, smartDashesType: smartDashesType, smartQuotesType: smartQuotesType, enableSuggestions: enableSuggestions, style: style, strutStyle: strutStyle, cursorColor: cursorColor, backgroundCursorColor: backgroundCursorColor, textAlign: textAlign, textDirection: textDirection, locale: locale, textScaleFactor: textScaleFactor, textScaler: textScaler, maxLines: maxLines, minLines: minLines, expands: expands, forceLine: forceLine, textHeightBehavior: textHeightBehavior, textWidthBasis: textWidthBasis, autofocus: autofocus, showCursor: showCursor, showSelectionHandles: showSelectionHandles, selectionColor: selectionColor, selectionControls: selectionControls, keyboardType: keyboardType, textInputAction: textInputAction, textCapitalization: textCapitalization, onChanged: onChangedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onEditingComplete: onEditingCompleteRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onEditingCompleteRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onSubmitted: onSubmittedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onSubmittedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onAppPrivateCommand: onAppPrivateCommandRaw == null ? null : (String p0, Map<String, dynamic> p1) async { D4.callInterpreterCallback(visitor!, onAppPrivateCommandRaw, [p0, p1]); await Future.delayed(const Duration(milliseconds: 1)); }, onSelectionChanged: onSelectionChangedRaw == null ? null : ($flutter_117.TextSelection p0, $flutter_119.SelectionChangedCause? p1) async { D4.callInterpreterCallback(visitor!, onSelectionChangedRaw, [p0, p1]); await Future.delayed(const Duration(milliseconds: 1)); }, onSelectionHandleTapped: onSelectionHandleTappedRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onSelectionHandleTappedRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onTapOutside: onTapOutsideRaw == null ? null : ($flutter_18.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onTapOutsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTapUpOutside: onTapUpOutsideRaw == null ? null : ($flutter_18.PointerUpEvent p0) async { D4.callInterpreterCallback(visitor!, onTapUpOutsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, inputFormatters: inputFormatters, mouseCursor: mouseCursor, rendererIgnoresPointer: rendererIgnoresPointer, cursorWidth: cursorWidth, cursorHeight: cursorHeight, cursorRadius: cursorRadius, cursorOpacityAnimates: cursorOpacityAnimates, cursorOffset: cursorOffset, paintCursorAboveText: paintCursorAboveText, selectionHeightStyle: selectionHeightStyle, selectionWidthStyle: selectionWidthStyle, scrollPadding: scrollPadding, keyboardAppearance: keyboardAppearance, dragStartBehavior: dragStartBehavior, enableInteractiveSelection: enableInteractiveSelection, selectAllOnFocus: selectAllOnFocus, scrollController: scrollController, scrollPhysics: scrollPhysics, autocorrectionTextRectColor: autocorrectionTextRectColor, autofillHints: autofillHints, autofillClient: autofillClient, clipBehavior: clipBehavior, restorationId: restorationId, scrollBehavior: scrollBehavior, scribbleEnabled: scribbleEnabled, enableIMEPersonalizedLearning: enableIMEPersonalizedLearning, contentInsertionConfiguration: contentInsertionConfiguration, contextMenuBuilder: contextMenuBuilderRaw == null ? null : (($flutter_165.BuildContext p0, $flutter_156.EditableTextState p1) { return D4.extractBridgedArg<$flutter_165.Widget>(D4.callInterpreterCallback(visitor!, contextMenuBuilderRaw, [p0, p1]), 'callback', visitor) as $flutter_165.Widget; }) as $flutter_165.Widget Function($flutter_165.BuildContext, $flutter_156.EditableTextState), spellCheckConfiguration: spellCheckConfiguration, magnifierConfiguration: magnifierConfiguration, undoController: undoController, hintLocales: hintLocales, enableInlinePrediction: enableInlinePrediction);
         }
         if (named.containsKey('groupId') && !named.containsKey('stylusHandwritingEnabled')) {
           final groupId = D4.getRequiredNamedArg<Object>(named, 'groupId', 'EditableText');
-          return $flutter_156.EditableText(key: key, controller: controller, focusNode: focusNode, readOnly: readOnly, obscuringCharacter: obscuringCharacter, obscureText: obscureText, autocorrect: autocorrect, smartDashesType: smartDashesType, smartQuotesType: smartQuotesType, enableSuggestions: enableSuggestions, style: style, strutStyle: strutStyle, cursorColor: cursorColor, backgroundCursorColor: backgroundCursorColor, textAlign: textAlign, textDirection: textDirection, locale: locale, textScaleFactor: textScaleFactor, textScaler: textScaler, maxLines: maxLines, minLines: minLines, expands: expands, forceLine: forceLine, textHeightBehavior: textHeightBehavior, textWidthBasis: textWidthBasis, autofocus: autofocus, showCursor: showCursor, showSelectionHandles: showSelectionHandles, selectionColor: selectionColor, selectionControls: selectionControls, keyboardType: keyboardType, textInputAction: textInputAction, textCapitalization: textCapitalization, onChanged: onChangedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onEditingComplete: onEditingCompleteRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onEditingCompleteRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onSubmitted: onSubmittedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onSubmittedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onAppPrivateCommand: onAppPrivateCommandRaw == null ? null : (String p0, Map<String, dynamic> p1) async { D4.callInterpreterCallback(visitor!, onAppPrivateCommandRaw, [p0, p1]); await Future.delayed(const Duration(milliseconds: 1)); }, onSelectionChanged: onSelectionChangedRaw == null ? null : ($flutter_117.TextSelection p0, $flutter_119.SelectionChangedCause? p1) async { D4.callInterpreterCallback(visitor!, onSelectionChangedRaw, [p0, p1]); await Future.delayed(const Duration(milliseconds: 1)); }, onSelectionHandleTapped: onSelectionHandleTappedRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onSelectionHandleTappedRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onTapOutside: onTapOutsideRaw == null ? null : ($flutter_18.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onTapOutsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTapUpOutside: onTapUpOutsideRaw == null ? null : ($flutter_18.PointerUpEvent p0) async { D4.callInterpreterCallback(visitor!, onTapUpOutsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, inputFormatters: inputFormatters, mouseCursor: mouseCursor, rendererIgnoresPointer: rendererIgnoresPointer, cursorWidth: cursorWidth, cursorHeight: cursorHeight, cursorRadius: cursorRadius, cursorOpacityAnimates: cursorOpacityAnimates, cursorOffset: cursorOffset, paintCursorAboveText: paintCursorAboveText, selectionHeightStyle: selectionHeightStyle, selectionWidthStyle: selectionWidthStyle, scrollPadding: scrollPadding, keyboardAppearance: keyboardAppearance, dragStartBehavior: dragStartBehavior, enableInteractiveSelection: enableInteractiveSelection, selectAllOnFocus: selectAllOnFocus, scrollController: scrollController, scrollPhysics: scrollPhysics, autocorrectionTextRectColor: autocorrectionTextRectColor, toolbarOptions: toolbarOptions, autofillHints: autofillHints, autofillClient: autofillClient, clipBehavior: clipBehavior, restorationId: restorationId, scrollBehavior: scrollBehavior, scribbleEnabled: scribbleEnabled, enableIMEPersonalizedLearning: enableIMEPersonalizedLearning, contentInsertionConfiguration: contentInsertionConfiguration, contextMenuBuilder: contextMenuBuilderRaw == null ? null : (($flutter_165.BuildContext p0, $flutter_156.EditableTextState p1) { return D4.extractBridgedArg<$flutter_165.Widget>(D4.callInterpreterCallback(visitor!, contextMenuBuilderRaw, [p0, p1]), 'callback', visitor) as $flutter_165.Widget; }) as $flutter_165.Widget Function($flutter_165.BuildContext, $flutter_156.EditableTextState), spellCheckConfiguration: spellCheckConfiguration, magnifierConfiguration: magnifierConfiguration, undoController: undoController, hintLocales: hintLocales, enableInlinePrediction: enableInlinePrediction, groupId: groupId);
+          return $flutter_156.EditableText(key: key, controller: controller, focusNode: focusNode, readOnly: readOnly, obscuringCharacter: obscuringCharacter, obscureText: obscureText, autocorrect: autocorrect, smartDashesType: smartDashesType, smartQuotesType: smartQuotesType, enableSuggestions: enableSuggestions, style: style, strutStyle: strutStyle, cursorColor: cursorColor, backgroundCursorColor: backgroundCursorColor, textAlign: textAlign, textDirection: textDirection, locale: locale, textScaleFactor: textScaleFactor, textScaler: textScaler, maxLines: maxLines, minLines: minLines, expands: expands, forceLine: forceLine, textHeightBehavior: textHeightBehavior, textWidthBasis: textWidthBasis, autofocus: autofocus, showCursor: showCursor, showSelectionHandles: showSelectionHandles, selectionColor: selectionColor, selectionControls: selectionControls, keyboardType: keyboardType, textInputAction: textInputAction, textCapitalization: textCapitalization, onChanged: onChangedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onEditingComplete: onEditingCompleteRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onEditingCompleteRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onSubmitted: onSubmittedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onSubmittedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onAppPrivateCommand: onAppPrivateCommandRaw == null ? null : (String p0, Map<String, dynamic> p1) async { D4.callInterpreterCallback(visitor!, onAppPrivateCommandRaw, [p0, p1]); await Future.delayed(const Duration(milliseconds: 1)); }, onSelectionChanged: onSelectionChangedRaw == null ? null : ($flutter_117.TextSelection p0, $flutter_119.SelectionChangedCause? p1) async { D4.callInterpreterCallback(visitor!, onSelectionChangedRaw, [p0, p1]); await Future.delayed(const Duration(milliseconds: 1)); }, onSelectionHandleTapped: onSelectionHandleTappedRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onSelectionHandleTappedRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onTapOutside: onTapOutsideRaw == null ? null : ($flutter_18.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onTapOutsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTapUpOutside: onTapUpOutsideRaw == null ? null : ($flutter_18.PointerUpEvent p0) async { D4.callInterpreterCallback(visitor!, onTapUpOutsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, inputFormatters: inputFormatters, mouseCursor: mouseCursor, rendererIgnoresPointer: rendererIgnoresPointer, cursorWidth: cursorWidth, cursorHeight: cursorHeight, cursorRadius: cursorRadius, cursorOpacityAnimates: cursorOpacityAnimates, cursorOffset: cursorOffset, paintCursorAboveText: paintCursorAboveText, selectionHeightStyle: selectionHeightStyle, selectionWidthStyle: selectionWidthStyle, scrollPadding: scrollPadding, keyboardAppearance: keyboardAppearance, dragStartBehavior: dragStartBehavior, enableInteractiveSelection: enableInteractiveSelection, selectAllOnFocus: selectAllOnFocus, scrollController: scrollController, scrollPhysics: scrollPhysics, autocorrectionTextRectColor: autocorrectionTextRectColor, autofillHints: autofillHints, autofillClient: autofillClient, clipBehavior: clipBehavior, restorationId: restorationId, scrollBehavior: scrollBehavior, scribbleEnabled: scribbleEnabled, enableIMEPersonalizedLearning: enableIMEPersonalizedLearning, contentInsertionConfiguration: contentInsertionConfiguration, contextMenuBuilder: contextMenuBuilderRaw == null ? null : (($flutter_165.BuildContext p0, $flutter_156.EditableTextState p1) { return D4.extractBridgedArg<$flutter_165.Widget>(D4.callInterpreterCallback(visitor!, contextMenuBuilderRaw, [p0, p1]), 'callback', visitor) as $flutter_165.Widget; }) as $flutter_165.Widget Function($flutter_165.BuildContext, $flutter_156.EditableTextState), spellCheckConfiguration: spellCheckConfiguration, magnifierConfiguration: magnifierConfiguration, undoController: undoController, hintLocales: hintLocales, enableInlinePrediction: enableInlinePrediction, groupId: groupId);
         }
         if (!named.containsKey('groupId') && named.containsKey('stylusHandwritingEnabled')) {
           final stylusHandwritingEnabled = D4.getRequiredNamedArg<bool>(named, 'stylusHandwritingEnabled', 'EditableText');
-          return $flutter_156.EditableText(key: key, controller: controller, focusNode: focusNode, readOnly: readOnly, obscuringCharacter: obscuringCharacter, obscureText: obscureText, autocorrect: autocorrect, smartDashesType: smartDashesType, smartQuotesType: smartQuotesType, enableSuggestions: enableSuggestions, style: style, strutStyle: strutStyle, cursorColor: cursorColor, backgroundCursorColor: backgroundCursorColor, textAlign: textAlign, textDirection: textDirection, locale: locale, textScaleFactor: textScaleFactor, textScaler: textScaler, maxLines: maxLines, minLines: minLines, expands: expands, forceLine: forceLine, textHeightBehavior: textHeightBehavior, textWidthBasis: textWidthBasis, autofocus: autofocus, showCursor: showCursor, showSelectionHandles: showSelectionHandles, selectionColor: selectionColor, selectionControls: selectionControls, keyboardType: keyboardType, textInputAction: textInputAction, textCapitalization: textCapitalization, onChanged: onChangedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onEditingComplete: onEditingCompleteRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onEditingCompleteRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onSubmitted: onSubmittedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onSubmittedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onAppPrivateCommand: onAppPrivateCommandRaw == null ? null : (String p0, Map<String, dynamic> p1) async { D4.callInterpreterCallback(visitor!, onAppPrivateCommandRaw, [p0, p1]); await Future.delayed(const Duration(milliseconds: 1)); }, onSelectionChanged: onSelectionChangedRaw == null ? null : ($flutter_117.TextSelection p0, $flutter_119.SelectionChangedCause? p1) async { D4.callInterpreterCallback(visitor!, onSelectionChangedRaw, [p0, p1]); await Future.delayed(const Duration(milliseconds: 1)); }, onSelectionHandleTapped: onSelectionHandleTappedRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onSelectionHandleTappedRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onTapOutside: onTapOutsideRaw == null ? null : ($flutter_18.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onTapOutsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTapUpOutside: onTapUpOutsideRaw == null ? null : ($flutter_18.PointerUpEvent p0) async { D4.callInterpreterCallback(visitor!, onTapUpOutsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, inputFormatters: inputFormatters, mouseCursor: mouseCursor, rendererIgnoresPointer: rendererIgnoresPointer, cursorWidth: cursorWidth, cursorHeight: cursorHeight, cursorRadius: cursorRadius, cursorOpacityAnimates: cursorOpacityAnimates, cursorOffset: cursorOffset, paintCursorAboveText: paintCursorAboveText, selectionHeightStyle: selectionHeightStyle, selectionWidthStyle: selectionWidthStyle, scrollPadding: scrollPadding, keyboardAppearance: keyboardAppearance, dragStartBehavior: dragStartBehavior, enableInteractiveSelection: enableInteractiveSelection, selectAllOnFocus: selectAllOnFocus, scrollController: scrollController, scrollPhysics: scrollPhysics, autocorrectionTextRectColor: autocorrectionTextRectColor, toolbarOptions: toolbarOptions, autofillHints: autofillHints, autofillClient: autofillClient, clipBehavior: clipBehavior, restorationId: restorationId, scrollBehavior: scrollBehavior, scribbleEnabled: scribbleEnabled, enableIMEPersonalizedLearning: enableIMEPersonalizedLearning, contentInsertionConfiguration: contentInsertionConfiguration, contextMenuBuilder: contextMenuBuilderRaw == null ? null : (($flutter_165.BuildContext p0, $flutter_156.EditableTextState p1) { return D4.extractBridgedArg<$flutter_165.Widget>(D4.callInterpreterCallback(visitor!, contextMenuBuilderRaw, [p0, p1]), 'callback', visitor) as $flutter_165.Widget; }) as $flutter_165.Widget Function($flutter_165.BuildContext, $flutter_156.EditableTextState), spellCheckConfiguration: spellCheckConfiguration, magnifierConfiguration: magnifierConfiguration, undoController: undoController, hintLocales: hintLocales, enableInlinePrediction: enableInlinePrediction, stylusHandwritingEnabled: stylusHandwritingEnabled);
+          return $flutter_156.EditableText(key: key, controller: controller, focusNode: focusNode, readOnly: readOnly, obscuringCharacter: obscuringCharacter, obscureText: obscureText, autocorrect: autocorrect, smartDashesType: smartDashesType, smartQuotesType: smartQuotesType, enableSuggestions: enableSuggestions, style: style, strutStyle: strutStyle, cursorColor: cursorColor, backgroundCursorColor: backgroundCursorColor, textAlign: textAlign, textDirection: textDirection, locale: locale, textScaleFactor: textScaleFactor, textScaler: textScaler, maxLines: maxLines, minLines: minLines, expands: expands, forceLine: forceLine, textHeightBehavior: textHeightBehavior, textWidthBasis: textWidthBasis, autofocus: autofocus, showCursor: showCursor, showSelectionHandles: showSelectionHandles, selectionColor: selectionColor, selectionControls: selectionControls, keyboardType: keyboardType, textInputAction: textInputAction, textCapitalization: textCapitalization, onChanged: onChangedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onEditingComplete: onEditingCompleteRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onEditingCompleteRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onSubmitted: onSubmittedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onSubmittedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onAppPrivateCommand: onAppPrivateCommandRaw == null ? null : (String p0, Map<String, dynamic> p1) async { D4.callInterpreterCallback(visitor!, onAppPrivateCommandRaw, [p0, p1]); await Future.delayed(const Duration(milliseconds: 1)); }, onSelectionChanged: onSelectionChangedRaw == null ? null : ($flutter_117.TextSelection p0, $flutter_119.SelectionChangedCause? p1) async { D4.callInterpreterCallback(visitor!, onSelectionChangedRaw, [p0, p1]); await Future.delayed(const Duration(milliseconds: 1)); }, onSelectionHandleTapped: onSelectionHandleTappedRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onSelectionHandleTappedRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onTapOutside: onTapOutsideRaw == null ? null : ($flutter_18.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onTapOutsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTapUpOutside: onTapUpOutsideRaw == null ? null : ($flutter_18.PointerUpEvent p0) async { D4.callInterpreterCallback(visitor!, onTapUpOutsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, inputFormatters: inputFormatters, mouseCursor: mouseCursor, rendererIgnoresPointer: rendererIgnoresPointer, cursorWidth: cursorWidth, cursorHeight: cursorHeight, cursorRadius: cursorRadius, cursorOpacityAnimates: cursorOpacityAnimates, cursorOffset: cursorOffset, paintCursorAboveText: paintCursorAboveText, selectionHeightStyle: selectionHeightStyle, selectionWidthStyle: selectionWidthStyle, scrollPadding: scrollPadding, keyboardAppearance: keyboardAppearance, dragStartBehavior: dragStartBehavior, enableInteractiveSelection: enableInteractiveSelection, selectAllOnFocus: selectAllOnFocus, scrollController: scrollController, scrollPhysics: scrollPhysics, autocorrectionTextRectColor: autocorrectionTextRectColor, autofillHints: autofillHints, autofillClient: autofillClient, clipBehavior: clipBehavior, restorationId: restorationId, scrollBehavior: scrollBehavior, scribbleEnabled: scribbleEnabled, enableIMEPersonalizedLearning: enableIMEPersonalizedLearning, contentInsertionConfiguration: contentInsertionConfiguration, contextMenuBuilder: contextMenuBuilderRaw == null ? null : (($flutter_165.BuildContext p0, $flutter_156.EditableTextState p1) { return D4.extractBridgedArg<$flutter_165.Widget>(D4.callInterpreterCallback(visitor!, contextMenuBuilderRaw, [p0, p1]), 'callback', visitor) as $flutter_165.Widget; }) as $flutter_165.Widget Function($flutter_165.BuildContext, $flutter_156.EditableTextState), spellCheckConfiguration: spellCheckConfiguration, magnifierConfiguration: magnifierConfiguration, undoController: undoController, hintLocales: hintLocales, enableInlinePrediction: enableInlinePrediction, stylusHandwritingEnabled: stylusHandwritingEnabled);
         }
         if (named.containsKey('groupId') && named.containsKey('stylusHandwritingEnabled')) {
           final groupId = D4.getRequiredNamedArg<Object>(named, 'groupId', 'EditableText');
           final stylusHandwritingEnabled = D4.getRequiredNamedArg<bool>(named, 'stylusHandwritingEnabled', 'EditableText');
-          return $flutter_156.EditableText(key: key, controller: controller, focusNode: focusNode, readOnly: readOnly, obscuringCharacter: obscuringCharacter, obscureText: obscureText, autocorrect: autocorrect, smartDashesType: smartDashesType, smartQuotesType: smartQuotesType, enableSuggestions: enableSuggestions, style: style, strutStyle: strutStyle, cursorColor: cursorColor, backgroundCursorColor: backgroundCursorColor, textAlign: textAlign, textDirection: textDirection, locale: locale, textScaleFactor: textScaleFactor, textScaler: textScaler, maxLines: maxLines, minLines: minLines, expands: expands, forceLine: forceLine, textHeightBehavior: textHeightBehavior, textWidthBasis: textWidthBasis, autofocus: autofocus, showCursor: showCursor, showSelectionHandles: showSelectionHandles, selectionColor: selectionColor, selectionControls: selectionControls, keyboardType: keyboardType, textInputAction: textInputAction, textCapitalization: textCapitalization, onChanged: onChangedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onEditingComplete: onEditingCompleteRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onEditingCompleteRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onSubmitted: onSubmittedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onSubmittedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onAppPrivateCommand: onAppPrivateCommandRaw == null ? null : (String p0, Map<String, dynamic> p1) async { D4.callInterpreterCallback(visitor!, onAppPrivateCommandRaw, [p0, p1]); await Future.delayed(const Duration(milliseconds: 1)); }, onSelectionChanged: onSelectionChangedRaw == null ? null : ($flutter_117.TextSelection p0, $flutter_119.SelectionChangedCause? p1) async { D4.callInterpreterCallback(visitor!, onSelectionChangedRaw, [p0, p1]); await Future.delayed(const Duration(milliseconds: 1)); }, onSelectionHandleTapped: onSelectionHandleTappedRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onSelectionHandleTappedRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onTapOutside: onTapOutsideRaw == null ? null : ($flutter_18.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onTapOutsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTapUpOutside: onTapUpOutsideRaw == null ? null : ($flutter_18.PointerUpEvent p0) async { D4.callInterpreterCallback(visitor!, onTapUpOutsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, inputFormatters: inputFormatters, mouseCursor: mouseCursor, rendererIgnoresPointer: rendererIgnoresPointer, cursorWidth: cursorWidth, cursorHeight: cursorHeight, cursorRadius: cursorRadius, cursorOpacityAnimates: cursorOpacityAnimates, cursorOffset: cursorOffset, paintCursorAboveText: paintCursorAboveText, selectionHeightStyle: selectionHeightStyle, selectionWidthStyle: selectionWidthStyle, scrollPadding: scrollPadding, keyboardAppearance: keyboardAppearance, dragStartBehavior: dragStartBehavior, enableInteractiveSelection: enableInteractiveSelection, selectAllOnFocus: selectAllOnFocus, scrollController: scrollController, scrollPhysics: scrollPhysics, autocorrectionTextRectColor: autocorrectionTextRectColor, toolbarOptions: toolbarOptions, autofillHints: autofillHints, autofillClient: autofillClient, clipBehavior: clipBehavior, restorationId: restorationId, scrollBehavior: scrollBehavior, scribbleEnabled: scribbleEnabled, enableIMEPersonalizedLearning: enableIMEPersonalizedLearning, contentInsertionConfiguration: contentInsertionConfiguration, contextMenuBuilder: contextMenuBuilderRaw == null ? null : (($flutter_165.BuildContext p0, $flutter_156.EditableTextState p1) { return D4.extractBridgedArg<$flutter_165.Widget>(D4.callInterpreterCallback(visitor!, contextMenuBuilderRaw, [p0, p1]), 'callback', visitor) as $flutter_165.Widget; }) as $flutter_165.Widget Function($flutter_165.BuildContext, $flutter_156.EditableTextState), spellCheckConfiguration: spellCheckConfiguration, magnifierConfiguration: magnifierConfiguration, undoController: undoController, hintLocales: hintLocales, enableInlinePrediction: enableInlinePrediction, groupId: groupId, stylusHandwritingEnabled: stylusHandwritingEnabled);
+          return $flutter_156.EditableText(key: key, controller: controller, focusNode: focusNode, readOnly: readOnly, obscuringCharacter: obscuringCharacter, obscureText: obscureText, autocorrect: autocorrect, smartDashesType: smartDashesType, smartQuotesType: smartQuotesType, enableSuggestions: enableSuggestions, style: style, strutStyle: strutStyle, cursorColor: cursorColor, backgroundCursorColor: backgroundCursorColor, textAlign: textAlign, textDirection: textDirection, locale: locale, textScaleFactor: textScaleFactor, textScaler: textScaler, maxLines: maxLines, minLines: minLines, expands: expands, forceLine: forceLine, textHeightBehavior: textHeightBehavior, textWidthBasis: textWidthBasis, autofocus: autofocus, showCursor: showCursor, showSelectionHandles: showSelectionHandles, selectionColor: selectionColor, selectionControls: selectionControls, keyboardType: keyboardType, textInputAction: textInputAction, textCapitalization: textCapitalization, onChanged: onChangedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onEditingComplete: onEditingCompleteRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onEditingCompleteRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onSubmitted: onSubmittedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onSubmittedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onAppPrivateCommand: onAppPrivateCommandRaw == null ? null : (String p0, Map<String, dynamic> p1) async { D4.callInterpreterCallback(visitor!, onAppPrivateCommandRaw, [p0, p1]); await Future.delayed(const Duration(milliseconds: 1)); }, onSelectionChanged: onSelectionChangedRaw == null ? null : ($flutter_117.TextSelection p0, $flutter_119.SelectionChangedCause? p1) async { D4.callInterpreterCallback(visitor!, onSelectionChangedRaw, [p0, p1]); await Future.delayed(const Duration(milliseconds: 1)); }, onSelectionHandleTapped: onSelectionHandleTappedRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onSelectionHandleTappedRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onTapOutside: onTapOutsideRaw == null ? null : ($flutter_18.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onTapOutsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTapUpOutside: onTapUpOutsideRaw == null ? null : ($flutter_18.PointerUpEvent p0) async { D4.callInterpreterCallback(visitor!, onTapUpOutsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, inputFormatters: inputFormatters, mouseCursor: mouseCursor, rendererIgnoresPointer: rendererIgnoresPointer, cursorWidth: cursorWidth, cursorHeight: cursorHeight, cursorRadius: cursorRadius, cursorOpacityAnimates: cursorOpacityAnimates, cursorOffset: cursorOffset, paintCursorAboveText: paintCursorAboveText, selectionHeightStyle: selectionHeightStyle, selectionWidthStyle: selectionWidthStyle, scrollPadding: scrollPadding, keyboardAppearance: keyboardAppearance, dragStartBehavior: dragStartBehavior, enableInteractiveSelection: enableInteractiveSelection, selectAllOnFocus: selectAllOnFocus, scrollController: scrollController, scrollPhysics: scrollPhysics, autocorrectionTextRectColor: autocorrectionTextRectColor, autofillHints: autofillHints, autofillClient: autofillClient, clipBehavior: clipBehavior, restorationId: restorationId, scrollBehavior: scrollBehavior, scribbleEnabled: scribbleEnabled, enableIMEPersonalizedLearning: enableIMEPersonalizedLearning, contentInsertionConfiguration: contentInsertionConfiguration, contextMenuBuilder: contextMenuBuilderRaw == null ? null : (($flutter_165.BuildContext p0, $flutter_156.EditableTextState p1) { return D4.extractBridgedArg<$flutter_165.Widget>(D4.callInterpreterCallback(visitor!, contextMenuBuilderRaw, [p0, p1]), 'callback', visitor) as $flutter_165.Widget; }) as $flutter_165.Widget Function($flutter_165.BuildContext, $flutter_156.EditableTextState), spellCheckConfiguration: spellCheckConfiguration, magnifierConfiguration: magnifierConfiguration, undoController: undoController, hintLocales: hintLocales, enableInlinePrediction: enableInlinePrediction, groupId: groupId, stylusHandwritingEnabled: stylusHandwritingEnabled);
         }
         throw StateError('Unreachable: all named parameter combinations should be covered');
       },
@@ -29687,7 +29644,7 @@ BridgedClass _createEditableTextBridge() {
         $flutter_156.EditableText.debugDeterministicCursor = D4.extractBridgedArg<bool>(value, 'debugDeterministicCursor'),
     },
     constructorSignatures: {
-      '': 'EditableText({Key? key, required TextEditingController controller, required FocusNode focusNode, bool readOnly = false, String obscuringCharacter = \'•\', bool obscureText = false, bool? autocorrect, SmartDashesType? smartDashesType, SmartQuotesType? smartQuotesType, bool enableSuggestions = true, required TextStyle style, StrutStyle? strutStyle, required Color cursorColor, required Color backgroundCursorColor, TextAlign textAlign = TextAlign.start, TextDirection? textDirection, Locale? locale, double? textScaleFactor, TextScaler? textScaler, int? maxLines = 1, int? minLines, bool expands = false, bool forceLine = true, TextHeightBehavior? textHeightBehavior, TextWidthBasis textWidthBasis = TextWidthBasis.parent, bool autofocus = false, bool? showCursor, bool showSelectionHandles = false, Color? selectionColor, TextSelectionControls? selectionControls, TextInputType? keyboardType, TextInputAction? textInputAction, TextCapitalization textCapitalization = TextCapitalization.none, ValueChanged<String>? onChanged, VoidCallback? onEditingComplete, ValueChanged<String>? onSubmitted, AppPrivateCommandCallback? onAppPrivateCommand, SelectionChangedCallback? onSelectionChanged, VoidCallback? onSelectionHandleTapped, Object groupId = EditableText, TapRegionCallback? onTapOutside, TapRegionUpCallback? onTapUpOutside, List<TextInputFormatter>? inputFormatters, MouseCursor? mouseCursor, bool rendererIgnoresPointer = false, double cursorWidth = 2.0, double? cursorHeight, Radius? cursorRadius, bool cursorOpacityAnimates = false, Offset? cursorOffset, bool paintCursorAboveText = false, BoxHeightStyle? selectionHeightStyle, BoxWidthStyle? selectionWidthStyle, EdgeInsets scrollPadding = const EdgeInsets.all(20.0), Brightness keyboardAppearance = Brightness.light, DragStartBehavior dragStartBehavior = DragStartBehavior.start, bool? enableInteractiveSelection, bool? selectAllOnFocus, ScrollController? scrollController, ScrollPhysics? scrollPhysics, Color? autocorrectionTextRectColor, ToolbarOptions? toolbarOptions, Iterable<String>? autofillHints = const <String>[], AutofillClient? autofillClient, Clip clipBehavior = Clip.hardEdge, String? restorationId, ScrollBehavior? scrollBehavior, bool scribbleEnabled = true, bool stylusHandwritingEnabled = defaultStylusHandwritingEnabled, bool enableIMEPersonalizedLearning = true, ContentInsertionConfiguration? contentInsertionConfiguration, EditableTextContextMenuBuilder? contextMenuBuilder, SpellCheckConfiguration? spellCheckConfiguration, TextMagnifierConfiguration magnifierConfiguration = TextMagnifierConfiguration.disabled, UndoHistoryController? undoController, List<Locale>? hintLocales, bool? enableInlinePrediction})',
+      '': 'EditableText({Key? key, required TextEditingController controller, required FocusNode focusNode, bool readOnly = false, String obscuringCharacter = \'•\', bool obscureText = false, bool? autocorrect, SmartDashesType? smartDashesType, SmartQuotesType? smartQuotesType, bool enableSuggestions = true, required TextStyle style, StrutStyle? strutStyle, required Color cursorColor, required Color backgroundCursorColor, TextAlign textAlign = TextAlign.start, TextDirection? textDirection, Locale? locale, double? textScaleFactor, TextScaler? textScaler, int? maxLines = 1, int? minLines, bool expands = false, bool forceLine = true, TextHeightBehavior? textHeightBehavior, TextWidthBasis textWidthBasis = TextWidthBasis.parent, bool autofocus = false, bool? showCursor, bool showSelectionHandles = false, Color? selectionColor, TextSelectionControls? selectionControls, TextInputType? keyboardType, TextInputAction? textInputAction, TextCapitalization textCapitalization = TextCapitalization.none, ValueChanged<String>? onChanged, VoidCallback? onEditingComplete, ValueChanged<String>? onSubmitted, AppPrivateCommandCallback? onAppPrivateCommand, SelectionChangedCallback? onSelectionChanged, VoidCallback? onSelectionHandleTapped, Object groupId = EditableText, TapRegionCallback? onTapOutside, TapRegionUpCallback? onTapUpOutside, List<TextInputFormatter>? inputFormatters, MouseCursor? mouseCursor, bool rendererIgnoresPointer = false, double cursorWidth = 2.0, double? cursorHeight, Radius? cursorRadius, bool cursorOpacityAnimates = false, Offset? cursorOffset, bool paintCursorAboveText = false, BoxHeightStyle? selectionHeightStyle, BoxWidthStyle? selectionWidthStyle, EdgeInsets scrollPadding = const EdgeInsets.all(20.0), Brightness keyboardAppearance = Brightness.light, DragStartBehavior dragStartBehavior = DragStartBehavior.start, bool? enableInteractiveSelection, bool? selectAllOnFocus, ScrollController? scrollController, ScrollPhysics? scrollPhysics, Color? autocorrectionTextRectColor, Iterable<String>? autofillHints = const <String>[], AutofillClient? autofillClient, Clip clipBehavior = Clip.hardEdge, String? restorationId, ScrollBehavior? scrollBehavior, bool scribbleEnabled = true, bool stylusHandwritingEnabled = defaultStylusHandwritingEnabled, bool enableIMEPersonalizedLearning = true, ContentInsertionConfiguration? contentInsertionConfiguration, EditableTextContextMenuBuilder? contextMenuBuilder, SpellCheckConfiguration? spellCheckConfiguration, TextMagnifierConfiguration magnifierConfiguration = TextMagnifierConfiguration.disabled, UndoHistoryController? undoController, List<Locale>? hintLocales, bool? enableInlinePrediction})',
     },
     methodSignatures: {
       'createElement': 'StatefulElement createElement()',
@@ -29971,11 +29928,6 @@ BridgedClass _createEditableTextStateBridge() {
         final cursorIndex = D4.getRequiredArg<int>(positional, 0, 'cursorIndex', 'findSuggestionSpanAtCursorIndex');
         return t.findSuggestionSpanAtCursorIndex(cursorIndex);
       },
-      'buttonItemsForToolbarOptions': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_156.EditableTextState>(target, 'EditableTextState');
-        final targetPlatform = D4.getOptionalArg<$flutter_13.TargetPlatform?>(positional, 0, 'targetPlatform');
-        return t.buttonItemsForToolbarOptions(targetPlatform);
-      },
       'getGlyphHeights': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_156.EditableTextState>(target, 'EditableTextState');
         return t.getGlyphHeights();
@@ -30178,12 +30130,6 @@ BridgedClass _createEditableTextStateBridge() {
         t.handleStatusBarTap();
         return null;
       },
-      'didPushRoute': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_156.EditableTextState>(target, 'EditableTextState');
-        D4.requireMinArgs(positional, 1, 'didPushRoute');
-        final route = D4.getRequiredArg<String>(positional, 0, 'route', 'didPushRoute');
-        return t.didPushRoute(route);
-      },
       'didPushRouteInformation': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_156.EditableTextState>(target, 'EditableTextState');
         D4.requireMinArgs(positional, 1, 'didPushRouteInformation');
@@ -30273,7 +30219,6 @@ BridgedClass _createEditableTextStateBridge() {
       'searchWebForSelection': 'Future<void> searchWebForSelection(SelectionChangedCause cause)',
       'shareSelection': 'Future<void> shareSelection(SelectionChangedCause cause)',
       'findSuggestionSpanAtCursorIndex': 'SuggestionSpan? findSuggestionSpanAtCursorIndex(int cursorIndex)',
-      'buttonItemsForToolbarOptions': 'List<ContextMenuButtonItem>? buttonItemsForToolbarOptions([TargetPlatform? targetPlatform])',
       'getGlyphHeights': '({double endGlyphHeight, double startGlyphHeight}) getGlyphHeights()',
       'updateEditingValue': 'void updateEditingValue(TextEditingValue value)',
       'performAction': 'void performAction(TextInputAction action)',
@@ -30308,7 +30253,6 @@ BridgedClass _createEditableTextStateBridge() {
       'handleCommitBackGesture': 'void handleCommitBackGesture()',
       'handleCancelBackGesture': 'void handleCancelBackGesture()',
       'handleStatusBarTap': 'void handleStatusBarTap()',
-      'didPushRoute': 'Future<bool> didPushRoute(String route)',
       'didPushRouteInformation': 'Future<bool> didPushRouteInformation(RouteInformation routeInformation)',
       'didChangeTextScaleFactor': 'void didChangeTextScaleFactor()',
       'didChangePlatformBrightness': 'void didChangePlatformBrightness()',
@@ -50787,7 +50731,6 @@ BridgedClass _createFixedExtentScrollPhysicsBridge() {
     getters: {
       'parent': (visitor, target) => D4.validateTarget<$flutter_184.FixedExtentScrollPhysics>(target, 'FixedExtentScrollPhysics').parent,
       'spring': (visitor, target) => D4.validateTarget<$flutter_184.FixedExtentScrollPhysics>(target, 'FixedExtentScrollPhysics').spring,
-      'tolerance': (visitor, target) => D4.validateTarget<$flutter_184.FixedExtentScrollPhysics>(target, 'FixedExtentScrollPhysics').tolerance,
       'minFlingDistance': (visitor, target) => D4.validateTarget<$flutter_184.FixedExtentScrollPhysics>(target, 'FixedExtentScrollPhysics').minFlingDistance,
       'minFlingVelocity': (visitor, target) => D4.validateTarget<$flutter_184.FixedExtentScrollPhysics>(target, 'FixedExtentScrollPhysics').minFlingVelocity,
       'maxFlingVelocity': (visitor, target) => D4.validateTarget<$flutter_184.FixedExtentScrollPhysics>(target, 'FixedExtentScrollPhysics').maxFlingVelocity,
@@ -50887,7 +50830,6 @@ BridgedClass _createFixedExtentScrollPhysicsBridge() {
     getterSignatures: {
       'parent': 'ScrollPhysics? get parent',
       'spring': 'SpringDescription get spring',
-      'tolerance': 'Tolerance get tolerance',
       'minFlingDistance': 'double get minFlingDistance',
       'minFlingVelocity': 'double get minFlingVelocity',
       'maxFlingVelocity': 'double get maxFlingVelocity',
@@ -52183,12 +52125,6 @@ BridgedClass _createLocalizationsResolverBridge() {
         t.handleStatusBarTap();
         return null;
       },
-      'didPushRoute': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_185.LocalizationsResolver>(target, 'LocalizationsResolver');
-        D4.requireMinArgs(positional, 1, 'didPushRoute');
-        final route = D4.getRequiredArg<String>(positional, 0, 'route', 'didPushRoute');
-        return t.didPushRoute(route);
-      },
       'didPushRouteInformation': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_185.LocalizationsResolver>(target, 'LocalizationsResolver');
         D4.requireMinArgs(positional, 1, 'didPushRouteInformation');
@@ -52256,7 +52192,6 @@ BridgedClass _createLocalizationsResolverBridge() {
       'handleCommitBackGesture': 'void handleCommitBackGesture()',
       'handleCancelBackGesture': 'void handleCancelBackGesture()',
       'handleStatusBarTap': 'void handleStatusBarTap()',
-      'didPushRoute': 'Future<bool> didPushRoute(String route)',
       'didPushRouteInformation': 'Future<bool> didPushRouteInformation(RouteInformation routeInformation)',
       'didChangeMetrics': 'void didChangeMetrics()',
       'didChangeTextScaleFactor': 'void didChangeTextScaleFactor()',
@@ -52858,11 +52793,6 @@ BridgedClass _createMediaQueryDataBridge() {
         }
         throw StateError('Unreachable: all named parameter combinations should be covered');
       },
-      'fromWindow': (visitor, positional, named) {
-        D4.requireMinArgs(positional, 1, 'MediaQueryData');
-        final window = D4.getRequiredArg<FlutterView>(positional, 0, 'window', 'MediaQueryData');
-        return $flutter_188.MediaQueryData.fromWindow(window);
-      },
       'fromView': (visitor, positional, named) {
         D4.requireMinArgs(positional, 1, 'MediaQueryData');
         final view = D4.getRequiredArg<FlutterView>(positional, 0, 'view', 'MediaQueryData');
@@ -52984,7 +52914,6 @@ BridgedClass _createMediaQueryDataBridge() {
     },
     constructorSignatures: {
       '': 'const MediaQueryData({Size size = Size.zero, double devicePixelRatio = 1.0, double textScaleFactor = 1.0, TextScaler textScaler = _kUnspecifiedTextScaler, Brightness platformBrightness = Brightness.light, EdgeInsets padding = EdgeInsets.zero, EdgeInsets viewInsets = EdgeInsets.zero, EdgeInsets systemGestureInsets = EdgeInsets.zero, EdgeInsets viewPadding = EdgeInsets.zero, bool alwaysUse24HourFormat = false, bool accessibleNavigation = false, bool invertColors = false, bool highContrast = false, bool onOffSwitchLabels = false, bool disableAnimations = false, bool boldText = false, bool supportsAnnounce = false, NavigationMode navigationMode = NavigationMode.traditional, DeviceGestureSettings gestureSettings = const DeviceGestureSettings(touchSlop: kTouchSlop), List<DisplayFeature> displayFeatures = const <ui.DisplayFeature>[], bool supportsShowingSystemContextMenu = false, double? lineHeightScaleFactorOverride, double? letterSpacingOverride, double? wordSpacingOverride, double? paragraphSpacingOverride, BorderRadius? displayCornerRadii})',
-      'fromWindow': 'factory MediaQueryData.fromWindow(FlutterView window)',
       'fromView': 'MediaQueryData.fromView(FlutterView view, {MediaQueryData? platformData})',
     },
     methodSignatures: {
@@ -53168,11 +53097,6 @@ BridgedClass _createMediaQueryBridge() {
         final paragraphSpacingOverride = D4.getRequiredNamedArg<double?>(named, 'paragraphSpacingOverride', 'applyTextStyleOverrides');
         final child = D4.getRequiredNamedArg<$flutter_165.Widget>(named, 'child', 'applyTextStyleOverrides');
         return $flutter_188.MediaQuery.applyTextStyleOverrides(key: key, lineHeightScaleFactorOverride: lineHeightScaleFactorOverride, letterSpacingOverride: letterSpacingOverride, wordSpacingOverride: wordSpacingOverride, paragraphSpacingOverride: paragraphSpacingOverride, child: child);
-      },
-      'fromWindow': (visitor, positional, named, typeArgs) {
-        final key = D4.getOptionalNamedArg<$flutter_12.Key?>(named, 'key');
-        final child = D4.getRequiredNamedArg<$flutter_165.Widget>(named, 'child', 'fromWindow');
-        return $flutter_188.MediaQuery.fromWindow(key: key, child: child);
       },
       'fromView': (visitor, positional, named, typeArgs) {
         final key = D4.getOptionalNamedArg<$flutter_12.Key?>(named, 'key');
@@ -53500,7 +53424,6 @@ BridgedClass _createMediaQueryBridge() {
     },
     staticMethodSignatures: {
       'applyTextStyleOverrides': 'Widget applyTextStyleOverrides({Key? key, required double? lineHeightScaleFactorOverride, required double? letterSpacingOverride, required double? wordSpacingOverride, required double? paragraphSpacingOverride, required Widget child})',
-      'fromWindow': 'Widget fromWindow({Key? key, required Widget child})',
       'fromView': 'Widget fromView({Key? key, required FlutterView view, required Widget child})',
       'withNoTextScaling': 'Widget withNoTextScaling({Key? key, required Widget child})',
       'withClampedTextScaling': 'Widget withClampedTextScaling({Key? key, double minScaleFactor = 0.0, double maxScaleFactor = double.infinity, required Widget child})',
@@ -61586,7 +61509,6 @@ BridgedClass _createPageScrollPhysicsBridge() {
     getters: {
       'parent': (visitor, target) => D4.validateTarget<$flutter_201.PageScrollPhysics>(target, 'PageScrollPhysics').parent,
       'spring': (visitor, target) => D4.validateTarget<$flutter_201.PageScrollPhysics>(target, 'PageScrollPhysics').spring,
-      'tolerance': (visitor, target) => D4.validateTarget<$flutter_201.PageScrollPhysics>(target, 'PageScrollPhysics').tolerance,
       'minFlingDistance': (visitor, target) => D4.validateTarget<$flutter_201.PageScrollPhysics>(target, 'PageScrollPhysics').minFlingDistance,
       'minFlingVelocity': (visitor, target) => D4.validateTarget<$flutter_201.PageScrollPhysics>(target, 'PageScrollPhysics').minFlingVelocity,
       'maxFlingVelocity': (visitor, target) => D4.validateTarget<$flutter_201.PageScrollPhysics>(target, 'PageScrollPhysics').maxFlingVelocity,
@@ -61686,7 +61608,6 @@ BridgedClass _createPageScrollPhysicsBridge() {
     getterSignatures: {
       'parent': 'ScrollPhysics? get parent',
       'spring': 'SpringDescription get spring',
-      'tolerance': 'Tolerance get tolerance',
       'minFlingDistance': 'double get minFlingDistance',
       'minFlingVelocity': 'double get minFlingVelocity',
       'maxFlingVelocity': 'double get maxFlingVelocity',
@@ -69915,23 +69836,20 @@ BridgedClass _createRouteInformationBridge() {
     isAssignable: (v) => v is $flutter_219.RouteInformation,
     constructors: {
       '': (visitor, positional, named) {
-        final location = D4.getOptionalNamedArg<String?>(named, 'location');
         final uri = D4.getOptionalNamedArg<Uri?>(named, 'uri');
         final state = D4.getOptionalNamedArg<Object?>(named, 'state');
-        return $flutter_219.RouteInformation(location: location, uri: uri, state: state);
+        return $flutter_219.RouteInformation(uri: uri, state: state);
       },
     },
     getters: {
       'state': (visitor, target) => D4.validateTarget<$flutter_219.RouteInformation>(target, 'RouteInformation').state,
-      'location': (visitor, target) => D4.validateTarget<$flutter_219.RouteInformation>(target, 'RouteInformation').location,
       'uri': (visitor, target) => D4.validateTarget<$flutter_219.RouteInformation>(target, 'RouteInformation').uri,
     },
     constructorSignatures: {
-      '': 'const RouteInformation({String? location, Uri? uri, Object? state})',
+      '': 'const RouteInformation({Uri? uri, Object? state})',
     },
     getterSignatures: {
       'state': 'Object? get state',
-      'location': 'String get location',
       'uri': 'Uri get uri',
     },
   );
@@ -70313,12 +70231,6 @@ BridgedClass _createRootBackButtonDispatcherBridge() {
         t.handleStatusBarTap();
         return null;
       },
-      'didPushRoute': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_219.RootBackButtonDispatcher>(target, 'RootBackButtonDispatcher');
-        D4.requireMinArgs(positional, 1, 'didPushRoute');
-        final route = D4.getRequiredArg<String>(positional, 0, 'route', 'didPushRoute');
-        return t.didPushRoute(route);
-      },
       'didPushRouteInformation': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_219.RootBackButtonDispatcher>(target, 'RootBackButtonDispatcher');
         D4.requireMinArgs(positional, 1, 'didPushRouteInformation');
@@ -70396,7 +70308,6 @@ BridgedClass _createRootBackButtonDispatcherBridge() {
       'handleCommitBackGesture': 'void handleCommitBackGesture()',
       'handleCancelBackGesture': 'void handleCancelBackGesture()',
       'handleStatusBarTap': 'void handleStatusBarTap()',
-      'didPushRoute': 'Future<bool> didPushRoute(String route)',
       'didPushRouteInformation': 'Future<bool> didPushRouteInformation(RouteInformation routeInformation)',
       'didChangeMetrics': 'void didChangeMetrics()',
       'didChangeTextScaleFactor': 'void didChangeTextScaleFactor()',
@@ -70890,12 +70801,6 @@ BridgedClass _createPlatformRouteInformationProviderBridge() {
         t.handleStatusBarTap();
         return null;
       },
-      'didPushRoute': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_219.PlatformRouteInformationProvider>(target, 'PlatformRouteInformationProvider');
-        D4.requireMinArgs(positional, 1, 'didPushRoute');
-        final route = D4.getRequiredArg<String>(positional, 0, 'route', 'didPushRoute');
-        return t.didPushRoute(route);
-      },
       'didChangeMetrics': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_219.PlatformRouteInformationProvider>(target, 'PlatformRouteInformationProvider');
         t.didChangeMetrics();
@@ -70970,7 +70875,6 @@ BridgedClass _createPlatformRouteInformationProviderBridge() {
       'handleCommitBackGesture': 'void handleCommitBackGesture()',
       'handleCancelBackGesture': 'void handleCancelBackGesture()',
       'handleStatusBarTap': 'void handleStatusBarTap()',
-      'didPushRoute': 'Future<bool> didPushRoute(String route)',
       'didChangeMetrics': 'void didChangeMetrics()',
       'didChangeTextScaleFactor': 'void didChangeTextScaleFactor()',
       'didChangePlatformBrightness': 'void didChangePlatformBrightness()',
@@ -74360,16 +74264,6 @@ BridgedClass _createScrollAwareImageProviderBridge() {
         final configuration = D4.getRequiredArg<$flutter_44.ImageConfiguration>(positional, 0, 'configuration', 'obtainKey');
         return t.obtainKey(configuration);
       },
-      'loadBuffer': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_223.ScrollAwareImageProvider>(target, 'ScrollAwareImageProvider');
-        D4.requireMinArgs(positional, 2, 'loadBuffer');
-        final key = D4.getRequiredArg<Object>(positional, 0, 'key', 'loadBuffer');
-        if (positional.length <= 1) {
-          throw ArgumentError('loadBuffer: Missing required argument "decode" at position 1');
-        }
-        final decodeRaw = positional[1];
-        return t.loadBuffer(key, (ImmutableBuffer p0, {bool allowUpscaling = false, int? cacheHeight, int? cacheWidth}) { return Future.value(D4.callInterpreterCallback(visitor!, decodeRaw, [p0], {'allowUpscaling': allowUpscaling, 'cacheHeight': cacheHeight, 'cacheWidth': cacheWidth})).then((v) => v as Codec); });
-      },
       'loadImage': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_223.ScrollAwareImageProvider>(target, 'ScrollAwareImageProvider');
         D4.requireMinArgs(positional, 2, 'loadImage');
@@ -74383,6 +74277,16 @@ BridgedClass _createScrollAwareImageProviderBridge() {
       'toString': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_223.ScrollAwareImageProvider>(target, 'ScrollAwareImageProvider');
         return t.toString();
+      },
+      'loadBuffer': (visitor, target, positional, named, typeArgs) {
+        final t = D4.validateTarget<$flutter_223.ScrollAwareImageProvider>(target, 'ScrollAwareImageProvider');
+        D4.requireMinArgs(positional, 2, 'loadBuffer');
+        final key = D4.getRequiredArg<Object>(positional, 0, 'key', 'loadBuffer');
+        if (positional.length <= 1) {
+          throw ArgumentError('loadBuffer: Missing required argument "decode" at position 1');
+        }
+        final decodeRaw = positional[1];
+        return t.loadBuffer(key, (ImmutableBuffer p0, {bool allowUpscaling = false, int? cacheHeight, int? cacheWidth}) { return Future.value(D4.callInterpreterCallback(visitor!, decodeRaw, [p0], {'allowUpscaling': allowUpscaling, 'cacheHeight': cacheHeight, 'cacheWidth': cacheWidth})).then((v) => v as Codec); });
       },
       '==': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_223.ScrollAwareImageProvider>(target, 'ScrollAwareImageProvider');
@@ -74402,9 +74306,9 @@ BridgedClass _createScrollAwareImageProviderBridge() {
       'resolveStreamForKey': 'void resolveStreamForKey(ImageConfiguration configuration, ImageStream stream, T key, ImageErrorListener handleError)',
       'evict': 'Future<bool> evict({ImageCache? cache, ImageConfiguration configuration = ImageConfiguration.empty})',
       'obtainKey': 'Future<T> obtainKey(ImageConfiguration configuration)',
-      'loadBuffer': 'ImageStreamCompleter loadBuffer(T key, DecoderBufferCallback decode)',
       'loadImage': 'ImageStreamCompleter loadImage(T key, ImageDecoderCallback decode)',
       'toString': 'String toString()',
+      'loadBuffer': 'ImageStreamCompleter loadBuffer(T key, DecoderBufferCallback decode)',
     },
     getterSignatures: {
       'context': 'DisposableBuildContext<State<StatefulWidget>> get context',
@@ -76911,7 +76815,6 @@ BridgedClass _createScrollPhysicsBridge() {
     getters: {
       'parent': (visitor, target) => D4.validateTarget<$flutter_231.ScrollPhysics>(target, 'ScrollPhysics').parent,
       'spring': (visitor, target) => D4.validateTarget<$flutter_231.ScrollPhysics>(target, 'ScrollPhysics').spring,
-      'tolerance': (visitor, target) => D4.validateTarget<$flutter_231.ScrollPhysics>(target, 'ScrollPhysics').tolerance,
       'minFlingDistance': (visitor, target) => D4.validateTarget<$flutter_231.ScrollPhysics>(target, 'ScrollPhysics').minFlingDistance,
       'minFlingVelocity': (visitor, target) => D4.validateTarget<$flutter_231.ScrollPhysics>(target, 'ScrollPhysics').minFlingVelocity,
       'maxFlingVelocity': (visitor, target) => D4.validateTarget<$flutter_231.ScrollPhysics>(target, 'ScrollPhysics').maxFlingVelocity,
@@ -77011,7 +76914,6 @@ BridgedClass _createScrollPhysicsBridge() {
     getterSignatures: {
       'parent': 'ScrollPhysics? get parent',
       'spring': 'SpringDescription get spring',
-      'tolerance': 'Tolerance get tolerance',
       'minFlingDistance': 'double get minFlingDistance',
       'minFlingVelocity': 'double get minFlingVelocity',
       'maxFlingVelocity': 'double get maxFlingVelocity',
@@ -77041,7 +76943,6 @@ BridgedClass _createRangeMaintainingScrollPhysicsBridge() {
     getters: {
       'parent': (visitor, target) => D4.validateTarget<$flutter_231.RangeMaintainingScrollPhysics>(target, 'RangeMaintainingScrollPhysics').parent,
       'spring': (visitor, target) => D4.validateTarget<$flutter_231.RangeMaintainingScrollPhysics>(target, 'RangeMaintainingScrollPhysics').spring,
-      'tolerance': (visitor, target) => D4.validateTarget<$flutter_231.RangeMaintainingScrollPhysics>(target, 'RangeMaintainingScrollPhysics').tolerance,
       'minFlingDistance': (visitor, target) => D4.validateTarget<$flutter_231.RangeMaintainingScrollPhysics>(target, 'RangeMaintainingScrollPhysics').minFlingDistance,
       'minFlingVelocity': (visitor, target) => D4.validateTarget<$flutter_231.RangeMaintainingScrollPhysics>(target, 'RangeMaintainingScrollPhysics').minFlingVelocity,
       'maxFlingVelocity': (visitor, target) => D4.validateTarget<$flutter_231.RangeMaintainingScrollPhysics>(target, 'RangeMaintainingScrollPhysics').maxFlingVelocity,
@@ -77141,7 +77042,6 @@ BridgedClass _createRangeMaintainingScrollPhysicsBridge() {
     getterSignatures: {
       'parent': 'ScrollPhysics? get parent',
       'spring': 'SpringDescription get spring',
-      'tolerance': 'Tolerance get tolerance',
       'minFlingDistance': 'double get minFlingDistance',
       'minFlingVelocity': 'double get minFlingVelocity',
       'maxFlingVelocity': 'double get maxFlingVelocity',
@@ -77172,7 +77072,6 @@ BridgedClass _createBouncingScrollPhysicsBridge() {
     getters: {
       'parent': (visitor, target) => D4.validateTarget<$flutter_231.BouncingScrollPhysics>(target, 'BouncingScrollPhysics').parent,
       'spring': (visitor, target) => D4.validateTarget<$flutter_231.BouncingScrollPhysics>(target, 'BouncingScrollPhysics').spring,
-      'tolerance': (visitor, target) => D4.validateTarget<$flutter_231.BouncingScrollPhysics>(target, 'BouncingScrollPhysics').tolerance,
       'minFlingDistance': (visitor, target) => D4.validateTarget<$flutter_231.BouncingScrollPhysics>(target, 'BouncingScrollPhysics').minFlingDistance,
       'minFlingVelocity': (visitor, target) => D4.validateTarget<$flutter_231.BouncingScrollPhysics>(target, 'BouncingScrollPhysics').minFlingVelocity,
       'maxFlingVelocity': (visitor, target) => D4.validateTarget<$flutter_231.BouncingScrollPhysics>(target, 'BouncingScrollPhysics').maxFlingVelocity,
@@ -77280,7 +77179,6 @@ BridgedClass _createBouncingScrollPhysicsBridge() {
     getterSignatures: {
       'parent': 'ScrollPhysics? get parent',
       'spring': 'SpringDescription get spring',
-      'tolerance': 'Tolerance get tolerance',
       'minFlingDistance': 'double get minFlingDistance',
       'minFlingVelocity': 'double get minFlingVelocity',
       'maxFlingVelocity': 'double get maxFlingVelocity',
@@ -77311,7 +77209,6 @@ BridgedClass _createClampingScrollPhysicsBridge() {
     getters: {
       'parent': (visitor, target) => D4.validateTarget<$flutter_231.ClampingScrollPhysics>(target, 'ClampingScrollPhysics').parent,
       'spring': (visitor, target) => D4.validateTarget<$flutter_231.ClampingScrollPhysics>(target, 'ClampingScrollPhysics').spring,
-      'tolerance': (visitor, target) => D4.validateTarget<$flutter_231.ClampingScrollPhysics>(target, 'ClampingScrollPhysics').tolerance,
       'minFlingDistance': (visitor, target) => D4.validateTarget<$flutter_231.ClampingScrollPhysics>(target, 'ClampingScrollPhysics').minFlingDistance,
       'minFlingVelocity': (visitor, target) => D4.validateTarget<$flutter_231.ClampingScrollPhysics>(target, 'ClampingScrollPhysics').minFlingVelocity,
       'maxFlingVelocity': (visitor, target) => D4.validateTarget<$flutter_231.ClampingScrollPhysics>(target, 'ClampingScrollPhysics').maxFlingVelocity,
@@ -77411,7 +77308,6 @@ BridgedClass _createClampingScrollPhysicsBridge() {
     getterSignatures: {
       'parent': 'ScrollPhysics? get parent',
       'spring': 'SpringDescription get spring',
-      'tolerance': 'Tolerance get tolerance',
       'minFlingDistance': 'double get minFlingDistance',
       'minFlingVelocity': 'double get minFlingVelocity',
       'maxFlingVelocity': 'double get maxFlingVelocity',
@@ -77441,7 +77337,6 @@ BridgedClass _createAlwaysScrollableScrollPhysicsBridge() {
     getters: {
       'parent': (visitor, target) => D4.validateTarget<$flutter_231.AlwaysScrollableScrollPhysics>(target, 'AlwaysScrollableScrollPhysics').parent,
       'spring': (visitor, target) => D4.validateTarget<$flutter_231.AlwaysScrollableScrollPhysics>(target, 'AlwaysScrollableScrollPhysics').spring,
-      'tolerance': (visitor, target) => D4.validateTarget<$flutter_231.AlwaysScrollableScrollPhysics>(target, 'AlwaysScrollableScrollPhysics').tolerance,
       'minFlingDistance': (visitor, target) => D4.validateTarget<$flutter_231.AlwaysScrollableScrollPhysics>(target, 'AlwaysScrollableScrollPhysics').minFlingDistance,
       'minFlingVelocity': (visitor, target) => D4.validateTarget<$flutter_231.AlwaysScrollableScrollPhysics>(target, 'AlwaysScrollableScrollPhysics').minFlingVelocity,
       'maxFlingVelocity': (visitor, target) => D4.validateTarget<$flutter_231.AlwaysScrollableScrollPhysics>(target, 'AlwaysScrollableScrollPhysics').maxFlingVelocity,
@@ -77541,7 +77436,6 @@ BridgedClass _createAlwaysScrollableScrollPhysicsBridge() {
     getterSignatures: {
       'parent': 'ScrollPhysics? get parent',
       'spring': 'SpringDescription get spring',
-      'tolerance': 'Tolerance get tolerance',
       'minFlingDistance': 'double get minFlingDistance',
       'minFlingVelocity': 'double get minFlingVelocity',
       'maxFlingVelocity': 'double get maxFlingVelocity',
@@ -77571,7 +77465,6 @@ BridgedClass _createNeverScrollableScrollPhysicsBridge() {
     getters: {
       'parent': (visitor, target) => D4.validateTarget<$flutter_231.NeverScrollableScrollPhysics>(target, 'NeverScrollableScrollPhysics').parent,
       'spring': (visitor, target) => D4.validateTarget<$flutter_231.NeverScrollableScrollPhysics>(target, 'NeverScrollableScrollPhysics').spring,
-      'tolerance': (visitor, target) => D4.validateTarget<$flutter_231.NeverScrollableScrollPhysics>(target, 'NeverScrollableScrollPhysics').tolerance,
       'minFlingDistance': (visitor, target) => D4.validateTarget<$flutter_231.NeverScrollableScrollPhysics>(target, 'NeverScrollableScrollPhysics').minFlingDistance,
       'minFlingVelocity': (visitor, target) => D4.validateTarget<$flutter_231.NeverScrollableScrollPhysics>(target, 'NeverScrollableScrollPhysics').minFlingVelocity,
       'maxFlingVelocity': (visitor, target) => D4.validateTarget<$flutter_231.NeverScrollableScrollPhysics>(target, 'NeverScrollableScrollPhysics').maxFlingVelocity,
@@ -77671,7 +77564,6 @@ BridgedClass _createNeverScrollableScrollPhysicsBridge() {
     getterSignatures: {
       'parent': 'ScrollPhysics? get parent',
       'spring': 'SpringDescription get spring',
-      'tolerance': 'Tolerance get tolerance',
       'minFlingDistance': 'double get minFlingDistance',
       'minFlingVelocity': 'double get minFlingVelocity',
       'maxFlingVelocity': 'double get maxFlingVelocity',
@@ -80497,9 +80389,8 @@ BridgedClass _createScrollableDetailsBridge() {
         final direction = D4.getRequiredNamedArg<$flutter_33.AxisDirection>(named, 'direction', 'ScrollableDetails');
         final controller = D4.getOptionalNamedArg<$flutter_226.ScrollController?>(named, 'controller');
         final physics = D4.getOptionalNamedArg<$flutter_231.ScrollPhysics?>(named, 'physics');
-        final clipBehavior = D4.getOptionalNamedArg<Clip?>(named, 'clipBehavior');
         final decorationClipBehavior = D4.getOptionalNamedArg<Clip?>(named, 'decorationClipBehavior');
-        return $flutter_237.ScrollableDetails(direction: direction, controller: controller, physics: physics, clipBehavior: clipBehavior, decorationClipBehavior: decorationClipBehavior);
+        return $flutter_237.ScrollableDetails(direction: direction, controller: controller, physics: physics, decorationClipBehavior: decorationClipBehavior);
       },
       'vertical': (visitor, positional, named) {
         final reverse = D4.getNamedArgWithDefault<bool>(named, 'reverse', false);
@@ -80521,7 +80412,6 @@ BridgedClass _createScrollableDetailsBridge() {
       'controller': (visitor, target) => (D4.validateTarget<$flutter_237.ScrollableDetails>(target, 'ScrollableDetails') as dynamic).controller,
       'physics': (visitor, target) => D4.validateTarget<$flutter_237.ScrollableDetails>(target, 'ScrollableDetails').physics,
       'decorationClipBehavior': (visitor, target) => D4.validateTarget<$flutter_237.ScrollableDetails>(target, 'ScrollableDetails').decorationClipBehavior,
-      'clipBehavior': (visitor, target) => D4.validateTarget<$flutter_237.ScrollableDetails>(target, 'ScrollableDetails').clipBehavior,
       'hashCode': (visitor, target) => D4.validateTarget<$flutter_237.ScrollableDetails>(target, 'ScrollableDetails').hashCode,
     },
     methods: {
@@ -80546,7 +80436,7 @@ BridgedClass _createScrollableDetailsBridge() {
       },
     },
     constructorSignatures: {
-      '': 'const ScrollableDetails({required AxisDirection direction, ScrollController? controller, ScrollPhysics? physics, Clip? clipBehavior, Clip? decorationClipBehavior})',
+      '': 'const ScrollableDetails({required AxisDirection direction, ScrollController? controller, ScrollPhysics? physics, Clip? decorationClipBehavior})',
       'vertical': 'const ScrollableDetails.vertical({bool reverse = false, ScrollController? controller, ScrollPhysics? physics, Clip? decorationClipBehavior})',
       'horizontal': 'const ScrollableDetails.horizontal({bool reverse = false, ScrollController? controller, ScrollPhysics? physics, Clip? decorationClipBehavior})',
     },
@@ -80559,7 +80449,6 @@ BridgedClass _createScrollableDetailsBridge() {
       'controller': 'ScrollController? get controller',
       'physics': 'ScrollPhysics? get physics',
       'decorationClipBehavior': 'Clip? get decorationClipBehavior',
-      'clipBehavior': 'Clip? get clipBehavior',
       'hashCode': 'int get hashCode',
     },
   );
@@ -81746,25 +81635,21 @@ BridgedClass _createSelectableRegionStateBridge() {
       'widget': (visitor, target) => D4.validateTarget<$flutter_239.SelectableRegionState>(target, 'SelectableRegionState').widget,
       'context': (visitor, target) => D4.validateTarget<$flutter_239.SelectableRegionState>(target, 'SelectableRegionState').context,
       'mounted': (visitor, target) => D4.validateTarget<$flutter_239.SelectableRegionState>(target, 'SelectableRegionState').mounted,
-      'textEditingValue': (visitor, target) => D4.validateTarget<$flutter_239.SelectableRegionState>(target, 'SelectableRegionState').textEditingValue,
       'selectionOverlay': (visitor, target) => D4.validateTarget<$flutter_239.SelectableRegionState>(target, 'SelectableRegionState').selectionOverlay,
       'contextMenuAnchors': (visitor, target) => D4.validateTarget<$flutter_239.SelectableRegionState>(target, 'SelectableRegionState').contextMenuAnchors,
       'contextMenuButtonItems': (visitor, target) => D4.validateTarget<$flutter_239.SelectableRegionState>(target, 'SelectableRegionState').contextMenuButtonItems,
       'startGlyphHeight': (visitor, target) => D4.validateTarget<$flutter_239.SelectableRegionState>(target, 'SelectableRegionState').startGlyphHeight,
       'endGlyphHeight': (visitor, target) => D4.validateTarget<$flutter_239.SelectableRegionState>(target, 'SelectableRegionState').endGlyphHeight,
       'selectionEndpoints': (visitor, target) => D4.validateTarget<$flutter_239.SelectableRegionState>(target, 'SelectableRegionState').selectionEndpoints,
+      'textEditingValue': (visitor, target) => D4.validateTarget<$flutter_239.SelectableRegionState>(target, 'SelectableRegionState').textEditingValue,
       'cutEnabled': (visitor, target) => D4.validateTarget<$flutter_239.SelectableRegionState>(target, 'SelectableRegionState').cutEnabled,
-      'pasteEnabled': (visitor, target) => D4.validateTarget<$flutter_239.SelectableRegionState>(target, 'SelectableRegionState').pasteEnabled,
       'copyEnabled': (visitor, target) => D4.validateTarget<$flutter_239.SelectableRegionState>(target, 'SelectableRegionState').copyEnabled,
+      'pasteEnabled': (visitor, target) => D4.validateTarget<$flutter_239.SelectableRegionState>(target, 'SelectableRegionState').pasteEnabled,
       'selectAllEnabled': (visitor, target) => D4.validateTarget<$flutter_239.SelectableRegionState>(target, 'SelectableRegionState').selectAllEnabled,
       'lookUpEnabled': (visitor, target) => D4.validateTarget<$flutter_239.SelectableRegionState>(target, 'SelectableRegionState').lookUpEnabled,
       'searchWebEnabled': (visitor, target) => D4.validateTarget<$flutter_239.SelectableRegionState>(target, 'SelectableRegionState').searchWebEnabled,
       'shareEnabled': (visitor, target) => D4.validateTarget<$flutter_239.SelectableRegionState>(target, 'SelectableRegionState').shareEnabled,
       'liveTextInputEnabled': (visitor, target) => D4.validateTarget<$flutter_239.SelectableRegionState>(target, 'SelectableRegionState').liveTextInputEnabled,
-    },
-    setters: {
-      'textEditingValue': (visitor, target, value) => 
-        D4.validateTarget<$flutter_239.SelectableRegionState>(target, 'SelectableRegionState').textEditingValue = D4.extractBridgedArg<$flutter_119.TextEditingValue>(value, 'textEditingValue'),
     },
     methods: {
       'initState': (visitor, target, positional, named, typeArgs) {
@@ -81859,11 +81744,26 @@ BridgedClass _createSelectableRegionStateBridge() {
         t.selectAll(cause);
         return null;
       },
-      'copySelection': (visitor, target, positional, named, typeArgs) {
+      'add': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_239.SelectableRegionState>(target, 'SelectableRegionState');
-        D4.requireMinArgs(positional, 1, 'copySelection');
-        final cause = D4.getRequiredArg<$flutter_119.SelectionChangedCause>(positional, 0, 'cause', 'copySelection');
-        t.copySelection(cause);
+        D4.requireMinArgs(positional, 1, 'add');
+        final selectable = D4.getRequiredArg<$flutter_75.Selectable>(positional, 0, 'selectable', 'add');
+        t.add(selectable);
+        return null;
+      },
+      'remove': (visitor, target, positional, named, typeArgs) {
+        final t = D4.validateTarget<$flutter_239.SelectableRegionState>(target, 'SelectableRegionState');
+        D4.requireMinArgs(positional, 1, 'remove');
+        final selectable = D4.getRequiredArg<$flutter_75.Selectable>(positional, 0, 'selectable', 'remove');
+        t.remove(selectable);
+        return null;
+      },
+      'userUpdateTextEditingValue': (visitor, target, positional, named, typeArgs) {
+        final t = D4.validateTarget<$flutter_239.SelectableRegionState>(target, 'SelectableRegionState');
+        D4.requireMinArgs(positional, 2, 'userUpdateTextEditingValue');
+        final value = D4.getRequiredArg<$flutter_119.TextEditingValue>(positional, 0, 'value', 'userUpdateTextEditingValue');
+        final cause = D4.getRequiredArg<$flutter_119.SelectionChangedCause>(positional, 1, 'cause', 'userUpdateTextEditingValue');
+        t.userUpdateTextEditingValue(value, cause);
         return null;
       },
       'bringIntoView': (visitor, target, positional, named, typeArgs) {
@@ -81880,32 +81780,17 @@ BridgedClass _createSelectableRegionStateBridge() {
         t.cutSelection(cause);
         return null;
       },
-      'userUpdateTextEditingValue': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_239.SelectableRegionState>(target, 'SelectableRegionState');
-        D4.requireMinArgs(positional, 2, 'userUpdateTextEditingValue');
-        final value = D4.getRequiredArg<$flutter_119.TextEditingValue>(positional, 0, 'value', 'userUpdateTextEditingValue');
-        final cause = D4.getRequiredArg<$flutter_119.SelectionChangedCause>(positional, 1, 'cause', 'userUpdateTextEditingValue');
-        t.userUpdateTextEditingValue(value, cause);
-        return null;
-      },
       'pasteText': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_239.SelectableRegionState>(target, 'SelectableRegionState');
         D4.requireMinArgs(positional, 1, 'pasteText');
         final cause = D4.getRequiredArg<$flutter_119.SelectionChangedCause>(positional, 0, 'cause', 'pasteText');
         return t.pasteText(cause);
       },
-      'add': (visitor, target, positional, named, typeArgs) {
+      'copySelection': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_239.SelectableRegionState>(target, 'SelectableRegionState');
-        D4.requireMinArgs(positional, 1, 'add');
-        final selectable = D4.getRequiredArg<$flutter_75.Selectable>(positional, 0, 'selectable', 'add');
-        t.add(selectable);
-        return null;
-      },
-      'remove': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_239.SelectableRegionState>(target, 'SelectableRegionState');
-        D4.requireMinArgs(positional, 1, 'remove');
-        final selectable = D4.getRequiredArg<$flutter_75.Selectable>(positional, 0, 'selectable', 'remove');
-        t.remove(selectable);
+        D4.requireMinArgs(positional, 1, 'copySelection');
+        final cause = D4.getRequiredArg<$flutter_119.SelectionChangedCause>(positional, 0, 'cause', 'copySelection');
+        t.copySelection(cause);
         return null;
       },
     },
@@ -81929,36 +81814,33 @@ BridgedClass _createSelectableRegionStateBridge() {
       'clearSelection': 'void clearSelection()',
       'hideToolbar': 'void hideToolbar([bool hideHandles = true])',
       'selectAll': 'void selectAll([SelectionChangedCause? cause])',
-      'copySelection': 'void copySelection(SelectionChangedCause cause)',
-      'bringIntoView': 'void bringIntoView(TextPosition position)',
-      'cutSelection': 'void cutSelection(SelectionChangedCause cause)',
-      'userUpdateTextEditingValue': 'void userUpdateTextEditingValue(TextEditingValue value, SelectionChangedCause cause)',
-      'pasteText': 'Future<void> pasteText(SelectionChangedCause cause)',
       'add': 'void add(Selectable selectable)',
       'remove': 'void remove(Selectable selectable)',
+      'userUpdateTextEditingValue': 'void userUpdateTextEditingValue(TextEditingValue value, SelectionChangedCause cause)',
+      'bringIntoView': 'void bringIntoView(TextPosition position)',
+      'cutSelection': 'void cutSelection(SelectionChangedCause cause)',
+      'pasteText': 'Future<void> pasteText(SelectionChangedCause cause)',
+      'copySelection': 'void copySelection(SelectionChangedCause cause)',
     },
     getterSignatures: {
       'widget': 'SelectableRegion get widget',
       'context': 'BuildContext get context',
       'mounted': 'bool get mounted',
-      'textEditingValue': 'TextEditingValue get textEditingValue',
       'selectionOverlay': 'SelectionOverlay? get selectionOverlay',
       'contextMenuAnchors': 'TextSelectionToolbarAnchors get contextMenuAnchors',
       'contextMenuButtonItems': 'List<ContextMenuButtonItem> get contextMenuButtonItems',
       'startGlyphHeight': 'double get startGlyphHeight',
       'endGlyphHeight': 'double get endGlyphHeight',
       'selectionEndpoints': 'List<TextSelectionPoint> get selectionEndpoints',
+      'textEditingValue': 'TextEditingValue get textEditingValue',
       'cutEnabled': 'bool get cutEnabled',
-      'pasteEnabled': 'bool get pasteEnabled',
       'copyEnabled': 'bool get copyEnabled',
+      'pasteEnabled': 'bool get pasteEnabled',
       'selectAllEnabled': 'bool get selectAllEnabled',
       'lookUpEnabled': 'bool get lookUpEnabled',
       'searchWebEnabled': 'bool get searchWebEnabled',
       'shareEnabled': 'bool get shareEnabled',
       'liveTextInputEnabled': 'bool get liveTextInputEnabled',
-    },
-    setterSignatures: {
-      'textEditingValue': 'set textEditingValue(dynamic value)',
     },
   );
 }
@@ -86503,9 +86385,8 @@ BridgedClass _createSliverIgnorePointerBridge() {
       '': (visitor, positional, named) {
         final key = D4.getOptionalNamedArg<$flutter_12.Key?>(named, 'key');
         final ignoring = D4.getNamedArgWithDefault<bool>(named, 'ignoring', true);
-        final ignoringSemantics = D4.getOptionalNamedArg<bool?>(named, 'ignoringSemantics');
         final sliver = D4.getOptionalNamedArg<$flutter_165.Widget?>(named, 'sliver');
-        return $flutter_248.SliverIgnorePointer(key: key, ignoring: ignoring, ignoringSemantics: ignoringSemantics, sliver: sliver);
+        return $flutter_248.SliverIgnorePointer(key: key, ignoring: ignoring, sliver: sliver);
       },
     },
     getters: {
@@ -86513,7 +86394,6 @@ BridgedClass _createSliverIgnorePointerBridge() {
       'hashCode': (visitor, target) => D4.validateTarget<$flutter_248.SliverIgnorePointer>(target, 'SliverIgnorePointer').hashCode,
       'child': (visitor, target) => D4.validateTarget<$flutter_248.SliverIgnorePointer>(target, 'SliverIgnorePointer').child,
       'ignoring': (visitor, target) => D4.validateTarget<$flutter_248.SliverIgnorePointer>(target, 'SliverIgnorePointer').ignoring,
-      'ignoringSemantics': (visitor, target) => D4.validateTarget<$flutter_248.SliverIgnorePointer>(target, 'SliverIgnorePointer').ignoringSemantics,
     },
     methods: {
       'createElement': (visitor, target, positional, named, typeArgs) {
@@ -86590,7 +86470,7 @@ BridgedClass _createSliverIgnorePointerBridge() {
       },
     },
     constructorSignatures: {
-      '': 'const SliverIgnorePointer({Key? key, bool ignoring = true, bool? ignoringSemantics, Widget? sliver})',
+      '': 'const SliverIgnorePointer({Key? key, bool ignoring = true, Widget? sliver})',
     },
     methodSignatures: {
       'createElement': 'SingleChildRenderObjectElement createElement()',
@@ -86610,7 +86490,6 @@ BridgedClass _createSliverIgnorePointerBridge() {
       'hashCode': 'int get hashCode',
       'child': 'Widget? get child',
       'ignoring': 'bool get ignoring',
-      'ignoringSemantics': 'bool? get ignoringSemantics',
     },
   );
 }
@@ -95763,93 +95642,17 @@ BridgedClass _createTextSelectionControlsBridge() {
         final textLineHeight = D4.getRequiredArg<double>(positional, 1, 'textLineHeight', 'getHandleAnchor');
         return t.getHandleAnchor(type, textLineHeight);
       },
-      'buildToolbar': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_268.TextSelectionControls>(target, 'TextSelectionControls');
-        D4.requireMinArgs(positional, 8, 'buildToolbar');
-        final context = D4.getRequiredArg<$flutter_165.BuildContext>(positional, 0, 'context', 'buildToolbar');
-        final globalEditableRegion = D4.getRequiredArg<Rect>(positional, 1, 'globalEditableRegion', 'buildToolbar');
-        final textLineHeight = D4.getRequiredArg<double>(positional, 2, 'textLineHeight', 'buildToolbar');
-        final selectionMidpoint = D4.getRequiredArg<Offset>(positional, 3, 'selectionMidpoint', 'buildToolbar');
-        if (positional.length <= 4) {
-          throw ArgumentError('buildToolbar: Missing required argument "endpoints" at position 4');
-        }
-        final endpoints = D4.coerceList<$flutter_59.TextSelectionPoint>(positional[4], 'endpoints');
-        final delegate = D4.getRequiredArg<$flutter_119.TextSelectionDelegate>(positional, 5, 'delegate', 'buildToolbar');
-        final clipboardStatus = D4.getRequiredArg<$flutter_10.ValueListenable<$flutter_268.ClipboardStatus>?>(positional, 6, 'clipboardStatus', 'buildToolbar');
-        final lastSecondaryTapDownPosition = D4.getRequiredArg<Offset?>(positional, 7, 'lastSecondaryTapDownPosition', 'buildToolbar');
-        return t.buildToolbar(context, globalEditableRegion, textLineHeight, selectionMidpoint, endpoints, delegate, clipboardStatus, lastSecondaryTapDownPosition);
-      },
       'getHandleSize': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_268.TextSelectionControls>(target, 'TextSelectionControls');
         D4.requireMinArgs(positional, 1, 'getHandleSize');
         final textLineHeight = D4.getRequiredArg<double>(positional, 0, 'textLineHeight', 'getHandleSize');
         return t.getHandleSize(textLineHeight);
       },
-      'canCut': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_268.TextSelectionControls>(target, 'TextSelectionControls');
-        D4.requireMinArgs(positional, 1, 'canCut');
-        final delegate = D4.getRequiredArg<$flutter_119.TextSelectionDelegate>(positional, 0, 'delegate', 'canCut');
-        return t.canCut(delegate);
-      },
-      'canCopy': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_268.TextSelectionControls>(target, 'TextSelectionControls');
-        D4.requireMinArgs(positional, 1, 'canCopy');
-        final delegate = D4.getRequiredArg<$flutter_119.TextSelectionDelegate>(positional, 0, 'delegate', 'canCopy');
-        return t.canCopy(delegate);
-      },
-      'canPaste': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_268.TextSelectionControls>(target, 'TextSelectionControls');
-        D4.requireMinArgs(positional, 1, 'canPaste');
-        final delegate = D4.getRequiredArg<$flutter_119.TextSelectionDelegate>(positional, 0, 'delegate', 'canPaste');
-        return t.canPaste(delegate);
-      },
-      'canSelectAll': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_268.TextSelectionControls>(target, 'TextSelectionControls');
-        D4.requireMinArgs(positional, 1, 'canSelectAll');
-        final delegate = D4.getRequiredArg<$flutter_119.TextSelectionDelegate>(positional, 0, 'delegate', 'canSelectAll');
-        return t.canSelectAll(delegate);
-      },
-      'handleCut': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_268.TextSelectionControls>(target, 'TextSelectionControls');
-        D4.requireMinArgs(positional, 1, 'handleCut');
-        final delegate = D4.getRequiredArg<$flutter_119.TextSelectionDelegate>(positional, 0, 'delegate', 'handleCut');
-        t.handleCut(delegate);
-        return null;
-      },
-      'handleCopy': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_268.TextSelectionControls>(target, 'TextSelectionControls');
-        D4.requireMinArgs(positional, 1, 'handleCopy');
-        final delegate = D4.getRequiredArg<$flutter_119.TextSelectionDelegate>(positional, 0, 'delegate', 'handleCopy');
-        t.handleCopy(delegate);
-        return null;
-      },
-      'handlePaste': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_268.TextSelectionControls>(target, 'TextSelectionControls');
-        D4.requireMinArgs(positional, 1, 'handlePaste');
-        final delegate = D4.getRequiredArg<$flutter_119.TextSelectionDelegate>(positional, 0, 'delegate', 'handlePaste');
-        return t.handlePaste(delegate);
-      },
-      'handleSelectAll': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_268.TextSelectionControls>(target, 'TextSelectionControls');
-        D4.requireMinArgs(positional, 1, 'handleSelectAll');
-        final delegate = D4.getRequiredArg<$flutter_119.TextSelectionDelegate>(positional, 0, 'delegate', 'handleSelectAll');
-        t.handleSelectAll(delegate);
-        return null;
-      },
     },
     methodSignatures: {
       'buildHandle': 'Widget buildHandle(BuildContext context, TextSelectionHandleType type, double textLineHeight, [VoidCallback? onTap])',
       'getHandleAnchor': 'Offset getHandleAnchor(TextSelectionHandleType type, double textLineHeight)',
-      'buildToolbar': 'Widget buildToolbar(BuildContext context, Rect globalEditableRegion, double textLineHeight, Offset selectionMidpoint, List<TextSelectionPoint> endpoints, TextSelectionDelegate delegate, ValueListenable<ClipboardStatus>? clipboardStatus, Offset? lastSecondaryTapDownPosition)',
       'getHandleSize': 'Size getHandleSize(double textLineHeight)',
-      'canCut': 'bool canCut(TextSelectionDelegate delegate)',
-      'canCopy': 'bool canCopy(TextSelectionDelegate delegate)',
-      'canPaste': 'bool canPaste(TextSelectionDelegate delegate)',
-      'canSelectAll': 'bool canSelectAll(TextSelectionDelegate delegate)',
-      'handleCut': 'void handleCut(TextSelectionDelegate delegate)',
-      'handleCopy': 'void handleCopy(TextSelectionDelegate delegate)',
-      'handlePaste': 'Future<void> handlePaste(TextSelectionDelegate delegate)',
-      'handleSelectAll': 'void handleSelectAll(TextSelectionDelegate delegate)',
     },
   );
 }
@@ -95886,6 +95689,12 @@ BridgedClass _createEmptyTextSelectionControlsBridge() {
         final textLineHeight = D4.getRequiredArg<double>(positional, 1, 'textLineHeight', 'getHandleAnchor');
         return t.getHandleAnchor(type, textLineHeight);
       },
+      'getHandleSize': (visitor, target, positional, named, typeArgs) {
+        final t = D4.validateTarget<$flutter_268.EmptyTextSelectionControls>(target, 'EmptyTextSelectionControls');
+        D4.requireMinArgs(positional, 1, 'getHandleSize');
+        final textLineHeight = D4.getRequiredArg<double>(positional, 0, 'textLineHeight', 'getHandleSize');
+        return t.getHandleSize(textLineHeight);
+      },
       'buildToolbar': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_268.EmptyTextSelectionControls>(target, 'EmptyTextSelectionControls');
         D4.requireMinArgs(positional, 8, 'buildToolbar');
@@ -95902,63 +95711,6 @@ BridgedClass _createEmptyTextSelectionControlsBridge() {
         final lastSecondaryTapDownPosition = D4.getRequiredArg<Offset?>(positional, 7, 'lastSecondaryTapDownPosition', 'buildToolbar');
         return t.buildToolbar(context, globalEditableRegion, textLineHeight, selectionMidpoint, endpoints, delegate, clipboardStatus, lastSecondaryTapDownPosition);
       },
-      'getHandleSize': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_268.EmptyTextSelectionControls>(target, 'EmptyTextSelectionControls');
-        D4.requireMinArgs(positional, 1, 'getHandleSize');
-        final textLineHeight = D4.getRequiredArg<double>(positional, 0, 'textLineHeight', 'getHandleSize');
-        return t.getHandleSize(textLineHeight);
-      },
-      'canCut': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_268.EmptyTextSelectionControls>(target, 'EmptyTextSelectionControls');
-        D4.requireMinArgs(positional, 1, 'canCut');
-        final delegate = D4.getRequiredArg<$flutter_119.TextSelectionDelegate>(positional, 0, 'delegate', 'canCut');
-        return t.canCut(delegate);
-      },
-      'canCopy': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_268.EmptyTextSelectionControls>(target, 'EmptyTextSelectionControls');
-        D4.requireMinArgs(positional, 1, 'canCopy');
-        final delegate = D4.getRequiredArg<$flutter_119.TextSelectionDelegate>(positional, 0, 'delegate', 'canCopy');
-        return t.canCopy(delegate);
-      },
-      'canPaste': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_268.EmptyTextSelectionControls>(target, 'EmptyTextSelectionControls');
-        D4.requireMinArgs(positional, 1, 'canPaste');
-        final delegate = D4.getRequiredArg<$flutter_119.TextSelectionDelegate>(positional, 0, 'delegate', 'canPaste');
-        return t.canPaste(delegate);
-      },
-      'canSelectAll': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_268.EmptyTextSelectionControls>(target, 'EmptyTextSelectionControls');
-        D4.requireMinArgs(positional, 1, 'canSelectAll');
-        final delegate = D4.getRequiredArg<$flutter_119.TextSelectionDelegate>(positional, 0, 'delegate', 'canSelectAll');
-        return t.canSelectAll(delegate);
-      },
-      'handleCut': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_268.EmptyTextSelectionControls>(target, 'EmptyTextSelectionControls');
-        D4.requireMinArgs(positional, 1, 'handleCut');
-        final delegate = D4.getRequiredArg<$flutter_119.TextSelectionDelegate>(positional, 0, 'delegate', 'handleCut');
-        t.handleCut(delegate);
-        return null;
-      },
-      'handleCopy': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_268.EmptyTextSelectionControls>(target, 'EmptyTextSelectionControls');
-        D4.requireMinArgs(positional, 1, 'handleCopy');
-        final delegate = D4.getRequiredArg<$flutter_119.TextSelectionDelegate>(positional, 0, 'delegate', 'handleCopy');
-        t.handleCopy(delegate);
-        return null;
-      },
-      'handlePaste': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_268.EmptyTextSelectionControls>(target, 'EmptyTextSelectionControls');
-        D4.requireMinArgs(positional, 1, 'handlePaste');
-        final delegate = D4.getRequiredArg<$flutter_119.TextSelectionDelegate>(positional, 0, 'delegate', 'handlePaste');
-        return t.handlePaste(delegate);
-      },
-      'handleSelectAll': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_268.EmptyTextSelectionControls>(target, 'EmptyTextSelectionControls');
-        D4.requireMinArgs(positional, 1, 'handleSelectAll');
-        final delegate = D4.getRequiredArg<$flutter_119.TextSelectionDelegate>(positional, 0, 'delegate', 'handleSelectAll');
-        t.handleSelectAll(delegate);
-        return null;
-      },
     },
     constructorSignatures: {
       '': 'EmptyTextSelectionControls()',
@@ -95966,16 +95718,8 @@ BridgedClass _createEmptyTextSelectionControlsBridge() {
     methodSignatures: {
       'buildHandle': 'Widget buildHandle(BuildContext context, TextSelectionHandleType type, double textLineHeight, [VoidCallback? onTap])',
       'getHandleAnchor': 'Offset getHandleAnchor(TextSelectionHandleType type, double textLineHeight)',
-      'buildToolbar': 'Widget buildToolbar(BuildContext context, Rect globalEditableRegion, double textLineHeight, Offset selectionMidpoint, List<TextSelectionPoint> endpoints, TextSelectionDelegate delegate, ValueListenable<ClipboardStatus>? clipboardStatus, Offset? lastSecondaryTapDownPosition)',
       'getHandleSize': 'Size getHandleSize(double textLineHeight)',
-      'canCut': 'bool canCut(TextSelectionDelegate delegate)',
-      'canCopy': 'bool canCopy(TextSelectionDelegate delegate)',
-      'canPaste': 'bool canPaste(TextSelectionDelegate delegate)',
-      'canSelectAll': 'bool canSelectAll(TextSelectionDelegate delegate)',
-      'handleCut': 'void handleCut(TextSelectionDelegate delegate)',
-      'handleCopy': 'void handleCopy(TextSelectionDelegate delegate)',
-      'handlePaste': 'Future<void> handlePaste(TextSelectionDelegate delegate)',
-      'handleSelectAll': 'void handleSelectAll(TextSelectionDelegate delegate)',
+      'buildToolbar': 'Widget buildToolbar(BuildContext context, Rect globalEditableRegion, double textLineHeight, Offset selectionMidpoint, List<TextSelectionPoint> endpoints, TextSelectionDelegate delegate, ValueListenable<ClipboardStatus>? clipboardStatus, Offset? lastSecondaryTapDownPosition)',
     },
   );
 }
@@ -96175,9 +95919,8 @@ BridgedClass _createSelectionOverlayBridge() {
         final toolbarLayerLink = D4.getRequiredNamedArg<$flutter_64.LayerLink>(named, 'toolbarLayerLink', 'SelectionOverlay');
         final dragStartBehavior = D4.getNamedArgWithDefault<$flutter_27.DragStartBehavior>(named, 'dragStartBehavior', $flutter_27.DragStartBehavior.start);
         final onSelectionHandleTappedRaw = named['onSelectionHandleTapped'];
-        final toolbarLocation = D4.getOptionalNamedArg<Offset?>(named, 'toolbarLocation');
         final magnifierConfiguration = D4.getNamedArgWithDefault<$flutter_187.TextMagnifierConfiguration>(named, 'magnifierConfiguration', $flutter_187.TextMagnifierConfiguration.disabled);
-        return $flutter_268.SelectionOverlay(context: context, debugRequiredFor: debugRequiredFor, startHandleType: startHandleType, lineHeightAtStart: lineHeightAtStart, startHandlesVisible: startHandlesVisible, onStartHandleDragStart: onStartHandleDragStartRaw == null ? null : ($flutter_17.DragStartDetails p0) async { D4.callInterpreterCallback(visitor!, onStartHandleDragStartRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onStartHandleDragUpdate: onStartHandleDragUpdateRaw == null ? null : ($flutter_17.DragUpdateDetails p0) async { D4.callInterpreterCallback(visitor!, onStartHandleDragUpdateRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onStartHandleDragEnd: onStartHandleDragEndRaw == null ? null : ($flutter_17.DragEndDetails p0) async { D4.callInterpreterCallback(visitor!, onStartHandleDragEndRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, endHandleType: endHandleType, lineHeightAtEnd: lineHeightAtEnd, endHandlesVisible: endHandlesVisible, onEndHandleDragStart: onEndHandleDragStartRaw == null ? null : ($flutter_17.DragStartDetails p0) async { D4.callInterpreterCallback(visitor!, onEndHandleDragStartRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onEndHandleDragUpdate: onEndHandleDragUpdateRaw == null ? null : ($flutter_17.DragUpdateDetails p0) async { D4.callInterpreterCallback(visitor!, onEndHandleDragUpdateRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onEndHandleDragEnd: onEndHandleDragEndRaw == null ? null : ($flutter_17.DragEndDetails p0) async { D4.callInterpreterCallback(visitor!, onEndHandleDragEndRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, toolbarVisible: toolbarVisible, selectionEndpoints: selectionEndpoints, selectionControls: selectionControls, selectionDelegate: selectionDelegate, clipboardStatus: clipboardStatus, startHandleLayerLink: startHandleLayerLink, endHandleLayerLink: endHandleLayerLink, toolbarLayerLink: toolbarLayerLink, dragStartBehavior: dragStartBehavior, onSelectionHandleTapped: onSelectionHandleTappedRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onSelectionHandleTappedRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, toolbarLocation: toolbarLocation, magnifierConfiguration: magnifierConfiguration);
+        return $flutter_268.SelectionOverlay(context: context, debugRequiredFor: debugRequiredFor, startHandleType: startHandleType, lineHeightAtStart: lineHeightAtStart, startHandlesVisible: startHandlesVisible, onStartHandleDragStart: onStartHandleDragStartRaw == null ? null : ($flutter_17.DragStartDetails p0) async { D4.callInterpreterCallback(visitor!, onStartHandleDragStartRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onStartHandleDragUpdate: onStartHandleDragUpdateRaw == null ? null : ($flutter_17.DragUpdateDetails p0) async { D4.callInterpreterCallback(visitor!, onStartHandleDragUpdateRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onStartHandleDragEnd: onStartHandleDragEndRaw == null ? null : ($flutter_17.DragEndDetails p0) async { D4.callInterpreterCallback(visitor!, onStartHandleDragEndRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, endHandleType: endHandleType, lineHeightAtEnd: lineHeightAtEnd, endHandlesVisible: endHandlesVisible, onEndHandleDragStart: onEndHandleDragStartRaw == null ? null : ($flutter_17.DragStartDetails p0) async { D4.callInterpreterCallback(visitor!, onEndHandleDragStartRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onEndHandleDragUpdate: onEndHandleDragUpdateRaw == null ? null : ($flutter_17.DragUpdateDetails p0) async { D4.callInterpreterCallback(visitor!, onEndHandleDragUpdateRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onEndHandleDragEnd: onEndHandleDragEndRaw == null ? null : ($flutter_17.DragEndDetails p0) async { D4.callInterpreterCallback(visitor!, onEndHandleDragEndRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, toolbarVisible: toolbarVisible, selectionEndpoints: selectionEndpoints, selectionControls: selectionControls, selectionDelegate: selectionDelegate, clipboardStatus: clipboardStatus, startHandleLayerLink: startHandleLayerLink, endHandleLayerLink: endHandleLayerLink, toolbarLayerLink: toolbarLayerLink, dragStartBehavior: dragStartBehavior, onSelectionHandleTapped: onSelectionHandleTappedRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onSelectionHandleTappedRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, magnifierConfiguration: magnifierConfiguration);
       },
     },
     getters: {
@@ -96197,7 +95940,6 @@ BridgedClass _createSelectionOverlayBridge() {
       'startHandleLayerLink': (visitor, target) => D4.validateTarget<$flutter_268.SelectionOverlay>(target, 'SelectionOverlay').startHandleLayerLink,
       'endHandleLayerLink': (visitor, target) => D4.validateTarget<$flutter_268.SelectionOverlay>(target, 'SelectionOverlay').endHandleLayerLink,
       'selectionControls': (visitor, target) => D4.validateTarget<$flutter_268.SelectionOverlay>(target, 'SelectionOverlay').selectionControls,
-      'selectionDelegate': (visitor, target) => D4.validateTarget<$flutter_268.SelectionOverlay>(target, 'SelectionOverlay').selectionDelegate,
       'dragStartBehavior': (visitor, target) => D4.validateTarget<$flutter_268.SelectionOverlay>(target, 'SelectionOverlay').dragStartBehavior,
       'onSelectionHandleTapped': (visitor, target) => D4.validateTarget<$flutter_268.SelectionOverlay>(target, 'SelectionOverlay').onSelectionHandleTapped,
       'clipboardStatus': (visitor, target) => D4.validateTarget<$flutter_268.SelectionOverlay>(target, 'SelectionOverlay').clipboardStatus,
@@ -96211,7 +95953,6 @@ BridgedClass _createSelectionOverlayBridge() {
       'lineHeightAtEnd': (visitor, target) => D4.validateTarget<$flutter_268.SelectionOverlay>(target, 'SelectionOverlay').lineHeightAtEnd,
       'isDraggingEndHandle': (visitor, target) => D4.validateTarget<$flutter_268.SelectionOverlay>(target, 'SelectionOverlay').isDraggingEndHandle,
       'selectionEndpoints': (visitor, target) => D4.validateTarget<$flutter_268.SelectionOverlay>(target, 'SelectionOverlay').selectionEndpoints,
-      'toolbarLocation': (visitor, target) => D4.validateTarget<$flutter_268.SelectionOverlay>(target, 'SelectionOverlay').toolbarLocation,
     },
     setters: {
       'startHandleType': (visitor, target, value) => 
@@ -96224,8 +95965,6 @@ BridgedClass _createSelectionOverlayBridge() {
         D4.validateTarget<$flutter_268.SelectionOverlay>(target, 'SelectionOverlay').lineHeightAtEnd = D4.extractBridgedArg<double>(value, 'lineHeightAtEnd'),
       'selectionEndpoints': (visitor, target, value) => 
         D4.validateTarget<$flutter_268.SelectionOverlay>(target, 'SelectionOverlay').selectionEndpoints = D4.coerceList<$flutter_59.TextSelectionPoint>(value, 'selectionEndpoints'),
-      'toolbarLocation': (visitor, target, value) => 
-        D4.validateTarget<$flutter_268.SelectionOverlay>(target, 'SelectionOverlay').toolbarLocation = D4.extractBridgedArgOrNull<Offset>(value, 'toolbarLocation'),
     },
     methods: {
       'showMagnifier': (visitor, target, positional, named, typeArgs) {
@@ -96299,7 +96038,7 @@ BridgedClass _createSelectionOverlayBridge() {
       'fadeDuration': (visitor) => $flutter_268.SelectionOverlay.fadeDuration,
     },
     constructorSignatures: {
-      '': 'SelectionOverlay({required BuildContext context, Widget? debugRequiredFor, required TextSelectionHandleType startHandleType, required double lineHeightAtStart, ValueListenable<bool>? startHandlesVisible, ValueChanged<DragStartDetails>? onStartHandleDragStart, ValueChanged<DragUpdateDetails>? onStartHandleDragUpdate, ValueChanged<DragEndDetails>? onStartHandleDragEnd, required TextSelectionHandleType endHandleType, required double lineHeightAtEnd, ValueListenable<bool>? endHandlesVisible, ValueChanged<DragStartDetails>? onEndHandleDragStart, ValueChanged<DragUpdateDetails>? onEndHandleDragUpdate, ValueChanged<DragEndDetails>? onEndHandleDragEnd, ValueListenable<bool>? toolbarVisible, required List<TextSelectionPoint> selectionEndpoints, required TextSelectionControls? selectionControls, required TextSelectionDelegate? selectionDelegate, required ClipboardStatusNotifier? clipboardStatus, required LayerLink startHandleLayerLink, required LayerLink endHandleLayerLink, required LayerLink toolbarLayerLink, DragStartBehavior dragStartBehavior = DragStartBehavior.start, VoidCallback? onSelectionHandleTapped, Offset? toolbarLocation, TextMagnifierConfiguration magnifierConfiguration = TextMagnifierConfiguration.disabled})',
+      '': 'SelectionOverlay({required BuildContext context, Widget? debugRequiredFor, required TextSelectionHandleType startHandleType, required double lineHeightAtStart, ValueListenable<bool>? startHandlesVisible, ValueChanged<DragStartDetails>? onStartHandleDragStart, ValueChanged<DragUpdateDetails>? onStartHandleDragUpdate, ValueChanged<DragEndDetails>? onStartHandleDragEnd, required TextSelectionHandleType endHandleType, required double lineHeightAtEnd, ValueListenable<bool>? endHandlesVisible, ValueChanged<DragStartDetails>? onEndHandleDragStart, ValueChanged<DragUpdateDetails>? onEndHandleDragUpdate, ValueChanged<DragEndDetails>? onEndHandleDragEnd, ValueListenable<bool>? toolbarVisible, required List<TextSelectionPoint> selectionEndpoints, required TextSelectionControls? selectionControls, required TextSelectionDelegate? selectionDelegate, required ClipboardStatusNotifier? clipboardStatus, required LayerLink startHandleLayerLink, required LayerLink endHandleLayerLink, required LayerLink toolbarLayerLink, DragStartBehavior dragStartBehavior = DragStartBehavior.start, VoidCallback? onSelectionHandleTapped, TextMagnifierConfiguration magnifierConfiguration = TextMagnifierConfiguration.disabled})',
     },
     methodSignatures: {
       'showMagnifier': 'void showMagnifier(MagnifierInfo initialMagnifierInfo)',
@@ -96331,7 +96070,6 @@ BridgedClass _createSelectionOverlayBridge() {
       'startHandleLayerLink': 'LayerLink get startHandleLayerLink',
       'endHandleLayerLink': 'LayerLink get endHandleLayerLink',
       'selectionControls': 'TextSelectionControls? get selectionControls',
-      'selectionDelegate': 'TextSelectionDelegate? get selectionDelegate',
       'dragStartBehavior': 'DragStartBehavior get dragStartBehavior',
       'onSelectionHandleTapped': 'VoidCallback? get onSelectionHandleTapped',
       'clipboardStatus': 'ClipboardStatusNotifier? get clipboardStatus',
@@ -96345,7 +96083,6 @@ BridgedClass _createSelectionOverlayBridge() {
       'lineHeightAtEnd': 'double get lineHeightAtEnd',
       'isDraggingEndHandle': 'bool get isDraggingEndHandle',
       'selectionEndpoints': 'List<TextSelectionPoint> get selectionEndpoints',
-      'toolbarLocation': 'Offset? get toolbarLocation',
     },
     setterSignatures: {
       'startHandleType': 'set startHandleType(TextSelectionHandleType value)',
@@ -96353,7 +96090,6 @@ BridgedClass _createSelectionOverlayBridge() {
       'endHandleType': 'set endHandleType(TextSelectionHandleType value)',
       'lineHeightAtEnd': 'set lineHeightAtEnd(double value)',
       'selectionEndpoints': 'set selectionEndpoints(List<TextSelectionPoint> value)',
-      'toolbarLocation': 'set toolbarLocation(Offset? value)',
     },
     staticGetterSignatures: {
       'fadeDuration': 'Duration get fadeDuration',
@@ -96841,12 +96577,6 @@ BridgedClass _createClipboardStatusNotifierBridge() {
         t.handleStatusBarTap();
         return null;
       },
-      'didPushRoute': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_268.ClipboardStatusNotifier>(target, 'ClipboardStatusNotifier');
-        D4.requireMinArgs(positional, 1, 'didPushRoute');
-        final route = D4.getRequiredArg<String>(positional, 0, 'route', 'didPushRoute');
-        return t.didPushRoute(route);
-      },
       'didPushRouteInformation': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_268.ClipboardStatusNotifier>(target, 'ClipboardStatusNotifier');
         D4.requireMinArgs(positional, 1, 'didPushRouteInformation');
@@ -96917,7 +96647,6 @@ BridgedClass _createClipboardStatusNotifierBridge() {
       'handleCommitBackGesture': 'void handleCommitBackGesture()',
       'handleCancelBackGesture': 'void handleCancelBackGesture()',
       'handleStatusBarTap': 'void handleStatusBarTap()',
-      'didPushRoute': 'Future<bool> didPushRoute(String route)',
       'didPushRouteInformation': 'Future<bool> didPushRouteInformation(RouteInformation routeInformation)',
       'didChangeMetrics': 'void didChangeMetrics()',
       'didChangeTextScaleFactor': 'void didChangeTextScaleFactor()',
@@ -97040,12 +96769,6 @@ BridgedClass _createLiveTextInputStatusNotifierBridge() {
         t.handleStatusBarTap();
         return null;
       },
-      'didPushRoute': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_268.LiveTextInputStatusNotifier>(target, 'LiveTextInputStatusNotifier');
-        D4.requireMinArgs(positional, 1, 'didPushRoute');
-        final route = D4.getRequiredArg<String>(positional, 0, 'route', 'didPushRoute');
-        return t.didPushRoute(route);
-      },
       'didPushRouteInformation': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_268.LiveTextInputStatusNotifier>(target, 'LiveTextInputStatusNotifier');
         D4.requireMinArgs(positional, 1, 'didPushRouteInformation');
@@ -97116,7 +96839,6 @@ BridgedClass _createLiveTextInputStatusNotifierBridge() {
       'handleCommitBackGesture': 'void handleCommitBackGesture()',
       'handleCancelBackGesture': 'void handleCancelBackGesture()',
       'handleStatusBarTap': 'void handleStatusBarTap()',
-      'didPushRoute': 'Future<bool> didPushRoute(String route)',
       'didPushRouteInformation': 'Future<bool> didPushRouteInformation(RouteInformation routeInformation)',
       'didChangeMetrics': 'void didChangeMetrics()',
       'didChangeTextScaleFactor': 'void didChangeTextScaleFactor()',
@@ -97168,6 +96890,12 @@ BridgedClass _createTextSelectionHandleControlsBridge() {
         final textLineHeight = D4.getRequiredArg<double>(positional, 1, 'textLineHeight', 'getHandleAnchor');
         return t.getHandleAnchor(type, textLineHeight);
       },
+      'getHandleSize': (visitor, target, positional, named, typeArgs) {
+        final t = D4.validateTarget<$flutter_268.TextSelectionHandleControls>(target, 'TextSelectionHandleControls');
+        D4.requireMinArgs(positional, 1, 'getHandleSize');
+        final textLineHeight = D4.getRequiredArg<double>(positional, 0, 'textLineHeight', 'getHandleSize');
+        return t.getHandleSize(textLineHeight);
+      },
       'buildToolbar': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_268.TextSelectionHandleControls>(target, 'TextSelectionHandleControls');
         D4.requireMinArgs(positional, 8, 'buildToolbar');
@@ -97183,12 +96911,6 @@ BridgedClass _createTextSelectionHandleControlsBridge() {
         final clipboardStatus = D4.getRequiredArg<$flutter_10.ValueListenable<$flutter_268.ClipboardStatus>?>(positional, 6, 'clipboardStatus', 'buildToolbar');
         final lastSecondaryTapDownPosition = D4.getRequiredArg<Offset?>(positional, 7, 'lastSecondaryTapDownPosition', 'buildToolbar');
         return t.buildToolbar(context, globalEditableRegion, textLineHeight, selectionMidpoint, endpoints, delegate, clipboardStatus, lastSecondaryTapDownPosition);
-      },
-      'getHandleSize': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_268.TextSelectionHandleControls>(target, 'TextSelectionHandleControls');
-        D4.requireMinArgs(positional, 1, 'getHandleSize');
-        final textLineHeight = D4.getRequiredArg<double>(positional, 0, 'textLineHeight', 'getHandleSize');
-        return t.getHandleSize(textLineHeight);
       },
       'canCut': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_268.TextSelectionHandleControls>(target, 'TextSelectionHandleControls');
@@ -97247,8 +96969,8 @@ BridgedClass _createTextSelectionHandleControlsBridge() {
     methodSignatures: {
       'buildHandle': 'Widget buildHandle(BuildContext context, TextSelectionHandleType type, double textLineHeight, [VoidCallback? onTap])',
       'getHandleAnchor': 'Offset getHandleAnchor(TextSelectionHandleType type, double textLineHeight)',
-      'buildToolbar': 'Widget buildToolbar(BuildContext context, Rect globalEditableRegion, double textLineHeight, Offset selectionMidpoint, List<TextSelectionPoint> endpoints, TextSelectionDelegate delegate, ValueListenable<ClipboardStatus>? clipboardStatus, Offset? lastSecondaryTapDownPosition)',
       'getHandleSize': 'Size getHandleSize(double textLineHeight)',
+      'buildToolbar': 'Widget buildToolbar(BuildContext context, Rect globalEditableRegion, double textLineHeight, Offset selectionMidpoint, List<TextSelectionPoint> endpoints, TextSelectionDelegate delegate, ValueListenable<ClipboardStatus>? clipboardStatus, Offset? lastSecondaryTapDownPosition)',
       'canCut': 'bool canCut(TextSelectionDelegate delegate)',
       'canCopy': 'bool canCopy(TextSelectionDelegate delegate)',
       'canPaste': 'bool canPaste(TextSelectionDelegate delegate)',
@@ -106495,16 +106217,6 @@ BridgedClass _createImageProviderBridge() {
         final configuration = D4.getRequiredArg<$flutter_44.ImageConfiguration>(positional, 0, 'configuration', 'obtainKey');
         return t.obtainKey(configuration);
       },
-      'loadBuffer': (visitor, target, positional, named, typeArgs) {
-        final t = D4.validateTarget<$flutter_44.ImageProvider>(target, 'ImageProvider');
-        D4.requireMinArgs(positional, 2, 'loadBuffer');
-        final key = D4.getRequiredArg<Object>(positional, 0, 'key', 'loadBuffer');
-        if (positional.length <= 1) {
-          throw ArgumentError('loadBuffer: Missing required argument "decode" at position 1');
-        }
-        final decodeRaw = positional[1];
-        return t.loadBuffer(key, (ImmutableBuffer p0, {bool allowUpscaling = false, int? cacheHeight, int? cacheWidth}) { return Future.value(D4.callInterpreterCallback(visitor!, decodeRaw, [p0], {'allowUpscaling': allowUpscaling, 'cacheHeight': cacheHeight, 'cacheWidth': cacheWidth})).then((v) => v as Codec); });
-      },
       'loadImage': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_44.ImageProvider>(target, 'ImageProvider');
         D4.requireMinArgs(positional, 2, 'loadImage');
@@ -106527,7 +106239,6 @@ BridgedClass _createImageProviderBridge() {
       'resolveStreamForKey': 'void resolveStreamForKey(ImageConfiguration configuration, ImageStream stream, T key, ImageErrorListener handleError)',
       'evict': 'Future<bool> evict({ImageCache? cache, ImageConfiguration configuration = ImageConfiguration.empty})',
       'obtainKey': 'Future<T> obtainKey(ImageConfiguration configuration)',
-      'loadBuffer': 'ImageStreamCompleter loadBuffer(T key, DecoderBufferCallback decode)',
       'loadImage': 'ImageStreamCompleter loadImage(T key, ImageDecoderCallback decode)',
       'toString': 'String toString()',
     },
