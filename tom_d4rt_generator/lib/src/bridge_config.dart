@@ -6,6 +6,8 @@ library;
 import 'dart:convert';
 import 'dart:io';
 
+import 'deprecation_version.dart';
+
 /// The `package:` URI a D4rt script imports for the barrel [path] of
 /// [packageName].
 ///
@@ -1238,6 +1240,38 @@ class BridgeConfig {
   /// ```
   final bool strictNamedArgs;
 
+  /// 02_flutterm4: leave out what was deprecated before this SDK version
+  /// (`major.minor.patch`), read from each `@Deprecated` message in Flutter's
+  /// form "... deprecated after v3.8.0-12.0.pre.": class members (declared
+  /// and inherited), constructors, optional named parameters of constructors
+  /// and methods, and top-level declarations (also when
+  /// [ModuleConfig.generateDeprecatedElements] would bridge them). A
+  /// deprecation that names no version, and a required parameter, are kept.
+  ///
+  /// It makes bridges generated on one SDK compile on a newer one that has
+  /// removed old deprecated API: Flutter 3.50 removed `ignoringSemantics`
+  /// (deprecated after v3.8.0-12.0.pre), so the Flutter twins generate on
+  /// 3.47 with `3.9.0` and compile on both. Flutter removes deprecated API by
+  /// its own schedule, not by age, so the cutoff also leaves out older
+  /// deprecated members a newer SDK still has.
+  ///
+  /// Null (the default) ⇒ generated output is byte-identical to the output
+  /// without the option. A value that is no version is refused when the
+  /// configuration is read.
+  ///
+  /// Example in buildkit.yaml:
+  /// ```yaml
+  /// d4rtgen:
+  ///   omitDeprecatedBefore: 3.9.0
+  /// ```
+  final String? omitDeprecatedBefore;
+
+  /// [omitDeprecatedBefore] parsed, or null when it is not set.
+  DeprecationVersion? get omitDeprecatedBeforeVersion =>
+      omitDeprecatedBefore == null
+      ? null
+      : DeprecationVersion.parse(omitDeprecatedBefore!);
+
   /// This config with `strictNamedArgs` off globally and in every module.
   BridgeConfig withoutStrictNamedArgs() => copyWith(
     strictNamedArgs: false,
@@ -1348,6 +1382,7 @@ class BridgeConfig {
     this.genericConstructors = const [],
     this.yieldVoidCallbacks = false,
     this.strictNamedArgs = false,
+    this.omitDeprecatedBefore,
     this.receiverProxies = true,
     this.receiverProxyExclude = const [],
     this.typeMappings = const {},
@@ -1417,6 +1452,9 @@ class BridgeConfig {
           const [],
       yieldVoidCallbacks: json['yieldVoidCallbacks'] as bool? ?? false,
       strictNamedArgs: json['strictNamedArgs'] as bool? ?? false,
+      omitDeprecatedBefore: _omitDeprecatedBeforeFromJson(
+        json['omitDeprecatedBefore'],
+      ),
       receiverProxies: json['receiverProxies'] as bool? ?? true,
       receiverProxyExclude:
           (json['receiverProxyExclude'] as List?)
@@ -1525,6 +1563,8 @@ class BridgeConfig {
             .toList(),
       if (yieldVoidCallbacks) 'yieldVoidCallbacks': yieldVoidCallbacks,
       if (strictNamedArgs) 'strictNamedArgs': strictNamedArgs,
+      if (omitDeprecatedBefore != null)
+        'omitDeprecatedBefore': omitDeprecatedBefore,
       if (!receiverProxies) 'receiverProxies': receiverProxies,
       if (receiverProxyExclude.isNotEmpty)
         'receiverProxyExclude': receiverProxyExclude,
@@ -1562,6 +1602,7 @@ class BridgeConfig {
     List<GenericConstructorConfig>? genericConstructors,
     bool? yieldVoidCallbacks,
     bool? strictNamedArgs,
+    String? omitDeprecatedBefore,
     bool? receiverProxies,
     List<String>? receiverProxyExclude,
     Map<String, String>? typeMappings,
@@ -1596,6 +1637,7 @@ class BridgeConfig {
       genericConstructors: genericConstructors ?? this.genericConstructors,
       yieldVoidCallbacks: yieldVoidCallbacks ?? this.yieldVoidCallbacks,
       strictNamedArgs: strictNamedArgs ?? this.strictNamedArgs,
+      omitDeprecatedBefore: omitDeprecatedBefore ?? this.omitDeprecatedBefore,
       receiverProxies: receiverProxies ?? this.receiverProxies,
       receiverProxyExclude: receiverProxyExclude ?? this.receiverProxyExclude,
       typeMappings: typeMappings ?? this.typeMappings,
@@ -1612,4 +1654,15 @@ class BridgeConfig {
     if (lastSlash < 0) return 'relaxers.b.dart';
     return '${firstOutput.substring(0, lastSlash)}/relaxers.b.dart';
   }
+}
+
+/// `omitDeprecatedBefore` as read from YAML: a version string (YAML may read
+/// `3.9.0` as a string; a number such as `3.9` is refused like any other
+/// malformed value), checked here so a malformed cutoff fails when the
+/// configuration is read, not during generation.
+String? _omitDeprecatedBeforeFromJson(Object? value) {
+  if (value == null) return null;
+  final text = value.toString();
+  DeprecationVersion.parse(text);
+  return text;
 }

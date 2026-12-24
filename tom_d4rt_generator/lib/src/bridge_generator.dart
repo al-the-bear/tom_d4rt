@@ -26,6 +26,7 @@ import 'package:tom_build_base/tom_build_base.dart'
 
 import 'analysis_paths.dart' show analysisIncludedPath;
 import 'bridge_config.dart' show barrelImportUri;
+import 'deprecation_version.dart';
 import 'element_mode_extractor.dart';
 import 'file_writer.dart';
 import 'sdk_utils.dart' show getSdkPath;
@@ -1512,6 +1513,11 @@ class BridgeGenerator {
   /// emitted when [generateDeprecatedElements] is true OR its simple name is in
   /// this set. Empty by default ⇒ historical behaviour (all deprecated skipped).
   Set<String> deprecatedAllowlist = {};
+
+  /// 02_flutterm4: leave out declarations deprecated before this version
+  /// (`BridgeConfig.omitDeprecatedBefore`). Null (the default) ⇒ generated
+  /// output is byte-identical to the output without the option.
+  DeprecationVersion? omitDeprecatedBefore;
 
   /// B.14: when true, void bridged callbacks are emitted as `async` closures
   /// that `await Future.delayed(const Duration(milliseconds: 1))` after invoking
@@ -4436,6 +4442,7 @@ class BridgeGenerator {
       skipPrivate: skipPrivate,
       generateDeprecatedElements: generateDeprecatedElements,
       deprecatedAllowlist: deprecatedAllowlist,
+      omitDeprecatedBefore: omitDeprecatedBefore,
       run: (extractor, library) => timedPhaseSync(
         TimingPhase.elementExtraction,
         () => extractor.extract(library, normalizedPath),
@@ -4518,6 +4525,7 @@ class BridgeGenerator {
       skipPrivate: skipPrivate,
       generateDeprecatedElements: generateDeprecatedElements,
       deprecatedAllowlist: deprecatedAllowlist,
+      omitDeprecatedBefore: omitDeprecatedBefore,
       run: (extractor, library) => timedPhaseSync(
         TimingPhase.globalsExtraction,
         () => extractor.extract(library, normalizedPath),

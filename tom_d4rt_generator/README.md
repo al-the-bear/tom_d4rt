@@ -44,7 +44,7 @@ throughout the codebase and the docs; this README and
 [`doc/index.md`](doc/index.md) share the same taxonomy:
 
 | Cat | Artifact | Selection | What it solves | Canonical doc |
-|-----|----------|-----------|----------------|---------------|
+| --- | --- | --- | --- | --- |
 | **A** | `$Relaxed*<V>` type-relaxing wrapper classes | auto (1 type param) | erased generics (`ValueNotifier<dynamic>` ≠ `ValueNotifier<MagnifierInfo>`) | [generics_wrapper_and_type_relaxation_strategy.md](doc/generics_wrapper_and_type_relaxation_strategy.md) |
 | **B** | `_relax*` factory switches (`registerGenericTypeWrapper`) | auto + combinatorial | materialising a concrete type-arg at runtime | [generics_wrapper_and_type_relaxation_strategy.md](doc/generics_wrapper_and_type_relaxation_strategy.md) |
 | **C** | `_rc2*` generic-constructor factories (`registerGenericConstructor`) | auto + combinatorial | `MyClass<String>()` without knowing the type at generation time | [generic_constructor_and_other_extensions.md](doc/generic_constructor_and_other_extensions.md) |
@@ -366,7 +366,7 @@ class Matrix2x2UserBridge extends D4UserBridge {
 Override method naming conventions (all static, all prefixed `override`):
 
 | Override target | Method prefix |
-|---|---|
+| --- | --- |
 | Default constructor | `overrideConstructor` |
 | Named constructor `foo` | `overrideConstructorFoo` |
 | Instance method `bar` | `overrideMethodBar` |
@@ -431,7 +431,7 @@ registration-facade / annotation-directive surfaces — is in
 ### Top-level keys
 
 | Key | Type | Default | Description |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `name` | `String` | required | Project name used for class naming |
 | `modules` | `List` | required | One or more module definitions (see below) |
 | `d4rtImport` | `String` | `package:tom_d4rt/d4rt.dart` | D4rt runtime import in generated files |
@@ -461,6 +461,7 @@ registration-facade / annotation-directive surfaces — is in
 | `strictNamedArgs` | `bool` | `false` | Generated adapters that take named arguments refuse the ones their declaration does not have (`D4.rejectUnknownNamedArgs`; needs tom_d4rt >= 1.284.0 / tom_d4rt_ast >= 0.265.0, otherwise not emitted, with a warning). A module's own `strictNamedArgs` overrides it |
 | `receiverProxies` | `bool` | `true` | Make generated proxies the receivers of their script instances, so inherited members of an abstract bridged class run natively (needs tom_d4rt >= 1.251.0 / tom_d4rt_ast >= 0.231.0; otherwise not emitted, with a warning) |
 | `receiverProxyExclude` | `List<String>` | `[]` | Proxy classes not made receivers |
+| `omitDeprecatedBefore` | `String` | unset | Leave out what was deprecated before this SDK version (`3.9.0`), read from each `@Deprecated` message: members, constructors, optional named parameters, top-level declarations |
 
 See [doc/tom_d4rt_generator_configuration.md](doc/tom_d4rt_generator_configuration.md)
 for the per-entry YAML shapes of `proxyClasses`, `genericConstructors`,
@@ -469,7 +470,7 @@ for the per-entry YAML shapes of `proxyClasses`, `genericConstructors`,
 ### Per-module keys (`modules[*]`)
 
 | Key | Type | Default | Description |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `name` | `String` | required | Module name |
 | `barrelFiles` | `List<String>` | required (or inferred from `barrelImport`) | Barrel files to scan; export graph is followed recursively. Each is a `package:` URI or a path from the package root (`lib/my_package.dart`). |
 | `barrelImport` | `String` | first of `barrelFiles` | The import scripts use for the module, under which the bridges are registered: a `package:` URI or a path relative to `lib/`. Paths become `package:<name>/...`. |
@@ -577,7 +578,7 @@ All generated files:
 The primary output files per project are:
 
 | File | Purpose |
-|---|---|
+| --- | --- |
 | `<outputPath>.b.dart` (per module) | `BridgedClass` registrations for all classes, enums, extensions, and globals in that module |
 | `relaxers.b.dart` | `$Relaxed<T><V>` wrapper classes and `registerRelaxers()` |
 | `relaxers_part<N>.b.dart` (only for a large output) | RC-2 generic constructor factories moved out of `relaxers.b.dart`, `part of` it |
@@ -671,7 +672,7 @@ resolve. `resolutionProblems` reads a package config without running pub, and
 
 ## Ecosystem
 
-```
+```text
 tom_d4rt (interpreter)
     |
     +-- tom_d4rt_generator  (THIS PACKAGE — bridge generator)
@@ -701,49 +702,49 @@ Repository: `github.com/al-the-bear/tom_d4rt` (monorepo), path
 [`doc/index.md`](doc/index.md) is the navigation hub — start there. The docs are
 grouped by the mechanism areas it defines:
 
-**Getting started**
+### Getting started
 
 | Document | Description |
-|---|---|
+| --- | --- |
 | [doc/index.md](doc/index.md) | Navigation hub — maps all docs into the A–D mechanism areas |
 | [Bridge Generator User Guide](doc/bridgegenerator_user_guide.md) | End-to-end walkthrough |
 | [Configuration Guide](doc/tom_d4rt_generator_configuration.md) | **Authoritative** full `d4rtgen:` `buildkit.yaml` model — all keys, advanced entry shapes, facades/annotations |
 | [CLI User Guide](doc/d4rt_generator_cli_user_guide.md) | `d4rtgen` command reference |
 | [build.yaml Builder Reference](doc/bridgegenerator_user_reference.md) | `build_runner` builder-options reference |
 
-**Generics (categories A/B/C)**
+### Generics (categories A/B/C)
 
 | Document | Description |
-|---|---|
+| --- | --- |
 | [Generics wrappers & type relaxation](doc/generics_wrapper_and_type_relaxation_strategy.md) | A/B — `$Relaxed*<V>` wrappers and `_relax*` factory switches |
 | [Generic constructors & runtime extensions](doc/generic_constructor_and_other_extensions.md) | C — `_rc2*` generic-constructor factories (RC-1…RC-5) |
 | [Generate allowlists](doc/generate_allowlists.md) | Reduction knobs and the scanned relaxer allowlist |
 
-**Proxies (category D)**
+### Proxies (category D)
 
 | Document | Description |
-|---|---|
+| --- | --- |
 | [Proxy class generation](doc/proxy_class_generation.md) | D — `D4rt*` proxy subclasses for abstract delegates |
 
-**User bridges & annotation directives**
+### User bridges & annotation directives
 
 | Document | Description |
-|---|---|
+| --- | --- |
 | [UserBridge Guide](doc/user_bridge_user_guide.md) | Writing `@D4rtUserBridge` override classes |
 | [UserBridge Design](doc/userbridge_override_design.md) | Override pre-scan and registration routing internals |
 | [User proxy/relaxer annotations](doc/user_proxy_relaxer_annotations.md) | `@D4rtUserProxy` / `@D4rtUserRelaxer` variant-pattern directives |
 
-**Advanced**
+### Advanced
 
 | Document | Description |
-|---|---|
+| --- | --- |
 | [Deprecated allowlist](doc/deprecated_allowlist.md) | Per-symbol `@Deprecated` opt-in |
 | [VM↔web skew coercion](doc/vm_web_skew_coercion.md) | Nullability-skew coercion registry |
 
-**Testing**
+### Testing
 
 | Document | Description |
-|---|---|
+| --- | --- |
 | [Test coverage](doc/test_coverage.md) | Test-suite layout and coverage |
 | [Worked samples](doc/worked_samples.md) | Sample apps catalogued against the mechanisms they exercise |
 | [Issues](doc/issues.md) | Known issues / open-issue log |
