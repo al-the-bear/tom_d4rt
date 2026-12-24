@@ -1,5 +1,24 @@
 # Changelog
 
+## 1.83.2
+
+### Fixed — Flutter bridges generated on Windows know the `dart:ui` types (02_flutterm9)
+
+On Windows d4rtgen wrote the Flutter bridges with every `dart:ui` type
+unknown: `List<dynamic>` where the parameter is `List<Offset>`,
+`List<dynamic>?` for `List<Locale>?`, the `export 'dart:ui' show ...`
+re-exports missing; its verification reported 5683 errors in the Flutter
+twins. The SDK summary it reads came from tom_analyzer_shared, which
+looked for Flutter with `which flutter` (Windows has no `which`), built the
+summary without Flutter's embedder and cached it without `dart:ui`. The
+generator now needs tom_analyzer_shared 0.16.1, which finds Flutter on the
+search path on every platform, takes the embedder of the project's
+`sky_engine` and rebuilds a cached SDK summary that lacks `dart:ui`. The
+bridges written on Windows are now identical to those written on macOS and
+Linux.
+
+Name resolution: no
+
 ## 1.83.1
 
 ### Changed — doc comments name only what exists (02_flutterm8)

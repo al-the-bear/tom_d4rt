@@ -669,10 +669,10 @@ packages:
     dependency: "direct main"
     description:
       name: tom_analyzer_shared
-      sha256: "8c3c933b79437df0dbc56a25f304cf50e787e23641ba4b5b5059dc49b60053a6"
+      sha256: "096f7e7162fce86ea4e456aaa3c9494ce09408a543eb1ec71f40e4f20f263578"
       url: "https://pub.dev"
     source: hosted
-    version: "0.16.0"
+    version: "0.16.1"
   tom_build_base:
     dependency: "direct main"
     description:
