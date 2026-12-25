@@ -2461,12 +2461,9 @@ const Map<String, _Divergence> _divergentBaseline = {
   // no such doc, so F-SCB30-3/-5 die on a missing file. Convergence would
   // require one shared document, which would then be wrong about both trees.
   //
-  // F-DART313B1-3 differs until the Dart 3.14 release of tom_d4rt_ast is
-  // published: the reference copy pins that the eight `Isolate` members Dart
-  // 3.14 removed are ordinary misses, while this copy, measuring the PUBLISHED
-  // tom_d4rt_ast 0.276.1, still pins them as declined. 04a_flutterm4 publishes
-  // that release and ports the reference case here; this copy holds it in a
-  // group of its own, since it has no SIMD group to sit in.
+  // F-DART313B1-3 (the eight `Isolate` members Dart 3.14 removed are ordinary
+  // misses) is in both copies, verbatim; this copy holds it in a group of its
+  // own, since it has no SIMD group to sit in.
   'stdlib/intentionally_unbridged_test.dart': _Divergence.necessary,
   // Ported by SCC43 minus the twin's F-SCC31-17/18, which scan every mirrored
   // tree's sources for the guard rather than running a script. A second copy
@@ -2516,7 +2513,7 @@ const Map<String, String> _divergenceFingerprints = <String, String>{
   'scc28_typed_undefined_member_test.dart': '607adb1f1f551b29',
   'stdlib/io/scd188_stdin_audit_reason_expiry_test.dart': '46be47f827711c3a',
   'warm_parent_package_pool_test.dart': 'def55e66129c90ae',
-  'stdlib/intentionally_unbridged_test.dart': '1996095d2d7fb7c0',
+  'stdlib/intentionally_unbridged_test.dart': '2ca35fb1787a2fed',
   'scc31_undefined_name_uncatchable_test.dart': '5168561b17d50b1b',
   'scc32_bridged_value_key_test.dart': '0a2b0b334d6eedaf',
   'scc33_unhandled_node_test.dart': '1be2b48d0784ff46',
@@ -3588,11 +3585,11 @@ const Map<String, String> _astDriftFingerprints = <String, String>{
 // GHISSUES9990 published tom_d4rt_ast 0.270.0 (the batch GHISSUES86 had
 // pinned it for) and set it back to null.
 //
-// ASIS1 rewords the comments of 100+ lib files (no behaviour change, 0.276.2
-// unpublished); the publish waits for the pre-publish pass, whose exec run
-// fails dart313b1 F-5 on Dart 3.14, which SDK314PUB1 fixes before publishing.
+// 04a_flutterm4 published tom_d4rt_ast 0.278.0 (the Dart 3.14 release that
+// carries asis1's rewording, the block SDK314PUB1 had pinned) and set it back
+// to null.
 // ignore: unnecessary_nullable_for_final_variable_declarations
-const String? _astPublishBlock = 'sdk314pub1';
+const String? _astPublishBlock = null;
 
 /// One baseline entry and the comment block written directly above it.
 typedef _BaselineEntry = ({String path, String comment});

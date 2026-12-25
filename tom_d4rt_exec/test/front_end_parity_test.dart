@@ -100,6 +100,8 @@ import 'sibling_trees.dart';
 const _mirroredFiles = <String, String>{
   '../tom_d4rt/lib/src/d4rt_base.dart': 'lib/src/d4rt_base.dart',
   '../tom_d4rt/lib/src/module_loader.dart': 'lib/src/module_loader.dart',
+  '../tom_d4rt/lib/src/moved_library_uris.dart':
+      'lib/src/moved_library_uris.dart',
   '../tom_d4rt/lib/src/script_execution.dart': 'lib/src/script_execution.dart',
   // SCH1: held byte-identical rather than vocabulary-equal (F-SCD10-7).
   '../tom_d4rt/lib/src/static_name_report.dart':
