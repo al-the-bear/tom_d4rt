@@ -15,7 +15,7 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 | AnimationMin | Min of animations | ✅ | animation/animation_min_test.dart, animation/animation_misc_adv_test.dart, animation/animation_status_test.dart, +2 |
 | AnimationWithParentMixin | Parent animation mixin | ⬜ |  |
 
-## cupertino (9)
+## cupertino_ui (9)
 
 | Name | Description | Status | Scripts |
 |------|-------------|--------|---------|
@@ -120,7 +120,7 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 | TapDragUpdateDetails | Tap drag update | ✅ | gestures/tap_and_pan_gesture_recognizer_test.dart, gestures/tap_drag_update_details_test.dart |
 | VerticalMultiDragGestureRecognizer | Vertical multi-drag | ✅ | gestures/multi_drag_gesture_recognizer_test.dart, gestures/multi_drag_pointer_state_test.dart, gestures/vertical_multi_drag_gesture_recognizer_test.dart |
 
-## material (104)
+## material_ui (104)
 
 | Name | Description | Status | Scripts |
 |------|-------------|--------|---------|

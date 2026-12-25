@@ -7,7 +7,7 @@
 ///
 /// Both paths converge on a [SampleProgram] — a `{libraryUri: source}` map
 /// plus an entry-point URI — that feeds straight into
-/// `SourceFlutterD4rt.buildProgram`. The interpreter never touches the
+/// `FlutterD4rt.buildProgram`. The interpreter never touches the
 /// filesystem itself: relative imports are pre-resolved into the map here.
 library;
 
@@ -137,7 +137,7 @@ class DiskSampleSource implements SampleSource {
 
 /// Builds a [SampleProgram] from a `main.dart` on disk, recursively pulling
 /// in every relative import. Shared by [DiskSampleSource] and
-/// `SourceFlutterD4rt.buildMultiFile`.
+/// `FlutterD4rt.buildMultiFile`.
 SampleProgram buildDiskProgram(String mainFilePath) {
   final mainFile = File(mainFilePath);
   if (!mainFile.existsSync()) {

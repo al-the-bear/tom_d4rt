@@ -16,7 +16,7 @@ The bridged names the priority files classify as Essential. Status: ✅ a script
 | CurvedAnimation | Animation with curve | ✅ | animation/animation_misc_adv_test.dart, widgets/align_transition_test.dart, widgets/animated_list_state_test.dart, +12 |
 | Tween | Value interpolation | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/constant_tween_test.dart, +41 |
 
-## cupertino (43)
+## cupertino_ui (43)
 
 | Name | Description | Status | Scripts |
 |------|-------------|--------|---------|
@@ -86,18 +86,14 @@ The bridged names the priority files classify as Essential. Status: ✅ a script
 | Size | Width/height dimensions - layout fundamentals | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animation_eager_listener_mixin_test.dart, animation/animation_local_listeners_mixin_test.dart, +526 |
 | TextStyle | Text styling - all text rendering | ✅ | cupertino/magnifier_test.dart, dart_ui/paragraph_test.dart, dart_ui/picture_rasterization_exception_test.dart, +2 |
 
-## foundation (8)
+## foundation (4)
 
 | Name | Description | Status | Scripts |
 |------|-------------|--------|---------|
-| ChangeNotifier | State change notification | ✅ | foundation/notifier_test.dart, material/materialapp_test.dart, retest/foundation/object_disposed_test.dart, +13 |
 | Key | Widget identity - fundamental to Flutter | ✅ | foundation/key_test.dart, widgets/animated_cross_fade_test.dart, widgets/animated_widgets_adv_test.dart, +7 |
-| Listenable | Base listenable interface | ✅ | cupertino/textfield_test.dart, foundation/notifier_test.dart, material/list_tile_style_test.dart, +16 |
 | LocalKey | Local widget identity | ⬜ |  |
 | UniqueKey | Unique widget key | ✅ | foundation/key_test.dart, widgets/key_test.dart, widgets/keyedsubtree_test.dart |
 | ValueKey | Value-based key | ✅ | animation/animatable_test.dart, cupertino/cupertino_page_test.dart, foundation/key_test.dart, +56 |
-| ValueListenable | Value listenable interface | ✅ | widgets/router_test.dart, widgets/text_selection_controls_test.dart |
-| ValueNotifier | Single value notification | ✅ | cupertino/tab_test.dart, foundation/notifier_test.dart, material/drawer_controller_state_test.dart, +102 |
 
 ## gestures (10)
 
@@ -114,7 +110,16 @@ The bridged names the priority files classify as Essential. Status: ✅ a script
 | TapDownDetails | Tap down info | ✅ | gestures/details_test.dart, gestures/gesture_callbacks_adv_test.dart, gestures/gesture_callbacks_test.dart, +25 |
 | TapUpDetails | Tap up info | ✅ | gestures/details_test.dart, gestures/gesture_callbacks_adv_test.dart, gestures/gesture_callbacks_test.dart, +11 |
 
-## material (57)
+## listen (4)
+
+| Name | Description | Status | Scripts |
+|------|-------------|--------|---------|
+| ChangeNotifier | State change notification | ✅ | foundation/notifier_test.dart, material/materialapp_test.dart, retest/foundation/object_disposed_test.dart, +13 |
+| Listenable | Base listenable interface | ✅ | cupertino/textfield_test.dart, foundation/notifier_test.dart, material/list_tile_style_test.dart, +16 |
+| ValueListenable | Value listenable interface | ✅ | widgets/router_test.dart, widgets/text_selection_controls_test.dart |
+| ValueNotifier | Single value notification | ✅ | cupertino/tab_test.dart, foundation/notifier_test.dart, material/drawer_controller_state_test.dart, +102 |
+
+## material_ui (57)
 
 | Name | Description | Status | Scripts |
 |------|-------------|--------|---------|

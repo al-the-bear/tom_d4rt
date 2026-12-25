@@ -26,7 +26,7 @@ the sample under `example/<folder>/`, add a tester test to
 - **Multi-file:** every sample splits into 3–7 files joined with
   relative imports, exercising the `resolveImportsRecursively` →
   sources-map → `D4rt.execute(library:, sources:, name: 'build')`
-  pipeline that `SourceFlutterD4rt.buildMultiFile` drives.
+  pipeline that `FlutterD4rt.buildMultiFile` drives.
 - **Entry shape:** `main.dart` must export `Widget build(BuildContext)`
   that returns the top-level widget (typically a `MaterialApp`).
 - **State management:** prefer the canonical pattern that worked
@@ -545,7 +545,7 @@ explicit `FocusNode`s.
 
 **Exercises:** `TextEditingController` + `FocusNode`,
 hand-rolled localised parsing/formatting (`.`/`,` decimal
-separators, JPY 0-decimals, EUR `€ ` prefix), `Slider`, `Stepper`-ish
+separators, JPY 0-decimals, EUR `€` prefix with a space), `Slider`, `Stepper`-ish
 UI built from `IconButton`s, focus traversal via
 `FocusTraversalGroup`, `DropdownButton<Currency>`.
 

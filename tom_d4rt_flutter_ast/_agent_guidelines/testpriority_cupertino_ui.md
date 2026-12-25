@@ -1,12 +1,13 @@
-# Test Priority: cupertino
+# Test Priority: cupertino_ui
 
 The hand-maintained tiers of the bridged classes, the input of `tool/testplan_report.dart`. Every row names a class the bridges register (the guard `test/testplan_fresh_test.dart` checks it); a bridged class no priority file names is Hardly Relevant. The counts and coverage are measured in the generated `testplan_*.md` files.
 
 ## Essential
+
 Core Cupertino (iOS-style) widgets used in most iOS-styled apps.
 
 | Class | Description |
-|-------|-------------|
+| --- | --- |
 | CupertinoApp | iOS application |
 | CupertinoPageScaffold | Page scaffold |
 | CupertinoTabScaffold | Tab scaffold |
@@ -52,10 +53,11 @@ Core Cupertino (iOS-style) widgets used in most iOS-styled apps.
 | CupertinoLocalizations | Localization |
 
 ## Important
+
 Commonly used Cupertino widgets and configuration classes.
 
 | Class | Description |
-|-------|-------------|
+| --- | --- |
 | DefaultCupertinoLocalizations | Default locale |
 | CupertinoModalPopupRoute | Modal route |
 | CupertinoDialogRoute | Dialog route |
@@ -85,10 +87,11 @@ Commonly used Cupertino widgets and configuration classes.
 | CupertinoPageTransitionsBuilder | iOS transition |
 
 ## Secondary
+
 Specialized Cupertino widgets and utilities.
 
 | Class | Description |
-|-------|-------------|
+| --- | --- |
 | CupertinoPickerDefaultSelectionOverlay | Selection overlay |
 | ObstructingPreferredSizeWidget | Obstructing widget |
 | CupertinoPage | Page widget |
@@ -100,7 +103,8 @@ Specialized Cupertino widgets and utilities.
 | CupertinoSpellCheckSuggestionsToolbar | Spell toolbar |
 
 ## Hardly Relevant
+
 Internal/render/private classes rarely used directly.
 
 | Class | Description |
-|-------|-------------|
+| --- | --- |

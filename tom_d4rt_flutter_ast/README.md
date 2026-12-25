@@ -21,7 +21,7 @@ widget code in an `AstBundle`, execute it at runtime, and render the result — 
 app-store cycle.
 
 > **Which package should I use?** Start with the **source-based**
-> [`tom_d4rt_flutter`](../tom_d4rt_flutter) (`SourceFlutterD4rt`) — it is the
+> [`tom_d4rt_flutter`](../tom_d4rt_flutter) (`FlutterD4rt`) — it is the
 > primary, recommended Flutter integration. It parses Dart source directly, has
 > the simplest workflow, and covers desktop and mobile development. Reach for
 > **this** AST-based package only when you specifically need the analyzer-free

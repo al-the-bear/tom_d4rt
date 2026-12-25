@@ -1,5 +1,25 @@
 # Changelog
 
+## 2.1.4
+
+### Changed — `FlutterD4rt` is the entry class, as in tom_d4rt_flutter_ast
+
+`SourceFlutterD4rt` is renamed `FlutterD4rt` (`lib/src/flutter_d4rt.dart`)
+and `SourceFlutterD4rtException` `FlutterD4rtException`, so both Flutter twins
+share one entry-class name. The old names stay as deprecated typedefs:
+`@Deprecated('Use FlutterD4rt') typedef SourceFlutterD4rt = FlutterD4rt;`.
+
+### Changed — the runtime registrations use material_ui and are derived
+
+`lib/src/d4rt_runtime_registrations.dart` takes `ButtonSegment`,
+`DropdownMenuEntry`, `DropdownMenuItem`, `ScaffoldState`, `ThemeData` and
+`ThemeExtension` from `package:material_ui`, the library the bridges are
+generated from, so its proxies and the bridges name the same types. The file is
+now written by tom_d4rt_flutter_ast's `tool/sync_shared_user_bridges.dart` from
+that twin's copy (only the interpreter import differs) and must not be edited
+here; the tool's `--check`, the repository's pre-commit hook and both twins'
+`test/run_guard_tests.sh` refuse a copy that differs.
+
 ## 2.1.3
 
 ### Changed — the Material and Cupertino bridges come from material_ui / cupertino_ui

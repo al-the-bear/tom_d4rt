@@ -1,6 +1,6 @@
 /// Test runner that reads Dart source scripts from disk and sends them to the
 /// tom_d4rt_flutter_test_app via HTTP for execution by the source-based
-/// [SourceFlutterD4rt] interpreter.
+/// [FlutterD4rt] interpreter.
 ///
 /// Scripts live in the shared corpus, outside this package — see
 /// [SendTestRunner.scriptsPath]. The AST and source-direct suites deliberately

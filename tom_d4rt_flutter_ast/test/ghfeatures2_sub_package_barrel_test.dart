@@ -13,8 +13,7 @@
 // registers a sub-package barrel with only its own package's declarations.
 // The same in tom_d4rt_flutter (test/ghfeatures2_sub_package_barrel_test.dart).
 
-// ignore: deprecated_member_use - Flutter 3.50 deprecates this barrel for material_ui / cupertino_ui; the move is 04a_flutterm6.
-import 'package:flutter/cupertino.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:tom_ast_generator/tom_ast_generator.dart' show AstBundler;
 import 'package:tom_d4rt_flutter_ast/tom_d4rt_flutter_ast.dart';

@@ -1,6 +1,6 @@
 // Entry point for the particle-field D4rt sample (example #10).
 //
-// The in-tester harness (`SourceFlutterD4rt.buildMultiFile`) calls
+// The in-tester harness (`FlutterD4rt.buildMultiFile`) calls
 // a top-level `Widget build(BuildContext)` rather than `main()`, so
 // this file exposes that contract directly. When run as a real
 // Flutter app you can wrap it with `runApp((c) => build(c))` from

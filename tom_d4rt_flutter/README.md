@@ -9,7 +9,7 @@
 
 `tom_d4rt_flutter` is the reusable library at the centre of the Flutter-facing
 D4rt stack, and the **primary, recommended** way to run interpreted Dart UI on
-Flutter. It exposes `SourceFlutterD4rt`: a `tom_d4rt` interpreter pre-loaded
+Flutter. It exposes `FlutterD4rt`: a `tom_d4rt` interpreter pre-loaded
 with the full generated Flutter Material bridge surface (22 generated files
 under `lib/src/bridges/`: 18 bridge files and the relaxer file's four parts) plus hand-written runtime registrations
 (interface proxies, type relaxers, generic factories) and the
@@ -51,16 +51,16 @@ without the analyzer.
 ```dart
 import 'package:tom_d4rt_flutter/tom_d4rt_flutter.dart';
 
-final runner = SourceFlutterD4rt();
+final runner = FlutterD4rt();
 final widget = runner.build(source, context); // interpret + render
 ```
 
 The barrel (`lib/tom_d4rt_flutter.dart`) exports:
 
-- `SourceFlutterD4rt` / `SourceFlutterD4rtException` — the interpreter runner.
+- `FlutterD4rt` / `FlutterD4rtException` — the interpreter runner.
 - The sample-source types (`SampleProgram`, `SampleSource`, `createSampleSource`,
   `DiskSampleSource`, `AssetSampleSource`, `buildDiskProgram`, …) used to load
-  multi-file sample apps; `SourceFlutterD4rt.buildMultiFile` builds these
+  multi-file sample apps; `FlutterD4rt.buildMultiFile` builds these
   directly.
 
 | Entry point | Use it for |
@@ -76,7 +76,7 @@ The barrel (`lib/tom_d4rt_flutter.dart`) exports:
 
 A D4rt UI script is ordinary Dart: it declares a top-level
 `Widget build(BuildContext context)` function that returns a widget tree built
-from the **real** Flutter Material classes. `SourceFlutterD4rt.build` parses the
+from the **real** Flutter Material classes. `FlutterD4rt.build` parses the
 source, calls that function, and hands you back a live `Widget` you can drop
 straight into your tree.
 
@@ -86,7 +86,7 @@ import 'package:tom_d4rt_flutter/tom_d4rt_flutter.dart';
 
 // The interpreter pre-loaded with the full Flutter Material bridge surface.
 // Construct it once and reuse it across builds.
-final runner = SourceFlutterD4rt();
+final runner = FlutterD4rt();
 
 // In a real app this string would be fetched from a server, a file, or a
 // text field — here it is inline for clarity.
@@ -158,7 +158,7 @@ off-frame; the idiomatic call site is a post-first-frame callback (or a
 splash screen / background microtask):
 
 ```dart
-final runner = SourceFlutterD4rt();
+final runner = FlutterD4rt();
 
 @override
 void initState() {
@@ -179,7 +179,7 @@ short-circuit.
 
 | Doc | What it covers |
 | --- | --- |
-| [doc/tom_d4rt_flutter_user_guide.md](doc/tom_d4rt_flutter_user_guide.md) | **Authoritative Flutter-runtime guide** — `SourceFlutterD4rt`, the four execution entry points, multi-file programs, extension registration, performance/GC, and the known-limits summary. |
+| [doc/tom_d4rt_flutter_user_guide.md](doc/tom_d4rt_flutter_user_guide.md) | **Authoritative Flutter-runtime guide** — `FlutterD4rt`, the four execution entry points, multi-file programs, extension registration, performance/GC, and the known-limits summary. |
 | [doc/tom_d4rt_flutter_limitations.md](doc/tom_d4rt_flutter_limitations.md) | Full bridge-adapter limits catalogue (Flutter-runtime delta) with per-case script workarounds. |
 | [doc/manual_bridge_interventions.md](doc/manual_bridge_interventions.md) | The hand-written runtime registrations layered on top of the generated bridges — interface proxies, type relaxers, generic factories, and `d4rt_user_bridges/` overrides — and why each is needed. |
 | [../tom_d4rt/doc/d4rt_user_guide.md](../tom_d4rt/doc/d4rt_user_guide.md) | Base interpreter — language subset, bridging model, shared semantics. |
@@ -205,7 +205,7 @@ short-circuit.
 
 The companion **`tom_d4rt_flutter_test`** project holds 33 self-contained
 example apps under `tom_d4rt_flutter_test/example/`, each a multi-file D4rt
-program rendered through `SourceFlutterD4rt`. They double as the broadest
+program rendered through `FlutterD4rt`. They double as the broadest
 real-world exercise of the bridge surface:
 
 | | | | |
@@ -234,7 +234,7 @@ be compared app-for-app.
 For a single, repo-curated starter see the
 [`d4rt_flutter_sample`](../tom_d4rt_samples/d4rt_flutter_sample/README.md) in
 the shared `tom_d4rt_samples` collection — a focused Flutter-Material script
-rendered through `SourceFlutterD4rt`, sitting alongside the interpreter, dcli,
+rendered through `FlutterD4rt`, sitting alongside the interpreter, dcli,
 and advanced samples. This package's own [`example/`](example/README.md) folder
 holds the minimal library-usage snippet.
 

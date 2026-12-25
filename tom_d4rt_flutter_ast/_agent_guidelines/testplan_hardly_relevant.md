@@ -4,7 +4,7 @@
 
 The bridged names the priority files classify as Hardly Relevant, and every bridged name they do not classify. Status: ✅ a script a running corpus test sends uses the class in its code; 🟨 only scripts no running test sends (skipped or not wired) use it; ⬜ no script uses it. "Used" means named in code - not in a comment or a string, and not as a class the script declares itself.
 
-- **Exercised:** 701 of 1025 (68.4%)
+- **Exercised:** 701 of 1290 (54.3%)
 
 ## animation (30)
 
@@ -48,7 +48,7 @@ The bridged names the priority files classify as Hardly Relevant, and every brid
 | CharacterRange | Char range | ⬜ |  |
 | Characters | String characters | ⬜ |  |
 
-## cupertino (14)
+## cupertino_ui (133)
 
 | Name | Description | Status | Scripts |
 |------|-------------|--------|---------|
@@ -59,9 +59,128 @@ The bridged names the priority files classify as Hardly Relevant, and every brid
 | CupertinoLinearActivityIndicator | (not classified) | ✅ | cupertino/cupertino_linear_activity_indicator_test.dart |
 | CupertinoListSectionType | (not classified) | ✅ | cupertino/cupertino_list_section_type_test.dart |
 | CupertinoListTileChevron | (not classified) | ✅ | cupertino/cupertino_list_tile_chevron_test.dart, cupertino/cupertino_sections_test.dart, cupertino/cupertino_text_selection_handle_controls_test.dart, +3 |
+| CupertinoLocalizationAf | (not classified) | ⬜ |  |
+| CupertinoLocalizationAm | (not classified) | ⬜ |  |
+| CupertinoLocalizationAr | (not classified) | ⬜ |  |
+| CupertinoLocalizationAs | (not classified) | ⬜ |  |
+| CupertinoLocalizationAz | (not classified) | ⬜ |  |
+| CupertinoLocalizationBe | (not classified) | ⬜ |  |
+| CupertinoLocalizationBg | (not classified) | ⬜ |  |
+| CupertinoLocalizationBn | (not classified) | ⬜ |  |
+| CupertinoLocalizationBo | (not classified) | ⬜ |  |
+| CupertinoLocalizationBs | (not classified) | ⬜ |  |
+| CupertinoLocalizationCa | (not classified) | ⬜ |  |
+| CupertinoLocalizationCs | (not classified) | ⬜ |  |
+| CupertinoLocalizationCy | (not classified) | ⬜ |  |
+| CupertinoLocalizationDa | (not classified) | ⬜ |  |
+| CupertinoLocalizationDe | (not classified) | ⬜ |  |
+| CupertinoLocalizationDeCh | (not classified) | ⬜ |  |
+| CupertinoLocalizationEl | (not classified) | ⬜ |  |
+| CupertinoLocalizationEn | (not classified) | ⬜ |  |
+| CupertinoLocalizationEnAu | (not classified) | ⬜ |  |
+| CupertinoLocalizationEnCa | (not classified) | ⬜ |  |
+| CupertinoLocalizationEnGb | (not classified) | ⬜ |  |
+| CupertinoLocalizationEnIe | (not classified) | ⬜ |  |
+| CupertinoLocalizationEnIn | (not classified) | ⬜ |  |
+| CupertinoLocalizationEnNz | (not classified) | ⬜ |  |
+| CupertinoLocalizationEnSg | (not classified) | ⬜ |  |
+| CupertinoLocalizationEnZa | (not classified) | ⬜ |  |
+| CupertinoLocalizationEs | (not classified) | ⬜ |  |
+| CupertinoLocalizationEs419 | (not classified) | ⬜ |  |
+| CupertinoLocalizationEsAr | (not classified) | ⬜ |  |
+| CupertinoLocalizationEsBo | (not classified) | ⬜ |  |
+| CupertinoLocalizationEsCl | (not classified) | ⬜ |  |
+| CupertinoLocalizationEsCo | (not classified) | ⬜ |  |
+| CupertinoLocalizationEsCr | (not classified) | ⬜ |  |
+| CupertinoLocalizationEsDo | (not classified) | ⬜ |  |
+| CupertinoLocalizationEsEc | (not classified) | ⬜ |  |
+| CupertinoLocalizationEsGt | (not classified) | ⬜ |  |
+| CupertinoLocalizationEsHn | (not classified) | ⬜ |  |
+| CupertinoLocalizationEsMx | (not classified) | ⬜ |  |
+| CupertinoLocalizationEsNi | (not classified) | ⬜ |  |
+| CupertinoLocalizationEsPa | (not classified) | ⬜ |  |
+| CupertinoLocalizationEsPe | (not classified) | ⬜ |  |
+| CupertinoLocalizationEsPr | (not classified) | ⬜ |  |
+| CupertinoLocalizationEsPy | (not classified) | ⬜ |  |
+| CupertinoLocalizationEsSv | (not classified) | ⬜ |  |
+| CupertinoLocalizationEsUs | (not classified) | ⬜ |  |
+| CupertinoLocalizationEsUy | (not classified) | ⬜ |  |
+| CupertinoLocalizationEsVe | (not classified) | ⬜ |  |
+| CupertinoLocalizationEt | (not classified) | ⬜ |  |
+| CupertinoLocalizationEu | (not classified) | ⬜ |  |
+| CupertinoLocalizationFa | (not classified) | ⬜ |  |
+| CupertinoLocalizationFi | (not classified) | ⬜ |  |
+| CupertinoLocalizationFil | (not classified) | ⬜ |  |
+| CupertinoLocalizationFr | (not classified) | ⬜ |  |
+| CupertinoLocalizationFrCa | (not classified) | ⬜ |  |
+| CupertinoLocalizationGa | (not classified) | ⬜ |  |
+| CupertinoLocalizationGl | (not classified) | ⬜ |  |
+| CupertinoLocalizationGsw | (not classified) | ⬜ |  |
+| CupertinoLocalizationGu | (not classified) | ⬜ |  |
+| CupertinoLocalizationHe | (not classified) | ⬜ |  |
+| CupertinoLocalizationHi | (not classified) | ⬜ |  |
+| CupertinoLocalizationHr | (not classified) | ⬜ |  |
+| CupertinoLocalizationHu | (not classified) | ⬜ |  |
+| CupertinoLocalizationHy | (not classified) | ⬜ |  |
+| CupertinoLocalizationId | (not classified) | ⬜ |  |
+| CupertinoLocalizationIs | (not classified) | ⬜ |  |
+| CupertinoLocalizationIt | (not classified) | ⬜ |  |
+| CupertinoLocalizationJa | (not classified) | ⬜ |  |
+| CupertinoLocalizationKa | (not classified) | ⬜ |  |
+| CupertinoLocalizationKk | (not classified) | ⬜ |  |
+| CupertinoLocalizationKm | (not classified) | ⬜ |  |
+| CupertinoLocalizationKn | (not classified) | ⬜ |  |
+| CupertinoLocalizationKo | (not classified) | ⬜ |  |
+| CupertinoLocalizationKy | (not classified) | ⬜ |  |
+| CupertinoLocalizationLo | (not classified) | ⬜ |  |
+| CupertinoLocalizationLt | (not classified) | ⬜ |  |
+| CupertinoLocalizationLv | (not classified) | ⬜ |  |
+| CupertinoLocalizationMk | (not classified) | ⬜ |  |
+| CupertinoLocalizationMl | (not classified) | ⬜ |  |
+| CupertinoLocalizationMn | (not classified) | ⬜ |  |
+| CupertinoLocalizationMr | (not classified) | ⬜ |  |
+| CupertinoLocalizationMs | (not classified) | ⬜ |  |
+| CupertinoLocalizationMy | (not classified) | ⬜ |  |
+| CupertinoLocalizationNb | (not classified) | ⬜ |  |
+| CupertinoLocalizationNe | (not classified) | ⬜ |  |
+| CupertinoLocalizationNl | (not classified) | ⬜ |  |
+| CupertinoLocalizationNo | (not classified) | ⬜ |  |
+| CupertinoLocalizationOr | (not classified) | ⬜ |  |
+| CupertinoLocalizationPa | (not classified) | ⬜ |  |
+| CupertinoLocalizationPl | (not classified) | ⬜ |  |
+| CupertinoLocalizationPt | (not classified) | ⬜ |  |
+| CupertinoLocalizationPtPt | (not classified) | ⬜ |  |
+| CupertinoLocalizationRo | (not classified) | ⬜ |  |
+| CupertinoLocalizationRu | (not classified) | ⬜ |  |
+| CupertinoLocalizationSi | (not classified) | ⬜ |  |
+| CupertinoLocalizationSk | (not classified) | ⬜ |  |
+| CupertinoLocalizationSl | (not classified) | ⬜ |  |
+| CupertinoLocalizationSq | (not classified) | ⬜ |  |
+| CupertinoLocalizationSr | (not classified) | ⬜ |  |
+| CupertinoLocalizationSrCyrl | (not classified) | ⬜ |  |
+| CupertinoLocalizationSrLatn | (not classified) | ⬜ |  |
+| CupertinoLocalizationSv | (not classified) | ⬜ |  |
+| CupertinoLocalizationSw | (not classified) | ⬜ |  |
+| CupertinoLocalizationTa | (not classified) | ⬜ |  |
+| CupertinoLocalizationTe | (not classified) | ⬜ |  |
+| CupertinoLocalizationTh | (not classified) | ⬜ |  |
+| CupertinoLocalizationTl | (not classified) | ⬜ |  |
+| CupertinoLocalizationTr | (not classified) | ⬜ |  |
+| CupertinoLocalizationUg | (not classified) | ⬜ |  |
+| CupertinoLocalizationUk | (not classified) | ⬜ |  |
+| CupertinoLocalizationUr | (not classified) | ⬜ |  |
+| CupertinoLocalizationUz | (not classified) | ⬜ |  |
+| CupertinoLocalizationVi | (not classified) | ⬜ |  |
+| CupertinoLocalizationZh | (not classified) | ⬜ |  |
+| CupertinoLocalizationZhHans | (not classified) | ⬜ |  |
+| CupertinoLocalizationZhHant | (not classified) | ⬜ |  |
+| CupertinoLocalizationZhHantHk | (not classified) | ⬜ |  |
+| CupertinoLocalizationZhHantTw | (not classified) | ⬜ |  |
+| CupertinoLocalizationZu | (not classified) | ⬜ |  |
 | CupertinoMenuEntry | (not classified) | ✅ | cupertino/cupertino_menu_anchor_test.dart |
 | CupertinoThumbPainter | (not classified) | ✅ | cupertino/cupertino_thumb_painter_test.dart |
 | ExpansionTileTransitionMode | (not classified) | ✅ | cupertino/cupertino_expansion_tile_test.dart, cupertino/expansion_tile_transition_mode_test.dart |
+| GlobalCupertinoLocalizations | (not classified) | ⬜ |  |
 | InheritedCupertinoTheme | (not classified) | ⬜ |  |
 | NavigationBarBottomMode | (not classified) | ✅ | cupertino/navigation_bar_bottom_mode_test.dart |
 | OverlayVisibilityMode | (not classified) | ✅ | cupertino/cupertino_secondary_test.dart, cupertino/form_test.dart, cupertino/overlay_visibility_mode_test.dart, +1 |
@@ -103,6 +222,7 @@ The bridged names the priority files classify as Hardly Relevant, and every brid
 | FramePhase | (not classified) | ✅ | dart_ui/frame_phase_test.dart |
 | HitTestRequest | (not classified) | ✅ | dart_ui/hit_test_request_response_test.dart |
 | HitTestResponse | (not classified) | ✅ | dart_ui/hit_test_request_response_test.dart |
+| Hyphens | (not classified) | ⬜ |  |
 | ImageByteFormat | (not classified) | ✅ | dart_ui/dart_ui_image_codec_test.dart, dart_ui/image_byte_format_test.dart, rendering/render_repaint_boundary_test.dart |
 | ImageFilterEngineLayer | Image filter layer | ✅ | dart_ui/image_filter_engine_layer_test.dart |
 | ImageSamplerSlot | Shader image sampler | ⬜ |  |
@@ -153,7 +273,6 @@ The bridged names the priority files classify as Hardly Relevant, and every brid
 | VertexMode | (not classified) | ✅ | dart_ui/vertex_mode_test.dart, dart_ui/vertices_test.dart, retest/dart_ui/vertex_mode_test.dart |
 | ViewFocusDirection | (not classified) | ✅ | dart_ui/view_focus_direction_test.dart, dart_ui/view_focus_event_test.dart |
 | ViewFocusState | (not classified) | ✅ | dart_ui/view_focus_event_test.dart, dart_ui/view_focus_state_test.dart |
-| WindowPadding | (not classified) | ⬜ |  |
 
 ## foundation (36)
 
@@ -245,7 +364,14 @@ The bridged names the priority files classify as Hardly Relevant, and every brid
 | VelocityEstimate | (not classified) | ✅ | gestures/velocity_drag_test.dart |
 | VelocityTracker | (not classified) | ✅ | gestures/i_o_s_scroll_view_fling_velocity_tracker_test.dart, gestures/velocity_drag_test.dart |
 
-## material (163)
+## intl (2)
+
+| Name | Description | Status | Scripts |
+|------|-------------|--------|---------|
+| DateFormat | (not classified) | ⬜ |  |
+| NumberFormat | (not classified) | ⬜ |  |
+
+## material_ui (298)
 
 | Name | Description | Status | Scripts |
 |------|-------------|--------|---------|
@@ -261,7 +387,11 @@ The bridged names the priority files classify as Hardly Relevant, and every brid
 | BottomNavigationBarType | (not classified) | ✅ | material/badge_test.dart, material/bottom_navigation_bar_theme_data_test.dart, material/bottom_navigation_bar_theme_test.dart, +5 |
 | ButtonBarLayoutBehavior | (not classified) | ✅ | material/button_bar_layout_behavior_test.dart |
 | ButtonBarTheme | (not classified) | ✅ | material/button_bar_theme_test.dart |
+| ButtonShapeVariant | (not classified) | ⬜ |  |
+| ButtonSizeVariant | (not classified) | ⬜ |  |
 | ButtonTextTheme | (not classified) | ✅ | material/button_text_theme_test.dart, retest/material/button_text_theme_test.dart |
+| CalendarDatePickerDayDetails | (not classified) | ⬜ |  |
+| CalendarDatePickerWeekdayDetails | (not classified) | ⬜ |  |
 | CarouselController | (not classified) | ✅ | material/carousel_controller_test.dart |
 | CarouselScrollPhysics | (not classified) | ⬜ |  |
 | CarouselView | (not classified) | ✅ | material/carousel_controller_test.dart |
@@ -271,6 +401,8 @@ The bridged names the priority files classify as Hardly Relevant, and every brid
 | CloseButton | (not classified) | ✅ | material/button_types_test.dart, material/close_button_test.dart, material/drawer_button_test.dart, +2 |
 | CloseButtonIcon | (not classified) | ✅ | material/drawer_button_test.dart |
 | CollapseMode | (not classified) | ✅ | material/collapse_mode_test.dart, material/sliverappbar_test.dart, retest/widgets/render_nested_scroll_view_viewport_test.dart |
+| ContrastLevel | (not classified) | ⬜ |  |
+| CornerRounding | (not classified) | ⬜ |  |
 | CupertinoBasedMaterialThemeData | (not classified) | ⬜ |  |
 | DatePickerEntryMode | (not classified) | ✅ | material/date_picker_entry_mode_test.dart, material/datepicker_widgets_test.dart, material/datetime_utils_test.dart |
 | DatePickerMode | (not classified) | ✅ | material/date_picker_mode_test.dart, material/datepicker_widgets_test.dart, material/datetime_utils_test.dart, +1 |
@@ -310,6 +442,7 @@ The bridged names the priority files classify as Hardly Relevant, and every brid
 | FloatingLabelBehavior | (not classified) | ✅ | material/dropdownform_test.dart, material/floating_label_alignment_test.dart, material/floating_label_behavior_test.dart, +9 |
 | GappedRangeSliderTrackShape | (not classified) | ✅ | material/gapped_range_slider_track_shape_test.dart, retest/material/gapped_range_slider_track_shape_test.dart |
 | GappedSliderTrackShape | (not classified) | ✅ | material/gapped_slider_track_shape_test.dart |
+| GlobalMaterialLocalizations | (not classified) | ⬜ |  |
 | GregorianCalendarDelegate | (not classified) | ⬜ |  |
 | GridTile | (not classified) | ✅ | material/grid_tile_bar_test.dart, material/grid_tile_test.dart |
 | GridTileBar | (not classified) | ✅ | material/grid_tile_bar_test.dart, material/grid_tile_test.dart |
@@ -317,6 +450,7 @@ The bridged names the priority files classify as Hardly Relevant, and every brid
 | HandleThumbShape | (not classified) | ✅ | material/gapped_slider_track_shape_test.dart |
 | HourFormat | (not classified) | ✅ | material/hour_format_test.dart, retest/material/hour_format_test.dart |
 | IconAlignment | (not classified) | ✅ | material/buttons_test.dart, material/icon_alignment_test.dart, material/text_button_test.dart |
+| IconButtonWidthVariant | (not classified) | ⬜ |  |
 | Icons | (not classified) | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_behavior_test.dart, +1820 |
 | InkDecoration | (not classified) | ⬜ |  |
 | InkSparkle | (not classified) | ✅ | material/ink_sparkle_test.dart |
@@ -327,12 +461,136 @@ The bridged names the priority files classify as Hardly Relevant, and every brid
 | ListTileControlAffinity | (not classified) | ✅ | material/checkbox_list_tile_test.dart, material/divider_listtile_test.dart, material/expansion_test.dart, +9 |
 | ListTileStyle | (not classified) | ✅ | material/list_tile_style_test.dart, material/listtile_test.dart |
 | ListTileTitleAlignment | (not classified) | ✅ | material/list_tile_title_alignment_test.dart, material/listtile_test.dart |
+| LoadingIndicator | (not classified) | ⬜ |  |
+| LoadingIndicatorTheme | (not classified) | ⬜ |  |
+| LoadingIndicatorThemeData | (not classified) | ⬜ |  |
 | Magnifier | (not classified) | ✅ | material/magnifier_test.dart |
 | MaterialBannerClosedReason | (not classified) | ✅ | material/fablocation_messenger_test.dart, material/material_banner_closed_reason_test.dart, material/scaffold_messenger_test.dart, +1 |
+| MaterialLocalizationAf | (not classified) | ⬜ |  |
+| MaterialLocalizationAm | (not classified) | ⬜ |  |
+| MaterialLocalizationAr | (not classified) | ⬜ |  |
+| MaterialLocalizationAs | (not classified) | ⬜ |  |
+| MaterialLocalizationAz | (not classified) | ⬜ |  |
+| MaterialLocalizationBe | (not classified) | ⬜ |  |
+| MaterialLocalizationBg | (not classified) | ⬜ |  |
+| MaterialLocalizationBn | (not classified) | ⬜ |  |
+| MaterialLocalizationBo | (not classified) | ⬜ |  |
+| MaterialLocalizationBs | (not classified) | ⬜ |  |
+| MaterialLocalizationCa | (not classified) | ⬜ |  |
+| MaterialLocalizationCs | (not classified) | ⬜ |  |
+| MaterialLocalizationCy | (not classified) | ⬜ |  |
+| MaterialLocalizationDa | (not classified) | ⬜ |  |
+| MaterialLocalizationDe | (not classified) | ⬜ |  |
+| MaterialLocalizationDeCh | (not classified) | ⬜ |  |
+| MaterialLocalizationEl | (not classified) | ⬜ |  |
+| MaterialLocalizationEn | (not classified) | ⬜ |  |
+| MaterialLocalizationEnAu | (not classified) | ⬜ |  |
+| MaterialLocalizationEnCa | (not classified) | ⬜ |  |
+| MaterialLocalizationEnGb | (not classified) | ⬜ |  |
+| MaterialLocalizationEnIe | (not classified) | ⬜ |  |
+| MaterialLocalizationEnIn | (not classified) | ⬜ |  |
+| MaterialLocalizationEnNz | (not classified) | ⬜ |  |
+| MaterialLocalizationEnSg | (not classified) | ⬜ |  |
+| MaterialLocalizationEnZa | (not classified) | ⬜ |  |
+| MaterialLocalizationEs | (not classified) | ⬜ |  |
+| MaterialLocalizationEs419 | (not classified) | ⬜ |  |
+| MaterialLocalizationEsAr | (not classified) | ⬜ |  |
+| MaterialLocalizationEsBo | (not classified) | ⬜ |  |
+| MaterialLocalizationEsCl | (not classified) | ⬜ |  |
+| MaterialLocalizationEsCo | (not classified) | ⬜ |  |
+| MaterialLocalizationEsCr | (not classified) | ⬜ |  |
+| MaterialLocalizationEsDo | (not classified) | ⬜ |  |
+| MaterialLocalizationEsEc | (not classified) | ⬜ |  |
+| MaterialLocalizationEsGt | (not classified) | ⬜ |  |
+| MaterialLocalizationEsHn | (not classified) | ⬜ |  |
+| MaterialLocalizationEsMx | (not classified) | ⬜ |  |
+| MaterialLocalizationEsNi | (not classified) | ⬜ |  |
+| MaterialLocalizationEsPa | (not classified) | ⬜ |  |
+| MaterialLocalizationEsPe | (not classified) | ⬜ |  |
+| MaterialLocalizationEsPr | (not classified) | ⬜ |  |
+| MaterialLocalizationEsPy | (not classified) | ⬜ |  |
+| MaterialLocalizationEsSv | (not classified) | ⬜ |  |
+| MaterialLocalizationEsUs | (not classified) | ⬜ |  |
+| MaterialLocalizationEsUy | (not classified) | ⬜ |  |
+| MaterialLocalizationEsVe | (not classified) | ⬜ |  |
+| MaterialLocalizationEt | (not classified) | ⬜ |  |
+| MaterialLocalizationEu | (not classified) | ⬜ |  |
+| MaterialLocalizationFa | (not classified) | ⬜ |  |
+| MaterialLocalizationFi | (not classified) | ⬜ |  |
+| MaterialLocalizationFil | (not classified) | ⬜ |  |
+| MaterialLocalizationFr | (not classified) | ⬜ |  |
+| MaterialLocalizationFrCa | (not classified) | ⬜ |  |
+| MaterialLocalizationGa | (not classified) | ⬜ |  |
+| MaterialLocalizationGl | (not classified) | ⬜ |  |
+| MaterialLocalizationGsw | (not classified) | ⬜ |  |
+| MaterialLocalizationGu | (not classified) | ⬜ |  |
+| MaterialLocalizationHe | (not classified) | ⬜ |  |
+| MaterialLocalizationHi | (not classified) | ⬜ |  |
+| MaterialLocalizationHr | (not classified) | ⬜ |  |
+| MaterialLocalizationHu | (not classified) | ⬜ |  |
+| MaterialLocalizationHy | (not classified) | ⬜ |  |
+| MaterialLocalizationId | (not classified) | ⬜ |  |
+| MaterialLocalizationIs | (not classified) | ⬜ |  |
+| MaterialLocalizationIt | (not classified) | ⬜ |  |
+| MaterialLocalizationJa | (not classified) | ⬜ |  |
+| MaterialLocalizationKa | (not classified) | ⬜ |  |
+| MaterialLocalizationKk | (not classified) | ⬜ |  |
+| MaterialLocalizationKm | (not classified) | ⬜ |  |
+| MaterialLocalizationKn | (not classified) | ⬜ |  |
+| MaterialLocalizationKo | (not classified) | ⬜ |  |
+| MaterialLocalizationKy | (not classified) | ⬜ |  |
+| MaterialLocalizationLo | (not classified) | ⬜ |  |
+| MaterialLocalizationLt | (not classified) | ⬜ |  |
+| MaterialLocalizationLv | (not classified) | ⬜ |  |
+| MaterialLocalizationMk | (not classified) | ⬜ |  |
+| MaterialLocalizationMl | (not classified) | ⬜ |  |
+| MaterialLocalizationMn | (not classified) | ⬜ |  |
+| MaterialLocalizationMr | (not classified) | ⬜ |  |
+| MaterialLocalizationMs | (not classified) | ⬜ |  |
+| MaterialLocalizationMy | (not classified) | ⬜ |  |
+| MaterialLocalizationNb | (not classified) | ⬜ |  |
+| MaterialLocalizationNe | (not classified) | ⬜ |  |
+| MaterialLocalizationNl | (not classified) | ⬜ |  |
+| MaterialLocalizationNo | (not classified) | ⬜ |  |
+| MaterialLocalizationOr | (not classified) | ⬜ |  |
+| MaterialLocalizationPa | (not classified) | ⬜ |  |
+| MaterialLocalizationPl | (not classified) | ⬜ |  |
+| MaterialLocalizationPs | (not classified) | ⬜ |  |
+| MaterialLocalizationPt | (not classified) | ⬜ |  |
+| MaterialLocalizationPtPt | (not classified) | ⬜ |  |
+| MaterialLocalizationRo | (not classified) | ⬜ |  |
+| MaterialLocalizationRu | (not classified) | ⬜ |  |
+| MaterialLocalizationSi | (not classified) | ⬜ |  |
+| MaterialLocalizationSk | (not classified) | ⬜ |  |
+| MaterialLocalizationSl | (not classified) | ⬜ |  |
+| MaterialLocalizationSq | (not classified) | ⬜ |  |
+| MaterialLocalizationSr | (not classified) | ⬜ |  |
+| MaterialLocalizationSrCyrl | (not classified) | ⬜ |  |
+| MaterialLocalizationSrLatn | (not classified) | ⬜ |  |
+| MaterialLocalizationSv | (not classified) | ⬜ |  |
+| MaterialLocalizationSw | (not classified) | ⬜ |  |
+| MaterialLocalizationTa | (not classified) | ⬜ |  |
+| MaterialLocalizationTe | (not classified) | ⬜ |  |
+| MaterialLocalizationTh | (not classified) | ⬜ |  |
+| MaterialLocalizationTl | (not classified) | ⬜ |  |
+| MaterialLocalizationTr | (not classified) | ⬜ |  |
+| MaterialLocalizationUg | (not classified) | ⬜ |  |
+| MaterialLocalizationUk | (not classified) | ⬜ |  |
+| MaterialLocalizationUr | (not classified) | ⬜ |  |
+| MaterialLocalizationUz | (not classified) | ⬜ |  |
+| MaterialLocalizationVi | (not classified) | ⬜ |  |
+| MaterialLocalizationZh | (not classified) | ⬜ |  |
+| MaterialLocalizationZhHans | (not classified) | ⬜ |  |
+| MaterialLocalizationZhHant | (not classified) | ⬜ |  |
+| MaterialLocalizationZhHantHk | (not classified) | ⬜ |  |
+| MaterialLocalizationZhHantTw | (not classified) | ⬜ |  |
+| MaterialLocalizationZu | (not classified) | ⬜ |  |
 | MaterialPointArcTween | (not classified) | ✅ | material/material_point_arc_tween_test.dart, material/material_rect_arc_tween_test.dart, material/material_rect_center_arc_tween_test.dart |
 | MaterialRectArcTween | (not classified) | ✅ | material/material_rect_arc_tween_test.dart, material/material_rect_center_arc_tween_test.dart |
 | MaterialRectCenterArcTween | (not classified) | ✅ | material/material_rect_center_arc_tween_test.dart |
 | MaterialScrollBehavior | (not classified) | ✅ | material/material_scroll_behavior_test.dart, material/materialapp_test.dart, widgets/android_overscroll_indicator_test.dart, +1 |
+| MaterialShapeBorder | (not classified) | ⬜ |  |
+| MaterialShapes | (not classified) | ⬜ |  |
 | MaterialStateMixin | (not classified) | ⬜ |  |
 | MaterialTapTargetSize | (not classified) | ✅ | dart_ui/vertex_mode_test.dart, material/button_styles_misc_test.dart, material/chip_attributes_test.dart, +10 |
 | MenuAcceleratorCallbackBinding | (not classified) | ✅ | material/menu_accelerator_callback_binding_test.dart |
@@ -370,6 +628,7 @@ The bridged names the priority files classify as Hardly Relevant, and every brid
 | RestorableTimeOfDay | (not classified) | ⬜ |  |
 | RoundRangeSliderThumbShape | (not classified) | ✅ | material/base_range_slider_track_shape_test.dart, material/base_slider_track_shape_test.dart, material/drop_slider_value_indicator_shape_test.dart, +13 |
 | RoundRangeSliderTickMarkShape | (not classified) | ✅ | material/range_slider_tick_mark_shape_test.dart, material/round_range_slider_tick_mark_shape_test.dart |
+| RoundedPolygon | (not classified) | ⬜ |  |
 | RoundedRectRangeSliderTrackShape | (not classified) | ✅ | material/base_range_slider_track_shape_test.dart, material/base_slider_track_shape_test.dart, material/gapped_range_slider_track_shape_test.dart, +8 |
 | RoundedRectRangeSliderValueIndicatorShape | (not classified) | ✅ | material/range_slider_value_indicator_shape_test.dart, material/rounded_rect_range_slider_value_indicator_shape_test.dart |
 | RoundedRectSliderValueIndicatorShape | (not classified) | ✅ | material/rounded_rect_slider_value_indicator_shape_test.dart |
@@ -389,9 +648,11 @@ The bridged names the priority files classify as Hardly Relevant, and every brid
 | SliderInteraction | (not classified) | ✅ | material/slider_interaction_test.dart |
 | SnackBarThemeData | (not classified) | ✅ | material/component_themes_navigation_test.dart, material/component_themes_test.dart, material/fablocation_messenger_test.dart, +4 |
 | SpellCheckSuggestionsToolbarLayoutDelegate | (not classified) | ✅ | material/spell_check_suggestions_toolbar_layout_delegate_test.dart, material/spell_check_suggestions_toolbar_test.dart |
+| Springs | (not classified) | ⬜ |  |
 | StandardFabLocation | (not classified) | ⬜ |  |
 | StepStyle | (not classified) | ✅ | material/step_style_test.dart |
 | StretchMode | (not classified) | ✅ | material/collapse_mode_test.dart, material/sliverappbar_test.dart, material/stretch_mode_test.dart, +2 |
+| StyleVariant | (not classified) | ⬜ |  |
 | TabAlignment | (not classified) | ✅ | material/list_tile_style_test.dart, material/tab_alignment_test.dart, material/tab_bar_theme_data_test.dart, +24 |
 | TabBarScrollController | (not classified) | ✅ | material/tab_bar_scroll_controller_test.dart |
 | TabIndicatorAnimation | (not classified) | ✅ | material/tab_indicator_animation_test.dart |
@@ -413,11 +674,12 @@ The bridged names the priority files classify as Hardly Relevant, and every brid
 | VerticalDivider | (not classified) | ✅ | material/divider_listtile_test.dart, material/divider_test.dart, material/nav_destinations_test.dart, +13 |
 | WidgetStateInputBorder | (not classified) | ⬜ |  |
 
-## meta (1)
+## meta (2)
 
 | Name | Description | Status | Scripts |
 |------|-------------|--------|---------|
 | Immutable | Immutability annotation | ⬜ |  |
+| RecordUse | (not classified) | ⬜ |  |
 
 ## painting (30)
 
@@ -461,7 +723,7 @@ The bridged names the priority files classify as Hardly Relevant, and every brid
 | BoundedFrictionSimulation | Bounded friction | ✅ | physics/bounded_friction_simulation_test.dart |
 | SpringType | (not classified) | ✅ | physics/spring_test.dart, physics/spring_type_test.dart |
 
-## rendering (95)
+## rendering (98)
 
 | Name | Description | Status | Scripts |
 |------|-------------|--------|---------|
@@ -474,6 +736,7 @@ The bridged names the priority files classify as Hardly Relevant, and every brid
 | CacheExtentStyle | (not classified) | ✅ | rendering/cache_extent_style_test.dart, rendering/scroll_cache_extent_test.dart |
 | ChildLayoutHelper | Layout helper | ⬜ |  |
 | ClearSelectionEvent | Clear selection | ✅ | rendering/clear_selection_event_test.dart, widgets/selection_types_test.dart |
+| ClipOverlapBehavior | (not classified) | ⬜ |  |
 | ContainerParentDataMixin | (not classified) | ⬜ |  |
 | CrossAxisAlignment | (not classified) | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_behavior_test.dart, +2040 |
 | DecorationPosition | (not classified) | ✅ | rendering/decoration_position_test.dart, widgets/decorated_sliver_test.dart, widgets/decoratedbox_test.dart |
@@ -518,6 +781,8 @@ The bridged names the priority files classify as Hardly Relevant, and every brid
 | RenderPerformanceOverlay | (not classified) | ⬜ |  |
 | RenderProxySliver | Proxy sliver | ⬜ |  |
 | RenderSliverBoxChildManager | Box child manager | ⬜ |  |
+| RenderSliverClipRRect | (not classified) | ⬜ |  |
+| RenderSliverClipRect | (not classified) | ⬜ |  |
 | RenderSliverConstrainedCrossAxis | Constrained cross | ⬜ |  |
 | RenderSliverCrossAxisGroup | Cross axis group | ⬜ |  |
 | RenderSliverEdgeInsetsPadding | Edge insets padding | ⬜ |  |
@@ -679,11 +944,12 @@ The bridged names the priority files classify as Hardly Relevant, and every brid
 | Vector3 | 3D vector | 🟨 | open_issues/a4_vector_math_64_unreachable_test.dart |
 | Vector4 | (not classified) | ⬜ |  |
 
-## widgets (427)
+## widgets (432)
 
 | Name | Description | Status | Scripts |
 |------|-------------|--------|---------|
 | AbstractLayoutBuilder | Layout builder base | ⬜ |  |
+| AccessibilityServiceExtensions | (not classified) | ⬜ |  |
 | ActionDispatcher | Action dispatch | ✅ | widgets/action_dispatcher_test.dart, widgets/actions_intents_test.dart, widgets/actions_test.dart, +1 |
 | ActionListener | Action listener | ✅ | widgets/action_listener_test.dart, widgets/actions_test.dart |
 | ActivateAction | Activate action | ⬜ |  |
@@ -804,6 +1070,7 @@ The bridged names the priority files classify as Hardly Relevant, and every brid
 | ExtendSelectionToNextWordBoundaryOrCaretLocationIntent | (not classified) | ⬜ |  |
 | ExtendSelectionVerticallyToAdjacentLineIntent | (not classified) | ⬜ |  |
 | ExtendSelectionVerticallyToAdjacentPageIntent | (not classified) | ⬜ |  |
+| FadeInImageTransition | (not classified) | ⬜ |  |
 | Feedback | (not classified) | ⬜ |  |
 | FixedScrollMetrics | (not classified) | ✅ | material/rawscrollbar_test.dart, widgets/scroll_increment_details_test.dart, widgets/scroll_increment_type_test.dart, +2 |
 | Flex | (not classified) | ✅ | gestures/drag_down_details_test.dart, painting/enums_painting_test.dart, widgets/flex_test.dart |
@@ -967,6 +1234,7 @@ The bridged names the priority files classify as Hardly Relevant, and every brid
 | RootBackButtonDispatcher | (not classified) | ✅ | retest/widgets/back_button_listener_test.dart, widgets/back_button_listener_test.dart, widgets/child_back_button_dispatcher_test.dart |
 | RootElementMixin | (not classified) | ⬜ |  |
 | RouteAware | (not classified) | ✅ | widgets/route_observer_test.dart |
+| RouteBarrierDetails | (not classified) | ⬜ |  |
 | RouteInformation | (not classified) | ✅ | material/materialapp_test.dart, widgets/router_test.dart, widgets/widgets_binding_observer_test.dart |
 | RouteInformationReportingType | (not classified) | ✅ | widgets/route_information_reporting_type_test.dart |
 | RouteObserver | (not classified) | ✅ | widgets/route_observer_test.dart |
@@ -1026,6 +1294,8 @@ The bridged names the priority files classify as Hardly Relevant, and every brid
 | SliverChildBuilderDelegate | (not classified) | ✅ | cupertino/cupertino_refresh_mag_test.dart, material/reorderable_material_test.dart, painting/axis_direction_test.dart, +74 |
 | SliverChildDelegate | (not classified) | ✅ | widgets/sliver_child_delegate_test.dart |
 | SliverChildListDelegate | (not classified) | ✅ | material/material_scroll_behavior_test.dart, material/refresh_indicator_state_test.dart, material/refreshindicator_test.dart, +28 |
+| SliverClipRRect | (not classified) | ⬜ |  |
+| SliverClipRect | (not classified) | ⬜ |  |
 | SliverEnsureSemantics | (not classified) | ✅ | widgets/sliver_ensure_semantics_test.dart |
 | SliverFadeTransition | (not classified) | ✅ | widgets/fadetransition_test.dart |
 | SliverMultiBoxAdaptorElement | (not classified) | ⬜ |  |

@@ -1,5 +1,33 @@
 # Changelog
 
+## 2.1.4
+
+### Changed — the runtime registrations use material_ui and are the source of both twins
+
+`lib/src/d4rt_runtime_registrations.dart` takes `ButtonSegment`,
+`DropdownMenuEntry`, `DropdownMenuItem`, `ScaffoldState`, `ThemeData` and
+`ThemeExtension` from `package:material_ui`, the library the bridges are
+generated from, so its proxies and the bridges name the same types.
+
+`tool/sync_shared_user_bridges.dart` now also writes tom_d4rt_flutter's copy of
+the registrations from this one, replacing the block of `package:tom_d4rt_ast/`
+imports with `package:tom_d4rt/d4rt.dart` under a banner and changing nothing
+else; `--check` covers it, from the repository's pre-commit hook and both twins'
+`test/run_guard_tests.sh`, and `test/sync_shared_user_bridges_test.dart` holds
+the rewrite (SYNC-REG-1..5) and the committed copy. The line-by-line comparison
+`sce165_runtime_registrations_mirror_test.dart` is retired: a derived copy
+needs no comparison below its prologue.
+
+### Changed — testplans follow the libraries the bridges come from
+
+The test priorities classify the Material and Cupertino classes in
+`testpriority_material_ui.md` / `testpriority_cupertino_ui.md`, and
+`ChangeNotifier`, `ValueNotifier`, `Listenable` and `ValueListenable` in
+`testpriority_listen.md` (Flutter 3.50 declares them in `package:listen`);
+`tool/testplan_report.dart` counts an unprefixed name a script reaches through
+`package:material_ui` or `package:cupertino_ui` as Flutter's, and the testplans
+are regenerated.
+
 ## 2.1.3
 
 ### Changed — the Material and Cupertino bridges come from material_ui / cupertino_ui

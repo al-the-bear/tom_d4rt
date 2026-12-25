@@ -21,7 +21,7 @@ The bridged names the priority files classify as Important. Status: ✅ a script
 | TweenSequence | Sequenced tweens | ✅ | animation/animatable_test.dart, animation/tweensequence_test.dart, widgets/align_transition_test.dart, +2 |
 | TweenSequenceItem | Sequence item | ✅ | animation/animatable_test.dart, animation/tweensequence_test.dart, widgets/align_transition_test.dart, +2 |
 
-## cupertino (27)
+## cupertino_ui (27)
 
 | Name | Description | Status | Scripts |
 |------|-------------|--------|---------|
@@ -121,7 +121,7 @@ The bridged names the priority files classify as Important. Status: ✅ a script
 | Velocity | Movement velocity | ✅ | gestures/class_test.dart, gestures/details_test.dart, gestures/drag_test.dart, +6 |
 | VerticalDragGestureRecognizer | Vertical drag | ✅ | gestures/drag_gesture_recognizer_test.dart, gestures/one_sequence_gesture_recognizer_test.dart, gestures/recognizers_test.dart, +3 |
 
-## material (107)
+## material_ui (107)
 
 | Name | Description | Status | Scripts |
 |------|-------------|--------|---------|

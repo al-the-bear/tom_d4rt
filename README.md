@@ -97,7 +97,7 @@ is the navigation hub for the bridging mechanism docs (categories A–D).
 
 | Package | What it is |
 | --- | --- |
-| [`tom_d4rt_flutter`](tom_d4rt_flutter/README.md) | `SourceFlutterD4rt` plus the generated Flutter Material bridge surface. Interpret a Dart script that builds a `Widget` tree and render it live inside a real `BuildContext`. |
+| [`tom_d4rt_flutter`](tom_d4rt_flutter/README.md) | `FlutterD4rt` plus the generated Flutter Material bridge surface. Interpret a Dart script that builds a `Widget` tree and render it live inside a real `BuildContext`. |
 | [`tom_d4rt_flutter_test`](tom_d4rt_flutter_test/README.md) | Interactive test/demo app for `tom_d4rt_flutter` — a sample-app runner, script playback, and an AI-assisted UI generator over a 37-sample corpus. |
 
 ### Conformance
@@ -171,7 +171,7 @@ With [`tom_d4rt_flutter`](tom_d4rt_flutter/README.md), interpret a script that
 returns a widget tree and render it:
 
 ```dart
-final runner = SourceFlutterD4rt();
+final runner = FlutterD4rt();
 final widget = runner.build<Widget>(uiScript, context); // top-level Widget build(BuildContext)
 ```
 
@@ -251,7 +251,7 @@ above link the relevant files. The most common entry points:
 
 ## Repository layout
 
-```
+```text
 tom_d4rt/              source-based reference interpreter        (foreground)
 tom_d4rt_generator/    bridge generator (d4rtgen)               (tooling)
 tom_d4rt_dcli/         dcli REPL on the source-based engine     (foreground)

@@ -6,8 +6,7 @@
 /// and return native Flutter objects.
 library;
 
-// ignore: deprecated_member_use - Flutter 3.50 deprecates this barrel for material_ui / cupertino_ui; the move is 04a_flutterm6.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 // Host-side source→bundle compiler (test-only; keeps the analyzer toolchain
 // out of the runtime). The runtime executes the resulting AstBundle.

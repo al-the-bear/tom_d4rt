@@ -165,11 +165,20 @@ Map<String, BridgedName> readBridgedNames(String root) {
   return names;
 }
 
+/// Whether [uri] is one of Flutter's libraries: `package:flutter/` and the
+/// Material and Cupertino libraries Flutter 3.50 moved into their own
+/// packages.
+bool _isFlutterLibraryUri(String uri) =>
+    uri.startsWith('package:flutter/') ||
+    uri.startsWith('package:material_ui/') ||
+    uri.startsWith('package:cupertino_ui/');
+
 /// The [BridgedName.key]s of the bridged names a script's code uses, minus
 /// the names it declares itself. A name two libraries declare is attributed
 /// by how the script reaches it: through an import prefix, by that import's
 /// library; unprefixed, by the script's unprefixed imports (Flutter's
-/// libraries before `dart:ui` and `package:vector_math`).
+/// libraries - `package:flutter/`, `package:material_ui/`,
+/// `package:cupertino_ui/` - before `dart:ui` and `package:vector_math`).
 Set<String> usedBridgedKeys(
   String source,
   Map<String, List<BridgedName>> byName,
@@ -191,7 +200,7 @@ Set<String> usedBridgedKeys(
   BridgedName? pick(List<BridgedName> candidates, List<String> uris) {
     BridgedName? first(bool Function(BridgedName) test) =>
         candidates.where(test).firstOrNull;
-    if (uris.any((u) => u.startsWith('package:flutter/'))) {
+    if (uris.any(_isFlutterLibraryUri)) {
       final f = first(
         (b) => b.library != 'dart_ui' && b.library != 'vector_math',
       );

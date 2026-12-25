@@ -2,7 +2,8 @@
 # Two refusals, independent of each other:
 #
 #   1. runner output being committed under a `doc/` folder  (SCD110)
-#   2. the two Flutter twins' user bridges drifting apart   (SCD108)
+#   2. the Flutter twins' derived files drifting apart     (SCD108):
+#      the user bridges and lib/src/d4rt_runtime_registrations.dart
 #
 # Check 1 is first because it is pure path inspection — no interpreter, no
 # subprocess, nothing to provision — so it cannot be skipped by the fail-open
@@ -77,14 +78,15 @@ if [ -n "$offenders" ]; then
 fi
 
 # ---------------------------------------------------------------------------
-# 2. The twins' user bridges must not drift.
+# 2. The twins' derived files (user bridges, runtime registrations) must not drift.
 #
 # IT NO-OPS WHEN THE TWINS ARE UNTOUCHED. The check is package-local and this
 # hook is repo-wide, so it looks at the staged paths first and exits immediately
-# unless a user bridge or the sync tool itself is among them. A commit to
+# unless a user bridge, the runtime registrations or the sync tool itself is
+# among them. A commit to
 # `tom_d4rt/` pays nothing.
 case "$staged" in
-  *d4rt_user_bridges/*|*sync_shared_user_bridges*) ;;
+  *d4rt_user_bridges/*|*d4rt_runtime_registrations.dart*|*sync_shared_user_bridges*) ;;
   *) exit 0 ;;
 esac
 
@@ -137,7 +139,7 @@ if [ -z "$DART" ]; then
 fi
 
 if ! out=$(cd "$AST_DIR" && "$DART" run tool/sync_shared_user_bridges.dart --check 2>&1); then
-    echo "user-bridge-sync: the twins' user bridges have DRIFTED." >&2
+    echo "user-bridge-sync: the twins' derived files have DRIFTED." >&2
     printf '%s\n' "$out" | sed 's/^/  /' >&2
     echo "" >&2
     echo "  tom_d4rt_flutter_ast is the source of truth; tom_d4rt_flutter's" >&2

@@ -8,6 +8,14 @@
 /// - Construct generic classes with type arguments (GlobalKey)
 library;
 
+// This file hand-writes the same proxy/widget boilerplate the generator emits
+// into `*.b.dart`, so the same generated-style lints are suppressed here as in
+// the bridge headers; the AST twin also reaches into `tom_d4rt_ast`'s `src/`
+// (`implementation_imports`). It is written once, in tom_d4rt_flutter_ast:
+// `tool/sync_shared_user_bridges.dart` derives tom_d4rt_flutter's copy,
+// rewriting only the interpreter imports.
+// ignore_for_file: implementation_imports, no_logic_in_create_state, prefer_const_constructors_in_immutables, sort_child_properties_last, unintended_html_in_doc_comment
+
 import 'dart:ui'
     as ui
     show FontStyle, FontWeight, StrutStyle, TextLeadingDistribution, TextStyle;
@@ -30,8 +38,7 @@ import 'package:flutter/foundation.dart'
         VoidCallback,
         debugPrint,
         shortHash;
-// ignore: deprecated_member_use - Flutter 3.50 deprecates this barrel for material_ui / cupertino_ui; the move is 04a_flutterm6.
-import 'package:flutter/material.dart'
+import 'package:material_ui/material_ui.dart'
     show
         ButtonSegment,
         DropdownMenuEntry,
@@ -123,6 +130,9 @@ import 'package:flutter/widgets.dart'
 import 'dart:ui' show Clip;
 import 'dart:ui'
     show Canvas, Offset, Path, RRect, RSuperellipse, Radius, Rect, Size;
+// DERIVED from tom_d4rt_flutter_ast/lib/src/d4rt_runtime_registrations.dart by
+// tom_d4rt_flutter_ast/tool/sync_shared_user_bridges.dart. Edit the AST
+// twin and run the tool; an edit here is refused by its --check.
 import 'package:tom_d4rt/d4rt.dart';
 
 import 'bridges/flutter_proxies.b.dart' show D4rtMultiChildLayoutDelegate;
@@ -542,8 +552,8 @@ void _registerInterfaceProxies() {
   // `super.debugFillProperties(properties)`, super-call dispatch
   // (BridgedSuperMethodCallable) routes through `instance.nativeProxy` —
   // which is THIS proxy. Without a guard, that re-enters the override and
-  // recurses. The `_in*` flags short-circuit re-entry to the native
-  // default impl on the mixin.
+  // recurses. `_DiagnosticsForwarder`'s `_native` set short-circuits
+  // re-entry to the native default impl on the mixin.
   D4.registerInterfaceProxy('DiagnosticableTreeMixin', (visitor, instance) {
     final cached = instance.nativeProxy;
     if (cached is DiagnosticableTreeMixin) return cached;
@@ -878,22 +888,20 @@ void registerD4rtInterfaceProxyOverrides() {
   // 1401-TODO #5 (F11) — TextSelectionControls adapter proxy.
   //
   // Scripts that subclass `TextSelectionControls` (e.g. the
-  // `widgets/text_selection_controls_test.dart` "_TscFoundryTextSelectionControls"
-  // teaching demo) need a real native `TextSelectionControls` instance so
-  // they can be passed to `TextField(selectionControls: …)` and the
-  // bridge's `extractBridgedArg<TextSelectionControls?>` succeeds.
+  // `widgets/text_selection_controls_test.dart`
+  // "_TscFoundryTextSelectionControls" teaching demo) need a real native
+  // `TextSelectionControls` instance so they can be passed to
+  // `TextField(selectionControls: …)` and the bridge's
+  // `extractBridgedArg<TextSelectionControls?>` succeeds.
   //
   // The bridge for `TextSelectionControls` is `isAbstract: true` with no
-  // concrete constructor that the interpreter can chain through, so the
-  // user subclass never gets a `bridgedSuperObject`. Without this proxy
-  // registration, the cast falls through and throws.
-  //
-  // The proxy extends the real abstract `TextSelectionControls` and
-  // forwards the four abstract methods (`buildHandle`, `buildToolbar`,
-  // `getHandleAnchor`, `getHandleSize`) plus the optional override hooks
-  // (`canCut`/`canCopy`/`canPaste`/`canSelectAll`/`handleCut`/…) to the
-  // interpreted class when present, falling back to the framework's
-  // default implementation otherwise.
+  // concrete constructor the interpreter can chain through, so the user
+  // subclass never gets a `bridgedSuperObject`. The proxy extends the real
+  // abstract `TextSelectionControls` and forwards the four abstract methods
+  // (`buildHandle`, `buildToolbar`, `getHandleAnchor`, `getHandleSize`) plus
+  // the optional override hooks (`canCut`/`canCopy`/`canPaste`/
+  // `canSelectAll`/`handleCut`/…) to the interpreted class when present,
+  // falling back to the framework's default implementation otherwise.
   D4.registerInterfaceProxy('TextSelectionControls', (visitor, instance) {
     final cached = instance.nativeProxy;
     if (cached is TextSelectionControls) return cached;
@@ -1066,13 +1074,13 @@ void _registerGenericConstructors() {
 
   // ValueKey<T> — when scripts use ValueKey<String>('key') (explicit T).
   //
-  // GEN-NNN — the wildcard case must return `null` (not `ValueKey(value)`),
-  // so when the script writes `ValueKey('foo')` *without* an explicit type
-  // argument the call falls through to the next factory in the chain
-  // (`_rc2ValueKey` → default bridge constructor in foundation_bridges.b.dart)
-  // which infers T from the runtime type of the value. Returning
-  // `ValueKey(value)` here unconditionally produced `ValueKey<dynamic>`
-  // and broke `find.byKey(ValueKey<String>(...))` from the host side.
+  // The wildcard case must return `null` (not `ValueKey(value)`), so when
+  // the script writes `ValueKey('foo')` *without* an explicit type argument
+  // the call falls through to the next factory in the chain (`_rc2ValueKey`
+  // → the default bridge constructor in foundation_bridges.b.dart), which
+  // infers T from the runtime type of the value. Returning `ValueKey(value)`
+  // here unconditionally produced `ValueKey<dynamic>` and broke
+  // `find.byKey(ValueKey<String>(...))` from the host side.
   D4.registerGenericConstructor('ValueKey', '', (
     visitor,
     positional,
@@ -1311,9 +1319,9 @@ class _InterpretedStatefulWidget extends StatefulWidget
 
   // Bridging an interpreted StatefulWidget requires dispatching to the
   // script's own createState() here, so the logic in this override is
-  // intrinsic rather than an oversight.
+  // intrinsic rather than an oversight (`no_logic_in_create_state` is
+  // ignored for the file).
   @override
-  // ignore: no_logic_in_create_state
   State<_InterpretedStatefulWidget> createState() {
     final method = _instance.klass.findInstanceMethod('createState');
     if (method != null) {
@@ -3191,9 +3199,12 @@ class _InterpretedSingleChildLayoutDelegate extends SingleChildLayoutDelegate
   }
 }
 
-/// Native [CustomClipper<Path>] backing an interpreted subclass. Only the
-/// Path variant is registered for now (the common case); Rect/RRect
-/// variants can be added by mirroring this proxy.
+/// Native [CustomClipper<Path>] backing an interpreted subclass.
+///
+/// One of four typed variants — see [_InterpretedCustomClipperRect],
+/// [_InterpretedCustomClipperRRect], [_InterpretedCustomClipperRSuperellipse].
+/// The proxy factory in [registerD4rtInterfaceProxyOverrides] picks the
+/// variant matching the script's `extends CustomClipper<T>` type argument.
 class _InterpretedCustomClipperPath extends CustomClipper<Path>
     implements D4InterpretedProxy {
   /// Exposes the interpreted instance so a value that crossed into
@@ -3235,6 +3246,10 @@ class _InterpretedCustomClipperPath extends CustomClipper<Path>
 
 /// Native [CustomClipper<Rect>] backing an interpreted subclass declared
 /// as `extends CustomClipper<Rect>`. Used by `ClipRect(clipper: ...)`.
+///
+/// Falls back to `Offset.zero & size` (the default Rect clip Flutter uses
+/// in `RenderClipRect._defaultClip`) when the script's `getClip` returns
+/// a non-Rect value or throws.
 class _InterpretedCustomClipperRect extends CustomClipper<Rect>
     implements D4InterpretedProxy {
   /// Exposes the interpreted instance so a value that crossed into
@@ -3276,6 +3291,10 @@ class _InterpretedCustomClipperRect extends CustomClipper<Rect>
 
 /// Native [CustomClipper<RRect>] backing an interpreted subclass declared
 /// as `extends CustomClipper<RRect>`. Used by `ClipRRect(clipper: ...)`.
+///
+/// Falls back to `RRect.fromRectAndRadius(Offset.zero & size, Radius.zero)`
+/// when the script's `getClip` returns a non-RRect value or throws — the
+/// safest default that satisfies Flutter's `_RenderCustomClip<RRect>` cast.
 class _InterpretedCustomClipperRRect extends CustomClipper<RRect>
     implements D4InterpretedProxy {
   /// Exposes the interpreted instance so a value that crossed into
@@ -3316,7 +3335,8 @@ class _InterpretedCustomClipperRRect extends CustomClipper<RRect>
 }
 
 /// Native [CustomClipper<RSuperellipse>] backing an interpreted subclass
-/// declared as `extends CustomClipper<RSuperellipse>`.
+/// declared as `extends CustomClipper<RSuperellipse>`. Used by
+/// `ClipRSuperellipse(clipper: ...)`.
 class _InterpretedCustomClipperRSuperellipse
     extends CustomClipper<RSuperellipse>
     implements D4InterpretedProxy {
@@ -4359,9 +4379,9 @@ Object _unwrapInheritedWidget(InheritedWidget widget) {
 // C6b: ThemeExtension proxy for interpreted ThemeExtension subclasses
 // ---------------------------------------------------------------------------
 
-/// Native [ThemeExtension] backing an interpreted subclass (e.g. a
-/// `BrandTokens extends ThemeExtension<BrandTokens>`). Forwards `copyWith()`
-/// and `lerp()` to the script.
+/// Native [ThemeExtension] backing an interpreted subclass (e.g. BrandTokens
+/// extends ThemeExtension<BrandTokens>). Forwards `copyWith()` and `lerp()`
+/// to the script.
 ///
 /// Uses F-bounded polymorphism: `_InterpretedThemeExtension extends
 /// ThemeExtension<_InterpretedThemeExtension>`. By covariance, this is also
@@ -4372,6 +4392,16 @@ Object _unwrapInheritedWidget(InheritedWidget widget) {
 ///
 /// `type` is overridden to return the [InterpretedClass] so each script-side
 /// ThemeExtension subclass occupies its own slot in `ThemeData.extensions`.
+///
+/// Implements [D4InterpretedProxy] so that when this proxy crosses back to
+/// the interpreter as a `BridgedInstance<_InterpretedThemeExtension>` (e.g.
+/// when `Theme.of(ctx).extension<T>()` returns the proxy itself rather than
+/// the underlying [InterpretedInstance], or when `lerp(...)` returns a fresh
+/// proxy), property accesses for script-defined fields like
+/// `brand.surfaceTint` unwrap to the underlying [InterpretedInstance] via
+/// the D2 unwrap fallback in `visitSPropertyAccess` /
+/// `visitSPrefixedIdentifier`. Without this marker, those accesses fail
+/// with "Undefined property '<name>' on bridged instance of 'ThemeExtension'".
 class _InterpretedThemeExtension
     extends ThemeExtension<_InterpretedThemeExtension>
     implements D4InterpretedProxy {
@@ -5156,21 +5186,16 @@ class _InterpretedTextSelectionGestureDetectorBuilderDelegate
 // expose `ChangeNotifier`); the proxy delegates listener registration to that
 // shim via the interpreted instance.
 //
-// Cluster D TODO #9 (testlog 20260525-1059) — `<Object>` not `<dynamic>`:
-//
 // The generic type parameter is bound to `Object` (not `dynamic`) because
 // `WidgetsApp.router(routerDelegate: ...)` declares the parameter as
 // `RouterDelegate<Object>?`. Dart's runtime `is` check for invariant
 // generics treats `RouterDelegate<dynamic>` as distinct from
-// `RouterDelegate<Object>` (see GEN-118b in the flutter_ast variant), so
-// a `<dynamic>` proxy would fail `extractBridgedArg<RouterDelegate<Object>?>`
-// even when correctly registered — `proxy is RouterDelegate<Object>?`
-// returns false. `<Object>` is the universal top-non-nullable type that
+// `RouterDelegate<Object>` (see GEN-118b), so a `<dynamic>` proxy would
+// fail `extractBridgedArg<RouterDelegate<Object>?>` even when correctly
+// registered. `<Object>` is the universal top-non-nullable type that
 // satisfies the bridge boundary. Scripts that declare
 // `RouterDelegate<Foo>` work at the interpreter level; only the proxy
-// boundary erases to `Object`. Mirror of
-// `tom_d4rt_flutter_ast/lib/src/d4rt_runtime_registrations.dart`'s
-// `_InterpretedRouterDelegate` (same body shape).
+// boundary erases to `Object`.
 class _InterpretedRouterDelegate extends RouterDelegate<Object>
     implements D4InterpretedProxy {
   _InterpretedRouterDelegate(this._visitor, this._instance);
@@ -5446,20 +5471,6 @@ class _InterpretedTextSelectionControls extends TextSelectionControls
   }
 }
 
-/// Step 3 (testlog 20260518-1449): Native shadow for interpreted classes
-/// shaped like `class _Node with DiagnosticableTreeMixin`.
-///
-/// The native `DiagnosticableTreeMixin.toStringDeep` traversal calls
-/// `toStringShort`, `debugFillProperties`, and `debugDescribeChildren` —
-/// the three methods scripts override per the mixin contract. Each
-/// override below forwards to the interpreted instance when the script
-/// provides an override, otherwise falls through to the mixin's default.
-///
-/// Recursion guards: when the script's own `debugFillProperties` invokes
-/// `super.debugFillProperties(properties)`, super-call dispatch routes
-/// through `instance.nativeProxy` (which is this proxy). Without a guard,
-/// re-entering the same override would loop. The boolean flags
-/// short-circuit re-entry to the mixin's native default impl.
 /// Forwards the overridable diagnostics members of a native proxy -
 /// `toStringShort`, `debugFillProperties`, `debugDescribeChildren` - to the
 /// interpreted instance it stands for, so the native traversal
@@ -5468,8 +5479,8 @@ class _InterpretedTextSelectionControls extends TextSelectionControls
 ///
 /// Recursion guard: when the script's own `debugFillProperties` calls
 /// `super.debugFillProperties(properties)`, super-call dispatch routes through
-/// `instance.nativeProxy` - which is the proxy. The flags send that re-entry
-/// to the native default instead of back to the script.
+/// `instance.nativeProxy` - which is the proxy. The `_native` set sends that
+/// re-entry to the native default instead of back to the script.
 class _DiagnosticsForwarder {
   _DiagnosticsForwarder(this._visitor, this._instance);
 
@@ -5543,6 +5554,11 @@ class _DiagnosticsForwarder {
   }
 }
 
+/// Native shadow for interpreted classes shaped like
+/// `class _Node with DiagnosticableTreeMixin` (testlog 20260518-1449, step 3):
+/// the native `toStringDeep` traversal reaches the script's `toStringShort`,
+/// `debugFillProperties` and `debugDescribeChildren` through
+/// [_DiagnosticsForwarder], else the mixin's defaults.
 class _InterpretedDiagnosticableTreeMixin
     with DiagnosticableTreeMixin
     implements D4InterpretedProxy, D4ReceiverProxy {

@@ -15,7 +15,7 @@ import 'package:tom_d4rt_flutter/tom_d4rt_flutter.dart';
 
 class SampleAppPage extends StatefulWidget {
   final SampleAppEntry sample;
-  final SourceFlutterD4rt d4rt;
+  final FlutterD4rt d4rt;
 
   /// Resolves [sample] into a runnable program. On desktop this reads disk;
   /// on mobile it loads the source set from bundled assets — so the page must
@@ -120,7 +120,7 @@ class _SampleAppPageState extends State<SampleAppPage> {
         buildContext: context,
       );
       _built = widgetResult;
-    } on SourceFlutterD4rtException catch (e) {
+    } on FlutterD4rtException catch (e) {
       _errorMessage = e.message;
     } catch (e, st) {
       _errorMessage = e.toString();

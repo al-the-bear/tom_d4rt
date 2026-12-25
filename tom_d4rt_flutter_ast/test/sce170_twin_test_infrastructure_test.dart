@@ -80,7 +80,6 @@ const List<(String, String, String)> twinParameters = [
     'the environment variable overriding that port',
   ),
   ('D4rtRunner', 'D4rt', 'each interpreter\'s runner class'),
-  ('FlutterD4rt', 'SourceFlutterD4rt', 'each twin\'s Flutter-bridged runner'),
   // Last, so the package rename above cannot rewrite the path it produces.
   (
     'tool/framework_error_inventory.dart',
@@ -123,7 +122,7 @@ const Map<String, String> divergent = {
   'ghissues25_diagnosticable_proxy_test.dart':
       'the AST line compiles each probe through AstBundler and runs it with '
       'executeAsync; the source twin runs the source with '
-      'SourceFlutterD4rt.execute (measured 2026-11-11).',
+      'FlutterD4rt.execute (measured 2026-11-11).',
   'ghissues35_hand_written_receiver_test.dart':
       'the same AstBundler step as ghissues25 (measured 2026-11-12).',
   'ghfeatures2_sub_package_barrel_test.dart':
@@ -206,8 +205,8 @@ List<String> codeOf(
     if (astTwin) {
       for (var i = 0; i < twinParameters.length; i++) {
         final (from, to, _) = twinParameters[i];
-        // Word-bounded, so `FlutterD4rt` does not rewrite the tail of a
-        // `SourceFlutterD4rt` and `D4rtRunner` only matches the class.
+        // Word-bounded, so `D4rt` does not rewrite the tail of a
+        // `FlutterD4rt` and `D4rtRunner` only matches the class.
         final pattern = RegExp('(?<![A-Za-z0-9_])${RegExp.escape(from)}');
         final next = line.replaceAll(pattern, to);
         if (next != line) used?.add(i);

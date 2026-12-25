@@ -44,7 +44,7 @@ class _BuildResult {
   final String? error;
 
   /// Stack trace string for error cases (best-effort — may be null if the
-  /// exception did not carry one, e.g. SourceFlutterD4rtException).
+  /// exception did not carry one, e.g. FlutterD4rtException).
   final String? stackTrace;
 
   final List<String> output;
@@ -73,7 +73,7 @@ class _BuildResult {
 
 class _D4rtTestPageState extends State<D4rtTestPage>
     with TickerProviderStateMixin {
-  final SourceFlutterD4rt _d4rt = _grantedInterpreter();
+  final FlutterD4rt _d4rt = _grantedInterpreter();
 
   /// SCD139 — the corpus includes `dart_ui/isolate_name_server_test.dart`,
   /// which uses `ReceivePort` + `IsolateNameServer` entirely within one
@@ -90,8 +90,8 @@ class _D4rtTestPageState extends State<D4rtTestPage>
   /// Granting here is correct rather than a workaround: a harness whose entire
   /// job is executing corpus scripts should declare the capabilities the corpus
   /// needs, explicitly and in one place.
-  static SourceFlutterD4rt _grantedInterpreter() {
-    final d4rt = SourceFlutterD4rt();
+  static FlutterD4rt _grantedInterpreter() {
+    final d4rt = FlutterD4rt();
     d4rt.interpreter.grant(IsolatePermission.any);
     return d4rt;
   }
@@ -216,7 +216,7 @@ class _D4rtTestPageState extends State<D4rtTestPage>
   /// first frame.
   ///
   /// Scheduled via [WidgetsBinding.addPostFrameCallback] so it never blocks
-  /// initial paint: the first frame renders, then [SourceFlutterD4rt.warmup]
+  /// initial paint: the first frame renders, then [FlutterD4rt.warmup]
   /// runs before the harness has finished bringing up the HTTP server and
   /// sending its first `/build`. The elapsed time is logged as a
   /// `[D4rtApp][warmup]` metric so the off-frame move is measurable in the
@@ -232,7 +232,7 @@ class _D4rtTestPageState extends State<D4rtTestPage>
       // in the normal console and the in-app log panel — `developer.log` is
       // swallowed by plain `flutter run`.
       _log(
-        '[warmup] SourceFlutterD4rt.warmup() completed off-frame in '
+        '[warmup] FlutterD4rt.warmup() completed off-frame in '
         '${sw.elapsedMilliseconds}ms.',
       );
       // When the compile-time init profiler is on, dump the per-phase
@@ -1000,13 +1000,13 @@ class _D4rtTestPageState extends State<D4rtTestPage>
                 }());
               });
             }
-          } on SourceFlutterD4rtException catch (e) {
+          } on FlutterD4rtException catch (e) {
             _lastError = e.message;
             if (!buildCompleted) {
               buildCompleted = true;
               _capturingFrameworkErrors = false;
               _emitBuildMetric(
-                error: 'SourceFlutterD4rtException: ${e.message}',
+                error: 'FlutterD4rtException: ${e.message}',
               );
               final c = _buildCompleter;
               _buildCompleter = null;

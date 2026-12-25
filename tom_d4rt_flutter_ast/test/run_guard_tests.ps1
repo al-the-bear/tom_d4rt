@@ -54,8 +54,8 @@ function pair([string]$Label, [scriptblock]$Command) {
   check $Label $Command
 }
 
-pair 'user-bridge sync (tool --check)' { dart run tool/sync_shared_user_bridges.dart --check }
-pair 'user-bridge sync (test)' { flutter test test/sync_shared_user_bridges_test.dart }
+pair 'user-bridge and registration sync (tool --check)' { dart run tool/sync_shared_user_bridges.dart --check }
+pair 'user-bridge and registration sync (test)' { flutter test test/sync_shared_user_bridges_test.dart }
 pair 'doc/ holds no runner output' { Push-Location ../tom_d4rt; try { dart test test/scd110_doc_holds_no_runner_output_test.dart } finally { Pop-Location } }
 run 'bridged enums resolve to themselves' { flutter test test/scd133_registry_enum_resolution_test.dart }
 run 'no bridged name covers two native classes' { flutter test test/scd195_registry_collision_test.dart }
@@ -83,7 +83,6 @@ run 'generator issues log is a derived register' { flutter test test/sce158_gene
 run 'open-issues doc is rated and derived' { flutter test test/sce159_open_issues_doc_test.dart }
 pair 'proxy registries agree across the twins' { flutter test test/sce164_proxy_registry_parity_test.dart }
 pair "the watchdog removes its command's temp folder" { flutter test test/ghissues44_idle_timeout_temp_test.dart }
-pair 'runtime registrations mirror below the prologue' { flutter test test/sce165_runtime_registrations_mirror_test.dart }
 pair 'one definition of a passing corpus script' { flutter test test/sce167_pass_verdict_convention_test.dart }
 run 'bridge step is streamed and content-decided' { flutter test test/sce13_bridge_gate_test.dart }
 pair 'launch retry leaves no orphaned build' { flutter test test/sce14_launch_retry_test.dart }

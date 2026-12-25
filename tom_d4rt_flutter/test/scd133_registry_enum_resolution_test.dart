@@ -200,11 +200,11 @@ class _RegisteredEnum {
 /// reconstruction. `warmup()` would not do: it builds the warm parent but
 /// leaves the visitor unset.
 ///
-/// Exactly one [SourceFlutterD4rt] is constructed, and that matters. Bridge
+/// Exactly one [FlutterD4rt] is constructed, and that matters. Bridge
 /// registration is pooled per process, so a *second* instance skips it and its
 /// own registries stay empty.
 (Environment, List<_RegisteredEnum>) _liveRegistry() {
-  final d4rt = SourceFlutterD4rt();
+  final d4rt = FlutterD4rt();
   d4rt.execute<int>(_probeScript, name: 'main');
 
   final env = d4rt.interpreter.visitor!.globalEnvironment;

@@ -92,7 +92,7 @@ List<Object?> diagnosticable() {
 }
 ''';
 
-Future<List<Object?>> _run(String entry) async => SourceFlutterD4rt()
+Future<List<Object?>> _run(String entry) async => FlutterD4rt()
     .execute<List<Object?>>('$_script\nList<Object?> main() => $entry();\n')
     .toList();
 

@@ -1,5 +1,5 @@
 // RUNNER BUCKET: guard — run_guard_tests.sh
-// REPO-WIDE GUARD (tom_d4rt_flutter_ast) — tom_d4rt_flutter's shared user bridges are the ones this package derives, byte for byte after the import rewrite.
+// REPO-WIDE GUARD (tom_d4rt_flutter_ast) — tom_d4rt_flutter's shared user bridges and runtime registrations are the ones this package derives, byte for byte after the import rewrite.
 //
 // Its subject reaches OUTSIDE this package — through the `tool/` script it
 // imports rather than a path in this file, which is why SCD129's index missed
@@ -25,6 +25,10 @@
 /// duplicated is covered, nothing lives only in the source-direct twin — so
 /// they keep holding as bridges are added and cannot be satisfied by a stale
 /// number (SCC37).
+///
+/// SYNC-REG-* pin the runtime registrations' derivation: only the block of
+/// `package:tom_d4rt_ast/` imports is rewritten, a file the rewrite cannot
+/// make compile is refused, and SYNC-UB-5 holds the committed copy.
 ///
 /// Pure file I/O only (no HTTP companion app), so this file is safe to run on
 /// its own; it is NOT part of the serial corpus.
@@ -155,9 +159,99 @@ void main() {
     );
   });
 
+  group('syncRegistrationsAstToSource (runtime registrations)', () {
+    const astPrologue =
+        "library;\n"
+        "\n"
+        "import 'package:flutter/widgets.dart' show Widget;\n"
+        "import 'package:tom_d4rt_ast/d4rt.dart' show D4;\n"
+        "import 'package:tom_d4rt_ast/src/runtime/runtime_interfaces.dart'\n"
+        "    show D4InterpretedProxy, RuntimeType;\n"
+        "import 'package:tom_d4rt_ast/src/runtime/runtime_types.dart';\n"
+        "\n"
+        "import 'bridges/flutter_proxies.b.dart' show D4rtMultiChildLayoutDelegate;\n"
+        "\n"
+        "/// A doc comment naming `tom_d4rt_ast`'s `src/` stays as written.\n"
+        "void f() {}\n";
+
+    test(
+      'SYNC-REG-1: the block of AST imports becomes the banner and the one '
+      'tom_d4rt import; every other line is kept [2026-12-25]',
+      () {
+        expect(
+          syncRegistrationsAstToSource(astPrologue),
+          "library;\n"
+          "\n"
+          "import 'package:flutter/widgets.dart' show Widget;\n"
+          "$registrationsDerivedBanner\n"
+          "import 'package:tom_d4rt/d4rt.dart';\n"
+          "\n"
+          "import 'bridges/flutter_proxies.b.dart' show D4rtMultiChildLayoutDelegate;\n"
+          "\n"
+          "/// A doc comment naming `tom_d4rt_ast`'s `src/` stays as written.\n"
+          "void f() {}\n",
+        );
+      },
+    );
+
+    test(
+      'SYNC-REG-2: source without an AST import is refused [2026-12-25]',
+      () {
+        expect(
+          () => syncRegistrationsAstToSource(
+            "import 'package:tom_d4rt/d4rt.dart';\nvoid f() {}\n",
+          ),
+          throwsA(isA<StateError>()),
+        );
+      },
+    );
+
+    test(
+      'SYNC-REG-3: an AST import outside the one block is refused, rather '
+      'than written into a file that cannot resolve it [2026-12-25]',
+      () {
+        expect(
+          () => syncRegistrationsAstToSource(
+            "import 'package:tom_d4rt_ast/d4rt.dart';\n"
+            "import 'dart:ui';\n"
+            "import 'package:tom_d4rt_ast/src/runtime/runtime_types.dart';\n",
+          ),
+          throwsA(isA<StateError>()),
+        );
+      },
+    );
+
+    test(
+      'SYNC-REG-4: the derived file names its source and the tool '
+      '[2026-12-25]',
+      () {
+        expect(registrationsDerivedBanner, contains('tom_d4rt_flutter_ast/'));
+        expect(
+          registrationsDerivedBanner,
+          contains('sync_shared_user_bridges.dart'),
+        );
+        expect(
+          registrationsDerivedBanner.split('\n').every((l) => l.startsWith('//')),
+          isTrue,
+        );
+      },
+    );
+
+    test(
+      'SYNC-REG-5: the registrations are among the derived files the tool '
+      'writes and checks [2026-12-25]',
+      () {
+        final names = derivedFiles(
+          Directory.current.path,
+        ).map((f) => f.name).toList();
+        expect(names, contains('d4rt_runtime_registrations.dart'));
+      },
+    );
+  });
+
   group('checkInSync against the committed files (shared user-bridge pilot)', () {
     test(
-      'SYNC-UB-5: the committed non-AST copies reproduce byte-for-byte from the AST source. [2026-06-07 00:00] (PASS)',
+      'SYNC-UB-5: the committed non-AST copies (user bridges and runtime registrations) reproduce byte-for-byte from the AST source. [2026-06-07 00:00] (PASS)',
       () {
         // Under `flutter test`, CWD is the package root (tom_d4rt_flutter_ast).
         final astRoot = Directory.current.path;
@@ -166,7 +260,8 @@ void main() {
           drifted,
           isEmpty,
           reason:
-              'non-AST user bridges drifted from the AST source-of-truth: '
+              'derived files of tom_d4rt_flutter drifted from the AST '
+              'source-of-truth: '
               '$drifted — run `dart run tool/sync_shared_user_bridges.dart`',
         );
       },
