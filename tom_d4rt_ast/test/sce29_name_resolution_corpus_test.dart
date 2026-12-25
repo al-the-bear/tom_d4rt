@@ -99,18 +99,10 @@ const Map<String, String> _referenceOnly = {
 /// blocker lifts — the guard then holds the release to the same standard as
 /// every other.
 const Map<String, String> _deferred = {
-  // Every release up to tom_d4rt 1.294.0 / tom_d4rt_ast 0.275.0 is covered by
-  // the post-publish full corpus recorded under `Verification runs` at that
-  // pair (setbrace1, nullbrext1, 2026-12-12). An empty map is the normal
-  // state; each entry is a debt with its reason, deleted when the run is made.
-  '1.297.0':
-      '04a_flutterm3: the deprecated Material / Cupertino URIs load the '
-      'standalone libraries; certified by the post-publish corpus run of '
-      '04a_flutterm9, after 04a_flutterm4 publishes',
-  '0.278.0':
-      '04a_flutterm3: the deprecated Material / Cupertino URIs load the '
-      'standalone libraries; certified by the post-publish corpus run of '
-      '04a_flutterm9, after 04a_flutterm4 publishes',
+  // Every release up to tom_d4rt 1.297.0 / tom_d4rt_ast 0.278.0 is covered by
+  // the full corpus recorded under `Verification runs` at that pair, hosted
+  // (2026-12-25). An empty map is the normal state; each entry is a debt with
+  // its reason, deleted when the run is made.
 };
 
 List<int> _key(String v) => v.split('.').map(int.parse).toList();
