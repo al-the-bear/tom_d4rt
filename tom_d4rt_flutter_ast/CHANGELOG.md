@@ -14,8 +14,9 @@ distinct types: an in-SDK `ThemeData` is not a material_ui `ThemeData`.
   Cupertino classes (405 and 89 before), among them the Material 3 additions
   and the localization classes; 22 generated files, the relaxer's generic
   constructor factories in four parts. Tested with material_ui 1.14.0 and
-  cupertino_ui 1.1.8; the package depends on `material_ui: ^1.14.0` and
-  `cupertino_ui: ^1.1.8`.
+  cupertino_ui 1.1.8; the package depends on `material_ui: ^1.14.0`,
+  `cupertino_ui: ^1.1.8` and `intl: ^0.20.2` (the bridges import its date and
+  number symbols and `DateFormat`).
 - **The host app builds its UI from material_ui / cupertino_ui.** The widgets a
   script creates are material_ui widgets and look up material_ui ancestors: under
   an in-SDK `MaterialApp`, `Scaffold` or `Material` they fail with `No

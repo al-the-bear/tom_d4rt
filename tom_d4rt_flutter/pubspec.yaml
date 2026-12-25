@@ -44,6 +44,9 @@ dependencies:
   # constraints used by tom_d4rt_flutter_ast.
   meta: ^1.17.0
   characters: ^1.4.0
+  # The Material and Cupertino bridges import package:intl (date and number
+  # symbols, DateFormat) through material_ui / cupertino_ui; their constraint.
+  intl: ^0.20.2
 
 dev_dependencies:
   flutter_test:
