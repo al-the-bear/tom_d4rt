@@ -54,7 +54,7 @@ dependencies:
   # test/generator_tests/ conformance suite compares the analyzer-free tree
   # against whatever version this line admits. Keep it at the current published
   # interpreter; a stale floor here silently weakens that comparison.
-  tom_d4rt: "^1.230.0"
+  tom_d4rt: ^1.297.0
   # Shared analyzer summary caching — same cache directory as
   # tom_reflection_generator so sibling generators can reuse each
   # other's cached summaries. See _agent_guidelines/d4rt/. Floor 0.7.2 so the
