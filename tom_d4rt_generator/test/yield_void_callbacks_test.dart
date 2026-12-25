@@ -11,7 +11,7 @@
 /// These tests pin the contract:
 ///   • OFF (default) ⇒ generated wrappers are the historical synchronous shape
 ///     (no yield, no `async`) — byte-identical to prior output.
-///   • ON ⇒ void callbacks become `async` and carry the 1 ms yield, while
+///   • ON ⇒ void callbacks become `async` and carry the microtask yield, while
 ///     non-void callbacks (with a return value the framework consumes) are
 ///     left untouched.
 @Tags(['generation'])
@@ -25,8 +25,7 @@ import 'package:tom_d4rt_generator/tom_d4rt_generator.dart';
 import 'support/generated_code.dart';
 
 /// The exact yield expression the wrapper appends to a void callback.
-const String _yieldExpr =
-    'await Future.delayed(const Duration(milliseconds: 1))';
+const String _yieldExpr = 'await Future<void>.value()';
 
 void main() {
   late String testFixturesDir;
@@ -85,7 +84,7 @@ void main() {
         generatedOff,
         isNot(contains(_yieldExpr)),
         reason:
-            'With the switch off no void callback may carry the 1 ms '
+            'With the switch off no void callback may carry the '
             'yield (output must stay byte-identical to historical wrappers)',
       );
       // The historical synchronous void wrapper shape is still present.
@@ -96,12 +95,12 @@ void main() {
       );
     });
 
-    test('G-B14-2: on ⇒ void callbacks become async with the 1 ms yield. '
+    test('G-B14-2: on ⇒ void callbacks become async with the microtask yield. '
         '[2026-06-07] (PASS)', () {
       expect(
         generatedOn,
         contains(_yieldExpr),
-        reason: 'void callbacks must yield 1 ms after invoking the script',
+        reason: 'void callbacks must yield after invoking the script',
       );
       // The yielded body lives inside an `async` closure.
       expect(
@@ -115,6 +114,20 @@ void main() {
         contains('D4.callInterpreterCallback(visitor!, '),
         reason: 'the call still precedes the yield',
       );
+    });
+
+    test('G-CBT1-1: on ⇒ the yield schedules no timer: no Future.delayed, '
+        'no Timer, the statement is voidCallbackYieldStatement. [2026-12-25]', () {
+      expect(voidCallbackYieldStatement, '$_yieldExpr;');
+      for (final timerForm in ['Future.delayed(', 'Timer(', 'Timer.run(']) {
+        expect(
+          generatedOn,
+          isNot(contains(timerForm)),
+          reason:
+              'a void wrapper that schedules a timer leaves it pending after '
+              'a widget test disposes its tree (cbtimer1)',
+        );
+      }
     });
 
     test('G-B14-3: on ⇒ non-void callbacks are left untouched (no async, no '

@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.85.0
+
+### Changed — a yielding void callback wrapper schedules no timer
+
+With `yieldVoidCallbacks` on, a void bridged callback wrapper ends with
+`await Future<void>.value();` (the new `voidCallbackYieldStatement`) instead
+of `await Future.delayed(const Duration(milliseconds: 1))`. The wrapper is
+still an `async` closure and the native caller sees it exactly as before; the
+1 ms timer that completed it was left pending when a widget test disposed its
+tree. `test/yield_void_callbacks_test.dart` (G-CBT1-1) holds the form.
+
 ## 1.84.0
 
 ### Changed — requires Dart 3.14

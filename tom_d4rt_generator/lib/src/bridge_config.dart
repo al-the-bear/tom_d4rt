@@ -1189,16 +1189,17 @@ class BridgeConfig {
   /// per-entry shape and `generic_constructor_generator.dart` for the emitter.
   final List<GenericConstructorConfig> genericConstructors;
 
-  /// B.14: wrap every *void* bridged callback in an `async` closure that yields
-  /// 1 ms (`await Future.delayed(const Duration(milliseconds: 1))`) after
-  /// invoking the interpreted callback.
+  /// B.14: wrap every *void* bridged callback in an `async` closure that ends
+  /// with `voidCallbackYieldStatement` (`await Future<void>.value();`, a
+  /// microtask, never a timer) after invoking the interpreted callback.
   ///
   /// The interpreter is a synchronous visitor: Timer/`KeyEvent`/gesture/
   /// `onChanged` callbacks run straight through to completion, never returning
   /// control to the embedder, so queued input is starved during long
   /// synchronous interpreted runs (e.g. `Timer.periodic` game ticks). When this
-  /// is on, the generator emits void callback wrappers as `async` closures that
-  /// hand a slice of the event loop back. A `Future<void> Function(...)` is
+  /// is on, the generator emits void callback wrappers as `async` closures,
+  /// which hand their `Future` back to the native caller as soon as the
+  /// interpreted callback has run. A `Future<void> Function(...)` is
   /// assignable to a `void Function(...)` slot, so native APIs still accept the
   /// wrapper. **Non-void callbacks are left untouched** (async-wrapping would
   /// change their return type to `Future`, which the framework can't consume).

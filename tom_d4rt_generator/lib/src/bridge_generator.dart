@@ -1229,6 +1229,17 @@ class GenericExtractionSite {
 /// empty bridge file and exiting 0.
 const noExportsFoundError = 'No exports found in barrel files';
 
+/// B.14: the statement a void bridged callback wrapper ends with when
+/// `yieldVoidCallbacks` is on, after the interpreted callback has run.
+///
+/// The wrapper is an `async` closure: the native caller gets its `Future` back
+/// the moment the interpreted callback returns, and an exception the script
+/// throws lands in that `Future`. The statement only completes the closure; it
+/// is a microtask, never a timer, so no wrapper leaves a timer pending after a
+/// widget test disposes its tree (cbtimer1: a trailing 1 ms `Future.delayed`
+/// did).
+const String voidCallbackYieldStatement = 'await Future<void>.value();';
+
 class BridgeGenerator {
   /// Workspace root path.
   final String workspacePath;
@@ -1520,10 +1531,9 @@ class BridgeGenerator {
   DeprecationVersion? omitDeprecatedBefore;
 
   /// B.14: when true, void bridged callbacks are emitted as `async` closures
-  /// that `await Future.delayed(const Duration(milliseconds: 1))` after invoking
-  /// the interpreted callback. This hands a slice of the event loop back to the
-  /// embedder during long synchronous interpreted runs (e.g. `Timer.periodic`
-  /// game ticks), so queued keyboard/gesture input is no longer starved. A
+  /// that end with [voidCallbackYieldStatement] after invoking the interpreted
+  /// callback, for interaction during long synchronous interpreted runs (e.g.
+  /// `Timer.periodic` game ticks). A
   /// `Future<void> Function(...)` is assignable to a `void Function(...)` slot,
   /// so native APIs still accept the wrapped callback. Off by default ⇒ the
   /// historical synchronous wrapper (generated output is byte-identical), so
@@ -1566,8 +1576,8 @@ class BridgeGenerator {
   /// [params] is the comma-joined typed parameter list (without surrounding
   /// parentheses); [callExpr] is the `D4.callInterpreterCallback(...)`
   /// expression. When [yieldVoidCallbacks] is on and [isVoidCallback] is true,
-  /// the closure is `async` and yields 1 ms after the call so the embedder can
-  /// pump input/frames; otherwise the historical synchronous closure is emitted
+  /// the closure is `async` and ends with [voidCallbackYieldStatement];
+  /// otherwise the historical synchronous closure is emitted
   /// (byte-identical output).
   String _voidCallbackClosure(
     String params,
@@ -1575,8 +1585,7 @@ class BridgeGenerator {
     required bool isVoidCallback,
   }) {
     if (yieldVoidCallbacks && isVoidCallback) {
-      return '($params) async { $callExpr; '
-          'await Future.delayed(const Duration(milliseconds: 1)); }';
+      return '($params) async { $callExpr; $voidCallbackYieldStatement }';
     }
     return '($params) { $callExpr; }';
   }
@@ -15824,11 +15833,10 @@ class BridgeGenerator {
     if (funcInfo.isVoid) {
       // B.14: when cooperative yielding is on, emit the void callback as an
       // `async` closure (see the `async` modifier at wrapper assembly below)
-      // that yields 1 ms after the call so the embedder can pump input/frames
-      // during long synchronous interpreted runs. Off (default) ⇒ the
+      // ending with [voidCallbackYieldStatement]. Off (default) ⇒ the
       // historical synchronous wrapper (byte-identical output).
       wrapperBody = yieldVoidCallbacks
-          ? '{ $callExpr; await Future.delayed(const Duration(milliseconds: 1)); }'
+          ? '{ $callExpr; $voidCallbackYieldStatement }'
           : '{ $callExpr; }';
     } else {
       // GEN-061 fix: FutureOr<dynamic> is not assignable to FutureOr<T> where T is bounded.

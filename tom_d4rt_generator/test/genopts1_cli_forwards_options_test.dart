@@ -43,7 +43,7 @@ int oldFn() => 1;
 int newFn() => 2;
 ''';
 
-const _yieldWrapper = 'Future.delayed(const Duration(milliseconds: 1))';
+const _yieldWrapper = 'await Future<void>.value()';
 
 /// Generates the fixture into a fresh package and returns the module bridge,
 /// whitespace collapsed.

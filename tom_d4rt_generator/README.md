@@ -811,7 +811,8 @@ new regression test that `dart analyze`-checks the assembled artifacts.
 - **`genericInterceptors`** config knob wired into `BridgeConfig`, plus a
   VM↔web signature-skew coercion table.
 - **`yieldVoidCallbacks`** switch for cooperative input/frame yield: void
-  callback wrappers are emitted as async closures awaiting a 1 ms delay.
+  callback wrappers are emitted as async closures that end with a microtask
+  (`await Future<void>.value();`), never a timer.
 - Per-symbol `@Deprecated` allowlist; opt-in `vector_math_64` bridge.
 - Requires `tom_d4rt ^1.8.21`.
 

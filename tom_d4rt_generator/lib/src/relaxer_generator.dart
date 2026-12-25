@@ -26,6 +26,7 @@ import 'bounded_dispatch.dart';
 import 'bridge_config.dart';
 import 'bridge_generator.dart'
     show
+        voidCallbackYieldStatement,
         ClassInfo,
         ConstructorInfo,
         FunctionTypeInfo,
@@ -3814,12 +3815,11 @@ String _rc2GenerateFunctionWrapper(
   String wrapperBody;
   if (funcInfo.isVoid) {
     // B.14: when cooperative yielding is on, emit the void callback as an
-    // `async` closure that yields 1 ms after the call so the embedder can pump
-    // input/frames during long synchronous interpreted runs. Off (default) ⇒
-    // the historical synchronous wrapper (byte-identical output). A
+    // `async` closure ending with [voidCallbackYieldStatement]. Off (default)
+    // ⇒ the historical synchronous wrapper (byte-identical output). A
     // `Future<void> Function(...)` is assignable to a `void Function(...)` slot.
     wrapperBody = yieldVoidCallbacks
-        ? '{ $callExpr; await Future.delayed(const Duration(milliseconds: 1)); }'
+        ? '{ $callExpr; $voidCallbackYieldStatement }'
         : '{ $callExpr; }';
   } else {
     // GEN-081b: route the callback result through extractBridgedArg so an
