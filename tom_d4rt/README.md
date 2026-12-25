@@ -45,7 +45,7 @@ dependencies:
 dart pub add tom_d4rt
 ```
 
-Requires Dart SDK `^3.5.0`. The only runtime dependencies are `analyzer: ^8.0.0` and `pub_semver: ^2.2.0`.
+Requires Dart SDK `^3.14.0`. The only runtime dependencies are `analyzer: ^14.5.0` and `pub_semver: ^2.2.0`.
 
 ## Features
 

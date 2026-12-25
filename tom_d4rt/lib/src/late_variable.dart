@@ -23,12 +23,10 @@ class LateVariable {
   LateVariable(
     this._name,
     this._initializer, {
-    bool isFinal = false,
-    bool declaredDouble = false,
-    bool declaredSet = false,
-  }) : _isFinal = isFinal,
-       _declaredDouble = declaredDouble,
-       _declaredSet = declaredSet;
+    this._isFinal = false,
+    this._declaredDouble = false,
+    this._declaredSet = false,
+  });
 
   Object? _widened(Object? value) {
     if (_declaredDouble) return ResolvedBinding.widen('double', value);

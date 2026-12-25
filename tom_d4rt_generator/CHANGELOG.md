@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.84.0
+
+### Changed — requires Dart 3.14
+
+Requires Dart 3.14 (`sdk: ^3.14.0`); Dart 3.13 and older consumers keep
+1.83.2.
+
 ## 1.83.3
 
 ### Changed — shipped text states the current state (asis1)

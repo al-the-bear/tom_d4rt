@@ -3418,7 +3418,7 @@ class InterpretedExtension {
   InterpretedExtension({
     this.name,
     this.declarationEnvironment,
-    required RuntimeType? onType,
+    required this._onType,
     this.isOnNullableType = false,
     required this.members,
     Map<String, Callable>? setters,
@@ -3426,8 +3426,7 @@ class InterpretedExtension {
     Map<String, Callable>? staticGetters,
     Map<String, Callable>? staticSetters,
     Map<String, Object?>? staticFields,
-  }) : _onType = onType,
-       setters = setters ?? {},
+  }) : setters = setters ?? {},
        staticMethods = staticMethods ?? {},
        staticGetters = staticGetters ?? {},
        staticSetters = staticSetters ?? {},

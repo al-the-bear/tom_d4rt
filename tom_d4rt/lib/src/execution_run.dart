@@ -31,12 +31,10 @@ class ExecutionRun implements D4rtExecutionContext {
   ExecutionRun({
     required this.hooks,
     required this.entryUri,
-    required bool Function(dynamic operation) runnerCheck,
-    required Set<Permission> Function() runnerGranted,
+    required this._runnerCheck,
+    required this._runnerGranted,
     this.owner,
-  }) : _runnerCheck = runnerCheck,
-       _runnerGranted = runnerGranted,
-       _runPermissions = hooks.permissions == null
+  }) : _runPermissions = hooks.permissions == null
            ? null
            : {...hooks.permissions!};
 

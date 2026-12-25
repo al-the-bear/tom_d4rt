@@ -3141,8 +3141,8 @@ final class D4rtProgram {
   D4rtProgram._({
     required this.source,
     required this.basePath,
-    required SCompilationUnit unit,
-  }) : _unit = unit;
+    required this._unit,
+  });
 
   /// The source this program was parsed from.
   final String source;

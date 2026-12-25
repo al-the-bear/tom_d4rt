@@ -53,7 +53,7 @@ nothing to link to. Every other row's link resolves, and a test enforces that
 | Bug-10 | [Interface Comparable not found for implements](#bug-10-interface-comparable-not-found-for-implements) | Medium | ✅ Fixed |
 | Bug-11 | [Sealed class subclasses incorrectly rejected](#bug-11-sealed-class-subclasses-incorrectly-rejected) | Medium | ✅ Fixed |
 | Bug-12 | [Interface Exception not found for implements](#bug-12-interface-exception-not-found-for-implements) | Medium | ✅ Fixed |
-| Bug-15 | [base64Encode function not exported from dart:convert](#bug-15-base64encode-function-not-exported-from-dartconvert) | Low | ✅ Fixed |
+| Bug-15 | base64Encode function not exported from dart:convert | Low | ✅ Fixed |
 | Bug-16 | Abstract method inheritance false positive | Medium | ✅ Fixed |
 | Bug-17 | Interface class same-library extension incorrectly rejected | Medium | ✅ Fixed |
 | Bug-18 | Mixin abstract getter inheritance false positive | Medium | ✅ Fixed |
@@ -106,7 +106,7 @@ nothing to link to. Every other row's link resolves, and a test enforces that
 | Bug-85 | [Cannot extend abstract final class in same library](#bug-85-cannot-extend-abstract-final-class-in-same-library) — `dart_overview_bugs_test: Bug-85` | Low | ✅ Fixed |
 | Bug-86 | [runtimeType not accessible via PrefixedIdentifier](#bug-86-runtimetype-not-accessible-via-prefixedidentifier) — `dart_overview_bugs_test: Bug-86` | Medium | ✅ Fixed |
 | Bug-87 | [Map for-in comprehension fails with MapLiteralEntry error](#bug-87-map-for-in-comprehension-fails-with-mapliteralentry-error) — `dart_overview_bugs_test: Bug-87` | Medium | ✅ Fixed |
-| Bug-88 | [Record pattern with :name shorthand fails](#bug-88-record-pattern-with-name-shorthand-fails) — `dart_overview_bugs_test: Bug-88` | Medium | ✅ Fixed |
+| Bug-88 | Record pattern with :name shorthand fails — `dart_overview_bugs_test: Bug-88` | Medium | ✅ Fixed |
 | Bug-89 | [Enum.values.byName (List.byName) not bridged](#bug-89-enumvaluesbyname-listbyname-not-bridged) — `dart_overview_bugs_test: Bug-89` | Low | ✅ Fixed |
 | Bug-90 | [Mixin on constraint abstract getter false positive](#bug-90-mixin-on-constraint-abstract-getter-false-positive) — `dart_overview_bugs_test: Bug-90` | Medium | ✅ Fixed |
 | Bug-91 | [Imported extensions on bridged types fail](#bug-91-imported-extensions-on-bridged-types-fail) — `dart_overview_bugs_test: Bug-91` | Medium | ✅ Fixed |
@@ -3222,8 +3222,7 @@ below assert that its key set is exactly the "Reported as" identifiers on this
 page, so the two cannot drift apart.
 
 A missing **member** on a class that *is* bridged reports differently — the
-three `ByteBuffer` SIMD views, the `RawSocket` message pair and the `Isolate`
-embedding members say
+three `ByteBuffer` SIMD views and the `RawSocket` message pair say
 `Bridged class 'ByteBuffer' has no instance method named 'asFloat32x4List'`
 (or, for a static, a getter or a setter, `has no constructor or static method
 named`, `Undefined property or method` or `Cannot assign to property`) rather
@@ -3260,7 +3259,6 @@ construction. The same holds for the runners layered on top
 | `Finalizer` | `Finalizer` | `dart:core` | Same root cause as `WeakReference`, plus it hands the script a GC-timed callback — a non-deterministic re-entry point into sandboxed code. Sandbox-hostile by design. |
 | `HttpOverrides` | `HttpOverrides` | `dart:io` | A global hook for swapping the `HttpClient` implementation. `HttpOverrides.global = …` takes effect **process-wide and outlives the script that set it**, so one sandboxed script would silently redirect every subsequent HTTP call made by the host application and by every other script. That is the uncontrolled host access the permission system exists to prevent, and unlike a filesystem or network grant there is no granularity that makes it safe — the capability *is* the escape. The zone-scoped `runZoned` / `runWithHttpOverrides` forms are narrower but require the script to supply an `HttpOverrides` subclass whose `createHttpClient` returns a native `HttpClient`, which interpreted code cannot produce. |
 | `SocketControlMessage` | `SocketMessage`, `SocketControlMessage`, `ResourceHandle`, `readMessage`, `sendMessage` | `dart:io` | File-descriptor passing over a Unix domain socket, reached through `RawSocket.readMessage` / `sendMessage` — which are therefore absent too, as missing *members* on a bridged class (pinned by `test/stdlib/intentionally_unbridged_test.dart`). A `SocketControlMessage` exists to carry `ResourceHandle`s: raw operating-system file descriptors. A script that received one would hold a working handle to a file or socket that `FilesystemPermission` and `NetworkPermission` never granted, and neither permission could see it happen — a grant is checked when a path or a host is *named*, and a descriptor names neither. The capability is the escape, exactly as with `HttpOverrides`, so no granularity makes it safe. The rest of `RawSocket` is bridged; only the message pair is out. |
-| `Isolate` (its Dart 3.13 embedding members) | `create`, `pinToCurrentThread`, `isPinnedToCurrentThread`, `runSync`, `runEventLoopSync`, `handleEvent`, `onEvent`, `shutdownSync` | `dart:isolate` | Dart 3.13 added an API for embedding isolates by hand: create one in the current group, pin it to an OS thread, run its event loop synchronously on the calling thread, register an event callback that runs on an arbitrary thread, execute a function inside it. Every one of these blocks or pins OS threads or drives an event loop the interpreter does not own, and `runSync` and `onEvent` accept only deeply immutable callbacks, which an interpreted closure never is. Exposed to a script they could deadlock the host or shut down an isolate it depends on, and no permission granularity makes that safe. The rest of `Isolate` is bridged (behind `IsolatePermission`); only these eight are out (pinned by F-DART313B1-3). |
 
 ### Not a class, so there is nothing to bridge
 

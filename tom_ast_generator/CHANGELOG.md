@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.2.19
+
+### Changed — requires Dart 3.14
+
+Requires Dart 3.14 (`sdk: ^3.14.0`); Dart 3.13 and older consumers keep
+0.2.17. A patch rather than a minor version: tom_d4rt_exec, which this
+package's tests depend on, depends on `^0.2.17` itself, so a 0.3.0 would not
+resolve until both are published together.
+
+The resolved-bundle fixtures it writes for tom_d4rt_ast's tests are written
+on Dart 3.14, so their static-facts stamp matches the SDK the tests run on.
+
 ## 0.2.18
 
 ### Changed — shipped text states the current state (asis1)

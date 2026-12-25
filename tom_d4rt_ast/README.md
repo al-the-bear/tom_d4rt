@@ -58,7 +58,7 @@ dependencies:
   tom_d4rt_ast: ^0.1.7
 ```
 
-The package requires Dart SDK `^3.10.4`. Its only runtime dependencies are `archive` (ZIP/gzip bundle I/O) and `tom_ast_model` (zero-dependency `SAstNode` definitions).
+The package requires Dart SDK `^3.14.0`. Its only runtime dependencies are `archive` (ZIP/gzip bundle I/O) and `tom_ast_model` (zero-dependency `SAstNode` definitions).
 
 ## Features
 
@@ -82,7 +82,7 @@ In normal use you do **not** build `SAstNode` trees by hand. The AST arrives
 as a pre-compiled bundle produced by build-time tooling, and `tom_d4rt_ast`
 only runs it:
 
-```
+```text
 Dart source (.dart)
       │
       ▼  analyzer (build time, off-device)
@@ -308,7 +308,7 @@ At the script-to-host boundary, `D4rtRunner._bridgeInterpreterValueToNative` rec
 
 ## Ecosystem Position
 
-```
+```text
 tom_ast_model          (zero-dependency, serializable SAstNode hierarchy)
     ^
     |  depends on

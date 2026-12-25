@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.12.0
+
+### Changed — requires Dart 3.14
+
+Requires Dart 3.14 (`sdk: ^3.14.0`); Dart 3.13 and older consumers keep
+2.11.0.
+
 ## 2.11.0
 
 ### Changed — on tom_todo_model 8 and tom_vscode_scripting_api 9.2.0

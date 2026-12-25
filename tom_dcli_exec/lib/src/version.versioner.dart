@@ -9,7 +9,7 @@ class DcliVersionInfo {
   DcliVersionInfo._();
 
   /// Package version from pubspec.yaml
-  static const String version = '2.11.0';
+  static const String version = '2.12.0';
 
   /// Build timestamp (ISO 8601 UTC format)
   static const String buildTime = '2026-12-24T19:46:40.724230Z';

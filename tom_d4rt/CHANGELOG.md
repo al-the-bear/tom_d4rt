@@ -1,5 +1,24 @@
 # Changelog
 
+## 1.296.0
+
+### Changed — requires Dart 3.14
+
+Requires Dart 3.14 (`sdk: ^3.14.0`); Dart 3.13 and older consumers keep
+1.295.1.
+
+The stdlib bridges call the members Dart 3.13 added directly:
+`int.oneBitCount`, `int.trailingZeroBitCount`, `Future.pause`,
+`List.unmodifiableOf` and `Map.unmodifiableOf` read the native members
+instead of an equivalent computed for older SDKs. The isolate-embedding
+members Dart 3.13 added to `Isolate` (`create`, `runSync`, `shutdownSync`,
+`pinToCurrentThread`, `isPinnedToCurrentThread`, `runEventLoopSync`,
+`onEvent`, `handleEvent`) were removed in Dart 3.14, so they are no longer
+declined: a script naming one gets the ordinary member miss. The stdlib member
+audit measures the surface of Dart 3.14 (`auditSdkFloor`).
+
+Name resolution: no
+
 ## 1.295.2
 
 ### Changed — shipped text states the current state (asis1)

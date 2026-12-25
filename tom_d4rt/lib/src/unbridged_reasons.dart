@@ -96,11 +96,6 @@ const String _simd =
     'deferred: every lane operation would cost a bridge '
     'crossing, so bridged SIMD is slower than the scalar code it replaces';
 
-const String _isolateEmbedding =
-    'refused: the Dart 3.13 isolate-embedding API blocks or pins OS threads, '
-    'drives event loops by hand and takes only deeply immutable callbacks, '
-    'which an interpreted closure is not; exposed to a script it could '
-    'deadlock or shut down the host';
 
 /// Why a deliberately-unbridged MEMBER on a bridged class is absent, keyed by
 /// `Class.member`.
@@ -125,16 +120,6 @@ const Map<String, String> kUnbridgedMemberReasons = <String, String>{
   // The RawSocket message pair. Pinned by the intentionally-unbridged test.
   'RawSocket.readMessage': _fileDescriptorPassing,
   'RawSocket.sendMessage': _fileDescriptorPassing,
-  // The isolate-embedding API Dart 3.13 added to `Isolate`. Pinned by the
-  // intentionally-unbridged test.
-  'Isolate.create': _isolateEmbedding,
-  'Isolate.handleEvent': _isolateEmbedding,
-  'Isolate.isPinnedToCurrentThread': _isolateEmbedding,
-  'Isolate.onEvent': _isolateEmbedding,
-  'Isolate.pinToCurrentThread': _isolateEmbedding,
-  'Isolate.runEventLoopSync': _isolateEmbedding,
-  'Isolate.runSync': _isolateEmbedding,
-  'Isolate.shutdownSync': _isolateEmbedding,
 };
 
 /// The suffix a member-miss message carries when the member is a decision.

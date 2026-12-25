@@ -55,11 +55,8 @@ class ListCore {
       'unmodifiable': (visitor, positionalArgs, namedArgs) {
         return List<dynamic>.unmodifiable(positionalArgs[0] as Iterable);
       },
-      // Dart 3.13 (DART313B1): the SDK declares `List.unmodifiableOf` as a
-      // redirect to `List.unmodifiable`, so delegating to that is exact and
-      // keeps it available on older host SDKs.
       'unmodifiableOf': (visitor, positionalArgs, namedArgs) {
-        return List<dynamic>.unmodifiable(positionalArgs[0] as Iterable);
+        return List<dynamic>.unmodifiableOf(positionalArgs[0] as Iterable);
       },
     },
     staticMethods: {
@@ -123,7 +120,7 @@ class ListCore {
       },
       'unmodifiableOf': (visitor, positionalArgs, namedArgs, _) {
         D4.checkArity(positionalArgs, 'List.unmodifiableOf', atMost: 1);
-        return List<dynamic>.unmodifiable(positionalArgs[0] as Iterable);
+        return List<dynamic>.unmodifiableOf(positionalArgs[0] as Iterable);
       },
       'writeIterable': (visitor, positionalArgs, namedArgs, _) {
         D4.checkArity(positionalArgs, 'List.writeIterable', atMost: 3);

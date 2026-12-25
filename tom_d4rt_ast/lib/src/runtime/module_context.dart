@@ -108,9 +108,8 @@ class NoOpModuleContext implements ModuleContext {
 
   NoOpModuleContext({
     Environment? globalEnvironment,
-    PermissionChecker? permissionChecker,
-  }) : _globalEnvironment = globalEnvironment ?? Environment(),
-       _permissionChecker = permissionChecker;
+    this._permissionChecker,
+  }) : _globalEnvironment = globalEnvironment ?? Environment();
 
   @override
   Environment get globalEnvironment => _globalEnvironment;

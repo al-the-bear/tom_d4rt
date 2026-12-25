@@ -784,7 +784,7 @@ class InterpretedFunction implements Callable {
     this._closure,
     this._name, {
     this.isInitializer = false,
-    List<SAstNode>? constructorInitializers,
+    this._constructorInitializers,
     this.isGetter = false,
     this.isSetter = false,
     this.ownerType,
@@ -794,14 +794,12 @@ class InterpretedFunction implements Callable {
     this.isAsyncGenerator = false,
     this.isFactory = false,
     this.redirectedFactoryTarget,
-    RuntimeType? declaredReturnType,
-    AppliedRuntimeType? declaredReturnTypeApplied,
+    this._declaredReturnType,
+    this._declaredReturnTypeApplied,
     this.isNullable = false,
     this.typeParameterNames = const [],
     this.typeParameterBounds = const {},
-  }) : _constructorInitializers = constructorInitializers,
-       _declaredReturnType = declaredReturnType,
-       _declaredReturnTypeApplied = declaredReturnTypeApplied {
+  }) {
     D4rtDiag.closureAllocs++;
   }
 
@@ -8560,8 +8558,8 @@ class NativeExtensionCallable implements ExtensionMemberCallable {
     this.isGetter = false,
     this.isSetter = false,
     this.isOperator = false,
-    int arity = 1,
-  }) : _arity = arity;
+    this._arity = 1,
+  });
 
   @override
   int get arity => _arity;

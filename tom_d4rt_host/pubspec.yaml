@@ -5,12 +5,12 @@ description: >-
   bridges, a parsed-program cache keyed by source hash, a deadline and a
   cancellation that kill a runaway, and a bounded transcript of what a run
   printed. The application keeps its bridges and its own message channel.
-version: 0.2.0
+version: 0.3.0
 repository: https://github.com/al-the-bear/tom_d4rt
 homepage: https://github.com/al-the-bear/tom_d4rt/tree/main/tom_d4rt_host
 
 environment:
-  sdk: ^3.10.8
+  sdk: ^3.14.0
 
 dependencies:
   # The interpreter, resolved from pub.dev like every package of this

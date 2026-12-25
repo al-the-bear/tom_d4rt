@@ -235,7 +235,6 @@ const _divergentBodies = <String, Map<String, String>>{
     // GHISSUES60 (GitHub #20): a deferred return type also sets DFUB6's
     // applied return type, which only the AST tree captures (the reference
     // reads the annotation at the return statement).
-    'InterpretedFunction.new _internal': 'd90b488f',
     'InterpretedFunction.resolveDeferredReturnType': '11ac2e7e',
     // GHISSUES32: `type.name.lexeme` against the mirror model's nullable
     // `type.name?.name`; the same test otherwise.

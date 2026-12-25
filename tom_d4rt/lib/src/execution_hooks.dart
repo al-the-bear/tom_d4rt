@@ -63,9 +63,8 @@ class D4rtExecutionHooks {
     this.permissions,
     this.output,
     this.zoneValues,
-    required List<ZoneSpecification> zoneSpecifications,
-  }) : zoneSpecification = null,
-       _zoneSpecifications = zoneSpecifications;
+    required this._zoneSpecifications,
+  }) : zoneSpecification = null;
 
   /// Hooks that only count: no callbacks, the given [tracking].
   const D4rtExecutionHooks.trackingOnly(D4rtTracking tracking)
