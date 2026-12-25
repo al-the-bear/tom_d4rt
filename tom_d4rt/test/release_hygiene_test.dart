@@ -276,8 +276,49 @@ String _lastVersionBump(String package, String head) {
 /// derived FROM the version rather than being a change behind it: writing it
 /// completes a bump, and counting it would demand a new version for the act of
 /// recording the current one.
-List<String> _libCommitsAfterLastBump(String package, String head) {
-  final anchor = _lastVersionBump(package, head);
+List<String> _libCommitsAfterLastBump(String package, String head) =>
+    _uncoveredLibCommits(package, _lastVersionBump(package, head), head);
+
+/// The lib commits in `[anchor]..[head]` that no version covers: every commit
+/// that touched the library code, unless together they changed nothing.
+List<String> _uncoveredLibCommits(String package, String anchor, String head) {
+  final log = _libLogAfterBump(package, anchor, head);
+  // A range of lib commits whose NET effect is nothing - code a build wrote
+  // and then reverted - leaves the library byte for byte as the version
+  // describes it. A new version would describe nothing a consumer can
+  // observe, which is the line SCD60 drew below; like that one, this applies
+  // to every package and has no list.
+  if (log.isEmpty || !_libDiffers(package, anchor, head)) return const [];
+  return log;
+}
+
+/// The library paths [_libCommitsAfterLastBump] measures, as a git pathspec.
+List<String> _libPathspec(String package) => [
+  '${_gitPaths[package]}/lib/*.dart',
+  ':(exclude)${_gitPaths[package]}/lib/src/version.versioner.dart',
+];
+
+/// Whether [package]'s library code differs between [from] and [to].
+bool _libDiffers(String package, String from, String to) {
+  final result = Process.runSync('git', [
+    'diff',
+    '--quiet',
+    from,
+    to,
+    '--',
+    ..._libPathspec(package),
+  ], workingDirectory: _repoRoot);
+  // `--quiet` exits 1 when there is a difference and 0 when there is none;
+  // anything else is git failing, which must not read as "no difference".
+  if (result.exitCode > 1) {
+    throw StateError('git diff --quiet $from $to failed: ${result.stderr}');
+  }
+  return result.exitCode == 1;
+}
+
+/// Every commit in `[anchor]..[head]` that touched [package]'s library code,
+/// whatever its net effect.
+List<String> _libLogAfterBump(String package, String anchor, String head) {
   final log = _git([
     'log',
     '--format=%h %s',
@@ -295,8 +336,7 @@ List<String> _libCommitsAfterLastBump(String package, String head) {
     // This narrows what the guard MEANS, which is different from excusing a
     // package: it applies everywhere and there is no list to grow. A
     // per-package exemption is the thing that would make this decorative.
-    '${_gitPaths[package]}/lib/*.dart',
-    ':(exclude)${_gitPaths[package]}/lib/src/version.versioner.dart',
+    ..._libPathspec(package),
   ]);
   return log.isEmpty ? const [] : log.split('\n');
 }
@@ -799,6 +839,39 @@ void main() {
             'resolved wrongly — check _lastVersionBump before trusting a '
             'green run above.',
       );
+    }, skip: gitSkip);
+
+    // The other control: lib commits whose net effect is nothing. On
+    // 2026-12-25 a binaries build on win32-x64 wrote the Flutter twins'
+    // bridges after their 3.0.0 bump and then reverted what it wrote; at
+    // 068ccad4a their lib is byte for byte the published 3.0.0. The commits
+    // are there (the raw log), and they demand no version.
+    test('F-SCC17-6: lib commits that cancel out demand no version '
+        '[2026-12-25] (PASS)', () {
+      final probe = Process.runSync('git', [
+        'cat-file',
+        '-e',
+        '068ccad4a^{commit}',
+      ], workingDirectory: _repoRoot);
+      if (probe.exitCode != 0) {
+        markTestSkipped('history does not reach 068ccad4a (shallow clone)');
+        return;
+      }
+      // c6bba43a3 set 3.0.0 for both twins. The range is named rather than
+      // found: at the merge 068ccad4a the first parent is the build host's
+      // line, so the version lookup would anchor on the merge itself.
+      for (final package in ['tom_d4rt_flutter', 'tom_d4rt_flutter_ast']) {
+        expect(
+          _libLogAfterBump(package, 'c6bba43a3', '068ccad4a'),
+          hasLength(6),
+          reason: '$package: the control needs the build host lib commits',
+        );
+        expect(_libDiffers(package, 'c6bba43a3', '068ccad4a'), isFalse);
+        expect(
+          _uncoveredLibCommits(package, 'c6bba43a3', '068ccad4a'),
+          isEmpty,
+        );
+      }
     }, skip: gitSkip);
 
     // SCD59. F-SCC17-1 asks whether the CURRENT version has a heading and
