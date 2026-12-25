@@ -211,28 +211,8 @@ companion app's `flutter pub get` and a `dart` or `flutter` on PATH.
 
 ### Writing New Tests
 
-Example test file:
-
-```dart
-// test/my_feature_test.dart
-import 'package:flutter_test/flutter_test.dart';
-import 'send_test_runner.dart';
-
-void main() {
-  setUpAll(() => SendTestRunner.setUp());
-  tearDownAll(() => SendTestRunner.tearDown());
-
-  group('EdgeInsets', () {
-    test('EdgeInsets.all creates uniform padding', () async {
-      final result = await SendTestRunner.send('painting/edge_insets_test.dart');
-      
-      expect(result.success, isTrue, reason: result.error);
-      expect(result.widgetType, contains('Container'));
-      expect(result.output, contains('EdgeInsets.all works'));
-    });
-  });
-}
-```
+How a corpus script and its driver entry are written is
+[corpus_scripts.md](corpus_scripts.md).
 
 ## Test Categories
 

@@ -95,32 +95,7 @@ Method: the names come from the bridge files' `classSourceUris()` /
 exercised follows the generated plans' rule (named in a running script's
 code), stricter than the name merely appearing in a script file.
 
-## Test Script Template
+## Writing a script
 
-```dart
-// D4rt test script: Tests <ClassName> from <module>
-import 'package:material_ui/material_ui.dart';
-
-dynamic build(BuildContext context) {
-  // Test marker for validation
-  print('<ClassName> test executing');
-  
-  // Create and configure the widget/object
-  final widget = <ConstructorCall>();
-  
-  // Print validation markers
-  print('<ClassName> created successfully');
-  
-  return widget;
-}
-```
-
-## Validation Criteria
-
-Each test should verify:
-
-1. ✅ Class is accessible (can be referenced)
-2. ✅ Constructor(s) work without errors
-3. ✅ Basic properties can be set
-4. ✅ Widget renders (for widget classes)
-5. ✅ Print output is captured correctly
+How a corpus script is written, and what it must check, is
+[corpus_scripts.md](corpus_scripts.md).
