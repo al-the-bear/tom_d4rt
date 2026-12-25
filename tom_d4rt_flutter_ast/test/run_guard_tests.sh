@@ -157,6 +157,10 @@ run "an unimported bridged name stays undefined" \
 # arguments, in-process (skips below tom_d4rt 1.257.0 / tom_d4rt_ast 0.237.0).
 run "name-keyed dispatch reads nullable and nested type arguments" \
   flutter test test/ghissues42_type_arg_names_test.dart
+# cbtimer1: a bridged void callback leaves no timer pending after the tree is
+# disposed, and no committed bridge appends a timer to a void callback.
+run "bridged void callbacks leave no timer pending" \
+  flutter test test/cbtimer1_bridged_callback_no_pending_timer_test.dart
 # relaxsize1: no generated bridge file above 50 MB (GitHub refuses a push
 # with a file above 100 MB). File sizes only.
 run "no bridge file above the GitHub size budget" \

@@ -1,6 +1,6 @@
 // D4rt Bridge - Generated file, do not edit
 // Sources: 27 files
-// Generated: 2026-12-24T20:12:21.066387 by tom_d4rt_generator 1.83.2
+// Generated: 2026-12-25T19:02:18.711584 by tom_d4rt_generator 1.85.0
 
 // ignore_for_file: unused_import, deprecated_member_use, prefer_function_declarations_over_variables, implementation_imports, sort_child_properties_last, non_constant_identifier_names, avoid_function_literals_in_foreach_calls, invalid_use_of_protected_member, unnecessary_non_null_assertion, invalid_use_of_visible_for_testing_member, unnecessary_cast, unused_local_variable, no_leading_underscores_for_local_identifiers, prefer_is_empty, unnecessary_question_mark, unreachable_switch_case, unintended_html_in_doc_comment, empty_constructor_bodies, prefer_const_constructors_in_immutables, prefer_final_fields, unused_field, must_call_super, no_logic_in_create_state, use_key_in_widget_constructors, annotate_overrides, non_const_argument_for_const_parameter, unnecessary_import
 // ignore_for_file: type=lint, strict_raw_type, inference_failure_on_instance_creation, inference_failure_on_function_invocation
@@ -1063,7 +1063,7 @@ class FlutterFoundationBridge {
         }
         if (named.containsKey('debugPrintOverride')) {
           final debugPrintOverrideRaw = named['debugPrintOverride'];
-          final debugPrintOverride = (String? p0, {int? wrapWidth}) async { D4.callInterpreterCallback(visitor!, debugPrintOverrideRaw, [p0], {'wrapWidth': wrapWidth}); await Future.delayed(const Duration(milliseconds: 1)); };
+          final debugPrintOverride = (String? p0, {int? wrapWidth}) async { D4.callInterpreterCallback(visitor!, debugPrintOverrideRaw, [p0], {'wrapWidth': wrapWidth}); await Future<void>.value(); };
           return $flutter_9.debugAssertAllFoundationVarsUnset(reason, debugPrintOverride: debugPrintOverride);
         }
         throw StateError('Unreachable: all named parameter combinations should be covered');
@@ -1268,7 +1268,7 @@ BridgedClass _createListenableBridge() {
           throw ArgumentError('addListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
         return null;
       },
       'removeListener': (visitor, target, positional, named, typeArgs) {
@@ -1278,7 +1278,7 @@ BridgedClass _createListenableBridge() {
           throw ArgumentError('removeListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
         return null;
       },
     },
@@ -1290,15 +1290,15 @@ BridgedClass _createListenableBridge() {
     staticSetters: {
       'onError': (visitor, value) {
         final onErrorRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onError');
-        $listen_1.Listenable.onError = (Object p0, StackTrace? p1, $listen_1.ErrorContext p2) async { D4.callInterpreterCallback(visitor!, onErrorRaw, [p0, p1, p2]); await Future.delayed(const Duration(milliseconds: 1)); };
+        $listen_1.Listenable.onError = (Object p0, StackTrace? p1, $listen_1.ErrorContext p2) async { D4.callInterpreterCallback(visitor!, onErrorRaw, [p0, p1, p2]); await Future<void>.value(); };
       },
       'debugMaybeDispatchCreated': (visitor, value) {
         final debugMaybeDispatchCreatedRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'debugMaybeDispatchCreated');
-        $listen_1.Listenable.debugMaybeDispatchCreated = (String p0, Object p1) async { D4.callInterpreterCallback(visitor!, debugMaybeDispatchCreatedRaw, [p0, p1]); await Future.delayed(const Duration(milliseconds: 1)); };
+        $listen_1.Listenable.debugMaybeDispatchCreated = (String p0, Object p1) async { D4.callInterpreterCallback(visitor!, debugMaybeDispatchCreatedRaw, [p0, p1]); await Future<void>.value(); };
       },
       'debugMaybeDispatchDisposed': (visitor, value) {
         final debugMaybeDispatchDisposedRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'debugMaybeDispatchDisposed');
-        $listen_1.Listenable.debugMaybeDispatchDisposed = (Object p0) async { D4.callInterpreterCallback(visitor!, debugMaybeDispatchDisposedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); };
+        $listen_1.Listenable.debugMaybeDispatchDisposed = (Object p0) async { D4.callInterpreterCallback(visitor!, debugMaybeDispatchDisposedRaw, [p0]); await Future<void>.value(); };
       },
     },
     constructorSignatures: {
@@ -1345,7 +1345,7 @@ BridgedClass _createValueListenableBridge() {
           throw ArgumentError('addListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
         return null;
       },
       'removeListener': (visitor, target, positional, named, typeArgs) {
@@ -1355,7 +1355,7 @@ BridgedClass _createValueListenableBridge() {
           throw ArgumentError('removeListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
         return null;
       },
     },
@@ -1396,7 +1396,7 @@ BridgedClass _createChangeNotifierBridge() {
           throw ArgumentError('addListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
         return null;
       },
       'removeListener': (visitor, target, positional, named, typeArgs) {
@@ -1406,7 +1406,7 @@ BridgedClass _createChangeNotifierBridge() {
           throw ArgumentError('removeListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
         return null;
       },
       'dispose': (visitor, target, positional, named, typeArgs) {
@@ -1559,7 +1559,7 @@ BridgedClass _createValueNotifierBridge() {
           throw ArgumentError('addListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
         return null;
       },
       'removeListener': (visitor, target, positional, named, typeArgs) {
@@ -1569,7 +1569,7 @@ BridgedClass _createValueNotifierBridge() {
           throw ArgumentError('removeListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
         return null;
       },
       'dispose': (visitor, target, positional, named, typeArgs) {
@@ -1839,7 +1839,7 @@ BridgedClass _createCachingIterableBridge() {
           throw ArgumentError('forEach: Missing required argument "action" at position 0');
         }
         final actionRaw = positional[0];
-        (t as dynamic).forEach((dynamic p0) async { D4.callInterpreterCallback(visitor!, actionRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        (t as dynamic).forEach((dynamic p0) async { D4.callInterpreterCallback(visitor!, actionRaw, [p0]); await Future<void>.value(); });
         return null;
       },
       'reduce': (visitor, target, positional, named, typeArgs) {
@@ -5875,7 +5875,7 @@ BridgedClass _createFlutterErrorBridge() {
     staticSetters: {
       'onError': (visitor, value) {
         final onErrorRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onError');
-        $flutter_2.FlutterError.onError = onErrorRaw == null ? null : ($flutter_2.FlutterErrorDetails p0) async { D4.callInterpreterCallback(visitor!, onErrorRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); };
+        $flutter_2.FlutterError.onError = onErrorRaw == null ? null : ($flutter_2.FlutterErrorDetails p0) async { D4.callInterpreterCallback(visitor!, onErrorRaw, [p0]); await Future<void>.value(); };
       },
       'demangleStackTrace': (visitor, value) {
         final demangleStackTraceRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'demangleStackTrace');
@@ -5883,7 +5883,7 @@ BridgedClass _createFlutterErrorBridge() {
       },
       'presentError': (visitor, value) {
         final presentErrorRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'presentError');
-        $flutter_2.FlutterError.presentError = ($flutter_2.FlutterErrorDetails p0) async { D4.callInterpreterCallback(visitor!, presentErrorRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); };
+        $flutter_2.FlutterError.presentError = ($flutter_2.FlutterErrorDetails p0) async { D4.callInterpreterCallback(visitor!, presentErrorRaw, [p0]); await Future<void>.value(); };
       },
     },
     constructorSignatures: {
@@ -6745,7 +6745,7 @@ BridgedClass _createFlutterMemoryAllocationsBridge() {
           throw ArgumentError('addListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.addListener(($flutter_14.ObjectEvent p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.addListener(($flutter_14.ObjectEvent p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future<void>.value(); });
         return null;
       },
       'removeListener': (visitor, target, positional, named, typeArgs) {
@@ -6755,7 +6755,7 @@ BridgedClass _createFlutterMemoryAllocationsBridge() {
           throw ArgumentError('removeListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.removeListener(($flutter_14.ObjectEvent p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.removeListener(($flutter_14.ObjectEvent p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future<void>.value(); });
         return null;
       },
       'dispatchObjectEvent': (visitor, target, positional, named, typeArgs) {
@@ -6904,7 +6904,7 @@ BridgedClass _createObserverListBridge() {
           throw ArgumentError('forEach: Missing required argument "action" at position 0');
         }
         final actionRaw = positional[0];
-        (t as dynamic).forEach((dynamic p0) async { D4.callInterpreterCallback(visitor!, actionRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        (t as dynamic).forEach((dynamic p0) async { D4.callInterpreterCallback(visitor!, actionRaw, [p0]); await Future<void>.value(); });
         return null;
       },
       'reduce': (visitor, target, positional, named, typeArgs) {
@@ -7173,7 +7173,7 @@ BridgedClass _createHashedObserverListBridge() {
           throw ArgumentError('forEach: Missing required argument "action" at position 0');
         }
         final actionRaw = positional[0];
-        (t as dynamic).forEach((dynamic p0) async { D4.callInterpreterCallback(visitor!, actionRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        (t as dynamic).forEach((dynamic p0) async { D4.callInterpreterCallback(visitor!, actionRaw, [p0]); await Future<void>.value(); });
         return null;
       },
       'reduce': (visitor, target, positional, named, typeArgs) {

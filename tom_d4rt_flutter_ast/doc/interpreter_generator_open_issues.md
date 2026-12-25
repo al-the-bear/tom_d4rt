@@ -422,33 +422,33 @@ suite. Do **not** async-fy the entire visitor (option 5.4) — the per-node
 microtask overhead would measurably slow CLI/build scripting, the main d4rt use
 case.
 
-**Partial generator mitigation (switch SHIPPED; config flip landed, regen/
-validation gated):** the bridge generator can wrap *every void* bridged callback
-in an `async` closure with a trailing
-`await Future.delayed(const Duration(milliseconds: 1))` — emitter
-`_rc2GenerateFunctionWrapper`
-(`tom_d4rt_generator/lib/src/relaxer_generator.dart:2664`); the choke point
-`D4.callInterpreterCallback` (`tom_d4rt/lib/src/generator/d4.dart:1889`) returns
-`Object?` today so it can't await inside, hence the wrapper must do it. Native
-APIs accepting `void Function(...)` accept `Future<void> Function(...)` too.
+**Partial generator mitigation (switch on in both twins):** the bridge
+generator wraps *every void* bridged callback in an `async` closure that ends
+with `await Future<void>.value();` (`voidCallbackYieldStatement`, a microtask)
+— emitters `_voidCallbackClosure` and the void branch of the function wrapper
+in `tom_d4rt_generator/lib/src/bridge_generator.dart`, and
+`_rc2GenerateFunctionWrapper` in `relaxer_generator.dart`. The choke point
+`D4.callInterpreterCallback` (`tom_d4rt/lib/src/generator/d4.dart`) returns
+`Object?`, so the wrapper is where the closure turns `async`: the native caller
+gets a `Future` back as soon as the interpreted callback has run, and an
+exception the script throws lands in that `Future`. Native APIs accepting
+`void Function(...)` accept `Future<void> Function(...)` too. The trailing
+statement only completes the closure; it is no timer, because a timer stays
+pending when a widget test disposes its tree right after such a callback.
 Covers KeyEvent/gesture/`onChanged`/listener callbacks but **not** the three
 blockers above.
 
 - **Switch:** `yieldVoidCallbacks` (default off), plumbed through
   `BridgeConfig` and pinned by `tom_d4rt_generator/test/yield_void_callbacks_test.dart`
-  (G-B14-1…5). Off ⇒ byte-identical historical synchronous wrappers; on ⇒ void
-  wrappers become `async` + 1 ms yield, non-void wrappers untouched.
-- **Config flip landed (2026-06-07):** `yieldVoidCallbacks: true` set under
-  `d4rtgen:` in **both** `tom_d4rt_flutter/buildkit.yaml` and
-  `tom_d4rt_flutter_ast/buildkit.yaml`.
-- **No hand-written proxy yield-edits to remove:** an audit found **zero**
-  `Future.delayed`/`async`-yield edits in either twin's non-generated `lib/` or
-  in `flutter_proxies.b.dart`; the "~5–10 hand-written proxy edits" in the
-  original cost estimate were never committed as a stopgap.
-- **Gated tail (blocked):** activating the switch needs a bridge regen (stale
-  committed `.b.dart` baseline gates the scoped diff) and the snake/tron
-  keyboard-not-starved integration check needs the serial flutter base-test
-  sweep.
+  (G-B14-1…5, G-CBT1-1). Off ⇒ byte-identical historical synchronous wrappers;
+  on ⇒ void wrappers become `async` and end with the microtask, non-void
+  wrappers untouched.
+- **Config:** `yieldVoidCallbacks: true` under `d4rtgen:` in **both**
+  `tom_d4rt_flutter/buildkit.yaml` and `tom_d4rt_flutter_ast/buildkit.yaml`;
+  the relaxer callbacks and the module bridges' callbacks both carry it.
+- **No hand-written proxy yield-edits:** neither twin's non-generated `lib/`
+  nor `flutter_proxies.b.dart` holds a `Future.delayed`/`async`-yield edit.
+- **Open check:** the snake/tron keyboard-not-starved check on a live window.
 
 **Workaround in use:** widen the tick interval until the embedder gets idle time
 between firings (stopgap, not a fix; e.g. tron `_tickRate = 250 ms`). Narrowing

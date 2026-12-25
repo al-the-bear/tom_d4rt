@@ -5012,10 +5012,52 @@ markers stay on the entry below.
 The results, the per-file table and the run metrics are in the quest's
 [flutter350_verification.d4rt.md](../../../../_ai/quests/d4rt/flutter350_verification.d4rt.md).
 
-### 2026-12-25 — base corpus, both twins, after publishing tom_d4rt_flutter / tom_d4rt_flutter_ast 3.0.0, at tom_d4rt 1.297.0 / tom_d4rt_ast 0.278.0 / tom_d4rt_generator 1.84.0, on Flutter 3.50.3
+### 2026-12-25 — base corpus, both twins, at tom_d4rt 1.297.1 / tom_d4rt_ast 0.278.1 / tom_d4rt_generator 1.85.0, on Flutter 3.50.3: void callbacks end with a microtask (3.0.1, in the tree)
 
 **Current base-corpus baseline.** The newest run of the base corpus; a new base
 run is compared against this one, and moves the marker.
+
+**Why this run exists.** Two changes since the entry below. eqnull1 published
+tom_d4rt 1.297.1 / tom_d4rt_ast 0.278.1 (a null operand of `==` / `!=` is
+decided as `identical` before a script's `operator ==`), and cbtimer1
+regenerated both twins' bridges with tom_d4rt_generator 1.85.0. Every void
+bridged callback is still an `async` closure, but it ends with
+`await Future<void>.value();` instead of a 1 ms `Future.delayed`, a timer that
+widget tests found pending after disposing their tree. The twins (3.0.1)
+resolve themselves by path, the interpreters and the generator hosted.
+
+| Package | `tom_d4rt` | `tom_d4rt_ast` | `tom_d4rt_generator` |
+| --- | --- | --- | --- |
+| `tom_d4rt_flutter` | **1.297.1** | — | **1.85.0** |
+| `tom_d4rt_flutter/test/tom_d4rt_flutter_test_app` | **1.297.1** | — | — |
+| `tom_d4rt_flutter_ast` | **1.297.1** | **0.278.1** | **1.85.0** |
+| `tom_d4rt_flutter_ast/test/tom_d4rt_flutter_ast_app` | — | **0.278.1** | — |
+
+**Result.** `run_base_tests.sh` in each twin, on Flutter 3.50.3, the AST twin
+first, one twin at a time:
+
+| Twin | Run | files | base (17) |
+| --- | --- | --- | --- |
+| `tom_d4rt_flutter_ast` | `basetestlog_20261225-1954-base` | 17 | **927 / 1 / 0** |
+| `tom_d4rt_flutter` | `basetestlog_20261225-2023-base` | 17 | **927 / 1 / 0** |
+
+**Against the baselines.** The base runs of the entry below, file for file in
+both twins: every file exits 0 with equal counts. The skip is
+`flutter_base_15`'s platform skip, unchanged: no rising skip. The full corpus
+was not run; its baseline stays on the 2026-12-25 BOTH-corpora entry.
+
+**Framework errors** (SCE247 trailer):
+
+- `tom_d4rt_flutter_ast`: 0 framework error(s) in 0 of 910 script(s); 0 refused callback(s)
+- `tom_d4rt_flutter`: 0 framework error(s) in 0 of 910 script(s); 0 refused callback(s)
+
+**Shared-cause counts:** not a shared-cause claim; no failure is attributed to
+anything.
+
+### 2026-12-25 — base corpus, both twins, after publishing tom_d4rt_flutter / tom_d4rt_flutter_ast 3.0.0, at tom_d4rt 1.297.0 / tom_d4rt_ast 0.278.0 / tom_d4rt_generator 1.84.0, on Flutter 3.50.3
+
+**Superseded as the base-corpus baseline** by the 2026-12-25 base run above
+(tom_d4rt 1.297.1, generator 1.85.0).
 
 **Why this run exists.** The post-publish run of the material_ui release:
 `tom_d4rt_flutter` 3.0.0 and `tom_d4rt_flutter_ast` 3.0.0 are on pub.dev

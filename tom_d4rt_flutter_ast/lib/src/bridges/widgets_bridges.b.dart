@@ -1,6 +1,6 @@
 // D4rt Bridge - Generated file, do not edit
 // Sources: 175 files
-// Generated: 2026-12-24T20:12:37.286864 by tom_d4rt_generator 1.83.2
+// Generated: 2026-12-25T19:02:35.967156 by tom_d4rt_generator 1.85.0
 
 // ignore_for_file: unused_import, deprecated_member_use, prefer_function_declarations_over_variables, implementation_imports, sort_child_properties_last, non_constant_identifier_names, avoid_function_literals_in_foreach_calls, invalid_use_of_protected_member, unnecessary_non_null_assertion, invalid_use_of_visible_for_testing_member, unnecessary_cast, unused_local_variable, no_leading_underscores_for_local_identifiers, prefer_is_empty, unnecessary_question_mark, unreachable_switch_case, unintended_html_in_doc_comment, empty_constructor_bodies, prefer_const_constructors_in_immutables, prefer_final_fields, unused_field, must_call_super, no_logic_in_create_state, use_key_in_widget_constructors, annotate_overrides, non_const_argument_for_const_parameter, unnecessary_import
 // ignore_for_file: type=lint, strict_raw_type, inference_failure_on_instance_creation, inference_failure_on_function_invocation
@@ -5427,7 +5427,7 @@ class FlutterWidgetsBridge {
         final context = D4.getRequiredArg<$flutter_165.BuildContext>(positional, 1, 'context', 'precacheImage');
         final size = D4.getOptionalNamedArg<Size?>(named, 'size');
         final onErrorRaw = named['onError'];
-        final onError = onErrorRaw == null ? null : (Object p0, StackTrace? p1) async { D4.callInterpreterCallback(visitor!, onErrorRaw, [p0, p1]); await Future.delayed(const Duration(milliseconds: 1)); };
+        final onError = onErrorRaw == null ? null : (Object p0, StackTrace? p1) async { D4.callInterpreterCallback(visitor!, onErrorRaw, [p0, p1]); await Future<void>.value(); };
         return $flutter_173.precacheImage(provider, context, size: size, onError: onError);
       },
       'showGeneralDialog': (visitor, positional, named, typeArgs) {
@@ -6043,7 +6043,7 @@ BridgedClass _createCharactersBridge() {
           throw ArgumentError('forEach: Missing required argument "action" at position 0');
         }
         final actionRaw = positional[0];
-        t.forEach((String p0) async { D4.callInterpreterCallback(visitor!, actionRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.forEach((String p0) async { D4.callInterpreterCallback(visitor!, actionRaw, [p0]); await Future<void>.value(); });
         return null;
       },
       'reduce': (visitor, target, positional, named, typeArgs) {
@@ -6664,7 +6664,7 @@ BridgedClass _createActionBridge() {
           throw ArgumentError('addActionListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.addActionListener(($flutter_122.Action<$flutter_122.Intent> p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.addActionListener(($flutter_122.Action<$flutter_122.Intent> p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future<void>.value(); });
         return null;
       },
       'removeActionListener': (visitor, target, positional, named, typeArgs) {
@@ -6674,7 +6674,7 @@ BridgedClass _createActionBridge() {
           throw ArgumentError('removeActionListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.removeActionListener(($flutter_122.Action<$flutter_122.Intent> p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.removeActionListener(($flutter_122.Action<$flutter_122.Intent> p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future<void>.value(); });
         return null;
       },
       'notifyActionListeners': (visitor, target, positional, named, typeArgs) {
@@ -6748,7 +6748,7 @@ BridgedClass _createActionListenerBridge() {
         final listenerRaw = named['listener'];
         final action = D4.getRequiredNamedArg<$flutter_122.Action<$flutter_122.Intent>>(named, 'action', 'ActionListener');
         final child = D4.getRequiredNamedArg<$flutter_165.Widget>(named, 'child', 'ActionListener');
-        return $flutter_122.ActionListener(key: key, listener: ($flutter_122.Action<$flutter_122.Intent> p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, action: action, child: child);
+        return $flutter_122.ActionListener(key: key, listener: ($flutter_122.Action<$flutter_122.Intent> p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future<void>.value(); }, action: action, child: child);
       },
     },
     getters: {
@@ -6892,7 +6892,7 @@ BridgedClass _createContextActionBridge() {
           throw ArgumentError('addActionListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.addActionListener(($flutter_122.Action<$flutter_122.Intent> p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.addActionListener(($flutter_122.Action<$flutter_122.Intent> p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future<void>.value(); });
         return null;
       },
       'removeActionListener': (visitor, target, positional, named, typeArgs) {
@@ -6902,7 +6902,7 @@ BridgedClass _createContextActionBridge() {
           throw ArgumentError('removeActionListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.removeActionListener(($flutter_122.Action<$flutter_122.Intent> p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.removeActionListener(($flutter_122.Action<$flutter_122.Intent> p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future<void>.value(); });
         return null;
       },
       'notifyActionListeners': (visitor, target, positional, named, typeArgs) {
@@ -7012,7 +7012,7 @@ BridgedClass _createCallbackActionBridge() {
           throw ArgumentError('addActionListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.addActionListener(($flutter_122.Action<$flutter_122.Intent> p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.addActionListener(($flutter_122.Action<$flutter_122.Intent> p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future<void>.value(); });
         return null;
       },
       'removeActionListener': (visitor, target, positional, named, typeArgs) {
@@ -7022,7 +7022,7 @@ BridgedClass _createCallbackActionBridge() {
           throw ArgumentError('removeActionListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.removeActionListener(($flutter_122.Action<$flutter_122.Intent> p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.removeActionListener(($flutter_122.Action<$flutter_122.Intent> p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future<void>.value(); });
         return null;
       },
       'notifyActionListeners': (visitor, target, positional, named, typeArgs) {
@@ -7329,7 +7329,7 @@ BridgedClass _createFocusableActionDetectorBridge() {
         final mouseCursor = D4.getNamedArgWithDefault<$flutter_108.MouseCursor>(named, 'mouseCursor', $flutter_108.MouseCursor.defer);
         final includeFocusSemantics = D4.getNamedArgWithDefault<bool>(named, 'includeFocusSemantics', true);
         final child = D4.getRequiredNamedArg<$flutter_165.Widget>(named, 'child', 'FocusableActionDetector');
-        return $flutter_122.FocusableActionDetector(key: key, enabled: enabled, focusNode: focusNode, autofocus: autofocus, descendantsAreFocusable: descendantsAreFocusable, descendantsAreTraversable: descendantsAreTraversable, skipTraversal: skipTraversal, shortcuts: shortcuts, actions: actions, onShowFocusHighlight: onShowFocusHighlightRaw == null ? null : (bool p0) async { D4.callInterpreterCallback(visitor!, onShowFocusHighlightRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onShowHoverHighlight: onShowHoverHighlightRaw == null ? null : (bool p0) async { D4.callInterpreterCallback(visitor!, onShowHoverHighlightRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onFocusChange: onFocusChangeRaw == null ? null : (bool p0) async { D4.callInterpreterCallback(visitor!, onFocusChangeRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, mouseCursor: mouseCursor, includeFocusSemantics: includeFocusSemantics, child: child);
+        return $flutter_122.FocusableActionDetector(key: key, enabled: enabled, focusNode: focusNode, autofocus: autofocus, descendantsAreFocusable: descendantsAreFocusable, descendantsAreTraversable: descendantsAreTraversable, skipTraversal: skipTraversal, shortcuts: shortcuts, actions: actions, onShowFocusHighlight: onShowFocusHighlightRaw == null ? null : (bool p0) async { D4.callInterpreterCallback(visitor!, onShowFocusHighlightRaw, [p0]); await Future<void>.value(); }, onShowHoverHighlight: onShowHoverHighlightRaw == null ? null : (bool p0) async { D4.callInterpreterCallback(visitor!, onShowHoverHighlightRaw, [p0]); await Future<void>.value(); }, onFocusChange: onFocusChangeRaw == null ? null : (bool p0) async { D4.callInterpreterCallback(visitor!, onFocusChangeRaw, [p0]); await Future<void>.value(); }, mouseCursor: mouseCursor, includeFocusSemantics: includeFocusSemantics, child: child);
       },
     },
     getters: {
@@ -7459,7 +7459,7 @@ BridgedClass _createVoidCallbackIntentBridge() {
           throw ArgumentError('VoidCallbackIntent: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        return $flutter_122.VoidCallbackIntent(() async { D4.callInterpreterCallback(visitor!, callbackRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        return $flutter_122.VoidCallbackIntent(() async { D4.callInterpreterCallback(visitor!, callbackRaw, []); await Future<void>.value(); });
       },
     },
     getters: {
@@ -7557,7 +7557,7 @@ BridgedClass _createVoidCallbackActionBridge() {
           throw ArgumentError('addActionListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.addActionListener(($flutter_122.Action<$flutter_122.Intent> p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.addActionListener(($flutter_122.Action<$flutter_122.Intent> p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future<void>.value(); });
         return null;
       },
       'removeActionListener': (visitor, target, positional, named, typeArgs) {
@@ -7567,7 +7567,7 @@ BridgedClass _createVoidCallbackActionBridge() {
           throw ArgumentError('removeActionListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.removeActionListener(($flutter_122.Action<$flutter_122.Intent> p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.removeActionListener(($flutter_122.Action<$flutter_122.Intent> p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future<void>.value(); });
         return null;
       },
       'notifyActionListeners': (visitor, target, positional, named, typeArgs) {
@@ -7779,7 +7779,7 @@ BridgedClass _createDoNothingActionBridge() {
           throw ArgumentError('addActionListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.addActionListener(($flutter_122.Action<$flutter_122.Intent> p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.addActionListener(($flutter_122.Action<$flutter_122.Intent> p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future<void>.value(); });
         return null;
       },
       'removeActionListener': (visitor, target, positional, named, typeArgs) {
@@ -7789,7 +7789,7 @@ BridgedClass _createDoNothingActionBridge() {
           throw ArgumentError('removeActionListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.removeActionListener(($flutter_122.Action<$flutter_122.Intent> p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.removeActionListener(($flutter_122.Action<$flutter_122.Intent> p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future<void>.value(); });
         return null;
       },
       'notifyActionListeners': (visitor, target, positional, named, typeArgs) {
@@ -7997,7 +7997,7 @@ BridgedClass _createActivateActionBridge() {
           throw ArgumentError('addActionListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.addActionListener(($flutter_122.Action<$flutter_122.Intent> p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.addActionListener(($flutter_122.Action<$flutter_122.Intent> p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future<void>.value(); });
         return null;
       },
       'removeActionListener': (visitor, target, positional, named, typeArgs) {
@@ -8007,7 +8007,7 @@ BridgedClass _createActivateActionBridge() {
           throw ArgumentError('removeActionListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.removeActionListener(($flutter_122.Action<$flutter_122.Intent> p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.removeActionListener(($flutter_122.Action<$flutter_122.Intent> p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future<void>.value(); });
         return null;
       },
       'notifyActionListeners': (visitor, target, positional, named, typeArgs) {
@@ -8161,7 +8161,7 @@ BridgedClass _createSelectActionBridge() {
           throw ArgumentError('addActionListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.addActionListener(($flutter_122.Action<$flutter_122.Intent> p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.addActionListener(($flutter_122.Action<$flutter_122.Intent> p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future<void>.value(); });
         return null;
       },
       'removeActionListener': (visitor, target, positional, named, typeArgs) {
@@ -8171,7 +8171,7 @@ BridgedClass _createSelectActionBridge() {
           throw ArgumentError('removeActionListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.removeActionListener(($flutter_122.Action<$flutter_122.Intent> p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.removeActionListener(($flutter_122.Action<$flutter_122.Intent> p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future<void>.value(); });
         return null;
       },
       'notifyActionListeners': (visitor, target, positional, named, typeArgs) {
@@ -8325,7 +8325,7 @@ BridgedClass _createDismissActionBridge() {
           throw ArgumentError('addActionListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.addActionListener(($flutter_122.Action<$flutter_122.Intent> p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.addActionListener(($flutter_122.Action<$flutter_122.Intent> p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future<void>.value(); });
         return null;
       },
       'removeActionListener': (visitor, target, positional, named, typeArgs) {
@@ -8335,7 +8335,7 @@ BridgedClass _createDismissActionBridge() {
           throw ArgumentError('removeActionListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.removeActionListener(($flutter_122.Action<$flutter_122.Intent> p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.removeActionListener(($flutter_122.Action<$flutter_122.Intent> p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future<void>.value(); });
         return null;
       },
       'notifyActionListeners': (visitor, target, positional, named, typeArgs) {
@@ -8504,7 +8504,7 @@ BridgedClass _createPrioritizedActionBridge() {
           throw ArgumentError('addActionListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.addActionListener(($flutter_122.Action<$flutter_122.Intent> p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.addActionListener(($flutter_122.Action<$flutter_122.Intent> p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future<void>.value(); });
         return null;
       },
       'removeActionListener': (visitor, target, positional, named, typeArgs) {
@@ -8514,7 +8514,7 @@ BridgedClass _createPrioritizedActionBridge() {
           throw ArgumentError('removeActionListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.removeActionListener(($flutter_122.Action<$flutter_122.Intent> p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.removeActionListener(($flutter_122.Action<$flutter_122.Intent> p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future<void>.value(); });
         return null;
       },
       'notifyActionListeners': (visitor, target, positional, named, typeArgs) {
@@ -8772,7 +8772,7 @@ BridgedClass _createRenderObjectToWidgetElementBridge() {
           throw ArgumentError('visitChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_165.Element p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.visitChildren(($flutter_165.Element p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
         return null;
       },
       'debugVisitOnstageChildren': (visitor, target, positional, named, typeArgs) {
@@ -8782,7 +8782,7 @@ BridgedClass _createRenderObjectToWidgetElementBridge() {
           throw ArgumentError('debugVisitOnstageChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.debugVisitOnstageChildren(($flutter_165.Element p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.debugVisitOnstageChildren(($flutter_165.Element p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
         return null;
       },
       'visitChildElements': (visitor, target, positional, named, typeArgs) {
@@ -8792,7 +8792,7 @@ BridgedClass _createRenderObjectToWidgetElementBridge() {
           throw ArgumentError('visitChildElements: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildElements(($flutter_165.Element p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.visitChildElements(($flutter_165.Element p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
         return null;
       },
       'updateChild': (visitor, target, positional, named, typeArgs) {
@@ -9189,12 +9189,12 @@ BridgedClass _createAnimatedCrossFadeBridge() {
         final clipBehavior = D4.getNamedArgWithDefault<Clip>(named, 'clipBehavior', $dart_ui.Clip.hardEdge);
         final onEndRaw = named['onEnd'];
         if (!named.containsKey('layoutBuilder')) {
-          return $flutter_124.AnimatedCrossFade(key: key, firstChild: firstChild, secondChild: secondChild, firstCurve: firstCurve, secondCurve: secondCurve, sizeCurve: sizeCurve, alignment: alignment, crossFadeState: crossFadeState, duration: duration, reverseDuration: reverseDuration, excludeBottomFocus: excludeBottomFocus, clipBehavior: clipBehavior, onEnd: onEndRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onEndRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+          return $flutter_124.AnimatedCrossFade(key: key, firstChild: firstChild, secondChild: secondChild, firstCurve: firstCurve, secondCurve: secondCurve, sizeCurve: sizeCurve, alignment: alignment, crossFadeState: crossFadeState, duration: duration, reverseDuration: reverseDuration, excludeBottomFocus: excludeBottomFocus, clipBehavior: clipBehavior, onEnd: onEndRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onEndRaw, []); await Future<void>.value(); });
         }
         if (named.containsKey('layoutBuilder')) {
           final layoutBuilderRaw = named['layoutBuilder'];
           final layoutBuilder = (($flutter_165.Widget p0, $flutter_11.Key p1, $flutter_165.Widget p2, $flutter_11.Key p3) { return D4.extractBridgedArg<$flutter_165.Widget>(D4.callInterpreterCallback(visitor!, layoutBuilderRaw, [p0, p1, p2, p3]), 'callback', visitor) as $flutter_165.Widget; }) as $flutter_165.Widget Function($flutter_165.Widget, $flutter_11.Key, $flutter_165.Widget, $flutter_11.Key);
-          return $flutter_124.AnimatedCrossFade(key: key, firstChild: firstChild, secondChild: secondChild, firstCurve: firstCurve, secondCurve: secondCurve, sizeCurve: sizeCurve, alignment: alignment, crossFadeState: crossFadeState, duration: duration, reverseDuration: reverseDuration, excludeBottomFocus: excludeBottomFocus, clipBehavior: clipBehavior, onEnd: onEndRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onEndRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, layoutBuilder: layoutBuilder);
+          return $flutter_124.AnimatedCrossFade(key: key, firstChild: firstChild, secondChild: secondChild, firstCurve: firstCurve, secondCurve: secondCurve, sizeCurve: sizeCurve, alignment: alignment, crossFadeState: crossFadeState, duration: duration, reverseDuration: reverseDuration, excludeBottomFocus: excludeBottomFocus, clipBehavior: clipBehavior, onEnd: onEndRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onEndRaw, []); await Future<void>.value(); }, layoutBuilder: layoutBuilder);
         }
         throw StateError('Unreachable: all named parameter combinations should be covered');
       },
@@ -9619,7 +9619,7 @@ BridgedClass _createAnimatedListStateBridge() {
           throw ArgumentError('setState: Missing required argument "fn" at position 0');
         }
         final fnRaw = positional[0];
-        t.setState(() async { D4.callInterpreterCallback(visitor!, fnRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.setState(() async { D4.callInterpreterCallback(visitor!, fnRaw, []); await Future<void>.value(); });
         return null;
       },
       'deactivate': (visitor, target, positional, named, typeArgs) {
@@ -9671,7 +9671,7 @@ BridgedClass _createAnimatedListStateBridge() {
           throw ArgumentError('createTicker: Missing required argument "onTick" at position 0');
         }
         final onTickRaw = positional[0];
-        return t.createTicker((Duration p0) async { D4.callInterpreterCallback(visitor!, onTickRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        return t.createTicker((Duration p0) async { D4.callInterpreterCallback(visitor!, onTickRaw, [p0]); await Future<void>.value(); });
       },
     },
     constructorSignatures: {
@@ -9979,7 +9979,7 @@ BridgedClass _createAnimatedGridStateBridge() {
           throw ArgumentError('setState: Missing required argument "fn" at position 0');
         }
         final fnRaw = positional[0];
-        t.setState(() async { D4.callInterpreterCallback(visitor!, fnRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.setState(() async { D4.callInterpreterCallback(visitor!, fnRaw, []); await Future<void>.value(); });
         return null;
       },
       'deactivate': (visitor, target, positional, named, typeArgs) {
@@ -10031,7 +10031,7 @@ BridgedClass _createAnimatedGridStateBridge() {
           throw ArgumentError('createTicker: Missing required argument "onTick" at position 0');
         }
         final onTickRaw = positional[0];
-        return t.createTicker((Duration p0) async { D4.callInterpreterCallback(visitor!, onTickRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        return t.createTicker((Duration p0) async { D4.callInterpreterCallback(visitor!, onTickRaw, [p0]); await Future<void>.value(); });
       },
     },
     constructorSignatures: {
@@ -10315,7 +10315,7 @@ BridgedClass _createSliverAnimatedListStateBridge() {
           throw ArgumentError('setState: Missing required argument "fn" at position 0');
         }
         final fnRaw = positional[0];
-        t.setState(() async { D4.callInterpreterCallback(visitor!, fnRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.setState(() async { D4.callInterpreterCallback(visitor!, fnRaw, []); await Future<void>.value(); });
         return null;
       },
       'deactivate': (visitor, target, positional, named, typeArgs) {
@@ -10362,7 +10362,7 @@ BridgedClass _createSliverAnimatedListStateBridge() {
           throw ArgumentError('createTicker: Missing required argument "onTick" at position 0');
         }
         final onTickRaw = positional[0];
-        return t.createTicker((Duration p0) async { D4.callInterpreterCallback(visitor!, onTickRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        return t.createTicker((Duration p0) async { D4.callInterpreterCallback(visitor!, onTickRaw, [p0]); await Future<void>.value(); });
       },
     },
     constructorSignatures: {
@@ -10649,7 +10649,7 @@ BridgedClass _createSliverAnimatedGridStateBridge() {
           throw ArgumentError('setState: Missing required argument "fn" at position 0');
         }
         final fnRaw = positional[0];
-        t.setState(() async { D4.callInterpreterCallback(visitor!, fnRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.setState(() async { D4.callInterpreterCallback(visitor!, fnRaw, []); await Future<void>.value(); });
         return null;
       },
       'deactivate': (visitor, target, positional, named, typeArgs) {
@@ -10696,7 +10696,7 @@ BridgedClass _createSliverAnimatedGridStateBridge() {
           throw ArgumentError('createTicker: Missing required argument "onTick" at position 0');
         }
         final onTickRaw = positional[0];
-        return t.createTicker((Duration p0) async { D4.callInterpreterCallback(visitor!, onTickRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        return t.createTicker((Duration p0) async { D4.callInterpreterCallback(visitor!, onTickRaw, [p0]); await Future<void>.value(); });
       },
     },
     constructorSignatures: {
@@ -10750,7 +10750,7 @@ BridgedClass _createAnimatedSizeBridge() {
         final reverseDuration = D4.getOptionalNamedArg<Duration?>(named, 'reverseDuration');
         final clipBehavior = D4.getNamedArgWithDefault<Clip>(named, 'clipBehavior', $dart_ui.Clip.hardEdge);
         final onEndRaw = named['onEnd'];
-        return $flutter_126.AnimatedSize(key: key, child: child, alignment: alignment, curve: curve, duration: duration, reverseDuration: reverseDuration, clipBehavior: clipBehavior, onEnd: onEndRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onEndRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        return $flutter_126.AnimatedSize(key: key, child: child, alignment: alignment, curve: curve, duration: duration, reverseDuration: reverseDuration, clipBehavior: clipBehavior, onEnd: onEndRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onEndRaw, []); await Future<void>.value(); });
       },
     },
     getters: {
@@ -11448,7 +11448,7 @@ BridgedClass _createAppLifecycleListenerBridge() {
         final onDetachRaw = named['onDetach'];
         final onExitRequestedRaw = named['onExitRequested'];
         final onStateChangeRaw = named['onStateChange'];
-        return $flutter_130.AppLifecycleListener(binding: binding, onResume: onResumeRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onResumeRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onInactive: onInactiveRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onInactiveRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onHide: onHideRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onHideRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onShow: onShowRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onShowRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onPause: onPauseRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onPauseRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onRestart: onRestartRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onRestartRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onDetach: onDetachRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onDetachRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onExitRequested: onExitRequestedRaw == null ? null : (() { return Future.value(D4.callInterpreterCallback(visitor!, onExitRequestedRaw, [])).then((v) => v as AppExitResponse); }) as Future<AppExitResponse> Function(), onStateChange: onStateChangeRaw == null ? null : (AppLifecycleState p0) async { D4.callInterpreterCallback(visitor!, onStateChangeRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        return $flutter_130.AppLifecycleListener(binding: binding, onResume: onResumeRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onResumeRaw, []); await Future<void>.value(); }, onInactive: onInactiveRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onInactiveRaw, []); await Future<void>.value(); }, onHide: onHideRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onHideRaw, []); await Future<void>.value(); }, onShow: onShowRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onShowRaw, []); await Future<void>.value(); }, onPause: onPauseRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onPauseRaw, []); await Future<void>.value(); }, onRestart: onRestartRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onRestartRaw, []); await Future<void>.value(); }, onDetach: onDetachRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onDetachRaw, []); await Future<void>.value(); }, onExitRequested: onExitRequestedRaw == null ? null : (() { return Future.value(D4.callInterpreterCallback(visitor!, onExitRequestedRaw, [])).then((v) => v as AppExitResponse); }) as Future<AppExitResponse> Function(), onStateChange: onStateChangeRaw == null ? null : (AppLifecycleState p0) async { D4.callInterpreterCallback(visitor!, onStateChangeRaw, [p0]); await Future<void>.value(); });
       },
     },
     getters: {
@@ -12898,12 +12898,12 @@ BridgedClass _createRawAutocompleteBridge() {
         final textEditingController = D4.getOptionalNamedArg<$flutter_156.TextEditingController?>(named, 'textEditingController');
         final initialValue = D4.getOptionalNamedArg<$flutter_119.TextEditingValue?>(named, 'initialValue');
         if (!named.containsKey('displayStringForOption')) {
-          return $flutter_132.RawAutocomplete(key: key, optionsViewBuilder: (($flutter_165.BuildContext p0, void Function(Object) p1, Iterable<Object> p2) { return D4.extractBridgedArg<$flutter_165.Widget>(D4.callInterpreterCallback(visitor!, optionsViewBuilderRaw, [p0, p1, p2]), 'callback', visitor) as $flutter_165.Widget; }) as $flutter_165.Widget Function($flutter_165.BuildContext, void Function(Object), Iterable<Object>), optionsBuilder: (($flutter_119.TextEditingValue p0) { return D4.extractBridgedArg<FutureOr<Iterable<Object>>>(D4.callInterpreterCallback(visitor!, optionsBuilderRaw, [p0]), 'callback', visitor) as FutureOr<Iterable<Object>>; }) as FutureOr<Iterable<Object>> Function($flutter_119.TextEditingValue), optionsViewOpenDirection: optionsViewOpenDirection, fieldViewBuilder: fieldViewBuilderRaw == null ? null : (($flutter_165.BuildContext p0, $flutter_156.TextEditingController p1, $flutter_161.FocusNode p2, void Function() p3) { return D4.extractBridgedArg<$flutter_165.Widget>(D4.callInterpreterCallback(visitor!, fieldViewBuilderRaw, [p0, p1, p2, p3]), 'callback', visitor) as $flutter_165.Widget; }) as $flutter_165.Widget Function($flutter_165.BuildContext, $flutter_156.TextEditingController, $flutter_161.FocusNode, void Function()), focusNode: focusNode, onSelected: onSelectedRaw == null ? null : (Object p0) async { D4.callInterpreterCallback(visitor!, onSelectedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, textEditingController: textEditingController, initialValue: initialValue);
+          return $flutter_132.RawAutocomplete(key: key, optionsViewBuilder: (($flutter_165.BuildContext p0, void Function(Object) p1, Iterable<Object> p2) { return D4.extractBridgedArg<$flutter_165.Widget>(D4.callInterpreterCallback(visitor!, optionsViewBuilderRaw, [p0, p1, p2]), 'callback', visitor) as $flutter_165.Widget; }) as $flutter_165.Widget Function($flutter_165.BuildContext, void Function(Object), Iterable<Object>), optionsBuilder: (($flutter_119.TextEditingValue p0) { return D4.extractBridgedArg<FutureOr<Iterable<Object>>>(D4.callInterpreterCallback(visitor!, optionsBuilderRaw, [p0]), 'callback', visitor) as FutureOr<Iterable<Object>>; }) as FutureOr<Iterable<Object>> Function($flutter_119.TextEditingValue), optionsViewOpenDirection: optionsViewOpenDirection, fieldViewBuilder: fieldViewBuilderRaw == null ? null : (($flutter_165.BuildContext p0, $flutter_156.TextEditingController p1, $flutter_161.FocusNode p2, void Function() p3) { return D4.extractBridgedArg<$flutter_165.Widget>(D4.callInterpreterCallback(visitor!, fieldViewBuilderRaw, [p0, p1, p2, p3]), 'callback', visitor) as $flutter_165.Widget; }) as $flutter_165.Widget Function($flutter_165.BuildContext, $flutter_156.TextEditingController, $flutter_161.FocusNode, void Function()), focusNode: focusNode, onSelected: onSelectedRaw == null ? null : (Object p0) async { D4.callInterpreterCallback(visitor!, onSelectedRaw, [p0]); await Future<void>.value(); }, textEditingController: textEditingController, initialValue: initialValue);
         }
         if (named.containsKey('displayStringForOption')) {
           final displayStringForOptionRaw = named['displayStringForOption'];
           final displayStringForOption = ((Object p0) { return D4.callInterpreterCallback(visitor!, displayStringForOptionRaw, [p0]) as String; }) as String Function(Object);
-          return $flutter_132.RawAutocomplete(key: key, optionsViewBuilder: (($flutter_165.BuildContext p0, void Function(Object) p1, Iterable<Object> p2) { return D4.extractBridgedArg<$flutter_165.Widget>(D4.callInterpreterCallback(visitor!, optionsViewBuilderRaw, [p0, p1, p2]), 'callback', visitor) as $flutter_165.Widget; }) as $flutter_165.Widget Function($flutter_165.BuildContext, void Function(Object), Iterable<Object>), optionsBuilder: (($flutter_119.TextEditingValue p0) { return D4.extractBridgedArg<FutureOr<Iterable<Object>>>(D4.callInterpreterCallback(visitor!, optionsBuilderRaw, [p0]), 'callback', visitor) as FutureOr<Iterable<Object>>; }) as FutureOr<Iterable<Object>> Function($flutter_119.TextEditingValue), optionsViewOpenDirection: optionsViewOpenDirection, fieldViewBuilder: fieldViewBuilderRaw == null ? null : (($flutter_165.BuildContext p0, $flutter_156.TextEditingController p1, $flutter_161.FocusNode p2, void Function() p3) { return D4.extractBridgedArg<$flutter_165.Widget>(D4.callInterpreterCallback(visitor!, fieldViewBuilderRaw, [p0, p1, p2, p3]), 'callback', visitor) as $flutter_165.Widget; }) as $flutter_165.Widget Function($flutter_165.BuildContext, $flutter_156.TextEditingController, $flutter_161.FocusNode, void Function()), focusNode: focusNode, onSelected: onSelectedRaw == null ? null : (Object p0) async { D4.callInterpreterCallback(visitor!, onSelectedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, textEditingController: textEditingController, initialValue: initialValue, displayStringForOption: displayStringForOption);
+          return $flutter_132.RawAutocomplete(key: key, optionsViewBuilder: (($flutter_165.BuildContext p0, void Function(Object) p1, Iterable<Object> p2) { return D4.extractBridgedArg<$flutter_165.Widget>(D4.callInterpreterCallback(visitor!, optionsViewBuilderRaw, [p0, p1, p2]), 'callback', visitor) as $flutter_165.Widget; }) as $flutter_165.Widget Function($flutter_165.BuildContext, void Function(Object), Iterable<Object>), optionsBuilder: (($flutter_119.TextEditingValue p0) { return D4.extractBridgedArg<FutureOr<Iterable<Object>>>(D4.callInterpreterCallback(visitor!, optionsBuilderRaw, [p0]), 'callback', visitor) as FutureOr<Iterable<Object>>; }) as FutureOr<Iterable<Object>> Function($flutter_119.TextEditingValue), optionsViewOpenDirection: optionsViewOpenDirection, fieldViewBuilder: fieldViewBuilderRaw == null ? null : (($flutter_165.BuildContext p0, $flutter_156.TextEditingController p1, $flutter_161.FocusNode p2, void Function() p3) { return D4.extractBridgedArg<$flutter_165.Widget>(D4.callInterpreterCallback(visitor!, fieldViewBuilderRaw, [p0, p1, p2, p3]), 'callback', visitor) as $flutter_165.Widget; }) as $flutter_165.Widget Function($flutter_165.BuildContext, $flutter_156.TextEditingController, $flutter_161.FocusNode, void Function()), focusNode: focusNode, onSelected: onSelectedRaw == null ? null : (Object p0) async { D4.callInterpreterCallback(visitor!, onSelectedRaw, [p0]); await Future<void>.value(); }, textEditingController: textEditingController, initialValue: initialValue, displayStringForOption: displayStringForOption);
         }
         throw StateError('Unreachable: all named parameter combinations should be covered');
       },
@@ -13612,7 +13612,7 @@ BridgedClass _createAutofillGroupStateBridge() {
           throw ArgumentError('setState: Missing required argument "fn" at position 0');
         }
         final fnRaw = positional[0];
-        t.setState(() async { D4.callInterpreterCallback(visitor!, fnRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.setState(() async { D4.callInterpreterCallback(visitor!, fnRaw, []); await Future<void>.value(); });
         return null;
       },
       'deactivate': (visitor, target, positional, named, typeArgs) {
@@ -13911,7 +13911,7 @@ BridgedClass _createKeepAliveHandleBridge() {
           throw ArgumentError('addListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
         return null;
       },
       'removeListener': (visitor, target, positional, named, typeArgs) {
@@ -13921,7 +13921,7 @@ BridgedClass _createKeepAliveHandleBridge() {
           throw ArgumentError('removeListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
         return null;
       },
       'notifyListeners': (visitor, target, positional, named, typeArgs) {
@@ -13990,7 +13990,7 @@ BridgedClass _createAutomaticKeepAliveClientMixinBridge() {
           throw ArgumentError('setState: Missing required argument "fn" at position 0');
         }
         final fnRaw = positional[0];
-        t.setState(() async { D4.callInterpreterCallback(visitor!, fnRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.setState(() async { D4.callInterpreterCallback(visitor!, fnRaw, []); await Future<void>.value(); });
         return null;
       },
       'deactivate': (visitor, target, positional, named, typeArgs) {
@@ -14170,7 +14170,7 @@ BridgedClass _createBannerPainterBridge() {
           throw ArgumentError('addListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
         return null;
       },
       'removeListener': (visitor, target, positional, named, typeArgs) {
@@ -14180,7 +14180,7 @@ BridgedClass _createBannerPainterBridge() {
           throw ArgumentError('removeListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
         return null;
       },
       'shouldRebuildSemantics': (visitor, target, positional, named, typeArgs) {
@@ -19909,7 +19909,7 @@ BridgedClass _createSliverSemanticsBridge() {
                 // Skip null values for non-nullable function type
               } else if (v is Callable) {
                 customSemanticsActions ??= <$flutter_98.CustomSemanticsAction, void Function()>{};
-                customSemanticsActions![k] = () async { D4.callInterpreterCallback(visitor, v, []); await Future.delayed(const Duration(milliseconds: 1)); };
+                customSemanticsActions![k] = () async { D4.callInterpreterCallback(visitor, v, []); await Future<void>.value(); };
               } else {
                 customSemanticsActions ??= <$flutter_98.CustomSemanticsAction, void Function()>{};
                 customSemanticsActions![k] = v as void Function();
@@ -19927,7 +19927,7 @@ BridgedClass _createSliverSemanticsBridge() {
         final localeForSubtree = D4.getOptionalNamedArg<Locale?>(named, 'localeForSubtree');
         final minValue = D4.getOptionalNamedArg<String?>(named, 'minValue');
         final maxValue = D4.getOptionalNamedArg<String?>(named, 'maxValue');
-        return $flutter_136.SliverSemantics(key: key, sliver: sliver, container: container, explicitChildNodes: explicitChildNodes, excludeSemantics: excludeSemantics, blockUserActions: blockUserActions, enabled: enabled, checked: checked, mixed: mixed, selected: selected, toggled: toggled, button: button, slider: slider, keyboardKey: keyboardKey, link: link, linkUrl: linkUrl, header: header, headingLevel: headingLevel, textField: textField, readOnly: readOnly, focusable: focusable, focused: focused, accessibilityFocusBlockType: accessibilityFocusBlockType, inMutuallyExclusiveGroup: inMutuallyExclusiveGroup, obscured: obscured, multiline: multiline, scopesRoute: scopesRoute, namesRoute: namesRoute, hidden: hidden, image: image, liveRegion: liveRegion, expanded: expanded, isRequired: isRequired, maxValueLength: maxValueLength, currentValueLength: currentValueLength, identifier: identifier, traversalParentIdentifier: traversalParentIdentifier, traversalChildIdentifier: traversalChildIdentifier, label: label, attributedLabel: attributedLabel, value: value, attributedValue: attributedValue, increasedValue: increasedValue, attributedIncreasedValue: attributedIncreasedValue, decreasedValue: decreasedValue, attributedDecreasedValue: attributedDecreasedValue, hint: hint, attributedHint: attributedHint, tooltip: tooltip, onTapHint: onTapHint, onLongPressHint: onLongPressHint, textDirection: textDirection, sortKey: sortKey, tagForChildren: tagForChildren, onTap: onTapRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onTapRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onLongPress: onLongPressRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onLongPressRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onScrollLeft: onScrollLeftRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onScrollLeftRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onScrollRight: onScrollRightRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onScrollRightRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onScrollUp: onScrollUpRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onScrollUpRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onScrollDown: onScrollDownRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onScrollDownRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onIncrease: onIncreaseRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onIncreaseRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onDecrease: onDecreaseRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onDecreaseRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onCopy: onCopyRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onCopyRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onCut: onCutRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onCutRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onPaste: onPasteRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onPasteRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onDismiss: onDismissRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onDismissRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onMoveCursorForwardByCharacter: onMoveCursorForwardByCharacterRaw == null ? null : (bool p0) async { D4.callInterpreterCallback(visitor!, onMoveCursorForwardByCharacterRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onMoveCursorBackwardByCharacter: onMoveCursorBackwardByCharacterRaw == null ? null : (bool p0) async { D4.callInterpreterCallback(visitor!, onMoveCursorBackwardByCharacterRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onSetSelection: onSetSelectionRaw == null ? null : ($flutter_117.TextSelection p0) async { D4.callInterpreterCallback(visitor!, onSetSelectionRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onSetText: onSetTextRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onSetTextRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onDidGainAccessibilityFocus: onDidGainAccessibilityFocusRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onDidGainAccessibilityFocusRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onDidLoseAccessibilityFocus: onDidLoseAccessibilityFocusRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onDidLoseAccessibilityFocusRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onFocus: onFocusRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onFocusRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onExpand: onExpandRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onExpandRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onCollapse: onCollapseRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onCollapseRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, customSemanticsActions: customSemanticsActions, role: role, controlsNodes: controlsNodes, validationResult: validationResult, hitTestBehavior: hitTestBehavior, inputType: inputType, localeForSubtree: localeForSubtree, minValue: minValue, maxValue: maxValue);
+        return $flutter_136.SliverSemantics(key: key, sliver: sliver, container: container, explicitChildNodes: explicitChildNodes, excludeSemantics: excludeSemantics, blockUserActions: blockUserActions, enabled: enabled, checked: checked, mixed: mixed, selected: selected, toggled: toggled, button: button, slider: slider, keyboardKey: keyboardKey, link: link, linkUrl: linkUrl, header: header, headingLevel: headingLevel, textField: textField, readOnly: readOnly, focusable: focusable, focused: focused, accessibilityFocusBlockType: accessibilityFocusBlockType, inMutuallyExclusiveGroup: inMutuallyExclusiveGroup, obscured: obscured, multiline: multiline, scopesRoute: scopesRoute, namesRoute: namesRoute, hidden: hidden, image: image, liveRegion: liveRegion, expanded: expanded, isRequired: isRequired, maxValueLength: maxValueLength, currentValueLength: currentValueLength, identifier: identifier, traversalParentIdentifier: traversalParentIdentifier, traversalChildIdentifier: traversalChildIdentifier, label: label, attributedLabel: attributedLabel, value: value, attributedValue: attributedValue, increasedValue: increasedValue, attributedIncreasedValue: attributedIncreasedValue, decreasedValue: decreasedValue, attributedDecreasedValue: attributedDecreasedValue, hint: hint, attributedHint: attributedHint, tooltip: tooltip, onTapHint: onTapHint, onLongPressHint: onLongPressHint, textDirection: textDirection, sortKey: sortKey, tagForChildren: tagForChildren, onTap: onTapRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onTapRaw, []); await Future<void>.value(); }, onLongPress: onLongPressRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onLongPressRaw, []); await Future<void>.value(); }, onScrollLeft: onScrollLeftRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onScrollLeftRaw, []); await Future<void>.value(); }, onScrollRight: onScrollRightRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onScrollRightRaw, []); await Future<void>.value(); }, onScrollUp: onScrollUpRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onScrollUpRaw, []); await Future<void>.value(); }, onScrollDown: onScrollDownRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onScrollDownRaw, []); await Future<void>.value(); }, onIncrease: onIncreaseRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onIncreaseRaw, []); await Future<void>.value(); }, onDecrease: onDecreaseRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onDecreaseRaw, []); await Future<void>.value(); }, onCopy: onCopyRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onCopyRaw, []); await Future<void>.value(); }, onCut: onCutRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onCutRaw, []); await Future<void>.value(); }, onPaste: onPasteRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onPasteRaw, []); await Future<void>.value(); }, onDismiss: onDismissRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onDismissRaw, []); await Future<void>.value(); }, onMoveCursorForwardByCharacter: onMoveCursorForwardByCharacterRaw == null ? null : (bool p0) async { D4.callInterpreterCallback(visitor!, onMoveCursorForwardByCharacterRaw, [p0]); await Future<void>.value(); }, onMoveCursorBackwardByCharacter: onMoveCursorBackwardByCharacterRaw == null ? null : (bool p0) async { D4.callInterpreterCallback(visitor!, onMoveCursorBackwardByCharacterRaw, [p0]); await Future<void>.value(); }, onSetSelection: onSetSelectionRaw == null ? null : ($flutter_117.TextSelection p0) async { D4.callInterpreterCallback(visitor!, onSetSelectionRaw, [p0]); await Future<void>.value(); }, onSetText: onSetTextRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onSetTextRaw, [p0]); await Future<void>.value(); }, onDidGainAccessibilityFocus: onDidGainAccessibilityFocusRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onDidGainAccessibilityFocusRaw, []); await Future<void>.value(); }, onDidLoseAccessibilityFocus: onDidLoseAccessibilityFocusRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onDidLoseAccessibilityFocusRaw, []); await Future<void>.value(); }, onFocus: onFocusRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onFocusRaw, []); await Future<void>.value(); }, onExpand: onExpandRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onExpandRaw, []); await Future<void>.value(); }, onCollapse: onCollapseRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onCollapseRaw, []); await Future<void>.value(); }, customSemanticsActions: customSemanticsActions, role: role, controlsNodes: controlsNodes, validationResult: validationResult, hitTestBehavior: hitTestBehavior, inputType: inputType, localeForSubtree: localeForSubtree, minValue: minValue, maxValue: maxValue);
       },
       'fromProperties': (visitor, positional, named) {
         final key = D4.getOptionalNamedArg<$flutter_11.Key?>(named, 'key');
@@ -22086,7 +22086,7 @@ BridgedClass _createWidgetToRenderBoxAdapterBridge() {
         final renderBox = D4.getRequiredNamedArg<$flutter_54.RenderBox>(named, 'renderBox', 'WidgetToRenderBoxAdapter');
         final onBuildRaw = named['onBuild'];
         final onUnmountRaw = named['onUnmount'];
-        return $flutter_136.WidgetToRenderBoxAdapter(renderBox: renderBox, onBuild: onBuildRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onBuildRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onUnmount: onUnmountRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onUnmountRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        return $flutter_136.WidgetToRenderBoxAdapter(renderBox: renderBox, onBuild: onBuildRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onBuildRaw, []); await Future<void>.value(); }, onUnmount: onUnmountRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onUnmountRaw, []); await Future<void>.value(); });
       },
     },
     getters: {
@@ -22220,7 +22220,7 @@ BridgedClass _createListenerBridge() {
         final onPointerSignalRaw = named['onPointerSignal'];
         final behavior = D4.getNamedArgWithDefault<$flutter_71.HitTestBehavior>(named, 'behavior', $flutter_71.HitTestBehavior.deferToChild);
         final child = D4.getOptionalNamedArg<$flutter_165.Widget?>(named, 'child');
-        return $flutter_136.Listener(key: key, onPointerDown: onPointerDownRaw == null ? null : ($flutter_17.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onPointerDownRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onPointerMove: onPointerMoveRaw == null ? null : ($flutter_17.PointerMoveEvent p0) async { D4.callInterpreterCallback(visitor!, onPointerMoveRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onPointerUp: onPointerUpRaw == null ? null : ($flutter_17.PointerUpEvent p0) async { D4.callInterpreterCallback(visitor!, onPointerUpRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onPointerHover: onPointerHoverRaw == null ? null : ($flutter_17.PointerHoverEvent p0) async { D4.callInterpreterCallback(visitor!, onPointerHoverRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onPointerCancel: onPointerCancelRaw == null ? null : ($flutter_17.PointerCancelEvent p0) async { D4.callInterpreterCallback(visitor!, onPointerCancelRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onPointerPanZoomStart: onPointerPanZoomStartRaw == null ? null : ($flutter_17.PointerPanZoomStartEvent p0) async { D4.callInterpreterCallback(visitor!, onPointerPanZoomStartRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onPointerPanZoomUpdate: onPointerPanZoomUpdateRaw == null ? null : ($flutter_17.PointerPanZoomUpdateEvent p0) async { D4.callInterpreterCallback(visitor!, onPointerPanZoomUpdateRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onPointerPanZoomEnd: onPointerPanZoomEndRaw == null ? null : ($flutter_17.PointerPanZoomEndEvent p0) async { D4.callInterpreterCallback(visitor!, onPointerPanZoomEndRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onPointerSignal: onPointerSignalRaw == null ? null : ($flutter_17.PointerSignalEvent p0) async { D4.callInterpreterCallback(visitor!, onPointerSignalRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, behavior: behavior, child: child);
+        return $flutter_136.Listener(key: key, onPointerDown: onPointerDownRaw == null ? null : ($flutter_17.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onPointerDownRaw, [p0]); await Future<void>.value(); }, onPointerMove: onPointerMoveRaw == null ? null : ($flutter_17.PointerMoveEvent p0) async { D4.callInterpreterCallback(visitor!, onPointerMoveRaw, [p0]); await Future<void>.value(); }, onPointerUp: onPointerUpRaw == null ? null : ($flutter_17.PointerUpEvent p0) async { D4.callInterpreterCallback(visitor!, onPointerUpRaw, [p0]); await Future<void>.value(); }, onPointerHover: onPointerHoverRaw == null ? null : ($flutter_17.PointerHoverEvent p0) async { D4.callInterpreterCallback(visitor!, onPointerHoverRaw, [p0]); await Future<void>.value(); }, onPointerCancel: onPointerCancelRaw == null ? null : ($flutter_17.PointerCancelEvent p0) async { D4.callInterpreterCallback(visitor!, onPointerCancelRaw, [p0]); await Future<void>.value(); }, onPointerPanZoomStart: onPointerPanZoomStartRaw == null ? null : ($flutter_17.PointerPanZoomStartEvent p0) async { D4.callInterpreterCallback(visitor!, onPointerPanZoomStartRaw, [p0]); await Future<void>.value(); }, onPointerPanZoomUpdate: onPointerPanZoomUpdateRaw == null ? null : ($flutter_17.PointerPanZoomUpdateEvent p0) async { D4.callInterpreterCallback(visitor!, onPointerPanZoomUpdateRaw, [p0]); await Future<void>.value(); }, onPointerPanZoomEnd: onPointerPanZoomEndRaw == null ? null : ($flutter_17.PointerPanZoomEndEvent p0) async { D4.callInterpreterCallback(visitor!, onPointerPanZoomEndRaw, [p0]); await Future<void>.value(); }, onPointerSignal: onPointerSignalRaw == null ? null : ($flutter_17.PointerSignalEvent p0) async { D4.callInterpreterCallback(visitor!, onPointerSignalRaw, [p0]); await Future<void>.value(); }, behavior: behavior, child: child);
       },
     },
     getters: {
@@ -22366,7 +22366,7 @@ BridgedClass _createMouseRegionBridge() {
         final opaque = D4.getNamedArgWithDefault<bool>(named, 'opaque', true);
         final hitTestBehavior = D4.getOptionalNamedArg<$flutter_71.HitTestBehavior?>(named, 'hitTestBehavior');
         final child = D4.getOptionalNamedArg<$flutter_165.Widget?>(named, 'child');
-        return $flutter_136.MouseRegion(key: key, onEnter: onEnterRaw == null ? null : ($flutter_17.PointerEnterEvent p0) async { D4.callInterpreterCallback(visitor!, onEnterRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onExit: onExitRaw == null ? null : ($flutter_17.PointerExitEvent p0) async { D4.callInterpreterCallback(visitor!, onExitRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onHover: onHoverRaw == null ? null : ($flutter_17.PointerHoverEvent p0) async { D4.callInterpreterCallback(visitor!, onHoverRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, cursor: cursor, opaque: opaque, hitTestBehavior: hitTestBehavior, child: child);
+        return $flutter_136.MouseRegion(key: key, onEnter: onEnterRaw == null ? null : ($flutter_17.PointerEnterEvent p0) async { D4.callInterpreterCallback(visitor!, onEnterRaw, [p0]); await Future<void>.value(); }, onExit: onExitRaw == null ? null : ($flutter_17.PointerExitEvent p0) async { D4.callInterpreterCallback(visitor!, onExitRaw, [p0]); await Future<void>.value(); }, onHover: onHoverRaw == null ? null : ($flutter_17.PointerHoverEvent p0) async { D4.callInterpreterCallback(visitor!, onHoverRaw, [p0]); await Future<void>.value(); }, cursor: cursor, opaque: opaque, hitTestBehavior: hitTestBehavior, child: child);
       },
     },
     getters: {
@@ -23101,7 +23101,7 @@ BridgedClass _createSemanticsBridge() {
                 // Skip null values for non-nullable function type
               } else if (v is Callable) {
                 customSemanticsActions ??= <$flutter_98.CustomSemanticsAction, void Function()>{};
-                customSemanticsActions![k] = () async { D4.callInterpreterCallback(visitor, v, []); await Future.delayed(const Duration(milliseconds: 1)); };
+                customSemanticsActions![k] = () async { D4.callInterpreterCallback(visitor, v, []); await Future<void>.value(); };
               } else {
                 customSemanticsActions ??= <$flutter_98.CustomSemanticsAction, void Function()>{};
                 customSemanticsActions![k] = v as void Function();
@@ -23119,7 +23119,7 @@ BridgedClass _createSemanticsBridge() {
         final localeForSubtree = D4.getOptionalNamedArg<Locale?>(named, 'localeForSubtree');
         final minValue = D4.getOptionalNamedArg<String?>(named, 'minValue');
         final maxValue = D4.getOptionalNamedArg<String?>(named, 'maxValue');
-        return $flutter_136.Semantics(key: key, child: child, container: container, explicitChildNodes: explicitChildNodes, excludeSemantics: excludeSemantics, blockUserActions: blockUserActions, enabled: enabled, checked: checked, mixed: mixed, selected: selected, toggled: toggled, button: button, slider: slider, keyboardKey: keyboardKey, link: link, linkUrl: linkUrl, header: header, headingLevel: headingLevel, textField: textField, readOnly: readOnly, focusable: focusable, focused: focused, accessibilityFocusBlockType: accessibilityFocusBlockType, inMutuallyExclusiveGroup: inMutuallyExclusiveGroup, obscured: obscured, multiline: multiline, scopesRoute: scopesRoute, namesRoute: namesRoute, hidden: hidden, image: image, liveRegion: liveRegion, expanded: expanded, isRequired: isRequired, maxValueLength: maxValueLength, currentValueLength: currentValueLength, identifier: identifier, traversalParentIdentifier: traversalParentIdentifier, traversalChildIdentifier: traversalChildIdentifier, label: label, attributedLabel: attributedLabel, value: value, attributedValue: attributedValue, increasedValue: increasedValue, attributedIncreasedValue: attributedIncreasedValue, decreasedValue: decreasedValue, attributedDecreasedValue: attributedDecreasedValue, hint: hint, attributedHint: attributedHint, tooltip: tooltip, onTapHint: onTapHint, onLongPressHint: onLongPressHint, textDirection: textDirection, sortKey: sortKey, tagForChildren: tagForChildren, onTap: onTapRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onTapRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onLongPress: onLongPressRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onLongPressRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onScrollLeft: onScrollLeftRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onScrollLeftRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onScrollRight: onScrollRightRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onScrollRightRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onScrollUp: onScrollUpRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onScrollUpRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onScrollDown: onScrollDownRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onScrollDownRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onIncrease: onIncreaseRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onIncreaseRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onDecrease: onDecreaseRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onDecreaseRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onCopy: onCopyRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onCopyRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onCut: onCutRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onCutRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onPaste: onPasteRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onPasteRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onDismiss: onDismissRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onDismissRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onMoveCursorForwardByCharacter: onMoveCursorForwardByCharacterRaw == null ? null : (bool p0) async { D4.callInterpreterCallback(visitor!, onMoveCursorForwardByCharacterRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onMoveCursorBackwardByCharacter: onMoveCursorBackwardByCharacterRaw == null ? null : (bool p0) async { D4.callInterpreterCallback(visitor!, onMoveCursorBackwardByCharacterRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onSetSelection: onSetSelectionRaw == null ? null : ($flutter_117.TextSelection p0) async { D4.callInterpreterCallback(visitor!, onSetSelectionRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onSetText: onSetTextRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onSetTextRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onDidGainAccessibilityFocus: onDidGainAccessibilityFocusRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onDidGainAccessibilityFocusRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onDidLoseAccessibilityFocus: onDidLoseAccessibilityFocusRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onDidLoseAccessibilityFocusRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onFocus: onFocusRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onFocusRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onExpand: onExpandRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onExpandRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onCollapse: onCollapseRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onCollapseRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, customSemanticsActions: customSemanticsActions, role: role, controlsNodes: controlsNodes, validationResult: validationResult, hitTestBehavior: hitTestBehavior, inputType: inputType, localeForSubtree: localeForSubtree, minValue: minValue, maxValue: maxValue);
+        return $flutter_136.Semantics(key: key, child: child, container: container, explicitChildNodes: explicitChildNodes, excludeSemantics: excludeSemantics, blockUserActions: blockUserActions, enabled: enabled, checked: checked, mixed: mixed, selected: selected, toggled: toggled, button: button, slider: slider, keyboardKey: keyboardKey, link: link, linkUrl: linkUrl, header: header, headingLevel: headingLevel, textField: textField, readOnly: readOnly, focusable: focusable, focused: focused, accessibilityFocusBlockType: accessibilityFocusBlockType, inMutuallyExclusiveGroup: inMutuallyExclusiveGroup, obscured: obscured, multiline: multiline, scopesRoute: scopesRoute, namesRoute: namesRoute, hidden: hidden, image: image, liveRegion: liveRegion, expanded: expanded, isRequired: isRequired, maxValueLength: maxValueLength, currentValueLength: currentValueLength, identifier: identifier, traversalParentIdentifier: traversalParentIdentifier, traversalChildIdentifier: traversalChildIdentifier, label: label, attributedLabel: attributedLabel, value: value, attributedValue: attributedValue, increasedValue: increasedValue, attributedIncreasedValue: attributedIncreasedValue, decreasedValue: decreasedValue, attributedDecreasedValue: attributedDecreasedValue, hint: hint, attributedHint: attributedHint, tooltip: tooltip, onTapHint: onTapHint, onLongPressHint: onLongPressHint, textDirection: textDirection, sortKey: sortKey, tagForChildren: tagForChildren, onTap: onTapRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onTapRaw, []); await Future<void>.value(); }, onLongPress: onLongPressRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onLongPressRaw, []); await Future<void>.value(); }, onScrollLeft: onScrollLeftRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onScrollLeftRaw, []); await Future<void>.value(); }, onScrollRight: onScrollRightRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onScrollRightRaw, []); await Future<void>.value(); }, onScrollUp: onScrollUpRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onScrollUpRaw, []); await Future<void>.value(); }, onScrollDown: onScrollDownRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onScrollDownRaw, []); await Future<void>.value(); }, onIncrease: onIncreaseRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onIncreaseRaw, []); await Future<void>.value(); }, onDecrease: onDecreaseRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onDecreaseRaw, []); await Future<void>.value(); }, onCopy: onCopyRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onCopyRaw, []); await Future<void>.value(); }, onCut: onCutRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onCutRaw, []); await Future<void>.value(); }, onPaste: onPasteRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onPasteRaw, []); await Future<void>.value(); }, onDismiss: onDismissRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onDismissRaw, []); await Future<void>.value(); }, onMoveCursorForwardByCharacter: onMoveCursorForwardByCharacterRaw == null ? null : (bool p0) async { D4.callInterpreterCallback(visitor!, onMoveCursorForwardByCharacterRaw, [p0]); await Future<void>.value(); }, onMoveCursorBackwardByCharacter: onMoveCursorBackwardByCharacterRaw == null ? null : (bool p0) async { D4.callInterpreterCallback(visitor!, onMoveCursorBackwardByCharacterRaw, [p0]); await Future<void>.value(); }, onSetSelection: onSetSelectionRaw == null ? null : ($flutter_117.TextSelection p0) async { D4.callInterpreterCallback(visitor!, onSetSelectionRaw, [p0]); await Future<void>.value(); }, onSetText: onSetTextRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onSetTextRaw, [p0]); await Future<void>.value(); }, onDidGainAccessibilityFocus: onDidGainAccessibilityFocusRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onDidGainAccessibilityFocusRaw, []); await Future<void>.value(); }, onDidLoseAccessibilityFocus: onDidLoseAccessibilityFocusRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onDidLoseAccessibilityFocusRaw, []); await Future<void>.value(); }, onFocus: onFocusRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onFocusRaw, []); await Future<void>.value(); }, onExpand: onExpandRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onExpandRaw, []); await Future<void>.value(); }, onCollapse: onCollapseRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onCollapseRaw, []); await Future<void>.value(); }, customSemanticsActions: customSemanticsActions, role: role, controlsNodes: controlsNodes, validationResult: validationResult, hitTestBehavior: hitTestBehavior, inputType: inputType, localeForSubtree: localeForSubtree, minValue: minValue, maxValue: maxValue);
       },
       'fromProperties': (visitor, positional, named) {
         final key = D4.getOptionalNamedArg<$flutter_11.Key?>(named, 'key');
@@ -24502,7 +24502,7 @@ BridgedClass _createRootElementBridge() {
           throw ArgumentError('visitChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_165.Element p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.visitChildren(($flutter_165.Element p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
         return null;
       },
       'debugVisitOnstageChildren': (visitor, target, positional, named, typeArgs) {
@@ -24512,7 +24512,7 @@ BridgedClass _createRootElementBridge() {
           throw ArgumentError('debugVisitOnstageChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.debugVisitOnstageChildren(($flutter_165.Element p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.debugVisitOnstageChildren(($flutter_165.Element p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
         return null;
       },
       'visitChildElements': (visitor, target, positional, named, typeArgs) {
@@ -24522,7 +24522,7 @@ BridgedClass _createRootElementBridge() {
           throw ArgumentError('visitChildElements: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildElements(($flutter_165.Element p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.visitChildElements(($flutter_165.Element p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
         return null;
       },
       'updateChild': (visitor, target, positional, named, typeArgs) {
@@ -25124,7 +25124,7 @@ BridgedClass _createWidgetsFlutterBindingBridge() {
           throw ArgumentError('addTimingsCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        t.addTimingsCallback((List<FrameTiming> p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.addTimingsCallback((List<FrameTiming> p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
         return null;
       },
       'removeTimingsCallback': (visitor, target, positional, named, typeArgs) {
@@ -25134,7 +25134,7 @@ BridgedClass _createWidgetsFlutterBindingBridge() {
           throw ArgumentError('removeTimingsCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        t.removeTimingsCallback((List<FrameTiming> p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.removeTimingsCallback((List<FrameTiming> p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
         return null;
       },
       'resetInternalState': (visitor, target, positional, named, typeArgs) {
@@ -25174,7 +25174,7 @@ BridgedClass _createWidgetsFlutterBindingBridge() {
         final callbackRaw = positional[0];
         final rescheduling = D4.getNamedArgWithDefault<bool>(named, 'rescheduling', false);
         final scheduleNewFrame = D4.getNamedArgWithDefault<bool>(named, 'scheduleNewFrame', true);
-        return t.scheduleFrameCallback((Duration p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, rescheduling: rescheduling, scheduleNewFrame: scheduleNewFrame);
+        return t.scheduleFrameCallback((Duration p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }, rescheduling: rescheduling, scheduleNewFrame: scheduleNewFrame);
       },
       'cancelFrameCallbackWithId': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_137.WidgetsFlutterBinding>(target, 'WidgetsFlutterBinding');
@@ -25208,7 +25208,7 @@ BridgedClass _createWidgetsFlutterBindingBridge() {
           throw ArgumentError('addPersistentFrameCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        t.addPersistentFrameCallback((Duration p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.addPersistentFrameCallback((Duration p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
         return null;
       },
       'addPostFrameCallback': (visitor, target, positional, named, typeArgs) {
@@ -25219,7 +25219,7 @@ BridgedClass _createWidgetsFlutterBindingBridge() {
         }
         final callbackRaw = positional[0];
         final debugLabel = D4.getNamedArgWithDefault<String>(named, 'debugLabel', 'callback');
-        t.addPostFrameCallback((Duration p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, debugLabel: debugLabel);
+        t.addPostFrameCallback((Duration p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }, debugLabel: debugLabel);
         return null;
       },
       'ensureFrameCallbacksRegistered': (visitor, target, positional, named, typeArgs) {
@@ -25360,7 +25360,7 @@ BridgedClass _createWidgetsFlutterBindingBridge() {
           throw ArgumentError('addSemanticsEnabledListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.addSemanticsEnabledListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.addSemanticsEnabledListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
         return null;
       },
       'removeSemanticsEnabledListener': (visitor, target, positional, named, typeArgs) {
@@ -25370,7 +25370,7 @@ BridgedClass _createWidgetsFlutterBindingBridge() {
           throw ArgumentError('removeSemanticsEnabledListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.removeSemanticsEnabledListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.removeSemanticsEnabledListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
         return null;
       },
       'addSemanticsActionListener': (visitor, target, positional, named, typeArgs) {
@@ -25380,7 +25380,7 @@ BridgedClass _createWidgetsFlutterBindingBridge() {
           throw ArgumentError('addSemanticsActionListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.addSemanticsActionListener((SemanticsActionEvent p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.addSemanticsActionListener((SemanticsActionEvent p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future<void>.value(); });
         return null;
       },
       'removeSemanticsActionListener': (visitor, target, positional, named, typeArgs) {
@@ -25390,7 +25390,7 @@ BridgedClass _createWidgetsFlutterBindingBridge() {
           throw ArgumentError('removeSemanticsActionListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.removeSemanticsActionListener((SemanticsActionEvent p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.removeSemanticsActionListener((SemanticsActionEvent p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future<void>.value(); });
         return null;
       },
       'getRectOfSemanticsNodeInViewCoordinates': (visitor, target, positional, named, typeArgs) {
@@ -26137,7 +26137,7 @@ BridgedClass _createWidgetsBindingBridge() {
           throw ArgumentError('addTimingsCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        t.addTimingsCallback((List<FrameTiming> p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.addTimingsCallback((List<FrameTiming> p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
         return null;
       },
       'removeTimingsCallback': (visitor, target, positional, named, typeArgs) {
@@ -26147,7 +26147,7 @@ BridgedClass _createWidgetsBindingBridge() {
           throw ArgumentError('removeTimingsCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        t.removeTimingsCallback((List<FrameTiming> p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.removeTimingsCallback((List<FrameTiming> p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
         return null;
       },
       'scheduleTask': (visitor, target, positional, named, typeArgs) {
@@ -26175,7 +26175,7 @@ BridgedClass _createWidgetsBindingBridge() {
         final callbackRaw = positional[0];
         final rescheduling = D4.getNamedArgWithDefault<bool>(named, 'rescheduling', false);
         final scheduleNewFrame = D4.getNamedArgWithDefault<bool>(named, 'scheduleNewFrame', true);
-        return t.scheduleFrameCallback((Duration p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, rescheduling: rescheduling, scheduleNewFrame: scheduleNewFrame);
+        return t.scheduleFrameCallback((Duration p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }, rescheduling: rescheduling, scheduleNewFrame: scheduleNewFrame);
       },
       'cancelFrameCallbackWithId': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_137.WidgetsBinding>(target, 'WidgetsBinding');
@@ -26209,7 +26209,7 @@ BridgedClass _createWidgetsBindingBridge() {
           throw ArgumentError('addPersistentFrameCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        t.addPersistentFrameCallback((Duration p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.addPersistentFrameCallback((Duration p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
         return null;
       },
       'addPostFrameCallback': (visitor, target, positional, named, typeArgs) {
@@ -26220,7 +26220,7 @@ BridgedClass _createWidgetsBindingBridge() {
         }
         final callbackRaw = positional[0];
         final debugLabel = D4.getNamedArgWithDefault<String>(named, 'debugLabel', 'callback');
-        t.addPostFrameCallback((Duration p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, debugLabel: debugLabel);
+        t.addPostFrameCallback((Duration p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }, debugLabel: debugLabel);
         return null;
       },
       'ensureFrameCallbacksRegistered': (visitor, target, positional, named, typeArgs) {
@@ -26407,7 +26407,7 @@ BridgedClass _createWidgetsBindingBridge() {
           throw ArgumentError('addSemanticsEnabledListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.addSemanticsEnabledListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.addSemanticsEnabledListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
         return null;
       },
       'removeSemanticsEnabledListener': (visitor, target, positional, named, typeArgs) {
@@ -26417,7 +26417,7 @@ BridgedClass _createWidgetsBindingBridge() {
           throw ArgumentError('removeSemanticsEnabledListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.removeSemanticsEnabledListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.removeSemanticsEnabledListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
         return null;
       },
       'addSemanticsActionListener': (visitor, target, positional, named, typeArgs) {
@@ -26427,7 +26427,7 @@ BridgedClass _createWidgetsBindingBridge() {
           throw ArgumentError('addSemanticsActionListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.addSemanticsActionListener((SemanticsActionEvent p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.addSemanticsActionListener((SemanticsActionEvent p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future<void>.value(); });
         return null;
       },
       'removeSemanticsActionListener': (visitor, target, positional, named, typeArgs) {
@@ -26437,7 +26437,7 @@ BridgedClass _createWidgetsBindingBridge() {
           throw ArgumentError('removeSemanticsActionListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.removeSemanticsActionListener((SemanticsActionEvent p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.removeSemanticsActionListener((SemanticsActionEvent p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future<void>.value(); });
         return null;
       },
       'ensureSemantics': (visitor, target, positional, named, typeArgs) {
@@ -27117,7 +27117,7 @@ BridgedClass _createContextMenuButtonItemBridge() {
         final type = D4.getOptionalNamedArg<$flutter_141.ContextMenuButtonType?>(named, 'type');
         final kind = D4.getOptionalNamedArg<$flutter_141.ContextMenuButtonKind?>(named, 'kind');
         final label = D4.getOptionalNamedArg<String?>(named, 'label');
-        return $flutter_141.ContextMenuButtonItem(onPressed: onPressedRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onPressedRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, type: type, kind: kind, label: label);
+        return $flutter_141.ContextMenuButtonItem(onPressed: onPressedRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onPressedRaw, []); await Future<void>.value(); }, type: type, kind: kind, label: label);
       },
     },
     getters: {
@@ -27134,7 +27134,7 @@ BridgedClass _createContextMenuButtonItemBridge() {
         final type = D4.getOptionalNamedArg<$flutter_141.ContextMenuButtonType?>(named, 'type');
         final kind = D4.getOptionalNamedArg<$flutter_141.ContextMenuButtonKind?>(named, 'kind');
         final label = D4.getOptionalNamedArg<String?>(named, 'label');
-        return t.copyWith(onPressed: onPressedRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onPressedRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, type: type, kind: kind, label: label);
+        return t.copyWith(onPressed: onPressedRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onPressedRaw, []); await Future<void>.value(); }, type: type, kind: kind, label: label);
       },
       'toString': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_141.ContextMenuButtonItem>(target, 'ContextMenuButtonItem');
@@ -27177,7 +27177,7 @@ BridgedClass _createContextMenuControllerBridge() {
     constructors: {
       '': (visitor, positional, named) {
         final onRemoveRaw = named['onRemove'];
-        return $flutter_142.ContextMenuController(onRemove: onRemoveRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onRemoveRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        return $flutter_142.ContextMenuController(onRemove: onRemoveRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onRemoveRaw, []); await Future<void>.value(); });
       },
     },
     getters: {
@@ -27699,7 +27699,7 @@ BridgedClass _createDismissibleBridge() {
         final crossAxisEndOffset = D4.getNamedArgWithDefault<double>(named, 'crossAxisEndOffset', 0.0);
         final dragStartBehavior = D4.getNamedArgWithDefault<$flutter_26.DragStartBehavior>(named, 'dragStartBehavior', $flutter_26.DragStartBehavior.start);
         final behavior = D4.getNamedArgWithDefault<$flutter_71.HitTestBehavior>(named, 'behavior', $flutter_71.HitTestBehavior.opaque);
-        return $flutter_149.Dismissible(key: key, child: child, background: background, secondaryBackground: secondaryBackground, confirmDismiss: confirmDismissRaw == null ? null : (($flutter_149.DismissDirection p0) { return Future.value(D4.callInterpreterCallback(visitor!, confirmDismissRaw, [p0])).then((v) => v as bool?); }) as Future<bool?> Function($flutter_149.DismissDirection), onResize: onResizeRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onResizeRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onUpdate: onUpdateRaw == null ? null : ($flutter_149.DismissUpdateDetails p0) async { D4.callInterpreterCallback(visitor!, onUpdateRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onDismissed: onDismissedRaw == null ? null : ($flutter_149.DismissDirection p0) async { D4.callInterpreterCallback(visitor!, onDismissedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, direction: direction, resizeDuration: resizeDuration, dismissThresholds: dismissThresholds, movementDuration: movementDuration, crossAxisEndOffset: crossAxisEndOffset, dragStartBehavior: dragStartBehavior, behavior: behavior);
+        return $flutter_149.Dismissible(key: key, child: child, background: background, secondaryBackground: secondaryBackground, confirmDismiss: confirmDismissRaw == null ? null : (($flutter_149.DismissDirection p0) { return Future.value(D4.callInterpreterCallback(visitor!, confirmDismissRaw, [p0])).then((v) => v as bool?); }) as Future<bool?> Function($flutter_149.DismissDirection), onResize: onResizeRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onResizeRaw, []); await Future<void>.value(); }, onUpdate: onUpdateRaw == null ? null : ($flutter_149.DismissUpdateDetails p0) async { D4.callInterpreterCallback(visitor!, onUpdateRaw, [p0]); await Future<void>.value(); }, onDismissed: onDismissedRaw == null ? null : ($flutter_149.DismissDirection p0) async { D4.callInterpreterCallback(visitor!, onDismissedRaw, [p0]); await Future<void>.value(); }, direction: direction, resizeDuration: resizeDuration, dismissThresholds: dismissThresholds, movementDuration: movementDuration, crossAxisEndOffset: crossAxisEndOffset, dragStartBehavior: dragStartBehavior, behavior: behavior);
       },
     },
     getters: {
@@ -28198,12 +28198,12 @@ BridgedClass _createDraggableBridge() {
         final hitTestBehavior = D4.getNamedArgWithDefault<$flutter_71.HitTestBehavior>(named, 'hitTestBehavior', $flutter_71.HitTestBehavior.deferToChild);
         final allowedButtonsFilterRaw = named['allowedButtonsFilter'];
         if (!named.containsKey('dragAnchorStrategy')) {
-          return $flutter_153.Draggable(key: key, child: child, feedback: feedback, data: data, axis: axis, childWhenDragging: childWhenDragging, feedbackOffset: feedbackOffset, affinity: affinity, maxSimultaneousDrags: maxSimultaneousDrags, onDragStarted: onDragStartedRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onDragStartedRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onDragUpdate: onDragUpdateRaw == null ? null : ($flutter_16.DragUpdateDetails p0) async { D4.callInterpreterCallback(visitor!, onDragUpdateRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onDraggableCanceled: onDraggableCanceledRaw == null ? null : ($flutter_30.Velocity p0, Offset p1) async { D4.callInterpreterCallback(visitor!, onDraggableCanceledRaw, [p0, p1]); await Future.delayed(const Duration(milliseconds: 1)); }, onDragEnd: onDragEndRaw == null ? null : ($flutter_153.DraggableDetails p0) async { D4.callInterpreterCallback(visitor!, onDragEndRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onDragCompleted: onDragCompletedRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onDragCompletedRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, ignoringFeedbackSemantics: ignoringFeedbackSemantics, ignoringFeedbackPointer: ignoringFeedbackPointer, rootOverlay: rootOverlay, hitTestBehavior: hitTestBehavior, allowedButtonsFilter: allowedButtonsFilterRaw == null ? null : ((int p0) { return D4.callInterpreterCallback(visitor!, allowedButtonsFilterRaw, [p0]) as bool; }) as bool Function(int));
+          return $flutter_153.Draggable(key: key, child: child, feedback: feedback, data: data, axis: axis, childWhenDragging: childWhenDragging, feedbackOffset: feedbackOffset, affinity: affinity, maxSimultaneousDrags: maxSimultaneousDrags, onDragStarted: onDragStartedRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onDragStartedRaw, []); await Future<void>.value(); }, onDragUpdate: onDragUpdateRaw == null ? null : ($flutter_16.DragUpdateDetails p0) async { D4.callInterpreterCallback(visitor!, onDragUpdateRaw, [p0]); await Future<void>.value(); }, onDraggableCanceled: onDraggableCanceledRaw == null ? null : ($flutter_30.Velocity p0, Offset p1) async { D4.callInterpreterCallback(visitor!, onDraggableCanceledRaw, [p0, p1]); await Future<void>.value(); }, onDragEnd: onDragEndRaw == null ? null : ($flutter_153.DraggableDetails p0) async { D4.callInterpreterCallback(visitor!, onDragEndRaw, [p0]); await Future<void>.value(); }, onDragCompleted: onDragCompletedRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onDragCompletedRaw, []); await Future<void>.value(); }, ignoringFeedbackSemantics: ignoringFeedbackSemantics, ignoringFeedbackPointer: ignoringFeedbackPointer, rootOverlay: rootOverlay, hitTestBehavior: hitTestBehavior, allowedButtonsFilter: allowedButtonsFilterRaw == null ? null : ((int p0) { return D4.callInterpreterCallback(visitor!, allowedButtonsFilterRaw, [p0]) as bool; }) as bool Function(int));
         }
         if (named.containsKey('dragAnchorStrategy')) {
           final dragAnchorStrategyRaw = named['dragAnchorStrategy'];
           final dragAnchorStrategy = (($flutter_153.Draggable<Object> p0, $flutter_165.BuildContext p1, Offset p2) { return D4.extractBridgedArg<Offset>(D4.callInterpreterCallback(visitor!, dragAnchorStrategyRaw, [p0, p1, p2]), 'callback', visitor) as Offset; }) as Offset Function($flutter_153.Draggable<Object>, $flutter_165.BuildContext, Offset);
-          return $flutter_153.Draggable(key: key, child: child, feedback: feedback, data: data, axis: axis, childWhenDragging: childWhenDragging, feedbackOffset: feedbackOffset, affinity: affinity, maxSimultaneousDrags: maxSimultaneousDrags, onDragStarted: onDragStartedRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onDragStartedRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onDragUpdate: onDragUpdateRaw == null ? null : ($flutter_16.DragUpdateDetails p0) async { D4.callInterpreterCallback(visitor!, onDragUpdateRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onDraggableCanceled: onDraggableCanceledRaw == null ? null : ($flutter_30.Velocity p0, Offset p1) async { D4.callInterpreterCallback(visitor!, onDraggableCanceledRaw, [p0, p1]); await Future.delayed(const Duration(milliseconds: 1)); }, onDragEnd: onDragEndRaw == null ? null : ($flutter_153.DraggableDetails p0) async { D4.callInterpreterCallback(visitor!, onDragEndRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onDragCompleted: onDragCompletedRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onDragCompletedRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, ignoringFeedbackSemantics: ignoringFeedbackSemantics, ignoringFeedbackPointer: ignoringFeedbackPointer, rootOverlay: rootOverlay, hitTestBehavior: hitTestBehavior, allowedButtonsFilter: allowedButtonsFilterRaw == null ? null : ((int p0) { return D4.callInterpreterCallback(visitor!, allowedButtonsFilterRaw, [p0]) as bool; }) as bool Function(int), dragAnchorStrategy: dragAnchorStrategy);
+          return $flutter_153.Draggable(key: key, child: child, feedback: feedback, data: data, axis: axis, childWhenDragging: childWhenDragging, feedbackOffset: feedbackOffset, affinity: affinity, maxSimultaneousDrags: maxSimultaneousDrags, onDragStarted: onDragStartedRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onDragStartedRaw, []); await Future<void>.value(); }, onDragUpdate: onDragUpdateRaw == null ? null : ($flutter_16.DragUpdateDetails p0) async { D4.callInterpreterCallback(visitor!, onDragUpdateRaw, [p0]); await Future<void>.value(); }, onDraggableCanceled: onDraggableCanceledRaw == null ? null : ($flutter_30.Velocity p0, Offset p1) async { D4.callInterpreterCallback(visitor!, onDraggableCanceledRaw, [p0, p1]); await Future<void>.value(); }, onDragEnd: onDragEndRaw == null ? null : ($flutter_153.DraggableDetails p0) async { D4.callInterpreterCallback(visitor!, onDragEndRaw, [p0]); await Future<void>.value(); }, onDragCompleted: onDragCompletedRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onDragCompletedRaw, []); await Future<void>.value(); }, ignoringFeedbackSemantics: ignoringFeedbackSemantics, ignoringFeedbackPointer: ignoringFeedbackPointer, rootOverlay: rootOverlay, hitTestBehavior: hitTestBehavior, allowedButtonsFilter: allowedButtonsFilterRaw == null ? null : ((int p0) { return D4.callInterpreterCallback(visitor!, allowedButtonsFilterRaw, [p0]) as bool; }) as bool Function(int), dragAnchorStrategy: dragAnchorStrategy);
         }
         throw StateError('Unreachable: all named parameter combinations should be covered');
       },
@@ -28370,22 +28370,22 @@ BridgedClass _createLongPressDraggableBridge() {
         final hitTestBehavior = D4.getNamedArgWithDefault<$flutter_71.HitTestBehavior>(named, 'hitTestBehavior', $flutter_71.HitTestBehavior.deferToChild);
         final rootOverlay = D4.getNamedArgWithDefault<bool>(named, 'rootOverlay', false);
         if (!named.containsKey('dragAnchorStrategy') && !named.containsKey('delay')) {
-          return $flutter_153.LongPressDraggable(key: key, child: child, feedback: feedback, data: data, axis: axis, childWhenDragging: childWhenDragging, feedbackOffset: feedbackOffset, maxSimultaneousDrags: maxSimultaneousDrags, onDragStarted: onDragStartedRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onDragStartedRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onDragUpdate: onDragUpdateRaw == null ? null : ($flutter_16.DragUpdateDetails p0) async { D4.callInterpreterCallback(visitor!, onDragUpdateRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onDraggableCanceled: onDraggableCanceledRaw == null ? null : ($flutter_30.Velocity p0, Offset p1) async { D4.callInterpreterCallback(visitor!, onDraggableCanceledRaw, [p0, p1]); await Future.delayed(const Duration(milliseconds: 1)); }, onDragEnd: onDragEndRaw == null ? null : ($flutter_153.DraggableDetails p0) async { D4.callInterpreterCallback(visitor!, onDragEndRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onDragCompleted: onDragCompletedRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onDragCompletedRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, hapticFeedbackOnStart: hapticFeedbackOnStart, ignoringFeedbackSemantics: ignoringFeedbackSemantics, ignoringFeedbackPointer: ignoringFeedbackPointer, allowedButtonsFilter: allowedButtonsFilterRaw == null ? null : ((int p0) { return D4.callInterpreterCallback(visitor!, allowedButtonsFilterRaw, [p0]) as bool; }) as bool Function(int), hitTestBehavior: hitTestBehavior, rootOverlay: rootOverlay);
+          return $flutter_153.LongPressDraggable(key: key, child: child, feedback: feedback, data: data, axis: axis, childWhenDragging: childWhenDragging, feedbackOffset: feedbackOffset, maxSimultaneousDrags: maxSimultaneousDrags, onDragStarted: onDragStartedRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onDragStartedRaw, []); await Future<void>.value(); }, onDragUpdate: onDragUpdateRaw == null ? null : ($flutter_16.DragUpdateDetails p0) async { D4.callInterpreterCallback(visitor!, onDragUpdateRaw, [p0]); await Future<void>.value(); }, onDraggableCanceled: onDraggableCanceledRaw == null ? null : ($flutter_30.Velocity p0, Offset p1) async { D4.callInterpreterCallback(visitor!, onDraggableCanceledRaw, [p0, p1]); await Future<void>.value(); }, onDragEnd: onDragEndRaw == null ? null : ($flutter_153.DraggableDetails p0) async { D4.callInterpreterCallback(visitor!, onDragEndRaw, [p0]); await Future<void>.value(); }, onDragCompleted: onDragCompletedRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onDragCompletedRaw, []); await Future<void>.value(); }, hapticFeedbackOnStart: hapticFeedbackOnStart, ignoringFeedbackSemantics: ignoringFeedbackSemantics, ignoringFeedbackPointer: ignoringFeedbackPointer, allowedButtonsFilter: allowedButtonsFilterRaw == null ? null : ((int p0) { return D4.callInterpreterCallback(visitor!, allowedButtonsFilterRaw, [p0]) as bool; }) as bool Function(int), hitTestBehavior: hitTestBehavior, rootOverlay: rootOverlay);
         }
         if (named.containsKey('dragAnchorStrategy') && !named.containsKey('delay')) {
           final dragAnchorStrategyRaw = named['dragAnchorStrategy'];
           final dragAnchorStrategy = (($flutter_153.Draggable<Object> p0, $flutter_165.BuildContext p1, Offset p2) { return D4.extractBridgedArg<Offset>(D4.callInterpreterCallback(visitor!, dragAnchorStrategyRaw, [p0, p1, p2]), 'callback', visitor) as Offset; }) as Offset Function($flutter_153.Draggable<Object>, $flutter_165.BuildContext, Offset);
-          return $flutter_153.LongPressDraggable(key: key, child: child, feedback: feedback, data: data, axis: axis, childWhenDragging: childWhenDragging, feedbackOffset: feedbackOffset, maxSimultaneousDrags: maxSimultaneousDrags, onDragStarted: onDragStartedRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onDragStartedRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onDragUpdate: onDragUpdateRaw == null ? null : ($flutter_16.DragUpdateDetails p0) async { D4.callInterpreterCallback(visitor!, onDragUpdateRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onDraggableCanceled: onDraggableCanceledRaw == null ? null : ($flutter_30.Velocity p0, Offset p1) async { D4.callInterpreterCallback(visitor!, onDraggableCanceledRaw, [p0, p1]); await Future.delayed(const Duration(milliseconds: 1)); }, onDragEnd: onDragEndRaw == null ? null : ($flutter_153.DraggableDetails p0) async { D4.callInterpreterCallback(visitor!, onDragEndRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onDragCompleted: onDragCompletedRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onDragCompletedRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, hapticFeedbackOnStart: hapticFeedbackOnStart, ignoringFeedbackSemantics: ignoringFeedbackSemantics, ignoringFeedbackPointer: ignoringFeedbackPointer, allowedButtonsFilter: allowedButtonsFilterRaw == null ? null : ((int p0) { return D4.callInterpreterCallback(visitor!, allowedButtonsFilterRaw, [p0]) as bool; }) as bool Function(int), hitTestBehavior: hitTestBehavior, rootOverlay: rootOverlay, dragAnchorStrategy: dragAnchorStrategy);
+          return $flutter_153.LongPressDraggable(key: key, child: child, feedback: feedback, data: data, axis: axis, childWhenDragging: childWhenDragging, feedbackOffset: feedbackOffset, maxSimultaneousDrags: maxSimultaneousDrags, onDragStarted: onDragStartedRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onDragStartedRaw, []); await Future<void>.value(); }, onDragUpdate: onDragUpdateRaw == null ? null : ($flutter_16.DragUpdateDetails p0) async { D4.callInterpreterCallback(visitor!, onDragUpdateRaw, [p0]); await Future<void>.value(); }, onDraggableCanceled: onDraggableCanceledRaw == null ? null : ($flutter_30.Velocity p0, Offset p1) async { D4.callInterpreterCallback(visitor!, onDraggableCanceledRaw, [p0, p1]); await Future<void>.value(); }, onDragEnd: onDragEndRaw == null ? null : ($flutter_153.DraggableDetails p0) async { D4.callInterpreterCallback(visitor!, onDragEndRaw, [p0]); await Future<void>.value(); }, onDragCompleted: onDragCompletedRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onDragCompletedRaw, []); await Future<void>.value(); }, hapticFeedbackOnStart: hapticFeedbackOnStart, ignoringFeedbackSemantics: ignoringFeedbackSemantics, ignoringFeedbackPointer: ignoringFeedbackPointer, allowedButtonsFilter: allowedButtonsFilterRaw == null ? null : ((int p0) { return D4.callInterpreterCallback(visitor!, allowedButtonsFilterRaw, [p0]) as bool; }) as bool Function(int), hitTestBehavior: hitTestBehavior, rootOverlay: rootOverlay, dragAnchorStrategy: dragAnchorStrategy);
         }
         if (!named.containsKey('dragAnchorStrategy') && named.containsKey('delay')) {
           final delay = D4.getRequiredNamedArg<Duration>(named, 'delay', 'LongPressDraggable');
-          return $flutter_153.LongPressDraggable(key: key, child: child, feedback: feedback, data: data, axis: axis, childWhenDragging: childWhenDragging, feedbackOffset: feedbackOffset, maxSimultaneousDrags: maxSimultaneousDrags, onDragStarted: onDragStartedRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onDragStartedRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onDragUpdate: onDragUpdateRaw == null ? null : ($flutter_16.DragUpdateDetails p0) async { D4.callInterpreterCallback(visitor!, onDragUpdateRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onDraggableCanceled: onDraggableCanceledRaw == null ? null : ($flutter_30.Velocity p0, Offset p1) async { D4.callInterpreterCallback(visitor!, onDraggableCanceledRaw, [p0, p1]); await Future.delayed(const Duration(milliseconds: 1)); }, onDragEnd: onDragEndRaw == null ? null : ($flutter_153.DraggableDetails p0) async { D4.callInterpreterCallback(visitor!, onDragEndRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onDragCompleted: onDragCompletedRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onDragCompletedRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, hapticFeedbackOnStart: hapticFeedbackOnStart, ignoringFeedbackSemantics: ignoringFeedbackSemantics, ignoringFeedbackPointer: ignoringFeedbackPointer, allowedButtonsFilter: allowedButtonsFilterRaw == null ? null : ((int p0) { return D4.callInterpreterCallback(visitor!, allowedButtonsFilterRaw, [p0]) as bool; }) as bool Function(int), hitTestBehavior: hitTestBehavior, rootOverlay: rootOverlay, delay: delay);
+          return $flutter_153.LongPressDraggable(key: key, child: child, feedback: feedback, data: data, axis: axis, childWhenDragging: childWhenDragging, feedbackOffset: feedbackOffset, maxSimultaneousDrags: maxSimultaneousDrags, onDragStarted: onDragStartedRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onDragStartedRaw, []); await Future<void>.value(); }, onDragUpdate: onDragUpdateRaw == null ? null : ($flutter_16.DragUpdateDetails p0) async { D4.callInterpreterCallback(visitor!, onDragUpdateRaw, [p0]); await Future<void>.value(); }, onDraggableCanceled: onDraggableCanceledRaw == null ? null : ($flutter_30.Velocity p0, Offset p1) async { D4.callInterpreterCallback(visitor!, onDraggableCanceledRaw, [p0, p1]); await Future<void>.value(); }, onDragEnd: onDragEndRaw == null ? null : ($flutter_153.DraggableDetails p0) async { D4.callInterpreterCallback(visitor!, onDragEndRaw, [p0]); await Future<void>.value(); }, onDragCompleted: onDragCompletedRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onDragCompletedRaw, []); await Future<void>.value(); }, hapticFeedbackOnStart: hapticFeedbackOnStart, ignoringFeedbackSemantics: ignoringFeedbackSemantics, ignoringFeedbackPointer: ignoringFeedbackPointer, allowedButtonsFilter: allowedButtonsFilterRaw == null ? null : ((int p0) { return D4.callInterpreterCallback(visitor!, allowedButtonsFilterRaw, [p0]) as bool; }) as bool Function(int), hitTestBehavior: hitTestBehavior, rootOverlay: rootOverlay, delay: delay);
         }
         if (named.containsKey('dragAnchorStrategy') && named.containsKey('delay')) {
           final dragAnchorStrategyRaw = named['dragAnchorStrategy'];
           final dragAnchorStrategy = (($flutter_153.Draggable<Object> p0, $flutter_165.BuildContext p1, Offset p2) { return D4.extractBridgedArg<Offset>(D4.callInterpreterCallback(visitor!, dragAnchorStrategyRaw, [p0, p1, p2]), 'callback', visitor) as Offset; }) as Offset Function($flutter_153.Draggable<Object>, $flutter_165.BuildContext, Offset);
           final delay = D4.getRequiredNamedArg<Duration>(named, 'delay', 'LongPressDraggable');
-          return $flutter_153.LongPressDraggable(key: key, child: child, feedback: feedback, data: data, axis: axis, childWhenDragging: childWhenDragging, feedbackOffset: feedbackOffset, maxSimultaneousDrags: maxSimultaneousDrags, onDragStarted: onDragStartedRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onDragStartedRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onDragUpdate: onDragUpdateRaw == null ? null : ($flutter_16.DragUpdateDetails p0) async { D4.callInterpreterCallback(visitor!, onDragUpdateRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onDraggableCanceled: onDraggableCanceledRaw == null ? null : ($flutter_30.Velocity p0, Offset p1) async { D4.callInterpreterCallback(visitor!, onDraggableCanceledRaw, [p0, p1]); await Future.delayed(const Duration(milliseconds: 1)); }, onDragEnd: onDragEndRaw == null ? null : ($flutter_153.DraggableDetails p0) async { D4.callInterpreterCallback(visitor!, onDragEndRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onDragCompleted: onDragCompletedRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onDragCompletedRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, hapticFeedbackOnStart: hapticFeedbackOnStart, ignoringFeedbackSemantics: ignoringFeedbackSemantics, ignoringFeedbackPointer: ignoringFeedbackPointer, allowedButtonsFilter: allowedButtonsFilterRaw == null ? null : ((int p0) { return D4.callInterpreterCallback(visitor!, allowedButtonsFilterRaw, [p0]) as bool; }) as bool Function(int), hitTestBehavior: hitTestBehavior, rootOverlay: rootOverlay, dragAnchorStrategy: dragAnchorStrategy, delay: delay);
+          return $flutter_153.LongPressDraggable(key: key, child: child, feedback: feedback, data: data, axis: axis, childWhenDragging: childWhenDragging, feedbackOffset: feedbackOffset, maxSimultaneousDrags: maxSimultaneousDrags, onDragStarted: onDragStartedRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onDragStartedRaw, []); await Future<void>.value(); }, onDragUpdate: onDragUpdateRaw == null ? null : ($flutter_16.DragUpdateDetails p0) async { D4.callInterpreterCallback(visitor!, onDragUpdateRaw, [p0]); await Future<void>.value(); }, onDraggableCanceled: onDraggableCanceledRaw == null ? null : ($flutter_30.Velocity p0, Offset p1) async { D4.callInterpreterCallback(visitor!, onDraggableCanceledRaw, [p0, p1]); await Future<void>.value(); }, onDragEnd: onDragEndRaw == null ? null : ($flutter_153.DraggableDetails p0) async { D4.callInterpreterCallback(visitor!, onDragEndRaw, [p0]); await Future<void>.value(); }, onDragCompleted: onDragCompletedRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onDragCompletedRaw, []); await Future<void>.value(); }, hapticFeedbackOnStart: hapticFeedbackOnStart, ignoringFeedbackSemantics: ignoringFeedbackSemantics, ignoringFeedbackPointer: ignoringFeedbackPointer, allowedButtonsFilter: allowedButtonsFilterRaw == null ? null : ((int p0) { return D4.callInterpreterCallback(visitor!, allowedButtonsFilterRaw, [p0]) as bool; }) as bool Function(int), hitTestBehavior: hitTestBehavior, rootOverlay: rootOverlay, dragAnchorStrategy: dragAnchorStrategy, delay: delay);
         }
         throw StateError('Unreachable: all named parameter combinations should be covered');
       },
@@ -28611,7 +28611,7 @@ BridgedClass _createDragTargetBridge() {
         final onLeaveRaw = named['onLeave'];
         final onMoveRaw = named['onMove'];
         final hitTestBehavior = D4.getNamedArgWithDefault<$flutter_71.HitTestBehavior>(named, 'hitTestBehavior', $flutter_71.HitTestBehavior.translucent);
-        return $flutter_153.DragTarget(key: key, builder: (($flutter_165.BuildContext p0, List<Object?> p1, List<dynamic> p2) { return D4.extractBridgedArg<$flutter_165.Widget>(D4.callInterpreterCallback(visitor!, builderRaw, [p0, p1, p2]), 'callback', visitor) as $flutter_165.Widget; }) as $flutter_165.Widget Function($flutter_165.BuildContext, List<Object?>, List<dynamic>), onWillAccept: onWillAcceptRaw == null ? null : ((Object? p0) { return D4.callInterpreterCallback(visitor!, onWillAcceptRaw, [p0]) as bool; }) as bool Function(Object?), onWillAcceptWithDetails: onWillAcceptWithDetailsRaw == null ? null : (($flutter_153.DragTargetDetails<Object> p0) { return D4.callInterpreterCallback(visitor!, onWillAcceptWithDetailsRaw, [p0]) as bool; }) as bool Function($flutter_153.DragTargetDetails<Object>), onAccept: onAcceptRaw == null ? null : (Object p0) async { D4.callInterpreterCallback(visitor!, onAcceptRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onAcceptWithDetails: onAcceptWithDetailsRaw == null ? null : ($flutter_153.DragTargetDetails<Object> p0) async { D4.callInterpreterCallback(visitor!, onAcceptWithDetailsRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onLeave: onLeaveRaw == null ? null : (Object? p0) async { D4.callInterpreterCallback(visitor!, onLeaveRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onMove: onMoveRaw == null ? null : ($flutter_153.DragTargetDetails<Object> p0) async { D4.callInterpreterCallback(visitor!, onMoveRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, hitTestBehavior: hitTestBehavior);
+        return $flutter_153.DragTarget(key: key, builder: (($flutter_165.BuildContext p0, List<Object?> p1, List<dynamic> p2) { return D4.extractBridgedArg<$flutter_165.Widget>(D4.callInterpreterCallback(visitor!, builderRaw, [p0, p1, p2]), 'callback', visitor) as $flutter_165.Widget; }) as $flutter_165.Widget Function($flutter_165.BuildContext, List<Object?>, List<dynamic>), onWillAccept: onWillAcceptRaw == null ? null : ((Object? p0) { return D4.callInterpreterCallback(visitor!, onWillAcceptRaw, [p0]) as bool; }) as bool Function(Object?), onWillAcceptWithDetails: onWillAcceptWithDetailsRaw == null ? null : (($flutter_153.DragTargetDetails<Object> p0) { return D4.callInterpreterCallback(visitor!, onWillAcceptWithDetailsRaw, [p0]) as bool; }) as bool Function($flutter_153.DragTargetDetails<Object>), onAccept: onAcceptRaw == null ? null : (Object p0) async { D4.callInterpreterCallback(visitor!, onAcceptRaw, [p0]); await Future<void>.value(); }, onAcceptWithDetails: onAcceptWithDetailsRaw == null ? null : ($flutter_153.DragTargetDetails<Object> p0) async { D4.callInterpreterCallback(visitor!, onAcceptWithDetailsRaw, [p0]); await Future<void>.value(); }, onLeave: onLeaveRaw == null ? null : (Object? p0) async { D4.callInterpreterCallback(visitor!, onLeaveRaw, [p0]); await Future<void>.value(); }, onMove: onMoveRaw == null ? null : ($flutter_153.DragTargetDetails<Object> p0) async { D4.callInterpreterCallback(visitor!, onMoveRaw, [p0]); await Future<void>.value(); }, hitTestBehavior: hitTestBehavior);
       },
     },
     getters: {
@@ -28773,7 +28773,7 @@ BridgedClass _createDraggableScrollableControllerBridge() {
           throw ArgumentError('addListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
         return null;
       },
       'removeListener': (visitor, target, positional, named, typeArgs) {
@@ -28783,7 +28783,7 @@ BridgedClass _createDraggableScrollableControllerBridge() {
           throw ArgumentError('removeListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
         return null;
       },
       'dispose': (visitor, target, positional, named, typeArgs) {
@@ -29315,7 +29315,7 @@ BridgedClass _createTextEditingControllerBridge() {
           throw ArgumentError('addListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
         return null;
       },
       'removeListener': (visitor, target, positional, named, typeArgs) {
@@ -29325,7 +29325,7 @@ BridgedClass _createTextEditingControllerBridge() {
           throw ArgumentError('removeListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
         return null;
       },
       'dispose': (visitor, target, positional, named, typeArgs) {
@@ -29383,11 +29383,11 @@ BridgedClass _createContentInsertionConfigurationBridge() {
         }
         final onContentInsertedRaw = named['onContentInserted'];
         if (!named.containsKey('allowedMimeTypes')) {
-          return $flutter_156.ContentInsertionConfiguration(onContentInserted: ($flutter_105.KeyboardInsertedContent p0) async { D4.callInterpreterCallback(visitor!, onContentInsertedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+          return $flutter_156.ContentInsertionConfiguration(onContentInserted: ($flutter_105.KeyboardInsertedContent p0) async { D4.callInterpreterCallback(visitor!, onContentInsertedRaw, [p0]); await Future<void>.value(); });
         }
         if (named.containsKey('allowedMimeTypes')) {
           final allowedMimeTypes = D4.coerceList<String>(named['allowedMimeTypes'], 'allowedMimeTypes');
-          return $flutter_156.ContentInsertionConfiguration(onContentInserted: ($flutter_105.KeyboardInsertedContent p0) async { D4.callInterpreterCallback(visitor!, onContentInsertedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, allowedMimeTypes: allowedMimeTypes);
+          return $flutter_156.ContentInsertionConfiguration(onContentInserted: ($flutter_105.KeyboardInsertedContent p0) async { D4.callInterpreterCallback(visitor!, onContentInsertedRaw, [p0]); await Future<void>.value(); }, allowedMimeTypes: allowedMimeTypes);
         }
         throw StateError('Unreachable: all named parameter combinations should be covered');
       },
@@ -29495,20 +29495,20 @@ BridgedClass _createEditableTextBridge() {
         final hintLocales = D4.coerceListOrNull<Locale>(named['hintLocales'], 'hintLocales');
         final enableInlinePrediction = D4.getOptionalNamedArg<bool?>(named, 'enableInlinePrediction');
         if (!named.containsKey('groupId') && !named.containsKey('stylusHandwritingEnabled')) {
-          return $flutter_156.EditableText(key: key, controller: controller, focusNode: focusNode, readOnly: readOnly, obscuringCharacter: obscuringCharacter, obscureText: obscureText, autocorrect: autocorrect, smartDashesType: smartDashesType, smartQuotesType: smartQuotesType, enableSuggestions: enableSuggestions, style: style, strutStyle: strutStyle, cursorColor: cursorColor, backgroundCursorColor: backgroundCursorColor, textAlign: textAlign, textDirection: textDirection, locale: locale, textScaleFactor: textScaleFactor, textScaler: textScaler, maxLines: maxLines, minLines: minLines, expands: expands, forceLine: forceLine, textHeightBehavior: textHeightBehavior, textWidthBasis: textWidthBasis, autofocus: autofocus, showCursor: showCursor, showSelectionHandles: showSelectionHandles, selectionColor: selectionColor, selectionControls: selectionControls, keyboardType: keyboardType, textInputAction: textInputAction, textCapitalization: textCapitalization, onChanged: onChangedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onEditingComplete: onEditingCompleteRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onEditingCompleteRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onSubmitted: onSubmittedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onSubmittedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onAppPrivateCommand: onAppPrivateCommandRaw == null ? null : (String p0, Map<String, dynamic> p1) async { D4.callInterpreterCallback(visitor!, onAppPrivateCommandRaw, [p0, p1]); await Future.delayed(const Duration(milliseconds: 1)); }, onSelectionChanged: onSelectionChangedRaw == null ? null : ($flutter_117.TextSelection p0, $flutter_119.SelectionChangedCause? p1) async { D4.callInterpreterCallback(visitor!, onSelectionChangedRaw, [p0, p1]); await Future.delayed(const Duration(milliseconds: 1)); }, onSelectionHandleTapped: onSelectionHandleTappedRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onSelectionHandleTappedRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onTapOutside: onTapOutsideRaw == null ? null : ($flutter_17.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onTapOutsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTapUpOutside: onTapUpOutsideRaw == null ? null : ($flutter_17.PointerUpEvent p0) async { D4.callInterpreterCallback(visitor!, onTapUpOutsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, inputFormatters: inputFormatters, mouseCursor: mouseCursor, rendererIgnoresPointer: rendererIgnoresPointer, cursorWidth: cursorWidth, cursorHeight: cursorHeight, cursorRadius: cursorRadius, cursorOpacityAnimates: cursorOpacityAnimates, cursorOffset: cursorOffset, paintCursorAboveText: paintCursorAboveText, selectionHeightStyle: selectionHeightStyle, selectionWidthStyle: selectionWidthStyle, scrollPadding: scrollPadding, keyboardAppearance: keyboardAppearance, dragStartBehavior: dragStartBehavior, enableInteractiveSelection: enableInteractiveSelection, selectAllOnFocus: selectAllOnFocus, scrollController: scrollController, scrollPhysics: scrollPhysics, autocorrectionTextRectColor: autocorrectionTextRectColor, autofillHints: autofillHints, autofillClient: autofillClient, clipBehavior: clipBehavior, restorationId: restorationId, scrollBehavior: scrollBehavior, scribbleEnabled: scribbleEnabled, enableIMEPersonalizedLearning: enableIMEPersonalizedLearning, contentInsertionConfiguration: contentInsertionConfiguration, contextMenuBuilder: contextMenuBuilderRaw == null ? null : (($flutter_165.BuildContext p0, $flutter_156.EditableTextState p1) { return D4.extractBridgedArg<$flutter_165.Widget>(D4.callInterpreterCallback(visitor!, contextMenuBuilderRaw, [p0, p1]), 'callback', visitor) as $flutter_165.Widget; }) as $flutter_165.Widget Function($flutter_165.BuildContext, $flutter_156.EditableTextState), spellCheckConfiguration: spellCheckConfiguration, magnifierConfiguration: magnifierConfiguration, undoController: undoController, hintLocales: hintLocales, enableInlinePrediction: enableInlinePrediction);
+          return $flutter_156.EditableText(key: key, controller: controller, focusNode: focusNode, readOnly: readOnly, obscuringCharacter: obscuringCharacter, obscureText: obscureText, autocorrect: autocorrect, smartDashesType: smartDashesType, smartQuotesType: smartQuotesType, enableSuggestions: enableSuggestions, style: style, strutStyle: strutStyle, cursorColor: cursorColor, backgroundCursorColor: backgroundCursorColor, textAlign: textAlign, textDirection: textDirection, locale: locale, textScaleFactor: textScaleFactor, textScaler: textScaler, maxLines: maxLines, minLines: minLines, expands: expands, forceLine: forceLine, textHeightBehavior: textHeightBehavior, textWidthBasis: textWidthBasis, autofocus: autofocus, showCursor: showCursor, showSelectionHandles: showSelectionHandles, selectionColor: selectionColor, selectionControls: selectionControls, keyboardType: keyboardType, textInputAction: textInputAction, textCapitalization: textCapitalization, onChanged: onChangedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]); await Future<void>.value(); }, onEditingComplete: onEditingCompleteRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onEditingCompleteRaw, []); await Future<void>.value(); }, onSubmitted: onSubmittedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onSubmittedRaw, [p0]); await Future<void>.value(); }, onAppPrivateCommand: onAppPrivateCommandRaw == null ? null : (String p0, Map<String, dynamic> p1) async { D4.callInterpreterCallback(visitor!, onAppPrivateCommandRaw, [p0, p1]); await Future<void>.value(); }, onSelectionChanged: onSelectionChangedRaw == null ? null : ($flutter_117.TextSelection p0, $flutter_119.SelectionChangedCause? p1) async { D4.callInterpreterCallback(visitor!, onSelectionChangedRaw, [p0, p1]); await Future<void>.value(); }, onSelectionHandleTapped: onSelectionHandleTappedRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onSelectionHandleTappedRaw, []); await Future<void>.value(); }, onTapOutside: onTapOutsideRaw == null ? null : ($flutter_17.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onTapOutsideRaw, [p0]); await Future<void>.value(); }, onTapUpOutside: onTapUpOutsideRaw == null ? null : ($flutter_17.PointerUpEvent p0) async { D4.callInterpreterCallback(visitor!, onTapUpOutsideRaw, [p0]); await Future<void>.value(); }, inputFormatters: inputFormatters, mouseCursor: mouseCursor, rendererIgnoresPointer: rendererIgnoresPointer, cursorWidth: cursorWidth, cursorHeight: cursorHeight, cursorRadius: cursorRadius, cursorOpacityAnimates: cursorOpacityAnimates, cursorOffset: cursorOffset, paintCursorAboveText: paintCursorAboveText, selectionHeightStyle: selectionHeightStyle, selectionWidthStyle: selectionWidthStyle, scrollPadding: scrollPadding, keyboardAppearance: keyboardAppearance, dragStartBehavior: dragStartBehavior, enableInteractiveSelection: enableInteractiveSelection, selectAllOnFocus: selectAllOnFocus, scrollController: scrollController, scrollPhysics: scrollPhysics, autocorrectionTextRectColor: autocorrectionTextRectColor, autofillHints: autofillHints, autofillClient: autofillClient, clipBehavior: clipBehavior, restorationId: restorationId, scrollBehavior: scrollBehavior, scribbleEnabled: scribbleEnabled, enableIMEPersonalizedLearning: enableIMEPersonalizedLearning, contentInsertionConfiguration: contentInsertionConfiguration, contextMenuBuilder: contextMenuBuilderRaw == null ? null : (($flutter_165.BuildContext p0, $flutter_156.EditableTextState p1) { return D4.extractBridgedArg<$flutter_165.Widget>(D4.callInterpreterCallback(visitor!, contextMenuBuilderRaw, [p0, p1]), 'callback', visitor) as $flutter_165.Widget; }) as $flutter_165.Widget Function($flutter_165.BuildContext, $flutter_156.EditableTextState), spellCheckConfiguration: spellCheckConfiguration, magnifierConfiguration: magnifierConfiguration, undoController: undoController, hintLocales: hintLocales, enableInlinePrediction: enableInlinePrediction);
         }
         if (named.containsKey('groupId') && !named.containsKey('stylusHandwritingEnabled')) {
           final groupId = D4.getRequiredNamedArg<Object>(named, 'groupId', 'EditableText');
-          return $flutter_156.EditableText(key: key, controller: controller, focusNode: focusNode, readOnly: readOnly, obscuringCharacter: obscuringCharacter, obscureText: obscureText, autocorrect: autocorrect, smartDashesType: smartDashesType, smartQuotesType: smartQuotesType, enableSuggestions: enableSuggestions, style: style, strutStyle: strutStyle, cursorColor: cursorColor, backgroundCursorColor: backgroundCursorColor, textAlign: textAlign, textDirection: textDirection, locale: locale, textScaleFactor: textScaleFactor, textScaler: textScaler, maxLines: maxLines, minLines: minLines, expands: expands, forceLine: forceLine, textHeightBehavior: textHeightBehavior, textWidthBasis: textWidthBasis, autofocus: autofocus, showCursor: showCursor, showSelectionHandles: showSelectionHandles, selectionColor: selectionColor, selectionControls: selectionControls, keyboardType: keyboardType, textInputAction: textInputAction, textCapitalization: textCapitalization, onChanged: onChangedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onEditingComplete: onEditingCompleteRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onEditingCompleteRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onSubmitted: onSubmittedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onSubmittedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onAppPrivateCommand: onAppPrivateCommandRaw == null ? null : (String p0, Map<String, dynamic> p1) async { D4.callInterpreterCallback(visitor!, onAppPrivateCommandRaw, [p0, p1]); await Future.delayed(const Duration(milliseconds: 1)); }, onSelectionChanged: onSelectionChangedRaw == null ? null : ($flutter_117.TextSelection p0, $flutter_119.SelectionChangedCause? p1) async { D4.callInterpreterCallback(visitor!, onSelectionChangedRaw, [p0, p1]); await Future.delayed(const Duration(milliseconds: 1)); }, onSelectionHandleTapped: onSelectionHandleTappedRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onSelectionHandleTappedRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onTapOutside: onTapOutsideRaw == null ? null : ($flutter_17.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onTapOutsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTapUpOutside: onTapUpOutsideRaw == null ? null : ($flutter_17.PointerUpEvent p0) async { D4.callInterpreterCallback(visitor!, onTapUpOutsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, inputFormatters: inputFormatters, mouseCursor: mouseCursor, rendererIgnoresPointer: rendererIgnoresPointer, cursorWidth: cursorWidth, cursorHeight: cursorHeight, cursorRadius: cursorRadius, cursorOpacityAnimates: cursorOpacityAnimates, cursorOffset: cursorOffset, paintCursorAboveText: paintCursorAboveText, selectionHeightStyle: selectionHeightStyle, selectionWidthStyle: selectionWidthStyle, scrollPadding: scrollPadding, keyboardAppearance: keyboardAppearance, dragStartBehavior: dragStartBehavior, enableInteractiveSelection: enableInteractiveSelection, selectAllOnFocus: selectAllOnFocus, scrollController: scrollController, scrollPhysics: scrollPhysics, autocorrectionTextRectColor: autocorrectionTextRectColor, autofillHints: autofillHints, autofillClient: autofillClient, clipBehavior: clipBehavior, restorationId: restorationId, scrollBehavior: scrollBehavior, scribbleEnabled: scribbleEnabled, enableIMEPersonalizedLearning: enableIMEPersonalizedLearning, contentInsertionConfiguration: contentInsertionConfiguration, contextMenuBuilder: contextMenuBuilderRaw == null ? null : (($flutter_165.BuildContext p0, $flutter_156.EditableTextState p1) { return D4.extractBridgedArg<$flutter_165.Widget>(D4.callInterpreterCallback(visitor!, contextMenuBuilderRaw, [p0, p1]), 'callback', visitor) as $flutter_165.Widget; }) as $flutter_165.Widget Function($flutter_165.BuildContext, $flutter_156.EditableTextState), spellCheckConfiguration: spellCheckConfiguration, magnifierConfiguration: magnifierConfiguration, undoController: undoController, hintLocales: hintLocales, enableInlinePrediction: enableInlinePrediction, groupId: groupId);
+          return $flutter_156.EditableText(key: key, controller: controller, focusNode: focusNode, readOnly: readOnly, obscuringCharacter: obscuringCharacter, obscureText: obscureText, autocorrect: autocorrect, smartDashesType: smartDashesType, smartQuotesType: smartQuotesType, enableSuggestions: enableSuggestions, style: style, strutStyle: strutStyle, cursorColor: cursorColor, backgroundCursorColor: backgroundCursorColor, textAlign: textAlign, textDirection: textDirection, locale: locale, textScaleFactor: textScaleFactor, textScaler: textScaler, maxLines: maxLines, minLines: minLines, expands: expands, forceLine: forceLine, textHeightBehavior: textHeightBehavior, textWidthBasis: textWidthBasis, autofocus: autofocus, showCursor: showCursor, showSelectionHandles: showSelectionHandles, selectionColor: selectionColor, selectionControls: selectionControls, keyboardType: keyboardType, textInputAction: textInputAction, textCapitalization: textCapitalization, onChanged: onChangedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]); await Future<void>.value(); }, onEditingComplete: onEditingCompleteRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onEditingCompleteRaw, []); await Future<void>.value(); }, onSubmitted: onSubmittedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onSubmittedRaw, [p0]); await Future<void>.value(); }, onAppPrivateCommand: onAppPrivateCommandRaw == null ? null : (String p0, Map<String, dynamic> p1) async { D4.callInterpreterCallback(visitor!, onAppPrivateCommandRaw, [p0, p1]); await Future<void>.value(); }, onSelectionChanged: onSelectionChangedRaw == null ? null : ($flutter_117.TextSelection p0, $flutter_119.SelectionChangedCause? p1) async { D4.callInterpreterCallback(visitor!, onSelectionChangedRaw, [p0, p1]); await Future<void>.value(); }, onSelectionHandleTapped: onSelectionHandleTappedRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onSelectionHandleTappedRaw, []); await Future<void>.value(); }, onTapOutside: onTapOutsideRaw == null ? null : ($flutter_17.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onTapOutsideRaw, [p0]); await Future<void>.value(); }, onTapUpOutside: onTapUpOutsideRaw == null ? null : ($flutter_17.PointerUpEvent p0) async { D4.callInterpreterCallback(visitor!, onTapUpOutsideRaw, [p0]); await Future<void>.value(); }, inputFormatters: inputFormatters, mouseCursor: mouseCursor, rendererIgnoresPointer: rendererIgnoresPointer, cursorWidth: cursorWidth, cursorHeight: cursorHeight, cursorRadius: cursorRadius, cursorOpacityAnimates: cursorOpacityAnimates, cursorOffset: cursorOffset, paintCursorAboveText: paintCursorAboveText, selectionHeightStyle: selectionHeightStyle, selectionWidthStyle: selectionWidthStyle, scrollPadding: scrollPadding, keyboardAppearance: keyboardAppearance, dragStartBehavior: dragStartBehavior, enableInteractiveSelection: enableInteractiveSelection, selectAllOnFocus: selectAllOnFocus, scrollController: scrollController, scrollPhysics: scrollPhysics, autocorrectionTextRectColor: autocorrectionTextRectColor, autofillHints: autofillHints, autofillClient: autofillClient, clipBehavior: clipBehavior, restorationId: restorationId, scrollBehavior: scrollBehavior, scribbleEnabled: scribbleEnabled, enableIMEPersonalizedLearning: enableIMEPersonalizedLearning, contentInsertionConfiguration: contentInsertionConfiguration, contextMenuBuilder: contextMenuBuilderRaw == null ? null : (($flutter_165.BuildContext p0, $flutter_156.EditableTextState p1) { return D4.extractBridgedArg<$flutter_165.Widget>(D4.callInterpreterCallback(visitor!, contextMenuBuilderRaw, [p0, p1]), 'callback', visitor) as $flutter_165.Widget; }) as $flutter_165.Widget Function($flutter_165.BuildContext, $flutter_156.EditableTextState), spellCheckConfiguration: spellCheckConfiguration, magnifierConfiguration: magnifierConfiguration, undoController: undoController, hintLocales: hintLocales, enableInlinePrediction: enableInlinePrediction, groupId: groupId);
         }
         if (!named.containsKey('groupId') && named.containsKey('stylusHandwritingEnabled')) {
           final stylusHandwritingEnabled = D4.getRequiredNamedArg<bool>(named, 'stylusHandwritingEnabled', 'EditableText');
-          return $flutter_156.EditableText(key: key, controller: controller, focusNode: focusNode, readOnly: readOnly, obscuringCharacter: obscuringCharacter, obscureText: obscureText, autocorrect: autocorrect, smartDashesType: smartDashesType, smartQuotesType: smartQuotesType, enableSuggestions: enableSuggestions, style: style, strutStyle: strutStyle, cursorColor: cursorColor, backgroundCursorColor: backgroundCursorColor, textAlign: textAlign, textDirection: textDirection, locale: locale, textScaleFactor: textScaleFactor, textScaler: textScaler, maxLines: maxLines, minLines: minLines, expands: expands, forceLine: forceLine, textHeightBehavior: textHeightBehavior, textWidthBasis: textWidthBasis, autofocus: autofocus, showCursor: showCursor, showSelectionHandles: showSelectionHandles, selectionColor: selectionColor, selectionControls: selectionControls, keyboardType: keyboardType, textInputAction: textInputAction, textCapitalization: textCapitalization, onChanged: onChangedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onEditingComplete: onEditingCompleteRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onEditingCompleteRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onSubmitted: onSubmittedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onSubmittedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onAppPrivateCommand: onAppPrivateCommandRaw == null ? null : (String p0, Map<String, dynamic> p1) async { D4.callInterpreterCallback(visitor!, onAppPrivateCommandRaw, [p0, p1]); await Future.delayed(const Duration(milliseconds: 1)); }, onSelectionChanged: onSelectionChangedRaw == null ? null : ($flutter_117.TextSelection p0, $flutter_119.SelectionChangedCause? p1) async { D4.callInterpreterCallback(visitor!, onSelectionChangedRaw, [p0, p1]); await Future.delayed(const Duration(milliseconds: 1)); }, onSelectionHandleTapped: onSelectionHandleTappedRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onSelectionHandleTappedRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onTapOutside: onTapOutsideRaw == null ? null : ($flutter_17.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onTapOutsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTapUpOutside: onTapUpOutsideRaw == null ? null : ($flutter_17.PointerUpEvent p0) async { D4.callInterpreterCallback(visitor!, onTapUpOutsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, inputFormatters: inputFormatters, mouseCursor: mouseCursor, rendererIgnoresPointer: rendererIgnoresPointer, cursorWidth: cursorWidth, cursorHeight: cursorHeight, cursorRadius: cursorRadius, cursorOpacityAnimates: cursorOpacityAnimates, cursorOffset: cursorOffset, paintCursorAboveText: paintCursorAboveText, selectionHeightStyle: selectionHeightStyle, selectionWidthStyle: selectionWidthStyle, scrollPadding: scrollPadding, keyboardAppearance: keyboardAppearance, dragStartBehavior: dragStartBehavior, enableInteractiveSelection: enableInteractiveSelection, selectAllOnFocus: selectAllOnFocus, scrollController: scrollController, scrollPhysics: scrollPhysics, autocorrectionTextRectColor: autocorrectionTextRectColor, autofillHints: autofillHints, autofillClient: autofillClient, clipBehavior: clipBehavior, restorationId: restorationId, scrollBehavior: scrollBehavior, scribbleEnabled: scribbleEnabled, enableIMEPersonalizedLearning: enableIMEPersonalizedLearning, contentInsertionConfiguration: contentInsertionConfiguration, contextMenuBuilder: contextMenuBuilderRaw == null ? null : (($flutter_165.BuildContext p0, $flutter_156.EditableTextState p1) { return D4.extractBridgedArg<$flutter_165.Widget>(D4.callInterpreterCallback(visitor!, contextMenuBuilderRaw, [p0, p1]), 'callback', visitor) as $flutter_165.Widget; }) as $flutter_165.Widget Function($flutter_165.BuildContext, $flutter_156.EditableTextState), spellCheckConfiguration: spellCheckConfiguration, magnifierConfiguration: magnifierConfiguration, undoController: undoController, hintLocales: hintLocales, enableInlinePrediction: enableInlinePrediction, stylusHandwritingEnabled: stylusHandwritingEnabled);
+          return $flutter_156.EditableText(key: key, controller: controller, focusNode: focusNode, readOnly: readOnly, obscuringCharacter: obscuringCharacter, obscureText: obscureText, autocorrect: autocorrect, smartDashesType: smartDashesType, smartQuotesType: smartQuotesType, enableSuggestions: enableSuggestions, style: style, strutStyle: strutStyle, cursorColor: cursorColor, backgroundCursorColor: backgroundCursorColor, textAlign: textAlign, textDirection: textDirection, locale: locale, textScaleFactor: textScaleFactor, textScaler: textScaler, maxLines: maxLines, minLines: minLines, expands: expands, forceLine: forceLine, textHeightBehavior: textHeightBehavior, textWidthBasis: textWidthBasis, autofocus: autofocus, showCursor: showCursor, showSelectionHandles: showSelectionHandles, selectionColor: selectionColor, selectionControls: selectionControls, keyboardType: keyboardType, textInputAction: textInputAction, textCapitalization: textCapitalization, onChanged: onChangedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]); await Future<void>.value(); }, onEditingComplete: onEditingCompleteRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onEditingCompleteRaw, []); await Future<void>.value(); }, onSubmitted: onSubmittedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onSubmittedRaw, [p0]); await Future<void>.value(); }, onAppPrivateCommand: onAppPrivateCommandRaw == null ? null : (String p0, Map<String, dynamic> p1) async { D4.callInterpreterCallback(visitor!, onAppPrivateCommandRaw, [p0, p1]); await Future<void>.value(); }, onSelectionChanged: onSelectionChangedRaw == null ? null : ($flutter_117.TextSelection p0, $flutter_119.SelectionChangedCause? p1) async { D4.callInterpreterCallback(visitor!, onSelectionChangedRaw, [p0, p1]); await Future<void>.value(); }, onSelectionHandleTapped: onSelectionHandleTappedRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onSelectionHandleTappedRaw, []); await Future<void>.value(); }, onTapOutside: onTapOutsideRaw == null ? null : ($flutter_17.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onTapOutsideRaw, [p0]); await Future<void>.value(); }, onTapUpOutside: onTapUpOutsideRaw == null ? null : ($flutter_17.PointerUpEvent p0) async { D4.callInterpreterCallback(visitor!, onTapUpOutsideRaw, [p0]); await Future<void>.value(); }, inputFormatters: inputFormatters, mouseCursor: mouseCursor, rendererIgnoresPointer: rendererIgnoresPointer, cursorWidth: cursorWidth, cursorHeight: cursorHeight, cursorRadius: cursorRadius, cursorOpacityAnimates: cursorOpacityAnimates, cursorOffset: cursorOffset, paintCursorAboveText: paintCursorAboveText, selectionHeightStyle: selectionHeightStyle, selectionWidthStyle: selectionWidthStyle, scrollPadding: scrollPadding, keyboardAppearance: keyboardAppearance, dragStartBehavior: dragStartBehavior, enableInteractiveSelection: enableInteractiveSelection, selectAllOnFocus: selectAllOnFocus, scrollController: scrollController, scrollPhysics: scrollPhysics, autocorrectionTextRectColor: autocorrectionTextRectColor, autofillHints: autofillHints, autofillClient: autofillClient, clipBehavior: clipBehavior, restorationId: restorationId, scrollBehavior: scrollBehavior, scribbleEnabled: scribbleEnabled, enableIMEPersonalizedLearning: enableIMEPersonalizedLearning, contentInsertionConfiguration: contentInsertionConfiguration, contextMenuBuilder: contextMenuBuilderRaw == null ? null : (($flutter_165.BuildContext p0, $flutter_156.EditableTextState p1) { return D4.extractBridgedArg<$flutter_165.Widget>(D4.callInterpreterCallback(visitor!, contextMenuBuilderRaw, [p0, p1]), 'callback', visitor) as $flutter_165.Widget; }) as $flutter_165.Widget Function($flutter_165.BuildContext, $flutter_156.EditableTextState), spellCheckConfiguration: spellCheckConfiguration, magnifierConfiguration: magnifierConfiguration, undoController: undoController, hintLocales: hintLocales, enableInlinePrediction: enableInlinePrediction, stylusHandwritingEnabled: stylusHandwritingEnabled);
         }
         if (named.containsKey('groupId') && named.containsKey('stylusHandwritingEnabled')) {
           final groupId = D4.getRequiredNamedArg<Object>(named, 'groupId', 'EditableText');
           final stylusHandwritingEnabled = D4.getRequiredNamedArg<bool>(named, 'stylusHandwritingEnabled', 'EditableText');
-          return $flutter_156.EditableText(key: key, controller: controller, focusNode: focusNode, readOnly: readOnly, obscuringCharacter: obscuringCharacter, obscureText: obscureText, autocorrect: autocorrect, smartDashesType: smartDashesType, smartQuotesType: smartQuotesType, enableSuggestions: enableSuggestions, style: style, strutStyle: strutStyle, cursorColor: cursorColor, backgroundCursorColor: backgroundCursorColor, textAlign: textAlign, textDirection: textDirection, locale: locale, textScaleFactor: textScaleFactor, textScaler: textScaler, maxLines: maxLines, minLines: minLines, expands: expands, forceLine: forceLine, textHeightBehavior: textHeightBehavior, textWidthBasis: textWidthBasis, autofocus: autofocus, showCursor: showCursor, showSelectionHandles: showSelectionHandles, selectionColor: selectionColor, selectionControls: selectionControls, keyboardType: keyboardType, textInputAction: textInputAction, textCapitalization: textCapitalization, onChanged: onChangedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onEditingComplete: onEditingCompleteRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onEditingCompleteRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onSubmitted: onSubmittedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onSubmittedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onAppPrivateCommand: onAppPrivateCommandRaw == null ? null : (String p0, Map<String, dynamic> p1) async { D4.callInterpreterCallback(visitor!, onAppPrivateCommandRaw, [p0, p1]); await Future.delayed(const Duration(milliseconds: 1)); }, onSelectionChanged: onSelectionChangedRaw == null ? null : ($flutter_117.TextSelection p0, $flutter_119.SelectionChangedCause? p1) async { D4.callInterpreterCallback(visitor!, onSelectionChangedRaw, [p0, p1]); await Future.delayed(const Duration(milliseconds: 1)); }, onSelectionHandleTapped: onSelectionHandleTappedRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onSelectionHandleTappedRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onTapOutside: onTapOutsideRaw == null ? null : ($flutter_17.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onTapOutsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTapUpOutside: onTapUpOutsideRaw == null ? null : ($flutter_17.PointerUpEvent p0) async { D4.callInterpreterCallback(visitor!, onTapUpOutsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, inputFormatters: inputFormatters, mouseCursor: mouseCursor, rendererIgnoresPointer: rendererIgnoresPointer, cursorWidth: cursorWidth, cursorHeight: cursorHeight, cursorRadius: cursorRadius, cursorOpacityAnimates: cursorOpacityAnimates, cursorOffset: cursorOffset, paintCursorAboveText: paintCursorAboveText, selectionHeightStyle: selectionHeightStyle, selectionWidthStyle: selectionWidthStyle, scrollPadding: scrollPadding, keyboardAppearance: keyboardAppearance, dragStartBehavior: dragStartBehavior, enableInteractiveSelection: enableInteractiveSelection, selectAllOnFocus: selectAllOnFocus, scrollController: scrollController, scrollPhysics: scrollPhysics, autocorrectionTextRectColor: autocorrectionTextRectColor, autofillHints: autofillHints, autofillClient: autofillClient, clipBehavior: clipBehavior, restorationId: restorationId, scrollBehavior: scrollBehavior, scribbleEnabled: scribbleEnabled, enableIMEPersonalizedLearning: enableIMEPersonalizedLearning, contentInsertionConfiguration: contentInsertionConfiguration, contextMenuBuilder: contextMenuBuilderRaw == null ? null : (($flutter_165.BuildContext p0, $flutter_156.EditableTextState p1) { return D4.extractBridgedArg<$flutter_165.Widget>(D4.callInterpreterCallback(visitor!, contextMenuBuilderRaw, [p0, p1]), 'callback', visitor) as $flutter_165.Widget; }) as $flutter_165.Widget Function($flutter_165.BuildContext, $flutter_156.EditableTextState), spellCheckConfiguration: spellCheckConfiguration, magnifierConfiguration: magnifierConfiguration, undoController: undoController, hintLocales: hintLocales, enableInlinePrediction: enableInlinePrediction, groupId: groupId, stylusHandwritingEnabled: stylusHandwritingEnabled);
+          return $flutter_156.EditableText(key: key, controller: controller, focusNode: focusNode, readOnly: readOnly, obscuringCharacter: obscuringCharacter, obscureText: obscureText, autocorrect: autocorrect, smartDashesType: smartDashesType, smartQuotesType: smartQuotesType, enableSuggestions: enableSuggestions, style: style, strutStyle: strutStyle, cursorColor: cursorColor, backgroundCursorColor: backgroundCursorColor, textAlign: textAlign, textDirection: textDirection, locale: locale, textScaleFactor: textScaleFactor, textScaler: textScaler, maxLines: maxLines, minLines: minLines, expands: expands, forceLine: forceLine, textHeightBehavior: textHeightBehavior, textWidthBasis: textWidthBasis, autofocus: autofocus, showCursor: showCursor, showSelectionHandles: showSelectionHandles, selectionColor: selectionColor, selectionControls: selectionControls, keyboardType: keyboardType, textInputAction: textInputAction, textCapitalization: textCapitalization, onChanged: onChangedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]); await Future<void>.value(); }, onEditingComplete: onEditingCompleteRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onEditingCompleteRaw, []); await Future<void>.value(); }, onSubmitted: onSubmittedRaw == null ? null : (String p0) async { D4.callInterpreterCallback(visitor!, onSubmittedRaw, [p0]); await Future<void>.value(); }, onAppPrivateCommand: onAppPrivateCommandRaw == null ? null : (String p0, Map<String, dynamic> p1) async { D4.callInterpreterCallback(visitor!, onAppPrivateCommandRaw, [p0, p1]); await Future<void>.value(); }, onSelectionChanged: onSelectionChangedRaw == null ? null : ($flutter_117.TextSelection p0, $flutter_119.SelectionChangedCause? p1) async { D4.callInterpreterCallback(visitor!, onSelectionChangedRaw, [p0, p1]); await Future<void>.value(); }, onSelectionHandleTapped: onSelectionHandleTappedRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onSelectionHandleTappedRaw, []); await Future<void>.value(); }, onTapOutside: onTapOutsideRaw == null ? null : ($flutter_17.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onTapOutsideRaw, [p0]); await Future<void>.value(); }, onTapUpOutside: onTapUpOutsideRaw == null ? null : ($flutter_17.PointerUpEvent p0) async { D4.callInterpreterCallback(visitor!, onTapUpOutsideRaw, [p0]); await Future<void>.value(); }, inputFormatters: inputFormatters, mouseCursor: mouseCursor, rendererIgnoresPointer: rendererIgnoresPointer, cursorWidth: cursorWidth, cursorHeight: cursorHeight, cursorRadius: cursorRadius, cursorOpacityAnimates: cursorOpacityAnimates, cursorOffset: cursorOffset, paintCursorAboveText: paintCursorAboveText, selectionHeightStyle: selectionHeightStyle, selectionWidthStyle: selectionWidthStyle, scrollPadding: scrollPadding, keyboardAppearance: keyboardAppearance, dragStartBehavior: dragStartBehavior, enableInteractiveSelection: enableInteractiveSelection, selectAllOnFocus: selectAllOnFocus, scrollController: scrollController, scrollPhysics: scrollPhysics, autocorrectionTextRectColor: autocorrectionTextRectColor, autofillHints: autofillHints, autofillClient: autofillClient, clipBehavior: clipBehavior, restorationId: restorationId, scrollBehavior: scrollBehavior, scribbleEnabled: scribbleEnabled, enableIMEPersonalizedLearning: enableIMEPersonalizedLearning, contentInsertionConfiguration: contentInsertionConfiguration, contextMenuBuilder: contextMenuBuilderRaw == null ? null : (($flutter_165.BuildContext p0, $flutter_156.EditableTextState p1) { return D4.extractBridgedArg<$flutter_165.Widget>(D4.callInterpreterCallback(visitor!, contextMenuBuilderRaw, [p0, p1]), 'callback', visitor) as $flutter_165.Widget; }) as $flutter_165.Widget Function($flutter_165.BuildContext, $flutter_156.EditableTextState), spellCheckConfiguration: spellCheckConfiguration, magnifierConfiguration: magnifierConfiguration, undoController: undoController, hintLocales: hintLocales, enableInlinePrediction: enableInlinePrediction, groupId: groupId, stylusHandwritingEnabled: stylusHandwritingEnabled);
         }
         throw StateError('Unreachable: all named parameter combinations should be covered');
       },
@@ -29664,42 +29664,42 @@ BridgedClass _createEditableTextBridge() {
           throw ArgumentError('getEditableButtonItems: Missing required named argument "onCopy"');
         }
         final onCopyRaw = named['onCopy'];
-        final onCopy = onCopyRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onCopyRaw, []); await Future.delayed(const Duration(milliseconds: 1)); };
+        final onCopy = onCopyRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onCopyRaw, []); await Future<void>.value(); };
         if (!named.containsKey('onCut')) {
           throw ArgumentError('getEditableButtonItems: Missing required named argument "onCut"');
         }
         final onCutRaw = named['onCut'];
-        final onCut = onCutRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onCutRaw, []); await Future.delayed(const Duration(milliseconds: 1)); };
+        final onCut = onCutRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onCutRaw, []); await Future<void>.value(); };
         if (!named.containsKey('onPaste')) {
           throw ArgumentError('getEditableButtonItems: Missing required named argument "onPaste"');
         }
         final onPasteRaw = named['onPaste'];
-        final onPaste = onPasteRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onPasteRaw, []); await Future.delayed(const Duration(milliseconds: 1)); };
+        final onPaste = onPasteRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onPasteRaw, []); await Future<void>.value(); };
         if (!named.containsKey('onSelectAll')) {
           throw ArgumentError('getEditableButtonItems: Missing required named argument "onSelectAll"');
         }
         final onSelectAllRaw = named['onSelectAll'];
-        final onSelectAll = onSelectAllRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onSelectAllRaw, []); await Future.delayed(const Duration(milliseconds: 1)); };
+        final onSelectAll = onSelectAllRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onSelectAllRaw, []); await Future<void>.value(); };
         if (!named.containsKey('onLookUp')) {
           throw ArgumentError('getEditableButtonItems: Missing required named argument "onLookUp"');
         }
         final onLookUpRaw = named['onLookUp'];
-        final onLookUp = onLookUpRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onLookUpRaw, []); await Future.delayed(const Duration(milliseconds: 1)); };
+        final onLookUp = onLookUpRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onLookUpRaw, []); await Future<void>.value(); };
         if (!named.containsKey('onSearchWeb')) {
           throw ArgumentError('getEditableButtonItems: Missing required named argument "onSearchWeb"');
         }
         final onSearchWebRaw = named['onSearchWeb'];
-        final onSearchWeb = onSearchWebRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onSearchWebRaw, []); await Future.delayed(const Duration(milliseconds: 1)); };
+        final onSearchWeb = onSearchWebRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onSearchWebRaw, []); await Future<void>.value(); };
         if (!named.containsKey('onShare')) {
           throw ArgumentError('getEditableButtonItems: Missing required named argument "onShare"');
         }
         final onShareRaw = named['onShare'];
-        final onShare = onShareRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onShareRaw, []); await Future.delayed(const Duration(milliseconds: 1)); };
+        final onShare = onShareRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onShareRaw, []); await Future<void>.value(); };
         if (!named.containsKey('onLiveTextInput')) {
           throw ArgumentError('getEditableButtonItems: Missing required named argument "onLiveTextInput"');
         }
         final onLiveTextInputRaw = named['onLiveTextInput'];
-        final onLiveTextInput = onLiveTextInputRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onLiveTextInputRaw, []); await Future.delayed(const Duration(milliseconds: 1)); };
+        final onLiveTextInput = onLiveTextInputRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onLiveTextInputRaw, []); await Future<void>.value(); };
         return $flutter_156.EditableText.getEditableButtonItems(clipboardStatus: clipboardStatus, onCopy: onCopy, onCut: onCut, onPaste: onPaste, onSelectAll: onSelectAll, onLookUp: onLookUp, onSearchWeb: onSearchWeb, onShare: onShare, onLiveTextInput: onLiveTextInput);
       },
     },
@@ -29890,7 +29890,7 @@ BridgedClass _createEditableTextStateBridge() {
           throw ArgumentError('setState: Missing required argument "fn" at position 0');
         }
         final fnRaw = positional[0];
-        t.setState(() async { D4.callInterpreterCallback(visitor!, fnRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.setState(() async { D4.callInterpreterCallback(visitor!, fnRaw, []); await Future<void>.value(); });
         return null;
       },
       'deactivate': (visitor, target, positional, named, typeArgs) {
@@ -30255,7 +30255,7 @@ BridgedClass _createEditableTextStateBridge() {
           throw ArgumentError('createTicker: Missing required argument "onTick" at position 0');
         }
         final onTickRaw = positional[0];
-        return t.createTicker((Duration p0) async { D4.callInterpreterCallback(visitor!, onTickRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        return t.createTicker((Duration p0) async { D4.callInterpreterCallback(visitor!, onTickRaw, [p0]); await Future<void>.value(); });
       },
     },
     constructorSignatures: {
@@ -30405,7 +30405,7 @@ BridgedClass _createExpansibleControllerBridge() {
           throw ArgumentError('addListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
         return null;
       },
       'removeListener': (visitor, target, positional, named, typeArgs) {
@@ -30415,7 +30415,7 @@ BridgedClass _createExpansibleControllerBridge() {
           throw ArgumentError('removeListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
         return null;
       },
       'dispose': (visitor, target, positional, named, typeArgs) {
@@ -30869,7 +30869,7 @@ BridgedClass _createFeedbackBridge() {
           throw ArgumentError('wrapForTap: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        final callback = callbackRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, callbackRaw, []); await Future.delayed(const Duration(milliseconds: 1)); };
+        final callback = callbackRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, callbackRaw, []); await Future<void>.value(); };
         final context = D4.getRequiredArg<$flutter_165.BuildContext>(positional, 1, 'context', 'wrapForTap');
         return $flutter_159.Feedback.wrapForTap(callback, context);
       },
@@ -30884,7 +30884,7 @@ BridgedClass _createFeedbackBridge() {
           throw ArgumentError('wrapForLongPress: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        final callback = callbackRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, callbackRaw, []); await Future.delayed(const Duration(milliseconds: 1)); };
+        final callback = callbackRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, callbackRaw, []); await Future<void>.value(); };
         final context = D4.getRequiredArg<$flutter_165.BuildContext>(positional, 1, 'context', 'wrapForLongPress');
         return $flutter_159.Feedback.wrapForLongPress(callback, context);
       },
@@ -31208,7 +31208,7 @@ BridgedClass _createFocusNodeBridge() {
           throw ArgumentError('addListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
         return null;
       },
       'removeListener': (visitor, target, positional, named, typeArgs) {
@@ -31218,7 +31218,7 @@ BridgedClass _createFocusNodeBridge() {
           throw ArgumentError('removeListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
         return null;
       },
       'notifyListeners': (visitor, target, positional, named, typeArgs) {
@@ -31453,7 +31453,7 @@ BridgedClass _createFocusScopeNodeBridge() {
           throw ArgumentError('addListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
         return null;
       },
       'removeListener': (visitor, target, positional, named, typeArgs) {
@@ -31463,7 +31463,7 @@ BridgedClass _createFocusScopeNodeBridge() {
           throw ArgumentError('removeListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
         return null;
       },
       'notifyListeners': (visitor, target, positional, named, typeArgs) {
@@ -31604,7 +31604,7 @@ BridgedClass _createFocusManagerBridge() {
           throw ArgumentError('addHighlightModeListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.addHighlightModeListener(($flutter_161.FocusHighlightMode p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.addHighlightModeListener(($flutter_161.FocusHighlightMode p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future<void>.value(); });
         return null;
       },
       'removeHighlightModeListener': (visitor, target, positional, named, typeArgs) {
@@ -31614,7 +31614,7 @@ BridgedClass _createFocusManagerBridge() {
           throw ArgumentError('removeHighlightModeListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.removeHighlightModeListener(($flutter_161.FocusHighlightMode p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.removeHighlightModeListener(($flutter_161.FocusHighlightMode p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future<void>.value(); });
         return null;
       },
       'addEarlyKeyEventHandler': (visitor, target, positional, named, typeArgs) {
@@ -31714,7 +31714,7 @@ BridgedClass _createFocusManagerBridge() {
           throw ArgumentError('addListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
         return null;
       },
       'removeListener': (visitor, target, positional, named, typeArgs) {
@@ -31724,7 +31724,7 @@ BridgedClass _createFocusManagerBridge() {
           throw ArgumentError('removeListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
         return null;
       },
       'notifyListeners': (visitor, target, positional, named, typeArgs) {
@@ -31803,7 +31803,7 @@ BridgedClass _createFocusBridge() {
         final descendantsAreTraversable = D4.getOptionalNamedArg<bool?>(named, 'descendantsAreTraversable');
         final includeSemantics = D4.getNamedArgWithDefault<bool>(named, 'includeSemantics', true);
         final debugLabel = D4.getOptionalNamedArg<String?>(named, 'debugLabel');
-        return $flutter_162.Focus(key: key, child: child, focusNode: focusNode, parentNode: parentNode, autofocus: autofocus, onFocusChange: onFocusChangeRaw == null ? null : (bool p0) async { D4.callInterpreterCallback(visitor!, onFocusChangeRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onKeyEvent: onKeyEventRaw == null ? null : (($flutter_161.FocusNode p0, $flutter_104.KeyEvent p1) { return D4.extractBridgedArg<$flutter_161.KeyEventResult>(D4.callInterpreterCallback(visitor!, onKeyEventRaw, [p0, p1]), 'callback', visitor) as $flutter_161.KeyEventResult; }) as $flutter_161.KeyEventResult Function($flutter_161.FocusNode, $flutter_104.KeyEvent), onKey: onKeyRaw == null ? null : (($flutter_161.FocusNode p0, $flutter_113.RawKeyEvent p1) { return D4.extractBridgedArg<$flutter_161.KeyEventResult>(D4.callInterpreterCallback(visitor!, onKeyRaw, [p0, p1]), 'callback', visitor) as $flutter_161.KeyEventResult; }) as $flutter_161.KeyEventResult Function($flutter_161.FocusNode, $flutter_113.RawKeyEvent), canRequestFocus: canRequestFocus, skipTraversal: skipTraversal, descendantsAreFocusable: descendantsAreFocusable, descendantsAreTraversable: descendantsAreTraversable, includeSemantics: includeSemantics, debugLabel: debugLabel);
+        return $flutter_162.Focus(key: key, child: child, focusNode: focusNode, parentNode: parentNode, autofocus: autofocus, onFocusChange: onFocusChangeRaw == null ? null : (bool p0) async { D4.callInterpreterCallback(visitor!, onFocusChangeRaw, [p0]); await Future<void>.value(); }, onKeyEvent: onKeyEventRaw == null ? null : (($flutter_161.FocusNode p0, $flutter_104.KeyEvent p1) { return D4.extractBridgedArg<$flutter_161.KeyEventResult>(D4.callInterpreterCallback(visitor!, onKeyEventRaw, [p0, p1]), 'callback', visitor) as $flutter_161.KeyEventResult; }) as $flutter_161.KeyEventResult Function($flutter_161.FocusNode, $flutter_104.KeyEvent), onKey: onKeyRaw == null ? null : (($flutter_161.FocusNode p0, $flutter_113.RawKeyEvent p1) { return D4.extractBridgedArg<$flutter_161.KeyEventResult>(D4.callInterpreterCallback(visitor!, onKeyRaw, [p0, p1]), 'callback', visitor) as $flutter_161.KeyEventResult; }) as $flutter_161.KeyEventResult Function($flutter_161.FocusNode, $flutter_113.RawKeyEvent), canRequestFocus: canRequestFocus, skipTraversal: skipTraversal, descendantsAreFocusable: descendantsAreFocusable, descendantsAreTraversable: descendantsAreTraversable, includeSemantics: includeSemantics, debugLabel: debugLabel);
       },
       'withExternalFocusNode': (visitor, positional, named) {
         final key = D4.getOptionalNamedArg<$flutter_11.Key?>(named, 'key');
@@ -31812,20 +31812,20 @@ BridgedClass _createFocusBridge() {
         final parentNode = D4.getOptionalNamedArg<$flutter_161.FocusNode?>(named, 'parentNode');
         final onFocusChangeRaw = named['onFocusChange'];
         if (!named.containsKey('autofocus') && !named.containsKey('includeSemantics')) {
-          return $flutter_162.Focus.withExternalFocusNode(key: key, child: child, focusNode: focusNode, parentNode: parentNode, onFocusChange: onFocusChangeRaw == null ? null : (bool p0) async { D4.callInterpreterCallback(visitor!, onFocusChangeRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+          return $flutter_162.Focus.withExternalFocusNode(key: key, child: child, focusNode: focusNode, parentNode: parentNode, onFocusChange: onFocusChangeRaw == null ? null : (bool p0) async { D4.callInterpreterCallback(visitor!, onFocusChangeRaw, [p0]); await Future<void>.value(); });
         }
         if (named.containsKey('autofocus') && !named.containsKey('includeSemantics')) {
           final autofocus = D4.getRequiredNamedArg<bool>(named, 'autofocus', 'Focus');
-          return $flutter_162.Focus.withExternalFocusNode(key: key, child: child, focusNode: focusNode, parentNode: parentNode, onFocusChange: onFocusChangeRaw == null ? null : (bool p0) async { D4.callInterpreterCallback(visitor!, onFocusChangeRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, autofocus: autofocus);
+          return $flutter_162.Focus.withExternalFocusNode(key: key, child: child, focusNode: focusNode, parentNode: parentNode, onFocusChange: onFocusChangeRaw == null ? null : (bool p0) async { D4.callInterpreterCallback(visitor!, onFocusChangeRaw, [p0]); await Future<void>.value(); }, autofocus: autofocus);
         }
         if (!named.containsKey('autofocus') && named.containsKey('includeSemantics')) {
           final includeSemantics = D4.getRequiredNamedArg<bool>(named, 'includeSemantics', 'Focus');
-          return $flutter_162.Focus.withExternalFocusNode(key: key, child: child, focusNode: focusNode, parentNode: parentNode, onFocusChange: onFocusChangeRaw == null ? null : (bool p0) async { D4.callInterpreterCallback(visitor!, onFocusChangeRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, includeSemantics: includeSemantics);
+          return $flutter_162.Focus.withExternalFocusNode(key: key, child: child, focusNode: focusNode, parentNode: parentNode, onFocusChange: onFocusChangeRaw == null ? null : (bool p0) async { D4.callInterpreterCallback(visitor!, onFocusChangeRaw, [p0]); await Future<void>.value(); }, includeSemantics: includeSemantics);
         }
         if (named.containsKey('autofocus') && named.containsKey('includeSemantics')) {
           final autofocus = D4.getRequiredNamedArg<bool>(named, 'autofocus', 'Focus');
           final includeSemantics = D4.getRequiredNamedArg<bool>(named, 'includeSemantics', 'Focus');
-          return $flutter_162.Focus.withExternalFocusNode(key: key, child: child, focusNode: focusNode, parentNode: parentNode, onFocusChange: onFocusChangeRaw == null ? null : (bool p0) async { D4.callInterpreterCallback(visitor!, onFocusChangeRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, autofocus: autofocus, includeSemantics: includeSemantics);
+          return $flutter_162.Focus.withExternalFocusNode(key: key, child: child, focusNode: focusNode, parentNode: parentNode, onFocusChange: onFocusChangeRaw == null ? null : (bool p0) async { D4.callInterpreterCallback(visitor!, onFocusChangeRaw, [p0]); await Future<void>.value(); }, autofocus: autofocus, includeSemantics: includeSemantics);
         }
         throw StateError('Unreachable: all named parameter combinations should be covered');
       },
@@ -31991,7 +31991,7 @@ BridgedClass _createFocusScopeBridge() {
         final includeSemantics = D4.getNamedArgWithDefault<bool>(named, 'includeSemantics', true);
         final descendantsAreFocusable = D4.getOptionalNamedArg<bool?>(named, 'descendantsAreFocusable');
         final descendantsAreTraversable = D4.getOptionalNamedArg<bool?>(named, 'descendantsAreTraversable');
-        return $flutter_162.FocusScope(key: key, node: node, parentNode: parentNode, child: child, autofocus: autofocus, onFocusChange: onFocusChangeRaw == null ? null : (bool p0) async { D4.callInterpreterCallback(visitor!, onFocusChangeRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, canRequestFocus: canRequestFocus, skipTraversal: skipTraversal, onKeyEvent: onKeyEventRaw == null ? null : (($flutter_161.FocusNode p0, $flutter_104.KeyEvent p1) { return D4.extractBridgedArg<$flutter_161.KeyEventResult>(D4.callInterpreterCallback(visitor!, onKeyEventRaw, [p0, p1]), 'callback', visitor) as $flutter_161.KeyEventResult; }) as $flutter_161.KeyEventResult Function($flutter_161.FocusNode, $flutter_104.KeyEvent), onKey: onKeyRaw == null ? null : (($flutter_161.FocusNode p0, $flutter_113.RawKeyEvent p1) { return D4.extractBridgedArg<$flutter_161.KeyEventResult>(D4.callInterpreterCallback(visitor!, onKeyRaw, [p0, p1]), 'callback', visitor) as $flutter_161.KeyEventResult; }) as $flutter_161.KeyEventResult Function($flutter_161.FocusNode, $flutter_113.RawKeyEvent), debugLabel: debugLabel, includeSemantics: includeSemantics, descendantsAreFocusable: descendantsAreFocusable, descendantsAreTraversable: descendantsAreTraversable);
+        return $flutter_162.FocusScope(key: key, node: node, parentNode: parentNode, child: child, autofocus: autofocus, onFocusChange: onFocusChangeRaw == null ? null : (bool p0) async { D4.callInterpreterCallback(visitor!, onFocusChangeRaw, [p0]); await Future<void>.value(); }, canRequestFocus: canRequestFocus, skipTraversal: skipTraversal, onKeyEvent: onKeyEventRaw == null ? null : (($flutter_161.FocusNode p0, $flutter_104.KeyEvent p1) { return D4.extractBridgedArg<$flutter_161.KeyEventResult>(D4.callInterpreterCallback(visitor!, onKeyEventRaw, [p0, p1]), 'callback', visitor) as $flutter_161.KeyEventResult; }) as $flutter_161.KeyEventResult Function($flutter_161.FocusNode, $flutter_104.KeyEvent), onKey: onKeyRaw == null ? null : (($flutter_161.FocusNode p0, $flutter_113.RawKeyEvent p1) { return D4.extractBridgedArg<$flutter_161.KeyEventResult>(D4.callInterpreterCallback(visitor!, onKeyRaw, [p0, p1]), 'callback', visitor) as $flutter_161.KeyEventResult; }) as $flutter_161.KeyEventResult Function($flutter_161.FocusNode, $flutter_113.RawKeyEvent), debugLabel: debugLabel, includeSemantics: includeSemantics, descendantsAreFocusable: descendantsAreFocusable, descendantsAreTraversable: descendantsAreTraversable);
       },
       'withExternalFocusNode': (visitor, positional, named) {
         final key = D4.getOptionalNamedArg<$flutter_11.Key?>(named, 'key');
@@ -32000,20 +32000,20 @@ BridgedClass _createFocusScopeBridge() {
         final parentNode = D4.getOptionalNamedArg<$flutter_161.FocusNode?>(named, 'parentNode');
         final onFocusChangeRaw = named['onFocusChange'];
         if (!named.containsKey('autofocus') && !named.containsKey('includeSemantics')) {
-          return $flutter_162.FocusScope.withExternalFocusNode(key: key, child: child, focusScopeNode: focusScopeNode, parentNode: parentNode, onFocusChange: onFocusChangeRaw == null ? null : (bool p0) async { D4.callInterpreterCallback(visitor!, onFocusChangeRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+          return $flutter_162.FocusScope.withExternalFocusNode(key: key, child: child, focusScopeNode: focusScopeNode, parentNode: parentNode, onFocusChange: onFocusChangeRaw == null ? null : (bool p0) async { D4.callInterpreterCallback(visitor!, onFocusChangeRaw, [p0]); await Future<void>.value(); });
         }
         if (named.containsKey('autofocus') && !named.containsKey('includeSemantics')) {
           final autofocus = D4.getRequiredNamedArg<bool>(named, 'autofocus', 'FocusScope');
-          return $flutter_162.FocusScope.withExternalFocusNode(key: key, child: child, focusScopeNode: focusScopeNode, parentNode: parentNode, onFocusChange: onFocusChangeRaw == null ? null : (bool p0) async { D4.callInterpreterCallback(visitor!, onFocusChangeRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, autofocus: autofocus);
+          return $flutter_162.FocusScope.withExternalFocusNode(key: key, child: child, focusScopeNode: focusScopeNode, parentNode: parentNode, onFocusChange: onFocusChangeRaw == null ? null : (bool p0) async { D4.callInterpreterCallback(visitor!, onFocusChangeRaw, [p0]); await Future<void>.value(); }, autofocus: autofocus);
         }
         if (!named.containsKey('autofocus') && named.containsKey('includeSemantics')) {
           final includeSemantics = D4.getRequiredNamedArg<bool>(named, 'includeSemantics', 'FocusScope');
-          return $flutter_162.FocusScope.withExternalFocusNode(key: key, child: child, focusScopeNode: focusScopeNode, parentNode: parentNode, onFocusChange: onFocusChangeRaw == null ? null : (bool p0) async { D4.callInterpreterCallback(visitor!, onFocusChangeRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, includeSemantics: includeSemantics);
+          return $flutter_162.FocusScope.withExternalFocusNode(key: key, child: child, focusScopeNode: focusScopeNode, parentNode: parentNode, onFocusChange: onFocusChangeRaw == null ? null : (bool p0) async { D4.callInterpreterCallback(visitor!, onFocusChangeRaw, [p0]); await Future<void>.value(); }, includeSemantics: includeSemantics);
         }
         if (named.containsKey('autofocus') && named.containsKey('includeSemantics')) {
           final autofocus = D4.getRequiredNamedArg<bool>(named, 'autofocus', 'FocusScope');
           final includeSemantics = D4.getRequiredNamedArg<bool>(named, 'includeSemantics', 'FocusScope');
-          return $flutter_162.FocusScope.withExternalFocusNode(key: key, child: child, focusScopeNode: focusScopeNode, parentNode: parentNode, onFocusChange: onFocusChangeRaw == null ? null : (bool p0) async { D4.callInterpreterCallback(visitor!, onFocusChangeRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, autofocus: autofocus, includeSemantics: includeSemantics);
+          return $flutter_162.FocusScope.withExternalFocusNode(key: key, child: child, focusScopeNode: focusScopeNode, parentNode: parentNode, onFocusChange: onFocusChangeRaw == null ? null : (bool p0) async { D4.callInterpreterCallback(visitor!, onFocusChangeRaw, [p0]); await Future<void>.value(); }, autofocus: autofocus, includeSemantics: includeSemantics);
         }
         throw StateError('Unreachable: all named parameter combinations should be covered');
       },
@@ -32396,7 +32396,7 @@ BridgedClass _createWidgetOrderTraversalPolicyBridge() {
     constructors: {
       '': (visitor, positional, named) {
         final requestFocusCallbackRaw = named['requestFocusCallback'];
-        return $flutter_163.WidgetOrderTraversalPolicy(requestFocusCallback: requestFocusCallbackRaw == null ? null : ($flutter_161.FocusNode p0, {double? alignment, $flutter_232.ScrollPositionAlignmentPolicy? alignmentPolicy, $flutter_5.Curve? curve, Duration? duration}) async { D4.callInterpreterCallback(visitor!, requestFocusCallbackRaw, [p0], {'alignment': alignment, 'alignmentPolicy': alignmentPolicy, 'curve': curve, 'duration': duration}); await Future.delayed(const Duration(milliseconds: 1)); });
+        return $flutter_163.WidgetOrderTraversalPolicy(requestFocusCallback: requestFocusCallbackRaw == null ? null : ($flutter_161.FocusNode p0, {double? alignment, $flutter_232.ScrollPositionAlignmentPolicy? alignmentPolicy, $flutter_5.Curve? curve, Duration? duration}) async { D4.callInterpreterCallback(visitor!, requestFocusCallbackRaw, [p0], {'alignment': alignment, 'alignmentPolicy': alignmentPolicy, 'curve': curve, 'duration': duration}); await Future<void>.value(); });
       },
     },
     getters: {
@@ -32527,7 +32527,7 @@ BridgedClass _createReadingOrderTraversalPolicyBridge() {
     constructors: {
       '': (visitor, positional, named) {
         final requestFocusCallbackRaw = named['requestFocusCallback'];
-        return $flutter_163.ReadingOrderTraversalPolicy(requestFocusCallback: requestFocusCallbackRaw == null ? null : ($flutter_161.FocusNode p0, {double? alignment, $flutter_232.ScrollPositionAlignmentPolicy? alignmentPolicy, $flutter_5.Curve? curve, Duration? duration}) async { D4.callInterpreterCallback(visitor!, requestFocusCallbackRaw, [p0], {'alignment': alignment, 'alignmentPolicy': alignmentPolicy, 'curve': curve, 'duration': duration}); await Future.delayed(const Duration(milliseconds: 1)); });
+        return $flutter_163.ReadingOrderTraversalPolicy(requestFocusCallback: requestFocusCallbackRaw == null ? null : ($flutter_161.FocusNode p0, {double? alignment, $flutter_232.ScrollPositionAlignmentPolicy? alignmentPolicy, $flutter_5.Curve? curve, Duration? duration}) async { D4.callInterpreterCallback(visitor!, requestFocusCallbackRaw, [p0], {'alignment': alignment, 'alignmentPolicy': alignmentPolicy, 'curve': curve, 'duration': duration}); await Future<void>.value(); });
       },
     },
     getters: {
@@ -32892,7 +32892,7 @@ BridgedClass _createOrderedTraversalPolicyBridge() {
       '': (visitor, positional, named) {
         final secondary = D4.getOptionalNamedArg<$flutter_163.FocusTraversalPolicy?>(named, 'secondary');
         final requestFocusCallbackRaw = named['requestFocusCallback'];
-        return $flutter_163.OrderedTraversalPolicy(secondary: secondary, requestFocusCallback: requestFocusCallbackRaw == null ? null : ($flutter_161.FocusNode p0, {double? alignment, $flutter_232.ScrollPositionAlignmentPolicy? alignmentPolicy, $flutter_5.Curve? curve, Duration? duration}) async { D4.callInterpreterCallback(visitor!, requestFocusCallbackRaw, [p0], {'alignment': alignment, 'alignmentPolicy': alignmentPolicy, 'curve': curve, 'duration': duration}); await Future.delayed(const Duration(milliseconds: 1)); });
+        return $flutter_163.OrderedTraversalPolicy(secondary: secondary, requestFocusCallback: requestFocusCallbackRaw == null ? null : ($flutter_161.FocusNode p0, {double? alignment, $flutter_232.ScrollPositionAlignmentPolicy? alignmentPolicy, $flutter_5.Curve? curve, Duration? duration}) async { D4.callInterpreterCallback(visitor!, requestFocusCallbackRaw, [p0], {'alignment': alignment, 'alignmentPolicy': alignmentPolicy, 'curve': curve, 'duration': duration}); await Future<void>.value(); });
       },
     },
     getters: {
@@ -33153,7 +33153,7 @@ BridgedClass _createFocusTraversalGroupBridge() {
         final onFocusNodeCreatedRaw = named['onFocusNodeCreated'];
         final parentNode = D4.getOptionalNamedArg<$flutter_161.FocusNode?>(named, 'parentNode');
         final child = D4.getRequiredNamedArg<$flutter_165.Widget>(named, 'child', 'FocusTraversalGroup');
-        return $flutter_163.FocusTraversalGroup(key: key, policy: policy, descendantsAreFocusable: descendantsAreFocusable, descendantsAreTraversable: descendantsAreTraversable, onFocusNodeCreated: onFocusNodeCreatedRaw == null ? null : ($flutter_161.FocusNode p0) async { D4.callInterpreterCallback(visitor!, onFocusNodeCreatedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, parentNode: parentNode, child: child);
+        return $flutter_163.FocusTraversalGroup(key: key, policy: policy, descendantsAreFocusable: descendantsAreFocusable, descendantsAreTraversable: descendantsAreTraversable, onFocusNodeCreated: onFocusNodeCreatedRaw == null ? null : ($flutter_161.FocusNode p0) async { D4.callInterpreterCallback(visitor!, onFocusNodeCreatedRaw, [p0]); await Future<void>.value(); }, parentNode: parentNode, child: child);
       },
     },
     getters: {
@@ -33287,7 +33287,7 @@ BridgedClass _createRequestFocusIntentBridge() {
         D4.requireMinArgs(positional, 1, 'RequestFocusIntent');
         final focusNode = D4.getRequiredArg<$flutter_161.FocusNode>(positional, 0, 'focusNode', 'RequestFocusIntent');
         final requestFocusCallbackRaw = named['requestFocusCallback'];
-        return $flutter_163.RequestFocusIntent(focusNode, requestFocusCallback: requestFocusCallbackRaw == null ? null : ($flutter_161.FocusNode p0, {double? alignment, $flutter_232.ScrollPositionAlignmentPolicy? alignmentPolicy, $flutter_5.Curve? curve, Duration? duration}) async { D4.callInterpreterCallback(visitor!, requestFocusCallbackRaw, [p0], {'alignment': alignment, 'alignmentPolicy': alignmentPolicy, 'curve': curve, 'duration': duration}); await Future.delayed(const Duration(milliseconds: 1)); });
+        return $flutter_163.RequestFocusIntent(focusNode, requestFocusCallback: requestFocusCallbackRaw == null ? null : ($flutter_161.FocusNode p0, {double? alignment, $flutter_232.ScrollPositionAlignmentPolicy? alignmentPolicy, $flutter_5.Curve? curve, Duration? duration}) async { D4.callInterpreterCallback(visitor!, requestFocusCallbackRaw, [p0], {'alignment': alignment, 'alignmentPolicy': alignmentPolicy, 'curve': curve, 'duration': duration}); await Future<void>.value(); });
       },
     },
     getters: {
@@ -33388,7 +33388,7 @@ BridgedClass _createRequestFocusActionBridge() {
           throw ArgumentError('addActionListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.addActionListener(($flutter_122.Action<$flutter_122.Intent> p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.addActionListener(($flutter_122.Action<$flutter_122.Intent> p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future<void>.value(); });
         return null;
       },
       'removeActionListener': (visitor, target, positional, named, typeArgs) {
@@ -33398,7 +33398,7 @@ BridgedClass _createRequestFocusActionBridge() {
           throw ArgumentError('removeActionListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.removeActionListener(($flutter_122.Action<$flutter_122.Intent> p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.removeActionListener(($flutter_122.Action<$flutter_122.Intent> p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future<void>.value(); });
         return null;
       },
       'notifyActionListeners': (visitor, target, positional, named, typeArgs) {
@@ -33557,7 +33557,7 @@ BridgedClass _createNextFocusActionBridge() {
           throw ArgumentError('addActionListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.addActionListener(($flutter_122.Action<$flutter_122.Intent> p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.addActionListener(($flutter_122.Action<$flutter_122.Intent> p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future<void>.value(); });
         return null;
       },
       'removeActionListener': (visitor, target, positional, named, typeArgs) {
@@ -33567,7 +33567,7 @@ BridgedClass _createNextFocusActionBridge() {
           throw ArgumentError('removeActionListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.removeActionListener(($flutter_122.Action<$flutter_122.Intent> p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.removeActionListener(($flutter_122.Action<$flutter_122.Intent> p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future<void>.value(); });
         return null;
       },
       'notifyActionListeners': (visitor, target, positional, named, typeArgs) {
@@ -33726,7 +33726,7 @@ BridgedClass _createPreviousFocusActionBridge() {
           throw ArgumentError('addActionListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.addActionListener(($flutter_122.Action<$flutter_122.Intent> p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.addActionListener(($flutter_122.Action<$flutter_122.Intent> p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future<void>.value(); });
         return null;
       },
       'removeActionListener': (visitor, target, positional, named, typeArgs) {
@@ -33736,7 +33736,7 @@ BridgedClass _createPreviousFocusActionBridge() {
           throw ArgumentError('removeActionListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.removeActionListener(($flutter_122.Action<$flutter_122.Intent> p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.removeActionListener(($flutter_122.Action<$flutter_122.Intent> p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future<void>.value(); });
         return null;
       },
       'notifyActionListeners': (visitor, target, positional, named, typeArgs) {
@@ -33910,7 +33910,7 @@ BridgedClass _createDirectionalFocusActionBridge() {
           throw ArgumentError('addActionListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.addActionListener(($flutter_122.Action<$flutter_122.Intent> p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.addActionListener(($flutter_122.Action<$flutter_122.Intent> p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future<void>.value(); });
         return null;
       },
       'removeActionListener': (visitor, target, positional, named, typeArgs) {
@@ -33920,7 +33920,7 @@ BridgedClass _createDirectionalFocusActionBridge() {
           throw ArgumentError('removeActionListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.removeActionListener(($flutter_122.Action<$flutter_122.Intent> p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.removeActionListener(($flutter_122.Action<$flutter_122.Intent> p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future<void>.value(); });
         return null;
       },
       'notifyActionListeners': (visitor, target, positional, named, typeArgs) {
@@ -34228,7 +34228,7 @@ BridgedClass _createFormBridge() {
         final onWillPopRaw = named['onWillPop'];
         final onChangedRaw = named['onChanged'];
         final autovalidateMode = D4.getOptionalNamedArg<$flutter_164.AutovalidateMode?>(named, 'autovalidateMode');
-        return $flutter_164.Form(key: key, child: child, canPop: canPop, onPopInvoked: onPopInvokedRaw == null ? null : (bool p0) async { D4.callInterpreterCallback(visitor!, onPopInvokedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onPopInvokedWithResult: onPopInvokedWithResultRaw == null ? null : (bool p0, Object? p1) async { D4.callInterpreterCallback(visitor!, onPopInvokedWithResultRaw, [p0, p1]); await Future.delayed(const Duration(milliseconds: 1)); }, onWillPop: onWillPopRaw == null ? null : (() { return Future.value(D4.callInterpreterCallback(visitor!, onWillPopRaw, [])).then((v) => v as bool); }) as Future<bool> Function(), onChanged: onChangedRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onChangedRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, autovalidateMode: autovalidateMode);
+        return $flutter_164.Form(key: key, child: child, canPop: canPop, onPopInvoked: onPopInvokedRaw == null ? null : (bool p0) async { D4.callInterpreterCallback(visitor!, onPopInvokedRaw, [p0]); await Future<void>.value(); }, onPopInvokedWithResult: onPopInvokedWithResultRaw == null ? null : (bool p0, Object? p1) async { D4.callInterpreterCallback(visitor!, onPopInvokedWithResultRaw, [p0, p1]); await Future<void>.value(); }, onWillPop: onWillPopRaw == null ? null : (() { return Future.value(D4.callInterpreterCallback(visitor!, onWillPopRaw, [])).then((v) => v as bool); }) as Future<bool> Function(), onChanged: onChangedRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onChangedRaw, []); await Future<void>.value(); }, autovalidateMode: autovalidateMode);
       },
     },
     getters: {
@@ -34389,7 +34389,7 @@ BridgedClass _createFormStateBridge() {
           throw ArgumentError('setState: Missing required argument "fn" at position 0');
         }
         final fnRaw = positional[0];
-        t.setState(() async { D4.callInterpreterCallback(visitor!, fnRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.setState(() async { D4.callInterpreterCallback(visitor!, fnRaw, []); await Future<void>.value(); });
         return null;
       },
       'deactivate': (visitor, target, positional, named, typeArgs) {
@@ -34522,7 +34522,7 @@ BridgedClass _createFormFieldBridge() {
         final enabled = D4.getNamedArgWithDefault<bool>(named, 'enabled', true);
         final autovalidateMode = D4.getOptionalNamedArg<$flutter_164.AutovalidateMode?>(named, 'autovalidateMode');
         final restorationId = D4.getOptionalNamedArg<String?>(named, 'restorationId');
-        return $flutter_164.FormField(key: key, builder: (($flutter_164.FormFieldState<dynamic> p0) { return D4.extractBridgedArg<$flutter_165.Widget>(D4.callInterpreterCallback(visitor!, builderRaw, [p0]), 'callback', visitor) as $flutter_165.Widget; }) as $flutter_165.Widget Function($flutter_164.FormFieldState<dynamic>), onSaved: onSavedRaw == null ? null : (dynamic p0) async { D4.callInterpreterCallback(visitor!, onSavedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onReset: onResetRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onResetRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, forceErrorText: forceErrorText, validator: validatorRaw == null ? null : ((dynamic p0) { return D4.callInterpreterCallback(visitor!, validatorRaw, [p0]) as String?; }) as String? Function(dynamic), errorBuilder: errorBuilderRaw == null ? null : (($flutter_165.BuildContext p0, String p1) { return D4.extractBridgedArg<$flutter_165.Widget>(D4.callInterpreterCallback(visitor!, errorBuilderRaw, [p0, p1]), 'callback', visitor) as $flutter_165.Widget; }) as $flutter_165.Widget Function($flutter_165.BuildContext, String), initialValue: initialValue, enabled: enabled, autovalidateMode: autovalidateMode, restorationId: restorationId);
+        return $flutter_164.FormField(key: key, builder: (($flutter_164.FormFieldState<dynamic> p0) { return D4.extractBridgedArg<$flutter_165.Widget>(D4.callInterpreterCallback(visitor!, builderRaw, [p0]), 'callback', visitor) as $flutter_165.Widget; }) as $flutter_165.Widget Function($flutter_164.FormFieldState<dynamic>), onSaved: onSavedRaw == null ? null : (dynamic p0) async { D4.callInterpreterCallback(visitor!, onSavedRaw, [p0]); await Future<void>.value(); }, onReset: onResetRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onResetRaw, []); await Future<void>.value(); }, forceErrorText: forceErrorText, validator: validatorRaw == null ? null : ((dynamic p0) { return D4.callInterpreterCallback(visitor!, validatorRaw, [p0]) as String?; }) as String? Function(dynamic), errorBuilder: errorBuilderRaw == null ? null : (($flutter_165.BuildContext p0, String p1) { return D4.extractBridgedArg<$flutter_165.Widget>(D4.callInterpreterCallback(visitor!, errorBuilderRaw, [p0, p1]), 'callback', visitor) as $flutter_165.Widget; }) as $flutter_165.Widget Function($flutter_165.BuildContext, String), initialValue: initialValue, enabled: enabled, autovalidateMode: autovalidateMode, restorationId: restorationId);
       },
     },
     getters: {
@@ -34682,7 +34682,7 @@ BridgedClass _createFormFieldStateBridge() {
           throw ArgumentError('setState: Missing required argument "fn" at position 0');
         }
         final fnRaw = positional[0];
-        t.setState(() async { D4.callInterpreterCallback(visitor!, fnRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.setState(() async { D4.callInterpreterCallback(visitor!, fnRaw, []); await Future<void>.value(); });
         return null;
       },
       'deactivate': (visitor, target, positional, named, typeArgs) {
@@ -36266,7 +36266,7 @@ BridgedClass _createBuildContextBridge() {
           throw ArgumentError('visitChildElements: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildElements(($flutter_165.Element p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.visitChildElements(($flutter_165.Element p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
         return null;
       },
       'dispatchNotification': (visitor, target, positional, named, typeArgs) {
@@ -36342,7 +36342,7 @@ BridgedClass _createBuildScopeBridge() {
     constructors: {
       '': (visitor, positional, named) {
         final scheduleRebuildRaw = named['scheduleRebuild'];
-        return $flutter_165.BuildScope(scheduleRebuild: scheduleRebuildRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, scheduleRebuildRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        return $flutter_165.BuildScope(scheduleRebuild: scheduleRebuildRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, scheduleRebuildRaw, []); await Future<void>.value(); });
       },
     },
     getters: {
@@ -36370,7 +36370,7 @@ BridgedClass _createBuildOwnerBridge() {
       '': (visitor, positional, named) {
         final onBuildScheduledRaw = named['onBuildScheduled'];
         final focusManager = D4.getOptionalNamedArg<$flutter_161.FocusManager?>(named, 'focusManager');
-        return $flutter_165.BuildOwner(onBuildScheduled: onBuildScheduledRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onBuildScheduledRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, focusManager: focusManager);
+        return $flutter_165.BuildOwner(onBuildScheduled: onBuildScheduledRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onBuildScheduledRaw, []); await Future<void>.value(); }, focusManager: focusManager);
       },
     },
     getters: {
@@ -36382,7 +36382,7 @@ BridgedClass _createBuildOwnerBridge() {
     setters: {
       'onBuildScheduled': (visitor, target, value) {
         final onBuildScheduledRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onBuildScheduled');
-        D4.validateTarget<$flutter_165.BuildOwner>(target, 'BuildOwner').onBuildScheduled = onBuildScheduledRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onBuildScheduledRaw, []); await Future.delayed(const Duration(milliseconds: 1)); };
+        D4.validateTarget<$flutter_165.BuildOwner>(target, 'BuildOwner').onBuildScheduled = onBuildScheduledRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onBuildScheduledRaw, []); await Future<void>.value(); };
       },
       'focusManager': (visitor, target, value) => 
         D4.validateTarget<$flutter_165.BuildOwner>(target, 'BuildOwner').focusManager = D4.extractBridgedArg<$flutter_161.FocusManager>(value, 'focusManager'),
@@ -36402,7 +36402,7 @@ BridgedClass _createBuildOwnerBridge() {
           throw ArgumentError('lockState: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        t.lockState(() async { D4.callInterpreterCallback(visitor!, callbackRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.lockState(() async { D4.callInterpreterCallback(visitor!, callbackRaw, []); await Future<void>.value(); });
         return null;
       },
       'buildScope': (visitor, target, positional, named, typeArgs) {
@@ -36410,7 +36410,7 @@ BridgedClass _createBuildOwnerBridge() {
         D4.requireMinArgs(positional, 1, 'buildScope');
         final context = D4.getRequiredArg<$flutter_165.Element>(positional, 0, 'context', 'buildScope');
         final callbackRaw = positional.length > 1 ? positional[1] : null;
-        t.buildScope(context, callbackRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, callbackRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.buildScope(context, callbackRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, callbackRaw, []); await Future<void>.value(); });
         return null;
       },
       'finalizeTree': (visitor, target, positional, named, typeArgs) {
@@ -36515,7 +36515,7 @@ BridgedClass _createElementBridge() {
           throw ArgumentError('visitChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_165.Element p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.visitChildren(($flutter_165.Element p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
         return null;
       },
       'debugVisitOnstageChildren': (visitor, target, positional, named, typeArgs) {
@@ -36525,7 +36525,7 @@ BridgedClass _createElementBridge() {
           throw ArgumentError('debugVisitOnstageChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.debugVisitOnstageChildren(($flutter_165.Element p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.debugVisitOnstageChildren(($flutter_165.Element p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
         return null;
       },
       'visitChildElements': (visitor, target, positional, named, typeArgs) {
@@ -36535,7 +36535,7 @@ BridgedClass _createElementBridge() {
           throw ArgumentError('visitChildElements: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildElements(($flutter_165.Element p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.visitChildElements(($flutter_165.Element p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
         return null;
       },
       'updateChild': (visitor, target, positional, named, typeArgs) {
@@ -37088,7 +37088,7 @@ BridgedClass _createComponentElementBridge() {
           throw ArgumentError('visitChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_165.Element p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.visitChildren(($flutter_165.Element p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
         return null;
       },
       'debugVisitOnstageChildren': (visitor, target, positional, named, typeArgs) {
@@ -37098,7 +37098,7 @@ BridgedClass _createComponentElementBridge() {
           throw ArgumentError('debugVisitOnstageChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.debugVisitOnstageChildren(($flutter_165.Element p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.debugVisitOnstageChildren(($flutter_165.Element p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
         return null;
       },
       'visitChildElements': (visitor, target, positional, named, typeArgs) {
@@ -37108,7 +37108,7 @@ BridgedClass _createComponentElementBridge() {
           throw ArgumentError('visitChildElements: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildElements(($flutter_165.Element p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.visitChildElements(($flutter_165.Element p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
         return null;
       },
       'updateChild': (visitor, target, positional, named, typeArgs) {
@@ -37515,7 +37515,7 @@ BridgedClass _createStatelessElementBridge() {
           throw ArgumentError('visitChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_165.Element p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.visitChildren(($flutter_165.Element p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
         return null;
       },
       'debugVisitOnstageChildren': (visitor, target, positional, named, typeArgs) {
@@ -37525,7 +37525,7 @@ BridgedClass _createStatelessElementBridge() {
           throw ArgumentError('debugVisitOnstageChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.debugVisitOnstageChildren(($flutter_165.Element p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.debugVisitOnstageChildren(($flutter_165.Element p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
         return null;
       },
       'visitChildElements': (visitor, target, positional, named, typeArgs) {
@@ -37535,7 +37535,7 @@ BridgedClass _createStatelessElementBridge() {
           throw ArgumentError('visitChildElements: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildElements(($flutter_165.Element p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.visitChildElements(($flutter_165.Element p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
         return null;
       },
       'updateChild': (visitor, target, positional, named, typeArgs) {
@@ -37946,7 +37946,7 @@ BridgedClass _createStatefulElementBridge() {
           throw ArgumentError('visitChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_165.Element p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.visitChildren(($flutter_165.Element p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
         return null;
       },
       'debugVisitOnstageChildren': (visitor, target, positional, named, typeArgs) {
@@ -37956,7 +37956,7 @@ BridgedClass _createStatefulElementBridge() {
           throw ArgumentError('debugVisitOnstageChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.debugVisitOnstageChildren(($flutter_165.Element p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.debugVisitOnstageChildren(($flutter_165.Element p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
         return null;
       },
       'visitChildElements': (visitor, target, positional, named, typeArgs) {
@@ -37966,7 +37966,7 @@ BridgedClass _createStatefulElementBridge() {
           throw ArgumentError('visitChildElements: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildElements(($flutter_165.Element p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.visitChildElements(($flutter_165.Element p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
         return null;
       },
       'updateChild': (visitor, target, positional, named, typeArgs) {
@@ -38385,7 +38385,7 @@ BridgedClass _createProxyElementBridge() {
           throw ArgumentError('visitChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_165.Element p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.visitChildren(($flutter_165.Element p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
         return null;
       },
       'debugVisitOnstageChildren': (visitor, target, positional, named, typeArgs) {
@@ -38395,7 +38395,7 @@ BridgedClass _createProxyElementBridge() {
           throw ArgumentError('debugVisitOnstageChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.debugVisitOnstageChildren(($flutter_165.Element p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.debugVisitOnstageChildren(($flutter_165.Element p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
         return null;
       },
       'visitChildElements': (visitor, target, positional, named, typeArgs) {
@@ -38405,7 +38405,7 @@ BridgedClass _createProxyElementBridge() {
           throw ArgumentError('visitChildElements: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildElements(($flutter_165.Element p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.visitChildElements(($flutter_165.Element p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
         return null;
       },
       'updateChild': (visitor, target, positional, named, typeArgs) {
@@ -38829,7 +38829,7 @@ BridgedClass _createParentDataElementBridge() {
           throw ArgumentError('visitChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_165.Element p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.visitChildren(($flutter_165.Element p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
         return null;
       },
       'debugVisitOnstageChildren': (visitor, target, positional, named, typeArgs) {
@@ -38839,7 +38839,7 @@ BridgedClass _createParentDataElementBridge() {
           throw ArgumentError('debugVisitOnstageChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.debugVisitOnstageChildren(($flutter_165.Element p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.debugVisitOnstageChildren(($flutter_165.Element p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
         return null;
       },
       'visitChildElements': (visitor, target, positional, named, typeArgs) {
@@ -38849,7 +38849,7 @@ BridgedClass _createParentDataElementBridge() {
           throw ArgumentError('visitChildElements: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildElements(($flutter_165.Element p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.visitChildElements(($flutter_165.Element p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
         return null;
       },
       'updateChild': (visitor, target, positional, named, typeArgs) {
@@ -39284,7 +39284,7 @@ BridgedClass _createInheritedElementBridge() {
           throw ArgumentError('visitChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_165.Element p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.visitChildren(($flutter_165.Element p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
         return null;
       },
       'debugVisitOnstageChildren': (visitor, target, positional, named, typeArgs) {
@@ -39294,7 +39294,7 @@ BridgedClass _createInheritedElementBridge() {
           throw ArgumentError('debugVisitOnstageChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.debugVisitOnstageChildren(($flutter_165.Element p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.debugVisitOnstageChildren(($flutter_165.Element p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
         return null;
       },
       'visitChildElements': (visitor, target, positional, named, typeArgs) {
@@ -39304,7 +39304,7 @@ BridgedClass _createInheritedElementBridge() {
           throw ArgumentError('visitChildElements: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildElements(($flutter_165.Element p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.visitChildElements(($flutter_165.Element p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
         return null;
       },
       'updateChild': (visitor, target, positional, named, typeArgs) {
@@ -39768,7 +39768,7 @@ BridgedClass _createRenderObjectElementBridge() {
           throw ArgumentError('visitChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_165.Element p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.visitChildren(($flutter_165.Element p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
         return null;
       },
       'debugVisitOnstageChildren': (visitor, target, positional, named, typeArgs) {
@@ -39778,7 +39778,7 @@ BridgedClass _createRenderObjectElementBridge() {
           throw ArgumentError('debugVisitOnstageChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.debugVisitOnstageChildren(($flutter_165.Element p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.debugVisitOnstageChildren(($flutter_165.Element p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
         return null;
       },
       'visitChildElements': (visitor, target, positional, named, typeArgs) {
@@ -39788,7 +39788,7 @@ BridgedClass _createRenderObjectElementBridge() {
           throw ArgumentError('visitChildElements: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildElements(($flutter_165.Element p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.visitChildElements(($flutter_165.Element p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
         return null;
       },
       'updateChild': (visitor, target, positional, named, typeArgs) {
@@ -40218,7 +40218,7 @@ BridgedClass _createLeafRenderObjectElementBridge() {
           throw ArgumentError('visitChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_165.Element p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.visitChildren(($flutter_165.Element p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
         return null;
       },
       'debugVisitOnstageChildren': (visitor, target, positional, named, typeArgs) {
@@ -40228,7 +40228,7 @@ BridgedClass _createLeafRenderObjectElementBridge() {
           throw ArgumentError('debugVisitOnstageChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.debugVisitOnstageChildren(($flutter_165.Element p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.debugVisitOnstageChildren(($flutter_165.Element p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
         return null;
       },
       'visitChildElements': (visitor, target, positional, named, typeArgs) {
@@ -40238,7 +40238,7 @@ BridgedClass _createLeafRenderObjectElementBridge() {
           throw ArgumentError('visitChildElements: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildElements(($flutter_165.Element p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.visitChildElements(($flutter_165.Element p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
         return null;
       },
       'updateChild': (visitor, target, positional, named, typeArgs) {
@@ -40671,7 +40671,7 @@ BridgedClass _createSingleChildRenderObjectElementBridge() {
           throw ArgumentError('visitChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_165.Element p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.visitChildren(($flutter_165.Element p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
         return null;
       },
       'debugVisitOnstageChildren': (visitor, target, positional, named, typeArgs) {
@@ -40681,7 +40681,7 @@ BridgedClass _createSingleChildRenderObjectElementBridge() {
           throw ArgumentError('debugVisitOnstageChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.debugVisitOnstageChildren(($flutter_165.Element p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.debugVisitOnstageChildren(($flutter_165.Element p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
         return null;
       },
       'visitChildElements': (visitor, target, positional, named, typeArgs) {
@@ -40691,7 +40691,7 @@ BridgedClass _createSingleChildRenderObjectElementBridge() {
           throw ArgumentError('visitChildElements: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildElements(($flutter_165.Element p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.visitChildElements(($flutter_165.Element p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
         return null;
       },
       'updateChild': (visitor, target, positional, named, typeArgs) {
@@ -41125,7 +41125,7 @@ BridgedClass _createMultiChildRenderObjectElementBridge() {
           throw ArgumentError('visitChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_165.Element p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.visitChildren(($flutter_165.Element p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
         return null;
       },
       'debugVisitOnstageChildren': (visitor, target, positional, named, typeArgs) {
@@ -41135,7 +41135,7 @@ BridgedClass _createMultiChildRenderObjectElementBridge() {
           throw ArgumentError('debugVisitOnstageChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.debugVisitOnstageChildren(($flutter_165.Element p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.debugVisitOnstageChildren(($flutter_165.Element p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
         return null;
       },
       'visitChildElements': (visitor, target, positional, named, typeArgs) {
@@ -41145,7 +41145,7 @@ BridgedClass _createMultiChildRenderObjectElementBridge() {
           throw ArgumentError('visitChildElements: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildElements(($flutter_165.Element p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.visitChildElements(($flutter_165.Element p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
         return null;
       },
       'updateChild': (visitor, target, positional, named, typeArgs) {
@@ -41575,7 +41575,7 @@ BridgedClass _createRenderTreeRootElementBridge() {
           throw ArgumentError('visitChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_165.Element p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.visitChildren(($flutter_165.Element p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
         return null;
       },
       'debugVisitOnstageChildren': (visitor, target, positional, named, typeArgs) {
@@ -41585,7 +41585,7 @@ BridgedClass _createRenderTreeRootElementBridge() {
           throw ArgumentError('debugVisitOnstageChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.debugVisitOnstageChildren(($flutter_165.Element p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.debugVisitOnstageChildren(($flutter_165.Element p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
         return null;
       },
       'visitChildElements': (visitor, target, positional, named, typeArgs) {
@@ -41595,7 +41595,7 @@ BridgedClass _createRenderTreeRootElementBridge() {
           throw ArgumentError('visitChildElements: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildElements(($flutter_165.Element p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.visitChildElements(($flutter_165.Element p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
         return null;
       },
       'updateChild': (visitor, target, positional, named, typeArgs) {
@@ -42101,7 +42101,7 @@ BridgedClass _createNotifiableElementMixinBridge() {
           throw ArgumentError('visitChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_165.Element p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.visitChildren(($flutter_165.Element p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
         return null;
       },
       'debugVisitOnstageChildren': (visitor, target, positional, named, typeArgs) {
@@ -42111,7 +42111,7 @@ BridgedClass _createNotifiableElementMixinBridge() {
           throw ArgumentError('debugVisitOnstageChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.debugVisitOnstageChildren(($flutter_165.Element p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.debugVisitOnstageChildren(($flutter_165.Element p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
         return null;
       },
       'visitChildElements': (visitor, target, positional, named, typeArgs) {
@@ -42121,7 +42121,7 @@ BridgedClass _createNotifiableElementMixinBridge() {
           throw ArgumentError('visitChildElements: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildElements(($flutter_165.Element p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.visitChildElements(($flutter_165.Element p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
         return null;
       },
       'updateChild': (visitor, target, positional, named, typeArgs) {
@@ -42527,7 +42527,7 @@ BridgedClass _createRootElementMixinBridge() {
           throw ArgumentError('visitChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_165.Element p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.visitChildren(($flutter_165.Element p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
         return null;
       },
       'debugVisitOnstageChildren': (visitor, target, positional, named, typeArgs) {
@@ -42537,7 +42537,7 @@ BridgedClass _createRootElementMixinBridge() {
           throw ArgumentError('debugVisitOnstageChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.debugVisitOnstageChildren(($flutter_165.Element p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.debugVisitOnstageChildren(($flutter_165.Element p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
         return null;
       },
       'visitChildElements': (visitor, target, positional, named, typeArgs) {
@@ -42547,7 +42547,7 @@ BridgedClass _createRootElementMixinBridge() {
           throw ArgumentError('visitChildElements: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildElements(($flutter_165.Element p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.visitChildElements(($flutter_165.Element p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
         return null;
       },
       'updateChild': (visitor, target, positional, named, typeArgs) {
@@ -42940,7 +42940,7 @@ BridgedClass _createGestureRecognizerFactoryWithHandlersBridge() {
           throw ArgumentError('GestureRecognizerFactoryWithHandlers: Missing required argument "_initializer" at position 1');
         }
         final initializerRaw = positional[1];
-        return $flutter_166.GestureRecognizerFactoryWithHandlers((() { return D4.extractBridgedArg<$flutter_26.GestureRecognizer>(D4.callInterpreterCallback(visitor!, constructorRaw, []), 'callback', visitor) as $flutter_26.GestureRecognizer; }) as $flutter_26.GestureRecognizer Function(), ($flutter_26.GestureRecognizer p0) async { D4.callInterpreterCallback(visitor!, initializerRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        return $flutter_166.GestureRecognizerFactoryWithHandlers((() { return D4.extractBridgedArg<$flutter_26.GestureRecognizer>(D4.callInterpreterCallback(visitor!, constructorRaw, []), 'callback', visitor) as $flutter_26.GestureRecognizer; }) as $flutter_26.GestureRecognizer Function(), ($flutter_26.GestureRecognizer p0) async { D4.callInterpreterCallback(visitor!, initializerRaw, [p0]); await Future<void>.value(); });
       },
     },
     methods: {
@@ -43044,11 +43044,11 @@ BridgedClass _createGestureDetectorBridge() {
         final trackpadScrollCausesScale = D4.getNamedArgWithDefault<bool>(named, 'trackpadScrollCausesScale', false);
         final supportedDevices = D4.coerceSetOrNull<PointerDeviceKind>(named['supportedDevices'], 'supportedDevices');
         if (!named.containsKey('trackpadScrollToScaleFactor')) {
-          return $flutter_166.GestureDetector(key: key, child: child, onTapDown: onTapDownRaw == null ? null : ($flutter_28.TapDownDetails p0) async { D4.callInterpreterCallback(visitor!, onTapDownRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTapUp: onTapUpRaw == null ? null : ($flutter_28.TapUpDetails p0) async { D4.callInterpreterCallback(visitor!, onTapUpRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTap: onTapRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onTapRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onTapMove: onTapMoveRaw == null ? null : ($flutter_28.TapMoveDetails p0) async { D4.callInterpreterCallback(visitor!, onTapMoveRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTapCancel: onTapCancelRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onTapCancelRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onSecondaryTap: onSecondaryTapRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onSecondaryTapRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onSecondaryTapDown: onSecondaryTapDownRaw == null ? null : ($flutter_28.TapDownDetails p0) async { D4.callInterpreterCallback(visitor!, onSecondaryTapDownRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onSecondaryTapUp: onSecondaryTapUpRaw == null ? null : ($flutter_28.TapUpDetails p0) async { D4.callInterpreterCallback(visitor!, onSecondaryTapUpRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onSecondaryTapCancel: onSecondaryTapCancelRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onSecondaryTapCancelRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onTertiaryTapDown: onTertiaryTapDownRaw == null ? null : ($flutter_28.TapDownDetails p0) async { D4.callInterpreterCallback(visitor!, onTertiaryTapDownRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTertiaryTapUp: onTertiaryTapUpRaw == null ? null : ($flutter_28.TapUpDetails p0) async { D4.callInterpreterCallback(visitor!, onTertiaryTapUpRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTertiaryTapCancel: onTertiaryTapCancelRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onTertiaryTapCancelRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onDoubleTapDown: onDoubleTapDownRaw == null ? null : ($flutter_28.TapDownDetails p0) async { D4.callInterpreterCallback(visitor!, onDoubleTapDownRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onDoubleTap: onDoubleTapRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onDoubleTapRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onDoubleTapCancel: onDoubleTapCancelRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onDoubleTapCancelRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onLongPressDown: onLongPressDownRaw == null ? null : ($flutter_21.LongPressDownDetails p0) async { D4.callInterpreterCallback(visitor!, onLongPressDownRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onLongPressCancel: onLongPressCancelRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onLongPressCancelRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onLongPress: onLongPressRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onLongPressRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onLongPressStart: onLongPressStartRaw == null ? null : ($flutter_21.LongPressStartDetails p0) async { D4.callInterpreterCallback(visitor!, onLongPressStartRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onLongPressMoveUpdate: onLongPressMoveUpdateRaw == null ? null : ($flutter_21.LongPressMoveUpdateDetails p0) async { D4.callInterpreterCallback(visitor!, onLongPressMoveUpdateRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onLongPressUp: onLongPressUpRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onLongPressUpRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onLongPressEnd: onLongPressEndRaw == null ? null : ($flutter_21.LongPressEndDetails p0) async { D4.callInterpreterCallback(visitor!, onLongPressEndRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onSecondaryLongPressDown: onSecondaryLongPressDownRaw == null ? null : ($flutter_21.LongPressDownDetails p0) async { D4.callInterpreterCallback(visitor!, onSecondaryLongPressDownRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onSecondaryLongPressCancel: onSecondaryLongPressCancelRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onSecondaryLongPressCancelRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onSecondaryLongPress: onSecondaryLongPressRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onSecondaryLongPressRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onSecondaryLongPressStart: onSecondaryLongPressStartRaw == null ? null : ($flutter_21.LongPressStartDetails p0) async { D4.callInterpreterCallback(visitor!, onSecondaryLongPressStartRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onSecondaryLongPressMoveUpdate: onSecondaryLongPressMoveUpdateRaw == null ? null : ($flutter_21.LongPressMoveUpdateDetails p0) async { D4.callInterpreterCallback(visitor!, onSecondaryLongPressMoveUpdateRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onSecondaryLongPressUp: onSecondaryLongPressUpRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onSecondaryLongPressUpRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onSecondaryLongPressEnd: onSecondaryLongPressEndRaw == null ? null : ($flutter_21.LongPressEndDetails p0) async { D4.callInterpreterCallback(visitor!, onSecondaryLongPressEndRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTertiaryLongPressDown: onTertiaryLongPressDownRaw == null ? null : ($flutter_21.LongPressDownDetails p0) async { D4.callInterpreterCallback(visitor!, onTertiaryLongPressDownRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTertiaryLongPressCancel: onTertiaryLongPressCancelRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onTertiaryLongPressCancelRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onTertiaryLongPress: onTertiaryLongPressRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onTertiaryLongPressRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onTertiaryLongPressStart: onTertiaryLongPressStartRaw == null ? null : ($flutter_21.LongPressStartDetails p0) async { D4.callInterpreterCallback(visitor!, onTertiaryLongPressStartRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTertiaryLongPressMoveUpdate: onTertiaryLongPressMoveUpdateRaw == null ? null : ($flutter_21.LongPressMoveUpdateDetails p0) async { D4.callInterpreterCallback(visitor!, onTertiaryLongPressMoveUpdateRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTertiaryLongPressUp: onTertiaryLongPressUpRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onTertiaryLongPressUpRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onTertiaryLongPressEnd: onTertiaryLongPressEndRaw == null ? null : ($flutter_21.LongPressEndDetails p0) async { D4.callInterpreterCallback(visitor!, onTertiaryLongPressEndRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onVerticalDragDown: onVerticalDragDownRaw == null ? null : ($flutter_16.DragDownDetails p0) async { D4.callInterpreterCallback(visitor!, onVerticalDragDownRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onVerticalDragStart: onVerticalDragStartRaw == null ? null : ($flutter_16.DragStartDetails p0) async { D4.callInterpreterCallback(visitor!, onVerticalDragStartRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onVerticalDragUpdate: onVerticalDragUpdateRaw == null ? null : ($flutter_16.DragUpdateDetails p0) async { D4.callInterpreterCallback(visitor!, onVerticalDragUpdateRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onVerticalDragEnd: onVerticalDragEndRaw == null ? null : ($flutter_16.DragEndDetails p0) async { D4.callInterpreterCallback(visitor!, onVerticalDragEndRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onVerticalDragCancel: onVerticalDragCancelRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onVerticalDragCancelRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onHorizontalDragDown: onHorizontalDragDownRaw == null ? null : ($flutter_16.DragDownDetails p0) async { D4.callInterpreterCallback(visitor!, onHorizontalDragDownRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onHorizontalDragStart: onHorizontalDragStartRaw == null ? null : ($flutter_16.DragStartDetails p0) async { D4.callInterpreterCallback(visitor!, onHorizontalDragStartRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onHorizontalDragUpdate: onHorizontalDragUpdateRaw == null ? null : ($flutter_16.DragUpdateDetails p0) async { D4.callInterpreterCallback(visitor!, onHorizontalDragUpdateRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onHorizontalDragEnd: onHorizontalDragEndRaw == null ? null : ($flutter_16.DragEndDetails p0) async { D4.callInterpreterCallback(visitor!, onHorizontalDragEndRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onHorizontalDragCancel: onHorizontalDragCancelRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onHorizontalDragCancelRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onForcePressStart: onForcePressStartRaw == null ? null : ($flutter_18.ForcePressDetails p0) async { D4.callInterpreterCallback(visitor!, onForcePressStartRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onForcePressPeak: onForcePressPeakRaw == null ? null : ($flutter_18.ForcePressDetails p0) async { D4.callInterpreterCallback(visitor!, onForcePressPeakRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onForcePressUpdate: onForcePressUpdateRaw == null ? null : ($flutter_18.ForcePressDetails p0) async { D4.callInterpreterCallback(visitor!, onForcePressUpdateRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onForcePressEnd: onForcePressEndRaw == null ? null : ($flutter_18.ForcePressDetails p0) async { D4.callInterpreterCallback(visitor!, onForcePressEndRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onPanDown: onPanDownRaw == null ? null : ($flutter_16.DragDownDetails p0) async { D4.callInterpreterCallback(visitor!, onPanDownRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onPanStart: onPanStartRaw == null ? null : ($flutter_16.DragStartDetails p0) async { D4.callInterpreterCallback(visitor!, onPanStartRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onPanUpdate: onPanUpdateRaw == null ? null : ($flutter_16.DragUpdateDetails p0) async { D4.callInterpreterCallback(visitor!, onPanUpdateRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onPanEnd: onPanEndRaw == null ? null : ($flutter_16.DragEndDetails p0) async { D4.callInterpreterCallback(visitor!, onPanEndRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onPanCancel: onPanCancelRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onPanCancelRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onScaleStart: onScaleStartRaw == null ? null : ($flutter_27.ScaleStartDetails p0) async { D4.callInterpreterCallback(visitor!, onScaleStartRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onScaleUpdate: onScaleUpdateRaw == null ? null : ($flutter_27.ScaleUpdateDetails p0) async { D4.callInterpreterCallback(visitor!, onScaleUpdateRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onScaleEnd: onScaleEndRaw == null ? null : ($flutter_27.ScaleEndDetails p0) async { D4.callInterpreterCallback(visitor!, onScaleEndRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, behavior: behavior, excludeFromSemantics: excludeFromSemantics, dragStartBehavior: dragStartBehavior, trackpadScrollCausesScale: trackpadScrollCausesScale, supportedDevices: supportedDevices);
+          return $flutter_166.GestureDetector(key: key, child: child, onTapDown: onTapDownRaw == null ? null : ($flutter_28.TapDownDetails p0) async { D4.callInterpreterCallback(visitor!, onTapDownRaw, [p0]); await Future<void>.value(); }, onTapUp: onTapUpRaw == null ? null : ($flutter_28.TapUpDetails p0) async { D4.callInterpreterCallback(visitor!, onTapUpRaw, [p0]); await Future<void>.value(); }, onTap: onTapRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onTapRaw, []); await Future<void>.value(); }, onTapMove: onTapMoveRaw == null ? null : ($flutter_28.TapMoveDetails p0) async { D4.callInterpreterCallback(visitor!, onTapMoveRaw, [p0]); await Future<void>.value(); }, onTapCancel: onTapCancelRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onTapCancelRaw, []); await Future<void>.value(); }, onSecondaryTap: onSecondaryTapRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onSecondaryTapRaw, []); await Future<void>.value(); }, onSecondaryTapDown: onSecondaryTapDownRaw == null ? null : ($flutter_28.TapDownDetails p0) async { D4.callInterpreterCallback(visitor!, onSecondaryTapDownRaw, [p0]); await Future<void>.value(); }, onSecondaryTapUp: onSecondaryTapUpRaw == null ? null : ($flutter_28.TapUpDetails p0) async { D4.callInterpreterCallback(visitor!, onSecondaryTapUpRaw, [p0]); await Future<void>.value(); }, onSecondaryTapCancel: onSecondaryTapCancelRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onSecondaryTapCancelRaw, []); await Future<void>.value(); }, onTertiaryTapDown: onTertiaryTapDownRaw == null ? null : ($flutter_28.TapDownDetails p0) async { D4.callInterpreterCallback(visitor!, onTertiaryTapDownRaw, [p0]); await Future<void>.value(); }, onTertiaryTapUp: onTertiaryTapUpRaw == null ? null : ($flutter_28.TapUpDetails p0) async { D4.callInterpreterCallback(visitor!, onTertiaryTapUpRaw, [p0]); await Future<void>.value(); }, onTertiaryTapCancel: onTertiaryTapCancelRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onTertiaryTapCancelRaw, []); await Future<void>.value(); }, onDoubleTapDown: onDoubleTapDownRaw == null ? null : ($flutter_28.TapDownDetails p0) async { D4.callInterpreterCallback(visitor!, onDoubleTapDownRaw, [p0]); await Future<void>.value(); }, onDoubleTap: onDoubleTapRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onDoubleTapRaw, []); await Future<void>.value(); }, onDoubleTapCancel: onDoubleTapCancelRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onDoubleTapCancelRaw, []); await Future<void>.value(); }, onLongPressDown: onLongPressDownRaw == null ? null : ($flutter_21.LongPressDownDetails p0) async { D4.callInterpreterCallback(visitor!, onLongPressDownRaw, [p0]); await Future<void>.value(); }, onLongPressCancel: onLongPressCancelRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onLongPressCancelRaw, []); await Future<void>.value(); }, onLongPress: onLongPressRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onLongPressRaw, []); await Future<void>.value(); }, onLongPressStart: onLongPressStartRaw == null ? null : ($flutter_21.LongPressStartDetails p0) async { D4.callInterpreterCallback(visitor!, onLongPressStartRaw, [p0]); await Future<void>.value(); }, onLongPressMoveUpdate: onLongPressMoveUpdateRaw == null ? null : ($flutter_21.LongPressMoveUpdateDetails p0) async { D4.callInterpreterCallback(visitor!, onLongPressMoveUpdateRaw, [p0]); await Future<void>.value(); }, onLongPressUp: onLongPressUpRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onLongPressUpRaw, []); await Future<void>.value(); }, onLongPressEnd: onLongPressEndRaw == null ? null : ($flutter_21.LongPressEndDetails p0) async { D4.callInterpreterCallback(visitor!, onLongPressEndRaw, [p0]); await Future<void>.value(); }, onSecondaryLongPressDown: onSecondaryLongPressDownRaw == null ? null : ($flutter_21.LongPressDownDetails p0) async { D4.callInterpreterCallback(visitor!, onSecondaryLongPressDownRaw, [p0]); await Future<void>.value(); }, onSecondaryLongPressCancel: onSecondaryLongPressCancelRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onSecondaryLongPressCancelRaw, []); await Future<void>.value(); }, onSecondaryLongPress: onSecondaryLongPressRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onSecondaryLongPressRaw, []); await Future<void>.value(); }, onSecondaryLongPressStart: onSecondaryLongPressStartRaw == null ? null : ($flutter_21.LongPressStartDetails p0) async { D4.callInterpreterCallback(visitor!, onSecondaryLongPressStartRaw, [p0]); await Future<void>.value(); }, onSecondaryLongPressMoveUpdate: onSecondaryLongPressMoveUpdateRaw == null ? null : ($flutter_21.LongPressMoveUpdateDetails p0) async { D4.callInterpreterCallback(visitor!, onSecondaryLongPressMoveUpdateRaw, [p0]); await Future<void>.value(); }, onSecondaryLongPressUp: onSecondaryLongPressUpRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onSecondaryLongPressUpRaw, []); await Future<void>.value(); }, onSecondaryLongPressEnd: onSecondaryLongPressEndRaw == null ? null : ($flutter_21.LongPressEndDetails p0) async { D4.callInterpreterCallback(visitor!, onSecondaryLongPressEndRaw, [p0]); await Future<void>.value(); }, onTertiaryLongPressDown: onTertiaryLongPressDownRaw == null ? null : ($flutter_21.LongPressDownDetails p0) async { D4.callInterpreterCallback(visitor!, onTertiaryLongPressDownRaw, [p0]); await Future<void>.value(); }, onTertiaryLongPressCancel: onTertiaryLongPressCancelRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onTertiaryLongPressCancelRaw, []); await Future<void>.value(); }, onTertiaryLongPress: onTertiaryLongPressRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onTertiaryLongPressRaw, []); await Future<void>.value(); }, onTertiaryLongPressStart: onTertiaryLongPressStartRaw == null ? null : ($flutter_21.LongPressStartDetails p0) async { D4.callInterpreterCallback(visitor!, onTertiaryLongPressStartRaw, [p0]); await Future<void>.value(); }, onTertiaryLongPressMoveUpdate: onTertiaryLongPressMoveUpdateRaw == null ? null : ($flutter_21.LongPressMoveUpdateDetails p0) async { D4.callInterpreterCallback(visitor!, onTertiaryLongPressMoveUpdateRaw, [p0]); await Future<void>.value(); }, onTertiaryLongPressUp: onTertiaryLongPressUpRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onTertiaryLongPressUpRaw, []); await Future<void>.value(); }, onTertiaryLongPressEnd: onTertiaryLongPressEndRaw == null ? null : ($flutter_21.LongPressEndDetails p0) async { D4.callInterpreterCallback(visitor!, onTertiaryLongPressEndRaw, [p0]); await Future<void>.value(); }, onVerticalDragDown: onVerticalDragDownRaw == null ? null : ($flutter_16.DragDownDetails p0) async { D4.callInterpreterCallback(visitor!, onVerticalDragDownRaw, [p0]); await Future<void>.value(); }, onVerticalDragStart: onVerticalDragStartRaw == null ? null : ($flutter_16.DragStartDetails p0) async { D4.callInterpreterCallback(visitor!, onVerticalDragStartRaw, [p0]); await Future<void>.value(); }, onVerticalDragUpdate: onVerticalDragUpdateRaw == null ? null : ($flutter_16.DragUpdateDetails p0) async { D4.callInterpreterCallback(visitor!, onVerticalDragUpdateRaw, [p0]); await Future<void>.value(); }, onVerticalDragEnd: onVerticalDragEndRaw == null ? null : ($flutter_16.DragEndDetails p0) async { D4.callInterpreterCallback(visitor!, onVerticalDragEndRaw, [p0]); await Future<void>.value(); }, onVerticalDragCancel: onVerticalDragCancelRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onVerticalDragCancelRaw, []); await Future<void>.value(); }, onHorizontalDragDown: onHorizontalDragDownRaw == null ? null : ($flutter_16.DragDownDetails p0) async { D4.callInterpreterCallback(visitor!, onHorizontalDragDownRaw, [p0]); await Future<void>.value(); }, onHorizontalDragStart: onHorizontalDragStartRaw == null ? null : ($flutter_16.DragStartDetails p0) async { D4.callInterpreterCallback(visitor!, onHorizontalDragStartRaw, [p0]); await Future<void>.value(); }, onHorizontalDragUpdate: onHorizontalDragUpdateRaw == null ? null : ($flutter_16.DragUpdateDetails p0) async { D4.callInterpreterCallback(visitor!, onHorizontalDragUpdateRaw, [p0]); await Future<void>.value(); }, onHorizontalDragEnd: onHorizontalDragEndRaw == null ? null : ($flutter_16.DragEndDetails p0) async { D4.callInterpreterCallback(visitor!, onHorizontalDragEndRaw, [p0]); await Future<void>.value(); }, onHorizontalDragCancel: onHorizontalDragCancelRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onHorizontalDragCancelRaw, []); await Future<void>.value(); }, onForcePressStart: onForcePressStartRaw == null ? null : ($flutter_18.ForcePressDetails p0) async { D4.callInterpreterCallback(visitor!, onForcePressStartRaw, [p0]); await Future<void>.value(); }, onForcePressPeak: onForcePressPeakRaw == null ? null : ($flutter_18.ForcePressDetails p0) async { D4.callInterpreterCallback(visitor!, onForcePressPeakRaw, [p0]); await Future<void>.value(); }, onForcePressUpdate: onForcePressUpdateRaw == null ? null : ($flutter_18.ForcePressDetails p0) async { D4.callInterpreterCallback(visitor!, onForcePressUpdateRaw, [p0]); await Future<void>.value(); }, onForcePressEnd: onForcePressEndRaw == null ? null : ($flutter_18.ForcePressDetails p0) async { D4.callInterpreterCallback(visitor!, onForcePressEndRaw, [p0]); await Future<void>.value(); }, onPanDown: onPanDownRaw == null ? null : ($flutter_16.DragDownDetails p0) async { D4.callInterpreterCallback(visitor!, onPanDownRaw, [p0]); await Future<void>.value(); }, onPanStart: onPanStartRaw == null ? null : ($flutter_16.DragStartDetails p0) async { D4.callInterpreterCallback(visitor!, onPanStartRaw, [p0]); await Future<void>.value(); }, onPanUpdate: onPanUpdateRaw == null ? null : ($flutter_16.DragUpdateDetails p0) async { D4.callInterpreterCallback(visitor!, onPanUpdateRaw, [p0]); await Future<void>.value(); }, onPanEnd: onPanEndRaw == null ? null : ($flutter_16.DragEndDetails p0) async { D4.callInterpreterCallback(visitor!, onPanEndRaw, [p0]); await Future<void>.value(); }, onPanCancel: onPanCancelRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onPanCancelRaw, []); await Future<void>.value(); }, onScaleStart: onScaleStartRaw == null ? null : ($flutter_27.ScaleStartDetails p0) async { D4.callInterpreterCallback(visitor!, onScaleStartRaw, [p0]); await Future<void>.value(); }, onScaleUpdate: onScaleUpdateRaw == null ? null : ($flutter_27.ScaleUpdateDetails p0) async { D4.callInterpreterCallback(visitor!, onScaleUpdateRaw, [p0]); await Future<void>.value(); }, onScaleEnd: onScaleEndRaw == null ? null : ($flutter_27.ScaleEndDetails p0) async { D4.callInterpreterCallback(visitor!, onScaleEndRaw, [p0]); await Future<void>.value(); }, behavior: behavior, excludeFromSemantics: excludeFromSemantics, dragStartBehavior: dragStartBehavior, trackpadScrollCausesScale: trackpadScrollCausesScale, supportedDevices: supportedDevices);
         }
         if (named.containsKey('trackpadScrollToScaleFactor')) {
           final trackpadScrollToScaleFactor = D4.getRequiredNamedArg<Offset>(named, 'trackpadScrollToScaleFactor', 'GestureDetector');
-          return $flutter_166.GestureDetector(key: key, child: child, onTapDown: onTapDownRaw == null ? null : ($flutter_28.TapDownDetails p0) async { D4.callInterpreterCallback(visitor!, onTapDownRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTapUp: onTapUpRaw == null ? null : ($flutter_28.TapUpDetails p0) async { D4.callInterpreterCallback(visitor!, onTapUpRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTap: onTapRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onTapRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onTapMove: onTapMoveRaw == null ? null : ($flutter_28.TapMoveDetails p0) async { D4.callInterpreterCallback(visitor!, onTapMoveRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTapCancel: onTapCancelRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onTapCancelRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onSecondaryTap: onSecondaryTapRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onSecondaryTapRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onSecondaryTapDown: onSecondaryTapDownRaw == null ? null : ($flutter_28.TapDownDetails p0) async { D4.callInterpreterCallback(visitor!, onSecondaryTapDownRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onSecondaryTapUp: onSecondaryTapUpRaw == null ? null : ($flutter_28.TapUpDetails p0) async { D4.callInterpreterCallback(visitor!, onSecondaryTapUpRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onSecondaryTapCancel: onSecondaryTapCancelRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onSecondaryTapCancelRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onTertiaryTapDown: onTertiaryTapDownRaw == null ? null : ($flutter_28.TapDownDetails p0) async { D4.callInterpreterCallback(visitor!, onTertiaryTapDownRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTertiaryTapUp: onTertiaryTapUpRaw == null ? null : ($flutter_28.TapUpDetails p0) async { D4.callInterpreterCallback(visitor!, onTertiaryTapUpRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTertiaryTapCancel: onTertiaryTapCancelRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onTertiaryTapCancelRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onDoubleTapDown: onDoubleTapDownRaw == null ? null : ($flutter_28.TapDownDetails p0) async { D4.callInterpreterCallback(visitor!, onDoubleTapDownRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onDoubleTap: onDoubleTapRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onDoubleTapRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onDoubleTapCancel: onDoubleTapCancelRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onDoubleTapCancelRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onLongPressDown: onLongPressDownRaw == null ? null : ($flutter_21.LongPressDownDetails p0) async { D4.callInterpreterCallback(visitor!, onLongPressDownRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onLongPressCancel: onLongPressCancelRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onLongPressCancelRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onLongPress: onLongPressRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onLongPressRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onLongPressStart: onLongPressStartRaw == null ? null : ($flutter_21.LongPressStartDetails p0) async { D4.callInterpreterCallback(visitor!, onLongPressStartRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onLongPressMoveUpdate: onLongPressMoveUpdateRaw == null ? null : ($flutter_21.LongPressMoveUpdateDetails p0) async { D4.callInterpreterCallback(visitor!, onLongPressMoveUpdateRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onLongPressUp: onLongPressUpRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onLongPressUpRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onLongPressEnd: onLongPressEndRaw == null ? null : ($flutter_21.LongPressEndDetails p0) async { D4.callInterpreterCallback(visitor!, onLongPressEndRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onSecondaryLongPressDown: onSecondaryLongPressDownRaw == null ? null : ($flutter_21.LongPressDownDetails p0) async { D4.callInterpreterCallback(visitor!, onSecondaryLongPressDownRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onSecondaryLongPressCancel: onSecondaryLongPressCancelRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onSecondaryLongPressCancelRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onSecondaryLongPress: onSecondaryLongPressRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onSecondaryLongPressRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onSecondaryLongPressStart: onSecondaryLongPressStartRaw == null ? null : ($flutter_21.LongPressStartDetails p0) async { D4.callInterpreterCallback(visitor!, onSecondaryLongPressStartRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onSecondaryLongPressMoveUpdate: onSecondaryLongPressMoveUpdateRaw == null ? null : ($flutter_21.LongPressMoveUpdateDetails p0) async { D4.callInterpreterCallback(visitor!, onSecondaryLongPressMoveUpdateRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onSecondaryLongPressUp: onSecondaryLongPressUpRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onSecondaryLongPressUpRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onSecondaryLongPressEnd: onSecondaryLongPressEndRaw == null ? null : ($flutter_21.LongPressEndDetails p0) async { D4.callInterpreterCallback(visitor!, onSecondaryLongPressEndRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTertiaryLongPressDown: onTertiaryLongPressDownRaw == null ? null : ($flutter_21.LongPressDownDetails p0) async { D4.callInterpreterCallback(visitor!, onTertiaryLongPressDownRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTertiaryLongPressCancel: onTertiaryLongPressCancelRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onTertiaryLongPressCancelRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onTertiaryLongPress: onTertiaryLongPressRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onTertiaryLongPressRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onTertiaryLongPressStart: onTertiaryLongPressStartRaw == null ? null : ($flutter_21.LongPressStartDetails p0) async { D4.callInterpreterCallback(visitor!, onTertiaryLongPressStartRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTertiaryLongPressMoveUpdate: onTertiaryLongPressMoveUpdateRaw == null ? null : ($flutter_21.LongPressMoveUpdateDetails p0) async { D4.callInterpreterCallback(visitor!, onTertiaryLongPressMoveUpdateRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTertiaryLongPressUp: onTertiaryLongPressUpRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onTertiaryLongPressUpRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onTertiaryLongPressEnd: onTertiaryLongPressEndRaw == null ? null : ($flutter_21.LongPressEndDetails p0) async { D4.callInterpreterCallback(visitor!, onTertiaryLongPressEndRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onVerticalDragDown: onVerticalDragDownRaw == null ? null : ($flutter_16.DragDownDetails p0) async { D4.callInterpreterCallback(visitor!, onVerticalDragDownRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onVerticalDragStart: onVerticalDragStartRaw == null ? null : ($flutter_16.DragStartDetails p0) async { D4.callInterpreterCallback(visitor!, onVerticalDragStartRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onVerticalDragUpdate: onVerticalDragUpdateRaw == null ? null : ($flutter_16.DragUpdateDetails p0) async { D4.callInterpreterCallback(visitor!, onVerticalDragUpdateRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onVerticalDragEnd: onVerticalDragEndRaw == null ? null : ($flutter_16.DragEndDetails p0) async { D4.callInterpreterCallback(visitor!, onVerticalDragEndRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onVerticalDragCancel: onVerticalDragCancelRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onVerticalDragCancelRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onHorizontalDragDown: onHorizontalDragDownRaw == null ? null : ($flutter_16.DragDownDetails p0) async { D4.callInterpreterCallback(visitor!, onHorizontalDragDownRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onHorizontalDragStart: onHorizontalDragStartRaw == null ? null : ($flutter_16.DragStartDetails p0) async { D4.callInterpreterCallback(visitor!, onHorizontalDragStartRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onHorizontalDragUpdate: onHorizontalDragUpdateRaw == null ? null : ($flutter_16.DragUpdateDetails p0) async { D4.callInterpreterCallback(visitor!, onHorizontalDragUpdateRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onHorizontalDragEnd: onHorizontalDragEndRaw == null ? null : ($flutter_16.DragEndDetails p0) async { D4.callInterpreterCallback(visitor!, onHorizontalDragEndRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onHorizontalDragCancel: onHorizontalDragCancelRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onHorizontalDragCancelRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onForcePressStart: onForcePressStartRaw == null ? null : ($flutter_18.ForcePressDetails p0) async { D4.callInterpreterCallback(visitor!, onForcePressStartRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onForcePressPeak: onForcePressPeakRaw == null ? null : ($flutter_18.ForcePressDetails p0) async { D4.callInterpreterCallback(visitor!, onForcePressPeakRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onForcePressUpdate: onForcePressUpdateRaw == null ? null : ($flutter_18.ForcePressDetails p0) async { D4.callInterpreterCallback(visitor!, onForcePressUpdateRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onForcePressEnd: onForcePressEndRaw == null ? null : ($flutter_18.ForcePressDetails p0) async { D4.callInterpreterCallback(visitor!, onForcePressEndRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onPanDown: onPanDownRaw == null ? null : ($flutter_16.DragDownDetails p0) async { D4.callInterpreterCallback(visitor!, onPanDownRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onPanStart: onPanStartRaw == null ? null : ($flutter_16.DragStartDetails p0) async { D4.callInterpreterCallback(visitor!, onPanStartRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onPanUpdate: onPanUpdateRaw == null ? null : ($flutter_16.DragUpdateDetails p0) async { D4.callInterpreterCallback(visitor!, onPanUpdateRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onPanEnd: onPanEndRaw == null ? null : ($flutter_16.DragEndDetails p0) async { D4.callInterpreterCallback(visitor!, onPanEndRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onPanCancel: onPanCancelRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onPanCancelRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onScaleStart: onScaleStartRaw == null ? null : ($flutter_27.ScaleStartDetails p0) async { D4.callInterpreterCallback(visitor!, onScaleStartRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onScaleUpdate: onScaleUpdateRaw == null ? null : ($flutter_27.ScaleUpdateDetails p0) async { D4.callInterpreterCallback(visitor!, onScaleUpdateRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onScaleEnd: onScaleEndRaw == null ? null : ($flutter_27.ScaleEndDetails p0) async { D4.callInterpreterCallback(visitor!, onScaleEndRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, behavior: behavior, excludeFromSemantics: excludeFromSemantics, dragStartBehavior: dragStartBehavior, trackpadScrollCausesScale: trackpadScrollCausesScale, supportedDevices: supportedDevices, trackpadScrollToScaleFactor: trackpadScrollToScaleFactor);
+          return $flutter_166.GestureDetector(key: key, child: child, onTapDown: onTapDownRaw == null ? null : ($flutter_28.TapDownDetails p0) async { D4.callInterpreterCallback(visitor!, onTapDownRaw, [p0]); await Future<void>.value(); }, onTapUp: onTapUpRaw == null ? null : ($flutter_28.TapUpDetails p0) async { D4.callInterpreterCallback(visitor!, onTapUpRaw, [p0]); await Future<void>.value(); }, onTap: onTapRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onTapRaw, []); await Future<void>.value(); }, onTapMove: onTapMoveRaw == null ? null : ($flutter_28.TapMoveDetails p0) async { D4.callInterpreterCallback(visitor!, onTapMoveRaw, [p0]); await Future<void>.value(); }, onTapCancel: onTapCancelRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onTapCancelRaw, []); await Future<void>.value(); }, onSecondaryTap: onSecondaryTapRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onSecondaryTapRaw, []); await Future<void>.value(); }, onSecondaryTapDown: onSecondaryTapDownRaw == null ? null : ($flutter_28.TapDownDetails p0) async { D4.callInterpreterCallback(visitor!, onSecondaryTapDownRaw, [p0]); await Future<void>.value(); }, onSecondaryTapUp: onSecondaryTapUpRaw == null ? null : ($flutter_28.TapUpDetails p0) async { D4.callInterpreterCallback(visitor!, onSecondaryTapUpRaw, [p0]); await Future<void>.value(); }, onSecondaryTapCancel: onSecondaryTapCancelRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onSecondaryTapCancelRaw, []); await Future<void>.value(); }, onTertiaryTapDown: onTertiaryTapDownRaw == null ? null : ($flutter_28.TapDownDetails p0) async { D4.callInterpreterCallback(visitor!, onTertiaryTapDownRaw, [p0]); await Future<void>.value(); }, onTertiaryTapUp: onTertiaryTapUpRaw == null ? null : ($flutter_28.TapUpDetails p0) async { D4.callInterpreterCallback(visitor!, onTertiaryTapUpRaw, [p0]); await Future<void>.value(); }, onTertiaryTapCancel: onTertiaryTapCancelRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onTertiaryTapCancelRaw, []); await Future<void>.value(); }, onDoubleTapDown: onDoubleTapDownRaw == null ? null : ($flutter_28.TapDownDetails p0) async { D4.callInterpreterCallback(visitor!, onDoubleTapDownRaw, [p0]); await Future<void>.value(); }, onDoubleTap: onDoubleTapRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onDoubleTapRaw, []); await Future<void>.value(); }, onDoubleTapCancel: onDoubleTapCancelRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onDoubleTapCancelRaw, []); await Future<void>.value(); }, onLongPressDown: onLongPressDownRaw == null ? null : ($flutter_21.LongPressDownDetails p0) async { D4.callInterpreterCallback(visitor!, onLongPressDownRaw, [p0]); await Future<void>.value(); }, onLongPressCancel: onLongPressCancelRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onLongPressCancelRaw, []); await Future<void>.value(); }, onLongPress: onLongPressRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onLongPressRaw, []); await Future<void>.value(); }, onLongPressStart: onLongPressStartRaw == null ? null : ($flutter_21.LongPressStartDetails p0) async { D4.callInterpreterCallback(visitor!, onLongPressStartRaw, [p0]); await Future<void>.value(); }, onLongPressMoveUpdate: onLongPressMoveUpdateRaw == null ? null : ($flutter_21.LongPressMoveUpdateDetails p0) async { D4.callInterpreterCallback(visitor!, onLongPressMoveUpdateRaw, [p0]); await Future<void>.value(); }, onLongPressUp: onLongPressUpRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onLongPressUpRaw, []); await Future<void>.value(); }, onLongPressEnd: onLongPressEndRaw == null ? null : ($flutter_21.LongPressEndDetails p0) async { D4.callInterpreterCallback(visitor!, onLongPressEndRaw, [p0]); await Future<void>.value(); }, onSecondaryLongPressDown: onSecondaryLongPressDownRaw == null ? null : ($flutter_21.LongPressDownDetails p0) async { D4.callInterpreterCallback(visitor!, onSecondaryLongPressDownRaw, [p0]); await Future<void>.value(); }, onSecondaryLongPressCancel: onSecondaryLongPressCancelRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onSecondaryLongPressCancelRaw, []); await Future<void>.value(); }, onSecondaryLongPress: onSecondaryLongPressRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onSecondaryLongPressRaw, []); await Future<void>.value(); }, onSecondaryLongPressStart: onSecondaryLongPressStartRaw == null ? null : ($flutter_21.LongPressStartDetails p0) async { D4.callInterpreterCallback(visitor!, onSecondaryLongPressStartRaw, [p0]); await Future<void>.value(); }, onSecondaryLongPressMoveUpdate: onSecondaryLongPressMoveUpdateRaw == null ? null : ($flutter_21.LongPressMoveUpdateDetails p0) async { D4.callInterpreterCallback(visitor!, onSecondaryLongPressMoveUpdateRaw, [p0]); await Future<void>.value(); }, onSecondaryLongPressUp: onSecondaryLongPressUpRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onSecondaryLongPressUpRaw, []); await Future<void>.value(); }, onSecondaryLongPressEnd: onSecondaryLongPressEndRaw == null ? null : ($flutter_21.LongPressEndDetails p0) async { D4.callInterpreterCallback(visitor!, onSecondaryLongPressEndRaw, [p0]); await Future<void>.value(); }, onTertiaryLongPressDown: onTertiaryLongPressDownRaw == null ? null : ($flutter_21.LongPressDownDetails p0) async { D4.callInterpreterCallback(visitor!, onTertiaryLongPressDownRaw, [p0]); await Future<void>.value(); }, onTertiaryLongPressCancel: onTertiaryLongPressCancelRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onTertiaryLongPressCancelRaw, []); await Future<void>.value(); }, onTertiaryLongPress: onTertiaryLongPressRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onTertiaryLongPressRaw, []); await Future<void>.value(); }, onTertiaryLongPressStart: onTertiaryLongPressStartRaw == null ? null : ($flutter_21.LongPressStartDetails p0) async { D4.callInterpreterCallback(visitor!, onTertiaryLongPressStartRaw, [p0]); await Future<void>.value(); }, onTertiaryLongPressMoveUpdate: onTertiaryLongPressMoveUpdateRaw == null ? null : ($flutter_21.LongPressMoveUpdateDetails p0) async { D4.callInterpreterCallback(visitor!, onTertiaryLongPressMoveUpdateRaw, [p0]); await Future<void>.value(); }, onTertiaryLongPressUp: onTertiaryLongPressUpRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onTertiaryLongPressUpRaw, []); await Future<void>.value(); }, onTertiaryLongPressEnd: onTertiaryLongPressEndRaw == null ? null : ($flutter_21.LongPressEndDetails p0) async { D4.callInterpreterCallback(visitor!, onTertiaryLongPressEndRaw, [p0]); await Future<void>.value(); }, onVerticalDragDown: onVerticalDragDownRaw == null ? null : ($flutter_16.DragDownDetails p0) async { D4.callInterpreterCallback(visitor!, onVerticalDragDownRaw, [p0]); await Future<void>.value(); }, onVerticalDragStart: onVerticalDragStartRaw == null ? null : ($flutter_16.DragStartDetails p0) async { D4.callInterpreterCallback(visitor!, onVerticalDragStartRaw, [p0]); await Future<void>.value(); }, onVerticalDragUpdate: onVerticalDragUpdateRaw == null ? null : ($flutter_16.DragUpdateDetails p0) async { D4.callInterpreterCallback(visitor!, onVerticalDragUpdateRaw, [p0]); await Future<void>.value(); }, onVerticalDragEnd: onVerticalDragEndRaw == null ? null : ($flutter_16.DragEndDetails p0) async { D4.callInterpreterCallback(visitor!, onVerticalDragEndRaw, [p0]); await Future<void>.value(); }, onVerticalDragCancel: onVerticalDragCancelRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onVerticalDragCancelRaw, []); await Future<void>.value(); }, onHorizontalDragDown: onHorizontalDragDownRaw == null ? null : ($flutter_16.DragDownDetails p0) async { D4.callInterpreterCallback(visitor!, onHorizontalDragDownRaw, [p0]); await Future<void>.value(); }, onHorizontalDragStart: onHorizontalDragStartRaw == null ? null : ($flutter_16.DragStartDetails p0) async { D4.callInterpreterCallback(visitor!, onHorizontalDragStartRaw, [p0]); await Future<void>.value(); }, onHorizontalDragUpdate: onHorizontalDragUpdateRaw == null ? null : ($flutter_16.DragUpdateDetails p0) async { D4.callInterpreterCallback(visitor!, onHorizontalDragUpdateRaw, [p0]); await Future<void>.value(); }, onHorizontalDragEnd: onHorizontalDragEndRaw == null ? null : ($flutter_16.DragEndDetails p0) async { D4.callInterpreterCallback(visitor!, onHorizontalDragEndRaw, [p0]); await Future<void>.value(); }, onHorizontalDragCancel: onHorizontalDragCancelRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onHorizontalDragCancelRaw, []); await Future<void>.value(); }, onForcePressStart: onForcePressStartRaw == null ? null : ($flutter_18.ForcePressDetails p0) async { D4.callInterpreterCallback(visitor!, onForcePressStartRaw, [p0]); await Future<void>.value(); }, onForcePressPeak: onForcePressPeakRaw == null ? null : ($flutter_18.ForcePressDetails p0) async { D4.callInterpreterCallback(visitor!, onForcePressPeakRaw, [p0]); await Future<void>.value(); }, onForcePressUpdate: onForcePressUpdateRaw == null ? null : ($flutter_18.ForcePressDetails p0) async { D4.callInterpreterCallback(visitor!, onForcePressUpdateRaw, [p0]); await Future<void>.value(); }, onForcePressEnd: onForcePressEndRaw == null ? null : ($flutter_18.ForcePressDetails p0) async { D4.callInterpreterCallback(visitor!, onForcePressEndRaw, [p0]); await Future<void>.value(); }, onPanDown: onPanDownRaw == null ? null : ($flutter_16.DragDownDetails p0) async { D4.callInterpreterCallback(visitor!, onPanDownRaw, [p0]); await Future<void>.value(); }, onPanStart: onPanStartRaw == null ? null : ($flutter_16.DragStartDetails p0) async { D4.callInterpreterCallback(visitor!, onPanStartRaw, [p0]); await Future<void>.value(); }, onPanUpdate: onPanUpdateRaw == null ? null : ($flutter_16.DragUpdateDetails p0) async { D4.callInterpreterCallback(visitor!, onPanUpdateRaw, [p0]); await Future<void>.value(); }, onPanEnd: onPanEndRaw == null ? null : ($flutter_16.DragEndDetails p0) async { D4.callInterpreterCallback(visitor!, onPanEndRaw, [p0]); await Future<void>.value(); }, onPanCancel: onPanCancelRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onPanCancelRaw, []); await Future<void>.value(); }, onScaleStart: onScaleStartRaw == null ? null : ($flutter_27.ScaleStartDetails p0) async { D4.callInterpreterCallback(visitor!, onScaleStartRaw, [p0]); await Future<void>.value(); }, onScaleUpdate: onScaleUpdateRaw == null ? null : ($flutter_27.ScaleUpdateDetails p0) async { D4.callInterpreterCallback(visitor!, onScaleUpdateRaw, [p0]); await Future<void>.value(); }, onScaleEnd: onScaleEndRaw == null ? null : ($flutter_27.ScaleEndDetails p0) async { D4.callInterpreterCallback(visitor!, onScaleEndRaw, [p0]); await Future<void>.value(); }, behavior: behavior, excludeFromSemantics: excludeFromSemantics, dragStartBehavior: dragStartBehavior, trackpadScrollCausesScale: trackpadScrollCausesScale, supportedDevices: supportedDevices, trackpadScrollToScaleFactor: trackpadScrollToScaleFactor);
         }
         throw StateError('Unreachable: all named parameter combinations should be covered');
       },
@@ -43427,7 +43427,7 @@ BridgedClass _createRawGestureDetectorStateBridge() {
           throw ArgumentError('setState: Missing required argument "fn" at position 0');
         }
         final fnRaw = positional[0];
-        t.setState(() async { D4.callInterpreterCallback(visitor!, fnRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.setState(() async { D4.callInterpreterCallback(visitor!, fnRaw, []); await Future<void>.value(); });
         return null;
       },
       'deactivate': (visitor, target, positional, named, typeArgs) {
@@ -45919,7 +45919,7 @@ BridgedClass _createImplicitlyAnimatedWidgetStateBridge() {
           throw ArgumentError('setState: Missing required argument "fn" at position 0');
         }
         final fnRaw = positional[0];
-        t.setState(() async { D4.callInterpreterCallback(visitor!, fnRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.setState(() async { D4.callInterpreterCallback(visitor!, fnRaw, []); await Future<void>.value(); });
         return null;
       },
       'deactivate': (visitor, target, positional, named, typeArgs) {
@@ -45992,7 +45992,7 @@ BridgedClass _createImplicitlyAnimatedWidgetStateBridge() {
           throw ArgumentError('createTicker: Missing required argument "onTick" at position 0');
         }
         final onTickRaw = positional[0];
-        return t.createTicker((Duration p0) async { D4.callInterpreterCallback(visitor!, onTickRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        return t.createTicker((Duration p0) async { D4.callInterpreterCallback(visitor!, onTickRaw, [p0]); await Future<void>.value(); });
       },
     },
     methodSignatures: {
@@ -46068,7 +46068,7 @@ BridgedClass _createAnimatedWidgetBaseStateBridge() {
           throw ArgumentError('setState: Missing required argument "fn" at position 0');
         }
         final fnRaw = positional[0];
-        t.setState(() async { D4.callInterpreterCallback(visitor!, fnRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.setState(() async { D4.callInterpreterCallback(visitor!, fnRaw, []); await Future<void>.value(); });
         return null;
       },
       'deactivate': (visitor, target, positional, named, typeArgs) {
@@ -46141,7 +46141,7 @@ BridgedClass _createAnimatedWidgetBaseStateBridge() {
           throw ArgumentError('createTicker: Missing required argument "onTick" at position 0');
         }
         final onTickRaw = positional[0];
-        return t.createTicker((Duration p0) async { D4.callInterpreterCallback(visitor!, onTickRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        return t.createTicker((Duration p0) async { D4.callInterpreterCallback(visitor!, onTickRaw, [p0]); await Future<void>.value(); });
       },
     },
     methodSignatures: {
@@ -46201,7 +46201,7 @@ BridgedClass _createAnimatedContainerBridge() {
         final curve = D4.getNamedArgWithDefault<$flutter_5.Curve>(named, 'curve', $flutter_136.Curves.linear);
         final duration = D4.getRequiredNamedArg<Duration>(named, 'duration', 'AnimatedContainer');
         final onEndRaw = named['onEnd'];
-        return $flutter_176.AnimatedContainer(key: key, alignment: alignment, padding: padding, color: color, decoration: decoration, foregroundDecoration: foregroundDecoration, width: width, height: height, constraints: constraints, margin: margin, transform: transform, transformAlignment: transformAlignment, child: child, clipBehavior: clipBehavior, curve: curve, duration: duration, onEnd: onEndRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onEndRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        return $flutter_176.AnimatedContainer(key: key, alignment: alignment, padding: padding, color: color, decoration: decoration, foregroundDecoration: foregroundDecoration, width: width, height: height, constraints: constraints, margin: margin, transform: transform, transformAlignment: transformAlignment, child: child, clipBehavior: clipBehavior, curve: curve, duration: duration, onEnd: onEndRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onEndRaw, []); await Future<void>.value(); });
       },
     },
     getters: {
@@ -46330,7 +46330,7 @@ BridgedClass _createAnimatedPaddingBridge() {
         final curve = D4.getNamedArgWithDefault<$flutter_5.Curve>(named, 'curve', $flutter_136.Curves.linear);
         final duration = D4.getRequiredNamedArg<Duration>(named, 'duration', 'AnimatedPadding');
         final onEndRaw = named['onEnd'];
-        return $flutter_176.AnimatedPadding(key: key, padding: padding, child: child, curve: curve, duration: duration, onEnd: onEndRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onEndRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        return $flutter_176.AnimatedPadding(key: key, padding: padding, child: child, curve: curve, duration: duration, onEnd: onEndRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onEndRaw, []); await Future<void>.value(); });
       },
     },
     getters: {
@@ -46445,7 +46445,7 @@ BridgedClass _createAnimatedAlignBridge() {
         final curve = D4.getNamedArgWithDefault<$flutter_5.Curve>(named, 'curve', $flutter_136.Curves.linear);
         final duration = D4.getRequiredNamedArg<Duration>(named, 'duration', 'AnimatedAlign');
         final onEndRaw = named['onEnd'];
-        return $flutter_176.AnimatedAlign(key: key, alignment: alignment, child: child, heightFactor: heightFactor, widthFactor: widthFactor, curve: curve, duration: duration, onEnd: onEndRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onEndRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        return $flutter_176.AnimatedAlign(key: key, alignment: alignment, child: child, heightFactor: heightFactor, widthFactor: widthFactor, curve: curve, duration: duration, onEnd: onEndRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onEndRaw, []); await Future<void>.value(); });
       },
     },
     getters: {
@@ -46567,7 +46567,7 @@ BridgedClass _createAnimatedPositionedBridge() {
         final curve = D4.getNamedArgWithDefault<$flutter_5.Curve>(named, 'curve', $flutter_136.Curves.linear);
         final duration = D4.getRequiredNamedArg<Duration>(named, 'duration', 'AnimatedPositioned');
         final onEndRaw = named['onEnd'];
-        return $flutter_176.AnimatedPositioned(key: key, child: child, left: left, top: top, right: right, bottom: bottom, width: width, height: height, curve: curve, duration: duration, onEnd: onEndRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onEndRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        return $flutter_176.AnimatedPositioned(key: key, child: child, left: left, top: top, right: right, bottom: bottom, width: width, height: height, curve: curve, duration: duration, onEnd: onEndRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onEndRaw, []); await Future<void>.value(); });
       },
       'fromRect': (visitor, positional, named) {
         final key = D4.getOptionalNamedArg<$flutter_11.Key?>(named, 'key');
@@ -46576,7 +46576,7 @@ BridgedClass _createAnimatedPositionedBridge() {
         final curve = D4.getNamedArgWithDefault<$flutter_5.Curve>(named, 'curve', $flutter_136.Curves.linear);
         final duration = D4.getRequiredNamedArg<Duration>(named, 'duration', 'AnimatedPositioned');
         final onEndRaw = named['onEnd'];
-        return $flutter_176.AnimatedPositioned.fromRect(key: key, child: child, rect: rect, curve: curve, duration: duration, onEnd: onEndRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onEndRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        return $flutter_176.AnimatedPositioned.fromRect(key: key, child: child, rect: rect, curve: curve, duration: duration, onEnd: onEndRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onEndRaw, []); await Future<void>.value(); });
       },
     },
     getters: {
@@ -46705,7 +46705,7 @@ BridgedClass _createAnimatedPositionedDirectionalBridge() {
         final curve = D4.getNamedArgWithDefault<$flutter_5.Curve>(named, 'curve', $flutter_136.Curves.linear);
         final duration = D4.getRequiredNamedArg<Duration>(named, 'duration', 'AnimatedPositionedDirectional');
         final onEndRaw = named['onEnd'];
-        return $flutter_176.AnimatedPositionedDirectional(key: key, child: child, start: start, top: top, end: end, bottom: bottom, width: width, height: height, curve: curve, duration: duration, onEnd: onEndRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onEndRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        return $flutter_176.AnimatedPositionedDirectional(key: key, child: child, start: start, top: top, end: end, bottom: bottom, width: width, height: height, curve: curve, duration: duration, onEnd: onEndRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onEndRaw, []); await Future<void>.value(); });
       },
     },
     getters: {
@@ -46830,7 +46830,7 @@ BridgedClass _createAnimatedScaleBridge() {
         final curve = D4.getNamedArgWithDefault<$flutter_5.Curve>(named, 'curve', $flutter_136.Curves.linear);
         final duration = D4.getRequiredNamedArg<Duration>(named, 'duration', 'AnimatedScale');
         final onEndRaw = named['onEnd'];
-        return $flutter_176.AnimatedScale(key: key, child: child, scale: scale, alignment: alignment, filterQuality: filterQuality, curve: curve, duration: duration, onEnd: onEndRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onEndRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        return $flutter_176.AnimatedScale(key: key, child: child, scale: scale, alignment: alignment, filterQuality: filterQuality, curve: curve, duration: duration, onEnd: onEndRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onEndRaw, []); await Future<void>.value(); });
       },
     },
     getters: {
@@ -46949,7 +46949,7 @@ BridgedClass _createAnimatedRotationBridge() {
         final curve = D4.getNamedArgWithDefault<$flutter_5.Curve>(named, 'curve', $flutter_136.Curves.linear);
         final duration = D4.getRequiredNamedArg<Duration>(named, 'duration', 'AnimatedRotation');
         final onEndRaw = named['onEnd'];
-        return $flutter_176.AnimatedRotation(key: key, child: child, turns: turns, alignment: alignment, filterQuality: filterQuality, curve: curve, duration: duration, onEnd: onEndRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onEndRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        return $flutter_176.AnimatedRotation(key: key, child: child, turns: turns, alignment: alignment, filterQuality: filterQuality, curve: curve, duration: duration, onEnd: onEndRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onEndRaw, []); await Future<void>.value(); });
       },
     },
     getters: {
@@ -47066,7 +47066,7 @@ BridgedClass _createAnimatedSlideBridge() {
         final curve = D4.getNamedArgWithDefault<$flutter_5.Curve>(named, 'curve', $flutter_136.Curves.linear);
         final duration = D4.getRequiredNamedArg<Duration>(named, 'duration', 'AnimatedSlide');
         final onEndRaw = named['onEnd'];
-        return $flutter_176.AnimatedSlide(key: key, child: child, offset: offset, curve: curve, duration: duration, onEnd: onEndRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onEndRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        return $flutter_176.AnimatedSlide(key: key, child: child, offset: offset, curve: curve, duration: duration, onEnd: onEndRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onEndRaw, []); await Future<void>.value(); });
       },
     },
     getters: {
@@ -47180,7 +47180,7 @@ BridgedClass _createAnimatedOpacityBridge() {
         final duration = D4.getRequiredNamedArg<Duration>(named, 'duration', 'AnimatedOpacity');
         final onEndRaw = named['onEnd'];
         final alwaysIncludeSemantics = D4.getNamedArgWithDefault<bool>(named, 'alwaysIncludeSemantics', false);
-        return $flutter_176.AnimatedOpacity(key: key, child: child, opacity: opacity, curve: curve, duration: duration, onEnd: onEndRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onEndRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, alwaysIncludeSemantics: alwaysIncludeSemantics);
+        return $flutter_176.AnimatedOpacity(key: key, child: child, opacity: opacity, curve: curve, duration: duration, onEnd: onEndRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onEndRaw, []); await Future<void>.value(); }, alwaysIncludeSemantics: alwaysIncludeSemantics);
       },
     },
     getters: {
@@ -47296,7 +47296,7 @@ BridgedClass _createSliverAnimatedOpacityBridge() {
         final duration = D4.getRequiredNamedArg<Duration>(named, 'duration', 'SliverAnimatedOpacity');
         final onEndRaw = named['onEnd'];
         final alwaysIncludeSemantics = D4.getNamedArgWithDefault<bool>(named, 'alwaysIncludeSemantics', false);
-        return $flutter_176.SliverAnimatedOpacity(key: key, sliver: sliver, opacity: opacity, curve: curve, duration: duration, onEnd: onEndRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onEndRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, alwaysIncludeSemantics: alwaysIncludeSemantics);
+        return $flutter_176.SliverAnimatedOpacity(key: key, sliver: sliver, opacity: opacity, curve: curve, duration: duration, onEnd: onEndRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onEndRaw, []); await Future<void>.value(); }, alwaysIncludeSemantics: alwaysIncludeSemantics);
       },
     },
     getters: {
@@ -47417,7 +47417,7 @@ BridgedClass _createAnimatedDefaultTextStyleBridge() {
         final curve = D4.getNamedArgWithDefault<$flutter_5.Curve>(named, 'curve', $flutter_136.Curves.linear);
         final duration = D4.getRequiredNamedArg<Duration>(named, 'duration', 'AnimatedDefaultTextStyle');
         final onEndRaw = named['onEnd'];
-        return $flutter_176.AnimatedDefaultTextStyle(key: key, child: child, style: style, textAlign: textAlign, softWrap: softWrap, overflow: overflow, maxLines: maxLines, textWidthBasis: textWidthBasis, textHeightBehavior: textHeightBehavior, curve: curve, duration: duration, onEnd: onEndRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onEndRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        return $flutter_176.AnimatedDefaultTextStyle(key: key, child: child, style: style, textAlign: textAlign, softWrap: softWrap, overflow: overflow, maxLines: maxLines, textWidthBasis: textWidthBasis, textHeightBehavior: textHeightBehavior, curve: curve, duration: duration, onEnd: onEndRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onEndRaw, []); await Future<void>.value(); });
       },
     },
     getters: {
@@ -47549,7 +47549,7 @@ BridgedClass _createAnimatedPhysicalModelBridge() {
         final curve = D4.getNamedArgWithDefault<$flutter_5.Curve>(named, 'curve', $flutter_136.Curves.linear);
         final duration = D4.getRequiredNamedArg<Duration>(named, 'duration', 'AnimatedPhysicalModel');
         final onEndRaw = named['onEnd'];
-        return $flutter_176.AnimatedPhysicalModel(key: key, child: child, shape: shape, clipBehavior: clipBehavior, borderRadius: borderRadius, elevation: elevation, color: color, animateColor: animateColor, shadowColor: shadowColor, animateShadowColor: animateShadowColor, curve: curve, duration: duration, onEnd: onEndRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onEndRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        return $flutter_176.AnimatedPhysicalModel(key: key, child: child, shape: shape, clipBehavior: clipBehavior, borderRadius: borderRadius, elevation: elevation, color: color, animateColor: animateColor, shadowColor: shadowColor, animateShadowColor: animateShadowColor, curve: curve, duration: duration, onEnd: onEndRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onEndRaw, []); await Future<void>.value(); });
       },
     },
     getters: {
@@ -47678,7 +47678,7 @@ BridgedClass _createAnimatedFractionallySizedBoxBridge() {
         final curve = D4.getNamedArgWithDefault<$flutter_5.Curve>(named, 'curve', $flutter_136.Curves.linear);
         final duration = D4.getRequiredNamedArg<Duration>(named, 'duration', 'AnimatedFractionallySizedBox');
         final onEndRaw = named['onEnd'];
-        return $flutter_176.AnimatedFractionallySizedBox(key: key, alignment: alignment, child: child, heightFactor: heightFactor, widthFactor: widthFactor, curve: curve, duration: duration, onEnd: onEndRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onEndRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        return $flutter_176.AnimatedFractionallySizedBox(key: key, alignment: alignment, child: child, heightFactor: heightFactor, widthFactor: widthFactor, curve: curve, duration: duration, onEnd: onEndRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onEndRaw, []); await Future<void>.value(); });
       },
     },
     getters: {
@@ -48372,7 +48372,7 @@ BridgedClass _createInheritedModelElementBridge() {
           throw ArgumentError('visitChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_165.Element p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.visitChildren(($flutter_165.Element p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
         return null;
       },
       'debugVisitOnstageChildren': (visitor, target, positional, named, typeArgs) {
@@ -48382,7 +48382,7 @@ BridgedClass _createInheritedModelElementBridge() {
           throw ArgumentError('debugVisitOnstageChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.debugVisitOnstageChildren(($flutter_165.Element p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.debugVisitOnstageChildren(($flutter_165.Element p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
         return null;
       },
       'visitChildElements': (visitor, target, positional, named, typeArgs) {
@@ -48392,7 +48392,7 @@ BridgedClass _createInheritedModelElementBridge() {
           throw ArgumentError('visitChildElements: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildElements(($flutter_165.Element p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.visitChildElements(($flutter_165.Element p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
         return null;
       },
       'updateChild': (visitor, target, positional, named, typeArgs) {
@@ -49064,20 +49064,20 @@ BridgedClass _createInteractiveViewerBridge() {
         final trackpadScrollCausesScale = D4.getNamedArgWithDefault<bool>(named, 'trackpadScrollCausesScale', false);
         final child = D4.getRequiredNamedArg<$flutter_165.Widget>(named, 'child', 'InteractiveViewer');
         if (!named.containsKey('interactionEndFrictionCoefficient') && !named.containsKey('scaleFactor')) {
-          return $flutter_181.InteractiveViewer(key: key, clipBehavior: clipBehavior, panAxis: panAxis, boundaryMargin: boundaryMargin, constrained: constrained, maxScale: maxScale, minScale: minScale, onInteractionEnd: onInteractionEndRaw == null ? null : ($flutter_27.ScaleEndDetails p0) async { D4.callInterpreterCallback(visitor!, onInteractionEndRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onInteractionStart: onInteractionStartRaw == null ? null : ($flutter_27.ScaleStartDetails p0) async { D4.callInterpreterCallback(visitor!, onInteractionStartRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onInteractionUpdate: onInteractionUpdateRaw == null ? null : ($flutter_27.ScaleUpdateDetails p0) async { D4.callInterpreterCallback(visitor!, onInteractionUpdateRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, panEnabled: panEnabled, scaleEnabled: scaleEnabled, transformationController: transformationController, alignment: alignment, trackpadScrollCausesScale: trackpadScrollCausesScale, child: child);
+          return $flutter_181.InteractiveViewer(key: key, clipBehavior: clipBehavior, panAxis: panAxis, boundaryMargin: boundaryMargin, constrained: constrained, maxScale: maxScale, minScale: minScale, onInteractionEnd: onInteractionEndRaw == null ? null : ($flutter_27.ScaleEndDetails p0) async { D4.callInterpreterCallback(visitor!, onInteractionEndRaw, [p0]); await Future<void>.value(); }, onInteractionStart: onInteractionStartRaw == null ? null : ($flutter_27.ScaleStartDetails p0) async { D4.callInterpreterCallback(visitor!, onInteractionStartRaw, [p0]); await Future<void>.value(); }, onInteractionUpdate: onInteractionUpdateRaw == null ? null : ($flutter_27.ScaleUpdateDetails p0) async { D4.callInterpreterCallback(visitor!, onInteractionUpdateRaw, [p0]); await Future<void>.value(); }, panEnabled: panEnabled, scaleEnabled: scaleEnabled, transformationController: transformationController, alignment: alignment, trackpadScrollCausesScale: trackpadScrollCausesScale, child: child);
         }
         if (named.containsKey('interactionEndFrictionCoefficient') && !named.containsKey('scaleFactor')) {
           final interactionEndFrictionCoefficient = D4.getRequiredNamedArg<double>(named, 'interactionEndFrictionCoefficient', 'InteractiveViewer');
-          return $flutter_181.InteractiveViewer(key: key, clipBehavior: clipBehavior, panAxis: panAxis, boundaryMargin: boundaryMargin, constrained: constrained, maxScale: maxScale, minScale: minScale, onInteractionEnd: onInteractionEndRaw == null ? null : ($flutter_27.ScaleEndDetails p0) async { D4.callInterpreterCallback(visitor!, onInteractionEndRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onInteractionStart: onInteractionStartRaw == null ? null : ($flutter_27.ScaleStartDetails p0) async { D4.callInterpreterCallback(visitor!, onInteractionStartRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onInteractionUpdate: onInteractionUpdateRaw == null ? null : ($flutter_27.ScaleUpdateDetails p0) async { D4.callInterpreterCallback(visitor!, onInteractionUpdateRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, panEnabled: panEnabled, scaleEnabled: scaleEnabled, transformationController: transformationController, alignment: alignment, trackpadScrollCausesScale: trackpadScrollCausesScale, child: child, interactionEndFrictionCoefficient: interactionEndFrictionCoefficient);
+          return $flutter_181.InteractiveViewer(key: key, clipBehavior: clipBehavior, panAxis: panAxis, boundaryMargin: boundaryMargin, constrained: constrained, maxScale: maxScale, minScale: minScale, onInteractionEnd: onInteractionEndRaw == null ? null : ($flutter_27.ScaleEndDetails p0) async { D4.callInterpreterCallback(visitor!, onInteractionEndRaw, [p0]); await Future<void>.value(); }, onInteractionStart: onInteractionStartRaw == null ? null : ($flutter_27.ScaleStartDetails p0) async { D4.callInterpreterCallback(visitor!, onInteractionStartRaw, [p0]); await Future<void>.value(); }, onInteractionUpdate: onInteractionUpdateRaw == null ? null : ($flutter_27.ScaleUpdateDetails p0) async { D4.callInterpreterCallback(visitor!, onInteractionUpdateRaw, [p0]); await Future<void>.value(); }, panEnabled: panEnabled, scaleEnabled: scaleEnabled, transformationController: transformationController, alignment: alignment, trackpadScrollCausesScale: trackpadScrollCausesScale, child: child, interactionEndFrictionCoefficient: interactionEndFrictionCoefficient);
         }
         if (!named.containsKey('interactionEndFrictionCoefficient') && named.containsKey('scaleFactor')) {
           final scaleFactor = D4.getRequiredNamedArg<double>(named, 'scaleFactor', 'InteractiveViewer');
-          return $flutter_181.InteractiveViewer(key: key, clipBehavior: clipBehavior, panAxis: panAxis, boundaryMargin: boundaryMargin, constrained: constrained, maxScale: maxScale, minScale: minScale, onInteractionEnd: onInteractionEndRaw == null ? null : ($flutter_27.ScaleEndDetails p0) async { D4.callInterpreterCallback(visitor!, onInteractionEndRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onInteractionStart: onInteractionStartRaw == null ? null : ($flutter_27.ScaleStartDetails p0) async { D4.callInterpreterCallback(visitor!, onInteractionStartRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onInteractionUpdate: onInteractionUpdateRaw == null ? null : ($flutter_27.ScaleUpdateDetails p0) async { D4.callInterpreterCallback(visitor!, onInteractionUpdateRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, panEnabled: panEnabled, scaleEnabled: scaleEnabled, transformationController: transformationController, alignment: alignment, trackpadScrollCausesScale: trackpadScrollCausesScale, child: child, scaleFactor: scaleFactor);
+          return $flutter_181.InteractiveViewer(key: key, clipBehavior: clipBehavior, panAxis: panAxis, boundaryMargin: boundaryMargin, constrained: constrained, maxScale: maxScale, minScale: minScale, onInteractionEnd: onInteractionEndRaw == null ? null : ($flutter_27.ScaleEndDetails p0) async { D4.callInterpreterCallback(visitor!, onInteractionEndRaw, [p0]); await Future<void>.value(); }, onInteractionStart: onInteractionStartRaw == null ? null : ($flutter_27.ScaleStartDetails p0) async { D4.callInterpreterCallback(visitor!, onInteractionStartRaw, [p0]); await Future<void>.value(); }, onInteractionUpdate: onInteractionUpdateRaw == null ? null : ($flutter_27.ScaleUpdateDetails p0) async { D4.callInterpreterCallback(visitor!, onInteractionUpdateRaw, [p0]); await Future<void>.value(); }, panEnabled: panEnabled, scaleEnabled: scaleEnabled, transformationController: transformationController, alignment: alignment, trackpadScrollCausesScale: trackpadScrollCausesScale, child: child, scaleFactor: scaleFactor);
         }
         if (named.containsKey('interactionEndFrictionCoefficient') && named.containsKey('scaleFactor')) {
           final interactionEndFrictionCoefficient = D4.getRequiredNamedArg<double>(named, 'interactionEndFrictionCoefficient', 'InteractiveViewer');
           final scaleFactor = D4.getRequiredNamedArg<double>(named, 'scaleFactor', 'InteractiveViewer');
-          return $flutter_181.InteractiveViewer(key: key, clipBehavior: clipBehavior, panAxis: panAxis, boundaryMargin: boundaryMargin, constrained: constrained, maxScale: maxScale, minScale: minScale, onInteractionEnd: onInteractionEndRaw == null ? null : ($flutter_27.ScaleEndDetails p0) async { D4.callInterpreterCallback(visitor!, onInteractionEndRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onInteractionStart: onInteractionStartRaw == null ? null : ($flutter_27.ScaleStartDetails p0) async { D4.callInterpreterCallback(visitor!, onInteractionStartRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onInteractionUpdate: onInteractionUpdateRaw == null ? null : ($flutter_27.ScaleUpdateDetails p0) async { D4.callInterpreterCallback(visitor!, onInteractionUpdateRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, panEnabled: panEnabled, scaleEnabled: scaleEnabled, transformationController: transformationController, alignment: alignment, trackpadScrollCausesScale: trackpadScrollCausesScale, child: child, interactionEndFrictionCoefficient: interactionEndFrictionCoefficient, scaleFactor: scaleFactor);
+          return $flutter_181.InteractiveViewer(key: key, clipBehavior: clipBehavior, panAxis: panAxis, boundaryMargin: boundaryMargin, constrained: constrained, maxScale: maxScale, minScale: minScale, onInteractionEnd: onInteractionEndRaw == null ? null : ($flutter_27.ScaleEndDetails p0) async { D4.callInterpreterCallback(visitor!, onInteractionEndRaw, [p0]); await Future<void>.value(); }, onInteractionStart: onInteractionStartRaw == null ? null : ($flutter_27.ScaleStartDetails p0) async { D4.callInterpreterCallback(visitor!, onInteractionStartRaw, [p0]); await Future<void>.value(); }, onInteractionUpdate: onInteractionUpdateRaw == null ? null : ($flutter_27.ScaleUpdateDetails p0) async { D4.callInterpreterCallback(visitor!, onInteractionUpdateRaw, [p0]); await Future<void>.value(); }, panEnabled: panEnabled, scaleEnabled: scaleEnabled, transformationController: transformationController, alignment: alignment, trackpadScrollCausesScale: trackpadScrollCausesScale, child: child, interactionEndFrictionCoefficient: interactionEndFrictionCoefficient, scaleFactor: scaleFactor);
         }
         throw StateError('Unreachable: all named parameter combinations should be covered');
       },
@@ -49102,11 +49102,11 @@ BridgedClass _createInteractiveViewerBridge() {
         }
         final builderRaw = named['builder'];
         if (!named.containsKey('interactionEndFrictionCoefficient')) {
-          return $flutter_181.InteractiveViewer.builder(key: key, clipBehavior: clipBehavior, panAxis: panAxis, boundaryMargin: boundaryMargin, maxScale: maxScale, minScale: minScale, onInteractionEnd: onInteractionEndRaw == null ? null : ($flutter_27.ScaleEndDetails p0) async { D4.callInterpreterCallback(visitor!, onInteractionEndRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onInteractionStart: onInteractionStartRaw == null ? null : ($flutter_27.ScaleStartDetails p0) async { D4.callInterpreterCallback(visitor!, onInteractionStartRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onInteractionUpdate: onInteractionUpdateRaw == null ? null : ($flutter_27.ScaleUpdateDetails p0) async { D4.callInterpreterCallback(visitor!, onInteractionUpdateRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, panEnabled: panEnabled, scaleEnabled: scaleEnabled, scaleFactor: scaleFactor, transformationController: transformationController, alignment: alignment, trackpadScrollCausesScale: trackpadScrollCausesScale, builder: (($flutter_165.BuildContext p0, $vector_math_1.Quad p1) { return D4.extractBridgedArg<$flutter_165.Widget>(D4.callInterpreterCallback(visitor!, builderRaw, [p0, p1]), 'callback', visitor) as $flutter_165.Widget; }) as $flutter_165.Widget Function($flutter_165.BuildContext, $vector_math_1.Quad));
+          return $flutter_181.InteractiveViewer.builder(key: key, clipBehavior: clipBehavior, panAxis: panAxis, boundaryMargin: boundaryMargin, maxScale: maxScale, minScale: minScale, onInteractionEnd: onInteractionEndRaw == null ? null : ($flutter_27.ScaleEndDetails p0) async { D4.callInterpreterCallback(visitor!, onInteractionEndRaw, [p0]); await Future<void>.value(); }, onInteractionStart: onInteractionStartRaw == null ? null : ($flutter_27.ScaleStartDetails p0) async { D4.callInterpreterCallback(visitor!, onInteractionStartRaw, [p0]); await Future<void>.value(); }, onInteractionUpdate: onInteractionUpdateRaw == null ? null : ($flutter_27.ScaleUpdateDetails p0) async { D4.callInterpreterCallback(visitor!, onInteractionUpdateRaw, [p0]); await Future<void>.value(); }, panEnabled: panEnabled, scaleEnabled: scaleEnabled, scaleFactor: scaleFactor, transformationController: transformationController, alignment: alignment, trackpadScrollCausesScale: trackpadScrollCausesScale, builder: (($flutter_165.BuildContext p0, $vector_math_1.Quad p1) { return D4.extractBridgedArg<$flutter_165.Widget>(D4.callInterpreterCallback(visitor!, builderRaw, [p0, p1]), 'callback', visitor) as $flutter_165.Widget; }) as $flutter_165.Widget Function($flutter_165.BuildContext, $vector_math_1.Quad));
         }
         if (named.containsKey('interactionEndFrictionCoefficient')) {
           final interactionEndFrictionCoefficient = D4.getRequiredNamedArg<double>(named, 'interactionEndFrictionCoefficient', 'InteractiveViewer');
-          return $flutter_181.InteractiveViewer.builder(key: key, clipBehavior: clipBehavior, panAxis: panAxis, boundaryMargin: boundaryMargin, maxScale: maxScale, minScale: minScale, onInteractionEnd: onInteractionEndRaw == null ? null : ($flutter_27.ScaleEndDetails p0) async { D4.callInterpreterCallback(visitor!, onInteractionEndRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onInteractionStart: onInteractionStartRaw == null ? null : ($flutter_27.ScaleStartDetails p0) async { D4.callInterpreterCallback(visitor!, onInteractionStartRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onInteractionUpdate: onInteractionUpdateRaw == null ? null : ($flutter_27.ScaleUpdateDetails p0) async { D4.callInterpreterCallback(visitor!, onInteractionUpdateRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, panEnabled: panEnabled, scaleEnabled: scaleEnabled, scaleFactor: scaleFactor, transformationController: transformationController, alignment: alignment, trackpadScrollCausesScale: trackpadScrollCausesScale, builder: (($flutter_165.BuildContext p0, $vector_math_1.Quad p1) { return D4.extractBridgedArg<$flutter_165.Widget>(D4.callInterpreterCallback(visitor!, builderRaw, [p0, p1]), 'callback', visitor) as $flutter_165.Widget; }) as $flutter_165.Widget Function($flutter_165.BuildContext, $vector_math_1.Quad), interactionEndFrictionCoefficient: interactionEndFrictionCoefficient);
+          return $flutter_181.InteractiveViewer.builder(key: key, clipBehavior: clipBehavior, panAxis: panAxis, boundaryMargin: boundaryMargin, maxScale: maxScale, minScale: minScale, onInteractionEnd: onInteractionEndRaw == null ? null : ($flutter_27.ScaleEndDetails p0) async { D4.callInterpreterCallback(visitor!, onInteractionEndRaw, [p0]); await Future<void>.value(); }, onInteractionStart: onInteractionStartRaw == null ? null : ($flutter_27.ScaleStartDetails p0) async { D4.callInterpreterCallback(visitor!, onInteractionStartRaw, [p0]); await Future<void>.value(); }, onInteractionUpdate: onInteractionUpdateRaw == null ? null : ($flutter_27.ScaleUpdateDetails p0) async { D4.callInterpreterCallback(visitor!, onInteractionUpdateRaw, [p0]); await Future<void>.value(); }, panEnabled: panEnabled, scaleEnabled: scaleEnabled, scaleFactor: scaleFactor, transformationController: transformationController, alignment: alignment, trackpadScrollCausesScale: trackpadScrollCausesScale, builder: (($flutter_165.BuildContext p0, $vector_math_1.Quad p1) { return D4.extractBridgedArg<$flutter_165.Widget>(D4.callInterpreterCallback(visitor!, builderRaw, [p0, p1]), 'callback', visitor) as $flutter_165.Widget; }) as $flutter_165.Widget Function($flutter_165.BuildContext, $vector_math_1.Quad), interactionEndFrictionCoefficient: interactionEndFrictionCoefficient);
         }
         throw StateError('Unreachable: all named parameter combinations should be covered');
       },
@@ -49304,7 +49304,7 @@ BridgedClass _createTransformationControllerBridge() {
           throw ArgumentError('addListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
         return null;
       },
       'removeListener': (visitor, target, positional, named, typeArgs) {
@@ -49314,7 +49314,7 @@ BridgedClass _createTransformationControllerBridge() {
           throw ArgumentError('removeListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
         return null;
       },
       'dispose': (visitor, target, positional, named, typeArgs) {
@@ -49367,7 +49367,7 @@ BridgedClass _createKeyboardListenerBridge() {
         final includeSemantics = D4.getNamedArgWithDefault<bool>(named, 'includeSemantics', true);
         final onKeyEventRaw = named['onKeyEvent'];
         final child = D4.getRequiredNamedArg<$flutter_165.Widget>(named, 'child', 'KeyboardListener');
-        return $flutter_182.KeyboardListener(key: key, focusNode: focusNode, autofocus: autofocus, includeSemantics: includeSemantics, onKeyEvent: onKeyEventRaw == null ? null : ($flutter_104.KeyEvent p0) async { D4.callInterpreterCallback(visitor!, onKeyEventRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, child: child);
+        return $flutter_182.KeyboardListener(key: key, focusNode: focusNode, autofocus: autofocus, includeSemantics: includeSemantics, onKeyEvent: onKeyEventRaw == null ? null : ($flutter_104.KeyEvent p0) async { D4.callInterpreterCallback(visitor!, onKeyEventRaw, [p0]); await Future<void>.value(); }, child: child);
       },
     },
     getters: {
@@ -49920,7 +49920,7 @@ BridgedClass _createRenderAbstractLayoutBuilderMixinBridge() {
           throw ArgumentError('visitChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_67.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.visitChildren(($flutter_67.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
         return null;
       },
       'debugDescribeChildren': (visitor, target, positional, named, typeArgs) {
@@ -50020,7 +50020,7 @@ BridgedClass _createRenderAbstractLayoutBuilderMixinBridge() {
           throw ArgumentError('invokeLayoutCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        t.invokeLayoutCallback<$aux_flutter.Constraints>(($aux_flutter.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.invokeLayoutCallback<$aux_flutter.Constraints>(($aux_flutter.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
         return null;
       },
       'debugRegisterRepaintBoundaryPaint': (visitor, target, positional, named, typeArgs) {
@@ -50148,7 +50148,7 @@ BridgedClass _createRenderAbstractLayoutBuilderMixinBridge() {
           throw ArgumentError('visitChildrenForSemantics: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_67.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.visitChildrenForSemantics(($flutter_67.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
         return null;
       },
       'assembleSemanticsNode': (visitor, target, positional, named, typeArgs) {
@@ -50581,7 +50581,7 @@ BridgedClass _createFixedExtentScrollControllerBridge() {
         final debugLabel = D4.getOptionalNamedArg<String?>(named, 'debugLabel');
         final onAttachRaw = named['onAttach'];
         final onDetachRaw = named['onDetach'];
-        return $flutter_184.FixedExtentScrollController(initialItem: initialItem, keepScrollOffset: keepScrollOffset, debugLabel: debugLabel, onAttach: onAttachRaw == null ? null : ($flutter_232.ScrollPosition p0) async { D4.callInterpreterCallback(visitor!, onAttachRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onDetach: onDetachRaw == null ? null : ($flutter_232.ScrollPosition p0) async { D4.callInterpreterCallback(visitor!, onDetachRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        return $flutter_184.FixedExtentScrollController(initialItem: initialItem, keepScrollOffset: keepScrollOffset, debugLabel: debugLabel, onAttach: onAttachRaw == null ? null : ($flutter_232.ScrollPosition p0) async { D4.callInterpreterCallback(visitor!, onAttachRaw, [p0]); await Future<void>.value(); }, onDetach: onDetachRaw == null ? null : ($flutter_232.ScrollPosition p0) async { D4.callInterpreterCallback(visitor!, onDetachRaw, [p0]); await Future<void>.value(); });
       },
     },
     getters: {
@@ -50662,7 +50662,7 @@ BridgedClass _createFixedExtentScrollControllerBridge() {
           throw ArgumentError('addListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
         return null;
       },
       'removeListener': (visitor, target, positional, named, typeArgs) {
@@ -50672,7 +50672,7 @@ BridgedClass _createFixedExtentScrollControllerBridge() {
           throw ArgumentError('removeListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
         return null;
       },
       'notifyListeners': (visitor, target, positional, named, typeArgs) {
@@ -50990,7 +50990,7 @@ BridgedClass _createListWheelScrollViewBridge() {
           throw ArgumentError('ListWheelScrollView: Missing required named argument "children"');
         }
         final children = D4.coerceList<$flutter_165.Widget>(named['children'], 'children');
-        return $flutter_184.ListWheelScrollView(key: key, controller: controller, physics: physics, diameterRatio: diameterRatio, perspective: perspective, offAxisFraction: offAxisFraction, useMagnifier: useMagnifier, magnification: magnification, overAndUnderCenterOpacity: overAndUnderCenterOpacity, itemExtent: itemExtent, squeeze: squeeze, onSelectedItemChanged: onSelectedItemChangedRaw == null ? null : (int p0) async { D4.callInterpreterCallback(visitor!, onSelectedItemChangedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, renderChildrenOutsideViewport: renderChildrenOutsideViewport, clipBehavior: clipBehavior, hitTestBehavior: hitTestBehavior, restorationId: restorationId, scrollBehavior: scrollBehavior, dragStartBehavior: dragStartBehavior, changeReportingBehavior: changeReportingBehavior, children: children);
+        return $flutter_184.ListWheelScrollView(key: key, controller: controller, physics: physics, diameterRatio: diameterRatio, perspective: perspective, offAxisFraction: offAxisFraction, useMagnifier: useMagnifier, magnification: magnification, overAndUnderCenterOpacity: overAndUnderCenterOpacity, itemExtent: itemExtent, squeeze: squeeze, onSelectedItemChanged: onSelectedItemChangedRaw == null ? null : (int p0) async { D4.callInterpreterCallback(visitor!, onSelectedItemChangedRaw, [p0]); await Future<void>.value(); }, renderChildrenOutsideViewport: renderChildrenOutsideViewport, clipBehavior: clipBehavior, hitTestBehavior: hitTestBehavior, restorationId: restorationId, scrollBehavior: scrollBehavior, dragStartBehavior: dragStartBehavior, changeReportingBehavior: changeReportingBehavior, children: children);
       },
       'useDelegate': (visitor, positional, named) {
         final key = D4.getOptionalNamedArg<$flutter_11.Key?>(named, 'key');
@@ -51013,7 +51013,7 @@ BridgedClass _createListWheelScrollViewBridge() {
         final dragStartBehavior = D4.getNamedArgWithDefault<$flutter_26.DragStartBehavior>(named, 'dragStartBehavior', $flutter_26.DragStartBehavior.start);
         final changeReportingBehavior = D4.getNamedArgWithDefault<$flutter_184.ChangeReportingBehavior>(named, 'changeReportingBehavior', $flutter_184.ChangeReportingBehavior.onScrollUpdate);
         final childDelegate = D4.getRequiredNamedArg<$flutter_184.ListWheelChildDelegate>(named, 'childDelegate', 'ListWheelScrollView');
-        return $flutter_184.ListWheelScrollView.useDelegate(key: key, controller: controller, physics: physics, diameterRatio: diameterRatio, perspective: perspective, offAxisFraction: offAxisFraction, useMagnifier: useMagnifier, magnification: magnification, overAndUnderCenterOpacity: overAndUnderCenterOpacity, itemExtent: itemExtent, squeeze: squeeze, onSelectedItemChanged: onSelectedItemChangedRaw == null ? null : (int p0) async { D4.callInterpreterCallback(visitor!, onSelectedItemChangedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, renderChildrenOutsideViewport: renderChildrenOutsideViewport, clipBehavior: clipBehavior, hitTestBehavior: hitTestBehavior, restorationId: restorationId, scrollBehavior: scrollBehavior, dragStartBehavior: dragStartBehavior, changeReportingBehavior: changeReportingBehavior, childDelegate: childDelegate);
+        return $flutter_184.ListWheelScrollView.useDelegate(key: key, controller: controller, physics: physics, diameterRatio: diameterRatio, perspective: perspective, offAxisFraction: offAxisFraction, useMagnifier: useMagnifier, magnification: magnification, overAndUnderCenterOpacity: overAndUnderCenterOpacity, itemExtent: itemExtent, squeeze: squeeze, onSelectedItemChanged: onSelectedItemChangedRaw == null ? null : (int p0) async { D4.callInterpreterCallback(visitor!, onSelectedItemChangedRaw, [p0]); await Future<void>.value(); }, renderChildrenOutsideViewport: renderChildrenOutsideViewport, clipBehavior: clipBehavior, hitTestBehavior: hitTestBehavior, restorationId: restorationId, scrollBehavior: scrollBehavior, dragStartBehavior: dragStartBehavior, changeReportingBehavior: changeReportingBehavior, childDelegate: childDelegate);
       },
     },
     getters: {
@@ -51208,7 +51208,7 @@ BridgedClass _createListWheelElementBridge() {
           throw ArgumentError('visitChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_165.Element p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.visitChildren(($flutter_165.Element p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
         return null;
       },
       'debugVisitOnstageChildren': (visitor, target, positional, named, typeArgs) {
@@ -51218,7 +51218,7 @@ BridgedClass _createListWheelElementBridge() {
           throw ArgumentError('debugVisitOnstageChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.debugVisitOnstageChildren(($flutter_165.Element p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.debugVisitOnstageChildren(($flutter_165.Element p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
         return null;
       },
       'visitChildElements': (visitor, target, positional, named, typeArgs) {
@@ -51228,7 +51228,7 @@ BridgedClass _createListWheelElementBridge() {
           throw ArgumentError('visitChildElements: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildElements(($flutter_165.Element p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.visitChildElements(($flutter_165.Element p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
         return null;
       },
       'updateChild': (visitor, target, positional, named, typeArgs) {
@@ -52190,7 +52190,7 @@ BridgedClass _createLocalizationsResolverBridge() {
           throw ArgumentError('addListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
         return null;
       },
       'removeListener': (visitor, target, positional, named, typeArgs) {
@@ -52200,7 +52200,7 @@ BridgedClass _createLocalizationsResolverBridge() {
           throw ArgumentError('removeListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
         return null;
       },
       'notifyListeners': (visitor, target, positional, named, typeArgs) {
@@ -52464,7 +52464,7 @@ BridgedClass _createLookupBoundaryBridge() {
           throw ArgumentError('visitChildElements: Missing required argument "visitor" at position 1');
         }
         final visitor_Raw = positional[1];
-        final visitor_ = ($flutter_165.Element p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); };
+        final visitor_ = ($flutter_165.Element p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); };
         return $flutter_186.LookupBoundary.visitChildElements(context, visitor_);
       },
       'debugIsHidingAncestorWidgetOfExactType': (visitor, positional, named, typeArgs) {
@@ -53691,7 +53691,7 @@ BridgedClass _createModalBarrierBridge() {
         final barrierSemanticsDismissible = D4.getNamedArgWithDefault<bool?>(named, 'barrierSemanticsDismissible', true);
         final clipDetailsNotifier = D4.getOptionalNamedArg<$listen_1.ValueNotifier<$flutter_40.EdgeInsets>?>(named, 'clipDetailsNotifier');
         final semanticsOnTapHint = D4.getOptionalNamedArg<String?>(named, 'semanticsOnTapHint');
-        return $flutter_189.ModalBarrier(key: key, color: color, dismissible: dismissible, onDismiss: onDismissRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onDismissRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, semanticsLabel: semanticsLabel, barrierSemanticsDismissible: barrierSemanticsDismissible, clipDetailsNotifier: clipDetailsNotifier, semanticsOnTapHint: semanticsOnTapHint);
+        return $flutter_189.ModalBarrier(key: key, color: color, dismissible: dismissible, onDismiss: onDismissRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onDismissRaw, []); await Future<void>.value(); }, semanticsLabel: semanticsLabel, barrierSemanticsDismissible: barrierSemanticsDismissible, clipDetailsNotifier: clipDetailsNotifier, semanticsOnTapHint: semanticsOnTapHint);
       },
     },
     getters: {
@@ -53812,7 +53812,7 @@ BridgedClass _createAnimatedModalBarrierBridge() {
         final onDismissRaw = named['onDismiss'];
         final clipDetailsNotifier = D4.getOptionalNamedArg<$listen_1.ValueNotifier<$flutter_40.EdgeInsets>?>(named, 'clipDetailsNotifier');
         final semanticsOnTapHint = D4.getOptionalNamedArg<String?>(named, 'semanticsOnTapHint');
-        return $flutter_189.AnimatedModalBarrier(key: key, color: color, dismissible: dismissible, semanticsLabel: semanticsLabel, barrierSemanticsDismissible: barrierSemanticsDismissible, onDismiss: onDismissRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onDismissRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, clipDetailsNotifier: clipDetailsNotifier, semanticsOnTapHint: semanticsOnTapHint);
+        return $flutter_189.AnimatedModalBarrier(key: key, color: color, dismissible: dismissible, semanticsLabel: semanticsLabel, barrierSemanticsDismissible: barrierSemanticsDismissible, onDismiss: onDismissRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onDismissRaw, []); await Future<void>.value(); }, clipDetailsNotifier: clipDetailsNotifier, semanticsOnTapHint: semanticsOnTapHint);
       },
     },
     getters: {
@@ -54677,84 +54677,84 @@ BridgedClass _createNavigatorBridge() {
         final restorationScopeId = D4.getOptionalNamedArg<String?>(named, 'restorationScopeId');
         final onDidRemovePageRaw = named['onDidRemovePage'];
         if (!named.containsKey('pages') && !named.containsKey('onGenerateInitialRoutes') && !named.containsKey('transitionDelegate') && !named.containsKey('routeTraversalEdgeBehavior') && !named.containsKey('routeDirectionalTraversalEdgeBehavior')) {
-          return $flutter_191.Navigator(key: key, onPopPage: onPopPageRaw == null ? null : (($flutter_191.Route<dynamic> p0, dynamic p1) { return D4.callInterpreterCallback(visitor!, onPopPageRaw, [p0, p1]) as bool; }) as bool Function($flutter_191.Route<dynamic>, dynamic), initialRoute: initialRoute, onGenerateRoute: onGenerateRouteRaw == null ? null : (($flutter_191.RouteSettings p0) { return D4.extractBridgedArg<$flutter_191.Route<dynamic>?>(D4.callInterpreterCallback(visitor!, onGenerateRouteRaw, [p0]), 'callback', visitor) as $flutter_191.Route<dynamic>?; }) as $flutter_191.Route<dynamic>? Function($flutter_191.RouteSettings), onUnknownRoute: onUnknownRouteRaw == null ? null : (($flutter_191.RouteSettings p0) { return D4.extractBridgedArg<$flutter_191.Route<dynamic>?>(D4.callInterpreterCallback(visitor!, onUnknownRouteRaw, [p0]), 'callback', visitor) as $flutter_191.Route<dynamic>?; }) as $flutter_191.Route<dynamic>? Function($flutter_191.RouteSettings), reportsRouteUpdateToEngine: reportsRouteUpdateToEngine, clipBehavior: clipBehavior, observers: observers, requestFocus: requestFocus, restorationScopeId: restorationScopeId, onDidRemovePage: onDidRemovePageRaw == null ? null : ($flutter_191.Page<Object?> p0) async { D4.callInterpreterCallback(visitor!, onDidRemovePageRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+          return $flutter_191.Navigator(key: key, onPopPage: onPopPageRaw == null ? null : (($flutter_191.Route<dynamic> p0, dynamic p1) { return D4.callInterpreterCallback(visitor!, onPopPageRaw, [p0, p1]) as bool; }) as bool Function($flutter_191.Route<dynamic>, dynamic), initialRoute: initialRoute, onGenerateRoute: onGenerateRouteRaw == null ? null : (($flutter_191.RouteSettings p0) { return D4.extractBridgedArg<$flutter_191.Route<dynamic>?>(D4.callInterpreterCallback(visitor!, onGenerateRouteRaw, [p0]), 'callback', visitor) as $flutter_191.Route<dynamic>?; }) as $flutter_191.Route<dynamic>? Function($flutter_191.RouteSettings), onUnknownRoute: onUnknownRouteRaw == null ? null : (($flutter_191.RouteSettings p0) { return D4.extractBridgedArg<$flutter_191.Route<dynamic>?>(D4.callInterpreterCallback(visitor!, onUnknownRouteRaw, [p0]), 'callback', visitor) as $flutter_191.Route<dynamic>?; }) as $flutter_191.Route<dynamic>? Function($flutter_191.RouteSettings), reportsRouteUpdateToEngine: reportsRouteUpdateToEngine, clipBehavior: clipBehavior, observers: observers, requestFocus: requestFocus, restorationScopeId: restorationScopeId, onDidRemovePage: onDidRemovePageRaw == null ? null : ($flutter_191.Page<Object?> p0) async { D4.callInterpreterCallback(visitor!, onDidRemovePageRaw, [p0]); await Future<void>.value(); });
         }
         if (named.containsKey('pages') && !named.containsKey('onGenerateInitialRoutes') && !named.containsKey('transitionDelegate') && !named.containsKey('routeTraversalEdgeBehavior') && !named.containsKey('routeDirectionalTraversalEdgeBehavior')) {
           final pages = D4.coerceList<$flutter_191.Page>(named['pages'], 'pages');
-          return $flutter_191.Navigator(key: key, onPopPage: onPopPageRaw == null ? null : (($flutter_191.Route<dynamic> p0, dynamic p1) { return D4.callInterpreterCallback(visitor!, onPopPageRaw, [p0, p1]) as bool; }) as bool Function($flutter_191.Route<dynamic>, dynamic), initialRoute: initialRoute, onGenerateRoute: onGenerateRouteRaw == null ? null : (($flutter_191.RouteSettings p0) { return D4.extractBridgedArg<$flutter_191.Route<dynamic>?>(D4.callInterpreterCallback(visitor!, onGenerateRouteRaw, [p0]), 'callback', visitor) as $flutter_191.Route<dynamic>?; }) as $flutter_191.Route<dynamic>? Function($flutter_191.RouteSettings), onUnknownRoute: onUnknownRouteRaw == null ? null : (($flutter_191.RouteSettings p0) { return D4.extractBridgedArg<$flutter_191.Route<dynamic>?>(D4.callInterpreterCallback(visitor!, onUnknownRouteRaw, [p0]), 'callback', visitor) as $flutter_191.Route<dynamic>?; }) as $flutter_191.Route<dynamic>? Function($flutter_191.RouteSettings), reportsRouteUpdateToEngine: reportsRouteUpdateToEngine, clipBehavior: clipBehavior, observers: observers, requestFocus: requestFocus, restorationScopeId: restorationScopeId, onDidRemovePage: onDidRemovePageRaw == null ? null : ($flutter_191.Page<Object?> p0) async { D4.callInterpreterCallback(visitor!, onDidRemovePageRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, pages: pages);
+          return $flutter_191.Navigator(key: key, onPopPage: onPopPageRaw == null ? null : (($flutter_191.Route<dynamic> p0, dynamic p1) { return D4.callInterpreterCallback(visitor!, onPopPageRaw, [p0, p1]) as bool; }) as bool Function($flutter_191.Route<dynamic>, dynamic), initialRoute: initialRoute, onGenerateRoute: onGenerateRouteRaw == null ? null : (($flutter_191.RouteSettings p0) { return D4.extractBridgedArg<$flutter_191.Route<dynamic>?>(D4.callInterpreterCallback(visitor!, onGenerateRouteRaw, [p0]), 'callback', visitor) as $flutter_191.Route<dynamic>?; }) as $flutter_191.Route<dynamic>? Function($flutter_191.RouteSettings), onUnknownRoute: onUnknownRouteRaw == null ? null : (($flutter_191.RouteSettings p0) { return D4.extractBridgedArg<$flutter_191.Route<dynamic>?>(D4.callInterpreterCallback(visitor!, onUnknownRouteRaw, [p0]), 'callback', visitor) as $flutter_191.Route<dynamic>?; }) as $flutter_191.Route<dynamic>? Function($flutter_191.RouteSettings), reportsRouteUpdateToEngine: reportsRouteUpdateToEngine, clipBehavior: clipBehavior, observers: observers, requestFocus: requestFocus, restorationScopeId: restorationScopeId, onDidRemovePage: onDidRemovePageRaw == null ? null : ($flutter_191.Page<Object?> p0) async { D4.callInterpreterCallback(visitor!, onDidRemovePageRaw, [p0]); await Future<void>.value(); }, pages: pages);
         }
         if (!named.containsKey('pages') && named.containsKey('onGenerateInitialRoutes') && !named.containsKey('transitionDelegate') && !named.containsKey('routeTraversalEdgeBehavior') && !named.containsKey('routeDirectionalTraversalEdgeBehavior')) {
           final onGenerateInitialRoutesRaw = named['onGenerateInitialRoutes'];
           final onGenerateInitialRoutes = (($flutter_191.NavigatorState p0, String p1) { return D4.coerceList<$flutter_191.Route<dynamic>>(D4.callInterpreterCallback(visitor!, onGenerateInitialRoutesRaw, [p0, p1]), 'callback'); }) as List<$flutter_191.Route<dynamic>> Function($flutter_191.NavigatorState, String);
-          return $flutter_191.Navigator(key: key, onPopPage: onPopPageRaw == null ? null : (($flutter_191.Route<dynamic> p0, dynamic p1) { return D4.callInterpreterCallback(visitor!, onPopPageRaw, [p0, p1]) as bool; }) as bool Function($flutter_191.Route<dynamic>, dynamic), initialRoute: initialRoute, onGenerateRoute: onGenerateRouteRaw == null ? null : (($flutter_191.RouteSettings p0) { return D4.extractBridgedArg<$flutter_191.Route<dynamic>?>(D4.callInterpreterCallback(visitor!, onGenerateRouteRaw, [p0]), 'callback', visitor) as $flutter_191.Route<dynamic>?; }) as $flutter_191.Route<dynamic>? Function($flutter_191.RouteSettings), onUnknownRoute: onUnknownRouteRaw == null ? null : (($flutter_191.RouteSettings p0) { return D4.extractBridgedArg<$flutter_191.Route<dynamic>?>(D4.callInterpreterCallback(visitor!, onUnknownRouteRaw, [p0]), 'callback', visitor) as $flutter_191.Route<dynamic>?; }) as $flutter_191.Route<dynamic>? Function($flutter_191.RouteSettings), reportsRouteUpdateToEngine: reportsRouteUpdateToEngine, clipBehavior: clipBehavior, observers: observers, requestFocus: requestFocus, restorationScopeId: restorationScopeId, onDidRemovePage: onDidRemovePageRaw == null ? null : ($flutter_191.Page<Object?> p0) async { D4.callInterpreterCallback(visitor!, onDidRemovePageRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onGenerateInitialRoutes: onGenerateInitialRoutes);
+          return $flutter_191.Navigator(key: key, onPopPage: onPopPageRaw == null ? null : (($flutter_191.Route<dynamic> p0, dynamic p1) { return D4.callInterpreterCallback(visitor!, onPopPageRaw, [p0, p1]) as bool; }) as bool Function($flutter_191.Route<dynamic>, dynamic), initialRoute: initialRoute, onGenerateRoute: onGenerateRouteRaw == null ? null : (($flutter_191.RouteSettings p0) { return D4.extractBridgedArg<$flutter_191.Route<dynamic>?>(D4.callInterpreterCallback(visitor!, onGenerateRouteRaw, [p0]), 'callback', visitor) as $flutter_191.Route<dynamic>?; }) as $flutter_191.Route<dynamic>? Function($flutter_191.RouteSettings), onUnknownRoute: onUnknownRouteRaw == null ? null : (($flutter_191.RouteSettings p0) { return D4.extractBridgedArg<$flutter_191.Route<dynamic>?>(D4.callInterpreterCallback(visitor!, onUnknownRouteRaw, [p0]), 'callback', visitor) as $flutter_191.Route<dynamic>?; }) as $flutter_191.Route<dynamic>? Function($flutter_191.RouteSettings), reportsRouteUpdateToEngine: reportsRouteUpdateToEngine, clipBehavior: clipBehavior, observers: observers, requestFocus: requestFocus, restorationScopeId: restorationScopeId, onDidRemovePage: onDidRemovePageRaw == null ? null : ($flutter_191.Page<Object?> p0) async { D4.callInterpreterCallback(visitor!, onDidRemovePageRaw, [p0]); await Future<void>.value(); }, onGenerateInitialRoutes: onGenerateInitialRoutes);
         }
         if (named.containsKey('pages') && named.containsKey('onGenerateInitialRoutes') && !named.containsKey('transitionDelegate') && !named.containsKey('routeTraversalEdgeBehavior') && !named.containsKey('routeDirectionalTraversalEdgeBehavior')) {
           final pages = D4.coerceList<$flutter_191.Page>(named['pages'], 'pages');
           final onGenerateInitialRoutesRaw = named['onGenerateInitialRoutes'];
           final onGenerateInitialRoutes = (($flutter_191.NavigatorState p0, String p1) { return D4.coerceList<$flutter_191.Route<dynamic>>(D4.callInterpreterCallback(visitor!, onGenerateInitialRoutesRaw, [p0, p1]), 'callback'); }) as List<$flutter_191.Route<dynamic>> Function($flutter_191.NavigatorState, String);
-          return $flutter_191.Navigator(key: key, onPopPage: onPopPageRaw == null ? null : (($flutter_191.Route<dynamic> p0, dynamic p1) { return D4.callInterpreterCallback(visitor!, onPopPageRaw, [p0, p1]) as bool; }) as bool Function($flutter_191.Route<dynamic>, dynamic), initialRoute: initialRoute, onGenerateRoute: onGenerateRouteRaw == null ? null : (($flutter_191.RouteSettings p0) { return D4.extractBridgedArg<$flutter_191.Route<dynamic>?>(D4.callInterpreterCallback(visitor!, onGenerateRouteRaw, [p0]), 'callback', visitor) as $flutter_191.Route<dynamic>?; }) as $flutter_191.Route<dynamic>? Function($flutter_191.RouteSettings), onUnknownRoute: onUnknownRouteRaw == null ? null : (($flutter_191.RouteSettings p0) { return D4.extractBridgedArg<$flutter_191.Route<dynamic>?>(D4.callInterpreterCallback(visitor!, onUnknownRouteRaw, [p0]), 'callback', visitor) as $flutter_191.Route<dynamic>?; }) as $flutter_191.Route<dynamic>? Function($flutter_191.RouteSettings), reportsRouteUpdateToEngine: reportsRouteUpdateToEngine, clipBehavior: clipBehavior, observers: observers, requestFocus: requestFocus, restorationScopeId: restorationScopeId, onDidRemovePage: onDidRemovePageRaw == null ? null : ($flutter_191.Page<Object?> p0) async { D4.callInterpreterCallback(visitor!, onDidRemovePageRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, pages: pages, onGenerateInitialRoutes: onGenerateInitialRoutes);
+          return $flutter_191.Navigator(key: key, onPopPage: onPopPageRaw == null ? null : (($flutter_191.Route<dynamic> p0, dynamic p1) { return D4.callInterpreterCallback(visitor!, onPopPageRaw, [p0, p1]) as bool; }) as bool Function($flutter_191.Route<dynamic>, dynamic), initialRoute: initialRoute, onGenerateRoute: onGenerateRouteRaw == null ? null : (($flutter_191.RouteSettings p0) { return D4.extractBridgedArg<$flutter_191.Route<dynamic>?>(D4.callInterpreterCallback(visitor!, onGenerateRouteRaw, [p0]), 'callback', visitor) as $flutter_191.Route<dynamic>?; }) as $flutter_191.Route<dynamic>? Function($flutter_191.RouteSettings), onUnknownRoute: onUnknownRouteRaw == null ? null : (($flutter_191.RouteSettings p0) { return D4.extractBridgedArg<$flutter_191.Route<dynamic>?>(D4.callInterpreterCallback(visitor!, onUnknownRouteRaw, [p0]), 'callback', visitor) as $flutter_191.Route<dynamic>?; }) as $flutter_191.Route<dynamic>? Function($flutter_191.RouteSettings), reportsRouteUpdateToEngine: reportsRouteUpdateToEngine, clipBehavior: clipBehavior, observers: observers, requestFocus: requestFocus, restorationScopeId: restorationScopeId, onDidRemovePage: onDidRemovePageRaw == null ? null : ($flutter_191.Page<Object?> p0) async { D4.callInterpreterCallback(visitor!, onDidRemovePageRaw, [p0]); await Future<void>.value(); }, pages: pages, onGenerateInitialRoutes: onGenerateInitialRoutes);
         }
         if (!named.containsKey('pages') && !named.containsKey('onGenerateInitialRoutes') && named.containsKey('transitionDelegate') && !named.containsKey('routeTraversalEdgeBehavior') && !named.containsKey('routeDirectionalTraversalEdgeBehavior')) {
           final transitionDelegate = D4.getRequiredNamedArg<$flutter_191.TransitionDelegate>(named, 'transitionDelegate', 'Navigator');
-          return $flutter_191.Navigator(key: key, onPopPage: onPopPageRaw == null ? null : (($flutter_191.Route<dynamic> p0, dynamic p1) { return D4.callInterpreterCallback(visitor!, onPopPageRaw, [p0, p1]) as bool; }) as bool Function($flutter_191.Route<dynamic>, dynamic), initialRoute: initialRoute, onGenerateRoute: onGenerateRouteRaw == null ? null : (($flutter_191.RouteSettings p0) { return D4.extractBridgedArg<$flutter_191.Route<dynamic>?>(D4.callInterpreterCallback(visitor!, onGenerateRouteRaw, [p0]), 'callback', visitor) as $flutter_191.Route<dynamic>?; }) as $flutter_191.Route<dynamic>? Function($flutter_191.RouteSettings), onUnknownRoute: onUnknownRouteRaw == null ? null : (($flutter_191.RouteSettings p0) { return D4.extractBridgedArg<$flutter_191.Route<dynamic>?>(D4.callInterpreterCallback(visitor!, onUnknownRouteRaw, [p0]), 'callback', visitor) as $flutter_191.Route<dynamic>?; }) as $flutter_191.Route<dynamic>? Function($flutter_191.RouteSettings), reportsRouteUpdateToEngine: reportsRouteUpdateToEngine, clipBehavior: clipBehavior, observers: observers, requestFocus: requestFocus, restorationScopeId: restorationScopeId, onDidRemovePage: onDidRemovePageRaw == null ? null : ($flutter_191.Page<Object?> p0) async { D4.callInterpreterCallback(visitor!, onDidRemovePageRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, transitionDelegate: transitionDelegate);
+          return $flutter_191.Navigator(key: key, onPopPage: onPopPageRaw == null ? null : (($flutter_191.Route<dynamic> p0, dynamic p1) { return D4.callInterpreterCallback(visitor!, onPopPageRaw, [p0, p1]) as bool; }) as bool Function($flutter_191.Route<dynamic>, dynamic), initialRoute: initialRoute, onGenerateRoute: onGenerateRouteRaw == null ? null : (($flutter_191.RouteSettings p0) { return D4.extractBridgedArg<$flutter_191.Route<dynamic>?>(D4.callInterpreterCallback(visitor!, onGenerateRouteRaw, [p0]), 'callback', visitor) as $flutter_191.Route<dynamic>?; }) as $flutter_191.Route<dynamic>? Function($flutter_191.RouteSettings), onUnknownRoute: onUnknownRouteRaw == null ? null : (($flutter_191.RouteSettings p0) { return D4.extractBridgedArg<$flutter_191.Route<dynamic>?>(D4.callInterpreterCallback(visitor!, onUnknownRouteRaw, [p0]), 'callback', visitor) as $flutter_191.Route<dynamic>?; }) as $flutter_191.Route<dynamic>? Function($flutter_191.RouteSettings), reportsRouteUpdateToEngine: reportsRouteUpdateToEngine, clipBehavior: clipBehavior, observers: observers, requestFocus: requestFocus, restorationScopeId: restorationScopeId, onDidRemovePage: onDidRemovePageRaw == null ? null : ($flutter_191.Page<Object?> p0) async { D4.callInterpreterCallback(visitor!, onDidRemovePageRaw, [p0]); await Future<void>.value(); }, transitionDelegate: transitionDelegate);
         }
         if (named.containsKey('pages') && !named.containsKey('onGenerateInitialRoutes') && named.containsKey('transitionDelegate') && !named.containsKey('routeTraversalEdgeBehavior') && !named.containsKey('routeDirectionalTraversalEdgeBehavior')) {
           final pages = D4.coerceList<$flutter_191.Page>(named['pages'], 'pages');
           final transitionDelegate = D4.getRequiredNamedArg<$flutter_191.TransitionDelegate>(named, 'transitionDelegate', 'Navigator');
-          return $flutter_191.Navigator(key: key, onPopPage: onPopPageRaw == null ? null : (($flutter_191.Route<dynamic> p0, dynamic p1) { return D4.callInterpreterCallback(visitor!, onPopPageRaw, [p0, p1]) as bool; }) as bool Function($flutter_191.Route<dynamic>, dynamic), initialRoute: initialRoute, onGenerateRoute: onGenerateRouteRaw == null ? null : (($flutter_191.RouteSettings p0) { return D4.extractBridgedArg<$flutter_191.Route<dynamic>?>(D4.callInterpreterCallback(visitor!, onGenerateRouteRaw, [p0]), 'callback', visitor) as $flutter_191.Route<dynamic>?; }) as $flutter_191.Route<dynamic>? Function($flutter_191.RouteSettings), onUnknownRoute: onUnknownRouteRaw == null ? null : (($flutter_191.RouteSettings p0) { return D4.extractBridgedArg<$flutter_191.Route<dynamic>?>(D4.callInterpreterCallback(visitor!, onUnknownRouteRaw, [p0]), 'callback', visitor) as $flutter_191.Route<dynamic>?; }) as $flutter_191.Route<dynamic>? Function($flutter_191.RouteSettings), reportsRouteUpdateToEngine: reportsRouteUpdateToEngine, clipBehavior: clipBehavior, observers: observers, requestFocus: requestFocus, restorationScopeId: restorationScopeId, onDidRemovePage: onDidRemovePageRaw == null ? null : ($flutter_191.Page<Object?> p0) async { D4.callInterpreterCallback(visitor!, onDidRemovePageRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, pages: pages, transitionDelegate: transitionDelegate);
+          return $flutter_191.Navigator(key: key, onPopPage: onPopPageRaw == null ? null : (($flutter_191.Route<dynamic> p0, dynamic p1) { return D4.callInterpreterCallback(visitor!, onPopPageRaw, [p0, p1]) as bool; }) as bool Function($flutter_191.Route<dynamic>, dynamic), initialRoute: initialRoute, onGenerateRoute: onGenerateRouteRaw == null ? null : (($flutter_191.RouteSettings p0) { return D4.extractBridgedArg<$flutter_191.Route<dynamic>?>(D4.callInterpreterCallback(visitor!, onGenerateRouteRaw, [p0]), 'callback', visitor) as $flutter_191.Route<dynamic>?; }) as $flutter_191.Route<dynamic>? Function($flutter_191.RouteSettings), onUnknownRoute: onUnknownRouteRaw == null ? null : (($flutter_191.RouteSettings p0) { return D4.extractBridgedArg<$flutter_191.Route<dynamic>?>(D4.callInterpreterCallback(visitor!, onUnknownRouteRaw, [p0]), 'callback', visitor) as $flutter_191.Route<dynamic>?; }) as $flutter_191.Route<dynamic>? Function($flutter_191.RouteSettings), reportsRouteUpdateToEngine: reportsRouteUpdateToEngine, clipBehavior: clipBehavior, observers: observers, requestFocus: requestFocus, restorationScopeId: restorationScopeId, onDidRemovePage: onDidRemovePageRaw == null ? null : ($flutter_191.Page<Object?> p0) async { D4.callInterpreterCallback(visitor!, onDidRemovePageRaw, [p0]); await Future<void>.value(); }, pages: pages, transitionDelegate: transitionDelegate);
         }
         if (!named.containsKey('pages') && named.containsKey('onGenerateInitialRoutes') && named.containsKey('transitionDelegate') && !named.containsKey('routeTraversalEdgeBehavior') && !named.containsKey('routeDirectionalTraversalEdgeBehavior')) {
           final onGenerateInitialRoutesRaw = named['onGenerateInitialRoutes'];
           final onGenerateInitialRoutes = (($flutter_191.NavigatorState p0, String p1) { return D4.coerceList<$flutter_191.Route<dynamic>>(D4.callInterpreterCallback(visitor!, onGenerateInitialRoutesRaw, [p0, p1]), 'callback'); }) as List<$flutter_191.Route<dynamic>> Function($flutter_191.NavigatorState, String);
           final transitionDelegate = D4.getRequiredNamedArg<$flutter_191.TransitionDelegate>(named, 'transitionDelegate', 'Navigator');
-          return $flutter_191.Navigator(key: key, onPopPage: onPopPageRaw == null ? null : (($flutter_191.Route<dynamic> p0, dynamic p1) { return D4.callInterpreterCallback(visitor!, onPopPageRaw, [p0, p1]) as bool; }) as bool Function($flutter_191.Route<dynamic>, dynamic), initialRoute: initialRoute, onGenerateRoute: onGenerateRouteRaw == null ? null : (($flutter_191.RouteSettings p0) { return D4.extractBridgedArg<$flutter_191.Route<dynamic>?>(D4.callInterpreterCallback(visitor!, onGenerateRouteRaw, [p0]), 'callback', visitor) as $flutter_191.Route<dynamic>?; }) as $flutter_191.Route<dynamic>? Function($flutter_191.RouteSettings), onUnknownRoute: onUnknownRouteRaw == null ? null : (($flutter_191.RouteSettings p0) { return D4.extractBridgedArg<$flutter_191.Route<dynamic>?>(D4.callInterpreterCallback(visitor!, onUnknownRouteRaw, [p0]), 'callback', visitor) as $flutter_191.Route<dynamic>?; }) as $flutter_191.Route<dynamic>? Function($flutter_191.RouteSettings), reportsRouteUpdateToEngine: reportsRouteUpdateToEngine, clipBehavior: clipBehavior, observers: observers, requestFocus: requestFocus, restorationScopeId: restorationScopeId, onDidRemovePage: onDidRemovePageRaw == null ? null : ($flutter_191.Page<Object?> p0) async { D4.callInterpreterCallback(visitor!, onDidRemovePageRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onGenerateInitialRoutes: onGenerateInitialRoutes, transitionDelegate: transitionDelegate);
+          return $flutter_191.Navigator(key: key, onPopPage: onPopPageRaw == null ? null : (($flutter_191.Route<dynamic> p0, dynamic p1) { return D4.callInterpreterCallback(visitor!, onPopPageRaw, [p0, p1]) as bool; }) as bool Function($flutter_191.Route<dynamic>, dynamic), initialRoute: initialRoute, onGenerateRoute: onGenerateRouteRaw == null ? null : (($flutter_191.RouteSettings p0) { return D4.extractBridgedArg<$flutter_191.Route<dynamic>?>(D4.callInterpreterCallback(visitor!, onGenerateRouteRaw, [p0]), 'callback', visitor) as $flutter_191.Route<dynamic>?; }) as $flutter_191.Route<dynamic>? Function($flutter_191.RouteSettings), onUnknownRoute: onUnknownRouteRaw == null ? null : (($flutter_191.RouteSettings p0) { return D4.extractBridgedArg<$flutter_191.Route<dynamic>?>(D4.callInterpreterCallback(visitor!, onUnknownRouteRaw, [p0]), 'callback', visitor) as $flutter_191.Route<dynamic>?; }) as $flutter_191.Route<dynamic>? Function($flutter_191.RouteSettings), reportsRouteUpdateToEngine: reportsRouteUpdateToEngine, clipBehavior: clipBehavior, observers: observers, requestFocus: requestFocus, restorationScopeId: restorationScopeId, onDidRemovePage: onDidRemovePageRaw == null ? null : ($flutter_191.Page<Object?> p0) async { D4.callInterpreterCallback(visitor!, onDidRemovePageRaw, [p0]); await Future<void>.value(); }, onGenerateInitialRoutes: onGenerateInitialRoutes, transitionDelegate: transitionDelegate);
         }
         if (named.containsKey('pages') && named.containsKey('onGenerateInitialRoutes') && named.containsKey('transitionDelegate') && !named.containsKey('routeTraversalEdgeBehavior') && !named.containsKey('routeDirectionalTraversalEdgeBehavior')) {
           final pages = D4.coerceList<$flutter_191.Page>(named['pages'], 'pages');
           final onGenerateInitialRoutesRaw = named['onGenerateInitialRoutes'];
           final onGenerateInitialRoutes = (($flutter_191.NavigatorState p0, String p1) { return D4.coerceList<$flutter_191.Route<dynamic>>(D4.callInterpreterCallback(visitor!, onGenerateInitialRoutesRaw, [p0, p1]), 'callback'); }) as List<$flutter_191.Route<dynamic>> Function($flutter_191.NavigatorState, String);
           final transitionDelegate = D4.getRequiredNamedArg<$flutter_191.TransitionDelegate>(named, 'transitionDelegate', 'Navigator');
-          return $flutter_191.Navigator(key: key, onPopPage: onPopPageRaw == null ? null : (($flutter_191.Route<dynamic> p0, dynamic p1) { return D4.callInterpreterCallback(visitor!, onPopPageRaw, [p0, p1]) as bool; }) as bool Function($flutter_191.Route<dynamic>, dynamic), initialRoute: initialRoute, onGenerateRoute: onGenerateRouteRaw == null ? null : (($flutter_191.RouteSettings p0) { return D4.extractBridgedArg<$flutter_191.Route<dynamic>?>(D4.callInterpreterCallback(visitor!, onGenerateRouteRaw, [p0]), 'callback', visitor) as $flutter_191.Route<dynamic>?; }) as $flutter_191.Route<dynamic>? Function($flutter_191.RouteSettings), onUnknownRoute: onUnknownRouteRaw == null ? null : (($flutter_191.RouteSettings p0) { return D4.extractBridgedArg<$flutter_191.Route<dynamic>?>(D4.callInterpreterCallback(visitor!, onUnknownRouteRaw, [p0]), 'callback', visitor) as $flutter_191.Route<dynamic>?; }) as $flutter_191.Route<dynamic>? Function($flutter_191.RouteSettings), reportsRouteUpdateToEngine: reportsRouteUpdateToEngine, clipBehavior: clipBehavior, observers: observers, requestFocus: requestFocus, restorationScopeId: restorationScopeId, onDidRemovePage: onDidRemovePageRaw == null ? null : ($flutter_191.Page<Object?> p0) async { D4.callInterpreterCallback(visitor!, onDidRemovePageRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, pages: pages, onGenerateInitialRoutes: onGenerateInitialRoutes, transitionDelegate: transitionDelegate);
+          return $flutter_191.Navigator(key: key, onPopPage: onPopPageRaw == null ? null : (($flutter_191.Route<dynamic> p0, dynamic p1) { return D4.callInterpreterCallback(visitor!, onPopPageRaw, [p0, p1]) as bool; }) as bool Function($flutter_191.Route<dynamic>, dynamic), initialRoute: initialRoute, onGenerateRoute: onGenerateRouteRaw == null ? null : (($flutter_191.RouteSettings p0) { return D4.extractBridgedArg<$flutter_191.Route<dynamic>?>(D4.callInterpreterCallback(visitor!, onGenerateRouteRaw, [p0]), 'callback', visitor) as $flutter_191.Route<dynamic>?; }) as $flutter_191.Route<dynamic>? Function($flutter_191.RouteSettings), onUnknownRoute: onUnknownRouteRaw == null ? null : (($flutter_191.RouteSettings p0) { return D4.extractBridgedArg<$flutter_191.Route<dynamic>?>(D4.callInterpreterCallback(visitor!, onUnknownRouteRaw, [p0]), 'callback', visitor) as $flutter_191.Route<dynamic>?; }) as $flutter_191.Route<dynamic>? Function($flutter_191.RouteSettings), reportsRouteUpdateToEngine: reportsRouteUpdateToEngine, clipBehavior: clipBehavior, observers: observers, requestFocus: requestFocus, restorationScopeId: restorationScopeId, onDidRemovePage: onDidRemovePageRaw == null ? null : ($flutter_191.Page<Object?> p0) async { D4.callInterpreterCallback(visitor!, onDidRemovePageRaw, [p0]); await Future<void>.value(); }, pages: pages, onGenerateInitialRoutes: onGenerateInitialRoutes, transitionDelegate: transitionDelegate);
         }
         if (!named.containsKey('pages') && !named.containsKey('onGenerateInitialRoutes') && !named.containsKey('transitionDelegate') && named.containsKey('routeTraversalEdgeBehavior') && !named.containsKey('routeDirectionalTraversalEdgeBehavior')) {
           final routeTraversalEdgeBehavior = D4.getRequiredNamedArg<$flutter_163.TraversalEdgeBehavior>(named, 'routeTraversalEdgeBehavior', 'Navigator');
-          return $flutter_191.Navigator(key: key, onPopPage: onPopPageRaw == null ? null : (($flutter_191.Route<dynamic> p0, dynamic p1) { return D4.callInterpreterCallback(visitor!, onPopPageRaw, [p0, p1]) as bool; }) as bool Function($flutter_191.Route<dynamic>, dynamic), initialRoute: initialRoute, onGenerateRoute: onGenerateRouteRaw == null ? null : (($flutter_191.RouteSettings p0) { return D4.extractBridgedArg<$flutter_191.Route<dynamic>?>(D4.callInterpreterCallback(visitor!, onGenerateRouteRaw, [p0]), 'callback', visitor) as $flutter_191.Route<dynamic>?; }) as $flutter_191.Route<dynamic>? Function($flutter_191.RouteSettings), onUnknownRoute: onUnknownRouteRaw == null ? null : (($flutter_191.RouteSettings p0) { return D4.extractBridgedArg<$flutter_191.Route<dynamic>?>(D4.callInterpreterCallback(visitor!, onUnknownRouteRaw, [p0]), 'callback', visitor) as $flutter_191.Route<dynamic>?; }) as $flutter_191.Route<dynamic>? Function($flutter_191.RouteSettings), reportsRouteUpdateToEngine: reportsRouteUpdateToEngine, clipBehavior: clipBehavior, observers: observers, requestFocus: requestFocus, restorationScopeId: restorationScopeId, onDidRemovePage: onDidRemovePageRaw == null ? null : ($flutter_191.Page<Object?> p0) async { D4.callInterpreterCallback(visitor!, onDidRemovePageRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, routeTraversalEdgeBehavior: routeTraversalEdgeBehavior);
+          return $flutter_191.Navigator(key: key, onPopPage: onPopPageRaw == null ? null : (($flutter_191.Route<dynamic> p0, dynamic p1) { return D4.callInterpreterCallback(visitor!, onPopPageRaw, [p0, p1]) as bool; }) as bool Function($flutter_191.Route<dynamic>, dynamic), initialRoute: initialRoute, onGenerateRoute: onGenerateRouteRaw == null ? null : (($flutter_191.RouteSettings p0) { return D4.extractBridgedArg<$flutter_191.Route<dynamic>?>(D4.callInterpreterCallback(visitor!, onGenerateRouteRaw, [p0]), 'callback', visitor) as $flutter_191.Route<dynamic>?; }) as $flutter_191.Route<dynamic>? Function($flutter_191.RouteSettings), onUnknownRoute: onUnknownRouteRaw == null ? null : (($flutter_191.RouteSettings p0) { return D4.extractBridgedArg<$flutter_191.Route<dynamic>?>(D4.callInterpreterCallback(visitor!, onUnknownRouteRaw, [p0]), 'callback', visitor) as $flutter_191.Route<dynamic>?; }) as $flutter_191.Route<dynamic>? Function($flutter_191.RouteSettings), reportsRouteUpdateToEngine: reportsRouteUpdateToEngine, clipBehavior: clipBehavior, observers: observers, requestFocus: requestFocus, restorationScopeId: restorationScopeId, onDidRemovePage: onDidRemovePageRaw == null ? null : ($flutter_191.Page<Object?> p0) async { D4.callInterpreterCallback(visitor!, onDidRemovePageRaw, [p0]); await Future<void>.value(); }, routeTraversalEdgeBehavior: routeTraversalEdgeBehavior);
         }
         if (named.containsKey('pages') && !named.containsKey('onGenerateInitialRoutes') && !named.containsKey('transitionDelegate') && named.containsKey('routeTraversalEdgeBehavior') && !named.containsKey('routeDirectionalTraversalEdgeBehavior')) {
           final pages = D4.coerceList<$flutter_191.Page>(named['pages'], 'pages');
           final routeTraversalEdgeBehavior = D4.getRequiredNamedArg<$flutter_163.TraversalEdgeBehavior>(named, 'routeTraversalEdgeBehavior', 'Navigator');
-          return $flutter_191.Navigator(key: key, onPopPage: onPopPageRaw == null ? null : (($flutter_191.Route<dynamic> p0, dynamic p1) { return D4.callInterpreterCallback(visitor!, onPopPageRaw, [p0, p1]) as bool; }) as bool Function($flutter_191.Route<dynamic>, dynamic), initialRoute: initialRoute, onGenerateRoute: onGenerateRouteRaw == null ? null : (($flutter_191.RouteSettings p0) { return D4.extractBridgedArg<$flutter_191.Route<dynamic>?>(D4.callInterpreterCallback(visitor!, onGenerateRouteRaw, [p0]), 'callback', visitor) as $flutter_191.Route<dynamic>?; }) as $flutter_191.Route<dynamic>? Function($flutter_191.RouteSettings), onUnknownRoute: onUnknownRouteRaw == null ? null : (($flutter_191.RouteSettings p0) { return D4.extractBridgedArg<$flutter_191.Route<dynamic>?>(D4.callInterpreterCallback(visitor!, onUnknownRouteRaw, [p0]), 'callback', visitor) as $flutter_191.Route<dynamic>?; }) as $flutter_191.Route<dynamic>? Function($flutter_191.RouteSettings), reportsRouteUpdateToEngine: reportsRouteUpdateToEngine, clipBehavior: clipBehavior, observers: observers, requestFocus: requestFocus, restorationScopeId: restorationScopeId, onDidRemovePage: onDidRemovePageRaw == null ? null : ($flutter_191.Page<Object?> p0) async { D4.callInterpreterCallback(visitor!, onDidRemovePageRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, pages: pages, routeTraversalEdgeBehavior: routeTraversalEdgeBehavior);
+          return $flutter_191.Navigator(key: key, onPopPage: onPopPageRaw == null ? null : (($flutter_191.Route<dynamic> p0, dynamic p1) { return D4.callInterpreterCallback(visitor!, onPopPageRaw, [p0, p1]) as bool; }) as bool Function($flutter_191.Route<dynamic>, dynamic), initialRoute: initialRoute, onGenerateRoute: onGenerateRouteRaw == null ? null : (($flutter_191.RouteSettings p0) { return D4.extractBridgedArg<$flutter_191.Route<dynamic>?>(D4.callInterpreterCallback(visitor!, onGenerateRouteRaw, [p0]), 'callback', visitor) as $flutter_191.Route<dynamic>?; }) as $flutter_191.Route<dynamic>? Function($flutter_191.RouteSettings), onUnknownRoute: onUnknownRouteRaw == null ? null : (($flutter_191.RouteSettings p0) { return D4.extractBridgedArg<$flutter_191.Route<dynamic>?>(D4.callInterpreterCallback(visitor!, onUnknownRouteRaw, [p0]), 'callback', visitor) as $flutter_191.Route<dynamic>?; }) as $flutter_191.Route<dynamic>? Function($flutter_191.RouteSettings), reportsRouteUpdateToEngine: reportsRouteUpdateToEngine, clipBehavior: clipBehavior, observers: observers, requestFocus: requestFocus, restorationScopeId: restorationScopeId, onDidRemovePage: onDidRemovePageRaw == null ? null : ($flutter_191.Page<Object?> p0) async { D4.callInterpreterCallback(visitor!, onDidRemovePageRaw, [p0]); await Future<void>.value(); }, pages: pages, routeTraversalEdgeBehavior: routeTraversalEdgeBehavior);
         }
         if (!named.containsKey('pages') && named.containsKey('onGenerateInitialRoutes') && !named.containsKey('transitionDelegate') && named.containsKey('routeTraversalEdgeBehavior') && !named.containsKey('routeDirectionalTraversalEdgeBehavior')) {
           final onGenerateInitialRoutesRaw = named['onGenerateInitialRoutes'];
           final onGenerateInitialRoutes = (($flutter_191.NavigatorState p0, String p1) { return D4.coerceList<$flutter_191.Route<dynamic>>(D4.callInterpreterCallback(visitor!, onGenerateInitialRoutesRaw, [p0, p1]), 'callback'); }) as List<$flutter_191.Route<dynamic>> Function($flutter_191.NavigatorState, String);
           final routeTraversalEdgeBehavior = D4.getRequiredNamedArg<$flutter_163.TraversalEdgeBehavior>(named, 'routeTraversalEdgeBehavior', 'Navigator');
-          return $flutter_191.Navigator(key: key, onPopPage: onPopPageRaw == null ? null : (($flutter_191.Route<dynamic> p0, dynamic p1) { return D4.callInterpreterCallback(visitor!, onPopPageRaw, [p0, p1]) as bool; }) as bool Function($flutter_191.Route<dynamic>, dynamic), initialRoute: initialRoute, onGenerateRoute: onGenerateRouteRaw == null ? null : (($flutter_191.RouteSettings p0) { return D4.extractBridgedArg<$flutter_191.Route<dynamic>?>(D4.callInterpreterCallback(visitor!, onGenerateRouteRaw, [p0]), 'callback', visitor) as $flutter_191.Route<dynamic>?; }) as $flutter_191.Route<dynamic>? Function($flutter_191.RouteSettings), onUnknownRoute: onUnknownRouteRaw == null ? null : (($flutter_191.RouteSettings p0) { return D4.extractBridgedArg<$flutter_191.Route<dynamic>?>(D4.callInterpreterCallback(visitor!, onUnknownRouteRaw, [p0]), 'callback', visitor) as $flutter_191.Route<dynamic>?; }) as $flutter_191.Route<dynamic>? Function($flutter_191.RouteSettings), reportsRouteUpdateToEngine: reportsRouteUpdateToEngine, clipBehavior: clipBehavior, observers: observers, requestFocus: requestFocus, restorationScopeId: restorationScopeId, onDidRemovePage: onDidRemovePageRaw == null ? null : ($flutter_191.Page<Object?> p0) async { D4.callInterpreterCallback(visitor!, onDidRemovePageRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onGenerateInitialRoutes: onGenerateInitialRoutes, routeTraversalEdgeBehavior: routeTraversalEdgeBehavior);
+          return $flutter_191.Navigator(key: key, onPopPage: onPopPageRaw == null ? null : (($flutter_191.Route<dynamic> p0, dynamic p1) { return D4.callInterpreterCallback(visitor!, onPopPageRaw, [p0, p1]) as bool; }) as bool Function($flutter_191.Route<dynamic>, dynamic), initialRoute: initialRoute, onGenerateRoute: onGenerateRouteRaw == null ? null : (($flutter_191.RouteSettings p0) { return D4.extractBridgedArg<$flutter_191.Route<dynamic>?>(D4.callInterpreterCallback(visitor!, onGenerateRouteRaw, [p0]), 'callback', visitor) as $flutter_191.Route<dynamic>?; }) as $flutter_191.Route<dynamic>? Function($flutter_191.RouteSettings), onUnknownRoute: onUnknownRouteRaw == null ? null : (($flutter_191.RouteSettings p0) { return D4.extractBridgedArg<$flutter_191.Route<dynamic>?>(D4.callInterpreterCallback(visitor!, onUnknownRouteRaw, [p0]), 'callback', visitor) as $flutter_191.Route<dynamic>?; }) as $flutter_191.Route<dynamic>? Function($flutter_191.RouteSettings), reportsRouteUpdateToEngine: reportsRouteUpdateToEngine, clipBehavior: clipBehavior, observers: observers, requestFocus: requestFocus, restorationScopeId: restorationScopeId, onDidRemovePage: onDidRemovePageRaw == null ? null : ($flutter_191.Page<Object?> p0) async { D4.callInterpreterCallback(visitor!, onDidRemovePageRaw, [p0]); await Future<void>.value(); }, onGenerateInitialRoutes: onGenerateInitialRoutes, routeTraversalEdgeBehavior: routeTraversalEdgeBehavior);
         }
         if (named.containsKey('pages') && named.containsKey('onGenerateInitialRoutes') && !named.containsKey('transitionDelegate') && named.containsKey('routeTraversalEdgeBehavior') && !named.containsKey('routeDirectionalTraversalEdgeBehavior')) {
           final pages = D4.coerceList<$flutter_191.Page>(named['pages'], 'pages');
           final onGenerateInitialRoutesRaw = named['onGenerateInitialRoutes'];
           final onGenerateInitialRoutes = (($flutter_191.NavigatorState p0, String p1) { return D4.coerceList<$flutter_191.Route<dynamic>>(D4.callInterpreterCallback(visitor!, onGenerateInitialRoutesRaw, [p0, p1]), 'callback'); }) as List<$flutter_191.Route<dynamic>> Function($flutter_191.NavigatorState, String);
           final routeTraversalEdgeBehavior = D4.getRequiredNamedArg<$flutter_163.TraversalEdgeBehavior>(named, 'routeTraversalEdgeBehavior', 'Navigator');
-          return $flutter_191.Navigator(key: key, onPopPage: onPopPageRaw == null ? null : (($flutter_191.Route<dynamic> p0, dynamic p1) { return D4.callInterpreterCallback(visitor!, onPopPageRaw, [p0, p1]) as bool; }) as bool Function($flutter_191.Route<dynamic>, dynamic), initialRoute: initialRoute, onGenerateRoute: onGenerateRouteRaw == null ? null : (($flutter_191.RouteSettings p0) { return D4.extractBridgedArg<$flutter_191.Route<dynamic>?>(D4.callInterpreterCallback(visitor!, onGenerateRouteRaw, [p0]), 'callback', visitor) as $flutter_191.Route<dynamic>?; }) as $flutter_191.Route<dynamic>? Function($flutter_191.RouteSettings), onUnknownRoute: onUnknownRouteRaw == null ? null : (($flutter_191.RouteSettings p0) { return D4.extractBridgedArg<$flutter_191.Route<dynamic>?>(D4.callInterpreterCallback(visitor!, onUnknownRouteRaw, [p0]), 'callback', visitor) as $flutter_191.Route<dynamic>?; }) as $flutter_191.Route<dynamic>? Function($flutter_191.RouteSettings), reportsRouteUpdateToEngine: reportsRouteUpdateToEngine, clipBehavior: clipBehavior, observers: observers, requestFocus: requestFocus, restorationScopeId: restorationScopeId, onDidRemovePage: onDidRemovePageRaw == null ? null : ($flutter_191.Page<Object?> p0) async { D4.callInterpreterCallback(visitor!, onDidRemovePageRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, pages: pages, onGenerateInitialRoutes: onGenerateInitialRoutes, routeTraversalEdgeBehavior: routeTraversalEdgeBehavior);
+          return $flutter_191.Navigator(key: key, onPopPage: onPopPageRaw == null ? null : (($flutter_191.Route<dynamic> p0, dynamic p1) { return D4.callInterpreterCallback(visitor!, onPopPageRaw, [p0, p1]) as bool; }) as bool Function($flutter_191.Route<dynamic>, dynamic), initialRoute: initialRoute, onGenerateRoute: onGenerateRouteRaw == null ? null : (($flutter_191.RouteSettings p0) { return D4.extractBridgedArg<$flutter_191.Route<dynamic>?>(D4.callInterpreterCallback(visitor!, onGenerateRouteRaw, [p0]), 'callback', visitor) as $flutter_191.Route<dynamic>?; }) as $flutter_191.Route<dynamic>? Function($flutter_191.RouteSettings), onUnknownRoute: onUnknownRouteRaw == null ? null : (($flutter_191.RouteSettings p0) { return D4.extractBridgedArg<$flutter_191.Route<dynamic>?>(D4.callInterpreterCallback(visitor!, onUnknownRouteRaw, [p0]), 'callback', visitor) as $flutter_191.Route<dynamic>?; }) as $flutter_191.Route<dynamic>? Function($flutter_191.RouteSettings), reportsRouteUpdateToEngine: reportsRouteUpdateToEngine, clipBehavior: clipBehavior, observers: observers, requestFocus: requestFocus, restorationScopeId: restorationScopeId, onDidRemovePage: onDidRemovePageRaw == null ? null : ($flutter_191.Page<Object?> p0) async { D4.callInterpreterCallback(visitor!, onDidRemovePageRaw, [p0]); await Future<void>.value(); }, pages: pages, onGenerateInitialRoutes: onGenerateInitialRoutes, routeTraversalEdgeBehavior: routeTraversalEdgeBehavior);
         }
         if (!named.containsKey('pages') && !named.containsKey('onGenerateInitialRoutes') && named.containsKey('transitionDelegate') && named.containsKey('routeTraversalEdgeBehavior') && !named.containsKey('routeDirectionalTraversalEdgeBehavior')) {
           final transitionDelegate = D4.getRequiredNamedArg<$flutter_191.TransitionDelegate>(named, 'transitionDelegate', 'Navigator');
           final routeTraversalEdgeBehavior = D4.getRequiredNamedArg<$flutter_163.TraversalEdgeBehavior>(named, 'routeTraversalEdgeBehavior', 'Navigator');
-          return $flutter_191.Navigator(key: key, onPopPage: onPopPageRaw == null ? null : (($flutter_191.Route<dynamic> p0, dynamic p1) { return D4.callInterpreterCallback(visitor!, onPopPageRaw, [p0, p1]) as bool; }) as bool Function($flutter_191.Route<dynamic>, dynamic), initialRoute: initialRoute, onGenerateRoute: onGenerateRouteRaw == null ? null : (($flutter_191.RouteSettings p0) { return D4.extractBridgedArg<$flutter_191.Route<dynamic>?>(D4.callInterpreterCallback(visitor!, onGenerateRouteRaw, [p0]), 'callback', visitor) as $flutter_191.Route<dynamic>?; }) as $flutter_191.Route<dynamic>? Function($flutter_191.RouteSettings), onUnknownRoute: onUnknownRouteRaw == null ? null : (($flutter_191.RouteSettings p0) { return D4.extractBridgedArg<$flutter_191.Route<dynamic>?>(D4.callInterpreterCallback(visitor!, onUnknownRouteRaw, [p0]), 'callback', visitor) as $flutter_191.Route<dynamic>?; }) as $flutter_191.Route<dynamic>? Function($flutter_191.RouteSettings), reportsRouteUpdateToEngine: reportsRouteUpdateToEngine, clipBehavior: clipBehavior, observers: observers, requestFocus: requestFocus, restorationScopeId: restorationScopeId, onDidRemovePage: onDidRemovePageRaw == null ? null : ($flutter_191.Page<Object?> p0) async { D4.callInterpreterCallback(visitor!, onDidRemovePageRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, transitionDelegate: transitionDelegate, routeTraversalEdgeBehavior: routeTraversalEdgeBehavior);
+          return $flutter_191.Navigator(key: key, onPopPage: onPopPageRaw == null ? null : (($flutter_191.Route<dynamic> p0, dynamic p1) { return D4.callInterpreterCallback(visitor!, onPopPageRaw, [p0, p1]) as bool; }) as bool Function($flutter_191.Route<dynamic>, dynamic), initialRoute: initialRoute, onGenerateRoute: onGenerateRouteRaw == null ? null : (($flutter_191.RouteSettings p0) { return D4.extractBridgedArg<$flutter_191.Route<dynamic>?>(D4.callInterpreterCallback(visitor!, onGenerateRouteRaw, [p0]), 'callback', visitor) as $flutter_191.Route<dynamic>?; }) as $flutter_191.Route<dynamic>? Function($flutter_191.RouteSettings), onUnknownRoute: onUnknownRouteRaw == null ? null : (($flutter_191.RouteSettings p0) { return D4.extractBridgedArg<$flutter_191.Route<dynamic>?>(D4.callInterpreterCallback(visitor!, onUnknownRouteRaw, [p0]), 'callback', visitor) as $flutter_191.Route<dynamic>?; }) as $flutter_191.Route<dynamic>? Function($flutter_191.RouteSettings), reportsRouteUpdateToEngine: reportsRouteUpdateToEngine, clipBehavior: clipBehavior, observers: observers, requestFocus: requestFocus, restorationScopeId: restorationScopeId, onDidRemovePage: onDidRemovePageRaw == null ? null : ($flutter_191.Page<Object?> p0) async { D4.callInterpreterCallback(visitor!, onDidRemovePageRaw, [p0]); await Future<void>.value(); }, transitionDelegate: transitionDelegate, routeTraversalEdgeBehavior: routeTraversalEdgeBehavior);
         }
         if (named.containsKey('pages') && !named.containsKey('onGenerateInitialRoutes') && named.containsKey('transitionDelegate') && named.containsKey('routeTraversalEdgeBehavior') && !named.containsKey('routeDirectionalTraversalEdgeBehavior')) {
           final pages = D4.coerceList<$flutter_191.Page>(named['pages'], 'pages');
           final transitionDelegate = D4.getRequiredNamedArg<$flutter_191.TransitionDelegate>(named, 'transitionDelegate', 'Navigator');
           final routeTraversalEdgeBehavior = D4.getRequiredNamedArg<$flutter_163.TraversalEdgeBehavior>(named, 'routeTraversalEdgeBehavior', 'Navigator');
-          return $flutter_191.Navigator(key: key, onPopPage: onPopPageRaw == null ? null : (($flutter_191.Route<dynamic> p0, dynamic p1) { return D4.callInterpreterCallback(visitor!, onPopPageRaw, [p0, p1]) as bool; }) as bool Function($flutter_191.Route<dynamic>, dynamic), initialRoute: initialRoute, onGenerateRoute: onGenerateRouteRaw == null ? null : (($flutter_191.RouteSettings p0) { return D4.extractBridgedArg<$flutter_191.Route<dynamic>?>(D4.callInterpreterCallback(visitor!, onGenerateRouteRaw, [p0]), 'callback', visitor) as $flutter_191.Route<dynamic>?; }) as $flutter_191.Route<dynamic>? Function($flutter_191.RouteSettings), onUnknownRoute: onUnknownRouteRaw == null ? null : (($flutter_191.RouteSettings p0) { return D4.extractBridgedArg<$flutter_191.Route<dynamic>?>(D4.callInterpreterCallback(visitor!, onUnknownRouteRaw, [p0]), 'callback', visitor) as $flutter_191.Route<dynamic>?; }) as $flutter_191.Route<dynamic>? Function($flutter_191.RouteSettings), reportsRouteUpdateToEngine: reportsRouteUpdateToEngine, clipBehavior: clipBehavior, observers: observers, requestFocus: requestFocus, restorationScopeId: restorationScopeId, onDidRemovePage: onDidRemovePageRaw == null ? null : ($flutter_191.Page<Object?> p0) async { D4.callInterpreterCallback(visitor!, onDidRemovePageRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, pages: pages, transitionDelegate: transitionDelegate, routeTraversalEdgeBehavior: routeTraversalEdgeBehavior);
+          return $flutter_191.Navigator(key: key, onPopPage: onPopPageRaw == null ? null : (($flutter_191.Route<dynamic> p0, dynamic p1) { return D4.callInterpreterCallback(visitor!, onPopPageRaw, [p0, p1]) as bool; }) as bool Function($flutter_191.Route<dynamic>, dynamic), initialRoute: initialRoute, onGenerateRoute: onGenerateRouteRaw == null ? null : (($flutter_191.RouteSettings p0) { return D4.extractBridgedArg<$flutter_191.Route<dynamic>?>(D4.callInterpreterCallback(visitor!, onGenerateRouteRaw, [p0]), 'callback', visitor) as $flutter_191.Route<dynamic>?; }) as $flutter_191.Route<dynamic>? Function($flutter_191.RouteSettings), onUnknownRoute: onUnknownRouteRaw == null ? null : (($flutter_191.RouteSettings p0) { return D4.extractBridgedArg<$flutter_191.Route<dynamic>?>(D4.callInterpreterCallback(visitor!, onUnknownRouteRaw, [p0]), 'callback', visitor) as $flutter_191.Route<dynamic>?; }) as $flutter_191.Route<dynamic>? Function($flutter_191.RouteSettings), reportsRouteUpdateToEngine: reportsRouteUpdateToEngine, clipBehavior: clipBehavior, observers: observers, requestFocus: requestFocus, restorationScopeId: restorationScopeId, onDidRemovePage: onDidRemovePageRaw == null ? null : ($flutter_191.Page<Object?> p0) async { D4.callInterpreterCallback(visitor!, onDidRemovePageRaw, [p0]); await Future<void>.value(); }, pages: pages, transitionDelegate: transitionDelegate, routeTraversalEdgeBehavior: routeTraversalEdgeBehavior);
         }
         if (!named.containsKey('pages') && named.containsKey('onGenerateInitialRoutes') && named.containsKey('transitionDelegate') && named.containsKey('routeTraversalEdgeBehavior') && !named.containsKey('routeDirectionalTraversalEdgeBehavior')) {
           final onGenerateInitialRoutesRaw = named['onGenerateInitialRoutes'];
           final onGenerateInitialRoutes = (($flutter_191.NavigatorState p0, String p1) { return D4.coerceList<$flutter_191.Route<dynamic>>(D4.callInterpreterCallback(visitor!, onGenerateInitialRoutesRaw, [p0, p1]), 'callback'); }) as List<$flutter_191.Route<dynamic>> Function($flutter_191.NavigatorState, String);
           final transitionDelegate = D4.getRequiredNamedArg<$flutter_191.TransitionDelegate>(named, 'transitionDelegate', 'Navigator');
           final routeTraversalEdgeBehavior = D4.getRequiredNamedArg<$flutter_163.TraversalEdgeBehavior>(named, 'routeTraversalEdgeBehavior', 'Navigator');
-          return $flutter_191.Navigator(key: key, onPopPage: onPopPageRaw == null ? null : (($flutter_191.Route<dynamic> p0, dynamic p1) { return D4.callInterpreterCallback(visitor!, onPopPageRaw, [p0, p1]) as bool; }) as bool Function($flutter_191.Route<dynamic>, dynamic), initialRoute: initialRoute, onGenerateRoute: onGenerateRouteRaw == null ? null : (($flutter_191.RouteSettings p0) { return D4.extractBridgedArg<$flutter_191.Route<dynamic>?>(D4.callInterpreterCallback(visitor!, onGenerateRouteRaw, [p0]), 'callback', visitor) as $flutter_191.Route<dynamic>?; }) as $flutter_191.Route<dynamic>? Function($flutter_191.RouteSettings), onUnknownRoute: onUnknownRouteRaw == null ? null : (($flutter_191.RouteSettings p0) { return D4.extractBridgedArg<$flutter_191.Route<dynamic>?>(D4.callInterpreterCallback(visitor!, onUnknownRouteRaw, [p0]), 'callback', visitor) as $flutter_191.Route<dynamic>?; }) as $flutter_191.Route<dynamic>? Function($flutter_191.RouteSettings), reportsRouteUpdateToEngine: reportsRouteUpdateToEngine, clipBehavior: clipBehavior, observers: observers, requestFocus: requestFocus, restorationScopeId: restorationScopeId, onDidRemovePage: onDidRemovePageRaw == null ? null : ($flutter_191.Page<Object?> p0) async { D4.callInterpreterCallback(visitor!, onDidRemovePageRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onGenerateInitialRoutes: onGenerateInitialRoutes, transitionDelegate: transitionDelegate, routeTraversalEdgeBehavior: routeTraversalEdgeBehavior);
+          return $flutter_191.Navigator(key: key, onPopPage: onPopPageRaw == null ? null : (($flutter_191.Route<dynamic> p0, dynamic p1) { return D4.callInterpreterCallback(visitor!, onPopPageRaw, [p0, p1]) as bool; }) as bool Function($flutter_191.Route<dynamic>, dynamic), initialRoute: initialRoute, onGenerateRoute: onGenerateRouteRaw == null ? null : (($flutter_191.RouteSettings p0) { return D4.extractBridgedArg<$flutter_191.Route<dynamic>?>(D4.callInterpreterCallback(visitor!, onGenerateRouteRaw, [p0]), 'callback', visitor) as $flutter_191.Route<dynamic>?; }) as $flutter_191.Route<dynamic>? Function($flutter_191.RouteSettings), onUnknownRoute: onUnknownRouteRaw == null ? null : (($flutter_191.RouteSettings p0) { return D4.extractBridgedArg<$flutter_191.Route<dynamic>?>(D4.callInterpreterCallback(visitor!, onUnknownRouteRaw, [p0]), 'callback', visitor) as $flutter_191.Route<dynamic>?; }) as $flutter_191.Route<dynamic>? Function($flutter_191.RouteSettings), reportsRouteUpdateToEngine: reportsRouteUpdateToEngine, clipBehavior: clipBehavior, observers: observers, requestFocus: requestFocus, restorationScopeId: restorationScopeId, onDidRemovePage: onDidRemovePageRaw == null ? null : ($flutter_191.Page<Object?> p0) async { D4.callInterpreterCallback(visitor!, onDidRemovePageRaw, [p0]); await Future<void>.value(); }, onGenerateInitialRoutes: onGenerateInitialRoutes, transitionDelegate: transitionDelegate, routeTraversalEdgeBehavior: routeTraversalEdgeBehavior);
         }
         if (named.containsKey('pages') && named.containsKey('onGenerateInitialRoutes') && named.containsKey('transitionDelegate') && named.containsKey('routeTraversalEdgeBehavior') && !named.containsKey('routeDirectionalTraversalEdgeBehavior')) {
           final pages = D4.coerceList<$flutter_191.Page>(named['pages'], 'pages');
@@ -54762,47 +54762,47 @@ BridgedClass _createNavigatorBridge() {
           final onGenerateInitialRoutes = (($flutter_191.NavigatorState p0, String p1) { return D4.coerceList<$flutter_191.Route<dynamic>>(D4.callInterpreterCallback(visitor!, onGenerateInitialRoutesRaw, [p0, p1]), 'callback'); }) as List<$flutter_191.Route<dynamic>> Function($flutter_191.NavigatorState, String);
           final transitionDelegate = D4.getRequiredNamedArg<$flutter_191.TransitionDelegate>(named, 'transitionDelegate', 'Navigator');
           final routeTraversalEdgeBehavior = D4.getRequiredNamedArg<$flutter_163.TraversalEdgeBehavior>(named, 'routeTraversalEdgeBehavior', 'Navigator');
-          return $flutter_191.Navigator(key: key, onPopPage: onPopPageRaw == null ? null : (($flutter_191.Route<dynamic> p0, dynamic p1) { return D4.callInterpreterCallback(visitor!, onPopPageRaw, [p0, p1]) as bool; }) as bool Function($flutter_191.Route<dynamic>, dynamic), initialRoute: initialRoute, onGenerateRoute: onGenerateRouteRaw == null ? null : (($flutter_191.RouteSettings p0) { return D4.extractBridgedArg<$flutter_191.Route<dynamic>?>(D4.callInterpreterCallback(visitor!, onGenerateRouteRaw, [p0]), 'callback', visitor) as $flutter_191.Route<dynamic>?; }) as $flutter_191.Route<dynamic>? Function($flutter_191.RouteSettings), onUnknownRoute: onUnknownRouteRaw == null ? null : (($flutter_191.RouteSettings p0) { return D4.extractBridgedArg<$flutter_191.Route<dynamic>?>(D4.callInterpreterCallback(visitor!, onUnknownRouteRaw, [p0]), 'callback', visitor) as $flutter_191.Route<dynamic>?; }) as $flutter_191.Route<dynamic>? Function($flutter_191.RouteSettings), reportsRouteUpdateToEngine: reportsRouteUpdateToEngine, clipBehavior: clipBehavior, observers: observers, requestFocus: requestFocus, restorationScopeId: restorationScopeId, onDidRemovePage: onDidRemovePageRaw == null ? null : ($flutter_191.Page<Object?> p0) async { D4.callInterpreterCallback(visitor!, onDidRemovePageRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, pages: pages, onGenerateInitialRoutes: onGenerateInitialRoutes, transitionDelegate: transitionDelegate, routeTraversalEdgeBehavior: routeTraversalEdgeBehavior);
+          return $flutter_191.Navigator(key: key, onPopPage: onPopPageRaw == null ? null : (($flutter_191.Route<dynamic> p0, dynamic p1) { return D4.callInterpreterCallback(visitor!, onPopPageRaw, [p0, p1]) as bool; }) as bool Function($flutter_191.Route<dynamic>, dynamic), initialRoute: initialRoute, onGenerateRoute: onGenerateRouteRaw == null ? null : (($flutter_191.RouteSettings p0) { return D4.extractBridgedArg<$flutter_191.Route<dynamic>?>(D4.callInterpreterCallback(visitor!, onGenerateRouteRaw, [p0]), 'callback', visitor) as $flutter_191.Route<dynamic>?; }) as $flutter_191.Route<dynamic>? Function($flutter_191.RouteSettings), onUnknownRoute: onUnknownRouteRaw == null ? null : (($flutter_191.RouteSettings p0) { return D4.extractBridgedArg<$flutter_191.Route<dynamic>?>(D4.callInterpreterCallback(visitor!, onUnknownRouteRaw, [p0]), 'callback', visitor) as $flutter_191.Route<dynamic>?; }) as $flutter_191.Route<dynamic>? Function($flutter_191.RouteSettings), reportsRouteUpdateToEngine: reportsRouteUpdateToEngine, clipBehavior: clipBehavior, observers: observers, requestFocus: requestFocus, restorationScopeId: restorationScopeId, onDidRemovePage: onDidRemovePageRaw == null ? null : ($flutter_191.Page<Object?> p0) async { D4.callInterpreterCallback(visitor!, onDidRemovePageRaw, [p0]); await Future<void>.value(); }, pages: pages, onGenerateInitialRoutes: onGenerateInitialRoutes, transitionDelegate: transitionDelegate, routeTraversalEdgeBehavior: routeTraversalEdgeBehavior);
         }
         if (!named.containsKey('pages') && !named.containsKey('onGenerateInitialRoutes') && !named.containsKey('transitionDelegate') && !named.containsKey('routeTraversalEdgeBehavior') && named.containsKey('routeDirectionalTraversalEdgeBehavior')) {
           final routeDirectionalTraversalEdgeBehavior = D4.getRequiredNamedArg<$flutter_163.TraversalEdgeBehavior>(named, 'routeDirectionalTraversalEdgeBehavior', 'Navigator');
-          return $flutter_191.Navigator(key: key, onPopPage: onPopPageRaw == null ? null : (($flutter_191.Route<dynamic> p0, dynamic p1) { return D4.callInterpreterCallback(visitor!, onPopPageRaw, [p0, p1]) as bool; }) as bool Function($flutter_191.Route<dynamic>, dynamic), initialRoute: initialRoute, onGenerateRoute: onGenerateRouteRaw == null ? null : (($flutter_191.RouteSettings p0) { return D4.extractBridgedArg<$flutter_191.Route<dynamic>?>(D4.callInterpreterCallback(visitor!, onGenerateRouteRaw, [p0]), 'callback', visitor) as $flutter_191.Route<dynamic>?; }) as $flutter_191.Route<dynamic>? Function($flutter_191.RouteSettings), onUnknownRoute: onUnknownRouteRaw == null ? null : (($flutter_191.RouteSettings p0) { return D4.extractBridgedArg<$flutter_191.Route<dynamic>?>(D4.callInterpreterCallback(visitor!, onUnknownRouteRaw, [p0]), 'callback', visitor) as $flutter_191.Route<dynamic>?; }) as $flutter_191.Route<dynamic>? Function($flutter_191.RouteSettings), reportsRouteUpdateToEngine: reportsRouteUpdateToEngine, clipBehavior: clipBehavior, observers: observers, requestFocus: requestFocus, restorationScopeId: restorationScopeId, onDidRemovePage: onDidRemovePageRaw == null ? null : ($flutter_191.Page<Object?> p0) async { D4.callInterpreterCallback(visitor!, onDidRemovePageRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, routeDirectionalTraversalEdgeBehavior: routeDirectionalTraversalEdgeBehavior);
+          return $flutter_191.Navigator(key: key, onPopPage: onPopPageRaw == null ? null : (($flutter_191.Route<dynamic> p0, dynamic p1) { return D4.callInterpreterCallback(visitor!, onPopPageRaw, [p0, p1]) as bool; }) as bool Function($flutter_191.Route<dynamic>, dynamic), initialRoute: initialRoute, onGenerateRoute: onGenerateRouteRaw == null ? null : (($flutter_191.RouteSettings p0) { return D4.extractBridgedArg<$flutter_191.Route<dynamic>?>(D4.callInterpreterCallback(visitor!, onGenerateRouteRaw, [p0]), 'callback', visitor) as $flutter_191.Route<dynamic>?; }) as $flutter_191.Route<dynamic>? Function($flutter_191.RouteSettings), onUnknownRoute: onUnknownRouteRaw == null ? null : (($flutter_191.RouteSettings p0) { return D4.extractBridgedArg<$flutter_191.Route<dynamic>?>(D4.callInterpreterCallback(visitor!, onUnknownRouteRaw, [p0]), 'callback', visitor) as $flutter_191.Route<dynamic>?; }) as $flutter_191.Route<dynamic>? Function($flutter_191.RouteSettings), reportsRouteUpdateToEngine: reportsRouteUpdateToEngine, clipBehavior: clipBehavior, observers: observers, requestFocus: requestFocus, restorationScopeId: restorationScopeId, onDidRemovePage: onDidRemovePageRaw == null ? null : ($flutter_191.Page<Object?> p0) async { D4.callInterpreterCallback(visitor!, onDidRemovePageRaw, [p0]); await Future<void>.value(); }, routeDirectionalTraversalEdgeBehavior: routeDirectionalTraversalEdgeBehavior);
         }
         if (named.containsKey('pages') && !named.containsKey('onGenerateInitialRoutes') && !named.containsKey('transitionDelegate') && !named.containsKey('routeTraversalEdgeBehavior') && named.containsKey('routeDirectionalTraversalEdgeBehavior')) {
           final pages = D4.coerceList<$flutter_191.Page>(named['pages'], 'pages');
           final routeDirectionalTraversalEdgeBehavior = D4.getRequiredNamedArg<$flutter_163.TraversalEdgeBehavior>(named, 'routeDirectionalTraversalEdgeBehavior', 'Navigator');
-          return $flutter_191.Navigator(key: key, onPopPage: onPopPageRaw == null ? null : (($flutter_191.Route<dynamic> p0, dynamic p1) { return D4.callInterpreterCallback(visitor!, onPopPageRaw, [p0, p1]) as bool; }) as bool Function($flutter_191.Route<dynamic>, dynamic), initialRoute: initialRoute, onGenerateRoute: onGenerateRouteRaw == null ? null : (($flutter_191.RouteSettings p0) { return D4.extractBridgedArg<$flutter_191.Route<dynamic>?>(D4.callInterpreterCallback(visitor!, onGenerateRouteRaw, [p0]), 'callback', visitor) as $flutter_191.Route<dynamic>?; }) as $flutter_191.Route<dynamic>? Function($flutter_191.RouteSettings), onUnknownRoute: onUnknownRouteRaw == null ? null : (($flutter_191.RouteSettings p0) { return D4.extractBridgedArg<$flutter_191.Route<dynamic>?>(D4.callInterpreterCallback(visitor!, onUnknownRouteRaw, [p0]), 'callback', visitor) as $flutter_191.Route<dynamic>?; }) as $flutter_191.Route<dynamic>? Function($flutter_191.RouteSettings), reportsRouteUpdateToEngine: reportsRouteUpdateToEngine, clipBehavior: clipBehavior, observers: observers, requestFocus: requestFocus, restorationScopeId: restorationScopeId, onDidRemovePage: onDidRemovePageRaw == null ? null : ($flutter_191.Page<Object?> p0) async { D4.callInterpreterCallback(visitor!, onDidRemovePageRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, pages: pages, routeDirectionalTraversalEdgeBehavior: routeDirectionalTraversalEdgeBehavior);
+          return $flutter_191.Navigator(key: key, onPopPage: onPopPageRaw == null ? null : (($flutter_191.Route<dynamic> p0, dynamic p1) { return D4.callInterpreterCallback(visitor!, onPopPageRaw, [p0, p1]) as bool; }) as bool Function($flutter_191.Route<dynamic>, dynamic), initialRoute: initialRoute, onGenerateRoute: onGenerateRouteRaw == null ? null : (($flutter_191.RouteSettings p0) { return D4.extractBridgedArg<$flutter_191.Route<dynamic>?>(D4.callInterpreterCallback(visitor!, onGenerateRouteRaw, [p0]), 'callback', visitor) as $flutter_191.Route<dynamic>?; }) as $flutter_191.Route<dynamic>? Function($flutter_191.RouteSettings), onUnknownRoute: onUnknownRouteRaw == null ? null : (($flutter_191.RouteSettings p0) { return D4.extractBridgedArg<$flutter_191.Route<dynamic>?>(D4.callInterpreterCallback(visitor!, onUnknownRouteRaw, [p0]), 'callback', visitor) as $flutter_191.Route<dynamic>?; }) as $flutter_191.Route<dynamic>? Function($flutter_191.RouteSettings), reportsRouteUpdateToEngine: reportsRouteUpdateToEngine, clipBehavior: clipBehavior, observers: observers, requestFocus: requestFocus, restorationScopeId: restorationScopeId, onDidRemovePage: onDidRemovePageRaw == null ? null : ($flutter_191.Page<Object?> p0) async { D4.callInterpreterCallback(visitor!, onDidRemovePageRaw, [p0]); await Future<void>.value(); }, pages: pages, routeDirectionalTraversalEdgeBehavior: routeDirectionalTraversalEdgeBehavior);
         }
         if (!named.containsKey('pages') && named.containsKey('onGenerateInitialRoutes') && !named.containsKey('transitionDelegate') && !named.containsKey('routeTraversalEdgeBehavior') && named.containsKey('routeDirectionalTraversalEdgeBehavior')) {
           final onGenerateInitialRoutesRaw = named['onGenerateInitialRoutes'];
           final onGenerateInitialRoutes = (($flutter_191.NavigatorState p0, String p1) { return D4.coerceList<$flutter_191.Route<dynamic>>(D4.callInterpreterCallback(visitor!, onGenerateInitialRoutesRaw, [p0, p1]), 'callback'); }) as List<$flutter_191.Route<dynamic>> Function($flutter_191.NavigatorState, String);
           final routeDirectionalTraversalEdgeBehavior = D4.getRequiredNamedArg<$flutter_163.TraversalEdgeBehavior>(named, 'routeDirectionalTraversalEdgeBehavior', 'Navigator');
-          return $flutter_191.Navigator(key: key, onPopPage: onPopPageRaw == null ? null : (($flutter_191.Route<dynamic> p0, dynamic p1) { return D4.callInterpreterCallback(visitor!, onPopPageRaw, [p0, p1]) as bool; }) as bool Function($flutter_191.Route<dynamic>, dynamic), initialRoute: initialRoute, onGenerateRoute: onGenerateRouteRaw == null ? null : (($flutter_191.RouteSettings p0) { return D4.extractBridgedArg<$flutter_191.Route<dynamic>?>(D4.callInterpreterCallback(visitor!, onGenerateRouteRaw, [p0]), 'callback', visitor) as $flutter_191.Route<dynamic>?; }) as $flutter_191.Route<dynamic>? Function($flutter_191.RouteSettings), onUnknownRoute: onUnknownRouteRaw == null ? null : (($flutter_191.RouteSettings p0) { return D4.extractBridgedArg<$flutter_191.Route<dynamic>?>(D4.callInterpreterCallback(visitor!, onUnknownRouteRaw, [p0]), 'callback', visitor) as $flutter_191.Route<dynamic>?; }) as $flutter_191.Route<dynamic>? Function($flutter_191.RouteSettings), reportsRouteUpdateToEngine: reportsRouteUpdateToEngine, clipBehavior: clipBehavior, observers: observers, requestFocus: requestFocus, restorationScopeId: restorationScopeId, onDidRemovePage: onDidRemovePageRaw == null ? null : ($flutter_191.Page<Object?> p0) async { D4.callInterpreterCallback(visitor!, onDidRemovePageRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onGenerateInitialRoutes: onGenerateInitialRoutes, routeDirectionalTraversalEdgeBehavior: routeDirectionalTraversalEdgeBehavior);
+          return $flutter_191.Navigator(key: key, onPopPage: onPopPageRaw == null ? null : (($flutter_191.Route<dynamic> p0, dynamic p1) { return D4.callInterpreterCallback(visitor!, onPopPageRaw, [p0, p1]) as bool; }) as bool Function($flutter_191.Route<dynamic>, dynamic), initialRoute: initialRoute, onGenerateRoute: onGenerateRouteRaw == null ? null : (($flutter_191.RouteSettings p0) { return D4.extractBridgedArg<$flutter_191.Route<dynamic>?>(D4.callInterpreterCallback(visitor!, onGenerateRouteRaw, [p0]), 'callback', visitor) as $flutter_191.Route<dynamic>?; }) as $flutter_191.Route<dynamic>? Function($flutter_191.RouteSettings), onUnknownRoute: onUnknownRouteRaw == null ? null : (($flutter_191.RouteSettings p0) { return D4.extractBridgedArg<$flutter_191.Route<dynamic>?>(D4.callInterpreterCallback(visitor!, onUnknownRouteRaw, [p0]), 'callback', visitor) as $flutter_191.Route<dynamic>?; }) as $flutter_191.Route<dynamic>? Function($flutter_191.RouteSettings), reportsRouteUpdateToEngine: reportsRouteUpdateToEngine, clipBehavior: clipBehavior, observers: observers, requestFocus: requestFocus, restorationScopeId: restorationScopeId, onDidRemovePage: onDidRemovePageRaw == null ? null : ($flutter_191.Page<Object?> p0) async { D4.callInterpreterCallback(visitor!, onDidRemovePageRaw, [p0]); await Future<void>.value(); }, onGenerateInitialRoutes: onGenerateInitialRoutes, routeDirectionalTraversalEdgeBehavior: routeDirectionalTraversalEdgeBehavior);
         }
         if (named.containsKey('pages') && named.containsKey('onGenerateInitialRoutes') && !named.containsKey('transitionDelegate') && !named.containsKey('routeTraversalEdgeBehavior') && named.containsKey('routeDirectionalTraversalEdgeBehavior')) {
           final pages = D4.coerceList<$flutter_191.Page>(named['pages'], 'pages');
           final onGenerateInitialRoutesRaw = named['onGenerateInitialRoutes'];
           final onGenerateInitialRoutes = (($flutter_191.NavigatorState p0, String p1) { return D4.coerceList<$flutter_191.Route<dynamic>>(D4.callInterpreterCallback(visitor!, onGenerateInitialRoutesRaw, [p0, p1]), 'callback'); }) as List<$flutter_191.Route<dynamic>> Function($flutter_191.NavigatorState, String);
           final routeDirectionalTraversalEdgeBehavior = D4.getRequiredNamedArg<$flutter_163.TraversalEdgeBehavior>(named, 'routeDirectionalTraversalEdgeBehavior', 'Navigator');
-          return $flutter_191.Navigator(key: key, onPopPage: onPopPageRaw == null ? null : (($flutter_191.Route<dynamic> p0, dynamic p1) { return D4.callInterpreterCallback(visitor!, onPopPageRaw, [p0, p1]) as bool; }) as bool Function($flutter_191.Route<dynamic>, dynamic), initialRoute: initialRoute, onGenerateRoute: onGenerateRouteRaw == null ? null : (($flutter_191.RouteSettings p0) { return D4.extractBridgedArg<$flutter_191.Route<dynamic>?>(D4.callInterpreterCallback(visitor!, onGenerateRouteRaw, [p0]), 'callback', visitor) as $flutter_191.Route<dynamic>?; }) as $flutter_191.Route<dynamic>? Function($flutter_191.RouteSettings), onUnknownRoute: onUnknownRouteRaw == null ? null : (($flutter_191.RouteSettings p0) { return D4.extractBridgedArg<$flutter_191.Route<dynamic>?>(D4.callInterpreterCallback(visitor!, onUnknownRouteRaw, [p0]), 'callback', visitor) as $flutter_191.Route<dynamic>?; }) as $flutter_191.Route<dynamic>? Function($flutter_191.RouteSettings), reportsRouteUpdateToEngine: reportsRouteUpdateToEngine, clipBehavior: clipBehavior, observers: observers, requestFocus: requestFocus, restorationScopeId: restorationScopeId, onDidRemovePage: onDidRemovePageRaw == null ? null : ($flutter_191.Page<Object?> p0) async { D4.callInterpreterCallback(visitor!, onDidRemovePageRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, pages: pages, onGenerateInitialRoutes: onGenerateInitialRoutes, routeDirectionalTraversalEdgeBehavior: routeDirectionalTraversalEdgeBehavior);
+          return $flutter_191.Navigator(key: key, onPopPage: onPopPageRaw == null ? null : (($flutter_191.Route<dynamic> p0, dynamic p1) { return D4.callInterpreterCallback(visitor!, onPopPageRaw, [p0, p1]) as bool; }) as bool Function($flutter_191.Route<dynamic>, dynamic), initialRoute: initialRoute, onGenerateRoute: onGenerateRouteRaw == null ? null : (($flutter_191.RouteSettings p0) { return D4.extractBridgedArg<$flutter_191.Route<dynamic>?>(D4.callInterpreterCallback(visitor!, onGenerateRouteRaw, [p0]), 'callback', visitor) as $flutter_191.Route<dynamic>?; }) as $flutter_191.Route<dynamic>? Function($flutter_191.RouteSettings), onUnknownRoute: onUnknownRouteRaw == null ? null : (($flutter_191.RouteSettings p0) { return D4.extractBridgedArg<$flutter_191.Route<dynamic>?>(D4.callInterpreterCallback(visitor!, onUnknownRouteRaw, [p0]), 'callback', visitor) as $flutter_191.Route<dynamic>?; }) as $flutter_191.Route<dynamic>? Function($flutter_191.RouteSettings), reportsRouteUpdateToEngine: reportsRouteUpdateToEngine, clipBehavior: clipBehavior, observers: observers, requestFocus: requestFocus, restorationScopeId: restorationScopeId, onDidRemovePage: onDidRemovePageRaw == null ? null : ($flutter_191.Page<Object?> p0) async { D4.callInterpreterCallback(visitor!, onDidRemovePageRaw, [p0]); await Future<void>.value(); }, pages: pages, onGenerateInitialRoutes: onGenerateInitialRoutes, routeDirectionalTraversalEdgeBehavior: routeDirectionalTraversalEdgeBehavior);
         }
         if (!named.containsKey('pages') && !named.containsKey('onGenerateInitialRoutes') && named.containsKey('transitionDelegate') && !named.containsKey('routeTraversalEdgeBehavior') && named.containsKey('routeDirectionalTraversalEdgeBehavior')) {
           final transitionDelegate = D4.getRequiredNamedArg<$flutter_191.TransitionDelegate>(named, 'transitionDelegate', 'Navigator');
           final routeDirectionalTraversalEdgeBehavior = D4.getRequiredNamedArg<$flutter_163.TraversalEdgeBehavior>(named, 'routeDirectionalTraversalEdgeBehavior', 'Navigator');
-          return $flutter_191.Navigator(key: key, onPopPage: onPopPageRaw == null ? null : (($flutter_191.Route<dynamic> p0, dynamic p1) { return D4.callInterpreterCallback(visitor!, onPopPageRaw, [p0, p1]) as bool; }) as bool Function($flutter_191.Route<dynamic>, dynamic), initialRoute: initialRoute, onGenerateRoute: onGenerateRouteRaw == null ? null : (($flutter_191.RouteSettings p0) { return D4.extractBridgedArg<$flutter_191.Route<dynamic>?>(D4.callInterpreterCallback(visitor!, onGenerateRouteRaw, [p0]), 'callback', visitor) as $flutter_191.Route<dynamic>?; }) as $flutter_191.Route<dynamic>? Function($flutter_191.RouteSettings), onUnknownRoute: onUnknownRouteRaw == null ? null : (($flutter_191.RouteSettings p0) { return D4.extractBridgedArg<$flutter_191.Route<dynamic>?>(D4.callInterpreterCallback(visitor!, onUnknownRouteRaw, [p0]), 'callback', visitor) as $flutter_191.Route<dynamic>?; }) as $flutter_191.Route<dynamic>? Function($flutter_191.RouteSettings), reportsRouteUpdateToEngine: reportsRouteUpdateToEngine, clipBehavior: clipBehavior, observers: observers, requestFocus: requestFocus, restorationScopeId: restorationScopeId, onDidRemovePage: onDidRemovePageRaw == null ? null : ($flutter_191.Page<Object?> p0) async { D4.callInterpreterCallback(visitor!, onDidRemovePageRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, transitionDelegate: transitionDelegate, routeDirectionalTraversalEdgeBehavior: routeDirectionalTraversalEdgeBehavior);
+          return $flutter_191.Navigator(key: key, onPopPage: onPopPageRaw == null ? null : (($flutter_191.Route<dynamic> p0, dynamic p1) { return D4.callInterpreterCallback(visitor!, onPopPageRaw, [p0, p1]) as bool; }) as bool Function($flutter_191.Route<dynamic>, dynamic), initialRoute: initialRoute, onGenerateRoute: onGenerateRouteRaw == null ? null : (($flutter_191.RouteSettings p0) { return D4.extractBridgedArg<$flutter_191.Route<dynamic>?>(D4.callInterpreterCallback(visitor!, onGenerateRouteRaw, [p0]), 'callback', visitor) as $flutter_191.Route<dynamic>?; }) as $flutter_191.Route<dynamic>? Function($flutter_191.RouteSettings), onUnknownRoute: onUnknownRouteRaw == null ? null : (($flutter_191.RouteSettings p0) { return D4.extractBridgedArg<$flutter_191.Route<dynamic>?>(D4.callInterpreterCallback(visitor!, onUnknownRouteRaw, [p0]), 'callback', visitor) as $flutter_191.Route<dynamic>?; }) as $flutter_191.Route<dynamic>? Function($flutter_191.RouteSettings), reportsRouteUpdateToEngine: reportsRouteUpdateToEngine, clipBehavior: clipBehavior, observers: observers, requestFocus: requestFocus, restorationScopeId: restorationScopeId, onDidRemovePage: onDidRemovePageRaw == null ? null : ($flutter_191.Page<Object?> p0) async { D4.callInterpreterCallback(visitor!, onDidRemovePageRaw, [p0]); await Future<void>.value(); }, transitionDelegate: transitionDelegate, routeDirectionalTraversalEdgeBehavior: routeDirectionalTraversalEdgeBehavior);
         }
         if (named.containsKey('pages') && !named.containsKey('onGenerateInitialRoutes') && named.containsKey('transitionDelegate') && !named.containsKey('routeTraversalEdgeBehavior') && named.containsKey('routeDirectionalTraversalEdgeBehavior')) {
           final pages = D4.coerceList<$flutter_191.Page>(named['pages'], 'pages');
           final transitionDelegate = D4.getRequiredNamedArg<$flutter_191.TransitionDelegate>(named, 'transitionDelegate', 'Navigator');
           final routeDirectionalTraversalEdgeBehavior = D4.getRequiredNamedArg<$flutter_163.TraversalEdgeBehavior>(named, 'routeDirectionalTraversalEdgeBehavior', 'Navigator');
-          return $flutter_191.Navigator(key: key, onPopPage: onPopPageRaw == null ? null : (($flutter_191.Route<dynamic> p0, dynamic p1) { return D4.callInterpreterCallback(visitor!, onPopPageRaw, [p0, p1]) as bool; }) as bool Function($flutter_191.Route<dynamic>, dynamic), initialRoute: initialRoute, onGenerateRoute: onGenerateRouteRaw == null ? null : (($flutter_191.RouteSettings p0) { return D4.extractBridgedArg<$flutter_191.Route<dynamic>?>(D4.callInterpreterCallback(visitor!, onGenerateRouteRaw, [p0]), 'callback', visitor) as $flutter_191.Route<dynamic>?; }) as $flutter_191.Route<dynamic>? Function($flutter_191.RouteSettings), onUnknownRoute: onUnknownRouteRaw == null ? null : (($flutter_191.RouteSettings p0) { return D4.extractBridgedArg<$flutter_191.Route<dynamic>?>(D4.callInterpreterCallback(visitor!, onUnknownRouteRaw, [p0]), 'callback', visitor) as $flutter_191.Route<dynamic>?; }) as $flutter_191.Route<dynamic>? Function($flutter_191.RouteSettings), reportsRouteUpdateToEngine: reportsRouteUpdateToEngine, clipBehavior: clipBehavior, observers: observers, requestFocus: requestFocus, restorationScopeId: restorationScopeId, onDidRemovePage: onDidRemovePageRaw == null ? null : ($flutter_191.Page<Object?> p0) async { D4.callInterpreterCallback(visitor!, onDidRemovePageRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, pages: pages, transitionDelegate: transitionDelegate, routeDirectionalTraversalEdgeBehavior: routeDirectionalTraversalEdgeBehavior);
+          return $flutter_191.Navigator(key: key, onPopPage: onPopPageRaw == null ? null : (($flutter_191.Route<dynamic> p0, dynamic p1) { return D4.callInterpreterCallback(visitor!, onPopPageRaw, [p0, p1]) as bool; }) as bool Function($flutter_191.Route<dynamic>, dynamic), initialRoute: initialRoute, onGenerateRoute: onGenerateRouteRaw == null ? null : (($flutter_191.RouteSettings p0) { return D4.extractBridgedArg<$flutter_191.Route<dynamic>?>(D4.callInterpreterCallback(visitor!, onGenerateRouteRaw, [p0]), 'callback', visitor) as $flutter_191.Route<dynamic>?; }) as $flutter_191.Route<dynamic>? Function($flutter_191.RouteSettings), onUnknownRoute: onUnknownRouteRaw == null ? null : (($flutter_191.RouteSettings p0) { return D4.extractBridgedArg<$flutter_191.Route<dynamic>?>(D4.callInterpreterCallback(visitor!, onUnknownRouteRaw, [p0]), 'callback', visitor) as $flutter_191.Route<dynamic>?; }) as $flutter_191.Route<dynamic>? Function($flutter_191.RouteSettings), reportsRouteUpdateToEngine: reportsRouteUpdateToEngine, clipBehavior: clipBehavior, observers: observers, requestFocus: requestFocus, restorationScopeId: restorationScopeId, onDidRemovePage: onDidRemovePageRaw == null ? null : ($flutter_191.Page<Object?> p0) async { D4.callInterpreterCallback(visitor!, onDidRemovePageRaw, [p0]); await Future<void>.value(); }, pages: pages, transitionDelegate: transitionDelegate, routeDirectionalTraversalEdgeBehavior: routeDirectionalTraversalEdgeBehavior);
         }
         if (!named.containsKey('pages') && named.containsKey('onGenerateInitialRoutes') && named.containsKey('transitionDelegate') && !named.containsKey('routeTraversalEdgeBehavior') && named.containsKey('routeDirectionalTraversalEdgeBehavior')) {
           final onGenerateInitialRoutesRaw = named['onGenerateInitialRoutes'];
           final onGenerateInitialRoutes = (($flutter_191.NavigatorState p0, String p1) { return D4.coerceList<$flutter_191.Route<dynamic>>(D4.callInterpreterCallback(visitor!, onGenerateInitialRoutesRaw, [p0, p1]), 'callback'); }) as List<$flutter_191.Route<dynamic>> Function($flutter_191.NavigatorState, String);
           final transitionDelegate = D4.getRequiredNamedArg<$flutter_191.TransitionDelegate>(named, 'transitionDelegate', 'Navigator');
           final routeDirectionalTraversalEdgeBehavior = D4.getRequiredNamedArg<$flutter_163.TraversalEdgeBehavior>(named, 'routeDirectionalTraversalEdgeBehavior', 'Navigator');
-          return $flutter_191.Navigator(key: key, onPopPage: onPopPageRaw == null ? null : (($flutter_191.Route<dynamic> p0, dynamic p1) { return D4.callInterpreterCallback(visitor!, onPopPageRaw, [p0, p1]) as bool; }) as bool Function($flutter_191.Route<dynamic>, dynamic), initialRoute: initialRoute, onGenerateRoute: onGenerateRouteRaw == null ? null : (($flutter_191.RouteSettings p0) { return D4.extractBridgedArg<$flutter_191.Route<dynamic>?>(D4.callInterpreterCallback(visitor!, onGenerateRouteRaw, [p0]), 'callback', visitor) as $flutter_191.Route<dynamic>?; }) as $flutter_191.Route<dynamic>? Function($flutter_191.RouteSettings), onUnknownRoute: onUnknownRouteRaw == null ? null : (($flutter_191.RouteSettings p0) { return D4.extractBridgedArg<$flutter_191.Route<dynamic>?>(D4.callInterpreterCallback(visitor!, onUnknownRouteRaw, [p0]), 'callback', visitor) as $flutter_191.Route<dynamic>?; }) as $flutter_191.Route<dynamic>? Function($flutter_191.RouteSettings), reportsRouteUpdateToEngine: reportsRouteUpdateToEngine, clipBehavior: clipBehavior, observers: observers, requestFocus: requestFocus, restorationScopeId: restorationScopeId, onDidRemovePage: onDidRemovePageRaw == null ? null : ($flutter_191.Page<Object?> p0) async { D4.callInterpreterCallback(visitor!, onDidRemovePageRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onGenerateInitialRoutes: onGenerateInitialRoutes, transitionDelegate: transitionDelegate, routeDirectionalTraversalEdgeBehavior: routeDirectionalTraversalEdgeBehavior);
+          return $flutter_191.Navigator(key: key, onPopPage: onPopPageRaw == null ? null : (($flutter_191.Route<dynamic> p0, dynamic p1) { return D4.callInterpreterCallback(visitor!, onPopPageRaw, [p0, p1]) as bool; }) as bool Function($flutter_191.Route<dynamic>, dynamic), initialRoute: initialRoute, onGenerateRoute: onGenerateRouteRaw == null ? null : (($flutter_191.RouteSettings p0) { return D4.extractBridgedArg<$flutter_191.Route<dynamic>?>(D4.callInterpreterCallback(visitor!, onGenerateRouteRaw, [p0]), 'callback', visitor) as $flutter_191.Route<dynamic>?; }) as $flutter_191.Route<dynamic>? Function($flutter_191.RouteSettings), onUnknownRoute: onUnknownRouteRaw == null ? null : (($flutter_191.RouteSettings p0) { return D4.extractBridgedArg<$flutter_191.Route<dynamic>?>(D4.callInterpreterCallback(visitor!, onUnknownRouteRaw, [p0]), 'callback', visitor) as $flutter_191.Route<dynamic>?; }) as $flutter_191.Route<dynamic>? Function($flutter_191.RouteSettings), reportsRouteUpdateToEngine: reportsRouteUpdateToEngine, clipBehavior: clipBehavior, observers: observers, requestFocus: requestFocus, restorationScopeId: restorationScopeId, onDidRemovePage: onDidRemovePageRaw == null ? null : ($flutter_191.Page<Object?> p0) async { D4.callInterpreterCallback(visitor!, onDidRemovePageRaw, [p0]); await Future<void>.value(); }, onGenerateInitialRoutes: onGenerateInitialRoutes, transitionDelegate: transitionDelegate, routeDirectionalTraversalEdgeBehavior: routeDirectionalTraversalEdgeBehavior);
         }
         if (named.containsKey('pages') && named.containsKey('onGenerateInitialRoutes') && named.containsKey('transitionDelegate') && !named.containsKey('routeTraversalEdgeBehavior') && named.containsKey('routeDirectionalTraversalEdgeBehavior')) {
           final pages = D4.coerceList<$flutter_191.Page>(named['pages'], 'pages');
@@ -54810,25 +54810,25 @@ BridgedClass _createNavigatorBridge() {
           final onGenerateInitialRoutes = (($flutter_191.NavigatorState p0, String p1) { return D4.coerceList<$flutter_191.Route<dynamic>>(D4.callInterpreterCallback(visitor!, onGenerateInitialRoutesRaw, [p0, p1]), 'callback'); }) as List<$flutter_191.Route<dynamic>> Function($flutter_191.NavigatorState, String);
           final transitionDelegate = D4.getRequiredNamedArg<$flutter_191.TransitionDelegate>(named, 'transitionDelegate', 'Navigator');
           final routeDirectionalTraversalEdgeBehavior = D4.getRequiredNamedArg<$flutter_163.TraversalEdgeBehavior>(named, 'routeDirectionalTraversalEdgeBehavior', 'Navigator');
-          return $flutter_191.Navigator(key: key, onPopPage: onPopPageRaw == null ? null : (($flutter_191.Route<dynamic> p0, dynamic p1) { return D4.callInterpreterCallback(visitor!, onPopPageRaw, [p0, p1]) as bool; }) as bool Function($flutter_191.Route<dynamic>, dynamic), initialRoute: initialRoute, onGenerateRoute: onGenerateRouteRaw == null ? null : (($flutter_191.RouteSettings p0) { return D4.extractBridgedArg<$flutter_191.Route<dynamic>?>(D4.callInterpreterCallback(visitor!, onGenerateRouteRaw, [p0]), 'callback', visitor) as $flutter_191.Route<dynamic>?; }) as $flutter_191.Route<dynamic>? Function($flutter_191.RouteSettings), onUnknownRoute: onUnknownRouteRaw == null ? null : (($flutter_191.RouteSettings p0) { return D4.extractBridgedArg<$flutter_191.Route<dynamic>?>(D4.callInterpreterCallback(visitor!, onUnknownRouteRaw, [p0]), 'callback', visitor) as $flutter_191.Route<dynamic>?; }) as $flutter_191.Route<dynamic>? Function($flutter_191.RouteSettings), reportsRouteUpdateToEngine: reportsRouteUpdateToEngine, clipBehavior: clipBehavior, observers: observers, requestFocus: requestFocus, restorationScopeId: restorationScopeId, onDidRemovePage: onDidRemovePageRaw == null ? null : ($flutter_191.Page<Object?> p0) async { D4.callInterpreterCallback(visitor!, onDidRemovePageRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, pages: pages, onGenerateInitialRoutes: onGenerateInitialRoutes, transitionDelegate: transitionDelegate, routeDirectionalTraversalEdgeBehavior: routeDirectionalTraversalEdgeBehavior);
+          return $flutter_191.Navigator(key: key, onPopPage: onPopPageRaw == null ? null : (($flutter_191.Route<dynamic> p0, dynamic p1) { return D4.callInterpreterCallback(visitor!, onPopPageRaw, [p0, p1]) as bool; }) as bool Function($flutter_191.Route<dynamic>, dynamic), initialRoute: initialRoute, onGenerateRoute: onGenerateRouteRaw == null ? null : (($flutter_191.RouteSettings p0) { return D4.extractBridgedArg<$flutter_191.Route<dynamic>?>(D4.callInterpreterCallback(visitor!, onGenerateRouteRaw, [p0]), 'callback', visitor) as $flutter_191.Route<dynamic>?; }) as $flutter_191.Route<dynamic>? Function($flutter_191.RouteSettings), onUnknownRoute: onUnknownRouteRaw == null ? null : (($flutter_191.RouteSettings p0) { return D4.extractBridgedArg<$flutter_191.Route<dynamic>?>(D4.callInterpreterCallback(visitor!, onUnknownRouteRaw, [p0]), 'callback', visitor) as $flutter_191.Route<dynamic>?; }) as $flutter_191.Route<dynamic>? Function($flutter_191.RouteSettings), reportsRouteUpdateToEngine: reportsRouteUpdateToEngine, clipBehavior: clipBehavior, observers: observers, requestFocus: requestFocus, restorationScopeId: restorationScopeId, onDidRemovePage: onDidRemovePageRaw == null ? null : ($flutter_191.Page<Object?> p0) async { D4.callInterpreterCallback(visitor!, onDidRemovePageRaw, [p0]); await Future<void>.value(); }, pages: pages, onGenerateInitialRoutes: onGenerateInitialRoutes, transitionDelegate: transitionDelegate, routeDirectionalTraversalEdgeBehavior: routeDirectionalTraversalEdgeBehavior);
         }
         if (!named.containsKey('pages') && !named.containsKey('onGenerateInitialRoutes') && !named.containsKey('transitionDelegate') && named.containsKey('routeTraversalEdgeBehavior') && named.containsKey('routeDirectionalTraversalEdgeBehavior')) {
           final routeTraversalEdgeBehavior = D4.getRequiredNamedArg<$flutter_163.TraversalEdgeBehavior>(named, 'routeTraversalEdgeBehavior', 'Navigator');
           final routeDirectionalTraversalEdgeBehavior = D4.getRequiredNamedArg<$flutter_163.TraversalEdgeBehavior>(named, 'routeDirectionalTraversalEdgeBehavior', 'Navigator');
-          return $flutter_191.Navigator(key: key, onPopPage: onPopPageRaw == null ? null : (($flutter_191.Route<dynamic> p0, dynamic p1) { return D4.callInterpreterCallback(visitor!, onPopPageRaw, [p0, p1]) as bool; }) as bool Function($flutter_191.Route<dynamic>, dynamic), initialRoute: initialRoute, onGenerateRoute: onGenerateRouteRaw == null ? null : (($flutter_191.RouteSettings p0) { return D4.extractBridgedArg<$flutter_191.Route<dynamic>?>(D4.callInterpreterCallback(visitor!, onGenerateRouteRaw, [p0]), 'callback', visitor) as $flutter_191.Route<dynamic>?; }) as $flutter_191.Route<dynamic>? Function($flutter_191.RouteSettings), onUnknownRoute: onUnknownRouteRaw == null ? null : (($flutter_191.RouteSettings p0) { return D4.extractBridgedArg<$flutter_191.Route<dynamic>?>(D4.callInterpreterCallback(visitor!, onUnknownRouteRaw, [p0]), 'callback', visitor) as $flutter_191.Route<dynamic>?; }) as $flutter_191.Route<dynamic>? Function($flutter_191.RouteSettings), reportsRouteUpdateToEngine: reportsRouteUpdateToEngine, clipBehavior: clipBehavior, observers: observers, requestFocus: requestFocus, restorationScopeId: restorationScopeId, onDidRemovePage: onDidRemovePageRaw == null ? null : ($flutter_191.Page<Object?> p0) async { D4.callInterpreterCallback(visitor!, onDidRemovePageRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, routeTraversalEdgeBehavior: routeTraversalEdgeBehavior, routeDirectionalTraversalEdgeBehavior: routeDirectionalTraversalEdgeBehavior);
+          return $flutter_191.Navigator(key: key, onPopPage: onPopPageRaw == null ? null : (($flutter_191.Route<dynamic> p0, dynamic p1) { return D4.callInterpreterCallback(visitor!, onPopPageRaw, [p0, p1]) as bool; }) as bool Function($flutter_191.Route<dynamic>, dynamic), initialRoute: initialRoute, onGenerateRoute: onGenerateRouteRaw == null ? null : (($flutter_191.RouteSettings p0) { return D4.extractBridgedArg<$flutter_191.Route<dynamic>?>(D4.callInterpreterCallback(visitor!, onGenerateRouteRaw, [p0]), 'callback', visitor) as $flutter_191.Route<dynamic>?; }) as $flutter_191.Route<dynamic>? Function($flutter_191.RouteSettings), onUnknownRoute: onUnknownRouteRaw == null ? null : (($flutter_191.RouteSettings p0) { return D4.extractBridgedArg<$flutter_191.Route<dynamic>?>(D4.callInterpreterCallback(visitor!, onUnknownRouteRaw, [p0]), 'callback', visitor) as $flutter_191.Route<dynamic>?; }) as $flutter_191.Route<dynamic>? Function($flutter_191.RouteSettings), reportsRouteUpdateToEngine: reportsRouteUpdateToEngine, clipBehavior: clipBehavior, observers: observers, requestFocus: requestFocus, restorationScopeId: restorationScopeId, onDidRemovePage: onDidRemovePageRaw == null ? null : ($flutter_191.Page<Object?> p0) async { D4.callInterpreterCallback(visitor!, onDidRemovePageRaw, [p0]); await Future<void>.value(); }, routeTraversalEdgeBehavior: routeTraversalEdgeBehavior, routeDirectionalTraversalEdgeBehavior: routeDirectionalTraversalEdgeBehavior);
         }
         if (named.containsKey('pages') && !named.containsKey('onGenerateInitialRoutes') && !named.containsKey('transitionDelegate') && named.containsKey('routeTraversalEdgeBehavior') && named.containsKey('routeDirectionalTraversalEdgeBehavior')) {
           final pages = D4.coerceList<$flutter_191.Page>(named['pages'], 'pages');
           final routeTraversalEdgeBehavior = D4.getRequiredNamedArg<$flutter_163.TraversalEdgeBehavior>(named, 'routeTraversalEdgeBehavior', 'Navigator');
           final routeDirectionalTraversalEdgeBehavior = D4.getRequiredNamedArg<$flutter_163.TraversalEdgeBehavior>(named, 'routeDirectionalTraversalEdgeBehavior', 'Navigator');
-          return $flutter_191.Navigator(key: key, onPopPage: onPopPageRaw == null ? null : (($flutter_191.Route<dynamic> p0, dynamic p1) { return D4.callInterpreterCallback(visitor!, onPopPageRaw, [p0, p1]) as bool; }) as bool Function($flutter_191.Route<dynamic>, dynamic), initialRoute: initialRoute, onGenerateRoute: onGenerateRouteRaw == null ? null : (($flutter_191.RouteSettings p0) { return D4.extractBridgedArg<$flutter_191.Route<dynamic>?>(D4.callInterpreterCallback(visitor!, onGenerateRouteRaw, [p0]), 'callback', visitor) as $flutter_191.Route<dynamic>?; }) as $flutter_191.Route<dynamic>? Function($flutter_191.RouteSettings), onUnknownRoute: onUnknownRouteRaw == null ? null : (($flutter_191.RouteSettings p0) { return D4.extractBridgedArg<$flutter_191.Route<dynamic>?>(D4.callInterpreterCallback(visitor!, onUnknownRouteRaw, [p0]), 'callback', visitor) as $flutter_191.Route<dynamic>?; }) as $flutter_191.Route<dynamic>? Function($flutter_191.RouteSettings), reportsRouteUpdateToEngine: reportsRouteUpdateToEngine, clipBehavior: clipBehavior, observers: observers, requestFocus: requestFocus, restorationScopeId: restorationScopeId, onDidRemovePage: onDidRemovePageRaw == null ? null : ($flutter_191.Page<Object?> p0) async { D4.callInterpreterCallback(visitor!, onDidRemovePageRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, pages: pages, routeTraversalEdgeBehavior: routeTraversalEdgeBehavior, routeDirectionalTraversalEdgeBehavior: routeDirectionalTraversalEdgeBehavior);
+          return $flutter_191.Navigator(key: key, onPopPage: onPopPageRaw == null ? null : (($flutter_191.Route<dynamic> p0, dynamic p1) { return D4.callInterpreterCallback(visitor!, onPopPageRaw, [p0, p1]) as bool; }) as bool Function($flutter_191.Route<dynamic>, dynamic), initialRoute: initialRoute, onGenerateRoute: onGenerateRouteRaw == null ? null : (($flutter_191.RouteSettings p0) { return D4.extractBridgedArg<$flutter_191.Route<dynamic>?>(D4.callInterpreterCallback(visitor!, onGenerateRouteRaw, [p0]), 'callback', visitor) as $flutter_191.Route<dynamic>?; }) as $flutter_191.Route<dynamic>? Function($flutter_191.RouteSettings), onUnknownRoute: onUnknownRouteRaw == null ? null : (($flutter_191.RouteSettings p0) { return D4.extractBridgedArg<$flutter_191.Route<dynamic>?>(D4.callInterpreterCallback(visitor!, onUnknownRouteRaw, [p0]), 'callback', visitor) as $flutter_191.Route<dynamic>?; }) as $flutter_191.Route<dynamic>? Function($flutter_191.RouteSettings), reportsRouteUpdateToEngine: reportsRouteUpdateToEngine, clipBehavior: clipBehavior, observers: observers, requestFocus: requestFocus, restorationScopeId: restorationScopeId, onDidRemovePage: onDidRemovePageRaw == null ? null : ($flutter_191.Page<Object?> p0) async { D4.callInterpreterCallback(visitor!, onDidRemovePageRaw, [p0]); await Future<void>.value(); }, pages: pages, routeTraversalEdgeBehavior: routeTraversalEdgeBehavior, routeDirectionalTraversalEdgeBehavior: routeDirectionalTraversalEdgeBehavior);
         }
         if (!named.containsKey('pages') && named.containsKey('onGenerateInitialRoutes') && !named.containsKey('transitionDelegate') && named.containsKey('routeTraversalEdgeBehavior') && named.containsKey('routeDirectionalTraversalEdgeBehavior')) {
           final onGenerateInitialRoutesRaw = named['onGenerateInitialRoutes'];
           final onGenerateInitialRoutes = (($flutter_191.NavigatorState p0, String p1) { return D4.coerceList<$flutter_191.Route<dynamic>>(D4.callInterpreterCallback(visitor!, onGenerateInitialRoutesRaw, [p0, p1]), 'callback'); }) as List<$flutter_191.Route<dynamic>> Function($flutter_191.NavigatorState, String);
           final routeTraversalEdgeBehavior = D4.getRequiredNamedArg<$flutter_163.TraversalEdgeBehavior>(named, 'routeTraversalEdgeBehavior', 'Navigator');
           final routeDirectionalTraversalEdgeBehavior = D4.getRequiredNamedArg<$flutter_163.TraversalEdgeBehavior>(named, 'routeDirectionalTraversalEdgeBehavior', 'Navigator');
-          return $flutter_191.Navigator(key: key, onPopPage: onPopPageRaw == null ? null : (($flutter_191.Route<dynamic> p0, dynamic p1) { return D4.callInterpreterCallback(visitor!, onPopPageRaw, [p0, p1]) as bool; }) as bool Function($flutter_191.Route<dynamic>, dynamic), initialRoute: initialRoute, onGenerateRoute: onGenerateRouteRaw == null ? null : (($flutter_191.RouteSettings p0) { return D4.extractBridgedArg<$flutter_191.Route<dynamic>?>(D4.callInterpreterCallback(visitor!, onGenerateRouteRaw, [p0]), 'callback', visitor) as $flutter_191.Route<dynamic>?; }) as $flutter_191.Route<dynamic>? Function($flutter_191.RouteSettings), onUnknownRoute: onUnknownRouteRaw == null ? null : (($flutter_191.RouteSettings p0) { return D4.extractBridgedArg<$flutter_191.Route<dynamic>?>(D4.callInterpreterCallback(visitor!, onUnknownRouteRaw, [p0]), 'callback', visitor) as $flutter_191.Route<dynamic>?; }) as $flutter_191.Route<dynamic>? Function($flutter_191.RouteSettings), reportsRouteUpdateToEngine: reportsRouteUpdateToEngine, clipBehavior: clipBehavior, observers: observers, requestFocus: requestFocus, restorationScopeId: restorationScopeId, onDidRemovePage: onDidRemovePageRaw == null ? null : ($flutter_191.Page<Object?> p0) async { D4.callInterpreterCallback(visitor!, onDidRemovePageRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onGenerateInitialRoutes: onGenerateInitialRoutes, routeTraversalEdgeBehavior: routeTraversalEdgeBehavior, routeDirectionalTraversalEdgeBehavior: routeDirectionalTraversalEdgeBehavior);
+          return $flutter_191.Navigator(key: key, onPopPage: onPopPageRaw == null ? null : (($flutter_191.Route<dynamic> p0, dynamic p1) { return D4.callInterpreterCallback(visitor!, onPopPageRaw, [p0, p1]) as bool; }) as bool Function($flutter_191.Route<dynamic>, dynamic), initialRoute: initialRoute, onGenerateRoute: onGenerateRouteRaw == null ? null : (($flutter_191.RouteSettings p0) { return D4.extractBridgedArg<$flutter_191.Route<dynamic>?>(D4.callInterpreterCallback(visitor!, onGenerateRouteRaw, [p0]), 'callback', visitor) as $flutter_191.Route<dynamic>?; }) as $flutter_191.Route<dynamic>? Function($flutter_191.RouteSettings), onUnknownRoute: onUnknownRouteRaw == null ? null : (($flutter_191.RouteSettings p0) { return D4.extractBridgedArg<$flutter_191.Route<dynamic>?>(D4.callInterpreterCallback(visitor!, onUnknownRouteRaw, [p0]), 'callback', visitor) as $flutter_191.Route<dynamic>?; }) as $flutter_191.Route<dynamic>? Function($flutter_191.RouteSettings), reportsRouteUpdateToEngine: reportsRouteUpdateToEngine, clipBehavior: clipBehavior, observers: observers, requestFocus: requestFocus, restorationScopeId: restorationScopeId, onDidRemovePage: onDidRemovePageRaw == null ? null : ($flutter_191.Page<Object?> p0) async { D4.callInterpreterCallback(visitor!, onDidRemovePageRaw, [p0]); await Future<void>.value(); }, onGenerateInitialRoutes: onGenerateInitialRoutes, routeTraversalEdgeBehavior: routeTraversalEdgeBehavior, routeDirectionalTraversalEdgeBehavior: routeDirectionalTraversalEdgeBehavior);
         }
         if (named.containsKey('pages') && named.containsKey('onGenerateInitialRoutes') && !named.containsKey('transitionDelegate') && named.containsKey('routeTraversalEdgeBehavior') && named.containsKey('routeDirectionalTraversalEdgeBehavior')) {
           final pages = D4.coerceList<$flutter_191.Page>(named['pages'], 'pages');
@@ -54836,20 +54836,20 @@ BridgedClass _createNavigatorBridge() {
           final onGenerateInitialRoutes = (($flutter_191.NavigatorState p0, String p1) { return D4.coerceList<$flutter_191.Route<dynamic>>(D4.callInterpreterCallback(visitor!, onGenerateInitialRoutesRaw, [p0, p1]), 'callback'); }) as List<$flutter_191.Route<dynamic>> Function($flutter_191.NavigatorState, String);
           final routeTraversalEdgeBehavior = D4.getRequiredNamedArg<$flutter_163.TraversalEdgeBehavior>(named, 'routeTraversalEdgeBehavior', 'Navigator');
           final routeDirectionalTraversalEdgeBehavior = D4.getRequiredNamedArg<$flutter_163.TraversalEdgeBehavior>(named, 'routeDirectionalTraversalEdgeBehavior', 'Navigator');
-          return $flutter_191.Navigator(key: key, onPopPage: onPopPageRaw == null ? null : (($flutter_191.Route<dynamic> p0, dynamic p1) { return D4.callInterpreterCallback(visitor!, onPopPageRaw, [p0, p1]) as bool; }) as bool Function($flutter_191.Route<dynamic>, dynamic), initialRoute: initialRoute, onGenerateRoute: onGenerateRouteRaw == null ? null : (($flutter_191.RouteSettings p0) { return D4.extractBridgedArg<$flutter_191.Route<dynamic>?>(D4.callInterpreterCallback(visitor!, onGenerateRouteRaw, [p0]), 'callback', visitor) as $flutter_191.Route<dynamic>?; }) as $flutter_191.Route<dynamic>? Function($flutter_191.RouteSettings), onUnknownRoute: onUnknownRouteRaw == null ? null : (($flutter_191.RouteSettings p0) { return D4.extractBridgedArg<$flutter_191.Route<dynamic>?>(D4.callInterpreterCallback(visitor!, onUnknownRouteRaw, [p0]), 'callback', visitor) as $flutter_191.Route<dynamic>?; }) as $flutter_191.Route<dynamic>? Function($flutter_191.RouteSettings), reportsRouteUpdateToEngine: reportsRouteUpdateToEngine, clipBehavior: clipBehavior, observers: observers, requestFocus: requestFocus, restorationScopeId: restorationScopeId, onDidRemovePage: onDidRemovePageRaw == null ? null : ($flutter_191.Page<Object?> p0) async { D4.callInterpreterCallback(visitor!, onDidRemovePageRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, pages: pages, onGenerateInitialRoutes: onGenerateInitialRoutes, routeTraversalEdgeBehavior: routeTraversalEdgeBehavior, routeDirectionalTraversalEdgeBehavior: routeDirectionalTraversalEdgeBehavior);
+          return $flutter_191.Navigator(key: key, onPopPage: onPopPageRaw == null ? null : (($flutter_191.Route<dynamic> p0, dynamic p1) { return D4.callInterpreterCallback(visitor!, onPopPageRaw, [p0, p1]) as bool; }) as bool Function($flutter_191.Route<dynamic>, dynamic), initialRoute: initialRoute, onGenerateRoute: onGenerateRouteRaw == null ? null : (($flutter_191.RouteSettings p0) { return D4.extractBridgedArg<$flutter_191.Route<dynamic>?>(D4.callInterpreterCallback(visitor!, onGenerateRouteRaw, [p0]), 'callback', visitor) as $flutter_191.Route<dynamic>?; }) as $flutter_191.Route<dynamic>? Function($flutter_191.RouteSettings), onUnknownRoute: onUnknownRouteRaw == null ? null : (($flutter_191.RouteSettings p0) { return D4.extractBridgedArg<$flutter_191.Route<dynamic>?>(D4.callInterpreterCallback(visitor!, onUnknownRouteRaw, [p0]), 'callback', visitor) as $flutter_191.Route<dynamic>?; }) as $flutter_191.Route<dynamic>? Function($flutter_191.RouteSettings), reportsRouteUpdateToEngine: reportsRouteUpdateToEngine, clipBehavior: clipBehavior, observers: observers, requestFocus: requestFocus, restorationScopeId: restorationScopeId, onDidRemovePage: onDidRemovePageRaw == null ? null : ($flutter_191.Page<Object?> p0) async { D4.callInterpreterCallback(visitor!, onDidRemovePageRaw, [p0]); await Future<void>.value(); }, pages: pages, onGenerateInitialRoutes: onGenerateInitialRoutes, routeTraversalEdgeBehavior: routeTraversalEdgeBehavior, routeDirectionalTraversalEdgeBehavior: routeDirectionalTraversalEdgeBehavior);
         }
         if (!named.containsKey('pages') && !named.containsKey('onGenerateInitialRoutes') && named.containsKey('transitionDelegate') && named.containsKey('routeTraversalEdgeBehavior') && named.containsKey('routeDirectionalTraversalEdgeBehavior')) {
           final transitionDelegate = D4.getRequiredNamedArg<$flutter_191.TransitionDelegate>(named, 'transitionDelegate', 'Navigator');
           final routeTraversalEdgeBehavior = D4.getRequiredNamedArg<$flutter_163.TraversalEdgeBehavior>(named, 'routeTraversalEdgeBehavior', 'Navigator');
           final routeDirectionalTraversalEdgeBehavior = D4.getRequiredNamedArg<$flutter_163.TraversalEdgeBehavior>(named, 'routeDirectionalTraversalEdgeBehavior', 'Navigator');
-          return $flutter_191.Navigator(key: key, onPopPage: onPopPageRaw == null ? null : (($flutter_191.Route<dynamic> p0, dynamic p1) { return D4.callInterpreterCallback(visitor!, onPopPageRaw, [p0, p1]) as bool; }) as bool Function($flutter_191.Route<dynamic>, dynamic), initialRoute: initialRoute, onGenerateRoute: onGenerateRouteRaw == null ? null : (($flutter_191.RouteSettings p0) { return D4.extractBridgedArg<$flutter_191.Route<dynamic>?>(D4.callInterpreterCallback(visitor!, onGenerateRouteRaw, [p0]), 'callback', visitor) as $flutter_191.Route<dynamic>?; }) as $flutter_191.Route<dynamic>? Function($flutter_191.RouteSettings), onUnknownRoute: onUnknownRouteRaw == null ? null : (($flutter_191.RouteSettings p0) { return D4.extractBridgedArg<$flutter_191.Route<dynamic>?>(D4.callInterpreterCallback(visitor!, onUnknownRouteRaw, [p0]), 'callback', visitor) as $flutter_191.Route<dynamic>?; }) as $flutter_191.Route<dynamic>? Function($flutter_191.RouteSettings), reportsRouteUpdateToEngine: reportsRouteUpdateToEngine, clipBehavior: clipBehavior, observers: observers, requestFocus: requestFocus, restorationScopeId: restorationScopeId, onDidRemovePage: onDidRemovePageRaw == null ? null : ($flutter_191.Page<Object?> p0) async { D4.callInterpreterCallback(visitor!, onDidRemovePageRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, transitionDelegate: transitionDelegate, routeTraversalEdgeBehavior: routeTraversalEdgeBehavior, routeDirectionalTraversalEdgeBehavior: routeDirectionalTraversalEdgeBehavior);
+          return $flutter_191.Navigator(key: key, onPopPage: onPopPageRaw == null ? null : (($flutter_191.Route<dynamic> p0, dynamic p1) { return D4.callInterpreterCallback(visitor!, onPopPageRaw, [p0, p1]) as bool; }) as bool Function($flutter_191.Route<dynamic>, dynamic), initialRoute: initialRoute, onGenerateRoute: onGenerateRouteRaw == null ? null : (($flutter_191.RouteSettings p0) { return D4.extractBridgedArg<$flutter_191.Route<dynamic>?>(D4.callInterpreterCallback(visitor!, onGenerateRouteRaw, [p0]), 'callback', visitor) as $flutter_191.Route<dynamic>?; }) as $flutter_191.Route<dynamic>? Function($flutter_191.RouteSettings), onUnknownRoute: onUnknownRouteRaw == null ? null : (($flutter_191.RouteSettings p0) { return D4.extractBridgedArg<$flutter_191.Route<dynamic>?>(D4.callInterpreterCallback(visitor!, onUnknownRouteRaw, [p0]), 'callback', visitor) as $flutter_191.Route<dynamic>?; }) as $flutter_191.Route<dynamic>? Function($flutter_191.RouteSettings), reportsRouteUpdateToEngine: reportsRouteUpdateToEngine, clipBehavior: clipBehavior, observers: observers, requestFocus: requestFocus, restorationScopeId: restorationScopeId, onDidRemovePage: onDidRemovePageRaw == null ? null : ($flutter_191.Page<Object?> p0) async { D4.callInterpreterCallback(visitor!, onDidRemovePageRaw, [p0]); await Future<void>.value(); }, transitionDelegate: transitionDelegate, routeTraversalEdgeBehavior: routeTraversalEdgeBehavior, routeDirectionalTraversalEdgeBehavior: routeDirectionalTraversalEdgeBehavior);
         }
         if (named.containsKey('pages') && !named.containsKey('onGenerateInitialRoutes') && named.containsKey('transitionDelegate') && named.containsKey('routeTraversalEdgeBehavior') && named.containsKey('routeDirectionalTraversalEdgeBehavior')) {
           final pages = D4.coerceList<$flutter_191.Page>(named['pages'], 'pages');
           final transitionDelegate = D4.getRequiredNamedArg<$flutter_191.TransitionDelegate>(named, 'transitionDelegate', 'Navigator');
           final routeTraversalEdgeBehavior = D4.getRequiredNamedArg<$flutter_163.TraversalEdgeBehavior>(named, 'routeTraversalEdgeBehavior', 'Navigator');
           final routeDirectionalTraversalEdgeBehavior = D4.getRequiredNamedArg<$flutter_163.TraversalEdgeBehavior>(named, 'routeDirectionalTraversalEdgeBehavior', 'Navigator');
-          return $flutter_191.Navigator(key: key, onPopPage: onPopPageRaw == null ? null : (($flutter_191.Route<dynamic> p0, dynamic p1) { return D4.callInterpreterCallback(visitor!, onPopPageRaw, [p0, p1]) as bool; }) as bool Function($flutter_191.Route<dynamic>, dynamic), initialRoute: initialRoute, onGenerateRoute: onGenerateRouteRaw == null ? null : (($flutter_191.RouteSettings p0) { return D4.extractBridgedArg<$flutter_191.Route<dynamic>?>(D4.callInterpreterCallback(visitor!, onGenerateRouteRaw, [p0]), 'callback', visitor) as $flutter_191.Route<dynamic>?; }) as $flutter_191.Route<dynamic>? Function($flutter_191.RouteSettings), onUnknownRoute: onUnknownRouteRaw == null ? null : (($flutter_191.RouteSettings p0) { return D4.extractBridgedArg<$flutter_191.Route<dynamic>?>(D4.callInterpreterCallback(visitor!, onUnknownRouteRaw, [p0]), 'callback', visitor) as $flutter_191.Route<dynamic>?; }) as $flutter_191.Route<dynamic>? Function($flutter_191.RouteSettings), reportsRouteUpdateToEngine: reportsRouteUpdateToEngine, clipBehavior: clipBehavior, observers: observers, requestFocus: requestFocus, restorationScopeId: restorationScopeId, onDidRemovePage: onDidRemovePageRaw == null ? null : ($flutter_191.Page<Object?> p0) async { D4.callInterpreterCallback(visitor!, onDidRemovePageRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, pages: pages, transitionDelegate: transitionDelegate, routeTraversalEdgeBehavior: routeTraversalEdgeBehavior, routeDirectionalTraversalEdgeBehavior: routeDirectionalTraversalEdgeBehavior);
+          return $flutter_191.Navigator(key: key, onPopPage: onPopPageRaw == null ? null : (($flutter_191.Route<dynamic> p0, dynamic p1) { return D4.callInterpreterCallback(visitor!, onPopPageRaw, [p0, p1]) as bool; }) as bool Function($flutter_191.Route<dynamic>, dynamic), initialRoute: initialRoute, onGenerateRoute: onGenerateRouteRaw == null ? null : (($flutter_191.RouteSettings p0) { return D4.extractBridgedArg<$flutter_191.Route<dynamic>?>(D4.callInterpreterCallback(visitor!, onGenerateRouteRaw, [p0]), 'callback', visitor) as $flutter_191.Route<dynamic>?; }) as $flutter_191.Route<dynamic>? Function($flutter_191.RouteSettings), onUnknownRoute: onUnknownRouteRaw == null ? null : (($flutter_191.RouteSettings p0) { return D4.extractBridgedArg<$flutter_191.Route<dynamic>?>(D4.callInterpreterCallback(visitor!, onUnknownRouteRaw, [p0]), 'callback', visitor) as $flutter_191.Route<dynamic>?; }) as $flutter_191.Route<dynamic>? Function($flutter_191.RouteSettings), reportsRouteUpdateToEngine: reportsRouteUpdateToEngine, clipBehavior: clipBehavior, observers: observers, requestFocus: requestFocus, restorationScopeId: restorationScopeId, onDidRemovePage: onDidRemovePageRaw == null ? null : ($flutter_191.Page<Object?> p0) async { D4.callInterpreterCallback(visitor!, onDidRemovePageRaw, [p0]); await Future<void>.value(); }, pages: pages, transitionDelegate: transitionDelegate, routeTraversalEdgeBehavior: routeTraversalEdgeBehavior, routeDirectionalTraversalEdgeBehavior: routeDirectionalTraversalEdgeBehavior);
         }
         if (!named.containsKey('pages') && named.containsKey('onGenerateInitialRoutes') && named.containsKey('transitionDelegate') && named.containsKey('routeTraversalEdgeBehavior') && named.containsKey('routeDirectionalTraversalEdgeBehavior')) {
           final onGenerateInitialRoutesRaw = named['onGenerateInitialRoutes'];
@@ -54857,7 +54857,7 @@ BridgedClass _createNavigatorBridge() {
           final transitionDelegate = D4.getRequiredNamedArg<$flutter_191.TransitionDelegate>(named, 'transitionDelegate', 'Navigator');
           final routeTraversalEdgeBehavior = D4.getRequiredNamedArg<$flutter_163.TraversalEdgeBehavior>(named, 'routeTraversalEdgeBehavior', 'Navigator');
           final routeDirectionalTraversalEdgeBehavior = D4.getRequiredNamedArg<$flutter_163.TraversalEdgeBehavior>(named, 'routeDirectionalTraversalEdgeBehavior', 'Navigator');
-          return $flutter_191.Navigator(key: key, onPopPage: onPopPageRaw == null ? null : (($flutter_191.Route<dynamic> p0, dynamic p1) { return D4.callInterpreterCallback(visitor!, onPopPageRaw, [p0, p1]) as bool; }) as bool Function($flutter_191.Route<dynamic>, dynamic), initialRoute: initialRoute, onGenerateRoute: onGenerateRouteRaw == null ? null : (($flutter_191.RouteSettings p0) { return D4.extractBridgedArg<$flutter_191.Route<dynamic>?>(D4.callInterpreterCallback(visitor!, onGenerateRouteRaw, [p0]), 'callback', visitor) as $flutter_191.Route<dynamic>?; }) as $flutter_191.Route<dynamic>? Function($flutter_191.RouteSettings), onUnknownRoute: onUnknownRouteRaw == null ? null : (($flutter_191.RouteSettings p0) { return D4.extractBridgedArg<$flutter_191.Route<dynamic>?>(D4.callInterpreterCallback(visitor!, onUnknownRouteRaw, [p0]), 'callback', visitor) as $flutter_191.Route<dynamic>?; }) as $flutter_191.Route<dynamic>? Function($flutter_191.RouteSettings), reportsRouteUpdateToEngine: reportsRouteUpdateToEngine, clipBehavior: clipBehavior, observers: observers, requestFocus: requestFocus, restorationScopeId: restorationScopeId, onDidRemovePage: onDidRemovePageRaw == null ? null : ($flutter_191.Page<Object?> p0) async { D4.callInterpreterCallback(visitor!, onDidRemovePageRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onGenerateInitialRoutes: onGenerateInitialRoutes, transitionDelegate: transitionDelegate, routeTraversalEdgeBehavior: routeTraversalEdgeBehavior, routeDirectionalTraversalEdgeBehavior: routeDirectionalTraversalEdgeBehavior);
+          return $flutter_191.Navigator(key: key, onPopPage: onPopPageRaw == null ? null : (($flutter_191.Route<dynamic> p0, dynamic p1) { return D4.callInterpreterCallback(visitor!, onPopPageRaw, [p0, p1]) as bool; }) as bool Function($flutter_191.Route<dynamic>, dynamic), initialRoute: initialRoute, onGenerateRoute: onGenerateRouteRaw == null ? null : (($flutter_191.RouteSettings p0) { return D4.extractBridgedArg<$flutter_191.Route<dynamic>?>(D4.callInterpreterCallback(visitor!, onGenerateRouteRaw, [p0]), 'callback', visitor) as $flutter_191.Route<dynamic>?; }) as $flutter_191.Route<dynamic>? Function($flutter_191.RouteSettings), onUnknownRoute: onUnknownRouteRaw == null ? null : (($flutter_191.RouteSettings p0) { return D4.extractBridgedArg<$flutter_191.Route<dynamic>?>(D4.callInterpreterCallback(visitor!, onUnknownRouteRaw, [p0]), 'callback', visitor) as $flutter_191.Route<dynamic>?; }) as $flutter_191.Route<dynamic>? Function($flutter_191.RouteSettings), reportsRouteUpdateToEngine: reportsRouteUpdateToEngine, clipBehavior: clipBehavior, observers: observers, requestFocus: requestFocus, restorationScopeId: restorationScopeId, onDidRemovePage: onDidRemovePageRaw == null ? null : ($flutter_191.Page<Object?> p0) async { D4.callInterpreterCallback(visitor!, onDidRemovePageRaw, [p0]); await Future<void>.value(); }, onGenerateInitialRoutes: onGenerateInitialRoutes, transitionDelegate: transitionDelegate, routeTraversalEdgeBehavior: routeTraversalEdgeBehavior, routeDirectionalTraversalEdgeBehavior: routeDirectionalTraversalEdgeBehavior);
         }
         if (named.containsKey('pages') && named.containsKey('onGenerateInitialRoutes') && named.containsKey('transitionDelegate') && named.containsKey('routeTraversalEdgeBehavior') && named.containsKey('routeDirectionalTraversalEdgeBehavior')) {
           final pages = D4.coerceList<$flutter_191.Page>(named['pages'], 'pages');
@@ -54866,7 +54866,7 @@ BridgedClass _createNavigatorBridge() {
           final transitionDelegate = D4.getRequiredNamedArg<$flutter_191.TransitionDelegate>(named, 'transitionDelegate', 'Navigator');
           final routeTraversalEdgeBehavior = D4.getRequiredNamedArg<$flutter_163.TraversalEdgeBehavior>(named, 'routeTraversalEdgeBehavior', 'Navigator');
           final routeDirectionalTraversalEdgeBehavior = D4.getRequiredNamedArg<$flutter_163.TraversalEdgeBehavior>(named, 'routeDirectionalTraversalEdgeBehavior', 'Navigator');
-          return $flutter_191.Navigator(key: key, onPopPage: onPopPageRaw == null ? null : (($flutter_191.Route<dynamic> p0, dynamic p1) { return D4.callInterpreterCallback(visitor!, onPopPageRaw, [p0, p1]) as bool; }) as bool Function($flutter_191.Route<dynamic>, dynamic), initialRoute: initialRoute, onGenerateRoute: onGenerateRouteRaw == null ? null : (($flutter_191.RouteSettings p0) { return D4.extractBridgedArg<$flutter_191.Route<dynamic>?>(D4.callInterpreterCallback(visitor!, onGenerateRouteRaw, [p0]), 'callback', visitor) as $flutter_191.Route<dynamic>?; }) as $flutter_191.Route<dynamic>? Function($flutter_191.RouteSettings), onUnknownRoute: onUnknownRouteRaw == null ? null : (($flutter_191.RouteSettings p0) { return D4.extractBridgedArg<$flutter_191.Route<dynamic>?>(D4.callInterpreterCallback(visitor!, onUnknownRouteRaw, [p0]), 'callback', visitor) as $flutter_191.Route<dynamic>?; }) as $flutter_191.Route<dynamic>? Function($flutter_191.RouteSettings), reportsRouteUpdateToEngine: reportsRouteUpdateToEngine, clipBehavior: clipBehavior, observers: observers, requestFocus: requestFocus, restorationScopeId: restorationScopeId, onDidRemovePage: onDidRemovePageRaw == null ? null : ($flutter_191.Page<Object?> p0) async { D4.callInterpreterCallback(visitor!, onDidRemovePageRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, pages: pages, onGenerateInitialRoutes: onGenerateInitialRoutes, transitionDelegate: transitionDelegate, routeTraversalEdgeBehavior: routeTraversalEdgeBehavior, routeDirectionalTraversalEdgeBehavior: routeDirectionalTraversalEdgeBehavior);
+          return $flutter_191.Navigator(key: key, onPopPage: onPopPageRaw == null ? null : (($flutter_191.Route<dynamic> p0, dynamic p1) { return D4.callInterpreterCallback(visitor!, onPopPageRaw, [p0, p1]) as bool; }) as bool Function($flutter_191.Route<dynamic>, dynamic), initialRoute: initialRoute, onGenerateRoute: onGenerateRouteRaw == null ? null : (($flutter_191.RouteSettings p0) { return D4.extractBridgedArg<$flutter_191.Route<dynamic>?>(D4.callInterpreterCallback(visitor!, onGenerateRouteRaw, [p0]), 'callback', visitor) as $flutter_191.Route<dynamic>?; }) as $flutter_191.Route<dynamic>? Function($flutter_191.RouteSettings), onUnknownRoute: onUnknownRouteRaw == null ? null : (($flutter_191.RouteSettings p0) { return D4.extractBridgedArg<$flutter_191.Route<dynamic>?>(D4.callInterpreterCallback(visitor!, onUnknownRouteRaw, [p0]), 'callback', visitor) as $flutter_191.Route<dynamic>?; }) as $flutter_191.Route<dynamic>? Function($flutter_191.RouteSettings), reportsRouteUpdateToEngine: reportsRouteUpdateToEngine, clipBehavior: clipBehavior, observers: observers, requestFocus: requestFocus, restorationScopeId: restorationScopeId, onDidRemovePage: onDidRemovePageRaw == null ? null : ($flutter_191.Page<Object?> p0) async { D4.callInterpreterCallback(visitor!, onDidRemovePageRaw, [p0]); await Future<void>.value(); }, pages: pages, onGenerateInitialRoutes: onGenerateInitialRoutes, transitionDelegate: transitionDelegate, routeTraversalEdgeBehavior: routeTraversalEdgeBehavior, routeDirectionalTraversalEdgeBehavior: routeDirectionalTraversalEdgeBehavior);
         }
         throw StateError('Unreachable: all named parameter combinations should be covered');
       },
@@ -55314,7 +55314,7 @@ BridgedClass _createNavigatorStateBridge() {
           throw ArgumentError('setState: Missing required argument "fn" at position 0');
         }
         final fnRaw = positional[0];
-        t.setState(() async { D4.callInterpreterCallback(visitor!, fnRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.setState(() async { D4.callInterpreterCallback(visitor!, fnRaw, []); await Future<void>.value(); });
         return null;
       },
       'deactivate': (visitor, target, positional, named, typeArgs) {
@@ -55616,7 +55616,7 @@ BridgedClass _createNavigatorStateBridge() {
           throw ArgumentError('createTicker: Missing required argument "onTick" at position 0');
         }
         final onTickRaw = positional[0];
-        return t.createTicker((Duration p0) async { D4.callInterpreterCallback(visitor!, onTickRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        return t.createTicker((Duration p0) async { D4.callInterpreterCallback(visitor!, onTickRaw, [p0]); await Future<void>.value(); });
       },
       'registerForRestoration': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_191.NavigatorState>(target, 'NavigatorState');
@@ -55724,12 +55724,12 @@ BridgedClass _createRestorableRouteFutureBridge() {
         final onPresentRaw = named['onPresent'];
         final onCompleteRaw = named['onComplete'];
         if (!named.containsKey('navigatorFinder')) {
-          return $flutter_191.RestorableRouteFuture(onPresent: (($flutter_191.NavigatorState p0, Object? p1) { return D4.callInterpreterCallback(visitor!, onPresentRaw, [p0, p1]) as String; }) as String Function($flutter_191.NavigatorState, Object?), onComplete: onCompleteRaw == null ? null : (dynamic p0) async { D4.callInterpreterCallback(visitor!, onCompleteRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+          return $flutter_191.RestorableRouteFuture(onPresent: (($flutter_191.NavigatorState p0, Object? p1) { return D4.callInterpreterCallback(visitor!, onPresentRaw, [p0, p1]) as String; }) as String Function($flutter_191.NavigatorState, Object?), onComplete: onCompleteRaw == null ? null : (dynamic p0) async { D4.callInterpreterCallback(visitor!, onCompleteRaw, [p0]); await Future<void>.value(); });
         }
         if (named.containsKey('navigatorFinder')) {
           final navigatorFinderRaw = named['navigatorFinder'];
           final navigatorFinder = (($flutter_165.BuildContext p0) { return D4.extractBridgedArg<$flutter_191.NavigatorState>(D4.callInterpreterCallback(visitor!, navigatorFinderRaw, [p0]), 'callback', visitor) as $flutter_191.NavigatorState; }) as $flutter_191.NavigatorState Function($flutter_165.BuildContext);
-          return $flutter_191.RestorableRouteFuture(onPresent: (($flutter_191.NavigatorState p0, Object? p1) { return D4.callInterpreterCallback(visitor!, onPresentRaw, [p0, p1]) as String; }) as String Function($flutter_191.NavigatorState, Object?), onComplete: onCompleteRaw == null ? null : (dynamic p0) async { D4.callInterpreterCallback(visitor!, onCompleteRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, navigatorFinder: navigatorFinder);
+          return $flutter_191.RestorableRouteFuture(onPresent: (($flutter_191.NavigatorState p0, Object? p1) { return D4.callInterpreterCallback(visitor!, onPresentRaw, [p0, p1]) as String; }) as String Function($flutter_191.NavigatorState, Object?), onComplete: onCompleteRaw == null ? null : (dynamic p0) async { D4.callInterpreterCallback(visitor!, onCompleteRaw, [p0]); await Future<void>.value(); }, navigatorFinder: navigatorFinder);
         }
         throw StateError('Unreachable: all named parameter combinations should be covered');
       },
@@ -55779,7 +55779,7 @@ BridgedClass _createRestorableRouteFutureBridge() {
           throw ArgumentError('addListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
         return null;
       },
       'removeListener': (visitor, target, positional, named, typeArgs) {
@@ -55789,7 +55789,7 @@ BridgedClass _createRestorableRouteFutureBridge() {
           throw ArgumentError('removeListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
         return null;
       },
       'notifyListeners': (visitor, target, positional, named, typeArgs) {
@@ -55905,7 +55905,7 @@ BridgedClass _createNavigatorPopHandlerBridge() {
         final onPopWithResultRaw = named['onPopWithResult'];
         final enabled = D4.getNamedArgWithDefault<bool>(named, 'enabled', true);
         final child = D4.getRequiredNamedArg<$flutter_165.Widget>(named, 'child', 'NavigatorPopHandler');
-        return $flutter_192.NavigatorPopHandler(key: key, onPop: onPopRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onPopRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onPopWithResult: onPopWithResultRaw == null ? null : (dynamic p0) async { D4.callInterpreterCallback(visitor!, onPopWithResultRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, enabled: enabled, child: child);
+        return $flutter_192.NavigatorPopHandler(key: key, onPop: onPopRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onPopRaw, []); await Future<void>.value(); }, onPopWithResult: onPopWithResultRaw == null ? null : (dynamic p0) async { D4.callInterpreterCallback(visitor!, onPopWithResultRaw, [p0]); await Future<void>.value(); }, enabled: enabled, child: child);
       },
     },
     getters: {
@@ -56192,7 +56192,7 @@ BridgedClass _createNestedScrollViewStateBridge() {
           throw ArgumentError('setState: Missing required argument "fn" at position 0');
         }
         final fnRaw = positional[0];
-        t.setState(() async { D4.callInterpreterCallback(visitor!, fnRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.setState(() async { D4.callInterpreterCallback(visitor!, fnRaw, []); await Future<void>.value(); });
         return null;
       },
       'deactivate': (visitor, target, positional, named, typeArgs) {
@@ -56304,7 +56304,7 @@ BridgedClass _createSliverOverlapAbsorberHandleBridge() {
           throw ArgumentError('addListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
         return null;
       },
       'removeListener': (visitor, target, positional, named, typeArgs) {
@@ -56314,7 +56314,7 @@ BridgedClass _createSliverOverlapAbsorberHandleBridge() {
           throw ArgumentError('removeListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
         return null;
       },
       'dispose': (visitor, target, positional, named, typeArgs) {
@@ -56724,7 +56724,7 @@ BridgedClass _createRenderSliverOverlapAbsorberBridge() {
           throw ArgumentError('visitChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_67.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.visitChildren(($flutter_67.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
         return null;
       },
       'markNeedsLayout': (visitor, target, positional, named, typeArgs) {
@@ -56762,7 +56762,7 @@ BridgedClass _createRenderSliverOverlapAbsorberBridge() {
           throw ArgumentError('invokeLayoutCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        t.invokeLayoutCallback<$aux_flutter.Constraints>(($aux_flutter.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.invokeLayoutCallback<$aux_flutter.Constraints>(($aux_flutter.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
         return null;
       },
       'debugRegisterRepaintBoundaryPaint': (visitor, target, positional, named, typeArgs) {
@@ -56866,7 +56866,7 @@ BridgedClass _createRenderSliverOverlapAbsorberBridge() {
           throw ArgumentError('visitChildrenForSemantics: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_67.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.visitChildrenForSemantics(($flutter_67.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
         return null;
       },
       'assembleSemanticsNode': (visitor, target, positional, named, typeArgs) {
@@ -57416,7 +57416,7 @@ BridgedClass _createRenderSliverOverlapInjectorBridge() {
           throw ArgumentError('visitChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_67.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.visitChildren(($flutter_67.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
         return null;
       },
       'markNeedsLayout': (visitor, target, positional, named, typeArgs) {
@@ -57454,7 +57454,7 @@ BridgedClass _createRenderSliverOverlapInjectorBridge() {
           throw ArgumentError('invokeLayoutCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        t.invokeLayoutCallback<$aux_flutter.Constraints>(($aux_flutter.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.invokeLayoutCallback<$aux_flutter.Constraints>(($aux_flutter.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
         return null;
       },
       'debugRegisterRepaintBoundaryPaint': (visitor, target, positional, named, typeArgs) {
@@ -57566,7 +57566,7 @@ BridgedClass _createRenderSliverOverlapInjectorBridge() {
           throw ArgumentError('visitChildrenForSemantics: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_67.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.visitChildrenForSemantics(($flutter_67.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
         return null;
       },
       'assembleSemanticsNode': (visitor, target, positional, named, typeArgs) {
@@ -58099,7 +58099,7 @@ BridgedClass _createRenderNestedScrollViewViewportBridge() {
           throw ArgumentError('visitChildrenForSemantics: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_67.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.visitChildrenForSemantics(($flutter_67.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
         return null;
       },
       'attach': (visitor, target, positional, named, typeArgs) {
@@ -58411,7 +58411,7 @@ BridgedClass _createRenderNestedScrollViewViewportBridge() {
           throw ArgumentError('visitChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_67.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.visitChildren(($flutter_67.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
         return null;
       },
       'markParentNeedsLayout': (visitor, target, positional, named, typeArgs) {
@@ -58444,7 +58444,7 @@ BridgedClass _createRenderNestedScrollViewViewportBridge() {
           throw ArgumentError('invokeLayoutCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        t.invokeLayoutCallback<$aux_flutter.Constraints>(($aux_flutter.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.invokeLayoutCallback<$aux_flutter.Constraints>(($aux_flutter.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
         return null;
       },
       'debugRegisterRepaintBoundaryPaint': (visitor, target, positional, named, typeArgs) {
@@ -59390,7 +59390,7 @@ BridgedClass _createOverlayEntryBridge() {
           throw ArgumentError('addListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
         return null;
       },
       'removeListener': (visitor, target, positional, named, typeArgs) {
@@ -59400,7 +59400,7 @@ BridgedClass _createOverlayEntryBridge() {
           throw ArgumentError('removeListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
         return null;
       },
       'remove': (visitor, target, positional, named, typeArgs) {
@@ -59629,7 +59629,7 @@ BridgedClass _createOverlayStateBridge() {
           throw ArgumentError('setState: Missing required argument "fn" at position 0');
         }
         final fnRaw = positional[0];
-        t.setState(() async { D4.callInterpreterCallback(visitor!, fnRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.setState(() async { D4.callInterpreterCallback(visitor!, fnRaw, []); await Future<void>.value(); });
         return null;
       },
       'deactivate': (visitor, target, positional, named, typeArgs) {
@@ -59726,7 +59726,7 @@ BridgedClass _createOverlayStateBridge() {
           throw ArgumentError('createTicker: Missing required argument "onTick" at position 0');
         }
         final onTickRaw = positional[0];
-        return t.createTicker((Duration p0) async { D4.callInterpreterCallback(visitor!, onTickRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        return t.createTicker((Duration p0) async { D4.callInterpreterCallback(visitor!, onTickRaw, [p0]); await Future<void>.value(); });
       },
     },
     constructorSignatures: {
@@ -61367,7 +61367,7 @@ BridgedClass _createPageControllerBridge() {
         final viewportFraction = D4.getNamedArgWithDefault<double>(named, 'viewportFraction', 1.0);
         final onAttachRaw = named['onAttach'];
         final onDetachRaw = named['onDetach'];
-        return $flutter_201.PageController(initialPage: initialPage, keepPage: keepPage, viewportFraction: viewportFraction, onAttach: onAttachRaw == null ? null : ($flutter_232.ScrollPosition p0) async { D4.callInterpreterCallback(visitor!, onAttachRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onDetach: onDetachRaw == null ? null : ($flutter_232.ScrollPosition p0) async { D4.callInterpreterCallback(visitor!, onDetachRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        return $flutter_201.PageController(initialPage: initialPage, keepPage: keepPage, viewportFraction: viewportFraction, onAttach: onAttachRaw == null ? null : ($flutter_232.ScrollPosition p0) async { D4.callInterpreterCallback(visitor!, onAttachRaw, [p0]); await Future<void>.value(); }, onDetach: onDetachRaw == null ? null : ($flutter_232.ScrollPosition p0) async { D4.callInterpreterCallback(visitor!, onDetachRaw, [p0]); await Future<void>.value(); });
       },
     },
     getters: {
@@ -61450,7 +61450,7 @@ BridgedClass _createPageControllerBridge() {
           throw ArgumentError('addListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
         return null;
       },
       'removeListener': (visitor, target, positional, named, typeArgs) {
@@ -61460,7 +61460,7 @@ BridgedClass _createPageControllerBridge() {
           throw ArgumentError('removeListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
         return null;
       },
       'notifyListeners': (visitor, target, positional, named, typeArgs) {
@@ -61791,7 +61791,7 @@ BridgedClass _createPageViewBridge() {
         final hitTestBehavior = D4.getNamedArgWithDefault<$flutter_71.HitTestBehavior>(named, 'hitTestBehavior', $flutter_71.HitTestBehavior.opaque);
         final scrollBehavior = D4.getOptionalNamedArg<$flutter_224.ScrollBehavior?>(named, 'scrollBehavior');
         final padEnds = D4.getNamedArgWithDefault<bool>(named, 'padEnds', true);
-        return $flutter_201.PageView(key: key, scrollDirection: scrollDirection, reverse: reverse, controller: controller, physics: physics, pageSnapping: pageSnapping, onPageChanged: onPageChangedRaw == null ? null : (int p0) async { D4.callInterpreterCallback(visitor!, onPageChangedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, children: children, dragStartBehavior: dragStartBehavior, allowImplicitScrolling: allowImplicitScrolling, scrollCacheExtent: scrollCacheExtent, restorationId: restorationId, clipBehavior: clipBehavior, hitTestBehavior: hitTestBehavior, scrollBehavior: scrollBehavior, padEnds: padEnds);
+        return $flutter_201.PageView(key: key, scrollDirection: scrollDirection, reverse: reverse, controller: controller, physics: physics, pageSnapping: pageSnapping, onPageChanged: onPageChangedRaw == null ? null : (int p0) async { D4.callInterpreterCallback(visitor!, onPageChangedRaw, [p0]); await Future<void>.value(); }, children: children, dragStartBehavior: dragStartBehavior, allowImplicitScrolling: allowImplicitScrolling, scrollCacheExtent: scrollCacheExtent, restorationId: restorationId, clipBehavior: clipBehavior, hitTestBehavior: hitTestBehavior, scrollBehavior: scrollBehavior, padEnds: padEnds);
       },
       'builder': (visitor, positional, named) {
         final key = D4.getOptionalNamedArg<$flutter_11.Key?>(named, 'key');
@@ -61815,7 +61815,7 @@ BridgedClass _createPageViewBridge() {
         final hitTestBehavior = D4.getNamedArgWithDefault<$flutter_71.HitTestBehavior>(named, 'hitTestBehavior', $flutter_71.HitTestBehavior.opaque);
         final scrollBehavior = D4.getOptionalNamedArg<$flutter_224.ScrollBehavior?>(named, 'scrollBehavior');
         final padEnds = D4.getNamedArgWithDefault<bool>(named, 'padEnds', true);
-        return $flutter_201.PageView.builder(key: key, scrollDirection: scrollDirection, reverse: reverse, controller: controller, physics: physics, pageSnapping: pageSnapping, onPageChanged: onPageChangedRaw == null ? null : (int p0) async { D4.callInterpreterCallback(visitor!, onPageChangedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, itemBuilder: (($flutter_165.BuildContext p0, int p1) { return D4.extractBridgedArg<$flutter_165.Widget?>(D4.callInterpreterCallback(visitor!, itemBuilderRaw, [p0, p1]), 'callback', visitor) as $flutter_165.Widget?; }) as $flutter_165.Widget? Function($flutter_165.BuildContext, int), findChildIndexCallback: findChildIndexCallbackRaw == null ? null : (($flutter_11.Key p0) { return D4.callInterpreterCallback(visitor!, findChildIndexCallbackRaw, [p0]) as int?; }) as int? Function($flutter_11.Key), itemCount: itemCount, dragStartBehavior: dragStartBehavior, allowImplicitScrolling: allowImplicitScrolling, scrollCacheExtent: scrollCacheExtent, restorationId: restorationId, clipBehavior: clipBehavior, hitTestBehavior: hitTestBehavior, scrollBehavior: scrollBehavior, padEnds: padEnds);
+        return $flutter_201.PageView.builder(key: key, scrollDirection: scrollDirection, reverse: reverse, controller: controller, physics: physics, pageSnapping: pageSnapping, onPageChanged: onPageChangedRaw == null ? null : (int p0) async { D4.callInterpreterCallback(visitor!, onPageChangedRaw, [p0]); await Future<void>.value(); }, itemBuilder: (($flutter_165.BuildContext p0, int p1) { return D4.extractBridgedArg<$flutter_165.Widget?>(D4.callInterpreterCallback(visitor!, itemBuilderRaw, [p0, p1]), 'callback', visitor) as $flutter_165.Widget?; }) as $flutter_165.Widget? Function($flutter_165.BuildContext, int), findChildIndexCallback: findChildIndexCallbackRaw == null ? null : (($flutter_11.Key p0) { return D4.callInterpreterCallback(visitor!, findChildIndexCallbackRaw, [p0]) as int?; }) as int? Function($flutter_11.Key), itemCount: itemCount, dragStartBehavior: dragStartBehavior, allowImplicitScrolling: allowImplicitScrolling, scrollCacheExtent: scrollCacheExtent, restorationId: restorationId, clipBehavior: clipBehavior, hitTestBehavior: hitTestBehavior, scrollBehavior: scrollBehavior, padEnds: padEnds);
       },
       'custom': (visitor, positional, named) {
         final key = D4.getOptionalNamedArg<$flutter_11.Key?>(named, 'key');
@@ -61834,7 +61834,7 @@ BridgedClass _createPageViewBridge() {
         final hitTestBehavior = D4.getNamedArgWithDefault<$flutter_71.HitTestBehavior>(named, 'hitTestBehavior', $flutter_71.HitTestBehavior.opaque);
         final scrollBehavior = D4.getOptionalNamedArg<$flutter_224.ScrollBehavior?>(named, 'scrollBehavior');
         final padEnds = D4.getNamedArgWithDefault<bool>(named, 'padEnds', true);
-        return $flutter_201.PageView.custom(key: key, scrollDirection: scrollDirection, reverse: reverse, controller: controller, physics: physics, pageSnapping: pageSnapping, onPageChanged: onPageChangedRaw == null ? null : (int p0) async { D4.callInterpreterCallback(visitor!, onPageChangedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, childrenDelegate: childrenDelegate, dragStartBehavior: dragStartBehavior, allowImplicitScrolling: allowImplicitScrolling, scrollCacheExtent: scrollCacheExtent, restorationId: restorationId, clipBehavior: clipBehavior, hitTestBehavior: hitTestBehavior, scrollBehavior: scrollBehavior, padEnds: padEnds);
+        return $flutter_201.PageView.custom(key: key, scrollDirection: scrollDirection, reverse: reverse, controller: controller, physics: physics, pageSnapping: pageSnapping, onPageChanged: onPageChangedRaw == null ? null : (int p0) async { D4.callInterpreterCallback(visitor!, onPageChangedRaw, [p0]); await Future<void>.value(); }, childrenDelegate: childrenDelegate, dragStartBehavior: dragStartBehavior, allowImplicitScrolling: allowImplicitScrolling, scrollCacheExtent: scrollCacheExtent, restorationId: restorationId, clipBehavior: clipBehavior, hitTestBehavior: hitTestBehavior, scrollBehavior: scrollBehavior, padEnds: padEnds);
       },
     },
     getters: {
@@ -62173,7 +62173,7 @@ BridgedClass _createPageRouteBridge() {
           throw ArgumentError('setState: Missing required argument "fn" at position 0');
         }
         final fnRaw = positional[0];
-        t.setState(() async { D4.callInterpreterCallback(visitor!, fnRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.setState(() async { D4.callInterpreterCallback(visitor!, fnRaw, []); await Future<void>.value(); });
         return null;
       },
       'buildPage': (visitor, target, positional, named, typeArgs) {
@@ -62587,7 +62587,7 @@ BridgedClass _createPageRouteBuilderBridge() {
           throw ArgumentError('setState: Missing required argument "fn" at position 0');
         }
         final fnRaw = positional[0];
-        t.setState(() async { D4.callInterpreterCallback(visitor!, fnRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.setState(() async { D4.callInterpreterCallback(visitor!, fnRaw, []); await Future<void>.value(); });
         return null;
       },
       'buildPage': (visitor, target, positional, named, typeArgs) {
@@ -63400,7 +63400,7 @@ BridgedClass _createPlatformMenuBridge() {
           throw ArgumentError('PlatformMenu: Missing required named argument "menus"');
         }
         final menus = D4.coerceList<$flutter_206.PlatformMenuItem>(named['menus'], 'menus');
-        return $flutter_206.PlatformMenu(label: label, tooltip: tooltip, onOpen: onOpenRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onOpenRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onClose: onCloseRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onCloseRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, menus: menus);
+        return $flutter_206.PlatformMenu(label: label, tooltip: tooltip, onOpen: onOpenRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onOpenRaw, []); await Future<void>.value(); }, onClose: onCloseRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onCloseRaw, []); await Future<void>.value(); }, menus: menus);
       },
     },
     getters: {
@@ -63638,7 +63638,7 @@ BridgedClass _createPlatformMenuItemBridge() {
         final shortcut = D4.getOptionalNamedArg<$flutter_206.MenuSerializableShortcut?>(named, 'shortcut');
         final onSelectedRaw = named['onSelected'];
         final onSelectedIntent = D4.getOptionalNamedArg<$flutter_122.Intent?>(named, 'onSelectedIntent');
-        return $flutter_206.PlatformMenuItem(label: label, tooltip: tooltip, shortcut: shortcut, onSelected: onSelectedRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onSelectedRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onSelectedIntent: onSelectedIntent);
+        return $flutter_206.PlatformMenuItem(label: label, tooltip: tooltip, shortcut: shortcut, onSelected: onSelectedRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onSelectedRaw, []); await Future<void>.value(); }, onSelectedIntent: onSelectedIntent);
       },
     },
     getters: {
@@ -63892,11 +63892,11 @@ BridgedClass _createAndroidViewBridge() {
         final creationParamsCodec = D4.getOptionalNamedArg<$flutter_107.MessageCodec?>(named, 'creationParamsCodec');
         final clipBehavior = D4.getNamedArgWithDefault<Clip>(named, 'clipBehavior', $dart_ui.Clip.hardEdge);
         if (!named.containsKey('creationParams')) {
-          return $flutter_207.AndroidView(key: key, viewType: viewType, onPlatformViewCreated: onPlatformViewCreatedRaw == null ? null : (int p0) async { D4.callInterpreterCallback(visitor!, onPlatformViewCreatedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, hitTestBehavior: hitTestBehavior, layoutDirection: layoutDirection, gestureRecognizers: gestureRecognizers, creationParamsCodec: creationParamsCodec, clipBehavior: clipBehavior);
+          return $flutter_207.AndroidView(key: key, viewType: viewType, onPlatformViewCreated: onPlatformViewCreatedRaw == null ? null : (int p0) async { D4.callInterpreterCallback(visitor!, onPlatformViewCreatedRaw, [p0]); await Future<void>.value(); }, hitTestBehavior: hitTestBehavior, layoutDirection: layoutDirection, gestureRecognizers: gestureRecognizers, creationParamsCodec: creationParamsCodec, clipBehavior: clipBehavior);
         }
         if (named.containsKey('creationParams')) {
           final creationParams = D4.getRequiredNamedArg<dynamic>(named, 'creationParams', 'AndroidView');
-          return $flutter_207.AndroidView(key: key, viewType: viewType, onPlatformViewCreated: onPlatformViewCreatedRaw == null ? null : (int p0) async { D4.callInterpreterCallback(visitor!, onPlatformViewCreatedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, hitTestBehavior: hitTestBehavior, layoutDirection: layoutDirection, gestureRecognizers: gestureRecognizers, creationParamsCodec: creationParamsCodec, clipBehavior: clipBehavior, creationParams: creationParams);
+          return $flutter_207.AndroidView(key: key, viewType: viewType, onPlatformViewCreated: onPlatformViewCreatedRaw == null ? null : (int p0) async { D4.callInterpreterCallback(visitor!, onPlatformViewCreatedRaw, [p0]); await Future<void>.value(); }, hitTestBehavior: hitTestBehavior, layoutDirection: layoutDirection, gestureRecognizers: gestureRecognizers, creationParamsCodec: creationParamsCodec, clipBehavior: clipBehavior, creationParams: creationParams);
         }
         throw StateError('Unreachable: all named parameter combinations should be covered');
       },
@@ -64020,11 +64020,11 @@ BridgedClass _createUiKitViewBridge() {
         final creationParamsCodec = D4.getOptionalNamedArg<$flutter_107.MessageCodec?>(named, 'creationParamsCodec');
         final gestureRecognizers = D4.coerceSetOrNull<$flutter_8.Factory<$flutter_26.OneSequenceGestureRecognizer>>(named['gestureRecognizers'], 'gestureRecognizers');
         if (!named.containsKey('creationParams')) {
-          return $flutter_207.UiKitView(key: key, viewType: viewType, gestureBlockingPolicy: gestureBlockingPolicy, onPlatformViewCreated: onPlatformViewCreatedRaw == null ? null : (int p0) async { D4.callInterpreterCallback(visitor!, onPlatformViewCreatedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, hitTestBehavior: hitTestBehavior, layoutDirection: layoutDirection, creationParamsCodec: creationParamsCodec, gestureRecognizers: gestureRecognizers);
+          return $flutter_207.UiKitView(key: key, viewType: viewType, gestureBlockingPolicy: gestureBlockingPolicy, onPlatformViewCreated: onPlatformViewCreatedRaw == null ? null : (int p0) async { D4.callInterpreterCallback(visitor!, onPlatformViewCreatedRaw, [p0]); await Future<void>.value(); }, hitTestBehavior: hitTestBehavior, layoutDirection: layoutDirection, creationParamsCodec: creationParamsCodec, gestureRecognizers: gestureRecognizers);
         }
         if (named.containsKey('creationParams')) {
           final creationParams = D4.getRequiredNamedArg<dynamic>(named, 'creationParams', 'UiKitView');
-          return $flutter_207.UiKitView(key: key, viewType: viewType, gestureBlockingPolicy: gestureBlockingPolicy, onPlatformViewCreated: onPlatformViewCreatedRaw == null ? null : (int p0) async { D4.callInterpreterCallback(visitor!, onPlatformViewCreatedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, hitTestBehavior: hitTestBehavior, layoutDirection: layoutDirection, creationParamsCodec: creationParamsCodec, gestureRecognizers: gestureRecognizers, creationParams: creationParams);
+          return $flutter_207.UiKitView(key: key, viewType: viewType, gestureBlockingPolicy: gestureBlockingPolicy, onPlatformViewCreated: onPlatformViewCreatedRaw == null ? null : (int p0) async { D4.callInterpreterCallback(visitor!, onPlatformViewCreatedRaw, [p0]); await Future<void>.value(); }, hitTestBehavior: hitTestBehavior, layoutDirection: layoutDirection, creationParamsCodec: creationParamsCodec, gestureRecognizers: gestureRecognizers, creationParams: creationParams);
         }
         throw StateError('Unreachable: all named parameter combinations should be covered');
       },
@@ -64147,11 +64147,11 @@ BridgedClass _createAppKitViewBridge() {
         final creationParamsCodec = D4.getOptionalNamedArg<$flutter_107.MessageCodec?>(named, 'creationParamsCodec');
         final gestureRecognizers = D4.coerceSetOrNull<$flutter_8.Factory<$flutter_26.OneSequenceGestureRecognizer>>(named['gestureRecognizers'], 'gestureRecognizers');
         if (!named.containsKey('creationParams')) {
-          return $flutter_207.AppKitView(key: key, viewType: viewType, onPlatformViewCreated: onPlatformViewCreatedRaw == null ? null : (int p0) async { D4.callInterpreterCallback(visitor!, onPlatformViewCreatedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, hitTestBehavior: hitTestBehavior, layoutDirection: layoutDirection, creationParamsCodec: creationParamsCodec, gestureRecognizers: gestureRecognizers);
+          return $flutter_207.AppKitView(key: key, viewType: viewType, onPlatformViewCreated: onPlatformViewCreatedRaw == null ? null : (int p0) async { D4.callInterpreterCallback(visitor!, onPlatformViewCreatedRaw, [p0]); await Future<void>.value(); }, hitTestBehavior: hitTestBehavior, layoutDirection: layoutDirection, creationParamsCodec: creationParamsCodec, gestureRecognizers: gestureRecognizers);
         }
         if (named.containsKey('creationParams')) {
           final creationParams = D4.getRequiredNamedArg<dynamic>(named, 'creationParams', 'AppKitView');
-          return $flutter_207.AppKitView(key: key, viewType: viewType, onPlatformViewCreated: onPlatformViewCreatedRaw == null ? null : (int p0) async { D4.callInterpreterCallback(visitor!, onPlatformViewCreatedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, hitTestBehavior: hitTestBehavior, layoutDirection: layoutDirection, creationParamsCodec: creationParamsCodec, gestureRecognizers: gestureRecognizers, creationParams: creationParams);
+          return $flutter_207.AppKitView(key: key, viewType: viewType, onPlatformViewCreated: onPlatformViewCreatedRaw == null ? null : (int p0) async { D4.callInterpreterCallback(visitor!, onPlatformViewCreatedRaw, [p0]); await Future<void>.value(); }, hitTestBehavior: hitTestBehavior, layoutDirection: layoutDirection, creationParamsCodec: creationParamsCodec, gestureRecognizers: gestureRecognizers, creationParams: creationParams);
         }
         throw StateError('Unreachable: all named parameter combinations should be covered');
       },
@@ -64269,7 +64269,7 @@ BridgedClass _createHtmlElementViewBridge() {
         final onPlatformViewCreatedRaw = named['onPlatformViewCreated'];
         final creationParams = D4.getOptionalNamedArg<Object?>(named, 'creationParams');
         final hitTestBehavior = D4.getNamedArgWithDefault<$flutter_70.PlatformViewHitTestBehavior>(named, 'hitTestBehavior', $flutter_70.PlatformViewHitTestBehavior.opaque);
-        return $flutter_207.HtmlElementView(key: key, viewType: viewType, onPlatformViewCreated: onPlatformViewCreatedRaw == null ? null : (int p0) async { D4.callInterpreterCallback(visitor!, onPlatformViewCreatedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, creationParams: creationParams, hitTestBehavior: hitTestBehavior);
+        return $flutter_207.HtmlElementView(key: key, viewType: viewType, onPlatformViewCreated: onPlatformViewCreatedRaw == null ? null : (int p0) async { D4.callInterpreterCallback(visitor!, onPlatformViewCreatedRaw, [p0]); await Future<void>.value(); }, creationParams: creationParams, hitTestBehavior: hitTestBehavior);
       },
       'fromTagName': (visitor, positional, named) {
         final key = D4.getOptionalNamedArg<$flutter_11.Key?>(named, 'key');
@@ -64277,7 +64277,7 @@ BridgedClass _createHtmlElementViewBridge() {
         final isVisible = D4.getNamedArgWithDefault<bool>(named, 'isVisible', true);
         final onElementCreatedRaw = named['onElementCreated'];
         final hitTestBehavior = D4.getNamedArgWithDefault<$flutter_70.PlatformViewHitTestBehavior>(named, 'hitTestBehavior', $flutter_70.PlatformViewHitTestBehavior.opaque);
-        return $flutter_207.HtmlElementView.fromTagName(key: key, tagName: tagName, isVisible: isVisible, onElementCreated: onElementCreatedRaw == null ? null : (Object p0) async { D4.callInterpreterCallback(visitor!, onElementCreatedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, hitTestBehavior: hitTestBehavior);
+        return $flutter_207.HtmlElementView.fromTagName(key: key, tagName: tagName, isVisible: isVisible, onElementCreated: onElementCreatedRaw == null ? null : (Object p0) async { D4.callInterpreterCallback(visitor!, onElementCreatedRaw, [p0]); await Future<void>.value(); }, hitTestBehavior: hitTestBehavior);
       },
     },
     getters: {
@@ -64764,7 +64764,7 @@ BridgedClass _createPopScopeBridge() {
         final canPop = D4.getNamedArgWithDefault<bool>(named, 'canPop', true);
         final onPopInvokedWithResultRaw = named['onPopInvokedWithResult'];
         final onPopInvokedRaw = named['onPopInvoked'];
-        return $flutter_208.PopScope(key: key, child: child, canPop: canPop, onPopInvokedWithResult: onPopInvokedWithResultRaw == null ? null : (bool p0, dynamic p1) async { D4.callInterpreterCallback(visitor!, onPopInvokedWithResultRaw, [p0, p1]); await Future.delayed(const Duration(milliseconds: 1)); }, onPopInvoked: onPopInvokedRaw == null ? null : (bool p0) async { D4.callInterpreterCallback(visitor!, onPopInvokedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        return $flutter_208.PopScope(key: key, child: child, canPop: canPop, onPopInvokedWithResult: onPopInvokedWithResultRaw == null ? null : (bool p0, dynamic p1) async { D4.callInterpreterCallback(visitor!, onPopInvokedWithResultRaw, [p0, p1]); await Future<void>.value(); }, onPopInvoked: onPopInvokedRaw == null ? null : (bool p0) async { D4.callInterpreterCallback(visitor!, onPopInvokedRaw, [p0]); await Future<void>.value(); });
       },
     },
     getters: {
@@ -65218,7 +65218,7 @@ BridgedClass _createRadioGroupBridge() {
         }
         final onChangedRaw = named['onChanged'];
         final child = D4.getRequiredNamedArg<$flutter_165.Widget>(named, 'child', 'RadioGroup');
-        return $flutter_211.RadioGroup(key: key, groupValue: groupValue, onChanged: (dynamic p0) async { D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, child: child);
+        return $flutter_211.RadioGroup(key: key, groupValue: groupValue, onChanged: (dynamic p0) async { D4.callInterpreterCallback(visitor!, onChangedRaw, [p0]); await Future<void>.value(); }, child: child);
       },
     },
     getters: {
@@ -65476,24 +65476,24 @@ BridgedClass _createRawMenuAnchorBridge() {
         final overlayBuilderRaw = named['overlayBuilder'];
         final child = D4.getOptionalNamedArg<$flutter_165.Widget?>(named, 'child');
         if (!named.containsKey('onOpenRequested') && !named.containsKey('onCloseRequested')) {
-          return $flutter_212.RawMenuAnchor(key: key, childFocusNode: childFocusNode, consumeOutsideTaps: consumeOutsideTaps, onOpen: onOpenRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onOpenRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onClose: onCloseRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onCloseRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, useRootOverlay: useRootOverlay, builder: builderRaw == null ? null : (($flutter_165.BuildContext p0, $flutter_212.MenuController p1, $flutter_165.Widget? p2) { return D4.extractBridgedArg<$flutter_165.Widget>(D4.callInterpreterCallback(visitor!, builderRaw, [p0, p1, p2]), 'callback', visitor) as $flutter_165.Widget; }) as $flutter_165.Widget Function($flutter_165.BuildContext, $flutter_212.MenuController, $flutter_165.Widget?), controller: controller, overlayBuilder: (($flutter_165.BuildContext p0, $flutter_212.RawMenuOverlayInfo p1) { return D4.extractBridgedArg<$flutter_165.Widget>(D4.callInterpreterCallback(visitor!, overlayBuilderRaw, [p0, p1]), 'callback', visitor) as $flutter_165.Widget; }) as $flutter_165.Widget Function($flutter_165.BuildContext, $flutter_212.RawMenuOverlayInfo), child: child);
+          return $flutter_212.RawMenuAnchor(key: key, childFocusNode: childFocusNode, consumeOutsideTaps: consumeOutsideTaps, onOpen: onOpenRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onOpenRaw, []); await Future<void>.value(); }, onClose: onCloseRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onCloseRaw, []); await Future<void>.value(); }, useRootOverlay: useRootOverlay, builder: builderRaw == null ? null : (($flutter_165.BuildContext p0, $flutter_212.MenuController p1, $flutter_165.Widget? p2) { return D4.extractBridgedArg<$flutter_165.Widget>(D4.callInterpreterCallback(visitor!, builderRaw, [p0, p1, p2]), 'callback', visitor) as $flutter_165.Widget; }) as $flutter_165.Widget Function($flutter_165.BuildContext, $flutter_212.MenuController, $flutter_165.Widget?), controller: controller, overlayBuilder: (($flutter_165.BuildContext p0, $flutter_212.RawMenuOverlayInfo p1) { return D4.extractBridgedArg<$flutter_165.Widget>(D4.callInterpreterCallback(visitor!, overlayBuilderRaw, [p0, p1]), 'callback', visitor) as $flutter_165.Widget; }) as $flutter_165.Widget Function($flutter_165.BuildContext, $flutter_212.RawMenuOverlayInfo), child: child);
         }
         if (named.containsKey('onOpenRequested') && !named.containsKey('onCloseRequested')) {
           final onOpenRequestedRaw = named['onOpenRequested'];
-          final onOpenRequested = (Offset? p0, void Function() p1) async { D4.callInterpreterCallback(visitor!, onOpenRequestedRaw, [p0, p1]); await Future.delayed(const Duration(milliseconds: 1)); };
-          return $flutter_212.RawMenuAnchor(key: key, childFocusNode: childFocusNode, consumeOutsideTaps: consumeOutsideTaps, onOpen: onOpenRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onOpenRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onClose: onCloseRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onCloseRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, useRootOverlay: useRootOverlay, builder: builderRaw == null ? null : (($flutter_165.BuildContext p0, $flutter_212.MenuController p1, $flutter_165.Widget? p2) { return D4.extractBridgedArg<$flutter_165.Widget>(D4.callInterpreterCallback(visitor!, builderRaw, [p0, p1, p2]), 'callback', visitor) as $flutter_165.Widget; }) as $flutter_165.Widget Function($flutter_165.BuildContext, $flutter_212.MenuController, $flutter_165.Widget?), controller: controller, overlayBuilder: (($flutter_165.BuildContext p0, $flutter_212.RawMenuOverlayInfo p1) { return D4.extractBridgedArg<$flutter_165.Widget>(D4.callInterpreterCallback(visitor!, overlayBuilderRaw, [p0, p1]), 'callback', visitor) as $flutter_165.Widget; }) as $flutter_165.Widget Function($flutter_165.BuildContext, $flutter_212.RawMenuOverlayInfo), child: child, onOpenRequested: onOpenRequested);
+          final onOpenRequested = (Offset? p0, void Function() p1) async { D4.callInterpreterCallback(visitor!, onOpenRequestedRaw, [p0, p1]); await Future<void>.value(); };
+          return $flutter_212.RawMenuAnchor(key: key, childFocusNode: childFocusNode, consumeOutsideTaps: consumeOutsideTaps, onOpen: onOpenRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onOpenRaw, []); await Future<void>.value(); }, onClose: onCloseRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onCloseRaw, []); await Future<void>.value(); }, useRootOverlay: useRootOverlay, builder: builderRaw == null ? null : (($flutter_165.BuildContext p0, $flutter_212.MenuController p1, $flutter_165.Widget? p2) { return D4.extractBridgedArg<$flutter_165.Widget>(D4.callInterpreterCallback(visitor!, builderRaw, [p0, p1, p2]), 'callback', visitor) as $flutter_165.Widget; }) as $flutter_165.Widget Function($flutter_165.BuildContext, $flutter_212.MenuController, $flutter_165.Widget?), controller: controller, overlayBuilder: (($flutter_165.BuildContext p0, $flutter_212.RawMenuOverlayInfo p1) { return D4.extractBridgedArg<$flutter_165.Widget>(D4.callInterpreterCallback(visitor!, overlayBuilderRaw, [p0, p1]), 'callback', visitor) as $flutter_165.Widget; }) as $flutter_165.Widget Function($flutter_165.BuildContext, $flutter_212.RawMenuOverlayInfo), child: child, onOpenRequested: onOpenRequested);
         }
         if (!named.containsKey('onOpenRequested') && named.containsKey('onCloseRequested')) {
           final onCloseRequestedRaw = named['onCloseRequested'];
-          final onCloseRequested = (void Function() p0) async { D4.callInterpreterCallback(visitor!, onCloseRequestedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); };
-          return $flutter_212.RawMenuAnchor(key: key, childFocusNode: childFocusNode, consumeOutsideTaps: consumeOutsideTaps, onOpen: onOpenRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onOpenRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onClose: onCloseRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onCloseRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, useRootOverlay: useRootOverlay, builder: builderRaw == null ? null : (($flutter_165.BuildContext p0, $flutter_212.MenuController p1, $flutter_165.Widget? p2) { return D4.extractBridgedArg<$flutter_165.Widget>(D4.callInterpreterCallback(visitor!, builderRaw, [p0, p1, p2]), 'callback', visitor) as $flutter_165.Widget; }) as $flutter_165.Widget Function($flutter_165.BuildContext, $flutter_212.MenuController, $flutter_165.Widget?), controller: controller, overlayBuilder: (($flutter_165.BuildContext p0, $flutter_212.RawMenuOverlayInfo p1) { return D4.extractBridgedArg<$flutter_165.Widget>(D4.callInterpreterCallback(visitor!, overlayBuilderRaw, [p0, p1]), 'callback', visitor) as $flutter_165.Widget; }) as $flutter_165.Widget Function($flutter_165.BuildContext, $flutter_212.RawMenuOverlayInfo), child: child, onCloseRequested: onCloseRequested);
+          final onCloseRequested = (void Function() p0) async { D4.callInterpreterCallback(visitor!, onCloseRequestedRaw, [p0]); await Future<void>.value(); };
+          return $flutter_212.RawMenuAnchor(key: key, childFocusNode: childFocusNode, consumeOutsideTaps: consumeOutsideTaps, onOpen: onOpenRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onOpenRaw, []); await Future<void>.value(); }, onClose: onCloseRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onCloseRaw, []); await Future<void>.value(); }, useRootOverlay: useRootOverlay, builder: builderRaw == null ? null : (($flutter_165.BuildContext p0, $flutter_212.MenuController p1, $flutter_165.Widget? p2) { return D4.extractBridgedArg<$flutter_165.Widget>(D4.callInterpreterCallback(visitor!, builderRaw, [p0, p1, p2]), 'callback', visitor) as $flutter_165.Widget; }) as $flutter_165.Widget Function($flutter_165.BuildContext, $flutter_212.MenuController, $flutter_165.Widget?), controller: controller, overlayBuilder: (($flutter_165.BuildContext p0, $flutter_212.RawMenuOverlayInfo p1) { return D4.extractBridgedArg<$flutter_165.Widget>(D4.callInterpreterCallback(visitor!, overlayBuilderRaw, [p0, p1]), 'callback', visitor) as $flutter_165.Widget; }) as $flutter_165.Widget Function($flutter_165.BuildContext, $flutter_212.RawMenuOverlayInfo), child: child, onCloseRequested: onCloseRequested);
         }
         if (named.containsKey('onOpenRequested') && named.containsKey('onCloseRequested')) {
           final onOpenRequestedRaw = named['onOpenRequested'];
-          final onOpenRequested = (Offset? p0, void Function() p1) async { D4.callInterpreterCallback(visitor!, onOpenRequestedRaw, [p0, p1]); await Future.delayed(const Duration(milliseconds: 1)); };
+          final onOpenRequested = (Offset? p0, void Function() p1) async { D4.callInterpreterCallback(visitor!, onOpenRequestedRaw, [p0, p1]); await Future<void>.value(); };
           final onCloseRequestedRaw = named['onCloseRequested'];
-          final onCloseRequested = (void Function() p0) async { D4.callInterpreterCallback(visitor!, onCloseRequestedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); };
-          return $flutter_212.RawMenuAnchor(key: key, childFocusNode: childFocusNode, consumeOutsideTaps: consumeOutsideTaps, onOpen: onOpenRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onOpenRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onClose: onCloseRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onCloseRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, useRootOverlay: useRootOverlay, builder: builderRaw == null ? null : (($flutter_165.BuildContext p0, $flutter_212.MenuController p1, $flutter_165.Widget? p2) { return D4.extractBridgedArg<$flutter_165.Widget>(D4.callInterpreterCallback(visitor!, builderRaw, [p0, p1, p2]), 'callback', visitor) as $flutter_165.Widget; }) as $flutter_165.Widget Function($flutter_165.BuildContext, $flutter_212.MenuController, $flutter_165.Widget?), controller: controller, overlayBuilder: (($flutter_165.BuildContext p0, $flutter_212.RawMenuOverlayInfo p1) { return D4.extractBridgedArg<$flutter_165.Widget>(D4.callInterpreterCallback(visitor!, overlayBuilderRaw, [p0, p1]), 'callback', visitor) as $flutter_165.Widget; }) as $flutter_165.Widget Function($flutter_165.BuildContext, $flutter_212.RawMenuOverlayInfo), child: child, onOpenRequested: onOpenRequested, onCloseRequested: onCloseRequested);
+          final onCloseRequested = (void Function() p0) async { D4.callInterpreterCallback(visitor!, onCloseRequestedRaw, [p0]); await Future<void>.value(); };
+          return $flutter_212.RawMenuAnchor(key: key, childFocusNode: childFocusNode, consumeOutsideTaps: consumeOutsideTaps, onOpen: onOpenRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onOpenRaw, []); await Future<void>.value(); }, onClose: onCloseRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onCloseRaw, []); await Future<void>.value(); }, useRootOverlay: useRootOverlay, builder: builderRaw == null ? null : (($flutter_165.BuildContext p0, $flutter_212.MenuController p1, $flutter_165.Widget? p2) { return D4.extractBridgedArg<$flutter_165.Widget>(D4.callInterpreterCallback(visitor!, builderRaw, [p0, p1, p2]), 'callback', visitor) as $flutter_165.Widget; }) as $flutter_165.Widget Function($flutter_165.BuildContext, $flutter_212.MenuController, $flutter_165.Widget?), controller: controller, overlayBuilder: (($flutter_165.BuildContext p0, $flutter_212.RawMenuOverlayInfo p1) { return D4.extractBridgedArg<$flutter_165.Widget>(D4.callInterpreterCallback(visitor!, overlayBuilderRaw, [p0, p1]), 'callback', visitor) as $flutter_165.Widget; }) as $flutter_165.Widget Function($flutter_165.BuildContext, $flutter_212.RawMenuOverlayInfo), child: child, onOpenRequested: onOpenRequested, onCloseRequested: onCloseRequested);
         }
         throw StateError('Unreachable: all named parameter combinations should be covered');
       },
@@ -65832,7 +65832,7 @@ BridgedClass _createDismissMenuActionBridge() {
           throw ArgumentError('addActionListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.addActionListener(($flutter_122.Action<$flutter_122.Intent> p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.addActionListener(($flutter_122.Action<$flutter_122.Intent> p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future<void>.value(); });
         return null;
       },
       'removeActionListener': (visitor, target, positional, named, typeArgs) {
@@ -65842,7 +65842,7 @@ BridgedClass _createDismissMenuActionBridge() {
           throw ArgumentError('removeActionListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.removeActionListener(($flutter_122.Action<$flutter_122.Intent> p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.removeActionListener(($flutter_122.Action<$flutter_122.Intent> p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future<void>.value(); });
         return null;
       },
       'notifyActionListeners': (visitor, target, positional, named, typeArgs) {
@@ -66105,11 +66105,11 @@ BridgedClass _createRawTooltipBridge() {
         final ignorePointer = D4.getNamedArgWithDefault<bool>(named, 'ignorePointer', false);
         final child = D4.getRequiredNamedArg<$flutter_165.Widget>(named, 'child', 'RawTooltip');
         if (!named.containsKey('animationStyle')) {
-          return $flutter_214.RawTooltip(key: key, semanticsTooltip: semanticsTooltip, tooltipBuilder: (($flutter_165.BuildContext p0, $flutter_1.Animation<double> p1) { return D4.extractBridgedArg<$flutter_165.Widget>(D4.callInterpreterCallback(visitor!, tooltipBuilderRaw, [p0, p1]), 'callback', visitor) as $flutter_165.Widget; }) as $flutter_165.Widget Function($flutter_165.BuildContext, $flutter_1.Animation<double>), hoverDelay: hoverDelay, touchDelay: touchDelay, dismissDelay: dismissDelay, enableTapToDismiss: enableTapToDismiss, triggerMode: triggerMode, enableFeedback: enableFeedback, onTriggered: onTriggeredRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onTriggeredRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, positionDelegate: positionDelegateRaw == null ? null : (($flutter_214.TooltipPositionContext p0) { return D4.extractBridgedArg<Offset>(D4.callInterpreterCallback(visitor!, positionDelegateRaw, [p0]), 'callback', visitor) as Offset; }) as Offset Function($flutter_214.TooltipPositionContext), ignorePointer: ignorePointer, child: child);
+          return $flutter_214.RawTooltip(key: key, semanticsTooltip: semanticsTooltip, tooltipBuilder: (($flutter_165.BuildContext p0, $flutter_1.Animation<double> p1) { return D4.extractBridgedArg<$flutter_165.Widget>(D4.callInterpreterCallback(visitor!, tooltipBuilderRaw, [p0, p1]), 'callback', visitor) as $flutter_165.Widget; }) as $flutter_165.Widget Function($flutter_165.BuildContext, $flutter_1.Animation<double>), hoverDelay: hoverDelay, touchDelay: touchDelay, dismissDelay: dismissDelay, enableTapToDismiss: enableTapToDismiss, triggerMode: triggerMode, enableFeedback: enableFeedback, onTriggered: onTriggeredRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onTriggeredRaw, []); await Future<void>.value(); }, positionDelegate: positionDelegateRaw == null ? null : (($flutter_214.TooltipPositionContext p0) { return D4.extractBridgedArg<Offset>(D4.callInterpreterCallback(visitor!, positionDelegateRaw, [p0]), 'callback', visitor) as Offset; }) as Offset Function($flutter_214.TooltipPositionContext), ignorePointer: ignorePointer, child: child);
         }
         if (named.containsKey('animationStyle')) {
           final animationStyle = D4.getRequiredNamedArg<$flutter_3.AnimationStyle>(named, 'animationStyle', 'RawTooltip');
-          return $flutter_214.RawTooltip(key: key, semanticsTooltip: semanticsTooltip, tooltipBuilder: (($flutter_165.BuildContext p0, $flutter_1.Animation<double> p1) { return D4.extractBridgedArg<$flutter_165.Widget>(D4.callInterpreterCallback(visitor!, tooltipBuilderRaw, [p0, p1]), 'callback', visitor) as $flutter_165.Widget; }) as $flutter_165.Widget Function($flutter_165.BuildContext, $flutter_1.Animation<double>), hoverDelay: hoverDelay, touchDelay: touchDelay, dismissDelay: dismissDelay, enableTapToDismiss: enableTapToDismiss, triggerMode: triggerMode, enableFeedback: enableFeedback, onTriggered: onTriggeredRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onTriggeredRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, positionDelegate: positionDelegateRaw == null ? null : (($flutter_214.TooltipPositionContext p0) { return D4.extractBridgedArg<Offset>(D4.callInterpreterCallback(visitor!, positionDelegateRaw, [p0]), 'callback', visitor) as Offset; }) as Offset Function($flutter_214.TooltipPositionContext), ignorePointer: ignorePointer, child: child, animationStyle: animationStyle);
+          return $flutter_214.RawTooltip(key: key, semanticsTooltip: semanticsTooltip, tooltipBuilder: (($flutter_165.BuildContext p0, $flutter_1.Animation<double> p1) { return D4.extractBridgedArg<$flutter_165.Widget>(D4.callInterpreterCallback(visitor!, tooltipBuilderRaw, [p0, p1]), 'callback', visitor) as $flutter_165.Widget; }) as $flutter_165.Widget Function($flutter_165.BuildContext, $flutter_1.Animation<double>), hoverDelay: hoverDelay, touchDelay: touchDelay, dismissDelay: dismissDelay, enableTapToDismiss: enableTapToDismiss, triggerMode: triggerMode, enableFeedback: enableFeedback, onTriggered: onTriggeredRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onTriggeredRaw, []); await Future<void>.value(); }, positionDelegate: positionDelegateRaw == null ? null : (($flutter_214.TooltipPositionContext p0) { return D4.extractBridgedArg<Offset>(D4.callInterpreterCallback(visitor!, positionDelegateRaw, [p0]), 'callback', visitor) as Offset; }) as Offset Function($flutter_214.TooltipPositionContext), ignorePointer: ignorePointer, child: child, animationStyle: animationStyle);
         }
         throw StateError('Unreachable: all named parameter combinations should be covered');
       },
@@ -66275,7 +66275,7 @@ BridgedClass _createRawTooltipStateBridge() {
           throw ArgumentError('setState: Missing required argument "fn" at position 0');
         }
         final fnRaw = positional[0];
-        t.setState(() async { D4.callInterpreterCallback(visitor!, fnRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.setState(() async { D4.callInterpreterCallback(visitor!, fnRaw, []); await Future<void>.value(); });
         return null;
       },
       'deactivate': (visitor, target, positional, named, typeArgs) {
@@ -66337,7 +66337,7 @@ BridgedClass _createRawTooltipStateBridge() {
           throw ArgumentError('createTicker: Missing required argument "onTick" at position 0');
         }
         final onTickRaw = positional[0];
-        return t.createTicker((Duration p0) async { D4.callInterpreterCallback(visitor!, onTickRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        return t.createTicker((Duration p0) async { D4.callInterpreterCallback(visitor!, onTickRaw, [p0]); await Future<void>.value(); });
       },
     },
     constructorSignatures: {
@@ -66410,7 +66410,7 @@ BridgedClass _createReorderableListBridge() {
         final clipBehavior = D4.getNamedArgWithDefault<Clip>(named, 'clipBehavior', $dart_ui.Clip.hardEdge);
         final autoScrollerVelocityScalar = D4.getOptionalNamedArg<double?>(named, 'autoScrollerVelocityScalar');
         final dragBoundaryProviderRaw = named['dragBoundaryProvider'];
-        return $flutter_215.ReorderableList(key: key, itemBuilder: (($flutter_165.BuildContext p0, int p1) { return D4.extractBridgedArg<$flutter_165.Widget>(D4.callInterpreterCallback(visitor!, itemBuilderRaw, [p0, p1]), 'callback', visitor) as $flutter_165.Widget; }) as $flutter_165.Widget Function($flutter_165.BuildContext, int), itemCount: itemCount, onReorder: onReorderRaw == null ? null : (int p0, int p1) async { D4.callInterpreterCallback(visitor!, onReorderRaw, [p0, p1]); await Future.delayed(const Duration(milliseconds: 1)); }, onReorderItem: onReorderItemRaw == null ? null : (int p0, int p1) async { D4.callInterpreterCallback(visitor!, onReorderItemRaw, [p0, p1]); await Future.delayed(const Duration(milliseconds: 1)); }, onReorderStart: onReorderStartRaw == null ? null : (int p0) async { D4.callInterpreterCallback(visitor!, onReorderStartRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onReorderEnd: onReorderEndRaw == null ? null : (int p0) async { D4.callInterpreterCallback(visitor!, onReorderEndRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, itemExtent: itemExtent, itemExtentBuilder: itemExtentBuilderRaw == null ? null : ((int p0, $flutter_76.SliverLayoutDimensions p1) { return D4.callInterpreterCallback(visitor!, itemExtentBuilderRaw, [p0, p1]) as double?; }) as double? Function(int, $flutter_76.SliverLayoutDimensions), prototypeItem: prototypeItem, proxyDecorator: proxyDecoratorRaw == null ? null : (($flutter_165.Widget p0, int p1, $flutter_1.Animation<double> p2) { return D4.extractBridgedArg<$flutter_165.Widget>(D4.callInterpreterCallback(visitor!, proxyDecoratorRaw, [p0, p1, p2]), 'callback', visitor) as $flutter_165.Widget; }) as $flutter_165.Widget Function($flutter_165.Widget, int, $flutter_1.Animation<double>), padding: padding, scrollDirection: scrollDirection, reverse: reverse, controller: controller, primary: primary, physics: physics, shrinkWrap: shrinkWrap, anchor: anchor, cacheExtent: cacheExtent, scrollCacheExtent: scrollCacheExtent, dragStartBehavior: dragStartBehavior, keyboardDismissBehavior: keyboardDismissBehavior, restorationId: restorationId, clipBehavior: clipBehavior, autoScrollerVelocityScalar: autoScrollerVelocityScalar, dragBoundaryProvider: dragBoundaryProviderRaw == null ? null : (($flutter_165.BuildContext p0) { return D4.extractBridgedArg<$flutter_152.DragBoundaryDelegate<Rect>?>(D4.callInterpreterCallback(visitor!, dragBoundaryProviderRaw, [p0]), 'callback', visitor) as $flutter_152.DragBoundaryDelegate<Rect>?; }) as $flutter_152.DragBoundaryDelegate<Rect>? Function($flutter_165.BuildContext));
+        return $flutter_215.ReorderableList(key: key, itemBuilder: (($flutter_165.BuildContext p0, int p1) { return D4.extractBridgedArg<$flutter_165.Widget>(D4.callInterpreterCallback(visitor!, itemBuilderRaw, [p0, p1]), 'callback', visitor) as $flutter_165.Widget; }) as $flutter_165.Widget Function($flutter_165.BuildContext, int), itemCount: itemCount, onReorder: onReorderRaw == null ? null : (int p0, int p1) async { D4.callInterpreterCallback(visitor!, onReorderRaw, [p0, p1]); await Future<void>.value(); }, onReorderItem: onReorderItemRaw == null ? null : (int p0, int p1) async { D4.callInterpreterCallback(visitor!, onReorderItemRaw, [p0, p1]); await Future<void>.value(); }, onReorderStart: onReorderStartRaw == null ? null : (int p0) async { D4.callInterpreterCallback(visitor!, onReorderStartRaw, [p0]); await Future<void>.value(); }, onReorderEnd: onReorderEndRaw == null ? null : (int p0) async { D4.callInterpreterCallback(visitor!, onReorderEndRaw, [p0]); await Future<void>.value(); }, itemExtent: itemExtent, itemExtentBuilder: itemExtentBuilderRaw == null ? null : ((int p0, $flutter_76.SliverLayoutDimensions p1) { return D4.callInterpreterCallback(visitor!, itemExtentBuilderRaw, [p0, p1]) as double?; }) as double? Function(int, $flutter_76.SliverLayoutDimensions), prototypeItem: prototypeItem, proxyDecorator: proxyDecoratorRaw == null ? null : (($flutter_165.Widget p0, int p1, $flutter_1.Animation<double> p2) { return D4.extractBridgedArg<$flutter_165.Widget>(D4.callInterpreterCallback(visitor!, proxyDecoratorRaw, [p0, p1, p2]), 'callback', visitor) as $flutter_165.Widget; }) as $flutter_165.Widget Function($flutter_165.Widget, int, $flutter_1.Animation<double>), padding: padding, scrollDirection: scrollDirection, reverse: reverse, controller: controller, primary: primary, physics: physics, shrinkWrap: shrinkWrap, anchor: anchor, cacheExtent: cacheExtent, scrollCacheExtent: scrollCacheExtent, dragStartBehavior: dragStartBehavior, keyboardDismissBehavior: keyboardDismissBehavior, restorationId: restorationId, clipBehavior: clipBehavior, autoScrollerVelocityScalar: autoScrollerVelocityScalar, dragBoundaryProvider: dragBoundaryProviderRaw == null ? null : (($flutter_165.BuildContext p0) { return D4.extractBridgedArg<$flutter_152.DragBoundaryDelegate<Rect>?>(D4.callInterpreterCallback(visitor!, dragBoundaryProviderRaw, [p0]), 'callback', visitor) as $flutter_152.DragBoundaryDelegate<Rect>?; }) as $flutter_152.DragBoundaryDelegate<Rect>? Function($flutter_165.BuildContext));
       },
     },
     getters: {
@@ -66608,7 +66608,7 @@ BridgedClass _createReorderableListStateBridge() {
           throw ArgumentError('setState: Missing required argument "fn" at position 0');
         }
         final fnRaw = positional[0];
-        t.setState(() async { D4.callInterpreterCallback(visitor!, fnRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.setState(() async { D4.callInterpreterCallback(visitor!, fnRaw, []); await Future<void>.value(); });
         return null;
       },
       'deactivate': (visitor, target, positional, named, typeArgs) {
@@ -66730,7 +66730,7 @@ BridgedClass _createSliverReorderableListBridge() {
         final proxyDecoratorRaw = named['proxyDecorator'];
         final dragBoundaryProviderRaw = named['dragBoundaryProvider'];
         final autoScrollerVelocityScalar = D4.getOptionalNamedArg<double?>(named, 'autoScrollerVelocityScalar');
-        return $flutter_215.SliverReorderableList(key: key, itemBuilder: (($flutter_165.BuildContext p0, int p1) { return D4.extractBridgedArg<$flutter_165.Widget>(D4.callInterpreterCallback(visitor!, itemBuilderRaw, [p0, p1]), 'callback', visitor) as $flutter_165.Widget; }) as $flutter_165.Widget Function($flutter_165.BuildContext, int), findChildIndexCallback: findChildIndexCallbackRaw == null ? null : (($flutter_11.Key p0) { return D4.callInterpreterCallback(visitor!, findChildIndexCallbackRaw, [p0]) as int?; }) as int? Function($flutter_11.Key), itemCount: itemCount, onReorder: onReorderRaw == null ? null : (int p0, int p1) async { D4.callInterpreterCallback(visitor!, onReorderRaw, [p0, p1]); await Future.delayed(const Duration(milliseconds: 1)); }, onReorderItem: onReorderItemRaw == null ? null : (int p0, int p1) async { D4.callInterpreterCallback(visitor!, onReorderItemRaw, [p0, p1]); await Future.delayed(const Duration(milliseconds: 1)); }, onReorderStart: onReorderStartRaw == null ? null : (int p0) async { D4.callInterpreterCallback(visitor!, onReorderStartRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onReorderEnd: onReorderEndRaw == null ? null : (int p0) async { D4.callInterpreterCallback(visitor!, onReorderEndRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, itemExtent: itemExtent, itemExtentBuilder: itemExtentBuilderRaw == null ? null : ((int p0, $flutter_76.SliverLayoutDimensions p1) { return D4.callInterpreterCallback(visitor!, itemExtentBuilderRaw, [p0, p1]) as double?; }) as double? Function(int, $flutter_76.SliverLayoutDimensions), prototypeItem: prototypeItem, proxyDecorator: proxyDecoratorRaw == null ? null : (($flutter_165.Widget p0, int p1, $flutter_1.Animation<double> p2) { return D4.extractBridgedArg<$flutter_165.Widget>(D4.callInterpreterCallback(visitor!, proxyDecoratorRaw, [p0, p1, p2]), 'callback', visitor) as $flutter_165.Widget; }) as $flutter_165.Widget Function($flutter_165.Widget, int, $flutter_1.Animation<double>), dragBoundaryProvider: dragBoundaryProviderRaw == null ? null : (($flutter_165.BuildContext p0) { return D4.extractBridgedArg<$flutter_152.DragBoundaryDelegate<Rect>?>(D4.callInterpreterCallback(visitor!, dragBoundaryProviderRaw, [p0]), 'callback', visitor) as $flutter_152.DragBoundaryDelegate<Rect>?; }) as $flutter_152.DragBoundaryDelegate<Rect>? Function($flutter_165.BuildContext), autoScrollerVelocityScalar: autoScrollerVelocityScalar);
+        return $flutter_215.SliverReorderableList(key: key, itemBuilder: (($flutter_165.BuildContext p0, int p1) { return D4.extractBridgedArg<$flutter_165.Widget>(D4.callInterpreterCallback(visitor!, itemBuilderRaw, [p0, p1]), 'callback', visitor) as $flutter_165.Widget; }) as $flutter_165.Widget Function($flutter_165.BuildContext, int), findChildIndexCallback: findChildIndexCallbackRaw == null ? null : (($flutter_11.Key p0) { return D4.callInterpreterCallback(visitor!, findChildIndexCallbackRaw, [p0]) as int?; }) as int? Function($flutter_11.Key), itemCount: itemCount, onReorder: onReorderRaw == null ? null : (int p0, int p1) async { D4.callInterpreterCallback(visitor!, onReorderRaw, [p0, p1]); await Future<void>.value(); }, onReorderItem: onReorderItemRaw == null ? null : (int p0, int p1) async { D4.callInterpreterCallback(visitor!, onReorderItemRaw, [p0, p1]); await Future<void>.value(); }, onReorderStart: onReorderStartRaw == null ? null : (int p0) async { D4.callInterpreterCallback(visitor!, onReorderStartRaw, [p0]); await Future<void>.value(); }, onReorderEnd: onReorderEndRaw == null ? null : (int p0) async { D4.callInterpreterCallback(visitor!, onReorderEndRaw, [p0]); await Future<void>.value(); }, itemExtent: itemExtent, itemExtentBuilder: itemExtentBuilderRaw == null ? null : ((int p0, $flutter_76.SliverLayoutDimensions p1) { return D4.callInterpreterCallback(visitor!, itemExtentBuilderRaw, [p0, p1]) as double?; }) as double? Function(int, $flutter_76.SliverLayoutDimensions), prototypeItem: prototypeItem, proxyDecorator: proxyDecoratorRaw == null ? null : (($flutter_165.Widget p0, int p1, $flutter_1.Animation<double> p2) { return D4.extractBridgedArg<$flutter_165.Widget>(D4.callInterpreterCallback(visitor!, proxyDecoratorRaw, [p0, p1, p2]), 'callback', visitor) as $flutter_165.Widget; }) as $flutter_165.Widget Function($flutter_165.Widget, int, $flutter_1.Animation<double>), dragBoundaryProvider: dragBoundaryProviderRaw == null ? null : (($flutter_165.BuildContext p0) { return D4.extractBridgedArg<$flutter_152.DragBoundaryDelegate<Rect>?>(D4.callInterpreterCallback(visitor!, dragBoundaryProviderRaw, [p0]), 'callback', visitor) as $flutter_152.DragBoundaryDelegate<Rect>?; }) as $flutter_152.DragBoundaryDelegate<Rect>? Function($flutter_165.BuildContext), autoScrollerVelocityScalar: autoScrollerVelocityScalar);
       },
     },
     getters: {
@@ -66902,7 +66902,7 @@ BridgedClass _createSliverReorderableListStateBridge() {
           throw ArgumentError('setState: Missing required argument "fn" at position 0');
         }
         final fnRaw = positional[0];
-        t.setState(() async { D4.callInterpreterCallback(visitor!, fnRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.setState(() async { D4.callInterpreterCallback(visitor!, fnRaw, []); await Future<void>.value(); });
         return null;
       },
       'deactivate': (visitor, target, positional, named, typeArgs) {
@@ -66973,7 +66973,7 @@ BridgedClass _createSliverReorderableListStateBridge() {
           throw ArgumentError('createTicker: Missing required argument "onTick" at position 0');
         }
         final onTickRaw = positional[0];
-        return t.createTicker((Duration p0) async { D4.callInterpreterCallback(visitor!, onTickRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        return t.createTicker((Duration p0) async { D4.callInterpreterCallback(visitor!, onTickRaw, [p0]); await Future<void>.value(); });
       },
     },
     constructorSignatures: {
@@ -67738,7 +67738,7 @@ BridgedClass _createRestorablePropertyBridge() {
           throw ArgumentError('addListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
         return null;
       },
       'removeListener': (visitor, target, positional, named, typeArgs) {
@@ -67748,7 +67748,7 @@ BridgedClass _createRestorablePropertyBridge() {
           throw ArgumentError('removeListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
         return null;
       },
       'notifyListeners': (visitor, target, positional, named, typeArgs) {
@@ -67823,7 +67823,7 @@ BridgedClass _createRestorationMixinBridge() {
           throw ArgumentError('setState: Missing required argument "fn" at position 0');
         }
         final fnRaw = positional[0];
-        t.setState(() async { D4.callInterpreterCallback(visitor!, fnRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.setState(() async { D4.callInterpreterCallback(visitor!, fnRaw, []); await Future<void>.value(); });
         return null;
       },
       'deactivate': (visitor, target, positional, named, typeArgs) {
@@ -67999,7 +67999,7 @@ BridgedClass _createRestorableValueBridge() {
           throw ArgumentError('addListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
         return null;
       },
       'removeListener': (visitor, target, positional, named, typeArgs) {
@@ -68009,7 +68009,7 @@ BridgedClass _createRestorableValueBridge() {
           throw ArgumentError('removeListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
         return null;
       },
       'notifyListeners': (visitor, target, positional, named, typeArgs) {
@@ -68118,7 +68118,7 @@ BridgedClass _createRestorableNumBridge() {
           throw ArgumentError('addListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
         return null;
       },
       'removeListener': (visitor, target, positional, named, typeArgs) {
@@ -68128,7 +68128,7 @@ BridgedClass _createRestorableNumBridge() {
           throw ArgumentError('removeListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
         return null;
       },
       'notifyListeners': (visitor, target, positional, named, typeArgs) {
@@ -68233,7 +68233,7 @@ BridgedClass _createRestorableDoubleBridge() {
           throw ArgumentError('addListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
         return null;
       },
       'removeListener': (visitor, target, positional, named, typeArgs) {
@@ -68243,7 +68243,7 @@ BridgedClass _createRestorableDoubleBridge() {
           throw ArgumentError('removeListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
         return null;
       },
       'notifyListeners': (visitor, target, positional, named, typeArgs) {
@@ -68348,7 +68348,7 @@ BridgedClass _createRestorableIntBridge() {
           throw ArgumentError('addListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
         return null;
       },
       'removeListener': (visitor, target, positional, named, typeArgs) {
@@ -68358,7 +68358,7 @@ BridgedClass _createRestorableIntBridge() {
           throw ArgumentError('removeListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
         return null;
       },
       'notifyListeners': (visitor, target, positional, named, typeArgs) {
@@ -68463,7 +68463,7 @@ BridgedClass _createRestorableStringBridge() {
           throw ArgumentError('addListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
         return null;
       },
       'removeListener': (visitor, target, positional, named, typeArgs) {
@@ -68473,7 +68473,7 @@ BridgedClass _createRestorableStringBridge() {
           throw ArgumentError('removeListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
         return null;
       },
       'notifyListeners': (visitor, target, positional, named, typeArgs) {
@@ -68578,7 +68578,7 @@ BridgedClass _createRestorableBoolBridge() {
           throw ArgumentError('addListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
         return null;
       },
       'removeListener': (visitor, target, positional, named, typeArgs) {
@@ -68588,7 +68588,7 @@ BridgedClass _createRestorableBoolBridge() {
           throw ArgumentError('removeListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
         return null;
       },
       'notifyListeners': (visitor, target, positional, named, typeArgs) {
@@ -68693,7 +68693,7 @@ BridgedClass _createRestorableBoolNBridge() {
           throw ArgumentError('addListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
         return null;
       },
       'removeListener': (visitor, target, positional, named, typeArgs) {
@@ -68703,7 +68703,7 @@ BridgedClass _createRestorableBoolNBridge() {
           throw ArgumentError('removeListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
         return null;
       },
       'notifyListeners': (visitor, target, positional, named, typeArgs) {
@@ -68808,7 +68808,7 @@ BridgedClass _createRestorableNumNBridge() {
           throw ArgumentError('addListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
         return null;
       },
       'removeListener': (visitor, target, positional, named, typeArgs) {
@@ -68818,7 +68818,7 @@ BridgedClass _createRestorableNumNBridge() {
           throw ArgumentError('removeListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
         return null;
       },
       'notifyListeners': (visitor, target, positional, named, typeArgs) {
@@ -68923,7 +68923,7 @@ BridgedClass _createRestorableDoubleNBridge() {
           throw ArgumentError('addListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
         return null;
       },
       'removeListener': (visitor, target, positional, named, typeArgs) {
@@ -68933,7 +68933,7 @@ BridgedClass _createRestorableDoubleNBridge() {
           throw ArgumentError('removeListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
         return null;
       },
       'notifyListeners': (visitor, target, positional, named, typeArgs) {
@@ -69038,7 +69038,7 @@ BridgedClass _createRestorableIntNBridge() {
           throw ArgumentError('addListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
         return null;
       },
       'removeListener': (visitor, target, positional, named, typeArgs) {
@@ -69048,7 +69048,7 @@ BridgedClass _createRestorableIntNBridge() {
           throw ArgumentError('removeListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
         return null;
       },
       'notifyListeners': (visitor, target, positional, named, typeArgs) {
@@ -69153,7 +69153,7 @@ BridgedClass _createRestorableStringNBridge() {
           throw ArgumentError('addListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
         return null;
       },
       'removeListener': (visitor, target, positional, named, typeArgs) {
@@ -69163,7 +69163,7 @@ BridgedClass _createRestorableStringNBridge() {
           throw ArgumentError('removeListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
         return null;
       },
       'notifyListeners': (visitor, target, positional, named, typeArgs) {
@@ -69261,7 +69261,7 @@ BridgedClass _createRestorableDateTimeBridge() {
           throw ArgumentError('addListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
         return null;
       },
       'removeListener': (visitor, target, positional, named, typeArgs) {
@@ -69271,7 +69271,7 @@ BridgedClass _createRestorableDateTimeBridge() {
           throw ArgumentError('removeListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
         return null;
       },
       'notifyListeners': (visitor, target, positional, named, typeArgs) {
@@ -69376,7 +69376,7 @@ BridgedClass _createRestorableDateTimeNBridge() {
           throw ArgumentError('addListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
         return null;
       },
       'removeListener': (visitor, target, positional, named, typeArgs) {
@@ -69386,7 +69386,7 @@ BridgedClass _createRestorableDateTimeNBridge() {
           throw ArgumentError('removeListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
         return null;
       },
       'notifyListeners': (visitor, target, positional, named, typeArgs) {
@@ -69483,7 +69483,7 @@ BridgedClass _createRestorableListenableBridge() {
           throw ArgumentError('addListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
         return null;
       },
       'removeListener': (visitor, target, positional, named, typeArgs) {
@@ -69493,7 +69493,7 @@ BridgedClass _createRestorableListenableBridge() {
           throw ArgumentError('removeListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
         return null;
       },
       'notifyListeners': (visitor, target, positional, named, typeArgs) {
@@ -69576,7 +69576,7 @@ BridgedClass _createRestorableChangeNotifierBridge() {
           throw ArgumentError('addListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
         return null;
       },
       'removeListener': (visitor, target, positional, named, typeArgs) {
@@ -69586,7 +69586,7 @@ BridgedClass _createRestorableChangeNotifierBridge() {
           throw ArgumentError('removeListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
         return null;
       },
       'notifyListeners': (visitor, target, positional, named, typeArgs) {
@@ -69677,7 +69677,7 @@ BridgedClass _createRestorableTextEditingControllerBridge() {
           throw ArgumentError('addListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
         return null;
       },
       'removeListener': (visitor, target, positional, named, typeArgs) {
@@ -69687,7 +69687,7 @@ BridgedClass _createRestorableTextEditingControllerBridge() {
           throw ArgumentError('removeListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
         return null;
       },
       'notifyListeners': (visitor, target, positional, named, typeArgs) {
@@ -69789,7 +69789,7 @@ BridgedClass _createRestorableEnumNBridge() {
           throw ArgumentError('addListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
         return null;
       },
       'removeListener': (visitor, target, positional, named, typeArgs) {
@@ -69799,7 +69799,7 @@ BridgedClass _createRestorableEnumNBridge() {
           throw ArgumentError('removeListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
         return null;
       },
       'notifyListeners': (visitor, target, positional, named, typeArgs) {
@@ -69913,7 +69913,7 @@ BridgedClass _createRestorableEnumBridge() {
           throw ArgumentError('addListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
         return null;
       },
       'removeListener': (visitor, target, positional, named, typeArgs) {
@@ -69923,7 +69923,7 @@ BridgedClass _createRestorableEnumBridge() {
           throw ArgumentError('removeListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
         return null;
       },
       'notifyListeners': (visitor, target, positional, named, typeArgs) {
@@ -70145,7 +70145,7 @@ BridgedClass _createRouterBridge() {
           throw ArgumentError('navigate: Missing required argument "callback" at position 1');
         }
         final callbackRaw = positional[1];
-        final callback = () async { D4.callInterpreterCallback(visitor!, callbackRaw, []); await Future.delayed(const Duration(milliseconds: 1)); };
+        final callback = () async { D4.callInterpreterCallback(visitor!, callbackRaw, []); await Future<void>.value(); };
         return $flutter_219.Router.navigate(context, callback);
       },
       'neglect': (visitor, positional, named, typeArgs) {
@@ -70155,7 +70155,7 @@ BridgedClass _createRouterBridge() {
           throw ArgumentError('neglect: Missing required argument "callback" at position 1');
         }
         final callbackRaw = positional[1];
-        final callback = () async { D4.callInterpreterCallback(visitor!, callbackRaw, []); await Future.delayed(const Duration(milliseconds: 1)); };
+        final callback = () async { D4.callInterpreterCallback(visitor!, callbackRaw, []); await Future<void>.value(); };
         return $flutter_219.Router.neglect(context, callback);
       },
     },
@@ -70766,7 +70766,7 @@ BridgedClass _createRouterDelegateBridge() {
           throw ArgumentError('addListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
         return null;
       },
       'removeListener': (visitor, target, positional, named, typeArgs) {
@@ -70776,7 +70776,7 @@ BridgedClass _createRouterDelegateBridge() {
           throw ArgumentError('removeListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
         return null;
       },
     },
@@ -70827,7 +70827,7 @@ BridgedClass _createRouteInformationProviderBridge() {
           throw ArgumentError('addListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
         return null;
       },
       'removeListener': (visitor, target, positional, named, typeArgs) {
@@ -70837,7 +70837,7 @@ BridgedClass _createRouteInformationProviderBridge() {
           throw ArgumentError('removeListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
         return null;
       },
     },
@@ -70888,7 +70888,7 @@ BridgedClass _createPlatformRouteInformationProviderBridge() {
           throw ArgumentError('addListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
         return null;
       },
       'removeListener': (visitor, target, positional, named, typeArgs) {
@@ -70898,7 +70898,7 @@ BridgedClass _createPlatformRouteInformationProviderBridge() {
           throw ArgumentError('removeListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
         return null;
       },
       'dispose': (visitor, target, positional, named, typeArgs) {
@@ -71090,7 +71090,7 @@ BridgedClass _createPopNavigatorRouterDelegateMixinBridge() {
           throw ArgumentError('addListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
         return null;
       },
       'removeListener': (visitor, target, positional, named, typeArgs) {
@@ -71100,7 +71100,7 @@ BridgedClass _createPopNavigatorRouterDelegateMixinBridge() {
           throw ArgumentError('removeListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
         return null;
       },
     },
@@ -71603,7 +71603,7 @@ BridgedClass _createLocalHistoryEntryBridge() {
       '': (visitor, positional, named) {
         final onRemoveRaw = named['onRemove'];
         final impliesAppBarDismissal = D4.getNamedArgWithDefault<bool>(named, 'impliesAppBarDismissal', true);
-        return $flutter_220.LocalHistoryEntry(onRemove: onRemoveRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onRemoveRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, impliesAppBarDismissal: impliesAppBarDismissal);
+        return $flutter_220.LocalHistoryEntry(onRemove: onRemoveRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onRemoveRaw, []); await Future<void>.value(); }, impliesAppBarDismissal: impliesAppBarDismissal);
       },
     },
     getters: {
@@ -71852,7 +71852,7 @@ BridgedClass _createModalRouteBridge() {
           throw ArgumentError('setState: Missing required argument "fn" at position 0');
         }
         final fnRaw = positional[0];
-        t.setState(() async { D4.callInterpreterCallback(visitor!, fnRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.setState(() async { D4.callInterpreterCallback(visitor!, fnRaw, []); await Future<void>.value(); });
         return null;
       },
       'buildPage': (visitor, target, positional, named, typeArgs) {
@@ -72297,7 +72297,7 @@ BridgedClass _createPopupRouteBridge() {
           throw ArgumentError('setState: Missing required argument "fn" at position 0');
         }
         final fnRaw = positional[0];
-        t.setState(() async { D4.callInterpreterCallback(visitor!, fnRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.setState(() async { D4.callInterpreterCallback(visitor!, fnRaw, []); await Future<void>.value(); });
         return null;
       },
       'buildPage': (visitor, target, positional, named, typeArgs) {
@@ -72862,7 +72862,7 @@ BridgedClass _createRawDialogRouteBridge() {
           throw ArgumentError('setState: Missing required argument "fn" at position 0');
         }
         final fnRaw = positional[0];
-        t.setState(() async { D4.callInterpreterCallback(visitor!, fnRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.setState(() async { D4.callInterpreterCallback(visitor!, fnRaw, []); await Future<void>.value(); });
         return null;
       },
       'buildPage': (visitor, target, positional, named, typeArgs) {
@@ -73826,7 +73826,7 @@ BridgedClass _createHoldScrollActivityBridge() {
       '': (visitor, positional, named) {
         final delegate = D4.getRequiredNamedArg<$flutter_222.ScrollActivityDelegate>(named, 'delegate', 'HoldScrollActivity');
         final onHoldCanceledRaw = named['onHoldCanceled'];
-        return $flutter_222.HoldScrollActivity(delegate: delegate, onHoldCanceled: onHoldCanceledRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onHoldCanceledRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        return $flutter_222.HoldScrollActivity(delegate: delegate, onHoldCanceled: onHoldCanceledRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onHoldCanceledRaw, []); await Future<void>.value(); });
       },
     },
     getters: {
@@ -73945,7 +73945,7 @@ BridgedClass _createScrollDragControllerBridge() {
         final onDragCanceledRaw = named['onDragCanceled'];
         final carriedVelocity = D4.getOptionalNamedArg<double?>(named, 'carriedVelocity');
         final motionStartDistanceThreshold = D4.getOptionalNamedArg<double?>(named, 'motionStartDistanceThreshold');
-        return $flutter_222.ScrollDragController(delegate: delegate, details: details, onDragCanceled: onDragCanceledRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onDragCanceledRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, carriedVelocity: carriedVelocity, motionStartDistanceThreshold: motionStartDistanceThreshold);
+        return $flutter_222.ScrollDragController(delegate: delegate, details: details, onDragCanceled: onDragCanceledRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onDragCanceledRaw, []); await Future<void>.value(); }, carriedVelocity: carriedVelocity, motionStartDistanceThreshold: motionStartDistanceThreshold);
       },
     },
     getters: {
@@ -74419,7 +74419,7 @@ BridgedClass _createScrollAwareImageProviderBridge() {
         final t = D4.validateTarget<$flutter_223.ScrollAwareImageProvider>(target, 'ScrollAwareImageProvider');
         final configuration = D4.getRequiredNamedArg<$flutter_43.ImageConfiguration>(named, 'configuration', 'obtainCacheStatus');
         final handleErrorRaw = named['handleError'];
-        return (t as dynamic).obtainCacheStatus(configuration: configuration, handleError: handleErrorRaw == null ? null : (Object p0, StackTrace? p1) async { D4.callInterpreterCallback(visitor!, handleErrorRaw, [p0, p1]); await Future.delayed(const Duration(milliseconds: 1)); });
+        return (t as dynamic).obtainCacheStatus(configuration: configuration, handleError: handleErrorRaw == null ? null : (Object p0, StackTrace? p1) async { D4.callInterpreterCallback(visitor!, handleErrorRaw, [p0, p1]); await Future<void>.value(); });
       },
       'resolveStreamForKey': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_223.ScrollAwareImageProvider>(target, 'ScrollAwareImageProvider');
@@ -74431,7 +74431,7 @@ BridgedClass _createScrollAwareImageProviderBridge() {
           throw ArgumentError('resolveStreamForKey: Missing required argument "handleError" at position 3');
         }
         final handleErrorRaw = positional[3];
-        (t as dynamic).resolveStreamForKey(configuration, stream, key, (Object p0, StackTrace? p1) async { D4.callInterpreterCallback(visitor!, handleErrorRaw, [p0, p1]); await Future.delayed(const Duration(milliseconds: 1)); });
+        (t as dynamic).resolveStreamForKey(configuration, stream, key, (Object p0, StackTrace? p1) async { D4.callInterpreterCallback(visitor!, handleErrorRaw, [p0, p1]); await Future<void>.value(); });
         return null;
       },
       'evict': (visitor, target, positional, named, typeArgs) {
@@ -74811,7 +74811,7 @@ BridgedClass _createScrollControllerBridge() {
         final debugLabel = D4.getOptionalNamedArg<String?>(named, 'debugLabel');
         final onAttachRaw = named['onAttach'];
         final onDetachRaw = named['onDetach'];
-        return $flutter_226.ScrollController(initialScrollOffset: initialScrollOffset, keepScrollOffset: keepScrollOffset, debugLabel: debugLabel, onAttach: onAttachRaw == null ? null : ($flutter_232.ScrollPosition p0) async { D4.callInterpreterCallback(visitor!, onAttachRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onDetach: onDetachRaw == null ? null : ($flutter_232.ScrollPosition p0) async { D4.callInterpreterCallback(visitor!, onDetachRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        return $flutter_226.ScrollController(initialScrollOffset: initialScrollOffset, keepScrollOffset: keepScrollOffset, debugLabel: debugLabel, onAttach: onAttachRaw == null ? null : ($flutter_232.ScrollPosition p0) async { D4.callInterpreterCallback(visitor!, onAttachRaw, [p0]); await Future<void>.value(); }, onDetach: onDetachRaw == null ? null : ($flutter_232.ScrollPosition p0) async { D4.callInterpreterCallback(visitor!, onDetachRaw, [p0]); await Future<void>.value(); });
       },
     },
     getters: {
@@ -74890,7 +74890,7 @@ BridgedClass _createScrollControllerBridge() {
           throw ArgumentError('addListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
         return null;
       },
       'removeListener': (visitor, target, positional, named, typeArgs) {
@@ -74900,7 +74900,7 @@ BridgedClass _createScrollControllerBridge() {
           throw ArgumentError('removeListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
         return null;
       },
       'notifyListeners': (visitor, target, positional, named, typeArgs) {
@@ -74957,7 +74957,7 @@ BridgedClass _createTrackingScrollControllerBridge() {
         final debugLabel = D4.getOptionalNamedArg<String?>(named, 'debugLabel');
         final onAttachRaw = named['onAttach'];
         final onDetachRaw = named['onDetach'];
-        return $flutter_226.TrackingScrollController(initialScrollOffset: initialScrollOffset, keepScrollOffset: keepScrollOffset, debugLabel: debugLabel, onAttach: onAttachRaw == null ? null : ($flutter_232.ScrollPosition p0) async { D4.callInterpreterCallback(visitor!, onAttachRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onDetach: onDetachRaw == null ? null : ($flutter_232.ScrollPosition p0) async { D4.callInterpreterCallback(visitor!, onDetachRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        return $flutter_226.TrackingScrollController(initialScrollOffset: initialScrollOffset, keepScrollOffset: keepScrollOffset, debugLabel: debugLabel, onAttach: onAttachRaw == null ? null : ($flutter_232.ScrollPosition p0) async { D4.callInterpreterCallback(visitor!, onAttachRaw, [p0]); await Future<void>.value(); }, onDetach: onDetachRaw == null ? null : ($flutter_232.ScrollPosition p0) async { D4.callInterpreterCallback(visitor!, onDetachRaw, [p0]); await Future<void>.value(); });
       },
     },
     getters: {
@@ -75037,7 +75037,7 @@ BridgedClass _createTrackingScrollControllerBridge() {
           throw ArgumentError('addListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
         return null;
       },
       'removeListener': (visitor, target, positional, named, typeArgs) {
@@ -75047,7 +75047,7 @@ BridgedClass _createTrackingScrollControllerBridge() {
           throw ArgumentError('removeListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
         return null;
       },
       'notifyListeners': (visitor, target, positional, named, typeArgs) {
@@ -75468,7 +75468,7 @@ BridgedClass _createTwoDimensionalChildDelegateBridge() {
           throw ArgumentError('addListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
         return null;
       },
       'removeListener': (visitor, target, positional, named, typeArgs) {
@@ -75478,7 +75478,7 @@ BridgedClass _createTwoDimensionalChildDelegateBridge() {
           throw ArgumentError('removeListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
         return null;
       },
       'dispose': (visitor, target, positional, named, typeArgs) {
@@ -75564,7 +75564,7 @@ BridgedClass _createTwoDimensionalChildBuilderDelegateBridge() {
           throw ArgumentError('addListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
         return null;
       },
       'removeListener': (visitor, target, positional, named, typeArgs) {
@@ -75574,7 +75574,7 @@ BridgedClass _createTwoDimensionalChildBuilderDelegateBridge() {
           throw ArgumentError('removeListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
         return null;
       },
       'dispose': (visitor, target, positional, named, typeArgs) {
@@ -75662,7 +75662,7 @@ BridgedClass _createTwoDimensionalChildListDelegateBridge() {
           throw ArgumentError('addListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
         return null;
       },
       'removeListener': (visitor, target, positional, named, typeArgs) {
@@ -75672,7 +75672,7 @@ BridgedClass _createTwoDimensionalChildListDelegateBridge() {
           throw ArgumentError('removeListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
         return null;
       },
       'dispose': (visitor, target, positional, named, typeArgs) {
@@ -76358,7 +76358,7 @@ BridgedClass _createViewportElementMixinBridge() {
           throw ArgumentError('visitChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_165.Element p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.visitChildren(($flutter_165.Element p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
         return null;
       },
       'debugVisitOnstageChildren': (visitor, target, positional, named, typeArgs) {
@@ -76368,7 +76368,7 @@ BridgedClass _createViewportElementMixinBridge() {
           throw ArgumentError('debugVisitOnstageChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.debugVisitOnstageChildren(($flutter_165.Element p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.debugVisitOnstageChildren(($flutter_165.Element p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
         return null;
       },
       'visitChildElements': (visitor, target, positional, named, typeArgs) {
@@ -76378,7 +76378,7 @@ BridgedClass _createViewportElementMixinBridge() {
           throw ArgumentError('visitChildElements: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildElements(($flutter_165.Element p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.visitChildElements(($flutter_165.Element p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
         return null;
       },
       'updateChild': (visitor, target, positional, named, typeArgs) {
@@ -76879,7 +76879,7 @@ BridgedClass _createScrollNotificationObserverStateBridge() {
           throw ArgumentError('setState: Missing required argument "fn" at position 0');
         }
         final fnRaw = positional[0];
-        t.setState(() async { D4.callInterpreterCallback(visitor!, fnRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.setState(() async { D4.callInterpreterCallback(visitor!, fnRaw, []); await Future<void>.value(); });
         return null;
       },
       'deactivate': (visitor, target, positional, named, typeArgs) {
@@ -76937,7 +76937,7 @@ BridgedClass _createScrollNotificationObserverStateBridge() {
           throw ArgumentError('addListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.addListener(($flutter_229.ScrollNotification p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.addListener(($flutter_229.ScrollNotification p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future<void>.value(); });
         return null;
       },
       'removeListener': (visitor, target, positional, named, typeArgs) {
@@ -76947,7 +76947,7 @@ BridgedClass _createScrollNotificationObserverStateBridge() {
           throw ArgumentError('removeListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.removeListener(($flutter_229.ScrollNotification p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.removeListener(($flutter_229.ScrollNotification p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future<void>.value(); });
         return null;
       },
     },
@@ -78035,7 +78035,7 @@ BridgedClass _createScrollPositionBridge() {
           throw ArgumentError('hold: Missing required argument "holdCancelCallback" at position 0');
         }
         final holdCancelCallbackRaw = positional[0];
-        return t.hold(() async { D4.callInterpreterCallback(visitor!, holdCancelCallbackRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        return t.hold(() async { D4.callInterpreterCallback(visitor!, holdCancelCallbackRaw, []); await Future<void>.value(); });
       },
       'drag': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_232.ScrollPosition>(target, 'ScrollPosition');
@@ -78045,7 +78045,7 @@ BridgedClass _createScrollPositionBridge() {
           throw ArgumentError('drag: Missing required argument "dragCancelCallback" at position 1');
         }
         final dragCancelCallbackRaw = positional[1];
-        return t.drag(details, () async { D4.callInterpreterCallback(visitor!, dragCancelCallbackRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        return t.drag(details, () async { D4.callInterpreterCallback(visitor!, dragCancelCallbackRaw, []); await Future<void>.value(); });
       },
       'beginActivity': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_232.ScrollPosition>(target, 'ScrollPosition');
@@ -78127,7 +78127,7 @@ BridgedClass _createScrollPositionBridge() {
           throw ArgumentError('addListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
         return null;
       },
       'removeListener': (visitor, target, positional, named, typeArgs) {
@@ -78137,7 +78137,7 @@ BridgedClass _createScrollPositionBridge() {
           throw ArgumentError('removeListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
         return null;
       },
       'copyWith': (visitor, target, positional, named, typeArgs) {
@@ -78483,7 +78483,7 @@ BridgedClass _createScrollPositionWithSingleContextBridge() {
           throw ArgumentError('hold: Missing required argument "holdCancelCallback" at position 0');
         }
         final holdCancelCallbackRaw = positional[0];
-        return t.hold(() async { D4.callInterpreterCallback(visitor!, holdCancelCallbackRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        return t.hold(() async { D4.callInterpreterCallback(visitor!, holdCancelCallbackRaw, []); await Future<void>.value(); });
       },
       'drag': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_233.ScrollPositionWithSingleContext>(target, 'ScrollPositionWithSingleContext');
@@ -78493,7 +78493,7 @@ BridgedClass _createScrollPositionWithSingleContextBridge() {
           throw ArgumentError('drag: Missing required argument "dragCancelCallback" at position 1');
         }
         final dragCancelCallbackRaw = positional[1];
-        return t.drag(details, () async { D4.callInterpreterCallback(visitor!, dragCancelCallbackRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        return t.drag(details, () async { D4.callInterpreterCallback(visitor!, dragCancelCallbackRaw, []); await Future<void>.value(); });
       },
       'beginActivity': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_233.ScrollPositionWithSingleContext>(target, 'ScrollPositionWithSingleContext');
@@ -78575,7 +78575,7 @@ BridgedClass _createScrollPositionWithSingleContextBridge() {
           throw ArgumentError('addListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
         return null;
       },
       'removeListener': (visitor, target, positional, named, typeArgs) {
@@ -78585,7 +78585,7 @@ BridgedClass _createScrollPositionWithSingleContextBridge() {
           throw ArgumentError('removeListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
         return null;
       },
       'copyWith': (visitor, target, positional, named, typeArgs) {
@@ -80205,7 +80205,7 @@ BridgedClass _createScrollableStateBridge() {
           throw ArgumentError('setState: Missing required argument "fn" at position 0');
         }
         final fnRaw = positional[0];
-        t.setState(() async { D4.callInterpreterCallback(visitor!, fnRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.setState(() async { D4.callInterpreterCallback(visitor!, fnRaw, []); await Future<void>.value(); });
         return null;
       },
       'deactivate': (visitor, target, positional, named, typeArgs) {
@@ -80302,7 +80302,7 @@ BridgedClass _createScrollableStateBridge() {
           throw ArgumentError('createTicker: Missing required argument "onTick" at position 0');
         }
         final onTickRaw = positional[0];
-        return t.createTicker((Duration p0) async { D4.callInterpreterCallback(visitor!, onTickRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        return t.createTicker((Duration p0) async { D4.callInterpreterCallback(visitor!, onTickRaw, [p0]); await Future<void>.value(); });
       },
       'didToggleBucket': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_236.ScrollableState>(target, 'ScrollableState');
@@ -80570,7 +80570,7 @@ BridgedClass _createTwoDimensionalScrollableStateBridge() {
           throw ArgumentError('setState: Missing required argument "fn" at position 0');
         }
         final fnRaw = positional[0];
-        t.setState(() async { D4.callInterpreterCallback(visitor!, fnRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.setState(() async { D4.callInterpreterCallback(visitor!, fnRaw, []); await Future<void>.value(); });
         return null;
       },
       'deactivate': (visitor, target, positional, named, typeArgs) {
@@ -80744,7 +80744,7 @@ BridgedClass _createEdgeDraggingAutoScrollerBridge() {
         final scrollable = D4.getRequiredArg<$flutter_236.ScrollableState>(positional, 0, 'scrollable', 'EdgeDraggingAutoScroller');
         final onScrollViewScrolledRaw = named['onScrollViewScrolled'];
         final velocityScalar = D4.getRequiredNamedArg<double>(named, 'velocityScalar', 'EdgeDraggingAutoScroller');
-        return $flutter_237.EdgeDraggingAutoScroller(scrollable, onScrollViewScrolled: onScrollViewScrolledRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onScrollViewScrolledRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, velocityScalar: velocityScalar);
+        return $flutter_237.EdgeDraggingAutoScroller(scrollable, onScrollViewScrolled: onScrollViewScrolledRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onScrollViewScrolledRaw, []); await Future<void>.value(); }, velocityScalar: velocityScalar);
       },
     },
     getters: {
@@ -80930,7 +80930,7 @@ BridgedClass _createScrollActionBridge() {
           throw ArgumentError('addActionListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.addActionListener(($flutter_122.Action<$flutter_122.Intent> p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.addActionListener(($flutter_122.Action<$flutter_122.Intent> p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future<void>.value(); });
         return null;
       },
       'removeActionListener': (visitor, target, positional, named, typeArgs) {
@@ -80940,7 +80940,7 @@ BridgedClass _createScrollActionBridge() {
           throw ArgumentError('removeActionListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.removeActionListener(($flutter_122.Action<$flutter_122.Intent> p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.removeActionListener(($flutter_122.Action<$flutter_122.Intent> p0) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0]); await Future<void>.value(); });
         return null;
       },
       'notifyActionListeners': (visitor, target, positional, named, typeArgs) {
@@ -81187,7 +81187,7 @@ BridgedClass _createScrollbarPainterBridge() {
           throw ArgumentError('addListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
         return null;
       },
       'removeListener': (visitor, target, positional, named, typeArgs) {
@@ -81197,7 +81197,7 @@ BridgedClass _createScrollbarPainterBridge() {
           throw ArgumentError('removeListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
         return null;
       },
       'notifyListeners': (visitor, target, positional, named, typeArgs) {
@@ -81570,7 +81570,7 @@ BridgedClass _createRawScrollbarStateBridge() {
           throw ArgumentError('setState: Missing required argument "fn" at position 0');
         }
         final fnRaw = positional[0];
-        t.setState(() async { D4.callInterpreterCallback(visitor!, fnRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.setState(() async { D4.callInterpreterCallback(visitor!, fnRaw, []); await Future<void>.value(); });
         return null;
       },
       'deactivate': (visitor, target, positional, named, typeArgs) {
@@ -81712,7 +81712,7 @@ BridgedClass _createRawScrollbarStateBridge() {
           throw ArgumentError('createTicker: Missing required argument "onTick" at position 0');
         }
         final onTickRaw = positional[0];
-        return t.createTicker((Duration p0) async { D4.callInterpreterCallback(visitor!, onTickRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        return t.createTicker((Duration p0) async { D4.callInterpreterCallback(visitor!, onTickRaw, [p0]); await Future<void>.value(); });
       },
     },
     constructorSignatures: {
@@ -81781,7 +81781,7 @@ BridgedClass _createSelectableRegionBridge() {
         final onSelectionChangedRaw = named['onSelectionChanged'];
         final selectionControls = D4.getRequiredNamedArg<$flutter_269.TextSelectionControls>(named, 'selectionControls', 'SelectableRegion');
         final child = D4.getRequiredNamedArg<$flutter_165.Widget>(named, 'child', 'SelectableRegion');
-        return $flutter_239.SelectableRegion(key: key, contextMenuBuilder: contextMenuBuilderRaw == null ? null : (($flutter_165.BuildContext p0, $flutter_239.SelectableRegionState p1) { return D4.extractBridgedArg<$flutter_165.Widget>(D4.callInterpreterCallback(visitor!, contextMenuBuilderRaw, [p0, p1]), 'callback', visitor) as $flutter_165.Widget; }) as $flutter_165.Widget Function($flutter_165.BuildContext, $flutter_239.SelectableRegionState), focusNode: focusNode, magnifierConfiguration: magnifierConfiguration, onSelectionChanged: onSelectionChangedRaw == null ? null : ($flutter_74.SelectedContent? p0) async { D4.callInterpreterCallback(visitor!, onSelectionChangedRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, selectionControls: selectionControls, child: child);
+        return $flutter_239.SelectableRegion(key: key, contextMenuBuilder: contextMenuBuilderRaw == null ? null : (($flutter_165.BuildContext p0, $flutter_239.SelectableRegionState p1) { return D4.extractBridgedArg<$flutter_165.Widget>(D4.callInterpreterCallback(visitor!, contextMenuBuilderRaw, [p0, p1]), 'callback', visitor) as $flutter_165.Widget; }) as $flutter_165.Widget Function($flutter_165.BuildContext, $flutter_239.SelectableRegionState), focusNode: focusNode, magnifierConfiguration: magnifierConfiguration, onSelectionChanged: onSelectionChangedRaw == null ? null : ($flutter_74.SelectedContent? p0) async { D4.callInterpreterCallback(visitor!, onSelectionChangedRaw, [p0]); await Future<void>.value(); }, selectionControls: selectionControls, child: child);
       },
     },
     getters: {
@@ -81858,17 +81858,17 @@ BridgedClass _createSelectableRegionBridge() {
           throw ArgumentError('getSelectableButtonItems: Missing required named argument "onCopy"');
         }
         final onCopyRaw = named['onCopy'];
-        final onCopy = () async { D4.callInterpreterCallback(visitor!, onCopyRaw, []); await Future.delayed(const Duration(milliseconds: 1)); };
+        final onCopy = () async { D4.callInterpreterCallback(visitor!, onCopyRaw, []); await Future<void>.value(); };
         if (!named.containsKey('onSelectAll') || named['onSelectAll'] == null) {
           throw ArgumentError('getSelectableButtonItems: Missing required named argument "onSelectAll"');
         }
         final onSelectAllRaw = named['onSelectAll'];
-        final onSelectAll = () async { D4.callInterpreterCallback(visitor!, onSelectAllRaw, []); await Future.delayed(const Duration(milliseconds: 1)); };
+        final onSelectAll = () async { D4.callInterpreterCallback(visitor!, onSelectAllRaw, []); await Future<void>.value(); };
         if (!named.containsKey('onShare')) {
           throw ArgumentError('getSelectableButtonItems: Missing required named argument "onShare"');
         }
         final onShareRaw = named['onShare'];
-        final onShare = onShareRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onShareRaw, []); await Future.delayed(const Duration(milliseconds: 1)); };
+        final onShare = onShareRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onShareRaw, []); await Future<void>.value(); };
         return $flutter_239.SelectableRegion.getSelectableButtonItems(selectionGeometry: selectionGeometry, onCopy: onCopy, onSelectAll: onSelectAll, onShare: onShare);
       },
     },
@@ -81962,7 +81962,7 @@ BridgedClass _createSelectableRegionStateBridge() {
           throw ArgumentError('setState: Missing required argument "fn" at position 0');
         }
         final fnRaw = positional[0];
-        t.setState(() async { D4.callInterpreterCallback(visitor!, fnRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.setState(() async { D4.callInterpreterCallback(visitor!, fnRaw, []); await Future<void>.value(); });
         return null;
       },
       'deactivate': (visitor, target, positional, named, typeArgs) {
@@ -82207,7 +82207,7 @@ BridgedClass _createStaticSelectionContainerDelegateBridge() {
           throw ArgumentError('addListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
         return null;
       },
       'removeListener': (visitor, target, positional, named, typeArgs) {
@@ -82217,7 +82217,7 @@ BridgedClass _createStaticSelectionContainerDelegateBridge() {
           throw ArgumentError('removeListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
         return null;
       },
       'add': (visitor, target, positional, named, typeArgs) {
@@ -82473,7 +82473,7 @@ BridgedClass _createMultiSelectableSelectionContainerDelegateBridge() {
           throw ArgumentError('addListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
         return null;
       },
       'removeListener': (visitor, target, positional, named, typeArgs) {
@@ -82483,7 +82483,7 @@ BridgedClass _createMultiSelectableSelectionContainerDelegateBridge() {
           throw ArgumentError('removeListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
         return null;
       },
       'add': (visitor, target, positional, named, typeArgs) {
@@ -82893,7 +82893,7 @@ BridgedClass _createSelectionListenerNotifierBridge() {
           throw ArgumentError('addListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
         return null;
       },
       'removeListener': (visitor, target, positional, named, typeArgs) {
@@ -82903,7 +82903,7 @@ BridgedClass _createSelectionListenerNotifierBridge() {
           throw ArgumentError('removeListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
         return null;
       },
       'notifyListeners': (visitor, target, positional, named, typeArgs) {
@@ -83219,7 +83219,7 @@ BridgedClass _createSelectionContainerDelegateBridge() {
           throw ArgumentError('addListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
         return null;
       },
       'removeListener': (visitor, target, positional, named, typeArgs) {
@@ -83229,7 +83229,7 @@ BridgedClass _createSelectionContainerDelegateBridge() {
           throw ArgumentError('removeListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
         return null;
       },
       'add': (visitor, target, positional, named, typeArgs) {
@@ -84241,7 +84241,7 @@ BridgedClass _createShortcutManagerBridge() {
           throw ArgumentError('addListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
         return null;
       },
       'removeListener': (visitor, target, positional, named, typeArgs) {
@@ -84251,7 +84251,7 @@ BridgedClass _createShortcutManagerBridge() {
           throw ArgumentError('removeListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
         return null;
       },
       'dispose': (visitor, target, positional, named, typeArgs) {
@@ -84440,7 +84440,7 @@ BridgedClass _createCallbackShortcutsBridge() {
             if (v == null) {
               // Skip null values for non-nullable function type
             } else if (v is Callable) {
-              bindings[k] = () async { D4.callInterpreterCallback(visitor, v, []); await Future.delayed(const Duration(milliseconds: 1)); };
+              bindings[k] = () async { D4.callInterpreterCallback(visitor, v, []); await Future<void>.value(); };
             } else {
               bindings[k] = v as void Function();
             }
@@ -84620,7 +84620,7 @@ BridgedClass _createShortcutRegistryBridge() {
           throw ArgumentError('addListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
         return null;
       },
       'removeListener': (visitor, target, positional, named, typeArgs) {
@@ -84630,7 +84630,7 @@ BridgedClass _createShortcutRegistryBridge() {
           throw ArgumentError('removeListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
         return null;
       },
       'notifyListeners': (visitor, target, positional, named, typeArgs) {
@@ -86085,7 +86085,7 @@ BridgedClass _createSliverMultiBoxAdaptorElementBridge() {
           throw ArgumentError('visitChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_165.Element p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.visitChildren(($flutter_165.Element p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
         return null;
       },
       'debugVisitOnstageChildren': (visitor, target, positional, named, typeArgs) {
@@ -86095,7 +86095,7 @@ BridgedClass _createSliverMultiBoxAdaptorElementBridge() {
           throw ArgumentError('debugVisitOnstageChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.debugVisitOnstageChildren(($flutter_165.Element p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.debugVisitOnstageChildren(($flutter_165.Element p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
         return null;
       },
       'visitChildElements': (visitor, target, positional, named, typeArgs) {
@@ -86105,7 +86105,7 @@ BridgedClass _createSliverMultiBoxAdaptorElementBridge() {
           throw ArgumentError('visitChildElements: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildElements(($flutter_165.Element p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.visitChildElements(($flutter_165.Element p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
         return null;
       },
       'updateChild': (visitor, target, positional, named, typeArgs) {
@@ -88996,43 +88996,43 @@ BridgedClass _createTreeSliverBridge() {
         final semanticIndexOffset = D4.getNamedArgWithDefault<int>(named, 'semanticIndexOffset', 0);
         final findChildIndexCallbackRaw = named['findChildIndexCallback'];
         if (!named.containsKey('treeNodeBuilder') && !named.containsKey('treeRowExtentBuilder') && !named.containsKey('semanticIndexCallback')) {
-          return $flutter_256.TreeSliver(key: key, tree: tree, controller: controller, onNodeToggle: onNodeToggleRaw == null ? null : ($flutter_256.TreeSliverNode<Object?> p0) async { D4.callInterpreterCallback(visitor!, onNodeToggleRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, toggleAnimationStyle: toggleAnimationStyle, indentation: indentation, addAutomaticKeepAlives: addAutomaticKeepAlives, addRepaintBoundaries: addRepaintBoundaries, addSemanticIndexes: addSemanticIndexes, semanticIndexOffset: semanticIndexOffset, findChildIndexCallback: findChildIndexCallbackRaw == null ? null : (($flutter_11.Key p0) { return D4.callInterpreterCallback(visitor!, findChildIndexCallbackRaw, [p0]) as int?; }) as int? Function($flutter_11.Key));
+          return $flutter_256.TreeSliver(key: key, tree: tree, controller: controller, onNodeToggle: onNodeToggleRaw == null ? null : ($flutter_256.TreeSliverNode<Object?> p0) async { D4.callInterpreterCallback(visitor!, onNodeToggleRaw, [p0]); await Future<void>.value(); }, toggleAnimationStyle: toggleAnimationStyle, indentation: indentation, addAutomaticKeepAlives: addAutomaticKeepAlives, addRepaintBoundaries: addRepaintBoundaries, addSemanticIndexes: addSemanticIndexes, semanticIndexOffset: semanticIndexOffset, findChildIndexCallback: findChildIndexCallbackRaw == null ? null : (($flutter_11.Key p0) { return D4.callInterpreterCallback(visitor!, findChildIndexCallbackRaw, [p0]) as int?; }) as int? Function($flutter_11.Key));
         }
         if (named.containsKey('treeNodeBuilder') && !named.containsKey('treeRowExtentBuilder') && !named.containsKey('semanticIndexCallback')) {
           final treeNodeBuilderRaw = named['treeNodeBuilder'];
           final treeNodeBuilder = (($flutter_165.BuildContext p0, $flutter_256.TreeSliverNode<Object?> p1, $flutter_3.AnimationStyle p2) { return D4.extractBridgedArg<$flutter_165.Widget>(D4.callInterpreterCallback(visitor!, treeNodeBuilderRaw, [p0, p1, p2]), 'callback', visitor) as $flutter_165.Widget; }) as $flutter_165.Widget Function($flutter_165.BuildContext, $flutter_256.TreeSliverNode<Object?>, $flutter_3.AnimationStyle);
-          return $flutter_256.TreeSliver(key: key, tree: tree, controller: controller, onNodeToggle: onNodeToggleRaw == null ? null : ($flutter_256.TreeSliverNode<Object?> p0) async { D4.callInterpreterCallback(visitor!, onNodeToggleRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, toggleAnimationStyle: toggleAnimationStyle, indentation: indentation, addAutomaticKeepAlives: addAutomaticKeepAlives, addRepaintBoundaries: addRepaintBoundaries, addSemanticIndexes: addSemanticIndexes, semanticIndexOffset: semanticIndexOffset, findChildIndexCallback: findChildIndexCallbackRaw == null ? null : (($flutter_11.Key p0) { return D4.callInterpreterCallback(visitor!, findChildIndexCallbackRaw, [p0]) as int?; }) as int? Function($flutter_11.Key), treeNodeBuilder: treeNodeBuilder);
+          return $flutter_256.TreeSliver(key: key, tree: tree, controller: controller, onNodeToggle: onNodeToggleRaw == null ? null : ($flutter_256.TreeSliverNode<Object?> p0) async { D4.callInterpreterCallback(visitor!, onNodeToggleRaw, [p0]); await Future<void>.value(); }, toggleAnimationStyle: toggleAnimationStyle, indentation: indentation, addAutomaticKeepAlives: addAutomaticKeepAlives, addRepaintBoundaries: addRepaintBoundaries, addSemanticIndexes: addSemanticIndexes, semanticIndexOffset: semanticIndexOffset, findChildIndexCallback: findChildIndexCallbackRaw == null ? null : (($flutter_11.Key p0) { return D4.callInterpreterCallback(visitor!, findChildIndexCallbackRaw, [p0]) as int?; }) as int? Function($flutter_11.Key), treeNodeBuilder: treeNodeBuilder);
         }
         if (!named.containsKey('treeNodeBuilder') && named.containsKey('treeRowExtentBuilder') && !named.containsKey('semanticIndexCallback')) {
           final treeRowExtentBuilderRaw = named['treeRowExtentBuilder'];
           final treeRowExtentBuilder = (($flutter_256.TreeSliverNode<Object?> p0, $flutter_76.SliverLayoutDimensions p1) { return D4.callInterpreterCallback(visitor!, treeRowExtentBuilderRaw, [p0, p1]) as double; }) as double Function($flutter_256.TreeSliverNode<Object?>, $flutter_76.SliverLayoutDimensions);
-          return $flutter_256.TreeSliver(key: key, tree: tree, controller: controller, onNodeToggle: onNodeToggleRaw == null ? null : ($flutter_256.TreeSliverNode<Object?> p0) async { D4.callInterpreterCallback(visitor!, onNodeToggleRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, toggleAnimationStyle: toggleAnimationStyle, indentation: indentation, addAutomaticKeepAlives: addAutomaticKeepAlives, addRepaintBoundaries: addRepaintBoundaries, addSemanticIndexes: addSemanticIndexes, semanticIndexOffset: semanticIndexOffset, findChildIndexCallback: findChildIndexCallbackRaw == null ? null : (($flutter_11.Key p0) { return D4.callInterpreterCallback(visitor!, findChildIndexCallbackRaw, [p0]) as int?; }) as int? Function($flutter_11.Key), treeRowExtentBuilder: treeRowExtentBuilder);
+          return $flutter_256.TreeSliver(key: key, tree: tree, controller: controller, onNodeToggle: onNodeToggleRaw == null ? null : ($flutter_256.TreeSliverNode<Object?> p0) async { D4.callInterpreterCallback(visitor!, onNodeToggleRaw, [p0]); await Future<void>.value(); }, toggleAnimationStyle: toggleAnimationStyle, indentation: indentation, addAutomaticKeepAlives: addAutomaticKeepAlives, addRepaintBoundaries: addRepaintBoundaries, addSemanticIndexes: addSemanticIndexes, semanticIndexOffset: semanticIndexOffset, findChildIndexCallback: findChildIndexCallbackRaw == null ? null : (($flutter_11.Key p0) { return D4.callInterpreterCallback(visitor!, findChildIndexCallbackRaw, [p0]) as int?; }) as int? Function($flutter_11.Key), treeRowExtentBuilder: treeRowExtentBuilder);
         }
         if (named.containsKey('treeNodeBuilder') && named.containsKey('treeRowExtentBuilder') && !named.containsKey('semanticIndexCallback')) {
           final treeNodeBuilderRaw = named['treeNodeBuilder'];
           final treeNodeBuilder = (($flutter_165.BuildContext p0, $flutter_256.TreeSliverNode<Object?> p1, $flutter_3.AnimationStyle p2) { return D4.extractBridgedArg<$flutter_165.Widget>(D4.callInterpreterCallback(visitor!, treeNodeBuilderRaw, [p0, p1, p2]), 'callback', visitor) as $flutter_165.Widget; }) as $flutter_165.Widget Function($flutter_165.BuildContext, $flutter_256.TreeSliverNode<Object?>, $flutter_3.AnimationStyle);
           final treeRowExtentBuilderRaw = named['treeRowExtentBuilder'];
           final treeRowExtentBuilder = (($flutter_256.TreeSliverNode<Object?> p0, $flutter_76.SliverLayoutDimensions p1) { return D4.callInterpreterCallback(visitor!, treeRowExtentBuilderRaw, [p0, p1]) as double; }) as double Function($flutter_256.TreeSliverNode<Object?>, $flutter_76.SliverLayoutDimensions);
-          return $flutter_256.TreeSliver(key: key, tree: tree, controller: controller, onNodeToggle: onNodeToggleRaw == null ? null : ($flutter_256.TreeSliverNode<Object?> p0) async { D4.callInterpreterCallback(visitor!, onNodeToggleRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, toggleAnimationStyle: toggleAnimationStyle, indentation: indentation, addAutomaticKeepAlives: addAutomaticKeepAlives, addRepaintBoundaries: addRepaintBoundaries, addSemanticIndexes: addSemanticIndexes, semanticIndexOffset: semanticIndexOffset, findChildIndexCallback: findChildIndexCallbackRaw == null ? null : (($flutter_11.Key p0) { return D4.callInterpreterCallback(visitor!, findChildIndexCallbackRaw, [p0]) as int?; }) as int? Function($flutter_11.Key), treeNodeBuilder: treeNodeBuilder, treeRowExtentBuilder: treeRowExtentBuilder);
+          return $flutter_256.TreeSliver(key: key, tree: tree, controller: controller, onNodeToggle: onNodeToggleRaw == null ? null : ($flutter_256.TreeSliverNode<Object?> p0) async { D4.callInterpreterCallback(visitor!, onNodeToggleRaw, [p0]); await Future<void>.value(); }, toggleAnimationStyle: toggleAnimationStyle, indentation: indentation, addAutomaticKeepAlives: addAutomaticKeepAlives, addRepaintBoundaries: addRepaintBoundaries, addSemanticIndexes: addSemanticIndexes, semanticIndexOffset: semanticIndexOffset, findChildIndexCallback: findChildIndexCallbackRaw == null ? null : (($flutter_11.Key p0) { return D4.callInterpreterCallback(visitor!, findChildIndexCallbackRaw, [p0]) as int?; }) as int? Function($flutter_11.Key), treeNodeBuilder: treeNodeBuilder, treeRowExtentBuilder: treeRowExtentBuilder);
         }
         if (!named.containsKey('treeNodeBuilder') && !named.containsKey('treeRowExtentBuilder') && named.containsKey('semanticIndexCallback')) {
           final semanticIndexCallbackRaw = named['semanticIndexCallback'];
           final semanticIndexCallback = (($flutter_165.Widget p0, int p1) { return D4.callInterpreterCallback(visitor!, semanticIndexCallbackRaw, [p0, p1]) as int?; }) as int? Function($flutter_165.Widget, int);
-          return $flutter_256.TreeSliver(key: key, tree: tree, controller: controller, onNodeToggle: onNodeToggleRaw == null ? null : ($flutter_256.TreeSliverNode<Object?> p0) async { D4.callInterpreterCallback(visitor!, onNodeToggleRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, toggleAnimationStyle: toggleAnimationStyle, indentation: indentation, addAutomaticKeepAlives: addAutomaticKeepAlives, addRepaintBoundaries: addRepaintBoundaries, addSemanticIndexes: addSemanticIndexes, semanticIndexOffset: semanticIndexOffset, findChildIndexCallback: findChildIndexCallbackRaw == null ? null : (($flutter_11.Key p0) { return D4.callInterpreterCallback(visitor!, findChildIndexCallbackRaw, [p0]) as int?; }) as int? Function($flutter_11.Key), semanticIndexCallback: semanticIndexCallback);
+          return $flutter_256.TreeSliver(key: key, tree: tree, controller: controller, onNodeToggle: onNodeToggleRaw == null ? null : ($flutter_256.TreeSliverNode<Object?> p0) async { D4.callInterpreterCallback(visitor!, onNodeToggleRaw, [p0]); await Future<void>.value(); }, toggleAnimationStyle: toggleAnimationStyle, indentation: indentation, addAutomaticKeepAlives: addAutomaticKeepAlives, addRepaintBoundaries: addRepaintBoundaries, addSemanticIndexes: addSemanticIndexes, semanticIndexOffset: semanticIndexOffset, findChildIndexCallback: findChildIndexCallbackRaw == null ? null : (($flutter_11.Key p0) { return D4.callInterpreterCallback(visitor!, findChildIndexCallbackRaw, [p0]) as int?; }) as int? Function($flutter_11.Key), semanticIndexCallback: semanticIndexCallback);
         }
         if (named.containsKey('treeNodeBuilder') && !named.containsKey('treeRowExtentBuilder') && named.containsKey('semanticIndexCallback')) {
           final treeNodeBuilderRaw = named['treeNodeBuilder'];
           final treeNodeBuilder = (($flutter_165.BuildContext p0, $flutter_256.TreeSliverNode<Object?> p1, $flutter_3.AnimationStyle p2) { return D4.extractBridgedArg<$flutter_165.Widget>(D4.callInterpreterCallback(visitor!, treeNodeBuilderRaw, [p0, p1, p2]), 'callback', visitor) as $flutter_165.Widget; }) as $flutter_165.Widget Function($flutter_165.BuildContext, $flutter_256.TreeSliverNode<Object?>, $flutter_3.AnimationStyle);
           final semanticIndexCallbackRaw = named['semanticIndexCallback'];
           final semanticIndexCallback = (($flutter_165.Widget p0, int p1) { return D4.callInterpreterCallback(visitor!, semanticIndexCallbackRaw, [p0, p1]) as int?; }) as int? Function($flutter_165.Widget, int);
-          return $flutter_256.TreeSliver(key: key, tree: tree, controller: controller, onNodeToggle: onNodeToggleRaw == null ? null : ($flutter_256.TreeSliverNode<Object?> p0) async { D4.callInterpreterCallback(visitor!, onNodeToggleRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, toggleAnimationStyle: toggleAnimationStyle, indentation: indentation, addAutomaticKeepAlives: addAutomaticKeepAlives, addRepaintBoundaries: addRepaintBoundaries, addSemanticIndexes: addSemanticIndexes, semanticIndexOffset: semanticIndexOffset, findChildIndexCallback: findChildIndexCallbackRaw == null ? null : (($flutter_11.Key p0) { return D4.callInterpreterCallback(visitor!, findChildIndexCallbackRaw, [p0]) as int?; }) as int? Function($flutter_11.Key), treeNodeBuilder: treeNodeBuilder, semanticIndexCallback: semanticIndexCallback);
+          return $flutter_256.TreeSliver(key: key, tree: tree, controller: controller, onNodeToggle: onNodeToggleRaw == null ? null : ($flutter_256.TreeSliverNode<Object?> p0) async { D4.callInterpreterCallback(visitor!, onNodeToggleRaw, [p0]); await Future<void>.value(); }, toggleAnimationStyle: toggleAnimationStyle, indentation: indentation, addAutomaticKeepAlives: addAutomaticKeepAlives, addRepaintBoundaries: addRepaintBoundaries, addSemanticIndexes: addSemanticIndexes, semanticIndexOffset: semanticIndexOffset, findChildIndexCallback: findChildIndexCallbackRaw == null ? null : (($flutter_11.Key p0) { return D4.callInterpreterCallback(visitor!, findChildIndexCallbackRaw, [p0]) as int?; }) as int? Function($flutter_11.Key), treeNodeBuilder: treeNodeBuilder, semanticIndexCallback: semanticIndexCallback);
         }
         if (!named.containsKey('treeNodeBuilder') && named.containsKey('treeRowExtentBuilder') && named.containsKey('semanticIndexCallback')) {
           final treeRowExtentBuilderRaw = named['treeRowExtentBuilder'];
           final treeRowExtentBuilder = (($flutter_256.TreeSliverNode<Object?> p0, $flutter_76.SliverLayoutDimensions p1) { return D4.callInterpreterCallback(visitor!, treeRowExtentBuilderRaw, [p0, p1]) as double; }) as double Function($flutter_256.TreeSliverNode<Object?>, $flutter_76.SliverLayoutDimensions);
           final semanticIndexCallbackRaw = named['semanticIndexCallback'];
           final semanticIndexCallback = (($flutter_165.Widget p0, int p1) { return D4.callInterpreterCallback(visitor!, semanticIndexCallbackRaw, [p0, p1]) as int?; }) as int? Function($flutter_165.Widget, int);
-          return $flutter_256.TreeSliver(key: key, tree: tree, controller: controller, onNodeToggle: onNodeToggleRaw == null ? null : ($flutter_256.TreeSliverNode<Object?> p0) async { D4.callInterpreterCallback(visitor!, onNodeToggleRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, toggleAnimationStyle: toggleAnimationStyle, indentation: indentation, addAutomaticKeepAlives: addAutomaticKeepAlives, addRepaintBoundaries: addRepaintBoundaries, addSemanticIndexes: addSemanticIndexes, semanticIndexOffset: semanticIndexOffset, findChildIndexCallback: findChildIndexCallbackRaw == null ? null : (($flutter_11.Key p0) { return D4.callInterpreterCallback(visitor!, findChildIndexCallbackRaw, [p0]) as int?; }) as int? Function($flutter_11.Key), treeRowExtentBuilder: treeRowExtentBuilder, semanticIndexCallback: semanticIndexCallback);
+          return $flutter_256.TreeSliver(key: key, tree: tree, controller: controller, onNodeToggle: onNodeToggleRaw == null ? null : ($flutter_256.TreeSliverNode<Object?> p0) async { D4.callInterpreterCallback(visitor!, onNodeToggleRaw, [p0]); await Future<void>.value(); }, toggleAnimationStyle: toggleAnimationStyle, indentation: indentation, addAutomaticKeepAlives: addAutomaticKeepAlives, addRepaintBoundaries: addRepaintBoundaries, addSemanticIndexes: addSemanticIndexes, semanticIndexOffset: semanticIndexOffset, findChildIndexCallback: findChildIndexCallbackRaw == null ? null : (($flutter_11.Key p0) { return D4.callInterpreterCallback(visitor!, findChildIndexCallbackRaw, [p0]) as int?; }) as int? Function($flutter_11.Key), treeRowExtentBuilder: treeRowExtentBuilder, semanticIndexCallback: semanticIndexCallback);
         }
         if (named.containsKey('treeNodeBuilder') && named.containsKey('treeRowExtentBuilder') && named.containsKey('semanticIndexCallback')) {
           final treeNodeBuilderRaw = named['treeNodeBuilder'];
@@ -89041,7 +89041,7 @@ BridgedClass _createTreeSliverBridge() {
           final treeRowExtentBuilder = (($flutter_256.TreeSliverNode<Object?> p0, $flutter_76.SliverLayoutDimensions p1) { return D4.callInterpreterCallback(visitor!, treeRowExtentBuilderRaw, [p0, p1]) as double; }) as double Function($flutter_256.TreeSliverNode<Object?>, $flutter_76.SliverLayoutDimensions);
           final semanticIndexCallbackRaw = named['semanticIndexCallback'];
           final semanticIndexCallback = (($flutter_165.Widget p0, int p1) { return D4.callInterpreterCallback(visitor!, semanticIndexCallbackRaw, [p0, p1]) as int?; }) as int? Function($flutter_165.Widget, int);
-          return $flutter_256.TreeSliver(key: key, tree: tree, controller: controller, onNodeToggle: onNodeToggleRaw == null ? null : ($flutter_256.TreeSliverNode<Object?> p0) async { D4.callInterpreterCallback(visitor!, onNodeToggleRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, toggleAnimationStyle: toggleAnimationStyle, indentation: indentation, addAutomaticKeepAlives: addAutomaticKeepAlives, addRepaintBoundaries: addRepaintBoundaries, addSemanticIndexes: addSemanticIndexes, semanticIndexOffset: semanticIndexOffset, findChildIndexCallback: findChildIndexCallbackRaw == null ? null : (($flutter_11.Key p0) { return D4.callInterpreterCallback(visitor!, findChildIndexCallbackRaw, [p0]) as int?; }) as int? Function($flutter_11.Key), treeNodeBuilder: treeNodeBuilder, treeRowExtentBuilder: treeRowExtentBuilder, semanticIndexCallback: semanticIndexCallback);
+          return $flutter_256.TreeSliver(key: key, tree: tree, controller: controller, onNodeToggle: onNodeToggleRaw == null ? null : ($flutter_256.TreeSliverNode<Object?> p0) async { D4.callInterpreterCallback(visitor!, onNodeToggleRaw, [p0]); await Future<void>.value(); }, toggleAnimationStyle: toggleAnimationStyle, indentation: indentation, addAutomaticKeepAlives: addAutomaticKeepAlives, addRepaintBoundaries: addRepaintBoundaries, addSemanticIndexes: addSemanticIndexes, semanticIndexOffset: semanticIndexOffset, findChildIndexCallback: findChildIndexCallbackRaw == null ? null : (($flutter_11.Key p0) { return D4.callInterpreterCallback(visitor!, findChildIndexCallbackRaw, [p0]) as int?; }) as int? Function($flutter_11.Key), treeNodeBuilder: treeNodeBuilder, treeRowExtentBuilder: treeRowExtentBuilder, semanticIndexCallback: semanticIndexCallback);
         }
         throw StateError('Unreachable: all named parameter combinations should be covered');
       },
@@ -89454,7 +89454,7 @@ BridgedClass _createSlottedRenderObjectElementBridge() {
           throw ArgumentError('visitChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_165.Element p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.visitChildren(($flutter_165.Element p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
         return null;
       },
       'debugVisitOnstageChildren': (visitor, target, positional, named, typeArgs) {
@@ -89464,7 +89464,7 @@ BridgedClass _createSlottedRenderObjectElementBridge() {
           throw ArgumentError('debugVisitOnstageChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.debugVisitOnstageChildren(($flutter_165.Element p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.debugVisitOnstageChildren(($flutter_165.Element p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
         return null;
       },
       'visitChildElements': (visitor, target, positional, named, typeArgs) {
@@ -89474,7 +89474,7 @@ BridgedClass _createSlottedRenderObjectElementBridge() {
           throw ArgumentError('visitChildElements: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildElements(($flutter_165.Element p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.visitChildElements(($flutter_165.Element p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
         return null;
       },
       'updateChild': (visitor, target, positional, named, typeArgs) {
@@ -89926,7 +89926,7 @@ BridgedClass _createSlottedContainerRenderObjectMixinBridge() {
           throw ArgumentError('visitChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_67.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.visitChildren(($flutter_67.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
         return null;
       },
       'debugDescribeChildren': (visitor, target, positional, named, typeArgs) {
@@ -90026,7 +90026,7 @@ BridgedClass _createSlottedContainerRenderObjectMixinBridge() {
           throw ArgumentError('invokeLayoutCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        t.invokeLayoutCallback<$aux_flutter.Constraints>(($aux_flutter.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.invokeLayoutCallback<$aux_flutter.Constraints>(($aux_flutter.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
         return null;
       },
       'debugRegisterRepaintBoundaryPaint': (visitor, target, positional, named, typeArgs) {
@@ -90154,7 +90154,7 @@ BridgedClass _createSlottedContainerRenderObjectMixinBridge() {
           throw ArgumentError('visitChildrenForSemantics: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_67.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.visitChildrenForSemantics(($flutter_67.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
         return null;
       },
       'assembleSemanticsNode': (visitor, target, positional, named, typeArgs) {
@@ -90367,7 +90367,7 @@ BridgedClass _createSnapshotControllerBridge() {
           throw ArgumentError('addListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
         return null;
       },
       'removeListener': (visitor, target, positional, named, typeArgs) {
@@ -90377,7 +90377,7 @@ BridgedClass _createSnapshotControllerBridge() {
           throw ArgumentError('removeListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
         return null;
       },
       'dispose': (visitor, target, positional, named, typeArgs) {
@@ -90588,7 +90588,7 @@ BridgedClass _createSnapshotPainterBridge() {
           throw ArgumentError('paint: Missing required argument "painter" at position 3');
         }
         final painterRaw = positional[3];
-        t.paint(context, offset, size, ($flutter_67.PaintingContext p0, Offset p1) async { D4.callInterpreterCallback(visitor!, painterRaw, [p0, p1]); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.paint(context, offset, size, ($flutter_67.PaintingContext p0, Offset p1) async { D4.callInterpreterCallback(visitor!, painterRaw, [p0, p1]); await Future<void>.value(); });
         return null;
       },
       'shouldRepaint': (visitor, target, positional, named, typeArgs) {
@@ -90604,7 +90604,7 @@ BridgedClass _createSnapshotPainterBridge() {
           throw ArgumentError('addListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
         return null;
       },
       'removeListener': (visitor, target, positional, named, typeArgs) {
@@ -90614,7 +90614,7 @@ BridgedClass _createSnapshotPainterBridge() {
           throw ArgumentError('removeListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
         return null;
       },
       'dispose': (visitor, target, positional, named, typeArgs) {
@@ -91667,7 +91667,7 @@ BridgedClass _createIOSSystemContextMenuItemCustomBridge() {
           throw ArgumentError('IOSSystemContextMenuItemCustom: Missing required named argument "onPressed"');
         }
         final onPressedRaw = named['onPressed'];
-        return $flutter_264.IOSSystemContextMenuItemCustom(title: title, onPressed: () async { D4.callInterpreterCallback(visitor!, onPressedRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        return $flutter_264.IOSSystemContextMenuItemCustom(title: title, onPressed: () async { D4.callInterpreterCallback(visitor!, onPressedRaw, []); await Future<void>.value(); });
       },
     },
     getters: {
@@ -92519,7 +92519,7 @@ BridgedClass _createRenderTapRegionSurfaceBridge() {
           throw ArgumentError('visitChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_67.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.visitChildren(($flutter_67.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
         return null;
       },
       'markParentNeedsLayout': (visitor, target, positional, named, typeArgs) {
@@ -92552,7 +92552,7 @@ BridgedClass _createRenderTapRegionSurfaceBridge() {
           throw ArgumentError('invokeLayoutCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        t.invokeLayoutCallback<$aux_flutter.Constraints>(($aux_flutter.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.invokeLayoutCallback<$aux_flutter.Constraints>(($aux_flutter.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
         return null;
       },
       'debugRegisterRepaintBoundaryPaint': (visitor, target, positional, named, typeArgs) {
@@ -92664,7 +92664,7 @@ BridgedClass _createRenderTapRegionSurfaceBridge() {
           throw ArgumentError('visitChildrenForSemantics: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_67.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.visitChildrenForSemantics(($flutter_67.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
         return null;
       },
       'assembleSemanticsNode': (visitor, target, positional, named, typeArgs) {
@@ -92938,7 +92938,7 @@ BridgedClass _createTapRegionBridge() {
         final groupId = D4.getOptionalNamedArg<Object?>(named, 'groupId');
         final consumeOutsideTaps = D4.getNamedArgWithDefault<bool>(named, 'consumeOutsideTaps', false);
         final debugLabel = D4.getOptionalNamedArg<String?>(named, 'debugLabel');
-        return $flutter_266.TapRegion(key: key, child: child, enabled: enabled, behavior: behavior, onTapOutside: onTapOutsideRaw == null ? null : ($flutter_17.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onTapOutsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTapInside: onTapInsideRaw == null ? null : ($flutter_17.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onTapInsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTapUpOutside: onTapUpOutsideRaw == null ? null : ($flutter_17.PointerUpEvent p0) async { D4.callInterpreterCallback(visitor!, onTapUpOutsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTapUpInside: onTapUpInsideRaw == null ? null : ($flutter_17.PointerUpEvent p0) async { D4.callInterpreterCallback(visitor!, onTapUpInsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, groupId: groupId, consumeOutsideTaps: consumeOutsideTaps, debugLabel: debugLabel);
+        return $flutter_266.TapRegion(key: key, child: child, enabled: enabled, behavior: behavior, onTapOutside: onTapOutsideRaw == null ? null : ($flutter_17.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onTapOutsideRaw, [p0]); await Future<void>.value(); }, onTapInside: onTapInsideRaw == null ? null : ($flutter_17.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onTapInsideRaw, [p0]); await Future<void>.value(); }, onTapUpOutside: onTapUpOutsideRaw == null ? null : ($flutter_17.PointerUpEvent p0) async { D4.callInterpreterCallback(visitor!, onTapUpOutsideRaw, [p0]); await Future<void>.value(); }, onTapUpInside: onTapUpInsideRaw == null ? null : ($flutter_17.PointerUpEvent p0) async { D4.callInterpreterCallback(visitor!, onTapUpInsideRaw, [p0]); await Future<void>.value(); }, groupId: groupId, consumeOutsideTaps: consumeOutsideTaps, debugLabel: debugLabel);
       },
     },
     getters: {
@@ -93084,7 +93084,7 @@ BridgedClass _createRenderTapRegionBridge() {
         final behavior = D4.getNamedArgWithDefault<$flutter_71.HitTestBehavior>(named, 'behavior', $flutter_71.HitTestBehavior.deferToChild);
         final groupId = D4.getOptionalNamedArg<Object?>(named, 'groupId');
         final debugLabel = D4.getOptionalNamedArg<String?>(named, 'debugLabel');
-        return $flutter_266.RenderTapRegion(registry: registry, enabled: enabled, consumeOutsideTaps: consumeOutsideTaps, onTapOutside: onTapOutsideRaw == null ? null : ($flutter_17.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onTapOutsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTapInside: onTapInsideRaw == null ? null : ($flutter_17.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onTapInsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTapUpOutside: onTapUpOutsideRaw == null ? null : ($flutter_17.PointerUpEvent p0) async { D4.callInterpreterCallback(visitor!, onTapUpOutsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTapUpInside: onTapUpInsideRaw == null ? null : ($flutter_17.PointerUpEvent p0) async { D4.callInterpreterCallback(visitor!, onTapUpInsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, behavior: behavior, groupId: groupId, debugLabel: debugLabel);
+        return $flutter_266.RenderTapRegion(registry: registry, enabled: enabled, consumeOutsideTaps: consumeOutsideTaps, onTapOutside: onTapOutsideRaw == null ? null : ($flutter_17.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onTapOutsideRaw, [p0]); await Future<void>.value(); }, onTapInside: onTapInsideRaw == null ? null : ($flutter_17.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onTapInsideRaw, [p0]); await Future<void>.value(); }, onTapUpOutside: onTapUpOutsideRaw == null ? null : ($flutter_17.PointerUpEvent p0) async { D4.callInterpreterCallback(visitor!, onTapUpOutsideRaw, [p0]); await Future<void>.value(); }, onTapUpInside: onTapUpInsideRaw == null ? null : ($flutter_17.PointerUpEvent p0) async { D4.callInterpreterCallback(visitor!, onTapUpInsideRaw, [p0]); await Future<void>.value(); }, behavior: behavior, groupId: groupId, debugLabel: debugLabel);
       },
     },
     getters: {
@@ -93132,19 +93132,19 @@ BridgedClass _createRenderTapRegionBridge() {
     setters: {
       'onTapOutside': (visitor, target, value) {
         final onTapOutsideRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onTapOutside');
-        D4.validateTarget<$flutter_266.RenderTapRegion>(target, 'RenderTapRegion').onTapOutside = onTapOutsideRaw == null ? null : ($flutter_17.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onTapOutsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); };
+        D4.validateTarget<$flutter_266.RenderTapRegion>(target, 'RenderTapRegion').onTapOutside = onTapOutsideRaw == null ? null : ($flutter_17.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onTapOutsideRaw, [p0]); await Future<void>.value(); };
       },
       'onTapInside': (visitor, target, value) {
         final onTapInsideRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onTapInside');
-        D4.validateTarget<$flutter_266.RenderTapRegion>(target, 'RenderTapRegion').onTapInside = onTapInsideRaw == null ? null : ($flutter_17.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onTapInsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); };
+        D4.validateTarget<$flutter_266.RenderTapRegion>(target, 'RenderTapRegion').onTapInside = onTapInsideRaw == null ? null : ($flutter_17.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onTapInsideRaw, [p0]); await Future<void>.value(); };
       },
       'onTapUpOutside': (visitor, target, value) {
         final onTapUpOutsideRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onTapUpOutside');
-        D4.validateTarget<$flutter_266.RenderTapRegion>(target, 'RenderTapRegion').onTapUpOutside = onTapUpOutsideRaw == null ? null : ($flutter_17.PointerUpEvent p0) async { D4.callInterpreterCallback(visitor!, onTapUpOutsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); };
+        D4.validateTarget<$flutter_266.RenderTapRegion>(target, 'RenderTapRegion').onTapUpOutside = onTapUpOutsideRaw == null ? null : ($flutter_17.PointerUpEvent p0) async { D4.callInterpreterCallback(visitor!, onTapUpOutsideRaw, [p0]); await Future<void>.value(); };
       },
       'onTapUpInside': (visitor, target, value) {
         final onTapUpInsideRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onTapUpInside');
-        D4.validateTarget<$flutter_266.RenderTapRegion>(target, 'RenderTapRegion').onTapUpInside = onTapUpInsideRaw == null ? null : ($flutter_17.PointerUpEvent p0) async { D4.callInterpreterCallback(visitor!, onTapUpInsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); };
+        D4.validateTarget<$flutter_266.RenderTapRegion>(target, 'RenderTapRegion').onTapUpInside = onTapUpInsideRaw == null ? null : ($flutter_17.PointerUpEvent p0) async { D4.callInterpreterCallback(visitor!, onTapUpInsideRaw, [p0]); await Future<void>.value(); };
       },
       'debugLabel': (visitor, target, value) => 
         D4.validateTarget<$flutter_266.RenderTapRegion>(target, 'RenderTapRegion').debugLabel = D4.extractBridgedArgOrNull<String>(value, 'debugLabel'),
@@ -93417,7 +93417,7 @@ BridgedClass _createRenderTapRegionBridge() {
           throw ArgumentError('visitChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_67.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.visitChildren(($flutter_67.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
         return null;
       },
       'attach': (visitor, target, positional, named, typeArgs) {
@@ -93454,7 +93454,7 @@ BridgedClass _createRenderTapRegionBridge() {
           throw ArgumentError('invokeLayoutCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        t.invokeLayoutCallback<$aux_flutter.Constraints>(($aux_flutter.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.invokeLayoutCallback<$aux_flutter.Constraints>(($aux_flutter.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
         return null;
       },
       'debugRegisterRepaintBoundaryPaint': (visitor, target, positional, named, typeArgs) {
@@ -93566,7 +93566,7 @@ BridgedClass _createRenderTapRegionBridge() {
           throw ArgumentError('visitChildrenForSemantics: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_67.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.visitChildrenForSemantics(($flutter_67.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
         return null;
       },
       'assembleSemanticsNode': (visitor, target, positional, named, typeArgs) {
@@ -93855,11 +93855,11 @@ BridgedClass _createTextFieldTapRegionBridge() {
         final consumeOutsideTaps = D4.getNamedArgWithDefault<bool>(named, 'consumeOutsideTaps', false);
         final debugLabel = D4.getOptionalNamedArg<String?>(named, 'debugLabel');
         if (!named.containsKey('groupId')) {
-          return $flutter_266.TextFieldTapRegion(key: key, child: child, enabled: enabled, onTapOutside: onTapOutsideRaw == null ? null : ($flutter_17.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onTapOutsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTapInside: onTapInsideRaw == null ? null : ($flutter_17.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onTapInsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTapUpOutside: onTapUpOutsideRaw == null ? null : ($flutter_17.PointerUpEvent p0) async { D4.callInterpreterCallback(visitor!, onTapUpOutsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTapUpInside: onTapUpInsideRaw == null ? null : ($flutter_17.PointerUpEvent p0) async { D4.callInterpreterCallback(visitor!, onTapUpInsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, consumeOutsideTaps: consumeOutsideTaps, debugLabel: debugLabel);
+          return $flutter_266.TextFieldTapRegion(key: key, child: child, enabled: enabled, onTapOutside: onTapOutsideRaw == null ? null : ($flutter_17.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onTapOutsideRaw, [p0]); await Future<void>.value(); }, onTapInside: onTapInsideRaw == null ? null : ($flutter_17.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onTapInsideRaw, [p0]); await Future<void>.value(); }, onTapUpOutside: onTapUpOutsideRaw == null ? null : ($flutter_17.PointerUpEvent p0) async { D4.callInterpreterCallback(visitor!, onTapUpOutsideRaw, [p0]); await Future<void>.value(); }, onTapUpInside: onTapUpInsideRaw == null ? null : ($flutter_17.PointerUpEvent p0) async { D4.callInterpreterCallback(visitor!, onTapUpInsideRaw, [p0]); await Future<void>.value(); }, consumeOutsideTaps: consumeOutsideTaps, debugLabel: debugLabel);
         }
         if (named.containsKey('groupId')) {
           final groupId = D4.getRequiredNamedArg<Object?>(named, 'groupId', 'TextFieldTapRegion');
-          return $flutter_266.TextFieldTapRegion(key: key, child: child, enabled: enabled, onTapOutside: onTapOutsideRaw == null ? null : ($flutter_17.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onTapOutsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTapInside: onTapInsideRaw == null ? null : ($flutter_17.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onTapInsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTapUpOutside: onTapUpOutsideRaw == null ? null : ($flutter_17.PointerUpEvent p0) async { D4.callInterpreterCallback(visitor!, onTapUpOutsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTapUpInside: onTapUpInsideRaw == null ? null : ($flutter_17.PointerUpEvent p0) async { D4.callInterpreterCallback(visitor!, onTapUpInsideRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, consumeOutsideTaps: consumeOutsideTaps, debugLabel: debugLabel, groupId: groupId);
+          return $flutter_266.TextFieldTapRegion(key: key, child: child, enabled: enabled, onTapOutside: onTapOutsideRaw == null ? null : ($flutter_17.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onTapOutsideRaw, [p0]); await Future<void>.value(); }, onTapInside: onTapInsideRaw == null ? null : ($flutter_17.PointerDownEvent p0) async { D4.callInterpreterCallback(visitor!, onTapInsideRaw, [p0]); await Future<void>.value(); }, onTapUpOutside: onTapUpOutsideRaw == null ? null : ($flutter_17.PointerUpEvent p0) async { D4.callInterpreterCallback(visitor!, onTapUpOutsideRaw, [p0]); await Future<void>.value(); }, onTapUpInside: onTapUpInsideRaw == null ? null : ($flutter_17.PointerUpEvent p0) async { D4.callInterpreterCallback(visitor!, onTapUpInsideRaw, [p0]); await Future<void>.value(); }, consumeOutsideTaps: consumeOutsideTaps, debugLabel: debugLabel, groupId: groupId);
         }
         throw StateError('Unreachable: all named parameter combinations should be covered');
       },
@@ -96230,7 +96230,7 @@ BridgedClass _createTextSelectionControlsBridge() {
         final type = D4.getRequiredArg<$flutter_74.TextSelectionHandleType>(positional, 1, 'type', 'buildHandle');
         final textLineHeight = D4.getRequiredArg<double>(positional, 2, 'textLineHeight', 'buildHandle');
         final onTapRaw = positional.length > 3 ? positional[3] : null;
-        return t.buildHandle(context, type, textLineHeight, onTapRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onTapRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        return t.buildHandle(context, type, textLineHeight, onTapRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onTapRaw, []); await Future<void>.value(); });
       },
       'getHandleAnchor': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_269.TextSelectionControls>(target, 'TextSelectionControls');
@@ -96277,7 +96277,7 @@ BridgedClass _createEmptyTextSelectionControlsBridge() {
         final type = D4.getRequiredArg<$flutter_74.TextSelectionHandleType>(positional, 1, 'type', 'buildHandle');
         final textLineHeight = D4.getRequiredArg<double>(positional, 2, 'textLineHeight', 'buildHandle');
         final onTapRaw = positional.length > 3 ? positional[3] : null;
-        return t.buildHandle(context, type, textLineHeight, onTapRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onTapRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        return t.buildHandle(context, type, textLineHeight, onTapRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onTapRaw, []); await Future<void>.value(); });
       },
       'getHandleAnchor': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_269.EmptyTextSelectionControls>(target, 'EmptyTextSelectionControls');
@@ -96347,7 +96347,7 @@ BridgedClass _createTextSelectionOverlayBridge() {
         final clipboardStatus = D4.getOptionalNamedArg<$flutter_269.ClipboardStatusNotifier?>(named, 'clipboardStatus');
         final contextMenuBuilderRaw = named['contextMenuBuilder'];
         final magnifierConfiguration = D4.getRequiredNamedArg<$flutter_187.TextMagnifierConfiguration>(named, 'magnifierConfiguration', 'TextSelectionOverlay');
-        return $flutter_269.TextSelectionOverlay(value: value, context: context, debugRequiredFor: debugRequiredFor, toolbarLayerLink: toolbarLayerLink, startHandleLayerLink: startHandleLayerLink, endHandleLayerLink: endHandleLayerLink, renderObject: renderObject, selectionControls: selectionControls, handlesVisible: handlesVisible, selectionDelegate: selectionDelegate, dragStartBehavior: dragStartBehavior, onSelectionHandleTapped: onSelectionHandleTappedRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onSelectionHandleTappedRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, clipboardStatus: clipboardStatus, contextMenuBuilder: contextMenuBuilderRaw == null ? null : (($flutter_165.BuildContext p0) { return D4.extractBridgedArg<$flutter_165.Widget>(D4.callInterpreterCallback(visitor!, contextMenuBuilderRaw, [p0]), 'callback', visitor) as $flutter_165.Widget; }) as $flutter_165.Widget Function($flutter_165.BuildContext), magnifierConfiguration: magnifierConfiguration);
+        return $flutter_269.TextSelectionOverlay(value: value, context: context, debugRequiredFor: debugRequiredFor, toolbarLayerLink: toolbarLayerLink, startHandleLayerLink: startHandleLayerLink, endHandleLayerLink: endHandleLayerLink, renderObject: renderObject, selectionControls: selectionControls, handlesVisible: handlesVisible, selectionDelegate: selectionDelegate, dragStartBehavior: dragStartBehavior, onSelectionHandleTapped: onSelectionHandleTappedRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onSelectionHandleTappedRaw, []); await Future<void>.value(); }, clipboardStatus: clipboardStatus, contextMenuBuilder: contextMenuBuilderRaw == null ? null : (($flutter_165.BuildContext p0) { return D4.extractBridgedArg<$flutter_165.Widget>(D4.callInterpreterCallback(visitor!, contextMenuBuilderRaw, [p0]), 'callback', visitor) as $flutter_165.Widget; }) as $flutter_165.Widget Function($flutter_165.BuildContext), magnifierConfiguration: magnifierConfiguration);
       },
     },
     getters: {
@@ -96517,7 +96517,7 @@ BridgedClass _createSelectionOverlayBridge() {
         final dragStartBehavior = D4.getNamedArgWithDefault<$flutter_26.DragStartBehavior>(named, 'dragStartBehavior', $flutter_26.DragStartBehavior.start);
         final onSelectionHandleTappedRaw = named['onSelectionHandleTapped'];
         final magnifierConfiguration = D4.getNamedArgWithDefault<$flutter_187.TextMagnifierConfiguration>(named, 'magnifierConfiguration', $flutter_187.TextMagnifierConfiguration.disabled);
-        return $flutter_269.SelectionOverlay(context: context, debugRequiredFor: debugRequiredFor, startHandleType: startHandleType, lineHeightAtStart: lineHeightAtStart, startHandlesVisible: startHandlesVisible, onStartHandleDragStart: onStartHandleDragStartRaw == null ? null : ($flutter_16.DragStartDetails p0) async { D4.callInterpreterCallback(visitor!, onStartHandleDragStartRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onStartHandleDragUpdate: onStartHandleDragUpdateRaw == null ? null : ($flutter_16.DragUpdateDetails p0) async { D4.callInterpreterCallback(visitor!, onStartHandleDragUpdateRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onStartHandleDragEnd: onStartHandleDragEndRaw == null ? null : ($flutter_16.DragEndDetails p0) async { D4.callInterpreterCallback(visitor!, onStartHandleDragEndRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, endHandleType: endHandleType, lineHeightAtEnd: lineHeightAtEnd, endHandlesVisible: endHandlesVisible, onEndHandleDragStart: onEndHandleDragStartRaw == null ? null : ($flutter_16.DragStartDetails p0) async { D4.callInterpreterCallback(visitor!, onEndHandleDragStartRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onEndHandleDragUpdate: onEndHandleDragUpdateRaw == null ? null : ($flutter_16.DragUpdateDetails p0) async { D4.callInterpreterCallback(visitor!, onEndHandleDragUpdateRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onEndHandleDragEnd: onEndHandleDragEndRaw == null ? null : ($flutter_16.DragEndDetails p0) async { D4.callInterpreterCallback(visitor!, onEndHandleDragEndRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, toolbarVisible: toolbarVisible, selectionEndpoints: selectionEndpoints, selectionControls: selectionControls, selectionDelegate: selectionDelegate, clipboardStatus: clipboardStatus, startHandleLayerLink: startHandleLayerLink, endHandleLayerLink: endHandleLayerLink, toolbarLayerLink: toolbarLayerLink, dragStartBehavior: dragStartBehavior, onSelectionHandleTapped: onSelectionHandleTappedRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onSelectionHandleTappedRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, magnifierConfiguration: magnifierConfiguration);
+        return $flutter_269.SelectionOverlay(context: context, debugRequiredFor: debugRequiredFor, startHandleType: startHandleType, lineHeightAtStart: lineHeightAtStart, startHandlesVisible: startHandlesVisible, onStartHandleDragStart: onStartHandleDragStartRaw == null ? null : ($flutter_16.DragStartDetails p0) async { D4.callInterpreterCallback(visitor!, onStartHandleDragStartRaw, [p0]); await Future<void>.value(); }, onStartHandleDragUpdate: onStartHandleDragUpdateRaw == null ? null : ($flutter_16.DragUpdateDetails p0) async { D4.callInterpreterCallback(visitor!, onStartHandleDragUpdateRaw, [p0]); await Future<void>.value(); }, onStartHandleDragEnd: onStartHandleDragEndRaw == null ? null : ($flutter_16.DragEndDetails p0) async { D4.callInterpreterCallback(visitor!, onStartHandleDragEndRaw, [p0]); await Future<void>.value(); }, endHandleType: endHandleType, lineHeightAtEnd: lineHeightAtEnd, endHandlesVisible: endHandlesVisible, onEndHandleDragStart: onEndHandleDragStartRaw == null ? null : ($flutter_16.DragStartDetails p0) async { D4.callInterpreterCallback(visitor!, onEndHandleDragStartRaw, [p0]); await Future<void>.value(); }, onEndHandleDragUpdate: onEndHandleDragUpdateRaw == null ? null : ($flutter_16.DragUpdateDetails p0) async { D4.callInterpreterCallback(visitor!, onEndHandleDragUpdateRaw, [p0]); await Future<void>.value(); }, onEndHandleDragEnd: onEndHandleDragEndRaw == null ? null : ($flutter_16.DragEndDetails p0) async { D4.callInterpreterCallback(visitor!, onEndHandleDragEndRaw, [p0]); await Future<void>.value(); }, toolbarVisible: toolbarVisible, selectionEndpoints: selectionEndpoints, selectionControls: selectionControls, selectionDelegate: selectionDelegate, clipboardStatus: clipboardStatus, startHandleLayerLink: startHandleLayerLink, endHandleLayerLink: endHandleLayerLink, toolbarLayerLink: toolbarLayerLink, dragStartBehavior: dragStartBehavior, onSelectionHandleTapped: onSelectionHandleTappedRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onSelectionHandleTappedRaw, []); await Future<void>.value(); }, magnifierConfiguration: magnifierConfiguration);
       },
     },
     getters: {
@@ -96943,7 +96943,7 @@ BridgedClass _createTextSelectionGestureDetectorBridge() {
         final onUserTapAlwaysCalled = D4.getNamedArgWithDefault<bool>(named, 'onUserTapAlwaysCalled', false);
         final behavior = D4.getOptionalNamedArg<$flutter_71.HitTestBehavior?>(named, 'behavior');
         final child = D4.getRequiredNamedArg<$flutter_165.Widget>(named, 'child', 'TextSelectionGestureDetector');
-        return $flutter_269.TextSelectionGestureDetector(key: key, onTapTrackStart: onTapTrackStartRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onTapTrackStartRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onTapTrackReset: onTapTrackResetRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onTapTrackResetRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onTapDown: onTapDownRaw == null ? null : ($flutter_29.TapDragDownDetails p0) async { D4.callInterpreterCallback(visitor!, onTapDownRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onForcePressStart: onForcePressStartRaw == null ? null : ($flutter_18.ForcePressDetails p0) async { D4.callInterpreterCallback(visitor!, onForcePressStartRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onForcePressEnd: onForcePressEndRaw == null ? null : ($flutter_18.ForcePressDetails p0) async { D4.callInterpreterCallback(visitor!, onForcePressEndRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onSecondaryTap: onSecondaryTapRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onSecondaryTapRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onSecondaryTapDown: onSecondaryTapDownRaw == null ? null : ($flutter_28.TapDownDetails p0) async { D4.callInterpreterCallback(visitor!, onSecondaryTapDownRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onSingleTapUp: onSingleTapUpRaw == null ? null : ($flutter_29.TapDragUpDetails p0) async { D4.callInterpreterCallback(visitor!, onSingleTapUpRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onSingleTapCancel: onSingleTapCancelRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onSingleTapCancelRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onUserTap: onUserTapRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onUserTapRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onSingleLongTapStart: onSingleLongTapStartRaw == null ? null : ($flutter_21.LongPressStartDetails p0) async { D4.callInterpreterCallback(visitor!, onSingleLongTapStartRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onSingleLongTapMoveUpdate: onSingleLongTapMoveUpdateRaw == null ? null : ($flutter_21.LongPressMoveUpdateDetails p0) async { D4.callInterpreterCallback(visitor!, onSingleLongTapMoveUpdateRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onSingleLongTapEnd: onSingleLongTapEndRaw == null ? null : ($flutter_21.LongPressEndDetails p0) async { D4.callInterpreterCallback(visitor!, onSingleLongTapEndRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onSingleLongTapCancel: onSingleLongTapCancelRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onSingleLongTapCancelRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, onDoubleTapDown: onDoubleTapDownRaw == null ? null : ($flutter_29.TapDragDownDetails p0) async { D4.callInterpreterCallback(visitor!, onDoubleTapDownRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onTripleTapDown: onTripleTapDownRaw == null ? null : ($flutter_29.TapDragDownDetails p0) async { D4.callInterpreterCallback(visitor!, onTripleTapDownRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onDragSelectionStart: onDragSelectionStartRaw == null ? null : ($flutter_29.TapDragStartDetails p0) async { D4.callInterpreterCallback(visitor!, onDragSelectionStartRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onDragSelectionUpdate: onDragSelectionUpdateRaw == null ? null : ($flutter_29.TapDragUpdateDetails p0) async { D4.callInterpreterCallback(visitor!, onDragSelectionUpdateRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onDragSelectionEnd: onDragSelectionEndRaw == null ? null : ($flutter_29.TapDragEndDetails p0) async { D4.callInterpreterCallback(visitor!, onDragSelectionEndRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onUserTapAlwaysCalled: onUserTapAlwaysCalled, behavior: behavior, child: child);
+        return $flutter_269.TextSelectionGestureDetector(key: key, onTapTrackStart: onTapTrackStartRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onTapTrackStartRaw, []); await Future<void>.value(); }, onTapTrackReset: onTapTrackResetRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onTapTrackResetRaw, []); await Future<void>.value(); }, onTapDown: onTapDownRaw == null ? null : ($flutter_29.TapDragDownDetails p0) async { D4.callInterpreterCallback(visitor!, onTapDownRaw, [p0]); await Future<void>.value(); }, onForcePressStart: onForcePressStartRaw == null ? null : ($flutter_18.ForcePressDetails p0) async { D4.callInterpreterCallback(visitor!, onForcePressStartRaw, [p0]); await Future<void>.value(); }, onForcePressEnd: onForcePressEndRaw == null ? null : ($flutter_18.ForcePressDetails p0) async { D4.callInterpreterCallback(visitor!, onForcePressEndRaw, [p0]); await Future<void>.value(); }, onSecondaryTap: onSecondaryTapRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onSecondaryTapRaw, []); await Future<void>.value(); }, onSecondaryTapDown: onSecondaryTapDownRaw == null ? null : ($flutter_28.TapDownDetails p0) async { D4.callInterpreterCallback(visitor!, onSecondaryTapDownRaw, [p0]); await Future<void>.value(); }, onSingleTapUp: onSingleTapUpRaw == null ? null : ($flutter_29.TapDragUpDetails p0) async { D4.callInterpreterCallback(visitor!, onSingleTapUpRaw, [p0]); await Future<void>.value(); }, onSingleTapCancel: onSingleTapCancelRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onSingleTapCancelRaw, []); await Future<void>.value(); }, onUserTap: onUserTapRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onUserTapRaw, []); await Future<void>.value(); }, onSingleLongTapStart: onSingleLongTapStartRaw == null ? null : ($flutter_21.LongPressStartDetails p0) async { D4.callInterpreterCallback(visitor!, onSingleLongTapStartRaw, [p0]); await Future<void>.value(); }, onSingleLongTapMoveUpdate: onSingleLongTapMoveUpdateRaw == null ? null : ($flutter_21.LongPressMoveUpdateDetails p0) async { D4.callInterpreterCallback(visitor!, onSingleLongTapMoveUpdateRaw, [p0]); await Future<void>.value(); }, onSingleLongTapEnd: onSingleLongTapEndRaw == null ? null : ($flutter_21.LongPressEndDetails p0) async { D4.callInterpreterCallback(visitor!, onSingleLongTapEndRaw, [p0]); await Future<void>.value(); }, onSingleLongTapCancel: onSingleLongTapCancelRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onSingleLongTapCancelRaw, []); await Future<void>.value(); }, onDoubleTapDown: onDoubleTapDownRaw == null ? null : ($flutter_29.TapDragDownDetails p0) async { D4.callInterpreterCallback(visitor!, onDoubleTapDownRaw, [p0]); await Future<void>.value(); }, onTripleTapDown: onTripleTapDownRaw == null ? null : ($flutter_29.TapDragDownDetails p0) async { D4.callInterpreterCallback(visitor!, onTripleTapDownRaw, [p0]); await Future<void>.value(); }, onDragSelectionStart: onDragSelectionStartRaw == null ? null : ($flutter_29.TapDragStartDetails p0) async { D4.callInterpreterCallback(visitor!, onDragSelectionStartRaw, [p0]); await Future<void>.value(); }, onDragSelectionUpdate: onDragSelectionUpdateRaw == null ? null : ($flutter_29.TapDragUpdateDetails p0) async { D4.callInterpreterCallback(visitor!, onDragSelectionUpdateRaw, [p0]); await Future<void>.value(); }, onDragSelectionEnd: onDragSelectionEndRaw == null ? null : ($flutter_29.TapDragEndDetails p0) async { D4.callInterpreterCallback(visitor!, onDragSelectionEndRaw, [p0]); await Future<void>.value(); }, onUserTapAlwaysCalled: onUserTapAlwaysCalled, behavior: behavior, child: child);
       },
     },
     getters: {
@@ -97108,7 +97108,7 @@ BridgedClass _createClipboardStatusNotifierBridge() {
           throw ArgumentError('addListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
         return null;
       },
       'removeListener': (visitor, target, positional, named, typeArgs) {
@@ -97118,7 +97118,7 @@ BridgedClass _createClipboardStatusNotifierBridge() {
           throw ArgumentError('removeListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
         return null;
       },
       'didChangeAppLifecycleState': (visitor, target, positional, named, typeArgs) {
@@ -97300,7 +97300,7 @@ BridgedClass _createLiveTextInputStatusNotifierBridge() {
           throw ArgumentError('addListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
         return null;
       },
       'removeListener': (visitor, target, positional, named, typeArgs) {
@@ -97310,7 +97310,7 @@ BridgedClass _createLiveTextInputStatusNotifierBridge() {
           throw ArgumentError('removeListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
         return null;
       },
       'didChangeAppLifecycleState': (visitor, target, positional, named, typeArgs) {
@@ -97478,7 +97478,7 @@ BridgedClass _createTextSelectionHandleControlsBridge() {
         final type = D4.getRequiredArg<$flutter_74.TextSelectionHandleType>(positional, 1, 'type', 'buildHandle');
         final textLineHeight = D4.getRequiredArg<double>(positional, 2, 'textLineHeight', 'buildHandle');
         final onTapRaw = positional.length > 3 ? positional[3] : null;
-        return t.buildHandle(context, type, textLineHeight, onTapRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onTapRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        return t.buildHandle(context, type, textLineHeight, onTapRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onTapRaw, []); await Future<void>.value(); });
       },
       'getHandleAnchor': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_269.TextSelectionHandleControls>(target, 'TextSelectionHandleControls');
@@ -98076,7 +98076,7 @@ BridgedClass _createSingleTickerProviderStateMixinBridge() {
           throw ArgumentError('setState: Missing required argument "fn" at position 0');
         }
         final fnRaw = positional[0];
-        t.setState(() async { D4.callInterpreterCallback(visitor!, fnRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.setState(() async { D4.callInterpreterCallback(visitor!, fnRaw, []); await Future<void>.value(); });
         return null;
       },
       'deactivate': (visitor, target, positional, named, typeArgs) {
@@ -98134,7 +98134,7 @@ BridgedClass _createSingleTickerProviderStateMixinBridge() {
           throw ArgumentError('createTicker: Missing required argument "onTick" at position 0');
         }
         final onTickRaw = positional[0];
-        return t.createTicker((Duration p0) async { D4.callInterpreterCallback(visitor!, onTickRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        return t.createTicker((Duration p0) async { D4.callInterpreterCallback(visitor!, onTickRaw, [p0]); await Future<void>.value(); });
       },
     },
     methodSignatures: {
@@ -98205,7 +98205,7 @@ BridgedClass _createTickerProviderStateMixinBridge() {
           throw ArgumentError('setState: Missing required argument "fn" at position 0');
         }
         final fnRaw = positional[0];
-        t.setState(() async { D4.callInterpreterCallback(visitor!, fnRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.setState(() async { D4.callInterpreterCallback(visitor!, fnRaw, []); await Future<void>.value(); });
         return null;
       },
       'deactivate': (visitor, target, positional, named, typeArgs) {
@@ -98263,7 +98263,7 @@ BridgedClass _createTickerProviderStateMixinBridge() {
           throw ArgumentError('createTicker: Missing required argument "onTick" at position 0');
         }
         final onTickRaw = positional[0];
-        return t.createTicker((Duration p0) async { D4.callInterpreterCallback(visitor!, onTickRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        return t.createTicker((Duration p0) async { D4.callInterpreterCallback(visitor!, onTickRaw, [p0]); await Future<void>.value(); });
       },
     },
     methodSignatures: {
@@ -98504,7 +98504,7 @@ BridgedClass _createToggleablePainterBridge() {
           throw ArgumentError('addListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
         return null;
       },
       'removeListener': (visitor, target, positional, named, typeArgs) {
@@ -98514,7 +98514,7 @@ BridgedClass _createToggleablePainterBridge() {
           throw ArgumentError('removeListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
         return null;
       },
       'notifyListeners': (visitor, target, positional, named, typeArgs) {
@@ -98639,7 +98639,7 @@ BridgedClass _createToggleableStateMixinBridge() {
           throw ArgumentError('setState: Missing required argument "fn" at position 0');
         }
         final fnRaw = positional[0];
-        t.setState(() async { D4.callInterpreterCallback(visitor!, fnRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.setState(() async { D4.callInterpreterCallback(visitor!, fnRaw, []); await Future<void>.value(); });
         return null;
       },
       'deactivate': (visitor, target, positional, named, typeArgs) {
@@ -98697,7 +98697,7 @@ BridgedClass _createToggleableStateMixinBridge() {
           throw ArgumentError('createTicker: Missing required argument "onTick" at position 0');
         }
         final onTickRaw = positional[0];
-        return t.createTicker((Duration p0) async { D4.callInterpreterCallback(visitor!, onTickRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        return t.createTicker((Duration p0) async { D4.callInterpreterCallback(visitor!, onTickRaw, [p0]); await Future<void>.value(); });
       },
       'animateToValue': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_275.ToggleableStateMixin>(target, 'ToggleableStateMixin');
@@ -98712,7 +98712,7 @@ BridgedClass _createToggleableStateMixinBridge() {
         final mouseCursor = D4.getOptionalNamedArg<$flutter_287.WidgetStateProperty<$flutter_108.MouseCursor>?>(named, 'mouseCursor');
         final size = D4.getRequiredNamedArg<Size>(named, 'size', 'buildToggleable');
         final painter = D4.getRequiredNamedArg<$flutter_56.CustomPainter>(named, 'painter', 'buildToggleable');
-        return t.buildToggleable(focusNode: focusNode, onFocusChange: onFocusChangeRaw == null ? null : (bool p0) async { D4.callInterpreterCallback(visitor!, onFocusChangeRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, autofocus: autofocus, mouseCursor: mouseCursor, size: size, painter: painter);
+        return t.buildToggleable(focusNode: focusNode, onFocusChange: onFocusChangeRaw == null ? null : (bool p0) async { D4.callInterpreterCallback(visitor!, onFocusChangeRaw, [p0]); await Future<void>.value(); }, autofocus: autofocus, mouseCursor: mouseCursor, size: size, painter: painter);
       },
       'buildToggleableWithChild': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_275.ToggleableStateMixin>(target, 'ToggleableStateMixin');
@@ -98721,7 +98721,7 @@ BridgedClass _createToggleableStateMixinBridge() {
         final autofocus = D4.getNamedArgWithDefault<bool>(named, 'autofocus', false);
         final mouseCursor = D4.getOptionalNamedArg<$flutter_287.WidgetStateProperty<$flutter_108.MouseCursor>?>(named, 'mouseCursor');
         final child = D4.getRequiredNamedArg<$flutter_165.Widget>(named, 'child', 'buildToggleableWithChild');
-        return t.buildToggleableWithChild(focusNode: focusNode, onFocusChange: onFocusChangeRaw == null ? null : (bool p0) async { D4.callInterpreterCallback(visitor!, onFocusChangeRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, autofocus: autofocus, mouseCursor: mouseCursor, child: child);
+        return t.buildToggleableWithChild(focusNode: focusNode, onFocusChange: onFocusChangeRaw == null ? null : (bool p0) async { D4.callInterpreterCallback(visitor!, onFocusChangeRaw, [p0]); await Future<void>.value(); }, autofocus: autofocus, mouseCursor: mouseCursor, child: child);
       },
     },
     methodSignatures: {
@@ -100664,7 +100664,7 @@ BridgedClass _createTweenAnimationBuilderBridge() {
         final builderRaw = named['builder'];
         final onEndRaw = named['onEnd'];
         final child = D4.getOptionalNamedArg<$flutter_165.Widget?>(named, 'child');
-        return $flutter_277.TweenAnimationBuilder(key: key, tween: tween, duration: duration, curve: curve, builder: (($flutter_165.BuildContext p0, Object? p1, $flutter_165.Widget? p2) { return D4.extractBridgedArg<$flutter_165.Widget>(D4.callInterpreterCallback(visitor!, builderRaw, [p0, p1, p2]), 'callback', visitor) as $flutter_165.Widget; }) as $flutter_165.Widget Function($flutter_165.BuildContext, Object?, $flutter_165.Widget?), onEnd: onEndRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onEndRaw, []); await Future.delayed(const Duration(milliseconds: 1)); }, child: child);
+        return $flutter_277.TweenAnimationBuilder(key: key, tween: tween, duration: duration, curve: curve, builder: (($flutter_165.BuildContext p0, Object? p1, $flutter_165.Widget? p2) { return D4.extractBridgedArg<$flutter_165.Widget>(D4.callInterpreterCallback(visitor!, builderRaw, [p0, p1, p2]), 'callback', visitor) as $flutter_165.Widget; }) as $flutter_165.Widget Function($flutter_165.BuildContext, Object?, $flutter_165.Widget?), onEnd: onEndRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onEndRaw, []); await Future<void>.value(); }, child: child);
       },
     },
     getters: {
@@ -101234,7 +101234,7 @@ BridgedClass _createRenderTwoDimensionalViewportBridge() {
           throw ArgumentError('visitChildren: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildren(($flutter_67.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.visitChildren(($flutter_67.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
         return null;
       },
       'visitChildrenForSemantics': (visitor, target, positional, named, typeArgs) {
@@ -101244,7 +101244,7 @@ BridgedClass _createRenderTwoDimensionalViewportBridge() {
           throw ArgumentError('visitChildrenForSemantics: Missing required argument "visitor" at position 0');
         }
         final visitor_Raw = positional[0];
-        t.visitChildrenForSemantics(($flutter_67.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.visitChildrenForSemantics(($flutter_67.RenderObject p0) async { D4.callInterpreterCallback(visitor!, visitor_Raw, [p0]); await Future<void>.value(); });
         return null;
       },
       'debugDescribeChildren': (visitor, target, positional, named, typeArgs) {
@@ -101588,7 +101588,7 @@ BridgedClass _createRenderTwoDimensionalViewportBridge() {
           throw ArgumentError('invokeLayoutCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        t.invokeLayoutCallback<$aux_flutter.Constraints>(($aux_flutter.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.invokeLayoutCallback<$aux_flutter.Constraints>(($aux_flutter.Constraints p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
         return null;
       },
       'debugRegisterRepaintBoundaryPaint': (visitor, target, positional, named, typeArgs) {
@@ -102001,7 +102001,7 @@ BridgedClass _createUndoHistoryBridge() {
         final undoStackModifierRaw = named['undoStackModifier'];
         final controller = D4.getOptionalNamedArg<$flutter_280.UndoHistoryController?>(named, 'controller');
         final child = D4.getRequiredNamedArg<$flutter_165.Widget>(named, 'child', 'UndoHistory');
-        return $flutter_280.UndoHistory(key: key, shouldChangeUndoStack: shouldChangeUndoStackRaw == null ? null : ((dynamic p0, dynamic p1) { return D4.callInterpreterCallback(visitor!, shouldChangeUndoStackRaw, [p0, p1]) as bool; }) as bool Function(dynamic, dynamic), value: value, onTriggered: (dynamic p0) async { D4.callInterpreterCallback(visitor!, onTriggeredRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, focusNode: focusNode, undoStackModifier: undoStackModifierRaw == null ? null : (dynamic p0) { return D4.castCallbackResult<dynamic>(D4.callInterpreterCallback(visitor!, undoStackModifierRaw, [p0])); }, controller: controller, child: child);
+        return $flutter_280.UndoHistory(key: key, shouldChangeUndoStack: shouldChangeUndoStackRaw == null ? null : ((dynamic p0, dynamic p1) { return D4.callInterpreterCallback(visitor!, shouldChangeUndoStackRaw, [p0, p1]) as bool; }) as bool Function(dynamic, dynamic), value: value, onTriggered: (dynamic p0) async { D4.callInterpreterCallback(visitor!, onTriggeredRaw, [p0]); await Future<void>.value(); }, focusNode: focusNode, undoStackModifier: undoStackModifierRaw == null ? null : (dynamic p0) { return D4.castCallbackResult<dynamic>(D4.callInterpreterCallback(visitor!, undoStackModifierRaw, [p0])); }, controller: controller, child: child);
       },
     },
     getters: {
@@ -102147,7 +102147,7 @@ BridgedClass _createUndoHistoryStateBridge() {
           throw ArgumentError('setState: Missing required argument "fn" at position 0');
         }
         final fnRaw = positional[0];
-        t.setState(() async { D4.callInterpreterCallback(visitor!, fnRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.setState(() async { D4.callInterpreterCallback(visitor!, fnRaw, []); await Future<void>.value(); });
         return null;
       },
       'deactivate': (visitor, target, positional, named, typeArgs) {
@@ -102354,7 +102354,7 @@ BridgedClass _createUndoHistoryControllerBridge() {
           throw ArgumentError('addListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
         return null;
       },
       'removeListener': (visitor, target, positional, named, typeArgs) {
@@ -102364,7 +102364,7 @@ BridgedClass _createUndoHistoryControllerBridge() {
           throw ArgumentError('removeListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
         return null;
       },
       'notifyListeners': (visitor, target, positional, named, typeArgs) {
@@ -103883,7 +103883,7 @@ BridgedClass _createInspectorSelectionBridge() {
           throw ArgumentError('addListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
         return null;
       },
       'removeListener': (visitor, target, positional, named, typeArgs) {
@@ -103893,7 +103893,7 @@ BridgedClass _createInspectorSelectionBridge() {
           throw ArgumentError('removeListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
         return null;
       },
       'dispose': (visitor, target, positional, named, typeArgs) {
@@ -104256,7 +104256,7 @@ BridgedClass _createWidgetInspectorServiceBridge() {
     setters: {
       'selectionChangedCallback': (visitor, target, value) {
         final selectionChangedCallbackRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'selectionChangedCallback');
-        D4.validateTarget<$flutter_285.WidgetInspectorService>(target, 'WidgetInspectorService').selectionChangedCallback = selectionChangedCallbackRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, selectionChangedCallbackRaw, []); await Future.delayed(const Duration(milliseconds: 1)); };
+        D4.validateTarget<$flutter_285.WidgetInspectorService>(target, 'WidgetInspectorService').selectionChangedCallback = selectionChangedCallbackRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, selectionChangedCallbackRaw, []); await Future<void>.value(); };
       },
       'isSelectMode': (visitor, target, value) => 
         D4.validateTarget<$flutter_285.WidgetInspectorService>(target, 'WidgetInspectorService').isSelectMode = D4.extractBridgedArg<bool>(value, 'isSelectMode'),
@@ -104273,7 +104273,7 @@ BridgedClass _createWidgetInspectorServiceBridge() {
           throw ArgumentError('registerServiceExtension: Missing required named argument "registerExtension"');
         }
         final registerExtensionRaw = named['registerExtension'];
-        t.registerServiceExtension(name: name, callback: ((Map<String, String> p0) { return Future.value(D4.callInterpreterCallback(visitor!, callbackRaw, [p0])).then((v) => v as Map<String, dynamic>); }) as Future<Map<String, dynamic>> Function(Map<String, String>), registerExtension: ({required Future<Map<String, dynamic>> Function(Map<String, String>) callback, required String name}) async { D4.callInterpreterCallback(visitor!, registerExtensionRaw, [], {'callback': callback, 'name': name}); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.registerServiceExtension(name: name, callback: ((Map<String, String> p0) { return Future.value(D4.callInterpreterCallback(visitor!, callbackRaw, [p0])).then((v) => v as Map<String, dynamic>); }) as Future<Map<String, dynamic>> Function(Map<String, String>), registerExtension: ({required Future<Map<String, dynamic>> Function(Map<String, String>) callback, required String name}) async { D4.callInterpreterCallback(visitor!, registerExtensionRaw, [], {'callback': callback, 'name': name}); await Future<void>.value(); });
         return null;
       },
       'forceRebuild': (visitor, target, positional, named, typeArgs) {
@@ -104291,7 +104291,7 @@ BridgedClass _createWidgetInspectorServiceBridge() {
           throw ArgumentError('initServiceExtensions: Missing required argument "registerExtension" at position 0');
         }
         final registerExtensionRaw = positional[0];
-        (t as dynamic).initServiceExtensions(({required Future<Map<String, dynamic>> Function(Map<String, String>) callback, required String name}) async { D4.callInterpreterCallback(visitor!, registerExtensionRaw, [], {'callback': callback, 'name': name}); await Future.delayed(const Duration(milliseconds: 1)); });
+        (t as dynamic).initServiceExtensions(({required Future<Map<String, dynamic>> Function(Map<String, String>) callback, required String name}) async { D4.callInterpreterCallback(visitor!, registerExtensionRaw, [], {'callback': callback, 'name': name}); await Future<void>.value(); });
         return null;
       },
       'disposeAllGroups': (visitor, target, positional, named, typeArgs) {
@@ -106605,7 +106605,7 @@ BridgedClass _createWidgetStatesControllerBridge() {
           throw ArgumentError('addListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.addListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
         return null;
       },
       'removeListener': (visitor, target, positional, named, typeArgs) {
@@ -106615,7 +106615,7 @@ BridgedClass _createWidgetStatesControllerBridge() {
           throw ArgumentError('removeListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.removeListener(() async { D4.callInterpreterCallback(visitor!, listenerRaw, []); await Future<void>.value(); });
         return null;
       },
       'dispose': (visitor, target, positional, named, typeArgs) {
@@ -106800,7 +106800,7 @@ BridgedClass _createImageProviderBridge() {
         final t = D4.validateTarget<$flutter_43.ImageProvider>(target, 'ImageProvider');
         final configuration = D4.getRequiredNamedArg<$flutter_43.ImageConfiguration>(named, 'configuration', 'obtainCacheStatus');
         final handleErrorRaw = named['handleError'];
-        return (t as dynamic).obtainCacheStatus(configuration: configuration, handleError: handleErrorRaw == null ? null : (Object p0, StackTrace? p1) async { D4.callInterpreterCallback(visitor!, handleErrorRaw, [p0, p1]); await Future.delayed(const Duration(milliseconds: 1)); });
+        return (t as dynamic).obtainCacheStatus(configuration: configuration, handleError: handleErrorRaw == null ? null : (Object p0, StackTrace? p1) async { D4.callInterpreterCallback(visitor!, handleErrorRaw, [p0, p1]); await Future<void>.value(); });
       },
       'resolveStreamForKey': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_43.ImageProvider>(target, 'ImageProvider');
@@ -106812,7 +106812,7 @@ BridgedClass _createImageProviderBridge() {
           throw ArgumentError('resolveStreamForKey: Missing required argument "handleError" at position 3');
         }
         final handleErrorRaw = positional[3];
-        (t as dynamic).resolveStreamForKey(configuration, stream, key, (Object p0, StackTrace? p1) async { D4.callInterpreterCallback(visitor!, handleErrorRaw, [p0, p1]); await Future.delayed(const Duration(milliseconds: 1)); });
+        (t as dynamic).resolveStreamForKey(configuration, stream, key, (Object p0, StackTrace? p1) async { D4.callInterpreterCallback(visitor!, handleErrorRaw, [p0, p1]); await Future<void>.value(); });
         return null;
       },
       'evict': (visitor, target, positional, named, typeArgs) {
@@ -106878,7 +106878,7 @@ BridgedClass _createTextSpanBridge() {
         final semanticsIdentifier = D4.getOptionalNamedArg<String?>(named, 'semanticsIdentifier');
         final locale = D4.getOptionalNamedArg<Locale?>(named, 'locale');
         final spellOut = D4.getOptionalNamedArg<bool?>(named, 'spellOut');
-        return $flutter_49.TextSpan(text: text, children: children, style: style, recognizer: recognizer, mouseCursor: mouseCursor, onEnter: onEnterRaw == null ? null : ($flutter_17.PointerEnterEvent p0) async { D4.callInterpreterCallback(visitor!, onEnterRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onExit: onExitRaw == null ? null : ($flutter_17.PointerExitEvent p0) async { D4.callInterpreterCallback(visitor!, onExitRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, semanticsLabel: semanticsLabel, semanticsIdentifier: semanticsIdentifier, locale: locale, spellOut: spellOut);
+        return $flutter_49.TextSpan(text: text, children: children, style: style, recognizer: recognizer, mouseCursor: mouseCursor, onEnter: onEnterRaw == null ? null : ($flutter_17.PointerEnterEvent p0) async { D4.callInterpreterCallback(visitor!, onEnterRaw, [p0]); await Future<void>.value(); }, onExit: onExitRaw == null ? null : ($flutter_17.PointerExitEvent p0) async { D4.callInterpreterCallback(visitor!, onExitRaw, [p0]); await Future<void>.value(); }, semanticsLabel: semanticsLabel, semanticsIdentifier: semanticsIdentifier, locale: locale, spellOut: spellOut);
       },
     },
     getters: {

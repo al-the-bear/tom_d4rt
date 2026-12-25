@@ -1,6 +1,6 @@
 // D4rt Bridge - Generated file, do not edit
 // Sources: 46 files
-// Generated: 2026-12-24T20:08:49.654589 by tom_d4rt_generator 1.83.2
+// Generated: 2026-12-25T19:03:50.695969 by tom_d4rt_generator 1.85.0
 
 // ignore_for_file: unused_import, deprecated_member_use, prefer_function_declarations_over_variables, implementation_imports, sort_child_properties_last, non_constant_identifier_names, avoid_function_literals_in_foreach_calls, invalid_use_of_protected_member, unnecessary_non_null_assertion, invalid_use_of_visible_for_testing_member, unnecessary_cast, unused_local_variable, no_leading_underscores_for_local_identifiers, prefer_is_empty, unnecessary_question_mark, unreachable_switch_case, unintended_html_in_doc_comment, empty_constructor_bodies, prefer_const_constructors_in_immutables, prefer_final_fields, unused_field, must_call_super, no_logic_in_create_state, use_key_in_widget_constructors, annotate_overrides, non_const_argument_for_const_parameter, unnecessary_import
 // ignore_for_file: type=lint, strict_raw_type, inference_failure_on_instance_creation, inference_failure_on_function_invocation
@@ -2473,7 +2473,7 @@ BridgedClass _createPaintingBindingBridge() {
           throw ArgumentError('addTimingsCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        t.addTimingsCallback((List<FrameTiming> p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.addTimingsCallback((List<FrameTiming> p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
         return null;
       },
       'removeTimingsCallback': (visitor, target, positional, named, typeArgs) {
@@ -2483,7 +2483,7 @@ BridgedClass _createPaintingBindingBridge() {
           throw ArgumentError('removeTimingsCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        t.removeTimingsCallback((List<FrameTiming> p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.removeTimingsCallback((List<FrameTiming> p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
         return null;
       },
       'resetInternalState': (visitor, target, positional, named, typeArgs) {
@@ -2523,7 +2523,7 @@ BridgedClass _createPaintingBindingBridge() {
         final callbackRaw = positional[0];
         final rescheduling = D4.getNamedArgWithDefault<bool>(named, 'rescheduling', false);
         final scheduleNewFrame = D4.getNamedArgWithDefault<bool>(named, 'scheduleNewFrame', true);
-        return t.scheduleFrameCallback((Duration p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, rescheduling: rescheduling, scheduleNewFrame: scheduleNewFrame);
+        return t.scheduleFrameCallback((Duration p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }, rescheduling: rescheduling, scheduleNewFrame: scheduleNewFrame);
       },
       'cancelFrameCallbackWithId': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_12.PaintingBinding>(target, 'PaintingBinding');
@@ -2557,7 +2557,7 @@ BridgedClass _createPaintingBindingBridge() {
           throw ArgumentError('addPersistentFrameCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        t.addPersistentFrameCallback((Duration p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.addPersistentFrameCallback((Duration p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
         return null;
       },
       'addPostFrameCallback': (visitor, target, positional, named, typeArgs) {
@@ -2568,7 +2568,7 @@ BridgedClass _createPaintingBindingBridge() {
         }
         final callbackRaw = positional[0];
         final debugLabel = D4.getNamedArgWithDefault<String>(named, 'debugLabel', 'callback');
-        t.addPostFrameCallback((Duration p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, debugLabel: debugLabel);
+        t.addPostFrameCallback((Duration p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); }, debugLabel: debugLabel);
         return null;
       },
       'ensureFrameCallbacksRegistered': (visitor, target, positional, named, typeArgs) {
@@ -4464,7 +4464,7 @@ BridgedClass _createBoxDecorationBridge() {
       'createBoxPainter': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_16.BoxDecoration>(target, 'BoxDecoration');
         final onChangedRaw = positional.isNotEmpty ? positional[0] : null;
-        return t.createBoxPainter(onChangedRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onChangedRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        return t.createBoxPainter(onChangedRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onChangedRaw, []); await Future<void>.value(); });
       },
       'getClipPath': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_16.BoxDecoration>(target, 'BoxDecoration');
@@ -4875,7 +4875,7 @@ BridgedClass _createClipContextBridge() {
           throw ArgumentError('clipPathAndPaint: Missing required argument "painter" at position 3');
         }
         final painterRaw = positional[3];
-        t.clipPathAndPaint(path, clipBehavior, bounds, () async { D4.callInterpreterCallback(visitor!, painterRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.clipPathAndPaint(path, clipBehavior, bounds, () async { D4.callInterpreterCallback(visitor!, painterRaw, []); await Future<void>.value(); });
         return null;
       },
       'clipRRectAndPaint': (visitor, target, positional, named, typeArgs) {
@@ -4888,7 +4888,7 @@ BridgedClass _createClipContextBridge() {
           throw ArgumentError('clipRRectAndPaint: Missing required argument "painter" at position 3');
         }
         final painterRaw = positional[3];
-        t.clipRRectAndPaint(rrect, clipBehavior, bounds, () async { D4.callInterpreterCallback(visitor!, painterRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.clipRRectAndPaint(rrect, clipBehavior, bounds, () async { D4.callInterpreterCallback(visitor!, painterRaw, []); await Future<void>.value(); });
         return null;
       },
       'clipRSuperellipseAndPaint': (visitor, target, positional, named, typeArgs) {
@@ -4901,7 +4901,7 @@ BridgedClass _createClipContextBridge() {
           throw ArgumentError('clipRSuperellipseAndPaint: Missing required argument "painter" at position 3');
         }
         final painterRaw = positional[3];
-        t.clipRSuperellipseAndPaint(rse, clipBehavior, bounds, () async { D4.callInterpreterCallback(visitor!, painterRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.clipRSuperellipseAndPaint(rse, clipBehavior, bounds, () async { D4.callInterpreterCallback(visitor!, painterRaw, []); await Future<void>.value(); });
         return null;
       },
       'clipRectAndPaint': (visitor, target, positional, named, typeArgs) {
@@ -4914,7 +4914,7 @@ BridgedClass _createClipContextBridge() {
           throw ArgumentError('clipRectAndPaint: Missing required argument "painter" at position 3');
         }
         final painterRaw = positional[3];
-        t.clipRectAndPaint(rect, clipBehavior, bounds, () async { D4.callInterpreterCallback(visitor!, painterRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.clipRectAndPaint(rect, clipBehavior, bounds, () async { D4.callInterpreterCallback(visitor!, painterRaw, []); await Future<void>.value(); });
         return null;
       },
     },
@@ -5689,7 +5689,7 @@ BridgedClass _createDecorationBridge() {
       'createBoxPainter': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_24.Decoration>(target, 'Decoration');
         final onChangedRaw = positional.isNotEmpty ? positional[0] : null;
-        return (t as dynamic).createBoxPainter(onChangedRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onChangedRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        return (t as dynamic).createBoxPainter(onChangedRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onChangedRaw, []); await Future<void>.value(); });
       },
       'getClipPath': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_24.Decoration>(target, 'Decoration');
@@ -5814,7 +5814,7 @@ BridgedClass _createDecorationImageBridge() {
         final filterQuality = D4.getNamedArgWithDefault<FilterQuality>(named, 'filterQuality', $dart_ui.FilterQuality.medium);
         final invertColors = D4.getNamedArgWithDefault<bool>(named, 'invertColors', false);
         final isAntiAlias = D4.getNamedArgWithDefault<bool>(named, 'isAntiAlias', false);
-        return $flutter_25.DecorationImage(image: image, placeholder: placeholder, onError: onErrorRaw == null ? null : (Object p0, StackTrace? p1) async { D4.callInterpreterCallback(visitor!, onErrorRaw, [p0, p1]); await Future.delayed(const Duration(milliseconds: 1)); }, colorFilter: colorFilter, fit: fit, alignment: alignment, centerSlice: centerSlice, repeat: repeat, matchTextDirection: matchTextDirection, scale: scale, opacity: opacity, filterQuality: filterQuality, invertColors: invertColors, isAntiAlias: isAntiAlias);
+        return $flutter_25.DecorationImage(image: image, placeholder: placeholder, onError: onErrorRaw == null ? null : (Object p0, StackTrace? p1) async { D4.callInterpreterCallback(visitor!, onErrorRaw, [p0, p1]); await Future<void>.value(); }, colorFilter: colorFilter, fit: fit, alignment: alignment, centerSlice: centerSlice, repeat: repeat, matchTextDirection: matchTextDirection, scale: scale, opacity: opacity, filterQuality: filterQuality, invertColors: invertColors, isAntiAlias: isAntiAlias);
       },
     },
     getters: {
@@ -5842,7 +5842,7 @@ BridgedClass _createDecorationImageBridge() {
           throw ArgumentError('createPainter: Missing required argument "onChanged" at position 0');
         }
         final onChangedRaw = positional[0];
-        return t.createPainter(() async { D4.callInterpreterCallback(visitor!, onChangedRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        return t.createPainter(() async { D4.callInterpreterCallback(visitor!, onChangedRaw, []); await Future<void>.value(); });
       },
       'toString': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_25.DecorationImage>(target, 'DecorationImage');
@@ -6796,7 +6796,7 @@ BridgedClass _createFlutterLogoDecorationBridge() {
       'createBoxPainter': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_27.FlutterLogoDecoration>(target, 'FlutterLogoDecoration');
         final onChangedRaw = positional.isNotEmpty ? positional[0] : null;
-        return t.createBoxPainter(onChangedRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onChangedRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        return t.createBoxPainter(onChangedRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onChangedRaw, []); await Future<void>.value(); });
       },
       'getClipPath': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_27.FlutterLogoDecoration>(target, 'FlutterLogoDecoration');
@@ -7640,7 +7640,7 @@ BridgedClass _createImageCacheBridge() {
         }
         final loaderRaw = positional[1];
         final onErrorRaw = named['onError'];
-        return t.putIfAbsent(key, (() { return D4.extractBridgedArg<$flutter_35.ImageStreamCompleter>(D4.callInterpreterCallback(visitor!, loaderRaw, []), 'callback', visitor) as $flutter_35.ImageStreamCompleter; }) as $flutter_35.ImageStreamCompleter Function(), onError: onErrorRaw == null ? null : (Object p0, StackTrace? p1) async { D4.callInterpreterCallback(visitor!, onErrorRaw, [p0, p1]); await Future.delayed(const Duration(milliseconds: 1)); });
+        return t.putIfAbsent(key, (() { return D4.extractBridgedArg<$flutter_35.ImageStreamCompleter>(D4.callInterpreterCallback(visitor!, loaderRaw, []), 'callback', visitor) as $flutter_35.ImageStreamCompleter; }) as $flutter_35.ImageStreamCompleter Function(), onError: onErrorRaw == null ? null : (Object p0, StackTrace? p1) async { D4.callInterpreterCallback(visitor!, onErrorRaw, [p0, p1]); await Future<void>.value(); });
       },
       'statusForKey': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_31.ImageCache>(target, 'ImageCache');
@@ -7838,7 +7838,7 @@ BridgedClass _createImageProviderBridge() {
         final t = D4.validateTarget<$flutter_33.ImageProvider>(target, 'ImageProvider');
         final configuration = D4.getRequiredNamedArg<$flutter_33.ImageConfiguration>(named, 'configuration', 'obtainCacheStatus');
         final handleErrorRaw = named['handleError'];
-        return (t as dynamic).obtainCacheStatus(configuration: configuration, handleError: handleErrorRaw == null ? null : (Object p0, StackTrace? p1) async { D4.callInterpreterCallback(visitor!, handleErrorRaw, [p0, p1]); await Future.delayed(const Duration(milliseconds: 1)); });
+        return (t as dynamic).obtainCacheStatus(configuration: configuration, handleError: handleErrorRaw == null ? null : (Object p0, StackTrace? p1) async { D4.callInterpreterCallback(visitor!, handleErrorRaw, [p0, p1]); await Future<void>.value(); });
       },
       'resolveStreamForKey': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_33.ImageProvider>(target, 'ImageProvider');
@@ -7850,7 +7850,7 @@ BridgedClass _createImageProviderBridge() {
           throw ArgumentError('resolveStreamForKey: Missing required argument "handleError" at position 3');
         }
         final handleErrorRaw = positional[3];
-        (t as dynamic).resolveStreamForKey(configuration, stream, key, (Object p0, StackTrace? p1) async { D4.callInterpreterCallback(visitor!, handleErrorRaw, [p0, p1]); await Future.delayed(const Duration(milliseconds: 1)); });
+        (t as dynamic).resolveStreamForKey(configuration, stream, key, (Object p0, StackTrace? p1) async { D4.callInterpreterCallback(visitor!, handleErrorRaw, [p0, p1]); await Future<void>.value(); });
         return null;
       },
       'evict': (visitor, target, positional, named, typeArgs) {
@@ -7974,7 +7974,7 @@ BridgedClass _createAssetBundleImageProviderBridge() {
         final t = D4.validateTarget<$flutter_33.AssetBundleImageProvider>(target, 'AssetBundleImageProvider');
         final configuration = D4.getRequiredNamedArg<$flutter_33.ImageConfiguration>(named, 'configuration', 'obtainCacheStatus');
         final handleErrorRaw = named['handleError'];
-        return t.obtainCacheStatus(configuration: configuration, handleError: handleErrorRaw == null ? null : (Object p0, StackTrace? p1) async { D4.callInterpreterCallback(visitor!, handleErrorRaw, [p0, p1]); await Future.delayed(const Duration(milliseconds: 1)); });
+        return t.obtainCacheStatus(configuration: configuration, handleError: handleErrorRaw == null ? null : (Object p0, StackTrace? p1) async { D4.callInterpreterCallback(visitor!, handleErrorRaw, [p0, p1]); await Future<void>.value(); });
       },
       'resolveStreamForKey': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_33.AssetBundleImageProvider>(target, 'AssetBundleImageProvider');
@@ -7986,7 +7986,7 @@ BridgedClass _createAssetBundleImageProviderBridge() {
           throw ArgumentError('resolveStreamForKey: Missing required argument "handleError" at position 3');
         }
         final handleErrorRaw = positional[3];
-        t.resolveStreamForKey(configuration, stream, key, (Object p0, StackTrace? p1) async { D4.callInterpreterCallback(visitor!, handleErrorRaw, [p0, p1]); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.resolveStreamForKey(configuration, stream, key, (Object p0, StackTrace? p1) async { D4.callInterpreterCallback(visitor!, handleErrorRaw, [p0, p1]); await Future<void>.value(); });
         return null;
       },
       'evict': (visitor, target, positional, named, typeArgs) {
@@ -8117,7 +8117,7 @@ BridgedClass _createResizeImageBridge() {
         final t = D4.validateTarget<$flutter_33.ResizeImage>(target, 'ResizeImage');
         final configuration = D4.getRequiredNamedArg<$flutter_33.ImageConfiguration>(named, 'configuration', 'obtainCacheStatus');
         final handleErrorRaw = named['handleError'];
-        return t.obtainCacheStatus(configuration: configuration, handleError: handleErrorRaw == null ? null : (Object p0, StackTrace? p1) async { D4.callInterpreterCallback(visitor!, handleErrorRaw, [p0, p1]); await Future.delayed(const Duration(milliseconds: 1)); });
+        return t.obtainCacheStatus(configuration: configuration, handleError: handleErrorRaw == null ? null : (Object p0, StackTrace? p1) async { D4.callInterpreterCallback(visitor!, handleErrorRaw, [p0, p1]); await Future<void>.value(); });
       },
       'resolveStreamForKey': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_33.ResizeImage>(target, 'ResizeImage');
@@ -8129,7 +8129,7 @@ BridgedClass _createResizeImageBridge() {
           throw ArgumentError('resolveStreamForKey: Missing required argument "handleError" at position 3');
         }
         final handleErrorRaw = positional[3];
-        t.resolveStreamForKey(configuration, stream, key, (Object p0, StackTrace? p1) async { D4.callInterpreterCallback(visitor!, handleErrorRaw, [p0, p1]); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.resolveStreamForKey(configuration, stream, key, (Object p0, StackTrace? p1) async { D4.callInterpreterCallback(visitor!, handleErrorRaw, [p0, p1]); await Future<void>.value(); });
         return null;
       },
       'evict': (visitor, target, positional, named, typeArgs) {
@@ -8262,7 +8262,7 @@ BridgedClass _createNetworkImageBridge() {
         final t = D4.validateTarget<$flutter_33.NetworkImage>(target, 'NetworkImage');
         final configuration = D4.getRequiredNamedArg<$flutter_33.ImageConfiguration>(named, 'configuration', 'obtainCacheStatus');
         final handleErrorRaw = named['handleError'];
-        return t.obtainCacheStatus(configuration: configuration, handleError: handleErrorRaw == null ? null : (Object p0, StackTrace? p1) async { D4.callInterpreterCallback(visitor!, handleErrorRaw, [p0, p1]); await Future.delayed(const Duration(milliseconds: 1)); });
+        return t.obtainCacheStatus(configuration: configuration, handleError: handleErrorRaw == null ? null : (Object p0, StackTrace? p1) async { D4.callInterpreterCallback(visitor!, handleErrorRaw, [p0, p1]); await Future<void>.value(); });
       },
       'resolveStreamForKey': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_33.NetworkImage>(target, 'NetworkImage');
@@ -8274,7 +8274,7 @@ BridgedClass _createNetworkImageBridge() {
           throw ArgumentError('resolveStreamForKey: Missing required argument "handleError" at position 3');
         }
         final handleErrorRaw = positional[3];
-        t.resolveStreamForKey(configuration, stream, key, (Object p0, StackTrace? p1) async { D4.callInterpreterCallback(visitor!, handleErrorRaw, [p0, p1]); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.resolveStreamForKey(configuration, stream, key, (Object p0, StackTrace? p1) async { D4.callInterpreterCallback(visitor!, handleErrorRaw, [p0, p1]); await Future<void>.value(); });
         return null;
       },
       'evict': (visitor, target, positional, named, typeArgs) {
@@ -8377,7 +8377,7 @@ BridgedClass _createFileImageBridge() {
         final t = D4.validateTarget<$flutter_33.FileImage>(target, 'FileImage');
         final configuration = D4.getRequiredNamedArg<$flutter_33.ImageConfiguration>(named, 'configuration', 'obtainCacheStatus');
         final handleErrorRaw = named['handleError'];
-        return t.obtainCacheStatus(configuration: configuration, handleError: handleErrorRaw == null ? null : (Object p0, StackTrace? p1) async { D4.callInterpreterCallback(visitor!, handleErrorRaw, [p0, p1]); await Future.delayed(const Duration(milliseconds: 1)); });
+        return t.obtainCacheStatus(configuration: configuration, handleError: handleErrorRaw == null ? null : (Object p0, StackTrace? p1) async { D4.callInterpreterCallback(visitor!, handleErrorRaw, [p0, p1]); await Future<void>.value(); });
       },
       'resolveStreamForKey': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_33.FileImage>(target, 'FileImage');
@@ -8389,7 +8389,7 @@ BridgedClass _createFileImageBridge() {
           throw ArgumentError('resolveStreamForKey: Missing required argument "handleError" at position 3');
         }
         final handleErrorRaw = positional[3];
-        t.resolveStreamForKey(configuration, stream, key, (Object p0, StackTrace? p1) async { D4.callInterpreterCallback(visitor!, handleErrorRaw, [p0, p1]); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.resolveStreamForKey(configuration, stream, key, (Object p0, StackTrace? p1) async { D4.callInterpreterCallback(visitor!, handleErrorRaw, [p0, p1]); await Future<void>.value(); });
         return null;
       },
       'evict': (visitor, target, positional, named, typeArgs) {
@@ -8498,7 +8498,7 @@ BridgedClass _createMemoryImageBridge() {
         final t = D4.validateTarget<$flutter_33.MemoryImage>(target, 'MemoryImage');
         final configuration = D4.getRequiredNamedArg<$flutter_33.ImageConfiguration>(named, 'configuration', 'obtainCacheStatus');
         final handleErrorRaw = named['handleError'];
-        return t.obtainCacheStatus(configuration: configuration, handleError: handleErrorRaw == null ? null : (Object p0, StackTrace? p1) async { D4.callInterpreterCallback(visitor!, handleErrorRaw, [p0, p1]); await Future.delayed(const Duration(milliseconds: 1)); });
+        return t.obtainCacheStatus(configuration: configuration, handleError: handleErrorRaw == null ? null : (Object p0, StackTrace? p1) async { D4.callInterpreterCallback(visitor!, handleErrorRaw, [p0, p1]); await Future<void>.value(); });
       },
       'resolveStreamForKey': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_33.MemoryImage>(target, 'MemoryImage');
@@ -8510,7 +8510,7 @@ BridgedClass _createMemoryImageBridge() {
           throw ArgumentError('resolveStreamForKey: Missing required argument "handleError" at position 3');
         }
         final handleErrorRaw = positional[3];
-        t.resolveStreamForKey(configuration, stream, key, (Object p0, StackTrace? p1) async { D4.callInterpreterCallback(visitor!, handleErrorRaw, [p0, p1]); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.resolveStreamForKey(configuration, stream, key, (Object p0, StackTrace? p1) async { D4.callInterpreterCallback(visitor!, handleErrorRaw, [p0, p1]); await Future<void>.value(); });
         return null;
       },
       'evict': (visitor, target, positional, named, typeArgs) {
@@ -8624,7 +8624,7 @@ BridgedClass _createExactAssetImageBridge() {
         final t = D4.validateTarget<$flutter_33.ExactAssetImage>(target, 'ExactAssetImage');
         final configuration = D4.getRequiredNamedArg<$flutter_33.ImageConfiguration>(named, 'configuration', 'obtainCacheStatus');
         final handleErrorRaw = named['handleError'];
-        return t.obtainCacheStatus(configuration: configuration, handleError: handleErrorRaw == null ? null : (Object p0, StackTrace? p1) async { D4.callInterpreterCallback(visitor!, handleErrorRaw, [p0, p1]); await Future.delayed(const Duration(milliseconds: 1)); });
+        return t.obtainCacheStatus(configuration: configuration, handleError: handleErrorRaw == null ? null : (Object p0, StackTrace? p1) async { D4.callInterpreterCallback(visitor!, handleErrorRaw, [p0, p1]); await Future<void>.value(); });
       },
       'resolveStreamForKey': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_33.ExactAssetImage>(target, 'ExactAssetImage');
@@ -8636,7 +8636,7 @@ BridgedClass _createExactAssetImageBridge() {
           throw ArgumentError('resolveStreamForKey: Missing required argument "handleError" at position 3');
         }
         final handleErrorRaw = positional[3];
-        t.resolveStreamForKey(configuration, stream, key, (Object p0, StackTrace? p1) async { D4.callInterpreterCallback(visitor!, handleErrorRaw, [p0, p1]); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.resolveStreamForKey(configuration, stream, key, (Object p0, StackTrace? p1) async { D4.callInterpreterCallback(visitor!, handleErrorRaw, [p0, p1]); await Future<void>.value(); });
         return null;
       },
       'evict': (visitor, target, positional, named, typeArgs) {
@@ -8791,7 +8791,7 @@ BridgedClass _createAssetImageBridge() {
         final t = D4.validateTarget<$flutter_34.AssetImage>(target, 'AssetImage');
         final configuration = D4.getRequiredNamedArg<$flutter_33.ImageConfiguration>(named, 'configuration', 'obtainCacheStatus');
         final handleErrorRaw = named['handleError'];
-        return t.obtainCacheStatus(configuration: configuration, handleError: handleErrorRaw == null ? null : (Object p0, StackTrace? p1) async { D4.callInterpreterCallback(visitor!, handleErrorRaw, [p0, p1]); await Future.delayed(const Duration(milliseconds: 1)); });
+        return t.obtainCacheStatus(configuration: configuration, handleError: handleErrorRaw == null ? null : (Object p0, StackTrace? p1) async { D4.callInterpreterCallback(visitor!, handleErrorRaw, [p0, p1]); await Future<void>.value(); });
       },
       'resolveStreamForKey': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_34.AssetImage>(target, 'AssetImage');
@@ -8803,7 +8803,7 @@ BridgedClass _createAssetImageBridge() {
           throw ArgumentError('resolveStreamForKey: Missing required argument "handleError" at position 3');
         }
         final handleErrorRaw = positional[3];
-        t.resolveStreamForKey(configuration, stream, key, (Object p0, StackTrace? p1) async { D4.callInterpreterCallback(visitor!, handleErrorRaw, [p0, p1]); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.resolveStreamForKey(configuration, stream, key, (Object p0, StackTrace? p1) async { D4.callInterpreterCallback(visitor!, handleErrorRaw, [p0, p1]); await Future<void>.value(); });
         return null;
       },
       'evict': (visitor, target, positional, named, typeArgs) {
@@ -8964,7 +8964,7 @@ BridgedClass _createImageStreamListenerBridge() {
         final onChunkRaw = named['onChunk'];
         final onErrorRaw = named['onError'];
         final reportErrors = D4.getNamedArgWithDefault<bool>(named, 'reportErrors', true);
-        return $flutter_35.ImageStreamListener(($flutter_35.ImageInfo p0, bool p1) async { D4.callInterpreterCallback(visitor!, onImageRaw, [p0, p1]); await Future.delayed(const Duration(milliseconds: 1)); }, onChunk: onChunkRaw == null ? null : ($flutter_35.ImageChunkEvent p0) async { D4.callInterpreterCallback(visitor!, onChunkRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onError: onErrorRaw == null ? null : (Object p0, StackTrace? p1) async { D4.callInterpreterCallback(visitor!, onErrorRaw, [p0, p1]); await Future.delayed(const Duration(milliseconds: 1)); }, reportErrors: reportErrors);
+        return $flutter_35.ImageStreamListener(($flutter_35.ImageInfo p0, bool p1) async { D4.callInterpreterCallback(visitor!, onImageRaw, [p0, p1]); await Future<void>.value(); }, onChunk: onChunkRaw == null ? null : ($flutter_35.ImageChunkEvent p0) async { D4.callInterpreterCallback(visitor!, onChunkRaw, [p0]); await Future<void>.value(); }, onError: onErrorRaw == null ? null : (Object p0, StackTrace? p1) async { D4.callInterpreterCallback(visitor!, onErrorRaw, [p0, p1]); await Future<void>.value(); }, reportErrors: reportErrors);
       },
     },
     getters: {
@@ -9200,7 +9200,7 @@ BridgedClass _createImageStreamCompleterBridge() {
           throw ArgumentError('addEphemeralErrorListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.addEphemeralErrorListener((Object p0, StackTrace? p1) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0, p1]); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.addEphemeralErrorListener((Object p0, StackTrace? p1) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0, p1]); await Future<void>.value(); });
         return null;
       },
       'keepAlive': (visitor, target, positional, named, typeArgs) {
@@ -9231,7 +9231,7 @@ BridgedClass _createImageStreamCompleterBridge() {
           throw ArgumentError('addOnLastListenerRemovedCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        t.addOnLastListenerRemovedCallback(() async { D4.callInterpreterCallback(visitor!, callbackRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.addOnLastListenerRemovedCallback(() async { D4.callInterpreterCallback(visitor!, callbackRaw, []); await Future<void>.value(); });
         return null;
       },
       'removeOnLastListenerRemovedCallback': (visitor, target, positional, named, typeArgs) {
@@ -9241,7 +9241,7 @@ BridgedClass _createImageStreamCompleterBridge() {
           throw ArgumentError('removeOnLastListenerRemovedCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        t.removeOnLastListenerRemovedCallback(() async { D4.callInterpreterCallback(visitor!, callbackRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.removeOnLastListenerRemovedCallback(() async { D4.callInterpreterCallback(visitor!, callbackRaw, []); await Future<void>.value(); });
         return null;
       },
       'setImage': (visitor, target, positional, named, typeArgs) {
@@ -9359,7 +9359,7 @@ BridgedClass _createOneFrameImageStreamCompleterBridge() {
           throw ArgumentError('addEphemeralErrorListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.addEphemeralErrorListener((Object p0, StackTrace? p1) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0, p1]); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.addEphemeralErrorListener((Object p0, StackTrace? p1) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0, p1]); await Future<void>.value(); });
         return null;
       },
       'keepAlive': (visitor, target, positional, named, typeArgs) {
@@ -9390,7 +9390,7 @@ BridgedClass _createOneFrameImageStreamCompleterBridge() {
           throw ArgumentError('addOnLastListenerRemovedCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        t.addOnLastListenerRemovedCallback(() async { D4.callInterpreterCallback(visitor!, callbackRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.addOnLastListenerRemovedCallback(() async { D4.callInterpreterCallback(visitor!, callbackRaw, []); await Future<void>.value(); });
         return null;
       },
       'removeOnLastListenerRemovedCallback': (visitor, target, positional, named, typeArgs) {
@@ -9400,7 +9400,7 @@ BridgedClass _createOneFrameImageStreamCompleterBridge() {
           throw ArgumentError('removeOnLastListenerRemovedCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        t.removeOnLastListenerRemovedCallback(() async { D4.callInterpreterCallback(visitor!, callbackRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.removeOnLastListenerRemovedCallback(() async { D4.callInterpreterCallback(visitor!, callbackRaw, []); await Future<void>.value(); });
         return null;
       },
       'setImage': (visitor, target, positional, named, typeArgs) {
@@ -9523,7 +9523,7 @@ BridgedClass _createMultiFrameImageStreamCompleterBridge() {
           throw ArgumentError('addEphemeralErrorListener: Missing required argument "listener" at position 0');
         }
         final listenerRaw = positional[0];
-        t.addEphemeralErrorListener((Object p0, StackTrace? p1) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0, p1]); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.addEphemeralErrorListener((Object p0, StackTrace? p1) async { D4.callInterpreterCallback(visitor!, listenerRaw, [p0, p1]); await Future<void>.value(); });
         return null;
       },
       'keepAlive': (visitor, target, positional, named, typeArgs) {
@@ -9554,7 +9554,7 @@ BridgedClass _createMultiFrameImageStreamCompleterBridge() {
           throw ArgumentError('addOnLastListenerRemovedCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        t.addOnLastListenerRemovedCallback(() async { D4.callInterpreterCallback(visitor!, callbackRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.addOnLastListenerRemovedCallback(() async { D4.callInterpreterCallback(visitor!, callbackRaw, []); await Future<void>.value(); });
         return null;
       },
       'removeOnLastListenerRemovedCallback': (visitor, target, positional, named, typeArgs) {
@@ -9564,7 +9564,7 @@ BridgedClass _createMultiFrameImageStreamCompleterBridge() {
           throw ArgumentError('removeOnLastListenerRemovedCallback: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        t.removeOnLastListenerRemovedCallback(() async { D4.callInterpreterCallback(visitor!, callbackRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.removeOnLastListenerRemovedCallback(() async { D4.callInterpreterCallback(visitor!, callbackRaw, []); await Future<void>.value(); });
         return null;
       },
       'setImage': (visitor, target, positional, named, typeArgs) {
@@ -11263,7 +11263,7 @@ BridgedClass _createShapeDecorationBridge() {
       'createBoxPainter': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_45.ShapeDecoration>(target, 'ShapeDecoration');
         final onChangedRaw = positional.isNotEmpty ? positional[0] : null;
-        return t.createBoxPainter(onChangedRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onChangedRaw, []); await Future.delayed(const Duration(milliseconds: 1)); });
+        return t.createBoxPainter(onChangedRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onChangedRaw, []); await Future<void>.value(); });
       },
       'getClipPath': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_45.ShapeDecoration>(target, 'ShapeDecoration');
@@ -12418,7 +12418,7 @@ BridgedClass _createTextSpanBridge() {
         final semanticsIdentifier = D4.getOptionalNamedArg<String?>(named, 'semanticsIdentifier');
         final locale = D4.getOptionalNamedArg<Locale?>(named, 'locale');
         final spellOut = D4.getOptionalNamedArg<bool?>(named, 'spellOut');
-        return $flutter_51.TextSpan(text: text, children: children, style: style, recognizer: recognizer, mouseCursor: mouseCursor, onEnter: onEnterRaw == null ? null : ($flutter_6.PointerEnterEvent p0) async { D4.callInterpreterCallback(visitor!, onEnterRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, onExit: onExitRaw == null ? null : ($flutter_6.PointerExitEvent p0) async { D4.callInterpreterCallback(visitor!, onExitRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, semanticsLabel: semanticsLabel, semanticsIdentifier: semanticsIdentifier, locale: locale, spellOut: spellOut);
+        return $flutter_51.TextSpan(text: text, children: children, style: style, recognizer: recognizer, mouseCursor: mouseCursor, onEnter: onEnterRaw == null ? null : ($flutter_6.PointerEnterEvent p0) async { D4.callInterpreterCallback(visitor!, onEnterRaw, [p0]); await Future<void>.value(); }, onExit: onExitRaw == null ? null : ($flutter_6.PointerExitEvent p0) async { D4.callInterpreterCallback(visitor!, onExitRaw, [p0]); await Future<void>.value(); }, semanticsLabel: semanticsLabel, semanticsIdentifier: semanticsIdentifier, locale: locale, spellOut: spellOut);
       },
     },
     getters: {

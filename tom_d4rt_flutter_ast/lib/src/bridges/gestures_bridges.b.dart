@@ -1,6 +1,6 @@
 // D4rt Bridge - Generated file, do not edit
 // Sources: 27 files
-// Generated: 2026-12-24T08:00:33.970941 by tom_d4rt_generator 1.81.0
+// Generated: 2026-12-25T19:02:28.612382 by tom_d4rt_generator 1.85.0
 
 // ignore_for_file: unused_import, deprecated_member_use, prefer_function_declarations_over_variables, implementation_imports, sort_child_properties_last, non_constant_identifier_names, avoid_function_literals_in_foreach_calls, invalid_use_of_protected_member, unnecessary_non_null_assertion, invalid_use_of_visible_for_testing_member, unnecessary_cast, unused_local_variable, no_leading_underscores_for_local_identifiers, prefer_is_empty, unnecessary_question_mark, unreachable_switch_case, unintended_html_in_doc_comment, empty_constructor_bodies, prefer_const_constructors_in_immutables, prefer_final_fields, unused_field, must_call_super, no_logic_in_create_state, use_key_in_widget_constructors, annotate_overrides, non_const_argument_for_const_parameter, unnecessary_import
 // ignore_for_file: type=lint, strict_raw_type, inference_failure_on_instance_creation, inference_failure_on_function_invocation
@@ -3102,7 +3102,7 @@ BridgedClass _createPointerScrollEventBridge() {
         final scrollDelta = D4.getNamedArgWithDefault<Offset>(named, 'scrollDelta', $dart_ui.Offset.zero);
         final embedderId = D4.getNamedArgWithDefault<int>(named, 'embedderId', 0);
         final onRespondRaw = named['onRespond'];
-        return $flutter_13.PointerScrollEvent(viewId: viewId, timeStamp: timeStamp, kind: kind, device: device, position: position, scrollDelta: scrollDelta, embedderId: embedderId, onRespond: onRespondRaw == null ? null : ({required bool allowPlatformDefault}) async { D4.callInterpreterCallback(visitor!, onRespondRaw, [], {'allowPlatformDefault': allowPlatformDefault}); await Future.delayed(const Duration(milliseconds: 1)); });
+        return $flutter_13.PointerScrollEvent(viewId: viewId, timeStamp: timeStamp, kind: kind, device: device, position: position, scrollDelta: scrollDelta, embedderId: embedderId, onRespond: onRespondRaw == null ? null : ({required bool allowPlatformDefault}) async { D4.callInterpreterCallback(visitor!, onRespondRaw, [], {'allowPlatformDefault': allowPlatformDefault}); await Future<void>.value(); });
       },
     },
     getters: {
@@ -3171,7 +3171,7 @@ BridgedClass _createPointerScrollEventBridge() {
         final synthesized = D4.getOptionalNamedArg<bool?>(named, 'synthesized');
         final embedderId = D4.getOptionalNamedArg<int?>(named, 'embedderId');
         final onRespondRaw = named['onRespond'];
-        return t.copyWith(viewId: viewId, timeStamp: timeStamp, pointer: pointer, kind: kind, device: device, position: position, delta: delta, buttons: buttons, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, synthesized: synthesized, embedderId: embedderId, onRespond: onRespondRaw == null ? null : ({required bool allowPlatformDefault}) async { D4.callInterpreterCallback(visitor!, onRespondRaw, [], {'allowPlatformDefault': allowPlatformDefault}); await Future.delayed(const Duration(milliseconds: 1)); });
+        return t.copyWith(viewId: viewId, timeStamp: timeStamp, pointer: pointer, kind: kind, device: device, position: position, delta: delta, buttons: buttons, obscured: obscured, pressure: pressure, pressureMin: pressureMin, pressureMax: pressureMax, distance: distance, distanceMax: distanceMax, size: size, radiusMajor: radiusMajor, radiusMinor: radiusMinor, radiusMin: radiusMin, radiusMax: radiusMax, orientation: orientation, tilt: tilt, synthesized: synthesized, embedderId: embedderId, onRespond: onRespondRaw == null ? null : ({required bool allowPlatformDefault}) async { D4.callInterpreterCallback(visitor!, onRespondRaw, [], {'allowPlatformDefault': allowPlatformDefault}); await Future<void>.value(); });
       },
       'toStringShort': (visitor, target, positional, named, typeArgs) {
         final t = D4.validateTarget<$flutter_13.PointerScrollEvent>(target, 'PointerScrollEvent');
@@ -4525,7 +4525,7 @@ BridgedClass _createPointerRouterBridge() {
         }
         final routeRaw = positional[1];
         final transform = D4.getOptionalArg<$vector_math_1.Matrix4?>(positional, 2, 'transform');
-        t.addRoute(pointer, ($flutter_13.PointerEvent p0) async { D4.callInterpreterCallback(visitor!, routeRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, transform);
+        t.addRoute(pointer, ($flutter_13.PointerEvent p0) async { D4.callInterpreterCallback(visitor!, routeRaw, [p0]); await Future<void>.value(); }, transform);
         return null;
       },
       'removeRoute': (visitor, target, positional, named, typeArgs) {
@@ -4536,7 +4536,7 @@ BridgedClass _createPointerRouterBridge() {
           throw ArgumentError('removeRoute: Missing required argument "route" at position 1');
         }
         final routeRaw = positional[1];
-        t.removeRoute(pointer, ($flutter_13.PointerEvent p0) async { D4.callInterpreterCallback(visitor!, routeRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.removeRoute(pointer, ($flutter_13.PointerEvent p0) async { D4.callInterpreterCallback(visitor!, routeRaw, [p0]); await Future<void>.value(); });
         return null;
       },
       'addGlobalRoute': (visitor, target, positional, named, typeArgs) {
@@ -4547,7 +4547,7 @@ BridgedClass _createPointerRouterBridge() {
         }
         final routeRaw = positional[0];
         final transform = D4.getOptionalArg<$vector_math_1.Matrix4?>(positional, 1, 'transform');
-        t.addGlobalRoute(($flutter_13.PointerEvent p0) async { D4.callInterpreterCallback(visitor!, routeRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); }, transform);
+        t.addGlobalRoute(($flutter_13.PointerEvent p0) async { D4.callInterpreterCallback(visitor!, routeRaw, [p0]); await Future<void>.value(); }, transform);
         return null;
       },
       'removeGlobalRoute': (visitor, target, positional, named, typeArgs) {
@@ -4557,7 +4557,7 @@ BridgedClass _createPointerRouterBridge() {
           throw ArgumentError('removeGlobalRoute: Missing required argument "route" at position 0');
         }
         final routeRaw = positional[0];
-        t.removeGlobalRoute(($flutter_13.PointerEvent p0) async { D4.callInterpreterCallback(visitor!, routeRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.removeGlobalRoute(($flutter_13.PointerEvent p0) async { D4.callInterpreterCallback(visitor!, routeRaw, [p0]); await Future<void>.value(); });
         return null;
       },
       'route': (visitor, target, positional, named, typeArgs) {
@@ -4607,7 +4607,7 @@ BridgedClass _createPointerSignalResolverBridge() {
           throw ArgumentError('register: Missing required argument "callback" at position 1');
         }
         final callbackRaw = positional[1];
-        t.register(event, ($flutter_13.PointerSignalEvent p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.register(event, ($flutter_13.PointerSignalEvent p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
         return null;
       },
       'resolve': (visitor, target, positional, named, typeArgs) {
@@ -6031,19 +6031,19 @@ BridgedClass _createForcePressGestureRecognizerBridge() {
         D4.validateTarget<$flutter_14.ForcePressGestureRecognizer>(target, 'ForcePressGestureRecognizer').team = D4.extractBridgedArgOrNull<$flutter_30.GestureArenaTeam>(value, 'team'),
       'onStart': (visitor, target, value) {
         final onStartRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onStart');
-        D4.validateTarget<$flutter_14.ForcePressGestureRecognizer>(target, 'ForcePressGestureRecognizer').onStart = onStartRaw == null ? null : ($flutter_14.ForcePressDetails p0) async { D4.callInterpreterCallback(visitor!, onStartRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); };
+        D4.validateTarget<$flutter_14.ForcePressGestureRecognizer>(target, 'ForcePressGestureRecognizer').onStart = onStartRaw == null ? null : ($flutter_14.ForcePressDetails p0) async { D4.callInterpreterCallback(visitor!, onStartRaw, [p0]); await Future<void>.value(); };
       },
       'onUpdate': (visitor, target, value) {
         final onUpdateRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onUpdate');
-        D4.validateTarget<$flutter_14.ForcePressGestureRecognizer>(target, 'ForcePressGestureRecognizer').onUpdate = onUpdateRaw == null ? null : ($flutter_14.ForcePressDetails p0) async { D4.callInterpreterCallback(visitor!, onUpdateRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); };
+        D4.validateTarget<$flutter_14.ForcePressGestureRecognizer>(target, 'ForcePressGestureRecognizer').onUpdate = onUpdateRaw == null ? null : ($flutter_14.ForcePressDetails p0) async { D4.callInterpreterCallback(visitor!, onUpdateRaw, [p0]); await Future<void>.value(); };
       },
       'onPeak': (visitor, target, value) {
         final onPeakRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onPeak');
-        D4.validateTarget<$flutter_14.ForcePressGestureRecognizer>(target, 'ForcePressGestureRecognizer').onPeak = onPeakRaw == null ? null : ($flutter_14.ForcePressDetails p0) async { D4.callInterpreterCallback(visitor!, onPeakRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); };
+        D4.validateTarget<$flutter_14.ForcePressGestureRecognizer>(target, 'ForcePressGestureRecognizer').onPeak = onPeakRaw == null ? null : ($flutter_14.ForcePressDetails p0) async { D4.callInterpreterCallback(visitor!, onPeakRaw, [p0]); await Future<void>.value(); };
       },
       'onEnd': (visitor, target, value) {
         final onEndRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onEnd');
-        D4.validateTarget<$flutter_14.ForcePressGestureRecognizer>(target, 'ForcePressGestureRecognizer').onEnd = onEndRaw == null ? null : ($flutter_14.ForcePressDetails p0) async { D4.callInterpreterCallback(visitor!, onEndRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); };
+        D4.validateTarget<$flutter_14.ForcePressGestureRecognizer>(target, 'ForcePressGestureRecognizer').onEnd = onEndRaw == null ? null : ($flutter_14.ForcePressDetails p0) async { D4.callInterpreterCallback(visitor!, onEndRaw, [p0]); await Future<void>.value(); };
       },
     },
     methods: {
@@ -6638,87 +6638,87 @@ BridgedClass _createLongPressGestureRecognizerBridge() {
         D4.validateTarget<$flutter_18.LongPressGestureRecognizer>(target, 'LongPressGestureRecognizer').team = D4.extractBridgedArgOrNull<$flutter_30.GestureArenaTeam>(value, 'team'),
       'onLongPressDown': (visitor, target, value) {
         final onLongPressDownRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onLongPressDown');
-        D4.validateTarget<$flutter_18.LongPressGestureRecognizer>(target, 'LongPressGestureRecognizer').onLongPressDown = onLongPressDownRaw == null ? null : ($flutter_18.LongPressDownDetails p0) async { D4.callInterpreterCallback(visitor!, onLongPressDownRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); };
+        D4.validateTarget<$flutter_18.LongPressGestureRecognizer>(target, 'LongPressGestureRecognizer').onLongPressDown = onLongPressDownRaw == null ? null : ($flutter_18.LongPressDownDetails p0) async { D4.callInterpreterCallback(visitor!, onLongPressDownRaw, [p0]); await Future<void>.value(); };
       },
       'onLongPressCancel': (visitor, target, value) {
         final onLongPressCancelRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onLongPressCancel');
-        D4.validateTarget<$flutter_18.LongPressGestureRecognizer>(target, 'LongPressGestureRecognizer').onLongPressCancel = onLongPressCancelRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onLongPressCancelRaw, []); await Future.delayed(const Duration(milliseconds: 1)); };
+        D4.validateTarget<$flutter_18.LongPressGestureRecognizer>(target, 'LongPressGestureRecognizer').onLongPressCancel = onLongPressCancelRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onLongPressCancelRaw, []); await Future<void>.value(); };
       },
       'onLongPress': (visitor, target, value) {
         final onLongPressRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onLongPress');
-        D4.validateTarget<$flutter_18.LongPressGestureRecognizer>(target, 'LongPressGestureRecognizer').onLongPress = onLongPressRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onLongPressRaw, []); await Future.delayed(const Duration(milliseconds: 1)); };
+        D4.validateTarget<$flutter_18.LongPressGestureRecognizer>(target, 'LongPressGestureRecognizer').onLongPress = onLongPressRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onLongPressRaw, []); await Future<void>.value(); };
       },
       'onLongPressStart': (visitor, target, value) {
         final onLongPressStartRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onLongPressStart');
-        D4.validateTarget<$flutter_18.LongPressGestureRecognizer>(target, 'LongPressGestureRecognizer').onLongPressStart = onLongPressStartRaw == null ? null : ($flutter_18.LongPressStartDetails p0) async { D4.callInterpreterCallback(visitor!, onLongPressStartRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); };
+        D4.validateTarget<$flutter_18.LongPressGestureRecognizer>(target, 'LongPressGestureRecognizer').onLongPressStart = onLongPressStartRaw == null ? null : ($flutter_18.LongPressStartDetails p0) async { D4.callInterpreterCallback(visitor!, onLongPressStartRaw, [p0]); await Future<void>.value(); };
       },
       'onLongPressMoveUpdate': (visitor, target, value) {
         final onLongPressMoveUpdateRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onLongPressMoveUpdate');
-        D4.validateTarget<$flutter_18.LongPressGestureRecognizer>(target, 'LongPressGestureRecognizer').onLongPressMoveUpdate = onLongPressMoveUpdateRaw == null ? null : ($flutter_18.LongPressMoveUpdateDetails p0) async { D4.callInterpreterCallback(visitor!, onLongPressMoveUpdateRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); };
+        D4.validateTarget<$flutter_18.LongPressGestureRecognizer>(target, 'LongPressGestureRecognizer').onLongPressMoveUpdate = onLongPressMoveUpdateRaw == null ? null : ($flutter_18.LongPressMoveUpdateDetails p0) async { D4.callInterpreterCallback(visitor!, onLongPressMoveUpdateRaw, [p0]); await Future<void>.value(); };
       },
       'onLongPressUp': (visitor, target, value) {
         final onLongPressUpRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onLongPressUp');
-        D4.validateTarget<$flutter_18.LongPressGestureRecognizer>(target, 'LongPressGestureRecognizer').onLongPressUp = onLongPressUpRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onLongPressUpRaw, []); await Future.delayed(const Duration(milliseconds: 1)); };
+        D4.validateTarget<$flutter_18.LongPressGestureRecognizer>(target, 'LongPressGestureRecognizer').onLongPressUp = onLongPressUpRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onLongPressUpRaw, []); await Future<void>.value(); };
       },
       'onLongPressEnd': (visitor, target, value) {
         final onLongPressEndRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onLongPressEnd');
-        D4.validateTarget<$flutter_18.LongPressGestureRecognizer>(target, 'LongPressGestureRecognizer').onLongPressEnd = onLongPressEndRaw == null ? null : ($flutter_18.LongPressEndDetails p0) async { D4.callInterpreterCallback(visitor!, onLongPressEndRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); };
+        D4.validateTarget<$flutter_18.LongPressGestureRecognizer>(target, 'LongPressGestureRecognizer').onLongPressEnd = onLongPressEndRaw == null ? null : ($flutter_18.LongPressEndDetails p0) async { D4.callInterpreterCallback(visitor!, onLongPressEndRaw, [p0]); await Future<void>.value(); };
       },
       'onSecondaryLongPressDown': (visitor, target, value) {
         final onSecondaryLongPressDownRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onSecondaryLongPressDown');
-        D4.validateTarget<$flutter_18.LongPressGestureRecognizer>(target, 'LongPressGestureRecognizer').onSecondaryLongPressDown = onSecondaryLongPressDownRaw == null ? null : ($flutter_18.LongPressDownDetails p0) async { D4.callInterpreterCallback(visitor!, onSecondaryLongPressDownRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); };
+        D4.validateTarget<$flutter_18.LongPressGestureRecognizer>(target, 'LongPressGestureRecognizer').onSecondaryLongPressDown = onSecondaryLongPressDownRaw == null ? null : ($flutter_18.LongPressDownDetails p0) async { D4.callInterpreterCallback(visitor!, onSecondaryLongPressDownRaw, [p0]); await Future<void>.value(); };
       },
       'onSecondaryLongPressCancel': (visitor, target, value) {
         final onSecondaryLongPressCancelRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onSecondaryLongPressCancel');
-        D4.validateTarget<$flutter_18.LongPressGestureRecognizer>(target, 'LongPressGestureRecognizer').onSecondaryLongPressCancel = onSecondaryLongPressCancelRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onSecondaryLongPressCancelRaw, []); await Future.delayed(const Duration(milliseconds: 1)); };
+        D4.validateTarget<$flutter_18.LongPressGestureRecognizer>(target, 'LongPressGestureRecognizer').onSecondaryLongPressCancel = onSecondaryLongPressCancelRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onSecondaryLongPressCancelRaw, []); await Future<void>.value(); };
       },
       'onSecondaryLongPress': (visitor, target, value) {
         final onSecondaryLongPressRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onSecondaryLongPress');
-        D4.validateTarget<$flutter_18.LongPressGestureRecognizer>(target, 'LongPressGestureRecognizer').onSecondaryLongPress = onSecondaryLongPressRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onSecondaryLongPressRaw, []); await Future.delayed(const Duration(milliseconds: 1)); };
+        D4.validateTarget<$flutter_18.LongPressGestureRecognizer>(target, 'LongPressGestureRecognizer').onSecondaryLongPress = onSecondaryLongPressRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onSecondaryLongPressRaw, []); await Future<void>.value(); };
       },
       'onSecondaryLongPressStart': (visitor, target, value) {
         final onSecondaryLongPressStartRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onSecondaryLongPressStart');
-        D4.validateTarget<$flutter_18.LongPressGestureRecognizer>(target, 'LongPressGestureRecognizer').onSecondaryLongPressStart = onSecondaryLongPressStartRaw == null ? null : ($flutter_18.LongPressStartDetails p0) async { D4.callInterpreterCallback(visitor!, onSecondaryLongPressStartRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); };
+        D4.validateTarget<$flutter_18.LongPressGestureRecognizer>(target, 'LongPressGestureRecognizer').onSecondaryLongPressStart = onSecondaryLongPressStartRaw == null ? null : ($flutter_18.LongPressStartDetails p0) async { D4.callInterpreterCallback(visitor!, onSecondaryLongPressStartRaw, [p0]); await Future<void>.value(); };
       },
       'onSecondaryLongPressMoveUpdate': (visitor, target, value) {
         final onSecondaryLongPressMoveUpdateRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onSecondaryLongPressMoveUpdate');
-        D4.validateTarget<$flutter_18.LongPressGestureRecognizer>(target, 'LongPressGestureRecognizer').onSecondaryLongPressMoveUpdate = onSecondaryLongPressMoveUpdateRaw == null ? null : ($flutter_18.LongPressMoveUpdateDetails p0) async { D4.callInterpreterCallback(visitor!, onSecondaryLongPressMoveUpdateRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); };
+        D4.validateTarget<$flutter_18.LongPressGestureRecognizer>(target, 'LongPressGestureRecognizer').onSecondaryLongPressMoveUpdate = onSecondaryLongPressMoveUpdateRaw == null ? null : ($flutter_18.LongPressMoveUpdateDetails p0) async { D4.callInterpreterCallback(visitor!, onSecondaryLongPressMoveUpdateRaw, [p0]); await Future<void>.value(); };
       },
       'onSecondaryLongPressUp': (visitor, target, value) {
         final onSecondaryLongPressUpRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onSecondaryLongPressUp');
-        D4.validateTarget<$flutter_18.LongPressGestureRecognizer>(target, 'LongPressGestureRecognizer').onSecondaryLongPressUp = onSecondaryLongPressUpRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onSecondaryLongPressUpRaw, []); await Future.delayed(const Duration(milliseconds: 1)); };
+        D4.validateTarget<$flutter_18.LongPressGestureRecognizer>(target, 'LongPressGestureRecognizer').onSecondaryLongPressUp = onSecondaryLongPressUpRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onSecondaryLongPressUpRaw, []); await Future<void>.value(); };
       },
       'onSecondaryLongPressEnd': (visitor, target, value) {
         final onSecondaryLongPressEndRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onSecondaryLongPressEnd');
-        D4.validateTarget<$flutter_18.LongPressGestureRecognizer>(target, 'LongPressGestureRecognizer').onSecondaryLongPressEnd = onSecondaryLongPressEndRaw == null ? null : ($flutter_18.LongPressEndDetails p0) async { D4.callInterpreterCallback(visitor!, onSecondaryLongPressEndRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); };
+        D4.validateTarget<$flutter_18.LongPressGestureRecognizer>(target, 'LongPressGestureRecognizer').onSecondaryLongPressEnd = onSecondaryLongPressEndRaw == null ? null : ($flutter_18.LongPressEndDetails p0) async { D4.callInterpreterCallback(visitor!, onSecondaryLongPressEndRaw, [p0]); await Future<void>.value(); };
       },
       'onTertiaryLongPressDown': (visitor, target, value) {
         final onTertiaryLongPressDownRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onTertiaryLongPressDown');
-        D4.validateTarget<$flutter_18.LongPressGestureRecognizer>(target, 'LongPressGestureRecognizer').onTertiaryLongPressDown = onTertiaryLongPressDownRaw == null ? null : ($flutter_18.LongPressDownDetails p0) async { D4.callInterpreterCallback(visitor!, onTertiaryLongPressDownRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); };
+        D4.validateTarget<$flutter_18.LongPressGestureRecognizer>(target, 'LongPressGestureRecognizer').onTertiaryLongPressDown = onTertiaryLongPressDownRaw == null ? null : ($flutter_18.LongPressDownDetails p0) async { D4.callInterpreterCallback(visitor!, onTertiaryLongPressDownRaw, [p0]); await Future<void>.value(); };
       },
       'onTertiaryLongPressCancel': (visitor, target, value) {
         final onTertiaryLongPressCancelRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onTertiaryLongPressCancel');
-        D4.validateTarget<$flutter_18.LongPressGestureRecognizer>(target, 'LongPressGestureRecognizer').onTertiaryLongPressCancel = onTertiaryLongPressCancelRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onTertiaryLongPressCancelRaw, []); await Future.delayed(const Duration(milliseconds: 1)); };
+        D4.validateTarget<$flutter_18.LongPressGestureRecognizer>(target, 'LongPressGestureRecognizer').onTertiaryLongPressCancel = onTertiaryLongPressCancelRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onTertiaryLongPressCancelRaw, []); await Future<void>.value(); };
       },
       'onTertiaryLongPress': (visitor, target, value) {
         final onTertiaryLongPressRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onTertiaryLongPress');
-        D4.validateTarget<$flutter_18.LongPressGestureRecognizer>(target, 'LongPressGestureRecognizer').onTertiaryLongPress = onTertiaryLongPressRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onTertiaryLongPressRaw, []); await Future.delayed(const Duration(milliseconds: 1)); };
+        D4.validateTarget<$flutter_18.LongPressGestureRecognizer>(target, 'LongPressGestureRecognizer').onTertiaryLongPress = onTertiaryLongPressRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onTertiaryLongPressRaw, []); await Future<void>.value(); };
       },
       'onTertiaryLongPressStart': (visitor, target, value) {
         final onTertiaryLongPressStartRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onTertiaryLongPressStart');
-        D4.validateTarget<$flutter_18.LongPressGestureRecognizer>(target, 'LongPressGestureRecognizer').onTertiaryLongPressStart = onTertiaryLongPressStartRaw == null ? null : ($flutter_18.LongPressStartDetails p0) async { D4.callInterpreterCallback(visitor!, onTertiaryLongPressStartRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); };
+        D4.validateTarget<$flutter_18.LongPressGestureRecognizer>(target, 'LongPressGestureRecognizer').onTertiaryLongPressStart = onTertiaryLongPressStartRaw == null ? null : ($flutter_18.LongPressStartDetails p0) async { D4.callInterpreterCallback(visitor!, onTertiaryLongPressStartRaw, [p0]); await Future<void>.value(); };
       },
       'onTertiaryLongPressMoveUpdate': (visitor, target, value) {
         final onTertiaryLongPressMoveUpdateRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onTertiaryLongPressMoveUpdate');
-        D4.validateTarget<$flutter_18.LongPressGestureRecognizer>(target, 'LongPressGestureRecognizer').onTertiaryLongPressMoveUpdate = onTertiaryLongPressMoveUpdateRaw == null ? null : ($flutter_18.LongPressMoveUpdateDetails p0) async { D4.callInterpreterCallback(visitor!, onTertiaryLongPressMoveUpdateRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); };
+        D4.validateTarget<$flutter_18.LongPressGestureRecognizer>(target, 'LongPressGestureRecognizer').onTertiaryLongPressMoveUpdate = onTertiaryLongPressMoveUpdateRaw == null ? null : ($flutter_18.LongPressMoveUpdateDetails p0) async { D4.callInterpreterCallback(visitor!, onTertiaryLongPressMoveUpdateRaw, [p0]); await Future<void>.value(); };
       },
       'onTertiaryLongPressUp': (visitor, target, value) {
         final onTertiaryLongPressUpRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onTertiaryLongPressUp');
-        D4.validateTarget<$flutter_18.LongPressGestureRecognizer>(target, 'LongPressGestureRecognizer').onTertiaryLongPressUp = onTertiaryLongPressUpRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onTertiaryLongPressUpRaw, []); await Future.delayed(const Duration(milliseconds: 1)); };
+        D4.validateTarget<$flutter_18.LongPressGestureRecognizer>(target, 'LongPressGestureRecognizer').onTertiaryLongPressUp = onTertiaryLongPressUpRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onTertiaryLongPressUpRaw, []); await Future<void>.value(); };
       },
       'onTertiaryLongPressEnd': (visitor, target, value) {
         final onTertiaryLongPressEndRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onTertiaryLongPressEnd');
-        D4.validateTarget<$flutter_18.LongPressGestureRecognizer>(target, 'LongPressGestureRecognizer').onTertiaryLongPressEnd = onTertiaryLongPressEndRaw == null ? null : ($flutter_18.LongPressEndDetails p0) async { D4.callInterpreterCallback(visitor!, onTertiaryLongPressEndRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); };
+        D4.validateTarget<$flutter_18.LongPressGestureRecognizer>(target, 'LongPressGestureRecognizer').onTertiaryLongPressEnd = onTertiaryLongPressEndRaw == null ? null : ($flutter_18.LongPressEndDetails p0) async { D4.callInterpreterCallback(visitor!, onTertiaryLongPressEndRaw, [p0]); await Future<void>.value(); };
       },
     },
     methods: {
@@ -8052,23 +8052,23 @@ BridgedClass _createDragGestureRecognizerBridge() {
         D4.validateTarget<$flutter_20.DragGestureRecognizer>(target, 'DragGestureRecognizer').multitouchDragStrategy = D4.extractBridgedArg<$flutter_25.MultitouchDragStrategy>(value, 'multitouchDragStrategy'),
       'onDown': (visitor, target, value) {
         final onDownRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onDown');
-        D4.validateTarget<$flutter_20.DragGestureRecognizer>(target, 'DragGestureRecognizer').onDown = onDownRaw == null ? null : ($flutter_11.DragDownDetails p0) async { D4.callInterpreterCallback(visitor!, onDownRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); };
+        D4.validateTarget<$flutter_20.DragGestureRecognizer>(target, 'DragGestureRecognizer').onDown = onDownRaw == null ? null : ($flutter_11.DragDownDetails p0) async { D4.callInterpreterCallback(visitor!, onDownRaw, [p0]); await Future<void>.value(); };
       },
       'onStart': (visitor, target, value) {
         final onStartRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onStart');
-        D4.validateTarget<$flutter_20.DragGestureRecognizer>(target, 'DragGestureRecognizer').onStart = onStartRaw == null ? null : ($flutter_11.DragStartDetails p0) async { D4.callInterpreterCallback(visitor!, onStartRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); };
+        D4.validateTarget<$flutter_20.DragGestureRecognizer>(target, 'DragGestureRecognizer').onStart = onStartRaw == null ? null : ($flutter_11.DragStartDetails p0) async { D4.callInterpreterCallback(visitor!, onStartRaw, [p0]); await Future<void>.value(); };
       },
       'onUpdate': (visitor, target, value) {
         final onUpdateRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onUpdate');
-        D4.validateTarget<$flutter_20.DragGestureRecognizer>(target, 'DragGestureRecognizer').onUpdate = onUpdateRaw == null ? null : ($flutter_11.DragUpdateDetails p0) async { D4.callInterpreterCallback(visitor!, onUpdateRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); };
+        D4.validateTarget<$flutter_20.DragGestureRecognizer>(target, 'DragGestureRecognizer').onUpdate = onUpdateRaw == null ? null : ($flutter_11.DragUpdateDetails p0) async { D4.callInterpreterCallback(visitor!, onUpdateRaw, [p0]); await Future<void>.value(); };
       },
       'onEnd': (visitor, target, value) {
         final onEndRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onEnd');
-        D4.validateTarget<$flutter_20.DragGestureRecognizer>(target, 'DragGestureRecognizer').onEnd = onEndRaw == null ? null : ($flutter_11.DragEndDetails p0) async { D4.callInterpreterCallback(visitor!, onEndRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); };
+        D4.validateTarget<$flutter_20.DragGestureRecognizer>(target, 'DragGestureRecognizer').onEnd = onEndRaw == null ? null : ($flutter_11.DragEndDetails p0) async { D4.callInterpreterCallback(visitor!, onEndRaw, [p0]); await Future<void>.value(); };
       },
       'onCancel': (visitor, target, value) {
         final onCancelRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onCancel');
-        D4.validateTarget<$flutter_20.DragGestureRecognizer>(target, 'DragGestureRecognizer').onCancel = onCancelRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onCancelRaw, []); await Future.delayed(const Duration(milliseconds: 1)); };
+        D4.validateTarget<$flutter_20.DragGestureRecognizer>(target, 'DragGestureRecognizer').onCancel = onCancelRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onCancelRaw, []); await Future<void>.value(); };
       },
       'minFlingDistance': (visitor, target, value) => 
         D4.validateTarget<$flutter_20.DragGestureRecognizer>(target, 'DragGestureRecognizer').minFlingDistance = D4.extractBridgedArgOrNull<double>(value, 'minFlingDistance'),
@@ -8430,23 +8430,23 @@ BridgedClass _createVerticalDragGestureRecognizerBridge() {
         D4.validateTarget<$flutter_20.VerticalDragGestureRecognizer>(target, 'VerticalDragGestureRecognizer').multitouchDragStrategy = D4.extractBridgedArg<$flutter_25.MultitouchDragStrategy>(value, 'multitouchDragStrategy'),
       'onDown': (visitor, target, value) {
         final onDownRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onDown');
-        D4.validateTarget<$flutter_20.VerticalDragGestureRecognizer>(target, 'VerticalDragGestureRecognizer').onDown = onDownRaw == null ? null : ($flutter_11.DragDownDetails p0) async { D4.callInterpreterCallback(visitor!, onDownRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); };
+        D4.validateTarget<$flutter_20.VerticalDragGestureRecognizer>(target, 'VerticalDragGestureRecognizer').onDown = onDownRaw == null ? null : ($flutter_11.DragDownDetails p0) async { D4.callInterpreterCallback(visitor!, onDownRaw, [p0]); await Future<void>.value(); };
       },
       'onStart': (visitor, target, value) {
         final onStartRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onStart');
-        D4.validateTarget<$flutter_20.VerticalDragGestureRecognizer>(target, 'VerticalDragGestureRecognizer').onStart = onStartRaw == null ? null : ($flutter_11.DragStartDetails p0) async { D4.callInterpreterCallback(visitor!, onStartRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); };
+        D4.validateTarget<$flutter_20.VerticalDragGestureRecognizer>(target, 'VerticalDragGestureRecognizer').onStart = onStartRaw == null ? null : ($flutter_11.DragStartDetails p0) async { D4.callInterpreterCallback(visitor!, onStartRaw, [p0]); await Future<void>.value(); };
       },
       'onUpdate': (visitor, target, value) {
         final onUpdateRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onUpdate');
-        D4.validateTarget<$flutter_20.VerticalDragGestureRecognizer>(target, 'VerticalDragGestureRecognizer').onUpdate = onUpdateRaw == null ? null : ($flutter_11.DragUpdateDetails p0) async { D4.callInterpreterCallback(visitor!, onUpdateRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); };
+        D4.validateTarget<$flutter_20.VerticalDragGestureRecognizer>(target, 'VerticalDragGestureRecognizer').onUpdate = onUpdateRaw == null ? null : ($flutter_11.DragUpdateDetails p0) async { D4.callInterpreterCallback(visitor!, onUpdateRaw, [p0]); await Future<void>.value(); };
       },
       'onEnd': (visitor, target, value) {
         final onEndRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onEnd');
-        D4.validateTarget<$flutter_20.VerticalDragGestureRecognizer>(target, 'VerticalDragGestureRecognizer').onEnd = onEndRaw == null ? null : ($flutter_11.DragEndDetails p0) async { D4.callInterpreterCallback(visitor!, onEndRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); };
+        D4.validateTarget<$flutter_20.VerticalDragGestureRecognizer>(target, 'VerticalDragGestureRecognizer').onEnd = onEndRaw == null ? null : ($flutter_11.DragEndDetails p0) async { D4.callInterpreterCallback(visitor!, onEndRaw, [p0]); await Future<void>.value(); };
       },
       'onCancel': (visitor, target, value) {
         final onCancelRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onCancel');
-        D4.validateTarget<$flutter_20.VerticalDragGestureRecognizer>(target, 'VerticalDragGestureRecognizer').onCancel = onCancelRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onCancelRaw, []); await Future.delayed(const Duration(milliseconds: 1)); };
+        D4.validateTarget<$flutter_20.VerticalDragGestureRecognizer>(target, 'VerticalDragGestureRecognizer').onCancel = onCancelRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onCancelRaw, []); await Future<void>.value(); };
       },
       'minFlingDistance': (visitor, target, value) => 
         D4.validateTarget<$flutter_20.VerticalDragGestureRecognizer>(target, 'VerticalDragGestureRecognizer').minFlingDistance = D4.extractBridgedArgOrNull<double>(value, 'minFlingDistance'),
@@ -8811,23 +8811,23 @@ BridgedClass _createHorizontalDragGestureRecognizerBridge() {
         D4.validateTarget<$flutter_20.HorizontalDragGestureRecognizer>(target, 'HorizontalDragGestureRecognizer').multitouchDragStrategy = D4.extractBridgedArg<$flutter_25.MultitouchDragStrategy>(value, 'multitouchDragStrategy'),
       'onDown': (visitor, target, value) {
         final onDownRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onDown');
-        D4.validateTarget<$flutter_20.HorizontalDragGestureRecognizer>(target, 'HorizontalDragGestureRecognizer').onDown = onDownRaw == null ? null : ($flutter_11.DragDownDetails p0) async { D4.callInterpreterCallback(visitor!, onDownRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); };
+        D4.validateTarget<$flutter_20.HorizontalDragGestureRecognizer>(target, 'HorizontalDragGestureRecognizer').onDown = onDownRaw == null ? null : ($flutter_11.DragDownDetails p0) async { D4.callInterpreterCallback(visitor!, onDownRaw, [p0]); await Future<void>.value(); };
       },
       'onStart': (visitor, target, value) {
         final onStartRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onStart');
-        D4.validateTarget<$flutter_20.HorizontalDragGestureRecognizer>(target, 'HorizontalDragGestureRecognizer').onStart = onStartRaw == null ? null : ($flutter_11.DragStartDetails p0) async { D4.callInterpreterCallback(visitor!, onStartRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); };
+        D4.validateTarget<$flutter_20.HorizontalDragGestureRecognizer>(target, 'HorizontalDragGestureRecognizer').onStart = onStartRaw == null ? null : ($flutter_11.DragStartDetails p0) async { D4.callInterpreterCallback(visitor!, onStartRaw, [p0]); await Future<void>.value(); };
       },
       'onUpdate': (visitor, target, value) {
         final onUpdateRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onUpdate');
-        D4.validateTarget<$flutter_20.HorizontalDragGestureRecognizer>(target, 'HorizontalDragGestureRecognizer').onUpdate = onUpdateRaw == null ? null : ($flutter_11.DragUpdateDetails p0) async { D4.callInterpreterCallback(visitor!, onUpdateRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); };
+        D4.validateTarget<$flutter_20.HorizontalDragGestureRecognizer>(target, 'HorizontalDragGestureRecognizer').onUpdate = onUpdateRaw == null ? null : ($flutter_11.DragUpdateDetails p0) async { D4.callInterpreterCallback(visitor!, onUpdateRaw, [p0]); await Future<void>.value(); };
       },
       'onEnd': (visitor, target, value) {
         final onEndRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onEnd');
-        D4.validateTarget<$flutter_20.HorizontalDragGestureRecognizer>(target, 'HorizontalDragGestureRecognizer').onEnd = onEndRaw == null ? null : ($flutter_11.DragEndDetails p0) async { D4.callInterpreterCallback(visitor!, onEndRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); };
+        D4.validateTarget<$flutter_20.HorizontalDragGestureRecognizer>(target, 'HorizontalDragGestureRecognizer').onEnd = onEndRaw == null ? null : ($flutter_11.DragEndDetails p0) async { D4.callInterpreterCallback(visitor!, onEndRaw, [p0]); await Future<void>.value(); };
       },
       'onCancel': (visitor, target, value) {
         final onCancelRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onCancel');
-        D4.validateTarget<$flutter_20.HorizontalDragGestureRecognizer>(target, 'HorizontalDragGestureRecognizer').onCancel = onCancelRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onCancelRaw, []); await Future.delayed(const Duration(milliseconds: 1)); };
+        D4.validateTarget<$flutter_20.HorizontalDragGestureRecognizer>(target, 'HorizontalDragGestureRecognizer').onCancel = onCancelRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onCancelRaw, []); await Future<void>.value(); };
       },
       'minFlingDistance': (visitor, target, value) => 
         D4.validateTarget<$flutter_20.HorizontalDragGestureRecognizer>(target, 'HorizontalDragGestureRecognizer').minFlingDistance = D4.extractBridgedArgOrNull<double>(value, 'minFlingDistance'),
@@ -9192,23 +9192,23 @@ BridgedClass _createPanGestureRecognizerBridge() {
         D4.validateTarget<$flutter_20.PanGestureRecognizer>(target, 'PanGestureRecognizer').multitouchDragStrategy = D4.extractBridgedArg<$flutter_25.MultitouchDragStrategy>(value, 'multitouchDragStrategy'),
       'onDown': (visitor, target, value) {
         final onDownRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onDown');
-        D4.validateTarget<$flutter_20.PanGestureRecognizer>(target, 'PanGestureRecognizer').onDown = onDownRaw == null ? null : ($flutter_11.DragDownDetails p0) async { D4.callInterpreterCallback(visitor!, onDownRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); };
+        D4.validateTarget<$flutter_20.PanGestureRecognizer>(target, 'PanGestureRecognizer').onDown = onDownRaw == null ? null : ($flutter_11.DragDownDetails p0) async { D4.callInterpreterCallback(visitor!, onDownRaw, [p0]); await Future<void>.value(); };
       },
       'onStart': (visitor, target, value) {
         final onStartRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onStart');
-        D4.validateTarget<$flutter_20.PanGestureRecognizer>(target, 'PanGestureRecognizer').onStart = onStartRaw == null ? null : ($flutter_11.DragStartDetails p0) async { D4.callInterpreterCallback(visitor!, onStartRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); };
+        D4.validateTarget<$flutter_20.PanGestureRecognizer>(target, 'PanGestureRecognizer').onStart = onStartRaw == null ? null : ($flutter_11.DragStartDetails p0) async { D4.callInterpreterCallback(visitor!, onStartRaw, [p0]); await Future<void>.value(); };
       },
       'onUpdate': (visitor, target, value) {
         final onUpdateRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onUpdate');
-        D4.validateTarget<$flutter_20.PanGestureRecognizer>(target, 'PanGestureRecognizer').onUpdate = onUpdateRaw == null ? null : ($flutter_11.DragUpdateDetails p0) async { D4.callInterpreterCallback(visitor!, onUpdateRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); };
+        D4.validateTarget<$flutter_20.PanGestureRecognizer>(target, 'PanGestureRecognizer').onUpdate = onUpdateRaw == null ? null : ($flutter_11.DragUpdateDetails p0) async { D4.callInterpreterCallback(visitor!, onUpdateRaw, [p0]); await Future<void>.value(); };
       },
       'onEnd': (visitor, target, value) {
         final onEndRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onEnd');
-        D4.validateTarget<$flutter_20.PanGestureRecognizer>(target, 'PanGestureRecognizer').onEnd = onEndRaw == null ? null : ($flutter_11.DragEndDetails p0) async { D4.callInterpreterCallback(visitor!, onEndRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); };
+        D4.validateTarget<$flutter_20.PanGestureRecognizer>(target, 'PanGestureRecognizer').onEnd = onEndRaw == null ? null : ($flutter_11.DragEndDetails p0) async { D4.callInterpreterCallback(visitor!, onEndRaw, [p0]); await Future<void>.value(); };
       },
       'onCancel': (visitor, target, value) {
         final onCancelRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onCancel');
-        D4.validateTarget<$flutter_20.PanGestureRecognizer>(target, 'PanGestureRecognizer').onCancel = onCancelRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onCancelRaw, []); await Future.delayed(const Duration(milliseconds: 1)); };
+        D4.validateTarget<$flutter_20.PanGestureRecognizer>(target, 'PanGestureRecognizer').onCancel = onCancelRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onCancelRaw, []); await Future<void>.value(); };
       },
       'minFlingDistance': (visitor, target, value) => 
         D4.validateTarget<$flutter_20.PanGestureRecognizer>(target, 'PanGestureRecognizer').minFlingDistance = D4.extractBridgedArgOrNull<double>(value, 'minFlingDistance'),
@@ -11281,51 +11281,51 @@ BridgedClass _createTapGestureRecognizerBridge() {
         D4.validateTarget<$flutter_28.TapGestureRecognizer>(target, 'TapGestureRecognizer').team = D4.extractBridgedArgOrNull<$flutter_30.GestureArenaTeam>(value, 'team'),
       'onTapDown': (visitor, target, value) {
         final onTapDownRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onTapDown');
-        D4.validateTarget<$flutter_28.TapGestureRecognizer>(target, 'TapGestureRecognizer').onTapDown = onTapDownRaw == null ? null : ($flutter_28.TapDownDetails p0) async { D4.callInterpreterCallback(visitor!, onTapDownRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); };
+        D4.validateTarget<$flutter_28.TapGestureRecognizer>(target, 'TapGestureRecognizer').onTapDown = onTapDownRaw == null ? null : ($flutter_28.TapDownDetails p0) async { D4.callInterpreterCallback(visitor!, onTapDownRaw, [p0]); await Future<void>.value(); };
       },
       'onTapUp': (visitor, target, value) {
         final onTapUpRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onTapUp');
-        D4.validateTarget<$flutter_28.TapGestureRecognizer>(target, 'TapGestureRecognizer').onTapUp = onTapUpRaw == null ? null : ($flutter_28.TapUpDetails p0) async { D4.callInterpreterCallback(visitor!, onTapUpRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); };
+        D4.validateTarget<$flutter_28.TapGestureRecognizer>(target, 'TapGestureRecognizer').onTapUp = onTapUpRaw == null ? null : ($flutter_28.TapUpDetails p0) async { D4.callInterpreterCallback(visitor!, onTapUpRaw, [p0]); await Future<void>.value(); };
       },
       'onTap': (visitor, target, value) {
         final onTapRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onTap');
-        D4.validateTarget<$flutter_28.TapGestureRecognizer>(target, 'TapGestureRecognizer').onTap = onTapRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onTapRaw, []); await Future.delayed(const Duration(milliseconds: 1)); };
+        D4.validateTarget<$flutter_28.TapGestureRecognizer>(target, 'TapGestureRecognizer').onTap = onTapRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onTapRaw, []); await Future<void>.value(); };
       },
       'onTapMove': (visitor, target, value) {
         final onTapMoveRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onTapMove');
-        D4.validateTarget<$flutter_28.TapGestureRecognizer>(target, 'TapGestureRecognizer').onTapMove = onTapMoveRaw == null ? null : ($flutter_28.TapMoveDetails p0) async { D4.callInterpreterCallback(visitor!, onTapMoveRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); };
+        D4.validateTarget<$flutter_28.TapGestureRecognizer>(target, 'TapGestureRecognizer').onTapMove = onTapMoveRaw == null ? null : ($flutter_28.TapMoveDetails p0) async { D4.callInterpreterCallback(visitor!, onTapMoveRaw, [p0]); await Future<void>.value(); };
       },
       'onTapCancel': (visitor, target, value) {
         final onTapCancelRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onTapCancel');
-        D4.validateTarget<$flutter_28.TapGestureRecognizer>(target, 'TapGestureRecognizer').onTapCancel = onTapCancelRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onTapCancelRaw, []); await Future.delayed(const Duration(milliseconds: 1)); };
+        D4.validateTarget<$flutter_28.TapGestureRecognizer>(target, 'TapGestureRecognizer').onTapCancel = onTapCancelRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onTapCancelRaw, []); await Future<void>.value(); };
       },
       'onSecondaryTap': (visitor, target, value) {
         final onSecondaryTapRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onSecondaryTap');
-        D4.validateTarget<$flutter_28.TapGestureRecognizer>(target, 'TapGestureRecognizer').onSecondaryTap = onSecondaryTapRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onSecondaryTapRaw, []); await Future.delayed(const Duration(milliseconds: 1)); };
+        D4.validateTarget<$flutter_28.TapGestureRecognizer>(target, 'TapGestureRecognizer').onSecondaryTap = onSecondaryTapRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onSecondaryTapRaw, []); await Future<void>.value(); };
       },
       'onSecondaryTapDown': (visitor, target, value) {
         final onSecondaryTapDownRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onSecondaryTapDown');
-        D4.validateTarget<$flutter_28.TapGestureRecognizer>(target, 'TapGestureRecognizer').onSecondaryTapDown = onSecondaryTapDownRaw == null ? null : ($flutter_28.TapDownDetails p0) async { D4.callInterpreterCallback(visitor!, onSecondaryTapDownRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); };
+        D4.validateTarget<$flutter_28.TapGestureRecognizer>(target, 'TapGestureRecognizer').onSecondaryTapDown = onSecondaryTapDownRaw == null ? null : ($flutter_28.TapDownDetails p0) async { D4.callInterpreterCallback(visitor!, onSecondaryTapDownRaw, [p0]); await Future<void>.value(); };
       },
       'onSecondaryTapUp': (visitor, target, value) {
         final onSecondaryTapUpRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onSecondaryTapUp');
-        D4.validateTarget<$flutter_28.TapGestureRecognizer>(target, 'TapGestureRecognizer').onSecondaryTapUp = onSecondaryTapUpRaw == null ? null : ($flutter_28.TapUpDetails p0) async { D4.callInterpreterCallback(visitor!, onSecondaryTapUpRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); };
+        D4.validateTarget<$flutter_28.TapGestureRecognizer>(target, 'TapGestureRecognizer').onSecondaryTapUp = onSecondaryTapUpRaw == null ? null : ($flutter_28.TapUpDetails p0) async { D4.callInterpreterCallback(visitor!, onSecondaryTapUpRaw, [p0]); await Future<void>.value(); };
       },
       'onSecondaryTapCancel': (visitor, target, value) {
         final onSecondaryTapCancelRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onSecondaryTapCancel');
-        D4.validateTarget<$flutter_28.TapGestureRecognizer>(target, 'TapGestureRecognizer').onSecondaryTapCancel = onSecondaryTapCancelRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onSecondaryTapCancelRaw, []); await Future.delayed(const Duration(milliseconds: 1)); };
+        D4.validateTarget<$flutter_28.TapGestureRecognizer>(target, 'TapGestureRecognizer').onSecondaryTapCancel = onSecondaryTapCancelRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onSecondaryTapCancelRaw, []); await Future<void>.value(); };
       },
       'onTertiaryTapDown': (visitor, target, value) {
         final onTertiaryTapDownRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onTertiaryTapDown');
-        D4.validateTarget<$flutter_28.TapGestureRecognizer>(target, 'TapGestureRecognizer').onTertiaryTapDown = onTertiaryTapDownRaw == null ? null : ($flutter_28.TapDownDetails p0) async { D4.callInterpreterCallback(visitor!, onTertiaryTapDownRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); };
+        D4.validateTarget<$flutter_28.TapGestureRecognizer>(target, 'TapGestureRecognizer').onTertiaryTapDown = onTertiaryTapDownRaw == null ? null : ($flutter_28.TapDownDetails p0) async { D4.callInterpreterCallback(visitor!, onTertiaryTapDownRaw, [p0]); await Future<void>.value(); };
       },
       'onTertiaryTapUp': (visitor, target, value) {
         final onTertiaryTapUpRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onTertiaryTapUp');
-        D4.validateTarget<$flutter_28.TapGestureRecognizer>(target, 'TapGestureRecognizer').onTertiaryTapUp = onTertiaryTapUpRaw == null ? null : ($flutter_28.TapUpDetails p0) async { D4.callInterpreterCallback(visitor!, onTertiaryTapUpRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); };
+        D4.validateTarget<$flutter_28.TapGestureRecognizer>(target, 'TapGestureRecognizer').onTertiaryTapUp = onTertiaryTapUpRaw == null ? null : ($flutter_28.TapUpDetails p0) async { D4.callInterpreterCallback(visitor!, onTertiaryTapUpRaw, [p0]); await Future<void>.value(); };
       },
       'onTertiaryTapCancel': (visitor, target, value) {
         final onTertiaryTapCancelRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onTertiaryTapCancel');
-        D4.validateTarget<$flutter_28.TapGestureRecognizer>(target, 'TapGestureRecognizer').onTertiaryTapCancel = onTertiaryTapCancelRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onTertiaryTapCancelRaw, []); await Future.delayed(const Duration(milliseconds: 1)); };
+        D4.validateTarget<$flutter_28.TapGestureRecognizer>(target, 'TapGestureRecognizer').onTertiaryTapCancel = onTertiaryTapCancelRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onTertiaryTapCancelRaw, []); await Future<void>.value(); };
       },
     },
     methods: {
@@ -11691,15 +11691,15 @@ BridgedClass _createDoubleTapGestureRecognizerBridge() {
         D4.validateTarget<$flutter_22.DoubleTapGestureRecognizer>(target, 'DoubleTapGestureRecognizer').supportedDevices = value == null ? null : D4.coerceSet<PointerDeviceKind>(value, 'supportedDevices'),
       'onDoubleTapDown': (visitor, target, value) {
         final onDoubleTapDownRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onDoubleTapDown');
-        D4.validateTarget<$flutter_22.DoubleTapGestureRecognizer>(target, 'DoubleTapGestureRecognizer').onDoubleTapDown = onDoubleTapDownRaw == null ? null : ($flutter_28.TapDownDetails p0) async { D4.callInterpreterCallback(visitor!, onDoubleTapDownRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); };
+        D4.validateTarget<$flutter_22.DoubleTapGestureRecognizer>(target, 'DoubleTapGestureRecognizer').onDoubleTapDown = onDoubleTapDownRaw == null ? null : ($flutter_28.TapDownDetails p0) async { D4.callInterpreterCallback(visitor!, onDoubleTapDownRaw, [p0]); await Future<void>.value(); };
       },
       'onDoubleTap': (visitor, target, value) {
         final onDoubleTapRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onDoubleTap');
-        D4.validateTarget<$flutter_22.DoubleTapGestureRecognizer>(target, 'DoubleTapGestureRecognizer').onDoubleTap = onDoubleTapRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onDoubleTapRaw, []); await Future.delayed(const Duration(milliseconds: 1)); };
+        D4.validateTarget<$flutter_22.DoubleTapGestureRecognizer>(target, 'DoubleTapGestureRecognizer').onDoubleTap = onDoubleTapRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onDoubleTapRaw, []); await Future<void>.value(); };
       },
       'onDoubleTapCancel': (visitor, target, value) {
         final onDoubleTapCancelRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onDoubleTapCancel');
-        D4.validateTarget<$flutter_22.DoubleTapGestureRecognizer>(target, 'DoubleTapGestureRecognizer').onDoubleTapCancel = onDoubleTapCancelRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onDoubleTapCancelRaw, []); await Future.delayed(const Duration(milliseconds: 1)); };
+        D4.validateTarget<$flutter_22.DoubleTapGestureRecognizer>(target, 'DoubleTapGestureRecognizer').onDoubleTapCancel = onDoubleTapCancelRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onDoubleTapCancelRaw, []); await Future<void>.value(); };
       },
     },
     methods: {
@@ -11932,25 +11932,25 @@ BridgedClass _createMultiTapGestureRecognizerBridge() {
         D4.validateTarget<$flutter_22.MultiTapGestureRecognizer>(target, 'MultiTapGestureRecognizer').supportedDevices = value == null ? null : D4.coerceSet<PointerDeviceKind>(value, 'supportedDevices'),
       'onTapDown': (visitor, target, value) {
         final onTapDownRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onTapDown');
-        D4.validateTarget<$flutter_22.MultiTapGestureRecognizer>(target, 'MultiTapGestureRecognizer').onTapDown = onTapDownRaw == null ? null : (int p0, $flutter_28.TapDownDetails p1) async { D4.callInterpreterCallback(visitor!, onTapDownRaw, [p0, p1]); await Future.delayed(const Duration(milliseconds: 1)); };
+        D4.validateTarget<$flutter_22.MultiTapGestureRecognizer>(target, 'MultiTapGestureRecognizer').onTapDown = onTapDownRaw == null ? null : (int p0, $flutter_28.TapDownDetails p1) async { D4.callInterpreterCallback(visitor!, onTapDownRaw, [p0, p1]); await Future<void>.value(); };
       },
       'onTapUp': (visitor, target, value) {
         final onTapUpRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onTapUp');
-        D4.validateTarget<$flutter_22.MultiTapGestureRecognizer>(target, 'MultiTapGestureRecognizer').onTapUp = onTapUpRaw == null ? null : (int p0, $flutter_28.TapUpDetails p1) async { D4.callInterpreterCallback(visitor!, onTapUpRaw, [p0, p1]); await Future.delayed(const Duration(milliseconds: 1)); };
+        D4.validateTarget<$flutter_22.MultiTapGestureRecognizer>(target, 'MultiTapGestureRecognizer').onTapUp = onTapUpRaw == null ? null : (int p0, $flutter_28.TapUpDetails p1) async { D4.callInterpreterCallback(visitor!, onTapUpRaw, [p0, p1]); await Future<void>.value(); };
       },
       'onTap': (visitor, target, value) {
         final onTapRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onTap');
-        D4.validateTarget<$flutter_22.MultiTapGestureRecognizer>(target, 'MultiTapGestureRecognizer').onTap = onTapRaw == null ? null : (int p0) async { D4.callInterpreterCallback(visitor!, onTapRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); };
+        D4.validateTarget<$flutter_22.MultiTapGestureRecognizer>(target, 'MultiTapGestureRecognizer').onTap = onTapRaw == null ? null : (int p0) async { D4.callInterpreterCallback(visitor!, onTapRaw, [p0]); await Future<void>.value(); };
       },
       'onTapCancel': (visitor, target, value) {
         final onTapCancelRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onTapCancel');
-        D4.validateTarget<$flutter_22.MultiTapGestureRecognizer>(target, 'MultiTapGestureRecognizer').onTapCancel = onTapCancelRaw == null ? null : (int p0) async { D4.callInterpreterCallback(visitor!, onTapCancelRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); };
+        D4.validateTarget<$flutter_22.MultiTapGestureRecognizer>(target, 'MultiTapGestureRecognizer').onTapCancel = onTapCancelRaw == null ? null : (int p0) async { D4.callInterpreterCallback(visitor!, onTapCancelRaw, [p0]); await Future<void>.value(); };
       },
       'longTapDelay': (visitor, target, value) => 
         D4.validateTarget<$flutter_22.MultiTapGestureRecognizer>(target, 'MultiTapGestureRecognizer').longTapDelay = D4.extractBridgedArg<Duration>(value, 'longTapDelay'),
       'onLongTapDown': (visitor, target, value) {
         final onLongTapDownRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onLongTapDown');
-        D4.validateTarget<$flutter_22.MultiTapGestureRecognizer>(target, 'MultiTapGestureRecognizer').onLongTapDown = onLongTapDownRaw == null ? null : (int p0, $flutter_28.TapDownDetails p1) async { D4.callInterpreterCallback(visitor!, onLongTapDownRaw, [p0, p1]); await Future.delayed(const Duration(milliseconds: 1)); };
+        D4.validateTarget<$flutter_22.MultiTapGestureRecognizer>(target, 'MultiTapGestureRecognizer').onLongTapDown = onLongTapDownRaw == null ? null : (int p0, $flutter_28.TapDownDetails p1) async { D4.callInterpreterCallback(visitor!, onLongTapDownRaw, [p0, p1]); await Future<void>.value(); };
       },
     },
     methods: {
@@ -12381,15 +12381,15 @@ BridgedClass _createSerialTapGestureRecognizerBridge() {
         D4.validateTarget<$flutter_22.SerialTapGestureRecognizer>(target, 'SerialTapGestureRecognizer').supportedDevices = value == null ? null : D4.coerceSet<PointerDeviceKind>(value, 'supportedDevices'),
       'onSerialTapDown': (visitor, target, value) {
         final onSerialTapDownRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onSerialTapDown');
-        D4.validateTarget<$flutter_22.SerialTapGestureRecognizer>(target, 'SerialTapGestureRecognizer').onSerialTapDown = onSerialTapDownRaw == null ? null : ($flutter_22.SerialTapDownDetails p0) async { D4.callInterpreterCallback(visitor!, onSerialTapDownRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); };
+        D4.validateTarget<$flutter_22.SerialTapGestureRecognizer>(target, 'SerialTapGestureRecognizer').onSerialTapDown = onSerialTapDownRaw == null ? null : ($flutter_22.SerialTapDownDetails p0) async { D4.callInterpreterCallback(visitor!, onSerialTapDownRaw, [p0]); await Future<void>.value(); };
       },
       'onSerialTapCancel': (visitor, target, value) {
         final onSerialTapCancelRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onSerialTapCancel');
-        D4.validateTarget<$flutter_22.SerialTapGestureRecognizer>(target, 'SerialTapGestureRecognizer').onSerialTapCancel = onSerialTapCancelRaw == null ? null : ($flutter_22.SerialTapCancelDetails p0) async { D4.callInterpreterCallback(visitor!, onSerialTapCancelRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); };
+        D4.validateTarget<$flutter_22.SerialTapGestureRecognizer>(target, 'SerialTapGestureRecognizer').onSerialTapCancel = onSerialTapCancelRaw == null ? null : ($flutter_22.SerialTapCancelDetails p0) async { D4.callInterpreterCallback(visitor!, onSerialTapCancelRaw, [p0]); await Future<void>.value(); };
       },
       'onSerialTapUp': (visitor, target, value) {
         final onSerialTapUpRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onSerialTapUp');
-        D4.validateTarget<$flutter_22.SerialTapGestureRecognizer>(target, 'SerialTapGestureRecognizer').onSerialTapUp = onSerialTapUpRaw == null ? null : ($flutter_22.SerialTapUpDetails p0) async { D4.callInterpreterCallback(visitor!, onSerialTapUpRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); };
+        D4.validateTarget<$flutter_22.SerialTapGestureRecognizer>(target, 'SerialTapGestureRecognizer').onSerialTapUp = onSerialTapUpRaw == null ? null : ($flutter_22.SerialTapUpDetails p0) async { D4.callInterpreterCallback(visitor!, onSerialTapUpRaw, [p0]); await Future<void>.value(); };
       },
     },
     methods: {
@@ -12613,7 +12613,7 @@ BridgedClass _createPointerEventResamplerBridge() {
           throw ArgumentError('sample: Missing required argument "callback" at position 2');
         }
         final callbackRaw = positional[2];
-        t.sample(sampleTime, nextSampleTime, ($flutter_13.PointerEvent p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.sample(sampleTime, nextSampleTime, ($flutter_13.PointerEvent p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
         return null;
       },
       'stop': (visitor, target, positional, named, typeArgs) {
@@ -12623,7 +12623,7 @@ BridgedClass _createPointerEventResamplerBridge() {
           throw ArgumentError('stop: Missing required argument "callback" at position 0');
         }
         final callbackRaw = positional[0];
-        t.stop(($flutter_13.PointerEvent p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); });
+        t.stop(($flutter_13.PointerEvent p0) async { D4.callInterpreterCallback(visitor!, callbackRaw, [p0]); await Future<void>.value(); });
         return null;
       },
     },
@@ -12922,15 +12922,15 @@ BridgedClass _createScaleGestureRecognizerBridge() {
         D4.validateTarget<$flutter_27.ScaleGestureRecognizer>(target, 'ScaleGestureRecognizer').dragStartBehavior = D4.extractBridgedArg<$flutter_25.DragStartBehavior>(value, 'dragStartBehavior'),
       'onStart': (visitor, target, value) {
         final onStartRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onStart');
-        D4.validateTarget<$flutter_27.ScaleGestureRecognizer>(target, 'ScaleGestureRecognizer').onStart = onStartRaw == null ? null : ($flutter_27.ScaleStartDetails p0) async { D4.callInterpreterCallback(visitor!, onStartRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); };
+        D4.validateTarget<$flutter_27.ScaleGestureRecognizer>(target, 'ScaleGestureRecognizer').onStart = onStartRaw == null ? null : ($flutter_27.ScaleStartDetails p0) async { D4.callInterpreterCallback(visitor!, onStartRaw, [p0]); await Future<void>.value(); };
       },
       'onUpdate': (visitor, target, value) {
         final onUpdateRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onUpdate');
-        D4.validateTarget<$flutter_27.ScaleGestureRecognizer>(target, 'ScaleGestureRecognizer').onUpdate = onUpdateRaw == null ? null : ($flutter_27.ScaleUpdateDetails p0) async { D4.callInterpreterCallback(visitor!, onUpdateRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); };
+        D4.validateTarget<$flutter_27.ScaleGestureRecognizer>(target, 'ScaleGestureRecognizer').onUpdate = onUpdateRaw == null ? null : ($flutter_27.ScaleUpdateDetails p0) async { D4.callInterpreterCallback(visitor!, onUpdateRaw, [p0]); await Future<void>.value(); };
       },
       'onEnd': (visitor, target, value) {
         final onEndRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onEnd');
-        D4.validateTarget<$flutter_27.ScaleGestureRecognizer>(target, 'ScaleGestureRecognizer').onEnd = onEndRaw == null ? null : ($flutter_27.ScaleEndDetails p0) async { D4.callInterpreterCallback(visitor!, onEndRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); };
+        D4.validateTarget<$flutter_27.ScaleGestureRecognizer>(target, 'ScaleGestureRecognizer').onEnd = onEndRaw == null ? null : ($flutter_27.ScaleEndDetails p0) async { D4.callInterpreterCallback(visitor!, onEndRaw, [p0]); await Future<void>.value(); };
       },
       'trackpadScrollCausesScale': (visitor, target, value) => 
         D4.validateTarget<$flutter_27.ScaleGestureRecognizer>(target, 'ScaleGestureRecognizer').trackpadScrollCausesScale = D4.extractBridgedArg<bool>(value, 'trackpadScrollCausesScale'),
@@ -13596,35 +13596,35 @@ BridgedClass _createBaseTapAndDragGestureRecognizerBridge() {
         D4.validateTarget<$flutter_29.BaseTapAndDragGestureRecognizer>(target, 'BaseTapAndDragGestureRecognizer').eagerVictoryOnDrag = D4.extractBridgedArg<bool>(value, 'eagerVictoryOnDrag'),
       'onTapDown': (visitor, target, value) {
         final onTapDownRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onTapDown');
-        D4.validateTarget<$flutter_29.BaseTapAndDragGestureRecognizer>(target, 'BaseTapAndDragGestureRecognizer').onTapDown = onTapDownRaw == null ? null : ($flutter_29.TapDragDownDetails p0) async { D4.callInterpreterCallback(visitor!, onTapDownRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); };
+        D4.validateTarget<$flutter_29.BaseTapAndDragGestureRecognizer>(target, 'BaseTapAndDragGestureRecognizer').onTapDown = onTapDownRaw == null ? null : ($flutter_29.TapDragDownDetails p0) async { D4.callInterpreterCallback(visitor!, onTapDownRaw, [p0]); await Future<void>.value(); };
       },
       'onTapUp': (visitor, target, value) {
         final onTapUpRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onTapUp');
-        D4.validateTarget<$flutter_29.BaseTapAndDragGestureRecognizer>(target, 'BaseTapAndDragGestureRecognizer').onTapUp = onTapUpRaw == null ? null : ($flutter_29.TapDragUpDetails p0) async { D4.callInterpreterCallback(visitor!, onTapUpRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); };
+        D4.validateTarget<$flutter_29.BaseTapAndDragGestureRecognizer>(target, 'BaseTapAndDragGestureRecognizer').onTapUp = onTapUpRaw == null ? null : ($flutter_29.TapDragUpDetails p0) async { D4.callInterpreterCallback(visitor!, onTapUpRaw, [p0]); await Future<void>.value(); };
       },
       'onDragStart': (visitor, target, value) {
         final onDragStartRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onDragStart');
-        D4.validateTarget<$flutter_29.BaseTapAndDragGestureRecognizer>(target, 'BaseTapAndDragGestureRecognizer').onDragStart = onDragStartRaw == null ? null : ($flutter_29.TapDragStartDetails p0) async { D4.callInterpreterCallback(visitor!, onDragStartRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); };
+        D4.validateTarget<$flutter_29.BaseTapAndDragGestureRecognizer>(target, 'BaseTapAndDragGestureRecognizer').onDragStart = onDragStartRaw == null ? null : ($flutter_29.TapDragStartDetails p0) async { D4.callInterpreterCallback(visitor!, onDragStartRaw, [p0]); await Future<void>.value(); };
       },
       'onDragUpdate': (visitor, target, value) {
         final onDragUpdateRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onDragUpdate');
-        D4.validateTarget<$flutter_29.BaseTapAndDragGestureRecognizer>(target, 'BaseTapAndDragGestureRecognizer').onDragUpdate = onDragUpdateRaw == null ? null : ($flutter_29.TapDragUpdateDetails p0) async { D4.callInterpreterCallback(visitor!, onDragUpdateRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); };
+        D4.validateTarget<$flutter_29.BaseTapAndDragGestureRecognizer>(target, 'BaseTapAndDragGestureRecognizer').onDragUpdate = onDragUpdateRaw == null ? null : ($flutter_29.TapDragUpdateDetails p0) async { D4.callInterpreterCallback(visitor!, onDragUpdateRaw, [p0]); await Future<void>.value(); };
       },
       'onDragEnd': (visitor, target, value) {
         final onDragEndRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onDragEnd');
-        D4.validateTarget<$flutter_29.BaseTapAndDragGestureRecognizer>(target, 'BaseTapAndDragGestureRecognizer').onDragEnd = onDragEndRaw == null ? null : ($flutter_29.TapDragEndDetails p0) async { D4.callInterpreterCallback(visitor!, onDragEndRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); };
+        D4.validateTarget<$flutter_29.BaseTapAndDragGestureRecognizer>(target, 'BaseTapAndDragGestureRecognizer').onDragEnd = onDragEndRaw == null ? null : ($flutter_29.TapDragEndDetails p0) async { D4.callInterpreterCallback(visitor!, onDragEndRaw, [p0]); await Future<void>.value(); };
       },
       'onCancel': (visitor, target, value) {
         final onCancelRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onCancel');
-        D4.validateTarget<$flutter_29.BaseTapAndDragGestureRecognizer>(target, 'BaseTapAndDragGestureRecognizer').onCancel = onCancelRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onCancelRaw, []); await Future.delayed(const Duration(milliseconds: 1)); };
+        D4.validateTarget<$flutter_29.BaseTapAndDragGestureRecognizer>(target, 'BaseTapAndDragGestureRecognizer').onCancel = onCancelRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onCancelRaw, []); await Future<void>.value(); };
       },
       'onTapTrackStart': (visitor, target, value) {
         final onTapTrackStartRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onTapTrackStart');
-        D4.validateTarget<$flutter_29.BaseTapAndDragGestureRecognizer>(target, 'BaseTapAndDragGestureRecognizer').onTapTrackStart = onTapTrackStartRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onTapTrackStartRaw, []); await Future.delayed(const Duration(milliseconds: 1)); };
+        D4.validateTarget<$flutter_29.BaseTapAndDragGestureRecognizer>(target, 'BaseTapAndDragGestureRecognizer').onTapTrackStart = onTapTrackStartRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onTapTrackStartRaw, []); await Future<void>.value(); };
       },
       'onTapTrackReset': (visitor, target, value) {
         final onTapTrackResetRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onTapTrackReset');
-        D4.validateTarget<$flutter_29.BaseTapAndDragGestureRecognizer>(target, 'BaseTapAndDragGestureRecognizer').onTapTrackReset = onTapTrackResetRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onTapTrackResetRaw, []); await Future.delayed(const Duration(milliseconds: 1)); };
+        D4.validateTarget<$flutter_29.BaseTapAndDragGestureRecognizer>(target, 'BaseTapAndDragGestureRecognizer').onTapTrackReset = onTapTrackResetRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onTapTrackResetRaw, []); await Future<void>.value(); };
       },
     },
     methods: {
@@ -13946,35 +13946,35 @@ BridgedClass _createTapAndHorizontalDragGestureRecognizerBridge() {
         D4.validateTarget<$flutter_29.TapAndHorizontalDragGestureRecognizer>(target, 'TapAndHorizontalDragGestureRecognizer').eagerVictoryOnDrag = D4.extractBridgedArg<bool>(value, 'eagerVictoryOnDrag'),
       'onTapDown': (visitor, target, value) {
         final onTapDownRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onTapDown');
-        D4.validateTarget<$flutter_29.TapAndHorizontalDragGestureRecognizer>(target, 'TapAndHorizontalDragGestureRecognizer').onTapDown = onTapDownRaw == null ? null : ($flutter_29.TapDragDownDetails p0) async { D4.callInterpreterCallback(visitor!, onTapDownRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); };
+        D4.validateTarget<$flutter_29.TapAndHorizontalDragGestureRecognizer>(target, 'TapAndHorizontalDragGestureRecognizer').onTapDown = onTapDownRaw == null ? null : ($flutter_29.TapDragDownDetails p0) async { D4.callInterpreterCallback(visitor!, onTapDownRaw, [p0]); await Future<void>.value(); };
       },
       'onTapUp': (visitor, target, value) {
         final onTapUpRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onTapUp');
-        D4.validateTarget<$flutter_29.TapAndHorizontalDragGestureRecognizer>(target, 'TapAndHorizontalDragGestureRecognizer').onTapUp = onTapUpRaw == null ? null : ($flutter_29.TapDragUpDetails p0) async { D4.callInterpreterCallback(visitor!, onTapUpRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); };
+        D4.validateTarget<$flutter_29.TapAndHorizontalDragGestureRecognizer>(target, 'TapAndHorizontalDragGestureRecognizer').onTapUp = onTapUpRaw == null ? null : ($flutter_29.TapDragUpDetails p0) async { D4.callInterpreterCallback(visitor!, onTapUpRaw, [p0]); await Future<void>.value(); };
       },
       'onDragStart': (visitor, target, value) {
         final onDragStartRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onDragStart');
-        D4.validateTarget<$flutter_29.TapAndHorizontalDragGestureRecognizer>(target, 'TapAndHorizontalDragGestureRecognizer').onDragStart = onDragStartRaw == null ? null : ($flutter_29.TapDragStartDetails p0) async { D4.callInterpreterCallback(visitor!, onDragStartRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); };
+        D4.validateTarget<$flutter_29.TapAndHorizontalDragGestureRecognizer>(target, 'TapAndHorizontalDragGestureRecognizer').onDragStart = onDragStartRaw == null ? null : ($flutter_29.TapDragStartDetails p0) async { D4.callInterpreterCallback(visitor!, onDragStartRaw, [p0]); await Future<void>.value(); };
       },
       'onDragUpdate': (visitor, target, value) {
         final onDragUpdateRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onDragUpdate');
-        D4.validateTarget<$flutter_29.TapAndHorizontalDragGestureRecognizer>(target, 'TapAndHorizontalDragGestureRecognizer').onDragUpdate = onDragUpdateRaw == null ? null : ($flutter_29.TapDragUpdateDetails p0) async { D4.callInterpreterCallback(visitor!, onDragUpdateRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); };
+        D4.validateTarget<$flutter_29.TapAndHorizontalDragGestureRecognizer>(target, 'TapAndHorizontalDragGestureRecognizer').onDragUpdate = onDragUpdateRaw == null ? null : ($flutter_29.TapDragUpdateDetails p0) async { D4.callInterpreterCallback(visitor!, onDragUpdateRaw, [p0]); await Future<void>.value(); };
       },
       'onDragEnd': (visitor, target, value) {
         final onDragEndRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onDragEnd');
-        D4.validateTarget<$flutter_29.TapAndHorizontalDragGestureRecognizer>(target, 'TapAndHorizontalDragGestureRecognizer').onDragEnd = onDragEndRaw == null ? null : ($flutter_29.TapDragEndDetails p0) async { D4.callInterpreterCallback(visitor!, onDragEndRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); };
+        D4.validateTarget<$flutter_29.TapAndHorizontalDragGestureRecognizer>(target, 'TapAndHorizontalDragGestureRecognizer').onDragEnd = onDragEndRaw == null ? null : ($flutter_29.TapDragEndDetails p0) async { D4.callInterpreterCallback(visitor!, onDragEndRaw, [p0]); await Future<void>.value(); };
       },
       'onCancel': (visitor, target, value) {
         final onCancelRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onCancel');
-        D4.validateTarget<$flutter_29.TapAndHorizontalDragGestureRecognizer>(target, 'TapAndHorizontalDragGestureRecognizer').onCancel = onCancelRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onCancelRaw, []); await Future.delayed(const Duration(milliseconds: 1)); };
+        D4.validateTarget<$flutter_29.TapAndHorizontalDragGestureRecognizer>(target, 'TapAndHorizontalDragGestureRecognizer').onCancel = onCancelRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onCancelRaw, []); await Future<void>.value(); };
       },
       'onTapTrackStart': (visitor, target, value) {
         final onTapTrackStartRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onTapTrackStart');
-        D4.validateTarget<$flutter_29.TapAndHorizontalDragGestureRecognizer>(target, 'TapAndHorizontalDragGestureRecognizer').onTapTrackStart = onTapTrackStartRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onTapTrackStartRaw, []); await Future.delayed(const Duration(milliseconds: 1)); };
+        D4.validateTarget<$flutter_29.TapAndHorizontalDragGestureRecognizer>(target, 'TapAndHorizontalDragGestureRecognizer').onTapTrackStart = onTapTrackStartRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onTapTrackStartRaw, []); await Future<void>.value(); };
       },
       'onTapTrackReset': (visitor, target, value) {
         final onTapTrackResetRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onTapTrackReset');
-        D4.validateTarget<$flutter_29.TapAndHorizontalDragGestureRecognizer>(target, 'TapAndHorizontalDragGestureRecognizer').onTapTrackReset = onTapTrackResetRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onTapTrackResetRaw, []); await Future.delayed(const Duration(milliseconds: 1)); };
+        D4.validateTarget<$flutter_29.TapAndHorizontalDragGestureRecognizer>(target, 'TapAndHorizontalDragGestureRecognizer').onTapTrackReset = onTapTrackResetRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onTapTrackResetRaw, []); await Future<void>.value(); };
       },
     },
     methods: {
@@ -14299,35 +14299,35 @@ BridgedClass _createTapAndPanGestureRecognizerBridge() {
         D4.validateTarget<$flutter_29.TapAndPanGestureRecognizer>(target, 'TapAndPanGestureRecognizer').eagerVictoryOnDrag = D4.extractBridgedArg<bool>(value, 'eagerVictoryOnDrag'),
       'onTapDown': (visitor, target, value) {
         final onTapDownRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onTapDown');
-        D4.validateTarget<$flutter_29.TapAndPanGestureRecognizer>(target, 'TapAndPanGestureRecognizer').onTapDown = onTapDownRaw == null ? null : ($flutter_29.TapDragDownDetails p0) async { D4.callInterpreterCallback(visitor!, onTapDownRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); };
+        D4.validateTarget<$flutter_29.TapAndPanGestureRecognizer>(target, 'TapAndPanGestureRecognizer').onTapDown = onTapDownRaw == null ? null : ($flutter_29.TapDragDownDetails p0) async { D4.callInterpreterCallback(visitor!, onTapDownRaw, [p0]); await Future<void>.value(); };
       },
       'onTapUp': (visitor, target, value) {
         final onTapUpRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onTapUp');
-        D4.validateTarget<$flutter_29.TapAndPanGestureRecognizer>(target, 'TapAndPanGestureRecognizer').onTapUp = onTapUpRaw == null ? null : ($flutter_29.TapDragUpDetails p0) async { D4.callInterpreterCallback(visitor!, onTapUpRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); };
+        D4.validateTarget<$flutter_29.TapAndPanGestureRecognizer>(target, 'TapAndPanGestureRecognizer').onTapUp = onTapUpRaw == null ? null : ($flutter_29.TapDragUpDetails p0) async { D4.callInterpreterCallback(visitor!, onTapUpRaw, [p0]); await Future<void>.value(); };
       },
       'onDragStart': (visitor, target, value) {
         final onDragStartRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onDragStart');
-        D4.validateTarget<$flutter_29.TapAndPanGestureRecognizer>(target, 'TapAndPanGestureRecognizer').onDragStart = onDragStartRaw == null ? null : ($flutter_29.TapDragStartDetails p0) async { D4.callInterpreterCallback(visitor!, onDragStartRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); };
+        D4.validateTarget<$flutter_29.TapAndPanGestureRecognizer>(target, 'TapAndPanGestureRecognizer').onDragStart = onDragStartRaw == null ? null : ($flutter_29.TapDragStartDetails p0) async { D4.callInterpreterCallback(visitor!, onDragStartRaw, [p0]); await Future<void>.value(); };
       },
       'onDragUpdate': (visitor, target, value) {
         final onDragUpdateRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onDragUpdate');
-        D4.validateTarget<$flutter_29.TapAndPanGestureRecognizer>(target, 'TapAndPanGestureRecognizer').onDragUpdate = onDragUpdateRaw == null ? null : ($flutter_29.TapDragUpdateDetails p0) async { D4.callInterpreterCallback(visitor!, onDragUpdateRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); };
+        D4.validateTarget<$flutter_29.TapAndPanGestureRecognizer>(target, 'TapAndPanGestureRecognizer').onDragUpdate = onDragUpdateRaw == null ? null : ($flutter_29.TapDragUpdateDetails p0) async { D4.callInterpreterCallback(visitor!, onDragUpdateRaw, [p0]); await Future<void>.value(); };
       },
       'onDragEnd': (visitor, target, value) {
         final onDragEndRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onDragEnd');
-        D4.validateTarget<$flutter_29.TapAndPanGestureRecognizer>(target, 'TapAndPanGestureRecognizer').onDragEnd = onDragEndRaw == null ? null : ($flutter_29.TapDragEndDetails p0) async { D4.callInterpreterCallback(visitor!, onDragEndRaw, [p0]); await Future.delayed(const Duration(milliseconds: 1)); };
+        D4.validateTarget<$flutter_29.TapAndPanGestureRecognizer>(target, 'TapAndPanGestureRecognizer').onDragEnd = onDragEndRaw == null ? null : ($flutter_29.TapDragEndDetails p0) async { D4.callInterpreterCallback(visitor!, onDragEndRaw, [p0]); await Future<void>.value(); };
       },
       'onCancel': (visitor, target, value) {
         final onCancelRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onCancel');
-        D4.validateTarget<$flutter_29.TapAndPanGestureRecognizer>(target, 'TapAndPanGestureRecognizer').onCancel = onCancelRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onCancelRaw, []); await Future.delayed(const Duration(milliseconds: 1)); };
+        D4.validateTarget<$flutter_29.TapAndPanGestureRecognizer>(target, 'TapAndPanGestureRecognizer').onCancel = onCancelRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onCancelRaw, []); await Future<void>.value(); };
       },
       'onTapTrackStart': (visitor, target, value) {
         final onTapTrackStartRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onTapTrackStart');
-        D4.validateTarget<$flutter_29.TapAndPanGestureRecognizer>(target, 'TapAndPanGestureRecognizer').onTapTrackStart = onTapTrackStartRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onTapTrackStartRaw, []); await Future.delayed(const Duration(milliseconds: 1)); };
+        D4.validateTarget<$flutter_29.TapAndPanGestureRecognizer>(target, 'TapAndPanGestureRecognizer').onTapTrackStart = onTapTrackStartRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onTapTrackStartRaw, []); await Future<void>.value(); };
       },
       'onTapTrackReset': (visitor, target, value) {
         final onTapTrackResetRaw = D4.extractBridgedArgOrNull<dynamic>(value, 'onTapTrackReset');
-        D4.validateTarget<$flutter_29.TapAndPanGestureRecognizer>(target, 'TapAndPanGestureRecognizer').onTapTrackReset = onTapTrackResetRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onTapTrackResetRaw, []); await Future.delayed(const Duration(milliseconds: 1)); };
+        D4.validateTarget<$flutter_29.TapAndPanGestureRecognizer>(target, 'TapAndPanGestureRecognizer').onTapTrackReset = onTapTrackResetRaw == null ? null : () async { D4.callInterpreterCallback(visitor!, onTapTrackResetRaw, []); await Future<void>.value(); };
       },
     },
     methods: {
