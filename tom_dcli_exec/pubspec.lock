@@ -589,18 +589,18 @@ packages:
     dependency: "direct main"
     description:
       name: tom_ast_generator
-      sha256: f4d45c962755d938d73b3056f111cc1b2b866fc4dbf832a23b8da5eb12848301
+      sha256: fa16ef0f3165053fcbabefc954f99eed03f8e7443e778fc4f5e965f2dceec86d
       url: "https://pub.dev"
     source: hosted
-    version: "0.2.17"
+    version: "0.2.21"
   tom_ast_model:
     dependency: transitive
     description:
       name: tom_ast_model
-      sha256: "2cf3b7f874af0935e0ba081969797398be1681a73422791ac4d8d338fbc78b04"
+      sha256: b30d6ba417e1bd8511d48e3bf36cd983a4d06bbde72ef8944f99cca9f20d4a92
       url: "https://pub.dev"
     source: hosted
-    version: "0.3.6"
+    version: "0.5.0"
   tom_build_base:
     dependency: transitive
     description:
@@ -613,34 +613,34 @@ packages:
     dependency: transitive
     description:
       name: tom_d4rt
-      sha256: "422f2ab20f7812824afeb9ba822f6f65c675e51807126033012f2cdd9696efe1"
+      sha256: c6fe8a301b632ded01f1336720d4623c8e8d92cbf68a97d2f6a81a5e0a03d272
       url: "https://pub.dev"
     source: hosted
-    version: "1.295.1"
+    version: "1.297.0"
   tom_d4rt_ast:
     dependency: "direct main"
     description:
       name: tom_d4rt_ast
-      sha256: "6c7716fd7d1e5baa2f1bb3d44662482d73a7fab668d16b376a0972b573b70a53"
+      sha256: f59048116ddcfecee02a5be97f02bfa06c59620ca92321f76356d3b1f6e11d09
       url: "https://pub.dev"
     source: hosted
-    version: "0.276.1"
+    version: "0.278.0"
   tom_d4rt_exec:
     dependency: "direct main"
     description:
       name: tom_d4rt_exec
-      sha256: "6e8dce5adc150fd74db1b8771d64970045f1fe923604cf9301fbc9afb77904b9"
+      sha256: "026124ddee8fd835053f433a9e7e57199a04dbc46da9b4644b16735766ec87e9"
       url: "https://pub.dev"
     source: hosted
-    version: "1.63.4"
+    version: "1.65.1"
   tom_d4rt_generator:
     dependency: "direct dev"
     description:
       name: tom_d4rt_generator
-      sha256: "51333b32f9f91b06c673beb86470551e4b5273a53b56369edd409cfccb7b2d7c"
+      sha256: c6b36daff9d17d8d55d8da3c2d6b2b4f86e8689f3a0942d1a7c089b708bb41ef
       url: "https://pub.dev"
     source: hosted
-    version: "1.83.2"
+    version: "1.84.0"
   tom_dcli:
     dependency: "direct main"
     description:

@@ -1,6 +1,6 @@
 // D4rt Bridge - Generated file, do not edit
 // Dartscript registration for tom_dcli_exec
-// Generated: 2026-12-11T18:02:57.305257 by tom_d4rt_generator 1.78.0
+// Generated: 2026-12-25T05:34:14.911458 by tom_d4rt_generator 1.84.0
 
 /// D4rt Bridge Registration for tom_dcli_exec
 library;
@@ -51,7 +51,7 @@ class TomD4rtDcliBridge {
       path_bridges.PathBridge.registerBridges(d4rt, barrel, onlyOwnPackage: true);
     }
 
-    // RC-2: Register generic constructor factories
+    // Register generic constructor factories
     relaxer_factories.registerGenericConstructors();
     // GEN-079: Register relaxer wrapper factories
     relaxer_factories.registerRelaxers();
