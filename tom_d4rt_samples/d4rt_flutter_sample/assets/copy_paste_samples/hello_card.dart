@@ -2,9 +2,8 @@
 //
 // A paste snippet is a single Dart file with a top-level
 // `Widget build(BuildContext context)` — exactly what
-// SourceFlutterD4rt.build<Widget>(source, context) calls.
-// ignore: deprecated_member_use - tom_d4rt_flutter 2.1.0, which this sample resolves, bridges the in-SDK library; the sample moves to material_ui with the release that bridges it.
-import 'package:flutter/material.dart';
+// FlutterD4rt.build<Widget>(source, context) calls.
+import 'package:material_ui/material_ui.dart';
 
 Widget build(BuildContext context) {
   return Scaffold(

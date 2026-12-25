@@ -5,7 +5,7 @@
 // *second* asset-reading `testWidgets` in the same process cannot prime the
 // bundle again — its loads never complete and the tab stays on its spinner.
 // Building the app once also matches the app's own contract: constructing a
-// second `SourceFlutterD4rt` would re-register the global Flutter bridge
+// second `FlutterD4rt` would re-register the global Flutter bridge
 // surface. So we build the app a single time and walk all three tabs through
 // it: Samples (list + interpret a sample), Files (browse the snippet tree),
 // and Paste & Run (editor + Execute control).
@@ -18,8 +18,7 @@
 // drives the real event loop instead. Animations (tab/route transitions,
 // ExpansionTile expand) are settled with `pumpAndSettle` once no load pends.
 
-// ignore: deprecated_member_use - tom_d4rt_flutter 2.1.0, which this sample resolves, bridges the in-SDK library; the sample moves to material_ui with the release that bridges it.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:d4rt_flutter_sample/main.dart';

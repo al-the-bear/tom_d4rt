@@ -3,18 +3,17 @@
 /// A pasted script is a single Dart file with a top-level
 /// `Widget build(BuildContext context)` — the same shape the bundled snippets
 /// in `assets/copy_paste_samples/` use. Pressing Execute interprets it with
-/// [SourceFlutterD4rt.build] and shows the resulting widget tree below.
+/// [FlutterD4rt.build] and shows the resulting widget tree below.
 library;
 
-// ignore: deprecated_member_use - tom_d4rt_flutter 2.1.0, which this sample resolves, bridges the in-SDK library; the sample moves to material_ui with the release that bridges it.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:tom_d4rt_flutter/tom_d4rt_flutter.dart';
 
 import 'asset_catalog.dart';
 
 /// Default script shown when the tab first opens.
 const String _starterScript = '''
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 Widget build(BuildContext context) {
   return Scaffold(
@@ -31,7 +30,7 @@ Widget build(BuildContext context) {
 ''';
 
 class PasteRunTab extends StatefulWidget {
-  final SourceFlutterD4rt d4rt;
+  final FlutterD4rt d4rt;
   final AssetCatalog catalog;
 
   const PasteRunTab({super.key, required this.d4rt, required this.catalog});
@@ -109,7 +108,7 @@ class _PasteRunTabState extends State<PasteRunTab>
       // snippet (or a different one) starts clean on the shared interpreter.
       widget.d4rt.resetScript();
       _built = widget.d4rt.build<Widget>(_runSource!, context);
-    } on SourceFlutterD4rtException catch (e) {
+    } on FlutterD4rtException catch (e) {
       _error = e.message;
     } catch (e, st) {
       _error = e.toString();
