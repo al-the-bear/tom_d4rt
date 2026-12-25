@@ -2,8 +2,8 @@
 // D4rt test script: Tests Cupertino dialog widgets from cupertino library
 // Deep Demo: Visual demonstration of CupertinoAlertDialog, CupertinoDialogAction,
 // CupertinoActionSheet, CupertinoActionSheetAction, and CupertinoPopupSurface
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('Cupertino Dialog Deep Demo executing');

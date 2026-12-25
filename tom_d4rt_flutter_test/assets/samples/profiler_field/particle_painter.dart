@@ -7,7 +7,7 @@
 //
 // NOTE: copied verbatim from the `particle_field` sample so this
 // profiling harness stays self-contained.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'field.dart';
 

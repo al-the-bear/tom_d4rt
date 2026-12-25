@@ -3,7 +3,7 @@
 // `Expanded > ListView.builder`. Mirrors the surviving shape of
 // `widgets/scroll_deceleration_rate_test.dart` after the layout-cascade fix.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   return MaterialApp(

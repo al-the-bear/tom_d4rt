@@ -1,5 +1,5 @@
 // ignore_for_file: avoid_print, deprecated_member_use, sort_child_properties_last
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // =====================================================================
 //  AutomaticKeepAliveClientMixin<T> — Static Visual Walkthrough
@@ -18,7 +18,7 @@ import 'package:flutter/material.dart';
 //
 //  Top-level rules followed:
 //
-//    * Only `package:flutter/material.dart` is imported.
+//    * Only `package:material_ui/material_ui.dart` is imported.
 //    * The entry point is a top-level `dynamic build(BuildContext)`.
 //    * No StatefulWidget anywhere — every authored widget is Stateless.
 //    * No timers, futures, controllers, or setState — every state

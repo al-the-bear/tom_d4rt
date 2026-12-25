@@ -23,7 +23,7 @@ sample set so the two execution families can be compared app-for-app.
 
 ## How it works
 
-```
+```text
 example/<name>/main.dart  ──(build time)──▶  assets/bundles/<name>.json
         (Dart source)         AstBundler            (AstBundle JSON)
 
@@ -60,6 +60,20 @@ Run on a target:
 
 Each `run_*.sh` recompiles the bundles first, then launches the app.
 
+## Release builds
+
+A release build needs `--no-tree-shake-icons`, as every app built on the
+D4rt Flutter bridges does:
+
+```bash
+flutter build macos --release --no-tree-shake-icons   # likewise apk, ios, web, ...
+```
+
+The bridges construct `IconData` at run time for the scripts, so the icon
+tree-shaker cannot tell which glyphs are used and stops the build with
+*This application cannot tree shake icons fonts*. With the flag the full
+Material icon font ships. `flutter run` in debug mode needs nothing.
+
 ## Samples
 
 Sample sources live in `example/<name>/`. Each is a normal multi-file D4rt
@@ -89,7 +103,7 @@ copying those four directories into this project's `example/`.
 ## Layout
 
 | Path | Role |
-| ---- | ---- |
+| --- | --- |
 | `lib/main.dart` | Sample-browser shell (grid → render page) |
 | `lib/src/bundle_source.dart` | Loads the manifest + bundle JSON from assets |
 | `lib/src/bundle_app_page.dart` | Renders one bundle via `FlutterD4rt` |

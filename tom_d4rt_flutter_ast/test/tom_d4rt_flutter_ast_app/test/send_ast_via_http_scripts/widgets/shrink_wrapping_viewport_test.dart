@@ -4,7 +4,7 @@
 // total extent of its slivers along the main axis, rather than expanding to
 // fill the parent's constraints. Essential for embedding scrollable content
 // inside a Column or other non-scrollable parent.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('ShrinkWrappingViewport Deep Demo executing');

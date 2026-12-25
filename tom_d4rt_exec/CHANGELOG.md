@@ -1,3 +1,40 @@
+# Changelog
+
+## 1.65.1
+
+### Added — the deprecated Material and Cupertino URIs load their replacements
+
+The front end's module loader redirects an import of
+`package:flutter/material.dart` or `package:flutter/cupertino.dart` to
+`package:material_ui/material_ui.dart` or `package:cupertino_ui/cupertino_ui.dart`
+when only the new library is bridged, as tom_d4rt and tom_d4rt_ast do, and
+implements tom_d4rt_ast's `ModuleContext.resolveMovedLibrary` (tom_d4rt_ast
+0.278.0). The first such
+import of each URI in a run reports one warning line through the new
+`D4rt.onWarning` (printed by default).
+
+## 1.65.0
+
+Not published: its changes are part of 1.65.1.
+
+## 1.64.0
+
+### Changed — requires Dart 3.14
+
+Requires Dart 3.14 (`sdk: ^3.14.0`); Dart 3.13 and older consumers keep
+1.63.4.
+
+## 1.63.5
+
+### Changed — shipped text states the current state (asis1)
+
+The doc comments, `doc/` pages and README no longer carry work-item ids,
+history narration or citations of quest documents (`buildkit :check --rule
+docs.as-is --rule docs.no-ai-citations`): each says what the code does now
+and why; guard tests are named by their test file.
+
+Comment and documentation only; no behaviour changes.
+
 ## 1.63.4
 
 ### Changed — tom_d4rt_ast ^0.276.0 (constdecl1)
@@ -919,9 +956,9 @@ that today. The bundle path's seam lives in the **published** `tom_d4rt_ast` thi
 package resolves (DGUC6), currently 0.65.0, which predates SCD73 — so with no
 hook set that path still hands over the internal wrapper. Measured:
 
-| path            | hook set     | no hook                            |
-| --------------- | ------------ | ---------------------------------- |
-| `execute()`     | `StateError` | `StateError`                       |
+| path | hook set | no hook |
+| --- | --- | --- |
+| `execute()` | `StateError` | `StateError` |
 | `executeBundle` | `StateError` | `InternalInterpreterD4rtException` |
 
 The hook column — the one this release is about — agrees. F-SCD74-5 pins the
@@ -1452,6 +1489,7 @@ matching will now be denied — hence the minor bump rather than a patch.**
 ## 1.9.0
 
 ### Dependencies
+
 - Consume `tom_d4rt_ast ^0.1.9` for the import-optimization API: the
   process-global package pool (`providePackage` / `allowedPackages`),
   once-per-process bridge-extension hooks (`registerExtensions` /
@@ -1463,6 +1501,7 @@ matching will now be denied — hence the minor bump rather than a patch.**
 ## 1.8.6
 
 ### Fixes
+
 - Consume `tom_d4rt_ast ^0.1.8` (B2 "MarkdownParser clash" fix). The module
   loader no longer errors on same-name/different-source bridged class
   duplicates — it registers both and relies on the AST runtime's shadow
@@ -1485,6 +1524,7 @@ matching will now be denied — hence the minor bump rather than a patch.**
 ## 1.8.3
 
 ### Dependencies
+
 - Require `tom_d4rt_ast ^0.1.5` / `tom_ast_generator ^0.1.1` to pick up the
   `StaticResolver` slot-resolution pipeline (`resolvedSlot` / `declSlot`):
   parsed source is converted to a mirror AST whose resolved reads bind to
@@ -1494,27 +1534,32 @@ matching will now be denied — hence the minor bump rather than a patch.**
 ## 1.8.2
 
 ### Features
+
 - Support extensible dart: library bridges - unknown dart: URIs now check for bridged content before throwing an error
 - Allows external packages to register bridges for dart:ui and other dart: libraries
 
 ## 1.8.1
 
 ### Bug Fixes
+
 - **GEN-056**: Fixed extension on-type resolution for stdlib and bridge types in the interpreter
 - **G-DCLI-05/07/08/11/12/13/14**: All DCli bridge issues resolved — proper handling of DCli-specific bridged methods and types
 
 ### Tests
+
 - **Flaky file IO tests**: Fixed race condition where all file IO tests (I-FILE-144 through I-FILE-159) shared a hardcoded `/tmp/test.txt` path. Under concurrent execution, one test's `deleteSync()` would remove the file while another was still using it. Each test now uses a unique filename (`/test_{ID}.txt`).
 - 1680 tests pass (2 known I-BUG-14a/14b intentional failures excluded)
 
 ## 1.7.0
 
 ### Bug Fixes
+
 - **G-GNRC-7**: Fixed `runtimeType` comparison with type identifiers. When comparing `runtimeType` (which returns a native `Type`) against type identifiers like `int` (which resolve to `BridgedClass`), the interpreter now correctly compares via `BridgedClass.nativeType`. This fixes F-bounded polymorphism tests involving `Comparable<T>` sort operations.
 
 ## 1.6.1
 
 ### Documentation
+
 - **Advanced Bridging User Guide**: New comprehensive guide for the D4 helper class covering type coercion, argument extraction, target validation, and global function bridging
 - **Example suite**: Added 5 runnable examples demonstrating D4 class usage patterns:
   - `d4_type_coercion_example.dart` - List and Map coercion
@@ -1526,6 +1571,7 @@ matching will now be denied — hence the minor bump rather than a patch.**
 ## 1.6.0
 
 ### Features
+
 - **Comprehensive Dart language coverage**: All 20 areas of the Dart language now pass the dart_overview test suite
 - **Extension types (Dart 3.3+)**: Full support for inline classes / extension types
 - **sync* generators**: Fixed infinite loop issues with sync* generators (lazy evaluation now works correctly)
@@ -1535,6 +1581,7 @@ matching will now be denied — hence the minor bump rather than a patch.**
 ### Bug Fixes (99 total bugs tracked, 97 fixed)
 
 #### Interpreter Core
+
 - **Bug-93**: Int not implicitly promoted to double return type - fixed auto-promotion in return statements
 - **Bug-94**: Cascade index assignment on property (`..headers['key'] = value`) now works correctly
 - **Bug-96**: `super.name` constructor parameter forwarding now correctly passes values to super constructor
@@ -1545,35 +1592,42 @@ matching will now be denied — hence the minor bump rather than a patch.**
 - **Bug-79-92**: Various fixes for switch expressions, cascades, patterns, and class modifiers
 
 #### Pattern Matching
+
 - **Bug-81**: Pattern with `when` guard now works (`case String s when s.isNotEmpty`)
 - **Bug-88**: Record pattern with `:name` shorthand syntax works
 - **Bug-66, Bug-67**: Record patterns with named fields and if-case with int patterns fixed
 
 #### Class System
+
 - **Bug-84, Bug-85**: Mixin abstract method satisfaction and extending abstract final classes
 - **Bug-72**: Bridged mixins properly resolved during class declaration
 - **Bug-51**: Mixing in bridged mixins works correctly
 
 #### Async/Stream
+
 - **Bug-44**: Async generators completion detection
 - **Bug-48**: `await for` stream iteration
 - **Bug-73, Bug-74**: Async nested loops and return type handling
 
 #### Standard Library
+
 - **Bug-89**: `Enum.values.byName` (via List.byName extension) bridged
 - **Bug-82, Bug-83**: Function.call and nullable function?.call() support
 - **Bug-65**: Map.from constructor bridged
 
 ### Known Limitations (Won't Fix)
+
 - **Lim-3**: Isolate execution with interpreted closures - fundamental limitation due to Dart's isolate serialization requirements
 - **Bug-14**: Records with named fields or >9 positional fields return InterpretedRecord (Dart doesn't support dynamic record type creation)
 
 ### Test Coverage
+
 - **1620 tests passing** (3 expected failures for "Won't Fix" limitations)
 - **21 dart_overview_bugs_test** tests all passing
 - All 20 Dart language areas demonstrated in dart_overview scripts
 
 ### Documentation
+
 - Consolidated BRIDGING_GUIDE.md to single location in `doc/` folder
 - Moved dart_overview and d4rt_bugs test scripts to tom_d4rt/example folder
 - Updated documentation to reflect current capabilities
@@ -1583,35 +1637,42 @@ matching will now be denied — hence the minor bump rather than a patch.**
 ## 1.5.0
 
 ### Features
+
 - **Script execution module**: New `ScriptExecutionResult` and file-based script execution with automatic import resolution
 - **Bridge deduplication**: Complete deduplication system with `sourceUri` tracking to prevent duplicate registrations across packages
 - **D4rtConfiguration enhancement**: Added library info support for better multi-package configurations
 - **Unary operator fix**: Fixed unary operators (e.g., `-x`) on bridged instances
 
 ### Bug Fixes
+
 - Fixed typedef callback wrapping in bridge registration
 - Fixed type resolution for bridges with complex generics
 
 ### Internal
+
 - Added shared script_execution module for D4rt-based CLI tools
 - Improved error aggregation for bridge registration failures
 
 ## 1.4.0
 
 ### Features
+
 - **Global getter lazy evaluation**: Added `GlobalGetter` wrapper class for lazy evaluation of top-level getters
 - **registerGlobalGetter method**: New D4rt method `registerGlobalGetter(name, getter)` for registering getters that are evaluated at access time rather than registration time
 - Essential for singleton patterns and values that may not be initialized at registration time
 
 ### Documentation
+
 - Added "Global Variables and Getters" section to BRIDGING_GUIDE.md
 - Documented when to use `registerGlobalVariable` vs `registerGlobalGetter`
 
 ## 1.3.1
+
 - **Repository reorganization**: Moved to tom_module_d4rt repository as part of modular workspace structure
-- Updated repository URL to https://github.com/al-the-bear/tom_module_d4rt
+- Updated repository URL to <https://github.com/al-the-bear/tom_module_d4rt>
 
 ## 1.3.0
+
 - **Operator bridging support**: BridgedInstance now supports all Dart operators
   - Arithmetic: +, -, *, /, ~/, %
   - Comparison: <, >, <=, >=, ==
@@ -1622,6 +1683,7 @@ matching will now be denied — hence the minor bump rather than a patch.**
 - Added bridged_operators_test.dart with comprehensive operator tests
 
 ## 1.2.0
+
 - Added D4 bridge helpers class for generated bridge code
   - Type coercion helpers (coerceList, coerceMap)
   - Argument extraction helpers (getRequiredArg, getOptionalArg, etc.)
@@ -1630,13 +1692,16 @@ matching will now be denied — hence the minor bump rather than a patch.**
 - D4 class moved from tom_dartscript_core to tom_d4rt
 
 ## 1.1.0
+
 - Updated analyzer dependency to ^8.0.0 (from fixed 8.0.0)
 - Bridge generator improvements and cleanup
 
 ## 1.0.4
+
 - Changed dependency of analyzer to version 8.0.0
 
 ## 0.1.9
+
 - **feat:positionalArgs and namedArgs** - Pass arguments directly to functions via execute()
   - Add `positionalArgs` parameter to D4rt.execute() for passing positional arguments
   - Add `namedArgs` parameter to D4rt.execute() for passing named arguments
@@ -1670,9 +1735,11 @@ matching will now be denied — hence the minor bump rather than a patch.**
   - Support imports via multiple paths without conflict errors
 
 ## 0.1.8
+
 - fix: security sandboxing with permission checks for file, process, and network operations; add platform access control
 
 ## 0.1.7
+
 - **feat: Security sandboxing system** - Comprehensive permission-based security system to restrict dangerous operations
   - Implement modular permission system with `FilesystemPermission`, `NetworkPermission`, `ProcessRunPermission`, `IsolatePermission`
   - Block access to dangerous modules (`dart:io`, `dart:isolate`) by default unless explicitly granted
@@ -1683,6 +1750,7 @@ matching will now be denied — hence the minor bump rather than a patch.**
   - Enable safe execution environment for untrusted code
 
 ## 0.1.6
+
 - fix: Nested for-in loops in async contexts now work correctly
 - fix: Async nested for-in loops with await for streams works
 - feat: enhance async execution state to support nested await-for loops and improve iterator management; add comprehensive tests for complex async scenarios
@@ -1696,7 +1764,7 @@ matching will now be denied — hence the minor bump rather than a patch.**
   - Store bridged static methods in collections and variables
   - Add 5 test cases for static method value usage patterns
 - **feat: Complex generic type checking** - Enhanced runtime type checking for generic collections with type parameters
-  - Support `is` operator with parameterized types (List<int>, Map<String, int>, etc.)
+  - Support `is` operator with parameterized types (`List<int>`, `Map<String, int>`, etc.)
   - Runtime validation of generic type constraints
   - Proper handling of nested generic types and null safety
   - Add 10 comprehensive test cases for various generic type checking scenarios
@@ -1739,14 +1807,18 @@ matching will now be denied — hence the minor bump rather than a patch.**
 - **Total test count: 1269 tests passing** - All 8 planned features fully implemented with comprehensive test coverage
 
 ## 0.1.5
+
 - feat: implement handling of factory constructors in InterpreterVisitor; add comprehensive tests for factory constructor behavior
 - feat: enhance async execution state and interpreter visitor to support break/continue handling; add comprehensive tests for nested async loops
 - feat: enhance async execution state and interpreter visitor to support async* generators; add comprehensive tests for generator behavior and control flow
 
 ## 0.1.4
+
 - feat: add methods to find and retrieve bridged enum values in Environment and InterpreterVisitor; enhance handling of bridged enums in property access and binary expressions
 - feat: enhance documentation across multiple files; add examples and clarify class functionalities in D4rt interpreter
+
 ## 0.1.3
+
 - Implement complete `late` variable support with lazy initialization and proper error handling
 - Add comprehensive late variable test coverage (33 test cases) including static fields, instance fields, final constraints, and error conditions
 - Add LateVariable class with proper uninitialized access detection and assignment validation
@@ -1756,10 +1828,12 @@ matching will now be denied — hence the minor bump rather than a patch.**
 - Update documentation and project description for better clarity
 
 ## 0.1.2+1
+
 - update project description in pubspec.yaml
 - docs: minor updates to documentation in README.md
 
 ## 0.1.2
+
 - Implement complete Isolate API with Capability, IsolateSpawnException, Isolate, SendPort, ReceivePort, RawReceivePort, RemoteError, and TransferableTypedData classes
 - Add comprehensive isolate communication and message passing support
 - Enhance async capabilities with Timer functionality and improved error handling
@@ -1777,17 +1851,20 @@ matching will now be denied — hence the minor bump rather than a patch.**
 - Add list extension utilities for better collection manipulation
 
 ## 0.1.1
+
 - Implement await for-in loop support for streams in interpreter
 - Enhance pattern matching with support for rest elements in lists and maps
 - Add support for await expressions in function and constructor arguments
 - BREAKING CHANGE: BridgedClassDefinition has been removed and replaced with BridgedClass
 
 ## 0.1.0
+
 - Added runtime checks for generic type constraints.
 - Added support for compound bitwise assignment operators (&=, |=, etc.).
 - Introduced Int16List and Float32List in typed_data.
 
 ## 0.0.9
+
 - full support (generic classes/functions, type constraints, runtime validation)
 - use BridgedClassDefinition for all Stdlib
 - Support adjacent string literals in interpreter
@@ -1795,28 +1872,35 @@ matching will now be denied — hence the minor bump rather than a patch.**
 - more features
 
 ## 0.0.8
+
 - expose visitor getter
 - add support for bridged mixins
-- enhance async execution state with nested loop support 
+- enhance async execution state with nested loop support
 
 ## 0.0.7
+
 - fix: support null safety
 
 ## 0.0.6
+
 - Update docs
 
 ## 0.0.5
+
 - minor fix
 
 ## 0.0.4
-- Add 'import/export' directive support, support for 'show' and 'hide' combinators 
+
+- Add 'import/export' directive support, support for 'show' and 'hide' combinators
 - Add some dart:collection & dart:typed_data
 - Support for ParenthesizedExpression property access in simpleIdentifier in async state
 
 ## 0.0.3
+
 - Fix infinite loop when using rethrow in try catch in async state
 
 ## 0.0.2
+
 - Support web
 - Fix return nativeValue for BridgedEnumValue to BridgedInstance argument
 

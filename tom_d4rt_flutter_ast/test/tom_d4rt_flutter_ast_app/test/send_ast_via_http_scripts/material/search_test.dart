@@ -3,7 +3,7 @@
 // Deep Demo: Visual demonstration of SearchBar, SearchAnchor, SearchController,
 // SearchBarTheme and SearchViewThemeData. Includes real-world examples and a
 // comparison of the Material 2 SearchDelegate API vs the Material 3 anchor API.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('Material 3 Search Deep Demo executing');

@@ -1,6 +1,6 @@
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Tiny inset map showing the basilica's position in Rome relative
 /// to the Vatican and the Tiber. Schematic, not geographically exact.

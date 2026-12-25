@@ -4,7 +4,7 @@
 // visual separators (divider lines) around a set of related menu items
 // in native platform menus. Used inside PlatformMenu to logically
 // organize menu entries into visual sections.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
 dynamic build(BuildContext context) {

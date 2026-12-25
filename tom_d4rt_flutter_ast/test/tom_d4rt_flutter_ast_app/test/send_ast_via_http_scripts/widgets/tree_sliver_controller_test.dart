@@ -4,7 +4,7 @@
 // expand/collapse state for tree-structured data in TreeSliver.
 // Covers tree node construction, controller methods, indentation modes,
 // animation integration, and hierarchical data patterns.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('TreeSliverController Deep Demo executing');

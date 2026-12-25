@@ -15,7 +15,7 @@
 // The factory DeviceGestureSettings.fromView(view) reads physicalTouchSlop
 // from the FlutterView and divides it by devicePixelRatio.
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   // ============================================================

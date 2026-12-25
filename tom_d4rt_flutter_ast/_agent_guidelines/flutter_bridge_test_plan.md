@@ -10,33 +10,36 @@ Which bridged Flutter classes the corpus exercises, in tom_d4rt_flutter_ast.
 Measured by `tool/testplan_report.dart` from the bridges and the corpus. A name is counted once, under the library that declares it, however many bridge files register it. Status: ✅ a script a running corpus test sends uses the class in its code; 🟨 only scripts no running test sends (skipped or not wired) use it; ⬜ no script uses it. "Used" means named in code - not in a comment or a string, and not as a class the script declares itself.
 
 | Library | Bridged | Exercised | 🟨 | ⬜ | Coverage |
-|---------|---------|-----------|----|----|----------|
+| --- | --- | --- | --- | --- | --- |
 | [animation](testplan_animation.md) | 49 | 39 | 0 | 10 | 79.6% |
 | [characters](testplan_characters.md) | 2 | 0 | 0 | 2 | 0.0% |
-| [cupertino](testplan_cupertino.md) | 93 | 77 | 0 | 16 | 82.8% |
+| [cupertino_ui](testplan_cupertino_ui.md) | 212 | 77 | 0 | 135 | 36.3% |
 | [dart_ui](testplan_dart_ui.md) | 158 | 136 | 0 | 22 | 86.1% |
-| [foundation](testplan_foundation.md) | 72 | 58 | 0 | 14 | 80.6% |
+| [foundation](testplan_foundation.md) | 68 | 54 | 0 | 14 | 79.4% |
 | [gestures](testplan_gestures.md) | 97 | 78 | 0 | 19 | 80.4% |
-| [material](testplan_material.md) | 431 | 378 | 0 | 53 | 87.7% |
-| [meta](testplan_meta.md) | 1 | 0 | 0 | 1 | 0.0% |
+| [intl](testplan_intl.md) | 2 | 0 | 0 | 2 | 0.0% |
+| [listen](testplan_listen.md) | 4 | 4 | 0 | 0 | 100.0% |
+| [material_ui](testplan_material_ui.md) | 566 | 378 | 0 | 188 | 66.8% |
+| [meta](testplan_meta.md) | 2 | 0 | 0 | 2 | 0.0% |
 | [painting](testplan_painting.md) | 100 | 85 | 0 | 15 | 85.0% |
 | [physics](testplan_physics.md) | 10 | 10 | 0 | 0 | 100.0% |
-| [rendering](testplan_rendering.md) | 269 | 141 | 0 | 128 | 52.4% |
+| [rendering](testplan_rendering.md) | 272 | 141 | 0 | 131 | 51.8% |
 | [scheduler](testplan_scheduler.md) | 9 | 8 | 0 | 1 | 88.9% |
 | [semantics](testplan_semantics.md) | 27 | 19 | 0 | 8 | 70.4% |
 | [services](testplan_services.md) | 142 | 95 | 0 | 47 | 66.9% |
 | [vector_math](testplan_vector_math.md) | 19 | 1 | 1 | 17 | 5.3% |
-| [widgets](testplan_widgets.md) | 772 | 568 | 1 | 203 | 73.6% |
-| **Total** | **2251** | **1693** | **2** | **556** | **75.2%** |
+| [widgets](testplan_widgets.md) | 777 | 568 | 1 | 208 | 73.1% |
+| **Total** | **2516** | **1693** | **2** | **821** | **67.3%** |
 
 By tier:
 
 | Tier | Bridged | Exercised | Coverage |
-|------|---------|-----------|----------|
+| --- | --- | --- | --- |
 | [Essential](testplan_essential.md) | 227 | 221 | 97.4% |
 | [Important](testplan_important.md) | 440 | 395 | 89.8% |
 | [Secondary](testplan_secondary.md) | 559 | 376 | 67.3% |
-| [Hardly Relevant](testplan_hardly_relevant.md) | 1025 | 701 | 68.4% |
+| [Hardly Relevant](testplan_hardly_relevant.md) | 1290 | 701 | 54.3% |
+
 <!-- testplan_report:end -->
 
 ## How the plans are kept
@@ -75,8 +78,8 @@ The corpus scripts and the per-library testplans were written against Flutter
   ContextMenuButtonKind. All 18 are exercised (✅ in their library's
   testplan). UniformMat4Slot, also new, is named only in a string of a
   script, so it is not exercised (⬜ in `testplan_dart_ui.md`).
-- **RefreshIndicatorStatus** (material), which existed in 3.41.3, has no
-  script (⬜ in `testplan_material.md`).
+- **RefreshIndicatorStatus** (material_ui), which existed in 3.41.3, has no
+  script (⬜ in `testplan_material_ui.md`).
 - **27 names Flutter 3.47 declares are not bridged**, because no library the
   bridges are generated from exports them: the windowing classes
   (`src/widgets/_window*.dart`), the accessibility evaluations
@@ -96,7 +99,7 @@ code), stricter than the name merely appearing in a script file.
 
 ```dart
 // D4rt test script: Tests <ClassName> from <module>
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   // Test marker for validation
@@ -115,6 +118,7 @@ dynamic build(BuildContext context) {
 ## Validation Criteria
 
 Each test should verify:
+
 1. ✅ Class is accessible (can be referenced)
 2. ✅ Constructor(s) work without errors
 3. ✅ Basic properties can be set

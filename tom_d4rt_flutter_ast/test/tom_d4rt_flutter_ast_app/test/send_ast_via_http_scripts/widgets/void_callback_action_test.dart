@@ -25,7 +25,7 @@
 // buttons, keyboard shortcuts, and programmatic sources, visualise the
 // disabled/enabled state of a custom subclass, and compose multiple subtrees
 // to show how Actions scoping routes intents to the nearest handler.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
 dynamic build(BuildContext context) {

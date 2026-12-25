@@ -5,7 +5,7 @@
 //
 // This file is a hand-authored, analyzer-clean visual showcase for
 // `CupertinoSheetRoute<T>`, the modal-sheet route class that ships in
-// `package:flutter/cupertino.dart`, plus the surrounding API surfaces:
+// `package:cupertino_ui/cupertino_ui.dart`, plus the surrounding API surfaces:
 // `showCupertinoSheet<T>`, `CupertinoSheetTransition`, and the
 // `PageRoute<T>` / `ModalRoute<T>` superclass machinery the route
 // inherits from.
@@ -75,9 +75,9 @@
 import 'dart:math' as math;
 import 'dart:ui' as ui;
 
-import 'package:flutter/cupertino.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ---------------------------------------------------------------------
 // Section: Design tokens

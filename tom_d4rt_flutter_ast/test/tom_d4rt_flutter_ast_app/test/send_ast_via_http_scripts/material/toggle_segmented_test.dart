@@ -12,7 +12,7 @@
 //   * Static, sandbox-friendly: no setState, no controllers, no Stateful widgets.
 //   * `selected` is a literal `<T>{...}` set; `isSelected` is a literal `<bool>[...]`.
 //   * All callbacks are no-ops `(s) {}` / `(i) {}`.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ---------------------------------------------------------------------------
 // Generic enums used across demo sections.

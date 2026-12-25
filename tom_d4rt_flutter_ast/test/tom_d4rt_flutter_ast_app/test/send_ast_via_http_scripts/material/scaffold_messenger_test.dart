@@ -3,7 +3,7 @@
 // Manages SnackBars and MaterialBanners across Scaffolds
 // Provides a consistent API for showing transient messages
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   return ScaffoldMessengerDemoApp();

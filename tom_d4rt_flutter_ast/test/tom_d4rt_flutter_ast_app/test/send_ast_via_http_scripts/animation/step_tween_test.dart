@@ -2,7 +2,7 @@
 // D4rt test script: Deep Demo for StepTween from animation
 // StepTween interpolates integers using floor (truncation)
 // Perfect for discrete value animations like page numbers, counts
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print(

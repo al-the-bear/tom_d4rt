@@ -8,7 +8,7 @@
 // underscore on that filename means the file is *library-private* — it is
 // imported only via a `dart.library.js_interop` conditional import inside
 // `image.dart`, and it is **not** re-exported from
-// `package:flutter/widgets.dart`, `package:flutter/material.dart`, or any
+// `package:flutter/widgets.dart`, `package:material_ui/material_ui.dart`, or any
 // other public Flutter library entry point.
 //
 // Concretely:
@@ -49,7 +49,7 @@
 import 'dart:async';
 
 import 'package:flutter/foundation.dart' show kIsWeb;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ---------------------------------------------------------------------------
 // Demo entrypoint — the harness calls `build(context)` and treats whatever

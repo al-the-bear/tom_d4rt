@@ -3,7 +3,7 @@
 // Deep Demo: Visual demonstration of BoxBorder, its subclasses (Border,
 // BorderDirectional), the static lerp helper, BorderStyle, strokeAlign and
 // real-world UI mocks built on top of borders.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('BoxBorder Deep Demo executing');

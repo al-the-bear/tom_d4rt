@@ -14,7 +14,7 @@
 // inside height-bounded CustomScrollView specimens — a "scroll laboratory".
 //
 // Palette: charcoal-graphite / acid-yellow / lime, technical drawing line work.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/rendering.dart';
 import 'dart:math' as math;
 

@@ -26,7 +26,7 @@
 //   8. Advanced patterns and edge cases
 //
 // ═══════════════════════════════════════════════════════════════════════════
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ═══════════════════════════════════════════════════════════════════════════
 // CONSTANTS — Violet/Emerald theme

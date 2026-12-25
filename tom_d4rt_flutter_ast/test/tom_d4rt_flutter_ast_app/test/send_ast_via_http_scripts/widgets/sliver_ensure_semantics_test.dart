@@ -4,7 +4,7 @@
 // its child sliver to always contribute semantics information to the
 // semantics tree, even when the child would normally be excluded for
 // performance. Critical for accessibility compliance.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('SliverEnsureSemantics Deep Demo executing');

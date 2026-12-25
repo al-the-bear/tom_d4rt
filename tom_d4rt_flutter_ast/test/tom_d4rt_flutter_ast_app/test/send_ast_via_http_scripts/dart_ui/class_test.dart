@@ -26,7 +26,7 @@
 //
 // No real async work; no Timer; no Navigator; everything renders inline as a
 // scrollable static atlas. Material 3 ColorScheme idioms are used throughout.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) => const DartUiClassAtlasApp();
 

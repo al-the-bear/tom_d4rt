@@ -1,7 +1,7 @@
 // ignore_for_file: avoid_print, deprecated_member_use, sort_child_properties_last
 // D4rt test script: Tests RangeSlider from material
 // Deep Demo: Visual demonstration of dual-thumb range selection sliders
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('RangeSlider Deep Demo executing');

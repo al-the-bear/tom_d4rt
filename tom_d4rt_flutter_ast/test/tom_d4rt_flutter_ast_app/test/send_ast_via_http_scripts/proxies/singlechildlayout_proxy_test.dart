@@ -43,7 +43,7 @@
 // to reach for SingleChildLayoutDelegate vs Align / Center / Padding /
 // LayoutBuilder / OverflowBox / FractionallySizedBox.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ============================================================================
 // DELEGATE 1: ANCHOR BOTTOM-RIGHT

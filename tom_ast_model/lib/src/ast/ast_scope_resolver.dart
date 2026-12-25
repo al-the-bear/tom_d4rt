@@ -15,7 +15,7 @@ part of 'ast_core.dart';
 /// interpreter *does* push) is the unsafe direction and is what this list guards
 /// against by erring generous.
 bool opensLexicalFrame(SAstNode node) {
-  // ghissues85: an if-case statement or element matches its pattern into an
+  // An if-case statement or element matches its pattern into an
   // Environment of its own (the interpreter's case environment).
   if (node is SIfStatement && node.caseClause != null) return true;
   if (node is SIfElement && node.caseClause != null) return true;
@@ -206,7 +206,7 @@ class StaticResolver extends GeneralizingSAstVisitor<void> {
   void visitForElement(SForElement node) =>
       _pushAndDescend(node, slottable: false);
 
-  /// ghissues85: an if-case binds its pattern variables in an Environment of
+  /// An if-case binds its pattern variables in an Environment of
   /// its own, which holds the guard and the then branch; the scrutinee and the
   /// else branch run outside it. Modelled as an opaque frame over exactly
   /// that part, so a read of a pattern variable that shadows a local never
@@ -369,8 +369,8 @@ class StaticResolver extends GeneralizingSAstVisitor<void> {
   /// Classify a bare identifier *assignment target* (`x = …`, `x += …`, `x++`).
   /// S3d (plan_3 §4.6/§9.3): a **depth-0** assignment target — the variable
   /// assigned within its own declaring block — stays slot-eligible; the write is
-  /// kept in sync with the slot by `Environment.assign`'s `_slotIndex` path
-  /// (added in S3b pt2), so later reads still resolve through `getSlot`. A
+  /// kept in sync with the slot by `Environment.assign`'s `_slotIndex` path,
+  /// so later reads still resolve through `getSlot`. A
   /// **depth>0** assignment target *escapes* the candidate (assigned from a
   /// nested frame → ineligible), exactly like a depth>0 read; widening those to a
   /// cross-frame `setSlot` is S3e (§4.7). Stops at the first declaring frame

@@ -6,7 +6,7 @@
 // UI mode, orientation), system navigation, and text input pipeline
 // (formatters + length enforcement). Visual showcase only — no runtime side
 // effects are triggered.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
 dynamic build(BuildContext context) {

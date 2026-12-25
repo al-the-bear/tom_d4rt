@@ -3,7 +3,7 @@
 // Comprehensive demonstration of BottomNavigationBarType with real
 // BottomNavigationBar widgets across multiple realistic scenarios.
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('=== BottomNavigationBarType Deep Demo ===');

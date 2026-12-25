@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
 // ---------------------------------------------------------------------------
@@ -15,7 +15,7 @@ import 'package:flutter/services.dart';
 //   * inspection, history, replay
 //
 // The file is structured as a long single-scroll page. It uses only
-// `package:flutter/material.dart` and `package:flutter/services.dart`, runs
+// `package:material_ui/material_ui.dart` and `package:flutter/services.dart`, runs
 // under the d4rt AST harness (`dynamic build(BuildContext context)`), and
 // contains zero `runApp`/`main` calls.
 // ---------------------------------------------------------------------------

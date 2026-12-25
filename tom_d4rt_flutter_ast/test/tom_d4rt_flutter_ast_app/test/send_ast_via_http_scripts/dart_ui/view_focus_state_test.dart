@@ -2,7 +2,7 @@
 // D4rt test script: Deep Demo for ViewFocusState from dart:ui
 // ViewFocusState represents the focus state of a view
 import 'dart:ui';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ═══════════════════════════════════════════════════════════════════════════
 // GLOBAL HELPER FUNCTIONS (declared before build)

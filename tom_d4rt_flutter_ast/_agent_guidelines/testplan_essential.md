@@ -9,17 +9,17 @@ The bridged names the priority files classify as Essential. Status: ✅ a script
 ## animation (5)
 
 | Name | Description | Status | Scripts |
-|------|-------------|--------|---------|
+| --- | --- | --- | --- |
 | Animation | Base animation class | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_lazy_listener_mixin_test.dart, +79 |
 | AnimationController | Animation control - fundamental | ✅ | rendering/pipeline_manifold_test.dart, rendering/render_abstract_viewport_test.dart, rendering/render_android_view_test.dart, +78 |
 | Curve | Easing curves | ✅ | animation/animatable_test.dart, animation/animation_misc_adv_test.dart, animation/animationstyle_test.dart, +45 |
 | CurvedAnimation | Animation with curve | ✅ | animation/animation_misc_adv_test.dart, widgets/align_transition_test.dart, widgets/animated_list_state_test.dart, +12 |
 | Tween | Value interpolation | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/constant_tween_test.dart, +41 |
 
-## cupertino (43)
+## cupertino_ui (43)
 
 | Name | Description | Status | Scripts |
-|------|-------------|--------|---------|
+| --- | --- | --- | --- |
 | CupertinoActionSheet | Action sheet | ✅ | cupertino/dialog_test.dart |
 | CupertinoActionSheetAction | Action item | ✅ | cupertino/dialog_test.dart |
 | CupertinoActivityIndicator | Activity indicator | ✅ | cupertino/class_test.dart, cupertino/controls_test.dart, cupertino/cupertino_controls_advanced_test.dart, +7 |
@@ -39,7 +39,7 @@ The bridged names the priority files classify as Essential. Status: ✅ a script
 | CupertinoIcons | Icon set | ✅ | cupertino/button_test.dart, cupertino/class_test.dart, cupertino/contextmenu_test.dart, +54 |
 | CupertinoListSection | List section | ✅ | cupertino/cupertino_expansion_tile_test.dart, cupertino/cupertino_list_section_type_test.dart, cupertino/cupertino_list_tile_chevron_test.dart, +6 |
 | CupertinoListTile | List tile | ✅ | cupertino/cupertino_expansion_tile_test.dart, cupertino/cupertino_list_section_type_test.dart, cupertino/cupertino_list_tile_chevron_test.dart, +8 |
-| CupertinoLocalizations | Localization | ⬜ |  |
+| CupertinoLocalizations | Localization | ⬜ | |
 | CupertinoNavigationBar | Navigation bar | ✅ | cupertino/contextmenu_test.dart, cupertino/controls_test.dart, cupertino/cupertino_colors_system_test.dart, +33 |
 | CupertinoPageRoute | Page route | ✅ | cupertino/cupertino_page_route_test.dart, cupertino/cupertino_page_test.dart, cupertino/route_test.dart, +3 |
 | CupertinoPageScaffold | Page scaffold | ✅ | cupertino/contextmenu_test.dart, cupertino/controls_test.dart, cupertino/cupertino_colors_system_test.dart, +37 |
@@ -67,7 +67,7 @@ The bridged names the priority files classify as Essential. Status: ✅ a script
 ## dart_ui (17)
 
 | Name | Description | Status | Scripts |
-|------|-------------|--------|---------|
+| --- | --- | --- | --- |
 | Canvas | Drawing surface - custom painting | ✅ | animation/animation_max_test.dart, animation/animationstyle_test.dart, animation/cubic_test.dart, +449 |
 | Color | Color representation - fundamental to all styling | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_behavior_test.dart, +2017 |
 | FontWeight | Text weight - typography | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_behavior_test.dart, +2040 |
@@ -86,23 +86,19 @@ The bridged names the priority files classify as Essential. Status: ✅ a script
 | Size | Width/height dimensions - layout fundamentals | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animation_eager_listener_mixin_test.dart, animation/animation_local_listeners_mixin_test.dart, +526 |
 | TextStyle | Text styling - all text rendering | ✅ | cupertino/magnifier_test.dart, dart_ui/paragraph_test.dart, dart_ui/picture_rasterization_exception_test.dart, +2 |
 
-## foundation (8)
+## foundation (4)
 
 | Name | Description | Status | Scripts |
-|------|-------------|--------|---------|
-| ChangeNotifier | State change notification | ✅ | foundation/notifier_test.dart, material/materialapp_test.dart, retest/foundation/object_disposed_test.dart, +13 |
+| --- | --- | --- | --- |
 | Key | Widget identity - fundamental to Flutter | ✅ | foundation/key_test.dart, widgets/animated_cross_fade_test.dart, widgets/animated_widgets_adv_test.dart, +7 |
-| Listenable | Base listenable interface | ✅ | cupertino/textfield_test.dart, foundation/notifier_test.dart, material/list_tile_style_test.dart, +16 |
-| LocalKey | Local widget identity | ⬜ |  |
+| LocalKey | Local widget identity | ⬜ | |
 | UniqueKey | Unique widget key | ✅ | foundation/key_test.dart, widgets/key_test.dart, widgets/keyedsubtree_test.dart |
 | ValueKey | Value-based key | ✅ | animation/animatable_test.dart, cupertino/cupertino_page_test.dart, foundation/key_test.dart, +56 |
-| ValueListenable | Value listenable interface | ✅ | widgets/router_test.dart, widgets/text_selection_controls_test.dart |
-| ValueNotifier | Single value notification | ✅ | cupertino/tab_test.dart, foundation/notifier_test.dart, material/drawer_controller_state_test.dart, +102 |
 
 ## gestures (10)
 
 | Name | Description | Status | Scripts |
-|------|-------------|--------|---------|
+| --- | --- | --- | --- |
 | DragEndDetails | Drag end info | ✅ | gestures/details_test.dart, gestures/drag_gesture_recognizer_test.dart, gestures/drag_test.dart, +9 |
 | DragUpdateDetails | Drag update info | ✅ | gestures/class_test.dart, gestures/details_test.dart, gestures/drag_gesture_recognizer_test.dart, +17 |
 | LongPressEndDetails | Long press end | ✅ | gestures/details_test.dart, gestures/gesture_callbacks_adv_test.dart, gestures/gesture_callbacks_test.dart, +5 |
@@ -114,10 +110,19 @@ The bridged names the priority files classify as Essential. Status: ✅ a script
 | TapDownDetails | Tap down info | ✅ | gestures/details_test.dart, gestures/gesture_callbacks_adv_test.dart, gestures/gesture_callbacks_test.dart, +25 |
 | TapUpDetails | Tap up info | ✅ | gestures/details_test.dart, gestures/gesture_callbacks_adv_test.dart, gestures/gesture_callbacks_test.dart, +11 |
 
-## material (57)
+## listen (4)
 
 | Name | Description | Status | Scripts |
-|------|-------------|--------|---------|
+| --- | --- | --- | --- |
+| ChangeNotifier | State change notification | ✅ | foundation/notifier_test.dart, material/materialapp_test.dart, retest/foundation/object_disposed_test.dart, +13 |
+| Listenable | Base listenable interface | ✅ | cupertino/textfield_test.dart, foundation/notifier_test.dart, material/list_tile_style_test.dart, +16 |
+| ValueListenable | Value listenable interface | ✅ | widgets/router_test.dart, widgets/text_selection_controls_test.dart |
+| ValueNotifier | Single value notification | ✅ | cupertino/tab_test.dart, foundation/notifier_test.dart, material/drawer_controller_state_test.dart, +102 |
+
+## material_ui (57)
+
+| Name | Description | Status | Scripts |
+| --- | --- | --- | --- |
 | ActionChip | Action chip | ✅ | dart_ui/key_data_test.dart, material/autocomplete_chips_test.dart, material/chip_attributes_test.dart, +15 |
 | AlertDialog | Alert dialog | ✅ | material/dialog_advanced_test.dart, material/dialog_bottom_sheet_test.dart, material/dialog_test.dart, +9 |
 | AppBar | Top app bar | ✅ | animation/animatable_test.dart, animation/animationstyle_test.dart, cupertino/button_test.dart, +843 |
@@ -179,7 +184,7 @@ The bridged names the priority files classify as Essential. Status: ✅ a script
 ## painting (18)
 
 | Name | Description | Status | Scripts |
-|------|-------------|--------|---------|
+| --- | --- | --- | --- |
 | Alignment | Widget alignment - layout essential | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_behavior_test.dart, +1874 |
 | AlignmentDirectional | RTL-aware alignment | ✅ | dart_ui/clip_r_rect_engine_layer_test.dart, material/badge_test.dart, material/dropdown_test.dart, +17 |
 | AlignmentGeometry | Base alignment class | ✅ | animation/alwaysstoppedanimation_test.dart, dart_ui/vertices_test.dart, material/badge_test.dart, +14 |
@@ -202,14 +207,14 @@ The bridged names the priority files classify as Essential. Status: ✅ a script
 ## physics (2)
 
 | Name | Description | Status | Scripts |
-|------|-------------|--------|---------|
+| --- | --- | --- | --- |
 | SpringDescription | Spring physics parameters | ✅ | physics/clamped_simulation_test.dart, physics/class_test.dart, physics/simulations_test.dart, +5 |
 | Tolerance | Simulation tolerance | ✅ | physics/clamped_simulation_test.dart, physics/class_test.dart, physics/gravity_simulation_test.dart, +3 |
 
 ## rendering (17)
 
 | Name | Description | Status | Scripts |
-|------|-------------|--------|---------|
+| --- | --- | --- | --- |
 | BoxConstraints | Box layout constraints | ✅ | animation/cubic_test.dart, animation/curves_test.dart, cupertino/restorable_cupertino_tab_controller_test.dart, +254 |
 | BoxParentData | Box parent data | ✅ | rendering/parent_data_test.dart, rendering/render_aligning_shifted_box_test.dart, rendering/viewport_test.dart, +5 |
 | ContainerLayer | Layer container | ✅ | rendering/render_layers_pipeline_test.dart |
@@ -231,23 +236,23 @@ The bridged names the priority files classify as Essential. Status: ✅ a script
 ## scheduler (2)
 
 | Name | Description | Status | Scripts |
-|------|-------------|--------|---------|
+| --- | --- | --- | --- |
 | Ticker | Frame callback ticker | ✅ | scheduler/tickerfuture_test.dart, widgets/animated_modal_barrier_test.dart, widgets/image_filtered_test.dart, +5 |
 | TickerProvider | Frame tick provider | ✅ | widgets/animated_modal_barrier_test.dart, widgets/image_filtered_test.dart, widgets/shader_mask_test.dart, +3 |
 
 ## semantics (4)
 
 | Name | Description | Status | Scripts |
-|------|-------------|--------|---------|
+| --- | --- | --- | --- |
 | CustomSemanticsAction | Custom a11y action | ✅ | rendering/render_semantics_annotations_test.dart, semantics/semantics_config_test.dart, semantics/semantics_handle_test.dart, +2 |
 | SemanticsConfiguration | Semantics config | ✅ | semantics/semantics_config_test.dart |
-| SemanticsNode | Accessibility tree node | ⬜ |  |
+| SemanticsNode | Accessibility tree node | ⬜ | |
 | SemanticsProperties | Accessibility properties | ✅ | rendering/custom_painter_semantics_test.dart, semantics/semantics_properties_test.dart |
 
 ## services (12)
 
 | Name | Description | Status | Scripts |
-|------|-------------|--------|---------|
+| --- | --- | --- | --- |
 | AssetBundle | Asset loading | ✅ | services/asset_test.dart, widgets/default_asset_bundle_test.dart, widgets/raw_widgets_test.dart |
 | Clipboard | System clipboard access | ✅ | cupertino/cupertino_text_selection_handle_controls_test.dart, material/popup_menu_item_test.dart, material/selection_area_state_test.dart |
 | ClipboardData | Clipboard content | ✅ | cupertino/cupertino_text_selection_handle_controls_test.dart, material/popup_menu_item_test.dart, material/selection_area_state_test.dart, +1 |
@@ -256,15 +261,15 @@ The bridged names the priority files classify as Essential. Status: ✅ a script
 | LengthLimitingTextInputFormatter | Length limits | ✅ | cupertino/textfield_test.dart, services/services_advanced_test.dart, services/text_editing_value_test.dart |
 | MethodCall | Method invocation | ✅ | retest/services/method_codec_test.dart, services/channels_test.dart, services/codecs_test.dart, +2 |
 | MethodChannel | Platform method calls | ✅ | services/channels_test.dart, services/platform_channels_test.dart |
-| SystemChrome | System UI control | ⬜ |  |
-| SystemNavigator | System navigation | ⬜ |  |
-| SystemSound | System sounds | ⬜ |  |
+| SystemChrome | System UI control | ⬜ | |
+| SystemNavigator | System navigation | ⬜ | |
+| SystemSound | System sounds | ⬜ | |
 | TextInputFormatter | Input formatting | ✅ | cupertino/cupertino_desktop_text_selection_controls_test.dart, services/services_advanced_test.dart, services/text_editing_value_test.dart, +1 |
 
 ## widgets (32)
 
 | Name | Description | Status | Scripts |
-|------|-------------|--------|---------|
+| --- | --- | --- | --- |
 | Align | Alignment wrapper | ✅ | animation/animatable_test.dart, animation/animation_eager_listener_mixin_test.dart, animation/animation_status_test.dart, +199 |
 | BuildContext | Build context | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_behavior_test.dart, +2062 |
 | Center | Center alignment | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animation_eager_listener_mixin_test.dart, animation/animation_lazy_listener_mixin_test.dart, +1361 |

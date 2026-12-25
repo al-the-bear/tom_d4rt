@@ -14,7 +14,7 @@
 //   4. Visual demonstrations of layout behavior
 //
 // ═══════════════════════════════════════════════════════════════════════════
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ═══════════════════════════════════════════════════════════════════════════
 // CONSTANTS

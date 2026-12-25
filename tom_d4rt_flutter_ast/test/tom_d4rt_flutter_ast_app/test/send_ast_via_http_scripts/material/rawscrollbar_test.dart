@@ -2,8 +2,8 @@
 // D4rt test script: hand-authored deep visual demo for RawScrollbar, Scrollbar,
 // CupertinoScrollbar and ScrollbarThemeData
 // Showcases every public parameter with live mini scrollable lists.
-import 'package:flutter/material.dart';
-import 'package:flutter/cupertino.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 
 // ---------------------------------------------------------------------------
 // Shared visual helpers

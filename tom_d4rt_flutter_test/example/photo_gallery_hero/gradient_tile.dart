@@ -11,7 +11,7 @@
 // render so the same widget can drive both the grid thumbnail and
 // the InteractiveViewer body — `Hero` matches by `tag` and animates
 // the painted bounds across the route push.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class Photo {
   final int id;

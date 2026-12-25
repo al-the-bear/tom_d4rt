@@ -4,7 +4,7 @@
 // Explores every named FAB location, FAB animator types, SnackBar and
 // MaterialBanner constructors, theming, and FAB + bottom-sheet/bottom-bar
 // coexistence patterns. Purely descriptive — no messenger queue is exercised.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ---------------------------------------------------------------------------
 // Tiny helpers used across the sections. Kept local — no top-level state.

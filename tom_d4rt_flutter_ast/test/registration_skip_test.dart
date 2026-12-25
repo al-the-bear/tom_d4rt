@@ -7,7 +7,7 @@
 // touches none of that machinery, so it is safe to run alongside the suite.
 //
 // What it proves about `FlutterD4rt._registerBridges` (the AST twin of
-// `SourceFlutterD4rt`):
+// `FlutterD4rt`):
 //   1. The first construction pools the `tom_d4rt_flutter_ast` package bundle
 //      in the process-global `D4rtRunner` pool, and that bundle holds bridged
 //      classes registered as lazy thunks (the import-optimization payload).

@@ -3,7 +3,7 @@
 // FocusTraversalPolicy that adds directional (arrow key) focus navigation.
 // This covers spatial focus resolution, geometry-based nearest-neighbor
 // lookups, and how this enables grid/form keyboard navigation.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   // ─── Magenta / Fuchsia palette ───

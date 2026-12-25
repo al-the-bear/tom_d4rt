@@ -3,7 +3,7 @@
 // Demonstrates RadioGroup<T>: a widget that provides groupValue and
 // onChanged to all descendant Radio<T> widgets through an inherited scope.
 // Eliminates the need to pass groupValue/onChanged to every Radio individually.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('RadioGroup Deep Demo executing');

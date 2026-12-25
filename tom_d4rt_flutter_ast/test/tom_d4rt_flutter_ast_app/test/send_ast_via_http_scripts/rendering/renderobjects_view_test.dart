@@ -9,7 +9,7 @@
 // Flutter's binding wires a FlutterView -> RenderView -> child render
 // objects, and how a RenderViewport composes slivers behind a window.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ---------------------------------------------------------------------------
 // Palette

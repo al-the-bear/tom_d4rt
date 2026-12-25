@@ -5,7 +5,7 @@
 // Linux). Unlike Flutter's MenuBar which renders in the widget tree,
 // PlatformMenuBar sends menu definitions to the operating system so that
 // menus appear in the native title bar / menu bar area.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
 dynamic build(BuildContext context) {

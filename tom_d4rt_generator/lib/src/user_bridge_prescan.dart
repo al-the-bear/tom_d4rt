@@ -5,9 +5,9 @@
 /// modules are processed, otherwise the scanner only ever sees units from
 /// the generated source files and every override is invisible.
 ///
-/// That requirement used to be written out twice, ~60 identical lines each.
-/// GEN-123 was a bug in one half of a rule duplicated five times; this
-/// extraction exists so the user-bridge half cannot drift the same way.
+/// That requirement is written out once, here, for both entry points. A rule
+/// duplicated across entry points drifts (GEN-123 was a bug in one half of
+/// such a rule); this shared pre-scan keeps the user-bridge half in step.
 library;
 
 import 'dart:io';
@@ -40,7 +40,7 @@ import 'user_proxy_relaxer_scanner.dart';
 /// to convert them at three later call sites.
 ///
 /// [onWarning] receives the scanner's warnings — a `D4UserBridge` without an
-/// annotation, and two user bridges for one target (DFIN10). Without it they
+/// annotation, and two user bridges for one target. Without it they
 /// are dropped.
 ///
 /// [summaryPaths] / [sdkSummaryPath] forward the shared summary bundles so
@@ -140,7 +140,7 @@ Future<UserBridgeScanner> preScanUserBridges(
 /// Resolves every `.dart` file under [projectDir]'s user proxy / relaxer
 /// directive directories and returns a scanner carrying the directives found.
 ///
-/// sce47: `UserProxyRelaxerScanner` was fully implemented and unit-tested but
+/// `UserProxyRelaxerScanner` was fully implemented and unit-tested but
 /// constructed NOWHERE under `lib/`, so `@D4rtUserProxy` / `@D4rtUserRelaxer`
 /// had no effect on any generated output — two discovery designs existed in
 /// the tree, one wired and undocumented (the `user_relaxers/` file

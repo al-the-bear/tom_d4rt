@@ -7,13 +7,12 @@ import 'dart:io';
 /// the file is under, the name that directory's `pubspec.yaml` declares, and
 /// the file's path below `lib/`.
 ///
-/// SCF32. Every question of this shape used to be answered by searching the
-/// raw path for `'/lib/'`, written out six times across the generator. A
-/// Windows path holds `\lib\`, so on Windows every one of them answered "no
-/// package" — and the element-mode walker, which resolves a library by its
-/// `package:` URI, found nothing for any SDK or pub-cache library. The
-/// generator emitted 24 classes there where macOS emits 2015. This is the one
-/// place that asks, and it normalises separators first.
+/// Every question of this shape is answered here, not by searching the raw
+/// path for `'/lib/'`. A Windows path holds `\lib\`, so on Windows such a
+/// search answers "no package" — and the element-mode walker, which resolves
+/// a library by its `package:` URI, then finds nothing for any SDK or
+/// pub-cache library (24 classes emitted where macOS emits 2015). This is the
+/// one place that asks, and it normalises separators first.
 ///
 /// Paths it returns are `/`-separated whatever the input used. `dart:io`
 /// accepts that spelling on Windows, and a `package:` URI requires it.

@@ -3,7 +3,7 @@
 // family. It covers every column-width strategy, border variant, vertical
 // alignment, and a series of real-world layouts (pricing matrix, comparison
 // grid, schedule, financial summary, settings, cards, leading icons, actions).
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ---------------------------------------------------------------------------
 // PALETTE

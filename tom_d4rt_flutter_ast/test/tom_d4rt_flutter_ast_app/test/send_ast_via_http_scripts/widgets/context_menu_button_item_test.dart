@@ -4,7 +4,7 @@
 // single button in a context menu (long-press or right-click menus).
 // Covers properties, standard button creation, custom items, ordering,
 // platform differences, and integration with text editing widgets.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('ContextMenuButtonItem Deep Demo executing');

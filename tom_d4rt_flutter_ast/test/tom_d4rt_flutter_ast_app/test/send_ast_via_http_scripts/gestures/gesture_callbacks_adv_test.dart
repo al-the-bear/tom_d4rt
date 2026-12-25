@@ -5,7 +5,7 @@
 // mouse cursors, trackpad scaling, RawGestureDetector, and multi-finger gestures.
 
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ============================================================================
 // SMALL HELPERS

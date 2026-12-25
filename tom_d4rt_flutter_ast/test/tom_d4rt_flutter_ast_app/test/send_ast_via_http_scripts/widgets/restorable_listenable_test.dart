@@ -26,7 +26,7 @@
 // rich teaching file that exercises real RestorableListenable
 // behaviour under the d4rt AST harness.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ---------------------------------------------------------------------------
 // Palette constants

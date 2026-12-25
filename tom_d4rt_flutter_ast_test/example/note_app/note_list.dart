@@ -14,7 +14,7 @@
 // Tap routes through `onSelect(id)` rather than mutating the store
 // directly so the home page can drive narrow-layout `Navigator.push`
 // behaviour on top of the selection change.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'note.dart';
 

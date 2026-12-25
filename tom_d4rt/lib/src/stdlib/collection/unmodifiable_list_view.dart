@@ -518,7 +518,7 @@ class UnmodifiableListViewCollection {
         );
       },
       'cast': (visitor, target, positionalArgs, namedArgs, typeArgs) {
-        // ghissues30: a view of the source, as Dart's is (no copy).
+        // A view of the source, as Dart's is (no copy).
         return UnmodifiableListView(
           castList(visitor, target as UnmodifiableListView, typeArgs),
         );

@@ -14,7 +14,7 @@
 // Combined with the integer-keyed sparse model, per-tick churn drops to just
 // the interpreted `paint()` plus a `stepLife` whose cost scales with the live
 // population rather than the full board area.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'control_bar.dart';
 import 'grid_painter.dart';

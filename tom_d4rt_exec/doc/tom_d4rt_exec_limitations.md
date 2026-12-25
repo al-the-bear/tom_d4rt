@@ -38,8 +38,8 @@ The `executeBundle` path skips the analyzer parse but shares the
 `tom_d4rt_ast` runtime. An `AstBundle` produced by a newer `AstBundler` /
 `tom_ast_generator` than the linked `tom_d4rt_ast` runtime may carry node kinds
 or fields the runtime does not understand. Keep the generator and the runtime
-version-aligned, and re-emit bundles after upgrading either (same constraint as
-`tom_d4rt_ast` delta D-4).
+version-aligned, and re-emit bundles after upgrading either (the same constraint
+applies to `tom_d4rt_ast` itself).
 
 ## No other deltas
 

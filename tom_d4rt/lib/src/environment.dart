@@ -52,8 +52,8 @@ class GlobalGetter {
 /// A `key → BridgedClass` map whose entries may be stored as **deferred
 /// thunks** rather than pre-built classes.
 ///
-/// Step #3 of the import-optimization plan (substrate for the generator's
-/// lazy emission, plan step #17). [operator []] resolves a thunk on first
+/// The substrate for the generator's lazy emission. [operator []] resolves
+/// a thunk on first
 /// access and **memoizes** the built [BridgedClass], so a heavy class body
 /// (its seven member maps and all adapter closures) is constructed at most
 /// once. [containsKey] / [keys] / [length] only consult the thunk keys, so
@@ -70,7 +70,7 @@ class GlobalGetter {
 ///
 /// Public so the `D4rt`-level registries (`_bridgedDefLookupByType` and the
 /// pooled `BridgeBundle.bridgedDefLookupByType`) can be thunk-backed too —
-/// the generator's lazy emission (import-optimization plan step #17) stores a
+/// the generator's lazy emission stores a
 /// `Type → thunk` entry at registration time without building the class.
 class LazyBridgeRegistry<K> extends MapBase<K, BridgedClass> {
   final Map<K, BridgedClass Function()> _thunks = {};
@@ -246,15 +246,15 @@ class Environment {
   // Cleared with [_resolvedTypeCache].
   Map<Type, List<BridgedClass>>? _assignableBridgesCacheRaw;
   Map<String, BridgedEnum>? _bridgedEnumsRaw; // Store bridged enums
-  // SCD194: the enum counterpart of [_shadowedBridgesRaw]. `defineBridgedEnum`
-  // used to warn and overwrite, so a displaced enum left no trace but a log
-  // line that is off in a normal run — which is the condition that let SCB26
-  // live for its whole lifetime. Keeping the displaced enum is what makes the
+  // The enum counterpart of [_shadowedBridgesRaw]. Without it
+  // `defineBridgedEnum` would warn and overwrite, so a displaced enum would
+  // leave no trace but a log line that is off in a normal run, which lets a
+  // collision go unnoticed. Keeping the displaced enum is what makes the
   // collision enumerable, and therefore assertable. Null until a genuine
   // collision occurs; the one-enum-per-name case allocates nothing.
   Map<String, List<BridgedEnum>>? _shadowedEnumsRaw;
 
-  /// Enum aliases defined here, alias -> target name (ghissues21).
+  /// Enum aliases defined here, alias -> target name.
   Map<String, String>? _enumAliasTargetsRaw;
   List<InterpretedExtension>? _unnamedExtensionsRaw; // Store unnamed extensions
   Map<String, Environment>? _prefixedImportsRaw; // For prefixed imports
@@ -314,11 +314,11 @@ class Environment {
 
   /// The names whose binding here is still the static-field snapshot.
   ///
-  /// QR1. A parameter or local of a static member that shares a static
-  /// field's name is defined into the snapshot environment too, replacing the
-  /// snapshot binding; the write-back propagation used to treat it as the
-  /// static all the same, so `static int f(int n) { n = n + 1; ... }` wrote
-  /// the class's `n`. [define] removes a name from this set.
+  /// A parameter or local of a static member that shares a static field's
+  /// name is defined into the snapshot environment too, replacing the
+  /// snapshot binding; the write-back propagation must not treat it as the
+  /// static, or `static int f(int n) { n = n + 1; ... }` would write the
+  /// class's `n`. [define] removes a name from this set.
   final Set<String> _staticSnapshotNames = {};
 
   /// Marks this environment as [owner]'s static-field snapshot, holding the
@@ -338,7 +338,7 @@ class Environment {
   /// Creates a new environment, optionally with an enclosing (parent) environment.
   ///
   /// [enclosing] The parent environment for lexical scoping. If null, this becomes a root environment.
-  Environment({Environment? enclosing}) : _enclosing = enclosing {
+  Environment({this._enclosing}) {
     D4rtDiag.envAllocs++;
   }
 
@@ -350,7 +350,7 @@ class Environment {
   /// A getter and a setter of one name are two declarations, and binding both
   /// under the plain name made the second replace the first. The setter lives
   /// under `v=`, which no identifier can spell, so a bare read of `v` finds the
-  /// getter and a bare write asks for `v=` (SCF25).
+  /// getter and a bare write asks for `v=`.
   static String setterKey(String name) => '$name=';
 
   /// The plain name a binding answers to for `show` / `hide`: a setter's `v=`
@@ -376,7 +376,7 @@ class Environment {
   ///
   /// If a name is already defined or conflicts with a bridged type,
   /// a warning will be logged.
-  /// SCE103: the resolved declared type of a typed local, by name.
+  /// The resolved declared type of a typed local, by name.
   ///
   /// Declaring `int x` and later assigning to it are two moments, and only the
   /// first carries the annotation. The other three binding sites — a parameter,
@@ -388,7 +388,7 @@ class Environment {
   /// none pays one null probe per assignment.
   Map<String, ResolvedBinding>? _declaredTypes;
 
-  /// ghissues49: the written type annotation of a typed local or parameter,
+  /// The written type annotation of a typed local or parameter,
   /// by name - the AST node itself, resolved only when an extension call on
   /// that name needs its type arguments (an extension's type parameters are
   /// inferred from the receiver's static type, and a written type is the one
@@ -425,11 +425,11 @@ class Environment {
     if (_values.containsKey(name) ||
         _bridgedClasses.containsKey(name) ||
         _bridgedEnums.containsKey(name)) {
-      // SCE25: a top-level function or variable bridged by TWO packages under
-      // one name used to take this branch, log a warning nobody reads in a
-      // normal run, and silently bind the bare name to whichever registered
-      // last. The class path has rejected that arbitrary pick since tcca19;
-      // this is the same rule on the namespace that lacked it.
+      // A top-level function or variable bridged by TWO packages under
+      // one name does not take this branch: logging a warning nobody reads in
+      // a normal run and silently binding the bare name to whichever
+      // registered last would be an arbitrary pick. The class path rejects
+      // that pick; this is the same rule on the functions and variables.
       //
       // Only a cross-package collision qualifies. A script redefining its own
       // variable, or an embedder re-registering without a source URI, keeps the
@@ -523,7 +523,7 @@ class Environment {
   /// parallel `Type → thunk` entry under [nativeType] for native-object
   /// resolution. The [BridgedClass] is built (and memoized) only when [name]
   /// or [nativeType] is first resolved — the substrate the generator's lazy
-  /// emission plugs into (import-optimization plan step #17).
+  /// emission plugs into.
   ///
   /// In the common no-collision case the thunk is stored without building. A
   /// genuine same-name collision (another bridge / enum / value already holds
@@ -666,7 +666,7 @@ class Environment {
   /// the imported module's export environment — into scope unqualified,
   /// filtered by the import's [show] / [hide] combinators.
   ///
-  /// SCD4 (scd4_aicv): this is what an ambiguity is judged against. A
+  /// This is what an ambiguity is judged against. A
   /// registry that holds every bridge the host registered — the AST runner's
   /// name baseline is one — marks a name ambiguous as soon as two libraries
   /// declare it, whether or not the reading script imports both. Dart decides
@@ -716,7 +716,7 @@ class Environment {
       }
     });
     if (inScope.length == 1) {
-      // SCE25: read the alias environment by KIND. This used to look only in
+      // Read the alias environment by KIND. This used to look only in
       // `_bridgedClasses`, so an ambiguous ENUM or VALUE narrowed correctly to
       // one candidate and then failed to retrieve it — the null fell through to
       // the throw below and the name stayed ambiguous however the script
@@ -795,7 +795,7 @@ class Environment {
     String sourceUri,
   ) {
     final env = _prefixedImportsOrNew[qualifier] ??= Environment();
-    // SCE25: the alias environment holds whatever KIND the ambiguous name
+    // The alias environment holds whatever KIND the ambiguous name
     // designates. It used to hold classes only, which is why an ambiguous enum
     // had no `qualifier.Name` to escape with — the name was simply overwritten
     // and the displaced declaration became unreachable.
@@ -933,7 +933,7 @@ class Environment {
   ///
   /// Used by the warm-parent builders so importing a bridge package registers
   /// the type baseline without forcing every one of the package's classes to
-  /// build up front (import-optimization plan step #17).
+  /// build up front.
   void registerBridgeTypeLazy(Type nativeType, BridgedClass Function() thunk) {
     _bridgedClassesLookupByTypeOrNew.putThunk(nativeType, thunk);
     _invalidateResolutionCache();
@@ -953,7 +953,7 @@ class Environment {
   ///
   /// Mirror of `tom_d4rt_ast` `Environment.propagateBridgeTypesTo`.
   /// The bridges of the stdlib libraries the script did NOT import, asked for
-  /// a native value's type when every other pass misses (SCF44).
+  /// a native value's type when every other pass misses.
   ///
   /// Imports govern which NAMES a script can write, not which members a value
   /// it already holds exposes: `stdout.encoding` is a `Utf8Codec` whatever the
@@ -963,7 +963,7 @@ class Environment {
   /// the global environment by the module loader; the nearest one in the chain
   /// answers. Names are untouched — `Utf8Codec` stays unresolvable as a name.
   ///
-  /// [structural] asks for SCC49's suffix rule instead of a precise match; the
+  /// [structural] asks for the suffix rule instead of a precise match; the
   /// caller asks it only after the imported scope's own suffix rule missed.
   BridgedClass? Function(Type nativeType, {bool structural})?
   latentBridgeLookup;
@@ -980,8 +980,8 @@ class Environment {
   Map<Type, BridgedClass> get registeredBridgeTypes =>
       Map.unmodifiable(_bridgedClassesLookupByType);
 
-  /// SCC49's structural suffix rule over this environment's chain, for a
-  /// registry that is not a script scope (SCF44's latent stdlib registry).
+  /// The structural suffix rule over this environment's chain, for a
+  /// registry that is not a script scope (the latent stdlib registry).
   BridgedClass? structuralSuffixBridge(Type nativeType) =>
       _structuralSuffixBridge(nativeType);
 
@@ -1022,7 +1022,7 @@ class Environment {
       current = current._enclosing;
     }
     if (target == null) {
-      // SCI1: an alias may name an ENUM — `typedef MaterialState =
+      // An alias may name an ENUM — `typedef MaterialState =
       // WidgetState;` — and the generator emits it beside the class aliases.
       // Looking among classes only defined nothing, so the alias was undefined
       // in every run.
@@ -1215,7 +1215,7 @@ class Environment {
       nativeObject is RuntimeType ||
       nativeObject is RuntimeValue ||
       nativeObject is Callable ||
-      // SCD147: `InterpretedRecord` implements NONE of the four above, so the
+      // `InterpretedRecord` implements NONE of the four above, so the
       // predicate could not see it. Harmless only because no bridge is named
       // `Record` — a name-shaped guess needs a name to match, and Dart 3
       // records make a `Record` bridge entirely plausible. Added because the
@@ -1230,9 +1230,9 @@ class Environment {
       //
       // It is consulted at ONE place, [_toBridgedClassForValue], the entry to
       // every name-shaped pass for a caller that holds a value: both
-      // [toBridgedInstance] and [getRuntimeType] come through it (SCE179).
+      // [toBridgedInstance] and [getRuntimeType] come through it.
       // `toBridgedClass` itself cannot ask — it is given a `Type` — so its
-      // own boundary is still SCD132's corroboration requirement:
+      // own boundary is the PASS B corroboration requirement:
       // `tom_d4rt/test/scd147_interpreter_owned_boundary_test.dart` pins both.
       nativeObject is InterpretedRecord;
 
@@ -1300,7 +1300,7 @@ class Environment {
   }
 
   /// The value-level entry to [toBridgedClass], and the one place the
-  /// interpreter/native boundary is stated (SCE179).
+  /// interpreter/native boundary is stated.
   ///
   /// Every caller that resolves a bridge FOR A VALUE comes through here:
   /// step 3 of [toBridgedInstance] and both lookups in [getRuntimeType].
@@ -1310,18 +1310,16 @@ class Environment {
   ///
   /// An interpreter-owned value still gets a bridge REGISTERED for its exact
   /// runtime type — that is a declaration, not a guess — but never one found
-  /// by name. Before this, the boundary on these paths was held by SCD132's
-  /// corroboration requirement in PASS B, which was written about
-  /// bridge-to-bridge false positives and does not know it is holding this
-  /// one. Measured: with that corroboration ablated, `TypeParameter` resolved
-  /// to the `Type` bridge through BOTH [toBridgedInstance] and
-  /// [getRuntimeType], because the claim came from PASS B, before the old
-  /// step-4 check could run.
+  /// by name. The corroboration requirement in PASS B, which is about
+  /// bridge-to-bridge false positives, cannot be relied on to hold this
+  /// boundary: with that corroboration ablated, `TypeParameter` resolved to
+  /// the `Type` bridge through BOTH [toBridgedInstance] and [getRuntimeType],
+  /// because the claim came from PASS B, before any later check could run.
   ///
   /// A miss THROWS, exactly as [toBridgedClass] does: callers use the throw as
   /// a control-flow signal to fall through to the bridged-enum registry.
   ///
-  /// [structural] adds SCC49's suffix fallback when every other pass misses.
+  /// [structural] adds the suffix fallback when every other pass misses.
   /// Only [toBridgedInstance] asks for it; [getRuntimeType] keeps the passes
   /// [toBridgedClass] has, unchanged.
   BridgedClass _toBridgedClassForValue(
@@ -1341,7 +1339,7 @@ class Environment {
       );
     }
     if (!structural) return toBridgedClass(runtimeType);
-    // A FUNCTION IS NOT A CLASS NAME (SCF38). A function type prints as
+    // A FUNCTION IS NOT A CLASS NAME. A function type prints as
     // `(params) => Ret`, and every name-shaped pass reads its RETURN type:
     // step 3's generic suffix rule gave `() => Map<String, Object>` to `Map`,
     // step 4 below gave `(int) => int` to `int`, and a host callback
@@ -1359,7 +1357,7 @@ class Environment {
     try {
       return toBridgedClass(runtimeType);
     } on RuntimeD4rtException {
-      // 4) Structural suffix fallback (SCC49). Dart names implementation types
+      // 4) Structural suffix fallback. Dart names implementation types
       //    after the interface they implement — `_CompactIterator`,
       //    `_SplayTreeKeyIterator`, `_HashMapKeyIterator`, `RuneIterator`,
       //    `_CompactKeysIterable` — and step 3 already exploits that, but only
@@ -1505,7 +1503,7 @@ class Environment {
     // PASS A2 — the SUFFIX fallback, across the whole chain, AFTER every
     // precise strategy has been tried in every frame.
     //
-    // SCE162/SCF26: this used to run inside the loop above, so a FUZZY suffix
+    // This used to run inside the loop above, so a FUZZY suffix
     // match in a NEARER frame beat a PRECISE `nativeNames` match in an
     // enclosing one. Under the lazy-bridge substrate the Flutter bridges sit in
     // the child frame and the stdlib bridges in the warm parent, so
@@ -1541,13 +1539,12 @@ class Environment {
 
     // PASS B — prefix fallback across the whole scope chain, CORROBORATED.
     //
-    // SCD132. This used to match any registered bridge whose name was a
-    // >=3-character prefix of the native type name, with nothing else asked.
-    // Two of the three false positives this method's header documents are that
-    // rule firing: `MappedListIterable` claimed by `Map`, and `TextDirection`
-    // claimed by `Text` — and each was repaired by routing ONE caller around
-    // PASS B rather than by narrowing it, so the next name-shaped coincidence
-    // was always going to be claimed just as silently.
+    // Matching any registered bridge whose name is a >=3-character prefix of
+    // the native type name, with nothing else asked, is what produced two of
+    // the three false positives this method's header documents:
+    // `MappedListIterable` claimed by `Map`, and `TextDirection` claimed by
+    // `Text`. Routing one caller around PASS B repairs one case; narrowing the
+    // pass stops the next name-shaped coincidence too.
     //
     // A NAME PREFIX IS A COINCIDENCE, NOT A RELATIONSHIP. The prefix is still
     // how a candidate is FOUND — it is cheap and it is what the G-DCLI-05 case
@@ -1571,14 +1568,14 @@ class Environment {
     // user, and the test that did rely on it now declares `nativeNames`, which
     // is the realignment rather than a workaround.
     //
-    // AND MEASURED AGAINST THE FLUTTER CORPUS (SCE149), which is where this
+    // AND MEASURED AGAINST THE FLUTTER CORPUS, which is where this
     // rule's heaviest use lives and which the unit suites cannot speak for:
-    // the twins resolve the interpreter from pub.dev (DGUC6), so no corpus run
+    // the twins resolve the interpreter from pub.dev, so no corpus run
     // had ever exercised the narrowing. Both twins' base corpus, run serially
-    // 2026-09-22 through SCD66's pre-publish path resolution at tom_d4rt
+    // 2026-09-22 through the pre-publish path resolution at tom_d4rt
     // 1.175.0 / tom_d4rt_ast 0.157.0: **926 / 1 / 1 each**, against the
     // 927/1/0 hosted baseline, and the single failure is the same script in
-    // both — scf26's `const <String>{}` resolving to Flutter's `View` widget,
+    // both — a `const <String>{}` resolving to Flutter's `View` widget,
     // which is the SUFFIX pass (`_longestNameSuffixMatch`) and not this one.
     //
     // THE EXPECTED FINDING DID NOT MATERIALISE, and that is the result. The
@@ -1593,12 +1590,13 @@ class Environment {
     // honest than returning a wrong bridge: every caller already handles it,
     // and a wrong bridge is a silently wrong dispatch.
     //
-    // HOW MUCH MORE HONEST, MEASURED (SCE153). F-SCD133-4 in both Flutter
+    // HOW MUCH MORE HONEST, MEASURED. A case of
+    // `scd133_registry_enum_resolution_test.dart` in both Flutter
     // twins ablates the enum branch of `getRuntimeType` and asks what THIS
     // path alone would return for every bridged enum in the live Flutter
     // registry. Under the published interpreter 104 of 213 came back as a
     // DIFFERENT bridge on the AST line, and 82 of 151 on the source line.
-    // Under the narrowed rule, measured 2026-09-22 via SCD66's pre-publish
+    // Under the narrowed rule, measured 2026-09-22 via the pre-publish
     // path resolution: zero on both lines — all 213 and all 151 throw. The
     // wrong-answer outcome is not reduced by the narrowing, it is gone. That
     // is the sentence above, priced over a registry rather than argued.
@@ -1636,7 +1634,7 @@ class Environment {
   /// Whether [bridge] declares a relationship to [nativeTypeNameFull], beyond
   /// its name happening to be a prefix of it.
   ///
-  /// SCD132. Two corroborations, and both are things somebody WROTE DOWN rather
+  /// Two corroborations, and both are things somebody WROTE DOWN rather
   /// than things a string comparison noticed:
   ///
   ///   * `nativeNames` names the type (or its base, before any type arguments).
@@ -1749,7 +1747,7 @@ class Environment {
     if (_values.containsKey(name) ||
         _bridgedClasses.containsKey(name) ||
         _bridgedEnums.containsKey(name)) {
-      // SCE25: same rule as classes and values — a cross-package same-name
+      // Same rule as classes and values — a cross-package same-name
       // enum is ambiguous, not last-wins. Before this, the displaced enum had
       // no `qualifier.Name` to be reached by either, so it was simply gone.
       final prior = _bridgedEnumsRaw?[name];
@@ -1764,14 +1762,14 @@ class Environment {
       }
     }
     if (sourceUri != null) _bridgeSourceUrisOrNew[name] = sourceUri;
-    // SCD194: record before overwriting. The warning above is the only other
+    // Record before overwriting. The warning above is the only other
     // trace and it is off in a normal run, so without this the displaced enum
     // is simply gone — no candidate list, nothing for a guard to count. The
-    // class path has done this unconditionally since SCC76; this is the same
+    // class path does this unconditionally; this is the same
     // bookkeeping on the namespace that lacked it.
     _recordShadowedEnum(name, _bridgedEnumsRaw?[name], bridgedEnum);
     _bridgedEnumsOrNew[name] = bridgedEnum;
-    // ghissues21: an alias defined here follows its target's current
+    // An alias defined here follows its target's current
     // registration. Bridge files each register their own BridgedEnum of a
     // shared enum (Flutter's WidgetState is in three); an alias bound to the
     // first one kept it after a later registration replaced the name, so
@@ -1920,7 +1918,7 @@ class Environment {
   /// and catching an exception — with its stack-trace capture — on every miss.
   ///
   /// The message is built by [undefinedVariableMessage], which appends a reason
-  /// when [name] is one of the deliberately-unbridged SDK identifiers (SCB30).
+  /// when [name] is one of the deliberately-unbridged SDK identifiers.
   ///
   /// A variable initialized lazily - a static or top-level one with an
   /// initializer, or a `late` one - reads as its VALUE, initializing it if
@@ -1947,7 +1945,7 @@ class Environment {
   }
 
   /// Whether [name] is defined anywhere in this environment's chain, WITHOUT
-  /// evaluating it (SCG6).
+  /// evaluating it.
   ///
   /// [lookup] answers the same question but returns the VALUE, and for a
   /// registered global getter that means calling the host's getter. A
@@ -2084,7 +2082,7 @@ class Environment {
       // Normal search. Single probe: read once, only re-check `containsKey`
       // when the read returned null (key-mapped-to-null vs absent).
       final localValue = env._values[name];
-      // SCE25: a value bridged under one name by two packages is ambiguous,
+      // A value bridged under one name by two packages is ambiguous,
       // and the check has to sit HERE, before the value is returned — this is
       // the first branch of the walk, so a check further down never runs for a
       // name that is in `_values`. The map is null until a real cross-package
@@ -2131,7 +2129,7 @@ class Environment {
         return env._bridgedClasses[name];
       }
 
-      // SCE25: an ambiguous ENUM or VALUE is reported here for the same reason
+      // An ambiguous ENUM or VALUE is reported here for the same reason
       // the class branch above reports one — at the READ, so only a script that
       // actually names the symbol is affected. The class branch has its own
       // copy of this because it must run before the class is returned; this one
@@ -2220,7 +2218,7 @@ class Environment {
           " [Env.assign] Assigned '$name' locally in env: $hashCode",
         );
       }
-      // SCE103: a write to a typed local is checked against the type written
+      // A write to a typed local is checked against the type written
       // at its DECLARATION. The binding may widen the value — Dart's `int` to
       // `double` — so the checked value is what gets stored and returned, not
       // the one that came in.
@@ -2281,7 +2279,7 @@ class Environment {
   /// Whether [name] is bound here to a class, mixin or enum that an import
   /// brought in, rather than one this environment declared. A library's own
   /// declaration shadows an imported one of the same name, as in Dart: pass 1
-  /// creates its placeholder over the import (ghissues18).
+  /// creates its placeholder over the import.
   bool holdsImportedTypeDeclaration(String name) {
     final value = _values[name];
     return (value is InterpretedClass || value is InterpretedEnum) &&
@@ -2322,7 +2320,7 @@ class Environment {
     _unnamedExtensionsOrNew.add(extension);
   }
 
-  /// ghissues70 (GitHub #18): the named extension the member access being
+  /// GitHub #18: the named extension the member access being
   /// evaluated goes to by its receiver's static type (a resolved bundle's
   /// static facts, see `InterpreterVisitor.noteExtensionReceiver`), with its
   /// receiver. Read by [findExtensionMember] for that receiver only.
@@ -2357,7 +2355,7 @@ class Environment {
 
   // Method to find applicable extension members (Placeholder)
   ///
-  /// ghissues56: [setter] looks up the setter [name] instead of the getter,
+  /// [setter] looks up the setter [name] instead of the getter,
   /// method or operator - an extension may declare both under one name.
   Callable? findExtensionMember(
     Object? target,
@@ -2371,17 +2369,17 @@ class Environment {
     if (target == null) {
       return _findNullableExtensionMember(name, setter: setter);
     }
-    // ghissues70: the extension the access's static fact names wins, as Dart
+    // The extension the access's static fact names wins, as Dart
     // picks the extension by the receiver's static type.
     final preferred = _preferredExtensionMember(target, lookup);
     if (preferred != null) return preferred;
     final targetType = getRuntimeType(target); // Helper to get RuntimeType
     if (targetType == null) return null;
-    // objext1: every applying extension is a candidate and the most specific
+    // Every applying extension is a candidate and the most specific
     // one wins, as in Dart (`extension on Object` declared before `extension
     // on int` no longer answers `3.x()`). The member is looked up first: most
     // extensions do not declare [name], and that miss is the cheap test.
-    // ghissues47: the extensions of a prefixed import apply too.
+    // The extensions of a prefixed import apply too.
     final best = _MostSpecificExtension();
     for (final current in _extensionScopes()) {
       // Unnamed extensions. One whose `on` type is not resolved yet (declared
@@ -2422,7 +2420,7 @@ class Environment {
   /// and each enclosing one, each followed by the environments it binds to an
   /// import prefix.
   ///
-  /// ghissues47 (GitHub #14): a prefixed import brings the library's
+  /// GitHub #14: a prefixed import brings the library's
   /// extensions into scope for implicit application as an unprefixed one does
   /// - only naming the extension needs the prefix. The prefix environment is a
   /// filtered copy without an enclosing scope (`prefixSurface`), so its own
@@ -2438,7 +2436,7 @@ class Environment {
   /// The member [name] of [extension] (its setter when [setter]), when code
   /// running in this scope may apply it.
   ///
-  /// ghissues91 (GitHub #32): a `_` member is private to the extension's
+  /// GitHub #32: a `_` member is private to the extension's
   /// declaring library (its parts included, which share its environment), so
   /// it applies only where that library's environment encloses this scope. A
   /// bridged extension has no declaring environment and no private members.
@@ -2469,8 +2467,8 @@ class Environment {
   Callable? _findNullableExtensionMember(String name, {bool setter = false}) {
     Callable? lookup(InterpretedExtension extension) =>
         _visibleExtensionMember(extension, name, setter: setter);
-    // objext1: the most specific applying extension wins, as for a value.
-    // ghissues47: the extensions of a prefixed import apply too.
+    // The most specific applying extension wins, as for a value.
+    // The extensions of a prefixed import apply too.
     final best = _MostSpecificExtension();
     for (final current in _extensionScopes()) {
       for (final ext in current._unnamedExtensions) {
@@ -2501,7 +2499,7 @@ class Environment {
     RuntimeType extensionOnType, {
     Object? value,
   }) {
-    // objext1: an extension on Object (or on `dynamic`, which resolves to
+    // An extension on Object (or on `dynamic`, which resolves to
     // the core Object) applies to every non-null value - a script class's
     // supertypes never name the bridged Object, so the subtype check below
     // refused every script instance.
@@ -2520,7 +2518,7 @@ class Environment {
     // type arguments (`List<int>`). Only the same DECLARATION matches: a type
     // of the same name declared elsewhere - a class in another library, a
     // script class named like a bridge, another bridge over a different
-    // native type - does not (ghissues17).
+    // native type - does not.
     if (_sameDeclaration(targetType, extensionOnType)) {
       if (Logger.isDebug) {
         Logger.debug(
@@ -2533,7 +2531,7 @@ class Environment {
     return false;
   }
 
-  /// objext1: whether [type] is the core Object - an extension's on-type
+  /// Whether [type] is the core Object - an extension's on-type
   /// `Object`, `Object?` or `dynamic` - which every value is a subtype of.
   static bool isCoreObjectType(RuntimeType type) {
     while (type is AppliedRuntimeType) {
@@ -2565,7 +2563,7 @@ class Environment {
     if (value is BridgedInstance) {
       return value.bridgedClass; // BridgedClass is a RuntimeType
     }
-    // G-DOV2-7 FIX: Handle InterpretedEnumValue - return its parent enum as the type
+    // Handle InterpretedEnumValue - return its parent enum as the type
     if (value is InterpretedEnumValue) {
       return value.parentEnum; // InterpretedEnum is a RuntimeType
     }
@@ -2575,7 +2573,7 @@ class Environment {
     if (value is BridgedEnumValue) {
       return value.enumType;
     }
-    // SCC46: the same for a value that reaches us UNWRAPPED — a native `Enum`
+    // The same for a value that reaches us UNWRAPPED — a native `Enum`
     // straight off a bridge return or a call argument. Without this branch it
     // falls through to `toBridgedClass` below, whose PASS B fuzzy fallback
     // claims any bridge whose name is a >=3-char prefix of the native type
@@ -2589,13 +2587,13 @@ class Environment {
       final bridgedEnum = findBridgedEnumForValue(value);
       if (bridgedEnum != null) return bridgedEnum;
     }
-    // DFUB5: functions expose a structural FunctionRuntimeType so `is`/return
+    // Functions expose a structural FunctionRuntimeType so `is`/return
     // checks against `T Function(...)` annotations compare parameter + return
     // types instead of collapsing to bare `Function`.
     if (value is InterpretedFunction) {
       return value.callableRuntimeType;
     }
-    // DFUB5: a record's runtime type is a structural RecordRuntimeType derived
+    // A record's runtime type is a structural RecordRuntimeType derived
     // from its field values, so `is (int, {String label})` and record
     // return-type checks compare shape + field types.
     if (value is InterpretedRecord) {
@@ -2617,9 +2615,9 @@ class Environment {
     // Assumes core types (String, int, bool, List, Map, etc.) are registered as BridgedClass
     // `int` is tested before `double` and the chain stops at the first match:
     // compiled to JavaScript every number is a double, so `1 is double` is
-    // true there, and testing both let `double` overwrite `int` — every
-    // integer then typed as `double` and `[1, 2]` was refused where a
-    // `List<int>` is declared (DFIN8, found by the browser test). `1.0 is int`
+    // true there, and testing both would let `double` overwrite `int` — every
+    // integer would type as `double` and `[1, 2]` would be refused where a
+    // `List<int>` is declared. `1.0 is int`
     // is also true on the web; that is Dart's own web semantics.
     final String? typeName = switch (value) {
       null => 'Null',
@@ -2711,7 +2709,7 @@ class Environment {
     return null; // Type couldn't be determined
   }
 
-  /// SCD92: the applied runtime type of [value] when its type arguments are
+  /// The applied runtime type of [value] when its type arguments are
   /// determinable, or null when they are not.
   ///
   /// A native collection carries no element type d4rt can read back — `<int>[1]`
@@ -2724,9 +2722,9 @@ class Environment {
   /// permission to pass rather than as a mismatch: an empty or heterogeneous
   /// collection is a correct argument to a typed parameter, not a wrong one.
   ///
-  /// DFUB6 wrote this derivation inside the visitor for the generic return
-  /// check; SCD92 moved it here so the binding check ([ResolvedBinding]) — a
-  /// parameter, a for-each variable — decides the same question the same way.
+  /// The generic return check in the visitor and the binding check
+  /// ([ResolvedBinding]) — a parameter, a for-each variable — both use it, so
+  /// they decide the same question the same way.
   AppliedRuntimeType? appliedRuntimeTypeOf(Object? value) {
     if (value is InterpretedInstance) {
       final vt = value.valueType;
@@ -2754,7 +2752,7 @@ class Environment {
     return null;
   }
 
-  /// How many elements [_homogeneousElementType] reads (SCF28).
+  /// How many elements [_homogeneousElementType] reads.
   ///
   /// A native collection carries no element type the interpreter can read
   /// back, so a declared `List<T>` is checked against the type its CONTENTS
@@ -2763,22 +2761,21 @@ class Environment {
   /// element per binding, half a millisecond for 5000 elements. Reading a
   /// fixed prefix makes it O(1): measured 2026-09-29, the overhead of
   /// `List<int> v = c;` over `var v = c;` is flat at about 4 us from 100 to
-  /// 5000 elements, against 98 us and 474 us before.
+  /// 5000 elements, against 98 us and 474 us for a full walk.
   ///
   /// The bound is 8 because of what the suites depend on, measured by
   /// running both interpreters' full suites with smaller bounds: at 1 exactly
-  /// one case fails (F-SCD92-6, a heterogeneous `[1, 'a']` whose disagreement
+  /// one case fails (a heterogeneous `[1, 'a']` whose disagreement
   /// is at index 1); at 2 and at 4 none does. 8 is that deepest index with a
   /// fourfold margin.
   ///
   /// It changes one answer. Every homogeneous collection, and every one that
-  /// disagrees within the prefix, is answered exactly as the full walk
-  /// answered it. A collection that agrees for the whole prefix and disagrees
-  /// later used to be "heterogeneous" and pass; it is now checked against the
-  /// prefix's type — and refused only when that type is not the declared
-  /// argument, i.e. only when an element is provably not a `T`, which Dart
-  /// refuses too. The full walk never caught a wrong element anywhere: one
-  /// disagreement made the whole collection pass.
+  /// disagrees within the prefix, is answered exactly as a full walk would
+  /// answer it. A collection that agrees for the whole prefix and disagrees
+  /// later is checked against the prefix's type — and refused only when that
+  /// type is not the declared argument, i.e. only when an element is provably
+  /// not a `T`, which Dart refuses too. A full walk would catch no wrong
+  /// element anywhere: one disagreement would make the whole collection pass.
   static const int elementTypeSample = 8;
 
   /// The shared runtime type of the first [elementTypeSample] elements of
@@ -2922,8 +2919,7 @@ class Environment {
     // Unnamed extensions cannot be filtered by name. A named one in the list
     // (a bridged module registers its named extensions there too, for the
     // lookup walk) follows its name, as its value binding does: `hide Count`
-    // hid the binding but left the extension applying (ghissues91, GitHub
-    // #32).
+    // hides the binding and the extension alike (GitHub #32).
     for (final extension in _unnamedExtensions) {
       final name = extension.name;
       final include = name == null ||
@@ -2956,7 +2952,7 @@ class Environment {
   /// [unnamedExtensions] false leaves [other]'s unnamed extensions out: a
   /// library's exported environment is built that way, because an unnamed
   /// extension is never exported - neither the library's own nor one it
-  /// imports (ghissues91, GitHub #32).
+  /// imports (GitHub #32).
   void importEnvironment(
     Environment other, {
     Set<String>? show,
@@ -2996,7 +2992,7 @@ class Environment {
       if (_values.containsKey(name)) {
         // Allow if it's the same value (e.g., same class/function imported via different paths)
         if (!identical(_values[name], value)) {
-          // ghissues18: a class, mixin or enum this environment declares
+          // A class, mixin or enum this environment declares
           // shadows an imported one of the same name; the import does not
           // replace it.
           if (_isOwnTypeDeclaration(_values[name])) return;
@@ -3166,7 +3162,7 @@ class Environment {
             "bridged enum '$name' with imported version",
           );
         }
-        // SCD194: preserve the displaced enum, as the bridged-class branch
+        // Preserve the displaced enum, as the bridged-class branch
         // above does. "Import wins" decides which one the bare name reaches;
         // it does not make the other one stop existing.
         _recordShadowedEnum(name, _bridgedEnumsRaw?[name], bridgedEnum);
@@ -3243,7 +3239,7 @@ class Environment {
     }
   }
 
-  /// ghissues71: the prefix of a deferred import (`import 'z.dart' deferred
+  /// The prefix of a deferred import (`import 'z.dart' deferred
   /// as z;`) when this environment is that prefix's surface; null otherwise.
   String? _deferredPrefix;
 
@@ -3316,7 +3312,7 @@ class _UnprefixedImport {
   }
 }
 
-/// objext1: the most specific of the extensions that apply to a receiver and
+/// The most specific of the extensions that apply to a receiver and
 /// declare the member looked up, as Dart picks it: one whose on-type is a
 /// subtype of the other's wins, an extension on the core Object loses to any
 /// other. Of two where neither is more specific (Dart reports an ambiguity)

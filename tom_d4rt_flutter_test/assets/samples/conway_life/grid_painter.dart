@@ -4,7 +4,7 @@
 // the player can tell where to click. The painter takes the live
 // `Set<Cell>` directly — content-equality on `Cell` means we don't
 // need any auxiliary `Map<int,int>` indexing.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'board.dart';
 

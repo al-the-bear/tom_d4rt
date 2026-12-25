@@ -2,7 +2,7 @@
 // D4rt Flutter demo: MouseTracker – pointer/hover effect management
 // Demonstrates SystemMouseCursors, MouseRegion widget, hover regions,
 // enter/exit detection, cursor changes, and practical hover UI patterns.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ---------------------------------------------------------------------------
 // Color theme constants

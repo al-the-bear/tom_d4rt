@@ -2,7 +2,7 @@
 // Deep demo: DoNothingAndStopPropagationTextIntent — a text-editing-specific
 // intent that blocks shortcut propagation for keys that would conflict with
 // text input operations inside EditableText widgets.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ────────────────────────────────────────────────────────────
 // Theme: Burnt Sienna (#5D4037) on Peach Cream (#EFEBE9)

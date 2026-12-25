@@ -1,15 +1,15 @@
-// SCB30: `Zone.current` and `Zoen.current` used to fail identically —
+// Without it `Zone.current` and `Zoen.current` would fail identically —
 // `Undefined variable: Zone` / `Undefined variable: Zoen` — so the message
-// carried no signal that one of them is a decision and the other is a typo.
-// A reader could only learn the difference by guessing that a limitations doc
-// existed and grepping it.
+// would carry no signal that one of them is a decision and the other is a
+// typo, and a reader could only learn the difference by guessing that a
+// limitations doc exists and grepping it.
 //
 // This map closes that gap at the point of failure: when the undefined name is
 // one the stdlib deliberately does not bridge, the message continues with the
 // reason and a pointer to the section that holds the full argument.
 //
 // The prefix `Undefined variable: <name>` is deliberately unchanged. It is what
-// doc/d4rt_limitations.md tells readers to search for, what the SC11 test files
+// doc/d4rt_limitations.md tells readers to search for, what the test files
 // match on with `contains`, and what interpreter_visitor.dart's
 // extension-resolution path inspects. The reason is strictly a suffix.
 //
@@ -96,16 +96,11 @@ const String _simd =
     'deferred: every lane operation would cost a bridge '
     'crossing, so bridged SIMD is slower than the scalar code it replaces';
 
-const String _isolateEmbedding =
-    'refused: the Dart 3.13 isolate-embedding API blocks or pins OS threads, '
-    'drives event loops by hand and takes only deeply immutable callbacks, '
-    'which an interpreted closure is not; exposed to a script it could '
-    'deadlock or shut down the host';
 
 /// Why a deliberately-unbridged MEMBER on a bridged class is absent, keyed by
 /// `Class.member`.
 ///
-/// SCC91. [kUnbridgedReasons] is keyed on the bare identifier a script writes,
+/// [kUnbridgedReasons] is keyed on the bare identifier a script writes,
 /// which works because an unbridged CLASS fails in `Environment.get` — there is
 /// no such name. A missing member on a class that IS bridged never reaches a
 /// variable lookup: `buffer.asFloat32x4List()` resolves `buffer` fine and fails
@@ -117,23 +112,14 @@ const String _isolateEmbedding =
 /// around them is bridged and useful. That is the whole membership rule: a
 /// class nobody bridged belongs in [kUnbridgedReasons] instead.
 const Map<String, String> kUnbridgedMemberReasons = <String, String>{
-  // The three SIMD views on a bridged ByteBuffer. Pinned by F-SCB29-3.
+  // The three SIMD views on a bridged ByteBuffer. Pinned by the
+  // intentionally-unbridged test.
   'ByteBuffer.asFloat32x4List': _simd,
   'ByteBuffer.asInt32x4List': _simd,
   'ByteBuffer.asFloat64x2List': _simd,
-  // The RawSocket message pair, added by SCC74. Pinned by F-SCC74-1.
+  // The RawSocket message pair. Pinned by the intentionally-unbridged test.
   'RawSocket.readMessage': _fileDescriptorPassing,
   'RawSocket.sendMessage': _fileDescriptorPassing,
-  // The isolate-embedding API Dart 3.13 added to `Isolate` (DART313B1).
-  // Pinned by F-DART313B1-3.
-  'Isolate.create': _isolateEmbedding,
-  'Isolate.handleEvent': _isolateEmbedding,
-  'Isolate.isPinnedToCurrentThread': _isolateEmbedding,
-  'Isolate.onEvent': _isolateEmbedding,
-  'Isolate.pinToCurrentThread': _isolateEmbedding,
-  'Isolate.runEventLoopSync': _isolateEmbedding,
-  'Isolate.runSync': _isolateEmbedding,
-  'Isolate.shutdownSync': _isolateEmbedding,
 };
 
 /// The suffix a member-miss message carries when the member is a decision.
@@ -141,8 +127,8 @@ const Map<String, String> kUnbridgedMemberReasons = <String, String>{
 /// Empty for an ordinary miss — a typo, a member that was never in the SDK, a
 /// bridge that is simply incomplete. Strictly a SUFFIX, exactly as
 /// [undefinedVariableMessage] is: `has no instance method named 'x'` is what
-/// the limitations doc tells readers to grep for and what F-SCB29-3 matches on
-/// with `contains`, so prepending or rewording would break the thing this is
+/// the limitations doc tells readers to grep for and what the
+/// intentionally-unbridged test matches on with `contains`, so prepending or rewording would break the thing this is
 /// meant to help.
 String unbridgedMemberSuffix(String className, String memberName) {
   final reason = kUnbridgedMemberReasons['$className.$memberName'];
@@ -165,7 +151,7 @@ String undefinedVariableMessage(String name) {
 
 /// The error a genuine lookup miss on [name] raises.
 ///
-/// SCC31: every site that reports an undefined name goes through here, so that
+/// Every site that reports an undefined name goes through here, so that
 /// the message and the type are produced together and cannot drift apart. The
 /// type is what makes the failure unreachable from an interpreted `catch` —
 /// see [UndefinedNameD4rtException] for why an undefined name must not be

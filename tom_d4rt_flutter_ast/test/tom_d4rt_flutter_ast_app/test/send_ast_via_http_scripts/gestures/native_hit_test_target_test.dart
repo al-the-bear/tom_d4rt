@@ -5,7 +5,7 @@
 // test target that mixes it in as backed by a platform view. The script mixes
 // it into a script class and checks the type relationship both ways.
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class PlatformBackedTarget with NativeHitTestTarget {
   PlatformBackedTarget(this.label);

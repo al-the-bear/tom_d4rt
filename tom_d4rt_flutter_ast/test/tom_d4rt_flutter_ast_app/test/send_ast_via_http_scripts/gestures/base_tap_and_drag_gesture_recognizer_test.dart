@@ -3,7 +3,7 @@
 // Deep Demo: Visual demonstration of the abstract BaseTapAndDragGestureRecognizer
 // covering hierarchy, lifecycle, callbacks, slop detection, consecutive tap
 // counting, gesture-arena competition, and real-world text-selection patterns.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('BaseTapAndDragGestureRecognizer Deep Demo executing');

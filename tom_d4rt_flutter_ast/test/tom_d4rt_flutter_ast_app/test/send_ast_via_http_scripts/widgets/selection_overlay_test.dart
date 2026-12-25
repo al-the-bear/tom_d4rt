@@ -4,7 +4,7 @@
 // Used internally by TextField, SelectableText, and other text-editing
 // widgets. Deep Demo: Concept, architecture, handle types, LayerLinks,
 // live editing demo, methods lifecycle, code patterns, summary.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('SelectionOverlay Deep Demo executing');

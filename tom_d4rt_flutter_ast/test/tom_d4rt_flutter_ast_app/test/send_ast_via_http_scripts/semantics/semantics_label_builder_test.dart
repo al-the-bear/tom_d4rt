@@ -4,7 +4,7 @@
 // labels — from simple labels to attributed strings, text spans, tooltips,
 // sort keys, and merge strategies — the complete label-building pipeline.
 import 'dart:ui' as ui;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/semantics.dart';
 
 dynamic build(BuildContext context) {

@@ -6,7 +6,7 @@
 // double-tap to select) but no visual overlay appears.  Used when
 // selection behavior is needed without the standard handle/toolbar
 // UI — common in custom editors, kiosk UIs, and read-only text.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('EmptyTextSelectionControls Deep Demo executing');

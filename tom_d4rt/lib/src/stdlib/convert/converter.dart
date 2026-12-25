@@ -6,17 +6,16 @@ class ConverterConvert {
   static BridgedClass get definition => BridgedClass(
     nativeType: Converter,
     name: 'Converter',
-    // SCE233 KEEP. Partly reached (scc24 SCD197 pins the fraction): concrete
-    // converters shadow most members today, and `Converter` is extendable, so
-    // a converter that does not override one is answered here.
+    // Kept although only partly reached (the fraction is pinned by
+    // `test/scc24_native_name_coverage_test.dart`): concrete converters shadow
+    // most members, and `Converter` is extendable, so a converter that does not
+    // override one is answered here.
     typeParameterCount: 2, // Converter<S, T>
     // What `Converter.fuse` returns. `_FusedConverter` is the general case;
     // `_JsonUtf8Decoder` is the SDK's special-cased result for
-    // `utf8.decoder.fuse(json.decoder)`, the decode-direction counterpart
-    // of the `JsonUtf8Encoder` that SC9 had to reach for. Both were missing
-    // until SCC24, which is why the only fuse coverage in the suite went
-    // through `Codec.fuse` — the Converter-level result was inert, so it
-    // could not be used and was never tested.
+    // `utf8.decoder.fuse(json.decoder)`, the decode-direction counterpart of
+    // `JsonUtf8Encoder`. Without these names the Converter-level result would
+    // be inert.
     nativeNames: ['_FusedConverter', '_JsonUtf8Decoder'],
     staticMethods: {
       // The static counterpart of the instance `cast()`: wraps an existing

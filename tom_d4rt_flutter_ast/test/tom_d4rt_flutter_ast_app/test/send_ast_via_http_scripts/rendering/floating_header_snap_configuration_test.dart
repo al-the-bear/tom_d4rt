@@ -15,7 +15,7 @@
 // scroll inside each section and feel the difference between pinned, floating,
 // floating+snap, and custom snap timings.
 // =============================================================================
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // -----------------------------------------------------------------------------
 // Note on custom delegates:

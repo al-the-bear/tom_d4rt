@@ -4,7 +4,7 @@
 // error, whitespace, flat, singleLine, errorProperty, shallow, truncateChildren)
 // with hand-authored tree art, gradients, shadows and recipe cards.
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   // ============================================================

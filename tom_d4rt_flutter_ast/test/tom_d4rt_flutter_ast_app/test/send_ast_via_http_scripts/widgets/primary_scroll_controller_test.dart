@@ -4,7 +4,7 @@
 // a ScrollController with a subtree. Widgets like ListView and CustomScrollView
 // automatically attach to the primary ScrollController when no explicit
 // controller is provided and when the scroll direction is vertical.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('PrimaryScrollController Deep Demo executing');

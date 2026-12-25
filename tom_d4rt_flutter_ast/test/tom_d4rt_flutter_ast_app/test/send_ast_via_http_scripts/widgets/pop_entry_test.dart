@@ -5,7 +5,7 @@
 // A widget implementing PopEntry can veto or approve route pops,
 // enabling "Are you sure?" dialogs, unsaved-changes guards, and
 // multi-step form navigation.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('PopEntry Deep Demo executing');

@@ -7,7 +7,7 @@
 // every common construction style (all, only, symmetric, fromLTRB,
 // EdgeInsetsDirectional), shows how it interacts with surrounding layout, and
 // catalogs the most common footguns.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ============================================================================
 // PALETTE

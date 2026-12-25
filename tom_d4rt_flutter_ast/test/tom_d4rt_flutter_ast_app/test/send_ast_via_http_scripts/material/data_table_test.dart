@@ -6,7 +6,7 @@
 // state, divider thickness, column spacing, and the DataTableSource contract
 // required by PaginatedDataTable. The demo is composed of seven distinct
 // visual sections rendered into a single scrollable Scaffold.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ============================================================
 // SHARED PALETTE

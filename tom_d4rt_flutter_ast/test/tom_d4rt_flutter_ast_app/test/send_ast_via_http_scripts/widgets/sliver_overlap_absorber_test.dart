@@ -5,7 +5,7 @@
 // SliverOverlapAbsorberHandle to communicate the overlap value to one or more
 // SliverOverlapInjectors which compensate by adding padding. Essential for
 // NestedScrollView when headers (like SliverAppBar) extend into the body.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('SliverOverlapAbsorber Deep Demo executing');

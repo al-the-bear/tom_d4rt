@@ -6,7 +6,7 @@
 //
 // This script is interpreted by D4rt; there is no main() and no runApp() —
 // only a single top-level build(BuildContext) returning a Scaffold tree.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'dart:math' as math;
 
 // ---------------------------------------------------------------------------

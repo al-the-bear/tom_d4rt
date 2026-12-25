@@ -4,7 +4,7 @@
 // report a preferred size to parent layout widgets. Used by Scaffold to size
 // the AppBar region, and by AppBar to size its bottom slot.
 // This is the INTERFACE itself — distinct from PreferredSize (the wrapper widget).
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('PreferredSizeWidget Deep Demo executing');

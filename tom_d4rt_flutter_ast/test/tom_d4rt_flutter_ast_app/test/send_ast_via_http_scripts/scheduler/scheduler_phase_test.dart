@@ -16,7 +16,7 @@
 //
 // The current phase is read once via SchedulerBinding.instance.schedulerPhase.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/scheduler.dart';
 
 dynamic build(BuildContext context) {

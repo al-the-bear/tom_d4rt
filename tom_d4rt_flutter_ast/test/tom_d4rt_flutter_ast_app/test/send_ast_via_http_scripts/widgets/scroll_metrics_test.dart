@@ -6,7 +6,7 @@
 //
 //  TARGET API .......... ScrollMetrics  (mixin/abstract from
 //                        package:flutter/widgets.dart, re-exported by
-//                        package:flutter/material.dart)
+//                        package:material_ui/material_ui.dart)
 //                        plus the two concrete siblings exercised throughout:
 //                          - FixedScrollMetrics
 //                          - PageMetrics  (a FixedScrollMetrics subclass)
@@ -92,7 +92,7 @@
 //        `for (int i = 0; i < x.length; i++)`.
 //      * No `.value` reads on Tween.animate (we do not animate at runtime).
 //      * Use `.withValues(alpha: ...)` instead of `.withOpacity(...)`.
-//      * Import only `package:flutter/material.dart`.
+//      * Import only `package:material_ui/material_ui.dart`.
 //      * No emoji anywhere in the file.
 //
 //  FILE LAYOUT
@@ -112,7 +112,7 @@
 //
 // =============================================================================
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ---------------------------------------------------------------------------
 //  PALETTE  ---  Tide Almanac

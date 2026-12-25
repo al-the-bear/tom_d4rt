@@ -11,7 +11,7 @@
 // the function-typed argument correctly.
 //
 // ignore_for_file: avoid_print
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'gallery_grid.dart';
 import 'gradient_tile.dart';

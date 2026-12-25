@@ -4,7 +4,7 @@
 // MethodChannel, EventChannel, BasicMessageChannel, the codec family,
 // SystemChannels constants, and real-world Dart<->Platform flow narratives.
 import 'package:flutter/services.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // =============================================================================
 // PALETTE HELPERS

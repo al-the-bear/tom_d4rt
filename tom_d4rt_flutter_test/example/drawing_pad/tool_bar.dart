@@ -10,7 +10,7 @@
 // closure captures its own `i` — the d4rt classic-for-loop
 // closure-capture issue (loop variable shared across iterations)
 // does not apply here.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class DrawingToolBar extends StatelessWidget {
   /// Palette colours in display order. Tapping a swatch invokes

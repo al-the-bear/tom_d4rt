@@ -149,7 +149,7 @@ class ModuleConfig {
   /// Empty by default ⇒ no symbols opted in (fully back-compatible).
   final List<String> deprecatedAllowlist;
 
-  /// ghissues88 (GitHub #30): this module's `strictNamedArgs` setting,
+  /// GitHub #30: this module's `strictNamedArgs` setting,
   /// overriding [BridgeConfig.strictNamedArgs]; null inherits it. Resolve it
   /// with [BridgeConfig.strictNamedArgsFor].
   final bool? strictNamedArgs;
@@ -720,7 +720,7 @@ class GenericCtorNamedArg {
   Map<String, dynamic> toJson() => {'name': name, 'type': type};
 }
 
-/// Configuration for a templated RC-2 generic constructor factory.
+/// Configuration for a templated generic constructor factory.
 ///
 /// Reifies a script's explicit type argument (`GlobalKey<NavigatorState>()`,
 /// `ValueKey<String>('k')`) into a concrete native generic, which the
@@ -831,12 +831,13 @@ class GenericConstructorConfig {
   };
 }
 
-/// Configuration for a class to include in reduced relaxer/RC-2 generation.
+/// Configuration for a class to include in reduced relaxer and generic
+/// constructor generation.
 ///
 /// Used only when [BridgeConfig.generateAllRelaxers] is `false`. Each entry
 /// names a concrete bridged class that should remain an eligible generic
-/// type-argument in the reduced relaxer factory and RC-2 constructor switches,
-/// on top of the type-args discovered from real extraction sites.
+/// type-argument in the reduced relaxer factory and generic constructor
+/// switches, on top of the type-args discovered from real extraction sites.
 ///
 /// Accepts a bare string (just the class name) or a map, mirroring
 /// [ProxyClassConfig.fromYaml]:
@@ -848,7 +849,8 @@ class GenericConstructorConfig {
 ///     - className: SnackBar
 /// ```
 class RelaxerClassConfig {
-  /// The class name to keep as an eligible relaxer/RC-2 type argument.
+  /// The class name to keep as an eligible relaxer and generic constructor
+  /// type argument.
   final String className;
 
   const RelaxerClassConfig({required this.className});
@@ -1105,10 +1107,11 @@ class BridgeConfig {
   /// ```
   final List<String> priorRelaxerModules;
 
-  /// Whether to generate the full combinatorial relaxer/RC-2 surface.
+  /// Whether to generate the full combinatorial relaxer and generic
+  /// constructor surface.
   ///
   /// When `true` (the **default** — keeps generate-everything behaviour), the
-  /// relaxer factory switches (Category B) and the RC-2 generic constructor
+  /// relaxer factory switches (Category B) and the generic constructor
   /// switches (Category C) enumerate *every* concrete bridged class as a
   /// candidate generic type-argument. This is what produces the ~181 k-line
   /// `flutter_relaxers.b.dart`.
@@ -1127,16 +1130,16 @@ class BridgeConfig {
   /// ```
   final bool generateAllRelaxers;
 
-  /// Extra classes to keep as eligible relaxer/RC-2 type-args when
-  /// [generateAllRelaxers] is `false`.
+  /// Extra classes to keep as eligible relaxer and generic constructor
+  /// type-args when [generateAllRelaxers] is `false`.
   ///
   /// Each entry is a bare class name or a `{className: ...}` map (see
   /// [RelaxerClassConfig.fromYaml]). Ignored when [generateAllRelaxers] is
   /// `true` (everything is already generated).
   final List<RelaxerClassConfig> relaxerClasses;
 
-  /// Extra type names to keep as eligible relaxer/RC-2 type-args when
-  /// [generateAllRelaxers] is `false`.
+  /// Extra type names to keep as eligible relaxer and generic constructor
+  /// type-args when [generateAllRelaxers] is `false`.
   ///
   /// Each entry may be a bare type name (`'Duration'`) or a package-qualified
   /// `'package:my_pkg/types.dart:MyType'` form (the bare type name after the
@@ -1170,7 +1173,7 @@ class BridgeConfig {
   /// per-entry shape and `generic_interceptor_generator.dart` for the emitter.
   final List<GenericInterceptorConfig> genericInterceptors;
 
-  /// Templated RC-2 generic constructor factories, one per
+  /// Templated generic constructor factories, one per
   /// [GenericConstructorConfig].
   ///
   /// Each reifies a script's explicit type argument (`GlobalKey<NavigatorState>()`,
@@ -1211,14 +1214,14 @@ class BridgeConfig {
   /// ```
   final bool yieldVoidCallbacks;
 
-  /// ghissues88 (GitHub #30): whether generated adapters refuse named
+  /// GitHub #30: whether generated adapters refuse named
   /// arguments their declaration does not have.
   ///
   /// Generated adapters read the named arguments they know and ignore every
   /// other key, so a misspelled or forward-added argument disappears. When
   /// this is on, every generated constructor, method, static method,
   /// extension method and top-level function adapter that takes named
-  /// arguments - and every RC-2 generic-constructor factory in the relaxer
+  /// arguments - and every generic-constructor factory in the relaxer
   /// file - starts with `D4.rejectUnknownNamedArgs(named, const {...},
   /// 'Class.member')`, listing every named parameter of the declaration,
   /// bridgeable or not, so no valid Dart call is refused. User bridges and
@@ -1289,7 +1292,7 @@ class BridgeConfig {
       ? strictNamedArgs
       : modules.any(strictNamedArgsFor);
 
-  /// ghissues29: whether each generated proxy is also the RECEIVER of the
+  /// Whether each generated proxy is also the RECEIVER of the
   /// script instance it stands for (`D4.markProxyIsReceiver`). A script class
   /// extending an abstract bridged class has no native super-object; a member
   /// it inherits from that class (`Decoration.padding`,
@@ -1302,13 +1305,13 @@ class BridgeConfig {
   /// Default `true`. Exclude single classes with [receiverProxyExclude].
   /// Receivers are emitted only for a project that resolves tom_d4rt >=
   /// 1.251.0 / tom_d4rt_ast >= 0.231.0 (`D4.markProxyIsReceiver`,
-  /// `D4ReceiverProxy`); otherwise the proxy is generated as before, with a
-  /// warning.
+  /// `D4ReceiverProxy`); otherwise the proxy is generated without the
+  /// receiver mark, with a warning.
   final bool receiverProxies;
 
-  /// ghissues29: proxy classes (by class name) that are NOT made receivers
+  /// Proxy classes (by class name) that are NOT made receivers
   /// even when [receiverProxies] is on: their factory creates a fresh proxy
-  /// per native boundary, as before.
+  /// per native boundary.
   ///
   /// ```yaml
   /// d4rtgen:
@@ -1320,7 +1323,7 @@ class BridgeConfig {
   bool isReceiverProxy(String className) =>
       receiverProxies && !receiverProxyExclude.contains(className);
 
-  /// DGU3: Escape hatch mapping an awkward source type to a substitute that is
+  /// Escape hatch mapping an awkward source type to a substitute that is
   /// emitted verbatim in generated code — the config seam that upholds the
   /// "fix the generator, not the generated code" rule.
   ///
@@ -1340,7 +1343,7 @@ class BridgeConfig {
   /// ```
   final Map<String, String> typeMappings;
 
-  /// DGU3: Custom `import` directives added to every generated bridge file.
+  /// Custom `import` directives added to every generated bridge file.
   ///
   /// Each entry is a full import URI. Pairs with [typeMappings] when a
   /// substitute type lives in a package the generator would not otherwise

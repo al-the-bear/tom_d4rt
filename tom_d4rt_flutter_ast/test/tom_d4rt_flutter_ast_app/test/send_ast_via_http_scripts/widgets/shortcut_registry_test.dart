@@ -3,7 +3,7 @@
 // Demonstrates ShortcutRegistry — a ChangeNotifier that manages dynamic
 // registration of keyboard shortcuts, merging multiple entries into one
 // consolidated map, and notifying listeners on changes.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('ShortcutRegistry Deep Demo executing');

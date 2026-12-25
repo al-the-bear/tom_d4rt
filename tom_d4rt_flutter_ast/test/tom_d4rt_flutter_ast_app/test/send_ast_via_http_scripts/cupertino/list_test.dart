@@ -33,8 +33,8 @@
 // `setState`, `Timer`, `Future`, `Stream`, `async`, live
 // `AnimationController`, or `Tween.animate(...).value` reads are used.
 import 'dart:ui' show FontFeature;
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/painting.dart';
 import 'package:flutter/widgets.dart';
 

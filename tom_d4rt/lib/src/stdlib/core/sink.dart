@@ -4,8 +4,9 @@ class SinkCore {
   static BridgedClass get definition => BridgedClass(
     nativeType: Sink,
     name: 'Sink',
-    // SCE233 KEEP. Partly reached (scc24 SCD197 pins the fraction): sinks
-    // whose bridges do not declare a member fall through to here.
+    // Kept although only partly reached (the fraction is pinned by
+    // `test/scc24_native_name_coverage_test.dart`): sinks whose bridges do not
+    // declare a member fall through to here.
     typeParameterCount: 1,
     constructors: {},
     methods: {
@@ -20,7 +21,7 @@ class SinkCore {
         if (positionalArgs.isNotEmpty || namedArgs.isNotEmpty) {
           throw RuntimeD4rtException('Sink.close expects no arguments.');
         }
-        // SCE185: `Sink.close` is declared `void`, but every implementation a
+        // `Sink.close` is declared `void`, but every implementation a
         // script meets returns a `Future` (an IOSink, a socket, a controller),
         // and the subtype adapters hand it back. Discarding it here made
         // `await sink.close()` wait for nothing whenever dispatch reached this

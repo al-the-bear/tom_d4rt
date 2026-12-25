@@ -2,7 +2,7 @@
 // D4rt test script: Deep Demo for Paint from dart:ui
 // Paint configures how shapes, paths, and text are drawn on a Canvas
 import 'dart:ui' as ui;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('=== Paint Deep Demo ===');

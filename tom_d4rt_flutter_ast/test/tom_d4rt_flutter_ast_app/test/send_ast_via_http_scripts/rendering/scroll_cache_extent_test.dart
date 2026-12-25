@@ -4,7 +4,7 @@
 // ScrollCacheExtent says how far beyond the viewport a scroll view lays out
 // children: a number of pixels or a fraction of the viewport. The script
 // creates both, reads `style` and `value`, and passes each to a ListView.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/rendering.dart';
 
 Widget extentList(String title, ScrollCacheExtent extent) {

@@ -125,7 +125,7 @@ class ConvertStdlib {
     environment.define('ascii', ascii);
     environment.define('utf8', utf8);
     environment.define('latin1', latin1);
-    // SCF35: dart:convert's two rune constants, found by F-SCC73-5.
+    // Dart:convert's two rune constants.
     environment.define('unicodeBomCharacterRune', unicodeBomCharacterRune);
     environment.define(
       'unicodeReplacementCharacterRune',
@@ -155,7 +155,7 @@ class ConvertStdlib {
       ),
     );
 
-    // SCF35: the URL-safe twin of base64Encode, found by F-SCC73-5.
+    // The URL-safe twin of base64Encode.
     environment.define(
       'base64UrlEncode',
       NativeFunction(

@@ -2,7 +2,7 @@
 // D4rt test script: Deep Demo for SawTooth from animation
 // SawTooth creates a repeating linear sawtooth pattern
 // Perfect for looping animations and progress indicators
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print(

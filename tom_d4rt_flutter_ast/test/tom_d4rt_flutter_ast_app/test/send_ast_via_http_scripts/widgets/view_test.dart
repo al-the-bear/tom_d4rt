@@ -3,7 +3,7 @@
 // Demonstrates the View widget, which wraps a single FlutterView,
 // establishing an independent rendering pipeline with its own
 // build, layout, paint, and compositing phases.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('View Deep Demo executing');

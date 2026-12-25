@@ -3,7 +3,7 @@
 // Offset represents a 2D displacement with dx (horizontal) and dy (vertical)
 // Used extensively for positioning, touch events, and animations
 import 'dart:math' as math;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('=== Offset Deep Demo ===');

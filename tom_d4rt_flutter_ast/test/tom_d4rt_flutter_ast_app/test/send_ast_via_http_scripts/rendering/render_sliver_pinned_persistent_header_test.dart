@@ -1,6 +1,6 @@
 // ignore_for_file: avoid_print, deprecated_member_use, sort_child_properties_last
 // D4rt test script: RenderSliverPinnedPersistentHeader deep demo
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ===========================================================================
 // DEEP DEMO: RenderSliverPinnedPersistentHeader

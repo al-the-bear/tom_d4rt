@@ -2,7 +2,7 @@
 // D4rt test script: Deep demo for BoxShape enum from painting
 // Demonstrates rectangle vs circle shape in BoxDecoration, avatars,
 // borders, shadows, gradients, and real-world UI patterns.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('BoxShape Deep Demo executing');

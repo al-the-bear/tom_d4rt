@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ---------------------------------------------------------------------------
 // ScrollContext Diagnostics — a deep visual walkthrough of the ScrollContext
@@ -408,7 +408,7 @@ class _WiringPainter extends CustomPainter {
   }
 
   // Small Taylor-series sin/cos kept local so this file only imports
-  // package:flutter/material.dart. Accuracy is plenty for arrowhead tips.
+  // package:material_ui/material_ui.dart. Accuracy is plenty for arrowhead tips.
   double _sin(double a) {
     const twoPi = 6.283185307179586;
     const pi = 3.141592653589793;

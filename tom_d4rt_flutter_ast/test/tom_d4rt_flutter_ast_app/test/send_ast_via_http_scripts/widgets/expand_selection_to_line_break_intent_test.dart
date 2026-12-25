@@ -11,7 +11,7 @@
 //
 // Theme : Slate Blue (#37474F) / Ice Silver (#ECEFF1)
 // Prefix: sl
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ─────────────────────────── palette ───────────────────────────────
 const Color _slPrimary = Color(0xFF37474F);

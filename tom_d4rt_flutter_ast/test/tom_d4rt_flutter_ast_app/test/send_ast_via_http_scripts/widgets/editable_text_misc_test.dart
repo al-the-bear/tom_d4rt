@@ -12,8 +12,8 @@
 // printed reference card; nothing is animated, nothing mutates, nothing
 // blocks. The widget tree is deep but cheap.
 
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
 dynamic build(BuildContext context) {

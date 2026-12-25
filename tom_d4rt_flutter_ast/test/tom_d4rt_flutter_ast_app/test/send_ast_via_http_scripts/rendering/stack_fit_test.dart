@@ -2,7 +2,7 @@
 // Deep demo: StackFit
 // Demonstrates the StackFit enum that controls how the Stack widget
 // sizes its non-positioned children: loose, expand, and passthrough.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ─── palette: Rose / Pink Cream ───────────────────────────────────
 const Color _sfRose = Color(0xFF880E4F);

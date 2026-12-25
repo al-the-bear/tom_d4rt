@@ -3,7 +3,7 @@
 // Demonstrates GestureRecognizerFactoryWithHandlers — a generic factory
 // that creates gesture recognizer instances and configures their handler
 // callbacks. Used with RawGestureDetector to configure recognizers inline.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('GestureRecognizerFactoryWithHandlers Deep Demo executing');

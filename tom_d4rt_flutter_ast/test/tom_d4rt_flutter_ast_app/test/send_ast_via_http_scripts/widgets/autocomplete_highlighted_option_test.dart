@@ -1,5 +1,5 @@
 // ignore_for_file: avoid_print, deprecated_member_use, sort_child_properties_last
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ---------------------------------------------------------------------------
 // AutocompleteHighlightedOption — Deep Demo
@@ -24,7 +24,7 @@ import 'package:flutter/material.dart';
 // recipe-style examples.
 //
 // Design rules followed:
-//   * Only `package:flutter/material.dart` is imported.
+//   * Only `package:material_ui/material_ui.dart` is imported.
 //   * Top-level `dynamic build(BuildContext context)` returns a MaterialApp.
 //   * `AutocompleteHighlightedOption.of(context)` is invoked inside live
 //     `optionsViewBuilder` callbacks of real `RawAutocomplete<T>` widgets.

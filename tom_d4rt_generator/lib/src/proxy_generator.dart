@@ -163,7 +163,7 @@ class ProxyGenerationInfo {
   /// Alias names for [instantiations], e.g. `D4rtZomBoxZomCustomer`.
   final List<String> instantiationProxyNames;
 
-  /// ghissues29: the proxy is the receiver of its script instance
+  /// The proxy is the receiver of its script instance
   /// ([BridgeConfig.isReceiverProxy]): it is marked with
   /// `D4.markProxyIsReceiver` (the interpreter then keeps it as the instance's
   /// `nativeProxy`), and its overridable members carry a re-entry guard.
@@ -203,7 +203,7 @@ class ProxyGenerationResult {
   final List<String> errors;
 
   /// Non-fatal notes, e.g. receivers requested but not emitted because the
-  /// project's interpreter predates `D4.markProxyIsReceiver` (ghissues29).
+  /// project's interpreter predates `D4.markProxyIsReceiver`.
   final List<String> warnings;
 
   const ProxyGenerationResult({
@@ -256,7 +256,7 @@ Future<ProxyGenerationResult> generateProxies({
   final warnings = <String>[];
   final proxies = <ProxyGenerationInfo>[];
 
-  // ghissues29: receivers are marked with `D4.markProxyIsReceiver` and
+  // Receivers are marked with `D4.markProxyIsReceiver` and
   // implement `D4ReceiverProxy`, which the interpreter has from tom_d4rt
   // 1.251.0 / tom_d4rt_ast 0.231.0 ([receiverInterpreterFloors]). Emit them
   // only when the project resolves such an interpreter, so the generated file
@@ -377,7 +377,7 @@ Future<ProxyGenerationResult> generateProxies({
   // configured, matching pre-fix behaviour.
   importUris.add(config.d4rtImport ?? 'package:tom_d4rt_ast/runtime.dart');
 
-  // SCF15: the concrete instantiations each proxy is emitted for, after
+  // The concrete instantiations each proxy is emitted for, after
   // dropping any whose type arguments cannot be resolved — an alias naming a
   // type the file does not import would not compile. Keyed by class name.
   final resolvedInstantiations = <String, List<List<String>>>{};
@@ -496,7 +496,7 @@ Future<ProxyGenerationResult> generateProxies({
     );
     buffer.writeln('/// D4rt scripts to implement [$className] via named');
     buffer.writeln('/// function parameters.');
-    // ghissues29: a receiver proxy declares D4ReceiverProxy so the
+    // A receiver proxy declares D4ReceiverProxy so the
     // interpreter can run a script's `super.m()` natively on it.
     final receiver = isReceiver(className);
     buffer.writeln(
@@ -535,11 +535,11 @@ Future<ProxyGenerationResult> generateProxies({
     buffer.writeln('  });');
     buffer.writeln();
 
-    // ghissues29: a receiver proxy is kept as the script instance's native
+    // A receiver proxy is kept as the script instance's native
     // object, so a script override calling `super.m()` is dispatched to this
     // proxy - whose `m` forwards to the script's override again. The guard
     // sends that re-entry to the native member instead.
-    // ghissues29: the members not to forward to the script right now - a
+    // The members not to forward to the script right now - a
     // forward in progress (re-entry guard) or a script `super.m()` the
     // interpreter runs through [D4ReceiverProxy.d4rtSuperCall]. One final
     // field: the proxied class may be @immutable.
@@ -601,7 +601,7 @@ Future<ProxyGenerationResult> generateProxies({
     buffer.writeln('}');
     buffer.writeln();
 
-    // SCF15: one named alias per concrete instantiation. An alias rather than
+    // One named alias per concrete instantiation. An alias rather than
     // a subclass: the generic proxy already carries every override and the
     // callback constructor, and an alias of it is constructible, so the only
     // thing a variant adds is its reified type arguments.
@@ -701,7 +701,7 @@ Future<ProxyGenerationResult> generateProxies({
   );
 }
 
-/// ghissues29: the first interpreter versions with `D4.markProxyIsReceiver`
+/// The first interpreter versions with `D4.markProxyIsReceiver`
 /// and `D4ReceiverProxy`.
 const Map<String, String> receiverInterpreterFloors = {
   'tom_d4rt': '1.251.0',
@@ -710,7 +710,7 @@ const Map<String, String> receiverInterpreterFloors = {
 
 /// Whether the interpreter [d4rtImport] names (`package:tom_d4rt/...` or
 /// `package:tom_d4rt_ast/...`), as [projectPath] resolves it, has
-/// `D4.markProxyIsReceiver` and `D4ReceiverProxy` (ghissues29). Read from the project's
+/// `D4.markProxyIsReceiver` and `D4ReceiverProxy`. Read from the project's
 /// `.dart_tool/package_config.json` and the resolved package's pubspec; an
 /// unreadable resolution, an older version or another package (e.g.
 /// `tom_d4rt_exec`, whose D4 comes from the tom_d4rt_ast it resolves) is
@@ -725,14 +725,14 @@ const Map<String, String> entryInterpreterFloors = {
   'tom_d4rt_ast': '0.244.0',
 };
 
-/// ghissues88 (GitHub #30): the first interpreter versions with
+/// GitHub #30: the first interpreter versions with
 /// `D4.rejectUnknownNamedArgs`, which `strictNamedArgs` emits.
 const Map<String, String> strictNamedArgsInterpreterFloors = {
   'tom_d4rt': '1.284.0',
   'tom_d4rt_ast': '0.265.0',
 };
 
-/// nullbrext1: the first interpreter versions with
+/// The first interpreter versions with
 /// `BridgedExtensionDefinition.onTypeNullable` and `Object? target` extension
 /// adapters. Below them an extension on a nullable on-type is written as
 /// before (no flag, a non-null cast), so it never applies to null.
@@ -741,7 +741,7 @@ const Map<String, String> nullableExtensionInterpreterFloors = {
   'tom_d4rt_ast': '0.275.0',
 };
 
-/// ghissues88: [config] as it can be generated for [projectPath]. When
+/// [config] as it can be generated for [projectPath]. When
 /// `strictNamedArgs` is on for any module but the project's interpreter is
 /// older than [strictNamedArgsInterpreterFloors] (or not one of the two), the
 /// option is turned off everywhere and [onWarning] says so, so the generated
@@ -782,7 +782,7 @@ bool interpreterAtLeast(
   final package = match?.group(1);
   final floor = floors[package];
   if (package == null || floor == null) return false;
-  // ghissues84: a pub workspace member resolves through the root's config.
+  // A pub workspace member resolves through the root's config.
   final configFile = effectivePackageConfig(projectPath);
   if (configFile == null) return false;
   try {
@@ -1255,11 +1255,11 @@ void _generateProxyFactoryRegistration(
         ? ''
         : '<${typeParameterReplacements.join(', ')}>';
 
-    // SCF15: a proxy with concrete instantiations picks the one the script
+    // A proxy with concrete instantiations picks the one the script
     // declared (`extends Base<A, B>`), read from the reified type-argument
     // names the interpreter records on the class. Those are bare names, so
     // the case key drops any nested arguments and nullability. Anything else
-    // falls through to the erased proxy below, exactly as before.
+    // falls through to the erased proxy below.
     if (proxy.instantiations.isNotEmpty) {
       buffer.writeln(
         '    final typeArgNames = '
@@ -1281,7 +1281,7 @@ void _generateProxyFactoryRegistration(
     buffer.writeln('    );');
     buffer.writeln('  });');
     if (proxy.isReceiver) {
-      // ghissues29: the proxy stands in as the script instance's native
+      // The proxy stands in as the script instance's native
       // object; the interpreter creates it once per instance and keeps it.
       buffer.writeln("  D4.markProxyIsReceiver('${proxy.className}');");
     }
@@ -1643,7 +1643,7 @@ String? _futureElementType(String returnType) {
   const topTypes = {'void', 'dynamic', 'Object?'};
   if (topTypes.contains(inner)) return null;
   // A function-typed element would need the typed-closure path; leave it to
-  // extractBridgedArg as before.
+  // extractBridgedArg.
   if (inner.contains('Function(')) return null;
   return inner;
 }
@@ -1651,7 +1651,7 @@ String? _futureElementType(String returnType) {
 /// The element type `E` of a `List<E>` / `Iterable<E>` (optionally nullable)
 /// return type, or null for any other type (function-typed elements too).
 ///
-/// ghissues38: a script returns its list literals as `List<Object?>`, which
+/// A script returns its list literals as `List<Object?>`, which
 /// `extractBridgedArg<List<E>>` refuses; such a value is rebuilt with
 /// `D4.coerceList<E>`, which unwraps every element.
 String? _collectionElementType(String type) {
@@ -1679,7 +1679,7 @@ void _emitTypedReturn(
   required String indent,
   String? entry,
 }) {
-  // VSTDM3: an interpreted `async` method returns `Future<Object?>` whatever
+  // An interpreted `async` method returns `Future<Object?>` whatever
   // it declares, and `extractBridgedArg` cannot make that a `Future<T>`. Map
   // the completion through `then`, extracting it as `T`, which yields a
   // genuine `Future<T>`; an already typed future passes through unchanged.
@@ -1693,7 +1693,7 @@ void _emitTypedReturn(
     );
     final element = _collectionElementType(futureInner);
     if (element != null) {
-      // ghissues38: the completion is a script list (`List<Object?>`).
+      // The completion is a script list (`List<Object?>`).
       buffer.writeln(
         "$indent   return $resultVar.then((v) => v is List && v is! List<$element> ? D4.coerceList<$element>(v, '$memberName') : D4.extractBridgedArg<$futureInner>(v, '$memberName', visitor));",
       );
@@ -1713,7 +1713,7 @@ void _emitTypedReturn(
     // `D4rtBoxPainter`).
     final element = _collectionElementType(returnType);
     if (element != null) {
-      // ghissues38: a script list (`List<Object?>`) rebuilt as `List<E>`.
+      // A script list (`List<Object?>`) rebuilt as `List<E>`.
       buffer.writeln(
         "$indent if ($resultVar is List && $resultVar is! List<$element>) {",
       );
@@ -1924,7 +1924,7 @@ String _eraseTypeParams(
   return result;
 }
 
-/// ghissues29: an overridable member of a receiver proxy. It forwards to the
+/// An overridable member of a receiver proxy. It forwards to the
 /// script's override (its callback) unless there is none or the call is a
 /// re-entry - the override's own `super.m()`, dispatched to this proxy because
 /// the proxy is the instance's native object - and then runs the native member.

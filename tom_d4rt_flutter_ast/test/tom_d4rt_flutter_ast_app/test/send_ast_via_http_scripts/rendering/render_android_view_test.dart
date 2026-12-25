@@ -1,5 +1,5 @@
 // ignore_for_file: avoid_print, deprecated_member_use, sort_child_properties_last
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // =====================================================================
 // RenderAndroidView — Deep Demo (Harness-Safe)
@@ -14,7 +14,7 @@ import 'package:flutter/material.dart';
 // dispatch touch events, manage focus, and clip the result.
 //
 // This file is a long, hand-authored, instructive demo. It uses ONLY
-// `package:flutter/material.dart` so it can be parsed by the harness
+// `package:material_ui/material_ui.dart` so it can be parsed by the harness
 // AST runner without tripping unnecessary_import lints (material.dart
 // re-exports widgets, painting, rendering primitives, gestures, and
 // services). It does NOT instantiate RenderAndroidView directly: the

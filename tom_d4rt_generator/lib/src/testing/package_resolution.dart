@@ -44,7 +44,7 @@ List<String> findDartProjects(String root) =>
 /// directory that exists without a `pubspec.yaml` — the one damage `dart pub
 /// get` does not repair.
 List<String> resolutionProblems(String projectPath) {
-  // ghissues84: a pub workspace member is resolved through the root's config.
+  // A pub workspace member is resolved through the root's config.
   final configFile = effectivePackageConfig(projectPath);
   if (configFile == null) {
     return ['no .dart_tool/package_config.json — never resolved here'];

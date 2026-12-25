@@ -2,7 +2,7 @@
 // D4rt test script: Deep Demo for FragmentProgram from dart:ui
 // FragmentProgram compiles and caches GLSL fragment shaders
 // Used with FragmentShader to apply custom GPU effects
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('=== FragmentProgram Deep Demo ===');

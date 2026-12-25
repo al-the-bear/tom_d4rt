@@ -1,13 +1,13 @@
-/// SCD95 — a static pass that finds names a program reads and nothing
+/// A static pass that finds names a program reads and nothing
 /// defines.
 ///
 /// **The pass itself only reports; it never throws.** Enforcement is the
-/// caller's: since SCG6, `D4rt._refuseStaticallyUndefinedNames` runs it before
-/// `main`, and refuses a program only for a name the populated environment
-/// confirms is undefined. Real Dart rejects an undefined name at compile time,
-/// so the program never runs at all; before SCG6 d4rt ran everything up to the
-/// bad line first. A resolver wrong in the aggressive direction would reject
-/// working scripts, so the pass was built report-only, swept over corpora of
+/// caller's: `D4rt._refuseStaticallyUndefinedNames` runs it before `main`,
+/// and refuses a program only for a name the populated environment confirms
+/// is undefined. Real Dart rejects an undefined name at compile time, so the
+/// program never runs at all, and neither does it here: nothing up to the bad
+/// line runs first. A resolver wrong in the aggressive direction would reject
+/// working scripts, so the pass is report-only, swept over corpora of
 /// programs known to work, and enforced only through that confirming second
 /// stage, under which a hole here costs a missed diagnostic, never a rejected
 /// script. See `scd95_static_name_report_test.dart` for the measurement and
@@ -44,8 +44,8 @@
 ///
 /// Every one of those is a deliberate FALSE NEGATIVE. The pass exists to be
 /// trusted when it does speak, which means it must stay silent whenever it
-/// might be wrong — the SCC31 runtime guard remains the backstop for everything
-/// listed above, and does so with enforcement on.
+/// might be wrong — the runtime's undefined-name error remains the backstop
+/// for everything listed above, and does so with enforcement on.
 library;
 
 import 'package:analyzer/dart/ast/ast.dart';
@@ -64,7 +64,7 @@ class UnresolvedName {
   /// The declaration the use sits in, for a legible report.
   final String enclosing;
 
-  /// The identifier itself. SCG6's enforcement evaluates it to raise the error
+  /// The identifier itself. The enforcement evaluates it to raise the error
   /// the interpreter raises at that use, so a refused program reads exactly
   /// as it would have failed at the line.
   final SimpleIdentifier? node;
@@ -176,7 +176,7 @@ class _NameReportVisitor extends GeneralizingAstVisitor<void> {
   /// names the program can read but no declaration in the unit introduces.
   void declareTopLevel(String name) => _scopes.first.add(name);
 
-  /// ghissues24: a doc comment's `[Name]` references are documentation, not
+  /// A doc comment's `[Name]` references are documentation, not
   /// reads. Walking into them reported every one as an unresolved name, and a
   /// script whose comment named something out of scope was refused before
   /// `main` (`Undefined variable: Name`).
@@ -280,9 +280,9 @@ class _NameReportVisitor extends GeneralizingAstVisitor<void> {
 
   @override
   void visitExtensionTypeDeclaration(ExtensionTypeDeclaration node) {
-    // SCE128. An extension type declares its REPRESENTATION as a name its
-    // members read bare — `int get doubled => value * 2` — and nothing here
-    // recorded it, so every such read was reported. It also `implements`
+    // An extension type declares its REPRESENTATION as a name its members
+    // read bare — `int get doubled => value * 2` — so it is recorded here, or
+    // every such read would be reported. It also `implements`
     // types that can leave the unit, which is the same openness a class has.
     openClasses.add(node.namePart.typeName.lexeme);
     _openClassDepth++;
@@ -468,7 +468,7 @@ class _NameReportVisitor extends GeneralizingAstVisitor<void> {
     _pop();
   }
 
-  /// ghissues85 (GitHub #27): `[if (text case final c) c]` binds `c` for the
+  /// GitHub #27: `[if (text case final c) c]` binds `c` for the
   /// guard and the then element, as an if-case statement does. Without this
   /// visitor the binding was reported as undefined before the program ran.
   /// The scrutinee and the else element see only the enclosing names.
@@ -536,18 +536,18 @@ class _NameReportVisitor extends GeneralizingAstVisitor<void> {
         return false;
       // Names that are tags rather than reads.
       //
-      // SCE128 added the first two. A label DECLARATION is a `Label` node and
-      // was already excluded; a label REFERENCE — the `outer` in
-      // `break outer;` — is a bare `SimpleIdentifier` whose parent is the
-      // break or continue, so it read as an undefined name. It was the single
-      // most frequent false positive when the pass was first enforced.
+      // A label DECLARATION is a `Label` node and is excluded elsewhere; a
+      // label REFERENCE — the `outer` in `break outer;` — is a bare
+      // `SimpleIdentifier` whose parent is the break or continue, and would
+      // otherwise read as an undefined name, the most frequent false
+      // positive an enforced pass would meet.
       case BreakStatement():
       case ContinueStatement():
       case Label():
       case ConstructorName():
       case ConstructorDeclaration():
       case ConstructorFieldInitializer():
-      // SCG6: the constructor named by `: this.named()` / `: super.named()` is
+      // The constructor named by `: this.named()` / `: super.named()` is
       // looked up on the class, not in scope. Enforcement surfaced it: a
       // redirect to a missing constructor was refused as an undefined
       // variable instead of raising its own "no constructor named" error.
@@ -558,7 +558,7 @@ class _NameReportVisitor extends GeneralizingAstVisitor<void> {
       case ImportDirective():
       case ExportDirective():
       case PartDirective():
-      // sci2: the `dart.library.io` of a conditional import's configuration
+      // The `dart.library.io` of a conditional import's configuration
       // names a platform flag, not a variable. Read as one, it refused every
       // program with a conditional import.
       case DottedName():

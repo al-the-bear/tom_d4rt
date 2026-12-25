@@ -18,7 +18,7 @@
 // Scene 4 — Single Menu Enforcement: demonstrating the "one at a time" rule
 // Scene 5 — Dynamic Menu Content: updating menus with markNeedsBuild()
 // Scene 6 — Practical Patterns: action menus, icons, separators, auto-dismiss
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('ContextMenuController Deep Demo executing');

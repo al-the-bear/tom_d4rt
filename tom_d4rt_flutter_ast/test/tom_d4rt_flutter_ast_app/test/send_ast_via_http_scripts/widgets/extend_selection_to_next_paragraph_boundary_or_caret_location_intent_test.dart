@@ -3,7 +3,7 @@
 // a composite intent that extends the selection extent to EITHER the next
 // paragraph boundary OR the caret's current visual location, depending on
 // context and prior selection state.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   // ---------------------------------------------------------------------------

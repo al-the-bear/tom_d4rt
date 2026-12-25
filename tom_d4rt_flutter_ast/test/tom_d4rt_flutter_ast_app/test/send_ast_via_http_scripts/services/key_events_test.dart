@@ -4,7 +4,7 @@
 // HardwareKeyboard service, LogicalKeyboardKey, PhysicalKeyboardKey,
 // KeyEvent hierarchy, Focus + onKeyEvent, KeyEventResult enum, and the
 // Shortcuts/Actions/Intents architecture.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
 dynamic build(BuildContext context) {

@@ -3,7 +3,7 @@
 // Demonstrates AppKitViewController — the macOS platform class
 // for embedding and controlling an AppKit NSView within a
 // Flutter application's view hierarchy.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ─── palette: Burgundy / Blush ────────────────────────────────────
 const Color _akBurgundy = Color(0xFF880E4F);

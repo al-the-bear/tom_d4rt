@@ -3,7 +3,7 @@
 // This enum describes the type of input for semantic text fields, enabling accessibility
 // services to provide appropriate keyboard layouts and input suggestions.
 import 'dart:ui';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ═══════════════════════════════════════════════════════════════════════════════
 // HELPER WIDGETS - Must be declared before build() for D4rt compatibility

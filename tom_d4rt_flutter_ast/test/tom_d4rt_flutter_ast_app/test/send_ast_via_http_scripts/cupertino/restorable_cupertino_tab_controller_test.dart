@@ -16,7 +16,7 @@
 //     and whose RestorationBucket stores that index as a primitive so
 //     it survives process death.
 //
-// Class signatures (from package:flutter/cupertino.dart):
+// Class signatures (from package:cupertino_ui/cupertino_ui.dart):
 //
 //   class CupertinoTabController extends ChangeNotifier {
 //     CupertinoTabController({int initialIndex = 0});
@@ -46,8 +46,8 @@
 // is constructed at its initial index and read once.
 // =====================================================================
 
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter/painting.dart';
 import 'package:flutter/foundation.dart';

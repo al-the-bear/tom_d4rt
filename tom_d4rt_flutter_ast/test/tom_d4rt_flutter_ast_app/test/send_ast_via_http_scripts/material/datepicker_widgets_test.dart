@@ -2,7 +2,7 @@
 // D4rt test script: Deep Demo - Material Date Picker Widget Family
 // Comprehensive demonstration of CalendarDatePicker, YearPicker,
 // InputDatePickerFormField, DatePickerThemeData, and related enums.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('Material date picker deep demo starting');

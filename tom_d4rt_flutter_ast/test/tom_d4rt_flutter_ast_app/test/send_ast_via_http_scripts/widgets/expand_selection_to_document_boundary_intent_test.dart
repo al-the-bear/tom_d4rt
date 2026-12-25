@@ -12,7 +12,7 @@
 //
 // Theme : Deep Amber (#FF6F00) / Warm Cream (#FFF8E1)
 // Prefix: sd
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ─────────────────────────── palette ───────────────────────────────
 const Color _sdPrimary = Color(0xFFFF6F00);

@@ -4,7 +4,7 @@
 // class for handling rich content insertion (images, GIFs, stickers,
 // etc.) from the soft keyboard into text input fields. Covers all
 // properties, MIME types, platform behavior, and practical patterns.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('ContentInsertionConfiguration Deep Demo executing');

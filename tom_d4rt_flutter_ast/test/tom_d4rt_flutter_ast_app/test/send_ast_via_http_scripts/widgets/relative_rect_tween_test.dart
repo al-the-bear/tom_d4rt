@@ -5,7 +5,7 @@
 // Positioned widgets inside a Stack. Covers lerp visualization,
 // PositionedTransition usage, factory methods, and practical
 // animation patterns with side-by-side frame comparisons.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('RelativeRectTween Deep Demo executing');

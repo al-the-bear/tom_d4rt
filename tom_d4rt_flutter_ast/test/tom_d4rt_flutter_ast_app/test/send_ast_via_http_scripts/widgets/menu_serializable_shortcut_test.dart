@@ -3,7 +3,7 @@
 // Deep Demo: Visual demonstration of menu-serializable keyboard shortcuts
 // covering SingleActivator, CharacterActivator, LogicalKeySet, modifier
 // glyphs, macOS-style menu bar mock, and ShortcutSerialization anatomy.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
 dynamic build(BuildContext context) {

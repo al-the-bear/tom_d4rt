@@ -4,7 +4,7 @@
 // ContextMenuButtonKind names the action of a context-menu button. It is a
 // final class with a private constructor; the script reads its static
 // constants, their `name`, `values`, and compares them by identity.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 Widget kindRow(ContextMenuButtonKind kind) {
   return ListTile(

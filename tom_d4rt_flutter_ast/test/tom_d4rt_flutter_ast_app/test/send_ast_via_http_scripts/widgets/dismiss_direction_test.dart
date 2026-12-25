@@ -6,7 +6,7 @@
 // up, down, none), visual direction diagrams, Dismissible integration,
 // background widget patterns, callback anatomy, confirmation dialogs,
 // real-world patterns, and best practices.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('DismissDirection Deep Demo executing');

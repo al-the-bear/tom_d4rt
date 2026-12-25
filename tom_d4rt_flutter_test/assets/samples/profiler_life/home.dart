@@ -20,7 +20,7 @@
 // ignore_for_file: avoid_print — the print() lines are the run trail.
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'board.dart';
 import 'grid_painter.dart';

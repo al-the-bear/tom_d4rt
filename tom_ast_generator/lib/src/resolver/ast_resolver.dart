@@ -1,4 +1,4 @@
-/// The resolving check of a bundle (ghissues68, GitHub #18 option 3 / B2).
+/// The resolving check of a bundle (GitHub #18 option 3).
 ///
 /// [AstResolver] resolves the modules of a bundle with the analyzer and
 /// reports the errors Dart would report - a name the script never imported,
@@ -82,7 +82,7 @@ class ResolveReport {
   /// stub: its import, and the names a module importing it cannot resolve.
   final List<ResolveDiagnostic> filtered;
 
-  /// The static facts of the checked modules (ghissues69), when they were
+  /// The static facts of the checked modules, when they were
   /// asked for, the check passed and at least one fact was found; null
   /// otherwise.
   final SStaticFacts? facts;

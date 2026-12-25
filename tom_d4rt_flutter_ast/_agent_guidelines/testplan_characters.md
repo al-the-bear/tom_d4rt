@@ -9,6 +9,6 @@ Every name the bridges register for `characters` (2), with its tier and the corp
 - **Not used by any script:** 2
 
 | # | Name | Kind | Tier | Status | Scripts |
-|---|------|------|------|--------|---------|
-| 1 | CharacterRange | class | Hardly Relevant | ⬜ |  |
-| 2 | Characters | class | Hardly Relevant | ⬜ |  |
+| --- | --- | --- | --- | --- | --- |
+| 1 | CharacterRange | class | Hardly Relevant | ⬜ | |
+| 2 | Characters | class | Hardly Relevant | ⬜ | |

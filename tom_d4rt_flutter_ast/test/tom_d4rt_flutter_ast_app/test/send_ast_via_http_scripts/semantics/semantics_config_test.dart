@@ -15,7 +15,7 @@
 // Scene 4 — Tree Merging & Boundary Lab
 // Scene 5 — Absorb & Copy Operations Theater
 // Scene 6 — Practical Accessibility Patterns Compendium
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/rendering.dart';
 
 dynamic build(BuildContext context) {

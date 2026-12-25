@@ -4,7 +4,7 @@
 // invisible to pointer events. Taps, drags, and other gestures pass through
 // as if the sliver were not there. This is the sliver equivalent of the
 // IgnorePointer widget for box-based layouts.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('SliverIgnorePointer Deep Demo executing');

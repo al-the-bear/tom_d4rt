@@ -3,7 +3,7 @@
 // Covers: loadFontFromList, FontFeature, FontVariation
 // Font registration pipeline and OpenType feature/variation axis control
 import 'dart:ui' as ui;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('=== Font Registration & Features Deep Demo ===');

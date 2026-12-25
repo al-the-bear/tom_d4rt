@@ -20,7 +20,7 @@ regenerating split files needs no script edit.
 **Reading a run's framework errors.** A script can raise framework errors and
 still pass, so a run folder holds counts nobody sees unless they look. The
 TOTALS are in `metrics.txt`: the base and sweep runners close it with a
-`## `-prefixed trailer (SCE247) giving the run's framework-error total and
+trailer of lines starting `##` (SCE247) giving the run's framework-error total and
 its refused callbacks — `type 'X' is not a subtype of type 'Y' of 'p'`, the
 GEN-125 family — broken down by signature. That trailer is the number a
 callback-binding fix moves, because a refused callback does not fail its
@@ -74,9 +74,9 @@ A third runner here is **not** part of the corpus and answers in seconds:
   no HTTP server, no `concurrency: 1`). First this package's own four: SCD133's
   registry-wide bridged-enum resolution guard, SCD195's name-collision guard,
   the pooled-registration skip path, and the precise-beats-fuzzy bridge-match
-  regression. Then the **pair guards**, the sixteen checks whose subject
+  regression. Then the **pair guards**, the checks whose subject
   includes this package: its derived user bridges, its drivers and runners, its
-  duplicated registrations and test infrastructure, the repo-wide `doc/` and
+  derived registrations and test infrastructure, the repo-wide `doc/` and
   pubspec rules. Those live once, in the AST twin, and run from here through
   that runner's `--pair` mode, so this script covers everything that guards
   this package without a second list of them to drift.
@@ -112,25 +112,25 @@ correct output.
 Each run writes, per test file `<base>`, into a folder under `testlog/`:
 
 | Runner | Output folder |
-| ------ | ------------- |
+| --- | --- |
 | `run_base_tests.{sh,ps1}` | `testlog/basetestlog_<ID>/` |
 | `run_issue_analysis_tests.{sh,ps1}` | `testlog/testlog_<ID>/` |
 
 | File | Contents |
-| ---- | -------- |
+| --- | --- |
 | `<base>.result.json` | Machine-readable results (`flutter test --file-reporter json`) — includes per-test timing **metrics**. |
 | `<base>.log.txt` | Full stdout, including Flutter framework output (overflow errors, assertion banners, transport errors) that does **not** necessarily fail a test. |
 | `metrics.txt` | An ATTRIBUTION HEADER, then one line per file: exit code + the `+passed ~skipped -failed` summary, then the framework-error trailer (SCE247). |
 
 ### The attribution header
 
-Every runner writes a `# `-prefixed header at the top of `metrics.txt`, after
+Every runner writes a header of lines starting `#` at the top of `metrics.txt`, after
 the companion app is resolved and before the first test file, and **prints the
 same header to the console** at that moment — so a sixteen-minute sweep says
 which interpreter it measures at its start, not in a gitignored file after it
 ends:
 
-```
+```text
 # run: 20260915-1200-base
 # started: 2026-09-15T12:00:00
 # package: tom_d4rt_flutter_ast 0.5.2
@@ -324,13 +324,15 @@ and 14 are not**: both `README.md`s, every runner script (`run_base_tests`,
 
 Under `lib/`, 18 of the 20 are generated `*.b.dart` bridges — regenerated per
 twin, never hand-edited. The other two are hand-written and the important ones:
-`src/d4rt_runtime_registrations.dart` (~198 KB of interface proxies, with **no
-sync guard** — sce165) and the user bridges, which ARE derived and guarded
-(`tool/sync_shared_user_bridges.dart`, a test, and a pre-commit hook).
+`src/d4rt_runtime_registrations.dart` (~198 KB of interface proxies) and the
+user bridges. Both are written once, in `tom_d4rt_flutter_ast`, and
+`tom_d4rt_flutter`'s copies are derived from them and guarded
+(`tool/sync_shared_user_bridges.dart` with `--check`, a test, both twins'
+`run_guard_tests.sh` and a pre-commit hook).
 
-So the rule of thumb: **scripts are shared, bridges are generated per twin,
-everything else is duplicated by hand** — and only the user bridges have a
-mechanism that notices when the copies drift.
+So the rule of thumb: **scripts are shared, bridges are generated per twin, the
+registrations and user bridges are derived from the AST twin, everything else
+is duplicated by hand.**
 
 ## ⚠️ Read all three numbers — a rising skip count is a regression
 
@@ -347,7 +349,7 @@ a file whose test group is named "Tests with workarounds reverted retest".
 one of them tells you so.** So compare a run against its baseline on all three:
 
 | change | reading |
-| ------ | ------- |
+| --- | --- |
 | fail rises | regression — the usual one |
 | **skip rises, pass unchanged** | **regression. A test stopped being measured.** Record it under a `**Rising skip:**` field in the verification entry, naming the file |
 | skip rises, pass rises by the same amount | a test moved between files, or a driver was split. Say which |
@@ -551,9 +553,9 @@ bridges when the generator's output has genuinely changed. See the "bridge
 gate" section of that twin's `test/README.md` for how it decides and for the
 two environment variables that control it (SCE13).
 
-Same shape of asymmetry as the user bridges, the runtime registrations and the
-runner files: **scripts are shared, bridges are per twin, and the harness around
-them is duplicated by hand.** See the table above.
+Same shape of asymmetry as the runner files: **scripts are shared, bridges are
+per twin, and the harness around them is duplicated by hand.** See the table
+above.
 
 ## ⚠️ The corpus certifies the PUBLISHED interpreter, not the working tree
 

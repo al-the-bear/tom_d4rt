@@ -3,7 +3,7 @@
 // Tests widgets backed by render objects using RenderObjectWithChildMixin
 // which provides exactly one child slot (child getter/setter).
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // Helper: build a gradient header bar
 Widget _buildHeader(String title) {

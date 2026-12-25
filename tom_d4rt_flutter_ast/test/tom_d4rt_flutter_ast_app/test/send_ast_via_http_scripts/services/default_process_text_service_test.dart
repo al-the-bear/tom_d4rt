@@ -4,7 +4,7 @@
 // Deep Demo theme: Etymologist's annotation workbench — selected words are
 // passed across the bench (platform channel) to other scholars (Android apps)
 // who translate, define, search, or annotate them.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
 dynamic build(BuildContext context) {

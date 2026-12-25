@@ -10,7 +10,7 @@
 //   crossed the threshold from "available" to "chosen".
 //
 // SUBJECT:
-//   The mixin SelectableChipAttributes from package:flutter/material.dart is
+//   The mixin SelectableChipAttributes from package:material_ui/material_ui.dart is
 //   the contract that ChoiceChip, FilterChip, InputChip and RawChip all sign.
 //   It guarantees five member signatures that drive Material's chip rendering
 //   pipeline:
@@ -55,14 +55,14 @@
 //  12.  Closing footer with property recap.
 //
 // RULES OBSERVED:
-//   - Imports limited to package:flutter/material.dart.
+//   - Imports limited to package:material_ui/material_ui.dart.
 //   - Only the file-level ignore on line 1.
 //   - No top-level helper classes; every helper is an inline expression.
 //   - .withValues(alpha: ...) instead of .withOpacity(...).
 //   - flutter analyze must pass with zero issues.
 // =============================================================================
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('SelectableChipAttributes deep visual demo executing');

@@ -4,7 +4,7 @@
 // a map of named flags, showing only non-null entries. Empty or all-null
 // maps produce hidden-level properties that are filtered from output.
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('FlagsSummary deep demo executing');

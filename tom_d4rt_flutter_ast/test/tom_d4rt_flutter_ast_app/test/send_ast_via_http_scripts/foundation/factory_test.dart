@@ -5,7 +5,7 @@
 // returns fresh instances via call(). Flutter uses it for deferred creation.
 // Note: Factory.constructor is not accessible in D4rt bridge, so we use a
 // local FactoryWrapper<T> to demonstrate identical behaviour.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Local wrapper replicating Factory<T> since the bridge cannot access
 /// the .constructor getter on the real Factory class.

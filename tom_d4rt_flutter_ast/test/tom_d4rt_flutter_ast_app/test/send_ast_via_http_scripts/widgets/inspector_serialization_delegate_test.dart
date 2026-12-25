@@ -3,7 +3,7 @@
 // render objects are serialized into diagnostic maps for the Flutter widget
 // inspector. The delegate determines which properties, children, and metadata
 // are included when the inspector transmits widget tree data to DevTools.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   // ─── Indigo / Plum palette ───

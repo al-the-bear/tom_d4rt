@@ -2,7 +2,7 @@
 // D4rt deep demo: TextLayoutMetrics — the abstract mixin that defines
 // the contract for measuring text layout: character positions, line
 // boundaries, word boundaries, and caret metrics used for cursor navigation.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   // ─── Emerald / Jade palette ───

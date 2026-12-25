@@ -11,7 +11,7 @@
 // arrives without this banner.
 /// Source-based mirror of `suspicious_rewrite_test.dart`
 /// from `tom_d4rt_flutter_ast/test/`. Runs the same 116
-/// suspicious scripts through `SourceFlutterD4rt` on port
+/// suspicious scripts through `FlutterD4rt` on port
 /// 4248 instead of the pre-compiled AstBundle path.
 ///
 /// Scripts live in:

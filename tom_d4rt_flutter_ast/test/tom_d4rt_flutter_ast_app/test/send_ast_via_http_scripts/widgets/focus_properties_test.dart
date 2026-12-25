@@ -2,7 +2,7 @@
 // D4rt deep demo: FocusScopeNode — the organizational node that groups
 // FocusNodes into scopes, controlling autofocus, first-focus, traversal
 // boundaries, and the way focus moves between logical regions of the UI.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   // ─── Copper / Bronze palette ───

@@ -2,7 +2,7 @@
 // Demonstrates the undo/redo text-intent system: live TextField, history
 // visualisation, keyboard-shortcut wiring, custom actions, diagrams, and
 // a comprehensive API cheat sheet.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ============================================================
 // Top-level state (STATELESS design via ValueNotifiers)

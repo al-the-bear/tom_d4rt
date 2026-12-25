@@ -18,7 +18,7 @@
 //   }
 //
 // and `widgets.dart` re-exports the entire `selectable_region.dart` file, so
-// `SelectionDetails` reaches `package:flutter/material.dart` consumers as a
+// `SelectionDetails` reaches `package:material_ui/material_ui.dart` consumers as a
 // fully public, documented type. The companion `SelectionListenerNotifier`
 // exposes a live `SelectionDetails get selection` getter, which is the
 // idiomatic way to read it.
@@ -33,7 +33,7 @@
 // HARNESS CONTRACT
 //   * Single entry: `dynamic build(BuildContext context)`.
 //   * Tree: MaterialApp → Scaffold → SafeArea → SingleChildScrollView → Column.
-//   * Imports: `package:flutter/material.dart` only.
+//   * Imports: `package:material_ui/material_ui.dart` only.
 //   * Platform branching uses `Theme.of(context).platform`.
 //   * No `main()`, no `runApp()`.
 //
@@ -57,7 +57,7 @@
 //   * ink       #1B263B   (midnight)
 // =============================================================================
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 // `SelectedContentRange` and `SelectionStatus` live in
 // `package:flutter/rendering.dart` and are only re-exported from
 // `package:flutter/widgets.dart` indirectly (the widgets barrel only shows

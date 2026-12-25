@@ -2,7 +2,7 @@
 // IOSSystemContextMenuItemShare – comprehensive deep demo
 // Slate / Silver palette – iOS "Share" context menu action:
 // opens the system share sheet for selected text.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   // ─── palette ───────────────────────────────────────────────────────────

@@ -4,7 +4,7 @@
 // its bounds (or its group's bounds). TapRegion is the primary API for
 // "dismiss on tap outside" patterns in Flutter. It registers with the
 // nearest TapRegionSurface and evaluates every pointer-down event.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('TapRegion Deep Demo executing');

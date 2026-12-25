@@ -4,7 +4,7 @@
 // build pipeline. Every dirty element is tracked by a BuildOwner,
 // which then drives performRebuild() during each frame. It is the
 // engine behind setState(), hot reload, focus management, and more.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('BuildOwner Deep Demo executing');

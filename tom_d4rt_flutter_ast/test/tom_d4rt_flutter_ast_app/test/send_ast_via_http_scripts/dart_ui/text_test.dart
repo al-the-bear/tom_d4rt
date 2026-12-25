@@ -53,7 +53,7 @@
 //                             their stroke style (solid, dashed, ...).
 //
 // We also draw a deliberate contrast against the HIGHER-LEVEL
-// `painting.TextStyle` (re-exported by `package:flutter/material.dart`
+// `painting.TextStyle` (re-exported by `package:material_ui/material_ui.dart`
 // as `TextStyle`), which is the type widgets like `Text` and `TextSpan`
 // actually accept. Internally, `painting.TextStyle` is converted into a
 // `ui.TextStyle` by `RenderParagraph` before reaching the engine.
@@ -80,7 +80,7 @@
 // =====================================================================
 
 import 'dart:ui' as ui;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ---------------------------------------------------------------------
 // Design tokens

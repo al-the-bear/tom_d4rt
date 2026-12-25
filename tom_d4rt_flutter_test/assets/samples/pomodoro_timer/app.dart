@@ -5,7 +5,7 @@
 // `AnimatedTheme` interpolates the resulting ColorScheme over ~600 ms
 // — every theme-driven colour in the tree (background, primary, on*)
 // rides that transition without per-widget tweens.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'home.dart';
 import 'session.dart';

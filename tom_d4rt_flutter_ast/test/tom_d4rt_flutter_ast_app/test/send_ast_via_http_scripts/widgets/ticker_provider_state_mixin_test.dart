@@ -4,7 +4,7 @@
 // provides Ticker objects required by AnimationController. Covers
 // the ticker lifecycle, the difference from SingleTickerProvider,
 // vsync parameter, and how tickers drive the animation pipeline.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('TickerProviderStateMixin Deep Demo executing');

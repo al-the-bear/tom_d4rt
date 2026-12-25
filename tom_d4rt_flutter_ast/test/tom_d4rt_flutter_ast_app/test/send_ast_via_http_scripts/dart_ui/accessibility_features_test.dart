@@ -23,7 +23,7 @@
 // All composition is via plain Material widgets - no async, no Timer, no
 // dialogs/navigation. The widget tree is fully static so the AST runner
 // can serialize the build.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) => const AccessibilityFeaturesDemoApp();
 

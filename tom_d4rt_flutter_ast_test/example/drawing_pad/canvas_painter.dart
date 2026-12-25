@@ -14,7 +14,7 @@
 // painter is cheap and the host already gates rebuilds through
 // `setState`, so always repainting is the simpler and more
 // correct contract.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'stroke.dart';
 

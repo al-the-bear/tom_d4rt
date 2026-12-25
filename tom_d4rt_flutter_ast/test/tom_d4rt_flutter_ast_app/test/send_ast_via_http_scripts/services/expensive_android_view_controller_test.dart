@@ -1,7 +1,7 @@
 // ignore_for_file: avoid_print
 // D4rt deep demo: ExpensiveAndroidViewController — Android platform views
 // using the virtual display rendering strategy (pre-Hybrid Composition).
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   // ─── Navy / Steel palette ───

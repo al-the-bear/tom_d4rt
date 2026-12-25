@@ -4,7 +4,7 @@
 // `build(BuildContext)` contract the harness expects. Centralising
 // the theme here also makes it easy to tweak without touching the
 // home page logic.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'home.dart';
 

@@ -1,3 +1,4 @@
+// ignore_for_file: avoid_print — the print() lines are the test trail.
 import 'dart:math';
 
 enum Suit { spades, hearts, diamonds, clubs }

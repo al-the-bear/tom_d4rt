@@ -2,7 +2,7 @@
 // faint world-boundary outline. The painter receives world-space
 // coordinates and scales them into the canvas size, so the world
 // stays a pure model regardless of the on-screen widget size.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'world.dart';
 

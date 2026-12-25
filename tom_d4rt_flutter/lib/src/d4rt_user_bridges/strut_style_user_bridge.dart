@@ -4,7 +4,7 @@
 /// painting.StrutStyle wraps it with full getter support (fontSize, height,
 /// fontWeight, etc.). When a D4rt script creates StrutStyle (whether from
 /// dart:ui or painting import), we always create the painting version so
-/// that property access works. The RC-3 type coercion
+/// that property access works. The registered type coercion
 /// (painting.StrutStyle → dart:ui.StrutStyle) handles conversion when
 /// dart:ui APIs like ParagraphStyle need the engine-level type.
 library;

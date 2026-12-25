@@ -2,7 +2,7 @@
 // D4rt test script: Tests RenderTreeRootElement from widgets
 // Deep Demo: Visual exploration of the abstract root-element bridge between
 // the Element tree and the RenderObject tree.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('RenderTreeRootElement Deep Demo executing');

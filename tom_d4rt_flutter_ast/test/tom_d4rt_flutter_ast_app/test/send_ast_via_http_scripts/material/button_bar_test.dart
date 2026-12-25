@@ -2,7 +2,7 @@
 // D4rt test script: Tests ButtonBar from material
 // Note: ButtonBar is deprecated and not bridged in D4rt.
 // Using OverflowBar as a local shim to demonstrate the concept.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // Shim: ButtonBar is deprecated and not available in D4rt bridge
 Widget ButtonBar({

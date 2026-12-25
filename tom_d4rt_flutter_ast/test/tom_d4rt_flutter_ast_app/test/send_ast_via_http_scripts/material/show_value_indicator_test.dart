@@ -1,7 +1,7 @@
 // ignore_for_file: avoid_print
 // D4rt deep demo: ShowValueIndicator — controls when slider value
 // indicator bubbles appear (never, onDrag, only discrete, only continuous).
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('ShowValueIndicator deep demo executing');

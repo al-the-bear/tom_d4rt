@@ -1,5 +1,5 @@
 // ignore_for_file: avoid_print, deprecated_member_use, sort_child_properties_last, prefer_const_constructors, prefer_const_literals_to_create_immutables, unused_local_variable
-// D4rt test script: Tests TooltipTriggerMode enum from package:flutter/material.dart
+// D4rt test script: Tests TooltipTriggerMode enum from package:material_ui/material_ui.dart
 // (re-exported from package:flutter/widgets.dart). Values: manual, longPress, tap.
 //
 // Deep Demo: Visual tour of how TooltipTriggerMode shapes the gesture-to-reveal
@@ -8,7 +8,7 @@
 // short "pitfalls and recommendations" entry. Motion is faked with
 // AlwaysStoppedAnimation<double> + Duration.zero so the demo stays static and
 // can be rendered headlessly via the d4rt-flutter-ast pipeline.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('TooltipTriggerMode Deep Demo executing');

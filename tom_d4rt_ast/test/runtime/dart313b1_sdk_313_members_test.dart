@@ -2,13 +2,11 @@
 // analyzer-free tree.
 //
 // The mirror of `tom_d4rt/test/dart313b1_sdk_313_members_test.dart`, which runs
-// source, compares the bit counts with the native ones on 3.13, and holds every
-// member newer than the SDK floor to "bridged or declined". Here each script is
-// a hand-built bundle through this tree's own stdlib bridges: the two `int` bit
-// counts, `Future.pause`, and `List.unmodifiableOf` / `Map.unmodifiableOf`. The
-// eight declined `Isolate` members are covered by
-// `intentionally_unbridged_test.dart`, which asserts every declined key is
-// absent from a fully registered environment.
+// source, compares the bit counts with the native ones, and holds every member
+// newer than the SDK floor to "bridged or declined". Here each script is a
+// hand-built bundle through this tree's own stdlib bridges, which call the
+// native members: the two `int` bit counts, `Future.pause`, and
+// `List.unmodifiableOf` / `Map.unmodifiableOf`.
 
 @TestOn('vm')
 library;

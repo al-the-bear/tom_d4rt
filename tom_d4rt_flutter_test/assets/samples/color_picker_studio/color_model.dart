@@ -14,7 +14,7 @@
 // Hex parsing accepts "#RRGGBB" / "RRGGBB" (case-insensitive) and
 // rejects anything else; clamping happens before parsing so callers
 // always get a well-formed channel triple back.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // -- Constants --------------------------------------------------
 
@@ -112,11 +112,20 @@ List<int> hsvToRgb(double h, double s, double v) {
 
 // -- Hex helpers -------------------------------------------------
 
+/// The red channel of [color] as 0..255.
+int red8(Color color) => (color.r * 255.0).round().clamp(0, 255);
+
+/// The green channel of [color] as 0..255.
+int green8(Color color) => (color.g * 255.0).round().clamp(0, 255);
+
+/// The blue channel of [color] as 0..255.
+int blue8(Color color) => (color.b * 255.0).round().clamp(0, 255);
+
 /// Format a `Color` as a canonical "#RRGGBB" hex string (uppercase).
 String colorToHex(Color color) {
-  final r = (color.red & 0xFF).toRadixString(16).padLeft(2, '0');
-  final g = (color.green & 0xFF).toRadixString(16).padLeft(2, '0');
-  final b = (color.blue & 0xFF).toRadixString(16).padLeft(2, '0');
+  final r = red8(color).toRadixString(16).padLeft(2, '0');
+  final g = green8(color).toRadixString(16).padLeft(2, '0');
+  final b = blue8(color).toRadixString(16).padLeft(2, '0');
   return '#${r.toUpperCase()}${g.toUpperCase()}${b.toUpperCase()}';
 }
 
@@ -148,7 +157,7 @@ Color? hexToColor(String input) {
 List<Color> recentsAdd(List<Color> current, Color next) {
   final out = <Color>[next];
   for (final c in current) {
-    if (c.value == next.value) continue;
+    if (c.toARGB32() == next.toARGB32()) continue;
     out.add(c);
     if (out.length >= kRecentsMax) break;
   }

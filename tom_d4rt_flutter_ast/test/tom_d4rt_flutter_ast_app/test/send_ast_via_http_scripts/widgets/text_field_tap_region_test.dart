@@ -5,7 +5,7 @@
 // sibling TextFieldTapRegion widgets in the same implicit group,
 // so tapping one text field does not unfocus another — only taps
 // truly outside all text fields fire the outside callback.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('TextFieldTapRegion Deep Demo executing');

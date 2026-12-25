@@ -19,7 +19,7 @@
 // text reads "Saved" rather than "Saving…".
 //
 // ignore_for_file: avoid_print
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'dialogs.dart';
 import 'editor.dart';
@@ -63,7 +63,7 @@ class _NoteAppHomeState extends State<NoteAppHome> {
       return;
     }
     _store.delete(note.id);
-    if (!mounted) return;
+    if (!ctx.mounted) return;
     // If we're on the narrow stack the editor is the top route — pop
     // it so the user lands back on the list after delete.
     final navigator = Navigator.of(ctx);
@@ -83,7 +83,7 @@ class _NoteAppHomeState extends State<NoteAppHome> {
       print('note.share.cancelled id=${note.id}');
       return;
     }
-    if (!mounted) return;
+    if (!ctx.mounted) return;
     ScaffoldMessenger.of(ctx).showSnackBar(
       SnackBar(
         key: const Key('snackbar-shared'),
@@ -129,6 +129,7 @@ class _NoteAppHomeState extends State<NoteAppHome> {
                 // back. Schedule the pop after the current build so
                 // we don't tear down the route mid-build.
                 Future<void>.microtask(() {
+                  if (!routeCtx.mounted) return;
                   if (Navigator.of(routeCtx).canPop()) {
                     Navigator.of(routeCtx).pop();
                   }

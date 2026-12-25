@@ -14,7 +14,7 @@
 // takeaway sidebar instead of a navy footer panel.
 
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ---------------------------------------------------------------------------
 // Palette constants (violet / teal / amber). Kept top-level and const so the

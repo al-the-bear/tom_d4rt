@@ -18,7 +18,7 @@
 // Net effect: per-frame interpreted rebuild churn drops to ~0; only the
 // interpreted `paint()` (iterating the particles) remains.
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'field.dart';
 import 'field_controller.dart';

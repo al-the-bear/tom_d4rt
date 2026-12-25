@@ -3,7 +3,7 @@
 // Walks through ImageStream / ImageStreamCompleter / ImageInfo /
 // ImageStreamListener / ImageChunkEvent without actually subscribing to a
 // real image. Most visuals come from teaching cards.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('ImageStream Deep Demo executing');

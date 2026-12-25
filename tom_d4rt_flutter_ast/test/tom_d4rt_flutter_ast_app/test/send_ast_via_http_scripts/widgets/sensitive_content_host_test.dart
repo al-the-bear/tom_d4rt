@@ -4,7 +4,7 @@
 // hub that tracks content sensitivity registrations from SensitiveContent
 // widgets in the widget tree. Controls whether screens are obscured during
 // media projection (screen sharing) on Android API 35+.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart' show ContentSensitivity;
 
 dynamic build(BuildContext context) {

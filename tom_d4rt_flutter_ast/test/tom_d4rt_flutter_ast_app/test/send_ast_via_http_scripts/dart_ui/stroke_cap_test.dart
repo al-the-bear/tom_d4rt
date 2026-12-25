@@ -12,7 +12,7 @@
 // simulate the three cap styles, while also configuring real Paint objects
 // and printing their strokeCap property for verification.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   // ---------------------------------------------------------------------------

@@ -277,7 +277,7 @@ emits a `$RelaxedAnimation<V>` wrapper class plus a factory function with a
 `switch` dispatch over the concrete type argument. A dispatch of more than 64
 type names is split into leaf functions of at most 64, reached through a binary
 search on the name, so that a release AOT build of a large bridge set stays
-bounded (GitHub #11); the same holds for the RC-2 generic constructor factories.
+bounded (GitHub #11); the same holds for the generic constructor factories.
 A `registerRelaxers()`
 function registers all factories with `D4.registerGenericTypeWrapper()`. The
 output file defaults to `relaxers.b.dart` alongside the first module's bridge
@@ -285,7 +285,7 @@ file and can be overridden via `relaxerOutputPath`. Upstream relaxer modules
 can be imported and re-used rather than re-generated via `priorRelaxerModules`.
 
 A relaxer output above 25 MB (`defaultRelaxerMaxFileBytes`)
-is split: its RC-2 generic constructor factories move, in order, into part files
+is split: its generic constructor factories move, in order, into part files
 `<name>_part1.b.dart`, `<name>_part2.b.dart`, … beside the relaxer file, each
 under the same budget, and the relaxer file names them with `part` directives.
 The parts belong to the same library, so the code is the same as in one file and
@@ -317,7 +317,7 @@ class D4rtCustomPainter extends CustomPainter {
 Proxy class names default to `D4rt<ClassName>` and can be customised via a
 `proxyName` entry in the config.
 
-### Generic constructor factories (RC-2)
+### Generic constructor factories
 
 For classes with a single type parameter and matching constructors the generator
 emits a runtime-dispatch switch that selects the right native type at
@@ -451,12 +451,12 @@ registration-facade / annotation-directive surfaces — is in
 | `proxyClasses` | `List` | `[]` | Abstract classes to proxy (string or `{className, proxyName}`) |
 | `relaxerOutputPath` | `String` | auto-derived | Output path for the relaxer wrappers file |
 | `priorRelaxerModules` | `List<String>` | `[]` | Upstream packages whose relaxers to import instead of re-generating |
-| `generateAllRelaxers` | `bool` | `true` | When `false`, restrict the combinatorial relaxer/RC-2 surface to discovered sites + `relaxerClasses` + `additionalRelaxerTypes` (collapses output size) |
-| `relaxerClasses` | `List` | `[]` | Extra classes kept eligible as relaxer/RC-2 type-args when `generateAllRelaxers: false` |
+| `generateAllRelaxers` | `bool` | `true` | When `false`, restrict the combinatorial relaxer and generic constructor surface to discovered sites + `relaxerClasses` + `additionalRelaxerTypes` (collapses output size) |
+| `relaxerClasses` | `List` | `[]` | Extra classes kept eligible as relaxer and generic constructor type-args when `generateAllRelaxers: false` |
 | `additionalRelaxerTypes` | `List<String>` | `[]` | Extra type names kept eligible when `generateAllRelaxers: false` (emitted by the corpus scanner) |
 | `recreatorClasses` | `List` | `[]` | Single-type-param widgets to emit `registerGenericTypeWrapper` re-creators for |
 | `genericInterceptors` | `List` | `[]` | Type-arg-keyed re-dispatch interceptors (e.g. `RadioGroup.maybeOf<T>`); dormant when empty |
-| `genericConstructors` | `List` | `[]` | Templated RC-2 generic constructor factories (e.g. `GlobalKey<NavigatorState>()`); dormant when empty |
+| `genericConstructors` | `List` | `[]` | Templated generic constructor factories (e.g. `GlobalKey<NavigatorState>()`); dormant when empty |
 | `yieldVoidCallbacks` | `bool` | `false` | Wrap void bridged callbacks in an `async` closure that yields to the event loop (`tom_d4rt_flutter*` only) |
 | `strictNamedArgs` | `bool` | `false` | Generated adapters that take named arguments refuse the ones their declaration does not have (`D4.rejectUnknownNamedArgs`; needs tom_d4rt >= 1.284.0 / tom_d4rt_ast >= 0.265.0, otherwise not emitted, with a warning). A module's own `strictNamedArgs` overrides it |
 | `receiverProxies` | `bool` | `true` | Make generated proxies the receivers of their script instances, so inherited members of an abstract bridged class run natively (needs tom_d4rt >= 1.251.0 / tom_d4rt_ast >= 0.231.0; otherwise not emitted, with a warning) |
@@ -588,7 +588,7 @@ The primary output files per project are:
 | --- | --- |
 | `<outputPath>.b.dart` (per module) | `BridgedClass` registrations for all classes, enums, extensions, and globals in that module |
 | `relaxers.b.dart` | `$Relaxed<T><V>` wrapper classes and `registerRelaxers()` |
-| `relaxers_part<N>.b.dart` (only for a large output) | RC-2 generic constructor factories moved out of `relaxers.b.dart`, `part of` it |
+| `relaxers_part<N>.b.dart` (only for a large output) | generic constructor factories moved out of `relaxers.b.dart`, `part of` it |
 | `proxies.b.dart` (optional) | Concrete proxy subclasses for abstract delegates |
 | `d4rt_bridges.b.dart` (barrel) | Re-exports all module bridge files |
 | `dartscript.b.dart` | Top-level `registerBridges()` / `register()` entry-point |
@@ -724,7 +724,7 @@ grouped by the mechanism areas it defines:
 | Document | Description |
 | --- | --- |
 | [Generics wrappers & type relaxation](doc/generics_wrapper_and_type_relaxation_strategy.md) | A/B — `$Relaxed*<V>` wrappers and `_relax*` factory switches |
-| [Generic constructors & runtime extensions](doc/generic_constructor_and_other_extensions.md) | C — `_rc2*` generic-constructor factories (RC-1…RC-5) |
+| [Generic constructors & runtime extensions](doc/generic_constructor_and_other_extensions.md) | C — `_rc2*` generic-constructor factories, interface proxies, type coercions and supplementary methods |
 | [Generate allowlists](doc/generate_allowlists.md) | Reduction knobs and the scanned relaxer allowlist |
 
 ### Proxies (category D)

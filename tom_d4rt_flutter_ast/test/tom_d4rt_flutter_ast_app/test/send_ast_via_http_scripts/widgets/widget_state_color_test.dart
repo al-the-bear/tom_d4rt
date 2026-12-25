@@ -72,7 +72,7 @@
 
 import 'dart:math' as math;
 import 'dart:ui' as ui;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // Closed 2026-04-29 — Fa1 C3 sub-pocket. Originally emitted 9 FE in
 // a single cascade triggered by `Row(crossAxisAlignment: stretch)`

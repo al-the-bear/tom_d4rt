@@ -3,7 +3,7 @@
 //             OBSIDIAN AMBER --- CupertinoContextMenu deep dive
 // =============================================================================
 //
-//  TARGET WIDGET .... CupertinoContextMenu  (package:flutter/cupertino.dart)
+//  TARGET WIDGET .... CupertinoContextMenu  (package:cupertino_ui/cupertino_ui.dart)
 //                     CupertinoContextMenuAction
 //
 //  CONTEXT .......... The CupertinoContextMenu is the iOS long-press popover.
@@ -191,9 +191,9 @@
 //
 // =============================================================================
 
-import 'package:flutter/cupertino.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // =============================================================================
 //                          OBSIDIAN AMBER PALETTE

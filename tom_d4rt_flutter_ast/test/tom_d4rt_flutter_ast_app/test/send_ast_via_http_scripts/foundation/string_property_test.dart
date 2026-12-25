@@ -8,7 +8,7 @@
 // test()/expect(); the goal is rich on-screen prose and visualisation that
 // teach how StringProperty formats its output.
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('StringProperty Deep Demo executing');

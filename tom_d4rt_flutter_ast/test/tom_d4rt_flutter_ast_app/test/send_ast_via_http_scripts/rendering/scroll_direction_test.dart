@@ -26,7 +26,7 @@
 // recipes, a comparison with AxisDirection / ScrollPositionAlignmentPolicy,
 // and a pitfalls section.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/rendering.dart';
 
 dynamic build(BuildContext context) {

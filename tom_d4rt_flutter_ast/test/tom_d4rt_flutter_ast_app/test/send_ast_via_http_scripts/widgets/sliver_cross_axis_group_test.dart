@@ -4,7 +4,7 @@
 // child slivers side-by-side along the cross axis inside a
 // CustomScrollView. Creates multi-column scrollable layouts where
 // all columns scroll together in lockstep.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('SliverCrossAxisGroup Deep Demo executing');

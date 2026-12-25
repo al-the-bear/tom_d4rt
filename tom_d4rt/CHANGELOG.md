@@ -1,5 +1,53 @@
 # Changelog
 
+## 1.297.0
+
+### Added — the deprecated Material and Cupertino URIs load their replacements
+
+Flutter 3.50 moved the Material and Cupertino libraries into standalone
+packages. A script importing `package:flutter/material.dart` or
+`package:flutter/cupertino.dart` now loads `package:material_ui/material_ui.dart`
+or `package:cupertino_ui/cupertino_ui.dart`, when no bridge declares the old
+URI and a bridge declares the new one, and is bound and recorded as importing
+the new library (prefixed imports and imports inside imported modules alike).
+The first such import of each URI in a run reports one warning line naming
+both URIs through the new `D4rt.onWarning` handler, which prints unless the
+host sets its own.
+
+Name resolution: yes — old Material/Cupertino URIs map to the standalone libraries
+
+## 1.296.0
+
+### Changed — requires Dart 3.14
+
+Requires Dart 3.14 (`sdk: ^3.14.0`); Dart 3.13 and older consumers keep
+1.295.1.
+
+The stdlib bridges call the members Dart 3.13 added directly:
+`int.oneBitCount`, `int.trailingZeroBitCount`, `Future.pause`,
+`List.unmodifiableOf` and `Map.unmodifiableOf` read the native members
+instead of an equivalent computed for older SDKs. The isolate-embedding
+members Dart 3.13 added to `Isolate` (`create`, `runSync`, `shutdownSync`,
+`pinToCurrentThread`, `isPinnedToCurrentThread`, `runEventLoopSync`,
+`onEvent`, `handleEvent`) were removed in Dart 3.14, so they are no longer
+declined: a script naming one gets the ordinary member miss. The stdlib member
+audit measures the surface of Dart 3.14 (`auditSdkFloor`).
+
+Name resolution: no
+
+## 1.295.2
+
+### Changed — shipped text states the current state (asis1)
+
+The doc comments, `doc/` pages and README no longer carry work-item ids,
+history narration or citations of quest documents (`buildkit :check --rule
+docs.as-is --rule docs.no-ai-citations`): each says what the code does now
+and why; guard tests are named by their test file.
+
+Comment and documentation only; no behaviour changes.
+
+Name resolution: no
+
 ## 1.295.1
 
 ### Changed — doc comments name only what exists (02_flutterm7)

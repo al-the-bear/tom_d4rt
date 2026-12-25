@@ -9,7 +9,7 @@
 // generic type arguments and in `is` checks, which resolves each name
 // through the bridges without a shader instance.
 import 'dart:ui' as ui;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 String describeMat2(ui.UniformMat2Slot? slot) =>
     slot == null ? 'no mat2 slot' : 'mat2 slot';

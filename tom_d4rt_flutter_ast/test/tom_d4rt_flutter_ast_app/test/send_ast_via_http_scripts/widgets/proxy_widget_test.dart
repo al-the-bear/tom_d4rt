@@ -1,7 +1,7 @@
 // ignore_for_file: avoid_print
 // D4rt test script: Tests ProxyWidget from widgets library
 // Deep Demo: Visual demonstration of the invisible-wrapper paradigm
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('ProxyWidget Deep Demo executing');

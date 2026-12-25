@@ -13,7 +13,7 @@ The tom_d4rt_flutter_ast package provides bridge classes that expose Flutter's w
 
 ## Architecture
 
-```
+```text
 ┌─────────────────────────────────────────────────────────────────┐
 │                      Test Runner Process                         │
 │  ┌──────────────────┐    ┌───────────────┐    ┌──────────────┐ │
@@ -54,7 +54,7 @@ Each test script is a Dart file that will be executed by D4rt. Scripts follow th
 
 ```dart
 // D4rt test script: Tests <what is being tested>
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('Test output message');
@@ -66,6 +66,7 @@ dynamic build(BuildContext context) {
 ```
 
 **Requirements:**
+
 - Must contain a `build(BuildContext context)` function
 - The function must return a Widget (or widget-like object)
 - Use `print()` to output test assertions/markers
@@ -78,7 +79,7 @@ Located in: `test/send_test_runner.dart`
 Provides reusable test infrastructure:
 
 | Method | Purpose |
-|--------|---------|
+| --- | --- |
 | `setUp()` | Initialize FlutterD4rt and HTTP client (call in setUpAll) |
 | `tearDown()` | Clean up resources (call in tearDownAll) |
 | `send(scriptPath)` | Send a single script and return SendResult |
@@ -93,7 +94,7 @@ Provides reusable test infrastructure:
 Result object from script execution:
 
 | Field | Type | Description |
-|-------|------|-------------|
+| --- | --- | --- |
 | `success` | `bool` | Whether script executed without errors |
 | `widgetType` | `String?` | Runtime type of the built widget |
 | `error` | `String?` | Error message if failed |
@@ -105,6 +106,7 @@ Result object from script execution:
 Located in: `test/tom_d4rt_flutter_ast_app/`
 
 A Flutter application that:
+
 - Runs an HTTP server on port 4247
 - Receives AST bundles via POST /build
 - Executes bundles using D4rtExecutor with all Flutter bridges registered
@@ -116,7 +118,7 @@ A Flutter application that:
 The package bridges 13 Flutter modules:
 
 | Module | Barrel Import | Description |
-|--------|---------------|-------------|
+| --- | --- | --- |
 | `dart_ui` | `dart:ui` | Core rendering: Color, Offset, Size, Rect, Paint |
 | `flutter_painting` | `package:flutter/painting.dart` | EdgeInsets, BorderRadius, BoxDecoration |
 | `flutter_foundation` | `package:flutter/foundation.dart` | ChangeNotifier, ValueNotifier |
@@ -128,14 +130,14 @@ The package bridges 13 Flutter modules:
 | `flutter_gestures` | `package:flutter/gestures.dart` | Gesture recognizers, hit testing |
 | `flutter_rendering` | `package:flutter/rendering.dart` | RenderObject, layout protocols |
 | `flutter_widgets` | `package:flutter/widgets.dart` | StatelessWidget, Container, Text, etc. |
-| `flutter_material` | `package:flutter/material.dart` | Material Design widgets |
-| `flutter_cupertino` | `package:flutter/cupertino.dart` | iOS-style Cupertino widgets |
+| `flutter_material` | `package:material_ui/material_ui.dart` | Material Design widgets |
+| `flutter_cupertino` | `package:cupertino_ui/cupertino_ui.dart` | iOS-style Cupertino widgets |
 
 ## Test Folder Structure
 
 Scripts are organized by module:
 
-```
+```text
 send_ast_via_http_scripts/
 ├── dart_ui/
 │   ├── color_test.dart
@@ -176,12 +178,14 @@ send_ast_via_http_scripts/
 ### Prerequisites
 
 1. Start the test app in a separate terminal:
+
    ```bash
    cd test/tom_d4rt_flutter_ast_app
    flutter run -d linux  # or macos/windows
    ```
 
 2. Or use chrome for web testing:
+
    ```bash
    flutter run -d chrome --web-port=8080
    ```
@@ -189,6 +193,7 @@ send_ast_via_http_scripts/
 ### Execute Tests
 
 Run all send tests:
+
 ```bash
 cd tom_d4rt_flutter_ast
 flutter test test/send_test_runner.dart
@@ -232,16 +237,19 @@ void main() {
 ## Test Categories
 
 ### Basic Validation Tests
+
 - Verify class is accessible and instantiable
 - Test primary constructors
 - Validate common method calls
 
 ### Integration Tests
+
 - Combine multiple bridged classes
 - Test widget composition
 - Verify parent-child relationships
 
 ### Edge Case Tests
+
 - Null handling
 - Boundary values
 - Invalid input handling
@@ -249,7 +257,7 @@ void main() {
 ## Test Result Interpretation
 
 | Result | Meaning |
-|--------|---------|
+| --- | --- |
 | success=true, widgetType set | Script executed, widget built successfully |
 | success=false, error set | Script or execution failed |
 | output contains markers | Print statements captured from script |

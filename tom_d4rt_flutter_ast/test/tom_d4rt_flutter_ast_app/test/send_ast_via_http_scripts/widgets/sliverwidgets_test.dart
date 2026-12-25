@@ -5,7 +5,7 @@
 // sliver class with a live bounded scroll demo, a recipe card, and a
 // comparison panel so the bridged interpreter has end-to-end coverage of
 // the Flutter sliver surface area.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ============================================================================
 // CATALOG DATA - sample content rendered inside the various slivers

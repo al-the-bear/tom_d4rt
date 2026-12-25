@@ -2,7 +2,7 @@
 // D4rt test script: Deep Visual - Autocomplete<T> & the Chip Family
 // Tag library / dewey-decimal card catalog aesthetic
 // Kraft paper, typewriter black, ink red, forest green, rubber-stamp accents
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // =============================================================================
 // PALETTE - Tag Library / Dewey Decimal Card Catalog

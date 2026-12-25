@@ -3,7 +3,7 @@
 // Demonstrates TickerMode, the StatefulWidget that controls whether
 // animations (Tickers) are active in its subtree. Used to pause
 // animations for offscreen content, background tabs, and power saving.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('TickerMode Deep Demo executing');

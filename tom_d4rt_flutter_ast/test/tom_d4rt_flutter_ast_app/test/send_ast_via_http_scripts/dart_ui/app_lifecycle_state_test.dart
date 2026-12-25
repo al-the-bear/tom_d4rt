@@ -22,7 +22,7 @@
 // SingleChildScrollView -> Column. No timers, no async, no navigation;
 // purely declarative widgets so the AST runner can execute it deterministically.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) => const AppLifecycleStateDemoApp();
 

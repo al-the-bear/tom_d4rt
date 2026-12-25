@@ -55,7 +55,7 @@
 //  12.  Recap footer.
 //
 // RULES OBSERVED:
-//   - Imports limited to package:flutter/material.dart and
+//   - Imports limited to package:material_ui/material_ui.dart and
 //     package:flutter/semantics.dart.
 //   - File-level ignore on line 1, no other lint suppressions.
 //   - .withValues(alpha: ...) instead of .withOpacity(...).
@@ -65,7 +65,7 @@
 //   - dart analyze must pass with zero issues against this file.
 // =============================================================================
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/semantics.dart';
 
 dynamic build(BuildContext context) {

@@ -3,7 +3,7 @@
 // This enum describes validation states for semantic nodes, helping assistive technologies
 // communicate form validation feedback to users.
 import 'dart:ui';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ═══════════════════════════════════════════════════════════════════════════════
 // HELPER WIDGETS - Must be declared before build() for D4rt compatibility

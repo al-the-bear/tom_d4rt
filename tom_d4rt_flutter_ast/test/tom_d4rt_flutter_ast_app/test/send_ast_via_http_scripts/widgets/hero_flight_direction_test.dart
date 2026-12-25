@@ -4,7 +4,7 @@
 // direction of Hero flight animations. Covers push vs pop flight,
 // hero animation lifecycle, flight manifest, hero overlay, reverse
 // heroes, custom flight shuttle builders, and real-world patterns.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('HeroFlightDirection Deep Demo executing');

@@ -20,7 +20,7 @@
 // in terms of fractions or pixel offsets. `CustomMultiChildLayout` shines
 // when one child's geometry feeds another's.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // =============================================================================
 // FILE-SCOPE LAYOUT IDS

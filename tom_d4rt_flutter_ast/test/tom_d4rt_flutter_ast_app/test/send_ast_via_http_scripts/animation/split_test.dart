@@ -2,7 +2,7 @@
 // D4rt test script: Deep Demo for Split from animation
 // Split applies two different curves before and after a threshold
 // Perfect for multi-phase animations with distinct behaviors
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print(

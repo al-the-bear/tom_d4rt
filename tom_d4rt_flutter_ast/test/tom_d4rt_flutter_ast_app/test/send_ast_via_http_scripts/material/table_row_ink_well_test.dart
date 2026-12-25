@@ -1,7 +1,7 @@
 // ignore_for_file: avoid_print, deprecated_member_use
 // D4rt test script: Tests TableRowInkWell from material
 // Deep Demo: Visual demonstration of the ink splash widget for table rows
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('TableRowInkWell Deep Demo executing');

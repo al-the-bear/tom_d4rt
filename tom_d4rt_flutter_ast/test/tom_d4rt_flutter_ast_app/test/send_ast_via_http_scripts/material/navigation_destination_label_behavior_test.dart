@@ -6,7 +6,7 @@
 // Each section uses StatefulBuilder for selectedIndex state, distinct palettes,
 // distinct destinations, and distinct themed surroundings so the visual tradeoffs
 // of alwaysShow / alwaysHide / onlyShowSelected become obvious side-by-side.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('=== NavigationDestinationLabelBehavior Deep Demo (Material Harness) ===');

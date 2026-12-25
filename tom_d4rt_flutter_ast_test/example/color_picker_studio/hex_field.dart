@@ -9,7 +9,8 @@
 // The field key is `Key('hex-field')` and the submit button (visible
 // alternative for tests that can't trigger `onSubmitted` cleanly) is
 // `Key('hex-submit')`.
-import 'package:flutter/material.dart';
+// ignore_for_file: avoid_print — the print() lines are the test trail.
+import 'package:material_ui/material_ui.dart';
 
 import 'color_model.dart';
 

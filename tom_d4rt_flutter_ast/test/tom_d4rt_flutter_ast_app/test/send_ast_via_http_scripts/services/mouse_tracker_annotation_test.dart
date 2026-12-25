@@ -21,7 +21,7 @@
 // positions while keeping every in-string / in-comment mention of
 // `MaterialState*` intact so the demo still documents the historic
 // alias.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
 dynamic build(BuildContext context) {

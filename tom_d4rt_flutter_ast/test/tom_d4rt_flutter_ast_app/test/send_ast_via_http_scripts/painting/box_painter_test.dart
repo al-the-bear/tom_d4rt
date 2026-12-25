@@ -1,7 +1,7 @@
 // ignore_for_file: avoid_print, deprecated_member_use, sort_child_properties_last
 // D4rt test script: Deep visual demo for BoxPainter from package:flutter/painting.dart
 // Theme: slate-grey + plum "rendering internals"
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('BoxPainter Deep Demo executing');

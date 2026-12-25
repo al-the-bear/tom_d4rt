@@ -4,7 +4,7 @@
 // determine which of two children is currently visible. Covers the
 // two values (showFirst, showSecond), how AnimatedCrossFade uses them,
 // transition mechanics, sizing behavior, and real-world patterns.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('CrossFadeState Deep Demo executing');

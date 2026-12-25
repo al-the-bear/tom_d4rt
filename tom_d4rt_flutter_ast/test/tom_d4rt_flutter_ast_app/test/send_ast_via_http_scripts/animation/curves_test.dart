@@ -6,7 +6,7 @@
 //
 // This file is a long-form, hand-written gallery of Flutter's built-in
 // `Curves` catalog. It is intentionally verbose: every named curve in
-// `package:flutter/material.dart`'s `Curves` class is plotted, named,
+// `package:material_ui/material_ui.dart`'s `Curves` class is plotted, named,
 // described, and grouped into families. Sibling curve types (`Threshold`,
 // `Interval`, `SawTooth`, `FlippedCurve`, `Split`) are also illustrated.
 //
@@ -24,7 +24,7 @@
 //
 // =====================================================================
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ---------------------------------------------------------------------
 // SECTION 0 — DESIGN TOKENS

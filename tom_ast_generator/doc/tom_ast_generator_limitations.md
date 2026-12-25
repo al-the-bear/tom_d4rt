@@ -47,8 +47,8 @@ An `AstBundle` produced here carries `SAstNode` kinds and fields defined by the
 consumed by a runtime built against a *different* `tom_d4rt_ast` may carry node
 kinds or fields the runtime does not understand (or miss ones it expects). Keep
 the generator and the consuming runtime version-aligned, and re-emit bundles
-after upgrading either (mirrors `tom_d4rt_ast` delta D-4 and `tom_d4rt_exec`
-delta E-3).
+after upgrading either (the `tom_d4rt_ast` and `tom_d4rt_exec` limitations
+list the same constraint).
 
 ### G-5 — `astgen` CLI batch-import fields are placeholders
 

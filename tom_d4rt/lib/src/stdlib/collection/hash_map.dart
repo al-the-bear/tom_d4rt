@@ -8,20 +8,21 @@ import '../cast_views.dart';
 ///
 /// IT RE-DECLARES `Map` MEMBERS THAT THE `HashMap -> Map` EDGE WOULD ALREADY
 /// REACH — among them `cast`, `removeWhere`, `update` and `updateAll`, which
-/// `SplayTreeMap` leaves to the walk. That asymmetry is KEPT, as a decision
-/// (SCE203), not an oversight:
+/// `SplayTreeMap` leaves to the walk. That asymmetry is KEPT, as a decision,
+/// not an oversight:
 ///
 /// - The hazard shadowing carries is drift: two implementations of one member
-///   on one type, with the leaf winning. The SCC51 shadow differential
-///   (F-SCC51-8, widened by SCE185) invokes every such pair on the same object
-///   and fails on any divergence, so that hazard is now measured, not trusted.
+///   on one type, with the leaf winning. The shadow differential
+///   (`test/scc51_shadowed_adapter_test.dart`) invokes every such pair on the
+///   same object and fails on any divergence, so that hazard is measured, not
+///   trusted.
 /// - Member PARITY across the map family is measured over REACHABLE members
 ///   (`sce203_family_reachable_parity_test.dart`), where shadowing is
 ///   invisible; the only difference it records is `SplayTreeMap`'s sorted-map
 ///   API, which is the SDK's.
 ///
 /// Deleting the copies would change nothing a script can observe, so it is a
-/// clean-up rather than a fix. `ServerSocket`'s 28 were deleted (sce195)
+/// clean-up rather than a fix. `ServerSocket`'s 28 were deleted
 /// because they were never covered by the differential; these are.
 class HashMapCollection {
   static BridgedClass get definition => BridgedClass(
@@ -233,12 +234,10 @@ class HashMapCollection {
       // the `HashMap -> Map` edge in `CollectionHierarchyCollection`, and
       // that copy is the correct one: it unwraps a `BridgedInstance<MapEntry>`
       // (which is what interpreted `MapEntry("a", 1)` produces) before
-      // handing the entries to the native map. The copy that used to live
-      // here did `newEntries.cast()`, which does not unwrap, so every
-      // interpreted MapEntry failed with "type 'BridgedInstance<Object>' is
-      // not a subtype of type 'MapEntry'". `SplayTreeMap` never had a local
-      // copy and was therefore already correct — that asymmetry is what
-      // identified this as shadowing rather than a missing feature.
+      // handing the entries to the native map. A local copy doing
+      // `newEntries.cast()` would not unwrap, and every interpreted MapEntry
+      // would fail with "type 'BridgedInstance<Object>' is not a subtype of
+      // type 'MapEntry'". `SplayTreeMap` has no local copy either.
       'cast': (visitor, target, positionalArgs, namedArgs, typeArgs) {
         if (target is HashMap) {
           return castMap(visitor, target, typeArgs);

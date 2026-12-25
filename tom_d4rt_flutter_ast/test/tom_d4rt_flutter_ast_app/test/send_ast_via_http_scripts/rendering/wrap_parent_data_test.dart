@@ -3,7 +3,7 @@
 // Demonstrates WrapParentData — the per-child parent data that
 // RenderWrap attaches to each child, carrying layout offset within
 // the containing run and the run index itself.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ─── palette: Slate Blue / Silver ─────────────────────────────────
 const Color _wpSlate = Color(0xFF37474F);

@@ -1,6 +1,6 @@
 // ignore_for_file: avoid_print
 // Deep demo: AnimatedModalBarrier - Animated barrier that blocks user interaction
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/scheduler.dart';
 
 

@@ -4,7 +4,7 @@
 // SnapshotWidget to apply custom painting over a rasterized (cached) image
 // of child widgets. This enables efficient visual effects like tinting,
 // borders, overlays, and transformations on pre-rendered content.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('SnapshotPainter Deep Demo executing');

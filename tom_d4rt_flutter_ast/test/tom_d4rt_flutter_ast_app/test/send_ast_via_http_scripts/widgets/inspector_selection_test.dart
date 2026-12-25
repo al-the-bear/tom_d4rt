@@ -4,7 +4,7 @@
 // a widget in the inspector overlay, InspectorSelection stores the chosen
 // RenderObject, its bounding box, and provides the transform needed to
 // paint the selection highlight.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   // ─── Teal / Cyan palette ───

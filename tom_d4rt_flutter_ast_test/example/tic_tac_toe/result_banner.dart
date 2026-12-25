@@ -3,7 +3,7 @@
 // Headline animates between "X's turn", "O's turn", "X wins!", "O wins!"
 // and "Draw" via `AnimatedSwitcher`. Scores reflect cumulative results
 // across rounds.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class ResultBanner extends StatelessWidget {
   final String currentPlayer;

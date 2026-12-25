@@ -1,7 +1,7 @@
 // D4rt visual demo: AbsorbPointer (widgets)
 // Deep, narrative tour of pointer absorption — toggles, comparisons,
 // busy-state overlays, modal blockers, and semantic implications.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'dart:math' as math;
 
 dynamic build(BuildContext context) {

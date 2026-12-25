@@ -87,7 +87,7 @@ Two kinds of fact are recorded, each keyed by the node it is about.
   number reads no table (`SStaticFacts.fromJson` returns null).
 - **The bundle format does not change.** The key is optional and additive.
   `AstBundle.fromJson` reads the keys it knows, so a reader that does not know
-  `facts` reads and runs the bundle as before. The bundle's `version` stays
+  `facts` reads and runs the bundle without the table. The bundle's `version` stays
   `2.0`.
 - **The ZIP form.** `toZip` carries the table as the entry `facts.json.gz`;
   `AstBundle.fromZip` reads it back.
@@ -122,11 +122,13 @@ A runtime compares the stamp with what it runs against, as follows:
 tom_d4rt_ast (from 0.251.0) reads the table into `AstBundle.facts`, from JSON,
 from gzip bytes and from the ZIP entry `facts.json.gz`.
 `D4rtRunner.executeBundle` runs the stamp check above:
+
 - the host declares its bridge versions in `bridgedPackageVersions`;
 - its SDK is `hostSdkVersion` (`Platform.version` on the VM, null on the web).
 
 When the check passes, the runner attaches each fact to its node, and the
 interpreter uses it:
+
 - for an extension member's type arguments, and for the extension Dart
   picks by the receiver's static type - method calls, getters, operators,
   index operators and setters alike;

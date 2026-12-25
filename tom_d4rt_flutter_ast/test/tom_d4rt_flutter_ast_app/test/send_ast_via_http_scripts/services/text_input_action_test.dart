@@ -6,7 +6,7 @@
 // Android EditorInfo.IME_ACTION_*), mock soft-keyboard renderings, recipes for
 // realistic flows (login chain, search, comment compose), and pitfalls around
 // `newline`, `continueAction`, and the relationship to `keyboardType`.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
 dynamic build(BuildContext context) {

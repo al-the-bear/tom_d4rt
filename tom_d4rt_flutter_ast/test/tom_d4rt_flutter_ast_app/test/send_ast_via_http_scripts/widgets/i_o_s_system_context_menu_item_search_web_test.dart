@@ -2,7 +2,7 @@
 // IOSSystemContextMenuItemSearchWeb – comprehensive deep demo
 // Ocean Teal / Seafoam palette – iOS "Search Web" context menu action:
 // opens Safari with a web search for the selected text.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   // ─── palette ───────────────────────────────────────────────────────────

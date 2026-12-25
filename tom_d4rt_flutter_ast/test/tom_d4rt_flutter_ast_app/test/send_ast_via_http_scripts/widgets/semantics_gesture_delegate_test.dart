@@ -25,7 +25,7 @@
 //   * d4rt AST harness signature `dynamic build(BuildContext context)` that
 //     returns `MaterialApp(home: Scaffold(...))`.
 //   * No `main()` and no `runApp()`.
-//   * Imports limited to `package:flutter/material.dart` and `dart:math`.
+//   * Imports limited to `package:material_ui/material_ui.dart` and `dart:math`.
 //   * `debugPrint` used instead of `print`.
 //   * `.withValues(alpha:)` used for translucent colours.
 //   * No `// ignore_for_file:` comments, no deprecated APIs, no analysis
@@ -55,7 +55,7 @@
 import 'dart:math' as math;
 
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ---------------------------------------------------------------------------
 // Palette — teal (#14B8A6) + coral (#FB7185) + ink (#0F172A).

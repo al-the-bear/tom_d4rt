@@ -4,7 +4,7 @@
 // the cross-axis extent of its child sliver to a maximum value.
 // Useful for limiting content width inside CustomScrollView for
 // readability, responsive design, and centered narrow layouts.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('SliverConstrainedCrossAxis Deep Demo executing');

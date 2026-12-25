@@ -5,7 +5,7 @@
 // RadioMenuButton widgets. Covers group registration, selection
 // handling, keyboard navigation, focus management, and real-world
 // patterns with multiple independent radio groups.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('RadioGroupRegistry Deep Demo executing');

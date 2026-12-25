@@ -16,7 +16,7 @@
 // the start-timestamps on a horizontal time-axis and concludes with recipes
 // (GestureDetector.onPanStart, Draggable.onDragStarted) and pitfalls.
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('DragStartDetails Deep Demo executing');

@@ -1,6 +1,6 @@
 // ignore_for_file: avoid_print
 // Deep demo: BaseWindowController — abstract multi-window controller
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ─────────────────────────────────────────────────────────────
 // Color palette: Deep Charcoal / Slate Silver

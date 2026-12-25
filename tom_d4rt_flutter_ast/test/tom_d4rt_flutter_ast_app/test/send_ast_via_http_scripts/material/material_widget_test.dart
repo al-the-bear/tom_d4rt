@@ -18,7 +18,7 @@
 // CRITICAL D4rt note: for-loop closure capture is shared across iterations,
 // so anywhere a callback would otherwise capture a loop variable we use
 // `List.generate` so each closure gets its own index.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'dart:math' as math;
 
 dynamic build(BuildContext context) {

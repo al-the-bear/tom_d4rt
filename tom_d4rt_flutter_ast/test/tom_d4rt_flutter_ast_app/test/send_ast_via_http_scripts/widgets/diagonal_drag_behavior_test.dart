@@ -4,7 +4,7 @@
 // diagonal drag gestures are resolved in two-dimensional scrolling
 // surfaces. Covers all four values, weighted decomposition, the
 // physics behind gesture splitting, and TwoDimensionalScrollView.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('DiagonalDragBehavior Deep Demo executing');

@@ -1,5 +1,5 @@
 // ignore_for_file: prefer_const_constructors, prefer_const_literals_to_create_immutables, prefer_const_constructors_in_immutables, sort_child_properties_last
-// Deep demo: DataTable, DataColumn, DataRow, DataCell from package:flutter/material.dart.
+// Deep demo: DataTable, DataColumn, DataRow, DataCell from package:material_ui/material_ui.dart.
 //
 // Single hand-authored Flutter widget tree exposed through `dynamic build(BuildContext)`.
 // No runApp, no main; the AST host calls build() directly.
@@ -19,7 +19,7 @@
 //
 // All callbacks are no-ops. Helper widgets are private. No withOpacity; uses withValues(alpha:).
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // =====================================================================
 // Top-level build entry point.

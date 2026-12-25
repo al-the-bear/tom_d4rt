@@ -1,7 +1,7 @@
 // ignore_for_file: avoid_print, deprecated_member_use, sort_child_properties_last
 // D4rt test script: Tests Divider and VerticalDivider widgets from material
 // Deep Demo: Visual demonstration of Divider parameters, themes, and real-world usage
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('Divider Deep Demo executing');

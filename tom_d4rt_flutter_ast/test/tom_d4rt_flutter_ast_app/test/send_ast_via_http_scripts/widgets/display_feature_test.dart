@@ -2,7 +2,7 @@
 // D4rt visual demo: DisplayFeature, DisplayFeatureType,
 // DisplayFeatureState, and DisplayFeatureSubScreen — covering Flutter's
 // foldable / hinged display abstractions exposed through dart:ui.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'dart:ui' as ui;
 
 dynamic build(BuildContext context) {

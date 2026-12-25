@@ -12,7 +12,7 @@
 //
 // Harness contract:
 //   * the first non-comment line is the analyzer ignore directive,
-//   * imports stay restricted to `package:flutter/material.dart`,
+//   * imports stay restricted to `package:material_ui/material_ui.dart`,
 //   * a single top-level `dynamic build(BuildContext context)` returns a
 //     `MaterialApp` whose body is a `Scaffold` -> `SafeArea` ->
 //     `SingleChildScrollView` -> `Column` of section cards,
@@ -24,7 +24,7 @@
 // scrolling the harness produces an obvious vertical rhythm.
 // =============================================================================
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // -----------------------------------------------------------------------------
 // Distinct section palettes.

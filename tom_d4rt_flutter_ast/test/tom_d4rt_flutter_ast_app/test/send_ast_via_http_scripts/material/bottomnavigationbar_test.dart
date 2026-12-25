@@ -6,7 +6,7 @@
 // Entry point: dynamic build(BuildContext context) — returns a Scaffold.
 // No main(), no runApp, no Navigator.push. Embedded MaterialApp mini-frames
 // are used to render fully self-contained BottomNavigationBar previews.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ============================================================================
 // PALETTE — a hand-tuned set of named colours referenced throughout the demo.

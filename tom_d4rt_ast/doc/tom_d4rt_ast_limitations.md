@@ -13,7 +13,7 @@
 
 ## Runtime-specific deltas
 
-### D-1 — No on-device source parsing
+### No on-device source parsing
 
 `D4rtRunner` executes a pre-built `SAstNode` tree (`AstBundle`); it has **no
 Dart source parser**. Converting `String` source → AST requires the `analyzer`
@@ -26,7 +26,7 @@ it) on a developer machine or CI server.
 - There is no analyzer-free equivalent of `tom_d4rt`'s `execute(source: ...)`
   or `eval(String)`. Use `executeBundleAs<T>` / `execute(ast: ...)`.
 
-### D-2 — `dart:io` stdlib is unavailable on web
+### `dart:io` stdlib is unavailable on web
 
 The platform-conditional stdlib entry point selects `stdlib_io.dart` on the VM
 and `stdlib_web.dart` on web. The web variant registers **no `dart:io`
@@ -39,7 +39,7 @@ on the VM, or supply web-appropriate bridges (e.g. an HTTP client backed by
 This is a *platform* delta, not an interpreter-semantics delta — the same
 script runs identically on the VM build of `tom_d4rt_ast` as on `tom_d4rt`.
 
-### D-3 — Imports resolve against the bundle, not the filesystem
+### Imports resolve against the bundle, not the filesystem
 
 `AstModuleLoader` resolves `import` directives against the bundle's pre-loaded
 module map with **zero file I/O**. There is no runtime equivalent of
@@ -47,7 +47,7 @@ module map with **zero file I/O**. There is no runtime equivalent of
 module a script imports must already be present in the `AstBundle`. Multi-module
 programs are bundled together at build time by `tom_ast_generator`.
 
-### D-4 — Bundle format compatibility
+### Bundle format compatibility
 
 `AstBundle` carries a manifest format version. A bundle produced by a newer
 `tom_ast_generator` than the embedded `tom_d4rt_ast` runtime may contain node

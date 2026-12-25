@@ -6,7 +6,7 @@
 // Start and Update siblings, real-world use cases, and platform caveats.
 
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ---------------------------------------------------------------------------
 // Top-level value-holder classes used by individual sections. Kept small,

@@ -4,7 +4,7 @@
 // system back button events on Android and web. It sits at the root
 // of the Router hierarchy and delegates to child dispatchers, enabling
 // modular navigation that responds correctly to back gestures.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('RootBackButtonDispatcher Deep Demo executing');

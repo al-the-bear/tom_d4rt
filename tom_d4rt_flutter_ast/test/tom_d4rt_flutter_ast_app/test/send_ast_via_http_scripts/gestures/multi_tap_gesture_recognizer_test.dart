@@ -4,7 +4,7 @@
 // tap callbacks (onTapDown, onTapUp, onTap, onTapCancel, onLongTapDown) and
 // how it differs from a single TapGestureRecognizer.
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   // ============================================================

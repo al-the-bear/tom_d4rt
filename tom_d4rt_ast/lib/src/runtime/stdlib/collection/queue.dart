@@ -5,10 +5,11 @@ class QueueCollection {
   static BridgedClass get definition => BridgedClass(
     nativeType: Queue,
     name: 'Queue',
-    // SCE233 KEEP. Partly reached (scc24 SCD197 pins the fraction): `ListQueue`
-    // and `DoubleLinkedQueue` shadow most members because they happen to
-    // declare them, not because they must. A queue whose bridge declares less
-    // falls through to here.
+    // Kept although only partly reached (the fraction is pinned by
+    // `test/scc24_native_name_coverage_test.dart`): `ListQueue` and
+    // `DoubleLinkedQueue` shadow most members because they happen to declare
+    // them, not because they must. A queue whose bridge declares less falls
+    // through to here.
     isAssignable: (v) => v is Queue,
     typeParameterCount: 1,
     constructors: {
@@ -96,12 +97,12 @@ class QueueCollection {
       },
       'removeLast': (visitor, target, positionalArgs, namedArgs, _) {
         if (target is Queue && positionalArgs.isEmpty && namedArgs.isEmpty) {
-          // SCD30: the empty-queue guard that used to sit here threw a
+          // No empty-queue guard here: a hand-written one would throw a
           // RuntimeD4rtException with prose of its own invention, so the
-          // idiomatic `try { q.removeLast(); } on StateError { … }` did not
-          // catch and the script's recovery path never ran. The native call
-          // raises the SDK's own `StateError: Bad state: No element` unaided,
-          // so the guard needed removing rather than correcting.
+          // idiomatic `try { q.removeLast(); } on StateError { … }` would not
+          // catch and the script's recovery path would never run. The native
+          // call raises the SDK's own `StateError: Bad state: No element`
+          // unaided.
           return target.removeLast();
         }
         throw RuntimeD4rtException("Invalid arguments for Queue.removeLast");
@@ -115,12 +116,12 @@ class QueueCollection {
       },
       'removeFirst': (visitor, target, positionalArgs, namedArgs, _) {
         if (target is Queue && positionalArgs.isEmpty && namedArgs.isEmpty) {
-          // SCD30: the empty-queue guard that used to sit here threw a
+          // No empty-queue guard here: a hand-written one would throw a
           // RuntimeD4rtException with prose of its own invention, so the
-          // idiomatic `try { q.removeFirst(); } on StateError { … }` did not
-          // catch and the script's recovery path never ran. The native call
-          // raises the SDK's own `StateError: Bad state: No element` unaided,
-          // so the guard needed removing rather than correcting.
+          // idiomatic `try { q.removeFirst(); } on StateError { … }` would not
+          // catch and the script's recovery path would never run. The native
+          // call raises the SDK's own `StateError: Bad state: No element`
+          // unaided.
           return target.removeFirst();
         }
         throw RuntimeD4rtException("Invalid arguments for Queue.removeFirst");

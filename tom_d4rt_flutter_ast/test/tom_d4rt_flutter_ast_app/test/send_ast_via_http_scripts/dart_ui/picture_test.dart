@@ -5,7 +5,7 @@
 // Path. Every section paints something real with CustomPainter so reviewers can
 // see the API surface in action instead of merely reading about it.
 import 'dart:ui' as ui;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // =============================================================================
 // PALETTE CONSTANTS - one signature palette per workshop bench

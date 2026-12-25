@@ -3,7 +3,7 @@
 // Explores the parent-data class used by SliverList, SliverGrid, and
 // SliverFixedExtentList — covering the index field, keepAlive mechanism,
 // child recycling, garbage collection, and debugging output.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ─── palette: Deep Purple / Lavender ──────────────────────────────
 const Color _mbPurple = Color(0xFF4A148C);

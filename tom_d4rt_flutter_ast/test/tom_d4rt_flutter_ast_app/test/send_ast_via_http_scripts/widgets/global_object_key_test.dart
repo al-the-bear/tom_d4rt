@@ -4,7 +4,7 @@
 // based on an object reference. Covers key hierarchy, identity vs
 // equality, widget state preservation across trees, and comparison
 // with ValueKey, ObjectKey, UniqueKey and plain GlobalKey.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('GlobalObjectKey Deep Demo executing');

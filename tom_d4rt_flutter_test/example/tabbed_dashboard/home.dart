@@ -7,7 +7,7 @@
 // tabs.
 //
 // ignore_for_file: avoid_print
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'tab_chart.dart';
 import 'tab_log.dart';

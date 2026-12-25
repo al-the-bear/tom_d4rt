@@ -1,7 +1,7 @@
 // ignore_for_file: avoid_print, deprecated_member_use, sort_child_properties_last
 // Deep demo: TweenAnimationBuilder — implicit animation builder using Tweens
 // without requiring an AnimationController. Accent: Colors.deepOrange
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   final Color accent = Colors.deepOrange;

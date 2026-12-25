@@ -5,7 +5,7 @@
 // automatic (detect from input events) or forced to one mode always.
 // Covers all three values, the decision pipeline, runtime switching,
 // platform behavior, and practical usage patterns.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('FocusHighlightStrategy Deep Demo executing');

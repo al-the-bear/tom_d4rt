@@ -23,7 +23,7 @@
 //   8. Relationship with SliverMultiBoxAdaptorParentData
 //
 // ═══════════════════════════════════════════════════════════════════════════
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ═══════════════════════════════════════════════════════════════════════════
 // CONSTANTS — Green/Red theme

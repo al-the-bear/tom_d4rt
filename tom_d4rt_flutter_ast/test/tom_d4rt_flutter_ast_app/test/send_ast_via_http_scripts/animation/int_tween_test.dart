@@ -2,7 +2,7 @@
 // D4rt test script: Deep Demo for IntTween from animation
 // IntTween interpolates between integers with proper rounding
 // Useful for discrete animations like counters, steps, indices
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print(

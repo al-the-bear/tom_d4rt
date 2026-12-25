@@ -24,7 +24,7 @@
 // the entire point of AlwaysStoppedAnimation is the absence of a ticker.
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('AlwaysStoppedAnimation Deep Demo - start');

@@ -24,7 +24,7 @@
 // Theme: parchment scroll + ink-black + wax-red seal accents.
 // CustomPainters render hand-pressed wax seals on selected badges.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ── Palette ──────────────────────────────────────────────────────────────────
 const Color _uhValParchment = Color(0xFFF3E7C9);

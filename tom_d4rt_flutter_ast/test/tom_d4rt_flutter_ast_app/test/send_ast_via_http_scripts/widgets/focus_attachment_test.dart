@@ -4,7 +4,7 @@
 // to the widget tree. Covers the lifecycle (attach/reparent/detach),
 // State management, relationship with Focus widget, debugging
 // detached nodes, and practical patterns.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('FocusAttachment Deep Demo executing');

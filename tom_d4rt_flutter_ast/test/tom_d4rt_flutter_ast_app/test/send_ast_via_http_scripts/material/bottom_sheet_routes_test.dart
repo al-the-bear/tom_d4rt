@@ -5,7 +5,7 @@
 // MaterialRouteTransitionMixin is a mixin a script cannot apply to a route
 // of its own (the interpreter cannot mix a bridged mixin into a script
 // class), so the script uses it through MaterialPageRoute, which mixes it in.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('=== BottomSheet ===');

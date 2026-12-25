@@ -3,7 +3,7 @@
 // native iOS UIKit views embedded inside Flutter via platform views.
 // Covers view lifecycle, configuration, sizing, hit testing, and
 // how the native view composites into the Flutter layer tree.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   // ─── Steel / Pewter palette ───

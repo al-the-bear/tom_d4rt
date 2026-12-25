@@ -2,7 +2,7 @@
 // IOSSystemContextMenuItemLiveText – comprehensive deep demo
 // Electric Purple / Lavender palette – iOS Live Text: camera-based OCR
 // recognition integrated into the text selection context menu.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   // ─── palette ───────────────────────────────────────────────────────────

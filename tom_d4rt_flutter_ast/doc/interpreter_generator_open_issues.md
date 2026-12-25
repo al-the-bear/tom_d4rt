@@ -25,12 +25,11 @@ recorded in §1, but each entry **stays open** for the still-uncovered sub-parts
 The still-open reproductions are A.2, A.3, A.5, C.1 (plus
 the narrowed C.5/C.6 remainders). **A.6 no longer reproduces** — the inline PNG
 literals were malformed, not a bridge bug; corrected to valid PNGs + the live
-ImageIcon case flipped back to `MemoryImage` (see A.6 below / `todo_impossible.md`
-#11). A.7 still reproduces but is non-fatal (cosmetic), so it is not assertable
+ImageIcon case flipped back to `MemoryImage` (see A.6 below). A.7 still reproduces but is non-fatal (cosmetic), so it is not assertable
 as a build failure. **A.4
 (`vector_math_64` import) no longer reproduces** — the opt-in `vector_math_64`
 module shipped (19 bridged classes on both twins); only its integration +
-serial base-test gate remains (see A.4 below / `todo_impossible.md` #9).
+serial base-test gate remains (see A.4 below).
 
 The three source logs (`generator_issues.md`, `interpreter_issues.md`,
 `interpreter_unfixable.md`) were **not kept up to date** — their in-doc status
@@ -52,7 +51,7 @@ reason: a summary that can drift from its entries is worse than no summary,
 because it is believed.
 
 | state | count |
-| ----- | ----: |
+| --- | ---: |
 | entries (`### `) | 16 |
 | open | 13 |
 | marked resolved (✅) | 3 |
@@ -60,7 +59,7 @@ because it is believed.
 **Still reproducing (the red set): A.2, A.3, A.5, C.1** — these are the entries
 whose reproduction in `test/interpreter_generator_open_issues_test.dart` is
 expected to FAIL, and does. Measured 2026-09-23 against `tom_d4rt_ast` 0.65.0,
-the interpreter the twins actually resolve (DGUC6): the suite reports 15 passed
+the interpreter the twins actually resolve: the suite reports 15 passed
 / 9 skipped / 5 failed, and the five are A.2, A.3, A.5, C.1 — C.1 twice, once
 per subclass target.
 
@@ -84,7 +83,7 @@ here by the same rule its ISSUES-4/5 apply there.
 Do not re-file these; evidence in parentheses.
 
 | Was claimed open | Real status | Evidence |
-|---|---|---|
+| --- | --- | --- |
 | Plan E2 — null-receiver BuildContext on `dependOnInheritedWidgetOfExactType` | **FIXED** (interpreter) | `920032c7` (C14: `nativeStateProxy` getter fallback) + `80c5d1d4`; regression tests `_plan_e2_static_in_closure_test.dart` |
 | U10 / E12 — `_InterpretedDiagnosticableTreeMixin` adapter proxy | **FIXED** | `3a068fd8`; registered `d4rt_runtime_registrations.dart:597`, proxy `:4860`. Doc "deferred, feature-scale" is stale |
 | L1 — `ChangeNotifier`/`Listenable` subtype crossing | **FIXED** | `registerInterfaceProxy` at `:554`/`:563` |
@@ -204,8 +203,7 @@ last-write-wins (warns, never throws), and both definitions wrap the same native
 `vector_math` `Matrix4`.
 **Remaining tail (deferred):** integration-test the executed matrix·vector path on
 both runtimes + the serial flutter base-test gate (shared HTTP companion app)
-while recording the bridge-size delta — tracked in
-`_ai/quests/d4rt/todo_impossible.md` (#9). Until that gate runs, the script-side
+while recording the bridge-size delta. Until that gate runs, the script-side
 fallback (drop the import; use `Matrix4.storage` / indexable accessors) remains
 safe but is no longer mandatory.
 
@@ -232,7 +230,7 @@ simple-name only — a deprecated *member* on a live class still needs a
 `@D4rtUserBridge` override.
 **Remaining tail (deferred):** the byte-identical both-twin regen + the
 end-to-end integration of one allowlisted deprecated symbol under the serial
-flutter base-test gate — tracked in `_ai/quests/d4rt/todo_impossible.md` (#10).
+flutter base-test gate.
 **Workaround (until a symbol is allowlisted):** declare a local stand-in, or swap
 to the modern symbol name.
 
@@ -252,8 +250,7 @@ bridge preserves `Uint8List` bytes by identity (proven by the
 ImageIcon widgets from the `AssetImage(...)` workaround back to
 `MemoryImage(<valid bytes>)`. Analyzer-clean.
 **Remaining tail (blocked):** the gated corpus integration run (serial flutter
-companion-app sweep) to confirm zero captured codec banners end-to-end — see
-`todo_impossible.md` #11.
+companion-app sweep) to confirm zero captured codec banners end-to-end.
 
 ### A.7 — Empty `Text('')` / per-char non-Latin `TextSpan` → NaN layout assertion
 
@@ -276,8 +273,8 @@ construction for a **per-character non-Latin** span tree (U19).
 `lib/src/d4rt_user_bridges/text_user_bridge.dart` normalizes an empty `data` to a
 zero-width space so the paragraph always has a glyph to lay out. It is INERT
 until the bridges are regenerated, and MUST be validated against a live render
-before the script-side workarounds and banner-suppression are removed — see
-`todo_impossible.md` #12. **U19 is not addressed** by a `Text`-level override (it
+before the script-side workarounds and banner-suppression are removed.
+**U19 is not addressed** by a `Text`-level override (it
 cannot reach a `RichText`/`TextSpan` tree); it needs `TextSpan`/`RichText`
 normalization or a deeper bridged-paragraph trace.
 The reproduction script named above
@@ -307,8 +304,8 @@ and B.13 already carry their resolution inline.
 The first script after `setUpAll` flakes under host load because the parser +
 interpreter infrastructure cold-starts mid-test. The shipped reset API does not
 warm anything. *Workaround:* re-run the first-after-setup script individually.
-*Fix:* an interpreter warmup pass (or `/warmup` endpoint) that pre-builds parser
-+ bridge infrastructure before the first real build.
+*Fix:* an interpreter warmup pass (or `/warmup` endpoint) that pre-builds the
+parser and bridge infrastructure before the first real build.
 
 ### B.12 — Framework/runtime state accumulates across `/build` cycles; reset API is a no-op (U28) — ✅ FIXED (2026-06-05)
 
@@ -330,6 +327,7 @@ a new `D4.nativeRegistrationCount` instrumentation counter) and wired it into
 **not** cleared — they are populated once at bridge finalization and must persist.
 *Workaround retained:* `SendTestRunner.requestRecycle()` stays as the
 belt-and-braces fallback.
+
 - a. ✅ Added `D4.resetNativeAccumulators()` + `nativeRegistrationCount` getter in
   `tom_d4rt_ast/lib/src/runtime/generator/d4.dart`; **mirrored** in
   `tom_d4rt/lib/src/generator/d4.dart`. Wired into
@@ -360,6 +358,7 @@ the Flutter bridge layer** — the core interpreter has no element/dependent
 tracking. *Workaround:* none needed today. *Fix (deferred):* track
 interpreted-element lifecycle and clear interpreted-element dependent
 registrations on `/clear` — stays deferred until the cascade resurfaces.
+
 - a. ✅ **Keep-on-radar** — no code change until it resurfaces.
 - b. ✅ **Guard added** — `test/b13_inherited_dependent_leak_test.dart` pins the
   suppression-removal (pure source-level check; fails if the descendant-check
@@ -390,6 +389,7 @@ embedder to pump GTK/Wayland/NSRunLoop input or schedule frames. The existing
 `executeBlock` to completion.
 
 **What has shipped (partial, does NOT close it):**
+
 - `7011045a` — one `await Future.delayed(Duration.zero)` after each Timer
   callback. Didn't move the needle.
 - `13528d0a` — multi-yield in the Timer bridge (`_yieldEventLoop`: 1 ms + 2×
@@ -399,6 +399,7 @@ embedder to pump GTK/Wayland/NSRunLoop input or schedule frames. The existing
 
 **Why still open:** the Timer-bridge yield only covers void Timer callbacks.
 Three classes of work remain unyielded and are the real blockers:
+
 1. **Interpreted `paint`/`build`** — the framework calls these *synchronously*
    (`RenderCustomPaint` finalizes the `PictureRecorder` via `endRecording()` the
    moment `paint` returns, so microtask-deferring the interpreted paint draws
@@ -432,6 +433,7 @@ in an `async` closure with a trailing
 APIs accepting `void Function(...)` accept `Future<void> Function(...)` too.
 Covers KeyEvent/gesture/`onChanged`/listener callbacks but **not** the three
 blockers above.
+
 - **Switch:** `yieldVoidCallbacks` (default off), plumbed through
   `BridgeConfig` and pinned by `tom_d4rt_generator/test/yield_void_callbacks_test.dart`
   (G-B14-1…5). Off ⇒ byte-identical historical synchronous wrappers; on ⇒ void
@@ -446,7 +448,7 @@ blockers above.
 - **Gated tail (blocked):** activating the switch needs a bridge regen (stale
   committed `.b.dart` baseline gates the scoped diff) and the snake/tron
   keyboard-not-starved integration check needs the serial flutter base-test
-  sweep — see `todo_impossible.md` #13.
+  sweep.
 
 **Workaround in use:** widen the tick interval until the embedder gets idle time
 between firings (stopgap, not a fix; e.g. tron `_tickRate = 250 ms`). Narrowing
@@ -525,6 +527,7 @@ verified fixed 2026-06-04, see §1.)
 
 The three source logs still carry stale status tags that produced the original
 "all open" miscount. When convenient, re-tag in place:
+
 - `interpreter_issues.md` lines 2931, 3029, 3089, 3128, 3142, 3196, 3235 →
   point W1–W5 at Cluster R, Plan E2 at `920032c7`/`80c5d1d4`, META at `50bfc8a8`.
 - `interpreter_unfixable.md` U10/E12 → mark the DiagnosticableTreeMixin proxy

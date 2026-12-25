@@ -5,7 +5,7 @@
 // through `scrollController`. The script creates one, reads the members it
 // inherits from ScrollController before it is attached, and hands it to a
 // scrollable TabBar of twelve tabs.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('=== TabBarScrollController ===');

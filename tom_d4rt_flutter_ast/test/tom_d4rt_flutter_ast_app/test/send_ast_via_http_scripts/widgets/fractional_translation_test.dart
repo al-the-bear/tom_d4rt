@@ -3,7 +3,7 @@
 // STATELESS ONLY. Top-level ValueNotifiers drive interactivity without any
 // StatefulWidget in this file.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ═══════════════════════════════════════════════════════════════════════════
 // Top-level state. Read by the stateless widget tree below.

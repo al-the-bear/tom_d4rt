@@ -40,7 +40,7 @@ runner.executionHooks = D4rtExecutionHooks(onError: (c, e, s) => log(e));
 
 `executeBundle`, `executeBundleAs`, `executeBundleAsAsync`, `execute`,
 `executeAsync`, `executeAsAsync`, `executeFromJson` and `executeFromJsonFile`
-take `hooks:`. An execution without hooks runs exactly as before: no context, no
+take `hooks:`. An execution without hooks runs unchanged: no context, no
 extra Zone, callbacks in the caller's Zone.
 
 ## The lifecycle
@@ -223,7 +223,7 @@ does not kill code (see below).
 What "drained" waits for, and what `revoke()` does with scheduled work:
 
 | Preset | Counts |
-| ------ | ------ |
+| --- | --- |
 | `D4rtTracking.entriesOnly` (default) | accepted entries until they (and their Futures) finish |
 | `D4rtTracking.entriesAndTimers` | and one-shot and periodic `Timer`s the run scheduled |
 | `D4rtTracking.everything` | and microtasks |
@@ -322,7 +322,7 @@ The execution Zone is forked from the caller's Zone with `zoneSpecification`
 tracking and output Zones and the script Zone sit inside it. An accepted
 native entry runs in a child Zone of the run, so **a callback fired from
 another Zone runs in the run's Zone** (`Zone.current[key]` answers the run's
-`zoneValues`). A run without hooks behaves as before: callbacks run in the
+`zoneValues`). A run without hooks has no run Zone: callbacks run in the
 caller's Zone.
 
 ## Several executions

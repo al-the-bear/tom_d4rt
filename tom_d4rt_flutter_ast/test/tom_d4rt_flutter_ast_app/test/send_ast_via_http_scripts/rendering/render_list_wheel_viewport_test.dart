@@ -3,8 +3,8 @@
 // Tests cylindrical wheel-style scrollable lists with various configurations
 // Covers diameterRatio, offAxisFraction, magnifier, squeeze, perspective, etc.
 
-import 'package:flutter/material.dart';
-import 'package:flutter/cupertino.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 
 dynamic build(BuildContext context) {
   print('[ListWheelViewport] Starting deep demo build');

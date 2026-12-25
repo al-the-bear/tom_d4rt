@@ -2,7 +2,7 @@
 // D4rt deep demo: SmartDashesType — the enum that controls automatic
 // dash replacement behavior in text fields, converting hyphens to
 // en-dashes and em-dashes as the user types.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   // ─── Plum / Orchid palette ───

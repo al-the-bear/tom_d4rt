@@ -8,10 +8,11 @@ class SetCore {
   static BridgedClass get definition => BridgedClass(
     nativeType: Set,
     name: 'Set',
-    // SCE233 KEEP. Partly reached (scc24 SCD197 pins the fraction):
-    // `LinkedHashSet` and the other set bridges shadow nearly everything
-    // because they happen to declare it, not because they must. A set whose
-    // bridge declares less falls through to here.
+    // Kept although only partly reached (the fraction is pinned by
+    // `test/scc24_native_name_coverage_test.dart`): `LinkedHashSet` and the
+    // other set bridges shadow nearly everything because they happen to declare
+    // it, not because they must. A set whose bridge declares less falls through
+    // to here.
     typeParameterCount: 1,
     nativeNames: [
       'UnmodifiableSetView',
@@ -196,8 +197,7 @@ class SetCore {
       },
       'whereType': (visitor, target, positionalArgs, namedArgs, typeArgs) {
         // Mirrors the Iterable / List bridges so that `mySet.whereType<...>()`
-        // keeps the elements the per-call type argument accepts, as `is` does
-        // (ghissues22).
+        // keeps the elements the per-call type argument accepts, as `is` does.
         return visitor.whereTypeFilter(target as Set, typeArgs);
       },
       'expand': (visitor, target, positionalArgs, namedArgs, _) {

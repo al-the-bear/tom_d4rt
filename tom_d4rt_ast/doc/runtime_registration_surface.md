@@ -20,16 +20,16 @@ process-global. They are populated once at bridge-finalize time and then read
 during interpretation.
 
 | Sink | Purpose | Mechanism |
-|------|---------|-----------|
+| --- | --- | --- |
 | `registerInterpretedForNative` | native→interpreted back-map so a native instance can recover the script object that wraps it | — |
-| `registerInterfaceProxy` | create a native proxy for an interpreted class that implements/extends a bridged interface | RC-1 |
-| `registerTypeCoercion` | convert between equivalent types from different packages (e.g. VM↔web skew); a value of the source type also passes a type check of the target (`D4.hasTypeCoercion`) | RC-3 |
+| `registerInterfaceProxy` | create a native proxy for an interpreted class that implements/extends a bridged interface | interface proxy |
+| `registerTypeCoercion` | convert between equivalent types from different packages (e.g. VM↔web skew); a value of the source type also passes a type check of the target (`D4.hasTypeCoercion`) | type coercion |
 | `registerGenericTypeWrapper` | re-create a generic widget/value with a script-supplied element (the "re-creator" pattern) | — |
-| `registerGenericConstructor` | supply type arguments to a bridged constructor the adapter would otherwise erase | RC-2 |
-| `registerSupplementaryMethod` | add a method missing from the generated bridge (e.g. `@protected` members) | RC-5 |
+| `registerGenericConstructor` | supply type arguments to a bridged constructor the adapter would otherwise erase | generic constructor |
+| `registerSupplementaryMethod` | add a method missing from the generated bridge (e.g. `@protected` members) | supplementary method |
 | `registerBridgedMethodInterceptor` | intercept an instance method call to re-dispatch with the script's type argument | — |
 | `registerBridgedStaticMethodInterceptor` | same for a static method | — |
-| `registerEnumStaticGetter` | expose a non-constant enum static member | RC-8 |
+| `registerEnumStaticGetter` | expose a non-constant enum static member | enum static getter |
 
 ## 2. `BridgedClass` supertype mechanism
 
@@ -55,7 +55,8 @@ proxy, and a proxy created at a crossing is kept the same way. A `super.m()` /
 `super.x` on a proxy implementing `D4ReceiverProxy` runs inside
 `d4rtSuperCall(member, call)`, so the proxy answers the native member instead of
 forwarding back to the script's override. With no native object at all, such
-a member is an error (RC-9 throws `InterpretedInstance.noReceiverError`), except
+a member is an error (the State-proxy field fallback of § 4 throws
+`InterpretedInstance.noReceiverError`), except
 a `super.m()` on a script State whose State proxy runs it (`nativeStateProxy`),
 which stays a no-op. Generated proxies are marked and implement `D4ReceiverProxy` unless the
 generator's `receiverProxies` / `receiverProxyExclude` say otherwise.
@@ -67,12 +68,12 @@ runtime value into a native `T`. Its order is fixed:
 
 1. generic-wrapper (`registerGenericTypeWrapper`)
 2. interface-proxy (`registerInterfaceProxy` → `tryCreateInterfaceProxy*`)
-3. RC-3 coercion (`registerTypeCoercion`)
+3. type coercion (`registerTypeCoercion`)
 4. **throw** — no silent fallback to `null`
 
-## 4. RC-9: State-proxy field fallbacks (no registration)
+## 4. State-proxy field fallbacks (no registration)
 
-There is **no** `registerPropertyInterceptor` API — it was removed. Property
+There is **no** `registerPropertyInterceptor` API. Property
 access on interpreted `State` subclasses is resolved entirely inside
 `runtime_types.dart` (`Instance.get`) through instance fields and a duck-typed
 proxy getter:
@@ -80,14 +81,15 @@ proxy getter:
 - `interpretedStatefulWidget` field — when set, the `widget` getter returns it
   directly, short-circuiting the bridged getter (prevents `setState` looping
   through Flutter).
-- `nativeProxy.interpretedWidget` (duck-typed, RC-6b) — for `widget` access
+- `nativeProxy.interpretedWidget` (duck-typed) — for `widget` access
   with `bridgedSuperObject == null`, the interpreter duck-types this getter and
   returns the `InterpretedInstance` it yields.
 - `nativeStateProxy` field — read-only getter fallback (`context`, `mounted`)
   and the GEN-112 method-routing target so `setState`/`initState` fire on the
   real Flutter element.
 
-See `tom_d4rt/doc/advanced_bridging_user_guide.md` §"RC-9" for the worked
+See `tom_d4rt/doc/advanced_bridging_user_guide.md` §"State-proxy field
+fallbacks" for the worked
 example.
 
 ## 5. Process-global package pool + warm parent (`providePackage`)
@@ -96,13 +98,12 @@ A second process-global surface, distinct from the `D4.register*` sinks
 above: the **bridge-definition pool** that makes a package's registration
 cost a once-per-process expense. It lives on `D4rtRunner`
 (`lib/src/runtime/d4rt_runner.dart`) and is mirrored on `D4rt` in
-`tom_d4rt_exec` and `tom_d4rt`. Background, root-cause analysis, and the
-measured payoff are in the quest doc
-`_ai/quests/d4rt/interpreter_import_optimization.md` (+ its plan /
-decisions companions); this is the catalogue entry.
+`tom_d4rt_exec` and `tom_d4rt`. Building a package's bridge definitions once
+per process, instead of once per instance, is what makes later instances cheap
+to create; this is the catalogue entry.
 
 | Surface | Scope | Purpose |
-|---------|-------|---------|
+| --- | --- | --- |
 | `static Map<String, _PackageBridgeBundle> _packagePool` | process-global | the immutable per-package registration payload (bridged classes/enums/extensions, library functions/vars/getters/setters, aliases, typedefs, re-exports, type→thunk map, queued extension callbacks), built once per package per process |
 | `static Map<String, Environment> _warmParentCache` | process-global | the imports-resolved warm parent `Environment` (stdlib + pooled bundles for an allowed-set), keyed by the sorted allowed-set signature; reused across instances **and** across `execute*`/`executeBundle*` calls |
 | `Set<String> _allowedPackages` | per-instance | security whitelist — an instance only ever sees packages it has provided; the warm parent it gets contains only those packages |
@@ -154,8 +155,7 @@ allowed — preserving the pre-pool "everything is exposed" behaviour.
 > bridge *rebuild*, but the per-execute import *directive* resolution
 > still reassembles a package's per-import module environment each
 > `executeBundle` (fresh `AstModuleLoader` per call). Follow-up: hoist the
-> per-URI bridged-module environments to runner scope — see
-> `_ai/quests/d4rt/deferred.d4rt.md`.
+> per-URI bridged-module environments to runner scope.
 
 ## 6. Web-divergence map (where the twins legitimately differ)
 
@@ -164,7 +164,7 @@ downstream manual registration files
 (`tom_d4rt_flutter{,_ast}/lib/src/d4rt_runtime_registrations.dart`):
 
 | Divergence | Status |
-|------------|--------|
+| --- | --- |
 | `_InterpretedKeepAliveState` (`AutomaticKeepAliveClientMixin`) + its walk/dispatch — **non-AST only** | **accidental drift** — the web twin is missing keep-alive State support; tracked to converge via the generator's `mixinVariants:` State family |
 | `RouterDelegate<Object>` (non-AST) vs `RouterDelegate<dynamic>` (AST) | **suspected drift** — one is wrong; the two must be reconciled |
 | narrow `src/runtime/...` imports (AST) vs single `package:tom_d4rt/d4rt.dart` barrel (non-AST) | **legitimate** — the AST barrel does not re-export the same internal symbols |

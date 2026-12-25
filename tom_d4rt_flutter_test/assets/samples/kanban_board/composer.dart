@@ -4,7 +4,7 @@
 // is intentionally minimal — a text field + a primary button that
 // commits the new card and clears the field. Empty submissions are
 // silently ignored.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class Composer extends StatefulWidget {
   /// Title of the column this composer belongs to. Used purely for

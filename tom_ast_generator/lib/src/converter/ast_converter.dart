@@ -1181,7 +1181,7 @@ class AstConverter {
       condition: _as<SExpression>(node.expression),
       thenElement: _as<SCollectionElement>(node.thenElement),
       elseElement: _as<SCollectionElement>(node.elseElement),
-      // ghissues85 (GitHub #27): `[if (x case final c) c]`.
+      // GitHub #27: `[if (x case final c) c]`.
       caseClause: _as<SCaseClause>(node.caseClause),
     );
   }
@@ -1669,7 +1669,7 @@ class AstConverter {
     return SAnnotation(
       offset: node.offset,
       length: node.length,
-      // ghissues78 (GitHub #22): `@m.useResult` has a prefixed name.
+      // GitHub #22: `@m.useResult` has a prefixed name.
       name: convert(node.name) as SIdentifier?,
       typeArguments: convert(node.typeArguments) as STypeArgumentList?,
       constructorName: node.constructorName != null

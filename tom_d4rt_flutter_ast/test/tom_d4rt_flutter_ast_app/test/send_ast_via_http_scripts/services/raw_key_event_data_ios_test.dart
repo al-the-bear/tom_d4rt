@@ -15,7 +15,7 @@
 // or physical keys via LogicalKeyboardKey / PhysicalKeyboardKey. This dossier
 // is intentionally retrospective: it draws the legacy shape so the reader
 // understands what a migration is moving away from.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ---------------------------------------------------------------------------
 // iOS modifier flag constants — values mirror the kModifierFlag* constants

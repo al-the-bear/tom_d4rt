@@ -1,6 +1,12 @@
 // D4rt test script: CupertinoButton anatomy & uses — an iOS press field guide.
 // Deep visual demonstration of CupertinoButton, CupertinoButton.filled and
 // CupertinoButton.tinted across the parameters exposed by the Flutter SDK.
+// ALIAS TEST: imports the deprecated `package:flutter/cupertino.dart` and
+// `package:flutter/material.dart` on purpose. The rest of the corpus imports
+// `package:cupertino_ui/cupertino_ui.dart` / `package:material_ui/material_ui.dart`;
+// this script checks that both old URIs still load the standalone bridges.
+// Keep the old form. The other alias tests: animation/curve_test.dart,
+// cupertino/magnifier_test.dart.
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 

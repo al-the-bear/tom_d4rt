@@ -26,12 +26,21 @@
 /// **deliberately excluded** — it has no non-AST counterpart and must not be
 /// synced.
 ///
+/// **The runtime registrations too.** `lib/src/d4rt_runtime_registrations.dart`
+/// (~200 KB of hand-written interface proxies) is written once, here, and
+/// tom_d4rt_flutter's copy is derived from it by [syncRegistrationsAstToSource]:
+/// the AST twin's `package:tom_d4rt_ast/...` imports (it reaches into `src/`
+/// because `package:tom_d4rt_ast/runtime.dart` does not export what the
+/// proxies need) become the one `package:tom_d4rt/d4rt.dart` import, under a
+/// banner naming this tool. Nothing else in the file changes, comments
+/// included.
+///
 /// Run from the `tom_d4rt_flutter_ast` project root:
 ///   dart run tool/sync_shared_user_bridges.dart          # write the non-AST copies
 ///   dart run tool/sync_shared_user_bridges.dart --check   # verify in sync (CI)
 ///
-/// `--check` exits non-zero if any non-AST copy has drifted from what the AST
-/// source would produce.
+/// `--check` exits non-zero if any non-AST copy (the user bridges and the
+/// runtime registrations) has drifted from what the AST source would produce.
 ///
 /// **WHAT RUNS IT (SCD108).** Two things, and they are deliberately different
 /// in kind:
@@ -149,6 +158,65 @@ const _nonAstImportPrefix = 'package:tom_d4rt/';
 String syncAstSourceToNonAst(String astSource) =>
     astSource.replaceAll(_astImportPrefix, _nonAstImportPrefix);
 
+/// The runtime registrations, relative to each twin's package root.
+const registrationsRelPath = 'lib/src/d4rt_runtime_registrations.dart';
+
+/// The one interpreter import of the source-direct twin's registrations.
+const _sourceInterpreterImport = "import 'package:tom_d4rt/d4rt.dart';";
+
+/// The banner written above [_sourceInterpreterImport] in the derived file.
+const registrationsDerivedBanner =
+    '// DERIVED from tom_d4rt_flutter_ast/$registrationsRelPath by\n'
+    '// tom_d4rt_flutter_ast/tool/sync_shared_user_bridges.dart. Edit the AST\n'
+    '// twin and run the tool; an edit here is refused by its --check.';
+
+/// Derive tom_d4rt_flutter's `d4rt_runtime_registrations.dart` from the AST
+/// twin's [astSource].
+///
+/// The AST twin's `package:tom_d4rt_ast/` import directives (a wrapped `show`
+/// clause runs to its `;`) must stand together; the block is replaced by
+/// [registrationsDerivedBanner] and [_sourceInterpreterImport]. Every other
+/// line is kept as it is. Throws a [StateError] when there is no such block,
+/// when it is split, or when `package:tom_d4rt_ast/` occurs anywhere else —
+/// the derived file would not compile against `package:tom_d4rt`, and saying
+/// so is better than writing it.
+String syncRegistrationsAstToSource(String astSource) {
+  final lines = astSource.split('\n');
+  bool isAstImport(String line) =>
+      line.startsWith("import '$_astImportPrefix");
+  final first = lines.indexWhere(isAstImport);
+  if (first < 0) {
+    throw StateError(
+      'no `import \'$_astImportPrefix...\'` directive in the AST '
+      'registrations: nothing to rewrite',
+    );
+  }
+  var end = first;
+  while (end < lines.length && isAstImport(lines[end])) {
+    // A directive runs to the line that ends it with `;`.
+    while (!lines[end].trimRight().endsWith(';')) {
+      end++;
+      if (end >= lines.length) {
+        throw StateError('an AST import directive is not terminated');
+      }
+    }
+    end++;
+  }
+  final derived = [
+    ...lines.sublist(0, first),
+    registrationsDerivedBanner,
+    _sourceInterpreterImport,
+    ...lines.sublist(end),
+  ].join('\n');
+  if (derived.contains(_astImportPrefix)) {
+    throw StateError(
+      '`$_astImportPrefix` occurs outside the one block of AST import '
+      'directives; tom_d4rt_flutter cannot resolve it',
+    );
+  }
+  return derived;
+}
+
 /// Relative path (under each twin's `lib/`) where the shared bridges live.
 const _userBridgesRelDir = 'lib/src/d4rt_user_bridges';
 
@@ -162,18 +230,48 @@ const _userBridgesRelDir = 'lib/src/d4rt_user_bridges';
   return (astDir: astDir, nonAstDir: nonAstDir);
 }
 
+/// One derived file: where the AST source is, where the copy goes, and how it
+/// is derived.
+typedef DerivedFile = ({
+  String name,
+  File astFile,
+  File nonAstFile,
+  String Function(String astSource) derive,
+});
+
+/// Every file of tom_d4rt_flutter derived from the AST twin: the shared user
+/// bridges, then the runtime registrations.
+List<DerivedFile> derivedFiles(String astProjectRoot) {
+  final dirs = _resolveDirs(astProjectRoot);
+  final repoRoot = Directory(astProjectRoot).parent.path;
+  return [
+    for (final name in sharedUserBridgeBasenames(astProjectRoot))
+      (
+        name: name,
+        astFile: File('${dirs.astDir.path}/$name'),
+        nonAstFile: File('${dirs.nonAstDir.path}/$name'),
+        derive: syncAstSourceToNonAst,
+      ),
+    (
+      name: registrationsRelPath.split('/').last,
+      astFile: File('$astProjectRoot/$registrationsRelPath'),
+      nonAstFile: File('$repoRoot/tom_d4rt_flutter/$registrationsRelPath'),
+      derive: syncRegistrationsAstToSource,
+    ),
+  ];
+}
+
 /// Compare each non-AST copy against what the AST source would produce.
 ///
 /// Returns the basenames that have drifted (empty list ⇒ fully in sync).
 List<String> checkInSync(String astProjectRoot) {
-  final dirs = _resolveDirs(astProjectRoot);
   final drifted = <String>[];
-  for (final name in sharedUserBridgeBasenames(astProjectRoot)) {
-    final astFile = File('${dirs.astDir.path}/$name');
-    final nonAstFile = File('${dirs.nonAstDir.path}/$name');
-    final expected = syncAstSourceToNonAst(astFile.readAsStringSync());
-    final actual = nonAstFile.existsSync() ? nonAstFile.readAsStringSync() : '';
-    if (expected != actual) drifted.add(name);
+  for (final file in derivedFiles(astProjectRoot)) {
+    final expected = file.derive(file.astFile.readAsStringSync());
+    final actual = file.nonAstFile.existsSync()
+        ? file.nonAstFile.readAsStringSync()
+        : '';
+    if (expected != actual) drifted.add(file.name);
   }
   return drifted;
 }
@@ -224,12 +322,12 @@ void main(List<String> args) {
     final drifted = checkInSync(astProjectRoot);
     if (drifted.isEmpty) {
       print(
-        'In sync: all ${shared.length} shared user bridges match the AST '
-        'source-of-truth.',
+        'In sync: all ${shared.length} shared user bridges and the runtime '
+        'registrations match the AST source-of-truth.',
       );
     } else {
       stderr.writeln(
-        'DRIFT: ${drifted.length} non-AST user bridge(s) differ '
+        'DRIFT: ${drifted.length} derived file(s) of tom_d4rt_flutter differ '
         'from the AST source-of-truth:',
       );
       for (final name in drifted) {
@@ -244,17 +342,16 @@ void main(List<String> args) {
     return;
   }
 
-  for (final name in shared) {
-    final astFile = File('${dirs.astDir.path}/$name');
-    final nonAstFile = File('${dirs.nonAstDir.path}/$name');
-    final generated = syncAstSourceToNonAst(astFile.readAsStringSync());
+  for (final file in derivedFiles(astProjectRoot)) {
+    final generated = file.derive(file.astFile.readAsStringSync());
     final unchanged =
-        nonAstFile.existsSync() && nonAstFile.readAsStringSync() == generated;
-    nonAstFile.writeAsStringSync(generated);
-    print('${unchanged ? '  (unchanged) ' : '  wrote       '}$name');
+        file.nonAstFile.existsSync() &&
+        file.nonAstFile.readAsStringSync() == generated;
+    file.nonAstFile.writeAsStringSync(generated);
+    print('${unchanged ? '  (unchanged) ' : '  wrote       '}${file.name}');
   }
   print(
-    'Synced ${shared.length} shared user bridges from the AST '
-    'source-of-truth into tom_d4rt_flutter.',
+    'Synced ${shared.length} shared user bridges and the runtime '
+    'registrations from the AST source-of-truth into tom_d4rt_flutter.',
   );
 }

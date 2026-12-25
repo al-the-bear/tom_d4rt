@@ -1,14 +1,12 @@
 import 'dart:async';
 import 'package:tom_d4rt/d4rt.dart';
 
-/// Cooperative yield used after every interpreted Timer-bridged
-/// callback. See `_ai/quests/d4rt/interpreter_yielding.md` §§5-6.
+/// Cooperative yield used after every interpreted Timer-bridged callback, so
+/// the embedder can pump native input between firings.
 ///
-/// `Duration.zero` schedules the await as a tail-of-queue task; on
-/// Linux GTK that's apparently NOT enough to let the embedder pump
-/// native input between firings (phase 1 in commit `7011045a`
-/// shipped exactly that and didn't help). Three changes versus
-/// phase 1:
+/// `Duration.zero` schedules the await as a tail-of-queue task; on Linux GTK
+/// that is NOT enough to let the embedder pump native input between firings. So
+/// the yield uses:
 ///   1. Non-zero delay (`Duration(milliseconds: 1)`) — gives the
 ///      embedder a real timeslice, not just a queue-tail slot.
 ///   2. Multiple awaits chained back-to-back — each one is a
@@ -27,7 +25,7 @@ Future<void> _yieldEventLoop() async {
   await Future<void>.delayed(Duration.zero);
 }
 
-/// SCD73 — a timer body is the one interpreted callback whose future *nobody
+/// A timer body is the one interpreted callback whose future *nobody
 /// can await*, so this is where the interpreter's wrapper has to come off.
 ///
 /// The zone d4rt forks sheds the wrapper for every escape that leaves through a

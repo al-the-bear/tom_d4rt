@@ -1,12 +1,13 @@
-# Test Priority: material
+# Test Priority: material_ui
 
 The hand-maintained tiers of the bridged classes, the input of `tool/testplan_report.dart`. Every row names a class the bridges register (the guard `test/testplan_fresh_test.dart` checks it); a bridged class no priority file names is Hardly Relevant. The counts and coverage are measured in the generated `testplan_*.md` files.
 
 ## Essential
+
 Core Material Design widgets used in virtually every Flutter app.
 
 | Class | Description |
-|-------|-------------|
+| --- | --- |
 | MaterialApp | Material application |
 | Scaffold | App structure |
 | AppBar | Top app bar |
@@ -66,10 +67,11 @@ Core Material Design widgets used in virtually every Flutter app.
 | SearchAnchor | Search anchor |
 
 ## Important
+
 Commonly used Material widgets and components.
 
 | Class | Description |
-|-------|-------------|
+| --- | --- |
 | ButtonTheme | Button theming |
 | ButtonThemeData | Button theme data |
 | ElevatedButtonTheme | Elevated theme |
@@ -179,10 +181,11 @@ Commonly used Material widgets and components.
 | TabController | Tab control |
 
 ## Secondary
+
 Specialized Material widgets and theme classes.
 
 | Class | Description |
-|-------|-------------|
+| --- | --- |
 | MaterialLocalizations | Localization |
 | DefaultMaterialLocalizations | Default locale |
 | ScaffoldState | Scaffold state |
@@ -289,8 +292,9 @@ Specialized Material widgets and theme classes.
 | VisualDensity | Visual density |
 
 ## Hardly Relevant
+
 Internal/theme data classes rarely used directly.
 
 | Class | Description |
-|-------|-------------|
+| --- | --- |
 | AnimatedTheme | Theme |

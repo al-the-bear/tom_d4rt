@@ -14,11 +14,11 @@
 // The same in tom_d4rt_flutter_ast
 // (test/ghfeatures2_sub_package_barrel_test.dart).
 
-import 'package:flutter/cupertino.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:tom_d4rt_flutter/tom_d4rt_flutter.dart';
 
-Object? _run(String imports) => SourceFlutterD4rt().execute<Object?>(
+Object? _run(String imports) => FlutterD4rt().execute<Object?>(
   '$imports\nObject main() => CupertinoPageTransitionsBuilder();',
 );
 

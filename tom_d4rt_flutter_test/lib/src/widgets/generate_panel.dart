@@ -13,7 +13,7 @@ library;
 
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../generator/generator_notifier.dart';
 import '../generator/prefs_store.dart';

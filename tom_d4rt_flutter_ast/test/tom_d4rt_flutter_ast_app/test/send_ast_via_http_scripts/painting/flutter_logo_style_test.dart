@@ -2,7 +2,7 @@
 // D4rt test script: Deep demo for FlutterLogoStyle enum from painting
 // Demonstrates all 3 logo display modes with live FlutterLogo widgets,
 // sizing behavior, background contrast, and practical usage patterns.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('FlutterLogoStyle Deep Demo executing');

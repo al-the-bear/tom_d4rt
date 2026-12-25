@@ -3,7 +3,7 @@
 // Demonstrates PrioritizedAction: a stateless Action that works with
 // PrioritizedIntents to implement fallback chains. It iterates the intent's
 // orderedIntents list and invokes the first one whose mapped action is enabled.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('PrioritizedAction Deep Demo executing');

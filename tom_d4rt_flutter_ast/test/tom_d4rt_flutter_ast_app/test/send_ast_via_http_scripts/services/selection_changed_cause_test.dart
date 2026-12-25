@@ -29,7 +29,7 @@
 // This file is a static visual catalogue: it does NOT animate, run timers,
 // or call any test()/expect(). It only builds widgets so that the d4rt
 // flutter AST pipeline can lift it, ship it over HTTP, and re-render it.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
 dynamic build(BuildContext context) {

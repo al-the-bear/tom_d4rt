@@ -1,6 +1,7 @@
+// ignore_for_file: avoid_print — the print() lines are the test trail.
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
 import 'engine.dart';
@@ -428,9 +429,9 @@ class _FocusBadge extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
       decoration: BoxDecoration(
-        border: Border.all(color: color.withOpacity(0.7)),
+        border: Border.all(color: color.withValues(alpha: 0.7)),
         borderRadius: BorderRadius.circular(6),
-        color: color.withOpacity(0.10),
+        color: color.withValues(alpha: 0.10),
       ),
       child: Row(
         children: [
@@ -467,9 +468,9 @@ class _ScoreChip extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
       decoration: BoxDecoration(
-        border: Border.all(color: color.withOpacity(0.6)),
+        border: Border.all(color: color.withValues(alpha: 0.6)),
         borderRadius: BorderRadius.circular(6),
-        color: color.withOpacity(0.08),
+        color: color.withValues(alpha: 0.08),
       ),
       child: Row(
         children: [
@@ -552,10 +553,10 @@ class _SteerButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Material(
-      color: color.withOpacity(0.12),
+      color: color.withValues(alpha: 0.12),
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(10),
-        side: BorderSide(color: color.withOpacity(0.7), width: 2),
+        side: BorderSide(color: color.withValues(alpha: 0.7), width: 2),
       ),
       child: InkWell(
         onTap: onTap,
@@ -666,7 +667,7 @@ class _StartOverlay extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      color: Colors.black.withOpacity(0.45),
+      color: Colors.black.withValues(alpha: 0.45),
       alignment: Alignment.center,
       child: Column(
         mainAxisSize: MainAxisSize.min,
@@ -687,7 +688,7 @@ class _StartOverlay extends StatelessWidget {
           Text(
             'Press any key to start',
             style: TextStyle(
-              color: Colors.white.withOpacity(0.92),
+              color: Colors.white.withValues(alpha: 0.92),
               fontSize: 16,
               letterSpacing: 2,
             ),
@@ -696,7 +697,7 @@ class _StartOverlay extends StatelessWidget {
           Text(
             'A / ←  turn left   ·   D / →  turn right',
             style: TextStyle(
-              color: Colors.white.withOpacity(0.62),
+              color: Colors.white.withValues(alpha: 0.62),
               fontSize: 13,
               letterSpacing: 1.2,
             ),
@@ -722,7 +723,7 @@ class _GameOverOverlay extends StatelessWidget {
     };
 
     return Container(
-      color: Colors.black.withOpacity(0.55),
+      color: Colors.black.withValues(alpha: 0.55),
       alignment: Alignment.center,
       child: Column(
         mainAxisSize: MainAxisSize.min,
@@ -735,7 +736,7 @@ class _GameOverOverlay extends StatelessWidget {
               fontWeight: FontWeight.bold,
               letterSpacing: 8,
               shadows: [
-                Shadow(color: color.withOpacity(0.7), blurRadius: 18),
+                Shadow(color: color.withValues(alpha: 0.7), blurRadius: 18),
               ],
             ),
           ),

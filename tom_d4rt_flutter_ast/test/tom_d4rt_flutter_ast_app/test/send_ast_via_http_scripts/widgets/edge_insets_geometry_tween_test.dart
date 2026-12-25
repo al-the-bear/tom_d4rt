@@ -5,7 +5,7 @@
 // EdgeInsetsGeometry, lerp snapshots at different t-values, animated
 // padding, mixed-type interpolation, comparison with EdgeInsetsTween,
 // real-world usage patterns and tips.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('EdgeInsetsGeometryTween Deep Demo executing');

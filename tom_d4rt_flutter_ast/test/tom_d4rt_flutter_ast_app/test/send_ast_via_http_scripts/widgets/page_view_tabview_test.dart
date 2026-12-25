@@ -6,7 +6,7 @@
 // page/tab combinations, indicator styles, snapping behavior and edge
 // cases all live in bounded snapshots so the bridged interpreter has
 // end-to-end coverage of the Flutter page/tab surface area.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ============================================================================
 // ATLAS DATA - sample content rendered inside the various pages and tabs

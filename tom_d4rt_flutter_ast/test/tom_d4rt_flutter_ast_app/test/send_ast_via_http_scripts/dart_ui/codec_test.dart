@@ -3,7 +3,7 @@
 // Codec represents an encoded image with frame access (no public constructor).
 // TargetImageSize specifies desired decode dimensions.
 import 'dart:ui' as ui;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('=== Codec & TargetImageSize Deep Demo ===');

@@ -2,7 +2,7 @@
 // D4rt test script: Tests MaterialColor, MaterialAccentColor from material
 // Deep Demo: Visual demonstration of the Material color system, swatches,
 // custom MaterialColor construction, accent colors, and themed UI fragments.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('MaterialColor Deep Demo executing');

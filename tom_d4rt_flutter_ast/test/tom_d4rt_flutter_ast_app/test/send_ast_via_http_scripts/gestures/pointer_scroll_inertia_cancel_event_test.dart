@@ -25,7 +25,7 @@
 // into this *single* event class, with an amber/orange palette throughout.
 
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // =============================================================================
 // Top-level value classes used to drive the visual structure. These are file

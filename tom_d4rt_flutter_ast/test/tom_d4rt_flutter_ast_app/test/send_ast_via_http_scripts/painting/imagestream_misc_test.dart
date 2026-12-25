@@ -20,7 +20,7 @@
 // MaterialApp → Scaffold → SafeArea → SingleChildScrollView → Column harness,
 // suitable for the d4rt flutter_ast HTTP test corpus.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ---------------------------------------------------------------------------
 // Theme constants used by the demo. Centralised for analyzer cleanliness and

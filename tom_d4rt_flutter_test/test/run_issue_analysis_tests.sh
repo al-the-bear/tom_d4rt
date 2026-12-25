@@ -6,7 +6,7 @@
 # Sibling of tom_d4rt_flutter_ast/test/run_issue_analysis_tests.sh — same output
 # contract and the same idle watchdog, but this project does NOT carry the
 # 13-file flutter-material corpus. It holds the two in-process sample/asset
-# tests, which run via SourceFlutterD4rt.buildMultiFile inside WidgetTester
+# tests, which run via FlutterD4rt.buildMultiFile inside WidgetTester
 # (no shared long-lived HTTP companion app). They are still run FILE BY FILE,
 # strictly SERIAL, and you must NEVER run this script for two projects at once
 # (host-overload contention corrupts results — see the AST README.md).

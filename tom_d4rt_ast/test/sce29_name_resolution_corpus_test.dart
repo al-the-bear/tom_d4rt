@@ -103,6 +103,14 @@ const Map<String, String> _deferred = {
   // the post-publish full corpus recorded under `Verification runs` at that
   // pair (setbrace1, nullbrext1, 2026-12-12). An empty map is the normal
   // state; each entry is a debt with its reason, deleted when the run is made.
+  '1.297.0':
+      '04a_flutterm3: the deprecated Material / Cupertino URIs load the '
+      'standalone libraries; certified by the post-publish corpus run of '
+      '04a_flutterm9, after 04a_flutterm4 publishes',
+  '0.278.0':
+      '04a_flutterm3: the deprecated Material / Cupertino URIs load the '
+      'standalone libraries; certified by the post-publish corpus run of '
+      '04a_flutterm9, after 04a_flutterm4 publishes',
 };
 
 List<int> _key(String v) => v.split('.').map(int.parse).toList();

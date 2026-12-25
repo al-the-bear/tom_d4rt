@@ -29,7 +29,7 @@
 // still documents the (former) framework surface.
 // ---------------------------------------------------------------------------
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
 // Local stand-ins for the deprecated `KeyboardSide` and `ModifierKey`

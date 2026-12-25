@@ -23,7 +23,7 @@
 // no FocusNode listener wiring and no setState. Every Focus widget below is
 // declarative — it shows the *shape* of the API in a static frame.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ---------- private value-holder types (const-constructible) ---------------
 

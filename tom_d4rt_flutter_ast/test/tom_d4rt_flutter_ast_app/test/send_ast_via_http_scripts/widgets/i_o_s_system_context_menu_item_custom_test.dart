@@ -2,7 +2,7 @@
 // IOSSystemContextMenuItemCustom – comprehensive deep demo
 // Sunset Orange / Peach palette – creating custom items in the iOS system
 // context menu alongside the standard Cut/Copy/Paste entries.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   // ─── palette ───────────────────────────────────────────────────────────

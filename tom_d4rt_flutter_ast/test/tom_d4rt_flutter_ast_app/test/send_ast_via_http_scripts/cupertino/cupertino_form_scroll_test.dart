@@ -14,8 +14,8 @@
 // `controller: null` and `validator: null`), no for-in over
 // BridgedInstance, all onTap callbacks empty `() {}`. Must pass
 // `dart analyze` with zero issues.
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart' show Icons;
+import 'package:cupertino_ui/cupertino_ui.dart';
+import 'package:material_ui/material_ui.dart' show Icons;
 
 dynamic build(BuildContext context) {
   return CupertinoApp(

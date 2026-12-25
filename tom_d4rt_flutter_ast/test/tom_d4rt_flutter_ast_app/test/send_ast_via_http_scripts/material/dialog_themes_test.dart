@@ -8,7 +8,7 @@
 // scrim. There is no main(); the script entry point is the top-level
 // `build(BuildContext)` function which returns the entire visual document.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ============================================================================
 // PALETTE TOKENS (slate / parchment / copper)

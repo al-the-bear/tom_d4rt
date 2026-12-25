@@ -64,7 +64,7 @@ class UnmodifiableMapViewCollection {
   );
 }
 
-/// Bridge for `dart:collection`'s [MapView] (ghissues71).
+/// Bridge for `dart:collection`'s [MapView].
 ///
 /// A view of a map that forwards every member to it - path's
 /// `class PathMap<V> extends MapView<String?, V>` is why it is bridged: an
@@ -166,7 +166,7 @@ Map<String, BridgedMethodAdapter> _mapViewMethods(String name) => {
       throw RuntimeD4rtException("Invalid arguments for $name[]=");
     }
     _view(target, '[]=')[positionalArgs[0]] = positionalArgs[1];
-    // As the `Map` adapter: the operator returns nothing (SCC51).
+    // As the `Map` adapter: the operator returns nothing.
     return null;
   },
   'addAll': (visitor, target, positionalArgs, namedArgs, _) {

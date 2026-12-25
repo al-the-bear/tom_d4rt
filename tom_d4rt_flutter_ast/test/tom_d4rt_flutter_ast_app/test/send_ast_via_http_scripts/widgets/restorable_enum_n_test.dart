@@ -1,7 +1,7 @@
 // Deep visual test for RestorableEnumN
 // ignore_for_file: avoid_print, deprecated_member_use, sort_child_properties_last, prefer_const_constructors, sized_box_for_whitespace, unintended_html_in_doc_comment, unnecessary_brace_in_string_interps
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Deep visual exploration of RestorableEnumN
 /// A restorable property that holds a nullable enum value.

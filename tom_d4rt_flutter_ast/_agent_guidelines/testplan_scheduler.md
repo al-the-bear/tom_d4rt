@@ -9,8 +9,8 @@ Every name the bridges register for `scheduler` (9), with its tier and the corpu
 - **Not used by any script:** 1
 
 | # | Name | Kind | Tier | Status | Scripts |
-|---|------|------|------|--------|---------|
-| 1 | PerformanceModeRequestHandle | class | Secondary | ⬜ |  |
+| --- | --- | --- | --- | --- | --- |
+| 1 | PerformanceModeRequestHandle | class | Secondary | ⬜ | |
 | 2 | Priority | class | Secondary | ✅ | scheduler/priority_test.dart, scheduler/scheduler_misc_test.dart, scheduler/tickerfuture_test.dart |
 | 3 | SchedulerBinding | class | Important | ✅ | scheduler/scheduler_phase_test.dart, scheduler/tickerfuture_test.dart |
 | 4 | SchedulerPhase | enum | Hardly Relevant | ✅ | scheduler/class_test.dart, scheduler/scheduler_misc_test.dart, scheduler/scheduler_phase_test.dart, +1 |

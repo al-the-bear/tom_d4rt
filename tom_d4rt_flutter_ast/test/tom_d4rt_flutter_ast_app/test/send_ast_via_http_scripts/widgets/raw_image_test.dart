@@ -3,7 +3,7 @@
 // Demonstrates RawImage: the low-level image rendering widget that
 // paints dart:ui Image objects directly. Exposes all rendering controls:
 // fit, alignment, repeat, filter quality, color blending, scale, etc.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'dart:ui' as ui;
 
 dynamic build(BuildContext context) {

@@ -4,7 +4,7 @@
 // LimitedBox, UnconstrainedBox, AspectRatio, IntrinsicWidth/Height,
 // FractionallySizedBox, SizedOverflowBox, CustomMultiChildLayout, Flex/Row/Column,
 // and Stack — the public widget counterparts of the RenderBox layout protocol.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'dart:math' as math;
 
 // ---------------------------------------------------------------------------

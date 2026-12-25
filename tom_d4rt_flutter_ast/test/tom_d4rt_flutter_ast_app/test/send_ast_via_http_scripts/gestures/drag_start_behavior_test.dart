@@ -4,7 +4,7 @@
 // the slop threshold, pointer-trajectory diagrams, side-by-side timelines, common
 // recipes (Draggable, Scrollable, Slider) and pitfalls when picking a value.
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('DragStartBehavior Deep Demo executing');

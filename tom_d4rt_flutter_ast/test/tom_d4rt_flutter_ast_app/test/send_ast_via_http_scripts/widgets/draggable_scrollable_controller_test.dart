@@ -3,7 +3,7 @@
 // Demonstrates DraggableScrollableController, the programmatic controller
 // for DraggableScrollableSheet. Covers animating extent, reading size,
 // snap points, modal usage, and notification patterns.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('DraggableScrollableController Deep Demo executing');

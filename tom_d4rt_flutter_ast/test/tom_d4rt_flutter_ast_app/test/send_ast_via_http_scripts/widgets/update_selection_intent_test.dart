@@ -25,7 +25,7 @@
 //   }
 // Source: flutter/lib/src/widgets/text_editing_intents.dart (Flutter 3.x).
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ───────────────────────────────────────────────────────────────────────────
 // Laboratory palette

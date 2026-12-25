@@ -3,7 +3,7 @@
 // Lane(StatelessWidget) > ListView.builder. Mirrors the precise envelope
 // of `widgets/scroll_deceleration_rate_test.dart` after layout-cascade fix.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   return MaterialApp(

@@ -9,7 +9,7 @@
 // scenarios so the visible difference is purely from theme inheritance.
 // ----------------------------------------------------------------------------
 
-import 'package:flutter/cupertino.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 
 dynamic build(BuildContext context) {
   print('InheritedCupertinoTheme demo executing');

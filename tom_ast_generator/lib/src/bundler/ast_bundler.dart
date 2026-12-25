@@ -16,6 +16,7 @@ import 'package:tom_ast_generator/src/resolver/ast_resolver.dart';
 import 'package:tom_ast_generator/src/resolver/dart_sdk_locator.dart';
 import 'package:tom_ast_generator/src/version.versioner.dart';
 import '../bundle_feature_set.dart';
+import 'moved_library_uris.dart';
 
 // =============================================================================
 // Configuration
@@ -25,10 +26,9 @@ import '../bundle_feature_set.dart';
 ///
 /// A configuration `import 'a.dart' if (dart.library.io) 'b.dart';` is decided
 /// by the environment declarations of the platform that loads the library.
-/// The bundler resolves configurations when it builds the bundle (SCF16,
-/// decided for bundle time), so a bundle is specific to its target: one built
-/// for [vm] carries the `dart.library.io` branch, one built for [web] carries
-/// the default.
+/// The bundler resolves configurations when it builds the bundle, so a
+/// bundle is specific to its target: one built for [vm] carries the
+/// `dart.library.io` branch, one built for [web] carries the default.
 ///
 /// `dart.library.<name>` holds (as `'true'`) when [libraries] contains
 /// `<name>`; any other name is looked up in [declarations].
@@ -133,7 +133,7 @@ class AstBundlerConfig {
   /// The analyzer-free interpreter has no `toSource()`, so a diagnostic about
   /// a node can only QUOTE the script when the bundle carries its source; the
   /// node's offset and length index into it. Without it, a message names the
-  /// module and offset only (SCE236). Off by default: it costs bundle size,
+  /// module and offset only. Off by default: it costs bundle size,
   /// and a release bundle may not want to ship its own source.
   ///
   /// Default: `false`.
@@ -183,8 +183,8 @@ class AstBundlerConfig {
   /// arguments of generic calls, instance creations and collection literals.
   /// The bundle then carries them in [AstBundle.facts], under the
   /// optional `facts` key, which readers that do not know it ignore. A
-  /// runtime uses them where it would otherwise approximate (tom_d4rt_ast,
-  /// ghissues70); see `doc/resolved_bundles.md`.
+  /// runtime uses them where it would otherwise approximate (tom_d4rt_ast);
+  /// see `doc/resolved_bundles.md`.
   ///
   /// Only with [resolve]. Default `true`; no table is written when there is
   /// no fact.
@@ -271,6 +271,7 @@ class ImportResolution {
 /// |-------------|------------|
 /// | `dart:*` | Skip (stdlib, always available) |
 /// | Match in [bridgedLibraries] | Skip (native bridge handles it) |
+/// | A moved library's old URI whose new URI is in [bridgedLibraries] | Skip, with a deprecation warning |
 /// | `package:same_package/*` | Auto-include (parse from disk) |
 /// | Relative import within package | Auto-include (parse from disk) |
 /// | Match in [explicitSources] | Include provided source |
@@ -351,6 +352,15 @@ class AstBundler {
   /// configuration knows keeps the language version it has there.
   final Map<String, String> packageLanguageVersions;
 
+  /// Receives the bundler's warnings, one line each: an import of a
+  /// deprecated library URI accepted as the bridged library that replaced it
+  /// (Flutter 3.50's Material and Cupertino URIs). Printed by default.
+  final void Function(String message) onWarning;
+
+  /// The deprecated library URIs the current bundle imports, each warned
+  /// about once.
+  final Set<String> _warnedMovedLibraries = {};
+
   /// The [AstConverter] used for parsing. Injected for testability.
   final AstConverter _converter;
 
@@ -375,6 +385,7 @@ class AstBundler {
   ///   resolving check
   /// - [resolver] — the [AstResolver] for the resolving check (a new one by
   ///   default; pass one to share its SDK lookup)
+  /// - [onWarning] — receives the bundler's warnings (printed by default)
   AstBundler({
     this.bridgedLibraries = const {},
     this.explicitSources = const {},
@@ -384,6 +395,7 @@ class AstBundler {
     this.fileAccessValidator,
     this.declarationStubs = const {},
     this.packageLanguageVersions = const {},
+    this.onWarning = print,
     AstConverter? converter,
     AstResolver? resolver,
   }) : _converter = converter ?? AstConverter(),
@@ -467,6 +479,7 @@ class AstBundler {
     _collectedSources = config.includeSources ? {entryUri: source} : null;
     _checkedSources = config.resolve ? {entryUri: source} : null;
     _lastResolveReport = null;
+    _warnedMovedLibraries.clear();
   }
 
   /// The resolving check over the collected modules, in the project at
@@ -503,7 +516,7 @@ class AstBundler {
       modules: modules,
       sources: sources,
       facts: _lastResolveReport?.facts,
-      // SCF3 / SCE15: name the producer, so a bundle that misbehaves on a
+      // Name the producer, so a bundle that misbehaves on a
       // device can say which astgen built it. The versioner stamp is the value
       // `astgen --version` prints and that version_stamp_test holds equal to
       // pubspec.yaml, so a bundle cannot disagree with the tool's banner.
@@ -605,6 +618,16 @@ class AstBundler {
 
     // 2. Bridged libraries
     if (bridgedLibraries.contains(uriString)) {
+      return ImportResolution.skip(canonicalUri: uriString);
+    }
+
+    // 2b. A library Flutter 3.50 moved: its old URI is bridged through the
+    // library that replaced it, which the runtimes load for it.
+    final movedTo = movedLibraryUris[uriString];
+    if (movedTo != null && bridgedLibraries.contains(movedTo)) {
+      if (_warnedMovedLibraries.add(uriString)) {
+        onWarning(movedLibraryWarning(uriString, movedTo));
+      }
       return ImportResolution.skip(canonicalUri: uriString);
     }
 

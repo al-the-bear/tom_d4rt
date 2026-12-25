@@ -3,7 +3,7 @@
 // Demonstrates WidgetToRenderBoxAdapter, a widget that wraps a
 // pre-existing RenderBox so it can be inserted into the widget tree.
 // Bridges the render layer and widget layer for low-level rendering.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('WidgetToRenderBoxAdapter Deep Demo executing');

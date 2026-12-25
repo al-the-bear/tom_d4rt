@@ -3,7 +3,7 @@
 // DevTools widget inspector overlay. It provides quick debugging actions like
 // selecting widgets, toggling paint baselines, displaying repaint rainbows,
 // and enabling slow animations.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   // ─── Amber / Honey palette ───

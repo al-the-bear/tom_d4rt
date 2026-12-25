@@ -26,7 +26,7 @@
 // Note on the local shim
 // ----------------------
 // The deep demo cannot import dart:ui directly (the SendTestRunner sandbox
-// only re-exports types via package:flutter/material.dart). UniformVec2Slot
+// only re-exports types via package:material_ui/material_ui.dart). UniformVec2Slot
 // is also not part of the public Flutter surface that the AST bridge exposes
 // uniformly across versions, so we define a tiny local stand-in class that
 // mirrors the relevant fields (slot index, two float components, semantic
@@ -62,7 +62,7 @@
 //   * Returns one root widget tree from the top-level build() entry point.
 // =============================================================================
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // -----------------------------------------------------------------------------
 // Local shim for UniformVec2Slot.

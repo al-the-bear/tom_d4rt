@@ -4,7 +4,7 @@
 // Builds a RenderFlex with three fixed-size children, sets one child's flex
 // through its FlexParentData, and asks for the dry layout and intrinsics,
 // which need no attached render tree.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/rendering.dart';
 
 RenderBox _box(double w, double h) => RenderConstrainedBox(

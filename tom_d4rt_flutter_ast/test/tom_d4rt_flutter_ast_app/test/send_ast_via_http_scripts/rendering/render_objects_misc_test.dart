@@ -4,7 +4,7 @@
 // IntrinsicHeight, AspectRatio, UnconstrainedBox, OverflowBar,
 // and RichText with multiple TextSpan styles.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 Widget _buildHeader(String title) {
   print('[render_objects_misc] Building header: $title');

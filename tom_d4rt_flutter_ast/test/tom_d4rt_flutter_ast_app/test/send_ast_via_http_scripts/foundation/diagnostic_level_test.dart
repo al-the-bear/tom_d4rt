@@ -4,7 +4,7 @@
 // warning, hint, summary, error, off) that control diagnostic filtering and
 // determine which diagnostics appear in toString, toStringDeep, etc.
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('DiagnosticLevel deep demo executing');

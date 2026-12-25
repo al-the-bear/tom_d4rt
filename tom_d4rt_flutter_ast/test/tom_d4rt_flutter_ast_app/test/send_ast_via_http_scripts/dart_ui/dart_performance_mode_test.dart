@@ -2,7 +2,7 @@
 // D4rt test script: Deep Demo for DartPerformanceMode from dart:ui
 // DartPerformanceMode controls Dart VM runtime behavior for performance tuning
 import 'dart:ui' as ui;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('=== DartPerformanceMode Deep Demo ===');

@@ -34,7 +34,7 @@
 //   See `interpreter_unfixable.md` §U17 for the underlying framework
 //   detail and the historical context of this rewrite.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ----------------------------------------------------------------------------
 // Palette and decoration tokens.

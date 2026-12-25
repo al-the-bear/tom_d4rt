@@ -16,7 +16,7 @@
 // hero header, anatomy of the enum, four mocked device frames at the correct
 // rotation, a compass rose, a status-bar layout matrix, recipe cards for the
 // most common API calls, and a list of pitfalls (tablets, foldables, web, desktop).
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
 dynamic build(BuildContext context) {

@@ -26,7 +26,7 @@
 // human can scroll through the rendered output. Print statements between
 // sections give the test driver a stable trace.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/scheduler.dart';
 
 // ---------------------------------------------------------------------------

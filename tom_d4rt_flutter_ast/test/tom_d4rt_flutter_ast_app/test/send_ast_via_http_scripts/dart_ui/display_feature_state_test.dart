@@ -3,7 +3,7 @@
 // DisplayFeatureState describes the posture or state of a foldable device display feature
 // Used with DisplayFeature to describe how a hinge or fold is currently positioned
 import 'dart:ui' as ui;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('=== DisplayFeatureState Deep Demo ===');

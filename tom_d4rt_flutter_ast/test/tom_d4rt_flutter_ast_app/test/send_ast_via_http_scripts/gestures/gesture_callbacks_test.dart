@@ -6,7 +6,7 @@
 // callbacks. All callback bodies are no-ops -- the page is a static
 // illustration of the gesture lifecycle, suitable for analyzer-free D4rt.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ============================================================================
 // PALETTE CONSTANTS

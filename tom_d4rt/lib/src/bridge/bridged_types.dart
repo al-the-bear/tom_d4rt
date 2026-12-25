@@ -31,7 +31,7 @@ class BridgedClass implements RuntimeType {
   /// Memoised results of [transitiveSupertypeNames], dropped wholesale by
   /// [registerSupertypes].
   ///
-  /// SCC19: the closure is read on every `is` and every `catch` once
+  /// The closure is read on every `is` and every `catch` once
   /// [isSubtypeOf] consults it, and recomputing it allocates three collections
   /// per query — measured at 0.38us against 0.057us for the direct-supertype
   /// short circuit. Registration happens at startup and the closures are
@@ -211,10 +211,10 @@ class BridgedClass implements RuntimeType {
   Map<String, String> getterSignatures = {};
   Map<String, String> setterSignatures = {};
 
-  /// SCD137 — the positional arity of the FUNCTION TYPEDEF this bridge stands
+  /// The positional arity of the FUNCTION TYPEDEF this bridge stands
   /// for, when it stands for one. `null` on every other bridge, and on a
   /// typedef bridge generated before the generator carried the signature
-  /// through — in which case `FunctionRuntimeType.isSubtypeOf` keeps scd136's
+  /// through — in which case `FunctionRuntimeType.isSubtypeOf` keeps its
   /// arity-blind acceptance.
   ///
   /// A function typedef has no bridgeable class, so it is registered as
@@ -265,7 +265,7 @@ class BridgedClass implements RuntimeType {
     // Any concrete type is a subtype of a type parameter (T)
     if (other is TypeParameter) return true;
 
-    // SCD90 — every value inhabits a top type, so this has to be asked before
+    // Every value inhabits a top type, so this has to be asked before
     // anything else and for EVERY kind of target. It sits above the
     // `other is BridgedClass` block deliberately: the old code only reached a
     // name test inside that block, so a `dynamic` target spelled as a
@@ -280,7 +280,7 @@ class BridgedClass implements RuntimeType {
         return isSubtypeOfFunc!.call(other, value: value);
       }
       if (name == 'num') {
-        // DFUB7: `num` is a subtype of `num` (and, below, of `Object`), but NOT
+        // `num` is a subtype of `num` (and, below, of `Object`), but NOT
         // of its own subtypes `int`/`double`. The downward direction
         // (int/double <: num) is handled separately further down. Returning
         // true for int/double here made num a subtype of its subtypes.
@@ -293,7 +293,7 @@ class BridgedClass implements RuntimeType {
 
       if (nativeType == other.nativeType) return true;
 
-      // ghissues28: a registered coercion from this native type to the
+      // A registered coercion from this native type to the
       // other's declares this type a stand-in for it - the twins' dart:ui
       // `StrutStyle(...)` builds a painting StrutStyle and coerces it at
       // native boundaries, so a `ui.StrutStyle` check must accept it. Two
@@ -326,7 +326,7 @@ class BridgedClass implements RuntimeType {
       // This handles cases like StatelessWidget→Widget where BridgedClass
       // objects don't have parent references.
       //
-      // SCC19: consult the FULL closure. This used to check the direct
+      // Consult the FULL closure. This used to check the direct
       // supertypes and one further hop and then stop, so a chain three levels
       // deep answered false — while the member walk, reading the same registry
       // through [transitiveSupertypeNames], went all the way down. A bridge
@@ -421,7 +421,7 @@ class BridgedClass implements RuntimeType {
     return null;
   }
 
-  /// SCD198 — a bare class name is a VALUE in a script, and it has to hash like
+  /// A bare class name is a VALUE in a script, and it has to hash like
   /// the `Type` it denotes.
   ///
   /// `x.runtimeType == Foo` was already reconciled, in
@@ -434,9 +434,9 @@ class BridgedClass implements RuntimeType {
   /// values said true.
   ///
   /// Equal objects with different hash codes is an `Object` contract violation,
-  /// and it is SCC32's shape exactly — that todo fixed it for `BridgedInstance`
-  /// wrappers and this is the same defect on the class-name value. Delegating
-  /// both to [nativeType] is what makes the two agree.
+  /// the same one [BridgedInstance] avoids for its wrappers, here on the
+  /// class-name value. Delegating both to [nativeType] is what makes the two
+  /// agree.
   ///
   /// TWO BRIDGES FOR ONE NATIVE TYPE NOW COMPARE EQUAL, which is deliberate and
   /// is what a re-export is: `scd195_registry_collision_test.dart` measures
@@ -483,8 +483,8 @@ class BridgedInstance<T extends Object> implements RuntimeValue {
   /// enum.
   ///
   /// This is the order `visitPropertyAccess`, `visitPrefixedIdentifier` and
-  /// the cascade branch use for a bridged member. SCE232 made the primitive
-  /// agree with them. It used to be methods-only and threw for a getter.
+  /// the cascade branch use for a bridged member, so the primitive agrees with
+  /// them and answers a getter as well as a method.
   ///
   /// **The order can only matter for a name that is both a getter and a
   /// method, and no bridge may declare one.** `scd196_member_map_disjointness_test.dart`,
@@ -508,7 +508,7 @@ class BridgedInstance<T extends Object> implements RuntimeValue {
       return BridgedMethodCallable(this, methodAdapter, name);
     }
 
-    // RC-7: a bridged getter can return a native enum value wrapped in a
+    // A bridged getter can return a native enum value wrapped in a
     // BridgedInstance (e.g. `paint.blendMode`), and `.name` / `.index` are then
     // asked of the wrapper.
     if (nativeObject is Enum) {
@@ -529,10 +529,9 @@ class BridgedInstance<T extends Object> implements RuntimeValue {
 
   @override
   void set(String name, Object? value, [InterpreterVisitor? visitor]) {
-    // SCE223: assign through the bridged setter adapter, as [get] reads
-    // through the getter adapter (SCE232). This used to throw "not
-    // implemented" whatever the class declared, so any caller reaching it lost
-    // a setter that exists.
+    // Assign through the bridged setter adapter, as [get] reads
+    // through the getter adapter, so a caller reaching it gets the setter the
+    // class declares.
     final setter = bridgedClass.findInstanceSetterAdapter(name);
     if (setter == null) {
       throw UndefinedMemberD4rtException(
@@ -554,7 +553,7 @@ class BridgedInstance<T extends Object> implements RuntimeValue {
     }
   }
 
-  /// SCC32: value equality, delegated to the wrapped native.
+  /// Value equality, delegated to the wrapped native.
   ///
   /// Without this the wrapper compared by identity, so two separately
   /// constructed wrappers around equal natives were different keys. The
@@ -569,18 +568,14 @@ class BridgedInstance<T extends Object> implements RuntimeValue {
   /// **Equality with the raw native is deliberate**, and it is the same choice
   /// [BridgedEnumValue] already made for the same reason.
   ///
-  /// **SCD98 removed the inconsistency this was written to survive, and this
-  /// operator stays anyway.** When this comment was written a constructor call
-  /// yielded a wrapper while every bridged *method* return yielded a bare
-  /// native, so `DateTime(2021).difference(x)` and `Duration(seconds: 1)` were
-  /// the same value in two representations that routinely met in one
-  /// collection. The constructor now yields the native too, so nothing the
-  /// interpreter PRODUCES is a wrapper and that particular collision cannot
-  /// arise. What remains is the boundary this type exists for:
-  /// `Environment.toBridgedInstance` still hands a wrapper to bridge dispatch,
-  /// and an embedder can put one into a collection itself. So the operator is
-  /// no longer a workaround for an internal inconsistency — it is what it
-  /// reads as, a courtesy to a wrapper that arrives from outside.
+  /// **Nothing the interpreter PRODUCES is a wrapper, and this operator stays
+  /// anyway.** A constructor call and a bridged *method* return both yield the
+  /// bare native, so `DateTime(2021).difference(x)` and `Duration(seconds: 1)`
+  /// never meet in one collection in two representations. What remains is the
+  /// boundary this type exists for: `Environment.toBridgedInstance` hands a
+  /// wrapper to bridge dispatch, and an embedder can put one into a collection
+  /// itself. So the operator is what it reads as, a courtesy to a wrapper that
+  /// arrives from outside.
   ///
   /// This is asymmetric, which is normally a hazard — `raw == wrapper` stays
   /// false because a native's `==` rejects a foreign type, and nothing here can
@@ -618,7 +613,7 @@ class TypeParameter implements RuntimeType {
 
   @override
   bool isSubtypeOf(RuntimeType other, {Object? value}) {
-    // DFUB7: a type parameter is trivially a subtype of another type parameter.
+    // A type parameter is trivially a subtype of another type parameter.
     if (other is TypeParameter) return true;
     // Bounded (`T extends X`): T is a subtype of `other` exactly when its bound
     // is — e.g. `T extends num` is not a subtype of `String`.
@@ -627,7 +622,7 @@ class TypeParameter implements RuntimeType {
     return _isTopType(other);
   }
 
-  /// DFUB7: the Dart top types an unbounded type parameter is a subtype of.
+  /// The Dart top types an unbounded type parameter is a subtype of.
   static bool _isTopType(RuntimeType other) => isTopTypeName(other.name);
 
   @override

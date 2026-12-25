@@ -4,7 +4,7 @@
 // device type, synthesized flag, lifecycle, and integration patterns.
 import 'dart:ui' as ui;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
 // ===========================================================================

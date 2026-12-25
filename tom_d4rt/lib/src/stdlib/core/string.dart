@@ -13,7 +13,7 @@ class StringCore {
       },
       'fromCharCodes': (visitor, positionalArgs, namedArgs, _) {
         D4.checkArity(positionalArgs, 'String.fromCharCodes', atMost: 3);
-        // SCE126: `Iterable`, not `List`. The SDK signature is
+        // `Iterable`, not `List`. The SDK signature is
         // `String.fromCharCodes(Iterable<int> charCodes, [int start, int? end])`,
         // and casting to `List` narrowed the domain — a `Set`, a `.map(…)` or a
         // `.where(…)` raised `_TypeError` where real Dart returns the string.
@@ -37,7 +37,7 @@ class StringCore {
     methods: {
       '[]': (visitor, target, positionalArgs, namedArgs, _) {
         D4.checkArity(positionalArgs, 'String.[]', atMost: 1);
-        // SCD93: no `is! int` test. Both operands are already native, so the
+        // No `is! int` test. Both operands are already native, so the
         // cast raises the SDK's own `TypeError` for a non-int index and
         // `String.[]` raises the SDK's own `RangeError` out of range — where
         // the guard raised a `RuntimeD4rtException` no `on` clause could name.

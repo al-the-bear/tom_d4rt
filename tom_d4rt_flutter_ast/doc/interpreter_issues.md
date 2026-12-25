@@ -5012,13 +5012,59 @@ markers stay on the entry below.
 The results, the per-file table and the run metrics are in the quest's
 [flutter350_verification.d4rt.md](../../../../_ai/quests/d4rt/flutter350_verification.d4rt.md).
 
+### 2026-12-24 — base corpus, both twins, at tom_d4rt 1.295.1 / tom_d4rt_ast 0.276.1 / tom_d4rt_generator 1.83.2, on Flutter 3.50.3: the bridges generated on Flutter 3.50 (2.1.0)
+
+**Current base-corpus baseline.** The newest run of the base corpus; a new base
+run is compared against this one, and moves the marker.
+
+**Why this run exists.** The full binaries build on mbp regenerated both twins'
+bridges on Flutter 3.50.3 with `tom_d4rt_generator` 1.83.2 (tom_d4rt
+`4af923051`). Decided in stalelocks3, option (b): those are the twins' next
+release, `tom_d4rt_flutter` and `tom_d4rt_flutter_ast` 2.1.0. Both now require
+Flutter 3.50 (Dart 3.14) and depend on `package:listen`, where Flutter 3.50
+moved `ValueListenable`. The bridge freshness gate found the committed bridges
+equal to a fresh generation on 3.50 in both twins (21 files each). The
+interpreters are the comment-only `tom_d4rt` 1.295.1 / `tom_d4rt_ast` 0.276.1
+(stalelocks2). This is the first run of this tree's corpus on Flutter 3.50.
+
+| Package | `tom_d4rt` | `tom_d4rt_ast` | `tom_d4rt_generator` |
+| --- | --- | --- | --- |
+| `tom_d4rt_flutter` | **1.295.1** | — | **1.83.2** |
+| `tom_d4rt_flutter/test/tom_d4rt_flutter_test_app` | **1.295.1** | — | — |
+| `tom_d4rt_flutter_ast` | **1.295.1** | **0.276.1** | **1.83.2** |
+| `tom_d4rt_flutter_ast/test/tom_d4rt_flutter_ast_app` | — | **0.276.1** | — |
+
+**Result.** `run_base_tests.sh 20261224-2224-base` in each twin, hosted, on
+Flutter 3.50.3, one twin at a time:
+
+| Twin | Run | files | base (17) |
+| --- | --- | --- | --- |
+| `tom_d4rt_flutter_ast` | `basetestlog_20261224-2224-base` | 17 | **927 / 1 / 0** |
+| `tom_d4rt_flutter` | `basetestlog_20261224-2224-base` | 17 | **927 / 1 / 0** |
+
+**Against the baselines.** The base files of the 2026-12-24 full run below,
+file for file in both twins: every file exits 0 with equal counts. The skip
+is `flutter_base_15`'s platform skip, unchanged: no rising skip. The source
+twin's first attempt failed every file before any script ran: its companion
+app's macOS build held Swift modules precompiled by Flutter 3.47, which Xcode
+refused under 3.50. `flutter clean` in the app fixed it. That attempt produced
+no result and is not counted.
+
+**Framework errors** (SCE247 trailer):
+
+- `tom_d4rt_flutter_ast`: 0 framework error(s) in 0 of 910 script(s); 0 refused callback(s)
+- `tom_d4rt_flutter`: 0 framework error(s) in 0 of 910 script(s); 0 refused callback(s)
+
+**Shared-cause counts:** not a shared-cause claim; no failure is attributed to
+anything.
+
 ### 2026-12-24 — BOTH corpora (full run), both twins, at tom_d4rt 1.295.0 / tom_d4rt_ast 0.276.0 / tom_d4rt_generator 1.82.0: API deprecated before Flutter v3.9 left out of the bridges (2.0.0)
 
 **Current full-corpus baseline.** The newest run of the full corpus; a new full
 run is compared against this one, and moves the marker.
 
-**Current base-corpus baseline.** The newest run of the base corpus; a new base
-run is compared against this one, and moves the marker.
+**Superseded as the base-corpus baseline** by the 2026-12-24 base run above
+(2.1.0, the bridges generated on Flutter 3.50).
 
 **Why this run exists.** Two things had no run yet.
 

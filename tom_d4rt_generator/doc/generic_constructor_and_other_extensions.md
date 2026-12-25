@@ -4,24 +4,24 @@
 
 The file `tom_d4rt_flutterm/lib/src/d4rt_runtime_registrations.dart` (456 lines) and `tom_d4rt_flutterm/lib/src/generic_type_relaxers.dart` (231 lines) contain hand-written runtime extensions that complement the auto-generated bridge code. These cover five distinct categories of functionality:
 
-1. **RC-1: Interface Proxy Registrations** — Native proxy objects for interpreted classes
-2. **RC-2: Generic Constructor Factories** — Type-aware constructor dispatch
-3. **RC-3: Type Coercions** — Cross-package type conversions
-4. **RC-5: Supplementary Methods** — Access to @protected members
+1. **Interface Proxy Registrations** — Native proxy objects for interpreted classes
+2. **Generic Constructor Factories** — Type-aware constructor dispatch
+3. **Type Coercions** — Cross-package type conversions
+4. **Supplementary Methods** — Access to @protected members
 5. **GEN-079: Type Relaxers** — Generic type wrapper classes (separate file)
 
 This document analyzes each category: what it does, whether it can be auto-generated, and whether it *should* be auto-generated.
 
 ---
 
-## Category 1: RC-1 Interface Proxy Registrations
+## Category 1: Interface Proxy Registrations
 
 ### What It Covers
 
 Four `D4.registerInterfaceProxy()` calls and three supporting proxy classes:
 
 | Registration | Proxy Class | Members Delegated |
-|-------------|-------------|-------------------|
+| --- | --- | --- |
 | `TickerProvider` | `_InterpretedTickerProvider` | `createTicker(onTick)` |
 | `CustomClipper` | `_InterpretedCustomClipper` | `getClip(size)`, `shouldReclip(oldClipper)` |
 | `StatelessWidget` | `_InterpretedStatelessWidget` | `build(context)` |
@@ -34,6 +34,7 @@ Four `D4.registerInterfaceProxy()` calls and three supporting proxy classes:
 **Partially.** The proxy generator (`GEN-083`) in `proxy_generator.dart` already generates delegation classes for abstract classes listed in `buildkit.yaml` under `proxyClasses`. It could be extended to also emit `D4.registerInterfaceProxy()` calls.
 
 However, special cases exist:
+
 - **StatefulWidget/State lifecycle:** The `_InterpretedState` class has nuanced lifecycle delegation (super calls, error handling, `setState` bridging). The proxy generator would need specific logic for State lifecycle patterns.
 - **Key extraction:** Both widget proxies extract `key` from the interpreted instance with try/catch. This is a Flutter-specific pattern not generalizable.
 - **CustomClipper type parameter:** `_InterpretedCustomClipper` extends `CustomClipper<ui.Path>` — the type argument is hard-coded because D4rt scripts typically only use `CustomClipper<Path>`.
@@ -55,26 +56,26 @@ If auto-generated, the generator would:
 
 ---
 
-## Category 2: RC-2 Generic Constructor Factories
+## Category 2: Generic Constructor Factories
 
 ### What It Covers
 
 Four `D4.registerGenericConstructor()` calls:
 
 | Class | Constructor | Type Args Dispatched | Fallback |
-|-------|-------------|---------------------|----------|
+| --- | --- | --- | --- |
 | `GlobalKey<T>` | default | `NavigatorState`, `FormState`, `ScaffoldState` | `GlobalKey()` (untyped) |
 | `ValueKey<T>` | default | `String`, `int` (with nullable handling) | `ValueKey(value)` (inferred) |
 | `ValueNotifier<T>` | default | `dynamic`, `Object`, `String`, `int`, `double`, `bool` | `null` (fall through to regular bridge) |
 | `StrutStyle` | default | (none — not generic) | Always returns `painting.StrutStyle(...)` |
 
-Note: `StrutStyle` is **not actually a generic class** — it's using the `registerGenericConstructor` mechanism as a constructor override to redirect `dart:ui.StrutStyle` creation to `painting.StrutStyle` (which has getter support). This is an RC-3 concern piggybacking on the RC-2 API.
+Note: `StrutStyle` is **not actually a generic class** — it's using the `registerGenericConstructor` mechanism as a constructor override to redirect `dart:ui.StrutStyle` creation to `painting.StrutStyle` (which has getter support). This is a type coercion concern piggybacking on the generic constructor API.
 
-**Purpose:** When a D4rt script calls `GlobalKey<NavigatorState>()`, the interpreter evaluates the type arguments and passes them to the constructor. Without RC-2, the bridge constructor creates `GlobalKey()` (without type args) — which is `GlobalKey<State<StatefulWidget>>` by default, not `GlobalKey<NavigatorState>`. The RC-2 factory intercepts the constructor call and dispatches based on the script's type arguments to create the correctly-typed instance.
+**Purpose:** When a D4rt script calls `GlobalKey<NavigatorState>()`, the interpreter evaluates the type arguments and passes them to the constructor. Without a generic constructor factory, the bridge constructor creates `GlobalKey()` (without type args) — which is `GlobalKey<State<StatefulWidget>>` by default, not `GlobalKey<NavigatorState>`. The generic constructor factory intercepts the constructor call and dispatches based on the script's type arguments to create the correctly-typed instance.
 
 ### Runtime Flow
 
-```
+```text
 Script: var key = GlobalKey<NavigatorState>();
   ↓
 Interpreter: evaluateTypeArguments → [RuntimeType('NavigatorState')]
@@ -90,10 +91,11 @@ Interpreter: wraps in BridgedInstance, returns to script
 ### Can It Be Auto-Generated?
 
 **Yes.** The generator already knows:
+
 - Which classes have type parameters (from `ClassInfo.typeParameters`)
 - Which constructors exist (from `ClassInfo.constructors`)
 - Which concrete types are used as type arguments across all modules (from the global class lookup and extraction site analysis)
-- The GEN-075 constructor switch pattern already does runtime value-based type dispatch — RC-2 would do script-declared type argument dispatch
+- The GEN-075 constructor switch pattern already does runtime value-based type dispatch — a generic constructor factory would do script-declared type argument dispatch
 
 The auto-generation pattern for each generic class with constructors:
 
@@ -118,6 +120,7 @@ D4.registerGenericConstructor('GlobalKey', '', (visitor, positional, named, type
 ```
 
 The generator would:
+
 1. Identify all generic classes that have constructors
 2. For each, collect all concrete types that satisfy the type bounds from the global class lookup
 3. Generate a `registerGenericConstructor` call with a switch on `typeArgs.first.name`
@@ -158,14 +161,14 @@ The generator would add a new phase after bridge generation:
 
 ---
 
-## Category 3: RC-3 Type Coercions
+## Category 3: Type Coercions
 
 ### What It Covers
 
 Two `D4.registerTypeCoercion()` calls:
 
 | Source Type | Target Type | Conversion Method |
-|------------|-------------|-------------------|
+| --- | --- | --- |
 | `painting.TextStyle` | `dart:ui.TextStyle` | `paintingTextStyle.getTextStyle()` |
 | `painting.StrutStyle` | `dart:ui.StrutStyle` | Field-by-field constructor call |
 
@@ -187,14 +190,14 @@ Two `D4.registerTypeCoercion()` calls:
 
 ---
 
-## Category 4: RC-5 Supplementary Methods
+## Category 4: Supplementary Methods
 
 ### What It Covers
 
 Two `D4.registerSupplementaryMethod()` calls:
 
 | Class | Method | Why Needed |
-|-------|--------|-----------|
+| --- | --- | --- |
 | `ChangeNotifier` | `notifyListeners` | @protected — bridge generator skips it |
 | `ChangeNotifier` | `hasListeners` | @protected — bridge generator skips it |
 
@@ -234,7 +237,7 @@ The generator then produces `registerSupplementaryMethod` calls for the listed m
 File: `generic_type_relaxers.dart` — 3 wrapper classes and 3 factory functions:
 
 | Wrapper Class | Base Type | Strategy | Type Args Covered |
-|--------------|-----------|----------|-------------------|
+| --- | --- | --- | --- |
 | `_RelaxedWSP<V>` | `WidgetStateProperty<V>` | Implements (delegates `resolve()`) | ~12 types |
 | `_RelaxedAnimation<V>` | `Animation<V>` | Extends (delegates `value`, `status`, listeners) | 7 types |
 | `_RelaxedValueNotifier<V>` | `ValueNotifier<V>` | Extends (bidirectional sync) | 10 types |
@@ -254,20 +257,20 @@ File: `generic_type_relaxers.dart` — 3 wrapper classes and 3 factory functions
 ## Summary: Auto-Generation Recommendations
 
 | Category | Hand-Written Items | Auto-Generate? | Priority | Complexity |
-|----------|-------------------|----------------|----------|------------|
-| **RC-1: Interface Proxies** | 4 registrations + 3 proxy classes | Partially (common cases yes, widget lifecycle no) | Medium | High |
-| **RC-2: Generic Constructors** | 4 registrations (3 truly generic + 1 override) | **Yes** | **High** | Medium |
-| **RC-3: Type Coercions** | 2 registrations | No — keep hand-written | Low | N/A |
-| **RC-5: Supplementary Methods** | 2 registrations | Config-driven (not fully auto) | Low | Low |
+| --- | --- | --- | --- | --- |
+| **Interface Proxies** | 4 registrations + 3 proxy classes | Partially (common cases yes, widget lifecycle no) | Medium | High |
+| **Generic Constructors** | 4 registrations (3 truly generic + 1 override) | **Yes** | **High** | Medium |
+| **Type Coercions** | 2 registrations | No — keep hand-written | Low | N/A |
+| **Supplementary Methods** | 2 registrations | Config-driven (not fully auto) | Low | Low |
 | **GEN-079: Type Relaxers** | 3 wrappers + factories | **Already auto-generated** — delete hand-written | **High** | Done |
 
 ### Implementation Priority
 
 1. **Delete hand-written relaxers** (`generic_type_relaxers.dart`) — the auto-generated equivalent already exists
-2. **Implement RC-2 generic constructor generation** — highest impact, covers all ~28 generic base types
-3. **Extend proxy generator for RC-1** — emit `registerInterfaceProxy` calls for `proxyClasses` entries
+2. **Implement generic constructor generation** — highest impact, covers all ~28 generic base types
+3. **Extend proxy generator for interface proxies** — emit `registerInterfaceProxy` calls for `proxyClasses` entries
 4. **Add `supplementaryMethods` config** — low effort, removes 2 hand-written methods
-5. **Keep RC-3 type coercions hand-written** — too rare and package-specific to justify automation
+5. **Keep type coercions hand-written** — too rare and package-specific to justify automation
 
 ### Relationship to Other Documents
 

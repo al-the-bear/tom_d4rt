@@ -1,6 +1,6 @@
 // ignore_for_file: avoid_print
 // D4rt deep demo: MultiSelectableSelectionContainerDelegate — manages multiple selectable children
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   // ── Palette: Orchid / Heather ──────────────────────────────────────

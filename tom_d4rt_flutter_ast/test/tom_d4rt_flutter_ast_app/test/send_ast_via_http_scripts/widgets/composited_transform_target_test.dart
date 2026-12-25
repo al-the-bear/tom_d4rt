@@ -19,7 +19,7 @@
 // Scene 4 — Multiple Independent Targets: isolated link channels
 // Scene 5 — Target in Transformed & Nested Contexts
 // Scene 6 — Real-World Anchor Patterns
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('CompositedTransformTarget Deep Demo executing');

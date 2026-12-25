@@ -2,7 +2,7 @@
 // Deep demo: DirectionalFocusIntent — an intent that describes the desire to
 // move focus to the nearest focusable widget in a specific direction (up, down,
 // left, right) using spatial focus traversal within a focus scope.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ────────────────────────────────────────────────────────────
 // Theme: Midnight Navy (#1A237E) on Silver Dawn (#ECEFF1)

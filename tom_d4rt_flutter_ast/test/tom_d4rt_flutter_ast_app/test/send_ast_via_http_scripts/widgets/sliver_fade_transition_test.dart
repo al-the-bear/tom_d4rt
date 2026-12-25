@@ -4,7 +4,7 @@
 // for sliver widgets. Analogous to FadeTransition but works in
 // CustomScrollView with slivers. Covers animation setup, opacity
 // control, sliver context, performance, and practical patterns.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('SliverFadeTransition Deep Demo executing');

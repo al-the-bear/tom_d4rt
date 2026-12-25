@@ -3,10 +3,9 @@ import 'package:tom_d4rt/d4rt.dart';
 /// The three `Set<E>` algebra operations — `difference`, `intersection`
 /// and `union` — as bridge adapters, shared by every set bridge.
 ///
-/// **Why this helper exists.** Before it, the plain `Set` bridge and
-/// `UnmodifiableSetView` each hand-rolled the trio and the three
-/// dart:collection sets simply lacked it — so `HashSet().difference(…)`
-/// failed while the same call on a set literal worked.
+/// **Why this helper exists.** Every set bridge needs the trio — without it
+/// `HashSet().difference(…)` would fail while the same call on a set literal
+/// works — and one shared implementation keeps the bridges from diverging.
 ///
 /// **What is load-bearing: `coerce`, not the duplication.** [coerce]
 /// hands back the *same* native object, cast — it does not copy into a
@@ -14,9 +13,9 @@ import 'package:tom_d4rt/d4rt.dart';
 /// native leaf's own override, so `SplayTreeSet.union` returns a sorted
 /// set and `LinkedHashSet.union` returns insertion order. Rewriting any
 /// of this to build a fresh `Set` first would keep every surface
-/// assertion green and silently lose the ordering; `F-SCC50-1..4` in
-/// `test/stdlib/collection/splay_tree_set_test.dart` fail if it happens,
-/// each paired with the `LinkedHashSet` call on the same input so it
+/// assertion green and silently lose the ordering;
+/// `test/stdlib/collection/splay_tree_set_test.dart` fails if it happens,
+/// each case paired with the `LinkedHashSet` call on the same input so it
 /// cannot pass vacuously.
 ///
 /// **Why each concrete set still spreads its own copy.** Not
@@ -25,10 +24,9 @@ import 'package:tom_d4rt/d4rt.dart';
 /// passes `(t) => t as Set` too, so its adapter dispatches to the same
 /// native override. The one thing that differs is [className], which
 /// appears in the argument-type error, so `HashSet().difference(42)`
-/// names the class the script actually called instead of `Set`. SCC51's
-/// shadow audit deletes duplicated adapters that hide a correct
-/// inherited copy; these are kept because that diagnostic is the
-/// deliberate divergence.
+/// names the class the script actually called instead of `Set`. Duplicated
+/// adapters that hide a correct inherited copy are otherwise deleted; these are
+/// kept because that diagnostic is the deliberate divergence.
 Map<String, BridgedMethodAdapter> setAlgebraMethods(
   String className,
   Set Function(Object target) coerce,

@@ -4,7 +4,7 @@
 // Switch, SwitchListTile, Slider, RangeSlider, InputDecoration, validators
 // and AutovalidateMode, ending in a complete realistic booking form.
 import 'dart:math' as math;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ============================================================================
 // COLOR PALETTE

@@ -2,7 +2,7 @@
 // InheritedElement – comprehensive deep demo
 // Cerulean / Sky palette – the Element behind InheritedWidget that manages
 // dependency tracking and propagation of shared data down the widget tree.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   // ─── palette ───────────────────────────────────────────────────────────

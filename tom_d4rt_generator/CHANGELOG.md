@@ -1,5 +1,26 @@
 # Changelog
 
+## 1.84.0
+
+### Changed — requires Dart 3.14
+
+Requires Dart 3.14 (`sdk: ^3.14.0`); Dart 3.13 and older consumers keep
+1.83.2.
+
+## 1.83.3
+
+### Changed — shipped text states the current state (asis1)
+
+The doc comments, `doc/` pages and README no longer carry work-item ids,
+history narration or citations of quest documents (`buildkit :check --rule
+docs.as-is --rule docs.no-ai-citations`): each says what the code does now
+and why; guard tests are named by their test file.
+
+Generated bridges: the comments the generator writes above the generic
+constructor factories and their registrations no longer carry the `RC-2`
+label; regenerated bridges differ from earlier ones in those comment lines
+only.
+
 ## 1.83.2
 
 ### Fixed — Flutter bridges generated on Windows know the `dart:ui` types (02_flutterm9)

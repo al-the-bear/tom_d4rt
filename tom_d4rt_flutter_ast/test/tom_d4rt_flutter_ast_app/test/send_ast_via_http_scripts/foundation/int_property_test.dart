@@ -12,7 +12,7 @@
 // level filtering, embedded diagnosticable, JSON projection, recipes,
 // comparison table, glossary, and a final composed tree.
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('=' * 64);

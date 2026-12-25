@@ -24,7 +24,7 @@
 //   8. Common pitfalls and best practices
 //
 // ═══════════════════════════════════════════════════════════════════════════
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ═══════════════════════════════════════════════════════════════════════════
 // CONSTANTS — Purple/Green theme

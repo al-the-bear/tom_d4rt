@@ -2,7 +2,7 @@
 // D4rt deep demo: RawKeyEventData — the abstract base class that
 // carries platform-specific keyboard information in the old RawKeyboard
 // system (deprecated in favor of KeyEvent).
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   // ─── Copper / Terracotta palette ───

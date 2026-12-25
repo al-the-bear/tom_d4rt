@@ -82,7 +82,7 @@ class Uint64ListTypedData {
           final index = positionalArgs[0] as int;
           final value = positionalArgs[1] as int;
           target[index] = value;
-          // SCE185: void, like the SDK operator. The interpreter never reads
+          // Void, like the SDK operator. The interpreter never reads
           // this — an index assignment evaluates to the assigned value itself.
           return null;
         }
@@ -141,12 +141,12 @@ class Uint64ListTypedData {
         return null;
       },
 
-      // SCD27: `buffer` was registered HERE as well as in `getters`,
-      // so `l.buffer()` resolved. In the SDK it is a getter inherited
-      // from `TypedData` and that call does not compile as Dart — the
-      // widening shape, where a script is green here and invalid there.
-      // The getter registration below is the correct one and stays.
-      // Absence pinned by F-SCD27-*.
+      // No `buffer` method: in the SDK it is a getter inherited from
+      // `TypedData`, and `l.buffer()` does not compile as Dart, so registering
+      // it here as well would be the widening shape, where a script is green
+      // here and invalid there. The getter registration below is the correct
+      // one. The absence is pinned by
+      // `test/stdlib/typed_data/buffer_is_a_getter_test.dart`.
       // NOT AN SDK MEMBER, and deliberately so. No typed list declares
       // `asUint8ListView`: `dart analyze` on a native one answers "The method
       // 'asUint8ListView' isn't defined". It is a convenience over
@@ -155,17 +155,16 @@ class Uint64ListTypedData {
       // does not compile as real Dart, so the error surfaces only when the
       // script leaves here.
       //
-      // KEPT, and that is a decision rather than an inheritance (sce65). The
-      // gap audit accepts it, all eleven variants are pinned present by
-      // `F-SCC60-3-*`, and nothing in this workspace calls it — so removing it
-      // would be a breaking interpreter change bought for no reader. The
-      // precedent for deletion is scd24's four `InternetAddressType` members
-      // and it does not apply: those were wired to unrelated `Object` members
-      // and returned wrong answers, while this returns what its name says.
-      // `FileSystemEvent`'s four `is*` getters are the same accepted
-      // category, and were already commented this way — which is the whole
-      // defect sce65 names: the acceptance existed, in a document, and not
-      // where a reader meets the member.
+      // KEPT, and that is a decision rather than an inheritance. The gap audit
+      // accepts it, all eleven variants are pinned present by
+      // `test/stdlib/typed_data/typed_list_inherited_members_test.dart`, and
+      // nothing in this workspace calls it — so removing it would be a breaking
+      // interpreter change bought for no reader. Deleting a non-SDK member is
+      // right when it is wired to an unrelated `Object` member and returns a
+      // wrong answer, as on `InternetAddressType`; this returns what its name
+      // says. `FileSystemEvent`'s four `is*` getters are the same accepted
+      // category and are commented the same way, so the acceptance stands where
+      // a reader meets the member.
       // See `tom_d4rt/doc/stdlib_sdk_gap_audit.md`.
       'asUint8ListView': (visitor, target, positionalArgs, namedArgs, _) {
         D4.checkArity(positionalArgs, 'Uint64List.asUint8ListView', atMost: 2);

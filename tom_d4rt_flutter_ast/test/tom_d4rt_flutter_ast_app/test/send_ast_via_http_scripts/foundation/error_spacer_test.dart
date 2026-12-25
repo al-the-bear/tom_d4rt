@@ -2,7 +2,7 @@
 // D4rt test script: ErrorSpacer Deep Visual Demo
 // Deep Demo: Visual exploration of ErrorSpacer from package:flutter/foundation.dart
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('ErrorSpacer Deep Demo executing');

@@ -5,7 +5,7 @@
 // Intent/Action architecture, propagation through the widget tree, the
 // family of built-in intents, custom intent creation, and practical
 // composition patterns.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('ActivateIntent Deep Demo executing');

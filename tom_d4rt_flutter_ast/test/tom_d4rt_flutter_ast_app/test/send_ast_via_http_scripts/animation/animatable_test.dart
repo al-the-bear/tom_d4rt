@@ -4,7 +4,7 @@
 // ConstantTween, IntTween, RectTween, SizeTween, AlignmentTween,
 // BorderRadiusTween, DecorationTween — plus live demonstrations using
 // TweenAnimationBuilder and the AnimatedXxx widget family.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   // ===========================================================================

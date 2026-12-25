@@ -2,7 +2,7 @@
 // D4rt test script: Deep Demo for ImageByteFormat from dart:ui
 // ImageByteFormat describes the format of bytes when converting images
 import 'dart:ui';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ═══════════════════════════════════════════════════════════════════════════
 // GLOBAL HELPER FUNCTIONS (declared before build)

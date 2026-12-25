@@ -52,7 +52,7 @@ export 'package:tom_d4rt/src/introspection.dart';
 export 'package:tom_d4rt/src/generator/d4.dart';
 export 'package:tom_d4rt/src/generator/d4rt_user_bridge_annotation.dart';
 export 'package:tom_d4rt/src/generator/d4rt_user_proxy_annotation.dart';
-// DEPRECATED (SCE155), removal due at 2.0.0. All three types it declares
+// DEPRECATED, removal due at 2.0.0. All three types it declares
 // are superseded by generation-time deduplication in tom_d4rt_generator and
 // have never had a consumer, in this workspace or among pub.dev's four
 // dependents of this package. The export stays until the major so the
@@ -60,7 +60,7 @@ export 'package:tom_d4rt/src/generator/d4rt_user_proxy_annotation.dart';
 export 'package:tom_d4rt/src/bridge/library_mapping.dart';
 export 'package:tom_d4rt/src/script_execution.dart';
 
-// SCD134 — three files the barrel never exported, each holding a type this
+// Three files the barrel never exported, each holding a type this
 // package's own public API already hands back. A type that a consumer receives
 // but cannot NAME is not a private type; it is a public type with a missing
 // export, and the twin (`tom_d4rt_ast/runtime.dart`) exports all three

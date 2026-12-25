@@ -2,7 +2,7 @@
 // ImplicitlyAnimatedWidgetState – comprehensive deep demo
 // Forest Green / Mint palette – the abstract base state that orchestrates
 // animation controllers and tween management for implicit animation widgets.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   // ─── palette ───────────────────────────────────────────────────────────

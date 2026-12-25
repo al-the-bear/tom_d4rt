@@ -30,7 +30,7 @@ class AsyncExecutionState {
   /// Results of the await sites already resolved while resuming the statement
   /// currently in flight, keyed by the `AwaitExpression` node itself.
   ///
-  /// SCC40: resuming a statement means re-evaluating it from the top, so every
+  /// Resuming a statement means re-evaluating it from the top, so every
   /// await it contains is visited again. With only [lastAwaitResult] to consult,
   /// each of those visits returned the same value — so `(await a) + (await b)`
   /// evaluated to `'AA'`, a silent wrong answer rather than a crash. Keying by
@@ -53,7 +53,7 @@ class AsyncExecutionState {
       Map<AstNode, Object?>.identity();
 
   /// What the completed iterations of a suspended collection-literal `for`
-  /// element produced, keyed by the element node (SCF43).
+  /// element produced, keyed by the element node.
   ///
   /// Replay re-evaluates the whole literal, so without this a loop would run
   /// its earlier iterations again, and [resolvedAwaitResults], keyed by the
@@ -95,13 +95,12 @@ class AsyncExecutionState {
 
   /// The child environment each catch clause's body runs in, by clause.
   ///
-  /// SCE79. `_handleAsyncError` used to define the exception variable in the
-  /// FUNCTION's environment — its own comment said "can cause collisions" —
-  /// so in an async function the variable outlived its block and, worse,
-  /// silently overwrote a caller's local of the same name. `e` is one of the
-  /// most common names there is, and nothing threw or logged: the value was
-  /// simply wrong from that point on. `visitTryStatement` has always created a
-  /// child environment, which is what Dart requires.
+  /// `_handleAsyncError` defines the exception variable here, in a child of
+  /// the function's environment, as Dart requires and as `visitTryStatement`
+  /// does. Defined in the FUNCTION's environment, the variable would outlive
+  /// its block and silently overwrite a caller's local of the same name; `e`
+  /// is one of the most common names there is, and nothing would throw or
+  /// log: the value would simply be wrong from that point on.
   ///
   /// WHY A MAP AND NOT A STACK, which is the design question this posed. A
   /// stack has to be POPPED, and the state machine resumes at a node rather
@@ -125,7 +124,7 @@ class AsyncExecutionState {
   /// The environment an if-case binds its pattern variables in, keyed by the
   /// `if` statement; its THEN branch runs in it.
   ///
-  /// ghissues62: the state machine runs an if-case of an async function
+  /// The state machine runs an if-case of an async function
   /// itself. Selected structurally, as [catchEnvironments] is and for the same
   /// reasons: a node lexically inside the then branch gets the environment,
   /// nothing has to be popped, and a re-entered `if` overwrites its entry.
@@ -136,7 +135,7 @@ class AsyncExecutionState {
   /// The environment of each block the state machine has entered, keyed by
   /// the block; every node lexically inside it runs in it.
   ///
-  /// ghissues63: a block's locals went into the enclosing scope, so they
+  /// A block's locals went into the enclosing scope, so they
   /// leaked out of it and overwrote an outer variable of the same name.
   /// Selected structurally like [catchEnvironments], and replaced each time
   /// the block is entered (a loop body, every iteration). Keyed by identity
@@ -145,12 +144,12 @@ class AsyncExecutionState {
       Map<Block, Environment>.identity();
 
   /// The node the state machine executed last; tells entering a block from
-  /// staying in it (ghissues63).
+  /// staying in it.
   AstNode? lastScopedNode;
 
   /// The `for` loops whose CONDITION is suspended at an await.
   ///
-  /// ghissues62: on resumption the loop is re-entered to evaluate its
+  /// On resumption the loop is re-entered to evaluate its
   /// condition again, the resolved awaits replaying. Without the record the
   /// resumption read as one from the loop's initializer, never evaluated the
   /// condition and spun for ever (`for (; i < await n(); i++)`). Keyed by
@@ -159,11 +158,11 @@ class AsyncExecutionState {
 
   /// A cascade's target value, memoised for the duration of that cascade.
   ///
-  /// SCE81, and the reason option (b) was reachable at all. Dart evaluates a
-  /// cascade's target ONCE and then runs its sections in order for their side
-  /// effects. The interpreter drives `await` by REPLAY, so a section that
-  /// suspends means the cascade is re-entered — and without these two maps the
-  /// target would be re-evaluated and every earlier section re-run:
+  /// Dart evaluates a cascade's target ONCE and then runs its sections in
+  /// order for their side effects. The interpreter drives `await` by REPLAY,
+  /// so a section that suspends means the cascade is re-entered — and without
+  /// these two maps the target would be re-evaluated and every earlier section
+  /// re-run:
   /// `sb..write('a')..write(await f())` would write `'a'` twice.
   ///
   /// Keyed by the cascade node, so each cascade in flight has its own entry.
@@ -180,7 +179,7 @@ class AsyncExecutionState {
 
   /// The cascade sections that have already run to completion.
   ///
-  /// SCE81. Replay skips these, which is what stops an earlier section's side
+  /// Replay skips these, which is what stops an earlier section's side
   /// effect happening twice. Cleared per cascade by [cascadeTargets]'s owner
   /// when that cascade finishes.
   final Set<AstNode> completedCascadeSections = Set<AstNode>.identity();
@@ -228,7 +227,7 @@ class AsyncExecutionState {
   /// a protected region that has no matching catch clause, so it must be
   /// re-raised at the enclosing try once the finally has finished.
   ///
-  /// SCC12: it cannot simply be left in [currentError] while the finally runs.
+  /// It cannot simply be left in [currentError] while the finally runs.
   /// The state machine clears [currentError] after every statement that
   /// completes normally, so an error parked there is erased by the first
   /// statement of the finally block — which is how an exception thrown inside
@@ -272,13 +271,12 @@ class AsyncExecutionState {
 
   /// Whether the pending suspension is an `await for`'s `moveNext()`.
   ///
-  /// SCE16. This used to be `awaitingStreamConversion`, and the name was
-  /// accurate: the loop suspended ONCE on `stream.toList()` and then walked the
-  /// list. That made `await for` eager — every element was produced before the
-  /// body ran once, a `break` could not stop the producer, and a loop over an
-  /// infinite stream never ran its body at all because `toList()` never
-  /// completes. The loop now suspends once per element on
-  /// [StreamIterator.moveNext], which is what `await for` means.
+  /// The loop suspends once per element on [StreamIterator.moveNext], which
+  /// is what `await for` means. Suspending ONCE on `stream.toList()` and then
+  /// walking the list would make `await for` eager: every element produced
+  /// before the body runs once, a `break` unable to stop the producer, and a
+  /// loop over an infinite stream never running its body at all because
+  /// `toList()` never completes.
   bool awaitingStreamMoveNext = false;
 
   /// Stack of stream iterators for nested await-for loops.
@@ -301,18 +299,18 @@ class AsyncExecutionState {
 
   /// The `do` loops whose body has already been entered.
   ///
-  /// SCE19. The state machine re-enters a `DoStatement` node for two different
+  /// The state machine re-enters a `DoStatement` node for two different
   /// reasons — arriving at the loop from the statement before it, and coming
-  /// back from the end of its body — and it used to assume the second,
-  /// evaluating the condition every time. So `do { n++; } while (false);`
-  /// never ran its body at all. Loops whose condition is true on entry gave the
-  /// right answer, which is why nothing caught it.
+  /// back from the end of its body. Assuming the second, and evaluating the
+  /// condition every time, would never run the body of
+  /// `do { n++; } while (false);` at all, while loops whose condition is true
+  /// on entry would still give the right answer.
   ///
   /// Membership is what tells the two arrivals apart: absent means the body has
   /// not run yet and must, present means the body has finished and the
   /// condition decides. `continue` deliberately leaves the entry in place — it
   /// returns to the loop from INSIDE, and Dart evaluates the condition for it
-  /// (F-SCD4-13 pins that).
+  /// (pinned by `test/scd4_await_for_break_test.dart`).
   ///
   /// Keyed by IDENTITY, and load-bearing in the `tom_d4rt_ast` twin: `SAstNode`
   /// overrides `==` with a structural `toJson()` comparison, so a plain Set
@@ -355,7 +353,7 @@ class AsyncExecutionState {
     for (final node in awaitForNodeStack.skip(depths.awaitFor)) {
       loopEntryDepths.remove(node);
     }
-    // SCE16: an await-for being left owns a live subscription. Cancelling it is
+    // An await-for being left owns a live subscription. Cancelling it is
     // what stops the producer — an `async*` generator resumes at its `yield`
     // and runs its `finally` blocks, and an infinite stream stops arriving.
     // Leaving it uncancelled is how a `break` used to mean nothing to the
@@ -391,14 +389,14 @@ class AsyncExecutionState {
   /// For async* generators: flag indicating this is a generator execution
   bool get isGenerator => generatorStreamController != null;
 
-  /// A `break` or `continue` waiting for the `finally` blocks it crosses
-  /// (SCF6). Set when the jump leaves a try with a non-empty finally on its
+  /// A `break` or `continue` waiting for the `finally` blocks it crosses.
+  /// Set when the jump leaves a try with a non-empty finally on its
   /// way to [PendingJump.target]; consulted where each of those finallys ends;
   /// replaced by a `return`, a `throw` or another jump that leaves the
   /// running finally, as Dart replaces an abrupt completion.
   PendingJump? pendingJump;
 
-  /// For async* generators: what the listener has asked for (SCF4). Null
+  /// For async* generators: what the listener has asked for. Null
   /// outside a generator.
   AsyncGeneratorGate? generatorGate;
 
@@ -432,7 +430,7 @@ class AsyncExecutionState {
   });
 }
 
-/// The link from an `async*` body back to its listener (SCF4).
+/// The link from an `async*` body back to its listener.
 ///
 /// Without it a generator ran to completion whatever its subscriber did: a
 /// `yield` added its value and suspended on an already-completed future, so
@@ -514,7 +512,7 @@ class AsyncSuspensionRequest {
 
   /// The `await` site that produced this suspension, when there is one.
   ///
-  /// SCC40: this is what lets the resolved value be filed against its own await
+  /// This is what lets the resolved value be filed against its own await
   /// expression in [AsyncExecutionState.resolvedAwaitResults] instead of a
   /// single per-frame slot shared by every await in the statement. Null for
   /// suspensions the state machine raises itself (yield, await-for stream

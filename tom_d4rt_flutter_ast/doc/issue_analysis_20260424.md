@@ -44,7 +44,7 @@ means `type: "error"` with no accompanying `testDone result:"failure"` — i.e.
 the test crashed or the transport failed.
 
 | # | Suite | Pass | Skip | Fail | Error | Notes |
-|---|---|---:|---:|---:|---:|---|
+| --- | --- | ---: | ---: | ---: | ---: | --- |
 | 1 | essential_classes | 108 | 0 | 0 | 0 | clean |
 | 2 | important_classes | 163 | 5 | 1 | 0 | `codecs_test.dart` (ByteData) |
 | 3 | secondary_classes | 611 | 40 | 3 | 0 | `gesture_detector_adv`, `widgets_binding`, `widgets_binding_observer` |
@@ -72,7 +72,7 @@ the recommended fix site. Bucket names mirror the language used in
 
 ### A. Bridge registration — `WidgetsBindingObserver` not a mixin
 
-```
+```text
 Runtime Error: Bridged class 'WidgetsBindingObserver' cannot be used as a
 mixin. Set canBeUsedAsMixin=true when registering the bridge.
 ```
@@ -92,7 +92,7 @@ observer interface — exactly the shape that needs the flag.
 
 ### B. Generic constructor factory — `ValueNotifier<T>` null-cast (8 scripts)
 
-```
+```text
 Runtime Error: Error in generic constructor factory for 'ValueNotifier':
 type 'Null' is not a subtype of type 'T' in type cast
 ```
@@ -110,7 +110,7 @@ Seen with T ∈ `{int, String, LogicalKeyboardKey, Offset, ChildVicinity, bool}`
 - `widgets/render_two_dimensional_viewport_test.dart` (hardly_relevant_5) — `<ChildVicinity>`
 - `widgets/restorable_bool_n_test.dart` (hardly_relevant_5) — `<bool>`
 
-**Pattern:** the RC-2 generic-constructor factory emitted by the generator for
+**Pattern:** the generic-constructor factory emitted by the generator for
 `ValueNotifier<T>` appears to pass `null` as the seed when T is non-nullable,
 and the downstream cast blows up. This is the same class of bug as the
 cluster-closed GEN-0xx generic factory fixes — this batch just widens the
@@ -126,7 +126,7 @@ the D4 helper.
 
 ### C. Operator `==` declared `Object` instead of `Object?` (3 classes)
 
-```
+```text
 Runtime Error: Native error during bridged operator '==' on X:
 Argument Error: Invalid parameter "other": expected Object, got Null
 ```
@@ -148,7 +148,7 @@ the fix in `tom_d4rt` and `tom_d4rt_ast`.
 
 ### D. Stdlib gap — `ByteData` undefined (2 scripts)
 
-```
+```text
 Runtime Error: Undefined variable: ByteData
 ```
 
@@ -165,7 +165,7 @@ demo.
 
 ### E. Widget coercion — `InterpretedInstance` passed where `Widget` expected
 
-```
+```text
 Runtime Error: Native error during default bridged constructor for 'Container':
 Argument Error: Invalid parameter "children": expected Widget,
 got InterpretedInstance(_DemoPriorityParentDataWidget)
@@ -187,7 +187,7 @@ emission for Widget children, and the interpreter-side coercion helper in
 
 ### F. RenderObject subclass coercion — `BoxHitTestEntry.target`
 
-```
+```text
 Runtime Error: Native error during default bridged constructor for
 'BoxHitTestEntry': Argument Error: Invalid parameter "target":
 expected RenderBox, got InterpretedInstance(_MockRenderBox)
@@ -203,7 +203,7 @@ path as E.
 
 ### G. Bridged mixin getter — `RestorationMixin.context`
 
-```
+```text
 Runtime Error: Undefined variable: context
 (Original error: Native error in bridged mixin getter 'context':
 Argument Error: Invalid target: expected RestorationMixin,
@@ -222,7 +222,7 @@ getters.
 
 ### H. Late-init template defects — **CLOSED (cluster 18)**
 
-```
+```text
 Runtime Error: Undefined variable: _value (Original error:
 LateInitializationError: Late variable '_value' without initializer is
 accessed before being assigned.)
@@ -298,7 +298,7 @@ for the full closure write-up and regression numbers.
 
 ### I. Bridged field access on child instance — `_rootRuntimeType`, `_children` — RESOLVED (2026-04-25)
 
-```
+```text
 Runtime Error: Undefined variable: _rootRuntimeType (Original error:
 Native error during bridged operator '==' on RootElement:
 Argument Error: Invalid parameter "other": expected Object, got Null)
@@ -340,13 +340,14 @@ actually enabled. Switched the two hot interpolation sites
 Bridge regeneration was not required.
 
 **Regression battery delta (vs. baseline):** +16 passes, 0 regressions
-(gii +6, important +1, secondary +3, hr5 +6; essential unchanged). See
+(gii +6, important +1, secondary +3, hardly_relevant_5 +6; essential
+unchanged). See
 cluster 19 in `tom_d4rt_flutterm/doc/interpreter_issues.md` for full
 numbers.
 
 ### J. `CustomPainter.preset` undefined — RESOLVED by bucket #9 fix (2026-04-25)
 
-```
+```text
 Runtime Error: Undefined property or method 'preset' on bridged instance of
 'CustomPainter'.
 ```
@@ -376,7 +377,7 @@ secondary suite. Verified post-bucket-#9: full secondary suite reports
 
 ### K. Iterable.toList wrapping sub-errors — RESOLVED (2026-04-25, cluster 20)
 
-```
+```text
 Runtime Error: Native error during bridged method call 'toList' on Iterable:
 Runtime Error: Undefined property or method 'first' on bridged instance of 'String'.
 
@@ -404,6 +405,7 @@ ran *before* `BridgedClass.isAssignable` was consulted. Result: every
 "Undefined property or method 'X' on bridged instance of 'String'".
 
 **Fix (cluster 20):** Re-ordered `toBridgedInstance` resolution to
+
 1) direct type lookup → 2) `isAssignable` iteration → 3) name-based
 fallbacks. `isAssignable` now correctly identifies `StringCharacters`
 as `Characters`. Mirrored in `tom_d4rt` and `tom_d4rt_ast`. See
@@ -411,7 +413,7 @@ as `Characters`. Mirrored in `tom_d4rt` and `tom_d4rt_ast`. See
 
 ### L. Constructor-parameter validation — `ImageFilter.matrix` — RESOLVED (2026-04-25, cluster 21)
 
-```
+```text
 Runtime Error: Native error during bridged constructor 'matrix' for class
 'ImageFilter': Invalid argument(s): "matrix4" must have 16 entries.
 ```
@@ -451,7 +453,7 @@ cluster 21 for details.
 
 ### M. Inactive-element `findRenderObject` — RESOLVED (2026-04-25, cluster 22)
 
-```
+```text
 Runtime Error: Native error during bridged method call 'findRenderObject' on
 X: Cannot get renderObject of inactive element.
 ```
@@ -476,7 +478,7 @@ bridge boundary) and will be addressed independently.
 
 ### N. Map-literal bitwise operators on `WidgetState` / `BridgedEnumValue` — RESOLVED (2026-04-25, cluster 23)
 
-```
+```text
 Runtime Error: Operand for unary '~' must be an int or have an operator
 defined, but was BridgedEnumValue. (in Map literal)
 
@@ -514,7 +516,7 @@ behind the generic `Unsupported binary operator "|"` message.
 
 ### O. `List.generate` `?.` / null-safety in bridged factory — RESOLVED 2026-04-25 (cluster 24)
 
-```
+```text
 Runtime Error: Error during bridged constructor 'generate' for class 'List':
 Cannot invoke method 'withValues' on null. Use '?.' for null-aware method
 invocation.
@@ -541,7 +543,7 @@ full root-cause and fix narrative.
 
 **Status:** RESOLVED in **Cluster 25** (`tom_d4rt_flutterm/doc/interpreter_issues.md`).
 
-```
+```text
 Runtime Error: Native error during default bridged constructor for 'Navigator':
 Argument Error: Invalid parameter "transitionDelegate":
 expected TransitionDelegate<dynamic>, got InterpretedInstance(_InstantTransitionDelegate)
@@ -642,7 +644,7 @@ The fix has three parts: (1) register `Intent` and `ThemeExtension` interface pr
 >   scope for cluster 26.
 
 | Script | Message | Disposition |
-|---|---|---|
+| --- | --- | --- |
 | `widgets/window_scope_test.dart` | `Assertion failed: No _DemoWindowScope found in context` | **escalated** — own cluster (interpreted-extends-bridged InheritedWidget proxy gap) |
 | `widgets/render_custom_multi_child_layout_box_test.dart` | (n/a) | **resolved** — moved to `timeout_tests_test.dart` (skipped) |
 | `widgets/render_custom_paint_test.dart` | (n/a) | **resolved** — moved to `timeout_tests_test.dart` (skipped) |
@@ -674,7 +676,7 @@ Top emitters (best-effort attribution — nearest preceding nav line in
 combined.log.txt; see `combined.log.txt` for exact sequence):
 
 | Count | Script (attributed) |
-|---:|---|
+| ---: | --- |
 | 69 | `widgets/navigation_toolbar_test.dart` (83 per nav-line attribution — overlap with the next script's setup) |
 | 13 | `widgets/standard_component_type_test.dart` |
 | 6 | `widgets/html_element_view_test.dart` |
@@ -708,7 +710,7 @@ running `dart_ui/image_sampler_slot_test.dart`. The first symptom is a 30 s
 timeout on that script, followed by 10 more timeouts, and then every
 subsequent script surfaces:
 
-```
+```text
 Bad state: Transport failure while running "dart_ui/…_test.dart"
 ```
 
@@ -731,7 +733,7 @@ line). The test-app server accepted the bundle, then stopped responding —
 most likely the D4rt interpreter is hanging inside an `ImageSampler` /
 `ImageFilter` bridge call. Worth manually re-running just that script:
 
-```
+```text
 flutter test test/hardly_relevant_classes_1_test.dart \
   --name 'image_sampler_slot_test.dart'
 ```
@@ -756,11 +758,11 @@ and watching the test-app logs.
 In decreasing order of impact (scripts closed per fix):
 
 | Priority | Cluster | Bucket | Scripts closed |
-|---|---|---|---:|
+| --- | --- | --- | ---: |
 | 1 | Generic `ValueNotifier<T>` null-cast | B | 8 |
 | 2 | `operator ==` `Object?` nullable | C | 5 |
 | 3 | Widget / RenderObject subclass coercion | E, F, P | 6 |
-| 4 | `WidgetState` enum operators (`|`, `~`) in map literals | N | 2 |
+| 4 | `WidgetState` enum operators (`\|`, `~`) in map literals | N | 2 |
 | 5 | `canBeUsedAsMixin=true` for observer mixins | A | 3 |
 | 6 | `ByteData` stdlib bridge | D | 2 |
 | 7 | Bridged mixin getter target unwrap | G | 1 |
@@ -779,4 +781,3 @@ the analysis was derived from, not as paths to open.
 - Per-suite JSON reporter: `*_test.result.json`
 - Per-suite text log: `*_test.log.txt`
 - Live cluster tracker: `doc/interpreter_issues.md`
-- Quest overview: `_ai/quests/d4rt/overview.d4rt.md`

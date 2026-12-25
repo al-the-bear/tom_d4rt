@@ -2,7 +2,7 @@
 // D4rt test script: Deep Demo for CupertinoButtonSize from cupertino
 // CupertinoButtonSize enum defines iOS-style button sizes: small, medium, large
 // Part of the Cupertino design system for iOS-like Flutter apps
-import 'package:flutter/cupertino.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 
 dynamic build(BuildContext context) {
   print(

@@ -8,7 +8,7 @@
 // dismiss, moveCursorForwardByWord, moveCursorBackwardByWord, focus,
 // scrollToOffset, expand, collapse — with bit-index visualisation,
 // platform mappings, gesture mock-ups and code samples.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'dart:ui' as ui;
 
 dynamic build(BuildContext context) {

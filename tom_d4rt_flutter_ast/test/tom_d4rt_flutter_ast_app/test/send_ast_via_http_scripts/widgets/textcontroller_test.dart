@@ -1,7 +1,7 @@
 // ignore_for_file: avoid_print, deprecated_member_use, sort_child_properties_last
 // D4rt deep visual demo: TextEditingController API surface — "Cobalt Inkwell" theme.
 // Static snapshot only; no listeners, no live state, no runtime mutation.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('TextEditingController deep visual demo (Cobalt Inkwell) — start');

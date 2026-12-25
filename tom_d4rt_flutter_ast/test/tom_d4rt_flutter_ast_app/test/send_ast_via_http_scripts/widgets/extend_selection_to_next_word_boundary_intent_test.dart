@@ -2,7 +2,7 @@
 // Deep demo: ExtendSelectionToNextWordBoundaryIntent — extending the selection
 // extent to the boundary of the next word in a given direction while the
 // selection base (anchor) stays fixed.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   // ---------------------------------------------------------------------------

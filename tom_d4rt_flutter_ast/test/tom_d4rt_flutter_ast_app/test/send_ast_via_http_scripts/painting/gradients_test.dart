@@ -2,7 +2,7 @@
 // D4rt test script: Deep visual demonstration of the painting Gradient family.
 // Covers Gradient (abstract), LinearGradient, RadialGradient, SweepGradient,
 // TileMode interaction, GradientRotation, Gradient.lerp and real-world usage.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ============================================================
 // Helper: section header banner

@@ -1,7 +1,7 @@
 // ignore_for_file: avoid_print
 // D4rt test script: Tests PreviousFocusAction from widgets
 // Deep Demo: Visual demonstration of reverse focus traversal action
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('PreviousFocusAction Deep Demo executing');

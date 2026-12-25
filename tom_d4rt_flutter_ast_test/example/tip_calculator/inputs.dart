@@ -15,7 +15,7 @@
 // All callbacks are owned by the parent. This widget is stateful only
 // to host its `FocusNode`s (it does NOT own the controller — the
 // parent does that so the controller survives currency changes).
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class TipInputs extends StatefulWidget {
   final TextEditingController billController;

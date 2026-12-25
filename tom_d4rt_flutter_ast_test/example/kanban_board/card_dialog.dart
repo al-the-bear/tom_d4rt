@@ -11,7 +11,7 @@
 //   * Cancel / barrier dismiss → returns `null`
 //
 // The home widget interprets `null` as "no change".
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'board.dart';
 

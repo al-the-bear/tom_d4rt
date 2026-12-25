@@ -18,7 +18,7 @@
 //   6. Practical use cases for each behavior
 //
 // ═══════════════════════════════════════════════════════════════════════════
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ═══════════════════════════════════════════════════════════════════════════
 // CONSTANTS – Pink / Teal theme

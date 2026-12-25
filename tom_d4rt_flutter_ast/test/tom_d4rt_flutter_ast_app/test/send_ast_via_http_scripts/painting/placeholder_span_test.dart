@@ -8,7 +8,7 @@
 // This demo renders eleven richly styled sections using gradient cards,
 // shadow stacks, and real Text.rich(...) examples. Color theme: cyan/teal,
 // indicating "inline flowing" content.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('PlaceholderSpan Deep Demo executing');

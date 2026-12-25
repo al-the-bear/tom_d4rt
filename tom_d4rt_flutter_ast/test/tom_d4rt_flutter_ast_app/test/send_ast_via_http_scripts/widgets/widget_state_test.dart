@@ -10,7 +10,7 @@
 // Glossary - each instrumented off of a single live Set<WidgetState>.
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ═══════════════════════════════════════════════════════════════════════════
 // Palette - brushed steel, amber/teal/crimson annunciators, engraved brass.

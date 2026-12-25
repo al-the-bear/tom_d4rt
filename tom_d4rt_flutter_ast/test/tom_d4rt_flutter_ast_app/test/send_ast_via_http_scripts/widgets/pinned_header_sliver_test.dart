@@ -3,7 +3,7 @@
 // Demonstrates PinnedHeaderSliver: a sliver that pins its child at the
 // top of the viewport as the user scrolls. Useful for persistent headers,
 // sticky section titles, and mini toolbars inside scrollable areas.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('PinnedHeaderSliver Deep Demo executing');

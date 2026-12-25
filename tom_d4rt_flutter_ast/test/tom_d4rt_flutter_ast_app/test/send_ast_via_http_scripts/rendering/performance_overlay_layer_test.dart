@@ -19,7 +19,7 @@
 //
 // This demo visualizes the PerformanceOverlayLayer and PerformanceOverlay widget.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ═══════════════════════════════════════════════════════════════════════════════
 // COLOR DEFINITIONS

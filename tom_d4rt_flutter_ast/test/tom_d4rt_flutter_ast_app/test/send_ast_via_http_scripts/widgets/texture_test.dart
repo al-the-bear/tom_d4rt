@@ -4,7 +4,7 @@
 // (video frames, camera feeds, platform views) by referencing a texture
 // ID registered with the Flutter engine. Covers concept, API, platform
 // integration, video playback, camera feeds, performance, and lifecycle.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('Texture Deep Demo executing');

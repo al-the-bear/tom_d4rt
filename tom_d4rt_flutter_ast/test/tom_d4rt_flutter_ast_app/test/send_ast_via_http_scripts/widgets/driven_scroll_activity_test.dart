@@ -5,7 +5,7 @@
 // (Simulation-based tween).  Created by ScrollPosition.animateTo()
 // and moveTo().  It is the mechanism behind smooth programmatic
 // scrolling in Flutter.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('DrivenScrollActivity Deep Demo executing');

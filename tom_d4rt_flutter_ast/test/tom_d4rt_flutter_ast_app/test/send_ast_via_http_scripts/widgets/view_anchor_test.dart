@@ -3,7 +3,7 @@
 // Demonstrates ViewAnchor, a widget that renders a secondary view tree
 // anchored to a primary widget, enabling multi-view rendering patterns
 // like overlays and floating panels that persist across view boundaries.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('ViewAnchor Deep Demo executing');

@@ -5,7 +5,7 @@
 // It is part of the low-level semantics pipeline that enables screen readers,
 // switch access, and other assistive technologies.
 import 'dart:ui' as ui;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/semantics.dart';
 
 dynamic build(BuildContext context) {

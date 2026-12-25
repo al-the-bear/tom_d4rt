@@ -1,12 +1,12 @@
 import 'package:tom_d4rt/d4rt.dart';
 
-// ghissues73: a write into a collection the script created with written type
+// A write into a collection the script created with written type
 // arguments (`<String>[]`, `<String, int>{}`, `Map<String, int>()`) is
 // checked against them, as Dart's covariance check does at run time:
 // `(<String>[] as dynamic).add(1)` throws
 // `type 'int' is not a subtype of type 'String' of 'value'`.
 //
-// Only a collection with recorded arguments (ghissues67) is checked; an
+// Only a collection with recorded arguments is checked; an
 // untyped literal, a native collection, and native code writing into the same
 // object are not. An `int` into a `double` collection widens, as an integer
 // literal does in Dart's typed context: the interpreter cannot tell

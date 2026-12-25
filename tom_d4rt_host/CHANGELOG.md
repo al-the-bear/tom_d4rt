@@ -1,3 +1,12 @@
+# Changelog
+
+## 0.3.0
+
+### Changed — requires Dart 3.14
+
+Requires Dart 3.14 (`sdk: ^3.14.0`); Dart 3.13 and older consumers keep
+0.2.0.
+
 ## 0.2.0
 
 ### Added — async scripts (dasy1)

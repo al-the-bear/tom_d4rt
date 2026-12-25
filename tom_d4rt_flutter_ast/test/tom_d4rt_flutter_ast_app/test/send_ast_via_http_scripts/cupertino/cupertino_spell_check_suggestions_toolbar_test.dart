@@ -28,7 +28,7 @@
 // Default suggestion limit on iOS toolbar: _kMaxSuggestions == 3 plus a
 // "No Replacements Found" placeholder when the suggestion list is empty.
 
-import 'package:flutter/cupertino.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:flutter/services.dart';
 
 // ---------------------------------------------------------------------------

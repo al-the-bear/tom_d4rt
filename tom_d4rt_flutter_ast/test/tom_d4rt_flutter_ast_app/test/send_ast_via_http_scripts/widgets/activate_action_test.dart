@@ -5,7 +5,7 @@
 // on a focused widget. Covers the Actions/Intents/Shortcuts chain, default
 // activation paths for standard widgets, custom overrides, focus traversal,
 // and the relationship between ActivateAction and ButtonActivateIntent.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('ActivateAction Deep Demo executing');

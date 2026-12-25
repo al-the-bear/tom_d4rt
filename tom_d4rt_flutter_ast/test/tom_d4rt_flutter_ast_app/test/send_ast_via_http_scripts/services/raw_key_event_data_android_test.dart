@@ -9,7 +9,7 @@
 // renders static cards illustrating each field, the META_*_ON bit constants
 // it inspects, and the sibling RawKeyEventData* subclasses on other
 // platforms.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ---------------------------------------------------------------------------
 // Modifier bit constants — values mirror those in

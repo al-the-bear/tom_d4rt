@@ -1,39 +1,26 @@
-// DART313B1: the members Dart 3.13 added to bridged classes.
+// DART313B1: the members Dart 3.13 added to bridged classes, and the rule for
+// SDK members newer than the floor.
 //
-// Dart 3.13 added `int.oneBitCount`, `int.trailingZeroBitCount`,
-// `Future.pause`, `List.unmodifiableOf`, `Map.unmodifiableOf` and an
-// isolate-embedding API on `Isolate`. The packages declare `sdk: ^3.10.4`, so a
-// bridge may not reference a 3.13 member directly. The five usable ones are
-// bridged with an exact equivalent that every supported SDK has (the SDK's own
-// bit-count algorithm, `Future.delayed`, `unmodifiable`), so a script gets the
-// same answer on any host SDK. The eight `Isolate` members are declined (see
-// the limitations doc and F-DART313B1-3 in
-// `stdlib/intentionally_unbridged_test.dart`).
+// The packages declare `sdk: ^3.14.0`, so `int.oneBitCount`,
+// `int.trailingZeroBitCount`, `Future.pause`, `List.unmodifiableOf` and
+// `Map.unmodifiableOf` (added in Dart 3.13) are bridged directly to the native
+// members. The isolate-embedding members Dart 3.13 also added to `Isolate` were
+// removed again in Dart 3.14, so there is nothing to bridge or decline
+// (F-DART313B1-3 in `stdlib/intentionally_unbridged_test.dart`).
 //
-// The stdlib member audit measures only the surface every supported SDK has
+// The stdlib member audit measures only the surface the floor SDK has
 // (`auditSdkFloor` in `tool/stdlib_member_diff.dart`), so its baseline and
-// figures are the same on every SDK. F-DART313B1-5 holds what it leaves out to
-// the same rule: every SDK member newer than the floor, on every bridged class,
-// is bridged or declined.
+// figures are the same on every supported SDK. F-DART313B1-5 holds what it
+// leaves out to the same rule: every SDK member newer than the floor, on every
+// bridged class, is bridged or declined.
 
 import 'dart:io';
 
 import 'package:test/test.dart';
-import 'package:tom_d4rt/src/stdlib/core/int.dart';
 import 'package:tom_d4rt/src/unbridged_reasons.dart';
 
 import '../tool/stdlib_member_diff.dart';
 import 'interpreter_test.dart';
-
-/// Whether the running SDK is Dart 3.13 or newer, where the native members
-/// exist to compare against.
-final bool _sdkHas313 = () {
-  final match = RegExp(r'^(\d+)\.(\d+)').firstMatch(Platform.version);
-  if (match == null) return false;
-  final major = int.parse(match.group(1)!);
-  final minor = int.parse(match.group(2)!);
-  return major > 3 || (major == 3 && minor >= 13);
-}();
 
 void main() {
   group('DART313B1: the Dart 3.13 members, on every SDK', () {
@@ -64,8 +51,8 @@ void main() {
       );
     });
 
-    test('F-DART313B1-2: on Dart 3.13 or newer the bit counts equal the '
-        "native int's [2026-11-09]", () {
+    test("F-DART313B1-2: the bit counts equal the native int's "
+        '[2026-11-09]', () {
       final values = <int>[
         for (var i = -300; i <= 300; i++) i,
         for (var s = 0; s < 64; s++) ...[1 << s, (1 << s) - 1, -(1 << s)],
@@ -73,16 +60,20 @@ void main() {
         -0x8000000000000000,
         0x0123456789ABCDEF,
       ];
-      for (final v in values) {
-        final native = v as dynamic;
-        expect(intOneBitCount(v), native.oneBitCount, reason: '$v.oneBitCount');
-        expect(
-          intTrailingZeroBitCount(v),
-          native.trailingZeroBitCount,
-          reason: '$v.trailingZeroBitCount',
-        );
-      }
-    }, skip: _sdkHas313 ? false : 'the native members exist from Dart 3.13');
+      // The minimum has no decimal literal; it is written in hex.
+      String literal(int v) =>
+          v == -0x8000000000000000 ? '-0x8000000000000000' : '$v';
+      final list = values.map((v) => '(${literal(v)})').join(', ');
+      expect(
+        execute(
+          'main() => [$list].map((v) => [v.oneBitCount, '
+          'v.trailingZeroBitCount]).toList();',
+        ),
+        [
+          for (final v in values) [v.oneBitCount, v.trailingZeroBitCount],
+        ],
+      );
+    });
 
     test('F-DART313B1-4: Future.pause completes with no value after its '
         'duration [2026-11-09]', () async {
@@ -128,9 +119,11 @@ void main() {
       final env = buildFullyRegisteredEnvironment();
       final unaccounted = <String>[];
       var newer = 0;
+      var examined = 0;
       for (final name in env.bridgedClassNames) {
         final bc = env.findBridgedClassByName(name);
         if (bc == null || bc.nativeType == Function) continue;
+        examined++;
         final members = sdkMembersNewerThanFloor(bc.nativeType);
         bool declined(String m) =>
             kUnbridgedMemberReasons.containsKey('$name.$m');
@@ -157,21 +150,17 @@ void main() {
           }
         }
       }
-      if (!_sdkHas313) {
-        markTestSkipped(
-          'this SDK has $newer member(s) newer than the audit floor; '
-          'the Dart 3.13 members exist only on 3.13 or newer',
-        );
-      } else {
-        // Anti-vacuity: 3.13 has the thirteen this todo found.
-        expect(newer, greaterThanOrEqualTo(13));
-      }
+      // No lower bound on `newer`: it is zero on the floor SDK, and a newer SDK
+      // adds what it adds. The walk over the bridged classes is the
+      // anti-vacuity check.
+      expect(examined, greaterThan(100));
       expect(
         unaccounted,
         isEmpty,
         reason:
-            'These SDK members are newer than the SDK floor the packages '
-            'declare, so the member audit leaves them out, and nothing else '
+            'Of the $newer SDK members newer than the SDK floor the packages '
+            'declare, these are not accounted for. They are newer than the '
+            'floor, so the member audit leaves them out, and nothing else '
             'accounts for them:\n  ${unaccounted.join('\n  ')}\n\n'
             'Bridge each one with an equivalent every supported SDK has, or '
             'decline it in kUnbridgedMemberReasons with a limitations-doc row.',

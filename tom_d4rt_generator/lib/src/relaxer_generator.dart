@@ -63,7 +63,7 @@ class RelaxerGenerationResult {
   final List<String> warnings;
 
   /// The part files written beside [outputFile] when the relaxer output was
-  /// too large for one file (relaxsize1); empty when it fits in one.
+  /// too large for one file; empty when it fits in one.
   final List<String> partFiles;
 
   /// Every file written: [outputFile] and its [partFiles].
@@ -110,10 +110,9 @@ class _RelaxerTarget {
 // Main entry point
 // =============================================================================
 
-/// The largest relaxer output, in bytes, that is written as one file
-/// (relaxsize1).
+/// The largest relaxer output, in bytes, that is written as one file.
 ///
-/// Above it the RC-2 generic constructor factories - one per constructor,
+/// Above it the generic constructor factories - one per constructor,
 /// each a dispatch function with its bounded leaves - move into `part` files
 /// beside the relaxer file, packed in order up to this size each. A part file
 /// belongs to the same library, so the factories keep their private names
@@ -121,8 +120,8 @@ class _RelaxerTarget {
 ///
 /// Why: the Flutter twins' relaxer file reached 93 MB at generator 1.63.0,
 /// and GitHub refuses a push with a file above 100 MB (and warns above
-/// 50 MB). The files are written as emitted (genfmt1 removed
-/// the formatter, which had added about a quarter), so a part is at most
+/// 50 MB). The files are written as emitted, without the formatter (which
+/// would add about a quarter), so a part is at most
 /// 25 MB, half the twins' 50 MB guard.
 const int defaultRelaxerMaxFileBytes = 25 * 1000 * 1000;
 
@@ -136,8 +135,9 @@ String relaxerPartFileName(String relaxerFileName, int index) {
   return '${stem}_part$index.b.dart';
 }
 
-/// Marks where the RC-2 factory functions go in the main relaxer file: inline
-/// when the output fits in one file, removed when they move to part files.
+/// Marks where the generic constructor factory functions go in the main
+/// relaxer file: inline when the output fits in one file, removed when they
+/// move to part files.
 const String _rc2FactoriesMarker = '// @@d4rtgen-rc2-factories@@\n';
 
 /// Generates relaxer wrapper classes and factory functions.
@@ -158,14 +158,15 @@ const String _rc2FactoriesMarker = '// @@d4rtgen-rc2-factories@@\n';
 ///   so relaxer output is written through the build asset writer rather than
 ///   `dart:io`. When null, the file is written directly under [projectPath].
 /// - [importedNames]: the names the relaxer file's imports
-///   ([relaxerImportUris]) make nameable (ghissues55). Given, a bridged class
+///   ([relaxerImportUris]) make nameable. Given, a bridged class
 ///   is a wrapper target or type argument exactly when its name is in it -
 ///   independent of how its source file is spelled; a bridged class whose
 ///   name is ambiguous there is skipped with a warning naming the libraries.
 ///   Null keeps the path-based scope rule ([bridgedClassNames] rescues a
 ///   bridged `package:<pkg>/src/` class).
 /// - [maxFileBytes]: the largest output written as one file; above it the
-///   RC-2 factories move into part files (see [defaultRelaxerMaxFileBytes]).
+///   generic constructor factories move into part files (see
+///   [defaultRelaxerMaxFileBytes]).
 ///   Parts are written only when the generator writes the files itself: a
 ///   build_runner [writeFile] sink can only write its declared output, so
 ///   there the output stays one file and a warning names its size.
@@ -261,7 +262,7 @@ Future<RelaxerGenerationResult> generateRelaxers({
     stub.writeln('void registerRelaxers() {}');
     stub.writeln();
     stub.writeln(
-      '/// No-op: no RC-2 generic constructor factories for this package.',
+      '/// No-op: no generic constructor factories for this package.',
     );
     stub.writeln('void registerGenericConstructors() {}');
     final outputFilePath = await emit(stub.toString());
@@ -273,7 +274,7 @@ Future<RelaxerGenerationResult> generateRelaxers({
     );
   }
 
-  // sce46: scan for user-defined relaxers BEFORE the early bails.
+  // Scan for user-defined relaxers BEFORE the early bails.
   //
   // This used to run at Step 3, after both exits below had already returned a
   // stub — so a package whose only relaxer content is hand-written user
@@ -338,7 +339,7 @@ Future<RelaxerGenerationResult> generateRelaxers({
       ? null
       : _buildReducedTypeArgAllowlist(config, genericExtractionSites);
 
-  // ghissues55: a bridged class whose name two imported libraries export
+  // A bridged class whose name two imported libraries export
   // from different declarations cannot be written unprefixed; it is left out
   // (by [_isReachableViaBarrels]) and named here once.
   if (importedNames != null) {
@@ -364,9 +365,10 @@ Future<RelaxerGenerationResult> generateRelaxers({
     importedNames: importedNames,
   );
 
-  // sce46: `userRelaxers.isEmpty` for the same reason as Step 1 — a package
-  // with no RC-2-eligible class but a hand-written relaxer has nothing to put
-  // in `targets` and still has something to register.
+  // `userRelaxers.isEmpty` for the same reason as Step 1 — a package
+  // with no class eligible for a generic constructor factory but a
+  // hand-written relaxer has nothing to put in `targets` and still has
+  // something to register.
   if (targets.isEmpty && userRelaxers.isEmpty) {
     warn('No relaxer targets identified after filtering');
     return emitStub('No relaxer targets after filtering');
@@ -492,12 +494,11 @@ Future<RelaxerGenerationResult> generateRelaxers({
     for (final entry in userRelaxers) {
       (factoryNames[entry.baseTypeName] ??= []).add(entry.factoryFunctionName);
     }
-    // scd12: these imports used to be collected into `userImportBuf` and
-    // dropped on the floor, so `registerRelaxers()` referenced a hand-written
-    // `relax<Type>` function the file never imported — an undefined name in
-    // generated code. The import block is already in `buffer`, so they are
-    // spliced in after the last import rather than appended (an import after a
-    // declaration is not valid Dart).
+    // These imports must reach the file: without them `registerRelaxers()`
+    // references a hand-written `relax<Type>` function the file never
+    // imports — an undefined name in generated code. The import block is
+    // already in `buffer`, so they are spliced in after the last import rather
+    // than appended (an import after a declaration is not valid Dart).
     userRelaxerImports = userImportBuf.toString();
   }
 
@@ -545,7 +546,7 @@ Future<RelaxerGenerationResult> generateRelaxers({
   );
 
   // -------------------------------------------------------------------------
-  // Step 3b: Generate RC-2 generic constructor registrations
+  // Step 3b: Generate generic constructor registrations
   // -------------------------------------------------------------------------
   final rc2Factories = <String>[];
   final genericCtorCount = _writeGenericConstructorSection(
@@ -746,9 +747,10 @@ List<_RelaxerTarget> _buildRelaxerTargets(
   }
 
   // -------------------------------------------------------------------------
-  // Step 2b: Add gen075/RC-2 classes that aren't already targets.
+  // Step 2b: Add the classes with generic constructor factories that aren't
+  // already targets.
   //
-  // These classes have RC-2 generic constructors and can be constructed with
+  // These classes have generic constructors and can be constructed with
   // erased type args (e.g., ButtonSegment<dynamic>). When such objects are
   // later passed into typed collection parameters (List<ButtonSegment<String>>),
   // the GEN-079 wrapper resolution in D4.coerceList needs a registered factory
@@ -790,7 +792,7 @@ List<_RelaxerTarget> _buildRelaxerTargets(
     if (classInfo.isAbstract || classInfo.isSealed) continue;
 
     // Build eligible type args: primitives + concrete bridged types satisfying
-    // the type parameter bound, matching RC-2 constructor coverage.
+    // the type parameter bound, matching generic constructor coverage.
     final typeParamBound = classInfo.typeParameters.values.first;
     final isUnbounded = typeParamBound == null || typeParamBound == 'Object?';
     final eligibleTypeArgs = <String>{};
@@ -824,23 +826,23 @@ List<_RelaxerTarget> _buildRelaxerTargets(
   }
 
   // -------------------------------------------------------------------------
-  // Step 2c: Expand existing targets with type args from RC-2 constructor
-  // nested generics.
+  // Step 2c: Expand existing targets with type args from generic
+  // constructor nested generics.
   //
-  // When a gen075 class has a constructor param like `Animatable<T>`, and
-  // the class handles T=Color (etc.), we need the Animatable relaxer factory
-  // to have a 'Color' case. Without this, D4.extractBridgedArg can't
-  // create $RelaxedAnimatable<Color> for the ColorTween→Animatable<Color>
-  // nullability mismatch (Fix D, failure #8).
+  // When a class with a generic constructor factory has a constructor param
+  // like `Animatable<T>`, and the class handles T=Color (etc.), we need the
+  // Animatable relaxer factory to have a 'Color' case. Without this,
+  // D4.extractBridgedArg can't create $RelaxedAnimatable<Color> for the
+  // ColorTween→Animatable<Color> nullability mismatch (Fix D, failure #8).
   // -------------------------------------------------------------------------
   final targetByName = {for (final t in targets) t.baseTypeName: t};
 
-  // GEN-094: Iterate every class that will get an RC-2 generic constructor
-  // factory, not just gen075Classes. The RC-2 factory for class X is emitted
+  // GEN-094: Iterate every class that will get a generic constructor
+  // factory, not just `gen075Classes`. The factory for class X is emitted
   // by `_writeGenericConstructorSection` for every non-abstract, non-sealed
   // single-type-param class in globalClassLookup — so the set of classes
   // whose factories pass nested `Animatable<T>`-style args is strictly
-  // larger than gen075Classes. Without this expansion, a script like
+  // larger than `gen075Classes`. Without this expansion, a script like
   // `TweenSequenceItem<Color?>(tween: ColorTween(...))` hits the 'Color'
   // case in the TweenSequenceItem factory (nullability is erased to base
   // typeName), tries to extract `Animatable<Color>` from an `Animatable<Color?>`
@@ -883,8 +885,8 @@ List<_RelaxerTarget> _buildRelaxerTargets(
         final existingTarget = targetByName[nestedBaseType];
         if (existingTarget == null) continue;
 
-        // Add all concrete bridged types to this target's rc2 module,
-        // ensuring the factory covers all types the gen075 class handles.
+        // Add all concrete bridged types to this target's `rc2` module,
+        // ensuring the factory covers all types the generic class handles.
         // GEN-094: Respect the existingTarget's type parameter bound —
         // `$RelaxedRenderObjectWithChildMixin<num>` is invalid because V
         // extends RenderObject. Only add type args that satisfy the bound.
@@ -1038,8 +1040,8 @@ void _writeImports(StringBuffer buffer, BridgeConfig config) {
 
 /// The unprefixed imports the relaxer file of [config] writes besides the D4
 /// runtime's (which is `show D4` only): `dart:async`, then every module's
-/// `barrelImport`, `dart:` before `package:`, each sorted. ghissues55 resolves
-/// their export namespaces to learn what the file can name.
+/// `barrelImport`, `dart:` before `package:`, each sorted. Their export
+/// namespaces are resolved to learn what the file can name.
 List<String> relaxerImportUris(BridgeConfig config) {
   final dartImports = <String>{};
   final packageImports = <String>{};
@@ -1887,7 +1889,7 @@ String? _packageNameOf(String projectPath) {
 ///
 /// Dart requires directives to precede declarations, and the relaxer file's
 /// import block is written long before the user-relaxer scan runs, so these
-/// cannot simply be appended (scd12).
+/// cannot simply be appended.
 /// Puts [factories] (or nothing) where [_rc2FactoriesMarker] stands.
 String _replaceRc2Marker(String source, String factories) {
   final at = source.indexOf(_rc2FactoriesMarker);
@@ -1940,7 +1942,7 @@ void _writePartHeader(
 ) {
   buffer.writeln(generatedStampLine());
   buffer.writeln(
-    '/// D4rt RC-2 generic constructor factories for ${config.name}, '
+    '/// D4rt generic constructor factories for ${config.name}, '
     'part $index of $count of `$mainName`.',
   );
   buffer.writeln('///');
@@ -2332,11 +2334,11 @@ List<UserRelaxerEntry> scanUserRelaxers(
         if (funcName.length <= 5) continue; // 'relax' + at least 1 char
         final baseTypeName = funcName.substring(5); // Strip 'relax'
 
-        // Compute the import URI relative to the project. scd12: the
-        // package name used to be omitted entirely — stripping `lib/` and
-        // prefixing `package:` yields `package:src/user_relaxers/x.dart`,
-        // which resolves nowhere. That is the GEN-119 failure mode in this
-        // path: an emitted import that no consumer can resolve.
+        // Compute the import URI relative to the project. The package name
+        // is required: stripping `lib/` and only prefixing `package:` yields
+        // `package:src/user_relaxers/x.dart`, which resolves nowhere. That is
+        // the GEN-119 failure mode in this path: an emitted import that no
+        // consumer can resolve.
         final relativePath = p.relative(file.path, from: projectPath);
         final withinLib = p.split(relativePath).skip(1).join('/');
         final owner = packageName ?? _packageNameOf(projectPath);
@@ -2494,7 +2496,7 @@ String _buildMethodCallArgs(MemberInfo method) {
 }
 
 // =============================================================================
-// RC-2: Generic Constructor Auto-Generation
+// Generic Constructor Auto-Generation
 // =============================================================================
 
 /// Primitive types that are always included in dispatches for unbounded type
@@ -2580,13 +2582,13 @@ const _rc2SkipTypes = {
   'Frustum',
 };
 
-/// Generates the RC-2 generic constructor registration section.
+/// Generates the generic constructor registration section.
 ///
 /// Returns the number of generic constructor registrations generated.
 ///
 /// Each factory function (dispatch and leaves) is written to its own entry of
 /// [factories], in order; [buffer] gets [_rc2FactoriesMarker] where they go,
-/// so the caller can put them inline or into part files (relaxsize1).
+/// so the caller can put them inline or into part files.
 int _writeGenericConstructorSection(
   StringBuffer buffer,
   List<String> factories,
@@ -2600,7 +2602,7 @@ int _writeGenericConstructorSection(
   Set<String>? bridgedClassNames,
   ImportedNames? importedNames,
 }) {
-  // Templated RC-2 generic-constructor reifiers for the configured
+  // Templated generic-constructor reifiers for the configured
   // `genericConstructors`. Each emits a `switch (typeName)` that reifies a
   // script-supplied `<T>` into a concrete native generic over a declared
   // type-arg allow-list (e.g. `GlobalKey<NavigatorState>()`). Dormant by
@@ -2637,13 +2639,14 @@ int _writeGenericConstructorSection(
   }
 
   if (eligible.isEmpty && templatedBlocks.isEmpty) {
-    // scd12: `dartscript.b.dart` calls `registerGenericConstructors()`
+    // `dartscript.b.dart` calls `registerGenericConstructors()`
     // unconditionally, and the stub path below defines it — but the stub only
     // fires when NOTHING at all was emitted. A file that has user relaxers and
-    // no RC-2-eligible class fell between the two and defined only
-    // `registerRelaxers()`, so the generated dartscript did not compile.
+    // no class eligible for a generic constructor factory falls between the
+    // two and would define only `registerRelaxers()`, so the generated
+    // dartscript would not compile.
     buffer.writeln(
-      '/// RC-2: no generic constructor factories were reachable here; the '
+      '/// No generic constructor factories were reachable here; the '
       'orchestrator calls this unconditionally, so it is defined empty.',
     );
     buffer.writeln('void registerGenericConstructors() {}');
@@ -2679,7 +2682,7 @@ int _writeGenericConstructorSection(
   buffer.writeln(
     '// =============================================================================',
   );
-  buffer.writeln('// RC-2: Generic Constructor Registrations');
+  buffer.writeln('// Generic Constructor Registrations');
   buffer.writeln(
     '// =============================================================================',
   );
@@ -2725,7 +2728,7 @@ int _writeGenericConstructorSection(
 
   // Write registerGenericConstructors() function
   buffer.writeln(
-    '/// RC-2: Register auto-generated generic constructor factories.',
+    '/// Register auto-generated generic constructor factories.',
   );
   buffer.writeln('///');
   buffer.writeln(
@@ -2793,7 +2796,7 @@ void _writeGenericConstructorFactory(
   final isUnbounded = typeParamBound == null || typeParamBound == 'Object?';
 
   buffer.writeln(
-    '/// RC-2: Generic constructor factory for `$className<$typeParamName>$ctorSuffix`.',
+    '/// Generic constructor factory for `$className<$typeParamName>$ctorSuffix`.',
   );
   // Use the GenericConstructorFactory signature with inferred types via lambda
   // in the registration call. Here we declare a plain function.
@@ -2803,7 +2806,7 @@ void _writeGenericConstructorFactory(
   buffer.writeln('  Map<String, Object?> named,');
   buffer.writeln('  List<dynamic>? typeArgs,');
   buffer.writeln(') {');
-  // ghissues42: a type argument's name keeps its `?` and its own type
+  // A type argument's name keeps its `?` and its own type
   // arguments (`int?`, `List<int>`). The switch matches the name with the
   // type arguments taken off - `List<int>` dispatches as `List`, `List<int>?`
   // as `List?` - and keeps the `?`, which selects a nullable arm or none.
@@ -2812,7 +2815,7 @@ void _writeGenericConstructorFactory(
     "? typeArgs!.first.name as String? : null;",
   );
   buffer.writeln('  if (rawTypeName == null) return null;');
-  // ghissues88: a call with a type argument lands here instead of the bridge
+  // A call with a type argument lands here instead of the bridge
   // constructor, so it refuses unknown named arguments as that one does.
   if (strictNamedArgs) {
     final check = rejectUnknownNamedArgsStatement(
@@ -2946,7 +2949,7 @@ void _writeGenericConstructorFactory(
   // crashes on `null as int`. When a required T-typed value is null and the
   // type argument is not nullable (`ValueNotifier<int>(null)` is a script
   // error the default constructor reports, and a nullable `int?` has its own
-  // arm since ghissues42), return null to fall through to the default bridge
+  // arm), return null to fall through to the default bridge
   // constructor. Its runtime-type switch sends null values to the `default:`
   // branch, producing `ValueNotifier<dynamic>(null)`.
   final guardNames = <String>[
@@ -2998,7 +3001,7 @@ void _writeGenericConstructorFactory(
         ),
       );
     }
-    // ghissues42: `X<int?>` builds `X<int?>`. Only the primitives get a
+    // `X<int?>` builds `X<int?>`. Only the primitives get a
     // nullable arm: one per bridged class would double the ~134k arms of the
     // Flutter relaxers. A nullable class argument (`X<Widget?>`) matches no
     // arm and takes the default - the bridge constructor, which infers T -
@@ -3096,7 +3099,7 @@ DispatchArm _rc2Arm(
   // Helper: substitute type param with concrete type arg
   String substituteTypeParam(String type) =>
       _rc2SubstituteTypeArg(type, typeParamName, typeArg);
-  // ghissues42: a nullable type argument (`int?`) - the exact-T params below
+  // A nullable type argument (`int?`) - the exact-T params below
   // read it as nullable, and its `double?` widens like `double`.
   final typeArgIsNullable = typeArg.endsWith('?');
   final typeArgBase = typeArgIsNullable
@@ -3128,7 +3131,7 @@ DispatchArm _rc2Arm(
         // Exact type param match (T or T?)
         if (typeArg == 'dynamic') {
           // `dynamic` admits null: the arm also serves `Object?`, which the
-          // GEN-102 guard lets through with a null value (ghissues42).
+          // GEN-102 guard lets through with a null value.
           args.add(safeName);
         } else if (typeArgBase == 'double') {
           // GEN-075c: int → double widening for primitive type-param dispatch.
@@ -3419,7 +3422,7 @@ DispatchArm _rc2Arm(
 /// [type] with the class type parameter [typeParamName] replaced by [typeArg].
 ///
 /// A nullable [typeArg] (`int?`) absorbs a `?` already on the parameter: `T?`
-/// becomes `int?`, not `int??` (ghissues42).
+/// becomes `int?`, not `int??`.
 String _rc2SubstituteTypeArg(
   String type,
   String typeParamName,
@@ -3488,8 +3491,8 @@ String generateRelaxerFactoryFunctionForTesting(
 );
 
 /// Test-only accessor for [_writeGenericConstructorFactory] (#11, bounded
-/// dispatch): the RC-2 factory of [ctor] of [cls], dispatching over
-/// [allBridgedTypes].
+/// dispatch): the generic constructor factory of [ctor] of [cls],
+/// dispatching over [allBridgedTypes].
 @visibleForTesting
 String generateGenericConstructorFactoryForTesting(
   ClassInfo cls,
@@ -3511,7 +3514,7 @@ String generateGenericConstructorFactoryForTesting(
   return buffer.toString();
 }
 
-/// Test-only accessor for the scope check behind [_isTypeInScope] (SCF32).
+/// Test-only accessor for the scope check behind [_isTypeInScope].
 @visibleForTesting
 bool isSourceInScopeForTesting(
   String sourceFile,
@@ -3519,7 +3522,7 @@ bool isSourceInScopeForTesting(
 ) => _isSourceInScope(sourceFile, inScopePackagePrefixes);
 
 bool _isSourceInScope(String sourceFile, Set<String> inScopePackagePrefixes) {
-  // SCF32: the path fragments below are `/`-separated, and a Windows source
+  // The path fragments below are `/`-separated, and a Windows source
   // path is not. Unnormalised, every Flutter class read as out of scope there
   // and the relaxer came out as an empty stub.
   final src = sourceFile.replaceAll(r'\', '/');
@@ -3533,10 +3536,11 @@ bool _isSourceInScope(String sourceFile, Set<String> inScopePackagePrefixes) {
   // corresponding package: URIs and retry.
   //
   // Without this, every Flutter class shows up as "not in scope" and the
-  // RC-2 factory expansion in Step 2c gets an empty `allConcreteBridgedTypes`
-  // — so e.g. `$RelaxedAnimatable<Color>` never lands in the relaxer,
-  // and scripts like `TweenSequenceItem<Color?>(tween: ColorTween(...))`
-  // hit the 'Color' case and null-assert on a failed extractBridgedArg.
+  // generic constructor factory expansion in Step 2c gets an empty
+  // `allConcreteBridgedTypes` — so e.g. `$RelaxedAnimatable<Color>` never
+  // lands in the relaxer, and scripts like
+  // `TweenSequenceItem<Color?>(tween: ColorTween(...))` hit the 'Color' case
+  // and null-assert on a failed extractBridgedArg.
   String? mapped;
   if (src.contains('/sky_engine/lib/ui/')) {
     mapped = 'dart:ui';
@@ -3578,7 +3582,7 @@ bool _isReachableViaBarrels(
   Set<String>? bridgedClassNames,
   ImportedNames? importedNames,
 ]) {
-  // ghissues55: given the names the relaxer file's imports make nameable
+  // Given the names the relaxer file's imports make nameable
   // (their export namespaces, ambiguous names removed), that set decides -
   // whatever the class's source file looks like (a `package:` URI or a
   // pub-cache / Flutter SDK path). The path rules below are the fallback
@@ -3597,7 +3601,7 @@ bool _isReachableViaBarrels(
   if (src.startsWith('package:')) {
     final afterPkg = src.indexOf('/');
     if (afterPkg > 0 && src.substring(afterPkg + 1).startsWith('src/')) {
-      // ghissues50 (GitHub #16): `package:flutter/src/animation/tween.dart`
+      // GitHub #16: `package:flutter/src/animation/tween.dart`
       // is under src/, yet `package:flutter/animation.dart` exports Tween.
       // Judged by the path alone, every such class was refused and the
       // relaxer file came out empty wherever a source file arrived as a
@@ -3633,7 +3637,7 @@ String _rc2SafeName(String name) {
 }
 
 // =============================================================================
-// GEN-075: RC-2 type detection and coercion helpers
+// GEN-075: generic constructor type detection and coercion helpers
 // =============================================================================
 
 /// Checks if a type is a List or Iterable type (e.g., `List<Widget>`, `Iterable<T>`).
@@ -3743,7 +3747,7 @@ String _rc2ExtractSetElementType(String setType) {
 }
 
 /// Generates a wrapper closure expression for an inline function type
-/// in an RC-2 generic constructor factory.
+/// in a generic constructor factory.
 ///
 /// Generates a properly-typed closure that dispatches to
 /// `D4.callInterpreterCallback` so that `InterpretedFunction` values

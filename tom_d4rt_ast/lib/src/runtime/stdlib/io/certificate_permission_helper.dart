@@ -1,6 +1,6 @@
 /// `CertificatePermission` gate for the `dart:io` TLS bridges.
 ///
-/// SCE74H. Every `SecurityContext` member that installs key material passes
+/// Every `SecurityContext` member that installs key material passes
 /// through here — the four path variants and the four `*Bytes` variants alike.
 ///
 /// WHY A CAPABILITY OF ITS OWN when `FilesystemPermission` already covers the
@@ -15,10 +15,9 @@
 /// path forms are therefore checked twice, here and by the filesystem gate,
 /// which is correct: they genuinely do both things.
 ///
-/// IT LIVES IN ITS OWN FILE for the reason SCD170 moved `io/socket.dart` off
-/// SCD49's allow-list — the permission idiom differs between the twins, so
-/// confining it to a helper keeps `io/tls.dart` code-identical and leaves one
-/// small recorded divergence instead of a large one.
+/// IT LIVES IN ITS OWN FILE because the permission idiom differs between the
+/// twins: confining it to a helper keeps `io/tls.dart` code-identical and
+/// leaves one small recorded divergence instead of a large one.
 library;
 
 import 'package:tom_d4rt_ast/runtime.dart';

@@ -4,7 +4,7 @@
 // in Flex layouts (Row, Column, Flex). Spacer is a convenience wrapper
 // around Expanded with an empty SizedBox child. Its flex factor controls
 // how remaining space is distributed among multiple Spacers.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('Spacer Deep Demo executing');

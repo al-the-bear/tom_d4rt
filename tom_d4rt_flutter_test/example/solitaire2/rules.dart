@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class _RuleItem {
   final IconData icon;
@@ -73,7 +73,7 @@ class RulesContent extends StatelessWidget {
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Icon(item.icon, color: Colors.white.withOpacity(0.85), size: 22),
+              Icon(item.icon, color: Colors.white.withValues(alpha: 0.85), size: 22),
               const SizedBox(width: 12),
               Expanded(
                 child: Column(
@@ -91,7 +91,7 @@ class RulesContent extends StatelessWidget {
                     Text(
                       item.body,
                       style: TextStyle(
-                        color: Colors.white.withOpacity(0.85),
+                        color: Colors.white.withValues(alpha: 0.85),
                         fontSize: 13,
                         height: 1.35,
                       ),
@@ -114,7 +114,7 @@ class RulesSide extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      color: Colors.black.withOpacity(0.25),
+      color: Colors.black.withValues(alpha: 0.25),
       child: SingleChildScrollView(
         child: Padding(
           padding: const EdgeInsets.only(top: 16, bottom: 24),
@@ -163,7 +163,7 @@ class _RulesFlipState extends State<RulesFlip> {
   @override
   Widget build(BuildContext context) {
     return Material(
-      color: Colors.black.withOpacity(0.35),
+      color: Colors.black.withValues(alpha: 0.35),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
@@ -188,7 +188,7 @@ class _RulesFlipState extends State<RulesFlip> {
                   Text(
                     _open ? 'Hide' : 'Show',
                     style: TextStyle(
-                      color: Colors.white.withOpacity(0.7),
+                      color: Colors.white.withValues(alpha: 0.7),
                       fontSize: 12,
                     ),
                   ),

@@ -46,7 +46,7 @@
 // scrubbing through a real animation timeline. The reader sees the
 // shape change frame-by-frame without ever needing a Ticker.
 // =====================================================================
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'dart:math' as math;
 import 'dart:ui' as ui;
 

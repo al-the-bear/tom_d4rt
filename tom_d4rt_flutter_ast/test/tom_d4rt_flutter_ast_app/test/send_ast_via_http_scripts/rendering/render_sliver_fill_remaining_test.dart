@@ -3,7 +3,7 @@
 // Demonstrates RenderSliverFillRemaining — the render object that sizes a
 // single non-scrollable child to fill the remaining viewport space in a
 // scrollable container. Accessed through the SliverFillRemaining widget.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('RenderSliverFillRemaining Deep Demo executing');

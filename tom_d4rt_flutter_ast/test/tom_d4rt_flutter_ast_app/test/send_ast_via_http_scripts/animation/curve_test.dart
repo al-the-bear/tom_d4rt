@@ -1,6 +1,11 @@
 // ignore_for_file: avoid_print, deprecated_member_use, sort_child_properties_last
 // D4rt test script: Tests Curve and Curves from animation
 // Deep Demo: Visual gallery of Flutter animation curves
+// ALIAS TEST: imports the deprecated `package:flutter/material.dart` on
+// purpose. The rest of the corpus imports `package:material_ui/material_ui.dart`;
+// this script checks that the old URI still loads the material_ui bridges
+// (with one warning naming both URIs). Keep the old form. The other alias
+// tests: cupertino/button_test.dart, cupertino/magnifier_test.dart.
 import 'package:flutter/material.dart';
 
 dynamic build(BuildContext context) {

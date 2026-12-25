@@ -259,7 +259,7 @@ Child nodes are embedded as nested objects; lists of children are JSON arrays. O
 
 `SAstNode.equals()` serializes both sides to `Map<String, dynamic>` and recursively compares the maps. When a `List<String> log` is passed, every discrepancy is recorded as a JSON-path string:
 
-```
+```text
 $.declarations[1].members[0].body.statements[2].expression.operator: + != -
 ```
 
@@ -269,7 +269,7 @@ This is useful for test assertions and round-trip verification.
 
 `SAstVisitor<T>` is a flat interface with one method per concrete node type, all defaulting to `visitNode(node)`. `GeneralizingSAstVisitor<T>` extends it with category-level methods that chain up to their parent category, reproducing the delegation ladder documented in the analyzer. The full chain for, say, `SSimpleIdentifier` is:
 
-```
+```text
 visitSimpleIdentifier → visitIdentifier → visitExpression
     → visitCollectionElement → visitNode
 ```
@@ -277,7 +277,7 @@ visitSimpleIdentifier → visitIdentifier → visitExpression
 ## Further documentation
 
 | Document | Purpose |
-|----------|---------|
+| --- | --- |
 | [doc/tom_ast_model_user_guide.md](doc/tom_ast_model_user_guide.md) | Differences-only orientation: the model's shape, the four capabilities (typed tree, JSON round-trip, equality/diff, visitors), and the interpreter binding-hint fields. |
 | [doc/tom_ast_model_limitations.md](doc/tom_ast_model_limitations.md) | Model-specific deltas (syntax-not-semantics, coverage tracking, JSON compatibility boundary); backlinks to the canonical interpreter limitations. |
 
@@ -292,7 +292,7 @@ language coverage are documented once in the base projects:
 
 ## Where it fits in the D4rt ecosystem
 
-```
+```text
 tom_ast_model            (this package — zero-dep serializable AST model)
     ^
     |  consumed by
@@ -314,8 +314,8 @@ Separately, `tom_d4rt` is the original analyzer-based interpreter and `tom_d4rt_
 
 This is an early-stage package at version `0.1.3`, extracted from `tom_d4rt_ast` and first independently published at `0.1.0`. The API surface may evolve as the D4rt ecosystem matures.
 
-- **Repository**: https://github.com/al-the-bear/tom_d4rt/tree/main/tom_ast_model
-- **SDK requirement**: Dart `^3.10.4`
+- **Repository**: <https://github.com/al-the-bear/tom_d4rt/tree/main/tom_ast_model>
+- **SDK requirement**: Dart `^3.14.0`
 - **License**: see `LICENSE` in the repository
 
 ## Changelog

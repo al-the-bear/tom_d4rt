@@ -33,7 +33,7 @@
 // comparison gallery -> composing callout -> pitfalls -> footer.
 //
 // Hard rules respected:
-//   * Single import: `package:flutter/material.dart`.
+//   * Single import: `package:material_ui/material_ui.dart`.
 //   * File-level analyzer ignores only; no inline `// ignore:` lines.
 //   * Static layout — no `setState`, no controllers, no `Future`,
 //     no `Stream`, no `Timer`, no `AnimationController`.
@@ -42,7 +42,7 @@
 //   * `dynamic build(BuildContext)` returns a `MaterialApp`.
 //
 // Important note about this demo: because we restrict ourselves to a
-// single `package:flutter/material.dart` import, we cannot construct
+// single `package:material_ui/material_ui.dart` import, we cannot construct
 // real `TextEditingDeltaReplacement` instances (those live in
 // `package:flutter/services.dart`).  We instead use small private data
 // holders (`_ReplacementSample`, `_FieldRow`, `_SiblingFact`) to
@@ -52,7 +52,7 @@
 // level.  The UI is the documentation; the data is the textbook.
 // =====================================================================
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ---------------------------------------------------------------------
 // Palette — chosen specifically for "replacement" mood: a calm purple

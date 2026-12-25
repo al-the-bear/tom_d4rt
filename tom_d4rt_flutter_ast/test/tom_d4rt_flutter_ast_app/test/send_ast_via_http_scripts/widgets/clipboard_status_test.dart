@@ -4,7 +4,7 @@
 // clipboard's paste-ability state: pasteable, notPasteable, or
 // unknown. Used primarily with ClipboardStatusNotifier to
 // conditionally enable/disable paste actions in toolbars and menus.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('ClipboardStatus Deep Demo executing');

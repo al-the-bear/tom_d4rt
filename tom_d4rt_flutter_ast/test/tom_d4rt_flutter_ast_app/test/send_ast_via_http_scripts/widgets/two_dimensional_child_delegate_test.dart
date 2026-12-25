@@ -21,7 +21,7 @@
 // Theme — classic chess: ivory #F0D9B5, ebony #B58863, deep green #586E26,
 // jade #8FBC8F on a parchment canvas.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // PALETTE

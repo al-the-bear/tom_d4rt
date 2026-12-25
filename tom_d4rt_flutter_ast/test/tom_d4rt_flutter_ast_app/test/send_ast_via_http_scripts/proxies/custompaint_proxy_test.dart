@@ -26,7 +26,7 @@
 //
 // Harness contract (recap):
 //   * first non-comment line is the analyzer ignore directive,
-//   * imports limited to `package:flutter/material.dart`,
+//   * imports limited to `package:material_ui/material_ui.dart`,
 //   * `dynamic build(BuildContext context)` returns a `MaterialApp`,
 //   * Scaffold → SafeArea → SingleChildScrollView → Column of section cards,
 //   * no `main()`, no `runApp()`, no `testWidgets()`.
@@ -34,7 +34,7 @@
 
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // -----------------------------------------------------------------------------
 // Section palettes.  Each section gets a distinct background/accent/ink trio

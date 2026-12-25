@@ -1,6 +1,6 @@
 // ignore_for_file: avoid_print
 // Deep demo: DeleteToNextWordBoundaryIntent — word-level text deletion
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ─────────────────────────────────────────────────────────────
 // Color palette: Burnt Sienna / Warm Sand

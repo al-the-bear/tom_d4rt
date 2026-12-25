@@ -2,7 +2,7 @@
 // D4rt test script: Deep Demo for PointMode from dart:ui
 // PointMode defines how a list of points is interpreted when drawn
 import 'dart:ui';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('=== PointMode Deep Demo ===');

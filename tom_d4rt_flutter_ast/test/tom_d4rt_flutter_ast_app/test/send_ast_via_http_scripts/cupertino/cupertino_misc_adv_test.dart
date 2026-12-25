@@ -2,8 +2,8 @@
 // D4rt deep visual test: Cupertino miscellaneous advanced field guide.
 // Profiles colors, dynamic colors, icons, themes, text themes, localizations,
 // activity indicator, list section, MediaQuery and assorted recipes.
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ============================================================================
 // PALETTE & SPACING TOKENS

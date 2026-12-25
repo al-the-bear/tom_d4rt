@@ -18,7 +18,7 @@
 // Scene 4 — ContextAction vs Action: side-by-side comparison
 // Scene 5 — Multiple ContextActions Gallery: theme-reading, tree-climbing
 // Scene 6 — Practical Patterns: real-world context-aware action scenarios
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ──────────────────────────────────────────────────────────
 // Custom Intents for our demonstrations

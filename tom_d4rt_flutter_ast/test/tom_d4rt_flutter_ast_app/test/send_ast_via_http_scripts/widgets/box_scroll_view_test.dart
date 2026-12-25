@@ -1,5 +1,5 @@
 // ignore_for_file: avoid_print, deprecated_member_use, sort_child_properties_last
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // =============================================================================
 // BoxScrollView Deep Demo
@@ -2272,12 +2272,12 @@ class _ReferenceTable extends StatelessWidget {
 //
 // This file is consumed by the d4rt AST-over-HTTP harness. The top-level
 // `dynamic build(BuildContext context)` is the contract. Inside it we only
-// use widgets from package:flutter/material.dart and we avoid plugins or
+// use widgets from package:material_ui/material_ui.dart and we avoid plugins or
 // platform channels — the harness runs the AST through the d4rt interpreter,
 // not through normal Dart compilation.
 //
 // Things to keep in mind when extending this file:
-//   * Do not add imports beyond `package:flutter/material.dart` unless the
+//   * Do not add imports beyond `package:material_ui/material_ui.dart` unless the
 //     analyzer demands it. Each extra import is a surface for the AST
 //     transport to break.
 //   * Avoid global state and Singletons. State must live inside StatefulWidget

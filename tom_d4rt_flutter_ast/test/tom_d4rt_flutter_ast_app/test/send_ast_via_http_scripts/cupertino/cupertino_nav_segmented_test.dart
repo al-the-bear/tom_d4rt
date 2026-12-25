@@ -3,7 +3,7 @@
 // Subjects:
 //   - CupertinoSegmentedControl<T>          (iOS 12 style boxed segments)
 //   - CupertinoSlidingSegmentedControl<T>   (iOS 13+ style sliding thumb)
-// Both come from package:flutter/cupertino.dart and let the user pick a single
+// Both come from package:cupertino_ui/cupertino_ui.dart and let the user pick a single
 // value out of a small fixed set. The boxed one paints a hard pill shape with
 // segment dividers; the sliding one paints a soft floating thumb behind the
 // selected segment. The two are visually different but share most semantics:
@@ -17,7 +17,7 @@
 // pins a different `groupValue` so the reader can see what each visual state
 // looks like.
 
-import 'package:flutter/cupertino.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'dart:math' as math;
 
 // ===========================================================================

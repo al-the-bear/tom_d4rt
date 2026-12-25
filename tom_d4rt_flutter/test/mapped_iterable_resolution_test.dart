@@ -22,7 +22,7 @@ import 'package:tom_d4rt_flutter/tom_d4rt_flutter.dart';
 void main() {
   test('List.map().toList() (MappedListIterable) resolves to List, not Map',
       () {
-    final flutter = SourceFlutterD4rt();
+    final flutter = FlutterD4rt();
     final result = flutter.build<Widget>('''
       import 'package:flutter/material.dart';
       Widget build() {
@@ -39,7 +39,7 @@ void main() {
 
   test('List.map -> MapEntry then re-map (MappedListIterable<int,MapEntry>)',
       () {
-    final flutter = SourceFlutterD4rt();
+    final flutter = FlutterD4rt();
     final result = flutter.execute<int>('''
       int build() {
         final items = <int>[1, 2, 3];
@@ -52,7 +52,7 @@ void main() {
   });
 
   test('Map.fromEntries from List.map MapEntries', () {
-    final flutter = SourceFlutterD4rt();
+    final flutter = FlutterD4rt();
     final result = flutter.execute<int>('''
       int build() {
         final items = <int>[1, 2, 3];

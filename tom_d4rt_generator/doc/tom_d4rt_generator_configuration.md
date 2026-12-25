@@ -9,7 +9,7 @@ links to the dedicated docs rather than re-explaining them — see
 
 > **Generated files are never hand-edited.** Every `*.b.dart` is owned by this
 > generator. To change generated output, change the config (or the generator)
-> and regenerate. See the quest rule in `_ai/quests/d4rt/overview.d4rt.md`.
+> and regenerate.
 
 ## Where configuration lives
 
@@ -103,13 +103,13 @@ that package meant to use it.
 | `relaxerOutputPath` | `String` | `lib/src/relaxers.b.dart` | Output path for the relaxer wrappers file. |
 | `priorRelaxerModules` | `List<String>` | `[]` | Upstream package names whose relaxers to import instead of re-generating. |
 | `generateAllRelaxers` | `bool` | `true` | When `true`, enumerate *every* bridged class as a candidate generic type-arg (full combinatorial B/C surface — large output). When `false`, restrict to discovered sites + `relaxerClasses` + `additionalRelaxerTypes`. |
-| `relaxerClasses` | `List` | `[]` | Extra classes kept eligible as relaxer/RC-2 type-args when `generateAllRelaxers: false`. |
+| `relaxerClasses` | `List` | `[]` | Extra classes kept eligible as relaxer and generic constructor type-args when `generateAllRelaxers: false`. |
 | `additionalRelaxerTypes` | `List<String>` | `[]` | Extra type names kept eligible when `generateAllRelaxers: false` (this is what the `scan_corpus_types` corpus scanner emits into `corpus_relaxer_allowlist.yaml`). |
 | `recreatorClasses` | `List` | `[]` | Single-type-param widgets to emit `registerGenericTypeWrapper` re-creators for. |
 | `genericInterceptors` | `List` | `[]` | Type-arg-keyed re-dispatch interceptors (e.g. `RadioGroup.maybeOf<T>`). Dormant when empty. |
-| `genericConstructors` | `List` | `[]` | Templated RC-2 generic constructor factories (e.g. `GlobalKey<NavigatorState>()`). Dormant when empty. |
+| `genericConstructors` | `List` | `[]` | Templated generic constructor factories (e.g. `GlobalKey<NavigatorState>()`). Dormant when empty. |
 | `yieldVoidCallbacks` | `bool` | `false` | Wrap every *void* bridged callback in an `async` closure that yields ~1 ms after invoking the interpreted callback, handing a slice of the event loop back. For `tom_d4rt_flutter*` configs only — keep `false` for CLI/build scripting. Non-void callbacks are left untouched. |
-| `receiverProxies` | `bool` | `true` | Make every generated proxy the receiver of its script instance (`D4.markProxyIsReceiver`): a member a script class inherits from the abstract bridged class runs on the proxy natively instead of answering null, and a script's `super.m()` runs the native member (`D4ReceiverProxy`). Emitted only for a project resolving tom_d4rt >= 1.251.0 / tom_d4rt_ast >= 0.231.0; otherwise the proxy is generated as before, with a warning. |
+| `receiverProxies` | `bool` | `true` | Make every generated proxy the receiver of its script instance (`D4.markProxyIsReceiver`): a member a script class inherits from the abstract bridged class runs on the proxy natively instead of answering null, and a script's `super.m()` runs the native member (`D4ReceiverProxy`). Emitted only for a project resolving tom_d4rt >= 1.251.0 / tom_d4rt_ast >= 0.231.0; otherwise the proxy is generated without the receiver mark, with a warning. |
 | `receiverProxyExclude` | `List<String>` | `[]` | Proxy classes (by class name) not made receivers even with `receiverProxies` on. |
 | `strictNamedArgs` | `bool` | `false` | Generated adapters that take named arguments refuse the ones their declaration does not have; see [Strict named arguments](#strict-named-arguments). A module's own `strictNamedArgs` overrides it. |
 | `omitDeprecatedBefore` | `String` | unset | Leave out what was deprecated before this SDK version (`major.minor.patch`), read from each `@Deprecated` message; see [Leaving out old deprecated API](#leaving-out-old-deprecated-api). |
@@ -162,7 +162,7 @@ which throws `ArgumentD4rtException: Entry.create: unknown named argument
   or not, so no valid Dart call is refused.
 - **Not checked:** adapters without named parameters, user bridges (they are
   hand-written) and the templated `genericConstructors` reifiers (their
-  arguments are configured by hand). The RC-2 generic-constructor factories
+  arguments are configured by hand). The generic-constructor factories
   of the relaxer file (`Box<int>(value: 1)`) are checked when the option is
   on for any module, since the relaxer file serves them all.
 - **Per module:** a module's own `strictNamedArgs` (true or false) overrides
@@ -317,7 +317,7 @@ A script's type argument is matched by its name with its own type arguments
 taken off and its `?` kept: `GlobalKey<PopupMenuButtonState<String>>` matches
 `PopupMenuButtonState`, `ValueNotifier<String?>` matches `String?`. A variant
 written with type arguments (`PopupMenuButtonState<String>`) matches verbatim,
-and each `nullableValue` variant `T` also gets a `T?` arm. The generated RC-2
+and each `nullableValue` variant `T` also gets a `T?` arm. The generated generic
 constructor factories match the same way and give the primitives (`String`,
 `int`, `double`, `bool`, `num`) a nullable arm; a nullable class argument
 (`X<Widget?>`) takes their default, the bridge constructor.

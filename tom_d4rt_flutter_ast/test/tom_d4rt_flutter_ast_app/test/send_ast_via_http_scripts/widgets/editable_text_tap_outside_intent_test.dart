@@ -2,7 +2,7 @@
 // Deep demo: EditableTextTapOutsideIntent — an intent dispatched when the
 // user taps outside an EditableText widget, enabling custom deselection,
 // unfocus, and dismiss behaviors for text fields.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ────────────────────────────────────────────────────────────
 // Theme: Royal Indigo (#283593) on Lavender Mist (#E8EAF6)

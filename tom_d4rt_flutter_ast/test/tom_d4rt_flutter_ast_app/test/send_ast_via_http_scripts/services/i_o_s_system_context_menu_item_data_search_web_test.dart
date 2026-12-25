@@ -1,6 +1,6 @@
 // ignore_for_file: avoid_print
 // Deep demo: IOSSystemContextMenuItemDataSearchWeb — iOS search-web context menu
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ─────────────────────────────────────────────────────────────
 // Color palette: Rose Gold / Soft Pink

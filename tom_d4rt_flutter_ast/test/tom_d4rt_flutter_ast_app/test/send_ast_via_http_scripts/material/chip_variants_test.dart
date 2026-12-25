@@ -11,7 +11,7 @@
 // repetition out of the source while every call site passes meaningfully
 // different inputs.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ---------------------------------------------------------------------------
 // Palette and typography helpers.

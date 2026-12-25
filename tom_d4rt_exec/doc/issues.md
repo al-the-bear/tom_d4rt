@@ -9,7 +9,7 @@ This document tracks **open interpreter issues** that require changes to `tom_d4
 ## Issue Index
 
 | ID | Description | Relevance | Comment/Reason | Status |
-|----|-------------|-----------|----------------|--------|
+| --- | --- | --- | --- | --- |
 | [INTER-001](#inter-001) | Callable class call() method not invoked | Medium | Fixed in interpreter_visitor.dart | ✅ Fixed |
 | [INTER-002](#inter-002) | Top-level setter assignment fails | Medium | Added `registerGlobalSetter` API | ✅ Fixed |
 | [INTER-003](#inter-003) | Int-to-double promotion in `extractBridgedArg` | Medium | Fixed in d4.dart | ✅ Fixed |
@@ -27,6 +27,7 @@ This document tracks **open interpreter issues** that require changes to `tom_d4
 | [Bug-14](#bug-14) | Records with named fields or >9 positional fields | High | Dart language limitation | 🚫 Won't Fix |
 
 **Status Legend:**
+
 - ⬜ TODO — Not yet fixed
 - ✅ Fixed — Resolved
 - ⚠️ Verify — May be fixed, needs verification
@@ -77,6 +78,7 @@ The generator correctly generates the `call()` method in the bridge's methods ma
 **Location:** `tom_d4rt/lib/src/interpreter_visitor.dart`
 
 When evaluating a function invocation expression where the function target is an object (not a function), the interpreter should:
+
 1. Check if the object has a `call()` method (either native or bridged)
 2. Invoke that method with the provided arguments
 
@@ -132,7 +134,7 @@ void main() {
 ##### Where It Appears
 
 | File | Location | Description |
-|------|----------|-------------|
+| --- | --- | --- |
 | `lib/src/d4rt_base.dart` | Lines 258-260 | Only `registerGlobalGetter()` API exists |
 | `lib/src/environment.dart` | Lines 17-26 | `GlobalGetter` class only wraps getter, no setter |
 | `lib/src/environment.dart` | Lines 306-334 | `assign()` method doesn't handle GlobalGetter specially |
@@ -149,10 +151,12 @@ void main() {
 ##### Why It Happens
 
 **Root Cause:** The API was designed for read-only globals. The architecture assumes:
+
 - Global getters are lazy-evaluated wrappers (`GlobalGetter`)
 - Assignment replaces values in `_values` map directly
 
 There's no mechanism to:
+
 1. Register a setter function alongside the getter
 2. Detect assignment to a GlobalGetter and call a setter instead of replacing
 
@@ -212,6 +216,7 @@ Object? assign(String name, Object? value) {
 **Estimated Effort:** 3-4 hours
 
 **Files to Modify:**
+
 - `tom_d4rt/lib/src/environment.dart` — GlobalGetterSetter class + assign() changes
 - `tom_d4rt/lib/src/d4rt_base.dart` — registerGlobalSetter API
 - `tom_d4rt/lib/src/module_loader.dart` — Load library setters
@@ -315,6 +320,7 @@ void main() {
 #### What Goes Wrong
 
 Same root cause as INTER-003. The `extractBridgedArg<List<int>>` check fails because:
+
 - Interpreter creates `[1, 2, 3, 4, 5]` as `List<Object?>`
 - `List<Object?>` is not `List<int>` at runtime (invariance)
 - D4.extractBridgedArg throws type mismatch error
@@ -401,7 +407,7 @@ void main() {
 ##### Where It Appears
 
 | File | Location | Description |
-|------|----------|-------------|
+| --- | --- | --- |
 | `lib/src/interpreter_visitor.dart` | List/collection creation | BridgedInstance wrappers are added to lists |
 | `lib/src/stdlib/core/list.dart` | `sort()` method (line ~330) | Calls native `List.sort()` |
 | Native Dart List | `sort()` internals | Casts elements to `Comparable<dynamic>` |
@@ -456,6 +462,7 @@ The interpreter has no control over what happens inside native method calls.
 ```
 
 **Challenges with Option A:**
+
 - Sort reorders elements, need to track which wrapper goes where
 - All collection methods that pass elements to native code need this
 - Performance overhead from copying
@@ -463,10 +470,12 @@ The interpreter has no control over what happens inside native method calls.
 **Option B: Store unwrapped objects in collections**
 
 Change how collection creation works:
+
 - Lists store `nativeObject` directly, not `BridgedInstance`
 - When accessing elements, wrap on-demand if needed
 
 **Challenges with Option B:**
+
 - Need to track which collections need wrapping behavior
 - Breaks when native code modifies collection contents
 
@@ -483,6 +492,7 @@ class BridgedInstance<T> implements Comparable<dynamic> {
 ```
 
 **Challenges with Option C:**
+
 - Can't know which interfaces `T` implements at compile time
 - Would need dynamic proxying (not supported in Dart)
 
@@ -491,6 +501,7 @@ class BridgedInstance<T> implements Comparable<dynamic> {
 **Estimated Effort:** 6-8 hours due to complexity
 
 **Files to Modify:**
+
 - `tom_d4rt/lib/src/stdlib/core/list.dart` — `sort()`, `indexOf()`, etc.
 - `tom_d4rt/lib/src/stdlib/core/set.dart` — Similar methods
 - Consider creating a utility function for unwrap/rewrap operations
@@ -523,7 +534,7 @@ void main() async {
 ##### Where It Appears
 
 | File | Location | Description |
-|------|----------|-------------|
+| --- | --- | --- |
 | `lib/src/stdlib/async/future.dart` | Lines 10-16 | Future factory constructor bridge |
 | `lib/src/interpreter_visitor.dart` | Constructor invocation | May wrap return value incorrectly |
 | `lib/src/callable.dart` | Async handling | Await expression handling |
@@ -593,6 +604,7 @@ if (value is BridgedInstance && value.nativeObject is Future) {
 **Estimated Effort:** 2-3 hours
 
 **Files to Investigate:**
+
 - `tom_d4rt/lib/src/interpreter_visitor.dart` — Search for BridgedClass constructor invocation
 - `tom_d4rt/lib/src/runtime_types.dart` — BridgedClass instantiation
 - `tom_d4rt/lib/src/callable.dart` — Await expression handling
@@ -663,7 +675,7 @@ void main() {
 
 **Location:** `tom_d4rt/lib/src/interpreter_visitor.dart` — `_executeCascadeAssignment` (line ~4640)
 
-The cascade handler now resolves the full property chain (`request.headers`) before checking if the target supports index assignment. Previously it was checking the cascade target (`Request`) directly.
+The cascade handler now resolves the full property chain (`request.headers`) before checking if the target supports index assignment. It does not check the cascade target (`Request`) itself.
 
 ---
 
@@ -823,7 +835,7 @@ void main() {
 ##### Where It Appears
 
 | File | Location | Description |
-|------|----------|-------------|
+| --- | --- | --- |
 | `lib/src/environment.dart` | Lines 358-405 | `findExtensionMember()` method |
 | `lib/src/environment.dart` | Lines 407-445 | `getRuntimeType()` for type matching |
 | `lib/src/runtime_types.dart` | `isSubtypeOf()` | Type comparison logic |
@@ -847,6 +859,7 @@ if (value is Map) typeName = 'Map';
 ```
 
 This loses the type argument information. When comparing:
+
 - Extension `onType`: `List<int>` (RuntimeType with typeArguments)
 - Actual `numbers` type: `List` (RuntimeType without typeArguments)
 - `List.isSubtypeOf(List<int>)` → false (invariance check fails)
@@ -871,6 +884,7 @@ if (value is List) {
 **Option B: Relax extension matching for raw types**
 
 In `findExtensionMember()`, when matching extensions:
+
 - If target type is `List` (no args) and extension is on `List<T>`, allow match
 - The extension itself handles type constraints
 
@@ -895,6 +909,7 @@ When the variable is declared, remember its declared type (including type argume
 **Estimated Effort:** 3-4 hours
 
 **Files to Modify:**
+
 - `tom_d4rt/lib/src/environment.dart` — `findExtensionMember()` type matching
 - `tom_d4rt/lib/src/runtime_types.dart` — Potentially relax `isSubtypeOf()` for extension matching
 
@@ -937,7 +952,7 @@ void main() async {
 ##### Where It Appears
 
 | File | Location | Description |
-|------|----------|-------------|
+| --- | --- | --- |
 | `lib/src/stdlib/async/stream.dart` | Lines 378-407 | `handleError` bridge implementation |
 
 ##### Current Code Review
@@ -963,6 +978,7 @@ Looking at the current implementation (lines 386-398 in stream.dart):
 ```
 
 **The code already checks arity!** The issue may be:
+
 1. Already fixed in current code
 2. Problem with how `arity` is calculated on `InterpretedFunction`
 3. Edge case not covered (e.g., callback from different source)
@@ -972,11 +988,13 @@ Looking at the current implementation (lines 386-398 in stream.dart):
 **Status: ⚠️ Needs test verification**
 
 1. Create a test case with single-arg callback:
+
 ```dart
 stream.handleError((e) { print(e); })
 ```
 
 2. Create a test case with two-arg callback:
+
 ```dart
 stream.handleError((e, st) { print('$e\n$st'); })
 ```
@@ -988,7 +1006,7 @@ stream.handleError((e, st) { print('$e\n$st'); })
 If `arity` is not being calculated correctly on `InterpretedFunction`, check:
 
 | File | Location | What to Check |
-|------|----------|--------------|
+| --- | --- | --- |
 | `lib/src/callable.dart` | `InterpretedFunction.arity` getter | Is it counting parameters correctly? |
 | N/A | Optional parameters | Does arity include optional params? |
 
@@ -1003,6 +1021,7 @@ final paramCount = onError.parameters?.parameters.length ?? 0;
 **Estimated Effort:** 1-2 hours (including verification)
 
 **Files to Check:**
+
 - `tom_d4rt/lib/src/stdlib/async/stream.dart` — handleError implementation
 - `tom_d4rt/lib/src/callable.dart` — InterpretedFunction.arity getter
 
@@ -1028,6 +1047,7 @@ final result = await Isolate.run(() {
 #### Why This Cannot Be Fixed
 
 Isolates communicate via message passing. Interpreted closures contain:
+
 - References to AST nodes (not serializable)
 - References to `Environment` scopes
 - References to `InterpreterVisitor` state
@@ -1052,6 +1072,7 @@ None of these can be serialized and sent across isolate boundaries. This is a fu
 #### Problem Description
 
 Records returned from interpreted code have limitations:
+
 - **Positional-only records with 1-9 fields**: Converted to native Dart records ✅
 - **Records with named fields**: Return as `InterpretedRecord` ❌
 - **Records with >9 positional fields**: Return as `InterpretedRecord` ❌

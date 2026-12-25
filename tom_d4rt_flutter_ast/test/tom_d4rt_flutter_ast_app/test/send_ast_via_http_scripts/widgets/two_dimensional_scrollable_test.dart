@@ -4,7 +4,7 @@
 // two scroll positions (horizontal + vertical) and routes gestures
 // into the 2D viewport. It is the scrolling engine inside
 // TwoDimensionalScrollView.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('TwoDimensionalScrollable Deep Demo executing');

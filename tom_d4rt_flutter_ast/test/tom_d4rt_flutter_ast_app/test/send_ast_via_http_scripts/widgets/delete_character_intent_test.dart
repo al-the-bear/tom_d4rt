@@ -1,6 +1,6 @@
 // ignore_for_file: avoid_print
 // Deep demo: DeleteCharacterIntent — deleting characters at the cursor
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ─────────────────────────────────────────────────────────────
 // Color palette: Crimson Rose / Soft Blush

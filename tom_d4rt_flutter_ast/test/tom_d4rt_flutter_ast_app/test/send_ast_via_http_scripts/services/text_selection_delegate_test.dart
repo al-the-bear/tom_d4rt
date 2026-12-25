@@ -2,7 +2,7 @@
 // D4rt deep demo: TextSelectionDelegate — the mixin that connects
 // editable text widgets to the system toolbar (cut/copy/paste/selectAll)
 // and manages selection state, clipboard interaction, and user actions.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   // ─── Coral / Terracotta palette ───

@@ -13,7 +13,7 @@
 // still lets the controller drive the trail / state side.
 //
 // ignore_for_file: avoid_print
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'deck.dart';
 import 'swipe_controller.dart';

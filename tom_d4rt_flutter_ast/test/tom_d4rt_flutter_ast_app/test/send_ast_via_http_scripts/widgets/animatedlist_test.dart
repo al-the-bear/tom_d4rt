@@ -8,7 +8,7 @@
 // an AlwaysStoppedAnimation<double>(t) value to visualise the in-progress
 // choreography frame by frame. The page reads top-to-bottom like a
 // programme for a dance recital.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'dart:math' as math;
 
 // ============================================================================

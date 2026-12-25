@@ -1,6 +1,6 @@
 // ignore_for_file: avoid_print
 // Deep demo: AutocompletePreviousPageOptionIntent — page-jump backward
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ─────────────────────────────────────────────────────────────
 // Color palette: Warm Burgundy / Rose Mist

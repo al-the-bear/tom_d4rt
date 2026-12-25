@@ -20,7 +20,7 @@
 ## What is different
 
 | Concern | `tom_d4rt` (base) | `tom_d4rt_ast` (this package) |
-|---------|-------------------|-------------------------------|
+| --- | --- | --- |
 | AST source | Parses Dart **source** at runtime via the `analyzer` package | Executes a pre-built **`SAstNode`** tree (`AstBundle`); no `analyzer` |
 | Dependencies | `analyzer`, `pub_semver` | `archive`, `tom_ast_model` only — **zero analyzer, zero `dart:io` on web** |
 | Entry class | `D4rt` | `D4rtRunner` (aliased as `D4rt` in `lib/d4rt.dart` so generated bridges target it unchanged) |
@@ -59,7 +59,7 @@ void main() {
 or plain JSON). The relevant loaders:
 
 | Loader | Source |
-|--------|--------|
+| --- | --- |
 | `AstBundle.fromFile(path)` | A `.ast` file on disk (VM/desktop) |
 | `AstBundle.fromZip(bytes)` | A ZIP archive in memory (e.g. an HTTP download) |
 | `AstBundle.fromBytes(bytes)` | gzip-compressed JSON bytes |
@@ -99,7 +99,7 @@ See [resolved_bundles.md](resolved_bundles.md).
 This is the reason the package exists. The analyzer is a build-time concern; the
 device only ever sees pre-compiled bundles:
 
-```
+```text
 Developer machine / CI                         End-user device (Flutter app)
 ──────────────────────                         ─────────────────────────────
 Dart source  ──►  tom_ast_generator            tom_d4rt_ast  (embedded, no analyzer)
@@ -137,6 +137,23 @@ docs cover the runtime-wiring details, which are shared with the base:
 - [runtime_registration_surface.md](runtime_registration_surface.md) — the
   canonical reference for the `D4.register*` sinks and the proxy/relaxer
   resolution order (the VM twin links here).
+
+### Deprecated Material and Cupertino URIs
+
+Flutter 3.50 moved the Material and Cupertino libraries into standalone
+packages. A script that still imports the old URI loads the library that
+replaced it:
+
+| Deprecated import | Loads |
+| --- | --- |
+| `package:flutter/material.dart` | `package:material_ui/material_ui.dart` |
+| `package:flutter/cupertino.dart` | `package:cupertino_ui/cupertino_ui.dart` |
+
+This holds when no bridge declares the old URI and a bridge declares the new
+one; a bridge registered under the old URI is used as it is. The first such
+import in a run reports one warning line naming both URIs through
+`D4rtRunner.onWarning` (printed unless the host sets its own handler). Import the new URI
+in new scripts: the old ones are deprecated.
 
 ## Warmup
 

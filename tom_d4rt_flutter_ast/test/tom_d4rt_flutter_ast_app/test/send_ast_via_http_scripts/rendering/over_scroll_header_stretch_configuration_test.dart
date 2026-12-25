@@ -15,7 +15,7 @@
 // AlwaysScrollableScrollPhysics combined with bouncing physics on Android).
 // =============================================================================
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('=== OverScrollHeaderStretchConfiguration Deep Demo ===');

@@ -2,7 +2,7 @@
 // Deep demo: TextParentData
 // Demonstrates TextParentData — the parent data class used by
 // RenderParagraph for inline widget children embedded via WidgetSpan.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ─── palette: Cyan / Light Cyan ───────────────────────────────────
 const Color _tpCyan = Color(0xFF006064);

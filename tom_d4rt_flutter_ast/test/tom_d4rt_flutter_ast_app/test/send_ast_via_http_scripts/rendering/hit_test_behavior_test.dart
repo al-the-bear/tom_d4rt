@@ -28,7 +28,7 @@
 // or main(); it only exposes a build(BuildContext) that returns a MaterialApp.
 // Each section uses a StatefulBuilder so the local tap log is reactive without
 // needing a top-level Stateful widget.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('=== HitTestBehavior Deep Demo ===');

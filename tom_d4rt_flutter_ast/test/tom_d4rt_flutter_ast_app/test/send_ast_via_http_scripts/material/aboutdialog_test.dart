@@ -3,7 +3,7 @@
 // Deep Demo: Visual demonstration of AboutDialog widget rendered inline,
 // field showcase, prebuilt variants, showAboutDialog() integration code,
 // AboutListTile companion, license page reference, and footguns guide.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('AboutDialog Deep Demo executing');

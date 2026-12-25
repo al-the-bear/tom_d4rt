@@ -9,9 +9,15 @@ D4rt Flutter-Material bridge — execute D4rt scripts that return live Flutter w
 ## Overview
 
 `tom_d4rt_flutter_ast` connects the D4rt sandboxed Dart interpreter to the full
-Flutter-Material widget library. A D4rt script can import `package:flutter/material.dart`,
+Flutter-Material widget library. A D4rt script can import `package:material_ui/material_ui.dart`,
 construct any widget tree it needs, and return it as a real `Widget` object that Flutter
 renders natively inside the host application.
+
+Material and Cupertino are bridged from `package:material_ui` and
+`package:cupertino_ui`, where Flutter 3.50 moved them. A script that still
+imports the deprecated `package:flutter/material.dart` or
+`package:flutter/cupertino.dart` loads the standalone library in its place,
+with one warning through `D4rtRunner.onWarning`.
 
 The interpreter runs entirely on the **analyzer-free** execution path
 (`tom_d4rt_ast` + `tom_d4rt_exec`), so it can be embedded in a shipping Flutter app
@@ -21,7 +27,7 @@ widget code in an `AstBundle`, execute it at runtime, and render the result — 
 app-store cycle.
 
 > **Which package should I use?** Start with the **source-based**
-> [`tom_d4rt_flutter`](../tom_d4rt_flutter) (`SourceFlutterD4rt`) — it is the
+> [`tom_d4rt_flutter`](../tom_d4rt_flutter) (`FlutterD4rt`) — it is the
 > primary, recommended Flutter integration. It parses Dart source directly, has
 > the simplest workflow, and covers desktop and mobile development. Reach for
 > **this** AST-based package only when you specifically need the analyzer-free
@@ -73,8 +79,8 @@ The bridge layer covers `dart:ui` plus the following Flutter library barrels:
 | `flutter/gestures.dart` | `gestures_bridges.b.dart` |
 | `flutter/rendering.dart` | `rendering_bridges.b.dart` |
 | `flutter/widgets.dart` | `widgets_bridges.b.dart` |
-| `flutter/material.dart` | `material_widgets_bridges.b.dart` |
-| `flutter/cupertino.dart` | `cupertino_bridges.b.dart` |
+| `material_ui/material_ui.dart` | `material_widgets_bridges.b.dart` |
+| `cupertino_ui/cupertino_ui.dart` | `cupertino_bridges.b.dart` |
 
 ## Installation
 
@@ -97,17 +103,35 @@ project's `pubspec.yaml` for those.
 
 ## Flutter versions
 
-The bridges are generated against **Flutter 3.47.9** (Dart 3.13.7), so the
-package requires `flutter: ">=3.47.0"`: they use API that older releases do
-not have. They compile on Flutter 3.50 as well: the generator leaves out API
-Flutter deprecated before v3.9 (`omitDeprecatedBefore: 3.9.0` in
-`buildkit.yaml`), which covers what Flutter 3.50 removed (`ignoringSemantics`). They import each Flutter class through Flutter's public libraries
-(`package:flutter/material.dart`, `widgets.dart`, ...), not through the
+The bridges are generated against **Flutter 3.50.3** (Dart 3.14.3), so the
+package requires `flutter: ">=3.50.0"`: they use API that older releases do
+not have, and import `ValueListenable` and its kin from `package:listen`, where
+Flutter 3.50 moved them. The generator leaves out API Flutter deprecated before
+v3.9 (`omitDeprecatedBefore: 3.9.0` in `buildkit.yaml`). On Flutter 3.47, use
+2.0.x, whose bridges compile on 3.47 and 3.50. They import each Flutter class through Flutter's public libraries
+(`package:material_ui/material_ui.dart`, `package:flutter/widgets.dart`, ...), not through the
 `package:flutter/src/...` file that declares it, so a later Flutter release
 that only moves a file does not break them (GitHub #5). The one exception is
 `widgets/_html_element_view_io.dart`, which no public library exports. A
 Flutter release that removes or changes a bridged API still needs the bridges
 regenerated.
+
+## Release builds
+
+Pass `--no-tree-shake-icons` to every release build of an app that uses this
+package:
+
+```bash
+flutter build macos --release --no-tree-shake-icons   # likewise apk, ios, web, ...
+```
+
+Without it the build stops at the asset step with *This application cannot
+tree shake icons fonts. It has non-constant instances of IconData*. The bridges
+construct `IconData` at run time, from whatever code point a script passes, so
+the icon tree-shaker cannot tell which glyphs the app uses. With the flag the
+full Material icon font ships instead of a subset (about 1.6 MB), and every
+icon a script names renders. Debug runs (`flutter run`) do not tree-shake
+icons and need nothing; profile builds do, and need the flag too.
 
 ## Usage
 
@@ -164,7 +188,7 @@ function. Compile the source into an `AstBundle`, then hand it to `FlutterD4rt.b
 ```dart
 // Compile once, reuse the bundle as many times as needed.
 final bundle = await d4rt.interpreter.createBundleFromSource('''
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   return Container(
@@ -255,9 +279,9 @@ between D4rt's `<dynamic>` type arguments and Flutter's concrete generic expecta
 These are registered before `FlutterMaterialBridges` in `FlutterD4rt._registerBridges`
 so that factories resolve in the correct order.
 
-Its generic constructor factories (RC-2) are too large for one file, so the
+Its generic constructor factories are too large for one file, so the
 generator writes them into the part files `flutter_relaxers_part1.b.dart` …
-`flutter_relaxers_part3.b.dart` of the same library; each generated file stays
+`flutter_relaxers_part4.b.dart` of the same library; each generated file stays
 far below GitHub's 100 MB limit, which `test/relaxsize1_bridge_file_size_test.dart`
 holds at 50 MB.
 

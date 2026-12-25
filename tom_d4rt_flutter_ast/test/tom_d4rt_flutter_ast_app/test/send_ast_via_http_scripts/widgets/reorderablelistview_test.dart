@@ -40,7 +40,7 @@
 //   carries a unique ValueKey<String>, satisfying the framework contract.
 // ============================================================================
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ----------------------------------------------------------------------------
 // MosaicPlumPalette - Mosaic Plum theme color constants.

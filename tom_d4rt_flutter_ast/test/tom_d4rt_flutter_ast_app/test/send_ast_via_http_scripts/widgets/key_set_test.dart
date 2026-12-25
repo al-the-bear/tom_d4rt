@@ -1,6 +1,6 @@
 // ignore_for_file: avoid_print
 // D4rt deep demo: KeySet — keyboard key combination sets for shortcuts
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
 dynamic build(BuildContext context) {

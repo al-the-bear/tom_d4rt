@@ -67,7 +67,7 @@
 //   12. Recap footer.
 // ============================================================================
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ---------------------------------------------------------------------------
 // Atlas Walnut palette — ten-plus colors. We define them as top-level

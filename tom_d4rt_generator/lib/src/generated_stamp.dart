@@ -1,11 +1,11 @@
 /// The provenance line every file this generator writes carries: when it was
 /// generated, and by which generator.
 ///
-/// WHY THE VERSION IS HERE. "Which generator produced these committed
-/// bridges?" used to be answerable only by reading each consumer's
+/// WHY THE VERSION IS HERE. Without it, "Which generator produced these
+/// committed bridges?" is answerable only by reading each consumer's
 /// `.dart_tool/package_config.json` — and that says which generator a
-/// regeneration WOULD use today, not which one wrote the files. A sweep once
-/// produced a baseline from three different generators without anything
+/// regeneration WOULD use today, not which one wrote the files, so a sweep
+/// can produce a baseline from three different generators without anything
 /// showing it. With the version in the file, a grep of the committed tree
 /// answers the question.
 ///

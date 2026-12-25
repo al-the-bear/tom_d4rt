@@ -5,7 +5,7 @@ class IterableCore {
   static BridgedClass get definition => BridgedClass(
     nativeType: Iterable,
     name: 'Iterable',
-    // ghissues77: an `abstract mixin class` in Dart 3; `IterableMixin` is a
+    // An `abstract mixin class` in Dart 3; `IterableMixin` is a
     // typedef of it (`class M with IterableMixin<E>`).
     canBeUsedAsMixin: true,
     typeParameterCount: 1,
@@ -143,7 +143,7 @@ class IterableCore {
       'reduce': (visitor, target, positionalArgs, namedArgs, _) {
         D4.checkArity(positionalArgs, 'Iterable.reduce', atMost: 1);
         final combine = positionalArgs[0] as Callable;
-        // SCE185: through a `cast<Object?>()` view. A natively typed receiver
+        // Through a `cast<Object?>()` view. A natively typed receiver
         // (`Iterable<int>` — `Runes`, a typed list, a `List<int>` a bridge
         // returned) wants `E Function(E, E)`, and the untyped closure this
         // adapter builds was rejected with a host `_TypeError` before the
@@ -250,7 +250,7 @@ class IterableCore {
       },
       'followedBy': (visitor, target, positionalArgs, namedArgs, _) {
         D4.checkArity(positionalArgs, 'Iterable.followedBy', atMost: 1);
-        // SCE185: through a `cast<Object?>()` view, for the same reason as
+        // Through a `cast<Object?>()` view, for the same reason as
         // `reduce`: `followedBy` wants an `Iterable<E>`, and a script's list
         // literal is `List<Object?>`, so every natively typed receiver refused
         // it. The elements, and the laziness, are unchanged.

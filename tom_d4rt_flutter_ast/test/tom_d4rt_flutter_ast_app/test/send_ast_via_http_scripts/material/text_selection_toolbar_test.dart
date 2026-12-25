@@ -24,7 +24,7 @@
 // All `TextSelectionToolbarTextButton.onPressed` callbacks are no-ops so
 // the demo produces zero side effects when interpreted.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ---------------------------------------------------------------------------
 // Top-level entry point.

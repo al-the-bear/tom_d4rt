@@ -6,7 +6,7 @@
 // transitions and a sheaf of recipe cards. Each specimen is a real Container
 // rendered in a Scaffold ListView so the painter's intent is visible at a
 // glance — like leafing through an interior designer's swatch book.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'dart:math' as math;
 
 // ============================================================================

@@ -1,5 +1,5 @@
 // ignore_for_file: avoid_print, deprecated_member_use, sort_child_properties_last
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ===========================================================================
 // ContextAction<T extends Intent> — Deep Demo
@@ -1978,7 +1978,7 @@ class _GlobalLogPanel extends StatelessWidget {
 // ===========================================================================
 //
 // Note: `LogicalKeyboardKey`, `LogicalKeySet`, and `SingleActivator` are
-// re-exported by package:flutter/material.dart (which transitively exports
+// re-exported by package:material_ui/material_ui.dart (which transitively exports
 // widgets.dart, which exports services.dart's keyboard primitives). No
 // extra import needed.
 // ===========================================================================

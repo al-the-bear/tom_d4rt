@@ -70,7 +70,7 @@ List<Object?> tree() {
 }
 ''';
 
-List<Object?> _run(String entry) => SourceFlutterD4rt()
+List<Object?> _run(String entry) => FlutterD4rt()
     .execute<List<Object?>>('$_script\nList<Object?> main() => $entry();\n')
     .toList();
 

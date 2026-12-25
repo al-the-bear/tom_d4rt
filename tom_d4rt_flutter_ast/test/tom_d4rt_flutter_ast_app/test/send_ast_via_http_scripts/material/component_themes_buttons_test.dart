@@ -5,7 +5,7 @@
 //
 // Each theme widget is built around a child, its data read back, and its
 // `of(context)` asked for what the ambient theme gives here.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('=== button themes ===');

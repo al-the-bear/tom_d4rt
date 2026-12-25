@@ -2,7 +2,7 @@
 // D4rt test script: Tests ImageStreamListener from painting
 // Deep Demo: Visual demonstration of ImageStreamListener — the 3-callback bundle
 // subscribed to an ImageStream (onImage, onChunk, onError).
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('ImageStreamListener Deep Demo executing');

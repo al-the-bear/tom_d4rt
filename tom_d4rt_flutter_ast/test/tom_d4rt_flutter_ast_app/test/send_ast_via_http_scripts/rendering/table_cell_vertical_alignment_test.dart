@@ -2,7 +2,7 @@
 // Deep demo: TableCellVerticalAlignment
 // Demonstrates the TableCellVerticalAlignment enum that controls how
 // cells are positioned vertically within a Table row.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ─── palette: Amber / Light Amber ─────────────────────────────────
 const Color _vaAmber = Color(0xFFFF6F00);

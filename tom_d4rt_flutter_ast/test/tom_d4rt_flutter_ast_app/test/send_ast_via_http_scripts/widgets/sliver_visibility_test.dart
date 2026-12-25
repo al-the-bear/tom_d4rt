@@ -4,7 +4,7 @@
 // is visible while optionally maintaining state, animation, size, semantics,
 // and interactivity. Shows the difference between hiding a sliver completely
 // vs keeping its state alive in the background.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('SliverVisibility Deep Demo executing');

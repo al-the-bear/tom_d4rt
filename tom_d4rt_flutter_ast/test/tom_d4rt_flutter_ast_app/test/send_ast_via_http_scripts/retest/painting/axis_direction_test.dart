@@ -2,7 +2,7 @@
 // D4rt test script: Deep demo for AxisDirection from painting
 // Demonstrates the 4 scroll-direction enum values, axis mapping,
 // flip operations, and reversed-direction semantics with rich visuals.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('AxisDirection Deep Demo executing');

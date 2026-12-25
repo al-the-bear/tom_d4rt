@@ -48,11 +48,12 @@
 /// Two things the corpus cannot see, and both are cheap file I/O.
 ///
 /// F-SCE164-1 — THE TWINS REGISTER THE SAME SET. `d4rt_runtime_registrations
-/// .dart` is ~200 KB duplicated BY HAND between the twins with no sync
-/// mechanism (sce165 owns that asymmetry). A proxy added to one twin and not
-/// the other is a silent divergence that only a corpus run on the neglected
-/// twin would find. Adding these two meant remembering to edit both files,
-/// which is exactly the step this catches.
+/// .dart` is ~200 KB written once, in this twin; `tom_d4rt_flutter`'s copy is
+/// derived by `tool/sync_shared_user_bridges.dart`, whose `--check` and
+/// `sync_shared_user_bridges_test.dart` refuse a copy that differs. This case
+/// holds the property that matters to a script independently of how the
+/// copies are kept: a proxy registered in one twin and not the other is a
+/// silent divergence that only a corpus run on the neglected twin would find.
 ///
 /// F-SCE164-2 — EVERY PROXY EXPOSES ITS INSTANCE. SCD138 had to sweep
 /// `implements D4InterpretedProxy` across 21 classes per twin that had been

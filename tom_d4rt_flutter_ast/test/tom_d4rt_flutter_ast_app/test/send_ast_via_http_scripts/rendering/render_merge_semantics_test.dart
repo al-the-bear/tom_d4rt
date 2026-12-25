@@ -2,7 +2,7 @@
 // Deep demo: RenderMergeSemantics via MergeSemantics widget
 // MergeSemantics merges descendant semantics nodes into one unit
 // Screen readers announce merged children as a single item
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('[MergeSemantics] Building deep demo');

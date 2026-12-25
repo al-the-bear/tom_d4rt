@@ -50,7 +50,7 @@ class GenerationResult {
   /// without capturing stdout.
   final List<String> warnings;
 
-  /// What the class-name dedup did across modules on this run (SCE231).
+  /// What the class-name dedup did across modules on this run.
   ///
   /// Not a warning: every multi-module run has one, and [warnings] is empty
   /// for a clean configuration. `null` when generation stopped before any
@@ -71,7 +71,7 @@ class GenerationResult {
   bool get isSuccess => errors.isEmpty;
 }
 
-/// The two halves of `generateBridges`' class-name dedup (SCE231).
+/// The two halves of `generateBridges`' class-name dedup.
 ///
 /// Re-exports are skipped (GEN-076: same name AND same source file as a class
 /// an earlier module generated). A name an earlier module generated from a
@@ -150,7 +150,7 @@ List<String> builderOnlyOptionWarnings(BridgeConfig config) {
 /// every `path` dependency a summary, keyed by its content (tom_analyzer_shared
 /// 0.14.0), so a path package is analysed from source only when it changed
 /// since a summary was made. Off, every path package is analysed from source on
-/// every run, as before; the generated files are the same either way.
+/// every run; the generated files are the same either way.
 ///
 /// Example using config object:
 /// ```dart
@@ -229,7 +229,7 @@ Future<GenerationResult> _generateBridges({
   // must not spawn a subprocess that writes to the package it is only
   // inspecting, and `checkBridgeFreshness` refuses an unresolved package for
   // the same reason rather than resolving it behind the caller's back.
-  // ghissues84: a pub workspace member has no config of its own; it resolves
+  // A pub workspace member has no config of its own; it resolves
   // through the workspace root's (effectivePackageConfig).
   if (runPubGet && effectivePackageConfig(projectDir) == null) {
     final pubGetResult = await Process.run('dart', [
@@ -248,7 +248,7 @@ Future<GenerationResult> _generateBridges({
     }
   }
 
-  // sce38: every path below opens an analysis context over this package's
+  // Every path below opens an analysis context over this package's
   // resolved dependencies. A locked package the cache cannot supply produces
   // no resolution error — `dart pub get` reports success, because the lock is
   // satisfiable — and the analyzer then reports `Undefined name` at each use
@@ -260,7 +260,7 @@ Future<GenerationResult> _generateBridges({
   // Checked after the resolve above, so a package this call just resolved is
   // measured in its resolved state.
   // The resolution's root: a pub workspace member's lock and package config
-  // are the workspace root's (ghissues84).
+  // are the workspace root's.
   final resolutionDir = resolutionRoot(projectDir);
   final cacheReport = timedPhaseSync(
     TimingPhase.pubCachePreflight,
@@ -281,7 +281,7 @@ Future<GenerationResult> _generateBridges({
   // `verbose`: the whole defect is that setting one looks like configuring
   // something, and a warning nobody sees by default would not fix that.
   final warnings = builderOnlyOptionWarnings(loadedConfig);
-  // ghissues88: strictNamedArgs only where the interpreter has the helper.
+  // StrictNamedArgs only where the interpreter has the helper.
   final bridgeConfig = gateStrictNamedArgs(
     loadedConfig,
     projectDir,
@@ -358,13 +358,13 @@ Future<GenerationResult> _generateBridges({
         projectDir,
         summaryPaths: summaryPaths,
         sdkSummaryPath: sdkSummaryPath,
-        // DFIN10: a missing annotation, or two user bridges for one target, is
+        // A missing annotation, or two user bridges for one target, is
         // reported rather than dropped in silence.
         onWarning: warnings.add,
       ),
     );
 
-    // sce47: the annotation-driven directive scan, beside the user-bridge one.
+    // The annotation-driven directive scan, beside the user-bridge one.
     // `UserProxyRelaxerScanner` was implemented and unit-tested but
     // constructed nowhere under `lib/`, so `@D4rtUserProxy` /
     // `@D4rtUserRelaxer` had no effect on any generated output. The decision
@@ -388,7 +388,7 @@ Future<GenerationResult> _generateBridges({
     // duplicate registrations. Only deduplicates when BOTH name AND source match,
     // so different classes with the same name (e.g., dart:ui vs Flutter) are kept.
     final globallyGeneratedClasses = <String, String>{};
-    // ghissues50: the classes bridged by a module whose barrel the relaxer
+    // The classes bridged by a module whose barrel the relaxer
     // file imports (`barrelImport`) - exactly what that barrel exports, so the
     // relaxer file can name them whatever their source file looks like.
     final barrelExportedClasses = <String>{};
@@ -396,7 +396,7 @@ Future<GenerationResult> _generateBridges({
     // GEN-079: Collect class lookup across modules for relaxer generation.
     final globalClassLookup = <String, ClassInfo>{};
 
-    // SCE231: what the name dedup did, both halves, so it is observable.
+    // What the name dedup did, both halves, so it is observable.
     // Re-exports GEN-076 skipped (same name AND source as an earlier module),
     // and names an earlier module generated from a DIFFERENT source file —
     // kept in both modules. name -> distinct source files, arrival order.
@@ -446,7 +446,7 @@ Future<GenerationResult> _generateBridges({
         verbose: verbose,
         librarySummaryPaths: summaryPaths,
         sdkSummaryPath: sdkSummaryPath,
-        // DGU3: forward the configurable type-mapping escape hatch and any
+        // Forward the configurable type-mapping escape hatch and any
         // paired custom imports so buildkit.yaml can resolve awkward types
         // without patching the generator.
         typeMappings: bridgeConfig.typeMappings,
@@ -454,9 +454,9 @@ Future<GenerationResult> _generateBridges({
         // d4genspeed1: one extraction per source file for the whole run.
         extractionCache: extractionCache,
       );
-      // ghissues88: the module's own setting, else the global one.
+      // The module's own setting, else the global one.
       generator.strictNamedArgs = bridgeConfig.strictNamedArgsFor(module);
-      // genopts1: the module's deprecated-element settings and the global
+      // The module's deprecated-element settings and the global
       // cooperative yield for void callbacks, as the build_runner path
       // (PerPackageBridgeOrchestrator) and the relaxer file honour them.
       generator.generateDeprecatedElements = module.generateDeprecatedElements;
@@ -506,7 +506,7 @@ Future<GenerationResult> _generateBridges({
       );
 
       totalClasses += result.classesGenerated;
-      // sce52: what the generator REPORTS writing, not a second guess at it.
+      // What the generator REPORTS writing, not a second guess at it.
       //
       // This used to re-derive the destination from the config. The two agreed
       // only by luck: directory mode writes one file per source file and
@@ -516,13 +516,13 @@ Future<GenerationResult> _generateBridges({
       // have analysed a path that does not exist while reporting "clean".
       outputFiles.addAll(result.outputFiles);
       errors.addAll(result.errors);
-      // SCE231: carry GEN-045's within-module NAME COLLISION warnings out.
+      // Carry GEN-045's within-module NAME COLLISION warnings out.
       // The module result was dropped here, so on the path that regenerates
       // the Flutter corpus a collision was silent. The other per-module
       // warnings are skip reports — thousands per Flutter run — and are
       // counted rather than forwarded. GEN-136 (an interpreter runtime type
-      // left out, vsbrunner3) names the API that exposed it, so it is
-      // forwarded too: the author decides whether to hide that API.
+      // left out) names the API that exposed it, so it is forwarded too: the
+      // author decides whether to hide that API.
       for (final warning in result.warnings) {
         if (warning.contains('NAME COLLISION') ||
             warning.startsWith('GEN-136:')) {
@@ -559,9 +559,10 @@ Future<GenerationResult> _generateBridges({
       );
     }
 
-    // SCE231: one summary line per run. A build-time refusal of colliding
-    // names is deferred until the runtime guard (scd195 in both twins) is
-    // red; this is the generator-side evidence that decision wanted.
+    // One summary line per run. A build-time refusal of colliding
+    // names is deferred until the runtime collision guard of the two
+    // interpreters is red; this is the generator-side evidence for that
+    // decision.
     dedup = DedupReport(
       crossModuleReExports: crossModuleReExports,
       crossModuleSameName: crossModuleSameName,
@@ -621,7 +622,7 @@ Future<GenerationResult> _generateBridges({
 
     // Generate proxy classes if requested (GEN-083).
     //
-    // SCF15: `@D4rtUserProxy` directives are folded in as concrete
+    // `@D4rtUserProxy` directives are folded in as concrete
     // instantiations. A directive is itself the request, so a package that
     // carries one gets its proxies even without `generateProxies: true`, and
     // an unset output path falls back to `proxies.b.dart` beside the relaxer
@@ -648,7 +649,7 @@ Future<GenerationResult> _generateBridges({
       // already built by the bridge-generation loop. When no modules were
       // processed (e.g., a proxy-only run), `lastGenerator` is null and
       // `generateProxies` will build its own summary-backed context from
-      // [summaryPaths] / [sdkSummaryPath] as before.
+      // [summaryPaths] / [sdkSummaryPath].
       final proxyResult = await timedPhase(
         TimingPhase.proxies,
         () => generateProxies(
@@ -672,7 +673,7 @@ Future<GenerationResult> _generateBridges({
       }
     }
 
-    // sce47: turn each `@D4rtUserRelaxer` variant into a generic extraction
+    // Turn each `@D4rtUserRelaxer` variant into a generic extraction
     // site, which is the shape the relaxer pipeline already consumes — a
     // directive says "treat `Base<Arg>` as a relaxer target" and an extraction
     // site is exactly that, discovered from usage instead of declared. The
@@ -694,7 +695,7 @@ Future<GenerationResult> _generateBridges({
     // Generate relaxer wrappers (GEN-079) — always runs, output path
     // auto-derived from first module when not explicitly configured.
     {
-      // ghissues55: what the relaxer file's imports let it name, resolved in
+      // What the relaxer file's imports let it name, resolved in
       // the generator's analysis context. When an import does not resolve,
       // the set would be missing that library's names, so the path-based
       // scope rule decides instead.

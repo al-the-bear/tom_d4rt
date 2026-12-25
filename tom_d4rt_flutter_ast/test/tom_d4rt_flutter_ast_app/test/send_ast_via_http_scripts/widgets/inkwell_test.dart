@@ -2,7 +2,7 @@
 // D4rt test script: Deep Demo - InkWell & InkResponse Atelier
 // Theme: "Ink Response Atelier" - a curated workshop documenting every touch
 // feedback surface of InkWell / InkResponse for the bridged interpreter.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // =============================================================================
 // HERO HEADER BANNER

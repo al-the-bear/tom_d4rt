@@ -1,7 +1,7 @@
 // ignore_for_file: avoid_print
 // D4rt deep demo: DarwinPlatformViewController — hosting native iOS/macOS
 // views inside Flutter's widget tree via platform view integration.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   // ─── Plum / Orchid palette ───

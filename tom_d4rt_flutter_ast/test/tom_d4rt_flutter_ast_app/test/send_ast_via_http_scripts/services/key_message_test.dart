@@ -8,7 +8,7 @@
 // local shim with the same shape as the framework class and use it to render
 // a richly-styled, multi-section walkthrough of the API.
 import 'package:flutter/services.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // Local shim — KeyMessage not available in D4rt bridge (deprecated API).
 // Mirrors the shape of `package:flutter/services` KeyMessage:

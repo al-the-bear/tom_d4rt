@@ -5,7 +5,7 @@
 /// which source libraries each barrel re-exports, and let the interpreter
 /// recognise that the same element reached through two barrels is one element.
 ///
-/// ## Deprecated — the problem was solved in the other layer (SCE155)
+/// ## Deprecated — the problem was solved in the other layer
 ///
 /// That deduplication happens, and it happens at GENERATION time instead:
 /// `PerPackageBridgeOrchestrator` in `tom_d4rt_generator` maps each source

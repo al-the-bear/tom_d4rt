@@ -24,7 +24,7 @@
 //   swipe.done id=N dir=DIR liked=L passed=P
 //
 // ignore_for_file: avoid_print
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Threshold in logical pixels: dragging the card past this distance
 /// (positive = right, negative = left) commits the swipe on release.

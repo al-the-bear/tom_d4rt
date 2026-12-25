@@ -1,7 +1,7 @@
 /// Bounded string-selector dispatch for generated relaxer and constructor
 /// factories.
 ///
-/// A relaxer factory or an RC-2 generic constructor factory dispatches on a
+/// A relaxer factory or a generic constructor factory dispatches on a
 /// type name: one `switch` arm per bridged type, about 3 200 arms each for the
 /// full Flutter bridge set. A release AOT build compiles each such function as
 /// a unit, and a hundred of them made the full set impractical to compile (the
@@ -40,8 +40,8 @@ typedef BoundedDispatch = ({String statements, String leafFunctions});
 
 /// Writes `return switch (selector) { arms, _ => fallback };`, indented by
 /// [indent], when the arms name at most [maxSelectors] distinct selectors.
-/// That form is unchanged from the unbounded generator, so a small dispatch is
-/// written exactly as before.
+/// That is the plain unbounded form: a small dispatch stays one `switch`
+/// expression.
 ///
 /// Past the bound the statements route [selector] through a binary search on
 /// sorted selector ranges to leaf functions named `<leafPrefix>$leaf<n>`, each a

@@ -1,7 +1,7 @@
 // ignore_for_file: avoid_print
 // D4rt deep demo: Semantics class (the primary accessibility annotation widget)
 // Demonstrates how to annotate widgets for screen readers and accessibility tools.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/semantics.dart';
 
 dynamic build(BuildContext context) {

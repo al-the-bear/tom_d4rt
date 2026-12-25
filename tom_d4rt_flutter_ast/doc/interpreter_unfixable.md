@@ -101,15 +101,10 @@ the same policy. Cluster letters (`C09`, `E14`, `H23`, `Fa1-N1`,
 …) are that pass's internal grouping, quoted here because the
 entries carry them in their own titles.
 
-Two further working documents this file used to hand work off to
-have since been dropped as obsolete: `script_rewrites.md`
-(script-level workarounds — now recorded inline per entry, see
-above; deleted in `41e4d97fb`) and the `clean_todos.md` task
-list. Their **numbering did survive**, in
-`_ai/quests/d4rt/todo_impossible.md`, whose sections are titled
-`clean_todos.md #N` and which records what is blocked and why.
-A `clean_todos #N` citation below therefore resolves — to that
-section of `todo_impossible.md`.
+Script-level workarounds are recorded inline per entry. A
+`clean_todos #N` citation below numbers an item of the project's
+list of blocked work, which is not shipped with this package; the
+entry that cites it states what is blocked and why.
 
 ---
 
@@ -138,7 +133,7 @@ section of `todo_impossible.md`.
 | [U3 — Interpreted subclass of native abstract `Curve`: `transformInternal` override not routed through `Curve.transform`](#u3--interpreted-subclass-of-native-abstract-curve-transforminternal-override-not-routed-through-curvetransform-interpreter-limitation) | Interpreter limitation (adapter-proxy delegation gap). The native `Curve.transform(t)` template-methods through `Curve.transformInternal(t)`; for script-defined subclasses of `Curve`, the adapter proxy does not intercept the native call to `transformInternal` and route it back to the interpreted override, so `transform()` returns `null` to the bridge consumer. Downstream arithmetic on the null sample (`28.0 * s`, then `12.0 + …`) throws `Native error during bridged operator '+' on double: type 'Null' is not a subtype of type 'num' in type cast`. Reproduces both const and non-const, so distinct from U1. Workaround: use a framework-provided `Curve` subclass (`FlippedCurve(Curves.easeInOut)`) instead of a script-defined `Curve` subclass. | `animation/animation_misc_adv_test.dart` (C10 closed 2026-05-17 — `_FlippedShim extends Curve`) |
 | [U4 — Standalone `'\n'` `TextSpan` between two styled siblings crashes the test-app transport](#u4--standalone-n-textspan-between-two-styled-siblings-crashes-the-test-app-transport-truly-unfixable) | Truly unfixable — Dart-VM-level crash inside the bridged render path; `Lost connection to device.` surfaces only as `Bad state: Transport failure while running …`. Trigger is specifically a child `TextSpan(text: '\n')` (literal newline, with or without `style`, with or without `const`) sitting between two other `TextSpan` siblings that each carry a non-null `style`, in the same parent `TextSpan.children` list (`RichText` / `Tooltip(richMessage:)` / `Text.rich(...)`). Both the `'\n'` character and the flanking pair of style-bearing siblings are necessary. Mandatory script-side workaround: append the `'\n'` to the preceding styled `TextSpan`'s `text` and drop the standalone newline child. | `material/tooltip_feedback_test.dart` (C15 closed 2026-05-17 — `_privateRichMessageExample` `RichText`) |
 | [U5 — Interpreted subclass of native abstract `NotchedShape` / `FloatingActionButtonLocation` rejected at the bridged-constructor boundary](#u5--interpreted-subclass-of-native-abstract-notchedshape--floatingactionbuttonlocation-rejected-at-the-bridged-constructor-boundary-interpreter-limitation) | Interpreter limitation (same adapter-proxy delegation gap as U3 for `Curve`). The bridge generator does not synthesise a proxy that recognises a script-defined `InterpretedInstance` as a valid native `NotchedShape` / `FloatingActionButtonLocation` argument, so `D4.getNamedArg<T>` rejects the value with `Argument Error: Invalid parameter "shape": expected NotchedShape?, got InterpretedInstance(_TopRoundedNotchedShape)` (or the analogous `floatingActionButtonLocation` error). Workaround: use a framework-provided subclass (`CircularNotchedRectangle`, `AutomaticNotchedShape`; `FloatingActionButtonLocation.endFloat`, `.centerDocked`, …). | `material/bottom_app_bar_test.dart` (C16 closed 2026-05-17 — `_TopRoundedNotchedShape extends NotchedShape`, `_CustomFabLocation extends FloatingActionButtonLocation`) |
-| [U6 — Direct import of `package:vector_math/vector_math_64.dart` is not resolvable in d4rt scripts](#u6--direct-import-of-packagevector_mathvector_math_64dart-is-not-resolvable-in-d4rt-scripts-module-loader-limitation---resolved-2026-06-07-opt-in-vector_math_64-module) | **✅ RESOLVED 2026-06-07 (opt-in `vector_math_64` module).** The opt-in `vector_math_64` module now bridges 19 classes (incl. `Vector3`/`Quad`) on both twins, so the direct import resolves at bundle/load time. Historical: the package was not in `bridgedLibraries`/`explicitSources`, so both drivers rejected the import even though Flutter bridges consume `Vector3` internally. Remaining: integration + serial base-test gate (`todo_impossible.md` #9). | `painting/matrixutils_test.dart` (C17 closed 2026-05-17 — `Vector3(40, 0, 0)` fed through `Matrix4.transform3`) |
+| [U6 — Direct import of `package:vector_math/vector_math_64.dart` is not resolvable in d4rt scripts](#u6--direct-import-of-packagevector_mathvector_math_64dart-is-not-resolvable-in-d4rt-scripts-module-loader-limitation---resolved-2026-06-07-opt-in-vector_math_64-module) | **✅ RESOLVED 2026-06-07 (opt-in `vector_math_64` module).** The opt-in `vector_math_64` module now bridges 19 classes (incl. `Vector3`/`Quad`) on both twins, so the direct import resolves at bundle/load time. Historical: the package was not in `bridgedLibraries`/`explicitSources`, so both drivers rejected the import even though Flutter bridges consume `Vector3` internally. Remaining: integration + serial base-test gate. | `painting/matrixutils_test.dart` (C17 closed 2026-05-17 — `Vector3(40, 0, 0)` fed through `Matrix4.transform3`) |
 | [U7 — Dart-internal `_ConstMap` (runtime class of `const <K, V>{}`) is not in the Map bridge's `nativeNames`](#u7--dart-internal-_constmap-runtime-class-of-const-k-v-is-not-in-the-map-bridges-nativenames-interpreter-limitation---fixed-in-commit-f5ff30ee) | Interpreter limitation. The Map `BridgedClass` (`tom_d4rt/lib/src/stdlib/core/map.dart` and `tom_d4rt_ast/lib/src/runtime/stdlib/core/map.dart`) lists `UnmodifiableMapView`, `_UnmodifiableMapView`, `_CompactLinkedHashMap`, `ListMapView`, `_MapView` in `nativeNames`, but not `_ConstMap` — the Dart-internal runtime type of `const <K, V>{}`. Any member access on a `_ConstMap` (`.entries`, `.keys`, `.length`, …) falls through the `SPrefixedIdentifier` lookup and throws `Cannot access property '<name>' on target of type _ConstMap<…>.`. The trigger comes both from script-side `const <K, V>{}` defaults and from Flutter APIs that return `const <…>{}` themselves — notably `SemanticsEvent.getDataMap()` for payload-free events (`LongPressSemanticsEvent`, `TapSemanticEvent`, `FocusSemanticEvent`). Workaround: drop `const` on script-side defaults and copy bridged map values through `Map<K, V>.from(value)` at the assignment site so the runtime type is a regular `LinkedHashMap`. | `semantics/semantics_events_test.dart` (C18 closed 2026-05-17 — `dataMap.entries.toList()` on the values of `probe.getDataMap()` for `LongPressSemanticsEvent` / `TapSemanticEvent` / `FocusSemanticEvent`) |
 | [U8 — Script-defined enum values are `InterpretedEnumValue`, not native `Enum`; plus `RestorableValue.value` asserts `isRegistered`](#u8--script-defined-enum-values-are-interpretedenumvalue-not-native-enum-plus-restorablevaluevalue-asserts-isregistered-interpreter-limitation--scripting-trap) | Interpreter limitation + scripting trap. (1) d4rt represents every script-defined `enum X { … }` value as `InterpretedEnumValue` (`tom_d4rt_ast/lib/src/runtime/runtime_types.dart` line 1861), which implements `RuntimeValue` but **not** Dart's native `Enum`. Any bridged API parameter typed `Enum` (`RestorableEnum<E>(E defaultValue, …)`, `RestorableEnumN<E>`, generic enum-typed setters) rejects the script value at the bridge boundary via `D4.getRequiredArg<Enum>`. Same family as U3 / U5 — script-defined subtypes can't cross d4rt → native as the native abstract / built-in type. (2) Latent Flutter trap that often surfaces *after* the U8 enum workaround unmasks it: `RestorableValue<T>.value` asserts `isRegistered` at line 85 of `restoration_properties.dart`; in debug mode (which is how `flutter test` runs) accessing `.value` on an unregistered restorable throws. Workarounds: (a) replace any script-defined enum used at a native API boundary with a framework enum (`Brightness`, `TargetPlatform`, `TextDirection`, …); (b) when reading `RestorableValue.value` on a restorable that the script never registers via `RestorationMixin`, shadow each restorable with a plain Dart variable holding the construction-time default and read the shadow (the demo never mutates the stored value, so the shadow equals what the getter would return). | `widgets/restorable_values_test.dart` (C20 closed 2026-05-17 — `RestorableEnum<_Mood>(_Mood.focused, values: _Mood.values)` plus 44 `restXxx.value` reads on never-registered restorables) |
 | [U9 — Script-defined `RouteAware` cannot be subscribed to a native `RouteObserver`](#u9--script-defined-routeaware-cannot-be-subscribed-to-a-native-routeobserver-interpreter-limitation) | Interpreter limitation. The bridged `RouteObserver.subscribe(RouteAware aware, R route)` validates `aware` with `D4.getRequiredArg<RouteAware>`, which rejects a d4rt `InterpretedInstance` even when the script class declares `with RouteAware` (or `implements RouteAware`). Same architectural family as U3 (`Curve`), U5 (`NotchedShape` / `FloatingActionButtonLocation`), and U8 (`Enum`): a script-defined subtype of a bridged native abstract / mixin type cannot cross the d4rt → native boundary as that native type. There is no framework-provided `RouteAware` concrete subclass to substitute, because `RouteAware` is intended to be mixed into application-side `State` objects. Mandatory script-side workaround: use a script-side stand-in observer that mirrors the native `subscribe` / `unsubscribe` / `didPush` / `didPop` / `didReplace` protocol over `Map<Route, List<_LoggingRouteAware>>`, so the demo's call-order timeline is produced without crossing the d4rt → native boundary. The native `RouteObserver` instance can still be constructed (the constructor itself is safe — no script-defined `RouteAware` argument is involved) to demonstrate the type exists. | `widgets/route_observer_test.dart` (C22 closed 2026-05-17 — `_LoggingRouteAware with RouteAware` × 4 subscribed via `routeObserver.subscribe(...)`) |
@@ -227,8 +222,8 @@ D4.registerPropertyInterceptor('State', (instance, propertyName, nativeProxy, ..
 });
 ```
 
-See the [Advanced Bridging User Guide](../../tom_d4rt/doc/advanced_bridging_user_guide.md#rc-9-state-proxy-field-fallbacks)
-for the complete RC-9 documentation.
+See the [Advanced Bridging User Guide](../../tom_d4rt/doc/advanced_bridging_user_guide.md#state-proxy-field-fallbacks)
+for the complete documentation of the state-proxy field fallbacks.
 
 **Classes requiring adapters:**
 
@@ -662,8 +657,7 @@ Column.stretch operates on the bounded horizontal axis from the
 surrounding `Expanded`. No latent C3 / Fa1 pocket present. The
 E8/Fa2 fix from 2026-04-28 fully addresses this script's only
 historical FE source. Logs were captured under the
-`scroll_deceleration_fix` run (baseline, hr5_full, fa1c3_baseline)
-and pruned with that pass.
+`scroll_deceleration_fix` run and pruned with that pass.
 
 ---
 
@@ -1125,7 +1119,7 @@ is closed — all 7 sentinel slots now report FE=0. Working through it confirmed
   the stretch operates on the bounded axis only. The third
   stretch site in `_constructorCard`'s inner Column was left
   in place after verifying FE=0 in both the home suite and the
-  fa1 sentinel. The cascade only fires when the stretch axis
+  sentinel run. The cascade only fires when the stretch axis
   matches the unbounded axis the SliverList feeds (i.e., a
   vertical-stretch on a Row inside a sliver-fed extent).
 
@@ -1666,11 +1660,11 @@ important / secondary regression suite:
 
 | Script | Driver | Result |
 | --- | --- | --- |
-| `widgets/tooltip_window_controller_delegate_test.dart` | `tom_d4rt_flutter_ast` | **PASS** (was the gii failure in §2.2) |
+| `widgets/tooltip_window_controller_delegate_test.dart` | `tom_d4rt_flutter_ast` | **PASS** (the gii failure analysed in §2.2) |
 | `widgets/tooltip_window_controller_delegate_test.dart` | `tom_d4rt_flutter_test` | **PASS** |
-| `foundation/target_platform_test.dart` | `tom_d4rt_flutter_ast` | **PASS** (was the hr1 failure in §2.3) |
+| `foundation/target_platform_test.dart` | `tom_d4rt_flutter_ast` | **PASS** (the failure analysed in §2.3) |
 | `foundation/target_platform_test.dart` | `tom_d4rt_flutter_test` | **PASS** |
-| `material/time_of_day_format_test.dart` | `tom_d4rt_flutter_ast` | **PASS** (was the hr2 failure in §2.4) |
+| `material/time_of_day_format_test.dart` | `tom_d4rt_flutter_ast` | **PASS** (the failure analysed in §2.4) |
 | `material/time_of_day_format_test.dart` | `tom_d4rt_flutter_test` | **PASS** |
 
 Captured in the `cluster4_individual` run of the 2026-05-03
@@ -3273,7 +3267,7 @@ framework-provided subclass at the call site.
 > historical analysis is retained for context. The remaining work — integration
 > test of the executed matrix·vector path on both runtimes + the serial flutter
 > base-test gate (shared HTTP companion app) + bridge-size-delta recording — is
-> the deferred tail tracked in `_ai/quests/d4rt/todo_impossible.md` (#9).
+> the deferred tail.
 
 **Category.** Module-loader / bundler limitation. The `vector_math`
 package — a foundational dependency of `dart:ui` / Flutter
@@ -4736,8 +4730,7 @@ thumb-positioning maths.
 > therefore incomplete — the divergence is upstream in the bridge. Precise
 > root-cause and the fix (candidate: a `@D4rtUserBridge` for `Text` normalising
 > the degenerate input, validated against the live render — not shipped as an
-> unverified mask) are deferred to a serial interpreter+flutter run; see
-> `_ai/quests/d4rt/deferred.d4rt.md` (A.7 tail).
+> unverified mask) are deferred to a serial interpreter+flutter run.
 >
 > **2026-06-07 — candidate override shipped INERT (clean_todos #12).** A
 > `@D4rtUserBridge('package:flutter/src/widgets/text.dart', 'Text')` override
@@ -5369,8 +5362,7 @@ in "What a real fix would look like" item 1 remains the path.
 > the bridged render path NaNs. Unlike U16, a `Text`-level UserBridge cannot
 > reach a `RichText`/`TextSpan` tree, so the fix here likely needs a
 > `TextSpan`/`RichText` normalisation or a deeper bridged-paragraph trace.
-> Deferred to a serial interpreter+flutter root-cause run; see
-> `_ai/quests/d4rt/deferred.d4rt.md` (A.7 tail).
+> Deferred to a serial interpreter+flutter root-cause run.
 >
 > **2026-06-07 — still open after clean_todos #12.** The `Text` candidate
 > override shipped for §U16 (`text_user_bridge.dart`) deliberately does **not**
@@ -5697,8 +5689,7 @@ for the outer frame) is the safe path.
 > the `InteractiveViewer.builder` `Quad viewport` callback path no longer hit the
 > "Undefined property … on Vector3" error. The historical analysis and
 > workarounds below are retained for context but are no longer mandatory. The
-> integration + serial base-test gate is the deferred tail
-> (`_ai/quests/d4rt/todo_impossible.md` #9).
+> integration + serial base-test gate is the deferred tail.
 
 ### What triggers it
 
@@ -5950,7 +5941,7 @@ infinite-height issue is identical to the
 | --- | --- | --- |
 | ~~`painting/textstyle_test.dart`~~ | ~~essential~~ | ~~U23~~ → **FIXED entry #9** (script-side alpha clamp) |
 | ~~`material/dialog_themes_test.dart`~~ | ~~important~~ | ~~U23 (U15 family)~~ → **FIXED entry #11** (Expanded label in _simpleDialogOption Row) |
-| ~~`cupertino/cupertino_themes_batch3_test.dart`~~ | ~~important~~ | ~~U23 (U15 family)~~ → **FIXED entry #12** (shrink label SizedBox 88→70 in section15) |
+| ~~`cupertino/cupertino_themes_batch3_test.dart`~~ | ~~important~~ | ~~U23 (U15 family)~~ → **FIXED entry #12** (shrink label SizedBox 88→70 in `section15`) |
 | ~~`painting/box_painter_test.dart`~~ | ~~secondary~~ | ~~U23 (U15 family)~~ → **FIXED entry #10** (Expanded title) |
 | ~~`painting/decoration_image_painter_test.dart`~~ | ~~secondary~~ | ~~U23 (U15 family)~~ → **FIXED entry #11** (title Row → Wrap in _fitCard) |
 | ~~`widgets/editable_text_tap_up_outside_intent_test.dart`~~ | ~~hardly_4~~ | ~~U23 (U15 family)~~ → **FIXED entry #11** (Expanded gesture label in disambiguation Row) |
@@ -6092,7 +6083,7 @@ same deferred interpreter-side cold-start work:
   TEST under load avg ~7 in 1.7 s isolated (httpMs=1455) and in
   1.6 s at +1 of full gii sweep (httpMs=1411, +80 ~1 -2 in
   10:32, the 2 failures are later-position §U25/§U28 transport_errors
-  on unrelated widgets/ scripts). Previously reported wedging in
+  on unrelated widgets/ scripts). Reported as wedging in
   the 1944 baseline at site T5; the "find + fix predecessor"
   framing was misleading — the script runs FIRST (no predecessor
   exists). Same family as B.1 (TEST source-direct first-build
@@ -6103,7 +6094,7 @@ same deferred interpreter-side cold-start work:
   position +1 — first test in Section 1's "Tests with workarounds
   reverted" group). Verified passing on TEST under load avg ~7 in
   1.6 s (httpMs=1539 in B.7 pre-fix sweep, httpMs=1559 in B.7
-  post-fix sweep — both passed). Previously reported wedging in
+  post-fix sweep — both passed). Reported as wedging in
   the 1944 baseline at site T6; the "find + fix predecessor"
   framing was misleading — the script runs FIRST in its section.
   Same family as B.1/B.10 (TEST source-direct first-build cold-
@@ -6609,7 +6600,7 @@ load but wedge at `httpMs=25002` mid-run or on the first `/build` after
   bundle, host: `tom_d4rt_flutter_ast/test/hardly_relevant_classes_3_test.dart`).
   Verified passing under load avg 2.4 in 1.8 s isolated (httpMs=1869),
   and in 1.6 s at +3 of full hardly_relevant_classes_3_test
-  (httpMs=1581). Previously reported wedging in the 1944 baseline
+  (httpMs=1581). Reported as wedging in the 1944 baseline
   hardly_relevant_classes_3_test sweep. The "first-build wedge
   pattern as B.1" framing in B.2's original hypothesis was a
   symptom-rename of the same §U28 vulnerability — not a new
@@ -6623,7 +6614,7 @@ load but wedge at `httpMs=25002` mid-run or on the first `/build` after
   (httpMs=1273, +221 -9 in 18:53 — the 9 failures are all
   later-position §U25/§U28 transport_errors on widgets/ scripts
   at positions +21 to +220, none reading_order-related).
-  Previously reported wedging in the 1944 baseline at site T4;
+  Reported as wedging in the 1944 baseline at site T4;
   the "find + fix predecessor" framing in B.9's hypothesis was
   a §U28 cumulative-state symptom — the script passes cleanly
   under low load even at position +27 (past the §U28 25-test
@@ -6635,7 +6626,7 @@ load but wedge at `httpMs=25002` mid-run or on the first `/build` after
   position +56 in the suite). Verified passing on TEST under
   load avg ~7 in 2.0 s isolated (httpMs=2010) and in 1.4 s at
   +56 of full important_classes_test (httpMs=1430, +164 ALL
-  PASSED in 6:46, zero failures). Previously reported wedging
+  PASSED in 6:46, zero failures). Reported as wedging
   in the 1944 baseline at site T2; the "predecessor cascade"
   framing in B.8's hypothesis was a §U28 cumulative-state
   symptom — the script passes cleanly under low load even at
@@ -6659,7 +6650,7 @@ load but wedge at `httpMs=25002` mid-run or on the first `/build` after
   (B.7). Verified passing on AST/timeout_tests_test under load avg
   5.3 in 2.1 s isolated (httpMs=2119) and in 2.2 s at +1 of the
   full sweep (httpMs=2175, +51 ALL PASSED in 9:20, zero failures).
-  Previously reported wedging in the 1944 baseline with explicit
+  Reported as wedging in the 1944 baseline with explicit
   §U25 cold-start signature; the entry's authors knew it was a
   §U25 host-load family symptom and proposed the §U25 "real fix"
   (interpreter perf work to pre-warm parser / declaration visitor
@@ -6720,7 +6711,7 @@ load but wedge at `httpMs=25002` mid-run or on the first `/build` after
   - **B.4 (TEST)**: verified passing under load avg 2-4 in 1.4 s
     isolated (httpMs=1422), and in 1.5 s at +1 of full
     hardly_relevant_classes_3_test (httpMs=1500).
-  Previously reported as "position-dependent §U28 wedges" with
+  Reported as "position-dependent §U28 wedges" with
   predecessor hypothesis ("Binary-search the prior tests… fix
   the culprit's lifecycle cleanup"); both discovery sweeps showed
   no wedge under normal load and no predecessor culprit needed —
@@ -7274,7 +7265,7 @@ A genuine fix would require either:
 > opaque PNGs (IHDR/IDAT/IEND CRCs verified, IDAT inflates cleanly) and the live
 > ImageIcon widgets flipped from the interim `AssetImage(...)` workaround back to
 > `MemoryImage(<valid bytes>)`. Analyzer-clean; the gated corpus serial-flutter
-> sweep remains the one deferred check (`todo_impossible.md` #11).
+> sweep remains the one deferred check.
 
 **2026-05-29 update — FIXED (observable side).** Same two-fix mechanism as §U17:
 
@@ -8095,7 +8086,7 @@ than script-correlated.
 - 2026-05-23: **U23 CLEARED (entry #12)** — The last deferred U23
   script `cupertino/cupertino_themes_batch3_test.dart` (1.8 px right)
   is now FIXED. Approach: shrink the `SizedBox(width: 88)` label
-  column in section15's comparison rows to `width: 70`. The 18 px
+  column in `section15`'s comparison rows to `width: 70`. The 18 px
   recovered hands enough headroom to the two preview Expandeds for
   the bridged `CupertinoSwitch` / `CupertinoSlider` intrinsic-width
   rounding to fit. Label Text wrapped in
@@ -8937,7 +8928,7 @@ than script-correlated.
   workaround.
 - 2026-04-28 (latest): **Close E9 —
   `clampDouble` class is empty.** Sweep of essential, important,
-  secondary, hr5, and gii suites recorded zero
+  secondary, hardly_relevant_5, and gii suites recorded zero
   `dart:ui/math.dart` line-14 `<optimized out>` triggers. The
   C21 fix (slotted-multichild constructor routing) removed the
   only upstream that was producing NaN / out-of-range numerics
@@ -9023,7 +9014,7 @@ than script-correlated.
   cascade, layout-cascade D6, multi-ticker D8g, semantics
   textDirection D8h). *(Moved to `script_rewrites.md`
   2026-04-28.)*
-- 2025-04-13: Add property interceptor mechanism (RC-9) for
+- 2025-04-13: Add property interceptor mechanism for
   generic externalized property handling.
 - 2025-04-13: Document abstract class inheritance limitation and
   adapter proxy solution.

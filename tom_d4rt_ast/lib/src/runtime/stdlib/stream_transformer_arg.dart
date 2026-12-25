@@ -18,13 +18,13 @@ import 'run_action.dart';
 /// Returns `null` when the value is not a transformer in any of those senses,
 /// leaving the "what do I throw" decision to the call site.
 ///
-/// SHARED BECAUSE FOUR ADAPTERS ASK THE SAME QUESTION, and until sce114 only
-/// one of them asked it properly. `Stream.transform` resolved through this
-/// helper; `Socket.transform` and `ServerSocket.transform` wrote
-/// `positionalArgs[0] as StreamTransformer`, which admits the first two shapes
-/// and rejects the third with a host `_TypeError` naming `InterpretedInstance`
-/// — so the same script class worked on a stream and failed on a socket, and
-/// the failure named an interpreter-internal type rather than the argument.
+/// SHARED BECAUSE FOUR ADAPTERS ASK THE SAME QUESTION. `Stream.transform`,
+/// `Socket.transform` and `ServerSocket.transform` resolve through this helper;
+/// a plain `positionalArgs[0] as StreamTransformer` would admit the first two
+/// shapes and reject the third with a host `_TypeError` naming
+/// `InterpretedInstance` — so the same script class would work on a stream and
+/// fail on a socket, and the failure would name an interpreter-internal type
+/// rather than the argument.
 StreamTransformer? asStreamTransformer(
   InterpreterVisitor visitor,
   Object? value,

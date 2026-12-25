@@ -1,7 +1,7 @@
 // ignore_for_file: avoid_print
 // D4rt deep demo: LiveText — Apple's Live Text feature for recognizing
 // and interacting with text found in images and camera feed.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   // ─── Coral / Peach palette ───

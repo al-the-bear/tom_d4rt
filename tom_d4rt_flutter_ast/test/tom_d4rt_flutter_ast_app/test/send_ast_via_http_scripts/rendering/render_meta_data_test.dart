@@ -4,7 +4,7 @@
 // Demonstrates metadata tagging, HitTestBehavior modes,
 // nesting, practical analytics patterns, and visual diagrams.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 Widget _buildHeader(String title, String subtitle) {
   print('Building header: $title');

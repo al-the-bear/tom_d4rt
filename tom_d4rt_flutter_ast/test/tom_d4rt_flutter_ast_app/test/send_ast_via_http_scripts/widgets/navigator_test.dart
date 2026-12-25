@@ -5,8 +5,8 @@
 // the analyzer-free Flutter AST by the d4rt interpreter. Every section is
 // gated behind a SECTION N marker and accompanied by narrative Text widgets
 // so that the rendered output is self-documenting.
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   debugPrint('Navigator deep demo executing');

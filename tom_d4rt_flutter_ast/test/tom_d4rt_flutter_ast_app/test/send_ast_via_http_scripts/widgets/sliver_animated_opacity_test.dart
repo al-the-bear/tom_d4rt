@@ -3,7 +3,7 @@
 // Demonstrates SliverAnimatedOpacity — a sliver that animates its child
 // sliver's opacity over a given duration. Useful for fading sliver content
 // in and out within a CustomScrollView.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('SliverAnimatedOpacity Deep Demo executing');

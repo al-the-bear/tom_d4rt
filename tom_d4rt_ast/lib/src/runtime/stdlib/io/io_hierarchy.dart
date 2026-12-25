@@ -2,11 +2,10 @@ import 'package:tom_d4rt_ast/runtime.dart';
 
 /// Supertype edges for `dart:io`.
 ///
-/// The last of the large stdlib libraries to get one. `dart:collection`,
-/// `dart:convert`, `dart:typed_data`, `dart:async` and (since SCC56) `dart:core`
-/// all declare their hierarchies; `dart:io` declared nothing, so the type tests
+/// `dart:collection`, `dart:convert`, `dart:typed_data`, `dart:async` and
+/// `dart:core` declare their hierarchies too. Without this one, the type tests
 /// a script writes about the two shapes the library is built out of — the byte
-/// sink and the stream source — all answered `false`.
+/// sink and the stream source — would all answer `false`.
 ///
 /// **Two declarations close six edges.** `IOSink implements
 /// StreamSink&lt;List&lt;int&gt;&gt;, StringSink`, and `dart:async` already
@@ -15,25 +14,24 @@ import 'package:tom_d4rt_ast/runtime.dart';
 /// `StreamConsumer`, `StreamSink` and `StringSink` — five answers from one
 /// declaration, because the registry walks rather than looks up.
 ///
-/// **Why the fallback did not already cover this.** `Socket is IOSink` *was*
-/// true before this block, answered by `IOSinkIo.isAssignable` with nothing
-/// declared behind it. That single true answer is why the gap survived
-/// inspection for so long: whoever spot-checked it got the right answer and
-/// stopped. A predicate is consulted for the pair being asked about and does not
-/// then continue up the target's own supertypes — so `socket is StringSink`
-/// stayed false while `socket is IOSink` was true. Only a registered edge walks.
+/// **Why the fallback does not cover this.** `Socket is IOSink` is true even
+/// without an edge, answered by `IOSinkIo.isAssignable`, and that single true
+/// answer makes the gap easy to miss on a spot check. A predicate is consulted
+/// for the pair being asked about and does not then continue up the target's
+/// own supertypes — so without the edges `socket is StringSink` stays false
+/// while `socket is IOSink` is true. Only a registered edge walks.
 ///
 /// **Dispatch.** Unlike the `dart:core` block, every class named here has an
 /// `isAssignable` predicate, so these edges do feed
 /// `Environment._filterToMostSpecific`. The direction is the safe one — the
 /// filter can now drop an `IOSink` or `Stream` match in favour of the more
-/// specific `Socket` or `Stdout` — but that is pinned rather than argued: see the
-/// `F-SCC57-3x` cases in `test/stdlib/io/io_hierarchy_test.dart`.
+/// specific `Socket` or `Stdout` — but that is pinned rather than argued: see
+/// `test/stdlib/io/io_hierarchy_test.dart`.
 ///
 /// Each edge is declared ONCE, mirroring the SDK's own `implements` clause; the
-/// transitive closure is computed by the registry walk. Spelling closures out by
-/// hand is what hid the depth defect SCC19 fixed, and a block written that way
-/// passes its own tests without ever exercising the walk.
+/// transitive closure is computed by the registry walk. Spelling closures out
+/// by hand hides depth defects in the walk, and a block written that way passes
+/// its own tests without ever exercising the walk.
 ///
 /// The registry keys on NAME, so `register()` must run after the bridges these
 /// names refer to are defined.
@@ -72,11 +70,10 @@ class IoHierarchyIo {
       // `abstract interface class WebSocketTransformer implements
       // StreamTransformer<HttpRequest, WebSocket>` — the server-side upgrade
       // handler, which a script reaches as the argument to
-      // `HttpServer.transform`. SCC63 bridged the class and did not declare
-      // this edge; the audit reported it as the only confirmed missing edge in
-      // the library while the doc still said there were none, because nothing
-      // re-runs `--hierarchy` when a bridge ships. That is the gap SCC89 is
-      // about, and this is the instance it found.
+      // `HttpServer.transform`. The edge is declared here, beside the other
+      // `dart:io` edges, not in `websocket.dart`; nothing re-runs `--hierarchy`
+      // when a bridge ships, so an edge a new bridge needs is easy to leave
+      // out.
       'WebSocketTransformer': ['StreamTransformer'],
 
       // The stream sources. Each `implements Stream<T>` for its own element
@@ -113,7 +110,7 @@ class IoHierarchyIo {
       // edge is here for the type test, and to record that the spread is
       // implementing a declared relationship rather than borrowing adapters.
       'HttpSession': ['Map'],
-      // The credentials family (SCC64). `HttpClientCredentials` is the marker
+      // The credentials family. `HttpClientCredentials` is the marker
       // `addCredentials` accepts, so `concrete is HttpClientCredentials` is the
       // question a script actually asks — and `isAssignable` is consulted only
       // for the pair being asked about, never walking the target's own

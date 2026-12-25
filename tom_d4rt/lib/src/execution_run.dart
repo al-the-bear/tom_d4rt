@@ -1,4 +1,4 @@
-/// The runtime side of per-execution hooks (GitHub #19, ghfeatures1): the
+/// The runtime side of per-execution hooks (GitHub #19): the
 /// [ExecutionRun] behind a [D4rtExecutionContext]. Not exported; the runners,
 /// the module loaders and `D4.enterInterpreted` drive it.
 ///
@@ -31,12 +31,10 @@ class ExecutionRun implements D4rtExecutionContext {
   ExecutionRun({
     required this.hooks,
     required this.entryUri,
-    required bool Function(dynamic operation) runnerCheck,
-    required Set<Permission> Function() runnerGranted,
+    required this._runnerCheck,
+    required this._runnerGranted,
     this.owner,
-  }) : _runnerCheck = runnerCheck,
-       _runnerGranted = runnerGranted,
-       _runPermissions = hooks.permissions == null
+  }) : _runPermissions = hooks.permissions == null
            ? null
            : {...hooks.permissions!};
 

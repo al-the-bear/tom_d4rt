@@ -4,7 +4,7 @@
 // cells inside a Table. TableRow defines the children (cells) and an
 // optional decoration for row-level styling such as background colors,
 // gradients, or borders. Every child of a Table must be a TableRow.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('TableRow Deep Demo executing');

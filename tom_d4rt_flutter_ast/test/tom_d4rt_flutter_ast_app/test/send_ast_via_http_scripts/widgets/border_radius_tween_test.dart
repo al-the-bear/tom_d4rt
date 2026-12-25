@@ -4,7 +4,7 @@
 // interpolating between two BorderRadius values. Covers lerp
 // visualization, asymmetric animations, combining with other tweens,
 // common animation patterns, and real-world usage.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('BorderRadiusTween Deep Demo executing');

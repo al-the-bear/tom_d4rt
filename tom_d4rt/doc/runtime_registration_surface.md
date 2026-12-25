@@ -8,7 +8,7 @@ restate it — read the canonical reference:
 
 That covers the nine `D4.register*` sinks, the `BridgedClass` supertype
 mechanism + transitive walk + last-match-wins proxy filter, the
-`extractBridgedArg<T>` resolution order, the RC-9 State-proxy field
+`extractBridgedArg<T>` resolution order, the State-proxy field
 fallbacks, and the process-global **package pool + warm parent**
 (`providePackage`, § 5) — all of which exist identically here (in
 `lib/src/generator/d4.dart`, `lib/src/bridge/bridged_types.dart`,

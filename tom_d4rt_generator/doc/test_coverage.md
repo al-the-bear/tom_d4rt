@@ -5,6 +5,7 @@ This document tracks bridge generator features and the tests that verify them. I
 **Test infrastructure:** See `_agent_guidelines/testing.md` for the D4rtTester architecture and test conventions.
 
 **Test files:**
+
 - `test/d4rt_tester_test.dart` — end-to-end tests using D4rtTester (per-example-project)
 - `test/d4rt_coverage_test.dart` — feature-level coverage tests (per-feature, using dart_overview)
 
@@ -17,7 +18,7 @@ This document tracks bridge generator features and the tests that verify them. I
 Each feature has a stable ID for cross-referencing between this document, test scripts, and issue reports.
 
 | Prefix | Category |
-|--------|----------|
+| --- | --- |
 | TOP | Top-Level Exportables |
 | CLS | Class Members |
 | CTOR | Constructors |
@@ -38,7 +39,7 @@ Each feature has a stable ID for cross-referencing between this document, test s
 **Status legend:**
 
 | Symbol | Meaning |
-|--------|---------|
+| --- | --- |
 | ✅ | Tested and passing |
 | ⚠️ | Tested but failing (known bug) |
 | ❌ | Not yet tested |
@@ -56,6 +57,7 @@ The generator **must** bridge top-level constants so the interpreter can access 
 Same reasoning. The generator **must** bridge static const fields (e.g., `Counter.maxCount`) so the interpreter can read them — and the Coverage Test confirms this. But a User Bridge override would break the `const` contract. The value must be identical in both compiled and interpreted execution. There is no legitimate use case for overriding a constant because the whole point of `const` is a compile-time guarantee of immutability.
 
 **Difference between 🔲 and `—`:**
+
 - **🔲 (black square)** means the feature **cannot be tested yet** because a prerequisite is missing (e.g., the interpreter doesn't support the feature, or a generator capability is blocked). Once the prerequisite is implemented, the status should change to ❌ (not yet tested) or be tested directly. This is a **temporary** blocker.
 - **`—` (em dash)** means the column **does not apply** to this feature. For example, a feature that has no user-overridable behavior will have `—` in the UB Test column permanently. Parameters are tested via the method/constructor UB tests, not separately. This is a **structural** "not applicable".
 
@@ -64,7 +66,7 @@ Same reasoning. The generator **must** bridge static const fields (e.g., `Counte
 ### Top-Level Exportables (29 features)
 
 | ID | Feature | Status | Coverage Test | UB Test | Issue | Details |
-|----|---------|--------|---------------|---------|-------|---------|
+| --- | --- | --- | --- | --- | --- | --- |
 | TOP01 | Class (concrete) | ✅ | `top01_concrete_class` | — | | [→](#top01-class-concrete) |
 | TOP02 | Abstract class | ⚠️ | `top02_abstract_class` | — | GEN-042 | [→](#top02-abstract-class) |
 | TOP03 | Sealed class | ✅ | `top03_sealed_class` | — | | [→](#top03-sealed-class) |
@@ -98,7 +100,7 @@ Same reasoning. The generator **must** bridge static const fields (e.g., `Counte
 ### Class Members (17 features)
 
 | ID | Feature | Status | Coverage Test | UB Test | Issue | Details |
-|----|---------|--------|---------------|---------|-------|---------|
+| --- | --- | --- | --- | --- | --- | --- |
 | CLS01 | Instance field (getter) | ✅ | `cls01_field_getter` | — | | [→](#cls01-instance-field-getter) |
 | CLS02 | Instance field (setter) | ✅ | `cls02_field_setter` | — | | [→](#cls02-instance-field-setter) |
 | CLS03 | Final field | ✅ | `cls03_final_field` | — | | [→](#cls03-final-field) |
@@ -120,7 +122,7 @@ Same reasoning. The generator **must** bridge static const fields (e.g., `Counte
 ### Constructors (8 features)
 
 | ID | Feature | Status | Coverage Test | UB Test | Issue | Details |
-|----|---------|--------|---------------|---------|-------|---------|
+| --- | --- | --- | --- | --- | --- | --- |
 | CTOR01 | Unnamed (default, explicit) | ✅ | `ctor01_unnamed` | `e2e: userbridge_user_guide` | | [→](#ctor01-unnamed-constructor) |
 | CTOR02 | Implicit default (no ctor) | ⚠️ | `ctor02_implicit_default` | — | GEN-042 | [→](#ctor02-implicit-default-constructor) |
 | CTOR03 | Named constructor | ✅ | `ctor03_named` | — | | [→](#ctor03-named-constructor) |
@@ -133,7 +135,7 @@ Same reasoning. The generator **must** bridge static const fields (e.g., `Counte
 ### Operators (12 features)
 
 | ID | Feature | Status | Coverage Test | UB Test | Issue | Details |
-|----|---------|--------|---------------|---------|-------|---------|
+| --- | --- | --- | --- | --- | --- | --- |
 | OP01 | `operator +` | ✅ | e2e: userbridge_user_guide | `e2e: userbridge_user_guide` | | [→](#op01-operator-plus) |
 | OP02 | `operator -` (binary) | ✅ | e2e: userbridge_user_guide | `e2e: userbridge_user_guide` | | [→](#op02-operator-minus-binary) |
 | OP03 | `operator -` (unary) | ✅ | e2e: userbridge_user_guide | `e2e: userbridge_user_guide` | | [→](#op03-operator-minus-unary) |
@@ -150,7 +152,7 @@ Same reasoning. The generator **must** bridge static const fields (e.g., `Counte
 ### Parameters (6 features)
 
 | ID | Feature | Status | Coverage Test | UB Test | Issue | Details |
-|----|---------|--------|---------------|---------|-------|---------|
+| --- | --- | --- | --- | --- | --- | --- |
 | PAR01 | Required positional | ✅ | `par01_required_positional` | not needed | | [→](#par01-required-positional) |
 | PAR02 | Optional positional | ✅ | `par02_optional_positional` | not needed | | [→](#par02-optional-positional) |
 | PAR03 | Named parameters | ✅ | `par03_named_params` | not needed | | [→](#par03-named-parameters) |
@@ -161,7 +163,7 @@ Same reasoning. The generator **must** bridge static const fields (e.g., `Counte
 ### Generics (7 features)
 
 | ID | Feature | Status | Coverage Test | UB Test | Issue | Details |
-|----|---------|--------|---------------|---------|-------|---------|
+| --- | --- | --- | --- | --- | --- | --- |
 | GNRC01 | Generic class (single type param) | ✅ | `gnrc01_single_type_param` | — | | [→](#gnrc01-generic-class-single) |
 | GNRC02 | Generic class (two type params) | ✅ | `gnrc02_two_type_params` | — | | [→](#gnrc02-generic-class-two-params) |
 | GNRC03 | Upper bound (`T extends X`) | ✅ | `gnrc03_upper_bound` | — | | [→](#gnrc03-upper-bound) |
@@ -173,7 +175,7 @@ Same reasoning. The generator **must** bridge static const fields (e.g., `Counte
 ### Inheritance (6 features)
 
 | ID | Feature | Status | Coverage Test | UB Test | Issue | Details |
-|----|---------|--------|---------------|---------|-------|---------|
+| --- | --- | --- | --- | --- | --- | --- |
 | INH01 | Single-level extends | ✅ | `inh01_single_extends` | — | | [→](#inh01-single-level-extends) |
 | INH02 | Multi-level extends | ⚠️ | `inh02_multi_extends` | — | GEN-042 | [→](#inh02-multi-level-extends) |
 | INH03 | Implements (interface) | ⚠️ | `inh03_implements` | — | GEN-042 | [→](#inh03-implements-interface) |
@@ -184,7 +186,7 @@ Same reasoning. The generator **must** bridge static const fields (e.g., `Counte
 ### User Bridges (6 features)
 
 | ID | Feature | Status | Coverage Test | UB Test | Issue | Details |
-|----|---------|--------|---------------|---------|-------|---------|
+| --- | --- | --- | --- | --- | --- | --- |
 | UBR01 | User bridge class (basic) | ✅ | e2e: userbridge_user_guide | `ubr01_basic_class` | | [→](#ubr01-user-bridge-class-basic) |
 | UBR02 | User bridge method override | ✅ | e2e: userbridge_override | `ubr02_method_override` | | [→](#ubr02-user-bridge-method-override) |
 | UBR03 | User bridge field override | ⚠️ | e2e: userbridge_override | `ubr03_field_override` | GEN-046 | [→](#ubr03-user-bridge-field-override) |
@@ -195,7 +197,7 @@ Same reasoning. The generator **must** bridge static const fields (e.g., `Counte
 ### Async & Streams (8 features)
 
 | ID | Feature | Status | Coverage Test | UB Test | Issue | Details |
-|----|---------|--------|---------------|---------|-------|---------|
+| --- | --- | --- | --- | --- | --- | --- |
 | ASYNC01 | Async function (Future) | ⚠️ | `async01_async_function` | 🔲 | | [→](#async01-async-function-future) |
 | ASYNC02 | Async* generator (Stream) | ⚠️ | `async02_async_generator` | 🔲 | | [→](#async02-async-generator-stream) |
 | ASYNC03 | Sync* generator (Iterable) | ⚠️ | `async03_sync_generator` | 🔲 | | [→](#async03-sync-generator-iterable) |
@@ -208,7 +210,7 @@ Same reasoning. The generator **must** bridge static const fields (e.g., `Counte
 ### Special Types (5 features)
 
 | ID | Feature | Status | Coverage Test | UB Test | Issue | Details |
-|----|---------|--------|---------------|---------|-------|---------|
+| --- | --- | --- | --- | --- | --- | --- |
 | TYPE01 | Record type parameter | ⚠️ | `type01_record_param` | not needed | GEN-025 | [→](#type01-record-type-parameter) |
 | TYPE02 | Record type return | ⚠️ | `type02_record_return` | not needed | GEN-025 | [→](#type02-record-type-return) |
 | TYPE03 | Nullable parameter | ✅ | `type03_nullable_param` | not needed | | [→](#type03-nullable-parameter) |
@@ -218,7 +220,7 @@ Same reasoning. The generator **must** bridge static const fields (e.g., `Counte
 ### Visibility & Exports (4 features)
 
 | ID | Feature | Status | Coverage Test | UB Test | Issue | Details |
-|----|---------|--------|---------------|---------|-------|---------|
+| --- | --- | --- | --- | --- | --- | --- |
 | VIS01 | Barrel export filtering | ✅ | e2e: dart_overview | not needed | | [→](#vis01-barrel-export-filtering) |
 | VIS02 | Private member exclusion | ✅ | e2e: dart_overview | not needed | | [→](#vis02-private-member-exclusion) |
 | VIS03 | Show/hide combinators | ⚠️ | `vis03_show_hide` | not needed | | [→](#vis03-showhide-combinators) |
@@ -229,7 +231,7 @@ Same reasoning. The generator **must** bridge static const fields (e.g., `Counte
 Generator-level features cover configuration, type resolution, output generation, and diagnostics — independent of which Dart language constructs are bridged.
 
 | ID | Feature | Status | Test | Issue | Details |
-|----|---------|--------|------|-------|---------|
+| --- | --- | --- | --- | --- | --- |
 | GFEAT01 | Single barrel analysis | ✅ | e2e: all projects | | [→](#gfeat01-single-barrel-analysis) |
 | GFEAT02 | Multi-barrel modules | ✅ | e2e: dart_overview | GEN-030 (fixed) | [→](#gfeat02-multi-barrel-modules) |
 | GFEAT03 | Re-export following (`followAllReExports`) | ❌ | — | | [→](#gfeat03-re-export-following) |
@@ -254,7 +256,7 @@ Generator-level features cover configuration, type resolution, output generation
 ## Coverage Summary
 
 | Category | Total | ✅ | ⚠️ | ❌ | 🔲 |
-|----------|-------|-----|------|-----|------|
+| --- | --- | --- | --- | --- | --- |
 | Top-Level Exportables | 29 | 14 | 15 | 0 | 0 |
 | Class Members | 17 | 12 | 5 | 0 | 0 |
 | Constructors | 8 | 7 | 1 | 0 | 0 |
@@ -280,6 +282,7 @@ Generator-level features cover configuration, type resolution, output generation
 Concrete classes with explicit constructors are bridged and accessible from D4rt scripts.
 
 **Coverage test:** `top01_concrete_class.dart` — PASSED
+
 - Creates `Dog('Rex', 5)` and `Circle(3.0)`, verifies field access.
 
 **Tested in:** example_project, user_guide, user_reference, dart_overview, userbridge_user_guide
@@ -291,6 +294,7 @@ Concrete classes with explicit constructors are bridged and accessible from D4rt
 Abstract classes should be registerable but not directly constructible. Subclass constructors should work through the abstract type.
 
 **Coverage test:** `top02_abstract_class.dart` — FAILED
+
 - Tests abstract class registration and subclass construction through the abstract type.
 - **Failure:** Implicit default constructor on concrete subclass not bridged.
 - **Issue:** GEN-042
@@ -302,6 +306,7 @@ Abstract classes should be registerable but not directly constructible. Subclass
 Sealed classes restrict the type hierarchy. Bridge generator should handle sealed modifier and exhaustive switch patterns.
 
 **Coverage test:** `top03_sealed_class.dart` — PASSED
+
 - Tests sealed class registration and subclass usage.
 
 ---
@@ -311,6 +316,7 @@ Sealed classes restrict the type hierarchy. Bridge generator should handle seale
 Base classes restrict `implements` outside their library. Bridge generator should handle the `base` modifier.
 
 **Coverage test:** `top04_base_class.dart` — PASSED
+
 - Tests base class registration, construction, and field/method access.
 
 ---
@@ -320,6 +326,7 @@ Base classes restrict `implements` outside their library. Bridge generator shoul
 Interface classes restrict `extends` outside their library. Bridge generator should handle the `interface` modifier.
 
 **Coverage test:** `top05_interface_class.dart` — FAILED
+
 - Tests interface class registration and implementation via concrete subclass.
 - **Failure:** Implicit default constructor on implementing class not bridged.
 - **Issue:** GEN-042
@@ -331,6 +338,7 @@ Interface classes restrict `extends` outside their library. Bridge generator sho
 Final classes prevent both `extends` and `implements` outside their library. Bridge generator should handle the `final` modifier.
 
 **Coverage test:** `top06_final_class.dart` — PASSED
+
 - Tests final class registration, construction, and member access.
 
 ---
@@ -340,6 +348,7 @@ Final classes prevent both `extends` and `implements` outside their library. Bri
 Mixin classes can be used as both classes and mixins. Bridge generator should handle the `mixin class` declaration.
 
 **Coverage test:** `top07_mixin_class.dart` — FAILED
+
 - Tests mixin class registration and usage both as class and mixin.
 - **Failure:** Implicit default constructor on class using mixin not bridged.
 - **Issue:** GEN-042
@@ -351,6 +360,7 @@ Mixin classes can be used as both classes and mixins. Bridge generator should ha
 Simple enums (no fields/methods) should have all values accessible and support `.name`, `.index`, and `.values`.
 
 **Coverage test:** `top08_simple_enum.dart` — FAILED
+
 - Tests `Day.monday.name`, `Day.monday.index`, `Day.values.length`
 - **Failure:** `Day.values` is not accessible via bridge — the `.values` static getter on enums is not bridged/supported.
 - **Issue:** GEN-044
@@ -362,6 +372,7 @@ Simple enums (no fields/methods) should have all values accessible and support `
 Enhanced enums with custom fields (e.g., `Planet` with `mass`, `radius`) should expose field getters via bridges.
 
 **Coverage test:** `top09_enhanced_enum_fields.dart` — FAILED
+
 - Tests `Planet.earth.mass`, `Planet.earth.radius`
 - **Failure:** Enhanced enum fields not accessible at runtime.
 - **Issue:** GEN-041
@@ -375,6 +386,7 @@ Enhanced enums with custom fields (e.g., `Planet` with `mass`, `radius`) should 
 Enhanced enums with methods should expose those methods via bridges.
 
 **Coverage test:** `top10_enhanced_enum_methods.dart` — FAILED
+
 - Tests enum methods like `Planet.earth.surfaceGravity()`
 - **Failure:** Enhanced enum methods not accessible at runtime.
 - **Issue:** GEN-041
@@ -386,6 +398,7 @@ Enhanced enums with methods should expose those methods via bridges.
 Enhanced enums that implement interfaces should have their interface methods bridged.
 
 **Coverage test:** `top11_enhanced_enum_implements.dart` — FAILED
+
 - Tests enum implementing an interface.
 - **Failure:** Enhanced enum fields/methods not accessible at runtime.
 - **Issue:** GEN-041
@@ -397,6 +410,7 @@ Enhanced enums that implement interfaces should have their interface methods bri
 Enhanced enums using mixins should have the mixed-in members accessible.
 
 **Coverage test:** `top12_enhanced_enum_mixin.dart` — FAILED
+
 - Tests enum with mixin.
 - **Failure:** Enhanced enum members not accessible at runtime.
 - **Issue:** GEN-041
@@ -408,6 +422,7 @@ Enhanced enums using mixins should have the mixed-in members accessible.
 Enums with generic type parameters (if supported by Dart). Rare use case.
 
 **Coverage test:** `top13_generic_enum` — FAILED
+
 - Dart does not actually support generic enums, so this tests how the generator handles such a construct.
 **Status:** ⚠️ Tested, failing (Dart limitation)
 
@@ -418,6 +433,7 @@ Enums with generic type parameters (if supported by Dart). Rare use case.
 Standard mixin declarations should be registerable and their members accessible when mixed into bridged classes.
 
 **Coverage test:** `top14_mixin.dart` — PASSED
+
 - Tests mixin registration and member access on classes that use the mixin.
 
 ---
@@ -427,6 +443,7 @@ Standard mixin declarations should be registerable and their members accessible 
 Base mixins restrict usage outside their library. Bridge generator should handle the `base mixin` declaration.
 
 **Coverage test:** `top15_base_mixin` — PASSED
+
 - Tests base mixin registration and member access via `TrackedItem`.
 **Status:** ✅ Passing
 
@@ -437,6 +454,7 @@ Base mixins restrict usage outside their library. Bridge generator should handle
 Named extensions add methods to existing types. Bridge generator should expose extension methods on the target type.
 
 **Coverage test:** `top16_named_extension` — FAILED
+
 - Tests named extension method bridging.
 - **Failure:** Extensions use static dispatch; the bridge generator does not currently support extension methods.
 **Status:** ⚠️ Tested, failing
@@ -448,6 +466,7 @@ Named extensions add methods to existing types. Bridge generator should expose e
 Anonymous extensions (no name) add methods but cannot be explicitly referenced. Generator behavior may differ.
 
 **Coverage test:** `top17_anonymous_extension` — PASSED
+
 - Tests that anonymous extensions are handled gracefully (skipped by generator).
 **Status:** ✅ Passing
 
@@ -458,6 +477,7 @@ Anonymous extensions (no name) add methods but cannot be explicitly referenced. 
 Extension types (Dart 3.3+) provide zero-cost wrappers. Bridge generator should handle the `extension type` declaration.
 
 **Coverage test:** `top18_extension_type` — PASSED
+
 - Tests that extension types are handled gracefully (skipped by generator).
 **Status:** ✅ Passing
 
@@ -468,6 +488,7 @@ Extension types (Dart 3.3+) provide zero-cost wrappers. Bridge generator should 
 Function typedefs like `typedef Compare = int Function(Object a, Object b)` should be recognized for parameter type resolution.
 
 **Coverage test:** `top19_typedef_function` — FAILED
+
 - Tests function typedef resolution in bridging.
 **Status:** ⚠️ Tested, failing
 
@@ -478,6 +499,7 @@ Function typedefs like `typedef Compare = int Function(Object a, Object b)` shou
 Type aliases like `typedef StringList = List<String>` should resolve to their underlying types during bridging.
 
 **Coverage test:** `top20_typedef_type_alias` — FAILED
+
 - Tests type alias resolution in bridging.
 **Status:** ⚠️ Tested, failing
 
@@ -488,6 +510,7 @@ Type aliases like `typedef StringList = List<String>` should resolve to their un
 Generic typedefs like `typedef Json<T> = Map<String, T>` should resolve with concrete type arguments.
 
 **Coverage test:** `top21_typedef_generic` — PASSED
+
 - Tests generic typedef resolution in bridging.
 **Status:** ✅ Passing
 
@@ -498,6 +521,7 @@ Generic typedefs like `typedef Json<T> = Map<String, T>` should resolve with con
 Top-level functions are bridged as global callables in D4rt.
 
 **Coverage test:** `top22_toplevel_function.dart` — PASSED
+
 - Tests calling top-level functions and verifying return values.
 
 **Tested in:** userbridge_override, dart_overview
@@ -509,6 +533,7 @@ Top-level functions are bridged as global callables in D4rt.
 Top-level functions with generic type parameters are subject to type erasure (GEN-001).
 
 **Coverage test:** `top23_toplevel_generic_function` — PASSED
+
 - Tests calling generic top-level functions (type-erased to dynamic per GEN-001).
 **Status:** ✅ Passing
 
@@ -519,6 +544,7 @@ Top-level functions with generic type parameters are subject to type erasure (GE
 Top-level `async` functions returning `Future<T>`. Requires async bridge support.
 
 **Coverage test:** `top24_async_function` — FAILED
+
 - Tests calling top-level async function with `await`.
 - **Failure:** Related to ASYNC01 — parameter coercion or async return handling.
 **Status:** ⚠️ Tested, failing
@@ -530,6 +556,7 @@ Top-level `async` functions returning `Future<T>`. Requires async bridge support
 Top-level `var` and `final` variables are bridged as readable/writable globals.
 
 **Coverage test:** `top25_toplevel_variable.dart` — PASSED
+
 - Tests reading and writing top-level variables from D4rt scripts.
 
 **Tested in:** userbridge_override (via e2e test)
@@ -541,6 +568,7 @@ Top-level `var` and `final` variables are bridged as readable/writable globals.
 Top-level `const` values are bridged as read-only globals.
 
 **Coverage test:** `top26_toplevel_const.dart` — PASSED
+
 - Tests reading top-level const values from D4rt scripts.
 
 **Tested in:** userbridge_override (via e2e test)
@@ -552,6 +580,7 @@ Top-level `const` values are bridged as read-only globals.
 Explicit top-level getters (`get x => ...`).
 
 **Coverage test:** `top27_toplevel_getter.dart` — PASSED
+
 - Tests reading explicit top-level getters from D4rt scripts.
 
 ---
@@ -561,6 +590,7 @@ Explicit top-level getters (`get x => ...`).
 Explicit top-level setters (`set x(value) => ...`).
 
 **Coverage test:** `top28_toplevel_setter` — FAILED
+
 - Tests setting values via explicit top-level setters.
 - **Failure:** Setter bridge not generated or not accessible.
 **Status:** ⚠️ Tested, failing
@@ -574,6 +604,7 @@ Explicit top-level setters (`set x(value) => ...`).
 Mixin application shorthand: `class C = S with M;`
 
 **Coverage test:** `top29_mixin_application` — FAILED
+
 - Tests mixin application class (`SerializablePrintable = Printable with Serializable`).
 - **Failure:** Mixin application class not properly bridged.
 **Status:** ⚠️ Tested, failing
@@ -587,6 +618,7 @@ Mixin application shorthand: `class C = S with M;`
 Instance fields on bridged classes are readable via getter bridges.
 
 **Coverage test:** `cls01_field_getter.dart` — PASSED
+
 - Reads fields like `dog.name`, `circle.radius` after construction.
 
 **Tested in:** example_project, user_guide, user_reference, dart_overview, userbridge_user_guide
@@ -598,6 +630,7 @@ Instance fields on bridged classes are readable via getter bridges.
 Mutable instance fields are writable via setter bridges.
 
 **Coverage test:** `cls02_field_setter.dart` — PASSED
+
 - Sets fields and verifies the new values.
 
 **Tested in:** dart_overview
@@ -609,6 +642,7 @@ Mutable instance fields are writable via setter bridges.
 Final fields are readable but not writable. Setter should not be generated.
 
 **Coverage test:** `cls03_final_field.dart` — PASSED
+
 - Reads final fields, confirms values match constructor arguments.
 
 **Tested in:** user_guide, dart_overview, userbridge_user_guide
@@ -620,6 +654,7 @@ Final fields are readable but not writable. Setter should not be generated.
 Private fields (`_x`) with explicit public getters (`get x => _x`) should only expose the getter.
 
 **Coverage test:** `cls04_private_field_getter.dart` — PASSED
+
 - Reads value via public getter, confirms private field is not directly accessible.
 
 **Tested in:** dart_overview
@@ -631,6 +666,7 @@ Private fields (`_x`) with explicit public getters (`get x => _x`) should only e
 Fields declared with nullable types (`String? name`).
 
 **Coverage test:** `cls05_nullable_field` — FAILED
+
 - Tests nullable field access on bridged instances.
 - **Failure:** Nullable field getter/setter not correctly bridged.
 **Status:** ⚠️ Tested, failing
@@ -642,6 +678,7 @@ Fields declared with nullable types (`String? name`).
 Fields declared with `late` modifier.
 
 **Coverage test:** `cls06_late_field` — FAILED
+
 - Tests late field initialization and access.
 - **Failure:** Late field bridge not generated correctly.
 **Status:** ⚠️ Tested, failing
@@ -653,6 +690,7 @@ Fields declared with `late` modifier.
 Static fields that can be read and written.
 
 **Coverage test:** `cls07_static_field.dart` — PASSED
+
 - Tests reading and writing static fields on bridged classes.
 
 **UB override:** `overrideStaticGetter{Name}` / `overrideStaticSetter{Name}` — static fields are bridged as getter/setter pairs and can be overridden via the static getter/setter override pattern.
@@ -664,6 +702,7 @@ Static fields that can be read and written.
 Static const fields are bridged as read-only class-level values.
 
 **Coverage test:** `cls08_static_const.dart` — PASSED
+
 - Reads `ClassName.constField` and verifies value.
 
 **Tested in:** example_project, dart_overview
@@ -675,6 +714,7 @@ Static const fields are bridged as read-only class-level values.
 Computed getters (`get area => radius * radius * pi`) return derived values.
 
 **Coverage test:** `cls09_computed_getter.dart` — PASSED
+
 - Calls computed getter and verifies the calculated result.
 
 **Tested in:** user_reference, dart_overview, userbridge_user_guide
@@ -686,6 +726,7 @@ Computed getters (`get area => radius * radius * pi`) return derived values.
 Explicit setters (`set x(value)`) distinct from field setters.
 
 **Coverage test:** `cls10_explicit_setter.dart` — PASSED
+
 - Sets value via explicit setter, reads back via getter.
 
 **Tested in:** dart_overview
@@ -697,6 +738,7 @@ Explicit setters (`set x(value)`) distinct from field setters.
 Static methods are callable on the class without an instance.
 
 **Coverage test:** `cls11_static_method.dart` — PASSED
+
 - Tests calling static methods on bridged classes.
 
 **UB override:** `overrideStaticMethod{Name}` — static methods can be overridden via the static method override pattern.
@@ -710,6 +752,7 @@ Static methods are callable on the class without an instance.
 Explicit static getters on classes.
 
 **Coverage test:** `cls12_static_getter` — PASSED
+
 - Tests static getter access on bridged classes.
 **Status:** ✅ Passing
 
@@ -722,6 +765,7 @@ Explicit static getters on classes.
 Explicit static setters on classes.
 
 **Coverage test:** `cls13_static_setter` — FAILED
+
 - Tests static setter assignment on bridged classes.
 - **Failure:** Static setter bridge not generated correctly.
 **Status:** ⚠️ Tested, failing
@@ -735,6 +779,7 @@ Explicit static setters on classes.
 Instance methods are the most common bridge target.
 
 **Coverage test:** `cls14_instance_method.dart` — PASSED
+
 - Calls instance methods with various argument types, verifies return values.
 
 **Tested in:** all projects, dart_overview
@@ -746,6 +791,7 @@ Instance methods are the most common bridge target.
 Abstract methods on abstract classes — verified through concrete subclass instances.
 
 **Coverage test:** `cls15_abstract_method.dart` — FAILED
+
 - Tests abstract method invocation via concrete subclass.
 - **Failure:** Implicit default constructor on concrete subclass not bridged.
 - **Issue:** GEN-042
@@ -757,6 +803,7 @@ Abstract methods on abstract classes — verified through concrete subclass inst
 Custom `toString()` overrides should be callable and return the expected string.
 
 **Coverage test:** `cls16_tostring.dart` — PASSED
+
 - Calls `toString()` on bridged instances, verifies custom formatting.
 
 **Tested in:** dart_overview, userbridge_user_guide
@@ -768,6 +815,7 @@ Custom `toString()` overrides should be callable and return the expected string.
 Classes with a `call()` method should be callable as functions.
 
 **Coverage test:** `cls17_call_method` — FAILED
+
 - Tests callable class (class with `call()` method).
 - **Failure:** `Multiplier` implicit constructor not bridged (GEN-042); `call()` method may also not be specially handled.
 **Status:** ⚠️ Tested, failing
@@ -781,6 +829,7 @@ Classes with a `call()` method should be callable as functions.
 Explicit unnamed constructors (`ClassName(args)`) are the most common pattern.
 
 **Coverage test:** `ctor01_unnamed.dart` — PASSED
+
 - Constructs instances using unnamed constructor, verifies field values.
 
 **Tested in:** example_project, user_guide, dart_overview, userbridge_user_guide
@@ -792,6 +841,7 @@ Explicit unnamed constructors (`ClassName(args)`) are the most common pattern.
 Classes with no explicit constructor should still be constructible. The generator currently does not emit a bridge for implicit default constructors.
 
 **Coverage test:** `ctor02_implicit_default.dart` — FAILED
+
 - Attempts `Stack()` and `Queue()` — fails because no constructor bridge is generated.
 - **Issue:** GEN-042
 
@@ -802,6 +852,7 @@ Classes with no explicit constructor should still be constructible. The generato
 Named constructors (`ClassName.fromX(args)`) provide alternative construction paths.
 
 **Coverage test:** `ctor03_named.dart` — PASSED
+
 - Constructs instances using named constructors, verifies field values.
 
 **Tested in:** example_project, user_guide, dart_overview, userbridge_user_guide
@@ -813,6 +864,7 @@ Named constructors (`ClassName.fromX(args)`) provide alternative construction pa
 Factory constructors (`factory ClassName(args)`) may return cached instances or subtypes.
 
 **Coverage test:** `ctor04_factory.dart` — PASSED
+
 - Calls factory constructor, verifies the returned instance.
 
 **Tested in:** dart_overview
@@ -824,6 +876,7 @@ Factory constructors (`factory ClassName(args)`) may return cached instances or 
 Const constructors allow compile-time constant creation. Bridge behavior with const may differ.
 
 **Coverage test:** `ctor05_const.dart` — PASSED
+
 - Tests const constructor invocation and field access on the resulting instance.
 
 ---
@@ -833,6 +886,7 @@ Const constructors allow compile-time constant creation. Bridge behavior with co
 Redirecting constructors (`ClassName.x() : this(args)`) delegate to another constructor.
 
 **Coverage test:** `ctor06_redirecting.dart` — PASSED
+
 - Tests redirecting constructor invocation and verifies fields are set correctly.
 
 ---
@@ -842,6 +896,7 @@ Redirecting constructors (`ClassName.x() : this(args)`) delegate to another cons
 Private constructors (`ClassName._()`) should not be bridged.
 
 **Coverage test:** `ctor07_private.dart` — PASSED
+
 - Tests that private constructors are not exposed in the bridge and public factory alternatives work.
 
 ---
@@ -851,6 +906,7 @@ Private constructors (`ClassName._()`) should not be bridged.
 Dart 3.0 super parameters (`super.x`) in subclass constructors.
 
 **Coverage test:** `ctor08_super_params.dart` — PASSED
+
 - Tests subclass construction with super parameters and verifies inherited fields.
 
 ---
@@ -898,6 +954,7 @@ Unary negation (`operator -()` with no parameters).
 `operator /` (double division).
 
 **Coverage test:** `op05_divide` — FAILED
+
 - Tests `operator /` on bridged types.
 - **Failure:** Operator bridge not generated for `NumberWrapper`.
 **Status:** ⚠️ Tested, failing
@@ -909,6 +966,7 @@ Unary negation (`operator -()` with no parameters).
 `operator ~/` (integer division).
 
 **Coverage test:** `op06_integer_divide` — FAILED
+
 - Tests `operator ~/` on bridged types.
 - **Failure:** Operator bridge not generated for `NumberWrapper`.
 **Status:** ⚠️ Tested, failing
@@ -920,6 +978,7 @@ Unary negation (`operator -()` with no parameters).
 `operator %` (modulo).
 
 **Coverage test:** `op07_modulo` — FAILED
+
 - Tests `operator %` on bridged types.
 - **Failure:** Operator bridge not generated for `NumberWrapper`.
 **Status:** ⚠️ Tested, failing
@@ -931,6 +990,7 @@ Unary negation (`operator -()` with no parameters).
 `operator ==` (equality). May interact with `hashCode`.
 
 **Coverage test:** `op08_equals` — FAILED
+
 - Tests `operator ==` on bridged types.
 - **Failure:** Operator bridge not generated for `NumberWrapper`.
 **Status:** ⚠️ Tested, failing
@@ -942,6 +1002,7 @@ Unary negation (`operator -()` with no parameters).
 `operator <`, `>`, `<=`, `>=`. Typically seen on `Comparable` types.
 
 **Coverage test:** `op09_comparison` — PASSED
+
 - Tests comparison operators on bridged types.
 **Status:** ✅ Passing
 
@@ -970,6 +1031,7 @@ Unary negation (`operator -()` with no parameters).
 `operator &`, `|`, `^`, `<<`, `>>`, `>>>`.
 
 **Coverage test:** `op12_bitwise` — PASSED
+
 - Tests bitwise operators on `BitFlags` bridged type.
 **Status:** ✅ Passing
 
@@ -982,6 +1044,7 @@ Unary negation (`operator -()` with no parameters).
 Required positional parameters are the most basic parameter type.
 
 **Coverage test:** `par01_required_positional.dart` — PASSED
+
 - Calls methods/constructors with required positional args, verifies behavior.
 
 **Tested in:** example_project, user_guide, dart_overview
@@ -993,6 +1056,7 @@ Required positional parameters are the most basic parameter type.
 Optional positional parameters (`[int x = 0]`).
 
 **Coverage test:** `par02_optional_positional.dart` — PASSED
+
 - Tests `sayHello()` with all-optional positional params (0 args, 1 arg, 2 args).
 - Tests `power()` with required + optional positional param (default exponent, explicit exponent).
 
@@ -1005,6 +1069,7 @@ Optional positional parameters (`[int x = 0]`).
 Named parameters (`{String name = 'default'}`).
 
 **Coverage test:** `par03_named_params.dart` — PASSED
+
 - Calls methods with named params, verifies defaults and overrides.
 
 **Tested in:** user_reference, userbridge_override, dart_overview
@@ -1016,6 +1081,7 @@ Named parameters (`{String name = 'default'}`).
 Required named parameters (`{required String name}`).
 
 **Coverage test:** `par04_required_named.dart` — PASSED
+
 - Tests `describe()` with required + optional named params.
 - Tests `processOrder()` with mixed required/optional named params.
 - Tests `makeRequest()` with required named + optional positional params.
@@ -1029,6 +1095,7 @@ Required named parameters (`{required String name}`).
 Default values for optional and named parameters.
 
 **Coverage test:** `par05_default_values.dart` — PASSED
+
 - Tests `sayHello()` default values for optional positional params.
 - Tests `power()` default exponent value.
 - Tests `makeRequest()` default method, default timeout.
@@ -1045,6 +1112,7 @@ Default values for optional and named parameters.
 Parameters with function types (`void Function(int) callback`).
 
 **Coverage test:** `par06_function_typed_param` — FAILED
+
 - Tests passing callback functions from D4rt into bridged host methods.
 - **Failure:** Function-typed parameters are not bridgeable (GEN-005).
 **Status:** ⚠️ Tested, failing. Related to GEN-005.
@@ -1058,6 +1126,7 @@ Parameters with function types (`void Function(int) callback`).
 Generic classes with a single type parameter (e.g., `Box<T>`).
 
 **Coverage test:** `gnrc01_single_type_param.dart` — PASSED
+
 - Creates `Box<int>`, `Box<String>`, verifies generic field access.
 
 **Tested in:** dart_overview, userbridge_override
@@ -1069,6 +1138,7 @@ Generic classes with a single type parameter (e.g., `Box<T>`).
 Generic classes with two type parameters (e.g., `Pair<A, B>`).
 
 **Coverage test:** `gnrc02_two_type_params.dart` — PASSED
+
 - Creates `Pair<int, String>`, verifies both fields.
 
 **Tested in:** dart_overview
@@ -1080,6 +1150,7 @@ Generic classes with two type parameters (e.g., `Pair<A, B>`).
 Generic type with upper bound (`T extends Comparable<T>`).
 
 **Coverage test:** `gnrc03_upper_bound` — PASSED
+
 - Tests generic class with upper bound type parameter.
 **Status:** ✅ Passing
 
@@ -1090,6 +1161,7 @@ Generic type with upper bound (`T extends Comparable<T>`).
 Methods with their own type parameters (`T convert<T>(value)`).
 
 **Coverage test:** `gnrc04_generic_method.dart` — PASSED
+
 - Calls generic methods, verifies return values (type-erased to dynamic per GEN-001).
 
 **Tested in:** dart_overview
@@ -1101,6 +1173,7 @@ Methods with their own type parameters (`T convert<T>(value)`).
 Static factory methods with generic return types.
 
 **Coverage test:** `gnrc05_generic_static_factory` — PASSED
+
 - Tests static factory method with generic return type.
 **Status:** ✅ Passing
 
@@ -1111,6 +1184,7 @@ Static factory methods with generic return types.
 Generic collection classes (e.g., `Stack<T>`, `Queue<T>`) that rely on implicit default constructors. Tests the intersection of generics and implicit constructor bridging.
 
 **Coverage test:** `gnrc06_generic_collection.dart` — FAILED
+
 - Attempts `Stack()` and `Queue()` — fails because implicit default constructors are not bridged.
 - **Issue:** GEN-042 (same root cause as CTOR02)
 
@@ -1123,6 +1197,7 @@ Generic collection classes (e.g., `Stack<T>`, `Queue<T>`) that rely on implicit 
 F-bounded types like `class Comparable<T extends Comparable<T>>`. Related to GEN-002 (recursive type bounds).
 
 **Coverage test:** `gnrc07_fbounded` — FAILED
+
 - Tests F-bounded polymorphism patterns.
 - **Failure:** Recursive type bounds not fully handled (GEN-002).
 **Status:** ⚠️ Tested, failing
@@ -1136,6 +1211,7 @@ F-bounded types like `class Comparable<T extends Comparable<T>>`. Related to GEN
 Simple single-level `extends` (e.g., `class Dog extends Animal`).
 
 **Coverage test:** `inh01_single_extends.dart` — PASSED
+
 - Tests subclass construction, field access, and inherited method calls.
 
 **Tested in:** example_project, dart_overview (via e2e tests — subclass fields/methods work)
@@ -1147,6 +1223,7 @@ Simple single-level `extends` (e.g., `class Dog extends Animal`).
 Multi-level inheritance chain (e.g., `GrandChild extends Child extends Parent`).
 
 **Coverage test:** `inh02_multi_extends.dart` — FAILED
+
 - Tests multi-level inheritance chain with field and method access at each level.
 - **Failure:** Implicit default constructor on intermediate class not bridged.
 - **Issue:** GEN-042
@@ -1158,6 +1235,7 @@ Multi-level inheritance chain (e.g., `GrandChild extends Child extends Parent`).
 Classes implementing interfaces (`class X implements Y`).
 
 **Coverage test:** `inh03_implements.dart` — FAILED
+
 - Tests class implementing interface with method access.
 - **Failure:** Implicit default constructor on implementing class not bridged.
 - **Issue:** GEN-042
@@ -1169,6 +1247,7 @@ Classes implementing interfaces (`class X implements Y`).
 Classes using mixins (`class X with M`).
 
 **Coverage test:** `inh04_mixin_with.dart` — FAILED
+
 - Tests class with mixin, verifying mixin member access.
 - **Failure:** Implicit default constructor on class using mixin not bridged.
 - **Issue:** GEN-042
@@ -1180,6 +1259,7 @@ Classes using mixins (`class X with M`).
 Subclass constructors calling `super(args)` or `super.named(args)`.
 
 **Coverage test:** `inh05_super_ctor.dart` — PASSED
+
 - Tests subclass construction with super constructor call and verifies inherited fields.
 
 ---
@@ -1189,6 +1269,7 @@ Subclass constructors calling `super(args)` or `super.named(args)`.
 Subclass overriding a parent method (`@override`).
 
 **Coverage test:** `inh06_method_override.dart` — PASSED
+
 - Tests that overridden method returns subclass-specific behavior.
 
 ---
@@ -1200,6 +1281,7 @@ Subclass overriding a parent method (`@override`).
 User bridge classes provide custom D4rt bindings for types the generator cannot fully handle.
 
 **Coverage test:** `ubr01_basic_class.dart` — PASSED
+
 - Tests Vector2D construction, field access (x, y), method calls (length, toString).
 - Tests Matrix2x2 construction, field access, determinant, trace.
 - Verifies user bridge print markers (`[UB:Vector2D]`, `[UB:Matrix2x2]`).
@@ -1213,6 +1295,7 @@ User bridge classes provide custom D4rt bindings for types the generator cannot 
 User bridges can override generated method bridges with custom implementations.
 
 **Coverage test:** `ubr02_method_override.dart` — PASSED
+
 - Tests MyList `operator[]` and `operator[]=` via user bridge overrides.
 - Tests MyList `add()`, `remove()`, `clear()` method overrides.
 - Verifies user bridge print markers (`[UB:MyList]`).
@@ -1226,6 +1309,7 @@ User bridges can override generated method bridges with custom implementations.
 User bridges can override generated field getters/setters.
 
 **Coverage test:** `ubr03_field_override.dart` — FAILED
+
 - Tests GlobalsUserBridge overrides for `appName`, `maxRetries`, `greet()`, `calculate()`.
 - **Failure:** GlobalsUserBridge overrides not applied — global variables/functions retain original values.
 - **Issue:** GEN-046
@@ -1239,6 +1323,7 @@ User bridges can override generated field getters/setters.
 User bridges can define operators (e.g., `+`, `-`, `[]`, `[]=`) on bridged types.
 
 **Coverage test:** `ubr04_operator.dart` — PASSED
+
 - Tests Vector2D `+`, `-` (binary), `-` (unary), `*` (scalar) operators.
 - Tests Matrix2x2 `[]` and `[]=` operators.
 - Verifies user bridge print markers.
@@ -1252,6 +1337,7 @@ User bridges can define operators (e.g., `+`, `-`, `[]`, `[]=`) on bridged types
 User bridges can define constructors for bridged types.
 
 **Coverage test:** `ubr05_constructor.dart` — PASSED
+
 - Tests Vector2D unnamed constructor and `Vector2D.zero()` named constructor.
 - Tests Matrix2x2 unnamed constructor and `Matrix2x2.identity()` named constructor.
 - Verifies correct field values after construction.
@@ -1262,9 +1348,10 @@ User bridges can define constructors for bridged types.
 
 #### UBR06: User bridge import prefix
 
-User bridge generated references must use the correct import prefix (`$pkg.`). Previously broken (GEN-043, now fixed).
+User bridge generated references must use the correct import prefix (`$pkg.`). Pinned as GEN-043.
 
 **Coverage test:** `ubr06_import_prefix.dart` — PASSED
+
 - Tests that user bridge types (Vector2D, Matrix2x2) work correctly with import-prefixed references.
 - Verifies construction, field access, and method calls all resolve through correct prefix.
 
@@ -1280,6 +1367,7 @@ User bridge generated references must use the correct import prefix (`$pkg.`). P
 Functions returning `Future<T>`. In compiled Dart, calling `await fetchGreeting('World')` resolves the Future and returns a `String`. The generator must recreate this exact behavior in the interpreter environment: the bridged function must return a `Future<T>` that the interpreter's native `await` mechanism can resolve.
 
 **Generator requirement:** The bridge adapter must:
+
 1. Accept the interpreter's arguments and coerce them to the host function's expected types (e.g., `List<Object?>` → `List<int>`)
 2. Call the host async function
 3. Return the `Future` to the interpreter so `await` resolves it naturally
@@ -1287,6 +1375,7 @@ Functions returning `Future<T>`. In compiled Dart, calling `await fetchGreeting(
 The interpreter already supports `async`/`await` natively — the generator just needs to wire the host function into the environment correctly.
 
 **Coverage test:** `async01_async_function` — FAILED
+
 - Tests `fetchGreeting('World')` and `computeSum([10, 20, 30])` with `await`.
 - **Failure:** `List<int>` parameter coercion — interpreter passes `List<Object?>`, bridge expects `List<int>`. This is a **general parameter type coercion issue** (not async-specific). The async call mechanism itself likely works if parameter types match.
 **Status:** ⚠️ Tested, failing (parameter coercion issue)
@@ -1300,6 +1389,7 @@ Functions using `async*` yielding `Stream<T>`. In compiled Dart, `await for (var
 **Generator requirement:** The bridge adapter must return the host function's `Stream` directly to the interpreter. The interpreter already supports `await for` — it just needs to receive a real `Stream` object. No special wrapping should be needed if the return type is correctly handled.
 
 **Coverage test:** `async02_async_generator` — FAILED
+
 - Tests `countAsyncTo(3)` with `await for` loop.
 - **Failure:** The bridge may not correctly return the `Stream` object, or parameter coercion interferes before the function executes.
 **Status:** ⚠️ Tested, failing
@@ -1313,6 +1403,7 @@ Functions using `sync*` yielding `Iterable<T>`. In compiled Dart, `for (var n in
 **Generator requirement:** The bridge adapter must return the host function's `Iterable` directly to the interpreter. The interpreter already supports `for-in` over iterables — it just needs to receive a real `Iterable` object. Lazy evaluation should be preserved naturally since the host `sync*` function produces elements on demand.
 
 **Coverage test:** `async03_sync_generator` — FAILED
+
 - Tests `countTo(5)`, `range(3, 7)`, `naturalNumbers` (take 5), `fibonacci` (take 8).
 - **Failure:** The bridge does not properly return `Iterable` objects from generator functions. The return type or the function registration may not handle `sync*` return types.
 **Status:** ⚠️ Tested, failing
@@ -1324,6 +1415,7 @@ Functions using `sync*` yielding `Iterable<T>`. In compiled Dart, `for (var n in
 Passing callback functions from D4rt into bridged host methods. In compiled Dart, `transform([1,2,3], (x) => x * 2)` passes a closure to the function. The generator must recreate this: when the interpreter passes an `InterpretedFunction`, the bridge must wrap it into a native Dart function type so the host function can call it.
 
 **Generator requirement:** This is a fundamental bridging challenge. The bridge must:
+
 1. Detect that a parameter has a function type (e.g., `int Function(int)`)
 2. Generate a wrapper that converts the `InterpretedFunction` into a typed Dart closure
 3. The wrapper invokes the interpreter when the host function calls the callback
@@ -1331,6 +1423,7 @@ Passing callback functions from D4rt into bridged host methods. In compiled Dart
 This creates a two-way bridge: script → host function → callback → interpreter → result → host. This is the most complex parameter type to bridge and is a known limitation (GEN-005).
 
 **Coverage test:** `async04_callback_param` — FAILED
+
 - Tests `transform([1,2,3], (x) => x * 2)` and `fetchData('url', (data) => ...)` with callback parameters.
 - **Failure:** Function-typed parameters are not bridgeable yet (GEN-005).
 **Status:** ⚠️ Tested, failing. Related to GEN-005.
@@ -1342,6 +1435,7 @@ This creates a two-way bridge: script → host function → callback → interpr
 Instance methods marked `async` returning `Future<T>`. In compiled Dart, `await obj.fetchData()` works because the method returns a Future. The generator must produce mapping code that calls the host instance method and returns the `Future` to the interpreter, so `await` resolves it naturally.
 
 **Generator requirement:** The bridge adapter for the instance method must:
+
 1. Receive the host instance and interpreter arguments
 2. Call the host async method on the instance
 3. Return the `Future` to the interpreter (same pattern as ASYNC01, but on an instance method rather than a top-level function)
@@ -1349,6 +1443,7 @@ Instance methods marked `async` returning `Future<T>`. In compiled Dart, `await 
 This is distinct from ASYNC01 because instance methods are wired through the class bridge's method map, not the global function registry. The mapping code generation path is different.
 
 **Coverage test:** `async05_instance_async_method` — FAILED
+
 - Tests `DataProcessor('test').processAsync('hello')` with `await`.
 - **Failure:** Bridge does not generate correct mapping for instance async methods. `DataProcessor` class may not be bridged or method not accessible.
 **Status:** ⚠️ Tested, failing
@@ -1360,6 +1455,7 @@ This is distinct from ASYNC01 because instance methods are wired through the cla
 Instance methods using `sync*` that yield `Iterable<T>`. In compiled Dart, `for (var item in obj.items())` lazily iterates the generator. The generator must produce mapping code for this method that returns the host `Iterable` to the interpreter.
 
 **Generator requirement:** The bridge adapter must:
+
 1. Call the host `sync*` method on the instance
 2. Return the resulting `Iterable` directly to the interpreter
 3. The interpreter's `for-in` consumes it, preserving lazy evaluation
@@ -1367,6 +1463,7 @@ Instance methods using `sync*` that yield `Iterable<T>`. In compiled Dart, `for 
 Generators are just regular methods with a `sync*` body modifier — they are declared in the class like any other method. The generator's class analysis must recognize that the return type is `Iterable<T>` and produce a method bridge that correctly passes through the iterable.
 
 **Coverage test:** `async06_instance_sync_generator` — FAILED
+
 - Tests `DataProcessor('test').generateRange(3, 7)` with `for-in` and lazy evaluation.
 - **Failure:** Bridge does not generate correct mapping for instance sync* methods.
 **Status:** ⚠️ Tested, failing
@@ -1380,6 +1477,7 @@ Instance methods using `async*` that yield `Stream<T>`. In compiled Dart, `await
 **Generator requirement:** Same pattern as ASYNC06 but for `Stream<T>` instead of `Iterable<T>`. The bridge adapter calls the host `async*` method and returns the `Stream` for the interpreter's `await for` to consume.
 
 **Coverage test:** `async07_instance_async_generator` — FAILED
+
 - Tests `DataProcessor('tag').streamItems(['a', 'b', 'c'])` with `await for`.
 - **Failure:** Bridge does not generate correct mapping for instance async* methods.
 **Status:** ⚠️ Tested, failing
@@ -1393,6 +1491,7 @@ Static methods with `sync*` or `async*` modifiers on classes. These are register
 **Generator requirement:** Same as ASYNC06/ASYNC07 but through the static method registration path. Static generators are wired into the class bridge via `overrideStaticMethod{Name}` entries rather than instance method adapters.
 
 **Coverage test:** `async08_static_generators` — FAILED
+
 - Tests `DataProcessor.staticRange(5)` (sync*) and `DataProcessor.staticCountdown(3)` (async*).
 - **Failure:** Bridge does not generate correct mapping for static generator methods.
 **Status:** ⚠️ Tested, failing
@@ -1406,6 +1505,7 @@ Static methods with `sync*` or `async*` modifiers on classes. These are register
 Methods/constructors accepting record types as parameters.
 
 **Coverage test:** `type01_record_param` — FAILED
+
 - **Failure:** Interpreter passes `InterpretedRecord`, bridge expects `(int, int)` record type.
 **Status:** ⚠️ Tested, failing. Related to GEN-025.
 
@@ -1416,6 +1516,7 @@ Methods/constructors accepting record types as parameters.
 Methods returning record types.
 
 **Coverage test:** `type02_record_return` — FAILED
+
 - **Failure:** `List<int>` parameter coercion issue — interpreter passes `List<Object?>`, bridge expects `List<int>`.
 **Status:** ⚠️ Tested, failing. Related to GEN-025.
 
@@ -1426,6 +1527,7 @@ Methods returning record types.
 Parameters with nullable types (`String? name`).
 
 **Coverage test:** `type03_nullable_param` — PASSED
+
 - Tests passing null and non-null values to nullable parameters.
 **Status:** ✅ Passing
 
@@ -1436,6 +1538,7 @@ Parameters with nullable types (`String? name`).
 Methods returning nullable types (`String? find()`).
 
 **Coverage test:** `type04_nullable_return` — PASSED
+
 - Tests methods that return nullable types, including null and non-null returns.
 **Status:** ✅ Passing
 
@@ -1475,6 +1578,7 @@ Private members (`_x`) are never bridged, only their public accessors.
 Export statements with `show` or `hide` combinators should be respected by the generator.
 
 **Coverage test:** `vis03_show_hide` — FAILED
+
 - **Failure:** `Person` is not callable (no default constructor bridge found) — related to GEN-042.
 **Status:** ⚠️ Tested, failing
 **Status:** Not yet tested.
@@ -1483,7 +1587,7 @@ Export statements with `show` or `hide` combinators should be respected by the g
 
 #### VIS04: Multi-barrel modules
 
-Packages exporting through multiple barrel files. Previously had a bug where symbols were only registered under the primary barrel (GEN-030, now fixed).
+Packages exporting through multiple barrel files register their symbols under every barrel, not only the primary one (GEN-030).
 
 **Coverage test:** —
 **Tested in:** dart_overview (module structure uses barrel exports)
@@ -1504,7 +1608,7 @@ The generator analyzes a single barrel file (e.g., `lib/pkg.dart`) and bridges a
 
 #### GFEAT02: Multi-barrel modules
 
-A module can specify multiple `barrelFiles`. Each barrel's exports are bridged and registered under prefixed names (`$pkg`, `$pkg2`, etc.). Previously had a bug where only the primary barrel's symbols were registered (GEN-030, now fixed).
+A module can specify multiple `barrelFiles`. Each barrel's exports are bridged and registered under prefixed names (`$pkg`, `$pkg2`, etc.). The symbols of every barrel are registered, not only the primary barrel's (GEN-030).
 
 **Test:** dart_overview (module structure with multi-barrel exports)
 **Issue:** GEN-030 (fixed)
@@ -1523,7 +1627,7 @@ When `followAllReExports: true` (the default), the generator recursively follows
 
 #### GFEAT04: Selective re-export
 
-When `followAllReExports: false`, only packages listed in `followReExports` are followed. Alternatively, `skipReExports` blacklists specific packages while following all others. Previously broken (GEN-028, now fixed).
+When `followAllReExports: false`, only packages listed in `followReExports` are followed. Alternatively, `skipReExports` blacklists specific packages while following all others. Pinned as GEN-028.
 
 **Test:** — (no test exercises whitelist/blacklist mode)
 **Issue:** GEN-028 (fixed)
@@ -1535,7 +1639,7 @@ When `followAllReExports: false`, only packages listed in `followReExports` are 
 
 Per-module `excludeClasses`, `excludeEnums`, `excludeFunctions`, and `excludeVariables` lists allow specific symbols to be excluded from bridging. Config parsing is tested. Generation-time filtering is tested for classes (`excludeClasses`, `excludeSourcePatterns`), for the classes the barrel brings and for API surface dependencies, in both generation entries, and so is the GEN-136 default that leaves out the interpreter's runtime types; enums, functions and variables are not.
 
-**Test:** `issue_sample_test.dart` (GEN excludeClasses sample), `vsbrunner3_api_surface_exclusions_test.dart` (VSB3-0..7)
+**Test:** `issue_sample_test.dart` (GEN excludeClasses sample), `vsbrunner3_api_surface_exclusions_test.dart`
 **Status:** ⚠️ Partially tested (classes only)
 
 ---
@@ -1675,7 +1779,7 @@ The `ensureBDartExtension()` helper ensures all generated output files use the `
 ## Referenced Issues
 
 | Issue | Description | Features Affected |
-|-------|-------------|-------------------|
+| --- | --- | --- |
 | GEN-001 | Generic methods lose type parameters (type erasure) | GNRC04, TOP23 |
 | GEN-002 | Recursive type bounds dispatched to only 3 types | GNRC03, GNRC07 |
 | GEN-003 | Complex default values cannot be represented | PAR05 |

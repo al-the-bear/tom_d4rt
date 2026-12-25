@@ -2,7 +2,7 @@
 // Deep demo: DisableWidgetInspectorScope — an InheritedWidget that disables
 // the widget inspector overlay for its descendant subtree, used to hide
 // internal framework widgets from debug inspection tools.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ────────────────────────────────────────────────────────────
 // Theme: Slate Graphite (#37474F) on Cool Gray (#ECEFF1)

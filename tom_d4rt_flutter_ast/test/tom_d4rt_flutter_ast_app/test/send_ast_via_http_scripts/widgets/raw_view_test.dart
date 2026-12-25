@@ -4,7 +4,7 @@
 // render pipeline for a FlutterView. RawView is the foundation beneath
 // View, WidgetsApp, and MaterialApp. It provides the bridge between
 // the widget layer and the engine's native render surface.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('RawView Deep Demo executing');

@@ -26,7 +26,7 @@
 // whichever ToggleButtonsTheme is nearest - never global state.
 // ----------------------------------------------------------------------------
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('=== ToggleButtonsTheme Deep Demo (inherited-widget focus) ===');

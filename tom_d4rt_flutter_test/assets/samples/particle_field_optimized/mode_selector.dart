@@ -3,7 +3,7 @@
 // `StatelessWidget` taking `(mode, onChanged)`, so in the optimized page it
 // is wrapped in a `ValueListenableBuilder<FieldMode>` that only rebuilds it
 // on an actual mode change (not on every physics frame).
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'field.dart';
 

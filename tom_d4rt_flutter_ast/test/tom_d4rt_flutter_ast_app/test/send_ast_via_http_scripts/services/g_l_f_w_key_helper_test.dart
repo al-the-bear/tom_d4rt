@@ -1,7 +1,7 @@
 // ignore_for_file: avoid_print
 // D4rt deep demo: GLFWKeyHelper — translating GLFW keyboard scan codes and
 // key codes to Flutter LogicalKeyboardKey / PhysicalKeyboardKey on Linux.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   // ─── Pine / Emerald palette ───

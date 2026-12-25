@@ -4,7 +4,7 @@
 // parameter, plus DatePickerMode and DatePickerEntryMode enums. The demo
 // renders MOCK dialog visualizations only — showDatePicker itself is never
 // invoked at runtime, so this remains safe inside the D4rt sandbox.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ============================================================
 // Antique calendar palette — committed throughout the demo.

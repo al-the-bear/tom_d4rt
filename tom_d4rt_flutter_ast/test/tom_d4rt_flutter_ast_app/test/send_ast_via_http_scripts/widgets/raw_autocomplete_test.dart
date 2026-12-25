@@ -3,7 +3,7 @@
 // Demonstrates RawAutocomplete<T>: the headless autocomplete widget that gives
 // full control over the text field and options display, unlike Autocomplete
 // which uses Material-styled defaults.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('RawAutocomplete Deep Demo executing');

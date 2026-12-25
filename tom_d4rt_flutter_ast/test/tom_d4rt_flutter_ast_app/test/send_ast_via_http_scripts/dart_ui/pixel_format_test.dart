@@ -2,7 +2,7 @@
 // D4rt test script: Deep Demo for PixelFormat from dart:ui
 // PixelFormat defines the byte layout of pixel data in images
 import 'dart:ui';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('=== PixelFormat Deep Demo ===');

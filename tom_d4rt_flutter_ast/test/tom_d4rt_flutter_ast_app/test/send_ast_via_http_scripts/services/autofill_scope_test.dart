@@ -1,7 +1,7 @@
 // ignore_for_file: avoid_print
 // D4rt deep demo: AutofillScope — the abstract interface that groups
 // autofill-capable fields so the platform can fill entire forms at once.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   // ─── Amber / Honey palette ───

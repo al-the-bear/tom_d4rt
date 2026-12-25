@@ -1,5 +1,5 @@
 // ignore_for_file: avoid_print, deprecated_member_use, sort_child_properties_last
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ===========================================================================
 // DEEP DEMO: RegularWindowControllerMacOS
@@ -12,7 +12,7 @@ import 'package:flutter/material.dart';
 //
 // The leading underscore on `_window_macos.dart` makes the file LIBRARY-
 // PRIVATE within the `flutter` package. The barrel files
-// (`package:flutter/widgets.dart`, `package:flutter/material.dart`) do NOT
+// (`package:flutter/widgets.dart`, `package:material_ui/material_ui.dart`) do NOT
 // re-export anything from `_window_macos.dart` or `_window.dart`. The
 // constructor is also marked `@internal`, and the runtime guard
 // `isWindowingEnabled` causes it to throw `UnsupportedError` unless the

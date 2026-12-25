@@ -3,7 +3,7 @@
 // Deep Demo: Visual demonstration of the iOS-style squircle outline,
 // comparing with RoundedRectangleBorder and ContinuousRectangleBorder,
 // across radii, sides, per-corner variants, real-world mocks and lerps.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // iOS-inspired palette constants used across the demo.
 const Color _iosBlue = Color(0xFF007AFF);

@@ -1,5 +1,90 @@
 # Changelog
 
+## 2.1.4
+
+### Changed — the runtime registrations use material_ui and are the source of both twins
+
+`lib/src/d4rt_runtime_registrations.dart` takes `ButtonSegment`,
+`DropdownMenuEntry`, `DropdownMenuItem`, `ScaffoldState`, `ThemeData` and
+`ThemeExtension` from `package:material_ui`, the library the bridges are
+generated from, so its proxies and the bridges name the same types.
+
+`tool/sync_shared_user_bridges.dart` now also writes tom_d4rt_flutter's copy of
+the registrations from this one, replacing the block of `package:tom_d4rt_ast/`
+imports with `package:tom_d4rt/d4rt.dart` under a banner and changing nothing
+else; `--check` covers it, from the repository's pre-commit hook and both twins'
+`test/run_guard_tests.sh`, and `test/sync_shared_user_bridges_test.dart` holds
+the rewrite (SYNC-REG-1..5) and the committed copy. The line-by-line comparison
+`sce165_runtime_registrations_mirror_test.dart` is retired: a derived copy
+needs no comparison below its prologue.
+
+### Changed — testplans follow the libraries the bridges come from
+
+The test priorities classify the Material and Cupertino classes in
+`testpriority_material_ui.md` / `testpriority_cupertino_ui.md`, and
+`ChangeNotifier`, `ValueNotifier`, `Listenable` and `ValueListenable` in
+`testpriority_listen.md` (Flutter 3.50 declares them in `package:listen`);
+`tool/testplan_report.dart` counts an unprefixed name a script reaches through
+`package:material_ui` or `package:cupertino_ui` as Flutter's, and the testplans
+are regenerated.
+
+### Changed — the corpus imports material_ui / cupertino_ui
+
+The shared script corpus imports `package:material_ui/material_ui.dart` and
+`package:cupertino_ui/cupertino_ui.dart` instead of the deprecated in-SDK
+libraries; three scripts keep the old URIs on purpose as alias tests
+(`animation/curve_test.dart`, `cupertino/button_test.dart`,
+`cupertino/magnifier_test.dart`). The README and the testing guidelines show
+the standalone import form and say that the old URIs load the standalone
+libraries with a warning. `tool/testplan_report.dart` writes compact tables
+(the shared markdownlint style).
+
+## 2.1.3
+
+### Changed — the Material and Cupertino bridges come from material_ui / cupertino_ui
+
+The bridges of the Material and Cupertino libraries are generated from
+`package:material_ui` (1.14.0) and `package:cupertino_ui` (1.1.8), which
+Flutter 3.50 moved out of `package:flutter`, instead of the deprecated in-SDK
+`material.dart` / `cupertino.dart`: 537 Material classes (405 before) and 207
+Cupertino classes (89 before), among them the Material 3 additions and the
+localization classes. Both packages are dependencies now. The relaxer's
+generic constructor factories take four part files.
+
+## 2.1.2
+
+### Changed — bridges regenerated with tom_d4rt_generator 1.84.0
+
+The generated comments above the generic constructor factories no longer
+carry the `RC-2` label; no generated code changed. Requires tom_d4rt_ast 0.278.0, tom_d4rt_exec 1.65.1 and tom_ast_generator 0.2.21, their Dart 3.14 releases.
+
+### Changed — shipped text states the current state (asis1)
+
+The doc comments, `doc/` pages and README no longer carry work-item ids,
+history narration or citations of quest documents (`buildkit :check --rule
+docs.as-is --rule docs.no-ai-citations`): each says what the code does now
+and why; guard tests are named by their test file.
+
+Comment and documentation only; no behaviour changes.
+
+## 2.1.1
+
+Not published: its changes are part of 2.1.2.
+
+## 2.1.0
+
+### Changed — the bridges are generated on Flutter 3.50; the package requires Flutter 3.50 (stalelocks3)
+
+The bridges are now generated on Flutter 3.50.3 (Dart 3.14.3) with
+tom_d4rt_generator 1.83.2, so they bridge Flutter 3.50's API (for example
+`FadeInImageTransition`) and import `ValueListenable` and its kin from
+`package:listen`, where Flutter 3.50 moved them. The package requires
+`flutter: ">=3.50.0"` (Dart `^3.14.0`) and depends on `listen: ^1.0.1`, as
+Flutter does. On Flutter 3.47, pub keeps resolving 2.0.x, whose bridges compile
+on 3.47 and 3.50. `omitDeprecatedBefore: 3.9.0` stays.
+
+Name resolution: no
+
 ## 2.0.1
 
 ### Changed — doc comments name only what exists (02_flutterm8)

@@ -3,6 +3,10 @@
 import 'dart:math' as math;
 import 'dart:ui' as ui;
 
+// ALIAS TEST: imports the deprecated `package:flutter/cupertino.dart` and a
+// PREFIXED `package:flutter/material.dart` (`as mt`) on purpose: the old URI
+// under a prefix binds the material_ui library. Keep the old form. The other
+// alias tests: animation/curve_test.dart, cupertino/button_test.dart.
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart' as mt;

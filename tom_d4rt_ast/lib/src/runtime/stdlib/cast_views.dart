@@ -2,7 +2,7 @@ import 'dart:collection';
 
 import 'package:tom_d4rt_ast/runtime.dart';
 
-/// The `cast<T>()` of the stdlib bridges (ghissues30).
+/// The `cast<T>()` of the stdlib bridges.
 ///
 /// Dart's `cast<T>()` returns a view that checks each element against `T` as
 /// it is read (and each element written into it), throwing a `TypeError` for

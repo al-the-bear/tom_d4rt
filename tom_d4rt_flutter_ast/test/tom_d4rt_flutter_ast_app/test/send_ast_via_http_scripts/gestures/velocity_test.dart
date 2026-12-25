@@ -1,5 +1,5 @@
 // ignore_for_file: unused_field, unused_local_variable, unused_element, prefer_const_constructors, prefer_const_literals_to_create_immutables, sort_child_properties_last
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // =============================================================================
 // Velocity — Deep Visual Demo
@@ -60,7 +60,7 @@ const Color _ok = Color(0xFF44E0A1);
 
 // -----------------------------------------------------------------------------
 // TINY MATH HELPERS — implemented without dart:math because the file's only
-// import is package:flutter/material.dart.
+// import is package:material_ui/material_ui.dart.
 // -----------------------------------------------------------------------------
 double _absD(double v) => v < 0 ? -v : v;
 

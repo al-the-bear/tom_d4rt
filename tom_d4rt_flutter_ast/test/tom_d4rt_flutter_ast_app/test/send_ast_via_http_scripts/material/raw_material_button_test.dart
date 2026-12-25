@@ -1,7 +1,7 @@
 // ignore_for_file: avoid_print, deprecated_member_use
 // D4rt test script: Tests RawMaterialButton from material
 // Deep Demo: Visual demonstration of the low-level Material button widget
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('RawMaterialButton Deep Demo executing');

@@ -6,7 +6,7 @@
 // LayoutBuilder and OrientationBuilder.
 import 'dart:ui' show DisplayFeature;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   // ============================================================================

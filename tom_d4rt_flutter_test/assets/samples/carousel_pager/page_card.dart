@@ -6,7 +6,7 @@
 //
 // Tapping the card forwards to `onTap` — wired by the `home.dart`
 // shell to open the detail view via the `AnimatedSwitcher`.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'pages.dart';
 

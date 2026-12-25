@@ -12,7 +12,7 @@
 // d4rt interpreter test corpus. It must run inside a static
 // `dynamic build(BuildContext)` entry, with no async, no state, no timers.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
 // ---------------------------------------------------------------------------

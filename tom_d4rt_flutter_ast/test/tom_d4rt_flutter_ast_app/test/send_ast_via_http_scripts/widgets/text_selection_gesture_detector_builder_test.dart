@@ -4,7 +4,7 @@
 // platform gesture handlers (single-tap, double-tap, long-press,
 // force-press, drag-select). Hand-drawn diagrams and panels.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ============================================================================
 // PALETTE

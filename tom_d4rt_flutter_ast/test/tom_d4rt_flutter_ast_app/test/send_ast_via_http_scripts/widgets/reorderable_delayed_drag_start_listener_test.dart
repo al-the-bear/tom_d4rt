@@ -5,7 +5,7 @@
 // reorder operation begins. This prevents accidental reordering while
 // the user is scrolling through a list. Contrast with
 // ReorderableDragStartListener which starts immediately on drag.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('ReorderableDelayedDragStartListener Deep Demo executing');

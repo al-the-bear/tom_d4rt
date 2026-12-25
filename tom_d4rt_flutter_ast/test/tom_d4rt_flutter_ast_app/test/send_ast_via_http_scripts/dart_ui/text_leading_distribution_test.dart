@@ -1,7 +1,7 @@
 // ignore_for_file: avoid_print, deprecated_member_use, sort_child_properties_last
 // D4rt test script: Deep Demo for TextLeadingDistribution from dart:ui
 // TextLeadingDistribution controls how leading (extra vertical space) is distributed in text
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('=== TextLeadingDistribution Deep Demo ===');

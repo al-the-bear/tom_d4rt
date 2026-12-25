@@ -2,7 +2,7 @@
 // D4rt test script: Deep Demo for Tristate from dart:ui
 // Tristate represents a three-state boolean value (true/false/mixed)
 import 'dart:ui';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('=== Tristate Deep Demo ===');

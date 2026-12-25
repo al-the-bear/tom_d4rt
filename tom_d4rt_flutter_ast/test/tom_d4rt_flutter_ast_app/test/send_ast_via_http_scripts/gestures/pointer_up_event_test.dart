@@ -4,7 +4,7 @@
 // visualizer, buttons showcase, up-vs-cancel comparison, construction
 // sample, real-world usage panels, caveats and a footer.
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   // ============================================================

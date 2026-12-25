@@ -7,7 +7,7 @@
 // updates the notifier triggers a repaint of just this painter — the
 // interpreted `paint()` re-runs, but **no widget subtree is re-interpreted**.
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'field.dart';
 

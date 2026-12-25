@@ -4,7 +4,7 @@
 // custom focus traversal ordering. Covers NumericFocusOrder,
 // LexicalFocusOrder, the doCompare protocol, OrderedTraversalPolicy,
 // visual traversal demonstrations, and practical patterns.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('FocusOrder Deep Demo executing');

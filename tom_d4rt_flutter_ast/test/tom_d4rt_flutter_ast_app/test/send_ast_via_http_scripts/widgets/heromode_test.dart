@@ -27,7 +27,7 @@
 //   - All iterations use native Dart Lists
 //   - .withValues(alpha: x) instead of .withOpacity
 //   - Hero widgets are constructed but no actual route flights fire
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('HeroMode Deep Demo executing');

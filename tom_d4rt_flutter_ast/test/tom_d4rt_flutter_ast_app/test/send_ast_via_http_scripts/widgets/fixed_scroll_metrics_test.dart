@@ -4,7 +4,7 @@
 // position metrics. Covers construction, properties, derived extents,
 // comparison with live ScrollMetrics, use in notifications, and
 // practical patterns for scroll state analysis.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('FixedScrollMetrics Deep Demo executing');

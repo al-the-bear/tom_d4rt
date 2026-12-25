@@ -7,7 +7,7 @@
 //   * evict                   - string setter that evicts an asset from the root bundle cache
 // Every section uses static motion only (AlwaysStoppedAnimation, Duration.zero).
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
 dynamic build(BuildContext context) {

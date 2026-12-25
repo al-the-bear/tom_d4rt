@@ -1,7 +1,7 @@
 // Notification chip that slides in from the top when a phase ends, then
 // slides out again. Driven by `AnimatedSlide` + `AnimatedOpacity` so the
 // implicit animations run inside the framework — no script-side ticker.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class PhaseEndChip extends StatelessWidget {
   final String? message;

@@ -25,7 +25,7 @@
 /// - All ASCII narrative. No emoji.
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ===========================================================================
 // Theme tokens. Material 3 ColorScheme idioms surfaced as top-level helpers

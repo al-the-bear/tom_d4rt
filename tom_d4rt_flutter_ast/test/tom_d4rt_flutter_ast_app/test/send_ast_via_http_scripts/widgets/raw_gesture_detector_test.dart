@@ -3,7 +3,7 @@
 // Demonstrates RawGestureDetector: the low-level gesture detection widget
 // that uses GestureRecognizerFactory maps instead of individual callbacks.
 // Gives full control over recognizer creation and configuration.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/gestures.dart';
 
 dynamic build(BuildContext context) {

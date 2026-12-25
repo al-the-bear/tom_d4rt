@@ -2,7 +2,7 @@
 // D4rt deep demo: AutofillClient & the Autofill Framework
 // Demonstrates how Flutter integrates with platform autofill — client interface,
 // scoping, hints, lifecycle, and the full save/restore pipeline.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   // ─── Mint / Jade palette ───

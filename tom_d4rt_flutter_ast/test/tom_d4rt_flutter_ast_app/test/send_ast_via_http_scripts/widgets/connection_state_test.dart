@@ -6,7 +6,7 @@
 // values (none, waiting, active, done), snapshot anatomy,
 // state transitions, visual state-machine diagrams,
 // practical patterns, and common pitfalls.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('ConnectionState Deep Demo executing');

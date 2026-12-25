@@ -12,7 +12,7 @@
 // gauge, reset-animation diagram, notification flow diagram, use cases,
 // snap-target visualization, pitfalls, API cheat sheet.
 // Stateless; top-level ValueNotifiers power ValueListenableBuilders.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 // --- Top-level observables ---
 final ValueNotifier<double> _sheetExtent = ValueNotifier<double>(0.5);
 final ValueNotifier<double> _sheetExtentLeft = ValueNotifier<double>(0.5);

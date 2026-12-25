@@ -18,7 +18,7 @@
 // Scene 4 — MergeSemantics & ExcludeSemantics companion widgets
 // Scene 5 — Semantic Actions Workshop: interactive callbacks
 // Scene 6 — Real-World Accessibility Patterns compendium
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/semantics.dart';
 
 dynamic build(BuildContext context) {

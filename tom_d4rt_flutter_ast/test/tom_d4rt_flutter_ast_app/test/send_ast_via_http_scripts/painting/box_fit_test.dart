@@ -2,7 +2,7 @@
 // D4rt test script: Deep demo for BoxFit enum from painting
 // Demonstrates all 7 scaling modes inside FittedBox containers,
 // aspect-ratio behavior, DecorationImage fit, and real-world use cases.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('BoxFit Deep Demo executing');

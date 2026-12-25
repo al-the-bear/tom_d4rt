@@ -5,7 +5,7 @@
 // abstract (handles are mostly opaque integers), so we render the *idea* of
 // callbacks: gesture sinks, event logs, debounced timers, animation ticks,
 // focus transitions and a registration table — all manually composed.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ---------------------------------------------------------------------------
 // TOP-LEVEL CALLBACK STUBS

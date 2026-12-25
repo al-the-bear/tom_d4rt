@@ -25,7 +25,7 @@
 //   used throughout (primaryContainer / secondaryContainer / etc.).
 //   No timers, no async, no navigation. Pure declarative tree.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/gestures.dart';
 
 dynamic build(BuildContext context) => const GestureClassDemoApp();

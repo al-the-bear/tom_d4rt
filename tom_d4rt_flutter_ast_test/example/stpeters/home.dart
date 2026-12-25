@@ -1,4 +1,5 @@
-import 'package:flutter/material.dart';
+// ignore_for_file: avoid_print — the print() lines are the test trail.
+import 'package:material_ui/material_ui.dart';
 
 import 'landmarks.dart';
 import 'plan_painter.dart';
@@ -42,7 +43,7 @@ class _PlanHomeState extends State<PlanHome> {
 
     if (hit != null) {
       setState(() => _selected = hit);
-      print('tap hit ${hit!.id} at ($nx, $ny)');
+      print('tap hit ${hit.id} at ($nx, $ny)');
     } else {
       setState(() => _selected = null);
       print('tap miss at ($nx, $ny)');
@@ -108,7 +109,7 @@ class _PlanHomeState extends State<PlanHome> {
                   decoration: BoxDecoration(
                     boxShadow: [
                       BoxShadow(
-                        color: Colors.black.withOpacity(0.15),
+                        color: Colors.black.withValues(alpha: 0.15),
                         blurRadius: 12,
                         offset: const Offset(0, 4),
                       ),
@@ -133,7 +134,7 @@ class _PlanHomeState extends State<PlanHome> {
       margin: const EdgeInsets.all(12),
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: Colors.white.withOpacity(0.85),
+        color: Colors.white.withValues(alpha: 0.85),
         borderRadius: BorderRadius.circular(12),
         border: Border.all(color: const Color(0xFFB5A074)),
       ),

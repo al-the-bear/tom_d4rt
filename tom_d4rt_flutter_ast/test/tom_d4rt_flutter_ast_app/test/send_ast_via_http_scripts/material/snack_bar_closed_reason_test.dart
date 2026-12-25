@@ -1,9 +1,9 @@
 // ignore_for_file: avoid_print, deprecated_member_use, sort_child_properties_last, unused_local_variable
-// D4rt test script: Tests SnackBarClosedReason enum from package:flutter/material.dart
+// D4rt test script: Tests SnackBarClosedReason enum from package:material_ui/material_ui.dart
 // Deep Demo: Visual exploration of every reason a SnackBar future can resolve with,
 // including dismiss-cause visualizations, closure-source flow diagrams, recipes,
 // pitfalls (queueing, manual dismiss vs timeout), and a comparison matrix.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('SnackBarClosedReason Deep Demo executing');

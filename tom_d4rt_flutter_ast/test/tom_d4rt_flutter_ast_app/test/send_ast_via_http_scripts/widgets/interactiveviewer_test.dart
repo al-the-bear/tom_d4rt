@@ -18,10 +18,10 @@
 // The visual theme is "the pan-and-zoom workshop": a vintage drafting room
 // where every tool is laid out on a workbench so the reader can see what each
 // parameter does in isolation.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // Note: this script intentionally avoids `package:vector_math/vector_math_64.dart`
-// because `Quad` and `Vector3` are not re-exported by `package:flutter/material.dart`
+// because `Quad` and `Vector3` are not re-exported by `package:material_ui/material_ui.dart`
 // (Flutter only re-exports `Matrix4`). The `InteractiveViewer.builder` constructor —
 // which would require `Quad` in its callback signature — is therefore demonstrated
 // via the standard `InteractiveViewer` with `constrained: false` instead. See
@@ -759,7 +759,7 @@ class _ControlledViewerState extends State<_ControlledViewer>
 //
 // The `.builder` constructor would let us build tiles lazily based on the
 // visible viewport `Quad`, but `Quad` lives in `package:vector_math/vector_math_64.dart`
-// which is not re-exported by `package:flutter/material.dart`. We use the
+// which is not re-exported by `package:material_ui/material_ui.dart`. We use the
 // standard constructor with `constrained: false` and pre-build a moderate
 // tile grid instead — the demo still covers the "large content" use case.
 

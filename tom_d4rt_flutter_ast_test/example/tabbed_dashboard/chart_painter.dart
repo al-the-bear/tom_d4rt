@@ -4,7 +4,7 @@
 // canvas vertically. Min/max are recomputed each paint so a single
 // outlier doesn't flatten the rest of the line into a horizontal
 // stripe.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class ChartPainter extends CustomPainter {
   final List<double> values;

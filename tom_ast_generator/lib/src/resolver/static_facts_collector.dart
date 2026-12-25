@@ -1,5 +1,5 @@
 /// Collects a bundle's static facts from the analyzer's resolved units
-/// (ghissues69, GitHub #18 option 3). See `SStaticFacts` in tom_ast_model
+/// (GitHub #18 option 3). See `SStaticFacts` in tom_ast_model
 /// for what a fact is, and doc/resolved_bundles.md for how a runtime uses
 /// them.
 library;

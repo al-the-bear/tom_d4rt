@@ -4,7 +4,7 @@
 // haptic and audio feedback for common user interactions. Covers
 // forTap(), forLongPress(), wrapForTap(), wrapForLongPress(), the
 // platform feedback pipeline, practical integration patterns.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('Feedback Deep Demo executing');

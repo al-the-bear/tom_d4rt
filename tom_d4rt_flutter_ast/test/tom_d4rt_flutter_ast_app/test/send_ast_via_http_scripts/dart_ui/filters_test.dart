@@ -3,7 +3,7 @@
 // Covers ImageFilter factory constructors (blur, dilate, erode, matrix, compose)
 // and ColorFilter modes (mode, matrix, linearToSrgbGamma, srgbToLinearGamma)
 import 'dart:ui' as ui;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('=== Filters Deep Demo ===');

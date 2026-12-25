@@ -12,7 +12,7 @@
 // UI rebuilds, and a fake state machine that toggles the enum and renders
 // different widgets for each value. Every enum value appears in compiled
 // code paths, not just inside string literals.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('SelectableRegionSelectionStatus deep demo executing');

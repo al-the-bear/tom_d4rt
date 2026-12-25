@@ -13,7 +13,7 @@
 // Built for the analyzer-free AST corpus, executed by the d4rt interpreter.
 // Note: `Uint8List` / `ByteData` come transitively through
 // `package:flutter/services.dart` (which re-exports `dart:typed_data`).
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
 // ---------------------------------------------------------------------------

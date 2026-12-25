@@ -19,7 +19,7 @@
 // tween argument we must write the type explicitly (GEN-113 rule).
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'game.dart';
 

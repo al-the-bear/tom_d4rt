@@ -4,7 +4,7 @@
 // of constant-acceleration motion through trajectory dots, anatomy diagrams,
 // and a tour of the Simulation family that powers Flutter's physics-based
 // animations and scroll behavior.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/physics.dart';
 
 dynamic build(BuildContext context) {

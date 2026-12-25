@@ -4,7 +4,7 @@
 // that rebuild whenever an Animation changes status. Subclasses override
 // build to react to AnimationStatus (forward, reverse, completed, dismissed).
 // This is the foundation for widgets like FadeTransition, ScaleTransition, etc.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('StatusTransitionWidget Deep Demo executing');

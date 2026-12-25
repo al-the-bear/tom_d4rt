@@ -4,7 +4,7 @@
 // Decoration subclasses, gradient gallery, shadow cookbook, border styles,
 // and real-world card design patterns.
 import 'dart:math' as math;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ============================================================================
 // SECTION HEADER HELPER

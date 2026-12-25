@@ -29,7 +29,7 @@
 //   14.  Footer
 // =============================================================================
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // -----------------------------------------------------------------------------
 // Theme tokens (private to this fixture; underscore prefixes silence the

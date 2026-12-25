@@ -2,7 +2,7 @@
 // D4rt test script: Tests ButtonBarThemeData from material
 // Note: ButtonBar/ButtonBarThemeData are deprecated and not bridged in D4rt.
 // Using local shims to demonstrate the concept.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // Shim: ButtonBarThemeData is deprecated and not available in D4rt bridge
 class ButtonBarThemeData {

@@ -3,7 +3,7 @@
 // from package:flutter/foundation.dart (Unicode.LRE, RLE, PDF, LRO, RLO, LRI,
 // RLI, FSI, PDI, LRM, RLM, ALM).
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ============================================================================
 // Constant metadata model: name, code-point, full Unicode title, semantic

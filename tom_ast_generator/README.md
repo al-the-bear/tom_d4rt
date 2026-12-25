@@ -12,7 +12,7 @@ A 1:1 converter from the Dart analyzer AST to a fully serializable mirror AST, w
 
 Once converted, the mirror AST has no dependency on the Dart analyzer. It can be serialized to JSON (or YAML), bundled alongside application assets, and later interpreted by `tom_d4rt_exec` or any D4rt-compatible runtime without the analyzer ever being present. This matters most in Flutter applications, where shipping the `analyzer` package is impractical. The pipeline is:
 
-```
+```text
 Dart source files
        │
        ▼  (analyzer — build/CI machine)
@@ -58,7 +58,7 @@ dependencies:
   tom_ast_generator: ^0.1.3
 ```
 
-```
+```text
 dart pub add tom_ast_generator
 ```
 
@@ -82,14 +82,14 @@ environment declarations.
 The package ships a `bin/astgen.dart` executable registered as `astgen`. To
 activate it globally:
 
-```
+```text
 dart pub global activate tom_ast_generator
 astgen --help
 ```
 
 Or invoke it without activation from within a project that depends on it:
 
-```
+```text
 dart run tom_ast_generator:astgen --help
 ```
 
@@ -120,7 +120,7 @@ Unknown node types produce a placeholder `_SUnknownNode` (carrying offset, lengt
 `AstBundler` builds an `AstBundle` — a self-contained map of URI → `SCompilationUnit` — from either a source string or a file path. It recursively follows imports and parts, respecting a priority-ordered resolution strategy:
 
 | Import type | Resolution |
-|-------------|------------|
+| --- | --- |
 | `dart:*` (and custom `stdlibSchemes`) | Skip — available at runtime |
 | URI in `bridgedLibraries` | Skip — native bridge handles it |
 | URI in `explicitSources` | Include provided source string |
@@ -162,7 +162,7 @@ recursion, dry-run, verbose).
 Key CLI options (standard `tom_build_base` flags):
 
 | Option | Description |
-|--------|-------------|
+| --- | --- |
 | `--scan <dir>` / `-s` | Scan directory for projects with `astgen:` config |
 | `--project <pattern>` / `-p` | Only the named projects (names, paths or globs) |
 | `--recursive` / `-r` | Recurse into sub-projects during scan |
@@ -388,7 +388,7 @@ homes. For runnable language/bridging samples, see
 ## Further documentation
 
 | Document | Purpose |
-|----------|---------|
+| --- | --- |
 | [doc/tom_ast_generator_user_guide.md](doc/tom_ast_generator_user_guide.md) | Differences-only guide: role in the pipeline (1:1 copy + bundling), `astgen` vs the bridge generator, when to bundle, bundle emission. |
 | [doc/tom_ast_generator_limitations.md](doc/tom_ast_generator_limitations.md) | Conversion/bundling deltas; backlinks to the canonical interpreter limitations. |
 | [doc/astgen_build_yaml.md](doc/astgen_build_yaml.md) | The `astgen` CLI: its `buildkit.yaml` configuration, command-line options and errors. |
@@ -412,7 +412,7 @@ package adds no interpreter behaviour of its own:
 
 ## Ecosystem position
 
-```
+```text
 tom_ast_model          (zero-dependency AST node definitions)
       ▲
 tom_d4rt_ast           (analyzer-free runtime: AstBundle, D4rtRunner, …)
@@ -446,4 +446,4 @@ handles recursive import resolution fully).
 
 - Package repository: [github.com/al-the-bear/tom_d4rt/tree/main/tom_ast_generator](https://github.com/al-the-bear/tom_d4rt/tree/main/tom_ast_generator)
 - Issue tracker: [github.com/al-the-bear/tom_d4rt/issues](https://github.com/al-the-bear/tom_d4rt/issues)
-- SDK requirement: Dart `^3.10.4`
+- SDK requirement: Dart `^3.14.0`

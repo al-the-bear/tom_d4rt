@@ -7,7 +7,7 @@
 // per state, including gradients, shadows, lifecycle diagrams, recipes,
 // pitfalls, comparison tables, and a quick reference footer.
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   // ============================================================

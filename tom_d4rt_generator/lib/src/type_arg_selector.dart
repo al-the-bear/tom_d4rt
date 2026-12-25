@@ -2,9 +2,9 @@
 ///
 /// The interpreter reports a type argument's name with its `?` and its own
 /// type arguments (`int?`, `List<int>`, `List<int>?`). The generated dispatch
-/// switches - RC-2 generic constructors, generic constructor and interceptor
-/// templates - list plain class names, so they match the name with the type
-/// arguments taken off and the `?` kept (ghissues42).
+/// switches - generic constructor factories, generic constructor and
+/// interceptor templates - list plain class names, so they match the name
+/// with the type arguments taken off and the `?` kept.
 library;
 
 /// The Dart expression that takes the type arguments off the name held by
@@ -17,7 +17,7 @@ String typeArgNameWithoutTypeArgs(String variable) =>
 /// A type argument's name keeps its `?` and its own type arguments (`int?`,
 /// `List<int>`). A configured variant matches its name verbatim; any other
 /// name loses its type arguments (`PopupMenuButtonState<String>` dispatches as
-/// `PopupMenuButtonState`) and keeps its `?` (ghissues42).
+/// `PopupMenuButtonState`) and keeps its `?`.
 void writeTypeArgNameSelector(StringBuffer b, List<String> variants) {
   b.writeln(
     '    final rawTypeName = (typeArgs != null && typeArgs.isNotEmpty)',

@@ -1,4 +1,4 @@
-/// ghissues70 (GitHub #18, option B2): the static facts of a resolved bundle,
+/// The static facts of a resolved bundle (GitHub #18),
 /// indexed by the AST node each is about, and the stamp check that decides
 /// whether a run uses them.
 library;

@@ -2,7 +2,7 @@
 // D4rt test script: Tests TextEditingDeltaInsertion from services
 // Deep Demo: Visual demonstration of IME insertion deltas, anatomy,
 // composing ranges, sibling delta types, and apply() flow.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
 dynamic build(BuildContext context) {

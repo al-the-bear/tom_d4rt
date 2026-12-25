@@ -29,7 +29,7 @@
 //  12.  Before/after panel
 //  13.  Palette swatches
 //  14.  Closing prose blocks
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ---------------------------------------------------------------------------
 // PALETTE -- the "Verdant Linen / Brass Compass / Frost Lattice / Twilight

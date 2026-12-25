@@ -8,7 +8,7 @@
 //
 // The tile also drives `onTap`, which the column wires to a
 // `showDialog` for editing the card details.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'board.dart';
 

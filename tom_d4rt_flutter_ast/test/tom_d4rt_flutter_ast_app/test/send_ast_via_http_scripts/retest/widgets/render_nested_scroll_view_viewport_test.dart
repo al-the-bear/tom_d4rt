@@ -4,7 +4,7 @@
 // body TabBarView, multiple tabs each scrollable, nested ListView/GridView,
 // large SliverList, custom SliverPersistentHeaderDelegate using SizedBox+Container,
 // gradient FlexibleSpaceBar backgrounds, bottom shadow demo, parallax-ish stacked headers.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ===========================================================================
 // PALETTE COLOR CONSTANTS

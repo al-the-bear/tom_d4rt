@@ -21,7 +21,7 @@
 //     8. Code recipe gallery - copy-ready snippets and review checklist.
 //   The file closes with a glossary and a calm summary chip strip.
 //   No emojis are used anywhere in the file.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) => const NavigationDestinationLabelBehaviorDemoApp();
 

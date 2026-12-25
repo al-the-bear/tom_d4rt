@@ -28,7 +28,7 @@ import '../runtime_types.dart';
 typedef GenericTypeWrapperFactory =
     Object? Function(Object value, String innerTypeArg);
 
-/// RC-1: Factory for creating native proxy objects that delegate method calls
+/// Factory for creating native proxy objects that delegate method calls
 /// back to an [InterpretedInstance].
 ///
 /// When a D4rt script class implements or extends a bridged abstract class
@@ -42,13 +42,13 @@ typedef GenericTypeWrapperFactory =
 typedef InterfaceProxyFactory =
     Object? Function(InterpreterVisitor visitor, InterpretedInstance instance);
 
-/// RC-3: Factory for converting one type to another when they represent
+/// Factory for converting one type to another when they represent
 /// the same concept but live in different packages.
 ///
 /// Example: `painting.TextStyle` → `dart:ui.TextStyle` via `getTextStyle()`.
 typedef TypeCoercionFactory = Object? Function(Object value);
 
-/// RC-2: Factory for constructing generic bridged classes with type arguments.
+/// Factory for constructing generic bridged classes with type arguments.
 ///
 /// When a D4rt script calls `GlobalKey<NavigatorState>()`, the type argument
 /// is evaluated at runtime but Dart requires compile-time generic types.
@@ -120,12 +120,12 @@ class D4 {
 
   /// The interpreted instance whose bridged super object [value] is, or null.
   ///
-  /// SCF31. A script class extending a CONCRETE bridged class — `class
+  /// A script class extending a CONCRETE bridged class — `class
   /// _RenderMeasureBox extends RenderProxyBox` — gets no proxy: the base is
   /// constructed natively and that object is what native code holds, because
   /// only the real object lays out and paints. When it comes back (a
   /// framework-passed `renderObject`, a viewport's `delegate` getter) it is
-  /// the bare base, and the script's own class was unreadable on it. The
+  /// the bare base, and the script's own class must be readable on it. The
   /// native object and its instance are one object to the script, exactly as
   /// a proxy and its instance are, so [interpretedBehind] answers for both —
   /// the carrier differs, the identity does not.
@@ -322,7 +322,7 @@ class D4 {
   }
 
   // ==========================================================================
-  // RC-1: Interface Proxy Registration
+  // Interface Proxy Registration
   // ==========================================================================
 
   /// Registered interface proxy factories keyed by bridged class name.
@@ -397,7 +397,7 @@ class D4 {
       _superArgCapturingProxies.contains(bridgedTypeName);
 
   /// Bridged-class names whose registered proxy may stand in as an interpreted
-  /// instance's native object (ghissues25).
+  /// instance's native object.
   ///
   /// An abstract bridged class has no constructor adapter, so a script
   /// subclass of it has no native super-object, and a member the subclass
@@ -443,7 +443,7 @@ class D4 {
   }
 
   // ==========================================================================
-  // RC-3: Type Coercion Registration
+  // Type Coercion Registration
   // ==========================================================================
 
   /// Registered type coercion factories keyed by "SourceType->TargetType".
@@ -479,7 +479,7 @@ class D4 {
 
   /// True when a coercion from [sourceType] to [targetType] is registered
   /// ([registerTypeCoercion]): a value of [sourceType] stands in for a
-  /// [targetType], so a type check of the target accepts it (ghissues28).
+  /// [targetType], so a type check of the target accepts it.
   static bool hasTypeCoercion(Type sourceType, Type targetType) =>
       _typeCoercionsByType.containsKey(_TypePair(sourceType, targetType));
 
@@ -519,7 +519,7 @@ class D4 {
   }
 
   // ==========================================================================
-  // RC-2: Generic Constructor Registration
+  // Generic Constructor Registration
   // ==========================================================================
 
   /// Registered generic constructor factories keyed by "ClassName.ctorName".
@@ -787,7 +787,7 @@ class D4 {
   }
 
   // ==========================================================================
-  // RC-5: Supplementary Method Adapters
+  // Supplementary Method Adapters
   // ==========================================================================
 
   /// Supplementary method adapters for bridged classes.
@@ -904,7 +904,7 @@ class D4 {
   }
 
   // ==========================================================================
-  // RC-8: Enum Static Getter Registry
+  // Enum Static Getter Registry
   // ==========================================================================
 
   /// Static getter adapters for bridged enums, keyed by enum name then getter
@@ -963,7 +963,7 @@ class D4 {
       return value;
     }
 
-    // GHISSUES87 (GitHub #29): a null element of a non-nullable element type
+    // GitHub #29: a null element of a non-nullable element type
     // is refused by name, as Dart refuses `<int>[1, null]`. GEN-080 dropped
     // such elements, for the nulls a collection `if` once produced; a
     // collection `if` without a match adds no element now, so dropping only
@@ -993,14 +993,14 @@ class D4 {
         if (e is BridgedEnumValue) {
           return e.nativeValue as T;
         }
-        // RC-1: InterpretedInstance element unwrapping.
+        // InterpretedInstance element unwrapping.
         // When a D4rt list contains interpreted widgets/objects that extend
         // a bridged type, unwrap via bridgedSuperObject.
         if (e is InterpretedInstance) {
           if (e.bridgedSuperObject is T) {
             return e.bridgedSuperObject as T;
           }
-          // RC-1: Try interface proxy for elements that implement a bridged interface
+          // Try interface proxy for elements that implement a bridged interface
           final effectiveVisitor = _activeVisitor;
           if (_interfaceProxies.isNotEmpty && effectiveVisitor != null) {
             final proxy = tryCreateInterfaceProxyWithVisitor<T>(
@@ -1041,9 +1041,9 @@ class D4 {
   /// `ChunkedConversionSink.withCallback(cb)` evaluates to a native
   /// `ChunkedConversionSink<Object?>`, and Dart generics are covariant:
   /// `Sink<Object?>` is NOT a `Sink<String>`. Every
-  /// `startChunkedConversion` guard and cast in `stdlib/convert` therefore
-  /// rejected every sink a script could build, exactly as `bind` rejected
-  /// every stream before SCC68.
+  /// `startChunkedConversion` guard and cast in `stdlib/convert` would
+  /// therefore reject every sink a script can build, exactly as `bind` would
+  /// reject every stream without [coerceStream].
   ///
   /// A `Stream<T>` is a PRODUCER — [coerceStream] maps its elements on the
   /// way out, and there is something to map. A `Sink<T>` is a CONSUMER:
@@ -1072,7 +1072,7 @@ class D4 {
   /// `Stream.pipe`, without the typed call that rejects every consumer a
   /// script can hold.
   ///
-  /// SCE217. The SDK defines `pipe` as `consumer.addStream(this).then((_) =>
+  /// The SDK defines `pipe` as `consumer.addStream(this).then((_) =>
   /// consumer.close())`, but the call itself is typed —
   /// `Stream<X>.pipe(StreamConsumer<X>)` — and Dart generics are covariant: a consumer is only a
   /// `StreamConsumer<X>` when its element type is a SUBTYPE of `X`. The
@@ -1080,8 +1080,8 @@ class D4 {
   /// `StreamController()` is `StreamController<dynamic>`, and an `IOSink` (a
   /// file's `openWrite()`, a `Socket`) is `StreamConsumer<List<int>>` where a
   /// socket's stream is `Stream<Uint8List>`. So `socket.pipe(controller)` and
-  /// the proxy `client.pipe(upstream)` threw a raw `_TypeError` for every
-  /// reachable call.
+  /// the proxy `client.pipe(upstream)` would throw a raw `_TypeError` for
+  /// every reachable call.
   ///
   /// This runs the SDK's own body with the consumer's `addStream` dispatched
   /// dynamically, so the only type check left is the one that means
@@ -1173,7 +1173,7 @@ class D4 {
   /// returned stream even when the native consumer [bind] hands it to drops
   /// source errors.
   ///
-  /// **Why this exists (SCE208).** [coerceStream] is lazy: a wrongly typed
+  /// **Why this exists.** [coerceStream] is lazy: a wrongly typed
   /// element becomes an error EVENT on the mapped stream, which is the right
   /// shape — every consumer that forwards source errors delivers the
   /// diagnostic to the script. Measured 2026-09-28 across the eleven bridged
@@ -1542,7 +1542,7 @@ class D4 {
       );
     }
 
-    // GHISSUES87: refused by name, as [coerceList] refuses it.
+    // Refused by name, as [coerceList] refuses it.
     if (null is! T && elements.contains(null)) {
       throw ArgumentD4rtException(
         'Invalid parameter "$paramName": an element is null, '
@@ -1632,7 +1632,7 @@ class D4 {
       return value;
     }
 
-    // GHISSUES87: a null key or value of a non-nullable type is refused by
+    // A null key or value of a non-nullable type is refused by
     // name, in the form [coerceList] and [coerceSet] use, rather than as the
     // cast error naming no key.
     if (null is! K && value.containsKey(null)) {
@@ -1725,7 +1725,7 @@ class D4 {
     String paramName,
     InterpreterVisitor? visitor,
   ) {
-    // RCC7: Unwrap bridged enum values just like [_coerceMapKey] does, so a
+    // Unwrap bridged enum values just like [_coerceMapKey] does, so a
     // script-supplied `Map<String, Enum>` (e.g.
     // `{'owner': TomAuthState.full}`) converts to a native `Map<String, Enum>`.
     // Without this, the closing `unwrapped as V` cast throws
@@ -2019,14 +2019,15 @@ class D4 {
         // GEN-100b (C07): When two classes share a simple name but live in
         // different libraries (e.g. painting.StrutStyle vs dart:ui.StrutStyle),
         // the `as T` cast still throws TypeError even though the simple-name
-        // match succeeded. Wrap in try/catch so the subsequent RC-3
+        // match succeeded. Wrap in try/catch so the subsequent
         // cross-package type-coercion path can fire on the same argument
         // instead of surfacing a raw TypeError out of the bridge.
         try {
           final dynamic temp = unwrapped;
           return temp as T;
         } catch (_) {
-          // Fall through to RC-3 coercion or final ArgumentD4rtException.
+          // Fall through to the cross-package coercion or the final
+          // ArgumentD4rtException.
         }
       }
     }
@@ -2297,12 +2298,12 @@ class D4 {
       }
     }
 
-    // RC-1: InterpretedInstance → bridgedSuperObject unwrapping.
+    // InterpretedInstance → bridgedSuperObject unwrapping.
     // When a D4rt script class extends a bridged class (e.g.,
     // `class _StatefulDemo extends StatefulWidget`), the InterpretedInstance
     // holds the native object in bridgedSuperObject.
     if (arg is InterpretedInstance) {
-      // RC-5: Check nativeProxy first. When a native proxy (e.g.,
+      // Check nativeProxy first. When a native proxy (e.g.,
       // _InterpretedTickerProviderState) wraps the InterpretedInstance,
       // return it directly if it satisfies T. This avoids creating a new
       // delegation wrapper when the proxy already implements the interface.
@@ -2312,7 +2313,7 @@ class D4 {
       }
 
       final superObj = arg.bridgedSuperObject;
-      // RC-7: Check superObj != null before returning, otherwise a null
+      // Check superObj != null before returning, otherwise a null
       // bridgedSuperObject (from abstract classes like CustomPainter) would
       // match nullable T (e.g., CustomPainter?) and skip proxy resolution.
       if (superObj != null && superObj is T) {
@@ -2331,7 +2332,7 @@ class D4 {
         final wrapped = _tryGenericWrapperResolution<T>(superObj);
         if (wrapped != null) return wrapped;
       }
-      // RC-1: Try registered interface proxy factories.
+      // Try registered interface proxy factories.
       // For abstract classes/interfaces (CustomClipper, TickerProvider),
       // bridgedSuperObject may be null. Use a proxy factory to create a
       // native delegate that calls back into the interpreter.
@@ -2354,7 +2355,7 @@ class D4 {
       }
     }
 
-    // RC-3: Cross-package type coercion.
+    // Cross-package type coercion.
     // When the unwrapped value has the same conceptual type but from a
     // different package (e.g., painting.TextStyle vs dart:ui.TextStyle),
     // use a registered coercion to convert.
@@ -2415,7 +2416,7 @@ class D4 {
   // Positional Argument Helpers
   // ==========================================================================
 
-  /// SCB28: restate a raw list `RangeError` as a wrong-arity diagnostic.
+  /// Restate a raw list `RangeError` as a wrong-arity diagnostic.
   ///
   /// Most hand-written stdlib bridges read their arguments as
   /// `positionalArgs[0]`, `positionalArgs[1]`, … without first checking the
@@ -2433,7 +2434,7 @@ class D4 {
   /// builds the "Native error during …" message; a non-null result replaces
   /// that message.
   ///
-  /// Returns null — meaning "not an arity failure, report it as before" —
+  /// Returns null — meaning "not an arity failure, report it unchanged" —
   /// unless [error] is exactly the error shape Dart's `List.[]` raises for an
   /// out-of-range read on a list whose length equals [positional].length:
   /// `name == 'length'`, `start == 0`, `end == length - 1`, and an
@@ -2466,7 +2467,7 @@ class D4 {
 
     final required = invalidValue + 1;
     final plural = required == 1 ? 'argument' : 'arguments';
-    // SCE109: the ORIGINAL error text leads, and the arity reading follows as
+    // The ORIGINAL error text leads, and the arity reading follows as
     // a hypothesis, because the two are indistinguishable here. Measured: a
     // script's `[1].elementAt(5)` and an adapter's `positionalArgs[5]` on a
     // one-argument call produce byte-identical `RangeError`s — same `name`,
@@ -2481,7 +2482,7 @@ class D4 {
         'and was called with ${positional.length}.';
   }
 
-  /// SCC85: reject positional arguments the adapter would silently discard.
+  /// Reject positional arguments the adapter would silently discard.
   ///
   /// The companion to [describeArityError], which covers the too-FEW half
   /// generically: an unguarded adapter that reads past the end of the argument
@@ -3140,7 +3141,7 @@ class D4 {
   }
 
   // ==========================================================================
-  // RC-1: Interface Proxy Helpers
+  // Interface Proxy Helpers
   // ==========================================================================
 
   /// Try to create an interface proxy with a visitor context.
@@ -3216,7 +3217,7 @@ class D4 {
     for (final name in candidates) {
       final factory = _interfaceProxies[name];
       if (factory != null) {
-        // ghissues29: a receiver is created once per instance and kept as its
+        // A receiver is created once per instance and kept as its
         // native object, whichever route asks for it first.
         final isReceiver = _receiverProxies.contains(name);
         if (isReceiver) {
@@ -3253,7 +3254,7 @@ class D4 {
   ) {
     final factory = _interfaceProxies[bridgedTypeName];
     if (factory == null) return null;
-    // ghissues29: a receiver is kept as the instance's native object.
+    // A receiver is kept as the instance's native object.
     if (_receiverProxies.contains(bridgedTypeName)) {
       final kept = instance.nativeProxy;
       if (kept != null) return kept;
@@ -3436,7 +3437,7 @@ class _PromotingDoubleIterator implements Iterator<double> {
 }
 
 // =============================================================================
-// RC-3: Type Pair Key for Coercion Map
+// Type Pair Key for Coercion Map
 // =============================================================================
 
 /// Key for the type coercion map, pairing source and target [Type] objects.

@@ -9,7 +9,7 @@ Every name the bridges register for `physics` (10), with its tier and the corpus
 - **Not used by any script:** 0
 
 | # | Name | Kind | Tier | Status | Scripts |
-|---|------|------|------|--------|---------|
+| --- | --- | --- | --- | --- | --- |
 | 1 | BoundedFrictionSimulation | class | Hardly Relevant | ✅ | physics/bounded_friction_simulation_test.dart |
 | 2 | ClampedSimulation | class | Secondary | ✅ | physics/clamped_simulation_test.dart, physics/class_test.dart |
 | 3 | FrictionSimulation | class | Important | ✅ | physics/clamped_simulation_test.dart, physics/class_test.dart, physics/simulations_test.dart, +3 |

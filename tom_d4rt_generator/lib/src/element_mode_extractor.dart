@@ -88,8 +88,8 @@ class ElementModeExtractor {
   final Map<String, String> typedefExpansions = {};
 
   /// Positional arity of each function typedef in [typedefExpansions]: how many
-  /// positional parameters are required, and how many there are in total
-  /// (SCD137). The interpreter reads these through `registerFunctionTypedef`
+  /// positional parameters are required, and how many there are in total.
+  /// The interpreter reads these through `registerFunctionTypedef`
   /// to check a script closure against the typedef's shape.
   final Map<String, ({int required, int max})> typedefArity = {};
 
@@ -469,7 +469,7 @@ class ElementModeExtractor {
 
   /// The `package:` URI of [sourceFile], or the file path itself —
   /// `/`-separated, since it lands in generated source — when the file is not
-  /// in a package with a readable pubspec (SCF32).
+  /// in a package with a readable pubspec.
   String _getPackageUriFromFilePath(String sourceFile) =>
       SourcePackage.of(sourceFile)?.packageUri ??
       sourceFile.replaceAll(r'\', '/');

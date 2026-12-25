@@ -2,7 +2,7 @@
 // IOSSystemContextMenuItem – comprehensive deep demo
 // Ruby / Rose palette – sealed base class for all iOS system
 // context menu items in the text selection toolbar.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   // ─── palette ───────────────────────────────────────────────────────────

@@ -57,7 +57,7 @@ class HttpClientIo {
             'HttpClient.findProxyFromEnvironment requires a Uri argument.',
           );
         }
-        // SCD70: coerce, not cast — a script's map literal is a
+        // Coerce, not cast — a script's map literal is a
         // `Map<Object?, Object?>` whatever its entries hold.
         final environmentMap = D4.coerceMapOrNull<String, String>(
           namedArgs['environment'],
@@ -986,7 +986,7 @@ class HttpClientRequestIo {
         if (positionalArgs.length != 1 || positionalArgs[0] is! List) {
           throw RuntimeD4rtException('add requires a List<int> argument.');
         }
-        // SCD70: coerce, not cast — see `Socket.add` in io/socket.dart.
+        // Coerce, not cast — see `Socket.add` in io/socket.dart.
         (target as HttpClientRequest).add(
           D4.coerceList<int>(positionalArgs[0], 'bytes'),
         );
@@ -1093,7 +1093,7 @@ class HttpClientResponseIo {
             namedArgs,
           ),
       'redirect': (visitor, target, positionalArgs, namedArgs, _) {
-        // SCE110: atMost 3, not 2. The third optional positional is
+        // AtMost 3, not 2. The third optional positional is
         // `followLoops`, which this adapter was reading out of `namedArgs` —
         // so the bound agreed with the defect rather than with the SDK, and
         // would have rejected the argument the moment it became readable. The
@@ -1105,7 +1105,7 @@ class HttpClientResponseIo {
         final url = positionalArgs.length > 1
             ? positionalArgs[1] as Uri?
             : null;
-        // SCE110: `followLoops` is the THIRD optional positional parameter
+        // `followLoops` is the THIRD optional positional parameter
         // of `HttpClientResponse.redirect`, not a named one — its two
         // neighbours just above were already read positionally.
         final followLoops = positionalArgs.length > 2
@@ -1171,7 +1171,7 @@ class HttpHeadersIo {
       'locationHeader': (visitor) => HttpHeaders.locationHeader,
       'setCookieHeader': (visitor) => HttpHeaders.setCookieHeader,
       'userAgentHeader': (visitor) => HttpHeaders.userAgentHeader,
-      // SCE82: the rest of the constant block. The audit reported 45 of these
+      // The rest of the constant block. The audit reported 45 of these
       // as confirmed-unreachable — a script writing
       // `headers.set(HttpHeaders.acceptRangesHeader, …)` failed while the
       // seventeen above resolved, which is the worst state to be half in:
@@ -1390,7 +1390,7 @@ class ContentTypeIo {
           positionalArgs[1] as String,
           charset: namedArgs['charset'] as String?,
           parameters:
-              // SCD70: coerce, not cast — see `findProxyFromEnvironment` above.
+              // Coerce, not cast — see `findProxyFromEnvironment` above.
               D4.coerceMapOrNull<String, String?>(
                 namedArgs['parameters'],
                 'parameters',
@@ -1560,7 +1560,7 @@ class HeaderValueIo {
         final value = positionalArgs.isNotEmpty
             ? positionalArgs[0] as String
             : '';
-        // SCD70: coerce, not cast — see `findProxyFromEnvironment` above.
+        // Coerce, not cast — see `findProxyFromEnvironment` above.
         final parameters = positionalArgs.length > 1
             ? D4.coerceMap<String, String?>(
                 positionalArgs[1],
@@ -1911,10 +1911,9 @@ class HttpDateIo {
 /// `abstract interface class RedirectInfo { int get statusCode; String get
 /// method; Uri get location; }`. No constructor, so a script only ever
 /// receives one — from `HttpClientResponse.redirects` or
-/// `RedirectException.redirects`, both of which have been bridged since long
-/// before this type had a name.
+/// `RedirectException.redirects`.
 ///
-/// That gap is the dead-end shape SCC62 named: the getter resolves, the call
+/// Without this bridge that is a dead end: the getter resolves, the call
 /// succeeds, and the script holds a list whose elements it cannot read. The
 /// `nativeNames` entry is what closes it — the value arriving from either
 /// getter is an SDK-private `_RedirectInfo`, and without the claim it resolves
@@ -1991,7 +1990,7 @@ class IoHttpStdlib {
     environment.defineBridge(RedirectExceptionIo.definition);
     environment.defineBridge(HttpStatusIo.definition);
 
-    // The WebSocket block (SCC63). Registered from here rather than from its
+    // The WebSocket block. Registered from here rather than from its
     // own registrar because these names arrive through the same `dart:_http`
     // re-export as everything above — a second registrar would make the import
     // gate two things to keep in step instead of one.
@@ -2001,7 +2000,7 @@ class IoHttpStdlib {
     environment.defineBridge(WebSocketStatusIo.definition);
     environment.defineBridge(CompressionOptionsIo.definition);
 
-    // The credentials block (SCC64). These four were registered as bare
+    // The credentials block. These four were registered as bare
     // `NativeFunction`s — construction worked, but the names were callable
     // values rather than types, so `x is HttpClientBasicCredentials` did not
     // ask a type question at all.
@@ -2010,7 +2009,7 @@ class IoHttpStdlib {
     environment.defineBridge(HttpClientDigestCredentialsIo.definition);
     environment.defineBridge(HttpClientBearerCredentialsIo.definition);
 
-    // The last three re-exports (SCC65). `RedirectInfo` and
+    // The last three re-exports. `RedirectInfo` and
     // `HttpClientResponseCompressionState` are reached only through
     // `HttpClientResponse` getters that have been bridged all along, so until
     // now those getters returned values a script could not name or read.

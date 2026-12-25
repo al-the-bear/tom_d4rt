@@ -3,8 +3,8 @@
 // Theme: "iOS Segmented Selector Gallery"
 // A visual field guide to CupertinoSegmentedControl and CupertinoSlidingSegmentedControl,
 // covering colors, custom children, sliding variants, theming, accessibility, layout, and recipes.
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ============================================================================
 // HELPER: Hero header banner

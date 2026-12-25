@@ -33,7 +33,7 @@
 //   15  Accessibility notes             - semantics, focus, screen readers
 //   16  Footer                          - credits and reading order
 // ---------------------------------------------------------------------------
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   // ---------------------------------------------------------------------------

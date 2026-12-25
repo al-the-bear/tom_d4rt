@@ -4,7 +4,7 @@
 // widget build passes into independent scopes.  Introduced to
 // solve the problem of unnecessary rebuilds in overlays and
 // persistent widgets when unrelated parts of the tree change.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('BuildScope Deep Demo executing');

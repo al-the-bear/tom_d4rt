@@ -3,7 +3,7 @@
 // the core accessibility annotation widgets. Deep Demo: Concept,
 // Semantics widget properties, flags & actions, MergeSemantics,
 // ExcludeSemantics, live accessibility demo, patterns, summary.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('Semantics Deep Demo executing');

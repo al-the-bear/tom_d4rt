@@ -7,7 +7,7 @@
 // Each delegate is a different way of arranging index cards in a wooden
 // drawer — some cards are pre-printed and stacked (eager), others are typed
 // on-demand by the librarian as the patron pulls the drawer (lazy).
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // Theme palette — wood, brass, parchment, ink, ribbon.
 const Color _kWood = Color(0xFF6E4B2A);

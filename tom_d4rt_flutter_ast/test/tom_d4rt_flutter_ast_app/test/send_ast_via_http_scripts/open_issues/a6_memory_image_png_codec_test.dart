@@ -8,7 +8,7 @@
 
 import 'dart:typed_data';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // A valid 1x1 fully-transparent PNG (67 bytes).
 final Uint8List _onePixelPng = Uint8List.fromList(<int>[

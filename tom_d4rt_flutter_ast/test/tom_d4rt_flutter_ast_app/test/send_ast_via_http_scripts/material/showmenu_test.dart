@@ -1,11 +1,11 @@
 // ignore_for_file: unused_field, unused_local_variable, unused_element, prefer_const_constructors, prefer_const_literals_to_create_immutables, sort_child_properties_last
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // =============================================================================
 // showMenu<T>(...) — Deep Static Visual Demo
 // -----------------------------------------------------------------------------
 // This file is a long-form, fully-static visual reference of the imperative
-// `showMenu<T>(...)` function exposed by package:flutter/material.dart.
+// `showMenu<T>(...)` function exposed by package:material_ui/material_ui.dart.
 //
 // `showMenu` is the imperative cousin of `PopupMenuButton`. It opens a popup
 // menu at an arbitrary screen position using a `RelativeRect`. Because it is

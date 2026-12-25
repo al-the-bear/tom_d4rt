@@ -3,7 +3,7 @@
 // Demonstrates the TreeSliverIndentationType abstract class — controls
 // indentation strategy for tree-structured sliver lists. Covers standard
 // (fixed per level) and custom (callback) indentation approaches.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ─── palette: Olive / Cream ───────────────────────────────────────
 const Color _tiOlive = Color(0xFF33691E);

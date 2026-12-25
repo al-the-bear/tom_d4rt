@@ -10,7 +10,7 @@
 // ignore_for_file directives.  All const-eligible literals are const,
 // `child:` / `children:` come last, listener callbacks use `debugPrint`,
 // and color alphas use `.withValues(alpha:)`.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
 // =============================================================================

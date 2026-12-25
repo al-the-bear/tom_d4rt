@@ -5,7 +5,7 @@
 // sliver equivalent of LayoutBuilder, enabling constraint-driven decisions
 // such as responsive grids, scroll-position-aware headers, and adaptive
 // content layouts.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('SliverLayoutBuilder Deep Demo executing');

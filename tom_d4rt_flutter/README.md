@@ -9,12 +9,18 @@
 
 `tom_d4rt_flutter` is the reusable library at the centre of the Flutter-facing
 D4rt stack, and the **primary, recommended** way to run interpreted Dart UI on
-Flutter. It exposes `SourceFlutterD4rt`: a `tom_d4rt` interpreter pre-loaded
-with the full generated Flutter Material bridge surface (21 generated files
-under `lib/src/bridges/`: 18 bridge files and the relaxer file's three parts) plus hand-written runtime registrations
+Flutter. It exposes `FlutterD4rt`: a `tom_d4rt` interpreter pre-loaded
+with the full generated Flutter Material bridge surface (22 generated files
+under `lib/src/bridges/`: 18 bridge files and the relaxer file's four parts) plus hand-written runtime registrations
 (interface proxies, type relaxers, generic factories) and the
 `d4rt_user_bridges/` overrides. Feed it raw Dart source and it returns a live
 `Widget`.
+
+Material and Cupertino are bridged from `package:material_ui` and
+`package:cupertino_ui`, where Flutter 3.50 moved them; scripts import those. A
+script that still imports the deprecated `package:flutter/material.dart` or
+`package:flutter/cupertino.dart` loads the standalone library in its place,
+with one warning through `D4rt.onWarning`.
 
 > **Start here for Flutter + D4rt.** Use this source-based package for desktop
 > and mobile development — it parses Dart source directly and has the simplest
@@ -51,16 +57,16 @@ without the analyzer.
 ```dart
 import 'package:tom_d4rt_flutter/tom_d4rt_flutter.dart';
 
-final runner = SourceFlutterD4rt();
+final runner = FlutterD4rt();
 final widget = runner.build(source, context); // interpret + render
 ```
 
 The barrel (`lib/tom_d4rt_flutter.dart`) exports:
 
-- `SourceFlutterD4rt` / `SourceFlutterD4rtException` — the interpreter runner.
+- `FlutterD4rt` / `FlutterD4rtException` — the interpreter runner.
 - The sample-source types (`SampleProgram`, `SampleSource`, `createSampleSource`,
   `DiskSampleSource`, `AssetSampleSource`, `buildDiskProgram`, …) used to load
-  multi-file sample apps; `SourceFlutterD4rt.buildMultiFile` builds these
+  multi-file sample apps; `FlutterD4rt.buildMultiFile` builds these
   directly.
 
 | Entry point | Use it for |
@@ -76,22 +82,22 @@ The barrel (`lib/tom_d4rt_flutter.dart`) exports:
 
 A D4rt UI script is ordinary Dart: it declares a top-level
 `Widget build(BuildContext context)` function that returns a widget tree built
-from the **real** Flutter Material classes. `SourceFlutterD4rt.build` parses the
+from the **real** Flutter Material classes. `FlutterD4rt.build` parses the
 source, calls that function, and hands you back a live `Widget` you can drop
 straight into your tree.
 
 ```dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:tom_d4rt_flutter/tom_d4rt_flutter.dart';
 
 // The interpreter pre-loaded with the full Flutter Material bridge surface.
 // Construct it once and reuse it across builds.
-final runner = SourceFlutterD4rt();
+final runner = FlutterD4rt();
 
 // In a real app this string would be fetched from a server, a file, or a
 // text field — here it is inline for clarity.
 const uiScript = '''
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 Widget build(BuildContext context) {
   return Card(
@@ -158,7 +164,7 @@ off-frame; the idiomatic call site is a post-first-frame callback (or a
 splash screen / background microtask):
 
 ```dart
-final runner = SourceFlutterD4rt();
+final runner = FlutterD4rt();
 
 @override
 void initState() {
@@ -179,7 +185,7 @@ short-circuit.
 
 | Doc | What it covers |
 | --- | --- |
-| [doc/tom_d4rt_flutter_user_guide.md](doc/tom_d4rt_flutter_user_guide.md) | **Authoritative Flutter-runtime guide** — `SourceFlutterD4rt`, the four execution entry points, multi-file programs, extension registration, performance/GC, and the known-limits summary. |
+| [doc/tom_d4rt_flutter_user_guide.md](doc/tom_d4rt_flutter_user_guide.md) | **Authoritative Flutter-runtime guide** — `FlutterD4rt`, the four execution entry points, multi-file programs, extension registration, performance/GC, and the known-limits summary. |
 | [doc/tom_d4rt_flutter_limitations.md](doc/tom_d4rt_flutter_limitations.md) | Full bridge-adapter limits catalogue (Flutter-runtime delta) with per-case script workarounds. |
 | [doc/manual_bridge_interventions.md](doc/manual_bridge_interventions.md) | The hand-written runtime registrations layered on top of the generated bridges — interface proxies, type relaxers, generic factories, and `d4rt_user_bridges/` overrides — and why each is needed. |
 | [../tom_d4rt/doc/d4rt_user_guide.md](../tom_d4rt/doc/d4rt_user_guide.md) | Base interpreter — language subset, bridging model, shared semantics. |
@@ -205,7 +211,7 @@ short-circuit.
 
 The companion **`tom_d4rt_flutter_test`** project holds 33 self-contained
 example apps under `tom_d4rt_flutter_test/example/`, each a multi-file D4rt
-program rendered through `SourceFlutterD4rt`. They double as the broadest
+program rendered through `FlutterD4rt`. They double as the broadest
 real-world exercise of the bridge surface:
 
 | | | | |
@@ -234,7 +240,7 @@ be compared app-for-app.
 For a single, repo-curated starter see the
 [`d4rt_flutter_sample`](../tom_d4rt_samples/d4rt_flutter_sample/README.md) in
 the shared `tom_d4rt_samples` collection — a focused Flutter-Material script
-rendered through `SourceFlutterD4rt`, sitting alongside the interpreter, dcli,
+rendered through `FlutterD4rt`, sitting alongside the interpreter, dcli,
 and advanced samples. This package's own [`example/`](example/README.md) folder
 holds the minimal library-usage snippet.
 
@@ -242,17 +248,35 @@ holds the minimal library-usage snippet.
 
 ## Flutter versions
 
-The bridges are generated against **Flutter 3.47.9** (Dart 3.13.7), so the
-package requires `flutter: ">=3.47.0"`: they use API that older releases do
-not have. They compile on Flutter 3.50 as well: the generator leaves out API
-Flutter deprecated before v3.9 (`omitDeprecatedBefore: 3.9.0` in
-`buildkit.yaml`), which covers what Flutter 3.50 removed (`ignoringSemantics`). They import each Flutter class through Flutter's public libraries
-(`package:flutter/material.dart`, `widgets.dart`, ...), not through the
+The bridges are generated against **Flutter 3.50.3** (Dart 3.14.3), so the
+package requires `flutter: ">=3.50.0"`: they use API that older releases do
+not have, and import `ValueListenable` and its kin from `package:listen`, where
+Flutter 3.50 moved them. The generator leaves out API Flutter deprecated before
+v3.9 (`omitDeprecatedBefore: 3.9.0` in `buildkit.yaml`). On Flutter 3.47, use
+2.0.x, whose bridges compile on 3.47 and 3.50. They import each Flutter class through Flutter's public libraries
+(`package:material_ui/material_ui.dart`, `package:flutter/widgets.dart`, ...), not through the
 `package:flutter/src/...` file that declares it, so a later Flutter release
 that only moves a file does not break them (GitHub #5). The one exception is
 `widgets/_html_element_view_io.dart`, which no public library exports. A
 Flutter release that removes or changes a bridged API still needs the bridges
 regenerated.
+
+## Release builds
+
+Pass `--no-tree-shake-icons` to every release build of an app that uses this
+package:
+
+```bash
+flutter build macos --release --no-tree-shake-icons   # likewise apk, ios, web, ...
+```
+
+Without it the build stops at the asset step with *This application cannot
+tree shake icons fonts. It has non-constant instances of IconData*. The bridges
+construct `IconData` at run time, from whatever code point a script passes, so
+the icon tree-shaker cannot tell which glyphs the app uses. With the flag the
+full Material icon font ships instead of a subset (about 1.6 MB), and every
+icon a script names renders. Debug runs (`flutter run`) do not tree-shake
+icons and need nothing; profile builds do, and need the flag too.
 
 ## Regenerating the bridges
 

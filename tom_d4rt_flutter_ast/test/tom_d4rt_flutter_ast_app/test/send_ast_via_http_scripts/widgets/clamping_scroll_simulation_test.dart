@@ -6,7 +6,7 @@
 // overshooting. Covers the friction curve, constructor parameters,
 // deceleration math, comparison with BouncingScrollSimulation,
 // glow indicator relationship, and real-world patterns.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('ClampingScrollSimulation Deep Demo executing');

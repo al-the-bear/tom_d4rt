@@ -64,7 +64,7 @@ class SAnnotation extends SAstNode {
   final int length;
 
   /// The annotation's name as written: a simple identifier (`@override`) or
-  /// a prefixed one (`@m.useResult`, ghissues78 / GitHub #22), as the
+  /// a prefixed one (`@m.useResult`, GitHub #22), as the
   /// analyzer's `Annotation.name` is an `Identifier`.
   final SIdentifier? name;
   final STypeArgumentList? typeArguments;
@@ -98,8 +98,8 @@ class SAnnotation extends SAstNode {
     return SAnnotation(
       offset: json['offset'] as int,
       length: json['length'] as int,
-      // By the node's discriminator: a bundle written before ghissues78
-      // holds a SimpleIdentifier here and reads as before.
+      // By the node's discriminator: a bundle that holds a SimpleIdentifier
+      // here reads it as a simple identifier.
       name:
           SAstNodeFactory.fromJson(json['name'] as Map<String, dynamic>?)
               as SIdentifier?,
