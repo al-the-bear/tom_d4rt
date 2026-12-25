@@ -7,6 +7,7 @@ import 'package:analyzer/dart/analysis/features.dart';
 import 'package:tom_d4rt/src/stdlib/convert.dart';
 import 'package:tom_d4rt/src/declared_names.dart';
 import 'package:tom_d4rt/src/execution_run.dart';
+import 'package:tom_d4rt/src/moved_library_uris.dart';
 import 'package:tom_d4rt/src/stdlib/isolate.dart';
 import 'package:tom_d4rt/src/stdlib/math.dart';
 import 'package:tom_d4rt/src/stdlib/collection.dart';
@@ -390,6 +391,29 @@ class ModuleLoader {
     return (owner.libraryReExports[uriString]?.isNotEmpty ?? false) ||
         owner.classAliases.any((alias) => alias.library == uriString) ||
         owner.functionTypedefs.any((typedef) => typedef.library == uriString);
+  }
+
+  /// The deprecated library URIs this run's script imported, each warned
+  /// about once.
+  final Set<String> _warnedMovedLibraries = {};
+
+  /// The library an import of [uri] loads: [uri] itself, or, for a library
+  /// Flutter 3.50 moved into a standalone package ([movedLibraryUris]), the
+  /// library that replaced it - when no bridge declares [uri] and a bridge
+  /// declares the new URI. The first such import of each URI in a run warns
+  /// through [D4rt.onWarning].
+  Uri resolveMovedLibrary(Uri uri) {
+    final oldUri = uri.toString();
+    final newUri = movedLibraryUris[oldUri];
+    if (newUri == null ||
+        _hasBridgedContentForUri(oldUri) ||
+        !_hasBridgedContentForUri(newUri)) {
+      return uri;
+    }
+    if (_warnedMovedLibraries.add(oldUri)) {
+      (d4rt?.onWarning ?? print)(movedLibraryWarning(oldUri, newUri));
+    }
+    return Uri.parse(newUri);
   }
 
   // ===========================================================================
@@ -1057,7 +1081,14 @@ class ModuleLoader {
     Set<String>? showNames,
     Set<String>? hideNames,
   }) {
-    if (executionContext case final ExecutionRun run) run.checkImport(uri);
+    final requested = uri;
+    uri = resolveMovedLibrary(uri);
+    if (executionContext case final ExecutionRun run) {
+      // The URI the script wrote and, for a moved library, the one loaded:
+      // a host that refuses either refuses the import.
+      run.checkImport(requested);
+      if (uri != requested) run.checkImport(uri);
+    }
     final LoadedModule module;
     _loadDepth++;
     try {
@@ -1213,9 +1244,11 @@ class ModuleLoader {
           continue;
         }
         try {
-          Uri resolvedImportUri = uri.resolve(
-            importedUriString,
-          ); // Resolve relative to the current module's URI
+          // Resolve relative to the current module's URI; a moved library's
+          // old URI names the library that replaced it.
+          Uri resolvedImportUri = resolveMovedLibrary(
+            uri.resolve(importedUriString),
+          );
           Logger.debug(
             "[ModuleLoader loadModule for $uri]   Importing from ${uri.toString()}: URI '$importedUriString', resolved to '${resolvedImportUri.toString()}'",
           );

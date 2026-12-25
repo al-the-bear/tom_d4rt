@@ -10,6 +10,7 @@ import 'package:tom_d4rt_ast/src/runtime/execution_hooks.dart';
 import 'package:tom_d4rt_ast/src/runtime/execution_run.dart';
 import 'package:tom_d4rt_ast/src/runtime/interpreter_visitor.dart';
 import 'package:tom_d4rt_ast/src/runtime/module_context.dart';
+import 'package:tom_d4rt_ast/src/runtime/moved_library_uris.dart';
 import 'package:tom_d4rt_ast/src/runtime/node_source.dart';
 import 'package:tom_d4rt_ast/src/runtime/stdlib/collection.dart';
 import 'package:tom_d4rt_ast/src/runtime/stdlib/convert.dart';
@@ -244,7 +245,14 @@ class AstModuleLoader implements ModuleContext {
     Set<String>? showNames,
     Set<String>? hideNames,
   }) {
-    if (executionContext case final ExecutionRun run) run.checkImport(uri);
+    final requested = uri;
+    uri = resolveMovedLibrary(uri);
+    if (executionContext case final ExecutionRun run) {
+      // The URI the script wrote and, for a moved library, the one loaded:
+      // a host that refuses either refuses the import.
+      run.checkImport(requested);
+      if (uri != requested) run.checkImport(uri);
+    }
     final LoadedModule module;
     _loadDepth++;
     try {
@@ -703,6 +711,30 @@ class AstModuleLoader implements ModuleContext {
         (runner.libraryReExports[uriString]?.isNotEmpty ?? false) ||
         runner.classAliases.any((alias) => alias.library == uriString) ||
         runner.functionTypedefs.any((typedef) => typedef.library == uriString);
+  }
+
+  /// The deprecated library URIs this run's script imported, each warned
+  /// about once.
+  final Set<String> _warnedMovedLibraries = {};
+
+  /// The library an import of [uri] loads: [uri] itself, or, for a library
+  /// Flutter 3.50 moved into a standalone package ([movedLibraryUris]), the
+  /// library that replaced it - when no bridge declares [uri] and a bridge
+  /// declares the new URI. The first such import of each URI in a run warns
+  /// through [D4rtRunner.onWarning].
+  @override
+  Uri resolveMovedLibrary(Uri uri) {
+    final oldUri = uri.toString();
+    final newUri = movedLibraryUris[oldUri];
+    if (newUri == null ||
+        _hasBridgedContent(oldUri) ||
+        !_hasBridgedContent(newUri)) {
+      return uri;
+    }
+    if (_warnedMovedLibraries.add(oldUri)) {
+      runner.onWarning(movedLibraryWarning(oldUri, newUri));
+    }
+    return Uri.parse(newUri);
   }
 
   /// Registers all bridged definitions for a URI into a target environment.
@@ -1246,7 +1278,10 @@ class AstModuleLoader implements ModuleContext {
       final importUriString = uriLiteral.value;
 
       final importUri = Uri.parse(importUriString);
-      final resolvedUri = _resolveUri(importUri, moduleUri);
+      // A moved library's old URI names the library that replaced it.
+      final resolvedUri = resolveMovedLibrary(
+        _resolveUri(importUri, moduleUri),
+      );
 
       // Extract show/hide/prefix
       Set<String>? showNames;

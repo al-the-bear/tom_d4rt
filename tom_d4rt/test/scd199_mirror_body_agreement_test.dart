@@ -459,7 +459,9 @@ const _divergentBodies = <String, Map<String, String>>{
     // is the loader field's name, `moduleLoader` here and `moduleContext` in
     // the twin.
     // GHISSUES71: ccb08d3d -> 3849d723, a deferred import marks its prefix: the analyzer's `deferredKeyword` against the mirror's `isDeferred`.
-    'InterpreterVisitor.visitImportDirective': '3849d723',
+    // 04a_flutterm3: 3849d723 -> b2197bc3, the moved-library alias calls the
+    // loader through its field, so the field's name differs once more.
+    'InterpreterVisitor.visitImportDirective': 'b2197bc3',
     // GHISSUES36: 7ad649cc -> 0ff5eaa8, both trees resolve a call's type arguments
     // with `_resolveTypeArgument` alike.
     // GHISSUES67: the body moved to `_instanceCreation`; the visitor now

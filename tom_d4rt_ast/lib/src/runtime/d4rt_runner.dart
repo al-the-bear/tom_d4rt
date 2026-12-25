@@ -470,6 +470,12 @@ class D4rtRunner {
   /// bridged module environments on every run for full inter-run isolation.
   final bool reuseAcrossRuns;
 
+  /// Receives the interpreter's warnings about a script, one line each: an
+  /// import of a deprecated library URI that loads the library that replaced
+  /// it (Flutter 3.50's Material and Cupertino URIs). Printed by default; a
+  /// host collects them by setting its own handler.
+  void Function(String message) onWarning = print;
+
   /// Gets the current interpreter visitor instance.
   InterpreterVisitor? get visitor => _visitor;
 

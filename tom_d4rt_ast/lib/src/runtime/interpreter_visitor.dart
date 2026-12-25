@@ -18643,6 +18643,10 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
       }
     }
 
+    // A library Flutter 3.50 moved: the old URI loads, and is recorded as,
+    // the library that replaced it.
+    resolvedUri = moduleContext.resolveMovedLibrary(resolvedUri);
+
     final prefixIdentifier = node.prefix; // Get the prefix identifier
     final prefixName = prefixIdentifier?.name;
 

@@ -290,6 +290,8 @@ When a bug is found in the interpreter logic (type coercion, enum handling, `isS
 
 Interpreted code can call native Dart constructors and methods through registered `BridgedClass` / `BridgedEnum` entries. When a bridged constructor is called, the adapter function returns a native instance wrapped in `BridgedInstance<T>`. `InterpreterVisitor` recognizes `BridgedInstance` at getter / method call sites and dispatches through the registered `BridgedMethodAdapter` / `BridgedInstanceGetterAdapter`. For interpreted subclasses of bridged types, an `InterfaceProxyFactory` (registered via `D4.registerInterfaceProxy`) creates a native proxy that delegates method calls back through `InterpreterVisitor`.
 
+The deprecated Flutter URIs `package:flutter/material.dart` and `package:flutter/cupertino.dart` load `package:material_ui/material_ui.dart` and `package:cupertino_ui/cupertino_ui.dart` when only the new libraries are bridged, with one warning per run through `D4rtRunner.onWarning` ([user guide](doc/tom_d4rt_ast_user_guide.md#deprecated-material-and-cupertino-uris)).
+
 ### Environment and lexical scoping
 
 Each `Environment` holds a `Map<String, Object?>` for named values and a `Map<String, BridgedClass>` for type-resolution. The `enclosing` reference chains scopes: local → function closure → class → library → global. The library level is the entry's own script scope or a loaded module's environment; both enclose the global one, so a module does not see the entry's declarations. `define` writes to the current scope; `assign` walks the chain to find the binding owner; `get` walks up until it finds a value or throws `RuntimeD4rtException`.

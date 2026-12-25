@@ -563,6 +563,23 @@ d4rt.execute(source: '''
 
 The library URI can be any valid package URI — it doesn't need to correspond to an actual file.
 
+### Deprecated Material and Cupertino URIs
+
+Flutter 3.50 moved the Material and Cupertino libraries into standalone
+packages. A script that still imports the old URI loads the library that
+replaced it:
+
+| Deprecated import | Loads |
+| --- | --- |
+| `package:flutter/material.dart` | `package:material_ui/material_ui.dart` |
+| `package:flutter/cupertino.dart` | `package:cupertino_ui/cupertino_ui.dart` |
+
+This holds when no bridge declares the old URI and a bridge declares the new
+one; a bridge registered under the old URI is used as it is. The first such
+import in a run reports one warning line naming both URIs through
+`D4rt.onWarning` (printed unless the host sets its own handler). Import the new URI
+in new scripts: the old ones are deprecated.
+
 ### Deferred imports
 
 `import 'z.dart' deferred as z;` works as in Dart:

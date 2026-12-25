@@ -9,7 +9,7 @@ class AstgenVersionInfo {
   AstgenVersionInfo._();
 
   /// Package version from pubspec.yaml
-  static const String version = '0.2.19';
+  static const String version = '0.2.20';
 
   /// Build timestamp (ISO 8601 UTC format)
   static const String buildTime = '2026-12-24T19:15:44.291769Z';

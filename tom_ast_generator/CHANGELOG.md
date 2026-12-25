@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.2.20
+
+### Added — the deprecated Material and Cupertino URIs are bridged imports
+
+`AstBundler` keeps an import of `package:flutter/material.dart` or
+`package:flutter/cupertino.dart` as a bridged import when the library that
+replaced it (`package:material_ui/material_ui.dart`,
+`package:cupertino_ui/cupertino_ui.dart`) is among its bridged libraries, and
+warns once per bundle through the new `onWarning` constructor parameter
+(printed by default). The runtimes load the new library for it.
+
 ## 0.2.19
 
 ### Changed — requires Dart 3.14

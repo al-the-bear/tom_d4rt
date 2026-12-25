@@ -16,6 +16,7 @@ import 'package:tom_ast_generator/src/resolver/ast_resolver.dart';
 import 'package:tom_ast_generator/src/resolver/dart_sdk_locator.dart';
 import 'package:tom_ast_generator/src/version.versioner.dart';
 import '../bundle_feature_set.dart';
+import 'moved_library_uris.dart';
 
 // =============================================================================
 // Configuration
@@ -270,6 +271,7 @@ class ImportResolution {
 /// |-------------|------------|
 /// | `dart:*` | Skip (stdlib, always available) |
 /// | Match in [bridgedLibraries] | Skip (native bridge handles it) |
+/// | A moved library's old URI whose new URI is in [bridgedLibraries] | Skip, with a deprecation warning |
 /// | `package:same_package/*` | Auto-include (parse from disk) |
 /// | Relative import within package | Auto-include (parse from disk) |
 /// | Match in [explicitSources] | Include provided source |
@@ -350,6 +352,15 @@ class AstBundler {
   /// configuration knows keeps the language version it has there.
   final Map<String, String> packageLanguageVersions;
 
+  /// Receives the bundler's warnings, one line each: an import of a
+  /// deprecated library URI accepted as the bridged library that replaced it
+  /// (Flutter 3.50's Material and Cupertino URIs). Printed by default.
+  final void Function(String message) onWarning;
+
+  /// The deprecated library URIs the current bundle imports, each warned
+  /// about once.
+  final Set<String> _warnedMovedLibraries = {};
+
   /// The [AstConverter] used for parsing. Injected for testability.
   final AstConverter _converter;
 
@@ -374,6 +385,7 @@ class AstBundler {
   ///   resolving check
   /// - [resolver] — the [AstResolver] for the resolving check (a new one by
   ///   default; pass one to share its SDK lookup)
+  /// - [onWarning] — receives the bundler's warnings (printed by default)
   AstBundler({
     this.bridgedLibraries = const {},
     this.explicitSources = const {},
@@ -383,6 +395,7 @@ class AstBundler {
     this.fileAccessValidator,
     this.declarationStubs = const {},
     this.packageLanguageVersions = const {},
+    this.onWarning = print,
     AstConverter? converter,
     AstResolver? resolver,
   }) : _converter = converter ?? AstConverter(),
@@ -466,6 +479,7 @@ class AstBundler {
     _collectedSources = config.includeSources ? {entryUri: source} : null;
     _checkedSources = config.resolve ? {entryUri: source} : null;
     _lastResolveReport = null;
+    _warnedMovedLibraries.clear();
   }
 
   /// The resolving check over the collected modules, in the project at
@@ -604,6 +618,16 @@ class AstBundler {
 
     // 2. Bridged libraries
     if (bridgedLibraries.contains(uriString)) {
+      return ImportResolution.skip(canonicalUri: uriString);
+    }
+
+    // 2b. A library Flutter 3.50 moved: its old URI is bridged through the
+    // library that replaced it, which the runtimes load for it.
+    final movedTo = movedLibraryUris[uriString];
+    if (movedTo != null && bridgedLibraries.contains(movedTo)) {
+      if (_warnedMovedLibraries.add(uriString)) {
+        onWarning(movedLibraryWarning(uriString, movedTo));
+      }
       return ImportResolution.skip(canonicalUri: uriString);
     }
 

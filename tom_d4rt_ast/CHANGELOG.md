@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.278.0
+
+### Added — the deprecated Material and Cupertino URIs load their replacements
+
+Flutter 3.50 moved the Material and Cupertino libraries into standalone
+packages. A script importing `package:flutter/material.dart` or
+`package:flutter/cupertino.dart` now loads `package:material_ui/material_ui.dart`
+or `package:cupertino_ui/cupertino_ui.dart`, when no bridge declares the old
+URI and a bridge declares the new one, and is bound and recorded as importing
+the new library (prefixed imports and imports inside imported modules alike).
+The first such import of each URI in a run reports one warning line naming
+both URIs through the new `D4rtRunner.onWarning` handler, which prints unless the
+host sets its own.
+
+Name resolution: yes — old Material/Cupertino URIs map to the standalone libraries
+
 ## 0.277.0
 
 ### Changed — requires Dart 3.14
