@@ -30,8 +30,9 @@ echo "==> Recompiling sample bundles"
 flutter test tool/compile_samples_to_bundles.dart
 
 # --wasm selects the dart2wasm + skwasm pipeline instead of dart2js.
-# --no-tree-shake-icons is required: the interpreter constructs IconData at
-# runtime (non-const), so the icon tree-shaker cannot prove which glyphs are
-# used. Harmless in debug, mandatory for any release `flutter build web --wasm`.
+# --no-tree-shake-icons is a `flutter build` option that `flutter run` does not
+# accept; a release `flutter build web --wasm` needs it, because the
+# interpreter constructs IconData at run time and the icon tree-shaker cannot
+# prove which glyphs are used (README, "Release builds").
 echo "==> flutter run -d chrome --wasm"
-exec flutter run -d chrome --wasm --no-tree-shake-icons "$@"
+exec flutter run -d chrome --wasm "$@"

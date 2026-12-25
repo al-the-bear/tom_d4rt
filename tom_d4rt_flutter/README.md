@@ -255,6 +255,23 @@ that only moves a file does not break them (GitHub #5). The one exception is
 Flutter release that removes or changes a bridged API still needs the bridges
 regenerated.
 
+## Release builds
+
+Pass `--no-tree-shake-icons` to every release build of an app that uses this
+package:
+
+```bash
+flutter build macos --release --no-tree-shake-icons   # likewise apk, ios, web, ...
+```
+
+Without it the build stops at the asset step with *This application cannot
+tree shake icons fonts. It has non-constant instances of IconData*. The bridges
+construct `IconData` at run time, from whatever code point a script passes, so
+the icon tree-shaker cannot tell which glyphs the app uses. With the flag the
+full Material icon font ships instead of a subset (about 1.6 MB), and every
+icon a script names renders. Debug runs (`flutter run`) do not tree-shake
+icons and need nothing; profile builds do, and need the flag too.
+
 ## Regenerating the bridges
 
 The `lib/src/bridges/*.b.dart` files are generated from `buildkit.yaml`. Never
