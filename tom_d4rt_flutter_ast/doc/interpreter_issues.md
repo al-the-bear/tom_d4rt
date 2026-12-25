@@ -5012,10 +5012,128 @@ markers stay on the entry below.
 The results, the per-file table and the run metrics are in the quest's
 [flutter350_verification.d4rt.md](../../../../_ai/quests/d4rt/flutter350_verification.d4rt.md).
 
-### 2026-12-24 — base corpus, both twins, at tom_d4rt 1.295.1 / tom_d4rt_ast 0.276.1 / tom_d4rt_generator 1.83.2, on Flutter 3.50.3: the bridges generated on Flutter 3.50 (2.1.0)
+### 2026-12-25 — base corpus, both twins, after publishing tom_d4rt_flutter / tom_d4rt_flutter_ast 3.0.0, at tom_d4rt 1.297.0 / tom_d4rt_ast 0.278.0 / tom_d4rt_generator 1.84.0, on Flutter 3.50.3
 
 **Current base-corpus baseline.** The newest run of the base corpus; a new base
 run is compared against this one, and moves the marker.
+
+**Why this run exists.** The post-publish run of the material_ui release:
+`tom_d4rt_flutter` 3.0.0 and `tom_d4rt_flutter_ast` 3.0.0 are on pub.dev
+(2026-12-25, tags `tom_d4rt_flutter-v3.0.0` / `tom_d4rt_flutter_ast-v3.0.0`,
+commit `c6bba43a3`), the same source the run below certified. The twins resolve
+themselves by path at that commit and the interpreters hosted.
+
+| Package | `tom_d4rt` | `tom_d4rt_ast` | `tom_d4rt_generator` |
+| --- | --- | --- | --- |
+| `tom_d4rt_flutter` | **1.297.0** | — | **1.84.0** |
+| `tom_d4rt_flutter/test/tom_d4rt_flutter_test_app` | **1.297.0** | — | — |
+| `tom_d4rt_flutter_ast` | **1.297.0** | **0.278.0** | **1.84.0** |
+| `tom_d4rt_flutter_ast/test/tom_d4rt_flutter_ast_app` | — | **0.278.0** | — |
+
+**Result.** `run_base_tests.sh 20261225-1430-m1000-postpub` in each twin,
+hosted, on Flutter 3.50.3, the AST twin first, one twin at a time:
+
+| Twin | Run | files | base (17) |
+| --- | --- | --- | --- |
+| `tom_d4rt_flutter_ast` | `basetestlog_20261225-1430-m1000-postpub` | 17 | **927 / 1 / 0** |
+| `tom_d4rt_flutter` | `basetestlog_20261225-1430-m1000-postpub` | 17 | **927 / 1 / 0** |
+
+**Against the baselines.** The base runs of the entry below, file for file in
+both twins: every file exits 0 with equal counts. The skip is
+`flutter_base_15`'s platform skip, unchanged: no rising skip.
+
+**Framework errors** (SCE247 trailer):
+
+- `tom_d4rt_flutter_ast`: 0 framework error(s) in 0 of 910 script(s); 0 refused callback(s)
+- `tom_d4rt_flutter`: 0 framework error(s) in 0 of 910 script(s); 0 refused callback(s)
+
+**Shared-cause counts:** not a shared-cause claim; no failure is attributed to
+anything.
+
+### 2026-12-25 — BOTH corpora (base gate and full run), both twins, at tom_d4rt 1.297.0 / tom_d4rt_ast 0.278.0 / tom_d4rt_generator 1.84.0, on Flutter 3.50.3: the material_ui / cupertino_ui line (2.1.4, in the tree)
+
+**Current full-corpus baseline.** The newest run of the full corpus; a new full
+run is compared against this one, and moves the marker.
+
+**Superseded as the base-corpus baseline** by the 2026-12-25 post-publish base
+run above (3.0.0 on pub.dev).
+
+**Why this run exists.** Five changes had no corpus run yet; the last is why
+the companion apps resolved newer interpreters than the entry below recorded
+(SCD65-2):
+
+- the Material and Cupertino bridges are generated from `package:material_ui`
+  1.14.0 / `package:cupertino_ui` 1.1.8 instead of the deprecated in-SDK
+  libraries (`tom_d4rt_generator` 1.84.0, 22 files per twin);
+- the runtime registrations take their Material types from `material_ui`, and
+  `tom_d4rt_flutter`'s copy is derived from the AST twin's;
+- the corpus imports the standalone libraries; three scripts keep the old URIs
+  on purpose as alias tests (`animation/curve_test.dart`,
+  `cupertino/button_test.dart`, `cupertino/magnifier_test.dart` with a prefixed
+  import);
+- the companion apps' host UI is built from `material_ui`, so the widgets the
+  bridges create find their `Material`, `MaterialLocalizations` and
+  `CupertinoLocalizations` ancestors (the in-SDK host types are distinct
+  types);
+- `tom_d4rt` 1.297.0 / `tom_d4rt_ast` 0.278.0, published 2026-12-25, load an
+  import of a moved URI as the library that replaced it, with one warning.
+
+| Package | `tom_d4rt` | `tom_d4rt_ast` | `tom_d4rt_generator` |
+| --- | --- | --- | --- |
+| `tom_d4rt_flutter` | **1.297.0** | — | **1.84.0** |
+| `tom_d4rt_flutter/test/tom_d4rt_flutter_test_app` | **1.297.0** | — | — |
+| `tom_d4rt_flutter_ast` | **1.297.0** | **0.278.0** | **1.84.0** |
+| `tom_d4rt_flutter_ast/test/tom_d4rt_flutter_ast_app` | — | **0.278.0** | — |
+
+**Result.** `run_base_tests.sh 20261225-0830-m9-base`, then
+`run_issue_analysis_tests.sh 20261225-0930-m9-full`, in each twin, hosted, on
+Flutter 3.50.3, the AST twin first, one `flutter test` at a time:
+
+| Twin | Run | files | base (17) | extended 01–24 | extended 25 | extended 26–27 | full |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `tom_d4rt_flutter_ast` | `basetestlog_20261225-0830-m9-base` | 17 | **927 / 1 / 0** | — | — | — | — |
+| `tom_d4rt_flutter` | `basetestlog_20261225-0830-m9-base` | 17 | **927 / 1 / 0** | — | — | — | — |
+| `tom_d4rt_flutter_ast` | `testlog_20261225-0930-m9-full` | 44 | 927 / 1 / 0 | 1239 / 2 / 0 | 12 / 0 / 0 | 17 / 0 / 0 | **2195 / 3 / 0** |
+| `tom_d4rt_flutter` | `testlog_20261225-0930-m9-full` | 44 | 927 / 1 / 0 | 1239 / 2 / 0 | 12 / 0 / 0 | 17 / 0 / 0 | **2195 / 3 / 0** |
+
+**Against the baselines.** Base and full corpus as in the two entries below and
+the Flutter 3.50 trial's run, file for file in both twins: every file's exit
+code and counts equal. The three skips are the platform skips of
+`flutter_base_15`, `flutter_extended_22` and `flutter_extended_23`, unchanged:
+no rising skip. Every file exits 0. The bridge freshness gate found the
+committed bridges current; no `D4RT_SKIP_BRIDGE_REGEN`.
+
+**The moved URIs (name resolution).** The three alias scripts pass in both
+twins and each warns once per old URI: in the AST twin's base log the bundler's
+`Warning: the import 'package:flutter/material.dart' is deprecated: Flutter
+3.50 moved it to 'package:material_ui/material_ui.dart', which this import
+loads instead. ...` (one line for `curve_test`, two each for `button_test` and
+`magnifier_test`); in both twins the companion app returns the same lines in
+the `/build` response's output (the runtime warning through
+`D4rtRunner.onWarning` / `D4rt.onWarning`, read by sending the three scripts
+once more after the run). The Material and Cupertino modules now also bridge
+`BuildContext`, `Icon` and intl's `DateFormat`; no script changed result.
+
+**Beside the corpus.** `tom_d4rt_flutter/test/suspicious_rewrite_test.dart`,
+the corpus audit: 126 / 0 / 0. `flutter build macos --release` of both demo
+apps fails at the icon tree-shake step, as the README says for every app that
+uses the bridges; with `--no-tree-shake-icons` both build
+(`tom_d4rt_flutter_ast_test` 616 s, 414.5 MB; `tom_d4rt_flutter_test` 749 s,
+412.0 MB), and each binary was started, seen running for 30 s (its sample grid
+/ the D4rt Test Runner) and quit with exit code 0.
+
+**Framework errors** (SCE247 trailer):
+
+- `tom_d4rt_flutter_ast`: 0 framework error(s) in 0 of 2151 script(s); 0 refused callback(s) (base run: 0 of 910)
+- `tom_d4rt_flutter`: 0 framework error(s) in 0 of 2151 script(s); 0 refused callback(s) (base run: 0 of 910)
+
+**Shared-cause counts:** not a shared-cause claim; no failure is attributed to
+anything.
+
+### 2026-12-24 — base corpus, both twins, at tom_d4rt 1.295.1 / tom_d4rt_ast 0.276.1 / tom_d4rt_generator 1.83.2, on Flutter 3.50.3: the bridges generated on Flutter 3.50 (2.1.0)
+
+**Superseded as the base-corpus baseline** by the 2026-12-25 run above (the
+material_ui / cupertino_ui line).
 
 **Why this run exists.** The full binaries build on mbp regenerated both twins'
 bridges on Flutter 3.50.3 with `tom_d4rt_generator` 1.83.2 (tom_d4rt
@@ -5060,8 +5178,8 @@ anything.
 
 ### 2026-12-24 — BOTH corpora (full run), both twins, at tom_d4rt 1.295.0 / tom_d4rt_ast 0.276.0 / tom_d4rt_generator 1.82.0: API deprecated before Flutter v3.9 left out of the bridges (2.0.0)
 
-**Current full-corpus baseline.** The newest run of the full corpus; a new full
-run is compared against this one, and moves the marker.
+**Superseded as the full-corpus baseline** by the 2026-12-25 run above (the
+material_ui / cupertino_ui line).
 
 **Superseded as the base-corpus baseline** by the 2026-12-24 base run above
 (2.1.0, the bridges generated on Flutter 3.50).

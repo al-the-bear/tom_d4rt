@@ -1,6 +1,6 @@
 name: tom_d4rt_flutter_ast
 description: "D4rt Flutter Material bridge — execute D4rt scripts that return Flutter widget trees."
-version: 2.1.4
+version: 3.0.0
 repository: https://github.com/al-the-bear/tom_d4rt
 homepage: https://github.com/al-the-bear/tom_d4rt/tree/main/tom_d4rt_flutter_ast
 
@@ -36,6 +36,9 @@ dependencies:
   listen: ^1.0.1
   # Explicit transitive Flutter deps used in generated bridge code
   characters: ^1.4.0
+  # The Material and Cupertino bridges import package:intl (date and number
+  # symbols, DateFormat) through material_ui / cupertino_ui; their constraint.
+  intl: ^0.20.2
   meta: ^1.17.0
   vector_math: ^2.2.0
 

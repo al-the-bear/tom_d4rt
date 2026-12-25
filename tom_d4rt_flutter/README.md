@@ -248,12 +248,18 @@ holds the minimal library-usage snippet.
 
 ## Flutter versions
 
-The bridges are generated against **Flutter 3.50.3** (Dart 3.14.3), so the
-package requires `flutter: ">=3.50.0"`: they use API that older releases do
-not have, and import `ValueListenable` and its kin from `package:listen`, where
-Flutter 3.50 moved them. The generator leaves out API Flutter deprecated before
-v3.9 (`omitDeprecatedBefore: 3.9.0` in `buildkit.yaml`). On Flutter 3.47, use
-2.0.x, whose bridges compile on 3.47 and 3.50. They import each Flutter class through Flutter's public libraries
+The bridges are generated against **Flutter 3.50.3** (Dart 3.14.3), and the
+Material and Cupertino ones from `package:material_ui` 1.14.0 and
+`package:cupertino_ui` 1.1.8, so the package requires `flutter: ">=3.50.0"`,
+`material_ui: ^1.14.0` and `cupertino_ui: ^1.1.8`: the bridges use API that
+older releases do not have, and import `ValueListenable` and its kin from
+`package:listen`, where Flutter 3.50 moved them. The app that hosts the
+interpreted widgets builds its own UI from material_ui / cupertino_ui as well:
+material_ui's types are not the in-SDK ones, and a script's widgets under an
+in-SDK `MaterialApp` find no `MaterialLocalizations`. The generator leaves out
+API Flutter deprecated before v3.9 (`omitDeprecatedBefore: 3.9.0` in
+`buildkit.yaml`). On Flutter 3.47, use 2.0.x, whose bridges compile on 3.47 and
+3.50; on Flutter 3.50 with a host app on the in-SDK libraries, use 2.1.0. They import each Flutter class through Flutter's public libraries
 (`package:material_ui/material_ui.dart`, `package:flutter/widgets.dart`, ...), not through the
 `package:flutter/src/...` file that declares it, so a later Flutter release
 that only moves a file does not break them (GitHub #5). The one exception is

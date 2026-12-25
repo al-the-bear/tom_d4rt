@@ -2,7 +2,7 @@
 //
 // The whole point of this app: the screens you see are NOT compiled into the
 // binary. They are Dart *source files* shipped as assets, interpreted at
-// runtime by `SourceFlutterD4rt` into a live Flutter widget tree.
+// runtime by `FlutterD4rt` into a live Flutter widget tree.
 //
 // The home screen has three tabs:
 //   • Samples    — pick a bundled multi-file sample app and run it.
@@ -16,8 +16,7 @@
 // itself never touches the filesystem: relative imports are pre-resolved into
 // the in-memory sources map before `buildProgram` runs.
 
-// ignore: deprecated_member_use - tom_d4rt_flutter 2.1.0, which this sample resolves, bridges the in-SDK library; the sample moves to material_ui with the release that bridges it.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:tom_d4rt_flutter/tom_d4rt_flutter.dart';
 
 import 'src/asset_catalog.dart';
@@ -37,7 +36,7 @@ class _D4rtFlutterSampleAppState extends State<D4rtFlutterSampleApp> {
   // One interpreter for the whole app. Constructing it registers the full
   // Flutter Material bridge surface and calls finalizeBridges() — it is
   // reusable across every sample and every pasted script we run.
-  final SourceFlutterD4rt _d4rt = SourceFlutterD4rt();
+  final FlutterD4rt _d4rt = FlutterD4rt();
 
   // Assets work the same on desktop and mobile, so we always read the bundled
   // snapshot rather than branching on `createSampleSource()`.
@@ -62,7 +61,7 @@ class _D4rtFlutterSampleAppState extends State<D4rtFlutterSampleApp> {
 
 /// Tabbed home: Samples / Paste & Run / Files.
 class HomePage extends StatelessWidget {
-  final SourceFlutterD4rt d4rt;
+  final FlutterD4rt d4rt;
   final SampleSource source;
   final AssetCatalog catalog;
 
@@ -108,7 +107,7 @@ class HomePage extends StatelessWidget {
 /// field and press Run. Both resolve to the same [SampleAppEntry] and push a
 /// [SampleHostPage].
 class SamplesTab extends StatefulWidget {
-  final SourceFlutterD4rt d4rt;
+  final FlutterD4rt d4rt;
   final SampleSource source;
 
   const SamplesTab({super.key, required this.d4rt, required this.source});
@@ -262,7 +261,7 @@ class _SamplesTabState extends State<SamplesTab>
 /// scope. The sample's own `StatefulWidget`/`setState` drives later frames.
 class SampleHostPage extends StatefulWidget {
   final SampleAppEntry entry;
-  final SourceFlutterD4rt d4rt;
+  final FlutterD4rt d4rt;
   final Future<SampleProgram> Function(SampleAppEntry) loadProgram;
 
   const SampleHostPage({
@@ -308,7 +307,7 @@ class _SampleHostPageState extends State<SampleHostPage> {
         _program!,
         buildContext: context,
       );
-    } on SourceFlutterD4rtException catch (e) {
+    } on FlutterD4rtException catch (e) {
       _errorMessage = e.message;
     } catch (e, st) {
       _errorMessage = e.toString();

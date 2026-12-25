@@ -5,8 +5,7 @@
 // harness can target the menu entry without depending on the symbol
 // glyph (which would otherwise drag in font/Unicode rendering
 // assumptions that the test bindings don't always honour).
-// ignore: deprecated_member_use - tom_d4rt_flutter 2.1.0, which this sample resolves, bridges the in-SDK library; the sample moves to material_ui with the release that bridges it.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'currency.dart';
 

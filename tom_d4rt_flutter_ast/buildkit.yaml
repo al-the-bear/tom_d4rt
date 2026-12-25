@@ -288,3 +288,22 @@ checks:
       exclude: [doc/interpreter_issues.md]
     docs.no-ai-citations:
       exclude: [doc/interpreter_issues.md]
+
+test-profiles:
+  # The harness tests that drive the companion app but are not part of the
+  # corpus (test/run_harness_tests.sh as a profile, `testkit :test --profile
+  # harness`): the app resolved, the attribution stage, each *_isolation_test
+  # driven under the idle watchdog, every test recorded.
+  harness:
+    env: {LANG: en_US.UTF-8}
+    companion-app:
+      app: test/tom_d4rt_flutter_ast_app
+      build: [flutter pub get]
+      drive: test/*_isolation_test.dart
+      drive-command: flutter test {file} --reporter json --timeout 65s
+      idle-timeout: 300s
+      timeout: 900s
+      stages:
+        attribution:
+          command: dart run test/run_attribution.dart . {app} {id}
+          skip: "!tool('dart')"
