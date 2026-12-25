@@ -18,7 +18,7 @@ dependencies:
   # pub.dev, and pub refuses one package from both a path and pub.dev.
   # 1.231.1: executeProgramAsync, which serves an async entry point, and the
   # frames of an error raised after an await.
-  tom_d4rt: ^1.231.1
+  tom_d4rt: ^1.297.0
   # The output transcript and the cancellation token.
   tom_basics: ^3.3.0
 
