@@ -1,13 +1,38 @@
 # Changelog
 
-## 2.1.4
+## 3.0.0
 
-### Changed — `FlutterD4rt` is the entry class, as in tom_d4rt_flutter_ast
+### Breaking — Material and Cupertino come from material_ui / cupertino_ui
 
-`SourceFlutterD4rt` is renamed `FlutterD4rt` (`lib/src/flutter_d4rt.dart`)
-and `SourceFlutterD4rtException` `FlutterD4rtException`, so both Flutter twins
-share one entry-class name. The old names stay as deprecated typedefs:
-`@Deprecated('Use FlutterD4rt') typedef SourceFlutterD4rt = FlutterD4rt;`.
+Flutter 3.50 moved the Material and Cupertino libraries into the standalone
+packages `package:material_ui` and `package:cupertino_ui` and deprecated the
+in-SDK `package:flutter/material.dart` / `cupertino.dart`. Their types are
+distinct types: an in-SDK `ThemeData` is not a material_ui `ThemeData`.
+
+- **The bridges are generated from `package:material_ui` and
+  `package:cupertino_ui`**, not from the in-SDK libraries: 537 Material and 207
+  Cupertino classes (405 and 89 before), among them the Material 3 additions
+  and the localization classes; 22 generated files, the relaxer's generic
+  constructor factories in four parts. Tested with material_ui 1.14.0 and
+  cupertino_ui 1.1.8; the package depends on `material_ui: ^1.14.0` and
+  `cupertino_ui: ^1.1.8`.
+- **The host app builds its UI from material_ui / cupertino_ui.** The widgets a
+  script creates are material_ui widgets and look up material_ui ancestors: under
+  an in-SDK `MaterialApp`, `Scaffold` or `Material` they fail with `No
+  MaterialLocalizations found` or `No Material widget found`. Import
+  `package:material_ui/material_ui.dart` (and `package:cupertino_ui/cupertino_ui.dart`)
+  in the code that hosts the interpreted widgets; material_ui's `MaterialApp`
+  registers the Cupertino localizations as well.
+- **Scripts import the standalone libraries.** A script that still imports
+  `package:flutter/material.dart` or `package:flutter/cupertino.dart` loads the
+  standalone library in its place, with one warning per script through
+  `D4rt.onWarning` (the interpreters this release requires).
+- **`SourceFlutterD4rt` is renamed `FlutterD4rt`** (`lib/src/flutter_d4rt.dart`),
+  and `SourceFlutterD4rtException` `FlutterD4rtException`, the names
+  tom_d4rt_flutter_ast uses. The old names stay as deprecated typedefs.
+- **Requires Flutter 3.50 / Dart 3.14**, as since 2.1.0. Consumers on Flutter
+  3.47 keep 2.0.x; consumers on Flutter 3.50 whose host app stays on the in-SDK
+  libraries keep 2.1.0.
 
 ### Changed — the runtime registrations use material_ui and are derived
 
@@ -27,20 +52,6 @@ Scripts import `package:material_ui/material_ui.dart` /
 in-SDK URIs load the standalone libraries with a warning through
 `D4rt.onWarning`.
 
-## 2.1.3
-
-### Changed — the Material and Cupertino bridges come from material_ui / cupertino_ui
-
-The bridges of the Material and Cupertino libraries are generated from
-`package:material_ui` (1.14.0) and `package:cupertino_ui` (1.1.8), which
-Flutter 3.50 moved out of `package:flutter`, instead of the deprecated in-SDK
-`material.dart` / `cupertino.dart`: 537 Material classes (405 before) and 207
-Cupertino classes (89 before), among them the Material 3 additions and the
-localization classes. Both packages are dependencies now. The relaxer's
-generic constructor factories take four part files.
-
-## 2.1.2
-
 ### Changed — bridges regenerated with tom_d4rt_generator 1.84.0
 
 The generated comments above the generic constructor factories no longer
@@ -55,9 +66,21 @@ and why; guard tests are named by their test file.
 
 Comment and documentation only; no behaviour changes.
 
+## 2.1.4
+
+Not published: its changes are part of 3.0.0.
+
+## 2.1.3
+
+Not published: its changes are part of 3.0.0.
+
+## 2.1.2
+
+Not published: its changes are part of 3.0.0.
+
 ## 2.1.1
 
-Not published: its changes are part of 2.1.2.
+Not published: its changes are part of 3.0.0.
 
 ## 2.1.0
 

@@ -22,9 +22,21 @@ with no analyzer and a web-compatible footprint.
 >   and the canonical
 >   [`tom_d4rt/doc/d4rt_limitations.md`](../../tom_d4rt/doc/d4rt_limitations.md).
 
-This package declares `publish_to: 'none'` — it lives inside the D4rt
-monorepo and is consumed via path dependency by the demo/test application
-(`tom_d4rt_flutter_test`) and the HTTP conformance harness.
+**Requirements.** `tom_d4rt_flutter` is published on pub.dev and requires Flutter 3.50
+/ Dart 3.14. Its Material and Cupertino bridges come from `package:material_ui`
+and `package:cupertino_ui` (tested with 1.14.0 / 1.1.8), so:
+
+- scripts import `package:material_ui/material_ui.dart` and
+  `package:cupertino_ui/cupertino_ui.dart`; an old `package:flutter/material.dart`
+  or `cupertino.dart` import loads the standalone library, with one warning
+  through `D4rt.onWarning`;
+- the app that hosts the interpreted widgets builds its `MaterialApp`,
+  `Scaffold` and `Material` from `package:material_ui` too (material_ui's types
+  are not the in-SDK ones; under an in-SDK `MaterialApp` a script's widgets
+  find no `MaterialLocalizations`).
+
+In this repository the demo/test application (`tom_d4rt_flutter_test`) and
+the HTTP conformance harness consume it by path.
 
 ---
 

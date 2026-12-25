@@ -22,8 +22,21 @@ the result — no app-store cycle.
 > - The extension-hook contract (shared with the base) →
 >   [`tom_d4rt_ast/doc/extension_registration.md`](../../tom_d4rt_ast/doc/extension_registration.md).
 
-This package declares `publish_to: 'none'` — monorepo-only, consumed via path
-dependency by `tom_d4rt_flutter_ast_test` and the AST HTTP harness.
+**Requirements.** `tom_d4rt_flutter_ast` is published on pub.dev and requires Flutter 3.50
+/ Dart 3.14. Its Material and Cupertino bridges come from `package:material_ui`
+and `package:cupertino_ui` (tested with 1.14.0 / 1.1.8), so:
+
+- scripts import `package:material_ui/material_ui.dart` and
+  `package:cupertino_ui/cupertino_ui.dart`; an old `package:flutter/material.dart`
+  or `cupertino.dart` import loads the standalone library, with one warning
+  through `D4rtRunner.onWarning`;
+- the app that hosts the interpreted widgets builds its `MaterialApp`,
+  `Scaffold` and `Material` from `package:material_ui` too (material_ui's types
+  are not the in-SDK ones; under an in-SDK `MaterialApp` a script's widgets
+  find no `MaterialLocalizations`).
+
+In this repository `tom_d4rt_flutter_ast_test` and the AST HTTP harness
+consume it by path.
 
 ---
 
