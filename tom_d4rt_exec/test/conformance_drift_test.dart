@@ -3577,8 +3577,12 @@ const Map<String, String> _astDriftFingerprints = <String, String>{
 //
 // GHISSUES9990 published tom_d4rt_ast 0.270.0 (the batch GHISSUES86 had
 // pinned it for) and set it back to null.
+//
+// ASIS1 rewords the comments of 100+ lib files (no behaviour change, 0.276.2
+// unpublished); the publish waits for the pre-publish pass, whose exec run
+// fails dart313b1 F-5 on Dart 3.14, which SDK314PUB1 fixes before publishing.
 // ignore: unnecessary_nullable_for_final_variable_declarations
-const String? _astPublishBlock = null;
+const String? _astPublishBlock = 'sdk314pub1';
 
 /// One baseline entry and the comment block written directly above it.
 typedef _BaselineEntry = ({String path, String comment});
