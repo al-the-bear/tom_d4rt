@@ -30,6 +30,9 @@ Future<List<Diagnostic>> analyzeDirectory(String directory) async {
 
 /// Writes a `package_config.json` that resolves both `tom_d4rt` and the fixture.
 ///
+/// [languageVersion] is the fixture's own: a fixture that uses newer syntax
+/// (Dart 3.14's private named initializing formals) declares it.
+///
 /// [packageRoots] replaces the borrowed root of a package by an absolute
 /// directory: a test whose emitted code needs an interpreter release not yet
 /// published points `tom_d4rt` at the working tree (ghissues88).
@@ -38,6 +41,7 @@ void writeSynthesisedPackageConfig({
   required String generatorRoot,
   String packageName = 'zom_analyzegate',
   Map<String, String> packageRoots = const {},
+  String languageVersion = '3.0',
 }) {
   final ownConfigFile = File(
     p.join(generatorRoot, '.dart_tool', 'package_config.json'),
@@ -84,7 +88,7 @@ void writeSynthesisedPackageConfig({
       // fixture unresolvable from an analyzer rooted at the real path.
       'rootUri': '../',
       'packageUri': 'lib/',
-      'languageVersion': '3.0',
+      'languageVersion': languageVersion,
     },
   ];
 
