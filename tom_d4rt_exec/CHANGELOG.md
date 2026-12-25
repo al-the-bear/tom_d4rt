@@ -13,6 +13,10 @@ implements tom_d4rt_ast's `ModuleContext.resolveMovedLibrary` (tom_d4rt_ast
 import of each URI in a run reports one warning line through the new
 `D4rt.onWarning` (printed by default).
 
+## 1.65.0
+
+Not published: its changes are part of 1.65.1.
+
 ## 1.64.0
 
 ### Changed — requires Dart 3.14

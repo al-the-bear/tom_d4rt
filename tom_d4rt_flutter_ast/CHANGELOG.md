@@ -16,6 +16,10 @@ and why; guard tests are named by their test file.
 
 Comment and documentation only; no behaviour changes.
 
+## 2.1.1
+
+Not published: its changes are part of 2.1.2.
+
 ## 2.1.0
 
 ### Changed — the bridges are generated on Flutter 3.50; the package requires Flutter 3.50 (stalelocks3)

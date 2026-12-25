@@ -1,5 +1,14 @@
 # Changelog
 
+## 2.12.1
+
+### Changed — bridges regenerated with tom_d4rt_generator 1.84.0
+
+The bridges are regenerated with tom_d4rt_generator 1.84.0 against the Dart
+3.14 releases: tom_d4rt_exec 1.65.1's new `D4rt.onWarning` is bridged, and the generated
+comments above generic constructor factories no longer carry the `RC-2`
+label.
+
 ## 2.12.0
 
 ### Changed — requires Dart 3.14
