@@ -24,6 +24,7 @@ import 'package:tom_d4rt_ast/src/runtime/stdlib/stdlib_io.dart'
 // Forward reference to D4rt - only used for permission checking
 // ignore: always_use_package_imports
 import 'd4rt_base.dart';
+import 'moved_library_uris.dart';
 
 // Represent a module of source code loaded and parsed.
 // This extends the basic LoadedModule with environment for internal caching.
@@ -635,6 +636,30 @@ class ModuleLoader implements context.ModuleContext {
         owner.functionTypedefs.any((typedef) => typedef.library == uriString);
   }
 
+  /// The deprecated library URIs this run's script imported, each warned
+  /// about once.
+  final Set<String> _warnedMovedLibraries = {};
+
+  /// The library an import of [uri] loads: [uri] itself, or, for a library
+  /// Flutter 3.50 moved into a standalone package ([movedLibraryUris]), the
+  /// library that replaced it - when no bridge declares [uri] and a bridge
+  /// declares the new URI. The first such import of each URI in a run warns
+  /// through [D4rt.onWarning]. `ModuleContext.resolveMovedLibrary`, which
+  /// the runtime's import visitor calls.
+  Uri resolveMovedLibrary(Uri uri) {
+    final oldUri = uri.toString();
+    final newUri = movedLibraryUris[oldUri];
+    if (newUri == null ||
+        _hasBridgedContentForUri(oldUri) ||
+        !_hasBridgedContentForUri(newUri)) {
+      return uri;
+    }
+    if (_warnedMovedLibraries.add(oldUri)) {
+      (d4rt?.onWarning ?? print)(movedLibraryWarning(oldUri, newUri));
+    }
+    return Uri.parse(newUri);
+  }
+
   /// Merges, into [moduleEnv], the bridges of every library [sourceUri]
   /// re-exports (GEN-107, `D4rt.registerLibraryReExport`), transitively and
   /// under the combined `show` / `hide` filters. The port of tom_d4rt's
@@ -784,7 +809,14 @@ class ModuleLoader implements context.ModuleContext {
     Set<String>? showNames,
     Set<String>? hideNames,
   }) {
-    if (executionContext case final ExecutionRun run) run.checkImport(uri);
+    final requested = uri;
+    uri = resolveMovedLibrary(uri);
+    if (executionContext case final ExecutionRun run) {
+      // The URI the script wrote and, for a moved library, the one loaded:
+      // a host that refuses either refuses the import.
+      run.checkImport(requested);
+      if (uri != requested) run.checkImport(uri);
+    }
     final LoadedModule module;
     _loadDepth++;
     try {
@@ -947,9 +979,11 @@ class ModuleLoader implements context.ModuleContext {
           continue;
         }
         try {
-          Uri resolvedImportUri = uri.resolve(
-            importedUriString,
-          ); // Resolve relative to the current module's URI
+          // Resolve relative to the current module's URI; a moved library's
+          // old URI names the library that replaced it.
+          Uri resolvedImportUri = resolveMovedLibrary(
+            uri.resolve(importedUriString),
+          );
           Logger.debug(
             "[ModuleLoader loadModule for $uri]   Importing from ${uri.toString()}: URI '$importedUriString', resolved to '${resolvedImportUri.toString()}'",
           );

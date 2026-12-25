@@ -108,6 +108,13 @@ class D4rt {
   /// [D4rtRunner.reuseAcrossRuns] here.
   final bool reuseAcrossRuns;
 
+  /// Receives the interpreter's warnings about a script, one line each: an
+  /// import of a deprecated library URI that loads the library that replaced
+  /// it (Flutter 3.50's Material and Cupertino URIs). Printed by default; a
+  /// host collects them by setting its own handler. Mirrors `D4rt.onWarning`
+  /// on the reference.
+  void Function(String message) onWarning = print;
+
   /// Parses source code to an [SCompilationUnit] using the internal converter.
   ///
   /// A syntax error does not throw: the unit comes back with

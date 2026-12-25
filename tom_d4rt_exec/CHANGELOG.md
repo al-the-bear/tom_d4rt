@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.65.0
+
+### Added — the deprecated Material and Cupertino URIs load their replacements
+
+The front end's module loader redirects an import of
+`package:flutter/material.dart` or `package:flutter/cupertino.dart` to
+`package:material_ui/material_ui.dart` or `package:cupertino_ui/cupertino_ui.dart`
+when only the new library is bridged, as tom_d4rt and tom_d4rt_ast do, and
+implements tom_d4rt_ast's `ModuleContext.resolveMovedLibrary`. The first such
+import of each URI in a run reports one warning line through the new
+`D4rt.onWarning` (printed by default).
+
 ## 1.64.0
 
 ### Changed — requires Dart 3.14
