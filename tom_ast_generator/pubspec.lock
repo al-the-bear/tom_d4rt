@@ -605,26 +605,26 @@ packages:
     dependency: transitive
     description:
       name: tom_d4rt
-      sha256: c6fe8a301b632ded01f1336720d4623c8e8d92cbf68a97d2f6a81a5e0a03d272
+      sha256: fe2eda068b9cdcff7819a3364a88d91d3be6e89684caed2eb7e969e60c23f844
       url: "https://pub.dev"
     source: hosted
-    version: "1.297.0"
+    version: "1.297.1"
   tom_d4rt_ast:
     dependency: "direct main"
     description:
       name: tom_d4rt_ast
-      sha256: f59048116ddcfecee02a5be97f02bfa06c59620ca92321f76356d3b1f6e11d09
+      sha256: "0c0607bcbdb902364c29a0da0763176d936b30e073b71fb6bce3752b968cdeae"
       url: "https://pub.dev"
     source: hosted
-    version: "0.278.0"
+    version: "0.278.1"
   tom_d4rt_exec:
     dependency: "direct dev"
     description:
       name: tom_d4rt_exec
-      sha256: "026124ddee8fd835053f433a9e7e57199a04dbc46da9b4644b16735766ec87e9"
+      sha256: de8fd89d65df19f5384fd851a1e8cfd45575fcbbcf507cefea37612a9ef50640
       url: "https://pub.dev"
     source: hosted
-    version: "1.65.1"
+    version: "1.65.2"
   tom_d4rt_generator:
     dependency: "direct dev"
     description:
