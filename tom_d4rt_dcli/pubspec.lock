@@ -605,10 +605,10 @@ packages:
     dependency: "direct dev"
     description:
       name: tom_d4rt_generator
-      sha256: c6b36daff9d17d8d55d8da3c2d6b2b4f86e8689f3a0942d1a7c089b708bb41ef
+      sha256: "74116edf309397fd560bab34172ff590ac72fdffff3b9a37a84774697870a94d"
       url: "https://pub.dev"
     source: hosted
-    version: "1.84.0"
+    version: "1.85.0"
   tom_dcli:
     dependency: "direct main"
     description:
