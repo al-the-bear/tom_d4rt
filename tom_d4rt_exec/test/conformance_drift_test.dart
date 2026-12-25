@@ -1788,16 +1788,11 @@ typedef _CaseCounts = ({int ran, int declared});
 /// trace test; 15 once sci1 gave exec `parse` / `executeProgram` and
 /// `lastErrorTrace` and ported both; 14 once sci2 gave exec scg6's
 /// enforcement and ported its test; 15 with 04a_flutterm3's moved-library
-/// test, which waits for the tom_d4rt_ast release that carries the alias.
-const _uncoveredHighWater = 15;
+/// test, which waited for the tom_d4rt_ast release that carries the alias;
+/// 14 once 04a_flutterm4 published tom_d4rt_ast 0.278.0 and ported it.
+const _uncoveredHighWater = 14;
 
 const Map<String, _CaseCounts> _uncoveredBaseline = {
-  // BLOCKED ON A PUBLISH: the old Material / Cupertino import URIs load the
-  // libraries that replaced them, with `D4rtRunner.onWarning` - neither is in
-  // the published tom_d4rt_ast 0.276.1 exec resolves, so a port does not
-  // compile here yet. 04a_flutterm4 publishes 0.277.0 and ports it.
-  // PUBLISH-PIN(04a_flutterm4)
-  'bridge/moved_library_uris_test.dart': (ran: 0, declared: 6),
   // NOT PORTABLE, and not blocked on a publish. It compares what FIVE host
   // boundaries hand over for one script failure, and two of them — `invoke`
   // and `eval`'s statement form — are `tom_d4rt` API that exec's front end

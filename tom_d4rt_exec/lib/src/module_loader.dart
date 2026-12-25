@@ -646,6 +646,7 @@ class ModuleLoader implements context.ModuleContext {
   /// declares the new URI. The first such import of each URI in a run warns
   /// through [D4rt.onWarning]. `ModuleContext.resolveMovedLibrary`, which
   /// the runtime's import visitor calls.
+  @override
   Uri resolveMovedLibrary(Uri uri) {
     final oldUri = uri.toString();
     final newUri = movedLibraryUris[oldUri];
