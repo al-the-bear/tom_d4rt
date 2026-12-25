@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.65.2
+
+### Fixed — a null operand of `==` / `!=` no longer reaches a script's `operator ==`
+
+Requires tom_d4rt_ast 0.278.1, which decides `x == null` and `null == x` as
+`identical` without calling a script class's `bool operator ==(Object other)`,
+as Dart does. `test/eqnull1_operator_eq_null_operand_test.dart` runs the
+cases.
+
 ## 1.65.1
 
 ### Added — the deprecated Material and Cupertino URIs load their replacements
