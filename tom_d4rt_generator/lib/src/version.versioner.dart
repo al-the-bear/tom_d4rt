@@ -9,7 +9,7 @@ class D4rtGenVersionInfo {
   D4rtGenVersionInfo._();
 
   /// Package version from pubspec.yaml
-  static const String version = '1.83.2';
+  static const String version = '1.83.3';
 
   /// Build timestamp (ISO 8601 UTC format)
   static const String buildTime = '2026-12-24T19:05:59.152464Z';

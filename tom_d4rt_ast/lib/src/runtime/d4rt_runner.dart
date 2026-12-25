@@ -137,7 +137,7 @@ class LibraryExtension {
 /// The read-side registries of one [D4rtRunner], merged across its own
 /// registrations and the pooled ones of every package it was granted.
 ///
-/// SCE150. A record rather than seven cached fields: they are built together
+/// A record rather than seven cached fields: they are built together
 /// from one pool walk and invalidated together, so splitting them would be
 /// seven chances for one to go stale on its own.
 class _MergedRegistries {
@@ -199,7 +199,7 @@ class _PackageBridgeBundle {
 /// internal wrappers — **public, because an embedder sometimes has to call
 /// it.**
 ///
-/// Since SCD73 an escaping error is unwrapped before it reaches an embedder on
+/// An escaping error is unwrapped before it reaches an embedder on
 /// its own: the zone d4rt forks wraps every callback it registers, which covers
 /// a `Stream.listen` handler and a `Future.then` continuation, and the three
 /// `Timer` adapters unwrap themselves because their bodies are `async` and so
@@ -212,9 +212,9 @@ class _PackageBridgeBundle {
 /// wrap. Reaching it would need d4rt to own the *error zone*, which it does only
 /// when [onUncaughtError] is set, and which cannot be made unconditional — Dart
 /// refuses to deliver an error across an error-zone boundary, so an ordinary
-/// script failure would stop reaching the caller of `executeBundle` (tracked as
-/// sce117). An embedder who prefers their own `runZonedGuarded` to the hook
-/// should therefore pass what they receive through this function; it is a no-op
+/// script failure would stop reaching the caller of `executeBundle`. An
+/// embedder who prefers their own `runZonedGuarded` to the hook should
+/// therefore pass what they receive through this function; it is a no-op
 /// on the shapes that are already unwrapped:
 ///
 /// ```dart
@@ -474,7 +474,7 @@ class D4rtRunner {
   InterpreterVisitor? get visitor => _visitor;
 
   // =========================================================================
-  // Static facts of a resolved bundle (ghissues70, GitHub #18)
+  // Static facts of a resolved bundle (GitHub #18)
   // =========================================================================
 
   /// The version of each package whose bridges this runner registers, by
@@ -670,7 +670,7 @@ class D4rtRunner {
   _PackageBridgeBundle _bundleFor([String? package]) {
     _instanceWarmParent = null;
     _instanceBridgedModuleEnvCache = null;
-    // SCE150: every `register*` goes through here, so this is also where the
+    // Every `register*` goes through here, so this is also where the
     // pool's revision moves. The merged read-side views below cache on it.
     _poolRevision++;
     return _packagePool.putIfAbsent(
@@ -689,29 +689,28 @@ class D4rtRunner {
   /// The merged read-side registries, rebuilt when the pool or this instance's
   /// grants have moved.
   ///
-  /// SCE150. Bridge registration is POOLED per process, so the second
+  /// Bridge registration is POOLED per process, so the second
   /// `providePackage` for a package returns true and its caller skips the
   /// `register*` block — and with it the dual-write into the instance maps.
-  /// The interpreter still resolved everything, because it reads the pool; the
-  /// public getters did not, because they read only the instance maps. A
-  /// second interpreter in one process therefore reported EMPTY registries
-  /// while working perfectly.
+  /// The interpreter resolves everything because it reads the pool; getters
+  /// reading only the instance maps would report EMPTY registries for a
+  /// second interpreter in one process while it works perfectly.
   ///
-  /// THE FAILURE SURFACED LAYERS AWAY FROM ITS CAUSE, which is what made it
-  /// worth fixing rather than documenting: `AstBundler(bridgedLibraries:
-  /// runner.bridgedLibraryUris)` stopped skipping bridged imports and the
-  /// compile died with `Package import "package:flutter/material.dart" is not
-  /// bridged and not in the same package` — a message about a missing bridge,
-  /// for a bridge that was present. Nothing in the getters' names or doc
-  /// comments hinted at a dependence on construction order.
+  /// SUCH A FAILURE SURFACES LAYERS AWAY FROM ITS CAUSE: `AstBundler(
+  /// bridgedLibraries: runner.bridgedLibraryUris)` would stop skipping bridged
+  /// imports and the compile would die with `Package import
+  /// "package:flutter/material.dart" is not bridged and not in the same
+  /// package` — a message about a missing bridge, for a bridge that is
+  /// present, with nothing in the getters' names or doc comments hinting at a
+  /// dependence on construction order.
   ///
-  /// So the getters read THROUGH the pool, which restores what their names
+  /// So the getters read THROUGH the pool, which gives what their names
   /// promise: what THIS interpreter has bridged, whoever constructed first.
   /// Only [_allowedPackages] are merged — an instance sees the packages it was
   /// granted and no others, which is the same whitelist the warm parent uses.
   ///
   /// NOT MIRRORED INTO `tom_d4rt`, and that is measured rather than skipped.
-  /// The mirror rule would normally carry a fix like this across, and the
+  /// The mirror rule would normally carry this machinery across, and the
   /// bundle shapes ARE mirrored — but `D4rt` exposes no read-side registry
   /// getter at all: its `_bridgedEnumDefinitions` and friends are private, and
   /// its one consumer already reads the merged view
@@ -944,11 +943,11 @@ class D4rtRunner {
   ///
   /// [name] The typedef name (e.g., 'VoidCallback').
   /// [library] The library path where this typedef is exported from.
-  /// SCD137 — [requiredPositional] / [maxPositional] carry the typedef's
+  /// [requiredPositional] / [maxPositional] carry the typedef's
   /// POSITIONAL arity so `FunctionRuntimeType.isSubtypeOf` can refuse a
   /// callable that provably cannot be invoked. Both are optional: a bridge
   /// generated before the generator carried signatures through omits them, and
-  /// the interpreter then keeps scd136's arity-blind acceptance.
+  /// the interpreter then keeps its arity-blind acceptance.
   void registerFunctionTypedef(
     String name,
     String library, {
@@ -1140,9 +1139,8 @@ class D4rtRunner {
   /// to the embedder's zone rather than to the script — the ordinary
   /// consequence of an error-zone boundary, and the reason this is opt-in.
   /// Leaving it null keeps the routing untouched — escapes reach the enclosing
-  /// zone — and **since SCD73 they arrive unwrapped there too**, so an embedder
-  /// who prefers their own `runZonedGuarded` is no longer paying legibility for
-  /// it. One escape route has no seam to unwrap at, `Stream.handleError`'s
+  /// zone — and **they arrive unwrapped there too**, so an embedder who
+  /// prefers their own `runZonedGuarded` pays no legibility for it. One escape route has no seam to unwrap at, `Stream.handleError`'s
   /// handler; pass what you receive through [unwrapScriptError] if you want to
   /// be certain, which is a no-op on anything already unwrapped.
   ///
@@ -1212,11 +1210,10 @@ class D4rtRunner {
   /// The body is *not* run immediately — the runner queues it and runs
   /// every queued body in registration order when [finalizeBridges] is
   /// called (or implicitly on the first `execute*`/`executeBundle*` call
-  /// that follows). This replaces the comment-driven "must run AFTER
-  /// bridges" rule (formerly enforced by code ordering inside
-  /// `FlutterD4rt._registerBridges`) with an enforced mechanism: bridge
-  /// packages declare their wiring up front, and the runner controls
-  /// when it runs.
+  /// that follows). The "must run AFTER bridges" rule is thereby an
+  /// enforced mechanism rather than a matter of code ordering inside
+  /// `FlutterD4rt._registerBridges`: bridge packages declare their wiring up
+  /// front, and the runner controls when it runs.
   ///
   /// **Idempotent on package name:** a second call with the same
   /// [packageName] overwrites the previous body — the contract is one
@@ -1517,7 +1514,7 @@ class D4rtRunner {
   }
 
   /// Builds a warm parent from this instance's per-instance registration maps
-  /// (legacy path). Stdlib + the bridge TYPE lookup (SCF9).
+  /// (legacy path). Stdlib + the bridge TYPE lookup.
   Environment _buildWarmParentFromInstanceMaps() {
     final parent = Environment();
     final swStdlib = D4rtProfiler.enabled ? (Stopwatch()..start()) : null;
@@ -1541,7 +1538,7 @@ class D4rtRunner {
 
   /// Builds a warm parent from the pooled bridge bundles for this instance's
   /// granted packages (migrated path). Stdlib + the bridge TYPE lookup of the
-  /// allowed packages only, in sorted package order for determinism (SCF9).
+  /// allowed packages only, in sorted package order for determinism.
   Environment _buildWarmParentFromPool() {
     final parent = Environment();
     final swStdlib = D4rtProfiler.enabled ? (Stopwatch()..start()) : null;
@@ -1606,7 +1603,7 @@ class D4rtRunner {
     // process-global and not tied to this runner's environment lifecycle.
     D4.resetNativeAccumulators();
 
-    // ghissues14: the entry's own declarations live in the loader's script
+    // The entry's own declarations live in the loader's script
     // scope, all of which is script-declared.
     final scriptEnv = _lastModuleLoader?.scriptEnvironment;
     if (scriptEnv != null) {
@@ -1661,20 +1658,20 @@ class D4rtRunner {
 
   /// Seeds [env] with the bridge TYPE lookup of [classes] — and nothing else.
   ///
-  /// SCF9. The warm parent used to be a NAME baseline: it bound every bridged
-  /// class, enum, function, variable and accessor of every registered library
-  /// into one environment every script encloses, so a bare name no import of
-  /// the script carried still resolved — to whichever library happened to
+  /// The warm parent is not a NAME baseline: binding every bridged class,
+  /// enum, function, variable and accessor of every registered library into
+  /// one environment every script encloses would let a bare name no import of
+  /// the script carries still resolve — to whichever library happens to
   /// declare it, or to an ambiguity between libraries the script never named.
-  /// `tom_d4rt`'s warm parent has always registered types only
+  /// Like `tom_d4rt`'s warm parent it registers types only
   /// (`registerBridgeTypeLazy`), leaving name binding to the import
-  /// directives, which is what Dart does. This is that, mirrored.
+  /// directives, which is what Dart does.
   ///
   /// The parent still needs the TYPES: `toBridgedInstance` wraps a native value
   /// a bridge returns by its runtime type, before any import is processed.
   ///
-  /// Measured before the switch (sce24 / scf9, 2026-09-18): the AST base corpus
-  /// run with the parent reduced to types lost no script to an undefined name.
+  /// Measured on 2026-09-18: the AST base corpus run with the parent reduced
+  /// to types loses no script to an undefined name.
   void _registerBridgeTypesInto(
     Environment env,
     Map<String, Map<String, LibraryClass>> classes,
@@ -1913,7 +1910,7 @@ class D4rtRunner {
       '(${bundle.modules.length} modules in bundle)',
     );
 
-    // Execute with full module context. ghissues14: the entry runs in the
+    // Execute with full module context. The entry runs in the
     // loader's script scope, so the modules it loads do not see its names.
     // GitHub #21: the entry is a library - not a part - with its parts.
     final entryLibrary = moduleLoader.libraryUnit(
@@ -1986,7 +1983,7 @@ class D4rtRunner {
       namedArgs: namedArgs,
       hooks: hooks,
     );
-    // DASY1: the unwrap uses THIS run's visitor, captured before the await.
+    // The unwrap uses THIS run's visitor, captured before the await.
     // [visitor] belongs to whichever run started last, and another run on
     // this runner may start while this one's Future is pending.
     final runVisitor = _visitor;
@@ -2016,31 +2013,31 @@ class D4rtRunner {
   /// Runs the script in a zone d4rt owns, so that errors escaping an
   /// interpreted callback have somewhere to be caught.
   ///
-  /// SCC23: a callback the *platform* invokes — a `Stream.listen` handler, a
+  /// A callback the *platform* invokes — a `Stream.listen` handler, a
   /// `handleError` handler, a `Timer` body — is outside the script's future
   /// chain, so an error it throws cannot reach [execute]'s caller. It goes to
-  /// the current zone instead, and until this fork existed that meant the
-  /// embedder's zone, carrying an interpreter-internal wrapper type.
+  /// the current zone instead, which without this fork is the embedder's
+  /// zone, and it would arrive there as an interpreter-internal wrapper type.
   ///
   /// The fork is the whole fix, and it is deliberately *one* seam rather than a
   /// guard per adapter: it catches escapes from call sites nobody enumerated,
-  /// which is precisely the class of bug that motivated the todo (the escape
-  /// was reported against streams and turned out to include timers).
+  /// which matters because such escapes come from streams and timers alike.
   ///
   /// Note that only *uncaught* errors reach [ZoneSpecification.handleUncaughtError].
   /// A synchronous throw out of [Zone.run] propagates to the caller untouched,
-  /// so the error path [execute] already had is unaffected.
+  /// so [execute]'s own error path is unaffected.
   ///
   /// **The zone is always forked; the ERROR zone is only taken over when
-  /// [onUncaughtError] is set.** The distinction is the whole of SCD73 and is
-  /// easy to collapse by accident. A zone that specifies `handleUncaughtError`
+  /// [onUncaughtError] is set.** The distinction is essential and is easy to
+  /// collapse by accident. A zone that specifies `handleUncaughtError`
   /// *is* a new error zone, and Dart deliberately refuses to deliver an error
   /// across an error-zone boundary — `future_impl.dart`, "Don't cross zone
   /// boundaries with errors". Taking over the error zone unconditionally
   /// therefore stops an ordinary script failure from ever reaching the caller
   /// of [execute]: the awaiting caller registered its listener outside the
   /// zone, so the error is diverted to the uncaught handler and the returned
-  /// future simply never completes. F-SCB9-12 caught exactly that. Owning the
+  /// future simply never completes (`test/scb9_error_handler_arity_test.dart`
+  /// pins that it does complete). Owning the
   /// error zone is a real change to an embedder's error routing, so it happens
   /// when the embedder asks for it and not otherwise.
   ///
@@ -2049,8 +2046,7 @@ class D4rtRunner {
   /// hooks are installed unconditionally. They are what unwraps the
   /// interpreter's internal types on the no-hook path: an escaping error has to
   /// be *observed* to be unwrapped, and a callback can be observed by wrapping
-  /// it at registration instead of by handling the error it throws. SCD73 was
-  /// filed believing no such seam existed.
+  /// it at registration instead of by handling the error it throws.
   ///
   /// They run on every callback registered while a script executes, including
   /// callbacks belonging to native code a bridge called — so the transform has
@@ -2109,7 +2105,7 @@ class D4rtRunner {
       }
     });
 
-    // SCE117: the one escape route the register hooks cannot reach.
+    // The one escape route the register hooks cannot reach.
     //
     // A `handleError` handler is invoked by the SDK with NO zone registration
     // at all, so there is no `register*Callback` seam to wrap — measured, and
@@ -2117,8 +2113,10 @@ class D4rtRunner {
     // except double-wrapping the `Stream.listen` case. `errorCallback` DOES
     // fire for that shape, and it is not an error-zone hook: specifying it
     // leaves `Zone.errorZone` resolving to the parent's, so the property
-    // F-SCD73-6 and F-SCB9-12 hold — an awaiting caller outside the zone still
-    // receives an ordinary script failure — is untouched.
+    // `test/scd73_no_hook_unwrapping_test.dart` and
+    // `test/scb9_error_handler_arity_test.dart` pin — an awaiting caller
+    // outside the zone still receives an ordinary script failure — is
+    // untouched.
     //
     // BLAST RADIUS WAS MEASURED, NOT REASONED. `errorCallback` is consulted
     // for errors entering futures generally, so the concern was that an
@@ -2374,7 +2372,7 @@ class D4rtRunner {
         }
       }
 
-      // SCE130: run it HERE as well, before classes. A class's type-parameter
+      // Run it HERE as well, before classes. A class's type-parameter
       // bounds, and those of its methods, are resolved when the class is
       // populated below and are never re-extracted, so an alias bound on
       // either — `typedef N = num; class Box<T extends N>` — had to resolve by
@@ -2383,7 +2381,7 @@ class D4rtRunner {
       // type or a script class binds on this round; one naming an extension
       // type still waits for the later round, which is why both calls exist.
       registerTypeAliases();
-      // RC-4: Process declarations in dependency order (matching AstModuleLoader).
+      // Process declarations in dependency order (matching AstModuleLoader).
       // The DeclarationVisitor (pass 1) only creates class/mixin placeholders
       // with empty constructor maps. We must populate class members before
       // evaluating top-level variable initializers that may reference them
@@ -2399,15 +2397,15 @@ class D4rtRunner {
       //     static const _rows = [_CompareRow(...), ...];
       //   }
       //   class _CompareRow { const _CompareRow({required this.x}); }
-      // ). Previously the interpreter processed class bodies sequentially,
-      // evaluating static field initializers inline, so by the time
-      // _ComparisonTable's static initializers ran _CompareRow's
-      // constructors had not been registered yet and the call failed
-      // with "does not have an unnamed constructor that accepts arguments".
+      // ). Processing class bodies sequentially, evaluating static field
+      // initializers inline, would run _ComparisonTable's static
+      // initializers before _CompareRow's constructors are registered, and
+      // the call would fail with "does not have an unnamed constructor that
+      // accepts arguments".
       //
-      // We now defer every class's static-field initializer block until
-      // ALL class/mixin declarations have been visited, then drain the
-      // queue. Members (constructors/methods/fields) are still registered
+      // So every class's static-field initializer block is deferred until
+      // ALL class/mixin declarations have been visited, and the queue is
+      // drained then. Members (constructors/methods/fields) are still registered
       // during the main class-pass, so forward-referenced constructors are
       // available when the deferred initializers finally run.
       _visitor!.deferStaticFieldInits = true;
@@ -2423,7 +2421,7 @@ class D4rtRunner {
       }
       _visitor!.runDeferredStaticInitializers();
 
-      // SCD100: type aliases. After classes, enums and extension types so an
+      // Type aliases. After classes, enums and extension types so an
       // alias can name one, and BEFORE functions and top-level variables so
       // their annotations can name an alias. Run to a FIXPOINT so declaration
       // order does not matter — `typedef A = B;` above `typedef B = int;`
@@ -2514,7 +2512,7 @@ class D4rtRunner {
       }
       Logger.debug("[_executeInEnvironment] Finished Pass 2: Interpretation");
     } catch (e, s) {
-      // SCC27 — the host gets the type the script raised. This clause used to
+      // The host gets the type the script raised. This clause used to
       // name `InternalInterpreterD4rtException` alone, which unwrapped an
       // interpreted `throw` but left a *native* callee's error inside the
       // `RuntimeD4rtException('Native error during …')` wrapper the bridged call
@@ -2538,7 +2536,7 @@ class D4rtRunner {
     // [executeBundle] and the typed [executeBundleAs] / [executeBundleAsAsync]
     // entry points.
     if (functionResult is Future) {
-      // SCC27 — an `async main` reports its failure through this future, never
+      // An `async main` reports its failure through this future, never
       // through the try above, so the boundary has to be applied here as well.
       return functionResult.then(
         _bridgeInterpreterValueToNative,
@@ -2577,7 +2575,7 @@ class D4rtRunner {
       return D4.unwrapAs<Object?>(interpreterValue, visitor: _visitor);
     }
     if (interpreterValue is List) {
-      // SCD98: rebuild ONLY when an element actually changed. `.map(...)
+      // Rebuild ONLY when an element actually changed. `.map(...)
       // .toList()` retypes unconditionally, so a `Uint8List` whose elements
       // were already native came back as `List<Object?>` and the host's
       // `as Uint8List` failed. That was visible today on any typed-data value
@@ -2596,7 +2594,7 @@ class D4rtRunner {
       return changed ? out : interpreterValue;
     }
     if (interpreterValue is Map) {
-      // SCD98: same rule as the list branch — a map whose entries are already
+      // Same rule as the list branch — a map whose entries are already
       // native comes back as ITSELF, so a specialized map keeps its type.
       var changed = false;
       final out = <Object?, Object?>{};

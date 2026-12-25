@@ -16,10 +16,11 @@ import 'package:tom_d4rt_ast/runtime.dart';
 /// omitting `_BytesBuilder` would leave `BytesBuilder(copy: false)` working at
 /// construction and broken on the first `addByte`.
 ///
-/// **Why the entries survived SCE177's prune.** Since SCC49 the structural
-/// pass reaches both names by suffix, so in a plain interpreter the entries
-/// are redundant. They are kept because that pass walks the NEAREST scope frame
-/// first (SCF26), and in a Flutter app the widget bridges sit in the nearer
+/// **Why the entries are kept although the suffix pass reaches them.** The
+/// structural pass reaches both names by suffix, so in a plain interpreter the
+/// entries are redundant. They are kept because that pass walks the NEAREST
+/// scope frame
+/// first, and in a Flutter app the widget bridges sit in the nearer
 /// frame — where `Builder` is also a suffix of `_CopyingBytesBuilder`. Measured
 /// with the entries removed: `BytesBuilder()` resolved to the `Builder` widget.
 /// A precise entry wins before any suffix is tried, so it is what keeps this

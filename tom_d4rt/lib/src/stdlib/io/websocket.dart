@@ -7,15 +7,9 @@ import '../run_action.dart';
 import '../stream_listen.dart';
 import 'network_permission_helper.dart';
 
-/// The WebSocket block of `dart:io` — the last of the three unreachable
-/// re-export groups SCB21's audit found.
-///
-/// Nothing here was bridged before: `WebSocket`, `WebSocketTransformer`,
-/// `WebSocketException`, `WebSocketStatus` and `CompressionOptions` all failed
-/// on first mention with `Undefined variable`. That is why the block could be
-/// scoped last and closed in one go — unlike the server half, which was
-/// half-built (a bridged `HttpServer` handing out unnameable values), there was
-/// no partial state for a script to be stranded in.
+/// The WebSocket block of `dart:io`: `WebSocket`, `WebSocketTransformer`,
+/// `WebSocketException`, `WebSocketStatus` and `CompressionOptions`, reached
+/// through the `dart:_http` re-export.
 ///
 /// **Its own file rather than more of `http.dart`.** The five classes form a
 /// closed protocol surface that no other io bridge refers to, and `http.dart`
@@ -158,8 +152,7 @@ Object? _webSocketData(Object? data) =>
 /// base — so the edges are load-bearing for dispatch and not only for `is`.
 ///
 /// `listen` routes through [bridgedStreamListen] rather than being written out
-/// again, which is what stops this becoming the tenth hand-rolled copy SCC25
-/// collapsed.
+/// again, so this bridge carries no hand-rolled copy of its own.
 ///
 /// There are three ways to obtain one and all three are bridged: `connect` for
 /// a client, `WebSocketTransformer.upgrade` for a server, and
@@ -330,10 +323,10 @@ class WebSocketIo {
 
 /// `WebSocketTransformer` — the server-side handshake.
 ///
-/// The static `upgrade` is the member scripts actually use, and it is what makes
-/// the whole block testable end to end: it takes an `HttpRequest`, which only
-/// became a value a script could hold when SCC62 bridged that type. Before that
-/// the server half of every WebSocket case would have had to be faked.
+/// The static `upgrade` is the member scripts actually use, and it is what
+/// makes the whole block testable end to end: it takes an `HttpRequest`, which
+/// is a bridged value a script can hold, so the server half of a WebSocket case
+/// needs no fake.
 ///
 /// The instance side is bridged too, but thinly. `bind` is the
 /// `StreamTransformer` surface, and its element type (`Stream<HttpRequest>` in,
@@ -391,7 +384,7 @@ class WebSocketTransformerIo {
       // arguments, so the only cast a script can express is the identity one —
       // which is what `StreamTransformer.cast` does for a matching pair, and
       // is enough for the `transform` call the cast exists to type-check.
-      // SCE185: no `cast` here. The copy returned `cast<HttpRequest,
+      // No `cast` here. The copy returned `cast<HttpRequest,
       // WebSocket>()` whatever the script asked for, where `cast()` without
       // type arguments is `cast<dynamic, dynamic>()` — which the inherited
       // `StreamTransformer` adapter returns.
@@ -402,7 +395,7 @@ class WebSocketTransformerIo {
             'WebSocketTransformer.bind requires a Stream argument.',
           );
         }
-        // SCE208: the SDK transformer listens to its source with no
+        // The SDK transformer listens to its source with no
         // `onError`, so a coercion error on a script-reshaped stream would
         // reach nobody and the bound stream would hang. Route it through.
         final transformer = target as WebSocketTransformer;

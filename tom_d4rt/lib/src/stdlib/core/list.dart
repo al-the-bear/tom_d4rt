@@ -161,8 +161,8 @@ class ListCore {
       'addAll': (visitor, target, positionalArgs, namedArgs, _) {
         D4.checkArity(positionalArgs, 'List.addAll', atMost: 1);
         final list = target as List;
-        // Element by element, as before: a fixed-length list (a typed-data
-        // list) raises its UnsupportedError from `add`.
+        // Element by element: a fixed-length list (a typed-data list) raises
+        // its UnsupportedError from `add`.
         for (final value in checkWrittenElements(
           visitor,
           target,
@@ -284,7 +284,7 @@ class ListCore {
         );
       },
       'whereType': (visitor, target, positionalArgs, namedArgs, typeArgs) {
-        // ghissues22: filtered by the call's type argument, as `is` decides.
+        // Filtered by the call's type argument, as `is` decides.
         return visitor.whereTypeFilter(target as List, typeArgs);
       },
       'expand': (visitor, target, positionalArgs, namedArgs, _) {
@@ -299,7 +299,7 @@ class ListCore {
       'reduce': (visitor, target, positionalArgs, namedArgs, _) {
         D4.checkArity(positionalArgs, 'List.reduce', atMost: 1);
         final combine = positionalArgs[0] as Callable;
-        // SCE185: through a `cast<Object?>()` view — see `Iterable.reduce`.
+        // Through a `cast<Object?>()` view — see `Iterable.reduce`.
         return (target as List).cast<Object?>().reduce(
           (value, element) =>
               D4.enterInterpreted(visitor, combine, [value, element], {}),
@@ -358,33 +358,20 @@ class ListCore {
         D4.checkArity(positionalArgs, 'List.firstWhere', atMost: 1);
         final test = positionalArgs[0] as Callable;
         final orElse = namedArgs['orElse'] as Callable?;
-        // SCE109: delegated, like `lastWhere` and `singleWhere` immediately
-        // below. This was a hand-rolled loop whose no-match branch threw
-        // `RuntimeD4rtException('No element found matching the test
-        // condition')` — an invented contract that is not an `Error`, so
-        // `on StateError` did not catch it and the idiomatic recovery path
-        // was dead. The SDK raises `StateError: No element`.
+        // Delegated, like `lastWhere` and `singleWhere` immediately below, so
+        // the SDK owns the no-match behaviour and raises
+        // `StateError: No element`, which `on StateError` catches. A
+        // hand-rolled loop throwing a `RuntimeD4rtException` there would be an
+        // invented contract that is not an `Error`, and the idiomatic recovery
+        // path would be dead.
         //
-        // The comment it replaces read "implémentation manuelle pour éviter
-        // les problèmes de types génériques". Its two neighbours delegate and
-        // have no such problem, which is what made the claim checkable: the
-        // callback is wrapped the same way in all three.
-        // SCE109: `cast<Object?>()` is what makes the delegation legal.
-        // The native `orElse` is typed `() => E`, so handing it a callback
-        // that returns `Object?` fails on any list whose element type is not
-        // `Object?` — `E.values.firstWhere(…, orElse: …)` threw
-        // "type '() => Object?' is not a subtype of type
-        // '(() => InterpretedEnumValue)?'". The cast view's element type IS
-        // `Object?`, so the callback fits and the SDK still owns the no-match
-        // behaviour.
-        //
-        // That defect was present in this adapter before SCE109 and unmeasured,
-        // because nothing passed `orElse` to it on a typed list. The
-        // hand-rolled loop `firstWhere` carried — whose comment said it existed
-        // "pour éviter les problèmes de types génériques" — was avoiding
-        // exactly this, and was right about it; what it got wrong was throwing
-        // an invented `RuntimeD4rtException` instead of the SDK's `StateError`
-        // when there was no match.
+        // `cast<Object?>()` is what makes the delegation legal. The native
+        // `orElse` is typed `() => E`, so handing it a callback that returns
+        // `Object?` fails on any list whose element type is not `Object?` —
+        // `E.values.firstWhere(…, orElse: …)` would throw "type '() => Object?'
+        // is not a subtype of type '(() => InterpretedEnumValue)?'". The cast
+        // view's element type IS `Object?`, so the callback fits and the SDK
+        // still owns the no-match behaviour.
         return (target as List).cast<Object?>().firstWhere(
           (element) =>
               D4.enterInterpreted(visitor, test, [element], {}) as bool,
@@ -397,7 +384,7 @@ class ListCore {
         D4.checkArity(positionalArgs, 'List.lastWhere', atMost: 1);
         final test = positionalArgs[0] as Callable;
         final orElse = namedArgs['orElse'] as Callable?;
-        // SCE109: cast for the same reason as `firstWhere` above.
+        // Cast for the same reason as `firstWhere` above.
         return (target as List).cast<Object?>().lastWhere(
           (element) =>
               D4.enterInterpreted(visitor, test, [element], {}) as bool,
@@ -410,7 +397,7 @@ class ListCore {
         D4.checkArity(positionalArgs, 'List.singleWhere', atMost: 1);
         final test = positionalArgs[0] as Callable;
         final orElse = namedArgs['orElse'] as Callable?;
-        // SCE109: cast for the same reason as `firstWhere` above.
+        // Cast for the same reason as `firstWhere` above.
         return (target as List).cast<Object?>().singleWhere(
           (element) =>
               D4.enterInterpreted(visitor, test, [element], {}) as bool,
@@ -573,7 +560,7 @@ class ListCore {
         return null;
       },
       'shuffle': (visitor, target, positionalArgs, namedArgs, _) {
-        // SCE185: the `Random` was dropped, so `list.shuffle(Random(seed))`
+        // The `Random` was dropped, so `list.shuffle(Random(seed))`
         // was not reproducible — while every typed list honoured it.
         D4.checkArity(positionalArgs, 'List.shuffle', atMost: 1);
         final random = positionalArgs.isNotEmpty ? positionalArgs[0] : null;
@@ -590,7 +577,7 @@ class ListCore {
       },
       'followedBy': (visitor, target, positionalArgs, namedArgs, _) {
         D4.checkArity(positionalArgs, 'List.followedBy', atMost: 1);
-        // SCE185: through a `cast<Object?>()` view — see `Iterable.followedBy`.
+        // Through a `cast<Object?>()` view — see `Iterable.followedBy`.
         return (target as List).cast<Object?>().followedBy(
           positionalArgs[0] as Iterable,
         );
@@ -632,7 +619,7 @@ class ListCore {
         int skipCount = positionalArgs.length > 3
             ? positionalArgs[3] as int? ?? 0
             : 0;
-        // SCE185: copied element by element, as `setAll` already was. A
+        // Copied element by element, as `setAll` already was. A
         // script's list literal is `List<Object?>`, which a natively typed
         // receiver (`List<int>`, `Int8List`) refuses as its `Iterable<E>`
         // argument before copying anything. The source is snapshotted first,

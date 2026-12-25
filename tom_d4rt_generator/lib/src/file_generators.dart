@@ -157,7 +157,7 @@ String generateDartscriptFileContent(
     buffer.writeln("import '$proxyImportPath' as proxy_factories;");
   }
 
-  // RC-2: Import relaxer file for generic constructor + relaxer registration
+  // Import relaxer file for generic constructor + relaxer registration
   if (config.modules.isNotEmpty) {
     final relaxerImportPath = _moduleImportPath(
       config.relaxerOutputPath,
@@ -242,10 +242,10 @@ String generateDartscriptFileContent(
     buffer.writeln('    proxy_factories.registerProxyFactories();');
   }
 
-  // RC-2: Register generic constructors and GEN-079 relaxer factories
+  // Register generic constructors and GEN-079 relaxer factories
   if (config.modules.isNotEmpty) {
     buffer.writeln();
-    buffer.writeln('    // RC-2: Register generic constructor factories');
+    buffer.writeln('    // Register generic constructor factories');
     buffer.writeln('    relaxer_factories.registerGenericConstructors();');
     buffer.writeln('    // GEN-079: Register relaxer wrapper factories');
     buffer.writeln('    relaxer_factories.registerRelaxers();');
@@ -416,8 +416,8 @@ String generateTestRunnerContent(
 
     // GEN-030, as the dartscript registration: a script may import a
     // sub-package the module re-exports, and finds there what that package
-    // itself declares (vsbrunner1: the runner registered the module's own
-    // barrels only, so such a script failed under it).
+    // itself declares; registering the module's own barrels only would make
+    // such a script fail.
     final prefix = '${module.name}_bridges';
     final bridgeClass = '${capitalizedModuleName}Bridge';
     buffer.writeln('  // Register under sub-package barrels for direct imports');

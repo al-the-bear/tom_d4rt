@@ -97,7 +97,7 @@ class IsolateIsolate {
       'spawnUri': (visitor, positionalArgs, namedArgs, _) {
         D4.checkArity(positionalArgs, 'Isolate.spawnUri', atMost: 3);
         final uri = positionalArgs[0] as Uri;
-        // SCD70: coerce, not cast — see `Socket.add` in io/socket.dart.
+        // Coerce, not cast — see `Socket.add` in io/socket.dart.
         final args = D4.coerceList<String>(positionalArgs[1], 'args');
         final message = positionalArgs[2];
         final paused = namedArgs.get<bool?>('paused') ?? false;

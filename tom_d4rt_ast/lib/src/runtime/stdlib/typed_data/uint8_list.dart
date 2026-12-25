@@ -82,7 +82,7 @@ class Uint8ListTypedData {
           final index = positionalArgs[0] as int;
           final value = positionalArgs[1] as int;
           target[index] = value;
-          // SCE185: void, like the SDK operator. The interpreter never reads
+          // Void, like the SDK operator. The interpreter never reads
           // this — an index assignment evaluates to the assigned value itself.
           return null;
         }
@@ -98,17 +98,16 @@ class Uint8ListTypedData {
       // does not compile as real Dart, so the error surfaces only when the
       // script leaves here.
       //
-      // KEPT, and that is a decision rather than an inheritance (sce65). The
-      // gap audit accepts it, all eleven variants are pinned present by
-      // `F-SCC60-3-*`, and nothing in this workspace calls it — so removing it
-      // would be a breaking interpreter change bought for no reader. The
-      // precedent for deletion is scd24's four `InternetAddressType` members
-      // and it does not apply: those were wired to unrelated `Object` members
-      // and returned wrong answers, while this returns what its name says.
-      // `FileSystemEvent`'s four `is*` getters are the same accepted
-      // category, and were already commented this way — which is the whole
-      // defect sce65 names: the acceptance existed, in a document, and not
-      // where a reader meets the member.
+      // KEPT, and that is a decision rather than an inheritance. The gap audit
+      // accepts it, all eleven variants are pinned present by
+      // `test/stdlib/typed_data/typed_list_inherited_members_test.dart`, and
+      // nothing in this workspace calls it — so removing it would be a breaking
+      // interpreter change bought for no reader. Deleting a non-SDK member is
+      // right when it is wired to an unrelated `Object` member and returns a
+      // wrong answer, as on `InternetAddressType`; this returns what its name
+      // says. `FileSystemEvent`'s four `is*` getters are the same accepted
+      // category and are commented the same way, so the acceptance stands where
+      // a reader meets the member.
       // See `tom_d4rt/doc/stdlib_sdk_gap_audit.md`.
       'asUint8ListView': (visitor, target, positionalArgs, namedArgs, _) {
         D4.checkArity(positionalArgs, 'Uint8List.asUint8ListView', atMost: 2);
@@ -123,7 +122,7 @@ class Uint8ListTypedData {
           length,
         );
       },
-      // SCD27: `buffer` was registered here as well as in `getters`, so
+      // `buffer` was registered here as well as in `getters`, so
       // `l.buffer()` resolved. In the SDK it is a getter inherited from
       // `TypedData` and that call does not compile as Dart — the widening
       // shape,
@@ -186,13 +185,10 @@ class Uint8ListTypedData {
       // which the generic `List` bridge cannot do. The supertype walk does
       // reach `List`, so pruning this spread looks safe and is not.
       //
-      // SCD28: Uint8List used to hand-roll all of this, which is how it ended
-      // up the one variant whose behaviour differed — twice, in opposite
-      // directions (SCB3 gave it `sort`/`shuffle`/`asUnmodifiableView` the
-      // others lacked; SCC9 gave it a `_TypeError` where the others raised a
-      // catchable `UnsupportedError`). It is the variant most likely to be
-      // probed and the one least representative of the family, so every
-      // spot-check of "typed lists" was a spot-check of the special case.
+      // Uint8List shares the helper with the other variants, so its behaviour
+      // cannot differ from theirs. It is the variant most likely to be probed,
+      // so a special case here would make every spot-check of "typed lists" a
+      // spot-check of the special case.
       ...inheritedListMethods<int>(
         (t) => t as Uint8List,
         className: 'Uint8List',

@@ -1,6 +1,6 @@
 // D4rt Bridge - Generated file, do not edit
 // Dartscript registration for dart_overview
-// Generated: 2026-11-18T19:05:26.683764 by tom_d4rt_generator 1.67.0
+// Generated: 2026-12-25T01:06:02.838035 by tom_d4rt_generator 1.83.2
 
 /// D4rt Bridge Registration for dart_overview
 library;
@@ -24,7 +24,7 @@ class DartOverviewBridges {
       all_bridges.AllBridge.registerBridges(d4rt, barrel, onlyOwnPackage: true);
     }
 
-    // RC-2: Register generic constructor factories
+    // Register generic constructor factories
     relaxer_factories.registerGenericConstructors();
     // GEN-079: Register relaxer wrapper factories
     relaxer_factories.registerRelaxers();

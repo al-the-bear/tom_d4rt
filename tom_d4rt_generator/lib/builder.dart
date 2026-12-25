@@ -93,7 +93,7 @@ class D4rtBridgeBuilder implements Builder {
       final libraryPath =
           config!.libraryPath ?? _getDefaultLibraryPath(projectRoot);
 
-      // ghissues88: strictNamedArgs only where the interpreter has the helper.
+      // StrictNamedArgs only where the interpreter has the helper.
       final gatedConfig = gateStrictNamedArgs(
         config!,
         projectRoot,
@@ -137,7 +137,7 @@ class D4rtBridgeBuilder implements Builder {
       }
       log.info('  Generated ${config!.modules.length} delegating barrel files');
 
-      // RC-2 / GEN-079: Generate the relaxer file. The dartscript.b.dart
+      // GEN-079: Generate the relaxer file. The dartscript.b.dart
       // template unconditionally imports `relaxers.b.dart` and calls
       // registerGenericConstructors() / registerRelaxers() whenever the config
       // has modules, so the build_runner path must emit it too (the standalone

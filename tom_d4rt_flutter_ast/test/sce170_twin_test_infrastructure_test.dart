@@ -92,6 +92,7 @@ const List<(String, String, String)> twinParameters = [
 
 /// Shared files whose code must be identical modulo [twinParameters].
 const Set<String> derivable = {
+  'companion_app_env.sh',
   'companion_app_resolution.dart',
   'framework_error_isolation_test.dart',
   'idle_timeout.ps1',

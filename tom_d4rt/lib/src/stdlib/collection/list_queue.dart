@@ -101,12 +101,12 @@ class ListQueueCollection {
         if (target is ListQueue &&
             positionalArgs.isEmpty &&
             namedArgs.isEmpty) {
-          // SCD30: the empty-queue guard that used to sit here threw a
+          // No empty-queue guard here: a hand-written one would throw a
           // RuntimeD4rtException with prose of its own invention, so the
-          // idiomatic `try { q.removeFirst(); } on StateError { … }` did not
-          // catch and the script's recovery path never ran. The native call
-          // raises the SDK's own `StateError: Bad state: No element` unaided,
-          // so the guard needed removing rather than correcting.
+          // idiomatic `try { q.removeFirst(); } on StateError { … }` would not
+          // catch and the script's recovery path would never run. The native
+          // call raises the SDK's own `StateError: Bad state: No element`
+          // unaided.
           return target.removeFirst();
         }
         throw RuntimeD4rtException(
@@ -117,12 +117,12 @@ class ListQueueCollection {
         if (target is ListQueue &&
             positionalArgs.isEmpty &&
             namedArgs.isEmpty) {
-          // SCD30: the empty-queue guard that used to sit here threw a
+          // No empty-queue guard here: a hand-written one would throw a
           // RuntimeD4rtException with prose of its own invention, so the
-          // idiomatic `try { q.removeLast(); } on StateError { … }` did not
-          // catch and the script's recovery path never ran. The native call
-          // raises the SDK's own `StateError: Bad state: No element` unaided,
-          // so the guard needed removing rather than correcting.
+          // idiomatic `try { q.removeLast(); } on StateError { … }` would not
+          // catch and the script's recovery path would never run. The native
+          // call raises the SDK's own `StateError: Bad state: No element`
+          // unaided.
           return target.removeLast();
         }
         throw RuntimeD4rtException(

@@ -126,6 +126,7 @@ nothing to link to. Every other row's link resolves, and a test enforces that
 | Bug-14 | [Records with named fields or >9 positional fields return InterpretedRecord](#bug-14-records-with-named-fields-or-9-positional-fields) — `limitations_and_bugs_test: Bug-14` (2) | High | 🚫 Won't Fix |
 
 **Status Legend:**
+
 - ⬜ TODO - Not yet fixed
 - ✅ Fixed - Confirmed working
 - ⚠️ Limited - Works with limitations (see description)
@@ -162,6 +163,7 @@ void main() {
 #### Solution
 
 Fixed in 2026-02-05:
+
 1. Added `visitExtensionTypeDeclaration` method to `InterpreterVisitor`
 2. Created `InterpretedExtensionType` class in `runtime_types.dart`
 3. Created `InterpretedExtensionTypeInstance` class for instance wrapping
@@ -202,6 +204,7 @@ void main() {
 #### Solution
 
 Fixed in 2026-02-06:
+
 1. Modified `toBridgedClass()` in `environment.dart` to search enclosing environments recursively
 2. Added missing `DateTime` static getters (`saturday`, `sunday`, `monday`-`friday`, `january`-`december`, `daysPerWeek`, `monthsPerYear`)
 3. Extension lookup for bridged types now works correctly via `findExtensionMember()`
@@ -316,10 +319,8 @@ bridged (compiled) class.
 
 #### Reference
 
-Full root-cause analysis, two reproductions (particle field, Conway's Life),
-the 2026-06-13 correction, and the governor fix:
-`tom_d4rt_flutter` docs and the quest analysis
-`_ai/quests/d4rt/particle_field_freeze_analysis.md`.
+The root cause, two reproductions (particle field, Conway's Life) and the
+governor fix are described in the `tom_d4rt_flutter` docs.
 
 ---
 
@@ -349,6 +350,7 @@ void main() {
 #### Solution
 
 Fixed in 2026-02-05:
+
 1. Created `_SyncGeneratorIterable` class that returns `_LazySyncGeneratorIterator`
 2. `_LazySyncGeneratorIterator` uses native Dart `sync*` to produce values lazily
 3. Added `SyncGeneratorYieldSuspension` exception to pause execution at yield points
@@ -433,6 +435,7 @@ void main() {
 #### Solution
 
 Fixed in 2026-02-06:
+
 1. Rewrote `visitSwitchStatement` to track label-to-case-index mapping
 2. Added `ContinueSwitchLabel` exception class in `exceptions.dart`
 3. When `continue <label>` is caught inside switch, restart execution from the labeled case
@@ -475,6 +478,7 @@ void main() {
 #### Solution
 
 Fixed in 2026-02-06:
+
 1. Modified `InterpretedInstance.get()` in `runtime_types.dart` to check for `noSuchMethod` before throwing
 2. Updated `visitPrefixedIdentifier` to pass the visitor to `get()` so `noSuchMethod` can be called
 3. When a property is not found, creates an `Invocation.getter(#propertyName)` and calls `noSuchMethod`
@@ -509,6 +513,7 @@ var result = switch (day) {
 #### Solution
 
 Fixed in 2026-02-05:
+
 1. Added `LogicalOrPattern` handling to `_matchAndBind` method in `interpreter_visitor.dart`
 2. When matching, tries left pattern first; if it fails, tries right pattern
 3. Collects bindings from whichever pattern matches
@@ -541,6 +546,7 @@ void main() async {
 #### Solution
 
 Fixed in 2026-02-06:
+
 1. Modified `visitStringInterpolation()` to propagate `AsyncSuspensionRequest` upward when encountered
 2. Added handling for `ReturnStatement` with nested await in `_determineNextNodeAfterAwait()`
 3. On resumption, enables `isInvocationResumptionMode` and re-evaluates the return expression so the await returns the resolved value
@@ -2003,6 +2009,7 @@ This is actually **correct Dart behavior**. In Dart, integer and double division
 #### Solution Strategy
 
 Review whether the test expectation is correct. Dart's behavior:
+
 - `1 / 0` → `Infinity`
 - `1 ~/ 0` → throws `IntegerDivisionByZeroException`
 
@@ -2309,7 +2316,7 @@ void main() {
 
 #### Where is the Problem?
 
-- **Location:** `interpreter_visitor.dart` - `visitMethodInvocation` 
+- **Location:** `interpreter_visitor.dart` - `visitMethodInvocation`
 - **Root Cause:** Same as Bug-82 - null-aware variant also fails
 
 #### Affected Tests
@@ -2968,13 +2975,13 @@ Check the number of parameters the user's callback function accepts. If it accep
 ### Lim-11: Native Callable runtimeType and Typed is
 
 **Status:** ⚠️ Limited
-**Recorded:** 2026-09-22 (SCE121)
+**Recorded:** 2026-09-22
 **Complexity:** High
 
 #### What works
 
 `x is Function` answers correctly for every callable a script can hold, since
-SCE121 — a bridged instance-method tear-off (`'abc'.substring`), a bridged
+A bridged instance-method tear-off (`'abc'.substring`), a bridged
 static (`int.parse`), a constructor tear-off (`Object.new`), a bridged
 top-level (`json.decode`), an interpreted function and a closure. So the guard
 a script actually writes works:
@@ -3025,7 +3032,7 @@ Do not switch on `runtimeType.toString()` for a callable.
 ### Lim-12: Instantiated Generic Function References and Native Code
 
 **Status:** ⚠️ Limited
-**Recorded:** 2026-11-14 (ghissues48, GitHub #15)
+**Recorded:** 2026-11-14 (GitHub #15)
 **Complexity:** Fundamental
 
 #### What works
@@ -3068,7 +3075,7 @@ reference.
 ### Lim-13: Extension Type Parameters Without Static Types
 
 **Status:** ⚠️ Limited
-**Recorded:** 2026-11-14 (ghissues49, GitHub #18); collections a script creates: 2026-11-17 (ghissues67); resolved bundles: 2026-11-17 (ghissues70), their operators, index operators and setters: 2026-11-18 (ghissues75); the binding's source for adapters: 2026-12-07 (ghissues93)
+**Recorded:** 2026-11-14 (GitHub #18); collections a script creates: 2026-11-17; resolved bundles: 2026-11-17, their operators, index operators and setters: 2026-11-18; the binding's source for adapters: 2026-12-07
 **Complexity:** Fundamental
 
 Dart infers an extension's own type parameters (`K`, `V` of
@@ -3113,7 +3120,7 @@ binding above read them: `<String>[] is List<int>` is false,
   check does: `(<String>[] as dynamic).add(1)` throws Dart's `TypeError`. This
   covers `add`, `insert`, `[]=`, `addAll`, `putIfAbsent`, `update` and the
   rest of the List, Set and Map writing members, and `l[i] = v` / `m[k] = v`
-  in the script (ghissues73). It differs from Dart in three ways:
+  in the script. It differs from Dart in three ways:
   - an `int` written into a `double` collection is widened, because the
     interpreter cannot tell `d.add(1)` (Dart: `1.0`) from
     `(d as dynamic).add(1)` (Dart: `TypeError`);
@@ -3156,7 +3163,7 @@ A bridged extension adapter binds the type parameters with
 `visitor.bindExtensionTypeParameters(names, onType, target)`, which answers
 `dynamic` both for a written `Map<dynamic, dynamic>` and for the fallback
 (step 3 above). `visitor.bindExtensionTypeParametersWithSource` returns the
-same types with the source of each (ghissues93): an `ExtensionTypeBinding`
+same types with the source of each: an `ExtensionTypeBinding`
 whose `sources` name `explicit` (an override), `staticFact` (a resolved
 bundle), `writtenType` (step 1), `runtimeTypeArguments` (step 2) or
 `fallback` (step 3), and whose `isExact` is false when any is `fallback`.
@@ -3220,7 +3227,7 @@ embedding members say
 `Bridged class 'ByteBuffer' has no instance method named 'asFloat32x4List'`
 (or, for a static, a getter or a setter, `has no constructor or static method
 named`, `Undefined property or method` or `Cannot assign to property`) rather
-than `Undefined variable:` — but SCC91 gave that path its own reason map, so
+than `Undefined variable:` — but that path has its own reason map, so
 every one of those messages continues with the same explanation and the same
 pointer back here. Neither case requires you to arrive by searching any more.
 
@@ -3230,7 +3237,7 @@ missing member fails one layer deeper where the only things in scope are a
 class and a member. Merging them would mean one of the two lying about what its
 key means — and it would attach a reason to every miss on a class that has any
 declined member, so a typo would read as a decision. `asFlaot32x4List` gets the
-bare message, and F-SCB29-3 pins that.
+bare message, and `test/stdlib/intentionally_unbridged_test.dart` pins that.
 
 The three tables below are ordered by *why*, not by library: a name that cannot
 be honoured is a permanent decision, a name that is not a class has nothing to
@@ -3252,7 +3259,7 @@ construction. The same holds for the runners layered on top
 | `WeakReference` | `WeakReference` | `dart:core` | Weakness is a property of the *native* heap. An interpreted value is reachable from interpreter structures the script cannot see, so a `WeakReference` to it would never clear; the API would be technically present and semantically a lie. |
 | `Finalizer` | `Finalizer` | `dart:core` | Same root cause as `WeakReference`, plus it hands the script a GC-timed callback — a non-deterministic re-entry point into sandboxed code. Sandbox-hostile by design. |
 | `HttpOverrides` | `HttpOverrides` | `dart:io` | A global hook for swapping the `HttpClient` implementation. `HttpOverrides.global = …` takes effect **process-wide and outlives the script that set it**, so one sandboxed script would silently redirect every subsequent HTTP call made by the host application and by every other script. That is the uncontrolled host access the permission system exists to prevent, and unlike a filesystem or network grant there is no granularity that makes it safe — the capability *is* the escape. The zone-scoped `runZoned` / `runWithHttpOverrides` forms are narrower but require the script to supply an `HttpOverrides` subclass whose `createHttpClient` returns a native `HttpClient`, which interpreted code cannot produce. |
-| `SocketControlMessage` | `SocketMessage`, `SocketControlMessage`, `ResourceHandle`, `readMessage`, `sendMessage` | `dart:io` | File-descriptor passing over a Unix domain socket, reached through `RawSocket.readMessage` / `sendMessage` — which are therefore absent too, as missing *members* on a bridged class (pinned by F-SCC74-1). A `SocketControlMessage` exists to carry `ResourceHandle`s: raw operating-system file descriptors. A script that received one would hold a working handle to a file or socket that `FilesystemPermission` and `NetworkPermission` never granted, and neither permission could see it happen — a grant is checked when a path or a host is *named*, and a descriptor names neither. The capability is the escape, exactly as with `HttpOverrides`, so no granularity makes it safe. The rest of `RawSocket` is bridged; only the message pair is out. |
+| `SocketControlMessage` | `SocketMessage`, `SocketControlMessage`, `ResourceHandle`, `readMessage`, `sendMessage` | `dart:io` | File-descriptor passing over a Unix domain socket, reached through `RawSocket.readMessage` / `sendMessage` — which are therefore absent too, as missing *members* on a bridged class (pinned by `test/stdlib/intentionally_unbridged_test.dart`). A `SocketControlMessage` exists to carry `ResourceHandle`s: raw operating-system file descriptors. A script that received one would hold a working handle to a file or socket that `FilesystemPermission` and `NetworkPermission` never granted, and neither permission could see it happen — a grant is checked when a path or a host is *named*, and a descriptor names neither. The capability is the escape, exactly as with `HttpOverrides`, so no granularity makes it safe. The rest of `RawSocket` is bridged; only the message pair is out. |
 | `Isolate` (its Dart 3.13 embedding members) | `create`, `pinToCurrentThread`, `isPinnedToCurrentThread`, `runSync`, `runEventLoopSync`, `handleEvent`, `onEvent`, `shutdownSync` | `dart:isolate` | Dart 3.13 added an API for embedding isolates by hand: create one in the current group, pin it to an OS thread, run its event loop synchronously on the calling thread, register an event callback that runs on an arbitrary thread, execute a function inside it. Every one of these blocks or pins OS threads or drives an event loop the interpreter does not own, and `runSync` and `onEvent` accept only deeply immutable callbacks, which an interpreted closure never is. Exposed to a script they could deadlock the host or shut down an isolate it depends on, and no permission granularity makes that safe. The rest of `Isolate` is bridged (behind `IsolatePermission`); only these eight are out (pinned by F-DART313B1-3). |
 
 ### Not a class, so there is nothing to bridge

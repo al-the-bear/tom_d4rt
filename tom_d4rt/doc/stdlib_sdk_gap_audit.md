@@ -127,8 +127,8 @@ Class-level coverage is audited by hand; **member-level** and
   a reason, most of them publish-blocked rather than unportable.
 
   A direct oracle on `tom_d4rt_exec` — an audit run against the twin's own
-  registry rather than ported tests — remains the stronger measurement, and is
-  delayed by DGUC6: that package resolves `tom_d4rt_ast` from pub.dev, so such
+  registry rather than ported tests — remains the stronger measurement, and waits
+  on one thing: that package resolves `tom_d4rt_ast` from pub.dev, so such
   a suite certifies the published interpreter rather than the working tree. The
   corpus figure above carries the same caveat and is the reason the oracle is
   not urgent: the coverage it would add is over a surface that is already 86%
@@ -143,7 +143,7 @@ Class-level coverage is audited by hand; **member-level** and
   `tom_d4rt_ast/tool/stdlib_member_audit.dart` walks that registry directly
   rather than inferring from this one, and
   `tom_d4rt_ast/test/scd51_member_coverage_test.dart` pins the result the same
-  four ways SCC13 pins this tree's. It decides reachability by walking the
+  four ways `test/stdlib/member_coverage_baseline_test.dart` pins this tree's. It decides reachability by walking the
   registered supertype chain — what `lookupOnBridgedSupertypes` does at run
   time — because the twin cannot execute source to probe.
 
@@ -271,18 +271,18 @@ missing member on every class with a teardown would have been recorded as
 present.
 
 That was an interpreter defect rather than a probe-writing rule — the same
-program written by hand was equally wrong, and equally silent. **SCD40 fixed
-it**, at the async state machine's terminal exits: the held error survives to
-the end of the function instead of being dropped when the `try` is the last
-thing in it. The preconditions turned out to be broader than first recorded —
-neither `await` in the finally nor `return`-in-try was required, only an
-uncaught error in a try with a non-empty finally and nothing after it. Eleven
+program written by hand was equally wrong, and equally silent. **The
+interpreter now keeps the error** at the async state machine's terminal exits:
+the held error survives to the end of the function instead of being dropped
+when the `try` is the last thing in it. The defect needed neither `await` in
+the finally nor `return`-in-try, only an uncaught error in a try with a
+non-empty finally and nothing after it. Eleven
 cases in `test/scc12_await_in_finally_test.dart` pin the family.
 
 **The shape here stays as written anyway**, for two reasons that outlive the
 fix. The audit is the instrument that has to be trusted precisely when the
 interpreter is wrong, so it should not depend on interpreter behaviour it can
-avoid depending on; and the twins resolve the interpreter from pub.dev (DGUC6),
+avoid depending on; and the twins resolve the interpreter from pub.dev,
 so a probe written to the fixed semantics would mis-measure against an older
 release. `_recipeSource` is the single place that decides it.
 
@@ -310,11 +310,10 @@ a plausible-looking wrong number:
    adapter *works*. Only executing the member through the interpreter
    settles either question.
 3. **A column that is reported but not verified will be read as verified.**
-   Operators and universal `Object` members used to be split out of the
-   candidate list *before* phase 2 and excluded from `gapCount`, so those two
-   columns carried raw map-diff output that nothing had checked and no
-   published number could ever move. They are now verified and counted like
-   the rest. See [the unverified-column note](#the-unverified-column-hazard).
+   Operators and universal `Object` members are verified in phase 2 and
+   counted in `gapCount` like the rest. Split out of the candidate list
+   *before* phase 2, those two columns would carry raw map-diff output that
+   nothing had checked and no published number could ever move. See [the unverified-column note](#the-unverified-column-hazard).
 
 Members with no usable instance recipe are reported in an explicit
 **UNVERIFIED** bucket rather than being silently counted either way, and that
@@ -342,10 +341,9 @@ dart run tool/stdlib_member_diff.dart --baseline
 runs the tool's own `auditHierarchy` / `verifyAllEdges`, and has the same
 four-way split by remedy as the member one.
 
-Until SCD47 it did not exist, and the asymmetry was the wrong way round: a
-missing edge is the more expensive defect of the two. The member baseline does
-catch a deleted edge — the members it stops carrying surface as F-SCC13-1
-regressions — but reports one deleted line as N unrelated member failures, so
+It exists because a missing edge is the more expensive defect of the two. The
+member baseline does catch a deleted edge — the members it stops carrying
+surface as regressions in `member_coverage_baseline_test.dart` — but reports one deleted line as N unrelated member failures, so
 the reader gets ten stream combinators and has to infer the cause. Measured:
 deleting `HttpClientResponse -> Stream` now fails `F-SCD47-2` naming that edge.
 
@@ -360,11 +358,11 @@ reason.
 state* tables and compares every row against a live run of both audits — the
 tool's own collectors, not a reimplementation. That guard exists because the
 baseline above pins the MEASUREMENT and says nothing about what this file
-claims the measurement was: SCC57 wrote "zero candidates, zero confirmed,
-across 183 classes", SCC63 then bridged the `dart:io` WebSocket surface without
-declaring `WebSocketTransformer -> StreamTransformer`, and the sentence stayed
-here, wrong, for every commit in between. It was found by re-running the tool
-by hand, which is exactly the thing that does not happen on a schedule.
+claims the measurement was. Bridging the `dart:io` WebSocket surface without
+declaring `WebSocketTransformer -> StreamTransformer` adds one confirmed missing
+edge, and a sentence here saying "zero candidates, zero confirmed" stays wrong
+until someone re-runs the tool by hand — which is exactly the thing that does
+not happen on a schedule.
 
 **A tool that has to be remembered measures the past, not the present.** The
 gaps this audit found had accumulated for months for exactly one reason: nothing
@@ -392,7 +390,7 @@ is decorative. The split makes the reflex safe, because only one of the five is
 ever answered by regenerating:
 
 | Test | Finding | Remedy |
-|------|---------|--------|
+| --- | --- | --- |
 | `F-SCC13-0` | the audit measured almost nothing | fix the environment; trust no other result |
 | `F-SCC13-1` | a member that was reachable is not any more | fix the bridge |
 | `F-SCC13-2` | a recipe stopped producing an instance, or a bridged class vanished | fix the recipe, or record a platform reason |
@@ -448,7 +446,7 @@ guess about a guard, so each row was produced by breaking the thing named. The
 Fires column is what was observed, not what was expected:
 
 | Injected fault | Fires |
-|----------------|-------|
+| --- | --- |
 | every probe unable to answer (1 µs timeout) | 0, 2, 3, `F-SCC74-2` |
 | `DateTime.year` adapter deleted | 1 |
 | `DateTime` instance recipe broken | 2 |
@@ -490,12 +488,12 @@ Dart 3.13 added thirteen: `int.oneBitCount`, `int.trailingZeroBitCount`,
 equivalents every supported SDK has, and the eight `Isolate` embedding members
 are declined (limitations doc).
 
-Measured 2026-09-21; the class count re-measured 2026-11-18, when ghissues71
-bridged `dart:collection`'s `MapView` and ghissues77 its `ListBase`, `SetBase`,
-`MapBase` and `UnmodifiableMapBase` (their typedef aliases are not counted).
+Measured 2026-09-21; the class count re-measured 2026-11-18, with
+`dart:collection`'s `MapView`, `ListBase`, `SetBase`, `MapBase` and
+`UnmodifiableMapBase` bridged (their typedef aliases are not counted).
 
 | Metric | Count |
-|--------|-------|
+| --- | --- |
 | Bridged classes examined | 213 |
 | Raw candidates from the map diff | 680 |
 | … reachable anyway via instance fallback | 651 |
@@ -505,13 +503,12 @@ bridged `dart:collection`'s `MapView` and ghissues77 its `ListBase`, `SetBase`,
 | … of those, unreachable **by decision** | 5 in 2 classes |
 | **CONFIRMED unreachable** (i.e. defects) | **0** |
 
-**Everything the audit can measure is now either reachable or declared.** SCE82
-closed the 51 SCD44 exposed: 45 `HttpHeaders` constants, four `RawSocketOption`
-level/interface values, `ConnectionTask.fromSocket` and
-`Platform.lineTerminator`. The `HttpHeaders` block was the bulk of it and the
-half-bridged state was the worst one — seventeen constants resolved and
-forty-five did not, so the ones that worked taught a script author to expect the
-rest. What remains is the five `ByteBuffer` and `RawSocket` members that are
+**Everything the audit can measure is either reachable or declared.** That
+includes all of `HttpHeaders`' header-name constants, the four
+`RawSocketOption` level/interface values, `ConnectionTask.fromSocket` and
+`Platform.lineTerminator`. The `HttpHeaders` block matters most: a half-bridged
+block, some constants resolving and the rest not, teaches a script author to
+expect the rest. What remains is the five `ByteBuffer` and `RawSocket` members that are
 unreachable BY DECISION, each with its reason in `kUnbridgedMemberReasons`.
 
 **The confirmed count went 3 → 231 → 13 → 0 → 51 → 0, and only the moves at
@@ -524,8 +521,8 @@ to inherit through. Between those two figures nothing about the interpreter's
 *behaviour* changed twice — what changed was first what the audit could see,
 then what the registry could walk.
 
-The last move, 13 → 0, is the one that was ordinary engineering: SCC74 bridged
-eight of the thirteen and reclassified the other five as decisions rather than
+The last move, 13 → 0, is the one that was ordinary engineering: eight of the
+thirteen were bridged and the other five reclassified as decisions rather than
 defects. Those five had always been decisions — three `ByteBuffer` SIMD views
 already had a limitations-table row and a pinning test — but the tool had no
 way to say so, so a settled boundary and an open backlog shared one number. The
@@ -533,8 +530,8 @@ way to say so, so a settled boundary and an open backlog shared one number. The
 
 **A caution about the 51.** The confirmed count rose from 0 because the
 instrument's reach grew, not because the interpreter regressed — which is the
-movement this table's notes keep insisting on. SCD44 changed nothing in `lib/`
-at all, so no member's reachability can have moved; what moved is what the
+movement this table's notes keep insisting on. The change behind it touched
+nothing in `lib/`, so no member's reachability can have moved; what moved is what the
 audit can see.
 
 Two things grew it. Retiring the `HttpClientRequest` / `HttpHeaders` excuses
@@ -547,8 +544,7 @@ fixing it surfaced six more on `Platform`, `RawSocketOption` and
 `ConnectionTask`.
 
 The instrument's reach is still the other half of the claim — but it is now one
-class rather than four. SCD45 retired the last bridge-defect entry, leaving only
-the `Stdin` exemption: 36 members that cannot be probed because probing them
+class rather than four. The one exemption left is `Stdin`: 36 members that cannot be probed because probing them
 would destroy the process, which is a deliberate refusal rather than an
 unexplored limitation.
 
@@ -562,33 +558,30 @@ defect: `Stdin` (36) — see
 UNVERIFIED here means "cannot be measured, here is why", not "nobody got to
 it".
 
-**`HttpClientResponse` used to be here too.** Its stated reason was that
-obtaining an instance needs a completed HTTP round trip, which "does not finish
-inside the interpreter — the probe hangs rather than answering". It does finish:
-measured under a wall clock, a loopback request returns
+**`HttpClientResponse` is measured, not exempted.** Obtaining an instance
+needs a completed HTTP round trip, and that round trip finishes inside the
+interpreter: measured under a wall clock, a loopback request returns
 `[200, OK, _HttpClientResponse, …]` in well under a second, and all 35 of its
-candidates are reachable through the `Stream` supertype it implements. The
-reason had been wrong for a release, which is the argument for re-running a
-stated reason rather than inheriting it — the entry described a symptom nobody
-had retested.
+candidates are reachable through the `Stream` supertype it implements. A stated
+reason is re-run rather than inherited: "the probe hangs rather than answering"
+describes a symptom, and a symptom has to be retested.
 
-**`HttpClientRequest` and `HttpHeaders` used to be here and are not any more.**
-Their stated reason was that the value `HttpClient.getUrl` yields arrives
-bridged as its supertype `IOSink`, so a recipe would measure the wrong bridge.
-It does not: selection resolves `_HttpClientRequest` to `HttpClientRequest` by
+**`HttpClientRequest` and `HttpHeaders` have recipes and are measured.** The
+value `HttpClient.getUrl` yields does not arrive bridged as its supertype
+`IOSink`, which would make a recipe measure the wrong bridge: selection resolves `_HttpClientRequest` to `HttpClientRequest` by
 the `_Foo -> Foo` name canonicalization in `Environment`, which runs BEFORE any
 ancestor or `isAssignable` scan, so a registered ancestor never gets the chance
-to claim it. Both now have recipes and are measured. A stated reason that has
-outlived its cause is worse than none — it documents a limitation that no longer
-exists — so the entries are deleted rather than annotated.
+to claim it. A stated reason that has outlived its cause is worse than none —
+it documents a limitation that does not exist — so such an entry is deleted
+rather than annotated.
 
 Of the 13, **zero** are operators and **one** is a universal `Object` member
 (`noSuchMethod`) — a statement this audit could not make before those two
 columns were verified rather than merely printed.
 
 **Those two columns are now measured to completion, not sampled.**
-`unverifiedUniversal` is **0**, and `unverifiedOperators` is **0** — the last
-entry was `HttpHeaders []`, which SCD44's recipe retired. So "zero
+`unverifiedUniversal` is **0**, and `unverifiedOperators` is **0** —
+`HttpHeaders []` is measured through the `HttpHeaders` recipe. So "zero
 confirmed operators" describes the whole operator surface, not the part of it
 that happened to have an instance to probe. That distinction is the entire
 reason the unverified columns exist: the same sentence, printed while nineteen
@@ -680,17 +673,16 @@ unattributed observation.
 | `ByteBuffer` | 3 | 3 | 0 | The three SIMD views (`asFloat32x4List`, `asInt32x4List`, `asFloat64x2List`). This row **understates the finding** — see [Notes on the SIMD block](#notes-on-the-simd-block); it is nine names, not three. | **Boundary** — [limitations doc](d4rt_limitations.md#intentionally-unbridged-sdk-classes) + `F-SCB29-1..4` |
 | `RawSocket` | 2 | 2 | 0 | `readMessage`, `sendMessage` — file-descriptor passing over Unix domain sockets. A script holding a `ResourceHandle` has a working handle to a file or socket that no permission ever granted, and neither `FilesystemPermission` nor `NetworkPermission` can see it happen: a grant is checked when a path or host is *named*, and a descriptor names neither. | **Boundary** — [limitations doc](d4rt_limitations.md#intentionally-unbridged-sdk-classes) + `F-SCC74-1`; the refusal is carried in the diagnostic itself |
 
-**SCE82 removed four rows**, and that is what the table is for: a row whose
-cause has been fixed documents a limitation that no longer exists, which
-misleads as much as omitting a present one. `HttpHeaders` (45),
-`RawSocketOption` (4), `ConnectionTask` (1) and `Platform` (1) were all
-`Tracked — sce82`; each member was verified from a script before its row came
-out, since leaving the candidate set only means the member is in the adapter
+**A row comes out when its cause is fixed**, and that is what the table is
+for: a row whose cause has been fixed documents a limitation that does not
+exist, which misleads as much as omitting a present one. `HttpHeaders`,
+`RawSocketOption`, `ConnectionTask` and `Platform` have no row for that reason;
+each member was verified from a script before its row came out, since leaving the candidate set only means the member is in the adapter
 map rather than that it works.
 
 Two rows and 5 members, and the shape of the table changed completely in
 September 2026. The seven rows it carried before were the classes' own residue
-after SCC57's supertype edges stripped 218 inherited members off the total.
+after the supertype edges stripped 218 inherited members off the total.
 **Five of those seven are now closed** — `HttpClient`'s callback setters,
 `LinkedListEntry`'s two mutators, `Object.noSuchMethod`, `Stdout`'s
 `lineTerminator` and `nonBlocking`, and `StringConversionSink.asUtf8Sink` all
@@ -792,7 +784,7 @@ An interpreted list literal is a `List<Object?>`, so that cast threw `_TypeError
 *before* the native call — pre-empting the `UnsupportedError` the fixed-length
 list was about to raise. All 28 such cast sites now go through
 `coerceElements<E>`, and `F-SCB3-18` covers the whole matrix rather than one
-cell. The general lesson is the same one that produced SCB3 in the first place:
+cell. The general lesson is the one this matrix exists for:
 **`Uint8List` is the variant most likely to be probed and the variant least
 representative of the others.**
 
@@ -803,7 +795,9 @@ and the import comes from the class's instance recipe, because that is the one
 place the tool knows which library a class lives in. **A class with no recipe
 therefore got a probe with no imports at all**, and the failure was
 
-    Runtime Error: Undefined variable: HttpHeaders
+```text
+Runtime Error: Undefined variable: HttpHeaders
+```
 
 — the CLASS failing to resolve, not the member. That wording is not one of the
 unreachable wordings, so the probe was scored *reachable*, and every static of
@@ -824,9 +818,10 @@ constructor, so no instance recipe will ever exist for it. The set is empty as
 measured.
 
 **This is the third wording to have made a column silently unfalsifiable**, after
-the two SCD36 and SCD39 found. The pattern is the same each time: the audit
-classifies on error text, nothing ties that text to the interpreter's throw
-sites, and an unrecognised wording reads as success. It is tracked as sce77.
+the return-type and operator-probe wordings. The pattern is the same each time:
+the audit classifies on error text, and an unrecognised wording reads as
+success. `test/sce77_resolution_throw_sites_test.dart` ties that text to the
+interpreter's throw sites.
 
 ### The unverified-column hazard
 
@@ -861,9 +856,9 @@ the total rising 28 → 31, where the same interpreter state had reported 0 befo
 Verify a measurement change by making it detect a defect you have deliberately
 reintroduced; a clean run proves nothing about an instrument.
 
-**This is the third instance of the same failure mode in this audit.** SCC8
-found it on `extraBridged` — a column reported as a defect list that was mostly
-correct bridges. SCC9 found it on the typed-list matrix — a one-cell probe
+**This is the third instance of the same failure mode in this audit.** The
+first was `extraBridged` — a column reported as a defect list that was mostly
+correct bridges. The second was the typed-list matrix — a one-cell probe
 standing in for 132 cells. Here it was two whole columns excluded from the
 count. The pattern to distrust is any number in this document that is *derived*
 from something other than a run of the interpreter, and any column whose value
@@ -884,12 +879,12 @@ was wrong about Dart, so the case was rewritten to assert `null`; that is a
 different act from loosening an assertion and belongs in the commit message as
 such.
 
-#### The sweep, and what it found (scd31, 2026-09-12)
+#### The sweep, and what it found (2026-09-12)
 
 Three shapes, in decreasing detectability: **(1)** throws where the SDK RETURNS
 a value — changes the value contract, so any script reading the result breaks;
 **(2)** throws the WRONG TYPE where the SDK also throws — invisible until a
-script tries to CATCH, which is `Queue.removeFirst` (scd30); **(3)** right type,
+script tries to CATCH, which is `Queue.removeFirst`; **(3)** right type,
 wrong MESSAGE — invisible to everything but a script matching on text.
 
 Measured over `lib/src/stdlib`: **1138** `throw RuntimeD4rtException` sites.
@@ -926,9 +921,8 @@ form is no longer enough and the generated form is worth its cost.
 The sweep above detects **shape (1) only**, and so does the standing nullable
 test: both read a RETURNED VALUE, which is the thing shape (1) changes. Shape
 (2) leaves the value contract identical and breaks only the catch, so nothing
-in the audit could see it. scd30 found its one instance by reading the file for
-another reason, and left the question open — *there is no evidence the family
-stops at `Queue`.*
+in the audit could see it. Its one known instance was found by reading the
+file, which says nothing about whether the family stops at `Queue`.
 
 It does not. `test/stdlib/sce74_sdk_error_type_parity_test.dart` drives every
 state-dependent member of twelve empty collection receivers — 60 cases — and on
@@ -958,7 +952,7 @@ counterpart. Measured before narrowing: **zero** sites in `stdlib` throw a bare
 operation twice — once on a native Dart collection to learn what the SDK throws,
 once inside an interpreted script that must catch exactly that type. A table of
 expected types would be a second thing to maintain and would go stale against
-the SDK. The assertion is a script-level catch for the reason scd30 gives: a
+the SDK. The assertion is a script-level catch because a
 host-side `throwsA(isA<StateError>())` cannot tell whether the interpreter
 wrapped on the way out.
 
@@ -1012,7 +1006,7 @@ enum (`HttpClientResponseCompressionState`) reached `EnumName.name`:
 | --- | --- | --- | --- |
 | Real Dart **extension** members | 15 | `firstOrNull`/`lastOrNull`/`singleOrNull`/`elementAtOrNull`/`indexed` on `Iterable` and `List`; `List.byName`; `Enum.name` and `HttpClientResponseCompressionState.name`; `Future.ignore`/`onError` | **Correct** — the bridge is right and the oracle is blind. Re-verified 2026-09-12: all fifteen compile against the native types under `dart analyze` |
 | Declared conveniences | 15 | `FileSystemEvent.isCreate`/`isModify`/`isDelete`/`isMove`; `asUint8ListView` on **all eleven** typed lists | **Accepted, and now commented as deliberate at every definition** — see below |
-| Fabricated members | ~~4~~ 0 | ~~`InternetAddressType.host`/`address`/`type`/`lookup`~~ | **FIXED 2026-09-12 (scd24)** — removed from both trees and pinned; see below |
+| Fabricated members | ~~4~~ 0 | ~~`InternetAddressType.host`/`address`/`type`/`lookup`~~ | **FIXED 2026-09-12** — removed from both trees and pinned; see below |
 
 `Function.call` appeared in the 2026-09-04 table and no longer does.
 
@@ -1028,16 +1022,16 @@ it.
 **Closed 2026-09-21.** All eleven definitions in both trees now carry the
 reason, and the KEEP decision is recorded there rather than inherited:
 
-* **Kept, not removed.** The removal precedent is scd24's four
+- **Kept, not removed.** The removal precedent is the four
   `InternetAddressType` members, and it does not apply. Those were wired to
   unrelated `Object` members and returned wrong answers — `type.address` gave a
   hash code. `asUint8ListView` returns exactly what its name says; it is a
   convenience over `buffer.asUint8List(offsetInBytes, lengthInBytes)`.
-* **Nothing in this workspace calls it.** Measured: outside the 22 definitions
+- **Nothing in this workspace calls it.** Measured: outside the 22 definitions
   the only mentions are this document, `tool/stdlib_member_diff.dart`, the
   `F-SCC60-3-*` presence tests and two CHANGELOGs. No corpus script uses it, so
   removal would be a breaking interpreter change bought for no reader.
-* **The widening hazard is real and is named at each definition.** A script
+- **The widening hazard is real and is named at each definition.** A script
   using it is green here and does not compile as real Dart. That is the same
   shape as the `buffer` CALL form, which *was* removed (`F-SCD27-*`) — the
   difference is that `buffer` shadowed a real SDK getter with a wrong access
@@ -1069,7 +1063,8 @@ identified the mechanism. Nothing generated this file; the stdlib bridges are
 hand-written, so there is no generator with the same bug for other adjacent
 class pairs.
 
-Removed from both trees on 2026-09-12 and pinned, per the rule SCC8 established:
+Removed from both trees on 2026-09-12 and pinned, because a removed member needs
+a pin asserting its absence:
 `F-SCD24-1..5` in `test/stdlib/io/internet_address_type_test.dart` (script
 level) and `F-SCD24-AST-1..5` in
 `tom_d4rt_ast/test/runtime/stdlib_internet_address_type_test.dart`
@@ -1077,13 +1072,12 @@ level) and `F-SCD24-AST-1..5` in
 thing that went wrong). Measured after: the class reports zero confirmed gaps
 and zero entries in either half of the member diff.
 
-**The two pins do not assert the same exception, and that is a finding.**
-Measured on a bridged instance: a missing METHOD raises `D4rtNoSuchMethodError`,
-which `implements NoSuchMethodError`, so a script catches it exactly as it would
-catch real Dart's; a missing GETTER raises `UndefinedMemberD4rtException`, which
-extends `RuntimeD4rtException` and cannot be caught that way. The same absence
-therefore reports differently by member kind, and only one of the two matches
-Dart. Tracked as sce67.
+**A missing member is one failure, whatever its kind.** On a bridged instance
+a missing METHOD raises `D4rtNoSuchMethodError` and a missing GETTER raises
+`UndefinedMemberD4rtException`, and both carry the SDK type
+`NoSuchMethodError`, so a script catches either exactly as it would catch real
+Dart's. `test/sce67_missing_member_catchable_test.dart` pins that the member
+kind does not decide how a script catches the absence.
 
 **A member the SDK lacks is the one bridge defect no test can catch by
 itself.** It makes every script that uses it pass here and fail to compile as
@@ -1126,16 +1120,16 @@ is driven through the interpreter as `o is Supertype` and kept only if the
 answer is actually `false`. Measured 2026-09-06, after the `dart:io` and
 `dart:isolate` edges were declared:
 
-Measured 2026-09-07; the `isAssignable` count re-measured 2026-09-22,
-when SCE121 gave the `Function` bridge one so that `is Function` answers for
-every value the interpreter can call; the class, `isAssignable` and edge counts
-re-measured 2026-11-18, when ghissues71 bridged `MapView` (`MapView -> Map`,
-`UnmodifiableMapView -> MapView`) and ghissues77 the collection bases
+Measured 2026-09-07; the `isAssignable` count re-measured 2026-09-22, with
+the `Function` bridge declaring one so that `is Function` answers for every
+value the interpreter can call; the class, `isAssignable` and edge counts
+re-measured 2026-11-18, with `MapView` (`MapView -> Map`,
+`UnmodifiableMapView -> MapView`) and the collection bases
 (`ListBase -> List`, `SetBase -> Set`, `MapBase -> Map`,
-`UnmodifiableMapBase -> MapBase`).
+`UnmodifiableMapBase -> MapBase`) bridged.
 
 | Metric | Count |
-|--------|-------|
+| --- | --- |
 | Bridged classes examined | 213 |
 | … declaring `isAssignable` | 183 |
 | … with ≥ 1 registered edge | 125 |
@@ -1151,10 +1145,10 @@ re-measured 2026-11-18, when ghissues71 bridged `MapView` (`MapView -> Map`,
 the tool: the stdlib bridges every enum as a `BridgedClass` with `staticGetters`
 rather than a `BridgedEnumDefinition`, and no bridged enum declares an `-> Enum`
 edge. Declaring it for this one would make it the only enum in the library that
-does. Whether they all should is filed as SCD207; until that is answered the
+does. Whether they all should is an open question; until it is answered the
 uniform convention is the decision. It is the only enum the audit can see the
-edge on at all, because SCC89 wrote the instance recipe that made it
-measurable.
+edge on at all, because it is the only one with an instance recipe that makes
+it measurable.
 
 The count is not zero *candidates* any more, and that is the honest reading: an
 empty candidate set means the registry knows every relation the mirror can see,
@@ -1194,26 +1188,26 @@ them as the same thing is the standing hazard of this section.
 | Measurement | Candidates | Satisfied anyway | Unverified | Confirmed | Classes |
 | --- | --- | --- | --- | --- | --- |
 | Before the typed_data edges | 137 | 11 | 91 | 35 | 23 |
-| After typed_data (SCB20 / SCC55) | 115 | 0 | 91 | 24 | 12 |
-| After convert codecs (SCB23) | 66 | 0 | 62 | 4 | 3 |
-| Re-measured with the SCC12 io recipes | 52 | 5 | 21 | 26 | 16 |
-| After four dart:core recipes (SCC56) | 52 | 6 | 17 | 29 | 19 |
-| After the dart:core edges (SCC56) | 38 | 3 | 17 | **18** | 9 |
-| After six dart:io recipes (SCC57) | 38 | 6 | 7 | 25 | 13 |
-| After the dart:io / dart:isolate edges (SCC57) | **0** | 0 | 0 | **0** | 0 |
-| Re-measured after SCC63 bridged WebSocket (SCC89) | 2 | 0 | 1 | **1** | 1 |
-| After the WebSocketTransformer edge + one recipe (SCC89) | 1 | 0 | 0 | **0** | 0 |
+| After typed_data | 115 | 0 | 91 | 24 | 12 |
+| After convert codecs | 66 | 0 | 62 | 4 | 3 |
+| Re-measured with the sandboxed io recipes | 52 | 5 | 21 | 26 | 16 |
+| After four dart:core recipes | 52 | 6 | 17 | 29 | 19 |
+| After the dart:core edges | 38 | 3 | 17 | **18** | 9 |
+| After six dart:io recipes | 38 | 6 | 7 | 25 | 13 |
+| After the dart:io / dart:isolate edges | **0** | 0 | 0 | **0** | 0 |
+| Re-measured after bridging WebSocket | 2 | 0 | 1 | **1** | 1 |
+| After the WebSocketTransformer edge + one recipe | 1 | 0 | 0 | **0** | 0 |
 
 - **35 → 24 confirmed** was the eleven typed-data `-> Iterable` edges;
   **24 → 4** is the twenty convert codec/converter edges. Those are repairs.
 - **4 → 26 is NOT a regression, and this is the row to read carefully.** No
-  bridge changed. SCC12 added sandboxed recipes so the *member* audit could
+  bridge changed. Sandboxed recipes were added so the *member* audit could
   measure `dart:io`, the hierarchy audit shares that recipe table, and edges
   that had been silently sitting in "unverified" became measurable — and
   measured false. The confirmed count rises when the audit's eyesight improves
   and falls when a bridge is fixed.
 - **26 → 29 is the same effect at small scale**, and it is why the row is kept
-  separate rather than merged into the one below it. SCC56 added four recipes
+  separate rather than merged into the one below it. Four recipes were added
   (`RegExp`, `RegExpMatch`, `Runes`, `StringBuffer`) before declaring anything:
   three of their edges confirmed as gaps and one (`RegExpMatch -> Match`) turned
   out already true. Had the recipes and the declarations landed in one
@@ -1237,7 +1231,7 @@ them as the same thing is the standing hazard of this section.
   `IoHierarchyIo` declares fifteen edges and `IsolateHierarchyIsolate` three;
   between them they remove all 38 remaining candidates, because the walk
   composes what they declare. `Socket -> IOSink` plus `IOSink -> {StreamSink,
-  StringSink}` plus the `dart:async` edges SCC49 had already put in place answer
+  StringSink}` plus the `dart:async` edges already in place answer
   six questions from two declarations.
 - **Satisfied-anyway went 11 → 0 → 6 → 3 → 6 → 0.** The eleven were the typed
   lists' `-> List`. Three of the six were `int -> num`, `double -> num` and
@@ -1257,45 +1251,44 @@ predicate answers one hop and then stops.
 ### Confirmed gaps, by hierarchy: none left
 
 The table that stood here is empty. Every hierarchy it ever listed has been
-closed: the eleven typed-data `-> Iterable` edges by SCB20/SCC55, the twenty
-`dart:convert` codec and converter edges by SCB23 (see *Notes on the convert
-hierarchy* below), the `dart:core` comparables and patterns by SCC56,
-`StreamController -> Sink` by SCC49, and the `dart:io` byte sinks and
-`dart:io` / `dart:isolate` stream sources by SCC57.
+closed: the eleven typed-data `-> Iterable` edges, the twenty `dart:convert`
+codec and converter edges (see *Notes on the convert hierarchy* below), the
+`dart:core` comparables and patterns, `StreamController -> Sink`, and the
+`dart:io` byte sinks and `dart:io` / `dart:isolate` stream sources.
 
 The last two are worth keeping the reasoning for, because they are the clearest
 demonstration of what a registered edge buys that a predicate does not.
 
 `Socket` is `implements Stream<Uint8List>, IOSink` — the one class in `dart:io`
-that is both shapes at once. Before SCC57 the audit reported `Socket -> IOSink`
-as *satisfied anyway*, because the `IOSink` bridge's own `isAssignable` answers
-it, and reported the five edges `IOSink` itself carries as **missing**. Both
-readings were correct at once: **a fallback answers the pair it is asked about
-and then stops; only a registered edge continues up the target's own
-supertypes.** So `socket is IOSink` was true while `socket is StringSink` was
-false, and the one answer anybody spot-checked was the true one. That is why the
-gap survived inspection for as long as it did, and it is pinned as an assertion
-about the mechanism — not about `dart:io` — in `F-SCC57-3`.
+that is both shapes at once. Without a registered `Socket -> IOSink` edge the
+audit reports that edge as *satisfied anyway*, because the `IOSink` bridge's own
+`isAssignable` answers it, and reports the five edges `IOSink` itself carries
+as **missing**. Both readings are correct at once: **a fallback answers the
+pair it is asked about and then stops; only a registered edge continues up the
+target's own supertypes.** So `socket is IOSink` is true while
+`socket is StringSink` is false, and the one answer anybody spot-checks is the
+true one. That is how such a gap survives inspection, and it is pinned as an
+assertion about the mechanism — not about `dart:io` — in `F-SCC57-3`.
 
 The repair is correspondingly cheap. `Socket -> IOSink`, plus `IOSink ->
 {StreamSink, StringSink}`, plus the `StreamSink -> {EventSink, StreamConsumer}`
-and `EventSink -> Sink` edges `dart:async` already carried from SCC49, answer
+and `EventSink -> Sink` edges `dart:async` already carries, answer
 six questions from two new declarations. Nothing in that chain is restated; the
 registry walks it.
 
 ### The audit's blind spot is closed in both modes
 
 The hierarchy audit's unverified bucket — candidate edges that could not be
-tested because `_instanceRecipes` had no usable entry for the class — stood at
-17 across eight classes before SCC57 and is now **zero**. Six recipes closed
-ten of them (`OSError`, `ContentType`, `RemoteError`, `File`, `Directory`, and a
+tested because `_instanceRecipes` had no usable entry for the class — is
+**zero**. Of the 17 edges across eight classes it held, six recipes closed
+ten (`OSError`, `ContentType`, `RemoteError`, `File`, `Directory`, and a
 sandboxed `IOSink` obtained from `File.openWrite()` under `ztmp` and closed in a
 `finally`); declaring the edges removed the rest from the candidate set
 entirely.
 
 Keeping that bucket separate rather than resolving it by guess is what made the
 closure safe, and the `dart:convert` group is the standing argument for it.
-SCB23 probed all eleven encoder/decoder pairs directly — they construct with a
+All eleven encoder/decoder pairs were probed directly — they construct with a
 no-argument constructor the recipe table simply did not know about — and every
 one was missing its `-> Converter` edge, exactly as the shared shape suggested.
 But `LineSplitter`, in the same group with the same shape and listed alongside
@@ -1310,15 +1303,15 @@ whose reason is "no recipe written yet" — the distinction that matters, since
 an unmeasurable class with a reason is a documented boundary while one without
 is unfinished work.
 
-Not every class can be given a recipe, and SCC57 established the rule for when
-one must be refused: **a recipe must yield an object the audit owns.** See
+Not every class can be given a recipe, and this is the rule for when one must
+be refused: **a recipe must yield an object the audit owns.** See
 *The `Stdin` exemption* above for the case that produced it.
 
 ### Why the fixes land in registrars, not in probes
 
-Each hierarchy needs its own dispatch verification — the SC7 queue case showed
-that adding edges changes which bridge *owns* a native, and
-`_filterToMostSpecific` can newly drop a match that used to win. Every
+Each hierarchy needs its own dispatch verification — adding edges changes which
+bridge *owns* a native (the `Queue` case), and `_filterToMostSpecific` can drop
+a match that wins without the edge. Every
 hierarchy block therefore ships with a "dispatch is unchanged" group alongside
 its edge cases, reading members that exist on the subtype only.
 
@@ -1353,7 +1346,7 @@ reports **zero for both members that motivated the mode**, and the reason is
 worth stating plainly because it is the whole design constraint:
 
 | member | declared return type | runtime type |
-|--------|---------------------|--------------|
+| --- | --- | --- |
 | `Iterable.castFrom` | `Iterable` — bridged | `_EfficientLengthCastIterable` |
 | `LineSplitter.split` | `Iterable` — bridged | `_LineSplitIterable` |
 
@@ -1371,12 +1364,12 @@ have missed both.
 
 ### Measured state
 
-Measured 2026-09-25; re-measured 2026-11-18, when ghissues71 bridged
-`MapView` (five more members probed, one fewer not probed) and ghissues77 the
-collection bases (their members probed on script subclasses).
+Measured 2026-09-25; re-measured 2026-11-18, with `MapView` (five more members
+probed, one fewer not probed) and the collection bases (their members probed on
+script subclasses) bridged.
 
 | Metric | Count |
-|--------|-------|
+| --- | --- |
 | Members whose return value was probed | 709 |
 | … usable (a witness read succeeded) | 709 |
 | … **RETURN-TYPE GAP** | **0** |
@@ -1384,9 +1377,9 @@ collection bases (their members probed on script subclasses).
 | No answer (probe wedged) | 3 |
 | Parameter types with no bridge (static pass) | 0 |
 
-**The zero now covers 96% of the plan, where it used to cover 60%.** SCE75
-widened the pass twice, and both holes it closed were skewed rather than random
-— they excluded exactly the members most likely to be defective.
+**The zero covers 96% of the plan.** Two widenings of the pass get it there,
+and both holes they close are skewed rather than random — left open, they
+exclude exactly the members most likely to be defective.
 
 The first was that `_argumentLiterals` is keyed by type NAME, and a callback's
 name is its whole signature (`(dart.core.int) -> dart.core.bool`), so no table
@@ -1427,21 +1420,21 @@ audit's shared `_isUnreachableError`. The pass reported 0 of 411 while blind to
 every gap it existed to find. `core/map.dart` had documented that exact wording
 against `_ConstMap` for a release; nothing connected the two.
 
-It was caught by planting the original defect: disabling the SCC49 structural
-suffix fallback and removing the two `nativeNames` entries SCC11 added, then
-re-running. With the corrected vocabulary the pass names both members and their
+It was caught by planting the original defect: disabling the structural
+suffix fallback and removing the two `nativeNames` entries for those members,
+then re-running. With the corrected vocabulary the pass names both members and their
 runtime types; with the plant reverted it returns to zero.
 
-That plant is also the reason SCC11's two `nativeNames` entries can no longer
-be removed as a test: **SCC49's structural suffix fallback now resolves both
-anyway**, by matching `_LineSplitIterable` to `Iterable` on the name suffix.
-The allowlist entries are belt-and-braces rather than load-bearing, and the
-defect class is much narrower than when SCD36 was written — a returned type is
-only unreachable now if its name does *not* end in a bridged name.
+That plant is also the reason the two `nativeNames` entries can no longer be
+removed as a test: **the structural suffix fallback resolves both anyway**, by
+matching `_LineSplitIterable` to `Iterable` on the name suffix. The allowlist
+entries are belt-and-braces rather than load-bearing, and the defect class is
+narrow — a returned type is only unreachable if its name does *not* end in a
+bridged name.
 
-`test/scd36_return_type_pass_test.dart` pins both halves: F-SCD36-1..4 the
-wording vocabulary, F-SCD36-5 that the two motivating members are still in
-range of the instrument rather than merely passing.
+`test/scd36_return_type_pass_test.dart` pins both halves: the wording
+vocabulary, and that the two motivating members are still in range of the
+instrument rather than merely passing.
 
 ### Two precision rules, each learned from a false positive
 
@@ -1475,8 +1468,8 @@ same mode, statically. It currently finds nothing.
 Its one historical finding is worth keeping, because it is what the pass is
 for: `HttpServer.bindSecure` took a `SecurityContext` that had no bridge at
 all, so the member was registered and uncallable — `SecurityContext()` raised
-`Undefined variable: SecurityContext` from a script. SCD171 bridged the type
-and the count went to zero. A name-level member diff could never have seen it,
+`Undefined variable: SecurityContext` from a script. With the type bridged,
+the count is zero. A name-level member diff could never have seen it,
 because the member was present in the map the whole time.
 
 Function-type parameters are excluded: `FunctionTypeMirror` implements
@@ -1490,14 +1483,16 @@ That exclusion hides one thing, and hides it from every mirror-based pass in
 this document. **`dart:mirrors` ERASES the type parameters of a generic
 function type.** For
 
-    Set.castFrom<S, T>(Set<S> source, {Set<R> Function<R>()? newSet})
+```dart
+Set.castFrom<S, T>(Set<S> source, {Set<R> Function<R>()? newSet})
+```
 
 the parameter's `FunctionTypeMirror` reports `simpleName` as
 `() -> dart.core.Set` and `typeVariables.length == 0` — indistinguishable from
 an ordinary `Set Function()` callback, which the bridge handles fine.
 
-The distinction matters because SCD37 established that a generic-function
-parameter is a shape the bridge CANNOT honour: the callee instantiates it at a
+The distinction matters because a generic-function parameter is a shape the
+bridge CANNOT honour: the callee instantiates it at a
 type the caller never writes, and the callable model has no path for a
 caller-side instantiation. Such a member must REJECT the argument. Accepting
 and ignoring it returns the wrong concrete implementation, and the script then
@@ -1525,7 +1520,7 @@ handlers. A parser excludes all seven structurally: a comment is not a
 parameter and a typedef is not a member.
 
 Measured 2026-09-21 on SDK 3.12.2: **one** generic-function parameter on a
-bridged member, `Set.castFrom`'s `newSet`, already rejected by SCD37. The same
+bridged member, `Set.castFrom`'s `newSet`, which the bridge rejects. The same
 sweep found 115 ordinary callback parameters, and that figure is asserted too —
 a census of one means nothing without the population it was drawn from, and a
 filter that had the nullable check backwards would report either all 116 or
@@ -1555,7 +1550,7 @@ for contrast: error/exception bridges already shipped are
 ### P1 — high value, common, clear sandbox fit
 
 | Type | Library | Why it matters |
-|------|---------|----------------|
+| --- | --- | --- |
 | ~~`Stopwatch`~~ ✅ bridged | dart:core | Ubiquitous for timing; pure, no I/O, trivial bridge. |
 | ~~`LinkedHashSet`~~ ✅ bridged | dart:collection | Insertion-order set; common explicit type. |
 | ~~`SplayTreeSet`~~ ✅ bridged | dart:collection | Sorted set; common explicit type. Its constructors take the optional `compare` function. |
@@ -1573,7 +1568,7 @@ for contrast: error/exception bridges already shipped are
 ### P2 — useful, moderate frequency
 
 | Type | Library | Notes |
-|------|---------|-------|
+| --- | --- | --- |
 | ~~`StreamView`~~ ✅ bridged | dart:async | Base for stream wrappers. Declares **no** `isAssignable`; `'StreamView'` is listed on the `Stream` bridge's `nativeNames` so instances keep the ~60-member `Stream` surface they inherit, with the `StreamView -> Stream` edge in the supertype registry. |
 | ~~`AsyncError`~~ ✅ bridged | dart:async | Error+trace pair in stream/zone plumbing. Concrete, so it *can* carry an `isAssignable` without shadowing a more specific bridge — the one dart:async bridge that does. `implements Error` is registered so `on Error catch` sees it. |
 | ~~`StreamTransformerBase`~~ ✅ bridged | dart:async | Base class for custom transformers. Registering it required broadening `Stream.transform` to wrap an interpreted `bind` in `StreamTransformer.fromBind`, and fixing two generic interpreter gaps: `is BridgedX` was hard-false for every interpreted operand, and `implements SomeBridge` was not a subtype edge at all. |
@@ -1595,7 +1590,7 @@ Each row is pinned by a case in
 so the table cannot silently go stale in the "someone bridged it" direction.
 
 | Type | Library | Reason to defer | Disposition |
-|------|---------|-----------------|-------------|
+| --- | --- | --- | --- |
 | `Expando` | dart:core | Identity side-tables; rare in scripts. | Boundary — cannot be honoured |
 | `WeakReference` | dart:core | GC semantics; unclear value in interpreter. | Boundary — cannot be honoured |
 | `Finalizer` | dart:core | GC callbacks; sandbox-hostile. | Boundary — cannot be honoured |
@@ -1660,13 +1655,13 @@ name the type and `IndexError.withLength(...)` works — but it is not what an
 interpreted `list[9]` produces, and the `IndexError -> RangeError` supertype
 registration is what makes `on RangeError` catch what the index sites raise.
 
-**Errors thrown by a native callee were already fine.** `'abc'[9]`, `[].first`,
-`int.parse('zz')` and `sublist(0, 9)` were catchable by `on RangeError` /
-`on StateError` / `on FormatException` inside a script before any of this work —
-the interpreter does not wrap what a native callee throws. The wrapping is
-confined to the *host* boundary, where `execute()`'s catch-all still relabels a
-native SDK exception as `Unexpected error: ...`; that remaining asymmetry is
-tracked as SCC27.
+**Errors thrown by a native callee are catchable as they are.** `'abc'[9]`,
+`[].first`, `int.parse('zz')` and `sublist(0, 9)` are caught by
+`on RangeError` / `on StateError` / `on FormatException` inside a script — the
+interpreter does not wrap what a native callee throws. Nor does the *host*
+boundary: an error that leaves `execute()` keeps its type, so a host
+`on FormatException` matches what the script raised
+(`test/scc27_host_error_fidelity_test.dart`).
 
 **Catch-clause matching had two independent defects.** Both were fixed with the
 bridges and both applied to every bridge, not just the error types:
@@ -1731,7 +1726,8 @@ reason they did is the clearest worked example of how `isSubtypeOf` actually
 resolves.
 
 Bridging `BytesBuilder` surfaced the same class of gap one library over.
-Measured before the fix, across all eleven views:
+Measured with `TypedData` unbridged and no typed-data edges declared, across
+all eleven views:
 
 | Type test | Answer before | Why |
 | --- | --- | --- |
@@ -1816,13 +1812,14 @@ in, as a `D4rtNoSuchMethodError`. A reader who arrives from the second message
 would find nothing by grepping the limitations doc for `Undefined variable`,
 which is why that doc's preamble now names the exception explicitly.
 
-SCB30 widened that split rather than closing it. The lookup half now carries its
-reason inline — `Undefined variable: Float32x4 (not bridged: …; see
-doc/d4rt_limitations.md)` — so those six names no longer need the reader to
-suspect a limitations doc exists. The member half still reports the bare
-`has no instance method named 'asFloat32x4List'`: that failure is keyed on a
-class and a member rather than on a bare identifier, so it cannot consult the
-same map. SCC91 tracks giving it the equivalent.
+Both halves carry the reason. The lookup half carries it
+inline — `Undefined variable: Float32x4 (not bridged: …; see
+doc/d4rt_limitations.md)` — so those six names do not need the reader to
+suspect a limitations doc exists. The member half fails one layer deeper, keyed
+on a class and a member rather than on a bare identifier, so it cannot consult
+the same map: it has its own reason map, and
+`has no instance method named 'asFloat32x4List'` continues with the same
+explanation and the same pointer to the limitations doc.
 
 **Why the three lists matter to the count.** The audit previously recorded only
 the scalars, and that is the harder half to notice: `Float32x4List`,
@@ -1874,9 +1871,11 @@ handed back as a private class — `_StringCallbackSink`,
 never fires and resolution always lands in the `isAssignable` pass, where
 the root promptly swallowed its own subtypes:
 
-    StringConversionSink.withCallback(...).asStringSink()
-    // Bridged class 'ChunkedConversionSink' has no instance method
-    // named 'asStringSink'.
+```dart
+StringConversionSink.withCallback(...).asStringSink()
+// Bridged class 'ChunkedConversionSink' has no instance method
+// named 'asStringSink'.
+```
 
 The fix follows the `CollectionHierarchyCollection` precedent: declare
 the edges via `BridgedClass.registerSupertypes` (in
@@ -1932,10 +1931,10 @@ letting the tool, not a reading of the library, decide the edge set.
 
 **Dispatch was checked and could not have moved here.** Each hierarchy needs
 its own verification because adding edges changes which bridge *owns* a native
-(the SC7 queue case). For this block the answer is structural rather than
+(the `Queue` case). For this block the answer is structural rather than
 empirical: `Codec`, `Converter` and `Encoding` declare no `isAssignable`, so
 they never enter `_filterToMostSpecific`'s match list in the first place and
-cannot lose or steal a dispatch. The full `dart:convert` suite and the SC9
+cannot lose or steal a dispatch. The full `dart:convert` suite and the
 sink-routing cases are green regardless.
 
 ## Notes on the `dart:io` re-export surface
@@ -1963,7 +1962,7 @@ need no import.
 Measured against a live environment, the 32 names split two ways:
 
 | Shape | Count | Names |
-| ----- | ----- | ----- |
+| --- | --- | --- |
 | Bridged as a real type | 30 | `HttpClient`, `HttpClientRequest`, `HttpClientResponse`, `HttpServer`, `HttpRequest`, `HttpResponse`, `HttpSession`, `HttpConnectionInfo`, `HttpConnectionsInfo`, `HttpHeaders`, `HeaderValue`, `ContentType`, `Cookie`, `SameSite`, `HttpException`, `RedirectException`, `HttpStatus`, `WebSocket`, `WebSocketTransformer`, `WebSocketException`, `WebSocketStatus`, `CompressionOptions`, `HttpClientCredentials`, `HttpClientBasicCredentials`, `HttpClientBearerCredentials`, `HttpClientDigestCredentials`, `HttpDate`, `RedirectInfo`, `HttpClientResponseCompressionState`, `BytesBuilder` |
 | Unbridged by decision | 2 | `BadCertificateCallback`, `HttpOverrides` |
 
@@ -1977,8 +1976,8 @@ full in the [limitations doc](d4rt_limitations.md#intentionally-unbridged-sdk-cl
 which means this re-export surface now has **no untracked gap left** — every
 one of the 32 names is either bridged or on that page.
 
-The gaps this section used to carry that were worse than a plain missing name
-are now all closed. Each shared a shape: a name a script never *writes* but is
+Every gap of this surface that was worse than a plain missing name is
+closed. Each shared a shape: a name a script never *writes* but is
 *handed*, so its absence did not read as an error at the point it mattered.
 
 The server was the largest. `HttpServer` was bridged while `HttpRequest` and
@@ -2062,7 +2061,7 @@ The interpreter wraps any native failure inside an adapter into a
 `RuntimeD4rtException` that names the class and the member, so a mistyped
 argument already reads acceptably without the bridge doing anything:
 
-```
+```text
 Native error during static bridged method call 'parse' on UriData:
 type 'int' is not a subtype of type 'String' in type cast
 ```
@@ -2078,10 +2077,9 @@ That wrapping does **not** cover two shapes, both found by probing the
   parsed value and silently discards the second argument, so a typo in a
   script is invisible.
 
-The bridges written for SC5–SC9 guard both (see
 [`byte_conversion.dart`](../lib/src/stdlib/convert/byte_conversion.dart)
-for the style, and the `Timer` "arity guards" group for the test shape);
-older ones largely do not.
+shows an explicit guard for both, and the `Timer` "arity guards" group the test
+shape.
 
 **The two halves resolved differently, and the reason is worth carrying
 forward.** The too-few half is *recognisable at the dispatch site*: a list
@@ -2095,10 +2093,11 @@ tree, rather than 1202 copies of the same three lines.
 
 The too-many half has no such signature. Extra arguments produce no error at
 all — the adapter simply never reads them — so nothing reaches a catch-all to
-be recognised, and the only fix is a per-adapter length check. That half
-remains a sweep (tracked as SCC85) and is genuinely a patch to every bridge.
-Nothing that works today breaks in either case; the cost is a poor diagnostic
-on already-invalid code, and for the too-many half, silence.
+be recognised, and the only fix is a per-adapter length check: the stdlib
+adapters carry `D4.checkArity(positionalArgs, 'Class.member', atMost: N)`, and
+`test/stdlib/scd204_surplus_arity_guard_test.dart` pins the explicit bound in
+the files where the check is hardest to see. Nothing that works breaks in
+either case; the guard turns a silently ignored argument into a diagnostic.
 
 ### The third shape: a *valid* argument rejected by an over-narrow cast
 
@@ -2136,7 +2135,7 @@ which is the one bridge defect no passing test can catch.
 #### The one measured exception to must-not-widen
 
 The rule above reads as absolute, and there is exactly one place it is
-knowingly bent. SCD29 measured Dart rather than assuming it:
+knowingly bent, and Dart was measured rather than assumed:
 
 ```dart
 Float32List.fromList([1, 2]);              // COMPILES — an int literal in a
@@ -2150,7 +2149,8 @@ evaluates both to `List<Object?>` — element types are erased — so by the tim
 either reaches `coerceElements` they are *indistinguishable*, and no rule
 written at that point can tell them apart. The choice is therefore between
 accepting both and rejecting both, and rejecting both breaks the common, valid
-script, which is the SCD26 defect shape rather than the widening one. So both
+script, which is the over-narrow-cast defect shape rather than the widening
+one. So both
 are accepted, and the residue is that a `List<int>` variable Dart would refuse
 is accepted here.
 
@@ -2162,7 +2162,7 @@ looking at this exception, not at the defect the rule forbids.
 
 #### Could the bundle carry the static type? Measured, and no
 
-SCE72 asked the only question that could actually lift the limit: `SAstNode`
+One question could actually lift the limit: `SAstNode`
 mirrors the analyzer AST, and the analyzer knows a list literal's static type —
 so could `tom_ast_generator` record it and the interpreter use it at the
 argument boundary? Measured 2026-09-21, the answer is no, for three reasons in
@@ -2194,11 +2194,11 @@ its caller arrived from a resolved bundle or from `execute(source: …)`. Using 
 type that is present only in bundles would make the Flutter line stricter than
 the source line for the same script — a behavioural divergence between the
 twins, which is precisely what the mirror rule exists to prevent. The helper
-must keep accepting the erased case regardless, so the residue SCD29 accepted
-stays either way.
+must keep accepting the erased case regardless, so the accepted residue stays
+either way.
 
 This is the same family as the conditional-import `configurations` the copier
-used to drop (SCE49) — "the analyzer knew something the mirror does not carry"
+used to drop — "the analyzer knew something the mirror does not carry"
 — but the two differ where it counts. Those configurations were present in the
 unresolved AST and simply not copied, which is why that one was fixable. A
 static type is not there to copy.
@@ -2292,11 +2292,11 @@ the six missing *classes* that produced them. It is now Boundary, with
    member now sits UNVERIFIED for want of a recipe. What remains unmeasurable
    carries a stated reason: 74 members on 4 classes, and no edges at all.
    Only a recipe may empty this bucket, never a guess, and `dart:convert` is
-   the worked example of why in both directions: SCB23 probed eleven unverified
-   encoder/decoder pairs by hand and every one was a real gap — but the twelfth
-   candidate of the same shape, `LineSplitter`, was not. SCC57 added the
-   converse rule after a recipe for `Stdin` destroyed fd 0 for every later suite
-   in the process: **a recipe must yield an object the audit owns.**
+   the worked example of why in both directions: eleven unverified
+   encoder/decoder pairs probed by hand were every one a real gap — but the
+   twelfth candidate of the same shape, `LineSplitter`, was not. The converse
+   rule comes from a recipe for `Stdin`, which destroyed fd 0 for every later
+   suite in the process: **a recipe must yield an object the audit owns.**
 6. **`dart:io`'s re-export surface is closed** — 30 of its 32 names are bridged
    and the remaining two are decisions on the limitations page, so nothing on it
    is an unrecorded gap. Most of those blocks were worth more than their name
@@ -2348,27 +2348,24 @@ one-off probes — that is what makes the next bridge covered automatically.
 
 **The measurement is repeatable; the transcription into this document is not.**
 Every figure above was produced by a run and then typed here by hand, so a
-bridging fix silently invalidates whichever figures it touched — the four
-`Codec` `decodeStream` rows described a gap that SCB23 had already closed, and
-nothing would have said so. Re-run both modes before trusting a number for
-planning, and treat a row's figures as "true when written" rather than
-"true now". SCC89 tracks giving this a trigger instead of a convention.
+bridging fix silently invalidates whichever figures it touched — a row can
+describe a gap that is already closed, and nothing in the prose says so.
+`test/doc/gap_audit_figures_test.dart` checks the measured-state tables against
+a live run; for every other figure, re-run both modes before trusting a number
+for planning, and treat a row's figures as "true when written" rather than
+"true now".
 
 The member-level half now has that trigger *for the facts*, though not for this
 prose: `test/stdlib/member_coverage_baseline_test.dart` fails when the per-class
 gap set moves, so a bridging fix can no longer pass unnoticed — it fails the
-suite and asks for a regenerated baseline. The hierarchy half has no equivalent
-guard yet.
+suite and asks for a regenerated baseline. `test/stdlib/hierarchy_baseline_test.dart`
+does the same for the hierarchy half.
 
 - **Class inventory**, if a source-level list is wanted rather than the live
   registry: `grep -rhoE "name: '[A-Za-z]+'"` across `stdlib/`.
 - **Mirror parity**: the tool is `tom_d4rt`-only, since it needs
   `dart:mirrors` and `tom_d4rt_ast` must stay dependency-free. Parity is
-  checked by diffing files directly, and the check is currently partial:
-  `collection_hierarchy.dart`, `convert_hierarchy.dart` and
-  `typed_data_hierarchy.dart` are identical between the trees apart from the
-  import line, so the *hierarchy* findings transfer. Across the whole stdlib
-  it is 88 of 117 files identical and 29 unreviewed, so the member findings
-  transfer for the 88 and are assumed for the rest. Nothing enforces this —
-  it is a hand diff, re-run when someone thinks of it. scd49 tracks making it
-  a test.
+  checked file by file: `test/scd49_stdlib_twin_sync_test.dart` compares the
+  token streams of the two stdlib trees, 122 of the 126 files agree exactly,
+  and the four that do not are pinned with both sides of their divergence
+  recorded — so the member and hierarchy findings transfer.

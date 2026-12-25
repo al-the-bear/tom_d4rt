@@ -1,4 +1,4 @@
-/// The runtime side of per-execution hooks (GitHub #19, ghfeatures1): the
+/// The runtime side of per-execution hooks (GitHub #19): the
 /// [ExecutionRun] behind a [D4rtExecutionContext]. Not exported; the runners,
 /// the module loaders and `D4.enterInterpreted` drive it.
 ///

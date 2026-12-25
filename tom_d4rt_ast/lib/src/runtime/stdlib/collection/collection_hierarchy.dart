@@ -36,7 +36,7 @@ class CollectionHierarchyCollection {
       // Maps. `Map` is not an `Iterable` in Dart, so the chain stops there.
       'HashMap': ['Map'],
       'LinkedHashMap': ['Map'],
-      // ghissues77: the SDK's `SplayTreeMap ... with MapMixin`; `MapMixin` is a
+      // The SDK's `SplayTreeMap ... with MapMixin`; `MapMixin` is a
       // typedef of `MapBase`, an alias of its bridge.
       'SplayTreeMap': ['MapBase'],
       'MapView': ['Map'],

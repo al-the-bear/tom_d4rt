@@ -173,7 +173,7 @@ class MapCore {
         final nativeEntries = entries.map((entry) {
           final native = entry is BridgedInstance ? entry.nativeObject : entry;
           if (native is MapEntry) {
-            // ghissues73: a written map checks the entry's key and value.
+            // A written map checks the entry's key and value.
             return MapEntry<Object?, Object?>(
               checkWrittenElement(visitor, target, 0, native.key, 'key'),
               checkWrittenElement(visitor, target, 1, native.value, 'value'),
@@ -330,7 +330,7 @@ class MapEntryCore {
     getters: {
       'key': (visitor, target) => (target as MapEntry).key,
       'value': (visitor, target) => (target as MapEntry).value,
-      // SCD196: a GETTER, which is what `Object` declares. Registered as a
+      // A GETTER, which is what `Object` declares. Registered as a
       // method it was reachable only as `e.hashCode()`, and `e.hashCode` — the
       // spelling every Dart program uses — returned the bound callable. Nothing
       // masked it: no universal getter answers ahead of a bridge's own method

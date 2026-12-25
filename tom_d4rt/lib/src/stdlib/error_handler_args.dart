@@ -30,7 +30,7 @@ List<Object?> errorHandlerArgs(
   Object? error,
   StackTrace? stackTrace,
 ) =>
-    // SCD35: only an interpreted function can be asked how many positional
+    // Only an interpreted function can be asked how many positional
     // parameters it declares. A bridged or native callable carries no such
     // metadata -- `BridgedMethodCallable.arity` is a hardcoded 0 precisely
     // because the adapter validates arity itself -- so there is nothing to

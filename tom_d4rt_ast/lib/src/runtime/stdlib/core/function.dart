@@ -4,22 +4,22 @@ class FunctionCore {
   static BridgedClass get definition => BridgedClass(
     nativeType: Function,
     name: 'Function',
-    // SCE233 KEEP. Native closures reach these members: a function value
-    // resolves to this bridge rather than to the one named like its return
-    // type (SCF38). Calling a native closure does not come through `call`
-    // below, which serves interpreted Callables; the invocation site calls
-    // a native function directly, with its arguments coerced (GEN-110).
-    // SCE121: `is Function` is the ordinary way a script asks whether a value
-    // can be CALLED — a plugin registry, a callback table, `if (x is Function)
-    // x()`. It answered true for a script function or closure and false for
-    // every native one: a bridged method tear-off (`'abc'.substring`), a
-    // bridged static (`int.parse`), a constructor tear-off (`Object.new`) and
-    // a bridged top-level (`json.decode`) all read as not-a-Function.
+    // KEPT. Native closures reach these members: a function value resolves to
+    // this bridge rather than to the one named like its return type. Calling a
+    // native closure does not come through `call` below, which serves
+    // interpreted Callables; the invocation site calls a native function
+    // directly, with its arguments coerced.
+    // `is Function` is the ordinary way a script asks whether a value can be
+    // CALLED — a plugin registry, a callback table, `if (x is Function) x()`.
+    // Without this predicate it would answer true for a script function or
+    // closure and false for every native one: a bridged method tear-off
+    // (`'abc'.substring`), a bridged static (`int.parse`), a constructor
+    // tear-off (`Object.new`) and a bridged top-level (`json.decode`) would all
+    // read as not-a-Function.
     //
-    // The damning measurement is not the `false`, it is the pair: `f(1)` on
-    // that same tear-off WORKS. So the guard rejected a value the interpreter
-    // was perfectly able to call, and a script written the Dart way silently
-    // took the else-branch for every native callable.
+    // And `f(1)` on that same tear-off WORKS, so the guard would reject a value
+    // the interpreter is perfectly able to call, and a script written the Dart
+    // way would silently take the else-branch for every native callable.
     //
     // `Callable` is the interpreter's own "can be invoked" interface and every
     // tear-off shape implements it — `BridgedMethodCallable`,
@@ -84,14 +84,10 @@ class FunctionCore {
   /// Translates the SDK's `Map<Symbol, dynamic>` named-argument map into the
   /// name-keyed map [Callable.call] takes.
   ///
-  /// SCD70 made this adapter coerce rather than cast, which replaced an opaque
-  /// `_TypeError` with a readable message — but the message it produced said
-  /// `Symbol` is not a `String`, because the adapter still wanted the keys
-  /// d4rt uses internally. The SDK declares `Map<Symbol, dynamic>?`, so
-  /// `{#b: 2}` — the only spelling the analyzer accepts — was the one that
-  /// failed, and `{'b': 2}` — which no Dart program can contain — was the one
-  /// that worked. The translation happens here so that the legal spelling is
-  /// the working one.
+  /// The adapter coerces rather than casts, and translates here so that the
+  /// legal spelling is the working one: the SDK declares
+  /// `Map<Symbol, dynamic>?`, so `{#b: 2}` is the only spelling the analyzer
+  /// accepts, while d4rt uses name keys internally.
   ///
   /// String keys are rejected rather than accepted alongside Symbols: d4rt
   /// matches the SDK per construct, so that a script ported from Dart behaves

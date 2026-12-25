@@ -49,7 +49,7 @@ Stream<Object?> _bindTransformer(
       source is Stream<String> ? source : source.cast<String>(),
     );
   }
-  // SCE185: `bind`, not `source.transform`. `transform` is exactly
+  // `bind`, not `source.transform`. `transform` is exactly
   // `transformer.bind(this)`, but its parameter is `StreamTransformer<T, S>`
   // for the SOURCE's `T`, so a natively typed stream (`Stream<Socket>`,
   // `Stream<FileSystemEntity>`) rejected the `StreamTransformer<dynamic,
@@ -71,12 +71,12 @@ class StreamAsync {
       // THIS bridge or they lose the whole inherited Stream surface. See
       // [StreamViewAsync] for the reasoning.
       'StreamView',
-      // SCE178 removed two entries that sent a non-Stream here. Measured with
-      // the SDK: `_StreamIterator` is what `StreamIterator(...)` returns, and
-      // `_HandlerEventSink` implements `EventSink`. Neither is a Stream. The
-      // first never reached this bridge, because its name reaches
-      // `StreamIterator` first; the second did — it was also on `EventSink`'s
-      // list, and registration order picked this one.
+      // Two native names that are no Stream are deliberately absent. Measured
+      // with the SDK: `_StreamIterator` is what `StreamIterator(...)` returns,
+      // and `_HandlerEventSink` implements `EventSink`. The first never reaches
+      // this bridge, because its name reaches `StreamIterator` first; the
+      // second would — it is also on `EventSink`'s list, and registration order
+      // would pick this one.
     ],
     constructors: {},
     staticMethods: {
@@ -315,7 +315,7 @@ class StreamAsync {
       },
       'pipe': (visitor, target, positionalArgs, namedArgs, _) {
         D4.checkArity(positionalArgs, 'Stream.pipe', atMost: 1);
-        // SCE217: not `(target as Stream).pipe(...)` — that typed call rejects
+        // Not `(target as Stream).pipe(...)` — that typed call rejects
         // every consumer a script can hold. See D4.pipeStream.
         return D4.pipeStream(
           target as Stream,
@@ -381,7 +381,7 @@ class StreamAsync {
             'Stream.reduce requires an Function combine argument.',
           );
         }
-        // SCE185: through a `cast<Object?>()` view. A natively typed stream
+        // Through a `cast<Object?>()` view. A natively typed stream
         // (`Stream<Uint8List>` from a socket) rejects the untyped closure this
         // adapter can build — `reduce` wants `T Function(T, T)` — and threw a
         // host `_TypeError`; the view accepts it and yields the same values.
@@ -601,7 +601,7 @@ class StreamSubscriptionAsync {
         (target as StreamSubscription).resume();
         return null;
       },
-      // SCD189: METHODS, not setters. The SDK declares
+      // METHODS, not setters. The SDK declares
       // `void onData(void Function(T)? handleData)` and the two spellings are
       // not interchangeable in Dart — `sub.onData = h` does not compile. These
       // were registered as setters, so a script written correctly failed with
@@ -762,15 +762,16 @@ class StreamTransformerAsync {
     name: 'StreamTransformer',
     typeParameterCount: 2,
     // What each StreamTransformer factory actually returns, measured against
-    // the SDK (sce160): `fromHandlers` -> _StreamHandlerTransformer, the
+    // the SDK: `fromHandlers` -> _StreamHandlerTransformer, the
     // unnamed constructor -> _StreamSubscriptionTransformer, `fromBind` ->
     // _StreamBindTransformer, `cast` / `castFrom` -> CastStreamTransformer.
     // None of them is a Stream. The first three are named here because no
     // suffix rule reaches them; CastStreamTransformer is not, because its name
-    // already ends with this bridge's. `_StreamHandlerTransformer` used to be listed
-    // on the STREAM bridge, so on the analyzer-free line, which resolves a
-    // bare native by its runtime name alone, `t.cast<int, int>()` dispatched
-    // to Stream.cast and failed "is not a subtype of type 'Stream<dynamic>'".
+    // already ends with this bridge's. `_StreamHandlerTransformer` must not be
+    // listed on the STREAM bridge: on the analyzer-free line, which resolves a
+    // bare native by its runtime name alone, `t.cast<int, int>()` would then
+    // dispatch to Stream.cast and fail "is not a subtype of type
+    // 'Stream<dynamic>'".
     nativeNames: [
       '_StreamHandlerTransformer',
       '_StreamSubscriptionTransformer',
@@ -896,8 +897,9 @@ class StreamIteratorAsync {
 /// `v is StreamView` survives this anyway: the value's bridge is `Stream`,
 /// which is not a subtype of `StreamView`, but `visitIsExpression` then falls
 /// back to resolving the *native* object's runtime type by name and finds this
-/// bridge. Both directions are pinned by F-SC6-5, because the answer depends on
-/// that fallback rather than on anything declared here.
+/// bridge. Both directions are pinned by
+/// `test/stdlib/async/stream_view_async_error_test.dart`, because the answer
+/// depends on that fallback rather than on anything declared here.
 class StreamViewAsync {
   static BridgedClass get definition => BridgedClass(
     nativeType: StreamView,
@@ -1126,7 +1128,7 @@ class EventSinkAsync {
         return null;
       },
       'close': (visitor, target, positionalArgs, namedArgs, _) {
-        // SCE185: forward the native result, as `Sink.close` does — see there.
+        // Forward the native result, as `Sink.close` does — see there.
         return (target as dynamic).close();
       },
     },
@@ -1159,13 +1161,12 @@ class AsyncStreamStdlib {
     // the registry is keyed by name and the call is idempotent, so it does not
     // matter which registrar runs first.
     BridgedClass.registerSupertypes({
-      // SCC49: `abstract class EventSink<T> implements Sink<T>`. The chain
-      // stopped at `EventSink` because SC4 was auditing `StreamConsumer`, not
-      // `Sink` — so `c.sink is Sink` answered false for a value that plainly is
-      // one, which is worse than the name being unresolvable because it looks
-      // like an answer. One edge is enough: the registry closes transitively,
-      // so `StreamSink` and `StreamController` inherit it below without being
-      // named again.
+      // `abstract class EventSink<T> implements Sink<T>`. Without this edge the
+      // chain stops at `EventSink`, so `c.sink is Sink` answers false for a
+      // value that plainly is one, which is worse than the name being
+      // unresolvable because it looks like an answer. One edge is enough: the
+      // registry closes transitively, so `StreamSink` and `StreamController`
+      // inherit it below without being named again.
       'EventSink': ['Sink'],
       'StreamSink': ['EventSink', 'StreamConsumer'],
       // `abstract interface class StreamController<T> implements

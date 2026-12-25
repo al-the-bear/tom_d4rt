@@ -9,14 +9,14 @@ proxy/relaxer optimization work (quest `d4rt`) consolidated.
 
 > Maintenance note: the generator is the **single source of truth** for every
 > `*.b.dart`. Never hand-edit generated files — fix the generator and
-> regenerate. See the quest rule in `_ai/quests/d4rt/overview.d4rt.md`.
+> regenerate.
 
 ---
 
 ## Getting started
 
 | Doc | What it covers |
-|-----|----------------|
+| --- | --- |
 | [bridgegenerator_user_guide.md](bridgegenerator_user_guide.md) | Quick start: dependencies, annotations, running `build_runner`. |
 | [tom_d4rt_generator_configuration.md](tom_d4rt_generator_configuration.md) | **Authoritative** full `d4rtgen:` `buildkit.yaml` configuration model — every top-level and per-module key, advanced entry shapes, facades/annotations. |
 | [d4rt_generator_cli_user_guide.md](d4rt_generator_cli_user_guide.md) | The `d4rtgen` CLI (no-build_runner generation, CI, batch). |
@@ -30,7 +30,7 @@ The generator emits four categories of artifact. The labels **A–D** are the
 ones used throughout the codebase:
 
 | Cat | Artifact | Selection | Canonical doc |
-|-----|----------|-----------|---------------|
+| --- | --- | --- | --- |
 | **A** | `$Relaxed*<V>` type-relaxing wrapper classes | auto (1 type param) | [generics_wrapper_and_type_relaxation_strategy.md](generics_wrapper_and_type_relaxation_strategy.md) |
 | **B** | `_relax*` factory switches (`registerGenericTypeWrapper`) | auto + combinatorial | [generics_wrapper_and_type_relaxation_strategy.md](generics_wrapper_and_type_relaxation_strategy.md) |
 | **C** | `_rc2*` generic-constructor factories (`registerGenericConstructor`) | auto + combinatorial | [generic_constructor_and_other_extensions.md](generic_constructor_and_other_extensions.md) |
@@ -41,8 +41,9 @@ ones used throughout the codebase:
 - **Type relaxation (A/B):** why erased generics (`ValueNotifier<dynamic>` ≠
   `ValueNotifier<MagnifierInfo>`) need relaxing wrappers and factory switches —
   [generics_wrapper_and_type_relaxation_strategy.md](generics_wrapper_and_type_relaxation_strategy.md).
-- **Generic constructors + runtime extensions (C):** the RC-1…RC-5 runtime
-  registration categories that complement the generated bridges —
+- **Generic constructors + runtime extensions (C):** the runtime registration
+  categories (interface proxies, generic constructor factories, type
+  coercions, supplementary methods) that complement the generated bridges —
   [generic_constructor_and_other_extensions.md](generic_constructor_and_other_extensions.md).
 - **Proxy classes (D):** native subclasses of abstract framework classes
   (`CustomPainter`, `FlowDelegate`, …) that delegate to interpreter callbacks —
@@ -113,9 +114,8 @@ knobs let a consumer trade generate-everything for a scanned allowlist.
 The proxy/relaxer optimization work shipped each mechanism's **analyzer-free /
 config core with unit tests** while deferring the heavyweight tails
 (annotation-driven emission, both-twin regeneration, serial `flutter test` +
-dart2js/web smoke, and obsolete-code removal). The authoritative live status is
-`_ai/quests/d4rt/todos.d4rt.todo.yaml` — the quest's todo file, which carries
-each deferred tail as its own entry.
+dart2js/web smoke, and obsolete-code removal). Each deferred tail is open
+work of its own.
 
 The worked-sample apps live under `tom_d4rt_flutter_test/example/` (calculator,
 clock_face, counter_app, stopwatch_laps, tip_calculator) — **not** `lib/`, as
@@ -134,8 +134,7 @@ Step-0 component reviews/baselines, refactoring + regression summaries,
 re-export and fix logs, and the coverage/issue trackers are kept in the
 repository for development context but are **not published** — they are
 development-time records, not user documentation, and are excluded from the
-package via `.pubignore`. The live backlog lives in the quest folder
-(`_ai/quests/d4rt/`).
+package via `.pubignore`.
 
 > Stale-prose flags (do not treat as current):
 > `generic_constructor_and_other_extensions.md` references `tom_d4rt_flutterm`

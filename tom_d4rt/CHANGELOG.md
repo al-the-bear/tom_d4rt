@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.295.2
+
+### Changed — shipped text states the current state (asis1)
+
+The doc comments, `doc/` pages and README no longer carry work-item ids,
+history narration or citations of quest documents (`buildkit :check --rule
+docs.as-is --rule docs.no-ai-citations`): each says what the code does now
+and why; guard tests are named by their test file.
+
+Comment and documentation only; no behaviour changes.
+
+Name resolution: no
+
 ## 1.295.1
 
 ### Changed — doc comments name only what exists (02_flutterm7)

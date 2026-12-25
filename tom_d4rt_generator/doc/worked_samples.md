@@ -39,7 +39,7 @@ Each row names the live mechanism the sample exercises (verifiable from its
 source and asserted by the harness group named in the last column).
 
 | Sample | Live mechanism exercised | Harness group |
-|--------|--------------------------|---------------|
+| --- | --- | --- |
 | `counter_app` | User-defined `State.setState` schedules a rebuild (the GEN-112 interpreter fix); multi-file user `State<T>` subclass. | counter_app (multi-file user-defined State) |
 | `calculator` | Multi-file user `State`, `LongPressDraggable`/gesture callbacks, list-backed history strip; pure interpreted compute engine. | calculator |
 | `clock_face` | `AnimationController` + `Ticker` driving a repainting `CustomPainter` proxy (category **D** `D4rt*` proxy class). | clock_face |
@@ -74,8 +74,7 @@ those samples will eventually drive is documented in
 samples + the in-tester harness) and the `G-WSD-*` drift guard that pins the
 doc's sample references to real files.
 
-**Deferred (flutter-gated, blocked on the annotation-driven emission — see
-`todo_impossible.md` #16):**
+**Deferred (flutter-gated, blocked on the annotation-driven emission):**
 
 - Purpose-built worked samples demonstrating the missing-relaxer error and the
   reduction-config / annotation-driven-variant fix paths — they need the emission live so the "fixed" path actually

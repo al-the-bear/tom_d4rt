@@ -31,8 +31,8 @@ export 'package:tom_d4rt/src/stdlib/io/websocket.dart';
 
 class IoStdlib {
   static void register(Environment environment) {
-    // SCF35: the platform's text encoding, found by F-SCC73-5. It is a value
-    // describing the host, not a handle on it, like `Platform.isWindows`.
+    // The platform's text encoding. It is a value describing the host, not a
+    // handle on it, like `Platform.isWindows`.
     environment.define('systemEncoding', systemEncoding);
 
     // Register FileSystemEntity classes (converted)
@@ -48,10 +48,10 @@ class IoStdlib {
     environment.defineBridge(FileLockIo.definition);
     environment.defineBridge(RandomAccessFileIo.definition);
     // Must be registered alongside the exceptions that return it — every
-    // `osError` getter below produces one, and without this bridge the
-    // result is inert. See SCC24.
+    // `osError` getter below produces one, and without this bridge the result
+    // is inert.
     environment.defineBridge(OSErrorIo.definition);
-    // SCD171: the TLS pair. `SecurityContext` is what
+    // The TLS pair. `SecurityContext` is what
     // `HttpServer.bindSecure` and `HttpClient(context:)` demand, and
     // `X509Certificate` is what the two bridged `certificate` getters
     // return — both were consumed by adapters and registered nowhere.
@@ -61,8 +61,7 @@ class IoStdlib {
     // The root of the `dart:io` error hierarchy, registered before the leaves
     // it covers so the file reads top-down. Order does not matter to the
     // runtime — supertype edges key on name and are declared separately — but
-    // an unbridged root is a silently dead `on IOException catch`, which is
-    // what SCC61 fixed.
+    // an unbridged root is a silently dead `on IOException catch`.
     environment.defineBridge(IOExceptionIo.definition);
     environment.defineBridge(FileSystemExceptionIo.definition);
     environment.defineBridge(PathAccessExceptionIo.definition);
@@ -93,8 +92,8 @@ class IoStdlib {
     // `CoreStdlib` (always registered eagerly, before this registrar can run)
     // already owns. A second definition under the same name would displace
     // that one on last-wins, and because both would carry
-    // `nativeType: StringSink` the collision reads as a benign re-export and
-    // is never flagged as ambiguous. See SCB26.
+    // `nativeType: StringSink` the collision reads as a benign re-export and is
+    // never flagged as ambiguous.
 
     // Register Socket classes
     environment.defineBridge(SocketIo.definition);

@@ -70,7 +70,7 @@ typedef BridgedInstanceGetterAdapter =
 typedef BridgedInstanceSetterAdapter =
     void Function(InterpreterVisitor? visitor, Object target, Object? value);
 
-/// Adapter for a bridged extension's instance getter. nullbrext1: [target]
+/// Adapter for a bridged extension's instance getter. [target]
 /// is `null` when the extension is on a nullable type
 /// ([BridgedExtensionDefinition.onTypeNullable]) and the receiver is null.
 typedef BridgedExtensionGetterAdapter =
@@ -239,7 +239,7 @@ class BridgedExtensionDefinition {
   /// Resolved to a [RuntimeType] at registration time.
   final String onTypeName;
 
-  /// nullbrext1: the on-type is nullable (`extension E on Object?`), so the
+  /// The on-type is nullable (`extension E on Object?`), so the
   /// extension applies to null too and its adapters may receive a null
   /// target. [onTypeName] names the type without the `?`.
   final bool onTypeNullable;
@@ -289,7 +289,7 @@ class BridgedExtensionDefinition {
       );
     }
 
-    // Wrap setters as NativeExtensionCallable. ghissues56: into their own
+    // Wrap setters as NativeExtensionCallable, into their own
     // map, so a getter and a setter of one name are both kept.
     final setterMembers = <String, Callable>{};
     for (final entry in setters.entries) {

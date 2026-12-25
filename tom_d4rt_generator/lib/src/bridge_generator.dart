@@ -195,14 +195,14 @@ class MemberInfo {
     this.methodTypeParameters = const {},
     this.functionTypeInfo,
   }) : assert(
-         // SCE225: every member has exactly ONE kind, and the kind decides
+         // Every member has exactly ONE kind, and the kind decides
          // which registration map it is emitted into. Measured 2026-09-29
          // against the analyzer element model, both Flutter twins' 60 000+
          // registered getters and methods sat in the right map — the kind is
          // taken from the element type (field/getter/setter/method), so it is
          // right by construction. This keeps it so: a member built with no
-         // kind or two would be emitted into zero maps or two, which is the
-         // defect shape scd189 found six times in the hand-written stdlib.
+         // kind or two would be emitted into zero maps or two, a defect shape
+         // that hand-written bridges are prone to.
          // `dart test` runs with asserts on, and so does every consumer's
          // `bridges_fresh_test`, which generates in-process.
          (isGetter ? 1 : 0) +
@@ -517,11 +517,11 @@ class EnumInfo {
   /// E.g., for `enum HttpMethod { ... bool canHaveBody() => ...; }` → ['canHaveBody']
   List<String> get methodNames => methodDetails.map((m) => m.name).toList();
 
-  /// RC-7: Detailed method information including parameter types.
+  /// Detailed method information including parameter types.
   /// Used to generate proper argument coercion in enum method adapters.
   final List<EnumMethodDetail> methodDetails;
 
-  /// RC-8: Static getter names (non-constant static members).
+  /// Static getter names (non-constant static members).
   /// E.g. `WidgetState.any` which is a `static const WidgetStatesConstraint`.
   final List<String> staticGetterNames;
 
@@ -542,7 +542,7 @@ class EnumInfo {
   });
 }
 
-/// RC-7: Detailed information about an enum instance method.
+/// Detailed information about an enum instance method.
 ///
 /// Stores parameter type information so the bridge generator can emit
 /// proper argument coercion (e.g., `D4.coerceSet<T>()`) instead of
@@ -593,7 +593,7 @@ class ExtensionInfo {
   /// Used to create auxiliary imports when the on-type isn't exported from the barrel.
   final String? onTypeUri;
 
-  /// nullbrext1: the on-type is nullable (`extension E on Object?`):
+  /// The on-type is nullable (`extension E on Object?`):
   /// [onTypeName] names it without the `?`, the definition is written with
   /// `onTypeNullable: true`, and the adapters cast the target to the nullable
   /// type.
@@ -608,7 +608,7 @@ class ExtensionInfo {
   /// Instance setter names defined in this extension.
   final List<String> setterNames;
 
-  /// extsetter1: the setters of [setterNames] with their parameter types
+  /// The setters of [setterNames] with their parameter types
   /// (`returnType`) and those types' URIs, so the adapter converts the
   /// script's value as a class setter's does. A setter without an entry here
   /// is assigned `value as dynamic`.
@@ -1050,7 +1050,7 @@ class AuxiliaryImport {
   int get hashCode => uri.hashCode;
 }
 
-/// ghissues88 (GitHub #30): the statement that refuses every named argument
+/// GitHub #30: the statement that refuses every named argument
 /// [params] does not declare, or null when [params] has no named parameter.
 ///
 /// Every named parameter counts as known, bridgeable or not, so no valid Dart
@@ -1225,15 +1225,15 @@ class GenericExtractionSite {
 /// Generates D4rt BridgedClass implementations from Dart source files.
 /// The error a module reports when its barrel files resolve to no exports: a
 /// `package:` barrel the package config does not resolve, or a barrel that
-/// exports nothing. ghissues84: d4rtgen fails the run on it rather than
-/// generating an empty bridge file and exiting 0.
+/// exports nothing. d4rtgen fails the run on it rather than generating an
+/// empty bridge file and exiting 0.
 const noExportsFoundError = 'No exports found in barrel files';
 
 class BridgeGenerator {
   /// Workspace root path.
   final String workspacePath;
 
-  /// nullbrext1: whether the project's interpreter registers an extension on
+  /// Whether the project's interpreter registers an extension on
   /// a nullable on-type ([nullableExtensionInterpreterFloors]).
   late final bool _nullableExtensionsSupported = interpreterAtLeast(
     workspacePath,
@@ -1307,7 +1307,7 @@ class BridgeGenerator {
   /// Tracks types that are used but not exported from the barrel file.
   final List<String> _missingExportWarnings = [];
 
-  /// scd8: extensions that share an `extensionSourceUris()` key with another.
+  /// Extensions that share an `extensionSourceUris()` key with another.
   ///
   /// The key is built from what the lookup site has — the name and the
   /// on-type — so two extensions sharing both cannot be told apart there by
@@ -1457,7 +1457,7 @@ class BridgeGenerator {
   /// Key is the typedef name, value is the expanded signature (e.g., 'Object? Function(Object?)').
   final Map<String, String> _typedefExpansions = {};
 
-  /// Positional arity per function typedef, from the extractor (SCD137).
+  /// Positional arity per function typedef, from the extractor.
   final Map<String, ({int required, int max})> _typedefArity = {};
 
   /// GEN-074: Type alias records for class aliases (non-function typedefs).
@@ -1531,7 +1531,7 @@ class BridgeGenerator {
   /// keeps its sync throughput.
   bool yieldVoidCallbacks = false;
 
-  /// ghissues88 (GitHub #30): whether every adapter that takes named
+  /// GitHub #30: whether every adapter that takes named
   /// arguments refuses the ones its declaration does not have
   /// (`BridgeConfig.strictNamedArgs`). Off by default ⇒ byte-identical
   /// output.
@@ -1595,7 +1595,7 @@ class BridgeGenerator {
   /// Example: ['TomInt', 'package:tom_core_kernel/tom_core_kernel.dart:TomDouble']
   List<RecursiveBoundType> recursiveBoundTypes = [];
 
-  /// DGU3: Configurable escape hatch mapping an awkward source type to a
+  /// Configurable escape hatch mapping an awkward source type to a
   /// substitute that is emitted verbatim.
   ///
   /// Keyed by source type name (e.g. `SomeAwkwardType`) or its exact nullable
@@ -1607,7 +1607,7 @@ class BridgeGenerator {
   /// type argument inside generics. Empty by default (no substitution).
   final Map<String, String> typeMappings;
 
-  /// DGU3: Custom `import` directives to add to every generated bridge file.
+  /// Custom `import` directives to add to every generated bridge file.
   ///
   /// Each entry is a full import URI (e.g. `package:my_pkg/shims.dart`) emitted
   /// alongside the standard d4rt/helpers imports. Intended for use with
@@ -1725,7 +1725,7 @@ class BridgeGenerator {
       // transitive dependencies including sky_engine, making dart:ui types like
       // Color, Offset, and Size resolve correctly to dart:ui instead of being
       // reported as InvalidType.
-      // ghissues84: a pub workspace member resolves through the workspace
+      // A pub workspace member resolves through the workspace
       // root's config (effectivePackageConfig), not a file of its own.
       final packageConfigFile = effectivePackageConfig(
         analysisIncludedPath(workspacePath),
@@ -1770,7 +1770,7 @@ class BridgeGenerator {
   /// cached. Unlike the hardcoded sub-workspace search this covers every
   /// package the resolution graph knows about (including `distributed/`).
   String? _packageRootSync(String packageName) {
-    // ghissues84: the effective config - the workspace root's for a pub
+    // The effective config - the workspace root's for a pub
     // workspace member - with relative rootUris resolved against the config's
     // own directory. GEN-119: the roots are absolute (packageRootsFromConfig
     // normalizes them), as `_getPackageUri` needs.
@@ -1796,7 +1796,7 @@ class BridgeGenerator {
     }
 
     // The package config (most reliable): the effective one, the workspace
-    // root's for a pub workspace member (ghissues84).
+    // root's for a pub workspace member.
     String? result = _packageRootSync(packageName);
 
     // Fallback: Check sibling directories (common in monorepo)
@@ -1876,7 +1876,7 @@ class BridgeGenerator {
   /// as the implementation of `dart:ui`. Returns null if the package is
   /// not present or the file can't be read.
   String? _resolveDartUiViaSkyEngine() {
-    // ghissues84: the effective config (a workspace member's is the root's);
+    // The effective config (a workspace member's is the root's);
     // its relative rootUris resolve against its own directory.
     final configFile = effectivePackageConfig(
       analysisIncludedPath(workspacePath),
@@ -2016,7 +2016,7 @@ class BridgeGenerator {
     return {for (final uri in uris) uri: _importTargetFor(uri)};
   }
 
-  /// ghissues55: the names a file importing [importUris] can name
+  /// The names a file importing [importUris] can name
   /// unprefixed - resolved in this generator's analysis context, so the
   /// answer does not depend on how a class's source file is spelled.
   Future<ImportedNames> importedNamesOf(Iterable<String> importUris) async {
@@ -2347,7 +2347,7 @@ class BridgeGenerator {
     );
 
     for (final barrelPath in barrelFiles) {
-      // SCF1: ABSOLUTE and normalised, never the form the caller handed in.
+      // ABSOLUTE and normalised, never the form the caller handed in.
       // Every key of the returned map derives from this path, and the lookups
       // against it use `ClassInfo.sourceFile` & co., which the parse step
       // always absolutises. A relative barrel therefore produced relative keys
@@ -2460,7 +2460,7 @@ class BridgeGenerator {
                 }
                 continue;
               }
-              // SCF32: joined, not interpolated. Every key of the returned
+              // Joined, not interpolated. Every key of the returned
               // map is matched against the analyzer's native, normalised path;
               // `'$root/lib/$path'` is `C:\...\pkg/lib/...` on Windows (and
               // `pkg//lib/...` for a root written with a trailing slash), no
@@ -2993,7 +2993,7 @@ class BridgeGenerator {
 
     // The module's class exclusions, the D4UserBridge helpers and the
     // interpreter's own runtime types (GEN-136): one rule, which the GEN-055
-    // API surface additions below apply too (vsbrunner3).
+    // API surface additions below apply too.
     final classExclusionSet = {...?excludeClasses};
     filteredClasses = filteredClasses
         .where(
@@ -3161,12 +3161,13 @@ class BridgeGenerator {
       final functionsPerFile = <String, List<GlobalFunctionInfo>>{};
       final variablesPerFile = <String, List<GlobalVariableInfo>>{};
       final extensionsPerFile = <String, List<ExtensionInfo>>{};
-      // sce44: the same exclusion + dedupe the single-file branch applies.
-      // Reading `globals` RAW here bridged enums, functions and variables from
-      // sources the caller had excluded — the same bypass scd11 fixed for
-      // extensions, three lines over. Measured on the gen120 part fixture: the
-      // extension was correctly dropped while `enum ZomLevel`, declared in the
-      // very same excluded file, was still emitted.
+      // The same exclusion + dedupe the single-file branch applies.
+      // Reading `globals` RAW here would bridge enums, functions and variables
+      // from sources the caller excluded — the same bypass the extensions
+      // three lines over are guarded against. On the part fixture of
+      // `test/gen120_part_declared_extension_test.dart` a raw read drops the
+      // extension while still emitting `enum ZomLevel`, declared in the very
+      // same excluded file.
       for (final e in _bridgeableEnums(
         globals.enums,
         excludeSourcePatterns,
@@ -3188,7 +3189,7 @@ class BridgeGenerator {
       )) {
         variablesPerFile.putIfAbsent(v.sourceFile, () => []).add(v);
       }
-      // scd11: the same exclusion + dedupe the single-file branch applies.
+      // The same exclusion + dedupe the single-file branch applies.
       // Reading `globals.extensions` raw here emitted a part-declared
       // extension into two files and ignored excludeSourcePatterns entirely.
       //
@@ -3315,7 +3316,7 @@ class BridgeGenerator {
         }).toList();
       }
 
-      // sce44: exclusion + GEN-045 dedupe live in one place, because
+      // Exclusion + GEN-045 dedupe live in one place, because
       // directory mode has to get exactly the same answer.
       filteredFunctions = _bridgeableFunctions(
         filteredFunctions,
@@ -3334,21 +3335,21 @@ class BridgeGenerator {
         }).toList();
       }
 
-      // sce44: exclusion + GEN-045 dedupe live in one place, because
+      // Exclusion + GEN-045 dedupe live in one place, because
       // directory mode has to get exactly the same answer.
       filteredVariables = _bridgeableVariables(
         filteredVariables,
         excludeSourcePatterns,
         warnings,
       );
-      // sce44: exclusion + GEN-045 dedupe live in one place, because
+      // Exclusion + GEN-045 dedupe live in one place, because
       // directory mode has to get exactly the same answer.
       filteredEnums = _bridgeableEnums(
         filteredEnums,
         excludeSourcePatterns,
         warnings,
       );
-      // GEN-064 / GEN-120 / scd11: exclusion and dedupe live in one place,
+      // GEN-064 / GEN-120: exclusion and dedupe live in one place,
       // because directory mode has to get exactly the same answer.
       final filteredExtensions = _bridgeableExtensions(
         globals.extensions,
@@ -3578,7 +3579,7 @@ class BridgeGenerator {
 
     // The module's class exclusions, the D4UserBridge helpers and the
     // interpreter's own runtime types (GEN-136): one rule, which the GEN-055
-    // API surface additions below apply too (vsbrunner3).
+    // API surface additions below apply too.
     final classExclusionSet = {...?excludeClasses};
     filteredClasses = filteredClasses
         .where(
@@ -4243,7 +4244,7 @@ class BridgeGenerator {
     final packageName = withoutPrefix.substring(0, slashIndex);
     final relativePath = withoutPrefix.substring(slashIndex + 1);
 
-    // ghissues84: the package config first, as [_resolvePackagePath] does;
+    // The package config first, as [_resolvePackagePath] does;
     // a pub workspace member resolves through the root's.
     final configRoot = _packageRootSync(packageName);
     if (configRoot != null) {
@@ -4390,7 +4391,7 @@ class BridgeGenerator {
       SourcePackage.of(sourceFile)?.packageUri;
 
   /// Test-only accessor for [_packageUriForFilePath] — the URI the
-  /// element-mode walker resolves a library by (SCF32).
+  /// element-mode walker resolves a library by.
   @visibleForTesting
   String? libraryUriForFilePathForTesting(String sourceFile) =>
       _packageUriForFilePath(sourceFile);
@@ -4657,7 +4658,7 @@ class BridgeGenerator {
             if (displayType != onTypeName) {
               onTypeFullName = displayType;
             }
-            // ghissues51: the LIBRARY's URI. A fragment's source is the part
+            // The LIBRARY's URI. A fragment's source is the part
             // file for a type declared in a part (vector_math's Matrix4), and
             // a part cannot be imported (GitHub #17).
             onTypeUri = extendedType.element.library.uri.toString();
@@ -5345,7 +5346,7 @@ class BridgeGenerator {
   /// or `RuntimeValue` (`BridgedClass`, `BridgedInstance`, `InterpretedClass`
   /// ...). A script never holds one as data: a class reference evaluates to
   /// such an object, and a bridge for its type made dispatch take class
-  /// values for instances (vsbrunner2). Other tom_d4rt classes, `D4rt`
+  /// values for instances. Other tom_d4rt classes, `D4rt`
   /// itself among them, are ordinary native objects and stay bridgeable.
   bool _isInterpreterRuntimeClass(ClassInfo cls) {
     final uri = _getPackageUri(cls.sourceFile);
@@ -5359,8 +5360,8 @@ class BridgeGenerator {
 
   /// Whether [cls] is bridged under the module's exclusions, recording the
   /// skip when it is not. One rule for the classes the barrel brings and for
-  /// those GEN-055 adds as API surface dependencies (vsbrunner3: the latter
-  /// ran after the exclusions and re-added what they had removed).
+  /// those GEN-055 adds as API surface dependencies, so the latter cannot
+  /// re-add what the exclusions removed.
   ///
   /// [referencedBy] names what brought the class in; a GEN-136 warning quotes
   /// it, so the package author sees which API exposes the runtime type.
@@ -6391,7 +6392,7 @@ class BridgeGenerator {
     // Header - list all source files
     buffer.writeln('// D4rt Bridge - Generated file, do not edit');
     if (allSourceFiles.length == 1) {
-      // sce42: the header carries the CANONICAL URI, not the path this run
+      // The header carries the CANONICAL URI, not the path this run
       // happened to be handed. Two reasons, and the second is the worse one.
       //
       // The CLI walks a project with paths relative to its scan root while the
@@ -6430,7 +6431,7 @@ class BridgeGenerator {
       buffer.writeln("import '$helpersImport';");
     }
 
-    // DGU3: emit configured additional imports (buildkit `additionalImports`).
+    // Emit configured additional imports (buildkit `additionalImports`).
     // These pair with `typeMappings` so a substitute type that lives in a
     // package the generator would not otherwise import is still resolvable.
     // Deduplicated against the standard imports already emitted above.
@@ -6672,7 +6673,7 @@ class BridgeGenerator {
       }
     }
 
-    // ghissues51: every URI collected above reaches the import list through
+    // Every URI collected above reaches the import list through
     // the part-of resolution, so no path can emit an import of a part file
     // (GitHub #17: `package:vector_math/src/vector_math_64/matrix4.dart`).
     final importUris = {
@@ -6904,7 +6905,7 @@ class BridgeGenerator {
     buffer.writeln('    return {');
     for (final cls in classes) {
       if (cls.allSupertypeNames.isEmpty) continue;
-      // ghissues83: a Freezed union's private `_$X` mixin stays in the table
+      // A Freezed union's private `_$X` mixin stays in the table
       // (assignability sees it), escaped so `$` is not an interpolation.
       final supers = cls.allSupertypeNames
           .map((s) => "'${_escapeString(s)}'")
@@ -6956,7 +6957,7 @@ class BridgeGenerator {
     buffer.writeln('  }');
     buffer.writeln();
 
-    // SCD137: the positional arity of each function typedef, so the
+    // The positional arity of each function typedef, so the
     // interpreter can check a script closure against the typedef's shape
     // rather than accepting any closure for any typedef.
     buffer.writeln(
@@ -7005,7 +7006,7 @@ class BridgeGenerator {
 
       // GEN-041: Emit method adapters for enhanced enum methods
       // GEN-050: Handle operators with proper syntax (not dot notation)
-      // RC-7: Use parameter-aware coercion for methods with collection params
+      // Use parameter-aware coercion for methods with collection params
       if (enumInfo.methodDetails.isNotEmpty) {
         buffer.writeln('        methods: {');
         for (final methodDetail in enumInfo.methodDetails) {
@@ -7020,7 +7021,7 @@ class BridgeGenerator {
           if (operatorCall != null) {
             buffer.writeln('            $operatorCall');
           } else if (methodDetail.hasCollectionParams) {
-            // RC-7: Emit parameter-by-parameter coercion for collection types
+            // Emit parameter-by-parameter coercion for collection types
             _emitEnumMethodWithCoercion(
               buffer,
               method,
@@ -7038,7 +7039,7 @@ class BridgeGenerator {
         buffer.writeln('        },');
       }
 
-      // RC-8: Emit static getter adapters for non-constant static members
+      // Emit static getter adapters for non-constant static members
       if (enumInfo.staticGetterNames.isNotEmpty) {
         buffer.writeln('        staticGetters: {');
         for (final getter in enumInfo.staticGetterNames) {
@@ -7051,7 +7052,7 @@ class BridgeGenerator {
 
       // Issue #2: Emit static method adapters (e.g. `PageFormat.fromString`)
       // so `EnumType.staticMethod(args)` resolves in the interpreter.
-      // RC-7: Use parameter-aware coercion for static methods with collection
+      // Use parameter-aware coercion for static methods with collection
       // params, mirroring the instance-method emission above.
       if (enumInfo.staticMethodDetails.isNotEmpty) {
         buffer.writeln('        staticMethods: {');
@@ -7144,7 +7145,7 @@ class BridgeGenerator {
           ? ext.onTypeName
           : _resolveExtensionOnType(ext);
       // GEN-063: Use full generic type for cast (e.g., List<CommandResult> not just List)
-      // nullbrext1: a nullable on-type casts to the nullable type, so a null
+      // A nullable on-type casts to the nullable type, so a null
       // receiver reaches the native extension - when the project's
       // interpreter can register it ([nullableExtensionInterpreterFloors]).
       final onTypeNullable =
@@ -7178,7 +7179,7 @@ class BridgeGenerator {
         buffer.writeln('        setters: {');
         final setterInfo = {for (final s in ext.setters) s.name: s};
         for (final setter in ext.setterNames) {
-          // extsetter1: the value converted to the setter's parameter type,
+          // The value converted to the setter's parameter type,
           // as a class setter's adapter converts it.
           final info = setterInfo[setter];
           final value = info == null
@@ -7896,7 +7897,7 @@ class BridgeGenerator {
                   "        final $localName = $coerceMethod<$elementType>(named['${_escapeString(param.name)}'], '${_escapeString(param.name)}');",
                 );
               } else if (param.defaultValue != null) {
-                // gendeflist1: the default is the other branch of a
+                // The default is the other branch of a
                 // conditional with `coerceList<T>`, so a bare `const []` would
                 // make it `List<dynamic>`: give an empty literal its type.
                 final prefixedDefault =
@@ -7939,7 +7940,7 @@ class BridgeGenerator {
               continue;
             }
 
-            // gendeflist1: named Set and Map parameters are converted as a
+            // Named Set and Map parameters are converted as a
             // method's are (coerceSet / coerceMap, typed empty defaults); read
             // with getNamedArgWithDefault, a script's `{Foo(1)}` arrived as a
             // `Set<Object?>` and was refused.
@@ -8054,7 +8055,7 @@ class BridgeGenerator {
               continue;
             }
 
-            // gendeflist1: List, Set and Map parameters are converted as a
+            // List, Set and Map parameters are converted as a
             // method's are (coerceList / coerceSet / coerceMap, typed empty
             // defaults); read with getRequiredArg / getOptionalArgWithDefault,
             // a script's `[Foo(1)]` arrived as a `List<Object?>` and was
@@ -11743,7 +11744,7 @@ class BridgeGenerator {
         }
       }
 
-      // Non-function value type: use D4.coerceMap as before
+      // Non-function value type: use D4.coerceMap
       final coerceMethod = isNullable ? 'D4.coerceMapOrNull' : 'D4.coerceMap';
       if (param.isRequired) {
         buffer.writeln(
@@ -12536,7 +12537,7 @@ class BridgeGenerator {
         }
       }
 
-      // Non-function value type: use D4.coerceMap as before
+      // Non-function value type: use D4.coerceMap
       final coerceMethod = isNullable ? 'D4.coerceMapOrNull' : 'D4.coerceMap';
       if (param.isRequired) {
         // GEN-071: Required nullable params only check containsKey, non-nullable also check null
@@ -13130,7 +13131,7 @@ class BridgeGenerator {
       isNullable = true;
     }
 
-    // DGU3: configurable typeMappings escape hatch. A downstream buildkit.yaml
+    // Configurable typeMappings escape hatch. A downstream buildkit.yaml
     // can map an awkward source type to a substitute that is emitted verbatim,
     // without patching the generator (upholds the "fix the generator, not the
     // generated code" rule by giving config a seam). An exact match on the raw
@@ -14563,7 +14564,7 @@ class BridgeGenerator {
     );
   }
 
-  /// RC-7: Emit a parameter-aware enum method adapter with proper collection
+  /// Emit a parameter-aware enum method adapter with proper collection
   /// coercion.
   ///
   /// Instead of `Function.apply(t.method, positional, named)`, this emits
@@ -14820,7 +14821,7 @@ class BridgeGenerator {
     'RunHandler', // R Function(Zone, ZoneDelegate, Zone, R Function())
   };
 
-  /// scd8: the key identifying [ext] in `extensionSourceUris()`.
+  /// The key identifying [ext] in `extensionSourceUris()`.
   ///
   /// Name alone does not identify an extension — two libraries may each
   /// declare `extension Helpers`, and the map would keep only the last, so one
@@ -14837,10 +14838,9 @@ class BridgeGenerator {
   /// The enums that should be bridged: [excludeSourcePatterns] applied, then
   /// GEN-045 name collisions collapsed.
   ///
-  /// BOTH generation modes call this. The pipeline used to sit inline in the
-  /// single-file branch while directory mode read `globals.enums` RAW, so an
-  /// enum declared in an excluded source was bridged anyway — the same bypass
-  /// scd11 fixed for extensions, three lines over (sce44).
+  /// BOTH generation modes call this, so directory mode cannot read
+  /// `globals.enums` RAW and bridge an enum declared in an excluded source —
+  /// the same bypass [_bridgeableExtensions] closes for extensions.
   List<EnumInfo> _bridgeableEnums(
     List<EnumInfo> enums,
     List<String>? excludeSourcePatterns,
@@ -14989,12 +14989,12 @@ class BridgeGenerator {
   /// The extensions that should be bridged: [excludeSourcePatterns] applied,
   /// then duplicates collapsed.
   ///
-  /// BOTH generation modes call this. The pipeline used to sit inline in the
-  /// single-file branch and directory mode had none of it, so a part-declared
-  /// extension was emitted into two output files — one named after the part,
-  /// one after the parent library, each with a complete definition, both
-  /// registered — and `excludeSourcePatterns` never reached extensions at all
-  /// (scd11_ahcm).
+  /// BOTH generation modes call this. Without it a part-declared extension
+  /// would be emitted into two output files — one named after the part, one
+  /// after the parent library, each with a complete definition, both
+  /// registered — and `excludeSourcePatterns` would not reach extensions in
+  /// directory mode (pinned by
+  /// `test/scd11_directory_mode_extensions_test.dart`).
   List<ExtensionInfo> _bridgeableExtensions(
     List<ExtensionInfo> extensions,
     List<String>? excludeSourcePatterns,
@@ -15004,11 +15004,11 @@ class BridgeGenerator {
       filteredExtensions = filteredExtensions.where((e) {
         final sourceUri = _getPackageUri(e.sourceFile);
         // A part-declared extension arrives twice: once tagged with the parent
-        // library, once with the part itself. Matching only the raw URI let
-        // the part's copy survive an exclusion naming the parent — and the
-        // dedupe below then renamed that survivor to the parent, so the
-        // exclusion had no effect at all. Both spellings exclude it, in either
-        // mode (scd11_ahcm).
+        // library, once with the part itself. Matching only the raw URI would
+        // let the part's copy survive an exclusion naming the parent — and the
+        // dedupe below would then rename that survivor to the parent, so the
+        // exclusion would have no effect at all. Both spellings exclude it, in
+        // either mode.
         final parentUri = _resolvePartOfToParent(sourceUri);
         final extName = e.name ?? e.onTypeName;
         for (final uri in {sourceUri, parentUri}) {
@@ -15677,7 +15677,7 @@ class BridgeGenerator {
   /// cast would throw on it while telling the script its valid Dart is not a
   /// function. The helper dispatches on `Callable`, the supertype both
   /// implement, and also handles a plain native `Function` arriving back
-  /// through a bridge. See SCD35.
+  /// through a bridge.
   String _generateFunctionWrapper({
     required String callbackVarName,
     required FunctionTypeInfo funcInfo,
@@ -15836,8 +15836,8 @@ class BridgeGenerator {
       // use FutureOr<Object?> which is assignable to FutureOr<T> where T defaults
       // to Object? (the default upper bound for unbounded type parameters in Dart).
       //
-      // C11 fix: previously this used `FutureOr<Object>` (non-nullable). That
-      // rejected void-returning callbacks like `sf.then((v) { ... })` because
+      // The nullable form matters: a non-nullable `FutureOr<Object>` would
+      // reject void-returning callbacks like `sf.then((v) { ... })` because
       // the void return surfaces as `null` at the boundary, and
       // `extractBridgedArg<FutureOr<Object>>` throws on null. The nullable
       // variant `FutureOr<Object?>` combined with the `castCallbackResult`
@@ -16159,7 +16159,7 @@ class BridgeGenerator {
 
     // Loop over entries
     lines.add('$indent  for (final entry in $rawVarName.entries) {');
-    // RC-4: Use D4.extractBridgedArg for map keys to unwrap BridgedInstance.
+    // Use D4.extractBridgedArg for map keys to unwrap BridgedInstance.
     // Direct `as` cast fails when the key is wrapped in BridgedInstance.
     lines.add(
       "$indent    final k = D4.extractBridgedArg<$keyType>(entry.key, '$localName[key]');",

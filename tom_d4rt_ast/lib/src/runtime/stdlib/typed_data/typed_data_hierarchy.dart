@@ -2,23 +2,22 @@ import 'package:tom_d4rt_ast/runtime.dart';
 
 /// Supertype edges for the whole `dart:typed_data` hierarchy.
 ///
-/// SCB20. Bridges are registered flat and dispatch is per-bridge, so without
-/// these edges a typed-data view knows nothing about the interfaces it
-/// implements. What actually broke, and what did not:
+/// Bridges are registered flat and dispatch is per-bridge, so without these
+/// edges a typed-data view knows nothing about the interfaces it implements:
 ///
-///   * **`is TypedData` threw.** The root was unbridged, so the test raised
-///     `Undefined variable: TypedData` instead of answering. Fixed by
-///     [TypedDataTypedData] plus the edges here.
-///   * **`is Iterable` answered false** on all eleven views.
-///   * **`is List` answered TRUE the whole time**, with no edge present. This
-///     is the part worth understanding before touching this file, because the
-///     original SCB20 report claimed the opposite and a "fix" aimed at that
-///     claim would be aimed at nothing. `BridgedClass.isSubtypeOf` falls back
-///     to asking the *target's* `isAssignable` about the native value
-///     (GEN-075 / GEN-081), and the `List` bridge carries
-///     `isAssignable: (v) => v is List` (GEN-C3c). A native `Uint8List` is a
-///     native `List`, so the fallback answered true. `Iterable`'s bridge has no
-///     predicate, which is the entire reason the two behaved differently.
+///   * **`is TypedData`** needs the root bridge, [TypedDataTypedData], plus the
+///     edges here; without the root the test raises
+///     `Undefined variable: TypedData` instead of answering.
+///   * **`is Iterable` would answer false** on all eleven views without the
+///     edges.
+///   * **`is List` answers TRUE even with no edge.** This is the part worth
+///     understanding before touching this file, because a "fix" aimed at
+///     `is List` would be aimed at nothing. `BridgedClass.isSubtypeOf` falls
+///     back to asking the *target's* `isAssignable` about the native value, and
+///     the `List` bridge carries `isAssignable: (v) => v is List`. A native
+///     `Uint8List` is a native `List`, so the fallback answers true.
+///     `Iterable`'s bridge has no predicate, which is the entire reason the two
+///     behave differently.
 ///
 /// `-> List` is therefore declared here for correctness, not for behaviour: it
 /// makes the hierarchy readable on its own terms instead of depending on the
@@ -30,14 +29,10 @@ import 'package:tom_d4rt_ast/runtime.dart';
 /// assignability could quietly steal dispatch from the concrete views.
 ///
 /// One edge per SDK `implements`, and `Iterable` is NOT among them: it is
-/// reached by following `List -> Iterable`. That edge used to be declared by
-/// `dart:collection`'s registrar, which is why every view here restated the
-/// whole closure — a script importing only `dart:typed_data` had no other path
-/// to `Iterable`. SCD67 moved it to `CoreHierarchyCore`, where the `dart:core`
-/// types it describes actually live, and the closure is unchanged in both
-/// conditions. (The original reason for restating it — that the registry walk
-/// went only one hop past the direct supertypes — stopped being true at SCC19,
-/// which made `isSubtypeOf` read the full closure.)
+/// reached by following `List -> Iterable`, which `CoreHierarchyCore` declares
+/// because the `dart:core` types it describes live there. A script importing
+/// only `dart:typed_data` therefore reaches `Iterable` without any view
+/// restating the closure, because `isSubtypeOf` reads the full closure.
 ///
 /// `ByteData` is the member of this hierarchy that is NOT a list — it
 /// implements `TypedData` and nothing else — which is what makes it the case

@@ -25,10 +25,9 @@ import '../bundle_feature_set.dart';
 ///
 /// A configuration `import 'a.dart' if (dart.library.io) 'b.dart';` is decided
 /// by the environment declarations of the platform that loads the library.
-/// The bundler resolves configurations when it builds the bundle (SCF16,
-/// decided for bundle time), so a bundle is specific to its target: one built
-/// for [vm] carries the `dart.library.io` branch, one built for [web] carries
-/// the default.
+/// The bundler resolves configurations when it builds the bundle, so a
+/// bundle is specific to its target: one built for [vm] carries the
+/// `dart.library.io` branch, one built for [web] carries the default.
 ///
 /// `dart.library.<name>` holds (as `'true'`) when [libraries] contains
 /// `<name>`; any other name is looked up in [declarations].
@@ -133,7 +132,7 @@ class AstBundlerConfig {
   /// The analyzer-free interpreter has no `toSource()`, so a diagnostic about
   /// a node can only QUOTE the script when the bundle carries its source; the
   /// node's offset and length index into it. Without it, a message names the
-  /// module and offset only (SCE236). Off by default: it costs bundle size,
+  /// module and offset only. Off by default: it costs bundle size,
   /// and a release bundle may not want to ship its own source.
   ///
   /// Default: `false`.
@@ -183,8 +182,8 @@ class AstBundlerConfig {
   /// arguments of generic calls, instance creations and collection literals.
   /// The bundle then carries them in [AstBundle.facts], under the
   /// optional `facts` key, which readers that do not know it ignore. A
-  /// runtime uses them where it would otherwise approximate (tom_d4rt_ast,
-  /// ghissues70); see `doc/resolved_bundles.md`.
+  /// runtime uses them where it would otherwise approximate (tom_d4rt_ast);
+  /// see `doc/resolved_bundles.md`.
   ///
   /// Only with [resolve]. Default `true`; no table is written when there is
   /// no fact.
@@ -503,7 +502,7 @@ class AstBundler {
       modules: modules,
       sources: sources,
       facts: _lastResolveReport?.facts,
-      // SCF3 / SCE15: name the producer, so a bundle that misbehaves on a
+      // Name the producer, so a bundle that misbehaves on a
       // device can say which astgen built it. The versioner stamp is the value
       // `astgen --version` prints and that version_stamp_test holds equal to
       // pubspec.yaml, so a bundle cannot disagree with the tool's banner.

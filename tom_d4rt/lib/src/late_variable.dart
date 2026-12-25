@@ -11,11 +11,11 @@ class LateVariable {
   final String _name;
   final bool _isFinal;
 
-  /// ghissues32: the variable is declared `double` / `double?`, so an `int`
+  /// The variable is declared `double` / `double?`, so an `int`
   /// it is initialized or assigned with widens ([ResolvedBinding.widen]).
   final bool _declaredDouble;
 
-  /// setbrace1: the variable is declared `Set` / `Set<E>` / `Set?`, so an
+  /// The variable is declared `Set` / `Set<E>` / `Set?`, so an
   /// empty `{}` it is initialized or assigned with is a set
   /// ([ResolvedBinding.emptyBraceAsSet]).
   final bool _declaredSet;

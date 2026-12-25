@@ -1,5 +1,16 @@
 # Changelog
 
+## 2.1.1
+
+### Changed — shipped text states the current state (asis1)
+
+The doc comments, `doc/` pages and README no longer carry work-item ids,
+history narration or citations of quest documents (`buildkit :check --rule
+docs.as-is --rule docs.no-ai-citations`): each says what the code does now
+and why; guard tests are named by their test file.
+
+Comment and documentation only; no behaviour changes.
+
 ## 2.1.0
 
 ### Changed — the bridges are generated on Flutter 3.50; the package requires Flutter 3.50 (stalelocks3)

@@ -229,7 +229,7 @@ class UserBridgeScanner {
   ///
   /// [onWarning] is called when a D4UserBridge class is found without
   /// the required annotation, and when two user bridges target the same class
-  /// or the same library's globals (DFIN10).
+  /// or the same library's globals.
   UserBridgeScanner({this.onWarning});
 
   /// Get all discovered user bridges.
@@ -359,7 +359,7 @@ class UserBridgeScanner {
     }
   }
 
-  /// DFIN10: warns that a second user bridge took [target] from the first.
+  /// Warns that a second user bridge took [target] from the first.
   ///
   /// The later one is kept, as it always was, so no project's output changes;
   /// what changes is that the dropped one is named. Which one comes later

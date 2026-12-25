@@ -272,6 +272,7 @@ The `per_package_orchestrator.dart` already coordinates per-module generation an
 4. **Generate registration calls** — in each module's `registerBridges()` function, add `D4.registerGenericTypeWrapper('Base', _relaxBase$moduleName)` calls
 
 The orchestrator passes down to each `BridgeGenerator`:
+
 - **`genericBaseTypes`**: Set of class names from prior modules that need relaxer support
 - **`priorModuleTypes`**: Types already covered by prior module factories (to avoid duplicates)
 
@@ -291,7 +292,7 @@ The `_findTypeDispatchParam` method already skips classes with bounded type para
 Using the Flutter bridge modules as an example:
 
 | Module | Wrapper Classes Defined | Factory Cases Added |
-|--------|-------------------------|---------------------|
+| --- | --- | --- |
 | dart_ui | (none — no generic bridged classes in dart:ui) | — |
 | foundation | `$RelaxedValueNotifier`, `$RelaxedSynchronousFuture`, `$RelaxedAsyncSnapshot`, `$RelaxedObjectFlagProperty` | Primitives + foundation types |
 | animation | `$RelaxedAnimation`, `$RelaxedAnimatable`, `$RelaxedConstantTween`, `$RelaxedAlwaysStoppedAnimation` | Primitives + animation + foundation types |
@@ -322,7 +323,7 @@ Members that are `final` fields accessed via getters need getter-only delegation
 Not all generic classes need the same wrapper strategy:
 
 | Pattern | Example | Strategy |
-|---------|---------|----------|
+| --- | --- | --- |
 | Simple read-only | `Animation<T>` | Extend, delegate `value` getter with cast |
 | Mutable state | `ValueNotifier<T>` | Extend, delegate with bidirectional sync |
 | Resolve interface | `WidgetStateProperty<T>` | Implement, delegate `resolve()` with cast |
@@ -331,6 +332,7 @@ Not all generic classes need the same wrapper strategy:
 | Complex hierarchy | `Route<T>` | Extend if simple constructor exists, implement otherwise |
 
 The generator should detect which pattern applies based on:
+
 - Whether the class is abstract (→ implement) or concrete (→ extend)
 - Whether a no-arg or single-arg super constructor exists (→ extend) or not (→ implement)
 - How `T` appears in member signatures (return only vs. parameter vs. both)
@@ -362,6 +364,7 @@ d4rtgen:
 ```
 
 When `generateRelaxers` is true, the generator:
+
 1. Identifies all generic base types with GEN-075 switches
 2. Generates wrapper classes in `relaxerOutputPath` for those owned by this package
 3. Generates per-module factory functions in each module's bridge file
@@ -386,7 +389,7 @@ This section describes how users can extend the relaxer system to cover these ca
 The UserBridge override system and the user relaxer extension system solve different problems:
 
 | System | Solves | Scope |
-|--------|--------|-------|
+| --- | --- | --- |
 | **UserBridge Overrides** | Broken or suboptimal auto-generated bridge members (constructors, getters, methods) | Per class, per member |
 | **User Relaxer Extensions** | Missing type argument cases in generic wrapper factories | Per generic base type, per type argument |
 
@@ -431,7 +434,7 @@ flowchart TB
 Following the same discovery pattern as UserBridge overrides, user relaxer files are discovered by convention:
 
 | Location | File Pattern | Purpose |
-|----------|-------------|---------|
+| --- | --- | --- |
 | `{output_dir}/user_relaxers/` | `{base_type}_user_relaxer.dart` | User-added type arg cases for a specific wrapper |
 | `{output_dir}/user_relaxers/` | `custom_relaxers.dart` | User-defined wrapper classes for types not in generated bridges |
 | `{output_dir}/` | `*_user_relaxer.dart` | Alternative location (flat) |
@@ -629,27 +632,27 @@ When processing a downstream package or module, the generator:
 3. **Compares `Arg` types against prior modules** — if `Arg` is new (not covered upstream), it's a candidate
 4. **Emits a supplementary factory function** referencing the upstream wrapper class:
 
-```dart
-// Generated in firebase_bridges.b.dart (downstream package)
-// Uses $RelaxedAnimation from upstream tom_d4rt_flutterm package
-import 'package:tom_d4rt_flutterm/src/bridges/relaxers.b.dart'
-    show $RelaxedAnimation;
+   ```dart
+   // Generated in firebase_bridges.b.dart (downstream package)
+   // Uses $RelaxedAnimation from upstream tom_d4rt_flutterm package
+   import 'package:tom_d4rt_flutterm/src/bridges/relaxers.b.dart'
+       show $RelaxedAnimation;
 
-Object? _relaxAnimation$firebase(Object value, String innerTypeArg) {
-  if (value is! Animation) return null;
-  return switch (innerTypeArg) {
-    'FirebaseTimestamp' => $RelaxedAnimation<FirebaseTimestamp>(value),
-    'FirebaseUser' => $RelaxedAnimation<FirebaseUser>(value),
-    _ => null,
-  };
-}
-```
+   Object? _relaxAnimation$firebase(Object value, String innerTypeArg) {
+     if (value is! Animation) return null;
+     return switch (innerTypeArg) {
+       'FirebaseTimestamp' => $RelaxedAnimation<FirebaseTimestamp>(value),
+       'FirebaseUser' => $RelaxedAnimation<FirebaseUser>(value),
+       _ => null,
+     };
+   }
+   ```
 
 5. **Adds the registration** in the downstream package's `registerBridges()`:
 
-```dart
-D4.registerGenericTypeWrapper('Animation', _relaxAnimation$firebase);
-```
+   ```dart
+   D4.registerGenericTypeWrapper('Animation', _relaxAnimation$firebase);
+   ```
 
 ### Complete Registration Order
 
@@ -693,7 +696,7 @@ d4rtgen:
 
 ### Complete File Structure
 
-```
+```text
 lib/
   src/
     bridges/
@@ -762,7 +765,7 @@ flowchart TB
 The generic type relaxer runtime APIs — `registerGenericTypeWrapper()`, `_genericTypeWrappers`/`_genericTypeWrapperLists`, and the GEN-079 resolution path in `extractBridgedArg` — live in **tom_d4rt_ast** (specifically in the `D4` class). Any changes to these APIs **must** be propagated to keep the three packages in sync:
 
 | Package | Role | Sync Requirement |
-|---------|------|-------------------|
+| --- | --- | --- |
 | **tom_d4rt_ast** | Runtime implementation — owns the actual wrapper registry, factory lists, and `extractBridgedArg` integration | Primary: changes originate here |
 | **tom_d4rt** | Public-facing API — re-exports tom_d4rt_ast types and provides the interpreter entry point | Must mirror all public API additions/changes from tom_d4rt_ast |
 | **tom_d4rt_exec** | Execution engine — provides forwarding calls to tom_d4rt_ast | Must add forwarding methods for any new/changed APIs so its consumers see the same interface |
@@ -837,7 +840,7 @@ See [proxy_class_generation.md](proxy_class_generation.md) for full details.
 > relaxer code and replaces it with auto-generated equivalents.
 
 | Aspect | Current (Hand-Written — to be deleted) | Target (Auto-Generated — full replacement) |
-|--------|----------------------|------------------------|
+| --- | --- | --- |
 | Wrapper classes | 3 (manual) | ~28 (all generic base types, auto-generated) |
 | Factory cases | ~35 switch cases (manual) | All known type args per module (auto-generated) |
 | New module support | Edit relaxers file by hand | Just regenerate — new types picked up automatically |
@@ -846,6 +849,7 @@ See [proxy_class_generation.md](proxy_class_generation.md) for full details.
 | User extensibility | Must edit shared file | Separate user relaxer files, never overwritten |
 | Cross-package extension | Not supported | Downstream packages add factories additively |
 | Runtime lookup | Single factory per base type | List of factories with lazy index map |
+
 ## Hand-Written Files (To Be Removed After Auto-Generation)
 
 > **IMPORTANT:** The following hand-written files contain manual implementations that
@@ -857,6 +861,7 @@ See [proxy_class_generation.md](proxy_class_generation.md) for full details.
 **Purpose:** Hand-written GEN-079 type-relaxing wrapper classes and factory functions for 3 generic base types.
 
 **Contents:**
+
 - `registerGenericTypeRelaxers()` — registers 3 wrapper factories with `D4.registerGenericTypeWrapper`
 - `_RelaxedWSP<V>` — wrapper for `WidgetStateProperty<V>` (implements, delegates `resolve()`)
 - `_RelaxedAnimation<V>` — wrapper for `Animation<V>` (extends, delegates `value`, `status`, listeners)
@@ -868,21 +873,22 @@ See [proxy_class_generation.md](proxy_class_generation.md) for full details.
 
 ### File 2: `tom_d4rt_flutterm/lib/src/d4rt_runtime_registrations.dart`
 
-**Purpose:** Hand-written runtime registrations for interface proxies (RC-1), type coercions (RC-3), generic constructor factories (RC-2), and supplementary methods.
+**Purpose:** Hand-written runtime registrations for interface proxies, type coercions, generic constructor factories, and supplementary methods.
 
 **Contents:**
+
 - `registerD4rtRuntimeExtensions()` — entry point calling 4 sub-registration functions
-- **RC-1 Interface Proxies** (4 registrations):
+- **Interface Proxies** (4 registrations):
   - `TickerProvider` — proxy delegating `createTicker()` to interpreter
   - `CustomClipper` — proxy delegating `getClip()`, `shouldReclip()`
   - `StatelessWidget` — proxy delegating `build()` to interpreter
   - `StatefulWidget` — proxy delegating `createState()` with full lifecycle
-- **RC-1 Proxy Widget Classes** (3 classes):
+- **Proxy Widget Classes** (3 classes):
   - `_InterpretedStatelessWidget`, `_InterpretedStatefulWidget`, `_InterpretedState`
-- **RC-3 Type Coercions** (2 registrations):
+- **Type Coercions** (2 registrations):
   - `painting.TextStyle` → `dart:ui.TextStyle` (via `getTextStyle()`)
   - `painting.StrutStyle` → `dart:ui.StrutStyle` (field-by-field conversion)
-- **RC-2 Generic Constructor Factories** (4 registrations):
+- **Generic Constructor Factories** (4 registrations):
   - `GlobalKey<T>` — type-dispatch for `NavigatorState`, `FormState`, `ScaffoldState`
   - `ValueKey<T>` — type-dispatch for `String`, `int`
   - `ValueNotifier<T>` — type-dispatch for `dynamic`, `String`, `int`, `double`, `bool`
@@ -892,9 +898,10 @@ See [proxy_class_generation.md](proxy_class_generation.md) for full details.
   - `ChangeNotifier.hasListeners` — @protected getter access
 
 **Replacement:** Each section has a different auto-generation path:
-- **RC-1 Interface Proxies + Widget Proxies:** Covered by the proxy generator (`GEN-083`). The `generateProxies` config in `buildkit.yaml` already lists proxy target classes. Once the proxy generator can emit interface proxy registrations and widget delegation classes, this section can be auto-generated.
-- **RC-3 Type Coercions:** Cross-package type coercions are specific to Flutter's split-package architecture (`dart:ui` vs `painting`). These may need to remain hand-written or require a new coercion discovery mechanism in the generator.
-- **RC-2 Generic Constructor Factories:** Not yet auto-generated. See [generic_constructor_and_other_extensions.md](generic_constructor_and_other_extensions.md) for full analysis.
+
+- **Interface Proxies + Widget Proxies:** Covered by the proxy generator (`GEN-083`). The `generateProxies` config in `buildkit.yaml` already lists proxy target classes. Once the proxy generator can emit interface proxy registrations and widget delegation classes, this section can be auto-generated.
+- **Type Coercions:** Cross-package type coercions are specific to Flutter's split-package architecture (`dart:ui` vs `painting`). These may need to remain hand-written or require a new coercion discovery mechanism in the generator.
+- **Generic Constructor Factories:** Not yet auto-generated. See [generic_constructor_and_other_extensions.md](generic_constructor_and_other_extensions.md) for full analysis.
 - **Supplementary Methods:** `@protected` methods are deliberately excluded by the bridge generator. A supplementary method scanner could detect these automatically, but the cases are few enough that hand-writing may be acceptable.
 
 ## Gap Analysis: Implementation vs. Design
@@ -908,7 +915,7 @@ See [proxy_class_generation.md](proxy_class_generation.md) for full details.
 ### Phase 1: Runtime Changes
 
 | Design Item | Status | Evidence |
-|------------|--------|---------|
+| --- | --- | --- |
 | `_genericTypeWrappers` is `Map<String, List<Factory>>` (list-based) | **Implemented** | `tom_d4rt_ast d4.dart:122` — `Map<String, List<GenericTypeWrapperFactory>>` |
 | `registerGenericTypeWrapper` appends to list | **Implemented** | `d4.dart:191` — `(_genericTypeWrappers[baseTypeName] ??= []).add(factory)` |
 | GEN-079 resolution iterates factory list | **Implemented** | `d4.dart:744-752` — `for (final factory in factories)` loop |
@@ -920,7 +927,7 @@ See [proxy_class_generation.md](proxy_class_generation.md) for full details.
 ### Phase 2: Generator Changes
 
 | Design Item | Status | Evidence |
-|------------|--------|---------|
+| --- | --- | --- |
 | **Component 1:** Wrapper class generation using analyzer member introspection | **Implemented** | `relaxer_generator.dart` generates `$Relaxed*` classes — 42 wrapper classes in `flutter_relaxers.b.dart`. Uses extends-vs-implements strategy based on constructor suitability. |
 | **Component 2:** Per-module factory functions (`_relax{Base}${module}`) | **Implemented** | 124 per-module factory functions generated in `flutter_relaxers.b.dart` with correct naming pattern |
 | **Component 3:** `registerRelaxers()` function with all registration calls | **Implemented** | Generated `registerRelaxers()` emits all `D4.registerGenericTypeWrapper()` calls, invoked from `flutter_d4rt.dart:54` |
@@ -935,7 +942,7 @@ See [proxy_class_generation.md](proxy_class_generation.md) for full details.
 ### Phase 3: Regenerate and Validate
 
 | Design Item | Status | Evidence |
-|------------|--------|---------|
+| --- | --- | --- |
 | Hand-written `generic_type_relaxers.dart` deleted | **Implemented** | File no longer exists — confirmed via filesystem check |
 | `registerGenericTypeRelaxers()` call removed | **Implemented** | `flutter_d4rt.dart:54` now calls `registerRelaxers()` (auto-generated) instead |
 | Auto-generated `flutter_relaxers.b.dart` covers all types | **Implemented** | 42 wrapper classes, 124 factory functions, 124 `registerGenericTypeWrapper` calls |
@@ -944,7 +951,7 @@ See [proxy_class_generation.md](proxy_class_generation.md) for full details.
 ### Summary of Remaining Gaps
 
 | Gap | Severity | Recommendation |
-|-----|----------|---------------|
+| --- | --- | --- |
 | **Lazy index map** not implemented | **Low** | Optional optimization. Sequential factory iteration is fast in practice (1–3 iterations). Implement only if profiling shows hot path. |
 | **Orchestrator tracking** of generic base types | **Low** | Current approach works via parameter passing. Adding orchestrator-level tracking would improve code organization but doesn't affect correctness or completeness. |
 | **`generateRelaxers` config flag** missing | **None** | Always-on generation when `relaxerOutputPath` is set is simpler and sufficient. |
@@ -962,7 +969,8 @@ The design document's core functionality is **fully implemented**:
 The remaining gaps are all **optional optimizations or organizational preferences** (lazy index map, orchestrator-level tracking, dedicated scanner class). None affect correctness or coverage.
 
 **Not covered by this document** (see [generic_constructor_and_other_extensions.md](generic_constructor_and_other_extensions.md)):
-- RC-2 generic constructor factory auto-generation (`registerGenericConstructor`)
-- RC-1 interface proxy auto-generation (`registerInterfaceProxy`)
-- RC-3 type coercion registrations
-- RC-5 supplementary method registrations
+
+- Generic constructor factory auto-generation (`registerGenericConstructor`)
+- Interface proxy auto-generation (`registerInterfaceProxy`)
+- Type coercion registrations
+- Supplementary method registrations

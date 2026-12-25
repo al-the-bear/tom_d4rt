@@ -7,20 +7,20 @@ import 'certificate_permission_helper.dart';
 
 /// Bridged `dart:io` `X509Certificate`.
 ///
-/// SCD171: `HttpRequest.certificate` and `HttpClientResponse.certificate` were
-/// already bridged and already returned one of these, with no bridge claiming
-/// the type — so on an HTTPS connection every member call on the result failed
-/// with `Undefined property or method ... on _X509CertificateImpl`.
+/// `HttpRequest.certificate` and `HttpClientResponse.certificate` return one of
+/// these; without a bridge claiming the type, every member call on the result
+/// would fail on an HTTPS connection with
+/// `Undefined property or method ... on _X509CertificateImpl`.
 ///
-/// IT FAILED SILENTLY, which is why it outlived the sweep that exists to catch
-/// exactly this. SCC24 walks the bridged getters looking for unclaimed native
-/// types, and it skips nulls; `certificate` is null on a plain-HTTP request, so
-/// the sweep saw nothing to complain about. SCD171 gives the sweep a live
-/// instance from a real handshake, so the blind spot is closed for this type.
+/// IT WOULD FAIL SILENTLY for the native-name sweep that exists to catch
+/// exactly this: the sweep walks the bridged getters looking for unclaimed
+/// native types, and it skips nulls, and `certificate` is null on a plain-HTTP
+/// request. So the sweep is given a live instance from a real handshake.
 ///
 /// `nativeNames` IS NOT WHAT MAKES THIS WORK, and that was measured rather than
-/// assumed: removing it leaves both the round-trip test and the SCC24 sweep
-/// green, because `isAssignable` already claims `_X509CertificateImpl` — it
+/// assumed: removing it leaves both the round-trip test and the native-name
+/// sweep green, because `isAssignable` already claims `_X509CertificateImpl` —
+/// it
 /// implements the public interface, so the predicate answers true for it. The
 /// entry is kept because every sibling `dart:io` bridge carries one for its
 /// impl type and because it still claims the type if the predicate is ever
@@ -48,10 +48,10 @@ class X509CertificateIo {
 
 /// Bridged `dart:io` `TlsProtocolVersion`.
 ///
-/// SCD171: registered because `SecurityContext.minimumTlsProtocolVersion`
+/// Registered because `SecurityContext.minimumTlsProtocolVersion`
 /// returns one, and an unclaimed return type is inert — every member call on
 /// it fails with `Undefined property or method ...`, which is the defect shape
-/// SCC24 exists to catch. It caught this one the moment the getter was added.
+/// the native-name sweep exists to catch.
 ///
 /// The SDK class has no public instance members at all: two `static const`
 /// values, a private field and a private factory. So the bridge is the two
@@ -73,13 +73,12 @@ class TlsProtocolVersionIo {
 
 /// Bridged `dart:io` `SecurityContext`.
 ///
-/// SCD171: three adapters cast a parameter to this type — `HttpServer`'s
-/// `bindSecure` third positional and `HttpClient`'s `context` named argument —
-/// and nothing registered it, so a script had no way to construct the value
-/// they demand and both entry points were unreachable.
+/// Three adapters cast a parameter to this type — `HttpServer`'s `bindSecure`
+/// third positional and `HttpClient`'s `context` named argument — so without
+/// this bridge a script would have no way to construct the value they demand
+/// and both entry points would be unreachable.
 ///
-/// THE FOUR FILE-READING MEMBERS GO THROUGH THE FILESYSTEM GATE, and that is
-/// the reason this todo was sequenced after SCD170 rather than beside it.
+/// THE FOUR FILE-READING MEMBERS GO THROUGH THE FILESYSTEM GATE.
 /// `usePrivateKey`, `useCertificateChain`, `setTrustedCertificates` and
 /// `setClientAuthorities` each take a PATH and read it. Handing the path
 /// straight to the SDK would let a script scoped to one directory read a
@@ -225,7 +224,7 @@ class SecurityContextIo {
           );
         }
         (target as SecurityContext).setAlpnProtocols(
-          // SCD70: coerce, not cast — a list literal written in a script is a
+          // Coerce, not cast — a list literal written in a script is a
           // `_List<Object?>` whatever its entries hold.
           D4.coerceList<String>(positionalArgs[0], 'protocols'),
           positionalArgs[1] as bool,

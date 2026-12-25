@@ -35,11 +35,11 @@ class InterpretedClass implements Callable, RuntimeType {
   final bool isAbstract;
   List<InterpretedClass> interfaces;
   final bool isMixin;
-  // RC-7: Accept both InterpretedClass and BridgedClass for mixin on-clause.
+  // Accept both InterpretedClass and BridgedClass for mixin on-clause.
   List<RuntimeType> onClauseTypes;
   List<InterpretedClass> mixins;
 
-  /// ghissues32: the instance fields declared `double` / `double?` in this
+  /// The instance fields declared `double` / `double?` in this
   /// class, its superclasses and its mixins - the fields an `int` widens in.
   /// Computed on first use (instances are created after every class of the
   /// library is declared, so the hierarchy is complete by then) and kept.
@@ -54,16 +54,17 @@ class InterpretedClass implements Callable, RuntimeType {
   };
   Set<String>? _doubleFieldNames;
 
-  /// nsmset1: [getInstanceFieldNames], computed once - every instance field
+  /// [getInstanceFieldNames], computed once - every instance field
   /// this class, its superclasses and their mixins declare.
   Set<String> get instanceFieldNames =>
       _instanceFieldNames ??= getInstanceFieldNames();
   Set<String>? _instanceFieldNames;
 
-  /// nsmset1: whether a bridged superclass or bridged mixin of this class or
+  /// Whether a bridged superclass or bridged mixin of this class or
   /// one of its superclasses has a setter [name]. With no native object to
   /// run it on, such a write is kept on the instance (as a read of the
-  /// bridged getter answers the RC-9 fallback); it is not an undeclared name.
+  /// bridged getter answers the no-target fallback); it is not an
+  /// undeclared name.
   bool bridgedSetterDeclared(String name, InterpreterVisitor? visitor) {
     for (InterpretedClass? c = this; c != null; c = c.superclass) {
       for (final bridged in [?c.bridgedSuperclass, ...c.bridgedMixins]) {
@@ -134,7 +135,7 @@ class InterpretedClass implements Callable, RuntimeType {
         .toList();
   }
 
-  /// SCE130: [lenient] records an unresolvable bound as `null` rather than
+  /// [lenient] records an unresolvable bound as `null` rather than
   /// rethrowing. Pass 1 passes it, and [resolveDeferredTypeParameterBounds]
   /// repairs the miss in pass 2 once imports and type aliases exist.
   static Map<String, RuntimeType?> extractTypeParameterBounds(
@@ -173,7 +174,7 @@ class InterpretedClass implements Callable, RuntimeType {
               "[InterpretedClass._extractTypeParameterBounds] Failed to resolve bound for '$paramName': $e",
             );
           }
-          // SCE130: see the doc above — pass 1 defers, pass 2 repairs.
+          // See the doc above — pass 1 defers, pass 2 repairs.
           if (!lenient) rethrow;
           bound = null;
         }
@@ -185,7 +186,7 @@ class InterpretedClass implements Callable, RuntimeType {
     return bounds;
   }
 
-  /// SCE130: resolve any bound pass 1 had to leave unresolved.
+  /// Resolve any bound pass 1 had to leave unresolved.
   ///
   /// A class's type-parameter bounds are resolved once, when pass 1 creates
   /// the placeholder, and nothing ever re-extracts them — so
@@ -261,7 +262,7 @@ class InterpretedClass implements Callable, RuntimeType {
   /// The visitor that declared this class, kept so a script's own `toString()`
   /// override can still be dispatched after the interpreter has unwound.
   ///
-  /// SCD72. `InterpretedInstance.toString()` is a plain `Object` override with
+  /// `InterpretedInstance.toString()` is a plain `Object` override with
   /// nowhere to receive a visitor, and dispatching to interpreted code needs
   /// one — which is why the diagnostic form was all a host ever saw. Measured:
   /// inside a `D4rt.onUncaughtError` hook, `D4.activeVisitor` is NULL, because
@@ -341,7 +342,7 @@ class InterpretedClass implements Callable, RuntimeType {
     _freezeTable(constructors);
   }
 
-  /// ghissues46: whether this class has a `noSuchMethod` other than
+  /// Whether this class has a `noSuchMethod` other than
   /// Object's - declared here, by a mixin or a superclass, or by a bridged
   /// superclass or bridged mixin. Dart then gives the class a forwarder for
   /// every member its interfaces and abstract superclasses leave
@@ -350,7 +351,7 @@ class InterpretedClass implements Callable, RuntimeType {
       findInstanceMethod('noSuchMethod') != null ||
       bridgedNoSuchMethodSource() != null;
 
-  /// ghissues92: whether [name] is a setter of this class's interface that
+  /// Whether [name] is a setter of this class's interface that
   /// Dart implements by a noSuchMethod forwarder. The class has a
   /// noSuchMethod other than Object's, no field of its own chain is named
   /// [name], and the class, a superclass, a mixin or an implemented interface
@@ -385,7 +386,7 @@ class InterpretedClass implements Callable, RuntimeType {
     return false;
   }
 
-  /// ghissues92: whether this class declares an instance field [name] that
+  /// Whether this class declares an instance field [name] that
   /// has a setter: neither final nor const, or `late final` without an
   /// initializer.
   bool _declaresAssignableField(String name) {
@@ -401,7 +402,7 @@ class InterpretedClass implements Callable, RuntimeType {
     return false;
   }
 
-  /// ghissues46: the bridged class (a superclass or a mixin on the chain)
+  /// The bridged class (a superclass or a mixin on the chain)
   /// whose `noSuchMethod` an instance of this class answers a missing member
   /// with when no interpreted class on the chain declares one.
   BridgedClass? bridgedNoSuchMethodSource() {
@@ -445,7 +446,7 @@ class InterpretedClass implements Callable, RuntimeType {
 
   /// The member [name] an instance of this class runs: the class's own
   /// declaration, then the applied mixins (last first), then the superclass
-  /// chain. ghissues92: an abstract declaration never hides a concrete one
+  /// chain. An abstract declaration never hides a concrete one
   /// found further along (`mixin M on Base { set width(int v); }` keeps
   /// Base's setter); an abstract member is answered only when nothing
   /// implements it, and then binds as a noSuchMethod forwarder when the
@@ -652,7 +653,7 @@ class InterpretedClass implements Callable, RuntimeType {
   ) {
     List<RuntimeType> effective;
     if (providedTypeArguments == null || providedTypeArguments.isEmpty) {
-      // SCF27: no type argument was WRITTEN (`Box(3)`), and a class type
+      // No type argument was WRITTEN (`Box(3)`), and a class type
       // argument is not inferred here, so each parameter is `dynamic` — the
       // interpreter's "unknown", not a claim that the argument is `Object`.
       // Measuring an unknown against a bound refused every construction of a
@@ -742,7 +743,7 @@ class InterpretedClass implements Callable, RuntimeType {
               final isLate = fieldDecl.fields.lateKeyword != null;
               final isFinal = fieldDecl.fields.keyword?.lexeme == 'final';
 
-              // ghissues32: an `int` bound to a `double` field widens.
+              // An `int` bound to a `double` field widens.
               final declaredDouble = ResolvedBinding.declaresDouble(
                 fieldDecl.fields.type,
               );
@@ -823,7 +824,7 @@ class InterpretedClass implements Callable, RuntimeType {
                       visitor,
                     );
                     // Set (or overwrite) the field on the instance;
-                    // ghissues32: an `int` bound to a `double` field widens.
+                    // An `int` bound to a `double` field widens.
                     instance._fields[fieldName] = ResolvedBinding.fieldValue(
                       fieldDecl.fields.type,
                       value,
@@ -896,7 +897,7 @@ class InterpretedClass implements Callable, RuntimeType {
     // 2. Find the UNNAMED constructor
     var constructor = unnamedConstructor; // Look for the default constructor
 
-    // RC-4: If no unnamed constructor found but the class has exactly one
+    // If no unnamed constructor found but the class has exactly one
     // constructor (named), use it as fallback. This handles cases like
     // private classes with only a named const constructor (e.g.,
     // _ThemePreset({required this.id, ...})) that are called dynamically.
@@ -925,7 +926,7 @@ class InterpretedClass implements Callable, RuntimeType {
           typeArguments,
         );
       } on RuntimeD4rtException catch (e) {
-        // SCD34: carry the preserved trace across the re-wrap. This clause is
+        // Carry the preserved trace across the re-wrap. This clause is
         // what the bridged-super-constructor path actually returns to the
         // script, so dropping the trace here undoes the forwarding done at
         // the site that raised it. The *value* is deliberately not carried:
@@ -961,7 +962,8 @@ class InterpretedClass implements Callable, RuntimeType {
         // No error needed here.
       }
 
-      // RC-5 Path B: Also check for bridged superclass when no explicit constructor.
+      // Also check for a bridged superclass when there is no explicit
+      // constructor.
       // When an interpreted class extends a bridged class (e.g., CounterNotifier
       // extends ChangeNotifier) and has no explicit constructor, the bridged
       // superclass's default constructor must still be called to initialize
@@ -1080,7 +1082,7 @@ class InterpretedClass implements Callable, RuntimeType {
 
   /// Returns a set of all instance field names in this class and its superclass chain.
   /// Fields implicitly provide getters (and setters for non-final fields).
-  /// G-DOV2-6 FIX: Walk the superclass chain to find fields from parent classes.
+  /// Walks the superclass chain to find fields from parent classes.
   Set<String> getInstanceFieldNames() {
     final fieldNames = <String>{};
     InterpretedClass? current = this;
@@ -1112,7 +1114,7 @@ class InterpretedClass implements Callable, RuntimeType {
   /// Returns a map representing all members required by the interfaces implemented
   /// by this class and its superclasses, including those from super-interfaces.
   /// Key: member name, Value: String indicating type ('method', 'getter', 'setter')
-  /// ghissues71: whether the interface member [name] binds this class. A
+  /// Whether the interface member [name] binds this class. A
   /// library's `_` members are private to it, so they are part of the
   /// interface only for a class of the same library: string_scanner's
   /// `SpanScanner implements LineScanner` need not implement LineScanner's
@@ -1260,14 +1262,14 @@ class InterpretedClass implements Callable, RuntimeType {
     'runtimeType',
   };
 
-  /// ghissues77: whether this class has [name] without declaring it - from
+  /// Whether this class has [name] without declaring it - from
   /// `Object` (an interface that declares `toString` concretely, package
   /// collection's `DelegatingSet`, asks nothing of an implementing class),
   /// or from a bridged superclass or mixin ([bridgedProvides]).
   bool providesMember(String name, InterpreterVisitor? visitor) =>
       objectMemberNames.contains(name) || bridgedProvides(name, visitor);
 
-  /// ghissues77: whether a bridged superclass or bridged mixin on this
+  /// Whether a bridged superclass or bridged mixin on this
   /// class's chain provides the member [name] (with the bridge's registered
   /// supertypes): package collection's
   /// `EmptyUnmodifiableSet extends IterableBase<E> ... implements UnmodifiableSetView<E>`
@@ -1415,11 +1417,10 @@ Object? callInterpretedToString(
 /// Dispatches to a script's `toString()` when there is one, and falls back to
 /// [fallback] otherwise.
 ///
-/// SCD72 wrote this for `InterpretedInstance` and SCE116 shared it with
-/// `InterpretedEnumValue` and `InterpretedExtensionTypeInstance`, which had the
-/// same defect in the same file. Every line is here for a measured reason and
-/// the reasons apply unchanged to all three; a third and fourth copy would have
-/// been three and four places for the next correction to land in.
+/// Shared by `InterpretedInstance`, `InterpretedEnumValue` and
+/// `InterpretedExtensionTypeInstance`. Every line is here for a measured
+/// reason and the reasons apply unchanged to all three; separate copies would
+/// be three places for the next correction to land in.
 ///
 /// THIS FUNCTION DOES NOT THROW FOR ANYTHING RECOVERABLE, and that is a
 /// deliberate divergence from [callInterpretedToString], which is what
@@ -1430,11 +1431,11 @@ Object? callInterpretedToString(
 /// `Error.safeToString`.
 ///
 /// `StackOverflowError` AND `OutOfMemoryError` ARE RETHROWN, and the reason is
-/// measured rather than principled. SCD72's first draft caught everything, and
-/// a pair of mutually-interpolating objects (`A.toString() => 'A:$b'`,
-/// `B.toString() => 'B:$a'`) stopped raising `StackOverflowError` and started
-/// HANGING: the overflow unwound into this catch, the fallback was returned,
-/// the caller resumed on a stack that was still full, and it overflowed again —
+/// measured rather than principled. Catching everything makes a pair of
+/// mutually-interpolating objects (`A.toString() => 'A:$b'`,
+/// `B.toString() => 'B:$a'`) stop raising `StackOverflowError` and start
+/// HANGING: the overflow unwinds into this catch, the fallback is returned,
+/// the caller resumes on a stack that is still full, and it overflows again —
 /// forever. Swallowing an unrecoverable VM error turns a fast crash into a
 /// livelock, which is the one outcome worse than the exception. Those two
 /// propagate; everything a script can actually do is caught.
@@ -1451,7 +1452,7 @@ String renderInterpretedToString({
   if (method == null) return fallback();
   // No visitor means no way to run interpreted code. It is stored on the
   // declaring TYPE rather than taken from the ambient `D4.activeVisitor`,
-  // which SCD72 measured to be null inside an `onUncaughtError` hook.
+  // which is null inside an `onUncaughtError` hook.
   if (visitor == null) return fallback();
   if (!_renderingToString.add(target)) return fallback();
   try {
@@ -1481,7 +1482,7 @@ class InterpretedInstance implements RuntimeValue {
 
   /// The native object created by a bridged superclass constructor.
   ///
-  /// SCF31: setting it records the pair, so a native object handed back by
+  /// Setting it records the pair, so a native object handed back by
   /// framework code can be recognised as this instance — see
   /// [D4.ownerOfSuperObject]. Recorded here rather than where the object
   /// crosses out, because it can come back through a path that never sent it.
@@ -1494,7 +1495,7 @@ class InterpretedInstance implements RuntimeValue {
   Object? _bridgedSuperObject;
 
   /// The stack trace recorded when this instance was first thrown, for an
-  /// instance whose bridged super-object is an [Error] (SCF39).
+  /// instance whose bridged super-object is an [Error].
   ///
   /// Dart sets `Error.stackTrace` on the first throw. The native super-object
   /// is never thrown — the interpreter throws this instance — and its
@@ -1513,7 +1514,7 @@ class InterpretedInstance implements RuntimeValue {
   /// A bridged super-object that does not override `toString` — a plain
   /// `Error` — renders as `Instance of 'Error'`, describing the NATIVE class.
   /// Dart's default names the runtime class, which is the interpreted one, so
-  /// that answer must not reach the script (SCF39).
+  /// that answer must not reach the script.
   static bool _isObjectDefaultToString(Object native) =>
       native.toString() == "Instance of '${native.runtimeType}'";
 
@@ -1522,14 +1523,14 @@ class InterpretedInstance implements RuntimeValue {
   /// when [native] overrides it (`ArgumentError`'s message is a real answer).
   ///
   /// The one place the rule lives: a member read, `super.toString()` and
-  /// interpolation all ask it (SCF39).
+  /// interpolation all ask it.
   String? defaultToStringOver(Object native) =>
       _isObjectDefaultToString(native) ? _diagnosticString : null;
 
   /// What an instance with no script `toString` renders as. An `Error`
   /// subclass answers its native super-object's `toString` when that is a
   /// real override (`ArgumentError`, `StateError`), as the inherited member
-  /// does in Dart; otherwise the interpreter's default. ghissues71: so does a
+  /// does in Dart; otherwise the interpreter's default. So does a
   /// subclass of a bridged map or iterable (path's `PathMap extends MapView`
   /// prints its entries).
   String get _defaultString {
@@ -1548,8 +1549,8 @@ class InterpretedInstance implements RuntimeValue {
 
   /// The native object a member inherited from the bridged class
   /// [bridgedTypeName] runs on: the native super-object, else the native
-  /// proxy, else a receiver proxy for that class ([D4.markProxyIsReceiver],
-  /// ghissues25). Null when there is none.
+  /// proxy, else a receiver proxy for that class ([D4.markProxyIsReceiver]).
+  /// Null when there is none.
   Object? nativeReceiverFor(
     String bridgedTypeName,
     InterpreterVisitor? visitor,
@@ -1558,7 +1559,7 @@ class InterpretedInstance implements RuntimeValue {
       nativeProxy ??
       _receiverProxyFor(bridgedTypeName, visitor);
 
-  /// ghissues77: the native object that gives this instance its shape - the
+  /// The native object that gives this instance its shape - the
   /// native super-object, else the receiver proxy of a `dart:collection`
   /// base or `Iterable` on its class chain (an `IterableBase` subclass is
   /// read, printed and `is`-checked as the iterable its proxy is). Null when
@@ -1583,7 +1584,7 @@ class InterpretedInstance implements RuntimeValue {
     return walk(klass);
   }
 
-  /// ghissues77: the receiver proxy, created with [visitor], else the
+  /// The receiver proxy, created with [visitor], else the
   /// visitor that declared the class, else the active one - a member lookup
   /// made without a visitor (`l..add(1)`) still reaches it.
   Object? _receiverProxyFor(String bridgedTypeName, InterpreterVisitor? visitor) {
@@ -1593,7 +1594,7 @@ class InterpretedInstance implements RuntimeValue {
         : D4.receiverProxyFor(bridgedTypeName, this, effective);
   }
 
-  /// ghissues46: answers [invocation] - a member this instance's class does
+  /// Answers [invocation] - a member this instance's class does
   /// not have - with its `noSuchMethod`: an interpreted one, else the one a
   /// bridged superclass or mixin declares, run on the native object. Returns
   /// [noNoSuchMethod] when the class has neither (Object's noSuchMethod: the
@@ -1623,7 +1624,7 @@ class InterpretedInstance implements RuntimeValue {
     );
   }
 
-  /// ghissues46: whether [member], found for this instance, is an abstract
+  /// Whether [member], found for this instance, is an abstract
   /// declaration Dart replaces with a noSuchMethod forwarder - the class has
   /// a non-trivial noSuchMethod - so a lookup must not run it.
   bool _forwardsToNoSuchMethod(InterpretedFunction member) =>
@@ -1633,10 +1634,10 @@ class InterpretedInstance implements RuntimeValue {
   /// its own.
   static const Object noNoSuchMethod = _NoNoSuchMethod();
 
-  /// ghissues31: the error for a member this instance's class inherits from
+  /// The error for a member this instance's class inherits from
   /// the bridged class [bridgedName] when there is no native object to run
   /// it on - neither a native super-object nor a native or receiver proxy.
-  /// It used to answer null silently (RC-9).
+  /// It used to answer null silently.
   RuntimeD4rtException noReceiverError(String bridgedName, String member) =>
       RuntimeD4rtException(
         "'${klass.name}' inherits '$bridgedName.$member' from the bridged "
@@ -1661,7 +1662,7 @@ class InterpretedInstance implements RuntimeValue {
   // setState cascading loops). Lets `this.context`, `this.mounted`, etc. on
   // the script's State subclass return the proxy's real `_element`-backed
   // values, while methods like `setState` continue to dispatch through the
-  // RC-9 no-op fallback (so no Flutter rebuild is scheduled from script).
+  // no-target no-op fallback (so no Flutter rebuild is scheduled from script).
   Object? nativeStateProxy;
 
   // C7: When the user-defined constructor calls `super(...)` and the bridged
@@ -1937,7 +1938,7 @@ class InterpretedInstance implements RuntimeValue {
     switch (name) {
       case 'toString':
         return NativeFunction(
-          // ghissues77: with a native shape (a collection base's receiver
+          // With a native shape (a collection base's receiver
           // proxy, a bridged map or iterable super-object) the shape's own
           // string, as interpolation answers.
           (v, positionalArgs, namedArgs, typeArgs) => _defaultString,
@@ -1978,9 +1979,8 @@ class InterpretedInstance implements RuntimeValue {
   /// Dispatches to the script's `toString()` when there is one, and falls back
   /// to [_diagnosticString] otherwise.
   ///
-  /// SCD72 wrote the mechanism here; SCE116 moved it to
-  /// [renderInterpretedToString] so the enum and extension-type siblings in
-  /// this file could use it rather than carry a third and fourth copy. The
+  /// The mechanism lives in [renderInterpretedToString], shared with the enum
+  /// and extension-type siblings in this file. The
   /// reasoning — why it never throws for anything a script can do, and why two
   /// VM errors are the exception — lives on that function.
   @override
@@ -2013,7 +2013,7 @@ class InterpretedInstance implements RuntimeValue {
       _get(name, visitor, answerMissWithNoSuchMethod: true);
 
   /// [get] for an explicit property read `x.name`: a static member is not
-  /// reachable through an instance in Dart (ghissues77; Slang's
+  /// reachable through an instance in Dart (Slang's
   /// `static get currentLocale => instance.currentLocale`, whose instance
   /// `currentLocale` is inherited, read the static itself).
   Object? getForAccess(String name, {required InterpreterVisitor visitor}) =>
@@ -2027,8 +2027,8 @@ class InterpretedInstance implements RuntimeValue {
   /// [get] for the callee of a method invocation `x.name(...)`.
   ///
   /// Resolves exactly what [get] resolves, with [visitor] supplied so the
-  /// bridged-superclass lookup can walk the bridge's registered supertypes
-  /// (SCF19). The one difference is a miss: [get] answers a missing name by
+  /// bridged-superclass lookup can walk the bridge's registered supertypes.
+  /// The one difference is a miss: [get] answers a missing name by
   /// calling `noSuchMethod` with a GETTER `Invocation`, which is right for a
   /// property read and wrong here — a call `x.name(a)` must reach
   /// `noSuchMethod` as `Invocation.method` with its arguments, and the
@@ -2044,7 +2044,7 @@ class InterpretedInstance implements RuntimeValue {
     includeStatics: false,
   );
 
-  /// ghissues77: [includeStatics] false for an explicit `x.name(...)` - a
+  /// [includeStatics] false for an explicit `x.name(...)` - a
   /// static member is not reachable through an instance in Dart, so the call
   /// goes to an instance member or an extension (Slang's
   /// `static setLocale(...) => instance.setLocale(...)`, whose instance
@@ -2112,7 +2112,7 @@ class InterpretedInstance implements RuntimeValue {
     InterpretedClass? currentClass = klass;
     while (currentClass != null) {
       final getter = currentClass.findInstanceGetter(name);
-      // ghissues46: an abstract member of a class with a non-trivial
+      // An abstract member of a class with a non-trivial
       // noSuchMethod is a forwarder to it, so it is answered as a miss.
       if (getter != null && !_forwardsToNoSuchMethod(getter)) {
         if (visitor != null) {
@@ -2174,18 +2174,18 @@ class InterpretedInstance implements RuntimeValue {
       // State subclasses (no nativeProxy by Bug-45 design) still resolve
       // through the proxy's real `_element`. Methods deliberately exclude
       // it to preserve Bug-45 — `setState` etc. on plain States must keep
-      // routing to the RC-9 no-op fallback below, not back through Flutter.
+      // routing to the no-op fallback below, not back through Flutter.
       // Cluster B: nativeTarget falls back to `nativeProxy` so bridged-super
       // methods on classes with a hand-written proxy (e.g.
       // `_InterpretedMultiChildLayoutDelegate`) dispatch through the proxy
-      // instead of falling to the RC-9 callback no-op. Mirrors tom_d4rt_ast.
+      // instead of falling to the callback no-op. Mirrors tom_d4rt_ast.
       if (currentClass.bridgedSuperclass != null) {
         final Object? nativeTarget = bridgedSuperObject ?? nativeProxy;
         final Object? getterTarget = nativeTarget ?? nativeStateProxy;
         if (getterTarget != null || nativeTarget != null) {
           final bridgedSuper = currentClass.bridgedSuperclass!;
 
-          // SCF39: Dart sets `Error.stackTrace` on the first throw; the
+          // Dart sets `Error.stackTrace` on the first throw; the
           // native super-object was never thrown, so answer the record.
           if (name == 'stackTrace' && getterTarget is Error) {
             return getterTarget.stackTrace ?? thrownStackTrace;
@@ -2235,7 +2235,7 @@ class InterpretedInstance implements RuntimeValue {
               name,
               visitor,
             );
-            // SCF39: a native `toString` that is `Object`'s default names the
+            // A native `toString` that is `Object`'s default names the
             // native class; the interpreted class answers its own default.
             if (name == 'toString' &&
                 methodAdapter != null &&
@@ -2256,7 +2256,7 @@ class InterpretedInstance implements RuntimeValue {
               );
             }
 
-            // RC-5: Check supplementary method adapters for unbridged methods.
+            // Check supplementary method adapters for unbridged methods.
             // Methods like ChangeNotifier.notifyListeners() are @protected and
             // not included in the generated bridge. Supplementary adapters
             // registered via D4.registerSupplementaryMethod() fill this gap.
@@ -2318,7 +2318,7 @@ class InterpretedInstance implements RuntimeValue {
       // (see d4rt_runtime_registrations.dart), the proxy is registered on
       // `nativeProxy` and is the correct target. Fall back to
       // `bridgedSuperObject`, then to `this` for purely-interpreted use.
-      // ghissues77: a bridged mixin marked with a receiver proxy
+      // A bridged mixin marked with a receiver proxy
       // (`IterableMixin`, `ListMixin`, ...) runs on that proxy, created once
       // and kept as the instance's native object.
       final mixinTarget =
@@ -2376,16 +2376,16 @@ class InterpretedInstance implements RuntimeValue {
         // AND no interface proxy can be materialised for this bridged
         // mixin, the adapter cannot validate the target — it would
         // throw `ArgumentD4rtException` at call time. Skip the bridged
-        // mixin so the post-loop bridged-super walk + RC-9 fallback
+        // mixin so the post-loop bridged-super walk + no-op fallback
         // handles the lookup instead. Typical case: an interpreted
         // `State<T>` subclass mixing in `AutomaticKeepAliveClientMixin`
         // calls `setState(...)` — `setState` is inherited from `State`,
         // not defined by the mixin, so the call must route through the
-        // State's `nativeStateProxy` (RC-9 → BridgedSuperMethodCallable)
+        // State's `nativeStateProxy` (via BridgedSuperMethodCallable)
         // rather than the mixin adapter. Mirror in tom_d4rt_ast.
         //
-        // Cluster J #29: the skip used to fire unconditionally when no
-        // proxy was available. For purely script-side bridged mixins
+        // The skip does not fire merely because no proxy is available.
+        // For purely script-side bridged mixins
         // (e.g. `class Calculator with TestMixin` where TestMixin is
         // registered as a `BridgedClass` with `canBeUsedAsMixin: true`)
         // there IS no bridged-super walk to fall through to — the mixin
@@ -2428,7 +2428,7 @@ class InterpretedInstance implements RuntimeValue {
       }
     }
 
-    // SCF24: `Object`'s own `toString` and `noSuchMethod`, which every object
+    // `Object`'s own `toString` and `noSuchMethod`, which every object
     // inherits. Reached only when nothing above answered — no script member of
     // that name in the class, its mixins or its interpreted supers, and no
     // bridged super that declares one; each of those is looked up first and
@@ -2438,9 +2438,9 @@ class InterpretedInstance implements RuntimeValue {
       return objectMember(name);
     }
 
-    // Check for noSuchMethod before throwing an error. ghissues46: a
-    // bridged superclass's or mixin's noSuchMethod answers too. ghissues92:
-    // also for a read made without a visitor (a compound assignment's).
+    // Check for noSuchMethod before throwing an error. A bridged
+    // superclass's or mixin's noSuchMethod answers too, also for a read made
+    // without a visitor (a compound assignment's).
     final noSuchMethodVisitor =
         visitor ?? klass.declaringVisitor ?? D4.activeVisitor;
     if (answerMissWithNoSuchMethod && noSuchMethodVisitor != null) {
@@ -2451,7 +2451,7 @@ class InterpretedInstance implements RuntimeValue {
       if (!identical(answer, noNoSuchMethod)) return answer;
     }
 
-    // RC-9: last-chance fallback for bridged-super members when there is
+    // Last-chance fallback for bridged-super members when there is
     // no native target (mirrors tom_d4rt_ast). Method → NativeFunction
     // that invokes any Callable argument and returns null (so
     // `setState(() { … })` still runs the callback); getter → null.
@@ -2489,7 +2489,7 @@ class InterpretedInstance implements RuntimeValue {
                 bridgedSuper.name,
               );
             }
-            // ghissues25: a receiver proxy stands in as the native object.
+            // A receiver proxy stands in as the native object.
             final receiver = nativeReceiverFor(bridgedSuper.name, visitor);
             if (receiver != null) {
               return BridgedSuperMethodCallable(
@@ -2499,7 +2499,7 @@ class InterpretedInstance implements RuntimeValue {
                 bridgedSuper.name,
               );
             }
-            // ghissues31: no native object to run the inherited method on.
+            // No native object to run the inherited method on.
             throw noReceiverError(bridgedSuper.name, name);
           }
           final getterAdapter = bridgedSuper.findReachableGetterAdapter(
@@ -2507,14 +2507,14 @@ class InterpretedInstance implements RuntimeValue {
             visitor,
           );
           if (getterAdapter != null) {
-            // Cluster B (RC-9b): When a bridged-mixin's getter adapter
+            // Cluster B: When a bridged-mixin's getter adapter
             // rejected the native proxy via `validateTarget` (because the
             // proxy doesn't mix-in that mixin), the mixin loop above
             // falls through to here with `nativeProxy` still set. The
             // same-named getter on the bridged superclass typically
             // accepts the proxy because the proxy extends the bridged
             // super by construction. Only return null when there really
-            // is no native target available (the original RC-9 semantics
+            // is no native target available (the no-op semantics
             // for plain interpreted widgets / States).
             final nativeTarget = nativeReceiverFor(bridgedSuper.name, visitor);
             if (nativeTarget != null) {
@@ -2543,7 +2543,7 @@ class InterpretedInstance implements RuntimeValue {
                 );
               }
             } else {
-              // ghissues31: no native object to run the inherited getter on.
+              // No native object to run the inherited getter on.
               throw noReceiverError(bridgedSuper.name, name);
             }
           }
@@ -2591,7 +2591,7 @@ class InterpretedInstance implements RuntimeValue {
   void set(String name, Object? value, [InterpreterVisitor? visitor]) =>
       _assign(name, value, visitor, undeclaredCallsNoSuchMethod: true);
 
-  /// Bug-96b / nsmset1: keeps a `super.name` constructor parameter's value on
+  /// Keeps a `super.name` constructor parameter's value on
   /// the instance, read back when no native super-object holds it (a script
   /// subclass of a bridged widget: `super.key`). Assigns as [set] does, but a
   /// name nothing declares is stored rather than sent to noSuchMethod: this is
@@ -2666,7 +2666,7 @@ class InterpretedInstance implements RuntimeValue {
       currentClass = currentClass.superclass;
     }
 
-    // ghissues92: a setter the class has only from its interface goes to
+    // A setter the class has only from its interface goes to
     // its noSuchMethod, as Dart's implicit forwarder does - it is not
     // stored as a field.
     if (!_fields.containsKey(name) && klass.hasSetterForwarder(name, visitor)) {
@@ -2677,7 +2677,7 @@ class InterpretedInstance implements RuntimeValue {
       }
     }
 
-    // nsmset1: no setter and no field of that name in the class, its
+    // No setter and no field of that name in the class, its
     // superclasses or their mixins - only possible through `dynamic`. Dart
     // calls noSuchMethod with the setter Invocation: a declared or inherited
     // one answers, Object's throws NoSuchMethodError. The name is not stored.
@@ -2707,7 +2707,7 @@ class InterpretedInstance implements RuntimeValue {
       );
     }
 
-    // ghissues32: an `int` assigned to a `double` field widens - field
+    // An `int` assigned to a `double` field widens - field
     // formals and initializer-list entries land here too.
     if (value is int && klass.doubleFieldNames.contains(name)) {
       value = ResolvedBinding.widen('double', value);
@@ -2754,13 +2754,13 @@ class InterpretedInstance implements RuntimeValue {
     );
   }
 
-  /// What the script's `runtimeType` answers. ghissues72: an instance
+  /// What the script's `runtimeType` answers. An instance
   /// created with type arguments answers with them, `Box<int>` as Dart prints
   /// it, equal to another instance's of the same class and arguments only
   /// ([InterpretedGenericType]). A non-generic instance, and one whose
   /// arguments are the class's defaults (`Box()`, which the interpreter
   /// fills with `dynamic`, or a parameter's bound), answers with its class,
-  /// as before: in Dart the literal `Box` denotes exactly that type, so
+  /// because in Dart the literal `Box` denotes exactly that type, so
   /// `Box().runtimeType == Box` holds. It prints `Box` where Dart prints
   /// `Box<dynamic>`.
   Object get runtimeTypeValue {
@@ -2780,7 +2780,7 @@ class InterpretedInstance implements RuntimeValue {
 
   // Implémentation de RuntimeValue.valueType (précédemment runtimeType)
   //
-  // DFUB6: when the instance carries applied generic type arguments (e.g.
+  // When the instance carries applied generic type arguments (e.g.
   // `Box<int>`), expose them as an [AppliedRuntimeType] so `is Box<int>` and
   // generic return-type checks compare the arguments element-wise. Raw / non-
   // generic instances (no type arguments) keep returning the bare class.
@@ -2799,9 +2799,8 @@ class InterpretedInstance implements RuntimeValue {
   /// Why we need this: the interpreter's internal logging
   /// (`Logger.debug("...instance $hashCode...")` in `Instance.get/set` and
   /// the bound-method preparation in `callable.dart`) eagerly evaluates
-  /// string interpolations, which used to be safe because
-  /// `InterpretedInstance.hashCode` was Object identity. Now that we
-  /// dispatch to user-defined `hashCode`, reading any field of `this` from
+  /// string interpolations. Because we dispatch to user-defined `hashCode`,
+  /// reading any field of `this` from
   /// inside the user's `hashCode` body triggers `Instance.get` → log string
   /// interpolation → our `hashCode` again → infinite recursion. Same logic
   /// applies if a user `==` body happens to need `hashCode` mid-flight.
@@ -3085,8 +3084,7 @@ class InterpretedEnum implements RuntimeType {
 
   /// An enum is a subtype of itself, of `Enum` and `Object`, and of every
   /// mixin it applies and interface it implements, with their supertypes
-  /// (ghissues19: it answered only for itself and Object, so `E.a is C` was
-  /// false and a `C` parameter refused `E.a`).
+  /// (so `E.a is C` holds and a `C` parameter accepts `E.a`).
   @override
   bool isSubtypeOf(RuntimeType other, {Object? value}) {
     if (identical(this, other) ||
@@ -3121,9 +3119,8 @@ class InterpretedEnumValue implements RuntimeValue /* Add RuntimeValue */ {
   /// The enum's own `toString` override when the script declares one, and
   /// `EnumName.valueName` otherwise.
   ///
-  /// SCE116. The DEFAULT was already right — which is why this was easy to
-  /// miss: `P.a` is what a host wants and what Dart prints, so nothing looked
-  /// broken until a script overrode `toString` and the override was ignored.
+  /// The default, `P.a`, is what a host wants and what Dart prints; an
+  /// override the script declares wins over it.
   @override
   String toString() => renderInterpretedToString(
     target: this,
@@ -3362,7 +3359,7 @@ class InterpretedExtension {
   final Map<String, Callable>
   members; // Instance methods, getters, operators
 
-  /// ghissues56: the instance setters, apart from [members], so a getter and
+  /// The instance setters, apart from [members], so a getter and
   /// a setter of one name (`int get w` / `set w(int v)`) are both kept - in
   /// one map the second replaced the first.
   final Map<String, Callable> setters;
@@ -3375,7 +3372,7 @@ class InterpretedExtension {
 
   /// The environment of the library that declares the extension; null for a
   /// bridged one. A `_` member applies only where it encloses the lookup's
-  /// scope (ghissues91, GitHub #32).
+  /// scope (GitHub #32).
   final Environment? declarationEnvironment;
 
   InterpretedExtension({
@@ -3401,7 +3398,7 @@ class InterpretedExtension {
     return members[name];
   }
 
-  /// ghissues56: the instance setter [name] - from [setters], or a setter a
+  /// The instance setter [name] - from [setters], or a setter a
   /// caller put into [members] (the single map of earlier versions).
   Callable? findSetter(String name) {
     final setter = setters[name];
@@ -3482,7 +3479,7 @@ class BridgedSuperMethodCallable implements Callable {
         typeArguments,
       );
     } on RangeError {
-      // SCE74, third call path. Same defect as the two arms in `callable.dart`:
+      // The third call path. Same defect as the two arms in `callable.dart`:
       // `RangeError extends ArgumentError`, so without this the clause below
       // swallows an SDK range failure raised by a bridged SUPERCLASS method
       // and reissues it as an uncatchable interpreter error. Narrowed, not
@@ -3756,7 +3753,7 @@ class InterpretedExtensionTypeInstance implements RuntimeValue {
     // Check for getters defined on the extension type
     final getter = extensionType.getters[propertyName];
     if (getter != null && visitor != null) {
-      // G-DOV3-1 FIX: Bind 'this' to the extension type instance, then call with empty args
+      // Bind 'this' to the extension type instance, then call with empty args
       // Getters take no arguments - they access 'this' via the bound environment
       return getter.bind(this).call(visitor, [], {});
     }
@@ -3773,10 +3770,10 @@ class InterpretedExtensionTypeInstance implements RuntimeValue {
     );
   }
 
-  /// SCE116: an extension type IS its representation at run time, so this is
+  /// An extension type IS its representation at run time, so this is
   /// the representation's own `toString`.
   ///
-  /// It used to be `<instance of Y>`, a diagnostic string. That is wrong for a
+  /// Not `<instance of Y>`, a diagnostic string, which is wrong for a
   /// reason unrelated to overrides: `extension type Y(int v) {}` declares no
   /// `toString`, so the call erases to `Object.toString()` on the value Y wraps
   /// — real Dart prints `7`, not a description of the wrapper. The wrapper has
@@ -3799,7 +3796,7 @@ class InterpretedExtensionTypeInstance implements RuntimeValue {
 
   @override
   void set(String name, Object? value, [InterpreterVisitor? visitor]) {
-    // DFUB4: dispatch to a declared setter. The setter body runs with `this`
+    // Dispatch to a declared setter. The setter body runs with `this`
     // bound to this instance and typically mutates the (mutable) representation
     // object — the representation reference itself is final.
     final setter = extensionType.setters[name];
@@ -3818,7 +3815,7 @@ class _NoNoSuchMethod {
   const _NoNoSuchMethod();
 }
 
-/// ghissues72: the `runtimeType` of an interpreted instance created with type
+/// The `runtimeType` of an interpreted instance created with type
 /// arguments - `Box<int>().runtimeType` - which Dart prints as `Box<int>`.
 ///
 /// The class and its arguments: equal to another of the same class with the
@@ -3850,8 +3847,8 @@ class InterpretedGenericType implements Type {
   int get hashCode => Object.hash(klass, toString());
 }
 
-// ghissues93 (GitHub #18): the `dynamic` a generic class's type parameter
-// gets when its construction writes no type argument (SCF27), marked so that
+// GitHub #18: the `dynamic` a generic class's type parameter
+// gets when its construction writes no type argument, marked so that
 // an extension adapter can tell it from a written `Box<dynamic>`
 // (ExtensionTypeSource.fallback).
 final Expando<bool> _unwrittenTypeArguments = Expando(

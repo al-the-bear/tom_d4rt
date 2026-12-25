@@ -73,7 +73,7 @@ abstract final class AstBundleFormat {
 
   /// Key for the optional producer identity, e.g. `tom_ast_generator 0.1.6`.
   ///
-  /// SCE15. [version] identifies the FORMAT; it says nothing about what built
+  /// [version] identifies the FORMAT; it says nothing about what built
   /// the bundle. That gap matters more here than anywhere else in the
   /// ecosystem: a bundle is produced on a server and shipped to an app that
   /// cannot re-derive it, so a bundle that fails to interpret on device could
@@ -85,7 +85,7 @@ abstract final class AstBundleFormat {
   /// for a change that is not backwards compatible.
   static const String keyGenerator = 'generator';
 
-  /// Key for the optional static facts table (GitHub #18, ghissues69/70):
+  /// Key for the optional static facts table (GitHub #18):
   /// the static types a resolving bundler recorded, which the interpreter
   /// uses where it would otherwise approximate from run-time values. A
   /// reader that does not know it ignores it, so the format [version] does
@@ -285,7 +285,7 @@ class AstBundle {
   /// The static facts a resolving bundler recorded (`AstBundlerConfig(resolve:
   /// true)` in tom_ast_generator), or null. `D4rtRunner.executeBundle` uses
   /// them when their stamp agrees with the host (see
-  /// `doc/resolved_bundles.md`); a bundle without them runs as before.
+  /// `doc/resolved_bundles.md`); a bundle without them runs without them.
   final SStaticFacts? facts;
 
   /// Creates an [AstBundle] with the given entry point and modules.

@@ -2,7 +2,7 @@
 ///
 /// Provides file-based script execution with import resolution.
 ///
-/// THE SANDBOX BOUNDARY (DFIN2). [executeFile] and [executeSource] hand the
+/// THE SANDBOX BOUNDARY. [executeFile] and [executeSource] hand the
 /// interpreter only the entry source; every import is read by the module
 /// loader, which checks [FilesystemPermission] on the file's real path, so a
 /// symlink cannot carry a read outside the grant. For the duration of the run

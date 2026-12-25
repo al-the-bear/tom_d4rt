@@ -2,9 +2,10 @@
 /// and generic constructor factories.
 ///
 /// These registrations enable D4rt script classes to:
-/// - Implement native interfaces (RC-1: TickerProvider, StatelessWidget, StatefulWidget)
-/// - Pass cross-package types transparently (RC-3: TextStyle, StrutStyle)
-/// - Construct generic classes with type arguments (RC-2: GlobalKey)
+/// - Implement native interfaces (TickerProvider, StatelessWidget,
+///   StatefulWidget)
+/// - Pass cross-package types transparently (TextStyle, StrutStyle)
+/// - Construct generic classes with type arguments (GlobalKey)
 library;
 
 // The AST variant reaches into the sibling interpreter packages' internal
@@ -162,7 +163,7 @@ void registerD4rtRuntimeExtensions() {
 }
 
 // =============================================================================
-// RC-1: Interface Proxy Registrations
+// Interface Proxy Registrations
 // =============================================================================
 
 void _registerInterfaceProxies() {
@@ -171,7 +172,7 @@ void _registerInterfaceProxies() {
     return _InterpretedTickerProvider(visitor, instance);
   });
 
-  // RC-1: CustomClipper registration removed — auto-generated in
+  // CustomClipper registration removed — auto-generated in
   // flutter_proxies.b.dart via registerProxyFactories().
 
   // StatelessWidget — D4rt script classes extending StatelessWidget need
@@ -407,7 +408,7 @@ void _registerInterfaceProxies() {
   D4.markProxyCapturesSuperArgs('RenderTwoDimensionalViewport');
 
   // GEN-126'S LAST TWO BASES ARE NOT REGISTERED HERE, AND THAT IS A MEASURED
-  // DECISION RATHER THAN AN OMISSION (SCE164).
+  // DECISION RATHER THAN AN OMISSION.
   //
   // `RenderProxyBox` (`_RenderMeasureBox`) and
   // `TwoDimensionalChildBuilderDelegate` (`_TwoDMgrCountingDelegate`) are the
@@ -443,11 +444,11 @@ void _registerInterfaceProxies() {
   //
   // Both are regressions by this quest's own rule, so neither is registered.
   //
-  // SCF31 REPAIRED THE CASE WITHOUT A REGISTRATION, AND THAT IS WHY THESE TWO
-  // MUST STAY UNREGISTERED. What crosses is unchanged — the real native base,
-  // which lays out and paints. What changed is recognition: setting an
-  // instance's `bridgedSuperObject` records the pair, so when the framework
-  // hands the native base back, a binding declared as the script class gets
+  // THE CASE WORKS WITHOUT A REGISTRATION, AND THAT IS WHY THESE TWO MUST
+  // STAY UNREGISTERED. What crosses is the real native base, which lays out
+  // and paints. Recognition does the rest: setting an instance's
+  // `bridgedSuperObject` records the pair, so when the framework hands the
+  // native base back, a binding declared as the script class gets
   // the instance, `as` yields it and `is` answers for it
   // (`D4.ownerOfSuperObject`). Measured pre-publish 2026-09-29:
   // `flutter_extended_20` `+70` with zero GEN-126 errors, and
@@ -563,7 +564,7 @@ void _registerInterfaceProxies() {
     return proxy;
   });
 
-  // ghissues25: script subclasses of `DiagnosticableTree` and classes mixing
+  // Script subclasses of `DiagnosticableTree` and classes mixing
   // in `Diagnosticable`. Cached on `nativeProxy` like the mixin above, so a
   // `super.debugFillProperties(...)` from the script reaches the proxy's
   // guard rather than a new proxy.
@@ -591,7 +592,7 @@ void _registerInterfaceProxies() {
 /// `CustomClipper<dynamic>`) and set `nativeProxy` so bridged-super
 /// members (`layoutChild`, `positionChild`, `hasChild`, `getSize`,
 /// `getApproximateClipRect`) called from the script's body dispatch
-/// through RC-6's `nativeProxy` fallback.
+/// through the `nativeProxy` fallback.
 ///
 /// This MUST run after `FlutterMaterialBridges.register` — the
 /// generator's `registerProxyFactories()` emits proxies for these
@@ -960,9 +961,9 @@ List<Widget> _readChildrenWidgets(
 /// Native TickerProvider that delegates [createTicker] to an interpreted
 /// D4rt class that implements TickerProvider.
 class _InterpretedTickerProvider implements D4InterpretedProxy, TickerProvider {
-  /// SCD138 — exposes the interpreted instance so a value that crossed into
+  /// Exposes the interpreted instance so a value that crossed into
   /// native code can still bind to a parameter declared as the SCRIPT's own
-  /// class. `ResolvedBinding.bind` (scd119) retries against this after the
+  /// class. `ResolvedBinding.bind` retries against this after the
   /// base check has failed; without the interface it sees nothing and rejects
   /// a value that works — GEN-126's `type Base is not a subtype of type
   /// ScriptClass` signature.
@@ -994,11 +995,11 @@ class _InterpretedTickerProvider implements D4InterpretedProxy, TickerProvider {
   }
 }
 
-// RC-1: _InterpretedCustomClipper removed — auto-generated proxy
+// _InterpretedCustomClipper removed — auto-generated proxy
 // D4rtCustomClipper in flutter_proxies.b.dart replaces this.
 
 // =============================================================================
-// RC-3: Type Coercion Registrations
+// Type Coercion Registrations
 // =============================================================================
 
 void _registerTypeCoercions() {
@@ -1041,7 +1042,7 @@ void _registerTypeCoercions() {
 }
 
 // =============================================================================
-// RC-2: Generic Constructor Registrations
+// Generic Constructor Registrations
 // =============================================================================
 
 void _registerGenericConstructors() {
@@ -1138,7 +1139,7 @@ void _registerGenericConstructors() {
     };
   });
 
-  // RC-3: StrutStyle constructor override.
+  // StrutStyle constructor override.
   // TODO: Remove after generator re-run. The StrutStyleUserBridge in
   // d4rt_user_bridges/strut_style_user_bridge.dart replaces this override.
   // This registerGenericConstructor call is only needed until the generator
@@ -1192,16 +1193,16 @@ void _registerGenericConstructors() {
 }
 
 // =============================================================================
-// RC-1: Proxy Widget Classes (StatelessWidget, StatefulWidget)
+// Proxy Widget Classes (StatelessWidget, StatefulWidget)
 // =============================================================================
 
 /// A native [StatelessWidget] that delegates [build] to an interpreted
 /// D4rt class extending StatelessWidget.
 class _InterpretedStatelessWidget extends StatelessWidget
     implements D4InterpretedProxy {
-  /// SCD138 — exposes the interpreted instance so a value that crossed into
+  /// Exposes the interpreted instance so a value that crossed into
   /// native code can still bind to a parameter declared as the SCRIPT's own
-  /// class. `ResolvedBinding.bind` (scd119) retries against this after the
+  /// class. `ResolvedBinding.bind` retries against this after the
   /// base check has failed; without the interface it sees nothing and rejects
   /// a value that works — GEN-126's `type Base is not a subtype of type
   /// ScriptClass` signature.
@@ -1248,9 +1249,9 @@ class _InterpretedStatelessWidget extends StatelessWidget
 /// `_InterpretedStatelessWidget`.
 class _InterpretedPreferredSizeWidget extends StatelessWidget
     implements D4InterpretedProxy, PreferredSizeWidget {
-  /// SCD138 — exposes the interpreted instance so a value that crossed into
+  /// Exposes the interpreted instance so a value that crossed into
   /// native code can still bind to a parameter declared as the SCRIPT's own
-  /// class. `ResolvedBinding.bind` (scd119) retries against this after the
+  /// class. `ResolvedBinding.bind` retries against this after the
   /// base check has failed; without the interface it sees nothing and rejects
   /// a value that works — GEN-126's `type Base is not a subtype of type
   /// ScriptClass` signature.
@@ -1297,9 +1298,9 @@ class _InterpretedPreferredSizeWidget extends StatelessWidget
 /// D4rt class extending StatefulWidget.
 class _InterpretedStatefulWidget extends StatefulWidget
     implements D4InterpretedProxy {
-  /// SCD138 — exposes the interpreted instance so a value that crossed into
+  /// Exposes the interpreted instance so a value that crossed into
   /// native code can still bind to a parameter declared as the SCRIPT's own
-  /// class. `ResolvedBinding.bind` (scd119) retries against this after the
+  /// class. `ResolvedBinding.bind` retries against this after the
   /// base check has failed; without the interface it sees nothing and rejects
   /// a value that works — GEN-126's `type Base is not a subtype of type
   /// ScriptClass` signature.
@@ -1328,7 +1329,7 @@ class _InterpretedStatefulWidget extends StatefulWidget
       // If it's an InterpretedInstance (interpreted State), wrap it in a
       // native State proxy that delegates build/lifecycle to the interpreter.
       if (result is InterpretedInstance) {
-        // RC-5: Check if the State subclass uses a TickerProvider mixin.
+        // Check if the State subclass uses a TickerProvider mixin.
         // If so, use a specialized proxy that natively provides createTicker().
         // Bug-45 (narrowed): wire `widget` access on the script's State
         // subclass without setting nativeProxy on plain States. Setting
@@ -1591,7 +1592,7 @@ class _InterpretedState extends State<_InterpretedStatefulWidget>
 }
 
 // =============================================================================
-// RC-5: TickerProvider State Proxies
+// TickerProvider State Proxies
 // =============================================================================
 
 /// A native [State] with [SingleTickerProviderStateMixin] that delegates
@@ -2252,7 +2253,7 @@ class _InterpretedKeepAliveState extends State<_InterpretedStatefulWidget>
 ///     native counterpart (scripts assume it; we answer `true`).
 void _registerSupplementaryMethods() {
   // ---------------------------------------------------------------------------
-  // RC-7: State<T> supplementary methods
+  // State<T> supplementary methods
   // ---------------------------------------------------------------------------
   // State.widget — getter exposing the StatefulWidget instance.
   // When an interpreted State subclass accesses `widget`, the interpreter
@@ -2266,7 +2267,7 @@ void _registerSupplementaryMethods() {
     namedArgs,
     typeArgs,
   ) {
-    // RC-5: All interpreted State proxies wrap _InterpretedStatefulWidget
+    // All interpreted State proxies wrap _InterpretedStatefulWidget
     if (target is State<_InterpretedStatefulWidget>) {
       return target.widget._instance;
     }
@@ -2290,7 +2291,7 @@ void _registerSupplementaryMethods() {
     namedArgs,
     typeArgs,
   ) {
-    // RC-5: All interpreted State proxies are State<_InterpretedStatefulWidget>
+    // All interpreted State proxies are State<_InterpretedStatefulWidget>
     if (target is State) {
       // The positionalArgs[0] is the VoidCallback from the script.
       // We call setState with a native closure that invokes the interpreted callback.
@@ -2336,7 +2337,7 @@ void _registerSupplementaryMethods() {
   });
 
   // ---------------------------------------------------------------------------
-  // RC-7: MultiChildLayoutDelegate supplementary methods
+  // MultiChildLayoutDelegate supplementary methods
   // ---------------------------------------------------------------------------
   // These methods are concrete (not abstract) on MultiChildLayoutDelegate and
   // are called by interpreted performLayout() implementations. They delegate
@@ -2401,7 +2402,7 @@ void _registerSupplementaryMethods() {
   });
 
   // ---------------------------------------------------------------------------
-  // RC-7: SingleChildLayoutDelegate supplementary methods
+  // SingleChildLayoutDelegate supplementary methods
   // ---------------------------------------------------------------------------
   D4.registerSupplementaryMethod('SingleChildLayoutDelegate', 'hasChild', (
     visitor,
@@ -2417,7 +2418,7 @@ void _registerSupplementaryMethods() {
 }
 
 // =============================================================================
-// RC-8: Supplementary Relaxer Type Wrappers
+// Supplementary Relaxer Type Wrappers
 // =============================================================================
 
 /// Register additional inner type arguments for generated relaxer wrappers.
@@ -2710,9 +2711,9 @@ void _updateRenderObject(
 /// Native [LeafRenderObjectWidget] backing an interpreted subclass.
 class _InterpretedLeafRenderObjectWidget extends LeafRenderObjectWidget
     implements D4InterpretedProxy {
-  /// SCD138 — exposes the interpreted instance so a value that crossed into
+  /// Exposes the interpreted instance so a value that crossed into
   /// native code can still bind to a parameter declared as the SCRIPT's own
-  /// class. `ResolvedBinding.bind` (scd119) retries against this after the
+  /// class. `ResolvedBinding.bind` retries against this after the
   /// base check has failed; without the interface it sees nothing and rejects
   /// a value that works — GEN-126's `type Base is not a subtype of type
   /// ScriptClass` signature.
@@ -2741,9 +2742,9 @@ class _InterpretedLeafRenderObjectWidget extends LeafRenderObjectWidget
 class _InterpretedSingleChildRenderObjectWidget
     extends SingleChildRenderObjectWidget
     implements D4InterpretedProxy {
-  /// SCD138 — exposes the interpreted instance so a value that crossed into
+  /// Exposes the interpreted instance so a value that crossed into
   /// native code can still bind to a parameter declared as the SCRIPT's own
-  /// class. `ResolvedBinding.bind` (scd119) retries against this after the
+  /// class. `ResolvedBinding.bind` retries against this after the
   /// base check has failed; without the interface it sees nothing and rejects
   /// a value that works — GEN-126's `type Base is not a subtype of type
   /// ScriptClass` signature.
@@ -2773,9 +2774,9 @@ class _InterpretedSingleChildRenderObjectWidget
 class _InterpretedMultiChildRenderObjectWidget
     extends MultiChildRenderObjectWidget
     implements D4InterpretedProxy {
-  /// SCD138 — exposes the interpreted instance so a value that crossed into
+  /// Exposes the interpreted instance so a value that crossed into
   /// native code can still bind to a parameter declared as the SCRIPT's own
-  /// class. `ResolvedBinding.bind` (scd119) retries against this after the
+  /// class. `ResolvedBinding.bind` retries against this after the
   /// base check has failed; without the interface it sees nothing and rejects
   /// a value that works — GEN-126's `type Base is not a subtype of type
   /// ScriptClass` signature.
@@ -2814,9 +2815,9 @@ class _InterpretedMultiChildRenderObjectWidget
 /// proxies. Real shortcut dispatch for fully-interpreted Intents is a
 /// separate concern.
 class _InterpretedIntent extends Intent implements D4InterpretedProxy {
-  /// SCD138 — exposes the interpreted instance so a value that crossed into
+  /// Exposes the interpreted instance so a value that crossed into
   /// native code can still bind to a parameter declared as the SCRIPT's own
-  /// class. `ResolvedBinding.bind` (scd119) retries against this after the
+  /// class. `ResolvedBinding.bind` retries against this after the
   /// base check has failed; without the interface it sees nothing and rejects
   /// a value that works — GEN-126's `type Base is not a subtype of type
   /// ScriptClass` signature.
@@ -2847,9 +2848,9 @@ class _InterpretedIntent extends Intent implements D4InterpretedProxy {
 /// `Actions.invoke` for fully-interpreted Action subclasses is a separate
 /// concern.
 class _InterpretedAction extends Action<Intent> implements D4InterpretedProxy {
-  /// SCD138 — exposes the interpreted instance so a value that crossed into
+  /// Exposes the interpreted instance so a value that crossed into
   /// native code can still bind to a parameter declared as the SCRIPT's own
-  /// class. `ResolvedBinding.bind` (scd119) retries against this after the
+  /// class. `ResolvedBinding.bind` retries against this after the
   /// base check has failed; without the interface it sees nothing and rejects
   /// a value that works — GEN-126's `type Base is not a subtype of type
   /// ScriptClass` signature.
@@ -2894,9 +2895,9 @@ class _InterpretedAction extends Action<Intent> implements D4InterpretedProxy {
 class _InterpretedSlottedMultiChildRenderObjectWidget
     extends SlottedMultiChildRenderObjectWidget<dynamic, RenderObject>
     implements D4InterpretedProxy {
-  /// SCD138 — exposes the interpreted instance so a value that crossed into
+  /// Exposes the interpreted instance so a value that crossed into
   /// native code can still bind to a parameter declared as the SCRIPT's own
-  /// class. `ResolvedBinding.bind` (scd119) retries against this after the
+  /// class. `ResolvedBinding.bind` retries against this after the
   /// base check has failed; without the interface it sees nothing and rejects
   /// a value that works — GEN-126's `type Base is not a subtype of type
   /// ScriptClass` signature.
@@ -2973,7 +2974,7 @@ class _InterpretedSlottedMultiChildRenderObjectWidget
 // delegates, `instance.nativeProxy` is set at interface-proxy-creation time
 // so bridged-super members (`layoutChild`, `positionChild`, `hasChild`,
 // `getSize`, `getApproximateClipRect`) called from the script's body
-// dispatch to the native proxy via RC-6's nativeProxy fallback.
+// dispatch to the native proxy via the `nativeProxy` fallback.
 
 /// Empty Widget used as a safe placeholder for InheritedWidget scripts that
 /// don't expose a `child` field.
@@ -2999,9 +3000,9 @@ class _EmptyWidget extends StatelessWidget {
 /// deactivated — causing all subsequent builds in the same app session to hang.
 class _InterpretedInheritedWidget extends InheritedWidget
     implements D4InterpretedProxy {
-  /// SCD138 — exposes the interpreted instance so a value that crossed into
+  /// Exposes the interpreted instance so a value that crossed into
   /// native code can still bind to a parameter declared as the SCRIPT's own
-  /// class. `ResolvedBinding.bind` (scd119) retries against this after the
+  /// class. `ResolvedBinding.bind` retries against this after the
   /// base check has failed; without the interface it sees nothing and rejects
   /// a value that works — GEN-126's `type Base is not a subtype of type
   /// ScriptClass` signature.
@@ -3060,7 +3061,7 @@ class _InterpretedInheritedElement extends InheritedElement {
   }
 }
 
-/// ghissues35: a hand-written receiver proxy's side of `D4ReceiverProxy`.
+/// A hand-written receiver proxy's side of `D4ReceiverProxy`.
 ///
 /// The proxy is the native object a script's `super.m()` runs on (it is kept
 /// on the instance's `nativeProxy`), and it forwards overridable members back
@@ -3086,9 +3087,9 @@ mixin _D4rtSuperCalls implements D4ReceiverProxy {
 /// Native [MultiChildLayoutDelegate] backing an interpreted subclass.
 class _InterpretedMultiChildLayoutDelegate extends MultiChildLayoutDelegate
     implements D4InterpretedProxy {
-  /// SCD138 — exposes the interpreted instance so a value that crossed into
+  /// Exposes the interpreted instance so a value that crossed into
   /// native code can still bind to a parameter declared as the SCRIPT's own
-  /// class. `ResolvedBinding.bind` (scd119) retries against this after the
+  /// class. `ResolvedBinding.bind` retries against this after the
   /// base check has failed; without the interface it sees nothing and rejects
   /// a value that works — GEN-126's `type Base is not a subtype of type
   /// ScriptClass` signature.
@@ -3123,9 +3124,9 @@ class _InterpretedMultiChildLayoutDelegate extends MultiChildLayoutDelegate
 class _InterpretedSingleChildLayoutDelegate extends SingleChildLayoutDelegate
     with _D4rtSuperCalls
     implements D4InterpretedProxy {
-  /// SCD138 — exposes the interpreted instance so a value that crossed into
+  /// Exposes the interpreted instance so a value that crossed into
   /// native code can still bind to a parameter declared as the SCRIPT's own
-  /// class. `ResolvedBinding.bind` (scd119) retries against this after the
+  /// class. `ResolvedBinding.bind` retries against this after the
   /// base check has failed; without the interface it sees nothing and rejects
   /// a value that works — GEN-126's `type Base is not a subtype of type
   /// ScriptClass` signature.
@@ -3197,9 +3198,9 @@ class _InterpretedSingleChildLayoutDelegate extends SingleChildLayoutDelegate
 /// variant matching the script's `extends CustomClipper<T>` type argument.
 class _InterpretedCustomClipperPath extends CustomClipper<Path>
     implements D4InterpretedProxy {
-  /// SCD138 — exposes the interpreted instance so a value that crossed into
+  /// Exposes the interpreted instance so a value that crossed into
   /// native code can still bind to a parameter declared as the SCRIPT's own
-  /// class. `ResolvedBinding.bind` (scd119) retries against this after the
+  /// class. `ResolvedBinding.bind` retries against this after the
   /// base check has failed; without the interface it sees nothing and rejects
   /// a value that works — GEN-126's `type Base is not a subtype of type
   /// ScriptClass` signature.
@@ -3242,9 +3243,9 @@ class _InterpretedCustomClipperPath extends CustomClipper<Path>
 /// a non-Rect value or throws.
 class _InterpretedCustomClipperRect extends CustomClipper<Rect>
     implements D4InterpretedProxy {
-  /// SCD138 — exposes the interpreted instance so a value that crossed into
+  /// Exposes the interpreted instance so a value that crossed into
   /// native code can still bind to a parameter declared as the SCRIPT's own
-  /// class. `ResolvedBinding.bind` (scd119) retries against this after the
+  /// class. `ResolvedBinding.bind` retries against this after the
   /// base check has failed; without the interface it sees nothing and rejects
   /// a value that works — GEN-126's `type Base is not a subtype of type
   /// ScriptClass` signature.
@@ -3287,9 +3288,9 @@ class _InterpretedCustomClipperRect extends CustomClipper<Rect>
 /// safest default that satisfies Flutter's `_RenderCustomClip<RRect>` cast.
 class _InterpretedCustomClipperRRect extends CustomClipper<RRect>
     implements D4InterpretedProxy {
-  /// SCD138 — exposes the interpreted instance so a value that crossed into
+  /// Exposes the interpreted instance so a value that crossed into
   /// native code can still bind to a parameter declared as the SCRIPT's own
-  /// class. `ResolvedBinding.bind` (scd119) retries against this after the
+  /// class. `ResolvedBinding.bind` retries against this after the
   /// base check has failed; without the interface it sees nothing and rejects
   /// a value that works — GEN-126's `type Base is not a subtype of type
   /// ScriptClass` signature.
@@ -3330,9 +3331,9 @@ class _InterpretedCustomClipperRRect extends CustomClipper<RRect>
 class _InterpretedCustomClipperRSuperellipse
     extends CustomClipper<RSuperellipse>
     implements D4InterpretedProxy {
-  /// SCD138 — exposes the interpreted instance so a value that crossed into
+  /// Exposes the interpreted instance so a value that crossed into
   /// native code can still bind to a parameter declared as the SCRIPT's own
-  /// class. `ResolvedBinding.bind` (scd119) retries against this after the
+  /// class. `ResolvedBinding.bind` retries against this after the
   /// base check has failed; without the interface it sees nothing and rejects
   /// a value that works — GEN-126's `type Base is not a subtype of type
   /// ScriptClass` signature.
@@ -4332,8 +4333,8 @@ InheritedElement? _findInheritedElementForType(
 ///
 /// A type argument's name carries both since tom_d4rt 1.257.0 /
 /// tom_d4rt_ast 0.237.0, so a switch over plain class names missed
-/// `ValueNotifier<String?>` and `GlobalKey<PopupMenuButtonState<String>>`
-/// (ghissues42). Null without a type argument.
+/// `ValueNotifier<String?>` and `GlobalKey<PopupMenuButtonState<String>>`.
+/// Null without a type argument.
 String? _typeArgSelector(List<RuntimeType>? typeArgs) {
   if (typeArgs == null || typeArgs.isEmpty) return null;
   return typeArgs.first.name.replaceFirst(RegExp(r'<.*>'), '');
@@ -4506,9 +4507,9 @@ T? _readSuperArg<T>(
 /// Native [TwoDimensionalScrollView] backing an interpreted subclass.
 class _InterpretedTwoDimensionalScrollView extends TwoDimensionalScrollView
     implements D4InterpretedProxy {
-  /// SCD138 — exposes the interpreted instance so a value that crossed into
+  /// Exposes the interpreted instance so a value that crossed into
   /// native code can still bind to a parameter declared as the SCRIPT's own
-  /// class. `ResolvedBinding.bind` (scd119) retries against this after the
+  /// class. `ResolvedBinding.bind` retries against this after the
   /// base check has failed; without the interface it sees nothing and rejects
   /// a value that works — GEN-126's `type Base is not a subtype of type
   /// ScriptClass` signature.
@@ -4646,9 +4647,9 @@ class _InterpretedTwoDimensionalScrollView extends TwoDimensionalScrollView
 /// enabling scripts that extend [BoxScrollView] to power a real scrollable.
 class _InterpretedBoxScrollView extends BoxScrollView
     implements D4InterpretedProxy {
-  /// SCD138 — exposes the interpreted instance so a value that crossed into
+  /// Exposes the interpreted instance so a value that crossed into
   /// native code can still bind to a parameter declared as the SCRIPT's own
-  /// class. `ResolvedBinding.bind` (scd119) retries against this after the
+  /// class. `ResolvedBinding.bind` retries against this after the
   /// base check has failed; without the interface it sees nothing and rejects
   /// a value that works — GEN-126's `type Base is not a subtype of type
   /// ScriptClass` signature.
@@ -4741,9 +4742,9 @@ class _InterpretedBoxScrollView extends BoxScrollView
 /// Native [TwoDimensionalViewport] backing an interpreted subclass.
 class _InterpretedTwoDimensionalViewport extends TwoDimensionalViewport
     implements D4InterpretedProxy {
-  /// SCD138 — exposes the interpreted instance so a value that crossed into
+  /// Exposes the interpreted instance so a value that crossed into
   /// native code can still bind to a parameter declared as the SCRIPT's own
-  /// class. `ResolvedBinding.bind` (scd119) retries against this after the
+  /// class. `ResolvedBinding.bind` retries against this after the
   /// base check has failed; without the interface it sees nothing and rejects
   /// a value that works — GEN-126's `type Base is not a subtype of type
   /// ScriptClass` signature.
@@ -4999,9 +5000,9 @@ class _InterpretedRenderTwoDimensionalViewport
 class _InterpretedWidgetStatesConstraint
     with WidgetStatesConstraint
     implements D4InterpretedProxy {
-  /// SCD138 — exposes the interpreted instance so a value that crossed into
+  /// Exposes the interpreted instance so a value that crossed into
   /// native code can still bind to a parameter declared as the SCRIPT's own
-  /// class. `ResolvedBinding.bind` (scd119) retries against this after the
+  /// class. `ResolvedBinding.bind` retries against this after the
   /// base check has failed; without the interface it sees nothing and rejects
   /// a value that works — GEN-126's `type Base is not a subtype of type
   /// ScriptClass` signature.
@@ -5495,7 +5496,7 @@ class _DiagnosticsForwarder {
   /// own `super` call while forwarding, or bracketed by [superCall].
   final Set<String> _native = <String>{};
 
-  /// ghissues35: the proxies' `D4ReceiverProxy.d4rtSuperCall`. A script's
+  /// The proxies' `D4ReceiverProxy.d4rtSuperCall`. A script's
   /// `super.m()` that reaches the proxy outside a forward (the script called
   /// its own override directly) runs the native member, not the script again.
   R superCall<R>(String member, R Function() call) {
@@ -5591,7 +5592,7 @@ class _InterpretedDiagnosticableTreeMixin
       _forward.debugDescribeChildren(super.debugDescribeChildren);
 }
 
-/// ghissues25: the native object of a script `class X extends
+/// The native object of a script `class X extends
 /// DiagnosticableTree`. The bridged class is abstract, so the script instance
 /// has no native super-object; this proxy is its receiver
 /// (`D4.markProxyIsReceiver`), so the members it inherits
@@ -5627,7 +5628,7 @@ class _InterpretedDiagnosticableTree extends DiagnosticableTree
       _forward.debugDescribeChildren(super.debugDescribeChildren);
 }
 
-/// ghissues25: the native object of a script class that mixes in
+/// The native object of a script class that mixes in
 /// `Diagnosticable`, so the members it gets from the mixin
 /// (`toDiagnosticsNode`, `toString`, `toStringShort`) run on a real
 /// Diagnosticable that calls the script's overrides.

@@ -26,7 +26,7 @@ class _SClosurePresenceVisitor extends SAstVisitor<void> {
 
 /// Main visitor that walks the AST and interprets the code.
 /// Uses a two-pass approach (DeclarationVisitor first).
-/// SCE104: the answer [InterpreterVisitor._tryCast] gives when a cast cannot
+/// The answer [InterpreterVisitor._tryCast] gives when a cast cannot
 /// succeed.
 ///
 /// A sentinel rather than an exception because the two constructs that perform
@@ -39,14 +39,14 @@ class _CastFailure {
 const _CastFailure _castFailed = _CastFailure();
 
 class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
-  /// SCC33 — the dispatch backstop.
+  /// The dispatch backstop.
   ///
   /// `SAstVisitor.visitNode` answers `null`. For a visitor that *traverses*,
   /// that is the right default; for one that *evaluates*, it is a trapdoor. A
   /// node with no handler did not fail — it quietly produced `null`, and the
   /// program carried that `null` until it hit something that could not take it,
   /// several frames away and in unrelated code. `#foo` evaluated to `null` for
-  /// the entire life of the project this way (SCB11); the error it eventually
+  /// the entire life of the project this way; the error it eventually
   /// raised accused a bridge.
   ///
   /// Raising here converts that class of defect from "wrong answer, blamed
@@ -76,7 +76,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
     );
   }
 
-  /// Where [node] is and what it says, for the diagnostic (SCE236).
+  /// Where [node] is and what it says, for the diagnostic.
   ///
   /// The reference tree renders the node with the analyzer's `toSource()`.
   /// The mirror model has no renderer, so this quotes the bundle's own source
@@ -115,11 +115,11 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
   /// A typedef binds its NAME to the type it names, and evaluates to nothing
   /// itself.
   ///
-  /// SCC33 gave this an explicit handler that returned null, which stopped
-  /// further node types reaching the dispatch backstop but left the alias with
-  /// no runtime representation at all. SCD100 measured what that cost: `1 is I`
-  /// through `typedef I = int` did not answer "no", it THREW, and so did a
-  /// return type written through an alias — legal programs that would not run.
+  /// The explicit handler keeps the alias's node types away from the dispatch
+  /// backstop, and it gives the alias a runtime representation. Without one,
+  /// `1 is I` through `typedef I = int` does not answer "no", it THROWS, and so
+  /// does a return type written through an alias — legal programs that would
+  /// not run.
   ///
   /// **One registration fixes all of them.** Every type-resolution path funnels
   /// through `environment.get(typeName)`, so defining the alias name to the
@@ -134,7 +134,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
   ///
   /// Lenient when the target does not resolve, and a GENERIC alias
   /// (`typedef L<T> = List<T>`) is skipped on purpose — binding it here would
-  /// bind `T` to nothing and answer confidently wrong. See sce130.
+  /// bind `T` to nothing and answer confidently wrong.
   @override
   Object? visitTypedefDeclaration(STypedefDeclaration node) {
     registerTypeAlias(node);
@@ -161,7 +161,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
     return true;
   }
 
-  /// SCD100: the name [written] ultimately stands for, following a type alias.
+  /// The name [written] ultimately stands for, following a type alias.
   ///
   /// Returns [written] unchanged for anything that is not an alias — including
   /// a name that does not resolve at all, which keeps every existing cast on
@@ -224,26 +224,26 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
   /// multi-class declaration pass and then drains the queue.
   bool deferStaticFieldInits = false;
 
-  /// T3 (perf, plan_2 §6 / F4): canonicalization cache for `const` list,
-  /// set and map literals ([_isConstLiteral]: written `const` or in a
-  /// constant context, constdecl1). A const collection literal is a compile-time constant whose
-  /// value is environment-independent and immutable, so re-visiting the same
-  /// node must yield the identical canonical instance (matching real Dart's
-  /// const canonicalization). Without this, every evaluation re-ran the full
-  /// type-inference + element walk and allocated a fresh
-  /// `UnmodifiableSetView` / `UnmodifiableMapView` — surfacing as the F4
-  /// `UnmodifiableSetView.UnmodifiableSetView` constructor hotspot. The cache
+  /// Canonicalization cache for `const` list, set and map literals
+  /// ([_isConstLiteral]: written `const` or in a constant context). A const
+  /// collection literal is a compile-time constant whose value is
+  /// environment-independent and immutable, so re-visiting the same node must
+  /// yield the identical canonical instance (matching real Dart's const
+  /// canonicalization). Without it, every evaluation would re-run the full
+  /// type-inference + element walk and allocate a fresh
+  /// `UnmodifiableSetView` / `UnmodifiableMapView`, a constructor hotspot in
+  /// profiles. The cache
   /// is keyed by AST node identity and is only populated for const literals;
   /// non-const literals must still allocate fresh each time. The returned
   /// views are unmodifiable, so sharing one instance across hits is safe.
   /// The await sites each collection-literal `for` body in flight has
-  /// reached, innermost last (SCF43). See [_CollectionForReplay].
+  /// reached, innermost last. See [_CollectionForReplay].
   final List<Set<Object>> _collectionForAwaitScopes = [];
 
   final Map<STypedLiteral, Object> _constCollectionCache =
       <STypedLiteral, Object>{};
 
-  /// constdecl1: whether a list, set or map literal is const - written
+  /// Whether a list, set or map literal is const - written
   /// `const`, or in a constant context (a const declaration, a const literal,
   /// a const constructor call, a const record, an enum constant's arguments,
   /// ...). The analyzer decides the context from the syntax alone. Such a
@@ -414,7 +414,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
     return lastValue;
   }
 
-  /// ghissues37: the members every value has - `Null` inherits them from
+  /// The members every value has - `Null` inherits them from
   /// `Object` - answered on a null target, as Dart answers them: `hashCode`,
   /// `runtimeType` (`Null`), and `toString` / `noSuchMethod` as callables
   /// (`noSuchMethod` throws the NoSuchMethodError it throws for any
@@ -502,10 +502,10 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
     final declarationEnv = environment;
     final isFinal = node.variables!.isFinal || node.variables!.isConst;
     final isLate = node.variables!.isLate;
-    // ghissues32: an `int` bound to a `double` variable widens; such a
+    // An `int` bound to a `double` variable widens; such a
     // variable always gets a holder, so a later assignment widens too.
     final declaredDouble = ResolvedBinding.declaresDouble(node.variables!.type);
-    // setbrace1: and an empty `{}` bound to a `Set` variable is a set.
+    // And an empty `{}` bound to a `Set` variable is a set.
     final declaredSet = ResolvedBinding.declaresSet(node.variables!.type);
     for (final variable in node.variables!.variables) {
       final name = variable.name!.name;
@@ -564,7 +564,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
 
     // Evaluate the right-hand side value
     final rhsValue = initializer.accept<Object?>(this);
-    // ghissues62: an awaited operand suspends; hand the suspension up so
+    // An awaited operand suspends; hand the suspension up so
     // the state machine resumes this node instead of using the request
     // as a value.
     if (rhsValue is AsyncSuspensionRequest) return rhsValue;
@@ -576,7 +576,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
       // Convert pattern match failures to standard RuntimeError for now
       throw RuntimeD4rtException("Pattern match failed: ${e.message}");
     } on TypeError {
-      // SCD64: a `TypeError` raised while binding is the PROGRAM's error, not
+      // A `TypeError` raised while binding is the PROGRAM's error, not
       // this machinery failing, so it keeps its identity instead of being
       // wrapped below. `var (a!) = maybeNull;` is legal Dart whose entire
       // purpose is to raise one, and a script's `on TypeError` has to see it.
@@ -611,14 +611,14 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
   @override
   Object? visitAsExpression(SAsExpression node) {
     final value = node.expression!.accept<Object?>(this);
-    // ghissues62: an awaited operand suspends; hand the suspension up so
+    // An awaited operand suspends; hand the suspension up so
     // the state machine resumes this node instead of using the request
     // as a value.
     if (value is AsyncSuspensionRequest) return value;
     final result = _tryCast(value, node.type);
     if (!identical(result, _castFailed)) return result;
     final typeDesc = _castTypeDescription(node.type);
-    // ghissues67: a script collection is described by its written type.
+    // A script collection is described by its written type.
     final valueDesc =
         (WrittenCollectionType.of(value) ?? value?.runtimeType)?.toString() ??
         'Null';
@@ -627,7 +627,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
     );
   }
 
-  /// SCE104: how a cast's target type is spelled in a failure message.
+  /// How a cast's target type is spelled in a failure message.
   ///
   /// The ONE architectural divergence the shared cast carries. The analyzer's
   /// `TypeAnnotation` can print itself; the mirror AST cannot, so the twin
@@ -640,7 +640,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
           ? '${typeNode.importPrefix!.name}.${typeNode.name?.name ?? '?'}'
           : typeNode.name?.name ?? '?';
     }
-    // DFIN5 (dguc8): a record or function type has no source text on the
+    // A record or function type has no source text on the
     // mirror AST, so it was described by its NODE class
     // ("SRecordTypeAnnotation"). Its resolved runtime type spells it as Dart
     // does — "(String, int)", "String Function(int)" — as the reference's
@@ -657,7 +657,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
 
   /// [value] cast to [typeNode], or [_castFailed] when the cast cannot succeed.
   ///
-  /// SCE104: ONE cast, for the two constructs that perform one. `v as T` and
+  /// ONE cast, for the two constructs that perform one. `v as T` and
   /// `case var x as T` are the same operation written twice, and they were
   /// implemented twice — an eleven-name ladder here and a nine-name ladder in
   /// the `CastPattern` branch of [_matchAndBind]. Measured before the merge,
@@ -688,7 +688,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
     if (typeNode is SNamedType) {
       final rawTypeName = typeNode.name!.name;
       // GEN-100c: Handle import-prefixed cast types (e.g., value as ui.Color)
-      // SCD100: `as` decides by the WRITTEN name, so an alias reached the
+      // `as` decides by the WRITTEN name, so an alias reached the
       // permissive `default:` below and cast anything to anything. Resolving
       // the alias to its target's name first puts the cast on the branch the
       // target deserves; a non-alias resolves to its own name, so this is a
@@ -698,7 +698,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
             ? '${typeNode.importPrefix!.name}.$rawTypeName'
             : rawTypeName,
       );
-      // G-DOV2-1 FIX: Handle nullable types (e.g., String?, int?)
+      // Handle nullable types (e.g., String?, int?)
       // If the type is nullable (has a '?' suffix), then null is always allowed
       final isNullable = typeNode.isNullable;
       if (isNullable && value == null) {
@@ -728,20 +728,20 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
           if (value is bool) return value;
           break;
         case 'List':
-          // ghissues67: `<String>[] as List<int>` fails as in Dart.
+          // `<String>[] as List<int>` fails as in Dart.
           if (value is List && _writtenTypeArgumentsAllow(value, typeNode)) {
             return value;
           }
           break;
         case 'Map':
-          // SCE104: from the pattern's ladder. Absent here, so `'s' as Map`
+          // From the pattern's ladder. Absent here, so `'s' as Map`
           // reached `default` and RETURNED the String.
           if (value is Map && _writtenTypeArgumentsAllow(value, typeNode)) {
             return value;
           }
           break;
         case 'Set':
-          // SCE104: likewise — and `Set` is the one name the pattern's ladder
+          // Likewise — and `Set` is the one name the pattern's ladder
           // had that this one did not.
           if (value is Set && _writtenTypeArgumentsAllow(value, typeNode)) {
             return value;
@@ -751,11 +751,11 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
           if (value == null) return value;
           break;
         case 'Record':
-          // DFIN5 (dguc7): every record is a `Record`.
+          // Every record is a `Record`.
           if (value is InterpretedRecord || value is Record) return value;
           break;
         case 'Object':
-          // G-DOV2-1 FIX: For Object?, null is valid (handled above)
+          // For Object?, null is valid (handled above)
           // For Object, any non-null value is valid
           if (value != null || isNullable) return value;
           break;
@@ -769,7 +769,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
           // scripted class (which knows about user-defined fields and
           // methods that the bridged proxy alone cannot serve).
           //
-          // SCF31: the same for a bare bridged SUPER OBJECT — the native base
+          // The same for a bare bridged SUPER OBJECT — the native base
           // a concrete bridged class was constructed as, handed back by
           // framework code (`delegate as _CountingDelegate`). It is the
           // instance to the script, and without this the cast returned the
@@ -785,7 +785,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
       }
     } else if (typeNode is SGenericFunctionType ||
         typeNode is SRecordTypeAnnotation) {
-      // DFUB5: `value as int Function(int)` / `value as (int, String)` — accept
+      // `value as int Function(int)` / `value as (int, String)` — accept
       // when the value's runtime type is compatible with the structural
       // Function/Record type (or when the value's type can't be determined, to
       // stay permissive). Upstream 848f03d.
@@ -865,7 +865,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
           final value = stringLiteral is SStringInterpolation
               ? visitStringInterpolation(stringLiteral)
               : visitStringLiteral(stringLiteral);
-          // ghissues62: an awaited operand suspends; hand the suspension up so
+          // An awaited operand suspends; hand the suspension up so
           // the state machine resumes this node instead of using the request
           // as a value.
           if (value is AsyncSuspensionRequest) return value;
@@ -962,7 +962,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
         return value.value;
       }
 
-      // SCF25: a bare name bound to a GETTER — top-level, or a static one the
+      // A bare name bound to a GETTER — top-level, or a static one the
       // owner class's statics were snapshotted into — is a read of the getter,
       // not the getter function. It used to answer `<fn g>`.
       if (value is InterpretedFunction && value.isGetter) {
@@ -1019,7 +1019,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
       thisInstance = environment.get('this');
     } on RuntimeD4rtException {
       // 'this' does not exist in the current environment.
-      // ghissues66: in an enum's static member, the enum's own values,
+      // In an enum's static member, the enum's own values,
       // `values` and statics are in scope by their bare names.
       final ownerEnum =
           _enumInitializerOwner != null &&
@@ -1199,7 +1199,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
             "[visitSimpleIdentifier] Found '$name' via implicit InterpretedEnumValue 'this'.",
           );
         }
-        // ghissues66: the enum's own values, `values` and statics by their
+        // The enum's own values, `values` and statics by their
         // bare names (Dart forbids an instance member of the same name).
         final (isStatic, staticMember) = _enumStaticByBareName(
           thisInstance.parentEnum,
@@ -1218,7 +1218,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
         }
         return enumMember;
       } else if (thisInstance is InterpretedExtensionTypeInstance) {
-        // DFUB4: bare member access inside an extension-type method body —
+        // Bare member access inside an extension-type method body —
         // `formatted`, `isValid()` resolve against the bound `this` instance
         // (representation field, getter or method).
         if (Logger.isDebug) {
@@ -1493,10 +1493,10 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
             return staticMember;
           }
         } else {
-          // G-DOV-5 FIX: Handle constructor tear-offs (Class.new)
+          // Handle constructor tear-offs (Class.new)
           // Return the class itself as it implements Callable and its call()
           // method properly creates an instance and calls the constructor.
-          // G-DOV2-2 FIX: named constructor tear-offs (`Class.fromMap`).
+          // Named constructor tear-offs (`Class.fromMap`) too.
           final tearOff = _interpretedConstructorTearOff(
             prefixValue,
             memberName,
@@ -1769,7 +1769,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
           // If get() executes a getter that throws ReturnException
           return e.value;
         } on RuntimeD4rtException catch (e) {
-          // G-DOV2-7 FIX: Try extension lookup if direct access fails
+          // Try extension lookup if direct access fails
           if (e is UndefinedMemberD4rtException &&
               e.memberName == memberName &&
               identical(e.receiver, prefixValue)) {
@@ -1824,8 +1824,8 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
               bridgedInstance.nativeObject.runtimeType;
         default:
       }
-      // Getter first, then method: the same order as `BridgedInstance.get`
-      // (SCE232). It matters only for a name in both maps, which
+      // Getter first, then method: the same order as `BridgedInstance.get`.
+      // It matters only for a name in both maps, which
       // scd196_member_map_disjointness_test forbids.
       final getterAdapter = bridgedInstance.bridgedClass
           .findInstanceGetterAdapter(memberName);
@@ -1896,7 +1896,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
         }
       }
 
-      // RC-5: Enum property fallback — same as visitSPropertyAccess Fix I
+      // Enum property fallback — same as visitSPropertyAccess Fix I
       if (bridgedInstance.nativeObject is Enum) {
         final enumObj = bridgedInstance.nativeObject as Enum;
         switch (memberName) {
@@ -1991,7 +1991,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
         if (record.namedFields.containsKey(memberName)) {
           return record.namedFields[memberName];
         } else {
-          // objext1: an extension getter or method applying to the record.
+          // An extension getter or method applying to the record.
           final viaExtension = _extensionPropertyGet(record, memberName);
           if (!identical(viaExtension, _noOverride)) return viaExtension;
           throw RuntimeD4rtException.resolutionFailure(
@@ -2092,7 +2092,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
             name: 'toString',
           );
       }
-      // ghissues77: an extension on a function type (package collection's
+      // An extension on a function type (package collection's
       // `extension ComparatorExtension<T> on Comparator<T>`).
       final viaExtension = _extensionPropertyGet(prefixValue, memberName);
       if (!identical(viaExtension, _noOverride)) return viaExtension;
@@ -2187,7 +2187,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
         }
       }
 
-      // ghissues37: and on null, the members `Null` inherits from `Object`.
+      // And on null, the members `Null` inherits from `Object`.
       if (prefixValue == null) {
         final objectMember = _objectMemberOfNull(memberName);
         if (!identical(objectMember, _notAnObjectMember)) return objectMember;
@@ -2208,7 +2208,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
       final leftValue = node.leftOperand!.accept<Object?>(this);
       if (leftValue is AsyncSuspensionRequest) return leftValue;
       if (leftValue is! bool) {
-        // SCD93: a `TypeError`, as real Dart raises for a non-bool operand
+        // A `TypeError`, as real Dart raises for a non-bool operand
         // of `||`. There is no SDK operator to delegate to — short-circuiting
         // is control flow, not a method — so this is the legitimate kind of
         // guard: it raises the SDK's TYPE while keeping d4rt's own message,
@@ -2225,7 +2225,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
       final rightValue = node.rightOperand!.accept<Object?>(this);
       if (rightValue is AsyncSuspensionRequest) return rightValue;
       if (rightValue is! bool) {
-        // SCD93: a `TypeError`, as real Dart raises for a non-bool operand
+        // A `TypeError`, as real Dart raises for a non-bool operand
         // of `||`. There is no SDK operator to delegate to — short-circuiting
         // is control flow, not a method — so this is the legitimate kind of
         // guard: it raises the SDK's TYPE while keeping d4rt's own message,
@@ -2244,7 +2244,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
       final leftValue = node.leftOperand!.accept<Object?>(this);
       if (leftValue is AsyncSuspensionRequest) return leftValue;
       if (leftValue is! bool) {
-        // SCD93: a `TypeError`, as real Dart raises for a non-bool operand
+        // A `TypeError`, as real Dart raises for a non-bool operand
         // of `&&`. There is no SDK operator to delegate to — short-circuiting
         // is control flow, not a method — so this is the legitimate kind of
         // guard: it raises the SDK's TYPE while keeping d4rt's own message,
@@ -2261,7 +2261,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
       final rightValue = node.rightOperand!.accept<Object?>(this);
       if (rightValue is AsyncSuspensionRequest) return rightValue;
       if (rightValue is! bool) {
-        // SCD93: a `TypeError`, as real Dart raises for a non-bool operand
+        // A `TypeError`, as real Dart raises for a non-bool operand
         // of `&&`. There is no SDK operator to delegate to — short-circuiting
         // is control flow, not a method — so this is the legitimate kind of
         // guard: it raises the SDK's TYPE while keeping d4rt's own message,
@@ -2290,14 +2290,13 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
     // For all other operators, evaluate both operands — LEFT FIRST, and check
     // it before touching the right.
     //
-    // SCD121: these two lines used to sit together with both suspension checks
-    // below them, so when the LEFT operand suspended the RIGHT was evaluated
-    // anyway and its value thrown away. For pure operands that is invisible;
-    // for `(await next()) + (await next())` against a counter it is not — the
-    // discarded pass called `next()` an extra time per suspension, so the sum
-    // came out 4 instead of 3 and three awaits cost six calls. Dart evaluates
-    // `a + b` left to right and never reaches `b` while `a` is still
-    // outstanding, which is exactly what returning here restores.
+    // If the RIGHT operand were evaluated while the LEFT one is suspended, its
+    // value would be thrown away. For pure operands that is invisible; for
+    // `(await next()) + (await next())` against a counter it is not — the
+    // discarded pass would call `next()` an extra time per suspension, so the
+    // sum would come out 4 instead of 3 and three awaits would cost six calls.
+    // Dart evaluates `a + b` left to right and never reaches `b` while `a` is
+    // still outstanding, which is exactly what returning here keeps.
     //
     // Nothing is lost by not evaluating the right operand: a suspension means
     // the enclosing statement will be re-run once the future resolves, and on
@@ -2309,7 +2308,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
     }
     final rightOperandValue = node.rightOperand!.accept<Object?>(this);
 
-    // ghissues53: `E(x) op y` - the extension's operator.
+    // `E(x) op y` - the extension's operator.
     if (leftOperandValue is ExtensionOverrideValue) {
       if (rightOperandValue is AsyncSuspensionRequest) return rightOperandValue;
       return _overrideOperator(leftOperandValue, operator, [
@@ -2432,7 +2431,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
           return left >= right;
         case '<=':
           return left <= right;
-        // SCC30: deliberately NO zero-divisor guard on either operator.
+        // Deliberately NO zero-divisor guard on either operator.
         // `left` and `right` are native `num`s here, so these dispatch to the
         // SDK operators, which already raise
         // `IntegerDivisionByZeroException` — an `UnsupportedError` a script
@@ -2474,7 +2473,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
           );
         }
       }
-      // ghissues77: an operator the instance inherits from its bridged
+      // An operator the instance inherits from its bridged
       // superclass (`ListBase.+`), run on its native object or receiver
       // proxy. `==` / `!=` keep their own handling below.
       if (operatorName != '==' && operatorName != '!=') {
@@ -2500,7 +2499,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
       }
     }
 
-    // DFUB9: dispatch a binary operator declared on an extension type before
+    // Dispatch a binary operator declared on an extension type before
     // the native comparison/arithmetic switch (operator methods are stored on
     // InterpretedExtensionType.methods keyed by the operator lexeme). This must
     // run early — comparison operators like `>` would otherwise reach
@@ -2548,26 +2547,22 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
       }
     }
 
-    // SCD99: reconcile a `Type` against a `BridgedClass` BEFORE the bridged
+    // Reconcile a `Type` against a `BridgedClass` BEFORE the bridged
     // operator dispatch below.
     //
-    // `x.runtimeType == SomeType` was FALSE for every type — `1.runtimeType ==
-    // int`, `'a'.runtimeType == String`, `Duration(seconds: 1).runtimeType ==
-    // Duration` — while the reverse order was true. A script branching on
-    // `x.runtimeType` took the wrong branch with no error, which is the harm
-    // this todo was filed about.
+    // `1.runtimeType == int`, `'a'.runtimeType == String` and
+    // `Duration(seconds: 1).runtimeType == Duration` must be true, as the
+    // reverse order is; otherwise a script branching on `x.runtimeType` takes
+    // the wrong branch with no error.
     //
-    // The reconciliation existed, twenty lines further down in the `==` / `!=`
-    // arms, and never ran: `toBridgedInstance` succeeds on a `Type` object, so
-    // the block below found a bridged `==` adapter and invoked it on the
-    // WRAPPER, comparing a wrapped Type against a `BridgedClass` and answering
-    // false. The wrapper substituted itself for the value — the same shape
-    // SCD98 removed from the constructor, surviving here because a dispatch
-    // site reached it first.
+    // The reconciliation has to come first: `toBridgedInstance` succeeds on a
+    // `Type` object, so the block below would find a bridged `==` adapter and
+    // invoke it on the WRAPPER, comparing a wrapped Type against a
+    // `BridgedClass` and answering false — the wrapper substituting itself for
+    // the value.
     //
-    // Hoisted rather than duplicated: the two copies that used to sit in the
-    // arms are gone, because a second implementation of one rule is what let
-    // this diverge unnoticed in the first place.
+    // It lives here once, not in each of the `==` / `!=` arms, because a second
+    // implementation of one rule is what lets the two diverge unnoticed.
     if (operatorName == '==' || operatorName == '!=') {
       final bool? typeMatch = (left is Type && right is BridgedClass)
           ? left == right.nativeType
@@ -2721,7 +2716,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
           final combined = left.toList();
           final wantsDouble = combined is List<double>;
           for (final element in right) {
-            // SCD29: an `int` into a `List<double>` receiver. Dart accepts
+            // An `int` into a `List<double>` receiver. Dart accepts
             // `Float32List(1) + [9]` — in a context expecting `double` an
             // integer literal IS a double — so refusing it rejected valid Dart.
             // Narrow on purpose: only int -> double, and only when the receiver
@@ -2772,7 +2767,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
           return result;
         }
 
-        // SCE84: a native proxy and the interpreted instance behind it are
+        // A native proxy and the interpreted instance behind it are
         // ONE object. The two carriers are different Dart objects, so
         // `list.first == theEntryIAdded` compared a BridgedInstance against
         // an InterpretedInstance and answered false where Dart answers true.
@@ -2806,7 +2801,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
           return leftNative != rightNative;
         }
 
-        // SCE84: the mirror of the `==` arm above — see its comment.
+        // The mirror of the `==` arm above — see its comment.
         final leftBehindNe = D4.interpretedBehind(leftOperandValue);
         final rightBehindNe = D4.interpretedBehind(rightOperandValue);
         if (leftBehindNe != null || rightBehindNe != null) {
@@ -2910,16 +2905,16 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
     );
   }
 
-  /// SCD93: hand `left <operator> right` to the SDK when the typed fast paths
+  /// Hand `left <operator> right` to the SDK when the typed fast paths
   /// above could not dispatch it themselves.
   ///
-  /// The six bitwise and shift arms used to throw
-  /// `RuntimeD4rtException('Unsupported binary operator "…"')` here — a
-  /// d4rt-only type no `on` clause can name, carrying a message that printed
-  /// the TokenType (`AMPERSAND`) rather than the operator. But `left` and
-  /// `right` are already NATIVE at this point (a `BridgedInstance` was
-  /// unwrapped to its `nativeObject` two hundred lines up), so the SDK operator
-  /// is right there and knows the answer exactly:
+  /// The six bitwise and shift arms delegate here rather than throwing a
+  /// `RuntimeD4rtException('Unsupported binary operator "…"')` — a d4rt-only
+  /// type no `on` clause can name, carrying a message that would print the
+  /// TokenType (`AMPERSAND`) rather than the operator. `left` and `right` are
+  /// already NATIVE at this point (a `BridgedInstance` was unwrapped to its
+  /// `nativeObject` two hundred lines up), so the SDK operator is right there
+  /// and knows the answer exactly:
   ///
   ///   - `1 & 2.0`      -> TypeError, 'double' is not a subtype of 'int' of 'other'
   ///   - `true & 1`     -> TypeError, naming 'bool' -- the parameter type
@@ -2929,9 +2924,8 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
   ///   - `null & 1`     -> NoSuchMethodError, The method '&' was called on null
   ///
   /// Tabulating that here would be a second implementation of a rule the SDK
-  /// already applies, which is the shape SCC30 removed from `~/` and `%`. The
-  /// comparison arms (`<`, `<=`, `>`, `>=`) have delegated since they were
-  /// written; these six were simply the ones nobody converted.
+  /// already applies; `~/` and `%` delegate for the same reason, and so do the
+  /// comparison arms (`<`, `<=`, `>`, `>=`).
   ///
   /// **The interpreter's own runtime objects are the exception, and it is the
   /// legitimate kind.** An `InterpretedInstance` has no SDK operator to
@@ -2963,7 +2957,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
     throw RuntimeD4rtException('Unsupported binary operator "$operator"');
   }
 
-  /// SCD93: whether [value] is something the SDK can answer an operator
+  /// Whether [value] is something the SDK can answer an operator
   /// question about — that is, NOT one of the interpreter's own runtime
   /// objects.
   ///
@@ -2979,7 +2973,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
     final index = node.index;
     final targetValue = target?.accept<Object?>(this);
 
-    // ghissues53: `E(x)[i]`, `E(x)?[i]` - the extension's `[]`.
+    // `E(x)[i]`, `E(x)?[i]` - the extension's `[]`.
     if (targetValue is ExtensionOverrideValue) {
       if (targetValue.receiver == null && node.isNullAware) return null;
       final indexValue = index!.accept<Object?>(this);
@@ -3005,7 +2999,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
     if (indexValue is AsyncSuspensionRequest) return indexValue;
 
     if (targetValue is Map) {
-      // A lookup key normalises as a stored key does (SCC32, SCF40): a
+      // A lookup key normalises as a stored key does: a
       // wrapped enum or instance becomes its native, and a class name its
       // native `Type`, which an identity map needs to find it.
       final key = _unwrapHashKey(indexValue);
@@ -3014,7 +3008,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
     if (targetValue is String && indexValue is int) {
       return targetValue[indexValue];
     } else if (targetValue is List) {
-      // SCD93: no bounds test and no `is int` test — both operands are already
+      // No bounds test and no `is int` test — both operands are already
       // native, so the SDK's own `List.[]` decides, and it decides better than
       // the guards did. Out of range it raises `RangeError (length)` where the
       // hand-written guard said `RangeError (index)`; on a non-int index it
@@ -3043,7 +3037,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
       final inherited = _inheritedBridgedOperator(targetValue, '[]');
       if (inherited != null) return inherited([indexValue]);
     } else if (targetValue is InterpretedExtensionTypeInstance) {
-      // DFUB9: index operator `[]` declared on an extension type.
+      // Index operator `[]` declared on an extension type.
       final operatorMethod = targetValue.extensionType.methods['[]'];
       if (operatorMethod != null) {
         if (Logger.isDebug) {
@@ -3160,7 +3154,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
   /// Shadow-safe: a local or parameter that shadows a static field either
   /// lives in a nested environment, or replaced the snapshot binding in this
   /// one ([Environment.holdsStaticFieldSnapshot] is then false); either way no
-  /// propagation occurs (QR1).
+  /// propagation occurs.
   void _propagateStaticFieldWrite(
     Environment definingEnv,
     String variableName,
@@ -3174,19 +3168,18 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
 
   /// The class in [klass]'s chain that declares a STATIC FIELD named [name].
   ///
-  /// SCE125. A bare name written from inside an instance method used to land on
-  /// the INSTANCE — `thisInstance.set(name, …)` creates a field when none
-  /// exists — so `class Box { static int v = 1; void go() { v += 1; } }` left
-  /// `Box.v` at 1 and gave the instance a private `v` of 2. The method could
-  /// read its own write back, which is what made it silent: a test that checks
-  /// the value INSIDE the method passes, and only a reader outside the instance
-  /// sees the static unchanged. Two instances did not even agree with each
-  /// other.
+  /// A bare name written from inside an instance method must reach the static,
+  /// not the INSTANCE — `thisInstance.set(name, …)` creates a field when none
+  /// exists — or `class Box { static int v = 1; void go() { v += 1; } }` would
+  /// leave `Box.v` at 1 and give the instance a private `v` of 2. The method
+  /// could read its own write back, which would make it silent: a test that
+  /// checks the value INSIDE the method passes, and only a reader outside the
+  /// instance sees the static unchanged. Two instances would not even agree
+  /// with each other.
   ///
-  /// The READ path was always right — [InterpretedInstance.get] walks the class
-  /// chain and finds the static when no instance field shadows it — which is
-  /// why the two halves disagreed rather than both being wrong. This mirrors
-  /// that walk so a bare write resolves exactly where a bare read does.
+  /// The READ path — [InterpretedInstance.get] — walks the class chain and
+  /// finds the static when no instance field shadows it. This mirrors that
+  /// walk so a bare write resolves exactly where a bare read does.
   ///
   /// In Dart a class cannot declare a static and an instance member with the
   /// same name, so finding a static means there is no instance member to
@@ -3203,7 +3196,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
   /// The setter a bare write to [name] reaches through the lexical scope, or
   /// null when there is none or a closer binding of the plain name shadows it.
   ///
-  /// SCF25. A setter is bound under `v=` ([Environment.setterKey]) — top-level
+  /// A setter is bound under `v=` ([Environment.setterKey]) — top-level
   /// ones by the declaration passes, a class's static ones by the static
   /// snapshot a static member runs in. A binding of `v` itself that sits
   /// strictly INSIDE the setter's scope (a local, a parameter) is what the
@@ -3223,7 +3216,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
   }
 
   /// The STATIC SETTER named [name] in [klass]'s chain, or null — the setter
-  /// counterpart of [_staticFieldOwner] (SCF25).
+  /// counterpart of [_staticFieldOwner].
   InterpretedFunction? _staticSetterFor(InterpretedClass? klass, String name) {
     var walk = klass;
     while (walk != null) {
@@ -3253,7 +3246,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
 
     final operatorType = node.operator;
 
-    // ghissues53: `E(x).p = v`, `E(x)[i] += v` - the extension's members.
+    // `E(x).p = v`, `E(x)[i] += v` - the extension's members.
     final overridden = _overrideAssignment(lhs!, operatorType, rhsValue);
     if (!identical(overridden, _noOverride)) return overridden;
 
@@ -3261,7 +3254,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
     if (lhs is SSimpleIdentifier) {
       final variableName = lhs.name;
 
-      // SCF25: a bare write to a name the scope binds a SETTER for calls it.
+      // A bare write to a name the scope binds a SETTER for calls it.
       // It used to rebind the name and drop the write. See [_bareSetterFor].
       final bareSetter = _bareSetterFor(variableName);
       if (bareSetter != null) {
@@ -3331,7 +3324,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
         try {
           final thisInstance = environment.get('this');
           if (thisInstance is InterpretedInstance) {
-            // SCE125: a bare name the class declares `static` is a write to the
+            // A bare name the class declares `static` is a write to the
             // STATIC, not to this instance. See [_staticFieldOwner].
             final staticOwner = _staticFieldOwner(
               thisInstance.klass,
@@ -3350,7 +3343,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
               staticOwner.setStaticField(variableName, newValue);
               return newValue;
             }
-            // SCF25: and a bare name the class chain declares a static SETTER
+            // And a bare name the class chain declares a static SETTER
             // for calls it, as the static field above is written.
             final staticSetter = _staticSetterFor(
               thisInstance.klass,
@@ -3554,17 +3547,16 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
         } on RuntimeD4rtException catch (e) {
           // If 'this' doesn't exist or getting/setting on 'this' failed
           // Use the original error if it came from get/set, otherwise standard undefined.
-          // SCD86 typed the static-member half. The two clauses ask different
+          // The static-member half is typed. The two clauses ask different
           // questions on purpose — instance-member absence gates extension
           // lookup, static-member absence gates this compound-assignment
           // fallback — so they stay two types rather than one.
           //
           // Note the asymmetry: the instance clause compares `memberName`, this
-          // one does not. That is the condition it replaced, preserved. The old
-          // `e.message.contains("Undefined static member")` carried no name
-          // check, so adding one here would have narrowed the branch rather
-          // than typed it. The name is on the exception either way.
-          // SCD87 deliberately does NOT add its identity check here, and the
+          // one does not. This branch takes any undefined static member, so a
+          // name check here would narrow it. The name is on the exception
+          // either way.
+          // There is deliberately NO identity check here, and the
           // reason is the direction this branch decides in. At the seven
           // extension-lookup sites the branch means "treat the member as
           // absent and look for an extension", so a same-named inner failure
@@ -3576,8 +3568,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
           // message about the wrong thing. Same defect, opposite direction.
           //
           // (The receiver is also out of scope at this catch — `thisInstance`
-          // is declared inside the try — which is how the difference was
-          // noticed rather than reasoned about in advance.)
+          // is declared inside the try.)
           if ((e is UndefinedMemberD4rtException &&
                   e.memberName == variableName) ||
               e is UndefinedStaticMemberD4rtException) {
@@ -3650,7 +3641,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
           if (superGetter != null) {
             currentValue = superGetter.bind(instance).call(this, [], {});
           } else if (bridgedGetter != null) {
-            // RC-6: Use nativeProxy as fallback for abstract class adapters
+            // Use nativeProxy as fallback for abstract class adapters
             final bridgedTarget =
                 instance.bridgedSuperObject ?? instance.nativeProxy;
             if (bridgedTarget == null) {
@@ -3680,7 +3671,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
             superSetter.bind(instance).call(this, [rhsValue], {});
             return rhsValue;
           } else if (bridgedSetter != null) {
-            // RC-6: Use nativeProxy as fallback for abstract class adapters
+            // Use nativeProxy as fallback for abstract class adapters
             final bridgedTarget =
                 instance.bridgedSuperObject ?? instance.nativeProxy;
             if (bridgedTarget == null) {
@@ -3714,7 +3705,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
           if (superSetter != null) {
             superSetter.bind(instance).call(this, [newValue], {});
           } else if (bridgedSetter != null) {
-            // RC-6: Use nativeProxy as fallback for abstract class adapters
+            // Use nativeProxy as fallback for abstract class adapters
             final bridgedTarget =
                 instance.bridgedSuperObject ?? instance.nativeProxy;
             if (bridgedTarget == null) {
@@ -3787,7 +3778,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
           return rhsValue; // Simple Assignment returns RHS value
         } else {
           // Compound assignment: target.property op= rhsValue
-          // ghissues56: a property only an extension declares.
+          // A property only an extension declares.
           if (!_instanceDeclaresProperty(targetValue, propertyName)) {
             final updated = _extensionPropertyUpdate(
               targetValue,
@@ -3983,7 +3974,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
               }
             }
           }
-          // ghissues56: an extension setter applying to the native receiver.
+          // An extension setter applying to the native receiver.
           final viaExtension = _extensionPropertyUpdate(
             bridgedInstance.nativeObject,
             propertyName,
@@ -4009,7 +4000,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
         // This handles: super.property = rhsValue; or super.property += rhsValue;
         final instance = targetValue.instance; // Instance 'this'
         final bridgedSuper = targetValue.startLookupClass;
-        // RC-6: Use nativeProxy as fallback for abstract class adapters
+        // Use nativeProxy as fallback for abstract class adapters
         final nativeSuperObject =
             instance.bridgedSuperObject ?? instance.nativeProxy;
 
@@ -4099,7 +4090,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
           }
         }
       } else if (targetValue is InterpretedExtensionTypeInstance) {
-        // DFUB4: assignment to an extension-type setter (property access).
+        // Assignment to an extension-type setter (property access).
         if (operatorType == '=') {
           targetValue.set(propertyName, rhsValue, this);
           return rhsValue;
@@ -4176,7 +4167,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
           return rhsValue; // Simple Assignment returns RHS value
         } else {
           // Compound assignment: target.property op= rhsValue
-          // ghissues56: a property only an extension declares.
+          // A property only an extension declares.
           if (!_instanceDeclaresProperty(target, propertyName)) {
             final updated = _extensionPropertyUpdate(
               target,
@@ -4461,7 +4452,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
               }
             }
           }
-          // ghissues56: an extension setter applying to the native receiver.
+          // An extension setter applying to the native receiver.
           final viaExtension = _extensionPropertyUpdate(
             bridgedInstance.nativeObject,
             propertyName,
@@ -4478,7 +4469,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
           );
         }
       } else if (target is InterpretedExtensionTypeInstance) {
-        // DFUB4: assignment to an extension-type setter (prefixed identifier).
+        // Assignment to an extension-type setter (prefixed identifier).
         if (operatorType == '=') {
           target.set(propertyName, rhsValue, this);
           return rhsValue;
@@ -4518,7 +4509,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
           if (targetValue is Map) {
             currentValue = targetValue[indexValue];
           } else if (targetValue is List) {
-            // SCD93: the SDK decides — see `visitIndexExpression`.
+            // The SDK decides — see `visitIndexExpression`.
             currentValue = (targetValue as dynamic)[indexValue];
           } else if (targetValue is InterpretedInstance) {
             // Check for class operator [] method for reading current value
@@ -4657,10 +4648,10 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
 
         // Now, perform the assignment with finalValueToAssign
         if (targetValue is Map) {
-          // A stored key normalises as a literal's does (SCC32, SCD198):
-          // `m[String] = v` must reach the entry `m[x.runtimeType]` reads
-          // (SCF40). Every `[]=` store on a Map below does the same.
-          // ghissues73: a written map checks the key and value.
+          // A stored key normalises as a literal's does:
+          // `m[String] = v` must reach the entry `m[x.runtimeType]` reads.
+          // Every `[]=` store on a Map below does the same.
+          // A written map checks the key and value.
           final key = checkWrittenElement(
             this,
             targetValue,
@@ -4678,7 +4669,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
           targetValue[key] = finalValueToAssign;
           return finalValueToAssign;
         } else if (targetValue is List) {
-          // ghissues73: a written list checks the element.
+          // A written list checks the element.
           finalValueToAssign = checkWrittenElement(
             this,
             targetValue,
@@ -4686,7 +4677,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
             finalValueToAssign,
             'value',
           );
-          // SCD93: the SDK decides — see `visitIndexExpression`.
+          // The SDK decides — see `visitIndexExpression`.
           (targetValue as dynamic)[indexValue] = finalValueToAssign;
           return finalValueToAssign;
         } else if (targetValue is InterpretedInstance) {
@@ -4761,7 +4752,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
             }
           }
         } else if (targetValue is InterpretedExtensionTypeInstance) {
-          // DFUB9: index-set operator `[]=` declared on an extension type.
+          // Index-set operator `[]=` declared on an extension type.
           final operatorMethod = targetValue.extensionType.methods['[]='];
           if (operatorMethod != null) {
             if (Logger.isDebug) {
@@ -4824,7 +4815,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
               );
             }
           }
-          // ghissues75: an extension `operator []=` on a bridged receiver
+          // An extension `operator []=` on a bridged receiver
           // (a `Set`, which declares none) - before, it was never tried.
           final viaExtension = _extensionIndexAssign(
             targetValue,
@@ -4912,7 +4903,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
       targetValue = node.target!.accept<Object?>(this);
       noteExtensionReceiver(targetValue, node.target!, node);
 
-      // SCB14 — `await` in RECEIVER position, e.g. `(await f).join(',')`.
+      // `await` in RECEIVER position, e.g. `(await f).join(',')`.
       // Why: evaluating the target can suspend, and the sentinel must travel
       // back up to the statement machine so it can re-enter this statement once
       // the future completes. Without this the sentinel is treated as an
@@ -4924,7 +4915,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
 
       final methodName = node.methodName!.name;
 
-      // ghissues53: `E(x).m(...)`, `E(x)?.m(...)` - the extension's member.
+      // `E(x).m(...)`, `E(x)?.m(...)` - the extension's member.
       if (targetValue is ExtensionOverrideValue) {
         if (targetValue.receiver == null && isNullAware) return null;
         final evaluationResult = _evaluateArgumentsAsync(node.argumentList);
@@ -4954,10 +4945,10 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
         if (_chainHasNullAwareSelector(node.target)) {
           return null;
         }
-        // ghissues37: `null.toString()`, `null.noSuchMethod(...)`.
+        // `null.toString()`, `null.noSuchMethod(...)`.
         final objectMember = _objectMemberOfNull(methodName);
         if (objectMember is Callable) {
-          // ghissues90: an argument may hold an `await`; its suspension
+          // An argument may hold an `await`; its suspension
           // propagates instead of failing the record cast.
           final argumentsResult = _evaluateArgumentsAsync(node.argumentList);
           if (argumentsResult is AsyncSuspensionRequest) {
@@ -4967,7 +4958,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
               argumentsResult as (List<Object?>, Map<String, Object?>);
           return objectMember.call(this, positionalArgs, namedArgs);
         }
-        // objext1: an extension method on a nullable type (`Object?`,
+        // An extension method on a nullable type (`Object?`,
         // `String?`, `dynamic`) applies to null.
         final viaExtension = _invokeExtensionMethodOnNull(node, methodName);
         if (!identical(viaExtension, _noOverride)) return viaExtension;
@@ -5089,7 +5080,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
                 }
 
                 // Bug-78 FIX: Check for noSuchMethod before throwing error.
-                // ghissues46: a bridged superclass's or mixin's noSuchMethod
+                // A bridged superclass's or mixin's noSuchMethod
                 // answers too (run on the native object).
                 if (targetValue.klass.hasNonTrivialNoSuchMethod) {
                   if (Logger.isDebug) {
@@ -5134,7 +5125,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
               }
 
               // Bug-78 FIX: Check for noSuchMethod before throwing error.
-              // ghissues46: a bridged superclass's or mixin's noSuchMethod
+              // A bridged superclass's or mixin's noSuchMethod
               // answers too (run on the native object).
               if (targetValue.klass.hasNonTrivialNoSuchMethod) {
                 if (Logger.isDebug) {
@@ -5339,7 +5330,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
             // Add the stack trace for debugging
             Logger.log("Native Error Stack Trace: $s"); // Print stack trace
             // Catch potential errors from the native code/adapter
-            // SCB28: an unguarded adapter indexed past the end of the
+            // An unguarded adapter indexed past the end of the
             // argument list -- report the arity, not the RangeError.
             final arityError = D4.describeArityError(
               e,
@@ -5347,10 +5338,9 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
               '${bridgedClass.name}.$methodName',
             );
             if (arityError != null) {
-              // SCE109: a RangeError stays a RangeError. Replacing the VALUE is
-              // SCB28's point; replacing the TYPE was not, and it made
-              // `on RangeError` stop catching a script's own out-of-range
-              // read — an error that was not an `Error` at all.
+              // A RangeError stays a RangeError. The VALUE is replaced,
+              // the TYPE is not, so `on RangeError` still catches a
+              // script's own out-of-range read.
               throw RangeError(arityError);
             }
             throw RuntimeD4rtException(
@@ -5453,7 +5443,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
               }
             }
           }
-          // SC6: walk the registered supertype chain before giving up. The
+          // Walk the registered supertype chain before giving up. The
           // Cluster-12 walk was wired into the three property-access paths but
           // not into method INVOCATION, so `v.map(...)` on a bridge that
           // inherits `map` from a registered supertype failed with
@@ -5546,7 +5536,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
         final namedConstructor = targetValue.findConstructor(methodName);
         if (namedConstructor != null) {
           // It's a named constructor call
-          // G-DOV2-3 FIX: Check abstract AFTER finding constructor, skip if factory
+          // Check abstract AFTER finding constructor, skip if factory
           if (targetValue.isAbstract && !namedConstructor.isFactory) {
             throw RuntimeD4rtException(
               "Cannot instantiate abstract class '${targetValue.name}'.",
@@ -5704,7 +5694,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
           Logger.error(
             "[visitMethodInvocation] Native exception during bridged enum method call '$targetValue.$methodName': $e\n$s",
           );
-          // SCB28: an unguarded adapter indexed past the end of the
+          // An unguarded adapter indexed past the end of the
           // argument list -- report the arity, not the RangeError.
           final arityError = D4.describeArityError(
             e,
@@ -5712,10 +5702,9 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
             '$targetValue.$methodName',
           );
           if (arityError != null) {
-            // SCE109: a RangeError stays a RangeError. Replacing the VALUE is
-            // SCB28's point; replacing the TYPE was not, and it made
-            // `on RangeError` stop catching a script's own out-of-range
-            // read — an error that was not an `Error` at all.
+            // A RangeError stays a RangeError. The VALUE is replaced,
+            // the TYPE is not, so `on RangeError` still catches a
+            // script's own out-of-range read.
             throw RangeError(arityError);
           }
           throw RuntimeD4rtException(
@@ -5779,7 +5768,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
           Logger.error(
             "[visitMethodInvocation] Native exception during bridged enum static method '${targetValue.name}.$methodName': $e\n$s",
           );
-          // SCB28: an unguarded adapter indexed past the end of the
+          // An unguarded adapter indexed past the end of the
           // argument list -- report the arity, not the RangeError.
           final arityError = D4.describeArityError(
             e,
@@ -5787,10 +5776,9 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
             '${targetValue.name}.$methodName',
           );
           if (arityError != null) {
-            // SCE109: a RangeError stays a RangeError. Replacing the VALUE is
-            // SCB28's point; replacing the TYPE was not, and it made
-            // `on RangeError` stop catching a script's own out-of-range
-            // read — an error that was not an `Error` at all.
+            // A RangeError stays a RangeError. The VALUE is replaced,
+            // the TYPE is not, so `on RangeError` still catches a
+            // script's own out-of-range read.
             throw RangeError(arityError);
           }
           throw RuntimeD4rtException(
@@ -5835,7 +5823,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
 
           try {
             // Wrap with withActiveVisitor so that D4 helper methods can
-            // access the visitor for interface proxy creation (RC-1).
+            // access the visitor for interface proxy creation.
             final nativeObject = D4.withActiveVisitor(
               this,
               () => constructorAdapter(this, positionalArgs, namedArgs),
@@ -5857,7 +5845,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
               return nativeObject;
             }
 
-            // SCD98: the bare native, not a wrapper — see the 10-space site
+            // The bare native, not a wrapper — see the 10-space site
             // below for the reasoning.
             final Object bridgedInstance = nativeObject;
             if (Logger.isDebug) {
@@ -5878,7 +5866,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
             Logger.error(
               "[visitMethodInvocation] Native exception during bridged constructor '${bridgedClass.name}.$methodName': $e\n$s",
             );
-            // SCB28: an unguarded adapter indexed past the end of the
+            // An unguarded adapter indexed past the end of the
             // argument list -- report the arity, not the RangeError.
             final arityError = D4.describeArityError(
               e,
@@ -5886,10 +5874,9 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
               '${bridgedClass.name}.$methodName',
             );
             if (arityError != null) {
-              // SCE109: a RangeError stays a RangeError. Replacing the VALUE is
-              // SCB28's point; replacing the TYPE was not, and it made
-              // `on RangeError` stop catching a script's own out-of-range
-              // read — an error that was not an `Error` at all.
+              // A RangeError stays a RangeError. The VALUE is replaced,
+              // the TYPE is not, so `on RangeError` still catches a
+              // script's own out-of-range read.
               throw RangeError(arityError);
             }
             throw RuntimeD4rtException(
@@ -5957,7 +5944,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
               Logger.warn(
                 "[visitMethodInvocation] Native exception during static bridged method call '${bridgedClass.name}.$methodName': $e\n$s",
               );
-              // SCB28: an unguarded adapter indexed past the end of the
+              // An unguarded adapter indexed past the end of the
               // argument list -- report the arity, not the RangeError.
               final arityError = D4.describeArityError(
                 e,
@@ -5965,10 +5952,9 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
                 '${bridgedClass.name}.$methodName',
               );
               if (arityError != null) {
-                // SCE109: a RangeError stays a RangeError. Replacing the VALUE is
-                // SCB28's point; replacing the TYPE was not, and it made
-                // `on RangeError` stop catching a script's own out-of-range
-                // read — an error that was not an `Error` at all.
+                // A RangeError stays a RangeError. The VALUE is replaced,
+                // the TYPE is not, so `on RangeError` still catches a
+                // script's own out-of-range read.
                 throw RangeError(arityError);
               }
               throw RuntimeD4rtException(
@@ -5994,7 +5980,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
           }
         }
       } else if (targetValue is BoundObjectSuper) {
-        // SCF24: `super.toString()` / `super.noSuchMethod(i)` where the
+        // `super.toString()` / `super.noSuchMethod(i)` where the
         // superclass is `Object`.
         final member = targetValue.instance.objectMember(methodName);
         if (member is! Callable) {
@@ -6019,7 +6005,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
           currentClass = currentClass.superclass;
         }
 
-        // SCF24: a chain that ends at `Object` — its topmost class has no
+        // A chain that ends at `Object` — its topmost class has no
         // bridged superclass or mixin — inherits `Object`'s members.
         var topClass = startClass;
         while (topClass.superclass != null) {
@@ -6045,7 +6031,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
       } else if (targetValue is BoundBridgedSuper) {
         final instance = targetValue.instance; // L'instance 'this' interprétée
         final bridgedSuper = targetValue.startLookupClass;
-        // RC-6: Use nativeProxy as fallback when bridgedSuperObject is null.
+        // Use nativeProxy as fallback when bridgedSuperObject is null.
         // This supports abstract class adapters (like _InterpretedState for State).
         final nativeSuperObject = instance.nativeReceiverFor(
           bridgedSuper.name,
@@ -6053,8 +6039,8 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
         );
 
         if (nativeSuperObject == null) {
-          // ghissues31, the one named exception: a script State run by the
-          // State proxy (`nativeStateProxy`, Bug-45) has no native object by
+          // The one named exception: a script State run by the
+          // State proxy (`nativeStateProxy`) has no native object by
           // design - the proxy runs the native State member itself around the
           // script's override (`super.initState(); <script initState>`), so
           // the script's own `super.initState()`, `super.dispose()`,
@@ -6071,7 +6057,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
           throw instance.noReceiverError(bridgedSuper.name, methodName);
         }
 
-        // SCF39: `super.toString()` over a native `Object` default names the
+        // `super.toString()` over a native `Object` default names the
         // native class; Dart's answer names the runtime class.
         if (methodName == 'toString') {
           final ownDefault = instance.defaultToStringOver(nativeSuperObject);
@@ -6113,7 +6099,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
               namedArgs,
               evaluatedTypeArguments,
             );
-            // ghissues29: on a receiver proxy, `super.m()` runs the native
+            // On a receiver proxy, `super.m()` runs the native
             // member instead of forwarding to the script's override again.
             return nativeSuperObject is D4ReceiverProxy
                 ? nativeSuperObject.d4rtSuperCall(methodName, invoke)
@@ -6122,7 +6108,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
             Logger.error(
               "Native exception during super call to bridged method '${bridgedSuper.name}.$methodName': $e\n$s",
             );
-            // SCB28: an unguarded adapter indexed past the end of the
+            // An unguarded adapter indexed past the end of the
             // argument list -- report the arity, not the RangeError.
             final arityError = D4.describeArityError(
               e,
@@ -6130,10 +6116,9 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
               '${bridgedSuper.name}.$methodName',
             );
             if (arityError != null) {
-              // SCE109: a RangeError stays a RangeError. Replacing the VALUE is
-              // SCB28's point; replacing the TYPE was not, and it made
-              // `on RangeError` stop catching a script's own out-of-range
-              // read — an error that was not an `Error` at all.
+              // A RangeError stays a RangeError. The VALUE is replaced,
+              // the TYPE is not, so `on RangeError` still catches a
+              // script's own out-of-range read.
               throw RangeError(arityError);
             }
             throw RuntimeD4rtException(
@@ -6149,7 +6134,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
         }
         // This block returns directly or throws an exception
       }
-      // DFUB4: extension-type instance method dispatch. The `methods` map and
+      // Extension-type instance method dispatch. The `methods` map and
       // `get()` binding already exist; recognise the instance here so the shared
       // callable tail invokes the bound method with the evaluated args.
       else if (targetValue is InterpretedExtensionTypeInstance) {
@@ -6270,14 +6255,14 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
       }
     }
 
-    // ghissues53: calling an extension by its name - bare or through an
+    // Calling an extension by its name - bare or through an
     // import prefix - is an explicit extension override.
     if (calleeValue is InterpretedExtension &&
         (node.target == null || targetValue is Environment)) {
       return _extensionOverride(node, calleeValue);
     }
 
-    // SCE176: an interpreted instance whose class declares `call` is
+    // An interpreted instance whose class declares `call` is
     // callable; resolve it to the bound method so the branch below runs it.
     calleeValue = interpretedCallMethod(calleeValue) ?? calleeValue;
 
@@ -6323,13 +6308,13 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
       // Catch other potential runtime errors from the call itself
     } else if (calleeValue is BridgedClass &&
         (node.target == null || targetValue is Environment)) {
-      // GEN-101: Call of a bridged default constructor (ex: StringBuffer())
+      // Call of a bridged default constructor (ex: StringBuffer())
       // Also handles prefixed imports (ex: ui.PictureRecorder()) where targetValue
-      // is the Environment. Previously the `node.target == null` check excluded
-      // prefixed imports, causing the BridgedClass to be returned instead of an instance.
+      // is the Environment, so the call yields an instance rather than the
+      // BridgedClass.
       final bridgedClass = calleeValue;
 
-      // RC-2: Evaluate type arguments (e.g., GlobalKey<NavigatorState>())
+      // Evaluate type arguments (e.g., GlobalKey<NavigatorState>())
       List<RuntimeType>? evaluatedTypeArguments = _staticTypeArgumentsOf(
         node,
       );
@@ -6340,7 +6325,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
             .toList();
       }
 
-      // RC-2: Check generic constructor registry first.
+      // Check generic constructor registry first.
       // Fires for both generic calls (GlobalKey<NavigatorState>()) and
       // non-generic constructor overrides (StrutStyle()).
       // Returns null to fall through to regular bridge constructor.
@@ -6375,7 +6360,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
                     '',
               );
             }
-            // SCD98: the bare native, not a wrapper — see the 10-space site
+            // The bare native, not a wrapper — see the 10-space site
             // below for the reasoning.
             final Object bridgedInstance = nativeObject;
             if (Logger.isDebug) {
@@ -6383,7 +6368,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
                 "[visitMethodInvocation]   Created via generic constructor factory: ${nativeObject.runtimeType}",
               );
             }
-            // ghissues67: `Map<String, int>()` keeps its written type
+            // `Map<String, int>()` keeps its written type
             // arguments.
             return _recordWrittenTypeArguments(bridgedInstance, typeArgsNode);
           }
@@ -6416,7 +6401,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
 
         try {
           // Wrap with withActiveVisitor so that D4 helper methods can
-          // access the visitor for interface proxy creation (RC-1).
+          // access the visitor for interface proxy creation.
           final nativeObject = D4.withActiveVisitor(
             this,
             () => constructorAdapter(this, positionalArgs, namedArgs),
@@ -6437,23 +6422,23 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
             return nativeObject;
           }
 
-          // SCD98: a bridged constructor yields the BARE NATIVE, as every
-          // other route already did. It was the lone site that wrapped, and the
-          // split was script-visible: `[ctor, method].toSet()` counted one
-          // Duration twice, because a native container comparing a stored
-          // WRAPPER against a bare probe runs `raw == wrapper`, the direction
-          // a native's `==` rejects and nothing in this package can override.
-          // Converging on the native is the direction the codebase had already
-          // been drifting — `visitBinaryExpression` unwraps operands, bridge
-          // calls unwrap arguments, SCC32 normalises hash keys — so this makes
-          // those unwraps unnecessary rather than adding a second convention.
+          // A bridged constructor yields the BARE NATIVE, as every
+          // other route does. Wrapping here would be script-visible:
+          // `[ctor, method].toSet()` would count one Duration twice, because a
+          // native container comparing a stored WRAPPER against a bare probe
+          // runs `raw == wrapper`, the direction a native's `==` rejects and
+          // nothing in this package can override. Converging on the native
+          // matches the rest of the codebase — `visitBinaryExpression` unwraps
+          // operands, bridge calls unwrap arguments, hash keys are stored as
+          // natives — so this makes those unwraps unnecessary rather than
+          // adding a second convention.
           final Object bridgedInstance = nativeObject;
           if (Logger.isDebug) {
             Logger.debug(
               "[visitMethodInvocation]   Created BridgedInstance wrapping native: ${nativeObject.runtimeType}",
             );
           }
-          // ghissues67: `Map<String, int>()` keeps its written type
+          // `Map<String, int>()` keeps its written type
           // arguments.
           return _recordWrittenTypeArguments(bridgedInstance, typeArgsNode);
         } on RuntimeD4rtException catch (e) {
@@ -6466,7 +6451,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
           Logger.error(
             "[visitMethodInvocation] Native exception during default bridged constructor '${bridgedClass.name}': $e\n$s",
           );
-          // SCB28: an unguarded adapter indexed past the end of the
+          // An unguarded adapter indexed past the end of the
           // argument list -- report the arity, not the RangeError.
           final arityError = D4.describeArityError(
             e,
@@ -6474,10 +6459,9 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
             '${bridgedClass.name}.new',
           );
           if (arityError != null) {
-            // SCE109: a RangeError stays a RangeError. Replacing the VALUE is
-            // SCB28's point; replacing the TYPE was not, and it made
-            // `on RangeError` stop catching a script's own out-of-range
-            // read — an error that was not an `Error` at all.
+            // A RangeError stays a RangeError. The VALUE is replaced,
+            // the TYPE is not, so `on RangeError` still catches a
+            // script's own out-of-range read.
             throw RangeError(arityError);
           }
           throw RuntimeD4rtException(
@@ -6493,7 +6477,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
         );
       }
     } else {
-      // DFUB9: invoke a `call` method declared on an extension type instance,
+      // Invoke a `call` method declared on an extension type instance,
       // e.g. `calc(5)` where calc's extension type declares `int call(int x)`.
       // Without this the callee falls through to the `return calleeValue`
       // no-op below and the call silently yields the instance itself.
@@ -6505,7 +6489,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
               "[MethodInvoke] Found 'call' method on extension type ${calleeValue.extensionType.name}. Invoking...",
             );
           }
-          // ghissues90: an argument may hold an `await`; its suspension
+          // An argument may hold an `await`; its suspension
           // propagates instead of failing the record cast.
           final argumentsResult = _evaluateArgumentsAsync(node.argumentList);
           if (argumentsResult is AsyncSuspensionRequest) {
@@ -6533,7 +6517,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
       }
 
       // INTER-001 FIX: Check for BridgedInstance with call() method.
-      // A native Function is not routed here (SCF38): it resolves to the
+      // A native Function is not routed here: it resolves to the
       // `Function` bridge, whose `call` serves interpreted Callables only,
       // and GEN-110 below calls it natively with its arguments coerced.
       final bridgedResult = calleeValue is Function
@@ -6549,7 +6533,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
               "[MethodInvoke] Found 'call' method on BridgedInstance (${bridgedInstance.bridgedClass.name}). Invoking...",
             );
           }
-          // ghissues90: an argument may hold an `await`; its suspension
+          // An argument may hold an `await`; its suspension
           // propagates instead of failing the record cast.
           final argumentsResult = _evaluateArgumentsAsync(node.argumentList);
           if (argumentsResult is AsyncSuspensionRequest) {
@@ -6602,7 +6586,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
 
           // Need to re-evaluate args here as they weren't necessarily evaluated
           // if calleeValue wasn't Callable earlier.
-          // ghissues90: an argument may hold an `await`; its suspension
+          // An argument may hold an `await`; its suspension
           // propagates instead of failing the record cast.
           final argumentsResult = _evaluateArgumentsAsync(node.argumentList);
           if (argumentsResult is AsyncSuspensionRequest) {
@@ -6696,10 +6680,9 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
         }
       }
 
-      // SCE176: this used to `return calleeValue` for any non-null value, so
-      // calling a variable that held a non-function yielded the value itself
-      // (`var n = 3; n()` gave 3). It hid DFUB9 and GEN-110 before being
-      // removed; Dart rejects the call, and so does this.
+      // Calling a variable that holds a non-function does not yield the value
+      // itself (`var n = 3; n()` is not 3): Dart rejects the call, and so does
+      // this.
       throw RuntimeD4rtException(
         "'$nameForError' (type: ${calleeValue?.runtimeType}) is not callable and has no 'call' extension method."
         '${unbridgedNativeClause(calleeValue)}',
@@ -6723,7 +6706,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
     final isNullAware = node.operator == '?.';
     final propertyName = node.propertyName!.name;
 
-    // ghissues53: `E(x).p`, `E(x)?.p` - the extension's getter or tear-off.
+    // `E(x).p`, `E(x)?.p` - the extension's getter or tear-off.
     if (target is ExtensionOverrideValue) {
       if (target.receiver == null && isNullAware) return null;
       return _overrideGet(target, propertyName);
@@ -6744,7 +6727,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
       if (_chainHasNullAwareSelector(node.target)) {
         return null;
       }
-      // ghissues37: Object's members answer on null; in Dart they win over
+      // Object's members answer on null; in Dart they win over
       // an extension member of the same name.
       final objectMember = _objectMemberOfNull(propertyName);
       if (!identical(objectMember, _notAnObjectMember)) return objectMember;
@@ -6775,7 +6758,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
       );
     }
 
-    // ghissues30: built only when debug logging is on - `target.toString()`
+    // Built only when debug logging is on - `target.toString()`
     // reads every element of a collection, which a lazy `cast<T>()` view
     // must not have done for it.
     if (Logger.debugEnabled) {
@@ -6885,7 +6868,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
         );
       }
     } else if (target is InterpretedExtensionTypeInstance) {
-      // DFUB4: property access on an extension-type instance (e.g. chained
+      // Property access on an extension-type instance (e.g. chained
       // `Value(5).double().val`). get() resolves the representation field,
       // calls a getter, or returns a bound method.
       return target.get(propertyName, this);
@@ -6973,7 +6956,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
       }
     } else if (target is InterpretedEnum) {
       // Accessing static member on the enum itself.
-      // ghissues66 (GitHub #21, Slang's `AppLocale.zhCn`): through an import
+      // GitHub #21 (Slang's `AppLocale.zhCn`): through an import
       // prefix (`p.Color.green`) the access arrives here, not as a prefixed
       // identifier, so the enum's values are looked up first here too.
       final enumValue = target.values[propertyName];
@@ -7067,7 +7050,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
           // on the Type instance, not a static-member lookup on the class.
           // Fall back to the underlying Dart object's getters before
           // reporting an undefined-static error.
-          // ghissues79 (GitHub #23): a constructor tear-off of a class reached
+          // GitHub #23: a constructor tear-off of a class reached
           // through an import prefix, `generated.Protocol.new` - the same
           // tear-off `C.new` gets as a prefixed identifier.
           final tearOff = _interpretedConstructorTearOff(target, propertyName);
@@ -7085,7 +7068,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
         }
       }
     } else if (target is BoundObjectSuper) {
-      // SCF24: `super.hashCode` / `super.runtimeType`, and a `super.toString`
+      // `super.hashCode` / `super.runtimeType`, and a `super.toString`
       // tear-off, where the superclass is `Object`.
       final member = target.instance.objectMember(propertyName);
       if (member == null) {
@@ -7165,7 +7148,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
         // `Object.hashCode` on the Type instance, not a static-member
         // lookup on the bridged class. Fall back to the underlying Dart
         // object's getters before reporting an undefined-static error.
-        // ghissues79: `prefix.BridgedClass.new` / `.named` tear-offs.
+        // `prefix.BridgedClass.new` / `.named` tear-offs.
         final tearOff = _bridgedConstructorTearOff(bridgedClass, propertyName);
         if (tearOff != null) return tearOff;
         if (propertyName == 'hashCode') {
@@ -7195,8 +7178,8 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
           return bridgedInstance.nativeObject.hashCode;
         default:
       }
-      // Getter first, then method: the same order as `BridgedInstance.get`
-      // (SCE232). It matters only for a name in both maps, which
+      // Getter first, then method: the same order as `BridgedInstance.get`.
+      // It matters only for a name in both maps, which
       // scd196_member_map_disjointness_test forbids.
       final getterAdapter = bridgedInstance.bridgedClass
           .findInstanceGetterAdapter(propertyName);
@@ -7365,7 +7348,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
         if (record.namedFields.containsKey(propertyName)) {
           return record.namedFields[propertyName];
         } else {
-          // objext1: an extension getter or method applying to the record.
+          // An extension getter or method applying to the record.
           final viaExtension = _extensionPropertyGet(record, propertyName);
           if (!identical(viaExtension, _noOverride)) return viaExtension;
           throw RuntimeD4rtException.resolutionFailure(
@@ -7397,9 +7380,9 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
     } else if (target is BoundBridgedSuper) {
       final instance = target.instance; // The interpreted 'this' instance
       final bridgedSuper = target.startLookupClass;
-      // RC-6: Use nativeProxy as fallback when bridgedSuperObject is null.
+      // Use nativeProxy as fallback when bridgedSuperObject is null.
       // This supports abstract class adapters (like _InterpretedState for State).
-      // ghissues25: the native proxy or a receiver proxy when there is no
+      // The native proxy or a receiver proxy when there is no
       // native super-object.
       final nativeSuperObject = instance.nativeReceiverFor(
         bridgedSuper.name,
@@ -7419,7 +7402,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
       );
       if (getterAdapter != null) {
         try {
-          // ghissues29: see `super.m()` - the native getter, not a forward.
+          // See `super.m()` - the native getter, not a forward.
           return nativeSuperObject is D4ReceiverProxy
               ? nativeSuperObject.d4rtSuperCall(
                   'get $propertyName',
@@ -7462,9 +7445,9 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
     } else if (target is AppliedRuntimeType &&
         (target.baseType is InterpretedClass ||
             target.baseType is BridgedClass)) {
-      // ghissues79 (GitHub #23): `prefix.Box<int>.named` / `.new` - a
+      // GitHub #23: `prefix.Box<int>.named` / `.new` - a
       // constructor tear-off of a class applied to type arguments keeps them.
-      // ghissues80 (GitHub #24): the applied class is a type value
+      // GitHub #24: the applied class is a type value
       // (`List<String>`), so its other members are a Type's.
       final base = target.baseType;
       final tearOff = base is InterpretedClass
@@ -7624,9 +7607,9 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
     }
   }
 
-  /// ghissues71: the operator [name] an interpreted instance inherits from
+  /// The operator [name] an interpreted instance inherits from
   /// the bridged class its class extends (path's `PathMap`, which extends
-  /// `MapView`), bound to its native super object, else (ghissues77) its
+  /// `MapView`), bound to its native super object, else its
   /// receiver proxy; null when the instance has neither or the bridge (and
   /// its supertypes) declare no such operator.
   Object? Function(List<Object?> arguments)? _inheritedBridgedOperator(
@@ -7642,7 +7625,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
       if (bridged == null) continue;
       final adapter = bridged.findReachableMethodAdapter(name, this);
       if (adapter == null) return null;
-      // ghissues77: an abstract bridged base (`UnmodifiableMapBase`) runs
+      // An abstract bridged base (`UnmodifiableMapBase`) runs
       // the operator on the instance's receiver proxy.
       final native = instance.nativeReceiverFor(bridged.name, this);
       if (native == null) return null;
@@ -7657,14 +7640,14 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
   String stringify(Object? value) {
     if (value == null) return 'null';
     if (value is bool) return value.toString();
-    // ghissues70: a type as a value - `'$T'` for a bound type parameter, a
+    // A type as a value - `'$T'` for a bound type parameter, a
     // class literal - reads as its name, as `T.toString()` already does; the
     // type objects' own toString is the interpreter's (`<class C>`,
     // `Instance of 'BridgedClass'`).
     if (value is RuntimeType) return value.name;
     // The three interpreted values that can carry a script `toString` override.
     //
-    // SCE116 added the second and third. Without them an enum value or an
+    // The second and third matter too. Without them an enum value or an
     // extension-type instance would still render correctly — `toString()` on
     // those types dispatches too — but through the HOST-facing path, which
     // degrades instead of throwing. Interpolation inside a script must keep
@@ -7695,7 +7678,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
   /// awaiting guard. The pattern's variables are bound in [caseEnvironment],
   /// where the guard is evaluated.
   ///
-  /// ghissues62: shared by [visitIfStatement] and the async state machine,
+  /// Shared by [visitIfStatement] and the async state machine,
   /// which runs an if-case of an async function itself and treated it as a
   /// plain condition ("If condition must evaluate to a boolean, but got
   /// int").
@@ -8191,7 +8174,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
     }
   }
 
-  /// SCD63: the per-element check a typed for-each loop variable needs, or null
+  /// The per-element check a typed for-each loop variable needs, or null
   /// when the loop needs none — resolved ONCE, before iterating.
   ///
   /// A typed for-each variable used to bind whatever the iterable produced:
@@ -8574,7 +8557,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
           }
         }
 
-        // SCE103: the fourth and last binding site. `int x = 'two';` bound the
+        // The fourth and last binding site. `int x = 'two';` bound the
         // String; so did every later `x = 'two';`, and so did the for-each
         // IDENTIFIER form `for (x in xs)`, which is an assignment to an
         // already-declared variable and therefore the same job.
@@ -8599,7 +8582,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
         if (declaredBinding != null && !isLate) {
           environment.declareType(variableName, declaredBinding);
         }
-        // ghissues49: the written type, for an extension call on this local.
+        // The written type, for an extension call on this local.
         final writtenType = node.type;
         if (writtenType != null) {
           environment.declareAnnotation(variableName, writtenType);
@@ -8616,9 +8599,9 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
                 return variable.initializer!.accept<Object?>(this);
               },
               isFinal: isFinal,
-              // ghissues32: a late local is outside the binding check, so
-              // its `double` widening travels with the holder (setbrace1:
-              // and its `Set` rule).
+              // A late local is outside the binding check, so
+              // its `double` widening travels with the holder (and so
+              // does its `Set` rule).
               declaredDouble: ResolvedBinding.declaresDouble(node.type),
               declaredSet: ResolvedBinding.declaresSet(node.type),
             );
@@ -8663,7 +8646,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
               // If there are multiple async inits, the LAST suspension request wins.
             } else {
               // Sync initializer: Use the computed value
-              // SCE103: checked HERE rather than inside `def`, because `def` is
+              // Checked HERE rather than inside `def`, because `def` is
               // also the path for `int x;` and for an async initializer that
               // has not produced its value yet — both of which define null, and
               // neither of which is a write real Dart would reject. The
@@ -8751,7 +8734,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
 
       final gate = currentAsyncState!.generatorGate;
 
-      // SCF4: a subscription cancelled while the body was elsewhere ends it at
+      // A subscription cancelled while the body was elsewhere ends it at
       // this yield, before the value is added.
       if (gate != null && gate.cancelled) {
         return AsyncSuspensionRequest(
@@ -8770,9 +8753,9 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
         );
       } else {
         controller.add(value);
-        // SCF4: wait for the listener. The suspension used to be on an
-        // already-completed future, so the body ran on regardless of pauses
-        // and of cancellation.
+        // Wait for the listener. Suspending on an already-completed
+        // future would run the body on regardless of pauses and of
+        // cancellation.
         return AsyncSuspensionRequest(
           gate?.afterYield(controller) ?? Future<void>.value(),
           currentAsyncState!,
@@ -8815,7 +8798,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
   ]) async {
     if (value is Stream) {
       await for (final item in value) {
-        // SCF4: stop forwarding once the listener has gone; the next yield
+        // Stop forwarding once the listener has gone; the next yield
         // ends the body.
         if (gate?.cancelled ?? false) break;
         controller.add(item);
@@ -8844,7 +8827,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
     }
     final List<Object?> list = [];
     for (final element in node.elements) {
-      // SCE80: an element that suspended abandons the whole literal. The state
+      // An element that suspended abandons the whole literal. The state
       // machine replays the expression once the future completes, and the list
       // is rebuilt from the top with the resolved value in place.
       final suspension = _processCollectionElement(element, list, isMap: false);
@@ -8862,14 +8845,14 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
     return _recordWrittenTypeArguments(list, node.typeArguments, node);
   }
 
-  /// ghissues67: records the type arguments [typeArguments] a collection
+  /// Records the type arguments [typeArguments] a collection
   /// literal or a collection constructor was written with, for the native
   /// `List`, `Set` or `Map` [collection] (see
   /// [recordWrittenCollectionTypeArguments]), and returns [collection]
   /// unchanged. An argument the interpreter cannot resolve records nothing:
-  /// the collection is then answered from its elements, as before.
+  /// the collection is then answered from its elements.
   ///
-  /// ghissues70: a literal or constructor call [inferredFrom] that writes no
+  /// A literal or constructor call [inferredFrom] that writes no
   /// type arguments records the ones Dart inferred for it, when the bundle's
   /// static facts know them.
   Object? _recordWrittenTypeArguments(
@@ -8906,7 +8889,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
 
   @override
   Object? visitCascadeExpression(SCascadeExpression node) {
-    // SCE81. A section that awaits suspends the cascade, and the state machine
+    // A section that awaits suspends the cascade, and the state machine
     // replays the enclosing expression once the future completes. Dart
     // evaluates the target ONCE and runs the sections in order for their side
     // effects, so a bare replay would re-evaluate the target and re-run every
@@ -8914,12 +8897,11 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
     // twice.
     //
     // So the target is memoised and completed sections are recorded, both
-    // keyed by node on the async state. That is what makes this option (b) —
-    // the target and the completed sections memoised the way `await` results
-    // already are — rather than a refusal.
+    // keyed by node on the async state, the way `await` results are, rather
+    // than refusing an awaiting section.
     //
     // Null outside an async function: there is nothing to replay, so the
-    // bookkeeping is skipped entirely and this behaves exactly as before.
+    // bookkeeping is skipped entirely and this is a plain cascade.
     final asyncState = currentAsyncState;
 
     // 1. Evaluate the target expression ONCE.
@@ -8983,7 +8965,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
 
   /// Runs one `..method(...)` section, or returns the suspension it hit.
   ///
-  /// SCE81: this returned `void` because a cascade section's VALUE is
+  /// This returned `void` because a cascade section's VALUE is
   /// deliberately discarded, but a discarded value and an unfinished one are
   /// not the same thing.
   Object? _executeCascadeMethodInvocation(
@@ -9290,7 +9272,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
     return null;
   }
 
-  /// cascextset1: `target..name = v` / `target..name op= v` through the
+  /// `target..name = v` / `target..name op= v` through the
   /// extension setter [name] when the target itself declares no such
   /// property, as the plain assignment does (`target.name = v`): a script
   /// class without the member, a bridged class without the setter adapter
@@ -9336,7 +9318,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
     final indexValue = node.index!.accept<Object?>(this);
     // Perform index access ON targetValue
     if (targetValue is List) {
-      // SCD93: the SDK decides — see `visitIndexExpression`.
+      // The SDK decides — see `visitIndexExpression`.
       return (targetValue as dynamic)[indexValue];
     } else if (targetValue is Map) {
       return targetValue[indexValue];
@@ -9492,7 +9474,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
         // Compound assignment
         Object? currentValue;
         if (indexTarget is List) {
-          // SCD93: the SDK decides — see `visitIndexExpression`.
+          // The SDK decides — see `visitIndexExpression`.
           currentValue = (indexTarget as dynamic)[indexValue];
         } else if (indexTarget is Map) {
           currentValue = indexTarget[indexValue];
@@ -9517,7 +9499,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
           );
         } else if (indexTarget is InterpretedInstance &&
             indexTarget.klass.findOperator('[]') != null) {
-          // ghissues77: a script class's own `operator []`.
+          // A script class's own `operator []`.
           currentValue = _callScriptOperator(indexTarget, '[]', [indexValue]);
         } else {
           throw RuntimeD4rtException(
@@ -9529,7 +9511,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
 
       // Set the value
       if (indexTarget is List) {
-        // SCD93: the SDK decides — see `visitIndexExpression`.
+        // The SDK decides — see `visitIndexExpression`.
         (indexTarget as dynamic)[indexValue] = checkWrittenElement(
           this,
           indexTarget,
@@ -9567,7 +9549,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
         );
       } else if (indexTarget is InterpretedInstance &&
           indexTarget.klass.findOperator('[]=') != null) {
-        // ghissues77: a script class's own `operator []=` (a `MapBase` or
+        // A script class's own `operator []=` (a `MapBase` or
         // `ListBase` subclass, `m..['k'] = v`).
         _callScriptOperator(indexTarget, '[]=', [indexValue, newValue]);
       } else {
@@ -9681,10 +9663,9 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
 
   /// A bridged value used as a hash key is stored as its wrapped native.
   ///
-  /// SCC32, generalizing RC-7. That rule already existed for
-  /// [BridgedEnumValue] and for exactly this reason; the same argument covers
-  /// every bridged wrapper, so this replaces the enum-only special case rather
-  /// than sitting beside it.
+  /// The rule covers [BridgedEnumValue] for exactly the reason below, and the
+  /// same argument covers every bridged wrapper, so one rule serves them all
+  /// rather than an enum-only special case.
   ///
   /// Storing the native is what makes the two lookup spellings agree. d4rt
   /// reaches a map by two different routes: `m[k]` passes `k` through
@@ -9705,7 +9686,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
   Object? _unwrapHashKey(Object? key) {
     if (key is BridgedEnumValue) return key.nativeValue;
     if (key is BridgedInstance) return key.nativeObject;
-    // SCD198: a bare CLASS NAME is a value too, and the same argument covers
+    // A bare CLASS NAME is a value too, and the same argument covers
     // it. `<Type, T>{String: v}` stores the `BridgedClass` the name evaluates
     // to; a lookup by `x.runtimeType` arrives as a native `Type`, and
     // `Type.==` rejects a `BridgedClass` — the direction no code here can
@@ -9717,13 +9698,12 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
 
   /// Adds [element] to [collection], or returns the suspension it hit.
   ///
-  /// SCE80. This returned `void`, and so had no way to say "the element I was
-  /// evaluating has not finished". `await` inside a collection literal
-  /// therefore STORED the interpreter's own `AsyncSuspensionRequest` sentinel
-  /// as the element: `[await Future.value(1)]` evaluated to a list containing
-  /// one of those, silently, and the damage surfaced wherever the value was
-  /// next used. Only the spread case reported anything, and only because a
-  /// sentinel is not an `Iterable`.
+  /// Returning the suspension is how this says "the element I was evaluating
+  /// has not finished". Without it, `await` inside a collection literal would
+  /// STORE the interpreter's own `AsyncSuspensionRequest` sentinel as the
+  /// element: `[await Future.value(1)]` would evaluate to a list containing
+  /// one of those, silently, and the damage would surface wherever the value
+  /// was next used.
   ///
   /// Returning `Object?` lets the suspension propagate the way it does through
   /// every other visitor — there are about fifty `if (x is
@@ -9819,7 +9799,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
     } else if (element is SIfElement) {
       final conditionValue = element.condition!.accept<Object?>(this);
       if (conditionValue is AsyncSuspensionRequest) return conditionValue;
-      // ghissues85 (GitHub #27): `[if (text case final c) c]` - the element's
+      // GitHub #27: `[if (text case final c) c]` - the element's
       // pattern is matched into a scope of its own, as an if-case statement's
       // is, and the then element is built there. The scrutinee is no
       // condition, so it is never tested as a boolean.
@@ -10137,7 +10117,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
         // `contains` and `indexOf` reach the wrapper's own `==`, which now
         // answers correctly on its own.
         //
-        // A bare CLASS NAME is the exception (SCF40): it is a value, not a
+        // A bare CLASS NAME is the exception: it is a value, not a
         // wrapper, and its one representation in any collection is the native
         // `Type` — otherwise `<Type>{}..addAll([String])` copies a
         // `BridgedClass` into a hash set, where a `runtimeType` lookup misses.
@@ -10239,7 +10219,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
       deferReturnType = true;
     }
 
-    // DFUB6: capture the applied return type (`Box<int>`, `List<String>`) at
+    // Capture the applied return type (`Box<int>`, `List<String>`) at
     // declaration time. SAstNode has no parent references, so the return
     // statement cannot re-read the annotation — it must be stored on the
     // function. Async/generator return types (`Future<T>` / `Stream<T>` /
@@ -10247,10 +10227,10 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
     // the return-time check, so we do not compute them here.
     //
     // THE TWO INTERPRETERS REACH THE SAME ANSWER BY DIFFERENT ROUTES, which is
-    // the reason both DFUB6 suites are worth running rather than one standing
-    // in for the other. `tom_d4rt` walks UP from the return statement to its
-    // enclosing declaration and reads the annotation there; this tree cannot,
-    // so it captures at declaration time and checks the stored type in
+    // the reason both return-type suites are worth running rather than one
+    // standing in for the other. `tom_d4rt` walks UP from the return statement
+    // to its enclosing declaration and reads the annotation there; this tree
+    // cannot, so it captures at declaration time and checks the stored type in
     // `visitReturnStatement`. Same behaviour, and a regression in either route
     // is invisible to the other — changing what is captured here cannot be
     // validated by a green suite in the sibling tree.
@@ -10293,7 +10273,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
         );
       });
     }
-    // Define the function in the current environment. SCF25: a setter under
+    // Define the function in the current environment; a setter under
     // its setter name, `v=`.
     environment.define(
       node.isSetter ? Environment.setterKey(node.name!.name) : node.name!.name,
@@ -10390,7 +10370,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
 
         if (valueRuntimeType != null) {
           if (declaredType != null) {
-            // SCD90 — `void` is a top type for ASSIGNABILITY, and
+            // `void` is a top type for ASSIGNABILITY, and
             // `isSubtypeOf` now says so. Returning a value from a `void`
             // function is a different rule: Dart rejects it at the declaration,
             // not because the value fails to inhabit the type. So the check
@@ -10439,7 +10419,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
           }
         }
 
-        // DFUB6: applied generic return validation. The base subtype check
+        // Applied generic return validation. The base subtype check
         // above treats `Box<String>` / `List<String>` as their raw base type,
         // so a generic/collection value with mismatched type arguments slips
         // through. Enforce the arguments element-wise here.
@@ -10477,7 +10457,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
     throw ReturnException(returnValue);
   }
 
-  /// DFUB6: build an [AppliedRuntimeType] for a generic return-type annotation
+  /// Build an [AppliedRuntimeType] for a generic return-type annotation
   /// (`Box<int>`, `List<String>`) captured at declaration time. Returns null
   /// (permissive) for raw, non-generic, or unresolvable annotations. Because
   /// SAstNode carries no parent references, the result is stored on the
@@ -10504,7 +10484,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
     }
   }
 
-  /// DFUB6: validate a return value's applied type arguments against the
+  /// Validate a return value's applied type arguments against the
   /// declared applied return type, throwing the standard "can't be returned"
   /// error when the arguments are incompatible. Fires only when both the
   /// declared return type is a generic `SNamedType` (captured as
@@ -10549,7 +10529,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
   @override
   Object? visitConditionalExpression(SConditionalExpression node) {
     final conditionValue = node.condition!.accept<Object?>(this);
-    // ghissues62: an awaited operand suspends; hand the suspension up so
+    // An awaited operand suspends; hand the suspension up so
     // the state machine resumes this node instead of using the request
     // as a value.
     if (conditionValue is AsyncSuspensionRequest) return conditionValue;
@@ -10576,17 +10556,17 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
   Object? visitPrefixExpression(SPrefixExpression node) {
     final operatorType = node.operator;
     final operandNode = node.operand;
-    // ghissues53: `++E(x).p`, `--E(x)[i]` - through the extension's members.
+    // `++E(x).p`, `--E(x)[i]` - through the extension's members.
     if (operatorType == '++' || operatorType == '--') {
       final stepped = _overrideIncrement(operandNode!, operatorType, false);
       if (!identical(stepped, _noOverride)) return stepped;
     }
     final operandValue = operandNode!.accept<Object?>(this);
-    // SCF29: an awaited operand (`!await f()`, `-await g()`) suspends. Hand
+    // An awaited operand (`!await f()`, `-await g()`) suspends. Hand
     // the suspension up to the machine instead of applying the operator to
     // the interpreter's own request object, which is what `!` used to try.
     if (operandValue is AsyncSuspensionRequest) return operandValue;
-    // ghissues53: `-E(x)`, `~E(x)` - the extension's unary operator.
+    // `-E(x)`, `~E(x)` - the extension's unary operator.
     if (operandValue is ExtensionOverrideValue) {
       return _overrideOperator(operandValue, operatorType, []);
     }
@@ -10634,7 +10614,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
           }
           // No class operator found, try extensions
         } else if (operandValue is InterpretedExtensionTypeInstance) {
-          // DFUB9: unary operator `-` declared on an extension type. The
+          // Unary operator `-` declared on an extension type. The
           // declaration is a zero-arg `operator -()`; the binary `-` (one arg)
           // lives under the same `-` key, so only the prefix site may bind it
           // with an empty argument list.
@@ -10723,7 +10703,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
           }
           // Fall through
         }
-        // SCD93: a `NoSuchMethodError`, as real Dart raises — `-'x'` is
+        // A `NoSuchMethodError`, as real Dart raises — `-'x'` is
         // `NoSuchMethodError: Class 'String' has no instance method 'unary-'`.
         // Not delegated: this site is the last resort AFTER extension-operator
         // lookup, and `-(operandValue as dynamic)` here would re-raise from the
@@ -10761,7 +10741,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
           }
           // No class operator found, try extensions
         } else if (operandValue is InterpretedExtensionTypeInstance) {
-          // DFUB9: unary operator `~` declared on an extension type.
+          // Unary operator `~` declared on an extension type.
           final operatorMethod = operandValue.extensionType.methods['~'];
           if (operatorMethod != null) {
             if (Logger.isDebug) {
@@ -10854,7 +10834,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
           }
           // Fall through
         }
-        // SCD93: a `NoSuchMethodError`, as real Dart raises — `~1.5` is
+        // A `NoSuchMethodError`, as real Dart raises — `~1.5` is
         // `NoSuchMethodError: Class 'double' has no instance method '~'`. Only
         // `int` and `BigInt` declare `~`, and both are handled above, so every
         // operand reaching this line is one the SDK has no method for.
@@ -10877,7 +10857,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
           // We need the current value (already got it as assignOperand)
           final currentValue = assignOperand;
 
-          // SCF25: `++v` / `--v` on a bare name bound to a setter goes through
+          // `++v` / `--v` on a bare name bound to a setter goes through
           // it; `currentValue` was read through the getter.
           final prefixSetter = _bareSetterFor(variableName);
           if (prefixSetter != null && currentValue is num) {
@@ -10935,7 +10915,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
             // Requires finding operator +/-, then assigning back.
             // Complex, skip for now.
             // Error uses original value type
-            // SCD93: a `TypeError`. `x++` is `x = x + 1`, so real Dart's
+            // A `TypeError`. `x++` is `x = x + 1`, so real Dart's
             // error is whatever the operand's own `+` raises, and that splits:
             // a type that DECLARES `+` with a different parameter raises
             // TypeError (`'x'++`, `[1]++`), one that declares none raises
@@ -10958,7 +10938,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
 
           if (targetValue is InterpretedInstance) {
             // Get current value via getter or field
-            // ghissues56: a property only an extension declares.
+            // A property only an extension declares.
             if (!_instanceDeclaresProperty(targetValue, propertyName)) {
               final step = _stepExtensionProperty(
                 targetValue,
@@ -11016,14 +10996,14 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
             // Return the *new* value for prefix operators
             return newValue;
           } else if (targetValue is InterpretedClass) {
-            // QR1: `Class.n++` steps the class's static member.
+            // `Class.n++` steps the class's static member.
             return _stepStaticProperty(
               targetValue,
               propertyName,
               operatorType,
             ).$2;
           } else {
-            // SCF37: a bridged receiver, as the compound path handles it.
+            // A bridged receiver, as the compound path handles it.
             final stepped = _stepBridgedProperty(
               targetValue,
               propertyName,
@@ -11041,7 +11021,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
 
           if (targetValue is InterpretedInstance) {
             // Get current value via getter or field
-            // ghissues56: a property only an extension declares.
+            // A property only an extension declares.
             if (!_instanceDeclaresProperty(targetValue, propertyName)) {
               final step = _stepExtensionProperty(
                 targetValue,
@@ -11142,14 +11122,14 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
             // Return the *new* value for prefix operators
             return newValue;
           } else if (targetValue is InterpretedClass) {
-            // QR1: `Class.n++` steps the class's static member.
+            // `Class.n++` steps the class's static member.
             return _stepStaticProperty(
               targetValue,
               propertyName,
               operatorType,
             ).$2;
           } else {
-            // SCF37: a bridged receiver, as the compound path handles it.
+            // A bridged receiver, as the compound path handles it.
             final stepped = _stepBridgedProperty(
               targetValue,
               propertyName,
@@ -11345,7 +11325,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
       return operandValue;
     }
 
-    // ghissues53: `E(x).p++`, `E(x)[i]--` - through the extension's members.
+    // `E(x).p++`, `E(x)[i]--` - through the extension's members.
     final stepped = _overrideIncrement(node.operand!, operatorType, true);
     if (!identical(stepped, _noOverride)) return stepped;
 
@@ -11353,7 +11333,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
     if (node.operand is SSimpleIdentifier) {
       final variableName = (node.operand as SSimpleIdentifier).name;
 
-      // SCF25: `v++` / `v--` on a bare name bound to a setter reads through the
+      // `v++` / `v--` on a bare name bound to a setter reads through the
       // getter and writes through the setter.
       final postfixSetter = _bareSetterFor(variableName);
       if (postfixSetter != null) {
@@ -11439,7 +11419,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
           );
         }
       } else {
-        // SCD93: a `TypeError` — see the prefix site for why the SDK's
+        // A `TypeError` — see the prefix site for why the SDK's
         // TypeError/NoSuchMethodError split is approximated rather than
         // tabulated.
         throw D4rtTypeError(
@@ -11454,7 +11434,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
 
       if (targetValue is InterpretedInstance) {
         // Get current value via getter or field
-        // ghissues56: a property only an extension declares.
+        // A property only an extension declares.
         if (!_instanceDeclaresProperty(targetValue, propertyName)) {
           final step = _stepExtensionProperty(
             targetValue,
@@ -11512,10 +11492,10 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
         // Return the *original* value for postfix operators
         return originalValue;
       } else if (targetValue is InterpretedClass) {
-        // QR1: `Class.n++` steps the class's static member.
+        // `Class.n++` steps the class's static member.
         return _stepStaticProperty(targetValue, propertyName, operatorType).$1;
       } else {
-        // SCF37: a bridged receiver, as the compound path handles it.
+        // A bridged receiver, as the compound path handles it.
         final stepped = _stepBridgedProperty(
           targetValue,
           propertyName,
@@ -11534,7 +11514,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
 
       if (targetValue is InterpretedInstance) {
         // Get current value via getter or field
-        // ghissues56: a property only an extension declares.
+        // A property only an extension declares.
         if (!_instanceDeclaresProperty(targetValue, propertyName)) {
           final step = _stepExtensionProperty(
             targetValue,
@@ -11635,10 +11615,10 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
         // Return the *original* value for postfix operators
         return originalValue;
       } else if (targetValue is InterpretedClass) {
-        // QR1: `Class.n++` steps the class's static member.
+        // `Class.n++` steps the class's static member.
         return _stepStaticProperty(targetValue, propertyName, operatorType).$1;
       } else {
-        // SCF37: a bridged receiver, as the compound path handles it.
+        // A bridged receiver, as the compound path handles it.
         final stepped = _stepBridgedProperty(
           targetValue,
           propertyName,
@@ -11821,7 +11801,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
     }
 
     if (standardSuperclass == null && bridgedSuperclass == null) {
-      // SCF24: the superclass is `Object`, which is a real superclass — a
+      // The superclass is `Object`, which is a real superclass — a
       // class declaring no `extends` still has `super.toString()` and
       // `super.noSuchMethod(i)`, and an override commonly calls them.
       final thisInstance = environment.get('this');
@@ -11947,10 +11927,10 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
   /// a mixin's `on`) is looked up under: `prefix.Name` when it is written with
   /// an import prefix, the bare name otherwise.
   ///
-  /// PR #8 / prefsuper1. The bare name dropped the prefix, so
-  /// `class Child extends imported.Base` bound a same-named LOCAL `Base`, and
-  /// with no local class of that name the clause was refused. A type
-  /// annotation elsewhere already resolved the prefix the same way.
+  /// The prefix is kept: with the bare name alone,
+  /// `class Child extends imported.Base` would bind a same-named LOCAL `Base`,
+  /// and with no local class of that name the clause would be refused. A type
+  /// annotation elsewhere resolves the prefix the same way.
   String _relationshipLookupName(SNamedType type) {
     final prefix = type.importPrefix?.name;
     final name = type.name!.name;
@@ -11975,12 +11955,12 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
       );
     }
     final klass = placeholder;
-    // SCD72: record the visitor so `InterpretedInstance.toString()` can reach a
+    // Record the visitor so `InterpretedInstance.toString()` can reach a
     // script's own `toString` override after the interpreter has unwound — which
     // is exactly when a host reads it (measured: `D4.activeVisitor` is null
     // inside an `onUncaughtError` hook). Once per class, not per instance.
     klass.declaringVisitor = this;
-    // SCE130: pass 1 resolved this class's type-parameter bounds before any
+    // Pass 1 resolved this class's type-parameter bounds before any
     // import or type alias existed, and left behind whatever it could not
     // resolve. Repair it now, before any member is populated.
     // GitHub #9: a bound naming a class not declared yet while modules load
@@ -12018,7 +11998,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
     // reached the export declaring it), both are handed to the module loader,
     // which runs them once the outermost load returns; the members below are
     // populated either way. A class whose supertypes are all declared is
-    // resolved here, as before.
+    // resolved here directly.
     final relationshipEnv = environment;
     void resolveRelationships() {
       // Resolve and populate relationships ON THE EXISTING klass object
@@ -12239,7 +12219,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
         _relationshipLookupName(type),
     ];
     void checkInheritedMembers() {
-      // ghissues46: a class with a noSuchMethod other than Object's (its own,
+      // A class with a noSuchMethod other than Object's (its own,
       // an interpreted superclass's or mixin's, or a bridged superclass's or
       // mixin's) gets a forwarder for every member its interfaces and
       // abstract superclasses leave unimplemented, so nothing is missing. A
@@ -12274,7 +12254,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
       if (!klass.isAbstract) {
         final requiredInterfaceMembers = klass.getAllInterfaceMembers();
         final availableConcreteMembers = klass.getAllConcreteMembers();
-        // ghissues66: an instance field implements an interface getter (and
+        // An instance field implements an interface getter (and
         // setter) as in Dart - `class A implements I { final int x; }` with
         // `abstract class I { int get x; }` (source_span's `_FileSpan`).
         final instanceFieldNames = klass.getInstanceFieldNames();
@@ -12284,7 +12264,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
               instanceFieldNames.contains(requiredName)) {
             continue;
           }
-          // ghissues71: another library's private members are not part of
+          // Another library's private members are not part of
           // the interface this class must implement.
           if (!klass.bindsInterfaceMember(requiredName)) continue;
           if (!availableConcreteMembers.containsKey(requiredName) &&
@@ -12426,11 +12406,11 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
       if (member is SFieldDeclaration && member.isStatic) {
         final isLate = member.fields!.isLate;
         final isFinal = member.fields!.isFinal || member.fields!.isConst;
-        // ghissues32: an `int` bound to a `double` static field widens.
+        // An `int` bound to a `double` static field widens.
         final declaredDouble = ResolvedBinding.declaresDouble(
           member.fields!.type,
         );
-        // setbrace1: and an empty `{}` bound to a `Set` field is a set.
+        // And an empty `{}` bound to a `Set` field is a set.
         final declaredSet = ResolvedBinding.declaresSet(member.fields!.type);
         for (final variable in member.fields!.variables) {
           final fieldName = variable.name!.name;
@@ -12457,7 +12437,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
         final (isLate, isFinal, initializer, declaredDouble, declaredSet) =
             staticFieldMeta[fieldName]!;
         // A `double` (or `Set`) field without an initializer still gets a
-        // holder, so a later assignment widens (ghissues32, setbrace1).
+        // holder, so a later assignment widens.
         if (initializer == null && !isLate && !declaredDouble && !declaredSet) {
           // `static int? n;` - null until assigned, nothing to run.
           klass.staticFields[fieldName] = null;
@@ -12528,7 +12508,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
   Object? visitAssertStatement(SAssertStatement node) {
     // Assertions are always enabled in this interpreter for now.
     final conditionValue = node.condition!.accept<Object?>(this);
-    // ghissues62: an awaited operand suspends; hand the suspension up so
+    // An awaited operand suspends; hand the suspension up so
     // the state machine resumes this node instead of using the request
     // as a value.
     if (conditionValue is AsyncSuspensionRequest) return conditionValue;
@@ -12582,7 +12562,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
       );
     }
     final mixinClass = placeholder;
-    // SCD72 — see the note in `visitClassDeclaration`. A mixin can carry the
+    // See the note in `visitClassDeclaration`. A mixin can carry the
     // `toString` an instance ends up dispatching, so it needs the same wiring.
     mixinClass.declaringVisitor = this;
     if (Logger.isDebug) {
@@ -12789,7 +12769,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
       );
     }
 
-    // SCE116: same wiring `visitClassDeclaration` does, for the same reason —
+    // Same wiring `visitClassDeclaration` does, for the same reason —
     // `InterpretedEnumValue.toString()` needs a visitor to dispatch to a
     // script's override, and a host reads it after the interpreter has unwound.
     // Once per enum, not per value.
@@ -12856,7 +12836,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
       }
     }
 
-    // ghissues19: the `implements` clause makes the enum a subtype of each
+    // The `implements` clause makes the enum a subtype of each
     // interface ([InterpretedEnum.isSubtypeOf]). An interface not declared yet
     // while modules load (an import cycle, or a barrel that has not reached
     // the export declaring it) is resolved once the outermost load returns,
@@ -12994,7 +12974,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
           } else {
             // Evaluate static fields now; one whose initializer needs a
             // value of this enum (`static const AppLocale base =
-            // AppLocale.en;`, ghissues66) is evaluated again once the values
+            // AppLocale.en;`) is evaluated again once the values
             // exist, below - in Dart a static is initialized when first read.
             for (final variable in member.fields!.variables) {
               final fieldName = variable.name!.name;
@@ -13169,7 +13149,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
       );
     }
 
-    // ghissues66: the static fields that needed a value of this enum, now
+    // The static fields that needed a value of this enum, now
     // that the values exist. An error here is the initializer's own.
     if (staticFieldsAfterValues.isNotEmpty) {
       final savedEnv = environment;
@@ -13193,7 +13173,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
   /// The enum whose static field initializer is being evaluated, and the
   /// [currentFunction] it runs under: in that frame - not in a function the
   /// initializer calls - the enum's own names are in scope by bare name, as
-  /// in a member (`static const E first = a;`, ghissues66).
+  /// in a member (`static const E first = a;`).
   InterpretedEnum? _enumInitializerOwner;
   Object? _enumInitializerFunction;
 
@@ -13214,7 +13194,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
   }
 
   /// An enum's own static member named by a bare identifier inside one of
-  /// its members (ghissues66): a value (`a`), `values`, a static field, a
+  /// its members: a value (`a`), `values`, a static field, a
   /// static getter (called) or a static method (the function). Returns
   /// `(false, null)` when [name] is none of them.
   (bool, Object?) _enumStaticByBareName(InterpretedEnum owner, String name) {
@@ -13234,13 +13214,12 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
   /// Writes [value] back to the bare name [name] that an increment or
   /// decrement just read, resolving the name the way the read did.
   ///
-  /// QR1. Both operators used to write a bare name back on their own terms:
-  /// postfix through `thisInstance.set`, which mints a per-instance field when
-  /// the name is a STATIC reached through implicit `this` (the defect SCE125
-  /// fixed for assignment), and prefix through `environment.assign` alone,
-  /// which threw for any name reached through implicit `this` - an ordinary
-  /// instance field included. And neither propagated a write that landed on
-  /// the static-field snapshot a static member runs in. The order here is
+  /// Both operators write through here rather than on their own terms:
+  /// `thisInstance.set` mints a per-instance field when the name is a STATIC
+  /// reached through implicit `this`, `environment.assign` alone throws for
+  /// any name reached through implicit `this` - an ordinary instance field
+  /// included - and a write that lands on the static-field snapshot a static
+  /// member runs in has to be propagated. The order here is
   /// [visitAssignmentExpression]'s: a lexical binding first (with the
   /// snapshot propagation), then through implicit `this` the class's static
   /// field, its static setter, an instance setter, and the instance field.
@@ -13278,7 +13257,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
   /// `Class.n++` / `--Class.n`: steps the static member [name] of [klass] -
   /// through its static getter and setter when it declares them, else its
   /// static field. Returns `(old, new)`: postfix yields the first, prefix the
-  /// second (QR1; before it, a class target was refused outright).
+  /// second.
   (Object?, Object?) _stepStaticProperty(
     InterpretedClass klass,
     String name,
@@ -13315,11 +13294,11 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
 
   // Helper function to compute compound assignment values
   /// `obj.p++` / `++obj.p` (and `--`) on a BRIDGED receiver, or null when
-  /// [target] is not one (SCF37).
+  /// [target] is not one.
   ///
   /// Reads through the getter adapter and writes through the setter adapter,
   /// as `obj.p += 1` does, with the step computed by [computeCompoundValue].
-  /// Both adapters come from the reachable walk (SCF19), so a property the
+  /// Both adapters come from the reachable walk, so a property the
   /// bridged class inherits steps too. Returns `(old, new)`: postfix yields
   /// the first, prefix the second.
   (Object?, Object?)? _stepBridgedProperty(
@@ -13333,7 +13312,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
     final getter = bridgedClass.findReachableGetterAdapter(propertyName, this);
     final setter = bridgedClass.findReachableSetterAdapter(propertyName, this);
     if (getter == null || setter == null) {
-      // ghissues56: an extension property on the native receiver.
+      // An extension property on the native receiver.
       final viaExtension = _stepExtensionProperty(
         bridged.nativeObject,
         propertyName,
@@ -13394,7 +13373,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
         return left * right;
       }
       // Fall through
-      // SCC30: these three carried their own copy of the zero-divisor guards,
+      // These three carried their own copy of the zero-divisor guards,
       // which is how `x /= 0` came to throw while `x / 0` twenty lines away
       // returned Infinity — one operator disagreeing with itself depending on
       // which form was written. They now delegate to the SDK operators like
@@ -13489,7 +13468,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
     }
     final String? operatorName = _mapCompoundToOperatorName(operatorType);
 
-    // DFUB9: dispatch a compound-assignment operator declared on an extension
+    // Dispatch a compound-assignment operator declared on an extension
     // type (e.g. `c += 5` where c's type declares `operator +`). Uses the
     // wrapped instance (not the unwrapped representation) as the receiver.
     if (operatorName != null &&
@@ -13605,7 +13584,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
     return true;
   }
 
-  /// ghissues67: whether a cast of the collection [value] to [typeNode]
+  /// Whether a cast of the collection [value] to [typeNode]
   /// (`List<int>`, `Map<String, int>`) is allowed by [value]'s written type
   /// arguments; true without type arguments on either side.
   bool _writtenTypeArgumentsAllow(Object value, SNamedType typeNode) {
@@ -13614,11 +13593,11 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
     return _writtenTypeArgumentsSatisfy(value, arguments) ?? true;
   }
 
-  /// ghissues67: whether [value]'s written collection type arguments (see
+  /// Whether [value]'s written collection type arguments (see
   /// [recordWrittenCollectionTypeArguments]) satisfy [typeArgumentNodes], the
   /// ones a type test asks for (`<String>[] is List<int>` is false as in
   /// Dart, whatever the elements). Null when [value] has no written type
-  /// arguments or their number differs - the caller then decides as before.
+  /// arguments or their number differs - the caller then decides on its own.
   bool? _writtenTypeArgumentsSatisfy(
     Object? value,
     List<STypeAnnotation> typeArgumentNodes,
@@ -13672,16 +13651,16 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
   ///   constructors return the native, and a Flutter callback passes its native
   ///   argument unwrapped (e.g. `KeyEvent` on `KeyboardListener.onKeyEvent`);
   /// * an `InterpretedInstance` — a script class may extend or implement a
-  ///   bridged one, so its class answers (RC-7 walks the `bridgedSuperclass` /
-  ///   `bridgedInterfaces` chains). Short-circuiting it to `false` made
+  ///   bridged one, so its class answers (walking the `bridgedSuperclass` /
+  ///   `bridgedInterfaces` chains). Short-circuiting it to `false` would make
   ///   `Doubler() is StreamTransformer` false for
-  ///   `class Doubler extends StreamTransformerBase` (SC6);
+  ///   `class Doubler extends StreamTransformerBase`;
   /// * `null` — never a bridged type.
   ///
   /// For a native operand, `isAssignable` (the host's own `v is X`) is
   /// authoritative when the bridge-name walk misses. A bridge that declares no
   /// `isAssignable` falls back to resolving the operand's own bridge the way
-  /// dispatch does and re-running the subtype walk (SC4:
+  /// dispatch does and re-running the subtype walk (e.g.
   /// `StreamController.sink` resolves to the `StreamSink` bridge, so
   /// `sink is StreamSink` must be true). That fallback adds no `isAssignable`
   /// closure, so bridge selection in `Environment.toBridgedInstance` is
@@ -13689,7 +13668,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
   /// Whether [expressionValue] satisfies [targetType], the object a type name
   /// resolved to - the arms of the `is` operator's lookup branch, shared with
   /// [valueHasRuntimeType] so that `whereType<T>()` filters exactly as `x is T`
-  /// decides (ghissues22). [appliedArgs] produces the resolved type arguments
+  /// decides. [appliedArgs] produces the resolved type arguments
   /// of a generic test (`is Box<int>`); it is only called for an interpreted
   /// class. Throws [RuntimeD4rtException] when [targetType] is not a type.
   bool _valueMatchesResolvedType(
@@ -13702,7 +13681,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
       return _nativeOrBridgedMatches(expressionValue, targetType);
     }
     if (targetType is InterpretedClass) {
-      // SCF31: a proxy or a bridged super object IS its interpreted
+      // A proxy or a bridged super object IS its interpreted
       // instance to the script, so `x is ScriptClass` asks about the
       // instance. It answered false for both, while `x as ScriptClass`
       // on the same value succeeded.
@@ -13710,7 +13689,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
           ? expressionValue
           : D4.interpretedBehind(expressionValue);
       if (instance is InterpretedInstance) {
-        // DFUB6: when the test carries applied type arguments
+        // When the test carries applied type arguments
         // (`is Box<int>`), compare the value's applied runtime type
         // against an `AppliedRuntimeType(targetClass, resolvedArgs)`
         // so the arguments are checked element-wise. Without arguments
@@ -13723,7 +13702,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
         return instance.klass.isSubtypeOf(targetType);
       }
       if (expressionValue is InterpretedEnumValue) {
-        // ghissues19: an enum is a subtype of the classes and mixins
+        // An enum is a subtype of the classes and mixins
         // it implements and applies.
         return expressionValue.parentEnum.isSubtypeOf(targetType);
       }
@@ -13731,13 +13710,13 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
       return false;
     }
     if (targetType is InterpretedEnum) {
-      // ghissues22: a script enum on the right of `is` had no arm either, so
+      // A script enum on the right of `is` had no arm either, so
       // `E.a is E` threw.
       return expressionValue is InterpretedEnumValue &&
           expressionValue.parentEnum.isSubtypeOf(targetType);
     }
     if (targetType is BridgedEnum) {
-      // ghissues21: a bridged enum on the right of `is` had no arm and
+      // A bridged enum on the right of `is` had no arm and
       // reached the `else` below, so `x is WidgetState` threw for every
       // value. Decided as a parameter check decides it: by the value's
       // bridged enum type, which a native enum value finds through the
@@ -13749,26 +13728,20 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
           valueType.isSubtypeOf(targetType, value: expressionValue);
     }
     if (targetType is Callable) {
-      // SCC64: a callable is never a type, so this is a diagnosis
-      // rather than an answer — and until SCC64 the interpreter
-      // answered it by CALLING the function, twice, to see whether it
-      // returned a `Type`. A type test therefore ran arbitrary host
-      // code: `1 is print` surfaced a `RangeError` from inside
-      // `print`'s own body, and `1 is identical` reported "identical
-      // requires two arguments" as though the type test had arguments.
-      //
-      // That branch existed for exactly one registration in the whole
-      // stdlib — `HttpClientCredentials`, defined as a zero-arity
-      // native returning its own `Type` — which SCC64 replaced with a
-      // real bridge. No consumer package registers a `Type`-valued
-      // native either, so it was one workaround that every other
-      // callable fell into rather than a mechanism with one user.
+      // A callable is never a type, so this is a diagnosis
+      // rather than an answer. The function is NOT called to see
+      // whether it returns a `Type`: a type test must not run arbitrary
+      // host code, or `1 is print` would surface a `RangeError` from
+      // inside `print`'s own body, and `1 is identical` would report
+      // "identical requires two arguments" as though the type test had
+      // arguments. No stdlib or consumer registration is a native
+      // returning a `Type`, so nothing depends on such a call.
       //
       // `Callable`, not `NativeFunction`: an interpreted function
-      // reached the `else` below and got "not found or is not a int",
+      // reaching the `else` below would get "not found or is not a int",
       // which names the OPERAND's type and so reads as though the
-      // operand were at fault. Both halves of the same mistake now
-      // give the same sentence.
+      // operand were at fault. Both kinds of callable give the same
+      // sentence.
       throw RuntimeD4rtException(
         "'$typeName' is a function, not a type, so it cannot be used "
         "on the right-hand side of 'is'.",
@@ -13783,11 +13756,11 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
   /// operator answers `value is T` for the type `T` that resolved to [type].
   ///
   /// For the stdlib bridges, which receive a generic call's type arguments
-  /// already resolved: `whereType<T>()` filters with it (ghissues22). A call's
-  /// type argument keeps its `?` (ghissues36), so `whereType<int?>()` keeps
+  /// already resolved: `whereType<T>()` filters with it. A call's
+  /// type argument keeps its `?`, so `whereType<int?>()` keeps
   /// null and `whereType<int>()` drops it, as in Dart.
   bool valueHasRuntimeType(Object? value, RuntimeType type) {
-    // ghissues36: `T?` holds null and every `T`.
+    // `T?` holds null and every `T`.
     if (type is NullableRuntimeType) {
       return value == null || valueHasRuntimeType(value, type.inner);
     }
@@ -13849,7 +13822,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
   }
 
   /// The elements of [source] that have the call's type argument - the
-  /// `whereType<T>()` of the stdlib bridges (ghissues22). Without a type
+  /// `whereType<T>()` of the stdlib bridges. Without a type
   /// argument the call is `whereType<dynamic>()` and keeps every element.
   Iterable<Object?> whereTypeFilter(
     Iterable<Object?> source,
@@ -13862,7 +13835,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
     return source.where((element) => valueHasRuntimeType(element, type));
   }
 
-  /// The element check of `cast<T>()` for the stdlib bridges (ghissues30):
+  /// The element check of `cast<T>()` for the stdlib bridges:
   /// the function a cast view runs on each element read through it or
   /// written into it, answering the element or throwing the `TypeError` Dart
   /// raises. [index] picks the type argument (`Map.cast<K, V>` has two).
@@ -13898,7 +13871,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
     switch (base.name) {
       case 'dynamic' || 'void':
         return false;
-      // `Object` rejects only null (ghissues36).
+      // `Object` rejects only null.
       case 'Object':
       case 'int' || 'double' || 'num' || 'String' || 'bool' || 'Null':
       case 'List' || 'Map':
@@ -13911,7 +13884,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
   }
 
   /// Whether a `cast<T>()` view for [type] lets [value] through. A call's
-  /// type argument keeps its `?` and its own type arguments (ghissues36): a
+  /// type argument keeps its `?` and its own type arguments: a
   /// null passes a nullable type and is refused by a type the check judges,
   /// `List` / `Map` are judged by their contents. Lenient where the
   /// interpreter cannot judge: a type it does not check lets everything,
@@ -13953,7 +13926,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
       if (value.bridgedClass.isSubtypeOf(targetType)) return true;
       nativeValue = value.nativeObject;
     } else if (value is InterpretedInstance) {
-      // RC-7: an interpreted class may extend or implement a bridged one.
+      // An interpreted class may extend or implement a bridged one.
       return value.klass.isSubtypeOf(targetType, value: value);
     } else if (value != null) {
       nativeValue = value;
@@ -13965,7 +13938,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
         targetType.isAssignable!(nativeValue)) {
       return true;
     }
-    // SC4: resolve the operand's own bridge the way dispatch does and re-run
+    // Resolve the operand's own bridge the way dispatch does and re-run
     // the subtype walk, for a bridge that declares no `isAssignable`.
     final nativeRuntimeType = environment.getRuntimeType(nativeValue);
     return nativeRuntimeType != null &&
@@ -13994,7 +13967,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
 
   /// Whether [clause] handles [thrownValue].
   ///
-  /// SCD41: extracted so the ASYNC path can ask the same question. It used to
+  /// Extracted so the ASYNC path can ask the same question. It used to
   /// take `catchClauses.first` regardless of type, so `on StateError catch` ran
   /// for an `ArgumentError` and a clause that must not match caught anyway —
   /// the same script behaving differently depending only on whether the
@@ -14013,7 +13986,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
         ? typeNode.name!.name
         : '$typeNode';
 
-    // SCC20: `on T` asks exactly the question `x is T` asks, so it asks it
+    // `on T` asks exactly the question `x is T` asks, so it asks it
     // through the same predicate. This was once a flat switch over sixteen
     // hardcoded type names — a SMALLER predicate than [_valueHasType] — and the
     // difference was measurable: `on Exception` missed a script class that
@@ -14023,23 +13996,23 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
     try {
       return _valueHasType(typeNode, thrownValue);
     } on InternalInterpreterD4rtException {
-      // SCE127: an `on T` naming something that does not resolve to a type is
+      // An `on T` naming something that does not resolve to a type is
       // a defect in the program text, and REAL DART REFUSES TO COMPILE IT
-      // (`non_type_in_catch_clause`). d4rt used to log a warning and answer
-      // `false`, which is the most dangerous available divergence: the clause
-      // is inert, a LATER clause takes the branch, and the script returns a
-      // value from a handler its author never meant to reach. With no later
-      // clause the exception escaped the `try` as if the handler were not
-      // written. Nothing in the output said so — a script author could only
-      // discover a dead clause by testing that it fires, which is exactly the
-      // test people skip, because catching by name is assumed to work.
+      // (`non_type_in_catch_clause`). Logging a warning and answering `false`
+      // would be the most dangerous available divergence: the clause would be
+      // inert, a LATER clause would take the branch, and the script would
+      // return a value from a handler its author never meant to reach. With no
+      // later clause the exception would escape the `try` as if the handler
+      // were not written. Nothing in the output would say so — a script author
+      // could only discover a dead clause by testing that it fires, which is
+      // exactly the test people skip, because catching by name is assumed to
+      // work.
       //
-      // THE OLD COMMENT'S CONCERN IS REAL AND IS ANSWERED RATHER THAN
-      // DISCARDED: "letting the lookup failure escape would replace the
-      // exception being dispatched and lose the original". So the failure does
-      // not escape — a diagnostic is raised that names BOTH the unresolved
-      // type and the exception that was being dispatched when the dead clause
-      // was reached, so neither half is lost.
+      // Letting the lookup failure escape would replace the exception being
+      // dispatched and lose the original. So the failure does not escape — a
+      // diagnostic is raised that names BOTH the unresolved type and the
+      // exception that was being dispatched when the dead clause was reached,
+      // so neither half is lost.
       //
       // WHEN, and why here: Dart checks at compile time over the whole
       // program; d4rt resolves names lazily, so the analogue is to fail when
@@ -14048,20 +14021,18 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
       // converts the silent wrong branch into a loud failure at the exact
       // moment the wrong branch would have been taken.
       //
-      // MEASURED BEFORE CHANGING IT, because a legitimate unresolvable `on`
-      // type would make working scripts start throwing: a class declared after
+      // No legitimate `on` type is unresolvable, so working scripts do not
+      // start throwing: a class declared after
       // `main`, a class from another module, a prefixed `p.Other`, a generic
       // `List<int>` and a `typedef` alias all resolve. The one shape that does
       // not is a type from a library the script did not import — which Dart
       // also rejects, so it is this same defect rather than an exception to it.
       //
-      // `thrownValue`, NOT the lookup failure. The first draft reported
-      // `e.originalThrownValue` here, which is the resolution error itself —
-      // so the diagnostic ended "the exception being dispatched was: Undefined
-      // variable: X", naming the dead clause's own type back at the reader
-      // instead of the exception in flight. That is the very loss the old
-      // `return false` existed to prevent, reintroduced by the fix meant to
-      // preserve it. SCC20's F-SCC20-16 caught it.
+      // `thrownValue`, NOT the lookup failure: `e.originalThrownValue` is the
+      // resolution error itself, so the diagnostic would end "the exception
+      // being dispatched was: Undefined variable: X", naming the dead clause's
+      // own type back at the reader instead of the exception in flight — the
+      // very loss this diagnostic exists to prevent.
       throw RuntimeD4rtException.resolutionFailure(
         "The `on` clause names '$targetCatchTypeName', which does not resolve "
         "to a type, so it can never match and the exception would be handled "
@@ -14081,13 +14052,13 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
 
   /// The clause of [node] that handles [thrownValue], or null when none does.
   ///
-  /// SCC31: an undefined name is a defect in the program text, not a runtime
+  /// An undefined name is a defect in the program text, not a runtime
   /// condition, so no clause may claim it — not `on Object`, not a bare
   /// `catch (e)`. Real Dart rejects such a program at compile time, where no
   /// handler exists to run.
   SCatchClause? selectCatchClause(STryStatement node, Object? thrownValue) {
     if (thrownValue is UndefinedNameD4rtException) return null;
-    // SCF4: a cancelled generator unwinds like a `return` — finally runs, no
+    // A cancelled generator unwinds like a `return` — finally runs, no
     // catch clause may claim it.
     if (thrownValue is GeneratorCancelledSignal) return null;
     for (final clause in node.catchClauses) {
@@ -14105,7 +14076,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
     Object? tryResult;
     Object? returnValue; // Store either the try result or the catch result
 
-    // SCC12: a `return` / `break` / `continue` out of the try or a catch block is
+    // A `return` / `break` / `continue` out of the try or a catch block is
     // held here rather than rethrown on the spot, so that the finally block still
     // runs before it leaves the statement. It used to rethrow immediately — with
     // a comment saying "the finally must execute" next to the line that ensured
@@ -14160,7 +14131,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
           : userException;
       // Encapsulate the user/native exception in our internal type
       caughtInternalException = InternalInterpreterD4rtException(thrownValue);
-      // SCC11: recovering the value without the trace left `catch (e, st)`
+      // Recovering the value without the trace left `catch (e, st)`
       // reporting the *wrap site* inside the interpreter. That reads as an
       // interpreter bug in any script that prints a trace, and it makes
       // `Error.throwWithStackTrace` — whose entire purpose is carrying an
@@ -14181,11 +14152,10 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
       // Diagnostics only. A bridged error constructed in script code
       // (`throw StateError('x')`) arrives as a `BridgedInstance`, and the
       // native type behind the wrapper is what makes a log line readable.
-      // MATCHING no longer uses this view: SCC20 hands the wrapper itself to
+      // MATCHING does not use this view: the wrapper itself goes to
       // [_valueHasType], whose bridged path consults the wrapper's own
       // `bridgedClass` before falling back to the native object — strictly more
-      // precise than unwrapping up front, which is what SC5 had to do when the
-      // matching code here was a hand-written switch.
+      // precise than unwrapping up front.
       final thrownValueNativeView = originalThrownValue is BridgedInstance
           ? originalThrownValue.nativeObject
           : originalThrownValue;
@@ -14196,7 +14166,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
         );
       }
 
-      // SCC31: an undefined name is a defect in the program text, not a runtime
+      // An undefined name is a defect in the program text, not a runtime
       // condition, so no clause may claim it — not `on Object`, not a bare
       // `catch (e)`. Real Dart rejects such a program at compile time, where no
       // handler exists to run; the nearest honest equivalent for an interpreter
@@ -14210,8 +14180,8 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
 
       for (final clause
           in isUnhandleable ? const <SCatchClause>[] : node.catchClauses) {
-        // SCD41: one predicate, shared with the async path. The matching rules
-        // that used to live inline here are in [catchClauseMatches]; the loop
+        // One predicate, shared with the async path. The matching rules
+        // are in [catchClauseMatches]; the loop
         // stays because this path also EXECUTES the clause it selects, which
         // the async path does not.
         final typeMatch = catchClauseMatches(clause, originalThrownValue);
@@ -14267,7 +14237,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
             // The exception is handled, clear caughtInternalException to not rethrow it after finally
             caughtInternalException = null;
           } on ReturnException catch (e) {
-            // SCC12: held, not rethrown. The finally block has to run on the way
+            // Held, not rethrown. The finally block has to run on the way
             // out of a `return` in a catch clause, exactly as it does on the way
             // out of one in the try body.
             Logger.debug(
@@ -14297,13 +14267,13 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
               _originalCaughtInternalExceptionForRethrow,
             )) {
               // This is the exception rethrown by 'rethrow'. It propagates —
-              // but only AFTER this try's finally block has run. SCE205: it
-              // used to be relaunched right here, from inside the catch
-              // handling, which left the statement before step 3 below ever
-              // reached the finally; `try … catch (e) { rethrow; } finally {…}`
-              // never cleaned up, while the caller saw exactly the right
-              // exception. Held like an unhandled one instead, so the finally
-              // runs and the post-finally step throws it on.
+              // but only AFTER this try's finally block has run. Relaunched
+              // right here, from inside the catch handling, it would leave the
+              // statement before step 3 below ever reached the finally;
+              // `try … catch (e) { rethrow; } finally {…}` would never clean
+              // up, while the caller saw exactly the right exception. Held like
+              // an unhandled one instead, so the finally runs and the
+              // post-finally step throws it on.
               Logger.debug(
                 "[STryStatement] Identified rethrown exception. Holding it "
                 "until the finally block has run.",
@@ -14358,7 +14328,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
       } // fin boucle for catchClauses
     } // fin if (caughtInternalException != null)
 
-    // SCC12: the protected region suspended on an `await`, so it has NOT
+    // The protected region suspended on an `await`, so it has NOT
     // finished — the async driver will replay this whole statement once the
     // future completes. Running the finally block now would run it twice, and a
     // teardown clause that releases a resource twice is a behavioural difference
@@ -14381,7 +14351,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
       Logger.debug("[STryStatement] Entering finally block");
       try {
         final finallyResult = node.finallyBlock!.accept<Object?>(this);
-        // SCC12: the finally block's value was discarded, and with it any
+        // The finally block's value was discarded, and with it any
         // `AsyncSuspensionRequest` an `await` inside it raised. The interpreter
         // drives `await` by returning that sentinel up through every statement
         // visitor to the async driver, so swallowing it does not lose a value —
@@ -14429,7 +14399,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
       throw finallyInternalException; // The internal exception of the Finally always prevails
     }
 
-    // SCC12: the held `return` / `break` / `continue` resumes here, after the
+    // The held `return` / `break` / `continue` resumes here, after the
     // finally block has run. An exception raised by the finally outranks it —
     // checked above — which is what native Dart does too.
     if (pendingControlFlow != null) {
@@ -14466,7 +14436,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
   Object? visitThrowExpression(SThrowExpression node) {
     // 1. Evaluate the expression that is thrown
     final thrownValue = node.expression!.accept<Object?>(this);
-    // ghissues62: an awaited operand suspends; hand the suspension up so
+    // An awaited operand suspends; hand the suspension up so
     // the state machine resumes this node instead of using the request
     // as a value.
     // `throw await f()` threw the request itself, which never completed.
@@ -14477,7 +14447,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
     if (Logger.isDebug) {
       Logger.debug("[SThrowExpression] Throwing (original value): $message");
     }
-    // SCF39: an interpreted `Error` subclass gets its `stackTrace` on the
+    // An interpreted `Error` subclass gets its `stackTrace` on the
     // first throw, as Dart sets it.
     if (thrownValue is InterpretedInstance) {
       thrownValue.recordThrowIfError(StackTrace.current);
@@ -14531,7 +14501,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
   @override
   Object? visitIsExpression(SIsExpression node) {
     final value = node.expression!.accept<Object?>(this);
-    // ghissues62: an awaited operand suspends; hand the suspension up so
+    // An awaited operand suspends; hand the suspension up so
     // the state machine resumes this node instead of using the request
     // as a value.
     if (value is AsyncSuspensionRequest) return value;
@@ -14542,14 +14512,10 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
   /// Whether [expressionValue] satisfies the type written as [typeNode] — the
   /// predicate behind the `is` operator.
   ///
-  /// SCC18 lifted this out of [visitIsExpression] so that typed *patterns*
-  /// could ask the same question. They previously did not ask at all, and the
-  /// two shapes that did (the object pattern's name heuristic, the catch
-  /// clause's `isAssignable` probe) each answered differently — which is how
-  /// SCB7's unwrap fix reached one copy and not the others. Anything that needs
-  /// "does this value have this type" belongs here; do not grow a private
-  /// switch beside it. The catch-clause copy is the last one still outstanding
-  /// (SCC20).
+  /// Typed *patterns* and catch clauses ask the same question through it, so
+  /// every shape that needs "does this value have this type" answers alike
+  /// and a fix reaches all of them at once. Anything that needs that question
+  /// belongs here; do not grow a private switch beside it.
   ///
   /// That includes the ELEMENTS of a generic collection: [_checkGenericListType]
   /// and [_checkGenericMapType] ask this predicate of each element, key and
@@ -14559,20 +14525,19 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
   bool _valueHasType(STypeAnnotation? typeNode, Object? expressionValue) {
     bool result = false;
 
-    // SCD62: the `?` suffix is part of the question, and this predicate used
-    // to drop it. `null` satisfies EVERY nullable type — `Null` is a subtype
-    // of `T?` for all T — so the answer is yes before the name switch below
-    // ever runs. Without this, that switch reached the `String` / `int` /
-    // `Object` cases and asked the host's own `is`, which is false for null:
-    // `null is String?` and even `null is Object?` came back false, and there
-    // is no input for which the second of those is right.
+    // The `?` suffix is part of the question. `null` satisfies EVERY
+    // nullable type — `Null` is a subtype of `T?` for all T — so the answer
+    // is yes before the name switch below ever runs. Without this, that
+    // switch would reach the `String` / `int` / `Object` cases and ask the
+    // host's own `is`, which is false for null: `null is String?` and even
+    // `null is Object?` would come back false, and there is no input for
+    // which the second of those is right.
     //
     // SCOPED TO NULL ON PURPOSE. A non-null value falls through and is tested
-    // against the bare type, which was always correct — `'hi' is String?` was
-    // true before this change. And `Null`, `dynamic` and `void` keep their
-    // existing branches untouched: none of them is written with a `?`, so
-    // none reaches this return, which is what SCC20's notes ask for when they
-    // warn against collapsing those three into the nullable question.
+    // against the bare type, which is correct — `'hi' is String?` is true
+    // that way. And `Null`, `dynamic` and `void` keep their own branches:
+    // none of them is written with a `?`, so none reaches this return, and
+    // those three must not be collapsed into the nullable question.
     if (expressionValue == null && (typeNode?.isNullable ?? false)) {
       return true;
     }
@@ -14590,7 +14555,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
           ? '$typePrefix.$bareTypeName'
           : bareTypeName;
 
-      // SCB7: the cases below answer with the host's own `is` operator, so
+      // The cases below answer with the host's own `is` operator, so
       // they need the underlying native object. A bridged value arrives as a
       // `BridgedInstance` wrapper, which is neither a `List` nor a `Map` — so
       // `UnmodifiableListView(...) is List` and `HashMap() is Map` were false
@@ -14602,13 +14567,13 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
       // Only the shape cases use this; `Null` / `Object` / `dynamic` / `void`
       // and the `default` branch keep the operand as it arrived, because they
       // ask about the value's identity or its bridge, not its native shape.
-      // ghissues71: an interpreted class extending a bridged one (path's
+      // An interpreted class extending a bridged one (path's
       // `PathMap extends MapView`) has the native super object's shape - its
       // keys and values, so the entry check below answers for it as for any
       // map.
       final shapeValue = switch (expressionValue) {
         BridgedInstance() => expressionValue.nativeObject,
-        // ghissues77: a `ListBase` / `MapBase` / `IterableBase` subclass has
+        // A `ListBase` / `MapBase` / `IterableBase` subclass has
         // its receiver proxy's shape.
         InterpretedInstance() =>
           expressionValue.collectionShape(this) ?? expressionValue,
@@ -14640,7 +14605,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
             // No type arguments specified, just check if it's a List
             result = true;
           } else {
-            // ghissues67: written type arguments decide; else the elements.
+            // Written type arguments decide; else the elements.
             result =
                 _writtenTypeArgumentsSatisfy(
                   shapeValue,
@@ -14663,7 +14628,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
             // Check generic type arguments
             final typeArgs = typeNode.typeArguments!.arguments;
             if (typeArgs.length >= 2) {
-              // ghissues67: written type arguments decide; else the entries.
+              // Written type arguments decide; else the entries.
               result =
                   _writtenTypeArgumentsSatisfy(shapeValue, typeArgs) ??
                   _checkGenericMapType(shapeValue, typeArgs[0], typeArgs[1]);
@@ -14676,12 +14641,12 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
           result = expressionValue == null;
           break;
         case 'Record':
-          // DFIN5 (dguc7): every record is a `Record`; the name was undefined.
+          // Every record is a `Record`; the name was undefined.
           result =
               expressionValue is InterpretedRecord || expressionValue is Record;
           break;
         case 'Type':
-          // SCD198: a bare class name is a VALUE denoting a type, and
+          // A bare class name is a VALUE denoting a type, and
           // `SomeClass is Type` is the check a script writes before using one
           // as a type at all. It evaluates to a `BridgedClass` (bridged) or an
           // `InterpretedClass` (script-declared), neither of which is a Dart
@@ -14707,8 +14672,8 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
           try {
             final targetType = environment.get(typeName);
             final typeArgNodes = typeNode.typeArguments?.arguments;
-            // ghissues36: a type parameter bound by a call's type argument may
-            // carry a `?` or its own type arguments. ghissues49: any type a
+            // A type parameter bound by a call's type argument may
+            // carry a `?` or its own type arguments. Any type a
             // type parameter is bound to - its name differs from the one
             // written, e.g. an extension's `K` bound to `String` or `dynamic`
             // - is decided by that type.
@@ -14731,7 +14696,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
                         _resolveTypeAnnotation(argNode),
                     ],
             );
-            // ghissues67: `<String>{} is Set<int>`, `<String>[] is
+            // `<String>{} is Set<int>`, `<String>[] is
             // Iterable<int>` - a bridged collection type's arguments are
             // decided by the written ones when the value has them.
             if (result &&
@@ -14756,7 +14721,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
       }
     } else if (typeNode is SGenericFunctionType ||
         typeNode is SRecordTypeAnnotation) {
-      // DFUB5: `is (int, {String label})` / `is int Function(int)` — resolve the
+      // `is (int, {String label})` / `is int Function(int)` — resolve the
       // annotation to a structural Function/Record runtime type and compare it
       // against the value's runtime type (functions expose a
       // callableRuntimeType; records derive a RecordRuntimeType from their
@@ -14801,7 +14766,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
 
     bool isMap;
     bool typeExplicit = false;
-    // ghissues70: `Set<int> s = {};` - the type arguments Dart inferred
+    // `Set<int> s = {};` - the type arguments Dart inferred
     // decide a literal that writes none, as written ones do.
     final staticTypeArguments = node.typeArguments == null
         ? _staticTypeArgumentsOf(node)
@@ -14894,7 +14859,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
 
     for (final element in node.elements) {
       try {
-        // SCE80, as in `visitListLiteral`.
+        // As in `visitListLiteral`.
         final suspension = _processCollectionElement(
           element,
           collection,
@@ -14926,7 +14891,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
   }
 
   // Resolve TypeAnnotation AST node to RuntimeType
-  // ghissues49 (GitHub #18): the receiver of the member access being
+  // GitHub #18: the receiver of the member access being
   // evaluated, with the expression that produced it. An extension member
   // reads it to bind its type parameters from the receiver's WRITTEN type
   // (`Map<dynamic, dynamic> wide` gives K = dynamic even when the map is a
@@ -14935,13 +14900,13 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
   Object? _extensionReceiver;
   SExpression? _extensionReceiverExpression;
 
-  /// ghissues70: the member access itself, whose static facts (a resolved
+  /// The member access itself, whose static facts (a resolved
   /// bundle's) name the extension it goes to and its type arguments.
   SAstNode? _extensionReceiverAccess;
 
   /// Notes [value], produced by [expression], as the receiver of the member
   /// access being evaluated (see [bindExtensionTypeParameters]); [access] is
-  /// that access. ghissues70: an extension named by the access's static fact
+  /// that access. An extension named by the access's static fact
   /// is the one an extension lookup on [value] prefers, as Dart picks it by
   /// the receiver's static type.
   void noteExtensionReceiver(
@@ -14958,7 +14923,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
     );
   }
 
-  /// ghissues75: [noteExtensionReceiver] for an operator, index or setter
+  /// [noteExtensionReceiver] for an operator, index or setter
   /// access, whose receiver [expression] may be absent (a cascade section's
   /// `..[k]`); [access] is the node the static facts key the access by - the
   /// operator or index expression, an assignment's left-hand side.
@@ -14987,7 +14952,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
     Object? target,
   ) => bindExtensionTypeParametersWithSource(names, onType, target).types;
 
-  /// ghissues93 (GitHub #18): [bindExtensionTypeParameters] with the source
+  /// GitHub #18: [bindExtensionTypeParameters] with the source
   /// of each binding ([ExtensionTypeSource]) - an extension override's type
   /// arguments, a resolved bundle's static fact, the receiver's written type,
   /// its runtime type arguments, or the `dynamic` fallback. A bridged
@@ -15004,7 +14969,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
     // The receiver may reach the member wrapped or unwrapped (a native
     // object and its BridgedInstance), so the comparison is of what it holds.
     Object? held(Object? v) => v is BridgedInstance ? v.nativeObject : v;
-    // ghissues53: `E<int>(x).m()` binds the extension's type parameters as
+    // `E<int>(x).m()` binds the extension's type parameters as
     // written.
     final explicit = _overrideTypeArguments;
     if (explicit != null &&
@@ -15024,7 +14989,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
     _extensionReceiver = null;
     _extensionReceiverExpression = null;
     _extensionReceiverAccess = null;
-    // ghissues70: the type arguments Dart inferred for this call, from the
+    // The type arguments Dart inferred for this call, from the
     // static receiver type, when the bundle's static facts know them.
     final known = access == null
         ? null
@@ -15042,7 +15007,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
     if (onType != null && source != null) {
       _matchExtensionTypeParameters(onType, source, names.toSet(), bound);
     }
-    // ghissues93: a native object's `dynamic` / `Object?` argument may be a
+    // A native object's `dynamic` / `Object?` argument may be a
     // script collection's erased one, so it counts as the fallback.
     final readsNativeArguments =
         written == null && _readsNativeTypeArguments(target);
@@ -15066,7 +15031,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
     return ExtensionTypeBinding(bound, sources);
   }
 
-  /// ghissues93: whether [_reifiedTypeOf] reads [value]'s type arguments from
+  /// Whether [_reifiedTypeOf] reads [value]'s type arguments from
   /// its native runtime type - a native collection with no written type
   /// arguments recorded, whose `Object?` may be a script's erasure.
   static bool _readsNativeTypeArguments(Object? value) {
@@ -15076,7 +15041,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
         writtenCollectionTypeArgumentsOf(native) == null;
   }
 
-  // ghissues70 (GitHub #18, option B2): the static facts of a resolved
+  // GitHub #18: the static facts of a resolved
   // bundle (`AstBundle.facts`), attached to their nodes by
   // [StaticFactsIndex] when the run uses them. tom_d4rt runs source and has
   // none; its twins of these three return null.
@@ -15106,12 +15071,12 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
     return fact is SExtensionCallFact ? fact.extensionName : null;
   }
 
-  /// ghissues53: the explicit type arguments of the extension override whose
+  /// The explicit type arguments of the extension override whose
   /// member is being called, with its receiver; read once by
   /// [bindExtensionTypeParameters].
   (Object?, List<RuntimeType>)? _overrideTypeArguments;
 
-  /// ghissues53 (GitHub #14): `E(x)` / `E<T>(x)` / `prefix.E(x)` - the call
+  /// GitHub #14: `E(x)` / `E<T>(x)` / `prefix.E(x)` - the call
   /// [node] of the extension [extension] - evaluates to an
   /// [ExtensionOverrideValue], the target of the access that follows.
   Object? _extensionOverride(
@@ -15139,7 +15104,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
     );
   }
 
-  /// ghissues53: the extension an override expression [target] names - a
+  /// The extension an override expression [target] names - a
   /// call of an extension by its name, bare or through an import prefix -
   /// looked up without evaluating anything; null for every other expression.
   /// Lets an assignment or increment take the override path before it
@@ -15162,7 +15127,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
     return callee is InterpretedExtension ? callee : null;
   }
 
-  /// ghissues53: calls [member] of [override] with its receiver as `this`.
+  /// Calls [member] of [override] with its receiver as `this`.
   Object? _callOverrideMember(
     ExtensionOverrideValue override,
     ExtensionMemberCallable member,
@@ -15189,7 +15154,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
     }
   }
 
-  /// ghissues53: `E(x).name` - the getter, or a tear-off of the method.
+  /// `E(x).name` - the getter, or a tear-off of the method.
   Object? _overrideGet(ExtensionOverrideValue override, String name) {
     final member = override.member(name);
     if (member.isGetter) return _callOverrideMember(override, member, []);
@@ -15202,9 +15167,9 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
     return BoundExtensionCallable(override.receiver, member);
   }
 
-  /// ghissues53: `E(x).name = value`.
+  /// `E(x).name = value`.
   Object? _overrideSet(ExtensionOverrideValue override, String name, Object? value) {
-    // ghissues56: the setter of the name, which may sit beside a getter.
+    // The setter of the name, which may sit beside a getter.
     final member = override.extension.findSetter(name);
     if (member is! ExtensionMemberCallable) {
       throw RuntimeD4rtException(
@@ -15216,7 +15181,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
     return value;
   }
 
-  /// ghissues53: `E(x).name(args)` - the method, or the function a getter
+  /// `E(x).name(args)` - the method, or the function a getter
   /// returns.
   Object? _overrideInvoke(
     ExtensionOverrideValue override,
@@ -15257,7 +15222,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
     );
   }
 
-  /// ghissues53: an operator of the extension - `E(x) + y`, `E(x)[i]`,
+  /// An operator of the extension - `E(x) + y`, `E(x)[i]`,
   /// `E(x)[i] = v`, `-E(x)`, `~E(x)`.
   Object? _overrideOperator(
     ExtensionOverrideValue override,
@@ -15265,7 +15230,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
     List<Object?> arguments,
   ) => _callOverrideMember(override, override.member(operator), arguments);
 
-  /// ghissues56: whether [instance]'s class declares the property [name]
+  /// Whether [instance]'s class declares the property [name]
   /// itself (a getter, a setter or a field, mixins and superclasses included,
   /// or a bridged superclass's adapter) - only then does an extension of the
   /// same name not apply to it.
@@ -15287,12 +15252,12 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
     return false;
   }
 
-  /// ghissues56: `target.name = rhs` / `target.name op= rhs` through the
+  /// `target.name = rhs` / `target.name op= rhs` through the
   /// extension setter [name] applying to [target] (a compound assignment
   /// reads the extension getter of the same name first); [_noOverride] when
   /// no extension declares that setter.
   ///
-  /// ghissues75: [receiverExpression] and [access] (the assignment's
+  /// [receiverExpression] and [access] (the assignment's
   /// left-hand side) are noted before each extension lookup and call, so a
   /// resolved bundle's static fact for the access binds the extension's type
   /// parameters and picks the extension.
@@ -15339,7 +15304,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
     return value;
   }
 
-  /// ghissues56: `target.name++` / `--target.name` through an extension's
+  /// `target.name++` / `--target.name` through an extension's
   /// getter and setter of [name]; `(old, new)`, or null when no extension
   /// declares the setter.
   (Object?, Object?)? _stepExtensionProperty(
@@ -15375,7 +15340,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
     return (oldValue, newValue);
   }
 
-  /// ghissues75: `target[index] = value` through an extension
+  /// `target[index] = value` through an extension
   /// `operator []=` applying to [target], noted for the static facts of the
   /// left-hand side [lhs]; [_noOverride] when no extension declares it.
   Object? _extensionIndexAssign(
@@ -15398,9 +15363,9 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
     return value;
   }
 
-  /// ghissues77: `f.name` for a function [target] through an extension's
+  /// `f.name` for a function [target] through an extension's
   /// getter (called) or method (its tear-off); [_noOverride] when no
-  /// extension declares [name] for it. objext1: a record [target] too.
+  /// extension declares [name] for it. A record [target] too.
   Object? _extensionPropertyGet(Object target, String name) {
     final Callable? member;
     try {
@@ -15414,7 +15379,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
     return member;
   }
 
-  /// ghissues77: the binary operator [operator] applied to the native
+  /// The binary operator [operator] applied to the native
   /// [left] by Dart's own dispatch (a script collection's receiver proxy:
   /// `ListBase.+` is the SDK's `List.+`).
   static Object? _dynamicBinary(String operator, Object left, Object? right) {
@@ -15443,7 +15408,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
     };
   }
 
-  /// ghissues79 (GitHub #23): the constructor tear-off `klass.new` (the
+  /// GitHub #23: the constructor tear-off `klass.new` (the
   /// unnamed constructor or factory) or `klass.name` (a named one) of an
   /// interpreted class, or null when [name] names no constructor - for
   /// `C.new` and, through an import prefix, `prefix.C.new` alike.
@@ -15463,7 +15428,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
         : _NamedConstructorTearOff(klass, constructor, name);
   }
 
-  /// ghissues79: [_interpretedConstructorTearOff] for a bridged class:
+  /// [_interpretedConstructorTearOff] for a bridged class:
   /// `EagerGestureRecognizer.new`, `Foo.fromMap`.
   Object? _bridgedConstructorTearOff(BridgedClass bridgedClass, String name) {
     final constructorName = name == 'new' ? '' : name;
@@ -15473,7 +15438,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
         : _BridgedConstructorTearOff(bridgedClass, adapter, constructorName);
   }
 
-  /// ghissues77: calls the operator [symbol] [target]'s class declares.
+  /// Calls the operator [symbol] [target]'s class declares.
   Object? _callScriptOperator(
     InterpretedInstance target,
     String symbol,
@@ -15498,7 +15463,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
     }
   }
 
-  /// objext1: `receiver.name(args)` on a null receiver through the extension
+  /// `receiver.name(args)` on a null receiver through the extension
   /// method [name] of a nullable on-type; [_noOverride] when none applies.
   Object? _invokeExtensionMethodOnNull(SMethodInvocation node, String name) {
     _noteOperatorReceiver(null, node.target, node);
@@ -15529,11 +15494,11 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
     }
   }
 
-  /// ghissues53: what [_overrideIncrement] and [_overrideAssignment] answer
+  /// What [_overrideIncrement] and [_overrideAssignment] answer
   /// when their operand is no extension override.
   static const Object _noOverride = Object();
 
-  /// ghissues53: `++E(x).p`, `E(x)[i]--` ([postfix]) when [operand] is a
+  /// `++E(x).p`, `E(x)[i]--` ([postfix]) when [operand] is a
   /// property or index access on an extension override; else [_noOverride],
   /// with nothing evaluated.
   Object? _overrideIncrement(
@@ -15568,7 +15533,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
     );
   }
 
-  /// ghissues53: `E(x).p = v`, `E(x)[i] op= v` when [lhs] is a property or
+  /// `E(x).p = v`, `E(x)[i] op= v` when [lhs] is a property or
   /// index access on an extension override; else [_noOverride], with
   /// nothing evaluated.
   Object? _overrideAssignment(
@@ -15603,7 +15568,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
     );
   }
 
-  /// ghissues53: `E(x).p op= v`, `E(x)[i] op= v`, `E(x).p++`, `++E(x)[i]`:
+  /// `E(x).p op= v`, `E(x)[i] op= v`, `E(x).p++`, `++E(x)[i]`:
   /// reads the current value, combines it with [rhs] by [operatorType] and
   /// writes it back; returns the value the expression yields ([postfix]:
   /// the old one).
@@ -15704,7 +15669,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
     }
     final native = value is BridgedInstance ? value.nativeObject : value;
     if (native is! Map && native is! Iterable) return null;
-    // ghissues67: the type arguments a script wrote for the collection.
+    // The type arguments a script wrote for the collection.
     final written = writtenCollectionTypeArgumentsOf(native);
     if (written != null) {
       return AppliedRuntimeType(const NamedRuntimeType('Object'), written);
@@ -15786,7 +15751,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
     }
   }
 
-  /// A call's type argument as written (ghissues36): a `?` stays as a
+  /// A call's type argument as written: a `?` stays as a
   /// [NullableRuntimeType] and the argument's own type arguments as an
   /// [AppliedRuntimeType], so `whereType<int?>()` keeps null and
   /// `cast<List<int>>()` checks the nested elements. [_resolveTypeAnnotation]
@@ -15882,7 +15847,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
             name: 'dynamic',
           ); // Corrected placeholder
         }
-        // DFIN5 (dguc7): `Record` is the supertype of every record type, which
+        // `Record` is the supertype of every record type, which
         // RecordRuntimeType.isSubtypeOf already recognises by name.
         if (typeName == 'Record') {
           return BridgedClass(nativeType: Record, name: 'Record');
@@ -15890,21 +15855,19 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
         throw RuntimeD4rtException("Type '$typeName' not found.");
       }
     } else if (typeNode is SRecordTypeAnnotation) {
-      // DFUB5: resolve record type annotations like `(int, int)` or
+      // Resolve record type annotations like `(int, int)` or
       // `(int, {String name})` into a structural RecordRuntimeType so `is`/`as`
-      // and return-type checks can compare shape + field types (upstream
-      // 848f03d). Nested field types resolve recursively through this same
-      // resolver (so import-prefixed field types keep working).
+      // and return-type checks can compare shape + field types. Nested field
+      // types resolve recursively through this same resolver (so
+      // import-prefixed field types keep working).
       //
-      // THE FIELD TYPES USED NOT TO ARRIVE HERE AT ALL, and the shape of that
-      // failure is worth keeping because no test in `tom_d4rt` can see it.
-      // `tom_ast_generator` dropped every `RecordTypeAnnotationField` into an
-      // opaque unknown node, so an annotation reached this resolver carrying
-      // only its ARITY — the field types were not there to compare, and the
-      // record cases were pinned to that degraded answer until DGUB8 fixed the
-      // copier (`tom_d4rt_ast >=0.14.0` / `tom_ast_generator >=0.1.5`).
+      // The field types arrive here only because the AST copier carries every
+      // `RecordTypeAnnotationField` (`tom_d4rt_ast >=0.14.0` /
+      // `tom_ast_generator >=0.1.5`). A copier that dropped them into an opaque
+      // unknown node would hand this resolver only the ARITY, and no test in
+      // `tom_d4rt` could see it.
       //
-      // The general fact, which the next copier gap will also have: a node the
+      // The general fact, which any copier gap will also have: a node the
       // copier flattens produces a mirror tree that interprets CONSISTENTLY and
       // WRONG. Nothing here can distinguish it from a correct tree, so a
       // difference between the two interpreters is the only instrument, and it
@@ -15914,7 +15877,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
           "[ResolveType] Resolving SRecordTypeAnnotation: ${typeNode.toString()}",
         );
       }
-      // ghissues23: a field keeps its `?` (NullableRuntimeType).
+      // A field keeps its `?` (NullableRuntimeType).
       RuntimeType fieldType(STypeAnnotation? type) {
         final resolved = _resolveTypeAnnotationWithEnvironment(type, env);
         return type != null && type.isNullable
@@ -15934,7 +15897,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
         namedFieldTypes: named,
       );
     } else if (typeNode is SGenericFunctionType) {
-      // DFUB5: resolve function type annotations like `int Function(int)` into a
+      // Resolve function type annotations like `int Function(int)` into a
       // structural FunctionRuntimeType (upstream 848f03d), replacing the coarse
       // `Function` placeholder so `is`/return checks compare parameter + return
       // types.
@@ -15958,7 +15921,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
     }
   }
 
-  /// DFUB5: build a [FunctionRuntimeType] from a return-type node and a formal
+  /// Build a [FunctionRuntimeType] from a return-type node and a formal
   /// parameter list, splitting required-positional / optional-positional /
   /// named parameters and resolving each parameter type through the shared
   /// resolver. Used for `SGenericFunctionType` annotations.
@@ -15994,7 +15957,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
     );
   }
 
-  /// DFUB5: resolve the declared type of a single formal parameter to a
+  /// Resolve the declared type of a single formal parameter to a
   /// [RuntimeType], falling back to `dynamic` when the parameter has no
   /// annotation or the annotation cannot be resolved.
   RuntimeType _resolveFormalParameterRuntimeType(
@@ -16020,7 +15983,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
   @override
   Object? visitInstanceCreationExpression(SInstanceCreationExpression node) {
     final created = _instanceCreation(node);
-    // ghissues67: `Map<String, int>()`, `List<String>.empty()` - a native
+    // `Map<String, int>()`, `List<String>.empty()` - a native
     // collection constructed with written type arguments keeps them.
     if (created is AsyncSuspensionRequest) return created;
     return _recordWrittenTypeArguments(
@@ -16105,7 +16068,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
         );
       }
 
-      // RC-3: If the interpreted class extends a bridged type that has a
+      // If the interpreted class extends a bridged type that has a
       // registered interface proxy (e.g. StatefulWidget, StatelessWidget),
       // convert the InterpretedInstance to its native proxy so that runtime
       // type checks like `is Widget` pass naturally.
@@ -16125,7 +16088,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
         );
       }
 
-      // G-DOV2-3 FIX: Check if the class is abstract AFTER finding the constructor
+      // Check if the class is abstract AFTER finding the constructor
       // Factory constructors are allowed on abstract classes
       if (klass.isAbstract && !constructor.isFactory) {
         throw RuntimeD4rtException(
@@ -16248,7 +16211,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
         );
       }
 
-      // ghissues90: an argument may hold an `await`; its suspension
+      // An argument may hold an `await`; its suspension
       // propagates instead of failing the record cast.
       final argumentsResult = _evaluateArgumentsAsync(node.argumentList);
       if (argumentsResult is AsyncSuspensionRequest) {
@@ -16257,7 +16220,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
       final (positionalArgs, namedArgs) =
           argumentsResult as (List<Object?>, Map<String, Object?>);
 
-      // RC-2: Evaluate type arguments for BridgedClass constructors
+      // Evaluate type arguments for BridgedClass constructors
       List<RuntimeType>? evaluatedTypeArguments = _staticTypeArgumentsOf(
         node,
       );
@@ -16272,7 +16235,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
       final constructorLookupName =
           namedConstructorPart ?? ''; // Use '' if null
 
-      // RC-2: Check for a registered generic constructor factory first.
+      // Check for a registered generic constructor factory first.
       // Fires for both generic calls (GlobalKey<NavigatorState>()) and
       // non-generic constructor overrides (StrutStyle()).
       // Returns null to fall through to regular bridge constructor.
@@ -16387,7 +16350,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
         // 2. Calling the actual native constructor.
         // 3. Returning the created native object.
         // Wrap with withActiveVisitor so that D4 helper methods (getRequiredNamedArg
-        // etc.) can access the visitor for interface proxy creation (RC-1).
+        // etc.) can access the visitor for interface proxy creation.
         final nativeObject = D4.withActiveVisitor(
           this,
           () => constructorAdapter(this, positionalArgs, namedArgs),
@@ -16411,7 +16374,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
           return nativeObject;
         }
 
-        // SCD98: the BARE NATIVE, not a wrapper — the same convergence as the
+        // The BARE NATIVE, not a wrapper — the same convergence as the
         // other bridged-constructor sites.
         final Object bridgedInstance = nativeObject;
         if (Logger.isDebug) {
@@ -16422,7 +16385,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
         return bridgedInstance;
       } on RuntimeD4rtException catch (e) {
         // If the adapter itself raises a RuntimeError (e.g. conversion failure)
-        // SCD34: carry the preserved trace across the re-wrap.
+        // Carry the preserved trace across the re-wrap.
         throw RuntimeD4rtException(
           "Error during bridged constructor '$constructorLookupName' for class '$constructorName': ${e.message}",
           originalStackTrace: e.originalStackTrace,
@@ -16434,7 +16397,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
           "[InstanceCreation] Native exception during bridged constructor '$constructorName.$constructorLookupName': $e\n$s",
         );
         // Encapsulate the native error in a RuntimeError for propagation
-        // SCB28: an unguarded adapter indexed past the end of the
+        // An unguarded adapter indexed past the end of the
         // argument list -- report the arity, not the RangeError.
         final arityError = D4.describeArityError(
           e,
@@ -16442,14 +16405,13 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
           '$constructorName.$constructorLookupName',
         );
         if (arityError != null) {
-          // SCD34: the arity description deliberately replaces the native
-          // error as the *value* (SCB28), but the trace still belongs to the
+          // The arity description deliberately replaces the native
+          // error as the *value*, but the trace still belongs to the
           // adapter that indexed past the end -- which is the only frame that
           // says where.
-          // SCE109: type preserved, as at the eight sites above. SCD34's
-          // point about the stack trace is unaffected — a `RangeError`
-          // carries none, so the adapter frame is lost either way and
-          // the note below is now the only pointer to it.
+          // Type preserved, as at the eight sites above. A `RangeError`
+          // carries no stack trace, so the adapter frame is lost either
+          // way and the note below is the only pointer to it.
           throw RangeError(arityError);
         }
         throw RuntimeD4rtException(
@@ -16469,7 +16431,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
   /// The arguments of a call where no `await` can stand: an enum constant's
   /// constructor call and a `super(...)` initializer. Every call site that
   /// may hold an `await` uses [_evaluateArgumentsAsync] and propagates its
-  /// suspension (ghissues90).
+  /// suspension.
   (List<Object?>, Map<String, Object?>) _evaluateArguments(
     SArgumentList? argumentList,
   ) =>
@@ -16477,7 +16439,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
           as (List<Object?>, Map<String, Object?>);
 
   Object? _bridgeInterpreterValueToNative(Object? interpreterValue) {
-    // Step 4 of the d4rt consolidation plan: delegate the leaf-level
+    // Delegate the leaf-level
     // BridgedInstance/BridgedEnumValue/null/passthrough logic to the shared
     // [D4.unwrapAs] helper. With T == Object? the helper returns:
     //   * BridgedInstance.nativeObject
@@ -16485,21 +16447,21 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
     //   * null when input is null
     //   * value as-is otherwise (the `value is T` branch matches Object? for
     //     every non-null value, including InterpretedInstance / Callable)
-    // — exactly the original three-branch contract.
+    // — the three-branch contract.
     //
-    // SCF40: a bare CLASS NAME is normalised too, to its native `Type`. It
-    // evaluates to its `BridgedClass`, and SCD198 already stores the native
-    // `Type` when a set or map LITERAL holds one (`_unwrapHashKey`). A key
-    // that reached a native collection through a METHOD (`add`, `[]=`,
-    // `putIfAbsent`) arrived here instead and was stored as the
-    // `BridgedClass`, so a lookup by `x.runtimeType` asked `Type ==
-    // BridgedClass` — which `Type.==` refuses — and an identity collection
-    // compared identities natively. Every call's arguments cross this one
-    // boundary, so no collection has to be listed. ENG-002's `D4.coerce*`
-    // conversion for Type-typed parameters is the same rule, which bridges
-    // now receive already applied.
+    // A bare CLASS NAME is normalised too, to its native `Type`. It
+    // evaluates to its `BridgedClass`, and a set or map LITERAL holding one
+    // stores the native `Type` (`_unwrapHashKey`). A key that reaches a
+    // native collection through a METHOD (`add`, `[]=`, `putIfAbsent`)
+    // arrives here instead; stored as the `BridgedClass`, a lookup by
+    // `x.runtimeType` would ask `Type == BridgedClass` — which `Type.==`
+    // refuses — and an identity collection would compare identities
+    // natively. Every call's arguments cross this one boundary, so no
+    // collection has to be listed. The `D4.coerce*` conversion for
+    // Type-typed parameters is the same rule, which bridges receive already
+    // applied.
     if (interpreterValue is BridgedClass) return interpreterValue.nativeType;
-    // ghissues77: a script `ListBase` / `MapBase` / `IterableBase` ...
+    // A script `ListBase` / `MapBase` / `IterableBase` ...
     // subclass crosses as its receiver proxy - native code takes it as the
     // List, Map, Set or Iterable it is (`List.of(x)`, `jsonEncode(x)`).
     if (interpreterValue is InterpretedInstance &&
@@ -16527,7 +16489,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
     if (nativeValue is BridgedInstance) {
       return nativeValue;
     }
-    // ghissues77: a script collection's proxy is the script instance again.
+    // A script collection's proxy is the script instance again.
     if (nativeValue is D4ScriptCollectionProxy) {
       return nativeValue.scriptInstance;
     }
@@ -16540,7 +16502,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
             MapEntry(wrapNativeReturnValue(key), wrapNativeReturnValue(value)),
       );
     }
-    // RCC7: Re-wrap native enum values as their bridged counterparts before
+    // Re-wrap native enum values as their bridged counterparts before
     // falling back to [toBridgedInstance] (which would mint a generic
     // BridgedInstance for the enum). This makes native->script enum returns
     // wrap consistently regardless of indirection depth — an enum stored in
@@ -16632,12 +16594,12 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
   ) {
     // 1. Evaluate the function expression itself.
     // This should result in a Callable (like InterpretedFunction or NativeFunction).
-    // SCE176: an interpreted instance declaring `call` resolves to that method.
+    // An interpreted instance declaring `call` resolves to that method.
     final evaluated = node.function!.accept<Object?>(this);
     final calleeValue = interpretedCallMethod(evaluated) ?? evaluated;
 
     // 2. Evaluate arguments (shared logic).
-    // ghissues90: an argument may hold an `await`; its suspension
+    // An argument may hold an `await`; its suspension
     // propagates instead of failing the record cast.
     final argumentsResult = _evaluateArgumentsAsync(node.argumentList);
     if (argumentsResult is AsyncSuspensionRequest) {
@@ -16672,7 +16634,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
       }
     }
 
-    // DFUB9: invoke a `call` method declared on an extension type instance,
+    // Invoke a `call` method declared on an extension type instance,
     // e.g. `(calc)(5)` where calc's extension type declares `int call(int x)`.
     if (calleeValue is InterpretedExtensionTypeInstance) {
       final callMethod = calleeValue.extensionType.methods['call'];
@@ -16692,8 +16654,8 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
       }
     }
 
-    // INTER-001 FIX: Check if it's a BridgedInstance with a call() method.
-    // A native Function is called natively below (SCF38, GEN-110), not
+    // Check if it's a BridgedInstance with a call() method.
+    // A native Function is called natively below, not
     // through the `Function` bridge's `call`, which serves Callables only.
     final bridgedResult = calleeValue is Function
         ? (null, false)
@@ -16864,14 +16826,14 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
     // The underlying function expression (an identifier, a property access, a
     // constructor reference) evaluates to the callable itself.
     final referenced = node.function.accept<Object?>(this);
-    // ghissues48 (GitHub #15): `typeOf<List<int?>>` keeps its type arguments
+    // GitHub #15: `typeOf<List<int?>>` keeps its type arguments
     // for the later call; they were dropped, so the call saw `T` unbound (an
     // interpreted function) or no type arguments (a bridged one).
     final typeArgumentNodes = node.typeArguments?.arguments;
     if (typeArgumentNodes == null ||
         typeArgumentNodes.isEmpty ||
         referenced is! Callable) {
-      // ghissues80 (GitHub #24): a class with type arguments as an
+      // GitHub #24: a class with type arguments as an
       // expression (`List<String>`, `Box<int>`) is the applied type, equal
       // to the same type argument (`T == List<String>`).
       if (referenced is BridgedClass &&
@@ -16906,7 +16868,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
   Object? visitSwitchStatement(SSwitchStatement node) {
     final labels = _labelsOf(node);
     final switchValue = node.expression!.accept<Object?>(this);
-    // ghissues62: an awaited operand suspends; hand the suspension up so
+    // An awaited operand suspends; hand the suspension up so
     // the state machine resumes this node instead of using the request
     // as a value.
     if (switchValue is AsyncSuspensionRequest) return switchValue;
@@ -17016,7 +16978,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
                         final guardResult = gpWhenClause.expression
                             .accept<Object?>(this);
                         if (guardResult is AsyncSuspensionRequest) {
-                          return guardResult; // ghissues62
+                          return guardResult;
                         }
                         if (guardResult != true) {
                           environment = prevEnv;
@@ -17192,13 +17154,13 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
     // Resuming a statement re-evaluates it from the top, so this await site may
     // already have been resolved on an earlier pass. Replay ITS OWN value.
     //
-    // SCC40: this used to read `lastAwaitResult` whenever the frame was in
+    // This used to read `lastAwaitResult` whenever the frame was in
     // invocation-resumption mode, which is a single slot shared by every await
     // in the statement — so `(await a) + (await b)` produced `'AA'`. Falling
     // through when the site is absent from the map is the other half of the
     // fix: an await that has not been reached yet must still suspend, rather
     // than silently adopting a neighbour's value.
-    // SCF43: every collection-`for` body in flight records the await sites
+    // Every collection-`for` body in flight records the await sites
     // it reaches, so a completed iteration can drop them from the node cache
     // and the next iteration suspends afresh.
     for (final scope in _collectionForAwaitScopes) {
@@ -17253,10 +17215,10 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
         awaitNode: node,
       );
     } else {
-      // SCE223: Dart allows `await` on any value — `await 5` is 5 and
+      // Dart allows `await` on any value — `await 5` is 5 and
       // `await null` is null — and still yields to the event loop. So a
-      // non-Future is wrapped and suspended on like any other; it used to be
-      // refused as an error.
+      // non-Future is wrapped and suspended on like any other, not refused as
+      // an error.
       return AsyncSuspensionRequest(
         Future<Object?>.value(futureValue),
         currentAsyncState!,
@@ -17277,7 +17239,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
   /// that type. A null [typeNode] is an untyped `var x` / `_`, which is
   /// irrefutable and must keep matching anything.
   ///
-  /// SCC18: the two branches that call this — `SDeclaredVariablePattern` and
+  /// The two branches that call this — `SDeclaredVariablePattern` and
   /// `SWildcardPattern` — used to read only the pattern's *name*, so
   /// `case int _` accepted a String and the first arm of every switch won
   /// regardless of the scrutinee. Neither branch had any path that could
@@ -17656,7 +17618,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
       }
       // Success: function completes normally
     } else if (pattern is SObjectPattern) {
-      // Handles: ClassName(field1: pattern1, field2: pattern2)
+      // Handles: ClassName(a: patternA, b: patternB)
       final objTypeName = pattern.type.name!.name;
       if (Logger.isDebug) {
         Logger.debug(
@@ -17668,14 +17630,12 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
       // annotation, not by name)
       final expectedTypeName = objTypeName;
 
-      // SCC18: this used to be a fourth private type test — a name-equality
-      // walk for interpreted instances, a hardcoded ladder for seven builtins,
-      // an `actualTypeName.endsWith(expectedTypeName)` heuristic, and finally
-      // "the name resolves to *a* RuntimeType, so call it a match". That last
-      // fallback is why `case int()` matched the String 's': `int` resolves, so
-      // it said yes without ever looking at the value. Asking the `is`
-      // predicate answers all four shapes at once and keeps object patterns
-      // consistent with `x is T`.
+      // No private type test here: a name-equality walk, a ladder of
+      // builtins or a name-suffix heuristic would each answer differently,
+      // and a fallback of "the name resolves to *a* RuntimeType, so call it a
+      // match" would make `case int()` match the String 's' without ever
+      // looking at the value. Asking the `is` predicate answers every shape
+      // at once and keeps object patterns consistent with `x is T`.
       if (!_valueHasType(pattern.type, value)) {
         final actualTypeName = value is InterpretedInstance
             ? value.klass.name
@@ -17719,7 +17679,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
         } else if (value is Map && value.containsKey(fieldNameStr)) {
           fieldValue = value[fieldNameStr];
         } else if (toBridgedInstance(value).$2) {
-          // SCC18: `int(isEven: true)` and `String(length: 3)` are ordinary
+          // `int(isEven: true)` and `String(length: 3)` are ordinary
           // Dart, but a native operand reached neither branch above and the
           // pattern failed with "field access is not supported". Reading the
           // member through the value's bridge — getter adapter first, then the
@@ -17805,7 +17765,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
         );
       }
     } else if (pattern is SLogicalOrPattern) {
-      // Lim-8, Bug-13, Bug-68 FIX: Handle Logical OR patterns (pattern1 || pattern2)
+      // Handle Logical OR patterns (patternA || patternB)
       // Try matching the left operand first, if that fails, try the right operand
       if (Logger.isDebug) {
         Logger.debug(
@@ -17836,7 +17796,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
         // If right also throws, the exception propagates up
       }
     } else if (pattern is SLogicalAndPattern) {
-      // G-DOV-3/4 FIX: Handle Logical AND patterns (pattern1 && pattern2)
+      // Handle Logical AND patterns (patternA && patternB)
       // Both operands must match for the pattern to match
       if (Logger.isDebug) {
         Logger.debug(
@@ -17856,7 +17816,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
         );
       }
     } else if (pattern is SCastPattern) {
-      // SCE104: `case var x as T` is a CAST, and a failing cast throws. This
+      // `case var x as T` is a CAST, and a failing cast throws. This
       // branch used to raise `PatternMatchD4rtException`, which every
       // arm-selection site catches and reads as "this arm did not match" — so
       // the failure was converted into arm selection and a program that should
@@ -17886,7 +17846,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
         Logger.debug("[_matchAndBind] CastPattern: matched successfully");
       }
     } else if (pattern is SParenthesizedPattern) {
-      // SCD64: `(p)` is pure grouping. It matches exactly what `p` matches and
+      // `(p)` is pure grouping. It matches exactly what `p` matches and
       // binds exactly what `p` binds, so recursing IS the implementation — no
       // type test, no binding, no unwrapping of the value. A non-match inside
       // propagates out as the same `PatternMatchD4rtException` every caller
@@ -17894,7 +17854,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
       // logic of their own.
       _matchAndBind(pattern.pattern, value, environment);
     } else if (pattern is SNullCheckPattern) {
-      // SCD64: `p?` — a null does NOT match, and a non-null is then matched
+      // `p?` — a null does NOT match, and a non-null is then matched
       // against the inner pattern.
       //
       // Measured against the SDK rather than assumed, because this is the half
@@ -17910,7 +17870,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
       }
       _matchAndBind(pattern.pattern, value, environment);
     } else if (pattern is SNullAssertPattern) {
-      // SCD64: `p!` — a null THROWS rather than failing to match, so it can
+      // `p!` — a null THROWS rather than failing to match, so it can
       // never select a later arm. Signalling a non-match here instead would
       // turn a program that is supposed to stop into one that quietly takes
       // `default`.
@@ -17939,7 +17899,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
       if (field is SRecordLiteralNamedField) {
         final name = field.name.name;
         final value = field.fieldExpression.accept<Object?>(this);
-        if (value is AsyncSuspensionRequest) return value; // ghissues62
+        if (value is AsyncSuspensionRequest) return value;
         if (named.containsKey(name)) {
           throw RuntimeD4rtException(
             "Record literal field '$name' specified more than once.",
@@ -17955,7 +17915,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
           );
         }
         final value = field.accept<Object?>(this);
-        if (value is AsyncSuspensionRequest) return value; // ghissues62
+        if (value is AsyncSuspensionRequest) return value;
         positional.add(value);
       }
     }
@@ -17969,7 +17929,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
   Object? visitPatternAssignment(SPatternAssignment node) {
     // 1. Evaluate the right-hand side expression
     final rhsValue = node.expression.accept<Object?>(this);
-    // ghissues62: an awaited operand suspends; hand the suspension up so
+    // An awaited operand suspends; hand the suspension up so
     // the state machine resumes this node instead of using the request
     // as a value.
     if (rhsValue is AsyncSuspensionRequest) return rhsValue;
@@ -17981,7 +17941,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
       // Convert pattern match failures into standard RuntimeErrors for assignment expressions
       throw RuntimeD4rtException("Pattern assignment failed: ${e.message}");
     } on TypeError {
-      // SCD64 — see the matching note on the declaration site.
+      // See the matching note on the declaration site.
       rethrow;
     } catch (e) {
       // Catch other potential errors during binding
@@ -17995,7 +17955,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
   @override
   Object? visitSwitchExpression(SSwitchExpression node) {
     final switchValue = node.expression.accept<Object?>(this);
-    // ghissues62: an awaited operand suspends; hand the suspension up so
+    // An awaited operand suspends; hand the suspension up so
     // the state machine resumes this node instead of using the request
     // as a value.
     if (switchValue is AsyncSuspensionRequest) return switchValue;
@@ -18105,7 +18065,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
     bool isOnNullableType = false; // G-DOV-10/11: Track nullable on-type
     if (onTypeNode is SNamedType) {
       onTypeName = onTypeNode.name!.name;
-      // Check for 'T?' syntax. objext1: `dynamic` holds null too.
+      // Check for 'T?' syntax; `dynamic` holds null too.
       isOnNullableType = onTypeNode.isNullable || onTypeName == 'dynamic';
     } else {
       Logger.warn(
@@ -18124,7 +18084,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
 
         // Handle Resolution of Native/Bridged Types
         if (typeValue is NativeFunction && typeValue.name == 'dynamic') {
-          // objext1: `on dynamic` is on the core Object (and nullable), so it
+          // `on dynamic` is on the core Object (and nullable), so it
           // applies to every value; the `dynamic` marker function is a
           // RuntimeType no value is a subtype of.
           onRuntimeType = _getBridgedClassForNativeType('dynamic') ?? typeValue;
@@ -18161,7 +18121,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
           );
         }
       } on RuntimeD4rtException catch (e) {
-        // SCC31: the type named in `on T` resolved to nothing at all, which is a
+        // The type named in `on T` resolved to nothing at all, which is a
         // question here rather than an answer — a core type may still be reachable
         // as a bridge. Asked by type and by exact name: the old
         // `e.message.contains(...)` made a formatted diagnostic load-bearing, and
@@ -18170,7 +18130,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
         if (e is UndefinedNameD4rtException && e.name == onTypeName) {
           // Special handling for core types that might not be explicitly defined if stdlib wasn't fully loaded?
           // Or maybe they are always NativeFunctions?
-          // ghissues77: `dart:core`'s function typedef `Comparator` (package
+          // `dart:core`'s function typedef `Comparator` (package
           // collection's `extension ComparatorExtension<T> on Comparator<T>`)
           // names a function type; the extension applies to functions.
           BridgedClass? coreBridgedType = _getBridgedClassForNativeType(
@@ -18192,10 +18152,10 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
         } else {
           // Propagate other RuntimeErrors (like the non-type error from above)
           //
-          // SCE70: the sibling throw above is NOT given the payload, and the
+          // The sibling throw above is NOT given the payload, and the
           // difference is the branch condition rather than an oversight. That one
           // fires when `e is UndefinedNameD4rtException` — a name that resolved to
-          // nothing, which scc31 keeps deliberately uncatchable and which carries
+          // nothing, which is deliberately uncatchable and which carries
           // no preserved native exception. There is nothing there to forward.
           throw RuntimeD4rtException(
             "Could not resolve 'on' type '$onTypeName' for extension '${extensionName ?? '<unnamed>'}': ${e.message}",
@@ -18222,7 +18182,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
 
     // 2. Process members (methods, getters, setters, operators) - both instance and static
     final members = <String, Callable>{};
-    // ghissues56: setters apart, so a getter and a setter of one name are
+    // Setters apart, so a getter and a setter of one name are
     // both kept.
     final setters = <String, Callable>{};
     final staticMethods = <String, Callable>{};
@@ -18424,7 +18384,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
     final methods = <String, InterpretedFunction>{};
     final setters = <String, InterpretedFunction>{};
 
-    // G-DOV3-1 FIX: Create the extension type first so we can pass it as owner
+    // Create the extension type first so we can pass it as owner
     // to the methods/getters (needed for bind() to work)
     final extensionType = InterpretedExtensionType(
       typeName,
@@ -18436,7 +18396,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
       setters, // Will be populated below
     );
 
-    // SCE116: as for classes and enums — the instance's `toString()` needs a
+    // As for classes and enums — the instance's `toString()` needs a
     // visitor to reach a script's override, and cannot be handed one.
     extensionType.declaringVisitor = this;
 
@@ -18456,7 +18416,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
         }
 
         // Create the interpreted function using the method constructor
-        // G-DOV3-1 FIX: Pass extension type as owner so bind() works
+        // Pass extension type as owner so bind() works
         final interpretedMethod = InterpretedFunction.method(
           member,
           environment,
@@ -18471,7 +18431,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
             );
           }
         } else if (isSetter) {
-          // DFUB4: setters were previously dropped. Store them so
+          // Setters were previously dropped. Store them so
           // InterpretedExtensionTypeInstance.set() can dispatch.
           setters[methodName] = interpretedMethod;
           if (Logger.isDebug) {
@@ -18597,7 +18557,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
       Logger.error(
         "Native exception during super constructor call to '${bridgedSuper.name}.$constructorName': $e\n$s",
       );
-      // SCB28: an unguarded adapter indexed past the end of the
+      // An unguarded adapter indexed past the end of the
       // argument list -- report the arity, not the RangeError.
       final arityError = D4.describeArityError(
         e,
@@ -18605,10 +18565,9 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
         '${bridgedSuper.name}.$constructorName',
       );
       if (arityError != null) {
-        // SCE109: a RangeError stays a RangeError. Replacing the VALUE is
-        // SCB28's point; replacing the TYPE was not, and it made
-        // `on RangeError` stop catching a script's own out-of-range
-        // read — an error that was not an `Error` at all.
+        // A RangeError stays a RangeError. The VALUE is replaced,
+        // the TYPE is not, so `on RangeError` still catches a
+        // script's own out-of-range read.
         throw RangeError(arityError);
       }
       throw RuntimeD4rtException(
@@ -18649,7 +18608,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
     final importUri = Uri.parse(importUriString);
 
     if (importUri.hasScheme) {
-      // DFUB2 — any already-absolute URI (dart:, package:, file:, …) is
+      // Any already-absolute URI (dart:, package:, file:, …) is
       // self-resolving and needs no base. Resolving an absolute URI against a
       // base returns the absolute URI unchanged, so this only widens the set of
       // imports that succeed WITHOUT a base (notably absolute `file:` imports),
@@ -18717,7 +18676,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
       );
     }
 
-    // DFUB13 — this is the TOP-LEVEL directive: the script the user ran, which
+    // This is the TOP-LEVEL directive: the script the user ran, which
     // has no enclosing module to supply owner context, so it is attached here.
     // The owner MUST be read before the call: loadModule advances
     // `currentLibrary` to the module it is loading, so reading it in the catch
@@ -18771,7 +18730,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
         show: showNames,
         hide: hideNames,
       );
-      // SCD4 (scd4_aicv): a name ambiguous further up the chain is judged
+      // A name ambiguous further up the chain is judged
       // against what this script imports.
       environment.recordUnprefixedImport(
         resolvedUri.toString(),
@@ -18883,7 +18842,7 @@ class InterpreterVisitor extends GeneralizingSAstVisitor<Object?> {
   }
 } // End of InterpreterVisitor class
 
-/// G-DOV2-2 FIX: A callable tear-off for named/factory constructors.
+/// A callable tear-off for named/factory constructors.
 ///
 /// When a named constructor is accessed as a tear-off (e.g., `Settings.fromMap`
 /// passed to `map()`), this class wraps the constructor to make it callable
@@ -19022,7 +18981,7 @@ class _BridgedConstructorTearOff implements Callable {
 }
 
 /// One evaluation of a collection-literal `for` element in an async body, and
-/// what makes an `await` in its BODY replayable (SCF43).
+/// what makes an `await` in its BODY replayable.
 ///
 /// The interpreter drives `await` by replay: a suspension re-evaluates the
 /// whole literal once the future completes. Two things go wrong for a loop

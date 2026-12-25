@@ -79,11 +79,11 @@ class UriCore {
     // hard failure on an otherwise complete class.
     staticGetters: {'base': (visitor) => Uri.base},
     staticMethods: {
-      // SCE110: `start` and `end` are optional POSITIONAL parameters of
+      // `start` and `end` are optional POSITIONAL parameters of
       // `Uri.parse(String uri, [int start = 0, int? end])`, not named ones.
-      // Read as named they were unreachable — the only spelling that would
-      // have filled them is one Dart refuses to compile — so the legal call
-      // silently used the defaults. Same shape as SCD68's `FormatException`.
+      // Read as named they would be unreachable — the only spelling that would
+      // fill them is one Dart refuses to compile — so the legal call would
+      // silently use the defaults.
       'parse': (visitor, positionalArgs, namedArgs, _) {
         D4.checkArity(positionalArgs, 'Uri.parse', atMost: 3);
         final start = positionalArgs.length > 1 ? positionalArgs[1] as int : 0;
@@ -92,7 +92,7 @@ class UriCore {
             : null;
         return Uri.parse(positionalArgs[0] as String, start, end);
       },
-      // SCE110: positional, as on `parse` above.
+      // Positional, as on `parse` above.
       'tryParse': (visitor, positionalArgs, namedArgs, _) {
         D4.checkArity(positionalArgs, 'Uri.tryParse', atMost: 3);
         final start = positionalArgs.length > 1 ? positionalArgs[1] as int : 0;
@@ -103,7 +103,7 @@ class UriCore {
       },
       'parseIPv4Address': (visitor, positionalArgs, namedArgs, _) {
         D4.checkArity(positionalArgs, 'Uri.parseIPv4Address', atMost: 3);
-        // SCF36: `start` / `end` were accepted and ignored; forwarded as
+        // `start` / `end` were accepted and ignored; forwarded as
         // `parseIPv6Address` below forwards them.
         final start = positionalArgs.length > 1 ? positionalArgs[1] as int : 0;
         final end = positionalArgs.length > 2
@@ -111,7 +111,7 @@ class UriCore {
             : null;
         return Uri.parseIPv4Address(positionalArgs[0] as String, start, end);
       },
-      // SCE110: positional, as on `parse` above.
+      // Positional, as on `parse` above.
       'parseIPv6Address': (visitor, positionalArgs, namedArgs, _) {
         D4.checkArity(positionalArgs, 'Uri.parseIPv6Address', atMost: 3);
         final start = positionalArgs.length > 1 ? positionalArgs[1] as int : 0;
@@ -162,13 +162,12 @@ class UriCore {
       },
     },
     methods: {
-      // SCD77: `isScheme` is `bool isScheme(String)` in the SDK and was
-      // registered as a getter returning the tear-off. Scripts were unaffected —
-      // the interpreter's property-access-then-call path made
-      // `uri.isScheme('https')` work, and still does, because a bridged METHOD
-      // also tears off. What it cost was the SCC24 sweep: a getter whose value
-      // is a function resolves to no bridge, so the entry had to be exempted,
-      // and an exemption is a member the sweep cannot check.
+      // `isScheme` is `bool isScheme(String)` in the SDK and is registered as a
+      // METHOD, which also tears off, so `uri.isScheme('https')` works either
+      // way. As a getter returning the tear-off it would defeat the native-name
+      // sweep: a getter whose value is a function resolves to no bridge, so the
+      // entry would need an exemption, and an exemption is a member the sweep
+      // cannot check.
       'isScheme': (visitor, target, positionalArgs, namedArgs, _) {
         D4.checkArity(positionalArgs, 'Uri.isScheme', atMost: 1);
         return (target as Uri).isScheme(positionalArgs[0] as String);

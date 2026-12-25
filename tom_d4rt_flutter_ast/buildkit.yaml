@@ -276,3 +276,15 @@ d4rtgen:
     - name: vector_math_64
       barrelImport: package:vector_math/vector_math_64.dart
       outputPath: lib/src/bridges/vector_math_bridges.b.dart
+
+checks:
+  settings:
+    # doc/interpreter_issues.md is the cluster log: the issue tracker of the
+    # bridge corpus and its dated "Verification runs". Its case ids and run
+    # history are its content, and documentation_guidelines.md § 3 keeps
+    # history in log files; the interpreter_issues_doc_test suite reads its
+    # structure.
+    docs.as-is:
+      exclude: [doc/interpreter_issues.md]
+    docs.no-ai-citations:
+      exclude: [doc/interpreter_issues.md]

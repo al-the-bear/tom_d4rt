@@ -53,8 +53,8 @@ class AstModuleLoader implements ModuleContext {
   final Map<String, SCompilationUnit> modules;
 
   /// The bundle's source text by module URI, when it was built with it
-  /// (`AstBundle.sources`). Read only by diagnostics that quote source
-  /// (SCE236); execution never needs it.
+  /// (`AstBundle.sources`). Read only by diagnostics that quote source;
+  /// execution never needs it.
   final Map<String, String>? sources;
 
   @override
@@ -63,9 +63,9 @@ class AstModuleLoader implements ModuleContext {
   /// The scope the entry module's own declarations live in, enclosing
   /// [globalEnvironment]: the entry sees everything registered there (the
   /// stdlib, bridges, what its imports bring in), while a loaded module, whose
-  /// environment encloses [globalEnvironment] too, does not see the entry
-  /// (ghissues14: a library that named something it neither declares nor
-  /// imports found a same-named declaration of the entry).
+  /// environment encloses [globalEnvironment] too, does not see the entry (a
+  /// library that names something it neither declares nor imports must not
+  /// find a same-named declaration of the entry).
   late final Environment scriptEnvironment = Environment(
     enclosing: globalEnvironment,
   );
@@ -89,7 +89,7 @@ class AstModuleLoader implements ModuleContext {
   /// Cache of already-loaded modules to avoid reprocessing.
   final Map<Uri, LoadedModule> _moduleCache = {};
 
-  /// DFUB10 — modules currently being loaded, keyed like [_moduleCache]. A URI
+  /// Modules currently being loaded, keyed like [_moduleCache]. A URI
   /// is present here only between the start of its directive processing and its
   /// completion.
   final Map<Uri, _InFlightModule> _inFlightModules = {};
@@ -113,7 +113,7 @@ class AstModuleLoader implements ModuleContext {
   /// subsequent execute rebuilds the loader and re-populates the cache.
   void releaseLoadedModules() {
     _moduleCache.clear();
-    // DFUB10 — nothing may be mid-load at this point; clearing guards against a
+    // Nothing may be mid-load at this point; clearing guards against a
     // previously abandoned partial being handed out on the next execute.
     _inFlightModules.clear();
   }
@@ -169,7 +169,7 @@ class AstModuleLoader implements ModuleContext {
   /// Refuses a dangerous `dart:` import unless the embedder granted the
   /// matching capability.
   ///
-  /// SCE166 — THE MIRROR OF `ModuleLoader._checkModulePermissions`, which this
+  /// THE MIRROR OF `ModuleLoader._checkModulePermissions`, which this
   /// tree did not have. Both permission classes were DECLARED here and
   /// consulted nowhere, so a bundle could import `dart:isolate`, build
   /// `ReceivePort`s and call `Isolate.spawn` with nothing granted — and
@@ -189,13 +189,13 @@ class AstModuleLoader implements ModuleContext {
     final uriString = uri.toString();
 
     if (uriString == 'dart:io') {
-      // SCE206: EITHER capability admits the import. `dart:io` holds the
-      // filesystem AND every network class, and the gate used to ask only
-      // "is ANY filesystem access granted?" — so a script granted
-      // `NetworkPermission` and nothing else could not import the library its
-      // grant is for. SCD170 put a `NetworkPermission` check on every
-      // socket-acquiring call and a `FilesystemPermission` check already sits
-      // on every file operation, so the import is not where either capability
+      // EITHER capability admits the import. `dart:io` holds the
+      // filesystem AND every network class, and a gate asking only "is ANY
+      // filesystem access granted?" would keep a script granted
+      // `NetworkPermission` and nothing else from importing the library its
+      // grant is for. A `NetworkPermission` check sits on every
+      // socket-acquiring call and a `FilesystemPermission` check sits on
+      // every file operation, so the import is not where either capability
       // is enforced: a network-only script names `File` and still cannot touch
       // one. Both questions are scope-free — no path, no host, no operation —
       // because the import has none to ask about.
@@ -204,7 +204,7 @@ class AstModuleLoader implements ModuleContext {
         'pathAgnostic': true,
       });
       final hasNetwork = checkPermission({'type': 'network'});
-      // DFIN3: process execution lives in dart:io too, so a script granted
+      // Process execution lives in dart:io too, so a script granted
       // only ProcessRunPermission can import the library its grant is for.
       final hasProcess = checkPermission({
         'type': 'process',
@@ -231,7 +231,7 @@ class AstModuleLoader implements ModuleContext {
 
   /// Loads (or returns the cached) module for [uri].
   ///
-  /// DFUB10 — the real work lives in [_loadModule]; this wrapper only
+  /// The real work lives in [_loadModule]; this wrapper only
   /// guarantees that a *failed* load drops its in-flight registration, so an
   /// abandoned partial is never handed out on a later execute.
   ///
@@ -296,7 +296,7 @@ class AstModuleLoader implements ModuleContext {
     Set<String>? showNames,
     Set<String>? hideNames,
   }) {
-    // SCE166 — gate dangerous imports BEFORE the cache, as the reference does.
+    // Gate dangerous imports BEFORE the cache, as the reference does.
     _checkModulePermissions(uri);
 
     // 1. Check cache
@@ -305,7 +305,7 @@ class AstModuleLoader implements ModuleContext {
       return _moduleCache[uri]!;
     }
 
-    // DFUB10 — a cycle: this module is already being loaded further up the
+    // A cycle: this module is already being loaded further up the
     // stack. Hand back its partial entry instead of recursing forever.
     // Circular imports and exports are legal Dart and must load, so we support
     // the cycle rather than rejecting it. Any merge taken from an incomplete
@@ -351,14 +351,14 @@ class AstModuleLoader implements ModuleContext {
 
     // 5. Not found
     //
-    // DFUB13 — a `package:` URI gets the extra hint, because "not in bundle"
+    // A `package:` URI gets the extra hint, because "not in bundle"
     // has two quite different causes and the fix differs: the package library
     // was never compiled into the bundle, or it is meant to be supplied
     // natively by a bridge. The available-modules list stays: in a bundle
     // (unlike a filesystem loader) the complete set of candidates is known, so
     // showing it turns a typo into a one-glance fix.
     //
-    // DFIN5 (dgub20): a SourceCodeD4rtException, as tom_d4rt and tom_d4rt_exec
+    // A SourceCodeD4rtException, as tom_d4rt and tom_d4rt_exec
     // raise for the same missing module, so `on SourceCodeD4rtException`
     // catches it on every line.
     if (uri.scheme == 'package') {
@@ -387,15 +387,15 @@ class AstModuleLoader implements ModuleContext {
   /// arrive pre-registered.
   ///
   /// Exposed read-only so a guard can drive off the production list rather
-  /// than a copy of it. SCC76 needs to register every stdlib module into one
-  /// environment to check for duplicate bridge names, and a hardcoded copy of
-  /// this list in a test would decay silently — the same failure the guard
-  /// itself exists to prevent, one level up.
+  /// than a copy of it. The duplicate-name guard registers every stdlib module
+  /// into one environment to check for duplicate bridge names, and a hardcoded
+  /// copy of this list in a test would decay silently — the same failure the
+  /// guard itself exists to prevent, one level up.
   static Iterable<String> get stdlibModuleNames => _stdlibRegistrars.keys;
 
   /// Every stdlib library's bridges in one environment, built once per
-  /// process (SCF44). See [Environment.latentBridgeLookup]. One environment is
-  /// sound because SCC76 holds the stdlib modules free of duplicate names.
+  /// process. See [Environment.latentBridgeLookup]. One environment is
+  /// sound because a guard holds the stdlib modules free of duplicate names.
   static final Environment _latentStdlib = () {
     final all = Environment();
     for (final register in _stdlibRegistrars.values) {
@@ -416,7 +416,7 @@ class AstModuleLoader implements ModuleContext {
   ///
   /// Precise (the default): the exact type, else the bridge whose name or
   /// `nativeNames` equals the type's name (without type arguments, a leading
-  /// underscore or an `Impl` suffix). [structural]: SCC49's suffix rule, which
+  /// underscore or an `Impl` suffix). [structural]: the suffix rule, which
   /// the caller asks only after the imported scope's own suffix rule missed —
   /// so an imported library still wins at each tier, and widening to every
   /// library never lets a guess outrank a declared match.
@@ -642,7 +642,7 @@ class AstModuleLoader implements ModuleContext {
   /// Aliases whose target was not in their module environment yet, while a
   /// bridged module's environment is built; null outside a build.
   ///
-  /// ghfeatures2: an alias's target may come from a library the module
+  /// An alias's target may come from a library the module
   /// re-exports (`material.dart`'s `MaterialStateProperty` names
   /// `widgets.dart`'s `WidgetStateProperty`), and the aliases are registered
   /// before the re-exports are merged. Such an alias is retried after the
@@ -690,7 +690,7 @@ class AstModuleLoader implements ModuleContext {
   ///
   /// A library whose bridges are only re-exports, class aliases or function
   /// typedefs counts too: a pure export barrel (`export 'src/a.dart';`) is a
-  /// library a script imports like any other (ghfeatures3). Aliases and
+  /// library a script imports like any other. Aliases and
   /// typedefs are lists, scanned only when no keyed registry matched.
   bool _hasBridgedContent(String uriString) {
     return runner.bridgedEnumDefinitions.containsKey(uriString) ||
@@ -723,7 +723,7 @@ class AstModuleLoader implements ModuleContext {
       if (!_shouldInclude(name, showNames, hideNames)) continue;
 
       final bridgedEnum = libEnum.enumDefinition.buildBridgedEnum();
-      // SCE25: see the runner's warm-parent registration.
+      // See the runner's warm-parent registration.
       targetEnvironment.defineBridgedEnum(
         bridgedEnum,
         sourceUri: libEnum.sourceUri ?? uriString,
@@ -778,7 +778,7 @@ class AstModuleLoader implements ModuleContext {
         BridgedClass(
           nativeType: Function,
           name: typedef.name,
-          // SCD137 — carries through when the generator emitted it.
+          // Carries through when the generator emitted it.
           typedefRequiredPositional: typedef.requiredPositional,
           typedefMaxPositional: typedef.maxPositional,
         ),
@@ -793,17 +793,15 @@ class AstModuleLoader implements ModuleContext {
 
     // Register bridged extensions.
     //
-    // Bug-44 FIX: this loop used to be a no-op (the trailing comment claimed
-    // "Extensions register themselves into the environment via their
-    // methods" but they never did). Bridged extensions like
+    // Bridged extensions like
     // `extension StringCharacters on String { Characters get characters }`
-    // were registered against the runner via registerBridgedExtension, but
-    // never actually wired into the script's lookup environment, so any
-    // call like `someString.characters` failed with
+    // are registered against the runner via registerBridgedExtension and do
+    // not register themselves into the script's lookup environment, so
+    // without this loop a call like `someString.characters` fails with
     //   "Undefined property or method 'characters' on bridged instance of
     //    'String'."
     //
-    // We now resolve the on-type, build an InterpretedExtension via
+    // The loop resolves the on-type, builds an InterpretedExtension via
     // BridgedExtensionDefinition.buildInterpretedExtension, and register it
     // in the target environment (named extensions also get a value entry
     // so explicit `MyExt(value).method()` syntax can resolve them).
@@ -1161,13 +1159,13 @@ class AstModuleLoader implements ModuleContext {
 
     // Module-local environment enclosing global
     final moduleEnv = Environment(enclosing: globalEnvironment);
-    // DFUB10 — created up-front (rather than after interpretation) so the
+    // Created up-front (rather than after interpretation) so the
     // partial module published below carries the SAME Environment instance that
     // later receives this module's declarations; a cyclic importer therefore
     // holds a live reference.
     final exportedEnv = Environment(enclosing: globalEnvironment);
 
-    // DFUB10 — publish the partial module BEFORE walking any directive, so a
+    // Publish the partial module BEFORE walking any directive, so a
     // cycle back to this URI terminates.
     final inFlight = _InFlightModule(
       LoadedModule(ast: ast, exportedEnvironment: exportedEnv, uri: uri),
@@ -1193,15 +1191,15 @@ class AstModuleLoader implements ModuleContext {
     // Order matters: enums → classes/mixins → functions → extensions → variables
     _interpretDeclarations(ast, interpreter);
 
-    // Build exported environment. `exportedEnv` was created up-front (DFUB10);
+    // Build exported environment. `exportedEnv` was created up-front;
     // here it finally receives this module's own declarations, now that
     // moduleEnv holds their initialized values.
-    // DFIN6 (dgub15): ONLY this module's own declarations. moduleEnv
+    // ONLY this module's own declarations. moduleEnv
     // also holds everything the module IMPORTED, and merging all of it
     // re-exported every import: with main -> a -> b, main could call a name
     // only b declares, which Dart rejects. What a module re-exports is what
     // its `export` directives name, merged below.
-    // ghissues91 (GitHub #32): without the module's unnamed extensions - an
+    // GitHub #32: without the module's unnamed extensions - an
     // unnamed extension is visible only in its own library.
     exportedEnv.importEnvironment(
       moduleEnv,
@@ -1212,13 +1210,13 @@ class AstModuleLoader implements ModuleContext {
     // Process export directives
     _processExports(uri, ast, exportedEnv);
 
-    // Cache and return. DFUB10 — reuse the very instance the cyclic importers
+    // Cache and return. Reuse the very instance the cyclic importers
     // were handed, so every reference to this module is the same object.
     final module = inFlight.partial;
     _moduleCache[uri] = module;
     _inFlightModules.remove(uri);
 
-    // DFUB10 — this module's exports are complete now, so replay every merge
+    // This module's exports are complete now, so replay every merge
     // that was taken from it while it was still incomplete. Replays are
     // idempotent: `importEnvironment` skips names already bound to the
     // identical value.
@@ -1270,7 +1268,7 @@ class AstModuleLoader implements ModuleContext {
         '(prefix: $prefix, show: $showNames, hide: $hideNames)',
       );
 
-      // DFUB13 — name the module that ASKED for this target. Without it the
+      // Name the module that ASKED for this target. Without it the
       // error only ever names the module that could not be found, which in a
       // barrel chain is the symptom rather than the file to edit.
       final LoadedModule loaded;
@@ -1286,7 +1284,7 @@ class AstModuleLoader implements ModuleContext {
 
       if (prefix != null) {
         // `prefixSurface` snapshots, so a cyclic import needs the same
-        // deferred replay as the plain case (DFUB10).
+        // deferred replay as the plain case.
         _mergeFromModule(loaded, () {
           final filteredEnv = loaded.exportedEnvironment.prefixSurface(
             globalEnvironment,
@@ -1305,7 +1303,7 @@ class AstModuleLoader implements ModuleContext {
             hide: hideNames,
           ),
         );
-        // SCD4 (scd4_aicv): what an ambiguity is judged against. The surface
+        // What an ambiguity is judged against. The surface
         // is read when a lookup needs it, so a cyclic import that is still
         // loading is seen whole by then.
         moduleEnv.recordUnprefixedImport(
@@ -1349,7 +1347,7 @@ class AstModuleLoader implements ModuleContext {
 
       Logger.debug('[AstModuleLoader] Export: $exportUriString → $resolvedUri');
 
-      // DFUB13 — see the import branch. Barrels are where owner context matters
+      // See the import branch. Barrels are where owner context matters
       // most: the failing barrel is rarely the file the user was editing.
       final LoadedModule loaded;
       try {
@@ -1373,7 +1371,7 @@ class AstModuleLoader implements ModuleContext {
     }
   }
 
-  /// DFUB10 — the in-flight entry that owns [module], or null when the module
+  /// The in-flight entry that owns [module], or null when the module
   /// is fully loaded.
   ///
   /// The scan is over the current import-nesting depth (one entry per module on
@@ -1385,7 +1383,7 @@ class AstModuleLoader implements ModuleContext {
     return null;
   }
 
-  /// DFUB10 — runs [merge] now and schedules a replay when [source] is only
+  /// Runs [merge] now and schedules a replay when [source] is only
   /// partially loaded.
   ///
   /// `Environment.importEnvironment` copies bindings at call time; a merge that
@@ -1431,13 +1429,11 @@ class AstModuleLoader implements ModuleContext {
       }
     }
 
-    // SCE130. This loader had NO type-alias phase at all — SCD100 added one to
-    // `D4rtRunner` and to the reference tree's `module_loader.dart`, and this
-    // third entry point was missed, so a `typedef` declared in a non-entry
-    // MODULE was never registered on the analyzer-free line. The reference's
-    // own comment names the trap: separate entry points into the same
-    // ordering, and a fix landing in one of them passes the probe it was
-    // written against while another path still fails.
+    // The type-alias phase, as in `D4rtRunner` and the reference tree's
+    // `module_loader.dart`: without it a `typedef` declared in a non-entry
+    // MODULE is never registered on the analyzer-free line. Separate entry
+    // points into the same ordering are a trap: a fix landing in one of them
+    // passes the probe it was written against while another path still fails.
     //
     // Twice, for the reason the other two run it twice: a class's
     // type-parameter bounds, and those of its methods, are resolved when the
@@ -1488,7 +1484,7 @@ class AstModuleLoader implements ModuleContext {
   }
 }
 
-/// DFUB10 — a module whose load is still in flight.
+/// A module whose load is still in flight.
 ///
 /// Registered before a module's import/export directives are walked, so that a
 /// cyclic re-entry gets this partial entry back instead of recursing forever.
@@ -1510,7 +1506,7 @@ class _InFlightModule {
   _InFlightModule(this.partial);
 }
 
-/// The names a module offers another library (DFIN6): what its exported
+/// The names a module offers another library: what its exported
 /// environment carries before its `export` directives are applied - its own
 /// top-level names, without the library-private ones.
 ///
@@ -1523,7 +1519,7 @@ Set<String> _exportableNames(SCompilationUnit unit) => {
     if (!name.startsWith('_')) name,
 };
 
-/// The names a module declares at its top level (DFIN6). Imported names are
+/// The names a module declares at its top level. Imported names are
 /// not among them.
 Set<String> _ownTopLevelNames(SCompilationUnit unit) {
   final names = <String>{};

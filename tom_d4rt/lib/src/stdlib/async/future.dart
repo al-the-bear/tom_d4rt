@@ -326,12 +326,12 @@ class FutureStdlib {
     environment.define('scheduleMicrotask', _scheduleMicrotask);
   }
 
-  /// `dart:async`'s `scheduleMicrotask` (SCF35).
+  /// `dart:async`'s `scheduleMicrotask`.
   ///
-  /// The callback runs under the same discipline as a Timer body (SCD73): it
+  /// The callback runs under the same discipline as a Timer body: it
   /// is the one kind of interpreted callback whose outcome nobody can await,
   /// so an error it throws leaves unwrapped and the zone the script runs in —
-  /// an embedder's `onUncaughtError` — receives what the script threw (SCC23).
+  /// an embedder's `onUncaughtError` — receives what the script threw.
   static final NativeFunction _scheduleMicrotask = NativeFunction(
     (visitor, arguments, namedArguments, typeArguments) {
       if (arguments.length != 1 || arguments[0] is! Callable) {

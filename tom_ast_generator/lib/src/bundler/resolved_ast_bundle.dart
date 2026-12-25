@@ -1,6 +1,6 @@
-/// The former bundle type with a static facts table (ghissues69, GitHub #18
-/// option 3), kept as a deprecated alias: [AstBundle.facts] carries the
-/// table since tom_d4rt_ast 0.251.0.
+/// A bundle type with a static facts table (GitHub #18 option 3), kept as a
+/// deprecated alias: [AstBundle.facts] carries the table (tom_d4rt_ast
+/// 0.251.0 and later).
 library;
 
 import 'package:tom_ast_model/tom_ast_model.dart' show SStaticFacts;

@@ -305,7 +305,7 @@ The headline cases a script author hits most often:
 | 2 | Enum exhaustiveness in `switch` | Always add a `default:` / `_` wildcard arm. |
 | 3 | Sealed-class exhaustiveness | Same — add a default/wildcard arm. |
 | 4 | `SystemColor` on Linux/embedded | Wrap access in `try/catch` and fall back. |
-| 5 | Abstract-class inheritance (`widget`/`context`/`mounted`) | Handled by adapter proxies + property interceptors (RC-9) — no script change for the common case. |
+| 5 | Abstract-class inheritance (`widget`/`context`/`mounted`) | Handled by adapter proxies + property interceptors — no script change for the common case. |
 | 6 | Real Dart isolates (`Isolate.spawn`, `IsolateNameServer`) | **Won't fix** — single-isolate sandbox. Avoid cross-isolate APIs. |
 | 7 | `FragmentProgram.fromAsset` hangs on missing asset (Linux) | Race the call against a short `Future.delayed` timeout. |
 | 8 | `Actions`/`Intent` type-keyed dispatch for user Intents | Call `action.invoke(intent, context)` directly; SDK Intent types work as-is. |

@@ -63,7 +63,7 @@ The solution has two parts:
 
 Native adapter classes extend the abstract bridged class and hold a reference to the `InterpretedInstance`. These are created via `D4.registerInterfaceProxy()` and stored in `InterpretedInstance.nativeProxy`.
 
-#### 2. Property Interceptors (RC-9)
+#### 2. Property Interceptors
 
 For properties like `widget` that return native wrappers but need to return `InterpretedInstance` objects, interceptors redirect the property access:
 
@@ -91,7 +91,7 @@ D4.registerPropertyInterceptor('State', (instance, propertyName, nativeProxy, br
 });
 ```
 
-### How Property Access Works After the Fix
+### How Property Access Works
 
 1. Script accesses `widget` on interpreted State subclass
 2. `InterpretedInstance.get('widget')` is called
@@ -105,8 +105,8 @@ D4.registerPropertyInterceptor('State', (instance, propertyName, nativeProxy, br
 
 - Adapter classes: [d4rt_runtime_registrations.dart](../lib/src/d4rt_runtime_registrations.dart)
 - Property interceptors: same file, `_registerPropertyInterceptors()`
-- Interceptor mechanism: [D4 class](../../tom_d4rt_ast/lib/src/runtime/generator/d4.dart) (RC-9 section)
-- Documentation: [Advanced Bridging User Guide](../../tom_d4rt/doc/advanced_bridging_user_guide.md#rc-9-state-proxy-field-fallbacks)
+- Interceptor mechanism: [D4 class](../../tom_d4rt_ast/lib/src/runtime/generator/d4.dart) (property interceptors)
+- Documentation: [Advanced Bridging User Guide](../../tom_d4rt/doc/advanced_bridging_user_guide.md#state-proxy-field-fallbacks)
 
 ---
 
@@ -528,10 +528,9 @@ Argument Error: Invalid parameter "semanticsBuilder":
 
 The `_isSingleArgFunction` / `_isNoArgFunction` / `_isTwoArgFunction`
 regexes in `d4.dart` were updated to recognize **nullable** function
-types (`Function(...)?`). Before the fix the regexes anchored to `)$`
-and missed every nullable function type, falling all the way through to
-the variadic dynamic wrapper. Now the type-class detection works
-correctly. This is enough for single/no/two-arg cases that don't need
+types (`Function(...)?`): they do not anchor to `)$`, so a nullable
+function type does not fall through to the variadic dynamic wrapper, and
+the type-class detection works. This is enough for single/no/two-arg cases that don't need
 strict reified subtype checks (e.g. when assigned to a `Function`
 parameter or used in a `late dynamic` field).
 

@@ -93,7 +93,7 @@ class D4rt {
   bool _hasExecutedOnce = false;
 
   /// Creates a D4rt interpreter instance.
-  /// sce43: mirrors the reference's constructor.
+  /// Mirrors the reference's constructor.
   ///
   /// [reuseAcrossRuns] controls the cross-run caches; it is forwarded to the
   /// inner [D4rtRunner], which owns them on this line. The reference declares
@@ -217,7 +217,7 @@ class D4rt {
       final where = path ?? 'the direct source';
       final detail = diagnostics.join('\n');
       Logger.error('Parsing errors for $where:\n$detail');
-      // SCE110/SCE111: one sentence per case, both matching the reference.
+      // One sentence per case, both matching the reference.
       // This method serves two callers — an entry script, where `path` is null,
       // and a module the loader is resolving, where it is the URI — and it used
       // the direct-source phrasing for both. "Fatal parsing errors for
@@ -316,7 +316,7 @@ class D4rt {
   /// [targetName] The target class name (e.g., 'WidgetStateProperty').
   /// [library] The library path where this alias is exported from.
   void registerClassAlias(String aliasName, String targetName, String library) {
-    // sce43: a pure forward. This wrapper used to keep a second list as well,
+    // A pure forward. This wrapper used to keep a second list as well,
     // which nothing ever read — `registerFunctionTypedef` beside it already
     // forwarded only, and the [classAliases] getter below reads the runner.
     // A divergent second pool on the wrapper is what this file's own
@@ -334,7 +334,7 @@ class D4rt {
   /// [name] The typedef name (e.g., 'VoidCallback').
   /// [library] The library path where this typedef is exported from.
   /// [requiredPositional] / [maxPositional] carry the typedef's positional
-  /// arity (SCD137), as on the reference: with them the interpreter refuses a
+  /// arity, as on the reference: with them the interpreter refuses a
   /// callable that provably cannot be invoked through the typedef; without
   /// them it accepts any callable.
   void registerFunctionTypedef(
@@ -544,7 +544,7 @@ class D4rt {
     bool allowFileSystemImports = false,
     bool collectRegistrationErrors = false,
   }) {
-    // SCF44 (sci2): the type-only baseline tom_d4rt's warm parent seeds —
+    // The type-only baseline tom_d4rt's warm parent seeds —
     // every host bridge answers `toBridgedInstance` for a native value of its
     // type, whether or not the script imported the library that names it.
     // Type lookups only; names stay governed by imports.
@@ -571,7 +571,7 @@ class D4rt {
       collectRegistrationErrors: collectRegistrationErrors,
       parseSourceCallback: (sourceCode, uri) =>
           _parseExecutableSource(sourceCode, path: uri.toString()),
-      // DGUB3 — both were accepted here and then dropped, so `execute()` has
+      // Both were accepted here and then dropped, so `execute()` has
       // always advertised filesystem imports it could not perform. The loader
       // is the component that honours them.
       basePath: basePath,
@@ -802,7 +802,7 @@ class D4rt {
   void resetScriptDeclarations() => _runner.resetScriptDeclarations();
 
   // ==========================================================================
-  // sce43 — members the reference's `D4rt` declares and this facade did not
+  // Members the reference's `D4rt` declares and this facade did not
   // ==========================================================================
   //
   // All of them already existed on [D4rtRunner], so the capability was present
@@ -863,7 +863,7 @@ class D4rt {
 
   /// The number of source files (`file:` modules, entry script included) the
   /// last run loaded. `0` before the first execute. `executeFile` reports it as
-  /// `sourcesLoaded` (DFIN2).
+  /// `sourcesLoaded`.
   int get loadedSourceModuleCount =>
       _hasExecutedOnce ? _moduleLoader.loadedSourceModuleCount : 0;
 
@@ -874,7 +874,7 @@ class D4rt {
   static int get debugBridgedModuleEnvBuildCount =>
       D4rtRunner.debugBridgedModuleEnvBuildCount;
 
-  /// Registers a relaxer factory for [baseTypeName] (RC-2 generics).
+  /// Registers a relaxer factory for [baseTypeName].
   ///
   /// Mirrors `D4rt.registerRelaxerFactory` on the reference.
   void registerRelaxerFactory(
@@ -1141,7 +1141,7 @@ class D4rt {
 
     final globalEnv = _moduleLoader.globalEnvironment;
 
-    // Get all variables: the script's own scope first (ghissues14: the entry
+    // Get all variables: the script's own scope first (the entry
     // runs in [ModuleLoader.scriptEnvironment]), then the global environment
     // it encloses, a name the script redeclares listed once.
     final variables = <EnvironmentVariableInfo>[];
@@ -1292,8 +1292,7 @@ class D4rt {
   }
 
   /// Parses [source] once into a [D4rtProgram] that [executeProgram] can run
-  /// any number of times, on this interpreter or another (woneprpd132, mirrors
-  /// tom_d4rt).
+  /// any number of times, on this interpreter or another (mirrors tom_d4rt).
   ///
   /// This is [execute] split at its one expensive step that does not depend on
   /// the run: an embedder that runs the same script repeatedly caches the
@@ -1507,10 +1506,10 @@ class D4rt {
   /// The URI the interpreter seeds its initial library with, against which
   /// relative imports in the ROOT source resolve.
   ///
-  /// An explicit [library] always wins. DGUB3 — otherwise, when filesystem
+  /// An explicit [library] always wins. Otherwise, when filesystem
   /// imports are enabled, fall back to the loader's basePath so a relative
   /// import in an inline `source:` has a base to resolve against; `null` when
-  /// there is neither (relative root imports then fail, as before).
+  /// there is neither (relative root imports then fail).
   Uri? _initialLibraryUri(String? library) => library != null
       ? Uri.parse(library)
       : _moduleLoader.initialFileSystemLibraryUri;
@@ -1552,7 +1551,7 @@ class D4rt {
         "[D4rt._parseSource] Attempting to load source via ModuleLoader for URI: $library",
       );
 
-      // DGUB3 (mirrors tom_d4rt DFUB1) — when filesystem imports are enabled
+      // As in tom_d4rt: when filesystem imports are enabled
       // the root library may live on disk rather than in the preloaded sources
       // map, so loadModule reads it via the ModuleLoader's filesystem path.
       // Only require a preloaded source when filesystem imports are disabled.
@@ -1637,8 +1636,8 @@ class D4rt {
   /// while the classic `execute()` carries its own copy of the execution seam
   /// (three copies exist — `tom_d4rt`, `tom_d4rt_ast`, and this one). A hook
   /// wired to only one of them would be a public API that looks covered and is
-  /// not, which is the failure SCD74 was filed to avoid. The setter assigns the
-  /// runner's hook as well, so one assignment covers both.
+  /// not. The setter assigns the runner's hook as well, so one assignment
+  /// covers both.
   ///
   /// The error handed to the hook is the value the script actually threw: the
   /// interpreter's internal wrapper and any `BridgedInstance` shell are removed
@@ -1692,31 +1691,31 @@ class D4rt {
   /// Runs the script in a zone d4rt owns, so that errors escaping an
   /// interpreted callback have somewhere to be caught.
   ///
-  /// SCC23: a callback the *platform* invokes — a `Stream.listen` handler, a
+  /// A callback the *platform* invokes — a `Stream.listen` handler, a
   /// `handleError` handler, a `Timer` body — is outside the script's future
   /// chain, so an error it throws cannot reach [execute]'s caller. It goes to
-  /// the current zone instead, and until this fork existed that meant the
-  /// embedder's zone, carrying an interpreter-internal wrapper type.
+  /// the current zone instead, which without this fork is the embedder's
+  /// zone, and it would arrive there as an interpreter-internal wrapper type.
   ///
   /// The fork is the whole fix, and it is deliberately *one* seam rather than a
   /// guard per adapter: it catches escapes from call sites nobody enumerated,
-  /// which is precisely the class of bug that motivated the todo (the escape
-  /// was reported against streams and turned out to include timers).
+  /// which matters because such escapes come from streams and timers alike.
   ///
   /// Note that only *uncaught* errors reach [ZoneSpecification.handleUncaughtError].
   /// A synchronous throw out of [Zone.run] propagates to the caller untouched,
-  /// so the error path [execute] already had is unaffected.
+  /// so [execute]'s own error path is unaffected.
   ///
   /// **The zone is always forked; the ERROR zone is only taken over when
-  /// [onUncaughtError] is set.** The distinction is the whole of SCD73 and is
-  /// easy to collapse by accident. A zone that specifies `handleUncaughtError`
+  /// [onUncaughtError] is set.** The distinction is essential and is easy to
+  /// collapse by accident. A zone that specifies `handleUncaughtError`
   /// *is* a new error zone, and Dart deliberately refuses to deliver an error
   /// across an error-zone boundary — `future_impl.dart`, "Don't cross zone
   /// boundaries with errors". Taking over the error zone unconditionally
   /// therefore stops an ordinary script failure from ever reaching the caller
   /// of [execute]: the awaiting caller registered its listener outside the
   /// zone, so the error is diverted to the uncaught handler and the returned
-  /// future simply never completes. F-SCB9-12 caught exactly that. Owning the
+  /// future simply never completes (`test/scb9_error_handler_arity_test.dart`
+  /// pins that it does complete). Owning the
   /// error zone is a real change to an embedder's error routing, so it happens
   /// when the embedder asks for it and not otherwise.
   ///
@@ -1725,8 +1724,7 @@ class D4rt {
   /// hooks are installed unconditionally. They are what unwraps the
   /// interpreter's internal types on the no-hook path: an escaping error has to
   /// be *observed* to be unwrapped, and a callback can be observed by wrapping
-  /// it at registration instead of by handling the error it throws. SCD73 was
-  /// filed believing no such seam existed.
+  /// it at registration instead of by handling the error it throws.
   ///
   /// They run on every callback registered while a script executes, including
   /// callbacks belonging to native code a bridge called — so the transform has
@@ -1785,7 +1783,7 @@ class D4rt {
       }
     });
 
-    // SCE117: the one escape route the register hooks cannot reach.
+    // The one escape route the register hooks cannot reach.
     //
     // A `handleError` handler is invoked by the SDK with NO zone registration
     // at all, so there is no `register*Callback` seam to wrap — measured, and
@@ -1793,8 +1791,10 @@ class D4rt {
     // except double-wrapping the `Stream.listen` case. `errorCallback` DOES
     // fire for that shape, and it is not an error-zone hook: specifying it
     // leaves `Zone.errorZone` resolving to the parent's, so the property
-    // F-SCD73-6 and F-SCB9-12 hold — an awaiting caller outside the zone still
-    // receives an ordinary script failure — is untouched.
+    // `test/scd73_no_hook_unwrapping_test.dart` and
+    // `test/scb9_error_handler_arity_test.dart` pin — an awaiting caller
+    // outside the zone still receives an ordinary script failure — is
+    // untouched.
     //
     // BLAST RADIUS WAS MEASURED, NOT REASONED. `errorCallback` is consulted
     // for errors entering futures generally, so the concern was that an
@@ -1865,7 +1865,7 @@ class D4rt {
   }
 
   /// The static pass's candidates for each executable unit, recorded while
-  /// the analyzer unit still exists (sci2). exec converts the analyzer AST to
+  /// the analyzer unit still exists. exec converts the analyzer AST to
   /// the mirror AST and keeps only the latter, so the pass runs at parse time
   /// and its answer travels with the converted unit.
   static final Expando<
@@ -1874,7 +1874,7 @@ class D4rt {
   _staticNameCandidates = Expando();
 
   /// Refuses a program that reads a name nothing defines, before `main` runs
-  /// (SCG6, mirrors tom_d4rt).
+  /// (mirrors tom_d4rt).
   ///
   /// TWO STAGES, so neither half has to be perfect. The syntactic pass
   /// ([reportUnresolvedNames]) NARROWS to candidates; the fully populated
@@ -2065,7 +2065,7 @@ class D4rt {
         declaration.accept<Object?>(_visitor!);
       }
       Logger.debug("[_executeInEnvironment] Finished processing declarations");
-      // SCG6: a name the program reads and nothing defines is refused HERE,
+      // A name the program reads and nothing defines is refused HERE,
       // after every import and declaration is registered and before `main`
       // runs a single statement — as Dart rejects it at compile time.
       _refuseStaticallyUndefinedNames(compilationUnit, executionEnvironment);
@@ -2122,31 +2122,25 @@ class D4rt {
         );
       }
       Logger.debug("[_executeInEnvironment] Finished Pass 2: Interpretation");
-      // SCD101: the hand-rolled `on InternalInterpreterD4rtException` unwrap
-      // that used to sit here is gone. It was exec's own third copy of a rule
-      // the two interpreters already own — `throwAsHostFacingError` peels that
-      // carrier as its FIRST branch — and being a copy is what let it drift:
-      // it peeled once where the shared helper now peels twice (SCD96), so a
-      // script's `throw FormatException(...)` reached an exec caller as a
-      // `BridgedInstance` shell it could not `catch` on, long after both twins
-      // had stopped doing that. A clause that runs BEFORE the general one and
-      // reimplements part of it cannot inherit a fix.
+      // No hand-rolled `on InternalInterpreterD4rtException` unwrap here:
+      // `throwAsHostFacingError` peels that carrier as its FIRST branch, and
+      // a copy of that rule in exec could drift from it — peeling once where
+      // the shared helper peels twice would hand a script's
+      // `throw FormatException(...)` to an exec caller as a `BridgedInstance`
+      // shell it cannot `catch` on. A clause that runs BEFORE the general one
+      // and reimplements part of it cannot inherit a fix.
     } catch (e, s) {
-      // SCC27 — the host gets the type the script raised. This clause used to
-      // enumerate the types allowed to escape (DFUB13's SourceCodeD4rtException
-      // and AmbiguousBridgedNameException, plus `isSdkShapedError`'s four SDK
-      // shapes) and relabel everything else as "Unexpected error". That list is
-      // now redundant: every D4rtException implements Exception, so the general
-      // rule — anything that is an `Error` or an `Exception` escapes as
-      // itself — lets exactly those through and needs no maintenance when a new
-      // diagnostic type is added. `isSdkShapedError` was deleted upstream for
-      // precisely this reason; see `sdk_errors.dart`.
+      // The host gets the type the script raised. No list of the types
+      // allowed to escape is kept: every D4rtException implements Exception,
+      // so the general rule — anything that is an `Error` or an `Exception`
+      // escapes as itself — lets exactly those through and needs no
+      // maintenance when a new diagnostic type is added; see
+      // `sdk_errors.dart`.
       //
-      // It also fixes a case the list could not express: a native callee's
-      // error arrives wrapped in a `RuntimeD4rtException`, and the old code
-      // rethrew the *wrapper*, so `on FormatException` matched inside a script
-      // but not at the call site that ran it. `throwAsHostFacingError` unwraps
-      // it.
+      // It also covers a case a list could not express: a native callee's
+      // error arrives wrapped in a `RuntimeD4rtException`, and rethrowing the
+      // *wrapper* would let `on FormatException` match inside a script but not
+      // at the call site that ran it. `throwAsHostFacingError` unwraps it.
       run?.endWithError(unwrapScriptError(e), s);
       _toHost(e, s);
     }
@@ -2159,7 +2153,7 @@ class D4rt {
         _hasExecutedOnce = true;
         return resultValue.then(
           (value) => _bridgeInterpreterValueToNative(value),
-          // SCC27/SCD84 — an `async main` reports its failure through this
+          // An `async main` reports its failure through this
           // future, never through the enclosing try, so the boundary has to be
           // applied here as well. Without it the async half of the API kept
           // relabelling what the sync half had stopped relabelling:
@@ -2169,10 +2163,10 @@ class D4rt {
           // already handed back the `FormatException` itself.
           onError: _toHost,
         );
-        // SCD101: same deletion as the synchronous boundary above — one rule,
+        // Same deletion as the synchronous boundary above — one rule,
         // one implementation.
       } catch (e, s) {
-        // SCC27 — same rule as the synchronous boundary above. See the comment
+        // Same rule as the synchronous boundary above. See the comment
         // there for why the explicit type list is gone.
         _toHost(e, s);
       }
@@ -2581,9 +2575,9 @@ class D4rt {
           try {
             result = evalFunc.call(_visitor!, [], {});
           } on InternalInterpreterD4rtException catch (e, s) {
-            // SCD101: `eval` is a host boundary too, so it answers to the same
+            // `eval` is a host boundary too, so it answers to the same
             // rule `execute` does. It carried its own peel, which is how it
-            // came to differ from the shared helper by one level (SCD96).
+            // came to differ from the shared helper by one level.
             _toHost(e, s);
           }
         }
@@ -2630,7 +2624,7 @@ class D4rt {
         try {
           evalFunc.call(_visitor!, [], {});
         } on InternalInterpreterD4rtException catch (e, s) {
-          // SCD101: same rule as the other `eval` site above.
+          // Same rule as the other `eval` site above.
           _toHost(e, s);
         }
       }
@@ -2711,7 +2705,7 @@ class D4rt {
         );
 
         if (nativeSuperObject != null) {
-          // SCF42: the walk SCF19 put under every script path — a member the
+          // The walk under every script path — a member the
           // bridged superclass INHERITS (`Iterable.elementAt` under a
           // `ListQueue` subclass) is reachable from the host too.
           final methodAdapter = bridgedSuperclass.findReachableMethodAdapter(
@@ -2893,13 +2887,11 @@ class D4rt {
       return interpreterValue.nativeValue;
     }
     if (interpreterValue is List) {
-      // SCD98: rebuild ONLY when an element actually changed. `.map(...)
+      // Rebuild ONLY when an element actually changed. `.map(...)
       // .toList()` retypes unconditionally, so a `Uint8List` whose elements
-      // were already native came back as `List<Object?>` and the host's
-      // `as Uint8List` failed. The reference front end and tom_d4rt_ast's
-      // runner carried this since scd98; this copy did not, and nothing could
-      // show it until exec resolved an interpreter that returns the bare
-      // native from a constructor (sce160's pre-publish pass).
+      // were already native would come back as `List<Object?>` and the
+      // host's `as Uint8List` would fail. The reference front end and
+      // tom_d4rt_ast's runner do the same.
       var changed = false;
       final out = List<Object?>.filled(interpreterValue.length, null);
       for (var i = 0; i < interpreterValue.length; i++) {
@@ -2911,7 +2903,7 @@ class D4rt {
       return changed ? out : interpreterValue;
     }
     if (interpreterValue is Map) {
-      // SCD98: same rule as the list branch — a map whose entries are already
+      // Same rule as the list branch — a map whose entries are already
       // native comes back as ITSELF, so a specialized map keeps its type.
       var changed = false;
       final out = <Object?, Object?>{};
@@ -3124,7 +3116,7 @@ class D4rt {
       if (e is ReturnException) {
         return _bridgeInterpreterValueToNative(e.value);
       }
-      // SCE118: `invoke` is the fourth host boundary and was the last one
+      // `invoke` is the fourth host boundary and was the last one
       // deciding for itself what crosses. Its own peel missed the
       // `BridgedInstance` level, and — the part that showed — anything that
       // was NOT the interpreted-`throw` carrier was stringified into

@@ -1,4 +1,4 @@
-/// Per-execution hooks for embedders (GitHub #19, ghfeatures1).
+/// Per-execution hooks for embedders (GitHub #19).
 ///
 /// An application that embeds the runtime owns resources and host
 /// capabilities a script reaches through bridges. Per script run it can set up
@@ -8,7 +8,7 @@
 /// drained - all per run, without replacing global bridge registrations.
 ///
 /// Pass [D4rtExecutionHooks] as `hooks:` to an execute method. A run without
-/// hooks behaves and costs as before: one null check per entry.
+/// hooks costs one null check per entry and behaves as if hooks did not exist.
 ///
 /// This file is mirrored between `tom_d4rt` (lib/src/) and `tom_d4rt_ast`
 /// (lib/src/runtime/); keep the two identical.

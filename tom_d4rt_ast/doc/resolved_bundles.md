@@ -86,7 +86,7 @@ The table travels with the bundle in every format:
 - **ZIP:** as the entry `facts.json.gz`, which the manifest does not name.
 
 A reader without the table support, such as tom_d4rt_ast before 0.251.0,
-ignores it and runs the bundle as before. The bundle format version stays
+ignores it and runs the bundle without it. The bundle format version stays
 `2.0`. A table of another table format, or an unreadable one, is dropped when
 the bundle loads. The bundle then runs as without facts.
 

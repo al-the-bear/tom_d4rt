@@ -39,7 +39,7 @@ class SocketIo {
         if (positionalArgs.isEmpty) {
           throw ArgumentD4rtException('Socket.add requires data');
         }
-        // SCD70: coerce, do NOT cast. A list literal written in a script is a
+        // Coerce, do NOT cast. A list literal written in a script is a
         // `List<Object?>` whatever its elements hold and whatever the author
         // annotated — the interpreter checks the element type, it does not
         // reify it — so `as List<int>` threw for every list a script could
@@ -392,7 +392,7 @@ class SocketIo {
               runAction<dynamic>(visitor, combine, [previous, element]),
         );
       },
-      // SCE217: no `pipe` here. The copy guarded on StreamConsumer and cast to
+      // No `pipe` here. The copy guarded on StreamConsumer and cast to
       // StreamConsumer<Uint8List>, which rejected every consumer a script can
       // hold; the inherited Stream.pipe adapter does what the SDK does.
       'cast': (visitor, target, positionalArgs, namedArgs, _) =>
@@ -592,7 +592,7 @@ class InternetAddressIo {
 
   /// Asserts the script may resolve [host].
   ///
-  /// SCD170: this used to take [host] and then drop it, asking only
+  /// This used to take [host] and then drop it, asking only
   /// `{'type': 'network', 'connect': true}` — so `NetworkPermission.connectTo`
   /// behaved exactly like `NetworkPermission.connect`. It now routes through
   /// the shared helper every other socket-acquiring bridge calls, which passes
@@ -627,21 +627,20 @@ class InternetAddressTypeIo {
     },
     getters: {
       // `name` comes from the `EnumName` extension and is the only instance
-      // member this enum has. SCD24 removed the four beside it — `lookup`,
-      // `host`, `address` and `type` — which the SDK does not declare on
-      // `InternetAddressType` at all. They were copied from `InternetAddressIo`
-      // above, where all four ARE correct, and wired to whatever `Object`
-      // member came to hand: `host` returned `.name`, `address` returned
-      // `.hashCode`, `type` returned `.runtimeType` and `lookup` returned
-      // `toString()`.
+      // member this enum has. `lookup`, `host`, `address` and `type` are
+      // deliberately absent: the SDK does not declare them on
+      // `InternetAddressType` at all. They exist on `InternetAddressIo` above,
+      // where all four ARE correct; on this enum they could only be wired to
+      // whatever `Object` member came to hand (`.name`, `.hashCode`,
+      // `.runtimeType`, `toString()`).
       //
-      // That is worse than a member merely being absent. `type.address` handed
-      // back an int and raised nothing, so a script doing arithmetic on a hash
-      // code got no error here and does not compile as Dart at all. A
+      // That is worse than a member merely being absent. `type.address` would
+      // hand back an int and raise nothing, so a script doing arithmetic on a
+      // hash code would get no error here and not compile as Dart at all. A
       // two-value enum has no address, host or lookup to give, so none of the
       // four has a defensible reading as a convenience.
       //
-      // Their absence is pinned by F-SCD24-1..4 in
+      // Their absence is pinned in
       // `test/stdlib/io/internet_address_type_test.dart`: a deletion cannot be
       // protected by an assertion that passes, so without the pin the next
       // reader restores them as an oversight.
@@ -654,22 +653,17 @@ class InternetAddressTypeIo {
 ///
 /// ONLY WHAT `ServerSocket` ADDS OVER `Stream<Socket>` IS DECLARED HERE —
 /// `bind`, `address`, `port`, `close`. Every `Stream` member reaches it through
-/// the `ServerSocket -> Stream` edge SCD38 registered.
+/// the `ServerSocket -> Stream` edge.
 ///
-/// sce195 deleted the 28 copies this bridge used to spell out (21 methods,
-/// including `listen`, and 7 getters). Each shadowed an inherited `Stream`
-/// adapter, and two implementations of one member on one type drift — the
-/// leaf wins, because the adapter map is consulted first. They were deleted
-/// only after the SCC51 shadow differential could see them: sce185 widened it
-/// to this bridge, and all 28 pairs agreed once `Stream.transform` bound a
-/// script transformer instead of rejecting it. SCC51 and SCD152 deleted such
-/// copies before; SCD152 is why the differential comes first, having found
-/// `HashMap.map` shipping a wrong answer from a copy that looked redundant.
+/// No `Stream` member is copied here. A copy would shadow the inherited
+/// `Stream` adapter, and two implementations of one member on one type drift —
+/// the leaf wins, because the adapter map is consulted first. The shadow
+/// differential (`test/scc51_shadowed_adapter_test.dart`) covers this bridge,
+/// because a copy that looks redundant can still answer wrongly.
 ///
-/// The copies also carried arity diagnostics naming `Socket.map`,
-/// `Socket.where` and so on — copied from the `Socket` bridge above — so a
-/// script misusing `serverSocket.map` was told about a type it did not touch.
-/// The inherited adapters name `Stream`, which is the type that declares them.
+/// The inherited adapters' arity diagnostics name `Stream`, which is the type
+/// that declares them, so a script misusing `serverSocket.map` is told about
+/// the right type.
 class ServerSocketIo {
   static BridgedClass get definition => BridgedClass(
     nativeType: ServerSocket,
@@ -930,7 +924,7 @@ class RawSocketOptionIo {
       'levelSocket': (visitor) => RawSocketOption.levelSocket,
       'levelTcp': (visitor) => RawSocketOption.levelTcp,
       'levelUdp': (visitor) => RawSocketOption.levelUdp,
-      // SCE82: the remaining level and interface constants. They are plain
+      // The remaining level and interface constants. They are plain
       // ints that name a socket option; a script cannot build an IP-multicast
       // `RawSocketOption` without them, which is what made the three above and
       // the constructors only half usable.
@@ -1010,7 +1004,7 @@ class ConnectionTaskIo {
     isAssignable: (v) => v is ConnectionTask,
     typeParameterCount: 1,
     staticMethods: {
-      // SCE82. Documented by the SDK for `HttpClient.connectionFactory`, which
+      // Documented by the SDK for `HttpClient.connectionFactory`, which
       // is bridged — so this is reachable from a script rather than an
       // implementor-only hook, and both parameters are bridgeable: a
       // `Future<Socket>` the script already holds, and a cancel callback.

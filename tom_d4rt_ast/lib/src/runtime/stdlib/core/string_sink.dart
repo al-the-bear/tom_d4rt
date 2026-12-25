@@ -3,12 +3,11 @@ import 'package:tom_d4rt_ast/runtime.dart';
 /// `dart:core`'s `StringSink`.
 ///
 /// **There is deliberately no `isAssignable` predicate, and it is not an
-/// oversight.** SCC77 was filed to add one, on the reasoning that without it
-/// "a native object is never recognised as a `StringSink`". That was true when
-/// it was written and is not any more: SCC56 declared the supertype edges
-/// (`StringBuffer -> StringSink`, `IOSink -> StreamSink, StringSink`) and those
-/// carry the whole answer. Measured 2026-09-06 with the predicate added and
-/// then removed again, resolution is IDENTICAL either way —
+/// oversight.** A native object is recognised as a `StringSink` without one:
+/// the supertype edges (`StringBuffer -> StringSink`,
+/// `IOSink -> StreamSink, StringSink`) carry the whole answer. Measured
+/// 2026-09-06 with the predicate added and then removed again, resolution is
+/// IDENTICAL either way —
 ///
 ///     StringBuffer         -> StringBuffer
 ///     stdout               -> Stdout
@@ -18,9 +17,9 @@ import 'package:tom_d4rt_ast/runtime.dart';
 /// specific bridge of its own. The predicate would be a no-op today and a
 /// latent hazard tomorrow: it is what lets a bridge win the `isAssignable`
 /// fallback pass, so the first stdlib type that implements `StringSink` without
-/// its own bridge would start resolving HERE and lose whatever members its real
-/// class declares. That is the SCB26 failure shape, arriving from the other
-/// direction. `core_hierarchy.dart` makes the same argument for `Comparable`
+/// class declares. That is the lost-members failure shape of a shadowing
+/// registration, arriving from the other direction. `core_hierarchy.dart` makes
+/// the same argument for `Comparable`
 /// and `Pattern`, which are predicate-free for the same reason.
 ///
 /// Add one only with a value in hand that needs it, and pin that value.
@@ -28,9 +27,9 @@ class StringSinkCore {
   static BridgedClass get definition => BridgedClass(
     nativeType: StringSink,
     name: 'StringSink',
-    // SCE233 KEEP. Partly reached, 1 of 7 (scc24 SCD197 pins it): heirs
-    // declare the rest. See the class comment for why there is no
-    // `isAssignable`.
+    // Kept although only partly reached, 1 of 7 (pinned by
+    // `test/scc24_native_name_coverage_test.dart`): heirs declare the rest. See
+    // the class comment for why there is no `isAssignable`.
     typeParameterCount: 0,
     constructors: {},
     methods: {

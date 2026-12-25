@@ -1,6 +1,6 @@
 // ignore_for_file: implementation_imports
 
-// DGUB3 — filesystem module sources. This loader is the CLI/server-side
+// Filesystem module sources. This loader is the CLI/server-side
 // counterpart of tom_d4rt's ModuleLoader and, like it, may read a module's
 // source off disk when `allowFileSystemImports` is enabled. It is deliberately
 // NOT the zero-dependency `AstModuleLoader` in tom_d4rt_ast, which stays
@@ -46,7 +46,7 @@ class LoadedModule {
   }
 }
 
-/// DFUB10 — a module whose load is still in flight.
+/// A module whose load is still in flight.
 ///
 /// Registered before a module's import/export directives are walked, so that a
 /// cyclic re-entry gets this partial entry back instead of recursing forever.
@@ -80,16 +80,16 @@ class ModuleLoader implements context.ModuleContext {
   /// The scope the entry script's own declarations live in, enclosing
   /// [globalEnvironment]: the script sees everything registered there (the
   /// stdlib, bridges, what its imports bring in), while a loaded module, whose
-  /// environment encloses [globalEnvironment] too, does not see the script
-  /// (ghissues14: a library that named something it neither declares nor
-  /// imports found a same-named script declaration).
+  /// environment encloses [globalEnvironment] too, does not see the script (a
+  /// library that names something it neither declares nor imports must not
+  /// find a same-named script declaration).
   late final Environment scriptEnvironment = Environment(
     enclosing: globalEnvironment,
   );
   final Map<String, String> sources;
   final Map<Uri, LoadedModule> _moduleCache = {};
 
-  /// The interpreted call stack of the run this loader serves (woneprpd153).
+  /// The interpreted call stack of the run this loader serves.
   ///
   /// On the loader rather than on a visitor because a run has several
   /// visitors — one per loaded module — and every one of them calls into the
@@ -130,17 +130,17 @@ class ModuleLoader implements context.ModuleContext {
     return where;
   }
 
-  /// DFUB10 — modules currently being loaded, keyed like [_moduleCache]. A URI
+  /// Modules currently being loaded, keyed like [_moduleCache]. A URI
   /// is present here only between the start of its directive processing and its
   /// completion.
   final Map<Uri, _InFlightModule> _inFlightModules = {};
 
-  /// GEN-100 (SCD52) — one [Environment] per `dart:` library that registers on
+  /// GEN-100 — one [Environment] per `dart:` library that registers on
   /// demand, built on first import and reused after. Isolating them is what
   /// keeps `dart:math`'s `Random` out of a script that never imported it.
   final Map<String, Environment> _stdlibEnvironments = {};
 
-  /// GEN-100 (SCD52) — one [Environment] per bridged library URI. Before this,
+  /// GEN-100 — one [Environment] per bridged library URI. Before this,
   /// bridges were registered into `globalEnvironment`, so a bridge imported by
   /// one module was visible to every module and `show`/`hide` could not be
   /// expressed at all.
@@ -149,7 +149,7 @@ class ModuleLoader implements context.ModuleContext {
   final List<Map<String, LibraryClass>> bridgedClases;
   final D4rt? d4rt; // Reference to D4rt instance for permission checking
 
-  /// DGUB3 (mirrors tom_d4rt DFUB1) — base directory for resolving relative
+  /// Base directory for resolving relative
   /// filesystem imports.
   ///
   /// When [allowFileSystemImports] is enabled, a scheme-less relative import
@@ -158,7 +158,7 @@ class ModuleLoader implements context.ModuleContext {
   /// resolution (absolute `file:` URIs still resolve on their own).
   final String? basePath;
 
-  /// DGUB3 (mirrors tom_d4rt DFUB1) — when true, [_fetchModuleSource] may read
+  /// When true, [_fetchModuleSource] may read
   /// a module's source from the filesystem (via [_resolveFileSystemUri]) if the
   /// URI is not already in [sources] and the resolved file exists. Defaults to
   /// `false` (sandboxed: only preloaded [sources] and bridged/stdlib modules
@@ -214,7 +214,7 @@ class ModuleLoader implements context.ModuleContext {
   /// accumulated. Bridged-module envs (which carry no user AST) are not
   /// counted.
   ///
-  /// sce43: mirrors `ModuleLoader.loadedModuleCount` on the reference. This
+  /// Mirrors `ModuleLoader.loadedModuleCount` on the reference. This
   /// file is one of the three the front-end parity guard compares, and the
   /// member was missing here — which is why `D4rt.dispose` and
   /// `D4rt.debugLoadedModuleCount` could not be forwarded.
@@ -232,10 +232,10 @@ class ModuleLoader implements context.ModuleContext {
   /// no per-run state and are untouched. A subsequent execute re-parses and
   /// re-populates [_moduleCache] as usual.
   ///
-  /// sce43: mirrors `ModuleLoader.releaseLoadedModules` on the reference.
+  /// Mirrors `ModuleLoader.releaseLoadedModules` on the reference.
   void releaseLoadedModules() {
     _moduleCache.clear();
-    // DFUB10 — nothing may be mid-load at this point; clearing guards against
+    // Nothing may be mid-load at this point; clearing guards against
     // a previously abandoned partial being handed out on the next execute.
     _inFlightModules.clear();
   }
@@ -256,7 +256,7 @@ class ModuleLoader implements context.ModuleContext {
     this.basePath,
     this.allowFileSystemImports = false,
   }) {
-    // SCF44 (sci2): a value's members need no import of its type's library.
+    // A value's members need no import of its type's library.
     // tom_d4rt_ast's loader owns the process-wide stdlib registry; its stdlib
     // set is this loader's, so exec installs the same lookup rather than a
     // copy of it.
@@ -267,7 +267,7 @@ class ModuleLoader implements context.ModuleContext {
     );
   }
 
-  /// DGUB3 (mirrors tom_d4rt DFUB1) — the URI the interpreter should treat as
+  /// The URI the interpreter should treat as
   /// the initial library when the root source was supplied inline (no explicit
   /// `library:`) and filesystem imports are enabled.
   ///
@@ -281,7 +281,7 @@ class ModuleLoader implements context.ModuleContext {
       ? Directory(basePath!).absolute.uri
       : null;
 
-  /// DGUB3 (mirrors tom_d4rt DFUB1) — maps a module [uri] to the `file:` URI it
+  /// Maps a module [uri] to the `file:` URI it
   /// would be read from, or `null` when it is not a filesystem candidate.
   ///
   /// - `file:` URIs resolve to themselves (already absolute on disk).
@@ -303,7 +303,7 @@ class ModuleLoader implements context.ModuleContext {
     return Directory(basePath!).absolute.uri.resolveUri(uri);
   }
 
-  /// DGUB3 (mirrors tom_d4rt DFUB3) — canonicalizes a module [uri] to a single
+  /// Canonicalizes a module [uri] to a single
   /// absolute spelling so the URI that flows through source reads, the
   /// read-permission gate and nested import resolution is always the same
   /// absolute `file:` form.
@@ -326,7 +326,7 @@ class ModuleLoader implements context.ModuleContext {
     return File.fromUri(fileUri).absolute.uri;
   }
 
-  /// DGUB3 (mirrors tom_d4rt DFUB3) — computes the deduplication identity for a
+  /// Computes the deduplication identity for a
   /// module [uri] used as the [_moduleCache] / [_inFlightModules] key, so
   /// different spellings of the same underlying file — including symlinked
   /// directories/files and `..`/`.` segments — collapse to a single cached
@@ -352,7 +352,7 @@ class ModuleLoader implements context.ModuleContext {
     return file.absolute.uri;
   }
 
-  /// DGUB3 (mirrors tom_d4rt DFUB2) — gates a filesystem module-source read
+  /// Gates a filesystem module-source read
   /// behind a [FilesystemPermission] read check.
   ///
   /// The resolved [fileUri] is normalized to an absolute path and matched
@@ -375,7 +375,7 @@ class ModuleLoader implements context.ModuleContext {
     }
   }
 
-  /// DGUB3 (mirrors tom_d4rt DFUB2/DFUB13) — builds the exception for a module
+  /// Builds the exception for a module
   /// whose source could not be obtained, choosing the message that names the
   /// actual reason:
   ///
@@ -435,13 +435,13 @@ class ModuleLoader implements context.ModuleContext {
 
     // Define dangerous modules that require permissions
     if (uriString == 'dart:io') {
-      // SCE206: EITHER capability admits the import. `dart:io` holds the
-      // filesystem AND every network class, and the gate used to ask only
-      // "is ANY filesystem access granted?" — so a script granted
-      // `NetworkPermission` and nothing else could not import the library its
-      // grant is for. SCD170 put a `NetworkPermission` check on every
-      // socket-acquiring call and a `FilesystemPermission` check already sits
-      // on every file operation, so the import is not where either capability
+      // EITHER capability admits the import. `dart:io` holds the
+      // filesystem AND every network class, and a gate asking only "is ANY
+      // filesystem access granted?" would keep a script granted
+      // `NetworkPermission` and nothing else from importing the library its
+      // grant is for. A `NetworkPermission` check sits on every
+      // socket-acquiring call and a `FilesystemPermission` check sits on
+      // every file operation, so the import is not where either capability
       // is enforced: a network-only script names `File` and still cannot touch
       // one. Both questions are scope-free — no path, no host, no operation —
       // because the import has none to ask about.
@@ -450,7 +450,7 @@ class ModuleLoader implements context.ModuleContext {
         'pathAgnostic': true,
       });
       final hasNetwork = d4rt!.checkPermission({'type': 'network'});
-      // DFIN3: process execution lives in dart:io too, so a script granted
+      // Process execution lives in dart:io too, so a script granted
       // only ProcessRunPermission can import the library its grant is for.
       final hasProcess = d4rt!.checkPermission({
         'type': 'process',
@@ -476,7 +476,7 @@ class ModuleLoader implements context.ModuleContext {
   }
 
   // ===========================================================================
-  // GEN-100 (SCD52): per-module / per-stdlib environment loading.
+  // GEN-100: per-module / per-stdlib environment loading.
   // Mirrors ModuleLoader._loadStdlibModule / _tryLoadBridgedModule in
   // tom_d4rt and tom_d4rt_ast. Before this, both jobs were done inside
   // `_fetchModuleSource` as a side effect of being asked for source text.
@@ -501,7 +501,7 @@ class ModuleLoader implements context.ModuleContext {
   /// caller falls through to [_tryLoadBridgedModule]; throws when the library
   /// is genuinely unsupported.
   ///
-  /// DGUB3 — [identityUri] rather than [uri] is the cache key, because this
+  /// [identityUri] rather than [uri] is the cache key, because this
   /// loader dedupes modules by symlink-resolved identity. The reference has no
   /// such key and writes `_moduleCache[uri]`; copying that here would store the
   /// module where the reader never looks, so every import would rebuild it.
@@ -562,7 +562,7 @@ class ModuleLoader implements context.ModuleContext {
   /// exports; the per-import filter is applied by the caller when it merges.
   /// Baking the filter into a cached env shared by every import of the URI
   /// would make the first importer's combinators decide what later ones see.
-  /// DGUB3 — keyed by [identityUri]; see [_loadStdlibModule].
+  /// Keyed by [identityUri]; see [_loadStdlibModule].
   LoadedModule _tryLoadBridgedModule(
     Uri uri,
     Uri identityUri,
@@ -627,7 +627,7 @@ class ModuleLoader implements context.ModuleContext {
     }
     // A library whose bridges are only re-exports, class aliases or function
     // typedefs counts too: a pure export barrel (`export 'src/a.dart';`) is a
-    // library a script imports like any other (ghfeatures3).
+    // library a script imports like any other.
     final owner = d4rt;
     if (owner == null) return false;
     return (owner.libraryReExports[uriString]?.isNotEmpty ?? false) ||
@@ -640,7 +640,7 @@ class ModuleLoader implements context.ModuleContext {
   /// under the combined `show` / `hide` filters. The port of tom_d4rt's
   /// `ModuleLoader._mergeReExports`: exec's loader registered each barrel's
   /// own content only, so a library reaching its names through a recorded
-  /// re-export had none of them (ghfeatures1000).
+  /// re-export had none of them.
   ///
   /// [visitedShows] maps each visited URI to the broadest `show` it was
   /// merged with (null: everything), so a URI reached first through a narrow
@@ -772,7 +772,7 @@ class ModuleLoader implements context.ModuleContext {
 
   /// Internal implementation that returns the full LoadedModule with environment.
   ///
-  /// DFUB10 — the real work lives in [_loadModuleInternal]; this wrapper only
+  /// The real work lives in [_loadModuleInternal]; this wrapper only
   /// guarantees that a *failed* load drops its in-flight registration, so an
   /// abandoned partial is never handed out on a later execute.
   ///
@@ -838,13 +838,13 @@ class ModuleLoader implements context.ModuleContext {
     Set<String>? showNames,
     Set<String>? hideNames,
   }) {
-    // DGUB3 — canonicalize filesystem module URIs to a single absolute spelling
+    // Canonicalize filesystem module URIs to a single absolute spelling
     // so reads, the read-permission gate and nested import resolution all use
     // the same (grant-matching) form. No-op for non-filesystem URIs (`dart:`,
     // `package:`, unresolvable relative).
     uri = _canonicalizeModuleUri(uri);
 
-    // DGUB3 — the cache is keyed by the symlink-resolved identity so different
+    // The cache is keyed by the symlink-resolved identity so different
     // spellings of the same underlying file dedupe to one cached module and
     // load exactly once. Reads still use `uri` (the caller's spelling).
     final identityUri = _moduleIdentityUri(uri);
@@ -868,7 +868,7 @@ class ModuleLoader implements context.ModuleContext {
       return _moduleCache[identityUri]!;
     }
 
-    // DFUB10 — a cycle: this module is already being loaded further up the
+    // A cycle: this module is already being loaded further up the
     // stack. Hand back its partial entry instead of recursing forever. The
     // partial's environments are the very objects the in-progress frame will
     // finish populating, and any merge taken from an incomplete export set is
@@ -884,11 +884,10 @@ class ModuleLoader implements context.ModuleContext {
     Logger.debug(
       "[ModuleLoader loadModule for $uri] Loading module: ${uri.toString()}",
     );
-    // GEN-100 (SCD52) — resolve stdlib and bridged modules, each into its own
+    // GEN-100 — resolve stdlib and bridged modules, each into its own
     // Environment, BEFORE falling through to source. The order is stdlib ->
-    // bridged -> source, and it is a sequence a reader can see. It used to be
-    // whatever the early returns inside `_fetchModuleSource` happened to do,
-    // which is how SCC14's `Undefined variable: Beep` was possible.
+    // bridged -> source, and it is a sequence a reader can see rather than
+    // whatever the early returns inside `_fetchModuleSource` happen to do.
     if (uri.scheme == 'dart') {
       final stdlibModule = _loadStdlibModule(uri, identityUri);
       if (stdlibModule != null) {
@@ -917,13 +916,13 @@ class ModuleLoader implements context.ModuleContext {
     SCompilationUnit ast = libraryUnit(uri, libraryAst);
 
     Environment moduleEnvironment = Environment(enclosing: globalEnvironment);
-    // Must also enclose globalEnvironment. DFUB10 — created here rather than
+    // Must also enclose globalEnvironment. Created here rather than
     // just before the export directives so the partial module published below
     // carries the SAME Environment instance that later receives this module's
     // local declarations; a cyclic importer therefore holds a live reference.
     Environment exportedEnvironment = Environment(enclosing: globalEnvironment);
 
-    // DFUB10 — publish the partial module BEFORE walking any directive, so a
+    // Publish the partial module BEFORE walking any directive, so a
     // cycle back to this URI terminates. Circular imports and exports are legal
     // Dart and must load; we support the cycle rather than rejecting it.
     final inFlight = _InFlightModule(
@@ -983,14 +982,14 @@ class ModuleLoader implements context.ModuleContext {
           if (prefix != null) {
             // For prefixed imports, create a filtered environment and define it
             // with the prefix. `shallowCopyFiltered` snapshots, so a cyclic
-            // import needs the same deferred replay as the plain case (DFUB10).
+            // import needs the same deferred replay as the plain case.
             _mergeFromModule(importedModule, () {
               Environment prefixedEnv = importedModule.exportedEnvironment
                   .shallowCopyFiltered(
                     showNames: showNames,
                     hideNames: hideNames,
                   );
-              // ghissues71: `import ... deferred as z` in a loaded library.
+              // `import ... deferred as z` in a loaded library.
               if (directive.isDeferred) prefixedEnv.markDeferred(prefix);
               moduleEnvironment.definePrefixedImport(prefix, prefixedEnv);
             });
@@ -1007,7 +1006,7 @@ class ModuleLoader implements context.ModuleContext {
                 hide: hideNames,
               ),
             );
-            // SCD4 (scd4_aicv): what an ambiguity is judged against. The
+            // What an ambiguity is judged against. The
             // surface is read when a lookup needs it, so a cyclic import that
             // is still loading is seen whole by then.
             moduleEnvironment.recordUnprefixedImport(
@@ -1024,7 +1023,7 @@ class ModuleLoader implements context.ModuleContext {
           Logger.error(
             "[ModuleLoader loadModule for $uri] Error processing import directive for '$importedUriString' from ${uri.toString()}: $e\nStackTrace: $s",
           );
-          // DFUB13 — the log line above has the owner/target context; the
+          // The log line above has the owner/target context; the
           // exception the caller actually sees did not. Attach it there too.
           if (e is D4rtException) {
             throw wrapDirectiveError(
@@ -1078,7 +1077,7 @@ class ModuleLoader implements context.ModuleContext {
     // The DeclarationVisitor only creates placeholders with empty constructor maps.
     // Bug-59: Without this, imported classes have no constructors available!
     //
-    // DFIN5 (dgub14, mirrors AstModuleLoader): static-field initializers are
+    // Mirrors AstModuleLoader: static-field initializers are
     // deferred until EVERY class and mixin is populated, so a `static final`
     // list that constructs a class declared later in the module does not fail
     // with "does not have an unnamed constructor".
@@ -1110,7 +1109,7 @@ class ModuleLoader implements context.ModuleContext {
       }
     }
 
-    // DFIN5 (dgub14, mirrors AstModuleLoader): extension type declarations.
+    // Mirrors AstModuleLoader: extension type declarations.
     // Without this pass an imported extension type's wrapper is never
     // registered, and its importer sees "Undefined variable".
     for (final declaration in ast.declarations) {
@@ -1131,15 +1130,15 @@ class ModuleLoader implements context.ModuleContext {
     );
 
     // PREPARATION OF THE EXPORTED ENVIRONMENT
-    // `exportedEnvironment` was created up-front (DFUB10) so cyclic importers
+    // `exportedEnvironment` was created up-front so cyclic importers
     // hold a live reference; here it finally receives this module's own
     // declarations, now that moduleEnvironment holds their initialized values.
-    // DFIN6 (dgub15): ONLY this module's own declarations. moduleEnvironment
+    // ONLY this module's own declarations. moduleEnvironment
     // also holds everything the module IMPORTED, and merging all of it
     // re-exported every import: with main -> a -> b, main could call a name
     // only b declares, which Dart rejects. What a module re-exports is what
     // its `export` directives name, merged below.
-    // ghissues91 (GitHub #32): without the module's unnamed extensions - an
+    // GitHub #32: without the module's unnamed extensions - an
     // unnamed extension is visible only in its own library.
     exportedEnvironment.importEnvironment(
       moduleEnvironment,
@@ -1223,7 +1222,7 @@ class ModuleLoader implements context.ModuleContext {
           Logger.error(
             "[ModuleLoader loadModule for $uri] Error processing export directive for '$exportedUriString' from ${uri.toString()}: $e\nStackTrace: $s",
           );
-          // DFUB13 — see the import branch. Barrels are where this matters
+          // See the import branch. Barrels are where this matters
           // most: the failing barrel is rarely the file the user was editing.
           if (e is D4rtException) {
             throw wrapDirectiveError(
@@ -1251,13 +1250,13 @@ class ModuleLoader implements context.ModuleContext {
       // Silently ignore if not found
     }
 
-    // DFUB10 — reuse the very instance the cyclic importers were handed, so
+    // Reuse the very instance the cyclic importers were handed, so
     // every reference to this module (partial or final) is the same object.
     final loadedModule = inFlight.partial;
     _moduleCache[identityUri] = loadedModule;
     _inFlightModules.remove(identityUri);
 
-    // DFUB10 — this module's exports are complete now, so replay every merge
+    // This module's exports are complete now, so replay every merge
     // that was taken from it while it was still incomplete. Replays are
     // idempotent: `importEnvironment` skips names already bound to the
     // identical value.
@@ -1276,7 +1275,7 @@ class ModuleLoader implements context.ModuleContext {
     return loadedModule;
   }
 
-  /// DFUB10 — the in-flight entry that owns [module], or null when the module
+  /// The in-flight entry that owns [module], or null when the module
   /// is fully loaded.
   ///
   /// The scan is over the current import-nesting depth (one entry per module on
@@ -1288,7 +1287,7 @@ class ModuleLoader implements context.ModuleContext {
     return null;
   }
 
-  /// DFUB10 — runs [merge] now and schedules a replay when [source] is only
+  /// Runs [merge] now and schedules a replay when [source] is only
   /// partially loaded.
   ///
   /// `Environment.importEnvironment` copies bindings at call time; a merge that
@@ -1321,31 +1320,29 @@ class ModuleLoader implements context.ModuleContext {
   ///
   /// GEN-100 — stdlib and bridged URIs are resolved by [_loadStdlibModule]
   /// and [_tryLoadBridgedModule] BEFORE this is called, so by the time a URI
-  /// arrives here it is either preloaded, on disk, or an error. Until SCD52
-  /// this function also performed every bridge registration as a side effect
-  /// and returned `''` so the caller parsed an empty unit — which is how
-  /// SCC14 met `Undefined variable: Beep`: the preloaded-sources check sat
-  /// ahead of the bridge check, so `'test:beep': ''` won and the bridged
-  /// names were never registered. Resolution order is now a visible sequence
-  /// in [_loadModuleInternal] rather than the order of early returns here.
+  /// arrives here it is either preloaded, on disk, or an error. It performs no
+  /// bridge registration: as a side effect here, behind the preloaded-sources
+  /// check, `'test:beep': ''` would win and the bridged names would never be
+  /// registered (`Undefined variable: Beep`). Resolution order is a visible
+  /// sequence in [_loadModuleInternal] rather than the order of early returns
+  /// here.
   String _fetchModuleSource(Uri uri) {
     final uriString = uri.toString();
     Logger.debug("[ModuleLoader] Fetching source for: $uriString");
 
-    // The preloaded sources. No bridge check is needed any more: a URI with
+    // The preloaded sources. No bridge check is needed: a URI with
     // bridged content never reaches this function.
     if (sources.containsKey(uriString)) {
       Logger.debug("[ModuleLoader] Source found for $uriString in sources.");
       return sources[uriString]!;
     }
 
-    // DGUB3 (mirrors tom_d4rt DFUB1) — when filesystem imports are enabled, a
-    // URI not in the preloaded sources may be read off disk. Relative URIs
-    // resolve against basePath; `file:` URIs read directly.
-    // DGUB3 (mirrors tom_d4rt DFUB2) — every on-disk read is gated by a
+    // As in tom_d4rt: when filesystem imports are enabled, a URI not in the
+    // preloaded sources may be read off disk. Relative URIs resolve against
+    // basePath; `file:` URIs read directly. Every on-disk read is gated by a
     // per-read FilesystemPermission check, which throws before any bytes are
-    // read. The stdlib branch this used to sit ahead of now runs earlier
-    // still, in [_loadModuleInternal], so a `dart:` URI never reaches here.
+    // read. The stdlib branch runs earlier, in [_loadModuleInternal], so a
+    // `dart:` URI never reaches here.
     if (allowFileSystemImports) {
       final fileUri = _resolveFileSystemUri(uri);
       if (fileUri != null) {
@@ -1369,7 +1366,7 @@ class ModuleLoader implements context.ModuleContext {
     Logger.error(
       "[ModuleLoader] Source not preloaded and not a recognized Dart standard library for URI: $uriString",
     );
-    // DFUB13 / DGUB3 — the reason a module could not be loaded decides the
+    // The reason a module could not be loaded decides the
     // message: a filesystem candidate reports either the disabled flag or the
     // path the loader looked at, a `package:` URI gets package-specific
     // guidance, and only the genuine leftovers get the generic stdlib tail.
@@ -1379,7 +1376,7 @@ class ModuleLoader implements context.ModuleContext {
   /// Registers every bridged definition for [uriString] into
   /// [targetEnvironment], and reports whether the URI had any.
   ///
-  /// SCD52 — lifted out of `_fetchModuleSource`, which registered into
+  /// Lifted out of `_fetchModuleSource`, which registered into
   /// `globalEnvironment` as a side effect of being asked for source text.
   /// The target is a parameter now, which is what lets a bridged URI own a
   /// module environment instead of leaking its names to every other module.
@@ -1407,12 +1404,12 @@ class ModuleLoader implements context.ModuleContext {
 
       // Which names this call has registered, and from which canonical source
       // library (not the import barrel), so a re-export of one declaration is
-      // registered once. EXECPORT1: these are per call, i.e. per module env.
-      // Kept on the loader they outlived the env they described: a second
-      // barrel re-exporting a declaration found it "already registered" and
-      // skipped it, so its own module env never got it and a library importing
-      // only that barrel read `Undefined variable`. tom_d4rt's per-module
-      // registration has no such skip.
+      // registered once. These are per call, i.e. per module env. Kept on
+      // the loader they would outlive the env they describe: a second barrel
+      // re-exporting a declaration would find it "already registered" and
+      // skip it, so its own module env would never get it and a library
+      // importing only that barrel would read `Undefined variable`. tom_d4rt's
+      // per-module registration has no such skip either.
       final registeredFunctions = <String, String>{};
       final registeredVariables = <String, String>{};
       final registeredGetters = <String, String>{};
@@ -1452,15 +1449,15 @@ class ModuleLoader implements context.ModuleContext {
               );
               continue;
             }
-            // EXECPORT1: two libraries registering an enum of one name is not
+            // Two libraries registering an enum of one name is not
             // an error here, as it is not for classes (B2 below) and not in
             // tom_d4rt's per-module registration. Flutter's bridge files
             // register WidgetState from three libraries; refusing the second
             // made a script importing two of them fail to load. Each library
             // gets its own module env, so register this one too, with its
             // source, and let the environment decide: one native enum is one
-            // type (ghissues21), two enums from two packages leave the bare
-            // name ambiguous (SCE25).
+            // type, two enums from two packages leave the bare
+            // name ambiguous.
             Logger.debug(
               " [execute] Same-name enum '$enumName' from a different "
               "source ($existingSourceUri vs $sourceUri); registering both.",
@@ -1557,7 +1554,7 @@ class ModuleLoader implements context.ModuleContext {
       }
 
       // GEN-078: class aliases (e.g. MaterialStateProperty → WidgetStateProperty),
-      // mirroring tom_d4rt's loader (sci2). This copy never registered them,
+      // mirroring tom_d4rt's loader. This copy never registered them,
       // so no bridged alias — class or enum — resolved in exec.
       if (d4rt != null) {
         for (final alias in d4rt!.classAliases) {
@@ -2159,7 +2156,7 @@ class ModuleLoader implements context.ModuleContext {
   }
 }
 
-/// The names a module offers another library (DFIN6): what its exported
+/// The names a module offers another library: what its exported
 /// environment carries before its `export` directives are applied - its own
 /// top-level names, without the library-private ones.
 ///
@@ -2172,7 +2169,7 @@ Set<String> _exportableNames(SCompilationUnit unit) => {
     if (!name.startsWith('_')) name,
 };
 
-/// The names a module declares at its top level (DFIN6). Imported names are
+/// The names a module declares at its top level. Imported names are
 /// not among them.
 Set<String> _ownTopLevelNames(SCompilationUnit unit) {
   final names = <String>{};

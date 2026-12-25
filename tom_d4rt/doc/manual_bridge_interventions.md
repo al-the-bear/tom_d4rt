@@ -35,7 +35,7 @@ alongside:
 There are exactly two homes for hand-written bridge code:
 
 | Location | Purpose |
-|----------|---------|
+| --- | --- |
 | `lib/src/d4rt_user_bridges/*.dart` | **Preferred.** Per-class overrides annotated with `@D4rtUserBridge(libraryPath, className)`. The generator's pre-scan finds them and folds them into the generated registration so a generated adapter is *replaced* by your override. |
 | `lib/src/d4rt_runtime_registrations.dart` | Imperative registrations that run after the generated bridges are installed — `D4.register*` calls and the `_Interpreted*` proxy/State classes they reference. Use this only for cross-cutting registrations that are not a single-class override. |
 
@@ -52,7 +52,7 @@ declare `static` override methods. The generator recognises a fixed set of
 override method names and substitutes them for the generated adapter:
 
 | Override method | Replaces |
-|-----------------|----------|
+| --- | --- |
 | `overrideConstructor` | the default (unnamed) constructor adapter |
 | `overrideConstructor<Name>` | a named constructor adapter |
 | `overrideMethod<Name>` | an instance method adapter |
@@ -82,7 +82,7 @@ Configure them via `buildkit.yaml` / the `@D4rtProxy` annotation family instead
 of adding code to `d4rt_runtime_registrations.dart`:
 
 | Pattern | How to get it now | Generator source |
-|---------|-------------------|------------------|
+| --- | --- | --- |
 | **Bridged supertype table** (`registerSupertypes`) | Automatic — emitted as `classSupertypes()` from analyzed supertypes. | `bridge_generator.dart` |
 | **Abstract-interface forwarding proxies** (`_Interpreted*` `implements` native abstract) | List the class under `proxyClasses:` → `D4rt*` proxy + `registerProxyFactories()`. | `proxy_generator.dart` |
 | **State / RenderBox lifecycle proxies** (mixin-gap variants) | `@D4rtProxy(mixinVariants: [...])`. | `state_proxy_generator.dart`, `render_box_proxy_generator.dart` |
@@ -91,7 +91,7 @@ of adding code to `d4rt_runtime_registrations.dart`:
 | **Type-arg proxy variants** (e.g. `CustomClipper<Path>` vs `<Rect>`) | `@D4rtProxy(typeArgVariants: [...])`. | `typearg_proxy_generator.dart` |
 | **Super-constructor-argument capture** | `@D4rtProxy(superArgDefaults: {...})`. | `superarg_proxy_generator.dart` |
 | **Generic method/static interceptor re-dispatch** | `GenericInterceptorConfig` in `buildkit.yaml`. | `generic_interceptor_generator.dart` |
-| **Relaxer / RC-2 breadth control** | `generateAllRelaxers`, `relaxerClasses`, `additionalRelaxerTypes`, `reducedTypeArgAllowlist` in `BridgeConfig`. | `relaxer_generator.dart` |
+| **Relaxer / generic-constructor breadth control** | `generateAllRelaxers`, `relaxerClasses`, `additionalRelaxerTypes`, `reducedTypeArgAllowlist` in `BridgeConfig`. | `relaxer_generator.dart` |
 
 > The runtime also ships **usage logging** (`D4RT_LOG_RELAXER_USAGE` /
 > `D4.usageLogSummary()`) and **enriched missing-bridge errors**

@@ -27,33 +27,29 @@ import 'package:tom_d4rt/d4rt.dart';
 /// `Environment._filterToMostSpecific` drop supertype matches — making
 /// dispatch more exact rather than less.
 ///
-/// SCB23 added the second block: the codec/converter half, which is the half
-/// scripts actually touch. Until then `utf8 is Codec`, `utf8 is Encoding` and
-/// `JsonEncoder() is Converter` all answered `false`. That half also carried
-/// the block's one real member loss — `Encoding.decodeStream` is declared on
-/// `Encoding` alone, so the three encodings could not reach it; the edge plus
-/// the adapter added to `EncodingConvert` is what restores it.
+/// The second block is the codec/converter half, which is the half scripts
+/// actually touch: without it `utf8 is Codec`, `utf8 is Encoding` and
+/// `JsonEncoder() is Converter` would all answer `false`. That half also
+/// carries a member: `Encoding.decodeStream` is declared on `Encoding` alone,
+/// so the three encodings reach it through the edge plus the adapter on
+/// `EncodingConvert`.
 ///
-/// **Each edge is declared ONCE**, exactly as the SDK declares it. This block
-/// used to spell out every closure by hand — `'JsonEncoder': ['Converter',
-/// 'StreamTransformerBase', 'StreamTransformer']` for a class the SDK declares
-/// as `implements Converter` — because [BridgedClass.isSubtypeOf] consulted the
-/// direct supertypes and ONE further hop and then stopped, so the three-hop
-/// answer came out `false`. That predicate now reads the full closure through
-/// [BridgedClass.transitiveSupertypeNames], the same walk the MEMBER lookup has
-/// always used, so the two mechanisms no longer disagree about depth and the
-/// hand-flattening is gone. Add a new converter by naming its immediate
-/// supertype only.
+/// **Each edge is declared ONCE**, exactly as the SDK declares it:
+/// `JsonEncoder` names `Converter` alone, as the SDK's `implements Converter`
+/// does. [BridgedClass.isSubtypeOf] reads the full closure through
+/// [BridgedClass.transitiveSupertypeNames], the same walk the MEMBER lookup
+/// uses, so the two mechanisms agree about depth and no closure is spelled out
+/// by hand. Add a new converter by naming its immediate supertype only.
 class ConvertHierarchyConvert {
   static void register() {
     BridgedClass.registerSupertypes(const {
-      // The sink half (SC9).
+      // The sink half.
       'StringConversionSink': ['ChunkedConversionSink'],
       'ByteConversionSink': ['ChunkedConversionSink'],
       'ChunkedConversionSink': ['Sink'],
       'ClosableStringSink': ['StringSink'],
 
-      // The codec half (SCB23). `abstract class Encoding extends
+      // The codec half. `abstract class Encoding extends
       // Codec<String, List<int>>`, and the three character encodings extend
       // `Encoding`. `JsonCodec` and `Base64Codec` extend `Codec` directly —
       // they are NOT encodings, and the tests pin that negative.
@@ -64,7 +60,7 @@ class ConvertHierarchyConvert {
       'JsonCodec': ['Codec'],
       'Base64Codec': ['Codec'],
 
-      // The converter half (SCB23). `abstract mixin class Converter<S, T>
+      // The converter half. `abstract mixin class Converter<S, T>
       // implements StreamTransformerBase<S, T>`; dart:async declares
       // `StreamTransformerBase -> StreamTransformer`, so the leaves reach
       // `StreamTransformer` three hops out through the registry walk.
