@@ -524,18 +524,18 @@ packages:
     dependency: "direct dev"
     description:
       name: tom_ast_generator
-      sha256: f4d45c962755d938d73b3056f111cc1b2b866fc4dbf832a23b8da5eb12848301
+      sha256: fa16ef0f3165053fcbabefc954f99eed03f8e7443e778fc4f5e965f2dceec86d
       url: "https://pub.dev"
     source: hosted
-    version: "0.2.17"
+    version: "0.2.21"
   tom_ast_model:
     dependency: transitive
     description:
       name: tom_ast_model
-      sha256: "2cf3b7f874af0935e0ba081969797398be1681a73422791ac4d8d338fbc78b04"
+      sha256: b30d6ba417e1bd8511d48e3bf36cd983a4d06bbde72ef8944f99cca9f20d4a92
       url: "https://pub.dev"
     source: hosted
-    version: "0.3.6"
+    version: "0.5.0"
   tom_build_base:
     dependency: transitive
     description:
@@ -548,10 +548,10 @@ packages:
     dependency: "direct main"
     description:
       name: tom_d4rt_ast
-      sha256: "6c7716fd7d1e5baa2f1bb3d44662482d73a7fab668d16b376a0972b573b70a53"
+      sha256: f59048116ddcfecee02a5be97f02bfa06c59620ca92321f76356d3b1f6e11d09
       url: "https://pub.dev"
     source: hosted
-    version: "0.276.1"
+    version: "0.278.0"
   tom_d4rt_flutter_ast:
     dependency: "direct main"
     description:

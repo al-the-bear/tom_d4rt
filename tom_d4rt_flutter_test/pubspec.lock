@@ -473,10 +473,10 @@ packages:
     dependency: "direct dev"
     description:
       name: tom_d4rt
-      sha256: "422f2ab20f7812824afeb9ba822f6f65c675e51807126033012f2cdd9696efe1"
+      sha256: c6fe8a301b632ded01f1336720d4623c8e8d92cbf68a97d2f6a81a5e0a03d272
       url: "https://pub.dev"
     source: hosted
-    version: "1.295.1"
+    version: "1.297.0"
   tom_d4rt_flutter:
     dependency: "direct main"
     description:
