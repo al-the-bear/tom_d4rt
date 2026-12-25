@@ -1,6 +1,11 @@
 # Changelog
 
-## 2.1.1
+## 2.1.2
+
+### Changed — bridges regenerated with tom_d4rt_generator 1.84.0
+
+The generated comments above the generic constructor factories no longer
+carry the `RC-2` label; no generated code changed. Requires tom_d4rt_ast 0.278.0, tom_d4rt_exec 1.65.1 and tom_ast_generator 0.2.21, their Dart 3.14 releases.
 
 ### Changed — shipped text states the current state (asis1)
 

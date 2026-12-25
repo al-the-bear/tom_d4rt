@@ -1,6 +1,6 @@
 // D4rt Bridge - Generated file, do not edit
 // Dartscript registration for flutter_material_bridges
-// Generated: 2026-12-11T18:10:08.965165 by tom_d4rt_generator 1.78.0
+// Generated: 2026-12-25T05:55:05.128176 by tom_d4rt_generator 1.84.0
 
 /// D4rt Bridge Registration for flutter_material_bridges
 library;
@@ -145,7 +145,7 @@ class FlutterMaterialBridges {
     // GEN-092: Register proxy factories for interface proxies
     proxy_factories.registerProxyFactories();
 
-    // RC-2: Register generic constructor factories
+    // Register generic constructor factories
     relaxer_factories.registerGenericConstructors();
     // GEN-079: Register relaxer wrapper factories
     relaxer_factories.registerRelaxers();

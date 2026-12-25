@@ -1,6 +1,11 @@
 # Changelog
 
-## 2.1.1
+## 2.1.2
+
+### Changed — bridges regenerated with tom_d4rt_generator 1.84.0
+
+The generated comments above the generic constructor factories no longer
+carry the `RC-2` label; no generated code changed.
 
 ### Changed — shipped text states the current state (asis1)
 

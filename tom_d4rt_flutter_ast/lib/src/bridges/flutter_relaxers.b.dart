@@ -1,4 +1,4 @@
-// Generated: 2026-12-24T20:12:50.691554 by tom_d4rt_generator 1.83.2
+// Generated: 2026-12-25T05:54:14.312128 by tom_d4rt_generator 1.84.0
 /// D4rt GEN-079 Relaxer Wrappers for flutter_material_bridges
 ///
 /// Auto-generated wrapper classes and factory functions for generic
@@ -56564,10 +56564,10 @@ void registerRelaxers() {
 }
 
 // =============================================================================
-// RC-2: Generic Constructor Registrations
+// Generic Constructor Registrations
 // =============================================================================
 
-/// RC-2: Register auto-generated generic constructor factories.
+/// Register auto-generated generic constructor factories.
 ///
 /// Enables scripts to construct generic classes with explicit type
 /// arguments (e.g., `GlobalKey<NavigatorState>()`). Uses chaining —

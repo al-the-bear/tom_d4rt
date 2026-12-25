@@ -1,5 +1,5 @@
-// Generated: 2026-12-24T20:13:00.841986 by tom_d4rt_generator 1.83.2
-/// D4rt RC-2 generic constructor factories for flutter_material_bridges, part 2 of 3 of `flutter_relaxers.b.dart`.
+// Generated: 2026-12-25T05:54:21.228839 by tom_d4rt_generator 1.84.0
+/// D4rt generic constructor factories for flutter_material_bridges, part 2 of 3 of `flutter_relaxers.b.dart`.
 ///
 /// The relaxer output is split into part files when it is too large for one file.
 ///
@@ -9,7 +9,7 @@ part of 'flutter_relaxers.b.dart';
 // ignore_for_file: unused_import, invalid_implementation_override, deprecated_member_use, sort_child_properties_last, invalid_use_of_protected_member, unnecessary_non_null_assertion, invalid_use_of_visible_for_testing_member, unused_local_variable, unintended_html_in_doc_comment, non_constant_identifier_names, unreachable_switch_case, must_call_super, no_logic_in_create_state, unused_field, unused_element, unnecessary_cast, no_leading_underscores_for_local_identifiers, prefer_is_empty, unnecessary_question_mark, empty_constructor_bodies, prefer_const_constructors_in_immutables, prefer_final_fields, use_key_in_widget_constructors, annotate_overrides, unnecessary_import
 // ignore_for_file: type=lint, strict_raw_type, inference_failure_on_instance_creation, inference_failure_on_function_invocation
 
-/// RC-2: Generic constructor factory for `DropdownMenuFormField<T>`.
+/// Generic constructor factory for `DropdownMenuFormField<T>`.
 Object? _rc2DropdownMenuFormField(
   dynamic visitor,
   List<Object?> positional,
@@ -1951,7 +1951,7 @@ Object? _rc2DropdownMenuFormField$leaf25(String typeName, dynamic visitor, Key? 
   };
 }
 
-/// RC-2: Generic constructor factory for `DropdownMenuItem<T>`.
+/// Generic constructor factory for `DropdownMenuItem<T>`.
 Object? _rc2DropdownMenuItem(
   dynamic visitor,
   List<Object?> positional,
@@ -3856,7 +3856,7 @@ Object? _rc2DropdownMenuItem$leaf25(String typeName, dynamic visitor, Key? key, 
   };
 }
 
-/// RC-2: Generic constructor factory for `EnumProperty<T>`.
+/// Generic constructor factory for `EnumProperty<T>`.
 Object? _rc2EnumProperty(
   dynamic visitor,
   List<Object?> positional,
@@ -3875,7 +3875,7 @@ Object? _rc2EnumProperty(
   };
 }
 
-/// RC-2: Generic constructor factory for `Factory<T>`.
+/// Generic constructor factory for `Factory<T>`.
 Object? _rc2Factory(
   dynamic visitor,
   List<Object?> positional,
@@ -5775,7 +5775,7 @@ Object? _rc2Factory$leaf25(String typeName, dynamic visitor, Object? constructor
   };
 }
 
-/// RC-2: Generic constructor factory for `FlagsSummary<T>`.
+/// Generic constructor factory for `FlagsSummary<T>`.
 Object? _rc2FlagsSummary(
   dynamic visitor,
   List<Object?> positional,
@@ -7680,7 +7680,7 @@ Object? _rc2FlagsSummary$leaf25(String typeName, dynamic visitor, String? name, 
   };
 }
 
-/// RC-2: Generic constructor factory for `FormField<T>`.
+/// Generic constructor factory for `FormField<T>`.
 Object? _rc2FormField(
   dynamic visitor,
   List<Object?> positional,
@@ -9590,7 +9590,7 @@ Object? _rc2FormField$leaf25(String typeName, dynamic visitor, Key? key, Object?
   };
 }
 
-/// RC-2: Generic constructor factory for `FormFieldState<T>`.
+/// Generic constructor factory for `FormFieldState<T>`.
 Object? _rc2FormFieldState(
   dynamic visitor,
   List<Object?> positional,
@@ -11489,7 +11489,7 @@ Object? _rc2FormFieldState$leaf25(String typeName, dynamic visitor) {
   };
 }
 
-/// RC-2: Generic constructor factory for `FutureBuilder<T>`.
+/// Generic constructor factory for `FutureBuilder<T>`.
 Object? _rc2FutureBuilder(
   dynamic visitor,
   List<Object?> positional,
@@ -13392,7 +13392,7 @@ Object? _rc2FutureBuilder$leaf25(String typeName, dynamic visitor, Key? key, Obj
   };
 }
 
-/// RC-2: Generic constructor factory for `GestureRecognizerFactoryWithHandlers<T>`.
+/// Generic constructor factory for `GestureRecognizerFactoryWithHandlers<T>`.
 Object? _rc2GestureRecognizerFactoryWithHandlers(
   dynamic visitor,
   List<Object?> positional,
@@ -13426,7 +13426,7 @@ Object? _rc2GestureRecognizerFactoryWithHandlers(
   };
 }
 
-/// RC-2: Generic constructor factory for `GlobalObjectKey<T>`.
+/// Generic constructor factory for `GlobalObjectKey<T>`.
 Object? _rc2GlobalObjectKey(
   dynamic visitor,
   List<Object?> positional,
@@ -13442,7 +13442,7 @@ Object? _rc2GlobalObjectKey(
   };
 }
 
-/// RC-2: Generic constructor factory for `HashedObserverList<T>`.
+/// Generic constructor factory for `HashedObserverList<T>`.
 Object? _rc2HashedObserverList(
   dynamic visitor,
   List<Object?> positional,
@@ -15341,7 +15341,7 @@ Object? _rc2HashedObserverList$leaf25(String typeName, dynamic visitor) {
   };
 }
 
-/// RC-2: Generic constructor factory for `HitTestEntry<T>`.
+/// Generic constructor factory for `HitTestEntry<T>`.
 Object? _rc2HitTestEntry(
   dynamic visitor,
   List<Object?> positional,
@@ -15360,7 +15360,7 @@ Object? _rc2HitTestEntry(
   };
 }
 
-/// RC-2: Generic constructor factory for `IndexedSlot<T>`.
+/// Generic constructor factory for `IndexedSlot<T>`.
 Object? _rc2IndexedSlot(
   dynamic visitor,
   List<Object?> positional,
@@ -15380,7 +15380,7 @@ Object? _rc2IndexedSlot(
   };
 }
 
-/// RC-2: Generic constructor factory for `InheritedModelElement<T>`.
+/// Generic constructor factory for `InheritedModelElement<T>`.
 Object? _rc2InheritedModelElement(
   dynamic visitor,
   List<Object?> positional,
@@ -17280,7 +17280,7 @@ Object? _rc2InheritedModelElement$leaf25(String typeName, dynamic visitor, Objec
   };
 }
 
-/// RC-2: Generic constructor factory for `IterableProperty<T>`.
+/// Generic constructor factory for `IterableProperty<T>`.
 Object? _rc2IterableProperty(
   dynamic visitor,
   List<Object?> positional,
@@ -19188,7 +19188,7 @@ Object? _rc2IterableProperty$leaf25(String typeName, dynamic visitor, String? na
   };
 }
 
-/// RC-2: Generic constructor factory for `KeySet<T>`.
+/// Generic constructor factory for `KeySet<T>`.
 Object? _rc2KeySet(
   dynamic visitor,
   List<Object?> positional,
@@ -19212,7 +19212,7 @@ Object? _rc2KeySet(
   };
 }
 
-/// RC-2: Generic constructor factory for `KeySet<T>.fromSet`.
+/// Generic constructor factory for `KeySet<T>.fromSet`.
 Object? _rc2KeySet_fromSet(
   dynamic visitor,
   List<Object?> positional,
@@ -19230,7 +19230,7 @@ Object? _rc2KeySet_fromSet(
   };
 }
 
-/// RC-2: Generic constructor factory for `LabeledGlobalKey<T>`.
+/// Generic constructor factory for `LabeledGlobalKey<T>`.
 Object? _rc2LabeledGlobalKey(
   dynamic visitor,
   List<Object?> positional,
@@ -19246,7 +19246,7 @@ Object? _rc2LabeledGlobalKey(
   };
 }
 
-/// RC-2: Generic constructor factory for `LayerHandle<T>`.
+/// Generic constructor factory for `LayerHandle<T>`.
 Object? _rc2LayerHandle(
   dynamic visitor,
   List<Object?> positional,
@@ -19281,7 +19281,7 @@ Object? _rc2LayerHandle(
   };
 }
 
-/// RC-2: Generic constructor factory for `LongPressDraggable<T>`.
+/// Generic constructor factory for `LongPressDraggable<T>`.
 Object? _rc2LongPressDraggable(
   dynamic visitor,
   List<Object?> positional,
@@ -19317,7 +19317,7 @@ Object? _rc2LongPressDraggable(
   };
 }
 
-/// RC-2: Generic constructor factory for `MaterialPage<T>`.
+/// Generic constructor factory for `MaterialPage<T>`.
 Object? _rc2MaterialPage(
   dynamic visitor,
   List<Object?> positional,
@@ -21226,7 +21226,7 @@ Object? _rc2MaterialPage$leaf25(String typeName, dynamic visitor, Widget? child,
   };
 }
 
-/// RC-2: Generic constructor factory for `MaterialPageRoute<T>`.
+/// Generic constructor factory for `MaterialPageRoute<T>`.
 Object? _rc2MaterialPageRoute(
   dynamic visitor,
   List<Object?> positional,
@@ -23134,7 +23134,7 @@ Object? _rc2MaterialPageRoute$leaf25(String typeName, dynamic visitor, Object? b
   };
 }
 
-/// RC-2: Generic constructor factory for `ModalBottomSheetRoute<T>`.
+/// Generic constructor factory for `ModalBottomSheetRoute<T>`.
 Object? _rc2ModalBottomSheetRoute(
   dynamic visitor,
   List<Object?> positional,
@@ -25054,7 +25054,7 @@ Object? _rc2ModalBottomSheetRoute$leaf25(String typeName, dynamic visitor, Objec
   };
 }
 
-/// RC-2: Generic constructor factory for `NavigatorPopHandler<T>`.
+/// Generic constructor factory for `NavigatorPopHandler<T>`.
 Object? _rc2NavigatorPopHandler(
   dynamic visitor,
   List<Object?> positional,
@@ -26958,7 +26958,7 @@ Object? _rc2NavigatorPopHandler$leaf25(String typeName, dynamic visitor, Key? ke
   };
 }
 
-/// RC-2: Generic constructor factory for `NotificationListener<T>`.
+/// Generic constructor factory for `NotificationListener<T>`.
 Object? _rc2NotificationListener(
   dynamic visitor,
   List<Object?> positional,
@@ -26988,7 +26988,7 @@ Object? _rc2NotificationListener(
   };
 }
 
-/// RC-2: Generic constructor factory for `ObjectFlagProperty<T>`.
+/// Generic constructor factory for `ObjectFlagProperty<T>`.
 Object? _rc2ObjectFlagProperty(
   dynamic visitor,
   List<Object?> positional,
@@ -28893,7 +28893,7 @@ Object? _rc2ObjectFlagProperty$leaf25(String typeName, dynamic visitor, String? 
   };
 }
 
-/// RC-2: Generic constructor factory for `ObjectFlagProperty<T>.has`.
+/// Generic constructor factory for `ObjectFlagProperty<T>.has`.
 Object? _rc2ObjectFlagProperty_has(
   dynamic visitor,
   List<Object?> positional,
@@ -30795,7 +30795,7 @@ Object? _rc2ObjectFlagProperty_has$leaf25(String typeName, dynamic visitor, Stri
   };
 }
 
-/// RC-2: Generic constructor factory for `ObserverList<T>`.
+/// Generic constructor factory for `ObserverList<T>`.
 Object? _rc2ObserverList(
   dynamic visitor,
   List<Object?> positional,
@@ -32694,7 +32694,7 @@ Object? _rc2ObserverList$leaf25(String typeName, dynamic visitor) {
   };
 }
 
-/// RC-2: Generic constructor factory for `PageRouteBuilder<T>`.
+/// Generic constructor factory for `PageRouteBuilder<T>`.
 Object? _rc2PageRouteBuilder(
   dynamic visitor,
   List<Object?> positional,
@@ -34606,7 +34606,7 @@ Object? _rc2PageRouteBuilder$leaf25(String typeName, dynamic visitor, RouteSetti
   };
 }
 
-/// RC-2: Generic constructor factory for `PageStorageKey<T>`.
+/// Generic constructor factory for `PageStorageKey<T>`.
 Object? _rc2PageStorageKey(
   dynamic visitor,
   List<Object?> positional,
@@ -36509,7 +36509,7 @@ Object? _rc2PageStorageKey$leaf25(String typeName, dynamic visitor, Object? valu
   };
 }
 
-/// RC-2: Generic constructor factory for `ParentDataElement<T>`.
+/// Generic constructor factory for `ParentDataElement<T>`.
 Object? _rc2ParentDataElement(
   dynamic visitor,
   List<Object?> positional,
@@ -36545,7 +36545,7 @@ Object? _rc2ParentDataElement(
   };
 }
 
-/// RC-2: Generic constructor factory for `PopScope<T>`.
+/// Generic constructor factory for `PopScope<T>`.
 Object? _rc2PopScope(
   dynamic visitor,
   List<Object?> positional,
@@ -38449,7 +38449,7 @@ Object? _rc2PopScope$leaf25(String typeName, dynamic visitor, Key? key, Widget? 
   };
 }
 
-/// RC-2: Generic constructor factory for `PopupMenuButton<T>`.
+/// Generic constructor factory for `PopupMenuButton<T>`.
 Object? _rc2PopupMenuButton(
   dynamic visitor,
   List<Object?> positional,
@@ -40379,7 +40379,7 @@ Object? _rc2PopupMenuButton$leaf25(String typeName, dynamic visitor, Key? key, O
   };
 }
 
-/// RC-2: Generic constructor factory for `PopupMenuButtonState<T>`.
+/// Generic constructor factory for `PopupMenuButtonState<T>`.
 Object? _rc2PopupMenuButtonState(
   dynamic visitor,
   List<Object?> positional,
@@ -42278,7 +42278,7 @@ Object? _rc2PopupMenuButtonState$leaf25(String typeName, dynamic visitor) {
   };
 }
 
-/// RC-2: Generic constructor factory for `PopupMenuItem<T>`.
+/// Generic constructor factory for `PopupMenuItem<T>`.
 Object? _rc2PopupMenuItem(
   dynamic visitor,
   List<Object?> positional,
@@ -44187,7 +44187,7 @@ Object? _rc2PopupMenuItem$leaf25(String typeName, dynamic visitor, Key? key, Obj
   };
 }
 
-/// RC-2: Generic constructor factory for `Radio<T>`.
+/// Generic constructor factory for `Radio<T>`.
 Object? _rc2Radio(
   dynamic visitor,
   List<Object?> positional,
@@ -46110,7 +46110,7 @@ Object? _rc2Radio$leaf25(String typeName, dynamic visitor, Key? key, Object? val
   };
 }
 
-/// RC-2: Generic constructor factory for `Radio<T>.adaptive`.
+/// Generic constructor factory for `Radio<T>.adaptive`.
 Object? _rc2Radio_adaptive(
   dynamic visitor,
   List<Object?> positional,
@@ -48034,7 +48034,7 @@ Object? _rc2Radio_adaptive$leaf25(String typeName, dynamic visitor, Key? key, Ob
   };
 }
 
-/// RC-2: Generic constructor factory for `RadioGroup<T>`.
+/// Generic constructor factory for `RadioGroup<T>`.
 Object? _rc2RadioGroup(
   dynamic visitor,
   List<Object?> positional,
