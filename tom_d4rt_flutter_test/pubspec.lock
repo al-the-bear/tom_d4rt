@@ -520,7 +520,7 @@ packages:
       path: "../tom_d4rt_flutter"
       relative: true
     source: path
-    version: "2.1.4"
+    version: "3.0.0"
   typed_data:
     dependency: transitive
     description:

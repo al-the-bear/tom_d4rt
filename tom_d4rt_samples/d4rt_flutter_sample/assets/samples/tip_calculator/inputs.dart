@@ -15,8 +15,7 @@
 // All callbacks are owned by the parent. This widget is stateful only
 // to host its `FocusNode`s (it does NOT own the controller — the
 // parent does that so the controller survives currency changes).
-// ignore: deprecated_member_use - tom_d4rt_flutter 2.1.0, which this sample resolves, bridges the in-SDK library; the sample moves to material_ui with the release that bridges it.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class TipInputs extends StatefulWidget {
   final TextEditingController billController;

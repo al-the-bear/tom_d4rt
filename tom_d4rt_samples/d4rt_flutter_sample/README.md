@@ -14,7 +14,7 @@
 A normal Flutter screen is Dart code that the Dart compiler turned into machine
 code before the app shipped. Changing it means recompiling and redeploying. This
 sample flips that around: it bundles the screen's *source text* and asks
-[`SourceFlutterD4rt`](https://pub.dev/packages/tom_d4rt_flutter) to interpret it
+[`FlutterD4rt`](https://pub.dev/packages/tom_d4rt_flutter) to interpret it
 on the spot. Because interpretation happens at runtime, the very same binary can
 render UI that was written — or changed — after the app was built. That is the
 foundation for shipping UI updates without an app-store round trip.
@@ -51,7 +51,7 @@ script's own `setState` drives later frames. The two richer examples
 Here is the entire `counter_app/main.dart` — a sample, not app code:
 
 ```dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'counter.dart';
 
 Widget build(BuildContext context) {
@@ -75,7 +75,7 @@ top-level `Widget build(BuildContext context)` function.** The app calls that
 function through the interpreter and renders whatever it returns.
 
 How can interpreted code create real `MaterialApp` and `Scaffold` instances? Via
-**bridges**. `SourceFlutterD4rt` registers the entire Flutter Material API as
+**bridges**. `FlutterD4rt` registers the entire Flutter Material API as
 bridged classes, so when the script says `Scaffold(appBar: ...)` the interpreter
 calls the genuine `Scaffold` constructor with the interpreted arguments. The
 script *thinks* it is writing Flutter; the bridges make that literally true.
@@ -84,7 +84,7 @@ script *thinks* it is writing Flutter; the bridges make that literally true.
 
 ## 2. Project layout
 
-```
+```text
 d4rt_flutter_sample/
 ├── lib/
 │   ├── main.dart                      # the app shell (tabbed home + host page)
@@ -175,7 +175,7 @@ snippet) and Files — never as a runnable entry in the Samples gallery.
 whose home is `CounterHome`, defined in `counter.dart`:
 
 ```dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class CounterHome extends StatefulWidget {
   const CounterHome({super.key});
@@ -232,7 +232,7 @@ The app builds exactly one interpreter and reuses it for every sample:
 class _D4rtFlutterSampleAppState extends State<D4rtFlutterSampleApp> {
   // Constructing it registers the full Flutter Material bridge surface and
   // calls finalizeBridges() — reusable across every sample we run.
-  final SourceFlutterD4rt _d4rt = SourceFlutterD4rt();
+  final FlutterD4rt _d4rt = FlutterD4rt();
 
   // Assets work the same on desktop and mobile, so we always read the bundled
   // snapshot rather than branching on platform.
@@ -241,7 +241,7 @@ class _D4rtFlutterSampleAppState extends State<D4rtFlutterSampleApp> {
 }
 ```
 
-Constructing `SourceFlutterD4rt` is where all the machinery is registered:
+Constructing `FlutterD4rt` is where all the machinery is registered:
 relaxers (which loosen interpreted argument types to the native ones the real
 constructors expect), runtime extensions, the `FlutterMaterialBridges` (every
 `dart:ui` / `painting` / `widgets` / `material` class), interface-proxy
@@ -256,7 +256,7 @@ out of every navigation.
 
 ## 6. From source to widget: `build` and `buildProgram`
 
-`SourceFlutterD4rt` exposes two related entry points. For a *single* source
+`FlutterD4rt` exposes two related entry points. For a *single* source
 string:
 
 ```dart
@@ -471,7 +471,7 @@ the same `buildProgram` path handle progressively more of Flutter.
 - **Write your own sample.** Drop a folder under `example/` whose `main.dart`
   exposes `Widget build(BuildContext context)`, re-run the bundler, and it
   appears in the gallery.
-- **Read the `SourceFlutterD4rt` API** in
+- **Read the `FlutterD4rt` API** in
   [`tom_d4rt_flutter`](https://pub.dev/packages/tom_d4rt_flutter) for `build`,
   `buildProgram`, `buildMultiFile`, and the `SampleSource` types.
 - **Compare with the CLI samples** (`d4rt_introduction_sample`,
