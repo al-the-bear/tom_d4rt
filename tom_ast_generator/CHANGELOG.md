@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.21
+
+### Changed — on the Dart 3.14 releases
+
+Requires tom_d4rt_ast 0.278.0 and tom_ast_model 0.5.0, their Dart 3.14
+releases; the tests resolve tom_d4rt_exec 1.65.1.
+
 ## 0.2.20
 
 ### Added — the deprecated Material and Cupertino URIs are bridged imports
