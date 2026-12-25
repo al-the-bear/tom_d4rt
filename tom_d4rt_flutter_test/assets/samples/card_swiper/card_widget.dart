@@ -10,7 +10,7 @@
 // Keeping the card stateless lets the deck wrap it in
 // `Transform`/`AnimatedPositioned`/`Hero` without it needing to know
 // where it is in the stack.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'swipe_controller.dart';
 

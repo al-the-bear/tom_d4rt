@@ -3,7 +3,7 @@
 // stable text so the testWidgets harness can drive mode changes
 // via `tap(find.text('Repel'))` without depending on icon
 // resolution inside the interpreter.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'field.dart';
 

@@ -144,7 +144,7 @@ context)` (NOT a `main()` function — the host calls `build` directly).
 A typical shape:
 
 ```dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'home.dart';
 
@@ -300,7 +300,7 @@ For a tiny app, one file is fine.
 Call:
 ```
 write_file(path="main.dart", content="""
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 Widget build(BuildContext context) {
   return MaterialApp(
@@ -356,7 +356,7 @@ Calls (in order):
 
 ```
 write_file(path="main.dart", content="""
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'home.dart';
 
@@ -387,7 +387,7 @@ String formatElapsed(int ms) {
 ```
 write_file(path="home.dart", content="""
 import 'dart:async';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'format.dart';
 

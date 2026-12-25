@@ -2,7 +2,7 @@
 //
 // Kept in its own file so `main.dart` reads cleanly as just the
 // `Widget build(BuildContext)` contract the harness expects.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'home.dart';
 

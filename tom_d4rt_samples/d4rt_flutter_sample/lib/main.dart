@@ -16,6 +16,7 @@
 // itself never touches the filesystem: relative imports are pre-resolved into
 // the in-memory sources map before `buildProgram` runs.
 
+// ignore: deprecated_member_use - tom_d4rt_flutter 2.1.0, which this sample resolves, bridges the in-SDK library; the sample moves to material_ui with the release that bridges it.
 import 'package:flutter/material.dart';
 import 'package:tom_d4rt_flutter/tom_d4rt_flutter.dart';
 
@@ -230,7 +231,7 @@ class _SamplesTabState extends State<SamplesTab>
                 )
               : ListView.separated(
                   itemCount: _samples.length,
-                  separatorBuilder: (_, __) => const Divider(height: 1),
+                  separatorBuilder: (_, _) => const Divider(height: 1),
                   itemBuilder: (context, i) {
                     final s = _samples[i];
                     return ListTile(

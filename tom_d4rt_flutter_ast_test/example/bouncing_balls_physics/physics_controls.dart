@@ -3,7 +3,7 @@
 // All interactive widgets carry a stable `Key('btn-…')` so the
 // testWidgets harness can drive them without relying on icon or
 // tooltip resolution inside the d4rt interpreter.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class PhysicsControls extends StatelessWidget {
   final bool paused;

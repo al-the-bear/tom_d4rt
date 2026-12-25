@@ -1,5 +1,5 @@
 // MaterialApp wrapper — theme + routing.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'home.dart';
 

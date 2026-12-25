@@ -11,7 +11,7 @@
 // ignore_for_file: avoid_print
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class LogTab extends StatefulWidget {
   const LogTab({super.key});

@@ -10,7 +10,7 @@
 // a true motion blur would require Picture/ui.Image plumbing which
 // the interpreter doesn't currently bridge. The trade-off is
 // noted in `home.dart`.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'field.dart';
 

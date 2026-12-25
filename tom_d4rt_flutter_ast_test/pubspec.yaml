@@ -8,11 +8,17 @@ publish_to: 'none'
 version: 1.0.0+1
 
 environment:
-  sdk: ^3.11.5
+  sdk: ^3.14.0
+  flutter: ">=3.50.0"
 
 dependencies:
   flutter:
     sdk: flutter
+
+  # Flutter 3.50 moved Material and Cupertino into these packages; the app's
+  # UI and its sample scripts use them, the libraries the bridges come from.
+  material_ui: ^1.14.0
+  cupertino_ui: ^1.1.8
 
   cupertino_icons: ^1.0.8
 

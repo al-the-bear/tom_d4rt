@@ -13,7 +13,7 @@
 /// Clicking "Send prompt" programmatically switches to the Log tab.
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
 import 'src/generator/generator_notifier.dart';

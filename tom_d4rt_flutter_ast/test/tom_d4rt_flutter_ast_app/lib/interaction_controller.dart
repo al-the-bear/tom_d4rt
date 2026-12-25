@@ -22,8 +22,7 @@ import 'dart:async';
 import 'dart:ui' as ui;
 
 import 'package:flutter/gestures.dart';
-// ignore: deprecated_member_use - Flutter 3.50 deprecates this barrel for material_ui / cupertino_ui; the move is 04a_flutterm8.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/scheduler.dart';
 

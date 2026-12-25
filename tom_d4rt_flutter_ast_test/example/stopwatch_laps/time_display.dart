@@ -6,7 +6,7 @@
 // interpreter would have to keep up with on every tick. The
 // elapsed-time text refreshes via `Timer.periodic` + setState on the
 // parent (50 ms cadence, two-decimal-second granularity).
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'format.dart';
 

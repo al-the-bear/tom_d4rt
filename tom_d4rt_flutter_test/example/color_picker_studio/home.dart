@@ -16,7 +16,7 @@
 // resulting hex value.
 //
 // ignore_for_file: avoid_print - print lines are the test trail.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'color_model.dart';
 import 'hex_field.dart';
@@ -41,8 +41,8 @@ class _ColorPickerStudioHomeState extends State<ColorPickerStudioHome> {
     _notifier = ValueNotifier<Color>(kInitialColor);
     _recents = ValueNotifier<List<Color>>(List<Color>.from(kDefaultPalette));
     print('picker.init hex=${colorToHex(kInitialColor)} '
-        'r=${kInitialColor.red} g=${kInitialColor.green} '
-        'b=${kInitialColor.blue} recents=${_recents.value.length}');
+        'r=${red8(kInitialColor)} g=${green8(kInitialColor)} '
+        'b=${blue8(kInitialColor)} recents=${_recents.value.length}');
   }
 
   @override
@@ -53,10 +53,10 @@ class _ColorPickerStudioHomeState extends State<ColorPickerStudioHome> {
   }
 
   bool _apply(Color next, String source) {
-    if (next.value == _notifier.value.value) return false;
+    if (next.toARGB32() == _notifier.value.toARGB32()) return false;
     _notifier.value = next;
     print('picker.$source hex=${colorToHex(next)} '
-        'r=${next.red} g=${next.green} b=${next.blue}');
+        'r=${red8(next)} g=${green8(next)} b=${blue8(next)}');
     return true;
   }
 

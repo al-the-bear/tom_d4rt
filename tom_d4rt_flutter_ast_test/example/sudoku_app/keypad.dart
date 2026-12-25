@@ -1,6 +1,6 @@
 // Number-entry keypad: digits 1..9 plus an erase button. Pure presentation
 // — all entry logic is handled by the callbacks the parent supplies.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class SudokuKeypad extends StatelessWidget {
   final void Function(int) onNumber;

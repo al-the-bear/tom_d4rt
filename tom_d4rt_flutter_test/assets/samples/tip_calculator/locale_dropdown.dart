@@ -5,7 +5,7 @@
 // harness can target the menu entry without depending on the symbol
 // glyph (which would otherwise drag in font/Unicode rendering
 // assumptions that the test bindings don't always honour).
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'currency.dart';
 

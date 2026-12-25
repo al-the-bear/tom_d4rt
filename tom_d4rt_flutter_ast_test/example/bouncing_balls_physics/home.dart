@@ -23,7 +23,7 @@
 // ignore_for_file: avoid_print — the print() lines are the test trail.
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'ball_painter.dart';
 import 'physics_controls.dart';

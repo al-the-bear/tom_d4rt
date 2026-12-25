@@ -15,7 +15,7 @@
 // even if multiple tiles are mid-dismiss.
 //
 // ignore_for_file: avoid_print
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'composer.dart';
 import 'filter_bar.dart';
@@ -133,7 +133,12 @@ class _TodoListHomeState extends State<TodoListHome> {
                           key: const Key('todo-list'),
                           itemCount: visible.length,
                           buildDefaultDragHandles: false,
-                          onReorder: (int oldIndex, int newIndex) {
+                          // onReorderItem gives the index after removing
+                          // the item; the mapping below takes it before.
+                          onReorderItem: (int oldIndex, int itemIndex) {
+                            final newIndex = itemIndex > oldIndex
+                                ? itemIndex + 1
+                                : itemIndex;
                             // Translate visible-list indices to
                             // full-list indices. With the All filter
                             // the visible list IS the full list, so

@@ -17,7 +17,7 @@
 //   `wizard.submit.done`
 //
 // ignore_for_file: avoid_print
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Total number of steps in the wizard. Centralised so the progress
 /// bar and the "Next/Submit" button branching can reuse the same
@@ -68,7 +68,7 @@ class WizardController extends ChangeNotifier {
   void update(String key, Object? value) {
     _data[key] = value;
     final repr = value is String ? value : value.toString();
-    final len = repr is String ? repr.length : 0;
+    final len = repr.length;
     print('wizard.update key="$key" len=$len');
     notifyListeners();
   }

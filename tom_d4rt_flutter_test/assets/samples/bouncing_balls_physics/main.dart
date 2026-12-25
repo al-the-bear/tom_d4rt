@@ -5,7 +5,7 @@
 // this file exposes that contract directly. When run as a real
 // Flutter app you can wrap it with `runApp((c) => build(c))` from
 // a separate launcher.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'home.dart';
 

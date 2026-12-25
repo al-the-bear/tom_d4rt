@@ -4,7 +4,7 @@
 // add button submits the trimmed text to the store and clears the
 // field. Blank submissions are dropped by the store but the field is
 // still cleared so the UI doesn't keep stale text around.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class TaskComposer extends StatefulWidget {
   final void Function(String text) onSubmit;

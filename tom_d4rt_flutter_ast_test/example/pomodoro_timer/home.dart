@@ -3,7 +3,7 @@
 // chip. The seed colour for the surrounding theme is owned by
 // [PomodoroApp]; this widget just consumes whatever `Theme.of(context)`
 // currently provides so it follows the cross-phase colour transition.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'phase_chip.dart';
 import 'session.dart';

@@ -10,7 +10,7 @@
 /// after adding or editing any `example/<name>/main.dart`.
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:tom_d4rt_flutter_ast/tom_d4rt_flutter_ast.dart';
 
 import 'src/bundle_app_page.dart';

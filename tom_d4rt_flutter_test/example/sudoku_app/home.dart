@@ -7,7 +7,7 @@
 // scheduler-phase guard in `StateUserBridge.overrideMethodSetState`
 // keeps the mid-frame `setState` hazard (original Bug-45) safe by
 // deferring via `addPostFrameCallback`.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'board.dart';
 import 'keypad.dart';

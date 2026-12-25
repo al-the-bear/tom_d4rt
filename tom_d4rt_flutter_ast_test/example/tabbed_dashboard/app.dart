@@ -2,7 +2,7 @@
 //
 // Kept as a tiny widget so `main.dart` stays as a one-liner and
 // the actual surface lives in `home.dart`.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'home.dart';
 

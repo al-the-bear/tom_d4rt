@@ -3,7 +3,7 @@
 /// so the two navigation modes (single scripts vs. full apps) coexist.
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../sample_apps_notifier.dart';
 

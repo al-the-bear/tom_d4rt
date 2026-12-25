@@ -22,7 +22,7 @@ library;
 import 'dart:async';
 import 'dart:io';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart'
     show LogicalKeyboardKey; // for tester.sendKey*Event in tron tests
 import 'package:flutter_test/flutter_test.dart';
@@ -150,7 +150,7 @@ void main() {
       // displayed text would stay frozen at "n = 0".
       await _runInZone(() async {
         const source = '''
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 Widget build(BuildContext context) {
   return MaterialApp(home: const Counter());
@@ -4822,7 +4822,7 @@ class _CounterState extends State<Counter> {
       // "Duplicate keys found".
       await _runInZone(() async {
         const source = '''
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 Widget build(BuildContext context) {
   return MaterialApp(home: const Demo());
@@ -4876,7 +4876,7 @@ class _DemoState extends State<Demo> {
         (tester) async {
       await _runInZone(() async {
         const source = '''
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 Widget build(BuildContext context) {
   final implicit = ValueKey('foo');
@@ -4912,7 +4912,7 @@ Widget build(BuildContext context) {
       // Simpler variant: just verify the print log captured the right index.
       await _runInZone(() async {
         const source = '''
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 Widget build(BuildContext context) {
   return MaterialApp(

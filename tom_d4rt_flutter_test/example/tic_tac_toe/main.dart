@@ -5,7 +5,7 @@
 // through the three cells draws across the board via an
 // `AnimationController` + `CustomPainter`. Scoreboard at the top tracks
 // X / O wins and draws across rounds.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'app.dart';
 

@@ -4,7 +4,7 @@
 // The line animates from its start point towards its end point as
 // `progress` advances from 0 → 1; the host widget feeds an
 // `AnimationController` value into `progress` via `AnimatedBuilder`.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 enum WinKind { row, column, diagDown, diagUp }
 

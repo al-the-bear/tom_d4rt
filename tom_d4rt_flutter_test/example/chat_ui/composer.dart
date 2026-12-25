@@ -8,7 +8,7 @@
 //   restored so the user can keep typing.
 // • The button is only enabled when the current text isn't empty
 //   after trimming.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class Composer extends StatefulWidget {
   final void Function(String) onSend;

@@ -3,7 +3,7 @@
 // Each segment gets a stable Text label that doubles as a target for
 // `find.text(...)` in tests. The button itself is keyed so the
 // surrounding container can be found independently.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'task.dart';
 

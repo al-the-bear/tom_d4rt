@@ -1,5 +1,5 @@
 import 'dart:math' as math;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'landmarks.dart';
 
@@ -88,7 +88,7 @@ class PlanPainter extends CustomPainter {
 
     // Cobblestone radial lines from the obelisk
     final radialPaint = Paint()
-      ..color = _stoneEdge.withOpacity(0.35)
+      ..color = _stoneEdge.withValues(alpha: 0.35)
       ..strokeWidth = 0.6;
     for (int i = 0; i < 16; i++) {
       final a = (i / 16) * 2 * math.pi;
@@ -166,7 +166,7 @@ class PlanPainter extends CustomPainter {
       if (lm.id == highlightId) {
         final r = rN(lm.hitRect).inflate(4);
         final ring = Paint()
-          ..color = Colors.redAccent.withOpacity(0.9)
+          ..color = Colors.redAccent.withValues(alpha: 0.9)
           ..style = PaintingStyle.stroke
           ..strokeWidth = 2.5;
         canvas.drawRRect(
@@ -213,7 +213,7 @@ class PlanPainter extends CustomPainter {
 
   void _drawParchmentGrid(Canvas c, Size s) {
     final paint = Paint()
-      ..color = const Color(0xFFB5A074).withOpacity(0.10)
+      ..color = const Color(0xFFB5A074).withValues(alpha: 0.10)
       ..strokeWidth = 0.5;
     const step = 24.0;
     for (double x = 0; x < s.width; x += step) {
@@ -265,7 +265,7 @@ class PlanPainter extends CustomPainter {
           ..color = _riverEdge);
     // little ripples
     final ripple = Paint()
-      ..color = Colors.white.withOpacity(0.4)
+      ..color = Colors.white.withValues(alpha: 0.4)
       ..strokeWidth = 0.8
       ..style = PaintingStyle.stroke;
     final rng = math.Random(3);
@@ -507,7 +507,7 @@ class PlanPainter extends CustomPainter {
 
   void _drawCompass(Canvas c, Size s) {
     final center = Offset(s.width - 26, 26);
-    c.drawCircle(center, 14, Paint()..color = Colors.white.withOpacity(0.85));
+    c.drawCircle(center, 14, Paint()..color = Colors.white.withValues(alpha: 0.85));
     c.drawCircle(
         center,
         14,

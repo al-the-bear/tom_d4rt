@@ -8,7 +8,7 @@
 // hands-free via the host app's autorun:
 //   flutter run -d macos --profile \
 //       --dart-define=AUTORUN_SAMPLE=profiler_field
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'home.dart';
 

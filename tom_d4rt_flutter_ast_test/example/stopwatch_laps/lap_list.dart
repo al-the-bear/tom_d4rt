@@ -3,7 +3,7 @@
 //
 // The fastest and slowest lap (by `splitMs`) get a small "FAST" /
 // "SLOW" chip so the user can spot their best and worst at a glance.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'format.dart';
 import 'lap.dart';

@@ -14,7 +14,7 @@
 // SnackBar. The sheet itself is read-only — the buttons exist to
 // exercise the sheet's tap targets in the tester, not to actually
 // send anything anywhere.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'note.dart';
 

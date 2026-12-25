@@ -10,7 +10,7 @@
 /// [TestRunner.jumpTo] and runs that script immediately.
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../test_runner.dart';
 import '../test_script_loader.dart';

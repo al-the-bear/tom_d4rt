@@ -12,7 +12,7 @@
 //   * Expression parser (two-pass operator precedence) script-side
 //   * `Future.microtask` deferred housekeeping after `=`
 //   * `LongPressGestureRecognizer` via `GestureDetector` on backspace
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'home.dart';
 

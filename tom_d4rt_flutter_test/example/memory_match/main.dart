@@ -14,7 +14,7 @@
 //     bridge surface modest)
 //   * Per-difficulty highscore stored in a `Map<Difficulty, int>`
 //     that survives Reset
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'home.dart';
 
