@@ -9,7 +9,7 @@
 // a pointer sequence. This file demonstrates the enum surface, the arena
 // resolution flow, contestant cards, recipes, and the most common pitfalls.
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('GestureDisposition Deep Demo executing');

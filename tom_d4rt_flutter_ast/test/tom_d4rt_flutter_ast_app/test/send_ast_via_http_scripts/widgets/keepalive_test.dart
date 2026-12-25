@@ -4,7 +4,7 @@
 // Covers KeepAlive, KeepAliveNotification, KeepAliveHandle, AutomaticKeepAlive,
 // and the AutomaticKeepAliveClientMixin pattern (explained, since mixins on a
 // StatefulWidget are not user-authored in this harness).
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 

@@ -10,7 +10,7 @@
 // The build entry point is `dynamic build(BuildContext context)`. There is no
 // `main()` and no `runApp()` — the harness wraps and mounts the result.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
 // ---------------------------------------------------------------------------

@@ -2,7 +2,7 @@
 // D4rt Flutter demo: MainAxisAlignment - child distribution along main axis
 // Visual comparison of all 6 values in Row/Column, practical nav bar layouts,
 // and real-world spacing patterns for responsive design.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ---------------------------------------------------------------------------
 // Color theme constants

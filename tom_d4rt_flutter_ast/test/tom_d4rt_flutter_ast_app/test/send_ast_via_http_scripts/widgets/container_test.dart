@@ -3,7 +3,7 @@
 // Container is the swiss-army composite widget that wraps Padding, Align,
 // DecoratedBox, ConstrainedBox, and Transform. This demo walks through every
 // major visual capability with twelve dedicated sections.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('Container Deep Demo executing');

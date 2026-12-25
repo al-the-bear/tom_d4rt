@@ -3,7 +3,7 @@
 // Demonstrates LayoutBuilder, OrientationBuilder, and responsive patterns
 // that leverage the layout callback mechanism under the hood.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // Helper: builds a gradient header banner
 Widget _buildHeader() {

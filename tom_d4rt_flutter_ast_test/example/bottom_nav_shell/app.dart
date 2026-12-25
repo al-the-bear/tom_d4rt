@@ -3,7 +3,7 @@
 // follows the flag) while exposing the same notifier through the
 // `ThemeScope` ancestor for descendants that want to read or toggle
 // the flag.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'home.dart';
 import 'theme_scope.dart';

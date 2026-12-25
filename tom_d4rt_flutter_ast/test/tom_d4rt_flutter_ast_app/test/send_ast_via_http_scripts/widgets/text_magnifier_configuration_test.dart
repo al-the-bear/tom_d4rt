@@ -4,7 +4,7 @@
 // selection on touch platforms. The atelier metaphor frames the
 // configuration as a bench of optical instruments: brass-rimmed lenses,
 // ruby index marks, and calibrated cross-sections.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'dart:math' as math;
 
 // Closed 2026-04-29 — two stacked Fa1 sub-pockets:

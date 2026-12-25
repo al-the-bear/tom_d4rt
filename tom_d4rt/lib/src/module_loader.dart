@@ -7,6 +7,7 @@ import 'package:analyzer/dart/analysis/features.dart';
 import 'package:tom_d4rt/src/stdlib/convert.dart';
 import 'package:tom_d4rt/src/declared_names.dart';
 import 'package:tom_d4rt/src/execution_run.dart';
+import 'package:tom_d4rt/src/moved_library_uris.dart';
 import 'package:tom_d4rt/src/stdlib/isolate.dart';
 import 'package:tom_d4rt/src/stdlib/math.dart';
 import 'package:tom_d4rt/src/stdlib/collection.dart';
@@ -27,7 +28,7 @@ class LoadedModule {
   LoadedModule(this.uri, this.ast, this.environment, this.exportedEnvironment);
 }
 
-/// DFUB10 — a module whose load is still in flight.
+/// A module whose load is still in flight.
 ///
 /// Registered before a module's import/export directives are walked, so that a
 /// cyclic re-entry gets this partial entry back instead of recursing forever.
@@ -55,9 +56,9 @@ class ModuleLoader {
   /// The scope the entry script's own declarations live in, enclosing
   /// [globalEnvironment]: the script sees everything registered there (the
   /// stdlib, bridges, what its imports bring in), while a loaded module, whose
-  /// environment encloses [globalEnvironment] too, does not see the script
-  /// (ghissues14: a library that named something it neither declares nor
-  /// imports found a same-named script declaration).
+  /// environment encloses [globalEnvironment] too, does not see the script (a
+  /// library that names something it neither declares nor imports must not
+  /// find a same-named script declaration).
   late final Environment scriptEnvironment = Environment(
     enclosing: globalEnvironment,
   );
@@ -92,7 +93,7 @@ class ModuleLoader {
     );
   }
 
-  /// DFUB10 — modules currently being loaded, keyed by the same identity URI as
+  /// Modules currently being loaded, keyed by the same identity URI as
   /// [_moduleCache]. A URI is present here only between the start of its
   /// directive processing and its completion.
   final Map<Uri, _InFlightModule> _inFlightModules = {};
@@ -110,7 +111,7 @@ class ModuleLoader {
   /// consulted by [D4rt.checkPermission], from the run's Zone.)
   D4rtExecutionContext? executionContext;
 
-  /// DFUB1 — base directory for resolving relative filesystem imports.
+  /// Base directory for resolving relative filesystem imports.
   ///
   /// When [allowFileSystemImports] is enabled, a scheme-less relative import
   /// URI is resolved against `Directory(basePath).absolute.uri` before reading
@@ -118,11 +119,11 @@ class ModuleLoader {
   /// resolution (absolute `file:` URIs still resolve on their own).
   final String? basePath;
 
-  /// DFUB1 — when true, [_fetchModuleSource] may read a module's source from
+  /// When true, [_fetchModuleSource] may read a module's source from
   /// the filesystem (via [_resolveFileSystemUri]) if the URI is not already in
   /// [sources] and the resolved file exists. Defaults to `false` (sandboxed:
   /// only preloaded [sources] and bridged/stdlib modules are visible). The
-  /// per-read FilesystemPermission gate is layered on top in DFUB2.
+  /// per-read FilesystemPermission gate is layered on top.
   final bool allowFileSystemImports;
 
   Uri?
@@ -168,7 +169,7 @@ class ModuleLoader {
   /// shared warm parent (immutable, per allowed-set), so a cached module env
   /// carries no per-execution state. Only consulted when
   /// [sharedBridgedModuleEnvironments] is non-null. When `null` the per-loader
-  /// path uses [globalEnvironment] as before.
+  /// path uses [globalEnvironment].
   final Environment? sharedModuleEnclosing;
 
   /// Step #2 — invoked once each time a bridged module env is *built* (a cache
@@ -218,7 +219,7 @@ class ModuleLoader {
   /// re-parses and re-populates [_moduleCache] as usual.
   void releaseLoadedModules() {
     _moduleCache.clear();
-    // DFUB10 — nothing may be mid-load at this point; clearing guards against a
+    // Nothing may be mid-load at this point; clearing guards against a
     // previously abandoned partial being handed out on the next execute.
     _inFlightModules.clear();
   }
@@ -247,7 +248,7 @@ class ModuleLoader {
     );
   }
 
-  /// DFUB1 — resolves an import [uri] to a filesystem `file:` URI, or returns
+  /// Resolves an import [uri] to a filesystem `file:` URI, or returns
   /// `null` when it is not a filesystem candidate.
   ///
   /// - `file:` URIs resolve to themselves (already absolute on disk).
@@ -269,7 +270,7 @@ class ModuleLoader {
     return Directory(basePath!).absolute.uri.resolveUri(uri);
   }
 
-  /// DFUB3 — canonicalizes a module [uri] to a single absolute spelling so the
+  /// Canonicalizes a module [uri] to a single absolute spelling so the
   /// URI that flows through source reads, the read-permission gate and nested
   /// import resolution is always the same absolute `file:` form.
   ///
@@ -282,8 +283,8 @@ class ModuleLoader {
   /// the caller's directory spelling, so a [FilesystemPermission] granted on a
   /// (possibly symlinked) directory keeps matching the read. Symlink/real-path
   /// identity for cache deduplication is handled separately by
-  /// [_moduleIdentityUri]. (Canonicalizing permission grants to real paths is
-  /// tracked in dgub5.)
+  /// [_moduleIdentityUri]. Permission grants are not canonicalized to real
+  /// paths.
   Uri _canonicalizeModuleUri(Uri uri) {
     final fileUri = _resolveFileSystemUri(uri);
     if (fileUri == null) {
@@ -292,7 +293,7 @@ class ModuleLoader {
     return File.fromUri(fileUri).absolute.uri;
   }
 
-  /// DFUB3 — computes the deduplication identity for a module [uri] used as the
+  /// Computes the deduplication identity for a module [uri] used as the
   /// [_moduleCache] key, so different spellings of the same underlying file —
   /// including symlinked directories/files and `..`/`.` segments — collapse to
   /// a single cached module instance and load exactly once.
@@ -329,13 +330,13 @@ class ModuleLoader {
 
     // Define dangerous modules that require permissions
     if (uriString == 'dart:io') {
-      // SCE206: EITHER capability admits the import. `dart:io` holds the
-      // filesystem AND every network class, and the gate used to ask only
-      // "is ANY filesystem access granted?" — so a script granted
-      // `NetworkPermission` and nothing else could not import the library its
-      // grant is for. SCD170 put a `NetworkPermission` check on every
-      // socket-acquiring call and a `FilesystemPermission` check already sits
-      // on every file operation, so the import is not where either capability
+      // EITHER capability admits the import. `dart:io` holds the
+      // filesystem AND every network class, and a gate asking only "is ANY
+      // filesystem access granted?" would keep a script granted
+      // `NetworkPermission` and nothing else from importing the library its
+      // grant is for. A `NetworkPermission` check sits on every
+      // socket-acquiring call and a `FilesystemPermission` check sits on
+      // every file operation, so the import is not where either capability
       // is enforced: a network-only script names `File` and still cannot touch
       // one. Both questions are scope-free — no path, no host, no operation —
       // because the import has none to ask about.
@@ -344,7 +345,7 @@ class ModuleLoader {
         'pathAgnostic': true,
       });
       final hasNetwork = d4rt!.checkPermission({'type': 'network'});
-      // DFIN3: process execution lives in dart:io too, so a script granted
+      // Process execution lives in dart:io too, so a script granted
       // only ProcessRunPermission can import the library its grant is for.
       final hasProcess = d4rt!.checkPermission({
         'type': 'process',
@@ -373,7 +374,7 @@ class ModuleLoader {
   ///
   /// A library whose bridges are only re-exports, class aliases or function
   /// typedefs counts too: a pure export barrel (`export 'src/a.dart';`) is a
-  /// library a script imports like any other (ghfeatures3). Aliases and
+  /// library a script imports like any other. Aliases and
   /// typedefs are lists, scanned only when no keyed registry matched.
   bool _hasBridgedContentForUri(String uriString) {
     if (bridgedEnumDefinitions.containsKey(uriString) ||
@@ -392,6 +393,29 @@ class ModuleLoader {
         owner.functionTypedefs.any((typedef) => typedef.library == uriString);
   }
 
+  /// The deprecated library URIs this run's script imported, each warned
+  /// about once.
+  final Set<String> _warnedMovedLibraries = {};
+
+  /// The library an import of [uri] loads: [uri] itself, or, for a library
+  /// Flutter 3.50 moved into a standalone package ([movedLibraryUris]), the
+  /// library that replaced it - when no bridge declares [uri] and a bridge
+  /// declares the new URI. The first such import of each URI in a run warns
+  /// through [D4rt.onWarning].
+  Uri resolveMovedLibrary(Uri uri) {
+    final oldUri = uri.toString();
+    final newUri = movedLibraryUris[oldUri];
+    if (newUri == null ||
+        _hasBridgedContentForUri(oldUri) ||
+        !_hasBridgedContentForUri(newUri)) {
+      return uri;
+    }
+    if (_warnedMovedLibraries.add(oldUri)) {
+      (d4rt?.onWarning ?? print)(movedLibraryWarning(oldUri, newUri));
+    }
+    return Uri.parse(newUri);
+  }
+
   // ===========================================================================
   // GEN-100: Per-module / per-stdlib environment loading
   // Mirrors AstModuleLoader._loadStdlibModule and _tryLoadBridgedModule.
@@ -403,15 +427,15 @@ class ModuleLoader {
   /// The `dart:` libraries this loader can register on demand.
   ///
   /// Exposed read-only so a guard can drive off the production list rather
-  /// than a copy of it. SCC76 needs to register every stdlib module into one
-  /// environment to check for duplicate bridge names, and a hardcoded copy of
-  /// this list in a test would decay silently — which is the same failure the
-  /// guard itself exists to prevent, one level up.
+  /// than a copy of it. The duplicate-name guard registers every stdlib module
+  /// into one environment to check for duplicate bridge names, and a hardcoded
+  /// copy of this list in a test would decay silently — which is the same
+  /// failure the guard itself exists to prevent, one level up.
   static Iterable<String> get stdlibModuleNames => _stdlibRegistrars.keys;
 
   /// Every stdlib library's bridges in one environment, built once per
-  /// process (SCF44). See [Environment.latentBridgeLookup]. One environment is
-  /// sound because SCC76 holds the stdlib modules free of duplicate names.
+  /// process. See [Environment.latentBridgeLookup]. One environment is
+  /// sound because a guard holds the stdlib modules free of duplicate names.
   static final Environment _latentStdlib = () {
     final all = Environment();
     for (final register in _stdlibRegistrars.values) {
@@ -431,7 +455,7 @@ class ModuleLoader {
   ///
   /// Precise (the default): the exact type, else the bridge whose name or
   /// `nativeNames` equals the type's name (without type arguments, a leading
-  /// underscore or an `Impl` suffix). [structural]: SCC49's suffix rule, which
+  /// underscore or an `Impl` suffix). [structural]: the suffix rule, which
   /// the caller asks only after the imported scope's own suffix rule missed —
   /// so an imported library still wins at each tier, and widening to every
   /// library never lets a guess outrank a declared match.
@@ -591,7 +615,7 @@ class ModuleLoader {
   /// Aliases whose target was not in their module environment yet, while a
   /// bridged module's environment is built; null outside a build.
   ///
-  /// ghfeatures2: an alias's target may come from a library the module
+  /// An alias's target may come from a library the module
   /// re-exports (`material.dart`'s `MaterialStateProperty` names
   /// `widgets.dart`'s `WidgetStateProperty`), and the aliases are registered
   /// before the re-exports are merged. Such an alias is retried after the
@@ -655,9 +679,9 @@ class ModuleLoader {
       }
       try {
         final bridgedEnum = libEnum.enumDefinition.buildBridgedEnum();
-        // SCE25: the declaring URI travels with the registration, so a
+        // The declaring URI travels with the registration, so a
         // same-name enum from a second package is ambiguous rather than
-        // last-wins — the rule classes have had since tcca19.
+        // last-wins, the rule classes follow too.
         targetEnvironment.defineBridgedEnum(
           bridgedEnum,
           sourceUri: libEnum.sourceUri ?? uriString,
@@ -738,7 +762,7 @@ class ModuleLoader {
             BridgedClass(
               nativeType: Function,
               name: typedef.name,
-              // SCD137 — carries through when the generator emitted it.
+              // Carries through when the generator emitted it.
               typedefRequiredPositional: typedef.requiredPositional,
               typedefMaxPositional: typedef.maxPositional,
             ),
@@ -892,9 +916,8 @@ class ModuleLoader {
           );
           // GEN-056d FIX: surface the unresolved-onType case via the same
           // error-collection channel used by the legacy registration branch
-          // at line ~1286 below. Previously this path silently dropped the
-          // error, so `D4rt.validateRegistrations()` returned an empty list
-          // even when an extension targeted an unknown type.
+          // at line ~1286 below, so `D4rt.validateRegistrations()` reports
+          // an extension that targets an unknown type.
           if (collectRegistrationErrors) {
             accumulatedRegistrationErrors.add(
               "Could not resolve type '${definition.onTypeName}' for extension '$extName'.",
@@ -1018,7 +1041,7 @@ class ModuleLoader {
     return {...?outer, ...?inner};
   }
 
-  /// DFUB10 — the in-flight entry that owns [module], or null when the module
+  /// The in-flight entry that owns [module], or null when the module
   /// is fully loaded.
   ///
   /// The scan is over the current import-nesting depth (one entry per module on
@@ -1030,7 +1053,7 @@ class ModuleLoader {
     return null;
   }
 
-  /// DFUB10 — runs [merge] now and schedules a replay when [source] is only
+  /// Runs [merge] now and schedules a replay when [source] is only
   /// partially loaded.
   ///
   /// `Environment.importEnvironment` copies bindings at call time; a merge that
@@ -1044,7 +1067,7 @@ class ModuleLoader {
 
   /// Loads (or returns the cached) module for [uri].
   ///
-  /// DFUB10 — the real work lives in [_loadModule]; this wrapper only
+  /// The real work lives in [_loadModule]; this wrapper only
   /// guarantees that a *failed* load drops its in-flight registration. Without
   /// it a module that threw part-way would stay registered as "in progress"
   /// forever, and a later `execute()` on the same loader would silently be
@@ -1058,7 +1081,14 @@ class ModuleLoader {
     Set<String>? showNames,
     Set<String>? hideNames,
   }) {
-    if (executionContext case final ExecutionRun run) run.checkImport(uri);
+    final requested = uri;
+    uri = resolveMovedLibrary(uri);
+    if (executionContext case final ExecutionRun run) {
+      // The URI the script wrote and, for a moved library, the one loaded:
+      // a host that refuses either refuses the import.
+      run.checkImport(requested);
+      if (uri != requested) run.checkImport(uri);
+    }
     final LoadedModule module;
     _loadDepth++;
     try {
@@ -1110,13 +1140,13 @@ class ModuleLoader {
     Set<String>? showNames,
     Set<String>? hideNames,
   }) {
-    // DFUB3 — canonicalize filesystem module URIs to a single absolute spelling
+    // Canonicalize filesystem module URIs to a single absolute spelling
     // so reads, the read-permission gate and nested import resolution all use
     // the same (grant-matching) form. No-op for non-filesystem URIs (`dart:`,
     // `package:`, unresolvable relative).
     uri = _canonicalizeModuleUri(uri);
 
-    // DFUB3 — the cache is keyed by the symlink-resolved identity so different
+    // The cache is keyed by the symlink-resolved identity so different
     // spellings of the same underlying file (relative vs absolute, symlinked
     // directory/file vs real path) dedupe to one cached module and load exactly
     // once. Reads still use `uri` (the caller's spelling) above.
@@ -1141,7 +1171,7 @@ class ModuleLoader {
       return _moduleCache[identityUri]!;
     }
 
-    // DFUB10 — a cycle: this module is already being loaded further up the
+    // A cycle: this module is already being loaded further up the
     // stack. Hand back its partial entry instead of recursing forever. The
     // partial's environments are the very objects the in-progress frame will
     // finish populating, and any merge taken from an incomplete export set is
@@ -1185,13 +1215,13 @@ class ModuleLoader {
     CompilationUnit ast = parseLibrary(uri, sourceCode);
 
     Environment moduleEnvironment = Environment(enclosing: globalEnvironment);
-    // Must also enclose globalEnvironment. DFUB10 — created here rather than
+    // Must also enclose globalEnvironment. Created here rather than
     // just before the export directives so the partial module published below
     // carries the SAME Environment instance that later receives this module's
     // local declarations; a cyclic importer therefore holds a live reference.
     Environment exportedEnvironment = Environment(enclosing: globalEnvironment);
 
-    // DFUB10 — publish the partial module BEFORE walking any directive, so a
+    // Publish the partial module BEFORE walking any directive, so a
     // cycle back to this URI terminates. Circular imports and exports are legal
     // Dart and must load; we support the cycle rather than rejecting it.
     final inFlight = _InFlightModule(
@@ -1214,9 +1244,11 @@ class ModuleLoader {
           continue;
         }
         try {
-          Uri resolvedImportUri = uri.resolve(
-            importedUriString,
-          ); // Resolve relative to the current module's URI
+          // Resolve relative to the current module's URI; a moved library's
+          // old URI names the library that replaced it.
+          Uri resolvedImportUri = resolveMovedLibrary(
+            uri.resolve(importedUriString),
+          );
           Logger.debug(
             "[ModuleLoader loadModule for $uri]   Importing from ${uri.toString()}: URI '$importedUriString', resolved to '${resolvedImportUri.toString()}'",
           );
@@ -1273,7 +1305,7 @@ class ModuleLoader {
                 hide: hideNames,
               ),
             );
-            // SCD4 (scd4_aicv): what an ambiguity is judged against. The
+            // What an ambiguity is judged against. The
             // surface is read when a lookup needs it, so a cyclic import that
             // is still loading is seen whole by then.
             moduleEnvironment.recordUnprefixedImport(
@@ -1290,7 +1322,7 @@ class ModuleLoader {
           Logger.error(
             "[ModuleLoader loadModule for $uri] Error processing import directive for '$importedUriString' from ${uri.toString()}: $e\nStackTrace: $s",
           );
-          // DFUB13 — the log line above has the owner/target context; the
+          // The log line above has the owner/target context; the
           // exception the caller actually sees did not. Attach it there too.
           if (e is D4rtException) {
             throw wrapDirectiveError(
@@ -1345,7 +1377,7 @@ class ModuleLoader {
       }
     }
 
-    // SCE130: run it HERE as well, before enums and classes. A class's
+    // Run it HERE as well, before enums and classes. A class's
     // type-parameter bounds, and those of its methods, are resolved when the
     // class is populated below and are never re-extracted, so an alias bound
     // on either — `typedef N = num; class Box<T extends N>` — had to resolve
@@ -1386,7 +1418,7 @@ class ModuleLoader {
     }
     moduleInterpreter.runDeferredStaticInitializers();
 
-    // SCD100: type aliases. After classes, enums and extension types so an
+    // Type aliases. After classes, enums and extension types so an
     // alias can name one, and BEFORE functions so their annotations can name an
     // alias — a return type written through an alias used to report
     // `Type 'I' not found.` and the program never ran. Run to a FIXPOINT so
@@ -1435,15 +1467,15 @@ class ModuleLoader {
     );
 
     // PREPARATION OF THE EXPORTED ENVIRONMENT
-    // `exportedEnvironment` was created up-front (DFUB10) so cyclic importers
+    // `exportedEnvironment` was created up-front so cyclic importers
     // hold a live reference; here it finally receives this module's own
     // declarations, now that moduleEnvironment holds their initialized values.
-    // DFIN6 (dgub15): ONLY this module's own declarations. moduleEnvironment
+    // ONLY this module's own declarations. moduleEnvironment
     // also holds everything the module IMPORTED, and merging all of it
     // re-exported every import: with main -> a -> b, main could call a name
     // only b declares, which Dart rejects. What a module re-exports is what
     // its `export` directives name, merged below.
-    // ghissues91 (GitHub #32): without the module's unnamed extensions - an
+    // GitHub #32: without the module's unnamed extensions - an
     // unnamed extension is visible only in its own library.
     exportedEnvironment.importEnvironment(
       moduleEnvironment,
@@ -1525,7 +1557,7 @@ class ModuleLoader {
           Logger.error(
             "[ModuleLoader loadModule for $uri] Error processing export directive for '$exportedUriString' from ${uri.toString()}: $e\nStackTrace: $s",
           );
-          // DFUB13 — see the import branch. Barrels are where this matters
+          // See the import branch. Barrels are where this matters
           // most: the failing barrel is rarely the file the user was editing.
           if (e is D4rtException) {
             throw wrapDirectiveError(
@@ -1553,15 +1585,15 @@ class ModuleLoader {
       // Silently ignore if not found
     }
 
-    // DFUB10 — reuse the very instance the cyclic importers were handed, so
+    // Reuse the very instance the cyclic importers were handed, so
     // every reference to this module (partial or final) is the same object.
     final loadedModule = inFlight.partial;
-    // DFUB3 — key by the symlink-resolved identity so a later load via a
+    // Key by the symlink-resolved identity so a later load via a
     // different spelling of the same file hits this cached instance.
     _moduleCache[identityUri] = loadedModule;
     _inFlightModules.remove(identityUri);
 
-    // DFUB10 — this module's exports are complete now, so replay every merge
+    // This module's exports are complete now, so replay every merge
     // that was taken from it while it was still incomplete. Replays are
     // idempotent: `importEnvironment` skips names already bound to the
     // identical value.
@@ -1614,10 +1646,10 @@ class ModuleLoader {
       return sources[uriString]!;
     }
 
-    // DFUB1 — when filesystem imports are enabled, a URI not in the preloaded
+    // When filesystem imports are enabled, a URI not in the preloaded
     // sources may be read off disk. Resolves relative URIs against basePath;
     // `file:`/absolute URIs read directly.
-    // DFUB2 — every on-disk read is gated by a per-read FilesystemPermission
+    // Every on-disk read is gated by a per-read FilesystemPermission
     // check (`_checkFileSystemSourceReadPermission`); an ungranted read throws
     // before any bytes are read.
     if (allowFileSystemImports) {
@@ -1757,7 +1789,7 @@ class ModuleLoader {
 
         try {
           final bridgedEnum = definition.buildBridgedEnum();
-          // SCE25: see the sibling call above.
+          // See the sibling call above.
           globalEnvironment.defineBridgedEnum(
             bridgedEnum,
             sourceUri: sourceUri,
@@ -2223,7 +2255,7 @@ class ModuleLoader {
       }
     }
 
-    // DFUB2 — the source could not be resolved. Produce a message specific to
+    // The source could not be resolved. Produce a message specific to
     // WHY it failed so callers get an actionable diagnostic.
     Logger.error(
       "[ModuleLoader] Source not preloaded and not a recognized Dart standard library for URI: $uriString",
@@ -2231,7 +2263,7 @@ class ModuleLoader {
     throw _missingModuleSourceError(uri);
   }
 
-  /// DFUB2 — builds a diagnostic for a module source that could not be
+  /// Builds a diagnostic for a module source that could not be
   /// resolved, distinguishing the reason:
   ///
   /// - a filesystem candidate with [allowFileSystemImports] disabled → the
@@ -2241,8 +2273,8 @@ class ModuleLoader {
   /// - a `package:` URI → package-specific guidance (preload or bridge it);
   /// - anything else → the generic "not preloaded / not a stdlib" message.
   ///
-  /// The path-scope canonicalization (`..` traversal) is hardened separately
-  /// in DFUB11; the platform io/web split is DFUB12.
+  /// The path-scope canonicalization (`..` traversal) and the platform io/web
+  /// split are handled separately.
   SourceCodeD4rtException _missingModuleSourceError(Uri uri) {
     final uriString = uri.toString();
     final fileUri = _resolveFileSystemUri(uri);
@@ -2279,7 +2311,7 @@ class ModuleLoader {
     );
   }
 
-  /// DFUB2 — gates a filesystem module-source read behind a
+  /// Gates a filesystem module-source read behind a
   /// [FilesystemPermission] read check.
   ///
   /// The resolved [fileUri] is normalized to an absolute path and matched
@@ -2340,12 +2372,12 @@ class ModuleLoader {
     // Bridge packages may depend on stdlib types (e.g., DCli uses Platform
     // from dart:io). In real Dart, these would be transitively available.
     // We auto-load stdlib modules to find the type.
-    // Derived from [_stdlibRegistrars] rather than written out again. It WAS
-    // written out again, and the copy had already drifted: it was missing
-    // `isolate`, so a bridge package depending on a `dart:isolate` type found
-    // nothing here while every other stdlib module was tried. Two lists of the
-    // same thing is the shape SCC76 guards one level up, and it does not stop
-    // being that shape because these are closures.
+    // Derived from [_stdlibRegistrars] rather than written out again: a
+    // second list drifts — one missing `isolate` would leave a bridge package
+    // depending on a `dart:isolate` type finding nothing here while every
+    // other stdlib module was tried. Two lists of the same thing is the shape
+    // the duplicate-name guard catches one level up, and closures do not make
+    // it any safer.
     for (final entry in _stdlibRegistrars.entries) {
       if (_autoLoadedStdlibs.contains(entry.key)) continue;
 
@@ -2502,14 +2534,11 @@ class ModuleLoader {
         .where((e) => e.diagnosticCode.severity == DiagnosticSeverity.ERROR)
         .toList();
     if (errors.isNotEmpty) {
-      // SCE111: two defects behind the sentence SCE111 went to converge on,
-      // both measured rather than inferred. The location read `ligne`/`colonne`
-      // — the only French left in the package, and inconsistent with the
-      // direct-source path in `d4rt_base.dart`, which is the same report for
-      // the same event one caller over. And `join("\\n")` in a double-quoted
-      // string is an escaped backslash followed by `n`, not a newline, so four
-      // diagnostics arrived as ONE run-on line containing the characters `\\n`.
-      // The direct-source path has always joined with a real newline.
+      // The same report, in the same words, as the direct-source path in
+      // `d4rt_base.dart` gives for the same event one caller over: the
+      // location in English, and each diagnostic on its own line, joined with
+      // a real newline (`join("\\n")` in a double-quoted string would be an
+      // escaped backslash followed by `n`).
       final errorMessages = errors
           .map((e) {
             final location = result.lineInfo.getLocation(e.offset);
@@ -2623,7 +2652,7 @@ class ModuleLoader {
   }
 }
 
-/// The names a module offers another library (DFIN6): what its exported
+/// The names a module offers another library: what its exported
 /// environment carries before its `export` directives are applied - its own
 /// top-level names, without the library-private ones.
 ///
@@ -2636,7 +2665,7 @@ Set<String> _exportableNames(CompilationUnit unit) => {
     if (!name.startsWith('_')) name,
 };
 
-/// The names a module declares at its top level (DFIN6). Imported names are
+/// The names a module declares at its top level. Imported names are
 /// not among them.
 Set<String> _ownTopLevelNames(CompilationUnit unit) {
   final names = <String>{};

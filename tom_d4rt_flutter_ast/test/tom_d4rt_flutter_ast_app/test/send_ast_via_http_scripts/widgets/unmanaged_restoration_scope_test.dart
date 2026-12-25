@@ -13,7 +13,7 @@
 //
 // Harness contract: build(BuildContext) returns a MaterialApp ->
 // Scaffold -> SafeArea -> SingleChildScrollView -> Column tree.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('UnmanagedRestorationScope deep demo executing');

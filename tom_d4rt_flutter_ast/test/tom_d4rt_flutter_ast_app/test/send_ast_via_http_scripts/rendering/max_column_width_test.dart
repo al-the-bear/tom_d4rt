@@ -3,7 +3,7 @@
 // larger of two TableColumnWidth values. Visual comparison of FixedColumnWidth,
 // FractionColumnWidth, IntrinsicColumnWidth, FlexColumnWidth and how
 // MaxColumnWidth combines them for responsive data tables.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ---------------------------------------------------------------------------
 // Color theme constants

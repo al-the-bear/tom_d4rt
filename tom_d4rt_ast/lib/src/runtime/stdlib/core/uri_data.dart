@@ -2,7 +2,7 @@ import 'dart:convert';
 
 import 'package:tom_d4rt_ast/runtime.dart';
 
-/// SC10: `dart:core` [UriData] — the payload of a `data:` URI.
+/// `dart:core` [UriData] — the payload of a `data:` URI.
 ///
 /// `Uri.dataFromString` / `Uri.dataFromBytes` were already bridged, so without
 /// this class the interpreter could produce a data URI it had no way to read
@@ -103,8 +103,8 @@ class UriDataCore {
         return (target as UriData).isEncoding(positionalArgs[0] as Encoding);
       },
       'contentAsString': (visitor, target, positionalArgs, namedArgs, _) {
-        // The encoding is a *named* parameter, so any positional argument
-        // here is a mistake -- previously it was silently discarded.
+        // The encoding is a *named* parameter, so any positional argument here
+        // is a mistake, and it is reported rather than discarded.
         if (positionalArgs.isNotEmpty) {
           throw RuntimeD4rtException(
             'UriData.contentAsString takes no positional arguments; '

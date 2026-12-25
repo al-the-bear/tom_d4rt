@@ -4,7 +4,7 @@
 // back into view when the user starts scrolling backward. It hides on forward
 // scroll and reappears on reverse scroll, giving the "floating toolbar" UX
 // pattern seen in many mobile apps.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('SliverFloatingHeader Deep Demo executing');

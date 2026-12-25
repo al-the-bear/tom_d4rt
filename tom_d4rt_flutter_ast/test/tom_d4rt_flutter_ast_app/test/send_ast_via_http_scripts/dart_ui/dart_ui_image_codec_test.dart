@@ -4,7 +4,7 @@
 // Image is the core class for decoded raster images in the engine
 import 'dart:ui' as ui;
 import 'dart:typed_data';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('=== Image & Codec Deep Demo ===');

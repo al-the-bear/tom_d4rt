@@ -23,7 +23,7 @@
 // returning MaterialApp. No main(), no runApp().
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Theme — Conductor's baton / orchestra seating chart

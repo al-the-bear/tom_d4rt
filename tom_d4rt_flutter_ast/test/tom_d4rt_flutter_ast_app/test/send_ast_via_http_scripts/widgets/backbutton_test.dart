@@ -1,7 +1,7 @@
 // ignore_for_file: unused_field, unused_local_variable, unused_element, prefer_const_constructors, prefer_const_literals_to_create_immutables, sort_child_properties_last
 //
 // BackButton visual deep demo.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // Design tokens.
 

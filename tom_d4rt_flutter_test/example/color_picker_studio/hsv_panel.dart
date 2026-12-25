@@ -4,7 +4,7 @@
 // `rgbToHsv`, fires `onChanged(Color)` back through `hsvToRgb` when a
 // slider moves. The panel never owns state; the parent's
 // `ValueNotifier<Color>` is the single source of truth.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'color_model.dart';
 
@@ -25,7 +25,7 @@ class HsvPanel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final hsv = rgbToHsv(color.red, color.green, color.blue);
+    final hsv = rgbToHsv(red8(color), green8(color), blue8(color));
     final h = hsv[0];
     final s = hsv[1];
     final v = hsv[2];

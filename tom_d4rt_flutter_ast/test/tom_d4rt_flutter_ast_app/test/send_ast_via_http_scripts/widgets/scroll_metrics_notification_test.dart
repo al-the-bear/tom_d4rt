@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // -----------------------------------------------------------------------------
 // ScrollMetricsNotification — extent changes without a scroll
@@ -22,7 +22,7 @@ import 'package:flutter/material.dart';
 // Hard constraints in effect:
 //   - d4rt AST harness style: a top-level `dynamic build(BuildContext context)`
 //     function returning a MaterialApp. No `main()` / `runApp()`.
-//   - Only `package:flutter/material.dart` imported.
+//   - Only `package:material_ui/material_ui.dart` imported.
 //   - Uses `debugPrint` instead of `print`.
 //   - Colors use `withValues(alpha: ...)` instead of `withOpacity`.
 // -----------------------------------------------------------------------------

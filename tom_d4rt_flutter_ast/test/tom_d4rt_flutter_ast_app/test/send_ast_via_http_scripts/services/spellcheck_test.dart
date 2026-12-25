@@ -14,7 +14,7 @@
 // `StatefulBuilder`, which lets a reader pick a suggestion and watch the
 // preview update without using a top-level `setState`.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
 // ─────────────────────────────────────────────────────────────────────────

@@ -38,7 +38,7 @@
 // physics.dart only. No top-level helper classes; data is inlined as const
 // or local lists. Every visual is a Container/Row/Column/Text composition.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/physics.dart';
 
 dynamic build(BuildContext context) {

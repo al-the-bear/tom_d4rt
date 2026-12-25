@@ -5,7 +5,7 @@
 // Deep Demo: A theatrical stage with layered backdrops, scrims, actors and
 // spotlights. Each Stack is a stage; each child is a piece of scenery, an
 // actor, or a lighting cue that lives on its own plane.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('Stack Deep Demo executing — curtain up on the theatrical stage');

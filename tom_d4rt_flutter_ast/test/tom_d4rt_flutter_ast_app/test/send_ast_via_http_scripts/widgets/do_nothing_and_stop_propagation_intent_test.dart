@@ -32,11 +32,11 @@
 //  THE FLUTTER `services` IMPORT BELOW is required because the
 //  shortcut keys (`LogicalKeyboardKey`, `LogicalKeySet`) live in
 //  `package:flutter/services.dart` and are NOT re-exported by
-//  `package:flutter/material.dart`. This is the documented and
+//  `package:material_ui/material_ui.dart`. This is the documented and
 //  conventional approach across the framework's own examples.
 // =====================================================================
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart'; // for LogicalKeyboardKey / LogicalKeySet
 
 // ─────────────────────────────────────────────────────────────────────

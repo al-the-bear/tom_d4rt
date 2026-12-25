@@ -45,7 +45,7 @@ dependencies:
 dart pub add tom_d4rt
 ```
 
-Requires Dart SDK `^3.5.0`. The only runtime dependencies are `analyzer: ^8.0.0` and `pub_semver: ^2.2.0`.
+Requires Dart SDK `^3.14.0`. The only runtime dependencies are `analyzer: ^14.5.0` and `pub_semver: ^2.2.0`.
 
 ## Features
 
@@ -448,6 +448,8 @@ A `BridgedClass` wraps a native Dart type. When the interpreter encounters `new 
 ### Module loader
 
 `ModuleLoader` manages a map of package URI to source string. When an `import` directive is processed, it parses the target source, runs pass 1 and pass 2 in that module's own `Environment`, and merges the exported names (respecting `show`/`hide`) into the importing scope. Bridged libraries are registered into a per-module environment without requiring a source string. `registerLibraryReExport` lets bridge packages model `export` directives so transitive re-exports are automatically resolved.
+
+The deprecated Flutter URIs `package:flutter/material.dart` and `package:flutter/cupertino.dart` load `package:material_ui/material_ui.dart` and `package:cupertino_ui/cupertino_ui.dart` when only the new libraries are bridged, with one warning per run through `D4rt.onWarning` ([user guide](doc/d4rt_user_guide.md#deprecated-material-and-cupertino-uris)).
 
 ### Key types exposed from `package:tom_d4rt/tom_d4rt.dart`
 

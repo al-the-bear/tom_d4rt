@@ -24,7 +24,7 @@
 //   * uses `debugPrint`, never bare `print`;
 //   * uses `withValues(alpha: …)` instead of the deprecated `.withOpacity`.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ---------------------------------------------------------------------------
 // Entry point expected by the harness.

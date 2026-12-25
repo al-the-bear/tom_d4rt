@@ -29,11 +29,9 @@ const d4rtgenOptions = <OptionDefinition>[
     description:
         'Rewrite every generated file, also one whose code is unchanged',
   ),
-  // SCE51: on by default. scd13_ahcm shipped it opt-in and said not to choose
-  // the default before the semantics had been exercised on real consumers.
-  // That sweep ran every d4rtgen consumer in the workspace — all 13 verify
-  // clean, nothing needed allowlisting — against a binary whose verification
-  // actually runs, which no compiled build before 1.39.0 did.
+  // On by default. Every d4rtgen consumer in the workspace — all 13 — verifies
+  // clean against a binary whose verification actually runs, with nothing
+  // allowlisted.
   //
   // It is not free: a few seconds on a small consumer, one to two minutes on
   // the flutter twins (18 generated files each). That cost is the point rather

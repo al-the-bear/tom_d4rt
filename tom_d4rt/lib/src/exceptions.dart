@@ -181,7 +181,7 @@ abstract class D4rtException implements Exception {
 
   /// Whether [message] already names which module failed to load which target.
   ///
-  /// DFUB13. `loadModule` recurses, so every frame on the way out could prepend
+  /// `loadModule` recurses, so every frame on the way out could prepend
   /// its own "Failed to load ..." prefix to the same underlying error. Only the
   /// innermost frame knows the file that actually contains the bad directive,
   /// so [wrapDirectiveError] sets this when it adds context and consults it to
@@ -267,17 +267,15 @@ class RuntimeD4rtException extends D4rtException {
   /// constructor or variable that the receiver does not have — as opposed to
   /// something failing inside a member that was found.
   ///
-  /// SCE77. The gap audit decides whether a member exists by classifying the
-  /// error the interpreter produced, and it did that by MATCHING THE TEXT
-  /// against a hand-written list of wordings. Nothing connected that list to
-  /// the places the interpreter throws from, so a wording the list did not
-  /// know made a whole column silently unfalsifiable: the probe ran, the error
-  /// arrived, and it was scored as *reachable*. That happened twice in
-  /// consecutive todos — SCD36's `Cannot access property 'x' on target of type
-  /// _Foo` left the return-type pass reporting 0 of 411 while blind to every
-  /// gap it existed to find, and SCD39's operator wording did the same to the
-  /// operator column. Both were found by planting a defect; no passing test
-  /// could have found either.
+  /// The gap audit decides whether a member exists by classifying the error
+  /// the interpreter produced. MATCHING THE TEXT against a hand-written list
+  /// of wordings would leave that list connected to nothing at the places the
+  /// interpreter throws from, so a wording the list did not know would make a
+  /// whole column silently unfalsifiable: the probe runs, the error arrives,
+  /// and it is scored as *reachable*. A wording such as `Cannot access
+  /// property 'x' on target of type _Foo` would leave the return-type pass
+  /// reporting no gaps while blind to every gap it exists to find, and only a
+  /// planted defect, never a passing test, would show it.
   ///
   /// This flag is the tie. It is set by [RuntimeD4rtException.resolutionFailure]
   /// at the throw site, so the set of resolution failures is STRUCTURAL rather
@@ -285,10 +283,9 @@ class RuntimeD4rtException extends D4rtException {
   ///
   /// WHY A FLAG AND A NAMED CONSTRUCTOR RATHER THAN A SUBTYPE. Every `catch`
   /// clause and every `is RuntimeD4rtException` test in both trees keeps
-  /// working unchanged, which SCE67 established is load-bearing: the supertype
-  /// there was ADDED, not swapped, precisely because the hierarchy is consulted
-  /// for control flow in eight places per visitor. A new subtype would have
-  /// changed what those sites see.
+  /// working unchanged, which is load-bearing: the hierarchy is consulted for
+  /// control flow in eight places per visitor, and a new subtype would change
+  /// what those sites see.
   final bool isResolutionFailure;
 
   /// A runtime error meaning THE NAME DID NOT RESOLVE.
@@ -314,41 +311,37 @@ class RuntimeD4rtException extends D4rtException {
 /// **This is a control-flow signal, and that is the reason it exists.** Eight
 /// sites in each mirrored visitor have to distinguish "the member is genuinely
 /// absent, so try extension-method resolution" from "the member was found and
-/// something inside it failed, so propagate that". Before SCC28 they made that
-/// decision with `e.message.contains("Undefined property '$name'")` — a
-/// formatted, human-readable diagnostic used as a branch condition. The wording
-/// was therefore load-bearing: rewording it, in either tree, silently disabled
+/// something inside it failed, so propagate that". Making that decision with
+/// `e.message.contains("Undefined property '$name'")` would use a formatted,
+/// human-readable diagnostic as a branch condition and make the wording
+/// load-bearing: rewording it, in either tree, would silently disable
 /// extension methods for every receiver kind routed through the edited site,
 /// with no analyzer error and a *wrong answer* rather than a crash as the
 /// symptom.
 ///
-/// [memberName] carries what the message used to spell, so the message is free
-/// to change. It is compared exactly (`e.memberName == name`) where the old code
-/// asked for a substring, which also removes the case where a member whose name
-/// merely *appeared* in an unrelated diagnostic took the extension branch.
+/// [memberName] carries the name, so the message is free to change. It is
+/// compared exactly (`e.memberName == name`), never as a substring, so a
+/// member whose name merely *appears* in an unrelated diagnostic does not take
+/// the extension branch.
 ///
 /// **A subtype of [RuntimeD4rtException], deliberately.** Between a raise site
 /// and the site that inspects it sit roughly forty `on RuntimeD4rtException`
-/// clauses, most of which only re-wrap and re-throw. Making this a sibling type
-/// would have required changing all of them in one commit; making it a subtype
-/// let the conversion land raise site by raise site, with every intermediate
-/// state working. `toString()` is inherited too, so the diagnostics are
-/// unchanged to the byte and no message assertion needed rewriting.
+/// clauses, most of which only re-wrap and re-throw. As a subtype it passes
+/// through all of them unchanged, where a sibling type would need every one
+/// changed. `toString()` is inherited too, so its diagnostics read exactly as
+/// a [RuntimeD4rtException]'s do.
 ///
 /// Not to be confused with [D4rtNoSuchMethodError], which the *final* lookup
 /// failures raise — the ones reached after extension resolution and any user
 /// `noSuchMethod` have had their chance. This type marks the intermediate
 /// failures, the ones that are still a question rather than an answer.
-/// **Catchable as `NoSuchMethodError`, like [D4rtNoSuchMethodError] (sce67).**
-/// Asking a receiver for a member it does not have used to report two ways
-/// decided by the member KIND rather than by anything a script can see: a
-/// missing METHOD raised [D4rtNoSuchMethodError] and was catchable as the SDK
-/// type, a missing GETTER raised this and was not. So
-/// `try { ... } on NoSuchMethodError catch (_)` handled one half of the same
-/// failure and missed the other. F-SCC8-5's reasoning — "a missing member is
-/// the same failure real Dart reports at runtime, and asserting the SDK
-/// supertype means a script can catch it the way it would catch the real one"
-/// — does not stop applying at getters.
+/// **Catchable as `NoSuchMethodError`, like [D4rtNoSuchMethodError].**
+/// A missing METHOD raises [D4rtNoSuchMethodError] and a missing GETTER
+/// raises this, and both are catchable as the SDK type, so
+/// `try { ... } on NoSuchMethodError catch (_)` handles both halves of the
+/// same failure, whatever the member KIND. A missing member is the same
+/// failure real Dart reports at runtime, and the SDK supertype lets a script
+/// catch it the way it would catch the real one — for getters as for methods.
 ///
 /// The supertype is ADDED, not swapped: this stays a [RuntimeD4rtException],
 /// so every existing `on RuntimeD4rtException` clause and every internal
@@ -357,7 +350,7 @@ class RuntimeD4rtException extends D4rtException {
 /// on this exact type, never on the SDK supertype.
 ///
 /// **STATIC member absence is deliberately NOT given this supertype**, and nor
-/// is [UndefinedNameD4rtException] (scc31). Real Dart rejects `Klass.missing`
+/// is [UndefinedNameD4rtException]. Real Dart rejects `Klass.missing`
 /// and a bare undefined name at COMPILE time, so there is no runtime
 /// `NoSuchMethodError` for a script to catch; inventing one would make d4rt
 /// strictly more catchable than the platform, which is the mistake
@@ -378,12 +371,13 @@ class UndefinedMemberD4rtException extends RuntimeD4rtException
 
   /// The object whose lookup failed, compared by IDENTITY at the decision sites.
   ///
-  /// SCD87. [memberName] alone cannot separate "this receiver has no such
-  /// member" from "a member that does exist ran, and something *inside it*
-  /// failed to find the same name on a different object". Both are genuine
-  /// `UndefinedMemberD4rtException`s carrying the same name, so the caller's
-  /// extension-lookup branch used to answer for the second — swallowing a real
-  /// error and returning an unrelated value, with nothing logged.
+  /// [memberName] alone cannot separate "this receiver has no such member"
+  /// from "a member that does exist ran, and something *inside it* failed to
+  /// find the same name on a different object". Both are genuine
+  /// `UndefinedMemberD4rtException`s carrying the same name, and without the
+  /// receiver the caller's extension-lookup branch would answer for the
+  /// second — swallowing a real error and returning an unrelated value, with
+  /// nothing logged.
   ///
   /// **Identity, not a description.** Two instances of the same class describe
   /// identically, so a receiver *string* could not separate the failure raised
@@ -406,41 +400,38 @@ class UndefinedMemberD4rtException extends RuntimeD4rtException
 /// Thrown when a STATIC member lookup fails on a class, enum, bridged class or
 /// extension.
 ///
-/// SCD86. Sibling of [UndefinedMemberD4rtException] and deliberately NOT the
-/// same type, because the two failures answer different questions: instance-member
+/// Sibling of [UndefinedMemberD4rtException] and deliberately NOT the same
+/// type, because the two failures answer different questions: instance-member
 /// absence gates extension-method lookup, static-member absence gates the
 /// compound-assignment fallback in `visitAssignmentExpression`. Collapsing them
-/// would let one branch answer for the other — the same class of defect SCC28
-/// removed when it stopped those branches reading diagnostic text.
+/// would let one branch answer for the other, the defect a branch reading
+/// diagnostic text invites.
 ///
-/// What it replaced was the last message test SCC28 left standing:
+/// A message test in its place:
 ///
 /// ```dart
 /// e.message.contains("Undefined static member")
 /// ```
 ///
-/// That line was less fragile than the ones SCC28 converted — it carried no name
-/// check, so no rename could break it — but it was fragile in a way the source
-/// scan could not see. F-SCC28-1 matched on "Undefined property", so the static
-/// wording passed the scan, and a seventh raise site phrased differently would
-/// have passed it too while silently never taking this branch. The six existing
-/// sites compose four different sentences (`on class`, `on enum`, `on bridged
-/// class`, `on extension`) and every one had to keep starting with those three
-/// words.
+/// would carry no name check, so no rename could break it, but it would be
+/// fragile in a way a source scan for "Undefined property" cannot see: a raise
+/// site phrased differently would pass the scan while silently never taking
+/// this branch. The raise sites compose four different sentences (`on class`,
+/// `on enum`, `on bridged class`, `on extension`), and every one would have to
+/// keep starting with those three words.
 ///
 /// [memberName] carries what the message spells, so the message is free to
 /// change. **The decision site does not read it**, and that is deliberate: the
-/// condition it replaced had no name check, so using one here would have
-/// narrowed the branch rather than typed it. It is carried for parity with
+/// branch takes every static-member absence, so a name check here would narrow
+/// the branch rather than type it. It is carried for parity with
 /// [UndefinedMemberD4rtException] and so that any future site can ask by
 /// equality instead of by substring.
 ///
 /// A subtype of [RuntimeD4rtException] for the reason
 /// [UndefinedMemberD4rtException] documents: the `on RuntimeD4rtException`
-/// clauses between raise and inspection stay working, so the conversion could
-/// land site by site.
+/// clauses between raise and inspection stay working.
 ///
-/// **NOT a `NoSuchMethodError`, and that is a decision (sce67).**
+/// **NOT a `NoSuchMethodError`, and that is a decision.**
 /// [UndefinedMemberD4rtException] was given that SDK supertype so a script can
 /// catch a missing INSTANCE member the way it catches real Dart's. This one
 /// was deliberately left out: real Dart rejects `Klass.missing` at COMPILE
@@ -484,7 +475,7 @@ class UndefinedStaticMemberD4rtException extends RuntimeD4rtException {
 ///
 /// [name] carries what the message spells, so that code branching on this
 /// failure compares a field rather than parsing a diagnostic.
-/// ghissues71: a deferred library's member was used before its
+/// A deferred library's member was used before its
 /// `loadLibrary()` ran - Dart's `Deferred library <prefix> was not loaded.`
 class DeferredLibraryNotLoadedD4rtException extends RuntimeD4rtException {
   /// The import prefix of the deferred library.
@@ -506,17 +497,14 @@ class UndefinedNameD4rtException extends RuntimeD4rtException {
 /// [e] carries one.
 ///
 /// Several sites add context to a member-lookup failure on the way out
-/// ("… (accessing property via PropertyAccess 'x')"). Before SCC28 those
-/// preserved the signal *by accident*: they concatenated the original message
-/// into the new one, so an outer `contains("Undefined property 'x'")` still
-/// matched straight through the wrap. Now that the signal is a type, preserving
-/// it has to be deliberate — a plain [RuntimeD4rtException] here would leave the
-/// next frame out unable to tell an absent member from a failed one, which is
-/// precisely the extension-method regression SCC28 exists to prevent.
+/// ("… (accessing property via PropertyAccess 'x')"). The signal is a type,
+/// so preserving it has to be deliberate — a plain [RuntimeD4rtException]
+/// here would leave the next frame out unable to tell an absent member from a
+/// failed one, and extension methods would stop resolving through the wrap.
 ///
-/// The original [UndefinedMemberD4rtException.memberName] is carried over rather
-/// than replaced with the wrapping site's own name: the failure being described
-/// is still the inner one, and that is what the substring used to say too.
+/// The original [UndefinedMemberD4rtException.memberName] is carried over
+/// rather than replaced with the wrapping site's own name: the failure being
+/// described is still the inner one.
 RuntimeD4rtException rewrapPreservingMemberSignal(
   RuntimeD4rtException e,
   String message,
@@ -524,7 +512,7 @@ RuntimeD4rtException rewrapPreservingMemberSignal(
     ? UndefinedMemberD4rtException(
         message,
         memberName: e.memberName,
-        // SCD87 — the receiver travels with the signal, or the rewrap would
+        // The receiver travels with the signal, or the rewrap would
         // erase the discriminator and every wrapped failure would look like a
         // plain absence again.
         receiver: e.receiver,
@@ -726,15 +714,13 @@ Never throwAsHostFacingError(Object e, StackTrace s) {
   // hierarchy, which real Dart also permits a script to throw.
   if (e is InternalInterpreterD4rtException) {
     final thrown = e.originalThrownValue!;
-    // SCD96: TWO peels, not one. A *bridged* exception holds its native object
+    // TWO peels, not one. A *bridged* exception holds its native object
     // one level further in, so peeling only the carrier hands the host a
     // `BridgedInstance` shell it cannot `catch` on — `throw
-    // FormatException('boom')` reached a caller of `execute` / `executeBundle`
-    // as `BridgedInstance<Object>`, and `on FormatException` around the call
-    // did not match. `unwrapScriptError` has documented this pair since SCD73
-    // ("a host that peeled only the first would get a `BridgedInstance` it
-    // cannot `catch` on") and the zone-callback route already did both, which
-    // is why the ASYNC path was right and the synchronous one was not.
+    // FormatException('boom')` would reach a caller of `execute` /
+    // `executeBundle` as `BridgedInstance<Object>`, and `on FormatException`
+    // around the call would not match. `unwrapScriptError` documents the same
+    // pair, and the zone-callback route of the ASYNC path peels both too.
     throw thrown is BridgedInstance ? thrown.nativeObject : thrown;
   }
   final value = e is RuntimeD4rtException && e.originalException != null
@@ -771,7 +757,7 @@ class SourceCodeD4rtException extends D4rtException {
   }
 }
 
-/// DFUB13 — names the module that ASKED for a target that failed to load.
+/// Names the module that ASKED for a target that failed to load.
 ///
 /// The loader's own diagnostic names the module it could not find. That is the
 /// symptom; the file the user has to edit is the one holding the directive, and
@@ -904,13 +890,13 @@ class D4UnwrapException extends D4rtException {
   String toString() => 'D4UnwrapException: $message';
 }
 
-/// SCF4: the unwind that ends an `async*` body whose subscription was
+/// The unwind that ends an `async*` body whose subscription was
 /// cancelled.
 ///
 /// Dart finishes a cancelled generator as if by `return` at the pending
 /// `yield`: its `finally` blocks run, its `catch` clauses do not, and nothing
 /// after the yield executes. The state machine has one route that already
-/// behaves that way — the SCC31 "no clause may claim it" route — so this rides
+/// behaves that way — the route no catch clause may claim — so this rides
 /// it: [InterpreterVisitor.selectCatchClause] and the synchronous try path
 /// decline to match it, `finally` still runs, and the generator's stream
 /// drops it rather than reporting it, since nobody is listening.

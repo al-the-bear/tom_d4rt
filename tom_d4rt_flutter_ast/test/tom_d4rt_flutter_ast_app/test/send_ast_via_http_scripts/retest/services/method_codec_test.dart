@@ -3,7 +3,7 @@
 // Deep Demo: Visual demonstration of MethodCodec — the abstract codec used by
 // MethodChannel to serialise method-call envelopes, success envelopes, and
 // error envelopes for platform-channel communication.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
 dynamic build(BuildContext context) {

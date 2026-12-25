@@ -3,7 +3,7 @@
 // Demonstrates ShortcutRegistrar — a widget that creates and provides a
 // ShortcutRegistry and ShortcutManager to its subtree, enabling dynamic
 // registration of keyboard shortcuts from anywhere in the widget tree.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('ShortcutRegistrar Deep Demo executing');

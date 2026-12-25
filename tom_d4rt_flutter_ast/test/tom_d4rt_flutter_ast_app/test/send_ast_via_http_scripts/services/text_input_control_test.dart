@@ -2,7 +2,7 @@
 // D4rt deep demo: TextInputControl — the abstract class that lets apps
 // provide their own text input implementation, bypassing the platform's
 // default keyboard system for custom in-app input experiences.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   // ─── Amber / Gold palette ───

@@ -38,7 +38,7 @@
 //   12. Footer
 // =============================================================================
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ---------------------------------------------------------------------------
 // Palette — a "lab notebook" feel: warm cream paper, deep teal accent,

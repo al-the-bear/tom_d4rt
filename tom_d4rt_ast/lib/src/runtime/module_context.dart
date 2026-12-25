@@ -88,6 +88,11 @@ abstract class ModuleContext {
   /// in progress: then the name is genuinely undefined and the caller reports
   /// it.
   bool deferUntilModulesLoaded(void Function() resolve);
+
+  /// The library an import of [uri] loads: [uri] itself, or the library that
+  /// replaced a moved one (`movedLibraryUris`). See
+  /// [AstModuleLoader.resolveMovedLibrary].
+  Uri resolveMovedLibrary(Uri uri);
 }
 
 /// A no-op module context for executing pre-parsed AST without import support.
@@ -108,9 +113,8 @@ class NoOpModuleContext implements ModuleContext {
 
   NoOpModuleContext({
     Environment? globalEnvironment,
-    PermissionChecker? permissionChecker,
-  }) : _globalEnvironment = globalEnvironment ?? Environment(),
-       _permissionChecker = permissionChecker;
+    this._permissionChecker,
+  }) : _globalEnvironment = globalEnvironment ?? Environment();
 
   @override
   Environment get globalEnvironment => _globalEnvironment;
@@ -147,4 +151,8 @@ class NoOpModuleContext implements ModuleContext {
 
   @override
   bool deferUntilModulesLoaded(void Function() resolve) => false;
+
+  /// No library is loaded here, so no URI is redirected.
+  @override
+  Uri resolveMovedLibrary(Uri uri) => uri;
 }

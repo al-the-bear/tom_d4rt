@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // Top-level restorable instance for demonstration (real instantiation)
 final RestorableBoolN _restorable = RestorableBoolN(null);

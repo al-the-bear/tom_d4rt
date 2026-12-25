@@ -3,7 +3,7 @@
 // from package:flutter/services.dart.
 // Deep Demo: A 19th-century postal sorting depot — every asset is a parcel,
 // every base URI a dispatch route, every cache entry a pigeonhole.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
 dynamic build(BuildContext context) {

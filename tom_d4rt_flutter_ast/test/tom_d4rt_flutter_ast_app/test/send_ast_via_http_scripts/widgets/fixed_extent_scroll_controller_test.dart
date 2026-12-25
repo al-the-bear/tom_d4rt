@@ -5,7 +5,7 @@
 // (ListWheelScrollView, CupertinoPicker, NumberPicker).
 // Covers selectedItem, jumpToItem, animateToItem, notifications,
 // the fixed-extent ecosystem, and wheel-scroll UX patterns.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('FixedExtentScrollController Deep Demo executing');

@@ -2,8 +2,8 @@
 // D4rt test script: Deep visual demo of CupertinoPageRoute<T> and adjacent
 // iOS routing primitives — horizontal slide, parallax, swipe-back gesture,
 // fullscreenDialog vertical variant, buildPage/buildTransitions protocol.
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ============================================================================
 // PALETTE — canonical iOS system colors

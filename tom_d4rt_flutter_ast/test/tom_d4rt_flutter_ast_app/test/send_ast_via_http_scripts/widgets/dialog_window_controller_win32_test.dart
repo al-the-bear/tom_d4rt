@@ -2,7 +2,7 @@
 // Deep demo: DialogWindowControllerWin32 — Win32-specific dialog controller using
 // native Windows APIs, COM interfaces, and HWND-based window management for file
 // dialogs, message boxes, and custom dialog templates on the Windows platform.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ────────────────────────────────────────────────────────────
 // Theme: Burnished Copper (#BF360C) on Warm Cream (#FFF8E1)

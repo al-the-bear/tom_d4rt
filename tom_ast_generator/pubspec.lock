@@ -589,50 +589,50 @@ packages:
     dependency: "direct main"
     description:
       name: tom_ast_model
-      sha256: "2cf3b7f874af0935e0ba081969797398be1681a73422791ac4d8d338fbc78b04"
+      sha256: b30d6ba417e1bd8511d48e3bf36cd983a4d06bbde72ef8944f99cca9f20d4a92
       url: "https://pub.dev"
     source: hosted
-    version: "0.3.6"
+    version: "0.5.0"
   tom_build_base:
     dependency: "direct main"
     description:
       name: tom_build_base
-      sha256: b04caafac196df76093f140e23ede48ada0e93aba00e17773cf6da1188976ef9
+      sha256: "7f32be9ee196de38a0b757224a51430428c0aaeb671a36ce6c6ff979343aed6c"
       url: "https://pub.dev"
     source: hosted
-    version: "2.78.0"
+    version: "2.79.0"
   tom_d4rt:
     dependency: transitive
     description:
       name: tom_d4rt
-      sha256: f2bfea276c52af1ce25e7d43a25425518ed9fe93ceaca1416b956f8a92049c48
+      sha256: c6fe8a301b632ded01f1336720d4623c8e8d92cbf68a97d2f6a81a5e0a03d272
       url: "https://pub.dev"
     source: hosted
-    version: "1.295.0"
+    version: "1.297.0"
   tom_d4rt_ast:
     dependency: "direct main"
     description:
       name: tom_d4rt_ast
-      sha256: a2bfa683b6ef102bafffb22e189e13181e3e9e955dd266739e418bfe670cbd28
+      sha256: f59048116ddcfecee02a5be97f02bfa06c59620ca92321f76356d3b1f6e11d09
       url: "https://pub.dev"
     source: hosted
-    version: "0.276.0"
+    version: "0.278.0"
   tom_d4rt_exec:
     dependency: "direct dev"
     description:
       name: tom_d4rt_exec
-      sha256: "6e8dce5adc150fd74db1b8771d64970045f1fe923604cf9301fbc9afb77904b9"
+      sha256: "026124ddee8fd835053f433a9e7e57199a04dbc46da9b4644b16735766ec87e9"
       url: "https://pub.dev"
     source: hosted
-    version: "1.63.4"
+    version: "1.65.1"
   tom_d4rt_generator:
     dependency: "direct dev"
     description:
       name: tom_d4rt_generator
-      sha256: "51333b32f9f91b06c673beb86470551e4b5273a53b56369edd409cfccb7b2d7c"
+      sha256: c6b36daff9d17d8d55d8da3c2d6b2b4f86e8689f3a0942d1a7c089b708bb41ef
       url: "https://pub.dev"
     source: hosted
-    version: "1.83.2"
+    version: "1.84.0"
   tom_dcli:
     dependency: transitive
     description:
@@ -746,4 +746,4 @@ packages:
     source: hosted
     version: "2.2.4"
 sdks:
-  dart: ">=3.13.0 <4.0.0"
+  dart: ">=3.14.0 <4.0.0"

@@ -9,7 +9,7 @@
 // The column listens to the board through the parent (Home owns
 // the `AnimatedBuilder`), so when the board mutates the column
 // rebuilds.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'board.dart';
 import 'card_tile.dart';
@@ -111,11 +111,13 @@ class ColumnView extends StatelessWidget {
                         key: Key('column-list-$columnIndex'),
                         buildDefaultDragHandles: true,
                         itemCount: cards.length,
-                        onReorder: (int oldIndex, int newIndex) {
+                        // onReorderItem gives the index after removing
+                        // the item; reorderInColumn takes it before.
+                        onReorderItem: (int oldIndex, int newIndex) {
                           board.reorderInColumn(
                             columnIndex,
                             oldIndex,
-                            newIndex,
+                            newIndex > oldIndex ? newIndex + 1 : newIndex,
                           );
                         },
                         itemBuilder: (BuildContext c, int index) {

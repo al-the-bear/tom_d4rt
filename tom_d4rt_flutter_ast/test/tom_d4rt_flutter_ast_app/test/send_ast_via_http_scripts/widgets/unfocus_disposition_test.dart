@@ -16,7 +16,7 @@
 // ruby focus halo, cream-coloured TextFields. A CustomPainter draws soft
 // spotlights and arrows that show where focus travels on unfocus.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ---------------------------------------------------------------------------
 //  Palette & theme tokens

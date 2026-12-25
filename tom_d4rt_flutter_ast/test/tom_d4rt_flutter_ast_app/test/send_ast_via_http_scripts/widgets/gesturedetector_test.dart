@@ -2,7 +2,7 @@
 // D4rt test script: hand-authored deep visual demo for GestureDetector,
 // RawGestureDetector, and the gesture-recognizer family — every callback
 // surface, hit-test behavior, drag start behavior, factory plumbing.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/gestures.dart';
 
 dynamic build(BuildContext context) {

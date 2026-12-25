@@ -9,7 +9,7 @@
 // `shouldRepaint` is the conservative "always repaint" — the host
 // only constructs a new painter inside `setState`, so a true here
 // is correct (every rebuild paints the new state).
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'board.dart';
 

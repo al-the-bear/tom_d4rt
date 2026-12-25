@@ -10,7 +10,7 @@
 // every Shader type that can drive that pipeline plus several BlendMode
 // combinations side-by-side.
 import 'dart:ui' as ui;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   // ============================================================

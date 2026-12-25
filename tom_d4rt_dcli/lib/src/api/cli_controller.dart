@@ -33,14 +33,11 @@ import 'execution_context.dart';
 class D4rtCliController implements D4rtCliApi {
   /// Creates a CLI controller.
   D4rtCliController({
-    required D4rt d4rt,
-    required CliState state,
-    required String toolName,
+    required this._d4rt,
+    required this._state,
+    required this._toolName,
     CliRuntime? runtime,
-  }) : _d4rt = d4rt,
-       _state = state,
-       _toolName = toolName,
-       _runtime = runtime ?? CliRuntimeImpl();
+  }) : _runtime = runtime ?? CliRuntimeImpl();
 
   final D4rt _d4rt;
   final CliState _state;

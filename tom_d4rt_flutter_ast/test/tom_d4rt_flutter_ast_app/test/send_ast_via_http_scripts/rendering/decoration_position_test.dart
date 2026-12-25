@@ -16,7 +16,7 @@
 //   5. How position affects readability and visual hierarchy
 //
 // ═══════════════════════════════════════════════════════════════════════════
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ═══════════════════════════════════════════════════════════════════════════
 // CONSTANTS

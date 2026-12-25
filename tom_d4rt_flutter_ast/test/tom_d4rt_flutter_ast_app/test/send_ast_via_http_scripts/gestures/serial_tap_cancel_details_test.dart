@@ -2,7 +2,7 @@
 // D4rt test script: Deep visual demo for SerialTapCancelDetails from gestures.
 // Cumulative tap-count carrier surfaced when a serial tap is cancelled.
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('SerialTapCancelDetails Deep Demo executing');

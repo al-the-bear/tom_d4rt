@@ -2,7 +2,7 @@
 // D4rt deep demo: UndoManagerClient — the mixin that receives undo/redo
 // signals from the platform undo manager. Implementers respond to system
 // undo/redo events and manage their own state snapshots for reversal.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   // ─── Burgundy / Wine palette ───

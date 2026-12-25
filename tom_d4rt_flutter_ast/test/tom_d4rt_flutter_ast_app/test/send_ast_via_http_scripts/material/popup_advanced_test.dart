@@ -3,7 +3,7 @@
 //
 // Static snapshot — does not call showMenu live; renders the menu surface
 // inline as a styled Container that mimics the actual rendered popup.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // =============================================================================
 // SECTION HEADER + COLOR PALETTE

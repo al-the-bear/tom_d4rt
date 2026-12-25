@@ -18,17 +18,16 @@
 // are auto-rebuilt when the bool flips — without depending on the
 // notifier-listening subscription that lives only inside the native
 // `InheritedNotifier` element.
-import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 
 class ThemeNotifier extends ChangeNotifier {
-  ThemeNotifier({bool dark = false}) : _dark = dark;
+  ThemeNotifier({bool dark = false}) : _isDarkValue = dark;
 
-  bool _dark;
-  bool get isDark => _dark;
+  bool _isDarkValue;
+  bool get isDark => _isDarkValue;
 
   void toggle() {
-    _dark = !_dark;
+    _isDarkValue = !_isDarkValue;
     notifyListeners();
   }
 }

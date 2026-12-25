@@ -13,7 +13,7 @@
 // [build] function returns a [Scaffold] containing a vertically scrollable
 // column of those sections.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   debugPrint('PageView Deep Demo executing');

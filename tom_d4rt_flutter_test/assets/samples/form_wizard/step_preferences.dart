@@ -7,7 +7,7 @@
 // whenever the user toggles it.
 //
 // ignore_for_file: avoid_print
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'wizard.dart';
 

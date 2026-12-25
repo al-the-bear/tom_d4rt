@@ -141,18 +141,15 @@ void main() {
     });
   });
 
-  group('DART313B1: declined, not missing', () {
-    test('F-DART313B1-3: the Dart 3.13 Isolate embedding members fail as '
-        'declined members on every path, and the rest of Isolate still '
-        'works [2026-11-09]', () {
-      // The eight members Dart 3.13 added for embedding isolates by hand. They
-      // block or pin OS threads and drive event loops the interpreter does not
-      // own, so they are REFUSED rather than deferred (limitations doc, the
-      // `Isolate` row). Every spelling a script can write reaches a different
-      // miss path — static call, method call, getter read, setter write — and
-      // each must carry the reason, not only the method call. The interpreter
-      // registry decides this, not the host SDK, so it holds on SDKs that do
-      // not have the members at all.
+  group('DART313B1: the removed Isolate members', () {
+    test('F-DART313B1-3: the isolate-embedding members Dart 3.14 removed '
+        'are ordinary misses, and the rest of Isolate still works '
+        '[2026-12-25]', () {
+      // Dart 3.13 added eight members for embedding isolates by hand, and
+      // Dart 3.14 removed them again. With the packages on `sdk: ^3.14.0`
+      // there is nothing to decline: every spelling a script can write - a
+      // static call, a method call, a getter read, a setter write - gets the
+      // ordinary member miss, without a decision reason.
       const forms = {
         'create': 'Isolate.create()',
         'pinToCurrentThread': 'Isolate.pinToCurrentThread()',
@@ -164,13 +161,9 @@ void main() {
         'shutdownSync': 'Isolate.current.shutdownSync()',
       };
       expect(
-        forms.keys.map((m) => 'Isolate.$m').toSet(),
-        equals(
-          kUnbridgedMemberReasons.keys
-              .where((k) => k.startsWith('Isolate.'))
-              .toSet(),
-        ),
-        reason: 'every declined Isolate member has a form here, and no more',
+        kUnbridgedMemberReasons.keys.where((k) => k.startsWith('Isolate.')),
+        isEmpty,
+        reason: 'no Isolate member is declined',
       );
       for (final MapEntry(key: member, value: expression) in forms.entries) {
         expect(
@@ -179,18 +172,13 @@ void main() {
             isA<Object>().having(
               (e) => e.toString(),
               'toString',
-              allOf(
-                contains("'$member'"),
-                contains('not bridged:'),
-                contains('isolate-embedding API'),
-                contains('doc/d4rt_limitations.md'),
-              ),
+              allOf(contains("'$member'"), isNot(contains('not bridged:'))),
             ),
           ),
-          reason: 'Isolate.$member should fail as a declined member',
+          reason: 'Isolate.$member should fail as an ordinary missing member',
         );
       }
-      // The anchor: the refusal is of eight members, not of the class.
+      // The anchor: the misses are of eight members, not of the class.
       expect(
         execute(
           "import 'dart:isolate';\n"

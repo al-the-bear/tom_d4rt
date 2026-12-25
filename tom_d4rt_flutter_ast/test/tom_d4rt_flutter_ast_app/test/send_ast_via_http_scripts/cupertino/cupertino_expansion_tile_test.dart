@@ -3,7 +3,7 @@
 //                FJORD CORAL --- CupertinoExpansionTile deep dive
 // =============================================================================
 //
-//  TARGET WIDGET .... CupertinoExpansionTile  (package:flutter/cupertino.dart)
+//  TARGET WIDGET .... CupertinoExpansionTile  (package:cupertino_ui/cupertino_ui.dart)
 //
 //  CONTEXT .......... CupertinoExpansionTile is the iOS-flavoured cousin of
 //                     Material's ExpansionTile. It collapses a region of
@@ -75,8 +75,8 @@
 //      * No `for-in` over BridgedInstance: indexed loops only.
 //      * No `.value` reads on Tween.animate: we do not animate.
 //      * Use `.withValues(alpha: ...)` instead of `.withOpacity()`.
-//      * Imports: package:flutter/cupertino.dart and
-//                 package:flutter/material.dart.
+//      * Imports: package:cupertino_ui/cupertino_ui.dart and
+//                 package:material_ui/material_ui.dart.
 //
 //  THEME ............ FJORD CORAL
 //
@@ -113,8 +113,8 @@
 //
 // =============================================================================
 
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ---------------------------------------------------------------------------
 //  PALETTE  ---  Fjord Coral

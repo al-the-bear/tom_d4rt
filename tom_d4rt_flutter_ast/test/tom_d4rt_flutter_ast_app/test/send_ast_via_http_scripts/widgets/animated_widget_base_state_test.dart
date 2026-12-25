@@ -4,7 +4,7 @@
 // implicitly animated widgets. Covers forEachTween(), the tween update
 // cycle, the implicit animation family, custom widget creation, and
 // the distinction between explicit and implicit animations.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('AnimatedWidgetBaseState Deep Demo executing');

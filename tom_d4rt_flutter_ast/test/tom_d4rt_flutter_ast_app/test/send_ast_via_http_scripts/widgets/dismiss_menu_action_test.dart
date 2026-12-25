@@ -2,7 +2,7 @@
 // Deep demo: DismissMenuAction — a context-aware Action that closes the
 // nearest open menu (popup menu, dropdown menu, cascading submenu) in
 // response to a DismissIntent, typically triggered by the Escape key.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ────────────────────────────────────────────────────────────
 // Theme: Forest Teal (#004D40) on Mint Cream (#E0F2F1)

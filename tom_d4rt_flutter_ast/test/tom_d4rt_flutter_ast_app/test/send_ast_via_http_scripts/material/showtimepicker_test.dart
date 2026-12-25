@@ -7,7 +7,7 @@
 // All clock faces, entry-mode panes, and dialog mock-ups are rendered with
 // plain Container / Stack / Transform widgets, so the demo is safe to run
 // inside the D4rt sandbox where no real overlay is mounted.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ============================================================
 // Atelier palette — committed for the whole walkthrough.

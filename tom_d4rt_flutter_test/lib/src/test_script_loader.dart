@@ -15,7 +15,7 @@ class TestScript {
   /// Path relative to the chosen root — used as the script's display name.
   final String name;
 
-  /// Raw Dart source. Fed straight into `SourceFlutterD4rt.execute()`.
+  /// Raw Dart source. Fed straight into `FlutterD4rt.execute()`.
   final String source;
 
   const TestScript({required this.name, required this.source});

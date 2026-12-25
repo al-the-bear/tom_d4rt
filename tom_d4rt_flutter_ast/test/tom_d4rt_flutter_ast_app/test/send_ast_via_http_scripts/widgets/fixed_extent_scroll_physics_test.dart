@@ -6,7 +6,7 @@
 // Controller and ListWheelScrollView, comparison with other
 // physics types, the scroll simulation pipeline, and practical
 // patterns for wheel-style scrollables.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('FixedExtentScrollPhysics Deep Demo executing');

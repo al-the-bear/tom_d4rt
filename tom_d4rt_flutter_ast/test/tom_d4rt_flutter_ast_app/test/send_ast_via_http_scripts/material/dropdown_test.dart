@@ -1,7 +1,7 @@
 // ignore_for_file: avoid_print, deprecated_member_use, sort_child_properties_last
 // D4rt test script: Tests DropdownButton, DropdownMenu, DropdownButtonFormField from material
 // Deep Demo: Visual demonstration of dropdown widgets across every parameter
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('Dropdown Deep Demo executing');

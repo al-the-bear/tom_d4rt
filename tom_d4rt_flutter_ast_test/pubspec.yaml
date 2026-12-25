@@ -8,11 +8,17 @@ publish_to: 'none'
 version: 1.0.0+1
 
 environment:
-  sdk: ^3.11.5
+  sdk: ^3.14.0
+  flutter: ">=3.50.0"
 
 dependencies:
   flutter:
     sdk: flutter
+
+  # Flutter 3.50 moved Material and Cupertino into these packages; the app's
+  # UI and its sample scripts use them, the libraries the bridges come from.
+  material_ui: ^1.14.0
+  cupertino_ui: ^1.1.8
 
   cupertino_icons: ^1.0.8
 
@@ -26,7 +32,7 @@ dependencies:
   # against (the d4rt repo's F-SCC45-4 holds it there). Never lower it below
   # tom_d4rt_flutter_ast's own floor, or the app would resolve an interpreter
   # its bridges are not verified against.
-  tom_d4rt_ast: "^0.276.0"
+  tom_d4rt_ast: "^0.278.0"
 
 dev_dependencies:
   flutter_test:
@@ -38,7 +44,7 @@ dev_dependencies:
   # Analyzer-based source→AstBundle compiler. Used ONLY by the build-time
   # tool (tool/compile_samples_to_bundles.dart, run under `flutter test`) —
   # never by lib/ runtime code, so the shipped app stays analyzer-free.
-  tom_ast_generator: "^0.2.17"
+  tom_ast_generator: "^0.2.21"
 
 flutter:
   uses-material-design: true

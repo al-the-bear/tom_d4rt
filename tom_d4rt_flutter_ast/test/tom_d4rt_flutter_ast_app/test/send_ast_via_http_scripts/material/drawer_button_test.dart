@@ -25,7 +25,7 @@
 // All buttons are rendered with onPressed: null because this script runs in
 // the static AST harness; pressing them is not the point, looking at them is.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) => const DrawerButtonDemoApp();
 

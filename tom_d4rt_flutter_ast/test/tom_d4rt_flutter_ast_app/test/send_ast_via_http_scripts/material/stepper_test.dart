@@ -3,7 +3,7 @@
 // Covers vertical/horizontal layouts, every StepState variant, custom
 // controlsBuilder, stepIconBuilder, connectorColor/thickness, icon sizing,
 // margins, elevation, physics, and a narrative checkout flow.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'dart:math' as math;
 
 dynamic build(BuildContext context) {

@@ -28,7 +28,7 @@
 //               handle action versus dismiss in the awaited close future.
 //   Section 7 - Glossary, code reference patterns and final summary card.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) => const MaterialBannerClosedReasonDemoApp();
 

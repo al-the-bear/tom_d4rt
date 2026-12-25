@@ -47,12 +47,12 @@
 //   * `_Private`-prefixed helpers,
 //   * no `.withOpacity()` (uses `withValues(alpha: ...)`),
 //   * no inline `// ignore:` directives,
-//   * imports `package:flutter/material.dart` and
+//   * imports `package:material_ui/material_ui.dart` and
 //     `package:flutter/services.dart`,
 //   * wrapped in `MaterialApp(home: Scaffold(body: SingleChildScrollView))`.
 // =====================================================================
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
 // ---------------------------------------------------------------------

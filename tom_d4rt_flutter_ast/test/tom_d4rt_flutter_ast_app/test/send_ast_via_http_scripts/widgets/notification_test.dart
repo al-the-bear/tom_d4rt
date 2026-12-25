@@ -1,6 +1,6 @@
 // ignore_for_file: avoid_print
 // D4rt deep demo: Notification — abstract class for child-to-parent communication via bubbling
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ── Custom notification subclasses for demos ─────────────────────────
 class CounterNotification extends Notification {

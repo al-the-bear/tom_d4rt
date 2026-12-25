@@ -108,7 +108,7 @@ class D4rtgenExecutor extends CommandExecutor {
 
 /// Whether this run verifies what it wrote.
 ///
-/// SCE51: DEFAULT-ON, and the default lives in exactly one place — the
+/// DEFAULT-ON, and the default lives in exactly one place — the
 /// `verify-output` declaration in `d4rtgenTool`, which tom_build_base 2.15.0
 /// seeds into `extraOptions` when the command line does not mention the flag.
 /// `--no-verify-output` arrives as `false` under this same key rather than as a
@@ -132,11 +132,11 @@ bool timingsRequested(CliArgs args) => args.extraOptions['timings'] == true;
 
 /// `d4rtgen --verify-output`: analyse what was just written, and fail on it.
 ///
-/// SCD13 (scd13_ahcm). GEN-121 gates the generator's own output inside its test
-/// suite, which protects the generator but not a consumer: `tom_dist_ledger`
-/// regenerating its bridges got no signal that the output was malformed,
-/// because its `analysis_options.yaml` excludes the generated directory. Both
-/// GEN-119 and GEN-120 shipped through that gap and were found by hand.
+/// GEN-121 gates the generator's own output inside its test suite, which
+/// protects the generator but not a consumer: `tom_dist_ledger` regenerating
+/// its bridges gets no signal that the output is malformed, because its
+/// `analysis_options.yaml` excludes the generated directory. Malformed output
+/// can pass through that gap unnoticed.
 ///
 /// The severity policy is not defined here — it is
 /// [verifyGeneratedOutput], shared with the GEN-121 gate, so the tool and the
@@ -178,10 +178,10 @@ Future<ItemResult?> _verifyOutput(
 /// `d4rtgen --dry-run`: every file a run would write, and how it differs from
 /// what the project has — with nothing written.
 ///
-/// SCD5 (scd5_ahcm): tom_build_base parses `-n` for every tool, and this
-/// executor used to ignore it, so a dry run regenerated every `*.b.dart` in
-/// place. Checking the flag at each of the generator's six write sites would
-/// leave the next write site to be forgotten. Instead the ordinary generation
+/// tom_build_base parses `-n` for every tool, and a dry run must not
+/// regenerate any `*.b.dart` in place. Checking the flag at each of the
+/// generator's six write sites would leave the next write site to be
+/// forgotten. Instead the ordinary generation
 /// runs unchanged inside the scratch overlay ([previewGeneration]), which
 /// catches every write wherever it is made, and the report is read off what
 /// the overlay caught.
@@ -277,7 +277,7 @@ Future<List<String>> _processProjectDirect(
     for (final error in result.errors) {
       print('  ERROR: $error');
     }
-    // ghissues84: a module whose barrels resolve to nothing is not a run that
+    // A module whose barrels resolve to nothing is not a run that
     // generated 0 classes, it is a run that could not see its sources (an
     // unresolved package: barrel). Fail it, so the exit code says so.
     final unresolved = result.errors.where(

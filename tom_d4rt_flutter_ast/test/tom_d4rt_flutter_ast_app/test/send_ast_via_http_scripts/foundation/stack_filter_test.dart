@@ -25,7 +25,7 @@
 // ----------------------------------------------------------------------------
 
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ---------------------------------------------------------------------------
 // Static fixture: a fake stack trace that *looks* like the kind of trace

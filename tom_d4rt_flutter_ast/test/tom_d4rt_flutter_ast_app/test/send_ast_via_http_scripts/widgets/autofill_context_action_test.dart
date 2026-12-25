@@ -3,7 +3,7 @@
 // Demonstrates AutofillContextAction (commit vs cancel) and the
 // AutofillGroup system. Shows login forms, multi-step wizards,
 // autofill hints catalog, and platform autofill integration patterns.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('AutofillContextAction Deep Demo executing');

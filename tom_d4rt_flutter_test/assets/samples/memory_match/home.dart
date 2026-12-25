@@ -22,7 +22,7 @@
 // ignore_for_file: avoid_print — the print() lines are the test trail.
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'card_widget.dart';
 import 'difficulty.dart';

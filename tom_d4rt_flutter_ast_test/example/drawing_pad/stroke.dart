@@ -12,7 +12,7 @@
 // grows to thousands of strokes, the natural next step is to bake
 // completed strokes into a `Picture` once and only repaint the
 // in-progress one.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class Stroke {
   /// Brush colour for the entire stroke. Strokes always have a

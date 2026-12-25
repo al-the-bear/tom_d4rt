@@ -15,7 +15,7 @@
 //
 // The painter uses normalised coordinates from `BezierModel` and
 // converts to pixel space using a fixed inset padding.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'bezier_model.dart';
 

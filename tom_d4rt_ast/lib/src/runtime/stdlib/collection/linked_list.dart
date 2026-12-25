@@ -18,15 +18,15 @@ import 'package:tom_d4rt_ast/runtime.dart';
 /// Dart carries it.
 ///
 /// A `LinkedListEntry(value)` CONSTRUCTOR AND A `value` GETTER are therefore
-/// both absent, and were both present until SCE84. Neither is in the SDK, so a
-/// script using them ran here and did not compile as Dart — the same judgement
-/// `removeFirst` gets below, applied to a constructor and a getter.
+/// both absent. Neither is in the SDK, so a script using them would run here
+/// and not compile as Dart — the same judgement `removeFirst` gets below,
+/// applied to a constructor and a getter.
 ///
-/// `removeFirst` is DELIBERATELY ABSENT. Dart's `LinkedList` has no such
-/// member — `Queue` does, which is where the expectation comes from — and the
-/// portable way to drop the head is `list.first.unlink()`. Bridging it made
-/// scripts that used it run here and fail to compile as Dart, which is the one
-/// class of bridge defect no test can catch by itself; F-SCC8-5 in
+/// `removeFirst` is DELIBERATELY ABSENT. Dart's `LinkedList` has no such member
+/// — `Queue` does, which is where the expectation comes from — and the portable
+/// way to drop the head is `list.first.unlink()`. Bridging it would make
+/// scripts that use it run here and fail to compile as Dart, which is the one
+/// class of bridge defect no test can catch by itself;
 /// `test/stdlib/collection/linked_list_test.dart` pins the absence.
 class LinkedListCollection {
   static BridgedClass get definition => BridgedClass(
@@ -130,7 +130,7 @@ class LinkedListCollection {
         final entry = namedArgs.isEmpty
             ? _nativeEntry(positionalArgs[0])
             : null;
-        // SCE185: anything that is not an entry is simply not contained —
+        // Anything that is not an entry is simply not contained —
         // the SDK's `contains(Object? entry)` answers `false`, and this used to
         // throw, so `list.contains(1)` killed the script.
         if (target is LinkedList<BridgedLinkedListEntry>) {
@@ -219,21 +219,19 @@ final class _OwnedLinkedListEntry extends BridgedLinkedListEntry
 
   /// The owner's own `toString` when there is one.
   ///
-  /// SCE120. This used to read `LinkedListEntry(<owner>)`, and it is the one
-  /// place the proxy leaked: `list.first.myField` reaches the script's class
-  /// through [D4InterpretedProxy], but `toString` does not, because the
-  /// unwrap is a FALLBACK after the bridge's own members fail and this one
-  /// succeeded. A script that declares `String toString() => 'E:' + …` saw
-  /// `LinkedListEntry(E:1)` — its own rendering wrapped in the name of a class
-  /// it never mentioned.
+  /// Without it the proxy would leak here: `list.first.myField` reaches the
+  /// script's class through [D4InterpretedProxy], but `toString` does not,
+  /// because the unwrap is a FALLBACK after the bridge's own members fail and
+  /// this one succeeds. A script that declares `String toString() => 'E:' + …`
+  /// would see `LinkedListEntry(E:1)` — its own rendering wrapped in the name
+  /// of a class it never mentioned.
   ///
   /// `owner` is an `InterpretedInstance`, whose `toString()` dispatches to the
-  /// script's override and degrades to the diagnostic form when there is none
-  /// (SCD72, shared since SCE116), so this is the script's answer or the
-  /// interpreter's — never the wrapper's.
+  /// script's override and degrades to the diagnostic form when there is none,
+  /// so this is the script's answer or the interpreter's — never the wrapper's.
   ///
-  /// The unowned case keeps the old shape: there is no script object to
-  /// speak for, and the name is the useful thing to print.
+  /// The unowned case prints `LinkedListEntry(unowned)`: there is no script
+  /// object to speak for, and the name is the useful thing to print.
   @override
   String toString() => owner?.toString() ?? 'LinkedListEntry(unowned)';
 }
@@ -268,11 +266,11 @@ class LinkedListEntryCollection {
   static BridgedClass get definition => BridgedClass(
     nativeType: BridgedLinkedListEntry,
     name: 'LinkedListEntry',
-    // SCE233 KEEP. No bridged heir reaches these members, but every real
+    // Kept although no bridged heir reaches these members: every real
     // `LinkedListEntry` is a subclass, and an interpreted subclass reads
     // `next`, `previous`, `list` and `unlink` through these adapters.
-    // F-SCE233-2 in tom_d4rt's scc24 runs exactly that; the heir walk there
-    // cannot see it.
+    // `test/scc24_native_name_coverage_test.dart` runs exactly that; the heir
+    // walk there cannot see it.
     isAssignable: (v) => v is BridgedLinkedListEntry,
     typeParameterCount: 0,
     constructors: {
@@ -326,8 +324,7 @@ class LinkedListEntryCollection {
         if (target is BridgedLinkedListEntry &&
             positionalArgs.isEmpty &&
             namedArgs.isEmpty) {
-          // SCD31 examined this guard and it STAYS, which is the one
-          // survivor of that sweep. It looks like the defect class — a
+          // This guard STAYS. It looks like the defect class — a
           // hand-written throw conditioned on the receiver's state — but Dart
           // has no contract here to contradict: measured, `LinkedListEntry
           // .unlink()` on an unlinked entry throws
@@ -336,7 +333,7 @@ class LinkedListEntryCollection {
           // would name in a catch.
           //
           // So deleting it would trade a clear message for an SDK crash and
-          // gain no fidelity. The rule the sweep applies is "do not invent a
+          // gain no fidelity. The rule for such guards is "do not invent a
           // contract the SDK has"; where the SDK has none, a legible error is
           // the better answer.
           if (target.list == null) {

@@ -3,7 +3,7 @@
 // Concrete subclasses: AssetImage, ExactAssetImage
 import 'dart:typed_data';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ---------------------------------------------------------------------------
 // Palette derived from a stone + amber seed; deliberately different from any

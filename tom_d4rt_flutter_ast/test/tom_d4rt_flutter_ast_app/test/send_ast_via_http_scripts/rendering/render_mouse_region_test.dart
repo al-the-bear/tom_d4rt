@@ -3,7 +3,7 @@
 // MouseRegion detects mouse enter, hover, exit events and controls mouse cursor
 // Tests all SystemMouseCursors, opaque, hitTestBehavior, nesting, and practical patterns
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/gestures.dart';
 
 dynamic build(BuildContext context) {

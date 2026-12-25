@@ -16,19 +16,16 @@ abstract class RuntimeType {
 /// assignability is permissive, which matters most on annotations the
 /// interpreter can only resolve coarsely.
 ///
-/// **One predicate, because three used to disagree.** SCD90 measured the
-/// question `X <: <top>` across the implementations of [RuntimeType] and found
-/// [NamedRuntimeType] and `TypeParameter` answering `true` for all of
-/// `Object` / `dynamic` / `void`, while `BridgedClass` answered `true` only for
-/// a `BridgedClass` named `Object` — false for `dynamic`, for `void`, and for
-/// every [NamedRuntimeType] target including `Object`, which is the sentinel
-/// this very file documents as how `dynamic` is spelled when a richer type
-/// object is unavailable. Five of six cells wrong in one implementation, right
-/// in the others. So the fix is one shared answer rather than a fourth private
-/// copy of it.
+/// **One predicate, so the implementations cannot disagree.** Every
+/// implementation of [RuntimeType] answers the question `X <: <top>` through
+/// it: `true` for all of `Object` / `dynamic` / `void`, for a
+/// [NamedRuntimeType] target as for a `BridgedClass` — including `Object`, the
+/// sentinel this very file documents as how `dynamic` is spelled when a
+/// richer type object is unavailable. A private copy per implementation is how
+/// one of them comes to answer `true` only for a `BridgedClass` named `Object`.
 ///
-/// `Object?` is included although nothing was measured spelling it: a type
-/// whose name is literally `Object?` can only be the nullable top type, so
+/// `Object?` is included although no implementation is known to spell it: a
+/// type whose name is literally `Object?` can only be the nullable top type, so
 /// admitting it cannot be wrong, and omitting it would be the next asymmetry.
 bool isTopTypeName(String n) =>
     n == 'dynamic' || n == 'Object' || n == 'Object?' || n == 'void';
@@ -46,7 +43,7 @@ bool _runtimeTypeCompatible(RuntimeType sub, RuntimeType sup) {
   if (_isWildcardTypeName(sub.name) || _isWildcardTypeName(sup.name)) {
     return true;
   }
-  // ghissues23: a field written `T?` admits `Null` and what `T` admits; a
+  // A field written `T?` admits `Null` and what `T` admits; a
   // nullable type is a subtype of a non-nullable one only through a top type.
   if (sup is NullableRuntimeType) {
     if (sub.name == 'Null') return true;
@@ -63,7 +60,7 @@ bool _runtimeTypeCompatible(RuntimeType sub, RuntimeType sup) {
 /// A type written with `?` where the type is part of a structural type — a
 /// record field such as the `int?` of `(String, int?)`.
 ///
-/// ghissues23: the resolvers return the class a name stands for, without the
+/// The resolvers return the class a name stands for, without the
 /// annotation's `?` (callers that check a binding read `question` themselves),
 /// so a record's nullable field became non-nullable and refused `null`. A
 /// record field has no caller of its own to read it, so the record type
@@ -85,7 +82,7 @@ class NullableRuntimeType implements RuntimeType {
     return _isWildcardTypeName(other.name);
   }
 
-  /// ghissues80: structural, as Dart's `Type ==` - `List<String?>` built in
+  /// Structural, as Dart's `Type ==` - `List<String?>` built in
   /// two places is one type.
   @override
   bool operator ==(Object other) =>
@@ -190,11 +187,11 @@ class FunctionRuntimeType implements RuntimeType {
       }
       return true;
     }
-    // GEN-125 / SCD136 — a function TYPEDEF is bridged as
+    // GEN-125 — a function TYPEDEF is bridged as
     // `BridgedClass(nativeType: Function, name: typedef.name)`, so its name is
     // `VoidCallback`, never `Function`. The name is the one property of that
-    // bridge deliberately not `Function`, so the nominal test below could
-    // never match one and every Flutter callback was refused:
+    // bridge deliberately not `Function`, so the nominal test below can
+    // never match one, and on its own it would refuse every Flutter callback:
     //
     //     type 'dynamic Function()' is not a subtype of type 'VoidCallback?'
     //
@@ -204,20 +201,19 @@ class FunctionRuntimeType implements RuntimeType {
     // check and `is`/`as` all route through here, one rule repairs all three.
     //
     // WHY THIS FILE MAY KNOW ABOUT `BridgedClass`, given that it is the
-    // interface file everything else depends on: it already did. The line
+    // interface file everything else depends on: it knows already. The line
     // below is a STRING GUESS about how bridges are named, which is the same
     // coupling in its worst form. Replacing a guess about an implementor with
     // a typed question to it removes knowledge from this file rather than
     // adding it.
     //
-    // Deliberately arity-blind, exactly as the nominal test it subsumes was: a
-    // bridged typedef carries `nativeType: Function` and nothing else, so
-    // there is no signature here to check a closure against. Making the bridge
-    // carry one is a generator change, tracked as scd137. Until then the
-    // posture is the documented one — be permissive rather than reject working
-    // callbacks.
+    // Arity-blind where the bridge carries no signature, exactly as the
+    // nominal test it subsumes is: a bridged typedef without one carries
+    // `nativeType: Function` and nothing else, so there is no signature to
+    // check a closure against, and the posture is the documented one — be
+    // permissive rather than reject working callbacks.
     if (other is BridgedClass && other.nativeType == Function) {
-      // SCD137 — when the bridge carries the typedef's positional arity, a
+      // When the bridge carries the typedef's positional arity, a
       // callable that PROVABLY cannot be invoked is refused here instead of
       // throwing later at the call, with a message that names neither the
       // parameter nor the typedef.
@@ -228,9 +224,8 @@ class FunctionRuntimeType implements RuntimeType {
       // gets refused. Optional positionals on the callable side count toward
       // what it can accept, so `(a, [b]) {}` serves a one-argument typedef.
       //
-      // No arity means no opinion — scd136's acceptance, unchanged. Every
-      // `.b.dart` generated before the generator carried signatures through is
-      // in that state, so this is inert until both have shipped.
+      // No arity means no opinion — the arity-blind acceptance above. A
+      // `.b.dart` generated without signatures is in that state.
       final required = other.typedefRequiredPositional;
       if (required == null) return true;
       final minAccepted = positionalParameterTypes.length;
@@ -342,7 +337,7 @@ class AppliedRuntimeType implements RuntimeType {
     return _runtimeTypeCompatible(baseType, other);
   }
 
-  /// ghissues80 (GitHub #24): structural, as Dart's `Type ==`. Serverpod's
+  /// GitHub #24: structural, as Dart's `Type ==`. Serverpod's
   /// generated `deserialize<T>` asks `T == List<String>`; the `T` a call bound
   /// and the literal are built separately, so identity answered false. The
   /// same base and equal arguments, in order, are the same type - equality,
@@ -407,7 +402,7 @@ abstract class D4InterpretedProxy {
   Object get d4rtInstance;
 }
 
-/// ghissues29: a receiver proxy whose overridable members forward to the
+/// A receiver proxy whose overridable members forward to the
 /// script instance it stands for. A script's `super.m()` that reaches it must
 /// run the native member, not forward to the script's override again, so the
 /// interpreter runs such a call inside [d4rtSuperCall].
@@ -418,7 +413,7 @@ abstract class D4ReceiverProxy {
 }
 
 // ---------------------------------------------------------------------------
-// ghissues67: the written type arguments of a collection a script creates.
+// The written type arguments of a collection a script creates.
 //
 // A script's `<String, int>{}` or `List<String>.empty()` is a native
 // `Map<Object?, Object?>` / `List<Object?>`: the interpreter cannot
@@ -427,11 +422,11 @@ abstract class D4ReceiverProxy {
 // collection stays as it is, and the type arguments it was written with are
 // recorded beside it, for `is` / `as`, `runtimeType` and extension
 // type-parameter binding to read. A collection without written type
-// arguments has no record and is answered as before.
+// arguments has no record and is answered from the collection alone.
 // ---------------------------------------------------------------------------
 
 // ---------------------------------------------------------------------------
-// ghissues93 (GitHub #18): where an extension's type arguments came from.
+// GitHub #18: where an extension's type arguments came from.
 // ---------------------------------------------------------------------------
 
 /// Where [InterpreterVisitor.bindExtensionTypeParametersWithSource] took one
@@ -576,7 +571,7 @@ class WrittenCollectionType implements Type {
   String toString() =>
       '$className<${typeArguments.map((t) => t.name).join(', ')}>';
 
-  /// Equal to another of the same spelling, and (ghissues80) to the
+  /// Equal to another of the same spelling, and to the
   /// [AppliedRuntimeType] a type literal or a type parameter holds -
   /// `<String>[].runtimeType == List<String>`, as in Dart.
   @override

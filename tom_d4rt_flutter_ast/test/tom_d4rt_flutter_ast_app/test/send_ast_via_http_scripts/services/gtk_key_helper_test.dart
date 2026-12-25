@@ -3,7 +3,7 @@
 // Demonstrates GtkKeyHelper — the Linux platform helper that maps
 // GTK key event data (keycodes, keysyms, modifiers) to Flutter's
 // LogicalKeyboardKey and PhysicalKeyboardKey representations.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ─── palette: Navy / Ice Blue ─────────────────────────────────────
 const Color _gkNavy = Color(0xFF0D47A1);

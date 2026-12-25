@@ -5,7 +5,7 @@
 // RenderView is built for the current FlutterView, not attached: the root
 // render view belongs to the binding. Layer is abstract; the script builds a
 // concrete OffsetLayer and uses it as a Layer.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/rendering.dart';
 
 class _RowFlow extends FlowDelegate {

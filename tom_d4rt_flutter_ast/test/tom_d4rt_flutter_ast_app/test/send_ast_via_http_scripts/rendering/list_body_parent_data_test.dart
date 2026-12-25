@@ -2,7 +2,7 @@
 // D4rt Flutter demo: ListBodyParentData - parent data in ListBody layouts
 // Explores how ListBody uses parent data for sibling-linked child layout,
 // vertical/horizontal arrangement, and the render tree's linked-list structure.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ---------------------------------------------------------------------------
 // Color theme constants

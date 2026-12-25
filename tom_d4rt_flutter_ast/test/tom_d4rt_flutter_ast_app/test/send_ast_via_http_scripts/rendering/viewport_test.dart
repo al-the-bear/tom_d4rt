@@ -1,6 +1,6 @@
 // ignore_for_file: avoid_print
 // D4rt deep-demo: Viewport & Scroll Rendering — Pine / Cedar theme, prefix vp
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/rendering.dart';
 
 // ── Helpers ──────────────────────────────────────────────────────

@@ -9,7 +9,7 @@
 // configured length. There is no interaction; all "animation" is provided by
 // AlwaysStoppedAnimation<double> with Duration.zero so the script can be
 // executed by the d4rt-flutter-ast harness without a real ticker.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
 // =============================================================================

@@ -6,7 +6,7 @@
 // spring-back effect rather than a hard stop. Covers constructor
 // parameters, spring mechanics, boundary behaviour, velocity decay,
 // comparison with ClampingScrollSimulation, and real-world patterns.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/physics.dart';
 
 dynamic build(BuildContext context) {

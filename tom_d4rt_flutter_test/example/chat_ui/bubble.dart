@@ -4,7 +4,7 @@
 // right for the user) and fade up while sliding. The animation is
 // driven by the parent `AnimatedList`'s `itemBuilder`, which passes
 // in an `Animation<double>` running 0 → 1 as the item appears.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'message.dart';
 

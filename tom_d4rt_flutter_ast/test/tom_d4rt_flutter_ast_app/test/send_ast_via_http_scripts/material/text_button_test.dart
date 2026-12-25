@@ -1,8 +1,8 @@
 // ignore_for_file: avoid_print, deprecated_member_use, sort_child_properties_last, unused_local_variable, prefer_const_constructors, prefer_const_literals_to_create_immutables, prefer_const_constructors_in_immutables, use_full_hex_values_for_flutter_colors
-// D4rt test script: Tests TextButton class from package:flutter/material.dart
+// D4rt test script: Tests TextButton class from package:material_ui/material_ui.dart
 // Deep Demo: Visual demonstration of TextButton constructors, factory variants,
 // ButtonStyle integration, visual states, and theming.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('TextButton Deep Demo executing');

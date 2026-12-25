@@ -29,7 +29,7 @@
 // Material 3 ColorScheme idioms are used throughout (primaryContainer,
 // secondaryContainer, tertiaryContainer, errorContainer, surfaceVariant,
 // outlineVariant). Plain ASCII only in comments. No emoji.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // =====================================================================
 // Lightweight data holders so the build code stays readable. These are

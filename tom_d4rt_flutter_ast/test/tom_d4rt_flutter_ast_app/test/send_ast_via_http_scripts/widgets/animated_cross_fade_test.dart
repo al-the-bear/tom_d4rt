@@ -1,6 +1,6 @@
 // ignore_for_file: avoid_print
 // Deep demo: AnimatedCrossFade - Cross-fading animation between two children
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   return MaterialApp(

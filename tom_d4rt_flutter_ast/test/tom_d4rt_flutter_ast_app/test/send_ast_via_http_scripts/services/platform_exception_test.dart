@@ -2,7 +2,7 @@
 // D4rt test script: Tests PlatformException from package:flutter/services.dart
 // Deep Demo: Visual demonstration of PlatformException - the channel-side
 // platform error envelope surfaced to Dart code via MethodChannel.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
 dynamic build(BuildContext context) {

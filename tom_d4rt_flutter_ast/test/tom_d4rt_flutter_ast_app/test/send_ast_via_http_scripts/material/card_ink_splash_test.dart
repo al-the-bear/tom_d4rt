@@ -5,7 +5,7 @@
 // Covers: Card (default/filled/outlined), Material elevation steps, InkWell,
 // InkResponse, InkSplash, InkRipple, NoSplash, splashColor, highlightColor,
 // splashFactory, Material elevation/shape/color.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ============================================================================
 // COLOR PALETTES (one palette per section, evoking the "atelier" theme)

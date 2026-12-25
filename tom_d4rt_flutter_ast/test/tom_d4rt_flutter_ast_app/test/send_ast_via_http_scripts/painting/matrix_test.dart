@@ -9,7 +9,7 @@
 // are wrapped in try/catch because the d4rt interpreter may surface
 // the matrix runtime through dynamic bridges where any operation is
 // allowed to throw.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('[matrix_test] Cartesian Indigo reference assembling');

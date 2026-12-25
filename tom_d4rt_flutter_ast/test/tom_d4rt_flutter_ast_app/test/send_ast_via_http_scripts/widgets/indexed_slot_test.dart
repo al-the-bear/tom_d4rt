@@ -2,7 +2,7 @@
 // IndexedSlot – comprehensive deep demo
 // Mauve / Blush palette – the simple immutable pair that tracks a child
 // Element's index and previous sibling in multi-child render objects.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   // ─── palette ───────────────────────────────────────────────────────────

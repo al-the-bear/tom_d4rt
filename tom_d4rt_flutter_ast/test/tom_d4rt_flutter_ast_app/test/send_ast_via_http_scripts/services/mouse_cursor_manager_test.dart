@@ -1,7 +1,7 @@
 // ignore_for_file: avoid_print
 // D4rt deep demo: MouseCursorManager — resolves and manages which mouse
 // cursor is displayed based on hit-test annotations in the render tree.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   // ─── Slate / Silver palette ───

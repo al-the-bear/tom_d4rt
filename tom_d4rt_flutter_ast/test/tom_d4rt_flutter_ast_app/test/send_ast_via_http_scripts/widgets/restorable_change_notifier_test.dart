@@ -5,7 +5,7 @@
 // Covers the restoration lifecycle, RestorableTextEditingController as
 // a concrete subclass, custom implementation patterns, and how the
 // framework auto-disposes the wrapped notifier.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('RestorableChangeNotifier Deep Demo executing');

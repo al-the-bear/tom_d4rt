@@ -14,7 +14,7 @@
 // round-trips the general multi-selectable delegate performs for dynamic
 // subtrees.
 //
-// It IS re-exported through `package:flutter/material.dart` (via
+// It IS re-exported through `package:material_ui/material_ui.dart` (via
 // `widgets.dart` -> `src/widgets/selectable_region.dart`). No pivot to a
 // composition fallback is required here; this demo consumes the delegate
 // directly through real `SelectionContainer` + `SelectableRegion` widgets.
@@ -48,7 +48,7 @@
 // -----------------------------------------------------------------------------
 //   * `dynamic build(BuildContext context)` is the single entry point.
 //   * No `main()` and no `runApp()`.
-//   * Imports are `package:flutter/material.dart` + `dart:math` only.
+//   * Imports are `package:material_ui/material_ui.dart` + `dart:math` only.
 //   * No `// ignore_for_file:` directives, no `analysis_options.yaml` edits.
 //   * Colour alpha uses `.withValues(alpha: ...)`; channels use `.r/.g/.b/.a`.
 //   * `debugPrint` instead of `print`.
@@ -57,7 +57,7 @@
 
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/rendering.dart';
 
 // -----------------------------------------------------------------------------

@@ -1,7 +1,7 @@
 // ignore_for_file: avoid_print
 // D4rt deep demo: TabAlignment — controls how tabs are positioned
 // within a TabBar (start, startOffset, fill, center).
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('TabAlignment deep demo executing');

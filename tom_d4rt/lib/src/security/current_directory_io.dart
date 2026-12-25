@@ -27,7 +27,7 @@ String currentDirectoryPath() => Directory.current.path;
 /// Falls back to [path] unchanged whenever resolution is impossible (a broken
 /// link, a racing deletion, an unreadable directory). Returning the input keeps
 /// the matcher total, and it is the safe direction: the caller then compares
-/// the unresolved spellings, which is exactly the pre-DGUB5 behaviour.
+/// the unresolved spellings, as a matcher that resolves no symlinks would.
 String resolveRealPath(String path) {
   var probe = path;
   final tail = <String>[];

@@ -2,7 +2,7 @@
 // D4rt test script: Tests lesser-known Material theme data classes
 // Deep Demo: Visual side-by-side comparison of default vs themed Material widgets
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('Misc Material Themes Deep Demo executing');

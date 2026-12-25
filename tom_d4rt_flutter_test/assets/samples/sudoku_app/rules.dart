@@ -4,7 +4,7 @@
 // digits 1–9 must appear exactly once (row, column, 3×3 box),
 // followed by a short list of interaction tips. Designed to sit
 // next to the play area on a wide screen.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class SudokuRulesPanel extends StatelessWidget {
   const SudokuRulesPanel({super.key});

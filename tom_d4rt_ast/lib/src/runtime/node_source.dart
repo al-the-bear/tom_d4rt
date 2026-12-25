@@ -1,5 +1,4 @@
-/// Locating a mirror-AST node in the source it came from, for a diagnostic
-/// (SCE236).
+/// Locating a mirror-AST node in the source it came from, for a diagnostic.
 ///
 /// The analyzer-free line has no `toSource()`: `tom_ast_model` renders nothing
 /// back to text, and building a renderer for every node type is the wrong

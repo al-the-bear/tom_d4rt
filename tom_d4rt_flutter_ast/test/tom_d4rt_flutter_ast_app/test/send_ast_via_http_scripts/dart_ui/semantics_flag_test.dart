@@ -4,7 +4,7 @@
 // Flutter to describe widgets to TalkBack (Android) and VoiceOver (iOS).
 
 import 'dart:ui' as ui;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('SemanticsFlag Deep Demo executing');

@@ -1,7 +1,7 @@
 // ignore_for_file: avoid_print, deprecated_member_use, sort_child_properties_last
 // D4rt test script: Tests Draggable, DragTarget, LongPressDraggable from widgets
 // Deep Demo: Visual configuration surface of drag-and-drop primitives
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('Draggable Deep Demo executing');

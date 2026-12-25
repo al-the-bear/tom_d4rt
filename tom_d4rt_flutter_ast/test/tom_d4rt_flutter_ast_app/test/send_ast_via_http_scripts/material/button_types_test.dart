@@ -7,7 +7,7 @@
 // render a meaningful, varied surface inside the d4rt-driven Flutter test
 // app — every section is a static composition (no setState, no controllers,
 // no Tween reads), and every onPressed/onLongPress callback is a no-op.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ---------------------------------------------------------------------------
 // Shared visual primitives

@@ -3,7 +3,7 @@
 // RenderFractionalTranslation. Shows fractional offsets, hit testing,
 // fractional-vs-pixel comparison, real-world recipes, and a static
 // multi-frame animation explainer.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ============================================================
 // Helper: section panel with title + description

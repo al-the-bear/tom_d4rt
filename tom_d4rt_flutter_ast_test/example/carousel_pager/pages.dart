@@ -3,7 +3,7 @@
 // Each entry is a self-describing value object — no behaviour, no
 // late initialisation — so the data set can be `const` and referenced
 // freely from both the carousel and the detail view.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class PageInfo {
   final String title;

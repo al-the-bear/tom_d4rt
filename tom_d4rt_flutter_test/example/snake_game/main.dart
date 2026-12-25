@@ -13,7 +13,7 @@
 //   * `CustomPainter` rendering of grid, snake body, head, food
 //   * Score / Best readouts inside the `AppBar.actions`
 //   * Seeded `Random` (`kFoodSeed`) for reproducible test layouts
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'home.dart';
 

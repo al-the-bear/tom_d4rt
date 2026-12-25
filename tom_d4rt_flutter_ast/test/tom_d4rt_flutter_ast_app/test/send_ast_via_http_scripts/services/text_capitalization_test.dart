@@ -11,7 +11,7 @@
 // expect() calls are present, no animation controllers are constructed, and
 // any motion references AlwaysStoppedAnimation<double> with Duration.zero so
 // the harness can build the widget tree once and snapshot it deterministically.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
 dynamic build(BuildContext context) {

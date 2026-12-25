@@ -19,7 +19,7 @@
 // "gradient text" effect.
 // =============================================================================
 import 'dart:ui' as ui;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // =============================================================================
 // HELPERS -- color palettes, gradient builders, label widgets, badge cards.

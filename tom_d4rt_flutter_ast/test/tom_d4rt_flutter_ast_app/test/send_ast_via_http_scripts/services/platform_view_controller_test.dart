@@ -1,7 +1,7 @@
 // ignore_for_file: avoid_print
 // D4rt deep demo: PlatformViewController — abstract base for controlling
 // embedded platform views (Android Views, iOS UIViews) within Flutter.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   // ─── Violet / Lavender palette ───

@@ -4,7 +4,7 @@
 // that defers image resolution while the user is actively scrolling.
 // This avoids decoding off-screen images that the user will never see,
 // dramatically reducing memory usage and jank in image-heavy lists.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('ScrollAwareImageProvider Deep Demo executing');

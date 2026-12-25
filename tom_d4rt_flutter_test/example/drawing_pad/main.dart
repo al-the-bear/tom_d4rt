@@ -13,7 +13,7 @@
 //   * `Slider` callback driving the brush width
 //   * `GestureDetector`-backed colour-swatch grid (no Material
 //     `Chip` / `RadioListTile` so the picker remains pure layout)
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'home.dart';
 

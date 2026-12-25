@@ -9,12 +9,12 @@ Every name the bridges register for `dart_ui` (158), with its tier and the corpu
 - **Not used by any script:** 22
 
 | # | Name | Kind | Tier | Status | Scripts |
-|---|------|------|------|--------|---------|
+| --- | --- | --- | --- | --- | --- |
 | 1 | AccessibilityFeatures | class | Secondary | ✅ | dart_ui/platform_dispatcher_test.dart, widgets/widgets_binding_test.dart |
 | 2 | AppExitResponse | enum | Hardly Relevant | ✅ | dart_ui/app_exit_response_test.dart, widgets/widgets_binding_observer_test.dart |
-| 3 | AppExitType | enum | Hardly Relevant | ⬜ |  |
+| 3 | AppExitType | enum | Hardly Relevant | ⬜ | |
 | 4 | AppLifecycleState | enum | Hardly Relevant | ✅ | dart_ui/app_lifecycle_state_test.dart, dart_ui/enums_ui_test.dart, scheduler/class_test.dart, +4 |
-| 5 | BackdropFilterEngineLayer | class | Hardly Relevant | ⬜ |  |
+| 5 | BackdropFilterEngineLayer | class | Hardly Relevant | ⬜ | |
 | 6 | BlendMode | enum | Hardly Relevant | ✅ | dart_ui/backdrop_filter_engine_layer_test.dart, dart_ui/blend_mode_test.dart, dart_ui/clip_path_engine_layer_test.dart, +38 |
 | 7 | BlurStyle | enum | Hardly Relevant | ✅ | cupertino/cupertino_sheet_route_test.dart, cupertino/cupertino_sheet_transition_test.dart, cupertino/magnifier_test.dart, +32 |
 | 8 | BoxHeightStyle | enum | Hardly Relevant | ✅ | dart_ui/box_height_style_test.dart, dart_ui/enums_ui_test.dart |
@@ -22,12 +22,12 @@ Every name the bridges register for `dart_ui` (158), with its tier and the corpu
 | 10 | Brightness | enum | Secondary | ✅ | animation/animatable_test.dart, animation/cubic_test.dart, animation/tween_test.dart, +304 |
 | 11 | CallbackHandle | class | Hardly Relevant | ✅ | dart_ui/plugin_utilities_test.dart |
 | 12 | Canvas | class | Essential | ✅ | animation/animation_max_test.dart, animation/animationstyle_test.dart, animation/cubic_test.dart, +449 |
-| 13 | ChannelBuffers | class | Hardly Relevant | ⬜ |  |
+| 13 | ChannelBuffers | class | Hardly Relevant | ⬜ | |
 | 14 | CheckedState | enum | Hardly Relevant | ✅ | dart_ui/checked_state_test.dart |
 | 15 | Clip | enum | Hardly Relevant | ✅ | cupertino/button_test.dart, cupertino/cupertino_expansion_tile_test.dart, cupertino/cupertino_list_tile_chevron_test.dart, +300 |
 | 16 | ClipOp | enum | Hardly Relevant | ✅ | dart_ui/clip_op_test.dart |
-| 17 | ClipPathEngineLayer | class | Hardly Relevant | ⬜ |  |
-| 18 | ClipRRectEngineLayer | class | Hardly Relevant | ⬜ |  |
+| 17 | ClipPathEngineLayer | class | Hardly Relevant | ⬜ | |
+| 18 | ClipRRectEngineLayer | class | Hardly Relevant | ⬜ | |
 | 19 | ClipRSuperellipseEngineLayer | class | Hardly Relevant | ✅ | dart_ui/clip_r_superellipse_engine_layer_test.dart |
 | 20 | ClipRectEngineLayer | class | Hardly Relevant | ✅ | dart_ui/clip_rect_engine_layer_test.dart |
 | 21 | Codec | class | Secondary | ✅ | dart_ui/codec_test.dart, dart_ui/image_descriptor_test.dart |
@@ -51,120 +51,120 @@ Every name the bridges register for `dart_ui` (158), with its tier and the corpu
 | 39 | FontWeight | class | Essential | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_behavior_test.dart, +2040 |
 | 40 | FragmentProgram | class | Hardly Relevant | ✅ | dart_ui/image_sampler_slot_test.dart |
 | 41 | FragmentShader | class | Hardly Relevant | ✅ | dart_ui/image_sampler_slot_test.dart |
-| 42 | FrameData | class | Secondary | ⬜ |  |
+| 42 | FrameData | class | Secondary | ⬜ | |
 | 43 | FrameInfo | class | Secondary | ✅ | dart_ui/codec_test.dart, dart_ui/image_descriptor_test.dart |
 | 44 | FramePhase | enum | Hardly Relevant | ✅ | dart_ui/frame_phase_test.dart |
-| 45 | FrameTiming | class | Secondary | ⬜ |  |
+| 45 | FrameTiming | class | Secondary | ⬜ | |
 | 46 | GestureSettings | class | Secondary | ✅ | dart_ui/dart_ui_misc_adv_test.dart, dart_ui/gesture_settings_test.dart |
-| 47 | GlyphInfo | class | Important | ⬜ |  |
+| 47 | GlyphInfo | class | Important | ⬜ | |
 | 48 | Gradient | class | Essential | ✅ | cupertino/magnifier_test.dart, dart_ui/clip_path_engine_layer_test.dart, dart_ui/dart_ui_paint_canvas_test.dart, +10 |
 | 49 | HitTestRequest | class | Hardly Relevant | ✅ | dart_ui/hit_test_request_response_test.dart |
 | 50 | HitTestResponse | class | Hardly Relevant | ✅ | dart_ui/hit_test_request_response_test.dart |
-| 51 | Image | class | Essential | ✅ | dart_ui/dart_ui_image_codec_test.dart, dart_ui/image_descriptor_test.dart, dart_ui/picture_rasterization_exception_test.dart, +2 |
-| 52 | ImageByteFormat | enum | Hardly Relevant | ✅ | dart_ui/dart_ui_image_codec_test.dart, dart_ui/image_byte_format_test.dart, rendering/render_repaint_boundary_test.dart |
-| 53 | ImageDescriptor | class | Secondary | ✅ | dart_ui/image_descriptor_test.dart |
-| 54 | ImageFilter | class | Important | ✅ | dart_ui/backdrop_filter_engine_layer_test.dart, dart_ui/clip_path_engine_layer_test.dart, dart_ui/engine_layer_test.dart, +18 |
-| 55 | ImageFilterEngineLayer | class | Hardly Relevant | ✅ | dart_ui/image_filter_engine_layer_test.dart |
-| 56 | ImageSamplerSlot | class | Hardly Relevant | ⬜ |  |
-| 57 | ImageShader | class | Important | ⬜ |  |
-| 58 | ImmutableBuffer | class | Secondary | ✅ | dart_ui/image_descriptor_test.dart, dart_ui/immutable_buffer_test.dart |
-| 59 | IsolateNameServer | class | Hardly Relevant | ✅ | dart_ui/dart_ui_misc_adv_test.dart, dart_ui/isolate_name_server_test.dart |
-| 60 | KeyData | class | Secondary | ✅ | dart_ui/key_data_test.dart, dart_ui/key_event_device_type_test.dart, dart_ui/key_event_type_test.dart, +1 |
-| 61 | KeyEventDeviceType | enum | Hardly Relevant | ✅ | dart_ui/key_data_test.dart, dart_ui/key_event_device_type_test.dart, dart_ui/key_event_type_test.dart, +2 |
-| 62 | KeyEventType | enum | Hardly Relevant | ✅ | dart_ui/key_data_test.dart, dart_ui/key_event_device_type_test.dart, dart_ui/key_event_type_test.dart, +1 |
-| 63 | LineMetrics | class | Important | ✅ | dart_ui/text_data_test.dart, dart_ui/text_test.dart, painting/text_painting_test.dart |
-| 64 | Locale | class | Essential | ✅ | cupertino/localization_test.dart, dart_ui/locale_string_attribute_test.dart, dart_ui/platform_dispatcher_test.dart, +17 |
-| 65 | LocaleStringAttribute | class | Secondary | ✅ | dart_ui/locale_string_attribute_test.dart, dart_ui/spell_out_string_attribute_test.dart, dart_ui/string_attribute_test.dart, +5 |
-| 66 | MaskFilter | class | Important | ✅ | cupertino/magnifier_test.dart, dart_ui/dart_ui_paint_canvas_test.dart, dart_ui/paint_test.dart, +5 |
-| 67 | Offset | class | Essential | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_behavior_test.dart, +1592 |
-| 68 | OffsetBase | class | Secondary | ⬜ |  |
-| 69 | OffsetEngineLayer | class | Hardly Relevant | ⬜ |  |
-| 70 | OpacityEngineLayer | class | Hardly Relevant | ⬜ |  |
-| 71 | Paint | class | Essential | ✅ | animation/animation_max_test.dart, animation/animationstyle_test.dart, animation/cubic_test.dart, +456 |
-| 72 | PaintingStyle | enum | Hardly Relevant | ✅ | animation/animation_max_test.dart, animation/animationstyle_test.dart, animation/cubic_test.dart, +385 |
-| 73 | Paragraph | class | Essential | ✅ | cupertino/magnifier_test.dart, dart_ui/paragraph_test.dart, dart_ui/picture_rasterization_exception_test.dart, +1 |
-| 74 | ParagraphBuilder | class | Essential | ✅ | cupertino/magnifier_test.dart, dart_ui/paragraph_test.dart, dart_ui/picture_rasterization_exception_test.dart, +1 |
-| 75 | ParagraphConstraints | class | Important | ✅ | cupertino/magnifier_test.dart, dart_ui/paragraph_test.dart, dart_ui/picture_rasterization_exception_test.dart, +1 |
-| 76 | ParagraphStyle | class | Important | ✅ | cupertino/magnifier_test.dart, dart_ui/paragraph_test.dart, dart_ui/picture_rasterization_exception_test.dart, +2 |
-| 77 | Path | class | Essential | ✅ | animation/animation_max_test.dart, animation/animationstyle_test.dart, animation/cubic_test.dart, +283 |
-| 78 | PathFillType | enum | Hardly Relevant | ✅ | dart_ui/path_fill_type_test.dart |
-| 79 | PathMetric | class | Secondary | ✅ | dart_ui/clip_path_engine_layer_test.dart, dart_ui/path_metric_iterator_test.dart, dart_ui/path_metrics_test.dart, +7 |
-| 80 | PathMetricIterator | class | Secondary | ⬜ |  |
-| 81 | PathMetrics | class | Secondary | ✅ | dart_ui/path_metrics_test.dart, dart_ui/ztmp_path_metrics_access_test.dart, widgets/focustraversal_test.dart |
-| 82 | PathOperation | enum | Hardly Relevant | ✅ | dart_ui/path_operation_test.dart, dart_ui/primitives_test.dart, material/input_borders_test.dart, +1 |
-| 83 | Picture | class | Important | ✅ | dart_ui/picture_rasterization_exception_test.dart, dart_ui/picture_test.dart, rendering/picture_layer_test.dart |
-| 84 | PictureRasterizationException | class | Hardly Relevant | ⬜ |  |
-| 85 | PictureRecorder | class | Important | ✅ | dart_ui/picture_rasterization_exception_test.dart, dart_ui/picture_test.dart, rendering/picture_layer_test.dart, +1 |
-| 86 | PixelFormat | enum | Hardly Relevant | ✅ | dart_ui/image_descriptor_test.dart, dart_ui/pixel_format_test.dart |
-| 87 | PlaceholderAlignment | enum | Hardly Relevant | ✅ | dart_ui/placeholder_alignment_test.dart, dart_ui/text_test.dart, painting/inline_span_test.dart, +12 |
-| 88 | PlatformDispatcher | class | Secondary | ✅ | dart_ui/dart_ui_advanced_test.dart, dart_ui/display_test.dart, dart_ui/flutter_view_test.dart, +3 |
-| 89 | PluginUtilities | class | Hardly Relevant | ✅ | dart_ui/dart_ui_misc_adv_test.dart, dart_ui/plugin_utilities_test.dart |
-| 90 | PointMode | enum | Hardly Relevant | ✅ | cupertino/restorable_cupertino_tab_controller_test.dart, dart_ui/picture_test.dart, dart_ui/point_mode_test.dart, +3 |
-| 91 | PointerChange | enum | Hardly Relevant | ✅ | dart_ui/dart_ui_misc_adv_test.dart, dart_ui/pointer_change_test.dart, dart_ui/pointer_data_packet_test.dart, +1 |
-| 92 | PointerData | class | Secondary | ✅ | dart_ui/dart_ui_misc_adv_test.dart, dart_ui/pointer_data_packet_test.dart, dart_ui/pointer_data_test.dart |
-| 93 | PointerDataPacket | class | Secondary | ✅ | dart_ui/dart_ui_misc_adv_test.dart, dart_ui/pointer_data_packet_test.dart |
-| 94 | PointerDeviceKind | enum | Hardly Relevant | ✅ | dart_ui/dart_ui_misc_adv_test.dart, dart_ui/pointer_data_packet_test.dart, dart_ui/pointer_data_test.dart, +40 |
-| 95 | PointerSignalKind | enum | Hardly Relevant | ✅ | dart_ui/pointer_signal_kind_test.dart |
-| 96 | RRect | class | Essential | ✅ | animation/cubic_test.dart, cupertino/class_test.dart, cupertino/cupertino_linear_activity_indicator_test.dart, +252 |
-| 97 | RSTransform | class | Important | ⬜ |  |
-| 98 | RSuperellipse | class | Secondary | ✅ | dart_ui/clip_r_superellipse_engine_layer_test.dart, dart_ui/r_superellipse_test.dart |
-| 99 | Radius | class | Essential | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_min_test.dart, +980 |
-| 100 | Rect | class | Essential | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animation_local_listeners_mixin_test.dart, animation/animationstyle_test.dart, +341 |
-| 101 | RootIsolateToken | class | Hardly Relevant | ✅ | dart_ui/dart_ui_misc_adv_test.dart, dart_ui/root_isolate_token_test.dart |
-| 102 | Scene | class | Secondary | ✅ | dart_ui/transform_engine_layer_test.dart |
-| 103 | SceneBuilder | class | Secondary | ✅ | dart_ui/clip_r_superellipse_engine_layer_test.dart, dart_ui/clip_rect_engine_layer_test.dart, dart_ui/color_filter_engine_layer_test.dart, +7 |
-| 104 | SemanticsAction | class | Secondary | ✅ | dart_ui/semantics_action_event_test.dart, dart_ui/semantics_action_test.dart, dart_ui/semantics_update_builder_test.dart, +2 |
-| 105 | SemanticsActionEvent | class | Secondary | ✅ | dart_ui/semantics_action_event_test.dart |
-| 106 | SemanticsFlag | class | Secondary | ✅ | dart_ui/semantics_flag_test.dart, dart_ui/semantics_flags_test.dart, dart_ui/semantics_update_builder_test.dart, +1 |
-| 107 | SemanticsHitTestBehavior | enum | Hardly Relevant | ✅ | dart_ui/semantics_hit_test_behavior_test.dart |
-| 108 | SemanticsInputType | enum | Hardly Relevant | ✅ | dart_ui/semantics_input_type_test.dart |
-| 109 | SemanticsRole | enum | Hardly Relevant | ✅ | dart_ui/semantics_role_test.dart |
-| 110 | SemanticsUpdate | class | Secondary | ✅ | dart_ui/semantics_update_test.dart |
-| 111 | SemanticsUpdateBuilder | class | Secondary | ✅ | dart_ui/semantics_update_builder_test.dart, dart_ui/semantics_update_test.dart |
-| 112 | SemanticsValidationResult | enum | Hardly Relevant | ✅ | dart_ui/semantics_validation_result_test.dart |
-| 113 | Shader | class | Important | ✅ | dart_ui/clip_path_engine_layer_test.dart, rendering/gradient_rendering_test.dart, rendering/shader_mask_layer_test.dart, +1 |
-| 114 | ShaderMaskEngineLayer | class | Hardly Relevant | ⬜ |  |
-| 115 | Shadow | class | Essential | ✅ | animation/color_tween_test.dart, dart_ui/dart_ui_image_codec_test.dart, foundation/stack_filter_test.dart, +50 |
-| 116 | Size | class | Essential | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animation_eager_listener_mixin_test.dart, animation/animation_local_listeners_mixin_test.dart, +526 |
-| 117 | SpellOutStringAttribute | class | Secondary | ✅ | dart_ui/spell_out_string_attribute_test.dart, dart_ui/string_attribute_test.dart, painting/inline_span_semantics_information_test.dart, +5 |
-| 118 | StringAttribute | class | Secondary | ✅ | dart_ui/locale_string_attribute_test.dart, dart_ui/string_attribute_test.dart, painting/inline_span_semantics_information_test.dart, +3 |
-| 119 | StrokeCap | enum | Hardly Relevant | ✅ | animation/animation_max_test.dart, animation/animationstyle_test.dart, animation/cubic_test.dart, +111 |
-| 120 | StrokeJoin | enum | Hardly Relevant | ✅ | animation/animation_max_test.dart, animation/animationstyle_test.dart, animation/cubic_test.dart, +26 |
-| 121 | StrutStyle | class | Important | ✅ | dart_ui/paragraph_test.dart, dart_ui/text_data_test.dart, dart_ui/text_test.dart |
-| 122 | SystemColor | class | Secondary | ✅ | dart_ui/system_color_palette_test.dart, dart_ui/system_color_test.dart, retest/dart_ui/system_color_palette_test.dart |
-| 123 | SystemColorPalette | class | Hardly Relevant | ✅ | dart_ui/system_color_palette_test.dart, retest/dart_ui/system_color_palette_test.dart |
-| 124 | Tangent | class | Important | ✅ | dart_ui/path_metric_iterator_test.dart, dart_ui/path_metrics_test.dart, dart_ui/ztmp_path_metrics_access_test.dart, +1 |
-| 125 | TargetImageSize | class | Secondary | ✅ | dart_ui/codec_test.dart, dart_ui/target_image_size_test.dart |
-| 126 | TargetPixelFormat | enum | Hardly Relevant | ✅ | dart_ui/target_pixel_format_test.dart |
-| 127 | TextAffinity | enum | Hardly Relevant | ✅ | dart_ui/text_affinity_test.dart, dart_ui/text_data_test.dart, painting/text_selection_test.dart, +5 |
-| 128 | TextAlign | enum | Hardly Relevant | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animation_behavior_test.dart, animation/animation_eager_listener_mixin_test.dart, +1111 |
-| 129 | TextBaseline | enum | Hardly Relevant | ✅ | dart_ui/placeholder_alignment_test.dart, dart_ui/text_baseline_test.dart, dart_ui/text_test.dart, +27 |
-| 130 | TextBox | class | Important | ✅ | dart_ui/text_data_test.dart, dart_ui/text_test.dart, services/spellcheck_test.dart, +1 |
-| 131 | TextDecoration | class | Important | ✅ | cupertino/cupertino_nav_segmented_test.dart, cupertino/cupertino_spell_check_suggestions_toolbar_test.dart, dart_ui/semantics_flag_test.dart, +94 |
-| 132 | TextDecorationStyle | enum | Hardly Relevant | ✅ | cupertino/cupertino_spell_check_suggestions_toolbar_test.dart, dart_ui/text_data_test.dart, dart_ui/text_decoration_style_test.dart, +15 |
-| 133 | TextDirection | enum | Hardly Relevant | ✅ | animation/animation_max_test.dart, animation/cubic_test.dart, cupertino/class_test.dart, +359 |
-| 134 | TextHeightBehavior | class | Important | ✅ | dart_ui/text_data_test.dart, material/selectabletext_test.dart, widgets/default_text_height_behavior_test.dart, +4 |
-| 135 | TextLeadingDistribution | enum | Hardly Relevant | ✅ | dart_ui/text_data_test.dart, dart_ui/text_leading_distribution_test.dart, painting/textstyle_test.dart, +4 |
-| 136 | TextPosition | class | Important | ✅ | dart_ui/text_affinity_test.dart, dart_ui/text_data_test.dart, painting/text_painting_test.dart, +6 |
-| 137 | TextRange | class | Important | ✅ | cupertino/cupertino_spell_check_suggestions_toolbar_test.dart, dart_ui/locale_string_attribute_test.dart, dart_ui/spell_out_string_attribute_test.dart, +25 |
-| 138 | TextStyle | class | Essential | ✅ | cupertino/magnifier_test.dart, dart_ui/paragraph_test.dart, dart_ui/picture_rasterization_exception_test.dart, +2 |
-| 139 | TileMode | enum | Hardly Relevant | ✅ | dart_ui/filters_test.dart, dart_ui/shader_mask_engine_layer_test.dart, dart_ui/tile_mode_test.dart, +7 |
-| 140 | TransformEngineLayer | class | Hardly Relevant | ✅ | dart_ui/transform_engine_layer_test.dart |
-| 141 | Tristate | enum | Hardly Relevant | ✅ | dart_ui/tristate_test.dart |
-| 142 | UniformArray | class | Hardly Relevant | ✅ | dart_ui/uniform_slots_new_test.dart |
-| 143 | UniformFloatSlot | class | Hardly Relevant | ✅ | dart_ui/uniform_float_slot_test.dart |
-| 144 | UniformMat2Slot | class | Hardly Relevant | ✅ | dart_ui/uniform_slots_new_test.dart |
-| 145 | UniformMat3Slot | class | Hardly Relevant | ✅ | dart_ui/uniform_slots_new_test.dart |
-| 146 | UniformMat4Slot | class | Hardly Relevant | ⬜ |  |
-| 147 | UniformType | class | Hardly Relevant | ✅ | dart_ui/uniform_slots_new_test.dart |
-| 148 | UniformVec2Slot | class | Hardly Relevant | ⬜ |  |
-| 149 | UniformVec3Slot | class | Hardly Relevant | ⬜ |  |
-| 150 | UniformVec4Slot | class | Hardly Relevant | ✅ | dart_ui/uniform_vec4_slot_test.dart |
-| 151 | VertexMode | enum | Hardly Relevant | ✅ | dart_ui/vertex_mode_test.dart, dart_ui/vertices_test.dart, retest/dart_ui/vertex_mode_test.dart |
-| 152 | Vertices | class | Important | ✅ | dart_ui/vertex_mode_test.dart, dart_ui/vertices_test.dart, retest/dart_ui/vertex_mode_test.dart |
-| 153 | ViewConstraints | class | Secondary | ✅ | dart_ui/view_constraints_test.dart |
-| 154 | ViewFocusDirection | enum | Hardly Relevant | ✅ | dart_ui/view_focus_direction_test.dart, dart_ui/view_focus_event_test.dart |
-| 155 | ViewFocusEvent | class | Secondary | ✅ | dart_ui/view_focus_event_test.dart |
-| 156 | ViewFocusState | enum | Hardly Relevant | ✅ | dart_ui/view_focus_event_test.dart, dart_ui/view_focus_state_test.dart |
-| 157 | ViewPadding | class | Important | ⬜ |  |
-| 158 | WindowPadding | alias of ViewPadding | Hardly Relevant | ⬜ |  |
+| 51 | Hyphens | enum | Hardly Relevant | ⬜ | |
+| 52 | Image | class | Essential | ✅ | dart_ui/dart_ui_image_codec_test.dart, dart_ui/image_descriptor_test.dart, dart_ui/picture_rasterization_exception_test.dart, +2 |
+| 53 | ImageByteFormat | enum | Hardly Relevant | ✅ | dart_ui/dart_ui_image_codec_test.dart, dart_ui/image_byte_format_test.dart, rendering/render_repaint_boundary_test.dart |
+| 54 | ImageDescriptor | class | Secondary | ✅ | dart_ui/image_descriptor_test.dart |
+| 55 | ImageFilter | class | Important | ✅ | dart_ui/backdrop_filter_engine_layer_test.dart, dart_ui/clip_path_engine_layer_test.dart, dart_ui/engine_layer_test.dart, +18 |
+| 56 | ImageFilterEngineLayer | class | Hardly Relevant | ✅ | dart_ui/image_filter_engine_layer_test.dart |
+| 57 | ImageSamplerSlot | class | Hardly Relevant | ⬜ | |
+| 58 | ImageShader | class | Important | ⬜ | |
+| 59 | ImmutableBuffer | class | Secondary | ✅ | dart_ui/image_descriptor_test.dart, dart_ui/immutable_buffer_test.dart |
+| 60 | IsolateNameServer | class | Hardly Relevant | ✅ | dart_ui/dart_ui_misc_adv_test.dart, dart_ui/isolate_name_server_test.dart |
+| 61 | KeyData | class | Secondary | ✅ | dart_ui/key_data_test.dart, dart_ui/key_event_device_type_test.dart, dart_ui/key_event_type_test.dart, +1 |
+| 62 | KeyEventDeviceType | enum | Hardly Relevant | ✅ | dart_ui/key_data_test.dart, dart_ui/key_event_device_type_test.dart, dart_ui/key_event_type_test.dart, +2 |
+| 63 | KeyEventType | enum | Hardly Relevant | ✅ | dart_ui/key_data_test.dart, dart_ui/key_event_device_type_test.dart, dart_ui/key_event_type_test.dart, +1 |
+| 64 | LineMetrics | class | Important | ✅ | dart_ui/text_data_test.dart, dart_ui/text_test.dart, painting/text_painting_test.dart |
+| 65 | Locale | class | Essential | ✅ | cupertino/localization_test.dart, dart_ui/locale_string_attribute_test.dart, dart_ui/platform_dispatcher_test.dart, +17 |
+| 66 | LocaleStringAttribute | class | Secondary | ✅ | dart_ui/locale_string_attribute_test.dart, dart_ui/spell_out_string_attribute_test.dart, dart_ui/string_attribute_test.dart, +5 |
+| 67 | MaskFilter | class | Important | ✅ | cupertino/magnifier_test.dart, dart_ui/dart_ui_paint_canvas_test.dart, dart_ui/paint_test.dart, +5 |
+| 68 | Offset | class | Essential | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_behavior_test.dart, +1592 |
+| 69 | OffsetBase | class | Secondary | ⬜ | |
+| 70 | OffsetEngineLayer | class | Hardly Relevant | ⬜ | |
+| 71 | OpacityEngineLayer | class | Hardly Relevant | ⬜ | |
+| 72 | Paint | class | Essential | ✅ | animation/animation_max_test.dart, animation/animationstyle_test.dart, animation/cubic_test.dart, +456 |
+| 73 | PaintingStyle | enum | Hardly Relevant | ✅ | animation/animation_max_test.dart, animation/animationstyle_test.dart, animation/cubic_test.dart, +385 |
+| 74 | Paragraph | class | Essential | ✅ | cupertino/magnifier_test.dart, dart_ui/paragraph_test.dart, dart_ui/picture_rasterization_exception_test.dart, +1 |
+| 75 | ParagraphBuilder | class | Essential | ✅ | cupertino/magnifier_test.dart, dart_ui/paragraph_test.dart, dart_ui/picture_rasterization_exception_test.dart, +1 |
+| 76 | ParagraphConstraints | class | Important | ✅ | cupertino/magnifier_test.dart, dart_ui/paragraph_test.dart, dart_ui/picture_rasterization_exception_test.dart, +1 |
+| 77 | ParagraphStyle | class | Important | ✅ | cupertino/magnifier_test.dart, dart_ui/paragraph_test.dart, dart_ui/picture_rasterization_exception_test.dart, +2 |
+| 78 | Path | class | Essential | ✅ | animation/animation_max_test.dart, animation/animationstyle_test.dart, animation/cubic_test.dart, +283 |
+| 79 | PathFillType | enum | Hardly Relevant | ✅ | dart_ui/path_fill_type_test.dart |
+| 80 | PathMetric | class | Secondary | ✅ | dart_ui/clip_path_engine_layer_test.dart, dart_ui/path_metric_iterator_test.dart, dart_ui/path_metrics_test.dart, +7 |
+| 81 | PathMetricIterator | class | Secondary | ⬜ | |
+| 82 | PathMetrics | class | Secondary | ✅ | dart_ui/path_metrics_test.dart, dart_ui/ztmp_path_metrics_access_test.dart, widgets/focustraversal_test.dart |
+| 83 | PathOperation | enum | Hardly Relevant | ✅ | dart_ui/path_operation_test.dart, dart_ui/primitives_test.dart, material/input_borders_test.dart, +1 |
+| 84 | Picture | class | Important | ✅ | dart_ui/picture_rasterization_exception_test.dart, dart_ui/picture_test.dart, rendering/picture_layer_test.dart |
+| 85 | PictureRasterizationException | class | Hardly Relevant | ⬜ | |
+| 86 | PictureRecorder | class | Important | ✅ | dart_ui/picture_rasterization_exception_test.dart, dart_ui/picture_test.dart, rendering/picture_layer_test.dart, +1 |
+| 87 | PixelFormat | enum | Hardly Relevant | ✅ | dart_ui/image_descriptor_test.dart, dart_ui/pixel_format_test.dart |
+| 88 | PlaceholderAlignment | enum | Hardly Relevant | ✅ | dart_ui/placeholder_alignment_test.dart, dart_ui/text_test.dart, painting/inline_span_test.dart, +12 |
+| 89 | PlatformDispatcher | class | Secondary | ✅ | dart_ui/dart_ui_advanced_test.dart, dart_ui/display_test.dart, dart_ui/flutter_view_test.dart, +3 |
+| 90 | PluginUtilities | class | Hardly Relevant | ✅ | dart_ui/dart_ui_misc_adv_test.dart, dart_ui/plugin_utilities_test.dart |
+| 91 | PointMode | enum | Hardly Relevant | ✅ | cupertino/restorable_cupertino_tab_controller_test.dart, dart_ui/picture_test.dart, dart_ui/point_mode_test.dart, +3 |
+| 92 | PointerChange | enum | Hardly Relevant | ✅ | dart_ui/dart_ui_misc_adv_test.dart, dart_ui/pointer_change_test.dart, dart_ui/pointer_data_packet_test.dart, +1 |
+| 93 | PointerData | class | Secondary | ✅ | dart_ui/dart_ui_misc_adv_test.dart, dart_ui/pointer_data_packet_test.dart, dart_ui/pointer_data_test.dart |
+| 94 | PointerDataPacket | class | Secondary | ✅ | dart_ui/dart_ui_misc_adv_test.dart, dart_ui/pointer_data_packet_test.dart |
+| 95 | PointerDeviceKind | enum | Hardly Relevant | ✅ | dart_ui/dart_ui_misc_adv_test.dart, dart_ui/pointer_data_packet_test.dart, dart_ui/pointer_data_test.dart, +40 |
+| 96 | PointerSignalKind | enum | Hardly Relevant | ✅ | dart_ui/pointer_signal_kind_test.dart |
+| 97 | RRect | class | Essential | ✅ | animation/cubic_test.dart, cupertino/class_test.dart, cupertino/cupertino_linear_activity_indicator_test.dart, +252 |
+| 98 | RSTransform | class | Important | ⬜ | |
+| 99 | RSuperellipse | class | Secondary | ✅ | dart_ui/clip_r_superellipse_engine_layer_test.dart, dart_ui/r_superellipse_test.dart |
+| 100 | Radius | class | Essential | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_min_test.dart, +980 |
+| 101 | Rect | class | Essential | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animation_local_listeners_mixin_test.dart, animation/animationstyle_test.dart, +341 |
+| 102 | RootIsolateToken | class | Hardly Relevant | ✅ | dart_ui/dart_ui_misc_adv_test.dart, dart_ui/root_isolate_token_test.dart |
+| 103 | Scene | class | Secondary | ✅ | dart_ui/transform_engine_layer_test.dart |
+| 104 | SceneBuilder | class | Secondary | ✅ | dart_ui/clip_r_superellipse_engine_layer_test.dart, dart_ui/clip_rect_engine_layer_test.dart, dart_ui/color_filter_engine_layer_test.dart, +7 |
+| 105 | SemanticsAction | class | Secondary | ✅ | dart_ui/semantics_action_event_test.dart, dart_ui/semantics_action_test.dart, dart_ui/semantics_update_builder_test.dart, +2 |
+| 106 | SemanticsActionEvent | class | Secondary | ✅ | dart_ui/semantics_action_event_test.dart |
+| 107 | SemanticsFlag | class | Secondary | ✅ | dart_ui/semantics_flag_test.dart, dart_ui/semantics_flags_test.dart, dart_ui/semantics_update_builder_test.dart, +1 |
+| 108 | SemanticsHitTestBehavior | enum | Hardly Relevant | ✅ | dart_ui/semantics_hit_test_behavior_test.dart |
+| 109 | SemanticsInputType | enum | Hardly Relevant | ✅ | dart_ui/semantics_input_type_test.dart |
+| 110 | SemanticsRole | enum | Hardly Relevant | ✅ | dart_ui/semantics_role_test.dart |
+| 111 | SemanticsUpdate | class | Secondary | ✅ | dart_ui/semantics_update_test.dart |
+| 112 | SemanticsUpdateBuilder | class | Secondary | ✅ | dart_ui/semantics_update_builder_test.dart, dart_ui/semantics_update_test.dart |
+| 113 | SemanticsValidationResult | enum | Hardly Relevant | ✅ | dart_ui/semantics_validation_result_test.dart |
+| 114 | Shader | class | Important | ✅ | dart_ui/clip_path_engine_layer_test.dart, rendering/gradient_rendering_test.dart, rendering/shader_mask_layer_test.dart, +1 |
+| 115 | ShaderMaskEngineLayer | class | Hardly Relevant | ⬜ | |
+| 116 | Shadow | class | Essential | ✅ | animation/color_tween_test.dart, dart_ui/dart_ui_image_codec_test.dart, foundation/stack_filter_test.dart, +50 |
+| 117 | Size | class | Essential | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animation_eager_listener_mixin_test.dart, animation/animation_local_listeners_mixin_test.dart, +526 |
+| 118 | SpellOutStringAttribute | class | Secondary | ✅ | dart_ui/spell_out_string_attribute_test.dart, dart_ui/string_attribute_test.dart, painting/inline_span_semantics_information_test.dart, +5 |
+| 119 | StringAttribute | class | Secondary | ✅ | dart_ui/locale_string_attribute_test.dart, dart_ui/string_attribute_test.dart, painting/inline_span_semantics_information_test.dart, +3 |
+| 120 | StrokeCap | enum | Hardly Relevant | ✅ | animation/animation_max_test.dart, animation/animationstyle_test.dart, animation/cubic_test.dart, +111 |
+| 121 | StrokeJoin | enum | Hardly Relevant | ✅ | animation/animation_max_test.dart, animation/animationstyle_test.dart, animation/cubic_test.dart, +26 |
+| 122 | StrutStyle | class | Important | ✅ | dart_ui/paragraph_test.dart, dart_ui/text_data_test.dart, dart_ui/text_test.dart |
+| 123 | SystemColor | class | Secondary | ✅ | dart_ui/system_color_palette_test.dart, dart_ui/system_color_test.dart, retest/dart_ui/system_color_palette_test.dart |
+| 124 | SystemColorPalette | class | Hardly Relevant | ✅ | dart_ui/system_color_palette_test.dart, retest/dart_ui/system_color_palette_test.dart |
+| 125 | Tangent | class | Important | ✅ | dart_ui/path_metric_iterator_test.dart, dart_ui/path_metrics_test.dart, dart_ui/ztmp_path_metrics_access_test.dart, +1 |
+| 126 | TargetImageSize | class | Secondary | ✅ | dart_ui/codec_test.dart, dart_ui/target_image_size_test.dart |
+| 127 | TargetPixelFormat | enum | Hardly Relevant | ✅ | dart_ui/target_pixel_format_test.dart |
+| 128 | TextAffinity | enum | Hardly Relevant | ✅ | dart_ui/text_affinity_test.dart, dart_ui/text_data_test.dart, painting/text_selection_test.dart, +5 |
+| 129 | TextAlign | enum | Hardly Relevant | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animation_behavior_test.dart, animation/animation_eager_listener_mixin_test.dart, +1111 |
+| 130 | TextBaseline | enum | Hardly Relevant | ✅ | dart_ui/placeholder_alignment_test.dart, dart_ui/text_baseline_test.dart, dart_ui/text_test.dart, +27 |
+| 131 | TextBox | class | Important | ✅ | dart_ui/text_data_test.dart, dart_ui/text_test.dart, services/spellcheck_test.dart, +1 |
+| 132 | TextDecoration | class | Important | ✅ | cupertino/cupertino_nav_segmented_test.dart, cupertino/cupertino_spell_check_suggestions_toolbar_test.dart, dart_ui/semantics_flag_test.dart, +94 |
+| 133 | TextDecorationStyle | enum | Hardly Relevant | ✅ | cupertino/cupertino_spell_check_suggestions_toolbar_test.dart, dart_ui/text_data_test.dart, dart_ui/text_decoration_style_test.dart, +15 |
+| 134 | TextDirection | enum | Hardly Relevant | ✅ | animation/animation_max_test.dart, animation/cubic_test.dart, cupertino/class_test.dart, +359 |
+| 135 | TextHeightBehavior | class | Important | ✅ | dart_ui/text_data_test.dart, material/selectabletext_test.dart, widgets/default_text_height_behavior_test.dart, +4 |
+| 136 | TextLeadingDistribution | enum | Hardly Relevant | ✅ | dart_ui/text_data_test.dart, dart_ui/text_leading_distribution_test.dart, painting/textstyle_test.dart, +4 |
+| 137 | TextPosition | class | Important | ✅ | dart_ui/text_affinity_test.dart, dart_ui/text_data_test.dart, painting/text_painting_test.dart, +6 |
+| 138 | TextRange | class | Important | ✅ | cupertino/cupertino_spell_check_suggestions_toolbar_test.dart, dart_ui/locale_string_attribute_test.dart, dart_ui/spell_out_string_attribute_test.dart, +25 |
+| 139 | TextStyle | class | Essential | ✅ | cupertino/magnifier_test.dart, dart_ui/paragraph_test.dart, dart_ui/picture_rasterization_exception_test.dart, +2 |
+| 140 | TileMode | enum | Hardly Relevant | ✅ | dart_ui/filters_test.dart, dart_ui/shader_mask_engine_layer_test.dart, dart_ui/tile_mode_test.dart, +7 |
+| 141 | TransformEngineLayer | class | Hardly Relevant | ✅ | dart_ui/transform_engine_layer_test.dart |
+| 142 | Tristate | enum | Hardly Relevant | ✅ | dart_ui/tristate_test.dart |
+| 143 | UniformArray | class | Hardly Relevant | ✅ | dart_ui/uniform_slots_new_test.dart |
+| 144 | UniformFloatSlot | class | Hardly Relevant | ✅ | dart_ui/uniform_float_slot_test.dart |
+| 145 | UniformMat2Slot | class | Hardly Relevant | ✅ | dart_ui/uniform_slots_new_test.dart |
+| 146 | UniformMat3Slot | class | Hardly Relevant | ✅ | dart_ui/uniform_slots_new_test.dart |
+| 147 | UniformMat4Slot | class | Hardly Relevant | ⬜ | |
+| 148 | UniformType | class | Hardly Relevant | ✅ | dart_ui/uniform_slots_new_test.dart |
+| 149 | UniformVec2Slot | class | Hardly Relevant | ⬜ | |
+| 150 | UniformVec3Slot | class | Hardly Relevant | ⬜ | |
+| 151 | UniformVec4Slot | class | Hardly Relevant | ✅ | dart_ui/uniform_vec4_slot_test.dart |
+| 152 | VertexMode | enum | Hardly Relevant | ✅ | dart_ui/vertex_mode_test.dart, dart_ui/vertices_test.dart, retest/dart_ui/vertex_mode_test.dart |
+| 153 | Vertices | class | Important | ✅ | dart_ui/vertex_mode_test.dart, dart_ui/vertices_test.dart, retest/dart_ui/vertex_mode_test.dart |
+| 154 | ViewConstraints | class | Secondary | ✅ | dart_ui/view_constraints_test.dart |
+| 155 | ViewFocusDirection | enum | Hardly Relevant | ✅ | dart_ui/view_focus_direction_test.dart, dart_ui/view_focus_event_test.dart |
+| 156 | ViewFocusEvent | class | Secondary | ✅ | dart_ui/view_focus_event_test.dart |
+| 157 | ViewFocusState | enum | Hardly Relevant | ✅ | dart_ui/view_focus_event_test.dart, dart_ui/view_focus_state_test.dart |
+| 158 | ViewPadding | class | Important | ⬜ | |

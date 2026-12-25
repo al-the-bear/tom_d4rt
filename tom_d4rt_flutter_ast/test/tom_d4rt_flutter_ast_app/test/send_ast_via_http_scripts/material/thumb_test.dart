@@ -12,7 +12,7 @@
 //
 // The harness contract requires:
 //   * the first non-comment line is the analyzer ignore directive,
-//   * imports stay restricted to `package:flutter/material.dart`,
+//   * imports stay restricted to `package:material_ui/material_ui.dart`,
 //   * a single top-level `dynamic build(BuildContext context)` that returns a
 //     `MaterialApp` whose body is a `Scaffold` → `SafeArea` →
 //     `SingleChildScrollView` → `Column` of section cards,
@@ -26,7 +26,7 @@
 // reference card that summarises the painting pipeline.
 // =============================================================================
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // -----------------------------------------------------------------------------
 // Distinct section palettes.  We use a small constant table per section so the

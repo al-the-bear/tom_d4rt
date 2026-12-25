@@ -1,8 +1,8 @@
 /// Source-based Flutter D4rt entry point.
 ///
-/// Parallel to `FlutterD4rt` in `tom_d4rt_flutter_ast`, but driven by the
-/// analyzer-based [D4rt] interpreter from `package:tom_d4rt`. Accepts raw
-/// Dart source strings rather than pre-compiled `AstBundle` objects, so
+/// The same entry class as `FlutterD4rt` in `tom_d4rt_flutter_ast`, but
+/// driven by the analyzer-based [D4rt] interpreter from `package:tom_d4rt`.
+/// Accepts raw Dart source strings rather than pre-compiled `AstBundle` objects, so
 /// scripts can be loaded straight from disk without an offline compile
 /// step.
 library;
@@ -26,20 +26,20 @@ import 'bridges/flutter_relaxers.b.dart';
 /// (`D4._interfaceProxies`, `D4._genericTypeWrappers`, …), not the
 /// interpreter instance — so even though we pass `_interpreter` to
 /// [FlutterMaterialBridges.register] the relaxer/proxy hooks are
-/// process-global. Constructing more than one [SourceFlutterD4rt] in a
+/// process-global. Constructing more than one [FlutterD4rt] in a
 /// single isolate is safe; later constructions are effectively idempotent
 /// as long as the registration tables don't drift.
-class SourceFlutterD4rt {
+class FlutterD4rt {
   final D4rt _interpreter;
 
   /// Creates a fresh [D4rt] interpreter with all bridges registered.
-  SourceFlutterD4rt() : _interpreter = D4rt() {
+  FlutterD4rt() : _interpreter = D4rt() {
     _registerBridges();
   }
 
   /// Use an existing [D4rt] instance — useful for tests that need to
   /// pre-seed the runner or share an interpreter across calls.
-  SourceFlutterD4rt.withInterpreter(this._interpreter) {
+  FlutterD4rt.withInterpreter(this._interpreter) {
     _registerBridges();
   }
 
@@ -87,7 +87,7 @@ class SourceFlutterD4rt {
   /// (or a splash-screen / background microtask):
   ///
   /// ```dart
-  /// final d4rt = SourceFlutterD4rt();
+  /// final d4rt = FlutterD4rt();
   /// WidgetsBinding.instance.addPostFrameCallback((_) => d4rt.warmup());
   /// ```
   ///
@@ -195,17 +195,26 @@ class SourceFlutterD4rt {
     try {
       return body();
     } on D4UnwrapException catch (e) {
-      throw SourceFlutterD4rtException(e.message);
+      throw FlutterD4rtException(e.message);
     }
   }
 }
 
-/// Thrown when [SourceFlutterD4rt.build] or [SourceFlutterD4rt.execute]
+/// Thrown when [FlutterD4rt.build] or [FlutterD4rt.execute]
 /// receives a value the interpreter cannot unwrap to the requested type.
-class SourceFlutterD4rtException implements Exception {
+class FlutterD4rtException implements Exception {
   final String message;
-  const SourceFlutterD4rtException(this.message);
+  const FlutterD4rtException(this.message);
 
   @override
-  String toString() => 'SourceFlutterD4rtException: $message';
+  String toString() => 'FlutterD4rtException: $message';
 }
+
+/// The entry class's name before the rename: both Flutter twins call it
+/// [FlutterD4rt] now.
+@Deprecated('Use FlutterD4rt')
+typedef SourceFlutterD4rt = FlutterD4rt;
+
+/// The exception's name before the rename, beside [SourceFlutterD4rt].
+@Deprecated('Use FlutterD4rtException')
+typedef SourceFlutterD4rtException = FlutterD4rtException;

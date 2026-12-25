@@ -3,7 +3,7 @@
 // Demonstrates SliverAnimatedList — a sliver that animates items when they
 // are inserted into or removed from a list. Works inside CustomScrollView
 // for animated linear content with per-item entry and exit transitions.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('SliverAnimatedList Deep Demo executing');

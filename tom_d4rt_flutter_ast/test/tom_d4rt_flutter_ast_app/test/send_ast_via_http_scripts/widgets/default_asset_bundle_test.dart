@@ -8,7 +8,7 @@
 // channel from interpreted code. Instead, this acts as a "code reference"
 // that visually documents the API surface for human readers.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart' show rootBundle;
 
 // ---------------------------------------------------------------------------

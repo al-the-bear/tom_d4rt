@@ -19,7 +19,7 @@
 // purple) so the two demos remain visually orthogonal. Style: layer-tree
 // diagrams, link-state pills, transform inheritance schematics.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/rendering.dart' as rendering;
 import 'package:flutter/widgets.dart' as widgets;
 

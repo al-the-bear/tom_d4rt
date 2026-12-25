@@ -8,7 +8,7 @@
 // the graphite/cream canvas of the navigator. The demo is a static layout,
 // no live navigation — properties that depend on a live Navigator are
 // surfaced through try/catch wrappers and tagged as "not-attached".
-import 'package:flutter/cupertino.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 
 // ---------------------------------------------------------------------------
 // Palette — the "line colours" of the subway map

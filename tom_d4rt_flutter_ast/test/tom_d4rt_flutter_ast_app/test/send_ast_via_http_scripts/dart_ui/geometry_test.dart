@@ -2,7 +2,7 @@
 // D4rt test script: Deep Demo for geometry primitives from dart:ui
 // Covers: Offset, Size, Rect, RRect, Radius — the core geometry building blocks
 import 'dart:math' as math;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('=== Geometry Deep Demo ===');

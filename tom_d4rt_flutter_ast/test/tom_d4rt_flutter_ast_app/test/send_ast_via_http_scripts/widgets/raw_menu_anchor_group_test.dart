@@ -5,7 +5,7 @@
 // RawMenuAnchorGroup acts as the root node in a menu hierarchy, handling
 // tap-outside dismissal and child lifecycle coordination without
 // rendering its own overlay or popup.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('RawMenuAnchorGroup Deep Demo executing');

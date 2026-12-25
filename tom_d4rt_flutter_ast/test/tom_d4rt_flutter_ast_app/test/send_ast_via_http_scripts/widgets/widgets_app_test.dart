@@ -3,7 +3,7 @@
 // Demonstrates WidgetsApp, the foundational application widget that
 // MaterialApp and CupertinoApp build upon. Covers navigation, localization,
 // builder pattern, accessibility and the core app infrastructure.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('WidgetsApp Deep Demo executing');

@@ -24,7 +24,7 @@
 // drawn anything yet.
 //
 // ignore_for_file: avoid_print — print() lines are the test trail.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'canvas_painter.dart';
 import 'stroke.dart';

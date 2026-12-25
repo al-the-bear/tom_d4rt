@@ -15,7 +15,7 @@
 // This demo visually demonstrates OffsetBase behavior through its
 // concrete subclasses Offset and Size.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ═══════════════════════════════════════════════════════════════════════════════
 // HELPER WIDGETS

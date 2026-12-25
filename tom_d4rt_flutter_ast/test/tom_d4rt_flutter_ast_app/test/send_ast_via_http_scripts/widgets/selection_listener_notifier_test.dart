@@ -7,7 +7,7 @@
 // onSelectionChanged callback on SelectionArea.
 // Deep Demo: Notifier patterns, real-time selection tracking, event
 // history, custom listener widgets, debounce simulation, and analytics.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('SelectionListenerNotifier Deep Demo executing');

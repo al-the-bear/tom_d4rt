@@ -42,8 +42,8 @@ Round-trip fidelity is defined by the `toJson()` / `fromJson()` contract and the
 serialized maps). A bundle's portability therefore depends on producer and
 consumer sharing a compatible `tom_ast_model` version: a field added or renamed
 between versions changes the JSON shape. Keep the model, `tom_ast_generator`,
-and the consuming `tom_d4rt_ast` runtime version-aligned (mirrors
-`tom_ast_generator` delta G-4 and `tom_d4rt_ast` delta D-4).
+and the consuming `tom_d4rt_ast` runtime version-aligned (the
+`tom_ast_generator` and `tom_d4rt_ast` limitations list the same constraint).
 
 ## No other deltas
 

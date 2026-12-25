@@ -2,7 +2,7 @@
 /// button and a "Path not found" affordance when the path does not resolve.
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../script_root_notifier.dart';
 

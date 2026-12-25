@@ -2,7 +2,7 @@
 // integration for Flutter text fields (iOS 15+ / macOS 12+). This file is an
 // educational architectural simulation because the real platform feature cannot
 // render inside the d4rt sandbox.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ─── Top-level ValueNotifiers (stateless d4rt demo) ──────────────────────────
 final ValueNotifier<bool> _liveTextEnabled = ValueNotifier<bool>(true);

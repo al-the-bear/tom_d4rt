@@ -2,7 +2,7 @@
 // D4rt test script: Spectrum Lab - Gradient Rendering Deep Dive
 // Comprehensive demonstration of LinearGradient, RadialGradient, SweepGradient,
 // ShaderMask, ui.Gradient low-level shader API, gradient lerp, and gradient animation.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'dart:ui' as ui;
 import 'dart:math' as math;
 

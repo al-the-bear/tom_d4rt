@@ -4,7 +4,7 @@
 // Flutter `imageSizes` debug telemetry channel. It's how DevTools and the
 // "invert oversized images" debugger learn that you decoded a 4096x4096
 // image just to paint it at 100x100, wasting ~64 MB of memory.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('ImageSizeInfo Deep Demo executing');

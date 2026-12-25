@@ -3,7 +3,7 @@
 // Comprehensive visual exploration of the autofill configuration object used
 // by TextInputClient implementations to participate in OS-level autofill.
 import 'package:flutter/services.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ============================================================================
 // HELPERS

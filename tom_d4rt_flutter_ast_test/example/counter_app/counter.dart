@@ -4,7 +4,7 @@
 // `_InterpretedState` proxy (GEN-112) so calling it actually schedules
 // a Flutter rebuild. Used as a sanity check for the multi-file pipeline
 // and the bridged-super `setState` path.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class CounterHome extends StatefulWidget {
   const CounterHome({super.key});

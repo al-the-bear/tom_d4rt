@@ -2,7 +2,7 @@
 // D4rt deep demo: TextInput — the static class that serves as the central
 // entry point for Flutter's text input system, coordinating connections
 // between clients and the platform's input method engine.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   // ─── Indigo / Violet palette ───

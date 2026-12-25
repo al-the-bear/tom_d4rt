@@ -2,7 +2,7 @@
 // IOSSystemContextMenuItemLookUp – comprehensive deep demo
 // Cobalt Blue / Ice palette – iOS "Look Up" dictionary action:
 // provides inline dictionary definitions for selected words.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   // ─── palette ───────────────────────────────────────────────────────────

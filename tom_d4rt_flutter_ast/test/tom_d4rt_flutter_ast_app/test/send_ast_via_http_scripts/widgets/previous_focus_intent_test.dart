@@ -1,7 +1,7 @@
 // ignore_for_file: avoid_print
 // D4rt test script: Tests PreviousFocusIntent from widgets
 // Deep Demo: Visual demonstration of the backward-focus intent declaration
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('PreviousFocusIntent Deep Demo executing');

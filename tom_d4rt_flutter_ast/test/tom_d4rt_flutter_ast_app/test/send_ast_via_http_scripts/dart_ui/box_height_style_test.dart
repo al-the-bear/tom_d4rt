@@ -3,7 +3,7 @@
 // BoxHeightStyle controls how text selection rectangles are calculated vertically
 // Used in Paragraph.getBoxesForRange() and TextPainter
 import 'dart:ui' as ui;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('=== BoxHeightStyle Deep Demo ===');

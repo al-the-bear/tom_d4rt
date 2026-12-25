@@ -30,7 +30,7 @@ The `D4` class provides helper methods to safely convert these runtime types to 
 The `D4` class (`package:tom_d4rt/tom_d4rt.dart`) provides static helper methods for:
 
 | Category | Purpose |
-|----------|---------|
+| --- | --- |
 | Type Coercion | Convert `List<Object?>` and `Map<Object?, Object?>` to typed collections |
 | Argument Extraction | Extract and validate positional and named arguments |
 | Target Validation | Validate instance method targets and unwrap `BridgedInstance` |
@@ -73,7 +73,7 @@ void addItems(List<Item> items);  // Expects List<Item>
 ### Available Methods
 
 | Method | Description |
-|--------|-------------|
+| --- | --- |
 | `D4.coerceList<T>(arg, paramName)` | Convert to `List<T>`, throws if null or wrong type |
 | `D4.coerceListOrNull<T>(arg, paramName)` | Same, but returns null if arg is null |
 | `D4.coerceMap<K,V>(arg, paramName)` | Convert to `Map<K,V>`, throws if null or wrong type |
@@ -137,7 +137,7 @@ D4.requireExactArgs(positional, 3, 'setRGB');  // Exactly 3 args
 ### Complete Method Reference
 
 | Method | Description |
-|--------|-------------|
+| --- | --- |
 | `D4.getRequiredArg<T>(positional, index, paramName, methodName)` | Required positional, throws if missing |
 | `D4.getOptionalArg<T>(positional, index, paramName)` | Optional positional, returns null if missing |
 | `D4.getOptionalArgWithDefault<T>(positional, index, paramName, default)` | Optional with default |
@@ -175,6 +175,7 @@ D4.requireExactArgs(positional, 3, 'setRGB');  // Exactly 3 args
 ### The Problem
 
 When D4rt calls an instance method, the target may be:
+
 - A native object (direct reference)
 - Wrapped in a `BridgedInstance` (when accessed through the bridge)
 
@@ -207,7 +208,7 @@ When arguments may be wrapped in `BridgedInstance`:
 ### Methods
 
 | Method | Description |
-|--------|-------------|
+| --- | --- |
 | `D4.validateTarget<T>(target, typeName)` | Validate and extract target for instance members |
 | `D4.extractBridgedArg<T>(arg, paramName)` | Extract typed value, handles BridgedInstance |
 | `D4.extractBridgedArgOrNull<T>(arg, paramName)` | Same, returns null if arg is null |
@@ -347,22 +348,20 @@ The D4 class provides several registration mechanisms for extending bridge behav
 ### Overview of RC-* Mechanisms
 
 | Mechanism | Purpose |
-|-----------|---------|
-| RC-1: Interface Proxies | Create native proxies for interpreted classes that implement/extend bridged interfaces |
-| RC-2: Generic Constructors | Handle generic type arguments in bridged class constructors |
-| RC-3: Type Coercions | Convert between equivalent types from different packages |
-| RC-5: Supplementary Methods | Add methods not included in generated bridges (e.g., @protected methods) |
-| RC-8: Enum Static Getters | Register non-constant enum static members |
-| RC-9: State-proxy field fallbacks | Resolve `widget`/getter access on interpreted `State` subclasses through proxy fields (no registration call) |
+| --- | --- |
+| Interface Proxies | Create native proxies for interpreted classes that implement/extend bridged interfaces |
+| Generic Constructors | Handle generic type arguments in bridged class constructors |
+| Type Coercions | Convert between equivalent types from different packages |
+| Supplementary Methods | Add methods not included in generated bridges (e.g., @protected methods) |
+| Enum Static Getters | Register non-constant enum static members |
+| State-proxy field fallbacks | Resolve `widget`/getter access on interpreted `State` subclasses through proxy fields (no registration call) |
 
-> **Historical note.** RC-9 was once a registration API
-> (`D4.registerPropertyInterceptor` + `InterceptedValue`) that let a bridge
-> package intercept property access on `InterpretedInstance` objects. That API
-> was **removed**. The same use-case is now handled automatically by the
-> interpreter through instance fields and a duck-typed proxy getter — there is
-> nothing to register. The text below describes the current mechanism.
+> **No registration API.** There is no `D4.registerPropertyInterceptor` and no
+> `InterceptedValue`: property access on `InterpretedInstance` objects is
+> resolved by the interpreter itself, through instance fields and a duck-typed
+> proxy getter, so a bridge package has nothing to register.
 
-### RC-9: State-proxy field fallbacks
+### State-proxy field fallbacks
 
 When a D4rt script class extends an abstract bridged class (like `State<T>`),
 the interpreter creates a native adapter proxy instead of a
@@ -373,7 +372,7 @@ plus one duck-typed getter cover this — all resolved inside
 `runtime_types.dart` (`Instance.get`), with no external registration:
 
 | Hook | Where set | Effect |
-|------|-----------|--------|
+| --- | --- | --- |
 | `interpretedStatefulWidget` field | set by the State proxy when it adopts an interpreted widget | `widget` getter returns this field directly, short-circuiting the bridged getter (avoids routing `setState` through Flutter and looping rebuilds) |
 | `nativeProxy.interpretedWidget` (duck-typed, RC-6b) | implemented by the native `_InterpretedState` proxy | when `widget` is read and `bridgedSuperObject == null`, the interpreter duck-types `nativeProxy.interpretedWidget`; if it yields an `InterpretedInstance`, that value is returned |
 | `nativeStateProxy` field | set when an interpreted `State<T>` owns a native `_InterpretedState` proxy | getter-only fallback target (`context`, `mounted`) and the GEN-112 method-routing target so `setState`/`initState` fire on the real Flutter element |
@@ -476,7 +475,7 @@ BridgedClass(
 See the [example/advanced_bridging/](../example/advanced_bridging/) folder for complete, runnable examples:
 
 | Example | Description |
-|---------|-------------|
+| --- | --- |
 | `d4_type_coercion_example.dart` | List and Map coercion |
 | `d4_argument_extraction_example.dart` | Positional and named arguments |
 | `d4_target_validation_example.dart` | Target validation and inheritance |

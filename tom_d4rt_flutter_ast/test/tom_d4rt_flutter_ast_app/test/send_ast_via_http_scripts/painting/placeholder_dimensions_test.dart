@@ -2,7 +2,7 @@
 // D4rt test script: Tests PlaceholderDimensions from painting
 // Deep Demo: Visual demonstration of PlaceholderDimensions for inline widget
 // placeholders inside RichText / Text.rich.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ============================================================
 // Color palette (warm cream / charcoal / coral)

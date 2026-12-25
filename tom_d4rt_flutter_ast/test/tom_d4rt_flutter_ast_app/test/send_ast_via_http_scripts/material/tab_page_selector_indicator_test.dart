@@ -1,7 +1,7 @@
 // ignore_for_file: avoid_print, deprecated_member_use
 // D4rt test script: Tests TabPageSelectorIndicator from material
 // Deep Demo: Visual demonstration of the page indicator dot widget
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('TabPageSelectorIndicator Deep Demo executing');

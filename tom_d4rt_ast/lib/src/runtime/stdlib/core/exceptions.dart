@@ -2,18 +2,13 @@ import 'package:tom_d4rt_ast/runtime.dart';
 
 /// Declares the `dart:core` **exception** chain to the subtype registry.
 ///
-/// The sibling of `ErrorHierarchyCore`, and it was missing entirely: the error
-/// side has declared its edges since RC-7, the exception side had none. So
-/// `FormatException('x') is Exception` answered `false`, and so did the same
+/// The sibling of `ErrorHierarchyCore`. Without it
+/// `FormatException('x') is Exception` answers `false`, and so does the same
 /// question about every other bridged exception in the workspace.
 ///
-/// Nothing noticed for a long time because the one place scripts ask it most —
-/// `on Exception catch (e)` — did not go through the type test at all. It had
-/// its own `case 'Exception': thrownValue is Exception` arm, which reads the
-/// native object directly and is therefore right for a *native* operand while
-/// saying nothing about the bridged one. SCC20 deleted that arm along with the
-/// rest of the hand-written catch-clause switch, and the missing edges surfaced
-/// immediately: `on Exception` stopped catching a thrown `FormatException`.
+/// The place scripts ask it most — `on Exception catch (e)` — goes through the
+/// type test like every other catch clause, so without these edges
+/// `on Exception` would not catch a thrown `FormatException`.
 ///
 /// Registry edges are the whole fix — no `isAssignable` is added to the
 /// `Exception` bridge. That distinction is load-bearing. `isAssignable` decides
@@ -25,7 +20,7 @@ import 'package:tom_d4rt_ast/runtime.dart';
 /// merely gains a truthful answer about its supertype.
 ///
 /// Each edge is declared ONCE, as the SDK declares it; the closure is computed
-/// by the registry walk (SCC19).
+/// by the registry walk.
 class ExceptionHierarchyCore {
   static void register() {
     BridgedClass.registerSupertypes(const {
@@ -62,8 +57,9 @@ class ExceptionCore {
   static BridgedClass get definition => BridgedClass(
     nativeType: Exception,
     name: 'Exception',
-    // SCE233 KEEP. Partly reached (scc24 SCD197 pins the fraction), and fully
-    // reached for `Exception('x')`, whose `_Exception` has no bridge of its own.
+    // Kept although only partly reached (the fraction is pinned by
+    // `test/scc24_native_name_coverage_test.dart`), and fully reached for
+    // `Exception('x')`, whose `_Exception` has no bridge of its own.
     typeParameterCount: 0,
     constructors: {
       '': (visitor, positionalArgs, namedArgs) {
@@ -92,7 +88,7 @@ class FormatExceptionCore {
     isAssignable: (v) => v is FormatException,
     typeParameterCount: 0,
     constructors: {
-      // SCD68: `FormatException([String message = "", this.source,
+      // `FormatException([String message = "", this.source,
       // this.offset])` — three POSITIONAL parameters, none of them named. This
       // adapter used to read `source` and `offset` out of `namedArgs`, so the
       // only spelling that could set them was one Dart does not accept, and the

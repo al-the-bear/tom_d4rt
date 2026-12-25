@@ -1,5 +1,78 @@
 # Changelog
 
+## 2.1.4
+
+### Changed — `FlutterD4rt` is the entry class, as in tom_d4rt_flutter_ast
+
+`SourceFlutterD4rt` is renamed `FlutterD4rt` (`lib/src/flutter_d4rt.dart`)
+and `SourceFlutterD4rtException` `FlutterD4rtException`, so both Flutter twins
+share one entry-class name. The old names stay as deprecated typedefs:
+`@Deprecated('Use FlutterD4rt') typedef SourceFlutterD4rt = FlutterD4rt;`.
+
+### Changed — the runtime registrations use material_ui and are derived
+
+`lib/src/d4rt_runtime_registrations.dart` takes `ButtonSegment`,
+`DropdownMenuEntry`, `DropdownMenuItem`, `ScaffoldState`, `ThemeData` and
+`ThemeExtension` from `package:material_ui`, the library the bridges are
+generated from, so its proxies and the bridges name the same types. The file is
+now written by tom_d4rt_flutter_ast's `tool/sync_shared_user_bridges.dart` from
+that twin's copy (only the interpreter import differs) and must not be edited
+here; the tool's `--check`, the repository's pre-commit hook and both twins'
+`test/run_guard_tests.sh` refuse a copy that differs.
+
+### Changed — the README shows the standalone import form
+
+Scripts import `package:material_ui/material_ui.dart` /
+`package:cupertino_ui/cupertino_ui.dart`; the README says that the deprecated
+in-SDK URIs load the standalone libraries with a warning through
+`D4rt.onWarning`.
+
+## 2.1.3
+
+### Changed — the Material and Cupertino bridges come from material_ui / cupertino_ui
+
+The bridges of the Material and Cupertino libraries are generated from
+`package:material_ui` (1.14.0) and `package:cupertino_ui` (1.1.8), which
+Flutter 3.50 moved out of `package:flutter`, instead of the deprecated in-SDK
+`material.dart` / `cupertino.dart`: 537 Material classes (405 before) and 207
+Cupertino classes (89 before), among them the Material 3 additions and the
+localization classes. Both packages are dependencies now. The relaxer's
+generic constructor factories take four part files.
+
+## 2.1.2
+
+### Changed — bridges regenerated with tom_d4rt_generator 1.84.0
+
+The generated comments above the generic constructor factories no longer
+carry the `RC-2` label; no generated code changed.
+
+### Changed — shipped text states the current state (asis1)
+
+The doc comments, `doc/` pages and README no longer carry work-item ids,
+history narration or citations of quest documents (`buildkit :check --rule
+docs.as-is --rule docs.no-ai-citations`): each says what the code does now
+and why; guard tests are named by their test file.
+
+Comment and documentation only; no behaviour changes.
+
+## 2.1.1
+
+Not published: its changes are part of 2.1.2.
+
+## 2.1.0
+
+### Changed — the bridges are generated on Flutter 3.50; the package requires Flutter 3.50 (stalelocks3)
+
+The bridges are now generated on Flutter 3.50.3 (Dart 3.14.3) with
+tom_d4rt_generator 1.83.2, so they bridge Flutter 3.50's API (for example
+`FadeInImageTransition`) and import `ValueListenable` and its kin from
+`package:listen`, where Flutter 3.50 moved them. The package requires
+`flutter: ">=3.50.0"` (Dart `^3.14.0`) and depends on `listen: ^1.0.1`, as
+Flutter does. On Flutter 3.47, pub keeps resolving 2.0.x, whose bridges compile
+on 3.47 and 3.50. `omitDeprecatedBefore: 3.9.0` stays.
+
+Name resolution: no
+
 ## 2.0.1
 
 ### Changed — doc comments name only what exists (02_flutterm8)

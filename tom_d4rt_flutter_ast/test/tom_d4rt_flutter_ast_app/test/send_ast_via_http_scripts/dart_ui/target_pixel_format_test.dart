@@ -3,7 +3,7 @@
 // This enum specifies the target pixel format when decoding images, allowing control
 // over precision and memory usage for decoded image data.
 import 'dart:ui';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ═══════════════════════════════════════════════════════════════════════════════
 // HELPER WIDGETS - Must be declared before build() for D4rt compatibility

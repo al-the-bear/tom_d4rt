@@ -2,7 +2,7 @@
 // IdleScrollActivity – comprehensive deep demo
 // Indigo / Ice palette – the "do-nothing" scroll activity that holds
 // a ScrollPosition stationary when no user interaction is happening.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   // ─── palette ───────────────────────────────────────────────────────────

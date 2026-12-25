@@ -12,7 +12,7 @@
 // class as a series of visual cards, tables, and live `Semantics` widget
 // usages so a reader can see every facet at once.
 // =============================================================================
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/semantics.dart';
 
 dynamic build(BuildContext context) {

@@ -26,7 +26,7 @@
 // to vary the style per state.
 // ----------------------------------------------------------------------------
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('=== NavigationDrawerTheme Deep Demo ===');

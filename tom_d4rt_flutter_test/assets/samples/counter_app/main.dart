@@ -3,7 +3,7 @@
 // proves GEN-112 (RC-9 fallback routes through `nativeStateProxy`)
 // and GEN-110 (MethodInvocation Function-arg dispatch + Callable
 // wrapping) are both wired correctly.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'counter.dart';
 

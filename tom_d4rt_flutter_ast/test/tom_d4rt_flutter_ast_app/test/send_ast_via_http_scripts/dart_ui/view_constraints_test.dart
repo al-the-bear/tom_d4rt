@@ -3,7 +3,7 @@
 // Deep Demo: Visual demonstration of ViewConstraints anatomy, recipes,
 // pitfalls, and comparison with BoxConstraints.
 import 'dart:ui' as ui;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('ViewConstraints Deep Demo executing');

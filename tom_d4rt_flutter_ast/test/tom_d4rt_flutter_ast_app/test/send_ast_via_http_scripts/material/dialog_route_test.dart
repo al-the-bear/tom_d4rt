@@ -1,6 +1,6 @@
 // ignore_for_file: avoid_print, deprecated_member_use, sort_child_properties_last
-// D4rt test script: Tests DialogRoute concepts from package:flutter/material.dart
-import 'package:flutter/material.dart';
+// D4rt test script: Tests DialogRoute concepts from package:material_ui/material_ui.dart
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   debugPrint('=== DialogRoute Visual Demo ===');

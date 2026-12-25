@@ -2,7 +2,7 @@
 // IconDataProperty – comprehensive deep demo
 // Violet / Lilac palette – DiagnosticsProperty<IconData> for debug
 // inspection of icon values in Flutter DevTools and toString() output.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   // ─── palette ───────────────────────────────────────────────────────────

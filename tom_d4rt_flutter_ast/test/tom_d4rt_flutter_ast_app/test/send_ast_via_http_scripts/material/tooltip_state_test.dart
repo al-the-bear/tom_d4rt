@@ -26,7 +26,7 @@
 // All sections live inside `dynamic build(BuildContext context)`; there is
 // no `main()`, no `runApp()`, no `testWidgets()` - the harness wraps the
 // returned `MaterialApp` itself.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('=== TooltipState Deep Demo ===');

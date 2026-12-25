@@ -2,7 +2,7 @@
 // D4rt test script: Deep Demo for NavigationBarBottomMode from cupertino
 // NavigationBarBottomMode controls bottom area behavior in CupertinoNavigationBar
 // Defines how content interacts with the bottom edge and safe areas
-import 'package:flutter/cupertino.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 
 dynamic build(BuildContext context) {
   print(

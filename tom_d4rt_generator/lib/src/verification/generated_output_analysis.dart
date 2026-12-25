@@ -151,7 +151,7 @@ class AnalyzeInvocationException implements Exception {
 
 /// Runs `dart analyze --format=machine` over [paths] and parses the result.
 ///
-/// SCE51: the executable comes from [resolveDartExecutable], NOT from
+/// The executable comes from [resolveDartExecutable], NOT from
 /// [Platform.resolvedExecutable]. That property is the Dart runtime only under
 /// `dart run`; the compiled `d4rtgen` is its own `resolvedExecutable`, so this
 /// used to spawn `d4rtgen analyze --format=machine ...`. The child parsed
@@ -310,8 +310,8 @@ class OutputVerification {
 /// The path [path] canonicalised for comparison.
 ///
 /// `dart analyze` reports diagnostics against the REAL path, with every symlink
-/// resolved, while a caller naturally passes the path it used to write the
-/// file. On macOS those differ for anything under the system temp directory
+/// resolved, while a caller naturally passes the path it wrote the file
+/// through. On macOS those differ for anything under the system temp directory
 /// (`/tmp` is a symlink to `/private/tmp`), and they differ anywhere a
 /// repository sits under a symlinked home.
 ///

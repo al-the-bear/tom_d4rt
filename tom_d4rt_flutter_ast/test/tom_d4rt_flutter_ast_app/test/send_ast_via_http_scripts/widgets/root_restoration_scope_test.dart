@@ -4,7 +4,7 @@
 // establishes the root of a restoration hierarchy. It enables state
 // restoration after the OS kills and relaunches the app, preserving
 // user interactions like scroll positions, text fields, and navigation.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('RootRestorationScope Deep Demo executing');

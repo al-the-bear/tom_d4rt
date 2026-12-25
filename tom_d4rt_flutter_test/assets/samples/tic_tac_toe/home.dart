@@ -8,7 +8,7 @@
 // routes bridged-super methods through `nativeStateProxy` so
 // `setState` and `AnimationController.forward` actually schedule
 // Flutter rebuilds).
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'cell.dart';
 import 'result_banner.dart';

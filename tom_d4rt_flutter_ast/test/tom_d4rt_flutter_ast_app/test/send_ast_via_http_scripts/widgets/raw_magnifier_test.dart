@@ -3,7 +3,7 @@
 // Demonstrates the RawMagnifier widget — a low-level magnification overlay
 // that enlarges the content behind it. Used for text selection loupe,
 // image inspection, and any scenario needing magnified content views.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('RawMagnifier Deep Demo executing');

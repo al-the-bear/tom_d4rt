@@ -12,7 +12,7 @@
 // plus a small `TweenAnimationBuilder` for the in-running indicator.
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'lap.dart';
 import 'lap_list.dart';

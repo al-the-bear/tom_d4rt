@@ -2,7 +2,7 @@
 // D4rt test script: Tests PlatformViewsRegistry from services
 // Deep Demo: Visual exploration of the platform-views id allocator that
 // bridges Flutter widgets to native (Android / iOS / web) views.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
 dynamic build(BuildContext context) {

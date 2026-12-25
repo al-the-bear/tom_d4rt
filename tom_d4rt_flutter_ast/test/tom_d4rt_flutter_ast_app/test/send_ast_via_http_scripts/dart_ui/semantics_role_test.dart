@@ -3,7 +3,7 @@
 // This enum describes semantic roles for accessibility, helping assistive technologies
 // understand the purpose and structure of UI elements.
 import 'dart:ui';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ═══════════════════════════════════════════════════════════════════════════════
 // HELPER WIDGETS - Must be declared before build() for D4rt compatibility

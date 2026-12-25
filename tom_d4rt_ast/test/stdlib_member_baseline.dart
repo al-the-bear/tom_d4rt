@@ -7,7 +7,7 @@
 // measured, which is the claim this baseline exists to stop anyone making.
 //
 // Current state: 5 unreachable members across 2 classes,
-// over 205 classes the audit could diff. Those totals are
+// over 215 classes the audit could diff. Those totals are
 // documentation, not assertions — the test derives them from the tables below.
 //
 // Scope: ordinary named members only. Operators and the universal `Object`
@@ -111,6 +111,8 @@ const auditedClasses = <String>{
   'Isolate',
   'IsolateSpawnException',
   'Iterable',
+  'IterableBase',
+  'IterableMixin',
   'Iterator',
   'JsonCodec',
   'JsonDecoder',
@@ -125,9 +127,14 @@ const auditedClasses = <String>{
   'LinkedList',
   'LinkedListEntry',
   'List',
+  'ListBase',
+  'ListMixin',
   'ListQueue',
   'Map',
+  'MapBase',
   'MapEntry',
+  'MapMixin',
+  'MapView',
   'Match',
   'MultiStreamController',
   'NetworkInterface',
@@ -170,6 +177,8 @@ const auditedClasses = <String>{
   'SendPort',
   'ServerSocket',
   'Set',
+  'SetBase',
+  'SetMixin',
   'Sink',
   'Socket',
   'SocketDirection',
@@ -212,6 +221,7 @@ const auditedClasses = <String>{
   'Uint8List',
   'UnimplementedError',
   'UnmodifiableListView',
+  'UnmodifiableMapBase',
   'UnmodifiableMapView',
   'UnmodifiableSetView',
   'UnsupportedError',

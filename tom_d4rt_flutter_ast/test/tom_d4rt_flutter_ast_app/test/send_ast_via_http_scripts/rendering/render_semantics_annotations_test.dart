@@ -3,7 +3,7 @@
 // Demonstrates the Semantics widget and underlying RenderSemanticsAnnotations,
 // covering labels, actions, merge/exclude, live regions, custom properties,
 // and a verification/summary panel.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/semantics.dart';
 
 // ---------------------------------------------------------------------------

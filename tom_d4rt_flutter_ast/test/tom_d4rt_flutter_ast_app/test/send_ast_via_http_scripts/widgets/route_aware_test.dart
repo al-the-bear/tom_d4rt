@@ -4,7 +4,7 @@
 // to route lifecycle events (didPush, didPop, didPushNext,
 // didPopNext) via a RouteObserver. Essential for pausing media,
 // refreshing data, or tracking analytics on page visibility.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('RouteAware Deep Demo executing');

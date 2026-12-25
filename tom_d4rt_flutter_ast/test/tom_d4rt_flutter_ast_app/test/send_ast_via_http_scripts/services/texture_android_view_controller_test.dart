@@ -1,6 +1,6 @@
 // ignore_for_file: avoid_print
 // Deep demo: TextureAndroidViewController — Texture-based Android platform views
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ─────────────────────────────────────────────────────────────
 // Color palette: Forest Pine / Mint

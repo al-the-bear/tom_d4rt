@@ -118,6 +118,9 @@ import 'dart:async';
 import 'dart:collection';
 import 'dart:convert';
 import 'dart:io';
+// The audit reads the SDK surface through dart:mirrors, which Dart 3.14
+// deprecated; it has no replacement for this use.
+// ignore: deprecated_member_use
 import 'dart:mirrors';
 import 'dart:typed_data';
 

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ─── Top-level ValueNotifiers ────────────────────────────────────────────────
 final ValueNotifier<double> _outerOffset = ValueNotifier<double>(0);

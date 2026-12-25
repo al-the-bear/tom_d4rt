@@ -3,7 +3,7 @@
 // Demonstrates TreeSliver, the scrollable widget that renders
 // expandable/collapsible hierarchical tree structures using
 // TreeSliverNode data models in a sliver context.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('TreeSliver Deep Demo executing');

@@ -32,7 +32,7 @@
 // All widgets are inert and inline. Material 3 ColorScheme containers
 // (primary/secondary/tertiary/error) drive surface accents.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) => const BlendModeDemoApp();
 

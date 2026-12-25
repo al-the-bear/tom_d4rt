@@ -10,7 +10,7 @@
 // This demo uses Container decorations to visually simulate corner styles,
 // while configuring real Paint objects to verify the strokeJoin property.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('=== StrokeJoin Deep Demo ===');

@@ -4,7 +4,7 @@
 // =============================================================================
 //
 //   Title:    "Aubergine Velvet" — A MenuAnchor field guide
-//   Target:   package:flutter/material.dart  ::  MenuAnchor
+//   Target:   package:material_ui/material_ui.dart  ::  MenuAnchor
 //   Audience: D4rt analyzer-free interpreter (snapshot rendering)
 //
 // -----------------------------------------------------------------------------
@@ -58,7 +58,7 @@
 //
 // =============================================================================
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // =============================================================================
 //                          P A L E T T E   C O N S T A N T S

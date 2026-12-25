@@ -1,7 +1,7 @@
 // ignore_for_file: avoid_print
 // D4rt deep demo: StretchMode — controls the visual effect applied to
 // FlexibleSpaceBar content when the user overscrolls (zoom, blur, fade).
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('StretchMode deep demo executing');

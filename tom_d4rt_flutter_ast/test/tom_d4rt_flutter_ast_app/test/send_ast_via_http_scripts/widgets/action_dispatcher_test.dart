@@ -4,7 +4,7 @@
 // Actions framework. Covers custom dispatchers, intent/action registration,
 // logging, nested action scopes, keyboard shortcut integration, and
 // error handling when actions are missing.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('ActionDispatcher Deep Demo executing');

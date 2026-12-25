@@ -162,7 +162,7 @@ class D4rtTester {
     // keeps its last config, and generation then fails on a downstream symptom
     // — once an analyzer "API break" that was really a config naming a version
     // the pub cache no longer had. Pub's own message names the cause.
-    // SCE144: a project directory that is not there at all.
+    // A project directory that is not there at all.
     //
     // `resolveIfUnresolved` runs `dart pub get` with this path as its working
     // directory, and `Process.run` does not return a non-zero exit code for a
@@ -214,7 +214,7 @@ class D4rtTester {
   }
 
   // ───────────────────────────────────────────────────────────────────
-  // sce41: the shared runner binary
+  // The shared runner binary
   // ───────────────────────────────────────────────────────────────────
   //
   // Two suites prepare the SAME `example/d4` project — `d4rt_tester_test.dart`
@@ -476,14 +476,13 @@ class D4rtTester {
 
   /// [errors], with the fixture's resolved `tom_*` versions in front.
   ///
-  /// SCE144. THE DIAGNOSIS TRAVELS WITH THE ERRORS, because that is what the
+  /// THE DIAGNOSIS TRAVELS WITH THE ERRORS, because that is what the
   /// caller reads. Every consumer asserts on the BOOL and prints
   /// [lastGenerationErrors]; the compiler's own output says nothing about which
   /// versions it was handed, and the fixture drives its own gitignored lock
   /// while path-resolving a sibling from the working tree — so it can freeze at
-  /// a version that no longer compiles against HEAD. SCD127 measured the cost
-  /// of the missing line in the sibling copy of this pipeline: twenty minutes
-  /// of bisection for one line of data.
+  /// a version that no longer compiles against HEAD. Without the line, that
+  /// version takes a bisection to find; with it, it is one line of data.
   ///
   /// FIRST, not appended. The resolved versions are the line that ends the
   /// investigation, and a reader scanning a wall of compiler output stops at
@@ -513,8 +512,8 @@ class D4rtTester {
   /// `AstgenTestSetup`) can delegate here rather than keep a third and fourth
   /// transcription — once they resolve a release carrying it. Measured
   /// 2026-09-22: both resolve tom_d4rt_generator 1.28.0 hosted against a
-  /// working tree well past it, so until that publish they must duplicate
-  /// (DGUC6), and each says so where it does.
+  /// working tree well past it, so until that publish they must duplicate,
+  /// and each says so where it does.
   static String resolvedFixtureVersions(String projectPath) {
     final lock = File(p.join(projectPath, 'pubspec.lock'));
     if (!lock.existsSync()) {

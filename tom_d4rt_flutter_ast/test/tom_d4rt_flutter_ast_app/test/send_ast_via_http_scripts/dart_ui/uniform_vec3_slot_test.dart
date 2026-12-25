@@ -38,7 +38,7 @@
 //   * const used everywhere it can be.
 // =============================================================================
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // -----------------------------------------------------------------------------
 // Local shim for UniformVec3Slot.

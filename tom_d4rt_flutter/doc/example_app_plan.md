@@ -26,7 +26,7 @@ the sample under `example/<folder>/`, add a tester test to
 - **Multi-file:** every sample splits into 3–7 files joined with
   relative imports, exercising the `resolveImportsRecursively` →
   sources-map → `D4rt.execute(library:, sources:, name: 'build')`
-  pipeline that `SourceFlutterD4rt.buildMultiFile` drives.
+  pipeline that `FlutterD4rt.buildMultiFile` drives.
 - **Entry shape:** `main.dart` must export `Widget build(BuildContext)`
   that returns the top-level widget (typically a `MaterialApp`).
 - **State management:** prefer the canonical pattern that worked
@@ -49,39 +49,39 @@ A rough map of which Flutter primitives each numbered entry exercises.
 "Primary" = the entry is the canonical place to look for that
 primitive; "incidental" appearances are not listed here.
 
-| Primitive / callback                                | Entries (primary) |
-|-----------------------------------------------------|-------------------|
-| `AnimationController` + `TickerProvider`            | 2, 9, 17, 20, 25  |
-| `Tween` / `CurvedAnimation` / `TweenSequence`       | 11, 17, 24, 25    |
-| `AnimatedBuilder` / `AnimatedWidget`                | 9, 25             |
-| `TweenAnimationBuilder` (implicit anim)             | 6, 23             |
+| Primitive / callback | Entries (primary) |
+| --- | --- |
+| `AnimationController` + `TickerProvider` | 2, 9, 17, 20, 25 |
+| `Tween` / `CurvedAnimation` / `TweenSequence` | 11, 17, 24, 25 |
+| `AnimatedBuilder` / `AnimatedWidget` | 9, 25 |
+| `TweenAnimationBuilder` (implicit anim) | 6, 23 |
 | `AnimatedContainer` / `AnimatedAlign` / `AnimatedOpacity` / `AnimatedPositioned` | 1, 24, 17 |
-| `AnimatedSwitcher`                                  | 1, 23             |
-| `AnimatedList`                                      | 22                |
-| `CustomPainter` + `Canvas`                          | 5, 7, 8, 10, 19, 25 |
-| `Ticker` (raw)                                      | 10                |
-| `Timer.periodic` / `Timer.run`                      | 2, 3, 7, 8, 17    |
-| `Future` / `async`-`await`                          | 4, 14, 15         |
-| `Stream` / `StreamBuilder`                          | 22, 25            |
-| `Form` + `FormState` + `TextFormField` validators   | 15                |
-| `TextEditingController` + `FocusNode`               | 12, 14, 22        |
-| `GestureDetector` (tap/pan/scale)                   | 5, 7, 19          |
-| `Draggable` + `DragTarget`                          | 17, 18            |
-| `Dismissible`                                       | 13                |
-| `ReorderableListView`                               | 13, 18            |
-| `Navigator.push` / named routes / `Hero`            | 14, 16            |
-| `showDialog` / `showModalBottomSheet` / `SnackBar`  | 14                |
-| `PageView` + `PageController`                       | 23                |
-| `TabController` / `TabBar` / `TabBarView`           | 20                |
-| `BottomNavigationBar` + `IndexedStack`              | 21                |
-| `ChangeNotifier` + `ListenableBuilder`              | 3, 13             |
-| `ValueNotifier` + `ValueListenableBuilder`          | 11                |
-| `InheritedWidget` / `InheritedNotifier`             | 21                |
-| `FocusableActionDetector` / `Actions` / `Shortcuts` | 7, 24             |
-| `RawKeyboardListener` / `Focus` / `KeyEvent`        | 7                 |
-| `InteractiveViewer` (pan / zoom)                    | 16, 19            |
-| `MediaQuery` / `LayoutBuilder`                      | every wide layout |
-| `Theme.of` + `ChangeNotifier`-driven theme swap     | 3                 |
+| `AnimatedSwitcher` | 1, 23 |
+| `AnimatedList` | 22 |
+| `CustomPainter` + `Canvas` | 5, 7, 8, 10, 19, 25 |
+| `Ticker` (raw) | 10 |
+| `Timer.periodic` / `Timer.run` | 2, 3, 7, 8, 17 |
+| `Future` / `async`-`await` | 4, 14, 15 |
+| `Stream` / `StreamBuilder` | 22, 25 |
+| `Form` + `FormState` + `TextFormField` validators | 15 |
+| `TextEditingController` + `FocusNode` | 12, 14, 22 |
+| `GestureDetector` (tap/pan/scale) | 5, 7, 19 |
+| `Draggable` + `DragTarget` | 17, 18 |
+| `Dismissible` | 13 |
+| `ReorderableListView` | 13, 18 |
+| `Navigator.push` / named routes / `Hero` | 14, 16 |
+| `showDialog` / `showModalBottomSheet` / `SnackBar` | 14 |
+| `PageView` + `PageController` | 23 |
+| `TabController` / `TabBar` / `TabBarView` | 20 |
+| `BottomNavigationBar` + `IndexedStack` | 21 |
+| `ChangeNotifier` + `ListenableBuilder` | 3, 13 |
+| `ValueNotifier` + `ValueListenableBuilder` | 11 |
+| `InheritedWidget` / `InheritedNotifier` | 21 |
+| `FocusableActionDetector` / `Actions` / `Shortcuts` | 7, 24 |
+| `RawKeyboardListener` / `Focus` / `KeyEvent` | 7 |
+| `InteractiveViewer` (pan / zoom) | 16, 19 |
+| `MediaQuery` / `LayoutBuilder` | every wide layout |
+| `Theme.of` + `ChangeNotifier`-driven theme swap | 3 |
 
 ---
 
@@ -307,11 +307,12 @@ difficulty selector (`SegmentedButton` or `ToggleButtons`).
   `tom_d4rt_ast` in sync). When two file-level envs each bind the
   same prefix (e.g. `home.dart` and `card_widget.dart` both doing
   `import 'dart:math' as math;`), the module loader hands each one
-  a fresh `shallowCopyFiltered` of the imported env. Previously
-  the merge threw `Name conflict in environment: Symbol 'math'
+  a fresh `shallowCopyFiltered` of the imported env. Such
+  non-identical collisions are merged
+  (`importEnvironment(env, errorOnConflict: false)`) instead of
+  raising `Name conflict in environment: Symbol 'math'
   (prefixed import) is already defined with a different
-  environment.` Now non-identical collisions are merged
-  (`importEnvironment(env, errorOnConflict: false)`), matching
+  environment.`, matching
   Dart's additive prefix-scope semantics. Not specific to
   `dart:math` or to Flutter — any multi-file script with same-
   prefix imports across files benefits.
@@ -544,7 +545,7 @@ explicit `FocusNode`s.
 
 **Exercises:** `TextEditingController` + `FocusNode`,
 hand-rolled localised parsing/formatting (`.`/`,` decimal
-separators, JPY 0-decimals, EUR `€ ` prefix), `Slider`, `Stepper`-ish
+separators, JPY 0-decimals, EUR `€` prefix with a space), `Slider`, `Stepper`-ish
 UI built from `IconButton`s, focus traversal via
 `FocusTraversalGroup`, `DropdownButton<Currency>`.
 

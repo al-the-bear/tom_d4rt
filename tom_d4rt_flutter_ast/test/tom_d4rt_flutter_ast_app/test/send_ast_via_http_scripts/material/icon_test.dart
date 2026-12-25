@@ -1,10 +1,10 @@
 // ignore_for_file: avoid_print, deprecated_member_use, sort_child_properties_last, unused_local_variable, prefer_const_constructors, prefer_const_literals_to_create_immutables, prefer_const_constructors_in_immutables, use_full_hex_values_for_flutter_colors
-// D4rt test script: Tests Icon class from package:flutter/material.dart
+// D4rt test script: Tests Icon class from package:material_ui/material_ui.dart
 // Deep Demo: Visual demonstration of Icon constructor parameters,
 // size scales, color palettes, Material symbol categories,
 // shadows, gradients via ShaderMask, RTL flipping, and integration
 // in cards, chips and tiles.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // Themed palette - reused across all sections.
 const Color _kPrimary = Color(0xFF3949AB); // Indigo 600

@@ -23,7 +23,7 @@
 // at the time Flutter initializes or when the system changes.
 
 import 'dart:ui' as ui;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // Convert ui.SystemColor to Color (using .value which is Color?)
 Color _sysColor(ui.SystemColor c) => c.value ?? Colors.transparent;

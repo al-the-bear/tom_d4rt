@@ -2,7 +2,7 @@
 // D4rt test script: Deep visual demo for InlineSpanSemanticsInformation from
 // package:flutter/painting.dart (re-exported via material).
 import 'dart:ui' as ui;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/gestures.dart';
 
 dynamic build(BuildContext context) {

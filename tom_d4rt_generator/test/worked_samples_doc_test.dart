@@ -11,7 +11,7 @@
 /// `doc/worked_samples.md` maps the runnable multi-file sample apps under
 /// `tom_d4rt_flutter_test/example/` to the generation mechanisms they exercise.
 /// The full executable-docs check (running each sample through the
-/// `SourceFlutterD4rt` runner) is a `flutter test` under the serial gate; this
+/// `FlutterD4rt` runner) is a `flutter test` under the serial gate; this
 /// pure-Dart guard is its byte-safe complement — it asserts that every sample
 /// the doc names still exists on disk, so a renamed or deleted example fails
 /// here (fast, no flutter) long before the heavyweight harness runs.

@@ -21,7 +21,7 @@
 // the chosen `child`/`icon` so the apparent placement depends on a triple of
 // (position, anchor box, offset). This file is a hand-authored demo that
 // puts each combination on a card so the reader can experiment.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('=== PopupMenuPosition Deep Demo ===');

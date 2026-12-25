@@ -1,7 +1,7 @@
 /// Entry point for the D4rt test playback app.
 ///
 /// Composition root — owns the long-lived objects ([ScriptRootNotifier],
-/// [SourceFlutterD4rt], [TestRunner], [SampleAppsNotifier],
+/// [FlutterD4rt], [TestRunner], [SampleAppsNotifier],
 /// [GeneratorNotifier]) and wires them into the widget tree. All UI
 /// lives in `lib/src/widgets/`.
 ///
@@ -13,7 +13,7 @@
 /// Clicking "Send prompt" programmatically switches to the Log tab.
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
 import 'src/generator/generator_notifier.dart';
@@ -99,7 +99,7 @@ class _AppShellState extends State<_AppShell>
     with TickerProviderStateMixin {
   late final ScriptRootNotifier _rootNotifier;
   late final SampleAppsNotifier _samplesNotifier;
-  late final SourceFlutterD4rt _d4rt;
+  late final FlutterD4rt _d4rt;
   late final TestRunner _runner;
   late final GeneratorNotifier _generator;
   late final TabController _tabs;
@@ -113,7 +113,7 @@ class _AppShellState extends State<_AppShell>
     super.initState();
     _rootNotifier = ScriptRootNotifier();
     _samplesNotifier = SampleAppsNotifier();
-    _d4rt = SourceFlutterD4rt();
+    _d4rt = FlutterD4rt();
     _runner = TestRunner(_rootNotifier);
     _generator = GeneratorNotifier(samplesNotifier: _samplesNotifier);
     _tabs = TabController(length: 4, vsync: this);
@@ -257,7 +257,7 @@ class _AppShellState extends State<_AppShell>
 class _ExamplesTab extends StatelessWidget {
   final ScriptRootNotifier rootNotifier;
   final SampleAppsNotifier samplesNotifier;
-  final SourceFlutterD4rt d4rt;
+  final FlutterD4rt d4rt;
   final TestRunner runner;
   final void Function(SampleAppEntry) onRunSample;
 
@@ -304,14 +304,14 @@ class _MobileSamplesShell extends StatefulWidget {
 
 class _MobileSamplesShellState extends State<_MobileSamplesShell> {
   late final SampleAppsNotifier _samplesNotifier;
-  late final SourceFlutterD4rt _d4rt;
+  late final FlutterD4rt _d4rt;
   bool _autorunLaunched = false;
 
   @override
   void initState() {
     super.initState();
     _samplesNotifier = SampleAppsNotifier();
-    _d4rt = SourceFlutterD4rt();
+    _d4rt = FlutterD4rt();
     if (kAutorunSample.isNotEmpty) {
       _samplesNotifier.addListener(_maybeAutorun);
       _maybeAutorun();

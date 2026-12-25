@@ -2,7 +2,7 @@
 // D4rt test script: Deep Demo — UniqueWidget
 // Demonstrates UniqueWidget, a widget that uses a GlobalKey to ensure
 // only one instance exists in the widget tree at any given time.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('UniqueWidget Deep Demo executing');

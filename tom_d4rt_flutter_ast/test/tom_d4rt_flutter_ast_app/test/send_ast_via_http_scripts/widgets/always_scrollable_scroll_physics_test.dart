@@ -4,7 +4,7 @@
 // ensures a Scrollable is always scrollable even when content fits the viewport.
 // Covers the ScrollPhysics family, pull-to-refresh patterns, physics chaining,
 // platform defaults, and side-by-side comparisons.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('AlwaysScrollableScrollPhysics Deep Demo executing');

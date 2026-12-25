@@ -2,7 +2,7 @@
 // Demonstrates the deprecated RawKeyboardListener through styled code-text education,
 // and provides a live KeyboardListener demo as the modern replacement.
 // No RawKeyboardListener is instantiated; only shown as styled monospace text.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
 // ============================================================

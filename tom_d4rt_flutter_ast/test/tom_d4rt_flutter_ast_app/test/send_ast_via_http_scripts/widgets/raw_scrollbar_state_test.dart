@@ -5,7 +5,7 @@
 // fade animations, and accessibility. Covers the ScrollbarPainter,
 // visibility logic, gesture handling, theme integration, and
 // practical scrollbar customization patterns.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('RawScrollbarState Deep Demo executing');

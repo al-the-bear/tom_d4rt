@@ -2,7 +2,7 @@
 // D4rt test script: Deep Demo - ConstantTween from animation
 // Comprehensive demonstration of tweens that return constant values
 import 'package:flutter/widgets.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   // ============================================================================

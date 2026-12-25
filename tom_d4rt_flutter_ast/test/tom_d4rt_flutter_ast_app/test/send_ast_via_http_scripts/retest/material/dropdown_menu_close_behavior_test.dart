@@ -28,7 +28,7 @@
 //
 // All visuals use a Material 3 ColorScheme.fromSeed(deepPurple) palette,
 // with accent ramps from indigo (all), teal (self), and amber (none).
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // =============================================================================
 // Root widget

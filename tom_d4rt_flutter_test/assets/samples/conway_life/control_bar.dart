@@ -4,7 +4,7 @@
 // testWidgets harness can drive them without relying on icons or
 // tooltip text — important because the test runs inside the d4rt
 // interpreter where icon-finding by IconData is fragile.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'patterns.dart';
 

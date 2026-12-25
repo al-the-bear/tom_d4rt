@@ -3,7 +3,7 @@
 // Demonstrates PositionedDirectional: a Directionality-aware version
 // of Positioned for use inside Stack widgets. Instead of left/right,
 // it uses start/end which automatically flip in RTL layouts.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('PositionedDirectional Deep Demo executing');

@@ -6,11 +6,12 @@
 /// the de-duplicated set of those type-argument names.
 ///
 /// The output feeds `BridgeConfig.additionalRelaxerTypes`: once
-/// `generateAllRelaxers` is flipped to `false`, the relaxer/RC-2 switch
-/// families enumerate only the type-args the corpus actually exercises (plus
-/// the ones discovered from real extraction sites), instead of every concrete
-/// bridged class. Scanning is purely syntactic (`parseString`, no resolution),
-/// so it is fast and tolerant of scripts that don't type-check in isolation.
+/// `generateAllRelaxers` is flipped to `false`, the relaxer and generic
+/// constructor switch families enumerate only the type-args the corpus
+/// actually exercises (plus the ones discovered from real extraction sites),
+/// instead of every concrete bridged class. Scanning is purely syntactic
+/// (`parseString`, no resolution), so it is fast and tolerant of scripts that
+/// don't type-check in isolation.
 library;
 
 import 'dart:io';

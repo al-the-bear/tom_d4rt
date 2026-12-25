@@ -2,7 +2,7 @@
 // D4rt deep visual demo: the layer tree - compositor's stacked cel sheets.
 // Each section profiles a layer type through the widget that produces it,
 // alongside an ASCII stacked-cel diagram of the resulting layer tree.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'dart:ui' as ui;
 import 'dart:math' as math;

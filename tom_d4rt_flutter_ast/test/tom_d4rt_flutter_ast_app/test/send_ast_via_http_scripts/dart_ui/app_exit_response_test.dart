@@ -6,7 +6,7 @@
 // demonstrates *when* to return `exit` vs `cancel`, real-world scenarios,
 // the request/response sequence and which platforms participate.
 import 'dart:ui';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('AppExitResponse Deep Demo executing');

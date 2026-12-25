@@ -6,7 +6,7 @@
 // view was hit. The script builds requests for the current view, and
 // responses including the shared `HitTestResponse.empty`.
 import 'dart:ui' as ui;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('=== HitTestRequest / HitTestResponse ===');

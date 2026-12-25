@@ -4,7 +4,7 @@
 // AnimationController; this widget just renders the affordances
 // (resolution slider, construction toggle, play/reset buttons)
 // and routes events back through callbacks.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'bezier_model.dart';
 

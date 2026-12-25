@@ -2,7 +2,7 @@
 // D4rt deep demo: SemanticsBinding
 // Explores the binding that bridges the Flutter framework's semantics
 // layer with the engine and platform accessibility services.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   // ─── Glacier / Frost palette ───

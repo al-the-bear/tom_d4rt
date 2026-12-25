@@ -51,6 +51,9 @@
 //   dart run tool/stdlib_member_audit.dart --baseline # rewrite the baseline
 
 import 'dart:io';
+// The audit reads the SDK surface through dart:mirrors, which Dart 3.14
+// deprecated; it has no replacement for this use.
+// ignore: deprecated_member_use
 import 'dart:mirrors';
 
 import 'package:tom_d4rt_ast/runtime.dart';
@@ -106,19 +109,18 @@ bool _isDeprecated(DeclarationMirror decl) {
   }
 }
 
-/// The oldest Dart SDK the d4rt packages declare (`environment: sdk: ^3.10.4`
+/// The oldest Dart SDK the d4rt packages declare (`environment: sdk: ^3.14.0`
 /// in their pubspecs), as major and minor.
 ///
 /// DART313B1. The audit enumerates the RUNNING SDK through `dart:mirrors`, so a
 /// newer SDK brings members an older one lacks, and the baseline and the
-/// measured figures stop being the same on every SDK the suites run on (Dart
-/// 3.13 added `int.oneBitCount`, `Future.pause` and an isolate-embedding API to
-/// `Isolate`). The audit therefore measures the surface every supported SDK
-/// has: members the SDK marks `@Since` a version newer than this floor are left
+/// measured figures would stop being the same on every SDK the suites run on.
+/// The audit therefore measures the surface every supported SDK has: members
+/// the SDK marks `@Since` a version newer than this floor are left
 /// out, and `test/dart313b1_sdk_313_members_test.dart` holds each of them to the
 /// same rule separately — bridged, or declined in `kUnbridgedMemberReasons`.
 /// Raise this together with the pubspecs' floor.
-const auditSdkFloor = (major: 3, minor: 10);
+const auditSdkFloor = (major: 3, minor: 14);
 
 /// The version an SDK declaration's `@Since` annotation names, or null.
 ///

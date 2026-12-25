@@ -12,7 +12,7 @@ library;
 
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:tom_d4rt_flutter/tom_d4rt_flutter.dart';
 
@@ -30,7 +30,7 @@ import '../test_script_loader.dart';
 /// wrap it in an [Expanded] or sized container.
 class D4rtScriptView extends StatefulWidget {
   final TestRunner runner;
-  final SourceFlutterD4rt d4rt;
+  final FlutterD4rt d4rt;
 
   const D4rtScriptView({
     super.key,
@@ -133,7 +133,7 @@ class _D4rtScriptViewState extends State<D4rtScriptView> {
               );
             });
           }
-        } on SourceFlutterD4rtException catch (e) {
+        } on FlutterD4rtException catch (e) {
           errorMessage = e.message;
           if (!completed) {
             completed = true;

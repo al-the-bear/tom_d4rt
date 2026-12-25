@@ -1,7 +1,7 @@
 /// Turning `@D4rtUserRelaxer` directives into generic extraction sites, and
 /// `@D4rtUserProxy` directives into proxy instantiations.
 ///
-/// sce47: `UserProxyRelaxerScanner` was fully implemented and unit-tested but
+/// `UserProxyRelaxerScanner` was fully implemented and unit-tested but
 /// constructed nowhere under `lib/`, so the annotations changed no generated
 /// byte. This is the join between the discovery half and the emission half,
 /// and it is a pure function on purpose: the pre-scan that feeds it needs a
@@ -54,7 +54,7 @@ List<GenericExtractionSite> userVariantExtractionSites(
 /// [configured] with every `@D4rtUserProxy` directive in [directives] folded
 /// in as concrete instantiations.
 ///
-/// SCF15: a directive asks for a proxy per concrete instantiation of a generic
+/// A directive asks for a proxy per concrete instantiation of a generic
 /// base; [ProxyClassConfig.instantiations] is where the proxy emitter reads
 /// exactly that. A directive whose base is already configured by name adds its
 /// tuples to that entry (keeping its proxy name and other settings); any other

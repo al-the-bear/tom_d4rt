@@ -2,7 +2,7 @@
 // D4rt test script: Tests ConstrainedBox and BoxConstraints factories from widgets
 // Deep Demo: Visual demonstration of ConstrainedBox sizing, BoxConstraints factories,
 // nested constraint resolution, and real-world layout patterns.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('ConstrainedBox Deep Demo executing');

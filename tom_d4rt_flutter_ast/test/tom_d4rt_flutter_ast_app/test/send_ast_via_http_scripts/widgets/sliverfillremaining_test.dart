@@ -5,7 +5,7 @@
 //
 //  TARGET WIDGET .... SliverFillRemaining
 //                     (package:flutter/widgets.dart, re-exported by
-//                     package:flutter/material.dart)
+//                     package:material_ui/material_ui.dart)
 //
 //  CONTEXT .......... SliverFillRemaining is a sliver that fills the
 //                     remaining viewport extent that has not yet been claimed
@@ -74,7 +74,7 @@
 //      * No `for-in` over BridgedInstance: indexed loops only.
 //      * No `.value` reads on Tween.animate: we do not animate at all.
 //      * Use `.withValues(alpha: ...)` (not `.withOpacity`).
-//      * Import only `package:flutter/material.dart`.
+//      * Import only `package:material_ui/material_ui.dart`.
 //
 //  FILE LAYOUT (visual sections)
 //
@@ -98,7 +98,7 @@
 //
 // =============================================================================
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ---------------------------------------------------------------------------
 //  PALETTE  ---  Canyon Flax

@@ -3,7 +3,7 @@
 // Demonstrates TreeSliverNode, the data model for hierarchical nodes
 // used by TreeSliver. Each node holds content, optional children,
 // and expansion state to drive tree visualizations.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('TreeSliverNode Deep Demo executing');

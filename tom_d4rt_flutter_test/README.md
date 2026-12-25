@@ -6,7 +6,7 @@
 
 Test & demo application for the [`tom_d4rt_flutter`](../tom_d4rt_flutter) library.
 
-This Flutter app exercises `SourceFlutterD4rt` — the source-based D4rt
+This Flutter app exercises `FlutterD4rt` — the source-based D4rt
 interpreter with the full Flutter Material bridge surface — in a real,
 interactive runtime. It is **not** a published package; it exists to
 demonstrate and manually verify the library on every platform.
@@ -22,7 +22,7 @@ shared sample set from pre-compiled `AstBundle`s.
 - **Sample-app runner** — discovers the Dart sample apps under `example/`
   (desktop: live disk tree; iOS / iPadOS / Android: a bundled-asset
   snapshot synced via `tool/sync_samples_to_assets.dart`) and interprets
-  each one with `SourceFlutterD4rt`, rendering the result as a live widget.
+  each one with `FlutterD4rt`, rendering the result as a live widget.
 - **Script playback** — loads and runs individual D4rt test scripts inside
   the Flutter build cycle so the script sees a real `BuildContext`
   (`Theme`, `MediaQuery`, `Navigator`).
@@ -43,7 +43,7 @@ and bundle-based runtimes can be compared on identical programs. **4 samples
 are source-only by design** — they are not ported to AST bundles:
 
 | Source-only sample | Why it stays raw-source only |
-|--------------------|------------------------------|
+| --- | --- |
 | `profiler_field` | Self-running profiling harness (autorun via `--dart-define=AUTORUN_SAMPLE=…`, `buildProgram`) used to measure the major-GC freeze on the **source-interpreted** render path — the [todo-19 GC analysis](../tom_d4rt/doc/d4rt_limitations.md#lim-10-per-step-allocation-rate-drives-major-gc). A diagnostic tool, not a demo; no analog purpose on the AST path. |
 | `profiler_life` | Same — Conway's Life profiling harness for the source path. |
 | `particle_field_optimized` | GC-mitigation demo (fixed-timestep governor + `ValueNotifier` incremental render). Its unoptimized twin `particle_field` is in **both** corpora and already validates the AST path; the optimized variant exists to be compared against that twin on the source path. |
@@ -55,8 +55,8 @@ The optimization pattern these demos exercise is documented in the
 ## Relationship to the library
 
 | Package | Role |
-|---------|------|
-| [`tom_d4rt_flutter`](../tom_d4rt_flutter) | The library: `SourceFlutterD4rt`, the generated Flutter bridges, the sample-source loaders, and the bridge conformance test suite + HTTP harness. |
+| --- | --- |
+| [`tom_d4rt_flutter`](../tom_d4rt_flutter) | The library: `FlutterD4rt`, the generated Flutter bridges, the sample-source loaders, and the bridge conformance test suite + HTTP harness. |
 | `tom_d4rt_flutter_test` (this app) | Depends on the library; provides the interactive UI, the `example/` sample corpus, and the sample-specific tests. |
 
 The app depends on the library through a path dependency
@@ -78,6 +78,20 @@ Before running on mobile, refresh the bundled sample assets:
 ```bash
 dart run tool/sync_samples_to_assets.dart
 ```
+
+## Release builds
+
+A release build needs `--no-tree-shake-icons`, as every app built on the
+D4rt Flutter bridges does:
+
+```bash
+flutter build macos --release --no-tree-shake-icons   # likewise apk, ios, web, ...
+```
+
+The bridges construct `IconData` at run time for the scripts, so the icon
+tree-shaker cannot tell which glyphs are used and stops the build with
+*This application cannot tree shake icons fonts*. With the flag the full
+Material icon font ships. `flutter run` in debug mode needs nothing.
 
 ## Tests
 

@@ -2,7 +2,7 @@
 // D4rt deep demo: RestorationManager — the singleton that coordinates
 // the entire state restoration lifecycle between Flutter framework and
 // the hosting platform engine.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   // ─── Crimson / Flame palette ───

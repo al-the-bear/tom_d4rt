@@ -16,7 +16,7 @@
 // Together they are the bricks of an AndroidMotionEvent that Flutter's
 // platform views layer translates into PointerEvents on the framework side.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
 // ---------------------------------------------------------------------------

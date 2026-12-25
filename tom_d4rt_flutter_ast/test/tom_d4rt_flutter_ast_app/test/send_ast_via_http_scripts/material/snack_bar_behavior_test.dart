@@ -1,5 +1,5 @@
 // ignore_for_file: avoid_print, deprecated_member_use, sort_child_properties_last, prefer_const_constructors, prefer_const_literals_to_create_immutables
-// D4rt test script: Tests SnackBarBehavior enum from package:flutter/material.dart
+// D4rt test script: Tests SnackBarBehavior enum from package:material_ui/material_ui.dart
 // Deep Demo: Visual demonstration of SnackBarBehavior values (fixed, floating)
 // with mock Scaffold previews, layout diagrams, comparison matrices,
 // recipes, and pitfalls.
@@ -14,7 +14,7 @@
 //
 // This file is intentionally hand-written (no generators) to exercise the
 // d4rt AST + flutter widget pipeline with a substantial widget tree.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('SnackBarBehavior Deep Demo executing');

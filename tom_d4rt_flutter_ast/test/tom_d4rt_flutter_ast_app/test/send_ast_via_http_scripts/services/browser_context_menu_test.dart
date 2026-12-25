@@ -1,7 +1,7 @@
 // ignore_for_file: avoid_print
 // D4rt deep demo: BrowserContextMenu — controlling the browser's native
 // right-click context menu in Flutter web applications.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   // ─── Coral / Salmon palette ───

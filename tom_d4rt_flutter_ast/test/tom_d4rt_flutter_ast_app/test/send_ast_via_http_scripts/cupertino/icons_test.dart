@@ -22,8 +22,8 @@
 // secondary / tertiary / error containers). No dialogs, no async, no
 // dart:io, no navigation. Plain ASCII narrative only.
 
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ============================================================================
 // Curated icon data

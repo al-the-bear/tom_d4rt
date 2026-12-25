@@ -1,6 +1,6 @@
 // ignore_for_file: avoid_print
 // Deep demo: Textformatter — TextInputFormatter system
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ─────────────────────────────────────────────────────────────
 // Color palette: Warm Amber / Soft Cream

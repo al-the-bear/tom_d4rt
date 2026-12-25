@@ -1,5 +1,6 @@
+// ignore_for_file: avoid_print — the print() lines are the test trail.
 import 'dart:math';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 const double cardWidth = 60;
 const double cardHeight = 84;
@@ -254,7 +255,7 @@ class _SolitaireHomeState extends State<SolitaireHome> {
       width: cardWidth,
       height: cardHeight,
       decoration: BoxDecoration(
-        color: Colors.black.withOpacity(0.18),
+        color: Colors.black.withValues(alpha: 0.18),
         borderRadius: BorderRadius.circular(6),
         border: Border.all(color: Colors.white24, width: 1.2),
       ),
@@ -289,12 +290,13 @@ class _SolitaireHomeState extends State<SolitaireHome> {
 
   Widget _buildFoundation(int idx) {
     return DragTarget<DragData>(
-      onWillAccept: (data) {
-        if (data == null) return false;
+      onWillAcceptWithDetails: (details) {
+        final data = details.data;
         if (data.cards.length != 1) return false;
         return _canPlaceOnFoundation(data.cards.first, idx);
       },
-      onAccept: (data) => _doMove(data, 'foundation', idx),
+      onAcceptWithDetails: (details) =>
+          _doMove(details.data, 'foundation', idx),
       builder: (context, candidate, rejected) {
         Widget inner;
         if (foundations[idx].isEmpty) {
@@ -351,14 +353,14 @@ class _SolitaireHomeState extends State<SolitaireHome> {
 
   Widget _buildTableauCol(int col) {
     return DragTarget<DragData>(
-      onWillAccept: (data) {
-        if (data == null) return false;
+      onWillAcceptWithDetails: (details) {
+        final data = details.data;
         if (data.sourceType == 'tableau' && data.sourceIndex == col) {
           return false;
         }
         return _canPlaceOnTableau(data.cards.first, col);
       },
-      onAccept: (data) => _doMove(data, 'tableau', col),
+      onAcceptWithDetails: (details) => _doMove(details.data, 'tableau', col),
       builder: (context, candidate, rejected) {
         final pile = tableau[col];
         final hi = candidate.isNotEmpty;

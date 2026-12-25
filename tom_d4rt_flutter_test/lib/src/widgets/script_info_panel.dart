@@ -2,7 +2,7 @@
 /// progress through the corpus (e.g. "12 / 487").
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:path/path.dart' as p;
 
 import '../test_runner.dart';

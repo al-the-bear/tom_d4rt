@@ -4,7 +4,7 @@
 // a shortcut when a specific character is typed. Unlike SingleActivator
 // which matches physical/logical keys, CharacterActivator matches the
 // actual character produced after all platform-level text composition.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('CharacterActivator Deep Demo executing');

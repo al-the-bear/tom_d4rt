@@ -30,15 +30,15 @@ dependency by `tom_d4rt_flutter_ast_test` and the AST HTTP harness.
 ## 1. What differs at a glance
 
 | Aspect | `tom_d4rt_flutter` (base) | `tom_d4rt_flutter_ast` (this) |
-|--------|--------------------------|-------------------------------|
-| Entry class | `SourceFlutterD4rt` | **`FlutterD4rt`** |
+| --- | --- | --- |
+| Entry class | `FlutterD4rt` | `FlutterD4rt` (same name, this package's) |
 | Underlying interpreter | `tom_d4rt` (analyzer-based) | `tom_d4rt_ast` `D4rtRunner` (**no `analyzer`, no `dart:io`**) |
 | Script input | raw Dart **source string** | pre-compiled **`AstBundle`** (`SAstNode` tree) |
 | Parse step | on device, per `build` | offline — `createBundleFromSource` once, reuse the bundle |
 | Async API | sync only (`build`/`execute`) | sync **and** async (`buildAsync`/`executeAsync`) |
 | Platform reach | desktop / mobile | desktop / mobile **+ web** (dart2js, dart2wasm) |
 | Multi-file programs | `buildMultiFile`/`buildProgram` (disk/asset resolution) | the bundle already embeds every transitive source — no resolver |
-| Exception type | `SourceFlutterD4rtException` | `FlutterD4rtException` |
+| Exception type | `FlutterD4rtException` | `FlutterD4rtException` |
 | Strategic role | conformance harness, source-direct dev loop | **over-the-air UI**, web shipping |
 
 Everything else — the 13 library barrels, the proxy/relaxer/user-bridge
@@ -72,7 +72,7 @@ All four route through `D4rt.executeBundleAs<T>` /
 native `T`; an unwrap mismatch surfaces as `FlutterD4rtException`.
 
 | Method | Calls | Notes |
-|--------|-------|-------|
+| --- | --- | --- |
 | `build<T>(bundle, [context])` | `build` | Sync. Passes `context` first when provided. |
 | `buildAsync<T>(bundle, [context])` | `build` | Async — for entry functions returning `Future`, or when called outside a `build` method. |
 | `execute<T>(bundle, {name, positionalArgs, namedArgs})` | arbitrary `name` (default `main`) | Sync generic escape hatch. |
@@ -103,7 +103,7 @@ import 'package:tom_ast_generator/tom_ast_generator.dart' show AstBundler;
 
 final bundler = AstBundler(bridgedLibraries: d4rt.interpreter.bridgedLibraryUris);
 final bundle = await bundler.createFromSource('''
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   return const Center(child: Text('Hello from D4rt!'));

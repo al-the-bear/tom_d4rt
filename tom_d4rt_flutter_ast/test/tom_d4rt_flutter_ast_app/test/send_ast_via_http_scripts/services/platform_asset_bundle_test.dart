@@ -1,7 +1,7 @@
 // ignore_for_file: avoid_print
 // D4rt deep demo: PlatformAssetBundle — loads assets from the platform's
 // native asset bundle using rootBundle, asset manifest, and path resolution.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   // ─── Amber / Gold palette ───

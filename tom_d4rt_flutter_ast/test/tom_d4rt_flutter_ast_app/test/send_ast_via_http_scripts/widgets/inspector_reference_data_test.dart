@@ -3,7 +3,7 @@
 // reference information about widgets and render objects for the Flutter
 // DevTools inspector. It carries the data needed to display widget details,
 // properties, and tree relationships in the inspector panel.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   // ─── Crimson / Garnet palette ───

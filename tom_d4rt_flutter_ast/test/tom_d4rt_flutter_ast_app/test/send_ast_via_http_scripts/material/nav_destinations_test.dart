@@ -1,7 +1,7 @@
 // ignore_for_file: avoid_print, deprecated_member_use, sort_child_properties_last
 // D4rt test script: Tests NavigationDestination from Flutter material
 // Deep Demo: Visual demonstration of NavigationDestination, NavigationBar, NavigationRail and label behaviors
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('NavigationDestination Deep Demo executing');

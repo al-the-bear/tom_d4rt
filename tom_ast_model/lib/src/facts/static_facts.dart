@@ -3,7 +3,7 @@
 /// option 3).
 ///
 /// The mirror AST is an unresolved copy of the analyzer's AST (its node
-/// classes stay one-to-one, SCE235), so an interpreter reading it works out at
+/// classes stay one-to-one), so an interpreter reading it works out at
 /// run time what Dart decides statically. Where that is an approximation, a
 /// resolving bundler can record the analyzer's answer here, beside the nodes,
 /// and a runtime uses it when present:
@@ -20,7 +20,7 @@
 /// the bundler could not name gets no fact.
 ///
 /// The table is optional and additive: a bundle without it, and a reader that
-/// does not know it, behave as before. [SFactsStamp] records what the facts
+/// does not know it, work without facts. [SFactsStamp] records what the facts
 /// were computed against, so a runtime can decline facts that may not match
 /// its bridges.
 library;

@@ -1,7 +1,7 @@
 /// In-process tests for the multi-file sample apps in `example/`.
 ///
 /// Unlike the HTTP-driven scripts under `test/<suite>_test.dart`, these
-/// tests run [SourceFlutterD4rt.buildMultiFile] *directly* inside a
+/// tests run [FlutterD4rt.buildMultiFile] *directly* inside a
 /// `WidgetTester` so we can `tester.tap()` interpreted widgets and
 /// assert that interpreted state actually updates the rendered UI.
 ///
@@ -22,7 +22,7 @@ library;
 import 'dart:async';
 import 'dart:io';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart'
     show LogicalKeyboardKey; // for tester.sendKey*Event in tron tests
 import 'package:flutter_test/flutter_test.dart';
@@ -31,7 +31,7 @@ import 'package:tom_d4rt_flutter/tom_d4rt_flutter.dart';
 
 /// Reusable interpreter instance — bridge registration is the most
 /// expensive part of the setup, so we share it across tests.
-late SourceFlutterD4rt _d4rt;
+late FlutterD4rt _d4rt;
 
 /// Captured print() lines from the most recent test run. Cleared at the
 /// start of each test, dumped to stdout on teardown so the trail is
@@ -56,7 +56,7 @@ String _samplePath(String sampleDir) {
 void main() {
   setUpAll(() {
     // Construct once — bridge registration is heavy.
-    _d4rt = SourceFlutterD4rt();
+    _d4rt = FlutterD4rt();
   });
 
   setUp(() {
@@ -150,7 +150,7 @@ void main() {
       // displayed text would stay frozen at "n = 0".
       await _runInZone(() async {
         const source = '''
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 Widget build(BuildContext context) {
   return MaterialApp(home: const Counter());
@@ -4822,7 +4822,7 @@ class _CounterState extends State<Counter> {
       // "Duplicate keys found".
       await _runInZone(() async {
         const source = '''
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 Widget build(BuildContext context) {
   return MaterialApp(home: const Demo());
@@ -4876,7 +4876,7 @@ class _DemoState extends State<Demo> {
         (tester) async {
       await _runInZone(() async {
         const source = '''
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 Widget build(BuildContext context) {
   final implicit = ValueKey('foo');
@@ -4912,7 +4912,7 @@ Widget build(BuildContext context) {
       // Simpler variant: just verify the print log captured the right index.
       await _runInZone(() async {
         const source = '''
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 Widget build(BuildContext context) {
   return MaterialApp(
@@ -6320,7 +6320,7 @@ Future<void> _runInZone(Future<void> Function() body) async {
 /// Host widget that interprets a multi-file sample exactly once and
 /// caches the resulting widget so taps don't re-execute the script.
 class _SampleHost extends StatefulWidget {
-  final SourceFlutterD4rt d4rt;
+  final FlutterD4rt d4rt;
   final String mainPath;
 
   const _SampleHost({required this.d4rt, required this.mainPath});
@@ -6367,7 +6367,7 @@ class _SampleHostState extends State<_SampleHost> {
 
 /// Host for an in-memory source string (used by the closure-capture tests).
 class _InlineSourceHost extends StatefulWidget {
-  final SourceFlutterD4rt d4rt;
+  final FlutterD4rt d4rt;
   final String source;
 
   const _InlineSourceHost({required this.d4rt, required this.source});

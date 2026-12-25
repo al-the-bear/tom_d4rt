@@ -1,7 +1,7 @@
 // ignore_for_file: unused_local_variable, unused_element, prefer_const_constructors, prefer_const_literals_to_create_immutables, unused_import, deprecated_member_use, dead_code, avoid_unnecessary_containers, sized_box_for_whitespace, sort_child_properties_last, unnecessary_import
 // D4rt deep-visual demo: RenderingServiceExtensions enum from package:flutter/rendering.dart
 // Each enum value gets a distinct visual treatment showing what the debug toggle reveals.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/rendering.dart';
 
 dynamic build(BuildContext context) {

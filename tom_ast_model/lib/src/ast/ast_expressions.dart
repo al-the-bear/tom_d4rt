@@ -1467,8 +1467,8 @@ class SIfElement extends SCollectionElement {
 
   /// `case <pattern> [when <guard>]` of an if-case element
   /// (`[if (x case final c) c]`), as on [SIfStatement]; null for a plain
-  /// condition. ghissues85 (GitHub #27): a bundle written without it reads as
-  /// before.
+  /// condition. A bundle written without it reads as a plain condition
+  /// (GitHub #27).
   final SCaseClause? caseClause;
 
   SIfElement({

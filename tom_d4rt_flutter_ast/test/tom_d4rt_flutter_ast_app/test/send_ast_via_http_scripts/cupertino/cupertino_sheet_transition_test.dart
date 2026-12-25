@@ -9,7 +9,7 @@
 // sheet-route machinery: `CupertinoSheetRoute<T>`, `showCupertinoSheet`,
 // and the modal-presentation behaviour you get when these are combined.
 //
-// Constructor signature (from package:flutter/cupertino.dart):
+// Constructor signature (from package:cupertino_ui/cupertino_ui.dart):
 //
 //   const CupertinoSheetTransition({
 //     Key? key,
@@ -67,9 +67,9 @@
 import 'dart:math' as math;
 import 'dart:ui' as ui;
 
-import 'package:flutter/cupertino.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ---------------------------------------------------------------------
 // Section: Design tokens

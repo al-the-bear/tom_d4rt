@@ -16,7 +16,7 @@
 // leather spine drawn via `CustomPainter`. Content text is monospace so the
 // demo reads like an engineer's field book.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ---------------------------------------------------------------------------
 //  _UhStPalette — the whole visual vocabulary. Every widget below picks from

@@ -1,4 +1,4 @@
-/// ghissues55: the names a generated file can write without a prefix.
+/// The names a generated file can write without a prefix.
 library;
 
 import 'public_import_targets.dart' show ExportNamespace;

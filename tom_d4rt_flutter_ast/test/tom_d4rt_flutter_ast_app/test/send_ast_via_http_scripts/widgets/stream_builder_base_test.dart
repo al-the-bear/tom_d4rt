@@ -5,7 +5,7 @@
 // afterConnected, afterData, afterError, afterDone, afterDisconnected),
 // ConnectionState flow, custom StreamBuilderBase implementations,
 // and the relationship to AsyncSnapshot / StreamBuilder.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('StreamBuilderBase Deep Demo executing');

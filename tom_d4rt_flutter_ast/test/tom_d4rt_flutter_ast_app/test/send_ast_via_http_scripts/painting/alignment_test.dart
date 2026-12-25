@@ -15,7 +15,7 @@
 // build() function returns a Scaffold whose body is a SingleChildScrollView
 // with a long, sectioned column showcasing every facet of Alignment.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ---------------------------------------------------------------------------
 // Palette: a deliberately distinct lime/emerald scheme to set this demo apart

@@ -1,6 +1,6 @@
 // ignore_for_file: avoid_print
 // D4rt deep-demo: SchedulerBinding & Phases — Steel / Iron theme, prefix sk
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/scheduler.dart';
 
 // ── Helpers ──────────────────────────────────────────────────────

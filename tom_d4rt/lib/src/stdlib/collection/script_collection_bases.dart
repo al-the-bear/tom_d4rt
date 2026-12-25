@@ -1,4 +1,4 @@
-// ghissues77 (GitHub #21): the dart:collection base classes, and Iterable
+// GitHub #21: the dart:collection base classes, and Iterable
 // itself, as superclasses and mixins of script classes.
 //
 // `class R extends Iterable<int> { Iterator<int> get iterator => ...; }` and
@@ -6,9 +6,9 @@
 // with UnmodifiableSetMixin<E>` implement the members the SDK leaves abstract
 // and inherit every other one from the SDK. An abstract bridged class has no
 // constructor, so a script subclass gets no native super-object; a member it
-// inherits runs on a RECEIVER PROXY instead (`D4.markProxyIsReceiver`,
-// ghissues25): a native subclass of the SDK base whose abstract members call
-// the script's, created once per instance and kept as its native object. The
+// inherits runs on a RECEIVER PROXY instead (`D4.markProxyIsReceiver`, GitHub
+// #25): a native subclass of the SDK base whose abstract members call the
+// script's, created once per instance and kept as its native object. The
 // SDK's own implementations of everything else then run on it, as in Dart,
 // and the proxy is also what native code sees when the instance crosses into
 // it (`List.of(x)`, `jsonEncode(x)`, `x is List`).

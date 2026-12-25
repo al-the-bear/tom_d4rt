@@ -59,7 +59,7 @@
 //
 // All helper classes are private; nothing leaks outside this file.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ---------------------------------------------------------------------------
 // Compile-time constants — colours, sizes, gradients, shadows.

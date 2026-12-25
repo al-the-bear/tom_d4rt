@@ -1,6 +1,6 @@
 import 'package:tom_d4rt/d4rt.dart';
 
-/// SC1: `dart:core` [Stopwatch].
+/// `dart:core` [Stopwatch].
 ///
 /// Pure timing primitive — it reads a monotonic clock and performs no I/O, so
 /// it needs no permission gate (unlike the `dart:io` bridges). Every member is

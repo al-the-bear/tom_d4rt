@@ -20,7 +20,7 @@
 //  10. Summary with test result badge
 //
 // ═══════════════════════════════════════════════════════════════════════════
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ═══════════════════════════════════════════════════════════════════════════
 // CONSTANTS — Purple / Lavender theme

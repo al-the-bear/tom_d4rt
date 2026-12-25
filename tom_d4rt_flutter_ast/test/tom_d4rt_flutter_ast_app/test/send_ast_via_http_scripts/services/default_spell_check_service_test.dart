@@ -3,7 +3,7 @@
 // SuggestionSpan and TextRange from package:flutter/services.dart.
 // Deep Demo theme: The Proofreader's Desk -- a manuscript copyediting bench
 // where red-ink corrections are pinned to parchment in the margins.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
 // ============================================================================

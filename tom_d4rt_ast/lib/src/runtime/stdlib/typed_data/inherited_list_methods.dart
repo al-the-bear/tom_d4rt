@@ -3,7 +3,7 @@ import 'dart:typed_data';
 
 import 'package:tom_d4rt_ast/runtime.dart';
 
-// SCD26 moved `coerceElements` here from this file. It was never
+// `coerceElements` lives in `../coerce_elements.dart`, not here. It is not
 // typed-data-specific — the defect it fixes is that d4rt erases a list
 // literal's element type, which is true of every adapter that takes a
 // collection — and `core/runes.dart` should not import out of `typed_data/`
@@ -16,17 +16,11 @@ import '../cast_views.dart';
 
 /// The `List<E>` setters every typed list inherits.
 ///
-/// SCD28. `Uint8List` hand-rolled these three and the other ten had NO `setters`
-/// map at all, so `l.first = 1` worked on `Uint8List` and raised
-/// `RuntimeD4rtException` on its siblings — with `Uint8List` being the correct
-/// one for once. All three are valid Dart on every typed list:
-/// `first` and `last` are length-PRESERVING and simply assign, and `length` is
-/// declared but throws `UnsupportedError` on a fixed-length list, which is a
-/// runtime answer rather than a missing member.
-///
-/// That is the shape SCD28 exists to remove: a member correct in one variant
-/// and absent from ten, because one variant did not share the code. Reached
-/// through the shared helper, the eleven cannot disagree again.
+/// All three are valid Dart on every typed list: `first` and `last` are
+/// length-PRESERVING and simply assign, and `length` is declared but throws
+/// `UnsupportedError` on a fixed-length list, which is a runtime answer rather
+/// than a missing member. Shared, so the eleven variants cannot disagree about
+/// them.
 Map<String, BridgedInstanceSetterAdapter> inheritedListSetters<E>(
   List<E> Function(Object target) coerce,
 ) {
@@ -92,9 +86,8 @@ Map<String, BridgedInstanceSetterAdapter> inheritedListSetters<E>(
 ///   * `firstWhere(…, orElse: () => 's')` returns the `String` to the script
 ///     instead of rejecting it.
 ///
-/// `test/stdlib/typed_data/typed_list_inherited_members_test.dart` pins the
-/// last two as F-SCC60-1 and F-SCC60-2; F-SCB3-20 pins the first. A prune
-/// that reaches for the supertype walk will turn those red.
+/// `test/stdlib/typed_data/typed_list_inherited_members_test.dart` pins all
+/// three. A prune that reaches for the supertype walk will turn those red.
 ///
 /// The [coerce] callback narrows `target` to the concrete typed-data
 /// variant — e.g. `(t) => t as Float64List`. Typed-data lists are all
@@ -105,26 +98,21 @@ Map<String, BridgedInstanceSetterAdapter> inheritedListSetters<E>(
 /// `clear`, …) are *not* included here: typed-data lists are
 /// fixed-length and those genuinely throw `UnsupportedError`.
 ///
-/// In-place reordering, however, *is* included. `sort` and `shuffle`
-/// permute the existing elements without changing the length, so the
-/// SDK supports them on every typed-data variant. They were once
-/// excluded here on the mistaken grounds that all "mutating" operations
-/// throw — which conflated fixed-*length* with immutable, and left nine
-/// of the ten shared variants unable to sort while `Uint8List` (which
-/// hand-rolls its own adapter map) could.
+/// In-place reordering, however, *is* included. `sort` and `shuffle` permute
+/// the existing elements without changing the length, so the SDK supports them
+/// on every typed-data variant: fixed-*length* is not immutable.
 ///
 /// [unmodifiableView] is required rather than optional because
 /// `asUnmodifiableView` is declared on each concrete typed-data class,
 /// not on `List<E>`, so it cannot be expressed through [coerce]. Making
 /// it required means a newly added variant cannot silently omit it.
-/// [className] names the concrete variant for the arity diagnostic. SCD204
-/// added it, and it is the reason the 21 adapters here were the residue SCC85
-/// left behind: the sweep's guard message takes a `Class.member` string, and a
-/// helper shared by thirteen bridges has no single class to name at the point
-/// an adapter is written. Every call site knows it — it is in the `name:` field
-/// of the `BridgedClass` two lines above — so this threads a value that exists
-/// rather than inventing one. Required, so a new variant cannot omit it and
-/// quietly report the wrong class.
+/// [className] names the concrete variant for the arity diagnostic. The guard
+/// message takes a `Class.member` string, and a helper shared by thirteen
+/// bridges has no single class to name at the point an adapter is written.
+/// Every call site knows it — it is in the `name:` field of the `BridgedClass`
+/// two lines above — so this threads a value that exists rather than inventing
+/// one. Required, so a new variant cannot omit it and quietly report the wrong
+/// class.
 Map<String, BridgedMethodAdapter> inheritedListMethods<E>(
   List<E> Function(Object target) coerce, {
   required String className,
@@ -363,20 +351,16 @@ Map<String, BridgedInstanceGetterAdapter> inheritedListGetters<E>(
 /// `TypedData` view (`lengthInBytes`, `elementSizeInBytes`, `offsetInBytes`,
 /// `buffer`) and the list basics — as one map per variant.
 ///
-/// SCE202. Ten variants wrote each of these guarded —
-/// `if (target is Int8List) return …; throw RuntimeD4rtException(…)` — and
-/// `Uint8List` wrote them as a bare cast, so a wrong target would have meant a
-/// descriptive error from ten and a raw `_TypeError` from one. That question
-/// was MEASURED rather than argued, 2026-09-28: every one of the 176 guard
-/// branches (both trees) was instrumented, and 4 092 interpreted calls — all
-/// eleven variants, six ways of building each (fresh, `fromList`, `sublist`,
-/// `sublistView`, `asUnmodifiableView`, `view` over a buffer), fourteen
-/// getters, through the typed, `dynamic`, `List`, `TypedData` and `Iterable`
-/// static types — plus both full suites reached none of them. Dispatch picks
-/// the bridge from the value's own class, and no variant is a subtype of
-/// another (`typed_data_hierarchy.dart` gives each `['TypedData', 'List']`
-/// only), so a wrong target cannot arrive here: the guards were dead code, not
-/// a safety net. The branches are gone and the eleven share this map.
+/// Shared, and unguarded: a wrong target cannot arrive here. That was MEASURED
+/// rather than argued, 2026-09-28: with every typed-list getter instrumented
+/// (both trees), 4 092 interpreted calls — all eleven variants, six ways of
+/// building each (fresh, `fromList`, `sublist`, `sublistView`,
+/// `asUnmodifiableView`, `view` over a buffer), fourteen getters, through the
+/// typed, `dynamic`, `List`, `TypedData` and `Iterable` static types — plus
+/// both full suites delivered no wrong target. Dispatch picks the bridge from
+/// the value's own class, and no variant is a subtype of another
+/// (`typed_data_hierarchy.dart` gives each `['TypedData', 'List']` only), so a
+/// guard here would be dead code, not a safety net.
 Map<String, BridgedInstanceGetterAdapter> typedListGetters<E>(
   List<E> Function(Object target) coerce,
 ) {

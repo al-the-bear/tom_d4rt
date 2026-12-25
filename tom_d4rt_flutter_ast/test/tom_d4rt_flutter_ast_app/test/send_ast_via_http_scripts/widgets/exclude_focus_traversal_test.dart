@@ -4,7 +4,7 @@
 // descendant subtree from keyboard focus traversal (Tab/Shift+Tab)
 // while still allowing programmatic focus via requestFocus().
 // Contrast with ExcludeFocus which blocks ALL focus entirely.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('ExcludeFocusTraversal Deep Demo executing');

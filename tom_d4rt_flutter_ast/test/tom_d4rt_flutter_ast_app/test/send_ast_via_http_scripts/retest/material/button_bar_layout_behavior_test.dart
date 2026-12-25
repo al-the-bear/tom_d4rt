@@ -3,7 +3,7 @@
 //
 // Design plan:
 // -----------------------------------------------------------------------------
-// ButtonBarLayoutBehavior is a deprecated enum from package:flutter/material.dart
+// ButtonBarLayoutBehavior is a deprecated enum from package:material_ui/material_ui.dart
 // with exactly two constants: constrained and padded. The enum controlled how a
 // ButtonBar laid out itself: 'constrained' sized the bar to a Material-style
 // minimum height (52 logical pixels by default) so a dialog action row had a
@@ -23,7 +23,7 @@
 // matrix, and a glossary of related terms. Material 3 ColorScheme idioms are
 // used throughout via Theme.of(context).colorScheme references.
 // -----------------------------------------------------------------------------
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) => const ButtonBarLayoutBehaviorDemoApp();
 

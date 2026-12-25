@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 const _bg = Color(0xFFF5F8FD);
 const _ink = Color(0xFF17384E);

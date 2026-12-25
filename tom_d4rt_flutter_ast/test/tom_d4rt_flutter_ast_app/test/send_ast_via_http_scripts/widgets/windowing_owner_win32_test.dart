@@ -39,7 +39,7 @@
 //      caption bars, taskbar entries, snap layouts).
 // =============================================================================
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // -----------------------------------------------------------------------------
 //  Entry point used by the D4rt AST harness.

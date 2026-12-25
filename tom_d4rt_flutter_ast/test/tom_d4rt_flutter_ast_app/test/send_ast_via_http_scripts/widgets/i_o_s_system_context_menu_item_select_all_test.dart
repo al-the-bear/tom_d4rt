@@ -2,7 +2,7 @@
 // IOSSystemContextMenuItemSelectAll – comprehensive deep demo
 // Plum / Blush palette – iOS "Select All" context menu action:
 // selects the entire text content in the field.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   // ─── palette ───────────────────────────────────────────────────────────

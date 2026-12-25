@@ -3,7 +3,7 @@
 // smaller of two TableColumnWidth values. Visual comparison with
 // MaxColumnWidth, constraint clamping, responsive table columns,
 // and practical data table patterns.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ---------------------------------------------------------------------------
 // Color theme constants

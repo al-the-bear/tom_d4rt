@@ -4,7 +4,7 @@
 // slivers along the main axis so they act as one unit for scroll physics.
 // This is essential for pinned headers that belong to a specific content
 // section: when a group scrolls out, its pinned header scrolls away too.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('SliverMainAxisGroup Deep Demo executing');

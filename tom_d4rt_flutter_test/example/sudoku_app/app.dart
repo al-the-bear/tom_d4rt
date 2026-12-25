@@ -1,6 +1,6 @@
 // Top-level MaterialApp wrapper for the Sudoku sample. Keeps theming /
 // localisation concerns isolated from the gameplay logic in home.dart.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'home.dart';
 

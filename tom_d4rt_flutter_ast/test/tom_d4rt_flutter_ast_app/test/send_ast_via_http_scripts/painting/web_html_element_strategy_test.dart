@@ -1,6 +1,6 @@
 // ignore_for_file: avoid_print
 // D4rt deep-demo: WebHtmlElementStrategy — Sand / Dune theme, prefix we
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ── Helpers ──────────────────────────────────────────────────────
 Widget weSectionHeader(String title, IconData icon) {

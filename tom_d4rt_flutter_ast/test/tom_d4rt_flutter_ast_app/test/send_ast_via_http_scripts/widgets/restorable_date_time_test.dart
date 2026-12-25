@@ -36,7 +36,7 @@
 // Every scenario re-uses a different visual vocabulary so that no two
 // renderings of a `DateTime` in this file look alike.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'dart:math' as math;
 
 // ---------------------------------------------------------------------------

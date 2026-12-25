@@ -4,7 +4,7 @@
 // ever finished a board at the current difficulty — or `—` if the
 // player hasn't completed one yet. The host owns the highscore map
 // and just passes the current entry in.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class ScorePanel extends StatelessWidget {
   /// Move counter — incremented on every second-card tap that

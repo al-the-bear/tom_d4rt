@@ -3,7 +3,7 @@
 // FramePhase enum represents the specific phases of rendering a single frame
 // Used with FrameTiming to measure per-phase timing for profiling
 import 'dart:ui' as ui;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('=== FramePhase Deep Demo ===');

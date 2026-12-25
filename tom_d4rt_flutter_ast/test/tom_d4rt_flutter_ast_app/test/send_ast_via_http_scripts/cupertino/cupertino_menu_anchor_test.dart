@@ -6,7 +6,7 @@
 // widgets: CupertinoMenuItem rows and CupertinoMenuDivider separators. The
 // script builds an anchor whose button opens the menu through the
 // MenuController the builder receives, and inspects the entries it holds.
-import 'package:flutter/cupertino.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 
 dynamic build(BuildContext context) {
   print('=== CupertinoMenuAnchor ===');

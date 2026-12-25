@@ -4,7 +4,7 @@
 // with various anchor alignments, offsets, showWhenUnlinked, and
 // practical patterns like tooltips, dropdowns, and contextual popups.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 Widget _buildHeader(String title, String subtitle) {
   print('Building header: $title');

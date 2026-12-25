@@ -1,6 +1,6 @@
 // ignore_for_file: avoid_print, deprecated_member_use, sort_child_properties_last, unused_local_variable, unused_element, unused_element_parameter, unused_import, unnecessary_import, prefer_const_constructors, prefer_const_literals_to_create_immutables
 // D4rt deep visual demo: InputBorder and its concrete subclasses in
-// `package:flutter/material.dart`.
+// `package:material_ui/material_ui.dart`.
 //
 // This file is a hand-authored corpus entry that exercises the InputBorder
 // surface area: `InputBorder` (the abstract base, plus the
@@ -21,7 +21,7 @@ import 'dart:math' as math;
 import 'dart:ui' show PathMetric;
 
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/painting.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';

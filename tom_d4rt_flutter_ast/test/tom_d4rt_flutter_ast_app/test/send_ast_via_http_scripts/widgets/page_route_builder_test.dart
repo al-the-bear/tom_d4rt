@@ -1,6 +1,6 @@
 // ignore_for_file: avoid_print
 // D4rt deep demo: PageRouteBuilder — convenience class for custom page routes
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   // ── Palette: Ember / Crimson ───────────────────────────────────────

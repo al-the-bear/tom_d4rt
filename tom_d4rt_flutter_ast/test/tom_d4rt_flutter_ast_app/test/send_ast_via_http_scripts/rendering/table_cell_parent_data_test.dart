@@ -2,7 +2,7 @@
 // Deep demo: TableCellParentData
 // Demonstrates the TableCellParentData class that stores per-cell
 // vertical alignment for children of the Table/RenderTable widget.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ─── palette: Deep Purple / Lavender ──────────────────────────────
 const Color _tcPurple = Color(0xFF4A148C);

@@ -7,7 +7,7 @@
 // (form, list, dialog). Visual showcase only — no runtime side effects.
 import 'dart:math' as math;
 import 'dart:ui' as ui;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/semantics.dart';
 
 dynamic build(BuildContext context) {

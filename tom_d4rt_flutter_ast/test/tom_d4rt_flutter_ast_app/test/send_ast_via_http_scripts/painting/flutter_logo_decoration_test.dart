@@ -4,7 +4,7 @@
 // three FlutterLogoStyle variants, color palettes, margin behaviors,
 // container sizes, lerp morphs, anatomy diagrams, use cases, and
 // comparisons with the higher-level FlutterLogo widget.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('FlutterLogoDecoration Deep Demo executing');

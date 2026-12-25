@@ -1,6 +1,6 @@
 // ignore_for_file: avoid_print
 // D4rt deep-demo: TableBorder — Copper / Bronze theme, prefix tb
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ── Helpers ──────────────────────────────────────────────────────
 Widget tbSectionHeader(String title, IconData icon) {

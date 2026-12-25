@@ -1,5 +1,5 @@
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // Deep visual demo for TextTreeConfiguration from package:flutter/foundation.
 // The demo explains how Flutter renders DiagnosticsNode trees (debugDumpApp,

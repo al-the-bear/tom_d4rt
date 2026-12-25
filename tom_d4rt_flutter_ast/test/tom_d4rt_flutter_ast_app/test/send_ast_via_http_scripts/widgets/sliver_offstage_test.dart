@@ -4,7 +4,7 @@
 // layout and painting while remaining in the widget tree. When offstage is
 // true the child sliver takes zero space and is invisible; when false it
 // renders normally. This is the sliver equivalent of the Offstage widget.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('SliverOffstage Deep Demo executing');

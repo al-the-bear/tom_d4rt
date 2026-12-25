@@ -1,5 +1,50 @@
 # Changelog
 
+## 0.2.21
+
+### Changed — on the Dart 3.14 releases
+
+Requires tom_d4rt_ast 0.278.0 and tom_ast_model 0.5.0, their Dart 3.14
+releases; the tests resolve tom_d4rt_exec 1.65.1.
+
+## 0.2.20
+
+### Added — the deprecated Material and Cupertino URIs are bridged imports
+
+`AstBundler` keeps an import of `package:flutter/material.dart` or
+`package:flutter/cupertino.dart` as a bridged import when the library that
+replaced it (`package:material_ui/material_ui.dart`,
+`package:cupertino_ui/cupertino_ui.dart`) is among its bridged libraries, and
+warns once per bundle through the new `onWarning` constructor parameter
+(printed by default). The runtimes load the new library for it.
+
+Accepts tom_d4rt_ast 0.276 to 0.278 and tom_ast_model 0.3.6 to 0.5: the
+tests resolve tom_d4rt_exec, whose published release still requires the
+older tom_d4rt_ast, so the floors rise to the Dart 3.14 releases in 0.2.21.
+
+## 0.2.19
+
+### Changed — requires Dart 3.14
+
+Requires Dart 3.14 (`sdk: ^3.14.0`); Dart 3.13 and older consumers keep
+0.2.17. A patch rather than a minor version: tom_d4rt_exec, which this
+package's tests depend on, depends on `^0.2.17` itself, so a 0.3.0 would not
+resolve until both are published together.
+
+The resolved-bundle fixtures it writes for tom_d4rt_ast's tests are written
+on Dart 3.14, so their static-facts stamp matches the SDK the tests run on.
+
+## 0.2.18
+
+### Changed — shipped text states the current state (asis1)
+
+The doc comments, `doc/` pages and README no longer carry work-item ids,
+history narration or citations of quest documents (`buildkit :check --rule
+docs.as-is --rule docs.no-ai-citations`): each says what the code does now
+and why; guard tests are named by their test file.
+
+Comment and documentation only; no behaviour changes.
+
 ## 0.2.17
 
 ### Changed — a literal records its constant context (constdecl1)

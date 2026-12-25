@@ -3,7 +3,7 @@
 // CupertinoTextField is an iOS-style text input widget. This demo renders
 // every variant as a live editable field so the harness preview shows the
 // real widget rather than a static description.
-import 'package:flutter/cupertino.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:flutter/services.dart';
 
 dynamic build(BuildContext context) {

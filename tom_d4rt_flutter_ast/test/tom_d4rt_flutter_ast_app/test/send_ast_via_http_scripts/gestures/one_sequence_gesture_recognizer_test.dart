@@ -18,7 +18,7 @@
 // and a few classic pitfalls. It is not interactive — the harness invokes
 // build() once and renders the resulting widget tree.
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('OneSequenceGestureRecognizer Deep Demo executing');

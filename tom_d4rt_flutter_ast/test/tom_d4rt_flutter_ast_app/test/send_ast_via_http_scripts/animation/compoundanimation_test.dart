@@ -2,7 +2,7 @@
 // D4rt test script: Tests CompoundAnimation and its concrete subclasses
 // Deep Demo: Visual demonstration of compound animation composition
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('CompoundAnimation Deep Demo executing');

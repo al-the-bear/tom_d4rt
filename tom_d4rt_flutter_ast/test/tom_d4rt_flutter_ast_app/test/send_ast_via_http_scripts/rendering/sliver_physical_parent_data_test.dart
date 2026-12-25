@@ -3,7 +3,7 @@
 // Explores the base parent-data class for slivers with physical offsets.
 // Covers paintOffset, its relationship to BoxParentData.offset, and
 // how it is used by single-child slivers like SliverToBoxAdapter.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ─── palette: Indigo / Light Indigo ───────────────────────────────
 const Color _spIndigo = Color(0xFF283593);

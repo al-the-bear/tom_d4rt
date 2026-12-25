@@ -6,7 +6,7 @@
 // from the original tree (e.g. in routes, overlays, dialogs).
 // Covers the capture problem, InheritedTheme.capture(),
 // CapturedThemes.of(), route integration, and common patterns.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('CapturedThemes Deep Demo executing');

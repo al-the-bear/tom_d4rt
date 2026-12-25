@@ -5,7 +5,7 @@
 // Android views. Covers downTime/eventTime, action constants, pointer
 // properties / coords, multi-touch flow and footguns.
 import 'package:flutter/services.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('AndroidMotionEvent Deep Demo executing');

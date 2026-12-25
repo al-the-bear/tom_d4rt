@@ -190,12 +190,12 @@ class CoreStdlib {
 /// script, so the instance answers for both.
 ///
 /// A bare bridged CLASS NAME and the native `Type` it denotes are one object
-/// too (SCE234). `String` evaluates to its `BridgedClass`, and
+/// too. `String` evaluates to its `BridgedClass`, and
 /// `'x'.runtimeType` is the native `Type`. Dart answers
-/// `identical(String, 'x'.runtimeType)` true. SCD198 made the two compare equal
-/// and hash alike; this makes them one identity, by answering with the native
-/// `Type`, which the VM canonicalises. An interpreted class needs nothing
-/// here, because its name and an instance's `runtimeType` are already the same
+/// `identical(String, 'x'.runtimeType)` true. The two already compare equal and
+/// hash alike; this makes them one identity, by answering with the native
+/// `Type`, which the VM canonicalises. An interpreted class needs nothing here,
+/// because its name and an instance's `runtimeType` are already the same
 /// `InterpretedClass`.
 Object? _identityCarrier(Object? value) {
   final behind = D4.interpretedBehind(value);

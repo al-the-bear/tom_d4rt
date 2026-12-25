@@ -3,7 +3,7 @@
 // Demonstrates the TextureBox render object — a RenderBox that displays
 // a platform texture identified by an integer ID. Used for video, camera,
 // platform views, and other native content composited into Flutter.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ─── palette: Steel Blue / Ice ────────────────────────────────────
 const Color _txSteel = Color(0xFF37474F);

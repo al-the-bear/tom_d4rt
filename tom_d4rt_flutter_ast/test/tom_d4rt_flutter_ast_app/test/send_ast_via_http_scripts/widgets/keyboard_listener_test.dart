@@ -20,7 +20,7 @@
 // RawKeyboardListener/Focus.onKeyEvent/Shortcuts, pipeline diagram,
 // pitfalls, API cheat sheet.  Stateless-only; top-level ValueNotifiers
 // and a top-level FocusNode power the ValueListenableBuilders.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
 // ---------------------------------------------------------------------------

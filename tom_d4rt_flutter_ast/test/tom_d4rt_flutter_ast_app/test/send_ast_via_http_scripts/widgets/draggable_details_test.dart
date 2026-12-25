@@ -6,7 +6,7 @@
 // and the final screen offset. Covers property anatomy,
 // drag lifecycle, visual outcome scenarios, velocity
 // interpretation, and the broader Draggable/DragTarget ecosystem.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('DraggableDetails Deep Demo executing');

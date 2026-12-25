@@ -40,7 +40,7 @@
 // =============================================================================
 
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // -----------------------------------------------------------------------------
 // Theme tokens.  Private to this fixture (underscore prefix) so the AST tools

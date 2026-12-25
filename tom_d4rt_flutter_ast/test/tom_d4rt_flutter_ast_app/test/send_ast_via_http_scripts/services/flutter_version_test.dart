@@ -33,7 +33,7 @@
 //   * If FlutterVersion.fromMap existed (it doesn't in stable), we would
 //     still call it with a hard-coded sample Map, never with anything
 //     resolved at runtime.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ─── _BuildInfo: local mirror of FlutterVersion concept ─────────────────
 class _BuildInfo {

@@ -2,7 +2,7 @@
 // D4rt test script: Tests SwipeEdge enum from package:flutter/services.dart
 // Deep Demo: Visual demonstration of SwipeEdge — the predictive-back gesture
 // edge enum used by Android 14+ system back gestures.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
 dynamic build(BuildContext context) {

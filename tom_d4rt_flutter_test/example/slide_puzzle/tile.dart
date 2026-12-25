@@ -3,7 +3,7 @@
 // `AnimatedPositioned` interpolates between cell positions: when the
 // board hands the same tile (keyed by its value) a different `cell`
 // in the next build, the framework slides it instead of cutting.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 const double kTileSize = 72.0;
 const double kTilePadding = 4.0;

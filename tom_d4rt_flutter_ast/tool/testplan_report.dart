@@ -165,11 +165,20 @@ Map<String, BridgedName> readBridgedNames(String root) {
   return names;
 }
 
+/// Whether [uri] is one of Flutter's libraries: `package:flutter/` and the
+/// Material and Cupertino libraries Flutter 3.50 moved into their own
+/// packages.
+bool _isFlutterLibraryUri(String uri) =>
+    uri.startsWith('package:flutter/') ||
+    uri.startsWith('package:material_ui/') ||
+    uri.startsWith('package:cupertino_ui/');
+
 /// The [BridgedName.key]s of the bridged names a script's code uses, minus
 /// the names it declares itself. A name two libraries declare is attributed
 /// by how the script reaches it: through an import prefix, by that import's
 /// library; unprefixed, by the script's unprefixed imports (Flutter's
-/// libraries before `dart:ui` and `package:vector_math`).
+/// libraries - `package:flutter/`, `package:material_ui/`,
+/// `package:cupertino_ui/` - before `dart:ui` and `package:vector_math`).
 Set<String> usedBridgedKeys(
   String source,
   Map<String, List<BridgedName>> byName,
@@ -191,7 +200,7 @@ Set<String> usedBridgedKeys(
   BridgedName? pick(List<BridgedName> candidates, List<String> uris) {
     BridgedName? first(bool Function(BridgedName) test) =>
         candidates.where(test).firstOrNull;
-    if (uris.any((u) => u.startsWith('package:flutter/'))) {
+    if (uris.any(_isFlutterLibraryUri)) {
       final f = first(
         (b) => b.library != 'dart_ui' && b.library != 'vector_math',
       );
@@ -519,7 +528,7 @@ TestplanBuild buildTestplans(String root) {
       )
       ..writeln()
       ..writeln('| # | Name | Kind | Tier | Status | Scripts |')
-      ..writeln('|---|------|------|------|--------|---------|');
+      ..writeln('| --- | --- | --- | --- | --- | --- |');
     var i = 0;
     for (final r in rows) {
       i++;
@@ -570,7 +579,7 @@ TestplanBuild buildTestplans(String root) {
           ..writeln('## $current ($n)')
           ..writeln()
           ..writeln('| Name | Description | Status | Scripts |')
-          ..writeln('|------|-------------|--------|---------|');
+          ..writeln('| --- | --- | --- | --- |');
       }
       final u = usage[m.key];
       final desc = tierOf[m.key]?.$2 ?? '(not classified)';
@@ -590,7 +599,7 @@ TestplanBuild buildTestplans(String root) {
     )
     ..writeln()
     ..writeln('| Library | Bridged | Exercised | 🟨 | ⬜ | Coverage |')
-    ..writeln('|---------|---------|-----------|----|----|----------|');
+    ..writeln('| --- | --- | --- | --- | --- | --- |');
   var total = 0, totalEx = 0, totalPartly = 0;
   for (final lib in libraries) {
     final (n, ex, partly) = stats[lib]!;
@@ -611,7 +620,7 @@ TestplanBuild buildTestplans(String root) {
     ..writeln('By tier:')
     ..writeln()
     ..writeln('| Tier | Bridged | Exercised | Coverage |')
-    ..writeln('|------|---------|-----------|----------|');
+    ..writeln('| --- | --- | --- | --- |');
   for (final tier in tiers) {
     final slug = tier.toLowerCase().replaceAll(' ', '_');
     final members = bridged.values.where((b) => tierFor(b.key) == tier);
@@ -623,7 +632,10 @@ TestplanBuild buildTestplans(String root) {
       '${_percent(ex, members.length)} |',
     );
   }
-  summary.write(endMarker);
+  // A blank line ends the table before the marker, as Markdown layout wants.
+  summary
+    ..writeln()
+    ..write(endMarker);
 
   final summaryPath = p.join(root, guidelinesDir, summaryFile);
   final existing = File(summaryPath).readAsStringSync();
@@ -640,7 +652,20 @@ TestplanBuild buildTestplans(String root) {
         summary.toString() +
         existing.substring(end + endMarker.length);
   }
-  return TestplanBuild(files, findings);
+  return TestplanBuild({
+    for (final e in files.entries) e.key: compactEmptyCells(e.value),
+  }, findings);
+}
+
+/// [markdown] with every empty table cell written `| |`, the compact table
+/// style the shared markdownlint configuration and `buildkit :mdformat`
+/// expect (an empty cell otherwise reads `|  |`).
+String compactEmptyCells(String markdown) {
+  var out = markdown;
+  while (out.contains('|  |')) {
+    out = out.replaceAll('|  |', '| |');
+  }
+  return out;
 }
 
 /// The generated files whose committed content differs, or that are missing.

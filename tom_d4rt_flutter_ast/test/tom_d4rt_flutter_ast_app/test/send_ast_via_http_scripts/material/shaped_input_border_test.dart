@@ -5,7 +5,7 @@
 // script builds it with a stadium and a beveled shape, reads `isOutline`,
 // `gapPadding`, `borderSide` and `shape`, uses `copyWith`, and decorates
 // three text fields with it.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 Widget field(String label, InputBorder border) {
   return Padding(

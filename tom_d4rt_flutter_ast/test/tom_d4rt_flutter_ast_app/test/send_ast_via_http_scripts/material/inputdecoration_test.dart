@@ -3,7 +3,7 @@
 // OutlineInputBorder, UnderlineInputBorder from material
 // Deep Demo: Visual showcase of input decoration anatomy, border variants,
 // prefix/suffix slots, themed inputs, and real-world form layouts.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('InputDecoration Deep Demo executing');

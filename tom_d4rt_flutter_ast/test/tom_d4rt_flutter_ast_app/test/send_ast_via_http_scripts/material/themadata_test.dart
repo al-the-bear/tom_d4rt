@@ -14,7 +14,7 @@
 // the reader can compare the section's theme against the page chrome.
 // ----------------------------------------------------------------------------
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // =============================================================================
 // CUSTOM THEME EXTENSION

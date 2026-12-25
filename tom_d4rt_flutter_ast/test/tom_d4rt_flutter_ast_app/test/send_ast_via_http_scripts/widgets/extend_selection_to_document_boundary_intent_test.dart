@@ -10,7 +10,7 @@
 //
 // Theme : Burnt Sienna (#8D3E2F) / Parchment (#FFF3E0)
 // Prefix: db
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ─────────────────────── palette ───────────────────────────────────
 const Color _dbPrimary = Color(0xFF8D3E2F);

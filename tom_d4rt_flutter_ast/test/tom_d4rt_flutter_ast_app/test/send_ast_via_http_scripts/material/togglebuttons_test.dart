@@ -5,7 +5,7 @@
 // toolbars, alignment pickers, settings panels, day-of-week pickers,
 // disabled state demos and a composed showcase. Every section is manually
 // authored, with its own colour palette and surface treatment.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   // ===========================================================================

@@ -1,3 +1,8 @@
+// The generator bridges this source as a library written before Dart 3.14's
+// private named initializing formals would write it, so its constructors keep
+// the `Type x` + `_x = x` form.
+// ignore_for_file: prefer_initializing_formals
+
 // Fixture for omit_deprecated_before_test.dart (02_flutterm4).
 //
 // The deprecation messages follow Flutter's form ("This feature was deprecated

@@ -6,7 +6,7 @@
 // child individually) and more flexible than SliverFixedExtentList (which
 // requires a hardcoded pixel value). The prototype is laid out once; its extent
 // is then used for every child in the list.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('SliverPrototypeExtentList Deep Demo executing');

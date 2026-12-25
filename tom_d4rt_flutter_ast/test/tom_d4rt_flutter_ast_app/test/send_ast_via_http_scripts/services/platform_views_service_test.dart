@@ -1,7 +1,7 @@
 // ignore_for_file: avoid_print
 // D4rt deep demo: PlatformViewsService — the singleton that manages creation,
 // configuration, and disposal of all platform views in a Flutter application.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   // ─── Forest / Sage palette ───

@@ -4,7 +4,7 @@
 // the first option in an Autocomplete widget. Covers the autocomplete
 // intent family, RawAutocomplete architecture, keyboard navigation,
 // custom action overrides, and live widget demos.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('AutocompleteFirstOptionIntent Deep Demo executing');

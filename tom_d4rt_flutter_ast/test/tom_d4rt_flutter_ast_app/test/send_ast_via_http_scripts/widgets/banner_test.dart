@@ -13,7 +13,7 @@
 // constructor surface (message, location, color, messageStyle,
 // textDirection, layoutDirection, child) and the BannerPainter that backs
 // it.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // =============================================================================
 // PALETTE

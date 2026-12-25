@@ -1,13 +1,13 @@
 // ignore_for_file: avoid_print, deprecated_member_use, sort_child_properties_last
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ===========================================================================
 // WIDGET INSPECTOR SERVICE EXTENSIONS — DEVTOOLS DOSSIER
 // ---------------------------------------------------------------------------
 // This is a deep-demo Flutter test page that USES `WidgetInspectorServiceExtensions`
 // (a public enum exported from `package:flutter/widgets.dart` and re-exported via
-// `package:flutter/material.dart`) at runtime in many ways:
+// `package:material_ui/material_ui.dart`) at runtime in many ways:
 //
 //   * Iterating `WidgetInspectorServiceExtensions.values`
 //   * Reading `.name` on every value

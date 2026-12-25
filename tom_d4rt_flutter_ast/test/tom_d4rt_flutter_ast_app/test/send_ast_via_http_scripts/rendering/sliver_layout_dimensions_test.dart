@@ -3,7 +3,7 @@
 // Visual demonstration of how persistent sliver headers receive layout
 // dimensions on every layout pass and how each of the four fields contributes
 // to the rendering decisions of a custom SliverPersistentHeaderDelegate.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ============================================================
 // Custom delegate used by Section 3, 6 and others. The

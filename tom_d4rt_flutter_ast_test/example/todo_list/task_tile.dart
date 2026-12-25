@@ -13,7 +13,7 @@
 // `showModalBottomSheet` confirmation. When the user accepts, the
 // outer `onConfirmedDismiss` runs to mutate the store; when the user
 // cancels, the tile snaps back via Flutter's framework.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'task.dart';
 
@@ -82,7 +82,7 @@ class TaskTile extends StatelessWidget {
                   ? TextDecoration.lineThrough
                   : TextDecoration.none,
               color: task.done
-                  ? baseStyle.color?.withOpacity(0.5)
+                  ? baseStyle.color?.withValues(alpha: 0.5)
                   : baseStyle.color,
             ),
           ),

@@ -11,16 +11,16 @@
 ### Release Candidate Issues
 
 | ID | Description | Component | Status |
-|----|-------------|-----------|--------|
-| [RC-1](#rc-1) | Auto-generated proxy factories not wired into dartscript registration | file_generators.dart | **FIXED** (code correct, needs regeneration) |
-| [RC-2](#rc-2) | Generic constructors and relaxers not wired into dartscript registration | file_generators.dart | **FIXED** (import + calls added) |
-| [RC-5](#rc-5) | Supplementary methods (@protected, @deprecated) missing from bridges | bridge_generator.dart | **NO BUG** (annotation filtering correct, needs regeneration) |
-| [RC-3](#rc-3) | StrutStyle constructor override via UserBridge | strut_style_user_bridge.dart | **DONE** (UserBridge exists, needs regeneration) |
+| --- | --- | --- | --- |
+| [Proxy factory wiring](#proxy-factory-wiring) | Auto-generated proxy factories not wired into dartscript registration | file_generators.dart | **FIXED** (code correct, needs regeneration) |
+| [Generic constructor wiring](#generic-constructor-wiring) | Generic constructors and relaxers not wired into dartscript registration | file_generators.dart | **FIXED** (import + calls added) |
+| [Supplementary methods](#supplementary-methods) | Supplementary methods (@protected, @deprecated) missing from bridges | bridge_generator.dart | **NO BUG** (annotation filtering correct, needs regeneration) |
+| [StrutStyle override](#strutstyle-override) | StrutStyle constructor override via UserBridge | strut_style_user_bridge.dart | **DONE** (UserBridge exists, needs regeneration) |
 
 ### Bridge Generator Issues
 
 | ID | Description | Component | Affected Tests | Status |
-|----|-------------|-----------|----------------|--------|
+| --- | --- | --- | --- | --- |
 | [GEN-100](#gen-100) | Nullable type mismatch in constructor parameters | Generator | dart_ui_paint_canvas, render_layers_pipeline, advanced_decorations | **OPEN** |
 | [GEN-101](#gen-101) | InterpretedInstance not recognized as native interface | Generator | data_table, render_sliver_types | **OPEN** |
 | [GEN-102](#gen-102) | Method signature changes (new required parameter) | Generator | scrollphysics, shortcuts_actions | **OPEN** |
@@ -30,7 +30,7 @@
 ### Interpreter Issues
 
 | ID | Description | Component | Affected Tests | Status |
-|----|-------------|-----------|----------------|--------|
+| --- | --- | --- | --- | --- |
 | [INT-100](#int-100) | Mixin property access fails on bridged instances | Interpreter | animation_misc_adv | **OPEN** |
 | [INT-101](#int-101) | Instance getter access reported as "static member" error | Interpreter | dart_ui_advanced, dart_ui_image_codec, dart_ui_misc_adv, display_feature | **OPEN** |
 | [INT-102](#int-102) | BitField operator expects enum `.index`, fails on int | Interpreter | buffers_misc | **OPEN** |
@@ -41,7 +41,7 @@
 ### Test Script Issues
 
 | ID | Description | Component | Affected Tests | Status |
-|----|-------------|-----------|----------------|--------|
+| --- | --- | --- | --- | --- |
 | [TST-100](#tst-100) | Invalid GestureDetector configuration | Test Script | gesture_callbacks | **OPEN** |
 | [TST-101](#tst-101) | Restoration registration logic error | Test Script | autocomplete_chips, restoration_scope, restoration_adv | **OPEN** |
 | [TST-102](#tst-102) | Wrong type passed to constructor | Test Script | render_composite | **OPEN** |
@@ -50,9 +50,9 @@
 
 ## Release Candidate Issues
 
-### RC-1
+### Proxy factory wiring
 
-**Auto-generated proxy factories not wired into dartscript registration**
+Auto-generated proxy factories not wired into dartscript registration
 
 **Status:** FIXED (code correct, needs regeneration)
 
@@ -67,9 +67,9 @@ No code change needed. A regeneration of the bridge output will produce the corr
 
 ---
 
-### RC-2
+### Generic constructor wiring
 
-**Generic constructors and relaxers not wired into dartscript registration**
+Generic constructors and relaxers not wired into dartscript registration
 
 **Status:** FIXED
 
@@ -77,10 +77,11 @@ No code change needed. A regeneration of the bridge output will produce the corr
 `flutter_relaxers.b.dart` generates both `registerGenericConstructors()` (L154838) and `registerRelaxers()` (L2378), but `file_generators.dart` never imported or called these functions. The generated master registration file (`material_bridges.b.dart`) therefore never registered generic constructors or relaxers.
 
 **Root Cause:**
-Missing import and calls in `generateDartscriptFileContent()` in `file_generators.dart`. The proxy registration (GEN-092) had been added but the equivalent relaxer/RC-2 wiring was overlooked.
+Missing import and calls in `generateDartscriptFileContent()` in `file_generators.dart`. The proxy registration (GEN-092) had been added but the equivalent relaxer and generic constructor wiring was overlooked.
 
 **Fix Applied:**
 Added to `file_generators.dart`:
+
 - Import for relaxer output file (alongside existing proxy import)
 - Calls to `registerGenericConstructors()` and `registerRelaxers()` in the dartscript init function
 
@@ -88,9 +89,9 @@ After regeneration, the handwritten `_registerGenericConstructors()` in `d4rt_ru
 
 ---
 
-### RC-5
+### Supplementary methods
 
-**Supplementary methods (@protected, @deprecated) missing from bridges**
+Supplementary methods (@protected, @deprecated) missing from bridges
 
 **Status:** NO BUG in annotation filtering (needs regeneration)
 
@@ -99,6 +100,7 @@ Generated bridges appeared to be missing `@protected` methods (e.g., `ChangeNoti
 
 **Investigation Findings:**
 The annotation filtering in `bridge_generator.dart` is **already correct**:
+
 - `_hasInternalAnnotation()` (L13453, L15510) only checks `@internal`, `@visibleForOverriding`, `@mustBeOverridden`
 - `_hasInternalElementAnnotation()` (L13472) — same resolved-element checks
 - `_parseMethod()` (L15096, L15759) — only filters via the above functions
@@ -112,9 +114,9 @@ Fixed 11 misleading comments throughout `bridge_generator.dart` that incorrectly
 
 ---
 
-### RC-3
+### StrutStyle override
 
-**StrutStyle constructor override via UserBridge**
+StrutStyle constructor override via UserBridge
 
 **Status:** DONE (needs regeneration)
 
@@ -123,6 +125,7 @@ Fixed 11 misleading comments throughout `bridge_generator.dart` that incorrectly
 
 **Solution:**
 `StrutStyleUserBridge` in `d4rt_user_bridges/strut_style_user_bridge.dart` is already implemented:
+
 - Annotated with `@D4rtUserBridge('dart:ui', 'StrutStyle')`
 - `overrideConstructor` method creates `painting.StrutStyle` with all named parameters
 - The `UserBridgeScanner` recognizes this via the `overrideConstructor` naming convention (L538-544 in `user_bridge_scanner.dart`)
@@ -136,23 +139,25 @@ After regeneration, the handwritten `StrutStyle` generic constructor in `d4rt_ru
 
 ### GEN-100
 
-**Nullable type mismatch in constructor parameters**
+Nullable type mismatch in constructor parameters
 
 **Status:** OPEN
 
 **Problem:**
 When passing a non-null value to a nullable parameter (e.g., `TextStyle` to `TextStyle?`), the bridge rejects it:
 
-```
+```text
 Invalid parameter "style": expected TextStyle?, got TextStyle
 ```
 
 **Affected Tests:**
+
 - `dart_ui_paint_canvas_test.dart`
 - `render_layers_pipeline_test.dart`  
 - `advanced_decorations_test.dart`
 
 **Failing Script Code:**
+
 ```dart
 // dart_ui_paint_canvas_test.dart line ~60
 final text = ui.Text('Hello', style: textStyle);
@@ -168,23 +173,25 @@ The generated bridge parameter validator compares exact type names. When the par
 
 ### GEN-101
 
-**InterpretedInstance not recognized as native interface implementation**
+InterpretedInstance not recognized as native interface implementation
 
 **Status:** OPEN
 
 **Problem:**
 When an interpreted class extends/implements a native abstract class or interface, the bridge cannot recognize the `InterpretedInstance` as satisfying the native type:
 
-```
+```text
 Invalid parameter "source": expected DataTableSource, got InterpretedInstance(TestDataSource)
 Invalid parameter "delegate": expected SliverPersistentHeaderDelegate, got InterpretedInstance(TestPersistentHeaderDelegate)
 ```
 
 **Affected Tests:**
+
 - `data_table_test.dart`
 - `render_sliver_types_test.dart`
 
 **Failing Script Code:**
+
 ```dart
 // data_table_test.dart
 class TestDataSource extends DataTableSource {
@@ -205,6 +212,7 @@ final table = PaginatedDataTable(
 The bridge validates constructor parameters by checking if the passed object's type matches the expected native type. An `InterpretedInstance` wrapping a subclass of the native type is not recognized.
 
 **Fix Location:**
+
 1. `tom_d4rt_generator/lib/src/generators/constructor_generator.dart` — Add proxy factory registration for abstract classes that are commonly extended by user code
 2. `tom_d4rt_ast/lib/src/runtime/bridge/bridged_types.dart` — Add `InterpretedInstance` unwrapping logic that creates proxies
 
@@ -212,23 +220,25 @@ The bridge validates constructor parameters by checking if the passed object's t
 
 ### GEN-102
 
-**Method signature changes (new required parameter)**
+Method signature changes (new required parameter)
 
 **Status:** OPEN
 
 **Problem:**
 Flutter API changes added required parameters to methods that previously had none. The bridge was generated from an older signature:
 
-```
+```text
 NeverScrollableScrollPhysics.shouldAcceptUserOffset expects at least 1 argument(s), got 0
 DoNothingAction.consumesKey expects at least 1 argument(s), got 0
 ```
 
 **Affected Tests:**
+
 - `scrollphysics_test.dart`
 - `shortcuts_actions_test.dart`
 
 **Failing Script Code:**
+
 ```dart
 // scrollphysics_test.dart
 final physics = NeverScrollableScrollPhysics();
@@ -236,10 +246,12 @@ print('shouldAcceptUserOffset: ${physics.shouldAcceptUserOffset()}');  // ← Mi
 ```
 
 **Root Cause:**
+
 - `shouldAcceptUserOffset` now requires a `ScrollMetrics` parameter (added in Flutter 3.x)
 - `consumesKey` now requires an `Intent` parameter
 
 **Fix Location:**
+
 1. Test scripts need updating to pass required parameters
 2. Bridge regeneration needed for updated method signatures
 
@@ -247,26 +259,28 @@ print('shouldAcceptUserOffset: ${physics.shouldAcceptUserOffset()}');  // ← Mi
 
 ### GEN-103
 
-**Deprecated/removed classes not bridged**
+Deprecated/removed classes not bridged
 
 **Status:** OPEN
 
 **Problem:**
 Several deprecated Flutter classes are referenced but not included in the bridge configuration:
 
-```
+```text
 Undefined variable: ButtonBar
 Undefined variable: ButtonBarThemeData
 Undefined variable: RawKeyboardListener
 ```
 
 **Affected Tests:**
+
 - `button_types_test.dart` — `ButtonBar`
 - `toggle_segmented_test.dart` — `ButtonBar`
 - `button_styles_misc_test.dart` — `ButtonBarThemeData`
 - `platform_menu_widgets_test.dart` — `RawKeyboardListener`
 
 **Failing Script Code:**
+
 ```dart
 // button_types_test.dart
 final buttonBar = ButtonBar(
@@ -278,6 +292,7 @@ final buttonBar = ButtonBar(
 `ButtonBar`, `ButtonBarThemeData`, and `RawKeyboardListener` are deprecated in recent Flutter versions and were excluded from bridge generation.
 
 **Fix Location:**
+
 1. **Option A:** Add deprecated classes to `buildkit.yaml` for backward compatibility
 2. **Option B:** Update test scripts to use replacement APIs (`OverflowBar`, `KeyboardListener`)
 
@@ -285,19 +300,22 @@ final buttonBar = ButtonBar(
 
 ### GEN-104
 
-**VoidCallback typedef not bridged**
+VoidCallback typedef not bridged
 
 **Status:** OPEN
 
 **Problem:**
-```
+
+```text
 Type 'VoidCallback' not found
 ```
 
 **Affected Tests:**
+
 - `observer_list_test.dart`
 
 **Failing Script Code:**
+
 ```dart
 // observer_list_test.dart
 final VoidCallback callback = () {
@@ -311,6 +329,7 @@ observers.add(callback);
 `VoidCallback` is a typedef (`typedef VoidCallback = void Function()`) that is not registered in the bridge's type system.
 
 **Fix Location:**
+
 1. `buildkit.yaml` — Add `VoidCallback` to type alias registrations
 2. `tom_d4rt_generator/lib/src/generators/typedef_generator.dart` — Generate registration for common function typedefs
 
@@ -320,21 +339,23 @@ observers.add(callback);
 
 ### INT-100
 
-**Mixin property access fails on bridged instances**
+Mixin property access fails on bridged instances
 
 **Status:** OPEN
 
 **Problem:**
 When a bridged class uses a mixin, properties defined by the mixin are not accessible:
 
-```
+```text
 Undefined property or method 'value' on bridged instance of 'AnimationWithParentMixin'
 ```
 
 **Affected Tests:**
+
 - `animation_misc_adv_test.dart`
 
 **Failing Script Code:**
+
 ```dart
 // animation_misc_adv_test.dart line 45-46
 final stoppedAnim = AlwaysStoppedAnimation<double>(0.5);
@@ -351,14 +372,14 @@ print('AlwaysStoppedAnimation value: ${stoppedAnim.value}');  // ← Fails here
 
 ### INT-101
 
-**Instance getter access reported as "static member" error**
+Instance getter access reported as "static member" error
 
 **Status:** OPEN
 
 **Problem:**
 When accessing an instance getter that's missing from the bridge, the error incorrectly reports it as a "static member":
 
-```
+```text
 Undefined static member 'feature' on bridged class 'FontFeature'
 Undefined static member 'isRecording' on bridged class 'PictureRecorder'
 Undefined static member 'bounds' on bridged class 'DisplayFeature'
@@ -366,12 +387,14 @@ Undefined static member 'runtimeType' on bridged class 'SemanticsUpdateBuilder'
 ```
 
 **Affected Tests:**
+
 - `dart_ui_advanced_test.dart` — `FontFeature.feature` (instance getter)
 - `dart_ui_image_codec_test.dart` — `PictureRecorder.isRecording` (instance getter)
 - `dart_ui_misc_adv_test.dart` — `SemanticsUpdateBuilder.runtimeType` (Object getter)
 - `display_feature_test.dart` — `DisplayFeature.bounds` (instance getter)
 
 **Failing Script Code:**
+
 ```dart
 // dart_ui_advanced_test.dart line 68
 for (final f in features) {
@@ -380,10 +403,12 @@ for (final f in features) {
 ```
 
 **Root Cause:**
+
 1. The instance getters (`feature`, `isRecording`, `bounds`) are not included in the bridge
 2. The error message path goes through static member lookup, producing a misleading error
 
 **Fix Location:**
+
 1. `tom_d4rt_generator` — Ensure instance getters are generated for these classes
 2. `tom_d4rt_ast/lib/src/runtime/interpreter_visitor.dart` — Improve error message to distinguish static vs instance access
 
@@ -396,16 +421,19 @@ for (final f in features) {
 **Status:** OPEN
 
 **Problem:**
-```
+
+```text
 Native error during bridged operator '[]=' on BitField: NoSuchMethodError: Class 'int' has no instance getter 'index'.
 Receiver: 0
 Tried calling: index
 ```
 
 **Affected Tests:**
+
 - `buffers_misc_test.dart`
 
 **Failing Script Code:**
+
 ```dart
 // buffers_misc_test.dart line 15-17
 final bits = BitField<int>(4);
@@ -423,19 +451,22 @@ The bridge adapter for `BitField.operator[]=` was generated assuming the index p
 
 ### INT-103
 
-**SynchronousFuture.then null cast in generic return**
+SynchronousFuture.then null cast in generic return
 
 **Status:** OPEN
 
 **Problem:**
-```
+
+```text
 Native error during bridged method call 'then' on SynchronousFuture: type 'Null' is not a subtype of type 'Object' in type cast
 ```
 
 **Affected Tests:**
+
 - `synchronousfuture_test.dart`
 
 **Failing Script Code:**
+
 ```dart
 // synchronousfuture_test.dart
 final future = SynchronousFuture<String>('hello');
@@ -454,19 +485,22 @@ The `then` method's callback returns `FutureOr<R>` which may be null. The bridge
 
 ### INT-104
 
-**ByteData.lengthInBytes not accessible**
+ByteData.lengthInBytes not accessible
 
 **Status:** OPEN
 
 **Problem:**
-```
+
+```text
 Undefined property or method 'lengthInBytes' on _ByteDataView
 ```
 
 **Affected Tests:**
+
 - `platform_channels_test.dart`
 
 **Failing Script Code:**
+
 ```dart
 // platform_channels_test.dart
 final buffer = Uint8List(100).buffer;
@@ -484,19 +518,22 @@ print('lengthInBytes: ${data.lengthInBytes}');  // ← Fails
 
 ### INT-105
 
-**Type literal as Map key fails type cast**
+Type literal as Map key fails type cast
 
 **Status:** OPEN
 
 **Problem:**
-```
+
+```text
 Native error during default bridged constructor for 'Actions': Argument Error: Invalid parameter "actions": cannot convert Map to Map<Type, Action<Intent>> - type 'InterpretedClass' is not a subtype of type 'Type' in type cast
 ```
 
 **Affected Tests:**
+
 - `key_events_test.dart`
 
 **Failing Script Code:**
+
 ```dart
 // key_events_test.dart
 Actions(
@@ -521,20 +558,23 @@ The interpreter represents class references as `InterpretedClass` objects, not D
 
 ### TST-100
 
-**Invalid GestureDetector configuration**
+Invalid GestureDetector configuration
 
 **Status:** OPEN
 
 **Problem:**
-```
+
+```text
 Native error during default bridged constructor for 'GestureDetector': Incorrect GestureDetector arguments.
 Having both a pan gesture recognizer and a scale gesture recognizer is redundant; scale is a superset of pan.
 ```
 
 **Affected Tests:**
+
 - `gesture_callbacks_test.dart`
 
 **Failing Script Code:**
+
 ```dart
 GestureDetector(
   onPanStart: ...,
@@ -552,16 +592,18 @@ Update test script to use only scale (which includes pan) or only pan, not both.
 
 ### TST-101
 
-**Restoration registration logic error**
+Restoration registration logic error
 
 **Status:** OPEN
 
 **Problem:**
-```
+
+```text
 'package:flutter/src/widgets/restoration_properties.dart': Failed assertion: line 85 pos 12: 'isRegistered': is not true.
 ```
 
 **Affected Tests:**
+
 - `autocomplete_chips_test.dart`
 - `restoration_scope_test.dart`
 - `restoration_adv_test.dart`
@@ -576,19 +618,22 @@ Update test scripts to properly register RestorableProperty instances with a Res
 
 ### TST-102
 
-**Wrong type passed to constructor**
+Wrong type passed to constructor
 
 **Status:** OPEN
 
 **Problem:**
-```
+
+```text
 Invalid parameter "vsync": expected TickerProvider, got AlwaysStoppedAnimation<double>
 ```
 
 **Affected Tests:**
+
 - `render_composite_test.dart`
 
 **Failing Script Code:**
+
 ```dart
 // render_composite_test.dart
 AnimationController(
@@ -605,7 +650,7 @@ Update test script to pass a proper `TickerProvider` (like `SingleTickerProvider
 ## Summary by Category
 
 | Category | Count | Issue IDs |
-|----------|-------|-----------|
+| --- | --- | --- |
 | Bridge Generator - Type Handling | 5 | GEN-100, GEN-101 |
 | Bridge Generator - API Changes | 2 | GEN-102 |
 | Bridge Config - Missing Types | 5 | GEN-103, GEN-104 |
@@ -620,7 +665,7 @@ Update test script to pass a proper `TickerProvider` (like `SingleTickerProvider
 ## Test File to Issue Mapping
 
 | Test File | Error Summary | Issue ID |
-|-----------|---------------|----------|
+| --- | --- | --- |
 | animation_misc_adv_test.dart | Mixin property `value` not accessible | INT-100 |
 | dart_ui_advanced_test.dart | Instance getter `feature` not bridged | INT-101 |
 | dart_ui_paint_canvas_test.dart | `TextStyle?` vs `TextStyle` mismatch | GEN-100 |

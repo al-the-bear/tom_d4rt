@@ -1,7 +1,7 @@
 // ignore_for_file: avoid_print, deprecated_member_use, sort_child_properties_last
 // D4rt test script: Tests ChangeNotifier, ValueNotifier, Listenable, ValueListenable from foundation
 // Deep Demo: Visual demonstration of the notifier family — construction, listeners, notifyListeners, mutation, disposal, and Listenable.merge composition
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('Notifier family Deep Demo executing');

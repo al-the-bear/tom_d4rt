@@ -4,7 +4,7 @@
 // Covers insertItem / removeItem with smooth transitions, grid layout
 // delegates, comparison with regular GridView, batch operations,
 // and practical patterns for animated 2D collections.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('AnimatedGridState Deep Demo executing');

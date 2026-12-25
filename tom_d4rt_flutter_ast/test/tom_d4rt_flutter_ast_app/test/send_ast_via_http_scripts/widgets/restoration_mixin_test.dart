@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // Closed 2026-04-29 — Fa1 EditableText sub-pocket. Previously
 // emitted a 3-FE cascade (negative-min-h on

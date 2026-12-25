@@ -1,6 +1,6 @@
 // ignore_for_file: avoid_print
 // Deep demo: PredictiveBackEvent — Android predictive back gesture data
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ─────────────────────────────────────────────────────────────
 // Color palette: Jade / Mint

@@ -4,7 +4,7 @@
 // PopScope replaced the deprecated WillPopScope in Flutter 3.12+.
 // It provides canPop (bool) and onPopInvokedWithResult (callback) to intercept
 // back-button presses, swipe-to-go-back gestures, and programmatic pop calls.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('PopScope Deep Demo executing');

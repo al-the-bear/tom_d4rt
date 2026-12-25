@@ -50,13 +50,13 @@ this feature. The recording logic itself is identical in both twins.
 call into the log on each resolution. Records are keyed
 `category|base|typeArg`:
 
-| Category   | When | `base` | `typeArg` |
-|------------|------|--------|-----------|
-| `relaxer`  | a generic-wrapper factory resolved the arg (GEN-079 / RC-6b) | target base type | inner type-argument |
-| `proxy`    | an interface proxy was created for an interpreted instance | target base type | the instance's class name |
-| `coercion` | an RC-3 cross-package type coercion succeeded | target base type | source runtime type |
-| `ctor`     | a registered generic constructor (RC-2) produced a native object | bridged class name | joined evaluated type-arguments |
-| `miss`     | nothing resolved the arg — recorded just before the throw | target base type | inner type-argument |
+| Category | When | `base` | `typeArg` |
+| --- | --- | --- | --- |
+| `relaxer` | a generic-wrapper factory resolved the arg (GEN-079 / RC-6b) | target base type | inner type-argument |
+| `proxy` | an interface proxy was created for an interpreted instance | target base type | the instance's class name |
+| `coercion` | a cross-package type coercion (`registerTypeCoercion`) succeeded | target base type | source runtime type |
+| `ctor` | a registered generic constructor produced a native object | bridged class name | joined evaluated type-arguments |
+| `miss` | nothing resolved the arg — recorded just before the throw | target base type | inner type-argument |
 
 Misses are kept under their own `miss|base|typeArg` key space (queried
 via `D4.usageMisses`).
@@ -64,7 +64,7 @@ via `D4.usageMisses`).
 ## API surface
 
 | Member | Purpose |
-|--------|---------|
+| --- | --- |
 | `D4.usageLogEnabled` | the opt-in toggle (default `false`) |
 | `D4.recordUsageHit(category, base, typeArg)` | record a hit (no-op when off) |
 | `D4.recordUsageMiss(base, typeArg)` | record a miss (no-op when off) |
@@ -75,7 +75,7 @@ via `D4.usageMisses`).
 
 ## Example summary
 
-```
+```text
 === D4 relaxer/proxy/ctor usage log ===
 Hits: 3 event(s), 2 distinct
   2× relaxer|List|Color

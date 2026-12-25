@@ -32,12 +32,12 @@ List<E> coerceElements<E>(Object? arg, String member) {
           ? element.nativeObject
           : element;
       if (unwrapped is E) return unwrapped;
-      // SCD29: an `int` where a `double` is wanted. This is not a widening —
+      // An `int` where a `double` is wanted. This is not a widening —
       // it is what DART does. In a context expecting `double`, an integer
       // literal IS a double: `Float32List.fromList([1, 2])`,
       // `l.setAll(0, [7, 8])` and `l.followedBy([9])` all compile, verified
-      // against the analyzer. Rejecting them made valid Dart fail here, which
-      // is the SCD26 defect shape rather than the must-not-widen one.
+      // against the analyzer. Rejecting them would make valid Dart fail here,
+      // which is the erasure defect shape rather than the must-not-widen one.
       //
       // THE LIMIT IS REAL AND WORTH STATING. Dart accepts the LITERAL and
       // rejects a genuine `List<int>` variable. d4rt erases element types, so
@@ -48,7 +48,7 @@ List<E> coerceElements<E>(Object? arg, String member) {
       // known consequence of erasure, not an oversight.
       //
       // AND IT CANNOT BE LIFTED BY CARRYING THE TYPE, which is the obvious
-      // next thought and was measured rather than left open (SCE72). The
+      // next thought and was measured rather than left open. The
       // analyzer does separate the two — resolved, `[1, 2]` is `List<double>`
       // and `ints` is `List<int>` — but only under RESOLUTION. Every parse in
       // this repo, both interpreters and the bundler, calls `parseString`,

@@ -6,7 +6,7 @@
 // does not say). The script reads the current view's value, builds radii of
 // its own, compares them, and draws a frame with those corners.
 import 'dart:ui' as ui;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('=== DisplayCornerRadii ===');

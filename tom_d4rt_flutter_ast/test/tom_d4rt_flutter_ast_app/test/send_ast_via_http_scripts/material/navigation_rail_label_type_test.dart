@@ -19,7 +19,7 @@
 // via NavigationRailTheme/NavigationRailThemeData, and finally shows compact
 // vs comfortable density via minWidth / minExtendedWidth.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('=== NavigationRailLabelType Deep Demo ===');

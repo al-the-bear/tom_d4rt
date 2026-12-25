@@ -5,7 +5,7 @@
 // pointer lifecycle, the gesture arena, and the contract that every concrete
 // recognizer must honor (addPointer -> handleEvent -> resolve -> dispose).
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('GestureRecognizer Deep Demo executing');

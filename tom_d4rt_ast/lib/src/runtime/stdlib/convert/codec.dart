@@ -6,16 +6,15 @@ class CodecConvert {
   static BridgedClass get definition => BridgedClass(
     nativeType: Codec,
     name: 'Codec',
-    // SCE233 KEEP. Partly reached (scc24 SCD197 pins the fraction): the
-    // concrete codecs declare most members, and the rest fall through to here.
+    // Kept although only partly reached (the fraction is pinned by
+    // `test/scc24_native_name_coverage_test.dart`): the concrete codecs declare
+    // most members, and the rest fall through to here.
     // `Codec` is extendable, and a codec that does not override a member is
     // answered here.
     typeParameterCount: 2, // Codec<S, T>
     // `_FusedCodec` is what `Codec.fuse` returns; `_InvertedCodec` is what
-    // `Codec.inverted` returns. SCC24 found the second one missing, which
-    // is also why `inverted` had no test anywhere in the suite: the getter
-    // returned successfully and the result was then inert, so there was
-    // nothing to write a test about.
+    // `Codec.inverted` returns. Without the second name, `inverted` would
+    // return successfully and its result would be inert.
     nativeNames: ['_FusedCodec', '_InvertedCodec'],
     methods: {
       'encode': (visitor, target, positionalArgs, namedArgs, _) {

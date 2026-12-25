@@ -2,7 +2,7 @@
 // D4rt deep visual demo: DefaultTextStyle — inheritable default styling
 // Covers: style, textAlign, softWrap, overflow, maxLines, textWidthBasis,
 // textHeightBehavior, merge, fallback, DefaultTextStyle.of(context).
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/painting.dart';
 

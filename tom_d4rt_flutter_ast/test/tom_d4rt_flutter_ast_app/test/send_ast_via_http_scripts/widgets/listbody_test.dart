@@ -4,7 +4,7 @@
 // =============================================================================
 //
 //  TARGET WIDGET .... ListBody  (package:flutter/widgets.dart, re-exported by
-//                     package:flutter/material.dart)
+//                     package:material_ui/material_ui.dart)
 //
 //  CONTEXT .......... A simple, flex-less linear layout primitive. It lays
 //                     its children out one after another along the main axis,
@@ -83,7 +83,7 @@
 //        loops everywhere.
 //      * No `.value` reads on Tween.animate: we do not animate.
 //      * Use `.withValues(alpha: ...)` instead of `.withOpacity()`.
-//      * Import only `package:flutter/material.dart`.
+//      * Import only `package:material_ui/material_ui.dart`.
 //
 //  FILE LAYOUT (visual sections)
 //
@@ -106,7 +106,7 @@
 //
 // =============================================================================
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ---------------------------------------------------------------------------
 //  PALETTE  ---  Stack Spruce

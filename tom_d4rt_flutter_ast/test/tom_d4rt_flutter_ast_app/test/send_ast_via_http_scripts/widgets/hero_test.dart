@@ -3,7 +3,7 @@
 // Static visual exposition (no animation controllers, no async, no Navigator).
 // Renders 13 themed sections illustrating anatomy, tags, flight frames, and
 // the conceptual surface of the Hero widget.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ============================================================================
 // PALETTE — coherent indigo / teal / copper / sand

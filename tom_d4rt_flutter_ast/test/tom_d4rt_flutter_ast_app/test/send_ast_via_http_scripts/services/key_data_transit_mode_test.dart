@@ -40,7 +40,7 @@
 // `main()`, and no animation tickers — every animation uses
 // `AlwaysStoppedAnimation<double>` and `Duration.zero` so the layout is
 // completely deterministic for the AST-roundtrip corpus.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
 // Local stand-in for the deprecated `KeyDataTransitMode` enum that the

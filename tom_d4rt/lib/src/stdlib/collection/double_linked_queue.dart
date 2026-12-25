@@ -95,21 +95,19 @@ class DoubleLinkedQueueCollection {
         );
       },
       'removeFirst': (visitor, target, positionalArgs, namedArgs, _) {
-        // SCD30: the empty-queue guard that used to sit here threw a
+        // No empty-queue guard here: a hand-written one would throw a
         // RuntimeD4rtException with prose of its own invention, so the
-        // idiomatic `try { q.removeFirst(); } on StateError { … }` did
-        // not catch and the script's recovery path never ran. The native
-        // call raises the SDK's own `StateError: Bad state: No element`
-        // unaided, so the guard needed removing rather than correcting.
+        // idiomatic `try { q.removeFirst(); } on StateError { … }` would not
+        // catch and the script's recovery path would never run. The native call
+        // raises the SDK's own `StateError: Bad state: No element` unaided.
         return (target as DoubleLinkedQueue).removeFirst();
       },
       'removeLast': (visitor, target, positionalArgs, namedArgs, _) {
-        // SCD30: the empty-queue guard that used to sit here threw a
+        // No empty-queue guard here: a hand-written one would throw a
         // RuntimeD4rtException with prose of its own invention, so the
-        // idiomatic `try { q.removeLast(); } on StateError { … }` did
-        // not catch and the script's recovery path never ran. The native
-        // call raises the SDK's own `StateError: Bad state: No element`
-        // unaided, so the guard needed removing rather than correcting.
+        // idiomatic `try { q.removeLast(); } on StateError { … }` would not
+        // catch and the script's recovery path would never run. The native call
+        // raises the SDK's own `StateError: Bad state: No element` unaided.
         return (target as DoubleLinkedQueue).removeLast();
       },
       'remove': (visitor, target, positionalArgs, namedArgs, _) {

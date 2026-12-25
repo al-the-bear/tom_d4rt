@@ -1,14 +1,14 @@
 // Entry point for the self-running particle-field profiling sample.
 //
 // Like the other samples, the in-tester harness
-// (`SourceFlutterD4rt.buildProgram`) calls a top-level
+// (`FlutterD4rt.buildProgram`) calls a top-level
 // `Widget build(BuildContext)` rather than `main()`.
 //
 // This sample is wired to start on its own — see `home.dart`. Launch it
 // hands-free via the host app's autorun:
 //   flutter run -d macos --profile \
 //       --dart-define=AUTORUN_SAMPLE=profiler_field
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'home.dart';
 

@@ -3,7 +3,7 @@
 // Curve2D is an abstract class representing 2D parametric curves
 // This comprehensive test exercises curve behavior through its concrete implementation
 import 'dart:math' as math;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print(

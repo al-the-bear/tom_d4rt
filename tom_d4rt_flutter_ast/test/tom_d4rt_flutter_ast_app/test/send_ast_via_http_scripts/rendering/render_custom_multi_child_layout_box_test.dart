@@ -24,7 +24,7 @@
 // a MaterialApp tree wrapped in a SingleChildScrollView for the corpus
 // runner.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // =============================================================================
 //  Tokens — palette, spacing, typography

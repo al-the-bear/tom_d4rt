@@ -1,6 +1,6 @@
 // ignore_for_file: avoid_print
 // Deep demo: DialogWindowControllerLinux — native dialog window management on Linux
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ─────────────────────────────────────────────────────────────
 // Color palette: Warm Plum / Soft Lavender

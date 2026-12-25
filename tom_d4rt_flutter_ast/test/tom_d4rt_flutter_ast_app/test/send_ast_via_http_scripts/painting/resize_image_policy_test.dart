@@ -1,6 +1,6 @@
 // ignore_for_file: avoid_print
 // D4rt deep-demo: ResizeImagePolicy — Marigold / Turmeric theme, prefix rp
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ── Helpers ──────────────────────────────────────────────────────
 Widget rpSectionHeader(String title, IconData icon) {

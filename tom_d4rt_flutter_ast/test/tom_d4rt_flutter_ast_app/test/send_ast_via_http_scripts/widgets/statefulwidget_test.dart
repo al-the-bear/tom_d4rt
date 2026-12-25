@@ -4,7 +4,7 @@
 // tab switching, color pickers, sliders, multi-input forms, undo/redo, list
 // editing, pagination, async-mock loading, error/retry state machines, multi
 // step wizards and a settings-panel mirror.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   // ===========================================================================

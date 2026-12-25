@@ -3,7 +3,7 @@
 // Deep Demo: Visual tour of SliverLogicalParentData and its single
 // `layoutOffset` field, with comparisons to SliverPhysicalParentData,
 // scroll axis variants, lifecycle, and footguns.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/rendering.dart';
 
 dynamic build(BuildContext context) {

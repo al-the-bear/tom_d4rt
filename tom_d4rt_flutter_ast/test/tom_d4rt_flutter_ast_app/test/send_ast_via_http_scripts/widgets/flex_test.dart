@@ -8,7 +8,7 @@
 // in this file. No main(), no runApp(), no print().
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ═══════════════════════════════════════════════════════════════════════════
 // Top-level state (consumed by stateless widgets via ValueListenableBuilder).

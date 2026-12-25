@@ -321,7 +321,7 @@ d4rtgen:
 ### Configuration Fields
 
 | Field | Type | Required | Description |
-|-------|------|----------|-------------|
+| --- | --- | --- | --- |
 | `generateProxies` | bool | No | Enable proxy generation (default: false) |
 | `proxiesOutputPath` | String | If generating | Output file path for generated proxy classes |
 | `proxyClasses` | List | If generating | Abstract classes to generate proxies for |
@@ -338,7 +338,7 @@ Each entry in `proxyClasses` can be:
 The Flutter material bridges (`tom_d4rt_flutterm`) generate proxies for 7 abstract classes:
 
 | Abstract Class | Proxy Class | Abstract Methods | Overridable Methods | Use Case |
-|----------------|-------------|------------------|---------------------|----------|
+| --- | --- | --- | --- | --- |
 | `CustomPainter` | `D4rtCustomPainter` | `paint`, `shouldRepaint` | `addListener`, `removeListener`, `shouldRebuildSemantics`, `hitTest`, `semanticsBuilder` | Custom 2D drawing on Canvas |
 | `CustomClipper<T>` | `D4rtCustomClipper<T>` | `getClip`, `shouldReclip` | `addListener`, `removeListener`, `getApproximateClipRect` | Custom clipping shapes |
 | `FlowDelegate` | `D4rtFlowDelegate` | `paintChildren`, `shouldRepaint` | `getConstraintsForChild`, `getSize`, `shouldRelayout` | Custom flow layouts |
@@ -461,19 +461,19 @@ Common candidates are **delegate patterns** (painter, clipper, layout delegate),
 
 1. Add the class name to `proxyClasses` in `buildkit.yaml`:
 
-```yaml
-proxyClasses:
-  - CustomPainter
-  - CustomClipper
-  - MyNewAbstractDelegate  # ← new
-```
+   ```yaml
+   proxyClasses:
+     - CustomPainter
+     - CustomClipper
+     - MyNewAbstractDelegate  # ← new
+   ```
 
 2. Regenerate bridges:
 
-```bash
-cd tom_d4rt_flutterm
-dart run tom_d4rt_generator:d4rtgen
-```
+   ```bash
+   cd tom_d4rt_flutterm
+   dart run tom_d4rt_generator:d4rtgen
+   ```
 
 3. The generator will:
    - Use the Dart analyzer to resolve all abstract and overridable methods
@@ -495,7 +495,7 @@ collection + the void-forwarding delegation path), both of which are pinned
 by the goldens in `test/proxy_generator_test.dart`.
 
 | Target | U-entry | Abstract member shape | Verdict |
-|--------|---------|-----------------------|---------|
+| --- | --- | --- | --- |
 | `NotchedShape` | U5 | `Path getOuterPath(Rect host, Rect? guest)` (single, non-void) | **Clean-templatable** — single abstract method, native return; the `Comparable` golden (`PROXY-A2-01..05`) pins exactly this shape. |
 | `FloatingActionButtonLocation` | U5 | `Offset getOffset(ScaffoldPrelayoutGeometry g)` (single, non-void) | **Clean-templatable** — same single-method non-void shape as `NotchedShape`. |
 | `RouteAware` | U9 | `void didPush()`, `void didPop()`, `void didPushNext()`, `void didPopNext()` (all void, no args) | **Clean-templatable** — pure void-forwarding; pinned by the `Sink<T>` void golden (`PROXY-A2-06..09`, the `void close()` no-arg shape). |
@@ -521,8 +521,7 @@ Add and regenerate **one cluster at a time**, integration-test the
 activating scripts, and run the serial base-test gate per cluster (the
 twins share an HTTP companion app — `flutter test` runs must be serial).
 The activation regen is gated behind the stale committed `.b.dart`
-baseline reconciliation; see the quest tail in
-`_ai/quests/d4rt/todo_impossible.md` (#8).
+baseline reconciliation.
 
 ## Relationship to Other Systems
 
@@ -531,7 +530,7 @@ baseline reconciliation; see the quest tail in
 Proxy classes and generic type relaxers (see [generics_wrapper_and_type_relaxation_strategy.md](generics_wrapper_and_type_relaxation_strategy.md)) are **different mechanisms** solving **different problems**, but they share structural similarities:
 
 | Aspect | Proxy Classes | Generic Type Relaxers |
-|--------|---------------|----------------------|
+| --- | --- | --- |
 | **Problem** | D4rt scripts subclassing abstract classes | Generic type parameter erasure to `dynamic` |
 | **Trigger** | `InterpretedInstance` passed where native abstract type expected | `ValueNotifier<dynamic>` passed where `ValueNotifier<MagnifierInfo>` expected |
 | **Solution** | Generate concrete subclass with callback delegation | Generate typed wrapper that delegates to untyped inner object |
@@ -614,7 +613,7 @@ All proxy classes and the `registerProxyFactories()` function are written to a s
 The proxy system's runtime APIs — `registerInterfaceProxy()`, `tryCreateInterfaceProxyWithVisitor()`, `_interfaceProxies` — live in **tom_d4rt_ast** (specifically in the `D4` class at `d4.dart`). Any changes to these APIs **must** be propagated to keep the three packages in sync:
 
 | Package | Role | Sync Requirement |
-|---------|------|-------------------|
+| --- | --- | --- |
 | **tom_d4rt_ast** | Runtime implementation — owns the actual proxy registry, factory lookup, and `extractBridgedArg` integration | Primary: changes originate here |
 | **tom_d4rt** | Public-facing API — re-exports tom_d4rt_ast types and provides the interpreter entry point | Must mirror all public API additions/changes from tom_d4rt_ast |
 | **tom_d4rt_exec** | Execution engine — provides forwarding calls to tom_d4rt_ast | Must add forwarding methods for any new/changed APIs so its consumers see the same interface |

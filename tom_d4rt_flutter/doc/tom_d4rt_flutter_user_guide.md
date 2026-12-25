@@ -34,10 +34,10 @@ monorepo and is consumed via path dependency by the demo/test application
 import 'package:flutter/widgets.dart';
 import 'package:tom_d4rt_flutter/tom_d4rt_flutter.dart';
 
-final runner = SourceFlutterD4rt();
+final runner = FlutterD4rt();
 
 const source = '''
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 Widget build(BuildContext context) {
   return const Center(child: Text('Hello from D4rt'));
@@ -48,7 +48,7 @@ Widget build(BuildContext context) {
 Widget render(BuildContext context) => runner.build<Widget>(source, context);
 ```
 
-`SourceFlutterD4rt()` constructs a fresh `tom_d4rt` interpreter, registers
+`FlutterD4rt()` constructs a fresh `tom_d4rt` interpreter, registers
 the entire bridge surface, and calls `finalizeBridges()` — so the returned
 runner is ready to evaluate scripts immediately. Construction is the
 expensive step; reuse a single runner across many `build` calls where you
@@ -56,18 +56,18 @@ can (see [§5 Performance & GC](#5-performance--gc)).
 
 ---
 
-## 2. The `SourceFlutterD4rt` runner
+## 2. The `FlutterD4rt` runner
 
-`SourceFlutterD4rt` is the single public entry point. It is the source-based
+`FlutterD4rt` is the single public entry point. It is the source-based
 parallel of `FlutterD4rt` in `tom_d4rt_flutter_ast`: same corpus, same
 rendered output, but it accepts raw Dart source strings rather than
 pre-compiled `AstBundle`s — so scripts load straight from disk with no
 offline compile step.
 
 | Constructor | Use |
-|-------------|-----|
-| `SourceFlutterD4rt()` | Fresh interpreter with all bridges registered (the common case). |
-| `SourceFlutterD4rt.withInterpreter(D4rt)` | Reuse an existing `D4rt` instance — for tests that pre-seed the runner or share an interpreter across calls. |
+| --- | --- |
+| `FlutterD4rt()` | Fresh interpreter with all bridges registered (the common case). |
+| `FlutterD4rt.withInterpreter(D4rt)` | Reuse an existing `D4rt` instance — for tests that pre-seed the runner or share an interpreter across calls. |
 
 `interpreter` exposes the underlying `D4rt` for advanced inspection (reading
 the environment directly in tests).
@@ -78,10 +78,10 @@ All four methods are generic in the return type `T` and route the raw
 interpreter result through `D4.unwrapAs<T>` so callers receive a **native
 `T`** (e.g. a real `Widget`) rather than an interpreter-internal
 `BridgedInstance`. A value that cannot be unwrapped to `T` surfaces as a
-`SourceFlutterD4rtException`.
+`FlutterD4rtException`.
 
 | Method | Calls | Notes |
-|--------|-------|-------|
+| --- | --- | --- |
 | `build<T>(source, [context])` | the function named `build` | Passes `context` as the first positional arg when provided. The shape every corpus script follows. |
 | `buildMultiFile<T>(mainFilePath, {buildContext})` | `build` of a multi-file program | Resolves relative imports off disk, then interprets. **Desktop only** — reads the filesystem. |
 | `buildProgram<T>(program, {buildContext})` | `build` of a resolved program | Platform-neutral core: the `SampleProgram.sources` map already holds every transitively-imported file, so the interpreter does **no** I/O (`allowFileSystemImports: false`). The asset path (iOS/iPadOS/Android) uses this. |
@@ -155,7 +155,7 @@ Two registration styles co-exist:
   `registerD4rtRuntimeExtensions`) populate the **process-global** static
   tables on the `D4` class (`D4._interfaceProxies`,
   `D4._genericTypeWrappers`, …). They are idempotent: constructing more than
-  one `SourceFlutterD4rt` in an isolate is safe as long as the tables don't
+  one `FlutterD4rt` in an isolate is safe as long as the tables don't
   drift.
 - **The deferred `registerExtensions(name, callback)` hook** queues a
   callback that fires exactly once, in registration order, when
@@ -184,7 +184,7 @@ in [`manual_bridge_interventions.md`](manual_bridge_interventions.md).
 
 ## 5. Performance & GC
 
-- **Construction is the cost.** `SourceFlutterD4rt()` registers the full
+- **Construction is the cost.** `FlutterD4rt()` registers the full
   Material bridge surface and finalizes it. Prefer one long-lived runner
   over per-frame construction; the global registration tables make repeated
   construction safe but not free.
@@ -300,12 +300,12 @@ interpreter-level language limits live in the canonical
 The headline cases a script author hits most often:
 
 | # | Limit | Script workaround |
-|---|-------|-------------------|
+| --- | --- | --- |
 | 1 | `SingleTickerProviderStateMixin` / ticker mixins | Use the supported animation patterns; the `_InterpretedTickerProviderState` proxy covers the common single-ticker case. |
 | 2 | Enum exhaustiveness in `switch` | Always add a `default:` / `_` wildcard arm. |
 | 3 | Sealed-class exhaustiveness | Same — add a default/wildcard arm. |
 | 4 | `SystemColor` on Linux/embedded | Wrap access in `try/catch` and fall back. |
-| 5 | Abstract-class inheritance (`widget`/`context`/`mounted`) | Handled by adapter proxies + property interceptors (RC-9) — no script change for the common case. |
+| 5 | Abstract-class inheritance (`widget`/`context`/`mounted`) | Handled by adapter proxies + property interceptors — no script change for the common case. |
 | 6 | Real Dart isolates (`Isolate.spawn`, `IsolateNameServer`) | **Won't fix** — single-isolate sandbox. Avoid cross-isolate APIs. |
 | 7 | `FragmentProgram.fromAsset` hangs on missing asset (Linux) | Race the call against a short `Future.delayed` timeout. |
 | 8 | `Actions`/`Intent` type-keyed dispatch for user Intents | Call `action.invoke(intent, context)` directly; SDK Intent types work as-is. |

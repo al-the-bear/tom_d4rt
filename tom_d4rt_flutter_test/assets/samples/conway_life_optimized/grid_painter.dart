@@ -9,7 +9,7 @@
 // (x, y)), so paint cost is proportional to population — not the full board
 // area as the earlier dense variant's 2 400-cell scan was.
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'board.dart';
 

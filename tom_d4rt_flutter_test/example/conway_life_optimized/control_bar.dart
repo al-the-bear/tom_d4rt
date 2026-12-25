@@ -12,7 +12,7 @@
 // All interactive widgets keep their stable `Key('…')` so a testWidgets
 // harness can drive them without relying on icons.
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'life_controller.dart';
 import 'patterns.dart';

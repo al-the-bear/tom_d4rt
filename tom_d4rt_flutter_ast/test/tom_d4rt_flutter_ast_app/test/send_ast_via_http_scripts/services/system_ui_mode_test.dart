@@ -17,7 +17,7 @@
 //   tom_d4rt_flutter_ast/lib/src/bridges/services_bridges.b.dart
 // where the BridgedEnumDefinition for SystemUiMode is registered for the
 // d4rt interpreter.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
 dynamic build(BuildContext context) {

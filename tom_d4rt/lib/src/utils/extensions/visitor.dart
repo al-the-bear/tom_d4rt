@@ -21,13 +21,13 @@ extension InterpreterVisitorExtension on InterpreterVisitor {
     if (nativeObject is BridgedInstance) {
       return (nativeObject, true);
     }
-    // vsbrunner2: a class, enum or extension type reference evaluates to the
+    // A class, enum or extension type reference evaluates to the
     // interpreter's own [RuntimeType] object, and a member access on it is a
     // static access. Even when a bridge for that Dart type is registered (a
     // package exporting a `BridgedClass` gets one generated), dispatch must
     // not wrap it as an instance: `Wire.fromMap(m)` would go down the
     // instance path. The environment still honours such a registration when
-    // asked directly (F-SCE179-2); only dispatch, which comes through here,
+    // asked directly; only dispatch, which comes through here,
     // refuses it.
     if (nativeObject is RuntimeType) {
       return (null, false);
@@ -45,7 +45,7 @@ extension InterpreterVisitorExtension on InterpreterVisitor {
     }
   }
 
-  /// SCD145 — the clause a member error should carry when its receiver is a
+  /// The clause a member error should carry when its receiver is a
   /// NATIVE object that **no bridge claims**.
   ///
   /// `Environment.toBridgedClass` throws
@@ -85,9 +85,9 @@ extension InterpreterVisitorExtension on InterpreterVisitor {
   /// instance method named `call`. Returns that method bound to [value], or
   /// null when [value] is not such an instance.
   ///
-  /// Both call paths ask this before deciding a value is not callable. Until
-  /// SCE176 neither did: a call through a variable fell through to returning
-  /// the instance itself, and a call through an expression threw.
+  /// Both call paths ask this before deciding a value is not callable;
+  /// otherwise a call through a variable would fall through to returning the
+  /// instance itself, and a call through an expression would throw.
   Callable? interpretedCallMethod(Object? value) {
     if (value is! InterpretedInstance) return null;
     return value.klass.findInstanceMethod('call')?.bind(value);

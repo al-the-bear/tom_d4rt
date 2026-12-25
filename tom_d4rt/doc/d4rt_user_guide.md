@@ -57,6 +57,7 @@ import 'package:tom_d4rt/tom_d4rt.dart';
 The core class is `D4rt`. There is **no `init()` method** — instead, the interpreter is initialized through the first call to `execute()`.
 
 **Key concept:** You must call `execute()` at least once to establish the execution context before using `eval()`. The `execute()` method:
+
 1. Initializes a fresh module loader and global environment
 2. Parses and declares all top-level definitions (classes, functions, variables)
 3. Calls a specified function (defaults to `main`)
@@ -123,6 +124,7 @@ d4rt.execute(
 Use `positionalArgs` and `namedArgs` to pass arguments to the called function:
 
 **Positional arguments:**
+
 ```dart
 d4rt.execute(
   source: '''
@@ -137,6 +139,7 @@ d4rt.execute(
 ```
 
 **Named arguments:**
+
 ```dart
 d4rt.execute(
   source: '''
@@ -150,6 +153,7 @@ d4rt.execute(
 ```
 
 **Mixed arguments:**
+
 ```dart
 d4rt.execute(
   source: '''
@@ -231,6 +235,7 @@ print(d4rt.eval('double(counter)'));  // 4
 ```
 
 **What eval() can do:**
+
 - Evaluate expressions: `d4rt.eval('2 + 2')` → `4`
 - Call functions: `d4rt.eval('myFunction()')`
 - Declare new functions: `d4rt.eval('int add(int a, int b) => a + b;')`
@@ -244,6 +249,7 @@ print(d4rt.eval('double(counter)'));  // 4
 Use the `executeFile` and `executeFileContinued` utility functions from `package:tom_d4rt/src/script_execution.dart` for file-based execution.
 
 **executeFile — Fresh execution:**
+
 ```dart
 import 'package:tom_d4rt/src/script_execution.dart';
 
@@ -261,6 +267,7 @@ if (result.success) {
 ```
 
 This function:
+
 1. Reads the script from the file
 2. Recursively resolves all relative imports
 3. Calls `execute()` (which resets the environment)
@@ -272,6 +279,7 @@ This function:
 Use `continuedExecute()` or `executeFileContinued()` to execute additional code in an existing context without resetting the environment.
 
 **continuedExecute() method:**
+
 ```dart
 // First execution establishes context
 d4rt.execute(source: '''
@@ -291,6 +299,7 @@ print(d4rt.eval('sharedState'));  // State is preserved
 ```
 
 **executeFileContinued() for files:**
+
 ```dart
 import 'package:tom_d4rt/src/script_execution.dart';
 
@@ -423,7 +432,7 @@ directly before the first `execute()` / `eval()`.) All three are idempotent on
 factory identity.
 
 | Method | Purpose |
-|--------|---------|
+| --- | --- |
 | `registerRelaxerFactory(baseTypeName, factory)` | A *relaxer* converts an interpreted/bridged value into a native instance of a parameterized (or plain) bridged type when an argument of that type is required. `baseTypeName` is the base type name without type arguments (e.g. `'ValueListenable'`, `'MyBox'`). |
 | `registerInterfaceProxy(bridgedTypeName, factory)` | A *proxy* wraps an `InterpretedInstance` that implements a bridged abstract interface so it can be passed where the native interface is required. |
 | `registerGenericConstructor(className, constructorName, factory)` | Builds a native instance of a generic bridged class from interpreted arguments and type arguments. Use `''` for the unnamed constructor. |
@@ -515,7 +524,7 @@ reporting and are not affected by the env var.
 D4rt includes reimplementations of core Dart libraries:
 
 | Library | Description | Permission Required |
-|---------|-------------|---------------------|
+| --- | --- | --- |
 | `dart:core` | Basic types, printing, exceptions | None |
 | `dart:math` | Math functions and constants | None |
 | `dart:async` | Future, Stream (partial support) | None |
@@ -526,6 +535,7 @@ D4rt includes reimplementations of core Dart libraries:
 | `dart:isolate` | Isolate operations | `IsolatePermission` |
 
 **Not available:**
+
 - `dart:mirrors` — Reflection not supported
 - `dart:ffi` — Foreign function interface not available  
 - `dart:ui` — Flutter UI library not available (use Flutter-specific bridges)
@@ -553,6 +563,23 @@ d4rt.execute(source: '''
 
 The library URI can be any valid package URI — it doesn't need to correspond to an actual file.
 
+### Deprecated Material and Cupertino URIs
+
+Flutter 3.50 moved the Material and Cupertino libraries into standalone
+packages. A script that still imports the old URI loads the library that
+replaced it:
+
+| Deprecated import | Loads |
+| --- | --- |
+| `package:flutter/material.dart` | `package:material_ui/material_ui.dart` |
+| `package:flutter/cupertino.dart` | `package:cupertino_ui/cupertino_ui.dart` |
+
+This holds when no bridge declares the old URI and a bridge declares the new
+one; a bridge registered under the old URI is used as it is. The first such
+import in a run reports one warning line naming both URIs through
+`D4rt.onWarning` (printed unless the host sets its own handler). Import the new URI
+in new scripts: the old ones are deprecated.
+
 ### Deferred imports
 
 `import 'z.dart' deferred as z;` works as in Dart:
@@ -573,6 +600,7 @@ bundle.
 ## Security and Permissions
 
 D4rt is a sandboxed environment. By default, scripts cannot:
+
 - Access the filesystem
 - Make network requests
 - Execute processes
@@ -661,11 +689,11 @@ final result = await d4rt.execute(source: '''
 The contract, in four parts:
 
 | | Behaviour |
-|---|---|
+| --- | --- |
 | **What reaches the hook** | Only *escapes* — errors the caller cannot already observe. Anything that propagates through `execute()`'s return value or thrown exception stays on that path and is **not** also reported here. |
 | **What the error looks like** | The value the script actually threw. The interpreter's internal `InternalInterpreterD4rtException` wrapper is removed first, and a bridged exception is unwrapped to its native object, so this path agrees with the synchronous one. |
 | **Containment** | Setting a hook *contains* the error: it is reported to the hook and **not** forwarded to the enclosing zone. That is what makes the hook usable as a sandbox boundary by a host running untrusted script. A hook that itself throws is not swallowed — its own error goes to the enclosing zone. |
-| **Opt-in** | With no hook set, nothing changes: escapes reach the enclosing zone exactly as before. |
+| **Opt-in** | With no hook set, nothing changes: escapes reach the enclosing zone unchanged. |
 
 **Set the hook before calling `execute()`**, and understand what setting it
 means: D4rt then owns the *error zone* for that execution. Owning the error zone
@@ -686,6 +714,7 @@ refuses to carry an error across an error-zone boundary.
 Dart does not allow top-level statements outside declarations. Scripts must:
 
 1. **Contain functions for executable logic:**
+
    ```dart
    void main() {
      print('Hello!');  // Statements go inside functions
@@ -693,6 +722,7 @@ Dart does not allow top-level statements outside declarations. Scripts must:
    ```
 
 2. **Use imports for bridged types:**
+
    ```dart
    import 'package:my_app/types.dart';
    
@@ -702,6 +732,7 @@ Dart does not allow top-level statements outside declarations. Scripts must:
    ```
 
 3. **Keep declarations at the top level:**
+
    ```dart
    // Valid top-level declarations
    int globalCounter = 0;

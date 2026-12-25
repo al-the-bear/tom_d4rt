@@ -21,7 +21,7 @@
 // All "animations" are static: AlwaysStoppedAnimation<double>(...) and
 // Duration.zero only — this file is rendered for AST capture, not run.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/scheduler.dart';
 
 dynamic build(BuildContext context) {

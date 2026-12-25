@@ -30,7 +30,7 @@
 //   12. Footer takeaways
 //
 // Authoring rules followed:
-//   - Single file, single import: package:flutter/material.dart
+//   - Single file, single import: package:material_ui/material_ui.dart
 //   - No print / await / Future / Timer / setState / StatefulWidget /
 //     AnimationController.
 //   - `child` / `children` always appear last.
@@ -40,8 +40,8 @@
 //   - Nested mini-Scaffolds sit inside MediaQuery + Material + ClipRect +
 //     SizedBox(width: 280, height: 360) so the harness layout never fights
 //     them.
-import 'package:flutter/material.dart';
-import 'package:flutter/cupertino.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 
 // ---------------------------------------------------------------------------
 // Palette - deep blue / cyan blueprint feel.

@@ -3,7 +3,7 @@
 // Demonstrates SliverAnimatedGrid — a sliver that animates items as they are
 // inserted into or removed from a grid. Used inside CustomScrollView for
 // animated grid content with entry/exit transitions.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('SliverAnimatedGrid Deep Demo executing');

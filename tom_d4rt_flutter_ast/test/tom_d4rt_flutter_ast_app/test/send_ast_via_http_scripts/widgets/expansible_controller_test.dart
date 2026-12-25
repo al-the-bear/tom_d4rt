@@ -4,7 +4,7 @@
 // the expand/collapse state of expansible widgets such as
 // ExpansionTile. Enables programmatic control over expansion,
 // listening to state changes, and coordinating multiple panels.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('ExpansibleController Deep Demo executing');

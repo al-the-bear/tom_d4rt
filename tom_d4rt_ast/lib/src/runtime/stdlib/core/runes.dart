@@ -14,14 +14,13 @@ class RunesCore {
       },
     },
     methods: {
-      // SCE185 deleted thirteen callback members from here — `any`, `every`,
-      // `expand`, `firstWhere`, `lastWhere`, `singleWhere`, `forEach`, `map`,
-      // `where`, `skipWhile`, `takeWhile`, `fold`, `reduce`. Each cast its
-      // callback with `as bool Function(int)` (or similar), and a script's
-      // callback is a `Callable`, never a Dart function, so every one of them
-      // threw a host `_TypeError` on every call: `'abc'.runes.where(...)` could
-      // not run. The inherited `Iterable` adapters take the `Callable` and are
-      // right. Nothing replaces them; do not add them back.
+      // No callback members here — `any`, `every`, `expand`, `firstWhere`,
+      // `lastWhere`, `singleWhere`, `forEach`, `map`, `where`, `skipWhile`,
+      // `takeWhile`, `fold`, `reduce` come from the inherited `Iterable`
+      // adapters, which take the script's `Callable`. A local adapter casting
+      // its callback with `as bool Function(int)` (or similar) would throw a
+      // host `_TypeError` on every call, because a script's callback is a
+      // `Callable`, never a Dart function. Do not add them here.
       'contains': (visitor, target, positionalArgs, namedArgs, _) {
         D4.checkArity(positionalArgs, 'Runes.contains', atMost: 1);
         return (target as Runes).contains(positionalArgs[0]);

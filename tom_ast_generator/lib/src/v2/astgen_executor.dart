@@ -321,7 +321,7 @@ Future<bool> _processProject(
       }
     }
 
-    // SCF33: the verdict does not depend on how much was printed. An
+    // The verdict does not depend on how much was printed. An
     // unresolvable output used to fail the run only under --verbose, so the
     // same configuration exited 0 without it — and in a dry run, which is
     // exactly where a user checks a new configuration.

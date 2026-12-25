@@ -1,6 +1,6 @@
 // D4rt Bridge - Generated file, do not edit
 // Dartscript registration for flutter_material_bridges
-// Generated: 2026-12-11T18:10:08.965165 by tom_d4rt_generator 1.78.0
+// Generated: 2026-12-25T06:18:30.557156 by tom_d4rt_generator 1.84.0
 
 /// D4rt Bridge Registration for flutter_material_bridges
 library;
@@ -119,7 +119,7 @@ class FlutterMaterialBridges {
     }
     flutter_material_bridges.FlutterMaterialBridge.registerBridges(
       d4rt,
-      'package:flutter/material.dart',
+      'package:material_ui/material_ui.dart',
     );
     // Register under sub-package barrels for direct imports
     for (final barrel in flutter_material_bridges.FlutterMaterialBridge.subPackageBarrels()) {
@@ -127,7 +127,7 @@ class FlutterMaterialBridges {
     }
     flutter_cupertino_bridges.FlutterCupertinoBridge.registerBridges(
       d4rt,
-      'package:flutter/cupertino.dart',
+      'package:cupertino_ui/cupertino_ui.dart',
     );
     // Register under sub-package barrels for direct imports
     for (final barrel in flutter_cupertino_bridges.FlutterCupertinoBridge.subPackageBarrels()) {
@@ -145,7 +145,7 @@ class FlutterMaterialBridges {
     // GEN-092: Register proxy factories for interface proxies
     proxy_factories.registerProxyFactories();
 
-    // RC-2: Register generic constructor factories
+    // Register generic constructor factories
     relaxer_factories.registerGenericConstructors();
     // GEN-079: Register relaxer wrapper factories
     relaxer_factories.registerRelaxers();

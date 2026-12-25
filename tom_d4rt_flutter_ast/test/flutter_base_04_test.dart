@@ -326,6 +326,8 @@ void main() {
       SendTestRunner.expectSuccess(result);
     });
 
+    // Alias test: the script imports the deprecated package:flutter/material.dart
+    // under a prefix on purpose (it binds the material_ui library).
     test('magnifier_test.dart', () async {
       final result = await SendTestRunner.send('cupertino/magnifier_test.dart');
       SendTestRunner.expectSuccess(result);

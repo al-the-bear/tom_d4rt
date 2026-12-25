@@ -2,7 +2,7 @@
 // D4rt deep demo: BackgroundIsolateBinaryMessenger — enables platform channel
 // communication from background Dart isolates, which normally cannot access
 // the root isolate's binary messenger.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   // ─── Slate / Graphite palette ───

@@ -28,7 +28,7 @@
 // DragEnd details inspector, velocity->ballistic bands, prose
 // teaching, reference cards and a closing footer.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ---------------------------------------------------------------
 // Colour palette. We keep these at the top so every section can

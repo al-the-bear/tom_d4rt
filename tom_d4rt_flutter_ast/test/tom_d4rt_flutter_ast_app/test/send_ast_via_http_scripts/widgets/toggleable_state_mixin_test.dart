@@ -4,7 +4,7 @@
 // animation and interaction logic behind Checkbox, Switch, and Radio.
 // Covers animation controllers, curves, toggle states, the custom
 // painter integration, and how Material widgets consume the mixin.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('ToggleableStateMixin Deep Demo executing');

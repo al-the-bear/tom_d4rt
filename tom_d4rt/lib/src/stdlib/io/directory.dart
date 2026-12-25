@@ -261,7 +261,7 @@ class DirectoryIo {
       'current': (visitor) => Directory.current,
     },
     staticSetters: {
-      // DFIN3: a WRITE on the target. Changing the working directory moves
+      // A WRITE on the target. Changing the working directory moves
       // every relative path a grant is checked against, process-wide and for
       // every later script, so it needs the same standing as writing there.
       'current': (visitor, value) {

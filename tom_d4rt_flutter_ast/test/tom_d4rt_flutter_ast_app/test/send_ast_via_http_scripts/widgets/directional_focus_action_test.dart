@@ -5,7 +5,7 @@
 // TraversalDirection. Covers the Action/Intent pattern, traversal
 // directions, focus grids, keyboard shortcuts, and integration
 // with FocusTraversalPolicy.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('DirectionalFocusAction Deep Demo executing');

@@ -3,7 +3,7 @@
 // Six scenarios that demonstrate Cupertino focus halos around real widgets:
 // buttons, text fields, segmented controls, switches, custom focusables, and
 // a configuration matrix showing the visual effect of color/width/radius.
-import 'package:flutter/cupertino.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:flutter/services.dart';
 
 dynamic build(BuildContext context) {

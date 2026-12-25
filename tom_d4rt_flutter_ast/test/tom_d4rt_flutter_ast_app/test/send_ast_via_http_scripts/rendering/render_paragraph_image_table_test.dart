@@ -1,7 +1,7 @@
 // ignore_for_file: avoid_print
 // D4rt test script: RenderParagraph, RenderImage, RenderTable
 // (rendering, addtests1).
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/rendering.dart';
 
 RenderBox _box(double w, double h) => RenderConstrainedBox(

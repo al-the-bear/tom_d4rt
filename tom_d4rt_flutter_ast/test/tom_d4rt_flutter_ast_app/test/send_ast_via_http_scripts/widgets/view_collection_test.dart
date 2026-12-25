@@ -3,7 +3,7 @@
 // Demonstrates ViewCollection, a widget that manages multiple FlutterViews.
 // ViewCollection is the root-level widget for multi-view Flutter apps,
 // hosting and coordinating the lifecycle of two or more independent views.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('ViewCollection Deep Demo executing');

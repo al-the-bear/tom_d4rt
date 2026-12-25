@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// A clickable region on the basilica plan. Coordinates are in a
 /// normalized 1000 x 700 design space — the painter and hit-tester

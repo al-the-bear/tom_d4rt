@@ -13,11 +13,11 @@
 /// `tom_d4rt_ast` 0.19.0 while exec's own lib needed 0.20.x. It surfaced as
 /// `The getter 'Logger' isn't defined for the type 'ModuleLoader'` followed by
 /// `Bad state: Generating AOT kernel dill failed!`, and cost a full triage
-/// cycle to rule out as a real defect (scd9_aicx). Lock files are gitignored,
+/// cycle to rule out as a real defect. Lock files are gitignored,
 /// so the drift never shows in `git status` and accumulates silently until an
 /// interpreter change happens to touch a member the old version lacks.
 ///
-/// This is the DGUC10 lock-vs-constraint pattern in its most confusing shape:
+/// This is the lock-vs-constraint pattern in its most confusing shape:
 /// the file named in the error is not the file that is wrong, and the pubspec
 /// that is wrong names no version at all.
 library;
@@ -143,11 +143,12 @@ List<ResolutionMismatch> compareFixtureResolution({
 /// A report naming each drifted package, why the fixture's lock governs, and
 /// the repair — `pub upgrade` in whichever side is behind.
 ///
-/// Never `pub get` (sce250). `get` is lock-preserving: a stale lock still
+/// Never `pub get`. `get` is lock-preserving: a stale lock still
 /// satisfies its constraints, so `get` leaves it exactly where it is, and a
-/// reader who ran it arrives back at the identical failure. That is SCC45's
-/// mechanism one directory down, and the message says so because "I ran the
-/// repair and it failed again" is the state a reader is in when they read it.
+/// reader who ran it arrives back at the identical failure. That is the same
+/// lock-preserving mechanism one directory down, and the message says so
+/// because "I ran the repair and it failed again" is the state a reader is in
+/// when they read it.
 String describeMismatches(List<ResolutionMismatch> mismatches) {
   if (mismatches.isEmpty) return '';
   final buffer = StringBuffer()

@@ -4,8 +4,8 @@
 // adapts widgets, fonts, gestures and physics for each one.
 
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter/cupertino.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 
 // =============================================================================
 // PLATFORM METADATA HELPERS (top-level, hand-written, no codegen)

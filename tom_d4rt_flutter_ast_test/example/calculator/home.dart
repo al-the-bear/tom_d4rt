@@ -21,7 +21,7 @@
 // exercises the d4rt microtask path.
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'button_pad.dart';
 import 'engine.dart';

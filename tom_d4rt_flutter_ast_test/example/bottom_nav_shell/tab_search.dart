@@ -4,7 +4,7 @@
 // `_TabSearchState` and `TextEditingController`) when inactive.
 //
 // ignore_for_file: avoid_print
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class TabSearch extends StatefulWidget {
   const TabSearch({super.key});

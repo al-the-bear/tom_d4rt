@@ -25,7 +25,7 @@
 /// dormant by default ([ProxyClassConfig.mixinVariants] defaults empty); wiring
 /// the regenerated output into the twins, registering the runtime factory
 /// selector, and removing the hand-written classes is a separate,
-/// serially-gated step (see `todo_impossible.md`).
+/// serially-gated step.
 library;
 
 import 'bridge_config.dart' show ProxyClassConfig;

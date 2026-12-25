@@ -2,7 +2,7 @@
 // D4rt test script: Deep visual demo of MissingPluginException from
 // package:flutter/services.dart. Constructs several instances and presents
 // them as data; never invokes platform channels at runtime.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
 dynamic build(BuildContext context) {

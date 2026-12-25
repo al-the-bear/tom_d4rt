@@ -1,7 +1,7 @@
 // ignore_for_file: avoid_print, deprecated_member_use, sort_child_properties_last
 // D4rt test script: hand-authored deep visual demo for Offstage, Visibility,
 // IgnorePointer, AbsorbPointer and the visibility/lifecycle widget family
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ---------------------------------------------------------------------------
 // Top-level builder helpers (no state, all const-friendly where possible).

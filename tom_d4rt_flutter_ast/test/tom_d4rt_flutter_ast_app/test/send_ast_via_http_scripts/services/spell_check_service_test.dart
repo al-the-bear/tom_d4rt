@@ -11,7 +11,7 @@
 // and platform-independent; the goal is to illustrate the *contract*, the
 // `SuggestionSpan` data model, and how the configuration plumbing connects
 // a service implementation to one or many editors at once.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
 // ─────────────────────────────────────────────────────────────────────────

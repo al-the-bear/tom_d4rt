@@ -5,7 +5,7 @@
 /// harness mounts the sample exactly once and never tears it down. The one
 /// thing the interactive session does that the harness never did is
 /// *navigate in and out of the sample repeatedly*, each time re-running
-/// `buildMultiFile` on the SHARED [SourceFlutterD4rt] instance (see
+/// `buildMultiFile` on the SHARED [FlutterD4rt] instance (see
 /// `lib/src/widgets/sample_app_page.dart`, which passes one `d4rt` into
 /// every `SampleAppPage`).
 ///
@@ -26,16 +26,16 @@ library;
 
 import 'dart:io';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:path/path.dart' as p;
 import 'package:tom_d4rt/d4rt.dart' show D4rtDiag;
 import 'package:tom_d4rt_flutter/tom_d4rt_flutter.dart';
 
-/// Shared interpreter — mirrors the real app, where one [SourceFlutterD4rt]
+/// Shared interpreter — mirrors the real app, where one [FlutterD4rt]
 /// is reused across every `SampleAppPage`. Sharing is the whole point: a
 /// fresh interpreter per cycle could not leak across navigations.
-late SourceFlutterD4rt _d4rt;
+late FlutterD4rt _d4rt;
 
 String _particleFieldMain() {
   final candidates = <String>[
@@ -52,7 +52,7 @@ String _particleFieldMain() {
 
 void main() {
   setUpAll(() {
-    _d4rt = SourceFlutterD4rt();
+    _d4rt = FlutterD4rt();
   });
 
   testWidgets(
@@ -314,7 +314,7 @@ void _registerSingleMountProbe() {
 /// [_NavHost] (new State) re-interprets — exactly what pushing a new
 /// `SampleAppPage` does in the real app.
 class _NavHost extends StatefulWidget {
-  final SourceFlutterD4rt d4rt;
+  final FlutterD4rt d4rt;
   final String mainPath;
   const _NavHost({required this.d4rt, required this.mainPath});
 

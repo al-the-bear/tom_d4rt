@@ -5,7 +5,7 @@
 // specific subtrees.
 // Deep Demo: Enabled vs disabled containers, nested hierarchies, mixed
 // selectable/non-selectable regions, and live toggle interactions.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('SelectionContainer Deep Demo executing');

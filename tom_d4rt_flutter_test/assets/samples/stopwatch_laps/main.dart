@@ -4,7 +4,7 @@
 // buttons, plus a Lap button that appends to a scrolling history list.
 // The current elapsed time pulses gently via an `AnimationController`
 // while the stopwatch is running.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'app.dart';
 

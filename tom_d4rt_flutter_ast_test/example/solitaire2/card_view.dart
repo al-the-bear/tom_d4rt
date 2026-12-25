@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'engine.dart';
 
@@ -56,7 +56,7 @@ class CardView extends StatelessWidget {
         border: Border.all(
           color: highlight
               ? Colors.amber
-              : Colors.black.withOpacity(0.25),
+              : Colors.black.withValues(alpha: 0.25),
           width: highlight ? 2.0 : 1.0,
         ),
         boxShadow: const [
@@ -78,7 +78,7 @@ class CardView extends StatelessWidget {
             child: Text(
               card.suitStr,
               style: TextStyle(
-                color: color.withOpacity(0.85),
+                color: color.withValues(alpha: 0.85),
                 fontSize: width * 0.6,
                 height: 1.0,
               ),
@@ -116,7 +116,7 @@ class _Back extends StatelessWidget {
           end: Alignment.bottomRight,
         ),
         borderRadius: BorderRadius.circular(radius),
-        border: Border.all(color: Colors.white.withOpacity(0.6), width: 1.5),
+        border: Border.all(color: Colors.white.withValues(alpha: 0.6), width: 1.5),
         boxShadow: const [
           BoxShadow(
             color: Color(0x33000000),
@@ -131,7 +131,7 @@ class _Back extends StatelessWidget {
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(radius * 0.7),
             border: Border.all(
-              color: Colors.white.withOpacity(0.55),
+              color: Colors.white.withValues(alpha: 0.55),
               width: 1.2,
             ),
           ),
@@ -139,7 +139,7 @@ class _Back extends StatelessWidget {
             child: Text(
               '\u2660\u2665\u2666\u2663',
               style: TextStyle(
-                color: Colors.white.withOpacity(0.55),
+                color: Colors.white.withValues(alpha: 0.55),
                 fontSize: width * 0.18,
                 letterSpacing: 1.5,
               ),
@@ -171,12 +171,12 @@ class EmptySlot extends StatelessWidget {
       width: width,
       height: h,
       decoration: BoxDecoration(
-        color: Colors.black.withOpacity(0.18),
+        color: Colors.black.withValues(alpha: 0.18),
         borderRadius: BorderRadius.circular(width * 0.10),
         border: Border.all(
           color: highlight
               ? Colors.amber
-              : Colors.white.withOpacity(0.30),
+              : Colors.white.withValues(alpha: 0.30),
           width: highlight ? 2.0 : 1.2,
         ),
       ),
@@ -184,14 +184,14 @@ class EmptySlot extends StatelessWidget {
         child: icon != null
             ? Icon(
                 icon,
-                color: Colors.white.withOpacity(0.55),
+                color: Colors.white.withValues(alpha: 0.55),
                 size: width * 0.42,
               )
             : (label != null
                 ? Text(
                     label!,
                     style: TextStyle(
-                      color: Colors.white.withOpacity(0.55),
+                      color: Colors.white.withValues(alpha: 0.55),
                       fontSize: width * 0.36,
                       fontWeight: FontWeight.bold,
                     ),

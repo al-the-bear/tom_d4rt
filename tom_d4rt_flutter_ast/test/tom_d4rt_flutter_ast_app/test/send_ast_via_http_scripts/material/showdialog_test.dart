@@ -10,7 +10,7 @@
 // SimpleDialog, and Dialog using ordinary widgets so we can study the
 // visual surface of the dialog ecosystem under d4rt without actually
 // pushing modal routes.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('showDialog deep visual demo executing');

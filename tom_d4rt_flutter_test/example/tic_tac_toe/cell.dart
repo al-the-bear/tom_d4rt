@@ -1,7 +1,7 @@
 // Tappable cell that renders the current mark (X / O) with a
 // fade + scale entrance via `AnimatedSwitcher`. Empty cells render as
 // SizedBox.shrink and accept taps; filled cells suppress taps.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class TicTacToeCell extends StatelessWidget {
   /// 0..8 — used to derive a stable [ValueKey] on the native `InkWell`

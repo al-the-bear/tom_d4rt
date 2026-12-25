@@ -2,7 +2,7 @@
 // Deep demo: TextSelectionHandleType
 // Demonstrates the TextSelectionHandleType enum — the three shapes
 // of draggable text selection handles: left, right, and collapsed.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ─── palette: Brown / Warm Tan ────────────────────────────────────
 const Color _shBrown = Color(0xFF4E342E);

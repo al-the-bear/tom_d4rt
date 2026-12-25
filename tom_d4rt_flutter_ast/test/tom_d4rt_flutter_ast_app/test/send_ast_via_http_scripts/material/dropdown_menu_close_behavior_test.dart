@@ -18,7 +18,7 @@
 //
 // This file is a hand-written deep demo, not a generated test. It renders
 // seven sections, each highlighting a different facet of the enum.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('=== DropdownMenuCloseBehavior Deep Demo ===');

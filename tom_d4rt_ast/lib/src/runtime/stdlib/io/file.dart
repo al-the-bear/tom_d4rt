@@ -80,7 +80,7 @@ class RandomAccessFileIo {
             'RandomAccessFile.readInto requires a List<int> buffer.',
           );
         }
-        // SCD70: `.cast<int>()`, NOT `D4.coerceList` — and the difference from
+        // `.cast<int>()`, NOT `D4.coerceList` — and the difference from
         // `writeFrom` below is the whole point. `readInto` is an OUT parameter:
         // the native call writes the bytes it read into the caller's list, so
         // the script has to be holding the same object. `coerceList` converts
@@ -109,7 +109,7 @@ class RandomAccessFileIo {
             'RandomAccessFile.readIntoSync requires a List<int> buffer.',
           );
         }
-        // SCD70: `.cast<int>()`, NOT `D4.coerceList` — and the difference from
+        // `.cast<int>()`, NOT `D4.coerceList` — and the difference from
         // `writeFrom` below is the whole point. `readInto` is an OUT parameter:
         // the native call writes the bytes it read into the caller's list, so
         // the script has to be holding the same object. `coerceList` converts
@@ -152,7 +152,7 @@ class RandomAccessFileIo {
             'RandomAccessFile.writeFrom requires a List<int> buffer.',
           );
         }
-        // SCD70: `coerceList` here, `.cast` in `readInto` above. This is an IN
+        // `coerceList` here, `.cast` in `readInto` above. This is an IN
         // parameter — the native only reads the bytes — so the eager
         // conversion is right, and buys bridged-element unwrapping and an
         // `ArgumentD4rtException` that names the parameter.
@@ -261,7 +261,7 @@ class RandomAccessFileIo {
         (target as RandomAccessFile).flushSync();
         return null;
       },
-      // SCE110: `mode`, `start` and `end` are optional POSITIONAL parameters
+      // `mode`, `start` and `end` are optional POSITIONAL parameters
       // of `RandomAccessFile.lock([FileLock mode, int start, int end])`. Read
       // as named they were unreachable, so every call locked the whole file
       // exclusively whatever it asked for.
@@ -274,7 +274,7 @@ class RandomAccessFileIo {
         final end = positionalArgs.length > 2 ? positionalArgs[2] as int : -1;
         return (target as RandomAccessFile).lock(mode, start, end);
       },
-      // SCE110: positional, as on `lock` above.
+      // Positional, as on `lock` above.
       'lockSync': (visitor, target, positionalArgs, namedArgs, _) {
         D4.checkArity(positionalArgs, 'RandomAccessFile.lockSync', atMost: 3);
         final mode = positionalArgs.isNotEmpty
@@ -285,14 +285,14 @@ class RandomAccessFileIo {
         (target as RandomAccessFile).lockSync(mode, start, end);
         return null;
       },
-      // SCE110: positional, as on `lock` above.
+      // Positional, as on `lock` above.
       'unlock': (visitor, target, positionalArgs, namedArgs, _) {
         D4.checkArity(positionalArgs, 'RandomAccessFile.unlock', atMost: 2);
         final start = positionalArgs.isNotEmpty ? positionalArgs[0] as int : 0;
         final end = positionalArgs.length > 1 ? positionalArgs[1] as int : -1;
         return (target as RandomAccessFile).unlock(start, end);
       },
-      // SCE110: positional, as on `lock` above.
+      // Positional, as on `lock` above.
       'unlockSync': (visitor, target, positionalArgs, namedArgs, _) {
         D4.checkArity(positionalArgs, 'RandomAccessFile.unlockSync', atMost: 2);
         final start = positionalArgs.isNotEmpty ? positionalArgs[0] as int : 0;
@@ -309,16 +309,15 @@ class RandomAccessFileIo {
 
 /// The operating-system error carried by every `dart:io` exception.
 ///
-/// Four bridges already expose an `osError` getter and two constructors
-/// already accept an `OSError` argument, but the class itself was never
-/// registered — so the getter returned successfully and the result was then
-/// inert: `e.osError.errorCode` failed with "Undefined property or method
-/// 'errorCode' on OSError". Found by the SCC24 sweep.
+/// Four bridges expose an `osError` getter and two constructors accept an
+/// `OSError` argument; without this bridge the getter would return successfully
+/// and the result would be inert: `e.osError.errorCode` would fail with
+/// "Undefined property or method 'errorCode' on OSError".
 ///
 /// This is the same defect shape as a missing `nativeNames` entry with a
-/// different cause: not an unclaimed private implementation type, but a
-/// public type with no bridge at all. Worth distinguishing when reading the
-/// sweep's output — the fix is a registration, not a name.
+/// different cause: not an unclaimed private implementation type, but a public
+/// type with no bridge at all. Worth distinguishing when reading the
+/// native-name sweep's output — the fix is a registration, not a name.
 class OSErrorIo {
   static BridgedClass get definition => BridgedClass(
     nativeType: OSError,

@@ -4,7 +4,7 @@
 // covering DiagnosticLevel filtering, wrap-width, descendant truncation, and
 // the rendered output of representative widget diagnostic trees.
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('TextTreeRenderer Deep Demo executing');

@@ -181,8 +181,7 @@ class ProcessIo {
     return visitor.moduleContext.checkPermission;
   }
 
-  /// Asserts the script may start the process [positionalArgs] describes
-  /// (DFIN3).
+  /// Asserts the script may start the process [positionalArgs] describes.
   ///
   /// THE RULE: a ProcessRunPermission covering the command and its arguments,
   /// OR a FilesystemPermission with `execute` on the executable. Either one is

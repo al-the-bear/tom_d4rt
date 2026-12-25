@@ -76,10 +76,11 @@ pair() {
   check "$@"
 }
 
-# The user-bridge de-dup. `--check` is the same code path the test asserts, and
-# is run directly so this script stays useful even when `dart test` cannot
-# start (no pub get, a broken lock).
-pair "user-bridge sync (tool --check)" \
+# The derived files of tom_d4rt_flutter: the shared user bridges and the runtime
+# registrations, written from this twin's copies. `--check` is the same code path
+# the test asserts, and is run directly so this script stays useful even when
+# `dart test` cannot start (no pub get, a broken lock).
+pair "user-bridge and registration sync (tool --check)" \
   dart run tool/sync_shared_user_bridges.dart --check
 
 # The test that pins the PROPERTY rather than the tool's exit code — SCC37
@@ -88,7 +89,7 @@ pair "user-bridge sync (tool --check)" \
 # `flutter test`, not `dart test`: this is a Flutter package, and `package:test`
 # reaches it only through `flutter_test`. It is still transport-free — the file
 # does pure file I/O and needs no companion app.
-pair "user-bridge sync (test)" \
+pair "user-bridge and registration sync (test)" \
   flutter test test/sync_shared_user_bridges_test.dart
 
 # SCD110: `doc/` holds no runner output — tracked tree, this machine's disk, the
@@ -160,6 +161,10 @@ run "name-keyed dispatch reads nullable and nested type arguments" \
 # with a file above 100 MB). File sizes only.
 run "no bridge file above the GitHub size budget" \
   flutter test test/relaxsize1_bridge_file_size_test.dart
+# bridges_fresh: the committed bridges are what the generator writes from
+# buildkit.yaml (regenerates into a scratch tree; a minute or two).
+run "the committed bridges match the generator" \
+  flutter test test/bridges_fresh_test.dart
 run "import-optimization timings hold" \
   flutter test test/import_optimization_perf_test.dart
 pair "companion app resolution is checked" \
@@ -238,12 +243,6 @@ pair "proxy registries agree across the twins" \
 # commands only; no companion app.
 pair "the watchdog removes its command's temp folder" \
   flutter test test/ghissues44_idle_timeout_temp_test.dart
-
-# SCE165: the twins' ~200 KB hand-duplicated d4rt_runtime_registrations.dart
-# agrees line for line below its import prologue. The largest duplication in the
-# repo and, until now, the only one with no mechanism at all. Pure file I/O.
-pair "runtime registrations mirror below the prologue" \
-  flutter test test/sce165_runtime_registrations_mirror_test.dart
 
 # SCE167: all 41 corpus drivers in BOTH twins ask one helper what a pass is, and
 # the gating flip is keyed to the floor that makes it free. Pure file I/O.

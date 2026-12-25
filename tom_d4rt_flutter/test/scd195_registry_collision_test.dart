@@ -165,7 +165,7 @@ Map<String, List<String>> _candidateTypes(Environment env) {
 /// registration is pooled per process, so a second instance registers nothing
 /// and reports an empty registry.
 Environment _liveRegistry() {
-  final d4rt = SourceFlutterD4rt();
+  final d4rt = FlutterD4rt();
   d4rt.execute<int>(_probeScript, name: 'main');
   return d4rt.interpreter.visitor!.globalEnvironment;
 }

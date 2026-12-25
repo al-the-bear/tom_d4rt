@@ -2,7 +2,7 @@
 // D4rt test script: Deep Demo for SizeTween from animation
 // SizeTween interpolates between two Size values
 // Perfect for size animations, grow/shrink effects
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print(

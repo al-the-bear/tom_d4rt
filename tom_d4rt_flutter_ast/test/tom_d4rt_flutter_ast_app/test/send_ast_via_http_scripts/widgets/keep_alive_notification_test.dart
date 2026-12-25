@@ -3,7 +3,7 @@
 // child widget to tell its parent sliver "please keep me alive even when
 // I'm off-screen." It carries a KeepAliveHandle reference and bubbles up
 // the widget tree until caught by a SliverMultiBoxAdaptorElement.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   // ─── Forest / Moss palette ───

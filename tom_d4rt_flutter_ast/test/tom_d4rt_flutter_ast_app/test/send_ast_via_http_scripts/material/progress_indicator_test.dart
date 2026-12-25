@@ -38,7 +38,7 @@
 // For non-time-dependent demonstrations we use `AnimatedBuilder` listening to
 // a `ValueNotifier` so the progress value passed into the indicator updates
 // every frame.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // =============================================================================
 // MODULE-LEVEL ANIMATION DRIVERS

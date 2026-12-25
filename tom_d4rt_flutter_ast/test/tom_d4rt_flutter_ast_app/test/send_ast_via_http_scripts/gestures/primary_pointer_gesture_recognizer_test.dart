@@ -20,7 +20,7 @@
 // real-world subclass examples. The harness invokes build() once and
 // renders the resulting widget tree.
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // Type literals from package:flutter/gestures.dart, referenced here to
 // document the API surface this demo describes. Touching these types at

@@ -2,7 +2,7 @@
 // D4rt test script: Deep Demo for PointerDeviceKind from dart:ui
 // PointerDeviceKind identifies the type of input device generating pointer events
 import 'dart:ui';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ═══════════════════════════════════════════════════════════════════════════
 // GLOBAL HELPER FUNCTIONS (declared before build)

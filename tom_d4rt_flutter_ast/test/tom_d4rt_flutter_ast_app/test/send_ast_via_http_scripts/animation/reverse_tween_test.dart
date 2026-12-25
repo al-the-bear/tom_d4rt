@@ -2,7 +2,7 @@
 // D4rt test script: Deep Demo for ReverseTween from animation
 // ReverseTween creates a reversed version of any tween
 // Swaps begin and end without modifying the original
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 Tween<T> _safeReverseTween<T>(Tween<T> tween, String label) {
   try {

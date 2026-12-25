@@ -2,7 +2,7 @@
 // Deep demo: DirectionalTextEditingIntent — abstract base intent for text
 // editing operations that have a direction (forward or backward), used by
 // Flutter's text editing action system for delete, backspace, and similar ops.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ────────────────────────────────────────────────────────────
 // Theme: Warm Amber (#E65100) on Pale Gold (#FFF3E0)

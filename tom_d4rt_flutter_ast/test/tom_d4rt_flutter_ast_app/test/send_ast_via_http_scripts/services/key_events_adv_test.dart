@@ -1,7 +1,7 @@
 // ignore_for_file: avoid_print
 // D4rt deep demo: TextInputConnection — the connection bridge between
 // Flutter widgets and the platform's text input system (IME / keyboard).
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   // ─── Teal / Mint palette ───

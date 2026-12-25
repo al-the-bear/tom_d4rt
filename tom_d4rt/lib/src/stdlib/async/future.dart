@@ -68,14 +68,9 @@ class FutureAsync {
       },
     },
     staticMethods: {
-      // Dart 3.13 (DART313B1): `Future.pause([duration])` completes with no
-      // value after [duration] and cannot fail, which is `Future.delayed` with
-      // no computation. Delegating to that keeps it available on older host
-      // SDKs too.
       'pause': (visitor, positionalArgs, namedArgs, _) {
         D4.checkArity(positionalArgs, 'Future.pause', atMost: 1);
-        final duration = positionalArgs.get<Duration?>(0) ?? Duration.zero;
-        return Future<void>.delayed(duration);
+        return Future.pause(positionalArgs.get<Duration?>(0) ?? Duration.zero);
       },
       'delayed': (visitor, positionalArgs, namedArgs, _) {
         D4.checkArity(positionalArgs, 'Future.delayed', atMost: 2);
@@ -326,12 +321,12 @@ class FutureStdlib {
     environment.define('scheduleMicrotask', _scheduleMicrotask);
   }
 
-  /// `dart:async`'s `scheduleMicrotask` (SCF35).
+  /// `dart:async`'s `scheduleMicrotask`.
   ///
-  /// The callback runs under the same discipline as a Timer body (SCD73): it
+  /// The callback runs under the same discipline as a Timer body: it
   /// is the one kind of interpreted callback whose outcome nobody can await,
   /// so an error it throws leaves unwrapped and the zone the script runs in —
-  /// an embedder's `onUncaughtError` — receives what the script threw (SCC23).
+  /// an embedder's `onUncaughtError` — receives what the script threw.
   static final NativeFunction _scheduleMicrotask = NativeFunction(
     (visitor, arguments, namedArguments, typeArguments) {
       if (arguments.length != 1 || arguments[0] is! Callable) {

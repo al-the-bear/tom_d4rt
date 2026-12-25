@@ -1,7 +1,7 @@
 // ignore_for_file: avoid_print, deprecated_member_use, sort_child_properties_last
 // D4rt test script: Tests TextPainter from rendering
 // Deep Demo: Visual demonstration of TextPainter layout, painting and metrics
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('TextPainter Deep Demo executing');

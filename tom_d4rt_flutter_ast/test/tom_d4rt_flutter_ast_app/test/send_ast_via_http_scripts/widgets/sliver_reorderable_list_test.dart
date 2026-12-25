@@ -4,7 +4,7 @@
 // items by long-pressing and dragging them to a new position. Typically used
 // inside a CustomScrollView alongside other slivers. The reorder callback
 // receives oldIndex and newIndex so you can update the backing data.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('SliverReorderableList Deep Demo executing');

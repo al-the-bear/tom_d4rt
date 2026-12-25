@@ -3,7 +3,7 @@
 // Visual comparison of MainAxisSize.min (shrink-wrap) vs MainAxisSize.max
 // (expand to parent) in Row and Column, practical button bars, centering
 // tricks, and constraint-aware layout patterns.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ---------------------------------------------------------------------------
 // Color theme constants

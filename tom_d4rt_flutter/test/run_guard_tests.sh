@@ -25,9 +25,10 @@
 # EXPECTED to fail — it reproduces known-open defects, and a red result there
 # is its correct output, not a regression.
 #
-# The user-bridge de-dup check is absent on purpose too: `tom_d4rt_flutter`'s
-# copies are DERIVED, so `tool/sync_shared_user_bridges.dart` lives in the AST
-# twin and the check runs from its guard runner.
+# The sync check of the files DERIVED from the AST twin (the shared user bridges
+# and `lib/src/d4rt_runtime_registrations.dart`) is not listed here: the tool,
+# `tool/sync_shared_user_bridges.dart`, lives in the AST twin, and its `--check`
+# runs below through that runner's `--pair` mode.
 
 set -uo pipefail
 cd "$(dirname "$0")/.."
@@ -47,7 +48,7 @@ run() {
 }
 
 # SCD133: every bridged enum in the live registry resolves to itself. A
-# registry-wide property test over the real `SourceFlutterD4rt` environment —
+# registry-wide property test over the real `FlutterD4rt` environment —
 # it needs no companion app because it asks what the registry RESOLVES TO, not
 # what a script renders. Two seconds for 151 enums / 589 values; SCC46, the
 # defect it pins, cost four corpus files of a sixteen-minute suite to find.
@@ -94,6 +95,10 @@ run "name-keyed dispatch reads nullable and nested type arguments" \
 # with a file above 100 MB). File sizes only.
 run "no bridge file above the GitHub size budget" \
   flutter test test/relaxsize1_bridge_file_size_test.dart
+# bridges_fresh: the committed bridges are what the generator writes from
+# buildkit.yaml (regenerates into a scratch tree; a minute or two).
+run "the committed bridges match the generator" \
+  flutter test test/bridges_fresh_test.dart
 
 # SCD142: the harness-level tests live behind ./test/run_harness_tests.sh (they
 # drive the companion app, so they are serial and belong nowhere near this
@@ -114,8 +119,8 @@ run "no bridge file above the GitHub size budget" \
 # twin's send_test_runner.dart too, and lives once as
 # tom_d4rt_flutter_ast/test/sce14_launch_retry_test.dart. The code it checks is
 # duplicated here by hand, like the rest of the harness.
-# The PAIR guards: sixteen checks whose subject includes this package — its
-# user-bridge copies, its drivers and runners, its duplicated registrations and
+# The PAIR guards: the checks whose subject includes this package — its
+# user-bridge copies, its drivers and runners, its derived registrations and
 # test infrastructure — but which live once, in the AST twin, because a second
 # copy would report identically on every run. Calling that runner's `--pair`
 # mode means this script covers them too, and reads its list from the one place

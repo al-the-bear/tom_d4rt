@@ -32,7 +32,7 @@
 //
 // Theme: blueprint blue + ivory rules + red annotation ink + brass grid.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ───────────────────────────────────────────────────────────────────────────
 // Shared palette (blueprint blue / ivory / brass / annotation red)

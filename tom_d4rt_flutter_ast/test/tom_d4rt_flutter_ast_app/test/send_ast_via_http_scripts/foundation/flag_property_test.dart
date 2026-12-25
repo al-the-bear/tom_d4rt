@@ -5,7 +5,7 @@
 // than the bare value true/false. This file is a hand-authored, deep visual
 // demonstration of every constructor parameter and rendering path.
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   // ============================================================

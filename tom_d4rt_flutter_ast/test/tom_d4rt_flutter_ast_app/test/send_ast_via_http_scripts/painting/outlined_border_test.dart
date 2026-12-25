@@ -2,7 +2,7 @@
 // D4rt test script: Tests OutlinedBorder abstract class from painting library
 // Deep Demo: Visual demonstration of OutlinedBorder subclasses, BorderSide
 // configuration, copyWith, Material integration, and real-world patterns
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('OutlinedBorder Deep Demo executing');

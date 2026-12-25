@@ -47,7 +47,7 @@ class PackageInfo {
   /// contributing module's `deprecatedAllowlist`.
   final Set<String> deprecatedAllowlist;
 
-  /// ghissues88: whether the package's adapters refuse unknown named
+  /// Whether the package's adapters refuse unknown named
   /// arguments. True when `strictNamedArgs` applies to any contributing
   /// module (`BridgeConfig.strictNamedArgsFor`).
   bool strictNamedArgs;
@@ -128,7 +128,7 @@ class PerPackageBridgeOrchestrator {
 
   /// Every barrel each source file was reached through, across all modules.
   ///
-  /// SCE231: the orchestrator's dedup is keyed by SOURCE FILE, so a class
+  /// The orchestrator's dedup is keyed by SOURCE FILE, so a class
   /// re-exported through several barrels is one entry and never meets a name
   /// comparison. Recorded so that dedup is observable rather than inferred.
   final Map<String, Set<String>> _barrelsBySourceFile = {};
@@ -420,7 +420,7 @@ class PerPackageBridgeOrchestrator {
           _packageInfoMap[pkgName]!.generateDeprecatedElements = true;
         }
 
-        // ghissues88: strict when any contributing module is strict.
+        // Strict when any contributing module is strict.
         if (config.strictNamedArgsFor(module)) {
           _packageInfoMap[pkgName]!.strictNamedArgs = true;
         }
@@ -539,7 +539,7 @@ class PerPackageBridgeOrchestrator {
     onWarning?.call(
       'Built global class lookup with ${_globalClassLookup.length} classes',
     );
-    // SCE231: say what the dedup did, both halves. A build-time refusal of
+    // Say what the dedup did, both halves. A build-time refusal of
     // colliding names was deferred until something is red; these two numbers
     // are the evidence that decision wanted.
     onWarning?.call(
@@ -610,7 +610,7 @@ class PerPackageBridgeOrchestrator {
       // B.14: cooperative-yield switch for void bridged callbacks (global,
       // off by default — only the tom_d4rt_flutter* configs turn it on).
       generator.yieldVoidCallbacks = config.yieldVoidCallbacks;
-      // ghissues88: strict named arguments (off by default).
+      // Strict named arguments (off by default).
       generator.strictNamedArgs = pkgInfo.strictNamedArgs;
       // 02_flutterm4: leave out what was deprecated before the cutoff.
       generator.omitDeprecatedBefore = config.omitDeprecatedBeforeVersion;
@@ -639,7 +639,7 @@ class PerPackageBridgeOrchestrator {
       // Accumulate skipped deprecated count
       skippedDeprecatedCount += generator.skippedDeprecatedCount;
 
-      // Accumulate relaxer inputs (GEN-079 / RC-2) so the build_runner path
+      // Accumulate relaxer inputs (GEN-079) so the build_runner path
       // can emit the same `relaxers.b.dart` the standalone/CLI path produces.
       _genericExtractionSites.addAll(generator.genericExtractionSites);
       _gen075Classes.addAll(generator.gen075Classes);

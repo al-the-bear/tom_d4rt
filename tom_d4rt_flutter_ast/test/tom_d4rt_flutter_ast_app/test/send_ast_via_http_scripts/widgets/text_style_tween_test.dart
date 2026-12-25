@@ -5,7 +5,7 @@
 // Shows how font size, color, weight, spacing, and decoration
 // transition across animation values, with visual samples at
 // multiple interpolation points.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('TextStyleTween Deep Demo executing');

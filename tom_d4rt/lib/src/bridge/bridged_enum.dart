@@ -38,7 +38,7 @@ class BridgedEnum implements RuntimeType {
   @override
   bool isSubtypeOf(RuntimeType other, {Object? value}) {
     if (other.name == 'Object' || other == this) return true;
-    // ghissues21: two BridgedEnum objects over the same native enum are one
+    // Two BridgedEnum objects over the same native enum are one
     // type (an alias, or a second registration of the enum).
     if (other is BridgedEnum && _sameNativeEnum(other)) return true;
     // Allow runtime hierarchy checks for interfaces/superclasses the native
@@ -76,10 +76,10 @@ class BridgedEnum implements RuntimeType {
     // Check enum constants first
     final enumValue = values[valueName];
     if (enumValue != null) return enumValue;
-    // RC-8: Check static getters (e.g. WidgetState.any)
+    // Check static getters (e.g. WidgetState.any)
     final staticGetter = staticGetters[valueName];
     if (staticGetter != null) return staticGetter();
-    // RC-8: Fallback to runtime-registered static getters (via D4.registerEnumStaticGetter)
+    // Fallback to runtime-registered static getters (via D4.registerEnumStaticGetter)
     final runtimeGetter = D4.findEnumStaticGetter(name, valueName);
     if (runtimeGetter != null) return runtimeGetter();
     return null;
@@ -133,7 +133,7 @@ class BridgedEnumValue implements RuntimeValue {
         return index;
       case 'name':
         return name;
-      // RC-4: Object-level properties that all objects support
+      // Object-level properties that all objects support
       case 'hashCode':
         return nativeValue.hashCode;
       case 'runtimeType':

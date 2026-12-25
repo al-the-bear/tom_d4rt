@@ -3,7 +3,7 @@
 // Demonstrates Dart's runtime Type objects, runtimeType property,
 // the is/is! operators, and how class identity works at runtime in
 // the context of Flutter services and widget introspection.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ─── palette: Copper / Cream ──────────────────────────────────────
 const Color _clCopper = Color(0xFFBF5B04);

@@ -2,7 +2,7 @@
 // D4rt deep demo: TextInputClient — the abstract mixin that defines the
 // contract between Flutter's text input system and widgets that accept
 // keyboard input, handling editing state, actions, and IME composition.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   // ─── Slate / Graphite palette ───

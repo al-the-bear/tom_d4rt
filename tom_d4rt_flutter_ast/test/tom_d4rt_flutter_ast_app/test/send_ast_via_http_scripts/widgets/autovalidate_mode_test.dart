@@ -4,7 +4,7 @@
 // validation runs. Covers all three modes (disabled, always,
 // onUserInteraction), live form demos, form-level vs field-level
 // autovalidation, and real-world validation patterns.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('AutovalidateMode Deep Demo executing');

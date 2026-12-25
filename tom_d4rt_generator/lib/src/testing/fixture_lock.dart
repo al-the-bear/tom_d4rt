@@ -6,7 +6,7 @@ const Duration staleFixtureLockAfter = Duration(minutes: 10);
 
 /// Run [body] while holding the lock file at [lockPath].
 ///
-/// SCE190. Several suites drive ONE fixture project — in this package
+/// Several suites drive ONE fixture project — in this package
 /// `d4rt_tester_test.dart`, `d4rt_coverage_test.dart` and
 /// `sce35_list_of_callbacks_test.dart` all prepare `example/d4` — and
 /// `dart test` runs them concurrently. Distinct runner and binary names

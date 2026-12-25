@@ -3,7 +3,7 @@
 // DisplayFeature describes a physical feature on the display surface
 // (folds, hinges, cutouts) with bounds, type, and state
 import 'dart:ui' as ui;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('=== DisplayFeature Deep Demo ===');

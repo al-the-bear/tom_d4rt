@@ -5,7 +5,7 @@
 // Covers the API (startItemDragReorder, cancelReorder), drag
 // lifecycle, proxyDecorator customization, callback events,
 // and practical reorderable list patterns.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('ReorderableListState Deep Demo executing');

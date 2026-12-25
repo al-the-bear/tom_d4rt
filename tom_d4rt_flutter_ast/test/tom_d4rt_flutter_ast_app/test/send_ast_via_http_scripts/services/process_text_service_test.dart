@@ -2,7 +2,7 @@
 // D4rt deep demo: ProcessTextService — the Android-specific service that
 // exposes text processing actions (translate, search, share) for the text
 // selection toolbar.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   // ─── Ruby / Rose palette ───

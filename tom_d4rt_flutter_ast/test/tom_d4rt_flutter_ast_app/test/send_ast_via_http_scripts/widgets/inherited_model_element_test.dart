@@ -3,7 +3,7 @@
 // that enables fine-grained dependency tracking via "aspects". Unlike plain
 // InheritedWidget which always notifies all dependents, InheritedModel only
 // rebuilds dependents whose specific aspects actually changed.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   // ─── Slate / Graphite palette ───

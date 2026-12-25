@@ -1,8 +1,8 @@
 // ignore_for_file: avoid_print, deprecated_member_use, sort_child_properties_last
 // D4rt test script: Tests CupertinoPicker, CupertinoDatePicker, CupertinoTimerPicker
 // Deep Demo: Visual demonstration of Cupertino picker widgets and real-world panels
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('Cupertino Pickers Deep Demo executing');

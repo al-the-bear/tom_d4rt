@@ -20,7 +20,7 @@
 //
 // All output is static (no Timer, no async, no Navigator). Every box is a
 // labelled BoxShadow specimen so the renderer can be diffed by eye.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ---------------------------------------------------------------------------
 // Top-level constants used across the demo. Kept const-able so the AST is flat

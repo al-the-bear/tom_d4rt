@@ -5,7 +5,7 @@
 // requires a `Material` ancestor that not every bridged context
 // provides reliably) and carries `Key('swatch-$index')` so tests can
 // target a specific index without depending on the displayed colour.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'color_model.dart';
 

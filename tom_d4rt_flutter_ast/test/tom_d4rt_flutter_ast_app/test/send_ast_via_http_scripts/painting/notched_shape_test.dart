@@ -2,7 +2,7 @@
 // D4rt test script: Tests NotchedShape from painting
 // Deep Demo: Visual demonstration of NotchedShape, CircularNotchedRectangle,
 // AutomaticNotchedShape, BottomAppBar notch integration, and notchMargin.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('NotchedShape Deep Demo executing');

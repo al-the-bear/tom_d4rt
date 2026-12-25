@@ -4,7 +4,7 @@
 // SizeChangedLayoutNotification through the widget tree whenever its
 // child's size changes during layout. Useful for responsive UIs and
 // size-tracking scenarios.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('SizeChangedLayoutNotifier Deep Demo executing');

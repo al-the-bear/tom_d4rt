@@ -3,7 +3,7 @@
 // Demonstrates SharedAppData — an InheritedModel-based mechanism for sharing
 // key-value data across the widget tree with fine-grained dependency tracking,
 // lazy initialization, and efficient selective rebuilds.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('SharedAppData Deep Demo executing');

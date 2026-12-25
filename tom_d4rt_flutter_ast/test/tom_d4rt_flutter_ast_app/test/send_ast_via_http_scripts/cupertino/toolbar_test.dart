@@ -2,8 +2,8 @@
 // D4rt test script: Deep Demo for Cupertino Text Selection Toolbars
 // Tests CupertinoTextSelectionToolbar, CupertinoAdaptiveTextSelectionToolbar,
 // CupertinoDesktopTextSelectionToolbar, and related button widgets
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart' show Divider;
+import 'package:cupertino_ui/cupertino_ui.dart';
+import 'package:material_ui/material_ui.dart' show Divider;
 
 dynamic build(BuildContext context) {
   print(

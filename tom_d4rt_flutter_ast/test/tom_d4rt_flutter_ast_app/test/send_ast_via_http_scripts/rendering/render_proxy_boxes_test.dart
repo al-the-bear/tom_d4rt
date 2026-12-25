@@ -6,7 +6,7 @@
 // Builds each single-child render object around a fixed-size child and asks
 // for what it computes without an attached tree: dry layouts, intrinsics,
 // and its properties.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/rendering.dart';
 
 RenderBox _box(double w, double h) => RenderConstrainedBox(

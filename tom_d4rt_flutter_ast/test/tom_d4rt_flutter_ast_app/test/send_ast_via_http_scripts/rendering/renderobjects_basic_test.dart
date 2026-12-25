@@ -45,7 +45,7 @@
 // Target ≥800 lines (actual ~1700-2300). Hand-authored. Analyzer-clean.
 // =====================================================================
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // =====================================================================
 // ENTRY POINT

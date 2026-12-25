@@ -33,7 +33,7 @@
 // a SliverFadeTransition in a bounded CustomScrollView, recipe cards,
 // comparison tables against AnimatedOpacity & Opacity, and a glossary.
 // =====================================================================
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ---------------------------------------------------------------------
 // Palette helpers — each section owns a unique tonal family so the

@@ -5,7 +5,7 @@
 // swipe). The active dot is large and opaque; off-axis dots shrink
 // and fade. The colour fades from `colorA` of the active page so the
 // indicator picks up the carousel's palette.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'pages.dart';
 

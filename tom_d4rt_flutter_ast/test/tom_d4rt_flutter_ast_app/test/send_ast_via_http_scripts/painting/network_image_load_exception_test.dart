@@ -4,7 +4,7 @@
 // NetworkImageLoadException, including anatomy, status code reference,
 // catching patterns, URI handling, diagnostics, real-world handler patterns,
 // footguns, and a final recap.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('NetworkImageLoadException Deep Demo executing');

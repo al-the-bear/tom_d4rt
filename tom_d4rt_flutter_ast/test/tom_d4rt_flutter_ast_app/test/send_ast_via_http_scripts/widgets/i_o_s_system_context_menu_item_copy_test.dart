@@ -1,5 +1,5 @@
 // ignore_for_file: avoid_print, deprecated_member_use, sort_child_properties_last
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // IOSSystemContextMenuItemCopy – deep, hand-authored AST harness demo
@@ -14,7 +14,7 @@ import 'package:flutter/material.dart';
 //
 // The class under study, `IOSSystemContextMenuItemCopy`, lives in
 // `package:flutter/src/widgets/system_context_menu.dart` and is re-exported
-// through `package:flutter/material.dart` (because material re-exports
+// through `package:material_ui/material_ui.dart` (because material re-exports
 // `widgets.dart`, which exports `system_context_menu.dart`).
 //
 // On non-iOS platforms `SystemContextMenu` cannot actually be presented (the

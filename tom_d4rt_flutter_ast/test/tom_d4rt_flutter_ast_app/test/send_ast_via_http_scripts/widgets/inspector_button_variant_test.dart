@@ -3,7 +3,7 @@
 // behavioral variants that an inspector button can assume. In the Flutter
 // widget inspector, buttons switch between standard, selected, disabled,
 // and grouped variants depending on the current inspection context.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   // ─── Pine / Evergreen palette ───

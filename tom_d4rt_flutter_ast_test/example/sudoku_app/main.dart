@@ -4,7 +4,7 @@
 // The test runner discovers this file via the example/ folder dropdown,
 // resolves all relative imports (board.dart, home.dart, …) into the
 // interpreter's sources map, and invokes `build` with a real BuildContext.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'app.dart';
 

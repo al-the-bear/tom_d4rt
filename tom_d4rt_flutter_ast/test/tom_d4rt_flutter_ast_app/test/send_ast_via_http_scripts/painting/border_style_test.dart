@@ -2,7 +2,7 @@
 // D4rt test script: Deep demo for BorderStyle enum from painting
 // Demonstrates solid vs none border rendering, per-side control,
 // width variations, table borders, input decorations, and conditional styling.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('BorderStyle Deep Demo executing');

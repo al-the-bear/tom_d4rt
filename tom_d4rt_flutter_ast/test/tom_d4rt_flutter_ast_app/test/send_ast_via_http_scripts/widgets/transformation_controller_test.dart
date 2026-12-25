@@ -4,7 +4,7 @@
 // that drives InteractiveViewer pan/zoom. Covers matrix operations,
 // coordinate mapping, programmatic zoom, boundary constraints, and
 // the relationship with InteractiveViewer.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'dart:math' as math;
 
 dynamic build(BuildContext context) {

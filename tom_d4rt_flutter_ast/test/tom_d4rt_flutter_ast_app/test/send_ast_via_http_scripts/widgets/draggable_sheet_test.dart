@@ -2,7 +2,7 @@
 // D4rt test script: Deep Demo - Draggable Sheet Atelier
 // A visual atlas of DraggableScrollableSheet, DraggableScrollableController,
 // DraggableScrollableNotification, snap behavior, and modal sheet recipes.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // Top-level controller so inspection cards can reference it without a State.
 final DraggableScrollableController _atelierController =

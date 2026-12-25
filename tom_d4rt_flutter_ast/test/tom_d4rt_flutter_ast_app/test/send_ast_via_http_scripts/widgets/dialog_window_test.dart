@@ -2,7 +2,7 @@
 // Deep demo: DialogWindow — the dialog window widget itself, representing a
 // platform-rendered dialog with configurable title, content area, action buttons,
 // barrier behavior, animation, and accessibility semantics.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ────────────────────────────────────────────────────────────
 // Theme: Ocean Teal (#00695C) on Frost Glass (#E0F2F1)

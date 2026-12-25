@@ -2,7 +2,7 @@
 // Deep demo: ExtendSelectionToLineBreakIntent — extending text selection to
 // the nearest line break boundary in a given direction while preserving the
 // selection base (anchor) position.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   // ---------------------------------------------------------------------------

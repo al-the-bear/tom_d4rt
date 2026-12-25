@@ -3,7 +3,7 @@
 // Comprehensive demonstration of PaginatedDataTable with state-driven navigation,
 // programmatic page control, sortable columns, row selection, and toolbar features.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // =============================================================================
 // SECTION 1 SOURCE: Employees - basic pagination demonstration

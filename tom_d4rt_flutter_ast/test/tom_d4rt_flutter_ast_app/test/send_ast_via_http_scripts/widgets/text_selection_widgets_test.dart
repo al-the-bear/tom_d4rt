@@ -5,7 +5,7 @@
 // the TextSelectionHandleType enum (left/right/collapsed), and a static
 // mock of TextSelectionToolbar styling. Also contrasts text selection
 // theming with TextStyle (typography vs interaction chrome).
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('TextSelection deep-visual demo executing');

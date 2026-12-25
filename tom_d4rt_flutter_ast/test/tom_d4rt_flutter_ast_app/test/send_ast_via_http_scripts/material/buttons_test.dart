@@ -9,7 +9,7 @@
 // WidgetStateProperty.resolveWith, WidgetStateProperty.all, and the
 // WidgetState values (hovered / pressed / focused / selected / disabled /
 // dragged), as well as ButtonStyleButton.iconAlignment.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   debugPrint('Buttons deep visual demo executing');

@@ -2,7 +2,7 @@
 // D4rt test script: Deep Demo for Interval from animation
 // Interval remaps a portion of the animation timeline to 0-1
 // Essential for staggered and sequential animations
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print(

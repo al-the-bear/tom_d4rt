@@ -2,7 +2,7 @@
 // D4rt test script: Deep demo for WindowPositionerConstraintAdjustment concepts.
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 const int _none = 0;
 const int _slideX = 1 << 0;

@@ -13,7 +13,7 @@
 // This demo visually demonstrates each alignment mode using Text widgets
 // with different background colors to clearly show positioning.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('=== TextAlign Deep Demo ===');

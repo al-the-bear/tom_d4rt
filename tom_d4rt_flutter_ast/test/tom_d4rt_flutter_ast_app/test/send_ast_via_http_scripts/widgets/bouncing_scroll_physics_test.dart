@@ -4,7 +4,7 @@
 // that allows overscroll with a rubber-band bounce effect. Covers
 // bounce vs clamp comparison, platform defaults, physics chaining,
 // compatible widgets, and real-world patterns.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('BouncingScrollPhysics Deep Demo executing');

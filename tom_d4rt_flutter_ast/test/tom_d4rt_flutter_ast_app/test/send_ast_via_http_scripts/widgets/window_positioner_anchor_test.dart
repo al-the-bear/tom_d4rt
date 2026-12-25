@@ -2,7 +2,7 @@
 // D4rt test script: Deep demo for WindowPositionerAnchor (internal concept).
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 const List<_AnchorPoint> _anchorPoints = <_AnchorPoint>[
   _AnchorPoint('topLeft', Alignment.topLeft, 'Parent top-left corner.'),

@@ -9,7 +9,7 @@
 // no animations, no async, no MaterialApp/Scaffold wrapping, no Theme.of /
 // Navigator.of. Container decorations use BoxDecoration only. Color blending
 // uses Color.withValues(alpha: ...). Callbacks are empty closures.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('SearchBar Filled Deep Demo executing');

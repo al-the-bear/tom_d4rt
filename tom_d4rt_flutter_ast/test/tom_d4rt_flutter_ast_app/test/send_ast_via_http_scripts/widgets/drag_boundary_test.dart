@@ -4,7 +4,7 @@
 // boundary area to constrain drag gestures. Draggable children can
 // query the nearest DragBoundary to know their allowed drag region.
 // The delegate (DragBoundaryDelegate) defines the clamping logic.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('DragBoundary Deep Demo executing');

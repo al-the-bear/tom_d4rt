@@ -2,7 +2,7 @@
 // D4rt test script: Deep Demo — UiKitView
 // Demonstrates UiKitView, a Flutter widget that embeds native iOS
 // UIKit views within the Flutter widget tree via platform views.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('UiKitView Deep Demo executing');

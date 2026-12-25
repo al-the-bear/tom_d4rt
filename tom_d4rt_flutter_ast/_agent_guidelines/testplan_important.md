@@ -9,67 +9,67 @@ The bridged names the priority files classify as Important. Status: ✅ a script
 ## animation (10)
 
 | Name | Description | Status | Scripts |
-|------|-------------|--------|---------|
+| --- | --- | --- | --- |
 | AlwaysStoppedAnimation | Static animation value | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_eager_listener_mixin_test.dart, +156 |
 | Animatable | Base animatable | ✅ | animation/animatable_test.dart, animation/tween_test.dart |
 | AnimationStyle | Animation styling | ✅ | animation/animationstyle_test.dart, widgets/expansible_test.dart, widgets/raw_tooltip_test.dart, +1 |
-| CompoundAnimation | Combined animations | ⬜ |  |
-| FlippedTweenSequence | Reversed sequence | ⬜ |  |
+| CompoundAnimation | Combined animations | ⬜ | |
+| FlippedTweenSequence | Reversed sequence | ⬜ | |
 | ProxyAnimation | Animation proxy | ✅ | animation/animation_lazy_listener_mixin_test.dart, animation/animation_misc_adv_test.dart, animation/animation_with_parent_mixin_test.dart, +3 |
 | ReverseAnimation | Reversed animation | ✅ | animation/animation_misc_adv_test.dart, animation/animation_with_parent_mixin_test.dart, animation/class_test.dart, +2 |
 | TrainHoppingAnimation | Animation switching | ✅ | animation/compoundanimation_test.dart |
 | TweenSequence | Sequenced tweens | ✅ | animation/animatable_test.dart, animation/tweensequence_test.dart, widgets/align_transition_test.dart, +2 |
 | TweenSequenceItem | Sequence item | ✅ | animation/animatable_test.dart, animation/tweensequence_test.dart, widgets/align_transition_test.dart, +2 |
 
-## cupertino (27)
+## cupertino_ui (27)
 
 | Name | Description | Status | Scripts |
-|------|-------------|--------|---------|
+| --- | --- | --- | --- |
 | CupertinoAdaptiveTextSelectionToolbar | Text toolbar | ✅ | cupertino/toolbar_test.dart |
 | CupertinoDatePickerMode | Picker mode | ✅ | cupertino/cupertino_controls_advanced_test.dart, cupertino/cupertino_picker_default_selection_overlay_test.dart, cupertino/datepicker_modes_test.dart, +2 |
 | CupertinoDesktopTextSelectionToolbar | Desktop toolbar | ✅ | cupertino/toolbar_test.dart |
 | CupertinoDesktopTextSelectionToolbarButton | Desktop button | ✅ | cupertino/toolbar_test.dart |
-| CupertinoDialogRoute | Dialog route | ⬜ |  |
-| CupertinoIconThemeData | Icon data | ⬜ |  |
+| CupertinoDialogRoute | Dialog route | ⬜ | |
+| CupertinoIconThemeData | Icon data | ⬜ | |
 | CupertinoMagnifier | Magnifier | ✅ | cupertino/cupertino_refresh_mag_test.dart |
 | CupertinoMenuAnchor | Menu anchor | ✅ | cupertino/cupertino_menu_anchor_test.dart |
 | CupertinoMenuDivider | Menu divider | ✅ | cupertino/cupertino_menu_anchor_test.dart |
 | CupertinoMenuItem | Menu item | ✅ | cupertino/cupertino_menu_anchor_test.dart |
-| CupertinoModalPopupRoute | Modal route | ⬜ |  |
+| CupertinoModalPopupRoute | Modal route | ⬜ | |
 | CupertinoNavigationBarBackButton | Back button | ✅ | cupertino/cupertino_secondary_test.dart |
-| CupertinoPageScaffoldBackgroundColor | BG color | ⬜ |  |
+| CupertinoPageScaffoldBackgroundColor | BG color | ⬜ | |
 | CupertinoPageTransitionsBuilder | iOS transition | ✅ | material/predictive_back_fullscreen_page_transitions_builder_test.dart |
-| CupertinoRouteTransitionMixin | Route mixin | ⬜ |  |
+| CupertinoRouteTransitionMixin | Route mixin | ⬜ | |
 | CupertinoSliverRefreshControl | Refresh control | ✅ | cupertino/cupertino_refresh_mag_test.dart, cupertino/refresh_test.dart |
 | CupertinoTabController | Tab controller | ✅ | cupertino/cupertino_refresh_mag_test.dart, cupertino/restorable_cupertino_tab_controller_test.dart, cupertino/tab_test.dart |
 | CupertinoTextSelectionToolbar | Selection toolbar | ✅ | cupertino/cupertino_text_selection_controls_test.dart, cupertino/toolbar_test.dart |
 | CupertinoTextSelectionToolbarButton | Toolbar button | ✅ | cupertino/cupertino_text_selection_controls_test.dart, cupertino/toolbar_test.dart |
 | CupertinoTimerPickerMode | Timer mode | ✅ | cupertino/cupertino_controls_advanced_test.dart, cupertino/cupertino_picker_default_selection_overlay_test.dart, cupertino/datepicker_modes_test.dart, +2 |
-| CupertinoUserInterfaceLevel | UI level | ⬜ |  |
-| CupertinoUserInterfaceLevelData | UI level data | ⬜ |  |
+| CupertinoUserInterfaceLevel | UI level | ⬜ | |
+| CupertinoUserInterfaceLevelData | UI level data | ⬜ | |
 | DatePickerDateOrder | Date order | ✅ | cupertino/datepicker_modes_test.dart, cupertino/localization_test.dart, cupertino/picker_test.dart |
 | DatePickerDateTimeOrder | DateTime order | ✅ | cupertino/localization_test.dart |
 | DefaultCupertinoLocalizations | Default locale | ✅ | cupertino/cupertino_misc_adv_test.dart, cupertino/localization_test.dart |
 | NoDefaultCupertinoThemeData | No default | ✅ | cupertino/cupertino_themes_batch2_test.dart, cupertino/cupertino_themes_batch4_test.dart |
-| RefreshIndicatorMode | Indicator mode | ⬜ |  |
+| RefreshIndicatorMode | Indicator mode | ⬜ | |
 
 ## dart_ui (23)
 
 | Name | Description | Status | Scripts |
-|------|-------------|--------|---------|
+| --- | --- | --- | --- |
 | ColorFilter | Color transformations | ✅ | dart_ui/blend_mode_test.dart, dart_ui/color_filter_engine_layer_test.dart, dart_ui/engine_layer_test.dart, +15 |
 | FontFeature | OpenType font features | ✅ | animation/animatable_test.dart, animation/animationstyle_test.dart, cupertino/class_test.dart, +50 |
 | FontVariation | Variable font axes | ✅ | dart_ui/font_test.dart, material/texttheme_test.dart, widgets/text_test.dart |
-| GlyphInfo | Individual glyph data | ⬜ |  |
+| GlyphInfo | Individual glyph data | ⬜ | |
 | ImageFilter | Blur and matrix effects | ✅ | dart_ui/backdrop_filter_engine_layer_test.dart, dart_ui/clip_path_engine_layer_test.dart, dart_ui/engine_layer_test.dart, +18 |
-| ImageShader | Image-based shaders | ⬜ |  |
+| ImageShader | Image-based shaders | ⬜ | |
 | LineMetrics | Text line measurements | ✅ | dart_ui/text_data_test.dart, dart_ui/text_test.dart, painting/text_painting_test.dart |
 | MaskFilter | Blur effects | ✅ | cupertino/magnifier_test.dart, dart_ui/dart_ui_paint_canvas_test.dart, dart_ui/paint_test.dart, +5 |
 | ParagraphConstraints | Text layout constraints | ✅ | cupertino/magnifier_test.dart, dart_ui/paragraph_test.dart, dart_ui/picture_rasterization_exception_test.dart, +1 |
 | ParagraphStyle | Paragraph formatting | ✅ | cupertino/magnifier_test.dart, dart_ui/paragraph_test.dart, dart_ui/picture_rasterization_exception_test.dart, +2 |
 | Picture | Recorded drawing commands | ✅ | dart_ui/picture_rasterization_exception_test.dart, dart_ui/picture_test.dart, rendering/picture_layer_test.dart |
 | PictureRecorder | Recording canvas operations | ✅ | dart_ui/picture_rasterization_exception_test.dart, dart_ui/picture_test.dart, rendering/picture_layer_test.dart, +1 |
-| RSTransform | Rotation/scale transform | ⬜ |  |
+| RSTransform | Rotation/scale transform | ⬜ | |
 | Shader | Custom shaders | ✅ | dart_ui/clip_path_engine_layer_test.dart, rendering/gradient_rendering_test.dart, rendering/shader_mask_layer_test.dart, +1 |
 | StrutStyle | Line height control | ✅ | dart_ui/paragraph_test.dart, dart_ui/text_data_test.dart, dart_ui/text_test.dart |
 | Tangent | Path tangent info | ✅ | dart_ui/path_metric_iterator_test.dart, dart_ui/path_metrics_test.dart, dart_ui/ztmp_path_metrics_access_test.dart, +1 |
@@ -79,36 +79,36 @@ The bridged names the priority files classify as Important. Status: ✅ a script
 | TextPosition | Cursor position in text | ✅ | dart_ui/text_affinity_test.dart, dart_ui/text_data_test.dart, painting/text_painting_test.dart, +6 |
 | TextRange | Text selection range | ✅ | cupertino/cupertino_spell_check_suggestions_toolbar_test.dart, dart_ui/locale_string_attribute_test.dart, dart_ui/spell_out_string_attribute_test.dart, +25 |
 | Vertices | Custom vertex drawing | ✅ | dart_ui/vertex_mode_test.dart, dart_ui/vertices_test.dart, retest/dart_ui/vertex_mode_test.dart |
-| ViewPadding | Safe area insets | ⬜ |  |
+| ViewPadding | Safe area insets | ⬜ | |
 
 ## foundation (12)
 
 | Name | Description | Status | Scripts |
-|------|-------------|--------|---------|
-| BindingBase | Binding base class | ⬜ |  |
+| --- | --- | --- | --- |
+| BindingBase | Binding base class | ⬜ | |
 | DiagnosticPropertiesBuilder | Building diagnostics | ✅ | foundation/class_test.dart, foundation/diagnosticable_test.dart, foundation/diagnosticable_tree_mixin_test.dart, +7 |
 | DiagnosticsNode | Debug diagnostics | ✅ | foundation/class_test.dart, foundation/diagnostic_level_test.dart, foundation/diagnosticable_tree_mixin_test.dart, +11 |
 | ErrorDescription | Error description | ✅ | foundation/error_test.dart, gestures/flutter_error_details_for_pointer_event_dispatcher_test.dart |
-| ErrorHint | Error hints | ⬜ |  |
-| ErrorSummary | Error summary | ⬜ |  |
+| ErrorHint | Error hints | ⬜ | |
+| ErrorSummary | Error summary | ⬜ | |
 | FlutterError | Error handling | ✅ | widgets/inherited_theme_test.dart, widgets/inherited_widget_test.dart, widgets/leaf_render_object_widget_test.dart |
 | FlutterErrorDetails | Error details | ✅ | foundation/error_test.dart |
-| LicenseEntry | License information | ⬜ |  |
+| LicenseEntry | License information | ⬜ | |
 | LicenseEntryWithLineBreaks | License with formatting | ✅ | foundation/license_test.dart |
 | LicenseParagraph | License paragraph | ✅ | foundation/license_test.dart |
-| LicenseRegistry | License registry | ⬜ |  |
+| LicenseRegistry | License registry | ⬜ | |
 
 ## gestures (18)
 
 | Name | Description | Status | Scripts |
-|------|-------------|--------|---------|
+| --- | --- | --- | --- |
 | DoubleTapGestureRecognizer | Double tap | ✅ | gestures/recognizers_test.dart, widgets/gesturedetector_test.dart |
 | ForcePressDetails | Force press info | ✅ | gestures/details_test.dart, gestures/gesture_callbacks_adv_test.dart, gestures/tap_force_test.dart, +1 |
-| ForcePressGestureRecognizer | Force press (3D Touch) | ⬜ |  |
-| GestureArenaEntry | Arena entry | ⬜ |  |
-| GestureArenaManager | Gesture disambiguation | ⬜ |  |
-| GestureArenaMember | Arena member | ⬜ |  |
-| GestureArenaTeam | Arena team | ⬜ |  |
+| ForcePressGestureRecognizer | Force press (3D Touch) | ⬜ | |
+| GestureArenaEntry | Arena entry | ⬜ | |
+| GestureArenaManager | Gesture disambiguation | ⬜ | |
+| GestureArenaMember | Arena member | ⬜ | |
+| GestureArenaTeam | Arena team | ⬜ | |
 | GestureBinding | Gesture binding | ✅ | gestures/hit_test_dispatcher_test.dart |
 | HitTestEntry | Hit test entry | ✅ | gestures/hit_testable_test.dart, rendering/render_absorb_pointer_test.dart |
 | HitTestResult | Hit testing result | ✅ | gestures/hit_test_dispatcher_test.dart, gestures/hit_testable_test.dart, rendering/box_hit_test_result_test.dart |
@@ -116,15 +116,15 @@ The bridged names the priority files classify as Important. Status: ✅ a script
 | HorizontalDragGestureRecognizer | Horizontal drag | ✅ | gestures/drag_gesture_recognizer_test.dart, gestures/one_sequence_gesture_recognizer_test.dart, gestures/recognizers_test.dart, +1 |
 | LongPressGestureRecognizer | Long press | ✅ | gestures/gesture_callbacks_adv_test.dart, gestures/gesture_recognizer_test.dart, gestures/one_sequence_gesture_recognizer_test.dart, +6 |
 | PanGestureRecognizer | Pan gesture | ✅ | gestures/drag_gesture_recognizer_test.dart, gestures/one_sequence_gesture_recognizer_test.dart, gestures/recognizers_test.dart, +3 |
-| PointerRouter | Event routing | ⬜ |  |
+| PointerRouter | Event routing | ⬜ | |
 | ScaleGestureRecognizer | Scale/pinch gesture | ✅ | gestures/gesture_callbacks_adv_test.dart, gestures/one_sequence_gesture_recognizer_test.dart, gestures/recognizers_test.dart, +3 |
 | Velocity | Movement velocity | ✅ | gestures/class_test.dart, gestures/details_test.dart, gestures/drag_test.dart, +6 |
 | VerticalDragGestureRecognizer | Vertical drag | ✅ | gestures/drag_gesture_recognizer_test.dart, gestures/one_sequence_gesture_recognizer_test.dart, gestures/recognizers_test.dart, +3 |
 
-## material (107)
+## material_ui (107)
 
 | Name | Description | Status | Scripts |
-|------|-------------|--------|---------|
+| --- | --- | --- | --- |
 | AboutDialog | About dialog | ✅ | material/aboutdialog_test.dart |
 | AboutListTile | About tile | ✅ | material/aboutdialog_test.dart |
 | ActionIconTheme | Action icon theme | ✅ | material/component_themes_buttons_test.dart |
@@ -236,10 +236,10 @@ The bridged names the priority files classify as Important. Status: ✅ a script
 ## painting (21)
 
 | Name | Description | Status | Scripts |
-|------|-------------|--------|---------|
+| --- | --- | --- | --- |
 | BeveledRectangleBorder | Beveled corners | ✅ | material/button_style_button_test.dart, material/button_styles_misc_test.dart, material/buttonstyle_test.dart, +36 |
 | CircleBorder | Circular shape | ✅ | material/button_styles_misc_test.dart, material/buttons_test.dart, material/buttonstyle_test.dart, +36 |
-| ColorSwatch | Color palette | ⬜ |  |
+| ColorSwatch | Color palette | ⬜ | |
 | ContinuousRectangleBorder | Smooth corners | ✅ | material/button_styles_misc_test.dart, material/dialog_advanced_test.dart, material/elevated_button_test.dart, +19 |
 | DecorationImage | Image in decoration | ✅ | dart_ui/opacity_engine_layer_test.dart, painting/decoration_image_painter_test.dart, painting/decoration_test.dart, +3 |
 | ExactAssetImage | Exact resolution assets | ✅ | painting/image_providers_test.dart, services/asset_test.dart |
@@ -262,7 +262,7 @@ The bridged names the priority files classify as Important. Status: ✅ a script
 ## physics (4)
 
 | Name | Description | Status | Scripts |
-|------|-------------|--------|---------|
+| --- | --- | --- | --- |
 | FrictionSimulation | Friction deceleration | ✅ | physics/clamped_simulation_test.dart, physics/class_test.dart, physics/simulations_test.dart, +3 |
 | ScrollSpringSimulation | Scroll spring physics | ✅ | physics/clamped_simulation_test.dart, physics/simulations_test.dart, physics/spring_test.dart, +1 |
 | Simulation | Base simulation class | ✅ | physics/clamped_simulation_test.dart, physics/springdescription_test.dart, widgets/bouncing_scroll_simulation_test.dart |
@@ -271,7 +271,7 @@ The bridged names the priority files classify as Important. Status: ✅ a script
 ## rendering (50)
 
 | Name | Description | Status | Scripts |
-|------|-------------|--------|---------|
+| --- | --- | --- | --- |
 | BackdropFilterLayer | Backdrop filter | ✅ | rendering/layers_test.dart |
 | ClipRRectLayer | Clip rounded layer | ✅ | rendering/layers_test.dart |
 | ClipRectLayer | Clip rect layer | ✅ | rendering/layers_test.dart |
@@ -326,7 +326,7 @@ The bridged names the priority files classify as Important. Status: ✅ a script
 ## scheduler (3)
 
 | Name | Description | Status | Scripts |
-|------|-------------|--------|---------|
+| --- | --- | --- | --- |
 | SchedulerBinding | Scheduler binding | ✅ | scheduler/scheduler_phase_test.dart, scheduler/tickerfuture_test.dart |
 | TickerCanceled | Ticker cancellation | ✅ | scheduler/tickerfuture_test.dart |
 | TickerFuture | Ticker completion future | ✅ | scheduler/tickerfuture_test.dart |
@@ -334,20 +334,20 @@ The bridged names the priority files classify as Important. Status: ✅ a script
 ## semantics (8)
 
 | Name | Description | Status | Scripts |
-|------|-------------|--------|---------|
+| --- | --- | --- | --- |
 | AttributedString | Attributed text | ✅ | semantics/attributed_string_property_test.dart, semantics/semantics_config_test.dart, semantics/semantics_data_test.dart, +2 |
 | OrdinalSortKey | Numeric sort key | ✅ | dart_ui/semantics_update_test.dart, rendering/render_indexed_semantics_test.dart, semantics/class_test.dart, +2 |
-| SemanticsData | Accessibility data | ⬜ |  |
+| SemanticsData | Accessibility data | ⬜ | |
 | SemanticsHintOverrides | Hint overrides | ✅ | semantics/semantics_data_test.dart |
-| SemanticsOwner | Semantics tree owner | ⬜ |  |
-| SemanticsService | Accessibility services | ⬜ |  |
-| SemanticsSortKey | Sort ordering | ⬜ |  |
+| SemanticsOwner | Semantics tree owner | ⬜ | |
+| SemanticsService | Accessibility services | ⬜ | |
+| SemanticsSortKey | Sort ordering | ⬜ | |
 | SemanticsTag | Tagging for semantics | ✅ | semantics/semantics_data_test.dart |
 
 ## services (25)
 
 | Name | Description | Status | Scripts |
-|------|-------------|--------|---------|
+| --- | --- | --- | --- |
 | BasicMessageChannel | Basic messaging | ✅ | services/channels_test.dart, services/platform_channels_test.dart |
 | BinaryCodec | Binary codec | ✅ | services/channels_test.dart, services/codecs_test.dart, services/message_codec_test.dart, +1 |
 | CharacterBoundary | Character bounds | ✅ | services/textboundary_test.dart |
@@ -356,34 +356,34 @@ The bridged names the priority files classify as Important. Status: ✅ a script
 | HardwareKeyboard | Keyboard events | ✅ | services/key_events_test.dart, services/keyboard_test.dart, widgets/keyboard_listener_test.dart, +2 |
 | JSONMessageCodec | JSON messages | ✅ | services/channels_test.dart, services/codecs_test.dart, services/message_codec_test.dart, +1 |
 | JSONMethodCodec | JSON codec | ✅ | retest/services/method_codec_test.dart, services/channels_test.dart, services/codecs_test.dart, +2 |
-| KeyboardInsertedContent | Keyboard content | ⬜ |  |
-| LineBoundary | Line bounds | ⬜ |  |
+| KeyboardInsertedContent | Keyboard content | ⬜ | |
+| LineBoundary | Line bounds | ⬜ | |
 | LogicalKeyboardKey | Logical keys | ✅ | cupertino/cupertino_focus_halo_test.dart, gestures/tap_drag_end_details_test.dart, gestures/tap_drag_update_details_test.dart, +55 |
 | MouseCursor | Mouse cursor | ✅ | gestures/gesture_callbacks_adv_test.dart, material/bottomnavigationbar_test.dart, material/button_styles_misc_test.dart, +11 |
 | OptionalMethodChannel | Optional methods | ✅ | services/platform_channels_test.dart |
 | ParagraphBoundary | Paragraph bounds | ✅ | services/textboundary_test.dart |
 | PhysicalKeyboardKey | Physical keys | ✅ | services/key_events_test.dart, services/key_helper_test.dart, services/key_message_test.dart, +10 |
-| ServicesBinding | Services binding | ⬜ |  |
+| ServicesBinding | Services binding | ⬜ | |
 | SpellCheckResults | Spell check | ✅ | services/spellcheck_test.dart, services/suggestion_span_test.dart |
 | StandardMessageCodec | Standard messages | ✅ | rendering/render_app_kit_view_test.dart, rendering/render_darwin_platform_view_test.dart, retest/widgets/android_view_surface_test.dart, +5 |
 | StandardMethodCodec | Standard codec | ✅ | retest/services/method_codec_test.dart, services/channels_test.dart, services/codecs_test.dart, +2 |
 | StringCodec | String codec | ✅ | services/channels_test.dart, services/codecs_test.dart, services/message_codec_test.dart, +1 |
-| SystemMouseCursor | System cursors | ⬜ |  |
+| SystemMouseCursor | System cursors | ⬜ | |
 | SystemMouseCursors | Cursor constants | ✅ | gestures/gesture_callbacks_adv_test.dart, gestures/pointer_hover_event_test.dart, material/bottomnavigationbar_test.dart, +19 |
 | SystemUiOverlayStyle | Status bar styling | ✅ | cupertino/form_test.dart, material/appbar_themes_test.dart, painting/image_cache_test.dart, +6 |
-| TextBoundary | Text boundaries | ⬜ |  |
-| TextEditingDelta | Editing changes | ⬜ |  |
+| TextBoundary | Text boundaries | ⬜ | |
+| TextEditingDelta | Editing changes | ⬜ | |
 
 ## vector_math (1)
 
 | Name | Description | Status | Scripts |
-|------|-------------|--------|---------|
+| --- | --- | --- | --- |
 | Matrix4 | 4x4 transformation matrix | ✅ | animation/tween_test.dart, dart_ui/clip_path_engine_layer_test.dart, dart_ui/engine_layer_test.dart, +37 |
 
 ## widgets (131)
 
 | Name | Description | Status | Scripts |
-|------|-------------|--------|---------|
+| --- | --- | --- | --- |
 | AbsorbPointer | Absorb touches | ✅ | rendering/render_ignore_pointer_test.dart, rendering/render_pointer_test.dart, rendering/render_proxy_box_mixin_test.dart, +3 |
 | Action | Action handler | ✅ | material/materialapp_test.dart, material/menu_accelerator_callback_binding_test.dart, retest/widgets/context_action_test.dart, +35 |
 | Actions | Action handling | ✅ | material/menu_accelerator_callback_binding_test.dart, retest/widgets/context_action_test.dart, retest/widgets/default_text_editing_shortcuts_test.dart, +38 |
@@ -395,9 +395,9 @@ The bridged names the priority files classify as Important. Status: ✅ a script
 | AnimatedPadding | Animated padding | ✅ | animation/animatable_test.dart, widgets/animated_widget_base_state_test.dart, widgets/animated_widgets_adv_test.dart, +2 |
 | AnimatedPositioned | Animated position | ✅ | animation/animatable_test.dart, cupertino/cupertino_nav_segmented_test.dart, widgets/animated_positioned_directional_test.dart, +5 |
 | AnimatedSize | Animated size | ✅ | animation/animatable_test.dart, rendering/render_animated_size_state_test.dart, rendering/render_animated_size_test.dart, +4 |
-| AnimatedWidget | Animated widget base | ⬜ |  |
+| AnimatedWidget | Animated widget base | ⬜ | |
 | AspectRatio | Aspect ratio | ✅ | animation/animation_max_test.dart, animation/cubic_test.dart, animation/curves_test.dart, +51 |
-| AutomaticKeepAlive | Auto keep alive | ⬜ |  |
+| AutomaticKeepAlive | Auto keep alive | ⬜ | |
 | BackButtonDispatcher | Back button | ✅ | widgets/child_back_button_dispatcher_test.dart |
 | Banner | Debug banner | ✅ | widgets/banner_location_test.dart, widgets/banner_test.dart, widgets/checked_mode_banner_test.dart |
 | Baseline | Baseline alignment | ✅ | rendering/render_baseline_test.dart, rendering/render_ignore_baseline_test.dart, rendering/renderobjects_sizing_test.dart |
@@ -416,7 +416,7 @@ The bridged names the priority files classify as Important. Status: ✅ a script
 | CustomSingleChildLayout | Single layout | ✅ | material/spell_check_suggestions_toolbar_layout_delegate_test.dart, material/spell_check_suggestions_toolbar_test.dart, proxies/singlechildlayout_proxy_test.dart, +2 |
 | DecoratedBox | Decoration box | ✅ | animation/tweensequence_test.dart, cupertino/cupertino_sheet_route_test.dart, cupertino/cupertino_sheet_transition_test.dart, +109 |
 | DecoratedBoxTransition | Decoration animation | ✅ | animation/alwaysstoppedanimation_test.dart, widgets/border_tween_test.dart, widgets/decoratedbox_test.dart |
-| DefaultWidgetsLocalizations | Default locale | ⬜ |  |
+| DefaultWidgetsLocalizations | Default locale | ⬜ | |
 | DragTarget | Drop target | ✅ | widgets/drag_target_details_test.dart, widgets/draggable_test.dart |
 | Draggable | Draggable widget | ✅ | widgets/drag_target_details_test.dart, widgets/draggable_test.dart |
 | DraggableScrollableSheet | Draggable sheet | ✅ | widgets/draggable_scrollable_actuator_test.dart, widgets/draggable_sheet_test.dart, widgets/draggablescrollablesheet_test.dart, +1 |
@@ -444,16 +444,16 @@ The bridged names the priority files classify as Important. Status: ✅ a script
 | InteractiveViewer | Pan/zoom viewer | ✅ | widgets/interactive_viewer_test.dart, widgets/interactiveviewer_test.dart, widgets/pan_axis_test.dart |
 | IntrinsicHeight | Intrinsic height | ✅ | animation/cubic_test.dart, cupertino/cupertino_secondary_test.dart, cupertino/refresh_test.dart, +113 |
 | IntrinsicWidth | Intrinsic width | ✅ | gestures/pointer_pan_zoom_end_event_test.dart, material/desktop_text_selection_toolbar_button_test.dart, rendering/render_objects_misc_test.dart, +3 |
-| KeepAlive | Keep alive | ⬜ |  |
+| KeepAlive | Keep alive | ⬜ | |
 | LayoutBuilder | Layout building | ✅ | animation/curves_test.dart, dart_ui/channel_buffers_test.dart, dart_ui/clip_path_engine_layer_test.dart, +152 |
 | LayoutChangedNotification | Layout notification | ✅ | widgets/notification_locale_test.dart |
 | LimitedBox | Limited size | ✅ | rendering/render_object_with_child_mixin_test.dart, rendering/render_objects_misc_test.dart, rendering/renderobjects_layout_test.dart, +1 |
 | ListBody | List body | ✅ | widgets/listbody_test.dart |
 | ListenableBuilder | Listenable building | ✅ | widgets/regular_window_test.dart, widgets/selection_container_delegate_test.dart, widgets/valuelistenablebuilder_test.dart |
 | Listener | Pointer events | ✅ | gestures/pointer_cancel_event_test.dart, rendering/render_pointer_listener_test.dart, rendering/render_pointer_test.dart, +5 |
-| LocalHistoryRoute | Local history | ⬜ |  |
+| LocalHistoryRoute | Local history | ⬜ | |
 | Localizations | Localization | ✅ | widgets/localizations_resolver_test.dart, widgets/localizations_test.dart, widgets/notification_locale_test.dart |
-| LocalizationsDelegate | Locale delegate | ⬜ |  |
+| LocalizationsDelegate | Locale delegate | ⬜ | |
 | LongPressDraggable | Long press drag | ✅ | widgets/draggable_test.dart |
 | MaterialState | Widget state | ✅ | material/datatable_test.dart |
 | MaterialStateProperty | State property | ✅ | material/datatable_test.dart, material/search_test.dart |
@@ -473,8 +473,8 @@ The bridged names the priority files classify as Important. Status: ✅ a script
 | OverlayEntry | Overlay entry | ✅ | widgets/overlay_state_test.dart, widgets/shortcut_activator_test.dart |
 | PageController | Page control | ✅ | rendering/render_abstract_viewport_test.dart, widgets/keep_alive_handle_test.dart, widgets/page_view_tabview_test.dart, +4 |
 | PageRoute | Page routing | ✅ | widgets/route_observer_test.dart |
-| PageTransitionsBuilder | Transition builder | ⬜ |  |
-| PopupRoute | Popup routing | ⬜ |  |
+| PageTransitionsBuilder | Transition builder | ⬜ | |
+| PopupRoute | Popup routing | ⬜ | |
 | PositionedTransition | Position animation | ✅ | animation/alwaysstoppedanimation_test.dart |
 | RawScrollbar | Raw scrollbar | ✅ | material/rawscrollbar_test.dart, material/scrollbar_test.dart, widgets/raw_scrollbar_state_test.dart, +3 |
 | RepaintBoundary | Repaint boundary | ✅ | rendering/layer_types_test.dart, rendering/layers_data_test.dart, rendering/render_proxy_box_mixin_test.dart, +4 |
@@ -482,7 +482,7 @@ The bridged names the priority files classify as Important. Status: ✅ a script
 | RotationTransition | Rotation animation | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, material/pageroute_test.dart, +12 |
 | Route | Base route | ✅ | material/materialapp_test.dart, widgets/navigator_test.dart, widgets/navigatorstate_test.dart, +2 |
 | RouteInformationParser | Route parsing | ✅ | material/materialapp_test.dart |
-| RouteInformationProvider | Route provider | ⬜ |  |
+| RouteInformationProvider | Route provider | ⬜ | |
 | RouteSettings | Route settings | ✅ | cupertino/cupertino_page_route_test.dart, cupertino/route_test.dart, material/materialapp_test.dart, +7 |
 | Router | Declarative routing | ✅ | retest/widgets/back_button_listener_test.dart, widgets/back_button_listener_test.dart |
 | RouterDelegate | Router delegate | ✅ | material/materialapp_test.dart, retest/widgets/back_button_listener_test.dart, widgets/back_button_listener_test.dart |

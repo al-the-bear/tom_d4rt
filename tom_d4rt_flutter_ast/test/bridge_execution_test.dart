@@ -6,7 +6,7 @@
 /// and return native Flutter objects.
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 // Host-side source→bundle compiler (test-only; keeps the analyzer toolchain
 // out of the runtime). The runtime executes the resulting AstBundle.

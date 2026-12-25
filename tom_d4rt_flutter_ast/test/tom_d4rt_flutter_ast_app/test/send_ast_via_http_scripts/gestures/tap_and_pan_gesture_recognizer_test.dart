@@ -19,7 +19,7 @@
 // so the reader can browse the API surface visually rather than spelunking
 // the framework source.
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('TapAndPanGestureRecognizer harbor-tide demo: starting');

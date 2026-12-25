@@ -3,7 +3,7 @@
 // Sections: title banner, anatomy, defaults, palette, shapes, sizing,
 // elevation, disabled vs enabled, icon variants, real-world groups,
 // footguns, recap.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('ElevatedButton Deep Demo executing');

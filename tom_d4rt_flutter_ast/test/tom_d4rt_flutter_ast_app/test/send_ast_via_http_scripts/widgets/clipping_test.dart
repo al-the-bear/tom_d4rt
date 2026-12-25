@@ -62,7 +62,7 @@
 // are pasted onto a cream sheet with neon-pink registration marks.
 // =====================================================================
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ---------------------------------------------------------------------
 // Color palette: ink-black + neon-pink + cream specimen book.

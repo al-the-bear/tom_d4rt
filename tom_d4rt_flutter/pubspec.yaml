@@ -1,16 +1,20 @@
 name: tom_d4rt_flutter
-description: "Source-based D4rt interpreter with the full Flutter Material bridge surface (SourceFlutterD4rt), plus the bridge conformance test suite and HTTP test harness."
-version: 2.0.1
+description: "Source-based D4rt interpreter with the full Flutter Material bridge surface (FlutterD4rt), plus the bridge conformance test suite and HTTP test harness."
+version: 2.1.4
 repository: https://github.com/al-the-bear/tom_d4rt
 homepage: https://github.com/al-the-bear/tom_d4rt/tree/main/tom_d4rt_flutter
 
 environment:
-  sdk: ^3.11.4
-  flutter: ">=3.47.0"
+  sdk: ^3.14.0
+  flutter: ">=3.50.0"
 
 dependencies:
   flutter:
     sdk: flutter
+  # The Material and Cupertino libraries, moved out of package:flutter by
+  # Flutter 3.50; the bridges are generated from them.
+  material_ui: ^1.14.0
+  cupertino_ui: ^1.1.8
   # The interpreter this package's 18 generated bridges and its cluster corpus
   # are verified against. Load-bearing floors, oldest first: 1.10.0 for the
   # public `registerBridgedClassLazy` registrar the generated lazy bridges call
@@ -27,8 +31,11 @@ dependencies:
   # same-name rule to `dart:*` declarations too, so `TextStyle` — declared by
   # both `dart:ui` and painting — is rejected unqualified and 17 base-corpus
   # scripts fail. 1.30.1 restores Dart's platform-library precedence.
-  tom_d4rt: "^1.289.0"
+  tom_d4rt: "^1.297.0"
   path: ^1.9.0
+  # Flutter 3.50 moved `ValueListenable` and its kin into package:listen,
+  # which the generated bridges import; Flutter itself depends on ^1.0.1.
+  listen: ^1.0.1
   # A.4: opt-in vector_math_64 bridge surface (Quad / Vector3 / Vector4 / …).
   # Direct dependency required so the generated vector_math_bridges.b.dart can
   # import it; mirrors tom_d4rt_flutter_ast which already carries this dep.
@@ -50,6 +57,6 @@ dev_dependencies:
   # Floor 1.15.3: below it, a regeneration from a relative scan root writes
   # `bridgeReExports()` source keys as `lib/…` instead of `package:…`, which no
   # script import can ever match (GEN-125).
-  tom_d4rt_generator: "^1.82.0"
+  tom_d4rt_generator: "^1.84.0"
 flutter:
   uses-material-design: true

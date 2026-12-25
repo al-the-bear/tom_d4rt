@@ -17,7 +17,7 @@
 // StatefulWidget (_AnimationLab) that owns the controllers. Each "section"
 // renders narrative Text plus a focused visual artifact.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ---------------------------------------------------------------------------
 // Entry point used by the d4rt runner.

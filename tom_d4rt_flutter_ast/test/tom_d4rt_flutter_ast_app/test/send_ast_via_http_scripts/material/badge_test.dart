@@ -19,7 +19,7 @@
 // state (a count slider, a toggle for dot mode) lives next to its UI.
 // =============================================================================
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // -----------------------------------------------------------------------------
 // Palette constants

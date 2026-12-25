@@ -2,7 +2,7 @@
 // Deep demo: Scrollable — the low-level widget that manages scroll gestures,
 // scroll position, and drives a Viewport. Every scrollable widget in Flutter
 // (ListView, GridView, PageView) has a Scrollable at its core.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ─────────────────────────────────────────────────────────────────────
 // Entry point

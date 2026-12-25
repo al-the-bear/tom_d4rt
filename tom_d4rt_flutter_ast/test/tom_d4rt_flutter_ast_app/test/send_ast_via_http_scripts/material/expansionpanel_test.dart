@@ -1,7 +1,7 @@
 // ignore_for_file: avoid_print, deprecated_member_use, sort_child_properties_last, prefer_const_constructors, prefer_const_literals_to_create_immutables, unused_local_variable, prefer_final_locals
 // D4rt test script: Deep Demo - ExpansionPanel / ExpansionPanelList from Flutter Material
 // Comprehensive demonstration of accordion-style disclosure widgets with live state
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   // ==========================================================================

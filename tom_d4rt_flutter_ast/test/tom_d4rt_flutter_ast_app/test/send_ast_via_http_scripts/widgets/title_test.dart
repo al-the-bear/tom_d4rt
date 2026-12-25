@@ -2,7 +2,7 @@
 // D4rt test script: Deep Demo — Title
 // Demonstrates the Title widget which sets the application title
 // displayed in the OS task switcher, browser tab, and accessibility tree.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('Title Deep Demo executing');

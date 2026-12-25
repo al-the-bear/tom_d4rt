@@ -18,7 +18,7 @@
 // that lets the two move at independent but coordinated speeds.
 // ============================================================================
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('NestedScrollView deep visual demo: opening Mahogany Atrium');

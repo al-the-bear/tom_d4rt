@@ -7,8 +7,9 @@ class EncodingConvert {
   static BridgedClass get definition => BridgedClass(
     nativeType: Encoding,
     name: 'Encoding',
-    // SCE233 KEEP. Partly reached (scc24 SCD197 pins the fraction), and fully
-    // reached for `systemEncoding`, whose class has no bridge of its own.
+    // Kept although only partly reached (the fraction is pinned by
+    // `test/scc24_native_name_coverage_test.dart`), and fully reached for
+    // `systemEncoding`, whose class has no bridge of its own.
     typeParameterCount: 0,
     staticMethods: {
       'getByName': (visitor, positionalArgs, namedArgs, _) {
@@ -37,7 +38,7 @@ class EncodingConvert {
         }
         return (target as Encoding).decode((positionalArgs[0] as List).cast());
       },
-      // SCB23: the one member of this bridge that the three character
+      // The one member of this bridge that the three character
       // encodings cannot declare for themselves — the SDK puts it on
       // `Encoding` only. It is reachable on `utf8`/`ascii`/`latin1` through
       // the supertype walk, which is why the edges in

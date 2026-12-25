@@ -4,7 +4,7 @@
 // InheritedWidget that manages groups of TapRegion widgets. It provides
 // the mechanism for detecting taps outside a group of related regions,
 // enabling patterns like dismissing popups, dropdowns, and overlays.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('TapRegionRegistry Deep Demo executing');

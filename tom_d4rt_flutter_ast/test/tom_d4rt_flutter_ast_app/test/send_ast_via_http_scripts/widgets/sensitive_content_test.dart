@@ -3,7 +3,7 @@
 // Demonstrates SensitiveContent — a widget that marks its child (and the
 // entire screen) as potentially sensitive content that should be obscured
 // during media projection (screen sharing) on Android API 35+.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart' show ContentSensitivity;
 
 dynamic build(BuildContext context) {

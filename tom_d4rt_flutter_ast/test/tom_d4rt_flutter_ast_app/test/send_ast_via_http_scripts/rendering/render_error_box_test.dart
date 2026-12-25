@@ -4,7 +4,7 @@
 // paints the infamous magenta-fill / white-text error screen when a widget's
 // build, layout, or paint phase throws. This script does NOT trigger real
 // framework errors; it is purely descriptive and visual.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/rendering.dart';
 
 dynamic build(BuildContext context) {

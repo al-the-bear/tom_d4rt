@@ -5,7 +5,7 @@
 // ReorderableListView which provides a complete scrollable list,
 // ReorderableList is a SliverChildDelegate-based builder that can be
 // embedded inside CustomScrollView alongside other slivers.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('ReorderableList Deep Demo executing');

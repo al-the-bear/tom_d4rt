@@ -1,6 +1,6 @@
 name: tom_d4rt_dcli
 description: Base D4rt CLI with dcli bridges. Extensible foundation for D4rt tools.
-version: 2.11.0
+version: 2.12.1
 repository: https://github.com/al-the-bear/tom_d4rt
 homepage: https://github.com/al-the-bear/tom_d4rt/tree/main/tom_d4rt_dcli
 topics:
@@ -10,7 +10,7 @@ topics:
   - scripting
 
 environment:
-  sdk: ^3.10.4
+  sdk: ^3.14.0
 
 dependencies:
   # D4rt runtime, resolved from pub.dev (there is no pubspec_overrides.yaml —
@@ -35,7 +35,7 @@ dependencies:
   # the list is cumulative, and the comment above it used to name 1.29.0 while
   # the constraint said ^1.77.0, which reads as an invitation to do exactly
   # that.
-  tom_d4rt: "^1.289.0"
+  tom_d4rt: ^1.297.0
   # VS Code scripting API (for bridge support)
   tom_vscode_scripting_api: ^9.2.0
   # The generated scripting-API bridges import the todo model directly.
@@ -66,4 +66,4 @@ dev_dependencies:
   # `dart run tom_d4rt_generator:d4rtgen` works and `bridges_fresh_test.dart`
   # can run: without it this was one of two consumers configuring d4rtgen that
   # could neither regenerate nor check what they had committed (SCE3).
-  tom_d4rt_generator: "^1.81.0"
+  tom_d4rt_generator: ^1.84.0

@@ -16,7 +16,7 @@
 
 import 'dart:io';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:tom_d4rt_flutter/tom_d4rt_flutter.dart';
@@ -58,7 +58,7 @@ void main() {
     'GHI38-F1: a proxied override returning a script list hands native code '
     'a List<SuggestionSpan> [2026-11-11]',
     () async {
-      final config = SourceFlutterD4rt().execute<SpellCheckConfiguration>(
+      final config = FlutterD4rt().execute<SpellCheckConfiguration>(
         _script,
       );
       final service = config.spellCheckService!;

@@ -8,7 +8,7 @@
 // `RadioMenuButton<dynamic>`; Dart's covariance check on a function-typed
 // field then throws `type '(int?) => Future<void>' is not a subtype of type
 // '((dynamic) => void)?'`. Native Dart prints the lines below.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('=== RadioMenuButton.onChanged ===');

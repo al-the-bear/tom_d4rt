@@ -2,7 +2,7 @@
 // D4rt test script: Deep Demo for PointerChange from dart:ui
 // PointerChange describes the type of change in pointer state
 import 'dart:ui';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ═══════════════════════════════════════════════════════════════════════════
 // GLOBAL HELPER FUNCTIONS (declared before build)

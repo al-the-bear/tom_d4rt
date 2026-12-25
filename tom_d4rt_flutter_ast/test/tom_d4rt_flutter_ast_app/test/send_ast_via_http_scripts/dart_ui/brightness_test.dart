@@ -2,7 +2,7 @@
 // D4rt test script: Deep Demo for Brightness from dart:ui
 // Brightness enum defines light/dark schemes — fundamental to theming
 import 'dart:ui' as ui;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('=== Brightness Deep Demo ===');

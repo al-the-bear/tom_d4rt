@@ -35,7 +35,7 @@
 //   13. Footer
 // =============================================================================
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ---------------------------------------------------------------------------
 // Palette — soft, paper-like tones with a single accent for highlights.

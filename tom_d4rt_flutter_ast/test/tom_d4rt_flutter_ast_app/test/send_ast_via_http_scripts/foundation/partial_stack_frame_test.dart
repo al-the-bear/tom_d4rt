@@ -3,7 +3,7 @@
 // Deep Demo: Visual demonstration of PartialStackFrame fields, matching semantics,
 // platform-specific behavior, and integration with StackFrame & FlutterError filters.
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('PartialStackFrame Deep Demo executing');

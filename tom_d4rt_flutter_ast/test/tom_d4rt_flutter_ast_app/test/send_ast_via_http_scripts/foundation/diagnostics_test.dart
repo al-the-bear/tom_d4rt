@@ -8,7 +8,7 @@
 // styled monospace tree visualisations — the strings are hand-synthesised so
 // the layout matches what `toStringDeep` typically produces, without depending
 // on actual runtime dumps.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   // ============================================================================

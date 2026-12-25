@@ -4,7 +4,7 @@
 // gestures used during text selection: single tap, double tap,
 // long press, force press, and drag selection. It maps raw gestures
 // to text-editing semantics and delegates to callbacks.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('TextSelectionGestureDetector Deep Demo executing');

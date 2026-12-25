@@ -11,10 +11,10 @@
 // mood hero, four form rows, a receipt summary that hides skipped rows,
 // a completeness meter, and a teaching grid.
 //
-// Only `package:flutter/material.dart` is imported.  `debugPrint` is
+// Only `package:material_ui/material_ui.dart` is imported.  `debugPrint` is
 // re-exported from material, so we do not need to import foundation.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ---------------------------------------------------------------------------
 // Palette — cheerful teal + coral + cream.  Avoids slate/indigo because

@@ -6,7 +6,7 @@
 // boxShadow, shape), ShapeDecoration, combined tween usage with
 // AnimatedBuilder, DecorationImage interpolation, and real-world
 // animation patterns.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('DecorationTween Deep Demo executing');

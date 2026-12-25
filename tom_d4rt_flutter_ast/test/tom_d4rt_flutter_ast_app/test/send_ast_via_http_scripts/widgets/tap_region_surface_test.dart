@@ -4,7 +4,7 @@
 // surface for TapRegion descendants. It is the host that provides the
 // RenderTapRegionSurface — the render object that actually intercepts
 // pointer events and evaluates which regions are "inside" or "outside".
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('TapRegionSurface Deep Demo executing');

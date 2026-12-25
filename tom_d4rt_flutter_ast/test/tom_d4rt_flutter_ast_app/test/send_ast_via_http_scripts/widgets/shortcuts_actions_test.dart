@@ -3,7 +3,7 @@
 // Covers Shortcuts widget, Actions widget, Intent, Action<T>, ActivateIntent,
 // DismissIntent, LogicalKeySet bindings, CallbackAction, FocusableActionDetector.
 // Visualizes the keyboard event -> Shortcut -> Intent -> Action pipeline.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
 dynamic build(BuildContext context) {

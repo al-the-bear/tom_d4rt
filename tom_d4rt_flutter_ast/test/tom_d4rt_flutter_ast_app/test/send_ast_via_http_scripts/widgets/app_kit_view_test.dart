@@ -10,7 +10,7 @@
 // widget), but the underlying NSView never exists, so we wrap usage in a
 // runtime platform guard that is friendly to widget tests / d4rt harnesses.
 // =============================================================================
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('=== AppKitView Deep Demo executing ===');

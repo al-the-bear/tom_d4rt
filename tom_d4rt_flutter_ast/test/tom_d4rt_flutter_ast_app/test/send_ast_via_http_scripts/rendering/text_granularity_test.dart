@@ -19,7 +19,7 @@
 // that typically map to it, calls out pitfalls (line vs paragraph in
 // soft-wrapped text, document boundaries across multiple controllers,
 // locale-dependent word boundaries), and demonstrates three concrete recipes.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/rendering.dart';
 
 // Sample paragraph used by the granularity highlight strip. It is rich

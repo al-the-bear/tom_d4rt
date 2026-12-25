@@ -26,13 +26,13 @@ library;
 
 import 'dart:io';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:path/path.dart' as p;
 import 'package:tom_d4rt/d4rt.dart' show D4rtDiag;
 import 'package:tom_d4rt_flutter/tom_d4rt_flutter.dart';
 
-late SourceFlutterD4rt _d4rt;
+late FlutterD4rt _d4rt;
 
 String _mainPath(String sample) {
   final candidates = <String>[
@@ -110,7 +110,7 @@ Future<_Sample> _measuredUpdate(
 
 void main() {
   setUp(() {
-    _d4rt = SourceFlutterD4rt();
+    _d4rt = FlutterD4rt();
   });
 
   for (final sample in const [
@@ -214,7 +214,7 @@ void main() {
 
 /// Host that interprets the sample exactly once (like a real `SampleAppPage`).
 class _Host extends StatefulWidget {
-  final SourceFlutterD4rt d4rt;
+  final FlutterD4rt d4rt;
   final String mainPath;
   const _Host({required this.d4rt, required this.mainPath});
 

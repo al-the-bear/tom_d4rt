@@ -5,8 +5,8 @@ emits. They solve unrelated problems and have different lifecycles, so it is
 easy to confuse them:
 
 | Allowlist | Lives in | Authored by | Feeds | Purpose |
-|-----------|----------|-------------|-------|---------|
-| **Relaxer allowlist** | `doc/corpus_relaxer_allowlist.yaml` | **auto-generated** by `scan_corpus_types` | `BridgeConfig.additionalRelaxerTypes` | Cap combinatorial relaxer/RC-2 generation to the type-args a corpus actually uses. |
+| --- | --- | --- | --- | --- |
+| **Relaxer allowlist** | `doc/corpus_relaxer_allowlist.yaml` | **auto-generated** by `scan_corpus_types` | `BridgeConfig.additionalRelaxerTypes` | Cap combinatorial relaxer and generic constructor generation to the type-args a corpus actually uses. |
 | **Deprecated allowlist** | per-module `deprecatedAllowlist:` in `buildkit.yaml` | **hand-authored** | `ModuleConfig.deprecatedAllowlist` | Opt one `@Deprecated` symbol back in without flooding the bridge. |
 
 The first is the one you literally **regenerate** (it is a build artifact); the
@@ -29,7 +29,7 @@ class — which dominates generated size for a large surface like flutter-materi
 Flipping `generateAllRelaxers: false` gates the B/C switch families down to the
 union of:
 
-```
+```text
 genericExtractionSites ∪ relaxerClasses ∪ additionalRelaxerTypes
 ```
 
@@ -95,7 +95,7 @@ dart run tom_d4rt_generator:scan_corpus_types \
 CLI options (`bin/scan_corpus_types.dart`):
 
 | Flag | Default | Meaning |
-|------|---------|---------|
+| --- | --- | --- |
 | `--corpus` / `-c` | *(required)* | Directory of D4rt scripts to scan (recursive, `.dart` files). |
 | `--output` / `-o` | stdout | Output file. Omit to print to stdout. |
 | `--format` / `-f` | `yaml` | `yaml` (the `additionalRelaxerTypes:` block, with header) or `text` (plain sorted names, for diffing/piping). |
@@ -141,7 +141,7 @@ top-level symbol back in by simple name, leaving the rest excluded.
 ```yaml
 modules:
   - name: material
-    barrelImport: package:flutter/material.dart
+    barrelImport: package:material_ui/material_ui.dart
     outputPath: lib/src/bridges/material_bridges.b.dart
     deprecatedAllowlist:
       - RaisedButton

@@ -5,13 +5,18 @@ publish_to: 'none'
 version: 1.0.0+1
 
 environment:
-  sdk: ^3.11.4
+  sdk: ^3.14.0
+  flutter: ">=3.50.0"
 
 dependencies:
   flutter:
     sdk: flutter
+  # Flutter 3.50 moved Material and Cupertino into these packages; the host UI
+  # is built from them, the library the bridges are generated from.
+  material_ui: ^1.14.0
+  cupertino_ui: ^1.1.8
   tom_d4rt_flutter:
-    path: ../..  # parent library — provides SourceFlutterD4rt + all Flutter bridges
+    path: ../..  # parent library — provides FlutterD4rt + all Flutter bridges
   # SCD139 — declared because this app names `IsolatePermission` directly, to
   # grant the corpus the `dart:isolate` access the source line gates. The
   # version floor is deliberately loose: the parent library pins the

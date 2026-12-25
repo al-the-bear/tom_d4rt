@@ -2,7 +2,7 @@
 // 3x3 box borders are painted thicker so the structure is visible at a
 // glance. Selection state is purely cosmetic — actual mutation lives in
 // the parent SudokuHome state.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'puzzles.dart';
 

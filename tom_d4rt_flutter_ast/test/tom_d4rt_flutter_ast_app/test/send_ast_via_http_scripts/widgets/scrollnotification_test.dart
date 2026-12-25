@@ -43,7 +43,7 @@
 // stays a static poster suitable for D4rt's single-shot `build()`.
 import 'dart:math' as math;
 import 'dart:ui' show FontFeature, PathMetric;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/painting.dart';
 import 'package:flutter/widgets.dart';
 

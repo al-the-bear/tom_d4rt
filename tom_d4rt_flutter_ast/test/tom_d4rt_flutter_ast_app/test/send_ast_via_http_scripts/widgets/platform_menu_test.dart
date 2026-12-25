@@ -5,7 +5,7 @@
 // PlatformMenuEntry children (PlatformMenuItem, PlatformMenuItemGroup,
 // or nested PlatformMenu) and presents them as a drop-down or
 // fly-out submenu rendered by the host OS.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
 dynamic build(BuildContext context) {

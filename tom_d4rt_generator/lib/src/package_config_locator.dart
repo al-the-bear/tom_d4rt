@@ -1,6 +1,6 @@
 /// Where a Dart project's packages resolve: the effective
 /// `.dart_tool/package_config.json`, which for a member of a pub workspace is
-/// the workspace root's, not the member's own (ghissues84, GitHub #26).
+/// the workspace root's, not the member's own (GitHub #26).
 ///
 /// Every reader of the package config in the generator goes through
 /// [effectivePackageConfig] and [packageRootsFromConfig], so a workspace

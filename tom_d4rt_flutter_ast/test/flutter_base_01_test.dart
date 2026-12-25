@@ -35,6 +35,8 @@ void main() {
   // ANIMATION PACKAGE TESTS (2 files)
   // ============================================================
   group('animation/', () {
+    // Alias test: the script imports the deprecated package:flutter/material.dart
+    // on purpose (it loads the material_ui bridges); keep its old form.
     test('curve_test.dart', () async {
       final result = await SendTestRunner.send('animation/curve_test.dart');
       SendTestRunner.expectSuccess(result);
@@ -50,6 +52,8 @@ void main() {
   // CUPERTINO PACKAGE TESTS (14 files)
   // ============================================================
   group('cupertino/', () {
+    // Alias test: the script imports the deprecated package:flutter/cupertino.dart
+    // and material.dart on purpose (they load the standalone bridges).
     test('button_test.dart', () async {
       final result = await SendTestRunner.send('cupertino/button_test.dart');
       SendTestRunner.expectSuccess(result);

@@ -177,7 +177,7 @@ Future<BridgeFreshness> checkBridgeFreshness(String projectPath) async {
   // `generateBridges` runs `dart pub get` for a package without a package
   // config. That is a subprocess, which no `dart:io` overlay can redirect, and
   // it would rewrite `pubspec.lock` in place. An unresolved package is refused.
-  // ghissues84: a pub workspace member is resolved through the root's config.
+  // A pub workspace member is resolved through the root's config.
   if (effectivePackageConfig(packageRoot) == null) {
     return BridgeFreshness(
       checked: const [],

@@ -7,7 +7,7 @@
 // Each row uses a stable `Key` (`row-tip`, `row-grand`, `row-each`)
 // so tests can assert against the rendered value without depending
 // on the surrounding label text.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'currency.dart';
 

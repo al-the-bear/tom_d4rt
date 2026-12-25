@@ -3,7 +3,7 @@
 // Covers: Paint configuration with Canvas drawing operations
 // Shows how Paint properties affect visual output on Canvas
 import 'dart:ui' as ui;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('=== Paint & Canvas Interaction Deep Demo ===');

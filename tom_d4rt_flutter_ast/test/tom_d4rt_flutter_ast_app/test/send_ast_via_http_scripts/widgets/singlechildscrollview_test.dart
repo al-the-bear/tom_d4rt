@@ -3,7 +3,7 @@
 // and decision matrix versus ListView / CustomScrollView / NestedScrollView.
 // ignore_for_file: unused_field, unused_local_variable, unused_element, unused_element_parameter, unused_import, unnecessary_import, prefer_const_constructors, prefer_const_literals_to_create_immutables, sort_child_properties_last, deprecated_member_use, prefer_interpolation_to_compose_strings, avoid_unnecessary_containers, no_leading_underscores_for_local_identifiers
 
-import "package:flutter/material.dart";
+import "package:material_ui/material_ui.dart";
 import "package:flutter/widgets.dart";
 import "package:flutter/painting.dart";
 import "package:flutter/foundation.dart";

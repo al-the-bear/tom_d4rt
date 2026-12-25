@@ -1,6 +1,6 @@
 // ignore_for_file: avoid_print
 // Deep demo: RawKeyEventDataMacOs — macOS raw keyboard event data
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ─────────────────────────────────────────────────────────────
 // Color palette: Charcoal Blue / Ice Gray

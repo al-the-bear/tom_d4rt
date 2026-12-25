@@ -1,7 +1,7 @@
 // ignore_for_file: avoid_print, deprecated_member_use, sort_child_properties_last
 // D4rt test script: Tests TweenSequence and TweenSequenceItem from animation
 // Deep Demo: Visual demonstration of multi-stage tween sequences with weights and curves
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('TweenSequence Deep Demo executing');

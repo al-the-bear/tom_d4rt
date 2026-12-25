@@ -8,7 +8,7 @@
 // Note on imports: SelectionChangedCause (from package:flutter/services.dart)
 // is re-exported transitively via material.dart -> widgets.dart, so we only
 // list the higher-level imports here to keep the analyzer clean.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/rendering.dart';
 
 dynamic build(BuildContext context) {

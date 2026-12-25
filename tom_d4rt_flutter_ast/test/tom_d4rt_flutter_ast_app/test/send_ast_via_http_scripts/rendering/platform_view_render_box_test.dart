@@ -20,7 +20,7 @@
 // channels. This demo therefore renders illustrative diagrams,
 // guidance and decision tables, guarded by the runtime platform.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ═══════════════════════════════════════════════════════════════════════════
 // PALETTE / DESIGN TOKENS

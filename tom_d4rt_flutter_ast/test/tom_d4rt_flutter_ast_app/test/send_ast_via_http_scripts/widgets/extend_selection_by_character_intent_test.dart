@@ -11,7 +11,7 @@
 //
 // Theme : Forest Teal (#004D40) / Mint Frost (#E0F2F1)
 // Prefix: ec
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ─────────────────────── palette ───────────────────────────────────
 const Color _ecPrimary = Color(0xFF004D40);

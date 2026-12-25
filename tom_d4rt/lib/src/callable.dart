@@ -35,7 +35,7 @@ abstract class Callable {
   ]);
 }
 
-/// ghissues92 (GitHub #13): Dart's implicit noSuchMethod forwarder - an
+/// GitHub #13: Dart's implicit noSuchMethod forwarder - an
 /// abstract [member] (method, getter or setter) bound to [instance], whose
 /// class has a noSuchMethod other than Object's. A call hands noSuchMethod
 /// the Invocation the member's kind makes: `Invocation.getter(#name)`,
@@ -80,7 +80,7 @@ class NoSuchMethodForwarder implements Callable {
   }
 }
 
-/// ghissues48 (GitHub #15): a generic function, method or bridged function
+/// GitHub #15: a generic function, method or bridged function
 /// referenced with explicit type arguments - `typeOf<List<int?>>`,
 /// `obj.m<int>` - without being called. A call runs [target] with
 /// [typeArguments], as `typeOf<List<int?>>()` would; Dart allows no further
@@ -222,7 +222,7 @@ class InterpretedFunction implements Callable {
 
   /// Extract type parameter bounds from a [TypeParameterList].
   ///
-  /// SCE130: [lenient] records an unresolvable bound as `null` instead of
+  /// [lenient] records an unresolvable bound as `null` instead of
   /// rethrowing. PASS 1 passes it; pass 2 does not, and the asymmetry is the
   /// fix rather than a softening of it.
   ///
@@ -278,7 +278,7 @@ class InterpretedFunction implements Callable {
               "[InterpretedFunction._extractTypeParameterBounds] Failed to resolve bound for '$paramName': $e",
             );
           }
-          // SCE130: lenient in pass 1, strict in pass 2. See the doc above.
+          // Lenient in pass 1, strict in pass 2. See the doc above.
           if (!lenient) rethrow;
           bound = null;
         }
@@ -322,8 +322,8 @@ class InterpretedFunction implements Callable {
         );
       }
     } else if (typeNode is RecordTypeAnnotation) {
-      // DFUB5: structural record type (also usable as a type-parameter bound).
-      // ghissues23: a field keeps its `?` (NullableRuntimeType).
+      // Structural record type (also usable as a type-parameter bound).
+      // A field keeps its `?` (NullableRuntimeType).
       RuntimeType fieldType(TypeAnnotation type) {
         final resolved = _resolveTypeAnnotationDynamic(type, env);
         return type.question != null ? NullableRuntimeType(resolved) : resolved;
@@ -344,7 +344,7 @@ class InterpretedFunction implements Callable {
         namedFieldTypes: named,
       );
     } else if (typeNode is GenericFunctionType) {
-      // DFUB5: structural function type.
+      // Structural function type.
       final returnTypeNode = typeNode.returnType;
       final returnType = returnTypeNode == null
           ? const NamedRuntimeType('dynamic')
@@ -375,7 +375,7 @@ class InterpretedFunction implements Callable {
     }
   }
 
-  /// DFUB5: resolve a single formal parameter's declared type, falling back to
+  /// Resolve a single formal parameter's declared type, falling back to
   /// `dynamic` when unannotated or unresolvable.
   static RuntimeType _paramRuntimeType(FormalParameter param, Environment env) {
     // A function-typed parameter (`int cb(String)`) carries its RETURN type in
@@ -423,7 +423,7 @@ class InterpretedFunction implements Callable {
   /// The value to bind to a for-each loop variable for one iteration, checked
   /// against the variable's written type.
   ///
-  /// SCD63: a typed for-each variable used to bind whatever the iterable
+  /// A typed for-each variable used to bind whatever the iterable
   /// produced — `for (final int x in [1, 'two', 3])` ran its body with a String
   /// in a variable its own declaration rules out, and the body then computed a
   /// wrong value rather than failing (`x + 1` concatenated). Real Dart raises
@@ -480,8 +480,8 @@ class InterpretedFunction implements Callable {
   /// construct is the point of [D4rtTypeError]: an `on TypeError` clause in a
   /// script ported from Dart should see what Dart would have shown it.
   ///
-  /// SCC29 wrote this for parameter binding; SCD63 made the for-each loop
-  /// variable the second caller. It is deliberately NOT the `is` predicate
+  /// Its callers are parameter binding and the for-each loop variable. It is
+  /// deliberately NOT the `is` predicate
   /// (`_valueHasType` in the visitor): `is` is a QUESTION, which must answer
   /// "no" when it cannot resolve the type, while this is a BINDING CHECK, which
   /// must wave through what it cannot resolve — and which has a conversion in
@@ -520,7 +520,7 @@ class InterpretedFunction implements Callable {
   /// the type actually supplied), and the structural function/record
   /// annotations whose comparison is a larger question than this check.
   ///
-  /// Split out from [checkBindingType] by SCD63 so a for-each loop can resolve
+  /// Kept apart from [checkBindingType] so a for-each loop can resolve
   /// its annotation once and check every element against the result. That is
   /// not a micro-optimisation: on a 200 000-element typed loop the resolution
   /// measured ~86% of the check's total cost (+16% over an unchecked loop, of
@@ -533,7 +533,7 @@ class InterpretedFunction implements Callable {
   }) {
     // An unannotated binding admits anything.
     if (typeNode == null) return null;
-    // DFIN5 (dguc8): a RECORD annotation is checked structurally. A record's
+    // A RECORD annotation is checked structurally. A record's
     // runtime type is exact (its fields' values are known), so the comparison
     // cannot reject a correct program the way a function-type check would.
     if (typeNode is RecordTypeAnnotation) {
@@ -577,7 +577,7 @@ class InterpretedFunction implements Callable {
     // caller actually supplied.
     if (declaredType is TypeParameter) return null;
 
-    // ghissues48: a type parameter bound to a nullable type - `T` with
+    // A type parameter bound to a nullable type - `T` with
     // `T = int?` from `g<int?>(...)` or `typeOf<int?>` - resolves to a
     // NullableRuntimeType; the binding admits null and checks the rest against
     // the inner type, as a written `int?` annotation does.
@@ -594,16 +594,13 @@ class InterpretedFunction implements Callable {
     }
 
     final declaredName = declaredType.name;
-    // SCD90 removed a by-name repeat of the top-type test that used to stand
-    // here (`declaredName == 'dynamic' || declaredName == 'void'`). It was a
-    // workaround: `BridgedClass.isSubtypeOf` did not treat `dynamic` as a top
-    // type, so a raw generic's unbound `T` — which is spelled `T` and RESOLVES
-    // to `dynamic` — rejected a correct argument. The predicate answers that
-    // question itself now, for every kind of target, so repeating it here would
-    // be a spelling test standing in for a type question, which is the shape
-    // SCC28 spent its whole budget removing. The cheap pre-resolution exit on
-    // the ANNOTATION's lexeme stays: it skips an environment walk, and a
-    // spelling test is the only thing available before resolution.
+    // No by-name top-type test (`declaredName == 'dynamic' || declaredName ==
+    // 'void'`) stands here. A raw generic's unbound `T` is spelled `T` and
+    // RESOLVES to `dynamic`, and the predicate treats `dynamic` as a top type
+    // itself, for every kind of target, so repeating it here would be a
+    // spelling test standing in for a type question. The cheap pre-resolution
+    // exit on the ANNOTATION's lexeme stays: it skips an environment walk, and
+    // a spelling test is the only thing available before resolution.
 
     return ResolvedBinding._(
       declaredType,
@@ -614,7 +611,7 @@ class InterpretedFunction implements Callable {
     );
   }
 
-  /// SCD92: the declared type with its WRITTEN type arguments resolved, or null
+  /// The declared type with its WRITTEN type arguments resolved, or null
   /// when the annotation carries none the check can act on.
   ///
   /// [resolveBinding]'s own resolution goes through
@@ -659,10 +656,10 @@ class InterpretedFunction implements Callable {
   static bool _isUncheckableTypeName(String name) =>
       name == 'dynamic' || name == 'void';
 
-  // DFUB5: cached structural function type for this function.
+  // Cached structural function type for this function.
   FunctionRuntimeType? _cachedCallableRuntimeType;
 
-  /// DFUB5: the structural function type of this callable, used by `is`/`as`
+  /// The structural function type of this callable, used by `is`/`as`
   /// and return-type checks against `T Function(...)` annotations.
   RuntimeType get callableRuntimeType {
     final cached = _cachedCallableRuntimeType;
@@ -699,7 +696,7 @@ class InterpretedFunction implements Callable {
     this._closure,
     this._name, {
     this.isInitializer = false,
-    List<ConstructorInitializer>? constructorInitializers,
+    this._constructorInitializers,
     this.isGetter = false,
     this.isSetter = false,
     this.ownerType,
@@ -709,17 +706,16 @@ class InterpretedFunction implements Callable {
     this.isAsyncGenerator = false,
     this.isFactory = false,
     this.redirectedFactoryTarget,
-    RuntimeType? declaredReturnType,
+    this._declaredReturnType,
     this.isNullable = false,
     this.typeParameterNames = const [],
     this.typeParameterBounds = const {},
-  }) : _constructorInitializers = constructorInitializers,
-       _declaredReturnType = declaredReturnType {
+  }) {
     D4rtDiag.closureAllocs++;
   }
 
   // Constructor for declared functions (top-level or nested, not methods)
-  /// SCE130: [lenientBounds] is passed by PASS 1 only — see
+  /// [lenientBounds] is passed by PASS 1 only — see
   /// [_extractTypeParameterBounds] for why the two passes differ.
   InterpretedFunction.declaration(
     FunctionDeclaration declaration,
@@ -942,7 +938,7 @@ class InterpretedFunction implements Callable {
         "Cannot bind 'this' to a non-method function.",
       );
     }
-    // ghissues92: in a class with a noSuchMethod other than Object's, Dart
+    // In a class with a noSuchMethod other than Object's, Dart
     // implements an abstract member by a forwarder to that noSuchMethod.
     if (isAbstract &&
         instance is InterpretedInstance &&
@@ -967,7 +963,7 @@ class InterpretedFunction implements Callable {
       }
     }
 
-    // G-DOV3-1 FIX: Handle extension type instances - define the representation field
+    // Extension type instances: define the representation field
     // so that `value` (or whatever the field is named) is accessible in the getter/method body
     if (instance is InterpretedExtensionTypeInstance &&
         ownerType is InterpretedExtensionType) {
@@ -1060,7 +1056,7 @@ class InterpretedFunction implements Callable {
       for (final entry in ownerClass.staticSetters.entries) {
         final setterName = entry.key;
         final setter = entry.value;
-        // SCF25: under its setter name, `v=`, so a static getter of the same
+        // Under its setter name, `v=`, so a static getter of the same
         // name keeps its binding and a bare `v = x` finds the setter.
         executionEnvironment.define(Environment.setterKey(setterName), setter);
         if (Logger.isDebug) {
@@ -1086,7 +1082,7 @@ class InterpretedFunction implements Callable {
       // bare-identifier write to a snapshotted field (`value = value + 1`) is
       // propagated back to the class's authoritative static slot, not just the
       // discarded local snapshot. See [Environment.staticFieldSnapshotOwner].
-      // QR1: the parameters and locals defined after this replace the
+      // The parameters and locals defined after this replace the
       // snapshot binding of their name, and are not propagated.
       executionEnvironment.markStaticFieldSnapshot(
         ownerClass,
@@ -1208,7 +1204,7 @@ class InterpretedFunction implements Callable {
             try {
               // Default values evaluated in the *calling* scope (closure of the function)
               visitor.environment = _closure;
-              // setbrace1: a default binds like a field initializer - an
+              // A default binds like a field initializer - an
               // int to a `double` widens, an empty `{}` to a `Set` is a set.
               valueToDefine = ResolvedBinding.fieldValue(
                 actualParam.type,
@@ -1227,7 +1223,7 @@ class InterpretedFunction implements Callable {
           }
         }
 
-        // SCC29: check the argument against the declared parameter type. Only
+        // Check the argument against the declared parameter type. Only
         // for values the caller supplied — see [_checkArgumentType] for why an
         // omitted optional and an evaluated default are deliberately outside
         // the check. This is the one point every call shape funnels through, so
@@ -1242,7 +1238,7 @@ class InterpretedFunction implements Callable {
           );
         }
 
-        // DFUB8: an optional super parameter (`[super.x]` / `{super.x}`) that
+        // An optional super parameter (`[super.x]` / `{super.x}`) that
         // the caller omits and that carries no default in THIS constructor must
         // not be forwarded — otherwise we pass an explicit `null` to the parent
         // constructor and clobber the parent's own default. Skipping the
@@ -1276,7 +1272,7 @@ class InterpretedFunction implements Callable {
           try {
             final thisValue = _closure.get('this');
             if (thisValue is InterpretedInstance) {
-              // nsmset1: no noSuchMethod for the interpreter's own store.
+              // No noSuchMethod for the interpreter's own store.
               thisValue.keepSuperParameter(paramName, valueToDefine);
             } else if (thisValue is RuntimeValue) {
               thisValue.set(paramName, valueToDefine);
@@ -1300,7 +1296,7 @@ class InterpretedFunction implements Callable {
         } else {
           // It's a regular parameter. Define it in the execution environment.
           executionEnvironment.define(paramName, valueToDefine);
-          // ghissues49: the written type, for an extension call on it.
+          // The written type, for an extension call on it.
           final writtenType = actualParam.type;
           if (writtenType != null) {
             executionEnvironment.declareAnnotation(paramName, writtenType);
@@ -1552,7 +1548,7 @@ class InterpretedFunction implements Callable {
                     );
                   }
                 } on RuntimeD4rtException catch (e) {
-                  // SCD34: carry the preserved trace across the re-wrap.
+                  // Carry the preserved trace across the re-wrap.
                   throw RuntimeD4rtException(
                     "Error during bridged super constructor '$superConstructorName': ${e.message}",
                     originalStackTrace: e.originalStackTrace,
@@ -1713,7 +1709,7 @@ class InterpretedFunction implements Callable {
         // constructor which does nothing - no need to call it explicitly
       }
 
-      // RC-5: Implicit super() for bridged superclasses.
+      // Implicit super() for bridged superclasses.
       // When an interpreted class extends a bridged class (e.g., `class CounterNotifier extends ChangeNotifier`)
       // and has no explicit super() call, the bridged default constructor must be invoked
       // to initialize `bridgedSuperObject`. Without this, inherited method lookups fail.
@@ -1738,7 +1734,7 @@ class InterpretedFunction implements Callable {
                 );
               }
             } on RuntimeD4rtException catch (e) {
-              // SCD34: carry the preserved trace across the re-wrap.
+              // Carry the preserved trace across the re-wrap.
               throw RuntimeD4rtException(
                 "Error during implicit bridged super constructor: ${e.message}",
                 originalStackTrace: e.originalStackTrace,
@@ -1879,7 +1875,7 @@ class InterpretedFunction implements Callable {
       // Check if the type implements Comparable
       if (typeArg is BridgedClass) {
         try {
-          // G-DOV2-4 FIX: Add num to the list of comparable types
+          // num joins the list of comparable types
           // num is the supertype of int and double and implements Comparable<num>
           return typeArg.nativeType == String ||
               typeArg.nativeType == int ||
@@ -1890,7 +1886,7 @@ class InterpretedFunction implements Callable {
           return false;
         }
       }
-      // G-DOV2-4 FIX: Add num to the list of comparable types
+      // num joins the list of comparable types
       return typeArg.name == 'String' ||
           typeArg.name == 'int' ||
           typeArg.name == 'double' ||
@@ -2320,7 +2316,7 @@ class InterpretedFunction implements Callable {
           "Redirecting factory target bridged constructor for '$className' returned null unexpectedly.",
         );
       }
-      // SCD98: the bare native, like every other bridged-constructor route.
+      // The bare native, like every other bridged-constructor route.
       return nativeObject;
     }
 
@@ -2332,7 +2328,7 @@ class InterpretedFunction implements Callable {
   // Main engine of the async state machine
   // Scheduled via Future.microtask to start execution
   //
-  // DASY1: an async function resumed after an await runs outside the `call`
+  // An async function resumed after an await runs outside the `call`
   // that started it, so its interpreted frame is no longer on the call stack
   // and an error raised now would leave no trace. Each resumption re-enters
   // the frame for the segment it runs. The segment never awaits (it suspends
@@ -2365,8 +2361,8 @@ class InterpretedFunction implements Callable {
       final previousAsyncState = visitor.currentAsyncState;
 
       // Configure the visitor for the current state: the innermost scope the
-      // node sits in - a loop's, a catch clause's (SCE79), an if-case's
-      // (ghissues62) or a block's (ghissues63). See [_scopeFor].
+      // node sits in - a loop's, a catch clause's, an if-case's
+      //  or a block's. See [_scopeFor].
       visitor.environment = _scopeFor(currentState, currentNode);
       currentState.lastScopedNode = currentNode;
       visitor.currentAsyncState = currentState;
@@ -2376,7 +2372,7 @@ class InterpretedFunction implements Callable {
       // The position a trace reports for this frame, if an error leaves it.
       visitor.callStack.current = currentNode;
 
-      // SCC12: an error that was only passing through a `finally` block resumes
+      // An error that was only passing through a `finally` block resumes
       // here, now that the block has finished — see
       // `AsyncExecutionState.errorAfterFinally`. It is re-dispatched from
       // *outside* the try it was held for, so the search for a handler starts at
@@ -2437,10 +2433,10 @@ class InterpretedFunction implements Callable {
               // If the body is a block, take the first statement
               if (whileNode.body is Block) {
                 currentNode = (whileNode.body as Block).statements.firstOrNull;
-                // SCE102: an empty body leaves `currentNode` null, and this
+                // An empty body leaves `currentNode` null, and this
                 // machine's own loop is `while (currentNode != null)` — so it
                 // would end the FUNCTION, not the loop. Fall back to the loop
-                // node, which is what SCE19 already does at the do-while entry.
+                // node, as the do-while entry does.
                 // Re-entering the while re-evaluates the condition, which is
                 // exactly what `while (c) {}` means.
                 currentNode ??= whileNode;
@@ -2473,7 +2469,7 @@ class InterpretedFunction implements Callable {
           //    (detected by _findNextSequentialNode returning the DoStatement),
           //    we need to evaluate the condition.
 
-          // SCE19: the two arrivals are told apart by `doBodiesStarted`. This
+          // The two arrivals are told apart by `doBodiesStarted`. This
           // used to assume the second one always — the comment that stood here
           // said so, and said what it would cost: "if we entered the loop in a
           // non-standard way, this could fail". Arriving from the statement
@@ -2528,10 +2524,10 @@ class InterpretedFunction implements Callable {
               }
               if (doNode.body is Block) {
                 currentNode = (doNode.body as Block).statements.firstOrNull;
-                // SCE102: an empty body leaves `currentNode` null, and this
+                // An empty body leaves `currentNode` null, and this
                 // machine's own loop is `while (currentNode != null)` — so it
                 // would end the FUNCTION, not the loop. Fall back to the loop
-                // node, which is what SCE19 already does at the do-while entry.
+                // node, as the do-while entry does.
                 // `doBodiesStarted` already holds this node, so re-entering it
                 // evaluates the condition rather than restarting the body.
                 currentNode ??= doNode;
@@ -2545,7 +2541,7 @@ class InterpretedFunction implements Callable {
               Logger.debug(
                 "[StateMachine] DoWhile condition FALSE. Finding node after do-while.",
               );
-              // SCE19: the loop is over, so the next arrival at this node is a
+              // The loop is over, so the next arrival at this node is a
               // fresh entry. A `do` nested in another loop runs again on the
               // outer loop's next iteration, and would otherwise check its
               // condition before its body — the original bug, one level in.
@@ -2574,7 +2570,7 @@ class InterpretedFunction implements Callable {
               "[StateMachine] Detected await for loop, handling natively.",
             );
 
-            // SCE16: `await for` is driven by a StreamIterator — one
+            // `await for` is driven by a StreamIterator — one
             // suspension on `moveNext()` per element — rather than by reading
             // the whole stream into a list and walking it. See
             // AsyncExecutionState.awaitingStreamMoveNext for what that cost.
@@ -2634,7 +2630,7 @@ class InterpretedFunction implements Callable {
                   currentState.awaitForHasElementStack.add(false);
                   // The loop gets its environment and its place on the loop
                   // stack NOW, before the first element: `break` in the body
-                  // needs to find it (SCD4), and so does the binding below.
+                  // needs to find it, and so does the binding below.
                   _beginAwaitForIteration(currentState, forNode);
                   currentState.awaitingStreamMoveNext = true;
                   lastResult = AsyncSuspensionRequest(
@@ -2700,10 +2696,10 @@ class InterpretedFunction implements Callable {
 
                 if (forNode.body is Block) {
                   currentNode = (forNode.body as Block).statements.firstOrNull;
-                  // SCE102: an empty body leaves `currentNode` null, and this
+                  // An empty body leaves `currentNode` null, and this
                   // machine's own loop is `while (currentNode != null)` — so it
                   // would end the FUNCTION, not the loop. Fall back to the loop
-                  // node, which is what SCE19 already does at the do-while entry.
+                  // node, as the do-while entry does.
                   // Re-entering the await-for awaits the next `moveNext`.
                   currentNode ??= forNode;
                 } else {
@@ -2859,7 +2855,7 @@ class InterpretedFunction implements Callable {
                   } else {
                     // Environment doesn't exist yet - create it
                     // Note: node and iterator were already added to stacks above
-                    // ghissues63: the scope at the loop's position.
+                    // The scope at the loop's position.
                     final parentEnv = _scopeFor(currentState, forNode);
                     final newLoopEnvironment = Environment(
                       enclosing: parentEnv,
@@ -2905,10 +2901,10 @@ class InterpretedFunction implements Callable {
                 }
                 if (forNode.body is Block) {
                   currentNode = (forNode.body as Block).statements.firstOrNull;
-                  // SCE102: an empty body leaves `currentNode` null, and this
+                  // An empty body leaves `currentNode` null, and this
                   // machine's own loop is `while (currentNode != null)` — so it
                   // would end the FUNCTION, not the loop. Fall back to the loop
-                  // node, which is what SCE19 already does at the do-while entry.
+                  // node, as the do-while entry does.
                   // Re-entering the for-in advances the iterator.
                   currentNode ??= forNode;
                 } else {
@@ -3162,7 +3158,7 @@ class InterpretedFunction implements Callable {
               if (lastResult is AsyncSuspensionRequest) {
                 // Suspended during the condition
                 Logger.debug("[StateMachine] For loop condition suspended.");
-                // ghissues62: resumed by re-evaluating the condition.
+                // Resumed by re-evaluating the condition.
                 currentState.forConditionsSuspended.add(forNode);
                 // Keep the environment for the suspension logic
               } else if (lastResult is bool) {
@@ -3201,7 +3197,7 @@ class InterpretedFunction implements Callable {
                   // Simulate that we came from the body to trigger the updaters
                   visitor.environment =
                       currentState.environment; // Restore before continuing
-                  // SCE102: this branch had the intent and not the assignment.
+                  // This branch had the intent and not the assignment.
                   // `continue` re-tests `while (currentNode != null)` with
                   // `currentNode` still null, so the machine exited here and
                   // the function returned the condition it had just evaluated.
@@ -3253,7 +3249,7 @@ class InterpretedFunction implements Callable {
           currentState.nextStateIdentifier = currentNode;
           continue;
         } else if (currentNode is Block) {
-          // SCD42: step into a bare block, for the same reason as the labelled
+          // Step into a bare block, for the same reason as the labelled
           // statement above and exactly as the if / for / while bodies already
           // do a few branches down. Accepting it whole hands it to
           // `visitBlock`, which opens a CHILD environment and runs the
@@ -3264,7 +3260,7 @@ class InterpretedFunction implements Callable {
           // log.add(await f()); }` did.
           //
           // Stepping in gives the block's declarations the block's own
-          // environment ([_blockEnvironmentFor], ghissues63), as every block
+          // environment ([_blockEnvironmentFor]), as every block
           // the machine steps into gets: the machine flattens the statement
           // tree, and the scopes are recovered structurally.
           final blockNode = currentNode;
@@ -3315,7 +3311,7 @@ class InterpretedFunction implements Callable {
           Logger.debug("[StateMachine] Handling IfStatement condition.");
           // Evaluate the condition
           Object? conditionResult = ifNode.expression.accept<Object?>(visitor);
-          // ghissues62: an if-case matches its pattern (and guard) against
+          // An if-case matches its pattern (and guard) against
           // the value; its variables are bound in an environment its then
           // branch runs in ([AsyncExecutionState.caseEnvironments]). It was
           // read as a plain condition: "If condition must evaluate to a
@@ -3489,7 +3485,7 @@ class InterpretedFunction implements Callable {
                     " [StateMachine] Future completed successfully with: $futureResult",
                   );
                 }
-                // SCC12: this callback runs *after* the state machine loop's own
+                // This callback runs *after* the state machine loop's own
                 // `finally` has restored `visitor.currentAsyncState`, so by the time
                 // we get here the field is stale — null, for the outermost async
                 // function. Everything below acts on behalf of `currentState`, and
@@ -3507,7 +3503,7 @@ class InterpretedFunction implements Callable {
                 try {
                   // Update the state with the result
                   currentState.lastAwaitResult = futureResult;
-                  // SCC40: also file it against the await site it belongs to, so
+                  // Also file it against the await site it belongs to, so
                   // re-evaluating the statement replays this value at THIS await
                   // and keeps suspending at the ones not yet reached.
                   final resolvedAwaitNode = suspension.awaitNode;
@@ -3577,7 +3573,7 @@ class InterpretedFunction implements Callable {
                       currentNode!, // The node that caused the suspension
                       resolvedAwaitNode: resolvedAwaitNode,
                     );
-                    // SCC40: the per-site cache is scoped to ONE evaluation of
+                    // The per-site cache is scoped to ONE evaluation of
                     // the suspended statement. Once that evaluation is done the
                     // entries must go, because a loop body re-enters the
                     // identical AST node and would otherwise replay the previous
@@ -3623,10 +3619,10 @@ class InterpretedFunction implements Callable {
           currentState.currentError = null;
           currentState.currentStackTrace = null;
 
-          // SCD121: a statement that was being re-run to replay its resolved
+          // A statement that was being re-run to replay its resolved
           // await sites has now completed without suspending, so that
-          // evaluation is over and its per-site cache must go. SCC40 scoped
-          // this cache to ONE evaluation of ONE statement for a reason: a loop
+          // evaluation is over and its per-site cache must go. The cache is
+          // scoped to ONE evaluation of ONE statement for a reason: a loop
           // body re-enters the identical AST node, and a surviving entry would
           // replay the previous iteration's value. The await callback clears it
           // on the routes that finish inside `_determineNextNodeAfterAwait`
@@ -3650,7 +3646,7 @@ class InterpretedFunction implements Callable {
           currentState.nextStateIdentifier = currentNode;
         }
       } on ReturnException catch (e) {
-        // SCF6: a return replaces any break / continue still waiting for the
+        // A return replaces any break / continue still waiting for the
         // finallys it crossed — Dart's rule for an abrupt completion raised
         // inside a finally.
         currentState.pendingJump = null;
@@ -3660,10 +3656,10 @@ class InterpretedFunction implements Callable {
             " [StateMachine] Caught ReturnException. Completing with: ${e.value}",
           );
         }
-        // SCE139: a `return` whose expression held awaits finishes by throwing
+        // A `return` whose expression held awaits finishes by throwing
         // from HERE, not through the `else` branch above, so this is the only
         // place that can see that evaluation end. The per-site cache is scoped
-        // to one evaluation (SCC40) and must not outlive it — a finally block
+        // to one evaluation and must not outlive it — a finally block
         // this return is about to be diverted into keeps the state running.
         if (currentState.resumingStatementHasMoreAwaits) {
           currentState.resumingStatementHasMoreAwaits = false;
@@ -3671,7 +3667,7 @@ class InterpretedFunction implements Callable {
         }
         TryStatement? currentTry =
             currentState.activeTryStatement; // Use currentState
-        // SCE78: a return issued BY this try's own finally, rather than held
+        // A return issued BY this try's own finally, rather than held
         // FOR it.
         //
         // The branch below stores the value and jumps to the finally's first
@@ -3687,10 +3683,9 @@ class InterpretedFunction implements Callable {
         // value is the function's result. The finally has already run — we are
         // standing in it — so there is nothing left to run before completing.
         //
-        // Structural, per SCD41's recorded decision and the way SCD43 fixed the
-        // error half of this: whether the return sits inside this try's finally
-        // is a property of the AST, not of what else has run, so it needs no
-        // new field on `AsyncExecutionState`.
+        // Structural, like the error half of this rule: whether the return
+        // sits inside this try's finally is a property of the AST, not of what
+        // else has run, so it needs no new field on `AsyncExecutionState`.
         if (currentTry != null &&
             currentTry.finallyBlock != null &&
             _isInsideFinallyBlockOf(currentNode, currentTry)) {
@@ -3701,7 +3696,7 @@ class InterpretedFunction implements Callable {
           currentState.returnAfterFinally = null;
 
           // The return still has to leave through any ENCLOSING try's finally,
-          // exactly as SCD43's error half continues its search outside the try
+          // exactly as the error half continues its search outside the try
           // whose finally raised. Completing here instead was measurably wrong:
           // `try { try { throw X } finally { return 1; } } finally { return 2; }`
           // answered 1 where Dart answers 2, because the outer finally never
@@ -3744,7 +3739,7 @@ class InterpretedFunction implements Callable {
         }
         return; // Stop the state machine
       } on BreakException catch (e) {
-        // SCD4: the statement a break leaves is found in the AST, not taken
+        // The statement a break leaves is found in the AST, not taken
         // from the top of a stack — see `_jumpTarget`.
         final from = currentNode!;
         final target = _jumpTarget(from, e.label, isContinue: false);
@@ -3809,7 +3804,7 @@ class InterpretedFunction implements Callable {
         // Other error during state execution (SYNC)
 
         _recordAsyncEscape(visitor, error);
-        // ghissues62: a re-run statement that ends in an error (`throw await
+        // A re-run statement that ends in an error (`throw await
         // f()`) has finished its evaluation too; its per-site cache must not
         // replay into the next evaluation of the same node.
         if (currentState.resumingStatementHasMoreAwaits) {
@@ -3866,8 +3861,8 @@ class InterpretedFunction implements Callable {
       }
     }
 
-    // SCD40: an error held across a finally block must survive to the end of
-    // the function. SCC12 parks it on `errorAfterFinally` so the main loop's
+    // An error held across a finally block must survive to the end of
+    // the function. It is parked on `errorAfterFinally` so the main loop's
     // per-statement clearing of `currentError` cannot drop it, and
     // `_findNextSequentialNode` re-raises it when the finally block ends — but
     // only by handing it to the NEXT node. When the try is the last thing in
@@ -3995,7 +3990,7 @@ class InterpretedFunction implements Callable {
     });
   }
 
-  /// DASY1: an error raised in an async function's resumed segment is traced
+  /// An error raised in an async function's resumed segment is traced
   /// like one leaving a synchronous call, against the frame [_runStateMachine]
   /// re-entered for the segment. The value the function's Future fails with is
   /// the unwrapped one, so that carries the trace as well. An error that
@@ -4017,7 +4012,7 @@ class InterpretedFunction implements Callable {
     AstNode nodeWhereErrorOccurred,
   ) {
     _recordAsyncEscape(visitor, state.currentError);
-    // SCF6: an error that escapes the finally a pending break / continue is
+    // An error that escapes the finally a pending break / continue is
     // running replaces the jump, as Dart replaces any abrupt completion. One
     // caught by a try written INSIDE that finally is local to it and leaves
     // the jump waiting.
@@ -4035,11 +4030,11 @@ class InterpretedFunction implements Callable {
       error = error.originalThrownValue;
     }
     final stackTrace = state.currentStackTrace;
-    // ghissues12: a native error thrown behind a bridged call arrives wrapped
+    // A native error thrown behind a bridged call arrives wrapped
     // in a RuntimeD4rtException carrying it. The catch clause is chosen for,
     // and binds, the native error and its own trace, as `visitTryStatement`
-    // does for a synchronous body (OPEN B.5, SCC11); `on FormatException` and
-    // `e is UnsupportedError` missed it in an `async` function. An error no
+    // does for a synchronous body, so `on FormatException` and
+    // `e is UnsupportedError` match it in an `async` function too. An error no
     // clause takes propagates as it arrived.
     final caught =
         error is RuntimeD4rtException && error.originalException != null
@@ -4065,12 +4060,13 @@ class InterpretedFunction implements Callable {
     );
 
     // If this is a rethrow and we found the same try statement, look for an outer one
-    // SCD41: the try a `rethrow` must skip is the one whose CATCH CLAUSE
-    // lexically contains it, which the AST answers directly. It used to be
-    // read from `state.activeTryStatement` -- a single mutable field that any
-    // try completing in between clears. Then the test below failed, the error
-    // was re-offered to the same try, its catch rethrew again, and the function
-    // HUNG. A nested `try` inside a catch block is enough to trigger it.
+    // The try a `rethrow` must skip is the one whose CATCH CLAUSE
+    // lexically contains it, which the AST answers directly. It is not read
+    // from `state.activeTryStatement` -- a single mutable field that any try
+    // completing in between clears. With that field the test below would
+    // fail, the error would be re-offered to the same try, its catch would
+    // rethrow again, and the function would HANG. A nested `try` inside a
+    // catch block is enough to trigger it.
     //
     // Deliberately NOT fixed by making that field a stack: its only
     // load-bearing read is this one, the answer is structural, and a stack
@@ -4088,10 +4084,10 @@ class InterpretedFunction implements Callable {
       Logger.debug(
         " [_handleAsyncError] Rethrow detected - skipping current try/catch and looking for outer one",
       );
-      // SCE205: NOT past a try that still has a finally to run. Dart runs a
+      // NOT past a try that still has a finally to run. Dart runs a
       // try's finally before an exception leaves it, including one leaving by
       // `rethrow` from that try's own catch; stepping over the owner skipped
-      // it by construction. Kept in the search instead, SCD169's rule takes
+      // it by construction. Kept in the search, the own-catch rule takes
       // over: the error came from one of this try's catch clauses, so none of
       // them may match, and the `matchingCatchClause == null` branch runs the
       // finally and then releases the error outward. Only when the owner is
@@ -4110,7 +4106,7 @@ class InterpretedFunction implements Callable {
       state.isCurrentlyRethrowing = false;
     }
 
-    // SCD43: an error raised INSIDE a try's own finally block must be offered
+    // An error raised INSIDE a try's own finally block must be offered
     // to the try enclosing that try. Without this the search returned the very
     // try whose finally was running, the machine scheduled that finally again,
     // and it threw again -- the program never completed.
@@ -4118,7 +4114,7 @@ class InterpretedFunction implements Callable {
     // The held error is dropped in the same step, and that is the language
     // rule rather than bookkeeping: Dart specifies that an exception raised in
     // a finally REPLACES one propagating from the try body, and the replaced
-    // one is lost. Leaving scd40's hold in place would make the ORIGINAL
+    // one is lost. Leaving the held error in place would make the ORIGINAL
     // surface at the state machine's terminal exits -- a fix that stops the
     // loop and still answers wrongly.
     final finallyOwner = _tryOwningFinallyBlockOf(nodeWhereErrorOccurred);
@@ -4140,13 +4136,13 @@ class InterpretedFunction implements Callable {
       enclosingTry = _findEnclosingTryStatement(enclosingTry.parent);
     }
 
-    // SCC12: walk outward past every try that cannot do anything with the error.
+    // Walk outward past every try that cannot do anything with the error.
     // A try with no catch clauses and no (non-empty) finally block is not a
     // handler, and the search has to continue at the try enclosing *it* — the
-    // single-level lookup used to stop there and propagate straight to the
-    // function's Future, so an enclosing `catch` in the same function never ran.
+    // search does not stop there, which would propagate straight to the
+    // function's Future and skip an enclosing `catch` in the same function.
     //
-    // SCD169 widened the first condition. A try whose catch clauses are all
+    // The first condition is wider still. A try whose catch clauses are all
     // INELIGIBLE — because the error came from one of them — is equally not a
     // handler, and the search has to continue outside it. A try that still has
     // a finally is not skipped here: it can do something with the error, and
@@ -4177,19 +4173,19 @@ class InterpretedFunction implements Callable {
 
       // 2. Find a matching CatchClause (simplified: take the first one)
       //
-      // SCC31: except for an undefined name, which no clause may claim. The
+      // Except for an undefined name, which no clause may claim. The
       // guard has to be here as well as in `visitTryStatement` — this path is
       // the one an `async` function takes, and it does not type-match at all,
       // so without it a typo inside an `async` body was swallowed even by a
       // clause as specific as `on FormatException`.
-      // SCD41: ask the SAME question the synchronous path asks. This used to
-      // be `catchClauses.first` with a comment admitting it was "simplified",
-      // so `on StateError catch` ran for an `ArgumentError` and a clause that
-      // must not match caught anyway -- the same script behaving differently
-      // depending only on whether the enclosing function is `async`.
-      // `selectCatchClause` also owns the SCC31 undefined-name rule, so the
-      // guard that used to sit here inline lives in one place now.
-      // SCD169: no clause of this try may claim an error that came from one of
+      // Ask the SAME question the synchronous path asks. Taking
+      // `catchClauses.first` would run `on StateError catch` for an
+      // `ArgumentError`, so a clause that must not match would catch anyway --
+      // the same script behaving differently depending only on whether the
+      // enclosing function is `async`.
+      // `selectCatchClause` also owns the undefined-name rule, so that guard
+      // lives in one place.
+      // No clause of this try may claim an error that came from one of
       // its OWN catch blocks. Without this the machine re-entered the clause
       // that had just thrown, forever.
       if (enclosingTry.catchClauses.isNotEmpty &&
@@ -4216,7 +4212,7 @@ class InterpretedFunction implements Callable {
           .statements
           .firstOrNull; // Start of the catch block
 
-      // SCC22: an *empty* catch body has no first statement, and a null
+      // An *empty* catch body has no first statement, and a null
       // `nextStateIdentifier` stops the state machine — the async function was
       // abandoned where the catch would have started and resolved to whatever
       // happened to be in `lastResult`. Swallowing an error with `catch (e) {}`
@@ -4253,7 +4249,7 @@ class InterpretedFunction implements Callable {
       // and ready to handle potential rethrow statements
       state.isHandlingErrorForRethrow = true;
 
-      // SCE79: the catch block gets its OWN environment, as
+      // The catch block gets its OWN environment, as
       // `visitTryStatement` has always given the synchronous path.
       //
       // This used to define the exception variable in the FUNCTION's
@@ -4328,7 +4324,7 @@ class InterpretedFunction implements Callable {
         state.nextStateIdentifier =
             enclosingTry.finallyBlock!.statements.firstOrNull;
 
-        // SCC12: hold the error on the state instead of leaving it in
+        // Hold the error on the state instead of leaving it in
         // `currentError`. The main loop clears `currentError` after every
         // statement that completes normally, so an error parked there does not
         // survive even the first statement of the finally block — it was dropped
@@ -4368,11 +4364,12 @@ class InterpretedFunction implements Callable {
   /// break. With one it is the statement the label is written on, which for a
   /// continue must be a loop.
   ///
-  /// SCD4: this used to be "whatever loop is on top of `loopNodeStack`". Only
-  /// `for` loops are pushed there, so `while` and `do` could not be left at
-  /// all, a break in a `while` nested in a `for` left the `for`, and labels
-  /// were ignored. The AST says which statement a jump targets; asking it
-  /// makes the answer independent of what the loops happened to push.
+  /// It is not "whatever loop is on top of `loopNodeStack`". Only `for`
+  /// loops are pushed there, so that answer could not leave `while` and
+  /// `do` at all, would leave the `for` on a break in a `while` nested in
+  /// it, and would ignore labels. The AST says which statement a jump
+  /// targets; asking it makes the answer independent of what the loops
+  /// happened to push.
   static AstNode? _jumpTarget(
     AstNode from,
     String? label, {
@@ -4403,7 +4400,7 @@ class InterpretedFunction implements Callable {
 
   /// The next node after a `break` / `continue` [jump] has been raised.
   ///
-  /// SCF6: a jump that leaves a try with a non-empty finally runs that finally
+  /// A jump that leaves a try with a non-empty finally runs that finally
   /// first, as Dart does — innermost first, and only the finallys between the
   /// jump and its target. The jump is parked on [AsyncExecutionState.pendingJump]
   /// and resumed by [_completeOrContinueJump] where each finally ends. It used
@@ -4520,10 +4517,10 @@ class InterpretedFunction implements Callable {
     for (AstNode? node = from; node != null; node = node.parent) {
       final atTarget = identical(node, target);
       if (atTarget && !leaveTarget) break;
-      // SCE19: a `do` being LEFT must forget that its body started, or a later
+      // A `do` being LEFT must forget that its body started, or a later
       // entry would check the condition first. `continue` stops above without
       // reaching here for its target, which is what keeps the condition being
-      // evaluated for it (F-SCD4-13).
+      // evaluated for it.
       if (node is DoStatement) state.doBodiesStarted.remove(node);
       outermost = state.loopEntryDepths[node] ?? outermost;
       if (atTarget) break;
@@ -4534,7 +4531,7 @@ class InterpretedFunction implements Callable {
   /// The `try` whose FINALLY BLOCK lexically contains [node], or null when
   /// [node] is not inside one.
   ///
-  /// SCD43: a finally block is not protected by its own try, so an error
+  /// A finally block is not protected by its own try, so an error
   /// raised inside one must be offered to the try ENCLOSING that try.
   /// `_findEnclosingTryStatement` returns the owner itself, which has a
   /// finally, so the machine scheduled that finally again -- and it threw
@@ -4562,7 +4559,7 @@ class InterpretedFunction implements Callable {
   /// The `try` whose CATCH CLAUSE lexically contains [node], or null when
   /// [node] is not inside one.
   ///
-  /// SCD41: this is how a `rethrow` learns which try it is already inside and
+  /// This is how a `rethrow` learns which try it is already inside and
   /// must therefore skip. Note what it does NOT do: it stops at the first
   /// enclosing catch clause, so a `try` written *inside* a catch block is found
   /// by [_findEnclosingTryStatement] first and handles its own errors normally.
@@ -4570,11 +4567,11 @@ class InterpretedFunction implements Callable {
   /// catch anything a rethrow passed through it.
   /// Whether [node] sits inside a catch clause belonging to [owner].
   ///
-  /// SCD169: an exception raised in a catch block of `T` is not catchable by
-  /// `T` — the handler that would claim it is the one already running. The
-  /// async machine had no such rule, so `_findEnclosingTryStatement` returned
-  /// `T`, `selectCatchClause` matched the same clause again, the clause threw
-  /// again, and the state machine looped. Measured before the fix: the catch
+  /// An exception raised in a catch block of `T` is not catchable by
+  /// `T` — the handler that would claim it is the one already running.
+  /// Without this rule `_findEnclosingTryStatement` returns `T`,
+  /// `selectCatchClause` matches the same clause again, the clause throws
+  /// again, and the state machine loops. Measured without the rule: the catch
   /// block of a four-line script ran 135,239 times in six seconds. That is why
   /// the symptom is a HANG rather than an unresolved future, and why no
   /// Dart-level timeout contains it — a spinning isolate never runs the Timer.
@@ -4599,7 +4596,7 @@ class InterpretedFunction implements Callable {
 
   /// Whether [node] sits inside the finally block belonging to [owner].
   ///
-  /// SCE78. The companion to [_isInsideCatchClauseOf], and it answers about a
+  /// The companion to [_isInsideCatchClauseOf], and it answers about a
   /// SPECIFIC try for the same reason: the question is not "is this inside some
   /// finally" but "is this inside the finally of the try that is currently
   /// holding a return". A try nested inside a finally legitimately holds its
@@ -4618,12 +4615,12 @@ class InterpretedFunction implements Callable {
   /// The environment for the innermost catch clause, or if-case then branch,
   /// [node] sits inside, or null when it is in none that has one.
   ///
-  /// SCE79. The lookup is structural — the AST says which clause a node is in —
+  /// The lookup is structural — the AST says which clause a node is in —
   /// which is why the binding needs no stack and no popping. Stops at a
   /// `FunctionBody` so a closure written inside a catch block does not inherit
-  /// the clause's scope by accident. ghissues62 added the if-case's then
-  /// branch ([AsyncExecutionState.caseEnvironments]), which binds the
-  /// pattern's variables the same way.
+  /// the clause's scope by accident. The if-case's then branch
+  /// ([AsyncExecutionState.caseEnvironments]) binds the pattern's variables
+  /// the same way.
   static Environment? _clauseEnvironmentFor(
     AsyncExecutionState state,
     AstNode? node,
@@ -4658,7 +4655,7 @@ class InterpretedFunction implements Callable {
   /// loop INSIDE a catch built its environment as a child of the catch's and
   /// wins; a catch INSIDE a loop built its environment as a child of the
   /// loop's and wins. That one rule is what makes every nesting come out right
-  /// without ordering bookkeeping (SCE79's rule, generalised by ghissues63).
+  /// without ordering bookkeeping.
   static Environment _scopeFor(AsyncExecutionState state, AstNode? node) {
     final loopOrFunction = state.loopEnvironmentStack.isNotEmpty
         ? state.loopEnvironmentStack.last
@@ -4673,7 +4670,7 @@ class InterpretedFunction implements Callable {
         return candidate;
       }
     }
-    // Not reached while scopes nest as the AST does: keep SCE79's order.
+    // Not reached while scopes nest as the AST does: keep the listed order.
     var chosen = loopOrFunction;
     for (final candidate in candidates.skip(1)) {
       if (!_chainReaches(chosen, candidate)) chosen = candidate;
@@ -4684,18 +4681,18 @@ class InterpretedFunction implements Callable {
   /// The environment of the innermost block [node] sits in, or null when it
   /// sits directly in the function body.
   ///
-  /// ghissues63. The state machine runs a block's statements one by one
-  /// rather than through `visitBlock`, so a block's locals went into the
-  /// enclosing scope - `var x = 1; { var x = 2; } return x;` answered 2 in an
-  /// async function, and a closure captured one variable for every iteration
-  /// of a loop body. Each block now has an environment of its own, selected
-  /// structurally like [AsyncExecutionState.catchEnvironments]: it is created
-  /// when the machine ENTERS the block - the node executed before is not
-  /// strictly inside it (it is the statement before the block, the block
-  /// itself, the `if` or the loop) - and reused while the machine stays inside
-  /// it, a resumption after an `await` included. A loop body is entered again
-  /// every iteration, so each iteration gets a fresh one, as in Dart. Its
-  /// parent is the scope at the block's own position ([_scopeFor]).
+  /// The state machine runs a block's statements one by one rather than
+  /// through `visitBlock`, so without this a block's locals would go into the
+  /// enclosing scope - `var x = 1; { var x = 2; } return x;` would answer 2
+  /// in an async function, and a closure would capture one variable for every
+  /// iteration of a loop body. Each block has an environment of its own,
+  /// selected structurally like [AsyncExecutionState.catchEnvironments]: it is
+  /// created when the machine ENTERS the block - the node executed before is
+  /// not strictly inside it (it is the statement before the block, the block
+  /// itself, the `if` or the loop) - and reused while the machine stays
+  /// inside it, a resumption after an `await` included. A loop body is
+  /// entered again every iteration, so each iteration gets a fresh one, as in
+  /// Dart. Its parent is the scope at the block's own position ([_scopeFor]).
   static Environment? _blockEnvironmentFor(
     AsyncExecutionState state,
     AstNode? node,
@@ -4743,7 +4740,7 @@ class InterpretedFunction implements Callable {
 
   /// The `CascadeExpression` whose SECTION list contains [node], or null.
   ///
-  /// SCE81. Structural, like the try/catch walkers below: whether a node is a
+  /// Structural, like the try/catch walkers below: whether a node is a
   /// cascade section is a property of the AST. Stops at a `FunctionBody` so a
   /// closure written inside a section is not mistaken for one.
   static CascadeExpression? _enclosingCascadeOf(AstNode? node) {
@@ -4801,11 +4798,11 @@ class InterpretedFunction implements Callable {
   /// The node the state machine can re-execute to finish evaluating [node],
   /// or null when re-entering it would restart a construct.
   ///
-  /// SCE139: a variable declaration, an expression statement and a return each
+  /// A variable declaration, an expression statement and a return each
   /// evaluate their expression once and then complete, so re-entering one
   /// replays the await sites already resolved and finishes the statement.
   ///
-  /// SCF29 added the rest of what the machine can safely re-enter:
+  /// The rest of what the machine can safely re-enter:
   ///
   /// * an `=>` body, whose unit of re-execution is its EXPRESSION — the same
   ///   node the expression-body tail of [_determineNextNodeAfterAwait] hands
@@ -4820,7 +4817,7 @@ class InterpretedFunction implements Callable {
   ///
   /// A `for` is not re-entered: its node initialises the loop on arrival.
   ///
-  /// ghissues62 added the statements of [_reEnteredWhole].
+  /// The statements of [_reEnteredWhole] are re-entered as well.
   static AstNode? _resumableNodeFor(AstNode node) {
     AstNode? parent = node;
     while (parent != null &&
@@ -4841,9 +4838,9 @@ class InterpretedFunction implements Callable {
     return null;
   }
 
-  /// ghissues62: the statements whose await, wherever it sits in them, is
+  /// The statements whose await, wherever it sits in them, is
   /// resumed by evaluating the statement again with the resolved await sites
-  /// replaying (SCC40): a `switch` (scrutinee, guards), an `assert`, a
+  /// replaying: a `switch` (scrutinee, guards), an `assert`, a
   /// pattern declaration, a pattern assignment or `throw` statement, and an
   /// if-case. Each evaluates up to its first await before anything it guards
   /// runs, so evaluating it again repeats nothing. Without this an await in
@@ -4859,14 +4856,14 @@ class InterpretedFunction implements Callable {
               node.expression is ThrowExpression));
 
   /// Whether [expression] is an `await` and nothing more, parentheses aside —
-  /// the one shape whose value `lastAwaitResult` already is (SCF29).
+  /// the one shape whose value `lastAwaitResult` already is.
   static bool _isTheAwait(Expression expression) =>
       expression is AwaitExpression ||
       (expression is ParenthesizedExpression &&
           _isTheAwait(expression.expression));
 
-  /// SCF29: ends a replayed evaluation that finished without suspending, so
-  /// its per-site cache (SCC40) cannot leak into the next evaluation of the
+  /// Ends a replayed evaluation that finished without suspending, so
+  /// its per-site cache cannot leak into the next evaluation of the
   /// same node — a loop condition re-evaluates the identical AST every
   /// iteration.
   static void _endReplayedEvaluation(AsyncExecutionState state) {
@@ -4877,7 +4874,7 @@ class InterpretedFunction implements Callable {
   }
 
   /// Whether [awaitNode] sits inside the operand of another `await` of the
-  /// same statement — the inner await of `await f(await g())` (ghissues90).
+  /// same statement — the inner await of `await f(await g())`.
   ///
   /// The walk stops at the enclosing statement or function body: an await in
   /// a closure belongs to the closure's own state machine, never to this one.
@@ -4897,7 +4894,7 @@ class InterpretedFunction implements Callable {
     AstNode? resolvedAwaitNode,
   }) {
     Object? futureResult = state.lastAwaitResult;
-    // ghissues63: the scope the suspended node runs in, block scopes included.
+    // The scope the suspended node runs in, block scopes included.
     final currentExecutionEnvironment = _scopeFor(
       state,
       nodeThatCausedSuspension,
@@ -4914,7 +4911,7 @@ class InterpretedFunction implements Callable {
       );
     }
 
-    // ghissues90: the await that resolved sits inside the operand of another
+    // The await that resolved sits inside the operand of another
     // await, so that outer await has not been evaluated yet. Every shortcut
     // below that reads `lastAwaitResult` as the value of the statement's own
     // await — an expression statement `await f(...)`, a `while` / `do` / `for`
@@ -4925,7 +4922,7 @@ class InterpretedFunction implements Callable {
     // await suspends for real, which is the suspension those shortcuts expect.
     //
     // A suspended `for` condition is re-entered as a resumption whichever of
-    // its awaits resolved (ghissues62): the condition is evaluated again with
+    // its awaits resolved: the condition is evaluated again with
     // the resolved sites replayed. Taken first, because a condition such as
     // `await lessThan(i, await count())` holds an invocation with an await in
     // its arguments, which the invocation branch below would otherwise claim
@@ -5028,7 +5025,7 @@ class InterpretedFunction implements Callable {
       }
     }
 
-    // SCE81: a cascade SECTION cannot be re-executed on its own.
+    // A cascade SECTION cannot be re-executed on its own.
     //
     // The chain above lands on the nearest enclosing invocation, and for
     // `sb..write(await f())` that is the `write(...)` section — whose target is
@@ -5057,7 +5054,7 @@ class InterpretedFunction implements Callable {
       );
     }
 
-    // ghissues62: a statement re-entered whole, the resolved awaits replaying.
+    // A statement re-entered whole, the resolved awaits replaying.
     if (_reEnteredWhole(awaitContextNode)) {
       if (Logger.isDebug) {
         Logger.debug(
@@ -5078,7 +5075,7 @@ class InterpretedFunction implements Callable {
     if (awaitContextNode is MethodInvocation ||
         awaitContextNode is FunctionExpressionInvocation ||
         awaitContextNode is InstanceCreationExpression ||
-        // SCE81: a cascade is re-executed the same way, and must be — lifting
+        // A cascade is re-executed the same way, and must be — lifting
         // the context to it without admitting it here left nothing to
         // re-execute, so the machine completed the function with
         // `lastAwaitResult` and every statement after the cascade was skipped.
@@ -5089,7 +5086,7 @@ class InterpretedFunction implements Callable {
         );
       }
 
-      // SCE139: evaluate NOTHING here when the state machine can re-run the
+      // Evaluate NOTHING here when the state machine can re-run the
       // statement instead.
       //
       // Re-executing the invocation below runs every await site the machine has
@@ -5102,8 +5099,8 @@ class InterpretedFunction implements Callable {
       // second site should have received, so this was never only a call-count
       // bug.
       //
-      // SCD121 repaired the declaration route by handing the statement back to
-      // the machine. The sites already resolved replay from
+      // Handing the statement back to the machine avoids this, as on the
+      // declaration route. The sites already resolved replay from
       // `resolvedAwaitResults`, the first one not yet reached suspends for real,
       // and the pass on which nothing suspends is the one that does the work —
       // one evaluation per pass, which is what keeps the counts right.
@@ -5133,7 +5130,7 @@ class InterpretedFunction implements Callable {
         final previousResumptionMode = state.isInvocationResumptionMode;
         state.isInvocationResumptionMode = true;
 
-        // SCC40: see the ReturnStatement branch below — re-evaluation now
+        // See the ReturnStatement branch below — re-evaluation now
         // genuinely re-reads operands, so it must run in the frame's own scope.
         final previousVisitorEnv = visitor.environment;
         visitor.environment = currentExecutionEnvironment;
@@ -5149,7 +5146,7 @@ class InterpretedFunction implements Callable {
           Logger.debug(
             "[_determineNextNodeAfterAwait] Another await encountered during invocation continuation.",
           );
-          // SCC40: keep the per-site results — the next pass over this node has
+          // Keep the per-site results — the next pass over this node has
           // to replay them, or the awaits already resolved would suspend again
           // and the statement would never finish.
           state.resumingStatementHasMoreAwaits = true;
@@ -5247,7 +5244,7 @@ class InterpretedFunction implements Callable {
       );
       targetVar ??= varList.variables.first; // Fallback to first
 
-      // SCD121: the fast path below binds `futureResult` — the value of ONE
+      // The fast path below binds `futureResult` — the value of ONE
       // await — straight to the variable and moves on. That is right only when
       // the initializer IS that await. When the initializer merely CONTAINS it,
       // everything around it was discarded: `var s = (await a) + (await b);`
@@ -5257,8 +5254,7 @@ class InterpretedFunction implements Callable {
       // then thrown away — measured by counting calls, so this was never a
       // missing-evaluation bug, it was a discarded-result one.
       //
-      // SCC40 fixed the same family on the RETURN route; this branch never got
-      // the treatment.
+      // The RETURN route has its own repair for the same family.
       //
       // THE REPAIR IS TO EVALUATE NOTHING HERE. Hand the statement back to the
       // state machine and let it execute the declaration again: the await sites
@@ -5486,15 +5482,15 @@ class InterpretedFunction implements Callable {
         // This is the primary handler now as the context is the ExpressionStatement.
         final assignmentNode = expression; // Already cast
 
-        // SCF29: the code below assigns `lastAwaitResult` — the value of ONE
+        // The code below assigns `lastAwaitResult` — the value of ONE
         // await — as the whole right-hand side. That is right only when the
-        // RHS IS that await. `s = (await a) + (await b);` bound `s` to the
-        // first await's value and never reached the second at all (one call,
-        // not two): SCD121's original defect, on the assignment route rather
-        // than the declaration route. The repair is SCD121's: evaluate
-        // nothing here, hand the statement back, and let the resolved sites
-        // replay. `(await f).prop` keeps its fast path below, as it does in
-        // the declaration route.
+        // RHS IS that await. For `s = (await a) + (await b);` it would bind `s`
+        // to the first await's value and never reach the second at all (one
+        // call, not two), the same defect as on the declaration route. The
+        // repair is the declaration route's too: evaluate nothing here, hand
+        // the statement back, and let the resolved sites replay.
+        // `(await f).prop` keeps its fast path below, as it does in the
+        // declaration route.
         final rhs = assignmentNode.rightHandSide;
         final rhsIsTheAwait =
             rhs is AwaitExpression ||
@@ -5577,11 +5573,11 @@ class InterpretedFunction implements Callable {
               Logger.error("Assigning simple await result: $e");
             }
           } else {
-            // SCE223: this IS the implementation for `o.x = await f()` and
+            // This IS the implementation for `o.x = await f()` and
             // `l[i] = await f()`, not a gap. Re-visiting the assignment
             // resolves the await from the cached result, so the RHS is not
-            // re-run and the LHS is evaluated once (pinned by F-SCE223-1..3).
-            // It used to log "not implemented" on every such assignment.
+            // re-run and the LHS is evaluated once (pinned by
+            // `tom_d4rt/test/sce223_announced_gaps_test.dart`).
             Logger.debug(
               "[_determineNextNodeAfterAwait] Resuming assignment to a non-identifier LHS by re-visiting it with the awaited value cached (Case 2).",
             );
@@ -5696,7 +5692,7 @@ class InterpretedFunction implements Callable {
       } else {
         // Nested await: return 'Value: ${await f()}';
         //
-        // SCE139: hand the return back to the state machine rather than
+        // Hand the return back to the state machine rather than
         // re-evaluating its expression here — see the invocation branch above
         // for why the local re-evaluation ran every not-yet-resolved await
         // twice and answered 4 for `return (await next()) + (await next())`.
@@ -5847,7 +5843,7 @@ class InterpretedFunction implements Callable {
     else if (awaitContextNode is IfStatement && awaitExpression != null) {
       // ... (unchanged logic, but ensure it uses awaitContextNode) ...
     } else if (awaitContextNode is WhileStatement) {
-      // SCF29: the code below reads `lastAwaitResult` as the WHOLE condition,
+      // The code below reads `lastAwaitResult` as the WHOLE condition,
       // which is right only when the condition IS the await. Anything more —
       // `(await a) + (await b) == 3`, `!await f()` — is re-entered so the
       // machine re-evaluates the condition with the resolved sites replaying.
@@ -5896,7 +5892,7 @@ class InterpretedFunction implements Callable {
         return _findNextSequentialNode(visitor, awaitContextNode);
       }
     } else if (awaitContextNode is DoStatement) {
-      // SCF29: the code below reads `lastAwaitResult` as the WHOLE condition,
+      // The code below reads `lastAwaitResult` as the WHOLE condition,
       // which is right only when the condition IS the await. Anything more —
       // `(await a) + (await b) == 3`, `!await f()` — is re-entered so the
       // machine re-evaluates the condition with the resolved sites replaying.
@@ -5945,7 +5941,7 @@ class InterpretedFunction implements Callable {
         return _findNextSequentialNode(visitor, awaitContextNode);
       }
     } else if (awaitContextNode is IfStatement) {
-      // SCF29: the code below reads `lastAwaitResult` as the WHOLE condition,
+      // The code below reads `lastAwaitResult` as the WHOLE condition,
       // which is right only when the condition IS the await. Anything more —
       // `(await a) + (await b) == 3`, `!await f()` — is re-entered so the
       // machine re-evaluates the condition with the resolved sites replaying.
@@ -6012,7 +6008,7 @@ class InterpretedFunction implements Callable {
         (awaitContextNode.forLoopParts is ForPartsWithDeclarations ||
             awaitContextNode.forLoopParts is ForPartsWithExpression)) {
       final forNode = awaitContextNode;
-      // ghissues62: the CONDITION suspended. Re-enter the loop as a
+      // The CONDITION suspended. Re-enter the loop as a
       // resumption (no updaters run) so the condition is evaluated again with
       // the resolved awaits replaying; it clears the replay cache once it
       // yields a bool.
@@ -6061,7 +6057,7 @@ class InterpretedFunction implements Callable {
         }
         final parts = forNode.forLoopParts;
         if (parts is ForPartsWithDeclarations) {
-          // Assuming a single variable declaration for now, as before
+          // Assumes a single variable declaration.
           if (parts.variables.variables.length == 1) {
             final loopVarName = parts.variables.variables.first.name.lexeme;
             // Assign the actual result now. The var was defined as null previously by visitVariableDeclarationList.
@@ -6072,10 +6068,11 @@ class InterpretedFunction implements Callable {
               );
             }
           } else {
-            // SCE223: genuinely unsupported, and stated exactly. The awaited
+            // Genuinely unsupported, and stated exactly. The awaited
             // initializer suspended the declaration list partway, so the
             // variables after it were never initialized; resuming them is not
-            // implemented. Pinned by F-SCE223-4.
+            // implemented. Pinned by
+            // `tom_d4rt/test/sce223_announced_gaps_test.dart`.
             throw UnimplementedD4rtException(
               "An 'await' in the initializer of a 'for' loop that declares more "
               "than one variable is not supported (for example "
@@ -6249,7 +6246,7 @@ class InterpretedFunction implements Callable {
         "[_determineNextNodeAfterAwait] Handling await for loop suspension.",
       );
 
-      // SCE16: every await-for suspension — the stream expression, and each
+      // Every await-for suspension — the stream expression, and each
       // `moveNext()` — resumes at the ForStatement itself, which decides what
       // to do from `awaitingStreamMoveNext` and `lastAwaitResult`. It used to
       // advance an index here, which only made sense while the loop was
@@ -6257,7 +6254,7 @@ class InterpretedFunction implements Callable {
       return awaitContextNode;
     }
 
-    // SCE17: an `await` ANYWHERE inside an expression-bodied async function.
+    // An `await` ANYWHERE inside an expression-bodied async function.
     //
     // `=> "x${await a()}y"` returned 2 rather than "x2y"; `=> (await a()) + 10`
     // returned 2 rather than 12; and `=> [await a(), 9]` put the interpreter's
@@ -6267,11 +6264,11 @@ class InterpretedFunction implements Callable {
     // the awaited value standing in for the whole expression.
     //
     // A BLOCK body never had this, which is what made it look like a string
-    // problem: `return "x${await a()}y";` is a ReturnStatement, which SCC40
-    // already re-runs with per-site replay. An expression body has no
+    // problem: `return "x${await a()}y";` is a ReturnStatement, which the
+    // machine re-runs with per-site replay. An expression body has no
     // statement, so nothing re-ran.
     //
-    // The repair is SCC40's, applied to the only other unit the machine
+    // The same repair applies to the only other unit the machine
     // executes: hand the body expression back and let it be evaluated again.
     // Await sites already resolved replay from `resolvedAwaitResults`, the
     // first one not yet reached suspends for real, and the pass where nothing
@@ -6279,10 +6276,10 @@ class InterpretedFunction implements Callable {
     // cache alive across the re-run — without it the machine clears the map
     // immediately below and every replay would suspend again instead.
     //
-    // This also covers `=> await a()`, which used to arrive at the `return
-    // null` below and be right by accident: the machine stopped and the
-    // awaited value WAS the whole expression. It now takes the same route as
-    // every other shape and gets there on purpose.
+    // This also covers `=> await a()`. Arriving at the `return null` below
+    // would be right by accident (the machine stops and the awaited value IS
+    // the whole expression); it takes the same route as every other shape
+    // and gets there on purpose.
     final enclosingExpressionBody = _enclosingExpressionFunctionBody(
       awaitExpression ?? nodeThatCausedSuspension,
     );
@@ -6307,7 +6304,7 @@ class InterpretedFunction implements Callable {
   /// The next enclosing `try` with a non-empty `finally` that [from] is
   /// unwinding out of, or null when the function boundary is reached first.
   ///
-  /// SCE18. Used while an abrupt completion is pending, to find the finally
+  /// Used while an abrupt completion is pending, to find the finally
   /// blocks that still have to run. Two things it deliberately does NOT match:
   ///
   ///   * a try whose FINALLY (rather than body or catch) contains [from] — that
@@ -6351,20 +6348,20 @@ class InterpretedFunction implements Callable {
   /// Give the `await for` [forNode] its environment and its place on the loop
   /// stack, before its first element arrives.
   ///
-  /// SCD4: the loop used to be put on `loopNodeStack` only on a path that the
-  /// resumption never took, so `break` and `continue` in the body found no
-  /// loop and failed with "outside of a loop". Both loop-variable forms get an
+  /// The loop goes on `loopNodeStack` here, on the path every resumption
+  /// takes, so `break` and `continue` in the body find their loop rather than
+  /// failing with "outside of a loop". Both loop-variable forms get an
   /// environment: a declared variable lives in it, and an existing one is
   /// assigned through it to the scope that owns it.
   ///
-  /// SCE16: called once on entry rather than once the stream had been read,
+  /// Called once on entry rather than once the stream had been read,
   /// because there is no longer a moment when the whole stream is in hand —
   /// and `break` must work from the first element, which arrives after this.
   static void _beginAwaitForIteration(
     AsyncExecutionState state,
     ForStatement forNode,
   ) {
-    // ghissues63: the scope at the loop's position.
+    // The scope at the loop's position.
     final loopEnvironment = Environment(enclosing: _scopeFor(state, forNode));
     final parts = forNode.forLoopParts;
     if (parts is ForEachPartsWithDeclaration) {
@@ -6498,14 +6495,14 @@ class InterpretedFunction implements Callable {
           // After a finally, we look for the next node after the TryStatement
           if (state != null) {
             state.activeTryStatement = null; // End of try handling
-            // SCC12: release an error that was only passing through this finally
+            // Release an error that was only passing through this finally
             // block. The main loop re-raises it before executing the node
             // returned below.
             if (state.errorAfterFinallyTry == blockParent) {
               state.resumeErrorAfterFinally = true;
             }
 
-            // SCE18: a RETURN was deferred into this finally. The function is
+            // A RETURN was deferred into this finally. The function is
             // unwinding, so what follows the try must NOT run — only the
             // finally blocks still between here and the function boundary.
             //
@@ -6539,7 +6536,7 @@ class InterpretedFunction implements Callable {
               return null;
             }
 
-            // SCF6: a break / continue was deferred into this finally.
+            // A break / continue was deferred into this finally.
             if (state.pendingJump != null) {
               return _completeOrContinueJump(visitor, state, blockParent);
             }
@@ -6630,26 +6627,23 @@ class InterpretedFunction implements Callable {
       if (currentSearchNode is Statement &&
           parent is IfStatement &&
           parent.thenStatement == currentSearchNode) {
-        // SCE20: whether or not there is an `else`, what follows a taken `then`
+        // Whether or not there is an `else`, what follows a taken `then`
         // is the node after the whole IfStatement — the same answer the `else`
         // case below has always given.
         //
-        // This used to return null when an `else` was present, reasoning that
-        // "there is no next sequential node after the then if there is an
-        // else". There is: the else is the branch NOT taken, and control
-        // resumes after the if. Returning null stopped the state machine, so
-        // the function completed with the last value it had evaluated:
+        // It does not return null when an `else` is present: the else is the
+        // branch NOT taken, and control resumes after the if. Returning null
+        // would stop the state machine, so the function would complete with the
+        // last value it had evaluated:
         //
         //   var x = 0; var c = true;
         //   if (c) x = 1; else x = 2;
         //   return x + 10;                  // answered 1, not 11
         //
-        // Braced branches were unaffected, because a `{ … }` then-branch ends
-        // at the block-end case above instead, which never had this. That is
-        // why it survived: almost all Dart is braced.
-        //
-        // In a loop body it was worse than a wrong value — the loop never
-        // advanced and the function answered null.
+        // Braced branches are not affected, because a `{ … }` then-branch ends
+        // at the block-end case above instead. In a loop body a null here would
+        // be worse than a wrong value — the loop would never advance and the
+        // function would answer null.
         Logger.debug(
           "[_findNextSequentialNode] End of If 'then' (single statement). "
           "Finding node after IfStatement.",
@@ -6675,7 +6669,7 @@ class InterpretedFunction implements Callable {
         // The statement reached by climbing sits in this Block, so the block
         // logic at the top applies to IT: the next statement in the block, or
         // the block's own end. Recursing with the Block instead skipped the
-        // rest of the block — SCD4 found it through `label: for (...)`, the
+        // rest of the block — `label: for (...)` is the
         // first shape that climbs to a Block from a statement nested in
         // another statement.
         Logger.debug(
@@ -6724,7 +6718,7 @@ class InterpretedFunction implements Callable {
   }
 
   // Replace the old placeholder _startAsyncStateMachine
-  /// ghissues77: runs this function's body, its parameters already bound
+  /// Runs this function's body, its parameters already bound
   /// into [environment] (an extension method's), as the async function or
   /// sync* / async* generator it is; [notSuspending] for a plain function,
   /// which the caller runs itself. An extension method ran an async body
@@ -6875,7 +6869,7 @@ class InterpretedFunction implements Callable {
           );
         }
         if (value is AsyncSuspensionRequest) {
-          // SCE223: not a gap — a constructor cannot be async, so Dart
+          // Not a gap — a constructor cannot be async, so Dart
           // rejects an `await` in a `super(...)` / `this(...)` initializer.
           // Only an invalid program reaches this.
           throw RuntimeD4rtException(
@@ -6892,7 +6886,7 @@ class InterpretedFunction implements Callable {
       } else {
         final argValue = arg.accept<Object?>(visitor);
         if (argValue is AsyncSuspensionRequest) {
-          // SCE223: not a gap — a constructor cannot be async, so Dart
+          // Not a gap — a constructor cannot be async, so Dart
           // rejects an `await` in a `super(...)` / `this(...)` initializer.
           // Only an invalid program reaches this.
           throw RuntimeD4rtException(
@@ -6918,7 +6912,7 @@ class InterpretedFunction implements Callable {
     bool redirected,
   ) {
     late StreamController<Object?> controller;
-    // SCF4: the body's link to what its listener asks for.
+    // The body's link to what its listener asks for.
     final gate = AsyncGeneratorGate();
 
     controller = StreamController<Object?>(
@@ -6971,7 +6965,7 @@ class InterpretedFunction implements Callable {
             visitor.currentAsyncState = previousAsyncState;
           }
         } catch (e, stackTrace) {
-          // SCF4: a cancelled generator ends quietly — its listener is gone.
+          // A cancelled generator ends quietly — its listener is gone.
           if (e is! GeneratorCancelledSignal) {
             controller.addError(e, stackTrace);
           }
@@ -7458,7 +7452,7 @@ class ResolvedBinding {
   final String _declaredName;
   final bool _isNullable;
 
-  /// SCD92: the declared type with its written type arguments, when they are
+  /// The declared type with its written type arguments, when they are
   /// checkable. Null means the annotation is raw, or carries only arguments the
   /// check cannot act on — see [InterpretedFunction._appliedDeclaredType].
   final AppliedRuntimeType? _appliedDeclared;
@@ -7475,18 +7469,17 @@ class ResolvedBinding {
   /// [value] as a binding declared [declaredName] holds it: an `int` bound to
   /// a `double` widens, as in Dart; every other value is unchanged. The one
   /// widening rule, shared by [bind] and the bindings that do not run a full
-  /// check - fields, field formals, static and top-level variables
-  /// (ghissues32).
+  /// check - fields, field formals, static and top-level variables.
   static Object? widen(String declaredName, Object? value) =>
       declaredName == 'double' && value is int ? value.toDouble() : value;
 
   /// Whether [type] is written `double` or `double?` - a binding whose
-  /// values [widen] turns into doubles (ghissues32).
-  /// ghissues77: a field's initial value [value] for its declared [type]:
-  /// an `int` bound to a `double` widens (ghissues32), and an empty `{}`
-  /// bound to a `Set` is a set - [bind]'s SCE103 rule for locals and
-  /// parameters, which fields did not get (Slang's
-  /// `final Set<E> translationsLoading = {};` was a map).
+  /// values [widen] turns into doubles.
+  /// A field's initial value [value] for its declared [type]:
+  /// an `int` bound to a `double` widens, and an empty `{}`
+  /// bound to a `Set` is a set - [bind]'s rule for locals and
+  /// parameters, applied to fields too (so Slang's
+  /// `final Set<E> translationsLoading = {};` is a set).
   static Object? fieldValue(TypeAnnotation? type, Object? value) {
     if (declaresDouble(type)) return widen('double', value);
     if (declaresSet(type)) return emptyBraceAsSet(value);
@@ -7496,14 +7489,14 @@ class ResolvedBinding {
   static bool declaresDouble(TypeAnnotation? type) =>
       type is NamedType && type.name.lexeme == 'double';
 
-  /// setbrace1: whether [type] is written `Set` / `Set<E>` / `Set?` - a
+  /// Whether [type] is written `Set` / `Set<E>` / `Set?` - a
   /// binding whose empty `{}` is a set ([emptyBraceAsSet]).
   static bool declaresSet(TypeAnnotation? type) =>
       type is NamedType && type.name.lexeme == 'Set';
 
-  /// SCE103: `{}` evaluates to an empty Map (the interpreter has no context
+  /// `{}` evaluates to an empty Map (the interpreter has no context
   /// type); bound to a declared `Set` it is an empty set, unmodifiable when
-  /// the literal was `const {}` (setbrace1). Any other value is unchanged.
+  /// the literal was `const {}`. Any other value is unchanged.
   static Object? emptyBraceAsSet(Object? value) {
     if (value is! Map || value.isNotEmpty) return value;
     return value is UnmodifiableMapView ? const <Object?>{} : <Object?>{};
@@ -7522,7 +7515,7 @@ class ResolvedBinding {
     // Above the hierarchy the subtype check can express: every non-null value
     // inhabits `Object`, and `Function` is satisfied by callables whose runtime
     // type the resolver models only coarsely.
-    // ghissues77: `dynamic` too - a type parameter bound to the interpreter's
+    // `dynamic` too - a type parameter bound to the interpreter's
     // `dynamic` (an extension's `E` it could not infer) is declared as it, and
     // every value inhabits it (Slang's `int score(E supported)`).
     if (_declaredName == 'Object' ||
@@ -7539,18 +7532,17 @@ class ResolvedBinding {
     // accepts, because the literal widens.
     if (_declaredName == 'double' && value is int) return widen('double', value);
 
-    // SCE103: `{}` is a Map unless the CONTEXT type says Set — Dart's own rule,
+    // `{}` is a Map unless the CONTEXT type says Set — Dart's own rule,
     // and the interpreter has no context type to consult, so the literal always
     // evaluates to an empty Map and the disambiguation happens here, where the
     // written type finally is.
     //
-    // NOT a concession to the declaration check that surfaced it. Measured
-    // before that check existed: `Set<int> s = {}; s.add(1);` threw "Bridged
-    // class 'Map' has no instance method named 'add'", and `f(Set<int> s)`
-    // called with `{}` threw this very message through SCC29's parameter check.
-    // Only `isEmpty` worked, because a Map answers it too. So this makes a
-    // correct Dart program run where it previously threw at the second
-    // statement.
+    // NOT a concession to the declaration check. Without this rule, even
+    // with no such check, `Set<int> s = {}; s.add(1);` throws "Bridged class
+    // 'Map' has no instance method named 'add'", and `f(Set<int> s)` called
+    // with `{}` throws this very message through the parameter check. Only
+    // `isEmpty` works, because a Map answers it too. So this makes a correct
+    // Dart program run where it would otherwise throw at the second statement.
     //
     // EMPTY ONLY. A non-empty Map bound to a `Set` is a genuine error and still
     // fails, which is what keeps this a disambiguation rather than a coercion
@@ -7571,7 +7563,7 @@ class ResolvedBinding {
       return _checkTypeArguments(env, value);
     }
 
-    // SCD119: the value may be a NATIVE PROXY standing in for an interpreted
+    // The value may be a NATIVE PROXY standing in for an interpreted
     // instance. A script class that extends a bridged class is handed to
     // Flutter as a registered [D4InterpretedProxy] — `_InterpretedThemeExtension`
     // for `class BrandColors extends ThemeExtension<BrandColors>`, and the same
@@ -7606,7 +7598,7 @@ class ResolvedBinding {
       }
       if (interpretedType != null &&
           interpretedType.isSubtypeOf(_declaredType, value: interpreted)) {
-        // SCF31: a bare bridged SUPER OBJECT binds as its instance. A proxy
+        // A bare bridged SUPER OBJECT binds as its instance. A proxy
         // is kept because it answers every member the instance does; the
         // native base of a concrete bridged class does not — it has none of
         // the script's fields — so binding it would pass the check and fail
@@ -7623,7 +7615,7 @@ class ResolvedBinding {
     );
   }
 
-  /// SCD119: the interpreted instance [value] is a native proxy for, or null
+  /// The interpreted instance [value] is a native proxy for, or null
   /// when it is not one.
   ///
   /// Both carriers are accepted because both reach a binding: the bare proxy
@@ -7637,7 +7629,7 @@ class ResolvedBinding {
   static Object? _nativeOf(Object? value) =>
       value is BridgedInstance ? value.nativeObject : value;
 
-  /// SCD92: [value], once its own type arguments are known to satisfy the
+  /// [value], once its own type arguments are known to satisfy the
   /// declared ones — or throws when they do not.
   ///
   /// Runs only after the base check has already passed, so it can add a
@@ -7662,8 +7654,8 @@ class ResolvedBinding {
     if (_widenNumericArguments(comparable, declared).isSubtypeOf(declared)) {
       return value;
     }
-    // SCE161: THE SAME IDENTITY LOSS, ONE LEVEL DOWN. SCD119 taught the base
-    // check in [bind] to look behind a single proxy. This check reads the
+    // THE SAME IDENTITY LOSS, ONE LEVEL DOWN. The base check in [bind]
+    // looks behind a single proxy. This check reads the
     // value's APPLIED arguments, and a collection derives those from elements
     // that each still answer with the bridge's name — so a list of proxies
     // standing for `MyShape` presents as `List<Shape>` and a declared
@@ -7674,7 +7666,7 @@ class ResolvedBinding {
     // against `List<_A11yNote>` and reached an ASSERTION rather than the
     // framework warning the scalar shapes produced.
     //
-    // Same discipline as SCD119's retry. It runs only after the argument check
+    // Same discipline as [bind]'s retry. It runs only after the argument check
     // has already failed, so it can remove a rejection this method added and
     // never add one. It asks the SAME subtype question with the interpreted
     // instances substituted in rather than waving the collection through, so an
@@ -7714,7 +7706,7 @@ class ResolvedBinding {
     );
   }
 
-  /// SCE129: [actual] with each `Null` type argument replaced by its declared
+  /// [actual] with each `Null` type argument replaced by its declared
   /// counterpart — or [actual] unchanged when none is `Null`.
   ///
   /// An ALL-NULL collection tells this check nothing, for the same reason an
@@ -7756,7 +7748,7 @@ class ResolvedBinding {
     return relaxed ? AppliedRuntimeType(actual.baseType, args) : actual;
   }
 
-  /// SCD92: [actual] with each `int` type argument whose declared counterpart is
+  /// [actual] with each `int` type argument whose declared counterpart is
   /// `double` replaced by it — or [actual] unchanged when none applies.
   ///
   /// Dart widens an int literal to a double from its surrounding context, so
@@ -7767,9 +7759,9 @@ class ResolvedBinding {
   /// found, on two class tests that had passed since February.
   ///
   /// This is the allowance [bind] already makes for a `double` binding one
-  /// level out (F-SCC29-22), reaching the type arguments. It widens the type
+  /// level out, reaching the type arguments. It widens the type
   /// used for the COMPARISON only: the collection is passed through untouched,
-  /// still holding its ints, exactly as before this check existed.
+  /// still holding its ints.
   static AppliedRuntimeType _widenNumericArguments(
     AppliedRuntimeType actual,
     AppliedRuntimeType declared,
@@ -7896,14 +7888,14 @@ class BridgedMethodCallable implements Callable {
         ),
       );
     } on RangeError {
-      // SCE74. `RangeError extends ArgumentError` and `IndexError implements
+      // `RangeError extends ArgumentError` and `IndexError implements
       // RangeError`, so without this arm the clause below swallows every SDK
       // RANGE failure a bridged method raises and reissues it as an
       // uncatchable `RuntimeD4rtException`. A script written the idiomatic way
       // — `try { q.elementAt(0); } on RangeError { ... }` — did not catch, and
       // the recovery path its author wrote never ran.
       //
-      // Narrowed rather than deleted, which is the SCE67 shape: the clause
+      // Narrowed rather than deleted: the clause
       // below still earns its keep for a plain `ArgumentError`, which an
       // ADAPTER raises for arity and argument-shape problems that have no SDK
       // counterpart. Nothing in `stdlib` throws a bare RangeError or
@@ -7969,14 +7961,14 @@ class BridgedStaticMethodCallable implements Callable {
         typeArguments,
       );
     } on RangeError {
-      // SCE74. `RangeError extends ArgumentError` and `IndexError implements
+      // `RangeError extends ArgumentError` and `IndexError implements
       // RangeError`, so without this arm the clause below swallows every SDK
       // RANGE failure a bridged method raises and reissues it as an
       // uncatchable `RuntimeD4rtException`. A script written the idiomatic way
       // — `try { q.elementAt(0); } on RangeError { ... }` — did not catch, and
       // the recovery path its author wrote never ran.
       //
-      // Narrowed rather than deleted, which is the SCE67 shape: the clause
+      // Narrowed rather than deleted: the clause
       // below still earns its keep for a plain `ArgumentError`, which an
       // ADAPTER raises for arity and argument-shape problems that have no SDK
       // counterpart. Nothing in `stdlib` throws a bare RangeError or
@@ -8057,7 +8049,7 @@ class BoundExtensionCallable implements Callable {
   }
 }
 
-/// ghissues53 (GitHub #14): the value of an explicit extension override -
+/// GitHub #14: the value of an explicit extension override -
 /// `E(x)`, `E<T>(x)`, `prefix.E(x)`. Not a first-class value in Dart: it is
 /// only the target of the access that follows, which calls the member of
 /// [extension] with [receiver] as `this` - never the receiver's own member
@@ -8092,7 +8084,7 @@ class ExtensionOverrideValue {
   ExtensionMemberCallable member(String name) {
     final member = extension.findMember(name);
     if (member is ExtensionMemberCallable) return member;
-    // ghissues56: a setter is kept apart from the getters and methods.
+    // A setter is kept apart from the getters and methods.
     if (extension.findSetter(name) != null) {
       throw RuntimeD4rtException(
         "The extension '$extensionName' declares no getter or method '$name' "
@@ -8115,7 +8107,7 @@ class InterpretedExtensionMethod implements ExtensionMemberCallable {
   // declared before its `on` type exists (GitHub #9).
   late RuntimeType onType;
 
-  /// ghissues49: the extension's own type parameters (`K`, `V` of
+  /// The extension's own type parameters (`K`, `V` of
   /// `extension E<K, V> on Map<K, V>`), bound on every call.
   final List<String> extensionTypeParameters;
 
@@ -8167,7 +8159,7 @@ class InterpretedExtensionMethod implements ExtensionMemberCallable {
     final executionEnvironment = Environment(enclosing: closure);
     // Define 'this' in this environment
     executionEnvironment.define('this', targetInstance);
-    // ghissues49 (GitHub #18): the extension's own type parameters, from the
+    // GitHub #18: the extension's own type parameters, from the
     // receiver's written type or its runtime type arguments (else dynamic).
     if (extensionTypeParameters.isNotEmpty) {
       visitor
@@ -8234,7 +8226,7 @@ class InterpretedExtensionMethod implements ExtensionMemberCallable {
             try {
               visitor.environment =
                   closure; // Defaults evaluated in declaration scope
-              // setbrace1: a default binds like a field initializer - an
+              // A default binds like a field initializer - an
               // int to a `double` widens, an empty `{}` to a `Set` is a set.
               valueToDefine = ResolvedBinding.fieldValue(
                 actualParam.type,
@@ -8285,7 +8277,7 @@ class InterpretedExtensionMethod implements ExtensionMemberCallable {
     // 4. Execute the body in the new environment
     final previousEnvironment = visitor.environment;
     final previousFunction = visitor.currentFunction;
-    // G-DOV2-7 FIX: install an InterpretedFunction.method wrapper so that
+    // Install an InterpretedFunction.method wrapper so that
     // `visitReturnStatement` reads *this* extension method's declared return
     // type (and matching name) instead of falling back to the caller's
     // function. Mirrors the AST-side fix in
@@ -8300,7 +8292,7 @@ class InterpretedExtensionMethod implements ExtensionMemberCallable {
     }
 
     try {
-      // ghissues77: an async body, or a sync* / async* one, runs as such.
+      // An async body, or a sync* / async* one, runs as such.
       final suspending = method.runAsBoundBody(visitor, executionEnvironment);
       if (!identical(suspending, InterpretedFunction.notSuspending)) {
         return suspending;
@@ -8419,8 +8411,8 @@ class NativeExtensionCallable implements ExtensionMemberCallable {
     this.isGetter = false,
     this.isSetter = false,
     this.isOperator = false,
-    int arity = 1,
-  }) : _arity = arity;
+    this._arity = 1,
+  });
 
   @override
   int get arity => _arity;

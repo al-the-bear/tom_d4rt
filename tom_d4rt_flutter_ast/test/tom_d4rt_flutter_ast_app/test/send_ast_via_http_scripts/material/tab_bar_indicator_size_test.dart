@@ -1,5 +1,5 @@
 // ignore_for_file: avoid_print, deprecated_member_use, sort_child_properties_last, unused_local_variable, unused_element
-// D4rt test script: Tests TabBarIndicatorSize from package:flutter/material.dart
+// D4rt test script: Tests TabBarIndicatorSize from package:material_ui/material_ui.dart
 // Deep Demo: Visual demonstration of the TabBarIndicatorSize enum.
 //
 // TabBarIndicatorSize controls how wide the underline indicator under each
@@ -12,7 +12,7 @@
 // tab counts and label widths. Animations are stubbed out with
 // AlwaysStoppedAnimation<double> + Duration.zero so the demo renders
 // deterministically inside the d4rt AST runner.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('TabBarIndicatorSize Deep Demo executing');

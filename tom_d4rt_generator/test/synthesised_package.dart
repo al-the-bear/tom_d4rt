@@ -68,6 +68,12 @@ void writeSynthesisedPackageConfig({
         'rootUri': packageRoots.containsKey(entry['name'])
             ? Directory(packageRoots[entry['name']]!).uri.toString()
             : ownConfigDir.resolve(entry['rootUri'] as String).toString(),
+        // A replaced root brings its own language version: the borrowed entry
+        // describes the hosted release, whose SDK floor may be older than the
+        // working tree's (Dart 3.14 features in a tree whose hosted release
+        // declared 3.10).
+        if (packageRoots.containsKey(entry['name']))
+          'languageVersion': _languageVersionOf(packageRoots[entry['name']]!),
       },
     {
       'name': packageName,
@@ -90,4 +96,18 @@ void writeSynthesisedPackageConfig({
       '  ',
     ).convert({'configVersion': 2, 'packages': packages}),
   );
+}
+
+/// The language version a package at [root] declares: the major.minor of its
+/// pubspec's `sdk:` floor.
+String _languageVersionOf(String root) {
+  final pubspec = File(p.join(root, 'pubspec.yaml')).readAsStringSync();
+  final match = RegExp(
+    r"""^\s+sdk:\s*["']?[\^>=]*\s*(\d+)\.(\d+)""",
+    multiLine: true,
+  ).firstMatch(pubspec);
+  if (match == null) {
+    fail('No sdk constraint in ${p.join(root, 'pubspec.yaml')}');
+  }
+  return '${match.group(1)}.${match.group(2)}';
 }

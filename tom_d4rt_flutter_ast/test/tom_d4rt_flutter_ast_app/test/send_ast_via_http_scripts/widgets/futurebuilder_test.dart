@@ -2,7 +2,7 @@
 // D4rt test script: Tests FutureBuilder<T> from package:flutter/widgets.dart
 // Deep Demo: Visual demonstration of FutureBuilder, AsyncSnapshot, ConnectionState
 // and all the canonical builder branching idioms — without any runtime async.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ============================================================
 // Top-level value type used in the data showcase (Section 4)

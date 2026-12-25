@@ -12,7 +12,7 @@
 // then samples the tween every tick.
 //
 // ignore_for_file: avoid_print
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class WizardProgressBar extends StatefulWidget {
   /// Current goal progress, in [0.0, 1.0]. The widget animates

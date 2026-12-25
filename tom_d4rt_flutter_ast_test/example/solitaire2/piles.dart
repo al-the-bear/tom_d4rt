@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'card_view.dart';
 import 'engine.dart';
@@ -94,9 +94,9 @@ class FoundationPile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return DragTarget<DragPayload>(
-      onWillAccept: (p) => p != null,
-      onAccept: (p) {
-        act(() => game.moveToFoundation(p, idx));
+      onWillAcceptWithDetails: (details) => true,
+      onAcceptWithDetails: (details) {
+        act(() => game.moveToFoundation(details.data, idx));
       },
       builder: (context, candidate, rejected) {
         final highlight = candidate.isNotEmpty;
@@ -178,9 +178,9 @@ class _TableauPileState extends State<TableauPile> {
     if (pileHeight < cardHeight) pileHeight = cardHeight;
 
     return DragTarget<DragPayload>(
-      onWillAccept: (p) => p != null,
-      onAccept: (p) {
-        widget.act(() => widget.game.moveToTableau(p, widget.idx));
+      onWillAcceptWithDetails: (details) => true,
+      onAcceptWithDetails: (details) {
+        widget.act(() => widget.game.moveToTableau(details.data, widget.idx));
       },
       builder: (context, candidate, rejected) {
         final highlight = candidate.isNotEmpty;

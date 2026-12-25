@@ -4,7 +4,7 @@
 // lerp ramp, flipped/vertical/horizontal/collapsedSize, anatomy diagram,
 // real-world card/list/AppBar/dialog patterns, EdgeInsetsDirectional comparison,
 // and footguns (RTL, clamp, lerp).
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class _Palette {
   static const Color bg = Color(0xFFF6F4FB);

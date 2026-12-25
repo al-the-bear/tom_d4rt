@@ -2,7 +2,7 @@
 // D4rt test script: Tests AnimationStatus enum, AnimationMax, AnimationMin,
 // AnimationMean from animation
 // Deep Demo: Visual demonstration of animation status states and comparison operators
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('AnimationStatus Deep Demo executing');

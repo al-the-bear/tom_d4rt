@@ -4,7 +4,7 @@
 // the rubber-band stretch effect when users scroll past the edge of a
 // scrollable. This is the default overscroll visual on Android 12+,
 // replacing GlowingOverscrollIndicator with a physically deforming effect.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('StretchingOverscrollIndicator Deep Demo executing');

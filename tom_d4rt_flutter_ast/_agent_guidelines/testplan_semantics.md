@@ -9,14 +9,14 @@ Every name the bridges register for `semantics` (27), with its tier and the corp
 - **Not used by any script:** 8
 
 | # | Name | Kind | Tier | Status | Scripts |
-|---|------|------|------|--------|---------|
+| --- | --- | --- | --- | --- | --- |
 | 1 | AccessibilityFocusBlockType | enum | Hardly Relevant | ✅ | semantics/accessibility_focus_block_type_test.dart |
 | 2 | AnnounceSemanticsEvent | class | Hardly Relevant | ✅ | semantics/announce_semantics_event_test.dart, semantics/focus_semantic_event_test.dart, semantics/semantics_event_test.dart, +2 |
 | 3 | Assertiveness | enum | Hardly Relevant | ✅ | semantics/assertiveness_test.dart, semantics/semantics_events_test.dart |
 | 4 | AttributedString | class | Important | ✅ | semantics/attributed_string_property_test.dart, semantics/semantics_config_test.dart, semantics/semantics_data_test.dart, +2 |
 | 5 | AttributedStringProperty | class | Hardly Relevant | ✅ | semantics/attributed_string_property_test.dart |
-| 6 | ChildSemanticsConfigurationsResult | class | Secondary | ⬜ |  |
-| 7 | ChildSemanticsConfigurationsResultBuilder | class | Secondary | ⬜ |  |
+| 6 | ChildSemanticsConfigurationsResult | class | Secondary | ⬜ | |
+| 7 | ChildSemanticsConfigurationsResultBuilder | class | Secondary | ⬜ | |
 | 8 | CustomSemanticsAction | class | Essential | ✅ | rendering/render_semantics_annotations_test.dart, semantics/semantics_config_test.dart, semantics/semantics_handle_test.dart, +2 |
 | 9 | DebugSemanticsDumpOrder | enum | Hardly Relevant | ✅ | semantics/debug_semantics_dump_order_test.dart |
 | 10 | FocusSemanticEvent | class | Hardly Relevant | ✅ | semantics/focus_semantic_event_test.dart, semantics/semantics_event_test.dart, semantics/semantics_events_test.dart, +1 |
@@ -24,16 +24,16 @@ Every name the bridges register for `semantics` (27), with its tier and the corp
 | 12 | OrdinalSortKey | class | Important | ✅ | dart_ui/semantics_update_test.dart, rendering/render_indexed_semantics_test.dart, semantics/class_test.dart, +2 |
 | 13 | SemanticsBinding | class | Secondary | ✅ | semantics/semantics_handle_test.dart |
 | 14 | SemanticsConfiguration | class | Essential | ✅ | semantics/semantics_config_test.dart |
-| 15 | SemanticsData | class | Important | ⬜ |  |
+| 15 | SemanticsData | class | Important | ⬜ | |
 | 16 | SemanticsEvent | class | Secondary | ✅ | semantics/focus_semantic_event_test.dart |
 | 17 | SemanticsHandle | class | Secondary | ✅ | semantics/semantics_handle_test.dart |
 | 18 | SemanticsHintOverrides | class | Important | ✅ | semantics/semantics_data_test.dart |
-| 19 | SemanticsLabelBuilder | class | Secondary | ⬜ |  |
-| 20 | SemanticsNode | class | Essential | ⬜ |  |
-| 21 | SemanticsOwner | class | Important | ⬜ |  |
+| 19 | SemanticsLabelBuilder | class | Secondary | ⬜ | |
+| 20 | SemanticsNode | class | Essential | ⬜ | |
+| 21 | SemanticsOwner | class | Important | ⬜ | |
 | 22 | SemanticsProperties | class | Essential | ✅ | rendering/custom_painter_semantics_test.dart, semantics/semantics_properties_test.dart |
-| 23 | SemanticsService | class | Important | ⬜ |  |
-| 24 | SemanticsSortKey | class | Important | ⬜ |  |
+| 23 | SemanticsService | class | Important | ⬜ | |
+| 24 | SemanticsSortKey | class | Important | ⬜ | |
 | 25 | SemanticsTag | class | Important | ✅ | semantics/semantics_data_test.dart |
 | 26 | TapSemanticEvent | class | Hardly Relevant | ✅ | semantics/focus_semantic_event_test.dart, semantics/semantics_event_test.dart, semantics/semantics_events_test.dart, +1 |
 | 27 | TooltipSemanticsEvent | class | Hardly Relevant | ✅ | semantics/focus_semantic_event_test.dart, semantics/semantics_event_test.dart, semantics/semantics_events_test.dart, +2 |

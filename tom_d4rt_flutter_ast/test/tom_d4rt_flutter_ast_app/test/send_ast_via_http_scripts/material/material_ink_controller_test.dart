@@ -9,7 +9,7 @@
 // the bridged interface (`color`, `vsync`, `addInkFeature`) are undefined:
 // `Undefined property or method 'color' on bridged instance of
 // 'RenderProxyBox'`. Native Dart builds it without error.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('=== MaterialInkController ===');

@@ -3,7 +3,7 @@
 // AxisDirection — Deep Demo
 // -----------------------------------------------------------------------------
 // `AxisDirection` is a four-valued enum from `package:flutter/painting.dart`
-// (re-exported by `package:flutter/material.dart`) with values:
+// (re-exported by `package:material_ui/material_ui.dart`) with values:
 //
 //   * AxisDirection.up    — origin at the bottom, growing upwards
 //   * AxisDirection.right — origin at the left,   growing rightwards
@@ -40,14 +40,14 @@
 //
 // Harness contract:
 //   * first non-comment line is the analyzer ignore directive
-//   * imports stay restricted to `package:flutter/material.dart`
+//   * imports stay restricted to `package:material_ui/material_ui.dart`
 //   * one top-level `dynamic build(BuildContext context)` returning a
 //     `MaterialApp` whose body is `Scaffold` → `SafeArea` →
 //     `SingleChildScrollView` → `Column` of section cards
 //   * no `main()`, no `runApp()`, no `testWidgets()`
 // =============================================================================
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // -----------------------------------------------------------------------------
 // Section palettes — distinct triples per section, kept at file scope so the

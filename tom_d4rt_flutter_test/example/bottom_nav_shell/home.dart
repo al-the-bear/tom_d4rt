@@ -15,7 +15,7 @@
 //     tab's Navigator back to its root — a common UX shortcut.
 //
 // ignore_for_file: avoid_print
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'tab_home.dart';
 import 'tab_navigator.dart';
@@ -57,7 +57,7 @@ class _BottomNavShellHomeState extends State<BottomNavShellHome> {
     });
   }
 
-  void _onPopInvoked(bool didPop) {
+  void _onPopInvoked(bool didPop, Object? result) {
     if (didPop) return;
     final NavigatorState? nav = _navKeys[_index].currentState;
     if (nav != null && nav.canPop()) {
@@ -72,7 +72,7 @@ class _BottomNavShellHomeState extends State<BottomNavShellHome> {
   Widget build(BuildContext context) {
     return PopScope(
       canPop: false,
-      onPopInvoked: _onPopInvoked,
+      onPopInvokedWithResult: _onPopInvoked,
       child: Scaffold(
         body: IndexedStack(
           key: const Key('bn-stack'),
