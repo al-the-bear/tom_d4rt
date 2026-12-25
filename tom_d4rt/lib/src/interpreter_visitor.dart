@@ -2413,6 +2413,16 @@ class InterpreterVisitor extends GeneralizingAstVisitor<Object?> {
     // Moved this block BEFORE standard ==, !=, <, <=, >, >= checks
     final operatorName = operator.lexeme;
 
+    // Dart never calls `operator ==` with a null operand: when either side is
+    // null, `e1 == e2` is `identical(e1, e2)` and `!=` its negation. Decided
+    // here, before a script class's override is looked up - `note == null`
+    // must not hand `null` to `bool operator ==(Object other)`.
+    if ((operatorName == '==' || operatorName == '!=') &&
+        (leftOperandValue == null || rightOperandValue == null)) {
+      final same = identical(leftOperandValue, rightOperandValue);
+      return operatorName == '==' ? same : !same;
+    }
+
     // Check for class operator methods FIRST (before extensions and built-in operators)
     if (leftOperandValue is InterpretedInstance) {
       final operatorMethod = leftOperandValue.findOperator(operatorName);

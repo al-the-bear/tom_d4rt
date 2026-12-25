@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.278.1
+
+### Fixed — a null operand of `==` / `!=` no longer reaches a script's `operator ==`
+
+On a script class overriding `bool operator ==(Object other)`, `x == null`
+(and `x == y` with `y` null at run time) called the override with `null`, and
+its parameter check threw `type 'Null' is not a subtype of type 'Object' of
+'other'`. As in Dart, a comparison with a null operand is now decided without
+the override: `e1 == e2` is `identical(e1, e2)`, `!=` its negation. Covered by
+`test/runtime/eqnull1_operator_eq_null_operand_test.dart`.
+
 ## 0.278.0
 
 ### Added — the deprecated Material and Cupertino URIs load their replacements

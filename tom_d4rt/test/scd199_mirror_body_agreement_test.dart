@@ -403,7 +403,8 @@ const _divergentBodies = <String, Map<String, String>>{
     // override alike.
     // GHISSUES75: 722454d8 -> d4e21070, both trees note the receiver of an extension operator alike.
     // GHISSUES77: d4e21070 -> 615364d4, both trees changed alike (collection bases, statics through an instance, async extension methods, field Set literals).
-    'InterpreterVisitor.visitBinaryExpression': '615364d4',
+    // EQNULL1: 615364d4 -> af45cf48, both trees changed alike (a null operand of == / != decided as identical before an override is looked up).
+    'InterpreterVisitor.visitBinaryExpression': 'af45cf48',
     // SCE130: 57fc0f99 -> fffabfd5. Both trees gained the same call to
     // `klass.resolveDeferredTypeParameterBounds`; the residue is the
     // accessor difference this member already had.
