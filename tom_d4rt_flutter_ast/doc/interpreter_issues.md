@@ -25,6 +25,8 @@ reverse) fails the suite. Re-derive; do not hand-edit one side alone.
 | Marker | Section (heading text, verbatim) | What it is |
 | --- | --- | --- |
 | `[ ]` | Open (GEN-125) — an interpreted closure is rejected against a bridged function typedef (`VoidCallback`, `ValueChanged`) | An **interpreter / bridge** defect. Blast radius: every script closure passed to a parameter typed as a Flutter function typedef — which is every Flutter callback, on every widget, wherever a declared parameter type is checked. Nothing narrows it to the widgets the corpus happens to contain. Found 2026-09-06. **Fixed in the interpreter (scd136) and published in 1.192.0 / 0.177.0; re-measured 2026-09-28**, base corpus, both twins: 0 refused callbacks across 910 scripts, against 117 on 2026-09-15. Open until a FULL-corpus run at a published fix confirms the 4 failing extended files (sce160). |
+| `[ ]` | Open (GEN-136) — a bridged `remove*(callback)` gets a new native wrapper, so it never removes what `add*` registered | A **generator** defect. Blast radius: every bridged API that removes a script callback by identity (`removeListener`, `removeRoute`, ...): it asserts or silently removes nothing, so listeners leak. Found 2026-12-26 (05b_addtest_base7). |
+| `[ ]` | Open (GEN-137) — an int argument to a native function value is not widened to double | An **interpreter** defect. Blast radius: every script call of a native function value with `double` parameters made with an int. Found 2026-12-26 (05b_addtest_base7). |
 | `[~]` | Partially fixed — script-side / Flutter framework limitations | **Not an interpreter defect** — a rolling sweep log of demo-script fixes (layout overflow, unbounded constraints, platform-unsupported services). Rows whose "After" column reads `1*` note a residual that *is* interpreter-side; each of those is tracked by its own cluster. Last sweep 2026-04-29. |
 
 ## No corpus numbers live in this header
@@ -264,6 +266,65 @@ decision honest, and a closed cluster has no decision left to make.
 ---
 
 ## Active clusters
+
+### [ ] Open (GEN-136) — a bridged `remove*(callback)` gets a new native wrapper, so it never removes what `add*` registered
+
+**Found:** 2026-12-26, 05b_addtest_base7's runs of `flutter_extended_27` in
+both twins (Flutter 3.50.3, published tom_d4rt 1.297.1 / tom_d4rt_ast
+0.278.1, tom_d4rt_generator 1.85.0). Todo
+`gen136_alza-callback-wrapper-identity-remove`.
+
+**Blast radius:** every native API that removes a callback by identity:
+`removeListener` on every `Listenable` / `ChangeNotifier`,
+`removeStatusListener`, `PointerRouter.removeRoute` /
+`removeGlobalRoute`, `removeObserver`, and so on. A script that unsubscribes
+either trips an assertion (`PointerRouter`) or silently removes nothing, so its
+listener keeps firing after it was meant to stop, and leaks with whatever it
+captures. The second kind shows no error, which is why the corpus never saw it.
+
+**Measured:** `gestures/pointer_router_test.dart` (`flutter_extended_27`,
+recorded skip) fails in both twins with `'package:flutter/src/gestures/pointer_router.dart':
+Failed assertion: line 47 pos 12: 'routes.containsKey(route)': is not true`.
+Native prints `after removal: 0 calls`.
+
+**Root cause:** each generated adapter builds a new closure around the script
+function it hands to native code, for example in `gestures_bridges.b.dart`:
+`t.removeRoute(pointer, ($flutter_13.PointerEvent p0) async { D4.callInterpreterCallback(visitor!, routeRaw, [p0]); await Future<void>.value(); })`.
+`addRoute` registered a different closure, so the native lookup by identity
+fails. `Listenable.removeListener` in `foundation_bridges.b.dart` has the same
+shape.
+
+**Fix direction:** one native wrapper per script function and callback
+signature (for example an Expando on the interpreted callable, looked up by the
+generated adapter), so `remove*` passes the function `add*` registered.
+
+### [ ] Open (GEN-137) — an int argument to a native function value is not widened to double
+
+**Found:** 2026-12-26, the same runs. Todo
+`gen137_alza-int-arg-native-function-double`.
+
+**Blast radius:** every script call of a native function *value* (a field or
+getter holding a Dart function, a callback the framework hands the script) whose
+parameters are `double`, made with an int literal or int variable. Dart reads
+`0` in a `double` context as `0.0`; the interpreter passes an `int`. Bridged
+methods are not affected: their adapters read arguments through
+`D4.getRequiredArg<double>`, which widens.
+
+**Measured:** `gestures/force_press_gesture_recognizer_test.dart`
+(`flutter_extended_27`, recorded skip) fails in both twins with `type 'int' is
+not a subtype of type 'double' of 'min'` at
+`recognizer.interpolation(0, 1, 0.25)` (`GestureForceInterpolation`,
+`double Function(double, double, double)`). Native prints
+`interpolation(0, 1, 0.25): 0.25`.
+
+**Root cause:** the `calleeValue is Function` branch of `InterpreterVisitor`
+(tom_d4rt `lib/src/interpreter_visitor.dart`, tom_d4rt_ast
+`lib/src/runtime/interpreter_visitor.dart`) passes the evaluated arguments to
+`Function.apply` as they are; only callables are coerced
+(`D4.coerceCallableToFunction`). The other `Function.apply` sites of the
+visitor have the same shape.
+
+**Mirror sites:** both interpreter trees, the same branch.
 
 ### [X] Fixed (GEN-134) — a generic bridged instance's function-typed field cannot be read back through its getter adapter
 

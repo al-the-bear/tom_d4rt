@@ -4,9 +4,9 @@
 
 Every name the bridges register for `services` (142), with its tier and the corpus scripts that use it. Status: ✅ a script a running corpus test sends uses the class in its code; 🟨 only scripts no running test sends (skipped or not wired) use it; ⬜ no script uses it. "Used" means named in code - not in a comment or a string, and not as a class the script declares itself.
 
-- **Exercised:** 95 of 142 (66.9%)
+- **Exercised:** 96 of 142 (67.6%)
 - **Used only by scripts no running test sends:** 0
-- **Not used by any script:** 47
+- **Not used by any script:** 46
 
 | # | Name | Kind | Tier | Status | Scripts |
 | --- | --- | --- | --- | --- | --- |
@@ -78,7 +78,7 @@ Every name the bridges register for `services` (142), with its tier and the corp
 | 66 | MethodChannel | class | Essential | ✅ | services/channels_test.dart, services/platform_channels_test.dart |
 | 67 | MethodCodec | class | Hardly Relevant | ✅ | services/method_codec_test.dart |
 | 68 | MissingPluginException | class | Hardly Relevant | ✅ | services/missing_plugin_exception_test.dart, services/platform_channels_test.dart |
-| 69 | MouseCursor | class | Important | ✅ | gestures/gesture_callbacks_adv_test.dart, material/bottomnavigationbar_test.dart, material/button_styles_misc_test.dart, +11 |
+| 69 | MouseCursor | class | Important | ✅ | gestures/gesture_callbacks_adv_test.dart, material/bottomnavigationbar_test.dart, material/button_styles_misc_test.dart, +12 |
 | 70 | MouseCursorManager | class | Hardly Relevant | ⬜ | |
 | 71 | MouseCursorSession | class | Hardly Relevant | ✅ | widgets/widget_state_mouse_cursor_test.dart |
 | 72 | MouseTrackerAnnotation | class | Hardly Relevant | ✅ | services/mouse_tracker_annotation_test.dart |
@@ -118,8 +118,8 @@ Every name the bridges register for `services` (142), with its tier and the corp
 | 106 | SystemChrome | class | Essential | ⬜ | |
 | 107 | SystemContextMenuClient | class | Hardly Relevant | ⬜ | |
 | 108 | SystemContextMenuController | class | Hardly Relevant | ⬜ | |
-| 109 | SystemMouseCursor | class | Important | ⬜ | |
-| 110 | SystemMouseCursors | class | Important | ✅ | gestures/gesture_callbacks_adv_test.dart, gestures/pointer_hover_event_test.dart, material/bottomnavigationbar_test.dart, +19 |
+| 109 | SystemMouseCursor | class | Important | ✅ | services/system_mouse_cursor_test.dart |
+| 110 | SystemMouseCursors | class | Important | ✅ | gestures/gesture_callbacks_adv_test.dart, gestures/pointer_hover_event_test.dart, material/bottomnavigationbar_test.dart, +20 |
 | 111 | SystemNavigator | class | Essential | ⬜ | |
 | 112 | SystemSound | class | Essential | ⬜ | |
 | 113 | SystemSoundType | enum | Hardly Relevant | ✅ | services/system_sound_type_test.dart |

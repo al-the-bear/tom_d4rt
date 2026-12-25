@@ -324,7 +324,7 @@ The bridged names the priority files classify as Hardly Relevant, and every brid
 | DragStartBehavior | (not classified) | ✅ | gestures/class_test.dart, gestures/drag_gesture_recognizer_test.dart, gestures/drag_start_behavior_test.dart, +8 |
 | DragStartDetails | (not classified) | ✅ | gestures/details_test.dart, gestures/drag_gesture_recognizer_test.dart, gestures/drag_start_details_test.dart, +12 |
 | FlutterErrorDetailsForPointerEventDispatcher | Error details | ✅ | gestures/flutter_error_details_for_pointer_event_dispatcher_test.dart |
-| GestureDisposition | (not classified) | ✅ | gestures/gesture_disposition_test.dart |
+| GestureDisposition | (not classified) | ✅ | gestures/gesture_arena_manager_test.dart, gestures/gesture_disposition_test.dart |
 | GestureRecognizer | (not classified) | ✅ | gestures/recognizers_test.dart |
 | GestureRecognizerState | (not classified) | ✅ | gestures/gesture_recognizer_state_test.dart |
 | HitTestDispatcher | (not classified) | ⬜ | |
@@ -338,7 +338,7 @@ The bridged names the priority files classify as Hardly Relevant, and every brid
 | OneSequenceGestureRecognizer | (not classified) | ✅ | gestures/one_sequence_gesture_recognizer_test.dart, rendering/render_app_kit_view_test.dart, retest/widgets/android_view_surface_test.dart, +1 |
 | PointerAddedEvent | (not classified) | ✅ | gestures/pointer_added_event_test.dart, gestures/pointer_event_resampler_test.dart |
 | PointerCancelEvent | Pointer cancel | ✅ | gestures/pointer_cancel_event_test.dart, gestures/tap_force_test.dart, rendering/render_pointer_listener_test.dart, +1 |
-| PointerDownEvent | Pointer down | ✅ | gestures/flutter_error_details_for_pointer_event_dispatcher_test.dart, gestures/hit_test_dispatcher_test.dart, gestures/pointer_cancel_event_test.dart, +11 |
+| PointerDownEvent | Pointer down | ✅ | gestures/flutter_error_details_for_pointer_event_dispatcher_test.dart, gestures/gesture_arena_manager_test.dart, gestures/gesture_arena_team_test.dart, +13 |
 | PointerEnterEvent | (not classified) | ✅ | gestures/details_test.dart, gestures/gesture_callbacks_adv_test.dart, gestures/pointer_enter_event_test.dart, +4 |
 | PointerEvent | Base pointer event | ✅ | gestures/hit_testable_test.dart, gestures/pointer_event_resampler_test.dart, gestures/pointer_move_event_test.dart, +4 |
 | PointerEventConverter | Event conversion | ⬜ | |
@@ -355,11 +355,11 @@ The bridged names the priority files classify as Hardly Relevant, and every brid
 | PointerScrollInertiaCancelEvent | (not classified) | ✅ | gestures/pointer_scroll_inertia_cancel_event_test.dart, gestures/pointer_signal_event_test.dart |
 | PointerSignalEvent | Pointer signal | ✅ | rendering/render_pointer_listener_test.dart, rendering/render_proxy_box_with_hit_test_behavior_test.dart |
 | PointerSignalResolver | Signal resolution | ✅ | gestures/pointer_signal_resolver_test.dart |
-| PointerUpEvent | Pointer up | ✅ | gestures/pointer_cancel_event_test.dart, gestures/pointer_event_resampler_test.dart, gestures/pointer_up_event_test.dart, +3 |
+| PointerUpEvent | Pointer up | ✅ | gestures/gesture_arena_manager_test.dart, gestures/gesture_arena_team_test.dart, gestures/pointer_cancel_event_test.dart, +5 |
 | PolynomialFit | Polynomial fitting | ✅ | gestures/least_squares_solver_test.dart, gestures/polynomial_fit_test.dart |
 | PrimaryPointerGestureRecognizer | (not classified) | ⬜ | |
 | SamplingClock | Sampling clock | ⬜ | |
-| TapGestureRecognizer | (not classified) | ✅ | gestures/base_tap_gesture_recognizer_test.dart, gestures/gesture_callbacks_adv_test.dart, gestures/gesture_recognizer_test.dart, +9 |
+| TapGestureRecognizer | (not classified) | ✅ | gestures/base_tap_gesture_recognizer_test.dart, gestures/gesture_arena_manager_test.dart, gestures/gesture_arena_team_test.dart, +11 |
 | TapMoveDetails | (not classified) | ✅ | gestures/tap_move_details_test.dart |
 | VelocityEstimate | (not classified) | ✅ | gestures/velocity_drag_test.dart |
 | VelocityTracker | (not classified) | ✅ | gestures/i_o_s_scroll_view_fling_velocity_tracker_test.dart, gestures/velocity_drag_test.dart |
@@ -755,7 +755,7 @@ The bridged names the priority files classify as Hardly Relevant, and every brid
 | ImageFilterContext | Filter context | ⬜ | |
 | ListWheelChildManager | Wheel manager | ⬜ | |
 | MainAxisAlignment | (not classified) | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_behavior_test.dart, +1038 |
-| MainAxisSize | (not classified) | ✅ | animation/animatable_test.dart, animation/animation_lazy_listener_mixin_test.dart, animation/animation_local_listeners_mixin_test.dart, +1011 |
+| MainAxisSize | (not classified) | ✅ | animation/animatable_test.dart, animation/animation_lazy_listener_mixin_test.dart, animation/animation_local_listeners_mixin_test.dart, +1012 |
 | MaxColumnWidth | Max column | ✅ | widgets/table_test.dart, widgets/table_wrap_flow_test.dart |
 | MinColumnWidth | Min column | ✅ | widgets/table_test.dart, widgets/table_wrap_flow_test.dart |
 | MultiChildLayoutParentData | (not classified) | ⬜ | |

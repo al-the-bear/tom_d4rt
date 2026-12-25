@@ -4,7 +4,7 @@
 
 The bridged names the priority files classify as Important. Status: ✅ a script a running corpus test sends uses the class in its code; 🟨 only scripts no running test sends (skipped or not wired) use it; ⬜ no script uses it. "Used" means named in code - not in a comment or a string, and not as a class the script declares itself.
 
-- **Exercised:** 395 of 440 (89.8%)
+- **Exercised:** 400 of 440 (90.9%)
 
 ## animation (10)
 
@@ -104,19 +104,19 @@ The bridged names the priority files classify as Important. Status: ✅ a script
 | --- | --- | --- | --- |
 | DoubleTapGestureRecognizer | Double tap | ✅ | gestures/recognizers_test.dart, widgets/gesturedetector_test.dart |
 | ForcePressDetails | Force press info | ✅ | gestures/details_test.dart, gestures/gesture_callbacks_adv_test.dart, gestures/tap_force_test.dart, +1 |
-| ForcePressGestureRecognizer | Force press (3D Touch) | ⬜ | |
-| GestureArenaEntry | Arena entry | ⬜ | |
-| GestureArenaManager | Gesture disambiguation | ⬜ | |
-| GestureArenaMember | Arena member | ⬜ | |
-| GestureArenaTeam | Arena team | ⬜ | |
-| GestureBinding | Gesture binding | ✅ | gestures/hit_test_dispatcher_test.dart |
+| ForcePressGestureRecognizer | Force press (3D Touch) | 🟨 | gestures/force_press_gesture_recognizer_test.dart |
+| GestureArenaEntry | Arena entry | ✅ | gestures/gesture_arena_manager_test.dart |
+| GestureArenaManager | Gesture disambiguation | ✅ | gestures/gesture_arena_manager_test.dart |
+| GestureArenaMember | Arena member | ✅ | gestures/gesture_arena_manager_test.dart |
+| GestureArenaTeam | Arena team | ✅ | gestures/gesture_arena_team_test.dart |
+| GestureBinding | Gesture binding | ✅ | gestures/gesture_arena_manager_test.dart, gestures/gesture_arena_team_test.dart, gestures/hit_test_dispatcher_test.dart |
 | HitTestEntry | Hit test entry | ✅ | gestures/hit_testable_test.dart, rendering/render_absorb_pointer_test.dart |
 | HitTestResult | Hit testing result | ✅ | gestures/hit_test_dispatcher_test.dart, gestures/hit_testable_test.dart, rendering/box_hit_test_result_test.dart |
 | HitTestTarget | Hit test target | ✅ | gestures/hit_testable_test.dart |
-| HorizontalDragGestureRecognizer | Horizontal drag | ✅ | gestures/drag_gesture_recognizer_test.dart, gestures/one_sequence_gesture_recognizer_test.dart, gestures/recognizers_test.dart, +1 |
+| HorizontalDragGestureRecognizer | Horizontal drag | ✅ | gestures/drag_gesture_recognizer_test.dart, gestures/gesture_arena_manager_test.dart, gestures/gesture_arena_team_test.dart, +3 |
 | LongPressGestureRecognizer | Long press | ✅ | gestures/gesture_callbacks_adv_test.dart, gestures/gesture_recognizer_test.dart, gestures/one_sequence_gesture_recognizer_test.dart, +6 |
 | PanGestureRecognizer | Pan gesture | ✅ | gestures/drag_gesture_recognizer_test.dart, gestures/one_sequence_gesture_recognizer_test.dart, gestures/recognizers_test.dart, +3 |
-| PointerRouter | Event routing | ⬜ | |
+| PointerRouter | Event routing | 🟨 | gestures/pointer_router_test.dart |
 | ScaleGestureRecognizer | Scale/pinch gesture | ✅ | gestures/gesture_callbacks_adv_test.dart, gestures/one_sequence_gesture_recognizer_test.dart, gestures/recognizers_test.dart, +3 |
 | Velocity | Movement velocity | ✅ | gestures/class_test.dart, gestures/details_test.dart, gestures/drag_test.dart, +6 |
 | VerticalDragGestureRecognizer | Vertical drag | ✅ | gestures/drag_gesture_recognizer_test.dart, gestures/one_sequence_gesture_recognizer_test.dart, gestures/recognizers_test.dart, +3 |
@@ -359,7 +359,7 @@ The bridged names the priority files classify as Important. Status: ✅ a script
 | KeyboardInsertedContent | Keyboard content | ⬜ | |
 | LineBoundary | Line bounds | ⬜ | |
 | LogicalKeyboardKey | Logical keys | ✅ | cupertino/cupertino_focus_halo_test.dart, gestures/tap_drag_end_details_test.dart, gestures/tap_drag_update_details_test.dart, +55 |
-| MouseCursor | Mouse cursor | ✅ | gestures/gesture_callbacks_adv_test.dart, material/bottomnavigationbar_test.dart, material/button_styles_misc_test.dart, +11 |
+| MouseCursor | Mouse cursor | ✅ | gestures/gesture_callbacks_adv_test.dart, material/bottomnavigationbar_test.dart, material/button_styles_misc_test.dart, +12 |
 | OptionalMethodChannel | Optional methods | ✅ | services/platform_channels_test.dart |
 | ParagraphBoundary | Paragraph bounds | ✅ | services/textboundary_test.dart |
 | PhysicalKeyboardKey | Physical keys | ✅ | services/key_events_test.dart, services/key_helper_test.dart, services/key_message_test.dart, +10 |
@@ -368,8 +368,8 @@ The bridged names the priority files classify as Important. Status: ✅ a script
 | StandardMessageCodec | Standard messages | ✅ | rendering/render_app_kit_view_test.dart, rendering/render_darwin_platform_view_test.dart, retest/widgets/android_view_surface_test.dart, +5 |
 | StandardMethodCodec | Standard codec | ✅ | retest/services/method_codec_test.dart, services/channels_test.dart, services/codecs_test.dart, +2 |
 | StringCodec | String codec | ✅ | services/channels_test.dart, services/codecs_test.dart, services/message_codec_test.dart, +1 |
-| SystemMouseCursor | System cursors | ⬜ | |
-| SystemMouseCursors | Cursor constants | ✅ | gestures/gesture_callbacks_adv_test.dart, gestures/pointer_hover_event_test.dart, material/bottomnavigationbar_test.dart, +19 |
+| SystemMouseCursor | System cursors | ✅ | services/system_mouse_cursor_test.dart |
+| SystemMouseCursors | Cursor constants | ✅ | gestures/gesture_callbacks_adv_test.dart, gestures/pointer_hover_event_test.dart, material/bottomnavigationbar_test.dart, +20 |
 | SystemUiOverlayStyle | Status bar styling | ✅ | cupertino/form_test.dart, material/appbar_themes_test.dart, painting/image_cache_test.dart, +6 |
 | TextBoundary | Text boundaries | ⬜ | |
 | TextEditingDelta | Editing changes | ⬜ | |
@@ -461,7 +461,7 @@ The bridged names the priority files classify as Important. Status: ✅ a script
 | MediaQueryData | Device info data | ✅ | cupertino/class_test.dart, material/material_text_selection_handle_controls_test.dart, material/materialapp_test.dart, +11 |
 | MergeSemantics | Merge semantics | ✅ | dart_ui/semantics_update_test.dart, rendering/pipeline_manifold_test.dart, rendering/render_merge_semantics_test.dart, +12 |
 | ModalRoute | Modal routing | ✅ | widgets/navigatorstate_test.dart |
-| MouseRegion | Mouse events | ✅ | gestures/gesture_callbacks_adv_test.dart, gestures/pointer_hover_event_test.dart, rendering/mouse_tracker_test.dart, +13 |
+| MouseRegion | Mouse events | ✅ | gestures/gesture_callbacks_adv_test.dart, gestures/pointer_hover_event_test.dart, rendering/mouse_tracker_test.dart, +14 |
 | NavigatorObserver | Navigation observer | ✅ | material/materialapp_test.dart, widgets/navigator_test.dart, widgets/navigatorstate_test.dart |
 | NavigatorState | Navigator state | ✅ | foundation/key_test.dart, material/materialapp_test.dart, widgets/back_button_listener_test.dart, +2 |
 | NestedScrollView | Nested scrolling | ✅ | painting/axis_direction_test.dart, rendering/render_abstract_viewport_test.dart, retest/widgets/nested_scroll_view_state_test.dart, +9 |

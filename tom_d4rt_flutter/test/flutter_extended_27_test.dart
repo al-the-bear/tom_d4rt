@@ -156,4 +156,111 @@ void main() {
       },
     );
   });
+
+  group('Gesture arena, pointer router and system cursor (addtest_base7)', () {
+    // GestureArenaManager, GestureArenaEntry, GestureArenaMember
+    test('gestures/gesture_arena_manager_test.dart', () async {
+      final result = await SendTestRunner.send(
+        'gestures/gesture_arena_manager_test.dart',
+      );
+      SendTestRunner.expectSuccess(result);
+      expect(
+        result.output,
+        containsAll(<String>[
+          '=== GestureArenaManager ===',
+          'members: 2, all GestureArenaMember: true',
+          'sweep: drag down, tap down, tap',
+          'entry rejected: drag down',
+        ]),
+      );
+    });
+    // GestureArenaTeam
+    test('gestures/gesture_arena_team_test.dart', () async {
+      final result = await SendTestRunner.send(
+        'gestures/gesture_arena_team_test.dart',
+      );
+      SendTestRunner.expectSuccess(result);
+      expect(
+        result.output,
+        containsAll(<String>[
+          '=== GestureArenaTeam ===',
+          'captain is the drag: true',
+          'tap team is the team: true',
+          'team sweep: drag down, drag end',
+        ]),
+      );
+    });
+    // PointerRouter
+    test('gestures/pointer_router_test.dart', () async {
+      final result = await SendTestRunner.send(
+        'gestures/pointer_router_test.dart',
+      );
+      SendTestRunner.expectSuccess(result);
+      expect(
+        result.output,
+        containsAll(<String>[
+          '=== PointerRouter ===',
+          'routed: route 7 PointerDownEvent, global 7, global 8',
+          'after removal: 0 calls',
+          'debugGlobalRouteCount: 0',
+        ]),
+      );
+    },
+      // GEN-136 (todo gen136_alza-callback-wrapper-identity-remove): every
+      // generated adapter wraps a script function in a new native closure, so
+      // `removeRoute(7, pointerRoute)` passes a different function than
+      // `addRoute` registered and PointerRouter asserts
+      // (`'routes.containsKey(route)': is not true`, both twins, run
+      // 20261226 flutter_extended_27, Flutter 3.50.3, tom_d4rt 1.297.1 /
+      // tom_d4rt_ast 0.278.1). Native prints the lines below; remove the skip
+      // with the fix (gestures/pointer_router_test.dart).
+      skip:
+          'GEN-136: a bridged remove*(callback) gets a new wrapper and never matches add*',
+    );
+    // ForcePressGestureRecognizer
+    test('gestures/force_press_gesture_recognizer_test.dart', () async {
+      final result = await SendTestRunner.send(
+        'gestures/force_press_gesture_recognizer_test.dart',
+      );
+      SendTestRunner.expectSuccess(result);
+      expect(
+        result.output,
+        containsAll(<String>[
+          'startPressure: 0.3',
+          'peakPressure: 0.9',
+          'interpolation(0, 1, 0.25): 0.25',
+          'debugDescription: force press',
+          'is OneSequenceGestureRecognizer: true',
+        ]),
+      );
+    },
+      // GEN-137 (todo gen137_alza-int-arg-native-function-double): the
+      // interpreter calls the native `interpolation` function value through
+      // Function.apply with the int literals as written, and the native
+      // `double Function(double, double, double)` refuses them (`type 'int'
+      // is not a subtype of type 'double' of 'min'`, both twins, run 20261226
+      // flutter_extended_27; interpreter_visitor.dart `calleeValue is
+      // Function` branch). Native prints the lines below; remove the skip with
+      // the fix (gestures/force_press_gesture_recognizer_test.dart).
+      skip:
+          'GEN-137: an int argument to a native double-typed function value is not widened',
+    );
+    // SystemMouseCursor
+    test('services/system_mouse_cursor_test.dart', () async {
+      final result = await SendTestRunner.send(
+        'services/system_mouse_cursor_test.dart',
+      );
+      SendTestRunner.expectSuccess(result);
+      expect(
+        result.output,
+        containsAll(<String>[
+          'kind: click',
+          'kind: forbidden',
+          'debugDescription: SystemMouseCursor(grab)',
+          'click == text: false',
+          'is MouseCursor: true',
+        ]),
+      );
+    });
+  });
 }

@@ -171,7 +171,7 @@ The strategies named here are those of
 - Run the driver alone, in each twin, one after the other:
 
   ```bash
-  FILES_OVERRIDE="test/flutter_extended_NN_test.dart" ./test/run_issue_analysis_tests.sh
+  FILES_OVERRIDE="flutter_extended_NN_test.dart" ./test/run_issue_analysis_tests.sh
   ```
 
   `flutter test` runs **strictly one at a time**, across all packages: the
