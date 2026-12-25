@@ -11,6 +11,10 @@ replaced it (`package:material_ui/material_ui.dart`,
 warns once per bundle through the new `onWarning` constructor parameter
 (printed by default). The runtimes load the new library for it.
 
+Accepts tom_d4rt_ast 0.276 to 0.278 and tom_ast_model 0.3.6 to 0.5: the
+tests resolve tom_d4rt_exec, whose published release still requires the
+older tom_d4rt_ast, so the floors rise to the Dart 3.14 releases in 0.2.21.
+
 ## 0.2.19
 
 ### Changed — requires Dart 3.14
