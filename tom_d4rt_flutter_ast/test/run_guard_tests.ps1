@@ -69,6 +69,7 @@ run "a proxied override's list reaches native code typed" { flutter test test/gh
 run 'an unimported bridged name stays undefined' { flutter test test/ghfeatures2_sub_package_barrel_test.dart }
 run 'name-keyed dispatch reads nullable and nested type arguments' { flutter test test/ghissues42_type_arg_names_test.dart }
 run 'no bridge file above the GitHub size budget' { flutter test test/relaxsize1_bridge_file_size_test.dart }
+run 'the committed bridges match the generator' { flutter test test/bridges_fresh_test.dart }
 run 'import-optimization timings hold' { flutter test test/import_optimization_perf_test.dart }
 pair 'companion app resolution is checked' { flutter test test/companion_app_resolution_test.dart }
 pair 'hosted is the default resolution strategy' { flutter test test/scd66_resolution_strategy_test.dart }

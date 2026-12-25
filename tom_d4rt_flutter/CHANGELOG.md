@@ -1,5 +1,17 @@
 # Changelog
 
+## 2.1.3
+
+### Changed — the Material and Cupertino bridges come from material_ui / cupertino_ui
+
+The bridges of the Material and Cupertino libraries are generated from
+`package:material_ui` (1.14.0) and `package:cupertino_ui` (1.1.8), which
+Flutter 3.50 moved out of `package:flutter`, instead of the deprecated in-SDK
+`material.dart` / `cupertino.dart`: 537 Material classes (405 before) and 207
+Cupertino classes (89 before), among them the Material 3 additions and the
+localization classes. Both packages are dependencies now. The relaxer's
+generic constructor factories take four part files.
+
 ## 2.1.2
 
 ### Changed — bridges regenerated with tom_d4rt_generator 1.84.0

@@ -231,7 +231,7 @@ d4rtgen:
         - package:flutter/gestures.dart
         - package:flutter/rendering.dart
     - name: flutter_material
-      barrelImport: package:flutter/material.dart
+      barrelImport: package:material_ui/material_ui.dart
       outputPath: lib/src/bridges/material_widgets_bridges.b.dart
       skipReExports:
         - dart:ui
@@ -246,7 +246,7 @@ d4rtgen:
         - package:flutter/rendering.dart
         - package:flutter/widgets.dart
     - name: flutter_cupertino
-      barrelImport: package:flutter/cupertino.dart
+      barrelImport: package:cupertino_ui/cupertino_ui.dart
       outputPath: lib/src/bridges/cupertino_bridges.b.dart
       skipReExports:
         - dart:ui
@@ -260,7 +260,7 @@ d4rtgen:
         - package:flutter/gestures.dart
         - package:flutter/rendering.dart
         - package:flutter/widgets.dart
-        - package:flutter/material.dart
+        - package:material_ui/material_ui.dart
     # --- Layer 3: vector_math_64 (A.4 — opt-in linear-algebra types) ---
     # Brings Quad / Vector3 / Vector4 (plus the rest of vector_math_64:
     # Matrix2/3/4, Quaternion, Vector2, Aabb2/3, etc.) into the bridge surface

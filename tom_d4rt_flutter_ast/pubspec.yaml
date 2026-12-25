@@ -1,6 +1,6 @@
 name: tom_d4rt_flutter_ast
 description: "D4rt Flutter Material bridge — execute D4rt scripts that return Flutter widget trees."
-version: 2.1.2
+version: 2.1.3
 repository: https://github.com/al-the-bear/tom_d4rt
 homepage: https://github.com/al-the-bear/tom_d4rt/tree/main/tom_d4rt_flutter_ast
 
@@ -11,6 +11,10 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  # The Material and Cupertino libraries, moved out of package:flutter by
+  # Flutter 3.50; the bridges are generated from them.
+  material_ui: ^1.14.0
+  cupertino_ui: ^1.1.8
   # The interpreter this package's 18 generated bridges and its cluster corpus
   # are verified against. Load-bearing floors, oldest first: 0.1.9 for the
   # providePackage/finalizeBridges import-optimization API the step #20
@@ -53,7 +57,7 @@ dev_dependencies:
   # mtime; 1.18.0 is where that check refuses an unresolved package outright
   # rather than running `pub get` for it. The gate runs against a package it
   # must not modify, so not-writing is the property being depended on.
-  tom_d4rt_generator: "^1.82.0"
+  tom_d4rt_generator: "^1.84.0"
   # Analyzer front-end + 1:1 AST copier. Used ONLY by the bridge
   # regeneration tool (tool/regenerate_bridges.dart) and the test
   # driver — never by lib/ runtime code. The bridges and FlutterD4rt

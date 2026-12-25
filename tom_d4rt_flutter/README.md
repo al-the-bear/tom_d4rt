@@ -10,8 +10,8 @@
 `tom_d4rt_flutter` is the reusable library at the centre of the Flutter-facing
 D4rt stack, and the **primary, recommended** way to run interpreted Dart UI on
 Flutter. It exposes `SourceFlutterD4rt`: a `tom_d4rt` interpreter pre-loaded
-with the full generated Flutter Material bridge surface (21 generated files
-under `lib/src/bridges/`: 18 bridge files and the relaxer file's three parts) plus hand-written runtime registrations
+with the full generated Flutter Material bridge surface (22 generated files
+under `lib/src/bridges/`: 18 bridge files and the relaxer file's four parts) plus hand-written runtime registrations
 (interface proxies, type relaxers, generic factories) and the
 `d4rt_user_bridges/` overrides. Feed it raw Dart source and it returns a live
 `Widget`.

@@ -36,6 +36,7 @@ run "a proxied override's list reaches native code typed" { flutter test test/gh
 run 'an unimported bridged name stays undefined' { flutter test test/ghfeatures2_sub_package_barrel_test.dart }
 run 'name-keyed dispatch reads nullable and nested type arguments' { flutter test test/ghissues42_type_arg_names_test.dart }
 run 'no bridge file above the GitHub size budget' { flutter test test/relaxsize1_bridge_file_size_test.dart }
+run 'the committed bridges match the generator' { flutter test test/bridges_fresh_test.dart }
 
 Write-Host ''
 & (Join-Path $PSScriptRoot '../../tom_d4rt_flutter_ast/test/run_guard_tests.ps1') --pair

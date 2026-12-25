@@ -1,6 +1,6 @@
 // D4rt Bridge - Generated file, do not edit
 // Dartscript registration for flutter_material_bridges
-// Generated: 2026-12-25T05:54:14.182087 by tom_d4rt_generator 1.84.0
+// Generated: 2026-12-25T06:17:47.004935 by tom_d4rt_generator 1.84.0
 
 /// D4rt Bridge Registration for flutter_material_bridges
 library;
@@ -119,7 +119,7 @@ class FlutterMaterialBridges {
     }
     flutter_material_bridges.FlutterMaterialBridge.registerBridges(
       d4rt,
-      'package:flutter/material.dart',
+      'package:material_ui/material_ui.dart',
     );
     // Register under sub-package barrels for direct imports
     for (final barrel in flutter_material_bridges.FlutterMaterialBridge.subPackageBarrels()) {
@@ -127,7 +127,7 @@ class FlutterMaterialBridges {
     }
     flutter_cupertino_bridges.FlutterCupertinoBridge.registerBridges(
       d4rt,
-      'package:flutter/cupertino.dart',
+      'package:cupertino_ui/cupertino_ui.dart',
     );
     // Register under sub-package barrels for direct imports
     for (final barrel in flutter_cupertino_bridges.FlutterCupertinoBridge.subPackageBarrels()) {
