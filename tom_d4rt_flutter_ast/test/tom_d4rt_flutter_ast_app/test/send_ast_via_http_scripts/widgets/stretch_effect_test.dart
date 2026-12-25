@@ -5,7 +5,7 @@
 // the stretch effect deforms the scroll view content itself, pulling it
 // as if it were a rubber sheet. This demo covers concepts, configuration,
 // platform behavior, and comparison with the classic glow approach.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('StretchEffect Deep Demo executing');

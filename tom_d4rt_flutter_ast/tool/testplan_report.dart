@@ -528,7 +528,7 @@ TestplanBuild buildTestplans(String root) {
       )
       ..writeln()
       ..writeln('| # | Name | Kind | Tier | Status | Scripts |')
-      ..writeln('|---|------|------|------|--------|---------|');
+      ..writeln('| --- | --- | --- | --- | --- | --- |');
     var i = 0;
     for (final r in rows) {
       i++;
@@ -579,7 +579,7 @@ TestplanBuild buildTestplans(String root) {
           ..writeln('## $current ($n)')
           ..writeln()
           ..writeln('| Name | Description | Status | Scripts |')
-          ..writeln('|------|-------------|--------|---------|');
+          ..writeln('| --- | --- | --- | --- |');
       }
       final u = usage[m.key];
       final desc = tierOf[m.key]?.$2 ?? '(not classified)';
@@ -599,7 +599,7 @@ TestplanBuild buildTestplans(String root) {
     )
     ..writeln()
     ..writeln('| Library | Bridged | Exercised | 🟨 | ⬜ | Coverage |')
-    ..writeln('|---------|---------|-----------|----|----|----------|');
+    ..writeln('| --- | --- | --- | --- | --- | --- |');
   var total = 0, totalEx = 0, totalPartly = 0;
   for (final lib in libraries) {
     final (n, ex, partly) = stats[lib]!;
@@ -620,7 +620,7 @@ TestplanBuild buildTestplans(String root) {
     ..writeln('By tier:')
     ..writeln()
     ..writeln('| Tier | Bridged | Exercised | Coverage |')
-    ..writeln('|------|---------|-----------|----------|');
+    ..writeln('| --- | --- | --- | --- |');
   for (final tier in tiers) {
     final slug = tier.toLowerCase().replaceAll(' ', '_');
     final members = bridged.values.where((b) => tierFor(b.key) == tier);
@@ -632,7 +632,10 @@ TestplanBuild buildTestplans(String root) {
       '${_percent(ex, members.length)} |',
     );
   }
-  summary.write(endMarker);
+  // A blank line ends the table before the marker, as Markdown layout wants.
+  summary
+    ..writeln()
+    ..write(endMarker);
 
   final summaryPath = p.join(root, guidelinesDir, summaryFile);
   final existing = File(summaryPath).readAsStringSync();
@@ -649,7 +652,20 @@ TestplanBuild buildTestplans(String root) {
         summary.toString() +
         existing.substring(end + endMarker.length);
   }
-  return TestplanBuild(files, findings);
+  return TestplanBuild({
+    for (final e in files.entries) e.key: compactEmptyCells(e.value),
+  }, findings);
+}
+
+/// [markdown] with every empty table cell written `| |`, the compact table
+/// style the shared markdownlint configuration and `buildkit :mdformat`
+/// expect (an empty cell otherwise reads `|  |`).
+String compactEmptyCells(String markdown) {
+  var out = markdown;
+  while (out.contains('|  |')) {
+    out = out.replaceAll('|  |', '| |');
+  }
+  return out;
 }
 
 /// The generated files whose committed content differs, or that are missing.

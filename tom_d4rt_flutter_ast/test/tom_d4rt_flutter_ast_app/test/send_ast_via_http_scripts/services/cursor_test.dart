@@ -5,7 +5,7 @@
 // and hitTestBehavior patterns. Each card visualises the cursor type using
 // descriptive icons because the actual OS cursor only appears on real mouseover.
 import 'dart:math' as math;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ============================================================================
 // PALETTE — A copper / teal / plum palette unique to this showcase.

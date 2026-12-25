@@ -4,7 +4,7 @@
 // automatic scrolling when a drag gesture enters the edges of a
 // scrollable area. Used by ReorderableListView, text selection,
 // and custom drag-and-drop implementations.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('EdgeDraggingAutoScroller Deep Demo executing');

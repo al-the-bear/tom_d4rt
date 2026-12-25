@@ -24,7 +24,7 @@
 //  SUBJECT
 //  -------
 //  package:flutter/widgets.dart  ::  class Icon
-//  re-exported by:               ::  package:flutter/material.dart
+//  re-exported by:               ::  package:material_ui/material_ui.dart
 //
 //  Icon is a stateless widget that paints a single glyph from an icon font.
 //  It accepts an IconData (codepoint + font family + match-text-direction
@@ -110,7 +110,7 @@
 //  rather than a throwaway decoration.
 // =============================================================================
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // -----------------------------------------------------------------------------
 // PALETTE :: Glyph Lapis
@@ -321,7 +321,7 @@ dynamic build(BuildContext context) {
   // ---------------------------------------------------------------------------
   // CHAPTER 0 :: BUILDING THE GLYPH CATALOG
   //
-  // We collect thirty IconData constants from package:flutter/material.dart's
+  // We collect thirty IconData constants from package:material_ui/material_ui.dart's
   // Icons class. Each entry is paired with a human label and the codepoint as
   // hex - because IconData IS, fundamentally, an int wrapped in a font family.
   //

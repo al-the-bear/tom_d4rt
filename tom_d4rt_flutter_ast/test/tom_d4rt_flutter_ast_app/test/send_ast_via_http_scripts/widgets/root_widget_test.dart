@@ -1,6 +1,6 @@
 // ignore_for_file: avoid_print, deprecated_member_use, sort_child_properties_last
 // D4rt test script: Tests RootWidget from widgets
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ─── Palette ────────────────────────────────────────────────────────────────
 const _kPrimary = Color(0xFF9C27B0); // Purple 500

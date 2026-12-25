@@ -4,7 +4,7 @@
 // Dismissible.onUpdate during a dismiss gesture.  It reports the
 // swipe direction, current progress, whether the dismiss threshold
 // has been reached, and whether it was reached in the previous frame.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('DismissUpdateDetails Deep Demo executing');

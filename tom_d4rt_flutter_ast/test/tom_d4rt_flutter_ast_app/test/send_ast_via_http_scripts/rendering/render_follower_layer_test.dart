@@ -24,7 +24,7 @@
 //     avatar badge follower, chart point tooltip.
 //   - Caveats and a closing takeaway strip.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ---------------------------------------------------------------------------
 // Cached LayerLink instances. LayerLink is not const-constructible; cache the

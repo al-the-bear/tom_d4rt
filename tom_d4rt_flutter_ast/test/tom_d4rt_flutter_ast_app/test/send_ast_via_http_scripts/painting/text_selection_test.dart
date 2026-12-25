@@ -23,7 +23,7 @@
 //   * Manual authoring -- no codegen, no generated comment headers.
 // =============================================================================
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // =============================================================================
 // Palette

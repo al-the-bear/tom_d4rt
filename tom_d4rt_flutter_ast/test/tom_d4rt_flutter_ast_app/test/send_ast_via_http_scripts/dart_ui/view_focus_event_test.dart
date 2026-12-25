@@ -9,7 +9,7 @@
 //   - ViewFocusDirection direction   ( undefined | forward | backward )
 // Static-only rendering: no animations, no controllers, no timers.
 import 'dart:ui' as ui;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('ViewFocusEvent Deep Demo executing');

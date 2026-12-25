@@ -32,7 +32,7 @@
 // is also load-bearing: removing it removes the symbol reference in
 // case a particular demo is later trimmed.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ─── live enum reference (always referenced so symbol cannot be DCE'd)
 // ignore: unused_element

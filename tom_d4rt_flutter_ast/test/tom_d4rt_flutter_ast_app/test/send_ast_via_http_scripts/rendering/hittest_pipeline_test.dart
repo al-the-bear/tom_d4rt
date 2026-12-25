@@ -6,7 +6,7 @@
 // ignore_for_file: avoid_print, deprecated_member_use, sort_child_properties_last
 // ignore_for_file: prefer_const_constructors, prefer_const_literals_to_create_immutables
 // ignore_for_file: unused_element, unused_field, unused_element_parameter
-import "package:flutter/material.dart";
+import "package:material_ui/material_ui.dart";
 
 // ---------------------------------------------------------------------------
 // Palette and theme tokens. These are wide-ranging so each section can pull

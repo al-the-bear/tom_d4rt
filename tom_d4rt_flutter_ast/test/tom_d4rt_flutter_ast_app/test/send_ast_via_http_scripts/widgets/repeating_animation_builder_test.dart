@@ -5,7 +5,7 @@
 // animation—forward, reverse, or both—using AnimationController
 // .repeat(). This demo covers cycle types, timing, easing curves,
 // composition, and real-world use cases.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('RepeatingAnimationBuilder Deep Demo executing');

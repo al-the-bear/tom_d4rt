@@ -9,47 +9,47 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 ## animation (4)
 
 | Name | Description | Status | Scripts |
-|------|-------------|--------|---------|
+| --- | --- | --- | --- |
 | AnimationMax | Max of animations | ✅ | animation/animation_misc_adv_test.dart, animation/animation_status_test.dart, animation/compoundanimation_test.dart, +1 |
 | AnimationMean | Average of animations | ✅ | animation/animation_mean_test.dart, animation/animation_misc_adv_test.dart, animation/animation_status_test.dart, +1 |
 | AnimationMin | Min of animations | ✅ | animation/animation_min_test.dart, animation/animation_misc_adv_test.dart, animation/animation_status_test.dart, +2 |
-| AnimationWithParentMixin | Parent animation mixin | ⬜ |  |
+| AnimationWithParentMixin | Parent animation mixin | ⬜ | |
 
 ## cupertino_ui (9)
 
 | Name | Description | Status | Scripts |
-|------|-------------|--------|---------|
+| --- | --- | --- | --- |
 | CupertinoPage | Page widget | ✅ | cupertino/cupertino_page_test.dart, cupertino/route_test.dart, widgets/navigator_test.dart |
 | CupertinoPickerDefaultSelectionOverlay | Selection overlay | ✅ | cupertino/cupertino_picker_advanced_test.dart, cupertino/cupertino_picker_default_selection_overlay_test.dart, cupertino/picker_test.dart |
-| CupertinoScrollBehavior | Scroll behavior | ⬜ |  |
-| CupertinoSheetRoute | Sheet route | ⬜ |  |
+| CupertinoScrollBehavior | Scroll behavior | ⬜ | |
+| CupertinoSheetRoute | Sheet route | ⬜ | |
 | CupertinoSheetTransition | Sheet transition | ✅ | cupertino/cupertino_sheet_route_test.dart, cupertino/cupertino_sheet_transition_test.dart |
 | CupertinoSpellCheckSuggestionsToolbar | Spell toolbar | ✅ | cupertino/cupertino_spell_check_suggestions_toolbar_test.dart |
-| CupertinoTextMagnifier | Text magnifier | ⬜ |  |
-| CupertinoTextSelectionControls | iOS controls | ⬜ |  |
-| ObstructingPreferredSizeWidget | Obstructing widget | ⬜ |  |
+| CupertinoTextMagnifier | Text magnifier | ⬜ | |
+| CupertinoTextSelectionControls | iOS controls | ⬜ | |
+| ObstructingPreferredSizeWidget | Obstructing widget | ⬜ | |
 
 ## dart_ui (35)
 
 | Name | Description | Status | Scripts |
-|------|-------------|--------|---------|
+| --- | --- | --- | --- |
 | AccessibilityFeatures | Accessibility settings | ✅ | dart_ui/platform_dispatcher_test.dart, widgets/widgets_binding_test.dart |
 | Brightness | Brightness | ✅ | animation/animatable_test.dart, animation/cubic_test.dart, animation/tween_test.dart, +304 |
 | Codec | Image codec | ✅ | dart_ui/codec_test.dart, dart_ui/image_descriptor_test.dart |
 | Display | Display information | ✅ | dart_ui/platform_dispatcher_test.dart |
 | DisplayFeature | Screen cutouts/folds | ✅ | widgets/display_feature_sub_screen_test.dart, widgets/display_feature_test.dart, widgets/media_query_adv_test.dart, +1 |
 | FlutterView | View abstraction | ✅ | dart_ui/platform_dispatcher_test.dart, dart_ui/view_constraints_test.dart |
-| FrameData | Frame data | ⬜ |  |
+| FrameData | Frame data | ⬜ | |
 | FrameInfo | Frame metadata | ✅ | dart_ui/codec_test.dart, dart_ui/image_descriptor_test.dart |
-| FrameTiming | Frame performance | ⬜ |  |
+| FrameTiming | Frame performance | ⬜ | |
 | GestureSettings | Gesture configuration | ✅ | dart_ui/dart_ui_misc_adv_test.dart, dart_ui/gesture_settings_test.dart |
 | ImageDescriptor | Image metadata | ✅ | dart_ui/image_descriptor_test.dart |
 | ImmutableBuffer | Immutable byte buffer | ✅ | dart_ui/image_descriptor_test.dart, dart_ui/immutable_buffer_test.dart |
 | KeyData | Keyboard events | ✅ | dart_ui/key_data_test.dart, dart_ui/key_event_device_type_test.dart, dart_ui/key_event_type_test.dart, +1 |
 | LocaleStringAttribute | Locale attribute | ✅ | dart_ui/locale_string_attribute_test.dart, dart_ui/spell_out_string_attribute_test.dart, dart_ui/string_attribute_test.dart, +5 |
-| OffsetBase | Base class for Offset | ⬜ |  |
+| OffsetBase | Base class for Offset | ⬜ | |
 | PathMetric | Individual path segment | ✅ | dart_ui/clip_path_engine_layer_test.dart, dart_ui/path_metric_iterator_test.dart, dart_ui/path_metrics_test.dart, +7 |
-| PathMetricIterator | Path iteration | ⬜ |  |
+| PathMetricIterator | Path iteration | ⬜ | |
 | PathMetrics | Path measurement | ✅ | dart_ui/path_metrics_test.dart, dart_ui/ztmp_path_metrics_access_test.dart, widgets/focustraversal_test.dart |
 | PlatformDispatcher | Platform events | ✅ | dart_ui/dart_ui_advanced_test.dart, dart_ui/display_test.dart, dart_ui/flutter_view_test.dart, +3 |
 | PointerData | Touch/mouse events | ✅ | dart_ui/dart_ui_misc_adv_test.dart, dart_ui/pointer_data_packet_test.dart, dart_ui/pointer_data_test.dart |
@@ -72,7 +72,7 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 ## foundation (16)
 
 | Name | Description | Status | Scripts |
-|------|-------------|--------|---------|
+| --- | --- | --- | --- |
 | AggregatedTimedBlock | Aggregated timing | ✅ | foundation/aggregated_timed_block_test.dart, foundation/aggregated_timings_test.dart |
 | AggregatedTimings | Timing aggregation | ✅ | foundation/aggregated_timings_test.dart |
 | BitField | Bit manipulation | ✅ | foundation/bit_field_test.dart, foundation/foundation_misc_adv_test.dart |
@@ -93,20 +93,20 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 ## gestures (25)
 
 | Name | Description | Status | Scripts |
-|------|-------------|--------|---------|
-| BaseTapAndDragGestureRecognizer | Base tap+drag | ⬜ |  |
+| --- | --- | --- | --- |
+| BaseTapAndDragGestureRecognizer | Base tap+drag | ⬜ | |
 | DelayedMultiDragGestureRecognizer | Delayed multi-drag | ✅ | gestures/delayed_multi_drag_gesture_recognizer_test.dart, gestures/multi_drag_gesture_recognizer_test.dart, gestures/multi_drag_pointer_state_test.dart |
 | DeviceGestureSettings | Device settings | ✅ | gestures/device_gesture_settings_test.dart |
-| Drag | Drag callback | ⬜ |  |
-| DragGestureRecognizer | Base drag recognizer | ⬜ |  |
+| Drag | Drag callback | ⬜ | |
+| DragGestureRecognizer | Base drag recognizer | ⬜ | |
 | EagerGestureRecognizer | Eager recognizer | ✅ | gestures/eager_gesture_recognizer_test.dart, gestures/recognizers_test.dart, retest/widgets/android_view_surface_test.dart, +1 |
 | HorizontalMultiDragGestureRecognizer | Horizontal multi-drag | ✅ | gestures/horizontal_multi_drag_gesture_recognizer_test.dart, gestures/multi_drag_gesture_recognizer_test.dart, gestures/multi_drag_pointer_state_test.dart |
 | ImmediateMultiDragGestureRecognizer | Immediate multi-drag | ✅ | gestures/immediate_multi_drag_gesture_recognizer_test.dart, gestures/multi_drag_gesture_recognizer_test.dart, gestures/multi_drag_pointer_state_test.dart |
 | LongPressDownDetails | Long press down | ✅ | gestures/long_press_down_details_test.dart, gestures/recognizers_test.dart, widgets/gesturedetector_test.dart |
-| MultiDragGestureRecognizer | Multi-pointer drag | ⬜ |  |
-| MultiDragPointerState | Multi-drag state | ⬜ |  |
+| MultiDragGestureRecognizer | Multi-pointer drag | ⬜ | |
+| MultiDragPointerState | Multi-drag state | ⬜ | |
 | MultiTapGestureRecognizer | Multi-tap | ✅ | gestures/multi_tap_gesture_recognizer_test.dart, gestures/recognizers_test.dart |
-| PositionedGestureDetails | Positioned details | ⬜ |  |
+| PositionedGestureDetails | Positioned details | ⬜ | |
 | SerialTapCancelDetails | Serial tap cancel | ✅ | gestures/recognizers_test.dart, gestures/serial_tap_cancel_details_test.dart, gestures/serial_tap_gesture_recognizer_test.dart |
 | SerialTapDownDetails | Serial tap down | ✅ | gestures/recognizers_test.dart, gestures/serial_tap_down_details_test.dart, gestures/serial_tap_gesture_recognizer_test.dart |
 | SerialTapGestureRecognizer | Serial taps | ✅ | gestures/recognizers_test.dart, gestures/serial_tap_gesture_recognizer_test.dart |
@@ -123,23 +123,23 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 ## material_ui (104)
 
 | Name | Description | Status | Scripts |
-|------|-------------|--------|---------|
+| --- | --- | --- | --- |
 | ActionIconThemeData | Action icon data | ✅ | material/component_themes_buttons_test.dart |
 | AdaptiveTextSelectionToolbar | Adaptive toolbar | ✅ | material/selection_area_state_test.dart, material/selection_area_test.dart, widgets/context_menu_test.dart, +3 |
-| AppBarThemeData | App bar data | ⬜ |  |
+| AppBarThemeData | App bar data | ⬜ | |
 | BadgeThemeData | Badge data | ✅ | material/badge_test.dart, material/component_themes_navigation_test.dart, material/misc_themes_test.dart, +1 |
-| BaseRangeSliderTrackShape | Base range track | ⬜ |  |
-| BaseSliderTrackShape | Base track | ⬜ |  |
+| BaseRangeSliderTrackShape | Base range track | ⬜ | |
+| BaseSliderTrackShape | Base track | ⬜ | |
 | BottomAppBarThemeData | Bottom data | ✅ | material/bottom_app_bar_test.dart, material/bottom_app_bar_theme_data_test.dart, material/component_themes_navigation_test.dart, +1 |
 | BottomSheetThemeData | Sheet data | ✅ | material/component_themes_test.dart |
-| ButtonStyleButton | Style button base | ⬜ |  |
-| CalendarDelegate | Calendar delegate | ⬜ |  |
+| ButtonStyleButton | Style button base | ⬜ | |
+| CalendarDelegate | Calendar delegate | ⬜ | |
 | CardThemeData | Card data | ✅ | material/card_ink_splash_test.dart, material/card_theme_data_test.dart, material/component_themes_test.dart, +33 |
 | CheckboxListTile | Checkbox tile | ✅ | dart_ui/pointer_data_test.dart, material/checkbox_list_tile_test.dart, material/divider_listtile_test.dart, +11 |
 | CheckboxThemeData | Checkbox data | ✅ | material/component_themes_buttons_test.dart, material/component_themes_test.dart |
-| CheckmarkableChipAttributes | Checkmarkable | ⬜ |  |
-| ChipAnimationStyle | Chip animation | ⬜ |  |
-| ChipAttributes | Chip attributes | ⬜ |  |
+| CheckmarkableChipAttributes | Checkmarkable | ⬜ | |
+| ChipAnimationStyle | Chip animation | ⬜ | |
+| ChipAttributes | Chip attributes | ⬜ | |
 | ChipThemeData | Chip data | ✅ | material/autocomplete_chips_test.dart, material/chip_attributes_test.dart, material/chip_variants_test.dart, +7 |
 | Colors | Color constants | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_behavior_test.dart, +1700 |
 | ControlsDetails | Controls details | ✅ | material/expansion_stepper_test.dart, material/step_style_test.dart, material/stepper_test.dart |
@@ -147,16 +147,16 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 | DataTableTheme | Table theme | ✅ | material/datarow_test.dart |
 | DataTableThemeData | Table data | ✅ | material/data_table_test.dart, material/datarow_test.dart, widgets/gridview_test.dart |
 | DatePickerThemeData | Date data | ✅ | material/calendar_delegate_test.dart, material/datepicker_widgets_test.dart, material/picker_themes_test.dart |
-| DateRangePickerDialog | Range dialog | ⬜ |  |
+| DateRangePickerDialog | Range dialog | ⬜ | |
 | DateTimeRange | Date range | ✅ | material/datetime_utils_test.dart, material/gregorian_calendar_delegate_test.dart |
 | DateUtils | Date utilities | ✅ | material/datetime_utils_test.dart, material/gregorian_calendar_delegate_test.dart |
 | DefaultMaterialLocalizations | Default locale | ✅ | material/material_localizations_test.dart |
-| DeletableChipAttributes | Deletable | ⬜ |  |
+| DeletableChipAttributes | Deletable | ⬜ | |
 | DesktopTextSelectionControls | Desktop controls | ✅ | material/selection_area_state_test.dart |
-| DesktopTextSelectionToolbar | Desktop toolbar | ⬜ |  |
+| DesktopTextSelectionToolbar | Desktop toolbar | ⬜ | |
 | DesktopTextSelectionToolbarButton | Desktop button | ✅ | material/desktop_text_selection_toolbar_button_test.dart |
 | DialogThemeData | Dialog data | ✅ | material/component_themes_test.dart, material/dialog_test.dart, material/themadata_test.dart |
-| DisabledChipAttributes | Disabled | ⬜ |  |
+| DisabledChipAttributes | Disabled | ⬜ | |
 | DividerThemeData | Divider data | ✅ | material/component_themes_test.dart, material/divider_test.dart, material/themes_advanced_test.dart, +3 |
 | DrawerThemeData | Drawer data | ✅ | material/component_themes_navigation_test.dart, material/navigation_themes_test.dart |
 | DropdownMenuThemeData | Dropdown data | ✅ | material/component_themes_menus_test.dart, material/picker_themes_test.dart, widgets/tree_sliver_state_mixin_test.dart |
@@ -186,8 +186,8 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 | RadioThemeData | Radio data | ✅ | material/component_themes_buttons_test.dart, material/component_themes_test.dart |
 | RangeLabels | Range labels | ✅ | material/base_range_slider_track_shape_test.dart, material/drop_range_slider_value_indicator_shape_test.dart, material/drop_slider_value_indicator_shape_test.dart, +20 |
 | RangeSlider | Range slider | ✅ | material/base_range_slider_track_shape_test.dart, material/base_slider_track_shape_test.dart, material/drop_range_slider_value_indicator_shape_test.dart, +24 |
-| RangeSliderThumbShape | Range thumb | ⬜ |  |
-| RangeSliderTickMarkShape | Range tick | ⬜ |  |
+| RangeSliderThumbShape | Range thumb | ⬜ | |
+| RangeSliderTickMarkShape | Range tick | ⬜ | |
 | RangeSliderTrackShape | Range track | ✅ | material/range_slider_track_shape_test.dart |
 | RangeSliderValueIndicatorShape | Range indicator | ✅ | material/range_slider_value_indicator_shape_test.dart |
 | RangeValues | Range values | ✅ | material/base_range_slider_track_shape_test.dart, material/base_slider_track_shape_test.dart, material/drop_range_slider_value_indicator_shape_test.dart, +24 |
@@ -204,10 +204,10 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 | SearchBarThemeData | Search data | ✅ | material/component_themes_menus_test.dart, material/component_themes_test.dart, material/misc_themes_test.dart |
 | SearchViewThemeData | Search view data | ✅ | material/component_themes_menus_test.dart |
 | SegmentedButtonThemeData | Segment data | ✅ | material/component_themes_test.dart, material/misc_themes_test.dart, material/segmented_button_state_test.dart, +1 |
-| SelectableChipAttributes | Selectable | ⬜ |  |
+| SelectableChipAttributes | Selectable | ⬜ | |
 | SliderComponentShape | Component shape | ✅ | material/drop_range_slider_value_indicator_shape_test.dart, material/rounded_rect_slider_value_indicator_shape_test.dart, material/slider_component_shape_test.dart, +1 |
 | SliderThemeData | Slider data | ✅ | material/base_range_slider_track_shape_test.dart, material/base_slider_track_shape_test.dart, material/component_themes_test.dart, +50 |
-| SliderTickMarkShape | Tick shape | ⬜ |  |
+| SliderTickMarkShape | Tick shape | ⬜ | |
 | SliderTrackShape | Track shape | ✅ | material/base_slider_track_shape_test.dart, material/rounded_rect_slider_track_shape_test.dart, material/slider_track_shape_test.dart |
 | SnackBarAction | Snackbar action | ✅ | material/fablocation_messenger_test.dart, material/scaffold_messenger_test.dart, material/snack_bar_action_test.dart, +1 |
 | SnackBarBehavior | Behavior enum | ✅ | material/fablocation_messenger_test.dart, material/scaffold_messenger_state_test.dart, material/scaffold_messenger_test.dart, +5 |
@@ -232,226 +232,226 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 ## painting (31)
 
 | Name | Description | Status | Scripts |
-|------|-------------|--------|---------|
+| --- | --- | --- | --- |
 | AutomaticNotchedShape | Auto-notched shape | ✅ | material/bottom_app_bar_test.dart, material/bottomappbar_test.dart, painting/automatic_notched_shape_test.dart, +1 |
 | BorderDirectional | RTL-aware border | ✅ | painting/advanced_decorations_test.dart, painting/border_directional_test.dart, painting/border_test.dart, +1 |
 | BoxBorder | Base box border | ✅ | material/divider_listtile_test.dart, painting/advanced_decorations_test.dart, painting/border_test.dart, +1 |
 | BoxPainter | Decoration painter | ✅ | painting/box_painter_test.dart, painting/decoration_test.dart, widgets/decoratedbox_test.dart |
 | CircularNotchedRectangle | Notched rectangle | ✅ | material/bottom_app_bar_test.dart, material/bottom_app_bar_theme_data_test.dart, material/bottomappbar_test.dart, +6 |
 | Decoration | Base decoration | ✅ | material/tooltip_feedback_test.dart, material/underline_tab_indicator_test.dart, painting/decoration_test.dart, +4 |
-| DecorationImagePainter | Image painter | ⬜ |  |
+| DecorationImagePainter | Image painter | ⬜ | |
 | FlutterLogoDecoration | Flutter logo | ✅ | painting/box_painter_test.dart, painting/class_test.dart, painting/decoration_test.dart, +3 |
 | Gradient | Base gradient | ✅ | cupertino/cupertino_controls_advanced_test.dart, cupertino/cupertino_secondary_test.dart, cupertino/cupertino_sections_test.dart, +24 |
 | GradientRotation | Gradient rotation | ✅ | painting/advanced_decorations_test.dart, painting/class_test.dart, painting/gradient_transform_test.dart, +5 |
 | GradientTransform | Gradient transform | ✅ | painting/gradient_transform_test.dart, widgets/shader_mask_test.dart |
-| ImageCache | Image caching | ⬜ |  |
-| ImageCacheStatus | Cache status | ⬜ |  |
+| ImageCache | Image caching | ⬜ | |
+| ImageCacheStatus | Cache status | ⬜ | |
 | ImageChunkEvent | Loading progress | ✅ | painting/image_chunk_event_test.dart, painting/image_stream_adv_test.dart, painting/image_stream_listener_test.dart, +1 |
 | ImageConfiguration | Image loading config | ✅ | painting/image_cache_test.dart, painting/image_stream_adv_test.dart, widgets/decoratedbox_test.dart |
 | ImageInfo | Image metadata | ✅ | painting/image_info_test.dart, painting/image_stream_adv_test.dart, painting/image_stream_listener_test.dart |
 | ImageStream | Image loading stream | ✅ | painting/image_stream_adv_test.dart, painting/image_stream_test.dart |
-| ImageStreamCompleter | Stream completion | ⬜ |  |
+| ImageStreamCompleter | Stream completion | ⬜ | |
 | ImageStreamListener | Stream listener | ✅ | painting/image_stream_adv_test.dart, painting/image_stream_listener_test.dart |
 | LinearBorder | Linear border | ✅ | painting/linear_border_edge_test.dart, painting/linear_border_test.dart, painting/outlined_border_test.dart, +1 |
 | LinearBorderEdge | Linear border edge | ✅ | painting/linear_border_edge_test.dart, painting/linear_border_test.dart, painting/shape_border_test.dart |
 | NotchedShape | Shape with notch | ✅ | material/bottom_app_bar_test.dart, material/bottom_app_bar_theme_data_test.dart, painting/automatic_notched_shape_test.dart, +1 |
 | OutlinedBorder | Shape with outline | ✅ | material/button_styles_misc_test.dart, material/buttons_test.dart, material/buttonstyle_popup_test.dart, +18 |
 | PlaceholderDimensions | Inline placeholder | ✅ | painting/placeholder_dimensions_test.dart |
-| PlaceholderSpan | Inline span placeholder | ⬜ |  |
+| PlaceholderSpan | Inline span placeholder | ⬜ | |
 | ResizeImage | Image resizing | ✅ | painting/image_providers_test.dart, painting/resize_image_test.dart |
-| ResizeImageKey | Resize cache key | ⬜ |  |
+| ResizeImageKey | Resize cache key | ⬜ | |
 | RoundedSuperellipseBorder | Superellipse border | ✅ | painting/outlined_border_test.dart, painting/rounded_superellipse_border_test.dart, painting/shape_border_test.dart |
 | ShapeBorder | Base shape border | ✅ | material/bottomappbar_test.dart, material/card_ink_splash_test.dart, material/card_test.dart, +20 |
 | StarBorder | Star shape | ✅ | painting/decoration_test.dart, painting/outlined_border_test.dart, painting/shape_border_test.dart, +5 |
-| WordBoundary | Word boundary detection | ⬜ |  |
+| WordBoundary | Word boundary detection | ⬜ | |
 
 ## physics (2)
 
 | Name | Description | Status | Scripts |
-|------|-------------|--------|---------|
+| --- | --- | --- | --- |
 | ClampedSimulation | Clamped simulation | ✅ | physics/clamped_simulation_test.dart, physics/class_test.dart |
 | GravitySimulation | Gravity physics | ✅ | physics/clamped_simulation_test.dart, physics/class_test.dart, physics/gravity_simulation_test.dart, +3 |
 
 ## rendering (107)
 
 | Name | Description | Status | Scripts |
-|------|-------------|--------|---------|
+| --- | --- | --- | --- |
 | BoxHitTestEntry | Box hit entry | ✅ | rendering/box_hit_test_result_test.dart, rendering/relayout_when_system_fonts_change_mixin_test.dart |
 | BoxHitTestResult | Box hit test | ✅ | gestures/hit_testable_test.dart, rendering/box_hit_test_result_test.dart, rendering/render_aligning_shifted_box_test.dart, +7 |
 | ClipPathLayer | Clip path layer | ✅ | rendering/clip_path_layer_test.dart, rendering/layers_test.dart |
-| ClipRSuperellipseLayer | Superellipse clip | ⬜ |  |
+| ClipRSuperellipseLayer | Superellipse clip | ⬜ | |
 | ColorFilterLayer | Color filter layer | ✅ | rendering/color_filter_layer_test.dart, rendering/layers_test.dart |
-| Constraints | Base constraints | ⬜ |  |
+| Constraints | Base constraints | ⬜ | |
 | ContainerBoxParentData | Container box data | ✅ | rendering/flow_parent_data_test.dart, rendering/render_box_container_defaults_mixin_test.dart, widgets/render_object_element_test.dart, +1 |
 | ContainerRenderObjectMixin | Container mixin | ✅ | rendering/render_box_container_defaults_mixin_test.dart, widgets/render_object_element_test.dart, widgets/render_object_widget_test.dart |
 | CustomPainterSemantics | Painter semantics | ✅ | rendering/custom_painter_semantics_test.dart |
-| DebugOverflowIndicatorMixin | Overflow debug | ⬜ |  |
+| DebugOverflowIndicatorMixin | Overflow debug | ⬜ | |
 | FollowerLayer | Follower layer | ✅ | rendering/layers_test.dart |
-| KeepAliveParentDataMixin | Keep alive data | ⬜ |  |
-| LayerHandle | Layer handle | ⬜ |  |
+| KeepAliveParentDataMixin | Keep alive data | ⬜ | |
+| LayerHandle | Layer handle | ⬜ | |
 | LayerLink | Layer linking | ✅ | rendering/follower_layer_test.dart, rendering/layers_test.dart, rendering/render_follower_layer_test.dart, +3 |
 | LeaderLayer | Leader layer | ✅ | rendering/layers_test.dart |
-| ListBodyParentData | List body data | ⬜ |  |
-| ListWheelParentData | Wheel parent data | ⬜ |  |
-| MouseTracker | Mouse tracking | ⬜ |  |
+| ListBodyParentData | List body data | ⬜ | |
+| ListWheelParentData | Wheel parent data | ⬜ | |
+| MouseTracker | Mouse tracking | ⬜ | |
 | ParentData | Base parent data | ✅ | rendering/parent_data_test.dart |
-| PerformanceOverlayLayer | Performance overlay | ⬜ |  |
+| PerformanceOverlayLayer | Performance overlay | ⬜ | |
 | PictureLayer | Picture layer | ✅ | rendering/picture_layer_test.dart |
-| PlatformViewLayer | Platform view layer | ⬜ |  |
+| PlatformViewLayer | Platform view layer | ⬜ | |
 | RelayoutWhenSystemFontsChangeMixin | Font relayout | ✅ | rendering/relayout_when_system_fonts_change_mixin_test.dart |
 | RenderAbsorbPointer | Absorb pointer | ✅ | rendering/render_absorb_pointer_test.dart |
 | RenderAligningShiftedBox | Aligning shifted | ✅ | rendering/render_aligning_shifted_box_test.dart |
-| RenderAnimatedOpacity | Animated opacity | ⬜ |  |
-| RenderAnimatedSize | Animated size | ⬜ |  |
-| RenderAnnotatedRegion | Annotated region | ⬜ |  |
-| RenderBackdropFilter | Backdrop filter | ⬜ |  |
-| RenderBaseline | Baseline | ⬜ |  |
-| RenderBlockSemantics | Block semantics | ⬜ |  |
+| RenderAnimatedOpacity | Animated opacity | ⬜ | |
+| RenderAnimatedSize | Animated size | ⬜ | |
+| RenderAnnotatedRegion | Annotated region | ⬜ | |
+| RenderBackdropFilter | Backdrop filter | ⬜ | |
+| RenderBaseline | Baseline | ⬜ | |
+| RenderBlockSemantics | Block semantics | ⬜ | |
 | RenderBoxContainerDefaultsMixin | Container defaults | ✅ | rendering/render_box_container_defaults_mixin_test.dart, widgets/render_object_element_test.dart, widgets/render_object_widget_test.dart |
-| RenderConstrainedOverflowBox | Constrained overflow | ⬜ |  |
-| RenderConstraintsTransformBox | Constraints transform | ⬜ |  |
-| RenderCustomMultiChildLayoutBox | Custom multi layout | ⬜ |  |
-| RenderCustomPaint | Custom paint render | ⬜ |  |
-| RenderCustomSingleChildLayoutBox | Custom single layout | ⬜ |  |
-| RenderEditable | Editable text | ⬜ |  |
+| RenderConstrainedOverflowBox | Constrained overflow | ⬜ | |
+| RenderConstraintsTransformBox | Constraints transform | ⬜ | |
+| RenderCustomMultiChildLayoutBox | Custom multi layout | ⬜ | |
+| RenderCustomPaint | Custom paint render | ⬜ | |
+| RenderCustomSingleChildLayoutBox | Custom single layout | ⬜ | |
+| RenderEditable | Editable text | ⬜ | |
 | RenderErrorBox | Error display | ✅ | rendering/render_error_box_test.dart |
-| RenderExcludeSemantics | Exclude semantics | ⬜ |  |
-| RenderFollowerLayer | Follower layer | ⬜ |  |
-| RenderFractionalTranslation | Fractional translation | ⬜ |  |
-| RenderFractionallySizedOverflowBox | Fractional overflow | ⬜ |  |
-| RenderIgnoreBaseline | Ignore baseline | ⬜ |  |
-| RenderIgnorePointer | Ignore pointer | ⬜ |  |
-| RenderIndexedSemantics | Indexed semantics | ⬜ |  |
-| RenderIndexedStack | Indexed stack | ⬜ |  |
-| RenderLeaderLayer | Leader layer | ⬜ |  |
-| RenderListWheelViewport | Wheel viewport | ⬜ |  |
-| RenderMergeSemantics | Merge semantics | ⬜ |  |
-| RenderMetaData | Meta data | ⬜ |  |
-| RenderMouseRegion | Mouse region | ⬜ |  |
-| RenderObjectWithChildMixin | Child mixin | ⬜ |  |
-| RenderOffstage | Offstage | ⬜ |  |
-| RenderPhysicalModel | Physical model | ⬜ |  |
-| RenderPhysicalShape | Physical shape | ⬜ |  |
-| RenderPointerListener | Pointer listener | ⬜ |  |
-| RenderProxyBoxMixin | Proxy mixin | ⬜ |  |
-| RenderProxyBoxWithHitTestBehavior | Proxy with behavior | ⬜ |  |
+| RenderExcludeSemantics | Exclude semantics | ⬜ | |
+| RenderFollowerLayer | Follower layer | ⬜ | |
+| RenderFractionalTranslation | Fractional translation | ⬜ | |
+| RenderFractionallySizedOverflowBox | Fractional overflow | ⬜ | |
+| RenderIgnoreBaseline | Ignore baseline | ⬜ | |
+| RenderIgnorePointer | Ignore pointer | ⬜ | |
+| RenderIndexedSemantics | Indexed semantics | ⬜ | |
+| RenderIndexedStack | Indexed stack | ⬜ | |
+| RenderLeaderLayer | Leader layer | ⬜ | |
+| RenderListWheelViewport | Wheel viewport | ⬜ | |
+| RenderMergeSemantics | Merge semantics | ⬜ | |
+| RenderMetaData | Meta data | ⬜ | |
+| RenderMouseRegion | Mouse region | ⬜ | |
+| RenderObjectWithChildMixin | Child mixin | ⬜ | |
+| RenderOffstage | Offstage | ⬜ | |
+| RenderPhysicalModel | Physical model | ⬜ | |
+| RenderPhysicalShape | Physical shape | ⬜ | |
+| RenderPointerListener | Pointer listener | ⬜ | |
+| RenderProxyBoxMixin | Proxy mixin | ⬜ | |
+| RenderProxyBoxWithHitTestBehavior | Proxy with behavior | ⬜ | |
 | RenderRepaintBoundary | Repaint boundary | ✅ | rendering/render_repaint_boundary_test.dart |
-| RenderRotatedBox | Rotated box | ⬜ |  |
-| RenderSemanticsAnnotations | Semantics | ⬜ |  |
+| RenderRotatedBox | Rotated box | ⬜ | |
+| RenderSemanticsAnnotations | Semantics | ⬜ | |
 | RenderSemanticsGestureHandler | Gesture semantics | ✅ | widgets/semantics_gesture_delegate_test.dart |
-| RenderShaderMask | Shader mask | ⬜ |  |
-| RenderShrinkWrappingViewport | Shrink viewport | ⬜ |  |
-| RenderSizedOverflowBox | Sized overflow | ⬜ |  |
-| RenderSliverAnimatedOpacity | Animated opacity | ⬜ |  |
-| RenderSliverFillRemaining | Fill remaining | ⬜ |  |
-| RenderSliverFillViewport | Fill viewport | ⬜ |  |
-| RenderSliverFixedExtentList | Fixed extent list | ⬜ |  |
-| RenderSliverFloatingPersistentHeader | Floating header | ⬜ |  |
-| RenderSliverHelpers | Sliver helpers | ⬜ |  |
-| RenderSliverIgnorePointer | Sliver ignore | ⬜ |  |
-| RenderSliverMultiBoxAdaptor | Multi box adaptor | ⬜ |  |
-| RenderSliverOffstage | Sliver offstage | ⬜ |  |
-| RenderSliverPersistentHeader | Persistent header | ⬜ |  |
-| RenderSliverPinnedPersistentHeader | Pinned header | ⬜ |  |
-| RenderSliverScrollingPersistentHeader | Scrolling header | ⬜ |  |
-| RenderSliverToBoxAdapter | Box adapter | ⬜ |  |
-| RenderSliverVariedExtentList | Varied extent list | ⬜ |  |
-| RenderSliverWithKeepAliveMixin | Keep alive sliver | ⬜ |  |
-| RenderTreeSliver | Tree sliver | ⬜ |  |
-| RenderViewportBase | Viewport base | ⬜ |  |
-| RendererBinding | Renderer binding | ⬜ |  |
-| RenderingFlutterBinding | Flutter binding | ⬜ |  |
-| Selectable | Selectable interface | ⬜ |  |
-| SelectedContent | Selected content | ⬜ |  |
+| RenderShaderMask | Shader mask | ⬜ | |
+| RenderShrinkWrappingViewport | Shrink viewport | ⬜ | |
+| RenderSizedOverflowBox | Sized overflow | ⬜ | |
+| RenderSliverAnimatedOpacity | Animated opacity | ⬜ | |
+| RenderSliverFillRemaining | Fill remaining | ⬜ | |
+| RenderSliverFillViewport | Fill viewport | ⬜ | |
+| RenderSliverFixedExtentList | Fixed extent list | ⬜ | |
+| RenderSliverFloatingPersistentHeader | Floating header | ⬜ | |
+| RenderSliverHelpers | Sliver helpers | ⬜ | |
+| RenderSliverIgnorePointer | Sliver ignore | ⬜ | |
+| RenderSliverMultiBoxAdaptor | Multi box adaptor | ⬜ | |
+| RenderSliverOffstage | Sliver offstage | ⬜ | |
+| RenderSliverPersistentHeader | Persistent header | ⬜ | |
+| RenderSliverPinnedPersistentHeader | Pinned header | ⬜ | |
+| RenderSliverScrollingPersistentHeader | Scrolling header | ⬜ | |
+| RenderSliverToBoxAdapter | Box adapter | ⬜ | |
+| RenderSliverVariedExtentList | Varied extent list | ⬜ | |
+| RenderSliverWithKeepAliveMixin | Keep alive sliver | ⬜ | |
+| RenderTreeSliver | Tree sliver | ⬜ | |
+| RenderViewportBase | Viewport base | ⬜ | |
+| RendererBinding | Renderer binding | ⬜ | |
+| RenderingFlutterBinding | Flutter binding | ⬜ | |
+| Selectable | Selectable interface | ⬜ | |
+| SelectedContent | Selected content | ⬜ | |
 | SelectionGeometry | Selection geometry | ✅ | widgets/selection_types_test.dart, widgets/static_selection_container_delegate_test.dart |
 | SelectionPoint | Selection point | ✅ | widgets/selection_types_test.dart, widgets/static_selection_container_delegate_test.dart |
-| SelectionRegistrar | Selection registrar | ⬜ |  |
-| SemanticsAnnotationsMixin | Semantics mixin | ⬜ |  |
+| SelectionRegistrar | Selection registrar | ⬜ | |
+| SemanticsAnnotationsMixin | Semantics mixin | ⬜ | |
 | ShaderMaskLayer | Shader mask layer | ✅ | rendering/layers_test.dart |
 | ShapeBorderClipper | Shape clipper | ✅ | proxies/customclipper_proxy_test.dart, services/flutter_version_test.dart, widgets/heromode_test.dart, +2 |
 | SliverGridGeometry | Grid geometry | ✅ | rendering/sliver_grid_geometry_test.dart |
-| SliverGridLayout | Grid layout | ⬜ |  |
-| SliverGridRegularTileLayout | Regular tile layout | ⬜ |  |
-| SliverHitTestEntry | Sliver hit entry | ⬜ |  |
-| SliverHitTestResult | Sliver hit test | ⬜ |  |
+| SliverGridLayout | Grid layout | ⬜ | |
+| SliverGridRegularTileLayout | Regular tile layout | ⬜ | |
+| SliverHitTestEntry | Sliver hit entry | ⬜ | |
+| SliverHitTestResult | Sliver hit test | ⬜ | |
 | SliverLayoutDimensions | Layout dimensions | ✅ | widgets/tree_sliver_state_mixin_test.dart |
 | SliverLogicalParentData | Logical sliver data | ✅ | rendering/sliver_logical_parent_data_test.dart |
-| SliverMultiBoxAdaptorParentData | Multi box data | ⬜ |  |
-| SliverPhysicalParentData | Physical sliver data | ⬜ |  |
-| TableCellParentData | Table cell data | ⬜ |  |
-| TextParentData | Text parent data | ⬜ |  |
+| SliverMultiBoxAdaptorParentData | Multi box data | ⬜ | |
+| SliverPhysicalParentData | Physical sliver data | ⬜ | |
+| TableCellParentData | Table cell data | ⬜ | |
+| TextParentData | Text parent data | ⬜ | |
 | TextSelectionPoint | Selection point | ✅ | widgets/text_selection_controls_test.dart, widgets/text_selection_toolbar_anchors_test.dart |
-| TextureLayer | Texture layer | ⬜ |  |
-| WrapParentData | Wrap parent data | ⬜ |  |
+| TextureLayer | Texture layer | ⬜ | |
+| WrapParentData | Wrap parent data | ⬜ | |
 
 ## scheduler (2)
 
 | Name | Description | Status | Scripts |
-|------|-------------|--------|---------|
-| PerformanceModeRequestHandle | Performance mode | ⬜ |  |
+| --- | --- | --- | --- |
+| PerformanceModeRequestHandle | Performance mode | ⬜ | |
 | Priority | Scheduling priority | ✅ | scheduler/priority_test.dart, scheduler/scheduler_misc_test.dart, scheduler/tickerfuture_test.dart |
 
 ## semantics (6)
 
 | Name | Description | Status | Scripts |
-|------|-------------|--------|---------|
-| ChildSemanticsConfigurationsResult | Child configs | ⬜ |  |
-| ChildSemanticsConfigurationsResultBuilder | Config builder | ⬜ |  |
+| --- | --- | --- | --- |
+| ChildSemanticsConfigurationsResult | Child configs | ⬜ | |
+| ChildSemanticsConfigurationsResultBuilder | Config builder | ⬜ | |
 | SemanticsBinding | Semantics binding | ✅ | semantics/semantics_handle_test.dart |
 | SemanticsEvent | Accessibility events | ✅ | semantics/focus_semantic_event_test.dart |
 | SemanticsHandle | Semantics handle | ✅ | semantics/semantics_handle_test.dart |
-| SemanticsLabelBuilder | Label building | ⬜ |  |
+| SemanticsLabelBuilder | Label building | ⬜ | |
 
 ## services (35)
 
 | Name | Description | Status | Scripts |
-|------|-------------|--------|---------|
+| --- | --- | --- | --- |
 | AndroidViewController | Android views | ✅ | retest/widgets/android_view_surface_test.dart |
-| AppKitViewController | macOS views | ⬜ |  |
-| AssetManifest | Asset manifest | ⬜ |  |
-| AssetMetadata | Asset metadata | ⬜ |  |
+| AppKitViewController | macOS views | ⬜ | |
+| AssetManifest | Asset manifest | ⬜ | |
+| AssetMetadata | Asset metadata | ⬜ | |
 | AutofillConfiguration | Autofill config | ✅ | services/autofill_configuration_test.dart, widgets/autofill_context_test.dart |
-| AutofillScope | Autofill scope | ⬜ |  |
-| BrowserContextMenu | Browser menu | ⬜ |  |
-| CachingAssetBundle | Cached assets | ⬜ |  |
-| DarwinPlatformViewController | Darwin views | ⬜ |  |
+| AutofillScope | Autofill scope | ⬜ | |
+| BrowserContextMenu | Browser menu | ⬜ | |
+| CachingAssetBundle | Cached assets | ⬜ | |
+| DarwinPlatformViewController | Darwin views | ⬜ | |
 | DefaultProcessTextService | Default processing | ✅ | services/default_process_text_service_test.dart |
 | DefaultSpellCheckService | Default spell check | ✅ | services/default_spell_check_service_test.dart, services/spell_check_service_test.dart, services/spellcheck_test.dart |
-| ExpensiveAndroidViewController | Expensive Android | ⬜ |  |
-| FlutterVersion | Flutter version | ⬜ |  |
+| ExpensiveAndroidViewController | Expensive Android | ⬜ | |
+| FlutterVersion | Flutter version | ⬜ | |
 | FontLoader | Font loading | ✅ | services/font_loader_test.dart |
-| HybridAndroidViewController | Hybrid Android | ⬜ |  |
-| LiveText | Live text | ⬜ |  |
+| HybridAndroidViewController | Hybrid Android | ⬜ | |
+| LiveText | Live text | ⬜ | |
 | NetworkAssetBundle | Network assets | ✅ | services/network_asset_bundle_test.dart |
-| PlatformAssetBundle | Platform assets | ⬜ |  |
-| PlatformViewController | View controller | ⬜ |  |
-| PlatformViewsRegistry | View registry | ⬜ |  |
+| PlatformAssetBundle | Platform assets | ⬜ | |
+| PlatformViewController | View controller | ⬜ | |
+| PlatformViewsRegistry | View registry | ⬜ | |
 | PlatformViewsService | Platform views | ✅ | retest/widgets/android_view_surface_test.dart |
-| PredictiveBackEvent | Predictive back | ⬜ |  |
+| PredictiveBackEvent | Predictive back | ⬜ | |
 | ProcessTextAction | Process action | ✅ | services/default_process_text_service_test.dart, services/process_text_action_test.dart |
 | ProcessTextService | Text processing | ✅ | services/default_process_text_service_test.dart |
 | RestorationManager | State restoration | ✅ | widgets/restoration_scope_test.dart |
-| Scribe | Text scribe | ⬜ |  |
+| Scribe | Text scribe | ⬜ | |
 | SpellCheckService | Spell checking | ✅ | services/default_spell_check_service_test.dart, services/spell_check_service_test.dart |
 | SuggestionSpan | Suggestion span | ✅ | cupertino/cupertino_spell_check_suggestions_toolbar_test.dart, services/default_spell_check_service_test.dart, services/spell_check_service_test.dart, +2 |
-| SurfaceAndroidViewController | Surface Android | ⬜ |  |
+| SurfaceAndroidViewController | Surface Android | ⬜ | |
 | SystemChannels | System channels | ✅ | services/channels_test.dart, services/system_channels_test.dart |
-| TextLayoutMetrics | Text metrics | ⬜ |  |
-| TextureAndroidViewController | Texture Android | ⬜ |  |
-| UiKitViewController | iOS views | ⬜ |  |
-| UndoManager | Undo system | ⬜ |  |
-| UndoManagerClient | Undo client | ⬜ |  |
+| TextLayoutMetrics | Text metrics | ⬜ | |
+| TextureAndroidViewController | Texture Android | ⬜ | |
+| UiKitViewController | iOS views | ⬜ | |
+| UndoManager | Undo system | ⬜ | |
+| UndoManagerClient | Undo client | ⬜ | |
 
 ## vector_math (1)
 
 | Name | Description | Status | Scripts |
-|------|-------------|--------|---------|
-| Vector2 | 2D vector | ⬜ |  |
+| --- | --- | --- | --- |
+| Vector2 | 2D vector | ⬜ | |
 
 ## widgets (182)
 
 | Name | Description | Status | Scripts |
-|------|-------------|--------|---------|
+| --- | --- | --- | --- |
 | AlwaysScrollableScrollPhysics | Always scrollable | ✅ | material/carousel_scroll_physics_test.dart, material/collapse_mode_test.dart, material/refresh_progress_indicator_test.dart, +11 |
 | AndroidView | Android view | 🟨 | retest/rendering/render_android_view_test.dart, widgets/android_view_test.dart |
 | AnimatedAlign | Animated align | ✅ | animation/animatable_test.dart, widgets/align_transition_test.dart, widgets/animated_align_test.dart, +3 |
@@ -468,14 +468,14 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 | BackdropFilter | Backdrop effects | ✅ | dart_ui/backdrop_filter_engine_layer_test.dart, dart_ui/primitives_test.dart, rendering/backdrop_key_test.dart, +8 |
 | BouncingScrollPhysics | Bouncing scroll | ✅ | cupertino/form_test.dart, foundation/target_platform_test.dart, gestures/gesture_recognizer_state_test.dart, +58 |
 | BuildOwner | Build owner | ✅ | widgets/root_element_mixin_test.dart, widgets/widgets_binding_test.dart |
-| BuildScope | Build scope | ⬜ |  |
+| BuildScope | Build scope | ⬜ | |
 | CheckedModeBanner | Debug banner | ✅ | widgets/checked_mode_banner_test.dart |
 | ClampingScrollPhysics | Clamping scroll | ✅ | cupertino/cupertino_picker_default_selection_overlay_test.dart, foundation/target_platform_test.dart, material/carousel_scroll_physics_test.dart, +25 |
 | ColorFiltered | Color filtering | ✅ | dart_ui/blend_mode_test.dart, painting/advanced_decorations_test.dart, painting/decoration_image_painter_test.dart, +7 |
-| ComponentElement | Component element | ⬜ |  |
+| ComponentElement | Component element | ⬜ | |
 | CompositedTransformFollower | Transform follower | ✅ | rendering/follower_layer_test.dart, rendering/render_follower_layer_test.dart, rendering/render_leader_layer_test.dart, +2 |
 | CompositedTransformTarget | Transform target | ✅ | rendering/follower_layer_test.dart, rendering/render_follower_layer_test.dart, rendering/render_leader_layer_test.dart, +2 |
-| ContentInsertionConfiguration | Content insertion | ⬜ |  |
+| ContentInsertionConfiguration | Content insertion | ⬜ | |
 | ContextMenuButtonItem | Context menu | ✅ | cupertino/cupertino_spell_check_suggestions_toolbar_test.dart, cupertino/cupertino_text_selection_controls_test.dart, material/selection_area_state_test.dart, +3 |
 | ContextMenuController | Menu controller | ✅ | widgets/context_menu_test.dart |
 | DefaultAssetBundle | Asset bundle | ✅ | widgets/default_asset_bundle_test.dart, widgets/raw_widgets_test.dart |
@@ -487,35 +487,35 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 | EditableTextState | Editable state | ✅ | services/spell_check_service_test.dart, widgets/i_o_s_system_context_menu_item_copy_test.dart, widgets/i_o_s_system_context_menu_item_cut_test.dart, +3 |
 | Element | Widget element | ✅ | widgets/root_element_mixin_test.dart, widgets/root_element_test.dart, widgets/root_render_object_element_test.dart, +2 |
 | FadeInImage | Fade-in images | ✅ | widgets/fade_in_image_test.dart |
-| FixedExtentMetrics | Extent metrics | ⬜ |  |
+| FixedExtentMetrics | Extent metrics | ⬜ | |
 | FixedExtentScrollController | Extent controller | ✅ | cupertino/controls_test.dart, cupertino/cupertino_picker_advanced_test.dart, cupertino/cupertino_picker_default_selection_overlay_test.dart, +3 |
 | FixedExtentScrollPhysics | Fixed extent | ✅ | widgets/list_wheel_child_builder_delegate_test.dart, widgets/list_wheel_child_delegate_test.dart, widgets/list_wheel_child_list_delegate_test.dart, +5 |
 | GlowingOverscrollIndicator | Glow overscroll | ✅ | material/material_scroll_behavior_test.dart, widgets/android_overscroll_indicator_test.dart, widgets/glowing_overscroll_indicator_test.dart, +1 |
-| GridPaper | Grid paper | ⬜ |  |
+| GridPaper | Grid paper | ⬜ | |
 | HtmlElementView | Web view | ✅ | widgets/html_element_view_test.dart |
 | ImageFiltered | Image filtering | ✅ | dart_ui/image_filter_engine_layer_test.dart, rendering/layer_types_test.dart, rendering/layers_data_test.dart, +3 |
-| ImplicitlyAnimatedWidget | Implicit animation | ⬜ |  |
-| ImplicitlyAnimatedWidgetState | Implicit state | ⬜ |  |
+| ImplicitlyAnimatedWidget | Implicit animation | ⬜ | |
+| ImplicitlyAnimatedWidgetState | Implicit state | ⬜ | |
 | IndexedStack | Indexed stack | ✅ | rendering/render_indexed_stack_test.dart, widgets/autofill_group_test.dart, widgets/indexed_stack_test.dart, +15 |
-| InheritedElement | Inherited element | ⬜ |  |
+| InheritedElement | Inherited element | ⬜ | |
 | InheritedModel | Inherited model | ✅ | widgets/inherited_model_test.dart, widgets/window_scope_test.dart |
 | InheritedNotifier | Inherited notifier | ✅ | widgets/inherited_notifier_test.dart, widgets/notifiable_element_mixin_test.dart |
 | InheritedTheme | Inherited theme | ✅ | widgets/inherited_theme_test.dart |
 | InheritedWidget | Inherited widget | ✅ | widgets/inherited_widget_test.dart, widgets/tooltip_window_test.dart, widgets/undo_history_state_test.dart |
 | KeyedSubtree | Keyed subtree | ✅ | widgets/keyedsubtree_test.dart, widgets/two_dimensional_child_manager_test.dart |
-| LeafRenderObjectElement | Leaf element | ⬜ |  |
+| LeafRenderObjectElement | Leaf element | ⬜ | |
 | LeafRenderObjectWidget | Leaf widget | ✅ | rendering/relayout_when_system_fonts_change_mixin_test.dart, rendering/render_absorb_pointer_test.dart, widgets/leaf_render_object_widget_test.dart, +1 |
 | ListWheelChildBuilderDelegate | Builder delegate | ✅ | widgets/list_wheel_child_builder_delegate_test.dart, widgets/list_wheel_child_delegate_test.dart, widgets/list_wheel_scroll_view_test.dart, +3 |
 | ListWheelChildDelegate | Child delegate | ✅ | widgets/list_wheel_child_delegate_test.dart, widgets/list_wheel_viewport_test.dart |
 | ListWheelChildListDelegate | List delegate | ✅ | widgets/list_wheel_child_delegate_test.dart, widgets/list_wheel_child_list_delegate_test.dart, widgets/list_wheel_scroll_view_test.dart, +1 |
 | ListWheelChildLoopingListDelegate | Looping delegate | ✅ | widgets/list_wheel_child_delegate_test.dart, widgets/list_wheel_child_looping_list_delegate_test.dart, widgets/list_wheel_element_test.dart, +2 |
-| ListWheelElement | Wheel element | ⬜ |  |
+| ListWheelElement | Wheel element | ⬜ | |
 | ListWheelScrollView | Wheel scroll | ✅ | rendering/render_list_wheel_viewport_test.dart, widgets/list_wheel_child_builder_delegate_test.dart, widgets/list_wheel_child_delegate_test.dart, +6 |
 | ListWheelViewport | Wheel viewport | ✅ | widgets/list_wheel_viewport_test.dart |
 | MagnifierController | Magnifier control | ✅ | material/selection_area_state_test.dart, widgets/magnifier_controller_test.dart, widgets/text_magnifier_configuration_test.dart |
 | MagnifierDecoration | Magnifier decor | ✅ | widgets/magnifier_decoration_test.dart, widgets/raw_magnifier_test.dart |
 | MagnifierInfo | Magnifier info | ✅ | material/selection_area_state_test.dart, widgets/magnifier_info_test.dart, widgets/text_magnifier_configuration_test.dart |
-| MultiChildRenderObjectElement | Multi element | ⬜ |  |
+| MultiChildRenderObjectElement | Multi element | ⬜ | |
 | MultiChildRenderObjectWidget | Multi child | ✅ | rendering/render_box_container_defaults_mixin_test.dart, widgets/render_object_element_test.dart, widgets/render_object_widget_test.dart |
 | NavigationToolbar | Nav toolbar | ✅ | widgets/navigation_toolbar_test.dart |
 | NeverScrollableScrollPhysics | Never scrollable | ✅ | animation/animatable_test.dart, animation/cubic_test.dart, cupertino/cupertino_refresh_mag_test.dart, +161 |
@@ -525,7 +525,7 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 | PageStorage | Page storage | ✅ | widgets/page_storage_bucket_test.dart, widgets/page_storage_test.dart, widgets/scroll_behavior_test.dart |
 | PageStorageBucket | Storage bucket | ✅ | widgets/page_storage_bucket_test.dart, widgets/page_storage_test.dart, widgets/scroll_behavior_test.dart |
 | PageStorageKey | Storage key | ✅ | foundation/key_test.dart, widgets/key_test.dart, widgets/nested_scroll_view_viewport_test.dart, +5 |
-| ParentDataElement | Parent element | ⬜ |  |
+| ParentDataElement | Parent element | ⬜ | |
 | ParentDataWidget | Parent data | ✅ | rendering/render_box_container_defaults_mixin_test.dart, widgets/render_object_element_test.dart |
 | PerformanceOverlay | Perf overlay | ✅ | rendering/render_performance_overlay_test.dart, widgets/performance_overlay_test.dart |
 | PhysicalModel | Elevation model | ✅ | dart_ui/clip_test.dart, rendering/layers_test.dart, rendering/render_physical_model_test.dart, +3 |
@@ -537,19 +537,19 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 | PlatformMenuItem | Menu item | ✅ | services/restoration_platform_test.dart, widgets/platform_menu_bar_test.dart, widgets/platform_menu_item_group_test.dart, +3 |
 | PlatformMenuItemGroup | Menu group | ✅ | services/restoration_platform_test.dart, widgets/platform_menu_bar_test.dart, widgets/platform_menu_item_group_test.dart, +3 |
 | PlatformProvidedMenuItem | Platform item | ✅ | services/restoration_platform_test.dart |
-| PlatformViewLink | View link | ⬜ |  |
-| PlatformViewSurface | View surface | ⬜ |  |
+| PlatformViewLink | View link | ⬜ | |
+| PlatformViewSurface | View surface | ⬜ | |
 | PopScope | Navigation pop | ✅ | widgets/pop_entry_test.dart, widgets/pop_scope_test.dart, widgets/raw_widgets_test.dart |
 | PositionedDirectional | RTL positioned | ✅ | widgets/directionality_test.dart, widgets/positioned_directional_test.dart, widgets/positioned_test.dart, +1 |
 | PrimaryScrollController | Primary controller | ✅ | widgets/primary_scroll_controller_test.dart, widgets/scroll_behavior_test.dart, widgets/scroll_controllers_types_test.dart, +1 |
-| ProxyElement | Proxy element | ⬜ |  |
-| ProxyWidget | Proxy widget | ⬜ |  |
+| ProxyElement | Proxy element | ⬜ | |
+| ProxyWidget | Proxy widget | ⬜ | |
 | RadioGroup | Radio group | ✅ | material/animated_theme_test.dart, material/component_themes_test.dart, material/formcontrols_test.dart, +6 |
 | RangeMaintainingScrollPhysics | Range maintaining | ✅ | widgets/scrollphysics_test.dart |
 | RawMagnifier | Raw magnifier | ✅ | widgets/magnifier_decoration_test.dart, widgets/raw_magnifier_test.dart |
-| RawView | Raw view | ⬜ |  |
-| RenderObjectElement | Render element | ⬜ |  |
-| RenderObjectWidget | Render widget | ⬜ |  |
+| RawView | Raw view | ⬜ | |
+| RenderObjectElement | Render element | ⬜ | |
+| RenderObjectWidget | Render widget | ⬜ | |
 | RestorableBool | Restorable bool | ✅ | widgets/restorable_bool_test.dart, widgets/restorable_num_n_test.dart, widgets/restorable_value_test.dart, +4 |
 | RestorableDateTime | Restorable date | ✅ | widgets/restorable_date_time_test.dart, widgets/restorable_values_test.dart, widgets/restoration_adv_test.dart, +1 |
 | RestorableDouble | Restorable double | ✅ | widgets/restorable_double_test.dart, widgets/restorable_values_test.dart, widgets/restoration_adv_test.dart, +1 |
@@ -561,7 +561,7 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 | RestorableValue | Restorable value | ✅ | widgets/restorable_value_test.dart |
 | RestorationMixin | Restoration mixin | ✅ | widgets/restorable_bool_test.dart, widgets/restorable_date_time_n_test.dart, widgets/restorable_date_time_test.dart, +14 |
 | RestorationScope | Restoration scope | ✅ | widgets/restoration_adv_test.dart, widgets/restoration_scope_test.dart, widgets/scroll_context_test.dart, +1 |
-| RootElement | Root element | ⬜ |  |
+| RootElement | Root element | ⬜ | |
 | RootRestorationScope | Root restoration | ✅ | widgets/restoration_adv_test.dart, widgets/restoration_mixin_test.dart, widgets/restoration_scope_test.dart |
 | RootWidget | Root widget | ✅ | widgets/root_widget_test.dart |
 | ScrollAction | Scroll action | ✅ | widgets/scroll_action_test.dart, widgets/scroll_increment_details_test.dart, widgets/scroll_intent_test.dart |
@@ -576,11 +576,11 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 | SelectableRegion | Selectable region | ✅ | widgets/selectable_region_state_test.dart, widgets/static_selection_container_delegate_test.dart |
 | SelectionContainer | Selection container | ✅ | widgets/selection_container_test.dart, widgets/selection_registrar_scope_test.dart, widgets/static_selection_container_delegate_test.dart |
 | SelectionListener | Selection listener | ✅ | widgets/selection_details_test.dart, widgets/selection_listener_test.dart |
-| SelectionOverlay | Selection overlay | ⬜ |  |
+| SelectionOverlay | Selection overlay | ⬜ | |
 | ShaderMask | Shader masking | ✅ | dart_ui/blend_mode_test.dart, dart_ui/clip_r_rect_engine_layer_test.dart, dart_ui/shader_mask_engine_layer_test.dart, +10 |
-| SharedAppData | Shared app data | ⬜ |  |
-| ShrinkWrappingViewport | Shrink viewport | ⬜ |  |
-| SingleChildRenderObjectElement | Single element | ⬜ |  |
+| SharedAppData | Shared app data | ⬜ | |
+| ShrinkWrappingViewport | Shrink viewport | ⬜ | |
+| SingleChildRenderObjectElement | Single element | ⬜ | |
 | SingleChildRenderObjectWidget | Single child | ✅ | rendering/render_absorb_pointer_test.dart, rendering/render_aligning_shifted_box_test.dart, rendering/render_shrink_wrapping_viewport_test.dart, +3 |
 | SingleTickerProviderStateMixin | Single ticker | ✅ | material/tabs_test.dart, rendering/pipeline_manifold_test.dart, rendering/render_abstract_viewport_test.dart, +79 |
 | SliverAnimatedGrid | Animated sliver grid | ✅ | widgets/sliver_animated_grid_state_test.dart, widgets/sliver_animated_grid_test.dart |
@@ -598,39 +598,39 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 | SliverReorderableList | Reorderable sliver | ✅ | material/reorderable_material_test.dart, widgets/sliver_reorderable_list_state_test.dart, widgets/sliver_reorderable_list_test.dart |
 | SliverResizingHeader | Resizing header | ✅ | widgets/sliver_resizing_header_test.dart |
 | SliverSafeArea | Sliver safe area | ✅ | widgets/safearea_test.dart, widgets/sliver_delegates_test.dart, widgets/sliver_safe_area_test.dart |
-| SliverSemantics | Sliver semantics | ⬜ |  |
+| SliverSemantics | Sliver semantics | ⬜ | |
 | SliverVisibility | Sliver visibility | ✅ | widgets/sliver_delegates_test.dart, widgets/sliver_visibility_test.dart, widgets/visibility_test.dart |
 | Spacer | Spacer widget | ✅ | animation/animatable_test.dart, animation/animation_mean_test.dart, animation/animation_with_parent_mixin_test.dart, +542 |
 | SpellCheckConfiguration | Spell check | ✅ | services/spell_check_service_test.dart, services/spellcheck_test.dart, widgets/spell_check_configuration_test.dart |
-| StatefulElement | Stateful element | ⬜ |  |
-| StatelessElement | Stateless element | ⬜ |  |
+| StatefulElement | Stateful element | ⬜ | |
+| StatelessElement | Stateless element | ⬜ | |
 | StretchingOverscrollIndicator | Stretch overscroll | ✅ | material/material_scroll_behavior_test.dart, widgets/android_overscroll_indicator_test.dart |
 | TableCell | Table cell | ✅ | widgets/table_test.dart, widgets/table_wrap_flow_test.dart |
 | TableRow | Table row | ✅ | cupertino/cupertino_linear_activity_indicator_test.dart, cupertino/dialog_test.dart, cupertino/route_test.dart, +194 |
 | TapRegion | Tap region | ✅ | retest/widgets/render_tap_region_surface_test.dart, widgets/raw_menu_anchor_group_test.dart, widgets/raw_menu_anchor_test.dart, +3 |
 | TapRegionSurface | Tap surface | ✅ | retest/widgets/render_tap_region_surface_test.dart, widgets/render_tap_region_surface_test.dart, widgets/render_tap_region_test.dart |
-| TextFieldTapRegion | Text tap region | ⬜ |  |
+| TextFieldTapRegion | Text tap region | ⬜ | |
 | TextMagnifierConfiguration | Text magnifier | ✅ | material/selection_area_state_test.dart, widgets/text_editing_adv_test.dart, widgets/text_magnifier_configuration_test.dart |
 | TextSelectionControls | Selection controls | ✅ | cupertino/cupertino_desktop_text_selection_controls_test.dart, cupertino/cupertino_text_selection_handle_controls_test.dart, widgets/text_selection_controls_test.dart, +1 |
-| TextSelectionGestureDetector | Selection gestures | ⬜ |  |
-| TextSelectionOverlay | Selection overlay | ⬜ |  |
+| TextSelectionGestureDetector | Selection gestures | ⬜ | |
+| TextSelectionOverlay | Selection overlay | ⬜ | |
 | TextSelectionToolbarAnchors | Toolbar anchors | ✅ | cupertino/cupertino_spell_check_suggestions_toolbar_test.dart, cupertino/toolbar_test.dart, widgets/context_menu_test.dart, +1 |
-| TickerMode | Ticker mode | ⬜ |  |
+| TickerMode | Ticker mode | ⬜ | |
 | TickerProviderStateMixin | Ticker mixin | ✅ | rendering/render_abstract_viewport_test.dart, retest/rendering/render_animated_size_state_test.dart, widgets/animation_test.dart, +40 |
-| Title | App title | ⬜ |  |
+| Title | App title | ⬜ | |
 | TooltipTriggerMode | Trigger mode | ✅ | material/tooltip_badge_test.dart, material/tooltip_feedback_test.dart, material/tooltip_state_test.dart, +3 |
 | TweenAnimationBuilder | Tween builder | ✅ | animation/animatable_test.dart, material/toggle_buttons_theme_test.dart, proxies/custompaint_proxy_test.dart, +12 |
 | UiKitView | iOS view | ✅ | rendering/render_darwin_platform_view_test.dart, rendering/render_ui_kit_view_test.dart, services/uikit_view_gesture_blocking_policy_test.dart |
 | UndoHistory | Undo history | ✅ | widgets/undo_history_state_test.dart |
 | UndoHistoryController | Undo controller | ✅ | retest/widgets/redo_text_intent_test.dart, widgets/i_o_s_system_context_menu_item_cut_test.dart, widgets/undo_history_controller_test.dart, +3 |
 | View | View widget | ✅ | dart_ui/display_corner_radii_test.dart, dart_ui/flutter_view_test.dart, dart_ui/hit_test_request_response_test.dart, +4 |
-| ViewAnchor | View anchor | ⬜ |  |
-| ViewCollection | View collection | ⬜ |  |
-| Viewport | Viewport widget | ⬜ |  |
+| ViewAnchor | View anchor | ⬜ | |
+| ViewCollection | View collection | ⬜ | |
+| Viewport | Viewport widget | ⬜ | |
 | Widget | Widget base | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_behavior_test.dart, +2032 |
 | WidgetInspector | Widget inspector | ✅ | widgets/widget_inspector_test.dart |
 | WidgetSpan | Widget in text | ✅ | dart_ui/placeholder_alignment_test.dart, painting/inline_span_semantics_information_test.dart, painting/inline_span_test.dart, +14 |
-| WidgetsApp | Widgets app | ⬜ |  |
+| WidgetsApp | Widgets app | ⬜ | |
 | WidgetsBinding | Widgets binding | ✅ | material/dropdown_menu_close_behavior_test.dart, material/progress_indicator_test.dart, proxies/custompaint_proxy_test.dart, +51 |
 | WidgetsBindingObserver | Binding observer | ✅ | widgets/root_element_mixin_test.dart, widgets/widgets_binding_observer_test.dart, widgets/widgets_binding_test.dart |
 | WidgetsFlutterBinding | Flutter binding | ✅ | dart_ui/dart_ui_advanced_test.dart, widgets/widgets_flutter_binding_test.dart, widgets/widgets_service_extensions_test.dart, +2 |

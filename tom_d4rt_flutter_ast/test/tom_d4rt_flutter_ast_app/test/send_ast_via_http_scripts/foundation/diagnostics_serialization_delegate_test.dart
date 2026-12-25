@@ -1,7 +1,7 @@
 // ignore_for_file: avoid_print, deprecated_member_use, unused_local_variable, unused_element, unused_field, sort_child_properties_last, prefer_const_constructors, prefer_const_literals_to_create_immutables
 
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ---------------------------------------------------------------------------
 // Visual deep demo for `DiagnosticsSerializationDelegate` from

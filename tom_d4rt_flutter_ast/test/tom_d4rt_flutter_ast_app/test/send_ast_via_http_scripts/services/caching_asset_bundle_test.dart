@@ -3,7 +3,7 @@
 // Demonstrates CachingAssetBundle — an AssetBundle implementation
 // that caches previously loaded assets in memory so subsequent
 // lookups return immediately without re-reading from disk or network.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ─── palette: Forest / Sage ───────────────────────────────────────
 const Color _cbForest = Color(0xFF1B5E20);

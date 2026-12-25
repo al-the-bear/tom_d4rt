@@ -5,7 +5,7 @@
 // rendering. Covers the two modes, how Flutter determines the active
 // mode, FocusManager integration, widget highlight behavior, platform
 // considerations, and practical usage patterns.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('FocusHighlightMode Deep Demo executing');

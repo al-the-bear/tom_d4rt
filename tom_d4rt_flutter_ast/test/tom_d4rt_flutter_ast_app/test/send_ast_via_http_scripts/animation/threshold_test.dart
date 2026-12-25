@@ -2,7 +2,7 @@
 // D4rt test script: Deep Demo for Threshold from animation
 // Threshold is a step function curve - outputs 0 before threshold, 1 at/after
 // Useful for binary state changes in animations
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print(

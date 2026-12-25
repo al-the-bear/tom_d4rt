@@ -35,10 +35,10 @@
 
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // SelectedContent lives in package:flutter/rendering.dart and is not
-// re-exported by package:flutter/material.dart. This demo is restricted to
+// re-exported by package:material_ui/material_ui.dart. This demo is restricted to
 // material + dart:math, so the callback signatures below use `dynamic` and
 // we pick the plain text off the runtime object via a small helper. This
 // matches the way the d4rt harness sees these values anyway.

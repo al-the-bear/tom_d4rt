@@ -4,7 +4,7 @@
 // used to identify children in TwoDimensionalScrollView and its
 // delegates. Covers properties, construction, equality, delegate
 // integration, coordinate mapping strategies, and practical layouts.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('ChildVicinity Deep Demo executing');

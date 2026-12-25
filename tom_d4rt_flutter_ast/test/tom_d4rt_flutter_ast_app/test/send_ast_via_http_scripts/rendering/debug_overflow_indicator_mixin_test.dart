@@ -6,7 +6,7 @@
 // ClipRect/ClipRRect), but we faithfully reproduce the indicator's appearance
 // using a custom painter, and we annotate each of the canonical scenarios in
 // which the framework would paint the stripes.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // =====================================================================
 // _StripePainter

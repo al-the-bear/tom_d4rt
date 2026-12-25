@@ -5,7 +5,7 @@
 // Covers padding/margin animation, lerp mechanics, the broader
 // Tween family, curve effects, directional variants, and
 // practical patterns for animating whitespace in UIs.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('EdgeInsetsTween Deep Demo executing');

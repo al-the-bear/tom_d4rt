@@ -3,7 +3,7 @@
 // Demonstrates the per-node parent data that TreeSliver attaches to
 // each child — tracks depth, parent relationship, animation state,
 // and layout offsets within the tree.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ─── palette: Indigo / Lavender ───────────────────────────────────
 const Color _tnIndigo = Color(0xFF283593);

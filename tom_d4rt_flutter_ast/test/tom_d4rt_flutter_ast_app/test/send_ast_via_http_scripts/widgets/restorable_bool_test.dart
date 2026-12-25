@@ -48,7 +48,7 @@
 // dismissible banner, 3x3 flag grid, teaching panel) into one scrollable page.
 // =============================================================================
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // -----------------------------------------------------------------------------
 // Top-level entry point required by the D4rt test harness.

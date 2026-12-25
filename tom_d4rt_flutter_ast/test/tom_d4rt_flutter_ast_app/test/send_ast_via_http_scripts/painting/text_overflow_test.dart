@@ -1,6 +1,6 @@
 // ignore_for_file: avoid_print
 // D4rt deep-demo: TextOverflow — Brick / Rust theme, prefix ov
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ── Helpers ──────────────────────────────────────────────────────
 Widget ovSectionHeader(String title, IconData icon) {

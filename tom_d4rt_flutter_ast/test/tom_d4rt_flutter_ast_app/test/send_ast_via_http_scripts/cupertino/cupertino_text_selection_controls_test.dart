@@ -16,8 +16,8 @@
 // The toolbar widget is rendered live multiple times inside fixed-size Stacks
 // with explicit anchor offsets, and small anchor markers (circles) overlay the
 // background so the user can see how the anchor offset maps to toolbar layout.
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart' show Icons;
+import 'package:cupertino_ui/cupertino_ui.dart';
+import 'package:material_ui/material_ui.dart' show Icons;
 
 dynamic build(BuildContext context) {
   print('CupertinoTextSelectionToolbar deep visual demo starting');

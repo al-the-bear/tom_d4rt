@@ -44,7 +44,7 @@
 //
 // Hard rules respected in this file:
 //
-//   • Single import: `package:flutter/material.dart`.
+//   • Single import: `package:material_ui/material_ui.dart`.
 //   • Entry: `dynamic build(BuildContext context)` returning MaterialApp.
 //   • No setState, AnimationController, Timer, Future, Stream, async,
 //     scroll/text/animation controllers, or RenderBox instantiation.
@@ -52,7 +52,7 @@
 //
 // =====================================================================
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // =====================================================================
 // ENTRY POINT

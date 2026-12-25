@@ -9,12 +9,12 @@ Every name the bridges register for `dart_ui` (158), with its tier and the corpu
 - **Not used by any script:** 22
 
 | # | Name | Kind | Tier | Status | Scripts |
-|---|------|------|------|--------|---------|
+| --- | --- | --- | --- | --- | --- |
 | 1 | AccessibilityFeatures | class | Secondary | ✅ | dart_ui/platform_dispatcher_test.dart, widgets/widgets_binding_test.dart |
 | 2 | AppExitResponse | enum | Hardly Relevant | ✅ | dart_ui/app_exit_response_test.dart, widgets/widgets_binding_observer_test.dart |
-| 3 | AppExitType | enum | Hardly Relevant | ⬜ |  |
+| 3 | AppExitType | enum | Hardly Relevant | ⬜ | |
 | 4 | AppLifecycleState | enum | Hardly Relevant | ✅ | dart_ui/app_lifecycle_state_test.dart, dart_ui/enums_ui_test.dart, scheduler/class_test.dart, +4 |
-| 5 | BackdropFilterEngineLayer | class | Hardly Relevant | ⬜ |  |
+| 5 | BackdropFilterEngineLayer | class | Hardly Relevant | ⬜ | |
 | 6 | BlendMode | enum | Hardly Relevant | ✅ | dart_ui/backdrop_filter_engine_layer_test.dart, dart_ui/blend_mode_test.dart, dart_ui/clip_path_engine_layer_test.dart, +38 |
 | 7 | BlurStyle | enum | Hardly Relevant | ✅ | cupertino/cupertino_sheet_route_test.dart, cupertino/cupertino_sheet_transition_test.dart, cupertino/magnifier_test.dart, +32 |
 | 8 | BoxHeightStyle | enum | Hardly Relevant | ✅ | dart_ui/box_height_style_test.dart, dart_ui/enums_ui_test.dart |
@@ -22,12 +22,12 @@ Every name the bridges register for `dart_ui` (158), with its tier and the corpu
 | 10 | Brightness | enum | Secondary | ✅ | animation/animatable_test.dart, animation/cubic_test.dart, animation/tween_test.dart, +304 |
 | 11 | CallbackHandle | class | Hardly Relevant | ✅ | dart_ui/plugin_utilities_test.dart |
 | 12 | Canvas | class | Essential | ✅ | animation/animation_max_test.dart, animation/animationstyle_test.dart, animation/cubic_test.dart, +449 |
-| 13 | ChannelBuffers | class | Hardly Relevant | ⬜ |  |
+| 13 | ChannelBuffers | class | Hardly Relevant | ⬜ | |
 | 14 | CheckedState | enum | Hardly Relevant | ✅ | dart_ui/checked_state_test.dart |
 | 15 | Clip | enum | Hardly Relevant | ✅ | cupertino/button_test.dart, cupertino/cupertino_expansion_tile_test.dart, cupertino/cupertino_list_tile_chevron_test.dart, +300 |
 | 16 | ClipOp | enum | Hardly Relevant | ✅ | dart_ui/clip_op_test.dart |
-| 17 | ClipPathEngineLayer | class | Hardly Relevant | ⬜ |  |
-| 18 | ClipRRectEngineLayer | class | Hardly Relevant | ⬜ |  |
+| 17 | ClipPathEngineLayer | class | Hardly Relevant | ⬜ | |
+| 18 | ClipRRectEngineLayer | class | Hardly Relevant | ⬜ | |
 | 19 | ClipRSuperellipseEngineLayer | class | Hardly Relevant | ✅ | dart_ui/clip_r_superellipse_engine_layer_test.dart |
 | 20 | ClipRectEngineLayer | class | Hardly Relevant | ✅ | dart_ui/clip_rect_engine_layer_test.dart |
 | 21 | Codec | class | Secondary | ✅ | dart_ui/codec_test.dart, dart_ui/image_descriptor_test.dart |
@@ -51,23 +51,23 @@ Every name the bridges register for `dart_ui` (158), with its tier and the corpu
 | 39 | FontWeight | class | Essential | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_behavior_test.dart, +2040 |
 | 40 | FragmentProgram | class | Hardly Relevant | ✅ | dart_ui/image_sampler_slot_test.dart |
 | 41 | FragmentShader | class | Hardly Relevant | ✅ | dart_ui/image_sampler_slot_test.dart |
-| 42 | FrameData | class | Secondary | ⬜ |  |
+| 42 | FrameData | class | Secondary | ⬜ | |
 | 43 | FrameInfo | class | Secondary | ✅ | dart_ui/codec_test.dart, dart_ui/image_descriptor_test.dart |
 | 44 | FramePhase | enum | Hardly Relevant | ✅ | dart_ui/frame_phase_test.dart |
-| 45 | FrameTiming | class | Secondary | ⬜ |  |
+| 45 | FrameTiming | class | Secondary | ⬜ | |
 | 46 | GestureSettings | class | Secondary | ✅ | dart_ui/dart_ui_misc_adv_test.dart, dart_ui/gesture_settings_test.dart |
-| 47 | GlyphInfo | class | Important | ⬜ |  |
+| 47 | GlyphInfo | class | Important | ⬜ | |
 | 48 | Gradient | class | Essential | ✅ | cupertino/magnifier_test.dart, dart_ui/clip_path_engine_layer_test.dart, dart_ui/dart_ui_paint_canvas_test.dart, +10 |
 | 49 | HitTestRequest | class | Hardly Relevant | ✅ | dart_ui/hit_test_request_response_test.dart |
 | 50 | HitTestResponse | class | Hardly Relevant | ✅ | dart_ui/hit_test_request_response_test.dart |
-| 51 | Hyphens | enum | Hardly Relevant | ⬜ |  |
+| 51 | Hyphens | enum | Hardly Relevant | ⬜ | |
 | 52 | Image | class | Essential | ✅ | dart_ui/dart_ui_image_codec_test.dart, dart_ui/image_descriptor_test.dart, dart_ui/picture_rasterization_exception_test.dart, +2 |
 | 53 | ImageByteFormat | enum | Hardly Relevant | ✅ | dart_ui/dart_ui_image_codec_test.dart, dart_ui/image_byte_format_test.dart, rendering/render_repaint_boundary_test.dart |
 | 54 | ImageDescriptor | class | Secondary | ✅ | dart_ui/image_descriptor_test.dart |
 | 55 | ImageFilter | class | Important | ✅ | dart_ui/backdrop_filter_engine_layer_test.dart, dart_ui/clip_path_engine_layer_test.dart, dart_ui/engine_layer_test.dart, +18 |
 | 56 | ImageFilterEngineLayer | class | Hardly Relevant | ✅ | dart_ui/image_filter_engine_layer_test.dart |
-| 57 | ImageSamplerSlot | class | Hardly Relevant | ⬜ |  |
-| 58 | ImageShader | class | Important | ⬜ |  |
+| 57 | ImageSamplerSlot | class | Hardly Relevant | ⬜ | |
+| 58 | ImageShader | class | Important | ⬜ | |
 | 59 | ImmutableBuffer | class | Secondary | ✅ | dart_ui/image_descriptor_test.dart, dart_ui/immutable_buffer_test.dart |
 | 60 | IsolateNameServer | class | Hardly Relevant | ✅ | dart_ui/dart_ui_misc_adv_test.dart, dart_ui/isolate_name_server_test.dart |
 | 61 | KeyData | class | Secondary | ✅ | dart_ui/key_data_test.dart, dart_ui/key_event_device_type_test.dart, dart_ui/key_event_type_test.dart, +1 |
@@ -78,9 +78,9 @@ Every name the bridges register for `dart_ui` (158), with its tier and the corpu
 | 66 | LocaleStringAttribute | class | Secondary | ✅ | dart_ui/locale_string_attribute_test.dart, dart_ui/spell_out_string_attribute_test.dart, dart_ui/string_attribute_test.dart, +5 |
 | 67 | MaskFilter | class | Important | ✅ | cupertino/magnifier_test.dart, dart_ui/dart_ui_paint_canvas_test.dart, dart_ui/paint_test.dart, +5 |
 | 68 | Offset | class | Essential | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_behavior_test.dart, +1592 |
-| 69 | OffsetBase | class | Secondary | ⬜ |  |
-| 70 | OffsetEngineLayer | class | Hardly Relevant | ⬜ |  |
-| 71 | OpacityEngineLayer | class | Hardly Relevant | ⬜ |  |
+| 69 | OffsetBase | class | Secondary | ⬜ | |
+| 70 | OffsetEngineLayer | class | Hardly Relevant | ⬜ | |
+| 71 | OpacityEngineLayer | class | Hardly Relevant | ⬜ | |
 | 72 | Paint | class | Essential | ✅ | animation/animation_max_test.dart, animation/animationstyle_test.dart, animation/cubic_test.dart, +456 |
 | 73 | PaintingStyle | enum | Hardly Relevant | ✅ | animation/animation_max_test.dart, animation/animationstyle_test.dart, animation/cubic_test.dart, +385 |
 | 74 | Paragraph | class | Essential | ✅ | cupertino/magnifier_test.dart, dart_ui/paragraph_test.dart, dart_ui/picture_rasterization_exception_test.dart, +1 |
@@ -90,11 +90,11 @@ Every name the bridges register for `dart_ui` (158), with its tier and the corpu
 | 78 | Path | class | Essential | ✅ | animation/animation_max_test.dart, animation/animationstyle_test.dart, animation/cubic_test.dart, +283 |
 | 79 | PathFillType | enum | Hardly Relevant | ✅ | dart_ui/path_fill_type_test.dart |
 | 80 | PathMetric | class | Secondary | ✅ | dart_ui/clip_path_engine_layer_test.dart, dart_ui/path_metric_iterator_test.dart, dart_ui/path_metrics_test.dart, +7 |
-| 81 | PathMetricIterator | class | Secondary | ⬜ |  |
+| 81 | PathMetricIterator | class | Secondary | ⬜ | |
 | 82 | PathMetrics | class | Secondary | ✅ | dart_ui/path_metrics_test.dart, dart_ui/ztmp_path_metrics_access_test.dart, widgets/focustraversal_test.dart |
 | 83 | PathOperation | enum | Hardly Relevant | ✅ | dart_ui/path_operation_test.dart, dart_ui/primitives_test.dart, material/input_borders_test.dart, +1 |
 | 84 | Picture | class | Important | ✅ | dart_ui/picture_rasterization_exception_test.dart, dart_ui/picture_test.dart, rendering/picture_layer_test.dart |
-| 85 | PictureRasterizationException | class | Hardly Relevant | ⬜ |  |
+| 85 | PictureRasterizationException | class | Hardly Relevant | ⬜ | |
 | 86 | PictureRecorder | class | Important | ✅ | dart_ui/picture_rasterization_exception_test.dart, dart_ui/picture_test.dart, rendering/picture_layer_test.dart, +1 |
 | 87 | PixelFormat | enum | Hardly Relevant | ✅ | dart_ui/image_descriptor_test.dart, dart_ui/pixel_format_test.dart |
 | 88 | PlaceholderAlignment | enum | Hardly Relevant | ✅ | dart_ui/placeholder_alignment_test.dart, dart_ui/text_test.dart, painting/inline_span_test.dart, +12 |
@@ -107,7 +107,7 @@ Every name the bridges register for `dart_ui` (158), with its tier and the corpu
 | 95 | PointerDeviceKind | enum | Hardly Relevant | ✅ | dart_ui/dart_ui_misc_adv_test.dart, dart_ui/pointer_data_packet_test.dart, dart_ui/pointer_data_test.dart, +40 |
 | 96 | PointerSignalKind | enum | Hardly Relevant | ✅ | dart_ui/pointer_signal_kind_test.dart |
 | 97 | RRect | class | Essential | ✅ | animation/cubic_test.dart, cupertino/class_test.dart, cupertino/cupertino_linear_activity_indicator_test.dart, +252 |
-| 98 | RSTransform | class | Important | ⬜ |  |
+| 98 | RSTransform | class | Important | ⬜ | |
 | 99 | RSuperellipse | class | Secondary | ✅ | dart_ui/clip_r_superellipse_engine_layer_test.dart, dart_ui/r_superellipse_test.dart |
 | 100 | Radius | class | Essential | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_min_test.dart, +980 |
 | 101 | Rect | class | Essential | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animation_local_listeners_mixin_test.dart, animation/animationstyle_test.dart, +341 |
@@ -124,7 +124,7 @@ Every name the bridges register for `dart_ui` (158), with its tier and the corpu
 | 112 | SemanticsUpdateBuilder | class | Secondary | ✅ | dart_ui/semantics_update_builder_test.dart, dart_ui/semantics_update_test.dart |
 | 113 | SemanticsValidationResult | enum | Hardly Relevant | ✅ | dart_ui/semantics_validation_result_test.dart |
 | 114 | Shader | class | Important | ✅ | dart_ui/clip_path_engine_layer_test.dart, rendering/gradient_rendering_test.dart, rendering/shader_mask_layer_test.dart, +1 |
-| 115 | ShaderMaskEngineLayer | class | Hardly Relevant | ⬜ |  |
+| 115 | ShaderMaskEngineLayer | class | Hardly Relevant | ⬜ | |
 | 116 | Shadow | class | Essential | ✅ | animation/color_tween_test.dart, dart_ui/dart_ui_image_codec_test.dart, foundation/stack_filter_test.dart, +50 |
 | 117 | Size | class | Essential | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animation_eager_listener_mixin_test.dart, animation/animation_local_listeners_mixin_test.dart, +526 |
 | 118 | SpellOutStringAttribute | class | Secondary | ✅ | dart_ui/spell_out_string_attribute_test.dart, dart_ui/string_attribute_test.dart, painting/inline_span_semantics_information_test.dart, +5 |
@@ -156,10 +156,10 @@ Every name the bridges register for `dart_ui` (158), with its tier and the corpu
 | 144 | UniformFloatSlot | class | Hardly Relevant | ✅ | dart_ui/uniform_float_slot_test.dart |
 | 145 | UniformMat2Slot | class | Hardly Relevant | ✅ | dart_ui/uniform_slots_new_test.dart |
 | 146 | UniformMat3Slot | class | Hardly Relevant | ✅ | dart_ui/uniform_slots_new_test.dart |
-| 147 | UniformMat4Slot | class | Hardly Relevant | ⬜ |  |
+| 147 | UniformMat4Slot | class | Hardly Relevant | ⬜ | |
 | 148 | UniformType | class | Hardly Relevant | ✅ | dart_ui/uniform_slots_new_test.dart |
-| 149 | UniformVec2Slot | class | Hardly Relevant | ⬜ |  |
-| 150 | UniformVec3Slot | class | Hardly Relevant | ⬜ |  |
+| 149 | UniformVec2Slot | class | Hardly Relevant | ⬜ | |
+| 150 | UniformVec3Slot | class | Hardly Relevant | ⬜ | |
 | 151 | UniformVec4Slot | class | Hardly Relevant | ✅ | dart_ui/uniform_vec4_slot_test.dart |
 | 152 | VertexMode | enum | Hardly Relevant | ✅ | dart_ui/vertex_mode_test.dart, dart_ui/vertices_test.dart, retest/dart_ui/vertex_mode_test.dart |
 | 153 | Vertices | class | Important | ✅ | dart_ui/vertex_mode_test.dart, dart_ui/vertices_test.dart, retest/dart_ui/vertex_mode_test.dart |
@@ -167,4 +167,4 @@ Every name the bridges register for `dart_ui` (158), with its tier and the corpu
 | 155 | ViewFocusDirection | enum | Hardly Relevant | ✅ | dart_ui/view_focus_direction_test.dart, dart_ui/view_focus_event_test.dart |
 | 156 | ViewFocusEvent | class | Secondary | ✅ | dart_ui/view_focus_event_test.dart |
 | 157 | ViewFocusState | enum | Hardly Relevant | ✅ | dart_ui/view_focus_event_test.dart, dart_ui/view_focus_state_test.dart |
-| 158 | ViewPadding | class | Important | ⬜ |  |
+| 158 | ViewPadding | class | Important | ⬜ | |

@@ -2,7 +2,7 @@
 // D4rt deep demo: AutofillHints — The Complete Hint Catalog
 // Demonstrates every category of autofill hint available in Flutter, how they
 // map to platform constants, and when to use each one.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   // ─── Crimson / Ruby palette ───

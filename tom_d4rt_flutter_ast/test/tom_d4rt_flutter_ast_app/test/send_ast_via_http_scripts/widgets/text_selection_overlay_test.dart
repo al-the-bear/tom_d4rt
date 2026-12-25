@@ -4,7 +4,7 @@
 // handles and context-toolbar that appear when the user selects text in
 // an editable field. It controls handle visibility, toolbar positioning,
 // and the lifecycle of overlay entries in the Overlay stack.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('TextSelectionOverlay Deep Demo executing');

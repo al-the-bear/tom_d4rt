@@ -9,39 +9,39 @@ Every name the bridges register for `rendering` (272), with its tier and the cor
 - **Not used by any script:** 131
 
 | # | Name | Kind | Tier | Status | Scripts |
-|---|------|------|------|--------|---------|
+| --- | --- | --- | --- | --- | --- |
 | 1 | AlignmentGeometryTween | class | Hardly Relevant | ✅ | rendering/alignment_geometry_tween_test.dart |
 | 2 | AlignmentTween | class | Hardly Relevant | ✅ | animation/tween_test.dart, rendering/alignment_tween_test.dart, widgets/align_transition_test.dart, +1 |
 | 3 | AnnotatedRegionLayer | class | Hardly Relevant | ✅ | rendering/annotated_region_layer_test.dart |
 | 4 | AnnotationEntry | class | Hardly Relevant | ✅ | rendering/annotation_entry_test.dart, rendering/annotation_result_test.dart |
-| 5 | AnnotationResult | class | Hardly Relevant | ⬜ |  |
+| 5 | AnnotationResult | class | Hardly Relevant | ⬜ | |
 | 6 | BackdropFilterLayer | class | Important | ✅ | rendering/layers_test.dart |
-| 7 | BackdropKey | class | Hardly Relevant | ⬜ |  |
+| 7 | BackdropKey | class | Hardly Relevant | ⬜ | |
 | 8 | BoxConstraints | class | Essential | ✅ | animation/cubic_test.dart, animation/curves_test.dart, cupertino/restorable_cupertino_tab_controller_test.dart, +254 |
 | 9 | BoxHitTestEntry | class | Secondary | ✅ | rendering/box_hit_test_result_test.dart, rendering/relayout_when_system_fonts_change_mixin_test.dart |
 | 10 | BoxHitTestResult | class | Secondary | ✅ | gestures/hit_testable_test.dart, rendering/box_hit_test_result_test.dart, rendering/render_aligning_shifted_box_test.dart, +7 |
 | 11 | BoxParentData | class | Essential | ✅ | rendering/parent_data_test.dart, rendering/render_aligning_shifted_box_test.dart, rendering/viewport_test.dart, +5 |
 | 12 | CacheExtentStyle | enum | Hardly Relevant | ✅ | rendering/cache_extent_style_test.dart, rendering/scroll_cache_extent_test.dart |
-| 13 | ChildLayoutHelper | class | Hardly Relevant | ⬜ |  |
+| 13 | ChildLayoutHelper | class | Hardly Relevant | ⬜ | |
 | 14 | ClearSelectionEvent | class | Hardly Relevant | ✅ | rendering/clear_selection_event_test.dart, widgets/selection_types_test.dart |
-| 15 | ClipOverlapBehavior | enum | Hardly Relevant | ⬜ |  |
+| 15 | ClipOverlapBehavior | enum | Hardly Relevant | ⬜ | |
 | 16 | ClipPathLayer | class | Secondary | ✅ | rendering/clip_path_layer_test.dart, rendering/layers_test.dart |
 | 17 | ClipRRectLayer | class | Important | ✅ | rendering/layers_test.dart |
-| 18 | ClipRSuperellipseLayer | class | Secondary | ⬜ |  |
+| 18 | ClipRSuperellipseLayer | class | Secondary | ⬜ | |
 | 19 | ClipRectLayer | class | Important | ✅ | rendering/layers_test.dart |
 | 20 | ColorFilterLayer | class | Secondary | ✅ | rendering/color_filter_layer_test.dart, rendering/layers_test.dart |
-| 21 | Constraints | class | Secondary | ⬜ |  |
+| 21 | Constraints | class | Secondary | ⬜ | |
 | 22 | ContainerBoxParentData | class | Secondary | ✅ | rendering/flow_parent_data_test.dart, rendering/render_box_container_defaults_mixin_test.dart, widgets/render_object_element_test.dart, +1 |
 | 23 | ContainerLayer | class | Essential | ✅ | rendering/render_layers_pipeline_test.dart |
-| 24 | ContainerParentDataMixin | class | Hardly Relevant | ⬜ |  |
+| 24 | ContainerParentDataMixin | class | Hardly Relevant | ⬜ | |
 | 25 | ContainerRenderObjectMixin | class | Secondary | ✅ | rendering/render_box_container_defaults_mixin_test.dart, widgets/render_object_element_test.dart, widgets/render_object_widget_test.dart |
 | 26 | CrossAxisAlignment | enum | Hardly Relevant | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_behavior_test.dart, +2040 |
 | 27 | CustomClipper | class | Important | ✅ | dart_ui/r_superellipse_test.dart, material/collapse_mode_test.dart, painting/clip_context_test.dart, +13 |
 | 28 | CustomPainter | class | Important | ✅ | animation/animation_max_test.dart, animation/animationstyle_test.dart, animation/cubic_test.dart, +445 |
 | 29 | CustomPainterSemantics | class | Secondary | ✅ | rendering/custom_painter_semantics_test.dart |
-| 30 | DebugOverflowIndicatorMixin | class | Secondary | ⬜ |  |
+| 30 | DebugOverflowIndicatorMixin | class | Secondary | ⬜ | |
 | 31 | DecorationPosition | enum | Hardly Relevant | ✅ | rendering/decoration_position_test.dart, widgets/decorated_sliver_test.dart, widgets/decoratedbox_test.dart |
-| 32 | DiagnosticsDebugCreator | class | Hardly Relevant | ⬜ |  |
+| 32 | DiagnosticsDebugCreator | class | Hardly Relevant | ⬜ | |
 | 33 | DirectionallyExtendSelectionEvent | class | Hardly Relevant | ✅ | widgets/selection_types_test.dart |
 | 34 | FixedColumnWidth | class | Important | ✅ | cupertino/route_test.dart, cupertino/tab_test.dart, foundation/aggregated_timed_block_test.dart, +31 |
 | 35 | FlexColumnWidth | class | Important | ✅ | cupertino/cupertino_linear_activity_indicator_test.dart, cupertino/dialog_test.dart, cupertino/route_test.dart, +185 |
@@ -57,189 +57,189 @@ Every name the bridges register for `rendering` (272), with its tier and the cor
 | 45 | GranularlyExtendSelectionEvent | class | Hardly Relevant | ✅ | rendering/granularly_extend_selection_event_test.dart, widgets/selection_types_test.dart |
 | 46 | GrowthDirection | enum | Hardly Relevant | ✅ | rendering/growth_direction_test.dart, rendering/render_slivers_test.dart, rendering/renderobjects_sliver_test.dart, +1 |
 | 47 | HitTestBehavior | enum | Hardly Relevant | ✅ | cupertino/cupertino_linear_activity_indicator_test.dart, gestures/gesture_callbacks_adv_test.dart, gestures/immediate_multi_drag_gesture_recognizer_test.dart, +36 |
-| 48 | ImageFilterConfig | class | Hardly Relevant | ⬜ |  |
-| 49 | ImageFilterContext | class | Hardly Relevant | ⬜ |  |
+| 48 | ImageFilterConfig | class | Hardly Relevant | ⬜ | |
+| 49 | ImageFilterContext | class | Hardly Relevant | ⬜ | |
 | 50 | ImageFilterLayer | class | Important | ✅ | rendering/layers_test.dart |
 | 51 | IntrinsicColumnWidth | class | Important | ✅ | gestures/tap_drag_start_details_test.dart, material/input_borders_test.dart, proxies/multichildlayout_proxy_test.dart, +20 |
-| 52 | KeepAliveParentDataMixin | class | Secondary | ⬜ |  |
+| 52 | KeepAliveParentDataMixin | class | Secondary | ⬜ | |
 | 53 | Layer | class | Essential | ✅ | rendering/render_view_layer_flow_test.dart |
-| 54 | LayerHandle | class | Secondary | ⬜ |  |
+| 54 | LayerHandle | class | Secondary | ⬜ | |
 | 55 | LayerLink | class | Secondary | ✅ | rendering/follower_layer_test.dart, rendering/layers_test.dart, rendering/render_follower_layer_test.dart, +3 |
 | 56 | LeaderLayer | class | Secondary | ✅ | rendering/layers_test.dart |
-| 57 | ListBodyParentData | class | Secondary | ⬜ |  |
-| 58 | ListWheelChildManager | class | Hardly Relevant | ⬜ |  |
-| 59 | ListWheelParentData | class | Secondary | ⬜ |  |
+| 57 | ListBodyParentData | class | Secondary | ⬜ | |
+| 58 | ListWheelChildManager | class | Hardly Relevant | ⬜ | |
+| 59 | ListWheelParentData | class | Secondary | ⬜ | |
 | 60 | MainAxisAlignment | enum | Hardly Relevant | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_behavior_test.dart, +1038 |
 | 61 | MainAxisSize | enum | Hardly Relevant | ✅ | animation/animatable_test.dart, animation/animation_lazy_listener_mixin_test.dart, animation/animation_local_listeners_mixin_test.dart, +1011 |
 | 62 | MaxColumnWidth | class | Hardly Relevant | ✅ | widgets/table_test.dart, widgets/table_wrap_flow_test.dart |
 | 63 | MinColumnWidth | class | Hardly Relevant | ✅ | widgets/table_test.dart, widgets/table_wrap_flow_test.dart |
-| 64 | MouseTracker | class | Secondary | ⬜ |  |
+| 64 | MouseTracker | class | Secondary | ⬜ | |
 | 65 | MultiChildLayoutDelegate | class | Important | ✅ | proxies/multichildlayout_proxy_test.dart, rendering/render_custom_multi_child_layout_box_test.dart, rendering/renderobjects_layout_test.dart, +3 |
-| 66 | MultiChildLayoutParentData | class | Hardly Relevant | ⬜ |  |
+| 66 | MultiChildLayoutParentData | class | Hardly Relevant | ⬜ | |
 | 67 | OffsetLayer | class | Essential | ✅ | rendering/layers_test.dart, rendering/render_view_layer_flow_test.dart |
 | 68 | OpacityLayer | class | Important | ✅ | rendering/layers_test.dart |
-| 69 | OverScrollHeaderStretchConfiguration | class | Hardly Relevant | ⬜ |  |
-| 70 | OverflowBoxFit | enum | Hardly Relevant | ⬜ |  |
+| 69 | OverScrollHeaderStretchConfiguration | class | Hardly Relevant | ⬜ | |
+| 70 | OverflowBoxFit | enum | Hardly Relevant | ⬜ | |
 | 71 | PaintingContext | class | Essential | ✅ | material/range_slider_track_shape_test.dart, material/thumb_test.dart, rendering/box_hit_test_result_test.dart, +11 |
 | 72 | ParentData | class | Secondary | ✅ | rendering/parent_data_test.dart |
-| 73 | PerformanceOverlayLayer | class | Secondary | ⬜ |  |
+| 73 | PerformanceOverlayLayer | class | Secondary | ⬜ | |
 | 74 | PerformanceOverlayOption | enum | Hardly Relevant | ✅ | rendering/performance_overlay_option_test.dart |
 | 75 | PersistentHeaderShowOnScreenConfiguration | class | Hardly Relevant | ✅ | rendering/persistent_header_show_on_screen_configuration_test.dart |
 | 76 | PictureLayer | class | Secondary | ✅ | rendering/picture_layer_test.dart |
-| 77 | PipelineManifold | class | Hardly Relevant | ⬜ |  |
+| 77 | PipelineManifold | class | Hardly Relevant | ⬜ | |
 | 78 | PipelineOwner | class | Essential | ✅ | widgets/widgets_binding_test.dart |
 | 79 | PlaceholderSpanIndexSemanticsTag | class | Hardly Relevant | ✅ | rendering/placeholder_span_index_semantics_tag_test.dart |
 | 80 | PlatformViewHitTestBehavior | enum | Hardly Relevant | ✅ | rendering/platform_view_hit_test_behavior_test.dart, rendering/render_app_kit_view_test.dart, retest/widgets/android_view_surface_test.dart, +2 |
-| 81 | PlatformViewLayer | class | Secondary | ⬜ |  |
-| 82 | PlatformViewRenderBox | class | Hardly Relevant | ⬜ |  |
+| 81 | PlatformViewLayer | class | Secondary | ⬜ | |
+| 82 | PlatformViewRenderBox | class | Hardly Relevant | ⬜ | |
 | 83 | RelativeRect | class | Important | ✅ | widgets/relative_rect_tween_test.dart |
 | 84 | RelayoutWhenSystemFontsChangeMixin | class | Secondary | ✅ | rendering/relayout_when_system_fonts_change_mixin_test.dart |
 | 85 | RenderAbsorbPointer | class | Secondary | ✅ | rendering/render_absorb_pointer_test.dart |
-| 86 | RenderAbstractViewport | class | Hardly Relevant | ⬜ |  |
+| 86 | RenderAbstractViewport | class | Hardly Relevant | ⬜ | |
 | 87 | RenderAligningShiftedBox | class | Secondary | ✅ | rendering/render_aligning_shifted_box_test.dart |
-| 88 | RenderAndroidView | class | Hardly Relevant | ⬜ |  |
-| 89 | RenderAnimatedOpacity | class | Secondary | ⬜ |  |
-| 90 | RenderAnimatedOpacityMixin | class | Hardly Relevant | ⬜ |  |
-| 91 | RenderAnimatedSize | class | Secondary | ⬜ |  |
-| 92 | RenderAnimatedSizeState | enum | Hardly Relevant | ⬜ |  |
-| 93 | RenderAnnotatedRegion | class | Secondary | ⬜ |  |
-| 94 | RenderAppKitView | class | Hardly Relevant | ⬜ |  |
+| 88 | RenderAndroidView | class | Hardly Relevant | ⬜ | |
+| 89 | RenderAnimatedOpacity | class | Secondary | ⬜ | |
+| 90 | RenderAnimatedOpacityMixin | class | Hardly Relevant | ⬜ | |
+| 91 | RenderAnimatedSize | class | Secondary | ⬜ | |
+| 92 | RenderAnimatedSizeState | enum | Hardly Relevant | ⬜ | |
+| 93 | RenderAnnotatedRegion | class | Secondary | ⬜ | |
+| 94 | RenderAppKitView | class | Hardly Relevant | ⬜ | |
 | 95 | RenderAspectRatio | class | Important | ✅ | rendering/render_proxy_boxes_test.dart |
-| 96 | RenderBackdropFilter | class | Secondary | ⬜ |  |
-| 97 | RenderBaseline | class | Secondary | ⬜ |  |
-| 98 | RenderBlockSemantics | class | Secondary | ⬜ |  |
+| 96 | RenderBackdropFilter | class | Secondary | ⬜ | |
+| 97 | RenderBaseline | class | Secondary | ⬜ | |
+| 98 | RenderBlockSemantics | class | Secondary | ⬜ | |
 | 99 | RenderBox | class | Essential | ✅ | material/range_slider_track_shape_test.dart, material/spell_check_suggestions_toolbar_layout_delegate_test.dart, material/spell_check_suggestions_toolbar_test.dart, +30 |
 | 100 | RenderBoxContainerDefaultsMixin | class | Secondary | ✅ | rendering/render_box_container_defaults_mixin_test.dart, widgets/render_object_element_test.dart, widgets/render_object_widget_test.dart |
 | 101 | RenderClipOval | class | Important | ✅ | rendering/render_clip_test.dart |
 | 102 | RenderClipPath | class | Important | ✅ | rendering/render_clip_test.dart |
 | 103 | RenderClipRRect | class | Important | ✅ | rendering/render_clip_test.dart |
-| 104 | RenderClipRSuperellipse | class | Hardly Relevant | ⬜ |  |
+| 104 | RenderClipRSuperellipse | class | Hardly Relevant | ⬜ | |
 | 105 | RenderClipRect | class | Important | ✅ | rendering/render_clip_test.dart |
 | 106 | RenderConstrainedBox | class | Essential | ✅ | rendering/render_clip_test.dart, rendering/render_flex_test.dart, rendering/render_list_body_wrap_test.dart, +3 |
-| 107 | RenderConstrainedOverflowBox | class | Secondary | ⬜ |  |
-| 108 | RenderConstraintsTransformBox | class | Secondary | ⬜ |  |
-| 109 | RenderCustomMultiChildLayoutBox | class | Secondary | ⬜ |  |
-| 110 | RenderCustomPaint | class | Secondary | ⬜ |  |
-| 111 | RenderCustomSingleChildLayoutBox | class | Secondary | ⬜ |  |
-| 112 | RenderDarwinPlatformView | class | Hardly Relevant | ⬜ |  |
+| 107 | RenderConstrainedOverflowBox | class | Secondary | ⬜ | |
+| 108 | RenderConstraintsTransformBox | class | Secondary | ⬜ | |
+| 109 | RenderCustomMultiChildLayoutBox | class | Secondary | ⬜ | |
+| 110 | RenderCustomPaint | class | Secondary | ⬜ | |
+| 111 | RenderCustomSingleChildLayoutBox | class | Secondary | ⬜ | |
+| 112 | RenderDarwinPlatformView | class | Hardly Relevant | ⬜ | |
 | 113 | RenderDecoratedBox | class | Essential | ✅ | rendering/render_proxy_boxes_test.dart |
-| 114 | RenderDecoratedSliver | class | Hardly Relevant | ⬜ |  |
-| 115 | RenderEditable | class | Secondary | ⬜ |  |
-| 116 | RenderEditablePainter | class | Hardly Relevant | ⬜ |  |
+| 114 | RenderDecoratedSliver | class | Hardly Relevant | ⬜ | |
+| 115 | RenderEditable | class | Secondary | ⬜ | |
+| 116 | RenderEditablePainter | class | Hardly Relevant | ⬜ | |
 | 117 | RenderErrorBox | class | Secondary | ✅ | rendering/render_error_box_test.dart |
-| 118 | RenderExcludeSemantics | class | Secondary | ⬜ |  |
+| 118 | RenderExcludeSemantics | class | Secondary | ⬜ | |
 | 119 | RenderFittedBox | class | Important | ✅ | rendering/render_proxy_boxes_test.dart |
 | 120 | RenderFlex | class | Essential | ✅ | rendering/render_flex_test.dart |
 | 121 | RenderFlow | class | Important | ✅ | rendering/render_view_layer_flow_test.dart |
-| 122 | RenderFollowerLayer | class | Secondary | ⬜ |  |
-| 123 | RenderFractionalTranslation | class | Secondary | ⬜ |  |
-| 124 | RenderFractionallySizedOverflowBox | class | Secondary | ⬜ |  |
-| 125 | RenderIgnoreBaseline | class | Secondary | ⬜ |  |
-| 126 | RenderIgnorePointer | class | Secondary | ⬜ |  |
+| 122 | RenderFollowerLayer | class | Secondary | ⬜ | |
+| 123 | RenderFractionalTranslation | class | Secondary | ⬜ | |
+| 124 | RenderFractionallySizedOverflowBox | class | Secondary | ⬜ | |
+| 125 | RenderIgnoreBaseline | class | Secondary | ⬜ | |
+| 126 | RenderIgnorePointer | class | Secondary | ⬜ | |
 | 127 | RenderImage | class | Important | ✅ | rendering/render_paragraph_image_table_test.dart |
-| 128 | RenderIndexedSemantics | class | Secondary | ⬜ |  |
-| 129 | RenderIndexedStack | class | Secondary | ⬜ |  |
-| 130 | RenderInlineChildrenContainerDefaults | class | Hardly Relevant | ⬜ |  |
+| 128 | RenderIndexedSemantics | class | Secondary | ⬜ | |
+| 129 | RenderIndexedStack | class | Secondary | ⬜ | |
+| 130 | RenderInlineChildrenContainerDefaults | class | Hardly Relevant | ⬜ | |
 | 131 | RenderIntrinsicHeight | class | Important | ✅ | rendering/render_proxy_boxes_test.dart |
 | 132 | RenderIntrinsicWidth | class | Important | ✅ | rendering/render_proxy_boxes_test.dart |
-| 133 | RenderLeaderLayer | class | Secondary | ⬜ |  |
+| 133 | RenderLeaderLayer | class | Secondary | ⬜ | |
 | 134 | RenderLimitedBox | class | Important | ✅ | rendering/render_proxy_boxes_test.dart |
 | 135 | RenderListBody | class | Important | ✅ | rendering/render_list_body_wrap_test.dart |
-| 136 | RenderListWheelViewport | class | Secondary | ⬜ |  |
-| 137 | RenderMergeSemantics | class | Secondary | ⬜ |  |
-| 138 | RenderMetaData | class | Secondary | ⬜ |  |
-| 139 | RenderMouseRegion | class | Secondary | ⬜ |  |
+| 136 | RenderListWheelViewport | class | Secondary | ⬜ | |
+| 137 | RenderMergeSemantics | class | Secondary | ⬜ | |
+| 138 | RenderMetaData | class | Secondary | ⬜ | |
+| 139 | RenderMouseRegion | class | Secondary | ⬜ | |
 | 140 | RenderObject | class | Essential | ✅ | rendering/relayout_when_system_fonts_change_mixin_test.dart, rendering/render_absorb_pointer_test.dart, rendering/render_aligning_shifted_box_test.dart, +9 |
-| 141 | RenderObjectWithChildMixin | class | Secondary | ⬜ |  |
-| 142 | RenderObjectWithLayoutCallbackMixin | class | Hardly Relevant | ⬜ |  |
-| 143 | RenderOffstage | class | Secondary | ⬜ |  |
+| 141 | RenderObjectWithChildMixin | class | Secondary | ⬜ | |
+| 142 | RenderObjectWithLayoutCallbackMixin | class | Hardly Relevant | ⬜ | |
+| 143 | RenderOffstage | class | Secondary | ⬜ | |
 | 144 | RenderOpacity | class | Important | ✅ | rendering/render_proxy_boxes_test.dart |
 | 145 | RenderPadding | class | Essential | ✅ | widgets/render_object_element_test.dart |
 | 146 | RenderParagraph | class | Important | ✅ | rendering/render_paragraph_image_table_test.dart |
-| 147 | RenderPerformanceOverlay | class | Hardly Relevant | ⬜ |  |
-| 148 | RenderPhysicalModel | class | Secondary | ⬜ |  |
-| 149 | RenderPhysicalShape | class | Secondary | ⬜ |  |
-| 150 | RenderPointerListener | class | Secondary | ⬜ |  |
+| 147 | RenderPerformanceOverlay | class | Hardly Relevant | ⬜ | |
+| 148 | RenderPhysicalModel | class | Secondary | ⬜ | |
+| 149 | RenderPhysicalShape | class | Secondary | ⬜ | |
+| 150 | RenderPointerListener | class | Secondary | ⬜ | |
 | 151 | RenderPositionedBox | class | Essential | ✅ | rendering/render_stack_test.dart |
 | 152 | RenderProxyBox | class | Important | ✅ | rendering/render_shrink_wrapping_viewport_test.dart, retest/rendering/render_animated_size_state_test.dart |
-| 153 | RenderProxyBoxMixin | class | Secondary | ⬜ |  |
-| 154 | RenderProxyBoxWithHitTestBehavior | class | Secondary | ⬜ |  |
-| 155 | RenderProxySliver | class | Hardly Relevant | ⬜ |  |
+| 153 | RenderProxyBoxMixin | class | Secondary | ⬜ | |
+| 154 | RenderProxyBoxWithHitTestBehavior | class | Secondary | ⬜ | |
+| 155 | RenderProxySliver | class | Hardly Relevant | ⬜ | |
 | 156 | RenderRepaintBoundary | class | Secondary | ✅ | rendering/render_repaint_boundary_test.dart |
-| 157 | RenderRotatedBox | class | Secondary | ⬜ |  |
-| 158 | RenderSemanticsAnnotations | class | Secondary | ⬜ |  |
+| 157 | RenderRotatedBox | class | Secondary | ⬜ | |
+| 158 | RenderSemanticsAnnotations | class | Secondary | ⬜ | |
 | 159 | RenderSemanticsGestureHandler | class | Secondary | ✅ | widgets/semantics_gesture_delegate_test.dart |
-| 160 | RenderShaderMask | class | Secondary | ⬜ |  |
+| 160 | RenderShaderMask | class | Secondary | ⬜ | |
 | 161 | RenderShiftedBox | class | Important | ✅ | widgets/render_object_widget_test.dart |
-| 162 | RenderShrinkWrappingViewport | class | Secondary | ⬜ |  |
-| 163 | RenderSizedOverflowBox | class | Secondary | ⬜ |  |
+| 162 | RenderShrinkWrappingViewport | class | Secondary | ⬜ | |
+| 163 | RenderSizedOverflowBox | class | Secondary | ⬜ | |
 | 164 | RenderSliver | class | Important | ✅ | rendering/render_slivers_test.dart |
-| 165 | RenderSliverAnimatedOpacity | class | Secondary | ⬜ |  |
-| 166 | RenderSliverBoxChildManager | class | Hardly Relevant | ⬜ |  |
-| 167 | RenderSliverClipRRect | class | Hardly Relevant | ⬜ |  |
-| 168 | RenderSliverClipRect | class | Hardly Relevant | ⬜ |  |
-| 169 | RenderSliverConstrainedCrossAxis | class | Hardly Relevant | ⬜ |  |
-| 170 | RenderSliverCrossAxisGroup | class | Hardly Relevant | ⬜ |  |
-| 171 | RenderSliverEdgeInsetsPadding | class | Hardly Relevant | ⬜ |  |
-| 172 | RenderSliverFillRemaining | class | Secondary | ⬜ |  |
-| 173 | RenderSliverFillRemainingAndOverscroll | class | Hardly Relevant | ⬜ |  |
-| 174 | RenderSliverFillRemainingWithScrollable | class | Hardly Relevant | ⬜ |  |
-| 175 | RenderSliverFillViewport | class | Secondary | ⬜ |  |
-| 176 | RenderSliverFixedExtentBoxAdaptor | class | Hardly Relevant | ⬜ |  |
-| 177 | RenderSliverFixedExtentList | class | Secondary | ⬜ |  |
-| 178 | RenderSliverFloatingPersistentHeader | class | Secondary | ⬜ |  |
-| 179 | RenderSliverFloatingPinnedPersistentHeader | class | Hardly Relevant | ⬜ |  |
+| 165 | RenderSliverAnimatedOpacity | class | Secondary | ⬜ | |
+| 166 | RenderSliverBoxChildManager | class | Hardly Relevant | ⬜ | |
+| 167 | RenderSliverClipRRect | class | Hardly Relevant | ⬜ | |
+| 168 | RenderSliverClipRect | class | Hardly Relevant | ⬜ | |
+| 169 | RenderSliverConstrainedCrossAxis | class | Hardly Relevant | ⬜ | |
+| 170 | RenderSliverCrossAxisGroup | class | Hardly Relevant | ⬜ | |
+| 171 | RenderSliverEdgeInsetsPadding | class | Hardly Relevant | ⬜ | |
+| 172 | RenderSliverFillRemaining | class | Secondary | ⬜ | |
+| 173 | RenderSliverFillRemainingAndOverscroll | class | Hardly Relevant | ⬜ | |
+| 174 | RenderSliverFillRemainingWithScrollable | class | Hardly Relevant | ⬜ | |
+| 175 | RenderSliverFillViewport | class | Secondary | ⬜ | |
+| 176 | RenderSliverFixedExtentBoxAdaptor | class | Hardly Relevant | ⬜ | |
+| 177 | RenderSliverFixedExtentList | class | Secondary | ⬜ | |
+| 178 | RenderSliverFloatingPersistentHeader | class | Secondary | ⬜ | |
+| 179 | RenderSliverFloatingPinnedPersistentHeader | class | Hardly Relevant | ⬜ | |
 | 180 | RenderSliverGrid | class | Important | ✅ | rendering/render_slivers_test.dart |
-| 181 | RenderSliverHelpers | class | Secondary | ⬜ |  |
-| 182 | RenderSliverIgnorePointer | class | Secondary | ⬜ |  |
+| 181 | RenderSliverHelpers | class | Secondary | ⬜ | |
+| 182 | RenderSliverIgnorePointer | class | Secondary | ⬜ | |
 | 183 | RenderSliverList | class | Important | ✅ | rendering/render_slivers_test.dart |
-| 184 | RenderSliverMainAxisGroup | class | Hardly Relevant | ⬜ |  |
-| 185 | RenderSliverMultiBoxAdaptor | class | Secondary | ⬜ |  |
-| 186 | RenderSliverOffstage | class | Secondary | ⬜ |  |
+| 184 | RenderSliverMainAxisGroup | class | Hardly Relevant | ⬜ | |
+| 185 | RenderSliverMultiBoxAdaptor | class | Secondary | ⬜ | |
+| 186 | RenderSliverOffstage | class | Secondary | ⬜ | |
 | 187 | RenderSliverOpacity | class | Important | ✅ | rendering/render_slivers_test.dart |
 | 188 | RenderSliverPadding | class | Important | ✅ | rendering/render_slivers_test.dart |
-| 189 | RenderSliverPersistentHeader | class | Secondary | ⬜ |  |
-| 190 | RenderSliverPinnedPersistentHeader | class | Secondary | ⬜ |  |
-| 191 | RenderSliverScrollingPersistentHeader | class | Secondary | ⬜ |  |
-| 192 | RenderSliverSemanticsAnnotations | class | Hardly Relevant | ⬜ |  |
-| 193 | RenderSliverSingleBoxAdapter | class | Hardly Relevant | ⬜ |  |
-| 194 | RenderSliverToBoxAdapter | class | Secondary | ⬜ |  |
-| 195 | RenderSliverVariedExtentList | class | Secondary | ⬜ |  |
-| 196 | RenderSliverWithKeepAliveMixin | class | Secondary | ⬜ |  |
+| 189 | RenderSliverPersistentHeader | class | Secondary | ⬜ | |
+| 190 | RenderSliverPinnedPersistentHeader | class | Secondary | ⬜ | |
+| 191 | RenderSliverScrollingPersistentHeader | class | Secondary | ⬜ | |
+| 192 | RenderSliverSemanticsAnnotations | class | Hardly Relevant | ⬜ | |
+| 193 | RenderSliverSingleBoxAdapter | class | Hardly Relevant | ⬜ | |
+| 194 | RenderSliverToBoxAdapter | class | Secondary | ⬜ | |
+| 195 | RenderSliverVariedExtentList | class | Secondary | ⬜ | |
+| 196 | RenderSliverWithKeepAliveMixin | class | Secondary | ⬜ | |
 | 197 | RenderStack | class | Essential | ✅ | rendering/render_stack_test.dart |
 | 198 | RenderTable | class | Important | ✅ | rendering/render_paragraph_image_table_test.dart |
 | 199 | RenderTransform | class | Important | ✅ | rendering/render_proxy_boxes_test.dart |
-| 200 | RenderTreeSliver | class | Secondary | ⬜ |  |
-| 201 | RenderUiKitView | class | Hardly Relevant | ⬜ |  |
+| 200 | RenderTreeSliver | class | Secondary | ⬜ | |
+| 201 | RenderUiKitView | class | Hardly Relevant | ⬜ | |
 | 202 | RenderView | class | Important | ✅ | rendering/render_view_layer_flow_test.dart |
 | 203 | RenderViewport | class | Important | ✅ | rendering/render_slivers_test.dart |
-| 204 | RenderViewportBase | class | Secondary | ⬜ |  |
+| 204 | RenderViewportBase | class | Secondary | ⬜ | |
 | 205 | RenderWrap | class | Important | ✅ | rendering/render_list_body_wrap_test.dart |
-| 206 | RendererBinding | class | Secondary | ⬜ |  |
-| 207 | RenderingFlutterBinding | class | Secondary | ⬜ |  |
+| 206 | RendererBinding | class | Secondary | ⬜ | |
+| 207 | RenderingFlutterBinding | class | Secondary | ⬜ | |
 | 208 | RenderingServiceExtensions | enum | Hardly Relevant | ✅ | rendering/rendering_service_extensions_test.dart |
-| 209 | RevealedOffset | class | Hardly Relevant | ⬜ |  |
+| 209 | RevealedOffset | class | Hardly Relevant | ⬜ | |
 | 210 | ScrollCacheExtent | class | Hardly Relevant | ✅ | rendering/scroll_cache_extent_test.dart |
 | 211 | ScrollDirection | enum | Hardly Relevant | ✅ | rendering/growth_direction_test.dart, rendering/render_slivers_test.dart, rendering/scroll_direction_test.dart, +2 |
 | 212 | SelectAllSelectionEvent | class | Hardly Relevant | ✅ | widgets/selection_types_test.dart |
 | 213 | SelectParagraphSelectionEvent | class | Hardly Relevant | ✅ | rendering/select_paragraph_selection_event_test.dart, widgets/selection_types_test.dart |
 | 214 | SelectWordSelectionEvent | class | Hardly Relevant | ✅ | rendering/select_word_selection_event_test.dart, widgets/selection_types_test.dart |
-| 215 | Selectable | class | Secondary | ⬜ |  |
-| 216 | SelectedContent | class | Secondary | ⬜ |  |
+| 215 | Selectable | class | Secondary | ⬜ | |
+| 216 | SelectedContent | class | Secondary | ⬜ | |
 | 217 | SelectedContentRange | class | Hardly Relevant | ✅ | widgets/selection_details_test.dart |
-| 218 | SelectionEdgeUpdateEvent | class | Hardly Relevant | ⬜ |  |
+| 218 | SelectionEdgeUpdateEvent | class | Hardly Relevant | ⬜ | |
 | 219 | SelectionEvent | class | Hardly Relevant | ✅ | widgets/selection_types_test.dart |
 | 220 | SelectionEventType | enum | Hardly Relevant | ✅ | rendering/clear_selection_event_test.dart, rendering/select_word_selection_event_test.dart, rendering/selection_event_type_test.dart, +1 |
 | 221 | SelectionExtendDirection | enum | Hardly Relevant | ✅ | rendering/selection_extend_direction_test.dart, widgets/selection_types_test.dart |
 | 222 | SelectionGeometry | class | Secondary | ✅ | widgets/selection_types_test.dart, widgets/static_selection_container_delegate_test.dart |
-| 223 | SelectionHandler | class | Hardly Relevant | ⬜ |  |
+| 223 | SelectionHandler | class | Hardly Relevant | ⬜ | |
 | 224 | SelectionPoint | class | Secondary | ✅ | widgets/selection_types_test.dart, widgets/static_selection_container_delegate_test.dart |
-| 225 | SelectionRegistrant | class | Hardly Relevant | ⬜ |  |
-| 226 | SelectionRegistrar | class | Secondary | ⬜ |  |
+| 225 | SelectionRegistrant | class | Hardly Relevant | ⬜ | |
+| 226 | SelectionRegistrar | class | Secondary | ⬜ | |
 | 227 | SelectionResult | enum | Hardly Relevant | ✅ | rendering/selection_result_test.dart |
 | 228 | SelectionStatus | enum | Hardly Relevant | ✅ | rendering/selection_status_test.dart, widgets/selection_details_test.dart, widgets/selection_types_test.dart, +1 |
 | 229 | SelectionUtils | class | Hardly Relevant | ✅ | widgets/selection_types_test.dart |
-| 230 | SemanticsAnnotationsMixin | class | Secondary | ⬜ |  |
+| 230 | SemanticsAnnotationsMixin | class | Secondary | ⬜ | |
 | 231 | ShaderMaskLayer | class | Secondary | ✅ | rendering/layers_test.dart |
 | 232 | ShapeBorderClipper | class | Secondary | ✅ | proxies/customclipper_proxy_test.dart, services/flutter_version_test.dart, widgets/heromode_test.dart, +2 |
 | 233 | SingleChildLayoutDelegate | class | Important | ✅ | proxies/singlechildlayout_proxy_test.dart, rendering/render_custom_single_child_layout_box_test.dart, widgets/layout_builder_adv_test.dart |
@@ -249,36 +249,36 @@ Every name the bridges register for `rendering` (272), with its tier and the cor
 | 237 | SliverGridDelegateWithFixedCrossAxisCount | class | Important | ✅ | material/no_splash_test.dart, material/refresh_indicator_state_test.dart, material/refreshindicator_test.dart, +85 |
 | 238 | SliverGridDelegateWithMaxCrossAxisExtent | class | Important | ✅ | rendering/render_sliver_types_test.dart, rendering/sliver_delegates_test.dart, rendering/sliver_grid_layout_test.dart, +9 |
 | 239 | SliverGridGeometry | class | Secondary | ✅ | rendering/sliver_grid_geometry_test.dart |
-| 240 | SliverGridLayout | class | Secondary | ⬜ |  |
+| 240 | SliverGridLayout | class | Secondary | ⬜ | |
 | 241 | SliverGridParentData | class | Important | ✅ | rendering/render_slivers_test.dart |
-| 242 | SliverGridRegularTileLayout | class | Secondary | ⬜ |  |
-| 243 | SliverHitTestEntry | class | Secondary | ⬜ |  |
-| 244 | SliverHitTestResult | class | Secondary | ⬜ |  |
+| 242 | SliverGridRegularTileLayout | class | Secondary | ⬜ | |
+| 243 | SliverHitTestEntry | class | Secondary | ⬜ | |
+| 244 | SliverHitTestResult | class | Secondary | ⬜ | |
 | 245 | SliverLayoutDimensions | class | Secondary | ✅ | widgets/tree_sliver_state_mixin_test.dart |
-| 246 | SliverLogicalContainerParentData | class | Hardly Relevant | ⬜ |  |
+| 246 | SliverLogicalContainerParentData | class | Hardly Relevant | ⬜ | |
 | 247 | SliverLogicalParentData | class | Secondary | ✅ | rendering/sliver_logical_parent_data_test.dart |
-| 248 | SliverMultiBoxAdaptorParentData | class | Secondary | ⬜ |  |
+| 248 | SliverMultiBoxAdaptorParentData | class | Secondary | ⬜ | |
 | 249 | SliverPaintOrder | enum | Hardly Relevant | ✅ | rendering/sliver_paint_order_test.dart |
-| 250 | SliverPhysicalContainerParentData | class | Hardly Relevant | ⬜ |  |
-| 251 | SliverPhysicalParentData | class | Secondary | ⬜ |  |
+| 250 | SliverPhysicalContainerParentData | class | Hardly Relevant | ⬜ | |
+| 251 | SliverPhysicalParentData | class | Secondary | ⬜ | |
 | 252 | StackFit | enum | Hardly Relevant | ✅ | material/collapse_mode_test.dart, painting/decoration_image_painter_test.dart, painting/image_stream_adv_test.dart, +54 |
 | 253 | StackParentData | class | Important | ✅ | rendering/render_stack_test.dart |
 | 254 | TableBorder | class | Hardly Relevant | ✅ | cupertino/cupertino_linear_activity_indicator_test.dart, cupertino/tab_test.dart, dart_ui/image_byte_format_test.dart, +136 |
-| 255 | TableCellParentData | class | Secondary | ⬜ |  |
+| 255 | TableCellParentData | class | Secondary | ⬜ | |
 | 256 | TableCellVerticalAlignment | enum | Hardly Relevant | ✅ | foundation/aggregated_timed_block_test.dart, foundation/foundation_service_extensions_test.dart, material/hour_format_test.dart, +24 |
 | 257 | TableColumnWidth | class | Important | ✅ | cupertino/cupertino_linear_activity_indicator_test.dart, cupertino/route_test.dart, cupertino/tab_test.dart, +81 |
 | 258 | TextGranularity | enum | Hardly Relevant | ✅ | rendering/granularly_extend_selection_event_test.dart, rendering/text_granularity_test.dart, widgets/selection_types_test.dart |
-| 259 | TextParentData | class | Secondary | ⬜ |  |
+| 259 | TextParentData | class | Secondary | ⬜ | |
 | 260 | TextSelectionHandleType | enum | Hardly Relevant | ✅ | cupertino/cupertino_desktop_text_selection_controls_test.dart, cupertino/cupertino_text_selection_handle_controls_test.dart, widgets/selection_types_test.dart, +3 |
 | 261 | TextSelectionPoint | class | Secondary | ✅ | widgets/text_selection_controls_test.dart, widgets/text_selection_toolbar_anchors_test.dart |
-| 262 | TextureBox | class | Hardly Relevant | ⬜ |  |
-| 263 | TextureLayer | class | Secondary | ⬜ |  |
+| 262 | TextureBox | class | Hardly Relevant | ⬜ | |
+| 263 | TextureLayer | class | Secondary | ⬜ | |
 | 264 | TransformLayer | class | Important | ✅ | rendering/layers_test.dart |
-| 265 | TreeSliverIndentationType | class | Hardly Relevant | ⬜ |  |
-| 266 | TreeSliverNodeParentData | class | Hardly Relevant | ⬜ |  |
-| 267 | VerticalCaretMovementRun | class | Hardly Relevant | ⬜ |  |
+| 265 | TreeSliverIndentationType | class | Hardly Relevant | ⬜ | |
+| 266 | TreeSliverNodeParentData | class | Hardly Relevant | ⬜ | |
+| 267 | VerticalCaretMovementRun | class | Hardly Relevant | ⬜ | |
 | 268 | ViewConfiguration | class | Essential | ✅ | rendering/render_view_layer_flow_test.dart |
 | 269 | ViewportOffset | class | Essential | ✅ | rendering/render_slivers_test.dart, rendering/viewport_test.dart, widgets/two_dimensional_child_builder_delegate_test.dart, +3 |
 | 270 | WrapAlignment | enum | Hardly Relevant | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_eager_listener_mixin_test.dart, +293 |
 | 271 | WrapCrossAlignment | enum | Hardly Relevant | ✅ | cupertino/class_test.dart, cupertino/icons_test.dart, dart_ui/primitives_test.dart, +102 |
-| 272 | WrapParentData | class | Secondary | ⬜ |  |
+| 272 | WrapParentData | class | Secondary | ⬜ | |

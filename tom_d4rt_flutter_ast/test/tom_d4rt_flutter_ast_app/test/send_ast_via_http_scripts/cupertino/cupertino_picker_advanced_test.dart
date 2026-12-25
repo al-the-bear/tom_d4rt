@@ -18,9 +18,9 @@
 // static-only sandbox does not drive scroll animations, so each
 // picker is rendered in a SizedBox-bound area with a fixed height.
 //
-// Stays material-free: only `package:flutter/cupertino.dart` is
+// Stays material-free: only `package:cupertino_ui/cupertino_ui.dart` is
 // imported, and all icons come from `CupertinoIcons`.
-import 'package:flutter/cupertino.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 
 dynamic build(BuildContext context) {
   return CupertinoApp(

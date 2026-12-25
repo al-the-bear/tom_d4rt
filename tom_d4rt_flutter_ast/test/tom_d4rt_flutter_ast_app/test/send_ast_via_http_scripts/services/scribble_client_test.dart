@@ -2,7 +2,7 @@
 // D4rt deep demo: ScribbleClient — the interface that enables Apple
 // Pencil Scribble handwriting-to-text input on iPadOS, allowing users
 // to write directly into text fields with a stylus.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   // ─── Teal / Cyan palette ───

@@ -1,6 +1,6 @@
 // ignore_for_file: avoid_print
 // D4rt deep demo: LexicalFocusOrder — string-based focus traversal ordering
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   // ── Gold / Saffron palette ─────────────────────────────────────────

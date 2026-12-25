@@ -3,7 +3,7 @@
 // Demonstrates the WrapAlignment enum — controls how children are
 // positioned within a Wrap run along the main axis. Covers all six
 // values with visual comparisons.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ─── palette: Deep Teal / Pale Teal ──────────────────────────────
 const Color _waTeal = Color(0xFF004D40);

@@ -3,7 +3,7 @@
 // FlutterView is the primary rendering surface that connects
 // to a physical Display with configuration, size, padding, insets
 import 'dart:ui' as ui;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('=== FlutterView Deep Demo ===');

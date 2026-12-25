@@ -9,7 +9,7 @@
 //
 // Both inherit a 20-sample circular buffer and a 40 ms "assume stopped" timeout.
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   // ============================================================

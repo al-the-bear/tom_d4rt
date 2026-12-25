@@ -13,7 +13,7 @@
 // a "frame strip" for every built-in AnimatedIconData at five progress
 // values, and additionally explores sizing, colour, RTL, and use-case
 // composition. The result is a single Scaffold with a long ScrollView.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ---------------------------------------------------------------------------
 // Section 0 - palette and shared style helpers.

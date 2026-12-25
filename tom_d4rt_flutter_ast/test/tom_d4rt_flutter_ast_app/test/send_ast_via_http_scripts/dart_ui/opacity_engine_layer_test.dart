@@ -14,7 +14,7 @@
 // This demo visually demonstrates opacity concepts and layer compositing.
 
 import 'dart:ui' as ui;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ═══════════════════════════════════════════════════════════════════════════════
 // HELPER WIDGETS

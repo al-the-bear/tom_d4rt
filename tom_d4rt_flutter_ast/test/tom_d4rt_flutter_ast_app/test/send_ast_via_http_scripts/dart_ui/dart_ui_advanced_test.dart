@@ -3,7 +3,7 @@
 // Covers: AccessibilityFeatures, ChannelBuffers, PlatformConfiguration
 // These are lower-level dart:ui classes used by the Flutter framework internals
 import 'dart:ui' as ui;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('=== dart:ui Advanced APIs Deep Demo ===');

@@ -1,6 +1,6 @@
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // Flutter's `EditableText` looks up a default `SpellCheckService` for the
 // active platform when an enabled `SpellCheckConfiguration` is supplied.

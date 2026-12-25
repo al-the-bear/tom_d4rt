@@ -3,7 +3,7 @@
 // InheritedWidget that exposes the current selection status to descendant
 // widgets so they can react visually when selection begins, changes, or ends.
 // Deep Demo: Visualises scope lookup, status propagation, and reactive UIs
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('SelectableRegionSelectionStatusScope Deep Demo executing');

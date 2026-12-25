@@ -1,7 +1,7 @@
 // ignore_for_file: avoid_print, deprecated_member_use, sort_child_properties_last
 // D4rt test script: hand-authored deep visual demo for SafeArea, SliverSafeArea
 // and the MediaQuery padding/inset family
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ---------------------------------------------------------------------------
 // Helpers

@@ -2,7 +2,7 @@
 // D4rt visual demo: DesktopTextSelectionToolbarButton.
 //
 // Palette: deep slate + electric teal. Static render, no animation.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ---------------------------------------------------------------------------
 // Palette constants — desktop toolbar feels darker, more compact.

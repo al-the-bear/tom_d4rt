@@ -3,7 +3,7 @@
 // Demonstrates PrioritizedIntents: an Intent subclass that holds an ordered
 // list of intents. Used with PrioritizedAction to implement keyboard shortcut
 // fallback chains through the Actions/Shortcuts framework.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('PrioritizedIntents Deep Demo executing');

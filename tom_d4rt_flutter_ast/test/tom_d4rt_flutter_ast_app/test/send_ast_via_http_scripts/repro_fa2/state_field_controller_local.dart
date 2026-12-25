@@ -2,7 +2,7 @@
 // leaf widget. Per `interpreter_unfixable.md` (E8) this variant produces
 // FE=0; it controls for the propagation-through-StatelessWidget hypothesis.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   return MaterialApp(

@@ -24,7 +24,7 @@
 //   6. Theme comparison + reference card describing API surface, callback
 //      signatures and interpreter-friendly substitutions.
 
-import 'package:flutter/cupertino.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 
 // ============================================================================
 // Entry point

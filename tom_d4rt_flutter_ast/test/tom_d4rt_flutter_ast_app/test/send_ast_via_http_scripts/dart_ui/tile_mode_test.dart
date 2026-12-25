@@ -11,7 +11,7 @@
 // This demo visually demonstrates each tile mode using gradient decorations
 // in Containers to simulate the different tiling behaviors.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('=== TileMode Deep Demo ===');

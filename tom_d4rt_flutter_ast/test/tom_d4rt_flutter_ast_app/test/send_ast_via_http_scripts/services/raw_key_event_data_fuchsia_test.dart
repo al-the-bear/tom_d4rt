@@ -7,7 +7,7 @@
 // omits deprecated raw-keyboard surfaces), so we use a small local shim
 // `_FuchsiaKey` to simulate construction in static demo cards. The shim is
 // purely illustrative — no event plumbing happens in this demo.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
 // ---------------------------------------------------------------------------

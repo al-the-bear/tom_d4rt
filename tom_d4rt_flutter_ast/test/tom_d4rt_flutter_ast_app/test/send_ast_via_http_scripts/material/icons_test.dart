@@ -1,6 +1,6 @@
 // ignore_for_file: avoid_print, deprecated_member_use, sort_child_properties_last
 // D4rt test script: Tests Icons class from material
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // Helper: section header with icon
 Widget buildSectionHeader(String title) {

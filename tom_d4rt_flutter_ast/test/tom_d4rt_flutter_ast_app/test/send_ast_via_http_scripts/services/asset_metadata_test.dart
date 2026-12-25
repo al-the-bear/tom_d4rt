@@ -1,6 +1,6 @@
 // ignore_for_file: unused_field, unused_local_variable, unused_element, prefer_const_constructors, prefer_const_literals_to_create_immutables, sort_child_properties_last
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ============================================================================
 // AssetMetadata — Visual Deep Demo
@@ -8,7 +8,7 @@ import 'package:flutter/material.dart';
 //
 // This file is a long-form, hand-authored visual study of the
 // `AssetMetadata` value class from `package:flutter/services.dart`,
-// re-exported via `package:flutter/material.dart`.
+// re-exported via `package:material_ui/material_ui.dart`.
 //
 // AssetMetadata is the small but pivotal record that the asset bundle
 // machinery uses to describe a single physical asset variant on disk.

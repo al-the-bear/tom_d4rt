@@ -2,7 +2,7 @@
 // D4rt deep demo: AutofillScopeMixin & Autofill Scoping Architecture
 // Demonstrates how AutofillScopeMixin provides scoped autofill registration,
 // client management, and the relationship between scopes and groups.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   // ─── Teal / Lagoon palette ───

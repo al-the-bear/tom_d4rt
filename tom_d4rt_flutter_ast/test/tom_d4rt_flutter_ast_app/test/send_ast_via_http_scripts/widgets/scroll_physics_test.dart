@@ -5,7 +5,7 @@
 // overscroll, and momentum. Covers the built-in subclasses, the
 // physics chain (parent delegation), and how to select physics
 // for different scroll containers.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('ScrollPhysics Deep Demo executing');

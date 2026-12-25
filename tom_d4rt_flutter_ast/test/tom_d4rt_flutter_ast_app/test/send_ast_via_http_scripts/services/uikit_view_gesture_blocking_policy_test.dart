@@ -4,7 +4,7 @@
 // The enum says when an iOS platform view blocks the gestures Flutter
 // recognises over it. A UiKitView only renders on iOS, so the script
 // configures one for each value without mounting it and lists the values.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
 String describePolicy(UiKitViewGestureBlockingPolicy policy) {

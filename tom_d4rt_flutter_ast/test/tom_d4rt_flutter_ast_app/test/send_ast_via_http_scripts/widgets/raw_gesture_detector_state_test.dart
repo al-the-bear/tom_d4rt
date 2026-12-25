@@ -5,7 +5,7 @@
 // Covers recognizer creation, sync, disposal, keyboard gestural
 // navigation, semantic action mapping, and practical patterns
 // for custom gesture handling in Flutter.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('RawGestureDetectorState Deep Demo executing');

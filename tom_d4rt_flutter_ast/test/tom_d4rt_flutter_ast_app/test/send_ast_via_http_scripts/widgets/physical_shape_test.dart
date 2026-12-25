@@ -3,7 +3,7 @@
 // Demonstrates PhysicalShape: a widget that clips its child using a custom
 // shape and applies elevation with shadow colors, creating physical material
 // surfaces in the UI.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('PhysicalShape Deep Demo executing');

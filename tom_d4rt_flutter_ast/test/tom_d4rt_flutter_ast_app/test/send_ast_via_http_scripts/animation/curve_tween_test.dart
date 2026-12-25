@@ -3,7 +3,7 @@
 // CurveTween applies a curve transformation to animation values
 // Converts linear 0-1 input to curved output using specified Curve
 import 'dart:math' as math;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print(

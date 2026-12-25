@@ -2,7 +2,7 @@
 // D4rt test script: Tests MultitouchDragStrategy from gestures
 // Deep Demo: Visual demonstration of multi-touch drag aggregation strategies
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   // ============================================================

@@ -4,7 +4,7 @@
 // using the HTML <img> element instead of Flutter's canvas pipeline.
 // On non-web platforms, the standard Image widget is used. RawWebImage
 // enables better performance, caching, and accessibility on the web.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('RawWebImage Deep Demo executing');

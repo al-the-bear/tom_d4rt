@@ -9,7 +9,7 @@ Every name the bridges register for `listen` (4), with its tier and the corpus s
 - **Not used by any script:** 0
 
 | # | Name | Kind | Tier | Status | Scripts |
-|---|------|------|------|--------|---------|
+| --- | --- | --- | --- | --- | --- |
 | 1 | ChangeNotifier | class | Essential | ✅ | foundation/notifier_test.dart, material/materialapp_test.dart, retest/foundation/object_disposed_test.dart, +13 |
 | 2 | Listenable | class | Essential | ✅ | cupertino/textfield_test.dart, foundation/notifier_test.dart, material/list_tile_style_test.dart, +16 |
 | 3 | ValueListenable | class | Essential | ✅ | widgets/router_test.dart, widgets/text_selection_controls_test.dart |

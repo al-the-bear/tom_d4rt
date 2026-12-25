@@ -12,7 +12,7 @@
 // no controllers. Helpers are top-level functions so the d4rt analyzer-free
 // interpreter can render them deterministically.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Theme palette (prefix _cf for ColorFiltered).

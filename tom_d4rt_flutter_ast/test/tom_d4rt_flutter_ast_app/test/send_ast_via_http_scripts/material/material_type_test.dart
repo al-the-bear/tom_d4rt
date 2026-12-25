@@ -1,5 +1,5 @@
 // ignore_for_file: avoid_print, deprecated_member_use, sort_child_properties_last
-// D4rt deep visual demo: MaterialType enum from package:flutter/material.dart
+// D4rt deep visual demo: MaterialType enum from package:material_ui/material_ui.dart
 //
 // MaterialType controls the *shape* and *clipping* model of a Material widget.
 // It is one of the most fundamental drawing primitives in the Material library:
@@ -19,7 +19,7 @@
 //
 // Harness contract: build() is invoked exactly once. No setState, no Timers,
 // no AnimationControllers. Everything is a static description of the enum.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('=== MaterialType Deep Demo: starting ===');

@@ -2,7 +2,7 @@
 // Covers DatePickerThemeData, TimePickerThemeData, MenuThemeData,
 // MenuButtonThemeData, MenuBarThemeData, PopupMenuThemeData and
 // DropdownMenuThemeData with mock picker previews + wiring sample.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ---------------------------------------------------------------------------
 // SKIN MODEL

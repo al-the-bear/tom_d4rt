@@ -4,7 +4,7 @@
 // that polls the system clipboard to determine whether pasteable content
 // is available. Used by text editing widgets and paste buttons to
 // enable/disable themselves reactively.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('ClipboardStatusNotifier Deep Demo executing');

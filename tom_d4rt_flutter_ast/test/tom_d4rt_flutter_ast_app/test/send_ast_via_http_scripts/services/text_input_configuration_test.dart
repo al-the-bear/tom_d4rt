@@ -5,7 +5,7 @@
 // TextCapitalization variants, keyboardAppearance brightness, autofill hints,
 // a realistic constructor literal, and common pitfalls. The whole demo is
 // rendered through a single static `build(BuildContext)` entry point.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
 // ---------------------------------------------------------------------------

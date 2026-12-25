@@ -21,7 +21,7 @@
 // AlwaysStoppedAnimation<double> with Duration.zero so the AST tree is
 // deterministic and easy to render in the d4rt screenshot harness.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
 dynamic build(BuildContext context) {

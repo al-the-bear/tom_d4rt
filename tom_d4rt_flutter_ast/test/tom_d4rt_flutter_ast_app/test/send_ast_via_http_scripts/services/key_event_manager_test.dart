@@ -1,7 +1,7 @@
 // ignore_for_file: avoid_print
 // D4rt deep demo: KeyEventManager — central keyboard event dispatching
 // system that routes KeyEvents through the widget tree focus chain.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   // ─── Cobalt / Azure palette ───

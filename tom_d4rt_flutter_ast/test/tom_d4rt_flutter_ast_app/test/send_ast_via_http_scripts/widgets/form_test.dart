@@ -3,7 +3,7 @@
 // Companion to widgets/form_field_test.dart which covers FormField specifically.
 // This file focuses on the Form parent: anatomy, validate/save/reset flow,
 // AutovalidateMode comparison, and multi-field real-world recipes.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ---------------------------------------------------------------------------
 // Palette: sage / cream / navy with coral accent for validation errors.

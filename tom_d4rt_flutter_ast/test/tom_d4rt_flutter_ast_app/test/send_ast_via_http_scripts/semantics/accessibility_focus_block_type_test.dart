@@ -18,7 +18,7 @@
 // and an ASCII footer. The script is fully static — there is no main(), no
 // test()/expect()/group(), no live animation: motion is conveyed through
 // AlwaysStoppedAnimation<double>(value) and Duration.zero.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/semantics.dart';
 
 dynamic build(BuildContext context) {

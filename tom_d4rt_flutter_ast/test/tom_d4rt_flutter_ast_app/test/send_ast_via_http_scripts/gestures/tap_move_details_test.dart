@@ -26,7 +26,7 @@
 //   pointer-up    →  TapUpDetails  fires once  (tap completes)
 //   …or, if the pointer escapes slop:
 //   pointer-up    →  TapCancel + DragUpdateDetails takes over
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/gestures.dart';
 
 dynamic build(BuildContext context) {

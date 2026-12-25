@@ -7,7 +7,7 @@
 // reproducer minimises the shape: 1 State, 1 StatelessWidget pass-through,
 // 1 ListView. Expected FE before fix: 1.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   return MaterialApp(

@@ -5,7 +5,7 @@
 //
 // ignore_for_file: avoid_print
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 const Map<String, int> _scores = {'a': 1, 'b': 2, 'c': 3};
 

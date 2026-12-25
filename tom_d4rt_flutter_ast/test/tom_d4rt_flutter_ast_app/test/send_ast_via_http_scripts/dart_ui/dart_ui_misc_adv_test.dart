@@ -3,7 +3,7 @@
 // Covers: GestureSettings, PointerData, PointerDataPacket, SemanticsUpdate,
 // RootIsolateToken, IsolateNameServer, PluginUtilities
 import 'dart:ui' as ui;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('=== dart:ui Miscellaneous Advanced APIs Deep Demo ===');

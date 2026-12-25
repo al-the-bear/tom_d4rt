@@ -19,7 +19,7 @@
 // Scene 4 — DecorationPosition: background vs foreground painting
 // Scene 5 — Multiple Decorated Slivers: composing rich scroll views
 // Scene 6 — Practical Patterns: headers, sections, visual dividers
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('DecoratedSliver Deep Demo executing');

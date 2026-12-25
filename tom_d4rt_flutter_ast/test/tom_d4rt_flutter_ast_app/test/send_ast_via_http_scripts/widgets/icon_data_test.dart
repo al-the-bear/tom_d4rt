@@ -9,7 +9,7 @@
 // to drive the interactive surfaces through ValueListenableBuilder so the
 // overall widget tree can remain a StatelessWidget. The demo is intended to
 // run under the tom_d4rt_flutter_ast harness.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ---------------------------------------------------------------------------
 // Top-level ValueNotifiers. The demo is stateless, so interactive surfaces

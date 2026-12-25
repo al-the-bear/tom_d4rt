@@ -1,7 +1,7 @@
 // ignore_for_file: avoid_print
 // Deep demo: ShaderMask - Apply shader-based masks to widgets
 import 'dart:math' as math;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/scheduler.dart';
 
 

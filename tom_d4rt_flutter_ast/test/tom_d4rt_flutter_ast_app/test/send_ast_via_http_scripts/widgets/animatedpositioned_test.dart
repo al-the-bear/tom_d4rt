@@ -3,7 +3,7 @@
 // Single-frame static rendering: every Stack shows the "target" position
 // where the AnimatedPositioned would land after a rebuild. A ghost outline
 // marks the conceptual "from" position to imply motion.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('AnimatedPositioned Deep Demo executing');

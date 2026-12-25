@@ -2,7 +2,7 @@
 // D4rt deep demo: TabIndicatorAnimation — controls how the selection
 // indicator moves between tabs: linear (constant speed) or elastic
 // (spring-like with asymmetric overshoot).
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('TabIndicatorAnimation deep demo executing');

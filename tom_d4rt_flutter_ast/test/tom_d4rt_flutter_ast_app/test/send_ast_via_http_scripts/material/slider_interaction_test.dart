@@ -1,7 +1,7 @@
 // ignore_for_file: avoid_print
 // D4rt deep demo: SliderInteraction — controls the gesture model for
 // Slider (tapAndSlide, tapOnly, slideOnly, slideThumb).
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('SliderInteraction deep demo executing');

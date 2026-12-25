@@ -18,7 +18,7 @@
 // Touch-first audiences, simplified UIs, and child-friendly apps usually want
 // the dial or dialOnly. Keyboard-first audiences, data-entry forms, and
 // accessibility-critical surfaces typically want the input or inputOnly mode.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // =============================================================================
 // CUSTOM PAINTER FOR THE STATIC DIAL MOCK

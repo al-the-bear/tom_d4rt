@@ -4,7 +4,7 @@
 // recent interaction with an asynchronous computation (Future or Stream).
 // Covers ConnectionState, data/error handling, FutureBuilder, StreamBuilder,
 // snapshot pattern matching, and real-world usage patterns.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('AsyncSnapshot Deep Demo executing');

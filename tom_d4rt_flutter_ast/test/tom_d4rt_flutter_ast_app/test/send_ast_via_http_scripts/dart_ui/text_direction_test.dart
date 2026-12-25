@@ -9,7 +9,7 @@
 // This affects text alignment, layout direction, and widget positioning.
 // This demo visually demonstrates both directions and their effects.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('=== TextDirection Deep Demo ===');

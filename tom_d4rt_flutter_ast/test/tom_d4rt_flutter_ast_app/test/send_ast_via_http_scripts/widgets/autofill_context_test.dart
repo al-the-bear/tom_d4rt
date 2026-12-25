@@ -4,7 +4,7 @@
 // Deep Demo: a Notary Public's filing-cabinet — manilla folders, brass tabs,
 // rubber stamps and a hint vocabulary that tells the platform autofill service
 // which document goes in which drawer.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
 dynamic build(BuildContext context) {

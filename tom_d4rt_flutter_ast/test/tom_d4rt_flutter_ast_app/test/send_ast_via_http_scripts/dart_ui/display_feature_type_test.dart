@@ -3,7 +3,7 @@
 // DisplayFeatureType describes the type of physical display feature on a device
 // Used with DisplayFeature to categorize cutouts, folds, and hinges
 import 'dart:ui' as ui;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('=== DisplayFeatureType Deep Demo ===');

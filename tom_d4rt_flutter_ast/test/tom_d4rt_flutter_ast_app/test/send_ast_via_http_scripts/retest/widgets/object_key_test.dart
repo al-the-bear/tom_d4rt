@@ -1,6 +1,6 @@
 // ignore_for_file: avoid_print
 // D4rt deep demo: ObjectKey — a key that uses object identity (identical()) for equality
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   // ── Palette: Slate / Iron ──────────────────────────────────────────

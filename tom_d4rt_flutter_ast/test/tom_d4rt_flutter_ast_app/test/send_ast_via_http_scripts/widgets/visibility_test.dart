@@ -6,7 +6,7 @@
 // in visible vs invisible states using replacement / Offstage / maintain*
 // combinations, with palette swatches, recipe cards, comparison grids and
 // a closing glossary.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ============================================================================
 // PALETTE TOKENS - "Toggle Gallery" — emerald, dusk, citrus, rose

@@ -7,7 +7,7 @@
 // Cupertino-style horizontal progress bar widget that ships with the
 // Flutter framework as `CupertinoLinearActivityIndicator`.
 //
-// Constructor signature (from package:flutter/cupertino.dart):
+// Constructor signature (from package:cupertino_ui/cupertino_ui.dart):
 //
 //   const CupertinoLinearActivityIndicator({
 //     Key? key,
@@ -42,8 +42,8 @@
 // a Wrap palette, and a scoped `StatefulBuilder` interactive section.
 // =====================================================================
 
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ---------------------------------------------------------------------
 // Section: Design tokens

@@ -2,7 +2,7 @@
 // ExtendSelectionVerticallyToAdjacentLineIntent – comprehensive deep demo
 // Teal Abyss / Seafoam palette – intent extending the selection extent
 // vertically to the same column on the adjacent line (Shift+Up/Down).
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   // ─── palette ───────────────────────────────────────────────────────────

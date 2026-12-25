@@ -2,7 +2,7 @@
 // D4rt test script: Deep Demo for ClipOp from dart:ui
 // ClipOp defines operations for combining clip regions on Canvas
 import 'dart:ui' as ui;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('=== ClipOp Deep Demo ===');

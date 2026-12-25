@@ -17,7 +17,7 @@
 // harness script that returns a MaterialApp from `build(BuildContext)`.
 // ----------------------------------------------------------------------------
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
 // Closed 2026-04-29 — Fa1 EditableText sub-pocket. Previously

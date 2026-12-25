@@ -15,7 +15,7 @@
 // `RawKeyDownEvent`, `RawKeyUpEvent`, `RawKeyboard`, and the matching
 // `RawKeyEventData*` subclasses we reference here.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
 // ─────────────────────────────────────────────────────────────────────────

@@ -3,7 +3,7 @@
 // Renders DiagnosticsProperty<Matrix4> alongside the Transform widgets that
 // embody each Matrix4. Each section pairs the property with the matrix data,
 // the rendered transformation, and an anatomy diagram of the 4x4 matrix.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'dart:math' as math;
 
 // ============================================================

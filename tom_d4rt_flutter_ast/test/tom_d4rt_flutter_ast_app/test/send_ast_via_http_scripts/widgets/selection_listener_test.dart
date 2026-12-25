@@ -6,7 +6,7 @@
 // for status and range.
 // Deep Demo: Concept, notifier lifecycle, status tracking, live demo,
 // multi-listener, practical patterns, constructor reference, summary.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('SelectionListener Deep Demo executing');

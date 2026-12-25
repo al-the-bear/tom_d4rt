@@ -1,6 +1,6 @@
 // ignore_for_file: avoid_print, deprecated_member_use, sort_child_properties_last
 // D4rt test script: deep visual demo of RefreshIndicator.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // onRefresh callback that just returns a completed Future.
 // In d4rt-driven tests pull-to-refresh is never actually invoked, so an

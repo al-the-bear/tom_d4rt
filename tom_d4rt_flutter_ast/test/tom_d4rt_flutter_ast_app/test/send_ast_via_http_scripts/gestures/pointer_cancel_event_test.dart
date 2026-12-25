@@ -4,7 +4,7 @@
 // to PointerDown/Move/Up. Constructed across all PointerDeviceKind values,
 // rendered as field-anatomy cards, lifecycle flowchart, device-kind catalog,
 // use-case panels, Listener integration, and a footguns gallery.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/gestures.dart';
 
 dynamic build(BuildContext context) {

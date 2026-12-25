@@ -37,7 +37,7 @@ import 'package:tom_d4rt_flutter/tom_d4rt_flutter.dart';
 final runner = FlutterD4rt();
 
 const source = '''
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 Widget build(BuildContext context) {
   return const Center(child: Text('Hello from D4rt'));

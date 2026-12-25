@@ -2,7 +2,7 @@
 // D4rt test script: Tests InlineSpan from painting
 // Deep Demo: Visual demonstration of InlineSpan, TextSpan, WidgetSpan and the
 // rich-text composition primitives that drive Text.rich(...) and RichText.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'dart:ui' as ui;
 
 dynamic build(BuildContext context) {

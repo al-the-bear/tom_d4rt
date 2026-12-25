@@ -5,7 +5,7 @@
 // low-level engine underneath.
 // Deep Demo: Live selection, custom context menus, multi-paragraph selection,
 // gesture mechanics, and SelectableRegion vs SelectionArea comparison.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('SelectableRegion Deep Demo executing');

@@ -141,7 +141,7 @@ top-level symbol back in by simple name, leaving the rest excluded.
 ```yaml
 modules:
   - name: material
-    barrelImport: package:flutter/material.dart
+    barrelImport: package:material_ui/material_ui.dart
     outputPath: lib/src/bridges/material_bridges.b.dart
     deprecatedAllowlist:
       - RaisedButton

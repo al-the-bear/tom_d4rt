@@ -21,7 +21,7 @@
 // top-level ValueNotifiers plus ValueListenableBuilder so the overall tree
 // remains composed of StatelessWidgets only. It runs under the
 // tom_d4rt_flutter_ast harness.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ---------------------------------------------------------------------------
 // Top-level ValueNotifiers. Stateless widgets use ValueListenableBuilder to

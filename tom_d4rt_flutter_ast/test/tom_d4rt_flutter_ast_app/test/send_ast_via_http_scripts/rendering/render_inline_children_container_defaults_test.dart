@@ -3,7 +3,7 @@
 // Demonstrates inline children (WidgetSpan) rendered within text flow
 // using TextParentData positioning and PlaceholderAlignment options.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('[InlineChildrenContainerDefaults] build() called');

@@ -10,8 +10,8 @@
 // vellum at the head, foot, and shoulder of each highlighted passage; the
 // toolbar buttons (Select All / Copy / Cut / Paste) become the illuminator's
 // burnishing tools laid out on a felted desk.
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('TextSelectionHandleControls Deep Demo executing');

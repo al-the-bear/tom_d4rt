@@ -6,7 +6,7 @@
 // ignore_for_file: avoid_print
 
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   final EagerGestureRecognizer Function() ctor = EagerGestureRecognizer.new;

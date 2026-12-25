@@ -38,7 +38,7 @@
 // cards and a between-section print() trace so the runtime log doubles as a
 // table-of-contents for the rendered demo.
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ---------------------------------------------------------------------------
 // COLOUR & TYPOGRAPHY CONSTANTS

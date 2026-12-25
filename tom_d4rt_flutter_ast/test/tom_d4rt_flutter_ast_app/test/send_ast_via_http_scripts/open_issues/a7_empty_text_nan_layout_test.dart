@@ -22,7 +22,7 @@
 //
 // ignore_for_file: avoid_print
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   // U19 — fragment a non-Latin string into one TextSpan per character.

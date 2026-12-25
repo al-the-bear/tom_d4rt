@@ -18,7 +18,7 @@
 // This demo visually demonstrates SceneBuilder concepts and layer stacking.
 
 import 'dart:ui' as ui;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ═══════════════════════════════════════════════════════════════════════════════
 // HELPER WIDGETS

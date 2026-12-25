@@ -5,7 +5,7 @@
 // in a serial-tap series carries a globalPosition / localPosition, a
 // PointerDeviceKind, and an incrementing count (1, 2, 3, ...) until the
 // inter-tap interval expires.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('SerialTapUpDetails Deep Demo executing');

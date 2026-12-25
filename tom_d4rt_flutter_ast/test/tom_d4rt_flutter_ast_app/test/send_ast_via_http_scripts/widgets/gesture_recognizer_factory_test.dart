@@ -5,7 +5,7 @@
 // underlying Flutter's gesture detection. Shows how recognizers
 // are created, configured, and used by GestureDetector and
 // RawGestureDetector.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('GestureRecognizerFactory Deep Demo executing');

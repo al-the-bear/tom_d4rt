@@ -3,7 +3,7 @@
 // Demonstrates EditableTextState, the State object that manages editable text
 // fields. Covers text controllers, selection handling, input formatting,
 // keyboard actions, text input connections, and input method interaction.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('EditableTextState Deep Demo executing');

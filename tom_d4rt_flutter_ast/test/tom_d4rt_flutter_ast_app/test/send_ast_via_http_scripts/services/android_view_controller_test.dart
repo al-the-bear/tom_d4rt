@@ -2,7 +2,7 @@
 // D4rt deep demo: AndroidViewController & Platform Views
 // Demonstrates how Flutter embeds native Android views — lifecycle, rendering
 // modes, touch forwarding, sizing, and the full PlatformView architecture.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   // ─── Terracotta / Clay palette ───

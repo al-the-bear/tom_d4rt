@@ -2,7 +2,7 @@
 // ExtendSelectionVerticallyToAdjacentPageIntent – comprehensive deep demo
 // Indigo Night / Periwinkle palette – intent extending selection extent
 // vertically by a full page (Shift+PageUp / Shift+PageDown).
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   // ─── palette ───────────────────────────────────────────────────────────

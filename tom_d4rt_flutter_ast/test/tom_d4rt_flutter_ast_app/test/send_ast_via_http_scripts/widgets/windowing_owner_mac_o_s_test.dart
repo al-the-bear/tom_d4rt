@@ -1,5 +1,5 @@
 // ignore_for_file: avoid_print, deprecated_member_use, sort_child_properties_last
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ============================================================================
 // SDK REFERENCE NOTES (verified live during authorship)
@@ -40,7 +40,7 @@ import 'package:flutter/material.dart';
 //   * `WindowingOwner` (abstract, @internal) with four create* factories.
 //
 // CONSEQUENCE FOR THIS DEMO
-//   `package:flutter/widgets.dart` and `package:flutter/material.dart` do NOT
+//   `package:flutter/widgets.dart` and `package:material_ui/material_ui.dart` do NOT
 //   re-export `WindowingOwnerMacOS` or any of its sibling controllers, so a
 //   pure demo cannot construct one. Even on macOS, the constructor would
 //   short-circuit on `isWindowingEnabled` unless the experimental feature

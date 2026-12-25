@@ -9,7 +9,7 @@
 // creative compositions (mandalas, spirographs, gradient skies, isometric
 // panels).
 import 'dart:math' as math;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // =============================================================================
 // PALETTE CONSTANTS - one signature palette per atelier studio

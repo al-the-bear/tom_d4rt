@@ -2,7 +2,7 @@
 // D4rt test script: Deep Demo for FilterQuality from dart:ui
 // FilterQuality controls the quality level of image sampling/filtering
 import 'dart:ui' as ui;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('=== FilterQuality Deep Demo ===');

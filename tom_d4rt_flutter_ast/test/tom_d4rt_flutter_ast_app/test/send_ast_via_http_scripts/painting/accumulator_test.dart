@@ -3,7 +3,7 @@
 // Accumulator is a small mutable integer counter used internally by text
 // painters when stepping through nested InlineSpan trees. This demo lays out
 // its API, semantics, use cases, footguns, and reference behaviour.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('Accumulator Deep Demo executing');

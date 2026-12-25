@@ -1,6 +1,6 @@
 // ignore_for_file: avoid_print
 // D4rt test script: Deep demo for WidgetsLocalizations from widgets.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 const List<_LocaleCard> _locales = <_LocaleCard>[
   _LocaleCard(

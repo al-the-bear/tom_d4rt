@@ -3,7 +3,7 @@
 // Deep Demo: Visual demonstration of DiagnosticsProperty<T> constructors,
 // parameters, behaviour, levels and the family of typed sub-properties.
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('DiagnosticsProperty<T> Deep Demo executing');

@@ -1,6 +1,6 @@
 // ignore_for_file: avoid_print
 // Deep demo: DialogWindowController — abstract base for platform dialog management
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ─────────────────────────────────────────────────────────────
 // Color palette: Steel Indigo / Pearl Mist

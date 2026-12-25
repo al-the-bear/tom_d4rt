@@ -3,7 +3,7 @@
 // A richly designed gallery exploring Form, FormField, FormState, TextFormField,
 // DropdownButtonFormField, InputDecoration, InputBorder variants, AutovalidateMode,
 // validator showcases, prefilled snapshots showing valid/invalid/disabled states.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // -----------------------------------------------------------------------------
 // HELPER BUILDERS - top-level functions only (no Stateless/Stateful subclasses).

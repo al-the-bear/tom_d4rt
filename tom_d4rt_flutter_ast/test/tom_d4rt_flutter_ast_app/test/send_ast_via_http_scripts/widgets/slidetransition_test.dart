@@ -3,7 +3,7 @@
 // A hand-authored visual tour through SlideTransition: Offset semantics,
 // frame-by-frame slide paths, curved interpolation snapshots, TextDirection
 // effects, transformHitTests, nested compositions, and real-world recipes.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ============================================================================
 // HELPER: COLORED CHIP CARD

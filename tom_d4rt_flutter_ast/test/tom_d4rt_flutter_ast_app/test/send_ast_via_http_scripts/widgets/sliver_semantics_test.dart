@@ -4,7 +4,7 @@
 // for accessibility — using Semantics widgets, MergeSemantics, and
 // ExcludeSemantics within sliver contexts. It shows the accessibility tree
 // structure and how screen readers interact with sliver scroll views.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('SliverSemantics Deep Demo executing');

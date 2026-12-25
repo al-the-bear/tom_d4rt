@@ -54,7 +54,7 @@
 //   8. Usage guide — recipes, anti-patterns, real-world examples.
 // =====================================================================
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ---------------------------------------------------------------------
 // AlwaysStoppedAnimation constants. These cover the canonical states

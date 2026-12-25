@@ -5,7 +5,7 @@
 // excluding is true, Tab / Shift-Tab skip the entire subtree.
 // Useful for hiding disabled forms, modal backgrounds, and
 // off-screen content from keyboard focus.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('ExcludeFocus Deep Demo executing');

@@ -20,6 +20,13 @@ that twin's copy (only the interpreter import differs) and must not be edited
 here; the tool's `--check`, the repository's pre-commit hook and both twins'
 `test/run_guard_tests.sh` refuse a copy that differs.
 
+### Changed — the README shows the standalone import form
+
+Scripts import `package:material_ui/material_ui.dart` /
+`package:cupertino_ui/cupertino_ui.dart`; the README says that the deprecated
+in-SDK URIs load the standalone libraries with a warning through
+`D4rt.onWarning`.
+
 ## 2.1.3
 
 ### Changed — the Material and Cupertino bridges come from material_ui / cupertino_ui

@@ -2,7 +2,7 @@
 // D4rt deep demo: ChildSemanticsConfigurationsResult
 // Explores how semantics configurations are partitioned into merge-up
 // vs sibling-merge-up lists during the assembleSemanticsNode process.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   // ─── Sage / Herb palette ───

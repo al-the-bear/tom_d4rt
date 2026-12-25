@@ -2,7 +2,7 @@
 // D4rt test script: Deep Demo - Color and Colors from dart:ui / material
 // Comprehensive visual exploration of ARGB color construction, mutators,
 // blending, lerp gradients, MaterialColor swatches, and the Colors palette.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('ColorsTest deep demo executing');

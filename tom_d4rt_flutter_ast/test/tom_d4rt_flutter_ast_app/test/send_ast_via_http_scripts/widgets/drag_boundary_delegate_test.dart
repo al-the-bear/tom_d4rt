@@ -2,7 +2,7 @@
 // Deep demo: DragBoundaryDelegate — an abstract delegate that defines spatial
 // boundaries for drag operations, controlling where draggable widgets can be
 // moved and how they behave at boundary edges.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ────────────────────────────────────────────────────────────
 // Theme: Copper Bronze (#BF360C) on Warm Sand (#FBE9E7)

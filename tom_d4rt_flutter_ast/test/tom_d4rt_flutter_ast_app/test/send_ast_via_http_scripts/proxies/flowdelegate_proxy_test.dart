@@ -53,7 +53,7 @@
 // `getConstraintsForChild` would produce different values for a new
 // instance of the same delegate type. Most of the demos here keep layout
 // constant and return `false`.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // =============================================================================
 // MODULE-LEVEL ANIMATION DRIVERS

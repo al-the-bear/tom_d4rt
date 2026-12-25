@@ -3,7 +3,7 @@
 // between Flutter's undo clients and the platform's native undo system.
 // It manages client registration, routes platform undo/redo events,
 // and synchronizes the undo/redo availability state with the OS.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   // ─── Sapphire / Navy palette ───

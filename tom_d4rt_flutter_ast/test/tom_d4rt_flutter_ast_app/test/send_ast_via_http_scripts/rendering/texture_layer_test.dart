@@ -3,7 +3,7 @@
 // Demonstrates the TextureLayer compositing layer — the low-level node
 // in the compositing tree that tells the engine to composite a platform
 // texture into a specific rectangle of the scene.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ─── palette: Charcoal / Warm Gray ────────────────────────────────
 const Color _tlCharcoal = Color(0xFF263238);

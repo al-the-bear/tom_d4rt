@@ -4,7 +4,7 @@
 // BoxConstraints values, enabling smooth animation of layout bounds.
 // Covers min/max width/height, tight vs loose, constraint propagation,
 // common patterns, and related tweens.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('BoxConstraintsTween Deep Demo executing');

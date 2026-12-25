@@ -4,7 +4,7 @@
 // GestureDetector, InkWell, Dismissible, Draggable, and related widgets
 // to GestureRecognizers via the rendering layer.
 import 'dart:math';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ---------------------------------------------------------------------------
 // Palette definitions

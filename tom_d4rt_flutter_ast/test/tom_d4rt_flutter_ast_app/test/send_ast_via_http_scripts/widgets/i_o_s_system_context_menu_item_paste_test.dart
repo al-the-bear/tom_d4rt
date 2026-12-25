@@ -2,7 +2,7 @@
 // IOSSystemContextMenuItemPaste – comprehensive deep demo
 // Copper / Sand palette – iOS system "Paste" context menu action:
 // reads from the clipboard and inserts content into the text field.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   // ─── palette ───────────────────────────────────────────────────────────

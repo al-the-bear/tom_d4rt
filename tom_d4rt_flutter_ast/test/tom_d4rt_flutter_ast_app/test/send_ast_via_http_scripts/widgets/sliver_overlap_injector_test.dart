@@ -5,7 +5,7 @@
 // SliverOverlapAbsorberHandle and injects that much empty space at the top
 // of an inner scroll view so that content is not hidden behind a pinned
 // header. Typically placed as the first sliver in the body of NestedScrollView.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('SliverOverlapInjector Deep Demo executing');

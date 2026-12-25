@@ -4,7 +4,7 @@
 // between a minimum and maximum extent as the user scrolls. Simpler than
 // SliverPersistentHeader because it does not require a delegate class — you
 // just provide a child widget and the framework handles the sizing.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('SliverResizingHeader Deep Demo executing');

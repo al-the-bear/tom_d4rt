@@ -40,7 +40,7 @@
 //   - Platform-aware accents come from `Theme.of(context).platform`.
 //   - Palette: indigo primary, sunset orange action, mint accent, soft tints.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ---------------------------------------------------------------------------
 // Palette

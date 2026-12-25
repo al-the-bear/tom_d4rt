@@ -19,7 +19,7 @@
 // constraints of the d4rt sandbox).
 // =============================================================================
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('[atlas_parchment] LocaleSnapshotNotification field manual booting');

@@ -9,33 +9,33 @@ Every name the bridges register for `foundation` (68), with its tier and the cor
 - **Not used by any script:** 14
 
 | # | Name | Kind | Tier | Status | Scripts |
-|---|------|------|------|--------|---------|
+| --- | --- | --- | --- | --- | --- |
 | 1 | AggregatedTimedBlock | class | Secondary | ✅ | foundation/aggregated_timed_block_test.dart, foundation/aggregated_timings_test.dart |
 | 2 | AggregatedTimings | class | Secondary | ✅ | foundation/aggregated_timings_test.dart |
-| 3 | BindingBase | class | Important | ⬜ |  |
+| 3 | BindingBase | class | Important | ⬜ | |
 | 4 | BitField | class | Secondary | ✅ | foundation/bit_field_test.dart, foundation/foundation_misc_adv_test.dart |
 | 5 | CachingIterable | class | Hardly Relevant | ✅ | foundation/caching_iterable_test.dart |
-| 6 | Category | class | Hardly Relevant | ⬜ |  |
+| 6 | Category | class | Hardly Relevant | ⬜ | |
 | 7 | DiagnosticLevel | enum | Hardly Relevant | ✅ | foundation/diagnostic_level_test.dart, foundation/diagnostics_block_test.dart, foundation/diagnostics_property_test.dart, +12 |
 | 8 | DiagnosticPropertiesBuilder | class | Important | ✅ | foundation/class_test.dart, foundation/diagnosticable_test.dart, foundation/diagnosticable_tree_mixin_test.dart, +7 |
 | 9 | Diagnosticable | class | Hardly Relevant | ✅ | foundation/diagnosticable_test.dart, foundation/object_flag_property_test.dart |
-| 10 | DiagnosticableNode | class | Hardly Relevant | ⬜ |  |
+| 10 | DiagnosticableNode | class | Hardly Relevant | ⬜ | |
 | 11 | DiagnosticableTree | class | Hardly Relevant | ✅ | foundation/diagnosticable_tree_node_test.dart, foundation/text_tree_configuration_test.dart |
 | 12 | DiagnosticableTreeMixin | class | Hardly Relevant | ✅ | foundation/class_test.dart, foundation/diagnosticable_tree_mixin_test.dart, widgets/shortcut_map_property_test.dart |
-| 13 | DiagnosticableTreeNode | class | Hardly Relevant | ⬜ |  |
-| 14 | DiagnosticsBlock | class | Hardly Relevant | ⬜ |  |
+| 13 | DiagnosticableTreeNode | class | Hardly Relevant | ⬜ | |
+| 14 | DiagnosticsBlock | class | Hardly Relevant | ⬜ | |
 | 15 | DiagnosticsNode | class | Important | ✅ | foundation/class_test.dart, foundation/diagnostic_level_test.dart, foundation/diagnosticable_tree_mixin_test.dart, +11 |
 | 16 | DiagnosticsProperty | class | Hardly Relevant | ✅ | foundation/diagnostics_property_test.dart, foundation/foundation_misc_adv_test.dart, foundation/string_property_test.dart, +4 |
 | 17 | DiagnosticsSerializationDelegate | class | Hardly Relevant | ✅ | foundation/diagnostics_serialization_delegate_test.dart, foundation/flags_summary_test.dart, foundation/int_property_test.dart, +1 |
-| 18 | DiagnosticsStackTrace | class | Hardly Relevant | ⬜ |  |
+| 18 | DiagnosticsStackTrace | class | Hardly Relevant | ⬜ | |
 | 19 | DiagnosticsTreeStyle | enum | Hardly Relevant | ✅ | foundation/diagnostics_block_test.dart, foundation/diagnostics_tree_style_test.dart, foundation/iterable_property_test.dart, +1 |
 | 20 | DocumentationIcon | class | Hardly Relevant | ✅ | foundation/documentation_icon_test.dart |
 | 21 | DoubleProperty | class | Hardly Relevant | ✅ | foundation/diagnosticable_test.dart, foundation/diagnostics_property_test.dart, foundation/documentation_icon_test.dart, +3 |
 | 22 | EnumProperty | class | Hardly Relevant | ✅ | foundation/diagnostics_property_test.dart, foundation/enum_property_test.dart, foundation/foundation_misc_adv_test.dart |
 | 23 | ErrorDescription | class | Important | ✅ | foundation/error_test.dart, gestures/flutter_error_details_for_pointer_event_dispatcher_test.dart |
-| 24 | ErrorHint | class | Important | ⬜ |  |
+| 24 | ErrorHint | class | Important | ⬜ | |
 | 25 | ErrorSpacer | class | Hardly Relevant | ✅ | foundation/error_spacer_test.dart |
-| 26 | ErrorSummary | class | Important | ⬜ |  |
+| 26 | ErrorSummary | class | Important | ⬜ | |
 | 27 | Factory | class | Hardly Relevant | ✅ | foundation/foundation_misc_adv_test.dart, rendering/render_app_kit_view_test.dart, retest/widgets/android_view_surface_test.dart, +1 |
 | 28 | FlagProperty | class | Hardly Relevant | ✅ | foundation/diagnosticable_test.dart, foundation/diagnosticable_tree_mixin_test.dart, foundation/diagnosticable_tree_node_test.dart, +6 |
 | 29 | FlagsSummary | class | Hardly Relevant | ✅ | foundation/flags_summary_test.dart |
@@ -48,12 +48,12 @@ Every name the bridges register for `foundation` (68), with its tier and the cor
 | 36 | IntProperty | class | Hardly Relevant | ✅ | foundation/class_test.dart, foundation/diagnostic_level_test.dart, foundation/diagnosticable_test.dart, +6 |
 | 37 | IterableProperty | class | Hardly Relevant | ✅ | foundation/diagnostics_property_test.dart, foundation/iterable_property_test.dart |
 | 38 | Key | class | Essential | ✅ | foundation/key_test.dart, widgets/animated_cross_fade_test.dart, widgets/animated_widgets_adv_test.dart, +7 |
-| 39 | LicenseEntry | class | Important | ⬜ |  |
+| 39 | LicenseEntry | class | Important | ⬜ | |
 | 40 | LicenseEntryWithLineBreaks | class | Important | ✅ | foundation/license_test.dart |
 | 41 | LicenseParagraph | class | Important | ✅ | foundation/license_test.dart |
-| 42 | LicenseRegistry | class | Important | ⬜ |  |
-| 43 | LocalKey | class | Essential | ⬜ |  |
-| 44 | MemoryAllocations | alias of FlutterMemoryAllocations | Hardly Relevant | ⬜ |  |
+| 42 | LicenseRegistry | class | Important | ⬜ | |
+| 43 | LocalKey | class | Essential | ⬜ | |
+| 44 | MemoryAllocations | alias of FlutterMemoryAllocations | Hardly Relevant | ⬜ | |
 | 45 | MessageProperty | class | Hardly Relevant | ✅ | foundation/diagnostic_level_test.dart, foundation/message_property_test.dart |
 | 46 | ObjectCreated | class | Hardly Relevant | ✅ | foundation/object_created_test.dart, foundation/object_event_test.dart, retest/foundation/object_created_test.dart, +1 |
 | 47 | ObjectDisposed | class | Hardly Relevant | ✅ | foundation/object_event_test.dart, retest/foundation/object_event_test.dart |
@@ -68,10 +68,10 @@ Every name the bridges register for `foundation` (68), with its tier and the cor
 | 56 | StackFilter | class | Secondary | ✅ | foundation/stack_filter_test.dart |
 | 57 | StackFrame | class | Secondary | ✅ | foundation/partial_stack_frame_test.dart, foundation/stack_filter_test.dart, foundation/stack_frame_test.dart |
 | 58 | StringProperty | class | Hardly Relevant | ✅ | foundation/class_test.dart, foundation/diagnostic_level_test.dart, foundation/diagnosticable_test.dart, +8 |
-| 59 | Summary | class | Hardly Relevant | ⬜ |  |
+| 59 | Summary | class | Hardly Relevant | ⬜ | |
 | 60 | SynchronousFuture | class | Secondary | ✅ | foundation/synchronousfuture_test.dart |
 | 61 | TargetPlatform | enum | Hardly Relevant | ✅ | dart_ui/system_color_palette_test.dart, foundation/enum_property_test.dart, foundation/foundation_misc_adv_test.dart, +49 |
-| 62 | TextTreeConfiguration | class | Hardly Relevant | ⬜ |  |
+| 62 | TextTreeConfiguration | class | Hardly Relevant | ⬜ | |
 | 63 | TextTreeRenderer | class | Hardly Relevant | ✅ | foundation/text_tree_renderer_test.dart |
 | 64 | TimedBlock | class | Secondary | ✅ | foundation/aggregated_timings_test.dart, foundation/timed_block_test.dart |
 | 65 | Unicode | class | Secondary | ✅ | foundation/unicode_test.dart |

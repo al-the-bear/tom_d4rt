@@ -2,7 +2,7 @@
 // D4rt test script: MenuTheme, MenuBarTheme, PopupMenuTheme,
 // DropdownMenuTheme, SearchBarTheme, SearchViewTheme, RadioMenuButton
 // (material, addtests2).
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('=== menu themes ===');

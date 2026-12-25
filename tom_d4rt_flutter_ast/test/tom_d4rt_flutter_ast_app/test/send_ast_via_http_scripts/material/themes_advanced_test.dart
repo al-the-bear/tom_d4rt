@@ -32,7 +32,7 @@
 // Palette: a deep navy/indigo backdrop punctuated by violet, teal, amber and
 // rose accents. Each section keeps a consistent header strip and footer
 // signature so the document reads like a single, layered specimen.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ============================================================================
 // STATIC DATA RECORDS (no Stateful state — pure const composition)

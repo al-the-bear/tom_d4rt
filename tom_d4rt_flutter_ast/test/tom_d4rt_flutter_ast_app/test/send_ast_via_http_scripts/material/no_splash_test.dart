@@ -2,7 +2,7 @@
 // NoSplash Demo - Ink factory that produces no splash effect
 // D4rt compatible: no const, no assert(), no late, no ///
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   return MaterialApp(

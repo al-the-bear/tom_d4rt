@@ -2,7 +2,7 @@
 // D4rt deep demo: SystemContextMenuController — the controller class that
 // manages the lifecycle of the platform system context menu, allowing
 // Flutter to request show/hide and track the menu's visibility state.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   // ─── Garnet / Rose palette ───

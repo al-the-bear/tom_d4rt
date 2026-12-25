@@ -1,7 +1,7 @@
 // ignore_for_file: avoid_print, deprecated_member_use, sort_child_properties_last
 // D4rt test script: Tests Tooltip and Badge widgets from material
 // Deep Demo: Visual demonstration of tooltips and badges working together
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('Tooltip and Badge Deep Demo executing');

@@ -25,7 +25,7 @@
 //   3. Rendering many `Semantics(...)` widgets that demonstrate practically
 //      every common property a screen reader will read aloud.
 //
-// We import only `package:flutter/material.dart`.  Material re-exports the
+// We import only `package:material_ui/material_ui.dart`.  Material re-exports the
 // public surface of `package:flutter/semantics.dart`, so an explicit import of
 // `package:flutter/semantics.dart` is rejected by the analyzer with
 // `unnecessary_import`.  Everything we need - `SemanticsBinding`,
@@ -43,7 +43,7 @@
 
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/semantics.dart';
 
 // ---------------------------------------------------------------------------

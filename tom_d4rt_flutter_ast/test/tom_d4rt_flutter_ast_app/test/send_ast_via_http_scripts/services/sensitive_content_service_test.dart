@@ -2,7 +2,7 @@
 // D4rt deep demo: SensitiveContentService — the service that marks
 // content as sensitive (passwords, financial data, personal information)
 // so the system can protect it from screenshots, screen recordings, etc.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   // ─── Slate / Graphite palette ───

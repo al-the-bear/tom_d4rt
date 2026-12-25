@@ -10,7 +10,7 @@
 //
 // Theme : Royal Indigo (#1A237E) / Lavender Cloud (#E8EAF6)
 // Prefix: pg
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ─────────────────────── palette ───────────────────────────────────
 const Color _pgPrimary = Color(0xFF1A237E);

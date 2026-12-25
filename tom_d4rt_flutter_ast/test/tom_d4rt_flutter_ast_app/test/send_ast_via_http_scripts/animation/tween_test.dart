@@ -23,7 +23,7 @@
 // The root widget is stateless and renders a single scrolling Column so the
 // AST runner can capture the entire diagram in one frame.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'dart:math' as math;
 
 dynamic build(BuildContext context) => const TweenDemoApp();

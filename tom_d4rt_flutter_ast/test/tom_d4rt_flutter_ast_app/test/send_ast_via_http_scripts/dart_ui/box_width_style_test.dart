@@ -37,7 +37,7 @@
 // nested Containers behind a Text widget. That mirrors what the framework
 // does internally when it paints selection highlights via the enums.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ---------------------------------------------------------------------------
 // Root widget

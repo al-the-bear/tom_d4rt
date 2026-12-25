@@ -4,7 +4,7 @@
 // widget places its diagonal ribbon overlay. Covers all four locations
 // (topStart, topEnd, bottomStart, bottomEnd), live gallery, real-world
 // use cases, text directionality impact, and Banner anatomy.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('BannerLocation Deep Demo executing');

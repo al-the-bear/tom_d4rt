@@ -13,7 +13,7 @@
 //
 // This demo renders nine numbered visual sections that each use a distinct
 // layout to illustrate the differences between the three categories.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('ScriptCategory deep visual demo: build() starting');

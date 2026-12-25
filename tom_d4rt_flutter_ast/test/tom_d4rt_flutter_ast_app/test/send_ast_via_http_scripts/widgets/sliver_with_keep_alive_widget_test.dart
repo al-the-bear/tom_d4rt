@@ -3,7 +3,7 @@
 // Demonstrates how slivers can keep their children alive when they scroll
 // off-screen, preventing state loss. Covers the keep-alive mechanism,
 // AutomaticKeepAliveClientMixin, performance considerations, and use cases.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('SliverWithKeepAliveWidget Deep Demo executing');

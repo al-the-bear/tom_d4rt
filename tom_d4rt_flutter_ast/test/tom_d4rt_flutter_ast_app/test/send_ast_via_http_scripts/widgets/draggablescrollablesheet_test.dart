@@ -47,7 +47,7 @@
 // like a documentation poster.
 // =====================================================================
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ---------------------------------------------------------------------
 // Color palette — declared once so every section reads consistently.

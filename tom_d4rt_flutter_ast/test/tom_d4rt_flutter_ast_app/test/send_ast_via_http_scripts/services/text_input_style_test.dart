@@ -4,7 +4,7 @@
 // TextInputStyle is the style a text input connection reports to the
 // platform's input method. The script builds two styles, reads every field,
 // compares them with `==`, and shows the diagnostics they describe.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
 Widget styleCard(String title, TextInputStyle style) {

@@ -13,7 +13,7 @@ This document catalogs all problematic test cases discovered during the essentia
   - [3. Catalog of Problematic Cases](#3-catalog-of-problematic-cases)
     - [3.1 Abstract Classes (No Constructor Bridge)](#31-abstract-classes-no-constructor-bridge)
     - [3.2 Render Objects](#32-render-objects)
-    - [3.3 dart:ui Drawing Primitives](#33-dartui-drawing-primitives)
+    - [3.3 `dart:ui` Drawing Primitives](#33-dartui-drawing-primitives)
     - [3.4 Platform Services (Static-Only)](#34-platform-services-static-only)
     - [3.5 Semantics Internals](#35-semantics-internals)
     - [3.6 Abstract Delegates (User-Implementable)](#36-abstract-delegates-user-implementable)
@@ -55,6 +55,7 @@ The D4rt Flutter test framework uses an HTTP-driven Flutter test app that:
 4. `print()` output is captured and returned with the HTTP response
 
 **Current limitation:** Scripts can only return Widgets for the `/build` endpoint or arbitrary values for `/execute`. The test app does not currently provide:
+
 - Canvas/PaintingContext for direct render-layer testing
 - TickerProvider for animation controllers
 - Pre-built abstract class instances
@@ -67,7 +68,7 @@ The D4rt Flutter test framework uses an HTTP-driven Flutter test app that:
 ## 2. Problem Categories
 
 | Category | Count | Root Cause |
-|----------|-------|-----------|
+| --- | --- | --- |
 | Abstract classes (no constructor) | 12 | Bridge has empty `constructors: {}` |
 | Render objects | ~70 | Need render tree context, not widget tree |
 | dart:ui drawing | 5 | Need Canvas/PictureRecorder context |
@@ -90,7 +91,7 @@ The D4rt Flutter test framework uses an HTTP-driven Flutter test app that:
 These classes are bridged but have `constructors: {}` because they are abstract in Flutter SDK.
 
 | Class | Library | Bridge File | Concrete Subclass Available |
-|-------|---------|-------------|---------------------------|
+| --- | --- | --- | --- |
 | `AnimatedWidget` | widgets | widgets_bridges.b.dart | Yes: `AnimatedBuilder`, `FadeTransition`, `SlideTransition`, etc. |
 | `Route` | widgets | widgets_bridges.b.dart | Yes: `MaterialPageRoute`, `CupertinoPageRoute` |
 | `ModalRoute` | widgets | widgets_bridges.b.dart | Yes: `MaterialPageRoute`, `DialogRoute` |
@@ -113,7 +114,7 @@ These classes operate at the render layer, below the widget tree. The current te
 **From essential testplan (marked not-testable):**
 
 | Class | Bridge Status | Notes |
-|-------|-------------|-------|
+| --- | --- | --- |
 | `RenderBox` | Getter-only (abstract) | Base class for box render objects |
 | `RenderObject` | Getter-only (abstract) | Base class for all render objects |
 | `RenderFlex` | **Has constructor** | Implements Row/Column layout |
@@ -129,7 +130,7 @@ These classes operate at the render layer, below the widget tree. The current te
 **From important testplan (unimplemented):**
 
 | Class | Bridge Status | Notes |
-|-------|-------------|-------|
+| --- | --- | --- |
 | `RenderProxyBox` | **Has constructor** | Base for single-child render objects |
 | `RenderOpacity` | Has constructor | opacity property |
 | `RenderParagraph` | **Has constructor** (with `textScaler` overload) | Text rendering |
@@ -159,10 +160,10 @@ These classes operate at the render layer, below the widget tree. The current te
 
 **Why:** Render objects are not Widgets — they can't be returned from `build()`. They need a render tree context (parent render object, constraints) to be tested meaningfully. Many have constructors so they CAN be instantiated, but they crash without proper parent attachment and layout.
 
-### 3.3 dart:ui Drawing Primitives
+### 3.3 `dart:ui` Drawing Primitives
 
 | Class | Bridge Status | Notes |
-|-------|-------------|-------|
+| --- | --- | --- |
 | `Canvas` | **Has constructor** (takes `PictureRecorder` + optional `Rect`) | Bridged and constructable |
 | `PictureRecorder` | **Has constructor** | Default constructor |
 | `Picture` | No constructor (factory-produced) | Obtained from `PictureRecorder.endRecording()` |
@@ -178,7 +179,7 @@ These classes have `constructors: {}` because they are static-utility classes (n
 **From essential testplan (marked not-testable):**
 
 | Class | Bridge Status | Reason Marked Not-Testable |
-|-------|-------------|---------------------------|
+| --- | --- | --- |
 | `Clipboard` | Static methods bridged (`setData`, `getData`) | "Requires platform channel" |
 | `ClipboardData` | Has constructor | Data container for clipboard |
 | `SystemChrome` | Static methods bridged | "Requires platform channel" |
@@ -192,7 +193,7 @@ These classes have `constructors: {}` because they are static-utility classes (n
 **From important testplan:**
 
 | Class | Bridge Status | Notes |
-|-------|-------------|-------|
+| --- | --- | --- |
 | `BasicMessageChannel` | Has constructor | Platform messaging |
 | `EventChannel` | Has constructor | Platform event streams |
 | `OptionalMethodChannel` | Has constructor | Optional methods |
@@ -210,7 +211,7 @@ These classes have `constructors: {}` because they are static-utility classes (n
 ### 3.5 Semantics Internals
 
 | Class | Bridge Status | Source |
-|-------|-------------|--------|
+| --- | --- | --- |
 | `SemanticsNode` | **Has constructor** | Essential (not-testable) |
 | `SemanticsData` | **Has constructor** | Important |
 | `SemanticsOwner` | **Has constructor** (needs callback) | Important |
@@ -227,7 +228,7 @@ These classes have `constructors: {}` because they are static-utility classes (n
 These are abstract classes designed to be subclassed by app developers. The bridge generator correctly does not generate constructors (they're abstract), and D4rt has no subclassing mechanism.
 
 | Class | Abstract Methods | Used By |
-|-------|-----------------|---------|
+| --- | --- | --- |
 | `CustomPainter` | `paint(Canvas, Size)`, `shouldRepaint()` | `CustomPaint.painter` |
 | `CustomClipper` | `getClip(Size)`, `shouldReclip()` | `ClipRect`, `ClipRRect`, `ClipPath` |
 | `FlowDelegate` | `paintChildren()`, `shouldRelayout()`, `getSize()` | `Flow` |
@@ -242,7 +243,7 @@ These are abstract classes designed to be subclassed by app developers. The brid
 All are bridged as top-level functions in `material_widgets_bridges.b.dart`.
 
 | Function | Required Params | Returns |
-|----------|----------------|---------|
+| --- | --- | --- |
 | `showDialog` | `context`, `builder: (ctx) => Widget` | `Future<T?>` |
 | `showModalBottomSheet` | `context`, `builder: (ctx) => Widget` | `Future<T?>` |
 | `showBottomSheet` | `context`, `builder: (ctx) => Widget` | `PersistentBottomSheetController` |
@@ -252,6 +253,7 @@ All are bridged as top-level functions in `material_widgets_bridges.b.dart`.
 | `showSearch` | `context`, `delegate: SearchDelegate` | `Future<T?>` |
 
 **Why:** These functions are callable from D4rt scripts (the `BuildContext` is available from `build()`). However:
+
 1. They return Futures — the build function is synchronous
 2. They trigger persistent overlays (dialogs, sheets) that remain visible
 3. `showSearch` requires a `SearchDelegate` instance (abstract — same as §3.6)
@@ -262,7 +264,7 @@ All are bridged as top-level functions in `material_widgets_bridges.b.dart`.
 These State objects are created internally by Flutter's framework, not by user code.
 
 | Class | Bridge Status | How to Obtain |
-|-------|-------------|--------------|
+| --- | --- | --- |
 | `NavigatorState` | Has constructor (but framework creates it) | `Navigator.of(context)` — bridged |
 | `FormState` | Has constructor (but framework creates it) | `Form.of(context)` or GlobalKey |
 | `FormFieldState` | Has constructor (but framework creates it) | `FormField.of(context)` or GlobalKey |
@@ -274,7 +276,7 @@ These State objects are created internally by Flutter's framework, not by user c
 ### 3.9 Controllers Requiring TickerProvider
 
 | Class | Bridge Status | Missing Dependency |
-|-------|-------------|-------------------|
+| --- | --- | --- |
 | `TabController` | **Has constructor** — requires `length` + `vsync` | `TickerProvider` (typically `SingleTickerProviderStateMixin`) |
 | `AnimationController` | Has constructor — requires `vsync` | Same |
 
@@ -283,7 +285,7 @@ These State objects are created internally by Flutter's framework, not by user c
 ### 3.10 Image Providers Requiring I/O
 
 | Class | Bridge Status | I/O Requirement |
-|-------|-------------|----------------|
+| --- | --- | --- |
 | `AssetImage` | **Has constructor** | Needs Flutter asset bundle (works in test app!) |
 | `NetworkImage` | **Has constructor** | Needs network access (works in test app!) |
 | `FileImage` | **Has constructor** | Needs file system access |
@@ -296,7 +298,7 @@ These State objects are created internally by Flutter's framework, not by user c
 ### 3.11 Soft Gaps (Marked Created But Incomplete)
 
 | Class | Testplan Entry | Actual Script Coverage | Issue |
-|-------|---------------|----------------------|-------|
+| --- | --- | --- | --- |
 | `StatefulBuilder` | `widgets/builder_test.dart` — marked `created` | Script only tests `Builder`, NOT `StatefulBuilder` | Missing test code |
 | `AnimatedWidget` | `widgets/animatedbuilder_test.dart` — marked `created` | Script tests `AnimatedBuilder` (concrete subclass) | Abstract — only indirectly tested |
 
@@ -305,11 +307,13 @@ These State objects are created internally by Flutter's framework, not by user c
 **Investigation result: NOT a bridge issue.**
 
 The `CreateRectTween?` typedef pattern in `hero_test.dart` was investigated:
+
 - Flutter SDK typedef: `typedef CreateRectTween = Tween<Rect?> Function(Rect? begin, Rect? end)`
 - Bridge code correctly emits: `(Rect? p0, Rect? p1)` matching the SDK
 - The fix from `(Rect begin, Rect end)` to `(Rect? begin, Rect? end)` was a **script authoring error**, not a bridge issue
 
 Other callback patterns verified correct:
+
 - `WidgetBuilder`: `Widget Function(BuildContext)` ✓
 - `TransitionBuilder`: `Widget Function(BuildContext, Widget?)` ✓
 - `StatefulWidgetBuilder`: `Widget Function(BuildContext, void Function(void Function()))` ✓ (StateSetter correctly expanded)
@@ -323,6 +327,7 @@ Other callback patterns verified correct:
 **Target:** Render objects, Canvas, PictureRecorder, PaintingContext, Picture, Vertices
 
 **Approach:** Add a new `/render` endpoint to the test app that:
+
 1. Accepts a D4rt script with a `dynamic render(Canvas canvas, Size size)` function
 2. Creates a `PictureRecorder` + `Canvas` and passes them to the script
 3. Script draws on the canvas, then the endpoint calls `endRecording()` to get a `Picture`
@@ -330,6 +335,7 @@ Other callback patterns verified correct:
 5. Optionally: convert `Picture` to `Image` for screenshot comparison
 
 **Test script pattern:**
+
 ```dart
 import 'dart:ui';
 dynamic render(Canvas canvas, Size size) {
@@ -341,6 +347,7 @@ dynamic render(Canvas canvas, Size size) {
 ```
 
 **Alternatively, for render objects:** Add a `/layout` endpoint that:
+
 1. Creates a `PipelineOwner` and a root `RenderView`
 2. Accepts a D4rt script with `dynamic layout(PipelineOwner owner)` or similar
 3. Script creates render objects, attaches them to the tree, and triggers layout
@@ -349,7 +356,7 @@ dynamic render(Canvas canvas, Size size) {
 **Classes enabled (~30+):**
 
 | Class | Test Pattern |
-|-------|-------------|
+| --- | --- |
 | `Canvas` | Direct — construct PictureRecorder + Canvas, call draw methods |
 | `PictureRecorder` | Direct — construct, record, endRecording |
 | `Picture` | Indirect — result of endRecording |
@@ -371,7 +378,7 @@ dynamic render(Canvas canvas, Size size) {
 **Approach:** Test the abstract class by instantiating a concrete subclass and verifying that inherited methods/getters work correctly.
 
 | Abstract Class | Test Via | Verifiable Members |
-|---------------|----------|-------------------|
+| --- | --- | --- |
 | `AnimatedWidget` | `AnimatedBuilder`, `FadeTransition` | `.listenable` getter |
 | `Route` | `MaterialPageRoute` | `.settings` getter |
 | `ModalRoute` | `MaterialPageRoute` (with Navigator) | `.canPop`, `.isCurrent` |
@@ -385,8 +392,9 @@ dynamic render(Canvas canvas, Size size) {
 | `RenderSliver` | `RenderSliverList` etc. | `.geometry` getter |
 
 **Script pattern:**
+
 ```dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 dynamic build(BuildContext context) {
   // Test via concrete subclass
   final gradient = LinearGradient(colors: [Colors.red, Colors.blue]);
@@ -406,7 +414,7 @@ dynamic build(BuildContext context) {
 **Approach:** Build a widget tree that creates the state, then access it via `.of(context)` or `GlobalKey`.
 
 | Class | Access Pattern | Setup Widget |
-|-------|---------------|-------------|
+| --- | --- | --- |
 | `NavigatorState` | `Navigator.of(context)` | Already in tree (test app has MaterialApp -> Navigator) |
 | `FormState` | Use `GlobalKey<FormState>` | Build `Form(key: formKey, child: ...)` |
 | `FormFieldState` | Use `GlobalKey<FormFieldState>` | Build `TextFormField(key: fieldKey)` |
@@ -414,8 +422,9 @@ dynamic build(BuildContext context) {
 | `ScaffoldMessengerState` | `ScaffoldMessenger.of(context)` | Already in tree |
 
 **Script pattern:**
+
 ```dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 dynamic build(BuildContext context) {
   // NavigatorState is already available — test app wraps in MaterialApp
   final navigator = Navigator.of(context);
@@ -431,6 +440,7 @@ dynamic build(BuildContext context) {
 ```
 
 **Note:** For `FormState`, the script must return a `Form` widget wrapping `TextFormField` and access will happen in a nested `Builder`:
+
 ```dart
 dynamic build(BuildContext context) {
   final formKey = GlobalKey();
@@ -471,7 +481,7 @@ dynamic build(BuildContext context) {
 The bridge generator could emit a `D4rtCustomPainter` class that delegates `paint()` and `shouldRepaint()` to D4rt callbacks. This is a bridge generator enhancement (see Strategy I).
 
 | Class | Option | Notes |
-|-------|--------|-------|
+| --- | --- | --- |
 | `CustomPainter` | D1 or D2 | D2 is more powerful but complex |
 | `CustomClipper` | D1 or D2 | Clips to paths/rects |
 | `FlowDelegate` | D1 | Complex — `paintChildren` receives `FlowPaintingContext` |
@@ -485,7 +495,7 @@ The bridge generator could emit a `D4rtCustomPainter` class that delegates `pain
 **Approach:** These are data classes that configure widgets. Test by constructing them and wrapping them in their associated widget.
 
 | Class Group | Test Pattern |
-|-------------|-------------|
+| --- | --- |
 | `ThemeData`, `TextTheme`, `ColorScheme`, `AppBarTheme`, `CardTheme`, etc. | Construct `ThemeData(...)`, wrap in `Theme(data: ..., child: ...)` |
 | `CupertinoThemeData`, `CupertinoIconThemeData`, etc. | Construct data, wrap in `CupertinoTheme(data: ..., child: ...)` |
 | `ButtonThemeData`, `IconButtonTheme`, `TextButtonTheme`, etc. | Construct, wrap in `theme: ThemeData(extensions: [...])` |
@@ -501,8 +511,9 @@ The bridge generator could emit a `D4rtCustomPainter` class that delegates `pain
 **This is the largest single group** (~90 theme data classes + ~20 styling classes). These are straightforward scripts — construct the data object, print its properties, use it in a widget.
 
 **Script pattern:**
+
 ```dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 dynamic build(BuildContext context) {
   final colorScheme = ColorScheme.fromSeed(seedColor: Colors.teal);
   print('ColorScheme primary: ${colorScheme.primary}');
@@ -529,7 +540,7 @@ dynamic build(BuildContext context) {
 Script calls the show function and returns a widget. The dialog appears as an overlay. The test verifies the function didn't throw. No dismissal needed.
 
 ```dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 dynamic build(BuildContext context) {
   // Schedule the dialog to show after the build completes
   // (can't show during build itself)
@@ -546,6 +557,7 @@ dynamic build(BuildContext context) {
 
 **Option F2: Test app `/build-and-show` endpoint**
 A new endpoint that:
+
 1. Executes the build function
 2. Waits for a frame
 3. Checks if an overlay was shown
@@ -556,7 +568,7 @@ A new endpoint that:
 For `showDatePicker`, `showTimePicker` which return Futures, the `/execute` endpoint could be used if we provide a BuildContext from the test app.
 
 | Function | Recommended Approach |
-|----------|---------------------|
+| --- | --- |
 | `showDialog` | F1 (fire-and-forget) |
 | `showModalBottomSheet` | F1 |
 | `showBottomSheet` | F1 (via `Scaffold.of(context)`) |
@@ -577,7 +589,7 @@ For `showDatePicker`, `showTimePicker` which return Futures, the `/execute` endp
 `DefaultTabController` is fully bridged and wraps `TabController` internally. Scripts can use it without needing a TickerProvider.
 
 ```dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 dynamic build(BuildContext context) {
   return DefaultTabController(
     length: 3,
@@ -593,18 +605,20 @@ dynamic build(BuildContext context) {
 
 **G2: Test app provides TickerProvider**
 The test app could register a native `TickerProvider` instance in the D4rt scope:
+
 ```dart
 // In test app (StatefulWidget with SingleTickerProviderStateMixin):
 d4rt.registerGlobal('tickerProvider', this); // 'this' implements TickerProvider
 ```
 
 Then scripts:
+
 ```dart
 final controller = TabController(length: 3, vsync: tickerProvider);
 ```
 
 | Class | Recommended |
-|-------|------------|
+| --- | --- |
 | `TabController` | G1 (use `DefaultTabController`) |
 | `AnimationController` | G2 (provide TickerProvider) or skip (animation tested via AlwaysStoppedAnimation) |
 | `PageController` | Direct — no vsync needed, has its own constructor |
@@ -616,7 +630,7 @@ final controller = TabController(length: 3, vsync: tickerProvider);
 These just need scripts written — no test app changes required:
 
 | Category | Classes | Script Pattern |
-|----------|---------|---------------|
+| --- | --- | --- |
 | **Cupertino widgets** | `CupertinoPicker`, `CupertinoDatePicker`, `CupertinoTimerPicker`, `CupertinoMagnifier`, `CupertinoMenuAnchor`, `CupertinoMenuItem`, `CupertinoRefreshSliver`, etc. | Standard widget return from `build()` |
 | **Material widgets** | `Stepper`, `PaginatedDataTable`, `DataTable`, `ExpansionTile`, `Badge`, `MenuBar`, `Ink`, `CalendarDatePicker`, etc. | Standard widget return |
 | **Animation** | `AlwaysStoppedAnimation`, `CompoundAnimation`, `TweenSequence`, `TweenSequenceItem`, `ProxyAnimation`, `ReverseAnimation`, `TrainHoppingAnimation`, `AnimationStyle` | Construct, access properties, use in widget |
@@ -639,7 +653,7 @@ These just need scripts written — no test app changes required:
 **Approach:** The bridge generator could be enhanced to emit proxy/adapter subclasses for select abstract classes, allowing D4rt scripts to provide callback implementations.
 
 | Class | Generated Proxy Would Need | Priority |
-|-------|---------------------------|----------|
+| --- | --- | --- |
 | `CustomPainter` | `paint(Canvas, Size)`, `shouldRepaint(CustomPainter)` → D4rt callbacks | High — CustomPaint is important |
 | `CustomClipper<T>` | `getClip(Size)`, `shouldReclip(CustomClipper)` → D4rt callbacks | Medium |
 | `FlowDelegate` | `paintChildren(FlowPaintingContext)`, `shouldRelayout()`, `shouldRepaint()` | Low |
@@ -648,6 +662,7 @@ These just need scripts written — no test app changes required:
 | `SearchDelegate` | `buildSuggestions()`, `buildResults()`, `buildLeading()`, `buildActions()` | Low |
 
 **Implementation approach:**
+
 ```dart
 // Generated by bridge generator:
 class D4rtCustomPainter extends CustomPainter {
@@ -668,6 +683,7 @@ class D4rtCustomPainter extends CustomPainter {
 ```
 
 This enables scripts like:
+
 ```dart
 final painter = D4rtCustomPainter(
   onPaint: (canvas, size) {
@@ -687,7 +703,7 @@ return CustomPaint(painter: painter, size: Size(200, 200));
 **Approach:** Use the existing `/execute` endpoint which calls a `main()` function and returns the result as JSON. No widget rendering needed.
 
 | Class Group | Test Pattern |
-|-------------|-------------|
+| --- | --- |
 | Physics (`SpringSimulation`, `FrictionSimulation`, etc.) | Create, call `.x(t)`, `.dx(t)`, `.isDone(t)`, return results |
 | Error handling (`FlutterError`, `FlutterErrorDetails`) | Create, access `.message`, `.toString()` |
 | Text measurement (`TextPainter`, `ParagraphStyle`, `StrutStyle`) | Create, check properties. NOTE: `TextPainter.layout()` needs paragraph which needs `ParagraphBuilder` |
@@ -696,6 +712,7 @@ return CustomPaint(painter: painter, size: Size(200, 200));
 | Matrix4, RSTransform | Mathematical operations |
 
 **Script pattern (using main instead of build):**
+
 ```dart
 import 'dart:ui';
 dynamic main() {
@@ -715,7 +732,7 @@ dynamic main() {
 These are **not technically impossible** to expose — singletons like `SchedulerBinding.instance` could be registered in the D4rt scope, and internal classes could be accessed through their parent objects. The point is that Flutter app developers (and therefore D4rt script authors) never use these directly. They are implementation details of the Flutter framework.
 
 | Class | Why No User Need | Could Be Exposed Via |
-|-------|-----------------|---------------------|
+| --- | --- | --- |
 | `BindingBase` | Abstract base — users interact with concrete bindings | N/A (abstract) |
 | `SchedulerBinding` | Frame scheduling — handled by framework | `SchedulerBinding.instance` (singleton) |
 | `ServicesBinding` | Platform service initialization | `ServicesBinding.instance` (singleton) |
@@ -742,7 +759,7 @@ These are **not technically impossible** to expose — singletons like `Schedule
 **Strategy H (standard scripts)** and **Strategy E (theme/data wrapping)** cover the largest number of classes with zero infrastructure work:
 
 | Work Item | Est. Classes | Strategy |
-|-----------|-------------|----------|
+| --- | --- | --- |
 | Theme data classes batch | ~90 | E |
 | Cupertino widgets batch | ~30 | H |
 | Painting/decoration data | ~20 | H, E |
@@ -758,7 +775,7 @@ These are **not technically impossible** to expose — singletons like `Schedule
 ### Phase 2: Minor Test App Extensions
 
 | Work Item | Est. Classes | Strategy |
-|-----------|-------------|----------|
+| --- | --- | --- |
 | State object access (.of pattern) | ~5 | C |
 | Global functions (show*) batch | ~6 | F |
 | DefaultTabController pattern | ~2 | G |
@@ -770,7 +787,7 @@ These are **not technically impossible** to expose — singletons like `Schedule
 ### Phase 3: Test App Canvas/Render Endpoint
 
 | Work Item | Est. Classes | Strategy |
-|-----------|-------------|----------|
+| --- | --- | --- |
 | Add `/render` endpoint to test app | infrastructure | A |
 | Render object scripts | ~25 | A |
 | Canvas/drawing scripts | ~5 | A |
@@ -779,7 +796,7 @@ These are **not technically impossible** to expose — singletons like `Schedule
 ### Phase 4: Bridge Generator Enhancement (Lowest Priority)
 
 | Work Item | Est. Classes | Strategy |
-|-----------|-------------|----------|
+| --- | --- | --- |
 | Proxy class generation for abstract delegates | ~6 | I |
 | CustomPainter proxy | 1 | I |
 | CustomClipper proxy | 1 | I |
@@ -793,7 +810,7 @@ These are **not technically impossible** to expose — singletons like `Schedule
 ### Total Coverage Estimate
 
 | Phase | Classes | Cumulative |
-|-------|---------|-----------|
+| --- | --- | --- |
 | Already implemented | 101 | 101/527 (19%) |
 | Phase 1 | ~190 | 291/527 (55%) |
 | Phase 2 | ~32 | 323/527 (61%) |

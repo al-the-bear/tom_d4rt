@@ -1,7 +1,7 @@
 // Deep visual demo for Flutter AppBar / SliverAppBar / BottomAppBar pattern catalog.
 // ignore_for_file: unused_field, unused_local_variable, unused_element, prefer_const_constructors, prefer_const_literals_to_create_immutables, sort_child_properties_last, deprecated_member_use, prefer_interpolation_to_compose_strings
 
-import "package:flutter/material.dart";
+import "package:material_ui/material_ui.dart";
 
 const Color _kInk = Color(0xFF0E1430);
 const Color _kInkSoft = Color(0xFF2A3358);

@@ -3,7 +3,7 @@
 // Demonstrates the OutlinedBorder that paints star or polygon shapes,
 // covering points, innerRadiusRatio, pointRounding, valleyRounding,
 // rotation, squash, and the StarBorder.polygon() factory.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('StarBorder Deep Demo executing');

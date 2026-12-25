@@ -2,7 +2,7 @@
 // D4rt visual demo: AnnounceSemanticsEvent — "Megaphone Brass" palette
 // Hand-authored deep accessibility tour for screen-reader announcements.
 import 'package:flutter/semantics.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   // ---------------------------------------------------------------------------

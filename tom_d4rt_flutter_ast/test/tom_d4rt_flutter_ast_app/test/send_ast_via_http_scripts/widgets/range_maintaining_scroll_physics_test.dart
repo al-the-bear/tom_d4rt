@@ -5,7 +5,7 @@
 // dimensions change (items added/removed). Covers adjustment
 // logic, boundary enforcement, overscroll handling, physics
 // chaining, and practical dynamic-content patterns.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('RangeMaintainingScrollPhysics Deep Demo executing');

@@ -5,7 +5,7 @@
 // scroll activity lifecycle, ScrollPosition activity management,
 // the hold-cancel-idle cycle, integration with physics, and
 // real-world implications for custom scroll views.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('HoldScrollActivity Deep Demo executing');

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ---------------------------------------------------------------------------
 // RootRenderObjectElement — Render Tree Genesis
@@ -26,7 +26,7 @@ import 'package:flutter/material.dart';
 // Harness rules:
 //   * top-level `dynamic build(BuildContext context)` returns a MaterialApp.
 //   * no `main()`, no `runApp()`, no RestorationMixin.
-//   * only `package:flutter/material.dart` + `package:flutter/rendering.dart`.
+//   * only `package:material_ui/material_ui.dart` + `package:flutter/rendering.dart`.
 //   * no `// ignore_for_file:` comments. `debugPrint` not `print`.
 // ---------------------------------------------------------------------------
 

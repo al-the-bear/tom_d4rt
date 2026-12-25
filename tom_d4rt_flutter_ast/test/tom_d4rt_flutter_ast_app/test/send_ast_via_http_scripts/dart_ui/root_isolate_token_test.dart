@@ -19,7 +19,7 @@
 // than performing it, because the d4rt sandbox doesn't let us spawn real ones.
 
 import 'dart:ui' as ui;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   // ---------------------------------------------------------------------------

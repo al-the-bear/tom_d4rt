@@ -3,7 +3,7 @@
 // IndexedSemantics assigns an index to a semantics node so screen readers
 // can announce "item X of Y" when navigating scrollable collections.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/semantics.dart';
 
 // -- Helper: gradient header banner

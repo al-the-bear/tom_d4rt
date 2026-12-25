@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
 // -----------------------------------------------------------------------------
@@ -24,7 +24,7 @@ import 'package:flutter/services.dart';
 // use-case strips.
 //
 // Constraints followed:
-//   - Only package:flutter/material.dart and package:flutter/services.dart.
+//   - Only package:material_ui/material_ui.dart and package:flutter/services.dart.
 //   - No main(), no runApp(); a top-level `build(BuildContext)` returns
 //     MaterialApp(home: ...).
 //   - No avoid_print ignores: uses debugPrint.

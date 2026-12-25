@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Top-level mutable state (STATELESS constraint: all mutable state lives here)

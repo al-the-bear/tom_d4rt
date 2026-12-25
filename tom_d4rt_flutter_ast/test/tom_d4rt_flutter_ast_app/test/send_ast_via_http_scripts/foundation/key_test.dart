@@ -11,7 +11,7 @@
 // "reorder a list" failure mode, and the right tool for each job.
 
 import 'dart:async';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ============================================================================
 // Tiny helper widgets — used everywhere below to keep the build tree readable.

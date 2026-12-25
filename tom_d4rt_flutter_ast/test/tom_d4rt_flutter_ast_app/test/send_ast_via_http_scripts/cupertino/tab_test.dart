@@ -1,8 +1,8 @@
 // D4rt test script: Tests CupertinoTabBar / CupertinoTabScaffold / CupertinoTabView /
-// CupertinoTabController / BottomNavigationBarItem from package:flutter/cupertino.dart.
+// CupertinoTabController / BottomNavigationBarItem from package:cupertino_ui/cupertino_ui.dart.
 // Deep Demo: iOS Tab Patterns - the Cupertino Tabbed Navigation Atlas.
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
+import 'package:material_ui/material_ui.dart';
 
 // =============================================================================
 // Helper builders (top-level, kept lightweight to satisfy d4rt AST executor).

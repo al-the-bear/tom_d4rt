@@ -1,6 +1,6 @@
 // ignore_for_file: avoid_print, deprecated_member_use, sort_child_properties_last
 import 'package:flutter/foundation.dart' show defaultTargetPlatform;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // =====================================================================
 // RegularWindowController demo (abstract / cross-platform variant)
@@ -46,7 +46,7 @@ import 'package:flutter/material.dart';
 //   * sub-classes that override the abstract members,
 //   * delegate callbacks,
 //   * size/constraint plumbing using the real `Size` and
-//     `BoxConstraints` types from `package:flutter/material.dart`.
+//     `BoxConstraints` types from `package:material_ui/material_ui.dart`.
 //
 // On mobile platforms we still compile and exercise the live code (in a
 // post-frame callback gated by a desktop check) - the class is never

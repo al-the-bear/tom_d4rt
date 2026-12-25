@@ -2,7 +2,7 @@
 // ExtendSelectionToNextWordBoundaryOrCaretLocationIntent – comprehensive deep demo
 // Crimson Lake / Rose Quartz palette – composite intent extending selection
 // to the next word boundary OR the caret location, whichever is closer.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   // ─── palette ───────────────────────────────────────────────────────────

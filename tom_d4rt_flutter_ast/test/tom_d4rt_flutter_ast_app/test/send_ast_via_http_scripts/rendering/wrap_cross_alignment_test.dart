@@ -1,6 +1,6 @@
 // ignore_for_file: avoid_print
 // D4rt deep-demo: WrapCrossAlignment — Plum / Berry theme, prefix wc
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ── Helpers ──────────────────────────────────────────────────────
 Widget wcSectionHeader(String title, IconData icon) {

@@ -3,7 +3,7 @@
 // Comprehensive demonstration of the diagnostics property that renders an object
 // as a "name: present"/"name: missing" pill rather than the object's toString output.
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('=' * 70);

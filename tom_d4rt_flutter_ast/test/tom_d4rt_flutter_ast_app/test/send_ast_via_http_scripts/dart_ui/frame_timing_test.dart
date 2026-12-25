@@ -2,7 +2,7 @@
 // D4rt test script: Deep Demo for FrameTiming from dart:ui
 // FrameTiming stores microsecond timestamps for each rendering phase of a frame
 // Obtained via SchedulerBinding.instance.addTimingsCallback
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('=== FrameTiming Deep Demo ===');

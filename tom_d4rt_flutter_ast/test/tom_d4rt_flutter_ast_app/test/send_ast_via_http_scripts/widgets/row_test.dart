@@ -15,7 +15,7 @@
 // Single static `dynamic build(BuildContext)` entry. No runApp, no state,
 // no controllers, no async. Everything below is drawn by composing widgets
 // that are normally available to a Flutter UI builder.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ---------------------------------------------------------------------------
 // Palette

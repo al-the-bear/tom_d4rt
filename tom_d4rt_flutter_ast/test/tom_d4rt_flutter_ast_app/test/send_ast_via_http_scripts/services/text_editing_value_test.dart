@@ -6,7 +6,7 @@
 // the formatters, the input type, the action button, and the keyboard
 // appearance. All produced statelessly via copyWith and simple rendering.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
 // =============================================================================

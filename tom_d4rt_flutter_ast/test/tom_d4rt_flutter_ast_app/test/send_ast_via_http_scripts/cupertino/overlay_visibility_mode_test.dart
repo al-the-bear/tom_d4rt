@@ -2,7 +2,7 @@
 // D4rt test script: Live Demo for OverlayVisibilityMode (cupertino)
 // Wires the enum into real CupertinoTextFields with live controllers so the
 // rendered output reflects the actual prefix/suffix visibility rules.
-import 'package:flutter/cupertino.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 
 dynamic build(BuildContext context) {
   // ============================================================================

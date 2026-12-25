@@ -22,7 +22,7 @@
 // pile of top-level helper functions. There are no StatefulWidgets, no
 // AnimationControllers, and no subclasses of Flutter abstracts.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ---------------------------------------------------------------------------
 // PALETTE — graph-paper / blueprint

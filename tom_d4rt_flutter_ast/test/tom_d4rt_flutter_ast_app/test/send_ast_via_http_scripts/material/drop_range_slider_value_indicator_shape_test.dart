@@ -4,7 +4,7 @@
 // SUBJECT
 // -------
 // `DropSliderValueIndicatorShape` and its sibling shapes from
-// `package:flutter/material.dart`:
+// `package:material_ui/material_ui.dart`:
 //
 //   * DropSliderValueIndicatorShape           (Slider, drop / teardrop pin)
 //   * PaddleSliderValueIndicatorShape         (Slider, Material paddle)
@@ -32,7 +32,7 @@
 // permanently rendered so the visual difference between paddle / rectangle /
 // drop is immediately legible without dragging.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ---------------------------------------------------------------------------
 // TOP-LEVEL ENTRY

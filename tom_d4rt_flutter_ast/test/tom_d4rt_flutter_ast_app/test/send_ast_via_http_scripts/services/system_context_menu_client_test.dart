@@ -2,7 +2,7 @@
 // D4rt deep demo: SystemContextMenuClient — the mixin that allows Flutter
 // widgets to receive callbacks when the system-level context menu (right-click
 // or long-press menu) is shown or hidden by the platform.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   // ─── Forest / Sage palette ───

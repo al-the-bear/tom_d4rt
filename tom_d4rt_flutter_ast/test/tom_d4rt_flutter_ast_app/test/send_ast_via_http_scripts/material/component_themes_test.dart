@@ -5,7 +5,7 @@
 // BottomAppBarTheme, BottomSheetThemeData, SnackBarThemeData, ProgressIndicatorThemeData,
 // ListTileThemeData, ExpansionTileThemeData, NavigationBarThemeData, NavigationRailThemeData,
 // NavigationDrawerThemeData, SearchBarThemeData, SegmentedButtonThemeData, DialogTheme.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ---------------------------------------------------------------------------
 // Shared palette helpers — keep section-to-section colors varied but coherent.

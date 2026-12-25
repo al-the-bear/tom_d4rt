@@ -1,7 +1,7 @@
 // ignore_for_file: avoid_print
 // D4rt test script: Tests RadioClient mixin from widgets library
 // Deep Demo: Visual demonstration of the radio group client contract
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('RadioClient Deep Demo executing');

@@ -2,7 +2,7 @@
 // D4rt test script: Deep visual demonstration of the Flutter AnimatedSize
 // widget. Renders a static snapshot illustrating duration, curve, alignment,
 // reverseDuration, clipBehavior, anatomy, real-world use-cases, and footguns.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('AnimatedSize Deep Demo executing');

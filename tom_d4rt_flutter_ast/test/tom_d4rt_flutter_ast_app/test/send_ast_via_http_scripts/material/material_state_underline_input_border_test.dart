@@ -3,7 +3,7 @@
 // Tests state-responsive underline input borders for TextField widgets
 // Demonstrates focus, error, disabled, hovered states affecting underline appearance
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   return MaterialApp(

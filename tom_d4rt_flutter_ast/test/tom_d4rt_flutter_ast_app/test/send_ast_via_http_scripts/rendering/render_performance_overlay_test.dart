@@ -3,7 +3,7 @@
 // Tests performance overlay rendering with various configurations
 // Shows rasterizer and UI thread frame timing bar charts
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('=== RenderPerformanceOverlay Deep Demo ===');

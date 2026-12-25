@@ -30,7 +30,7 @@
 //
 // =====================================================================
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // =====================================================================
 //  PALETTE — neutrals + accents used across the demo.

@@ -2,7 +2,7 @@
 // D4rt deep demo: TextInputConnection — the bidirectional communication
 // channel between a TextInputClient and the platform's text input system,
 // managing keyboard attachment, editing state, and IME configuration.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   // ─── Teal / Cyan palette ───

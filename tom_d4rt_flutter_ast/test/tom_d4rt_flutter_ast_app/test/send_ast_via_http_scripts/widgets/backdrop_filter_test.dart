@@ -1,7 +1,7 @@
 // ignore_for_file: avoid_print
 // Deep demo: BackdropFilter - Apply visual effects to content behind
 import 'dart:ui' as ui;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   return MaterialApp(

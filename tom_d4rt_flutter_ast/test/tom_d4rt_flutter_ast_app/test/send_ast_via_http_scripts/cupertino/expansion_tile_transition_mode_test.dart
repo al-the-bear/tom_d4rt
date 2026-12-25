@@ -2,7 +2,7 @@
 // D4rt test script: Deep Demo for ExpansionTileTransitionMode from cupertino
 // ExpansionTileTransitionMode controls expand/collapse animation behavior
 // Used with CupertinoExpansionTile for iOS-style expandable content
-import 'package:flutter/cupertino.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 
 dynamic build(BuildContext context) {
   print(

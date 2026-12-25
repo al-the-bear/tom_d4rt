@@ -19,7 +19,7 @@
 // how aggressively to interrupt the current speech queue. This demo walks
 // through that pipeline visually.
 import 'package:flutter/semantics.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   // ------------------------------------------------------------------

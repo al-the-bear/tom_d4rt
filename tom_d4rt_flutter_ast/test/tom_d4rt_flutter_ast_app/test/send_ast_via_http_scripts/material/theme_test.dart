@@ -2,7 +2,7 @@
 // D4rt test script: Tests Theme, ThemeData, ColorScheme, TextTheme from material
 // Deep Demo: Visual demonstration of Material 3 theming primitives.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('Theme Deep Demo executing');

@@ -7,7 +7,7 @@
 // it is meant to flow through the d4rt -> AST -> HTTP transport pipeline as a
 // pure widget tree producing many gradients, shadows and labelled diagrams.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/rendering.dart';
 
 dynamic build(BuildContext context) {

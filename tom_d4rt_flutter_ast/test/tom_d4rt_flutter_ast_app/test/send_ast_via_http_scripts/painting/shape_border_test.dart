@@ -45,7 +45,7 @@
 //   - One top-level `dynamic build(BuildContext)` returns the root widget.
 // =============================================================================
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/painting.dart';
 
 // ---------------------------------------------------------------------------

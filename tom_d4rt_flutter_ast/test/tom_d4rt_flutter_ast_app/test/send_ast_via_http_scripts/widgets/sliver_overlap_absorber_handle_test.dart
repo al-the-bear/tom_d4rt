@@ -5,7 +5,7 @@
 // overlap in a header area) and SliverOverlapInjector (which injects
 // compensating padding). The handle is typically obtained via
 // NestedScrollView.sliverOverlapAbsorberHandleFor(context).
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('SliverOverlapAbsorberHandle Deep Demo executing');

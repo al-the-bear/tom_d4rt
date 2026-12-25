@@ -23,7 +23,7 @@
 // three real-world handling panels, five caveat cards, and a takeaway
 // footer. No events are dispatched: the engine owns dispatch.
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   // ============================================================

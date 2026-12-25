@@ -2,7 +2,7 @@
 // Deep demo: DoNothingIntent — an intent that performs no action but allows
 // the key event to propagate to parent widgets. The permissive counterpart
 // to DoNothingAndStopPropagationIntent.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ────────────────────────────────────────────────────────────
 // Theme: Deep Teal (#004D40) on Mint Foam (#E0F2F1)

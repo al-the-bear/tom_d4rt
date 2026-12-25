@@ -10,7 +10,7 @@
 // the chest's morphing jig that slowly reshapes one die into another, and
 // scale/copyWith/getOuterPath are the bench tools used to dress the dies
 // before each pressing.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('=========================================================');

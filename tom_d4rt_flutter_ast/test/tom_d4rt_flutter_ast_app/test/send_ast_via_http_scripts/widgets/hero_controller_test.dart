@@ -5,7 +5,7 @@
 // strategies, hero flight simulation, observer event logs, user
 // gestures, HeroControllerScope wiring, custom subclasses, pitfalls,
 // and a full API cheat sheet.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ============================================================
 // Top-level ValueNotifiers — stateless widgets below subscribe to

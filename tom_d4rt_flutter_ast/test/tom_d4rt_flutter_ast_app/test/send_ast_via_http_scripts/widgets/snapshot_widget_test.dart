@@ -3,7 +3,7 @@
 // Demonstrates SnapshotWidget, which rasterizes its child tree into an image
 // and delegates painting to a SnapshotPainter. This enables efficient visual
 // effects on complex widget trees by caching the rendered output as pixels.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('SnapshotWidget Deep Demo executing');

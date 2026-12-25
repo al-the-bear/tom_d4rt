@@ -15,7 +15,7 @@
 // The visual structure intentionally avoids per-subclass specifics; it lays
 // down the conceptual map that every other pointer-event demo specialises.
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   // ============================================================

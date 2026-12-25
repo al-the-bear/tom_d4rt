@@ -2,7 +2,7 @@
 // D4rt test script: hand-authored deep visual demo for ListView, ListView.builder,
 // ListView.separated, ListView.custom and the surrounding sliver family
 // Visual coverage of constructors, physics, axes, padding, cacheExtent, and slivers.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ---------------------------------------------------------------------------
 // Palette and shared style helpers used across the script. Held as top-level

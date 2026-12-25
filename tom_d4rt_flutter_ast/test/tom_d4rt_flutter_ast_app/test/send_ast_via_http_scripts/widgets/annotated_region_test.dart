@@ -1,6 +1,6 @@
 // ignore_for_file: avoid_print
 // Deep demo: AnnotatedRegion - Widget layer annotation for system UI overlays
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
 dynamic build(BuildContext context) {

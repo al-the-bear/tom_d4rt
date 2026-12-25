@@ -4,8 +4,8 @@
 // drive any real refresh logic; instead it renders frozen mock-ups of the
 // five RefreshIndicatorMode states so the interpreter can be exercised
 // against a rich Cupertino widget tree without async machinery.
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart' show Icons;
+import 'package:cupertino_ui/cupertino_ui.dart';
+import 'package:material_ui/material_ui.dart' show Icons;
 
 // ===========================================================================
 // PALETTE

@@ -2,7 +2,7 @@
 // D4rt test script: Deep Demo for CheckedState from dart:ui
 // CheckedState defines tri-state values for checkbox accessibility semantics
 import 'dart:ui' as ui;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('=== CheckedState Deep Demo ===');

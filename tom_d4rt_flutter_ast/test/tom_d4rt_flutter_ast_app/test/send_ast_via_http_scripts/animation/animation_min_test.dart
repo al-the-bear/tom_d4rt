@@ -13,7 +13,7 @@
 // any timer infrastructure. Every visual is built from Container strips,
 // Rows, Columns, and Text — no painters, no tickers, no futures.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('AnimationMin deep visual demo executing');

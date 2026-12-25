@@ -4,7 +4,7 @@
 // Covers insertItem / removeItem with animated transitions, item builder
 // patterns, separated list variant, reorder strategies, batch operations,
 // and practical patterns for animated linear collections.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('AnimatedListState Deep Demo executing');

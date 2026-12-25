@@ -1,5 +1,5 @@
 // ignore_for_file: avoid_print, deprecated_member_use, sort_child_properties_last
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // =============================================================================
 // AutofillGroupState Deep Demo
@@ -134,7 +134,7 @@ dynamic build(BuildContext context) {
 //     TextInput.finishAutofillContext(shouldSave: true);   // commit
 //     _finishAutofillContext(shouldSave: false);  // cancel
 //
-// This demo file is restricted to package:flutter/material.dart only, which
+// This demo file is restricted to package:material_ui/material_ui.dart only, which
 // does not re-export TextInput. We therefore wrap the call in a small stub
 // that performs the visible side effect (a print) so the rest of the demo
 // reads correctly. AutofillGroup.onDisposeAction does the real commit/cancel

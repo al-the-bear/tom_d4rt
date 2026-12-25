@@ -3,7 +3,7 @@
 // Demonstrates WillPopScope, a widget that intercepts back-button and pop
 // navigation. Covers the callback mechanism, common patterns, nesting,
 // form guards, migration to PopScope, and advanced use cases.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('WillPopScope Deep Demo executing');

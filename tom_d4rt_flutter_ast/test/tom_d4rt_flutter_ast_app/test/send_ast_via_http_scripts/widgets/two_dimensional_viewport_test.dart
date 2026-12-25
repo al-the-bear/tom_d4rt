@@ -3,7 +3,7 @@
 // Demonstrates TwoDimensionalViewport, the RenderObject-backed widget
 // that performs 2D layout of children, managing creation, positioning,
 // painting, and disposal of cells as they scroll into and out of view.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('TwoDimensionalViewport Deep Demo executing');

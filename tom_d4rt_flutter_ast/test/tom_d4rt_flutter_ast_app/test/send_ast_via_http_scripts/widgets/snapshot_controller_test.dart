@@ -5,7 +5,7 @@
 // image for performance. Covers the allowSnapshotting property,
 // listener pattern, performance implications, and the relationship
 // between SnapshotWidget and RepaintBoundary.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('SnapshotController Deep Demo executing');

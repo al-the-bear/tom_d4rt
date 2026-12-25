@@ -25,7 +25,7 @@
 //   8. Common pitfalls list
 //   9. ASCII footer with source citation
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // =====================================================================
 // Sample values used across the whole demo. Hand-picked so each section

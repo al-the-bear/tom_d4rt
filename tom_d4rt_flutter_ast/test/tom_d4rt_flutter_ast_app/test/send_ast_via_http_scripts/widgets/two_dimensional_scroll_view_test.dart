@@ -3,7 +3,7 @@
 // Demonstrates TwoDimensionalScrollView, the abstract base class for
 // scrolling widgets that scroll content in both the horizontal and
 // vertical axis simultaneously (spreadsheets, grids, game maps, etc.).
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('TwoDimensionalScrollView Deep Demo executing');

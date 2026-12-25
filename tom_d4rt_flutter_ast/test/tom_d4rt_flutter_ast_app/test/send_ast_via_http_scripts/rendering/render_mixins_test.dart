@@ -5,7 +5,7 @@
 // RenderInlineChildrenContainerDefaults, RenderSemanticsAnnotations,
 // RenderSemanticsGestureHandler, DebugCreator, RenderTreeRootElement,
 // RootElementMixin and the ParentData family.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'dart:math' as math;
 
 // ============================================================================

@@ -1,7 +1,7 @@
 // ignore_for_file: avoid_print
 // D4rt deep demo: DeltaTextInputClient — receiving granular text editing
 // deltas (insertions, deletions, replacements) instead of full-state updates.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   // ─── Copper / Bronze palette ───

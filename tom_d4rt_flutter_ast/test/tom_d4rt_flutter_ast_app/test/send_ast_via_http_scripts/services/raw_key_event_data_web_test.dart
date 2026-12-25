@@ -10,7 +10,7 @@
 //           register, browser quirks, the deprecation path toward HardwareKeyboard,
 //           sample event cards, a derivation table to LogicalKeyboardKey /
 //           PhysicalKeyboardKey and a KeyboardListener recipe.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
 // ───────────────────────────────────────────────────────────────────────────

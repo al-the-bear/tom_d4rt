@@ -1,7 +1,7 @@
 // D4rt test script: Tests BottomAppBar from material
 // Deep Demo: The BottomAppBar field guide — every parameter, every shape,
 // every shadow tone, rendered as a gallery of phone-screen previews.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ============================================================
 // Helper: a phone-screen frame used by every section preview.

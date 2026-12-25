@@ -1,5 +1,5 @@
 // ignore_for_file: always_declare_return_types, unnecessary_nullable_for_final_variable_declarations
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Deep visual test for ShortcutRegistryEntry.
 ///

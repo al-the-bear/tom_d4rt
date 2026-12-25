@@ -9,9 +9,15 @@ D4rt Flutter-Material bridge — execute D4rt scripts that return live Flutter w
 ## Overview
 
 `tom_d4rt_flutter_ast` connects the D4rt sandboxed Dart interpreter to the full
-Flutter-Material widget library. A D4rt script can import `package:flutter/material.dart`,
+Flutter-Material widget library. A D4rt script can import `package:material_ui/material_ui.dart`,
 construct any widget tree it needs, and return it as a real `Widget` object that Flutter
 renders natively inside the host application.
+
+Material and Cupertino are bridged from `package:material_ui` and
+`package:cupertino_ui`, where Flutter 3.50 moved them. A script that still
+imports the deprecated `package:flutter/material.dart` or
+`package:flutter/cupertino.dart` loads the standalone library in its place,
+with one warning through `D4rtRunner.onWarning`.
 
 The interpreter runs entirely on the **analyzer-free** execution path
 (`tom_d4rt_ast` + `tom_d4rt_exec`), so it can be embedded in a shipping Flutter app
@@ -73,8 +79,8 @@ The bridge layer covers `dart:ui` plus the following Flutter library barrels:
 | `flutter/gestures.dart` | `gestures_bridges.b.dart` |
 | `flutter/rendering.dart` | `rendering_bridges.b.dart` |
 | `flutter/widgets.dart` | `widgets_bridges.b.dart` |
-| `flutter/material.dart` | `material_widgets_bridges.b.dart` |
-| `flutter/cupertino.dart` | `cupertino_bridges.b.dart` |
+| `material_ui/material_ui.dart` | `material_widgets_bridges.b.dart` |
+| `cupertino_ui/cupertino_ui.dart` | `cupertino_bridges.b.dart` |
 
 ## Installation
 
@@ -103,7 +109,7 @@ not have, and import `ValueListenable` and its kin from `package:listen`, where
 Flutter 3.50 moved them. The generator leaves out API Flutter deprecated before
 v3.9 (`omitDeprecatedBefore: 3.9.0` in `buildkit.yaml`). On Flutter 3.47, use
 2.0.x, whose bridges compile on 3.47 and 3.50. They import each Flutter class through Flutter's public libraries
-(`package:flutter/material.dart`, `widgets.dart`, ...), not through the
+(`package:material_ui/material_ui.dart`, `package:flutter/widgets.dart`, ...), not through the
 `package:flutter/src/...` file that declares it, so a later Flutter release
 that only moves a file does not break them (GitHub #5). The one exception is
 `widgets/_html_element_view_io.dart`, which no public library exports. A
@@ -182,7 +188,7 @@ function. Compile the source into an `AstBundle`, then hand it to `FlutterD4rt.b
 ```dart
 // Compile once, reuse the bundle as many times as needed.
 final bundle = await d4rt.interpreter.createBundleFromSource('''
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   return Container(

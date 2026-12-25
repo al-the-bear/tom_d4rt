@@ -2,7 +2,7 @@
 // D4rt deep demo: AssetManifest & Asset Loading Pipeline
 // Demonstrates how Flutter discovers, resolves, and loads bundled assets —
 // manifest parsing, variant resolution, device-pixel-ratio selection, and caching.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   // ─── Indigo / Navy palette ───

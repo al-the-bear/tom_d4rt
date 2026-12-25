@@ -4,7 +4,7 @@
 // comparison with Visibility, Opacity, SizedBox.shrink, state retention,
 // layout effects in Column/Row, SliverOffstage, and practical patterns.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 Widget _buildHeader(String title, String subtitle) {
   print('Building header: $title');

@@ -3,7 +3,7 @@
 // desire to move the text editing caret in a specific direction (left, right,
 // up, down, line start, line end, document start, document end) within an
 // editable text field, supporting selection extension and word boundaries.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ────────────────────────────────────────────────────────────
 // Theme: Royal Purple (#4A148C) on Lilac Mist (#F3E5F5)

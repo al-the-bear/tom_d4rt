@@ -3,7 +3,7 @@
 // Demonstrates ScrollConfiguration — the InheritedWidget that provides
 // a ScrollBehavior to all scrollable descendants. It controls physics,
 // scrollbar appearance, overscroll effects, and drag device support.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('ScrollConfiguration Deep Demo executing');

@@ -4,7 +4,7 @@
 // ignored during layout, particularly in Row with CrossAxisAlignment.baseline.
 // Shows visual differences between baseline-participating and ignored children.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 Widget _buildHeader(String title, String subtitle) {
   print('Building header: $title');

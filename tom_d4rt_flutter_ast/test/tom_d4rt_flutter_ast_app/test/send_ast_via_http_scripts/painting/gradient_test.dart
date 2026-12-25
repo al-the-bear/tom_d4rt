@@ -2,7 +2,7 @@
 // D4rt test script: Tests Gradient from painting
 // Deep Demo: Visual demonstration of LinearGradient, RadialGradient,
 // SweepGradient, TileMode, color stops, lerp, scale, and footguns.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('Gradient Deep Demo executing');

@@ -2,7 +2,7 @@
 // Deep demo: ExtendSelectionToNextParagraphBoundaryIntent — extending the
 // selection extent to the boundary of the next paragraph in a given direction,
 // preserving the selection base (anchor) position.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   // ---------------------------------------------------------------------------

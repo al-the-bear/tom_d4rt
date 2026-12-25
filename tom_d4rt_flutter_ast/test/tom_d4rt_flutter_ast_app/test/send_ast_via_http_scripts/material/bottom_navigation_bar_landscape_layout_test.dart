@@ -4,7 +4,7 @@
 // =============================================================================
 //
 //  TARGET ENUM ........ BottomNavigationBarLandscapeLayout
-//                       (package:flutter/material.dart)
+//                       (package:material_ui/material_ui.dart)
 //
 //  DECLARATION ........ enum BottomNavigationBarLandscapeLayout {
 //                         spread,
@@ -100,7 +100,7 @@
 //
 // =============================================================================
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ---------------------------------------------------------------------------
 //  PALETTE  ---  Pier Cerulean

@@ -4,7 +4,7 @@
 // SizedBox is the simplest layout primitive in Flutter — it forces a child
 // (or empty space) to a specific width/height. This demo walks through its
 // five constructors, common use cases, and known footguns.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('SizedBox Deep Demo executing');

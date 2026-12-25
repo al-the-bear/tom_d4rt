@@ -3,7 +3,7 @@
 // Demonstrates RawTooltip — a low-level, customizable tooltip widget that
 // displays overlay content in response to hover, tap, long-press, or manual
 // trigger. Provides full control over tooltip appearance and animation.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('RawTooltip Deep Demo executing');

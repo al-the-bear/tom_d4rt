@@ -3,7 +3,7 @@
 // TickerModeData is an InheritedWidget that provides ticker-activity
 // information to descendants. It works with TickerMode to let subtrees
 // query whether tickers (animations) should be active or muted.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('TickerModeData Deep Demo executing');

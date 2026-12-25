@@ -2,7 +2,7 @@
 // D4rt test script: Deep Demo for PointerSignalKind from dart:ui
 // PointerSignalKind identifies the type of signal from pointer devices
 import 'dart:ui';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ═══════════════════════════════════════════════════════════════════════════
 // GLOBAL HELPER FUNCTIONS (declared before build)

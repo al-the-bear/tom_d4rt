@@ -1,8 +1,8 @@
 // ignore_for_file: avoid_print, deprecated_member_use, sort_child_properties_last
 // D4rt test script: Tests CupertinoThemeData, CupertinoColors, CupertinoTextThemeData, CupertinoDynamicColor, CupertinoIcons from cupertino
 // Deep Demo: Visual demonstration of Cupertino theme construction, colour palettes, and text themes
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('CupertinoThemes Batch 1 Deep Demo executing');

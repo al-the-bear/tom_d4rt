@@ -5,7 +5,7 @@
 // focus management, accessibility semantics, and the ToggleableStateMixin
 // animation state — while delegating ALL visual rendering to a custom builder.
 // Used by Radio (Material) and CupertinoRadio under the hood.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('RawRadio Deep Demo executing');

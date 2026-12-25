@@ -3,7 +3,7 @@
 // Conceptual exploration of vec4 uniforms in Flutter fragment programs.
 
 import 'dart:ui' as ui;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ---------------------------------------------------------------------------
 // Palette: deep ocean / phosphor mix. Distinct from siblings.

@@ -7,7 +7,7 @@
 // dispatch real events; it only constructs and inspects a fresh
 // PointerSignalResolver instance and walks through its semantics visually.
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ---------------------------------------------------------------------------
 // Palette (top-level private tokens). Mixed cobalt / magenta / mint scheme,

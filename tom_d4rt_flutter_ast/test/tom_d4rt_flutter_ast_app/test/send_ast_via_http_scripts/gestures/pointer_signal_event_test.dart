@@ -16,7 +16,7 @@
 // renderings, and prose explanations.
 
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // =============================================================================
 // Top-level value classes (no leading underscores on locals; classes themselves

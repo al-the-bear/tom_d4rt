@@ -4,7 +4,7 @@
 // difference between MaterialApp.theme.textButtonTheme and a local Theme
 // override. The script renders meaningful, varied visuals fully within
 // d4rt's static-only sandbox (no setState, no controllers, no animations).
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ---------------------------------------------------------------------------
 // Section header strip with gradient background.

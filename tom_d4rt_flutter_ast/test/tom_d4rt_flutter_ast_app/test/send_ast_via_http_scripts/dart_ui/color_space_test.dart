@@ -2,7 +2,7 @@
 // D4rt test script: Deep Demo for ColorSpace from dart:ui
 // ColorSpace defines the color gamut for rendering and display
 import 'dart:ui' as ui;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('=== ColorSpace Deep Demo ===');

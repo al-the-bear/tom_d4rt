@@ -3,7 +3,7 @@
 // Demonstrates the VerticalCaretMovementRun iterator — tracks vertical
 // caret movement (up/down arrow keys) through editable text while
 // preserving the initial horizontal caret position.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ─── palette: Vermilion / Warm Ivory ──────────────────────────────
 const Color _vcVermilion = Color(0xFFBF360C);

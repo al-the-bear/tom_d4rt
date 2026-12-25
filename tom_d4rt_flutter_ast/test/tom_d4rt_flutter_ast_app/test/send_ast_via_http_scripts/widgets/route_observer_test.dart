@@ -4,7 +4,7 @@
 // instead it constructs synthetic routes and *simulates* observer callbacks
 // by calling didPush / didPop / didReplace / didRemove directly on a
 // RouteObserver, then renders an instructive UI dossier of the events.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/widgets.dart';
 
 // ===========================================================================

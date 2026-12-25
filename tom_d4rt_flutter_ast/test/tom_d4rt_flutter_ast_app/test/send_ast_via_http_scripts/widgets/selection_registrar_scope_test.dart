@@ -4,7 +4,7 @@
 // to register for selection events. Deep Demo: Concept, InheritedWidget
 // pattern, registrar interface, tree propagation, live demo, disabled
 // selection, code patterns, summary.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('SelectionRegistrarScope Deep Demo executing');

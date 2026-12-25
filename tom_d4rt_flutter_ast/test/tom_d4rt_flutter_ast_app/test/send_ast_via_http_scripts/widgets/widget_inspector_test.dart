@@ -42,7 +42,7 @@
 // clashing with stand-alone `_Wi*` helpers inside build()).
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ─────────────────────── palette & theme tokens ──────────────────────
 //

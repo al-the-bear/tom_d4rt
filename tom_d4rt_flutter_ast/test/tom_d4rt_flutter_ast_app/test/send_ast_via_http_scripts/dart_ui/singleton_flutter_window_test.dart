@@ -4,7 +4,7 @@
 // Flutter moved to multi-view architecture. It is deprecated since Flutter 3.7.
 // This demo explores the FlutterView/PlatformDispatcher replacement API and
 // shows what information the window object exposes about the display.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('SingletonFlutterWindow deep demo executing');

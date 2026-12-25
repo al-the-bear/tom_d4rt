@@ -1,6 +1,6 @@
 // D4rt test script: Deep demo for KeyData from dart:ui.
 import 'dart:ui' as ui;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   return MaterialApp(

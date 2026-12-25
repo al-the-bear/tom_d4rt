@@ -2,7 +2,7 @@
 // D4rt test script: Deep Demo for SemanticsHitTestBehavior from dart:ui
 // SemanticsHitTestBehavior controls how semantics hit testing works
 import 'dart:ui';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ═══════════════════════════════════════════════════════════════════════════
 // HELPER WIDGETS - Global scope for D4rt compatibility

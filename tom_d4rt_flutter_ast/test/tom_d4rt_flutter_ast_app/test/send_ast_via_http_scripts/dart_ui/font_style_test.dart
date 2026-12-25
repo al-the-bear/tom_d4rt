@@ -3,7 +3,7 @@
 // FontStyle is an enum with two values: normal and italic
 // Controls whether text is rendered upright or slanted
 import 'dart:ui' as ui;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('=== FontStyle Deep Demo ===');

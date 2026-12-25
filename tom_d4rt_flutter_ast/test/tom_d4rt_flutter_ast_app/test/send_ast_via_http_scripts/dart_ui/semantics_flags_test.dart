@@ -9,7 +9,7 @@
 // and an ASCII reference, so that the rendered output works as a
 // learning poster for the SemanticsFlag API.
 import 'dart:ui' as ui;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   // ============================================================

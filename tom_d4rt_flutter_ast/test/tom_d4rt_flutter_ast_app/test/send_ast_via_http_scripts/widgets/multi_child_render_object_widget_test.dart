@@ -1,6 +1,6 @@
 // ignore_for_file: avoid_print
 // D4rt deep demo: MultiChildRenderObjectWidget — abstract base for widgets with multiple children
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   // ── Palette: Brass / Antique ───────────────────────────────────────

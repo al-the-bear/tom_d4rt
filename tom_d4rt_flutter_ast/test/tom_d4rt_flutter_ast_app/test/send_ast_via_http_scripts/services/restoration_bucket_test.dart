@@ -2,7 +2,7 @@
 // D4rt deep demo: RestorationBucket — the hierarchical container that
 // stores and restores widget state across process restarts via the
 // Flutter state restoration framework.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   // ─── Emerald / Jade palette ───

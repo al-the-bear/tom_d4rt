@@ -4,7 +4,7 @@
 // object, the SliverOverlapAbsorberHandle that pairs it with an
 // SliverOverlapAbsorber, and the NestedScrollView coordination pattern that
 // keeps a pinned SliverAppBar from bleeding into inner sliver content.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ============================================================================
 // Top-level constants used to keep the long build() method readable.

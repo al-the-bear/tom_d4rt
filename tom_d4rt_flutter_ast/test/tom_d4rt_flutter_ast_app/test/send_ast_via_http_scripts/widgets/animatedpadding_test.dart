@@ -15,7 +15,7 @@
 // This script renders AnimatedPadding instances at static padding values
 // (since the D4rt host cannot drive setState). The mint/turquoise palette is
 // used throughout to give a single coherent visual identity.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('AnimatedPadding Deep Demo executing');

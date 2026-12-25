@@ -3,7 +3,7 @@
 // Demonstrates SliverCrossAxisExpanded — a sliver that expands to fill
 // remaining cross-axis space within a SliverCrossAxisGroup. Works like
 // Expanded for Row/Column but in the sliver cross-axis dimension.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('SliverCrossAxisExpanded Deep Demo executing');

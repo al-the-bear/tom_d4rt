@@ -17,7 +17,7 @@
 // AnimatedFractionallySizedBox without needing to scrub a controller.
 // =============================================================================
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // -----------------------------------------------------------------------------
 // Top-level palette + decoration helpers.

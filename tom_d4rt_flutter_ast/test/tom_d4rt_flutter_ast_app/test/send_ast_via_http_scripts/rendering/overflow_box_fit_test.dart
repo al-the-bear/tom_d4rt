@@ -23,7 +23,7 @@
 //
 // This demo visualizes the OverflowBoxFit enum behavior comprehensively.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ═══════════════════════════════════════════════════════════════════════════════
 // COLOR PALETTE

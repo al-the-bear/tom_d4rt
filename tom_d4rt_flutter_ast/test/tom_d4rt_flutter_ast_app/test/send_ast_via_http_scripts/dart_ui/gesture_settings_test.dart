@@ -3,7 +3,7 @@
 // GestureSettings configures physical gesture parameters like touch slop
 // (the minimum distance a pointer must move before being recognized as a gesture)
 import 'dart:ui' as ui;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('=== GestureSettings Deep Demo ===');

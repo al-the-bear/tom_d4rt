@@ -1,4 +1,4 @@
-// D4rt test script: Tests Card from package:flutter/material.dart
+// D4rt test script: Tests Card from package:material_ui/material_ui.dart
 // Deep Demo: Visual demonstration of Material Card, Card.filled, and
 // Card.outlined variants. Covers every public Card constructor parameter
 // (color, shadowColor, surfaceTintColor, elevation, shape, borderOnForeground,
@@ -16,7 +16,7 @@
 //
 // Palette: slate (background scaffold + structural lines), deep teal (hero
 // gradient + section accents), cobalt (interactive callouts).
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // Static toggle values used by the settings card section. We avoid
 // StatefulWidget per the build contract; switches simply render their

@@ -4,8 +4,8 @@
 // initialDateTime; minuteInterval; dateOrder; backgroundColor; sized
 // containers; embedded in cards, nav bars, action panels, modal sheet
 // previews, and a settings panel context.
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart' show Colors;
+import 'package:cupertino_ui/cupertino_ui.dart';
+import 'package:material_ui/material_ui.dart' show Colors;
 
 dynamic build(BuildContext context) {
   // ===========================================================================

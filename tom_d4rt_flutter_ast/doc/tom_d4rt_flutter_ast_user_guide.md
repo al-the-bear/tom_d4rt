@@ -103,7 +103,7 @@ import 'package:tom_ast_generator/tom_ast_generator.dart' show AstBundler;
 
 final bundler = AstBundler(bridgedLibraries: d4rt.interpreter.bridgedLibraryUris);
 final bundle = await bundler.createFromSource('''
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   return const Center(child: Text('Hello from D4rt!'));

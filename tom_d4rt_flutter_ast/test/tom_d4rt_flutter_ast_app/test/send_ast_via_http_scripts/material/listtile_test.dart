@@ -2,7 +2,7 @@
 // D4rt test script: Deep Demo - ListTile Atelier (Material list components)
 // Comprehensive demonstration of ListTile, its kin (Checkbox/Radio/Switch tiles),
 // ExpansionTile, ListTileTheme, alignment/affinity/style enums, and real-world recipes.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // -----------------------------------------------------------------------------
 // HELPER BUILDERS - top-level functions only (no Stateless/Stateful subclasses).

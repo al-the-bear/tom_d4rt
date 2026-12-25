@@ -5,7 +5,7 @@
 // features like notches, status bars, navigation bars, or camera cutouts.
 // Unlike the regular SafeArea widget (which wraps box widgets), SliverSafeArea
 // wraps slivers and works inside CustomScrollView.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('SliverSafeArea Deep Demo executing');

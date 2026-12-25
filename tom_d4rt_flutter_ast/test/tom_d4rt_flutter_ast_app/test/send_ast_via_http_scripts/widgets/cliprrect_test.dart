@@ -4,7 +4,7 @@
 // Covers borderRadius (circular, all, only, vertical, horizontal,
 // directional, lerp), clipBehavior, a CustomClipper<RRect>, sibling
 // clip widgets, RRect, and a performance + cheat-sheet finale.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   debugPrint('ClipRRect deep demo: the rounded corner cookbook executing');

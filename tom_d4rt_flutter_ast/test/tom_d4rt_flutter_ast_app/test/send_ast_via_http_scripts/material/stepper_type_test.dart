@@ -12,7 +12,7 @@
 // real Stepper are no-ops. `currentStep` is fixed; tapping is not
 // expected. This keeps the demo fully declarative.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('StepperType deep demo: starting build');

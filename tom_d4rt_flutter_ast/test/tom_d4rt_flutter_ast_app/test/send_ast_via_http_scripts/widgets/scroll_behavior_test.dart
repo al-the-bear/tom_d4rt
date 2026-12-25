@@ -2,7 +2,7 @@
 // Deep visual demo: ScrollBehavior, ScrollConfiguration,
 // PrimaryScrollController, PageStorage / PageStorageBucket, and the
 // ScrollPhysics taxonomy that they expose to descendant scrollables.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/gestures.dart';
 
 dynamic build(BuildContext context) {

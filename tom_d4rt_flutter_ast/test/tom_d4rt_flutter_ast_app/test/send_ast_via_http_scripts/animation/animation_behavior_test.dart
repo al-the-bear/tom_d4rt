@@ -1,7 +1,7 @@
 // ignore_for_file: avoid_print, deprecated_member_use, sort_child_properties_last
 // D4rt test script: Tests AnimationBehavior from animation
 // Deep Demo: Visual demonstration of AnimationBehavior enum and its effects
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('AnimationBehavior Deep Demo executing');

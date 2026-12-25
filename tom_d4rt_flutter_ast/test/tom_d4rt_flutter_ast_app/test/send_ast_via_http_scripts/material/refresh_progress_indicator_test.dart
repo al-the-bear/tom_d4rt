@@ -23,7 +23,7 @@
 // visually separates concerns. Sections that need state use a StatefulBuilder
 // so the page itself remains a plain function returning a MaterialApp - the
 // test harness does NOT call runApp() and there is no main() entry point.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('=== RefreshProgressIndicator Deep Demo (Harness-Safe) ===');

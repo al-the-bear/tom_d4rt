@@ -13,7 +13,7 @@
 // It does NOT instantiate any Element subclass directly — Elements are
 // created by the framework. We describe them via diagrams, code blocks
 // and explanatory cards.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   // ============================================================

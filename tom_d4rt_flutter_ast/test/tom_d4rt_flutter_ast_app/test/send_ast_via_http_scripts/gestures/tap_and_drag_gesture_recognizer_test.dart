@@ -54,7 +54,7 @@
 // =====================================================================
 
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // A typed reference into package:flutter/gestures.dart so that the
 // import is not flagged as unnecessary by the analyzer. The list shows

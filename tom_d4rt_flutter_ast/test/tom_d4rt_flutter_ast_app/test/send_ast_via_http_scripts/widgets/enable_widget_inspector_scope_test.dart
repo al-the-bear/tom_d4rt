@@ -14,7 +14,7 @@
 //
 // Theme : Crimson Wine (#880E4F) / Blush Rose (#FCE4EC)
 // Prefix: _wi
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ───────────────────────────── palette ──────────────────────────────
 const Color _wiPrimary = Color(0xFF880E4F);

@@ -26,7 +26,7 @@
 // PascalCase, top-level functions/values are lowerCamelCase.
 
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ---------------------------------------------------------------------------
 // Top-level color tokens (lowerCamelCase, const where useful).

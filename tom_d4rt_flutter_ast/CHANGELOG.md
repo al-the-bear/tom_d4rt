@@ -28,6 +28,17 @@ The test priorities classify the Material and Cupertino classes in
 `package:material_ui` or `package:cupertino_ui` as Flutter's, and the testplans
 are regenerated.
 
+### Changed — the corpus imports material_ui / cupertino_ui
+
+The shared script corpus imports `package:material_ui/material_ui.dart` and
+`package:cupertino_ui/cupertino_ui.dart` instead of the deprecated in-SDK
+libraries; three scripts keep the old URIs on purpose as alias tests
+(`animation/curve_test.dart`, `cupertino/button_test.dart`,
+`cupertino/magnifier_test.dart`). The README and the testing guidelines show
+the standalone import form and say that the old URIs load the standalone
+libraries with a warning. `tool/testplan_report.dart` writes compact tables
+(the shared markdownlint style).
+
 ## 2.1.3
 
 ### Changed — the Material and Cupertino bridges come from material_ui / cupertino_ui

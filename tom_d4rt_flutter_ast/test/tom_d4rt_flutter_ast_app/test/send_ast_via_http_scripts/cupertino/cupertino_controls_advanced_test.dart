@@ -12,8 +12,8 @@
 // onChanged callbacks empty `(v) {}`, must pass `dart analyze` with zero
 // issues. CupertinoActivityIndicator uses animating: false because the
 // d4rt static-only sandbox cannot drive ticker-based animations.
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart' show Icons;
+import 'package:cupertino_ui/cupertino_ui.dart';
+import 'package:material_ui/material_ui.dart' show Icons;
 
 enum _SegOption { left, center, right, justify }
 

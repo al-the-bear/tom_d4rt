@@ -16,6 +16,12 @@ under `lib/src/bridges/`: 18 bridge files and the relaxer file's four parts) plu
 `d4rt_user_bridges/` overrides. Feed it raw Dart source and it returns a live
 `Widget`.
 
+Material and Cupertino are bridged from `package:material_ui` and
+`package:cupertino_ui`, where Flutter 3.50 moved them; scripts import those. A
+script that still imports the deprecated `package:flutter/material.dart` or
+`package:flutter/cupertino.dart` loads the standalone library in its place,
+with one warning through `D4rt.onWarning`.
+
 > **Start here for Flutter + D4rt.** Use this source-based package for desktop
 > and mobile development — it parses Dart source directly and has the simplest
 > workflow.
@@ -81,7 +87,7 @@ source, calls that function, and hands you back a live `Widget` you can drop
 straight into your tree.
 
 ```dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:tom_d4rt_flutter/tom_d4rt_flutter.dart';
 
 // The interpreter pre-loaded with the full Flutter Material bridge surface.
@@ -91,7 +97,7 @@ final runner = FlutterD4rt();
 // In a real app this string would be fetched from a server, a file, or a
 // text field — here it is inline for clarity.
 const uiScript = '''
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 Widget build(BuildContext context) {
   return Card(
@@ -248,7 +254,7 @@ not have, and import `ValueListenable` and its kin from `package:listen`, where
 Flutter 3.50 moved them. The generator leaves out API Flutter deprecated before
 v3.9 (`omitDeprecatedBefore: 3.9.0` in `buildkit.yaml`). On Flutter 3.47, use
 2.0.x, whose bridges compile on 3.47 and 3.50. They import each Flutter class through Flutter's public libraries
-(`package:flutter/material.dart`, `widgets.dart`, ...), not through the
+(`package:material_ui/material_ui.dart`, `package:flutter/widgets.dart`, ...), not through the
 `package:flutter/src/...` file that declares it, so a later Flutter release
 that only moves a file does not break them (GitHub #5). The one exception is
 `widgets/_html_element_view_io.dart`, which no public library exports. A

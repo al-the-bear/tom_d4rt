@@ -1,6 +1,6 @@
 // ignore_for_file: avoid_print, deprecated_member_use, sort_child_properties_last
 // D4rt test script: Tests CarouselView from material
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // Helper to create a carousel card item
 Widget buildCarouselCard(int index, Color color, String label, IconData icon) {

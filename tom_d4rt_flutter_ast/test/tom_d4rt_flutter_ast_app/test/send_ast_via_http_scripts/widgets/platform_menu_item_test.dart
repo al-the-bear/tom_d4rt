@@ -4,7 +4,7 @@
 // native platform menu hierarchy. Each PlatformMenuItem represents a single
 // clickable action with an optional keyboard shortcut, rendered natively
 // by the host operating system's menu system.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
 dynamic build(BuildContext context) {

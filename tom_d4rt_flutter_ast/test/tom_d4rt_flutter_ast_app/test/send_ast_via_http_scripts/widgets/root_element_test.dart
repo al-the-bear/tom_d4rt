@@ -32,7 +32,7 @@
 // Strict harness rules observed:
 //   - Single top-level `dynamic build(BuildContext context)` entry point.
 //   - No `main()`, no `runApp()`, no RestorationMixin.
-//   - Only `package:flutter/material.dart` is imported.
+//   - Only `package:material_ui/material_ui.dart` is imported.
 //   - `debugPrint` is used instead of `print`.
 //   - `withValues(alpha: ...)` is used instead of `withOpacity(...)`.
 //   - No `// ignore_for_file:` directives anywhere.
@@ -49,7 +49,7 @@
 // lane.
 // =============================================================================
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // -----------------------------------------------------------------------------
 // Palette constants

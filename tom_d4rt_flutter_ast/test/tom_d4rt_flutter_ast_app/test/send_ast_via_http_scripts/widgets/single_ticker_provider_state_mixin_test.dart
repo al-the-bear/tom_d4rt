@@ -49,7 +49,7 @@
 //   success    = #22C55E   — OK markers on comparison card
 
 import 'dart:math' as math;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ---------------------------------------------------------------------------
 // Palette constants — top-level so every widget in the demo sees the same

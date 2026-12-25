@@ -10,7 +10,7 @@ Which bridged Flutter classes the corpus exercises, in tom_d4rt_flutter_ast.
 Measured by `tool/testplan_report.dart` from the bridges and the corpus. A name is counted once, under the library that declares it, however many bridge files register it. Status: ✅ a script a running corpus test sends uses the class in its code; 🟨 only scripts no running test sends (skipped or not wired) use it; ⬜ no script uses it. "Used" means named in code - not in a comment or a string, and not as a class the script declares itself.
 
 | Library | Bridged | Exercised | 🟨 | ⬜ | Coverage |
-|---------|---------|-----------|----|----|----------|
+| --- | --- | --- | --- | --- | --- |
 | [animation](testplan_animation.md) | 49 | 39 | 0 | 10 | 79.6% |
 | [characters](testplan_characters.md) | 2 | 0 | 0 | 2 | 0.0% |
 | [cupertino_ui](testplan_cupertino_ui.md) | 212 | 77 | 0 | 135 | 36.3% |
@@ -34,11 +34,12 @@ Measured by `tool/testplan_report.dart` from the bridges and the corpus. A name 
 By tier:
 
 | Tier | Bridged | Exercised | Coverage |
-|------|---------|-----------|----------|
+| --- | --- | --- | --- |
 | [Essential](testplan_essential.md) | 227 | 221 | 97.4% |
 | [Important](testplan_important.md) | 440 | 395 | 89.8% |
 | [Secondary](testplan_secondary.md) | 559 | 376 | 67.3% |
 | [Hardly Relevant](testplan_hardly_relevant.md) | 1290 | 701 | 54.3% |
+
 <!-- testplan_report:end -->
 
 ## How the plans are kept
@@ -98,7 +99,7 @@ code), stricter than the name merely appearing in a script file.
 
 ```dart
 // D4rt test script: Tests <ClassName> from <module>
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   // Test marker for validation
@@ -117,6 +118,7 @@ dynamic build(BuildContext context) {
 ## Validation Criteria
 
 Each test should verify:
+
 1. ✅ Class is accessible (can be referenced)
 2. ✅ Constructor(s) work without errors
 3. ✅ Basic properties can be set

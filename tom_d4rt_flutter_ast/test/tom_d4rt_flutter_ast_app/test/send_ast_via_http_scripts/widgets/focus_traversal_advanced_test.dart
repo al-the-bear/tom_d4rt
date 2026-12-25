@@ -31,13 +31,13 @@
 //   17. Footer / colophon.
 //
 // The demo is one top-level `dynamic build(BuildContext context)` returning a
-// MaterialApp. Single import: `package:flutter/material.dart`. No main(),
+// MaterialApp. Single import: `package:material_ui/material_ui.dart`. No main(),
 // no runApp(). All FocusTraversalGroup / Focus widgets are real and
 // rendered; the framework manages the underlying nodes — we never mutate
 // a FocusNode in build, never schedule timers and never spin up async
 // work. Visual ordering numbers on each grid mirror the policy's
 // traversal sequence so a reader can compare side-by-side.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   // ── Palette ──────────────────────────────────────────────────────────

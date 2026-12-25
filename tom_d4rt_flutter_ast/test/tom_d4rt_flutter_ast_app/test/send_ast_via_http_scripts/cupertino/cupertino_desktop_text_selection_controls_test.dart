@@ -1,10 +1,10 @@
 // ignore_for_file: avoid_print, deprecated_member_use, sort_child_properties_last
 // D4rt test script: Hand-authored deep demo of CupertinoDesktopTextSelectionControls
-// from package:flutter/cupertino.dart. The script renders multiple panels that
+// from package:cupertino_ui/cupertino_ui.dart. The script renders multiple panels that
 // each instantiate CupertinoTextField widgets configured to use the desktop
 // selection controls singleton (cupertinoDesktopTextSelectionControls), so the
 // class is materially in use throughout the demo, not merely described.
-import 'package:flutter/cupertino.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:flutter/services.dart';
 
 dynamic build(BuildContext context) {

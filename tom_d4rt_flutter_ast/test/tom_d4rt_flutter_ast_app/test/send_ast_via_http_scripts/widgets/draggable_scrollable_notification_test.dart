@@ -5,7 +5,7 @@
 // Covers notification properties, the sheet lifecycle, listening
 // patterns, comparison with ScrollNotification, real-world usage,
 // and tips.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('DraggableScrollableNotification Deep Demo executing');

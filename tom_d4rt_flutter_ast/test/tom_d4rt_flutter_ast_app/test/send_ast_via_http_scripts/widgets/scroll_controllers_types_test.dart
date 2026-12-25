@@ -11,7 +11,7 @@
 // material.dart is used for diagnostics, and Color.withValues(alpha: ...)
 // is used in preference to the deprecated withOpacity().
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ---------------------------------------------------------------------------
 // Palette — one accent colour per controller type

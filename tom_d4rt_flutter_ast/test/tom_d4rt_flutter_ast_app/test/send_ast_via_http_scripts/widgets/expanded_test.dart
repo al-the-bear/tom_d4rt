@@ -3,7 +3,7 @@
 // (Row, Column, Flex) child "take all remaining main-axis space, with a flex
 // factor". Expanded is sugar for Flexible(fit: FlexFit.tight). This file is a
 // hand-authored, deeply-illustrated tour through the mechanic.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('Expanded deep visual demo executing');

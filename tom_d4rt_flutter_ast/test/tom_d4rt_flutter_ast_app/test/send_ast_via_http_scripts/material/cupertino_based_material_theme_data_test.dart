@@ -2,8 +2,8 @@
 // D4rt test script: Deep Demo for CupertinoBasedMaterialThemeData from material
 // CupertinoBasedMaterialThemeData is a MaterialBasedCupertinoThemeData wrapper
 // It allows using Material theming conventions with Cupertino widgets
-import 'package:flutter/material.dart';
-import 'package:flutter/cupertino.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 
 dynamic build(BuildContext context) {
   print(

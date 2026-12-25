@@ -24,7 +24,7 @@
 // already a descendant of a MaterialApp / ThemeData, which is what
 // `.of(context)` requires.
 // ----------------------------------------------------------------------------
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   // ===========================================================================

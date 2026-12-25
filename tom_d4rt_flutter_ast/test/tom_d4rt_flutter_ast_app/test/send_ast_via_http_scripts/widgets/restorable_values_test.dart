@@ -1,6 +1,6 @@
 // ignore_for_file: avoid_print, deprecated_member_use, sort_child_properties_last, unnecessary_import
 // D4rt deep visual demo: Flutter's `RestorableValue` family in
-// `package:flutter/widgets.dart` and `package:flutter/material.dart`.
+// `package:flutter/widgets.dart` and `package:material_ui/material_ui.dart`.
 //
 // This file is a hand-authored corpus entry for the analyzer-free D4rt
 // interpreter. It walks through the entire RestorableValue family:
@@ -23,7 +23,7 @@
 // pitfalls list.
 
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/painting.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';

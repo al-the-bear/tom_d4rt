@@ -26,7 +26,7 @@
 //  11. Real-world examples (chip, asymmetric card, tab strip, modal).
 //  12. Caveats (5 cards).
 //  13. Footer takeaways.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   // ---------------------------------------------------------------------

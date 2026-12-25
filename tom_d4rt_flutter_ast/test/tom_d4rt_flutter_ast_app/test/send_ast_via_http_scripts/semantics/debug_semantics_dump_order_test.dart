@@ -6,7 +6,7 @@
 // semantics tree, complete with anatomy diagrams, comparisons,
 // pitfalls, debugging workflows, accessibility recipes and an
 // ASCII reference footer.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/semantics.dart';
 
 dynamic build(BuildContext context) {

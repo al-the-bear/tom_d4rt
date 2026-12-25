@@ -4,7 +4,7 @@
 // imposes no constraints on its child. Commonly used with AppBar.bottom
 // to provide TabBars, search bars, or any custom bottom widget with
 // a known preferred height.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('PreferredSize Deep Demo executing');

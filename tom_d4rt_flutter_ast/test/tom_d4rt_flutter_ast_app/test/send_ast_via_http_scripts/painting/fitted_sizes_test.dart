@@ -3,7 +3,7 @@
 // Deep Demo: Visual demonstration of FittedSizes - the (source, destination)
 // pair returned by applyBoxFit, used by paintImage, BoxDecoration.image,
 // FittedBox, and any code that needs to map an input rect into an output rect.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ============================================================
 // Color palette (Indigo / Amber / Teal)

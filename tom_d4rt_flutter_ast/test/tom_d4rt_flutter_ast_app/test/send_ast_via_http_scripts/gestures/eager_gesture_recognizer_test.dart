@@ -3,7 +3,7 @@
 // Visual demonstration of eager arena resolution, lifecycle, integration,
 // footguns, and decision matrix.
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('EagerGestureRecognizer Deep Demo executing');

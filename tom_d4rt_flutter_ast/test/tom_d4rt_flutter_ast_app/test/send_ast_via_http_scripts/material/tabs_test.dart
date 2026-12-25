@@ -24,7 +24,7 @@
 // specifically demonstrates programmatic TabController control - in that
 // case a small private StatefulWidget at file scope owns the controller via
 // SingleTickerProviderStateMixin.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('=== Material Tabs Deep Demo ===');

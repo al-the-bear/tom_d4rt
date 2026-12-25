@@ -31,7 +31,7 @@
 import 'dart:math';
 
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/rendering.dart';
 // C17 workaround: `package:vector_math/vector_math_64.dart` is not in
 // the d4rt module loader's bridged-libraries set and is not in the

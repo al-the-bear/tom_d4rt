@@ -4,7 +4,7 @@
 // floating SliverPersistentHeaders snap into view. Covers the enum
 // values (overlay, snap), relationship with SliverPersistentHeader,
 // SliverAppBar floating behavior, visual comparisons, and usage tips.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('FloatingHeaderSnapMode Deep Demo executing');

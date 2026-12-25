@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 // foundation.dart is re-exported by material.dart; debugPrint and
 // RestorationMixin both come through the material barrel file.
 

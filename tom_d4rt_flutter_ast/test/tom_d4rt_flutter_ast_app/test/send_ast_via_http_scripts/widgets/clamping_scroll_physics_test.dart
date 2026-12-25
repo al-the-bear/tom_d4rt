@@ -4,7 +4,7 @@
 // that hard-stops at content boundaries with a glow overscroll indicator.
 // Covers clamp behavior, boundary conditions, fling deceleration,
 // glow indicator, platform defaults, and real-world patterns.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('ClampingScrollPhysics Deep Demo executing');

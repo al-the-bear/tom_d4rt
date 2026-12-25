@@ -17,7 +17,7 @@
 // `_RestorableColor` implementation as text so a learner can read the
 // exact pattern they need to copy.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ---------------------------------------------------------------------------
 //                    Custom RestorableProperty subclasses

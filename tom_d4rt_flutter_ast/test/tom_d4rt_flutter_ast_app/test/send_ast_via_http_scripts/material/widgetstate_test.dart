@@ -3,7 +3,7 @@
 // WidgetStateProperty.fromMap, WidgetStateProperty.all, WidgetStateColor,
 // WidgetStateMouseCursor, WidgetStateBorderSide, WidgetStateTextStyle,
 // WidgetStateOutlinedBorder and the legacy MaterialState* aliases.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'dart:math' as math;
 
 dynamic build(BuildContext context) {

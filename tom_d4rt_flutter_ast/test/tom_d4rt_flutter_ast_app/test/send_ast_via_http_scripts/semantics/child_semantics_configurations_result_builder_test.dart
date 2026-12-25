@@ -1,6 +1,6 @@
 // ignore_for_file: avoid_print
 // D4rt deep-demo: ChildSemanticsConfigurationsResultBuilder — Coral / Shell theme, prefix cb
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ── Helpers ──────────────────────────────────────────────────────
 Widget cbSectionHeader(String title, IconData icon) {

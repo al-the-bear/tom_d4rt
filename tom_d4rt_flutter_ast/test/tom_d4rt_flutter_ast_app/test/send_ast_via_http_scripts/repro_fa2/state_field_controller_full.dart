@@ -20,7 +20,7 @@
 // Reference style: see services/spellcheck_test.dart for the section-card,
 // painter, and tone idioms this file mirrors.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'dart:math' as math;
 
 // ─────────────────────────────────────────────────────────────────────────

@@ -3,7 +3,7 @@
 // Demonstrates Viewport, the core rendering widget that displays a subset
 // of its children based on a scroll offset. Covers slivers, layout protocol,
 // cacheExtent, axis direction, anchor, and the rendering pipeline.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('Viewport Deep Demo executing');

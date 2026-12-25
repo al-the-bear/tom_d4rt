@@ -4,7 +4,7 @@
 // of the text magnifier shown when selecting or dragging text on mobile.
 // MagnifierDecoration controls the shape, shadows, border, size, and
 // opacity of the loupe that appears above the user's finger.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('MagnifierDecoration Deep Demo executing');

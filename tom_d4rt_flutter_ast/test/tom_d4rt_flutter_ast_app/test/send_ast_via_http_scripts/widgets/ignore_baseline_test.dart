@@ -12,7 +12,7 @@
 // ValueNotifier objects driving ValueListenableBuilder. The demo runs in the
 // tom_d4rt_flutter_ast harness and honours the harness rules: no main(), no
 // runApp(), no print(), no ignore_for_file pragmas, no deprecated APIs.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ---------------------------------------------------------------------------
 // Top-level ValueNotifiers. Everything below is a StatelessWidget; the only

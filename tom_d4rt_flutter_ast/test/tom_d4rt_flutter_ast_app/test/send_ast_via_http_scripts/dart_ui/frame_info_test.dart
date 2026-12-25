@@ -2,7 +2,7 @@
 // D4rt test script: Deep Demo for FrameInfo from dart:ui
 // FrameInfo provides decoded image frame data including duration for animations
 // Used with Codec.getNextFrame() to iterate through animated image frames
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('=== FrameInfo Deep Demo ===');

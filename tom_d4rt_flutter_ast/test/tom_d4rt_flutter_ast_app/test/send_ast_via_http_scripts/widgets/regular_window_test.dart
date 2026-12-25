@@ -1,5 +1,5 @@
 // ignore_for_file: avoid_print, deprecated_member_use, sort_child_properties_last
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ============================================================================
 // Deep Visual Demo — RegularWindow (audit fix)
@@ -10,7 +10,7 @@ import 'package:flutter/material.dart';
 //   The constructor body asserts `isWindowingEnabled` and otherwise throws
 //   `UnsupportedError(_kWindowingDisabledErrorMessage)`. Because the file is
 //   library-private (the leading underscore in `_window.dart`), it is not
-//   reachable through `package:flutter/material.dart` and any attempt to
+//   reachable through `package:material_ui/material_ui.dart` and any attempt to
 //   construct the SDK class outside the multi-window-capable embedder fails
 //   at runtime even on desktop targets unless the embedder has been launched
 //   with windowing enabled.

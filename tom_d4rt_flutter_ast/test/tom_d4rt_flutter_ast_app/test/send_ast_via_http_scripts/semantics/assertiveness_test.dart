@@ -13,7 +13,7 @@
 // mock dialogue boxes and a mock screen-reader transcript so the difference
 // between the two politeness modes is visible without producing audio.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/semantics.dart';
 
 dynamic build(BuildContext context) {

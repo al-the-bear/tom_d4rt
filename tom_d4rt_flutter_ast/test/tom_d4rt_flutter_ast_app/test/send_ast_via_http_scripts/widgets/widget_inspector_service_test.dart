@@ -8,7 +8,7 @@
 // a 19th century land surveyor mapping an unseen territory: the
 // widget tree.
 // ================================================================
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ============================================================
 // SURVEYOR'S PALETTE — sepia / brass / green felt

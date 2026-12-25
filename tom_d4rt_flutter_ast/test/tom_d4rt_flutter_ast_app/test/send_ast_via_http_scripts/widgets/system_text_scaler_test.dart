@@ -4,7 +4,7 @@
 // the user's accessibility settings, the difference between linear and
 // non-linear scaling, how MediaQuery provides the system text scale,
 // and how to build custom TextScaler implementations for advanced control.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('SystemTextScaler Deep Demo executing');

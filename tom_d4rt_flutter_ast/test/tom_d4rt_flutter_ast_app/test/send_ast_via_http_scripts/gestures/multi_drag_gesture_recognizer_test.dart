@@ -13,7 +13,7 @@
 // deterministic when sent over the AST channel — there is no real animation
 // or interaction; we render a static, instructive snapshot.
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('MultiDragGestureRecognizer Deep Demo executing');

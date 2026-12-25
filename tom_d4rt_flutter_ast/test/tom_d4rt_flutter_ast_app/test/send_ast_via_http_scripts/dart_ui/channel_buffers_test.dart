@@ -22,7 +22,7 @@
 //
 // The root widget is a StatelessWidget. The widget tree is fully static so
 // the AST runner can serialize the build without any side effects.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) => const ChannelBuffersDemoApp();
 

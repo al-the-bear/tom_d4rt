@@ -4,7 +4,7 @@
 // state changes. Covers all lifecycle states, callback registration,
 // exit request handling, state transitions, and real-world use cases
 // such as pausing media, saving data, and releasing resources.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('AppLifecycleListener Deep Demo executing');

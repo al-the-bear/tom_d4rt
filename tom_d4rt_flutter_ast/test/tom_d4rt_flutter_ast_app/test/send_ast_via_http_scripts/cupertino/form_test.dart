@@ -3,7 +3,7 @@
 // Exercises CupertinoFormSection, CupertinoFormSection.insetGrouped,
 // CupertinoFormRow, CupertinoTextFormFieldRow, CupertinoTextField,
 // CupertinoSwitch, CupertinoSlider, CupertinoSegmentedControl.
-import 'package:flutter/cupertino.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:flutter/widgets.dart' as widgets;
 import 'package:flutter/services.dart';
 

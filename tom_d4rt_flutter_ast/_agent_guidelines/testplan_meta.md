@@ -9,6 +9,6 @@ Every name the bridges register for `meta` (2), with its tier and the corpus scr
 - **Not used by any script:** 2
 
 | # | Name | Kind | Tier | Status | Scripts |
-|---|------|------|------|--------|---------|
-| 1 | Immutable | class | Hardly Relevant | ⬜ |  |
-| 2 | RecordUse | class | Hardly Relevant | ⬜ |  |
+| --- | --- | --- | --- | --- | --- |
+| 1 | Immutable | class | Hardly Relevant | ⬜ | |
+| 2 | RecordUse | class | Hardly Relevant | ⬜ | |

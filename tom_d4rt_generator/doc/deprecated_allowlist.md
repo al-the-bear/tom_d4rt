@@ -27,7 +27,7 @@ A per-module `List<String>` of **simple symbol names**
 ```yaml
 modules:
   - name: material
-    barrelImport: package:flutter/material.dart
+    barrelImport: package:material_ui/material_ui.dart
     outputPath: lib/src/bridges/material_bridges.b.dart
     # Opt two deprecated symbols back in; everything else deprecated stays out.
     deprecatedAllowlist:

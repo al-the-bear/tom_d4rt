@@ -9,7 +9,7 @@
 // once the Material below is in the tree. So the script names them in type
 // positions, reaches the controller through `Material.of` inside the
 // Material it builds, and lets an InkWell create its highlights.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('=== ink features ===');

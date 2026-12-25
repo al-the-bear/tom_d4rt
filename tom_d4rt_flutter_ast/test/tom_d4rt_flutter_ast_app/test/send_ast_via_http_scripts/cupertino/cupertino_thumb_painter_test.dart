@@ -58,7 +58,7 @@
 //   * Section 9 — Mock Cupertino settings screen putting it all together
 // =====================================================================
 
-import 'package:flutter/cupertino.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 
 // ---------------------------------------------------------------------
 // Design tokens

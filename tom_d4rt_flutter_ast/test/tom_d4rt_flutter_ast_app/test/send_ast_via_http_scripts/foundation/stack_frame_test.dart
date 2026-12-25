@@ -8,7 +8,7 @@
 // and the original source line. This script renders 10 themed sections that
 // build, parse, classify and explain StackFrame instances visually.
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('StackFrame Deep Demo executing');

@@ -3,7 +3,7 @@
 // the Actions/Intents pipeline. Demonstrates programmatic focus management,
 // keyboard shortcuts wired to Shortcuts widget, FocusNode lifecycle,
 // custom Action subclasses, and comparisons with alternative focus APIs.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
 // ─── Top-level ValueNotifiers (permitted in stateless d4rt demo) ─────────────

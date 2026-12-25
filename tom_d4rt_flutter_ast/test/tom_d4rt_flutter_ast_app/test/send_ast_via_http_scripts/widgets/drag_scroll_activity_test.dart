@@ -6,7 +6,7 @@
 // detector and translates them into scroll offset changes.
 // When the user lifts their finger, it transitions to either
 // BallisticScrollActivity (fling) or IdleScrollActivity (stop).
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('DragScrollActivity Deep Demo executing');

@@ -5,7 +5,7 @@
 // Each dialog is constructed and rendered directly inside a sized faded
 // Container so the viewer can see exactly what it would look like when
 // presented as an overlay.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('Material Dialog widgets Deep Demo executing');

@@ -8,7 +8,7 @@
 // inside this demo — every aspect is illustrated through STATIC visuals,
 // gauge readouts, code-listing widgets and lifecycle diagrams.
 import 'dart:ui' show DartPerformanceMode;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('==================================================');

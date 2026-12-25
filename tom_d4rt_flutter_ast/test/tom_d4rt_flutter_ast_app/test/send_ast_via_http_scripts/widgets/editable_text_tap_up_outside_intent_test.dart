@@ -3,7 +3,7 @@
 // user completes a tap (pointer up) outside an EditableText widget. Unlike
 // TapOutsideIntent which fires on pointer down, this fires on pointer up,
 // enabling distinction between taps and drags.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ────────────────────────────────────────────────────────────
 // Theme: Forest Emerald (#1B5E20) on Pale Sage (#E8F5E9)

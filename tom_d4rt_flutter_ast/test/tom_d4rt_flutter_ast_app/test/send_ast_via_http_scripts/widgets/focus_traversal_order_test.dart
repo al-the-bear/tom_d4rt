@@ -4,7 +4,7 @@
 // traversal ordering to focusable children. Covers NumericFocusOrder,
 // LexicalFocusOrder, FocusTraversalGroup, and practical patterns for
 // controlling Tab-key navigation in complex layouts.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('FocusTraversalOrder Deep Demo executing');

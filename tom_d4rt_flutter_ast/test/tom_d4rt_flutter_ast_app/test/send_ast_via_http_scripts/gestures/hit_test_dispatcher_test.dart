@@ -2,7 +2,7 @@
 // D4rt test script: Tests HitTestDispatcher from gestures
 // Deep Demo: Visual exploration of the HitTestDispatcher abstract interface
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // Palette constants (slate / ember / cyan)
 const Color _slateDeep = Color(0xFF0F172A);

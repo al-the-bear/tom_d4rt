@@ -3,7 +3,7 @@
 // Amber / Honey palette – the abstract StatefulWidget base class that
 // gives any property-change the ability to auto-animate with a simple
 // duration + curve configuration.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   // ─── palette ───────────────────────────────────────────────────────────

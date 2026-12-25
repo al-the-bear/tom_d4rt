@@ -3,7 +3,7 @@
 // anatomy diagram, edge variants, edge-property deep dive, side-width sweep,
 // color pairing, lerp snapshots, comparison with other ShapeBorders, real-
 // world button/tile examples, RTL/lerp caveats, and a takeaway footer.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ============================================================
 // Top-level helper value classes (no leading underscores on

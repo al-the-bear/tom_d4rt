@@ -2,7 +2,7 @@
 // D4rt test script: Deep Demo for ParametricCurve from animation
 // ParametricCurve is the base class for all animation curves
 // Maps time [0,1] to value [0,1] with various mathematical functions
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print(

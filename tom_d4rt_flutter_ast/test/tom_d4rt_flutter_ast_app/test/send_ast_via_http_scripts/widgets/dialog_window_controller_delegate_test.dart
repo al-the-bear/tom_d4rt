@@ -3,7 +3,7 @@
 // controlling dialog windows in multi-window desktop Flutter applications.
 // This covers dialog lifecycle, window configuration, dismissal strategy,
 // and the relationship between dialog and parent window controllers.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   // ─── Olive / Sage palette ───

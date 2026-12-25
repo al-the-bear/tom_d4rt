@@ -1,7 +1,7 @@
 // ignore_for_file: avoid_print, deprecated_member_use, sort_child_properties_last
 // D4rt test script: Tests AnimatedTheme from material
 // Shows Theme widget with different ThemeData configurations
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // Helper to build a section header
 Widget buildSectionHeader(String title) {

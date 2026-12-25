@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ============================================================================
 // ScrollDecelerationRate — Deep Visual Demo ("Deceleration Rate Dyno")
@@ -14,7 +14,7 @@ import 'package:flutter/material.dart';
 // Entrypoint: dynamic build(BuildContext context) returning a MaterialApp.
 //
 // This file is a d4rt AST harness script — there is no main() and no runApp().
-// It imports only package:flutter/material.dart; debugPrint is re-exported.
+// It imports only package:material_ui/material_ui.dart; debugPrint is re-exported.
 // ============================================================================
 
 // ----------------------------------------------------------------------------

@@ -4,7 +4,7 @@
 // localDelta showcase, hover-vs-move comparison, MouseRegion integration,
 // cursor showcase, construction sample, real-world usage, caveats and footer.
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   // ============================================================

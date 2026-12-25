@@ -3,7 +3,7 @@
 //                COMPASS CINNABAR --- Scaffold (advanced features)
 // =============================================================================
 //
-//  TARGET WIDGET .... Scaffold  (package:flutter/material.dart)
+//  TARGET WIDGET .... Scaffold  (package:material_ui/material_ui.dart)
 //
 //  CONTEXT .......... Scaffold is the Material visual chassis. It owns the
 //                     "page slots" of a Material screen: the AppBar at the
@@ -91,7 +91,7 @@
 //
 // =============================================================================
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ---------------------------------------------------------------------------
 //  PALETTE  ---  Compass Cinnabar

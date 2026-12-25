@@ -5,7 +5,7 @@
 // =============================================================================
 //
 // This file is a long-form, hand-authored, analyzer-clean exploration of the
-// `NotchedShape` family of classes from package:flutter/material.dart. It
+// `NotchedShape` family of classes from package:material_ui/material_ui.dart. It
 // focuses on the abstract `NotchedShape` API, its two concrete subclasses
 // (`CircularNotchedRectangle` and `AutomaticNotchedShape`), and the geometric
 // contract behind `getOuterPath(Rect host, Rect? guest)`.
@@ -38,14 +38,14 @@
 //  15.  Footer
 //
 // Constraints:
-//   * Single import: package:flutter/material.dart.
+//   * Single import: package:material_ui/material_ui.dart.
 //   * No setState / AnimationController / Timer / Future / Stream / async.
 //   * No controllers of any kind. Pure declarative widget tree.
 //   * Color.withValues(alpha: ...) for translucent colors.
 //
 // =============================================================================
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // -----------------------------------------------------------------------------
 // Palette

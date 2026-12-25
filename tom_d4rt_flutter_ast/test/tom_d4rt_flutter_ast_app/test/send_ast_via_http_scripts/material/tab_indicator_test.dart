@@ -63,7 +63,7 @@
 //
 // Palette: deep navy + amber + coral. Each cell uses a unique decoration.
 // =====================================================================
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ---------------------------------------------------------------------
 // Palette - dark navy primary, amber accent, coral highlights, paper

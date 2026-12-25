@@ -1,8 +1,8 @@
 // ignore_for_file: avoid_print, deprecated_member_use, sort_child_properties_last
 // D4rt test script: Tests CupertinoTheme brightness cascade, MaterialBasedCupertinoThemeData, NoDefaultCupertinoThemeData
 // Deep Demo: Visual demonstration of brightness handling, material<->cupertino bridging, system color resolution
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('Cupertino Themes Batch 4 Deep Demo executing');

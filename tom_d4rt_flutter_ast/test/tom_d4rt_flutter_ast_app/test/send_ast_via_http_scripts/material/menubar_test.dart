@@ -6,7 +6,7 @@
 // MenuStyle, MenuAnchor, and the surrounding menu APIs. Open-state panels
 // are rendered as static Containers so the showcase remains a pure
 // snapshot (no interactivity, no controllers, no async).
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
 dynamic build(BuildContext context) {

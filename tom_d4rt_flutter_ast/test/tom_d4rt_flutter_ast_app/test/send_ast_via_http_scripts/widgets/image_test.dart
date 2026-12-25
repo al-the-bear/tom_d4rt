@@ -10,7 +10,7 @@
 
 import 'dart:math' as math;
 import 'dart:typed_data';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // =============================================================================
 // PALETTE CONSTANTS - one signature palette per atelier room. The Image

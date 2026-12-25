@@ -3,7 +3,7 @@
 // Demonstrates RawDialogRoute: a low-level ModalRoute that displays
 // content over a modal barrier. Unlike DialogRoute (Material), this gives
 // full control over the barrier, transition, and content presentation.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('RawDialogRoute Deep Demo executing');

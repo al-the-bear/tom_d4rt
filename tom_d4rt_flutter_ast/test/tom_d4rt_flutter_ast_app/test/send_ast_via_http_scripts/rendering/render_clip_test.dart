@@ -5,7 +5,7 @@
 // Builds each clip render object around a fixed-size child and reads its
 // clip behaviour and dry layout; the clip itself applies when painting, which
 // needs an attached render tree.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/rendering.dart';
 
 RenderBox _box() => RenderConstrainedBox(

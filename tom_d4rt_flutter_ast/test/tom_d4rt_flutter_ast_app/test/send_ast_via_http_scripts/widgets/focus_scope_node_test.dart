@@ -4,7 +4,7 @@
 // focus system. Covers how it groups FocusNodes, manages traversal
 // order, handles autofocus, interacts with FocusScope widget,
 // and enables keyboard navigation in complex UIs.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('FocusScopeNode Deep Demo executing');

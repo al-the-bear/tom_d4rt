@@ -3,7 +3,7 @@
 // Wires real CupertinoTextField widgets configured with the touch-style
 // iOS handle controls so the harness reader can interact with the live
 // selection bubble + draggable handles.
-import 'package:flutter/cupertino.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:flutter/services.dart';
 
 // ============================================================================

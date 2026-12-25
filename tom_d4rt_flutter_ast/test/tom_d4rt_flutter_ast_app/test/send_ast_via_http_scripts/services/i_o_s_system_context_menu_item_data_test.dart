@@ -1,7 +1,7 @@
 // ignore_for_file: avoid_print
 // D4rt deep demo: IOSSystemContextMenuItemData — data model for iOS-native
 // system context menu items (copy, paste, look up, share, etc.).
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   // ─── Ruby / Garnet palette ───

@@ -24,7 +24,7 @@
 // Each scenario reads and writes a single `RestorableInt`. None of them
 // touch nullability — they are all about *interpretation* of numbers.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/foundation.dart';
 
 // Entry point for the d4rt harness. Returns a `MaterialApp` directly so the

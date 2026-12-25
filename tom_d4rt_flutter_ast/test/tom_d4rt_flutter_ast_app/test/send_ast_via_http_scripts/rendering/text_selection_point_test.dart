@@ -2,7 +2,7 @@
 // Deep demo: TextSelectionPoint
 // Demonstrates the TextSelectionPoint class — an immutable value carrying
 // the screen position and text direction of a selection handle endpoint.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ─── palette: Deep Green / Mint ───────────────────────────────────
 const Color _ptGreen = Color(0xFF1B5E20);

@@ -34,7 +34,7 @@
 //     / AnimationController. 100% static.
 //   * No inline `// ignore:` comments. One file-level ignore header above.
 //   * `const` is dropped from any list that contains a non-const child.
-//   * Only `flutter/material.dart`, `flutter/widgets.dart`,
+//   * Only `material_ui/material_ui.dart`, `flutter/widgets.dart`,
 //     `flutter/painting.dart`, `flutter/foundation.dart`,
 //     `flutter/rendering.dart`, `dart:math`, `dart:ui` are imported.
 //   * Helper widgets and painters are private.
@@ -43,7 +43,7 @@ import 'dart:math' as math;
 import 'dart:ui' as ui;
 
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ─────────────────────────────────────────────────────────────────────────
 // Palette + constants for the poster.

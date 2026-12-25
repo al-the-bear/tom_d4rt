@@ -3,7 +3,7 @@
 // semantics tree visualization on top of its child, showing labels, rects,
 // and actions. Deep Demo: Concept, how it works, constructor, live demo,
 // interpretation guide, comparison with tools, practical uses, summary.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('SemanticsDebugger Deep Demo executing');

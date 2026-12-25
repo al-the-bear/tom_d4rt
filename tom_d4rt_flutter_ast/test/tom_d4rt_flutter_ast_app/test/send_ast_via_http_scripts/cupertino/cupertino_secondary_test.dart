@@ -14,8 +14,8 @@
 // onPressed/onTap/onChanged callbacks empty `() {}` or `(v) {}`, no
 // TextEditingController, no Tween.animate().value, must pass `dart analyze`
 // with zero issues.
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart' show Icons;
+import 'package:cupertino_ui/cupertino_ui.dart';
+import 'package:material_ui/material_ui.dart' show Icons;
 
 dynamic build(BuildContext context) {
   return CupertinoApp(

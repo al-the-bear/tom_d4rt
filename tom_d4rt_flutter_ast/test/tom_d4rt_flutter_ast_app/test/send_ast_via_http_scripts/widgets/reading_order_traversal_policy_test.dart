@@ -5,7 +5,7 @@
 // top-to-bottom, start-to-end (respecting Directionality).
 // Covers the band algorithm, LTR vs RTL, nesting with
 // FocusTraversalGroup, and practical navigation patterns.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('ReadingOrderTraversalPolicy Deep Demo executing');

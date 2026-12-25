@@ -5,7 +5,7 @@
 // class hierarchy, properties, relationship with ListWheelScrollView,
 // scroll physics integration, real-world patterns, and comparison with
 // regular ScrollMetrics.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('FixedExtentMetrics Deep Demo executing');

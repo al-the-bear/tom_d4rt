@@ -24,7 +24,7 @@
 //   7. Recipes (text editor / drawing app / form rollback)
 //   8. Pitfalls and gotchas
 //   9. Footer with file path + ASCII summary box
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
 dynamic build(BuildContext context) {

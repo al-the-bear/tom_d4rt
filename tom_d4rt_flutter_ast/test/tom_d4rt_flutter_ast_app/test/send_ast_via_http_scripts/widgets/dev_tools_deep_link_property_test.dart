@@ -1,6 +1,6 @@
 // ignore_for_file: avoid_print
 // Deep demo: DevToolsDeepLinkProperty — diagnostics deep linking for DevTools
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ─────────────────────────────────────────────────────────────
 // Color palette: Slate Blue / Ice Silver

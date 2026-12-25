@@ -5,7 +5,7 @@
 // vertical alignment control and integrates with the Table layout
 // algorithm. Each child of a TableRow should be wrapped in a TableCell
 // when custom alignment or spanning behavior is needed.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('TableCell Deep Demo executing');

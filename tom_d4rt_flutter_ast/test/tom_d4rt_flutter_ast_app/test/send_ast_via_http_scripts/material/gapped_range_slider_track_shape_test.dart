@@ -20,7 +20,7 @@
 //
 // Each section is delimited by a banner comment to help reviewers navigate.
 // =============================================================================
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // -----------------------------------------------------------------------------
 // Section palettes — each major demo has its own colour family so the eye can

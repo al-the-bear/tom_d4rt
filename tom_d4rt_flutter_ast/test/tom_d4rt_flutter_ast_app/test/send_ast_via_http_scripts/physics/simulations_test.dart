@@ -4,7 +4,7 @@
 // spring (under/critical/over-damped), scroll spring, bouncing scroll, and
 // clamping scroll. Computes real .x(t)/.dx(t)/.isDone(t) values and plots
 // them as bar charts, line indicators and comparison panels.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/physics.dart';
 
 dynamic build(BuildContext context) {

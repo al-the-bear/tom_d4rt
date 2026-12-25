@@ -5,7 +5,7 @@
 // how route transitions animate when the route stack changes. Covers
 // resolution logic, push/pop behavior, custom delegates, and how it
 // compares to Navigator 1.0 transitions.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('DefaultTransitionDelegate Deep Demo executing');

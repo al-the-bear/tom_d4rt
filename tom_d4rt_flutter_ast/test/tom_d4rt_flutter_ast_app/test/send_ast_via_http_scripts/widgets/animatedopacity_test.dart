@@ -36,7 +36,7 @@
 // Duration.zero, and FadeTransition instances use
 // AlwaysStoppedAnimation<double>(t).
 // =====================================================================
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'dart:ui' as ui;
 
 // ---------------------------------------------------------------------

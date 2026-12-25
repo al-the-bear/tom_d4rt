@@ -3,7 +3,7 @@
 // FlippedCurve transforms any curve by flipping it around both axes
 // Formula: flipped(t) = 1 - original(1 - t)
 import 'dart:math' as math;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print(

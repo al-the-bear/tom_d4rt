@@ -5,7 +5,7 @@
 // NavigationDrawerTheme, BottomNavigationBarTheme, TabBarTheme, AppBarTheme)
 // rendered as a single scroll of recipe cards, palette swatches and side-by-side
 // comparison grids.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ============================================================================
 // PALETTE TOKENS

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // Local shim — ChangeNotifier mixin not available in D4rt bridge
 mixin _ChangeNotifierShim {

@@ -10,7 +10,7 @@
 // bitmask layout. No StatefulWidget, no setState, no Listener — the script
 // only constructs PointerMoveEvent values directly and renders their data.
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ============================================================================
 // Top-level palette — a deep ocean-blue + amber accent scheme picked so this

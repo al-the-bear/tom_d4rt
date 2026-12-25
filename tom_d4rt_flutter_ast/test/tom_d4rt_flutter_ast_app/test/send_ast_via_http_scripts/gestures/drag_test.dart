@@ -4,7 +4,7 @@
 // MultiDragGestureRecognizer hands out: update(DragUpdateDetails),
 // end(DragEndDetails), and cancel(). This demo visualises the lifecycle, the
 // payload structures, recipes for implementing it, and pitfalls.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/gestures.dart';
 
 dynamic build(BuildContext context) {

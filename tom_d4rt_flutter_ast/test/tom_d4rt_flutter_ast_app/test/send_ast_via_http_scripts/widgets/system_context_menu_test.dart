@@ -4,7 +4,7 @@
 // native context menu (right-click / long-press menu) with system actions
 // like Cut, Copy, Paste, and Select All. It bridges Flutter to the OS
 // context menu system, supporting iOS, Android, and desktop platforms.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 dynamic build(BuildContext context) {
   print('SystemContextMenu Deep Demo executing');
