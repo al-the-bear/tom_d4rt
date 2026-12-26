@@ -36,7 +36,7 @@ Every name the bridges register for `foundation` (68), with its tier and the cor
 | 24 | ErrorHint | class | Important | ✅ | foundation/error_hint_summary_test.dart |
 | 25 | ErrorSpacer | class | Hardly Relevant | ✅ | foundation/error_spacer_test.dart |
 | 26 | ErrorSummary | class | Important | ✅ | foundation/error_hint_summary_test.dart |
-| 27 | Factory | class | Hardly Relevant | ✅ | foundation/foundation_misc_adv_test.dart, rendering/render_app_kit_view_test.dart, retest/widgets/android_view_surface_test.dart, +1 |
+| 27 | Factory | class | Hardly Relevant | ✅ | foundation/foundation_misc_adv_test.dart, rendering/render_app_kit_view_test.dart, retest/widgets/android_view_surface_test.dart, +2 |
 | 28 | FlagProperty | class | Hardly Relevant | ✅ | foundation/diagnosticable_test.dart, foundation/diagnosticable_tree_mixin_test.dart, foundation/diagnosticable_tree_node_test.dart, +6 |
 | 29 | FlagsSummary | class | Hardly Relevant | ✅ | foundation/flags_summary_test.dart |
 | 30 | FlutterError | class | Important | ✅ | foundation/error_hint_summary_test.dart, widgets/inherited_theme_test.dart, widgets/inherited_widget_test.dart, +1 |

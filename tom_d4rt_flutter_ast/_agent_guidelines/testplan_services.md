@@ -4,9 +4,9 @@
 
 Every name the bridges register for `services` (142), with its tier and the corpus scripts that use it. Status: ✅ a script a running corpus test sends uses the class in its code; 🟨 only scripts no running test sends (skipped or not wired) use it; ⬜ no script uses it. "Used" means named in code - not in a comment or a string, and not as a class the script declares itself.
 
-- **Exercised:** 105 of 142 (73.9%)
+- **Exercised:** 106 of 142 (74.6%)
 - **Used only by scripts no running test sends:** 0
-- **Not used by any script:** 37
+- **Not used by any script:** 36
 
 | # | Name | Kind | Tier | Status | Scripts |
 | --- | --- | --- | --- | --- | --- |
@@ -65,7 +65,7 @@ Every name the bridges register for `services` (142), with its tier and the corp
 | 53 | KeyEvent | class | Hardly Relevant | ✅ | services/key_message_test.dart, services/keyboard_test.dart, widgets/do_nothing_and_stop_propagation_intent_test.dart, +5 |
 | 54 | KeyRepeatEvent | class | Hardly Relevant | ✅ | services/key_message_test.dart, services/key_repeat_event_test.dart, services/keyboard_test.dart, +2 |
 | 55 | KeyUpEvent | class | Hardly Relevant | ✅ | services/key_message_test.dart, services/key_repeat_event_test.dart, services/key_up_event_test.dart, +3 |
-| 56 | KeyboardInsertedContent | class | Important | ✅ | services/keyboard_inserted_content_test.dart |
+| 56 | KeyboardInsertedContent | class | Important | ✅ | services/keyboard_inserted_content_test.dart, widgets/text_selection_overlays_test.dart |
 | 57 | KeyboardKey | class | Hardly Relevant | ⬜ | |
 | 58 | KeyboardLockMode | enum | Hardly Relevant | ✅ | services/keyboard_lock_mode_test.dart, services/keyboard_test.dart |
 | 59 | LengthLimitingTextInputFormatter | class | Essential | ✅ | cupertino/textfield_test.dart, services/services_advanced_test.dart, services/text_editing_value_test.dart |
@@ -88,7 +88,7 @@ Every name the bridges register for `services` (142), with its tier and the corp
 | 76 | PhysicalKeyboardKey | class | Important | ✅ | services/key_events_test.dart, services/key_helper_test.dart, services/key_message_test.dart, +10 |
 | 77 | PlatformAssetBundle | class | Secondary | ⬜ | |
 | 78 | PlatformException | class | Hardly Relevant | ✅ | services/platform_channels_test.dart, services/platform_exception_test.dart |
-| 79 | PlatformViewController | class | Secondary | ⬜ | |
+| 79 | PlatformViewController | class | Secondary | ✅ | widgets/platform_view_link_surface_test.dart |
 | 80 | PlatformViewsRegistry | class | Secondary | ⬜ | |
 | 81 | PlatformViewsService | class | Secondary | ✅ | retest/widgets/android_view_surface_test.dart |
 | 82 | PredictiveBackEvent | class | Secondary | ⬜ | |

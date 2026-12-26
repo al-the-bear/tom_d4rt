@@ -56,7 +56,7 @@ Every name the bridges register for `gestures` (97), with its tier and the corpu
 | 44 | MultitouchDragStrategy | enum | Hardly Relevant | ✅ | gestures/drag_gesture_recognizer_test.dart, gestures/gesture_callbacks_adv_test.dart, gestures/multitouch_drag_strategy_test.dart |
 | 45 | NativeHitTestTarget | class | Hardly Relevant | ✅ | gestures/native_hit_test_target_test.dart |
 | 46 | OffsetPair | class | Hardly Relevant | ✅ | gestures/offset_pair_test.dart, gestures/primary_pointer_gesture_recognizer_test.dart, gestures/tap_force_test.dart |
-| 47 | OneSequenceGestureRecognizer | class | Hardly Relevant | ✅ | gestures/one_sequence_gesture_recognizer_test.dart, rendering/render_app_kit_view_test.dart, retest/widgets/android_view_surface_test.dart, +1 |
+| 47 | OneSequenceGestureRecognizer | class | Hardly Relevant | ✅ | gestures/one_sequence_gesture_recognizer_test.dart, rendering/render_app_kit_view_test.dart, retest/widgets/android_view_surface_test.dart, +2 |
 | 48 | PanGestureRecognizer | class | Important | ✅ | gestures/drag_gesture_recognizer_test.dart, gestures/one_sequence_gesture_recognizer_test.dart, gestures/recognizers_test.dart, +3 |
 | 49 | PointerAddedEvent | class | Hardly Relevant | ✅ | gestures/pointer_added_event_test.dart, gestures/pointer_event_resampler_test.dart |
 | 50 | PointerCancelEvent | class | Hardly Relevant | ✅ | gestures/pointer_cancel_event_test.dart, gestures/tap_force_test.dart, rendering/render_pointer_listener_test.dart, +1 |

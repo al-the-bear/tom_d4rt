@@ -643,4 +643,43 @@ void main() {
       );
     });
   });
+
+  group('Widgets: text selection and platform views (addtest_extended16)', () {
+    // TextFieldTapRegion, TextSelectionGestureDetector,
+    // ContentInsertionConfiguration, SelectionOverlay, TextSelectionOverlay
+    // (the last checked by throwing in the Builder after the field)
+    test('widgets/text_selection_overlays_test.dart', () async {
+      final result = await SendTestRunner.send(
+        'widgets/text_selection_overlays_test.dart',
+      );
+      SendTestRunner.expectSuccess(result);
+      expect(
+        result.output,
+        containsAll(<String>[
+          'groupId is EditableText: true',
+          'behavior: HitTestBehavior.opaque',
+          'accepts image/png: true',
+          'fadeDuration: 0:00:00.150000',
+          'checked in the Builder after the field',
+        ]),
+      );
+    });
+    // PlatformViewLink, PlatformViewSurface (built, not mounted: a native view
+    // needs the platform)
+    test('widgets/platform_view_link_surface_test.dart', () async {
+      final result = await SendTestRunner.send(
+        'widgets/platform_view_link_surface_test.dart',
+      );
+      SendTestRunner.expectSuccess(result);
+      expect(
+        result.output,
+        containsAll(<String>[
+          'viewType: corpus/native-view',
+          'is StatefulWidget: true',
+          'surface factory kept: true',
+          'hit test behaviors: 3',
+        ]),
+      );
+    });
+  });
 }

@@ -4,7 +4,7 @@
 
 The bridged names the priority files classify as Secondary. Status: ✅ a script a running corpus test sends uses the class in its code; 🟨 only scripts no running test sends (skipped or not wired) use it; ⬜ no script uses it. "Used" means named in code - not in a comment or a string, and not as a class the script declares itself.
 
-- **Exercised:** 481 of 559 (86.0%)
+- **Exercised:** 489 of 559 (87.5%)
 
 ## animation (4)
 
@@ -424,7 +424,7 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 | LiveText | Live text | ⬜ | |
 | NetworkAssetBundle | Network assets | ✅ | services/network_asset_bundle_test.dart |
 | PlatformAssetBundle | Platform assets | ⬜ | |
-| PlatformViewController | View controller | ⬜ | |
+| PlatformViewController | View controller | ✅ | widgets/platform_view_link_surface_test.dart |
 | PlatformViewsRegistry | View registry | ⬜ | |
 | PlatformViewsService | Platform views | ✅ | retest/widgets/android_view_surface_test.dart |
 | PredictiveBackEvent | Predictive back | ⬜ | |
@@ -475,7 +475,7 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 | ComponentElement | Component element | ✅ | widgets/component_elements_test.dart |
 | CompositedTransformFollower | Transform follower | ✅ | rendering/follower_layer_test.dart, rendering/render_follower_layer_test.dart, rendering/render_leader_follower_test.dart, +3 |
 | CompositedTransformTarget | Transform target | ✅ | rendering/follower_layer_test.dart, rendering/render_follower_layer_test.dart, rendering/render_leader_follower_test.dart, +3 |
-| ContentInsertionConfiguration | Content insertion | ⬜ | |
+| ContentInsertionConfiguration | Content insertion | ✅ | widgets/text_selection_overlays_test.dart |
 | ContextMenuButtonItem | Context menu | ✅ | cupertino/cupertino_spell_check_suggestions_toolbar_test.dart, cupertino/cupertino_text_selection_controls_test.dart, material/selection_area_state_test.dart, +3 |
 | ContextMenuController | Menu controller | ✅ | widgets/context_menu_test.dart |
 | DefaultAssetBundle | Asset bundle | ✅ | widgets/default_asset_bundle_test.dart, widgets/raw_widgets_test.dart |
@@ -484,7 +484,7 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 | Directionality | Text direction | ✅ | cupertino/class_test.dart, cupertino/cupertino_list_tile_chevron_test.dart, cupertino/datepicker_modes_test.dart, +69 |
 | DisplayFeatureSubScreen | Foldable screen | ✅ | widgets/display_feature_sub_screen_test.dart, widgets/display_feature_test.dart |
 | DualTransitionBuilder | Dual transition | ✅ | widgets/dual_transition_builder_test.dart |
-| EditableTextState | Editable state | ✅ | services/spell_check_service_test.dart, services/text_boundary_test.dart, widgets/i_o_s_system_context_menu_item_copy_test.dart, +4 |
+| EditableTextState | Editable state | ✅ | services/spell_check_service_test.dart, services/text_boundary_test.dart, widgets/i_o_s_system_context_menu_item_copy_test.dart, +5 |
 | Element | Widget element | ✅ | widgets/component_elements_test.dart, widgets/proxy_elements_test.dart, widgets/render_object_elements_test.dart, +5 |
 | FadeInImage | Fade-in images | ✅ | widgets/fade_in_image_test.dart |
 | FixedExtentMetrics | Extent metrics | ✅ | widgets/viewports_semantics_metrics_test.dart |
@@ -537,8 +537,8 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 | PlatformMenuItem | Menu item | ✅ | services/restoration_platform_test.dart, widgets/platform_menu_bar_test.dart, widgets/platform_menu_item_group_test.dart, +3 |
 | PlatformMenuItemGroup | Menu group | ✅ | services/restoration_platform_test.dart, widgets/platform_menu_bar_test.dart, widgets/platform_menu_item_group_test.dart, +3 |
 | PlatformProvidedMenuItem | Platform item | ✅ | services/restoration_platform_test.dart |
-| PlatformViewLink | View link | ⬜ | |
-| PlatformViewSurface | View surface | ⬜ | |
+| PlatformViewLink | View link | ✅ | widgets/platform_view_link_surface_test.dart |
+| PlatformViewSurface | View surface | ✅ | widgets/platform_view_link_surface_test.dart |
 | PopScope | Navigation pop | ✅ | widgets/pop_entry_test.dart, widgets/pop_scope_test.dart, widgets/raw_widgets_test.dart |
 | PositionedDirectional | RTL positioned | ✅ | widgets/directionality_test.dart, widgets/positioned_directional_test.dart, widgets/positioned_test.dart, +1 |
 | PrimaryScrollController | Primary controller | ✅ | widgets/primary_scroll_controller_test.dart, widgets/scroll_behavior_test.dart, widgets/scroll_controllers_types_test.dart, +1 |
@@ -576,7 +576,7 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 | SelectableRegion | Selectable region | ✅ | rendering/selection_registrar_content_test.dart, widgets/selectable_region_state_test.dart, widgets/static_selection_container_delegate_test.dart |
 | SelectionContainer | Selection container | ✅ | rendering/selection_registrar_content_test.dart, widgets/selection_container_test.dart, widgets/selection_registrar_scope_test.dart, +1 |
 | SelectionListener | Selection listener | ✅ | widgets/selection_details_test.dart, widgets/selection_listener_test.dart |
-| SelectionOverlay | Selection overlay | ⬜ | |
+| SelectionOverlay | Selection overlay | ✅ | widgets/text_selection_overlays_test.dart |
 | ShaderMask | Shader masking | ✅ | dart_ui/blend_mode_test.dart, dart_ui/clip_r_rect_engine_layer_test.dart, dart_ui/image_shader_test.dart, +11 |
 | SharedAppData | Shared app data | ✅ | widgets/widgets_app_title_shared_data_test.dart |
 | ShrinkWrappingViewport | Shrink viewport | ✅ | widgets/viewports_semantics_metrics_test.dart |
@@ -609,11 +609,11 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 | TableRow | Table row | ✅ | cupertino/cupertino_linear_activity_indicator_test.dart, cupertino/dialog_test.dart, cupertino/route_test.dart, +194 |
 | TapRegion | Tap region | ✅ | retest/widgets/render_tap_region_surface_test.dart, widgets/raw_menu_anchor_group_test.dart, widgets/raw_menu_anchor_test.dart, +3 |
 | TapRegionSurface | Tap surface | ✅ | retest/widgets/render_tap_region_surface_test.dart, widgets/render_tap_region_surface_test.dart, widgets/render_tap_region_test.dart |
-| TextFieldTapRegion | Text tap region | ⬜ | |
+| TextFieldTapRegion | Text tap region | ✅ | widgets/text_selection_overlays_test.dart |
 | TextMagnifierConfiguration | Text magnifier | ✅ | material/selection_area_state_test.dart, widgets/text_editing_adv_test.dart, widgets/text_magnifier_configuration_test.dart |
 | TextSelectionControls | Selection controls | ✅ | cupertino/cupertino_desktop_text_selection_controls_test.dart, cupertino/cupertino_text_selection_handle_controls_test.dart, widgets/text_selection_controls_test.dart, +1 |
-| TextSelectionGestureDetector | Selection gestures | ⬜ | |
-| TextSelectionOverlay | Selection overlay | ⬜ | |
+| TextSelectionGestureDetector | Selection gestures | ✅ | widgets/text_selection_overlays_test.dart |
+| TextSelectionOverlay | Selection overlay | ✅ | widgets/text_selection_overlays_test.dart |
 | TextSelectionToolbarAnchors | Toolbar anchors | ✅ | cupertino/cupertino_spell_check_suggestions_toolbar_test.dart, cupertino/toolbar_test.dart, widgets/context_menu_test.dart, +1 |
 | TickerMode | Ticker mode | ✅ | widgets/implicit_animation_ticker_mode_test.dart |
 | TickerProviderStateMixin | Ticker mixin | ✅ | rendering/render_abstract_viewport_test.dart, retest/rendering/render_animated_size_state_test.dart, widgets/animation_test.dart, +40 |
@@ -627,7 +627,7 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 | ViewAnchor | View anchor | ✅ | widgets/views_anchor_collection_test.dart |
 | ViewCollection | View collection | ✅ | widgets/views_anchor_collection_test.dart |
 | Viewport | Viewport widget | ✅ | widgets/viewports_semantics_metrics_test.dart |
-| Widget | Widget base | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_behavior_test.dart, +2039 |
+| Widget | Widget base | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_behavior_test.dart, +2040 |
 | WidgetInspector | Widget inspector | ✅ | widgets/widget_inspector_test.dart |
 | WidgetSpan | Widget in text | ✅ | dart_ui/placeholder_alignment_test.dart, painting/inline_span_semantics_information_test.dart, painting/inline_span_test.dart, +15 |
 | WidgetsApp | Widgets app | ✅ | widgets/widgets_app_title_shared_data_test.dart |

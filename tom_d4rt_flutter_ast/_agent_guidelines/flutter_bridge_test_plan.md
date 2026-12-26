@@ -26,10 +26,10 @@ Measured by `tool/testplan_report.dart` from the bridges and the corpus. A name 
 | [rendering](testplan_rendering.md) | 272 | 220 | 0 | 52 | 80.9% |
 | [scheduler](testplan_scheduler.md) | 9 | 8 | 0 | 1 | 88.9% |
 | [semantics](testplan_semantics.md) | 27 | 24 | 0 | 3 | 88.9% |
-| [services](testplan_services.md) | 142 | 105 | 0 | 37 | 73.9% |
+| [services](testplan_services.md) | 142 | 106 | 0 | 36 | 74.6% |
 | [vector_math](testplan_vector_math.md) | 19 | 1 | 1 | 17 | 5.3% |
-| [widgets](testplan_widgets.md) | 777 | 606 | 1 | 170 | 78.0% |
-| **Total** | **2516** | **1851** | **4** | **661** | **73.6%** |
+| [widgets](testplan_widgets.md) | 777 | 614 | 1 | 162 | 79.0% |
+| **Total** | **2516** | **1860** | **4** | **652** | **73.9%** |
 
 By tier:
 
@@ -37,8 +37,8 @@ By tier:
 | --- | --- | --- | --- |
 | [Essential](testplan_essential.md) | 227 | 227 | 100.0% |
 | [Important](testplan_important.md) | 440 | 438 | 99.5% |
-| [Secondary](testplan_secondary.md) | 559 | 481 | 86.0% |
-| [Hardly Relevant](testplan_hardly_relevant.md) | 1290 | 705 | 54.7% |
+| [Secondary](testplan_secondary.md) | 559 | 489 | 87.5% |
+| [Hardly Relevant](testplan_hardly_relevant.md) | 1290 | 706 | 54.7% |
 
 <!-- testplan_report:end -->
 

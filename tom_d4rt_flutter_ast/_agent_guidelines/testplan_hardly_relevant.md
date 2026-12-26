@@ -4,7 +4,7 @@
 
 The bridged names the priority files classify as Hardly Relevant, and every bridged name they do not classify. Status: ✅ a script a running corpus test sends uses the class in its code; 🟨 only scripts no running test sends (skipped or not wired) use it; ⬜ no script uses it. "Used" means named in code - not in a comment or a string, and not as a class the script declares itself.
 
-- **Exercised:** 705 of 1290 (54.7%)
+- **Exercised:** 706 of 1290 (54.7%)
 
 ## animation (30)
 
@@ -295,7 +295,7 @@ The bridged names the priority files classify as Hardly Relevant, and every brid
 | DoubleProperty | (not classified) | ✅ | foundation/diagnosticable_test.dart, foundation/diagnostics_property_test.dart, foundation/documentation_icon_test.dart, +3 |
 | EnumProperty | (not classified) | ✅ | foundation/diagnostics_property_test.dart, foundation/enum_property_test.dart, foundation/foundation_misc_adv_test.dart |
 | ErrorSpacer | Error formatting | ✅ | foundation/error_spacer_test.dart |
-| Factory | (not classified) | ✅ | foundation/foundation_misc_adv_test.dart, rendering/render_app_kit_view_test.dart, retest/widgets/android_view_surface_test.dart, +1 |
+| Factory | (not classified) | ✅ | foundation/foundation_misc_adv_test.dart, rendering/render_app_kit_view_test.dart, retest/widgets/android_view_surface_test.dart, +2 |
 | FlagProperty | (not classified) | ✅ | foundation/diagnosticable_test.dart, foundation/diagnosticable_tree_mixin_test.dart, foundation/diagnosticable_tree_node_test.dart, +6 |
 | FlagsSummary | (not classified) | ✅ | foundation/flags_summary_test.dart |
 | FlutterMemoryAllocations | Memory tracking | ✅ | foundation/flutter_memory_allocations_test.dart |
@@ -335,7 +335,7 @@ The bridged names the priority files classify as Hardly Relevant, and every brid
 | MultitouchDragStrategy | (not classified) | ✅ | gestures/drag_gesture_recognizer_test.dart, gestures/gesture_callbacks_adv_test.dart, gestures/multitouch_drag_strategy_test.dart |
 | NativeHitTestTarget | (not classified) | ✅ | gestures/native_hit_test_target_test.dart |
 | OffsetPair | (not classified) | ✅ | gestures/offset_pair_test.dart, gestures/primary_pointer_gesture_recognizer_test.dart, gestures/tap_force_test.dart |
-| OneSequenceGestureRecognizer | (not classified) | ✅ | gestures/one_sequence_gesture_recognizer_test.dart, rendering/render_app_kit_view_test.dart, retest/widgets/android_view_surface_test.dart, +1 |
+| OneSequenceGestureRecognizer | (not classified) | ✅ | gestures/one_sequence_gesture_recognizer_test.dart, rendering/render_app_kit_view_test.dart, retest/widgets/android_view_surface_test.dart, +2 |
 | PointerAddedEvent | (not classified) | ✅ | gestures/pointer_added_event_test.dart, gestures/pointer_event_resampler_test.dart |
 | PointerCancelEvent | Pointer cancel | ✅ | gestures/pointer_cancel_event_test.dart, gestures/tap_force_test.dart, rendering/render_pointer_listener_test.dart, +1 |
 | PointerDownEvent | Pointer down | ✅ | gestures/flutter_error_details_for_pointer_event_dispatcher_test.dart, gestures/gesture_arena_manager_test.dart, gestures/gesture_arena_team_test.dart, +14 |
@@ -750,12 +750,12 @@ The bridged names the priority files classify as Hardly Relevant, and every brid
 | FractionalOffsetTween | Offset tween | ✅ | rendering/fractional_offset_tween_test.dart |
 | GranularlyExtendSelectionEvent | Granular extend | ✅ | rendering/granularly_extend_selection_event_test.dart, widgets/selection_types_test.dart |
 | GrowthDirection | (not classified) | ✅ | rendering/growth_direction_test.dart, rendering/render_sliver_proxies_test.dart, rendering/render_slivers_test.dart, +4 |
-| HitTestBehavior | (not classified) | ✅ | cupertino/cupertino_linear_activity_indicator_test.dart, gestures/gesture_callbacks_adv_test.dart, gestures/immediate_multi_drag_gesture_recognizer_test.dart, +43 |
+| HitTestBehavior | (not classified) | ✅ | cupertino/cupertino_linear_activity_indicator_test.dart, gestures/gesture_callbacks_adv_test.dart, gestures/immediate_multi_drag_gesture_recognizer_test.dart, +44 |
 | ImageFilterConfig | Filter config | ⬜ | |
 | ImageFilterContext | Filter context | ⬜ | |
 | ListWheelChildManager | Wheel manager | ⬜ | |
 | MainAxisAlignment | (not classified) | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_behavior_test.dart, +1035 |
-| MainAxisSize | (not classified) | ✅ | animation/animatable_test.dart, animation/animation_lazy_listener_mixin_test.dart, animation/animation_local_listeners_mixin_test.dart, +1030 |
+| MainAxisSize | (not classified) | ✅ | animation/animatable_test.dart, animation/animation_lazy_listener_mixin_test.dart, animation/animation_local_listeners_mixin_test.dart, +1031 |
 | MaxColumnWidth | Max column | ✅ | widgets/table_test.dart, widgets/table_wrap_flow_test.dart |
 | MinColumnWidth | Min column | ✅ | widgets/table_test.dart, widgets/table_wrap_flow_test.dart |
 | MultiChildLayoutParentData | (not classified) | ✅ | rendering/render_custom_layout_boxes_test.dart |
@@ -765,7 +765,7 @@ The bridged names the priority files classify as Hardly Relevant, and every brid
 | PersistentHeaderShowOnScreenConfiguration | Show on screen | ✅ | rendering/persistent_header_show_on_screen_configuration_test.dart |
 | PipelineManifold | Pipeline manifold | ⬜ | |
 | PlaceholderSpanIndexSemanticsTag | Placeholder tag | ✅ | rendering/placeholder_span_index_semantics_tag_test.dart |
-| PlatformViewHitTestBehavior | (not classified) | ✅ | rendering/platform_view_hit_test_behavior_test.dart, rendering/render_app_kit_view_test.dart, retest/widgets/android_view_surface_test.dart, +2 |
+| PlatformViewHitTestBehavior | (not classified) | ✅ | rendering/platform_view_hit_test_behavior_test.dart, rendering/render_app_kit_view_test.dart, retest/widgets/android_view_surface_test.dart, +3 |
 | PlatformViewRenderBox | Platform view box | ⬜ | |
 | RenderAbstractViewport | Abstract viewport | ⬜ | |
 | RenderAndroidView | Android view | ⬜ | |
@@ -1172,7 +1172,7 @@ The bridged names the priority files classify as Hardly Relevant, and every brid
 | PlatformMenuDelegate | (not classified) | ⬜ | |
 | PlatformProvidedMenuItemType | (not classified) | ✅ | services/restoration_platform_test.dart |
 | PlatformRouteInformationProvider | (not classified) | ✅ | widgets/route_information_provider_test.dart |
-| PlatformViewCreationParams | (not classified) | ⬜ | |
+| PlatformViewCreationParams | (not classified) | ✅ | widgets/platform_view_link_surface_test.dart |
 | PopEntry | (not classified) | ⬜ | |
 | PopNavigatorRouterDelegateMixin | (not classified) | ✅ | material/materialapp_test.dart |
 | PredictiveBackRoute | (not classified) | ⬜ | |
