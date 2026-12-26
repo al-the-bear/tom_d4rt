@@ -418,4 +418,42 @@ void main() {
           'GEN-141: a relaxer calls an omitted defaulted function parameter as null',
     );
   });
+
+  group('Rendering: layers (addtest_extended10)', () {
+    // ClipRSuperellipseLayer, TextureLayer, PlatformViewLayer,
+    // PerformanceOverlayLayer, LayerHandle
+    test('rendering/layer_kinds_test.dart', () async {
+      final result = await SendTestRunner.send(
+        'rendering/layer_kinds_test.dart',
+      );
+      SendTestRunner.expectSuccess(result);
+      expect(
+        result.output,
+        containsAll(<String>[
+          'clip bounds: Rect.fromLTRB(0.0, 0.0, 80.0, 40.0)',
+          'texture: 7 Rect.fromLTRB(0.0, 0.0, 64.0, 32.0) freeze true FilterQuality.medium',
+          'platform view: 3 Rect.fromLTRB(10.0, 10.0, 110.0, 60.0)',
+          'overlay options: 1',
+          'handle holds OffsetLayer: true',
+          'released: null',
+        ]),
+      );
+    });
+    // RenderLeaderLayer, RenderFollowerLayer
+    test('rendering/render_leader_follower_test.dart', () async {
+      final result = await SendTestRunner.send(
+        'rendering/render_leader_follower_test.dart',
+      );
+      SendTestRunner.expectSuccess(result);
+      expect(
+        result.output,
+        containsAll(<String>[
+          'link leaderSize: Size(60.0, 30.0)',
+          'follower size: Size(40.0, 20.0)',
+          'follower offset: Offset(10.0, 5.0)',
+          'unlinked hit: false',
+        ]),
+      );
+    });
+  });
 }

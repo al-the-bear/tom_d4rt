@@ -201,7 +201,7 @@ The bridged names the priority files classify as Hardly Relevant, and every brid
 | CallbackHandle | Callback registration | ✅ | dart_ui/plugin_utilities_test.dart |
 | ChannelBuffers | Platform channel buffers | ⬜ | |
 | CheckedState | (not classified) | ✅ | dart_ui/checked_state_test.dart |
-| Clip | (not classified) | ✅ | cupertino/button_test.dart, cupertino/cupertino_expansion_tile_test.dart, cupertino/cupertino_list_tile_chevron_test.dart, +300 |
+| Clip | (not classified) | ✅ | cupertino/button_test.dart, cupertino/cupertino_expansion_tile_test.dart, cupertino/cupertino_list_tile_chevron_test.dart, +301 |
 | ClipOp | (not classified) | ✅ | dart_ui/clip_op_test.dart |
 | ClipPathEngineLayer | Clip path layer | ⬜ | |
 | ClipRRectEngineLayer | Clip rounded rect layer | ⬜ | |
@@ -215,7 +215,7 @@ The bridged names the priority files classify as Hardly Relevant, and every brid
 | DisplayFeatureState | (not classified) | ✅ | dart_ui/display_feature_state_test.dart, widgets/display_feature_sub_screen_test.dart, widgets/display_feature_test.dart, +1 |
 | DisplayFeatureType | (not classified) | ✅ | dart_ui/display_feature_type_test.dart, widgets/display_feature_sub_screen_test.dart, widgets/display_feature_test.dart, +1 |
 | EngineLayer | Base engine layer | ✅ | dart_ui/color_filter_engine_layer_test.dart |
-| FilterQuality | (not classified) | ✅ | dart_ui/filter_quality_test.dart, dart_ui/filters_test.dart, dart_ui/paint_test.dart, +13 |
+| FilterQuality | (not classified) | ✅ | dart_ui/filter_quality_test.dart, dart_ui/filters_test.dart, dart_ui/paint_test.dart, +14 |
 | FontStyle | (not classified) | ✅ | animation/animatable_test.dart, animation/animation_mean_test.dart, animation/animation_min_test.dart, +1024 |
 | FragmentProgram | Fragment shader program | ✅ | dart_ui/image_sampler_slot_test.dart |
 | FragmentShader | Fragment shader instance | ✅ | dart_ui/image_sampler_slot_test.dart |
@@ -750,18 +750,18 @@ The bridged names the priority files classify as Hardly Relevant, and every brid
 | FractionalOffsetTween | Offset tween | ✅ | rendering/fractional_offset_tween_test.dart |
 | GranularlyExtendSelectionEvent | Granular extend | ✅ | rendering/granularly_extend_selection_event_test.dart, widgets/selection_types_test.dart |
 | GrowthDirection | (not classified) | ✅ | rendering/growth_direction_test.dart, rendering/render_sliver_proxies_test.dart, rendering/render_slivers_test.dart, +3 |
-| HitTestBehavior | (not classified) | ✅ | cupertino/cupertino_linear_activity_indicator_test.dart, gestures/gesture_callbacks_adv_test.dart, gestures/immediate_multi_drag_gesture_recognizer_test.dart, +41 |
+| HitTestBehavior | (not classified) | ✅ | cupertino/cupertino_linear_activity_indicator_test.dart, gestures/gesture_callbacks_adv_test.dart, gestures/immediate_multi_drag_gesture_recognizer_test.dart, +42 |
 | ImageFilterConfig | Filter config | ⬜ | |
 | ImageFilterContext | Filter context | ⬜ | |
 | ListWheelChildManager | Wheel manager | ⬜ | |
 | MainAxisAlignment | (not classified) | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_behavior_test.dart, +1036 |
-| MainAxisSize | (not classified) | ✅ | animation/animatable_test.dart, animation/animation_lazy_listener_mixin_test.dart, animation/animation_local_listeners_mixin_test.dart, +1026 |
+| MainAxisSize | (not classified) | ✅ | animation/animatable_test.dart, animation/animation_lazy_listener_mixin_test.dart, animation/animation_local_listeners_mixin_test.dart, +1027 |
 | MaxColumnWidth | Max column | ✅ | widgets/table_test.dart, widgets/table_wrap_flow_test.dart |
 | MinColumnWidth | Min column | ✅ | widgets/table_test.dart, widgets/table_wrap_flow_test.dart |
 | MultiChildLayoutParentData | (not classified) | ✅ | rendering/render_custom_layout_boxes_test.dart |
 | OverScrollHeaderStretchConfiguration | Stretch config | ⬜ | |
 | OverflowBoxFit | (not classified) | ⬜ | |
-| PerformanceOverlayOption | (not classified) | ✅ | rendering/performance_overlay_option_test.dart |
+| PerformanceOverlayOption | (not classified) | ✅ | rendering/layer_kinds_test.dart, rendering/performance_overlay_option_test.dart |
 | PersistentHeaderShowOnScreenConfiguration | Show on screen | ✅ | rendering/persistent_header_show_on_screen_configuration_test.dart |
 | PipelineManifold | Pipeline manifold | ⬜ | |
 | PlaceholderSpanIndexSemanticsTag | Placeholder tag | ✅ | rendering/placeholder_span_index_semantics_tag_test.dart |
@@ -995,7 +995,7 @@ The bridged names the priority files classify as Hardly Relevant, and every brid
 | ChildBackButtonDispatcher | Child dispatcher | ✅ | retest/widgets/back_button_listener_test.dart, widgets/child_back_button_dispatcher_test.dart |
 | ChildVicinity | Child location | ✅ | widgets/render_two_dimensional_viewport_test.dart, widgets/two_dimensional_child_builder_delegate_test.dart, widgets/two_dimensional_child_delegate_test.dart, +3 |
 | ClampingScrollSimulation | Clamp sim | ✅ | physics/simulations_test.dart, physics/spring_test.dart, widgets/clamping_scroll_simulation_test.dart, +1 |
-| ClipRSuperellipse | (not classified) | ✅ | dart_ui/clip_r_superellipse_engine_layer_test.dart, rendering/render_clip_r_superellipse_test.dart, widgets/clip_r_superellipse_test.dart |
+| ClipRSuperellipse | (not classified) | ✅ | dart_ui/clip_r_superellipse_engine_layer_test.dart, rendering/layer_kinds_test.dart, rendering/render_clip_r_superellipse_test.dart, +1 |
 | ClipboardStatus | (not classified) | ✅ | widgets/text_selection_controls_test.dart |
 | ClipboardStatusNotifier | Clipboard status | ⬜ | |
 | ConnectionState | (not classified) | ✅ | widgets/futurebuilder_test.dart |

@@ -4,7 +4,7 @@
 
 The bridged names the priority files classify as Secondary. Status: ✅ a script a running corpus test sends uses the class in its code; 🟨 only scripts no running test sends (skipped or not wired) use it; ⬜ no script uses it. "Used" means named in code - not in a comment or a string, and not as a class the script declares itself.
 
-- **Exercised:** 440 of 559 (78.7%)
+- **Exercised:** 447 of 559 (80.0%)
 
 ## animation (4)
 
@@ -54,7 +54,7 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 | PlatformDispatcher | Platform events | ✅ | dart_ui/dart_ui_advanced_test.dart, dart_ui/display_test.dart, dart_ui/flutter_view_test.dart, +4 |
 | PointerData | Touch/mouse events | ✅ | dart_ui/dart_ui_misc_adv_test.dart, dart_ui/pointer_data_packet_test.dart, dart_ui/pointer_data_test.dart |
 | PointerDataPacket | Batched pointer events | ✅ | dart_ui/dart_ui_misc_adv_test.dart, dart_ui/pointer_data_packet_test.dart |
-| RSuperellipse | Superellipse shapes | ✅ | dart_ui/clip_r_superellipse_engine_layer_test.dart, dart_ui/r_superellipse_test.dart |
+| RSuperellipse | Superellipse shapes | ✅ | dart_ui/clip_r_superellipse_engine_layer_test.dart, dart_ui/r_superellipse_test.dart, rendering/layer_kinds_test.dart |
 | Scene | Rendered scene | ✅ | dart_ui/transform_engine_layer_test.dart |
 | SceneBuilder | Scene graph construction | ✅ | dart_ui/clip_r_superellipse_engine_layer_test.dart, dart_ui/clip_rect_engine_layer_test.dart, dart_ui/color_filter_engine_layer_test.dart, +7 |
 | SemanticsAction | Accessibility actions | ✅ | dart_ui/semantics_action_event_test.dart, dart_ui/semantics_action_test.dart, dart_ui/semantics_update_builder_test.dart, +2 |
@@ -277,9 +277,9 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 | Name | Description | Status | Scripts |
 | --- | --- | --- | --- |
 | BoxHitTestEntry | Box hit entry | ✅ | rendering/box_hit_test_result_test.dart, rendering/relayout_when_system_fonts_change_mixin_test.dart, rendering/render_pointer_proxies_test.dart |
-| BoxHitTestResult | Box hit test | ✅ | gestures/hit_testable_test.dart, rendering/box_hit_test_result_test.dart, rendering/render_aligning_shifted_box_test.dart, +11 |
+| BoxHitTestResult | Box hit test | ✅ | gestures/hit_testable_test.dart, rendering/box_hit_test_result_test.dart, rendering/render_aligning_shifted_box_test.dart, +12 |
 | ClipPathLayer | Clip path layer | ✅ | rendering/clip_path_layer_test.dart, rendering/layers_test.dart |
-| ClipRSuperellipseLayer | Superellipse clip | ⬜ | |
+| ClipRSuperellipseLayer | Superellipse clip | ✅ | rendering/layer_kinds_test.dart |
 | ColorFilterLayer | Color filter layer | ✅ | rendering/color_filter_layer_test.dart, rendering/layers_test.dart |
 | Constraints | Base constraints | ⬜ | |
 | ContainerBoxParentData | Container box data | ✅ | rendering/flow_parent_data_test.dart, rendering/render_box_container_defaults_mixin_test.dart, widgets/render_object_element_test.dart, +1 |
@@ -288,16 +288,16 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 | DebugOverflowIndicatorMixin | Overflow debug | ⬜ | |
 | FollowerLayer | Follower layer | ✅ | rendering/layers_test.dart |
 | KeepAliveParentDataMixin | Keep alive data | ✅ | rendering/sliver_text_wheel_parent_data_test.dart |
-| LayerHandle | Layer handle | ⬜ | |
-| LayerLink | Layer linking | ✅ | rendering/follower_layer_test.dart, rendering/layers_test.dart, rendering/render_follower_layer_test.dart, +3 |
+| LayerHandle | Layer handle | ✅ | rendering/layer_kinds_test.dart |
+| LayerLink | Layer linking | ✅ | rendering/follower_layer_test.dart, rendering/layers_test.dart, rendering/render_follower_layer_test.dart, +4 |
 | LeaderLayer | Leader layer | ✅ | rendering/layers_test.dart |
 | ListBodyParentData | List body data | ✅ | rendering/box_parent_data_kinds_test.dart |
 | ListWheelParentData | Wheel parent data | ✅ | rendering/sliver_text_wheel_parent_data_test.dart |
 | MouseTracker | Mouse tracking | ⬜ | |
 | ParentData | Base parent data | ✅ | rendering/parent_data_test.dart |
-| PerformanceOverlayLayer | Performance overlay | ⬜ | |
+| PerformanceOverlayLayer | Performance overlay | ✅ | rendering/layer_kinds_test.dart |
 | PictureLayer | Picture layer | ✅ | rendering/picture_layer_test.dart |
-| PlatformViewLayer | Platform view layer | ⬜ | |
+| PlatformViewLayer | Platform view layer | ✅ | rendering/layer_kinds_test.dart |
 | RelayoutWhenSystemFontsChangeMixin | Font relayout | ✅ | rendering/relayout_when_system_fonts_change_mixin_test.dart |
 | RenderAbsorbPointer | Absorb pointer | ✅ | rendering/render_absorb_pointer_test.dart |
 | RenderAligningShiftedBox | Aligning shifted | ✅ | rendering/render_aligning_shifted_box_test.dart |
@@ -316,14 +316,14 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 | RenderEditable | Editable text | ✅ | services/text_boundary_test.dart |
 | RenderErrorBox | Error display | ✅ | rendering/render_error_box_test.dart |
 | RenderExcludeSemantics | Exclude semantics | ✅ | rendering/render_semantics_proxies_test.dart |
-| RenderFollowerLayer | Follower layer | ⬜ | |
+| RenderFollowerLayer | Follower layer | ✅ | rendering/render_leader_follower_test.dart |
 | RenderFractionalTranslation | Fractional translation | ✅ | rendering/render_baseline_translation_test.dart |
 | RenderFractionallySizedOverflowBox | Fractional overflow | ✅ | rendering/render_overflow_boxes_test.dart |
 | RenderIgnoreBaseline | Ignore baseline | ✅ | rendering/render_baseline_translation_test.dart |
 | RenderIgnorePointer | Ignore pointer | ✅ | rendering/render_pointer_proxies_test.dart |
 | RenderIndexedSemantics | Indexed semantics | ✅ | rendering/render_semantics_proxies_test.dart |
 | RenderIndexedStack | Indexed stack | ✅ | rendering/render_rotated_indexed_test.dart |
-| RenderLeaderLayer | Leader layer | ⬜ | |
+| RenderLeaderLayer | Leader layer | ✅ | rendering/render_leader_follower_test.dart |
 | RenderListWheelViewport | Wheel viewport | ✅ | rendering/render_animated_size_list_wheel_test.dart |
 | RenderMergeSemantics | Merge semantics | ✅ | rendering/render_semantics_proxies_test.dart |
 | RenderMetaData | Meta data | ✅ | rendering/render_meta_annotated_test.dart |
@@ -332,7 +332,7 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 | RenderOffstage | Offstage | ✅ | rendering/render_physical_offstage_test.dart |
 | RenderPhysicalModel | Physical model | ✅ | rendering/render_physical_offstage_test.dart |
 | RenderPhysicalShape | Physical shape | ✅ | rendering/render_physical_offstage_test.dart |
-| RenderPointerListener | Pointer listener | ✅ | rendering/render_baseline_translation_test.dart, rendering/render_pointer_proxies_test.dart, rendering/render_rotated_indexed_test.dart, +1 |
+| RenderPointerListener | Pointer listener | ✅ | rendering/render_baseline_translation_test.dart, rendering/render_leader_follower_test.dart, rendering/render_pointer_proxies_test.dart, +2 |
 | RenderProxyBoxMixin | Proxy mixin | ✅ | rendering/render_pointer_proxies_test.dart |
 | RenderProxyBoxWithHitTestBehavior | Proxy with behavior | ✅ | rendering/render_pointer_proxies_test.dart |
 | RenderRepaintBoundary | Repaint boundary | ✅ | rendering/render_repaint_boundary_test.dart |
@@ -381,7 +381,7 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 | TableCellParentData | Table cell data | ✅ | rendering/box_parent_data_kinds_test.dart |
 | TextParentData | Text parent data | ✅ | rendering/sliver_text_wheel_parent_data_test.dart |
 | TextSelectionPoint | Selection point | ✅ | widgets/text_selection_controls_test.dart, widgets/text_selection_toolbar_anchors_test.dart |
-| TextureLayer | Texture layer | ⬜ | |
+| TextureLayer | Texture layer | ✅ | rendering/layer_kinds_test.dart |
 | WrapParentData | Wrap parent data | ✅ | rendering/box_parent_data_kinds_test.dart |
 
 ## scheduler (2)
@@ -473,8 +473,8 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 | ClampingScrollPhysics | Clamping scroll | ✅ | cupertino/cupertino_picker_default_selection_overlay_test.dart, foundation/target_platform_test.dart, material/carousel_scroll_physics_test.dart, +25 |
 | ColorFiltered | Color filtering | ✅ | dart_ui/blend_mode_test.dart, painting/advanced_decorations_test.dart, painting/decoration_image_painter_test.dart, +7 |
 | ComponentElement | Component element | ⬜ | |
-| CompositedTransformFollower | Transform follower | ✅ | rendering/follower_layer_test.dart, rendering/render_follower_layer_test.dart, rendering/render_leader_layer_test.dart, +2 |
-| CompositedTransformTarget | Transform target | ✅ | rendering/follower_layer_test.dart, rendering/render_follower_layer_test.dart, rendering/render_leader_layer_test.dart, +2 |
+| CompositedTransformFollower | Transform follower | ✅ | rendering/follower_layer_test.dart, rendering/render_follower_layer_test.dart, rendering/render_leader_follower_test.dart, +3 |
+| CompositedTransformTarget | Transform target | ✅ | rendering/follower_layer_test.dart, rendering/render_follower_layer_test.dart, rendering/render_leader_follower_test.dart, +3 |
 | ContentInsertionConfiguration | Content insertion | ⬜ | |
 | ContextMenuButtonItem | Context menu | ✅ | cupertino/cupertino_spell_check_suggestions_toolbar_test.dart, cupertino/cupertino_text_selection_controls_test.dart, material/selection_area_state_test.dart, +3 |
 | ContextMenuController | Menu controller | ✅ | widgets/context_menu_test.dart |
