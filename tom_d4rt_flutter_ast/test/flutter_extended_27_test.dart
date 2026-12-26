@@ -752,4 +752,40 @@ void main() {
       );
     });
   });
+
+  group('Cupertino scaffold background and refresh (addtest_base18)', () {
+    // CupertinoPageScaffoldBackgroundColor (the color read back in a nested
+    // Builder throws on a wrong answer)
+    test('cupertino/cupertino_page_scaffold_background_color_test.dart', () async {
+      final result = await SendTestRunner.send(
+        'cupertino/cupertino_page_scaffold_background_color_test.dart',
+      );
+      SendTestRunner.expectSuccess(result);
+      expect(
+        result.output,
+        containsAll(<String>[
+          'sky color: ff87ceeb',
+          'notifies sky -> sand: true',
+          'notifies sky -> sky: false',
+          'is InheritedWidget: true',
+        ]),
+      );
+    });
+    // RefreshIndicatorMode
+    test('cupertino/refresh_indicator_mode_test.dart', () async {
+      final result = await SendTestRunner.send(
+        'cupertino/refresh_indicator_mode_test.dart',
+      );
+      SendTestRunner.expectSuccess(result);
+      expect(
+        result.output,
+        containsAll(<String>[
+          'values: [inactive, drag, armed, refresh, done]',
+          'armed index: 2',
+          'labels: idle / pulling / release to refresh / refreshing / done',
+          'drag indicator is Widget: true',
+        ]),
+      );
+    });
+  });
 }

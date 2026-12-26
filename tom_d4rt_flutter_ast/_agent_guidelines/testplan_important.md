@@ -4,7 +4,7 @@
 
 The bridged names the priority files classify as Important. Status: ✅ a script a running corpus test sends uses the class in its code; 🟨 only scripts no running test sends (skipped or not wired) use it; ⬜ no script uses it. "Used" means named in code - not in a comment or a string, and not as a class the script declares itself.
 
-- **Exercised:** 436 of 440 (99.1%)
+- **Exercised:** 438 of 440 (99.5%)
 
 ## animation (10)
 
@@ -37,10 +37,10 @@ The bridged names the priority files classify as Important. Status: ✅ a script
 | CupertinoMenuItem | Menu item | ✅ | cupertino/cupertino_menu_anchor_test.dart |
 | CupertinoModalPopupRoute | Modal route | ✅ | cupertino/cupertino_routes_test.dart |
 | CupertinoNavigationBarBackButton | Back button | ✅ | cupertino/cupertino_secondary_test.dart |
-| CupertinoPageScaffoldBackgroundColor | BG color | ⬜ | |
+| CupertinoPageScaffoldBackgroundColor | BG color | ✅ | cupertino/cupertino_page_scaffold_background_color_test.dart |
 | CupertinoPageTransitionsBuilder | iOS transition | ✅ | material/predictive_back_fullscreen_page_transitions_builder_test.dart |
 | CupertinoRouteTransitionMixin | Route mixin | ✅ | cupertino/cupertino_routes_test.dart |
-| CupertinoSliverRefreshControl | Refresh control | ✅ | cupertino/cupertino_refresh_mag_test.dart, cupertino/refresh_test.dart |
+| CupertinoSliverRefreshControl | Refresh control | ✅ | cupertino/cupertino_refresh_mag_test.dart, cupertino/refresh_indicator_mode_test.dart, cupertino/refresh_test.dart |
 | CupertinoTabController | Tab controller | ✅ | cupertino/cupertino_refresh_mag_test.dart, cupertino/restorable_cupertino_tab_controller_test.dart, cupertino/tab_test.dart |
 | CupertinoTextSelectionToolbar | Selection toolbar | ✅ | cupertino/cupertino_text_selection_controls_test.dart, cupertino/toolbar_test.dart |
 | CupertinoTextSelectionToolbarButton | Toolbar button | ✅ | cupertino/cupertino_text_selection_controls_test.dart, cupertino/toolbar_test.dart |
@@ -51,7 +51,7 @@ The bridged names the priority files classify as Important. Status: ✅ a script
 | DatePickerDateTimeOrder | DateTime order | ✅ | cupertino/localization_test.dart |
 | DefaultCupertinoLocalizations | Default locale | ✅ | cupertino/cupertino_localizations_test.dart, cupertino/cupertino_misc_adv_test.dart, cupertino/localization_test.dart |
 | NoDefaultCupertinoThemeData | No default | ✅ | cupertino/cupertino_themes_batch2_test.dart, cupertino/cupertino_themes_batch4_test.dart |
-| RefreshIndicatorMode | Indicator mode | ⬜ | |
+| RefreshIndicatorMode | Indicator mode | ✅ | cupertino/refresh_indicator_mode_test.dart |
 
 ## dart_ui (23)
 
@@ -402,17 +402,17 @@ The bridged names the priority files classify as Important. Status: ✅ a script
 | Banner | Debug banner | ✅ | widgets/banner_location_test.dart, widgets/banner_test.dart, widgets/checked_mode_banner_test.dart |
 | Baseline | Baseline alignment | ✅ | rendering/render_baseline_test.dart, rendering/render_ignore_baseline_test.dart, rendering/renderobjects_sizing_test.dart |
 | BlockSemantics | Block semantics | ✅ | rendering/render_semantics_annotations_test.dart, semantics/child_semantics_configurations_result_test.dart, semantics/semantics_label_builder_test.dart |
-| Builder | Widget building | ✅ | animation/animatable_test.dart, animation/animation_misc_adv_test.dart, cupertino/cupertino_focus_halo_test.dart, +115 |
+| Builder | Widget building | ✅ | animation/animatable_test.dart, animation/animation_misc_adv_test.dart, cupertino/cupertino_focus_halo_test.dart, +116 |
 | CallbackAction | Callback action | ✅ | material/materialapp_test.dart, material/menu_accelerator_callback_binding_test.dart, retest/widgets/default_text_editing_shortcuts_test.dart, +17 |
 | ClipOval | Oval clipping | ✅ | cupertino/cupertino_text_magnifier_test.dart, dart_ui/clip_test.dart, painting/clip_context_test.dart, +11 |
 | ClipPath | Path clipping | ✅ | dart_ui/r_superellipse_test.dart, material/collapse_mode_test.dart, painting/clip_context_test.dart, +16 |
 | ClipRRect | Rounded clipping | ✅ | animation/animationstyle_test.dart, animation/color_tween_test.dart, animation/cubic_test.dart, +383 |
 | ClipRect | Rectangle clipping | ✅ | cupertino/class_test.dart, cupertino/cupertino_page_test.dart, dart_ui/backdrop_filter_engine_layer_test.dart, +36 |
-| ColoredBox | Colored box | ✅ | cupertino/cupertino_list_tile_chevron_test.dart, cupertino/obstructing_preferred_size_widget_test.dart, dart_ui/image_shader_test.dart, +18 |
+| ColoredBox | Colored box | ✅ | cupertino/cupertino_list_tile_chevron_test.dart, cupertino/cupertino_page_scaffold_background_color_test.dart, cupertino/obstructing_preferred_size_widget_test.dart, +19 |
 | ConstrainedBox | Constraints | ✅ | animation/cubic_test.dart, foundation/diagnosticable_tree_mixin_test.dart, foundation/diagnosticable_tree_test.dart, +73 |
 | CustomMultiChildLayout | Multi layout | ✅ | proxies/multichildlayout_proxy_test.dart, rendering/render_custom_multi_child_layout_box_test.dart, rendering/renderobjects_layout_test.dart, +3 |
 | CustomPaint | Custom painting | ✅ | animation/animation_max_test.dart, animation/animationstyle_test.dart, animation/cubic_test.dart, +446 |
-| CustomScrollView | Custom scrolling | ✅ | cupertino/cupertino_refresh_mag_test.dart, cupertino/cupertino_secondary_test.dart, cupertino/obstructing_preferred_size_widget_test.dart, +133 |
+| CustomScrollView | Custom scrolling | ✅ | cupertino/cupertino_refresh_mag_test.dart, cupertino/cupertino_secondary_test.dart, cupertino/obstructing_preferred_size_widget_test.dart, +134 |
 | CustomSingleChildLayout | Single layout | ✅ | material/spell_check_suggestions_toolbar_layout_delegate_test.dart, material/spell_check_suggestions_toolbar_test.dart, proxies/singlechildlayout_proxy_test.dart, +2 |
 | DecoratedBox | Decoration box | ✅ | animation/tweensequence_test.dart, cupertino/cupertino_sheet_route_test.dart, cupertino/cupertino_sheet_transition_test.dart, +109 |
 | DecoratedBoxTransition | Decoration animation | ✅ | animation/alwaysstoppedanimation_test.dart, widgets/border_tween_test.dart, widgets/decoratedbox_test.dart |
@@ -502,7 +502,7 @@ The bridged names the priority files classify as Important. Status: ✅ a script
 | SliverOpacity | Sliver opacity | ✅ | rendering/render_animated_opacity_test.dart, rendering/render_mixins_test.dart, rendering/render_proxy_sliver_test.dart, +1 |
 | SliverPadding | Sliver padding | ✅ | material/refresh_indicator_state_test.dart, material/refreshindicator_test.dart, rendering/render_abstract_viewport_test.dart, +42 |
 | SliverPersistentHeader | Persistent header | ✅ | rendering/render_sliver_animated_opacity_test.dart, rendering/render_sliver_floating_pinned_persistent_header_test.dart, rendering/render_sliver_persistent_header_test.dart, +13 |
-| SliverToBoxAdapter | Box adapter | ✅ | cupertino/cupertino_secondary_test.dart, cupertino/refresh_test.dart, material/refreshindicator_test.dart, +92 |
+| SliverToBoxAdapter | Box adapter | ✅ | cupertino/cupertino_secondary_test.dart, cupertino/refresh_indicator_mode_test.dart, cupertino/refresh_test.dart, +93 |
 | SliverVariedExtentList | Varied extent | ✅ | rendering/render_sliver_varied_extent_list_test.dart |
 | StatefulBuilder | Stateful building | ✅ | cupertino/cupertino_linear_activity_indicator_test.dart, dart_ui/pointer_data_test.dart, dart_ui/vertices_test.dart, +81 |
 | StreamBuilder | Stream building | ✅ | widgets/streambuilder_test.dart |

@@ -4,9 +4,9 @@
 
 Every name the bridges register for `cupertino_ui` (212), with its tier and the corpus scripts that use it. Status: ✅ a script a running corpus test sends uses the class in its code; 🟨 only scripts no running test sends (skipped or not wired) use it; ⬜ no script uses it. "Used" means named in code - not in a comment or a string, and not as a class the script declares itself.
 
-- **Exercised:** 84 of 212 (39.6%)
+- **Exercised:** 86 of 212 (40.6%)
 - **Used only by scripts no running test sends:** 0
-- **Not used by any script:** 128
+- **Not used by any script:** 126
 
 | # | Name | Kind | Tier | Status | Scripts |
 | --- | --- | --- | --- | --- | --- |
@@ -172,7 +172,7 @@ Every name the bridges register for `cupertino_ui` (212), with its tier and the 
 | 160 | CupertinoPage | class | Secondary | ✅ | cupertino/cupertino_page_test.dart, cupertino/route_test.dart, widgets/navigator_test.dart |
 | 161 | CupertinoPageRoute | class | Essential | ✅ | cupertino/cupertino_page_route_test.dart, cupertino/cupertino_page_test.dart, cupertino/cupertino_routes_test.dart, +4 |
 | 162 | CupertinoPageScaffold | class | Essential | ✅ | cupertino/contextmenu_test.dart, cupertino/controls_test.dart, cupertino/cupertino_colors_system_test.dart, +37 |
-| 163 | CupertinoPageScaffoldBackgroundColor | class | Important | ⬜ | |
+| 163 | CupertinoPageScaffoldBackgroundColor | class | Important | ✅ | cupertino/cupertino_page_scaffold_background_color_test.dart |
 | 164 | CupertinoPageTransition | class | Essential | ✅ | cupertino/cupertino_page_test.dart, cupertino/cupertino_refresh_mag_test.dart |
 | 165 | CupertinoPageTransitionsBuilder | class | Important | ✅ | material/predictive_back_fullscreen_page_transitions_builder_test.dart |
 | 166 | CupertinoPicker | class | Essential | ✅ | cupertino/controls_test.dart, cupertino/cupertino_controls_advanced_test.dart, cupertino/cupertino_picker_advanced_test.dart, +3 |
@@ -189,7 +189,7 @@ Every name the bridges register for `cupertino_ui` (212), with its tier and the 
 | 177 | CupertinoSlider | class | Essential | ✅ | cupertino/class_test.dart, cupertino/controls_test.dart, cupertino/cupertino_controls_advanced_test.dart, +7 |
 | 178 | CupertinoSlidingSegmentedControl | class | Essential | ✅ | cupertino/controls_test.dart, cupertino/cupertino_controls_advanced_test.dart, cupertino/cupertino_nav_segmented_test.dart, +1 |
 | 179 | CupertinoSliverNavigationBar | class | Essential | ✅ | cupertino/cupertino_secondary_test.dart, cupertino/obstructing_preferred_size_widget_test.dart |
-| 180 | CupertinoSliverRefreshControl | class | Important | ✅ | cupertino/cupertino_refresh_mag_test.dart, cupertino/refresh_test.dart |
+| 180 | CupertinoSliverRefreshControl | class | Important | ✅ | cupertino/cupertino_refresh_mag_test.dart, cupertino/refresh_indicator_mode_test.dart, cupertino/refresh_test.dart |
 | 181 | CupertinoSpellCheckSuggestionsToolbar | class | Secondary | ✅ | cupertino/cupertino_spell_check_suggestions_toolbar_test.dart |
 | 182 | CupertinoSwitch | class | Essential | ✅ | cupertino/class_test.dart, cupertino/controls_test.dart, cupertino/cupertino_controls_advanced_test.dart, +9 |
 | 183 | CupertinoTabBar | class | Essential | ✅ | cupertino/cupertino_refresh_mag_test.dart, cupertino/cupertino_tabbar_scaffold_test.dart, cupertino/scaffold_test.dart, +2 |
@@ -220,5 +220,5 @@ Every name the bridges register for `cupertino_ui` (212), with its tier and the 
 | 208 | NoDefaultCupertinoThemeData | class | Important | ✅ | cupertino/cupertino_themes_batch2_test.dart, cupertino/cupertino_themes_batch4_test.dart |
 | 209 | ObstructingPreferredSizeWidget | class | Secondary | ⬜ | |
 | 210 | OverlayVisibilityMode | enum | Hardly Relevant | ✅ | cupertino/cupertino_secondary_test.dart, cupertino/form_test.dart, cupertino/overlay_visibility_mode_test.dart, +1 |
-| 211 | RefreshIndicatorMode | enum | Important | ⬜ | |
+| 211 | RefreshIndicatorMode | enum | Important | ✅ | cupertino/refresh_indicator_mode_test.dart |
 | 212 | RestorableCupertinoTabController | class | Hardly Relevant | ✅ | cupertino/restorable_cupertino_tab_controller_test.dart |
