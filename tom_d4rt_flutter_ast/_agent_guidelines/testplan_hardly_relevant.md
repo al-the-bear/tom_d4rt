@@ -236,7 +236,7 @@ The bridged names the priority files classify as Hardly Relevant, and every brid
 | PathOperation | (not classified) | ✅ | dart_ui/path_operation_test.dart, dart_ui/primitives_test.dart, material/input_borders_test.dart, +1 |
 | PictureRasterizationException | Picture error | ⬜ | |
 | PixelFormat | (not classified) | ✅ | dart_ui/image_descriptor_test.dart, dart_ui/pixel_format_test.dart |
-| PlaceholderAlignment | (not classified) | ✅ | dart_ui/placeholder_alignment_test.dart, dart_ui/text_test.dart, painting/inline_span_test.dart, +12 |
+| PlaceholderAlignment | (not classified) | ✅ | dart_ui/placeholder_alignment_test.dart, dart_ui/text_test.dart, painting/decoration_painter_placeholder_word_test.dart, +13 |
 | PluginUtilities | Plugin utilities | ✅ | dart_ui/dart_ui_misc_adv_test.dart, dart_ui/plugin_utilities_test.dart |
 | PointMode | (not classified) | ✅ | cupertino/restorable_cupertino_tab_controller_test.dart, dart_ui/picture_test.dart, dart_ui/point_mode_test.dart, +3 |
 | PointerChange | (not classified) | ✅ | dart_ui/dart_ui_misc_adv_test.dart, dart_ui/pointer_change_test.dart, dart_ui/pointer_data_packet_test.dart, +1 |
@@ -254,9 +254,9 @@ The bridged names the priority files classify as Hardly Relevant, and every brid
 | TargetPixelFormat | (not classified) | ✅ | dart_ui/target_pixel_format_test.dart |
 | TextAffinity | (not classified) | ✅ | dart_ui/text_affinity_test.dart, dart_ui/text_data_test.dart, painting/text_selection_test.dart, +5 |
 | TextAlign | (not classified) | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animation_behavior_test.dart, animation/animation_eager_listener_mixin_test.dart, +1111 |
-| TextBaseline | (not classified) | ✅ | dart_ui/placeholder_alignment_test.dart, dart_ui/text_baseline_test.dart, dart_ui/text_test.dart, +28 |
+| TextBaseline | (not classified) | ✅ | dart_ui/placeholder_alignment_test.dart, dart_ui/text_baseline_test.dart, dart_ui/text_test.dart, +29 |
 | TextDecorationStyle | (not classified) | ✅ | cupertino/cupertino_spell_check_suggestions_toolbar_test.dart, dart_ui/text_data_test.dart, dart_ui/text_decoration_style_test.dart, +15 |
-| TextDirection | (not classified) | ✅ | animation/animation_max_test.dart, animation/cubic_test.dart, cupertino/class_test.dart, +368 |
+| TextDirection | (not classified) | ✅ | animation/animation_max_test.dart, animation/cubic_test.dart, cupertino/class_test.dart, +369 |
 | TextLeadingDistribution | (not classified) | ✅ | dart_ui/text_data_test.dart, dart_ui/text_leading_distribution_test.dart, painting/textstyle_test.dart, +4 |
 | TileMode | (not classified) | ✅ | dart_ui/filters_test.dart, dart_ui/image_shader_test.dart, dart_ui/shader_mask_engine_layer_test.dart, +8 |
 | TransformEngineLayer | Transform layer | ✅ | dart_ui/transform_engine_layer_test.dart |
@@ -691,7 +691,7 @@ The bridged names the priority files classify as Hardly Relevant, and every brid
 | Axis | (not classified) | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animationstyle_test.dart, cupertino/cupertino_expansion_tile_test.dart, +307 |
 | AxisDirection | (not classified) | ✅ | material/material_scroll_behavior_test.dart, material/rawscrollbar_test.dart, painting/axis_direction_test.dart, +30 |
 | BorderStyle | (not classified) | ✅ | dart_ui/offset_engine_layer_test.dart, dart_ui/opacity_engine_layer_test.dart, foundation/class_test.dart, +92 |
-| BoxFit | (not classified) | ✅ | dart_ui/image_descriptor_test.dart, painting/advanced_decorations_test.dart, painting/box_fit_test.dart, +19 |
+| BoxFit | (not classified) | ✅ | dart_ui/image_descriptor_test.dart, painting/advanced_decorations_test.dart, painting/box_fit_test.dart, +20 |
 | BoxShape | (not classified) | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animation_eager_listener_mixin_test.dart, animation/animation_lazy_listener_mixin_test.dart, +1383 |
 | ClipContext | Clipping context | ⬜ | |
 | ColorProperty | Diagnostics property | ✅ | foundation/diagnosticable_test.dart, foundation/diagnosticable_tree_mixin_test.dart, foundation/documentation_icon_test.dart, +1 |

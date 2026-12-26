@@ -844,4 +844,41 @@ void main() {
       );
     });
   });
+
+  group('Painting: image cache and text spans (addtest_extended21)', () {
+    // ImageCache, ImageCacheStatus, ImageStreamCompleter, ResizeImageKey
+    test('painting/image_cache_completer_key_test.dart', () async {
+      final result = await SendTestRunner.send(
+        'painting/image_cache_completer_key_test.dart',
+      );
+      SendTestRunner.expectSuccess(result);
+      expect(
+        result.output,
+        containsAll(<String>[
+          'before: untracked true, pending false',
+          'cache returns the completer: true',
+          'after: pending true, tracked true',
+          'pending count: 1',
+          'keys equal: true, hash equal: true',
+        ]),
+      );
+    });
+    // DecorationImagePainter, PlaceholderSpan, WordBoundary
+    test('painting/decoration_painter_placeholder_word_test.dart', () async {
+      final result = await SendTestRunner.send(
+        'painting/decoration_painter_placeholder_word_test.dart',
+      );
+      SendTestRunner.expectSuccess(result);
+      expect(
+        result.output,
+        containsAll(<String>[
+          'painter describes its image: true',
+          'alignment: PlaceholderAlignment.middle',
+          'plain text code unit: fffc',
+          'word at 8: TextRange(start: 6, end: 11)',
+          'leading at 8: 6, trailing at 8: 11',
+        ]),
+      );
+    });
+  });
 }

@@ -241,13 +241,13 @@ The bridged names the priority files classify as Important. Status: ✅ a script
 | CircleBorder | Circular shape | ✅ | material/button_styles_misc_test.dart, material/buttons_test.dart, material/buttonstyle_test.dart, +36 |
 | ColorSwatch | Color palette | ✅ | painting/color_swatch_test.dart |
 | ContinuousRectangleBorder | Smooth corners | ✅ | material/button_styles_misc_test.dart, material/dialog_advanced_test.dart, material/elevated_button_test.dart, +19 |
-| DecorationImage | Image in decoration | ✅ | dart_ui/opacity_engine_layer_test.dart, painting/decoration_image_painter_test.dart, painting/decoration_test.dart, +3 |
+| DecorationImage | Image in decoration | ✅ | dart_ui/opacity_engine_layer_test.dart, painting/decoration_image_painter_test.dart, painting/decoration_painter_placeholder_word_test.dart, +4 |
 | ExactAssetImage | Exact resolution assets | ✅ | painting/image_providers_test.dart, services/asset_test.dart |
 | FractionalOffset | Fractional positioning | ✅ | painting/class_test.dart, rendering/fractional_offset_tween_test.dart, widgets/fractional_translation_test.dart |
 | HSLColor | HSL color representation | ✅ | dart_ui/semantics_update_test.dart, material/theme_data_tween_test.dart, painting/class_test.dart, +18 |
 | HSVColor | HSV color representation | ✅ | dart_ui/offset_test.dart, dart_ui/paint_test.dart, material/material_widget_test.dart, +25 |
 | ImageProvider | Base image provider | ✅ | painting/image_providers_test.dart, painting/image_stream_adv_test.dart, services/asset_test.dart, +1 |
-| MemoryImage | In-memory images | ✅ | painting/asset_bundle_image_provider_test.dart, painting/decoration_image_painter_test.dart, painting/image_providers_test.dart, +3 |
+| MemoryImage | In-memory images | ✅ | painting/asset_bundle_image_provider_test.dart, painting/decoration_image_painter_test.dart, painting/decoration_painter_placeholder_word_test.dart, +5 |
 | OvalBorder | Oval shape | ✅ | painting/advanced_decorations_test.dart, painting/shape_border_test.dart, painting/shapes_test.dart |
 | RadialGradient | Radial color gradients | ✅ | animation/animatable_test.dart, cupertino/cupertino_expansion_tile_test.dart, dart_ui/blend_mode_test.dart, +140 |
 | RoundedRectangleBorder | Rounded rectangle shape | ✅ | cupertino/cupertino_expansion_tile_test.dart, dart_ui/frame_data_test.dart, dart_ui/frame_info_test.dart, +230 |
@@ -256,7 +256,7 @@ The bridged names the priority files classify as Important. Status: ✅ a script
 | StrutStyle | Line height control | ✅ | dart_ui/text_leading_distribution_test.dart, painting/class_test.dart, painting/text_painting_test.dart, +2 |
 | SweepGradient | Angular gradients | ✅ | animation/animation_lazy_listener_mixin_test.dart, dart_ui/dart_ui_paint_canvas_test.dart, dart_ui/painting_style_test.dart, +30 |
 | TextAlignVertical | Vertical text alignment | ✅ | cupertino/textfield_test.dart, widgets/text_editing_adv_test.dart |
-| TextPainter | Low-level text rendering | ✅ | animation/animation_max_test.dart, animation/cubic_test.dart, cupertino/class_test.dart, +253 |
+| TextPainter | Low-level text rendering | ✅ | animation/animation_max_test.dart, animation/cubic_test.dart, cupertino/class_test.dart, +254 |
 | TextScaler | Text scaling | ✅ | material/material_text_selection_handle_controls_test.dart, material/navigation_destination_label_behavior_test.dart, widgets/icon_theme_data_test.dart, +3 |
 
 ## physics (4)

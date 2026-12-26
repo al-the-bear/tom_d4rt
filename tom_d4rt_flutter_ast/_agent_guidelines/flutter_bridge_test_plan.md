@@ -21,7 +21,7 @@ Measured by `tool/testplan_report.dart` from the bridges and the corpus. A name 
 | [listen](testplan_listen.md) | 4 | 4 | 0 | 0 | 100.0% |
 | [material_ui](testplan_material_ui.md) | 566 | 378 | 0 | 188 | 66.8% |
 | [meta](testplan_meta.md) | 2 | 0 | 0 | 2 | 0.0% |
-| [painting](testplan_painting.md) | 100 | 86 | 0 | 14 | 86.0% |
+| [painting](testplan_painting.md) | 100 | 93 | 0 | 7 | 93.0% |
 | [physics](testplan_physics.md) | 10 | 10 | 0 | 0 | 100.0% |
 | [rendering](testplan_rendering.md) | 272 | 220 | 0 | 52 | 80.9% |
 | [scheduler](testplan_scheduler.md) | 9 | 8 | 0 | 1 | 88.9% |
@@ -29,7 +29,7 @@ Measured by `tool/testplan_report.dart` from the bridges and the corpus. A name 
 | [services](testplan_services.md) | 142 | 127 | 0 | 15 | 89.4% |
 | [vector_math](testplan_vector_math.md) | 19 | 1 | 1 | 17 | 5.3% |
 | [widgets](testplan_widgets.md) | 777 | 614 | 1 | 162 | 79.0% |
-| **Total** | **2516** | **1887** | **4** | **625** | **75.0%** |
+| **Total** | **2516** | **1894** | **4** | **618** | **75.3%** |
 
 By tier:
 
@@ -37,7 +37,7 @@ By tier:
 | --- | --- | --- | --- |
 | [Essential](testplan_essential.md) | 227 | 227 | 100.0% |
 | [Important](testplan_important.md) | 440 | 438 | 99.5% |
-| [Secondary](testplan_secondary.md) | 559 | 516 | 92.3% |
+| [Secondary](testplan_secondary.md) | 559 | 523 | 93.6% |
 | [Hardly Relevant](testplan_hardly_relevant.md) | 1290 | 706 | 54.7% |
 
 <!-- testplan_report:end -->

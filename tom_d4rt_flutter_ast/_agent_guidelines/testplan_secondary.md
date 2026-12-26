@@ -4,7 +4,7 @@
 
 The bridged names the priority files classify as Secondary. Status: ✅ a script a running corpus test sends uses the class in its code; 🟨 only scripts no running test sends (skipped or not wired) use it; ⬜ no script uses it. "Used" means named in code - not in a comment or a string, and not as a class the script declares itself.
 
-- **Exercised:** 516 of 559 (92.3%)
+- **Exercised:** 523 of 559 (93.6%)
 
 ## animation (4)
 
@@ -239,31 +239,31 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 | BoxPainter | Decoration painter | ✅ | painting/box_painter_test.dart, painting/decoration_test.dart, widgets/decoratedbox_test.dart |
 | CircularNotchedRectangle | Notched rectangle | ✅ | material/bottom_app_bar_test.dart, material/bottom_app_bar_theme_data_test.dart, material/bottomappbar_test.dart, +6 |
 | Decoration | Base decoration | ✅ | material/tooltip_feedback_test.dart, material/underline_tab_indicator_test.dart, painting/decoration_test.dart, +4 |
-| DecorationImagePainter | Image painter | ⬜ | |
+| DecorationImagePainter | Image painter | ✅ | painting/decoration_painter_placeholder_word_test.dart |
 | FlutterLogoDecoration | Flutter logo | ✅ | painting/box_painter_test.dart, painting/class_test.dart, painting/decoration_test.dart, +3 |
 | Gradient | Base gradient | ✅ | cupertino/cupertino_controls_advanced_test.dart, cupertino/cupertino_secondary_test.dart, cupertino/cupertino_sections_test.dart, +24 |
 | GradientRotation | Gradient rotation | ✅ | painting/advanced_decorations_test.dart, painting/class_test.dart, painting/gradient_transform_test.dart, +5 |
 | GradientTransform | Gradient transform | ✅ | painting/gradient_transform_test.dart, widgets/shader_mask_test.dart |
-| ImageCache | Image caching | ⬜ | |
-| ImageCacheStatus | Cache status | ⬜ | |
+| ImageCache | Image caching | ✅ | painting/image_cache_completer_key_test.dart |
+| ImageCacheStatus | Cache status | ✅ | painting/image_cache_completer_key_test.dart |
 | ImageChunkEvent | Loading progress | ✅ | painting/image_chunk_event_test.dart, painting/image_stream_adv_test.dart, painting/image_stream_listener_test.dart, +1 |
-| ImageConfiguration | Image loading config | ✅ | painting/image_cache_test.dart, painting/image_stream_adv_test.dart, widgets/decoratedbox_test.dart |
-| ImageInfo | Image metadata | ✅ | painting/image_info_test.dart, painting/image_stream_adv_test.dart, painting/image_stream_listener_test.dart |
+| ImageConfiguration | Image loading config | ✅ | painting/image_cache_completer_key_test.dart, painting/image_cache_test.dart, painting/image_stream_adv_test.dart, +1 |
+| ImageInfo | Image metadata | ✅ | painting/image_cache_completer_key_test.dart, painting/image_info_test.dart, painting/image_stream_adv_test.dart, +1 |
 | ImageStream | Image loading stream | ✅ | painting/image_stream_adv_test.dart, painting/image_stream_test.dart |
-| ImageStreamCompleter | Stream completion | ⬜ | |
-| ImageStreamListener | Stream listener | ✅ | painting/image_stream_adv_test.dart, painting/image_stream_listener_test.dart |
+| ImageStreamCompleter | Stream completion | ✅ | painting/image_cache_completer_key_test.dart |
+| ImageStreamListener | Stream listener | ✅ | painting/image_cache_completer_key_test.dart, painting/image_stream_adv_test.dart, painting/image_stream_listener_test.dart |
 | LinearBorder | Linear border | ✅ | painting/linear_border_edge_test.dart, painting/linear_border_test.dart, painting/outlined_border_test.dart, +1 |
 | LinearBorderEdge | Linear border edge | ✅ | painting/linear_border_edge_test.dart, painting/linear_border_test.dart, painting/shape_border_test.dart |
 | NotchedShape | Shape with notch | ✅ | material/bottom_app_bar_test.dart, material/bottom_app_bar_theme_data_test.dart, painting/automatic_notched_shape_test.dart, +1 |
 | OutlinedBorder | Shape with outline | ✅ | material/button_styles_misc_test.dart, material/buttons_test.dart, material/buttonstyle_popup_test.dart, +18 |
 | PlaceholderDimensions | Inline placeholder | ✅ | painting/placeholder_dimensions_test.dart |
-| PlaceholderSpan | Inline span placeholder | ⬜ | |
-| ResizeImage | Image resizing | ✅ | painting/image_providers_test.dart, painting/resize_image_test.dart |
-| ResizeImageKey | Resize cache key | ⬜ | |
+| PlaceholderSpan | Inline span placeholder | ✅ | painting/decoration_painter_placeholder_word_test.dart |
+| ResizeImage | Image resizing | ✅ | painting/image_cache_completer_key_test.dart, painting/image_providers_test.dart, painting/resize_image_test.dart |
+| ResizeImageKey | Resize cache key | ✅ | painting/image_cache_completer_key_test.dart |
 | RoundedSuperellipseBorder | Superellipse border | ✅ | painting/outlined_border_test.dart, painting/rounded_superellipse_border_test.dart, painting/shape_border_test.dart |
 | ShapeBorder | Base shape border | ✅ | material/bottomappbar_test.dart, material/card_ink_splash_test.dart, material/card_test.dart, +20 |
 | StarBorder | Star shape | ✅ | painting/decoration_test.dart, painting/outlined_border_test.dart, painting/shape_border_test.dart, +5 |
-| WordBoundary | Word boundary detection | ⬜ | |
+| WordBoundary | Word boundary detection | ✅ | painting/decoration_painter_placeholder_word_test.dart |
 
 ## physics (2)
 
@@ -629,7 +629,7 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 | Viewport | Viewport widget | ✅ | widgets/viewports_semantics_metrics_test.dart |
 | Widget | Widget base | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_behavior_test.dart, +2043 |
 | WidgetInspector | Widget inspector | ✅ | widgets/widget_inspector_test.dart |
-| WidgetSpan | Widget in text | ✅ | dart_ui/placeholder_alignment_test.dart, painting/inline_span_semantics_information_test.dart, painting/inline_span_test.dart, +15 |
+| WidgetSpan | Widget in text | ✅ | dart_ui/placeholder_alignment_test.dart, painting/decoration_painter_placeholder_word_test.dart, painting/inline_span_semantics_information_test.dart, +16 |
 | WidgetsApp | Widgets app | ✅ | widgets/widgets_app_title_shared_data_test.dart |
 | WidgetsBinding | Widgets binding | ✅ | material/dropdown_menu_close_behavior_test.dart, material/progress_indicator_test.dart, proxies/custompaint_proxy_test.dart, +53 |
 | WidgetsBindingObserver | Binding observer | ✅ | widgets/root_element_mixin_test.dart, widgets/widgets_binding_observer_test.dart, widgets/widgets_binding_test.dart |
