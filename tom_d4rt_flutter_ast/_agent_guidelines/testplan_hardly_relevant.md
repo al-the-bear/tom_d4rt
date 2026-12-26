@@ -900,15 +900,15 @@ The bridged names the priority files classify as Hardly Relevant, and every brid
 | SwipeEdge | (not classified) | ✅ | services/swipe_edge_test.dart |
 | SystemContextMenuClient | Context menu | ⬜ | |
 | SystemContextMenuController | (not classified) | ⬜ | |
-| SystemSoundType | (not classified) | ✅ | services/system_sound_type_test.dart |
+| SystemSoundType | (not classified) | ✅ | services/system_chrome_navigator_sound_test.dart, services/system_sound_type_test.dart |
 | SystemUiMode | (not classified) | ✅ | services/services_advanced_test.dart, services/system_chrome_test.dart, services/system_ui_mode_test.dart |
 | SystemUiOverlay | (not classified) | ✅ | services/system_chrome_test.dart, services/system_ui_overlay_test.dart, widgets/restorable_values_test.dart |
 | TextCapitalization | (not classified) | ✅ | cupertino/form_test.dart, cupertino/list_test.dart, services/text_capitalization_test.dart, +4 |
-| TextEditingDeltaDeletion | (not classified) | ✅ | services/text_editing_delta_deletion_test.dart, services/text_editing_delta_non_text_update_test.dart |
-| TextEditingDeltaInsertion | (not classified) | ✅ | services/text_editing_delta_insertion_test.dart, services/text_editing_delta_non_text_update_test.dart |
+| TextEditingDeltaDeletion | (not classified) | ✅ | services/text_editing_delta_deletion_test.dart, services/text_editing_delta_non_text_update_test.dart, services/text_editing_delta_test.dart |
+| TextEditingDeltaInsertion | (not classified) | ✅ | services/text_editing_delta_insertion_test.dart, services/text_editing_delta_non_text_update_test.dart, services/text_editing_delta_test.dart |
 | TextEditingDeltaNonTextUpdate | (not classified) | ✅ | services/text_editing_delta_non_text_update_test.dart |
-| TextEditingDeltaReplacement | (not classified) | ✅ | services/text_editing_delta_non_text_update_test.dart |
-| TextEditingValue | (not classified) | ✅ | material/autocomplete_chips_test.dart, material/search_controller_test.dart, retest/widgets/replace_text_intent_test.dart, +15 |
+| TextEditingDeltaReplacement | (not classified) | ✅ | services/text_editing_delta_non_text_update_test.dart, services/text_editing_delta_test.dart |
+| TextEditingValue | (not classified) | ✅ | material/autocomplete_chips_test.dart, material/search_controller_test.dart, retest/widgets/replace_text_intent_test.dart, +16 |
 | TextInput | (not classified) | ✅ | widgets/autofill_group_test.dart |
 | TextInputAction | (not classified) | ✅ | cupertino/cupertino_text_selection_handle_controls_test.dart, cupertino/form_test.dart, services/smart_quotes_type_test.dart, +8 |
 | TextInputClient | (not classified) | ⬜ | |
@@ -917,7 +917,7 @@ The bridged names the priority files classify as Hardly Relevant, and every brid
 | TextInputControl | (not classified) | ⬜ | |
 | TextInputStyle | (not classified) | ✅ | services/text_input_style_test.dart |
 | TextInputType | (not classified) | ✅ | cupertino/cupertino_desktop_text_selection_controls_test.dart, cupertino/cupertino_form_scroll_test.dart, cupertino/cupertino_text_selection_handle_controls_test.dart, +24 |
-| TextSelection | Text selection | ✅ | material/search_controller_test.dart, painting/text_selection_test.dart, rendering/render_editable_painter_test.dart, +24 |
+| TextSelection | Text selection | ✅ | material/search_controller_test.dart, painting/text_selection_test.dart, rendering/render_editable_painter_test.dart, +25 |
 | TextSelectionDelegate | (not classified) | ✅ | widgets/text_selection_controls_test.dart |
 | UiKitViewGestureBlockingPolicy | (not classified) | ✅ | services/uikit_view_gesture_blocking_policy_test.dart |
 | UndoDirection | (not classified) | ✅ | services/undo_direction_test.dart |
@@ -961,7 +961,7 @@ The bridged names the priority files classify as Hardly Relevant, and every brid
 | AnimatedListState | List state | ✅ | widgets/animated_list_state_test.dart, widgets/object_key_test.dart |
 | AnimatedPositionedDirectional | Directional | ✅ | widgets/animated_positioned_directional_test.dart |
 | AnimatedWidgetBaseState | State | ⬜ | |
-| AnnotatedRegion | Region | ✅ | rendering/annotated_region_layer_test.dart, rendering/layers_data_test.dart, rendering/render_annotated_region_test.dart, +3 |
+| AnnotatedRegion | Region | ✅ | rendering/annotated_region_layer_test.dart, rendering/layers_data_test.dart, rendering/render_annotated_region_test.dart, +4 |
 | AppKitView | (not classified) | ✅ | rendering/render_app_kit_view_test.dart, retest/widgets/app_kit_view_test.dart, widgets/app_kit_view_test.dart |
 | AppLifecycleListener | (not classified) | ⬜ | |
 | AsyncSnapshot | Async snapshot | ✅ | services/spell_check_service_test.dart, widgets/futurebuilder_test.dart, widgets/streambuilder_test.dart |

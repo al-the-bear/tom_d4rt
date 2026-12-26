@@ -19,7 +19,7 @@ Every name the bridges register for `dart_ui` (158), with its tier and the corpu
 | 7 | BlurStyle | enum | Hardly Relevant | ✅ | cupertino/cupertino_sheet_route_test.dart, cupertino/cupertino_sheet_transition_test.dart, cupertino/magnifier_test.dart, +32 |
 | 8 | BoxHeightStyle | enum | Hardly Relevant | ✅ | dart_ui/box_height_style_test.dart, dart_ui/enums_ui_test.dart |
 | 9 | BoxWidthStyle | enum | Hardly Relevant | ✅ | dart_ui/enums_ui_test.dart |
-| 10 | Brightness | enum | Secondary | ✅ | animation/animatable_test.dart, animation/cubic_test.dart, animation/tween_test.dart, +304 |
+| 10 | Brightness | enum | Secondary | ✅ | animation/animatable_test.dart, animation/cubic_test.dart, animation/tween_test.dart, +305 |
 | 11 | CallbackHandle | class | Hardly Relevant | ✅ | dart_ui/plugin_utilities_test.dart |
 | 12 | Canvas | class | Essential | ✅ | animation/animation_max_test.dart, animation/animationstyle_test.dart, animation/cubic_test.dart, +449 |
 | 13 | ChannelBuffers | class | Hardly Relevant | ⬜ | |
@@ -31,7 +31,7 @@ Every name the bridges register for `dart_ui` (158), with its tier and the corpu
 | 19 | ClipRSuperellipseEngineLayer | class | Hardly Relevant | ✅ | dart_ui/clip_r_superellipse_engine_layer_test.dart |
 | 20 | ClipRectEngineLayer | class | Hardly Relevant | ✅ | dart_ui/clip_rect_engine_layer_test.dart |
 | 21 | Codec | class | Secondary | ✅ | dart_ui/codec_test.dart, dart_ui/image_descriptor_test.dart |
-| 22 | Color | class | Essential | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_behavior_test.dart, +2017 |
+| 22 | Color | class | Essential | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_behavior_test.dart, +2019 |
 | 23 | ColorFilter | class | Important | ✅ | dart_ui/blend_mode_test.dart, dart_ui/color_filter_engine_layer_test.dart, dart_ui/engine_layer_test.dart, +15 |
 | 24 | ColorFilterEngineLayer | class | Hardly Relevant | ✅ | dart_ui/color_filter_engine_layer_test.dart |
 | 25 | ColorSpace | enum | Hardly Relevant | ✅ | dart_ui/color_space_test.dart, retest/dart_ui/color_space_test.dart |
@@ -147,7 +147,7 @@ Every name the bridges register for `dart_ui` (158), with its tier and the corpu
 | 135 | TextHeightBehavior | class | Important | ✅ | dart_ui/text_data_test.dart, material/selectabletext_test.dart, widgets/default_text_height_behavior_test.dart, +4 |
 | 136 | TextLeadingDistribution | enum | Hardly Relevant | ✅ | dart_ui/text_data_test.dart, dart_ui/text_leading_distribution_test.dart, painting/textstyle_test.dart, +4 |
 | 137 | TextPosition | class | Important | ✅ | dart_ui/text_affinity_test.dart, dart_ui/text_data_test.dart, painting/text_painting_test.dart, +6 |
-| 138 | TextRange | class | Important | ✅ | cupertino/cupertino_spell_check_suggestions_toolbar_test.dart, dart_ui/locale_string_attribute_test.dart, dart_ui/spell_out_string_attribute_test.dart, +25 |
+| 138 | TextRange | class | Important | ✅ | cupertino/cupertino_spell_check_suggestions_toolbar_test.dart, dart_ui/locale_string_attribute_test.dart, dart_ui/spell_out_string_attribute_test.dart, +26 |
 | 139 | TextStyle | class | Essential | ✅ | cupertino/magnifier_test.dart, dart_ui/paragraph_test.dart, dart_ui/picture_rasterization_exception_test.dart, +2 |
 | 140 | TileMode | enum | Hardly Relevant | ✅ | dart_ui/filters_test.dart, dart_ui/shader_mask_engine_layer_test.dart, dart_ui/tile_mode_test.dart, +7 |
 | 141 | TransformEngineLayer | class | Hardly Relevant | ✅ | dart_ui/transform_engine_layer_test.dart |

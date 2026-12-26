@@ -4,7 +4,7 @@
 
 The bridged names the priority files classify as Secondary. Status: ✅ a script a running corpus test sends uses the class in its code; 🟨 only scripts no running test sends (skipped or not wired) use it; ⬜ no script uses it. "Used" means named in code - not in a comment or a string, and not as a class the script declares itself.
 
-- **Exercised:** 376 of 559 (67.3%)
+- **Exercised:** 377 of 559 (67.4%)
 
 ## animation (4)
 
@@ -34,7 +34,7 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 | Name | Description | Status | Scripts |
 | --- | --- | --- | --- |
 | AccessibilityFeatures | Accessibility settings | ✅ | dart_ui/platform_dispatcher_test.dart, widgets/widgets_binding_test.dart |
-| Brightness | Brightness | ✅ | animation/animatable_test.dart, animation/cubic_test.dart, animation/tween_test.dart, +304 |
+| Brightness | Brightness | ✅ | animation/animatable_test.dart, animation/cubic_test.dart, animation/tween_test.dart, +305 |
 | Codec | Image codec | ✅ | dart_ui/codec_test.dart, dart_ui/image_descriptor_test.dart |
 | Display | Display information | ✅ | dart_ui/platform_dispatcher_test.dart |
 | DisplayFeature | Screen cutouts/folds | ✅ | widgets/display_feature_sub_screen_test.dart, widgets/display_feature_test.dart, widgets/media_query_adv_test.dart, +1 |
@@ -313,7 +313,7 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 | RenderCustomMultiChildLayoutBox | Custom multi layout | ⬜ | |
 | RenderCustomPaint | Custom paint render | ⬜ | |
 | RenderCustomSingleChildLayoutBox | Custom single layout | ⬜ | |
-| RenderEditable | Editable text | ⬜ | |
+| RenderEditable | Editable text | ✅ | services/text_boundary_test.dart |
 | RenderErrorBox | Error display | ✅ | rendering/render_error_box_test.dart |
 | RenderExcludeSemantics | Exclude semantics | ⬜ | |
 | RenderFollowerLayer | Follower layer | ⬜ | |
@@ -484,7 +484,7 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 | Directionality | Text direction | ✅ | cupertino/class_test.dart, cupertino/cupertino_list_tile_chevron_test.dart, cupertino/datepicker_modes_test.dart, +68 |
 | DisplayFeatureSubScreen | Foldable screen | ✅ | widgets/display_feature_sub_screen_test.dart, widgets/display_feature_test.dart |
 | DualTransitionBuilder | Dual transition | ✅ | widgets/dual_transition_builder_test.dart |
-| EditableTextState | Editable state | ✅ | services/spell_check_service_test.dart, widgets/i_o_s_system_context_menu_item_copy_test.dart, widgets/i_o_s_system_context_menu_item_cut_test.dart, +3 |
+| EditableTextState | Editable state | ✅ | services/spell_check_service_test.dart, services/text_boundary_test.dart, widgets/i_o_s_system_context_menu_item_copy_test.dart, +4 |
 | Element | Widget element | ✅ | widgets/root_element_mixin_test.dart, widgets/root_element_test.dart, widgets/root_render_object_element_test.dart, +2 |
 | FadeInImage | Fade-in images | ✅ | widgets/fade_in_image_test.dart |
 | FixedExtentMetrics | Extent metrics | ⬜ | |
@@ -627,10 +627,10 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 | ViewAnchor | View anchor | ⬜ | |
 | ViewCollection | View collection | ⬜ | |
 | Viewport | Viewport widget | ⬜ | |
-| Widget | Widget base | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_behavior_test.dart, +2032 |
+| Widget | Widget base | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_behavior_test.dart, +2033 |
 | WidgetInspector | Widget inspector | ✅ | widgets/widget_inspector_test.dart |
 | WidgetSpan | Widget in text | ✅ | dart_ui/placeholder_alignment_test.dart, painting/inline_span_semantics_information_test.dart, painting/inline_span_test.dart, +14 |
 | WidgetsApp | Widgets app | ⬜ | |
-| WidgetsBinding | Widgets binding | ✅ | material/dropdown_menu_close_behavior_test.dart, material/progress_indicator_test.dart, proxies/custompaint_proxy_test.dart, +52 |
+| WidgetsBinding | Widgets binding | ✅ | material/dropdown_menu_close_behavior_test.dart, material/progress_indicator_test.dart, proxies/custompaint_proxy_test.dart, +53 |
 | WidgetsBindingObserver | Binding observer | ✅ | widgets/root_element_mixin_test.dart, widgets/widgets_binding_observer_test.dart, widgets/widgets_binding_test.dart |
 | WidgetsFlutterBinding | Flutter binding | ✅ | dart_ui/dart_ui_advanced_test.dart, widgets/widgets_flutter_binding_test.dart, widgets/widgets_service_extensions_test.dart, +2 |

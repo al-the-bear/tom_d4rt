@@ -332,4 +332,73 @@ void main() {
       );
     });
   });
+
+  group('Services: system and text editing (addtest_base9)', () {
+    // SystemChrome, SystemNavigator, SystemSound
+    test('services/system_chrome_navigator_sound_test.dart', () async {
+      final result = await SendTestRunner.send(
+        'services/system_chrome_navigator_sound_test.dart',
+      );
+      SendTestRunner.expectSuccess(result);
+      expect(
+        result.output,
+        containsAll(<String>[
+          'latestStyle readable: true',
+          'restoreSystemUIOverlays returns a Future: true',
+          'play returns a Future: true',
+          'routeInformationUpdated returns a Future: true',
+        ]),
+      );
+    });
+    // KeyboardInsertedContent
+    test('services/keyboard_inserted_content_test.dart', () async {
+      final result = await SendTestRunner.send(
+        'services/keyboard_inserted_content_test.dart',
+      );
+      SendTestRunner.expectSuccess(result);
+      expect(
+        result.output,
+        containsAll(<String>[
+          'hasData: true',
+          'data length: 4',
+          'bare hasData: false',
+          'fromJson == bare: true',
+          'fromJson == content: false',
+        ]),
+      );
+    });
+    // TextEditingDelta
+    test('services/text_editing_delta_test.dart', () async {
+      final result = await SendTestRunner.send(
+        'services/text_editing_delta_test.dart',
+      );
+      SendTestRunner.expectSuccess(result);
+      expect(
+        result.output,
+        containsAll(<String>[
+          'insertion: hello world @ 4',
+          'deletion: "hello"',
+          'decoded is replacement: true',
+          'decoded applied: Hi',
+        ]),
+      );
+    });
+    // TextBoundary, LineBoundary (LineBoundary is checked after the first
+    // frame; the script throws on a wrong answer)
+    test('services/text_boundary_test.dart', () async {
+      final result = await SendTestRunner.send(
+        'services/text_boundary_test.dart',
+      );
+      SendTestRunner.expectSuccess(result);
+      expect(
+        result.output,
+        containsAll(<String>[
+          'character at 13: 13..14',
+          'paragraph at 13: 11..23',
+          'document at 13: 0..28',
+          'paragraph leading at 13: 11',
+        ]),
+      );
+    });
+  });
 }

@@ -4,7 +4,7 @@
 
 The bridged names the priority files classify as Important. Status: ✅ a script a running corpus test sends uses the class in its code; 🟨 only scripts no running test sends (skipped or not wired) use it; ⬜ no script uses it. "Used" means named in code - not in a comment or a string, and not as a class the script declares itself.
 
-- **Exercised:** 406 of 440 (92.3%)
+- **Exercised:** 410 of 440 (93.2%)
 
 ## animation (10)
 
@@ -77,7 +77,7 @@ The bridged names the priority files classify as Important. Status: ✅ a script
 | TextDecoration | Underline/strikethrough | ✅ | cupertino/cupertino_nav_segmented_test.dart, cupertino/cupertino_spell_check_suggestions_toolbar_test.dart, dart_ui/semantics_flag_test.dart, +94 |
 | TextHeightBehavior | Line height behavior | ✅ | dart_ui/text_data_test.dart, material/selectabletext_test.dart, widgets/default_text_height_behavior_test.dart, +4 |
 | TextPosition | Cursor position in text | ✅ | dart_ui/text_affinity_test.dart, dart_ui/text_data_test.dart, painting/text_painting_test.dart, +6 |
-| TextRange | Text selection range | ✅ | cupertino/cupertino_spell_check_suggestions_toolbar_test.dart, dart_ui/locale_string_attribute_test.dart, dart_ui/spell_out_string_attribute_test.dart, +25 |
+| TextRange | Text selection range | ✅ | cupertino/cupertino_spell_check_suggestions_toolbar_test.dart, dart_ui/locale_string_attribute_test.dart, dart_ui/spell_out_string_attribute_test.dart, +26 |
 | Vertices | Custom vertex drawing | ✅ | dart_ui/vertex_mode_test.dart, dart_ui/vertices_test.dart, retest/dart_ui/vertex_mode_test.dart |
 | ViewPadding | Safe area insets | ⬜ | |
 
@@ -350,18 +350,18 @@ The bridged names the priority files classify as Important. Status: ✅ a script
 | --- | --- | --- | --- |
 | BasicMessageChannel | Basic messaging | ✅ | services/channels_test.dart, services/platform_channels_test.dart |
 | BinaryCodec | Binary codec | ✅ | services/channels_test.dart, services/codecs_test.dart, services/message_codec_test.dart, +1 |
-| CharacterBoundary | Character bounds | ✅ | services/textboundary_test.dart |
-| DocumentBoundary | Document bounds | ✅ | services/textboundary_test.dart |
+| CharacterBoundary | Character bounds | ✅ | services/text_boundary_test.dart, services/textboundary_test.dart |
+| DocumentBoundary | Document bounds | ✅ | services/text_boundary_test.dart, services/textboundary_test.dart |
 | EventChannel | Stream events | ✅ | services/channels_test.dart, services/platform_channels_test.dart |
 | HardwareKeyboard | Keyboard events | ✅ | services/key_events_test.dart, services/keyboard_test.dart, services/services_binding_test.dart, +3 |
 | JSONMessageCodec | JSON messages | ✅ | services/channels_test.dart, services/codecs_test.dart, services/message_codec_test.dart, +1 |
 | JSONMethodCodec | JSON codec | ✅ | retest/services/method_codec_test.dart, services/channels_test.dart, services/codecs_test.dart, +2 |
-| KeyboardInsertedContent | Keyboard content | ⬜ | |
-| LineBoundary | Line bounds | ⬜ | |
+| KeyboardInsertedContent | Keyboard content | ✅ | services/keyboard_inserted_content_test.dart |
+| LineBoundary | Line bounds | ✅ | services/text_boundary_test.dart |
 | LogicalKeyboardKey | Logical keys | ✅ | cupertino/cupertino_focus_halo_test.dart, gestures/tap_drag_end_details_test.dart, gestures/tap_drag_update_details_test.dart, +55 |
 | MouseCursor | Mouse cursor | ✅ | gestures/gesture_callbacks_adv_test.dart, material/bottomnavigationbar_test.dart, material/button_styles_misc_test.dart, +12 |
 | OptionalMethodChannel | Optional methods | ✅ | services/platform_channels_test.dart |
-| ParagraphBoundary | Paragraph bounds | ✅ | services/textboundary_test.dart |
+| ParagraphBoundary | Paragraph bounds | ✅ | services/text_boundary_test.dart, services/textboundary_test.dart |
 | PhysicalKeyboardKey | Physical keys | ✅ | services/key_events_test.dart, services/key_helper_test.dart, services/key_message_test.dart, +10 |
 | ServicesBinding | Services binding | ✅ | services/services_binding_test.dart |
 | SpellCheckResults | Spell check | ✅ | services/spellcheck_test.dart, services/suggestion_span_test.dart |
@@ -370,9 +370,9 @@ The bridged names the priority files classify as Important. Status: ✅ a script
 | StringCodec | String codec | ✅ | services/channels_test.dart, services/codecs_test.dart, services/message_codec_test.dart, +1 |
 | SystemMouseCursor | System cursors | ✅ | services/system_mouse_cursor_test.dart |
 | SystemMouseCursors | Cursor constants | ✅ | gestures/gesture_callbacks_adv_test.dart, gestures/pointer_hover_event_test.dart, material/bottomnavigationbar_test.dart, +20 |
-| SystemUiOverlayStyle | Status bar styling | ✅ | cupertino/form_test.dart, material/appbar_themes_test.dart, painting/image_cache_test.dart, +6 |
-| TextBoundary | Text boundaries | ⬜ | |
-| TextEditingDelta | Editing changes | ⬜ | |
+| SystemUiOverlayStyle | Status bar styling | ✅ | cupertino/form_test.dart, material/appbar_themes_test.dart, painting/image_cache_test.dart, +7 |
+| TextBoundary | Text boundaries | ✅ | services/text_boundary_test.dart |
+| TextEditingDelta | Editing changes | ✅ | services/text_editing_delta_test.dart |
 
 ## vector_math (1)
 
@@ -507,7 +507,7 @@ The bridged names the priority files classify as Important. Status: ✅ a script
 | StatefulBuilder | Stateful building | ✅ | cupertino/cupertino_linear_activity_indicator_test.dart, dart_ui/pointer_data_test.dart, dart_ui/vertices_test.dart, +81 |
 | StreamBuilder | Stream building | ✅ | widgets/streambuilder_test.dart |
 | Table | Table layout | ✅ | cupertino/cupertino_linear_activity_indicator_test.dart, cupertino/dialog_test.dart, cupertino/route_test.dart, +194 |
-| TextEditingController | Text controller | ✅ | cupertino/cupertino_desktop_text_selection_controls_test.dart, cupertino/cupertino_focus_halo_test.dart, cupertino/cupertino_text_selection_handle_controls_test.dart, +77 |
+| TextEditingController | Text controller | ✅ | cupertino/cupertino_desktop_text_selection_controls_test.dart, cupertino/cupertino_focus_halo_test.dart, cupertino/cupertino_text_selection_handle_controls_test.dart, +78 |
 | Transform | Transformations | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/tween_test.dart, +129 |
 | UnconstrainedBox | No constraints | ✅ | rendering/boxconstraints_test.dart, rendering/render_constraints_transform_box_test.dart, rendering/render_object_with_child_mixin_test.dart, +4 |
 | ValueListenableBuilder | Value listenable | ✅ | cupertino/tab_test.dart, foundation/notifier_test.dart, material/list_tile_style_test.dart, +92 |

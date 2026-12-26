@@ -76,6 +76,16 @@ it.
   `hashCode`, `is` checks, results of methods, values the framework passes into
   callbacks. It does not print constants the script wrote itself
   (`print('created successfully')` checks nothing).
+- **Only prints made during the script's `build` call are captured.** The
+  companion app collects output in the zone of that call; a print from a nested
+  `Builder`, a script `State.build`, a post-frame callback or anything later
+  reaches no driver. A value that can only be read later (after layout, after
+  the first frame) is checked in the script instead: it throws a `StateError`
+  naming the wrong value, and the run reports it, so `expectSuccess` fails.
+  Models: the nested `Builder` of `material/material_ink_controller_test.dart`,
+  and `LineProbe` in `services/text_boundary_test.dart`, which reads a laid-out
+  `RenderEditable` in the build after the first frame. Prove such a check runs
+  once with a deliberately wrong expected value.
 - It **returns a widget that uses the object**, so the framework consumes it: a
   border in an `InputDecoration`, a cache extent in a `ListView`, a render
   object under a script `RenderObjectWidget`.

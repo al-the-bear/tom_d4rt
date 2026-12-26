@@ -4,9 +4,9 @@
 
 Every name the bridges register for `rendering` (272), with its tier and the corpus scripts that use it. Status: ✅ a script a running corpus test sends uses the class in its code; 🟨 only scripts no running test sends (skipped or not wired) use it; ⬜ no script uses it. "Used" means named in code - not in a comment or a string, and not as a class the script declares itself.
 
-- **Exercised:** 141 of 272 (51.8%)
+- **Exercised:** 142 of 272 (52.2%)
 - **Used only by scripts no running test sends:** 0
-- **Not used by any script:** 131
+- **Not used by any script:** 130
 
 | # | Name | Kind | Tier | Status | Scripts |
 | --- | --- | --- | --- | --- | --- |
@@ -124,7 +124,7 @@ Every name the bridges register for `rendering` (272), with its tier and the cor
 | 112 | RenderDarwinPlatformView | class | Hardly Relevant | ⬜ | |
 | 113 | RenderDecoratedBox | class | Essential | ✅ | rendering/render_proxy_boxes_test.dart |
 | 114 | RenderDecoratedSliver | class | Hardly Relevant | ⬜ | |
-| 115 | RenderEditable | class | Secondary | ⬜ | |
+| 115 | RenderEditable | class | Secondary | ✅ | services/text_boundary_test.dart |
 | 116 | RenderEditablePainter | class | Hardly Relevant | ⬜ | |
 | 117 | RenderErrorBox | class | Secondary | ✅ | rendering/render_error_box_test.dart |
 | 118 | RenderExcludeSemantics | class | Secondary | ⬜ | |

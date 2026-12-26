@@ -4,9 +4,9 @@
 
 Every name the bridges register for `services` (142), with its tier and the corpus scripts that use it. Status: ✅ a script a running corpus test sends uses the class in its code; 🟨 only scripts no running test sends (skipped or not wired) use it; ⬜ no script uses it. "Used" means named in code - not in a comment or a string, and not as a class the script declares itself.
 
-- **Exercised:** 98 of 142 (69.0%)
+- **Exercised:** 105 of 142 (73.9%)
 - **Used only by scripts no running test sends:** 0
-- **Not used by any script:** 44
+- **Not used by any script:** 37
 
 | # | Name | Kind | Tier | Status | Scripts |
 | --- | --- | --- | --- | --- | --- |
@@ -29,7 +29,7 @@ Every name the bridges register for `services` (142), with its tier and the corp
 | 17 | BinaryMessenger | class | Hardly Relevant | ✅ | services/services_binding_test.dart |
 | 18 | BrowserContextMenu | class | Secondary | ⬜ | |
 | 19 | CachingAssetBundle | class | Secondary | ⬜ | |
-| 20 | CharacterBoundary | class | Important | ✅ | services/textboundary_test.dart |
+| 20 | CharacterBoundary | class | Important | ✅ | services/text_boundary_test.dart, services/textboundary_test.dart |
 | 21 | Clipboard | class | Essential | ✅ | cupertino/cupertino_text_selection_handle_controls_test.dart, material/popup_menu_item_test.dart, material/selection_area_state_test.dart |
 | 22 | ClipboardData | class | Essential | ✅ | cupertino/cupertino_text_selection_handle_controls_test.dart, material/popup_menu_item_test.dart, material/selection_area_state_test.dart, +1 |
 | 23 | ContentSensitivity | enum | Hardly Relevant | ✅ | services/content_sensitivity_test.dart, widgets/sensitive_content_host_test.dart, widgets/sensitive_content_test.dart |
@@ -39,7 +39,7 @@ Every name the bridges register for `services` (142), with its tier and the corp
 | 27 | DeferredComponent | class | Hardly Relevant | ⬜ | |
 | 28 | DeltaTextInputClient | class | Hardly Relevant | ⬜ | |
 | 29 | DeviceOrientation | enum | Hardly Relevant | ✅ | services/device_orientation_test.dart, services/services_advanced_test.dart, services/system_chrome_test.dart |
-| 30 | DocumentBoundary | class | Important | ✅ | services/textboundary_test.dart |
+| 30 | DocumentBoundary | class | Important | ✅ | services/text_boundary_test.dart, services/textboundary_test.dart |
 | 31 | EventChannel | class | Important | ✅ | services/channels_test.dart, services/platform_channels_test.dart |
 | 32 | ExpensiveAndroidViewController | class | Secondary | ⬜ | |
 | 33 | FilteringTextInputFormatter | class | Essential | ✅ | cupertino/cupertino_desktop_text_selection_controls_test.dart, cupertino/textfield_test.dart, services/services_advanced_test.dart, +2 |
@@ -65,11 +65,11 @@ Every name the bridges register for `services` (142), with its tier and the corp
 | 53 | KeyEvent | class | Hardly Relevant | ✅ | services/key_message_test.dart, services/keyboard_test.dart, widgets/do_nothing_and_stop_propagation_intent_test.dart, +5 |
 | 54 | KeyRepeatEvent | class | Hardly Relevant | ✅ | services/key_message_test.dart, services/key_repeat_event_test.dart, services/keyboard_test.dart, +2 |
 | 55 | KeyUpEvent | class | Hardly Relevant | ✅ | services/key_message_test.dart, services/key_repeat_event_test.dart, services/key_up_event_test.dart, +3 |
-| 56 | KeyboardInsertedContent | class | Important | ⬜ | |
+| 56 | KeyboardInsertedContent | class | Important | ✅ | services/keyboard_inserted_content_test.dart |
 | 57 | KeyboardKey | class | Hardly Relevant | ⬜ | |
 | 58 | KeyboardLockMode | enum | Hardly Relevant | ✅ | services/keyboard_lock_mode_test.dart, services/keyboard_test.dart |
 | 59 | LengthLimitingTextInputFormatter | class | Essential | ✅ | cupertino/textfield_test.dart, services/services_advanced_test.dart, services/text_editing_value_test.dart |
-| 60 | LineBoundary | class | Important | ⬜ | |
+| 60 | LineBoundary | class | Important | ✅ | services/text_boundary_test.dart |
 | 61 | LiveText | class | Secondary | ⬜ | |
 | 62 | LogicalKeyboardKey | class | Important | ✅ | cupertino/cupertino_focus_halo_test.dart, gestures/tap_drag_end_details_test.dart, gestures/tap_drag_update_details_test.dart, +55 |
 | 63 | MaxLengthEnforcement | enum | Hardly Relevant | ✅ | services/max_length_enforcement_test.dart, services/services_advanced_test.dart, services/text_editing_value_test.dart |
@@ -84,7 +84,7 @@ Every name the bridges register for `services` (142), with its tier and the corp
 | 72 | MouseTrackerAnnotation | class | Hardly Relevant | ✅ | services/mouse_tracker_annotation_test.dart |
 | 73 | NetworkAssetBundle | class | Secondary | ✅ | services/network_asset_bundle_test.dart |
 | 74 | OptionalMethodChannel | class | Important | ✅ | services/platform_channels_test.dart |
-| 75 | ParagraphBoundary | class | Important | ✅ | services/textboundary_test.dart |
+| 75 | ParagraphBoundary | class | Important | ✅ | services/text_boundary_test.dart, services/textboundary_test.dart |
 | 76 | PhysicalKeyboardKey | class | Important | ✅ | services/key_events_test.dart, services/key_helper_test.dart, services/key_message_test.dart, +10 |
 | 77 | PlatformAssetBundle | class | Secondary | ⬜ | |
 | 78 | PlatformException | class | Hardly Relevant | ✅ | services/platform_channels_test.dart, services/platform_exception_test.dart |
@@ -115,25 +115,25 @@ Every name the bridges register for `services` (142), with its tier and the corp
 | 103 | SurfaceAndroidViewController | class | Secondary | ⬜ | |
 | 104 | SwipeEdge | enum | Hardly Relevant | ✅ | services/swipe_edge_test.dart |
 | 105 | SystemChannels | class | Secondary | ✅ | services/channels_test.dart, services/system_channels_test.dart |
-| 106 | SystemChrome | class | Essential | ⬜ | |
+| 106 | SystemChrome | class | Essential | ✅ | services/system_chrome_navigator_sound_test.dart |
 | 107 | SystemContextMenuClient | class | Hardly Relevant | ⬜ | |
 | 108 | SystemContextMenuController | class | Hardly Relevant | ⬜ | |
 | 109 | SystemMouseCursor | class | Important | ✅ | services/system_mouse_cursor_test.dart |
 | 110 | SystemMouseCursors | class | Important | ✅ | gestures/gesture_callbacks_adv_test.dart, gestures/pointer_hover_event_test.dart, material/bottomnavigationbar_test.dart, +20 |
-| 111 | SystemNavigator | class | Essential | ⬜ | |
-| 112 | SystemSound | class | Essential | ⬜ | |
-| 113 | SystemSoundType | enum | Hardly Relevant | ✅ | services/system_sound_type_test.dart |
+| 111 | SystemNavigator | class | Essential | ✅ | services/system_chrome_navigator_sound_test.dart |
+| 112 | SystemSound | class | Essential | ✅ | services/system_chrome_navigator_sound_test.dart |
+| 113 | SystemSoundType | enum | Hardly Relevant | ✅ | services/system_chrome_navigator_sound_test.dart, services/system_sound_type_test.dart |
 | 114 | SystemUiMode | enum | Hardly Relevant | ✅ | services/services_advanced_test.dart, services/system_chrome_test.dart, services/system_ui_mode_test.dart |
 | 115 | SystemUiOverlay | enum | Hardly Relevant | ✅ | services/system_chrome_test.dart, services/system_ui_overlay_test.dart, widgets/restorable_values_test.dart |
-| 116 | SystemUiOverlayStyle | class | Important | ✅ | cupertino/form_test.dart, material/appbar_themes_test.dart, painting/image_cache_test.dart, +6 |
-| 117 | TextBoundary | class | Important | ⬜ | |
+| 116 | SystemUiOverlayStyle | class | Important | ✅ | cupertino/form_test.dart, material/appbar_themes_test.dart, painting/image_cache_test.dart, +7 |
+| 117 | TextBoundary | class | Important | ✅ | services/text_boundary_test.dart |
 | 118 | TextCapitalization | enum | Hardly Relevant | ✅ | cupertino/form_test.dart, cupertino/list_test.dart, services/text_capitalization_test.dart, +4 |
-| 119 | TextEditingDelta | class | Important | ⬜ | |
-| 120 | TextEditingDeltaDeletion | class | Hardly Relevant | ✅ | services/text_editing_delta_deletion_test.dart, services/text_editing_delta_non_text_update_test.dart |
-| 121 | TextEditingDeltaInsertion | class | Hardly Relevant | ✅ | services/text_editing_delta_insertion_test.dart, services/text_editing_delta_non_text_update_test.dart |
+| 119 | TextEditingDelta | class | Important | ✅ | services/text_editing_delta_test.dart |
+| 120 | TextEditingDeltaDeletion | class | Hardly Relevant | ✅ | services/text_editing_delta_deletion_test.dart, services/text_editing_delta_non_text_update_test.dart, services/text_editing_delta_test.dart |
+| 121 | TextEditingDeltaInsertion | class | Hardly Relevant | ✅ | services/text_editing_delta_insertion_test.dart, services/text_editing_delta_non_text_update_test.dart, services/text_editing_delta_test.dart |
 | 122 | TextEditingDeltaNonTextUpdate | class | Hardly Relevant | ✅ | services/text_editing_delta_non_text_update_test.dart |
-| 123 | TextEditingDeltaReplacement | class | Hardly Relevant | ✅ | services/text_editing_delta_non_text_update_test.dart |
-| 124 | TextEditingValue | class | Hardly Relevant | ✅ | material/autocomplete_chips_test.dart, material/search_controller_test.dart, retest/widgets/replace_text_intent_test.dart, +15 |
+| 123 | TextEditingDeltaReplacement | class | Hardly Relevant | ✅ | services/text_editing_delta_non_text_update_test.dart, services/text_editing_delta_test.dart |
+| 124 | TextEditingValue | class | Hardly Relevant | ✅ | material/autocomplete_chips_test.dart, material/search_controller_test.dart, retest/widgets/replace_text_intent_test.dart, +16 |
 | 125 | TextInput | class | Hardly Relevant | ✅ | widgets/autofill_group_test.dart |
 | 126 | TextInputAction | enum | Hardly Relevant | ✅ | cupertino/cupertino_text_selection_handle_controls_test.dart, cupertino/form_test.dart, services/smart_quotes_type_test.dart, +8 |
 | 127 | TextInputClient | class | Hardly Relevant | ⬜ | |
@@ -144,7 +144,7 @@ Every name the bridges register for `services` (142), with its tier and the corp
 | 132 | TextInputStyle | class | Hardly Relevant | ✅ | services/text_input_style_test.dart |
 | 133 | TextInputType | class | Hardly Relevant | ✅ | cupertino/cupertino_desktop_text_selection_controls_test.dart, cupertino/cupertino_form_scroll_test.dart, cupertino/cupertino_text_selection_handle_controls_test.dart, +24 |
 | 134 | TextLayoutMetrics | class | Secondary | ⬜ | |
-| 135 | TextSelection | class | Hardly Relevant | ✅ | material/search_controller_test.dart, painting/text_selection_test.dart, rendering/render_editable_painter_test.dart, +24 |
+| 135 | TextSelection | class | Hardly Relevant | ✅ | material/search_controller_test.dart, painting/text_selection_test.dart, rendering/render_editable_painter_test.dart, +25 |
 | 136 | TextSelectionDelegate | class | Hardly Relevant | ✅ | widgets/text_selection_controls_test.dart |
 | 137 | TextureAndroidViewController | class | Secondary | ⬜ | |
 | 138 | UiKitViewController | class | Secondary | ⬜ | |
