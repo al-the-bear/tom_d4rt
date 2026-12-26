@@ -4,7 +4,7 @@
 
 The bridged names the priority files classify as Secondary. Status: ✅ a script a running corpus test sends uses the class in its code; 🟨 only scripts no running test sends (skipped or not wired) use it; ⬜ no script uses it. "Used" means named in code - not in a comment or a string, and not as a class the script declares itself.
 
-- **Exercised:** 453 of 559 (81.0%)
+- **Exercised:** 461 of 559 (82.5%)
 
 ## animation (4)
 
@@ -468,11 +468,11 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 | BackdropFilter | Backdrop effects | ✅ | dart_ui/backdrop_filter_engine_layer_test.dart, dart_ui/primitives_test.dart, rendering/backdrop_key_test.dart, +8 |
 | BouncingScrollPhysics | Bouncing scroll | ✅ | cupertino/form_test.dart, foundation/target_platform_test.dart, gestures/gesture_recognizer_state_test.dart, +58 |
 | BuildOwner | Build owner | ✅ | widgets/root_element_mixin_test.dart, widgets/widgets_binding_test.dart |
-| BuildScope | Build scope | ⬜ | |
+| BuildScope | Build scope | ✅ | widgets/component_elements_test.dart |
 | CheckedModeBanner | Debug banner | ✅ | widgets/checked_mode_banner_test.dart |
 | ClampingScrollPhysics | Clamping scroll | ✅ | cupertino/cupertino_picker_default_selection_overlay_test.dart, foundation/target_platform_test.dart, material/carousel_scroll_physics_test.dart, +25 |
 | ColorFiltered | Color filtering | ✅ | dart_ui/blend_mode_test.dart, painting/advanced_decorations_test.dart, painting/decoration_image_painter_test.dart, +7 |
-| ComponentElement | Component element | ⬜ | |
+| ComponentElement | Component element | ✅ | widgets/component_elements_test.dart |
 | CompositedTransformFollower | Transform follower | ✅ | rendering/follower_layer_test.dart, rendering/render_follower_layer_test.dart, rendering/render_leader_follower_test.dart, +3 |
 | CompositedTransformTarget | Transform target | ✅ | rendering/follower_layer_test.dart, rendering/render_follower_layer_test.dart, rendering/render_leader_follower_test.dart, +3 |
 | ContentInsertionConfiguration | Content insertion | ⬜ | |
@@ -481,11 +481,11 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 | DefaultAssetBundle | Asset bundle | ✅ | widgets/default_asset_bundle_test.dart, widgets/raw_widgets_test.dart |
 | DefaultTextHeightBehavior | Text height | ✅ | widgets/default_text_height_behavior_test.dart |
 | DefaultTextStyle | Default text style | ✅ | cupertino/controls_test.dart, cupertino/cupertino_themes_batch3_test.dart, dart_ui/text_data_test.dart, +22 |
-| Directionality | Text direction | ✅ | cupertino/class_test.dart, cupertino/cupertino_list_tile_chevron_test.dart, cupertino/datepicker_modes_test.dart, +68 |
+| Directionality | Text direction | ✅ | cupertino/class_test.dart, cupertino/cupertino_list_tile_chevron_test.dart, cupertino/datepicker_modes_test.dart, +69 |
 | DisplayFeatureSubScreen | Foldable screen | ✅ | widgets/display_feature_sub_screen_test.dart, widgets/display_feature_test.dart |
 | DualTransitionBuilder | Dual transition | ✅ | widgets/dual_transition_builder_test.dart |
 | EditableTextState | Editable state | ✅ | services/spell_check_service_test.dart, services/text_boundary_test.dart, widgets/i_o_s_system_context_menu_item_copy_test.dart, +4 |
-| Element | Widget element | ✅ | widgets/root_element_mixin_test.dart, widgets/root_element_test.dart, widgets/root_render_object_element_test.dart, +2 |
+| Element | Widget element | ✅ | widgets/component_elements_test.dart, widgets/proxy_elements_test.dart, widgets/root_element_mixin_test.dart, +4 |
 | FadeInImage | Fade-in images | ✅ | widgets/fade_in_image_test.dart |
 | FixedExtentMetrics | Extent metrics | ⬜ | |
 | FixedExtentScrollController | Extent controller | ✅ | cupertino/controls_test.dart, cupertino/cupertino_picker_advanced_test.dart, cupertino/cupertino_picker_default_selection_overlay_test.dart, +3 |
@@ -497,11 +497,11 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 | ImplicitlyAnimatedWidget | Implicit animation | ⬜ | |
 | ImplicitlyAnimatedWidgetState | Implicit state | ⬜ | |
 | IndexedStack | Indexed stack | ✅ | rendering/render_indexed_stack_test.dart, rendering/render_rotated_indexed_test.dart, widgets/autofill_group_test.dart, +16 |
-| InheritedElement | Inherited element | ⬜ | |
+| InheritedElement | Inherited element | ✅ | widgets/proxy_elements_test.dart |
 | InheritedModel | Inherited model | ✅ | widgets/inherited_model_test.dart, widgets/window_scope_test.dart |
 | InheritedNotifier | Inherited notifier | ✅ | widgets/inherited_notifier_test.dart, widgets/notifiable_element_mixin_test.dart |
 | InheritedTheme | Inherited theme | ✅ | widgets/inherited_theme_test.dart |
-| InheritedWidget | Inherited widget | ✅ | cupertino/cupertino_page_scaffold_background_color_test.dart, cupertino/cupertino_user_interface_level_test.dart, widgets/inherited_widget_test.dart, +2 |
+| InheritedWidget | Inherited widget | ✅ | cupertino/cupertino_page_scaffold_background_color_test.dart, cupertino/cupertino_user_interface_level_test.dart, widgets/inherited_widget_test.dart, +3 |
 | KeyedSubtree | Keyed subtree | ✅ | widgets/keyedsubtree_test.dart, widgets/two_dimensional_child_manager_test.dart |
 | LeafRenderObjectElement | Leaf element | ⬜ | |
 | LeafRenderObjectWidget | Leaf widget | ✅ | rendering/relayout_when_system_fonts_change_mixin_test.dart, rendering/render_absorb_pointer_test.dart, widgets/leaf_render_object_widget_test.dart, +1 |
@@ -525,7 +525,7 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 | PageStorage | Page storage | ✅ | widgets/page_storage_bucket_test.dart, widgets/page_storage_test.dart, widgets/scroll_behavior_test.dart |
 | PageStorageBucket | Storage bucket | ✅ | widgets/page_storage_bucket_test.dart, widgets/page_storage_test.dart, widgets/scroll_behavior_test.dart |
 | PageStorageKey | Storage key | ✅ | foundation/key_test.dart, widgets/key_test.dart, widgets/nested_scroll_view_viewport_test.dart, +5 |
-| ParentDataElement | Parent element | ⬜ | |
+| ParentDataElement | Parent element | ✅ | widgets/proxy_elements_test.dart |
 | ParentDataWidget | Parent data | ✅ | rendering/render_box_container_defaults_mixin_test.dart, widgets/keep_alive_test.dart, widgets/render_object_element_test.dart |
 | PerformanceOverlay | Perf overlay | ✅ | rendering/render_performance_overlay_test.dart, widgets/performance_overlay_test.dart |
 | PhysicalModel | Elevation model | ✅ | dart_ui/clip_test.dart, rendering/layers_test.dart, rendering/render_physical_model_test.dart, +3 |
@@ -542,8 +542,8 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 | PopScope | Navigation pop | ✅ | widgets/pop_entry_test.dart, widgets/pop_scope_test.dart, widgets/raw_widgets_test.dart |
 | PositionedDirectional | RTL positioned | ✅ | widgets/directionality_test.dart, widgets/positioned_directional_test.dart, widgets/positioned_test.dart, +1 |
 | PrimaryScrollController | Primary controller | ✅ | widgets/primary_scroll_controller_test.dart, widgets/scroll_behavior_test.dart, widgets/scroll_controllers_types_test.dart, +1 |
-| ProxyElement | Proxy element | ⬜ | |
-| ProxyWidget | Proxy widget | ⬜ | |
+| ProxyElement | Proxy element | ✅ | widgets/proxy_elements_test.dart |
+| ProxyWidget | Proxy widget | ✅ | widgets/proxy_elements_test.dart |
 | RadioGroup | Radio group | ✅ | material/animated_theme_test.dart, material/component_themes_test.dart, material/formcontrols_test.dart, +6 |
 | RangeMaintainingScrollPhysics | Range maintaining | ✅ | widgets/scrollphysics_test.dart |
 | RawMagnifier | Raw magnifier | ✅ | widgets/magnifier_decoration_test.dart, widgets/raw_magnifier_test.dart |
@@ -602,8 +602,8 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 | SliverVisibility | Sliver visibility | ✅ | widgets/sliver_delegates_test.dart, widgets/sliver_visibility_test.dart, widgets/visibility_test.dart |
 | Spacer | Spacer widget | ✅ | animation/animatable_test.dart, animation/animation_mean_test.dart, animation/animation_with_parent_mixin_test.dart, +542 |
 | SpellCheckConfiguration | Spell check | ✅ | services/spell_check_service_test.dart, services/spellcheck_test.dart, widgets/spell_check_configuration_test.dart |
-| StatefulElement | Stateful element | ⬜ | |
-| StatelessElement | Stateless element | ⬜ | |
+| StatefulElement | Stateful element | ✅ | widgets/component_elements_test.dart |
+| StatelessElement | Stateless element | ✅ | widgets/component_elements_test.dart |
 | StretchingOverscrollIndicator | Stretch overscroll | ✅ | material/material_scroll_behavior_test.dart, widgets/android_overscroll_indicator_test.dart |
 | TableCell | Table cell | ✅ | rendering/box_parent_data_kinds_test.dart, widgets/table_test.dart, widgets/table_wrap_flow_test.dart |
 | TableRow | Table row | ✅ | cupertino/cupertino_linear_activity_indicator_test.dart, cupertino/dialog_test.dart, cupertino/route_test.dart, +195 |
@@ -627,7 +627,7 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 | ViewAnchor | View anchor | ⬜ | |
 | ViewCollection | View collection | ⬜ | |
 | Viewport | Viewport widget | ⬜ | |
-| Widget | Widget base | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_behavior_test.dart, +2038 |
+| Widget | Widget base | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_behavior_test.dart, +2039 |
 | WidgetInspector | Widget inspector | ✅ | widgets/widget_inspector_test.dart |
 | WidgetSpan | Widget in text | ✅ | dart_ui/placeholder_alignment_test.dart, painting/inline_span_semantics_information_test.dart, painting/inline_span_test.dart, +15 |
 | WidgetsApp | Widgets app | ⬜ | |

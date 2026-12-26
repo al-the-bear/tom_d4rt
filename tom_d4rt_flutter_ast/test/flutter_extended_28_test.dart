@@ -493,4 +493,42 @@ void main() {
       );
     });
   });
+
+  group('Widgets: component elements (addtest_extended12)', () {
+    // ComponentElement, StatefulElement, StatelessElement, BuildScope (the
+    // Builder and the script State also check their elements by throwing)
+    test('widgets/component_elements_test.dart', () async {
+      final result = await SendTestRunner.send(
+        'widgets/component_elements_test.dart',
+      );
+      SendTestRunner.expectSuccess(result);
+      expect(
+        result.output,
+        containsAll(<String>[
+          'context is ComponentElement: true',
+          'StatefulElement above: true',
+          'buildScope is BuildScope: true',
+          'new scope has no scheduleRebuild: true',
+          'parent shares the scope: true',
+        ]),
+      );
+    });
+    // InheritedElement, ProxyElement, ParentDataElement (the last checked by
+    // throwing in a Builder below Positioned)
+    test('widgets/proxy_elements_test.dart', () async {
+      final result = await SendTestRunner.send(
+        'widgets/proxy_elements_test.dart',
+      );
+      SendTestRunner.expectSuccess(result);
+      expect(
+        result.output,
+        containsAll(<String>[
+          'Directionality element is InheritedElement: true',
+          'InheritedElement is ProxyElement: true',
+          'proxy widget is ProxyWidget: true',
+          'checked in the Builder below Positioned',
+        ]),
+      );
+    });
+  });
 }
