@@ -451,7 +451,7 @@ The bridged names the priority files classify as Hardly Relevant, and every brid
 | HourFormat | (not classified) | ✅ | material/hour_format_test.dart, retest/material/hour_format_test.dart |
 | IconAlignment | (not classified) | ✅ | material/buttons_test.dart, material/icon_alignment_test.dart, material/text_button_test.dart |
 | IconButtonWidthVariant | (not classified) | ⬜ | |
-| Icons | (not classified) | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_behavior_test.dart, +1818 |
+| Icons | (not classified) | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_behavior_test.dart, +1817 |
 | InkDecoration | (not classified) | ⬜ | |
 | InkSparkle | (not classified) | ✅ | material/ink_sparkle_test.dart |
 | InputDatePickerFormField | (not classified) | ✅ | material/datepicker_widgets_test.dart, material/datetime_utils_test.dart, material/input_date_picker_form_field_test.dart |
@@ -738,7 +738,7 @@ The bridged names the priority files classify as Hardly Relevant, and every brid
 | ClearSelectionEvent | Clear selection | ✅ | rendering/clear_selection_event_test.dart, widgets/selection_types_test.dart |
 | ClipOverlapBehavior | (not classified) | ⬜ | |
 | ContainerParentDataMixin | (not classified) | ⬜ | |
-| CrossAxisAlignment | (not classified) | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_behavior_test.dart, +2038 |
+| CrossAxisAlignment | (not classified) | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_behavior_test.dart, +2037 |
 | DecorationPosition | (not classified) | ✅ | rendering/decoration_position_test.dart, widgets/decorated_sliver_test.dart, widgets/decoratedbox_test.dart |
 | DiagnosticsDebugCreator | Debug creator | ⬜ | |
 | DirectionallyExtendSelectionEvent | Directional extend | ✅ | widgets/selection_types_test.dart |
@@ -754,8 +754,8 @@ The bridged names the priority files classify as Hardly Relevant, and every brid
 | ImageFilterConfig | Filter config | ⬜ | |
 | ImageFilterContext | Filter context | ⬜ | |
 | ListWheelChildManager | Wheel manager | ⬜ | |
-| MainAxisAlignment | (not classified) | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_behavior_test.dart, +1036 |
-| MainAxisSize | (not classified) | ✅ | animation/animatable_test.dart, animation/animation_lazy_listener_mixin_test.dart, animation/animation_local_listeners_mixin_test.dart, +1028 |
+| MainAxisAlignment | (not classified) | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_behavior_test.dart, +1035 |
+| MainAxisSize | (not classified) | ✅ | animation/animatable_test.dart, animation/animation_lazy_listener_mixin_test.dart, animation/animation_local_listeners_mixin_test.dart, +1029 |
 | MaxColumnWidth | Max column | ✅ | widgets/table_test.dart, widgets/table_wrap_flow_test.dart |
 | MinColumnWidth | Min column | ✅ | widgets/table_test.dart, widgets/table_wrap_flow_test.dart |
 | MultiChildLayoutParentData | (not classified) | ✅ | rendering/render_custom_layout_boxes_test.dart |
@@ -1188,7 +1188,7 @@ The bridged names the priority files classify as Hardly Relevant, and every brid
 | RawDialogRoute | (not classified) | ✅ | retest/widgets/raw_dialog_route_test.dart, widgets/popup_local_history_route_test.dart, widgets/raw_dialog_route_test.dart |
 | RawGestureDetector | (not classified) | ✅ | gestures/gesture_callbacks_adv_test.dart, gestures/immediate_multi_drag_gesture_recognizer_test.dart, gestures/one_sequence_gesture_recognizer_test.dart, +5 |
 | RawGestureDetectorState | (not classified) | ⬜ | |
-| RawImage | (not classified) | ✅ | dart_ui/image_descriptor_test.dart, widgets/raw_image_test.dart |
+| RawImage | (not classified) | ✅ | dart_ui/image_descriptor_test.dart, widgets/raw_image_test.dart, widgets/render_object_elements_test.dart |
 | RawMenuAnchor | (not classified) | ✅ | widgets/raw_menu_anchor_group_test.dart, widgets/raw_menu_anchor_test.dart, widgets/raw_menu_overlay_info_test.dart |
 | RawMenuAnchorGroup | (not classified) | ✅ | widgets/raw_menu_anchor_group_test.dart |
 | RawMenuOverlayInfo | (not classified) | ✅ | retest/widgets/raw_menu_overlay_info_test.dart, widgets/raw_menu_anchor_group_test.dart, widgets/raw_menu_anchor_test.dart, +1 |

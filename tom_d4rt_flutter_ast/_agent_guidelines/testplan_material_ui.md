@@ -84,7 +84,7 @@ Every name the bridges register for `material_ui` (566), with its tier and the c
 | 72 | CloseButtonIcon | class | Hardly Relevant | ✅ | material/drawer_button_test.dart |
 | 73 | CollapseMode | enum | Hardly Relevant | ✅ | material/collapse_mode_test.dart, material/sliverappbar_test.dart, retest/widgets/render_nested_scroll_view_viewport_test.dart |
 | 74 | ColorScheme | class | Essential | ✅ | animation/animationstyle_test.dart, animation/tween_test.dart, cupertino/cupertino_themes_batch4_test.dart, +279 |
-| 75 | Colors | class | Secondary | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_behavior_test.dart, +1698 |
+| 75 | Colors | class | Secondary | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_behavior_test.dart, +1697 |
 | 76 | ContrastLevel | class | Hardly Relevant | ⬜ | |
 | 77 | ControlsDetails | class | Secondary | ✅ | material/expansion_stepper_test.dart, material/step_style_test.dart, material/stepper_test.dart |
 | 78 | CornerRounding | class | Hardly Relevant | ⬜ | |
@@ -192,7 +192,7 @@ Every name the bridges register for `material_ui` (566), with its tier and the c
 | 180 | IconButtonTheme | class | Important | ✅ | material/end_drawer_button_test.dart, material/icon_button_theme_data_test.dart |
 | 181 | IconButtonThemeData | class | Secondary | ✅ | material/end_drawer_button_test.dart, material/icon_button_theme_data_test.dart |
 | 182 | IconButtonWidthVariant | enum | Hardly Relevant | ⬜ | |
-| 183 | Icons | class | Hardly Relevant | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_behavior_test.dart, +1818 |
+| 183 | Icons | class | Hardly Relevant | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_behavior_test.dart, +1817 |
 | 184 | Ink | class | Important | ✅ | material/ink_decoration_test.dart, material/raw_material_button_test.dart, widgets/tree_sliver_state_mixin_test.dart |
 | 185 | InkDecoration | class | Hardly Relevant | ⬜ | |
 | 186 | InkFeature | class | Important | ✅ | material/ink_features_test.dart |

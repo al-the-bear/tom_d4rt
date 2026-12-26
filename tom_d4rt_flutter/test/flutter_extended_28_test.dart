@@ -531,4 +531,42 @@ void main() {
       );
     });
   });
+
+  group('Widgets: render-object elements (addtest_extended13)', () {
+    // RootElement, RenderObjectElement, RenderObjectWidget,
+    // MultiChildRenderObjectElement, LeafRenderObjectElement,
+    // SingleChildRenderObjectElement (the last three checked by throwing in
+    // the Builders below)
+    test('widgets/render_object_elements_test.dart', () async {
+      final result = await SendTestRunner.send(
+        'widgets/render_object_elements_test.dart',
+      );
+      SendTestRunner.expectSuccess(result);
+      expect(
+        result.output,
+        containsAll(<String>[
+          'top is RootElement: true',
+          'render element owns a render object: true',
+          'its widget is RenderObjectWidget: true',
+          'Text is RenderObjectWidget: false',
+          'checked in the Builders below',
+        ]),
+      );
+    });
+    // ListWheelElement (checked by throwing in the wheel builder)
+    test('widgets/list_wheel_element_test.dart', () async {
+      final result = await SendTestRunner.send(
+        'widgets/list_wheel_element_test.dart',
+      );
+      SendTestRunner.expectSuccess(result);
+      expect(
+        result.output,
+        containsAll(<String>[
+          'delegate estimatedChildCount: 5',
+          'delegate trueIndexOf(7): 7',
+          'checked in the wheel builder',
+        ]),
+      );
+    });
+  });
 }

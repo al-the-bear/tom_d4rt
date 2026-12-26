@@ -4,7 +4,7 @@
 
 The bridged names the priority files classify as Secondary. Status: ✅ a script a running corpus test sends uses the class in its code; 🟨 only scripts no running test sends (skipped or not wired) use it; ⬜ no script uses it. "Used" means named in code - not in a comment or a string, and not as a class the script declares itself.
 
-- **Exercised:** 461 of 559 (82.5%)
+- **Exercised:** 468 of 559 (83.7%)
 
 ## animation (4)
 
@@ -141,7 +141,7 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 | ChipAnimationStyle | Chip animation | ⬜ | |
 | ChipAttributes | Chip attributes | ⬜ | |
 | ChipThemeData | Chip data | ✅ | material/autocomplete_chips_test.dart, material/chip_attributes_test.dart, material/chip_variants_test.dart, +7 |
-| Colors | Color constants | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_behavior_test.dart, +1698 |
+| Colors | Color constants | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_behavior_test.dart, +1697 |
 | ControlsDetails | Controls details | ✅ | material/expansion_stepper_test.dart, material/step_style_test.dart, material/stepper_test.dart |
 | DataTableSource | Data source | ✅ | material/data_table_test.dart, material/paginated_data_table_state_test.dart |
 | DataTableTheme | Table theme | ✅ | material/datarow_test.dart |
@@ -485,11 +485,11 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 | DisplayFeatureSubScreen | Foldable screen | ✅ | widgets/display_feature_sub_screen_test.dart, widgets/display_feature_test.dart |
 | DualTransitionBuilder | Dual transition | ✅ | widgets/dual_transition_builder_test.dart |
 | EditableTextState | Editable state | ✅ | services/spell_check_service_test.dart, services/text_boundary_test.dart, widgets/i_o_s_system_context_menu_item_copy_test.dart, +4 |
-| Element | Widget element | ✅ | widgets/component_elements_test.dart, widgets/proxy_elements_test.dart, widgets/root_element_mixin_test.dart, +4 |
+| Element | Widget element | ✅ | widgets/component_elements_test.dart, widgets/proxy_elements_test.dart, widgets/render_object_elements_test.dart, +5 |
 | FadeInImage | Fade-in images | ✅ | widgets/fade_in_image_test.dart |
 | FixedExtentMetrics | Extent metrics | ⬜ | |
 | FixedExtentScrollController | Extent controller | ✅ | cupertino/controls_test.dart, cupertino/cupertino_picker_advanced_test.dart, cupertino/cupertino_picker_default_selection_overlay_test.dart, +3 |
-| FixedExtentScrollPhysics | Fixed extent | ✅ | widgets/list_wheel_child_builder_delegate_test.dart, widgets/list_wheel_child_delegate_test.dart, widgets/list_wheel_child_list_delegate_test.dart, +5 |
+| FixedExtentScrollPhysics | Fixed extent | ✅ | widgets/list_wheel_child_builder_delegate_test.dart, widgets/list_wheel_child_delegate_test.dart, widgets/list_wheel_child_list_delegate_test.dart, +4 |
 | GlowingOverscrollIndicator | Glow overscroll | ✅ | material/material_scroll_behavior_test.dart, widgets/android_overscroll_indicator_test.dart, widgets/glowing_overscroll_indicator_test.dart, +1 |
 | GridPaper | Grid paper | ⬜ | |
 | HtmlElementView | Web view | ✅ | widgets/html_element_view_test.dart |
@@ -503,19 +503,19 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 | InheritedTheme | Inherited theme | ✅ | widgets/inherited_theme_test.dart |
 | InheritedWidget | Inherited widget | ✅ | cupertino/cupertino_page_scaffold_background_color_test.dart, cupertino/cupertino_user_interface_level_test.dart, widgets/inherited_widget_test.dart, +3 |
 | KeyedSubtree | Keyed subtree | ✅ | widgets/keyedsubtree_test.dart, widgets/two_dimensional_child_manager_test.dart |
-| LeafRenderObjectElement | Leaf element | ⬜ | |
+| LeafRenderObjectElement | Leaf element | ✅ | widgets/render_object_elements_test.dart |
 | LeafRenderObjectWidget | Leaf widget | ✅ | rendering/relayout_when_system_fonts_change_mixin_test.dart, rendering/render_absorb_pointer_test.dart, widgets/leaf_render_object_widget_test.dart, +1 |
-| ListWheelChildBuilderDelegate | Builder delegate | ✅ | widgets/list_wheel_child_builder_delegate_test.dart, widgets/list_wheel_child_delegate_test.dart, widgets/list_wheel_scroll_view_test.dart, +3 |
+| ListWheelChildBuilderDelegate | Builder delegate | ✅ | widgets/list_wheel_child_builder_delegate_test.dart, widgets/list_wheel_child_delegate_test.dart, widgets/list_wheel_element_test.dart, +4 |
 | ListWheelChildDelegate | Child delegate | ✅ | widgets/list_wheel_child_delegate_test.dart, widgets/list_wheel_viewport_test.dart |
 | ListWheelChildListDelegate | List delegate | ✅ | widgets/list_wheel_child_delegate_test.dart, widgets/list_wheel_child_list_delegate_test.dart, widgets/list_wheel_scroll_view_test.dart, +1 |
-| ListWheelChildLoopingListDelegate | Looping delegate | ✅ | widgets/list_wheel_child_delegate_test.dart, widgets/list_wheel_child_looping_list_delegate_test.dart, widgets/list_wheel_element_test.dart, +2 |
-| ListWheelElement | Wheel element | ⬜ | |
+| ListWheelChildLoopingListDelegate | Looping delegate | ✅ | widgets/list_wheel_child_delegate_test.dart, widgets/list_wheel_child_looping_list_delegate_test.dart, widgets/list_wheel_scroll_view_test.dart, +1 |
+| ListWheelElement | Wheel element | ✅ | widgets/list_wheel_element_test.dart |
 | ListWheelScrollView | Wheel scroll | ✅ | rendering/render_animated_size_list_wheel_test.dart, rendering/render_list_wheel_viewport_test.dart, rendering/sliver_text_wheel_parent_data_test.dart, +8 |
 | ListWheelViewport | Wheel viewport | ✅ | widgets/list_wheel_viewport_test.dart |
 | MagnifierController | Magnifier control | ✅ | material/selection_area_state_test.dart, widgets/magnifier_controller_test.dart, widgets/text_magnifier_configuration_test.dart |
 | MagnifierDecoration | Magnifier decor | ✅ | widgets/magnifier_decoration_test.dart, widgets/raw_magnifier_test.dart |
 | MagnifierInfo | Magnifier info | ✅ | material/selection_area_state_test.dart, widgets/magnifier_info_test.dart, widgets/text_magnifier_configuration_test.dart |
-| MultiChildRenderObjectElement | Multi element | ⬜ | |
+| MultiChildRenderObjectElement | Multi element | ✅ | widgets/render_object_elements_test.dart |
 | MultiChildRenderObjectWidget | Multi child | ✅ | rendering/render_box_container_defaults_mixin_test.dart, rendering/render_custom_layout_boxes_test.dart, widgets/render_object_element_test.dart, +1 |
 | NavigationToolbar | Nav toolbar | ✅ | widgets/navigation_toolbar_test.dart |
 | NeverScrollableScrollPhysics | Never scrollable | ✅ | animation/animatable_test.dart, animation/cubic_test.dart, cupertino/cupertino_refresh_mag_test.dart, +160 |
@@ -548,8 +548,8 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 | RangeMaintainingScrollPhysics | Range maintaining | ✅ | widgets/scrollphysics_test.dart |
 | RawMagnifier | Raw magnifier | ✅ | widgets/magnifier_decoration_test.dart, widgets/raw_magnifier_test.dart |
 | RawView | Raw view | ⬜ | |
-| RenderObjectElement | Render element | ⬜ | |
-| RenderObjectWidget | Render widget | ⬜ | |
+| RenderObjectElement | Render element | ✅ | widgets/render_object_elements_test.dart |
+| RenderObjectWidget | Render widget | ✅ | widgets/render_object_elements_test.dart |
 | RestorableBool | Restorable bool | ✅ | widgets/restorable_bool_test.dart, widgets/restorable_num_n_test.dart, widgets/restorable_value_test.dart, +4 |
 | RestorableDateTime | Restorable date | ✅ | widgets/restorable_date_time_test.dart, widgets/restorable_values_test.dart, widgets/restoration_adv_test.dart, +1 |
 | RestorableDouble | Restorable double | ✅ | widgets/restorable_double_test.dart, widgets/restorable_values_test.dart, widgets/restoration_adv_test.dart, +1 |
@@ -561,7 +561,7 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 | RestorableValue | Restorable value | ✅ | widgets/restorable_value_test.dart |
 | RestorationMixin | Restoration mixin | ✅ | widgets/restorable_bool_test.dart, widgets/restorable_date_time_n_test.dart, widgets/restorable_date_time_test.dart, +14 |
 | RestorationScope | Restoration scope | ✅ | widgets/restoration_adv_test.dart, widgets/restoration_scope_test.dart, widgets/scroll_context_test.dart, +1 |
-| RootElement | Root element | ⬜ | |
+| RootElement | Root element | ✅ | widgets/render_object_elements_test.dart |
 | RootRestorationScope | Root restoration | ✅ | widgets/restoration_adv_test.dart, widgets/restoration_mixin_test.dart, widgets/restoration_scope_test.dart |
 | RootWidget | Root widget | ✅ | widgets/root_widget_test.dart |
 | ScrollAction | Scroll action | ✅ | widgets/scroll_action_test.dart, widgets/scroll_increment_details_test.dart, widgets/scroll_intent_test.dart |
@@ -580,7 +580,7 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 | ShaderMask | Shader masking | ✅ | dart_ui/blend_mode_test.dart, dart_ui/clip_r_rect_engine_layer_test.dart, dart_ui/image_shader_test.dart, +11 |
 | SharedAppData | Shared app data | ⬜ | |
 | ShrinkWrappingViewport | Shrink viewport | ⬜ | |
-| SingleChildRenderObjectElement | Single element | ⬜ | |
+| SingleChildRenderObjectElement | Single element | ✅ | widgets/render_object_elements_test.dart |
 | SingleChildRenderObjectWidget | Single child | ✅ | rendering/render_absorb_pointer_test.dart, rendering/render_aligning_shifted_box_test.dart, rendering/render_baseline_translation_test.dart, +12 |
 | SingleTickerProviderStateMixin | Single ticker | ✅ | material/tabs_test.dart, rendering/pipeline_manifold_test.dart, rendering/render_abstract_viewport_test.dart, +80 |
 | SliverAnimatedGrid | Animated sliver grid | ✅ | widgets/sliver_animated_grid_state_test.dart, widgets/sliver_animated_grid_test.dart |
@@ -606,7 +606,7 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 | StatelessElement | Stateless element | ✅ | widgets/component_elements_test.dart |
 | StretchingOverscrollIndicator | Stretch overscroll | ✅ | material/material_scroll_behavior_test.dart, widgets/android_overscroll_indicator_test.dart |
 | TableCell | Table cell | ✅ | rendering/box_parent_data_kinds_test.dart, widgets/table_test.dart, widgets/table_wrap_flow_test.dart |
-| TableRow | Table row | ✅ | cupertino/cupertino_linear_activity_indicator_test.dart, cupertino/dialog_test.dart, cupertino/route_test.dart, +195 |
+| TableRow | Table row | ✅ | cupertino/cupertino_linear_activity_indicator_test.dart, cupertino/dialog_test.dart, cupertino/route_test.dart, +194 |
 | TapRegion | Tap region | ✅ | retest/widgets/render_tap_region_surface_test.dart, widgets/raw_menu_anchor_group_test.dart, widgets/raw_menu_anchor_test.dart, +3 |
 | TapRegionSurface | Tap surface | ✅ | retest/widgets/render_tap_region_surface_test.dart, widgets/render_tap_region_surface_test.dart, widgets/render_tap_region_test.dart |
 | TextFieldTapRegion | Text tap region | ⬜ | |

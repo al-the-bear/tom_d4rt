@@ -28,8 +28,8 @@ Measured by `tool/testplan_report.dart` from the bridges and the corpus. A name 
 | [semantics](testplan_semantics.md) | 27 | 24 | 0 | 3 | 88.9% |
 | [services](testplan_services.md) | 142 | 105 | 0 | 37 | 73.9% |
 | [vector_math](testplan_vector_math.md) | 19 | 1 | 1 | 17 | 5.3% |
-| [widgets](testplan_widgets.md) | 777 | 586 | 1 | 190 | 75.4% |
-| **Total** | **2516** | **1831** | **4** | **681** | **72.8%** |
+| [widgets](testplan_widgets.md) | 777 | 593 | 1 | 183 | 76.3% |
+| **Total** | **2516** | **1838** | **4** | **674** | **73.1%** |
 
 By tier:
 
@@ -37,7 +37,7 @@ By tier:
 | --- | --- | --- | --- |
 | [Essential](testplan_essential.md) | 227 | 227 | 100.0% |
 | [Important](testplan_important.md) | 440 | 438 | 99.5% |
-| [Secondary](testplan_secondary.md) | 559 | 461 | 82.5% |
+| [Secondary](testplan_secondary.md) | 559 | 468 | 83.7% |
 | [Hardly Relevant](testplan_hardly_relevant.md) | 1290 | 705 | 54.7% |
 
 <!-- testplan_report:end -->
