@@ -15,7 +15,7 @@ Every name the bridges register for `dart_ui` (158), with its tier and the corpu
 | 3 | AppExitType | enum | Hardly Relevant | ⬜ | |
 | 4 | AppLifecycleState | enum | Hardly Relevant | ✅ | dart_ui/app_lifecycle_state_test.dart, dart_ui/enums_ui_test.dart, scheduler/class_test.dart, +4 |
 | 5 | BackdropFilterEngineLayer | class | Hardly Relevant | ⬜ | |
-| 6 | BlendMode | enum | Hardly Relevant | ✅ | dart_ui/backdrop_filter_engine_layer_test.dart, dart_ui/blend_mode_test.dart, dart_ui/clip_path_engine_layer_test.dart, +39 |
+| 6 | BlendMode | enum | Hardly Relevant | ✅ | dart_ui/backdrop_filter_engine_layer_test.dart, dart_ui/blend_mode_test.dart, dart_ui/clip_path_engine_layer_test.dart, +40 |
 | 7 | BlurStyle | enum | Hardly Relevant | ✅ | cupertino/cupertino_sheet_route_test.dart, cupertino/cupertino_sheet_transition_test.dart, cupertino/magnifier_test.dart, +32 |
 | 8 | BoxHeightStyle | enum | Hardly Relevant | ✅ | dart_ui/box_height_style_test.dart, dart_ui/enums_ui_test.dart |
 | 9 | BoxWidthStyle | enum | Hardly Relevant | ✅ | dart_ui/enums_ui_test.dart |
@@ -31,7 +31,7 @@ Every name the bridges register for `dart_ui` (158), with its tier and the corpu
 | 19 | ClipRSuperellipseEngineLayer | class | Hardly Relevant | ✅ | dart_ui/clip_r_superellipse_engine_layer_test.dart |
 | 20 | ClipRectEngineLayer | class | Hardly Relevant | ✅ | dart_ui/clip_rect_engine_layer_test.dart |
 | 21 | Codec | class | Secondary | ✅ | dart_ui/codec_test.dart, dart_ui/image_descriptor_test.dart |
-| 22 | Color | class | Essential | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_behavior_test.dart, +2024 |
+| 22 | Color | class | Essential | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_behavior_test.dart, +2026 |
 | 23 | ColorFilter | class | Important | ✅ | dart_ui/blend_mode_test.dart, dart_ui/color_filter_engine_layer_test.dart, dart_ui/engine_layer_test.dart, +15 |
 | 24 | ColorFilterEngineLayer | class | Hardly Relevant | ✅ | dart_ui/color_filter_engine_layer_test.dart |
 | 25 | ColorSpace | enum | Hardly Relevant | ✅ | dart_ui/color_space_test.dart, retest/dart_ui/color_space_test.dart |
@@ -64,7 +64,7 @@ Every name the bridges register for `dart_ui` (158), with its tier and the corpu
 | 52 | Image | class | Essential | ✅ | dart_ui/dart_ui_image_codec_test.dart, dart_ui/image_descriptor_test.dart, dart_ui/image_shader_test.dart, +3 |
 | 53 | ImageByteFormat | enum | Hardly Relevant | ✅ | dart_ui/dart_ui_image_codec_test.dart, dart_ui/image_byte_format_test.dart, rendering/render_repaint_boundary_test.dart |
 | 54 | ImageDescriptor | class | Secondary | ✅ | dart_ui/image_descriptor_test.dart |
-| 55 | ImageFilter | class | Important | ✅ | dart_ui/backdrop_filter_engine_layer_test.dart, dart_ui/clip_path_engine_layer_test.dart, dart_ui/engine_layer_test.dart, +18 |
+| 55 | ImageFilter | class | Important | ✅ | dart_ui/backdrop_filter_engine_layer_test.dart, dart_ui/clip_path_engine_layer_test.dart, dart_ui/engine_layer_test.dart, +19 |
 | 56 | ImageFilterEngineLayer | class | Hardly Relevant | ✅ | dart_ui/image_filter_engine_layer_test.dart |
 | 57 | ImageSamplerSlot | class | Hardly Relevant | ⬜ | |
 | 58 | ImageShader | class | Important | ✅ | dart_ui/image_shader_test.dart |
@@ -110,7 +110,7 @@ Every name the bridges register for `dart_ui` (158), with its tier and the corpu
 | 98 | RSTransform | class | Important | ✅ | dart_ui/view_padding_rs_transform_test.dart |
 | 99 | RSuperellipse | class | Secondary | ✅ | dart_ui/clip_r_superellipse_engine_layer_test.dart, dart_ui/r_superellipse_test.dart |
 | 100 | Radius | class | Essential | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_min_test.dart, +980 |
-| 101 | Rect | class | Essential | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animation_local_listeners_mixin_test.dart, animation/animationstyle_test.dart, +341 |
+| 101 | Rect | class | Essential | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animation_local_listeners_mixin_test.dart, animation/animationstyle_test.dart, +342 |
 | 102 | RootIsolateToken | class | Hardly Relevant | ✅ | dart_ui/dart_ui_misc_adv_test.dart, dart_ui/root_isolate_token_test.dart |
 | 103 | Scene | class | Secondary | ✅ | dart_ui/transform_engine_layer_test.dart |
 | 104 | SceneBuilder | class | Secondary | ✅ | dart_ui/clip_r_superellipse_engine_layer_test.dart, dart_ui/clip_rect_engine_layer_test.dart, dart_ui/color_filter_engine_layer_test.dart, +7 |
@@ -123,10 +123,10 @@ Every name the bridges register for `dart_ui` (158), with its tier and the corpu
 | 111 | SemanticsUpdate | class | Secondary | ✅ | dart_ui/semantics_update_test.dart |
 | 112 | SemanticsUpdateBuilder | class | Secondary | ✅ | dart_ui/semantics_update_builder_test.dart, dart_ui/semantics_update_test.dart |
 | 113 | SemanticsValidationResult | enum | Hardly Relevant | ✅ | dart_ui/semantics_validation_result_test.dart |
-| 114 | Shader | class | Important | ✅ | dart_ui/clip_path_engine_layer_test.dart, dart_ui/image_shader_test.dart, rendering/gradient_rendering_test.dart, +2 |
+| 114 | Shader | class | Important | ✅ | dart_ui/clip_path_engine_layer_test.dart, dart_ui/image_shader_test.dart, rendering/gradient_rendering_test.dart, +3 |
 | 115 | ShaderMaskEngineLayer | class | Hardly Relevant | ⬜ | |
 | 116 | Shadow | class | Essential | ✅ | animation/color_tween_test.dart, dart_ui/dart_ui_image_codec_test.dart, foundation/stack_filter_test.dart, +50 |
-| 117 | Size | class | Essential | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animation_eager_listener_mixin_test.dart, animation/animation_local_listeners_mixin_test.dart, +526 |
+| 117 | Size | class | Essential | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animation_eager_listener_mixin_test.dart, animation/animation_local_listeners_mixin_test.dart, +528 |
 | 118 | SpellOutStringAttribute | class | Secondary | ✅ | dart_ui/spell_out_string_attribute_test.dart, dart_ui/string_attribute_test.dart, painting/inline_span_semantics_information_test.dart, +5 |
 | 119 | StringAttribute | class | Secondary | ✅ | dart_ui/locale_string_attribute_test.dart, dart_ui/string_attribute_test.dart, painting/inline_span_semantics_information_test.dart, +3 |
 | 120 | StrokeCap | enum | Hardly Relevant | ✅ | animation/animation_max_test.dart, animation/animationstyle_test.dart, animation/cubic_test.dart, +111 |

@@ -10,7 +10,7 @@ Every name the bridges register for `animation` (49), with its tier and the corp
 
 | # | Name | Kind | Tier | Status | Scripts |
 | --- | --- | --- | --- | --- | --- |
-| 1 | AlwaysStoppedAnimation | class | Important | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_eager_listener_mixin_test.dart, +160 |
+| 1 | AlwaysStoppedAnimation | class | Important | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_eager_listener_mixin_test.dart, +161 |
 | 2 | Animatable | class | Important | ✅ | animation/animatable_test.dart, animation/tween_test.dart |
 | 3 | Animation | class | Essential | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_lazy_listener_mixin_test.dart, +81 |
 | 4 | AnimationBehavior | enum | Hardly Relevant | ✅ | animation/animation_behavior_test.dart |

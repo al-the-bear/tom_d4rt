@@ -10,7 +10,7 @@ The bridged names the priority files classify as Important. Status: ✅ a script
 
 | Name | Description | Status | Scripts |
 | --- | --- | --- | --- |
-| AlwaysStoppedAnimation | Static animation value | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_eager_listener_mixin_test.dart, +160 |
+| AlwaysStoppedAnimation | Static animation value | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_eager_listener_mixin_test.dart, +161 |
 | Animatable | Base animatable | ✅ | animation/animatable_test.dart, animation/tween_test.dart |
 | AnimationStyle | Animation styling | ✅ | animation/animationstyle_test.dart, widgets/expansible_test.dart, widgets/raw_tooltip_test.dart, +1 |
 | CompoundAnimation | Combined animations | ✅ | animation/compound_animation_test.dart |
@@ -61,7 +61,7 @@ The bridged names the priority files classify as Important. Status: ✅ a script
 | FontFeature | OpenType font features | ✅ | animation/animatable_test.dart, animation/animationstyle_test.dart, cupertino/class_test.dart, +50 |
 | FontVariation | Variable font axes | ✅ | dart_ui/font_test.dart, material/texttheme_test.dart, widgets/text_test.dart |
 | GlyphInfo | Individual glyph data | ✅ | dart_ui/glyph_info_test.dart |
-| ImageFilter | Blur and matrix effects | ✅ | dart_ui/backdrop_filter_engine_layer_test.dart, dart_ui/clip_path_engine_layer_test.dart, dart_ui/engine_layer_test.dart, +18 |
+| ImageFilter | Blur and matrix effects | ✅ | dart_ui/backdrop_filter_engine_layer_test.dart, dart_ui/clip_path_engine_layer_test.dart, dart_ui/engine_layer_test.dart, +19 |
 | ImageShader | Image-based shaders | ✅ | dart_ui/image_shader_test.dart |
 | LineMetrics | Text line measurements | ✅ | dart_ui/text_data_test.dart, dart_ui/text_test.dart, painting/text_painting_test.dart |
 | MaskFilter | Blur effects | ✅ | cupertino/magnifier_test.dart, dart_ui/dart_ui_paint_canvas_test.dart, dart_ui/paint_test.dart, +5 |
@@ -70,7 +70,7 @@ The bridged names the priority files classify as Important. Status: ✅ a script
 | Picture | Recorded drawing commands | ✅ | dart_ui/picture_rasterization_exception_test.dart, dart_ui/picture_test.dart, rendering/picture_layer_test.dart |
 | PictureRecorder | Recording canvas operations | ✅ | dart_ui/image_shader_test.dart, dart_ui/picture_rasterization_exception_test.dart, dart_ui/picture_test.dart, +2 |
 | RSTransform | Rotation/scale transform | ✅ | dart_ui/view_padding_rs_transform_test.dart |
-| Shader | Custom shaders | ✅ | dart_ui/clip_path_engine_layer_test.dart, dart_ui/image_shader_test.dart, rendering/gradient_rendering_test.dart, +2 |
+| Shader | Custom shaders | ✅ | dart_ui/clip_path_engine_layer_test.dart, dart_ui/image_shader_test.dart, rendering/gradient_rendering_test.dart, +3 |
 | StrutStyle | Line height control | ✅ | dart_ui/paragraph_test.dart, dart_ui/text_data_test.dart, dart_ui/text_test.dart |
 | Tangent | Path tangent info | ✅ | dart_ui/path_metric_iterator_test.dart, dart_ui/path_metrics_test.dart, dart_ui/ztmp_path_metrics_access_test.dart, +1 |
 | TextBox | Text measurement | ✅ | dart_ui/text_data_test.dart, dart_ui/text_test.dart, services/spellcheck_test.dart, +1 |
@@ -252,7 +252,7 @@ The bridged names the priority files classify as Important. Status: ✅ a script
 | RadialGradient | Radial color gradients | ✅ | animation/animatable_test.dart, cupertino/cupertino_expansion_tile_test.dart, dart_ui/blend_mode_test.dart, +140 |
 | RoundedRectangleBorder | Rounded rectangle shape | ✅ | cupertino/cupertino_expansion_tile_test.dart, dart_ui/frame_data_test.dart, dart_ui/frame_info_test.dart, +230 |
 | ShapeDecoration | Shape-based decoration | ✅ | material/shape_border_tween_test.dart, material/tabs_test.dart, material/themadata_test.dart, +20 |
-| StadiumBorder | Stadium/pill shape | ✅ | material/bottom_app_bar_test.dart, material/button_style_button_test.dart, material/button_styles_misc_test.dart, +55 |
+| StadiumBorder | Stadium/pill shape | ✅ | material/bottom_app_bar_test.dart, material/button_style_button_test.dart, material/button_styles_misc_test.dart, +56 |
 | StrutStyle | Line height control | ✅ | dart_ui/text_leading_distribution_test.dart, painting/class_test.dart, painting/text_painting_test.dart, +2 |
 | SweepGradient | Angular gradients | ✅ | animation/animation_lazy_listener_mixin_test.dart, dart_ui/dart_ui_paint_canvas_test.dart, dart_ui/painting_style_test.dart, +30 |
 | TextAlignVertical | Vertical text alignment | ✅ | cupertino/textfield_test.dart, widgets/text_editing_adv_test.dart |
@@ -300,7 +300,7 @@ The bridged names the priority files classify as Important. Status: ✅ a script
 | RenderListBody | List body | ✅ | rendering/render_list_body_wrap_test.dart |
 | RenderOpacity | Opacity render | ✅ | rendering/render_proxy_boxes_test.dart |
 | RenderParagraph | Text render | ✅ | rendering/render_paragraph_image_table_test.dart |
-| RenderProxyBox | Proxy render box | ✅ | rendering/render_shrink_wrapping_viewport_test.dart, retest/rendering/render_animated_size_state_test.dart |
+| RenderProxyBox | Proxy render box | ✅ | rendering/render_paint_effect_proxies_test.dart, rendering/render_physical_offstage_test.dart, rendering/render_shrink_wrapping_viewport_test.dart, +1 |
 | RenderShiftedBox | Shifted box | ✅ | widgets/render_object_widget_test.dart |
 | RenderSliver | Base sliver | ✅ | rendering/render_slivers_test.dart |
 | RenderSliverGrid | Sliver grid | ✅ | rendering/render_slivers_test.dart |

@@ -124,7 +124,10 @@ The strategies named here are those of
   `size`, its children's parent data and the results of its intrinsic methods,
   then also mount it through a script `RenderObjectWidget`. Give a render
   object everything its layout asserts on (a horizontal `RenderFlex` needs a
-  `textDirection`).
+  `textDirection`). Do not change a property that marks the parent for layout
+  on a detached render object (`RenderOffstage.offstage`, anything that changes
+  how it is sized by its parent): it asserts that the parent is not null. Build
+  a second object with the other value instead.
 - **Mixins, markers and abstract classes:** a script class mixes the type in or
   extends it, a plain class does not, and the `is` checks go both ways
   (Strategy B). `whereType<T>()` over a mixed list reads the same relation.

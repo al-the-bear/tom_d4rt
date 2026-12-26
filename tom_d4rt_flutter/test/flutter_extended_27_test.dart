@@ -788,4 +788,41 @@ void main() {
       );
     });
   });
+
+  group('Rendering: paint-effect proxies (addtest_extended1)', () {
+    // RenderAnimatedOpacity, RenderBackdropFilter, RenderShaderMask, RenderCustomPaint
+    test('rendering/render_paint_effect_proxies_test.dart', () async {
+      final result = await SendTestRunner.send(
+        'rendering/render_paint_effect_proxies_test.dart',
+      );
+      SendTestRunner.expectSuccess(result);
+      expect(
+        result.output,
+        containsAll(<String>[
+          'opacity value: 0.4',
+          'backdrop blendMode: BlendMode.srcOver',
+          'mask blendMode: BlendMode.modulate',
+          'preferredSize: Size(60.0, 30.0)',
+          'custom size without child: 60.0 x 30.0',
+        ]),
+      );
+    });
+    // RenderPhysicalModel, RenderPhysicalShape, RenderOffstage
+    test('rendering/render_physical_offstage_test.dart', () async {
+      final result = await SendTestRunner.send(
+        'rendering/render_physical_offstage_test.dart',
+      );
+      SendTestRunner.expectSuccess(result);
+      expect(
+        result.output,
+        containsAll(<String>[
+          'model elevation: 4.0',
+          'model borderRadius: BorderRadius.circular(6.0)',
+          'shape clipper is ShapeBorderClipper: true',
+          'offstage size: 0.0 x 0.0',
+          'onstage size: 40.0 x 20.0',
+        ]),
+      );
+    });
+  });
 }

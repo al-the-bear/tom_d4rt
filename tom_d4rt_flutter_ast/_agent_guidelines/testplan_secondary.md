@@ -4,7 +4,7 @@
 
 The bridged names the priority files classify as Secondary. Status: ✅ a script a running corpus test sends uses the class in its code; 🟨 only scripts no running test sends (skipped or not wired) use it; ⬜ no script uses it. "Used" means named in code - not in a comment or a string, and not as a class the script declares itself.
 
-- **Exercised:** 377 of 559 (67.4%)
+- **Exercised:** 384 of 559 (68.7%)
 
 ## animation (4)
 
@@ -301,17 +301,17 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 | RelayoutWhenSystemFontsChangeMixin | Font relayout | ✅ | rendering/relayout_when_system_fonts_change_mixin_test.dart |
 | RenderAbsorbPointer | Absorb pointer | ✅ | rendering/render_absorb_pointer_test.dart |
 | RenderAligningShiftedBox | Aligning shifted | ✅ | rendering/render_aligning_shifted_box_test.dart |
-| RenderAnimatedOpacity | Animated opacity | ⬜ | |
+| RenderAnimatedOpacity | Animated opacity | ✅ | rendering/render_paint_effect_proxies_test.dart |
 | RenderAnimatedSize | Animated size | ⬜ | |
 | RenderAnnotatedRegion | Annotated region | ⬜ | |
-| RenderBackdropFilter | Backdrop filter | ⬜ | |
+| RenderBackdropFilter | Backdrop filter | ✅ | rendering/render_paint_effect_proxies_test.dart |
 | RenderBaseline | Baseline | ⬜ | |
 | RenderBlockSemantics | Block semantics | ⬜ | |
 | RenderBoxContainerDefaultsMixin | Container defaults | ✅ | rendering/render_box_container_defaults_mixin_test.dart, widgets/render_object_element_test.dart, widgets/render_object_widget_test.dart |
 | RenderConstrainedOverflowBox | Constrained overflow | ⬜ | |
 | RenderConstraintsTransformBox | Constraints transform | ⬜ | |
 | RenderCustomMultiChildLayoutBox | Custom multi layout | ⬜ | |
-| RenderCustomPaint | Custom paint render | ⬜ | |
+| RenderCustomPaint | Custom paint render | ✅ | rendering/render_paint_effect_proxies_test.dart |
 | RenderCustomSingleChildLayoutBox | Custom single layout | ⬜ | |
 | RenderEditable | Editable text | ✅ | services/text_boundary_test.dart |
 | RenderErrorBox | Error display | ✅ | rendering/render_error_box_test.dart |
@@ -329,9 +329,9 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 | RenderMetaData | Meta data | ⬜ | |
 | RenderMouseRegion | Mouse region | ⬜ | |
 | RenderObjectWithChildMixin | Child mixin | ⬜ | |
-| RenderOffstage | Offstage | ⬜ | |
-| RenderPhysicalModel | Physical model | ⬜ | |
-| RenderPhysicalShape | Physical shape | ⬜ | |
+| RenderOffstage | Offstage | ✅ | rendering/render_physical_offstage_test.dart |
+| RenderPhysicalModel | Physical model | ✅ | rendering/render_physical_offstage_test.dart |
+| RenderPhysicalShape | Physical shape | ✅ | rendering/render_physical_offstage_test.dart |
 | RenderPointerListener | Pointer listener | ⬜ | |
 | RenderProxyBoxMixin | Proxy mixin | ⬜ | |
 | RenderProxyBoxWithHitTestBehavior | Proxy with behavior | ⬜ | |
@@ -339,7 +339,7 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 | RenderRotatedBox | Rotated box | ⬜ | |
 | RenderSemanticsAnnotations | Semantics | ⬜ | |
 | RenderSemanticsGestureHandler | Gesture semantics | ✅ | widgets/semantics_gesture_delegate_test.dart |
-| RenderShaderMask | Shader mask | ⬜ | |
+| RenderShaderMask | Shader mask | ✅ | rendering/render_paint_effect_proxies_test.dart |
 | RenderShrinkWrappingViewport | Shrink viewport | ⬜ | |
 | RenderSizedOverflowBox | Sized overflow | ⬜ | |
 | RenderSliverAnimatedOpacity | Animated opacity | ⬜ | |
@@ -368,7 +368,7 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 | SelectionRegistrar | Selection registrar | ⬜ | |
 | SemanticsAnnotationsMixin | Semantics mixin | ⬜ | |
 | ShaderMaskLayer | Shader mask layer | ✅ | rendering/layers_test.dart |
-| ShapeBorderClipper | Shape clipper | ✅ | proxies/customclipper_proxy_test.dart, services/flutter_version_test.dart, widgets/heromode_test.dart, +2 |
+| ShapeBorderClipper | Shape clipper | ✅ | proxies/customclipper_proxy_test.dart, rendering/render_physical_offstage_test.dart, services/flutter_version_test.dart, +3 |
 | SliverGridGeometry | Grid geometry | ✅ | rendering/sliver_grid_geometry_test.dart |
 | SliverGridLayout | Grid layout | ⬜ | |
 | SliverGridRegularTileLayout | Regular tile layout | ⬜ | |
@@ -581,7 +581,7 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 | SharedAppData | Shared app data | ⬜ | |
 | ShrinkWrappingViewport | Shrink viewport | ⬜ | |
 | SingleChildRenderObjectElement | Single element | ⬜ | |
-| SingleChildRenderObjectWidget | Single child | ✅ | rendering/render_absorb_pointer_test.dart, rendering/render_aligning_shifted_box_test.dart, rendering/render_shrink_wrapping_viewport_test.dart, +3 |
+| SingleChildRenderObjectWidget | Single child | ✅ | rendering/render_absorb_pointer_test.dart, rendering/render_aligning_shifted_box_test.dart, rendering/render_paint_effect_proxies_test.dart, +5 |
 | SingleTickerProviderStateMixin | Single ticker | ✅ | material/tabs_test.dart, rendering/pipeline_manifold_test.dart, rendering/render_abstract_viewport_test.dart, +79 |
 | SliverAnimatedGrid | Animated sliver grid | ✅ | widgets/sliver_animated_grid_state_test.dart, widgets/sliver_animated_grid_test.dart |
 | SliverAnimatedList | Animated sliver list | ✅ | widgets/animatedlist_test.dart, widgets/sliver_animated_list_state_test.dart, widgets/sliver_animated_list_test.dart, +1 |
