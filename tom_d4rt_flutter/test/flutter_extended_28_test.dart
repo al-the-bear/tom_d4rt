@@ -159,4 +159,57 @@ void main() {
       );
     });
   });
+
+  group('Rendering: layout delegates and special boxes (addtest_extended5)', () {
+    // RenderCustomSingleChildLayoutBox, RenderCustomMultiChildLayoutBox
+    test('rendering/render_custom_layout_boxes_test.dart', () async {
+      final result = await SendTestRunner.send(
+        'rendering/render_custom_layout_boxes_test.dart',
+      );
+      SendTestRunner.expectSuccess(result);
+      expect(
+        result.output,
+        containsAll(<String>[
+          'single size: Size(100.0, 60.0)',
+          'single child offset: Offset(30.0, 20.0)',
+          'multi size: Size(300.0, 200.0)',
+          'body offset: Offset(0.0, 28.0)',
+          'child count: 2',
+        ]),
+      );
+    });
+    // RenderRotatedBox, RenderIndexedStack
+    test('rendering/render_rotated_indexed_test.dart', () async {
+      final result = await SendTestRunner.send(
+        'rendering/render_rotated_indexed_test.dart',
+      );
+      SendTestRunner.expectSuccess(result);
+      expect(
+        result.output,
+        containsAll(<String>[
+          'rotated size: Size(20.0, 40.0)',
+          'half turn size: Size(40.0, 20.0)',
+          'stack size: Size(60.0, 30.0)',
+          'hit at (50, 25) with index 0: false',
+          'hit at (50, 25) with index 1: true',
+        ]),
+      );
+    });
+    // RenderAnimatedSize, RenderListWheelViewport (checked by throwing in
+    // nested builds; the printed lines come from the script's build)
+    test('rendering/render_animated_size_list_wheel_test.dart', () async {
+      final result = await SendTestRunner.send(
+        'rendering/render_animated_size_list_wheel_test.dart',
+      );
+      SendTestRunner.expectSuccess(result);
+      expect(
+        result.output,
+        containsAll(<String>[
+          'defaultDiameterRatio: 2.0',
+          'defaultPerspective: 0.003',
+          'checked in AnimatedSizeProbeState.build',
+        ]),
+      );
+    });
+  });
 }

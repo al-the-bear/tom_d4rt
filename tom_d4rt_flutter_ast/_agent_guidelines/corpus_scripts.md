@@ -145,6 +145,14 @@ The strategies named here are those of
 - **Elements:** reach them through a `Builder`: `context as Element`, then walk
   with `visitAncestorElements` / `visitChildren` to the element kind and check
   it with `is` (Strategy C).
+- **Type arguments do not reach native code** (`interpreter_unfixable.md`,
+  E3): `findAncestorRenderObjectOfType<T>()` and `findAncestorStateOfType<T>()`
+  return the nearest ancestor of any type. Walk with `visitAncestorElements`
+  and check `element.renderObject` (or the state) with `is`. Model:
+  `wheelAbove` in
+  [rendering/render_animated_size_list_wheel_test.dart](../test/tom_d4rt_flutter_ast_app/test/send_ast_via_http_scripts/rendering/render_animated_size_list_wheel_test.dart),
+  which also builds a `RenderAnimatedSize` with a script
+  `SingleTickerProviderStateMixin` State as its `vsync`.
 
 ## 6. The driver entry
 
