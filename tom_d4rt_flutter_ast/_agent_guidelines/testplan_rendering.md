@@ -70,7 +70,7 @@ Every name the bridges register for `rendering` (272), with its tier and the cor
 | 58 | ListWheelChildManager | class | Hardly Relevant | ⬜ | |
 | 59 | ListWheelParentData | class | Secondary | ✅ | rendering/sliver_text_wheel_parent_data_test.dart |
 | 60 | MainAxisAlignment | enum | Hardly Relevant | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_behavior_test.dart, +1035 |
-| 61 | MainAxisSize | enum | Hardly Relevant | ✅ | animation/animatable_test.dart, animation/animation_lazy_listener_mixin_test.dart, animation/animation_local_listeners_mixin_test.dart, +1031 |
+| 61 | MainAxisSize | enum | Hardly Relevant | ✅ | animation/animatable_test.dart, animation/animation_lazy_listener_mixin_test.dart, animation/animation_local_listeners_mixin_test.dart, +1032 |
 | 62 | MaxColumnWidth | class | Hardly Relevant | ✅ | widgets/table_test.dart, widgets/table_wrap_flow_test.dart |
 | 63 | MinColumnWidth | class | Hardly Relevant | ✅ | widgets/table_test.dart, widgets/table_wrap_flow_test.dart |
 | 64 | MouseTracker | class | Secondary | ✅ | rendering/sliver_hit_entry_binding_test.dart |
@@ -108,7 +108,7 @@ Every name the bridges register for `rendering` (272), with its tier and the cor
 | 96 | RenderBackdropFilter | class | Secondary | ✅ | rendering/render_paint_effect_proxies_test.dart |
 | 97 | RenderBaseline | class | Secondary | ✅ | rendering/render_baseline_translation_test.dart |
 | 98 | RenderBlockSemantics | class | Secondary | ✅ | rendering/render_semantics_proxies_test.dart |
-| 99 | RenderBox | class | Essential | ✅ | material/range_slider_track_shape_test.dart, material/spell_check_suggestions_toolbar_layout_delegate_test.dart, material/spell_check_suggestions_toolbar_test.dart, +42 |
+| 99 | RenderBox | class | Essential | ✅ | material/range_slider_track_shape_test.dart, material/spell_check_suggestions_toolbar_layout_delegate_test.dart, material/spell_check_suggestions_toolbar_test.dart, +43 |
 | 100 | RenderBoxContainerDefaultsMixin | class | Secondary | ✅ | rendering/render_box_container_defaults_mixin_test.dart, widgets/render_object_element_test.dart, widgets/render_object_widget_test.dart |
 | 101 | RenderClipOval | class | Important | ✅ | rendering/render_clip_test.dart |
 | 102 | RenderClipPath | class | Important | ✅ | rendering/render_clip_test.dart |

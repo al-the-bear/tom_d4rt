@@ -4,7 +4,7 @@
 
 The bridged names the priority files classify as Secondary. Status: ✅ a script a running corpus test sends uses the class in its code; 🟨 only scripts no running test sends (skipped or not wired) use it; ⬜ no script uses it. "Used" means named in code - not in a comment or a string, and not as a class the script declares itself.
 
-- **Exercised:** 502 of 559 (89.8%)
+- **Exercised:** 509 of 559 (91.1%)
 
 ## animation (4)
 
@@ -411,8 +411,8 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 | AssetManifest | Asset manifest | ✅ | services/assets_view_registry_version_test.dart |
 | AssetMetadata | Asset metadata | ✅ | services/assets_view_registry_version_test.dart |
 | AutofillConfiguration | Autofill config | ✅ | services/autofill_configuration_test.dart, widgets/autofill_context_test.dart |
-| AutofillScope | Autofill scope | ⬜ | |
-| BrowserContextMenu | Browser menu | ⬜ | |
+| AutofillScope | Autofill scope | ✅ | services/text_input_undo_test.dart |
+| BrowserContextMenu | Browser menu | ✅ | services/text_input_undo_test.dart |
 | CachingAssetBundle | Cached assets | ✅ | services/assets_view_registry_version_test.dart |
 | DarwinPlatformViewController | Darwin views | ✅ | services/platform_view_controllers_test.dart |
 | DefaultProcessTextService | Default processing | ✅ | services/default_process_text_service_test.dart |
@@ -421,7 +421,7 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 | FlutterVersion | Flutter version | ✅ | services/assets_view_registry_version_test.dart |
 | FontLoader | Font loading | ✅ | services/font_loader_test.dart |
 | HybridAndroidViewController | Hybrid Android | ✅ | services/platform_view_controllers_test.dart |
-| LiveText | Live text | ⬜ | |
+| LiveText | Live text | ✅ | services/text_input_undo_test.dart |
 | NetworkAssetBundle | Network assets | ✅ | services/network_asset_bundle_test.dart |
 | PlatformAssetBundle | Platform assets | ✅ | services/assets_view_registry_version_test.dart |
 | PlatformViewController | View controller | ✅ | widgets/platform_view_link_surface_test.dart |
@@ -431,16 +431,16 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 | ProcessTextAction | Process action | ✅ | services/default_process_text_service_test.dart, services/process_text_action_test.dart |
 | ProcessTextService | Text processing | ✅ | services/default_process_text_service_test.dart |
 | RestorationManager | State restoration | ✅ | services/services_binding_test.dart, widgets/restoration_scope_test.dart |
-| Scribe | Text scribe | ⬜ | |
+| Scribe | Text scribe | ✅ | services/text_input_undo_test.dart |
 | SpellCheckService | Spell checking | ✅ | services/default_spell_check_service_test.dart, services/spell_check_service_test.dart |
 | SuggestionSpan | Suggestion span | ✅ | cupertino/cupertino_spell_check_suggestions_toolbar_test.dart, services/default_spell_check_service_test.dart, services/spell_check_service_test.dart, +2 |
 | SurfaceAndroidViewController | Surface Android | ✅ | services/platform_view_controllers_test.dart |
 | SystemChannels | System channels | ✅ | services/channels_test.dart, services/system_channels_test.dart |
-| TextLayoutMetrics | Text metrics | ⬜ | |
+| TextLayoutMetrics | Text metrics | ✅ | services/text_input_undo_test.dart |
 | TextureAndroidViewController | Texture Android | ✅ | services/platform_view_controllers_test.dart |
 | UiKitViewController | iOS views | ✅ | services/platform_view_controllers_test.dart |
-| UndoManager | Undo system | ⬜ | |
-| UndoManagerClient | Undo client | ⬜ | |
+| UndoManager | Undo system | ✅ | services/text_input_undo_test.dart |
+| UndoManagerClient | Undo client | ✅ | services/text_input_undo_test.dart |
 
 ## vector_math (1)
 
@@ -464,7 +464,7 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 | AnimatedScale | Animated scale | ✅ | material/theme_data_tween_test.dart, rendering/render_animated_opacity_mixin_test.dart, retest/material/theme_extension_test.dart, +9 |
 | AnimatedSlide | Animated slide | ✅ | widgets/animated_slide_test.dart, widgets/animated_widgets_adv_test.dart, widgets/autocomplete_highlighted_option_test.dart |
 | AnimatedSwitcher | Switcher | ✅ | animation/animatable_test.dart, rendering/render_animated_size_state_test.dart, widgets/animated_switcher_test.dart, +10 |
-| AutofillGroup | Autofill | ✅ | services/autofill_configuration_test.dart, widgets/autofill_context_action_test.dart, widgets/autofill_context_test.dart, +3 |
+| AutofillGroup | Autofill | ✅ | services/autofill_configuration_test.dart, services/text_input_undo_test.dart, widgets/autofill_context_action_test.dart, +4 |
 | BackdropFilter | Backdrop effects | ✅ | dart_ui/backdrop_filter_engine_layer_test.dart, dart_ui/primitives_test.dart, rendering/backdrop_key_test.dart, +8 |
 | BouncingScrollPhysics | Bouncing scroll | ✅ | cupertino/form_test.dart, foundation/target_platform_test.dart, gestures/gesture_recognizer_state_test.dart, +58 |
 | BuildOwner | Build owner | ✅ | widgets/root_element_mixin_test.dart, widgets/widgets_binding_test.dart |
@@ -484,8 +484,8 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 | Directionality | Text direction | ✅ | cupertino/class_test.dart, cupertino/cupertino_list_tile_chevron_test.dart, cupertino/datepicker_modes_test.dart, +69 |
 | DisplayFeatureSubScreen | Foldable screen | ✅ | widgets/display_feature_sub_screen_test.dart, widgets/display_feature_test.dart |
 | DualTransitionBuilder | Dual transition | ✅ | widgets/dual_transition_builder_test.dart |
-| EditableTextState | Editable state | ✅ | services/spell_check_service_test.dart, services/text_boundary_test.dart, widgets/i_o_s_system_context_menu_item_copy_test.dart, +5 |
-| Element | Widget element | ✅ | widgets/component_elements_test.dart, widgets/proxy_elements_test.dart, widgets/render_object_elements_test.dart, +5 |
+| EditableTextState | Editable state | ✅ | services/spell_check_service_test.dart, services/text_boundary_test.dart, services/text_input_undo_test.dart, +6 |
+| Element | Widget element | ✅ | services/text_input_undo_test.dart, widgets/component_elements_test.dart, widgets/proxy_elements_test.dart, +6 |
 | FadeInImage | Fade-in images | ✅ | widgets/fade_in_image_test.dart |
 | FixedExtentMetrics | Extent metrics | ✅ | widgets/viewports_semantics_metrics_test.dart |
 | FixedExtentScrollController | Extent controller | ✅ | cupertino/controls_test.dart, cupertino/cupertino_picker_advanced_test.dart, cupertino/cupertino_picker_default_selection_overlay_test.dart, +3 |
@@ -602,7 +602,7 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 | SliverVisibility | Sliver visibility | ✅ | widgets/sliver_delegates_test.dart, widgets/sliver_visibility_test.dart, widgets/visibility_test.dart |
 | Spacer | Spacer widget | ✅ | animation/animatable_test.dart, animation/animation_mean_test.dart, animation/animation_with_parent_mixin_test.dart, +542 |
 | SpellCheckConfiguration | Spell check | ✅ | services/spell_check_service_test.dart, services/spellcheck_test.dart, widgets/spell_check_configuration_test.dart |
-| StatefulElement | Stateful element | ✅ | widgets/component_elements_test.dart, widgets/implicit_animation_ticker_mode_test.dart |
+| StatefulElement | Stateful element | ✅ | services/text_input_undo_test.dart, widgets/component_elements_test.dart, widgets/implicit_animation_ticker_mode_test.dart |
 | StatelessElement | Stateless element | ✅ | widgets/component_elements_test.dart |
 | StretchingOverscrollIndicator | Stretch overscroll | ✅ | material/material_scroll_behavior_test.dart, widgets/android_overscroll_indicator_test.dart |
 | TableCell | Table cell | ✅ | rendering/box_parent_data_kinds_test.dart, widgets/table_test.dart, widgets/table_wrap_flow_test.dart |
@@ -621,7 +621,7 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 | TooltipTriggerMode | Trigger mode | ✅ | material/tooltip_badge_test.dart, material/tooltip_feedback_test.dart, material/tooltip_state_test.dart, +3 |
 | TweenAnimationBuilder | Tween builder | ✅ | animation/animatable_test.dart, material/toggle_buttons_theme_test.dart, proxies/custompaint_proxy_test.dart, +12 |
 | UiKitView | iOS view | ✅ | rendering/render_darwin_platform_view_test.dart, rendering/render_ui_kit_view_test.dart, services/uikit_view_gesture_blocking_policy_test.dart |
-| UndoHistory | Undo history | ✅ | widgets/undo_history_state_test.dart |
+| UndoHistory | Undo history | ✅ | services/text_input_undo_test.dart, widgets/undo_history_state_test.dart |
 | UndoHistoryController | Undo controller | ✅ | retest/widgets/redo_text_intent_test.dart, widgets/i_o_s_system_context_menu_item_cut_test.dart, widgets/undo_history_controller_test.dart, +3 |
 | View | View widget | ✅ | dart_ui/display_corner_radii_test.dart, dart_ui/flutter_view_test.dart, dart_ui/hit_test_request_response_test.dart, +7 |
 | ViewAnchor | View anchor | ✅ | widgets/views_anchor_collection_test.dart |

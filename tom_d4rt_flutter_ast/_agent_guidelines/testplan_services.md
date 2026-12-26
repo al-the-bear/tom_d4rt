@@ -4,9 +4,9 @@
 
 Every name the bridges register for `services` (142), with its tier and the corpus scripts that use it. Status: ✅ a script a running corpus test sends uses the class in its code; 🟨 only scripts no running test sends (skipped or not wired) use it; ⬜ no script uses it. "Used" means named in code - not in a comment or a string, and not as a class the script declares itself.
 
-- **Exercised:** 119 of 142 (83.8%)
+- **Exercised:** 126 of 142 (88.7%)
 - **Used only by scripts no running test sends:** 0
-- **Not used by any script:** 23
+- **Not used by any script:** 16
 
 | # | Name | Kind | Tier | Status | Scripts |
 | --- | --- | --- | --- | --- | --- |
@@ -22,12 +22,12 @@ Every name the bridges register for `services` (142), with its tier and the corp
 | 10 | AutofillClient | class | Hardly Relevant | ⬜ | |
 | 11 | AutofillConfiguration | class | Secondary | ✅ | services/autofill_configuration_test.dart, widgets/autofill_context_test.dart |
 | 12 | AutofillHints | class | Hardly Relevant | ✅ | services/autofill_configuration_test.dart, widgets/autofill_context_action_test.dart, widgets/autofill_context_test.dart, +3 |
-| 13 | AutofillScope | class | Secondary | ⬜ | |
+| 13 | AutofillScope | class | Secondary | ✅ | services/text_input_undo_test.dart |
 | 14 | AutofillScopeMixin | class | Hardly Relevant | ⬜ | |
 | 15 | BasicMessageChannel | class | Important | ✅ | services/channels_test.dart, services/platform_channels_test.dart |
 | 16 | BinaryCodec | class | Important | ✅ | services/channels_test.dart, services/codecs_test.dart, services/message_codec_test.dart, +1 |
 | 17 | BinaryMessenger | class | Hardly Relevant | ✅ | services/services_binding_test.dart |
-| 18 | BrowserContextMenu | class | Secondary | ⬜ | |
+| 18 | BrowserContextMenu | class | Secondary | ✅ | services/text_input_undo_test.dart |
 | 19 | CachingAssetBundle | class | Secondary | ✅ | services/assets_view_registry_version_test.dart |
 | 20 | CharacterBoundary | class | Important | ✅ | services/text_boundary_test.dart, services/textboundary_test.dart |
 | 21 | Clipboard | class | Essential | ✅ | cupertino/cupertino_text_selection_handle_controls_test.dart, material/popup_menu_item_test.dart, material/selection_area_state_test.dart |
@@ -70,7 +70,7 @@ Every name the bridges register for `services` (142), with its tier and the corp
 | 58 | KeyboardLockMode | enum | Hardly Relevant | ✅ | services/keyboard_lock_mode_test.dart, services/keyboard_test.dart |
 | 59 | LengthLimitingTextInputFormatter | class | Essential | ✅ | cupertino/textfield_test.dart, services/services_advanced_test.dart, services/text_editing_value_test.dart |
 | 60 | LineBoundary | class | Important | ✅ | services/text_boundary_test.dart |
-| 61 | LiveText | class | Secondary | ⬜ | |
+| 61 | LiveText | class | Secondary | ✅ | services/text_input_undo_test.dart |
 | 62 | LogicalKeyboardKey | class | Important | ✅ | cupertino/cupertino_focus_halo_test.dart, gestures/tap_drag_end_details_test.dart, gestures/tap_drag_update_details_test.dart, +55 |
 | 63 | MaxLengthEnforcement | enum | Hardly Relevant | ✅ | services/max_length_enforcement_test.dart, services/services_advanced_test.dart, services/text_editing_value_test.dart |
 | 64 | MessageCodec | class | Hardly Relevant | ⬜ | |
@@ -98,7 +98,7 @@ Every name the bridges register for `services` (142), with its tier and the corp
 | 86 | RestorationBucket | class | Hardly Relevant | ✅ | widgets/restorable_bool_test.dart, widgets/restorable_date_time_n_test.dart, widgets/restorable_date_time_test.dart, +15 |
 | 87 | RestorationManager | class | Secondary | ✅ | services/services_binding_test.dart, widgets/restoration_scope_test.dart |
 | 88 | ScribbleClient | class | Hardly Relevant | ⬜ | |
-| 89 | Scribe | class | Secondary | ⬜ | |
+| 89 | Scribe | class | Secondary | ✅ | services/text_input_undo_test.dart |
 | 90 | SelectionChangedCause | enum | Hardly Relevant | ✅ | material/selection_area_state_test.dart, material/selection_area_test.dart, retest/widgets/replace_text_intent_test.dart, +12 |
 | 91 | SelectionRect | class | Hardly Relevant | ✅ | services/selection_rect_test.dart |
 | 92 | SensitiveContentService | class | Hardly Relevant | ⬜ | |
@@ -143,12 +143,12 @@ Every name the bridges register for `services` (142), with its tier and the corp
 | 131 | TextInputFormatter | class | Essential | ✅ | cupertino/cupertino_desktop_text_selection_controls_test.dart, services/services_advanced_test.dart, services/text_editing_value_test.dart, +1 |
 | 132 | TextInputStyle | class | Hardly Relevant | ✅ | services/text_input_style_test.dart |
 | 133 | TextInputType | class | Hardly Relevant | ✅ | cupertino/cupertino_desktop_text_selection_controls_test.dart, cupertino/cupertino_form_scroll_test.dart, cupertino/cupertino_text_selection_handle_controls_test.dart, +24 |
-| 134 | TextLayoutMetrics | class | Secondary | ⬜ | |
+| 134 | TextLayoutMetrics | class | Secondary | ✅ | services/text_input_undo_test.dart |
 | 135 | TextSelection | class | Hardly Relevant | ✅ | material/search_controller_test.dart, painting/text_selection_test.dart, rendering/render_editable_painter_test.dart, +25 |
 | 136 | TextSelectionDelegate | class | Hardly Relevant | ✅ | widgets/text_selection_controls_test.dart |
 | 137 | TextureAndroidViewController | class | Secondary | ✅ | services/platform_view_controllers_test.dart |
 | 138 | UiKitViewController | class | Secondary | ✅ | services/platform_view_controllers_test.dart |
 | 139 | UiKitViewGestureBlockingPolicy | enum | Hardly Relevant | ✅ | services/uikit_view_gesture_blocking_policy_test.dart |
 | 140 | UndoDirection | enum | Hardly Relevant | ✅ | services/undo_direction_test.dart |
-| 141 | UndoManager | class | Secondary | ⬜ | |
-| 142 | UndoManagerClient | class | Secondary | ⬜ | |
+| 141 | UndoManager | class | Secondary | ✅ | services/text_input_undo_test.dart |
+| 142 | UndoManagerClient | class | Secondary | ✅ | services/text_input_undo_test.dart |

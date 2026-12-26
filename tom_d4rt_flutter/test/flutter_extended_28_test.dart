@@ -782,4 +782,27 @@ void main() {
       );
     });
   });
+
+  group('Services: text input and undo (addtest_extended19)', () {
+    // TextLayoutMetrics, BrowserContextMenu, LiveText, Scribe, UndoManager,
+    // UndoManagerClient, AutofillScope (the last two, and RenderEditable as
+    // TextLayoutMetrics, checked by throwing in the Builders below)
+    test('services/text_input_undo_test.dart', () async {
+      final result = await SendTestRunner.send(
+        'services/text_input_undo_test.dart',
+      );
+      SendTestRunner.expectSuccess(result);
+      expect(
+        result.output,
+        containsAll(<String>[
+          'space is whitespace: true',
+          'newline is line terminator: true',
+          'live text check kept: true',
+          'scribe check kept: true',
+          'undo client is absent or a client: true',
+          'checked in the Builders below',
+        ]),
+      );
+    });
+  });
 }
