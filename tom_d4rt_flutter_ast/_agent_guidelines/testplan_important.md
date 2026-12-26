@@ -4,7 +4,7 @@
 
 The bridged names the priority files classify as Important. Status: ✅ a script a running corpus test sends uses the class in its code; 🟨 only scripts no running test sends (skipped or not wired) use it; ⬜ no script uses it. "Used" means named in code - not in a comment or a string, and not as a class the script declares itself.
 
-- **Exercised:** 430 of 440 (97.7%)
+- **Exercised:** 436 of 440 (99.1%)
 
 ## animation (10)
 
@@ -29,27 +29,27 @@ The bridged names the priority files classify as Important. Status: ✅ a script
 | CupertinoDatePickerMode | Picker mode | ✅ | cupertino/cupertino_controls_advanced_test.dart, cupertino/cupertino_picker_default_selection_overlay_test.dart, cupertino/datepicker_modes_test.dart, +2 |
 | CupertinoDesktopTextSelectionToolbar | Desktop toolbar | ✅ | cupertino/toolbar_test.dart |
 | CupertinoDesktopTextSelectionToolbarButton | Desktop button | ✅ | cupertino/toolbar_test.dart |
-| CupertinoDialogRoute | Dialog route | ⬜ | |
-| CupertinoIconThemeData | Icon data | ⬜ | |
+| CupertinoDialogRoute | Dialog route | ✅ | cupertino/cupertino_routes_test.dart |
+| CupertinoIconThemeData | Icon data | ✅ | cupertino/cupertino_icon_theme_data_test.dart |
 | CupertinoMagnifier | Magnifier | ✅ | cupertino/cupertino_refresh_mag_test.dart |
 | CupertinoMenuAnchor | Menu anchor | ✅ | cupertino/cupertino_menu_anchor_test.dart |
 | CupertinoMenuDivider | Menu divider | ✅ | cupertino/cupertino_menu_anchor_test.dart |
 | CupertinoMenuItem | Menu item | ✅ | cupertino/cupertino_menu_anchor_test.dart |
-| CupertinoModalPopupRoute | Modal route | ⬜ | |
+| CupertinoModalPopupRoute | Modal route | ✅ | cupertino/cupertino_routes_test.dart |
 | CupertinoNavigationBarBackButton | Back button | ✅ | cupertino/cupertino_secondary_test.dart |
 | CupertinoPageScaffoldBackgroundColor | BG color | ⬜ | |
 | CupertinoPageTransitionsBuilder | iOS transition | ✅ | material/predictive_back_fullscreen_page_transitions_builder_test.dart |
-| CupertinoRouteTransitionMixin | Route mixin | ⬜ | |
+| CupertinoRouteTransitionMixin | Route mixin | ✅ | cupertino/cupertino_routes_test.dart |
 | CupertinoSliverRefreshControl | Refresh control | ✅ | cupertino/cupertino_refresh_mag_test.dart, cupertino/refresh_test.dart |
 | CupertinoTabController | Tab controller | ✅ | cupertino/cupertino_refresh_mag_test.dart, cupertino/restorable_cupertino_tab_controller_test.dart, cupertino/tab_test.dart |
 | CupertinoTextSelectionToolbar | Selection toolbar | ✅ | cupertino/cupertino_text_selection_controls_test.dart, cupertino/toolbar_test.dart |
 | CupertinoTextSelectionToolbarButton | Toolbar button | ✅ | cupertino/cupertino_text_selection_controls_test.dart, cupertino/toolbar_test.dart |
 | CupertinoTimerPickerMode | Timer mode | ✅ | cupertino/cupertino_controls_advanced_test.dart, cupertino/cupertino_picker_default_selection_overlay_test.dart, cupertino/datepicker_modes_test.dart, +2 |
-| CupertinoUserInterfaceLevel | UI level | ⬜ | |
-| CupertinoUserInterfaceLevelData | UI level data | ⬜ | |
+| CupertinoUserInterfaceLevel | UI level | ✅ | cupertino/cupertino_user_interface_level_test.dart |
+| CupertinoUserInterfaceLevelData | UI level data | ✅ | cupertino/cupertino_user_interface_level_test.dart |
 | DatePickerDateOrder | Date order | ✅ | cupertino/datepicker_modes_test.dart, cupertino/localization_test.dart, cupertino/picker_test.dart |
 | DatePickerDateTimeOrder | DateTime order | ✅ | cupertino/localization_test.dart |
-| DefaultCupertinoLocalizations | Default locale | ✅ | cupertino/cupertino_misc_adv_test.dart, cupertino/localization_test.dart |
+| DefaultCupertinoLocalizations | Default locale | ✅ | cupertino/cupertino_localizations_test.dart, cupertino/cupertino_misc_adv_test.dart, cupertino/localization_test.dart |
 | NoDefaultCupertinoThemeData | No default | ✅ | cupertino/cupertino_themes_batch2_test.dart, cupertino/cupertino_themes_batch4_test.dart |
 | RefreshIndicatorMode | Indicator mode | ⬜ | |
 
@@ -402,7 +402,7 @@ The bridged names the priority files classify as Important. Status: ✅ a script
 | Banner | Debug banner | ✅ | widgets/banner_location_test.dart, widgets/banner_test.dart, widgets/checked_mode_banner_test.dart |
 | Baseline | Baseline alignment | ✅ | rendering/render_baseline_test.dart, rendering/render_ignore_baseline_test.dart, rendering/renderobjects_sizing_test.dart |
 | BlockSemantics | Block semantics | ✅ | rendering/render_semantics_annotations_test.dart, semantics/child_semantics_configurations_result_test.dart, semantics/semantics_label_builder_test.dart |
-| Builder | Widget building | ✅ | animation/animatable_test.dart, animation/animation_misc_adv_test.dart, cupertino/cupertino_focus_halo_test.dart, +114 |
+| Builder | Widget building | ✅ | animation/animatable_test.dart, animation/animation_misc_adv_test.dart, cupertino/cupertino_focus_halo_test.dart, +115 |
 | CallbackAction | Callback action | ✅ | material/materialapp_test.dart, material/menu_accelerator_callback_binding_test.dart, retest/widgets/default_text_editing_shortcuts_test.dart, +17 |
 | ClipOval | Oval clipping | ✅ | cupertino/cupertino_text_magnifier_test.dart, dart_ui/clip_test.dart, painting/clip_context_test.dart, +11 |
 | ClipPath | Path clipping | ✅ | dart_ui/r_superellipse_test.dart, material/collapse_mode_test.dart, painting/clip_context_test.dart, +16 |
@@ -416,7 +416,7 @@ The bridged names the priority files classify as Important. Status: ✅ a script
 | CustomSingleChildLayout | Single layout | ✅ | material/spell_check_suggestions_toolbar_layout_delegate_test.dart, material/spell_check_suggestions_toolbar_test.dart, proxies/singlechildlayout_proxy_test.dart, +2 |
 | DecoratedBox | Decoration box | ✅ | animation/tweensequence_test.dart, cupertino/cupertino_sheet_route_test.dart, cupertino/cupertino_sheet_transition_test.dart, +109 |
 | DecoratedBoxTransition | Decoration animation | ✅ | animation/alwaysstoppedanimation_test.dart, widgets/border_tween_test.dart, widgets/decoratedbox_test.dart |
-| DefaultWidgetsLocalizations | Default locale | ✅ | widgets/widgets_localizations_delegate_test.dart |
+| DefaultWidgetsLocalizations | Default locale | ✅ | cupertino/cupertino_localizations_test.dart, widgets/widgets_localizations_delegate_test.dart |
 | DragTarget | Drop target | ✅ | widgets/drag_target_details_test.dart, widgets/draggable_test.dart |
 | Draggable | Draggable widget | ✅ | widgets/drag_target_details_test.dart, widgets/draggable_test.dart |
 | DraggableScrollableSheet | Draggable sheet | ✅ | widgets/draggable_scrollable_actuator_test.dart, widgets/draggable_sheet_test.dart, widgets/draggablescrollablesheet_test.dart, +1 |
@@ -452,8 +452,8 @@ The bridged names the priority files classify as Important. Status: ✅ a script
 | ListenableBuilder | Listenable building | ✅ | widgets/regular_window_test.dart, widgets/selection_container_delegate_test.dart, widgets/valuelistenablebuilder_test.dart |
 | Listener | Pointer events | ✅ | gestures/pointer_cancel_event_test.dart, rendering/render_pointer_listener_test.dart, rendering/render_pointer_test.dart, +5 |
 | LocalHistoryRoute | Local history | ✅ | widgets/popup_local_history_route_test.dart |
-| Localizations | Localization | ✅ | widgets/localizations_resolver_test.dart, widgets/localizations_test.dart, widgets/notification_locale_test.dart, +1 |
-| LocalizationsDelegate | Locale delegate | ✅ | widgets/widgets_localizations_delegate_test.dart |
+| Localizations | Localization | ✅ | cupertino/cupertino_localizations_test.dart, widgets/localizations_resolver_test.dart, widgets/localizations_test.dart, +2 |
+| LocalizationsDelegate | Locale delegate | ✅ | cupertino/cupertino_localizations_test.dart, widgets/widgets_localizations_delegate_test.dart |
 | LongPressDraggable | Long press drag | ✅ | widgets/draggable_test.dart |
 | MaterialState | Widget state | ✅ | material/datatable_test.dart |
 | MaterialStateProperty | State property | ✅ | material/datatable_test.dart, material/search_test.dart |
@@ -474,7 +474,7 @@ The bridged names the priority files classify as Important. Status: ✅ a script
 | PageController | Page control | ✅ | rendering/render_abstract_viewport_test.dart, widgets/keep_alive_handle_test.dart, widgets/page_view_tabview_test.dart, +4 |
 | PageRoute | Page routing | ✅ | widgets/route_observer_test.dart |
 | PageTransitionsBuilder | Transition builder | ✅ | widgets/page_transitions_builder_test.dart |
-| PopupRoute | Popup routing | ✅ | widgets/popup_local_history_route_test.dart |
+| PopupRoute | Popup routing | ✅ | cupertino/cupertino_routes_test.dart, widgets/popup_local_history_route_test.dart |
 | PositionedTransition | Position animation | ✅ | animation/alwaysstoppedanimation_test.dart |
 | RawScrollbar | Raw scrollbar | ✅ | material/rawscrollbar_test.dart, material/scrollbar_test.dart, widgets/raw_scrollbar_state_test.dart, +3 |
 | RepaintBoundary | Repaint boundary | ✅ | rendering/layer_types_test.dart, rendering/layers_data_test.dart, rendering/render_proxy_box_mixin_test.dart, +4 |

@@ -682,4 +682,74 @@ void main() {
       );
     });
   });
+
+  group('Cupertino routes, localizations, interface level (addtest_base17)', () {
+    // CupertinoDialogRoute, CupertinoModalPopupRoute, CupertinoRouteTransitionMixin
+    test('cupertino/cupertino_routes_test.dart', () async {
+      final result = await SendTestRunner.send(
+        'cupertino/cupertino_routes_test.dart',
+      );
+      SendTestRunner.expectSuccess(result);
+      expect(
+        result.output,
+        containsAll(<String>[
+          'dialog is PopupRoute: true',
+          'popup barrierLabel: Close sheet',
+          'popup transitionDuration: 335 ms',
+          'page is CupertinoRouteTransitionMixin: true',
+          'page transitionDuration: 500 ms',
+        ]),
+      );
+    });
+    // CupertinoLocalizations
+    test('cupertino/cupertino_localizations_test.dart', () async {
+      final result = await SendTestRunner.send(
+        'cupertino/cupertino_localizations_test.dart',
+      );
+      SendTestRunner.expectSuccess(result);
+      expect(
+        result.output,
+        containsAll(<String>[
+          'datePickerMonth(3): March',
+          'timerPickerHour(2): 2',
+          'todayLabel: Today',
+          'alertDialogLabel: Alert',
+        ]),
+      );
+    });
+    // CupertinoUserInterfaceLevel, CupertinoUserInterfaceLevelData (the level
+    // read back in a nested Builder throws on a wrong answer)
+    test('cupertino/cupertino_user_interface_level_test.dart', () async {
+      final result = await SendTestRunner.send(
+        'cupertino/cupertino_user_interface_level_test.dart',
+      );
+      SendTestRunner.expectSuccess(result);
+      expect(
+        result.output,
+        containsAll(<String>[
+          'elevated name: elevated',
+          'base index: 0',
+          'notifies base -> elevated: true',
+          'notifies elevated -> elevated: false',
+        ]),
+      );
+    });
+    // CupertinoIconThemeData
+    test('cupertino/cupertino_icon_theme_data_test.dart', () async {
+      final result = await SendTestRunner.send(
+        'cupertino/cupertino_icon_theme_data_test.dart',
+      );
+      SendTestRunner.expectSuccess(result);
+      expect(
+        result.output,
+        containsAll(<String>[
+          'size: 28.0',
+          'color: ff007aff',
+          'copyWith size: 36.0',
+          'copyWith is CupertinoIconThemeData: true',
+          'equal to itself copied: true',
+        ]),
+      );
+    });
+  });
 }

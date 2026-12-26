@@ -1101,7 +1101,7 @@ The bridged names the priority files classify as Hardly Relevant, and every brid
 | IOSSystemContextMenuItemShare | (not classified) | ✅ | widgets/i_o_s_system_context_menu_item_copy_test.dart, widgets/i_o_s_system_context_menu_item_cut_test.dart |
 | IconData | (not classified) | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_behavior_test.dart, +1488 |
 | IconDataProperty | (not classified) | ✅ | foundation/documentation_icon_test.dart |
-| IconThemeData | (not classified) | ✅ | animation/animatable_test.dart, cupertino/cupertino_list_tile_chevron_test.dart, cupertino/cupertino_themes_batch2_test.dart, +35 |
+| IconThemeData | (not classified) | ✅ | animation/animatable_test.dart, cupertino/cupertino_icon_theme_data_test.dart, cupertino/cupertino_list_tile_chevron_test.dart, +36 |
 | IdleScrollActivity | (not classified) | ⬜ | |
 | IgnoreBaseline | (not classified) | ✅ | widgets/ignore_baseline_test.dart |
 | ImageIcon | (not classified) | ✅ | widgets/image_icon_test.dart |
