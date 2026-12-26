@@ -29,6 +29,7 @@ reverse) fails the suite. Re-derive; do not hand-edit one side alone.
 | `[ ]` | Open (GEN-137) — an int argument to a native function value is not widened to double | An **interpreter** defect. Blast radius: every script call of a native function value with `double` parameters made with an int. Found 2026-12-26 (05b_addtest_base7). |
 | `[ ]` | Open (GEN-138) — a script cannot extend an abstract bridged widget such as `AnimatedWidget` | A **generator** defect (a case of C.1). Blast radius: every script widget extending an abstract bridged widget base other than `StatelessWidget` / `StatefulWidget` (`AnimatedWidget` measured). Found 2026-12-26 (05b_addtest_base10). |
 | `[ ]` | Open (GEN-139) — an inherited `T?` setter substituted with the subclass's type argument rejects `null` | A **generator** defect. Blast radius: every inherited `T?` member bridged on a subclass that fixes `T` (77 render-object `child` setters measured): a script cannot pass `null`. Found 2026-12-26 (06k_addtest_extended3). |
+| `[ ]` | Open (GEN-140) — an int returned from a function declared `double` is not widened | An **interpreter** defect. Blast radius: every script function, getter or method declared `double` that returns an int literal or int value: the script reads an `int` (`is double` false, `20` where Dart prints `20.0`). Found 2026-12-26 (06k_addtest_extended8). |
 | `[~]` | Partially fixed — script-side / Flutter framework limitations | **Not an interpreter defect** — a rolling sweep log of demo-script fixes (layout overflow, unbounded constraints, platform-unsupported services). Rows whose "After" column reads `1*` note a residual that *is* interpreter-side; each of those is tracked by its own cluster. Last sweep 2026-04-29. |
 
 ## No corpus numbers live in this header
@@ -268,6 +269,40 @@ decision honest, and a closed cluster has no decision left to make.
 ---
 
 ## Active clusters
+
+### [ ] Open (GEN-140) — an int returned from a function declared `double` is not widened
+
+**Found:** 2026-12-26, 06k_addtest_extended8's runs of `flutter_extended_28`
+in both twins (Flutter 3.50.3, published tom_d4rt 1.297.1 / tom_d4rt_ast
+0.278.1). Todo `gen140_alzj-double-return-int-literal-not-widened`.
+
+**Blast radius:** every script function, getter or method declared `double`
+(or `double?`) that returns an int literal or an int value, by block body or
+by expression body. Dart reads the int in that `double` context as a double;
+the interpreter hands back the int, so the script's own reads see an `int`:
+string interpolation prints `20`, `is double` is false. Native code that reads
+such a getter through a bridge is not affected, because the adapter widens
+(`D4.extractBridgedArg<double>`). Variables are not affected either: a
+top-level `double v = 6` and a local `double local = 7` widen.
+
+**Measured:** `rendering/persistent_header_int_extent_test.dart`
+(`flutter_extended_28`, recorded skip) prints `delegate extents: 20 to 50` and
+`minExtent is double: false` in both twins; native prints `20.0 to 50.0` and
+`true`. A direct probe of `double f() => 20;`, `double get g => 3;`, a method
+`double m() { return 5; }` and a getter `double get h => 4;` returns
+`[20, 3, 4, 5]` in tom_d4rt 1.297.1 and in tom_d4rt_exec 1.65.2.
+
+**Root cause:** `visitReturnStatement` (tom_d4rt
+`lib/src/interpreter_visitor.dart`) widens an int to double for a declared
+`double` (the Bug-93 fix), but only inside the branch entered when
+`valueRuntimeType.isSubtypeOf(declaredType, value: returnValue)` is false; that
+check accepts an int for `double`, so the widening never runs. An expression
+body does not pass through `visitReturnStatement`. The widening rule exists
+as `TypeCheck.widen` in `lib/src/callable.dart`, used for parameters, fields
+and variables.
+
+**Mirror sites:** both interpreter trees, the return path of block and
+expression bodies.
 
 ### [ ] Open (GEN-139) — an inherited `T?` setter substituted with the subclass's type argument rejects `null`
 

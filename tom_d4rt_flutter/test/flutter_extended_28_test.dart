@@ -289,4 +289,67 @@ void main() {
       );
     });
   });
+
+  group('Rendering: persistent headers and adaptors (addtest_extended8)', () {
+    // RenderSliverPersistentHeader, RenderSliverPinnedPersistentHeader,
+    // RenderSliverFloatingPersistentHeader,
+    // RenderSliverScrollingPersistentHeader (checked by throwing in the
+    // script delegate's build; the printed lines come from the script's build)
+    test('rendering/render_sliver_persistent_headers_test.dart', () async {
+      final result = await SendTestRunner.send(
+        'rendering/render_sliver_persistent_headers_test.dart',
+      );
+      SendTestRunner.expectSuccess(result);
+      expect(
+        result.output,
+        containsAll(<String>[
+          '=== RenderSliverPersistentHeader ===',
+          'delegate extents: 20.0 to 50.0',
+          'checked in KindDelegate.build',
+        ]),
+      );
+    });
+    // RenderSliverMultiBoxAdaptor, RenderSliverHelpers (also checked in the
+    // item builders)
+    test('rendering/render_sliver_multi_box_adaptor_test.dart', () async {
+      final result = await SendTestRunner.send(
+        'rendering/render_sliver_multi_box_adaptor_test.dart',
+      );
+      SendTestRunner.expectSuccess(result);
+      expect(
+        result.output,
+        containsAll(<String>[
+          'box adapter is RenderSliverHelpers: true',
+          'box adapter is multi box adaptor: false',
+          'checked in the item builders',
+        ]),
+      );
+    });
+    // SliverPersistentHeaderDelegate getters declared double returning an int
+    // (GEN-140)
+    test('rendering/persistent_header_int_extent_test.dart', () async {
+      final result = await SendTestRunner.send(
+        'rendering/persistent_header_int_extent_test.dart',
+      );
+      SendTestRunner.expectSuccess(result);
+      expect(
+        result.output,
+        containsAll(<String>[
+          'delegate extents: 20.0 to 50.0',
+          'minExtent is double: true',
+          'maxExtent == 50.0: true',
+        ]),
+      );
+    },
+      // GEN-140 (todo gen140_alzj-double-return-int-literal-not-widened): a
+      // getter declared `double` returning an int literal returns the int in
+      // both interpreters, so the script prints `delegate extents: 20 to 50`
+      // and `minExtent is double: false` in both twins (run 20261226
+      // flutter_extended_28, Flutter 3.50.3, tom_d4rt 1.297.1 / tom_d4rt_ast
+      // 0.278.1). Native prints the lines below; remove the skip with the
+      // interpreter fix (rendering/persistent_header_int_extent_test.dart).
+      skip:
+          'GEN-140: an int returned from a getter declared double is not widened',
+    );
+  });
 }

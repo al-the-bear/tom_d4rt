@@ -4,7 +4,7 @@
 
 The bridged names the priority files classify as Secondary. Status: ✅ a script a running corpus test sends uses the class in its code; 🟨 only scripts no running test sends (skipped or not wired) use it; ⬜ no script uses it. "Used" means named in code - not in a comment or a string, and not as a class the script declares itself.
 
-- **Exercised:** 427 of 559 (76.4%)
+- **Exercised:** 433 of 559 (77.5%)
 
 ## animation (4)
 
@@ -141,7 +141,7 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 | ChipAnimationStyle | Chip animation | ⬜ | |
 | ChipAttributes | Chip attributes | ⬜ | |
 | ChipThemeData | Chip data | ✅ | material/autocomplete_chips_test.dart, material/chip_attributes_test.dart, material/chip_variants_test.dart, +7 |
-| Colors | Color constants | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_behavior_test.dart, +1700 |
+| Colors | Color constants | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_behavior_test.dart, +1699 |
 | ControlsDetails | Controls details | ✅ | material/expansion_stepper_test.dart, material/step_style_test.dart, material/stepper_test.dart |
 | DataTableSource | Data source | ✅ | material/data_table_test.dart, material/paginated_data_table_state_test.dart |
 | DataTableTheme | Table theme | ✅ | material/datarow_test.dart |
@@ -346,15 +346,15 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 | RenderSliverFillRemaining | Fill remaining | ✅ | rendering/render_sliver_proxies_test.dart |
 | RenderSliverFillViewport | Fill viewport | ✅ | rendering/render_sliver_extent_lists_test.dart |
 | RenderSliverFixedExtentList | Fixed extent list | ✅ | rendering/render_sliver_extent_lists_test.dart |
-| RenderSliverFloatingPersistentHeader | Floating header | ⬜ | |
-| RenderSliverHelpers | Sliver helpers | ⬜ | |
+| RenderSliverFloatingPersistentHeader | Floating header | ✅ | rendering/render_sliver_persistent_headers_test.dart |
+| RenderSliverHelpers | Sliver helpers | ✅ | rendering/render_sliver_multi_box_adaptor_test.dart |
 | RenderSliverIgnorePointer | Sliver ignore | ✅ | rendering/render_sliver_proxies_test.dart |
-| RenderSliverMultiBoxAdaptor | Multi box adaptor | ⬜ | |
+| RenderSliverMultiBoxAdaptor | Multi box adaptor | ✅ | rendering/render_sliver_multi_box_adaptor_test.dart |
 | RenderSliverOffstage | Sliver offstage | ✅ | rendering/render_sliver_proxies_test.dart |
-| RenderSliverPersistentHeader | Persistent header | ⬜ | |
-| RenderSliverPinnedPersistentHeader | Pinned header | ⬜ | |
-| RenderSliverScrollingPersistentHeader | Scrolling header | ⬜ | |
-| RenderSliverToBoxAdapter | Box adapter | ✅ | rendering/render_sliver_proxies_test.dart |
+| RenderSliverPersistentHeader | Persistent header | ✅ | rendering/render_sliver_persistent_headers_test.dart |
+| RenderSliverPinnedPersistentHeader | Pinned header | ✅ | rendering/render_sliver_persistent_headers_test.dart |
+| RenderSliverScrollingPersistentHeader | Scrolling header | ✅ | rendering/render_sliver_persistent_headers_test.dart |
+| RenderSliverToBoxAdapter | Box adapter | ✅ | rendering/render_sliver_multi_box_adaptor_test.dart, rendering/render_sliver_proxies_test.dart |
 | RenderSliverVariedExtentList | Varied extent list | ✅ | rendering/render_sliver_extent_lists_test.dart |
 | RenderSliverWithKeepAliveMixin | Keep alive sliver | ⬜ | |
 | RenderTreeSliver | Tree sliver | ⬜ | |
@@ -627,7 +627,7 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 | ViewAnchor | View anchor | ⬜ | |
 | ViewCollection | View collection | ⬜ | |
 | Viewport | Viewport widget | ⬜ | |
-| Widget | Widget base | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_behavior_test.dart, +2037 |
+| Widget | Widget base | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_behavior_test.dart, +2038 |
 | WidgetInspector | Widget inspector | ✅ | widgets/widget_inspector_test.dart |
 | WidgetSpan | Widget in text | ✅ | dart_ui/placeholder_alignment_test.dart, painting/inline_span_semantics_information_test.dart, painting/inline_span_test.dart, +15 |
 | WidgetsApp | Widgets app | ⬜ | |
