@@ -212,4 +212,43 @@ void main() {
       );
     });
   });
+
+  group('Rendering: parent data (addtest_extended6)', () {
+    // ListBodyParentData, WrapParentData, TableCellParentData
+    test('rendering/box_parent_data_kinds_test.dart', () async {
+      final result = await SendTestRunner.send(
+        'rendering/box_parent_data_kinds_test.dart',
+      );
+      SendTestRunner.expectSuccess(result);
+      expect(
+        result.output,
+        containsAll(<String>[
+          'second offset: Offset(0.0, 20.0)',
+          'c offset: Offset(0.0, 25.0)',
+          'cell x: 1, y: 1',
+          'cell offset: Offset(50.0, 10.0)',
+          'verticalAlignment: TableCellVerticalAlignment.bottom',
+        ]),
+      );
+    });
+    // SliverMultiBoxAdaptorParentData, KeepAliveParentDataMixin,
+    // ListWheelParentData, TextParentData
+    test('rendering/sliver_text_wheel_parent_data_test.dart', () async {
+      final result = await SendTestRunner.send(
+        'rendering/sliver_text_wheel_parent_data_test.dart',
+      );
+      SendTestRunner.expectSuccess(result);
+      expect(
+        result.output,
+        containsAll(<String>[
+          'keptAlive: false',
+          'is KeepAliveParentDataMixin: true',
+          'plain BoxParentData is mixin: false',
+          'wheel offset: Offset(0.0, 80.0)',
+          'text offset before layout: null',
+          'text describes: true',
+        ]),
+      );
+    });
+  });
 }

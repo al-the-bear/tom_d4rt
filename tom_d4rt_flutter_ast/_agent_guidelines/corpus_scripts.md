@@ -210,7 +210,11 @@ The strategies named here are those of
    block of [flutter_bridge_test_plan.md](flutter_bridge_test_plan.md) are
    rewritten. Each class the script names in code is now ✅.
 2. Run `test/testplan_fresh_test.dart` (part of `./test/run_guard_tests.sh`,
-   with `scd140`, `scd142` and `sce170`).
+   with `scd140`, `scd142` and `sce170`). A new test file outside the corpus
+   that both twins carry (a regression test for a fix found on the way) needs
+   an entry in `sce170_twin_test_infrastructure_test.dart` and in both twins'
+   guard runners. `sce170` reads `git ls-files`, so `git add -N` the new files
+   before running the guards, or an untracked pair passes unnoticed.
 3. Commit the scripts, both twins' drivers and the regenerated plans together.
 4. A script that fails through an interpreter or generator fault is a cluster:
    reproduce it, file it in `doc/interpreter_issues.md` with its own todo, and

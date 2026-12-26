@@ -134,6 +134,10 @@ const Map<String, String> divergent = {
       'the same AstBundler step as ghissues25: the AST line bundles the probe '
       'and runs it with executeAsync, the source twin runs the source with '
       'FlutterD4rt.execute (measured 2026-12-26).',
+  'addtestext5_proxy_value_unwrap_test.dart':
+      'the same AstBundler step as ghissues25: the AST line bundles each '
+      'script and runs it with executeAsync, the source twin runs the source '
+      'with FlutterD4rt.execute (measured 2026-12-26).',
   'ghissues42_type_arg_names_test.dart':
       'the same AstBundler step as ghissues25, and each twin gates on its own '
       'interpreter version (tom_d4rt_ast 0.237.0 vs tom_d4rt 1.257.0, '
