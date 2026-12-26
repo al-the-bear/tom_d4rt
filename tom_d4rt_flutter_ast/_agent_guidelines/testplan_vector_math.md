@@ -4,9 +4,9 @@
 
 Every name the bridges register for `vector_math` (19), with its tier and the corpus scripts that use it. Status: ✅ a script a running corpus test sends uses the class in its code; 🟨 only scripts no running test sends (skipped or not wired) use it; ⬜ no script uses it. "Used" means named in code - not in a comment or a string, and not as a class the script declares itself.
 
-- **Exercised:** 1 of 19 (5.3%)
+- **Exercised:** 2 of 19 (10.5%)
 - **Used only by scripts no running test sends:** 1
-- **Not used by any script:** 17
+- **Not used by any script:** 16
 
 | # | Name | Kind | Tier | Status | Scripts |
 | --- | --- | --- | --- | --- | --- |
@@ -26,6 +26,6 @@ Every name the bridges register for `vector_math` (19), with its tier and the co
 | 14 | Sphere | class | Hardly Relevant | ⬜ | |
 | 15 | Triangle | class | Hardly Relevant | ⬜ | |
 | 16 | Vector | class | Hardly Relevant | ⬜ | |
-| 17 | Vector2 | class | Secondary | ⬜ | |
+| 17 | Vector2 | class | Secondary | ✅ | dart_ui/offset_base_path_iterator_vector2_test.dart |
 | 18 | Vector3 | class | Hardly Relevant | 🟨 | open_issues/a4_vector_math_64_unreachable_test.dart |
 | 19 | Vector4 | class | Hardly Relevant | ⬜ | |

@@ -231,7 +231,7 @@ The bridged names the priority files classify as Hardly Relevant, and every brid
 | KeyEventType | (not classified) | ✅ | dart_ui/key_data_test.dart, dart_ui/key_event_device_type_test.dart, dart_ui/key_event_type_test.dart, +1 |
 | OffsetEngineLayer | Offset layer | ⬜ | |
 | OpacityEngineLayer | Opacity layer | ⬜ | |
-| PaintingStyle | (not classified) | ✅ | animation/animation_max_test.dart, animation/animationstyle_test.dart, animation/cubic_test.dart, +385 |
+| PaintingStyle | (not classified) | ✅ | animation/animation_max_test.dart, animation/animationstyle_test.dart, animation/cubic_test.dart, +386 |
 | PathFillType | (not classified) | ✅ | dart_ui/path_fill_type_test.dart |
 | PathOperation | (not classified) | ✅ | dart_ui/path_operation_test.dart, dart_ui/primitives_test.dart, material/input_borders_test.dart, +1 |
 | PictureRasterizationException | Picture error | ⬜ | |
@@ -689,7 +689,7 @@ The bridged names the priority files classify as Hardly Relevant, and every brid
 | AssetBundleImageKey | Asset cache key | ⬜ | |
 | AssetBundleImageProvider | Asset image base | ⬜ | |
 | Axis | (not classified) | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animationstyle_test.dart, cupertino/cupertino_expansion_tile_test.dart, +307 |
-| AxisDirection | (not classified) | ✅ | material/material_scroll_behavior_test.dart, material/rawscrollbar_test.dart, painting/axis_direction_test.dart, +30 |
+| AxisDirection | (not classified) | ✅ | material/material_scroll_behavior_test.dart, material/rawscrollbar_test.dart, painting/axis_direction_test.dart, +31 |
 | BorderStyle | (not classified) | ✅ | dart_ui/offset_engine_layer_test.dart, dart_ui/opacity_engine_layer_test.dart, foundation/class_test.dart, +92 |
 | BoxFit | (not classified) | ✅ | dart_ui/image_descriptor_test.dart, painting/advanced_decorations_test.dart, painting/box_fit_test.dart, +20 |
 | BoxShape | (not classified) | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animation_eager_listener_mixin_test.dart, animation/animation_lazy_listener_mixin_test.dart, +1383 |
@@ -749,7 +749,7 @@ The bridged names the priority files classify as Hardly Relevant, and every brid
 | FractionColumnWidth | Fraction column | ✅ | rendering/fraction_column_width_test.dart, widgets/table_test.dart, widgets/table_wrap_flow_test.dart |
 | FractionalOffsetTween | Offset tween | ✅ | rendering/fractional_offset_tween_test.dart |
 | GranularlyExtendSelectionEvent | Granular extend | ✅ | rendering/granularly_extend_selection_event_test.dart, widgets/selection_types_test.dart |
-| GrowthDirection | (not classified) | ✅ | rendering/growth_direction_test.dart, rendering/render_sliver_proxies_test.dart, rendering/render_slivers_test.dart, +4 |
+| GrowthDirection | (not classified) | ✅ | rendering/constraints_base_kinds_test.dart, rendering/growth_direction_test.dart, rendering/render_sliver_proxies_test.dart, +5 |
 | HitTestBehavior | (not classified) | ✅ | cupertino/cupertino_linear_activity_indicator_test.dart, gestures/gesture_callbacks_adv_test.dart, gestures/immediate_multi_drag_gesture_recognizer_test.dart, +44 |
 | ImageFilterConfig | Filter config | ⬜ | |
 | ImageFilterContext | Filter context | ⬜ | |
@@ -797,7 +797,7 @@ The bridged names the priority files classify as Hardly Relevant, and every brid
 | RenderingServiceExtensions | (not classified) | ✅ | rendering/rendering_service_extensions_test.dart |
 | RevealedOffset | Revealed offset | ⬜ | |
 | ScrollCacheExtent | (not classified) | ✅ | rendering/scroll_cache_extent_test.dart |
-| ScrollDirection | (not classified) | ✅ | rendering/growth_direction_test.dart, rendering/render_sliver_proxies_test.dart, rendering/render_slivers_test.dart, +5 |
+| ScrollDirection | (not classified) | ✅ | rendering/constraints_base_kinds_test.dart, rendering/growth_direction_test.dart, rendering/render_sliver_proxies_test.dart, +6 |
 | SelectAllSelectionEvent | Select all | ✅ | widgets/selection_types_test.dart |
 | SelectParagraphSelectionEvent | Select paragraph | ✅ | rendering/select_paragraph_selection_event_test.dart, widgets/selection_types_test.dart |
 | SelectWordSelectionEvent | Select word | ✅ | rendering/select_word_selection_event_test.dart, widgets/selection_types_test.dart |

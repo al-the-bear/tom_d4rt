@@ -4,9 +4,9 @@
 
 Every name the bridges register for `semantics` (27), with its tier and the corpus scripts that use it. Status: ✅ a script a running corpus test sends uses the class in its code; 🟨 only scripts no running test sends (skipped or not wired) use it; ⬜ no script uses it. "Used" means named in code - not in a comment or a string, and not as a class the script declares itself.
 
-- **Exercised:** 24 of 27 (88.9%)
+- **Exercised:** 27 of 27 (100.0%)
 - **Used only by scripts no running test sends:** 0
-- **Not used by any script:** 3
+- **Not used by any script:** 0
 
 | # | Name | Kind | Tier | Status | Scripts |
 | --- | --- | --- | --- | --- | --- |
@@ -15,20 +15,20 @@ Every name the bridges register for `semantics` (27), with its tier and the corp
 | 3 | Assertiveness | enum | Hardly Relevant | ✅ | semantics/assertiveness_test.dart, semantics/semantics_events_test.dart |
 | 4 | AttributedString | class | Important | ✅ | semantics/attributed_string_property_test.dart, semantics/semantics_config_test.dart, semantics/semantics_data_test.dart, +2 |
 | 5 | AttributedStringProperty | class | Hardly Relevant | ✅ | semantics/attributed_string_property_test.dart |
-| 6 | ChildSemanticsConfigurationsResult | class | Secondary | ⬜ | |
-| 7 | ChildSemanticsConfigurationsResultBuilder | class | Secondary | ⬜ | |
+| 6 | ChildSemanticsConfigurationsResult | class | Secondary | ✅ | semantics/semantics_config_results_label_test.dart |
+| 7 | ChildSemanticsConfigurationsResultBuilder | class | Secondary | ✅ | semantics/semantics_config_results_label_test.dart |
 | 8 | CustomSemanticsAction | class | Essential | ✅ | rendering/render_semantics_annotations_test.dart, semantics/semantics_config_test.dart, semantics/semantics_handle_test.dart, +2 |
 | 9 | DebugSemanticsDumpOrder | enum | Hardly Relevant | ✅ | semantics/debug_semantics_dump_order_test.dart |
 | 10 | FocusSemanticEvent | class | Hardly Relevant | ✅ | semantics/focus_semantic_event_test.dart, semantics/semantics_event_test.dart, semantics/semantics_events_test.dart, +1 |
 | 11 | LongPressSemanticsEvent | class | Hardly Relevant | ✅ | semantics/focus_semantic_event_test.dart, semantics/long_press_semantics_event_test.dart, semantics/semantics_event_test.dart, +2 |
 | 12 | OrdinalSortKey | class | Important | ✅ | dart_ui/semantics_update_test.dart, rendering/render_indexed_semantics_test.dart, semantics/class_test.dart, +3 |
 | 13 | SemanticsBinding | class | Secondary | ✅ | semantics/semantics_handle_test.dart |
-| 14 | SemanticsConfiguration | class | Essential | ✅ | rendering/render_semantics_proxies_test.dart, semantics/semantics_config_test.dart, semantics/semantics_node_data_test.dart, +1 |
+| 14 | SemanticsConfiguration | class | Essential | ✅ | rendering/render_semantics_proxies_test.dart, semantics/semantics_config_results_label_test.dart, semantics/semantics_config_test.dart, +2 |
 | 15 | SemanticsData | class | Important | ✅ | semantics/semantics_node_data_test.dart |
 | 16 | SemanticsEvent | class | Secondary | ✅ | semantics/focus_semantic_event_test.dart |
 | 17 | SemanticsHandle | class | Secondary | ✅ | semantics/semantics_handle_test.dart |
 | 18 | SemanticsHintOverrides | class | Important | ✅ | semantics/semantics_data_test.dart |
-| 19 | SemanticsLabelBuilder | class | Secondary | ⬜ | |
+| 19 | SemanticsLabelBuilder | class | Secondary | ✅ | semantics/semantics_config_results_label_test.dart |
 | 20 | SemanticsNode | class | Essential | ✅ | semantics/semantics_node_data_test.dart, semantics/semantics_owner_test.dart |
 | 21 | SemanticsOwner | class | Important | ✅ | semantics/semantics_owner_test.dart |
 | 22 | SemanticsProperties | class | Essential | ✅ | rendering/custom_painter_semantics_test.dart, rendering/render_semantics_proxies_test.dart, semantics/semantics_properties_test.dart |

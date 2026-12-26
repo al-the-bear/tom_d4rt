@@ -4,7 +4,7 @@
 
 The bridged names the priority files classify as Secondary. Status: ✅ a script a running corpus test sends uses the class in its code; 🟨 only scripts no running test sends (skipped or not wired) use it; ⬜ no script uses it. "Used" means named in code - not in a comment or a string, and not as a class the script declares itself.
 
-- **Exercised:** 530 of 559 (94.8%)
+- **Exercised:** 537 of 559 (96.1%)
 
 ## animation (4)
 
@@ -47,9 +47,9 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 | ImmutableBuffer | Immutable byte buffer | ✅ | dart_ui/image_descriptor_test.dart, dart_ui/immutable_buffer_test.dart |
 | KeyData | Keyboard events | ✅ | dart_ui/key_data_test.dart, dart_ui/key_event_device_type_test.dart, dart_ui/key_event_type_test.dart, +1 |
 | LocaleStringAttribute | Locale attribute | ✅ | dart_ui/locale_string_attribute_test.dart, dart_ui/spell_out_string_attribute_test.dart, dart_ui/string_attribute_test.dart, +5 |
-| OffsetBase | Base class for Offset | ⬜ | |
-| PathMetric | Individual path segment | ✅ | dart_ui/clip_path_engine_layer_test.dart, dart_ui/path_metric_iterator_test.dart, dart_ui/path_metrics_test.dart, +7 |
-| PathMetricIterator | Path iteration | ⬜ | |
+| OffsetBase | Base class for Offset | ✅ | dart_ui/offset_base_path_iterator_vector2_test.dart |
+| PathMetric | Individual path segment | ✅ | dart_ui/clip_path_engine_layer_test.dart, dart_ui/offset_base_path_iterator_vector2_test.dart, dart_ui/path_metric_iterator_test.dart, +8 |
+| PathMetricIterator | Path iteration | ✅ | dart_ui/offset_base_path_iterator_vector2_test.dart |
 | PathMetrics | Path measurement | ✅ | dart_ui/path_metrics_test.dart, dart_ui/ztmp_path_metrics_access_test.dart, widgets/focustraversal_test.dart |
 | PlatformDispatcher | Platform events | ✅ | dart_ui/dart_ui_advanced_test.dart, dart_ui/display_test.dart, dart_ui/flutter_view_test.dart, +5 |
 | PointerData | Touch/mouse events | ✅ | dart_ui/dart_ui_misc_adv_test.dart, dart_ui/pointer_data_packet_test.dart, dart_ui/pointer_data_test.dart |
@@ -281,7 +281,7 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 | ClipPathLayer | Clip path layer | ✅ | rendering/clip_path_layer_test.dart, rendering/layers_test.dart |
 | ClipRSuperellipseLayer | Superellipse clip | ✅ | rendering/layer_kinds_test.dart |
 | ColorFilterLayer | Color filter layer | ✅ | rendering/color_filter_layer_test.dart, rendering/layers_test.dart |
-| Constraints | Base constraints | ⬜ | |
+| Constraints | Base constraints | ✅ | rendering/constraints_base_kinds_test.dart |
 | ContainerBoxParentData | Container box data | ✅ | rendering/flow_parent_data_test.dart, rendering/render_box_container_defaults_mixin_test.dart, widgets/render_object_element_test.dart, +1 |
 | ContainerRenderObjectMixin | Container mixin | ✅ | rendering/render_box_container_defaults_mixin_test.dart, widgets/render_object_element_test.dart, widgets/render_object_widget_test.dart |
 | CustomPainterSemantics | Painter semantics | ✅ | rendering/custom_painter_semantics_test.dart |
@@ -395,12 +395,12 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 
 | Name | Description | Status | Scripts |
 | --- | --- | --- | --- |
-| ChildSemanticsConfigurationsResult | Child configs | ⬜ | |
-| ChildSemanticsConfigurationsResultBuilder | Config builder | ⬜ | |
+| ChildSemanticsConfigurationsResult | Child configs | ✅ | semantics/semantics_config_results_label_test.dart |
+| ChildSemanticsConfigurationsResultBuilder | Config builder | ✅ | semantics/semantics_config_results_label_test.dart |
 | SemanticsBinding | Semantics binding | ✅ | semantics/semantics_handle_test.dart |
 | SemanticsEvent | Accessibility events | ✅ | semantics/focus_semantic_event_test.dart |
 | SemanticsHandle | Semantics handle | ✅ | semantics/semantics_handle_test.dart |
-| SemanticsLabelBuilder | Label building | ⬜ | |
+| SemanticsLabelBuilder | Label building | ✅ | semantics/semantics_config_results_label_test.dart |
 
 ## services (35)
 
@@ -446,7 +446,7 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 
 | Name | Description | Status | Scripts |
 | --- | --- | --- | --- |
-| Vector2 | 2D vector | ⬜ | |
+| Vector2 | 2D vector | ✅ | dart_ui/offset_base_path_iterator_vector2_test.dart |
 
 ## widgets (182)
 

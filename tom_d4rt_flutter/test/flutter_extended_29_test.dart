@@ -1,0 +1,90 @@
+/// Extended bridge tests (file 29): Secondary classes no script exercised.
+///
+/// One script per class or small class group of the Secondary classes the
+/// testplans showed unexercised (the addtest_extended todos). Each test checks
+/// lines the script prints, every one taken from the same script run natively
+/// on Flutter 3.50.3, so a script that runs but computes the wrong value fails.
+/// Own test app.
+@TestOn('vm')
+library;
+
+import 'package:flutter_test/flutter_test.dart';
+
+import 'send_test_runner.dart';
+
+const String _kTestFileName = 'flutter_extended_29_test.dart';
+
+void main() {
+  setUpAll(() async {
+    await SendTestRunner.setUp(suite: _kTestFileName);
+  });
+
+  tearDownAll(() async {
+    await SendTestRunner.tearDown();
+  });
+
+  group('Test App Health', () {
+    test('app is running', () async {
+      final isRunning = await SendTestRunner.isAppRunning();
+      expect(
+        isRunning,
+        isTrue,
+        reason: 'Test app should be running (managed by setUpAll).',
+      );
+    });
+  });
+
+  group('Semantics builders and geometry (addtest_extended23)', () {
+    // ChildSemanticsConfigurationsResultBuilder,
+    // ChildSemanticsConfigurationsResult, SemanticsLabelBuilder
+    test('semantics/semantics_config_results_label_test.dart', () async {
+      final result = await SendTestRunner.send(
+        'semantics/semantics_config_results_label_test.dart',
+      );
+      SendTestRunner.expectSuccess(result);
+      expect(
+        result.output,
+        containsAll(<String>[
+          'merge up: first',
+          'sibling groups: 1, first group: second,third',
+          'parts: 2, empty: false',
+          'label: Save, document',
+        ]),
+      );
+    });
+    // OffsetBase, PathMetricIterator (dart_ui), Vector2 (vector_math)
+    test('dart_ui/offset_base_path_iterator_vector2_test.dart', () async {
+      final result = await SendTestRunner.send(
+        'dart_ui/offset_base_path_iterator_vector2_test.dart',
+      );
+      SendTestRunner.expectSuccess(result);
+      expect(
+        result.output,
+        containsAll(<String>[
+          'small < large: true, large >= small: true',
+          'mixed axes: false',
+          'iterator is PathMetricIterator: true',
+          'contour lengths: [30.0, 40.0]',
+          'length: 5.0',
+          'dot (1, 2): 11.0',
+        ]),
+      );
+    });
+    // Constraints
+    test('rendering/constraints_base_kinds_test.dart', () async {
+      final result = await SendTestRunner.send(
+        'rendering/constraints_base_kinds_test.dart',
+      );
+      SendTestRunner.expectSuccess(result);
+      expect(
+        result.output,
+        containsAll(<String>[
+          'tight isTight: true, loose isTight: false',
+          'broken isNormalized: false',
+          'sliver is Constraints: true, isNormalized: true',
+          'laid out under loose: Size(30.0, 15.0), constraints kept: true',
+        ]),
+      );
+    });
+  });
+}

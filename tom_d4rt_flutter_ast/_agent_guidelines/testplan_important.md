@@ -276,7 +276,7 @@ The bridged names the priority files classify as Important. Status: ✅ a script
 | ClipRRectLayer | Clip rounded layer | ✅ | rendering/layers_test.dart |
 | ClipRectLayer | Clip rect layer | ✅ | rendering/layers_test.dart |
 | CustomClipper | Custom clipping | ✅ | dart_ui/r_superellipse_test.dart, material/collapse_mode_test.dart, painting/clip_context_test.dart, +13 |
-| CustomPainter | Custom painting | ✅ | animation/animation_max_test.dart, animation/animationstyle_test.dart, animation/cubic_test.dart, +445 |
+| CustomPainter | Custom painting | ✅ | animation/animation_max_test.dart, animation/animationstyle_test.dart, animation/cubic_test.dart, +446 |
 | FixedColumnWidth | Fixed column | ✅ | cupertino/route_test.dart, cupertino/tab_test.dart, foundation/aggregated_timed_block_test.dart, +32 |
 | FlexColumnWidth | Flex column | ✅ | cupertino/cupertino_linear_activity_indicator_test.dart, cupertino/dialog_test.dart, cupertino/route_test.dart, +185 |
 | FlexParentData | Flex parent data | ✅ | rendering/render_flex_test.dart |
@@ -313,7 +313,7 @@ The bridged names the priority files classify as Important. Status: ✅ a script
 | RenderViewport | Scroll viewport | ✅ | rendering/render_slivers_test.dart, rendering/viewports_keepalive_tree_test.dart |
 | RenderWrap | Wrap layout | ✅ | rendering/box_parent_data_kinds_test.dart, rendering/render_list_body_wrap_test.dart |
 | SingleChildLayoutDelegate | Single layout | ✅ | proxies/singlechildlayout_proxy_test.dart, rendering/render_custom_layout_boxes_test.dart, rendering/render_custom_single_child_layout_box_test.dart, +1 |
-| SliverConstraints | Sliver constraints | ✅ | rendering/render_sliver_proxies_test.dart, rendering/render_slivers_test.dart, rendering/sliver_grid_regular_layout_test.dart, +3 |
+| SliverConstraints | Sliver constraints | ✅ | rendering/constraints_base_kinds_test.dart, rendering/render_sliver_proxies_test.dart, rendering/render_slivers_test.dart, +4 |
 | SliverGeometry | Sliver geometry | ✅ | rendering/renderobjects_sliver_test.dart |
 | SliverGridDelegate | Grid delegate | ✅ | rendering/render_slivers_test.dart |
 | SliverGridDelegateWithFixedCrossAxisCount | Fixed count grid | ✅ | material/no_splash_test.dart, material/refresh_indicator_state_test.dart, material/refreshindicator_test.dart, +87 |
@@ -409,9 +409,9 @@ The bridged names the priority files classify as Important. Status: ✅ a script
 | ClipRRect | Rounded clipping | ✅ | animation/animationstyle_test.dart, animation/color_tween_test.dart, animation/cubic_test.dart, +383 |
 | ClipRect | Rectangle clipping | ✅ | cupertino/class_test.dart, cupertino/cupertino_page_test.dart, dart_ui/backdrop_filter_engine_layer_test.dart, +36 |
 | ColoredBox | Colored box | ✅ | cupertino/cupertino_list_tile_chevron_test.dart, cupertino/cupertino_page_scaffold_background_color_test.dart, cupertino/obstructing_preferred_size_widget_test.dart, +19 |
-| ConstrainedBox | Constraints | ✅ | animation/cubic_test.dart, foundation/diagnosticable_tree_mixin_test.dart, foundation/diagnosticable_tree_test.dart, +73 |
+| ConstrainedBox | Constraints | ✅ | animation/cubic_test.dart, foundation/diagnosticable_tree_mixin_test.dart, foundation/diagnosticable_tree_test.dart, +74 |
 | CustomMultiChildLayout | Multi layout | ✅ | proxies/multichildlayout_proxy_test.dart, rendering/render_custom_multi_child_layout_box_test.dart, rendering/renderobjects_layout_test.dart, +3 |
-| CustomPaint | Custom painting | ✅ | animation/animation_max_test.dart, animation/animationstyle_test.dart, animation/cubic_test.dart, +446 |
+| CustomPaint | Custom painting | ✅ | animation/animation_max_test.dart, animation/animationstyle_test.dart, animation/cubic_test.dart, +447 |
 | CustomScrollView | Custom scrolling | ✅ | cupertino/cupertino_refresh_mag_test.dart, cupertino/cupertino_secondary_test.dart, cupertino/obstructing_preferred_size_widget_test.dart, +139 |
 | CustomSingleChildLayout | Single layout | ✅ | material/spell_check_suggestions_toolbar_layout_delegate_test.dart, material/spell_check_suggestions_toolbar_test.dart, proxies/singlechildlayout_proxy_test.dart, +2 |
 | DecoratedBox | Decoration box | ✅ | animation/tweensequence_test.dart, cupertino/cupertino_sheet_route_test.dart, cupertino/cupertino_sheet_transition_test.dart, +109 |
@@ -490,7 +490,7 @@ The bridged names the priority files classify as Important. Status: ✅ a script
 | ScaleTransition | Scale animation | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, material/pageroute_test.dart, +15 |
 | ScrollController | Scroll control | ✅ | material/carousel_view_test.dart, material/material_scroll_behavior_test.dart, material/rawscrollbar_test.dart, +76 |
 | ScrollNotification | Scroll notification | ✅ | material/rawscrollbar_test.dart, rendering/hit_test_behavior_test.dart, rendering/render_proxy_sliver_test.dart, +16 |
-| Semantics | Accessibility | ✅ | dart_ui/semantics_flag_test.dart, dart_ui/semantics_update_test.dart, material/tooltip_feedback_test.dart, +30 |
+| Semantics | Accessibility | ✅ | dart_ui/semantics_flag_test.dart, dart_ui/semantics_update_test.dart, material/tooltip_feedback_test.dart, +31 |
 | Shortcuts | Keyboard shortcuts | ✅ | retest/widgets/default_text_editing_shortcuts_test.dart, services/key_events_test.dart, widgets/action_listener_test.dart, +19 |
 | SizeTransition | Size animation | ✅ | animation/alwaysstoppedanimation_test.dart, widgets/animated_switcher_test.dart, widgets/animated_widget_test.dart, +6 |
 | SlideTransition | Slide animation | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, material/pageroute_test.dart, +11 |
