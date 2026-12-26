@@ -83,7 +83,7 @@ Every name the bridges register for `widgets` (777), with its tier and the corpu
 | 71 | BouncingScrollSimulation | class | Hardly Relevant | ✅ | physics/clamped_simulation_test.dart, physics/simulations_test.dart, physics/spring_test.dart, +2 |
 | 72 | BoxConstraintsTween | class | Hardly Relevant | ✅ | widgets/box_constraints_tween_test.dart |
 | 73 | BoxScrollView | class | Hardly Relevant | ✅ | retest/widgets/box_scroll_view_test.dart, widgets/box_scroll_view_test.dart |
-| 74 | BuildContext | class | Essential | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_behavior_test.dart, +2083 |
+| 74 | BuildContext | class | Essential | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_behavior_test.dart, +2088 |
 | 75 | BuildOwner | class | Secondary | ✅ | widgets/root_element_mixin_test.dart, widgets/widgets_binding_test.dart |
 | 76 | BuildScope | class | Secondary | ⬜ | |
 | 77 | Builder | class | Important | ✅ | animation/animatable_test.dart, animation/animation_misc_adv_test.dart, cupertino/cupertino_focus_halo_test.dart, +114 |
@@ -107,8 +107,8 @@ Every name the bridges register for `widgets` (777), with its tier and the corpu
 | 95 | ClipboardStatus | enum | Hardly Relevant | ✅ | widgets/text_selection_controls_test.dart |
 | 96 | ClipboardStatusNotifier | class | Hardly Relevant | ⬜ | |
 | 97 | ColorFiltered | class | Secondary | ✅ | dart_ui/blend_mode_test.dart, painting/advanced_decorations_test.dart, painting/decoration_image_painter_test.dart, +7 |
-| 98 | ColoredBox | class | Important | ✅ | cupertino/cupertino_list_tile_chevron_test.dart, cupertino/obstructing_preferred_size_widget_test.dart, dart_ui/text_test.dart, +16 |
-| 99 | Column | class | Essential | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_behavior_test.dart, +2050 |
+| 98 | ColoredBox | class | Important | ✅ | cupertino/cupertino_list_tile_chevron_test.dart, cupertino/obstructing_preferred_size_widget_test.dart, dart_ui/image_shader_test.dart, +18 |
+| 99 | Column | class | Essential | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_behavior_test.dart, +2051 |
 | 100 | ComponentElement | class | Secondary | ⬜ | |
 | 101 | CompositedTransformFollower | class | Secondary | ✅ | rendering/follower_layer_test.dart, rendering/render_follower_layer_test.dart, rendering/render_leader_layer_test.dart, +2 |
 | 102 | CompositedTransformTarget | class | Secondary | ✅ | rendering/follower_layer_test.dart, rendering/render_follower_layer_test.dart, rendering/render_leader_layer_test.dart, +2 |
@@ -541,7 +541,7 @@ Every name the bridges register for `widgets` (777), with its tier and the corpu
 | 529 | Router | class | Important | ✅ | retest/widgets/back_button_listener_test.dart, widgets/back_button_listener_test.dart |
 | 530 | RouterConfig | class | Hardly Relevant | ⬜ | |
 | 531 | RouterDelegate | class | Important | ✅ | material/materialapp_test.dart, retest/widgets/back_button_listener_test.dart, widgets/back_button_listener_test.dart |
-| 532 | Row | class | Essential | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_behavior_test.dart, +2033 |
+| 532 | Row | class | Essential | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_behavior_test.dart, +2034 |
 | 533 | SafeArea | class | Important | ✅ | animation/animation_misc_adv_test.dart, animation/animationstyle_test.dart, animation/curves_test.dart, +480 |
 | 534 | ScaleTransition | class | Important | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, material/pageroute_test.dart, +15 |
 | 535 | ScrollAction | class | Secondary | ✅ | widgets/scroll_action_test.dart, widgets/scroll_increment_details_test.dart, widgets/scroll_intent_test.dart |
@@ -597,7 +597,7 @@ Every name the bridges register for `widgets` (777), with its tier and the corpu
 | 585 | SemanticsGestureDelegate | class | Hardly Relevant | ✅ | widgets/semantics_gesture_delegate_test.dart |
 | 586 | SensitiveContent | class | Hardly Relevant | ✅ | widgets/sensitive_content_host_test.dart, widgets/sensitive_content_test.dart |
 | 587 | SensitiveContentHost | class | Hardly Relevant | ⬜ | |
-| 588 | ShaderMask | class | Secondary | ✅ | dart_ui/blend_mode_test.dart, dart_ui/clip_r_rect_engine_layer_test.dart, dart_ui/shader_mask_engine_layer_test.dart, +10 |
+| 588 | ShaderMask | class | Secondary | ✅ | dart_ui/blend_mode_test.dart, dart_ui/clip_r_rect_engine_layer_test.dart, dart_ui/image_shader_test.dart, +11 |
 | 589 | SharedAppData | class | Secondary | ⬜ | |
 | 590 | ShortcutActivator | class | Hardly Relevant | ✅ | material/materialapp_test.dart, retest/widgets/default_text_editing_shortcuts_test.dart, services/key_events_test.dart, +23 |
 | 591 | ShortcutManager | class | Hardly Relevant | ✅ | widgets/default_text_editing_shortcuts_test.dart, widgets/shortcut_manager_test.dart |
@@ -616,7 +616,7 @@ Every name the bridges register for `widgets` (777), with its tier and the corpu
 | 604 | SizeChangedLayoutNotification | class | Hardly Relevant | ✅ | widgets/size_changed_layout_notification_test.dart, widgets/size_changed_layout_notifier_test.dart |
 | 605 | SizeChangedLayoutNotifier | class | Hardly Relevant | ✅ | widgets/size_changed_layout_notification_test.dart, widgets/size_changed_layout_notifier_test.dart |
 | 606 | SizeTransition | class | Important | ✅ | animation/alwaysstoppedanimation_test.dart, widgets/animated_switcher_test.dart, widgets/animated_widget_test.dart, +6 |
-| 607 | SizedBox | class | Essential | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_behavior_test.dart, +2049 |
+| 607 | SizedBox | class | Essential | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_behavior_test.dart, +2051 |
 | 608 | SizedOverflowBox | class | Hardly Relevant | ✅ | rendering/render_constrained_overflow_box_test.dart, rendering/render_sized_overflow_box_test.dart, rendering/renderobjects_layout_test.dart, +2 |
 | 609 | SlideTransition | class | Important | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, material/pageroute_test.dart, +11 |
 | 610 | SliverAnimatedGrid | class | Secondary | ✅ | widgets/sliver_animated_grid_state_test.dart, widgets/sliver_animated_grid_test.dart |
@@ -694,7 +694,7 @@ Every name the bridges register for `widgets` (777), with its tier and the corpu
 | 682 | TapRegion | class | Secondary | ✅ | retest/widgets/render_tap_region_surface_test.dart, widgets/raw_menu_anchor_group_test.dart, widgets/raw_menu_anchor_test.dart, +3 |
 | 683 | TapRegionRegistry | class | Hardly Relevant | ⬜ | |
 | 684 | TapRegionSurface | class | Secondary | ✅ | retest/widgets/render_tap_region_surface_test.dart, widgets/render_tap_region_surface_test.dart, widgets/render_tap_region_test.dart |
-| 685 | Text | class | Essential | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_behavior_test.dart, +2079 |
+| 685 | Text | class | Essential | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_behavior_test.dart, +2082 |
 | 686 | TextEditingController | class | Important | ✅ | cupertino/cupertino_desktop_text_selection_controls_test.dart, cupertino/cupertino_focus_halo_test.dart, cupertino/cupertino_text_selection_handle_controls_test.dart, +78 |
 | 687 | TextFieldTapRegion | class | Secondary | ⬜ | |
 | 688 | TextMagnifierConfiguration | class | Secondary | ✅ | material/selection_area_state_test.dart, widgets/text_editing_adv_test.dart, widgets/text_magnifier_configuration_test.dart |

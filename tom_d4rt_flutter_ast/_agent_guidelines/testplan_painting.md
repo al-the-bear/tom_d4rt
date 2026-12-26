@@ -4,9 +4,9 @@
 
 Every name the bridges register for `painting` (100), with its tier and the corpus scripts that use it. Status: ✅ a script a running corpus test sends uses the class in its code; 🟨 only scripts no running test sends (skipped or not wired) use it; ⬜ no script uses it. "Used" means named in code - not in a comment or a string, and not as a class the script declares itself.
 
-- **Exercised:** 85 of 100 (85.0%)
+- **Exercised:** 86 of 100 (86.0%)
 - **Used only by scripts no running test sends:** 0
-- **Not used by any script:** 15
+- **Not used by any script:** 14
 
 | # | Name | Kind | Tier | Status | Scripts |
 | --- | --- | --- | --- | --- | --- |
@@ -38,7 +38,7 @@ Every name the bridges register for `painting` (100), with its tier and the corp
 | 26 | CircularNotchedRectangle | class | Secondary | ✅ | material/bottom_app_bar_test.dart, material/bottom_app_bar_theme_data_test.dart, material/bottomappbar_test.dart, +6 |
 | 27 | ClipContext | class | Hardly Relevant | ⬜ | |
 | 28 | ColorProperty | class | Hardly Relevant | ✅ | foundation/diagnosticable_test.dart, foundation/diagnosticable_tree_mixin_test.dart, foundation/documentation_icon_test.dart, +1 |
-| 29 | ColorSwatch | class | Important | ⬜ | |
+| 29 | ColorSwatch | class | Important | ✅ | painting/color_swatch_test.dart |
 | 30 | ContinuousRectangleBorder | class | Important | ✅ | material/button_styles_misc_test.dart, material/dialog_advanced_test.dart, material/elevated_button_test.dart, +19 |
 | 31 | Decoration | class | Secondary | ✅ | material/tooltip_feedback_test.dart, material/underline_tab_indicator_test.dart, painting/decoration_test.dart, +4 |
 | 32 | DecorationImage | class | Important | ✅ | dart_ui/opacity_engine_layer_test.dart, painting/decoration_image_painter_test.dart, painting/decoration_test.dart, +3 |
@@ -101,10 +101,10 @@ Every name the bridges register for `painting` (100), with its tier and the corp
 | 89 | SweepGradient | class | Important | ✅ | animation/animation_lazy_listener_mixin_test.dart, dart_ui/dart_ui_paint_canvas_test.dart, dart_ui/painting_style_test.dart, +30 |
 | 90 | TextAlignVertical | class | Important | ✅ | cupertino/textfield_test.dart, widgets/text_editing_adv_test.dart |
 | 91 | TextOverflow | enum | Hardly Relevant | ✅ | animation/cubic_test.dart, animation/curves_test.dart, cupertino/cupertino_colors_system_test.dart, +293 |
-| 92 | TextPainter | class | Important | ✅ | animation/animation_max_test.dart, animation/cubic_test.dart, cupertino/class_test.dart, +252 |
+| 92 | TextPainter | class | Important | ✅ | animation/animation_max_test.dart, animation/cubic_test.dart, cupertino/class_test.dart, +253 |
 | 93 | TextScaler | class | Important | ✅ | material/material_text_selection_handle_controls_test.dart, material/navigation_destination_label_behavior_test.dart, widgets/icon_theme_data_test.dart, +3 |
-| 94 | TextSpan | class | Essential | ✅ | animation/animation_max_test.dart, animation/cubic_test.dart, animation/elastic_in_curve_test.dart, +463 |
-| 95 | TextStyle | class | Essential | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_behavior_test.dart, +2043 |
+| 94 | TextSpan | class | Essential | ✅ | animation/animation_max_test.dart, animation/cubic_test.dart, animation/elastic_in_curve_test.dart, +464 |
+| 95 | TextStyle | class | Essential | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_behavior_test.dart, +2044 |
 | 96 | TextWidthBasis | enum | Hardly Relevant | ✅ | painting/text_width_basis_test.dart, rendering/textpainter_test.dart, widgets/defaulttextstyle_test.dart, +2 |
 | 97 | TransformProperty | class | Hardly Relevant | ✅ | painting/transform_property_test.dart |
 | 98 | VerticalDirection | enum | Hardly Relevant | ✅ | material/button_bar_test.dart, material/button_bar_theme_data_test.dart, painting/vertical_direction_test.dart, +6 |

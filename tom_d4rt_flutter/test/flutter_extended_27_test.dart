@@ -599,4 +599,87 @@ void main() {
       );
     });
   });
+
+  group('Foundation diagnostics, licenses, painting values (addtest_base12)', () {
+    // ErrorSummary, ErrorHint
+    test('foundation/error_hint_summary_test.dart', () async {
+      final result = await SendTestRunner.send(
+        'foundation/error_hint_summary_test.dart',
+      );
+      SendTestRunner.expectSuccess(result);
+      expect(
+        result.output,
+        containsAll(<String>[
+          'summary level: DiagnosticLevel.summary',
+          'hint level: DiagnosticLevel.hint',
+          'parts: 3',
+          'message first line: The box overflowed by 12 pixels.',
+          'hints: 1',
+        ]),
+      );
+    });
+    // LicenseEntry, LicenseRegistry
+    test('foundation/license_entry_registry_test.dart', () async {
+      final result = await SendTestRunner.send(
+        'foundation/license_entry_registry_test.dart',
+      );
+      SendTestRunner.expectSuccess(result);
+      expect(
+        result.output,
+        containsAll(<String>[
+          'packages: corpus_pkg, corpus_tool',
+          'paragraphs: 3',
+          'paragraph indent=0: Permission is granted.',
+          'licenses is a Stream: true',
+        ]),
+      );
+    });
+    // ColorSwatch
+    test('painting/color_swatch_test.dart', () async {
+      final result = await SendTestRunner.send(
+        'painting/color_swatch_test.dart',
+      );
+      SendTestRunner.expectSuccess(result);
+      expect(
+        result.output,
+        containsAll(<String>[
+          'shade 50: ffe3f2fd',
+          'missing shade: null',
+          'keys: [50, 500, 900]',
+          'equal swatches: true',
+        ]),
+      );
+    });
+    // GlyphInfo
+    test('dart_ui/glyph_info_test.dart', () async {
+      final result = await SendTestRunner.send(
+        'dart_ui/glyph_info_test.dart',
+      );
+      SendTestRunner.expectSuccess(result);
+      expect(
+        result.output,
+        containsAll(<String>[
+          'made range: TextRange(start: 2, end: 3)',
+          'made direction: TextDirection.rtl',
+          'first glyph range: TextRange(start: 0, end: 1)',
+          'last glyph range: TextRange(start: 2, end: 3)',
+        ]),
+      );
+    });
+    // ImageShader
+    test('dart_ui/image_shader_test.dart', () async {
+      final result = await SendTestRunner.send(
+        'dart_ui/image_shader_test.dart',
+      );
+      SendTestRunner.expectSuccess(result);
+      expect(
+        result.output,
+        containsAll(<String>[
+          'image: 4 x 4',
+          'is Shader: true',
+          'is ImageShader: true',
+        ]),
+      );
+    });
+  });
 }

@@ -4,7 +4,7 @@
 
 The bridged names the priority files classify as Important. Status: ✅ a script a running corpus test sends uses the class in its code; 🟨 only scripts no running test sends (skipped or not wired) use it; ⬜ no script uses it. "Used" means named in code - not in a comment or a string, and not as a class the script declares itself.
 
-- **Exercised:** 423 of 440 (96.1%)
+- **Exercised:** 430 of 440 (97.7%)
 
 ## animation (10)
 
@@ -60,24 +60,24 @@ The bridged names the priority files classify as Important. Status: ✅ a script
 | ColorFilter | Color transformations | ✅ | dart_ui/blend_mode_test.dart, dart_ui/color_filter_engine_layer_test.dart, dart_ui/engine_layer_test.dart, +15 |
 | FontFeature | OpenType font features | ✅ | animation/animatable_test.dart, animation/animationstyle_test.dart, cupertino/class_test.dart, +50 |
 | FontVariation | Variable font axes | ✅ | dart_ui/font_test.dart, material/texttheme_test.dart, widgets/text_test.dart |
-| GlyphInfo | Individual glyph data | ⬜ | |
+| GlyphInfo | Individual glyph data | ✅ | dart_ui/glyph_info_test.dart |
 | ImageFilter | Blur and matrix effects | ✅ | dart_ui/backdrop_filter_engine_layer_test.dart, dart_ui/clip_path_engine_layer_test.dart, dart_ui/engine_layer_test.dart, +18 |
-| ImageShader | Image-based shaders | ⬜ | |
+| ImageShader | Image-based shaders | ✅ | dart_ui/image_shader_test.dart |
 | LineMetrics | Text line measurements | ✅ | dart_ui/text_data_test.dart, dart_ui/text_test.dart, painting/text_painting_test.dart |
 | MaskFilter | Blur effects | ✅ | cupertino/magnifier_test.dart, dart_ui/dart_ui_paint_canvas_test.dart, dart_ui/paint_test.dart, +5 |
 | ParagraphConstraints | Text layout constraints | ✅ | cupertino/magnifier_test.dart, dart_ui/paragraph_test.dart, dart_ui/picture_rasterization_exception_test.dart, +1 |
 | ParagraphStyle | Paragraph formatting | ✅ | cupertino/magnifier_test.dart, dart_ui/paragraph_test.dart, dart_ui/picture_rasterization_exception_test.dart, +2 |
 | Picture | Recorded drawing commands | ✅ | dart_ui/picture_rasterization_exception_test.dart, dart_ui/picture_test.dart, rendering/picture_layer_test.dart |
-| PictureRecorder | Recording canvas operations | ✅ | dart_ui/picture_rasterization_exception_test.dart, dart_ui/picture_test.dart, rendering/picture_layer_test.dart, +1 |
+| PictureRecorder | Recording canvas operations | ✅ | dart_ui/image_shader_test.dart, dart_ui/picture_rasterization_exception_test.dart, dart_ui/picture_test.dart, +2 |
 | RSTransform | Rotation/scale transform | ✅ | dart_ui/view_padding_rs_transform_test.dart |
-| Shader | Custom shaders | ✅ | dart_ui/clip_path_engine_layer_test.dart, rendering/gradient_rendering_test.dart, rendering/shader_mask_layer_test.dart, +1 |
+| Shader | Custom shaders | ✅ | dart_ui/clip_path_engine_layer_test.dart, dart_ui/image_shader_test.dart, rendering/gradient_rendering_test.dart, +2 |
 | StrutStyle | Line height control | ✅ | dart_ui/paragraph_test.dart, dart_ui/text_data_test.dart, dart_ui/text_test.dart |
 | Tangent | Path tangent info | ✅ | dart_ui/path_metric_iterator_test.dart, dart_ui/path_metrics_test.dart, dart_ui/ztmp_path_metrics_access_test.dart, +1 |
 | TextBox | Text measurement | ✅ | dart_ui/text_data_test.dart, dart_ui/text_test.dart, services/spellcheck_test.dart, +1 |
 | TextDecoration | Underline/strikethrough | ✅ | cupertino/cupertino_nav_segmented_test.dart, cupertino/cupertino_spell_check_suggestions_toolbar_test.dart, dart_ui/semantics_flag_test.dart, +94 |
 | TextHeightBehavior | Line height behavior | ✅ | dart_ui/text_data_test.dart, material/selectabletext_test.dart, widgets/default_text_height_behavior_test.dart, +4 |
 | TextPosition | Cursor position in text | ✅ | dart_ui/text_affinity_test.dart, dart_ui/text_data_test.dart, painting/text_painting_test.dart, +6 |
-| TextRange | Text selection range | ✅ | cupertino/cupertino_spell_check_suggestions_toolbar_test.dart, dart_ui/locale_string_attribute_test.dart, dart_ui/spell_out_string_attribute_test.dart, +26 |
+| TextRange | Text selection range | ✅ | cupertino/cupertino_spell_check_suggestions_toolbar_test.dart, dart_ui/glyph_info_test.dart, dart_ui/locale_string_attribute_test.dart, +27 |
 | Vertices | Custom vertex drawing | ✅ | dart_ui/vertex_mode_test.dart, dart_ui/vertices_test.dart, retest/dart_ui/vertex_mode_test.dart |
 | ViewPadding | Safe area insets | ✅ | dart_ui/view_padding_rs_transform_test.dart |
 
@@ -87,16 +87,16 @@ The bridged names the priority files classify as Important. Status: ✅ a script
 | --- | --- | --- | --- |
 | BindingBase | Binding base class | ✅ | services/services_binding_test.dart |
 | DiagnosticPropertiesBuilder | Building diagnostics | ✅ | foundation/class_test.dart, foundation/diagnosticable_test.dart, foundation/diagnosticable_tree_mixin_test.dart, +7 |
-| DiagnosticsNode | Debug diagnostics | ✅ | foundation/class_test.dart, foundation/diagnostic_level_test.dart, foundation/diagnosticable_tree_mixin_test.dart, +11 |
-| ErrorDescription | Error description | ✅ | foundation/error_test.dart, gestures/flutter_error_details_for_pointer_event_dispatcher_test.dart |
-| ErrorHint | Error hints | ⬜ | |
-| ErrorSummary | Error summary | ⬜ | |
-| FlutterError | Error handling | ✅ | widgets/inherited_theme_test.dart, widgets/inherited_widget_test.dart, widgets/leaf_render_object_widget_test.dart |
+| DiagnosticsNode | Debug diagnostics | ✅ | foundation/class_test.dart, foundation/diagnostic_level_test.dart, foundation/diagnosticable_tree_mixin_test.dart, +12 |
+| ErrorDescription | Error description | ✅ | foundation/error_hint_summary_test.dart, foundation/error_test.dart, gestures/flutter_error_details_for_pointer_event_dispatcher_test.dart |
+| ErrorHint | Error hints | ✅ | foundation/error_hint_summary_test.dart |
+| ErrorSummary | Error summary | ✅ | foundation/error_hint_summary_test.dart |
+| FlutterError | Error handling | ✅ | foundation/error_hint_summary_test.dart, widgets/inherited_theme_test.dart, widgets/inherited_widget_test.dart, +1 |
 | FlutterErrorDetails | Error details | ✅ | foundation/error_test.dart |
-| LicenseEntry | License information | ⬜ | |
-| LicenseEntryWithLineBreaks | License with formatting | ✅ | foundation/license_test.dart |
+| LicenseEntry | License information | ✅ | foundation/license_entry_registry_test.dart |
+| LicenseEntryWithLineBreaks | License with formatting | ✅ | foundation/license_entry_registry_test.dart, foundation/license_test.dart |
 | LicenseParagraph | License paragraph | ✅ | foundation/license_test.dart |
-| LicenseRegistry | License registry | ⬜ | |
+| LicenseRegistry | License registry | ✅ | foundation/license_entry_registry_test.dart |
 
 ## gestures (18)
 
@@ -239,7 +239,7 @@ The bridged names the priority files classify as Important. Status: ✅ a script
 | --- | --- | --- | --- |
 | BeveledRectangleBorder | Beveled corners | ✅ | material/button_style_button_test.dart, material/button_styles_misc_test.dart, material/buttonstyle_test.dart, +36 |
 | CircleBorder | Circular shape | ✅ | material/button_styles_misc_test.dart, material/buttons_test.dart, material/buttonstyle_test.dart, +36 |
-| ColorSwatch | Color palette | ⬜ | |
+| ColorSwatch | Color palette | ✅ | painting/color_swatch_test.dart |
 | ContinuousRectangleBorder | Smooth corners | ✅ | material/button_styles_misc_test.dart, material/dialog_advanced_test.dart, material/elevated_button_test.dart, +19 |
 | DecorationImage | Image in decoration | ✅ | dart_ui/opacity_engine_layer_test.dart, painting/decoration_image_painter_test.dart, painting/decoration_test.dart, +3 |
 | ExactAssetImage | Exact resolution assets | ✅ | painting/image_providers_test.dart, services/asset_test.dart |
@@ -256,7 +256,7 @@ The bridged names the priority files classify as Important. Status: ✅ a script
 | StrutStyle | Line height control | ✅ | dart_ui/text_leading_distribution_test.dart, painting/class_test.dart, painting/text_painting_test.dart, +2 |
 | SweepGradient | Angular gradients | ✅ | animation/animation_lazy_listener_mixin_test.dart, dart_ui/dart_ui_paint_canvas_test.dart, dart_ui/painting_style_test.dart, +30 |
 | TextAlignVertical | Vertical text alignment | ✅ | cupertino/textfield_test.dart, widgets/text_editing_adv_test.dart |
-| TextPainter | Low-level text rendering | ✅ | animation/animation_max_test.dart, animation/cubic_test.dart, cupertino/class_test.dart, +252 |
+| TextPainter | Low-level text rendering | ✅ | animation/animation_max_test.dart, animation/cubic_test.dart, cupertino/class_test.dart, +253 |
 | TextScaler | Text scaling | ✅ | material/material_text_selection_handle_controls_test.dart, material/navigation_destination_label_behavior_test.dart, widgets/icon_theme_data_test.dart, +3 |
 
 ## physics (4)
@@ -408,7 +408,7 @@ The bridged names the priority files classify as Important. Status: ✅ a script
 | ClipPath | Path clipping | ✅ | dart_ui/r_superellipse_test.dart, material/collapse_mode_test.dart, painting/clip_context_test.dart, +16 |
 | ClipRRect | Rounded clipping | ✅ | animation/animationstyle_test.dart, animation/color_tween_test.dart, animation/cubic_test.dart, +383 |
 | ClipRect | Rectangle clipping | ✅ | cupertino/class_test.dart, cupertino/cupertino_page_test.dart, dart_ui/backdrop_filter_engine_layer_test.dart, +36 |
-| ColoredBox | Colored box | ✅ | cupertino/cupertino_list_tile_chevron_test.dart, cupertino/obstructing_preferred_size_widget_test.dart, dart_ui/text_test.dart, +16 |
+| ColoredBox | Colored box | ✅ | cupertino/cupertino_list_tile_chevron_test.dart, cupertino/obstructing_preferred_size_widget_test.dart, dart_ui/image_shader_test.dart, +18 |
 | ConstrainedBox | Constraints | ✅ | animation/cubic_test.dart, foundation/diagnosticable_tree_mixin_test.dart, foundation/diagnosticable_tree_test.dart, +73 |
 | CustomMultiChildLayout | Multi layout | ✅ | proxies/multichildlayout_proxy_test.dart, rendering/render_custom_multi_child_layout_box_test.dart, rendering/renderobjects_layout_test.dart, +3 |
 | CustomPaint | Custom painting | ✅ | animation/animation_max_test.dart, animation/animationstyle_test.dart, animation/cubic_test.dart, +446 |

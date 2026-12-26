@@ -577,7 +577,7 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 | SelectionContainer | Selection container | ✅ | widgets/selection_container_test.dart, widgets/selection_registrar_scope_test.dart, widgets/static_selection_container_delegate_test.dart |
 | SelectionListener | Selection listener | ✅ | widgets/selection_details_test.dart, widgets/selection_listener_test.dart |
 | SelectionOverlay | Selection overlay | ⬜ | |
-| ShaderMask | Shader masking | ✅ | dart_ui/blend_mode_test.dart, dart_ui/clip_r_rect_engine_layer_test.dart, dart_ui/shader_mask_engine_layer_test.dart, +10 |
+| ShaderMask | Shader masking | ✅ | dart_ui/blend_mode_test.dart, dart_ui/clip_r_rect_engine_layer_test.dart, dart_ui/image_shader_test.dart, +11 |
 | SharedAppData | Shared app data | ⬜ | |
 | ShrinkWrappingViewport | Shrink viewport | ⬜ | |
 | SingleChildRenderObjectElement | Single element | ⬜ | |

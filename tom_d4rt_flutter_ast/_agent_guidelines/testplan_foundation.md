@@ -4,9 +4,9 @@
 
 Every name the bridges register for `foundation` (68), with its tier and the corpus scripts that use it. Status: ✅ a script a running corpus test sends uses the class in its code; 🟨 only scripts no running test sends (skipped or not wired) use it; ⬜ no script uses it. "Used" means named in code - not in a comment or a string, and not as a class the script declares itself.
 
-- **Exercised:** 56 of 68 (82.4%)
+- **Exercised:** 60 of 68 (88.2%)
 - **Used only by scripts no running test sends:** 0
-- **Not used by any script:** 12
+- **Not used by any script:** 8
 
 | # | Name | Kind | Tier | Status | Scripts |
 | --- | --- | --- | --- | --- | --- |
@@ -24,7 +24,7 @@ Every name the bridges register for `foundation` (68), with its tier and the cor
 | 12 | DiagnosticableTreeMixin | class | Hardly Relevant | ✅ | foundation/class_test.dart, foundation/diagnosticable_tree_mixin_test.dart, widgets/shortcut_map_property_test.dart |
 | 13 | DiagnosticableTreeNode | class | Hardly Relevant | ⬜ | |
 | 14 | DiagnosticsBlock | class | Hardly Relevant | ⬜ | |
-| 15 | DiagnosticsNode | class | Important | ✅ | foundation/class_test.dart, foundation/diagnostic_level_test.dart, foundation/diagnosticable_tree_mixin_test.dart, +11 |
+| 15 | DiagnosticsNode | class | Important | ✅ | foundation/class_test.dart, foundation/diagnostic_level_test.dart, foundation/diagnosticable_tree_mixin_test.dart, +12 |
 | 16 | DiagnosticsProperty | class | Hardly Relevant | ✅ | foundation/diagnostics_property_test.dart, foundation/foundation_misc_adv_test.dart, foundation/string_property_test.dart, +4 |
 | 17 | DiagnosticsSerializationDelegate | class | Hardly Relevant | ✅ | foundation/diagnostics_serialization_delegate_test.dart, foundation/flags_summary_test.dart, foundation/int_property_test.dart, +1 |
 | 18 | DiagnosticsStackTrace | class | Hardly Relevant | ⬜ | |
@@ -32,14 +32,14 @@ Every name the bridges register for `foundation` (68), with its tier and the cor
 | 20 | DocumentationIcon | class | Hardly Relevant | ✅ | foundation/documentation_icon_test.dart |
 | 21 | DoubleProperty | class | Hardly Relevant | ✅ | foundation/diagnosticable_test.dart, foundation/diagnostics_property_test.dart, foundation/documentation_icon_test.dart, +3 |
 | 22 | EnumProperty | class | Hardly Relevant | ✅ | foundation/diagnostics_property_test.dart, foundation/enum_property_test.dart, foundation/foundation_misc_adv_test.dart |
-| 23 | ErrorDescription | class | Important | ✅ | foundation/error_test.dart, gestures/flutter_error_details_for_pointer_event_dispatcher_test.dart |
-| 24 | ErrorHint | class | Important | ⬜ | |
+| 23 | ErrorDescription | class | Important | ✅ | foundation/error_hint_summary_test.dart, foundation/error_test.dart, gestures/flutter_error_details_for_pointer_event_dispatcher_test.dart |
+| 24 | ErrorHint | class | Important | ✅ | foundation/error_hint_summary_test.dart |
 | 25 | ErrorSpacer | class | Hardly Relevant | ✅ | foundation/error_spacer_test.dart |
-| 26 | ErrorSummary | class | Important | ⬜ | |
+| 26 | ErrorSummary | class | Important | ✅ | foundation/error_hint_summary_test.dart |
 | 27 | Factory | class | Hardly Relevant | ✅ | foundation/foundation_misc_adv_test.dart, rendering/render_app_kit_view_test.dart, retest/widgets/android_view_surface_test.dart, +1 |
 | 28 | FlagProperty | class | Hardly Relevant | ✅ | foundation/diagnosticable_test.dart, foundation/diagnosticable_tree_mixin_test.dart, foundation/diagnosticable_tree_node_test.dart, +6 |
 | 29 | FlagsSummary | class | Hardly Relevant | ✅ | foundation/flags_summary_test.dart |
-| 30 | FlutterError | class | Important | ✅ | widgets/inherited_theme_test.dart, widgets/inherited_widget_test.dart, widgets/leaf_render_object_widget_test.dart |
+| 30 | FlutterError | class | Important | ✅ | foundation/error_hint_summary_test.dart, widgets/inherited_theme_test.dart, widgets/inherited_widget_test.dart, +1 |
 | 31 | FlutterErrorDetails | class | Important | ✅ | foundation/error_test.dart |
 | 32 | FlutterMemoryAllocations | class | Hardly Relevant | ✅ | foundation/flutter_memory_allocations_test.dart |
 | 33 | FlutterTimeline | class | Secondary | ✅ | foundation/flutter_timeline_test.dart |
@@ -48,10 +48,10 @@ Every name the bridges register for `foundation` (68), with its tier and the cor
 | 36 | IntProperty | class | Hardly Relevant | ✅ | foundation/class_test.dart, foundation/diagnostic_level_test.dart, foundation/diagnosticable_test.dart, +6 |
 | 37 | IterableProperty | class | Hardly Relevant | ✅ | foundation/diagnostics_property_test.dart, foundation/iterable_property_test.dart |
 | 38 | Key | class | Essential | ✅ | foundation/key_test.dart, widgets/animated_cross_fade_test.dart, widgets/animated_widgets_adv_test.dart, +7 |
-| 39 | LicenseEntry | class | Important | ⬜ | |
-| 40 | LicenseEntryWithLineBreaks | class | Important | ✅ | foundation/license_test.dart |
+| 39 | LicenseEntry | class | Important | ✅ | foundation/license_entry_registry_test.dart |
+| 40 | LicenseEntryWithLineBreaks | class | Important | ✅ | foundation/license_entry_registry_test.dart, foundation/license_test.dart |
 | 41 | LicenseParagraph | class | Important | ✅ | foundation/license_test.dart |
-| 42 | LicenseRegistry | class | Important | ⬜ | |
+| 42 | LicenseRegistry | class | Important | ✅ | foundation/license_entry_registry_test.dart |
 | 43 | LocalKey | class | Essential | ✅ | foundation/local_key_test.dart |
 | 44 | MemoryAllocations | alias of FlutterMemoryAllocations | Hardly Relevant | ⬜ | |
 | 45 | MessageProperty | class | Hardly Relevant | ✅ | foundation/diagnostic_level_test.dart, foundation/message_property_test.dart |
