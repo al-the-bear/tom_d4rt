@@ -4,7 +4,7 @@
 
 The bridged names the priority files classify as Secondary. Status: ✅ a script a running corpus test sends uses the class in its code; 🟨 only scripts no running test sends (skipped or not wired) use it; ⬜ no script uses it. "Used" means named in code - not in a comment or a string, and not as a class the script declares itself.
 
-- **Exercised:** 447 of 559 (80.0%)
+- **Exercised:** 453 of 559 (81.0%)
 
 ## animation (4)
 
@@ -293,7 +293,7 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 | LeaderLayer | Leader layer | ✅ | rendering/layers_test.dart |
 | ListBodyParentData | List body data | ✅ | rendering/box_parent_data_kinds_test.dart |
 | ListWheelParentData | Wheel parent data | ✅ | rendering/sliver_text_wheel_parent_data_test.dart |
-| MouseTracker | Mouse tracking | ⬜ | |
+| MouseTracker | Mouse tracking | ✅ | rendering/sliver_hit_entry_binding_test.dart |
 | ParentData | Base parent data | ✅ | rendering/parent_data_test.dart |
 | PerformanceOverlayLayer | Performance overlay | ✅ | rendering/layer_kinds_test.dart |
 | PictureLayer | Picture layer | ✅ | rendering/picture_layer_test.dart |
@@ -332,7 +332,7 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 | RenderOffstage | Offstage | ✅ | rendering/render_physical_offstage_test.dart |
 | RenderPhysicalModel | Physical model | ✅ | rendering/render_physical_offstage_test.dart |
 | RenderPhysicalShape | Physical shape | ✅ | rendering/render_physical_offstage_test.dart |
-| RenderPointerListener | Pointer listener | ✅ | rendering/render_baseline_translation_test.dart, rendering/render_leader_follower_test.dart, rendering/render_pointer_proxies_test.dart, +2 |
+| RenderPointerListener | Pointer listener | ✅ | rendering/render_baseline_translation_test.dart, rendering/render_leader_follower_test.dart, rendering/render_pointer_proxies_test.dart, +3 |
 | RenderProxyBoxMixin | Proxy mixin | ✅ | rendering/render_pointer_proxies_test.dart |
 | RenderProxyBoxWithHitTestBehavior | Proxy with behavior | ✅ | rendering/render_pointer_proxies_test.dart |
 | RenderRepaintBoundary | Repaint boundary | ✅ | rendering/render_repaint_boundary_test.dart |
@@ -354,26 +354,26 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 | RenderSliverPersistentHeader | Persistent header | ✅ | rendering/render_sliver_persistent_headers_test.dart |
 | RenderSliverPinnedPersistentHeader | Pinned header | ✅ | rendering/render_sliver_persistent_headers_test.dart |
 | RenderSliverScrollingPersistentHeader | Scrolling header | ✅ | rendering/render_sliver_persistent_headers_test.dart |
-| RenderSliverToBoxAdapter | Box adapter | ✅ | rendering/render_sliver_multi_box_adaptor_test.dart, rendering/render_sliver_proxies_test.dart, rendering/viewports_keepalive_tree_test.dart |
+| RenderSliverToBoxAdapter | Box adapter | ✅ | rendering/render_sliver_multi_box_adaptor_test.dart, rendering/render_sliver_proxies_test.dart, rendering/sliver_hit_entry_binding_test.dart, +1 |
 | RenderSliverVariedExtentList | Varied extent list | ✅ | rendering/render_sliver_extent_lists_test.dart |
 | RenderSliverWithKeepAliveMixin | Keep alive sliver | ✅ | rendering/viewports_keepalive_tree_test.dart |
 | RenderTreeSliver | Tree sliver | ✅ | rendering/viewports_keepalive_tree_test.dart |
 | RenderViewportBase | Viewport base | ✅ | rendering/viewports_keepalive_tree_test.dart |
-| RendererBinding | Renderer binding | ⬜ | |
+| RendererBinding | Renderer binding | ✅ | rendering/sliver_hit_entry_binding_test.dart |
 | RenderingFlutterBinding | Flutter binding | ⬜ | |
-| Selectable | Selectable interface | ⬜ | |
-| SelectedContent | Selected content | ⬜ | |
+| Selectable | Selectable interface | ✅ | rendering/selection_registrar_content_test.dart |
+| SelectedContent | Selected content | ✅ | rendering/selection_registrar_content_test.dart |
 | SelectionGeometry | Selection geometry | ✅ | widgets/selection_types_test.dart, widgets/static_selection_container_delegate_test.dart |
 | SelectionPoint | Selection point | ✅ | widgets/selection_types_test.dart, widgets/static_selection_container_delegate_test.dart |
-| SelectionRegistrar | Selection registrar | ⬜ | |
+| SelectionRegistrar | Selection registrar | ✅ | rendering/selection_registrar_content_test.dart |
 | SemanticsAnnotationsMixin | Semantics mixin | ✅ | rendering/render_semantics_proxies_test.dart |
 | ShaderMaskLayer | Shader mask layer | ✅ | rendering/layers_test.dart |
 | ShapeBorderClipper | Shape clipper | ✅ | proxies/customclipper_proxy_test.dart, rendering/render_physical_offstage_test.dart, services/flutter_version_test.dart, +3 |
 | SliverGridGeometry | Grid geometry | ✅ | rendering/sliver_grid_geometry_test.dart |
 | SliverGridLayout | Grid layout | ✅ | rendering/sliver_grid_layout_test.dart |
 | SliverGridRegularTileLayout | Regular tile layout | ✅ | rendering/sliver_grid_layout_test.dart |
-| SliverHitTestEntry | Sliver hit entry | ⬜ | |
-| SliverHitTestResult | Sliver hit test | ✅ | rendering/render_sliver_proxies_test.dart |
+| SliverHitTestEntry | Sliver hit entry | ✅ | rendering/sliver_hit_entry_binding_test.dart |
+| SliverHitTestResult | Sliver hit test | ✅ | rendering/render_sliver_proxies_test.dart, rendering/sliver_hit_entry_binding_test.dart |
 | SliverLayoutDimensions | Layout dimensions | ✅ | rendering/render_sliver_extent_lists_test.dart, widgets/tree_sliver_state_mixin_test.dart |
 | SliverLogicalParentData | Logical sliver data | ✅ | rendering/sliver_logical_parent_data_test.dart |
 | SliverMultiBoxAdaptorParentData | Multi box data | ✅ | rendering/sliver_text_wheel_parent_data_test.dart |
@@ -573,8 +573,8 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 | ScrollPosition | Scroll position | ✅ | widgets/scroll_controllers_types_test.dart, widgets/scroll_position_with_single_context_test.dart, widgets/scrollbar_painter_test.dart, +1 |
 | Scrollable | Scrollable widget | ✅ | rendering/render_abstract_viewport_test.dart, rendering/render_sliver_box_child_manager_test.dart, widgets/list_wheel_viewport_test.dart, +3 |
 | ScrollableState | Scrollable state | ✅ | widgets/two_dimensional_scrollable_state_test.dart |
-| SelectableRegion | Selectable region | ✅ | widgets/selectable_region_state_test.dart, widgets/static_selection_container_delegate_test.dart |
-| SelectionContainer | Selection container | ✅ | widgets/selection_container_test.dart, widgets/selection_registrar_scope_test.dart, widgets/static_selection_container_delegate_test.dart |
+| SelectableRegion | Selectable region | ✅ | rendering/selection_registrar_content_test.dart, widgets/selectable_region_state_test.dart, widgets/static_selection_container_delegate_test.dart |
+| SelectionContainer | Selection container | ✅ | rendering/selection_registrar_content_test.dart, widgets/selection_container_test.dart, widgets/selection_registrar_scope_test.dart, +1 |
 | SelectionListener | Selection listener | ✅ | widgets/selection_details_test.dart, widgets/selection_listener_test.dart |
 | SelectionOverlay | Selection overlay | ⬜ | |
 | ShaderMask | Shader masking | ✅ | dart_ui/blend_mode_test.dart, dart_ui/clip_r_rect_engine_layer_test.dart, dart_ui/image_shader_test.dart, +11 |

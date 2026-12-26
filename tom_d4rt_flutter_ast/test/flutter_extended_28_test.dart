@@ -456,4 +456,41 @@ void main() {
       );
     });
   });
+
+  group('Rendering: hit testing, selection, binding (addtest_extended11)', () {
+    // SliverHitTestEntry, RendererBinding, MouseTracker
+    test('rendering/sliver_hit_entry_binding_test.dart', () async {
+      final result = await SendTestRunner.send(
+        'rendering/sliver_hit_entry_binding_test.dart',
+      );
+      SendTestRunner.expectSuccess(result);
+      expect(
+        result.output,
+        containsAll(<String>[
+          'entry target is the sliver: true',
+          'entry positions: 20.0, 30.0',
+          'box entries before it: 1',
+          'has render views: true',
+          'root pipeline owner: true',
+        ]),
+      );
+    });
+    // SelectedContent, Selectable, SelectionRegistrar (the registrar checked
+    // by throwing in a Builder below a SelectableRegion)
+    test('rendering/selection_registrar_content_test.dart', () async {
+      final result = await SendTestRunner.send(
+        'rendering/selection_registrar_content_test.dart',
+      );
+      SendTestRunner.expectSuccess(result);
+      expect(
+        result.output,
+        containsAll(<String>[
+          'plainText: hello world',
+          'selectables before registration: 0',
+          'value without selectables: false',
+          'checked in the Builder below the SelectableRegion',
+        ]),
+      );
+    });
+  });
 }

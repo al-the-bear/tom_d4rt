@@ -689,7 +689,7 @@ The bridged names the priority files classify as Hardly Relevant, and every brid
 | AssetBundleImageKey | Asset cache key | ⬜ | |
 | AssetBundleImageProvider | Asset image base | ⬜ | |
 | Axis | (not classified) | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animationstyle_test.dart, cupertino/cupertino_expansion_tile_test.dart, +307 |
-| AxisDirection | (not classified) | ✅ | material/material_scroll_behavior_test.dart, material/rawscrollbar_test.dart, painting/axis_direction_test.dart, +28 |
+| AxisDirection | (not classified) | ✅ | material/material_scroll_behavior_test.dart, material/rawscrollbar_test.dart, painting/axis_direction_test.dart, +29 |
 | BorderStyle | (not classified) | ✅ | dart_ui/offset_engine_layer_test.dart, dart_ui/opacity_engine_layer_test.dart, foundation/class_test.dart, +91 |
 | BoxFit | (not classified) | ✅ | dart_ui/image_descriptor_test.dart, painting/advanced_decorations_test.dart, painting/box_fit_test.dart, +19 |
 | BoxShape | (not classified) | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animation_eager_listener_mixin_test.dart, animation/animation_lazy_listener_mixin_test.dart, +1383 |
@@ -749,8 +749,8 @@ The bridged names the priority files classify as Hardly Relevant, and every brid
 | FractionColumnWidth | Fraction column | ✅ | rendering/fraction_column_width_test.dart, widgets/table_test.dart, widgets/table_wrap_flow_test.dart |
 | FractionalOffsetTween | Offset tween | ✅ | rendering/fractional_offset_tween_test.dart |
 | GranularlyExtendSelectionEvent | Granular extend | ✅ | rendering/granularly_extend_selection_event_test.dart, widgets/selection_types_test.dart |
-| GrowthDirection | (not classified) | ✅ | rendering/growth_direction_test.dart, rendering/render_sliver_proxies_test.dart, rendering/render_slivers_test.dart, +3 |
-| HitTestBehavior | (not classified) | ✅ | cupertino/cupertino_linear_activity_indicator_test.dart, gestures/gesture_callbacks_adv_test.dart, gestures/immediate_multi_drag_gesture_recognizer_test.dart, +42 |
+| GrowthDirection | (not classified) | ✅ | rendering/growth_direction_test.dart, rendering/render_sliver_proxies_test.dart, rendering/render_slivers_test.dart, +4 |
+| HitTestBehavior | (not classified) | ✅ | cupertino/cupertino_linear_activity_indicator_test.dart, gestures/gesture_callbacks_adv_test.dart, gestures/immediate_multi_drag_gesture_recognizer_test.dart, +43 |
 | ImageFilterConfig | Filter config | ⬜ | |
 | ImageFilterContext | Filter context | ⬜ | |
 | ListWheelChildManager | Wheel manager | ⬜ | |
@@ -797,7 +797,7 @@ The bridged names the priority files classify as Hardly Relevant, and every brid
 | RenderingServiceExtensions | (not classified) | ✅ | rendering/rendering_service_extensions_test.dart |
 | RevealedOffset | Revealed offset | ⬜ | |
 | ScrollCacheExtent | (not classified) | ✅ | rendering/scroll_cache_extent_test.dart |
-| ScrollDirection | (not classified) | ✅ | rendering/growth_direction_test.dart, rendering/render_sliver_proxies_test.dart, rendering/render_slivers_test.dart, +4 |
+| ScrollDirection | (not classified) | ✅ | rendering/growth_direction_test.dart, rendering/render_sliver_proxies_test.dart, rendering/render_slivers_test.dart, +5 |
 | SelectAllSelectionEvent | Select all | ✅ | widgets/selection_types_test.dart |
 | SelectParagraphSelectionEvent | Select paragraph | ✅ | rendering/select_paragraph_selection_event_test.dart, widgets/selection_types_test.dart |
 | SelectWordSelectionEvent | Select word | ✅ | rendering/select_word_selection_event_test.dart, widgets/selection_types_test.dart |
@@ -1314,7 +1314,7 @@ The bridged names the priority files classify as Hardly Relevant, and every brid
 | SnapshotPainter | (not classified) | ⬜ | |
 | SnapshotWidget | (not classified) | ✅ | widgets/snapshot_mode_test.dart |
 | StandardComponentType | (not classified) | ✅ | widgets/standard_component_type_test.dart |
-| StaticSelectionContainerDelegate | (not classified) | ✅ | widgets/static_selection_container_delegate_test.dart |
+| StaticSelectionContainerDelegate | (not classified) | ✅ | rendering/selection_registrar_content_test.dart, widgets/static_selection_container_delegate_test.dart |
 | StatusTransitionWidget | (not classified) | ⬜ | |
 | StreamBuilderBase | (not classified) | ⬜ | |
 | StretchEffect | (not classified) | ⬜ | |

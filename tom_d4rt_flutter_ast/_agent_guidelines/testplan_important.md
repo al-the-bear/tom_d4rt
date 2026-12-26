@@ -313,7 +313,7 @@ The bridged names the priority files classify as Important. Status: ✅ a script
 | RenderViewport | Scroll viewport | ✅ | rendering/render_slivers_test.dart, rendering/viewports_keepalive_tree_test.dart |
 | RenderWrap | Wrap layout | ✅ | rendering/box_parent_data_kinds_test.dart, rendering/render_list_body_wrap_test.dart |
 | SingleChildLayoutDelegate | Single layout | ✅ | proxies/singlechildlayout_proxy_test.dart, rendering/render_custom_layout_boxes_test.dart, rendering/render_custom_single_child_layout_box_test.dart, +1 |
-| SliverConstraints | Sliver constraints | ✅ | rendering/render_sliver_proxies_test.dart, rendering/render_slivers_test.dart, rendering/sliver_grid_layout_test.dart, +2 |
+| SliverConstraints | Sliver constraints | ✅ | rendering/render_sliver_proxies_test.dart, rendering/render_slivers_test.dart, rendering/sliver_grid_layout_test.dart, +3 |
 | SliverGeometry | Sliver geometry | ✅ | rendering/renderobjects_sliver_test.dart |
 | SliverGridDelegate | Grid delegate | ✅ | rendering/render_slivers_test.dart |
 | SliverGridDelegateWithFixedCrossAxisCount | Fixed count grid | ✅ | material/no_splash_test.dart, material/refresh_indicator_state_test.dart, material/refreshindicator_test.dart, +86 |
@@ -369,7 +369,7 @@ The bridged names the priority files classify as Important. Status: ✅ a script
 | StandardMethodCodec | Standard codec | ✅ | retest/services/method_codec_test.dart, services/channels_test.dart, services/codecs_test.dart, +2 |
 | StringCodec | String codec | ✅ | services/channels_test.dart, services/codecs_test.dart, services/message_codec_test.dart, +1 |
 | SystemMouseCursor | System cursors | ✅ | services/system_mouse_cursor_test.dart |
-| SystemMouseCursors | Cursor constants | ✅ | gestures/gesture_callbacks_adv_test.dart, gestures/pointer_hover_event_test.dart, material/bottomnavigationbar_test.dart, +21 |
+| SystemMouseCursors | Cursor constants | ✅ | gestures/gesture_callbacks_adv_test.dart, gestures/pointer_hover_event_test.dart, material/bottomnavigationbar_test.dart, +22 |
 | SystemUiOverlayStyle | Status bar styling | ✅ | cupertino/form_test.dart, material/appbar_themes_test.dart, painting/image_cache_test.dart, +8 |
 | TextBoundary | Text boundaries | ✅ | services/text_boundary_test.dart |
 | TextEditingDelta | Editing changes | ✅ | services/text_editing_delta_test.dart |
@@ -402,7 +402,7 @@ The bridged names the priority files classify as Important. Status: ✅ a script
 | Banner | Debug banner | ✅ | widgets/banner_location_test.dart, widgets/banner_test.dart, widgets/checked_mode_banner_test.dart |
 | Baseline | Baseline alignment | ✅ | rendering/render_baseline_test.dart, rendering/render_ignore_baseline_test.dart, rendering/renderobjects_sizing_test.dart |
 | BlockSemantics | Block semantics | ✅ | rendering/render_semantics_annotations_test.dart, semantics/child_semantics_configurations_result_test.dart, semantics/semantics_label_builder_test.dart |
-| Builder | Widget building | ✅ | animation/animatable_test.dart, animation/animation_misc_adv_test.dart, cupertino/cupertino_focus_halo_test.dart, +117 |
+| Builder | Widget building | ✅ | animation/animatable_test.dart, animation/animation_misc_adv_test.dart, cupertino/cupertino_focus_halo_test.dart, +118 |
 | CallbackAction | Callback action | ✅ | material/materialapp_test.dart, material/menu_accelerator_callback_binding_test.dart, retest/widgets/default_text_editing_shortcuts_test.dart, +17 |
 | ClipOval | Oval clipping | ✅ | cupertino/cupertino_text_magnifier_test.dart, dart_ui/clip_test.dart, painting/clip_context_test.dart, +11 |
 | ClipPath | Path clipping | ✅ | dart_ui/r_superellipse_test.dart, material/collapse_mode_test.dart, painting/clip_context_test.dart, +16 |
@@ -461,7 +461,7 @@ The bridged names the priority files classify as Important. Status: ✅ a script
 | MediaQueryData | Device info data | ✅ | cupertino/class_test.dart, material/material_text_selection_handle_controls_test.dart, material/materialapp_test.dart, +11 |
 | MergeSemantics | Merge semantics | ✅ | dart_ui/semantics_update_test.dart, rendering/pipeline_manifold_test.dart, rendering/render_merge_semantics_test.dart, +12 |
 | ModalRoute | Modal routing | ✅ | widgets/navigatorstate_test.dart, widgets/popup_local_history_route_test.dart |
-| MouseRegion | Mouse events | ✅ | gestures/gesture_callbacks_adv_test.dart, gestures/pointer_hover_event_test.dart, rendering/mouse_tracker_test.dart, +14 |
+| MouseRegion | Mouse events | ✅ | gestures/gesture_callbacks_adv_test.dart, gestures/pointer_hover_event_test.dart, rendering/mouse_tracker_test.dart, +15 |
 | NavigatorObserver | Navigation observer | ✅ | material/materialapp_test.dart, widgets/navigator_test.dart, widgets/navigatorstate_test.dart |
 | NavigatorState | Navigator state | ✅ | foundation/key_test.dart, material/materialapp_test.dart, widgets/back_button_listener_test.dart, +2 |
 | NestedScrollView | Nested scrolling | ✅ | painting/axis_direction_test.dart, rendering/render_abstract_viewport_test.dart, retest/widgets/nested_scroll_view_state_test.dart, +9 |
