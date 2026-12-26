@@ -43,7 +43,7 @@ Every name the bridges register for `painting` (100), with its tier and the corp
 | 31 | Decoration | class | Secondary | ✅ | material/tooltip_feedback_test.dart, material/underline_tab_indicator_test.dart, painting/decoration_test.dart, +4 |
 | 32 | DecorationImage | class | Important | ✅ | dart_ui/opacity_engine_layer_test.dart, painting/decoration_image_painter_test.dart, painting/decoration_test.dart, +3 |
 | 33 | DecorationImagePainter | class | Secondary | ⬜ | |
-| 34 | EdgeInsets | class | Essential | ✅ | animation/animatable_test.dart, animation/animation_behavior_test.dart, animation/animation_eager_listener_mixin_test.dart, +1412 |
+| 34 | EdgeInsets | class | Essential | ✅ | animation/animatable_test.dart, animation/animation_behavior_test.dart, animation/animation_eager_listener_mixin_test.dart, +1413 |
 | 35 | EdgeInsetsDirectional | class | Essential | ✅ | painting/border_directional_test.dart, painting/edge_insets_test.dart, painting/edgeinsets_test.dart, +3 |
 | 36 | EdgeInsetsGeometry | class | Essential | ✅ | foundation/diagnosticable_tree_mixin_test.dart, foundation/diagnosticable_tree_test.dart, foundation/synchronousfuture_test.dart, +39 |
 | 37 | ExactAssetImage | class | Important | ✅ | painting/image_providers_test.dart, services/asset_test.dart |

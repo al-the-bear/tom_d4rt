@@ -513,4 +513,90 @@ void main() {
       );
     });
   });
+
+  group('Widgets: routes and transitions (addtest_base11)', () {
+    // PopupRoute, LocalHistoryRoute
+    test('widgets/popup_local_history_route_test.dart', () async {
+      final result = await SendTestRunner.send(
+        'widgets/popup_local_history_route_test.dart',
+      );
+      SendTestRunner.expectSuccess(result);
+      expect(
+        result.output,
+        containsAll(<String>[
+          'opaque: false',
+          'barrierLabel: Dismiss',
+          'transitionDuration: 150 ms',
+          'is LocalHistoryRoute: true',
+          'willHandlePopInternally: false',
+        ]),
+      );
+    });
+    // PageTransitionsBuilder
+    test('widgets/page_transitions_builder_test.dart', () async {
+      final result = await SendTestRunner.send(
+        'widgets/page_transitions_builder_test.dart',
+      );
+      SendTestRunner.expectSuccess(result);
+      expect(
+        result.output,
+        containsAll(<String>[
+          'fadeUpwards: 300 ms / 300 ms',
+          'openUpwards: 300 ms / 300 ms',
+          'all PageTransitionsBuilder: true',
+          'transition is Widget: true',
+        ]),
+      );
+    });
+    // RouteInformationProvider
+    test('widgets/route_information_provider_test.dart', () async {
+      final result = await SendTestRunner.send(
+        'widgets/route_information_provider_test.dart',
+      );
+      SendTestRunner.expectSuccess(result);
+      expect(
+        result.output,
+        containsAll(<String>[
+          'is RouteInformationProvider: true',
+          'initial path: /inbox',
+          'initial query id: 3',
+          'reported path: /inbox/settings',
+        ]),
+      );
+    });
+    // FlippedTweenSequence
+    test('animation/flipped_tween_sequence_test.dart', () async {
+      final result = await SendTestRunner.send(
+        'animation/flipped_tween_sequence_test.dart',
+      );
+      SendTestRunner.expectSuccess(result);
+      expect(
+        result.output,
+        containsAll(<String>[
+          't=0.125 plain=0.5 flipped=0.0',
+          't=0.5 plain=1.0 flipped=0.0',
+          't=1.0 plain=1.0 flipped=1.0',
+          'is TweenSequence: true',
+          'animated at 0.9: 0.6000000000000001',
+        ]),
+      );
+    });
+    // ViewPadding, RSTransform
+    test('dart_ui/view_padding_rs_transform_test.dart', () async {
+      final result = await SendTestRunner.send(
+        'dart_ui/view_padding_rs_transform_test.dart',
+      );
+      SendTestRunner.expectSuccess(result);
+      expect(
+        result.output,
+        containsAll(<String>[
+          'zero: 0.0 0.0 0.0 0.0',
+          'view padding is ViewPadding: true',
+          'plain: 1.0 0.0 10.0 20.0',
+          'rotated ssin: 2.000',
+          'rotated tx/ty: 110.0 40.0',
+        ]),
+      );
+    });
+  });
 }

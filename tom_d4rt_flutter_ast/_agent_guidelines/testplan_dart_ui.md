@@ -4,9 +4,9 @@
 
 Every name the bridges register for `dart_ui` (158), with its tier and the corpus scripts that use it. Status: ✅ a script a running corpus test sends uses the class in its code; 🟨 only scripts no running test sends (skipped or not wired) use it; ⬜ no script uses it. "Used" means named in code - not in a comment or a string, and not as a class the script declares itself.
 
-- **Exercised:** 136 of 158 (86.1%)
+- **Exercised:** 138 of 158 (87.3%)
 - **Used only by scripts no running test sends:** 0
-- **Not used by any script:** 22
+- **Not used by any script:** 20
 
 | # | Name | Kind | Tier | Status | Scripts |
 | --- | --- | --- | --- | --- | --- |
@@ -31,7 +31,7 @@ Every name the bridges register for `dart_ui` (158), with its tier and the corpu
 | 19 | ClipRSuperellipseEngineLayer | class | Hardly Relevant | ✅ | dart_ui/clip_r_superellipse_engine_layer_test.dart |
 | 20 | ClipRectEngineLayer | class | Hardly Relevant | ✅ | dart_ui/clip_rect_engine_layer_test.dart |
 | 21 | Codec | class | Secondary | ✅ | dart_ui/codec_test.dart, dart_ui/image_descriptor_test.dart |
-| 22 | Color | class | Essential | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_behavior_test.dart, +2019 |
+| 22 | Color | class | Essential | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_behavior_test.dart, +2020 |
 | 23 | ColorFilter | class | Important | ✅ | dart_ui/blend_mode_test.dart, dart_ui/color_filter_engine_layer_test.dart, dart_ui/engine_layer_test.dart, +15 |
 | 24 | ColorFilterEngineLayer | class | Hardly Relevant | ✅ | dart_ui/color_filter_engine_layer_test.dart |
 | 25 | ColorSpace | enum | Hardly Relevant | ✅ | dart_ui/color_space_test.dart, retest/dart_ui/color_space_test.dart |
@@ -107,7 +107,7 @@ Every name the bridges register for `dart_ui` (158), with its tier and the corpu
 | 95 | PointerDeviceKind | enum | Hardly Relevant | ✅ | dart_ui/dart_ui_misc_adv_test.dart, dart_ui/pointer_data_packet_test.dart, dart_ui/pointer_data_test.dart, +40 |
 | 96 | PointerSignalKind | enum | Hardly Relevant | ✅ | dart_ui/pointer_signal_kind_test.dart |
 | 97 | RRect | class | Essential | ✅ | animation/cubic_test.dart, cupertino/class_test.dart, cupertino/cupertino_linear_activity_indicator_test.dart, +252 |
-| 98 | RSTransform | class | Important | ⬜ | |
+| 98 | RSTransform | class | Important | ✅ | dart_ui/view_padding_rs_transform_test.dart |
 | 99 | RSuperellipse | class | Secondary | ✅ | dart_ui/clip_r_superellipse_engine_layer_test.dart, dart_ui/r_superellipse_test.dart |
 | 100 | Radius | class | Essential | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_min_test.dart, +980 |
 | 101 | Rect | class | Essential | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animation_local_listeners_mixin_test.dart, animation/animationstyle_test.dart, +341 |
@@ -167,4 +167,4 @@ Every name the bridges register for `dart_ui` (158), with its tier and the corpu
 | 155 | ViewFocusDirection | enum | Hardly Relevant | ✅ | dart_ui/view_focus_direction_test.dart, dart_ui/view_focus_event_test.dart |
 | 156 | ViewFocusEvent | class | Secondary | ✅ | dart_ui/view_focus_event_test.dart |
 | 157 | ViewFocusState | enum | Hardly Relevant | ✅ | dart_ui/view_focus_event_test.dart, dart_ui/view_focus_state_test.dart |
-| 158 | ViewPadding | class | Important | ⬜ | |
+| 158 | ViewPadding | class | Important | ✅ | dart_ui/view_padding_rs_transform_test.dart |

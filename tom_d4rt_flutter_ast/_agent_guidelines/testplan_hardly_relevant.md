@@ -4,7 +4,7 @@
 
 The bridged names the priority files classify as Hardly Relevant, and every bridged name they do not classify. Status: ✅ a script a running corpus test sends uses the class in its code; 🟨 only scripts no running test sends (skipped or not wired) use it; ⬜ no script uses it. "Used" means named in code - not in a comment or a string, and not as a class the script declares itself.
 
-- **Exercised:** 702 of 1290 (54.4%)
+- **Exercised:** 703 of 1290 (54.5%)
 
 ## animation (30)
 
@@ -19,7 +19,7 @@ The bridged names the priority files classify as Hardly Relevant, and every brid
 | CatmullRomCurve | (not classified) | ✅ | animation/catmull_rom_curve_test.dart, animation/curve_test.dart |
 | CatmullRomSpline | (not classified) | ✅ | animation/catmull_rom_spline_test.dart, animation/curve2_d_sample_test.dart, animation/curve2_d_test.dart |
 | ColorTween | (not classified) | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/color_tween_test.dart, +10 |
-| ConstantTween | (not classified) | ✅ | animation/animatable_test.dart, animation/constant_tween_test.dart, animation/tween_test.dart, +2 |
+| ConstantTween | (not classified) | ✅ | animation/animatable_test.dart, animation/constant_tween_test.dart, animation/flipped_tween_sequence_test.dart, +3 |
 | Cubic | (not classified) | ✅ | animation/animation_misc_adv_test.dart, animation/animationstyle_test.dart, animation/cubic_test.dart, +4 |
 | Curve2D | (not classified) | ⬜ | |
 | Curve2DSample | (not classified) | ⬜ | |
@@ -1166,12 +1166,12 @@ The bridged names the priority files classify as Hardly Relevant, and every brid
 | OverscrollNotification | (not classified) | ✅ | widgets/scroll_activity_delegate_test.dart, widgets/scroll_context_test.dart, widgets/scroll_drag_controller_test.dart, +2 |
 | Page | (not classified) | ✅ | material/materialapp_test.dart, widgets/navigator_test.dart |
 | PageMetrics | (not classified) | ✅ | widgets/page_metrics_test.dart, widgets/scroll_metrics_test.dart |
-| PageRouteBuilder | (not classified) | ✅ | material/pageroute_test.dart, widgets/route_observer_test.dart, widgets/route_transition_record_test.dart |
+| PageRouteBuilder | (not classified) | ✅ | material/pageroute_test.dart, widgets/page_transitions_builder_test.dart, widgets/route_observer_test.dart, +1 |
 | PanAxis | (not classified) | ✅ | widgets/interactive_viewer_test.dart, widgets/pan_axis_test.dart |
 | PasteTextIntent | (not classified) | ⬜ | |
 | PlatformMenuDelegate | (not classified) | ⬜ | |
 | PlatformProvidedMenuItemType | (not classified) | ✅ | services/restoration_platform_test.dart |
-| PlatformRouteInformationProvider | (not classified) | ⬜ | |
+| PlatformRouteInformationProvider | (not classified) | ✅ | widgets/route_information_provider_test.dart |
 | PlatformViewCreationParams | (not classified) | ⬜ | |
 | PopEntry | (not classified) | ⬜ | |
 | PopNavigatorRouterDelegateMixin | (not classified) | ✅ | material/materialapp_test.dart |
@@ -1185,7 +1185,7 @@ The bridged names the priority files classify as Hardly Relevant, and every brid
 | RadioClient | (not classified) | ⬜ | |
 | RadioGroupRegistry | (not classified) | ⬜ | |
 | RawAutocomplete | (not classified) | ✅ | material/autocomplete_chips_test.dart, widgets/autocomplete_highlighted_option_test.dart, widgets/raw_autocomplete_test.dart |
-| RawDialogRoute | (not classified) | ✅ | retest/widgets/raw_dialog_route_test.dart, widgets/raw_dialog_route_test.dart |
+| RawDialogRoute | (not classified) | ✅ | retest/widgets/raw_dialog_route_test.dart, widgets/popup_local_history_route_test.dart, widgets/raw_dialog_route_test.dart |
 | RawGestureDetector | (not classified) | ✅ | gestures/gesture_callbacks_adv_test.dart, gestures/immediate_multi_drag_gesture_recognizer_test.dart, gestures/one_sequence_gesture_recognizer_test.dart, +5 |
 | RawGestureDetectorState | (not classified) | ⬜ | |
 | RawImage | (not classified) | ✅ | dart_ui/image_descriptor_test.dart, widgets/raw_image_test.dart |
@@ -1235,8 +1235,8 @@ The bridged names the priority files classify as Hardly Relevant, and every brid
 | RootElementMixin | (not classified) | ⬜ | |
 | RouteAware | (not classified) | ✅ | widgets/route_observer_test.dart |
 | RouteBarrierDetails | (not classified) | ⬜ | |
-| RouteInformation | (not classified) | ✅ | material/materialapp_test.dart, widgets/router_test.dart, widgets/widgets_binding_observer_test.dart |
-| RouteInformationReportingType | (not classified) | ✅ | widgets/route_information_reporting_type_test.dart |
+| RouteInformation | (not classified) | ✅ | material/materialapp_test.dart, widgets/route_information_provider_test.dart, widgets/router_test.dart, +1 |
+| RouteInformationReportingType | (not classified) | ✅ | widgets/route_information_provider_test.dart, widgets/route_information_reporting_type_test.dart |
 | RouteObserver | (not classified) | ✅ | widgets/route_observer_test.dart |
 | RoutePopDisposition | (not classified) | ✅ | widgets/route_pop_disposition_test.dart, widgets/route_test.dart |
 | RouteTransitionRecord | (not classified) | ✅ | widgets/route_transition_record_test.dart, widgets/transition_delegate_test.dart |

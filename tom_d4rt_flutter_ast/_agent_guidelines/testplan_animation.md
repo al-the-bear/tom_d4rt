@@ -4,13 +4,13 @@
 
 Every name the bridges register for `animation` (49), with its tier and the corpus scripts that use it. Status: ✅ a script a running corpus test sends uses the class in its code; 🟨 only scripts no running test sends (skipped or not wired) use it; ⬜ no script uses it. "Used" means named in code - not in a comment or a string, and not as a class the script declares itself.
 
-- **Exercised:** 40 of 49 (81.6%)
+- **Exercised:** 41 of 49 (83.7%)
 - **Used only by scripts no running test sends:** 0
-- **Not used by any script:** 9
+- **Not used by any script:** 8
 
 | # | Name | Kind | Tier | Status | Scripts |
 | --- | --- | --- | --- | --- | --- |
-| 1 | AlwaysStoppedAnimation | class | Important | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_eager_listener_mixin_test.dart, +158 |
+| 1 | AlwaysStoppedAnimation | class | Important | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_eager_listener_mixin_test.dart, +160 |
 | 2 | Animatable | class | Important | ✅ | animation/animatable_test.dart, animation/tween_test.dart |
 | 3 | Animation | class | Essential | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_lazy_listener_mixin_test.dart, +81 |
 | 4 | AnimationBehavior | enum | Hardly Relevant | ✅ | animation/animation_behavior_test.dart |
@@ -29,7 +29,7 @@ Every name the bridges register for `animation` (49), with its tier and the corp
 | 17 | CatmullRomSpline | class | Hardly Relevant | ✅ | animation/catmull_rom_spline_test.dart, animation/curve2_d_sample_test.dart, animation/curve2_d_test.dart |
 | 18 | ColorTween | class | Hardly Relevant | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/color_tween_test.dart, +10 |
 | 19 | CompoundAnimation | class | Important | ✅ | animation/compound_animation_test.dart |
-| 20 | ConstantTween | class | Hardly Relevant | ✅ | animation/animatable_test.dart, animation/constant_tween_test.dart, animation/tween_test.dart, +2 |
+| 20 | ConstantTween | class | Hardly Relevant | ✅ | animation/animatable_test.dart, animation/constant_tween_test.dart, animation/flipped_tween_sequence_test.dart, +3 |
 | 21 | Cubic | class | Hardly Relevant | ✅ | animation/animation_misc_adv_test.dart, animation/animationstyle_test.dart, animation/cubic_test.dart, +4 |
 | 22 | Curve | class | Essential | ✅ | animation/animatable_test.dart, animation/animation_misc_adv_test.dart, animation/animationstyle_test.dart, +45 |
 | 23 | Curve2D | class | Hardly Relevant | ⬜ | |
@@ -41,7 +41,7 @@ Every name the bridges register for `animation` (49), with its tier and the corp
 | 29 | ElasticInOutCurve | class | Hardly Relevant | ✅ | animation/elastic_in_curve_test.dart, animation/elastic_in_out_curve_test.dart, animation/elastic_out_curve_test.dart |
 | 30 | ElasticOutCurve | class | Hardly Relevant | ✅ | animation/elastic_in_curve_test.dart, animation/elastic_in_out_curve_test.dart, animation/elastic_out_curve_test.dart |
 | 31 | FlippedCurve | class | Hardly Relevant | ✅ | animation/animation_misc_adv_test.dart, animation/animationstyle_test.dart, animation/cubic_test.dart, +3 |
-| 32 | FlippedTweenSequence | class | Important | ⬜ | |
+| 32 | FlippedTweenSequence | class | Important | ✅ | animation/flipped_tween_sequence_test.dart |
 | 33 | IntTween | class | Hardly Relevant | ✅ | animation/animatable_test.dart, animation/int_tween_test.dart, animation/reverse_tween_test.dart, +4 |
 | 34 | Interval | class | Hardly Relevant | ✅ | animation/animatable_test.dart, animation/animation_misc_adv_test.dart, animation/animationstyle_test.dart, +7 |
 | 35 | ParametricCurve | class | Hardly Relevant | ⬜ | |
@@ -56,6 +56,6 @@ Every name the bridges register for `animation` (49), with its tier and the corp
 | 44 | ThreePointCubic | class | Hardly Relevant | ✅ | animation/three_point_cubic_test.dart |
 | 45 | Threshold | class | Hardly Relevant | ✅ | animation/animation_misc_adv_test.dart, animation/animationstyle_test.dart, animation/cubic_test.dart, +4 |
 | 46 | TrainHoppingAnimation | class | Important | ✅ | animation/compoundanimation_test.dart |
-| 47 | Tween | class | Essential | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/constant_tween_test.dart, +41 |
-| 48 | TweenSequence | class | Important | ✅ | animation/animatable_test.dart, animation/tweensequence_test.dart, widgets/align_transition_test.dart, +2 |
-| 49 | TweenSequenceItem | class | Important | ✅ | animation/animatable_test.dart, animation/tweensequence_test.dart, widgets/align_transition_test.dart, +2 |
+| 47 | Tween | class | Essential | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/constant_tween_test.dart, +42 |
+| 48 | TweenSequence | class | Important | ✅ | animation/animatable_test.dart, animation/flipped_tween_sequence_test.dart, animation/tweensequence_test.dart, +3 |
+| 49 | TweenSequenceItem | class | Important | ✅ | animation/animatable_test.dart, animation/flipped_tween_sequence_test.dart, animation/tweensequence_test.dart, +3 |

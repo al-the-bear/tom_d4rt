@@ -4,22 +4,22 @@
 
 The bridged names the priority files classify as Important. Status: ✅ a script a running corpus test sends uses the class in its code; 🟨 only scripts no running test sends (skipped or not wired) use it; ⬜ no script uses it. "Used" means named in code - not in a comment or a string, and not as a class the script declares itself.
 
-- **Exercised:** 416 of 440 (94.5%)
+- **Exercised:** 423 of 440 (96.1%)
 
 ## animation (10)
 
 | Name | Description | Status | Scripts |
 | --- | --- | --- | --- |
-| AlwaysStoppedAnimation | Static animation value | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_eager_listener_mixin_test.dart, +158 |
+| AlwaysStoppedAnimation | Static animation value | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_eager_listener_mixin_test.dart, +160 |
 | Animatable | Base animatable | ✅ | animation/animatable_test.dart, animation/tween_test.dart |
 | AnimationStyle | Animation styling | ✅ | animation/animationstyle_test.dart, widgets/expansible_test.dart, widgets/raw_tooltip_test.dart, +1 |
 | CompoundAnimation | Combined animations | ✅ | animation/compound_animation_test.dart |
-| FlippedTweenSequence | Reversed sequence | ⬜ | |
+| FlippedTweenSequence | Reversed sequence | ✅ | animation/flipped_tween_sequence_test.dart |
 | ProxyAnimation | Animation proxy | ✅ | animation/animation_lazy_listener_mixin_test.dart, animation/animation_misc_adv_test.dart, animation/animation_with_parent_mixin_test.dart, +3 |
 | ReverseAnimation | Reversed animation | ✅ | animation/animation_misc_adv_test.dart, animation/animation_with_parent_mixin_test.dart, animation/class_test.dart, +2 |
 | TrainHoppingAnimation | Animation switching | ✅ | animation/compoundanimation_test.dart |
-| TweenSequence | Sequenced tweens | ✅ | animation/animatable_test.dart, animation/tweensequence_test.dart, widgets/align_transition_test.dart, +2 |
-| TweenSequenceItem | Sequence item | ✅ | animation/animatable_test.dart, animation/tweensequence_test.dart, widgets/align_transition_test.dart, +2 |
+| TweenSequence | Sequenced tweens | ✅ | animation/animatable_test.dart, animation/flipped_tween_sequence_test.dart, animation/tweensequence_test.dart, +3 |
+| TweenSequenceItem | Sequence item | ✅ | animation/animatable_test.dart, animation/flipped_tween_sequence_test.dart, animation/tweensequence_test.dart, +3 |
 
 ## cupertino_ui (27)
 
@@ -69,7 +69,7 @@ The bridged names the priority files classify as Important. Status: ✅ a script
 | ParagraphStyle | Paragraph formatting | ✅ | cupertino/magnifier_test.dart, dart_ui/paragraph_test.dart, dart_ui/picture_rasterization_exception_test.dart, +2 |
 | Picture | Recorded drawing commands | ✅ | dart_ui/picture_rasterization_exception_test.dart, dart_ui/picture_test.dart, rendering/picture_layer_test.dart |
 | PictureRecorder | Recording canvas operations | ✅ | dart_ui/picture_rasterization_exception_test.dart, dart_ui/picture_test.dart, rendering/picture_layer_test.dart, +1 |
-| RSTransform | Rotation/scale transform | ⬜ | |
+| RSTransform | Rotation/scale transform | ✅ | dart_ui/view_padding_rs_transform_test.dart |
 | Shader | Custom shaders | ✅ | dart_ui/clip_path_engine_layer_test.dart, rendering/gradient_rendering_test.dart, rendering/shader_mask_layer_test.dart, +1 |
 | StrutStyle | Line height control | ✅ | dart_ui/paragraph_test.dart, dart_ui/text_data_test.dart, dart_ui/text_test.dart |
 | Tangent | Path tangent info | ✅ | dart_ui/path_metric_iterator_test.dart, dart_ui/path_metrics_test.dart, dart_ui/ztmp_path_metrics_access_test.dart, +1 |
@@ -79,7 +79,7 @@ The bridged names the priority files classify as Important. Status: ✅ a script
 | TextPosition | Cursor position in text | ✅ | dart_ui/text_affinity_test.dart, dart_ui/text_data_test.dart, painting/text_painting_test.dart, +6 |
 | TextRange | Text selection range | ✅ | cupertino/cupertino_spell_check_suggestions_toolbar_test.dart, dart_ui/locale_string_attribute_test.dart, dart_ui/spell_out_string_attribute_test.dart, +26 |
 | Vertices | Custom vertex drawing | ✅ | dart_ui/vertex_mode_test.dart, dart_ui/vertices_test.dart, retest/dart_ui/vertex_mode_test.dart |
-| ViewPadding | Safe area insets | ⬜ | |
+| ViewPadding | Safe area insets | ✅ | dart_ui/view_padding_rs_transform_test.dart |
 
 ## foundation (12)
 
@@ -422,8 +422,8 @@ The bridged names the priority files classify as Important. Status: ✅ a script
 | DraggableScrollableSheet | Draggable sheet | ✅ | widgets/draggable_scrollable_actuator_test.dart, widgets/draggable_sheet_test.dart, widgets/draggablescrollablesheet_test.dart, +1 |
 | ErrorWidget | Error display | ✅ | widgets/leaf_render_object_element_test.dart, widgets/leaf_render_object_widget_test.dart, widgets/render_object_widgets_adv_test.dart |
 | ExcludeSemantics | Exclude semantics | ✅ | dart_ui/semantics_update_test.dart, rendering/pipeline_manifold_test.dart, rendering/render_mixins_test.dart, +13 |
-| FadeTransition | Fade animation | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/compound_animation_test.dart, +29 |
-| FadeUpwardsPageTransitionsBuilder | Fade upwards | ✅ | material/fade_forwards_page_transitions_builder_test.dart, material/predictive_back_fullscreen_page_transitions_builder_test.dart |
+| FadeTransition | Fade animation | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/compound_animation_test.dart, +30 |
+| FadeUpwardsPageTransitionsBuilder | Fade upwards | ✅ | material/fade_forwards_page_transitions_builder_test.dart, material/predictive_back_fullscreen_page_transitions_builder_test.dart, widgets/page_transitions_builder_test.dart |
 | FittedBox | Fitted content | ✅ | material/end_drawer_button_icon_test.dart, painting/box_fit_test.dart, painting/enums_painting_test.dart, +7 |
 | Flow | Flow layout | ✅ | proxies/flowdelegate_proxy_test.dart, widgets/table_wrap_flow_test.dart |
 | FlutterLogo | Flutter logo | ✅ | material/aboutdialog_test.dart, material/expansionpanel_test.dart, material/licensepage_test.dart, +4 |
@@ -451,7 +451,7 @@ The bridged names the priority files classify as Important. Status: ✅ a script
 | ListBody | List body | ✅ | widgets/listbody_test.dart |
 | ListenableBuilder | Listenable building | ✅ | widgets/regular_window_test.dart, widgets/selection_container_delegate_test.dart, widgets/valuelistenablebuilder_test.dart |
 | Listener | Pointer events | ✅ | gestures/pointer_cancel_event_test.dart, rendering/render_pointer_listener_test.dart, rendering/render_pointer_test.dart, +5 |
-| LocalHistoryRoute | Local history | ⬜ | |
+| LocalHistoryRoute | Local history | ✅ | widgets/popup_local_history_route_test.dart |
 | Localizations | Localization | ✅ | widgets/localizations_resolver_test.dart, widgets/localizations_test.dart, widgets/notification_locale_test.dart, +1 |
 | LocalizationsDelegate | Locale delegate | ✅ | widgets/widgets_localizations_delegate_test.dart |
 | LongPressDraggable | Long press drag | ✅ | widgets/draggable_test.dart |
@@ -460,7 +460,7 @@ The bridged names the priority files classify as Important. Status: ✅ a script
 | MediaQuery | Device info | ✅ | cupertino/class_test.dart, cupertino/cupertino_misc_adv_test.dart, dart_ui/gesture_settings_test.dart, +33 |
 | MediaQueryData | Device info data | ✅ | cupertino/class_test.dart, material/material_text_selection_handle_controls_test.dart, material/materialapp_test.dart, +11 |
 | MergeSemantics | Merge semantics | ✅ | dart_ui/semantics_update_test.dart, rendering/pipeline_manifold_test.dart, rendering/render_merge_semantics_test.dart, +12 |
-| ModalRoute | Modal routing | ✅ | widgets/navigatorstate_test.dart |
+| ModalRoute | Modal routing | ✅ | widgets/navigatorstate_test.dart, widgets/popup_local_history_route_test.dart |
 | MouseRegion | Mouse events | ✅ | gestures/gesture_callbacks_adv_test.dart, gestures/pointer_hover_event_test.dart, rendering/mouse_tracker_test.dart, +14 |
 | NavigatorObserver | Navigation observer | ✅ | material/materialapp_test.dart, widgets/navigator_test.dart, widgets/navigatorstate_test.dart |
 | NavigatorState | Navigator state | ✅ | foundation/key_test.dart, material/materialapp_test.dart, widgets/back_button_listener_test.dart, +2 |
@@ -468,13 +468,13 @@ The bridged names the priority files classify as Important. Status: ✅ a script
 | NotificationListener | Notification listener | ✅ | rendering/hit_test_behavior_test.dart, rendering/render_proxy_sliver_test.dart, widgets/android_overscroll_indicator_test.dart, +24 |
 | Offstage | Offstage positioning | ✅ | rendering/render_indexed_stack_test.dart, rendering/render_offstage_test.dart, widgets/offstage_test.dart, +2 |
 | Opacity | Opacity control | ✅ | animation/animatable_test.dart, cupertino/cupertino_page_route_test.dart, cupertino/restorable_cupertino_tab_controller_test.dart, +91 |
-| OpenUpwardsPageTransitionsBuilder | Open upwards | ✅ | material/fade_forwards_page_transitions_builder_test.dart |
+| OpenUpwardsPageTransitionsBuilder | Open upwards | ✅ | material/fade_forwards_page_transitions_builder_test.dart, widgets/page_transitions_builder_test.dart |
 | Overlay | Overlay layer | ✅ | widgets/overlay_state_test.dart, widgets/shortcut_activator_test.dart |
 | OverlayEntry | Overlay entry | ✅ | widgets/overlay_state_test.dart, widgets/shortcut_activator_test.dart |
 | PageController | Page control | ✅ | rendering/render_abstract_viewport_test.dart, widgets/keep_alive_handle_test.dart, widgets/page_view_tabview_test.dart, +4 |
 | PageRoute | Page routing | ✅ | widgets/route_observer_test.dart |
-| PageTransitionsBuilder | Transition builder | ⬜ | |
-| PopupRoute | Popup routing | ⬜ | |
+| PageTransitionsBuilder | Transition builder | ✅ | widgets/page_transitions_builder_test.dart |
+| PopupRoute | Popup routing | ✅ | widgets/popup_local_history_route_test.dart |
 | PositionedTransition | Position animation | ✅ | animation/alwaysstoppedanimation_test.dart |
 | RawScrollbar | Raw scrollbar | ✅ | material/rawscrollbar_test.dart, material/scrollbar_test.dart, widgets/raw_scrollbar_state_test.dart, +3 |
 | RepaintBoundary | Repaint boundary | ✅ | rendering/layer_types_test.dart, rendering/layers_data_test.dart, rendering/render_proxy_box_mixin_test.dart, +4 |
@@ -482,7 +482,7 @@ The bridged names the priority files classify as Important. Status: ✅ a script
 | RotationTransition | Rotation animation | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, material/pageroute_test.dart, +13 |
 | Route | Base route | ✅ | material/materialapp_test.dart, widgets/navigator_test.dart, widgets/navigatorstate_test.dart, +2 |
 | RouteInformationParser | Route parsing | ✅ | material/materialapp_test.dart |
-| RouteInformationProvider | Route provider | ⬜ | |
+| RouteInformationProvider | Route provider | ✅ | widgets/route_information_provider_test.dart |
 | RouteSettings | Route settings | ✅ | cupertino/cupertino_page_route_test.dart, cupertino/route_test.dart, material/materialapp_test.dart, +7 |
 | Router | Declarative routing | ✅ | retest/widgets/back_button_listener_test.dart, widgets/back_button_listener_test.dart |
 | RouterDelegate | Router delegate | ✅ | material/materialapp_test.dart, retest/widgets/back_button_listener_test.dart, widgets/back_button_listener_test.dart |
