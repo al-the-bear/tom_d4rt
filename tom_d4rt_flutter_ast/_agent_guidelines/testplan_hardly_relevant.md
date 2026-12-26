@@ -201,7 +201,7 @@ The bridged names the priority files classify as Hardly Relevant, and every brid
 | CallbackHandle | Callback registration | ✅ | dart_ui/plugin_utilities_test.dart |
 | ChannelBuffers | Platform channel buffers | ⬜ | |
 | CheckedState | (not classified) | ✅ | dart_ui/checked_state_test.dart |
-| Clip | (not classified) | ✅ | cupertino/button_test.dart, cupertino/cupertino_expansion_tile_test.dart, cupertino/cupertino_list_tile_chevron_test.dart, +300 |
+| Clip | (not classified) | ✅ | cupertino/button_test.dart, cupertino/cupertino_expansion_tile_test.dart, cupertino/cupertino_list_tile_chevron_test.dart, +301 |
 | ClipOp | (not classified) | ✅ | dart_ui/clip_op_test.dart |
 | ClipPathEngineLayer | Clip path layer | ⬜ | |
 | ClipRRectEngineLayer | Clip rounded rect layer | ⬜ | |
@@ -254,9 +254,9 @@ The bridged names the priority files classify as Hardly Relevant, and every brid
 | TargetPixelFormat | (not classified) | ✅ | dart_ui/target_pixel_format_test.dart |
 | TextAffinity | (not classified) | ✅ | dart_ui/text_affinity_test.dart, dart_ui/text_data_test.dart, painting/text_selection_test.dart, +5 |
 | TextAlign | (not classified) | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animation_behavior_test.dart, animation/animation_eager_listener_mixin_test.dart, +1111 |
-| TextBaseline | (not classified) | ✅ | dart_ui/placeholder_alignment_test.dart, dart_ui/text_baseline_test.dart, dart_ui/text_test.dart, +27 |
+| TextBaseline | (not classified) | ✅ | dart_ui/placeholder_alignment_test.dart, dart_ui/text_baseline_test.dart, dart_ui/text_test.dart, +28 |
 | TextDecorationStyle | (not classified) | ✅ | cupertino/cupertino_spell_check_suggestions_toolbar_test.dart, dart_ui/text_data_test.dart, dart_ui/text_decoration_style_test.dart, +15 |
-| TextDirection | (not classified) | ✅ | animation/animation_max_test.dart, animation/cubic_test.dart, cupertino/class_test.dart, +364 |
+| TextDirection | (not classified) | ✅ | animation/animation_max_test.dart, animation/cubic_test.dart, cupertino/class_test.dart, +365 |
 | TextLeadingDistribution | (not classified) | ✅ | dart_ui/text_data_test.dart, dart_ui/text_leading_distribution_test.dart, painting/textstyle_test.dart, +4 |
 | TileMode | (not classified) | ✅ | dart_ui/filters_test.dart, dart_ui/image_shader_test.dart, dart_ui/shader_mask_engine_layer_test.dart, +8 |
 | TransformEngineLayer | Transform layer | ✅ | dart_ui/transform_engine_layer_test.dart |
@@ -750,12 +750,12 @@ The bridged names the priority files classify as Hardly Relevant, and every brid
 | FractionalOffsetTween | Offset tween | ✅ | rendering/fractional_offset_tween_test.dart |
 | GranularlyExtendSelectionEvent | Granular extend | ✅ | rendering/granularly_extend_selection_event_test.dart, widgets/selection_types_test.dart |
 | GrowthDirection | (not classified) | ✅ | rendering/growth_direction_test.dart, rendering/render_slivers_test.dart, rendering/renderobjects_sliver_test.dart, +1 |
-| HitTestBehavior | (not classified) | ✅ | cupertino/cupertino_linear_activity_indicator_test.dart, gestures/gesture_callbacks_adv_test.dart, gestures/immediate_multi_drag_gesture_recognizer_test.dart, +38 |
+| HitTestBehavior | (not classified) | ✅ | cupertino/cupertino_linear_activity_indicator_test.dart, gestures/gesture_callbacks_adv_test.dart, gestures/immediate_multi_drag_gesture_recognizer_test.dart, +39 |
 | ImageFilterConfig | Filter config | ⬜ | |
 | ImageFilterContext | Filter context | ⬜ | |
 | ListWheelChildManager | Wheel manager | ⬜ | |
 | MainAxisAlignment | (not classified) | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_behavior_test.dart, +1038 |
-| MainAxisSize | (not classified) | ✅ | animation/animatable_test.dart, animation/animation_lazy_listener_mixin_test.dart, animation/animation_local_listeners_mixin_test.dart, +1022 |
+| MainAxisSize | (not classified) | ✅ | animation/animatable_test.dart, animation/animation_lazy_listener_mixin_test.dart, animation/animation_local_listeners_mixin_test.dart, +1024 |
 | MaxColumnWidth | Max column | ✅ | widgets/table_test.dart, widgets/table_wrap_flow_test.dart |
 | MinColumnWidth | Min column | ✅ | widgets/table_test.dart, widgets/table_wrap_flow_test.dart |
 | MultiChildLayoutParentData | (not classified) | ⬜ | |

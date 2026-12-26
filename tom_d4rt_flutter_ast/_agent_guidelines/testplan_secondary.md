@@ -4,7 +4,7 @@
 
 The bridged names the priority files classify as Secondary. Status: ✅ a script a running corpus test sends uses the class in its code; 🟨 only scripts no running test sends (skipped or not wired) use it; ⬜ no script uses it. "Used" means named in code - not in a comment or a string, and not as a class the script declares itself.
 
-- **Exercised:** 398 of 559 (71.2%)
+- **Exercised:** 405 of 559 (72.5%)
 
 ## animation (4)
 
@@ -277,7 +277,7 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 | Name | Description | Status | Scripts |
 | --- | --- | --- | --- |
 | BoxHitTestEntry | Box hit entry | ✅ | rendering/box_hit_test_result_test.dart, rendering/relayout_when_system_fonts_change_mixin_test.dart, rendering/render_pointer_proxies_test.dart |
-| BoxHitTestResult | Box hit test | ✅ | gestures/hit_testable_test.dart, rendering/box_hit_test_result_test.dart, rendering/render_aligning_shifted_box_test.dart, +9 |
+| BoxHitTestResult | Box hit test | ✅ | gestures/hit_testable_test.dart, rendering/box_hit_test_result_test.dart, rendering/render_aligning_shifted_box_test.dart, +10 |
 | ClipPathLayer | Clip path layer | ✅ | rendering/clip_path_layer_test.dart, rendering/layers_test.dart |
 | ClipRSuperellipseLayer | Superellipse clip | ⬜ | |
 | ColorFilterLayer | Color filter layer | ✅ | rendering/color_filter_layer_test.dart, rendering/layers_test.dart |
@@ -305,11 +305,11 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 | RenderAnimatedSize | Animated size | ⬜ | |
 | RenderAnnotatedRegion | Annotated region | ✅ | rendering/render_meta_annotated_test.dart |
 | RenderBackdropFilter | Backdrop filter | ✅ | rendering/render_paint_effect_proxies_test.dart |
-| RenderBaseline | Baseline | ⬜ | |
+| RenderBaseline | Baseline | ✅ | rendering/render_baseline_translation_test.dart |
 | RenderBlockSemantics | Block semantics | ✅ | rendering/render_semantics_proxies_test.dart |
 | RenderBoxContainerDefaultsMixin | Container defaults | ✅ | rendering/render_box_container_defaults_mixin_test.dart, widgets/render_object_element_test.dart, widgets/render_object_widget_test.dart |
-| RenderConstrainedOverflowBox | Constrained overflow | ⬜ | |
-| RenderConstraintsTransformBox | Constraints transform | ⬜ | |
+| RenderConstrainedOverflowBox | Constrained overflow | ✅ | rendering/render_overflow_boxes_test.dart |
+| RenderConstraintsTransformBox | Constraints transform | ✅ | rendering/render_overflow_boxes_test.dart |
 | RenderCustomMultiChildLayoutBox | Custom multi layout | ⬜ | |
 | RenderCustomPaint | Custom paint render | ✅ | rendering/render_paint_effect_proxies_test.dart |
 | RenderCustomSingleChildLayoutBox | Custom single layout | ⬜ | |
@@ -317,9 +317,9 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 | RenderErrorBox | Error display | ✅ | rendering/render_error_box_test.dart |
 | RenderExcludeSemantics | Exclude semantics | ✅ | rendering/render_semantics_proxies_test.dart |
 | RenderFollowerLayer | Follower layer | ⬜ | |
-| RenderFractionalTranslation | Fractional translation | ⬜ | |
-| RenderFractionallySizedOverflowBox | Fractional overflow | ⬜ | |
-| RenderIgnoreBaseline | Ignore baseline | ⬜ | |
+| RenderFractionalTranslation | Fractional translation | ✅ | rendering/render_baseline_translation_test.dart |
+| RenderFractionallySizedOverflowBox | Fractional overflow | ✅ | rendering/render_overflow_boxes_test.dart |
+| RenderIgnoreBaseline | Ignore baseline | ✅ | rendering/render_baseline_translation_test.dart |
 | RenderIgnorePointer | Ignore pointer | ✅ | rendering/render_pointer_proxies_test.dart |
 | RenderIndexedSemantics | Indexed semantics | ✅ | rendering/render_semantics_proxies_test.dart |
 | RenderIndexedStack | Indexed stack | ⬜ | |
@@ -332,7 +332,7 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 | RenderOffstage | Offstage | ✅ | rendering/render_physical_offstage_test.dart |
 | RenderPhysicalModel | Physical model | ✅ | rendering/render_physical_offstage_test.dart |
 | RenderPhysicalShape | Physical shape | ✅ | rendering/render_physical_offstage_test.dart |
-| RenderPointerListener | Pointer listener | ✅ | rendering/render_pointer_proxies_test.dart |
+| RenderPointerListener | Pointer listener | ✅ | rendering/render_baseline_translation_test.dart, rendering/render_pointer_proxies_test.dart |
 | RenderProxyBoxMixin | Proxy mixin | ✅ | rendering/render_pointer_proxies_test.dart |
 | RenderProxyBoxWithHitTestBehavior | Proxy with behavior | ✅ | rendering/render_pointer_proxies_test.dart |
 | RenderRepaintBoundary | Repaint boundary | ✅ | rendering/render_repaint_boundary_test.dart |
@@ -341,7 +341,7 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 | RenderSemanticsGestureHandler | Gesture semantics | ✅ | widgets/semantics_gesture_delegate_test.dart |
 | RenderShaderMask | Shader mask | ✅ | rendering/render_paint_effect_proxies_test.dart |
 | RenderShrinkWrappingViewport | Shrink viewport | ⬜ | |
-| RenderSizedOverflowBox | Sized overflow | ⬜ | |
+| RenderSizedOverflowBox | Sized overflow | ✅ | rendering/render_overflow_boxes_test.dart |
 | RenderSliverAnimatedOpacity | Animated opacity | ⬜ | |
 | RenderSliverFillRemaining | Fill remaining | ⬜ | |
 | RenderSliverFillViewport | Fill viewport | ⬜ | |
@@ -581,7 +581,7 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 | SharedAppData | Shared app data | ⬜ | |
 | ShrinkWrappingViewport | Shrink viewport | ⬜ | |
 | SingleChildRenderObjectElement | Single element | ⬜ | |
-| SingleChildRenderObjectWidget | Single child | ✅ | rendering/render_absorb_pointer_test.dart, rendering/render_aligning_shifted_box_test.dart, rendering/render_meta_annotated_test.dart, +8 |
+| SingleChildRenderObjectWidget | Single child | ✅ | rendering/render_absorb_pointer_test.dart, rendering/render_aligning_shifted_box_test.dart, rendering/render_baseline_translation_test.dart, +10 |
 | SingleTickerProviderStateMixin | Single ticker | ✅ | material/tabs_test.dart, rendering/pipeline_manifold_test.dart, rendering/render_abstract_viewport_test.dart, +79 |
 | SliverAnimatedGrid | Animated sliver grid | ✅ | widgets/sliver_animated_grid_state_test.dart, widgets/sliver_animated_grid_test.dart |
 | SliverAnimatedList | Animated sliver list | ✅ | widgets/animatedlist_test.dart, widgets/sliver_animated_list_state_test.dart, widgets/sliver_animated_list_test.dart, +1 |

@@ -127,7 +127,9 @@ The strategies named here are those of
   `textDirection`). Do not change a property that marks the parent for layout
   on a detached render object (`RenderOffstage.offstage`, anything that changes
   how it is sized by its parent): it asserts that the parent is not null. Build
-  a second object with the other value instead.
+  a second object with the other value instead. Baselines need an attached
+  tree: `getDistanceToBaseline`, and laying out a `RenderBaseline`, fail on a
+  detached object; measure them with `getDryLayout` and `getDryBaseline`.
 - **Mixins, markers and abstract classes:** a script class mixes the type in or
   extends it, a plain class does not, and the `is` checks go both ways
   (Strategy B). `whereType<T>()` over a mixed list reads the same relation.

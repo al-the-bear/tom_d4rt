@@ -122,4 +122,41 @@ void main() {
           'GEN-139: a substituted T? child setter of a render object rejects null',
     );
   });
+
+  group('Rendering: baselines and overflow boxes (addtest_extended4)', () {
+    // RenderBaseline, RenderIgnoreBaseline, RenderFractionalTranslation
+    test('rendering/render_baseline_translation_test.dart', () async {
+      final result = await SendTestRunner.send(
+        'rendering/render_baseline_translation_test.dart',
+      );
+      SendTestRunner.expectSuccess(result);
+      expect(
+        result.output,
+        containsAll(<String>[
+          'baseline dry size: Size(40.0, 30.0)',
+          'ignore dry size: Size(40.0, 20.0)',
+          'translation size: Size(40.0, 20.0)',
+          'hit at (25, 8): true',
+          'hit at (5, 2): false',
+        ]),
+      );
+    });
+    // RenderConstrainedOverflowBox, RenderSizedOverflowBox,
+    // RenderFractionallySizedOverflowBox, RenderConstraintsTransformBox
+    test('rendering/render_overflow_boxes_test.dart', () async {
+      final result = await SendTestRunner.send(
+        'rendering/render_overflow_boxes_test.dart',
+      );
+      SendTestRunner.expectSuccess(result);
+      expect(
+        result.output,
+        containsAll(<String>[
+          'size Size(100.0, 100.0), child Size(300.0, 50.0) at Offset(-100.0, 25.0)',
+          'size Size(50.0, 50.0), child Size(80.0, 30.0) at Offset(-15.0, 10.0)',
+          'size Size(200.0, 100.0), child Size(100.0, 25.0) at Offset(50.0, 37.5)',
+          'size Size(100.0, 20.0), child Size(250.0, 20.0) at Offset(0.0, 0.0)',
+        ]),
+      );
+    });
+  });
 }
