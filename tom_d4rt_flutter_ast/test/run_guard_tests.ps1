@@ -69,6 +69,7 @@ run "a proxied override's list reaches native code typed" { flutter test test/gh
 run 'an unimported bridged name stays undefined' { flutter test test/ghfeatures2_sub_package_barrel_test.dart }
 run 'name-keyed dispatch reads nullable and nested type arguments' { flutter test test/ghissues42_type_arg_names_test.dart }
 run 'bridged void callbacks leave no timer pending' { flutter test test/cbtimer1_bridged_callback_no_pending_timer_test.dart }
+run 'a script delegate''s and clipper''s values reach native code' { flutter test test/addtestext5_proxy_value_unwrap_test.dart }
 run 'no bridge file above the GitHub size budget' { flutter test test/relaxsize1_bridge_file_size_test.dart }
 run 'the committed bridges match the generator' { flutter test test/bridges_fresh_test.dart }
 run 'import-optimization timings hold' { flutter test test/import_optimization_perf_test.dart }

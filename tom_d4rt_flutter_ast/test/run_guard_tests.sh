@@ -161,6 +161,10 @@ run "name-keyed dispatch reads nullable and nested type arguments" \
 # disposed, and no committed bridge appends a timer to a void callback.
 run "bridged void callbacks leave no timer pending" \
   flutter test test/cbtimer1_bridged_callback_no_pending_timer_test.dart
+# addtestext5: the hand-written delegate and clipper proxies unwrap a
+# script-built return value (a BridgedInstance under tom_d4rt), in-process.
+run "a script delegate's and clipper's values reach native code" \
+  flutter test test/addtestext5_proxy_value_unwrap_test.dart
 # relaxsize1: no generated bridge file above 50 MB (GitHub refuses a push
 # with a file above 100 MB). File sizes only.
 run "no bridge file above the GitHub size budget" \

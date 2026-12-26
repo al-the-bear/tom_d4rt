@@ -1,5 +1,21 @@
 # Changelog
 
+## 3.0.2
+
+### Fixed — a script delegate's or clipper's value reaches native code
+
+The hand-written proxies behind script subclasses of
+`SingleChildLayoutDelegate` (`getSize`, `getConstraintsForChild`,
+`getPositionForChild`), `CustomClipper` (`getClip`, all four typed variants)
+and `RenderAligningShiftedBox` (`computeDryLayout`) took the script's result
+only when it already was the native type. `tom_d4rt` hands a value the script
+built (`const Size(100, 60)`) back as a `BridgedInstance`, so the proxy fell
+back to the framework default without a word: the box took
+`constraints.biggest`, the child sat at `Offset.zero`, the clip covered the
+whole box. The result is now unwrapped with `D4.unwrapInterpreterValue` first.
+`test/addtestext5_proxy_value_unwrap_test.dart` checks a script delegate and
+clipper in both twins.
+
 ## 3.0.1
 
 ### Fixed — a bridged void callback leaves no timer pending (tom_d4rt_generator 1.85.0)

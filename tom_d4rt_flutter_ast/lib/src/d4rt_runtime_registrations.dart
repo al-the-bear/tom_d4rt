@@ -3158,7 +3158,9 @@ class _InterpretedSingleChildLayoutDelegate extends SingleChildLayoutDelegate
     final method = _instance.klass.findInstanceMethod('getConstraintsForChild');
     if (method == null) return constraints;
     try {
-      final raw = method.bind(_instance).call(_visitor, [constraints], {});
+      final raw = D4.unwrapInterpreterValue(
+        method.bind(_instance).call(_visitor, [constraints], {}),
+      );
       if (raw is BoxConstraints) return raw;
     } catch (_) {}
     return constraints;
@@ -3170,7 +3172,9 @@ class _InterpretedSingleChildLayoutDelegate extends SingleChildLayoutDelegate
     final method = _instance.klass.findInstanceMethod('getSize');
     if (method == null) return super.getSize(constraints);
     try {
-      final raw = method.bind(_instance).call(_visitor, [constraints], {});
+      final raw = D4.unwrapInterpreterValue(
+        method.bind(_instance).call(_visitor, [constraints], {}),
+      );
       if (raw is Size) return raw;
     } catch (_) {}
     return super.getSize(constraints);
@@ -3184,7 +3188,9 @@ class _InterpretedSingleChildLayoutDelegate extends SingleChildLayoutDelegate
     final method = _instance.klass.findInstanceMethod('getPositionForChild');
     if (method == null) return Offset.zero;
     try {
-      final raw = method.bind(_instance).call(_visitor, [size, childSize], {});
+      final raw = D4.unwrapInterpreterValue(
+        method.bind(_instance).call(_visitor, [size, childSize], {}),
+      );
       if (raw is Offset) return raw;
     } catch (_) {}
     return Offset.zero;
@@ -3229,7 +3235,9 @@ class _InterpretedCustomClipperPath extends CustomClipper<Path>
     final method = _instance.klass.findInstanceMethod('getClip');
     if (method == null) return Path();
     try {
-      final raw = method.bind(_instance).call(_visitor, [size], {});
+      final raw = D4.unwrapInterpreterValue(
+        method.bind(_instance).call(_visitor, [size], {}),
+      );
       if (raw is Path) return raw;
     } catch (_) {}
     return Path();
@@ -3274,7 +3282,9 @@ class _InterpretedCustomClipperRect extends CustomClipper<Rect>
     final method = _instance.klass.findInstanceMethod('getClip');
     if (method == null) return Offset.zero & size;
     try {
-      final raw = method.bind(_instance).call(_visitor, [size], {});
+      final raw = D4.unwrapInterpreterValue(
+        method.bind(_instance).call(_visitor, [size], {}),
+      );
       if (raw is Rect) return raw;
     } catch (_) {}
     return Offset.zero & size;
@@ -3319,7 +3329,9 @@ class _InterpretedCustomClipperRRect extends CustomClipper<RRect>
     final method = _instance.klass.findInstanceMethod('getClip');
     if (method == null) return RRect.fromRectAndCorners(Offset.zero & size);
     try {
-      final raw = method.bind(_instance).call(_visitor, [size], {});
+      final raw = D4.unwrapInterpreterValue(
+        method.bind(_instance).call(_visitor, [size], {}),
+      );
       if (raw is RRect) return raw;
     } catch (_) {}
     return RRect.fromRectAndCorners(Offset.zero & size);
@@ -3364,7 +3376,9 @@ class _InterpretedCustomClipperRSuperellipse
       return RSuperellipse.fromRectAndRadius(Offset.zero & size, Radius.zero);
     }
     try {
-      final raw = method.bind(_instance).call(_visitor, [size], {});
+      final raw = D4.unwrapInterpreterValue(
+        method.bind(_instance).call(_visitor, [size], {}),
+      );
       if (raw is RSuperellipse) return raw;
     } catch (_) {}
     return RSuperellipse.fromRectAndRadius(Offset.zero & size, Radius.zero);
@@ -3959,9 +3973,11 @@ class _InterpretedRenderAligningShiftedBox extends RenderAligningShiftedBox
     final method = _instance.klass.findInstanceMethod('computeDryLayout');
     if (method == null) return super.computeDryLayout(constraints);
     try {
-      final raw = method.bind(_instance).call(_visitor, [
+      final raw = D4.unwrapInterpreterValue(
+        method.bind(_instance).call(_visitor, [
         constraints,
-      ], const {});
+      ], const {}),
+      );
       if (raw is Size) return raw;
     } catch (_) {}
     return super.computeDryLayout(constraints);
