@@ -28,6 +28,7 @@ reverse) fails the suite. Re-derive; do not hand-edit one side alone.
 | `[ ]` | Open (GEN-136) — a bridged `remove*(callback)` gets a new native wrapper, so it never removes what `add*` registered | A **generator** defect. Blast radius: every bridged API that removes a script callback by identity (`removeListener`, `removeRoute`, ...): it asserts or silently removes nothing, so listeners leak. Found 2026-12-26 (05b_addtest_base7). |
 | `[ ]` | Open (GEN-137) — an int argument to a native function value is not widened to double | An **interpreter** defect. Blast radius: every script call of a native function value with `double` parameters made with an int. Found 2026-12-26 (05b_addtest_base7). |
 | `[ ]` | Open (GEN-138) — a script cannot extend an abstract bridged widget such as `AnimatedWidget` | A **generator** defect (a case of C.1). Blast radius: every script widget extending an abstract bridged widget base other than `StatelessWidget` / `StatefulWidget` (`AnimatedWidget` measured). Found 2026-12-26 (05b_addtest_base10). |
+| `[ ]` | Open (GEN-139) — an inherited `T?` setter substituted with the subclass's type argument rejects `null` | A **generator** defect. Blast radius: every inherited `T?` member bridged on a subclass that fixes `T` (77 render-object `child` setters measured): a script cannot pass `null`. Found 2026-12-26 (06k_addtest_extended3). |
 | `[~]` | Partially fixed — script-side / Flutter framework limitations | **Not an interpreter defect** — a rolling sweep log of demo-script fixes (layout overflow, unbounded constraints, platform-unsupported services). Rows whose "After" column reads `1*` note a residual that *is* interpreter-side; each of those is tracked by its own cluster. Last sweep 2026-04-29. |
 
 ## No corpus numbers live in this header
@@ -267,6 +268,34 @@ decision honest, and a closed cluster has no decision left to make.
 ---
 
 ## Active clusters
+
+### [ ] Open (GEN-139) — an inherited `T?` setter substituted with the subclass's type argument rejects `null`
+
+**Found:** 2026-12-26, 06k_addtest_extended3's runs of `flutter_extended_28`
+in both twins (Flutter 3.50.3, published tom_d4rt 1.297.1 / tom_d4rt_ast
+0.278.1, tom_d4rt_generator 1.85.0). Todo
+`gen139_alzf-substituted-nullable-setter-drops-null`.
+
+**Blast radius:** every inherited member whose declared type is a class type
+parameter made nullable (`T?`), bridged on a subclass that fixes the type
+argument. Measured on the render-object `child` setters: no script can clear a
+render object's child. Counted in `rendering_bridges.b.dart`: 64 `child`
+setters read the value with `extractBridgedArg<RenderBox>`, 12 with
+`<RenderSliver>` and 1 with `<RenderObject>`, against 1 that reads it with
+`extractBridgedArgOrNull`. Other substituted `T?` setters and parameters are
+likely the same.
+
+**Measured:** `rendering/render_child_setter_null_test.dart`
+(`flutter_extended_28`, recorded skip) fails in both twins with `Argument Error:
+Invalid parameter "child": expected RenderBox, got Null`. Native prints
+`child after clearing: null`.
+
+**Root cause:** `RenderObjectWithChildMixin<ChildType extends RenderObject>`
+declares `set child(ChildType? value)`. The mixin's own bridge reads it with
+`D4.extractBridgedArgOrNull<RenderObject>`, but on a concrete subclass the
+generator substitutes `ChildType` with `RenderBox` and drops the `?`:
+`RenderMergeSemantics` gets `.child = D4.extractBridgedArg<RenderBox>(value,
+'child')`.
 
 ### [ ] Open (GEN-138) — a script cannot extend an abstract bridged widget such as `AnimatedWidget`
 

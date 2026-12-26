@@ -23,7 +23,7 @@ Every name the bridges register for `semantics` (27), with its tier and the corp
 | 11 | LongPressSemanticsEvent | class | Hardly Relevant | ✅ | semantics/focus_semantic_event_test.dart, semantics/long_press_semantics_event_test.dart, semantics/semantics_event_test.dart, +2 |
 | 12 | OrdinalSortKey | class | Important | ✅ | dart_ui/semantics_update_test.dart, rendering/render_indexed_semantics_test.dart, semantics/class_test.dart, +3 |
 | 13 | SemanticsBinding | class | Secondary | ✅ | semantics/semantics_handle_test.dart |
-| 14 | SemanticsConfiguration | class | Essential | ✅ | semantics/semantics_config_test.dart, semantics/semantics_node_data_test.dart, semantics/semantics_owner_test.dart |
+| 14 | SemanticsConfiguration | class | Essential | ✅ | rendering/render_semantics_proxies_test.dart, semantics/semantics_config_test.dart, semantics/semantics_node_data_test.dart, +1 |
 | 15 | SemanticsData | class | Important | ✅ | semantics/semantics_node_data_test.dart |
 | 16 | SemanticsEvent | class | Secondary | ✅ | semantics/focus_semantic_event_test.dart |
 | 17 | SemanticsHandle | class | Secondary | ✅ | semantics/semantics_handle_test.dart |
@@ -31,7 +31,7 @@ Every name the bridges register for `semantics` (27), with its tier and the corp
 | 19 | SemanticsLabelBuilder | class | Secondary | ⬜ | |
 | 20 | SemanticsNode | class | Essential | ✅ | semantics/semantics_node_data_test.dart, semantics/semantics_owner_test.dart |
 | 21 | SemanticsOwner | class | Important | ✅ | semantics/semantics_owner_test.dart |
-| 22 | SemanticsProperties | class | Essential | ✅ | rendering/custom_painter_semantics_test.dart, semantics/semantics_properties_test.dart |
+| 22 | SemanticsProperties | class | Essential | ✅ | rendering/custom_painter_semantics_test.dart, rendering/render_semantics_proxies_test.dart, semantics/semantics_properties_test.dart |
 | 23 | SemanticsService | class | Important | ✅ | semantics/semantics_sort_key_service_test.dart |
 | 24 | SemanticsSortKey | class | Important | ✅ | semantics/semantics_sort_key_service_test.dart |
 | 25 | SemanticsTag | class | Important | ✅ | semantics/semantics_data_test.dart |

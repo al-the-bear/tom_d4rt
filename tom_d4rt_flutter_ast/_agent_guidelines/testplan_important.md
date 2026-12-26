@@ -300,7 +300,7 @@ The bridged names the priority files classify as Important. Status: ✅ a script
 | RenderListBody | List body | ✅ | rendering/render_list_body_wrap_test.dart |
 | RenderOpacity | Opacity render | ✅ | rendering/render_proxy_boxes_test.dart |
 | RenderParagraph | Text render | ✅ | rendering/render_paragraph_image_table_test.dart |
-| RenderProxyBox | Proxy render box | ✅ | rendering/render_meta_annotated_test.dart, rendering/render_paint_effect_proxies_test.dart, rendering/render_physical_offstage_test.dart, +3 |
+| RenderProxyBox | Proxy render box | ✅ | rendering/render_meta_annotated_test.dart, rendering/render_paint_effect_proxies_test.dart, rendering/render_physical_offstage_test.dart, +4 |
 | RenderShiftedBox | Shifted box | ✅ | widgets/render_object_widget_test.dart |
 | RenderSliver | Base sliver | ✅ | rendering/render_slivers_test.dart |
 | RenderSliverGrid | Sliver grid | ✅ | rendering/render_slivers_test.dart |
