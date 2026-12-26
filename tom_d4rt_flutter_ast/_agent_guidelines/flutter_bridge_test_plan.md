@@ -11,10 +11,10 @@ Measured by `tool/testplan_report.dart` from the bridges and the corpus. A name 
 
 | Library | Bridged | Exercised | 🟨 | ⬜ | Coverage |
 | --- | --- | --- | --- | --- | --- |
-| [animation](testplan_animation.md) | 49 | 41 | 0 | 8 | 83.7% |
+| [animation](testplan_animation.md) | 49 | 42 | 0 | 7 | 85.7% |
 | [characters](testplan_characters.md) | 2 | 0 | 0 | 2 | 0.0% |
 | [cupertino_ui](testplan_cupertino_ui.md) | 212 | 86 | 0 | 126 | 40.6% |
-| [dart_ui](testplan_dart_ui.md) | 158 | 140 | 0 | 18 | 88.6% |
+| [dart_ui](testplan_dart_ui.md) | 158 | 142 | 0 | 16 | 89.9% |
 | [foundation](testplan_foundation.md) | 68 | 60 | 0 | 8 | 88.2% |
 | [gestures](testplan_gestures.md) | 97 | 88 | 2 | 7 | 90.7% |
 | [intl](testplan_intl.md) | 2 | 0 | 0 | 2 | 0.0% |
@@ -23,13 +23,13 @@ Measured by `tool/testplan_report.dart` from the bridges and the corpus. A name 
 | [meta](testplan_meta.md) | 2 | 0 | 0 | 2 | 0.0% |
 | [painting](testplan_painting.md) | 100 | 93 | 0 | 7 | 93.0% |
 | [physics](testplan_physics.md) | 10 | 10 | 0 | 0 | 100.0% |
-| [rendering](testplan_rendering.md) | 272 | 220 | 0 | 52 | 80.9% |
-| [scheduler](testplan_scheduler.md) | 9 | 8 | 0 | 1 | 88.9% |
+| [rendering](testplan_rendering.md) | 272 | 222 | 0 | 50 | 81.6% |
+| [scheduler](testplan_scheduler.md) | 9 | 9 | 0 | 0 | 100.0% |
 | [semantics](testplan_semantics.md) | 27 | 24 | 0 | 3 | 88.9% |
 | [services](testplan_services.md) | 142 | 127 | 0 | 15 | 89.4% |
 | [vector_math](testplan_vector_math.md) | 19 | 1 | 1 | 17 | 5.3% |
-| [widgets](testplan_widgets.md) | 777 | 614 | 1 | 162 | 79.0% |
-| **Total** | **2516** | **1894** | **4** | **618** | **75.3%** |
+| [widgets](testplan_widgets.md) | 777 | 615 | 1 | 161 | 79.2% |
+| **Total** | **2516** | **1901** | **4** | **611** | **75.6%** |
 
 By tier:
 
@@ -37,7 +37,7 @@ By tier:
 | --- | --- | --- | --- |
 | [Essential](testplan_essential.md) | 227 | 227 | 100.0% |
 | [Important](testplan_important.md) | 440 | 438 | 99.5% |
-| [Secondary](testplan_secondary.md) | 559 | 523 | 93.6% |
+| [Secondary](testplan_secondary.md) | 559 | 530 | 94.8% |
 | [Hardly Relevant](testplan_hardly_relevant.md) | 1290 | 706 | 54.7% |
 
 <!-- testplan_report:end -->

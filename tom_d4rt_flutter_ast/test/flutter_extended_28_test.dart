@@ -881,4 +881,55 @@ void main() {
       );
     });
   });
+
+  group('Frames, performance, debug aids (addtest_extended22)', () {
+    // FrameTiming, FrameData (dart_ui), PerformanceModeRequestHandle
+    test('scheduler/frame_timing_performance_mode_test.dart', () async {
+      final result = await SendTestRunner.send(
+        'scheduler/frame_timing_performance_mode_test.dart',
+      );
+      SendTestRunner.expectSuccess(result);
+      expect(
+        result.output,
+        containsAll(<String>[
+          'buildDuration: 3000 us',
+          'rasterDuration: 5000 us',
+          'totalSpan: 8500 us',
+          'frame number is an int: true',
+          '=== PerformanceModeRequestHandle ===',
+        ]),
+      );
+    });
+    // RenderingFlutterBinding, DebugOverflowIndicatorMixin
+    test('rendering/rendering_binding_overflow_mixin_test.dart', () async {
+      final result = await SendTestRunner.send(
+        'rendering/rendering_binding_overflow_mixin_test.dart',
+      );
+      SendTestRunner.expectSuccess(result);
+      expect(
+        result.output,
+        containsAll(<String>[
+          'ensureInitialized gives the running binding: true',
+          'running binding is a RenderingFlutterBinding: false',
+          'RenderFlex has the mixin: true',
+          'RenderPadding has the mixin: false',
+        ]),
+      );
+    });
+    // GridPaper, AnimationWithParentMixin
+    test('widgets/grid_paper_animation_parent_test.dart', () async {
+      final result = await SendTestRunner.send(
+        'widgets/grid_paper_animation_parent_test.dart',
+      );
+      SendTestRunner.expectSuccess(result);
+      expect(
+        result.output,
+        containsAll(<String>[
+          'interval: 50.0, divisions: 2, subdivisions: 4',
+          'curved is AnimationWithParentMixin: true',
+          'parent kept: true',
+        ]),
+      );
+    });
+  });
 }

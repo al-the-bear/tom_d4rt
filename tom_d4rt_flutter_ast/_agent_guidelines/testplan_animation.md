@@ -4,13 +4,13 @@
 
 Every name the bridges register for `animation` (49), with its tier and the corpus scripts that use it. Status: ✅ a script a running corpus test sends uses the class in its code; 🟨 only scripts no running test sends (skipped or not wired) use it; ⬜ no script uses it. "Used" means named in code - not in a comment or a string, and not as a class the script declares itself.
 
-- **Exercised:** 41 of 49 (83.7%)
+- **Exercised:** 42 of 49 (85.7%)
 - **Used only by scripts no running test sends:** 0
-- **Not used by any script:** 8
+- **Not used by any script:** 7
 
 | # | Name | Kind | Tier | Status | Scripts |
 | --- | --- | --- | --- | --- | --- |
-| 1 | AlwaysStoppedAnimation | class | Important | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_eager_listener_mixin_test.dart, +162 |
+| 1 | AlwaysStoppedAnimation | class | Important | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_eager_listener_mixin_test.dart, +163 |
 | 2 | Animatable | class | Important | ✅ | animation/animatable_test.dart, animation/tween_test.dart |
 | 3 | Animation | class | Essential | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_lazy_listener_mixin_test.dart, +81 |
 | 4 | AnimationBehavior | enum | Hardly Relevant | ✅ | animation/animation_behavior_test.dart |
@@ -24,7 +24,7 @@ Every name the bridges register for `animation` (49), with its tier and the corp
 | 12 | AnimationMin | class | Secondary | ✅ | animation/animation_min_test.dart, animation/animation_misc_adv_test.dart, animation/animation_status_test.dart, +3 |
 | 13 | AnimationStatus | enum | Hardly Relevant | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animation_eager_listener_mixin_test.dart, animation/animation_local_listeners_mixin_test.dart, +11 |
 | 14 | AnimationStyle | class | Important | ✅ | animation/animationstyle_test.dart, rendering/viewports_keepalive_tree_test.dart, widgets/expansible_test.dart, +2 |
-| 15 | AnimationWithParentMixin | class | Secondary | ⬜ | |
+| 15 | AnimationWithParentMixin | class | Secondary | ✅ | widgets/grid_paper_animation_parent_test.dart |
 | 16 | CatmullRomCurve | class | Hardly Relevant | ✅ | animation/catmull_rom_curve_test.dart, animation/curve_test.dart |
 | 17 | CatmullRomSpline | class | Hardly Relevant | ✅ | animation/catmull_rom_spline_test.dart, animation/curve2_d_sample_test.dart, animation/curve2_d_test.dart |
 | 18 | ColorTween | class | Hardly Relevant | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/color_tween_test.dart, +10 |
@@ -35,8 +35,8 @@ Every name the bridges register for `animation` (49), with its tier and the corp
 | 23 | Curve2D | class | Hardly Relevant | ⬜ | |
 | 24 | Curve2DSample | class | Hardly Relevant | ⬜ | |
 | 25 | CurveTween | class | Hardly Relevant | ✅ | animation/animatable_test.dart, animation/curve_tween_test.dart, animation/tween_test.dart, +5 |
-| 26 | CurvedAnimation | class | Essential | ✅ | animation/animation_misc_adv_test.dart, widgets/align_transition_test.dart, widgets/animated_list_state_test.dart, +12 |
-| 27 | Curves | class | Hardly Relevant | ✅ | animation/animatable_test.dart, animation/animation_misc_adv_test.dart, animation/animationstyle_test.dart, +135 |
+| 26 | CurvedAnimation | class | Essential | ✅ | animation/animation_misc_adv_test.dart, widgets/align_transition_test.dart, widgets/animated_list_state_test.dart, +13 |
+| 27 | Curves | class | Hardly Relevant | ✅ | animation/animatable_test.dart, animation/animation_misc_adv_test.dart, animation/animationstyle_test.dart, +136 |
 | 28 | ElasticInCurve | class | Hardly Relevant | ✅ | animation/animation_misc_adv_test.dart, animation/animationstyle_test.dart, animation/elastic_in_curve_test.dart, +2 |
 | 29 | ElasticInOutCurve | class | Hardly Relevant | ✅ | animation/elastic_in_curve_test.dart, animation/elastic_in_out_curve_test.dart, animation/elastic_out_curve_test.dart |
 | 30 | ElasticOutCurve | class | Hardly Relevant | ✅ | animation/elastic_in_curve_test.dart, animation/elastic_in_out_curve_test.dart, animation/elastic_out_curve_test.dart |

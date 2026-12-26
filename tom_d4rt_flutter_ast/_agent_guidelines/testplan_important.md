@@ -10,7 +10,7 @@ The bridged names the priority files classify as Important. Status: ✅ a script
 
 | Name | Description | Status | Scripts |
 | --- | --- | --- | --- |
-| AlwaysStoppedAnimation | Static animation value | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_eager_listener_mixin_test.dart, +162 |
+| AlwaysStoppedAnimation | Static animation value | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_eager_listener_mixin_test.dart, +163 |
 | Animatable | Base animatable | ✅ | animation/animatable_test.dart, animation/tween_test.dart |
 | AnimationStyle | Animation styling | ✅ | animation/animationstyle_test.dart, rendering/viewports_keepalive_tree_test.dart, widgets/expansible_test.dart, +2 |
 | CompoundAnimation | Combined animations | ✅ | animation/compound_animation_test.dart |
@@ -327,7 +327,7 @@ The bridged names the priority files classify as Important. Status: ✅ a script
 
 | Name | Description | Status | Scripts |
 | --- | --- | --- | --- |
-| SchedulerBinding | Scheduler binding | ✅ | scheduler/scheduler_phase_test.dart, scheduler/tickerfuture_test.dart |
+| SchedulerBinding | Scheduler binding | ✅ | scheduler/frame_timing_performance_mode_test.dart, scheduler/scheduler_phase_test.dart, scheduler/tickerfuture_test.dart |
 | TickerCanceled | Ticker cancellation | ✅ | scheduler/tickerfuture_test.dart |
 | TickerFuture | Ticker completion future | ✅ | scheduler/tickerfuture_test.dart |
 

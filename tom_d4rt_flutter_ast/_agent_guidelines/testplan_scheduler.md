@@ -4,15 +4,15 @@
 
 Every name the bridges register for `scheduler` (9), with its tier and the corpus scripts that use it. Status: ✅ a script a running corpus test sends uses the class in its code; 🟨 only scripts no running test sends (skipped or not wired) use it; ⬜ no script uses it. "Used" means named in code - not in a comment or a string, and not as a class the script declares itself.
 
-- **Exercised:** 8 of 9 (88.9%)
+- **Exercised:** 9 of 9 (100.0%)
 - **Used only by scripts no running test sends:** 0
-- **Not used by any script:** 1
+- **Not used by any script:** 0
 
 | # | Name | Kind | Tier | Status | Scripts |
 | --- | --- | --- | --- | --- | --- |
-| 1 | PerformanceModeRequestHandle | class | Secondary | ⬜ | |
+| 1 | PerformanceModeRequestHandle | class | Secondary | ✅ | scheduler/frame_timing_performance_mode_test.dart |
 | 2 | Priority | class | Secondary | ✅ | scheduler/priority_test.dart, scheduler/scheduler_misc_test.dart, scheduler/tickerfuture_test.dart |
-| 3 | SchedulerBinding | class | Important | ✅ | scheduler/scheduler_phase_test.dart, scheduler/tickerfuture_test.dart |
+| 3 | SchedulerBinding | class | Important | ✅ | scheduler/frame_timing_performance_mode_test.dart, scheduler/scheduler_phase_test.dart, scheduler/tickerfuture_test.dart |
 | 4 | SchedulerPhase | enum | Hardly Relevant | ✅ | scheduler/class_test.dart, scheduler/scheduler_misc_test.dart, scheduler/scheduler_phase_test.dart, +1 |
 | 5 | SchedulerServiceExtensions | enum | Hardly Relevant | ✅ | scheduler/scheduler_service_extensions_test.dart |
 | 6 | Ticker | class | Essential | ✅ | scheduler/tickerfuture_test.dart, widgets/animated_modal_barrier_test.dart, widgets/image_filtered_test.dart, +5 |

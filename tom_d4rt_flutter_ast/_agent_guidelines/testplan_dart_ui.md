@@ -4,9 +4,9 @@
 
 Every name the bridges register for `dart_ui` (158), with its tier and the corpus scripts that use it. Status: ✅ a script a running corpus test sends uses the class in its code; 🟨 only scripts no running test sends (skipped or not wired) use it; ⬜ no script uses it. "Used" means named in code - not in a comment or a string, and not as a class the script declares itself.
 
-- **Exercised:** 140 of 158 (88.6%)
+- **Exercised:** 142 of 158 (89.9%)
 - **Used only by scripts no running test sends:** 0
-- **Not used by any script:** 18
+- **Not used by any script:** 16
 
 | # | Name | Kind | Tier | Status | Scripts |
 | --- | --- | --- | --- | --- | --- |
@@ -31,11 +31,11 @@ Every name the bridges register for `dart_ui` (158), with its tier and the corpu
 | 19 | ClipRSuperellipseEngineLayer | class | Hardly Relevant | ✅ | dart_ui/clip_r_superellipse_engine_layer_test.dart |
 | 20 | ClipRectEngineLayer | class | Hardly Relevant | ✅ | dart_ui/clip_rect_engine_layer_test.dart |
 | 21 | Codec | class | Secondary | ✅ | dart_ui/codec_test.dart, dart_ui/image_descriptor_test.dart |
-| 22 | Color | class | Essential | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_behavior_test.dart, +2030 |
+| 22 | Color | class | Essential | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_behavior_test.dart, +2031 |
 | 23 | ColorFilter | class | Important | ✅ | dart_ui/blend_mode_test.dart, dart_ui/color_filter_engine_layer_test.dart, dart_ui/engine_layer_test.dart, +15 |
 | 24 | ColorFilterEngineLayer | class | Hardly Relevant | ✅ | dart_ui/color_filter_engine_layer_test.dart |
 | 25 | ColorSpace | enum | Hardly Relevant | ✅ | dart_ui/color_space_test.dart, retest/dart_ui/color_space_test.dart |
-| 26 | DartPerformanceMode | enum | Hardly Relevant | ✅ | dart_ui/dart_performance_mode_test.dart, scheduler/performance_mode_request_handle_test.dart |
+| 26 | DartPerformanceMode | enum | Hardly Relevant | ✅ | dart_ui/dart_performance_mode_test.dart, scheduler/frame_timing_performance_mode_test.dart, scheduler/performance_mode_request_handle_test.dart |
 | 27 | DartPluginRegistrant | class | Hardly Relevant | ✅ | dart_ui/dart_plugin_registrant_test.dart |
 | 28 | Display | class | Secondary | ✅ | dart_ui/platform_dispatcher_test.dart |
 | 29 | DisplayCornerRadii | class | Hardly Relevant | ✅ | dart_ui/display_corner_radii_test.dart |
@@ -51,10 +51,10 @@ Every name the bridges register for `dart_ui` (158), with its tier and the corpu
 | 39 | FontWeight | class | Essential | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_behavior_test.dart, +2040 |
 | 40 | FragmentProgram | class | Hardly Relevant | ✅ | dart_ui/image_sampler_slot_test.dart |
 | 41 | FragmentShader | class | Hardly Relevant | ✅ | dart_ui/image_sampler_slot_test.dart |
-| 42 | FrameData | class | Secondary | ⬜ | |
+| 42 | FrameData | class | Secondary | ✅ | scheduler/frame_timing_performance_mode_test.dart |
 | 43 | FrameInfo | class | Secondary | ✅ | dart_ui/codec_test.dart, dart_ui/image_descriptor_test.dart |
 | 44 | FramePhase | enum | Hardly Relevant | ✅ | dart_ui/frame_phase_test.dart |
-| 45 | FrameTiming | class | Secondary | ⬜ | |
+| 45 | FrameTiming | class | Secondary | ✅ | scheduler/frame_timing_performance_mode_test.dart |
 | 46 | GestureSettings | class | Secondary | ✅ | dart_ui/dart_ui_misc_adv_test.dart, dart_ui/gesture_settings_test.dart |
 | 47 | GlyphInfo | class | Important | ✅ | dart_ui/glyph_info_test.dart |
 | 48 | Gradient | class | Essential | ✅ | cupertino/magnifier_test.dart, dart_ui/clip_path_engine_layer_test.dart, dart_ui/dart_ui_paint_canvas_test.dart, +10 |
@@ -98,7 +98,7 @@ Every name the bridges register for `dart_ui` (158), with its tier and the corpu
 | 86 | PictureRecorder | class | Important | ✅ | dart_ui/image_shader_test.dart, dart_ui/picture_rasterization_exception_test.dart, dart_ui/picture_test.dart, +2 |
 | 87 | PixelFormat | enum | Hardly Relevant | ✅ | dart_ui/image_descriptor_test.dart, dart_ui/pixel_format_test.dart |
 | 88 | PlaceholderAlignment | enum | Hardly Relevant | ✅ | dart_ui/placeholder_alignment_test.dart, dart_ui/text_test.dart, painting/decoration_painter_placeholder_word_test.dart, +13 |
-| 89 | PlatformDispatcher | class | Secondary | ✅ | dart_ui/dart_ui_advanced_test.dart, dart_ui/display_test.dart, dart_ui/flutter_view_test.dart, +4 |
+| 89 | PlatformDispatcher | class | Secondary | ✅ | dart_ui/dart_ui_advanced_test.dart, dart_ui/display_test.dart, dart_ui/flutter_view_test.dart, +5 |
 | 90 | PluginUtilities | class | Hardly Relevant | ✅ | dart_ui/dart_ui_misc_adv_test.dart, dart_ui/plugin_utilities_test.dart |
 | 91 | PointMode | enum | Hardly Relevant | ✅ | cupertino/restorable_cupertino_tab_controller_test.dart, dart_ui/picture_test.dart, dart_ui/point_mode_test.dart, +3 |
 | 92 | PointerChange | enum | Hardly Relevant | ✅ | dart_ui/dart_ui_misc_adv_test.dart, dart_ui/pointer_change_test.dart, dart_ui/pointer_data_packet_test.dart, +1 |
@@ -143,7 +143,7 @@ Every name the bridges register for `dart_ui` (158), with its tier and the corpu
 | 131 | TextBox | class | Important | ✅ | dart_ui/text_data_test.dart, dart_ui/text_test.dart, services/spellcheck_test.dart, +1 |
 | 132 | TextDecoration | class | Important | ✅ | cupertino/cupertino_nav_segmented_test.dart, cupertino/cupertino_spell_check_suggestions_toolbar_test.dart, dart_ui/semantics_flag_test.dart, +94 |
 | 133 | TextDecorationStyle | enum | Hardly Relevant | ✅ | cupertino/cupertino_spell_check_suggestions_toolbar_test.dart, dart_ui/text_data_test.dart, dart_ui/text_decoration_style_test.dart, +15 |
-| 134 | TextDirection | enum | Hardly Relevant | ✅ | animation/animation_max_test.dart, animation/cubic_test.dart, cupertino/class_test.dart, +369 |
+| 134 | TextDirection | enum | Hardly Relevant | ✅ | animation/animation_max_test.dart, animation/cubic_test.dart, cupertino/class_test.dart, +370 |
 | 135 | TextHeightBehavior | class | Important | ✅ | dart_ui/text_data_test.dart, material/selectabletext_test.dart, widgets/default_text_height_behavior_test.dart, +4 |
 | 136 | TextLeadingDistribution | enum | Hardly Relevant | ✅ | dart_ui/text_data_test.dart, dart_ui/text_leading_distribution_test.dart, painting/textstyle_test.dart, +4 |
 | 137 | TextPosition | class | Important | ✅ | dart_ui/text_affinity_test.dart, dart_ui/text_data_test.dart, painting/text_painting_test.dart, +6 |
