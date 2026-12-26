@@ -4,7 +4,7 @@
 
 The bridged names the priority files classify as Secondary. Status: ✅ a script a running corpus test sends uses the class in its code; 🟨 only scripts no running test sends (skipped or not wired) use it; ⬜ no script uses it. "Used" means named in code - not in a comment or a string, and not as a class the script declares itself.
 
-- **Exercised:** 509 of 559 (91.1%)
+- **Exercised:** 516 of 559 (92.3%)
 
 ## animation (4)
 
@@ -94,25 +94,25 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 
 | Name | Description | Status | Scripts |
 | --- | --- | --- | --- |
-| BaseTapAndDragGestureRecognizer | Base tap+drag | ⬜ | |
-| DelayedMultiDragGestureRecognizer | Delayed multi-drag | ✅ | gestures/delayed_multi_drag_gesture_recognizer_test.dart, gestures/multi_drag_gesture_recognizer_test.dart, gestures/multi_drag_pointer_state_test.dart |
+| BaseTapAndDragGestureRecognizer | Base tap+drag | ✅ | gestures/drag_recognizers_test.dart |
+| DelayedMultiDragGestureRecognizer | Delayed multi-drag | ✅ | gestures/delayed_multi_drag_gesture_recognizer_test.dart, gestures/drag_recognizers_test.dart, gestures/multi_drag_gesture_recognizer_test.dart, +1 |
 | DeviceGestureSettings | Device settings | ✅ | gestures/device_gesture_settings_test.dart |
-| Drag | Drag callback | ⬜ | |
-| DragGestureRecognizer | Base drag recognizer | ⬜ | |
+| Drag | Drag callback | ✅ | gestures/drag_recognizers_test.dart |
+| DragGestureRecognizer | Base drag recognizer | ✅ | gestures/drag_recognizers_test.dart |
 | EagerGestureRecognizer | Eager recognizer | ✅ | gestures/eager_gesture_recognizer_test.dart, gestures/recognizers_test.dart, retest/widgets/android_view_surface_test.dart, +1 |
 | HorizontalMultiDragGestureRecognizer | Horizontal multi-drag | ✅ | gestures/horizontal_multi_drag_gesture_recognizer_test.dart, gestures/multi_drag_gesture_recognizer_test.dart, gestures/multi_drag_pointer_state_test.dart |
 | ImmediateMultiDragGestureRecognizer | Immediate multi-drag | ✅ | gestures/immediate_multi_drag_gesture_recognizer_test.dart, gestures/multi_drag_gesture_recognizer_test.dart, gestures/multi_drag_pointer_state_test.dart |
 | LongPressDownDetails | Long press down | ✅ | gestures/long_press_down_details_test.dart, gestures/recognizers_test.dart, widgets/gesturedetector_test.dart |
-| MultiDragGestureRecognizer | Multi-pointer drag | ⬜ | |
-| MultiDragPointerState | Multi-drag state | ⬜ | |
+| MultiDragGestureRecognizer | Multi-pointer drag | ✅ | gestures/drag_recognizers_test.dart |
+| MultiDragPointerState | Multi-drag state | ✅ | gestures/drag_recognizers_test.dart |
 | MultiTapGestureRecognizer | Multi-tap | ✅ | gestures/multi_tap_gesture_recognizer_test.dart, gestures/recognizers_test.dart |
-| PositionedGestureDetails | Positioned details | ⬜ | |
+| PositionedGestureDetails | Positioned details | ✅ | gestures/drag_recognizers_test.dart |
 | SerialTapCancelDetails | Serial tap cancel | ✅ | gestures/recognizers_test.dart, gestures/serial_tap_cancel_details_test.dart, gestures/serial_tap_gesture_recognizer_test.dart |
 | SerialTapDownDetails | Serial tap down | ✅ | gestures/recognizers_test.dart, gestures/serial_tap_down_details_test.dart, gestures/serial_tap_gesture_recognizer_test.dart |
 | SerialTapGestureRecognizer | Serial taps | ✅ | gestures/recognizers_test.dart, gestures/serial_tap_gesture_recognizer_test.dart |
 | SerialTapUpDetails | Serial tap up | ✅ | gestures/recognizers_test.dart, gestures/serial_tap_gesture_recognizer_test.dart |
 | TapAndHorizontalDragGestureRecognizer | Tap and horizontal | ✅ | gestures/tap_and_horizontal_drag_gesture_recognizer_test.dart |
-| TapAndPanGestureRecognizer | Tap and pan | ✅ | gestures/tap_and_pan_gesture_recognizer_test.dart |
+| TapAndPanGestureRecognizer | Tap and pan | ✅ | gestures/drag_recognizers_test.dart, gestures/tap_and_pan_gesture_recognizer_test.dart |
 | TapDragDownDetails | Tap drag down | ✅ | gestures/details_test.dart, gestures/tap_drag_down_details_test.dart |
 | TapDragEndDetails | Tap drag end | ✅ | gestures/tap_and_pan_gesture_recognizer_test.dart, gestures/tap_drag_end_details_test.dart |
 | TapDragStartDetails | Tap drag start | ✅ | gestures/tap_drag_start_details_test.dart |
@@ -141,7 +141,7 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 | ChipAnimationStyle | Chip animation | ⬜ | |
 | ChipAttributes | Chip attributes | ⬜ | |
 | ChipThemeData | Chip data | ✅ | material/autocomplete_chips_test.dart, material/chip_attributes_test.dart, material/chip_variants_test.dart, +7 |
-| Colors | Color constants | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_behavior_test.dart, +1697 |
+| Colors | Color constants | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_behavior_test.dart, +1700 |
 | ControlsDetails | Controls details | ✅ | material/expansion_stepper_test.dart, material/step_style_test.dart, material/stepper_test.dart |
 | DataTableSource | Data source | ✅ | material/data_table_test.dart, material/paginated_data_table_state_test.dart |
 | DataTableTheme | Table theme | ✅ | material/datarow_test.dart |
@@ -347,14 +347,14 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 | RenderSliverFillViewport | Fill viewport | ✅ | rendering/render_sliver_extent_lists_test.dart |
 | RenderSliverFixedExtentList | Fixed extent list | ✅ | rendering/render_sliver_extent_lists_test.dart |
 | RenderSliverFloatingPersistentHeader | Floating header | ✅ | rendering/render_sliver_persistent_headers_test.dart |
-| RenderSliverHelpers | Sliver helpers | ✅ | rendering/render_sliver_multi_box_adaptor_test.dart |
+| RenderSliverHelpers | Sliver helpers | ✅ | rendering/render_sliver_multi_box_adaptor_helpers_test.dart |
 | RenderSliverIgnorePointer | Sliver ignore | ✅ | rendering/render_sliver_proxies_test.dart |
-| RenderSliverMultiBoxAdaptor | Multi box adaptor | ✅ | rendering/render_sliver_multi_box_adaptor_test.dart |
+| RenderSliverMultiBoxAdaptor | Multi box adaptor | ✅ | rendering/render_sliver_multi_box_adaptor_helpers_test.dart |
 | RenderSliverOffstage | Sliver offstage | ✅ | rendering/render_sliver_proxies_test.dart |
 | RenderSliverPersistentHeader | Persistent header | ✅ | rendering/render_sliver_persistent_headers_test.dart |
 | RenderSliverPinnedPersistentHeader | Pinned header | ✅ | rendering/render_sliver_persistent_headers_test.dart |
 | RenderSliverScrollingPersistentHeader | Scrolling header | ✅ | rendering/render_sliver_persistent_headers_test.dart |
-| RenderSliverToBoxAdapter | Box adapter | ✅ | rendering/render_sliver_multi_box_adaptor_test.dart, rendering/render_sliver_proxies_test.dart, rendering/sliver_hit_entry_binding_test.dart, +1 |
+| RenderSliverToBoxAdapter | Box adapter | ✅ | rendering/render_sliver_multi_box_adaptor_helpers_test.dart, rendering/render_sliver_proxies_test.dart, rendering/sliver_hit_entry_binding_test.dart, +1 |
 | RenderSliverVariedExtentList | Varied extent list | ✅ | rendering/render_sliver_extent_lists_test.dart |
 | RenderSliverWithKeepAliveMixin | Keep alive sliver | ✅ | rendering/viewports_keepalive_tree_test.dart |
 | RenderTreeSliver | Tree sliver | ✅ | rendering/viewports_keepalive_tree_test.dart |
@@ -370,14 +370,14 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 | ShaderMaskLayer | Shader mask layer | ✅ | rendering/layers_test.dart |
 | ShapeBorderClipper | Shape clipper | ✅ | proxies/customclipper_proxy_test.dart, rendering/render_physical_offstage_test.dart, services/flutter_version_test.dart, +3 |
 | SliverGridGeometry | Grid geometry | ✅ | rendering/sliver_grid_geometry_test.dart |
-| SliverGridLayout | Grid layout | ✅ | rendering/sliver_grid_layout_test.dart |
-| SliverGridRegularTileLayout | Regular tile layout | ✅ | rendering/sliver_grid_layout_test.dart |
+| SliverGridLayout | Grid layout | ✅ | rendering/sliver_grid_regular_layout_test.dart |
+| SliverGridRegularTileLayout | Regular tile layout | ✅ | rendering/sliver_grid_regular_layout_test.dart |
 | SliverHitTestEntry | Sliver hit entry | ✅ | rendering/sliver_hit_entry_binding_test.dart |
 | SliverHitTestResult | Sliver hit test | ✅ | rendering/render_sliver_proxies_test.dart, rendering/sliver_hit_entry_binding_test.dart |
 | SliverLayoutDimensions | Layout dimensions | ✅ | rendering/render_sliver_extent_lists_test.dart, widgets/tree_sliver_state_mixin_test.dart |
 | SliverLogicalParentData | Logical sliver data | ✅ | rendering/sliver_logical_parent_data_test.dart |
 | SliverMultiBoxAdaptorParentData | Multi box data | ✅ | rendering/sliver_text_wheel_parent_data_test.dart |
-| SliverPhysicalParentData | Physical sliver data | ✅ | rendering/sliver_grid_layout_test.dart, rendering/viewports_keepalive_tree_test.dart |
+| SliverPhysicalParentData | Physical sliver data | ✅ | rendering/sliver_grid_regular_layout_test.dart, rendering/viewports_keepalive_tree_test.dart |
 | TableCellParentData | Table cell data | ✅ | rendering/box_parent_data_kinds_test.dart |
 | TextParentData | Text parent data | ✅ | rendering/sliver_text_wheel_parent_data_test.dart |
 | TextSelectionPoint | Selection point | ✅ | widgets/text_selection_controls_test.dart, widgets/text_selection_toolbar_anchors_test.dart |
@@ -427,7 +427,7 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 | PlatformViewController | View controller | ✅ | widgets/platform_view_link_surface_test.dart |
 | PlatformViewsRegistry | View registry | ✅ | services/assets_view_registry_version_test.dart |
 | PlatformViewsService | Platform views | ✅ | retest/widgets/android_view_surface_test.dart, services/platform_view_controllers_test.dart |
-| PredictiveBackEvent | Predictive back | ⬜ | |
+| PredictiveBackEvent | Predictive back | ✅ | services/predictive_back_event_decode_test.dart |
 | ProcessTextAction | Process action | ✅ | services/default_process_text_service_test.dart, services/process_text_action_test.dart |
 | ProcessTextService | Text processing | ✅ | services/default_process_text_service_test.dart |
 | RestorationManager | State restoration | ✅ | services/services_binding_test.dart, widgets/restoration_scope_test.dart |
@@ -489,7 +489,7 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 | FadeInImage | Fade-in images | ✅ | widgets/fade_in_image_test.dart |
 | FixedExtentMetrics | Extent metrics | ✅ | widgets/viewports_semantics_metrics_test.dart |
 | FixedExtentScrollController | Extent controller | ✅ | cupertino/controls_test.dart, cupertino/cupertino_picker_advanced_test.dart, cupertino/cupertino_picker_default_selection_overlay_test.dart, +3 |
-| FixedExtentScrollPhysics | Fixed extent | ✅ | widgets/list_wheel_child_builder_delegate_test.dart, widgets/list_wheel_child_delegate_test.dart, widgets/list_wheel_child_list_delegate_test.dart, +4 |
+| FixedExtentScrollPhysics | Fixed extent | ✅ | widgets/list_wheel_child_builder_delegate_test.dart, widgets/list_wheel_child_delegate_test.dart, widgets/list_wheel_child_list_delegate_test.dart, +5 |
 | GlowingOverscrollIndicator | Glow overscroll | ✅ | material/material_scroll_behavior_test.dart, widgets/android_overscroll_indicator_test.dart, widgets/glowing_overscroll_indicator_test.dart, +1 |
 | GridPaper | Grid paper | ⬜ | |
 | HtmlElementView | Web view | ✅ | widgets/html_element_view_test.dart |
@@ -505,12 +505,12 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 | KeyedSubtree | Keyed subtree | ✅ | widgets/keyedsubtree_test.dart, widgets/two_dimensional_child_manager_test.dart |
 | LeafRenderObjectElement | Leaf element | ✅ | widgets/render_object_elements_test.dart |
 | LeafRenderObjectWidget | Leaf widget | ✅ | rendering/relayout_when_system_fonts_change_mixin_test.dart, rendering/render_absorb_pointer_test.dart, widgets/leaf_render_object_widget_test.dart, +1 |
-| ListWheelChildBuilderDelegate | Builder delegate | ✅ | widgets/list_wheel_child_builder_delegate_test.dart, widgets/list_wheel_child_delegate_test.dart, widgets/list_wheel_element_test.dart, +4 |
+| ListWheelChildBuilderDelegate | Builder delegate | ✅ | widgets/list_wheel_child_builder_delegate_test.dart, widgets/list_wheel_child_delegate_test.dart, widgets/list_wheel_element_builder_test.dart, +4 |
 | ListWheelChildDelegate | Child delegate | ✅ | widgets/list_wheel_child_delegate_test.dart, widgets/list_wheel_viewport_test.dart |
 | ListWheelChildListDelegate | List delegate | ✅ | widgets/list_wheel_child_delegate_test.dart, widgets/list_wheel_child_list_delegate_test.dart, widgets/list_wheel_scroll_view_test.dart, +1 |
-| ListWheelChildLoopingListDelegate | Looping delegate | ✅ | widgets/list_wheel_child_delegate_test.dart, widgets/list_wheel_child_looping_list_delegate_test.dart, widgets/list_wheel_scroll_view_test.dart, +1 |
-| ListWheelElement | Wheel element | ✅ | widgets/list_wheel_element_test.dart |
-| ListWheelScrollView | Wheel scroll | ✅ | rendering/render_animated_size_list_wheel_test.dart, rendering/render_list_wheel_viewport_test.dart, rendering/sliver_text_wheel_parent_data_test.dart, +8 |
+| ListWheelChildLoopingListDelegate | Looping delegate | ✅ | widgets/list_wheel_child_delegate_test.dart, widgets/list_wheel_child_looping_list_delegate_test.dart, widgets/list_wheel_element_test.dart, +2 |
+| ListWheelElement | Wheel element | ✅ | widgets/list_wheel_element_builder_test.dart |
+| ListWheelScrollView | Wheel scroll | ✅ | rendering/render_animated_size_list_wheel_test.dart, rendering/render_list_wheel_viewport_test.dart, rendering/sliver_text_wheel_parent_data_test.dart, +9 |
 | ListWheelViewport | Wheel viewport | ✅ | widgets/list_wheel_viewport_test.dart |
 | MagnifierController | Magnifier control | ✅ | material/selection_area_state_test.dart, widgets/magnifier_controller_test.dart, widgets/text_magnifier_configuration_test.dart |
 | MagnifierDecoration | Magnifier decor | ✅ | widgets/magnifier_decoration_test.dart, widgets/raw_magnifier_test.dart |
@@ -518,7 +518,7 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 | MultiChildRenderObjectElement | Multi element | ✅ | widgets/render_object_elements_test.dart |
 | MultiChildRenderObjectWidget | Multi child | ✅ | rendering/render_box_container_defaults_mixin_test.dart, rendering/render_custom_layout_boxes_test.dart, widgets/render_object_element_test.dart, +1 |
 | NavigationToolbar | Nav toolbar | ✅ | widgets/navigation_toolbar_test.dart |
-| NeverScrollableScrollPhysics | Never scrollable | ✅ | animation/animatable_test.dart, animation/cubic_test.dart, cupertino/cupertino_refresh_mag_test.dart, +160 |
+| NeverScrollableScrollPhysics | Never scrollable | ✅ | animation/animatable_test.dart, animation/cubic_test.dart, cupertino/cupertino_refresh_mag_test.dart, +161 |
 | OverflowBar | Overflow bar | ✅ | material/button_bar_test.dart, material/button_bar_theme_data_test.dart, rendering/render_objects_misc_test.dart, +4 |
 | OverflowBox | Overflow box | ✅ | painting/decoration_image_painter_test.dart, rendering/debug_overflow_indicator_mixin_test.dart, rendering/layers_data_test.dart, +13 |
 | PageScrollPhysics | Page scroll | ✅ | material/carousel_scroll_physics_test.dart, material/carousel_view_test.dart, widgets/box_scroll_view_test.dart, +6 |
@@ -539,7 +539,7 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 | PlatformProvidedMenuItem | Platform item | ✅ | services/restoration_platform_test.dart |
 | PlatformViewLink | View link | ✅ | widgets/platform_view_link_surface_test.dart |
 | PlatformViewSurface | View surface | ✅ | widgets/platform_view_link_surface_test.dart |
-| PopScope | Navigation pop | ✅ | widgets/pop_entry_test.dart, widgets/pop_scope_test.dart, widgets/raw_widgets_test.dart |
+| PopScope | Navigation pop | ✅ | services/predictive_back_event_decode_test.dart, widgets/pop_entry_test.dart, widgets/pop_scope_test.dart, +1 |
 | PositionedDirectional | RTL positioned | ✅ | widgets/directionality_test.dart, widgets/positioned_directional_test.dart, widgets/positioned_test.dart, +1 |
 | PrimaryScrollController | Primary controller | ✅ | widgets/primary_scroll_controller_test.dart, widgets/scroll_behavior_test.dart, widgets/scroll_controllers_types_test.dart, +1 |
 | ProxyElement | Proxy element | ✅ | widgets/proxy_elements_test.dart |
@@ -606,7 +606,7 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 | StatelessElement | Stateless element | ✅ | widgets/component_elements_test.dart |
 | StretchingOverscrollIndicator | Stretch overscroll | ✅ | material/material_scroll_behavior_test.dart, widgets/android_overscroll_indicator_test.dart |
 | TableCell | Table cell | ✅ | rendering/box_parent_data_kinds_test.dart, widgets/table_test.dart, widgets/table_wrap_flow_test.dart |
-| TableRow | Table row | ✅ | cupertino/cupertino_linear_activity_indicator_test.dart, cupertino/dialog_test.dart, cupertino/route_test.dart, +194 |
+| TableRow | Table row | ✅ | cupertino/cupertino_linear_activity_indicator_test.dart, cupertino/dialog_test.dart, cupertino/route_test.dart, +195 |
 | TapRegion | Tap region | ✅ | retest/widgets/render_tap_region_surface_test.dart, widgets/raw_menu_anchor_group_test.dart, widgets/raw_menu_anchor_test.dart, +3 |
 | TapRegionSurface | Tap surface | ✅ | retest/widgets/render_tap_region_surface_test.dart, widgets/render_tap_region_surface_test.dart, widgets/render_tap_region_test.dart |
 | TextFieldTapRegion | Text tap region | ✅ | widgets/text_selection_overlays_test.dart |
@@ -627,7 +627,7 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 | ViewAnchor | View anchor | ✅ | widgets/views_anchor_collection_test.dart |
 | ViewCollection | View collection | ✅ | widgets/views_anchor_collection_test.dart |
 | Viewport | Viewport widget | ✅ | widgets/viewports_semantics_metrics_test.dart |
-| Widget | Widget base | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_behavior_test.dart, +2040 |
+| Widget | Widget base | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_behavior_test.dart, +2043 |
 | WidgetInspector | Widget inspector | ✅ | widgets/widget_inspector_test.dart |
 | WidgetSpan | Widget in text | ✅ | dart_ui/placeholder_alignment_test.dart, painting/inline_span_semantics_information_test.dart, painting/inline_span_test.dart, +15 |
 | WidgetsApp | Widgets app | ✅ | widgets/widgets_app_title_shared_data_test.dart |

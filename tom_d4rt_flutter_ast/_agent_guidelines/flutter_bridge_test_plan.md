@@ -16,7 +16,7 @@ Measured by `tool/testplan_report.dart` from the bridges and the corpus. A name 
 | [cupertino_ui](testplan_cupertino_ui.md) | 212 | 86 | 0 | 126 | 40.6% |
 | [dart_ui](testplan_dart_ui.md) | 158 | 140 | 0 | 18 | 88.6% |
 | [foundation](testplan_foundation.md) | 68 | 60 | 0 | 8 | 88.2% |
-| [gestures](testplan_gestures.md) | 97 | 82 | 2 | 13 | 84.5% |
+| [gestures](testplan_gestures.md) | 97 | 88 | 2 | 7 | 90.7% |
 | [intl](testplan_intl.md) | 2 | 0 | 0 | 2 | 0.0% |
 | [listen](testplan_listen.md) | 4 | 4 | 0 | 0 | 100.0% |
 | [material_ui](testplan_material_ui.md) | 566 | 378 | 0 | 188 | 66.8% |
@@ -26,10 +26,10 @@ Measured by `tool/testplan_report.dart` from the bridges and the corpus. A name 
 | [rendering](testplan_rendering.md) | 272 | 220 | 0 | 52 | 80.9% |
 | [scheduler](testplan_scheduler.md) | 9 | 8 | 0 | 1 | 88.9% |
 | [semantics](testplan_semantics.md) | 27 | 24 | 0 | 3 | 88.9% |
-| [services](testplan_services.md) | 142 | 126 | 0 | 16 | 88.7% |
+| [services](testplan_services.md) | 142 | 127 | 0 | 15 | 89.4% |
 | [vector_math](testplan_vector_math.md) | 19 | 1 | 1 | 17 | 5.3% |
 | [widgets](testplan_widgets.md) | 777 | 614 | 1 | 162 | 79.0% |
-| **Total** | **2516** | **1880** | **4** | **632** | **74.7%** |
+| **Total** | **2516** | **1887** | **4** | **625** | **75.0%** |
 
 By tier:
 
@@ -37,7 +37,7 @@ By tier:
 | --- | --- | --- | --- |
 | [Essential](testplan_essential.md) | 227 | 227 | 100.0% |
 | [Important](testplan_important.md) | 440 | 438 | 99.5% |
-| [Secondary](testplan_secondary.md) | 559 | 509 | 91.1% |
+| [Secondary](testplan_secondary.md) | 559 | 516 | 92.3% |
 | [Hardly Relevant](testplan_hardly_relevant.md) | 1290 | 706 | 54.7% |
 
 <!-- testplan_report:end -->

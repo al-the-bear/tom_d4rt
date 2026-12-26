@@ -4,23 +4,23 @@
 
 Every name the bridges register for `gestures` (97), with its tier and the corpus scripts that use it. Status: ✅ a script a running corpus test sends uses the class in its code; 🟨 only scripts no running test sends (skipped or not wired) use it; ⬜ no script uses it. "Used" means named in code - not in a comment or a string, and not as a class the script declares itself.
 
-- **Exercised:** 82 of 97 (84.5%)
+- **Exercised:** 88 of 97 (90.7%)
 - **Used only by scripts no running test sends:** 2
-- **Not used by any script:** 13
+- **Not used by any script:** 7
 
 | # | Name | Kind | Tier | Status | Scripts |
 | --- | --- | --- | --- | --- | --- |
-| 1 | BaseTapAndDragGestureRecognizer | class | Secondary | ⬜ | |
+| 1 | BaseTapAndDragGestureRecognizer | class | Secondary | ✅ | gestures/drag_recognizers_test.dart |
 | 2 | BaseTapGestureRecognizer | class | Hardly Relevant | ⬜ | |
-| 3 | DelayedMultiDragGestureRecognizer | class | Secondary | ✅ | gestures/delayed_multi_drag_gesture_recognizer_test.dart, gestures/multi_drag_gesture_recognizer_test.dart, gestures/multi_drag_pointer_state_test.dart |
+| 3 | DelayedMultiDragGestureRecognizer | class | Secondary | ✅ | gestures/delayed_multi_drag_gesture_recognizer_test.dart, gestures/drag_recognizers_test.dart, gestures/multi_drag_gesture_recognizer_test.dart, +1 |
 | 4 | DeviceGestureSettings | class | Secondary | ✅ | gestures/device_gesture_settings_test.dart |
 | 5 | DoubleTapGestureRecognizer | class | Important | ✅ | gestures/recognizers_test.dart, widgets/gesturedetector_test.dart |
-| 6 | Drag | class | Secondary | ⬜ | |
+| 6 | Drag | class | Secondary | ✅ | gestures/drag_recognizers_test.dart |
 | 7 | DragDownDetails | class | Hardly Relevant | ✅ | gestures/drag_down_details_test.dart, gestures/drag_gesture_recognizer_test.dart, gestures/gesture_callbacks_test.dart, +6 |
 | 8 | DragEndDetails | class | Essential | ✅ | gestures/details_test.dart, gestures/drag_gesture_recognizer_test.dart, gestures/drag_test.dart, +9 |
-| 9 | DragGestureRecognizer | class | Secondary | ⬜ | |
-| 10 | DragStartBehavior | enum | Hardly Relevant | ✅ | gestures/class_test.dart, gestures/drag_gesture_recognizer_test.dart, gestures/drag_start_behavior_test.dart, +8 |
-| 11 | DragStartDetails | class | Hardly Relevant | ✅ | gestures/details_test.dart, gestures/drag_gesture_recognizer_test.dart, gestures/drag_start_details_test.dart, +12 |
+| 9 | DragGestureRecognizer | class | Secondary | ✅ | gestures/drag_recognizers_test.dart |
+| 10 | DragStartBehavior | enum | Hardly Relevant | ✅ | gestures/class_test.dart, gestures/drag_gesture_recognizer_test.dart, gestures/drag_recognizers_test.dart, +9 |
+| 11 | DragStartDetails | class | Hardly Relevant | ✅ | gestures/details_test.dart, gestures/drag_gesture_recognizer_test.dart, gestures/drag_recognizers_test.dart, +13 |
 | 12 | DragUpdateDetails | class | Essential | ✅ | gestures/class_test.dart, gestures/details_test.dart, gestures/drag_gesture_recognizer_test.dart, +17 |
 | 13 | EagerGestureRecognizer | class | Secondary | ✅ | gestures/eager_gesture_recognizer_test.dart, gestures/recognizers_test.dart, retest/widgets/android_view_surface_test.dart, +1 |
 | 14 | FlutterErrorDetailsForPointerEventDispatcher | class | Hardly Relevant | ✅ | gestures/flutter_error_details_for_pointer_event_dispatcher_test.dart |
@@ -50,8 +50,8 @@ Every name the bridges register for `gestures` (97), with its tier and the corpu
 | 38 | LongPressMoveUpdateDetails | class | Essential | ✅ | gestures/details_test.dart, gestures/gesture_callbacks_adv_test.dart, gestures/gesture_callbacks_test.dart, +5 |
 | 39 | LongPressStartDetails | class | Essential | ✅ | gestures/details_test.dart, gestures/gesture_callbacks_adv_test.dart, gestures/gesture_callbacks_test.dart, +6 |
 | 40 | MacOSScrollViewFlingVelocityTracker | class | Hardly Relevant | ✅ | gestures/mac_o_s_scroll_view_fling_velocity_tracker_test.dart |
-| 41 | MultiDragGestureRecognizer | class | Secondary | ⬜ | |
-| 42 | MultiDragPointerState | class | Secondary | ⬜ | |
+| 41 | MultiDragGestureRecognizer | class | Secondary | ✅ | gestures/drag_recognizers_test.dart |
+| 42 | MultiDragPointerState | class | Secondary | ✅ | gestures/drag_recognizers_test.dart |
 | 43 | MultiTapGestureRecognizer | class | Secondary | ✅ | gestures/multi_tap_gesture_recognizer_test.dart, gestures/recognizers_test.dart |
 | 44 | MultitouchDragStrategy | enum | Hardly Relevant | ✅ | gestures/drag_gesture_recognizer_test.dart, gestures/gesture_callbacks_adv_test.dart, gestures/multitouch_drag_strategy_test.dart |
 | 45 | NativeHitTestTarget | class | Hardly Relevant | ✅ | gestures/native_hit_test_target_test.dart |
@@ -80,7 +80,7 @@ Every name the bridges register for `gestures` (97), with its tier and the corpu
 | 68 | PointerSignalResolver | class | Hardly Relevant | ✅ | gestures/pointer_signal_resolver_test.dart |
 | 69 | PointerUpEvent | class | Hardly Relevant | ✅ | gestures/gesture_arena_manager_test.dart, gestures/gesture_arena_team_test.dart, gestures/pointer_cancel_event_test.dart, +5 |
 | 70 | PolynomialFit | class | Hardly Relevant | ✅ | gestures/least_squares_solver_test.dart, gestures/polynomial_fit_test.dart |
-| 71 | PositionedGestureDetails | class | Secondary | ⬜ | |
+| 71 | PositionedGestureDetails | class | Secondary | ✅ | gestures/drag_recognizers_test.dart |
 | 72 | PrimaryPointerGestureRecognizer | class | Hardly Relevant | ⬜ | |
 | 73 | SamplingClock | class | Hardly Relevant | ⬜ | |
 | 74 | ScaleEndDetails | class | Essential | ✅ | gestures/details_test.dart, gestures/gesture_callbacks_adv_test.dart, gestures/positioned_gesture_details_test.dart, +6 |
@@ -92,7 +92,7 @@ Every name the bridges register for `gestures` (97), with its tier and the corpu
 | 80 | SerialTapGestureRecognizer | class | Secondary | ✅ | gestures/recognizers_test.dart, gestures/serial_tap_gesture_recognizer_test.dart |
 | 81 | SerialTapUpDetails | class | Secondary | ✅ | gestures/recognizers_test.dart, gestures/serial_tap_gesture_recognizer_test.dart |
 | 82 | TapAndHorizontalDragGestureRecognizer | class | Secondary | ✅ | gestures/tap_and_horizontal_drag_gesture_recognizer_test.dart |
-| 83 | TapAndPanGestureRecognizer | class | Secondary | ✅ | gestures/tap_and_pan_gesture_recognizer_test.dart |
+| 83 | TapAndPanGestureRecognizer | class | Secondary | ✅ | gestures/drag_recognizers_test.dart, gestures/tap_and_pan_gesture_recognizer_test.dart |
 | 84 | TapDownDetails | class | Essential | ✅ | gestures/details_test.dart, gestures/gesture_callbacks_adv_test.dart, gestures/gesture_callbacks_test.dart, +25 |
 | 85 | TapDragDownDetails | class | Secondary | ✅ | gestures/details_test.dart, gestures/tap_drag_down_details_test.dart |
 | 86 | TapDragEndDetails | class | Secondary | ✅ | gestures/tap_and_pan_gesture_recognizer_test.dart, gestures/tap_drag_end_details_test.dart |
@@ -105,5 +105,5 @@ Every name the bridges register for `gestures` (97), with its tier and the corpu
 | 93 | Velocity | class | Important | ✅ | gestures/class_test.dart, gestures/details_test.dart, gestures/drag_test.dart, +6 |
 | 94 | VelocityEstimate | class | Hardly Relevant | ✅ | gestures/velocity_drag_test.dart |
 | 95 | VelocityTracker | class | Hardly Relevant | ✅ | gestures/i_o_s_scroll_view_fling_velocity_tracker_test.dart, gestures/velocity_drag_test.dart |
-| 96 | VerticalDragGestureRecognizer | class | Important | ✅ | gestures/drag_gesture_recognizer_test.dart, gestures/one_sequence_gesture_recognizer_test.dart, gestures/recognizers_test.dart, +3 |
+| 96 | VerticalDragGestureRecognizer | class | Important | ✅ | gestures/drag_gesture_recognizer_test.dart, gestures/drag_recognizers_test.dart, gestures/one_sequence_gesture_recognizer_test.dart, +4 |
 | 97 | VerticalMultiDragGestureRecognizer | class | Secondary | ✅ | gestures/multi_drag_gesture_recognizer_test.dart, gestures/multi_drag_pointer_state_test.dart, gestures/vertical_multi_drag_gesture_recognizer_test.dart |

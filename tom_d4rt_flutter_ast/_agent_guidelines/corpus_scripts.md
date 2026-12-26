@@ -42,6 +42,12 @@ it.
   `gestures`, `material`, `cupertino`, ...). Write one script per class, or one
   per small group of classes that belong together (an entry and its abstract
   base, a widget and its theme).
+- **The name must be free.** The corpus already holds about 2,000 scripts, and
+  a class still ⬜ often has one that names it only in comments and strings.
+  Check that the path does not exist (`ls`, or `git status` showing the new file
+  as `A` / `??`, never `M`) before writing; overwriting an existing script
+  silently changes what its own driver sends. Pick a more specific name instead
+  (`<class>_<aspect>_test.dart`).
 - **Header:** `// ignore_for_file: avoid_print` (plus any other lint the script
   needs to silence), then a comment that says what the class is and what the
   script does with it, in two to five lines.

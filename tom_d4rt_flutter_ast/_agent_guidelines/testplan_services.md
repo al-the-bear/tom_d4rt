@@ -4,9 +4,9 @@
 
 Every name the bridges register for `services` (142), with its tier and the corpus scripts that use it. Status: ✅ a script a running corpus test sends uses the class in its code; 🟨 only scripts no running test sends (skipped or not wired) use it; ⬜ no script uses it. "Used" means named in code - not in a comment or a string, and not as a class the script declares itself.
 
-- **Exercised:** 126 of 142 (88.7%)
+- **Exercised:** 127 of 142 (89.4%)
 - **Used only by scripts no running test sends:** 0
-- **Not used by any script:** 16
+- **Not used by any script:** 15
 
 | # | Name | Kind | Tier | Status | Scripts |
 | --- | --- | --- | --- | --- | --- |
@@ -91,7 +91,7 @@ Every name the bridges register for `services` (142), with its tier and the corp
 | 79 | PlatformViewController | class | Secondary | ✅ | widgets/platform_view_link_surface_test.dart |
 | 80 | PlatformViewsRegistry | class | Secondary | ✅ | services/assets_view_registry_version_test.dart |
 | 81 | PlatformViewsService | class | Secondary | ✅ | retest/widgets/android_view_surface_test.dart, services/platform_view_controllers_test.dart |
-| 82 | PredictiveBackEvent | class | Secondary | ⬜ | |
+| 82 | PredictiveBackEvent | class | Secondary | ✅ | services/predictive_back_event_decode_test.dart |
 | 83 | ProcessTextAction | class | Secondary | ✅ | services/default_process_text_service_test.dart, services/process_text_action_test.dart |
 | 84 | ProcessTextService | class | Secondary | ✅ | services/default_process_text_service_test.dart |
 | 85 | RawFloatingCursorPoint | class | Hardly Relevant | ✅ | services/raw_floating_cursor_point_test.dart |

@@ -311,9 +311,9 @@ void main() {
     });
     // RenderSliverMultiBoxAdaptor, RenderSliverHelpers (also checked in the
     // item builders)
-    test('rendering/render_sliver_multi_box_adaptor_test.dart', () async {
+    test('rendering/render_sliver_multi_box_adaptor_helpers_test.dart', () async {
       final result = await SendTestRunner.send(
-        'rendering/render_sliver_multi_box_adaptor_test.dart',
+        'rendering/render_sliver_multi_box_adaptor_helpers_test.dart',
       );
       SendTestRunner.expectSuccess(result);
       expect(
@@ -355,9 +355,9 @@ void main() {
 
   group('Rendering: viewports and grid layout (addtest_extended9)', () {
     // SliverGridRegularTileLayout, SliverGridLayout, SliverPhysicalParentData
-    test('rendering/sliver_grid_layout_test.dart', () async {
+    test('rendering/sliver_grid_regular_layout_test.dart', () async {
       final result = await SendTestRunner.send(
-        'rendering/sliver_grid_layout_test.dart',
+        'rendering/sliver_grid_regular_layout_test.dart',
       );
       SendTestRunner.expectSuccess(result);
       expect(
@@ -554,9 +554,9 @@ void main() {
       );
     });
     // ListWheelElement (checked by throwing in the wheel builder)
-    test('widgets/list_wheel_element_test.dart', () async {
+    test('widgets/list_wheel_element_builder_test.dart', () async {
       final result = await SendTestRunner.send(
-        'widgets/list_wheel_element_test.dart',
+        'widgets/list_wheel_element_builder_test.dart',
       );
       SendTestRunner.expectSuccess(result);
       expect(
@@ -801,6 +801,45 @@ void main() {
           'scribe check kept: true',
           'undo client is absent or a client: true',
           'checked in the Builders below',
+        ]),
+      );
+    });
+  });
+
+  group('Gestures: drag recognizers (addtest_extended20)', () {
+    // DragGestureRecognizer, BaseTapAndDragGestureRecognizer,
+    // MultiDragGestureRecognizer, MultiDragPointerState, Drag,
+    // PositionedGestureDetails
+    test('gestures/drag_recognizers_test.dart', () async {
+      final result = await SendTestRunner.send(
+        'gestures/drag_recognizers_test.dart',
+      );
+      SendTestRunner.expectSuccess(result);
+      expect(
+        result.output,
+        containsAll(<String>[
+          'dragStartBehavior: DragStartBehavior.down',
+          'minFlingDistance: 30.0',
+          'maxConsecutiveTap: 2',
+          'multi delay: 0:00:00.300000',
+          'startDrag gives Drag? from Offset: true',
+          'details global: Offset(40.0, 50.0), local: Offset(4.0, 5.0)',
+        ]),
+      );
+    });
+    // PredictiveBackEvent (services)
+    test('services/predictive_back_event_decode_test.dart', () async {
+      final result = await SendTestRunner.send(
+        'services/predictive_back_event_decode_test.dart',
+      );
+      SendTestRunner.expectSuccess(result);
+      expect(
+        result.output,
+        containsAll(<String>[
+          'swipe touchOffset: Offset(12.0, 300.0)',
+          'swipe progress: 0.25, edge: SwipeEdge.left',
+          'swipe isButtonEvent: false',
+          'button isButtonEvent: true',
         ]),
       );
     });
