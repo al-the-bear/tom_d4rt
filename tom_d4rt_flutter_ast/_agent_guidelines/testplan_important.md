@@ -300,7 +300,7 @@ The bridged names the priority files classify as Important. Status: ✅ a script
 | RenderListBody | List body | ✅ | rendering/render_list_body_wrap_test.dart |
 | RenderOpacity | Opacity render | ✅ | rendering/render_proxy_boxes_test.dart |
 | RenderParagraph | Text render | ✅ | rendering/render_paragraph_image_table_test.dart |
-| RenderProxyBox | Proxy render box | ✅ | rendering/render_paint_effect_proxies_test.dart, rendering/render_physical_offstage_test.dart, rendering/render_shrink_wrapping_viewport_test.dart, +1 |
+| RenderProxyBox | Proxy render box | ✅ | rendering/render_meta_annotated_test.dart, rendering/render_paint_effect_proxies_test.dart, rendering/render_physical_offstage_test.dart, +3 |
 | RenderShiftedBox | Shifted box | ✅ | widgets/render_object_widget_test.dart |
 | RenderSliver | Base sliver | ✅ | rendering/render_slivers_test.dart |
 | RenderSliverGrid | Sliver grid | ✅ | rendering/render_slivers_test.dart |
@@ -369,8 +369,8 @@ The bridged names the priority files classify as Important. Status: ✅ a script
 | StandardMethodCodec | Standard codec | ✅ | retest/services/method_codec_test.dart, services/channels_test.dart, services/codecs_test.dart, +2 |
 | StringCodec | String codec | ✅ | services/channels_test.dart, services/codecs_test.dart, services/message_codec_test.dart, +1 |
 | SystemMouseCursor | System cursors | ✅ | services/system_mouse_cursor_test.dart |
-| SystemMouseCursors | Cursor constants | ✅ | gestures/gesture_callbacks_adv_test.dart, gestures/pointer_hover_event_test.dart, material/bottomnavigationbar_test.dart, +20 |
-| SystemUiOverlayStyle | Status bar styling | ✅ | cupertino/form_test.dart, material/appbar_themes_test.dart, painting/image_cache_test.dart, +7 |
+| SystemMouseCursors | Cursor constants | ✅ | gestures/gesture_callbacks_adv_test.dart, gestures/pointer_hover_event_test.dart, material/bottomnavigationbar_test.dart, +21 |
+| SystemUiOverlayStyle | Status bar styling | ✅ | cupertino/form_test.dart, material/appbar_themes_test.dart, painting/image_cache_test.dart, +8 |
 | TextBoundary | Text boundaries | ✅ | services/text_boundary_test.dart |
 | TextEditingDelta | Editing changes | ✅ | services/text_editing_delta_test.dart |
 

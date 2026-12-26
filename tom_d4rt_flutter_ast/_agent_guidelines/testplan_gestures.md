@@ -60,7 +60,7 @@ Every name the bridges register for `gestures` (97), with its tier and the corpu
 | 48 | PanGestureRecognizer | class | Important | ✅ | gestures/drag_gesture_recognizer_test.dart, gestures/one_sequence_gesture_recognizer_test.dart, gestures/recognizers_test.dart, +3 |
 | 49 | PointerAddedEvent | class | Hardly Relevant | ✅ | gestures/pointer_added_event_test.dart, gestures/pointer_event_resampler_test.dart |
 | 50 | PointerCancelEvent | class | Hardly Relevant | ✅ | gestures/pointer_cancel_event_test.dart, gestures/tap_force_test.dart, rendering/render_pointer_listener_test.dart, +1 |
-| 51 | PointerDownEvent | class | Hardly Relevant | ✅ | gestures/flutter_error_details_for_pointer_event_dispatcher_test.dart, gestures/gesture_arena_manager_test.dart, gestures/gesture_arena_team_test.dart, +13 |
+| 51 | PointerDownEvent | class | Hardly Relevant | ✅ | gestures/flutter_error_details_for_pointer_event_dispatcher_test.dart, gestures/gesture_arena_manager_test.dart, gestures/gesture_arena_team_test.dart, +14 |
 | 52 | PointerEnterEvent | class | Hardly Relevant | ✅ | gestures/details_test.dart, gestures/gesture_callbacks_adv_test.dart, gestures/pointer_enter_event_test.dart, +4 |
 | 53 | PointerEvent | class | Hardly Relevant | ✅ | gestures/hit_testable_test.dart, gestures/pointer_event_resampler_test.dart, gestures/pointer_move_event_test.dart, +4 |
 | 54 | PointerEventConverter | class | Hardly Relevant | ⬜ | |

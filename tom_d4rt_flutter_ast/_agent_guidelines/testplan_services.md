@@ -119,13 +119,13 @@ Every name the bridges register for `services` (142), with its tier and the corp
 | 107 | SystemContextMenuClient | class | Hardly Relevant | ⬜ | |
 | 108 | SystemContextMenuController | class | Hardly Relevant | ⬜ | |
 | 109 | SystemMouseCursor | class | Important | ✅ | services/system_mouse_cursor_test.dart |
-| 110 | SystemMouseCursors | class | Important | ✅ | gestures/gesture_callbacks_adv_test.dart, gestures/pointer_hover_event_test.dart, material/bottomnavigationbar_test.dart, +20 |
+| 110 | SystemMouseCursors | class | Important | ✅ | gestures/gesture_callbacks_adv_test.dart, gestures/pointer_hover_event_test.dart, material/bottomnavigationbar_test.dart, +21 |
 | 111 | SystemNavigator | class | Essential | ✅ | services/system_chrome_navigator_sound_test.dart |
 | 112 | SystemSound | class | Essential | ✅ | services/system_chrome_navigator_sound_test.dart |
 | 113 | SystemSoundType | enum | Hardly Relevant | ✅ | services/system_chrome_navigator_sound_test.dart, services/system_sound_type_test.dart |
 | 114 | SystemUiMode | enum | Hardly Relevant | ✅ | services/services_advanced_test.dart, services/system_chrome_test.dart, services/system_ui_mode_test.dart |
 | 115 | SystemUiOverlay | enum | Hardly Relevant | ✅ | services/system_chrome_test.dart, services/system_ui_overlay_test.dart, widgets/restorable_values_test.dart |
-| 116 | SystemUiOverlayStyle | class | Important | ✅ | cupertino/form_test.dart, material/appbar_themes_test.dart, painting/image_cache_test.dart, +7 |
+| 116 | SystemUiOverlayStyle | class | Important | ✅ | cupertino/form_test.dart, material/appbar_themes_test.dart, painting/image_cache_test.dart, +8 |
 | 117 | TextBoundary | class | Important | ✅ | services/text_boundary_test.dart |
 | 118 | TextCapitalization | enum | Hardly Relevant | ✅ | cupertino/form_test.dart, cupertino/list_test.dart, services/text_capitalization_test.dart, +4 |
 | 119 | TextEditingDelta | class | Important | ✅ | services/text_editing_delta_test.dart |
