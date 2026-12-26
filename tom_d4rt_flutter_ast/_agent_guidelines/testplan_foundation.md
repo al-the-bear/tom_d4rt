@@ -4,15 +4,15 @@
 
 Every name the bridges register for `foundation` (68), with its tier and the corpus scripts that use it. Status: ✅ a script a running corpus test sends uses the class in its code; 🟨 only scripts no running test sends (skipped or not wired) use it; ⬜ no script uses it. "Used" means named in code - not in a comment or a string, and not as a class the script declares itself.
 
-- **Exercised:** 54 of 68 (79.4%)
+- **Exercised:** 55 of 68 (80.9%)
 - **Used only by scripts no running test sends:** 0
-- **Not used by any script:** 14
+- **Not used by any script:** 13
 
 | # | Name | Kind | Tier | Status | Scripts |
 | --- | --- | --- | --- | --- | --- |
 | 1 | AggregatedTimedBlock | class | Secondary | ✅ | foundation/aggregated_timed_block_test.dart, foundation/aggregated_timings_test.dart |
 | 2 | AggregatedTimings | class | Secondary | ✅ | foundation/aggregated_timings_test.dart |
-| 3 | BindingBase | class | Important | ⬜ | |
+| 3 | BindingBase | class | Important | ✅ | services/services_binding_test.dart |
 | 4 | BitField | class | Secondary | ✅ | foundation/bit_field_test.dart, foundation/foundation_misc_adv_test.dart |
 | 5 | CachingIterable | class | Hardly Relevant | ✅ | foundation/caching_iterable_test.dart |
 | 6 | Category | class | Hardly Relevant | ⬜ | |

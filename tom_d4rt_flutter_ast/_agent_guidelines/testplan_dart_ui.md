@@ -98,7 +98,7 @@ Every name the bridges register for `dart_ui` (158), with its tier and the corpu
 | 86 | PictureRecorder | class | Important | ✅ | dart_ui/picture_rasterization_exception_test.dart, dart_ui/picture_test.dart, rendering/picture_layer_test.dart, +1 |
 | 87 | PixelFormat | enum | Hardly Relevant | ✅ | dart_ui/image_descriptor_test.dart, dart_ui/pixel_format_test.dart |
 | 88 | PlaceholderAlignment | enum | Hardly Relevant | ✅ | dart_ui/placeholder_alignment_test.dart, dart_ui/text_test.dart, painting/inline_span_test.dart, +12 |
-| 89 | PlatformDispatcher | class | Secondary | ✅ | dart_ui/dart_ui_advanced_test.dart, dart_ui/display_test.dart, dart_ui/flutter_view_test.dart, +3 |
+| 89 | PlatformDispatcher | class | Secondary | ✅ | dart_ui/dart_ui_advanced_test.dart, dart_ui/display_test.dart, dart_ui/flutter_view_test.dart, +4 |
 | 90 | PluginUtilities | class | Hardly Relevant | ✅ | dart_ui/dart_ui_misc_adv_test.dart, dart_ui/plugin_utilities_test.dart |
 | 91 | PointMode | enum | Hardly Relevant | ✅ | cupertino/restorable_cupertino_tab_controller_test.dart, dart_ui/picture_test.dart, dart_ui/point_mode_test.dart, +3 |
 | 92 | PointerChange | enum | Hardly Relevant | ✅ | dart_ui/dart_ui_misc_adv_test.dart, dart_ui/pointer_change_test.dart, dart_ui/pointer_data_packet_test.dart, +1 |
@@ -143,7 +143,7 @@ Every name the bridges register for `dart_ui` (158), with its tier and the corpu
 | 131 | TextBox | class | Important | ✅ | dart_ui/text_data_test.dart, dart_ui/text_test.dart, services/spellcheck_test.dart, +1 |
 | 132 | TextDecoration | class | Important | ✅ | cupertino/cupertino_nav_segmented_test.dart, cupertino/cupertino_spell_check_suggestions_toolbar_test.dart, dart_ui/semantics_flag_test.dart, +94 |
 | 133 | TextDecorationStyle | enum | Hardly Relevant | ✅ | cupertino/cupertino_spell_check_suggestions_toolbar_test.dart, dart_ui/text_data_test.dart, dart_ui/text_decoration_style_test.dart, +15 |
-| 134 | TextDirection | enum | Hardly Relevant | ✅ | animation/animation_max_test.dart, animation/cubic_test.dart, cupertino/class_test.dart, +359 |
+| 134 | TextDirection | enum | Hardly Relevant | ✅ | animation/animation_max_test.dart, animation/cubic_test.dart, cupertino/class_test.dart, +362 |
 | 135 | TextHeightBehavior | class | Important | ✅ | dart_ui/text_data_test.dart, material/selectabletext_test.dart, widgets/default_text_height_behavior_test.dart, +4 |
 | 136 | TextLeadingDistribution | enum | Hardly Relevant | ✅ | dart_ui/text_data_test.dart, dart_ui/text_leading_distribution_test.dart, painting/textstyle_test.dart, +4 |
 | 137 | TextPosition | class | Important | ✅ | dart_ui/text_affinity_test.dart, dart_ui/text_data_test.dart, painting/text_painting_test.dart, +6 |

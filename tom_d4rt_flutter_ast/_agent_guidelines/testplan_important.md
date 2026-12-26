@@ -4,7 +4,7 @@
 
 The bridged names the priority files classify as Important. Status: ✅ a script a running corpus test sends uses the class in its code; 🟨 only scripts no running test sends (skipped or not wired) use it; ⬜ no script uses it. "Used" means named in code - not in a comment or a string, and not as a class the script declares itself.
 
-- **Exercised:** 400 of 440 (90.9%)
+- **Exercised:** 406 of 440 (92.3%)
 
 ## animation (10)
 
@@ -85,7 +85,7 @@ The bridged names the priority files classify as Important. Status: ✅ a script
 
 | Name | Description | Status | Scripts |
 | --- | --- | --- | --- |
-| BindingBase | Binding base class | ⬜ | |
+| BindingBase | Binding base class | ✅ | services/services_binding_test.dart |
 | DiagnosticPropertiesBuilder | Building diagnostics | ✅ | foundation/class_test.dart, foundation/diagnosticable_test.dart, foundation/diagnosticable_tree_mixin_test.dart, +7 |
 | DiagnosticsNode | Debug diagnostics | ✅ | foundation/class_test.dart, foundation/diagnostic_level_test.dart, foundation/diagnosticable_tree_mixin_test.dart, +11 |
 | ErrorDescription | Error description | ✅ | foundation/error_test.dart, gestures/flutter_error_details_for_pointer_event_dispatcher_test.dart |
@@ -336,12 +336,12 @@ The bridged names the priority files classify as Important. Status: ✅ a script
 | Name | Description | Status | Scripts |
 | --- | --- | --- | --- |
 | AttributedString | Attributed text | ✅ | semantics/attributed_string_property_test.dart, semantics/semantics_config_test.dart, semantics/semantics_data_test.dart, +2 |
-| OrdinalSortKey | Numeric sort key | ✅ | dart_ui/semantics_update_test.dart, rendering/render_indexed_semantics_test.dart, semantics/class_test.dart, +2 |
-| SemanticsData | Accessibility data | ⬜ | |
+| OrdinalSortKey | Numeric sort key | ✅ | dart_ui/semantics_update_test.dart, rendering/render_indexed_semantics_test.dart, semantics/class_test.dart, +3 |
+| SemanticsData | Accessibility data | ✅ | semantics/semantics_node_data_test.dart |
 | SemanticsHintOverrides | Hint overrides | ✅ | semantics/semantics_data_test.dart |
-| SemanticsOwner | Semantics tree owner | ⬜ | |
-| SemanticsService | Accessibility services | ⬜ | |
-| SemanticsSortKey | Sort ordering | ⬜ | |
+| SemanticsOwner | Semantics tree owner | ✅ | semantics/semantics_owner_test.dart |
+| SemanticsService | Accessibility services | ✅ | semantics/semantics_sort_key_service_test.dart |
+| SemanticsSortKey | Sort ordering | ✅ | semantics/semantics_sort_key_service_test.dart |
 | SemanticsTag | Tagging for semantics | ✅ | semantics/semantics_data_test.dart |
 
 ## services (25)
@@ -353,7 +353,7 @@ The bridged names the priority files classify as Important. Status: ✅ a script
 | CharacterBoundary | Character bounds | ✅ | services/textboundary_test.dart |
 | DocumentBoundary | Document bounds | ✅ | services/textboundary_test.dart |
 | EventChannel | Stream events | ✅ | services/channels_test.dart, services/platform_channels_test.dart |
-| HardwareKeyboard | Keyboard events | ✅ | services/key_events_test.dart, services/keyboard_test.dart, widgets/keyboard_listener_test.dart, +2 |
+| HardwareKeyboard | Keyboard events | ✅ | services/key_events_test.dart, services/keyboard_test.dart, services/services_binding_test.dart, +3 |
 | JSONMessageCodec | JSON messages | ✅ | services/channels_test.dart, services/codecs_test.dart, services/message_codec_test.dart, +1 |
 | JSONMethodCodec | JSON codec | ✅ | retest/services/method_codec_test.dart, services/channels_test.dart, services/codecs_test.dart, +2 |
 | KeyboardInsertedContent | Keyboard content | ⬜ | |
@@ -363,7 +363,7 @@ The bridged names the priority files classify as Important. Status: ✅ a script
 | OptionalMethodChannel | Optional methods | ✅ | services/platform_channels_test.dart |
 | ParagraphBoundary | Paragraph bounds | ✅ | services/textboundary_test.dart |
 | PhysicalKeyboardKey | Physical keys | ✅ | services/key_events_test.dart, services/key_helper_test.dart, services/key_message_test.dart, +10 |
-| ServicesBinding | Services binding | ⬜ | |
+| ServicesBinding | Services binding | ✅ | services/services_binding_test.dart |
 | SpellCheckResults | Spell check | ✅ | services/spellcheck_test.dart, services/suggestion_span_test.dart |
 | StandardMessageCodec | Standard messages | ✅ | rendering/render_app_kit_view_test.dart, rendering/render_darwin_platform_view_test.dart, retest/widgets/android_view_surface_test.dart, +5 |
 | StandardMethodCodec | Standard codec | ✅ | retest/services/method_codec_test.dart, services/channels_test.dart, services/codecs_test.dart, +2 |
@@ -490,7 +490,7 @@ The bridged names the priority files classify as Important. Status: ✅ a script
 | ScaleTransition | Scale animation | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, material/pageroute_test.dart, +15 |
 | ScrollController | Scroll control | ✅ | material/carousel_view_test.dart, material/material_scroll_behavior_test.dart, material/rawscrollbar_test.dart, +76 |
 | ScrollNotification | Scroll notification | ✅ | material/rawscrollbar_test.dart, rendering/hit_test_behavior_test.dart, rendering/render_proxy_sliver_test.dart, +16 |
-| Semantics | Accessibility | ✅ | dart_ui/semantics_flag_test.dart, dart_ui/semantics_update_test.dart, material/tooltip_feedback_test.dart, +28 |
+| Semantics | Accessibility | ✅ | dart_ui/semantics_flag_test.dart, dart_ui/semantics_update_test.dart, material/tooltip_feedback_test.dart, +30 |
 | Shortcuts | Keyboard shortcuts | ✅ | retest/widgets/default_text_editing_shortcuts_test.dart, services/key_events_test.dart, widgets/action_listener_test.dart, +19 |
 | SizeTransition | Size animation | ✅ | animation/alwaysstoppedanimation_test.dart, widgets/animated_switcher_test.dart, widgets/animatedgrid_test.dart, +5 |
 | SlideTransition | Slide animation | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, material/pageroute_test.dart, +10 |

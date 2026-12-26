@@ -4,9 +4,9 @@
 
 Every name the bridges register for `services` (142), with its tier and the corpus scripts that use it. Status: ✅ a script a running corpus test sends uses the class in its code; 🟨 only scripts no running test sends (skipped or not wired) use it; ⬜ no script uses it. "Used" means named in code - not in a comment or a string, and not as a class the script declares itself.
 
-- **Exercised:** 96 of 142 (67.6%)
+- **Exercised:** 98 of 142 (69.0%)
 - **Used only by scripts no running test sends:** 0
-- **Not used by any script:** 46
+- **Not used by any script:** 44
 
 | # | Name | Kind | Tier | Status | Scripts |
 | --- | --- | --- | --- | --- | --- |
@@ -26,7 +26,7 @@ Every name the bridges register for `services` (142), with its tier and the corp
 | 14 | AutofillScopeMixin | class | Hardly Relevant | ⬜ | |
 | 15 | BasicMessageChannel | class | Important | ✅ | services/channels_test.dart, services/platform_channels_test.dart |
 | 16 | BinaryCodec | class | Important | ✅ | services/channels_test.dart, services/codecs_test.dart, services/message_codec_test.dart, +1 |
-| 17 | BinaryMessenger | class | Hardly Relevant | ⬜ | |
+| 17 | BinaryMessenger | class | Hardly Relevant | ✅ | services/services_binding_test.dart |
 | 18 | BrowserContextMenu | class | Secondary | ⬜ | |
 | 19 | CachingAssetBundle | class | Secondary | ⬜ | |
 | 20 | CharacterBoundary | class | Important | ✅ | services/textboundary_test.dart |
@@ -47,7 +47,7 @@ Every name the bridges register for `services` (142), with its tier and the corp
 | 35 | FlutterVersion | class | Secondary | ⬜ | |
 | 36 | FontLoader | class | Secondary | ✅ | services/font_loader_test.dart |
 | 37 | HapticFeedback | class | Essential | ✅ | cupertino/cupertino_text_selection_handle_controls_test.dart, material/popup_menu_item_test.dart, widgets/tooltip_window_test.dart |
-| 38 | HardwareKeyboard | class | Important | ✅ | services/key_events_test.dart, services/keyboard_test.dart, widgets/keyboard_listener_test.dart, +2 |
+| 38 | HardwareKeyboard | class | Important | ✅ | services/key_events_test.dart, services/keyboard_test.dart, services/services_binding_test.dart, +3 |
 | 39 | HybridAndroidViewController | class | Secondary | ⬜ | |
 | 40 | IOSSystemContextMenuItemData | class | Hardly Relevant | ✅ | services/i_o_s_system_context_menu_item_data_custom_test.dart, services/i_o_s_system_context_menu_item_data_live_text_test.dart, services/i_o_s_system_context_menu_item_data_paste_test.dart, +1 |
 | 41 | IOSSystemContextMenuItemDataCopy | class | Hardly Relevant | ✅ | services/i_o_s_system_context_menu_item_data_copy_test.dart, services/i_o_s_system_context_menu_item_data_custom_test.dart, services/i_o_s_system_context_menu_item_data_live_text_test.dart, +2 |
@@ -96,13 +96,13 @@ Every name the bridges register for `services` (142), with its tier and the corp
 | 84 | ProcessTextService | class | Secondary | ✅ | services/default_process_text_service_test.dart |
 | 85 | RawFloatingCursorPoint | class | Hardly Relevant | ✅ | services/raw_floating_cursor_point_test.dart |
 | 86 | RestorationBucket | class | Hardly Relevant | ✅ | widgets/restorable_bool_test.dart, widgets/restorable_date_time_n_test.dart, widgets/restorable_date_time_test.dart, +15 |
-| 87 | RestorationManager | class | Secondary | ✅ | widgets/restoration_scope_test.dart |
+| 87 | RestorationManager | class | Secondary | ✅ | services/services_binding_test.dart, widgets/restoration_scope_test.dart |
 | 88 | ScribbleClient | class | Hardly Relevant | ⬜ | |
 | 89 | Scribe | class | Secondary | ⬜ | |
 | 90 | SelectionChangedCause | enum | Hardly Relevant | ✅ | material/selection_area_state_test.dart, material/selection_area_test.dart, retest/widgets/replace_text_intent_test.dart, +12 |
 | 91 | SelectionRect | class | Hardly Relevant | ✅ | services/selection_rect_test.dart |
 | 92 | SensitiveContentService | class | Hardly Relevant | ⬜ | |
-| 93 | ServicesBinding | class | Important | ⬜ | |
+| 93 | ServicesBinding | class | Important | ✅ | services/services_binding_test.dart |
 | 94 | ServicesServiceExtensions | enum | Hardly Relevant | ✅ | services/services_service_extensions_test.dart |
 | 95 | SmartDashesType | enum | Hardly Relevant | ✅ | services/smart_quotes_type_test.dart, services/text_input_configuration_test.dart, widgets/editable_text_misc_test.dart, +1 |
 | 96 | SmartQuotesType | enum | Hardly Relevant | ✅ | services/smart_quotes_type_test.dart, services/text_input_configuration_test.dart, widgets/editable_text_misc_test.dart, +1 |

@@ -263,4 +263,73 @@ void main() {
       );
     });
   });
+
+  group('Semantics and bindings (addtest_base8)', () {
+    // SemanticsNode, SemanticsData
+    test('semantics/semantics_node_data_test.dart', () async {
+      final result = await SendTestRunner.send(
+        'semantics/semantics_node_data_test.dart',
+      );
+      SendTestRunner.expectSuccess(result);
+      expect(
+        result.output,
+        containsAll(<String>[
+          'child label: Save',
+          'parent children: 1',
+          'child parent is parent: true',
+          'data rect: Rect.fromLTRB(0.0, 0.0, 80.0, 24.0)',
+          'same data twice: true',
+        ]),
+      );
+    });
+    // SemanticsOwner
+    test('semantics/semantics_owner_test.dart', () async {
+      final result = await SendTestRunner.send(
+        'semantics/semantics_owner_test.dart',
+      );
+      SendTestRunner.expectSuccess(result);
+      expect(
+        result.output,
+        containsAll(<String>[
+          'root is rootSemanticsNode: true',
+          'item owner is owner: true',
+          'lookup by id: Item',
+          'updates sent: 1',
+        ]),
+      );
+    });
+    // SemanticsSortKey, SemanticsService
+    test('semantics/semantics_sort_key_service_test.dart', () async {
+      final result = await SendTestRunner.send(
+        'semantics/semantics_sort_key_service_test.dart',
+      );
+      SendTestRunner.expectSuccess(result);
+      expect(
+        result.output,
+        containsAll(<String>[
+          'first is SemanticsSortKey: true',
+          'first vs second: -1',
+          'second vs first: 1',
+          'announcement is a Future: true',
+        ]),
+      );
+    });
+    // BindingBase, ServicesBinding
+    test('services/services_binding_test.dart', () async {
+      final result = await SendTestRunner.send(
+        'services/services_binding_test.dart',
+      );
+      SendTestRunner.expectSuccess(result);
+      expect(
+        result.output,
+        containsAll(<String>[
+          'widgets binding is BindingBase: true',
+          'is ServicesBinding: true',
+          'same instance: true',
+          'keyboard is HardwareKeyboard: true',
+          'restorationManager is RestorationManager: true',
+        ]),
+      );
+    });
+  });
 }
