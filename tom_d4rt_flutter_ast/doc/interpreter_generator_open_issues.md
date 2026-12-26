@@ -471,7 +471,9 @@ automatically.
 **Repro:** `open_issues/c1_curve_subclass_proxy_test.dart` and `open_issues/c1_notched_shape_subclass_proxy_test.dart` — both **red**, correct while open (measured 2026-09-23, `tom_d4rt_ast` 0.65.0).
 **Open targets** (no proxy registered, so script subclasses still fail to cross
 to native): `Curve` (U3), `NotchedShape` / `FloatingActionButtonLocation` (U5),
-`Enum` (U8), `RouteAware` (U9), `HitTestTarget` (U11). ~33 proxies exist but are
+`Enum` (U8), `RouteAware` (U9), `HitTestTarget` (U11), `GestureArenaMember`
+(05b_addtest_base7) and `AnimatedWidget` (cluster GEN-138 in
+`interpreter_issues.md`). ~33 proxies exist but are
 hand-written one-per-type. *Fix:* generator auto-emits an interface proxy for any
 script-defined subclass of a bridged abstract/mixin (the templatable majority;
 the non-templatable residue is A.3). See the automated-interface-proxy entry in

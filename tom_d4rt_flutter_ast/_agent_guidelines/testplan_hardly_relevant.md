@@ -755,7 +755,7 @@ The bridged names the priority files classify as Hardly Relevant, and every brid
 | ImageFilterContext | Filter context | ⬜ | |
 | ListWheelChildManager | Wheel manager | ⬜ | |
 | MainAxisAlignment | (not classified) | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_behavior_test.dart, +1038 |
-| MainAxisSize | (not classified) | ✅ | animation/animatable_test.dart, animation/animation_lazy_listener_mixin_test.dart, animation/animation_local_listeners_mixin_test.dart, +1013 |
+| MainAxisSize | (not classified) | ✅ | animation/animatable_test.dart, animation/animation_lazy_listener_mixin_test.dart, animation/animation_local_listeners_mixin_test.dart, +1015 |
 | MaxColumnWidth | Max column | ✅ | widgets/table_test.dart, widgets/table_wrap_flow_test.dart |
 | MinColumnWidth | Min column | ✅ | widgets/table_test.dart, widgets/table_wrap_flow_test.dart |
 | MultiChildLayoutParentData | (not classified) | ⬜ | |
@@ -1151,7 +1151,7 @@ The bridged names the priority files classify as Hardly Relevant, and every brid
 | NotifiableElementMixin | (not classified) | ⬜ | |
 | Notification | (not classified) | ✅ | widgets/keepalive_test.dart, widgets/notification_test.dart |
 | NumericFocusOrder | (not classified) | ✅ | widgets/focus_traversal_advanced_test.dart, widgets/focusnode_test.dart, widgets/focustraversal_test.dart, +5 |
-| ObjectKey | (not classified) | ✅ | foundation/key_test.dart, material/mergeable_material_item_test.dart, retest/widgets/object_key_test.dart, +3 |
+| ObjectKey | (not classified) | ✅ | foundation/key_test.dart, foundation/local_key_test.dart, material/mergeable_material_item_test.dart, +4 |
 | OptionsViewOpenDirection | (not classified) | ✅ | widgets/options_view_open_direction_test.dart |
 | OrderedTraversalPolicy | (not classified) | ✅ | retest/widgets/default_text_editing_shortcuts_test.dart, widgets/focus_traversal_advanced_test.dart, widgets/focusnode_test.dart, +5 |
 | Orientation | (not classified) | ✅ | rendering/render_object_with_layout_callback_mixin_test.dart, widgets/device_orientation_builder_test.dart, widgets/layout_builder_adv_test.dart, +3 |
@@ -1378,5 +1378,5 @@ The bridged names the priority files classify as Hardly Relevant, and every brid
 | WidgetStateTextStyle | (not classified) | ✅ | material/widgetstate_test.dart, widgets/widget_state_text_style_test.dart |
 | WidgetStatesConstraint | (not classified) | ✅ | material/widgetstate_test.dart, widgets/widget_state_border_side_test.dart, widgets/widget_state_color_test.dart, +7 |
 | WidgetToRenderBoxAdapter | (not classified) | ⬜ | |
-| WidgetsLocalizations | (not classified) | ✅ | widgets/localizations_resolver_test.dart, widgets/widgets_localizations_test.dart |
+| WidgetsLocalizations | (not classified) | ✅ | widgets/localizations_resolver_test.dart, widgets/widgets_localizations_delegate_test.dart, widgets/widgets_localizations_test.dart |
 | WidgetsServiceExtensions | (not classified) | ⬜ | |

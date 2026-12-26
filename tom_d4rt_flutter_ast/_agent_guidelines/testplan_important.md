@@ -4,16 +4,16 @@
 
 The bridged names the priority files classify as Important. Status: ✅ a script a running corpus test sends uses the class in its code; 🟨 only scripts no running test sends (skipped or not wired) use it; ⬜ no script uses it. "Used" means named in code - not in a comment or a string, and not as a class the script declares itself.
 
-- **Exercised:** 410 of 440 (93.2%)
+- **Exercised:** 416 of 440 (94.5%)
 
 ## animation (10)
 
 | Name | Description | Status | Scripts |
 | --- | --- | --- | --- |
-| AlwaysStoppedAnimation | Static animation value | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_eager_listener_mixin_test.dart, +156 |
+| AlwaysStoppedAnimation | Static animation value | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_eager_listener_mixin_test.dart, +158 |
 | Animatable | Base animatable | ✅ | animation/animatable_test.dart, animation/tween_test.dart |
 | AnimationStyle | Animation styling | ✅ | animation/animationstyle_test.dart, widgets/expansible_test.dart, widgets/raw_tooltip_test.dart, +1 |
-| CompoundAnimation | Combined animations | ⬜ | |
+| CompoundAnimation | Combined animations | ✅ | animation/compound_animation_test.dart |
 | FlippedTweenSequence | Reversed sequence | ⬜ | |
 | ProxyAnimation | Animation proxy | ✅ | animation/animation_lazy_listener_mixin_test.dart, animation/animation_misc_adv_test.dart, animation/animation_with_parent_mixin_test.dart, +3 |
 | ReverseAnimation | Reversed animation | ✅ | animation/animation_misc_adv_test.dart, animation/animation_with_parent_mixin_test.dart, animation/class_test.dart, +2 |
@@ -395,9 +395,9 @@ The bridged names the priority files classify as Important. Status: ✅ a script
 | AnimatedPadding | Animated padding | ✅ | animation/animatable_test.dart, widgets/animated_widget_base_state_test.dart, widgets/animated_widgets_adv_test.dart, +2 |
 | AnimatedPositioned | Animated position | ✅ | animation/animatable_test.dart, cupertino/cupertino_nav_segmented_test.dart, widgets/animated_positioned_directional_test.dart, +5 |
 | AnimatedSize | Animated size | ✅ | animation/animatable_test.dart, rendering/render_animated_size_state_test.dart, rendering/render_animated_size_test.dart, +4 |
-| AnimatedWidget | Animated widget base | ⬜ | |
+| AnimatedWidget | Animated widget base | ✅ | widgets/animated_widget_test.dart |
 | AspectRatio | Aspect ratio | ✅ | animation/animation_max_test.dart, animation/cubic_test.dart, animation/curves_test.dart, +51 |
-| AutomaticKeepAlive | Auto keep alive | ⬜ | |
+| AutomaticKeepAlive | Auto keep alive | ✅ | widgets/keep_alive_test.dart |
 | BackButtonDispatcher | Back button | ✅ | widgets/child_back_button_dispatcher_test.dart |
 | Banner | Debug banner | ✅ | widgets/banner_location_test.dart, widgets/banner_test.dart, widgets/checked_mode_banner_test.dart |
 | Baseline | Baseline alignment | ✅ | rendering/render_baseline_test.dart, rendering/render_ignore_baseline_test.dart, rendering/renderobjects_sizing_test.dart |
@@ -416,13 +416,13 @@ The bridged names the priority files classify as Important. Status: ✅ a script
 | CustomSingleChildLayout | Single layout | ✅ | material/spell_check_suggestions_toolbar_layout_delegate_test.dart, material/spell_check_suggestions_toolbar_test.dart, proxies/singlechildlayout_proxy_test.dart, +2 |
 | DecoratedBox | Decoration box | ✅ | animation/tweensequence_test.dart, cupertino/cupertino_sheet_route_test.dart, cupertino/cupertino_sheet_transition_test.dart, +109 |
 | DecoratedBoxTransition | Decoration animation | ✅ | animation/alwaysstoppedanimation_test.dart, widgets/border_tween_test.dart, widgets/decoratedbox_test.dart |
-| DefaultWidgetsLocalizations | Default locale | ⬜ | |
+| DefaultWidgetsLocalizations | Default locale | ✅ | widgets/widgets_localizations_delegate_test.dart |
 | DragTarget | Drop target | ✅ | widgets/drag_target_details_test.dart, widgets/draggable_test.dart |
 | Draggable | Draggable widget | ✅ | widgets/drag_target_details_test.dart, widgets/draggable_test.dart |
 | DraggableScrollableSheet | Draggable sheet | ✅ | widgets/draggable_scrollable_actuator_test.dart, widgets/draggable_sheet_test.dart, widgets/draggablescrollablesheet_test.dart, +1 |
 | ErrorWidget | Error display | ✅ | widgets/leaf_render_object_element_test.dart, widgets/leaf_render_object_widget_test.dart, widgets/render_object_widgets_adv_test.dart |
 | ExcludeSemantics | Exclude semantics | ✅ | dart_ui/semantics_update_test.dart, rendering/pipeline_manifold_test.dart, rendering/render_mixins_test.dart, +13 |
-| FadeTransition | Fade animation | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, dart_ui/spell_out_string_attribute_test.dart, +28 |
+| FadeTransition | Fade animation | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/compound_animation_test.dart, +29 |
 | FadeUpwardsPageTransitionsBuilder | Fade upwards | ✅ | material/fade_forwards_page_transitions_builder_test.dart, material/predictive_back_fullscreen_page_transitions_builder_test.dart |
 | FittedBox | Fitted content | ✅ | material/end_drawer_button_icon_test.dart, painting/box_fit_test.dart, painting/enums_painting_test.dart, +7 |
 | Flow | Flow layout | ✅ | proxies/flowdelegate_proxy_test.dart, widgets/table_wrap_flow_test.dart |
@@ -444,7 +444,7 @@ The bridged names the priority files classify as Important. Status: ✅ a script
 | InteractiveViewer | Pan/zoom viewer | ✅ | widgets/interactive_viewer_test.dart, widgets/interactiveviewer_test.dart, widgets/pan_axis_test.dart |
 | IntrinsicHeight | Intrinsic height | ✅ | animation/cubic_test.dart, cupertino/cupertino_secondary_test.dart, cupertino/refresh_test.dart, +113 |
 | IntrinsicWidth | Intrinsic width | ✅ | gestures/pointer_pan_zoom_end_event_test.dart, material/desktop_text_selection_toolbar_button_test.dart, rendering/render_objects_misc_test.dart, +3 |
-| KeepAlive | Keep alive | ⬜ | |
+| KeepAlive | Keep alive | ✅ | widgets/keep_alive_test.dart |
 | LayoutBuilder | Layout building | ✅ | animation/curves_test.dart, dart_ui/channel_buffers_test.dart, dart_ui/clip_path_engine_layer_test.dart, +152 |
 | LayoutChangedNotification | Layout notification | ✅ | widgets/notification_locale_test.dart |
 | LimitedBox | Limited size | ✅ | rendering/render_object_with_child_mixin_test.dart, rendering/render_objects_misc_test.dart, rendering/renderobjects_layout_test.dart, +1 |
@@ -452,8 +452,8 @@ The bridged names the priority files classify as Important. Status: ✅ a script
 | ListenableBuilder | Listenable building | ✅ | widgets/regular_window_test.dart, widgets/selection_container_delegate_test.dart, widgets/valuelistenablebuilder_test.dart |
 | Listener | Pointer events | ✅ | gestures/pointer_cancel_event_test.dart, rendering/render_pointer_listener_test.dart, rendering/render_pointer_test.dart, +5 |
 | LocalHistoryRoute | Local history | ⬜ | |
-| Localizations | Localization | ✅ | widgets/localizations_resolver_test.dart, widgets/localizations_test.dart, widgets/notification_locale_test.dart |
-| LocalizationsDelegate | Locale delegate | ⬜ | |
+| Localizations | Localization | ✅ | widgets/localizations_resolver_test.dart, widgets/localizations_test.dart, widgets/notification_locale_test.dart, +1 |
+| LocalizationsDelegate | Locale delegate | ✅ | widgets/widgets_localizations_delegate_test.dart |
 | LongPressDraggable | Long press drag | ✅ | widgets/draggable_test.dart |
 | MaterialState | Widget state | ✅ | material/datatable_test.dart |
 | MaterialStateProperty | State property | ✅ | material/datatable_test.dart, material/search_test.dart |
@@ -479,7 +479,7 @@ The bridged names the priority files classify as Important. Status: ✅ a script
 | RawScrollbar | Raw scrollbar | ✅ | material/rawscrollbar_test.dart, material/scrollbar_test.dart, widgets/raw_scrollbar_state_test.dart, +3 |
 | RepaintBoundary | Repaint boundary | ✅ | rendering/layer_types_test.dart, rendering/layers_data_test.dart, rendering/render_proxy_box_mixin_test.dart, +4 |
 | RotatedBox | Rotated box | ✅ | dart_ui/class_test.dart, dart_ui/flutter_view_test.dart, dart_ui/semantics_role_test.dart, +23 |
-| RotationTransition | Rotation animation | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, material/pageroute_test.dart, +12 |
+| RotationTransition | Rotation animation | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, material/pageroute_test.dart, +13 |
 | Route | Base route | ✅ | material/materialapp_test.dart, widgets/navigator_test.dart, widgets/navigatorstate_test.dart, +2 |
 | RouteInformationParser | Route parsing | ✅ | material/materialapp_test.dart |
 | RouteInformationProvider | Route provider | ⬜ | |
@@ -492,8 +492,8 @@ The bridged names the priority files classify as Important. Status: ✅ a script
 | ScrollNotification | Scroll notification | ✅ | material/rawscrollbar_test.dart, rendering/hit_test_behavior_test.dart, rendering/render_proxy_sliver_test.dart, +16 |
 | Semantics | Accessibility | ✅ | dart_ui/semantics_flag_test.dart, dart_ui/semantics_update_test.dart, material/tooltip_feedback_test.dart, +30 |
 | Shortcuts | Keyboard shortcuts | ✅ | retest/widgets/default_text_editing_shortcuts_test.dart, services/key_events_test.dart, widgets/action_listener_test.dart, +19 |
-| SizeTransition | Size animation | ✅ | animation/alwaysstoppedanimation_test.dart, widgets/animated_switcher_test.dart, widgets/animatedgrid_test.dart, +5 |
-| SlideTransition | Slide animation | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, material/pageroute_test.dart, +10 |
+| SizeTransition | Size animation | ✅ | animation/alwaysstoppedanimation_test.dart, widgets/animated_switcher_test.dart, widgets/animated_widget_test.dart, +6 |
+| SlideTransition | Slide animation | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, material/pageroute_test.dart, +11 |
 | SliverFillRemaining | Fill remaining | ✅ | cupertino/obstructing_preferred_size_widget_test.dart, material/sliverappbar_test.dart, rendering/render_sliver_fill_remaining_and_overscroll_test.dart, +11 |
 | SliverFillViewport | Fill viewport | ✅ | rendering/render_sliver_fill_viewport_test.dart, rendering/renderobjects_sliver_test.dart, widgets/customscrollview_test.dart, +2 |
 | SliverFixedExtentList | Fixed extent | ✅ | rendering/render_sliver_box_child_manager_test.dart, rendering/render_sliver_edge_insets_padding_test.dart, rendering/render_sliver_fill_remaining_test.dart, +14 |

@@ -10,9 +10,9 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 
 | Name | Description | Status | Scripts |
 | --- | --- | --- | --- |
-| AnimationMax | Max of animations | ✅ | animation/animation_misc_adv_test.dart, animation/animation_status_test.dart, animation/compoundanimation_test.dart, +1 |
-| AnimationMean | Average of animations | ✅ | animation/animation_mean_test.dart, animation/animation_misc_adv_test.dart, animation/animation_status_test.dart, +1 |
-| AnimationMin | Min of animations | ✅ | animation/animation_min_test.dart, animation/animation_misc_adv_test.dart, animation/animation_status_test.dart, +2 |
+| AnimationMax | Max of animations | ✅ | animation/animation_misc_adv_test.dart, animation/animation_status_test.dart, animation/compound_animation_test.dart, +2 |
+| AnimationMean | Average of animations | ✅ | animation/animation_mean_test.dart, animation/animation_misc_adv_test.dart, animation/animation_status_test.dart, +2 |
+| AnimationMin | Min of animations | ✅ | animation/animation_min_test.dart, animation/animation_misc_adv_test.dart, animation/animation_status_test.dart, +3 |
 | AnimationWithParentMixin | Parent animation mixin | ⬜ | |
 
 ## cupertino_ui (9)
@@ -526,7 +526,7 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 | PageStorageBucket | Storage bucket | ✅ | widgets/page_storage_bucket_test.dart, widgets/page_storage_test.dart, widgets/scroll_behavior_test.dart |
 | PageStorageKey | Storage key | ✅ | foundation/key_test.dart, widgets/key_test.dart, widgets/nested_scroll_view_viewport_test.dart, +5 |
 | ParentDataElement | Parent element | ⬜ | |
-| ParentDataWidget | Parent data | ✅ | rendering/render_box_container_defaults_mixin_test.dart, widgets/render_object_element_test.dart |
+| ParentDataWidget | Parent data | ✅ | rendering/render_box_container_defaults_mixin_test.dart, widgets/keep_alive_test.dart, widgets/render_object_element_test.dart |
 | PerformanceOverlay | Perf overlay | ✅ | rendering/render_performance_overlay_test.dart, widgets/performance_overlay_test.dart |
 | PhysicalModel | Elevation model | ✅ | dart_ui/clip_test.dart, rendering/layers_test.dart, rendering/render_physical_model_test.dart, +3 |
 | PhysicalShape | Elevation shape | ✅ | rendering/render_physical_shape_test.dart, widgets/physical_shape_test.dart, widgets/physicalmodel_test.dart |

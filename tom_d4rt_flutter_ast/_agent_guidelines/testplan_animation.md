@@ -4,31 +4,31 @@
 
 Every name the bridges register for `animation` (49), with its tier and the corpus scripts that use it. Status: ✅ a script a running corpus test sends uses the class in its code; 🟨 only scripts no running test sends (skipped or not wired) use it; ⬜ no script uses it. "Used" means named in code - not in a comment or a string, and not as a class the script declares itself.
 
-- **Exercised:** 39 of 49 (79.6%)
+- **Exercised:** 40 of 49 (81.6%)
 - **Used only by scripts no running test sends:** 0
-- **Not used by any script:** 10
+- **Not used by any script:** 9
 
 | # | Name | Kind | Tier | Status | Scripts |
 | --- | --- | --- | --- | --- | --- |
-| 1 | AlwaysStoppedAnimation | class | Important | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_eager_listener_mixin_test.dart, +156 |
+| 1 | AlwaysStoppedAnimation | class | Important | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_eager_listener_mixin_test.dart, +158 |
 | 2 | Animatable | class | Important | ✅ | animation/animatable_test.dart, animation/tween_test.dart |
-| 3 | Animation | class | Essential | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_lazy_listener_mixin_test.dart, +79 |
+| 3 | Animation | class | Essential | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_lazy_listener_mixin_test.dart, +81 |
 | 4 | AnimationBehavior | enum | Hardly Relevant | ✅ | animation/animation_behavior_test.dart |
 | 5 | AnimationController | class | Essential | ✅ | rendering/pipeline_manifold_test.dart, rendering/render_abstract_viewport_test.dart, rendering/render_android_view_test.dart, +78 |
 | 6 | AnimationEagerListenerMixin | class | Hardly Relevant | ⬜ | |
 | 7 | AnimationLazyListenerMixin | class | Hardly Relevant | ⬜ | |
 | 8 | AnimationLocalListenersMixin | class | Hardly Relevant | ⬜ | |
 | 9 | AnimationLocalStatusListenersMixin | class | Hardly Relevant | ⬜ | |
-| 10 | AnimationMax | class | Secondary | ✅ | animation/animation_misc_adv_test.dart, animation/animation_status_test.dart, animation/compoundanimation_test.dart, +1 |
-| 11 | AnimationMean | class | Secondary | ✅ | animation/animation_mean_test.dart, animation/animation_misc_adv_test.dart, animation/animation_status_test.dart, +1 |
-| 12 | AnimationMin | class | Secondary | ✅ | animation/animation_min_test.dart, animation/animation_misc_adv_test.dart, animation/animation_status_test.dart, +2 |
+| 10 | AnimationMax | class | Secondary | ✅ | animation/animation_misc_adv_test.dart, animation/animation_status_test.dart, animation/compound_animation_test.dart, +2 |
+| 11 | AnimationMean | class | Secondary | ✅ | animation/animation_mean_test.dart, animation/animation_misc_adv_test.dart, animation/animation_status_test.dart, +2 |
+| 12 | AnimationMin | class | Secondary | ✅ | animation/animation_min_test.dart, animation/animation_misc_adv_test.dart, animation/animation_status_test.dart, +3 |
 | 13 | AnimationStatus | enum | Hardly Relevant | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animation_eager_listener_mixin_test.dart, animation/animation_local_listeners_mixin_test.dart, +11 |
 | 14 | AnimationStyle | class | Important | ✅ | animation/animationstyle_test.dart, widgets/expansible_test.dart, widgets/raw_tooltip_test.dart, +1 |
 | 15 | AnimationWithParentMixin | class | Secondary | ⬜ | |
 | 16 | CatmullRomCurve | class | Hardly Relevant | ✅ | animation/catmull_rom_curve_test.dart, animation/curve_test.dart |
 | 17 | CatmullRomSpline | class | Hardly Relevant | ✅ | animation/catmull_rom_spline_test.dart, animation/curve2_d_sample_test.dart, animation/curve2_d_test.dart |
 | 18 | ColorTween | class | Hardly Relevant | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/color_tween_test.dart, +10 |
-| 19 | CompoundAnimation | class | Important | ⬜ | |
+| 19 | CompoundAnimation | class | Important | ✅ | animation/compound_animation_test.dart |
 | 20 | ConstantTween | class | Hardly Relevant | ✅ | animation/animatable_test.dart, animation/constant_tween_test.dart, animation/tween_test.dart, +2 |
 | 21 | Cubic | class | Hardly Relevant | ✅ | animation/animation_misc_adv_test.dart, animation/animationstyle_test.dart, animation/cubic_test.dart, +4 |
 | 22 | Curve | class | Essential | ✅ | animation/animatable_test.dart, animation/animation_misc_adv_test.dart, animation/animationstyle_test.dart, +45 |

@@ -4,9 +4,9 @@
 
 Every name the bridges register for `foundation` (68), with its tier and the corpus scripts that use it. Status: ✅ a script a running corpus test sends uses the class in its code; 🟨 only scripts no running test sends (skipped or not wired) use it; ⬜ no script uses it. "Used" means named in code - not in a comment or a string, and not as a class the script declares itself.
 
-- **Exercised:** 55 of 68 (80.9%)
+- **Exercised:** 56 of 68 (82.4%)
 - **Used only by scripts no running test sends:** 0
-- **Not used by any script:** 13
+- **Not used by any script:** 12
 
 | # | Name | Kind | Tier | Status | Scripts |
 | --- | --- | --- | --- | --- | --- |
@@ -52,7 +52,7 @@ Every name the bridges register for `foundation` (68), with its tier and the cor
 | 40 | LicenseEntryWithLineBreaks | class | Important | ✅ | foundation/license_test.dart |
 | 41 | LicenseParagraph | class | Important | ✅ | foundation/license_test.dart |
 | 42 | LicenseRegistry | class | Important | ⬜ | |
-| 43 | LocalKey | class | Essential | ⬜ | |
+| 43 | LocalKey | class | Essential | ✅ | foundation/local_key_test.dart |
 | 44 | MemoryAllocations | alias of FlutterMemoryAllocations | Hardly Relevant | ⬜ | |
 | 45 | MessageProperty | class | Hardly Relevant | ✅ | foundation/diagnostic_level_test.dart, foundation/message_property_test.dart |
 | 46 | ObjectCreated | class | Hardly Relevant | ✅ | foundation/object_created_test.dart, foundation/object_event_test.dart, retest/foundation/object_created_test.dart, +1 |
@@ -75,6 +75,6 @@ Every name the bridges register for `foundation` (68), with its tier and the cor
 | 63 | TextTreeRenderer | class | Hardly Relevant | ✅ | foundation/text_tree_renderer_test.dart |
 | 64 | TimedBlock | class | Secondary | ✅ | foundation/aggregated_timings_test.dart, foundation/timed_block_test.dart |
 | 65 | Unicode | class | Secondary | ✅ | foundation/unicode_test.dart |
-| 66 | UniqueKey | class | Essential | ✅ | foundation/key_test.dart, widgets/key_test.dart, widgets/keyedsubtree_test.dart |
-| 67 | ValueKey | class | Essential | ✅ | animation/animatable_test.dart, cupertino/cupertino_page_test.dart, foundation/key_test.dart, +56 |
+| 66 | UniqueKey | class | Essential | ✅ | foundation/key_test.dart, foundation/local_key_test.dart, widgets/key_test.dart, +1 |
+| 67 | ValueKey | class | Essential | ✅ | animation/animatable_test.dart, cupertino/cupertino_page_test.dart, foundation/key_test.dart, +57 |
 | 68 | WriteBuffer | class | Secondary | ✅ | foundation/buffers_misc_test.dart, foundation/read_buffer_test.dart |

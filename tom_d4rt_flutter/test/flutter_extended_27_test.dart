@@ -401,4 +401,116 @@ void main() {
       );
     });
   });
+
+  group('Widgets: animation, keep-alive, localizations (addtest_base10)', () {
+    // AnimatedWidget
+    test('widgets/animated_widget_test.dart', () async {
+      final result = await SendTestRunner.send(
+        'widgets/animated_widget_test.dart',
+      );
+      SendTestRunner.expectSuccess(result);
+      expect(
+        result.output,
+        containsAll(<String>[
+          'slide: Offset(0.5, 0.0)',
+          'rotation: 0.125',
+          'size: 1.0',
+          'all AnimatedWidget: true',
+        ]),
+      );
+    });
+    // AnimatedWidget subclassed by a script
+    test('widgets/animated_widget_subclass_test.dart', () async {
+      final result = await SendTestRunner.send(
+        'widgets/animated_widget_subclass_test.dart',
+      );
+      SendTestRunner.expectSuccess(result);
+      expect(
+        result.output,
+        containsAll(<String>[
+          'is AnimatedWidget: true',
+          'listenable is the controller: true',
+          'progress value: 0.25',
+          'after update: 0.75',
+        ]),
+      );
+    },
+      // GEN-138 (todo gen138_alzb-script-subclass-abstract-widget): a script
+      // class extending AnimatedWidget fails in both twins (run 20261226
+      // flutter_extended_27, Flutter 3.50.3, tom_d4rt 1.297.1 / tom_d4rt_ast
+      // 0.278.1): `Bridged superclass 'AnimatedWidget' does not have a
+      // constructor named ''`; the bridges carry no constructor for the
+      // abstract base (generator issue C.1). Native prints the lines below;
+      // remove the skip with the fix (widgets/animated_widget_subclass_test.dart).
+      skip:
+          'GEN-138: a script cannot extend the abstract bridged AnimatedWidget',
+    );
+    // CompoundAnimation
+    test('animation/compound_animation_test.dart', () async {
+      final result = await SendTestRunner.send(
+        'animation/compound_animation_test.dart',
+      );
+      SendTestRunner.expectSuccess(result);
+      expect(
+        result.output,
+        containsAll(<String>[
+          'max: 0.8',
+          'min: 0.2',
+          'mean: 0.5',
+          'mean first is low: true',
+          'mean status: AnimationStatus.forward',
+        ]),
+      );
+    });
+    // KeepAlive, AutomaticKeepAlive
+    test('widgets/keep_alive_test.dart', () async {
+      final result = await SendTestRunner.send(
+        'widgets/keep_alive_test.dart',
+      );
+      SendTestRunner.expectSuccess(result);
+      expect(
+        result.output,
+        containsAll(<String>[
+          'kept.keepAlive: true',
+          'dropped.keepAlive: false',
+          'typical ancestors: SliverWithKeepAliveWidget or TwoDimensionalViewport',
+          'automatic child is Text: true',
+        ]),
+      );
+    });
+    // LocalKey
+    test('foundation/local_key_test.dart', () async {
+      final result = await SendTestRunner.send(
+        'foundation/local_key_test.dart',
+      );
+      SendTestRunner.expectSuccess(result);
+      expect(
+        result.output,
+        containsAll(<String>[
+          'all LocalKey: true',
+          'ValueKey types differ: false',
+          'UniqueKey equal: false',
+          'GlobalKey is LocalKey: false',
+          'lookup: four',
+        ]),
+      );
+    });
+    // DefaultWidgetsLocalizations, LocalizationsDelegate
+    test('widgets/widgets_localizations_delegate_test.dart', () async {
+      final result = await SendTestRunner.send(
+        'widgets/widgets_localizations_delegate_test.dart',
+      );
+      SendTestRunner.expectSuccess(result);
+      expect(
+        result.output,
+        containsAll(<String>[
+          'type: WidgetsLocalizations',
+          'supports en: true',
+          'shouldReload: false',
+          'textDirection: TextDirection.ltr',
+          'reorderItemUp: Move up',
+        ]),
+      );
+    });
+  });
 }

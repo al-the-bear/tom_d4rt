@@ -27,6 +27,7 @@ reverse) fails the suite. Re-derive; do not hand-edit one side alone.
 | `[ ]` | Open (GEN-125) — an interpreted closure is rejected against a bridged function typedef (`VoidCallback`, `ValueChanged`) | An **interpreter / bridge** defect. Blast radius: every script closure passed to a parameter typed as a Flutter function typedef — which is every Flutter callback, on every widget, wherever a declared parameter type is checked. Nothing narrows it to the widgets the corpus happens to contain. Found 2026-09-06. **Fixed in the interpreter (scd136) and published in 1.192.0 / 0.177.0; re-measured 2026-09-28**, base corpus, both twins: 0 refused callbacks across 910 scripts, against 117 on 2026-09-15. Open until a FULL-corpus run at a published fix confirms the 4 failing extended files (sce160). |
 | `[ ]` | Open (GEN-136) — a bridged `remove*(callback)` gets a new native wrapper, so it never removes what `add*` registered | A **generator** defect. Blast radius: every bridged API that removes a script callback by identity (`removeListener`, `removeRoute`, ...): it asserts or silently removes nothing, so listeners leak. Found 2026-12-26 (05b_addtest_base7). |
 | `[ ]` | Open (GEN-137) — an int argument to a native function value is not widened to double | An **interpreter** defect. Blast radius: every script call of a native function value with `double` parameters made with an int. Found 2026-12-26 (05b_addtest_base7). |
+| `[ ]` | Open (GEN-138) — a script cannot extend an abstract bridged widget such as `AnimatedWidget` | A **generator** defect (a case of C.1). Blast radius: every script widget extending an abstract bridged widget base other than `StatelessWidget` / `StatefulWidget` (`AnimatedWidget` measured). Found 2026-12-26 (05b_addtest_base10). |
 | `[~]` | Partially fixed — script-side / Flutter framework limitations | **Not an interpreter defect** — a rolling sweep log of demo-script fixes (layout overflow, unbounded constraints, platform-unsupported services). Rows whose "After" column reads `1*` note a residual that *is* interpreter-side; each of those is tracked by its own cluster. Last sweep 2026-04-29. |
 
 ## No corpus numbers live in this header
@@ -266,6 +267,34 @@ decision honest, and a closed cluster has no decision left to make.
 ---
 
 ## Active clusters
+
+### [ ] Open (GEN-138) — a script cannot extend an abstract bridged widget such as `AnimatedWidget`
+
+**Found:** 2026-12-26, 05b_addtest_base10's runs of `flutter_extended_27` in
+both twins (Flutter 3.50.3, published tom_d4rt 1.297.1 / tom_d4rt_ast
+0.278.1, tom_d4rt_generator 1.85.0). Todo
+`gen138_alzb-script-subclass-abstract-widget`. A case of generator issue C.1
+(`interpreter_generator_open_issues.md`).
+
+**Blast radius:** every script widget that extends an abstract bridged widget
+base other than the hand-supported `StatelessWidget` / `StatefulWidget`:
+`AnimatedWidget` (measured), and likely `ProxyWidget`,
+`ImplicitlyAnimatedWidget`, `ParentDataWidget`. Subclassing `AnimatedWidget` is
+how an app writes an animated widget, so the pattern is common in real code
+even though the corpus never used it.
+
+**Measured:** `widgets/animated_widget_subclass_test.dart`
+(`flutter_extended_27`, recorded skip) fails in both twins with `Runtime Error:
+Error during constructor execution for class 'ProgressLabel': Bridged
+superclass 'AnimatedWidget' does not have a constructor named ''. Check bridge
+definition.` Native prints `after update: 0.75`. The framework
+`AnimatedWidget`s (`SlideTransition`, `RotationTransition`, `SizeTransition`)
+work: `widgets/animated_widget_test.dart` passes.
+
+**Root cause:** the bridges register no constructor for the abstract
+`AnimatedWidget`, so the script's `super(listenable: ...)` has nothing to call,
+and there is no proxy through which the framework would call the script's
+`build`.
 
 ### [ ] Open (GEN-136) — a bridged `remove*(callback)` gets a new native wrapper, so it never removes what `add*` registered
 
