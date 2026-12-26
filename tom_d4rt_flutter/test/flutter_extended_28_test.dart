@@ -606,4 +606,41 @@ void main() {
       );
     });
   });
+
+  group('Widgets: views and viewports (addtest_extended15)', () {
+    // RawView, ViewCollection, ViewAnchor
+    test('widgets/views_anchor_collection_test.dart', () async {
+      final result = await SendTestRunner.send(
+        'widgets/views_anchor_collection_test.dart',
+      );
+      SendTestRunner.expectSuccess(result);
+      expect(
+        result.output,
+        containsAll(<String>[
+          'raw view keeps the view: true',
+          'the app renders through a RawView: true',
+          'collection holds the RawView: true',
+          'anchor view: null',
+        ]),
+      );
+    });
+    // SliverSemantics, Viewport, ShrinkWrappingViewport, FixedExtentMetrics
+    test('widgets/viewports_semantics_metrics_test.dart', () async {
+      final result = await SendTestRunner.send(
+        'widgets/viewports_semantics_metrics_test.dart',
+      );
+      SendTestRunner.expectSuccess(result);
+      expect(
+        result.output,
+        containsAll(<String>[
+          'label: first rows',
+          'viewport anchor: 0.25',
+          'viewport slivers: 2',
+          'shrink axisDirection: AxisDirection.right',
+          'extentBefore: 120.0',
+          'copied itemIndex: 5',
+        ]),
+      );
+    });
+  });
 }

@@ -4,7 +4,7 @@
 
 The bridged names the priority files classify as Secondary. Status: ✅ a script a running corpus test sends uses the class in its code; 🟨 only scripts no running test sends (skipped or not wired) use it; ⬜ no script uses it. "Used" means named in code - not in a comment or a string, and not as a class the script declares itself.
 
-- **Exercised:** 474 of 559 (84.8%)
+- **Exercised:** 481 of 559 (86.0%)
 
 ## animation (4)
 
@@ -487,7 +487,7 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 | EditableTextState | Editable state | ✅ | services/spell_check_service_test.dart, services/text_boundary_test.dart, widgets/i_o_s_system_context_menu_item_copy_test.dart, +4 |
 | Element | Widget element | ✅ | widgets/component_elements_test.dart, widgets/proxy_elements_test.dart, widgets/render_object_elements_test.dart, +5 |
 | FadeInImage | Fade-in images | ✅ | widgets/fade_in_image_test.dart |
-| FixedExtentMetrics | Extent metrics | ⬜ | |
+| FixedExtentMetrics | Extent metrics | ✅ | widgets/viewports_semantics_metrics_test.dart |
 | FixedExtentScrollController | Extent controller | ✅ | cupertino/controls_test.dart, cupertino/cupertino_picker_advanced_test.dart, cupertino/cupertino_picker_default_selection_overlay_test.dart, +3 |
 | FixedExtentScrollPhysics | Fixed extent | ✅ | widgets/list_wheel_child_builder_delegate_test.dart, widgets/list_wheel_child_delegate_test.dart, widgets/list_wheel_child_list_delegate_test.dart, +4 |
 | GlowingOverscrollIndicator | Glow overscroll | ✅ | material/material_scroll_behavior_test.dart, widgets/android_overscroll_indicator_test.dart, widgets/glowing_overscroll_indicator_test.dart, +1 |
@@ -547,7 +547,7 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 | RadioGroup | Radio group | ✅ | material/animated_theme_test.dart, material/component_themes_test.dart, material/formcontrols_test.dart, +6 |
 | RangeMaintainingScrollPhysics | Range maintaining | ✅ | widgets/scrollphysics_test.dart |
 | RawMagnifier | Raw magnifier | ✅ | widgets/magnifier_decoration_test.dart, widgets/raw_magnifier_test.dart |
-| RawView | Raw view | ⬜ | |
+| RawView | Raw view | ✅ | widgets/views_anchor_collection_test.dart |
 | RenderObjectElement | Render element | ✅ | widgets/render_object_elements_test.dart |
 | RenderObjectWidget | Render widget | ✅ | widgets/render_object_elements_test.dart |
 | RestorableBool | Restorable bool | ✅ | widgets/restorable_bool_test.dart, widgets/restorable_num_n_test.dart, widgets/restorable_value_test.dart, +4 |
@@ -579,7 +579,7 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 | SelectionOverlay | Selection overlay | ⬜ | |
 | ShaderMask | Shader masking | ✅ | dart_ui/blend_mode_test.dart, dart_ui/clip_r_rect_engine_layer_test.dart, dart_ui/image_shader_test.dart, +11 |
 | SharedAppData | Shared app data | ✅ | widgets/widgets_app_title_shared_data_test.dart |
-| ShrinkWrappingViewport | Shrink viewport | ⬜ | |
+| ShrinkWrappingViewport | Shrink viewport | ✅ | widgets/viewports_semantics_metrics_test.dart |
 | SingleChildRenderObjectElement | Single element | ✅ | widgets/render_object_elements_test.dart |
 | SingleChildRenderObjectWidget | Single child | ✅ | rendering/render_absorb_pointer_test.dart, rendering/render_aligning_shifted_box_test.dart, rendering/render_baseline_translation_test.dart, +12 |
 | SingleTickerProviderStateMixin | Single ticker | ✅ | material/tabs_test.dart, rendering/pipeline_manifold_test.dart, rendering/render_abstract_viewport_test.dart, +80 |
@@ -598,7 +598,7 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 | SliverReorderableList | Reorderable sliver | ✅ | material/reorderable_material_test.dart, widgets/sliver_reorderable_list_state_test.dart, widgets/sliver_reorderable_list_test.dart |
 | SliverResizingHeader | Resizing header | ✅ | widgets/sliver_resizing_header_test.dart |
 | SliverSafeArea | Sliver safe area | ✅ | widgets/safearea_test.dart, widgets/sliver_delegates_test.dart, widgets/sliver_safe_area_test.dart |
-| SliverSemantics | Sliver semantics | ⬜ | |
+| SliverSemantics | Sliver semantics | ✅ | widgets/viewports_semantics_metrics_test.dart |
 | SliverVisibility | Sliver visibility | ✅ | widgets/sliver_delegates_test.dart, widgets/sliver_visibility_test.dart, widgets/visibility_test.dart |
 | Spacer | Spacer widget | ✅ | animation/animatable_test.dart, animation/animation_mean_test.dart, animation/animation_with_parent_mixin_test.dart, +542 |
 | SpellCheckConfiguration | Spell check | ✅ | services/spell_check_service_test.dart, services/spellcheck_test.dart, widgets/spell_check_configuration_test.dart |
@@ -623,10 +623,10 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 | UiKitView | iOS view | ✅ | rendering/render_darwin_platform_view_test.dart, rendering/render_ui_kit_view_test.dart, services/uikit_view_gesture_blocking_policy_test.dart |
 | UndoHistory | Undo history | ✅ | widgets/undo_history_state_test.dart |
 | UndoHistoryController | Undo controller | ✅ | retest/widgets/redo_text_intent_test.dart, widgets/i_o_s_system_context_menu_item_cut_test.dart, widgets/undo_history_controller_test.dart, +3 |
-| View | View widget | ✅ | dart_ui/display_corner_radii_test.dart, dart_ui/flutter_view_test.dart, dart_ui/hit_test_request_response_test.dart, +6 |
-| ViewAnchor | View anchor | ⬜ | |
-| ViewCollection | View collection | ⬜ | |
-| Viewport | Viewport widget | ⬜ | |
+| View | View widget | ✅ | dart_ui/display_corner_radii_test.dart, dart_ui/flutter_view_test.dart, dart_ui/hit_test_request_response_test.dart, +7 |
+| ViewAnchor | View anchor | ✅ | widgets/views_anchor_collection_test.dart |
+| ViewCollection | View collection | ✅ | widgets/views_anchor_collection_test.dart |
+| Viewport | Viewport widget | ✅ | widgets/viewports_semantics_metrics_test.dart |
 | Widget | Widget base | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_behavior_test.dart, +2039 |
 | WidgetInspector | Widget inspector | ✅ | widgets/widget_inspector_test.dart |
 | WidgetSpan | Widget in text | ✅ | dart_ui/placeholder_alignment_test.dart, painting/inline_span_semantics_information_test.dart, painting/inline_span_test.dart, +15 |

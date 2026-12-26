@@ -502,7 +502,7 @@ The bridged names the priority files classify as Important. Status: ✅ a script
 | SliverOpacity | Sliver opacity | ✅ | rendering/render_animated_opacity_test.dart, rendering/render_mixins_test.dart, rendering/render_proxy_sliver_test.dart, +1 |
 | SliverPadding | Sliver padding | ✅ | material/refresh_indicator_state_test.dart, material/refreshindicator_test.dart, rendering/render_abstract_viewport_test.dart, +42 |
 | SliverPersistentHeader | Persistent header | ✅ | rendering/render_sliver_animated_opacity_test.dart, rendering/render_sliver_floating_pinned_persistent_header_test.dart, rendering/render_sliver_persistent_header_test.dart, +14 |
-| SliverToBoxAdapter | Box adapter | ✅ | cupertino/cupertino_secondary_test.dart, cupertino/refresh_indicator_mode_test.dart, cupertino/refresh_test.dart, +93 |
+| SliverToBoxAdapter | Box adapter | ✅ | cupertino/cupertino_secondary_test.dart, cupertino/refresh_indicator_mode_test.dart, cupertino/refresh_test.dart, +94 |
 | SliverVariedExtentList | Varied extent | ✅ | rendering/render_sliver_extent_lists_test.dart, rendering/render_sliver_varied_extent_list_test.dart |
 | StatefulBuilder | Stateful building | ✅ | cupertino/cupertino_linear_activity_indicator_test.dart, dart_ui/pointer_data_test.dart, dart_ui/vertices_test.dart, +81 |
 | StreamBuilder | Stream building | ✅ | widgets/streambuilder_test.dart |
