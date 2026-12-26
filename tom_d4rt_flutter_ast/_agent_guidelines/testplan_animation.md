@@ -36,7 +36,7 @@ Every name the bridges register for `animation` (49), with its tier and the corp
 | 24 | Curve2DSample | class | Hardly Relevant | ⬜ | |
 | 25 | CurveTween | class | Hardly Relevant | ✅ | animation/animatable_test.dart, animation/curve_tween_test.dart, animation/tween_test.dart, +5 |
 | 26 | CurvedAnimation | class | Essential | ✅ | animation/animation_misc_adv_test.dart, widgets/align_transition_test.dart, widgets/animated_list_state_test.dart, +12 |
-| 27 | Curves | class | Hardly Relevant | ✅ | animation/animatable_test.dart, animation/animation_misc_adv_test.dart, animation/animationstyle_test.dart, +134 |
+| 27 | Curves | class | Hardly Relevant | ✅ | animation/animatable_test.dart, animation/animation_misc_adv_test.dart, animation/animationstyle_test.dart, +135 |
 | 28 | ElasticInCurve | class | Hardly Relevant | ✅ | animation/animation_misc_adv_test.dart, animation/animationstyle_test.dart, animation/elastic_in_curve_test.dart, +2 |
 | 29 | ElasticInOutCurve | class | Hardly Relevant | ✅ | animation/elastic_in_curve_test.dart, animation/elastic_in_out_curve_test.dart, animation/elastic_out_curve_test.dart |
 | 30 | ElasticOutCurve | class | Hardly Relevant | ✅ | animation/elastic_in_curve_test.dart, animation/elastic_in_out_curve_test.dart, animation/elastic_out_curve_test.dart |

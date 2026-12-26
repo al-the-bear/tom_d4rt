@@ -24,7 +24,7 @@ The bridged names the priority files classify as Hardly Relevant, and every brid
 | Curve2D | (not classified) | ⬜ | |
 | Curve2DSample | (not classified) | ⬜ | |
 | CurveTween | (not classified) | ✅ | animation/animatable_test.dart, animation/curve_tween_test.dart, animation/tween_test.dart, +5 |
-| Curves | (not classified) | ✅ | animation/animatable_test.dart, animation/animation_misc_adv_test.dart, animation/animationstyle_test.dart, +134 |
+| Curves | (not classified) | ✅ | animation/animatable_test.dart, animation/animation_misc_adv_test.dart, animation/animationstyle_test.dart, +135 |
 | ElasticInCurve | (not classified) | ✅ | animation/animation_misc_adv_test.dart, animation/animationstyle_test.dart, animation/elastic_in_curve_test.dart, +2 |
 | ElasticInOutCurve | (not classified) | ✅ | animation/elastic_in_curve_test.dart, animation/elastic_in_out_curve_test.dart, animation/elastic_out_curve_test.dart |
 | ElasticOutCurve | (not classified) | ✅ | animation/elastic_in_curve_test.dart, animation/elastic_in_out_curve_test.dart, animation/elastic_out_curve_test.dart |

@@ -569,4 +569,41 @@ void main() {
       );
     });
   });
+
+  group('Widgets: base widgets and the app (addtest_extended14)', () {
+    // ImplicitlyAnimatedWidget, ImplicitlyAnimatedWidgetState, TickerMode (the
+    // last two checked by throwing in the Builders below)
+    test('widgets/implicit_animation_ticker_mode_test.dart', () async {
+      final result = await SendTestRunner.send(
+        'widgets/implicit_animation_ticker_mode_test.dart',
+      );
+      SendTestRunner.expectSuccess(result);
+      expect(
+        result.output,
+        containsAll(<String>[
+          'AnimatedOpacity is ImplicitlyAnimatedWidget: true',
+          'duration: 0:00:00.300000',
+          'curve: Cubic(0.42, 0.00, 1.00, 1.00)',
+          'checked in the Builders below',
+        ]),
+      );
+    });
+    // Title, WidgetsApp, SharedAppData (checked by throwing in the WidgetsApp
+    // builder)
+    test('widgets/widgets_app_title_shared_data_test.dart', () async {
+      final result = await SendTestRunner.send(
+        'widgets/widgets_app_title_shared_data_test.dart',
+      );
+      SendTestRunner.expectSuccess(result);
+      expect(
+        result.output,
+        containsAll(<String>[
+          'title: corpus',
+          'default shortcuts: true',
+          'default actions: true',
+          'checked in the WidgetsApp builder',
+        ]),
+      );
+    });
+  });
 }

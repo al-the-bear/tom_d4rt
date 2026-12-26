@@ -4,7 +4,7 @@
 
 The bridged names the priority files classify as Secondary. Status: ✅ a script a running corpus test sends uses the class in its code; 🟨 only scripts no running test sends (skipped or not wired) use it; ⬜ no script uses it. "Used" means named in code - not in a comment or a string, and not as a class the script declares itself.
 
-- **Exercised:** 468 of 559 (83.7%)
+- **Exercised:** 474 of 559 (84.8%)
 
 ## animation (4)
 
@@ -494,8 +494,8 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 | GridPaper | Grid paper | ⬜ | |
 | HtmlElementView | Web view | ✅ | widgets/html_element_view_test.dart |
 | ImageFiltered | Image filtering | ✅ | dart_ui/image_filter_engine_layer_test.dart, rendering/layer_types_test.dart, rendering/layers_data_test.dart, +3 |
-| ImplicitlyAnimatedWidget | Implicit animation | ⬜ | |
-| ImplicitlyAnimatedWidgetState | Implicit state | ⬜ | |
+| ImplicitlyAnimatedWidget | Implicit animation | ✅ | widgets/implicit_animation_ticker_mode_test.dart |
+| ImplicitlyAnimatedWidgetState | Implicit state | ✅ | widgets/implicit_animation_ticker_mode_test.dart |
 | IndexedStack | Indexed stack | ✅ | rendering/render_indexed_stack_test.dart, rendering/render_rotated_indexed_test.dart, widgets/autofill_group_test.dart, +16 |
 | InheritedElement | Inherited element | ✅ | widgets/proxy_elements_test.dart |
 | InheritedModel | Inherited model | ✅ | widgets/inherited_model_test.dart, widgets/window_scope_test.dart |
@@ -578,7 +578,7 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 | SelectionListener | Selection listener | ✅ | widgets/selection_details_test.dart, widgets/selection_listener_test.dart |
 | SelectionOverlay | Selection overlay | ⬜ | |
 | ShaderMask | Shader masking | ✅ | dart_ui/blend_mode_test.dart, dart_ui/clip_r_rect_engine_layer_test.dart, dart_ui/image_shader_test.dart, +11 |
-| SharedAppData | Shared app data | ⬜ | |
+| SharedAppData | Shared app data | ✅ | widgets/widgets_app_title_shared_data_test.dart |
 | ShrinkWrappingViewport | Shrink viewport | ⬜ | |
 | SingleChildRenderObjectElement | Single element | ✅ | widgets/render_object_elements_test.dart |
 | SingleChildRenderObjectWidget | Single child | ✅ | rendering/render_absorb_pointer_test.dart, rendering/render_aligning_shifted_box_test.dart, rendering/render_baseline_translation_test.dart, +12 |
@@ -602,7 +602,7 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 | SliverVisibility | Sliver visibility | ✅ | widgets/sliver_delegates_test.dart, widgets/sliver_visibility_test.dart, widgets/visibility_test.dart |
 | Spacer | Spacer widget | ✅ | animation/animatable_test.dart, animation/animation_mean_test.dart, animation/animation_with_parent_mixin_test.dart, +542 |
 | SpellCheckConfiguration | Spell check | ✅ | services/spell_check_service_test.dart, services/spellcheck_test.dart, widgets/spell_check_configuration_test.dart |
-| StatefulElement | Stateful element | ✅ | widgets/component_elements_test.dart |
+| StatefulElement | Stateful element | ✅ | widgets/component_elements_test.dart, widgets/implicit_animation_ticker_mode_test.dart |
 | StatelessElement | Stateless element | ✅ | widgets/component_elements_test.dart |
 | StretchingOverscrollIndicator | Stretch overscroll | ✅ | material/material_scroll_behavior_test.dart, widgets/android_overscroll_indicator_test.dart |
 | TableCell | Table cell | ✅ | rendering/box_parent_data_kinds_test.dart, widgets/table_test.dart, widgets/table_wrap_flow_test.dart |
@@ -615,9 +615,9 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 | TextSelectionGestureDetector | Selection gestures | ⬜ | |
 | TextSelectionOverlay | Selection overlay | ⬜ | |
 | TextSelectionToolbarAnchors | Toolbar anchors | ✅ | cupertino/cupertino_spell_check_suggestions_toolbar_test.dart, cupertino/toolbar_test.dart, widgets/context_menu_test.dart, +1 |
-| TickerMode | Ticker mode | ⬜ | |
+| TickerMode | Ticker mode | ✅ | widgets/implicit_animation_ticker_mode_test.dart |
 | TickerProviderStateMixin | Ticker mixin | ✅ | rendering/render_abstract_viewport_test.dart, retest/rendering/render_animated_size_state_test.dart, widgets/animation_test.dart, +40 |
-| Title | App title | ⬜ | |
+| Title | App title | ✅ | widgets/widgets_app_title_shared_data_test.dart |
 | TooltipTriggerMode | Trigger mode | ✅ | material/tooltip_badge_test.dart, material/tooltip_feedback_test.dart, material/tooltip_state_test.dart, +3 |
 | TweenAnimationBuilder | Tween builder | ✅ | animation/animatable_test.dart, material/toggle_buttons_theme_test.dart, proxies/custompaint_proxy_test.dart, +12 |
 | UiKitView | iOS view | ✅ | rendering/render_darwin_platform_view_test.dart, rendering/render_ui_kit_view_test.dart, services/uikit_view_gesture_blocking_policy_test.dart |
@@ -630,7 +630,7 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 | Widget | Widget base | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_behavior_test.dart, +2039 |
 | WidgetInspector | Widget inspector | ✅ | widgets/widget_inspector_test.dart |
 | WidgetSpan | Widget in text | ✅ | dart_ui/placeholder_alignment_test.dart, painting/inline_span_semantics_information_test.dart, painting/inline_span_test.dart, +15 |
-| WidgetsApp | Widgets app | ⬜ | |
+| WidgetsApp | Widgets app | ✅ | widgets/widgets_app_title_shared_data_test.dart |
 | WidgetsBinding | Widgets binding | ✅ | material/dropdown_menu_close_behavior_test.dart, material/progress_indicator_test.dart, proxies/custompaint_proxy_test.dart, +53 |
 | WidgetsBindingObserver | Binding observer | ✅ | widgets/root_element_mixin_test.dart, widgets/widgets_binding_observer_test.dart, widgets/widgets_binding_test.dart |
 | WidgetsFlutterBinding | Flutter binding | ✅ | dart_ui/dart_ui_advanced_test.dart, widgets/widgets_flutter_binding_test.dart, widgets/widgets_service_extensions_test.dart, +2 |

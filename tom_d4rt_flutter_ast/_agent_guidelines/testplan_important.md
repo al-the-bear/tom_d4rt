@@ -391,7 +391,7 @@ The bridged names the priority files classify as Important. Status: ✅ a script
 | AnimatedContainer | Animated container | ✅ | animation/animatable_test.dart, cupertino/cupertino_focus_halo_test.dart, cupertino/cupertino_linear_activity_indicator_test.dart, +107 |
 | AnimatedGrid | Animated grid | ✅ | widgets/animated_grid_state_test.dart, widgets/animatedgrid_test.dart |
 | AnimatedList | Animated list | ✅ | widgets/animated_list_state_test.dart, widgets/animatedlist_test.dart, widgets/object_key_test.dart |
-| AnimatedOpacity | Animated opacity | ✅ | animation/animatable_test.dart, dart_ui/spell_out_string_attribute_test.dart, rendering/render_animated_opacity_mixin_test.dart, +17 |
+| AnimatedOpacity | Animated opacity | ✅ | animation/animatable_test.dart, dart_ui/spell_out_string_attribute_test.dart, rendering/render_animated_opacity_mixin_test.dart, +18 |
 | AnimatedPadding | Animated padding | ✅ | animation/animatable_test.dart, widgets/animated_widget_base_state_test.dart, widgets/animated_widgets_adv_test.dart, +2 |
 | AnimatedPositioned | Animated position | ✅ | animation/animatable_test.dart, cupertino/cupertino_nav_segmented_test.dart, widgets/animated_positioned_directional_test.dart, +5 |
 | AnimatedSize | Animated size | ✅ | animation/animatable_test.dart, rendering/render_animated_size_state_test.dart, rendering/render_animated_size_test.dart, +4 |
@@ -402,7 +402,7 @@ The bridged names the priority files classify as Important. Status: ✅ a script
 | Banner | Debug banner | ✅ | widgets/banner_location_test.dart, widgets/banner_test.dart, widgets/checked_mode_banner_test.dart |
 | Baseline | Baseline alignment | ✅ | rendering/render_baseline_test.dart, rendering/render_ignore_baseline_test.dart, rendering/renderobjects_sizing_test.dart |
 | BlockSemantics | Block semantics | ✅ | rendering/render_semantics_annotations_test.dart, semantics/child_semantics_configurations_result_test.dart, semantics/semantics_label_builder_test.dart |
-| Builder | Widget building | ✅ | animation/animatable_test.dart, animation/animation_misc_adv_test.dart, cupertino/cupertino_focus_halo_test.dart, +121 |
+| Builder | Widget building | ✅ | animation/animatable_test.dart, animation/animation_misc_adv_test.dart, cupertino/cupertino_focus_halo_test.dart, +123 |
 | CallbackAction | Callback action | ✅ | material/materialapp_test.dart, material/menu_accelerator_callback_binding_test.dart, retest/widgets/default_text_editing_shortcuts_test.dart, +17 |
 | ClipOval | Oval clipping | ✅ | cupertino/cupertino_text_magnifier_test.dart, dart_ui/clip_test.dart, painting/clip_context_test.dart, +11 |
 | ClipPath | Path clipping | ✅ | dart_ui/r_superellipse_test.dart, material/collapse_mode_test.dart, painting/clip_context_test.dart, +16 |
