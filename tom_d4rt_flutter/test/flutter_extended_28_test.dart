@@ -759,4 +759,27 @@ void main() {
           'GEN-143: an async function fails is Future<T> Function(...)',
     );
   });
+
+  group('Services: view registry, assets, version (addtest_extended18)', () {
+    // PlatformViewsRegistry, PlatformAssetBundle, CachingAssetBundle,
+    // AssetMetadata, FlutterVersion, AssetManifest (the manifest checked by
+    // throwing in the FutureBuilder)
+    test('services/assets_view_registry_version_test.dart', () async {
+      final result = await SendTestRunner.send(
+        'services/assets_view_registry_version_test.dart',
+      );
+      SendTestRunner.expectSuccess(result);
+      expect(
+        result.output,
+        containsAll(<String>[
+          'ids are consecutive: true',
+          'rootBundle is PlatformAssetBundle: true',
+          'PlatformAssetBundle is CachingAssetBundle: true',
+          'variant: images/2.0x/logo.png at 2.0x, main false',
+          'version known: true',
+          'checked when the manifest loads',
+        ]),
+      );
+    });
+  });
 }

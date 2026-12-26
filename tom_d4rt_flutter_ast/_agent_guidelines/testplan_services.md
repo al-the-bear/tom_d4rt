@@ -4,9 +4,9 @@
 
 Every name the bridges register for `services` (142), with its tier and the corpus scripts that use it. Status: ✅ a script a running corpus test sends uses the class in its code; 🟨 only scripts no running test sends (skipped or not wired) use it; ⬜ no script uses it. "Used" means named in code - not in a comment or a string, and not as a class the script declares itself.
 
-- **Exercised:** 113 of 142 (79.6%)
+- **Exercised:** 119 of 142 (83.8%)
 - **Used only by scripts no running test sends:** 0
-- **Not used by any script:** 29
+- **Not used by any script:** 23
 
 | # | Name | Kind | Tier | Status | Scripts |
 | --- | --- | --- | --- | --- | --- |
@@ -17,8 +17,8 @@ Every name the bridges register for `services` (142), with its tier and the corp
 | 5 | AppKitViewController | class | Secondary | ✅ | services/platform_view_controllers_test.dart |
 | 6 | ApplicationSwitcherDescription | class | Hardly Relevant | ⬜ | |
 | 7 | AssetBundle | class | Essential | ✅ | services/asset_test.dart, widgets/default_asset_bundle_test.dart, widgets/raw_widgets_test.dart |
-| 8 | AssetManifest | class | Secondary | ⬜ | |
-| 9 | AssetMetadata | class | Secondary | ⬜ | |
+| 8 | AssetManifest | class | Secondary | ✅ | services/assets_view_registry_version_test.dart |
+| 9 | AssetMetadata | class | Secondary | ✅ | services/assets_view_registry_version_test.dart |
 | 10 | AutofillClient | class | Hardly Relevant | ⬜ | |
 | 11 | AutofillConfiguration | class | Secondary | ✅ | services/autofill_configuration_test.dart, widgets/autofill_context_test.dart |
 | 12 | AutofillHints | class | Hardly Relevant | ✅ | services/autofill_configuration_test.dart, widgets/autofill_context_action_test.dart, widgets/autofill_context_test.dart, +3 |
@@ -28,7 +28,7 @@ Every name the bridges register for `services` (142), with its tier and the corp
 | 16 | BinaryCodec | class | Important | ✅ | services/channels_test.dart, services/codecs_test.dart, services/message_codec_test.dart, +1 |
 | 17 | BinaryMessenger | class | Hardly Relevant | ✅ | services/services_binding_test.dart |
 | 18 | BrowserContextMenu | class | Secondary | ⬜ | |
-| 19 | CachingAssetBundle | class | Secondary | ⬜ | |
+| 19 | CachingAssetBundle | class | Secondary | ✅ | services/assets_view_registry_version_test.dart |
 | 20 | CharacterBoundary | class | Important | ✅ | services/text_boundary_test.dart, services/textboundary_test.dart |
 | 21 | Clipboard | class | Essential | ✅ | cupertino/cupertino_text_selection_handle_controls_test.dart, material/popup_menu_item_test.dart, material/selection_area_state_test.dart |
 | 22 | ClipboardData | class | Essential | ✅ | cupertino/cupertino_text_selection_handle_controls_test.dart, material/popup_menu_item_test.dart, material/selection_area_state_test.dart, +1 |
@@ -44,7 +44,7 @@ Every name the bridges register for `services` (142), with its tier and the corp
 | 32 | ExpensiveAndroidViewController | class | Secondary | ✅ | services/platform_view_controllers_test.dart |
 | 33 | FilteringTextInputFormatter | class | Essential | ✅ | cupertino/cupertino_desktop_text_selection_controls_test.dart, cupertino/textfield_test.dart, services/services_advanced_test.dart, +2 |
 | 34 | FloatingCursorDragState | enum | Hardly Relevant | ✅ | services/floating_cursor_drag_state_test.dart, services/raw_floating_cursor_point_test.dart |
-| 35 | FlutterVersion | class | Secondary | ⬜ | |
+| 35 | FlutterVersion | class | Secondary | ✅ | services/assets_view_registry_version_test.dart |
 | 36 | FontLoader | class | Secondary | ✅ | services/font_loader_test.dart |
 | 37 | HapticFeedback | class | Essential | ✅ | cupertino/cupertino_text_selection_handle_controls_test.dart, material/popup_menu_item_test.dart, widgets/tooltip_window_test.dart |
 | 38 | HardwareKeyboard | class | Important | ✅ | services/key_events_test.dart, services/keyboard_test.dart, services/services_binding_test.dart, +3 |
@@ -86,10 +86,10 @@ Every name the bridges register for `services` (142), with its tier and the corp
 | 74 | OptionalMethodChannel | class | Important | ✅ | services/platform_channels_test.dart |
 | 75 | ParagraphBoundary | class | Important | ✅ | services/text_boundary_test.dart, services/textboundary_test.dart |
 | 76 | PhysicalKeyboardKey | class | Important | ✅ | services/key_events_test.dart, services/key_helper_test.dart, services/key_message_test.dart, +10 |
-| 77 | PlatformAssetBundle | class | Secondary | ⬜ | |
+| 77 | PlatformAssetBundle | class | Secondary | ✅ | services/assets_view_registry_version_test.dart |
 | 78 | PlatformException | class | Hardly Relevant | ✅ | services/platform_channels_test.dart, services/platform_exception_test.dart |
 | 79 | PlatformViewController | class | Secondary | ✅ | widgets/platform_view_link_surface_test.dart |
-| 80 | PlatformViewsRegistry | class | Secondary | ⬜ | |
+| 80 | PlatformViewsRegistry | class | Secondary | ✅ | services/assets_view_registry_version_test.dart |
 | 81 | PlatformViewsService | class | Secondary | ✅ | retest/widgets/android_view_surface_test.dart, services/platform_view_controllers_test.dart |
 | 82 | PredictiveBackEvent | class | Secondary | ⬜ | |
 | 83 | ProcessTextAction | class | Secondary | ✅ | services/default_process_text_service_test.dart, services/process_text_action_test.dart |

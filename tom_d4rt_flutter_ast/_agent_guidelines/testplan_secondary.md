@@ -4,7 +4,7 @@
 
 The bridged names the priority files classify as Secondary. Status: ✅ a script a running corpus test sends uses the class in its code; 🟨 only scripts no running test sends (skipped or not wired) use it; ⬜ no script uses it. "Used" means named in code - not in a comment or a string, and not as a class the script declares itself.
 
-- **Exercised:** 496 of 559 (88.7%)
+- **Exercised:** 502 of 559 (89.8%)
 
 ## animation (4)
 
@@ -408,24 +408,24 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 | --- | --- | --- | --- |
 | AndroidViewController | Android views | ✅ | retest/widgets/android_view_surface_test.dart |
 | AppKitViewController | macOS views | ✅ | services/platform_view_controllers_test.dart |
-| AssetManifest | Asset manifest | ⬜ | |
-| AssetMetadata | Asset metadata | ⬜ | |
+| AssetManifest | Asset manifest | ✅ | services/assets_view_registry_version_test.dart |
+| AssetMetadata | Asset metadata | ✅ | services/assets_view_registry_version_test.dart |
 | AutofillConfiguration | Autofill config | ✅ | services/autofill_configuration_test.dart, widgets/autofill_context_test.dart |
 | AutofillScope | Autofill scope | ⬜ | |
 | BrowserContextMenu | Browser menu | ⬜ | |
-| CachingAssetBundle | Cached assets | ⬜ | |
+| CachingAssetBundle | Cached assets | ✅ | services/assets_view_registry_version_test.dart |
 | DarwinPlatformViewController | Darwin views | ✅ | services/platform_view_controllers_test.dart |
 | DefaultProcessTextService | Default processing | ✅ | services/default_process_text_service_test.dart |
 | DefaultSpellCheckService | Default spell check | ✅ | services/default_spell_check_service_test.dart, services/spell_check_service_test.dart, services/spellcheck_test.dart |
 | ExpensiveAndroidViewController | Expensive Android | ✅ | services/platform_view_controllers_test.dart |
-| FlutterVersion | Flutter version | ⬜ | |
+| FlutterVersion | Flutter version | ✅ | services/assets_view_registry_version_test.dart |
 | FontLoader | Font loading | ✅ | services/font_loader_test.dart |
 | HybridAndroidViewController | Hybrid Android | ✅ | services/platform_view_controllers_test.dart |
 | LiveText | Live text | ⬜ | |
 | NetworkAssetBundle | Network assets | ✅ | services/network_asset_bundle_test.dart |
-| PlatformAssetBundle | Platform assets | ⬜ | |
+| PlatformAssetBundle | Platform assets | ✅ | services/assets_view_registry_version_test.dart |
 | PlatformViewController | View controller | ✅ | widgets/platform_view_link_surface_test.dart |
-| PlatformViewsRegistry | View registry | ⬜ | |
+| PlatformViewsRegistry | View registry | ✅ | services/assets_view_registry_version_test.dart |
 | PlatformViewsService | Platform views | ✅ | retest/widgets/android_view_surface_test.dart, services/platform_view_controllers_test.dart |
 | PredictiveBackEvent | Predictive back | ⬜ | |
 | ProcessTextAction | Process action | ✅ | services/default_process_text_service_test.dart, services/process_text_action_test.dart |

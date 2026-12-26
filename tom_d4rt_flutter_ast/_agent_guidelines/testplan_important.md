@@ -435,7 +435,7 @@ The bridged names the priority files classify as Important. Status: ✅ a script
 | FormFieldState | Field state | ✅ | material/formcontrols_test.dart |
 | FormState | Form state | ✅ | foundation/key_test.dart, material/dropdown_test.dart, material/formcontrols_test.dart, +6 |
 | FractionallySizedBox | Fractional sizing | ✅ | animation/animatable_test.dart, animation/animation_misc_adv_test.dart, animation/animation_status_test.dart, +226 |
-| FutureBuilder | Future building | ✅ | services/spell_check_service_test.dart, widgets/async_snapshot_test.dart |
+| FutureBuilder | Future building | ✅ | services/assets_view_registry_version_test.dart, services/spell_check_service_test.dart, widgets/async_snapshot_test.dart |
 | Hero | Hero animation | ✅ | widgets/hero_controller_scope_test.dart, widgets/heromode_test.dart |
 | HeroMode | Hero enabling | ✅ | widgets/heromode_test.dart |
 | IgnorePointer | Ignore touches | ✅ | dart_ui/clip_rect_engine_layer_test.dart, foundation/category_test.dart, gestures/tap_force_test.dart, +57 |
