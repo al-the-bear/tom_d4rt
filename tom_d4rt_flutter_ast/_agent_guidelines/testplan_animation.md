@@ -23,7 +23,7 @@ Every name the bridges register for `animation` (49), with its tier and the corp
 | 11 | AnimationMean | class | Secondary | ✅ | animation/animation_mean_test.dart, animation/animation_misc_adv_test.dart, animation/animation_status_test.dart, +2 |
 | 12 | AnimationMin | class | Secondary | ✅ | animation/animation_min_test.dart, animation/animation_misc_adv_test.dart, animation/animation_status_test.dart, +3 |
 | 13 | AnimationStatus | enum | Hardly Relevant | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animation_eager_listener_mixin_test.dart, animation/animation_local_listeners_mixin_test.dart, +11 |
-| 14 | AnimationStyle | class | Important | ✅ | animation/animationstyle_test.dart, widgets/expansible_test.dart, widgets/raw_tooltip_test.dart, +1 |
+| 14 | AnimationStyle | class | Important | ✅ | animation/animationstyle_test.dart, rendering/viewports_keepalive_tree_test.dart, widgets/expansible_test.dart, +2 |
 | 15 | AnimationWithParentMixin | class | Secondary | ⬜ | |
 | 16 | CatmullRomCurve | class | Hardly Relevant | ✅ | animation/catmull_rom_curve_test.dart, animation/curve_test.dart |
 | 17 | CatmullRomSpline | class | Hardly Relevant | ✅ | animation/catmull_rom_spline_test.dart, animation/curve2_d_sample_test.dart, animation/curve2_d_test.dart |

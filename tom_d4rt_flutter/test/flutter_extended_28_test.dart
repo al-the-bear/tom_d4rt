@@ -352,4 +352,70 @@ void main() {
           'GEN-140: an int returned from a getter declared double is not widened',
     );
   });
+
+  group('Rendering: viewports and grid layout (addtest_extended9)', () {
+    // SliverGridRegularTileLayout, SliverGridLayout, SliverPhysicalParentData
+    test('rendering/sliver_grid_layout_test.dart', () async {
+      final result = await SendTestRunner.send(
+        'rendering/sliver_grid_layout_test.dart',
+      );
+      SendTestRunner.expectSuccess(result);
+      expect(
+        result.output,
+        containsAll(<String>[
+          'tile 4 crossAxisOffset: 40.0',
+          'first index at 120: 6',
+          'max scroll offset for 7: 145.0',
+          'delegate tile 5 crossAxisOffset: 50.0',
+          'paintOffset: Offset(0.0, 75.0)',
+        ]),
+      );
+    });
+    // RenderShrinkWrappingViewport, RenderViewportBase,
+    // RenderSliverWithKeepAliveMixin, RenderTreeSliver (the last two checked
+    // by throwing in the item and node builders)
+    test('rendering/viewports_keepalive_tree_test.dart', () async {
+      final result = await SendTestRunner.send(
+        'rendering/viewports_keepalive_tree_test.dart',
+      );
+      SendTestRunner.expectSuccess(result);
+      expect(
+        result.output,
+        containsAll(<String>[
+          'shrink-wrapped size: Size(100.0, 75.0)',
+          'shrink is RenderViewportBase: true',
+          'viewport size: Size(100.0, 200.0)',
+          'second sliver paintOffset: Offset(0.0, 30.0)',
+          'checked in the item and node builders',
+        ]),
+      );
+    });
+    // TreeSliver<String> with its defaulted builders left out (GEN-141)
+    test('widgets/tree_sliver_default_builders_test.dart', () async {
+      final result = await SendTestRunner.send(
+        'widgets/tree_sliver_default_builders_test.dart',
+      );
+      SendTestRunner.expectSuccess(result);
+      expect(
+        result.output,
+        containsAll(<String>[
+          'root expanded: true',
+          'root children: 1',
+          'default row extent: 40.0',
+        ]),
+      );
+    },
+      // GEN-141 (todo gen141_alzl-relaxer-wraps-omitted-defaulted-callback):
+      // TreeSliver<String> goes through a generated relaxer that wraps the
+      // omitted defaulted treeRowExtentBuilder and semanticIndexCallback
+      // anyway; the wrapper calls null when the tree lays out, `Argument Error:
+      // Expected a callable function, got null`, in both twins (runs
+      // 20261226-1116 / 20261226-1120 flutter_extended_28, Flutter 3.50.3,
+      // tom_d4rt 1.297.1 / tom_d4rt_ast 0.278.1, generator 1.85.0). Native
+      // prints the lines below; remove the skip with the generator fix
+      // (widgets/tree_sliver_default_builders_test.dart).
+      skip:
+          'GEN-141: a relaxer calls an omitted defaulted function parameter as null',
+    );
+  });
 }

@@ -30,6 +30,7 @@ reverse) fails the suite. Re-derive; do not hand-edit one side alone.
 | `[ ]` | Open (GEN-138) — a script cannot extend an abstract bridged widget such as `AnimatedWidget` | A **generator** defect (a case of C.1). Blast radius: every script widget extending an abstract bridged widget base other than `StatelessWidget` / `StatefulWidget` (`AnimatedWidget` measured). Found 2026-12-26 (05b_addtest_base10). |
 | `[ ]` | Open (GEN-139) — an inherited `T?` setter substituted with the subclass's type argument rejects `null` | A **generator** defect. Blast radius: every inherited `T?` member bridged on a subclass that fixes `T` (77 render-object `child` setters measured): a script cannot pass `null`. Found 2026-12-26 (06k_addtest_extended3). |
 | `[ ]` | Open (GEN-140) — an int returned from a function declared `double` is not widened | An **interpreter** defect. Blast radius: every script function, getter or method declared `double` that returns an int literal or int value: the script reads an `int` (`is double` false, `20` where Dart prints `20.0`). Found 2026-12-26 (06k_addtest_extended8). |
+| `[ ]` | Open (GEN-141) — a relaxer calls an omitted defaulted function parameter as null | A **generator** defect. Blast radius: every generic constructor built with an explicit type argument whose non-nullable function parameter has a default the script leaves out (`TreeSliver<T>`, `PageRouteBuilder<T>.transitionsBuilder`, `RestorableRouteFuture<T>.navigatorFinder`). Found 2026-12-26 (06k_addtest_extended9). |
 | `[~]` | Partially fixed — script-side / Flutter framework limitations | **Not an interpreter defect** — a rolling sweep log of demo-script fixes (layout overflow, unbounded constraints, platform-unsupported services). Rows whose "After" column reads `1*` note a residual that *is* interpreter-side; each of those is tracked by its own cluster. Last sweep 2026-04-29. |
 
 ## No corpus numbers live in this header
@@ -269,6 +270,36 @@ decision honest, and a closed cluster has no decision left to make.
 ---
 
 ## Active clusters
+
+### [ ] Open (GEN-141) — a relaxer calls an omitted defaulted function parameter as null
+
+**Found:** 2026-12-26, 06k_addtest_extended9's runs of `flutter_extended_28`
+in both twins (Flutter 3.50.3, published tom_d4rt 1.297.1 / tom_d4rt_ast
+0.278.1, tom_d4rt_generator 1.85.0). Todo
+`gen141_alzl-relaxer-wraps-omitted-defaulted-callback`.
+
+**Blast radius:** every generic constructor called with an explicit type
+argument (so through a generated relaxer) whose non-nullable function
+parameter has a default value the script leaves out. In Flutter 3.50.3:
+`TreeSliver<T>` (`treeNodeBuilder`, `treeRowExtentBuilder`,
+`semanticIndexCallback`), `PageRouteBuilder<T>.transitionsBuilder` and
+`RestorableRouteFuture<T>.navigatorFinder`, in every type-argument case of
+their relaxers. `PageRouteBuilder<void>(pageBuilder: ...)` without a
+transitions builder is a common pattern in app code. The constructor bridge
+without type arguments is not affected: it branches on `named.containsKey`.
+
+**Measured:** `widgets/tree_sliver_default_builders_test.dart`
+(`flutter_extended_28`, recorded skip) fails in both twins with `Argument
+Error: Expected a callable function, got null` (runs 20261226-1116 and
+20261226-1120). Native prints `default row extent: 40.0`.
+
+**Root cause:** the callback-wrapper emission of `relaxer_generator.dart`
+guards only nullable parameters (`name == null ? null : wrapper`); a
+non-nullable one is always wrapped, and an omitted argument arrives as null,
+so the wrapper calls `D4.callInterpreterCallback(visitor, null, ...)` when the
+framework invokes it. Several defaults are private
+(`_kDefaultSemanticIndexCallback`, `_defaultTransitionsBuilder`), so the
+relaxer cannot substitute the default; it must leave the argument out.
 
 ### [ ] Open (GEN-140) — an int returned from a function declared `double` is not widened
 

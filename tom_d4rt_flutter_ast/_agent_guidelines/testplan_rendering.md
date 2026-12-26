@@ -4,9 +4,9 @@
 
 Every name the bridges register for `rendering` (272), with its tier and the corpus scripts that use it. Status: ✅ a script a running corpus test sends uses the class in its code; 🟨 only scripts no running test sends (skipped or not wired) use it; ⬜ no script uses it. "Used" means named in code - not in a comment or a string, and not as a class the script declares itself.
 
-- **Exercised:** 199 of 272 (73.2%)
+- **Exercised:** 207 of 272 (76.1%)
 - **Used only by scripts no running test sends:** 0
-- **Not used by any script:** 73
+- **Not used by any script:** 65
 
 | # | Name | Kind | Tier | Status | Scripts |
 | --- | --- | --- | --- | --- | --- |
@@ -17,7 +17,7 @@ Every name the bridges register for `rendering` (272), with its tier and the cor
 | 5 | AnnotationResult | class | Hardly Relevant | ⬜ | |
 | 6 | BackdropFilterLayer | class | Important | ✅ | rendering/layers_test.dart |
 | 7 | BackdropKey | class | Hardly Relevant | ⬜ | |
-| 8 | BoxConstraints | class | Essential | ✅ | animation/cubic_test.dart, animation/curves_test.dart, cupertino/restorable_cupertino_tab_controller_test.dart, +265 |
+| 8 | BoxConstraints | class | Essential | ✅ | animation/cubic_test.dart, animation/curves_test.dart, cupertino/restorable_cupertino_tab_controller_test.dart, +266 |
 | 9 | BoxHitTestEntry | class | Secondary | ✅ | rendering/box_hit_test_result_test.dart, rendering/relayout_when_system_fonts_change_mixin_test.dart, rendering/render_pointer_proxies_test.dart |
 | 10 | BoxHitTestResult | class | Secondary | ✅ | gestures/hit_testable_test.dart, rendering/box_hit_test_result_test.dart, rendering/render_aligning_shifted_box_test.dart, +11 |
 | 11 | BoxParentData | class | Essential | ✅ | rendering/parent_data_test.dart, rendering/render_aligning_shifted_box_test.dart, rendering/render_custom_layout_boxes_test.dart, +8 |
@@ -35,7 +35,7 @@ Every name the bridges register for `rendering` (272), with its tier and the cor
 | 23 | ContainerLayer | class | Essential | ✅ | rendering/render_layers_pipeline_test.dart |
 | 24 | ContainerParentDataMixin | class | Hardly Relevant | ⬜ | |
 | 25 | ContainerRenderObjectMixin | class | Secondary | ✅ | rendering/render_box_container_defaults_mixin_test.dart, widgets/render_object_element_test.dart, widgets/render_object_widget_test.dart |
-| 26 | CrossAxisAlignment | enum | Hardly Relevant | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_behavior_test.dart, +2039 |
+| 26 | CrossAxisAlignment | enum | Hardly Relevant | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_behavior_test.dart, +2038 |
 | 27 | CustomClipper | class | Important | ✅ | dart_ui/r_superellipse_test.dart, material/collapse_mode_test.dart, painting/clip_context_test.dart, +13 |
 | 28 | CustomPainter | class | Important | ✅ | animation/animation_max_test.dart, animation/animationstyle_test.dart, animation/cubic_test.dart, +445 |
 | 29 | CustomPainterSemantics | class | Secondary | ✅ | rendering/custom_painter_semantics_test.dart |
@@ -55,7 +55,7 @@ Every name the bridges register for `rendering` (272), with its tier and the cor
 | 43 | FractionColumnWidth | class | Hardly Relevant | ✅ | rendering/fraction_column_width_test.dart, widgets/table_test.dart, widgets/table_wrap_flow_test.dart |
 | 44 | FractionalOffsetTween | class | Hardly Relevant | ✅ | rendering/fractional_offset_tween_test.dart |
 | 45 | GranularlyExtendSelectionEvent | class | Hardly Relevant | ✅ | rendering/granularly_extend_selection_event_test.dart, widgets/selection_types_test.dart |
-| 46 | GrowthDirection | enum | Hardly Relevant | ✅ | rendering/growth_direction_test.dart, rendering/render_sliver_proxies_test.dart, rendering/render_slivers_test.dart, +2 |
+| 46 | GrowthDirection | enum | Hardly Relevant | ✅ | rendering/growth_direction_test.dart, rendering/render_sliver_proxies_test.dart, rendering/render_slivers_test.dart, +3 |
 | 47 | HitTestBehavior | enum | Hardly Relevant | ✅ | cupertino/cupertino_linear_activity_indicator_test.dart, gestures/gesture_callbacks_adv_test.dart, gestures/immediate_multi_drag_gesture_recognizer_test.dart, +41 |
 | 48 | ImageFilterConfig | class | Hardly Relevant | ⬜ | |
 | 49 | ImageFilterContext | class | Hardly Relevant | ⬜ | |
@@ -69,8 +69,8 @@ Every name the bridges register for `rendering` (272), with its tier and the cor
 | 57 | ListBodyParentData | class | Secondary | ✅ | rendering/box_parent_data_kinds_test.dart |
 | 58 | ListWheelChildManager | class | Hardly Relevant | ⬜ | |
 | 59 | ListWheelParentData | class | Secondary | ✅ | rendering/sliver_text_wheel_parent_data_test.dart |
-| 60 | MainAxisAlignment | enum | Hardly Relevant | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_behavior_test.dart, +1037 |
-| 61 | MainAxisSize | enum | Hardly Relevant | ✅ | animation/animatable_test.dart, animation/animation_lazy_listener_mixin_test.dart, animation/animation_local_listeners_mixin_test.dart, +1027 |
+| 60 | MainAxisAlignment | enum | Hardly Relevant | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_behavior_test.dart, +1036 |
+| 61 | MainAxisSize | enum | Hardly Relevant | ✅ | animation/animatable_test.dart, animation/animation_lazy_listener_mixin_test.dart, animation/animation_local_listeners_mixin_test.dart, +1026 |
 | 62 | MaxColumnWidth | class | Hardly Relevant | ✅ | widgets/table_test.dart, widgets/table_wrap_flow_test.dart |
 | 63 | MinColumnWidth | class | Hardly Relevant | ✅ | widgets/table_test.dart, widgets/table_wrap_flow_test.dart |
 | 64 | MouseTracker | class | Secondary | ⬜ | |
@@ -115,7 +115,7 @@ Every name the bridges register for `rendering` (272), with its tier and the cor
 | 103 | RenderClipRRect | class | Important | ✅ | rendering/render_clip_test.dart |
 | 104 | RenderClipRSuperellipse | class | Hardly Relevant | ⬜ | |
 | 105 | RenderClipRect | class | Important | ✅ | rendering/render_clip_test.dart |
-| 106 | RenderConstrainedBox | class | Essential | ✅ | rendering/box_parent_data_kinds_test.dart, rendering/render_baseline_translation_test.dart, rendering/render_clip_test.dart, +14 |
+| 106 | RenderConstrainedBox | class | Essential | ✅ | rendering/box_parent_data_kinds_test.dart, rendering/render_baseline_translation_test.dart, rendering/render_clip_test.dart, +15 |
 | 107 | RenderConstrainedOverflowBox | class | Secondary | ✅ | rendering/render_overflow_boxes_test.dart |
 | 108 | RenderConstraintsTransformBox | class | Secondary | ✅ | rendering/render_overflow_boxes_test.dart |
 | 109 | RenderCustomMultiChildLayoutBox | class | Secondary | ✅ | rendering/render_custom_layout_boxes_test.dart |
@@ -171,9 +171,9 @@ Every name the bridges register for `rendering` (272), with its tier and the cor
 | 159 | RenderSemanticsGestureHandler | class | Secondary | ✅ | widgets/semantics_gesture_delegate_test.dart |
 | 160 | RenderShaderMask | class | Secondary | ✅ | rendering/render_paint_effect_proxies_test.dart |
 | 161 | RenderShiftedBox | class | Important | ✅ | widgets/render_object_widget_test.dart |
-| 162 | RenderShrinkWrappingViewport | class | Secondary | ⬜ | |
+| 162 | RenderShrinkWrappingViewport | class | Secondary | ✅ | rendering/viewports_keepalive_tree_test.dart |
 | 163 | RenderSizedOverflowBox | class | Secondary | ✅ | rendering/render_overflow_boxes_test.dart |
-| 164 | RenderSliver | class | Important | ✅ | rendering/render_sliver_proxies_test.dart, rendering/render_slivers_test.dart |
+| 164 | RenderSliver | class | Important | ✅ | rendering/render_sliver_proxies_test.dart, rendering/render_slivers_test.dart, rendering/viewports_keepalive_tree_test.dart |
 | 165 | RenderSliverAnimatedOpacity | class | Secondary | ✅ | rendering/render_sliver_proxies_test.dart |
 | 166 | RenderSliverBoxChildManager | class | Hardly Relevant | ⬜ | |
 | 167 | RenderSliverClipRRect | class | Hardly Relevant | ⬜ | |
@@ -203,24 +203,24 @@ Every name the bridges register for `rendering` (272), with its tier and the cor
 | 191 | RenderSliverScrollingPersistentHeader | class | Secondary | ✅ | rendering/render_sliver_persistent_headers_test.dart |
 | 192 | RenderSliverSemanticsAnnotations | class | Hardly Relevant | ⬜ | |
 | 193 | RenderSliverSingleBoxAdapter | class | Hardly Relevant | ⬜ | |
-| 194 | RenderSliverToBoxAdapter | class | Secondary | ✅ | rendering/render_sliver_multi_box_adaptor_test.dart, rendering/render_sliver_proxies_test.dart |
+| 194 | RenderSliverToBoxAdapter | class | Secondary | ✅ | rendering/render_sliver_multi_box_adaptor_test.dart, rendering/render_sliver_proxies_test.dart, rendering/viewports_keepalive_tree_test.dart |
 | 195 | RenderSliverVariedExtentList | class | Secondary | ✅ | rendering/render_sliver_extent_lists_test.dart |
-| 196 | RenderSliverWithKeepAliveMixin | class | Secondary | ⬜ | |
+| 196 | RenderSliverWithKeepAliveMixin | class | Secondary | ✅ | rendering/viewports_keepalive_tree_test.dart |
 | 197 | RenderStack | class | Essential | ✅ | rendering/render_stack_test.dart |
 | 198 | RenderTable | class | Important | ✅ | rendering/box_parent_data_kinds_test.dart, rendering/render_paragraph_image_table_test.dart |
 | 199 | RenderTransform | class | Important | ✅ | rendering/render_proxy_boxes_test.dart |
-| 200 | RenderTreeSliver | class | Secondary | ⬜ | |
+| 200 | RenderTreeSliver | class | Secondary | ✅ | rendering/viewports_keepalive_tree_test.dart |
 | 201 | RenderUiKitView | class | Hardly Relevant | ⬜ | |
 | 202 | RenderView | class | Important | ✅ | rendering/render_view_layer_flow_test.dart |
-| 203 | RenderViewport | class | Important | ✅ | rendering/render_slivers_test.dart |
-| 204 | RenderViewportBase | class | Secondary | ⬜ | |
+| 203 | RenderViewport | class | Important | ✅ | rendering/render_slivers_test.dart, rendering/viewports_keepalive_tree_test.dart |
+| 204 | RenderViewportBase | class | Secondary | ✅ | rendering/viewports_keepalive_tree_test.dart |
 | 205 | RenderWrap | class | Important | ✅ | rendering/box_parent_data_kinds_test.dart, rendering/render_list_body_wrap_test.dart |
 | 206 | RendererBinding | class | Secondary | ⬜ | |
 | 207 | RenderingFlutterBinding | class | Secondary | ⬜ | |
 | 208 | RenderingServiceExtensions | enum | Hardly Relevant | ✅ | rendering/rendering_service_extensions_test.dart |
 | 209 | RevealedOffset | class | Hardly Relevant | ⬜ | |
 | 210 | ScrollCacheExtent | class | Hardly Relevant | ✅ | rendering/scroll_cache_extent_test.dart |
-| 211 | ScrollDirection | enum | Hardly Relevant | ✅ | rendering/growth_direction_test.dart, rendering/render_sliver_proxies_test.dart, rendering/render_slivers_test.dart, +3 |
+| 211 | ScrollDirection | enum | Hardly Relevant | ✅ | rendering/growth_direction_test.dart, rendering/render_sliver_proxies_test.dart, rendering/render_slivers_test.dart, +4 |
 | 212 | SelectAllSelectionEvent | class | Hardly Relevant | ✅ | widgets/selection_types_test.dart |
 | 213 | SelectParagraphSelectionEvent | class | Hardly Relevant | ✅ | rendering/select_paragraph_selection_event_test.dart, widgets/selection_types_test.dart |
 | 214 | SelectWordSelectionEvent | class | Hardly Relevant | ✅ | rendering/select_word_selection_event_test.dart, widgets/selection_types_test.dart |
@@ -243,15 +243,15 @@ Every name the bridges register for `rendering` (272), with its tier and the cor
 | 231 | ShaderMaskLayer | class | Secondary | ✅ | rendering/layers_test.dart |
 | 232 | ShapeBorderClipper | class | Secondary | ✅ | proxies/customclipper_proxy_test.dart, rendering/render_physical_offstage_test.dart, services/flutter_version_test.dart, +3 |
 | 233 | SingleChildLayoutDelegate | class | Important | ✅ | proxies/singlechildlayout_proxy_test.dart, rendering/render_custom_layout_boxes_test.dart, rendering/render_custom_single_child_layout_box_test.dart, +1 |
-| 234 | SliverConstraints | class | Important | ✅ | rendering/render_sliver_proxies_test.dart, rendering/render_slivers_test.dart, widgets/layoutbuilder_test.dart, +1 |
+| 234 | SliverConstraints | class | Important | ✅ | rendering/render_sliver_proxies_test.dart, rendering/render_slivers_test.dart, rendering/sliver_grid_layout_test.dart, +2 |
 | 235 | SliverGeometry | class | Important | ✅ | rendering/renderobjects_sliver_test.dart |
 | 236 | SliverGridDelegate | class | Important | ✅ | rendering/render_slivers_test.dart |
 | 237 | SliverGridDelegateWithFixedCrossAxisCount | class | Important | ✅ | material/no_splash_test.dart, material/refresh_indicator_state_test.dart, material/refreshindicator_test.dart, +86 |
-| 238 | SliverGridDelegateWithMaxCrossAxisExtent | class | Important | ✅ | rendering/render_sliver_types_test.dart, rendering/sliver_delegates_test.dart, rendering/sliver_grid_layout_test.dart, +9 |
+| 238 | SliverGridDelegateWithMaxCrossAxisExtent | class | Important | ✅ | rendering/render_sliver_types_test.dart, rendering/sliver_delegates_test.dart, rendering/sliver_grid_regular_tile_layout_test.dart, +8 |
 | 239 | SliverGridGeometry | class | Secondary | ✅ | rendering/sliver_grid_geometry_test.dart |
-| 240 | SliverGridLayout | class | Secondary | ⬜ | |
+| 240 | SliverGridLayout | class | Secondary | ✅ | rendering/sliver_grid_layout_test.dart |
 | 241 | SliverGridParentData | class | Important | ✅ | rendering/render_slivers_test.dart |
-| 242 | SliverGridRegularTileLayout | class | Secondary | ⬜ | |
+| 242 | SliverGridRegularTileLayout | class | Secondary | ✅ | rendering/sliver_grid_layout_test.dart |
 | 243 | SliverHitTestEntry | class | Secondary | ⬜ | |
 | 244 | SliverHitTestResult | class | Secondary | ✅ | rendering/render_sliver_proxies_test.dart |
 | 245 | SliverLayoutDimensions | class | Secondary | ✅ | rendering/render_sliver_extent_lists_test.dart, widgets/tree_sliver_state_mixin_test.dart |
@@ -260,7 +260,7 @@ Every name the bridges register for `rendering` (272), with its tier and the cor
 | 248 | SliverMultiBoxAdaptorParentData | class | Secondary | ✅ | rendering/sliver_text_wheel_parent_data_test.dart |
 | 249 | SliverPaintOrder | enum | Hardly Relevant | ✅ | rendering/sliver_paint_order_test.dart |
 | 250 | SliverPhysicalContainerParentData | class | Hardly Relevant | ⬜ | |
-| 251 | SliverPhysicalParentData | class | Secondary | ⬜ | |
+| 251 | SliverPhysicalParentData | class | Secondary | ✅ | rendering/sliver_grid_layout_test.dart, rendering/viewports_keepalive_tree_test.dart |
 | 252 | StackFit | enum | Hardly Relevant | ✅ | material/collapse_mode_test.dart, painting/decoration_image_painter_test.dart, painting/image_stream_adv_test.dart, +54 |
 | 253 | StackParentData | class | Important | ✅ | rendering/render_stack_test.dart |
 | 254 | TableBorder | class | Hardly Relevant | ✅ | cupertino/cupertino_linear_activity_indicator_test.dart, cupertino/tab_test.dart, dart_ui/image_byte_format_test.dart, +136 |
@@ -274,11 +274,11 @@ Every name the bridges register for `rendering` (272), with its tier and the cor
 | 262 | TextureBox | class | Hardly Relevant | ⬜ | |
 | 263 | TextureLayer | class | Secondary | ⬜ | |
 | 264 | TransformLayer | class | Important | ✅ | rendering/layers_test.dart |
-| 265 | TreeSliverIndentationType | class | Hardly Relevant | ⬜ | |
+| 265 | TreeSliverIndentationType | class | Hardly Relevant | ✅ | rendering/viewports_keepalive_tree_test.dart |
 | 266 | TreeSliverNodeParentData | class | Hardly Relevant | ⬜ | |
 | 267 | VerticalCaretMovementRun | class | Hardly Relevant | ⬜ | |
 | 268 | ViewConfiguration | class | Essential | ✅ | rendering/render_view_layer_flow_test.dart |
-| 269 | ViewportOffset | class | Essential | ✅ | rendering/render_slivers_test.dart, rendering/viewport_test.dart, widgets/two_dimensional_child_builder_delegate_test.dart, +3 |
+| 269 | ViewportOffset | class | Essential | ✅ | rendering/render_slivers_test.dart, rendering/viewport_test.dart, rendering/viewports_keepalive_tree_test.dart, +4 |
 | 270 | WrapAlignment | enum | Hardly Relevant | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_eager_listener_mixin_test.dart, +293 |
 | 271 | WrapCrossAlignment | enum | Hardly Relevant | ✅ | cupertino/class_test.dart, cupertino/icons_test.dart, dart_ui/primitives_test.dart, +102 |
 | 272 | WrapParentData | class | Secondary | ✅ | rendering/box_parent_data_kinds_test.dart |

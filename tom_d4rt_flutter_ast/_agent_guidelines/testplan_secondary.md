@@ -4,7 +4,7 @@
 
 The bridged names the priority files classify as Secondary. Status: ✅ a script a running corpus test sends uses the class in its code; 🟨 only scripts no running test sends (skipped or not wired) use it; ⬜ no script uses it. "Used" means named in code - not in a comment or a string, and not as a class the script declares itself.
 
-- **Exercised:** 433 of 559 (77.5%)
+- **Exercised:** 440 of 559 (78.7%)
 
 ## animation (4)
 
@@ -141,7 +141,7 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 | ChipAnimationStyle | Chip animation | ⬜ | |
 | ChipAttributes | Chip attributes | ⬜ | |
 | ChipThemeData | Chip data | ✅ | material/autocomplete_chips_test.dart, material/chip_attributes_test.dart, material/chip_variants_test.dart, +7 |
-| Colors | Color constants | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_behavior_test.dart, +1699 |
+| Colors | Color constants | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_behavior_test.dart, +1698 |
 | ControlsDetails | Controls details | ✅ | material/expansion_stepper_test.dart, material/step_style_test.dart, material/stepper_test.dart |
 | DataTableSource | Data source | ✅ | material/data_table_test.dart, material/paginated_data_table_state_test.dart |
 | DataTableTheme | Table theme | ✅ | material/datarow_test.dart |
@@ -340,7 +340,7 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 | RenderSemanticsAnnotations | Semantics | ✅ | rendering/render_semantics_proxies_test.dart |
 | RenderSemanticsGestureHandler | Gesture semantics | ✅ | widgets/semantics_gesture_delegate_test.dart |
 | RenderShaderMask | Shader mask | ✅ | rendering/render_paint_effect_proxies_test.dart |
-| RenderShrinkWrappingViewport | Shrink viewport | ⬜ | |
+| RenderShrinkWrappingViewport | Shrink viewport | ✅ | rendering/viewports_keepalive_tree_test.dart |
 | RenderSizedOverflowBox | Sized overflow | ✅ | rendering/render_overflow_boxes_test.dart |
 | RenderSliverAnimatedOpacity | Animated opacity | ✅ | rendering/render_sliver_proxies_test.dart |
 | RenderSliverFillRemaining | Fill remaining | ✅ | rendering/render_sliver_proxies_test.dart |
@@ -354,11 +354,11 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 | RenderSliverPersistentHeader | Persistent header | ✅ | rendering/render_sliver_persistent_headers_test.dart |
 | RenderSliverPinnedPersistentHeader | Pinned header | ✅ | rendering/render_sliver_persistent_headers_test.dart |
 | RenderSliverScrollingPersistentHeader | Scrolling header | ✅ | rendering/render_sliver_persistent_headers_test.dart |
-| RenderSliverToBoxAdapter | Box adapter | ✅ | rendering/render_sliver_multi_box_adaptor_test.dart, rendering/render_sliver_proxies_test.dart |
+| RenderSliverToBoxAdapter | Box adapter | ✅ | rendering/render_sliver_multi_box_adaptor_test.dart, rendering/render_sliver_proxies_test.dart, rendering/viewports_keepalive_tree_test.dart |
 | RenderSliverVariedExtentList | Varied extent list | ✅ | rendering/render_sliver_extent_lists_test.dart |
-| RenderSliverWithKeepAliveMixin | Keep alive sliver | ⬜ | |
-| RenderTreeSliver | Tree sliver | ⬜ | |
-| RenderViewportBase | Viewport base | ⬜ | |
+| RenderSliverWithKeepAliveMixin | Keep alive sliver | ✅ | rendering/viewports_keepalive_tree_test.dart |
+| RenderTreeSliver | Tree sliver | ✅ | rendering/viewports_keepalive_tree_test.dart |
+| RenderViewportBase | Viewport base | ✅ | rendering/viewports_keepalive_tree_test.dart |
 | RendererBinding | Renderer binding | ⬜ | |
 | RenderingFlutterBinding | Flutter binding | ⬜ | |
 | Selectable | Selectable interface | ⬜ | |
@@ -370,14 +370,14 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 | ShaderMaskLayer | Shader mask layer | ✅ | rendering/layers_test.dart |
 | ShapeBorderClipper | Shape clipper | ✅ | proxies/customclipper_proxy_test.dart, rendering/render_physical_offstage_test.dart, services/flutter_version_test.dart, +3 |
 | SliverGridGeometry | Grid geometry | ✅ | rendering/sliver_grid_geometry_test.dart |
-| SliverGridLayout | Grid layout | ⬜ | |
-| SliverGridRegularTileLayout | Regular tile layout | ⬜ | |
+| SliverGridLayout | Grid layout | ✅ | rendering/sliver_grid_layout_test.dart |
+| SliverGridRegularTileLayout | Regular tile layout | ✅ | rendering/sliver_grid_layout_test.dart |
 | SliverHitTestEntry | Sliver hit entry | ⬜ | |
 | SliverHitTestResult | Sliver hit test | ✅ | rendering/render_sliver_proxies_test.dart |
 | SliverLayoutDimensions | Layout dimensions | ✅ | rendering/render_sliver_extent_lists_test.dart, widgets/tree_sliver_state_mixin_test.dart |
 | SliverLogicalParentData | Logical sliver data | ✅ | rendering/sliver_logical_parent_data_test.dart |
 | SliverMultiBoxAdaptorParentData | Multi box data | ✅ | rendering/sliver_text_wheel_parent_data_test.dart |
-| SliverPhysicalParentData | Physical sliver data | ⬜ | |
+| SliverPhysicalParentData | Physical sliver data | ✅ | rendering/sliver_grid_layout_test.dart, rendering/viewports_keepalive_tree_test.dart |
 | TableCellParentData | Table cell data | ✅ | rendering/box_parent_data_kinds_test.dart |
 | TextParentData | Text parent data | ✅ | rendering/sliver_text_wheel_parent_data_test.dart |
 | TextSelectionPoint | Selection point | ✅ | widgets/text_selection_controls_test.dart, widgets/text_selection_toolbar_anchors_test.dart |
@@ -518,7 +518,7 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 | MultiChildRenderObjectElement | Multi element | ⬜ | |
 | MultiChildRenderObjectWidget | Multi child | ✅ | rendering/render_box_container_defaults_mixin_test.dart, rendering/render_custom_layout_boxes_test.dart, widgets/render_object_element_test.dart, +1 |
 | NavigationToolbar | Nav toolbar | ✅ | widgets/navigation_toolbar_test.dart |
-| NeverScrollableScrollPhysics | Never scrollable | ✅ | animation/animatable_test.dart, animation/cubic_test.dart, cupertino/cupertino_refresh_mag_test.dart, +161 |
+| NeverScrollableScrollPhysics | Never scrollable | ✅ | animation/animatable_test.dart, animation/cubic_test.dart, cupertino/cupertino_refresh_mag_test.dart, +160 |
 | OverflowBar | Overflow bar | ✅ | material/button_bar_test.dart, material/button_bar_theme_data_test.dart, rendering/render_objects_misc_test.dart, +4 |
 | OverflowBox | Overflow box | ✅ | painting/decoration_image_painter_test.dart, rendering/debug_overflow_indicator_mixin_test.dart, rendering/layers_data_test.dart, +13 |
 | PageScrollPhysics | Page scroll | ✅ | material/carousel_scroll_physics_test.dart, material/carousel_view_test.dart, widgets/box_scroll_view_test.dart, +6 |

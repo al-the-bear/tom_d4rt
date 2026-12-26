@@ -4,7 +4,7 @@
 
 The bridged names the priority files classify as Hardly Relevant, and every bridged name they do not classify. Status: ✅ a script a running corpus test sends uses the class in its code; 🟨 only scripts no running test sends (skipped or not wired) use it; ⬜ no script uses it. "Used" means named in code - not in a comment or a string, and not as a class the script declares itself.
 
-- **Exercised:** 704 of 1290 (54.6%)
+- **Exercised:** 705 of 1290 (54.7%)
 
 ## animation (30)
 
@@ -201,7 +201,7 @@ The bridged names the priority files classify as Hardly Relevant, and every brid
 | CallbackHandle | Callback registration | ✅ | dart_ui/plugin_utilities_test.dart |
 | ChannelBuffers | Platform channel buffers | ⬜ | |
 | CheckedState | (not classified) | ✅ | dart_ui/checked_state_test.dart |
-| Clip | (not classified) | ✅ | cupertino/button_test.dart, cupertino/cupertino_expansion_tile_test.dart, cupertino/cupertino_list_tile_chevron_test.dart, +301 |
+| Clip | (not classified) | ✅ | cupertino/button_test.dart, cupertino/cupertino_expansion_tile_test.dart, cupertino/cupertino_list_tile_chevron_test.dart, +300 |
 | ClipOp | (not classified) | ✅ | dart_ui/clip_op_test.dart |
 | ClipPathEngineLayer | Clip path layer | ⬜ | |
 | ClipRRectEngineLayer | Clip rounded rect layer | ⬜ | |
@@ -216,7 +216,7 @@ The bridged names the priority files classify as Hardly Relevant, and every brid
 | DisplayFeatureType | (not classified) | ✅ | dart_ui/display_feature_type_test.dart, widgets/display_feature_sub_screen_test.dart, widgets/display_feature_test.dart, +1 |
 | EngineLayer | Base engine layer | ✅ | dart_ui/color_filter_engine_layer_test.dart |
 | FilterQuality | (not classified) | ✅ | dart_ui/filter_quality_test.dart, dart_ui/filters_test.dart, dart_ui/paint_test.dart, +13 |
-| FontStyle | (not classified) | ✅ | animation/animatable_test.dart, animation/animation_mean_test.dart, animation/animation_min_test.dart, +1025 |
+| FontStyle | (not classified) | ✅ | animation/animatable_test.dart, animation/animation_mean_test.dart, animation/animation_min_test.dart, +1024 |
 | FragmentProgram | Fragment shader program | ✅ | dart_ui/image_sampler_slot_test.dart |
 | FragmentShader | Fragment shader instance | ✅ | dart_ui/image_sampler_slot_test.dart |
 | FramePhase | (not classified) | ✅ | dart_ui/frame_phase_test.dart |
@@ -253,7 +253,7 @@ The bridged names the priority files classify as Hardly Relevant, and every brid
 | SystemColorPalette | System color palette | ✅ | dart_ui/system_color_palette_test.dart, retest/dart_ui/system_color_palette_test.dart |
 | TargetPixelFormat | (not classified) | ✅ | dart_ui/target_pixel_format_test.dart |
 | TextAffinity | (not classified) | ✅ | dart_ui/text_affinity_test.dart, dart_ui/text_data_test.dart, painting/text_selection_test.dart, +5 |
-| TextAlign | (not classified) | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animation_behavior_test.dart, animation/animation_eager_listener_mixin_test.dart, +1110 |
+| TextAlign | (not classified) | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animation_behavior_test.dart, animation/animation_eager_listener_mixin_test.dart, +1109 |
 | TextBaseline | (not classified) | ✅ | dart_ui/placeholder_alignment_test.dart, dart_ui/text_baseline_test.dart, dart_ui/text_test.dart, +28 |
 | TextDecorationStyle | (not classified) | ✅ | cupertino/cupertino_spell_check_suggestions_toolbar_test.dart, dart_ui/text_data_test.dart, dart_ui/text_decoration_style_test.dart, +15 |
 | TextDirection | (not classified) | ✅ | animation/animation_max_test.dart, animation/cubic_test.dart, cupertino/class_test.dart, +367 |
@@ -451,7 +451,7 @@ The bridged names the priority files classify as Hardly Relevant, and every brid
 | HourFormat | (not classified) | ✅ | material/hour_format_test.dart, retest/material/hour_format_test.dart |
 | IconAlignment | (not classified) | ✅ | material/buttons_test.dart, material/icon_alignment_test.dart, material/text_button_test.dart |
 | IconButtonWidthVariant | (not classified) | ⬜ | |
-| Icons | (not classified) | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_behavior_test.dart, +1819 |
+| Icons | (not classified) | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_behavior_test.dart, +1818 |
 | InkDecoration | (not classified) | ⬜ | |
 | InkSparkle | (not classified) | ✅ | material/ink_sparkle_test.dart |
 | InputDatePickerFormField | (not classified) | ✅ | material/datepicker_widgets_test.dart, material/datetime_utils_test.dart, material/input_date_picker_form_field_test.dart |
@@ -689,7 +689,7 @@ The bridged names the priority files classify as Hardly Relevant, and every brid
 | AssetBundleImageKey | Asset cache key | ⬜ | |
 | AssetBundleImageProvider | Asset image base | ⬜ | |
 | Axis | (not classified) | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animationstyle_test.dart, cupertino/cupertino_expansion_tile_test.dart, +307 |
-| AxisDirection | (not classified) | ✅ | material/material_scroll_behavior_test.dart, material/rawscrollbar_test.dart, painting/axis_direction_test.dart, +26 |
+| AxisDirection | (not classified) | ✅ | material/material_scroll_behavior_test.dart, material/rawscrollbar_test.dart, painting/axis_direction_test.dart, +28 |
 | BorderStyle | (not classified) | ✅ | dart_ui/offset_engine_layer_test.dart, dart_ui/opacity_engine_layer_test.dart, foundation/class_test.dart, +91 |
 | BoxFit | (not classified) | ✅ | dart_ui/image_descriptor_test.dart, painting/advanced_decorations_test.dart, painting/box_fit_test.dart, +19 |
 | BoxShape | (not classified) | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animation_eager_listener_mixin_test.dart, animation/animation_lazy_listener_mixin_test.dart, +1383 |
@@ -738,7 +738,7 @@ The bridged names the priority files classify as Hardly Relevant, and every brid
 | ClearSelectionEvent | Clear selection | ✅ | rendering/clear_selection_event_test.dart, widgets/selection_types_test.dart |
 | ClipOverlapBehavior | (not classified) | ⬜ | |
 | ContainerParentDataMixin | (not classified) | ⬜ | |
-| CrossAxisAlignment | (not classified) | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_behavior_test.dart, +2039 |
+| CrossAxisAlignment | (not classified) | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_behavior_test.dart, +2038 |
 | DecorationPosition | (not classified) | ✅ | rendering/decoration_position_test.dart, widgets/decorated_sliver_test.dart, widgets/decoratedbox_test.dart |
 | DiagnosticsDebugCreator | Debug creator | ⬜ | |
 | DirectionallyExtendSelectionEvent | Directional extend | ✅ | widgets/selection_types_test.dart |
@@ -749,13 +749,13 @@ The bridged names the priority files classify as Hardly Relevant, and every brid
 | FractionColumnWidth | Fraction column | ✅ | rendering/fraction_column_width_test.dart, widgets/table_test.dart, widgets/table_wrap_flow_test.dart |
 | FractionalOffsetTween | Offset tween | ✅ | rendering/fractional_offset_tween_test.dart |
 | GranularlyExtendSelectionEvent | Granular extend | ✅ | rendering/granularly_extend_selection_event_test.dart, widgets/selection_types_test.dart |
-| GrowthDirection | (not classified) | ✅ | rendering/growth_direction_test.dart, rendering/render_sliver_proxies_test.dart, rendering/render_slivers_test.dart, +2 |
+| GrowthDirection | (not classified) | ✅ | rendering/growth_direction_test.dart, rendering/render_sliver_proxies_test.dart, rendering/render_slivers_test.dart, +3 |
 | HitTestBehavior | (not classified) | ✅ | cupertino/cupertino_linear_activity_indicator_test.dart, gestures/gesture_callbacks_adv_test.dart, gestures/immediate_multi_drag_gesture_recognizer_test.dart, +41 |
 | ImageFilterConfig | Filter config | ⬜ | |
 | ImageFilterContext | Filter context | ⬜ | |
 | ListWheelChildManager | Wheel manager | ⬜ | |
-| MainAxisAlignment | (not classified) | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_behavior_test.dart, +1037 |
-| MainAxisSize | (not classified) | ✅ | animation/animatable_test.dart, animation/animation_lazy_listener_mixin_test.dart, animation/animation_local_listeners_mixin_test.dart, +1027 |
+| MainAxisAlignment | (not classified) | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_behavior_test.dart, +1036 |
+| MainAxisSize | (not classified) | ✅ | animation/animatable_test.dart, animation/animation_lazy_listener_mixin_test.dart, animation/animation_local_listeners_mixin_test.dart, +1026 |
 | MaxColumnWidth | Max column | ✅ | widgets/table_test.dart, widgets/table_wrap_flow_test.dart |
 | MinColumnWidth | Min column | ✅ | widgets/table_test.dart, widgets/table_wrap_flow_test.dart |
 | MultiChildLayoutParentData | (not classified) | ✅ | rendering/render_custom_layout_boxes_test.dart |
@@ -797,7 +797,7 @@ The bridged names the priority files classify as Hardly Relevant, and every brid
 | RenderingServiceExtensions | (not classified) | ✅ | rendering/rendering_service_extensions_test.dart |
 | RevealedOffset | Revealed offset | ⬜ | |
 | ScrollCacheExtent | (not classified) | ✅ | rendering/scroll_cache_extent_test.dart |
-| ScrollDirection | (not classified) | ✅ | rendering/growth_direction_test.dart, rendering/render_sliver_proxies_test.dart, rendering/render_slivers_test.dart, +3 |
+| ScrollDirection | (not classified) | ✅ | rendering/growth_direction_test.dart, rendering/render_sliver_proxies_test.dart, rendering/render_slivers_test.dart, +4 |
 | SelectAllSelectionEvent | Select all | ✅ | widgets/selection_types_test.dart |
 | SelectParagraphSelectionEvent | Select paragraph | ✅ | rendering/select_paragraph_selection_event_test.dart, widgets/selection_types_test.dart |
 | SelectWordSelectionEvent | Select word | ✅ | rendering/select_word_selection_event_test.dart, widgets/selection_types_test.dart |
@@ -820,7 +820,7 @@ The bridged names the priority files classify as Hardly Relevant, and every brid
 | TextGranularity | (not classified) | ✅ | rendering/granularly_extend_selection_event_test.dart, rendering/text_granularity_test.dart, widgets/selection_types_test.dart |
 | TextSelectionHandleType | (not classified) | ✅ | cupertino/cupertino_desktop_text_selection_controls_test.dart, cupertino/cupertino_text_selection_handle_controls_test.dart, widgets/selection_types_test.dart, +3 |
 | TextureBox | Texture box | ⬜ | |
-| TreeSliverIndentationType | Tree indent | ⬜ | |
+| TreeSliverIndentationType | Tree indent | ✅ | rendering/viewports_keepalive_tree_test.dart |
 | TreeSliverNodeParentData | Tree node data | ⬜ | |
 | VerticalCaretMovementRun | Caret movement | ⬜ | |
 | WrapAlignment | (not classified) | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_eager_listener_mixin_test.dart, +293 |
@@ -1099,7 +1099,7 @@ The bridged names the priority files classify as Hardly Relevant, and every brid
 | IOSSystemContextMenuItemSearchWeb | (not classified) | ⬜ | |
 | IOSSystemContextMenuItemSelectAll | (not classified) | ✅ | widgets/i_o_s_system_context_menu_item_copy_test.dart, widgets/i_o_s_system_context_menu_item_cut_test.dart |
 | IOSSystemContextMenuItemShare | (not classified) | ✅ | widgets/i_o_s_system_context_menu_item_copy_test.dart, widgets/i_o_s_system_context_menu_item_cut_test.dart |
-| IconData | (not classified) | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_behavior_test.dart, +1487 |
+| IconData | (not classified) | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_behavior_test.dart, +1486 |
 | IconDataProperty | (not classified) | ✅ | foundation/documentation_icon_test.dart |
 | IconThemeData | (not classified) | ✅ | animation/animatable_test.dart, cupertino/cupertino_icon_theme_data_test.dart, cupertino/cupertino_list_tile_chevron_test.dart, +36 |
 | IdleScrollActivity | (not classified) | ⬜ | |
@@ -1339,9 +1339,9 @@ The bridged names the priority files classify as Hardly Relevant, and every brid
 | TransposeCharactersIntent | (not classified) | ✅ | widgets/transpose_characters_intent_test.dart |
 | TraversalDirection | (not classified) | ✅ | widgets/context_action_test.dart, widgets/traversal_direction_test.dart, widgets/widget_order_traversal_policy_test.dart |
 | TraversalEdgeBehavior | (not classified) | ⬜ | |
-| TreeSliver | (not classified) | ✅ | widgets/tree_sliver_state_mixin_test.dart |
+| TreeSliver | (not classified) | ✅ | rendering/viewports_keepalive_tree_test.dart, widgets/tree_sliver_state_mixin_test.dart |
 | TreeSliverController | (not classified) | ✅ | widgets/tree_sliver_state_mixin_test.dart |
-| TreeSliverNode | (not classified) | ✅ | widgets/tree_sliver_state_mixin_test.dart |
+| TreeSliverNode | (not classified) | ✅ | rendering/viewports_keepalive_tree_test.dart, widgets/tree_sliver_state_mixin_test.dart |
 | TreeSliverStateMixin | (not classified) | ⬜ | |
 | TwoDimensionalChildBuilderDelegate | (not classified) | ✅ | widgets/render_two_dimensional_viewport_test.dart, widgets/two_dimensional_child_builder_delegate_test.dart, widgets/two_dimensional_child_manager_test.dart, +1 |
 | TwoDimensionalChildDelegate | (not classified) | ✅ | widgets/two_dimensional_child_delegate_test.dart |
