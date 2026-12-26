@@ -143,7 +143,7 @@ Every name the bridges register for `dart_ui` (158), with its tier and the corpu
 | 131 | TextBox | class | Important | ✅ | dart_ui/text_data_test.dart, dart_ui/text_test.dart, services/spellcheck_test.dart, +1 |
 | 132 | TextDecoration | class | Important | ✅ | cupertino/cupertino_nav_segmented_test.dart, cupertino/cupertino_spell_check_suggestions_toolbar_test.dart, dart_ui/semantics_flag_test.dart, +94 |
 | 133 | TextDecorationStyle | enum | Hardly Relevant | ✅ | cupertino/cupertino_spell_check_suggestions_toolbar_test.dart, dart_ui/text_data_test.dart, dart_ui/text_decoration_style_test.dart, +15 |
-| 134 | TextDirection | enum | Hardly Relevant | ✅ | animation/animation_max_test.dart, animation/cubic_test.dart, cupertino/class_test.dart, +367 |
+| 134 | TextDirection | enum | Hardly Relevant | ✅ | animation/animation_max_test.dart, animation/cubic_test.dart, cupertino/class_test.dart, +368 |
 | 135 | TextHeightBehavior | class | Important | ✅ | dart_ui/text_data_test.dart, material/selectabletext_test.dart, widgets/default_text_height_behavior_test.dart, +4 |
 | 136 | TextLeadingDistribution | enum | Hardly Relevant | ✅ | dart_ui/text_data_test.dart, dart_ui/text_leading_distribution_test.dart, painting/textstyle_test.dart, +4 |
 | 137 | TextPosition | class | Important | ✅ | dart_ui/text_affinity_test.dart, dart_ui/text_data_test.dart, painting/text_painting_test.dart, +6 |

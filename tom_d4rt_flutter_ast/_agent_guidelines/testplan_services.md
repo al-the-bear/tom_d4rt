@@ -4,9 +4,9 @@
 
 Every name the bridges register for `services` (142), with its tier and the corpus scripts that use it. Status: ✅ a script a running corpus test sends uses the class in its code; 🟨 only scripts no running test sends (skipped or not wired) use it; ⬜ no script uses it. "Used" means named in code - not in a comment or a string, and not as a class the script declares itself.
 
-- **Exercised:** 106 of 142 (74.6%)
+- **Exercised:** 113 of 142 (79.6%)
 - **Used only by scripts no running test sends:** 0
-- **Not used by any script:** 36
+- **Not used by any script:** 29
 
 | # | Name | Kind | Tier | Status | Scripts |
 | --- | --- | --- | --- | --- | --- |
@@ -14,7 +14,7 @@ Every name the bridges register for `services` (142), with its tier and the corp
 | 2 | AndroidPointerCoords | class | Hardly Relevant | ✅ | services/android_motion_event_test.dart, services/android_pointer_properties_test.dart |
 | 3 | AndroidPointerProperties | class | Hardly Relevant | ✅ | services/android_motion_event_test.dart, services/android_pointer_properties_test.dart |
 | 4 | AndroidViewController | class | Secondary | ✅ | retest/widgets/android_view_surface_test.dart |
-| 5 | AppKitViewController | class | Secondary | ⬜ | |
+| 5 | AppKitViewController | class | Secondary | ✅ | services/platform_view_controllers_test.dart |
 | 6 | ApplicationSwitcherDescription | class | Hardly Relevant | ⬜ | |
 | 7 | AssetBundle | class | Essential | ✅ | services/asset_test.dart, widgets/default_asset_bundle_test.dart, widgets/raw_widgets_test.dart |
 | 8 | AssetManifest | class | Secondary | ⬜ | |
@@ -33,7 +33,7 @@ Every name the bridges register for `services` (142), with its tier and the corp
 | 21 | Clipboard | class | Essential | ✅ | cupertino/cupertino_text_selection_handle_controls_test.dart, material/popup_menu_item_test.dart, material/selection_area_state_test.dart |
 | 22 | ClipboardData | class | Essential | ✅ | cupertino/cupertino_text_selection_handle_controls_test.dart, material/popup_menu_item_test.dart, material/selection_area_state_test.dart, +1 |
 | 23 | ContentSensitivity | enum | Hardly Relevant | ✅ | services/content_sensitivity_test.dart, widgets/sensitive_content_host_test.dart, widgets/sensitive_content_test.dart |
-| 24 | DarwinPlatformViewController | class | Secondary | ⬜ | |
+| 24 | DarwinPlatformViewController | class | Secondary | ✅ | services/platform_view_controllers_test.dart |
 | 25 | DefaultProcessTextService | class | Secondary | ✅ | services/default_process_text_service_test.dart |
 | 26 | DefaultSpellCheckService | class | Secondary | ✅ | services/default_spell_check_service_test.dart, services/spell_check_service_test.dart, services/spellcheck_test.dart |
 | 27 | DeferredComponent | class | Hardly Relevant | ⬜ | |
@@ -41,14 +41,14 @@ Every name the bridges register for `services` (142), with its tier and the corp
 | 29 | DeviceOrientation | enum | Hardly Relevant | ✅ | services/device_orientation_test.dart, services/services_advanced_test.dart, services/system_chrome_test.dart |
 | 30 | DocumentBoundary | class | Important | ✅ | services/text_boundary_test.dart, services/textboundary_test.dart |
 | 31 | EventChannel | class | Important | ✅ | services/channels_test.dart, services/platform_channels_test.dart |
-| 32 | ExpensiveAndroidViewController | class | Secondary | ⬜ | |
+| 32 | ExpensiveAndroidViewController | class | Secondary | ✅ | services/platform_view_controllers_test.dart |
 | 33 | FilteringTextInputFormatter | class | Essential | ✅ | cupertino/cupertino_desktop_text_selection_controls_test.dart, cupertino/textfield_test.dart, services/services_advanced_test.dart, +2 |
 | 34 | FloatingCursorDragState | enum | Hardly Relevant | ✅ | services/floating_cursor_drag_state_test.dart, services/raw_floating_cursor_point_test.dart |
 | 35 | FlutterVersion | class | Secondary | ⬜ | |
 | 36 | FontLoader | class | Secondary | ✅ | services/font_loader_test.dart |
 | 37 | HapticFeedback | class | Essential | ✅ | cupertino/cupertino_text_selection_handle_controls_test.dart, material/popup_menu_item_test.dart, widgets/tooltip_window_test.dart |
 | 38 | HardwareKeyboard | class | Important | ✅ | services/key_events_test.dart, services/keyboard_test.dart, services/services_binding_test.dart, +3 |
-| 39 | HybridAndroidViewController | class | Secondary | ⬜ | |
+| 39 | HybridAndroidViewController | class | Secondary | ✅ | services/platform_view_controllers_test.dart |
 | 40 | IOSSystemContextMenuItemData | class | Hardly Relevant | ✅ | services/i_o_s_system_context_menu_item_data_custom_test.dart, services/i_o_s_system_context_menu_item_data_live_text_test.dart, services/i_o_s_system_context_menu_item_data_paste_test.dart, +1 |
 | 41 | IOSSystemContextMenuItemDataCopy | class | Hardly Relevant | ✅ | services/i_o_s_system_context_menu_item_data_copy_test.dart, services/i_o_s_system_context_menu_item_data_custom_test.dart, services/i_o_s_system_context_menu_item_data_live_text_test.dart, +2 |
 | 42 | IOSSystemContextMenuItemDataCustom | class | Hardly Relevant | ✅ | services/i_o_s_system_context_menu_item_data_custom_test.dart, services/i_o_s_system_context_menu_item_data_live_text_test.dart |
@@ -90,7 +90,7 @@ Every name the bridges register for `services` (142), with its tier and the corp
 | 78 | PlatformException | class | Hardly Relevant | ✅ | services/platform_channels_test.dart, services/platform_exception_test.dart |
 | 79 | PlatformViewController | class | Secondary | ✅ | widgets/platform_view_link_surface_test.dart |
 | 80 | PlatformViewsRegistry | class | Secondary | ⬜ | |
-| 81 | PlatformViewsService | class | Secondary | ✅ | retest/widgets/android_view_surface_test.dart |
+| 81 | PlatformViewsService | class | Secondary | ✅ | retest/widgets/android_view_surface_test.dart, services/platform_view_controllers_test.dart |
 | 82 | PredictiveBackEvent | class | Secondary | ⬜ | |
 | 83 | ProcessTextAction | class | Secondary | ✅ | services/default_process_text_service_test.dart, services/process_text_action_test.dart |
 | 84 | ProcessTextService | class | Secondary | ✅ | services/default_process_text_service_test.dart |
@@ -108,11 +108,11 @@ Every name the bridges register for `services` (142), with its tier and the corp
 | 96 | SmartQuotesType | enum | Hardly Relevant | ✅ | services/smart_quotes_type_test.dart, services/text_input_configuration_test.dart, widgets/editable_text_misc_test.dart, +1 |
 | 97 | SpellCheckResults | class | Important | ✅ | services/spellcheck_test.dart, services/suggestion_span_test.dart |
 | 98 | SpellCheckService | class | Secondary | ✅ | services/default_spell_check_service_test.dart, services/spell_check_service_test.dart |
-| 99 | StandardMessageCodec | class | Important | ✅ | rendering/render_app_kit_view_test.dart, rendering/render_darwin_platform_view_test.dart, retest/widgets/android_view_surface_test.dart, +5 |
+| 99 | StandardMessageCodec | class | Important | ✅ | rendering/render_app_kit_view_test.dart, rendering/render_darwin_platform_view_test.dart, retest/widgets/android_view_surface_test.dart, +6 |
 | 100 | StandardMethodCodec | class | Important | ✅ | retest/services/method_codec_test.dart, services/channels_test.dart, services/codecs_test.dart, +2 |
 | 101 | StringCodec | class | Important | ✅ | services/channels_test.dart, services/codecs_test.dart, services/message_codec_test.dart, +1 |
 | 102 | SuggestionSpan | class | Secondary | ✅ | cupertino/cupertino_spell_check_suggestions_toolbar_test.dart, services/default_spell_check_service_test.dart, services/spell_check_service_test.dart, +2 |
-| 103 | SurfaceAndroidViewController | class | Secondary | ⬜ | |
+| 103 | SurfaceAndroidViewController | class | Secondary | ✅ | services/platform_view_controllers_test.dart |
 | 104 | SwipeEdge | enum | Hardly Relevant | ✅ | services/swipe_edge_test.dart |
 | 105 | SystemChannels | class | Secondary | ✅ | services/channels_test.dart, services/system_channels_test.dart |
 | 106 | SystemChrome | class | Essential | ✅ | services/system_chrome_navigator_sound_test.dart |
@@ -146,8 +146,8 @@ Every name the bridges register for `services` (142), with its tier and the corp
 | 134 | TextLayoutMetrics | class | Secondary | ⬜ | |
 | 135 | TextSelection | class | Hardly Relevant | ✅ | material/search_controller_test.dart, painting/text_selection_test.dart, rendering/render_editable_painter_test.dart, +25 |
 | 136 | TextSelectionDelegate | class | Hardly Relevant | ✅ | widgets/text_selection_controls_test.dart |
-| 137 | TextureAndroidViewController | class | Secondary | ⬜ | |
-| 138 | UiKitViewController | class | Secondary | ⬜ | |
+| 137 | TextureAndroidViewController | class | Secondary | ✅ | services/platform_view_controllers_test.dart |
+| 138 | UiKitViewController | class | Secondary | ✅ | services/platform_view_controllers_test.dart |
 | 139 | UiKitViewGestureBlockingPolicy | enum | Hardly Relevant | ✅ | services/uikit_view_gesture_blocking_policy_test.dart |
 | 140 | UndoDirection | enum | Hardly Relevant | ✅ | services/undo_direction_test.dart |
 | 141 | UndoManager | class | Secondary | ⬜ | |

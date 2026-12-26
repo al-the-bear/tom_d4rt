@@ -4,7 +4,7 @@
 
 The bridged names the priority files classify as Secondary. Status: ✅ a script a running corpus test sends uses the class in its code; 🟨 only scripts no running test sends (skipped or not wired) use it; ⬜ no script uses it. "Used" means named in code - not in a comment or a string, and not as a class the script declares itself.
 
-- **Exercised:** 489 of 559 (87.5%)
+- **Exercised:** 496 of 559 (88.7%)
 
 ## animation (4)
 
@@ -407,26 +407,26 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 | Name | Description | Status | Scripts |
 | --- | --- | --- | --- |
 | AndroidViewController | Android views | ✅ | retest/widgets/android_view_surface_test.dart |
-| AppKitViewController | macOS views | ⬜ | |
+| AppKitViewController | macOS views | ✅ | services/platform_view_controllers_test.dart |
 | AssetManifest | Asset manifest | ⬜ | |
 | AssetMetadata | Asset metadata | ⬜ | |
 | AutofillConfiguration | Autofill config | ✅ | services/autofill_configuration_test.dart, widgets/autofill_context_test.dart |
 | AutofillScope | Autofill scope | ⬜ | |
 | BrowserContextMenu | Browser menu | ⬜ | |
 | CachingAssetBundle | Cached assets | ⬜ | |
-| DarwinPlatformViewController | Darwin views | ⬜ | |
+| DarwinPlatformViewController | Darwin views | ✅ | services/platform_view_controllers_test.dart |
 | DefaultProcessTextService | Default processing | ✅ | services/default_process_text_service_test.dart |
 | DefaultSpellCheckService | Default spell check | ✅ | services/default_spell_check_service_test.dart, services/spell_check_service_test.dart, services/spellcheck_test.dart |
-| ExpensiveAndroidViewController | Expensive Android | ⬜ | |
+| ExpensiveAndroidViewController | Expensive Android | ✅ | services/platform_view_controllers_test.dart |
 | FlutterVersion | Flutter version | ⬜ | |
 | FontLoader | Font loading | ✅ | services/font_loader_test.dart |
-| HybridAndroidViewController | Hybrid Android | ⬜ | |
+| HybridAndroidViewController | Hybrid Android | ✅ | services/platform_view_controllers_test.dart |
 | LiveText | Live text | ⬜ | |
 | NetworkAssetBundle | Network assets | ✅ | services/network_asset_bundle_test.dart |
 | PlatformAssetBundle | Platform assets | ⬜ | |
 | PlatformViewController | View controller | ✅ | widgets/platform_view_link_surface_test.dart |
 | PlatformViewsRegistry | View registry | ⬜ | |
-| PlatformViewsService | Platform views | ✅ | retest/widgets/android_view_surface_test.dart |
+| PlatformViewsService | Platform views | ✅ | retest/widgets/android_view_surface_test.dart, services/platform_view_controllers_test.dart |
 | PredictiveBackEvent | Predictive back | ⬜ | |
 | ProcessTextAction | Process action | ✅ | services/default_process_text_service_test.dart, services/process_text_action_test.dart |
 | ProcessTextService | Text processing | ✅ | services/default_process_text_service_test.dart |
@@ -434,11 +434,11 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 | Scribe | Text scribe | ⬜ | |
 | SpellCheckService | Spell checking | ✅ | services/default_spell_check_service_test.dart, services/spell_check_service_test.dart |
 | SuggestionSpan | Suggestion span | ✅ | cupertino/cupertino_spell_check_suggestions_toolbar_test.dart, services/default_spell_check_service_test.dart, services/spell_check_service_test.dart, +2 |
-| SurfaceAndroidViewController | Surface Android | ⬜ | |
+| SurfaceAndroidViewController | Surface Android | ✅ | services/platform_view_controllers_test.dart |
 | SystemChannels | System channels | ✅ | services/channels_test.dart, services/system_channels_test.dart |
 | TextLayoutMetrics | Text metrics | ⬜ | |
-| TextureAndroidViewController | Texture Android | ⬜ | |
-| UiKitViewController | iOS views | ⬜ | |
+| TextureAndroidViewController | Texture Android | ✅ | services/platform_view_controllers_test.dart |
+| UiKitViewController | iOS views | ✅ | services/platform_view_controllers_test.dart |
 | UndoManager | Undo system | ⬜ | |
 | UndoManagerClient | Undo client | ⬜ | |
 

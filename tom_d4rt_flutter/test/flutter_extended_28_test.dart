@@ -682,4 +682,81 @@ void main() {
       );
     });
   });
+
+  group('Services: platform-view controllers (addtest_extended17)', () {
+    // TextureAndroidViewController, SurfaceAndroidViewController,
+    // ExpensiveAndroidViewController, HybridAndroidViewController,
+    // DarwinPlatformViewController, UiKitViewController, AppKitViewController
+    // (the Darwin ones in type positions: they need the platform)
+    test('services/platform_view_controllers_test.dart', () async {
+      final result = await SendTestRunner.send(
+        'services/platform_view_controllers_test.dart',
+      );
+      SendTestRunner.expectSuccess(result);
+      expect(
+        result.output,
+        containsAll(<String>[
+          'initAndroidView gives a texture controller: true',
+          'texture viewId: 1, created: false',
+          'expensive requiresViewComposition: true',
+          'hybrid viewId: 4, requiresViewComposition: true',
+          'texture is DarwinPlatformViewController: false',
+          'darwin factory is a Function: true',
+        ]),
+      );
+    });
+    // PlatformViewsService.initAndroidView without creationParams (GEN-142)
+    test('services/android_view_default_creation_params_test.dart', () async {
+      final result = await SendTestRunner.send(
+        'services/android_view_default_creation_params_test.dart',
+      );
+      SendTestRunner.expectSuccess(result);
+      expect(
+        result.output,
+        containsAll(<String>[
+          'viewId: 11',
+          'created: false',
+          'is texture controller: true',
+        ]),
+      );
+    },
+      // GEN-142 (todo gen142_alzq-dynamic-optional-param-treated-required):
+      // the generated bridge of PlatformViewsService.initAndroidView reads the
+      // optional `dynamic creationParams` as required, `Argument Error:
+      // initAndroidView: Parameter "creationParams" has non-wrappable default
+      // (<default unavailable>)`, in both twins (runs 20261226-1638 /
+      // 20261226-1642 flutter_extended_28, Flutter 3.50.3, tom_d4rt 1.297.1 /
+      // tom_d4rt_ast 0.278.1, generator 1.85.0). Native prints the lines
+      // below; remove the skip with the generator fix
+      // (services/android_view_default_creation_params_test.dart).
+      skip:
+          'GEN-142: an optional dynamic parameter without a default is generated as required',
+    );
+    // An async function against a Future-returning function type (GEN-143)
+    test('services/async_controller_factory_type_test.dart', () async {
+      final result = await SendTestRunner.send(
+        'services/async_controller_factory_type_test.dart',
+      );
+      SendTestRunner.expectSuccess(result);
+      expect(
+        result.output,
+        containsAll(<String>[
+          'darwin factory type: true',
+          'script async factory type: true',
+          'script sync factory type: true',
+        ]),
+      );
+    },
+      // GEN-143 (todo gen143_alzq-async-function-type-test-false): an async
+      // function declared `Future<T>` fails `is Future<T> Function(...)` in
+      // both interpreters, so the script prints `darwin factory type: false`
+      // and `script async factory type: false` in both twins (runs
+      // 20261226-1638 / 20261226-1642 flutter_extended_28, Flutter 3.50.3,
+      // tom_d4rt 1.297.1 / tom_d4rt_ast 0.278.1). Native prints the lines
+      // below; remove the skip with the interpreter fix
+      // (services/async_controller_factory_type_test.dart).
+      skip:
+          'GEN-143: an async function fails is Future<T> Function(...)',
+    );
+  });
 }

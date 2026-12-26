@@ -31,6 +31,8 @@ reverse) fails the suite. Re-derive; do not hand-edit one side alone.
 | `[ ]` | Open (GEN-139) — an inherited `T?` setter substituted with the subclass's type argument rejects `null` | A **generator** defect. Blast radius: every inherited `T?` member bridged on a subclass that fixes `T` (77 render-object `child` setters measured): a script cannot pass `null`. Found 2026-12-26 (06k_addtest_extended3). |
 | `[ ]` | Open (GEN-140) — an int returned from a function declared `double` is not widened | An **interpreter** defect. Blast radius: every script function, getter or method declared `double` that returns an int literal or int value: the script reads an `int` (`is double` false, `20` where Dart prints `20.0`). Found 2026-12-26 (06k_addtest_extended8). |
 | `[ ]` | Open (GEN-141) — a relaxer calls an omitted defaulted function parameter as null | A **generator** defect. Blast radius: every generic constructor built with an explicit type argument whose non-nullable function parameter has a default the script leaves out (`TreeSliver<T>`, `PageRouteBuilder<T>.transitionsBuilder`, `RestorableRouteFuture<T>.navigatorFinder`). Found 2026-12-26 (06k_addtest_extended9). |
+| `[ ]` | Open (GEN-142) — an optional `dynamic` parameter without a default is generated as required | A **generator** defect. Blast radius: every bridged parameter typed `dynamic` (no `?`) that is optional without a default: the script must pass a non-null value (6 `creationParams` of `PlatformViewsService.init*View` measured). Found 2026-12-26 (06k_addtest_extended17). |
+| `[ ]` | Open (GEN-143) — an async function fails `is Future<T> Function(...)` | An **interpreter** defect. Blast radius: every function-type test or check of an async function declared `Future<T>`: it reads false where Dart says true. Found 2026-12-26 (06k_addtest_extended17). |
 | `[~]` | Partially fixed — script-side / Flutter framework limitations | **Not an interpreter defect** — a rolling sweep log of demo-script fixes (layout overflow, unbounded constraints, platform-unsupported services). Rows whose "After" column reads `1*` note a residual that *is* interpreter-side; each of those is tracked by its own cluster. Last sweep 2026-04-29. |
 
 ## No corpus numbers live in this header
@@ -270,6 +272,60 @@ decision honest, and a closed cluster has no decision left to make.
 ---
 
 ## Active clusters
+
+### [ ] Open (GEN-143) — an async function fails `is Future<T> Function(...)`
+
+**Found:** 2026-12-26, 06k_addtest_extended17's runs of `flutter_extended_28`
+in both twins (Flutter 3.50.3, published tom_d4rt 1.297.1 / tom_d4rt_ast
+0.278.1). Todo `gen143_alzq-async-function-type-test-false`.
+
+**Blast radius:** every `is` test (and every check against a declared
+function type) of an async function, method or closure declared `Future<T>`:
+it reads false where Dart says true. A non-async function matches its
+function type, and `is Function` holds.
+
+**Measured:** `services/async_controller_factory_type_test.dart`
+(`flutter_extended_28`, recorded skip) prints `darwin factory type: false` and
+`script async factory type: false` in both twins (runs 20261226-1638 and
+20261226-1642); native prints `true`, and the sync control prints `true` in
+the interpreter too. A direct probe of `int f(bool)`, `A g(bool)`,
+`Future<int> h(bool) async` and `Future<A> k(bool) async` against their
+function types returns `[true, true, false, false]` in tom_d4rt 1.297.1 and in
+tom_d4rt_exec 1.65.2.
+
+**Root cause (where it is decided):** `visitIsExpression` (tom_d4rt
+`lib/src/interpreter_visitor.dart`, the `GenericFunctionType` branch) compares
+the callable's runtime type with the resolved function type through
+`isSubtypeOf`; for an async function the callable's return type does not match
+the declared `Future<T>`.
+
+**Mirror sites:** both interpreter trees, the callable runtime type and the
+function-type subtype check.
+
+### [ ] Open (GEN-142) — an optional `dynamic` parameter without a default is generated as required
+
+**Found:** 2026-12-26, 06k_addtest_extended17's runs of `flutter_extended_28`
+in both twins (Flutter 3.50.3, published tom_d4rt 1.297.1 / tom_d4rt_ast
+0.278.1, tom_d4rt_generator 1.85.0). Todo
+`gen142_alzq-dynamic-optional-param-treated-required`.
+
+**Blast radius:** every bridged parameter typed `dynamic` (no `?`) that is
+optional without a default. Counted in the twins' bridges: 6 sites, the
+`creationParams` of `PlatformViewsService.initAndroidView`,
+`initSurfaceAndroidView`, `initExpensiveAndroidView`, `initHybridAndroidView`,
+`initUiKitView` and `initAppKitView`. A script must pass a non-null value
+(with a codec), where Dart lets it leave the parameter out.
+
+**Measured:** `services/android_view_default_creation_params_test.dart`
+(`flutter_extended_28`, recorded skip) fails in both twins with `Argument
+Error: initAndroidView: Parameter "creationParams" has non-wrappable default
+(<default unavailable>). Value must be specified but was null.` (runs
+20261226-1638 and 20261226-1642). Native prints `viewId: 11`.
+
+**Root cause:** the generator decides between an optional and a required
+named parameter with `param.type.endsWith('?')` (`bridge_generator.dart`);
+`dynamic` carries no `?`, so it emits `D4.getRequiredNamedArgTodoDefault`,
+which refuses an absent or null value.
 
 ### [ ] Open (GEN-141) — a relaxer calls an omitted defaulted function parameter as null
 

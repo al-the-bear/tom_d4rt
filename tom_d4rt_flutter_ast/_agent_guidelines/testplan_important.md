@@ -365,7 +365,7 @@ The bridged names the priority files classify as Important. Status: ✅ a script
 | PhysicalKeyboardKey | Physical keys | ✅ | services/key_events_test.dart, services/key_helper_test.dart, services/key_message_test.dart, +10 |
 | ServicesBinding | Services binding | ✅ | services/services_binding_test.dart |
 | SpellCheckResults | Spell check | ✅ | services/spellcheck_test.dart, services/suggestion_span_test.dart |
-| StandardMessageCodec | Standard messages | ✅ | rendering/render_app_kit_view_test.dart, rendering/render_darwin_platform_view_test.dart, retest/widgets/android_view_surface_test.dart, +5 |
+| StandardMessageCodec | Standard messages | ✅ | rendering/render_app_kit_view_test.dart, rendering/render_darwin_platform_view_test.dart, retest/widgets/android_view_surface_test.dart, +6 |
 | StandardMethodCodec | Standard codec | ✅ | retest/services/method_codec_test.dart, services/channels_test.dart, services/codecs_test.dart, +2 |
 | StringCodec | String codec | ✅ | services/channels_test.dart, services/codecs_test.dart, services/message_codec_test.dart, +1 |
 | SystemMouseCursor | System cursors | ✅ | services/system_mouse_cursor_test.dart |
