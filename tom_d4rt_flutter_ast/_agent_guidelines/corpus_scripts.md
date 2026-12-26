@@ -153,6 +153,10 @@ The strategies named here are those of
   [rendering/render_animated_size_list_wheel_test.dart](../test/tom_d4rt_flutter_ast_app/test/send_ast_via_http_scripts/rendering/render_animated_size_list_wheel_test.dart),
   which also builds a `RenderAnimatedSize` with a script
   `SingleTickerProviderStateMixin` State as its `vsync`.
+  The context a `SliverChildBuilderDelegate` passes its builder is the sliver
+  element itself: check `context.findRenderObject()` before the ancestors.
+  Model: `sliverAbove` in
+  [rendering/render_sliver_extent_lists_test.dart](../test/tom_d4rt_flutter_ast_app/test/send_ast_via_http_scripts/rendering/render_sliver_extent_lists_test.dart).
 
 ## 6. The driver entry
 
