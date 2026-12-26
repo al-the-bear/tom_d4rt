@@ -10,7 +10,7 @@ The bridged names the priority files classify as Important. Status: ✅ a script
 
 | Name | Description | Status | Scripts |
 | --- | --- | --- | --- |
-| AlwaysStoppedAnimation | Static animation value | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_eager_listener_mixin_test.dart, +161 |
+| AlwaysStoppedAnimation | Static animation value | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_eager_listener_mixin_test.dart, +162 |
 | Animatable | Base animatable | ✅ | animation/animatable_test.dart, animation/tween_test.dart |
 | AnimationStyle | Animation styling | ✅ | animation/animationstyle_test.dart, widgets/expansible_test.dart, widgets/raw_tooltip_test.dart, +1 |
 | CompoundAnimation | Combined animations | ✅ | animation/compound_animation_test.dart |
@@ -302,7 +302,7 @@ The bridged names the priority files classify as Important. Status: ✅ a script
 | RenderParagraph | Text render | ✅ | rendering/render_paragraph_image_table_test.dart |
 | RenderProxyBox | Proxy render box | ✅ | rendering/render_meta_annotated_test.dart, rendering/render_paint_effect_proxies_test.dart, rendering/render_physical_offstage_test.dart, +4 |
 | RenderShiftedBox | Shifted box | ✅ | widgets/render_object_widget_test.dart |
-| RenderSliver | Base sliver | ✅ | rendering/render_slivers_test.dart |
+| RenderSliver | Base sliver | ✅ | rendering/render_sliver_proxies_test.dart, rendering/render_slivers_test.dart |
 | RenderSliverGrid | Sliver grid | ✅ | rendering/render_slivers_test.dart |
 | RenderSliverList | Sliver list | ✅ | rendering/render_slivers_test.dart |
 | RenderSliverOpacity | Sliver opacity | ✅ | rendering/render_slivers_test.dart |
@@ -313,7 +313,7 @@ The bridged names the priority files classify as Important. Status: ✅ a script
 | RenderViewport | Scroll viewport | ✅ | rendering/render_slivers_test.dart |
 | RenderWrap | Wrap layout | ✅ | rendering/box_parent_data_kinds_test.dart, rendering/render_list_body_wrap_test.dart |
 | SingleChildLayoutDelegate | Single layout | ✅ | proxies/singlechildlayout_proxy_test.dart, rendering/render_custom_layout_boxes_test.dart, rendering/render_custom_single_child_layout_box_test.dart, +1 |
-| SliverConstraints | Sliver constraints | ✅ | rendering/render_slivers_test.dart, widgets/layoutbuilder_test.dart, widgets/render_abstract_layout_builder_mixin_test.dart |
+| SliverConstraints | Sliver constraints | ✅ | rendering/render_sliver_proxies_test.dart, rendering/render_slivers_test.dart, widgets/layoutbuilder_test.dart, +1 |
 | SliverGeometry | Sliver geometry | ✅ | rendering/renderobjects_sliver_test.dart |
 | SliverGridDelegate | Grid delegate | ✅ | rendering/render_slivers_test.dart |
 | SliverGridDelegateWithFixedCrossAxisCount | Fixed count grid | ✅ | material/no_splash_test.dart, material/refresh_indicator_state_test.dart, material/refreshindicator_test.dart, +85 |
@@ -412,7 +412,7 @@ The bridged names the priority files classify as Important. Status: ✅ a script
 | ConstrainedBox | Constraints | ✅ | animation/cubic_test.dart, foundation/diagnosticable_tree_mixin_test.dart, foundation/diagnosticable_tree_test.dart, +73 |
 | CustomMultiChildLayout | Multi layout | ✅ | proxies/multichildlayout_proxy_test.dart, rendering/render_custom_multi_child_layout_box_test.dart, rendering/renderobjects_layout_test.dart, +3 |
 | CustomPaint | Custom painting | ✅ | animation/animation_max_test.dart, animation/animationstyle_test.dart, animation/cubic_test.dart, +446 |
-| CustomScrollView | Custom scrolling | ✅ | cupertino/cupertino_refresh_mag_test.dart, cupertino/cupertino_secondary_test.dart, cupertino/obstructing_preferred_size_widget_test.dart, +134 |
+| CustomScrollView | Custom scrolling | ✅ | cupertino/cupertino_refresh_mag_test.dart, cupertino/cupertino_secondary_test.dart, cupertino/obstructing_preferred_size_widget_test.dart, +136 |
 | CustomSingleChildLayout | Single layout | ✅ | material/spell_check_suggestions_toolbar_layout_delegate_test.dart, material/spell_check_suggestions_toolbar_test.dart, proxies/singlechildlayout_proxy_test.dart, +2 |
 | DecoratedBox | Decoration box | ✅ | animation/tweensequence_test.dart, cupertino/cupertino_sheet_route_test.dart, cupertino/cupertino_sheet_transition_test.dart, +109 |
 | DecoratedBoxTransition | Decoration animation | ✅ | animation/alwaysstoppedanimation_test.dart, widgets/border_tween_test.dart, widgets/decoratedbox_test.dart |
@@ -494,16 +494,16 @@ The bridged names the priority files classify as Important. Status: ✅ a script
 | Shortcuts | Keyboard shortcuts | ✅ | retest/widgets/default_text_editing_shortcuts_test.dart, services/key_events_test.dart, widgets/action_listener_test.dart, +19 |
 | SizeTransition | Size animation | ✅ | animation/alwaysstoppedanimation_test.dart, widgets/animated_switcher_test.dart, widgets/animated_widget_test.dart, +6 |
 | SlideTransition | Slide animation | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, material/pageroute_test.dart, +11 |
-| SliverFillRemaining | Fill remaining | ✅ | cupertino/obstructing_preferred_size_widget_test.dart, material/sliverappbar_test.dart, rendering/render_sliver_fill_remaining_and_overscroll_test.dart, +11 |
-| SliverFillViewport | Fill viewport | ✅ | rendering/render_sliver_fill_viewport_test.dart, rendering/renderobjects_sliver_test.dart, widgets/customscrollview_test.dart, +2 |
-| SliverFixedExtentList | Fixed extent | ✅ | rendering/render_sliver_box_child_manager_test.dart, rendering/render_sliver_edge_insets_padding_test.dart, rendering/render_sliver_fill_remaining_test.dart, +14 |
+| SliverFillRemaining | Fill remaining | ✅ | cupertino/obstructing_preferred_size_widget_test.dart, material/sliverappbar_test.dart, rendering/render_sliver_fill_remaining_and_overscroll_test.dart, +12 |
+| SliverFillViewport | Fill viewport | ✅ | rendering/render_sliver_extent_lists_test.dart, rendering/render_sliver_fill_viewport_test.dart, rendering/renderobjects_sliver_test.dart, +3 |
+| SliverFixedExtentList | Fixed extent | ✅ | rendering/render_sliver_box_child_manager_test.dart, rendering/render_sliver_edge_insets_padding_test.dart, rendering/render_sliver_extent_lists_test.dart, +15 |
 | SliverGrid | Sliver grid | ✅ | material/refresh_indicator_state_test.dart, material/refreshindicator_test.dart, material/reorderable_material_test.dart, +37 |
 | SliverList | Sliver list | ✅ | cupertino/cupertino_refresh_mag_test.dart, material/collapse_mode_test.dart, material/material_scroll_behavior_test.dart, +102 |
 | SliverOpacity | Sliver opacity | ✅ | rendering/render_animated_opacity_test.dart, rendering/render_mixins_test.dart, rendering/render_proxy_sliver_test.dart, +1 |
 | SliverPadding | Sliver padding | ✅ | material/refresh_indicator_state_test.dart, material/refreshindicator_test.dart, rendering/render_abstract_viewport_test.dart, +42 |
 | SliverPersistentHeader | Persistent header | ✅ | rendering/render_sliver_animated_opacity_test.dart, rendering/render_sliver_floating_pinned_persistent_header_test.dart, rendering/render_sliver_persistent_header_test.dart, +13 |
-| SliverToBoxAdapter | Box adapter | ✅ | cupertino/cupertino_secondary_test.dart, cupertino/refresh_indicator_mode_test.dart, cupertino/refresh_test.dart, +93 |
-| SliverVariedExtentList | Varied extent | ✅ | rendering/render_sliver_varied_extent_list_test.dart |
+| SliverToBoxAdapter | Box adapter | ✅ | cupertino/cupertino_secondary_test.dart, cupertino/refresh_indicator_mode_test.dart, cupertino/refresh_test.dart, +94 |
+| SliverVariedExtentList | Varied extent | ✅ | rendering/render_sliver_extent_lists_test.dart, rendering/render_sliver_varied_extent_list_test.dart |
 | StatefulBuilder | Stateful building | ✅ | cupertino/cupertino_linear_activity_indicator_test.dart, dart_ui/pointer_data_test.dart, dart_ui/vertices_test.dart, +81 |
 | StreamBuilder | Stream building | ✅ | widgets/streambuilder_test.dart |
 | Table | Table layout | ✅ | cupertino/cupertino_linear_activity_indicator_test.dart, cupertino/dialog_test.dart, cupertino/route_test.dart, +195 |

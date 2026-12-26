@@ -4,7 +4,7 @@
 
 The bridged names the priority files classify as Secondary. Status: ✅ a script a running corpus test sends uses the class in its code; 🟨 only scripts no running test sends (skipped or not wired) use it; ⬜ no script uses it. "Used" means named in code - not in a comment or a string, and not as a class the script declares itself.
 
-- **Exercised:** 418 of 559 (74.8%)
+- **Exercised:** 427 of 559 (76.4%)
 
 ## animation (4)
 
@@ -332,7 +332,7 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 | RenderOffstage | Offstage | ✅ | rendering/render_physical_offstage_test.dart |
 | RenderPhysicalModel | Physical model | ✅ | rendering/render_physical_offstage_test.dart |
 | RenderPhysicalShape | Physical shape | ✅ | rendering/render_physical_offstage_test.dart |
-| RenderPointerListener | Pointer listener | ✅ | rendering/render_baseline_translation_test.dart, rendering/render_pointer_proxies_test.dart, rendering/render_rotated_indexed_test.dart |
+| RenderPointerListener | Pointer listener | ✅ | rendering/render_baseline_translation_test.dart, rendering/render_pointer_proxies_test.dart, rendering/render_rotated_indexed_test.dart, +1 |
 | RenderProxyBoxMixin | Proxy mixin | ✅ | rendering/render_pointer_proxies_test.dart |
 | RenderProxyBoxWithHitTestBehavior | Proxy with behavior | ✅ | rendering/render_pointer_proxies_test.dart |
 | RenderRepaintBoundary | Repaint boundary | ✅ | rendering/render_repaint_boundary_test.dart |
@@ -342,20 +342,20 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 | RenderShaderMask | Shader mask | ✅ | rendering/render_paint_effect_proxies_test.dart |
 | RenderShrinkWrappingViewport | Shrink viewport | ⬜ | |
 | RenderSizedOverflowBox | Sized overflow | ✅ | rendering/render_overflow_boxes_test.dart |
-| RenderSliverAnimatedOpacity | Animated opacity | ⬜ | |
-| RenderSliverFillRemaining | Fill remaining | ⬜ | |
-| RenderSliverFillViewport | Fill viewport | ⬜ | |
-| RenderSliverFixedExtentList | Fixed extent list | ⬜ | |
+| RenderSliverAnimatedOpacity | Animated opacity | ✅ | rendering/render_sliver_proxies_test.dart |
+| RenderSliverFillRemaining | Fill remaining | ✅ | rendering/render_sliver_proxies_test.dart |
+| RenderSliverFillViewport | Fill viewport | ✅ | rendering/render_sliver_extent_lists_test.dart |
+| RenderSliverFixedExtentList | Fixed extent list | ✅ | rendering/render_sliver_extent_lists_test.dart |
 | RenderSliverFloatingPersistentHeader | Floating header | ⬜ | |
 | RenderSliverHelpers | Sliver helpers | ⬜ | |
-| RenderSliverIgnorePointer | Sliver ignore | ⬜ | |
+| RenderSliverIgnorePointer | Sliver ignore | ✅ | rendering/render_sliver_proxies_test.dart |
 | RenderSliverMultiBoxAdaptor | Multi box adaptor | ⬜ | |
-| RenderSliverOffstage | Sliver offstage | ⬜ | |
+| RenderSliverOffstage | Sliver offstage | ✅ | rendering/render_sliver_proxies_test.dart |
 | RenderSliverPersistentHeader | Persistent header | ⬜ | |
 | RenderSliverPinnedPersistentHeader | Pinned header | ⬜ | |
 | RenderSliverScrollingPersistentHeader | Scrolling header | ⬜ | |
-| RenderSliverToBoxAdapter | Box adapter | 🟨 | rendering/render_child_setter_null_test.dart |
-| RenderSliverVariedExtentList | Varied extent list | ⬜ | |
+| RenderSliverToBoxAdapter | Box adapter | ✅ | rendering/render_sliver_proxies_test.dart |
+| RenderSliverVariedExtentList | Varied extent list | ✅ | rendering/render_sliver_extent_lists_test.dart |
 | RenderSliverWithKeepAliveMixin | Keep alive sliver | ⬜ | |
 | RenderTreeSliver | Tree sliver | ⬜ | |
 | RenderViewportBase | Viewport base | ⬜ | |
@@ -373,8 +373,8 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 | SliverGridLayout | Grid layout | ⬜ | |
 | SliverGridRegularTileLayout | Regular tile layout | ⬜ | |
 | SliverHitTestEntry | Sliver hit entry | ⬜ | |
-| SliverHitTestResult | Sliver hit test | ⬜ | |
-| SliverLayoutDimensions | Layout dimensions | ✅ | widgets/tree_sliver_state_mixin_test.dart |
+| SliverHitTestResult | Sliver hit test | ✅ | rendering/render_sliver_proxies_test.dart |
+| SliverLayoutDimensions | Layout dimensions | ✅ | rendering/render_sliver_extent_lists_test.dart, widgets/tree_sliver_state_mixin_test.dart |
 | SliverLogicalParentData | Logical sliver data | ✅ | rendering/sliver_logical_parent_data_test.dart |
 | SliverMultiBoxAdaptorParentData | Multi box data | ✅ | rendering/sliver_text_wheel_parent_data_test.dart |
 | SliverPhysicalParentData | Physical sliver data | ⬜ | |
@@ -585,15 +585,15 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 | SingleTickerProviderStateMixin | Single ticker | ✅ | material/tabs_test.dart, rendering/pipeline_manifold_test.dart, rendering/render_abstract_viewport_test.dart, +80 |
 | SliverAnimatedGrid | Animated sliver grid | ✅ | widgets/sliver_animated_grid_state_test.dart, widgets/sliver_animated_grid_test.dart |
 | SliverAnimatedList | Animated sliver list | ✅ | widgets/animatedlist_test.dart, widgets/sliver_animated_list_state_test.dart, widgets/sliver_animated_list_test.dart, +1 |
-| SliverAnimatedOpacity | Animated opacity | ✅ | rendering/render_animated_opacity_mixin_test.dart, rendering/render_sliver_animated_opacity_test.dart, widgets/sliver_animated_opacity_test.dart |
+| SliverAnimatedOpacity | Animated opacity | ✅ | rendering/render_animated_opacity_mixin_test.dart, rendering/render_sliver_animated_opacity_test.dart, rendering/render_sliver_proxies_test.dart, +1 |
 | SliverConstrainedCrossAxis | Constrained cross | ✅ | rendering/render_sliver_constrained_cross_axis_test.dart, rendering/render_sliver_cross_axis_group_test.dart, rendering/render_sliver_edge_insets_padding_test.dart, +4 |
 | SliverCrossAxisExpanded | Cross expanded | ✅ | rendering/render_sliver_constrained_cross_axis_test.dart, rendering/render_sliver_cross_axis_group_test.dart, widgets/sliver_cross_axis_expanded_test.dart, +1 |
 | SliverCrossAxisGroup | Cross axis group | ✅ | rendering/render_sliver_constrained_cross_axis_test.dart, rendering/render_sliver_cross_axis_group_test.dart, rendering/sliver_paint_order_test.dart, +2 |
 | SliverFloatingHeader | Floating header | ✅ | widgets/sliver_floating_header_test.dart |
-| SliverIgnorePointer | Ignore touch | ✅ | rendering/render_proxy_sliver_test.dart, rendering/render_sliver_ignore_pointer_test.dart, widgets/sliver_ignore_pointer_test.dart |
+| SliverIgnorePointer | Ignore touch | ✅ | rendering/render_proxy_sliver_test.dart, rendering/render_sliver_ignore_pointer_test.dart, rendering/render_sliver_proxies_test.dart, +1 |
 | SliverLayoutBuilder | Layout building | ✅ | widgets/abstract_layout_builder_test.dart, widgets/constrained_layout_builder_test.dart, widgets/layoutbuilder_test.dart, +3 |
 | SliverMainAxisGroup | Main axis group | ✅ | rendering/render_sliver_cross_axis_group_test.dart, rendering/render_sliver_edge_insets_padding_test.dart, rendering/render_sliver_main_axis_group_test.dart, +2 |
-| SliverOffstage | Sliver offstage | ✅ | rendering/render_offstage_test.dart, rendering/render_proxy_sliver_test.dart, rendering/render_sliver_offstage_test.dart, +1 |
+| SliverOffstage | Sliver offstage | ✅ | rendering/render_offstage_test.dart, rendering/render_proxy_sliver_test.dart, rendering/render_sliver_offstage_test.dart, +2 |
 | SliverPrototypeExtentList | Prototype list | ✅ | rendering/render_sliver_types_test.dart, rendering/sliver_delegates_test.dart, retest/rendering/render_sliver_box_child_manager_test.dart, +3 |
 | SliverReorderableList | Reorderable sliver | ✅ | material/reorderable_material_test.dart, widgets/sliver_reorderable_list_state_test.dart, widgets/sliver_reorderable_list_test.dart |
 | SliverResizingHeader | Resizing header | ✅ | widgets/sliver_resizing_header_test.dart |
@@ -627,7 +627,7 @@ The bridged names the priority files classify as Secondary. Status: ✅ a script
 | ViewAnchor | View anchor | ⬜ | |
 | ViewCollection | View collection | ⬜ | |
 | Viewport | Viewport widget | ⬜ | |
-| Widget | Widget base | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_behavior_test.dart, +2036 |
+| Widget | Widget base | ✅ | animation/alwaysstoppedanimation_test.dart, animation/animatable_test.dart, animation/animation_behavior_test.dart, +2037 |
 | WidgetInspector | Widget inspector | ✅ | widgets/widget_inspector_test.dart |
 | WidgetSpan | Widget in text | ✅ | dart_ui/placeholder_alignment_test.dart, painting/inline_span_semantics_information_test.dart, painting/inline_span_test.dart, +15 |
 | WidgetsApp | Widgets app | ⬜ | |

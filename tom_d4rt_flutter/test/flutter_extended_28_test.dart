@@ -251,4 +251,42 @@ void main() {
       );
     });
   });
+
+  group('Rendering: box slivers (addtest_extended7)', () {
+    // RenderSliverFillRemaining, RenderSliverOffstage,
+    // RenderSliverIgnorePointer, RenderSliverAnimatedOpacity
+    test('rendering/render_sliver_proxies_test.dart', () async {
+      final result = await SendTestRunner.send(
+        'rendering/render_sliver_proxies_test.dart',
+      );
+      SendTestRunner.expectSuccess(result);
+      expect(
+        result.output,
+        containsAll(<String>[
+          'fill child size: Size(100.0, 300.0)',
+          'hidden scrollExtent: 0.0',
+          'hit while ignoring: false',
+          'hit while not ignoring: true',
+          'opacity value: 0.25',
+        ]),
+      );
+    });
+    // RenderSliverFixedExtentList, RenderSliverVariedExtentList,
+    // RenderSliverFillViewport (checked by throwing in the item builders; the
+    // printed lines come from the script's build)
+    test('rendering/render_sliver_extent_lists_test.dart', () async {
+      final result = await SendTestRunner.send(
+        'rendering/render_sliver_extent_lists_test.dart',
+      );
+      SendTestRunner.expectSuccess(result);
+      expect(
+        result.output,
+        containsAll(<String>[
+          '=== RenderSliverFixedExtentList ===',
+          'varied extent function for item 3: 50.0',
+          'checked in the item builders',
+        ]),
+      );
+    });
+  });
 }
