@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.12.2
+
+### Changed — bridges regenerated with tom_d4rt_generator 1.85.0
+
+The VS Code scripting API bridges are regenerated with tom_d4rt_generator
+1.85.0 against the locked tom_todo_model 8.2.0: its `TomJournalNames` and the
+`TomTodoRepeatSchedule` extension on `TomTodoRepeat` are bridged.
+
 ## 2.12.1
 
 ### Changed — bridges regenerated with tom_d4rt_generator 1.84.0

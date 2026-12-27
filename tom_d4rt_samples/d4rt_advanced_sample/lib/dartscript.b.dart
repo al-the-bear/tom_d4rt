@@ -1,6 +1,6 @@
 // D4rt Bridge - Generated file, do not edit
 // Dartscript registration for d4rt_advanced_sample
-// Generated: 2026-12-11T18:03:22.956408 by tom_d4rt_generator 1.78.0
+// Generated: 2026-12-27T20:13:44.811823 by tom_d4rt_generator 1.85.0
 
 /// D4rt Bridge Registration for d4rt_advanced_sample
 library;
@@ -24,7 +24,7 @@ class AdvancedSampleBridges {
       geometry_bridges.GeometryBridge.registerBridges(d4rt, barrel, onlyOwnPackage: true);
     }
 
-    // RC-2: Register generic constructor factories
+    // Register generic constructor factories
     relaxer_factories.registerGenericConstructors();
     // GEN-079: Register relaxer wrapper factories
     relaxer_factories.registerRelaxers();
